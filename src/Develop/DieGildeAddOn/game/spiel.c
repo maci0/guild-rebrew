@@ -1766,6 +1766,7 @@ next:
 	}
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Initializes the query state from a list of (type, value) vararg pairs.
  * Type 0 = max id (word), 1 = owner (int), 3 = type (word), 4 = state
  * (byte), 5 = flag3, 6 = flag2, 7 = flag1. When flag1 is set the cursor
@@ -1855,6 +1856,7 @@ query_tail:
 	gm_QueryCursor = (unsigned short*) container_id;
 	return gm_NextEntityQueryMatch();
 }
+#endif
 /* ADDRESS: GOLDTL 0x00502e00 */
 /* ADDRESS: GOLD 0x004fffc0 */
 char* __cdecl gm_AllocateObjectSlot(void)
@@ -2312,7 +2314,7 @@ int __cdecl gm_AddObjekt(int a, int b, int c)
 #endif
 #if !defined(REBREW_SERVER)
 extern char g_6997e8[];
-void* __cdecl fcn_00502cd0(int list, int a, int b, int c);
+void* __cdecl gm_ff_Objekt(int list, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x005037c0 */
 /* ADDRESS: GOLD 0x00500970 */
@@ -2341,7 +2343,7 @@ int __cdecl gm_AddObjekt(int a, int b, int c)
 	} else {
 		return 0;
 	}
-	r = fcn_00502cd0(*(int*) list_head, 1, 0, b);
+	r = gm_ff_Objekt(*(int*) list_head, 1, 0, b);
 	if (r == 0) {
 		return (int) gm_AllocObjekt(a, b, c);
 	}
@@ -5296,7 +5298,7 @@ int __cdecl gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 	} while (counter != 0);
 
 	chain = *(unsigned short*) from_ent;
-	link = gm_WalkEntityChain(chain);
+	link = gm_CalcPersonWealth(chain);
 	to_ent = (char*) gm_LookupEntityRecordById(to_id);
 	if (to_ent == NULL) {
 		return -2;
@@ -6481,7 +6483,7 @@ int __cdecl gm_GetBuildingWorth(unsigned char* building, int* out)
 	type = (unsigned char*) g_entity_type_table + building[0] * 0x24d;
 	v = g_const_0_0;
 	if (*(unsigned short*) (building + 0x27) != 0xffff) {
-		v = (float) gm_WalkEntityChain(*(unsigned short*) (building + 0x27));
+		v = (float) gm_CalcPersonWealth(*(unsigned short*) (building + 0x27));
 		if (2048000.0f < v) {
 			v = 2048000.0f;
 		}
@@ -7030,7 +7032,7 @@ int __cdecl gm_EntityAccumulate(void* entity)
  * Combines query iteration with field accumulation. */
 
 
-int __cdecl gm_WalkEntityChain(unsigned short raw_idx)
+int __cdecl gm_CalcPersonWealth(unsigned short raw_idx)
 {
 	unsigned short idx;
 	int slot;
@@ -7303,7 +7305,7 @@ limited:
 #include "object_prototype.h"
 
 int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
-void* __cdecl fcn_00502cd0(int container_id, int arg_count, ...);
+void* __cdecl gm_ff_Objekt(int container_id, int arg_count, ...);
 
 /* The T&L/Gold build of gm_eval_SlotVoll (SERVER 0x10019d30): a missing entity
  * returns 0 without the LogMessageInternal call. */
@@ -7329,7 +7331,7 @@ int __cdecl gm_eval_SlotVoll(char* obj, int item_id, int requested)
 	}
 	is_cat2 = (gm_GetBuildingTypeCategory((unsigned char) *ent) == 2);
 	size = gm_GetStorageSlotCapacity(pkt, item_id);
-	query_result = fcn_00502cd0(*(int*) (pkt + 0x14), 1, 0, item_id);
+	query_result = gm_ff_Objekt(*(int*) (pkt + 0x14), 1, 0, item_id);
 	if (query_result != NULL) {
 		msg_field = gm_GetMsgField(pkt, (char*) query_result);
 		if (size - msg_field > requested) {
@@ -7349,7 +7351,7 @@ int __cdecl gm_eval_SlotVoll(char* obj, int item_id, int requested)
 	}
 	if (*(unsigned short*) pkt == 0x2a) {
 		count = 0;
-		query_result = fcn_00502cd0(*(int*) (pkt + 0x14), 1, 5);
+		query_result = gm_ff_Objekt(*(int*) (pkt + 0x14), 1, 5);
 		if (query_result != NULL) {
 			do {
 				q_id = *(unsigned short*) query_result;
@@ -7390,7 +7392,7 @@ int __cdecl gm_eval_SlotVoll(char* obj, int item_id, int requested)
 		goto limited;
 	}
 	count = 0;
-	query_result = fcn_00502cd0(*(int*) (pkt + 0x14), 1, 5);
+	query_result = gm_ff_Objekt(*(int*) (pkt + 0x14), 1, 5);
 	if (query_result != NULL) {
 		do {
 			count++;

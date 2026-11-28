@@ -7,7 +7,7 @@ extern int g_6a2bf4;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
-extern int g_14a79c0[];
+extern int d2_ObjektNameTable[];
 extern char g_14a6558[];
 extern char d2_HoverTextBuffer[];
 extern int g_67d8cc;
@@ -38,7 +38,7 @@ extern char s_68b3f8[];
 char* __cdecl d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask);
 void __cdecl d2_ClearAnimationSlot(int handle);
 int __cdecl gm_GetEntityUiFlags(int a0, char* a1, unsigned short* a2, int a3);
-char* __cdecl fcn_00502cd0(int a0, int a1, int a2, int a3);
+char* __cdecl gm_ff_Objekt(int a0, int a1, int a2, int a3);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl fcn_0065f220(char* a, char* b);
 int __cdecl gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
@@ -125,10 +125,10 @@ void __cdecl sv_UpdateSceneHover(void)
 			v = (unsigned int) *(unsigned short*) sv_HoveredObjekt;
 			c = g_item_def_table[v * 0x41];
 			if (!((c != 6 && c != 2) || !(g_7746dc & 0x4000))) {
-				fcn_0064d41a(d2_HoverTextBuffer, s_68b3f8, g_14a79c0[v * 2], *(char**) 0x14a552c);
+				fcn_0064d41a(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) 0x14a552c);
 				d2_CursorStateId = 0xb;
 			} else {
-				fcn_0064d41a(d2_HoverTextBuffer, (char*) 0x679060, g_14a79c0[v * 2]);
+				fcn_0064d41a(d2_HoverTextBuffer, (char*) 0x679060, d2_ObjektNameTable[v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -182,7 +182,7 @@ void __cdecl sv_UpdateSceneHover(void)
 				v = *(unsigned int*) (target + 0x5d);
 				n = 2;
 			}
-			rec = (unsigned short*) fcn_00502cd0(v, 1, 4, n);
+			rec = (unsigned short*) gm_ff_Objekt(v, 1, 4, n);
 			while (rec) {
 				name = g_item_def_table + *(unsigned short*) rec * 0x41;
 				if (!fcn_0065f220(key, name + 1)) {
@@ -193,7 +193,7 @@ void __cdecl sv_UpdateSceneHover(void)
 			}
 			if (rec == 0) {
 				if (d2_InteriorBuilding) {
-					rec = (unsigned short*) fcn_00502cd0(*(unsigned int*) (target + 0x5d), 1, 0, 0xfd);
+					rec = (unsigned short*) gm_ff_Objekt(*(unsigned int*) (target + 0x5d), 1, 0, 0xfd);
 					sv_HoveredInteriorItem = rec;
 				} else {
 					rec = sv_HoveredInteriorItem;
@@ -206,12 +206,12 @@ void __cdecl sv_UpdateSceneHover(void)
 					if (*sv_HoveredInteriorItem == 0xfd) {
 						text = *(char**) 0x14a5530;
 						if (sv_SelectedBuilding) {
-							v = g_14a79c0[*(unsigned short*) sv_SelectedBuilding * 2];
+							v = d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2];
 						} else {
 							v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
 						}
 					} else {
-						v = g_14a79c0[*sv_HoveredInteriorItem * 2];
+						v = d2_ObjektNameTable[*sv_HoveredInteriorItem * 2];
 						text = *(char**) 0x14a552c;
 					}
 					fcn_0064d41a(d2_HoverTextBuffer, s_68b3f8, v, text);

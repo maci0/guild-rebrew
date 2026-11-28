@@ -9,7 +9,7 @@ extern float g_6652c8;
 extern double g_664e60;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* __cdecl fcn_00502cd0(int obj, int mode, ...);
+char* __cdecl gm_ff_Objekt(int obj, int mode, ...);
 int __cdecl gm_GetMsgField(char* pkt, char* q);
 float __cdecl eval_ObjektPreis2Credits(int id, int pct);
 char* __cdecl gm_NextEntityQueryMatch(void);
@@ -26,7 +26,7 @@ int __cdecl gm_EvalEntityInventoryValue(unsigned char* o, int* out)
 	rec = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*o];
 	v = flt_0_0;
 	if (*(unsigned short*) (o + 0x27) != 0xffff) {
-		v = (float) gm_WalkEntityChain(*(unsigned short*) (o + 0x27));
+		v = (float) gm_CalcPersonWealth(*(unsigned short*) (o + 0x27));
 		if (g_665bf4 < v) {
 			v = g_665bf4;
 		}
@@ -41,9 +41,9 @@ int __cdecl gm_EvalEntityInventoryValue(unsigned char* o, int* out)
 	}
 	out[0] = (int) v;
 	sum = 0;
-	q = fcn_00502cd0(*(int*) (o + 0x5d), 2, 6, 0, 0x2a);
+	q = gm_ff_Objekt(*(int*) (o + 0x5d), 2, 6, 0, 0x2a);
 	if (q != 0) {
-		for (e = fcn_00502cd0(*(int*) (q + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+		for (e = gm_ff_Objekt(*(int*) (q + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
 			c = (int) (gm_GetMsgField(q, e) * g_664e60);
 			if (c < 1) {
 				c = 1;

@@ -33,13 +33,13 @@ unsigned short __cdecl gm_RandomMod(int);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_SendSetHE(int, char *);
 char *__cdecl gm_GetChainNodeAtIndex(int, int);
-int __cdecl he_LoadTransportCargoAtStop(void *, char);
+int __cdecl he_UnloadTransportCargoAtStop(void *, char);
 int __cdecl he_BuyTransportCargoAtStop(void *, char);
 void __cdecl cm_RequestSysMessage(int, void *);
 void __cdecl cm_SendKillTransporter(int);
 int __cdecl gm_AddTime(char *, int, int, int);
 int __cdecl gm_CompareGameTime(char *, int);
-char *__cdecl fcn_00502cd0(int, int, int, int, int);
+char *__cdecl gm_ff_Objekt(int, int, int, int, int);
 int __cdecl gm_GetBuildingTechEffect(char *, int, int);
 void __cdecl gm_ChangeObjektZustand(char *, int);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
@@ -211,7 +211,7 @@ void __cdecl he_RunTransport(char *e)
 		if (*r == 'G') {
 			c = *(unsigned char *)(r + 0x65);
 		}
-		he_LoadTransportCargoAtStop(pB0, c);
+		he_UnloadTransportCargoAtStop(pB0, c);
 		*(int *)(e + 0x84) = cm_SendSetHE(5, e);
 		return;
 	case 5:
@@ -254,7 +254,7 @@ void __cdecl he_RunTransport(char *e)
 		*(int *)(e + 0x84) = cm_SendSetHE(1, e);
 		return;
 	case -1:
-		r = (char *)fcn_00502cd0(0, 2, 7, 1, *(int *)(e + 0xac));
+		r = (char *)gm_ff_Objekt(0, 2, 7, 1, *(int *)(e + 0xac));
 		if ((*(unsigned char *)(e + 0x78) & 2) != 0) {
 			if (r == 0) {
 				goto ret190;

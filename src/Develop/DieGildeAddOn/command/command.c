@@ -786,7 +786,7 @@ typedef struct ChainNode {
 } ChainNode;
 #pragma pack(pop)
 
-int __cdecl ahm_ProcessEntityChain(char* cmd_payload)
+int __cdecl cm_CheckCommandGroup(char* cmd_payload)
 {
 	ChainNode* node;
 	ChainNode* n;
@@ -1072,9 +1072,9 @@ typedef struct war_event_fields {
 unsigned int __cdecl AssignProductionSlot(void*);
 unsigned int __cdecl gv_HireProductionWorker(int);
 unsigned int __cdecl gv_ExtendProductionTime(uint32_t*);
-int __cdecl gv_ReplaceProductionWorker(void*);
+int __cdecl gv_SetGraveHolder(void*);
 int __cdecl gv_ActivateSection(uchar*);
-int __cdecl gv_UpdateProductionProgress(void*);
+int __cdecl gv_UpdateGraveCondition(void*);
 int __cdecl gv_ValidateEntityAction(void*);
 extern int __cdecl gv_MoveSlotEntry(void*);
 
@@ -3505,6 +3505,7 @@ int __cdecl cm_ExChangeDesire(char* x, char* out)
  * one instruction each and scored 126/208. */
 
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExChangeBits(int cmd, char* result)
 {
 	void* ent_a;
@@ -3557,6 +3558,7 @@ int __cdecl cm_ExChangeBits(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: modifies a floating-point attribute on an
  * entity. Resolves the entity, then adds the command's float delta
@@ -3910,7 +3912,7 @@ void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3sm_Rebuild(int a, int b);
 void __cdecl amt_SetSpecialOfficeIndex(int v);
 void __cdecl fcn_004b3d40(int a, int b);
-unsigned short* __cdecl fcn_00502cd0(int, int, ...);
+unsigned short* __cdecl gm_ff_Objekt(int, int, ...);
 void __cdecl d3_UpdateBuildingView(void* ent, int v);
 void __cdecl gm_UpdateWeatherAndSky(void* t, int flag);
 void __cdecl d3_UpdateBuildingWimpelTextures(int idx);
@@ -3965,7 +3967,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 	case 4:
 		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (buf + 0x11));
 		if (e != 0) {
-			r = fcn_00502cd0(*(int*) ((char*) e + 0x5d), 1, 1,
+			r = gm_ff_Objekt(*(int*) ((char*) e + 0x5d), 1, 1,
 			                 *(int*) (buf + 0x15));
 			if (r != 0)
 				d3_UpdateBuildingView(e, *r);
@@ -4736,7 +4738,7 @@ extern int d3_CurrentContextIndex;
 extern char* d2_SelectedBuilding;
 extern int g_773dd8;
 void __cdecl sv_ResetSelectionState(void);
-unsigned short* __cdecl fcn_00502cd0(int, int, ...);
+unsigned short* __cdecl gm_ff_Objekt(int, int, ...);
 void __cdecl gm_RemoveClientEntityLink(char*);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_RemoveSubTreeFromCellTree(int, int*);
@@ -4782,7 +4784,7 @@ int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 #ifdef REBREW_SERVER
 	match = gm_ff_Objekt(0, 2, 7, 4, 0x1d);
 #else
-	match = fcn_00502cd0(0, 2, 7, 4, 0x1d);
+	match = gm_ff_Objekt(0, 2, 7, 4, 0x1d);
 #endif
 	while (match != (ushort*) 0x0) {
 		if (*(int*) (match + 0xe) == *(int*) ((int) building + 1)) {
@@ -5704,13 +5706,13 @@ int __cdecl cm_DispatchProduction(int cmd, char* result)
 		status = gv_ExtendProductionTime(data_ptr);
 		return status;
 	case 3:
-		rc = gv_ReplaceProductionWorker(data_ptr);
+		rc = gv_SetGraveHolder(data_ptr);
 		return rc;
 	case 4:
 		rc = gv_ActivateSection((uchar*) data_ptr);
 		return rc;
 	case 5:
-		rc = gv_UpdateProductionProgress(data_ptr);
+		rc = gv_UpdateGraveCondition(data_ptr);
 		return rc;
 	case 6:
 		rc = gv_ValidateEntityAction(data_ptr);

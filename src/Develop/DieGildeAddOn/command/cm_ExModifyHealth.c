@@ -6,7 +6,7 @@
 
 char* __cdecl gm_LookupEntityRecordById(int);
 
-int __cdecl cm_ExModifyHealth(char* cmd, char* result)
+int __cdecl cm_ExModifyActionPoints(char* cmd, char* result)
 {
 	char* e;
 	int v;

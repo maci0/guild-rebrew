@@ -37,9 +37,9 @@ extern char* sv_SelectedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_14a79c0[];
+extern int d2_ObjektNameTable[];
 
-void* __cdecl fcn_00502cd0(int, int, int, ...);
+void* __cdecl gm_ff_Objekt(int, int, int, ...);
 void __cdecl d2_SelectFont(int);
 char __cdecl d3_GetObjectScreenRect(void*, int*);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
@@ -59,7 +59,7 @@ void __cdecl d2_DrawBuildingItemLabels(void)
 		if (((Player*)d2_InteriorBuilding) == 0) {
 			return;
 		}
-		e = fcn_00502cd0(((Player*)d2_InteriorBuilding)->home, 1, 0, 0xfd);
+		e = gm_ff_Objekt(((Player*)d2_InteriorBuilding)->home, 1, 0, 0xfd);
 		if (e != 0) {
 			home = e->home;
 		} else {
@@ -67,12 +67,12 @@ void __cdecl d2_DrawBuildingItemLabels(void)
 		}
 	}
 	d2_SelectFont(0x54);
-	for (u = fcn_00502cd0(home, 1, 5); u != 0; u = gm_NextEntityQueryMatch()) {
+	for (u = gm_ff_Objekt(home, 1, 5); u != 0; u = gm_NextEntityQueryMatch()) {
 		w = &((OBJECT_PROTOTYPE*)lpObjektePROT)[u->slot];
 		if (u->model != 0 && w->kind != 6 && w->kind != 2
 			&& d3_GetObjectScreenRect(u->model, r)) {
 			d2_DrawWordWrappedText((r[2] - r[0]) / 2 + r[0] - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
-				((WareName*)g_14a79c0)[u->slot].name, 0x28);
+				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
 		}
 	}
 	if (((Estate*)sv_SelectedBuilding) != 0) {
@@ -80,12 +80,12 @@ void __cdecl d2_DrawBuildingItemLabels(void)
 	} else if (((Player*)d2_InteriorBuilding) != 0) {
 		home = ((Player*)d2_InteriorBuilding)->home;
 	}
-	for (u = fcn_00502cd0(home, 2, 5, 6); u != 0; u = gm_NextEntityQueryMatch()) {
+	for (u = gm_ff_Objekt(home, 2, 5, 6); u != 0; u = gm_NextEntityQueryMatch()) {
 		w = &((OBJECT_PROTOTYPE*)lpObjektePROT)[u->slot];
 		if (u->model != 0 && (w->kind == 6 || w->kind == 2)
 			&& d3_GetObjectScreenRect(u->model, r)) {
 			d2_DrawWordWrappedText((r[2] - r[0]) / 2 + r[0] - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
-				((WareName*)g_14a79c0)[u->slot].name, 0x28);
+				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
 		}
 	}
 }

@@ -21,7 +21,7 @@ int __cdecl gm_ExecZunftPreismanipulation(int, int*);
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* AI method 0x36 (Zunft Aufruhr) start callback: forwards {3, e+4, e+0x10, ., .} to
  * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
-int __cdecl fcn_0049fa80(int a1, char* e)
+int __cdecl ai_RunZunftPreismanipulation(int a1, char* e)
 {
 	int m[5];
 
@@ -53,7 +53,7 @@ int __cdecl ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 	if (amt_CanUpgradeBuildingTier2(e) != 1) {
 		return 0;
 	}
-	v = (int) max(gm_WalkEntityChain(*(unsigned short*) e) * 0.01f, 160.0f);
+	v = (int) max(gm_CalcPersonWealth(*(unsigned short*) e) * 0.01f, 160.0f);
 	if (v > (int) (gm_GetSeasonTreasury(e, (*(char*)&gm_ActiveTownIndex)) * 0.22f)) {
 		return 0;
 	}

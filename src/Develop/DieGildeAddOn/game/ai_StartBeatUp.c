@@ -7,9 +7,9 @@ extern float g_664160;
 extern int ai_FeudTargetEntity;
 
 int __cdecl gm_GetSeasonTreasury(char*, char);
-int __cdecl gm_WalkEntityChain(unsigned short);
+int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_CheckPrivilege(int, char*, int*);
-int __cdecl fcn_00502cd0(int, int, int, int, int);
+int __cdecl gm_ff_Objekt(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int, unsigned short, int, void*, void*);
 int __cdecl gm_GetLawEntry(int, void*);
 unsigned short __cdecl gm_RandomMod(int);
@@ -51,7 +51,7 @@ int __cdecl ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, 
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	vb = (int) ((float) gm_WalkEntityChain(*(unsigned short*) e) * g_66433c);
+	vb = (int) ((float) gm_CalcPersonWealth(*(unsigned short*) e) * g_66433c);
 	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
@@ -73,7 +73,7 @@ int __cdecl ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, 
 		if (kind == 3) {
 			goto check_flag;
 		}
-		if (fcn_00502cd0(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0,
+		if (gm_ff_Objekt(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0,
 				0x14) != 0) {
 			goto main;
 		}

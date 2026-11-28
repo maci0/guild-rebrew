@@ -6,7 +6,7 @@ extern int d2_DialogButtonAction, d2_CurrentElementId, io_RightButtonReleased, d
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_CurrentWindowId;
 extern s_1015f4c d2_WindowMetricsView[];
-extern int g_14a79c0[];
+extern int d2_ObjektNameTable[];
 
 typedef struct D2_HANDEL_SUCHEN_REQ {
 	int f00;                    /* 0x00 */
@@ -31,7 +31,7 @@ typedef struct D2_HANDEL_SUCHEN_REQ {
 	unsigned char pad64[0x94];
 } D2_HANDEL_SUCHEN_REQ;
 
-int __cdecl fcn_00502cd0(int, int, ...);
+int __cdecl gm_ff_Objekt(int, int, ...);
 int __cdecl d2_CheckOwnerBlocked(int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
@@ -79,7 +79,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	ids[0] = 0x1c1;
 	ids[1] = 0x1c2;
 	ids[2] = 0x1c3;
-	ids[6] = fcn_00502cd0(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
+	ids[6] = gm_ff_Objekt(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
 	if (d2_CheckOwnerBlocked(gebaeude))
 		return;
 	for (i = 3; i < 6; i++) {
@@ -115,7 +115,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		*(unsigned int*)&((D2_CONTROL_TL*)d2_Controls)[h].value_1dc = 100;
 		*(unsigned int*)&((D2_CONTROL_TL*)d2_Controls)[h].value_1e0 = 0x10;
 		*(unsigned int*)&((D2_CONTROL_TL*)d2_Controls)[h].font = 0x54;
-		d2_SetControlText(h, g_14a79c0[(int) ids[cnt] * 2]);
+		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[cnt] * 2]);
 		handles[cnt] = h;
 		d2_SetElementEnabled(h, 1);
 	}

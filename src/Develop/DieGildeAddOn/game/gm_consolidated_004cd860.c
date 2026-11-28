@@ -7,11 +7,11 @@ extern int gm_NextEntityId;
 extern char cm_LastObjectId[];
 
 char* __cdecl gm_SearchTable67(int);
-char* __cdecl fcn_00502cd0(int, int, int, int);
+char* __cdecl gm_ff_Objekt(int, int, int, int);
 char* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl gm_AllocObjekt(int, int, int);
 
-int __cdecl gv_AddCandidateToOfficePool(char*);
+int __cdecl gv_BuryInGrave(char*);
 int __cdecl gv_RentGravePlot(char*);
 int __cdecl fcn_004f2880(char*);
 int __cdecl fcn_004f2a80(char*);
@@ -40,7 +40,7 @@ int __cdecl fcn_004cd860(char* input, char* response)
 	e2 = gm_SearchTable67(*(int*) (input + 0x14));
 	if (e2 == 0)
 		return 1;
-	for (q = fcn_00502cd0(*(int*) (e2 + 0x5d), 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
+	for (q = gm_ff_Objekt(*(int*) (e2 + 0x5d), 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
 		if (*(int*) (q + 0x2a) == *(int*) (e1 + 1))
 			goto found;
 	}
@@ -61,7 +61,7 @@ found:
 }
 
 /* ADDRESS: GOLDTL 0x004cd990 */
-int __cdecl fcn_004cd990(char* input, char* response)
+int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
 {
 	int r;
 	char* p;
@@ -79,7 +79,7 @@ int __cdecl fcn_004cd990(char* input, char* response)
 	p = input + 0x10;
 	switch (*(int*) p) {
 	case 0:
-		r = gv_AddCandidateToOfficePool(p);
+		r = gv_BuryInGrave(p);
 		break;
 	case 1:
 		r = gv_RentGravePlot(p);

@@ -7,9 +7,9 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-extern int __cdecl gm_WalkEntityChain(int);
+extern int __cdecl gm_CalcPersonWealth(int);
 extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern unsigned short* __cdecl fcn_00502cd0(int, int, ...);
+extern unsigned short* __cdecl gm_ff_Objekt(int, int, ...);
 extern void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 extern void __cdecl io_FormatTextBuffer(char*, int, ...);
 extern int __cdecl he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
@@ -48,7 +48,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 	if (*(unsigned char*) (slot + 2) == 0) {
 		return;
 	}
-	v = gm_WalkEntityChain((int) packedId);
+	v = gm_CalcPersonWealth((int) packedId);
 	count = *(unsigned char*) (slot + 0xd);
 	limit = count + 1;
 	if (limit > 0xa) {
@@ -59,7 +59,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 		if (found == 0) {
 			return;
 		}
-		alloc = fcn_00502cd0((int) *(unsigned int*) ((char*) found + 0x5d), 2, 6, 0, 0x110);
+		alloc = gm_ff_Objekt((int) *(unsigned int*) ((char*) found + 0x5d), 2, 6, 0, 0x110);
 		if (alloc == 0) {
 			return;
 		}

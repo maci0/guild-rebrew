@@ -42,14 +42,14 @@ void __cdecl gm_HasGuildHall(int);
 void* __cdecl gm_StartFilteredEntitySearch(int, ...);
 void* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_CollectBuildingObjectSlots(char*, int*);
-float __cdecl gm_GetWorkforceOutput(unsigned char*, int, int, int);
+float __cdecl gm_GetTypeWageBase(unsigned char*, int, int, int);
 void* __cdecl sim_StartEntityQueryByType(unsigned char*);
 unsigned char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
 int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
-unsigned short* __cdecl fcn_00502cd0(int, int, ...);
+unsigned short* __cdecl gm_ff_Objekt(int, int, ...);
 int __cdecl gm_SumQueryEntryValues(int, char);
 int __cdecl gm_GetEntityRelation(int, int);
 
@@ -138,7 +138,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 				}
 			}
 			else {
-				obj = (unsigned char*) fcn_00502cd0(*(int*) (rec + 0x5d), 1, 0, 0xca);
+				obj = (unsigned char*) gm_ff_Objekt(*(int*) (rec + 0x5d), 1, 0, 0xca);
 				while (obj != 0) {
 					count++;
 					if (*(unsigned char*) (obj + 0x37) <= 5) {
@@ -239,7 +239,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 				if (gm_CollectBuildingObjectSlots((char*) p, (int*) msg)) {
 					for (a = 0; a < 2; a++) {
 						for (j = 0; j < 12; j++) {
-							f = gm_GetWorkforceOutput(tile, *p, -1, a);
+							f = gm_GetTypeWageBase(tile, *p, -1, a);
 							v = (int) (((double) *(int*) (p + 0x3d) * 0.01) * f);
 							id2 = ((int*) msg)[1 + a * 12 + j];
 							if (id2 == 0xffff) {
@@ -355,7 +355,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 						}
 					}
 					for (j = 0; j < 12; j++) {
-						f = gm_GetWorkforceOutput(tile, *p, -1, 0);
+						f = gm_GetTypeWageBase(tile, *p, -1, 0);
 						v = (int) (((double) *(int*) (p + 0x3d) * 0.01) * f);
 						id2 = ((int*) msg)[0x19 + j];
 						if (id2 != 0xffff) {
@@ -383,7 +383,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 	while (p != 0) {
 		if (gm_CalcBuildingRoundBalance(p, idx, out) != 0) {
 			if (out[12]) {
-				r = (unsigned char*) fcn_00502cd0(*(int*) (p + 0x5d), 2, 6, 0, 0xe8);
+				r = (unsigned char*) gm_ff_Objekt(*(int*) (p + 0x5d), 2, 6, 0, 0xe8);
 				if (r != 0) {
 					v = gm_SumQueryEntryValues(*(int*) (r + 0x14), (char) gm_ActiveTownIndex);
 					if (v > 0) {
@@ -393,7 +393,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 				}
 			}
 			if (out[15]) {
-				r = (unsigned char*) fcn_00502cd0(*(int*) (p + 0x5d), 1, 0, 0xf0);
+				r = (unsigned char*) gm_ff_Objekt(*(int*) (p + 0x5d), 1, 0, 0xf0);
 				if (r != 0) {
 					v = gm_SumQueryEntryValues(*(int*) (r + 0x14), (char) gm_ActiveTownIndex);
 					if (v > 0) {
