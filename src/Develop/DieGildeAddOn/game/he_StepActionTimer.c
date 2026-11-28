@@ -8,6 +8,7 @@ typedef struct {
 } HE_TIMER_ACTION;
 
 /* ADDRESS: GOLDTL 0x005504c0 */
+/* ADDRESS: GOLDDE 0x00536920 */
 unsigned char __cdecl he_StepActionTimer(HE_TIMER_ACTION *a)
 {
     int v;

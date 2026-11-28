@@ -8,6 +8,7 @@ int __cdecl fcn_0041dd90(int);
 int __cdecl evt_LogScriptError(void *, int, int);
 
 /* ADDRESS: GOLDTL 0x004106b0 */
+/* ADDRESS: GOLDDE 0x0040f4b0 */
 int __cdecl SetEmitterIsTrigger(int *o, unsigned char *p)
 {
 	H_4106b0 *h;

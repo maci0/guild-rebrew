@@ -7,6 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 int __cdecl gm_AddTime(void* p, int size, int a, int b);
 
 /* ADDRESS: GOLDTL 0x0057b000 */
+/* ADDRESS: GOLDDE 0x00560e60 */
 void __cdecl he_StartMeisterpruefung(char* obj)
 {
 	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;

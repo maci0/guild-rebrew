@@ -7,3 +7,17 @@ en_va,de_va,method,evidence
 00520d80,0050a050,review,German jmp wrapper to the twin of the English wrapper's target; the only English candidate without a German twin inside the link-order gap
 00524b40,0050de10,review,German jmp wrapper to the twin of the English wrapper's target; the only English candidate without a German twin inside the link-order gap
 005756f0,0055b650,review,German jmp wrapper to the twin of the English wrapper's target; the only English candidate without a German twin inside the link-order gap
+004106b0,0040f4b0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044da60,004437a0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044dbd0,00443910,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044dc00,00443940,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044dc30,00443970,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044dc60,004439a0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044dc90,004439d0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0044dcc0,00443a00,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0049bfa0,0048a9e0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+004cb5d0,004b8db0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+004d1fd0,004bf2c0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+004f88d0,004e46b0,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+005504c0,00536920,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
+0057b000,00560e60,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap

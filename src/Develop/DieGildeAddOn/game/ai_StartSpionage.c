@@ -13,6 +13,7 @@ int __cdecl gm_CalcPersonWealth(unsigned short a0);
 int __cdecl he_StartHandlungSearch(int a0, int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x0049bfa0 */
+/* ADDRESS: GOLDDE 0x0048a9e0 */
 int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
 {
 	int mask;

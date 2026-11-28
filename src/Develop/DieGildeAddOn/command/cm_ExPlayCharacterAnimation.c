@@ -3,6 +3,7 @@ int __cdecl ch_FindCharacterByName(char *);
 int __cdecl ch_QueuePlayAnimation(int, char *, int);
 
 /* ADDRESS: GOLDTL 0x004cb5d0 */
+/* ADDRESS: GOLDDE 0x004b8db0 */
 int __cdecl cm_ExPlayCharacterAnimation(void *s, char *out)
 {
     char buf[0x80];
