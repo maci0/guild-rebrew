@@ -1,3 +1,4 @@
+#include "d2_capacity.h"
 extern int __cdecl d2_FindFreeElementSlot(void);
 extern int d2_ZOrderStack, g_772528, d2_Controls;
 /* ADDRESS: GOLDTL 0x00469890 */
@@ -17,7 +18,7 @@ int __cdecl d2_AllocateElement(void)
 	base = (id << 6) - id;
 	tbl = (int*)d2_ZOrderStack;
 	rec = (int*) (d2_Controls + base * 12);
-	for (i = 0x3ff; i >= 0; i--) {
+	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
 		if (tbl[i] != 0) {
 			i++;
 			break;

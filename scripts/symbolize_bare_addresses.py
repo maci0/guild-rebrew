@@ -65,6 +65,10 @@ def main():
     iat = pe.data_directory(lief.PE.DataDirectory.TYPES.IAT); iat_lo, iat_hi = lo + iat.rva, lo + iat.rva + iat.size
     if "--no-rdata" in sys.argv:  # .rdata holds compiler literal pools: see float_literals.py
         rd = next(s for s in pe.sections if s.name == ".rdata"); data_lo = lo + rd.virtual_address + rd.virtual_size
+    import tomllib
+    tl_names = {int(k.split(".", 1)[1], 16): r["name"] for k, r in
+                tomllib.loads((ROOT / "rebrew-data.toml").read_text(encoding="utf-8")).items()
+                if k.startswith("GOLDTL.") and isinstance(r, dict) and r.get("name")}  # current names
     meta = load_metadata(require_config(target="GildeGold_TL.exe", json_mode=True).metadata_dir)
     by_def = defaultdict(list)
     for (m, va), r in meta.items():
@@ -99,7 +103,7 @@ def main():
             for m in HEX.finditer(stripped):
                 v = int(m.group(1), 16)
                 if v not in base: continue
-                b = base[v]; name = "g_%x" % b
+                b = base[v]; name = tl_names.get(b, "g_%x" % b)
                 if name not in new_names: new_names.append(name)
                 rep = "(int) &%s" % name if v == b else "((int) &%s + 0x%x)" % (name, v - b)
                 # a cast in front (T*) 0x.. keeps its cast: (T*) ((int) &g + off) / (T*) &g

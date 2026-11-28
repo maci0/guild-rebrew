@@ -1,3 +1,4 @@
+extern char flt_1_0[];
 int __cdecl fcn_00507b00(int);
 float __cdecl gm_GetEntitySkill(char*, int);
 int __cdecl fcn_004fbd20(int);
@@ -23,7 +24,7 @@ int __cdecl ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 	kind = fcn_00507b00((unsigned char) obj[0x164]);
 	skill = gm_GetEntitySkill(obj, 4);
 	n = fcn_004fbd20(4) & 0xff;
-	sum = (skill - ((float) n + *(float*) 0x6628a0) * 0.003968254f) *
+	sum = (skill - ((float) n + *(float*) &flt_1_0) * 0.003968254f) *
 	    0.023809524f;
 	fA = (*(float*) (obj + 0xf4) - 2.0) * *(float*) (obj + 0xfc);
 	fB = (*(float*) (obj + 0x100) - 2.0) * *(float*) (obj + 0x108);
@@ -38,7 +39,7 @@ int __cdecl ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 	}
 	q = (float) e / sum;
 	gm_GetLawEntry(0, info);
-	if (q > *(float*) 0x6628a0) {
+	if (q > *(float*) &flt_1_0) {
 		if (fC > fA && *(int*) (info + 0x18) < 2) {
 			*out = (fcn_0042e410(2) & 0xffff) + *(int*) (info + 0x18) + 1;
 			return 1;

@@ -1,3 +1,4 @@
+extern char g_6629c8[];
 extern char gm_ActiveTownIndex[];
 #include <string.h>
 
@@ -27,7 +28,7 @@ int __cdecl gm_HandleMsg03DebitWealth(int* request)
 		return 0x400;
 	}
 	r = fcn_0042e410(3);
-	d = (double) r + *(double*) 0x6629c8;
+	d = (double) r + *(double*) &g_6629c8;
 	t = (double) fcn_0050dac0(*(unsigned short*) f) * d;
 	n = (int) (t * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);

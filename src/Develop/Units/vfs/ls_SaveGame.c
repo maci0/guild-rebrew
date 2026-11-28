@@ -1,3 +1,16 @@
+extern char g_773d70[];
+extern char g_7e2480[];
+extern char gm_NextEntityId[];
+extern char g_7749d0[];
+extern char gm_GameTime[];
+extern char gm_ActiveTownIndex[];
+extern char gm_CityEntity[];
+extern char g_773d68[];
+extern char g_773d6c[];
+extern char g_773d7c[];
+extern char g_100dc00[];
+extern char cut_NextCutsceneId[];
+extern char cm_LastCrimeId[];
 #include <string.h>
 
 struct VFS_DIR;
@@ -45,23 +58,23 @@ int __cdecl ls_SaveGame(char* name, char* slot, int flags)
 	stream = vfs_Tfopen(name, "wb", vfs_RootDir);
 	if (stream == 0)
 		return 0;
-	strcpy((char*) 0x7e2480, slot);
+	strcpy((char*) &g_7e2480, slot);
 	ls_PrepareSavedSceneRefs();
 	if (ls_WriteSaveHeader(stream, flags) == 0) {
 		goto failure;
 	}
-	vfs_fwrite((void*) 0x699364, 4, 1, stream);
-	vfs_fwrite((void*) 0x7749d0, 4, 1, stream);
-	vfs_fwrite((void*) 0x7f4c00, 0xe, 1, stream);
-	vfs_fwrite((void*) 0x773d75, 1, 1, stream);
-	vfs_fwrite(*(char**) 0x773da8 + 4, 4, 1, stream);
-	vfs_fwrite((void*) 0x773d68, 4, 1, stream);
-	vfs_fwrite((void*) 0x773d6c, 4, 1, stream);
-	vfs_fwrite((void*) 0x773d70, 4, 1, stream);
-	vfs_fwrite((void*) 0x773d7c, 4, 1, stream);
-	vfs_fwrite((void*) 0x100dc00, 0x18, 1, stream);
-	vfs_fwrite((void*) 0x699368, 4, 1, stream);
-	vfs_fwrite((void*) 0x773d38, 4, 1, stream);
+	vfs_fwrite((void*) &gm_NextEntityId, 4, 1, stream);
+	vfs_fwrite((void*) &g_7749d0, 4, 1, stream);
+	vfs_fwrite((void*) &gm_GameTime, 0xe, 1, stream);
+	vfs_fwrite((void*) &gm_ActiveTownIndex, 1, 1, stream);
+	vfs_fwrite(*(char**) &gm_CityEntity + 4, 4, 1, stream);
+	vfs_fwrite((void*) &g_773d68, 4, 1, stream);
+	vfs_fwrite((void*) &g_773d6c, 4, 1, stream);
+	vfs_fwrite((void*) &g_773d70, 4, 1, stream);
+	vfs_fwrite((void*) &g_773d7c, 4, 1, stream);
+	vfs_fwrite((void*) &g_100dc00, 0x18, 1, stream);
+	vfs_fwrite((void*) &cut_NextCutsceneId, 4, 1, stream);
+	vfs_fwrite((void*) &cm_LastCrimeId, 4, 1, stream);
 	if (ls_fio_SaveObjekteINST(stream) == 0) {
 		CloseVfsStream(stream);
 		ls_RebindSavedSceneRefs();

@@ -1,3 +1,5 @@
+extern char g_676c7c[];
+extern char evt_CurrentScript[];
 typedef struct {
 	unsigned char pad_000[0xd4];
 	unsigned char rest : 7;
@@ -16,8 +18,8 @@ int __cdecl SetEmitterIsTrigger(int *o, unsigned char *p)
 
 	h = (H_4106b0 *) o[0];
 	if (fcn_0041dd90((int) h) == 0) {
-		g = (int *) *(int *) 0x6b7e98;
-		evt_LogScriptError(g, *(int *) ((char *) g + 0x118), 0x676c7c);
+		g = (int *) *(int *) &evt_CurrentScript;
+		evt_LogScriptError(g, *(int *) ((char *) g + 0x118), (int) &g_676c7c);
 		return 0;
 	}
 	h->f7 = p[0];

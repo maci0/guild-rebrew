@@ -1,3 +1,4 @@
+extern char gm_EntityIdField[];
 #include <string.h>
 
 extern unsigned char gm_ActiveTownIndex; extern double dbl_2_0; extern double dbl_0_01; extern void* __cdecl gm_LookupEntityRecordById(unsigned int);
@@ -44,7 +45,7 @@ int __cdecl gm_HandleEntityMsg18(unsigned int* request)
 				break;
 			}
 			if (*(unsigned short*) ((char*) n + 0x27) != 0xffff) {
-				ids[cnt] = *(int*) ((*(unsigned short*) ((char*) n + 0x27) & 0xffff) * 0x21c + 0x7f4ca4);
+				ids[cnt] = *(int*) ((*(unsigned short*) ((char*) n + 0x27) & 0xffff) * 0x21c + (int) &gm_EntityIdField);
 				cnt += 1;
 			}
 			n = (int) gm_FindNextFilteredEntity();

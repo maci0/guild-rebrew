@@ -32,7 +32,7 @@ from rebrew.metadata.functions import load_metadata
 ROOT = Path.cwd()
 CAST = re.compile(r"\(\s*((?:const\s+)?[A-Za-z_]\w*\s*\*+)\s*\)\s*0x([0-9a-fA-F]{6,8})\b")
 DEFINITION = re.compile(
-    r"^(?!\s*extern\b)(?!\s*typedef\b)[ \t]*[A-Za-z_][\w \t\*]*?\b(g_[0-9a-f]{6,8})\b\s*(\[[^\]]*\])*\s*(=|;)", re.M
+    r"^(?!\s*extern\b)(?!\s*typedef\b)[ \t]*[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\b\s*(\[[^\]]*\])*\s*(=|;)", re.M
 )
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 BASIC = re.compile(r"(?:(?:const|volatile|signed|unsigned|short|long|int|char|float|double|void)\s*)+\**\s*")
@@ -42,6 +42,14 @@ LINKS = {
     "Europa1400Gold.exe": ("GOLD", "stubs/gold"),
     "server.dll": ("SERVER", None),
 }
+
+
+def tl_data_names():
+    """English TL data globals by address, under their current names (renames replace g_<va>)."""
+    import tomllib
+    rows = tomllib.loads((ROOT / "rebrew-data.toml").read_text(encoding="utf-8"))
+    return {int(k.split(".", 1)[1], 16): r["name"] for k, r in rows.items()
+            if k.startswith("GOLDTL.") and isinstance(r, dict) and r.get("name")}
 
 
 def defined_names(paths):
@@ -98,6 +106,7 @@ def main() -> int:
         link_files[target] = files
         link_names[target] = defined_names(list(files) + (list((ROOT / stubs).glob("*.c")) if stubs else []))
 
+    tl_names = tl_data_names()
     cfg = require_config(target="GildeGold_TL.exe", json_mode=True)
     meta = load_metadata(cfg.metadata_dir)
     rows_by_def = defaultdict(list)
@@ -130,9 +139,11 @@ def main() -> int:
                 va = int(m.group(2), 16)
                 if not lo <= va < hi or iat_lo <= va < iat_hi:
                     return m.group(0)
-                name = "g_%x" % va
+                name = tl_names.get(va, "g_%x" % va)
                 known = linked_by and all(name in link_names[t] for t in linked_by)
                 if not known and not (allow_new and linked_by and data_lo <= va < hi):
+                    if "--verbose" in sys.argv:
+                        print(f"kept {rel} 0x{va:x} {name} linked_by={linked_by}")
                     skipped_undefined += 1
                     return m.group(0)
                 existing = re.search(r"\bextern\s+([^;{}()]*?)\b%s\b\s*(\[[^\];]*\])?\s*;" % name, closure)
