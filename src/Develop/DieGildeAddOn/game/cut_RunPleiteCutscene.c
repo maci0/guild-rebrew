@@ -76,27 +76,27 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 		}
 		i++;
 	}
-	handle = sb_LoadLocalizedSampleBank((char*) 0x68d324, 1);
-	msx_StartMusicIfAllowed((char*) 0x68bd2c);
-	cut_StartSceneCutscene((char*) 0x68d318);
+	handle = sb_LoadLocalizedSampleBank("pleite.sbf", 1);
+	msx_StartMusicIfAllowed("cd2\\DerSeuchenzug.mp3");
+	cut_StartSceneCutscene("Pleite.ed3");
 	d3_BlendSceneLightingPreset(state, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
-	d3_InitSkyLayer((char*) 0x68d308);
+	d3_InitSkyLayer("sky_dunkel_01");
 	sprintf(f.path, "%i", state);
-	h2 = evt_StartGfxScript((char*) 0x68d2e4, f.path);
+	h2 = evt_StartGfxScript("cutscenes\\pleite\\enter_Pleite.esc", f.path);
 	r = cut_WaitForTimeoutOrInput(0x1770, 0, 0);
 	if (r == 0) {
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d2d8, 0, 0);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d2d8, 1, 2500);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d2d8, 2, 500);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_PLEITE_HS", 0, 0);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_PLEITE_HS", 1, 2500);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_PLEITE_HS", 2, 500);
 		r = cut_WaitForTimeoutOrInput(0x3e80, 0, 0);
 		if (r == 0) {
 			d3_CreateSceneRain(250);
 			r = cut_WaitForTimeoutOrInput(0x2af8, 0, 0);
 			if (r == 0) {
-				d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d2d8, 3, 0x251c);
-				d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d2d8, 4, 0x1194);
-				d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d2d8, 5, 500);
+				d3snd_QueueSoundIfAllowed(-8, handle, "_PLEITE_HS", 3, 0x251c);
+				d3snd_QueueSoundIfAllowed(-8, handle, "_PLEITE_HS", 4, 0x1194);
+				d3snd_QueueSoundIfAllowed(-8, handle, "_PLEITE_HS", 5, 500);
 				cut_WaitForTimeoutOrInput(0x5dc0, 0, 0);
 			}
 		}

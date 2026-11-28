@@ -4168,6 +4168,7 @@ int __cdecl amt_CheckHighOfficeEligibility(unsigned char* obj)
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+extern Rec15_699058 g_699058[37];
 /* ADDRESS: GOLDTL 0x004eb3e0 */
 /* ADDRESS: GOLDDE 0x004d7830 */
 unsigned int __cdecl gm_ExecZunftPreismanipulation(char* self, int* packet)
@@ -4219,19 +4220,19 @@ unsigned int __cdecl gm_ExecZunftPreismanipulation(char* self, int* packet)
 	if (v20 == 0)
 		return 0;
 	k = 0;
-	q = (unsigned char*) 0x699058;
+	q = (unsigned char*) g_699058;
 	do {
 		if (*q == v20)
 			goto found;
 		q += 0x15;
 		k++;
-	} while ((int) q < 0x699361);
+	} while ((int) q < (int) (g_699058 + 37));
 	return 0;
 found:
 	if (k >= 0x25)
 		return 0;
 	n = 0;
-	q = (unsigned char*) (0x699058 + k * 0x15 + 1);
+	q = (unsigned char*) g_699058 + k * 0x15 + 1;
 	for (i = 0; i < 10; i++) {
 		if (*(unsigned short*) q != 0) {
 			ids[n] = *(unsigned short*) q;
@@ -4281,7 +4282,7 @@ found:
 			io_FormatTextBuffer(buf1, (found & 0xffff) + 0x165a, packet[1] + 0x1648);
 			io_FormatTextBuffer(buf2, 0x1659, buf1, v20 * 2 + 0x9a8, secondId * 2 + 0x9a8);
 		}
-		for (q = (unsigned char*) 0x7f4ca4; (int) q < (int) 0x85a0a4; q += 0x21c) {
+		for (q = (unsigned char*) gm_EntitySlotTable + 4; (int) q < (int) gm_EntitySlotTable + 0x65404; q += 0x21c) {
 			if ((*(unsigned char*) (q - 2) == 7 || *(unsigned char*) (q - 2) == 6) &&
 			    *(int*) (self + 4) != *(int*) q)
 				he_PostEntityMessage(*(int*) q, -1, buf2, 1, 0x5ec, (void*) &str_empty);

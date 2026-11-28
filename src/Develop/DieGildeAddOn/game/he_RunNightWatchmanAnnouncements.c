@@ -18,7 +18,7 @@ void __cdecl he_StartNightWatchmanAnnouncements(char* a0)
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 	*(pos14_7f4c00*) (a0 + 0x44) = gm_GameTime;
 	*(int*) (a0 + 0xac) = (int) gm_RandomMod(5) - 5;
-	*(unsigned short*) (a0 + 0x56) = (unsigned short) (int) *(float*) (gm_GetSeason((char*) &gm_GameTime) * 4 + 0x696540);
+	*(unsigned short*) (a0 + 0x56) = (unsigned short) (int) *(float*) (gm_GetSeason((char*) &gm_GameTime) * 4 + (int) &g_696540);
 	*(int*) (a0 + 0x58) = 0;
 }
 

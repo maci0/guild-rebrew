@@ -246,10 +246,15 @@ extern int __cdecl cm_GetBuildingStatCount(unsigned char* entity);
 #define gv_SlotTableEnd ((char*) g_entity_table_end)
 #else
 extern int __cdecl cm_GetBuildingSlotCount(unsigned char* entity);
+extern char gm_EntitySlotTable[];
+extern char gm_TownTable[];
+extern char* gm_CityEntity;
+extern unsigned char gm_ActiveTownIndex;
+extern char g_665328[];
 #define gv_BuildingStatCount(e) cm_GetBuildingSlotCount((unsigned char*) (e))
-#define gv_SlotWorkerCount(worktype, index) (((int*) (0x665328 + (worktype) * 0x10))[(index)])
-#define gv_SlotTable ((char*) 0x7f4ca0)
-#define gv_SlotTableEnd ((char*) (*(unsigned int*) 0x773da8))
+#define gv_SlotWorkerCount(worktype, index) (((int*) (g_665328 + (worktype) * 0x10))[(index)])
+#define gv_SlotTable (gm_EntitySlotTable)
+#define gv_SlotTableEnd (gm_CityEntity)
 #endif
 
 /* Scans a graveyard slot list for an entry matching the filter callback.
@@ -1134,9 +1139,8 @@ int __cdecl gv_ExtendProductionTime(void* building)
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#define g_entity_slot_table ((unsigned int*) 0x8680b4)
+#define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 extern unsigned char* lpGebaeudePROT;
-#define g_output_share ((float*) 0x6652d8)
 extern int __cdecl fcn_10016ea0(int a, int b, int c);
 extern int __cdecl _ftol(void);
 
@@ -1159,7 +1163,7 @@ int __cdecl gv_ExtendProductionTime(void* building)
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
-			if ((char*) 0x7f4ca0 + grave_id * 0x21c != (char*) *(unsigned int*) 0x773da8) {
+			if (gm_EntitySlotTable + grave_id * 0x21c != gm_CityEntity) {
 				field_id = *(unsigned char*) entity;
 				if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[field_id].category != 0x1d) {
 					return -2;
@@ -1183,11 +1187,11 @@ int __cdecl gv_ExtendProductionTime(void* building)
 				*(short*) ((char*) slot + 0xa) += *(short*) ((char*) building + 0x11);
 				if (*(int*) ((char*) building + 0x13) > 0) {
 					obj4 = *(int*) ((char*) object + 4);
-					word1 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) 0x773d75 * 189];
+					word1 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
 					fcn_10016ea0(obj4, word1, *(int*) ((char*) building + 0x13));
-					word2 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) 0x773d75 * 189];
+					word2 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
 					ftol_val = (int) (*(int*) ((char*) building + 0x13) * g_output_share[*(int*) ((char*) building + 0xc)]);
-					gm_AddObjekt(*(int*) ((char*) 0x7f4ca4 + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),
+					gm_AddObjekt(*(int*) (gm_EntitySlotTable + 4 + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),
 					    word2, ftol_val);
 				}
 				return 0;
@@ -1197,7 +1201,6 @@ int __cdecl gv_ExtendProductionTime(void* building)
 	return -1;
 }
 #undef g_entity_slot_table
-#undef g_output_share
 #endif
 
 #include "rebrew_types.h"
@@ -1531,7 +1534,6 @@ int __cdecl gv_ValidateEntityAction(void* cmd)
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#define g_entity_table_end (*(unsigned int*) 0x773da8)
 extern int __cdecl gm_AssignBuildingResidents(void* entity, int cmd_arg);
 
 /* ADDRESS: GOLDTL 0x004f2ee0 */
@@ -1547,7 +1549,7 @@ int __cdecl gv_ValidateEntityAction(void* cmd)
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
-			if ((char*) 0x7f4ca0 + grave_id * 0x21c != (char*) g_entity_table_end) {
+			if (gm_EntitySlotTable + grave_id * 0x21c != gm_CityEntity) {
 				field_id = *(unsigned char*) entity;
 				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[field_id].category != 0x1d) {
 					return -2;
@@ -1562,7 +1564,6 @@ int __cdecl gv_ValidateEntityAction(void* cmd)
 	}
 	return -1;
 }
-#undef g_entity_table_end
 #endif
 
 extern char* gm_CityEntity;
@@ -1714,6 +1715,7 @@ fail1:
 	return -1;
 }
 #else
+extern char gm_TownTable[];
 /* ADDRESS: GOLDDE 0x004df0a0 */
 int __cdecl gv_MoveSlotEntry(void* a)
 {
@@ -1755,13 +1757,13 @@ int __cdecl gv_MoveSlotEntry(void* a)
 		goto fail7;
 
 	src_entry = *(int**) ((char*) found + 0x10);
-	src_count = *(int*) (0x6652f8 + *(int*) ((char*) cmd + 8) * 4);
+	src_count = g_worker_entry_count[*(int*) ((char*) cmd + 8)];
 	found2 = FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei,
 	                               *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0)
 		goto fail7;
 	dst_entry = *(int**) ((char*) found2 + 0x10);
-	dst_end = dst_entry + *(int*) (0x6652f8 + *(int*) ((char*) cmd + 0xd) * 4) * 17;
+	dst_end = dst_entry + g_worker_entry_count[*(int*) ((char*) cmd + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
 	if (dst_entry < dst_end) {
@@ -1800,13 +1802,13 @@ done:
 	count = *(int*) ((char*) cmd + 0x11);
 	if (count > 0) {
 		gm_SubObjectNoKill(*(int*) ((char*) entity + 4),
-		             *(unsigned short*) ((unsigned char) gm_ActiveTownIndex * 756 + 0x8680b4),
+		             *(unsigned short*) (gm_TownTable + (unsigned char) gm_ActiveTownIndex * 756 + 0x54),
 		             count);
 		gm_AddObjekt(*(int*) ((char*) g_slot_table + 4 +
 		                     *(unsigned short*) ((char*) rec2 + 0x27) * 540),
-		             *(unsigned short*) ((unsigned char) gm_ActiveTownIndex * 756 + 0x8680b4),
+		             *(unsigned short*) (gm_TownTable + (unsigned char) gm_ActiveTownIndex * 756 + 0x54),
 		             (int) ((float) *(int*) ((char*) cmd + 0x11) *
-		                    *(float*) (0x6652d8 + *(int*) ((char*) cmd + 0xd) * 4)));
+		                    g_output_share[*(int*) ((char*) cmd + 0xd)]));
 	}
 	return 0;
 

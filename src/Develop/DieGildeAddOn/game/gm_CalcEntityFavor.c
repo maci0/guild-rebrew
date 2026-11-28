@@ -1,6 +1,7 @@
 extern char gm_EntitySlotTable[];
 extern unsigned char* g_entity_ptr;
 extern unsigned char* lpGebaeudePROT;
+extern float flt_0_0;
 int __cdecl gm_GetBuildingTechEffect(void*, int, int);
 int __cdecl amt_GetRoleTemplate(int, void*);
 int __cdecl gm_GetGuildHall(int);
@@ -144,10 +145,10 @@ float __cdecl gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, u
         score = score - (float) (v4 * 3);
     }
     if (score < 1e+02f) {
-        if (*(float*) 0x6628a8 < score) {
+        if (score > flt_0_0) {
             return score;
         }
-        return *(float*) 0x6628a8;
+        return flt_0_0;
     }
     return 1e+02f;
 }

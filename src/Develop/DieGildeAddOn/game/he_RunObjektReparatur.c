@@ -15,6 +15,7 @@ void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned sh
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
+extern char gm_EntitySlotTable[];
 
 /* One stage of the message-box tick; state lives at +0x70 of the caller's record. */
 /* ADDRESS: GOLDTL 0x0055f300 */
@@ -32,7 +33,7 @@ void __cdecl he_RunObjektReparatur(char* e)
 	switch (*(int*) (e + 0x70)) {
 	case 0:
 		msg = (int*) (e + 0x60);
-		i = gm_GetElapsedMinutes(msg, (void*) 0x7f4c00);
+		i = gm_GetElapsedMinutes(msg, &gm_GameTime);
 		item = gm_QueryEntities(0, 2, 7, 1, *(int*) (e + 0xac));
 		if (item == 0) {
 			item = gm_QueryEntities(0, 2, 7, 1, *(int*) (e + 0xac));
@@ -46,10 +47,10 @@ void __cdecl he_RunObjektReparatur(char* e)
 		} else {
 			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 		}
-		msg[0] = *(int*) 0x7f4c00;
-		msg[1] = *(int*) 0x7f4c04;
-		msg[2] = *(int*) 0x7f4c08;
-		*(unsigned short*) (msg + 3) = *(unsigned short*) 0x7f4c0c;
+		msg[0] = ((int*) &gm_GameTime)[0];
+		msg[1] = ((int*) &gm_GameTime)[1];
+		msg[2] = ((int*) &gm_GameTime)[2];
+		*(unsigned short*) (msg + 3) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
 		return;
 	case 1:
 		gm_ResolveEntityById(0, &item, 0, *(int*) (e + 0xac));
@@ -57,9 +58,9 @@ void __cdecl he_RunObjektReparatur(char* e)
 			io_FormatTextBuffer(buf, 0x1c49, (*(unsigned short*) item) * 2 + 0x9a8);
 			p = (int*) gm_FindBuildingPrimarySlot((unsigned char*) gm_SearchTable67(*(int*) (e + 0x10)));
 			if (p != 0) {
-				he_MessageBoxQuickjump(*(int*) ((*(unsigned short*) (e + 8)) * 0x21c + 0x7f4ca4), -1, buf, 0, 0x5ec, *(int*) (e + 0x10), *(int*) ((char*) p + 2), 0, "_NACHRICHTEN_HS_55");
+				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + (*(unsigned short*) (e + 8)) * 0x21c + 4), -1, buf, 0, 0x5ec, *(int*) (e + 0x10), *(int*) ((char*) p + 2), 0, "_NACHRICHTEN_HS_55");
 			} else {
-				he_MessageBoxQuickjump(*(int*) ((*(unsigned short*) (e + 8)) * 0x21c + 0x7f4ca4), -1, buf, 0, 0x5ec, *(int*) (e + 0x10), -1, 0, "_NACHRICHTEN_HS_55");
+				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + (*(unsigned short*) (e + 8)) * 0x21c + 4), -1, buf, 0, 0x5ec, *(int*) (e + 0x10), -1, 0, "_NACHRICHTEN_HS_55");
 			}
 		}
 		cm_RequestChangeBits(*(int*) ((char*) item + 2), 0x13, 1, 0, 0x20);

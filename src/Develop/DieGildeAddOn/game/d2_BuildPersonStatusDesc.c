@@ -17,8 +17,9 @@ extern char gm_EntitySlotTable[];
 #define SND_TABLE_ADDR 0x770b80
 #define SND_INDEX_ADDR 0x6f25b8
 #else
-#define SND_TABLE_ADDR 0x7f4ca0
-#define SND_INDEX_ADDR 0x774970
+extern unsigned short gm_LocalPlayerSlot;
+#define SND_TABLE_ADDR gm_EntitySlotTable
+#define SND_INDEX_ADDR (&gm_LocalPlayerSlot)
 #endif
 #define SND_INDEX (*(unsigned short*) SND_INDEX_ADDR)
 #define SND_TABLE ((char*) SND_TABLE_ADDR)

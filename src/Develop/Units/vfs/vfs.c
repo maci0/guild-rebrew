@@ -2142,8 +2142,8 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 		}
 		*(unsigned char*) (stream + 0x13c) =
 		    (unsigned char) (flags & ~4);
-		if (*(unsigned char*) buf != *(int*) 0x679e60 ||
-		    *((unsigned char*) buf + 1) != *(int*) 0x679e64) {
+		if (*(unsigned char*) buf != *(int*) &g_gzip_magic_1f ||
+		    *((unsigned char*) buf + 1) != *(int*) &g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);

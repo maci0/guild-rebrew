@@ -36,16 +36,16 @@ void __cdecl he_RunSetGebUpgrade(char* action)
 					mode = 0x60b;
 				}
 			}
-			rec = (char*) (0x7f4ca0 + (unsigned short) (*(unsigned short*) (action + 8)) * 0x21c);
+			rec = gm_EntitySlotTable + (unsigned short) (*(unsigned short*) (action + 8)) * 0x21c;
 			if (*(unsigned char*) (rec + 2) == 6) {
 				io_FormatTextBuffer(buf, 0x17e7, ent);
 				fcn_00545e80(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)].entity_id,
 					buf, 0, mode,
-					*(int*) (ent + 1), -1, 0, 0x6a65e0);
+					*(int*) (ent + 1), -1, 0, (int) "_NACHRICHTEN_HS_51");
 			}
 			if (*(unsigned char*) (rec + 2) == 5 || *(unsigned char*) (rec + 2) == 6) {
 				i = 0;
-				e = (char*) 0x7f4ca2;
+				e = gm_EntitySlotTable + 2;
 				do {
 					int c;
 
@@ -55,11 +55,11 @@ void __cdecl he_RunSetGebUpgrade(char* action)
 							(int) (*(unsigned short*) (action + 8)),
 							(int) (*(unsigned short*) (action + 8)), c);
 						fcn_00545e80(*(int*) (e + 2), -1, buf, 0, 0x607,
-							*(int*) (ent + 1), -1, 0, 0x6a65cc);
+							*(int*) (ent + 1), -1, 0, (int) "_NACHRICHTEN_HS_52");
 					}
 					e += 0x21c;
 					i++;
-				} while ((int) e < 0x85a0a2);
+				} while ((int) e < (int) gm_EntitySlotTable + 0x65402);
 			}
 			cm_SendSetGebUpgrade(*(int*) (ent + 1));
 			cm_RequestChangeBits(*(int*) (ent + 1), 0x5a, 2, 0, 0x40);

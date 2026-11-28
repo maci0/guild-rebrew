@@ -5820,7 +5820,7 @@ int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
 	if (result != 0) {
 		result[0] = 1;
 		result[1] = 1;
-		*(int*) (result + 6) = 0x7f4ca0 + id * 0x21c;
+		*(int*) (result + 6) = (int) gm_EntitySlotTable + id * 0x21c;
 	}
 	return 0;
 }
