@@ -11,6 +11,7 @@ int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
+/* ADDRESS: GOLDDE 0x004a5190 */
 int __cdecl gm_HandleDebitPercentMsg(void* noticeRequest)
 {
 	int n;

@@ -16,7 +16,8 @@ missing declaration is added at the top of the file as `extern char g_<X>[];` un
 translation unit already declares the name. GoldTL placeholders for new names come from
 `rebrew build symbol-stubs`, as for D12. Measure every target afterwards and restore files whose
 verdicts fall: a literal in that range can also be a plain number (single-bit values are skipped
-as masks, e.g. 0x800000).
+as masks, e.g. 0x800000). Run scripts/check_symbol_rewrites.py after --apply: the textual
+declaration and scope handling here is a prefilter, the compiler is the proof.
 """
 import re, sys
 from collections import defaultdict
@@ -104,10 +105,6 @@ def main():
                 v = int(m.group(1), 16)
                 if v not in base: continue
                 b = base[v]; name = tl_names.get(b, "g_%x" % b)
-                header = re.search(r"\b(?:%s)\s*\(" % "|".join(map(re.escape, names)), t[:start][-4000:])
-                scope = (t[:start][-4000:][header.start():] if header else "") + stripped
-                if re.search(r"\b%s\b" % re.escape(name), scope):
-                    continue  # a parameter, local or macro of that name would capture the reference
                 if name not in new_names: new_names.append(name)
                 rep = "(int) &%s" % name if v == b else "((int) &%s + 0x%x)" % (name, v - b)
                 # a cast in front (T*) 0x.. keeps its cast: (T*) ((int) &g + off) / (T*) &g
@@ -120,7 +117,7 @@ def main():
         if not new_names: continue
         decls = []
         for n in new_names:
-            if re.search(r"^(?![ \t])[^\n;{}()]*\b%s\b\s*(\[[^\]]*\])?\s*[;=]" % re.escape(n), closure, re.M):
+            if re.search(r"\b%s\b" % re.escape(n), closure):
                 continue  # declared (or defined) somewhere in the translation unit already
             decls.append("extern char %s[];\n" % n)
         files += 1

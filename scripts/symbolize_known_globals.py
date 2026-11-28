@@ -13,6 +13,9 @@ not match (GOLDDE NEAR_MATCHING/STUB, English twin EXACT/RELOC) becomes `(T *) &
 The file gets `extern ... g_<va>;` at its top, copied from an existing declaration in the
 translation unit, else `extern char g_<va>[];`. This is the named-global form the project already
 uses for raw addresses; German operand identities stay unproven until checked separately.
+The textual checks here are a prefilter: after --apply, run scripts/check_symbol_rewrites.py
+(the compiler proves each new reference reaches the object as that symbol) and relink the
+clients (every link defines the name).
 
 With --allow-new, names that no link defines yet are used too, but only for addresses in the
 English data sections (never .text, never the import address table). The client links then report them as LNK2001; their
@@ -135,17 +138,12 @@ def main() -> int:
         new_names = []
         spans = sorted(filter(None, (body_span(text, n) for n in names)), reverse=True)
         for start, end in spans:
-            original = COMMENT.sub(" ", text[start:end])
-
             def repl(m):
                 nonlocal sites, skipped_undefined
                 va = int(m.group(2), 16)
                 if not lo <= va < hi or iat_lo <= va < iat_hi:
                     return m.group(0)
                 name = tl_names.get(va, "g_%x" % va)
-                if re.search(r"\b%s\b" % re.escape(name), original):
-                    skipped_undefined += 1  # a parameter, local or macro of that name would capture it
-                    return m.group(0)
                 known = linked_by and all(name in link_names[t] for t in linked_by)
                 if not known and not (allow_new and linked_by and data_lo <= va < hi):
                     if "--verbose" in sys.argv:

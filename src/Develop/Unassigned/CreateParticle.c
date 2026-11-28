@@ -47,6 +47,7 @@ void __cdecl d3_UpdateBloodParticles(void);
 int __cdecl fcn_0064d3f8(void);
 
 /* ADDRESS: GOLDTL 0x0040fb80 */
+/* ADDRESS: GOLDDE 0x0040e980 */
 int* __cdecl CreateParticle(int* a1)
 {
 	Bytes4 f;

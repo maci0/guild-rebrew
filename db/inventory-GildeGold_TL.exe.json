@@ -1653,8 +1653,31 @@
   },
   {
     "va": 4253648,
-    "size": 760,
-    "name": "fcn.0040e7d0"
+    "size": 430,
+    "name": "fcn.0040e7d0",
+    "extent_history": [
+      {
+        "old_size": 760,
+        "new_size": 430,
+        "reason": "German 0x40e7d0 ends at its ret 0x40e97d (2 nop padding); 0x40e980 is a separate function (prologue push ecx/push ebx, passes 0x40e7d0 as callback), twins of GOLDTL 0x40f9d0 d3_UpdateBloodParticles (430) and 0x40fb80 CreateParticle (328)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-11-28T21:33:45.975760+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4254080,
+    "size": 328,
+    "name": "fcn.0040e980",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 328,
+        "reason": "German 0x40e7d0 ends at its ret 0x40e97d (2 nop padding); 0x40e980 is a separate function (prologue push ecx/push ebx, passes 0x40e7d0 as callback), twins of GOLDTL 0x40f9d0 d3_UpdateBloodParticles (430) and 0x40fb80 CreateParticle (328)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-11-28T21:33:47.218967+00:00"
+      }
+    ]
   },
   {
     "va": 4254416,
@@ -20561,13 +20584,23 @@
   },
   {
     "va": 5524544,
-    "size": 1707,
-    "name": "fcn.00544c40"
-  },
-  {
-    "va": 5526251,
-    "size": 277,
-    "name": "fcn.005452eb"
+    "size": 1984,
+    "name": "fcn.00544c40",
+    "extent_history": [
+      {
+        "old_size": 1707,
+        "new_size": 1984,
+        "reason": "0x5452eb has no prologue and releases 0x544c40's 0x488-byte frame; 0x544c40 branches to 0x5453bd/0x5453c6 and its switch table at 0x5453d4 lies in the tail",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-11-28T21:34:08.796793+00:00",
+        "merged": {
+          "va": 5526251,
+          "size": 277,
+          "name": "fcn.005452eb",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 5526528,
@@ -20915,13 +20948,23 @@
   },
   {
     "va": 5566224,
-    "size": 472,
-    "name": "fcn.0054ef10"
-  },
-  {
-    "va": 5566696,
-    "size": 1624,
-    "name": "fcn.0054f0e8"
+    "size": 2096,
+    "name": "fcn.0054ef10",
+    "extent_history": [
+      {
+        "old_size": 472,
+        "new_size": 2096,
+        "reason": "0x54f0e8 has no prologue and releases 0x54ef10's 0x310-byte frame; 0x54ef10 branches there at 0x54f094 (je 0x54f0e8)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-11-28T21:34:09.859082+00:00",
+        "merged": {
+          "va": 5566696,
+          "size": 1624,
+          "name": "fcn.0054f0e8",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 5568320,

@@ -957466,3 +957466,100 @@ similarity = 99.35897435897436
 status = "NEAR_MATCHING"
 writer = "test"
 measured_at = "2026-11-28T21:01:48+00:00"
+
+["GOLDDE.0x004a5190"]
+file = "src/Develop/DieGildeAddOn/game/gm_HandleDebitPercentMsg.c"
+name = "gm_HandleDebitPercentMsg"
+kind = "FUNCTION"
+symbol = "_gm_HandleDebitPercentMsg"
+size = 216
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-11-28T21:35:03+00:00"
+
+["GOLDDE.0x004a5190".verification]
+source_hash = "a570e4dbc391c9b5f39cef1dfefdb3332caba3d84d05c3dc5676842c4a168a0c"
+reference_hash = "b4a2e691556c65447cb240856c1faea2a11a77d439418c11c9a345ab6f997d05"
+reference_size = "216"
+headers_hash = "1766df44879a3e03e79ffe80cf68e036caa8426b4af2d6f04d414b06cc8b9d4a"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x4a5190"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "e8cd29fcca5c55a059067a231cdebc597cca2780d56a9ea64a84e5a2056b4f86"
+aligned_pairs = 74
+target_instructions = 74
+candidate_instructions = 74
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-28T21:35:03+00:00"
+["GOLDDE.0x0040e980"]
+file = "src/Develop/Unassigned/CreateParticle.c"
+name = "CreateParticle"
+kind = "FUNCTION"
+symbol = "_CreateParticle"
+size = 328
+status = "RELOC"
+similarity = 97.87234042553192
+updated_by = "test"
+updated_at = "2026-11-28T21:35:29+00:00"
+
+["GOLDDE.0x0040e980".verification]
+source_hash = "8bc612baf4f2b10930484891e2ecf13d955f36ea7e4c0244149637a783c1daa8"
+reference_hash = "656a65530c7c62cd1a34fec535490cb304464f47d3e4bc1c25e085a844738a61"
+reference_size = "328"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x40e980"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "847a3c75aee3a8f969929c1aaeee08f36e70fdec6cc6c7cb9926ef848a54ecae"
+aligned_pairs = 92
+target_instructions = 94
+candidate_instructions = 94
+hunks = 2
+similarity = 97.87234042553192
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-28T21:35:29+00:00"
+["GOLDDE.0x0040e7d0"]
+file = "src/Develop/Units/d3/d3_UpdateBloodParticles.c"
+name = "d3_UpdateBloodParticles"
+kind = "FUNCTION"
+symbol = "_d3_UpdateBloodParticles"
+size = 430
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-11-28T21:35:56+00:00"
+
+["GOLDDE.0x0040e7d0".verification]
+source_hash = "305e053117efd73f0608bb37d87b48c4512bf46310650049c75da45288cce5af"
+reference_hash = "bb73727e63df0c129625e95aaf6f7508ef9e5baeff2e7360db45479b2f7398bc"
+reference_size = "430"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x40e7d0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "36a397e1a2fc882e7a7ee2d0c85b18fedc71eb4048be340f40358d93668af668"
+aligned_pairs = 124
+target_instructions = 124
+candidate_instructions = 124
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-28T21:35:56+00:00"
