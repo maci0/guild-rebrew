@@ -31,8 +31,9 @@ from rebrew.metadata.functions import load_metadata
 
 ROOT = Path.cwd()
 CAST = re.compile(r"\(\s*((?:const\s+)?[A-Za-z_]\w*\s*\*+)\s*\)\s*0x([0-9a-fA-F]{6,8})\b")
+# file-scope storage definitions only: unindented, not extern/typedef/static, not a statement
 DEFINITION = re.compile(
-    r"^(?!\s*extern\b)(?!\s*typedef\b)[ \t]*[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\b\s*(\[[^\]]*\])*\s*(=|;)", re.M
+    r"^(?!(?:extern|typedef|static|return|goto|case)\b)[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\b\s*(\[[^\]]*\])*\s*(=|;)", re.M
 )
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 BASIC = re.compile(r"(?:(?:const|volatile|signed|unsigned|short|long|int|char|float|double|void)\s*)+\**\s*")
@@ -44,12 +45,12 @@ LINKS = {
 }
 
 
-def tl_data_names():
-    """English TL data globals by address, under their current names (renames replace g_<va>)."""
-    import tomllib
-    rows = tomllib.loads((ROOT / "rebrew-data.toml").read_text(encoding="utf-8"))
-    return {int(k.split(".", 1)[1], 16): r["name"] for k, r in rows.items()
-            if k.startswith("GOLDTL.") and isinstance(r, dict) and r.get("name")}
+def tl_data_names(cfg):
+    """English TL data globals by address under their current names, read through Rebrew's
+    managed reader (fragments and the configured backend included)."""
+    from rebrew.metadata.data import load_data_metadata
+    return {va: r["name"] for (module, va), r in load_data_metadata(cfg.metadata_dir).items()
+            if module == "GOLDTL" and r.get("name")}
 
 
 def defined_names(paths):
@@ -106,8 +107,8 @@ def main() -> int:
         link_files[target] = files
         link_names[target] = defined_names(list(files) + (list((ROOT / stubs).glob("*.c")) if stubs else []))
 
-    tl_names = tl_data_names()
     cfg = require_config(target="GildeGold_TL.exe", json_mode=True)
+    tl_names = tl_data_names(cfg)
     meta = load_metadata(cfg.metadata_dir)
     rows_by_def = defaultdict(list)
     for (module, va), row in meta.items():
@@ -134,12 +135,17 @@ def main() -> int:
         new_names = []
         spans = sorted(filter(None, (body_span(text, n) for n in names)), reverse=True)
         for start, end in spans:
+            original = COMMENT.sub(" ", text[start:end])
+
             def repl(m):
                 nonlocal sites, skipped_undefined
                 va = int(m.group(2), 16)
                 if not lo <= va < hi or iat_lo <= va < iat_hi:
                     return m.group(0)
                 name = tl_names.get(va, "g_%x" % va)
+                if re.search(r"\b%s\b" % re.escape(name), original):
+                    skipped_undefined += 1  # a parameter, local or macro of that name would capture it
+                    return m.group(0)
                 known = linked_by and all(name in link_names[t] for t in linked_by)
                 if not known and not (allow_new and linked_by and data_lo <= va < hi):
                     if "--verbose" in sys.argv:

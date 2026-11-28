@@ -65,10 +65,10 @@ def main():
     iat = pe.data_directory(lief.PE.DataDirectory.TYPES.IAT); iat_lo, iat_hi = lo + iat.rva, lo + iat.rva + iat.size
     if "--no-rdata" in sys.argv:  # .rdata holds compiler literal pools: see float_literals.py
         rd = next(s for s in pe.sections if s.name == ".rdata"); data_lo = lo + rd.virtual_address + rd.virtual_size
-    import tomllib
-    tl_names = {int(k.split(".", 1)[1], 16): r["name"] for k, r in
-                tomllib.loads((ROOT / "rebrew-data.toml").read_text(encoding="utf-8")).items()
-                if k.startswith("GOLDTL.") and isinstance(r, dict) and r.get("name")}  # current names
+    from rebrew.metadata.data import load_data_metadata
+    cfg = require_config(target="GildeGold_TL.exe", json_mode=True)
+    tl_names = {va: r["name"] for (mod, va), r in load_data_metadata(cfg.metadata_dir).items()
+                if mod == "GOLDTL" and r.get("name")}  # current names (managed reader)
     meta = load_metadata(require_config(target="GildeGold_TL.exe", json_mode=True).metadata_dir)
     by_def = defaultdict(list)
     for (m, va), r in meta.items():
@@ -104,6 +104,10 @@ def main():
                 v = int(m.group(1), 16)
                 if v not in base: continue
                 b = base[v]; name = tl_names.get(b, "g_%x" % b)
+                header = re.search(r"\b(?:%s)\s*\(" % "|".join(map(re.escape, names)), t[:start][-4000:])
+                scope = (t[:start][-4000:][header.start():] if header else "") + stripped
+                if re.search(r"\b%s\b" % re.escape(name), scope):
+                    continue  # a parameter, local or macro of that name would capture the reference
                 if name not in new_names: new_names.append(name)
                 rep = "(int) &%s" % name if v == b else "((int) &%s + 0x%x)" % (name, v - b)
                 # a cast in front (T*) 0x.. keeps its cast: (T*) ((int) &g + off) / (T*) &g
@@ -116,7 +120,7 @@ def main():
         if not new_names: continue
         decls = []
         for n in new_names:
-            if re.search(r"\b%s\b" % n, closure):
+            if re.search(r"^(?![ \t])[^\n;{}()]*\b%s\b\s*(\[[^\]]*\])?\s*[;=]" % re.escape(n), closure, re.M):
                 continue  # declared (or defined) somewhere in the translation unit already
             decls.append("extern char %s[];\n" % n)
         files += 1

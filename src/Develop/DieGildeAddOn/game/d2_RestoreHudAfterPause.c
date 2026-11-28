@@ -33,7 +33,7 @@ void __cdecl d2_RestoreHudAfterPause(void)
 		d2_ClearScreen();
 		d2_ReleaseOverlaySprite(p);
 #if defined(REBREW_GOLDDE)
-		g_774670 = 3; /* the German v2.06 client stores 3 here; the value is not compared anywhere */
+		g_774670 = 3; /* the German v2.06 client stores 3 here (frame-loop counter start value) */
 #else
 		g_774670 = 6;
 #endif
