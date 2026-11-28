@@ -7,6 +7,7 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00563cc0 */
+/* ADDRESS: GOLDDE 0x00549e70 */
 void __cdecl he_RunSetGebUpgrade(char* action)
 {
 	char buf[0x400];

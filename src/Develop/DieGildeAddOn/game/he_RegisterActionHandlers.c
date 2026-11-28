@@ -57,6 +57,10 @@ void __cdecl he_HandleEntlassen();
 void __cdecl he_StartBefoerdern();
 void __cdecl he_RunBefoerdern();
 void __cdecl he_RunWorkerQuitAction();
+void __cdecl he_StartWorkerQuitAction(char* h);
+void __cdecl he_StartSimPersonal(char* h);
+void __cdecl he_StartNightWatchmanAnnouncements(char* h);
+void __cdecl he_RunRouteSupervisor(char* h);
 void __cdecl he_StartWorkerStealAction();
 void __cdecl he_RunWorkerStealAction();
 void __cdecl he_InitAction0x38();
@@ -210,7 +214,7 @@ unsigned int __cdecl he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0x32, (int) he_StartBefoerdern, (int) he_RunBefoerdern)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x33, 0x5666b0, (int) he_RunWorkerQuitAction)) {
+	if (he_RegisterHandler(0x33, (int) he_StartWorkerQuitAction, (int) he_RunWorkerQuitAction)) {
 		return 1;
 	}
 	if (he_RegisterHandler(0x34, (int) he_StartWorkerStealAction, (int) he_RunWorkerStealAction)) {
@@ -222,7 +226,7 @@ unsigned int __cdecl he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0x39, (int) he_StartCaptiveReleaseOffer, (int) he_RunCaptiveReleaseOffer)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x3a, 0x566fa0, (int) he_RunDailyRoutine)) {
+	if (he_RegisterHandler(0x3a, (int) he_StartSimPersonal, (int) he_RunDailyRoutine)) {
 		return 1;
 	}
 	if (he_RegisterHandler(0x3b, (int) he_StartMarktSupervisor, (int) he_RunMarktSupervisor)) {
@@ -276,7 +280,7 @@ unsigned int __cdecl he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0x72, (int) he_AllocKillPlayer, (int) he_RunCharacterDeath)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0x73, 0x56e8e0, (int) he_RunNightWatchmanAnnouncements)) {
+	if (he_RegisterHandler(0x73, (int) he_StartNightWatchmanAnnouncements, (int) he_RunNightWatchmanAnnouncements)) {
 		return 1;
 	}
 	if (he_RegisterHandler(0x75, (int) he_InitRaubzug, (int) he_RunRaubzug)) {
@@ -295,7 +299,7 @@ unsigned int __cdecl he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0x85, (int) he_StartEvent0x85, (int) he_RunEvent0x85)) {
 		return 1;
 	}
-	if (he_RegisterHandler(0xa6, (int) he_StartTradeCartRoutes, 0x570870)) {
+	if (he_RegisterHandler(0xa6, (int) he_StartTradeCartRoutes, (int) he_RunRouteSupervisor)) {
 		return 1;
 	}
 	gm_GenerateShuffledIndices(0x1a, (int) &g_77e020);

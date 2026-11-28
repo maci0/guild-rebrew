@@ -9,6 +9,7 @@ void __cdecl cm_RequestChangeBits(int id, int a, int b, int c, int d);
 void __cdecl he_FreeAction(void* p);
 
 /* ADDRESS: GOLDTL 0x00563e90 */
+/* ADDRESS: GOLDDE 0x0054a040 */
 void __cdecl he_StartSellGebaeudeObjekt(char* action)
 {
 	void* rec;

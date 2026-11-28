@@ -9,6 +9,7 @@ void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 /* Finds a record other than the entity whose 0xac field matches the entity's,
  * flags that entity, then copies the current selection into it. */
 /* ADDRESS: GOLDTL 0x00569f70 */
+/* ADDRESS: GOLDDE 0x0054ffb0 */
 void __cdecl he_StartEinbruch(char* action)
 {
 	pos14_7f4c00* clockPtr;

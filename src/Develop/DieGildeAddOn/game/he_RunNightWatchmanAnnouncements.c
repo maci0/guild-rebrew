@@ -12,6 +12,7 @@ extern unsigned short __cdecl gm_RandomMod(int);
 /* Night-watchman action 0x73 START: due and start are now, picks a random id offset and
  * the announce hour from the table. */
 /* ADDRESS: GOLDTL 0x0056e8e0 */
+/* ADDRESS: GOLDDE 0x005548e0 */
 void __cdecl he_StartNightWatchmanAnnouncements(char* a0)
 {
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;

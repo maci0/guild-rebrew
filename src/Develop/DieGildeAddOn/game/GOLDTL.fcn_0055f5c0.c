@@ -41,6 +41,7 @@ void __cdecl io_ClearInputState(void);
 void __cdecl d2_CloseActionPopup(char*);
 
 /* ADDRESS: GOLDTL 0x0055f590 */
+/* ADDRESS: GOLDDE 0x005457a0 */
 void __cdecl he_StartEventMessagebox(char* e)
 {
     *(int*) (e + 0x70) = 0;
@@ -52,6 +53,7 @@ void __cdecl he_StartEventMessagebox(char* e)
 
 /* One stage of the event message-box tick; state lives at +0x70. */
 /* ADDRESS: GOLDTL 0x0055f5c0 */
+/* ADDRESS: GOLDDE 0x005457d0 */
 void __cdecl he_RunEventMessagebox(char* e)
 {
     char text[0x80];
