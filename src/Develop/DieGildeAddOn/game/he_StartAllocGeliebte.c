@@ -9,6 +9,7 @@ int __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00556a20 */
+/* ADDRESS: GOLDDE 0x0053cdd0 */
 void __cdecl he_StartAllocGeliebte(char* action)
 {
 	char* target;

@@ -21,6 +21,7 @@ int __cdecl gm_ExecZunftPreismanipulation(int, int*);
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
  * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
+/* ADDRESS: GOLDDE 0x0048e4b0 */
 int __cdecl ai_RunZunftPreismanipulation(int a1, char* e)
 {
 	int m[5];

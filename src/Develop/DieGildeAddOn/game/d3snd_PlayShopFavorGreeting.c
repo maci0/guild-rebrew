@@ -8,6 +8,7 @@ int __cdecl gm_CollectStockEntries(void *, void *, int);
 void __cdecl d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c3800 */
+/* ADDRESS: GOLDDE 0x004b12b0 */
 void __cdecl d3snd_PlayShopFavorGreeting(void *arg)
 {
 	int flag;

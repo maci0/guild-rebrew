@@ -831761,7 +831761,7 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:56+00:00"
 
 ["GOLDDE.0x0048e500".verification]
-source_hash = "3ca608a8dc0042e36ed31236e5aaa06a78b11941a938a97afc957f6056ae69b6"
+source_hash = "6434c27c166add867ec3b67b2fe545d18ec6d8173c7ff210755fdfdc9b522faf"
 reference_hash = "0b6a10d1529159c9407d219aed77e853af895f177c9cfd58257adb6dd57bc136"
 reference_size = "344"
 headers_hash = "b4cf898b1ed8d407942d6fa8cb8c9984ae8d9d65226c6cdd26b5a9b98a8b64ea"
@@ -831772,15 +831772,15 @@ module = "GOLDDE"
 va = "0x48e500"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "e069a6e11b5007ff7be323a7fc88fbe8412f77ce4460f3c29e59697d9167a4e5"
+input_hash = "41683ddc7e2917798ecc629db3e5502384ed03c673c11294bb80db4ac48ee763"
 aligned_pairs = 133
 target_instructions = 135
 candidate_instructions = 135
 hunks = 2
 similarity = 98.51851851851852
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:56+00:00"
+writer = "test"
+measured_at = "2026-11-28T17:52:31+00:00"
 ["GOLDDE.0x0048ed00"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartZunftLevel3.c"
 name = "ai_StartZunftLevel3"
@@ -955211,3 +955211,139 @@ similarity = 100.0
 status = "NEAR_MATCHING"
 writer = "test"
 measured_at = "2026-11-28T17:49:46+00:00"
+
+["GOLDDE.0x0048e4b0"]
+file = "src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c"
+name = "ai_RunZunftPreismanipulation"
+kind = "FUNCTION"
+symbol = "_ai_RunZunftPreismanipulation"
+size = 67
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-11-28T17:52:31+00:00"
+
+["GOLDDE.0x0048e4b0".verification]
+source_hash = "6434c27c166add867ec3b67b2fe545d18ec6d8173c7ff210755fdfdc9b522faf"
+reference_hash = "39170552eefb347148ccfba96694aee041d3a4271dd1a2883a293f2b0b7ca372"
+reference_size = "67"
+headers_hash = "b4cf898b1ed8d407942d6fa8cb8c9984ae8d9d65226c6cdd26b5a9b98a8b64ea"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x48e4b0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "8546f91ed526fc72b27ca9043c3a61691a3c00224b1592f32c6cc6629de9e61b"
+aligned_pairs = 21
+target_instructions = 21
+candidate_instructions = 21
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-28T17:52:31+00:00"
+["GOLDDE.0x004b12b0"]
+file = "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c"
+name = "d3snd_PlayShopFavorGreeting"
+kind = "FUNCTION"
+symbol = "_d3snd_PlayShopFavorGreeting"
+size = 417
+
+["GOLDDE.0x00537dd0"]
+file = "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c"
+name = "he_RunApTraitAction"
+kind = "FUNCTION"
+symbol = "_he_RunApTraitAction"
+size = 510
+status = "RELOC"
+similarity = 96.27329192546584
+updated_by = "test"
+updated_at = "2026-11-28T17:53:15+00:00"
+
+["GOLDDE.0x00537dd0".verification]
+source_hash = "3152a727c8aaf9d91bdbecf5ebb5a751e3ee3331040cdb0a0f94c98f9225273a"
+reference_hash = "4d9962e395eb06efd513a7beda62b4ad089dd9ee3fac9a716745a44515690bcc"
+reference_size = "510"
+headers_hash = "ddc8e783144d9c52882633524f58551cd0dd09e8d34c8e906c96eb4c80493b15"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x537dd0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "e912488c1f4bd8705a6bde9d2d8d7f2eafe624abf4b22fe3c9be0f4376a48576"
+aligned_pairs = 155
+target_instructions = 161
+candidate_instructions = 161
+hunks = 6
+similarity = 96.27329192546584
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-28T17:53:15+00:00"
+["GOLDDE.0x0053cdd0"]
+file = "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c"
+name = "he_StartAllocGeliebte"
+kind = "FUNCTION"
+symbol = "_he_StartAllocGeliebte"
+size = 275
+status = "RELOC"
+similarity = 95.23809523809523
+updated_by = "test"
+updated_at = "2026-11-28T17:53:45+00:00"
+
+["GOLDDE.0x0053cdd0".verification]
+source_hash = "c0c8220a52bf252ecb0ca828d4959991bda7d7b59cf387e43b260a85a0b0b21f"
+reference_hash = "d81508d679e8ee114fb875c7f1d3b08795636be9aa6620462758abf96c282e6b"
+reference_size = "275"
+headers_hash = "f93af12ff41f7c9954776e2706f9e8a0e2d73b880940daf8623b566c8c85171b"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x53cdd0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "486bcecd2bac66568e02c5d96156add55415898ca4660eb1e3f8c0d39600f2cd"
+aligned_pairs = 80
+target_instructions = 84
+candidate_instructions = 84
+hunks = 4
+similarity = 95.23809523809523
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-28T17:53:45+00:00"
+["GOLDDE.0x005326e0"]
+file = "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c"
+name = "he_StartPamphlet"
+kind = "FUNCTION"
+symbol = "_he_StartPamphlet"
+size = 691
+status = "NEAR_MATCHING"
+similarity = 94.11764705882352
+updated_by = "test"
+updated_at = "2026-11-28T17:54:11+00:00"
+
+["GOLDDE.0x005326e0".verification]
+source_hash = "b67cfa7f6ca3bc3aed9e2d6ddffe7c861340d7caf6ceab5fc60fb99515761e6f"
+reference_hash = "e982395385ce929e13db3ca2d19720fa4feea9b912547a61d3d4ff2d498f0a4d"
+reference_size = "691"
+headers_hash = "677bf40f6b9d9f8477588575d9d206407881f58381de63bec2ebc50395bc65b4"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x5326e0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "a3445265daa47fe9e2637ce8e0dea10043bed6e4676512aeded2b116868ec275"
+aligned_pairs = 192
+target_instructions = 204
+candidate_instructions = 204
+hunks = 12
+similarity = 94.11764705882352
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-11-28T17:54:11+00:00"

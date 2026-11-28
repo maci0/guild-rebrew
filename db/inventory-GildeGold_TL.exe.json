@@ -11787,8 +11787,31 @@
   },
   {
     "va": 4919456,
-    "size": 960,
-    "name": "fcn.004b10a0"
+    "size": 526,
+    "name": "fcn.004b10a0",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 526,
+        "reason": "Row contained two functions: d3snd_PlayShopFavorGreeting starts at 0x4b12b0 (call target in German twins that measure EXACT/RELOC, scripts/de_callee_pairs.py); the code before it ends in ret and NOP alignment",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-11-28T17:55:15.999234+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4919984,
+    "size": 432,
+    "name": "fcn.004b12b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 432,
+        "reason": "Row contained two functions: d3snd_PlayShopFavorGreeting starts at 0x4b12b0 (call target in German twins that measure EXACT/RELOC, scripts/de_callee_pairs.py); the code before it ends in ret and NOP alignment; extent up to the next row",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-11-28T17:55:17.121700+00:00"
+      }
+    ]
   },
   {
     "va": 4920416,

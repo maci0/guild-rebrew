@@ -57,11 +57,15 @@ def pairs(maps):
     )
     out: dict[int, int] = {}
     used: set[int] = set()
+    exclude = ROOT / "docs/de/map-exclude.csv"  # pairs bound once, measured, and deliberately left unbound
+    if exclude.exists():
+        for row in csv.DictReader(open(exclude, encoding="utf-8")):
+            out[int(row["en_va"], 16)] = None; used.add(int(row["de_va"], 16))
     for _, _, en, de in ranked:
         if en not in out and de not in used:
             out[en] = de
             used.add(de)
-    return out
+    return {en: de for en, de in out.items() if de is not None}
 
 
 def main() -> int:
