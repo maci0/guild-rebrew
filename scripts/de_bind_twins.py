@@ -29,7 +29,7 @@ MODES = {
                    maps=["docs/de/map-en-de.csv", "docs/de/map-en-de-aligned.csv", "docs/de/map-en-de-native.csv",
                          "docs/de/map-en-de-sig.csv", "docs/de/map-en-de-measured.csv",
                          "docs/de/map-en-de-gapmnem.csv", "docs/de/map-en-de-callee.csv",
-                         "docs/de/map-en-de-global.csv"]),
+                         "docs/de/map-en-de-global.csv", "docs/de/map-en-de-review.csv"]),
     "server": dict(target="server_de.dll", en="SERVER", de="SERVERDE",
                    maps=["docs/de/map-server-en-de.csv", "docs/de/map-server-en-de-native.csv",
                          "docs/de/map-server-en-de-callee.csv", "docs/de/map-server-en-de-review.csv"]),

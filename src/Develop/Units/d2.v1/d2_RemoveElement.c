@@ -5,6 +5,7 @@ void __cdecl d2_DestroyElement(int slot);
 #endif
 
 /* ADDRESS: GOLDTL 0x00469880 */
+/* ADDRESS: GOLDDE 0x0045d1a0 */
 void __cdecl d2_RemoveElement(int slot)
 {
 #ifdef REBREW_GOLD
