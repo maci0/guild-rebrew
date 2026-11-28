@@ -23,6 +23,7 @@ extern int d2_BlackTexture;
 extern int d2_ZOrderStack;
 extern FILE* g_772564;
 #include "Develop/Units/d2.v1/d2_surface.h"
+#include "Develop/Units/d2.v1/d2_capacity.h"
 extern int d2_DirtyRectBuffers;
 extern int d2_RedrawInfo1;
 extern int d2_RedrawInfo2;
@@ -69,7 +70,7 @@ void __cdecl vfs_ShutdownResources(void)
 	do {
 		d2_DestroyElement(i);
 		i++;
-	} while (i < 0x3ff);
+	} while (i < d2_ELEMENT_CAPACITY - 1);
 	for (i = 0; i < 0x800; i++) {
 		entry = (VfsEntry*) (d2_FileObjTable + i * 0x54);
 		if (entry->data != 0 && entry->size != 0) {

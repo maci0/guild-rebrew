@@ -2,8 +2,10 @@
 #define CAMERA_HELPER_LIST 0x5fb5b0
 #define CAMERA_HELPER_CALLBACK 0x43b670
 #else
-#define CAMERA_HELPER_LIST 0x67a370
-#define CAMERA_HELPER_CALLBACK 0x438a80
+extern int d3_ActiveScene;
+char __cdecl d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
+#define CAMERA_HELPER_LIST &d3_ActiveScene
+#define CAMERA_HELPER_CALLBACK (int) d3_InvalidateNodeRenderCacheCallback
 #endif
 
 void __cdecl d3_VisitSceneObjects(int, int, int, int, int);

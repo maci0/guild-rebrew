@@ -41,6 +41,7 @@ extern int d2_ScreenSurface;
 extern void* g_6b5de0;
 extern int g_67dab8;
 #include "Develop/Units/d2.v1/d2_surface.h"
+#include "Develop/Units/d2.v1/d2_capacity.h"
 extern char* d2_BlackTexture;
 extern int g_67d390;
 extern int g_67d394;
@@ -115,13 +116,13 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	int j;
 
 	g_1015ce0 = 0;
-	d2_ZOrderStack = (void**) m_alloc(0x1000, s_67d768);
-	d2_Controls = (char*) m_alloc(0xbd000, s_67d760);
+	d2_ZOrderStack = (void**) m_alloc(d2_ELEMENT_CAPACITY * 4, s_67d768);
+	d2_Controls = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x2f4, s_67d760);
 	d2_FileObjTable = (char*) m_alloc(0x2a000, s_67d754);
-	d2_DirtyRectBuffers = (char*) m_alloc(0x4000, s_67d740);
-	d2_RedrawInfo1 = (char*) m_alloc(0x4000, s_67d72c);
-	d2_RedrawInfo2 = (char*) m_alloc(0x4000, s_67d718);
-	d2_DirtyRects = (char*) m_alloc(0x5000, s_67d700);
+	d2_DirtyRectBuffers = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d740);
+	d2_RedrawInfo1 = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d72c);
+	d2_RedrawInfo2 = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d718);
+	d2_DirtyRects = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x14, s_67d700);
 	g_67dac0 = g_14ce798;
 	if (!(g_14ce798 < g_14ce79c)) {
 		g_67dac0 = g_14ce79c;
@@ -147,7 +148,7 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	for (i = 0; i < 0x60; i++) {
 		*(int*) (d2_Windows + i * 0x3cc) = i;
 	}
-	for (i = 0; i < 0x400; i++) {
+	for (i = 0; i < d2_ELEMENT_CAPACITY; i++) {
 		*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[i]) = i;
 	}
 	if (g_772564) {

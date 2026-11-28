@@ -125,7 +125,11 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 	found.cd_lo = gm_TargetPersonTypeMask;
 	found.cd_hi = g_66601c;
 	found.a = 0;
+#if defined(REBREW_GOLDDE)
+	io_FormatTextBuffer(name, 0x1ddc); /* the German v2.06 client has its own text id here */
+#else
 	io_FormatTextBuffer(name, 0x9b);
+#endif
 	rec = d2_RunCityScrollMapDialog(1, (int*) &found, name, 0, 0);
 	if (rec == 0)
 		return 0;

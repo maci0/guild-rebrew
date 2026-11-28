@@ -32,7 +32,11 @@ void __cdecl d2_RestoreHudAfterPause(void)
 	if (g_774954 != 0) {
 		d2_ClearScreen();
 		d2_ReleaseOverlaySprite(p);
+#if defined(REBREW_GOLDDE)
+		g_774670 = 3; /* the German v2.06 client stores 3 here; the value is not compared anywhere */
+#else
 		g_774670 = 6;
+#endif
 		return;
 	}
 	((Rect*)&g_1040480)->right = ((Rect*)&g_6a3764)->right;

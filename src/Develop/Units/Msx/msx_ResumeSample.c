@@ -1,3 +1,4 @@
+__declspec(dllimport) void __stdcall AIL_resume_sample(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl msx_FindSampleHandleIndex(int a);
 
@@ -9,7 +10,7 @@ int __cdecl msx_ResumeSample(int a)
 
     if (msx_Initialized != 0) {
         if (msx_FindSampleHandleIndex(a) >= 0) {
-            (*(void (__stdcall **)(int)) 0x6623cc)(a);
+            AIL_resume_sample(a);
         } else {
             r = -1;
         }
