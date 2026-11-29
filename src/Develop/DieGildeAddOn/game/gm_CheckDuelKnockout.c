@@ -8,7 +8,7 @@ typedef struct {
 extern blk19 str_bewegung_zu_boden_sinken;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-double __cdecl gm_GetEntityHealthRatio(char*);
+float __cdecl gm_GetEntityHealthRatio(char*);
 void __cdecl d3_SpawnBlutEffect(char*, int, float, float, float, float);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);

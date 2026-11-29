@@ -121,10 +121,7 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* a)
 {
 }
 
-int __cdecl gs_FormatStraftatTextHigh(int a, int s, int c)
-{
-	return 0;
-}
+
 
 int __cdecl ls_LoadNetworkSaveHeader(void)
 {

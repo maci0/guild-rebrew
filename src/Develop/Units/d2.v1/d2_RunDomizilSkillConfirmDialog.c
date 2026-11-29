@@ -39,7 +39,7 @@ extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl he_GetActionProgress(char*, int*, int*, int);
+int __cdecl he_GetActionProgress(char*, int*, float*, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -65,7 +65,7 @@ int __cdecl d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 	int ok;
 
 	ok = 1;
-	if (he_GetActionProgress(entity, &item_idx, &unused_b, 0) != 0) {
+	if (he_GetActionProgress(entity, &item_idx, (float*) &unused_b, 0) != 0) {
 		ok = 0;
 	}
 	if (kind == 3) {

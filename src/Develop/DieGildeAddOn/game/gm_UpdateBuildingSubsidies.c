@@ -12,7 +12,7 @@ int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char b);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl gm_AccumulateTyped2(char* rec);
 void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-float __cdecl gm_ApplyEntityHealthDelta(int a, int b);
+float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
 
 /* ADDRESS: GOLDTL 0x004fcc20 */

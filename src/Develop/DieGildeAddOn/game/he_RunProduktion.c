@@ -23,7 +23,7 @@ int __cdecl gm_CalcElapsedWorkMinutes(pos14_7f4c00* a, pos14_7f4c00* b, int modu
 int __cdecl gm_GetBuildingTechEffect(unsigned char* objekt, int art, int modus);
 void __cdecl cm_RequestCopyEntityData(int besitzer, int objekt, int menge, int modus);
 char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_GetEntityHealthRatio(void* objekt);
+float __cdecl gm_GetEntityHealthRatio(char* objekt);
 float __cdecl ahm_CalcRecipeProductivityBonus(char* objekt, int ware);
 int __cdecl gm_HasActiveSpecialObject(char* objekt, int id);
 int __cdecl gm_HasActiveSpecialObjectOnEntity(char* objekt, int id);

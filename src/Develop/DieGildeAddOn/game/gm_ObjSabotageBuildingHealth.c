@@ -49,7 +49,7 @@ unsigned char* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 float __cdecl gm_RandomFloat01(void);
-float __cdecl gm_ApplyEntityHealthDelta(int, int);
+float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 void __cdecl d2_ShowUseObjDialog(char*);

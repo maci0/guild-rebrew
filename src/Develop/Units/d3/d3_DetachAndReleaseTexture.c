@@ -1,5 +1,20 @@
 
 
+#if defined(REBREW_GOLD)
+// SIZE 0x80
+typedef struct Tex {
+	char name[0x40];
+	int refs;
+	int parent;
+	char pad48[8];
+	int id;
+	char pad54[8];
+	void* handle;
+	char pad60[0x10];
+	unsigned char x5c;
+	char pad71[0xf];
+} Tex;
+#else
 // SIZE 0x70
 typedef struct Tex {
 	char name[0x40];
@@ -13,6 +28,7 @@ typedef struct Tex {
 	unsigned char x5c;
 	char pad5d[0x13];
 } Tex;
+#endif
 
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;

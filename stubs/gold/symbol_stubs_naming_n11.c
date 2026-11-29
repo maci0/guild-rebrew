@@ -145,9 +145,7 @@ void __cdecl evt_ClearScriptFlowState(void)
 {
 }
 
-void __cdecl evt_InvokeExternalCommand(char* a)
-{
-}
+
 
 void __cdecl evt_SetScriptFlowState1(void)
 {

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_ClearWindowChildren(int, int);
+int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddElementToWindow(int, int, int, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);

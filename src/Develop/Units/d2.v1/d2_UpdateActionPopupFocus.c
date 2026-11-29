@@ -64,7 +64,11 @@ void __cdecl d2_UpdateActionPopupFocus(void)
 			}
 			/* literal address: c2 must assume it may alias the slot read below,
 			 * which schedules the store ahead of the load as the original does */
+#if defined(REBREW_GOLDDE)
+			*(struct slot**) 0x71db04 = &((struct slot*)g_77e8c0)[i];
+#else
 			*(struct slot**) 0x7749e4 = &((struct slot*)g_77e8c0)[i];
+#endif
 			d2_SetFormVisibility(((struct slot*)g_77e8c0)[i].dlg, 1);
 			d2_BringFormToFront((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg);
 			o = (*(struct slot**)&tp_d2_ActiveHudSlot)->obj;

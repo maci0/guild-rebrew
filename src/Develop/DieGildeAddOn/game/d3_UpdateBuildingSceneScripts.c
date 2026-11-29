@@ -5,6 +5,10 @@
 #include "Develop/client_types.h"
 extern char* sv_SelectedBuilding;
 #include "game_data.h"
+#ifdef REBREW_GOLD
+extern volatile int gm_GameTicks;
+extern char* lpObjektePROT;
+#endif
 typedef struct JobProto { unsigned char kind; unsigned char rest[0x24c]; } JobProto;
 extern char gm_EntityIdField[];
 extern unsigned int g_6a2520;

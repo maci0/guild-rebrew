@@ -48,6 +48,12 @@ void __cdecl d2_ClearAndScrollSubform(int, int, int);
 void __cdecl d2_ClearTabGroups(void);
 void __cdecl d2_UpdateMatchAttitudeBars(int, int, void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+#define D2_TAB_WIN_IDLE(w) (*(int*) ((char*)&((GuiWin*)d2_Windows)[(w)] + 0x250) == 0)
+#else
+#define D2_TAB_WIN_IDLE(w) (*(int*) &((D2_WIN*)d2_Windows)[(w)].pad3c[0x224] == 0)
+#endif
+
 /* ADDRESS: GOLDTL 0x005ccca0 */
 /* ADDRESS: GOLDDE 0x005ae730 */
 int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
@@ -258,19 +264,10 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 					}
 				}
 			}
-#if defined(REBREW_GOLD)
-		} else if (time0 <= gm_GameTicks &&
-				*(int*) ((char*)&((GuiWin*)d2_Windows)[win] + 0x250) == 0) {
+		} else if (time0 <= gm_GameTicks && D2_TAB_WIN_IDLE(win)) {
 			state = 3;
 			time0 = gm_GameTicks + 0xd8;
 		}
-#else
-		} else if (time0 <= gm_GameTicks &&
-				*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x224] == 0) {
-			state = 3;
-			time0 = gm_GameTicks + 0xd8;
-		}
-#endif
 	after:
 		if (main_RunFrameLoop((void*) d2_ShowTabbedSelectionDialog, 0x657c7) == 0) {
 			break;

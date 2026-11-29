@@ -269,7 +269,7 @@ int __cdecl gm_GetRangeStatId(int, int);
 int __cdecl cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 int __cdecl amt_ApplyForOffice(char* a0, int a1);
 int __cdecl ai_CompareOfficeCandidates(unsigned short*, unsigned short*, unsigned short*, int*);
-int __cdecl ai_SelectOfficeCandidate(unsigned char, unsigned short*, int*, int*);
+int __cdecl ai_SelectOfficeCandidate(int, unsigned short*, int*, int*);
 void __cdecl amt_ResolveOfficeApplications(int, int, OFFICE_SLOT*);
 void __cdecl amt_FillOffice0x1c0x1dFromRichest(void);
 void __cdecl amt_FillOffice0x22FromRichest(void);
@@ -2925,7 +2925,7 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 				ent = gm_LookupEntityRecordById(list[k].mplayerid);
 				if (ent != 0 && amt_IsNextOfficeStep(ent, p->mamt) != 0
 				    && *(unsigned char*) (ent + 0x1b1) <= 0) {
-					work.score[k] = ai_SelectOfficeCandidate(p->id,
+					work.score[k] = ai_SelectOfficeCandidate((unsigned char) p->id,
 					    (unsigned short*) ent, work.ids, &work.relation);
 				}
 			}

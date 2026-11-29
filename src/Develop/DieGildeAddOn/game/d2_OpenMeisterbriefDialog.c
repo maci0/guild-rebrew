@@ -26,7 +26,7 @@ int __cdecl gm_CheckStatLevel(int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
 void __cdecl d2_ConfirmMeisterbrief(unsigned char*, int);
-void __cdecl d2_RunProdSettingsDialog(unsigned char*, void*);
+void __cdecl d2_RunProdSettingsDialog(int, unsigned short*);
 void __cdecl d2_ShowMeisterbriefDialog(unsigned char*);
 void __cdecl d2_ShowMeisterbriefPendingDialog(unsigned char*);
 void __cdecl d3_EndCameraAndUiMode(void);
@@ -79,7 +79,7 @@ void __cdecl d2_OpenMeisterbriefDialog(unsigned char* obj)
 		d2_ConfirmMeisterbrief(obj, mode);
 		break;
 	case 0x30:
-		d2_RunProdSettingsDialog(obj, x);
+		d2_RunProdSettingsDialog((int) obj, (unsigned short*) x);
 		break;
 	case 0x40:
 		d2_ShowMeisterbriefDialog(obj);

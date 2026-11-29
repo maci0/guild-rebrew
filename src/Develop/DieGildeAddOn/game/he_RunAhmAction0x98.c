@@ -13,7 +13,7 @@ unsigned short __cdecl gm_RandomMod(int);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl ahm_SendSetFloatValue(char*, float);
 int __cdecl cm_SendSetHE(int, char*);
-int __cdecl he_GetActionProgress(char*, int*, int*, int);
+int __cdecl he_GetActionProgress(char*, int*, float*, int);
 void __cdecl he_TriggerAhmLabEvent(char*, char*, char*, int);
 void __cdecl he_FreeAction(char*);
 
@@ -52,7 +52,7 @@ void __cdecl he_RunAhmAction0x98(char* e)
 		cm_SendSetHE(0, e);
 		return;
 	}
-	s = he_GetActionProgress(*(char**) (o + 0x16c), &b, &a, 1);
+	s = he_GetActionProgress(*(char**) (o + 0x16c), &b, (float*) &a, 1);
 	if ((gm_RandomFloat01() + 1.0f) * 0.25f > *(float*) (sp + 4)) {
 		he_TriggerAhmLabEvent(o, e, *(char**) (o + 0x16c), s);
 		cm_SendSetHE(0, e);

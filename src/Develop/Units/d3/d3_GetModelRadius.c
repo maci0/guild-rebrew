@@ -8,5 +8,9 @@ float __cdecl d3_GetModelRadius(int unused, char* node)
 			return *(float*) (*(int*) (node + 0x318) + 0x1d4);
 		}
 	}
+#if defined(REBREW_GOLDDE)
+	return *(float*) 0x6157c8;
+#else
 	return *(float*) 0x6628a8;
+#endif
 }

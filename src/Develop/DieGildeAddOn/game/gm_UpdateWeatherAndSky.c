@@ -89,7 +89,7 @@ void __cdecl d3_SetRainEffectOptions(int*, int, ...);
 
 /* ADDRESS: GOLDTL 0x0052a3a0 */
 /* ADDRESS: GOLDDE 0x005135b0 */
-void __cdecl gm_UpdateWeatherAndSky(GAME_TIMESTAMP* now, int flag)
+void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 {
 	char buf[12];
 	float step;
@@ -205,7 +205,7 @@ void __cdecl gm_UpdateWeatherAndSky(GAME_TIMESTAMP* now, int flag)
 	d3_SelectSceneContext(player, 1);
 	g_7e4380 = -100;
 	g_7746fc = 0;
-	d3_UpdateDaylightPhase(now);
+	d3_UpdateDaylightPhase((GAME_TIMESTAMP*) now);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_7e43a8[400];

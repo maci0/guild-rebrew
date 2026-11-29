@@ -30,7 +30,7 @@ int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl gm_MapEntityToCategorySlot(int);
 void __cdecl d2_AddDisplayCounter(int, int);
-float __cdecl gm_GetEntityHealthRatio(int);
+float __cdecl gm_GetEntityHealthRatio(char*);
 
 /* ADDRESS: GOLDTL 0x005c6a10 */
 /* ADDRESS: GOLDDE 0x005a8c90 */
@@ -83,7 +83,7 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 		}
 		d2_CurrentWindowId = d2_TrainingRows[i].window;
 		io_AppendText(0x6ac790, *(unsigned short*) d2_TrainingRows[i].entity,
-			(int) (gm_GetEntityHealthRatio(d2_TrainingRows[i].entity) * 100.0));
+			(int) (gm_GetEntityHealthRatio((char*) d2_TrainingRows[i].entity) * 100.0));
 		io_AppendText(0x16ac);
 		d2_DrawSegmentedBar(0x50, 0x16, *(unsigned char*) (d2_TrainingRows[i].entity + 0x83), 0x4f1);
 		io_AppendText(0x16ad);

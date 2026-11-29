@@ -61,7 +61,7 @@ void __cdecl cut_RunTurnRound(unsigned int* a0, int a1);
 int __cdecl gm_FindPlayerById(int a1);
 int __cdecl gm_NextCyclicShuffledIndex(int v);
 float __cdecl gm_GetEntityHealthRatio(char* p);
-float __cdecl gm_ApplyEntityHealthDelta(int a, int b);
+float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 int __cdecl cut_RandMod(int n);
 void __cdecl cut_PlayDuelIntroMove(char* a, char* b, char* c);
 int __cdecl srv_GetEntityOfficeSlot(char* ent, int* role, int* slot);

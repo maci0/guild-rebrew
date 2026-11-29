@@ -17,7 +17,7 @@ int __cdecl GetSampleBankHandle();
 int __cdecl GetSampleHandle();
 int __cdecl SpeechQueued();
 int __cdecl WaitForSample();
-void __cdecl evt_ImportCommand(const char*, void*, ...);
+int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 void __cdecl evt_RegisterVariable(const char*, void*, ...);
 
 

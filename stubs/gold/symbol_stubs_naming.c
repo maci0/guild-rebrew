@@ -47,18 +47,12 @@ void __cdecl gm_CollectPopulationStats(void)
 {
 }
 
-int __cdecl gm_PickRandomOrNearestBuilding(char* e, int k)
-{
-	return 0;
-}
+
 
 int __cdecl gm_SumQueryEntryValues(int a0, unsigned char a1)
 {
 	return 0;
 }
 
-int __cdecl he_GetActionProgress(char* a, int* b, int* c, int d)
-{
-	return 0;
-}
+
 

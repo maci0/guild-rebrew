@@ -436,10 +436,7 @@ void __cdecl ob_HandleBepflanzung(char* a)
 {
 }
 
-int __cdecl ob_TransportFromLager(int a, int b, int c, int d, int e, float f, int g, int h)
-{
-	return 0;
-}
+
 
 
 

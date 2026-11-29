@@ -33,7 +33,7 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-int __cdecl he_GetActionProgress(char*, int*, int*, int);
+int __cdecl he_GetActionProgress(char*, int*, float*, int);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_SendCopyEntityData(Msg*);
 
@@ -44,7 +44,7 @@ int __cdecl he_SendEvent096(char* e, int* list, int idx)
 	int y;
 	Msg msg;
 
-	if (he_GetActionProgress(e, &x, &y, 0) != 0) {
+	if (he_GetActionProgress(e, &x, (float*) &y, 0) != 0) {
 		return 0;
 	}
 	memset(&msg, 0, sizeof(msg));

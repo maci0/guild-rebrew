@@ -1,10 +1,10 @@
 
 
 
-void __cdecl d3_ApplyLobbySceneUpdate(void);
+int __cdecl d3_ApplyLobbySceneUpdate(char* rec, char* out);
 
 /* ADDRESS: GOLDDE 0x004bb160 */
-void __cdecl lb_DispatchLobbyCommand(void)
+int __cdecl lb_DispatchLobbyCommand(char* rec, char* out)
 {
-	d3_ApplyLobbySceneUpdate();
+	return d3_ApplyLobbySceneUpdate(rec, out);
 }

@@ -684,3 +684,60 @@ impl = ""
 # Gold callers of the client disc check (main_RunGameLoop.c, gm_RunRoundUpdate.c alias gm_CheckRoundDisc); the TL and German body CheckGameDisc.c returns 1.
 [specials.CheckGameDisc]
 impl = "int __cdecl CheckGameDisc(void) { return 1; }"
+
+[specials.evt_ImportCommand]
+impl = ""
+
+[specials.ai_EvaluateMeister]
+impl = ""
+
+[specials.ch_AttachTransport]
+impl = ""
+
+[specials.d2_ClearWindowChildren]
+impl = ""
+
+[specials.d2_ShowBlutracheDialog]
+impl = ""
+
+[specials.d2_ShowTabbedSelectionDialog]
+impl = ""
+
+[specials.evt_ReadToken]
+impl = ""
+
+[specials.ob_TransportFromLager]
+impl = ""
+
+[specials.ahm_RequestApplyColorComponent]
+impl = ""
+
+[specials.he_ApplyBuildingAura]
+impl = ""
+
+[specials.gm_PickRandomOrNearestBuilding]
+impl = ""
+
+[specials.he_GetActionProgress]
+impl = ""
+
+[specials.gs_FormatStraftatTextHigh]
+impl = ""
+
+[specials.evt_InvokeExternalCommand]
+impl = ""
+
+[specials.d2_RunProdSettingsDialog]
+impl = ""
+
+[specials.gm_ApplyEntityHealthDelta]
+impl = ""
+
+[specials.gm_IsEntityHomeInLocalShard]
+impl = ""
+
+[specials.gm_LoadCityIniData]
+impl = ""
+
+[specials.d3_ApplyLobbySceneUpdate]
+impl = ""

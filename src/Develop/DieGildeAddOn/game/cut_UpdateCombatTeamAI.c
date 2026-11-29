@@ -7,7 +7,7 @@ char* __cdecl d3_FindNearestEscapeNode(char* s);
 int __cdecl d3_TransformPoint(char* a, char* b, void* c);
 char __cdecl d3sm_3D2SuperMap(int a, void* b, void* c, void* d, void* e);
 int __cdecl cm_SendUpdateCutsceneEntitySlot(int a, void* b);
-double __cdecl gm_GetEntityHealthRatio(char* s);
+float __cdecl gm_GetEntityHealthRatio(char* s);
 int __cdecl fcn_0064d228(float v);
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 

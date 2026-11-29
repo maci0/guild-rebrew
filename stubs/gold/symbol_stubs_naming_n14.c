@@ -159,9 +159,7 @@ void __cdecl d2_UpdateFloatingStatTexts(void)
 {
 }
 
-void __cdecl d3_ApplyLobbySceneUpdate(void)
-{
-}
+
 
 char __cdecl d3_CollectActiveMeshObjects(char* a, char* b)
 {

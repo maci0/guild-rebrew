@@ -29,7 +29,7 @@ struct stack_4291c0 {
 extern int g_6b7ec4;
 extern char* evt_MemberScopeScript;
 
-void __cdecl evt_ReadToken(int lex, struct tok_4291c0* t);
+void __cdecl evt_ReadToken(char* pos, void* t);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 void __cdecl evt_RequestScriptExit(char* g);
 int __cdecl evt_PopCallFrame(char* g);
@@ -61,7 +61,7 @@ int __cdecl evt_ExecuteStatements(char* g)
 
 	g_6b7ec4 = 0;
 	do {
-		evt_ReadToken(*(int*) (g + 0x118), &t);
+		evt_ReadToken(*(char**) (g + 0x118), &t);
 		if (t.type == 1) {
 			(*(int*)&evt_MemberScopeScript) = 0;
 			if (t.u.num == 9) {

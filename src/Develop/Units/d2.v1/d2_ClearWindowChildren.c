@@ -14,12 +14,44 @@ extern char* d2_Controls;
 
 void __cdecl d2_DestroyElement(int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#endif
+
 /* ADDRESS: GOLDTL 0x0046f2c0 */
 /* ADDRESS: GOLDDE 0x00462850 */
 int __cdecl d2_ClearWindowChildren(int win, int keep)
 {
 	int i;
 
+#if defined(REBREW_GOLD)
+	if (win > 0x60) {
+		return 0;
+	}
+	if (!((GOLD_GUI_WINDOW*) d2_Windows)[win].active) {
+		return 0;
+	}
+	for (i = ((GOLD_GUI_WINDOW*) d2_Windows)[win].count - 1; i >= 0; i--) {
+		if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[0]) {
+			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[0] = -1;
+		} else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[1]) {
+			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[1] = -1;
+		} else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2]) {
+			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2] = -1;
+		}
+		if (g_00f8f080[((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]].kind != 0x40 || keep) {
+			d2_DestroyElement(((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]);
+		}
+	}
+	if (*(char**) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_02c[0]) {
+		(*(char**) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_02c[0])[0] = 0;
+	}
+	((GOLD_GUI_WINDOW*) d2_Windows)[win].scroll = 0;
+	((GOLD_GUI_WINDOW*) d2_Windows)[win].limit = 0;
+	*(int*) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_24c[4] = 0;
+	*(int*) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_24c[0] = 0;
+	return 1;
+#else
 	if (win > 0x60) {
 		return 0;
 	}
@@ -45,4 +77,5 @@ int __cdecl d2_ClearWindowChildren(int win, int keep)
 	*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x21c] = 0;
 	*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x218] = 0;
 	return 1;
+#endif
 }

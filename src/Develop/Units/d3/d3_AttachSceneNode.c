@@ -1,5 +1,9 @@
 typedef struct Node {
+#ifdef REBREW_GOLD
+	char pad0[0x1f0];
+#else
 	char pad0[0x1f4];
+#endif
 	struct Node* next;
 	struct Node* prev;
 	struct Node* parent;

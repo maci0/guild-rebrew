@@ -121,7 +121,11 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, stage);
+#ifdef REBREW_GOLD
+	timer1 = d2_AddWindowValueGauge((*(short*) (d2_CurrentWindow + 8) - 300) / 2, 10, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+#else
 	timer1 = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 300) / 2, 10, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+#endif
 	d2_SetElementValue(timer1, 0, 100, 0);
 	d2_SetForm(dlg, 2);
 	timer2 = d2_AddWindowValueGauge(0x57, 7, 200, 0, 100, 0x7b, 2, d2_CurrentWindowId);

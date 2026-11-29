@@ -13,7 +13,7 @@ extern unsigned char* lpGebaeudePROT;
 
 int __cdecl gm_CheckPrivilege(int k, char* e, Query* q);
 int __cdecl gm_CanBuildBuildingType(int k, int id);
-int __cdecl gm_PickRandomOrNearestBuilding(char* e, int k);
+char* __cdecl gm_PickRandomOrNearestBuilding(char* e, int k);
 
 /* ADDRESS: GOLDDE 0x004935b0 */
 int __cdecl ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out, int want)
@@ -65,7 +65,7 @@ int __cdecl ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, ch
 	if (want == 0) {
 		return 1;
 	}
-	r = gm_PickRandomOrNearestBuilding(e, *(int*) (cmd + 4));
+	r = (int) gm_PickRandomOrNearestBuilding(e, *(int*) (cmd + 4));
 	if (r == 0) {
 		return 0;
 	}

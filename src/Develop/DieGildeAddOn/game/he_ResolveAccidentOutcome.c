@@ -33,7 +33,7 @@ void __cdecl io_FormatTextBuffer(char *, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, int);
 void __cdecl cm_SendCopyEntityData(Msg *);
 float __cdecl gm_GetEntityMaxHealth(char *);
-int __cdecl he_GetEntityHomeTarget(char *, int *, int *, int);
+int __cdecl he_GetEntityHomeTarget(char *, int *, int *, int *);
 void __cdecl he_AssignActionSlot(int, int, int, int);
 char *__cdecl evt_FindScriptById(int);
 int __cdecl evt_RequestScriptExit(char *);

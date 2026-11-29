@@ -9,6 +9,12 @@ void __cdecl d3_TransformDirection(void*, void*, float*);
 float __cdecl d3_WrapYawDelta(float*, float*);
 void __cdecl d3_AnimateObjectTransform(void*, float*, float*, int, int);
 
+#ifdef REBREW_GOLD
+#define he_VIEW_RENDER_OFFSET 0x10
+#else
+#define he_VIEW_RENDER_OFFSET 0x318
+#endif
+
 /* Places the camera at the referenced entity's aim point once both the
  * camera chain and the resolved entity expose a view target. The aim vector
  * is rotated by the view direction and sent as a placement message. */
@@ -36,7 +42,7 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	if (view == 0) {
 		goto fail;
 	}
-	if (*(int*) (view + 0x318) == 0) {
+	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
 		goto fail;
 	}
 	gm_ResolveEntityById((int*) &ent, 0, 0, *(int*) (eventRecord + 0xb4));
@@ -53,13 +59,13 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	if (view == 0) {
 		goto fail;
 	}
-	if (*(int*) (view + 0x318) == 0) {
+	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
 		goto fail;
 	}
 	view = *(char**) (ent + 0x61);
 	d3_TransformPoint(view, view + 0x4c, from);
 
-	from[1] = from[1] + *(float*) (*(char**) (*(char**) (*(char**) (ent + 0x61) + 0x1cc) + 0x318) + 0x1d4);
+	from[1] = from[1] + *(float*) (*(char**) (*(char**) (*(char**) (ent + 0x61) + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
 	from[1] = from[1] + g_665ea0;
 
 	d3_TransformPoint(*(char**) (eventRecord + 0xc8), *(char**) (eventRecord + 0xc8) + 0x4c, to);

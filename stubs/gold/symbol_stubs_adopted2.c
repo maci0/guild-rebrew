@@ -46,10 +46,7 @@ int __cdecl WaitForSample(void)
 	return 0;
 }
 
-int __cdecl evt_ImportCommand(const char* a, void* b, int c, int d, ...)
-{
-	return 0;
-}
+
 
 int __cdecl ecmd_Dummy(void)
 {

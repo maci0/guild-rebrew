@@ -43,7 +43,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl amt_SelectOfficeCandidates(ENTITY_RECORD*, int, Ent*);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_ClearWindowChildren(int, int);
+int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);

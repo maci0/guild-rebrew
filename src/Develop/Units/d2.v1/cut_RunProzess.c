@@ -36,7 +36,7 @@ int __cdecl gm_CalcTrialTortureRounds(void* m);
 void __cdecl cut_EvaluateTortureStep(void* m);
 int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
 void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-float __cdecl gm_ApplyEntityHealthDelta(int a, int b);
+float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 int __cdecl gm_HasActiveSpecialObject(int a, int b);
 void __cdecl gm_ValidateProzessCharge(int a, int b);
 void __cdecl cut_FormatProzessPunishment(int a, int b, char* s);

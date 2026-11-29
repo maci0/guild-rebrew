@@ -18,7 +18,7 @@ int __cdecl FindScript();
 int __cdecl KillLocalScripts();
 int __cdecl CallUserFunction();
 int __cdecl CallUserFunctionExtended();
-void __cdecl evt_ImportCommand(const char*, void*, ...);
+int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 
 
 /* Registers the core script commands. */

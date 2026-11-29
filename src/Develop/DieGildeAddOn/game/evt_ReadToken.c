@@ -29,8 +29,9 @@ void* __cdecl evt_FindChildScript(char*, char*);
 /* Lexes the next token of the script text at s. */
 /* ADDRESS: GOLDTL 0x00426680 */
 /* ADDRESS: GOLDDE 0x00421150 */
-void __cdecl evt_ReadToken(char* s, struct tok_426680* t)
+void __cdecl evt_ReadToken(char* s, void* t_arg)
 {
+	struct tok_426680* t = (struct tok_426680*) t_arg;
 	char buf[0x100];
 	char found;
 	char c;

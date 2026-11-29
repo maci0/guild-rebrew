@@ -38,7 +38,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
 extern int d3_CurrentFloor;
 
-void __cdecl gm_LoadCityIniData(char*, int);
+int __cdecl gm_LoadCityIniData(char*, int);
 void __cdecl d3_SelectSceneContext(int, int);
 char __cdecl d3_LoadCityScene(char*);
 void __cdecl srv_InitBuildingTypeTable(void);

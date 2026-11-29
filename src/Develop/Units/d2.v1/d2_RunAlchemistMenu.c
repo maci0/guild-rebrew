@@ -17,7 +17,7 @@ int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_RunDomizilKabinettDialog(char*, char*);
-int __cdecl he_GetActionProgress(char*, int*, int*, int);
+int __cdecl he_GetActionProgress(char*, int*, float*, int);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_RunProduktionDialog(char*);
 #ifdef REBREW_GOLD
@@ -70,7 +70,7 @@ void __cdecl d2_RunAlchemistMenu(char* a, char* b)
 			} else if (*(int*) (b + 0x1c) != 0) {
 				d2_RunDomizilKabinettDialog(a, b);
 			} else if (sv_ClickedObjekt == book) {
-				r = he_GetActionProgress(a, &y, &x, 0);
+				r = he_GetActionProgress(a, &y, (float*) &x, 0);
 				if (r != 0) {
 					d2_ShowModalMessageBox(g_14b59d0[r], 0x100);
 				} else {

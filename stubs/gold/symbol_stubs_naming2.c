@@ -14,9 +14,7 @@
 
 
 /* Function stubs */
-void __cdecl ahm_RequestApplyColorComponent(char* a, int b, float c)
-{
-}
+
 
 int __cdecl ai_FindMissingBuildingUpgrade(void* a0, void* a1, char* a2, int a3)
 {
@@ -110,9 +108,7 @@ void __cdecl gm_UpdateMarketStockSlots(int a)
 {
 }
 
-void __cdecl he_ApplyBuildingAura(char* a, int b, int c, int d)
-{
-}
+
 
 void __cdecl he_AssignActionSlot(int a, int b, int c, char* d)
 {

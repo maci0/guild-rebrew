@@ -2007,10 +2007,7 @@ int __cdecl fcn_00403870(char* e)
 	return 0;
 }
 
-int __cdecl ch_AttachTransport(void* a, void* b)
-{
-	return 0;
-}
+
 
 
 
@@ -2216,9 +2213,7 @@ int __cdecl evt_AllocateLocalVariable(char* g, int arg, int kind, char* name)
 	return 0;
 }
 
-void __cdecl evt_ReadToken(int stream, void* out)
-{
-}
+
 
 int __cdecl fcn_00426fa0(char* a, const char* b, int c, int d, int e, int f, int g)
 {
@@ -2548,10 +2543,7 @@ int __cdecl fcn_0046c620(int g, int sel)
 
 
 
-int __cdecl d2_ClearWindowChildren(int a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0046f940(int a, char* b)
 {
@@ -2645,10 +2637,7 @@ int __cdecl fcn_0047d220(char* e)
 	return 0;
 }
 
-int __cdecl ai_EvaluateMeister(char* a)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartUseSeance(void)
 {
@@ -3979,10 +3968,7 @@ int __cdecl fcn_005cc240(int a, int b, int c)
 	return 0;
 }
 
-int __cdecl d2_ShowTabbedSelectionDialog(void* a, int b, int c, int d)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005cde30(void)
 {
@@ -4054,10 +4040,7 @@ int __cdecl fcn_005e5990(void* a)
 	return 0;
 }
 
-int __cdecl d2_ShowBlutracheDialog(int a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005e6e00(void)
 {

@@ -20,13 +20,25 @@ void __cdecl d3_UpdateEntityTextureVariant(int* a0)
         return;
     ctx = *(char**) (obj + 0x34);
     res = *(char**) (ctx + 0x1ec) + 0xf4;
+#if defined(REBREW_GOLD)
+    q = *(char**) (res + 0x10);
+#else
     q = *(char**) (res + 0x318);
+#endif
     if (*(char**) (obj + 0x88) != d3_Universes) {
+#if defined(REBREW_GOLD)
+        if (*(int*) (q + 0x1e4) <= 4) {
+            idx = (unsigned int) a0[1] % (unsigned int) *(int*) (q + 0x1e4);
+        } else {
+            idx = (unsigned int) a0[1] & 3;
+        }
+#else
         if (*(int*) (q + 0x1e8) <= 4) {
             idx = (unsigned int) a0[1] % (unsigned int) *(int*) (q + 0x1e8);
         } else {
             idx = (unsigned int) a0[1] & 3;
         }
+#endif
         *(char*) (obj + 0x23a) = (char) idx;
     }
     if (g_67530c == *(int*) (obj + 0x2c))

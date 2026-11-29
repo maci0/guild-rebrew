@@ -108,7 +108,11 @@ void __cdecl gm_UpdateAmbientAnimals(void)
 		}
 		s = &g_7728e8[g_7728ec];
 		if (s->done != 0 &&
+#if defined(REBREW_GOLD)
+		    ((*(unsigned char*) (*(char**) (*(char**) (s->objekt + 0x34) + 0x1ec) + 0x096d) & 0x40) || r == 3 ||
+#else
 		    ((*(unsigned char*) (*(char**) (*(char**) (s->objekt + 0x34) + 0x1ec) + 0x163d) & 0x40) || r == 3 ||
+#endif
 		     g_7728e4 > lim)) {
 			gm_DestroyAmbientAnimal(s);
 		}

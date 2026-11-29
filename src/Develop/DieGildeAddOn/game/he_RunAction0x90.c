@@ -8,7 +8,8 @@ extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_ApplyBuildingAura(char*, int, int, int);
+typedef struct Bld57aa Bld57aa;
+void __cdecl he_ApplyBuildingAura(Bld57aa*, int, int, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00560bb0 */
@@ -34,7 +35,7 @@ void __cdecl he_RunAction0x90(char* o)
 		return;
 	}
 	if (*(int*) (o + 0xb8) < 4) {
-		he_ApplyBuildingAura(e, *(int*) (o + 0xb0), *(int*) (o + 0xb4), *(int*) (o + 0xb8));
+		he_ApplyBuildingAura((Bld57aa*) e, *(int*) (o + 0xb0), *(int*) (o + 0xb4), *(int*) (o + 0xb8));
 		gm_AddTime(p, 0, 0x1e, 0);
 		(*(int*) (o + 0xb8))++;
 		cm_SendSetHE(0, o);

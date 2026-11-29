@@ -85,7 +85,7 @@ int __cdecl d2_CanCloseWindowDuringTutorial(void);
 void __cdecl d3_EndCameraAndUiMode(void);
 float __cdecl gm_GetSeasonPrice(int, int);
 float __cdecl gm_RandomFloat01(void);
-int __cdecl ob_TransportFromLager(int, int, int, int, int, float, int, int);
+int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4, float a5, int a6, int a7);
 void __cdecl io_ClearInputState(void);
 int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl gm_CheckInventoryCapacity(char*, int, int);
@@ -1081,10 +1081,10 @@ l_5bc370:
 	i = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 	d2_ClearSelectedControl();
 	if (gm_RandomFloat01() < 0.25f) {
-		ob_TransportFromLager(*(int*) (i + 2), f.v18, f.v14, f.v3c, 0, f.v50,
+		ob_TransportFromLager(*(int*) (i + 2), (char*) f.v18, (char*) f.v14, f.v3c, 0, f.v50,
 		                      f.v34, flags);
 	} else {
-		ob_TransportFromLager(*(int*) (i + 2), f.v18, f.v14, f.v3c, 0, 1.0f,
+		ob_TransportFromLager(*(int*) (i + 2), (char*) f.v18, (char*) f.v14, f.v3c, 0, 1.0f,
 		                      f.v34, flags);
 	}
 	goto l_5bc1d7;
@@ -1289,12 +1289,12 @@ l_5bc5ce:
 l_5bc632:
 	d2_ClearSelectedControl();
 	if (gm_RandomFloat01() < 0.25f) {
-		ob_TransportFromLager(*(int*) (*(int*) 0x6f2f60 + 4), f.v18, f.v14, f.v3c,
+		ob_TransportFromLager(*(int*) (*(int*) 0x6f2f60 + 4), (char*) f.v18, (char*) f.v14, f.v3c,
 		                      (int) (gm_EntitySlotTable
 		                             + (int) (gm_LocalPlayerSlot) * 0x21c),
 		                      f.v50, f.v34, flags);
 	} else {
-		ob_TransportFromLager(*(int*) (*(int*) 0x6f2f60 + 4), f.v18, f.v14, f.v3c,
+		ob_TransportFromLager(*(int*) (*(int*) 0x6f2f60 + 4), (char*) f.v18, (char*) f.v14, f.v3c,
 		                      (int) (gm_EntitySlotTable
 		                             + (int) (gm_LocalPlayerSlot) * 0x21c),
 		                      1.0f, f.v34, flags);

@@ -11,7 +11,7 @@ extern char g_6ad4d8[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowBlutracheDialog(int);
+void __cdecl d2_ShowBlutracheDialog(char*);
 int __cdecl d2_RunCardGameDialog(void);
 
 /* ADDRESS: GOLDDE 0x005c7c10 */
@@ -29,7 +29,7 @@ void __cdecl d2_RunTheaterInteriorHud(int a)
 		y = RegisterStatusText(g_6ad4d8, g_14b5bfc, 0x16);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_ShowBlutracheDialog(a);
+				d2_ShowBlutracheDialog((char*) a);
 			}
 			else if (sv_ClickedObjekt == y) {
 				d2_RunCardGameDialog();

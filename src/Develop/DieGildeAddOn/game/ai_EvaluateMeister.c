@@ -73,8 +73,9 @@ void __cdecl ai_UpdateMeisterBuilding(Master47de*);
 void __cdecl ai_StartMeisterProduction(Master47de*);
 
 /* ADDRESS: GOLDDE 0x0046ce00 */
-void __cdecl ai_EvaluateMeister(Master47de* m)
+void __cdecl ai_EvaluateMeister(char* ent)
 {
+	Master47de* m = (Master47de*) ent;
 	char buf[0x100];
 	unsigned char k;
 

@@ -50,7 +50,7 @@ int __cdecl _ftol(void);
 int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl he_FreeAction(char*);
 int __cdecl he_HasNoActiveAction0x62(char*);
-float __cdecl gm_ApplyEntityHealthDelta(short, int);
+float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 int __cdecl gm_GetMsgField(char*, char*);
 int __cdecl gm_GetMsgField(char*, char*);

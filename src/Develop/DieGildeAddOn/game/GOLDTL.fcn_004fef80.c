@@ -83,8 +83,9 @@ extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004ff040 */
 /* ADDRESS: GOLDDE 0x004eaac0 */
-float __cdecl gm_GetEntityHealthRatio(ENTITY_HEALTH_VIEW* bar)
+float __cdecl gm_GetEntityHealthRatio(char* ent)
 {
+	ENTITY_HEALTH_VIEW* bar = (ENTITY_HEALTH_VIEW*) ent;
 	if (bar->id == 0xffff) {
 		return flt_0_0;
 	}

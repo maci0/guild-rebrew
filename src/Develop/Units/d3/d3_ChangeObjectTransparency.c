@@ -7,7 +7,8 @@ typedef struct {
 	unsigned char x;
 } V43a3f0;
 
-int __cdecl d3_DetachAndReleaseTexture(int h, int flag);
+typedef struct Tex Tex;
+void* __cdecl d3_DetachAndReleaseTexture(Tex* t, char all);
 int __cdecl d3_CloneTextureWithColorKey(int h, V43a3f0 c, int flag);
 
 #if defined(REBREW_GOLD)
@@ -37,7 +38,7 @@ void __cdecl d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 		v->r = 0xff;
 		for (i = 0; i < *(int*) (*(char**) (b + 0x318) + 0x1e4); i++) {
 			h = *(int**) (b + 0x31c);
-			x = d3_DetachAndReleaseTexture(h[i], 1);
+			x = (int) d3_DetachAndReleaseTexture((Tex*) h[i], 1);
 			(*(int**) (b + 0x31c))[*(int*) (*(char**) (b + 0x318) + 0x1e4) + i] = x;
 			(*(int**) (b + 0x31c))[i] = x;
 		}

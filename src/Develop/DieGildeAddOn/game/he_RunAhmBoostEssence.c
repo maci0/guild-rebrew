@@ -12,7 +12,7 @@ int __cdecl ahm_CheckFlag(char*);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl he_NotifyAlchemistEssence(char*, char*, int, int);
 float __cdecl ahm_GetEssenceValue(char*, int);
-void __cdecl ahm_RequestApplyColorComponent(char*, int, float);
+int __cdecl ahm_RequestApplyColorComponent(char*, int, float);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);
 void __cdecl he_FreeAction(char*);
 int __cdecl ahm_HasActiveLabFeature(char*, int);

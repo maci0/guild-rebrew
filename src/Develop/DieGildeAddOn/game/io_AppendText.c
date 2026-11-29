@@ -7,7 +7,7 @@ int __cdecl io_SelectDelimitedString(char*, int, int);
 int __cdecl gm_RandomMod(int);
 void __cdecl d2_RenderAndPresentFrame(void);
 void __cdecl d2_DrawWindow(int, int);
-void __cdecl d2_ClearWindowChildren(int, int);
+int __cdecl d2_ClearWindowChildren(int, int);
 void __cdecl d2_RenderFormToTextures(int);
 void __cdecl d2_SetForm(char*, int, int);
 int __cdecl gm_PackGameTime(int, char*);

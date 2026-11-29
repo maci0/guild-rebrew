@@ -387,10 +387,7 @@ void __cdecl gm_InitTownGoodsTable(int a)
 {
 }
 
-int __cdecl gm_IsEntityHomeInLocalShard(unsigned short* a)
-{
-	return 0;
-}
+
 
 
 
@@ -399,9 +396,7 @@ int __cdecl gm_IsSlotEntryValid(void)
 	return 0;
 }
 
-void __cdecl gm_LoadCityIniData(char* a, int b)
-{
-}
+
 
 void __cdecl gm_RankPlayers(int* a, char* b)
 {

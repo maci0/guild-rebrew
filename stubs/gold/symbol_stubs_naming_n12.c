@@ -94,9 +94,7 @@ void __cdecl d2_RunOfficeDiscordDialog(int a)
 {
 }
 
-void __cdecl d2_RunProdSettingsDialog(unsigned char* a, void* b)
-{
-}
+
 
 void __cdecl d2_ShowGeliebteDialog(char* a)
 {
@@ -169,10 +167,7 @@ void __cdecl gm_AllocAmbientAnimals(void)
 {
 }
 
-float __cdecl gm_ApplyEntityHealthDelta(int a, int b)
-{
-	return 0.0f;
-}
+
 
 void __cdecl gm_CollectBuildingObjectSlots(char* obj, void* out)
 {

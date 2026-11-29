@@ -28,9 +28,16 @@ int __cdecl d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, 
 	out[0] = -1;
 	out[1] = id;
 	out[2] = r;
+#if defined(REBREW_GOLD)
+	((D2_CONTROL_GOLD*) g_00f8f080)[id].flags_1c0 = 0x22;
+	((D2_CONTROL_GOLD*) g_00f8f080)[id].value_1cc = 4;
+	((D2_CONTROL_GOLD*) g_00f8f080)[id].value_1d0 = 0xf;
+	fcn_0064d41a(((char*) &((D2_CONTROL_GOLD*) g_00f8f080)[id] + 0xbc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
+#else
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 0x22;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1dc)) = 4;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1e0)) = 0xf;
 	fcn_0064d41a(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc), "%s", ((char**)d2_ObjektNameTable)[a3 * 2]);
+#endif
 	return id;
 }

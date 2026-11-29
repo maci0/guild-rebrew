@@ -23,7 +23,11 @@ int __cdecl gm_CountStraftatenForEntity(int a)
 	int p;
 	int n;
 	n = 0;
+#if defined(REBREW_GOLDDE)
+	for (p = 0x94b8e5; p < 0x9512e5; p += 0x2d) {
+#else
 	for (p = 0x9a3825; p < 0x9a9225; p += 0x2d) {
+#endif
 		if (*(int*) (p - 0xf) == a && *(int*) p == 1) {
 			n++;
 		}

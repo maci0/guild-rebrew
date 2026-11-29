@@ -46,7 +46,7 @@ void __cdecl gm_AddTime(char* t, int a, int b, int c);
 int __cdecl he_AimSensenmann(char* e);
 void __cdecl he_BroadcastReaperEvent(void);
 int __cdecl he_StepSensenmannMove(char* e);
-int __cdecl he_PlaceSensenmannCamera(char* e);
+unsigned int __cdecl he_PlaceSensenmannCamera(char* e);
 
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 
