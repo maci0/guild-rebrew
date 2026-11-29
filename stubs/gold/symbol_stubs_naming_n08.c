@@ -19,10 +19,7 @@ void __cdecl cm_ExProdObjekt(void)
 {
 }
 
-int __cdecl cm_StepCommandQueue(void)
-{
-	return 0;
-}
+
 
 void __cdecl d2_RunBeatupDialog(void)
 {

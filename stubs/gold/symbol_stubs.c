@@ -3524,10 +3524,7 @@ int __cdecl gm_SimulatePoliticians(void* a)
 	return 0;
 }
 
-int __cdecl he_RegisterEventHandlers(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0055bc30(void)
 {
@@ -3924,10 +3921,7 @@ int __cdecl fcn_005c1110(void)
 	return 0;
 }
 
-int __cdecl d2_ShowBardPoemDialog(void)
-{
-	return 0;
-}
+
 
 int __cdecl d2_ShowFestInvitation(int a, int b)
 {

@@ -484,6 +484,9 @@ if(REBREW_BUILD_GOLD)
   # Naming batch n17: names GOLD callers use that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n17.c")
+  # Cross-import batch x01 (Gold rows rebound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
+  rebrew_append_scaffold(GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x01.c")
 
   if(GOLD_SOURCES)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})

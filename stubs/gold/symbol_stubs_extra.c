@@ -123,9 +123,7 @@ void __cdecl d2_UpdateRadioGroup(int obj)
 
 
 
-void __cdecl d3_UpdateSoundSourcePan(void* a)
-{
-}
+
 
 void __cdecl evt_EnterFunction(char* a, int b)
 {
@@ -354,10 +352,7 @@ int __cdecl fcn_0050c4e0(unsigned char* a)
 
 
 
-int __cdecl init_EnsureObjektSceneContext(char* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0051af00(char* a, int b)
 {

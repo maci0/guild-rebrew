@@ -565,3 +565,54 @@ impl = ""
 
 [specials.d2_SetMouseTooltip]
 impl = ""
+
+[specials.d3_ActiveScene]
+impl = ""
+
+[specials.d2_ShowBardPoemDialog]
+impl = ""
+
+[specials.he_RegisterEventHandlers]
+impl = ""
+
+[specials.d3_UpdateSoundSourcePan]
+impl = ""
+
+[specials.init_EnsureObjektSceneContext]
+impl = ""
+
+[specials.gm_CalcEntityFavor]
+impl = ""
+
+[specials.cm_StepCommandQueue]
+impl = ""
+
+[specials.d3_InitOctreeTables]
+impl = ""
+
+[specials.gm_InitChurchAndGuildStocks]
+impl = ""
+
+[specials.d2_UpdateViewportCenter]
+impl = ""
+
+[specials.d3_FindFreeSceneContext]
+impl = ""
+
+[specials.gm_StepEntityCandidateRing]
+impl = ""
+
+[specials.gm_CalcLevelProductionBonus]
+impl = ""
+
+[specials.gs_AllocEvidenceSlot]
+impl = ""
+
+[specials.io_SaveIniSettings]
+impl = ""
+
+[specials.gm_GetBuildingProtLevel]
+impl = ""
+
+[specials.gm_StepCityPopulation]
+impl = ""

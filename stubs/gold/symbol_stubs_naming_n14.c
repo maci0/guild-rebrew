@@ -217,10 +217,7 @@ void __cdecl d3snd_TrackQueuedVoice(int* a, int b)
 {
 }
 
-float __cdecl gm_CalcLevelProductionBonus(int a)
-{
-	return 0.0f;
-}
+
 
 float __cdecl gm_CalcWeightedLawFactor(int* a)
 {
@@ -263,10 +260,7 @@ void __cdecl gm_UpdateCityEconomyStats(void* a)
 {
 }
 
-int __cdecl gs_AllocEvidenceSlot(int a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl gv_EnqueueSlotCommand(void* a)
 {
@@ -294,9 +288,7 @@ void __cdecl hst_ShowDueTextScroll(void)
 {
 }
 
-void __cdecl io_SaveIniSettings(void)
-{
-}
+
 
 void* __cdecl lb_GetPlayerList(void)
 {

@@ -79,9 +79,7 @@ int __cdecl d3_BuildOctreeHistogram(void* dst, int n)
 	return 0;
 }
 
-void __cdecl d3_InitOctreeTables(void)
-{
-}
+
 
 int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch)
 {
@@ -120,9 +118,7 @@ float __cdecl gm_CalcMarketSlotPrice(int a, int b)
 	return 0.0f;
 }
 
-void __cdecl gm_InitChurchAndGuildStocks(void)
-{
-}
+
 
 void __cdecl gm_InitStartingEntitiesAndRelations(void)
 {

@@ -29,14 +29,9 @@ int __cdecl gm_ConvertUnitsToAmount(int a, int b)
 	return 0;
 }
 
-int __cdecl gm_GetBuildingProtLevel(unsigned char* a)
-{
-	return 0;
-}
 
-void __cdecl gm_StepCityPopulation(void)
-{
-}
+
+
 
 void __cdecl he_RunDummyEvent(void)
 {

@@ -253,9 +253,7 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 {
 }
 
-void __cdecl d2_UpdateViewportCenter(void)
-{
-}
+
 
 void __cdecl d3_AlignObjectToTerrain(char* a, int b, int c)
 {
@@ -289,10 +287,7 @@ int __cdecl d3_DeinitUniverse(void)
 	return 0;
 }
 
-int __cdecl d3_FindFreeSceneContext(void)
-{
-	return 0;
-}
+
 
 char* __cdecl d3_GetSceneEntry(int a)
 {
@@ -419,10 +414,7 @@ void __cdecl gm_ResolveHeadSetIcons(void* hs)
 {
 }
 
-void* __cdecl gm_StepEntityCandidateRing(void)
-{
-	return (void*) 0;
-}
+
 
 int __cdecl gm_UpdateAllTownSeasonPrices(void)
 {

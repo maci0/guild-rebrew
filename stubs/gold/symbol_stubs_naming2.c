@@ -76,10 +76,7 @@ char* __cdecl d3_SpawnCityMarkerObject(char* a)
 	return (void*) 0;
 }
 
-float __cdecl gm_CalcEntityFavor(unsigned int a, unsigned int b, unsigned int c)
-{
-	return 0.0f;
-}
+
 
 void __cdecl gm_ExecZunftAufruhr(void* a, void* b)
 {

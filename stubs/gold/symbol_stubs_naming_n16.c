@@ -80,7 +80,7 @@ int * d2_TutorialState = 0;
 char * d2_VisitedBuilding = 0;
 int d2_Windows[96] = {0};
 char d3_ActiveBombs[1] = {0};
-int d3_ActiveScene = 0;
+
 float d3_BasisUpX = 0;
 float d3_BasisUpY = 0;
 float d3_BasisUpZ = 0;
