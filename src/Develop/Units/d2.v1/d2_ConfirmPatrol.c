@@ -62,7 +62,7 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
@@ -126,7 +126,7 @@ int __cdecl d2_ConfirmPatrol(int unused, char* str)
 				}
 				if (n != 0) {
 					cm_SendCopyEntityData(&pkt);
-					cm_ExProdObjekt();
+					d3snd_PlayWorkerOrderVoice();
 				}
 				d2_DialogCloseRequested = 2;
 			}

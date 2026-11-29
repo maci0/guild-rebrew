@@ -2674,7 +2674,7 @@ int __cdecl amt_PurchaseOfficeApplication(unsigned char* entity, int office_id)
 {
 	int mode;
 	OFFICE_RANK_LIMITS info;
-	unsigned short rnd;
+	int rnd;
 	int lo;
 
 	mode = 3;
@@ -2686,8 +2686,8 @@ int __cdecl amt_PurchaseOfficeApplication(unsigned char* entity, int office_id)
 	}
 	lo = info.cost_lo;
 	cm_RequestTransferCurrencyNoKill(*(int*) (entity + 4), -1, gm_ActiveTownIndex,
-	    (unsigned short) gm_RandomMod((unsigned short) (info.cost_hi - lo + 1)) + lo);
-	rnd = (unsigned short) gm_RandomMod((unsigned short) (info.b - info.a + 1)) + info.a;
+	    (unsigned short) gm_RandomMod(info.cost_hi - lo + 1) + lo);
+	rnd = (unsigned short) gm_RandomMod(info.b - info.a + 1) + info.a;
 	cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
 	cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &rnd);
 	cm_AppendPacketFieldDelta(1, 1, 2, (char*) &mode);

@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d2.v1/d2_capacity.h"
 #pragma intrinsic(memset)
 
 struct D2_DIRTY_OWNER {

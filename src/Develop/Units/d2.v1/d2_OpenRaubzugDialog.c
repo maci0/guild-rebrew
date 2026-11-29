@@ -48,7 +48,7 @@ int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl gm_ModifyHealth(int, int);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl sv_ClearObjectSelection(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
@@ -105,7 +105,7 @@ void __cdecl d2_OpenRaubzugDialog(int unused, char* e)
 				if (n != 0) {
 					cm_SendCopyEntityData(&pkt);
 					gm_ModifyHealth(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -1);
-					cm_ExProdObjekt();
+					d3snd_PlayWorkerOrderVoice();
 				}
 				else {
 					d2_ShowModalMessageBox((char*) g_14abd04, 0);

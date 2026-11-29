@@ -23,4 +23,5 @@ en_va,de_va,method,evidence
 0057b000,00560e60,review,same instructions (operands masked) as the only English candidate without a German twin inside the link-order gap
 0040f9d0,0040e7d0,review,same instruction and register shape; 0x54 particle stride; passed as callback by the German twin of CreateParticle (push 0x40e7d0 at 0x40e9a3 as English pushes 0x40f9d0)
 0040fb80,0040e980,review,same instruction and register shape; split from the 760-byte inventory row 0x40e7d0 at the ret 0x40e97d; 100-particle bound 0x20d0
-004b6fe0,004a5190,review,both message dispatch tables select it for message index 9 (DE table 0x62b808 / TL 0x6811b8); same body: modulus 3 plus 2.0, multiplier 0.01, text base 0x12e7
+004b6fe0,004a5190,review,"both message dispatch tables select it for message index 9 (DE table 0x62b808 / TL 0x6811b8); same body: modulus 3 plus 2.0, multiplier 0.01, text base 0x12e7"
+005a3820,005885a0,review,both menus probe ob_KARTENTISCH_germ/ob_KARTENTISCH and dispatch the same dialogs; German has no name buffer and pushes literal ob_KARTENTISCH (0x5886b4); matches RELOC with the REBREW_GOLDDE branches

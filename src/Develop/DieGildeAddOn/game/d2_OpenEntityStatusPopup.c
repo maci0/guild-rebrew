@@ -35,14 +35,18 @@ void __cdecl d2_OpenEntityStatusPopup(int owner, int targetEntity)
 	h = rect[3] - rect[1] + 0x20;
 	for (slot = 0; slot < 0x20; slot++) {
 		if (g_9ba2e0[slot] == -1) {
+			int scaledValue;
+			int rectValue;
+
 			gm_FindOrCreateEntitySlot(owner, targetEntity);
 			g_9ba2e0[slot] = d2_CreateWindow(x0, y0, w, h, 0x10);
 			d2_AddElementToWindow(0, 0, 0x7b0, d2_CurrentWindowId);
 			d2_AddElementToWindow(w - 0x18, 0, 0x7b1, d2_CurrentWindowId);
 			*(int*) (0x10161cc + d2_CurrentWindowId * 0x3cc) = 0x54;
 			d2_DrawSegmentedBar(4, 4, gm_GetScaledEntitySkill(targetEntity, 3, 0x4df));
-			d2_CreateGuiWindow(d2_AddWindowValueGauge(0, 0xe, 0x40, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId), 0, 0x64,
-			    (int) (gm_GetEntityHealthRatio((char*) targetEntity) * 100.0));
+			scaledValue = (int) (gm_GetEntityHealthRatio((char*) targetEntity) * 100.0);
+			rectValue = d2_AddWindowValueGauge(0, 0xe, 0x40, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
+			d2_CreateGuiWindow(rectValue, 0, 0x64, scaledValue);
 			return;
 		}
 	}

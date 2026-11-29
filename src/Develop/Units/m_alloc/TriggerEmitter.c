@@ -4,7 +4,6 @@ extern char g_6b7e98[];
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void __cdecl evt_LogScriptError(void*, int, char*);
 
-/* ADDRESS: GOLDDE 0x0040f560 */
 /* ADDRESS: GOLDDE 0x0040f5b0 */
 int __cdecl TriggerEmitter(char** emitterRef)
 {

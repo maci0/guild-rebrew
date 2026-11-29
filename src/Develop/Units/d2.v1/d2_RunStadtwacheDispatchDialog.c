@@ -51,7 +51,7 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl io_FormatTextBuffer(char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
@@ -116,7 +116,7 @@ int __cdecl d2_RunStadtwacheDispatchDialog(int unused, char* param)
 					pkt.x58 = *(int*) (param + 1);
 					pkt.x5c = *(int*) (d2_VisitedBuilding + 1);
 					cm_SendCopyEntityData(&pkt);
-					cm_ExProdObjekt();
+					d3snd_PlayWorkerOrderVoice();
 					flag = 1;
 					for (i = 0; i < 768; i++) {
 						if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected != 0)

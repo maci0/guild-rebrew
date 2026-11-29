@@ -17,7 +17,6 @@ void __cdecl cut_FinishBombThrow(char* a0)
 	char* obj;
 	char* rec;
 	char* e;
-	int v;
 
 	obj = *(char**) (a0 + 0x180);
 	rec = gm_GetEquippedCombatGear(obj);
@@ -27,7 +26,8 @@ void __cdecl cut_FinishBombThrow(char* a0)
 		if (*(int*) (rec + 0x58) == 1 || *(int*) (rec + 0x58) == 2) {
 			e = (char*) gm_FindEntityActiveItem(obj);
 			if (e != 0) {
-				v = -1;
+				int v = -1;
+
 				cm_BeginPacketFieldDelta(e, *(int*) (e + 2));
 				cm_AppendPacketFieldValue(4, 1, (int) e - cm_PacketDeltaBase + 0x20, &v);
 				cm_RequestChangeAttribute();

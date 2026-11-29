@@ -57,7 +57,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl sv_ClearObjectSelection(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
@@ -108,7 +108,7 @@ int __cdecl d2_ConfirmUeberfall(char* name)
 					for (i = 0; i < 8; i++) {
 						pkt.ids[i] = -1;
 					}
-					cm_ExProdObjekt();
+					d3snd_PlayWorkerOrderVoice();
 					q = pkt.ids;
 					for (i = 0; i < 32; i++) {
 						if (((Player**)ch_ContextCharacters)[i] != 0 && ((Player**)ch_ContextCharacters)[i]->x188 != 0) {

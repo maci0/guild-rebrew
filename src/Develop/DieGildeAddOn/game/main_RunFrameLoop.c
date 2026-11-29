@@ -170,6 +170,7 @@ extern void fcn_5e43f0();
 extern void d2_UpdateQuickChatOverlay();
 extern void d2_RunChatConsole();
 extern void main_RunAdvanceGameDialog();
+extern void __cdecl d2_RunWorldHudLoop(void);
 extern void main_ExitToFrameHandler();
 extern void d2_PauseGameLoop();
 extern void main_HandleHotkeyAction();
@@ -202,6 +203,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 	int f;
 	char *p;
 	int addr;
+	volatile int *roundEndRequested;
 
 	z = 0;
 	main_LoopFlags = flags;
@@ -242,7 +244,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 			result = 0;
 		} else {
 			result = 1;
-			for (addr = 0x7e35c0; addr < 0x7e39c0; addr += 8) {
+			for (addr = (int) main_FrameHandlerStack; addr < (int) main_FrameHandlerStack + 0x400; addr += 8) {
 				if (*(int *) addr == a0) {
 					ReportClientMessage(g_6a33f4);
 					result = 0;
@@ -524,8 +526,10 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 	main_FrameCounter++;
 	i = flags & 0x10000;
 	if (i == 0) {
-		if ((d2_DialogCloseRequested == 0 && d2_InsideBuildingActive == 0 && g_fb5744 != 0 && g_774960 == 0) ||
-			(nt_ClientSocket == -1 && (unsigned short) gm_GameTimeHour >= 0x17 && g_774960 == 0)) {
+		/* Native code reloads the request flag in each alternative. */
+		roundEndRequested = &g_774960;
+		if ((d2_DialogCloseRequested == 0 && d2_InsideBuildingActive == 0 && g_fb5744 != 0 && *roundEndRequested == 0) ||
+			(nt_ClientSocket == -1 && (unsigned short) gm_GameTimeHour >= 0x17 && *roundEndRequested == 0)) {
 			if (!((gm_ClientModeFlags & 0x80))) {
 				g_774960 = 1;
 				tb_SetCallbackPaused(g_538060, 1);
@@ -536,7 +540,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 		}
 	}
 	if (g_774960 != 0 && d2_DialogCloseRequested == 0 &&
-		*(int *) ((char *) main_FrameHandlerStack + g_774650 * 8) == (int) 0x59a340) {
+		*(int *) ((char *) main_FrameHandlerStack + g_774650 * 8) == (int) d2_RunWorldHudLoop) {
 		d2_DialogCloseRequested = 1;
 	}
 	if (i == 0 && g_7747ad == 0 && g_6a3760 != -1 && gm_InWorldHud != 0) {

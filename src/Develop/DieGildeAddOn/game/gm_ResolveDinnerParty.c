@@ -69,13 +69,18 @@ int __cdecl gm_ResolveDinnerParty(BANQUET_PARTY* p, int flag)
 			return -6;
 		}
 		value = sum - amt_GetEffectiveRoleLevel(p->members[i].ent->slot, 0);
-		if (2 <= value) {
+		if (2 <= value)
+			goto clamp_hi;
+		if (value > -2) {
+			if (value < 2)
+				goto clamp_store;
+clamp_hi:
 			value = 2;
-		}
-		else if (value <= -2) {
+		} else {
 			value = -2;
 		}
-		p->members[i].value = value < 2 ? value : 2;
+clamp_store:
+		p->members[i].value = value;
 	}
 	for (i = 0; i < p->count; i++) {
 			switch (p->members[i].value) {

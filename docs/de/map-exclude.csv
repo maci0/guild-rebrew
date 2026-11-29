@@ -16,3 +16,6 @@ en_va,de_va,reason
 005e2b60,005c40b0,bound 2026-11-28 and measured: no match (or not compiled for GOLDDE); left unbound to avoid lint-only rows
 005e6e00,005c80b0,bound 2026-11-28 and measured: no match (or not compiled for GOLDDE); left unbound to avoid lint-only rows
 005e9870,005ca390,bound 2026-11-28 and measured: no match (or not compiled for GOLDDE); left unbound to avoid lint-only rows
+004107b0,0040f560,wrong gap pair: German 0x40f560 converts a second argument to float at +0xb4; TriggerEmitter matches German 0x40f5b0 (RELOC)
+1000fb30,1000e290,"wrong gap pair: German 0x1000e290 is cm_ExSetGebBesitzer (RELOC at 151 bytes), not cm_ExCreateGeb"
+100145e0,10013640,"wrong gap pair: German 0x10013640 is a player-record broadcast, not lb_ExPlayerlist; no matching definition yet"

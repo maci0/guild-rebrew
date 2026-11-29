@@ -4,7 +4,7 @@ extern unsigned int g_699390;
 extern unsigned short g_699394;
 extern unsigned char g_773d90, g_773d98, g_773d99, g_773d9a, g_699396[2];
 extern unsigned short* g_773da4;
-int __cdecl gm_GetEntityType(void*);
+unsigned short __cdecl gm_GetEntityType(short*);
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 /* ADDRESS: GOLDTL 0x00502a20 */
 int* __cdecl gm_FindNextQueryItem(void)
@@ -17,7 +17,7 @@ int* __cdecl gm_FindNextQueryItem(void)
 	char b;
 	char arr;
 	char hit;
-	int v;
+	unsigned short v;
 
 	hit = 0;
 	if (!lpObjektePROT) {
@@ -116,12 +116,12 @@ match:
 			hit = 1;
 		}
 		if (g_699394 != 0xffff) {
-			v = gm_GetEntityType(p);
+			v = gm_GetEntityType((short*) p);
 			limit = g_773d8c;
 			save = g_868058;
 			b = g_773d99;
 			p = (char*) g_773da4;
-			if ((unsigned short) v != g_699394) {
+			if (v != g_699394) {
 				goto fail;
 			}
 			hit = 1;

@@ -1930,6 +1930,13 @@ int __cdecl CloseVfsStream(void* stream)
 #endif
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
 #if defined(REBREW_SERVER)
+#if defined(REBREW_SERVERDE)
+/* Native German reads extract bit 5 with shr/and rather than retain mask 0x20. */
+#define vfs_READ_MEMORY_FLAG(flags) (((unsigned char) (flags) >> 5) & 1)
+#else
+#define vfs_READ_MEMORY_FLAG(flags) ((flags) & 0x20)
+#endif
+
 /* ADDRESS: SERVERDE 0x10008800 */
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 {
@@ -1942,6 +1949,9 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 	int zp;
 	int total;
 	char flags;
+#if defined(REBREW_SERVERDE)
+	char* src;
+#endif
 
 	result = -1;
 	if (stream == 0) {
@@ -1953,11 +1963,15 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 	}
 	zstrm = stream + 0x100;
 	zp = (int) zstrm;
+#if defined(REBREW_SERVERDE)
+	/* Native 0x10008835 loads the source once and extracts the memory bit. */
+	src = *(char**) zstrm;
+#endif
 	if (*(int*) zstrm == 0 && !(flags & 0x20)) {
 		goto done;
 	}
 	total = size * count;
-	if ((flags & 0x20) && !(flags & 8)) {
+	if (vfs_READ_MEMORY_FLAG(flags) && !(flags & 8)) {
 		unsigned int avail;
 
 		avail = *(unsigned int*) (stream + 0x104);
@@ -1972,7 +1986,7 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 	if (buf == 0) {
 		goto done;
 	}
-	if (flags & 0x20) {
+	if (vfs_READ_MEMORY_FLAG(flags)) {
 		if (flags & 8) {
 			*(char**) (stream + 0x10c) = buf;
 			*(int*) (stream + 0x110) = total;
@@ -1983,7 +1997,11 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 		{
 			char* fsrc;
 
+#if defined(REBREW_SERVERDE)
+			fsrc = src;
+#else
 			fsrc = *(char**) zp;
+#endif
 			/* The original's copy is the 24-byte hand-written alignment
 			 * prelude (archived docs/msvc6-allocator.md Finding 19): dest-align,
 			 * then dwords, then the remainder, with a short-count fallback.
@@ -2021,7 +2039,11 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 		goto done;
 	}
 	if (flags & 0x10) {
+#if defined(REBREW_SERVERDE)
+		result = unzReadCurrentFile((int) src, buf, (unsigned int) total);
+#else
 		result = unzReadCurrentFile(*(int*) zstrm, buf, (unsigned int) total);
+#endif
 		flags = *(unsigned char*) (stream + 0x13c);
 		if (!(flags & 4)) {
 			goto done;
@@ -2039,13 +2061,22 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 		goto done;
 	}
 	if (flags & 8) {
+#if defined(REBREW_SERVERDE)
+		result = gzread(src, buf, total);
+#else
 		result = gzread(*(char**) zstrm, buf, total);
+#endif
 		goto done;
 	}
+#if defined(REBREW_SERVERDE)
+	result = fread(buf, size, count, src);
+#else
 	result = fread(buf, size, count, *(char**) zstrm);
+#endif
 done:
 	return result;
 }
+#undef vfs_READ_MEMORY_FLAG
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 struct z_stream_s;

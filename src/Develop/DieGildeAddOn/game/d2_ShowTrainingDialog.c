@@ -68,7 +68,7 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_RestoreHudAfterDialog(void);
@@ -149,7 +149,7 @@ void __cdecl d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targe
 					d2_ShowModalMessageBox((char*) g_14abc44, 0);
 				}
 				else {
-					cm_ExProdObjekt();
+					d3snd_PlayWorkerOrderVoice();
 					if (n > 3) {
 						io_FormatTextBuffer(buf, 0x1a4a, 3);
 						d2_ShowModalMessageBox(buf, 0);

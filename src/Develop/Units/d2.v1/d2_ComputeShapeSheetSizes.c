@@ -16,6 +16,7 @@ int __cdecl d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int*
 	int rows;
 	int prod;
 	int sheetCount;
+	int extraSheets;
 
 	unsigned int i;
 	int k;
@@ -67,8 +68,9 @@ int __cdecl d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int*
 
 		d2_ComputeShapeSheetSizes(shapeCount % prod, cellW, cellH, &shapeCount, tmp, 0);
 		if (shapeCount > 0) {
-			memcpy(&sizesOut[sheetCount], tmp, shapeCount * 4);
-			sheetCount += shapeCount;
+			extraSheets = shapeCount;
+			memcpy(&sizesOut[sheetCount], tmp, extraSheets * 4);
+			sheetCount += extraSheets;
 		}
 	}
 	*countOut = sheetCount;

@@ -5089,7 +5089,6 @@ int __cdecl cm_ExKillTransporter(char* input, char* response)
 #endif
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-/* ADDRESS: SERVERDE 0x1000e290 */
 int __cdecl cm_ExCreateGeb(int cmd, char* result)
 {
 	unsigned short* owner_record;

@@ -1,6 +1,7 @@
 #include <string.h>
 
 extern int d2_CurrentWindowId;
+extern char g_774966;
 
 void __cdecl ls_CaptureSavePreview(void);
 void __cdecl d2_EnterMenuScreen(void);
@@ -68,7 +69,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
         d2_SetElementEnabled(a, 0);
         d2_SetElementEnabled(b, 0);
     }
-    *(unsigned char *)0x774966 = 1;
+    g_774966 = 1;
     c = d2_AddMenuOptionButton(2, *(int *)0x14ac498, d2_CurrentWindowId);
     d = d2_AddMenuOptionButton(3, *(int *)0x14ac49c, d2_CurrentWindowId);
     e = d2_AddMenuOptionButton(4, *(int *)0x14ac4a0, d2_CurrentWindowId);
@@ -124,7 +125,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     }
     d2_RestoreHudAfterPause();
     if (!(*(unsigned char *)0x7747b0 & 4)) *(int *)0x6b7fc0 = 0;
-    *(unsigned char *)0x774966 = 0;
+    g_774966 = 0;
     d2_ClearRadioGroup(group);
     d2_DestroyForm(dialog);
     fcn_004c3140((void *)(unsigned int)*(unsigned char *)0x7766a1);

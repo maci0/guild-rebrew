@@ -22,9 +22,13 @@ extern int g_14abb60;
  * localized name, then pumps the frame delay and dispatches the active dialog. */
 
 /* ADDRESS: GOLDTL 0x005a3820 */
+/* ADDRESS: GOLDDE 0x005885a0 */
 void __cdecl d2_RunWirtshausTableMenu(char* app)
 {
+#if !defined(REBREW_GOLDDE)
+	/* Only English keeps the selected object name in a stack buffer. */
 	char name[0x100];
+#endif
 	char* obj;
 	char* active;
 	char* first;
@@ -33,33 +37,42 @@ void __cdecl d2_RunWirtshausTableMenu(char* app)
 	char* fourth;
 
 
+#if defined(REBREW_GOLDDE)
+	/* DE initializes ESI first, then EBX, EDI and EBP. */
+	second = 0; first = 0; third = 0; fourth = 0;
+#else
 	fourth = 0; second = 0; first = 0; third = 0;
-	obj = d3_FindSceneObject(0, 0xc0, 0, (char*) 0x6aaa48);
+#endif
+	obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH_germ");
 	if (obj != 0) {
 		d3_SetSubtreeVisible(obj, 0);
 	}
-	obj = d3_FindSceneObject(0, 0xc0, 0, (char*) 0x6aaa38);
+	obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH");
 	if (obj != 0) {
 		d3_SetSubtreeVisible(obj, 0);
 	}
 
 	if (main_GetLanguage() == 0) {
+#if !defined(REBREW_GOLDDE)
 		strcpy(name, "ob_KARTENTISCH_germ");
-		obj = d3_FindSceneObject(0, 0xc0, 0, (char*) 0x6aaa48);
+#endif
+		obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH_germ");
 		if (obj == 0) {
-			obj = d3_FindSceneObject(0, 0xc0, 0, (char*) 0x6aaa38);
+			obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH");
 			if (obj == 0) {
 				goto ready;
 			}
 		}
 		d3_SetSubtreeVisible(obj, 1);
 	} else {
+#if !defined(REBREW_GOLDDE)
 		strcpy(name, "ob_KARTENTISCH");
+#endif
 
 
 
 
-		obj = d3_FindSceneObject(0, 0xc0, 0, (char*) 0x6aaa38);
+		obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH");
 		if (obj != 0) {
 			d3_SetSubtreeVisible(obj, 1);
 		}
@@ -67,7 +80,7 @@ void __cdecl d2_RunWirtshausTableMenu(char* app)
 
 ready:
 	d2_ClearStatusTextSlots();
-	if (main_RunFrameLoop(0x5a3820, 0x67fff) == 0) {
+	if (main_RunFrameLoop((int) d2_RunWirtshausTableMenu, 0x67fff) == 0) {
 		return;
 	}
 
@@ -80,7 +93,12 @@ ready:
 			first = RegisterStatusText(g_6a956c, g_14ad100, 0x15);
 			second = RegisterStatusText(g_6a9580, g_14ad0f0, 0xe);
 			third = RegisterStatusText(g_6a9924, g_14a7d28, 0x16);
+#if defined(REBREW_GOLDDE)
+			/* DE pushes ob_KARTENTISCH directly at 0x5886b4. */
+			fourth = RegisterStatusText("ob_KARTENTISCH", g_14abb60, 0x16);
+#else
 			fourth = RegisterStatusText(name, g_14abb60, 0x16);
+#endif
 		}
 		active = sv_ClickedObjekt;
 		if (active != 0) {
@@ -98,7 +116,7 @@ ready:
 				*(int*) (fourth + 0x224) = 1;
 			}
 		}
-		if (main_RunFrameLoop(0x5a3820, 0x67fff) == 0) {
+		if (main_RunFrameLoop((int) d2_RunWirtshausTableMenu, 0x67fff) == 0) {
 			break;
 		}
 	}

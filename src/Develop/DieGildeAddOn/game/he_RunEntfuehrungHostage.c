@@ -64,8 +64,10 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 				io_FormatTextBuffer(b.text, (char*) 0x19da);
 				he_PostEntityMessage(*(int*) (e + 4), *(int*) (e + 4), b.text, 0, 0x5fb, 0);
 				if (*(int*) (e + 0x184) != 0) {
-					if (he_GetEntityHomeTarget(e, &n, (int*) &f, 0) != 0) {
-						ch_StartMovement(*(int*) (e + 4), n, *(int*) &f, 0, 0, (int) 0x6a69c8);
+					int x;
+					int y;
+					if (he_GetEntityHomeTarget(e, &x, &y, 0) != 0) {
+						ch_StartMovement(*(int*) (e + 4), x, y, 0, 0, (int) 0x6a69c8);
 					}
 				}
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));

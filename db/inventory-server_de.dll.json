@@ -391,8 +391,17 @@
   },
   {
     "va": 268470720,
-    "size": 704,
-    "name": "fcn.100089c0"
+    "size": 693,
+    "name": "fcn.100089c0",
+    "extent_history": [
+      {
+        "old_size": 704,
+        "new_size": 693,
+        "reason": "German server extents checked against the bytes: each ends at its ret (vfs_OpenStream after its jump table at 0x10008c74) before alignment padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-11-29T14:20:20.172838+00:00"
+      }
+    ]
   },
   {
     "va": 268471424,
@@ -420,8 +429,17 @@
   },
   {
     "va": 268476272,
-    "size": 144,
-    "name": "fcn.10009f70"
+    "size": 134,
+    "name": "fcn.10009f70",
+    "extent_history": [
+      {
+        "old_size": 144,
+        "new_size": 134,
+        "reason": "German server extents checked against the bytes: each ends at its ret (vfs_OpenStream after its jump table at 0x10008c74) before alignment padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-11-29T14:19:33.492039+00:00"
+      }
+    ]
   },
   {
     "va": 268476736,
@@ -504,8 +522,17 @@
   },
   {
     "va": 268482176,
-    "size": 96,
-    "name": "fcn.1000b680"
+    "size": 91,
+    "name": "fcn.1000b680",
+    "extent_history": [
+      {
+        "old_size": 96,
+        "new_size": 91,
+        "reason": "German server extents checked against the bytes: each ends at its ret (vfs_OpenStream after its jump table at 0x10008c74) before alignment padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-11-29T14:20:01.117207+00:00"
+      }
+    ]
   },
   {
     "va": 268482272,
@@ -1318,13 +1345,31 @@
   },
   {
     "va": 268528624,
-    "size": 80,
-    "name": "fcn.10016bf0"
+    "size": 65,
+    "name": "fcn.10016bf0",
+    "extent_history": [
+      {
+        "old_size": 80,
+        "new_size": 65,
+        "reason": "German server extents checked against the bytes: each ends at its ret (vfs_OpenStream after its jump table at 0x10008c74) before alignment padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-11-29T14:19:51.404392+00:00"
+      }
+    ]
   },
   {
     "va": 268528704,
-    "size": 800,
-    "name": "fcn.10016c40"
+    "size": 797,
+    "name": "fcn.10016c40",
+    "extent_history": [
+      {
+        "old_size": 800,
+        "new_size": 797,
+        "reason": "German server extents checked against the bytes: each ends at its ret (vfs_OpenStream after its jump table at 0x10008c74) before alignment padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-11-29T14:20:29.795614+00:00"
+      }
+    ]
   },
   {
     "va": 268533120,

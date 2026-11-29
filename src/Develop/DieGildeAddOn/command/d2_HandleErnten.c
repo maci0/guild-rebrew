@@ -38,7 +38,7 @@ extern int d2_ObjektNameTable[];
 
 char* __cdecl plt_FindRecordByOwner(int, int);
 void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl d2_SetMouseTooltip(char*);
 
@@ -73,7 +73,7 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 					*(int*) (msg + 0x5c) = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
 					*(int*) (msg + 0x58) = *(int*) (building + 1);
 					cm_SendCopyEntityData(msg);
-					cm_ExProdObjekt();
+					d3snd_PlayWorkerOrderVoice();
 				}
 			}
 			return;

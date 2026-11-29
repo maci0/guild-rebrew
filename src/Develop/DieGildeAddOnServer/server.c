@@ -1403,9 +1403,18 @@ int __cdecl ProcessSendData(void)
 	unsigned char* slot_cursor;
 	int result;
 	unsigned int* pkt;
+#if defined(REBREW_SERVERDE)
+	int offset;
 
+	/* Native 0x10009f74 iterates a byte offset, not a connection pointer. */
+	offset = 0;
+#else
 	slot_cursor = g_connections;
+#endif
 	do {
+#if defined(REBREW_SERVERDE)
+		slot_cursor = g_connections + offset * 0x264264;
+#endif
 		if ((slot_cursor[0] & 1) != 0) {
 			result = srv_SendPlayerData((unsigned int*) slot_cursor);
 			if (result == -1) {
@@ -1416,8 +1425,13 @@ int __cdecl ProcessSendData(void)
 				if (pkt == 0 || (*(unsigned int*) slot_cursor & 0x100) == 0) {
 					break;
 				}
+#if defined(REBREW_SERVERDE)
+				memcpy(g_connections + offset * 0x264264 + 0xb1, pkt, 0x99);
+				list_unlink_relink((char*) slot_cursor, (char*) pkt);
+#else
 				memcpy(slot_cursor + 0xb1, pkt, 0x99);
 				list_unlink_relink((char*) slot_cursor, *(char**) (slot_cursor + 0x2641f4));
+#endif
 				*(unsigned int*) slot_cursor &= ~0x100;
 				result = srv_SendPlayerData((unsigned int*) slot_cursor);
 				if (result == -1) {
@@ -1428,8 +1442,13 @@ int __cdecl ProcessSendData(void)
 				return -1;
 			}
 		}
+#if defined(REBREW_SERVERDE)
+		offset++;
+	} while (offset < 8);
+#else
 		slot_cursor += 0x264264;
 	} while ((int) slot_cursor < (int) g_connections + 0x1321320);
+#endif
 	return 0;
 }
 #pragma optimize("", on)

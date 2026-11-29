@@ -10,6 +10,7 @@ int __cdecl ahm_CalcRecipeScore(char* p)
 	float alt;
 
 	q = ahm_FindRecipePrototypeByKey(*(int*) (p + 0xc));
+	alt = 0.0f;
 	v = (float) *(unsigned char*) (p + 4) * 0.003968254f;
 	s = v * v;
 	v = (float) *(unsigned char*) (p + 5) * 0.003968254f;
@@ -18,7 +19,9 @@ int __cdecl ahm_CalcRecipeScore(char* p)
 	s = s + v * v;
 	v = (float) *(unsigned char*) (p + 7) * 0.003968254f;
 	s = s + v * v;
-	alt = q ? *(float*) (q + 8) + *(float*) (q + 4) : 0.0f;
+	if (q != 0) {
+		alt = *(float*) (q + 8) + *(float*) (q + 4);
+	}
 	alt = alt * 500.0f;
 	return (int) (alt + s * 500.0f) << 5;
 }

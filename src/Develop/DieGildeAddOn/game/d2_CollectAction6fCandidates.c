@@ -36,7 +36,7 @@ int __cdecl d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, 
 	}
 	if (max != 0) {
 		memset(out, 0, max * 0x38);
-		for (i = 0; i < (count <= max ? count : max); i++, out++) {
+		for (i = 0; i < (count < max ? count : max); i++, out++) {
 			out->house = ps[i];
 			d2_BuildPersonStatusDesc(out);
 			out->value = gm_MatchesTargetFilter(*who, *out->house, kind, 0);

@@ -57,7 +57,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_ExProdObjekt(void);
+void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl he_AssignActionSlot(int, int, int, char*);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -123,7 +123,7 @@ int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e)
 					else {
 						r = 1;
 						cm_SendCopyEntityData(&pkt);
-						cm_ExProdObjekt();
+						d3snd_PlayWorkerOrderVoice();
 						d2_DialogCloseRequested = 2;
 					}
 				}
