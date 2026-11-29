@@ -24,7 +24,9 @@ void __cdecl he_AssignActionSlot(char*, int, int, int);
 char* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(char*);
 char* __cdecl evt_LoadScript(char*);
-int __cdecl vfs_LookupPath(char*, void*, void**);
+typedef struct VFS_FILE VFS_FILE;
+typedef struct VFS_DIR VFS_DIR;
+VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int __cdecl evt_CallScriptFunction(char*, int, ...);
 void __cdecl cm_SendChainRecordLookup(int, char, char, short, char, int);
 char* __cdecl gm_QueryEntities(int, int, ...);
@@ -70,7 +72,7 @@ void __cdecl he_UpdateErnten(char* ev)
 							sprintf(erm, "Ernten_start_%s", plantInfo + 2);
 							sprintf(path, "%slocations/%s/%s_%s.esc", "x:\\engine\\gfx\\scripts\\",
 							        ent + 1, erm, ent + 1);
-							if (vfs_LookupPath(path, vfs_RootDir, &found)) {
+							if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
 								char* script = evt_LoadScript(path);
 
 								if (script != 0) {
@@ -113,7 +115,7 @@ void __cdecl he_UpdateErnten(char* ev)
 							sprintf(erm, "Ernten_end_%s", plantInfo + 2);
 							sprintf(path, "%slocations/%s/%s_%s.esc", "x:\\engine\\gfx\\scripts\\",
 							        ent + 1, erm, ent + 1);
-							if (vfs_LookupPath(path, vfs_RootDir, &found)) {
+							if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
 								char* script = evt_LoadScript(path);
 
 								if (script != 0) {

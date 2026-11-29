@@ -23,7 +23,9 @@ int __cdecl cm_GetCommandStatus(unsigned int);
 int __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
 char* __cdecl evt_LoadScript(char*);
-int __cdecl vfs_LookupPath(char*, void*, void**);
+typedef struct VFS_FILE VFS_FILE;
+typedef struct VFS_DIR VFS_DIR;
+VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int __cdecl evt_CallScriptFunction(char*, int, ...);
 void __cdecl init_GetGebaeudeSceneName(int, char*);
 
@@ -196,11 +198,11 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 					}
 					sprintf(path, "%slocations\\%s\\%s%i_%s.esc", "x:\\engine\\gfx\\scripts\\",
 					        name, job, k, name);
-					if (!vfs_LookupPath(path, (void*) vfs_RootDir, &found)) {
+					if (!vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
 						sprintf(path, "%slocations\\%s\\%s0_%s.esc", "x:\\engine\\gfx\\scripts\\",
 						        name, job, name);
 					}
-					if (vfs_LookupPath(path, (void*) vfs_RootDir, &found)) {
+					if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
 						sprintf(sp, "sp_%i", *(int*) (ent + 4));
 						script = evt_LoadScript(path);
 						if (script != 0) {

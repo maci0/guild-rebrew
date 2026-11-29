@@ -63,7 +63,7 @@ void __cdecl msx_InitDrivers(int, int, int);
 void __cdecl msx_ApplyAudioSettings(void);
 void __cdecl main_InitFrameProfile(void);
 void __cdecl d3_ResetSceneContextIndices(void);
-void __cdecl ch_InitActionQueue(void);
+int __cdecl ch_InitActionQueue(void);
 void __cdecl d3_InitRenderVertexBuffers(void);
 void __cdecl ai_InitContextAndGoodsLists(void);
 void __cdecl ahm_ReloadAlchemyPrototypes(int);

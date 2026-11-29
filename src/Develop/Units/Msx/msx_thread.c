@@ -13,7 +13,7 @@ extern Chan_14cc460 msx_NullTrack;
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
 int __cdecl msx_OpenDigOutput(int* out, int a, int b, int c);
-void __cdecl msx_ReleaseWaveDriver(int h);
+int __cdecl msx_ReleaseWaveDriver(int* waveDriver);
 void __cdecl msx_RunTrackThread(void* arg);
 
 /* ADDRESS: GOLD 0x00423770 */
@@ -50,12 +50,12 @@ int __cdecl msx_InitDrivers(int a, int b, int c)
 		return -1;
 	}
 	if (!QueryPerformanceFrequency(&(*(LARGE_INTEGER*)&g_6b6f88))) {
-		msx_ReleaseWaveDriver(msx_TrackDriver);
+		msx_ReleaseWaveDriver((int*) msx_TrackDriver);
 		msx_TrackDriver = 0;
 		return -1;
 	}
 	if (CreateThread(0, 0, (LPTHREAD_START_ROUTINE) msx_RunTrackThread, 0, 0, &tid) == 0) {
-		msx_ReleaseWaveDriver(msx_TrackDriver);
+		msx_ReleaseWaveDriver((int*) msx_TrackDriver);
 		msx_TrackDriver = 0;
 		return -1;
 	}

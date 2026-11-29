@@ -18,7 +18,7 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
+void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl d2_ShowGraveyardConfirm(char*, int, unsigned char);

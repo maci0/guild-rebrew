@@ -25,7 +25,7 @@ int __cdecl gm_ResolveWirtshausOffer();
 int __cdecl gm_IsDiceStageValid();
 int __cdecl gm_ExecuteDiceStage();
 int __cdecl ai_EvalBlackjackAction();
-int __cdecl gm_UpdateBlackjackState();
+int __cdecl gm_UpdateDiceGameState();
 int __cdecl cm_RequestTransferCurrencyNoKill();
 int __cdecl fcn_00502850();
 int __cdecl gm_QueryEntities();
@@ -247,7 +247,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
         }
         if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
           gm_ExecuteDiceStage(&v14,v13[2],1);
-          gm_UpdateBlackjackState(&v14);
+          gm_UpdateDiceGameState(&v14);
           if (v25) {
             d2_ShowWirtshausDiceStep(&v14,v12,1,windowId,3,0x14,1);
           }
@@ -263,7 +263,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
             }
             if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
               gm_ExecuteDiceStage(&v14,v21[0],1);
-              gm_UpdateBlackjackState(&v14);
+              gm_UpdateDiceGameState(&v14);
               if (v25) {
                 d2_ShowWirtshausDiceStep(&v14,v24,1,windowId,2,0x14,1);
               }
@@ -277,7 +277,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
                     d2_ShowWirtshausDiceStep(&v14,v24,v9,windowId,2,0x96,0);
                     if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
                       gm_ExecuteDiceStage(&v14,*v24,v9);
-                      gm_UpdateBlackjackState(&v14);
+                      gm_UpdateDiceGameState(&v14);
                       d2_ShowWirtshausDiceStep(&v14,v24,v9,windowId,2,0x14,1);
                       if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) goto label_5a1b81;
                     }
@@ -320,13 +320,13 @@ label_5a1b81:
                           d2_ClearWindowChildren((*(int *)&d2_CurrentWindowId),1);
                           d2_ShowWirtshausDiceStep(&v14,v12,v22[v11 * 0x43 + 1],windowId,3,0x96,0);
                           gm_ExecuteDiceStage(&v14,v3,v22[v11 * 0x43 + 1]);
-                          gm_UpdateBlackjackState(&v14);
+                          gm_UpdateDiceGameState(&v14);
                           d2_ShowWirtshausDiceStep(&v14,v12,v22[v11 * 0x43 + 1],windowId,3,0x14,1);
                           if ((v13[1] != 5) && (v13[1] != 6)) {
                             v9 = ai_EvalBlackjackAction(&v14,*v24);
                             d2_ShowWirtshausDiceStep(&v14,v24,v9,windowId,2,0x96,0);
                             gm_ExecuteDiceStage(&v14,*v24,v9);
-                            gm_UpdateBlackjackState(&v14);
+                            gm_UpdateDiceGameState(&v14);
                             d2_ShowWirtshausDiceStep(&v14,v24,v9,windowId,2,0x14,1);
                             if ((v13[1] != 5) && (v13[1] != 6)) break;
                           }

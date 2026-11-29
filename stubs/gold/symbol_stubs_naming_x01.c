@@ -948,9 +948,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(int a, int b)
 	return 0;
 }
 
-void __cdecl io_SetMouseCursorPos(int x, int y)
-{
-}
+
 
 int __cdecl ls_LoadClientBuildingEntityState(void* stream)
 {

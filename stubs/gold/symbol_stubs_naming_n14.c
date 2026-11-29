@@ -310,10 +310,7 @@ int __cdecl msx_OpenDigOutput(int* out, int a, int b, int c)
 	return 0;
 }
 
-int __cdecl msx_ReleaseWaveDriver(int a)
-{
-	return 0;
-}
+
 
 void __cdecl msx_UpdateTracks(void)
 {
@@ -332,9 +329,7 @@ void __cdecl snd_ReleaseAllSampleBanks(void)
 {
 }
 
-void __cdecl tr_AllocTraceBuffer(int a)
-{
-}
+
 
 int __cdecl txt_FindTextBank(const char* name)
 {

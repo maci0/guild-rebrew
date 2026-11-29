@@ -1188,8 +1188,10 @@ void __cdecl gm_ObjectsAvailble(int season)
 
 	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
 	if (g_active_player_count == 0) {
+#if defined(REBREW_SERVER)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x7cf,
 			"gm_ObjectsAvailble(): Kein Markt", 1);
+#endif
 		return;
 	}
 
@@ -1474,23 +1476,11 @@ float __cdecl gm_GetObjektPrice(int season, int id)
  * pointer or NULL. */
 
 
-#if defined(REBREW_SERVER)
-/* ADDRESS: SERVERDE 0x10014af0 */
-char* __cdecl gm_FindSlotById(int arg1, int arg2)
-{
-	int i;
-
-	for (i = 0; i < 0x55; i++) {
-		if (*(unsigned short*) ((int) g_entity_end + 0x10 + arg1 * 0x2a90 + i * 0x80) == arg2) {
-			return (char*) ((int) g_entity_end + 0x10 + arg1 * 0x2a90 + i * 0x80);
-		}
-	}
-	return 0;
-}
-#endif
 #if !defined(REBREW_SERVER)
 #include "season_slots.h"
+#endif
 
+/* ADDRESS: SERVERDE 0x10014af0 */
 /* ADDRESS: GOLDTL 0x005027d0 */
 /* ADDRESS: GOLDDE 0x004ede10 */
 char* __cdecl gm_FindSlotById(int arg1, int arg2)
@@ -1498,13 +1488,18 @@ char* __cdecl gm_FindSlotById(int arg1, int arg2)
 	int i;
 
 	for (i = 0; i < 0x55; i++) {
+#if defined(REBREW_SERVER)
+		if (*(unsigned short*) ((int) g_entity_end + 0x10 + arg1 * 0x2a90 + i * 0x80) == arg2) {
+			return (char*) ((int) g_entity_end + 0x10 + arg1 * 0x2a90 + i * 0x80);
+		}
+#else
 		if (((MARKET_STOCK_SLOT*)(gm_MarketStockTable + arg1 * 0x2a90))[i].objekt_id == arg2) {
 			return (char*)&((MARKET_STOCK_SLOT*)(gm_MarketStockTable + arg1 * 0x2a90))[i];
 		}
+#endif
 	}
 	return 0;
 }
-#endif
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: map distance between two tile positions (discarded). */
 double __cdecl gm_GetTileDistance(int x1, int y1, int x2, int y2)

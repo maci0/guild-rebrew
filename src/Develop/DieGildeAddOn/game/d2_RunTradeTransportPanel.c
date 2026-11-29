@@ -29,7 +29,7 @@ int __cdecl d2_CreateWindowTextButton(int, int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DispatchTutorialInput(int, char*, int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
+void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_SetSlotVisibility(int, int);
 float __cdecl gm_CalcLevelProductionBonus(int);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);

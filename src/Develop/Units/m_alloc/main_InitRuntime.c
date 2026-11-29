@@ -10,7 +10,7 @@ int sprintf(char*, const char*, ...);
 __declspec(dllimport) int __stdcall CreateDirectoryA(const char*, void*);
 void __cdecl InitializeLogAndErrorHandler(void*, void*, int, int);
 void __cdecl m_init(int);
-void __cdecl tr_AllocTraceBuffer(int);
+int __cdecl tr_AllocTraceBuffer(unsigned short count);
 void __cdecl vfs_init(char*, int);
 void __cdecl tb_StartTimer(int, int);
 void __cdecl main_ShutdownEngine(void);

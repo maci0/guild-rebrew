@@ -1291,129 +1291,23 @@ extern int g_file_version; /* 0x1002d4ec */
 
 #include "save_header_tail.h"
 extern char g_save_header_tail[]; /* 0x1002d4f0 */
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-/* ADDRESS: SERVERDE 0x100111a0 */
-int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
-{
-	void* buf;
-	int i;
-
-	buf = m_alloc(0xe100, "ls:tmp");
-	if (!ls_ReadVfsDataChecked(dest, 4, 1, stream)) {
-		return 0;
-	}
-	g_file_version = *(int*) dest;
-	if (!ls_ReadVfsDataChecked(dest + 4, 1, 1, stream)) {
-		return 0;
-	}
-	if (!ls_ReadVfsDataChecked(dest + 5, 0x20, 1, stream)) {
-		return 0;
-	}
-	if (!ls_ReadVfsDataChecked(dest + 0x28, 8, 1, stream)) {
-		return 0;
-	}
-	if (!ls_ReadVfsDataChecked(dest + 0x30, 1, 1, stream)) {
-		return 0;
-	}
-	if (g_file_version >= 0x10033) {
-		if (!ls_ReadVfsDataChecked(dest + 0x31, 1, 1, stream)) {
-			return 0;
-		}
-	}
-	if (g_file_version >= 0x10028) {
-		if (!ls_ReadVfsDataChecked(dest + 0x32, 0xe, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x40, 0x10, 1, stream)) {
-			return 0;
-		}
-		if (g_file_version >= 0x10054) {
-			if (!ls_ReadVfsDataChecked(dest + 0x50, 0x10, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(dest + 0x63, 1, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(dest + 0x64, 4, 1, stream)) {
-				return 0;
-			}
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x60, 1, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x61, 1, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x62, 1, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x68, 4, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x6c, 1, 1, stream)) {
-			return 0;
-		}
-		if (!ls_ReadVfsDataChecked(dest + 0x6d, 1, 1, stream)) {
-			return 0;
-		}
-		if (g_file_version >= 0x1002b) {
-			if (!ls_ReadVfsDataChecked(dest + 0x70, 4, 1, stream)) {
-				return 0;
-			}
-			if (!ls_ReadVfsDataChecked(dest + 0x74, 4, 1, stream)) {
-				return 0;
-			}
-		}
-		else {
-			*(int*) (dest + 0x70) = -1;
-			*(int*) (dest + 0x74) = -1;
-		}
-		if (g_file_version >= 0x10034) {
-			for (i = 0; i < 8; i++) {
-				if (!ls_ReadVfsDataChecked(dest + 0x78 + i * 4, 4, 1, stream)) {
-					return 0;
-				}
-			}
-		}
-		if (!ls_ReadVfsDataChecked(buf, 0xe100, 1, stream)) {
-			return 0;
-		}
-	}
-	if (buf != 0) {
-		m_FreeTracked(buf);
-	}
-	if (g_file_version < 0x10025) {
-		return 0;
-	}
-	if (g_file_version >= 0x10038) {
-		if (!ls_ReadVfsDataChecked(dest + 0x98, 4, 1, stream)) {
-			return 0;
-		}
-	}
-	else {
-		*(int*) (dest + 0x98) = 2;
-	}
-	if (g_file_version >= 0x10039) {
-		dest += 0x9c;
-		if (!ls_ReadVfsDataChecked(dest, 0x60, 1, stream)) {
-			return 0;
-		}
-	}
-	else {
-		*(struct SAVE_HEADER_LEGACY_PREFIX*) (dest + 0x9c) = *(struct SAVE_HEADER_LEGACY_PREFIX*) g_save_header_tail;
-	}
-	return 1;
-}
-#endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
 extern unsigned short ls_SavePreviewPixels[];
 int __cdecl d2_PackColorForPixelFormat(char a, char b, char c);
+#endif
 
+/* ADDRESS: SERVERDE 0x100111a0 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x0050b180 */
 int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
 {
+#if defined(REBREW_SERVER)
+	void* buf;
+	int i;
+
+	buf = m_alloc(0xe100, "ls:tmp");
+#else
 	unsigned char* buf;
 	int i;
 	int n;
@@ -1422,6 +1316,7 @@ int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
 
 	n = 0;
 	buf = m_alloc(0xe100, &s_ls_tmp_1002d4fc);
+#endif
 	if (!ls_ReadVfsDataChecked(dest, 4, 1, stream)) {
 		return 0;
 	}
@@ -1501,12 +1396,14 @@ int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
 		if (!ls_ReadVfsDataChecked(buf, 0xe100, 1, stream)) {
 			return 0;
 		}
+#if !defined(REBREW_SERVER)
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {
 				ls_SavePreviewPixels[n] = (unsigned short) d2_PackColorForPixelFormat(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
 				n++;
 			}
 		}
+#endif
 	}
 	if (buf != 0) {
 		m_FreeTracked(buf);
@@ -1533,7 +1430,6 @@ int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
 	}
 	return 1;
 }
-#endif
 
 void __cdecl gm_CleanupObjectEntities(void);
 extern int g_query_limit; /* 0x10035450 */
@@ -2036,11 +1932,13 @@ int __cdecl ls_LoadEntities(void* ctx)
 
 #if defined(REBREW_SERVER)
 	if (ls_ReadVfsDataChecked(&id, 2, 1, ctx) == 0) {
-#else
-	if (ls_ReadVfsDataChecked(&gm_LocalPlayerSlot, 2, 1, ctx) == 0) {
-#endif
 		return 0;
 	}
+#else
+	if (ls_ReadVfsDataChecked(&gm_LocalPlayerSlot, 2, 1, ctx) == 0) {
+		return 0;
+	}
+#endif
 	if (ls_ReadVfsDataChecked(&header_field, 4, 1, ctx) == 0) {
 		return 0;
 	}

@@ -1938,10 +1938,7 @@ int __cdecl UsingGate(void* t)
 	return 0;
 }
 
-int __cdecl amt_ClearEntityLinks(short* a)
-{
-	return 0;
-}
+
 
 int __cdecl amt_CountTownHallSeats(void)
 {

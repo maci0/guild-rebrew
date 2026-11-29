@@ -616,3 +616,37 @@ impl = ""
 
 [specials.gm_StepCityPopulation]
 impl = ""
+
+[specials.amt_ClearEntityLinks]
+impl = ""
+
+[specials.amt_ProcessOfficeElections]
+impl = ""
+
+[specials.d3_BuildOctreeHistogram]
+impl = ""
+
+[specials.d3_ReduceOctreeColors]
+impl = ""
+
+[specials.d2_CreateButtonRow]
+impl = ""
+
+[specials.msx_ReleaseWaveDriver]
+impl = ""
+
+[specials.tr_AllocTraceBuffer]
+impl = ""
+
+[specials.CrashDumpClientUnhandledExceptionFilter]
+impl = ""
+
+[specials.gm_ExecZunftPreismanipulation]
+impl = ""
+
+[specials.io_SetMouseCursorPos]
+impl = ""
+
+# Gold callers of the shared d2.v1 text code; the TL and German body is d2.v1/d2_MeasureTextWidth.c.
+[specials.d2_MeasureTextWidth]
+impl = "int __cdecl d2_MeasureTextWidth(char* text, int font) { return 0; }"

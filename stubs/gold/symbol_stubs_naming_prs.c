@@ -17,8 +17,5 @@ int __cdecl d3_FindSceneEventId(char* a)
 	return 0;
 }
 
-int __cdecl gm_ExecZunftPreismanipulation(int a, int* b)
-{
-	return 0;
-}
+
 

@@ -16,7 +16,7 @@ int __cdecl amt_CanUpgradeBuildingTier2(char* e);
 int __cdecl gm_GetSeasonTreasury(char* e, char k);
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
-int __cdecl gm_ExecZunftPreismanipulation(int, int*);
+unsigned int __cdecl gm_ExecZunftPreismanipulation(char*, int*);
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
@@ -30,7 +30,7 @@ int __cdecl ai_RunZunftPreismanipulation(int a1, char* e)
 		m[1] = *(int*) (e + 4);
 		m[0] = 3;
 		m[2] = *(int*) (e + 0x10);
-		gm_ExecZunftPreismanipulation(a1, m);
+		gm_ExecZunftPreismanipulation((char*) a1, m);
 		return 0x36;
 	}
 	return 0;

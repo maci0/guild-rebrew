@@ -1,4 +1,4 @@
-void __cdecl d3_SetObjectColorCallback();
+char __cdecl d3_SetObjectColorCallback(char* a, int* v);
 extern char d3_ActiveScene[];
 
 int __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);

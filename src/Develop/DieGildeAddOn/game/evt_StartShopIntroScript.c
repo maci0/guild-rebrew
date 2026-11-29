@@ -10,7 +10,9 @@ extern char g_6790c8[];
 int __cdecl gm_FindBuildingOwner(void*);
 int __cdecl gm_CheckEntityType(void*);
 int __cdecl fcn_0064d41a(char*, char*, ...);
-int __cdecl vfs_LookupPath(char*, int, char*);
+typedef struct VFS_FILE VFS_FILE;
+typedef struct VFS_DIR VFS_DIR;
+VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int __cdecl evt_LoadScript(char*);
 int __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(int);
@@ -72,7 +74,7 @@ fmt:
 			fcn_0064d41a(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
 		}
 	}
-	r = vfs_LookupPath(path, (int) vfs_RootDir, (char*) &zv[1]);
+	r = (int) vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &zv[1]);
 	if (!r) {
 		return;
 	}

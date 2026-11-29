@@ -62,10 +62,7 @@ void __cdecl d2_CloseAllEntityStatusPopups(void)
 
 
 
-int __cdecl d2_CreateButtonRow(int a, int b, int* c, int d, ...)
-{
-	return 0;
-}
+
 
 void __cdecl d2_DrawSkillBar(int a, int b, char* c, int d, int e)
 {

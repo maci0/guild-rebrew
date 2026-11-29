@@ -68,6 +68,7 @@ extern Rec18_68da68 amt_OfficeRoleTemplates[];
 extern char g_68de84[];
 extern char str_empty[];
 extern float flt_0_0;
+extern float flt_1_0;
 extern char* gm_CityEntity;
 
 typedef struct {
@@ -260,23 +261,6 @@ typedef struct Rec_4eafe0 {
 	char pad11[7];
 } Rec_4eafe0;
 
-typedef struct {
-	unsigned short id;
-	char pad2[0xe];
-	int f10;
-	int f14;
-	int f18;
-	int f1c;
-	float f20;
-	float f24;
-	float f28;
-	float f2c;
-	int f30;
-	int f34;
-	float f38;
-	char pad3c[0x44];
-} slot80;
-
 void __cdecl he_NotifyOfficeAction(void* a1, void* a2);
 int __cdecl amt_VacateOfficeSlot(unsigned char id);
 int __cdecl amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out);
@@ -302,13 +286,33 @@ void __cdecl lc_GetBauplatzPrefix(int, char*);
 int __cdecl d3_CollectUnusedSceneObjects(char*, int*);
 char* __cdecl strupr(char*);
 void __cdecl ReportClientMessage(const char*);
+void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+#endif
+
+#if !defined(REBREW_SERVER)
+typedef struct {
+	unsigned short id;
+	char pad2[0xe];
+	int f10;
+	int f14;
+	int f18;
+	int f1c;
+	float f20;
+	float f24;
+	float f28;
+	float f2c;
+	int f30;
+	int f34;
+	float f38;
+	char pad3c[0x44];
+} slot80;
+
 int __cdecl gm_MapZunftToBuildingCategory(int k);
 void __cdecl gm_GenerateShuffledIndices(int a1, int* a2);
 slot80* __cdecl gm_FindSlotById(int a1, int a2);
 float __cdecl gm_CalcMarketSlotPriceByObjektId(int a1, int a2);
 int __cdecl cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int __cdecl d2_ShowModalMessageBox(char* text, int arg);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 #endif
 
 
@@ -1309,7 +1313,7 @@ int __cdecl amt_SwapOfficeOccupants(unsigned char* request)
 }
 #endif
 
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVER 0x1000b990 */
 int __cdecl amt_ClearEntityLinks(char* entity)
 {
@@ -2943,7 +2947,7 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004e9ee0 */
 /* ADDRESS: GOLDDE 0x004d6330 */
 int __cdecl amt_ProcessOfficeElections(void)
@@ -4167,7 +4171,7 @@ int __cdecl amt_CheckHighOfficeEligibility(unsigned char* obj)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 extern Rec15_699058 g_699058[37];
 /* ADDRESS: GOLDTL 0x004eb3e0 */
 /* ADDRESS: GOLDDE 0x004d7830 */

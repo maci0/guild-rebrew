@@ -726,7 +726,7 @@ done_walk:
 
 	return 1;
 }
-#elif !defined(REBREW_GOLD)
+#else
 /* Client build has no LogMessageInternal error arms, so every failure path
  * shares the single VirtualFree(pDbgBuf) and CloseHandle(hDbgFile) tail. */
 /* ADDRESS: GOLDTL 0x0041cbc0 */
@@ -1314,7 +1314,7 @@ void __cdecl ShutdownLogAndErrorHandler(void)
 	g_owner_window = 0;
 	g_log_mode_flags = 0;
 }
-#elif !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x0041d850 */
 /* ADDRESS: GOLDDE 0x0041b4f0 */
 void __cdecl ShutdownClientLogAndErrorHandler(void)

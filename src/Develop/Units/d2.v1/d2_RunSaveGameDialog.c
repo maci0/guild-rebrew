@@ -77,7 +77,9 @@ void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*)
 void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl vfs_LookupPath(char*, int, int*);
+typedef struct VFS_FILE VFS_FILE;
+typedef struct VFS_DIR VFS_DIR;
+VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl d2_EditSlotTextInput(int, int, char*);
 int __cdecl d2_ConfirmTextIdMessageBox(char*, int);
@@ -134,7 +136,7 @@ int __cdecl d2_RunSaveGameDialog(Blob* src)
 				}
 				flag = 0;
 				sprintf(tmp, s_6acfb4, slots[i].rec.name);
-				if (vfs_LookupPath(tmp, vfs_RootDir, &st)) {
+				if (vfs_LookupPath(tmp, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &st)) {
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);

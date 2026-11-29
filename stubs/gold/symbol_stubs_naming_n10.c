@@ -14,10 +14,7 @@ int g_100e760 = 0;
 char g_67e33c[1] = {0};
 
 /* Function stubs */
-int __stdcall CrashDumpClientUnhandledExceptionFilter(void* pExceptionPointers)
-{
-	return 0;
-}
+
 
 int __cdecl PlayVideo(int a)
 {
@@ -37,10 +34,7 @@ void __cdecl amt_ClearEntityOffices(void* entity)
 {
 }
 
-int __cdecl amt_ProcessOfficeElections(void)
-{
-	return 0;
-}
+
 
 void __cdecl amt_ReleaseEntityOffices(unsigned char* a, int b)
 {
@@ -74,10 +68,7 @@ void __cdecl d2_EnterBuildingObjekt(void* p, int a, void* b)
 
 
 
-int __cdecl d3_BuildOctreeHistogram(void* dst, int n)
-{
-	return 0;
-}
+
 
 
 
@@ -86,9 +77,7 @@ int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch
 	return 0;
 }
 
-void __cdecl d3_ReduceOctreeColors(int a)
-{
-}
+
 
 void __cdecl d3snd_PlayWorkerOrderVoice(void)
 {

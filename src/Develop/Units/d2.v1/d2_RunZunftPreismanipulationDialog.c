@@ -13,7 +13,7 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl gm_CheckZunftPreismanipulation(char*);
-int __cdecl gm_ExecZunftPreismanipulation(int, int*);
+unsigned int __cdecl gm_ExecZunftPreismanipulation(char*, int*);
 int __cdecl io_AppendText();
 int __cdecl d2_CheckActionBlocker(void*, int);
 int __cdecl d2_ShowModalMessageBox(void*, int);
@@ -96,13 +96,13 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 				pb[0] = 3;
 				pb[1] = cur + 1;
 				pb[2] = 1;
-				gm_ExecZunftPreismanipulation((int) ((unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) n]), pb);
+				gm_ExecZunftPreismanipulation((char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) n], pb);
 				*(int*) &d2_DialogCloseRequested = 1;
 			} else if (n == sel[1]) {
 				pa[0] = 3;
 				pa[1] = cur + 1;
 				pa[2] = -1;
-				gm_ExecZunftPreismanipulation((int) ((unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) &gm_LocalPlayerSlot]), pa);
+				gm_ExecZunftPreismanipulation((char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) &gm_LocalPlayerSlot], pa);
 				*(int*) &d2_DialogCloseRequested = 1;
 			} else {
 				j = 0;

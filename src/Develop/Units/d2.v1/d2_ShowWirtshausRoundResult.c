@@ -10,7 +10,7 @@ int __cdecl gm_ResolveWirtshausOffer();
 int __cdecl gm_IsDiceStageValid();
 int __cdecl gm_ExecuteDiceStage();
 int __cdecl ai_EvalBlackjackAction();
-int __cdecl gm_UpdateBlackjackState();
+int __cdecl gm_UpdateDiceGameState();
 int __cdecl cm_RequestTransferCurrencyNoKill();
 int __cdecl gm_LookupEntityRecordById();
 int __cdecl gm_AmountToUnits();

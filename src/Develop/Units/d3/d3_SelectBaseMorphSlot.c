@@ -11,8 +11,13 @@ char* __cdecl d3_SelectBaseMorphSlot(char* a)
 
 	best = flt_0_0;
 	res = 0;
+#ifdef REBREW_GOLD
+	if (a[0x194] != 0) {
+		e = a + 0x154;
+#else
 	if (a[0x4a0] != 0) {
 		e = a + 0x460;
+#endif
 		for (i = 3; i != 0; i--) {
 			if (*(int*) (e + 0x28) != 0 && *(float*) e > best) {
 				best = *(float*) e;
