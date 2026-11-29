@@ -2,7 +2,7 @@
 
 
 int __cdecl gm_IsEntityHomeInLocalShard(unsigned short*);
-int __cdecl gm_IsLocalSimEntity(unsigned short*);
+int __cdecl gm_IsLocalSimEntity(char*);
 
 /* ADDRESS: GOLDDE 0x0053d1e0 */
 int __cdecl he_IsEntityEligibleForIllness(unsigned short* e)
@@ -19,5 +19,5 @@ int __cdecl he_IsEntityEligibleForIllness(unsigned short* e)
 	if (gm_IsEntityHomeInLocalShard(e)) {
 		return 1;
 	}
-	return gm_IsLocalSimEntity(e) != 0;
+	return gm_IsLocalSimEntity((char*) e) != 0;
 }

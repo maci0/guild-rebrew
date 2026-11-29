@@ -31,7 +31,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl gm_CalcEntityInventoryStats(char*, char*);
 int __cdecl gm_CalcEscortCost(int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl d2_DispatchTutorialInput(int, char*, int, int);
+void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0059c5f0 */
 int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
@@ -66,7 +66,7 @@ int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, cha
 			cm_RequestTransferCurrencyNoKill(-1, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id, gm_ActiveTownIndex, res);
 		}
 		if (playerIdx == gm_LocalPlayerSlot) {
-			d2_DispatchTutorialInput(0x24, dest, 0, 0);
+			d2_DispatchTutorialInput(0x24, (int) dest, 0, 0);
 		}
 	}
 	return res;

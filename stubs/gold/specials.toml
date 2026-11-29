@@ -650,3 +650,37 @@ impl = ""
 # Gold callers of the shared d2.v1 text code; the TL and German body is d2.v1/d2_MeasureTextWidth.c.
 [specials.d2_MeasureTextWidth]
 impl = "int __cdecl d2_MeasureTextWidth(char* text, int font) { return 0; }"
+
+[specials.ai_SelectBestMethod]
+impl = ""
+
+[specials.ls_SaveGame]
+impl = ""
+
+[specials.d2_SetBildArgument]
+impl = ""
+
+[specials.fcn_00430c50]
+impl = ""
+
+[specials.d3_FocusCameraOnEntity]
+impl = ""
+
+[specials.he_UpdateEvent0a1]
+impl = ""
+
+[specials.d3_InterpolateSceneFog]
+impl = ""
+
+[specials.gm_IsLocalSimEntity]
+impl = ""
+
+[specials.d2_DispatchTutorialInput]
+impl = ""
+
+[specials.rd_AllBauplatzToSupermap]
+impl = ""
+
+# Gold callers of the client disc check (main_RunGameLoop.c, gm_RunRoundUpdate.c alias gm_CheckRoundDisc); the TL and German body CheckGameDisc.c returns 1.
+[specials.CheckGameDisc]
+impl = "int __cdecl CheckGameDisc(void) { return 1; }"

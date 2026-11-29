@@ -27,7 +27,7 @@ unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl d2_CreateWindowTextButton(int, int, int);
 void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DispatchTutorialInput(int, char*, int, int);
+void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_SetSlotVisibility(int, int);
@@ -382,7 +382,7 @@ l_after:
 	}
 
 	/* 0x5bacd6: open the panel window and select its fourth page */
-	d2_DispatchTutorialInput(0x23, (char*) entity, 0, 0);
+	d2_DispatchTutorialInput(0x23, (int) entity, 0, 0);
 	f.v2c = d2_LoadForm(0, 0, "Handel\\Handel_Transport");
 	d2_CenterDialogWindows(f.v2c);
 	d2_SetForm(f.v2c, 4);
@@ -1157,12 +1157,12 @@ l_5bc253:
 			if (d2_DispatchTutorialEvent(0x28, f.v14, 0, slot_value) == 0) {
 				continue;
 			}
-			d2_DispatchTutorialInput(0x28, f.v14, 0, slot_value);
+			d2_DispatchTutorialInput(0x28, (int) f.v14, 0, slot_value);
 		} else if (f.v70 != 0) {
 			if (d2_DispatchTutorialEvent(0x26, f.v14, 0, slot_value) == 0) {
 				continue;
 			}
-			d2_DispatchTutorialInput(0x26, f.v14, 0, slot_value);
+			d2_DispatchTutorialInput(0x26, (int) f.v14, 0, slot_value);
 		}
 		if (idx <= 0) {
 			continue;
@@ -1792,7 +1792,7 @@ l_5bd632:
 		d2_DestroyForm(f.v94);
 		sv_SelectedBuilding = (char*) f.v7c;
 	}
-	d2_DispatchTutorialInput(0x23, (char*) 0, 1, 0);
+	d2_DispatchTutorialInput(0x23, 0, 1, 0);
 	return 0;
 
 }

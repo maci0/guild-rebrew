@@ -8,22 +8,35 @@ typedef struct D3_ANIM_LIST_ENTRY {
 
 typedef struct D3_ANIM_LIST {
 	char pad0[0x74];
+#if defined(REBREW_GOLD)
+	D3_ANIM_LIST_ENTRY items[4];
+	char pad1d4[0x208 - 0x1d4];
+#else
 	D3_ANIM_LIST_ENTRY items[6];
 	char pad284[0x2a0 - 0x284];
+#endif
 	unsigned char count;
 } D3_ANIM_LIST;
 
 typedef struct D3_ANIM_OV {
 	char pad0[0xb4];
 	char name[0x40];
+#if defined(REBREW_GOLD)
+	char padf4[0x104 - 0xf4];
+#else
 	char padf4[0x40c - 0xf4];
+#endif
 	D3_ANIM_LIST* list;
 } D3_ANIM_OV;
 
 typedef struct D3_ANIM_OBJ {
 	char pad0[0x1ec];
 	D3_ANIM_OV* ov;
+#if defined(REBREW_GOLD)
+	char pad1f0[0x1f8 - 0x1f0];
+#else
 	char pad1f0[0x1fc - 0x1f0];
+#endif
 	struct D3_ANIM_OBJ* parent;
 } D3_ANIM_OBJ;
 

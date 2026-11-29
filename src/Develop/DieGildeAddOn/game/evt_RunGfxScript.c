@@ -6,7 +6,7 @@ extern int evt_ActiveContextId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl evt_InvokeExternalCommand(char*);
+int __cdecl evt_InvokeExternalCommand(char*);
 void __cdecl evt_ExecuteStatements(char*);
 
 

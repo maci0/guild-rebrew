@@ -75,7 +75,11 @@ int __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 typedef struct ResetProto { unsigned char kind; unsigned char rest[0x24c]; } ResetProto;
 extern int g_6a3420; extern int g_774954; extern char g_774965; extern int nt_ClientSocket; extern int d2_SuppressOverlay; extern double g_662cc0;
+#if defined(REBREW_GOLD)
+extern short g_00fb9070; extern short g_00fb9072; extern int g_current_year;
+#else
 extern int g_1040480; extern int g_1040484; extern int g_1040488; extern int g_104048c; extern int d2_ScreenHeight; extern int g_1040494;
+#endif
 /* ADDRESS: GOLDTL 0x00543080 */
 /* ADDRESS: GOLDDE 0x00529910 */
 void __cdecl gm_RunRoundUpdate(void)
@@ -129,10 +133,17 @@ void __cdecl gm_RunRoundUpdate(void)
 	}
 	cut_ResetEventSlots(0);
 	if (cut_RunPendingCutscenes(tmpIdx) && g_6a3420) {
+#if defined(REBREW_GOLD)
+		*(int*) 0xfb9068 = 0;
+		*(int*) 0xfb9060 = (int) g_00fb9072;
+		*(int*) 0xfb9064 = 0;
+		*(int*) 0xfb906c = (int) g_00fb9070;
+#else
 		g_1040488 = 0;
 		g_1040480 = g_1040494;
 		g_1040484 = 0;
 		g_104048c = d2_ScreenHeight;
+#endif
 		d2_ClearSurface(*(int*) &d2_ScreenSurface);
 		d2_SetBackdropResource(0x79d);
 	}
@@ -143,7 +154,11 @@ void __cdecl gm_RunRoundUpdate(void)
 		d2_CenterForm(tmpVal, 3);
 		d2_SetForm(tmpVal, 1);
 		io_AppendText(0x7d);
+#if defined(REBREW_GOLD)
+		gm_PackGameTime((int) &g_current_year, timeBuf);
+#else
 		gm_PackGameTime(((int) &d3_BuildingCategorySceneIndices + 0x1100), timeBuf);
+#endif
 		d2_SetForm(tmpVal, 0);
 		d2_DestroyForm(tmpVal);
 	}
@@ -241,9 +256,15 @@ void __cdecl gm_RunRoundUpdate(void)
 			d3snd_QueueSound(0xfffffff9, 0, ((int) &g_6a3420 + 0xf6c), 0xffffffff, 0);
 			tmpIdx = main_RunFrameLoop((int) gm_RunRoundUpdate, 0x66087);
 			while (tmpIdx) {
+#if defined(REBREW_GOLD)
+				if (*(int*) &d2_DialogButtonAction == 0) {
+					d2_DialogCloseRequested = 1;
+				}
+#else
 				if (*(int*) &d2_DialogButtonAction == 2) {
 					d2_DialogCloseRequested = 1;
 				}
+#endif
 				tmpIdx = main_RunFrameLoop((int) gm_RunRoundUpdate, 0x66087);
 			}
 			d2_DestroyForm(tmpVal);

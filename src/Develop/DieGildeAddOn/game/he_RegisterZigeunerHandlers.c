@@ -11,7 +11,7 @@ void __cdecl he_RunAction0x9f(void);
 void __cdecl he_InitEvent0a0(void);
 void __cdecl he_UpdateEvent0a0(void);
 void __cdecl he_InitEvent0a1(void);
-void __cdecl he_UpdateEvent0a1(void);
+void __cdecl he_UpdateEvent0a1(char*);
 void __cdecl he_InitEvent0a3(void);
 void __cdecl he_UpdateEvent0a3(void);
 void __cdecl he_InitEvent0a4(void);

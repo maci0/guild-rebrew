@@ -44,7 +44,7 @@ extern char gm_EntitySlotTable[];
 
 int __cdecl gm_RandomMod(unsigned short n);
 void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectBestMethod(int who, int idx, int arg, Msg* out1, Msg* out2);
+int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void* out1, void* out2);
 int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
 int __cdecl ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned short* out);
 

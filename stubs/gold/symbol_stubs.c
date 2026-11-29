@@ -2660,10 +2660,7 @@ int __cdecl ai_RunUseSeance(void)
 	return 0;
 }
 
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, void* b, void* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00495960(void)
 {
@@ -3349,10 +3346,7 @@ int __cdecl fcn_0051e070(void)
 	return 0;
 }
 
-int __cdecl ls_SaveGame(char* a, char* b, int c)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0051e490(void* stream, int flags)
 {

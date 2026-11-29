@@ -1,5 +1,5 @@
 extern unsigned char g_slot_table[];
-int __cdecl gm_BroadcastEconomyReport(void);
+void __cdecl gm_PostPeriodicCityReport(void);
 extern float gm_CityPopulation, gm_TargetCityPopulation;
 /* ADDRESS: GOLD 0x004f9020 */
 int __cdecl gm_UnpackEconomyStats(char* src)
@@ -44,5 +44,6 @@ int __cdecl gm_UnpackEconomyStats(char* src)
     for (i = 0; i < 5; i++)
         ((unsigned char*) 0x91b460)[i] = (unsigned char) (int) ((float) totals[i] / count);
     *(unsigned char*) 0x91b465 = (unsigned char) (int) ((float) sum / count);
-    return gm_BroadcastEconomyReport();
+    gm_PostPeriodicCityReport();
+    return 0;
 }

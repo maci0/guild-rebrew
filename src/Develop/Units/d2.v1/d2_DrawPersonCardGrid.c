@@ -148,15 +148,25 @@ int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D
 					d2_CreateGuiWindow(item->win2, 0, 100, (int) gm_CalcEntityFavor(*(unsigned short*) owner, *(unsigned short*) item->obj, 1));
 				}
 				d2_SetElementEnabled(item->win2, 1);
+#ifdef REBREW_GOLD
+				((D2_CONTROL_GOLD*)g_00f8f080)[item->win2].value_04c = 1;
+#else
 				((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win2].value_05c = 1;
+#endif
 			}
 			if (owner != 0 && *(char*) (owner + 2) == 6 && *(int*) ((int) item->obj + 0x210) == *(int*) (owner + 4)) {
 				d2_AddElementToWindow((int) *(short*) (d2_FileObjTable + 0x1ebd8) + (left), y, 0x6d3, d2_CurrentWindowId);
 			}
 			if (filter == 0 || gm_MatchesTargetFilter(*(unsigned short*) &gm_LocalPlayerSlot, *(unsigned short*) item->obj, filter, 0) != 0) {
+#ifdef REBREW_GOLD
+				((D2_CONTROL_GOLD*)g_00f8f080)[item->win].value_04c = 1;
+				((D2_CONTROL_GOLD*)g_00f8f080)[item->win].flags_1c0 = 3;
+				*(int*)&((D2_CONTROL_GOLD*)g_00f8f080)[item->win].unknown_2e8 = (int) item->obj;
+#else
 				((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win].value_05c = 1;
 				((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win].flags_1d0 = 3;
 				*(int*)&((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win].associated_object = (int) item->obj;
+#endif
 			}
 		}
 	}

@@ -3,7 +3,7 @@ void __cdecl CreateObjectAtDummy();
 void __cdecl CreateObjectGroupAtDummy();
 void __cdecl ecmd_KillObject();
 void __cdecl ecmd_SetPos();
-void __cdecl ecmd_SetAngle();
+int __cdecl ecmd_SetAngle(char**, float*, float*, float*);
 void __cdecl ecmd_MoveObject();
 void __cdecl ecmd_RotateObject();
 void __cdecl ecmd_MoveObjectRelative();

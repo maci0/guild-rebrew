@@ -35,8 +35,10 @@ void __cdecl ai_PushActiveMethod(int);
 void __cdecl ai_PopActiveMethod(void);
 
 /* ADDRESS: GOLDDE 0x00483ec0 */
-int __cdecl ai_SelectBestMethod(int who, int idx, int arg, Pos *out1, Pos *out2)
+int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 {
+	Pos *out1;
+	Pos *out2;
 	float best1;
 	float best2;
 	float s1;
@@ -53,6 +55,9 @@ int __cdecl ai_SelectBestMethod(int who, int idx, int arg, Pos *out1, Pos *out2)
 	ENTITY_RECORD *me;
 	AM_METHOD *pl;
 	int r;
+
+	out1 = (Pos *)out1_p;
+	out2 = (Pos *)out2_p;
 
 	best1 = -1e30f;
 	best2 = -1e30f;

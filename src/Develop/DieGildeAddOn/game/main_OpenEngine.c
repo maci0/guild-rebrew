@@ -73,7 +73,7 @@ void __cdecl fcn_0040afb0(void);
 void __cdecl d3_InitSnowMipMaps(void);
 void __cdecl ai_InitGoodsAndContext(void);
 void __cdecl fcn_004eb480(int);
-void __cdecl gm_InitCombatWeightTable(void);
+void __cdecl cut_InitCombatActionWeights(void);
 void __cdecl d2_FreeWindowSlot(int);
 unsigned char* __cdecl d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void __cdecl evt_InitScriptEngine(void);
@@ -154,7 +154,7 @@ int __cdecl main_OpenEngine(void)
 	}
 	g_6f246c = 0;
 	gm_LoadHistoricalTable();
-	gm_InitCombatWeightTable();
+	cut_InitCombatActionWeights();
 	d2_FreeWindowSlot(screen);
 	fade = d2_CreateOverlaySprite(0, 0, g_fb9072, g_fb9070, "BLACK", 0x5a, 1);
 	while ((*fade & 4) == 0) {

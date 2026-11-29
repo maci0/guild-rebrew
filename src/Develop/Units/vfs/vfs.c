@@ -2503,7 +2503,7 @@ long __cdecl vfs_ftell(char* a)
 	}
 	return r;
 }
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 typedef struct VfsFlags {
 	unsigned char plain : 1;
 	unsigned char b1 : 1;
@@ -2517,8 +2517,13 @@ typedef struct VfsFlags {
 /* SIZE 0x1 */
 
 long __cdecl unztell(void* file);
+#if defined(REBREW_GOLD)
+#define fcn_0045fa50(h) gztell(h)
+#define fcn_0064e30c(h) ftell((FILE*) (h))
+#else
 long __cdecl fcn_0045fa50(void* h);
 long __cdecl fcn_0064e30c(void* h);
+#endif
 
 /* ADDRESS: GOLDTL 0x00430c50 */
 /* ADDRESS: GOLDDE 0x0042a460 */
@@ -2550,6 +2555,10 @@ long __cdecl fcn_00430c50(char* a)
 	}
 	return r;
 }
+#if defined(REBREW_GOLD)
+#undef fcn_0045fa50
+#undef fcn_0064e30c
+#endif
 #endif
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

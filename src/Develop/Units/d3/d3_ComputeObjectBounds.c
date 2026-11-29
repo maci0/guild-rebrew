@@ -1,6 +1,11 @@
 extern char g_6b8014[];
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+#ifdef REBREW_GOLD
+#define d3_HAS_CAMERA_TRANSFORM(e) ((e)[0x212] & 0x80)
+#else
+#define d3_HAS_CAMERA_TRANSFORM(e) (*(unsigned char*) ((e) + 0x216) & 0x20)
+#endif
 
 #include "Develop/Units/d3/d3_camera.h"
 
@@ -15,7 +20,7 @@ char __cdecl d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 	int i;
 	int h;
 
-	if (!(*(unsigned char*) (e + 0x216) & 0x20))
+	if (!d3_HAS_CAMERA_TRANSFORM(e))
 		d3_UpdateObjectCameraTransform(e, *(char**) &g_6b8014, 0);
 	h = *(int*) (e + 0x1ec);
 	q = (float*) d3_ComputeNodeBoundsBox(e, h + 0xf4, (char*) (h + 8));

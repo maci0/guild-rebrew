@@ -37,7 +37,7 @@ typedef struct {
 // SIZE 0x9c
 #pragma pack()
 
-slot80* __cdecl gm_FindSlotById(int, int);
+char* __cdecl gm_FindSlotById(int, int);
 int __cdecl cm_EnqueueClientPacket(msg9c*);
 
 /* ADDRESS: GOLDDE 0x004b3a90 */
@@ -47,7 +47,7 @@ int __cdecl cm_SendMarktSlotDelta(slot80* e, unsigned char kind)
 	msg9c m;
 	slot80* s;
 
-	s = gm_FindSlotById(kind, e->id);
+	s = (slot80*) gm_FindSlotById(kind, e->id);
 	l = *e;
 	m.kind = 0x40;
 	l.f10 -= s->f10;

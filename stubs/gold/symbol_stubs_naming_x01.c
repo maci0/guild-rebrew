@@ -964,9 +964,7 @@ void __cdecl nt_ReportWinsockError(int a)
 {
 }
 
-void __cdecl rd_AllBauplatzToSupermap(int a, int b)
-{
-}
+
 
 int __cdecl shp_Convert24To16(char* a)
 {

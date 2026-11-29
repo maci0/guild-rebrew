@@ -1548,11 +1548,15 @@ int __cdecl gm_AddObjekt(int a, int b, int c);
  * inactive slot, find the free destination entry, migrate the source entry
  * (0x44 bytes, 17 dwords), clear the source, then account the produced goods
  * for the current season. */
-#if defined(REBREW_SERVER)
+#if !defined(REBREW_SERVER)
+extern char gm_TownTable[];
+#endif
 /* ADDRESS: SERVER 0x10011940 */
 /* ADDRESS: SERVERDE 0x10010710 */
+/* ADDRESS: GOLDDE 0x004df0a0 */
 int __cdecl gv_MoveSlotEntry(void* a)
 {
+#if defined(REBREW_SERVER)
 	void* cmd;
 	void* rec2;
 	void* slot;
@@ -1672,12 +1676,7 @@ fail7:
 
 fail1:
 	return -1;
-}
 #else
-extern char gm_TownTable[];
-/* ADDRESS: GOLDDE 0x004df0a0 */
-int __cdecl gv_MoveSlotEntry(void* a)
-{
 	void* cmd;
 	void* entity;
 	void* rec2;
@@ -1773,8 +1772,8 @@ done:
 
 fail7:
 	return -7;
-}
 #endif
+}
 /* Preserve client __LINE__ diagnostics after the server-only body. */
 #line 1282
 

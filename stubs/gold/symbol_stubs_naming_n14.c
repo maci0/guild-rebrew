@@ -77,9 +77,7 @@ void __cdecl d2_CreateWindowScrollbar(int a, int b, int c, int d)
 {
 }
 
-void __cdecl d2_DispatchTutorialInput(int a, char* b, int c, int d)
-{
-}
+
 
 void __cdecl d2_InitTutCh2GildeStep(void)
 {

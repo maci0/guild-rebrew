@@ -7,7 +7,7 @@ extern int g_14ad0f8;
 extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_DispatchTutorialInput(int, char*, int, int);
+void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
@@ -35,7 +35,7 @@ void __cdecl d2_RunSchmiedeInteriorHud(char* e)
 	d = 0;
 	f = 0;
 	g = 0;
-	d2_DispatchTutorialInput(0x1b, e, 0, 0);
+	d2_DispatchTutorialInput(0x1b, (int) e, 0, 0);
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunSchmiedeInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
@@ -65,5 +65,5 @@ void __cdecl d2_RunSchmiedeInteriorHud(char* e)
 			}
 		}
 	}
-	d2_DispatchTutorialInput(0x1c, e, 0, 0);
+	d2_DispatchTutorialInput(0x1c, (int) e, 0, 0);
 }

@@ -309,7 +309,7 @@ typedef struct {
 
 int __cdecl gm_MapZunftToBuildingCategory(int k);
 void __cdecl gm_GenerateShuffledIndices(int a1, int* a2);
-slot80* __cdecl gm_FindSlotById(int a1, int a2);
+char* __cdecl gm_FindSlotById(int a1, int a2);
 float __cdecl gm_CalcMarketSlotPriceByObjektId(int a1, int a2);
 int __cdecl cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int __cdecl d2_ShowModalMessageBox(char* text, int arg);
@@ -1367,6 +1367,46 @@ int __cdecl amt_ClearEntityOffices(char* obj)
 	int ret;
 	unsigned short w;
 
+#if defined(REBREW_GOLDDE)
+	{
+		OFFICE_SLOT* slot;
+		unsigned short default_val;
+		int i;
+		int state_tmp;
+
+		default_val = (unsigned short) gm_GameTimeHour;
+		ret = 0;
+		slot = (OFFICE_SLOT*) amt_OfficeSlots;
+		for (i = 0; i < 0x2a; i++) {
+			if (slot[i].mplayerid == *(int*) (obj + 4)) {
+				slot[i].mplayerid = -1;
+				slot[i].msetter = -1;
+				state_tmp = (default_val > 0xb) ? 4 : 3;
+				slot[i].status = (char) state_tmp;
+				slot[i].pcount = 0;
+				ret |= 1;
+			}
+			else if (slot[i].msetter == *(int*) (obj + 4)) {
+				slot[i].msetter = -1;
+				slot[i].status = 1;
+			}
+		}
+		if (*(char*) (obj + 0x168) != 0) {
+			for (i = 0; i < 0x2a; i++) {
+				if ((char) slot[i].mamt == *(char*) (obj + 0x168)) {
+					if (slot[i].pcount > 0) {
+						slot[i].pcount--;
+						ret |= 1;
+					}
+				}
+			}
+		}
+		*(char*) (obj + 0x166) = 0;
+		*(char*) (obj + 0x169) = 0;
+		*(char*) (obj + 0x168) = 0;
+		return ret;
+	}
+#endif
 	w = gm_GameTimeHour;
 	ret = 0;
 	a = 0x9a9234;
@@ -1544,9 +1584,8 @@ int __cdecl amt_GetRoleGroup(int role)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x004e8ad0 */
-/* ADDRESS: GOLDDE 0x004d50e0 */
 int __cdecl amt_GetOfficeGroup(int role)
 {
 	if (role >= 0x28) {
@@ -1556,8 +1595,9 @@ int __cdecl amt_GetOfficeGroup(int role)
 }
 #endif
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x004e6f10 */
+/* ADDRESS: GOLDDE 0x004d50e0 */
 int __cdecl amt_GetOfficeGroup(int index)
 {
     if (index >= 0x28) {
@@ -4261,14 +4301,14 @@ found:
 			((float) (gm_RandomFloat01() + flt_1_0) * t * 0.3f + 0.2);
 	}
 
-	e = gm_FindSlotById(gm_ActiveTownIndex, v20);
+	e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, v20);
 	if (e != 0) {
 		ent = *e;
 		ent.f24 = ent.f20 * scale;
 		ent.f38 = gm_CalcMarketSlotPriceByObjektId(gm_ActiveTownIndex, v20);
 		cm_SendMarktSlotDelta(&ent, gm_ActiveTownIndex);
 		packet[3] = v20;
-		e = gm_FindSlotById(gm_ActiveTownIndex, secondId);
+		e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, secondId);
 		if (e != 0) {
 			ent = *e;
 			ent.f24 = ent.f20 * scale;

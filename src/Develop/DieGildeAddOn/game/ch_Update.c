@@ -27,6 +27,14 @@ char* __cdecl ch_AttachAni(char* e, char* name, int flag);
 #include "Develop/Units/Error/error_message.h"
 void __cdecl ch_UpdateFades(void);
 
+#if defined(REBREW_GOLD)
+#define CH_UPDATE_FLAG_OFF 0x96d
+#define CH_UPDATE_SCENE_OFF 0x208
+#else
+#define CH_UPDATE_FLAG_OFF 0x163d
+#define CH_UPDATE_SCENE_OFF 0x20c
+#endif
+
 /* ADDRESS: GOLDDE 0x00405050 */
 int __cdecl ch_Update(void)
 {
@@ -89,7 +97,7 @@ int __cdecl ch_Update(void)
 		if (t == 0 && (char*) d3_ActiveScene == *(char**) (*p + 0x88) && d3_CurrentContextIndex != 0 && *(int*) (*p + 0x70) == 0) {
 			f = *(unsigned short*) (*p + 0x8c);
 			if ((f & 0x1000) != 0 && (f & 2) == 0 &&
-			    (*(*(char**) (*(char**) (*p + 0x34) + 0x1ec) + 0x163d) & 0x40) == 0) {
+			    (*(*(char**) (*(char**) (*p + 0x34) + 0x1ec) + CH_UPDATE_FLAG_OFF) & 0x40) == 0) {
 				if ((f & 0x10) != 0) {
 					ch_AttachAni(*p, g_6756a0, 0);
 					if (*(char**) (*p + 0x70) != 0) {
@@ -111,7 +119,7 @@ int __cdecl ch_Update(void)
 				}
 			}
 		}
-		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + 0x20c)) {
+		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_UPDATE_SCENE_OFF)) {
 			ReportClientMessage(g_67567c);
 		}
 	}

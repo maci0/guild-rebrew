@@ -1,5 +1,12 @@
 extern char g_772e98[];
 extern char g_9b4908[];
+#ifdef REBREW_GOLD
+extern unsigned short * cut_CombatDefenderEntity;
+extern int cut_CombatCancelledEntity;
+extern int cut_CombatResolved;
+extern int cut_PlunderedAmount;
+extern int cut_SkipMode;
+#endif
 /* Guard shift selection: validates the party's two linked id lists, then
  * either animates the choice (cutscene mode) or runs the modal dialog. */
 

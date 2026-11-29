@@ -150,8 +150,13 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 				if (d2_CurrentElementId == v23) {
 					v2 = *v21;
 					*v21 = (v2 == 0);
+#if defined(REBREW_GOLD)
+					*(unsigned int*) &g_00f8f080[v23].f28
+						= (*v21 == 0);
+#else
 					*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[v23].value_038
 						= (*v21 == 0);
+#endif
 					d2_SetElementEnabled(*(unsigned int*) ((char*) v12 + v8),
 						*v21 == 0);
 				}

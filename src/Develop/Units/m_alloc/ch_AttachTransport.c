@@ -1,3 +1,18 @@
+#if defined(REBREW_GOLD)
+// SIZE 0x214
+struct node_403ce0 {
+	char pad0[0x211];
+	unsigned char pad211_0 : 1;
+	unsigned char shown : 1;
+	unsigned char pad211_2 : 6;
+	unsigned char pad212_0 : 2;
+	unsigned char attached : 1;
+	unsigned char detached : 1;
+	unsigned char pad212_4 : 4;
+	unsigned char pad213_0 : 2;
+	unsigned char moving : 1;
+};
+#else
 // SIZE 0x218
 struct node_403ce0 {
 	char pad0[0x214];
@@ -9,6 +24,7 @@ struct node_403ce0 {
 	unsigned char pad216 : 6;
 	unsigned char moving : 1;
 };
+#endif
 
 // SIZE 0x18
 struct link_403ce0 {
@@ -25,11 +41,14 @@ void __cdecl d3_SetNodePosition(struct node_403ce0*, float*);
 void __cdecl d3_SetObjectRotation(struct node_403ce0*, char*);
 
 
+typedef struct D3_OBJECT D3_OBJECT;
+
 /* Attaches a transport node to an object at the object's anchor point. */
 /* ADDRESS: GOLDTL 0x00403ce0 */
 /* ADDRESS: GOLDDE 0x00403210 */
-struct link_403ce0* __cdecl ch_AttachTransport(char* obj, struct node_403ce0* node)
+void* __cdecl ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 {
+	struct node_403ce0* node = (struct node_403ce0*) node_arg;
 	struct link_403ce0* link;
 	char* n;
 	float pos[4];

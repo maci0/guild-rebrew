@@ -392,10 +392,7 @@ int __cdecl gm_IsEntityHomeInLocalShard(unsigned short* a)
 	return 0;
 }
 
-int __cdecl gm_IsLocalSimEntity(void* a)
-{
-	return 0;
-}
+
 
 int __cdecl gm_IsSlotEntryValid(void)
 {

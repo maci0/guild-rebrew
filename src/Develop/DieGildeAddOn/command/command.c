@@ -176,7 +176,7 @@ extern unsigned char g_connections[0x264264];
 
 int __cdecl compute_size(char*, int);
 int __cdecl gm_RemoveObjectWrapper(int, uint);
-void* __cdecl gm_AllocRaum(char*, uint);
+char* __cdecl gm_AllocRaum(char*, int);
 int __cdecl sprintf(char*, const char*, ...);
 
 unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);

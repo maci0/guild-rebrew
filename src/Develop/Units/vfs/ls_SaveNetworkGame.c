@@ -49,7 +49,7 @@ int __cdecl ls_WriteSaveHeader(void* stream, int flags);
 unsigned int __cdecl vfs_CalcCrc32(unsigned char*, unsigned int);
 int __cdecl cm_RequestSysMessage(int, void*);
 void __cdecl cm_StepCommandQueue(void);
-void __cdecl ls_SaveGame(char*, char*, int);
+int __cdecl ls_SaveGame(char* name, char* slot, int flags);
 void __cdecl d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDE 0x005c55c0 */

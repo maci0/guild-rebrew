@@ -102,10 +102,7 @@ void __cdecl d2_SelectRadioGroup(int obj, int a)
 {
 }
 
-int __cdecl d2_SetBildArgument(void* a, int b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_SubRefcount(int v)
 {
@@ -176,10 +173,7 @@ void __cdecl fcn_0042dfb0(int a)
 {
 }
 
-int __cdecl fcn_00430c50(void* a)
-{
-	return 0;
-}
+
 
 
 

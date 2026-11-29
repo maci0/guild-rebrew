@@ -137,10 +137,7 @@ void __cdecl d3_InheritSceneNodeData(void)
 {
 }
 
-char __cdecl d3_InterpolateSceneFog(unsigned int a, unsigned int b, float t)
-{
-	return 0;
-}
+
 
 char __cdecl d3_MoveObjectToScene(void* a, void* b, void* c)
 {

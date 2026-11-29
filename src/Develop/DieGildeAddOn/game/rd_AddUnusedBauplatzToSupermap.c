@@ -1,7 +1,7 @@
 #include <string.h>
 
 int __cdecl d3_CollectUnusedSceneObjects(int, int*);
-void __cdecl rd_AllBauplatzToSupermap(int, int);
+void __cdecl rd_AllBauplatzToSupermap(char**, char*);
 
 
 /* ADDRESS: GOLDTL 0x004bdd40 */
@@ -17,7 +17,7 @@ void __cdecl rd_AddUnusedBauplatzToSupermap(int ctx)
 	if (n != 0) {
 		for (i = 0; i < n; i++) {
 			if (list[i] != 0)
-				rd_AllBauplatzToSupermap(ctx, list[i]);
+				rd_AllBauplatzToSupermap((char**) ctx, (char*) list[i]);
 		}
 	}
 }

@@ -97,14 +97,24 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 	d2_SetForm(h, 1);
 	io_AppendText(name);
 	d2_SetForm(h, 4);
+#if defined(REBREW_GOLD)
+	rem = ((GuiWin*)d2_Windows)[d2_CurrentWindowId].height - 0x107;
+#else
 	rem = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].height - 0x107;
+#endif
 	step = rem / 7;
 	rem = rem % 7;
 	y = 0;
 	for (i = 0; i < 8;) {
+#if defined(REBREW_GOLD)
+		g_6ac8a8[i].element = d2_AddWindowTextButton(
+				(((GuiWin*)d2_Windows)[d2_CurrentWindowId].width - 0xb9) / 2, y, 0xbf,
+				*(int*) ((int) &g_14aad40 + g_6ac8a8[i].bild * 4), d2_CurrentWindowId);
+#else
 		g_6ac8a8[i].element = d2_AddWindowTextButton(
 				(((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0xb9) / 2, y, 0xbf,
 				*(int*) ((int) &g_14aad40 + g_6ac8a8[i].bild * 4), d2_CurrentWindowId);
+#endif
 		d2_SetElementWidth(g_6ac8a8[i].element, 0xb9);
 		i++;
 		y += 0x21 + step + (--rem >= 0);
@@ -141,8 +151,12 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 			}
 			for (i = 0; i < 8; i++) {
 				d2_SetElementEnabled(g_6ac8a8[i].element, g_6ac8a8[i].count > 0);
+#if defined(REBREW_GOLD)
+				g_00f8f080[g_6ac8a8[i].element].f28 = i == g_775344;
+#else
 				*(int*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[g_6ac8a8[i].element] + 0x38) =
 						i == g_775344;
+#endif
 			}
 			if (g_775344 < 8) {
 				n = g_6ac8a8[g_775344].create(
@@ -163,9 +177,15 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 					(char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 0, 0, ent);
 			g_6ac8a8[sel].count = i;
 			if (i != 0) {
+#if defined(REBREW_GOLD)
+				g_00f8f080[g_6ac8a8[g_775344].element].f28 = 0;
+				g_775344 = sel;
+				g_00f8f080[g_6ac8a8[sel].element].f28 = 1;
+#else
 				*(int*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[g_6ac8a8[g_775344].element] + 0x38) = 0;
 				g_775344 = sel;
 				*(int*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[g_6ac8a8[sel].element] + 0x38) = 1;
+#endif
 				n = g_6ac8a8[g_775344].create(
 						(char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 0x10, rows, ent);
 				g_6ac8a8[g_775344].count = n;
@@ -238,11 +258,19 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 					}
 				}
 			}
+#if defined(REBREW_GOLD)
+		} else if (time0 <= gm_GameTicks &&
+				*(int*) ((char*)&((GuiWin*)d2_Windows)[win] + 0x250) == 0) {
+			state = 3;
+			time0 = gm_GameTicks + 0xd8;
+		}
+#else
 		} else if (time0 <= gm_GameTicks &&
 				*(int*) &((D2_WIN*)d2_Windows)[win].pad3c[0x224] == 0) {
 			state = 3;
 			time0 = gm_GameTicks + 0xd8;
 		}
+#endif
 	after:
 		if (main_RunFrameLoop((void*) d2_ShowTabbedSelectionDialog, 0x657c7) == 0) {
 			break;

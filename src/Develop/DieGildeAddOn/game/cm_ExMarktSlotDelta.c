@@ -19,14 +19,14 @@ typedef struct {
 } slot80;
 // SIZE 0x80
 
-slot80* __cdecl gm_FindSlotById(int, int);
+char* __cdecl gm_FindSlotById(int, int);
 
 /* ADDRESS: GOLDDE 0x004b9a90 */
 int __cdecl cm_ExMarktSlotDelta(char* x, char* out)
 {
 	slot80* s;
 
-	s = gm_FindSlotById(*(unsigned char*) (x + 0x10), *(unsigned short*) (x + 0x11));
+	s = (slot80*) gm_FindSlotById(*(unsigned char*) (x + 0x10), *(unsigned short*) (x + 0x11));
 	if (s == 0)
 		return 1;
 	s->f10 += *(int*) (x + 0x13);

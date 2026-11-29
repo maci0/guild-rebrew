@@ -62,9 +62,7 @@ int __cdecl d2_UpdateRentGraveOptions(char* a1, int a2, int a3, int* a4, int* a5
 	return 0;
 }
 
-void __cdecl d3_FocusCameraOnEntity(unsigned char* a)
-{
-}
+
 
 void __cdecl d3_SetAnimFrame(int h, void* a, int n)
 {
@@ -139,9 +137,7 @@ void __cdecl he_UpdateEvent09e(void)
 {
 }
 
-void __cdecl he_UpdateEvent0a1(void)
-{
-}
+
 
 void __cdecl he_UpdateEvent0a3(void)
 {

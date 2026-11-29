@@ -30,7 +30,7 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl ls_CaptureSavePreview(void);
-void __cdecl ls_SaveGame(char*, char*, int);
+int __cdecl ls_SaveGame(char* name, char* slot, int flags);
 
 /* ADDRESS: GOLDTL 0x005e3b70 */
 /* ADDRESS: GOLDDE 0x005c50c0 */

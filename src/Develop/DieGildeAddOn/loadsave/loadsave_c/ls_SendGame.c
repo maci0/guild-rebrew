@@ -10,7 +10,7 @@ extern VFS_DIR* vfs_RootDir;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void __cdecl vfs_fseek(void*, int, int);
-int __cdecl fcn_00430c50(void*);
+long __cdecl fcn_00430c50(char*);
 char* __cdecl m_alloc(int, char*);
 #include "Develop/Units/vfs/vfs.h"
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -37,7 +37,7 @@ int __cdecl ls_SendGame(char* path)
 		return 0;
 	}
 	vfs_fseek(h, 0, 2);
-	size = fcn_00430c50(h);
+	size = fcn_00430c50((char*) h);
 	total = (size / 128 + 1) * 128;
 	vfs_fseek(h, 0, 0);
 	buf = m_alloc(total, "ls_SendGame");
