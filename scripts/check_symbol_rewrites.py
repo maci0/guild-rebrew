@@ -222,6 +222,7 @@ def main():
     ap.add_argument("--files", nargs="*")
     ap.add_argument("--targets")
     ap.add_argument("--allow-unvalidated", action="store_true")
+    ap.add_argument("-j", "--jobs", type=int, default=8, help="parallel builds (rebrew test calls use half)")
     a = ap.parse_args()
 
     import tomllib
@@ -264,9 +265,25 @@ def main():
         if (ROOT / link).exists() and not (base_root / link).exists():
             (base_root / link).symlink_to(ROOT / link)
     fails = notes = compared = checked = 0
+    from concurrent.futures import ThreadPoolExecutor
+    pool = ThreadPoolExecutor(max_workers=max(1, a.jobs))
+    test_pool = ThreadPoolExecutor(max_workers=max(1, a.jobs // 2))
+    def targets_of(rel):
+        return a.targets.split(",") if a.targets else sorted(t for t, s in own.items() if rel in s)
+    builds = {}
+    for n_file, rel in enumerate(files):  # every build is independent: submit them all first
+        for target in targets_of(rel):
+            module = next(m for m, t in module_target.items() if t == target)
+            for side, root in (("new", ROOT), ("base", base_root)):
+                builds[(rel, target, side)] = pool.submit(build, root, target, module, rel,
+                                                          str(work / f"{n_file}" / target / side))
+    def run_test(target, rel):
+        return subprocess.run(["uv", "run", "--frozen", "rebrew", "test", "--target", target,
+                               "--no-promote", "--json", rel], capture_output=True, text=True)
+    deferred = []
     try:
         for n_file, rel in enumerate(files):
-            targets = a.targets.split(",") if a.targets else sorted(t for t, s in own.items() if rel in s)
+            targets = targets_of(rel)
             if not targets:
                 print(f"UNVALIDATED {rel}: no target compiles it")
                 unvalidated.append(rel)
@@ -275,8 +292,8 @@ def main():
                 return any(fname in rows.get((rel, m), set()) for m in module_target)
             for target in targets:
                 module = next(m for m, t in module_target.items() if t == target)
-                new = build(ROOT, target, module, rel, str(work / f"{n_file}" / target / "new"))
-                old = build(base_root, target, module, rel, str(work / f"{n_file}" / target / "base"))
+                new = builds[(rel, target, "new")].result()
+                old = builds[(rel, target, "base")].result()
                 if not new["i"]:
                     print(f"UNVALIDATED {target} {rel}: preprocessing failed: {new['err'].strip()[:200]}")
                     unvalidated.append(rel)
@@ -347,8 +364,9 @@ def main():
                     continue
                 fn_new = obj_functions(new["obj"])
                 fn_old = obj_functions(old["obj"]) if old["obj"] else {}
-                run = subprocess.run(["uv", "run", "--frozen", "rebrew", "test", "--target", target,
-                                      "--no-promote", "--json", rel], capture_output=True, text=True)
+                deferred.append((target, rel, module, cand, fn_new, fn_old, test_pool.submit(run_test, target, rel)))
+        for target, rel, module, cand, fn_new, fn_old, fut in deferred:
+                run = fut.result()
                 results = {}
                 try:
                     res = json.loads(run.stdout)
@@ -399,6 +417,8 @@ def main():
                             print(f"NOTE {target} {rel} {fname}: {nm} {sorted(set(map(str, st)))}")
                             notes += 1
     finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+        test_pool.shutdown(wait=True, cancel_futures=True)
         git("worktree", "remove", "--force", str(base_root), check=False)
         shutil.rmtree(work, ignore_errors=True)
     bad = fails + (0 if a.allow_unvalidated else len(set(unvalidated)))
