@@ -1,9 +1,11 @@
 # Guild Rebrew
 
 A C89 reconstruction of Europa 1400: The Guild. The goal is to recover one
-shared source tree and reproduce the raw MSVC6 builds of `server.dll`,
-`Europa1400Gold_TL.exe` (GoldTL), and `Europa1400Gold.exe` (Gold).
-[Reconstruction objective](goal.md)
+shared source tree and reproduce the raw MSVC6 builds of the English and German
+editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
+(GoldTL), and `Europa1400Gold.exe` (Gold), plus the German v2.06
+`GildeGold_TL.exe` and `server_de.dll`.
+[Reconstruction objective](goal.md) · [German targets](docs/de/README.md)
 
 <a id="get-started"></a><a id="build-and-compare"></a><a id="4-build-the-compiler-images"></a><a id="5-compile-serverdll-with-cmake"></a><a id="6-compare-the-result-with-the-original"></a><a id="work-together"></a><a id="1-install-and-check-build-dependencies"></a><a id="2-clone-and-create-the-python-environment"></a><a id="3-supply-the-original-server-dll"></a><a id="reference-provenance"></a>
 
@@ -16,37 +18,26 @@ shared source tree and reproduce the raw MSVC6 builds of `server.dll`,
 
 ## Reconstruction status
 
-<a id="data-verification"></a>
-
-The existing server build matches its reference. The most recent release gate
-passed at the [1.20.0 checkpoint](docs/releases/1.20.0.md#validation). Both client
-builds use placeholders and differ from their references. The charts show stored
-verdicts and measurements of existing builds. [Current measurements and open work](docs/TODO.md)
+The existing English server build matches its reference byte for byte. Both
+English client builds use placeholders and differ from their references. The
+charts show stored verdicts for all five targets and raw-file comparisons where
+a build is available. [Current work](docs/TODO.md)
 
 Code accounting includes libraries and padding. C function matches count object
 `EXACT`, linked `EXACT` and `RELOC` for game functions, excluding whole-function
 assembly.
 
-<details>
-<summary>Reconstruction metrics: code accounting, C function matches and raw-file comparison</summary>
+### Reconstruction metrics
 
 ![Code-byte accounting, C function matches and raw-file comparison for each target](docs/assets/reconstruction-status.svg)
 
-</details>
-
-<details>
-<summary>Function map: C matches, libraries, assembly and unfinished functions</summary>
+### Function map
 
 ![Address-ordered function map marking C matches, libraries, assembly and unfinished functions](docs/assets/function-map.svg)
 
-</details>
-
-<details>
-<summary>Data verification: initialized bytes, data records and exact placement</summary>
+### Data verification
 
 ![Verified initialized data bytes, verified data records and exact placement](docs/assets/data-verification.svg)
-
-</details>
 
 <details>
 <summary>Refresh status graphics</summary>
@@ -74,7 +65,7 @@ uv run --frozen rebrew test 0x00499950 --no-promote --json
 
 Use the selected function's address in the last two commands. Check library
 attribution and native evidence before editing C. GoldTL is the default target.
-Pass `--target server.dll` or `--target Europa1400Gold.exe` for the other targets.
+Pass `--target <name>` to work on another target listed above.
 [Reconstruction workflow](docs/workflow-traps.md)
 
 <a id="project-map"></a>
