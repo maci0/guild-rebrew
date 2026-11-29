@@ -342,9 +342,7 @@ void __cdecl d3_UpdateBloodSprayParticles(void)
 {
 }
 
-void __cdecl d3_UpdateDaylightPhase(void)
-{
-}
+
 
 int __cdecl d3_UpdateMineExplosions(void)
 {

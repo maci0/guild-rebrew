@@ -3511,10 +3511,7 @@ int __cdecl fcn_0055bc30(void)
 	return 0;
 }
 
-int __cdecl he_RegisterActionHandlers(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005710f0(void)
 {

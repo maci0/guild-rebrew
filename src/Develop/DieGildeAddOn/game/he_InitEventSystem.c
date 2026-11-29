@@ -14,7 +14,7 @@ void __cdecl he_RunNone(void);
 void __cdecl he_AllocDummyEvent(void);
 void __cdecl he_RunDummyEvent(void);
 int __cdecl he_RegisterEventHandlers(void);
-int __cdecl he_RegisterActionHandlers(void);
+unsigned int __cdecl he_RegisterActionHandlers(void);
 int __cdecl he_RegisterCoreActionHandlers(void);
 int __cdecl he_RegisterFriedhofHandlers(void);
 int __cdecl he_RegisterAhmHandlers(void);

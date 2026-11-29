@@ -563,10 +563,7 @@ int __cdecl gm_CalcProzessBasePenalty(char* p)
 	return 0;
 }
 
-int __cdecl gm_CheckBuildingCategoryForItem(int a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl gm_CollectItemSuppliers(int type)
 {
@@ -635,10 +632,7 @@ void __cdecl he_FinishCourtAction(void)
 {
 }
 
-int __cdecl he_GetEntityHomeTarget(char* a, int* b, int* c, int* d)
-{
-	return 0;
-}
+
 
 void __cdecl he_InitInvitation(void)
 {

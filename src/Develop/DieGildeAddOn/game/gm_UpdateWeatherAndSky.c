@@ -79,7 +79,7 @@ void __cdecl d3_RemoveSkyLayer(int, int);
 void __cdecl gm_InitWeatherWave(int, int, Vec24*, Vec24*);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_ApplySceneLightingPreset(void);
-void __cdecl d3_UpdateDaylightPhase(GAME_TIMESTAMP*);
+void __cdecl d3_UpdateDaylightPhase(char*);
 int* __cdecl d3_CreateRain(int);
 void __cdecl d3_DestroyRain(int);
 int* __cdecl d3_CreateSnowEffect(int);
@@ -205,7 +205,7 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_SelectSceneContext(player, 1);
 	g_7e4380 = -100;
 	g_7746fc = 0;
-	d3_UpdateDaylightPhase((GAME_TIMESTAMP*) now);
+	d3_UpdateDaylightPhase((char*) now);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_7e43a8[400];

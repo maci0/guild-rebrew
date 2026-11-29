@@ -16,6 +16,14 @@ struct D2_DIRTY_SLOT {
 	int f10;
 };
 
+#if defined(REBREW_GOLDDE)
+#define DIRTY_SLOT_LIMIT 0x3c00
+#define DIRTY_SLOT_ARRAY 0x71b8a8
+#else
+#define DIRTY_SLOT_LIMIT 0x5000
+#define DIRTY_SLOT_ARRAY 0x772588
+#endif
+
 /* ADDRESS: GOLDTL 0x00465e60 */
 /* ADDRESS: GOLDDE 0x00459a90 */
 void __cdecl d2_ClearOwnerDirtyRects(struct D2_DIRTY_OWNER* e)
@@ -29,8 +37,8 @@ void __cdecl d2_ClearOwnerDirtyRects(struct D2_DIRTY_OWNER* e)
 	if (!e->f198) {
 		return;
 	}
-	for (i = 0; i < 0x5000; i += 0x14) {
-		s = (struct D2_DIRTY_SLOT*) (*(unsigned char**) 0x772588 + i);
+	for (i = 0; i < DIRTY_SLOT_LIMIT; i += 0x14) {
+		s = (struct D2_DIRTY_SLOT*) (*(unsigned char**) DIRTY_SLOT_ARRAY + i);
 		if (s->owner == e) {
 			memset(s, 0, 0x14);
 		}

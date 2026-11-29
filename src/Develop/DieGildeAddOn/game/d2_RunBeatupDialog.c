@@ -103,7 +103,12 @@ int __cdecl d2_RunBeatupDialog(unsigned short* entity)
 		if (io_RightButtonReleased || *(int*) &d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (*(int*) &d2_DialogButtonAction == 2 && idx != -1 && d2_CurrentElementId == idx) {
+#if defined(REBREW_GOLD)
+#define BEATUP_BTN_VAL 0
+#else
+#define BEATUP_BTN_VAL 2
+#endif
+		if (*(int*) &d2_DialogButtonAction == BEATUP_BTN_VAL && idx != -1 && d2_CurrentElementId == idx) {
 			*(unsigned char*) (evt + 4) = 0x1a;
 			*(unsigned int*) (evt + 8) = *(unsigned int*) (*(unsigned short*) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
 			*(unsigned int*) (evt + 0x0c) = *(unsigned int*) (d2_VisitedBuilding + 1);

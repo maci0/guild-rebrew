@@ -38,7 +38,7 @@ void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_RunTalenteDialog(int, int, int);
 void __cdecl d2_OpenPaymentTargetPicker(int);
 void __cdecl d2_RunSabotageDialog(void);
-void __cdecl d2_RunBeatupDialog(void);
+int __cdecl d2_RunBeatupDialog(unsigned short*);
 
 /* The first request's zero-fill is the original's hand-written block-fill
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md

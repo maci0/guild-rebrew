@@ -21,9 +21,7 @@ void __cdecl cm_ExProdObjekt(void)
 
 
 
-void __cdecl d2_RunBeatupDialog(void)
-{
-}
+
 
 void __cdecl d2_RunBuildingUpgradeDialog(int a)
 {

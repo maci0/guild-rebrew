@@ -43,7 +43,7 @@ extern unsigned char gm_ClientModeFlags;
 extern unsigned char gm_ActiveTownIndex;
 
 void __cdecl gm_InitCityOfficialsAndCitizens(int);
-void __cdecl gm_InitCivicBuildings(int);
+void __cdecl gm_InitCivicBuildings(unsigned int);
 void __cdecl cm_DistributeStartingWares(int, int, int*);
 void __cdecl gm_InitStartingEntitiesAndRelations(void);
 Player* __cdecl gm_GetGuildHall(int);

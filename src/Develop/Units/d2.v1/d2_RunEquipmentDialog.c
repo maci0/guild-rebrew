@@ -47,7 +47,7 @@ int __cdecl d2_DrawProduktionSlotGrid(int, int, int, int, int);
 int __cdecl d2_GetControlValue(int);
 int* __cdecl gm_LookupWeaponSpec(int);
 int* __cdecl gm_GetEquippedCombatGear(int);
-int __cdecl gm_CheckBuildingCategoryForItem(int, int);
+int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 int __cdecl d2_CreateGuiWindow(int, int, int, int, int);
 void __cdecl cm_BeginCommandSync(void);
@@ -174,7 +174,7 @@ label_5c752a:
 				}
 				v7 *= 0x38;
 				v13 = *(int*) (v7 + ((int) g_778da0 + 0x0));
-				v5 = gm_CheckBuildingCategoryForItem(selected, v13);
+				v5 = gm_CheckBuildingCategoryForItem((void*) selected, v13);
 				if (v5 != 0) {
 					cm_SendSellObjekt(*(int*) (selected + 4), *(int*) &p[1], v13, 1,
 							gm_ActiveTownIndex, 0);
@@ -206,7 +206,7 @@ label_5c7572:
 			v13 = *(int*) (v7 + ((int) g_7796e0 + 0x0));
 			if (gm_LookupWeaponSpec(v13) != 0) {
 				v13 = *(int*) (v7 + ((int) g_7796e0 + 0x0));
-				v5 = gm_CheckBuildingCategoryForItem(selected, v13);
+				v5 = gm_CheckBuildingCategoryForItem((void*) selected, v13);
 				if (v5 != 0) {
 					cm_SendSellObjekt(*(int*) (selected + 4), *(int*) &p[1], v13, 1,
 							gm_ActiveTownIndex, 0);

@@ -7,7 +7,7 @@ extern char g_67e358[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 int __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_LookupWeaponSpec(int);
-int __cdecl gm_CheckBuildingCategoryForItem(int, int);
+int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 void __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 int __cdecl sprintf(char*, char*, ...);
 
@@ -81,7 +81,7 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 		}
 		if (found != 0 && *(int*) (found + 0x28) != 0
 		    && gm_LookupWeaponSpec(*(int*) found) != 0
-		    && gm_CheckBuildingCategoryForItem((int) meister, *(int*) found) != 0) {
+		    && gm_CheckBuildingCategoryForItem(meister, *(int*) found) != 0) {
 			sprintf(buf, "Meister %s bewaffnet %s mit %s", meister + 0x30, p + 0x30,
 			        (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) found] + 1);
 			sprintf(buf, (char*) &g_67e358, *(int*) (p + 4),

@@ -496,6 +496,9 @@ if(REBREW_BUILD_GOLD)
   # Cross-import batch x04 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x04.c")
+  # Cross-import batch x05 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
+  rebrew_append_scaffold(GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x05.c")
 
   if(GOLD_SOURCES)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})

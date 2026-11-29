@@ -13,9 +13,19 @@ typedef struct {
 typedef struct {
 	char pad0[0x2c];
 	int f2c;
+#ifdef REBREW_GOLD
+	char pad30[0x3e0 - 0x30];
+#else
 	char pad30[0x3dc - 0x30];
+#endif
 } Slot_52a960;
 // SIZE 0x3dc
+
+#ifdef REBREW_GOLD
+#define DAYLIGHT_CUR_BYTE_OFF 0x26
+#else
+#define DAYLIGHT_CUR_BYTE_OFF 0x2a
+#endif
 
 #include "Develop/client_types.h"
 
@@ -54,7 +64,7 @@ void __cdecl d3_BlendSceneLightingPreset(int idx, float frac, float w, int chang
  * shares the dead parameter slot, and the 0.2 test is written !(d > 0.2)
  * for the reference's `and eax, 0x4100` form. */
 /* ADDRESS: GOLDDE 0x00513b70 */
-void __cdecl d3_UpdateDaylightPhase(Stamp* now)
+void __cdecl d3_UpdateDaylightPhase(char* now)
 {
 	int s;
 	int v;
@@ -65,7 +75,7 @@ void __cdecl d3_UpdateDaylightPhase(Stamp* now)
 	int changed;
 
 	light = 0.0f;
-	s = (now->hour * 60 + now->minute) * 60;
+	s = (((Stamp*) now)->hour * 60 + ((Stamp*) now)->minute) * 60;
 	if (s < g_6a2902) {
 		v = 0;
 	} else if (s < g_6a290c) {
@@ -82,7 +92,7 @@ void __cdecl d3_UpdateDaylightPhase(Stamp* now)
 		v = 600;
 	}
 	if (g_7e4548 != 0) {
-		light = g_7e4548[0x2a] * 0.003921569f;
+		light = g_7e4548[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
 	}
 	if (((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0 && (unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
 		d3_InterpolateSceneFog(0, 2, 1.0f);

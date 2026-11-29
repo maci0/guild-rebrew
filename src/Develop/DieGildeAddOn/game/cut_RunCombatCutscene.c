@@ -57,7 +57,7 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RefreshCombatContextCharacters(void);
 void __cdecl cut_PlaceCombatTeamAtDummies(int*, int);
 void __cdecl cut_RunGfxCutscene(COMBAT_CUTSCENE_DLG*);
-void __cdecl d3_UpdateDaylightPhase(void*);
+void __cdecl d3_UpdateDaylightPhase(char*);
 void __cdecl d3_BlendSceneLightingPreset(int, int, float, int);
 void __cdecl cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
@@ -130,7 +130,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		if (*(int*) ((int) &g_772e98 + 0x196c) != 0) {
 			d3_BlendSceneLightingPreset(2, 0, 1.0f, 1);
 		} else {
-			d3_UpdateDaylightPhase((void*) &gm_GameTime);
+			d3_UpdateDaylightPhase((char*) &gm_GameTime);
 		}
 		*(int*) &cut_CombatCancelledEntity = 0;
 		*(int*) &cut_CombatResolved = 0;

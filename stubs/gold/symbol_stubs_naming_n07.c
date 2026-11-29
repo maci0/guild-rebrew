@@ -82,9 +82,7 @@ int __cdecl gm_CollectPaymentOrLiquidate(int a, void* b, int c, char* d)
 	return 0;
 }
 
-void __cdecl gm_InitCivicBuildings(int a)
-{
-}
+
 
 unsigned short __cdecl gm_PickUniqueOfferId(int a, unsigned short* b)
 {

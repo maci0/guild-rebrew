@@ -741,3 +741,21 @@ impl = ""
 
 [specials.d3_ApplyLobbySceneUpdate]
 impl = ""
+
+[specials.he_RegisterActionHandlers]
+impl = ""
+
+[specials.gm_InitCivicBuildings]
+impl = ""
+
+[specials.d2_RunBeatupDialog]
+impl = ""
+
+[specials.d3_UpdateDaylightPhase]
+impl = ""
+
+[specials.gm_CheckBuildingCategoryForItem]
+impl = ""
+
+[specials.he_GetEntityHomeTarget]
+impl = ""
