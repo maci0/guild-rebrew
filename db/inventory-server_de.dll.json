@@ -870,6 +870,20 @@
     "name": "fcn.10010440"
   },
   {
+    "va": 268502800,
+    "size": 668,
+    "name": "fcn.10010710",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 668,
+        "reason": "German server.dll: the preceding function returns at 0x10010700 and nop padding runs to 0x10010710; this body returns at 0x100109ab, nop padding to the next start 0x100109b0 (fresh rebrew binary functions enumeration agrees: 0x10010710 size 668)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-11-29T00:38:34.120830+00:00"
+      }
+    ]
+  },
+  {
     "va": 268505456,
     "size": 37,
     "name": "fcn.10011170"
