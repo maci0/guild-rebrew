@@ -35,6 +35,7 @@ typedef struct {
 
 int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
+void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
 void __cdecl d3_TransformPoint(char* e, char* pos, float* out);
 float __cdecl d3_SampleAverageTerrainHeight(float* p);
 void __cdecl d3_FreeObjectAnimation(char* cam);
@@ -67,7 +68,11 @@ void __cdecl d3_FocusCameraOnEntity(Ent* entity)
 
 	obj = entity->obj;
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
+#if defined(REBREW_GOLD)
+	d3_TransposeMatrix4x4((int*) ((char*) d3_ActiveCamera + 0x18c), (int*) m);
+#else
 	D3DXMatrixTranspose(m, (float*) ((char*) d3_ActiveCamera + 0x18c));
+#endif
 	a = d3_UnitAxisVectors[0] * -600.0f;
 	b = d3_UnitAxisVectors[1] * -600.0f;
 	c = d3_UnitAxisVectors[2] * -600.0f;

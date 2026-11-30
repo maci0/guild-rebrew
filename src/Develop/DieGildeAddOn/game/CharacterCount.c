@@ -1,5 +1,13 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
+#if defined(REBREW_GOLDDE)
+#define CHARACTER_CONTEXT_PTR 0x624f50
+#define CHARACTER_TABLE_VA 0x1474f20
+#else
+#define CHARACTER_CONTEXT_PTR 0x67a370
+#define CHARACTER_TABLE_VA 0x14d0020
+#endif
+
 // fcn_0040cd70 — count nodes with [n+0x88]==[0x67a370].
 
 /* ADDRESS: GOLDTL 0x0040dca0 */
@@ -9,9 +17,9 @@ int __cdecl CharacterCount(void)
 	int i;
 	int n;
 	int find;
-	find = *(int*) 0x67a370;
+	find = *(int*) CHARACTER_CONTEXT_PTR;
 	n = 0;
-	for (i = 0x14d0020; i < 0x14d0c20; i += 4) {
+	for (i = CHARACTER_TABLE_VA; i < CHARACTER_TABLE_VA + 0xc00; i += 4) {
 		int p;
 		p = *(int*) i;
 		if (p != 0 && *(int*) (p + 0x88) == find) {

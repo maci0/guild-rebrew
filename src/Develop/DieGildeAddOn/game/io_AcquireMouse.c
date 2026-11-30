@@ -9,6 +9,8 @@ int __cdecl io_AcquireMouse(int enable)
 
 #ifdef REBREW_GOLD
 	obj = *(INPUT_DEVICE**) 0x14673cc;
+#elif defined(REBREW_GOLDDE)
+	obj = *(INPUT_DEVICE**) 0x147380c;
 #else
 	obj = *(INPUT_DEVICE**) 0x14ce90c;
 #endif

@@ -1,3 +1,8 @@
+#if defined(REBREW_GOLDDE)
+#define WEALTH_VA(tl, de) (de)
+#else
+#define WEALTH_VA(tl, de) (tl)
+#endif
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
@@ -9,8 +14,8 @@ int __cdecl d2_LoadForm(int, int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetFormWindow(int, int, ...);
-int __cdecl d2_CreateWindowScrollbar(int, int, int, int);
+int __cdecl d2_GetFormWindow(int, int);
+int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CloseWindow(int);
 int __cdecl d2_DestroyElement(int);
@@ -49,14 +54,14 @@ int __cdecl d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
 
     edi = gm_CalcPersonWealth(*subjectRecord);
     r = gm_AccumulateTyped2((int)subjectRecord);
-    dialogWindow = d2_LoadForm(0, 0, 0x6aad0c);
+    dialogWindow = d2_LoadForm(0, 0, WEALTH_VA(0x6aad0c, 0x654e84));
     d2_SetForm(dialogWindow, 0);
 
     g = d2_CurrentWindowId;
-    *(int *)(0x10162e8 + g * 0x3cc) = 0xc;
-    *(int *)(0x10162ec + g * 0x3cc) = 0x14;
-    *(int *)(0x10162f0 + g * 0x3cc) = 0xc;
-    *(int *)(0x10162f4 + g * 0x3cc) = 0xc;
+    *(int *)(WEALTH_VA(0x10162e8, 0xfbb748) + g * 0x3cc) = 0xc;
+    *(int *)(WEALTH_VA(0x10162ec, 0xfbb74c) + g * 0x3cc) = 0x14;
+    *(int *)(WEALTH_VA(0x10162f0, 0xfbb750) + g * 0x3cc) = 0xc;
+    *(int *)(WEALTH_VA(0x10162f4, 0xfbb754) + g * 0x3cc) = 0xc;
 
     d2_SetForm(dialogWindow, 1);
     io_AppendText(0x18ed);
@@ -70,8 +75,8 @@ int __cdecl d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
     q2 = d2_GetWindowListItem(dialogWindow, 5, io_AppendText(0x18f1));
     d2_SetForm(dialogWindow, 0);
 
-    r = d2_GetFormWindow(dialogWindow, 2, 0x100, (int)&s20, (int)&s24, (int)&s1c);
-    d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId, r);
+    d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId,
+        d2_GetFormWindow(dialogWindow, 2), 0x100, &s20, &s24, &s1c);
     d2_CenterDialogWindows(dialogWindow);
 
     d2_DialogButtonAction = -1;
@@ -142,7 +147,7 @@ int __cdecl d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
         if (io_RightButtonReleased != 0)
             d2_DialogCloseRequested = 1;
 
-        if (main_RunFrameLoop(0x5a6e90, 0x677c7) != 0)
+        if (main_RunFrameLoop(WEALTH_VA(0x5a6e90, 0x58bba0), 0x677c7) != 0)
             continue;
 
         for (i = 0; i < 9; i++)

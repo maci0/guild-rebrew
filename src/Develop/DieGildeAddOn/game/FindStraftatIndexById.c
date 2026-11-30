@@ -4,6 +4,9 @@
 #if defined(REBREW_GOLD)
 #define TABLE_START 0x91f700
 #define TABLE_END 0x925100
+#elif defined(REBREW_GOLDDE)
+#define TABLE_START 0x94b8c0
+#define TABLE_END 0x9512c0
 #else
 #define TABLE_START 0x9a3800
 #define TABLE_END 0x9a9200

@@ -230,7 +230,7 @@ void __cdecl txt_ResetHistoryTextBanks(void);
 void __cdecl d2_ClearScreen(void);
 void __cdecl d2_PositionWindow(int, int);
 void __cdecl d2_PositionControl(int, int, int);
-void __cdecl io_AppendText(int, char*);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl nt_ConnectTcp(int, int);
 void __cdecl cm_ResetCommandQueue(void);
 void __cdecl gm_InitGameData(char*);
@@ -284,7 +284,11 @@ int __cdecl main_OpenEngine(void)
 	d2_PositionControl(0, d2_ScreenHeight - ((D2_WIN*)d2_Windows)[((Screen*)d2_FormPageWindows)[screen].window].height - 0x30,
 		((D2_WIN*)d2_Windows)[((Screen*)d2_FormPageWindows)[screen].window].slot);
 	d2_PositionWindow(((Screen*)d2_FormPageWindows)[screen].window, 1);
-	io_AppendText(0x73, g_7e25a0);
+#if defined(REBREW_GOLDDE)
+	io_AppendText("$ADie Gilde - Gold Edition - Version 2.05$X");
+#else
+	io_AppendText((char*)0x73, g_7e25a0);
+#endif
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	fcn_00590650();

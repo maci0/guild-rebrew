@@ -1,3 +1,8 @@
+#if defined(REBREW_GOLDDE)
+#define AP_EVENT_TABLE_VA 0x784e60
+#else
+#define AP_EVENT_TABLE_VA 0x7dcae0
+#endif
 
 /* ADDRESS: GOLDTL 0x00546f80 */
 /* ADDRESS: GOLDDE 0x0052d570 */
@@ -6,7 +11,7 @@ void __cdecl he_TickApEvents(void)
 	int a;
 	signed char* p;
 
-	for (a = 0x7dcae0; a < 0x7e1ae0; a += 0x50) {
+	for (a = AP_EVENT_TABLE_VA; a < AP_EVENT_TABLE_VA + 0x5000; a += 0x50) {
 		p = (signed char*) a;
 		*p = (signed char) (*p - 1);
 		if (*p <= 0) {

@@ -13,7 +13,7 @@ int __cdecl gm_IsEligibleHeir(char* a, char* b)
 	if (b[8] == 0) {
 		return 0;
 	}
-	refs = (int*) (a + 0x5c); for (i = 0, p = refs; i < 8; i++, p++) {
+	i = 0; refs = (int*) (a + 0x5c); for (p = refs; i < 8; i++, p++) {
 		if (*p == *(int*) (b + 4)) {
 			break;
 		}
