@@ -16,7 +16,7 @@ int __cdecl d2_AddMenuOptionButton(int, int, int);
 int __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_PauseTutorialUpdates(void);
 int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl fcn_004c3140(void *);
+void __cdecl msx_SetAmbientVolume(void *);
 void __cdecl snd_StopMarketAmbient(void);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_UpdateRadioGroup(int);
@@ -77,7 +77,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     if (!(*(unsigned char *)0x7747b0 & 4)) *(int *)0x6b7fc0 = 1;
     g = d2_AddMenuOptionButton(7, *(int *)0x14ac4a8, d2_CurrentWindowId);
     group = d2_CreateRadioGroup(7, a, b, c, d, e, f, g);
-    fcn_004c3140(0);
+    msx_SetAmbientVolume(0);
     saved = *(unsigned char *)0x772d10;
     *(unsigned char *)0x772d10 = 0;
     snd_StopMarketAmbient();
@@ -128,7 +128,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     g_774966 = 0;
     d2_ClearRadioGroup(group);
     d2_DestroyForm(dialog);
-    fcn_004c3140((void *)(unsigned int)*(unsigned char *)0x7766a1);
+    msx_SetAmbientVolume((void *)(unsigned int)*(unsigned char *)0x7766a1);
     *(unsigned char *)0x772d10 = saved;
     snd_PlayMarketAmbient();
     if ((*(signed char *)0x7747b0 & 0x80) && !*(int *)0x774954) d2_ResumeTutorialUpdates();

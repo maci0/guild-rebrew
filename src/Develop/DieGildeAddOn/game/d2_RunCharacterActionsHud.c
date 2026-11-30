@@ -21,7 +21,7 @@ int __cdecl d2_IsTutorialActionAllowed(int);
 int __cdecl d2_IsTutorialInactive(void);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunTalenteDialog(char*, int, int);
-void __cdecl fcn_005c0020(char*);
+void __cdecl d2_RunOwnBeweiseSichtenDialog(char*);
 void __cdecl d2_RunMeisterpruefungDialog(char*);
 void __cdecl d2_OpenSpionageTargetPicker(char*);
 void __cdecl d2_ShowWeinkellerDialog(char*);
@@ -62,7 +62,7 @@ void __cdecl d2_RunCharacterActionsHud(char* e, int mode)
 			} else if (sv_ClickedObjekt == handwerk) {
 				d2_RunTalenteDialog(e, mode, 1);
 			} else if (sv_ClickedObjekt == beweis) {
-				fcn_005c0020(e);
+				d2_RunOwnBeweiseSichtenDialog(e);
 			} else if (sv_ClickedObjekt == spionage) {
 				d2_RunMeisterpruefungDialog(e);
 			} else if (sv_ClickedObjekt == meister) {

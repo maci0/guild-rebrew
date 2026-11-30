@@ -51,7 +51,7 @@ typedef struct LENS_FLARE_EMITTER {
 } LENS_FLARE_EMITTER; /* SIZE 0xdc */
 
 /* ADDRESS: GOLDTL 0x004172e0 */
-unsigned char __cdecl fcn_004172e0(LENS_FLARE_EMITTER* e, unsigned int t)
+unsigned char __cdecl d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigned int t)
 {
     LENS_FLARE_PARTICLE* p;
     int i;
