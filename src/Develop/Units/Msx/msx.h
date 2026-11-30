@@ -70,5 +70,9 @@ int __cdecl msx_ReleaseDigitalHandle(int* audio);
 #ifndef REBREW_SERVER
 void __cdecl msx_OverrideMusicTrack(char* snd);
 #endif
+int __cdecl msx_CloseAllWaveDrivers(void);
+int __cdecl msx_RegisterAILShutdown(void);
+int __cdecl msx_ShutdownAIL(void);
+int __cdecl sb_IsSampleType2(int bank, int name);
 
 #endif

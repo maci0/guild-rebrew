@@ -7,4 +7,6 @@ extern char* d3_ActiveCamera;
 void __cdecl d3_SetActiveCamera(char* object);
 
 int __cdecl SetCameraToDummy(char** name);
+void __cdecl d3_GetObjectEulerRotation(void* obj, int a2);
+void __cdecl d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity);
 #endif

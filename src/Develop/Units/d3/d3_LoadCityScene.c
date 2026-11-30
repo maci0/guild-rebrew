@@ -3,8 +3,8 @@ extern int d3_ActiveScene;
 
 int __cdecl sprintf(char*, const char*, ...);
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_TraverseSceneObjects(int, int, int, void (__cdecl*)(void));
-void __cdecl d3_InitBuildingSceneAnimRates(void);
 
 /* ADDRESS: GOLDDE 0x004fb840 */
 char __cdecl d3_LoadCityScene(const char* name)

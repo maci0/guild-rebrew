@@ -98,6 +98,7 @@ int __cdecl gm_GetSeason(int*);
 int __cdecl gm_QuerySeason(pos14_7f4c00*);
 void __cdecl gm_UpdateDaylightSchedule(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetBackdropResource(int);
@@ -117,7 +118,6 @@ void __cdecl cm_SendLogAction(int);
 void __cdecl cm_SendTraceEnd(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl gm_SendRandomTurnEvents(int, int);
 int __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_ToggleActionPopupBar(int);
 int __cdecl d2_CreateScrollPerga(void);

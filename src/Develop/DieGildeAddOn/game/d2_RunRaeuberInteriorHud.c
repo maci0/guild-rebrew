@@ -7,6 +7,7 @@ extern int g_14ad118;
 extern int g_14ad110;
 extern int g_14ad108;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ad170;
 extern int g_14ad140;
 extern int g_14abd28;
@@ -38,7 +39,6 @@ void __cdecl d2_RunWorkerTrainingDialog(char*);
 void __cdecl d2_OpenUeberfallDialog(char*);
 void __cdecl d2_SelectPickpocketTarget(char*);
 void __cdecl d2_SelectSchutzgeldTarget(char*);
-void __cdecl d2_SelectBriberyTarget(char*);
 void __cdecl d2_StartRaubzugTargetSelect(char*);
 
 /* ADDRESS: GOLDDE 0x00582f90 */

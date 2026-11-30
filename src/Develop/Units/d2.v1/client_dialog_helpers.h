@@ -216,4 +216,12 @@ int __cdecl d2_ReadBmpDimensions(const char* name);
 int __cdecl d2_ReleaseQuadVertexBufferThunk(void);
 #endif
 
+#ifndef REBREW_SERVER
+void __cdecl d2_ShowGildenkasseDialog(char* e);
+int __cdecl gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action);
+#endif
+void __cdecl he_RunMeisterpruefung(char* a);
+void __cdecl he_RunMeisterpruefungNoticePrompt(char* u);
+void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2);
+
 #endif /* CLIENT_DIALOG_HELPERS_H */

@@ -1,6 +1,6 @@
+#include "Develop/Units/d3/client_scene_loader.h"
 
 
-void __cdecl d3_SetNodeScale(int, void*);
 
 void __cdecl d3_SetNodeScaleXYZ(int a1, int a2, int a3, int a4)
 {

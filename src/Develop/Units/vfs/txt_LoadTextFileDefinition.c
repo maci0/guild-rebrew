@@ -3,6 +3,7 @@
 extern char str_empty[];
 extern char g_1052f00[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 extern void* txt_TextBuffer;
 
 char* __cdecl fcn_0064d1a0(char*, int);
@@ -12,7 +13,6 @@ int __cdecl fcn_0064e1fd(char*);
 char* __cdecl fgets(char*, int, char*);
 void __cdecl fcn_0064d710(void);
 void __cdecl m_FreeTracked(void*);
-int __cdecl txt_loadTextFile(char*);
 __declspec(dllimport) int __stdcall MessageBoxA(void*, char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x0042bd20 */

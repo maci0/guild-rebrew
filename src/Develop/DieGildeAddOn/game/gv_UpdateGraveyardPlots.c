@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern int gm_GameTime;
@@ -30,7 +31,6 @@ extern void __cdecl cm_PollCommandQueue(void);
 extern int __cdecl cm_ExecCommand(void);
 extern int __cdecl cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
 extern void __cdecl he_NotifyContractBatch(int slot, int record, int count, int total);
-extern void __cdecl he_NotifyContractDefault(int slot, int record);
 
 extern char gm_EntitySlotTable[];
 extern int __cdecl gm_IsSlotEntryValid();

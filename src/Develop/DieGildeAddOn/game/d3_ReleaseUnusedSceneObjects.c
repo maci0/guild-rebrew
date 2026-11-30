@@ -2,7 +2,7 @@
 
 
 int __cdecl d3_CollectUnusedSceneObjects(int, int*);
-void __cdecl lc_UpdateBuildingVegetation(int);
+#include "Develop/DieGildeAddOn/game/client_placement.h"
 
 /* ADDRESS: GOLDDE 0x0057dcc0 */
 void __cdecl d3_ReleaseUnusedSceneObjects(void)

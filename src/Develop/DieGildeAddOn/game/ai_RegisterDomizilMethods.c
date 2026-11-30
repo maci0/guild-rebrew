@@ -6,8 +6,6 @@
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int __cdecl ai_StartDomizil(void);
 int __cdecl ai_StartSecretRoom(void);
-int __cdecl ai_RunSecretRoom(void);
-int __cdecl ai_StartSculpture(void);
 int __cdecl ai_StartAlchemistryItems(void);
 
 /* ADDRESS: GOLDTL 0x0048f110 */

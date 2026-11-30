@@ -11,6 +11,7 @@ extern fcn_004bbbd0_handler g_6811b8[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
@@ -19,7 +20,6 @@ char* __cdecl gm_LookupEntityRecordById(int);
 extern int g_7728e0;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
-int __cdecl gm_NextRandMod(int);
 void __cdecl cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004bbbd0 */

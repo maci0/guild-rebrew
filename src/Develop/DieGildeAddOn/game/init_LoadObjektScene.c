@@ -39,10 +39,10 @@ char* __cdecl ch_SelectRandomDummy(void);
 void __cdecl d3_TransformPoint(char*, float*, float*);
 void __cdecl ch_SetPosition(char*, float*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl d3_FindFreeSceneContext(void);
 void __cdecl ReportClientMessage(const char*);
 int __cdecl d3_ResolveSceneObjectProtoId(char*);
-void __cdecl d3_InitBuildingSceneAnimRates(char*);
 void __cdecl d2_UpdateProgressOverlay(int, int, int);
 void __cdecl gm_AdvanceGameClock(void);
 char* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);

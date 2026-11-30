@@ -22,12 +22,12 @@ extern unsigned char* lpGebaeudePROT;
 
 void* __cdecl gm_FindBuildingOwner(unsigned char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl gm_CheckStatLevel(int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
 void __cdecl d2_ConfirmMeisterbrief(unsigned char*, int);
 void __cdecl d2_RunProdSettingsDialog(int, unsigned short*);
-void __cdecl d2_ShowMeisterbriefDialog(unsigned char*);
 void __cdecl d2_ShowMeisterbriefPendingDialog(unsigned char*);
 void __cdecl d3_EndCameraAndUiMode(void);
 

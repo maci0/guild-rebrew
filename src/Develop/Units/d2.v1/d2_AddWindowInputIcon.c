@@ -24,7 +24,6 @@ extern Tex_102d278 g_102d278[];
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
-int __cdecl d2_OpenInputIcon(int x, int y, int a3, int a4, int a5);
 void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00467480 */

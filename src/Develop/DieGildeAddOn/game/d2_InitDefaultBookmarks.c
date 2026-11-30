@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 extern char* gm_MarketEntity;
 
-void __cdecl d2_SetBookmarkSlotEntity(int, int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_AddObjekt(void);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);

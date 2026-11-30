@@ -30,4 +30,16 @@ int __cdecl SetParticlePos(char** a, int* x, int* y, int* z);
 char* __cdecl d2_LoadObj(int idx, const char* path);
 #endif
 
+#ifndef REBREW_SERVER
+char* __cdecl d3_LoadCachedModel(char* path, char* name);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_ReleaseAGFMesh(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_SetSkyLayerTexture(void* a1, int assetName);
+#endif
+
 #endif /* M_ALLOC_H */

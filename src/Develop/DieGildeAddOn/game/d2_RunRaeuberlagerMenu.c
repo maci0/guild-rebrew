@@ -18,6 +18,7 @@ extern int g_14ad108;
 extern int g_14ad178;
 extern int g_14a7c98;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab260[];
 extern char s_6ab24c[];
 extern char s_6aa544[];
@@ -33,9 +34,7 @@ void __cdecl d3_SetSubtreeVisible(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_StartEinbruchTargetSelect(unsigned char*);
-void __cdecl d2_StartThievesGuildSpyPicker(unsigned char*);
 void __cdecl d2_OpenAngriffDialog(unsigned char*);
-void __cdecl d2_ShowTaschendiebstahlDialog(unsigned char*);
 void __cdecl d2_ShowPersonalbuch(unsigned char*, char*);
 void __cdecl d2_RunDiebesgildeInfoDialog(unsigned char*);
 void __cdecl d2_OpenMeisterbriefDialog(unsigned char*);

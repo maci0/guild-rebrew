@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 
 
 // SIZE 0x8
@@ -11,7 +12,6 @@ extern int d3_CurrentFloor;
 
 void __cdecl d3_ResetMemoryCountFlags(unsigned int);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-void __cdecl d3_AccumulateObjectMemorySize(void);
 int __cdecl d3_GetTerrainMemorySize(int, int);
 int __cdecl d3sm_GetMemorySize(int);
 

@@ -23,5 +23,10 @@ char* __cdecl d3_FindAnimByName(const char* name);
 char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
 char* __cdecl fcn_0044e1e0(char* path, char* name, char loop);
 void __cdecl d3_ReleaseAnim(char* animation, char force);
+char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1);
+
+#ifndef REBREW_SERVER
+char __cdecl d3_ReleaseUnusedAnimations(int need, int have);
+#endif
 
 #endif

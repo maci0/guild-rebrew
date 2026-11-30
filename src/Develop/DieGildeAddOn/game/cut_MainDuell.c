@@ -25,6 +25,7 @@ extern unsigned char cut_DuelDamageReductionB;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 extern int g_9afde0;
 extern int cut_DuelFighterB;
 
@@ -70,7 +71,6 @@ void __cdecl io_FormatTextBuffer(char* out, int id, int a, int b);
 int __cdecl he_PostEntityMessage(int id, int arg, char* t1, int flags, int value, char* t2);
 int __cdecl cut_DestroyActiveCharacter(int a);
 void __cdecl evt_StopScriptIfActive(int a);
-void __cdecl cut_WaitForScriptExit(int a);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl cut_FadeToBlack(void);
 void __cdecl sb_ReleaseSampleBank(char* p);

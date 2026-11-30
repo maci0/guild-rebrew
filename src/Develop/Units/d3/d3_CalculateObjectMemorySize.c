@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/client_scene_loader.h"
 void __cdecl d3_ResetMemoryCountFlags(unsigned int flags);
 int __cdecl d3_GetMeshMemorySize(char* a);
 int __cdecl d3_GetAnimMemorySize(char* a);
-int __cdecl d3_GetTextureMemorySize(char* a, int b);
 
 
 /* Sums into *size the bytes the parts of o selected by flags occupy. */

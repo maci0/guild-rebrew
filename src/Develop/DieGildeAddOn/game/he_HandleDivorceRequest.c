@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
@@ -14,7 +15,6 @@
 extern char str_fmt_s[];
 
 unsigned char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl d2_RunDivorceAction(unsigned char* entity, int* request);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e39d0 */

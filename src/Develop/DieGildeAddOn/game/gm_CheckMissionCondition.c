@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/client_placement.h"
 typedef struct Cmd {
 	int op;
 	int id;
@@ -29,9 +30,7 @@ int __cdecl gm_HasMatureCategory2Building(char* t, Spec* s);
 int __cdecl gm_HasThreeFullyEquippedBuildings(char* t, Spec* s);
 int __cdecl fcn_004b49a0(char* t, Spec* s);
 int __cdecl fcn_004b49e0(char* t, Spec* s);
-int __cdecl fcn_004b4a20(char* t, Spec* s);
 int __cdecl gm_HasMinOwnedEntityPercent(char* t, Spec* s);
-int __cdecl gm_HasEntityTypes13AndOptionalOwnership(char* t, Spec* s);
 int __cdecl gm_HasThreeEntityHoldings(char* t, Spec* s);
 int __cdecl gm_HasThreeType7Entities(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasBuildingGroupMonopoly(char* t, Spec* s);
@@ -39,8 +38,6 @@ int __cdecl gm_HasAllCategoryBuildings(char* t, Cmd* c, Spec* s);
 int __cdecl gm_CheckCityStatThresholds(char* t, Spec* s);
 int __cdecl gm_CheckEconomyCandidateLimit(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasMinBuildingOwnershipShare(char* t, Spec* s);
-int __cdecl gm_HasZeroLaw0x11To1cSum(char* t, Spec* s);
-int __cdecl gm_HasNoType5Owner(char* t, Spec* s);
 
 /* ADDRESS: GOLD 0x004b4f00 */
 /* ADDRESS: GOLDTL 0x004b5070 */

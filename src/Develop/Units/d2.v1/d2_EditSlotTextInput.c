@@ -11,7 +11,6 @@ extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int tp_d2_SelectedControl;
 
-int __cdecl d2_OpenInputIcon(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SelectControl(int);

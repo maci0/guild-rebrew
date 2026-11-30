@@ -62,7 +62,6 @@ int __cdecl d2_RunDomizilSkillConfirmDialog(char*, int*, int);
 int __cdecl d2_RunDomizilSkillDialog(char*, int*);
 int __cdecl d2_ConfirmFireAlchemist(char*, int*);
 void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_ShowAlchemyFormulaBook(int);
 
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDE 0x0056b5d0 */

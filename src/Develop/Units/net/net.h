@@ -10,4 +10,5 @@ extern unsigned int nt_ReceivedPacketCount;
 extern int nt_ReceivedBytes;
 extern int nt_SentPacketCount;
 extern int nt_SentBytes;
+void __cdecl nt_SendBroadcast(int buf, int len);
 #endif

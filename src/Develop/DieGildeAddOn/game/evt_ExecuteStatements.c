@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 // SIZE 0x64
 struct tok_4291c0 {
@@ -40,7 +41,6 @@ void __cdecl evt_ReturnFromFunction(void);
 void __cdecl evt_SetScriptFlowState1(void);
 void __cdecl evt_SetScriptFlowState2(void);
 void __cdecl evt_ClearScriptFlowState(void);
-void __cdecl evt_TrySkipIfFalseBlock(void);
 void __cdecl evt_ExecuteCommand(int);
 void __cdecl evt_ParseVariableAssignment(int);
 void __cdecl evt_EnterFunction(char*, int);

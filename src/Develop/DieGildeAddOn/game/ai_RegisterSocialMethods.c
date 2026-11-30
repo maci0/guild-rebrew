@@ -6,7 +6,6 @@
 
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int __cdecl ai_StartBlutrache(void);
-int __cdecl ai_StartEhrerbietung(void);
 
 /* ADDRESS: GOLDTL 0x004abff0 */
 /* ADDRESS: GOLDDE 0x0049a330 */

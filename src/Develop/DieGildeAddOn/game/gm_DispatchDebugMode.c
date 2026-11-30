@@ -2,7 +2,7 @@ extern unsigned char io_LastKeyScancode;
 extern int g_77480c;
 
 extern void __cdecl gm_DispatchDebugSubsystemKeys(void);
-extern void __cdecl gm_DispatchDebugActionKeys(void);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern void __cdecl d2_DispatchDebugHotkey(void);
 
 /* Mode byte g_14cf950 selects O/P/R; every other value re-dispatches the

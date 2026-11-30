@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int d2_CurrentWindowId;
 extern char g_774966;
@@ -23,7 +24,6 @@ void __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl d2_ShowLoadGameMenu(void);
 int __cdecl d2_RunSaveGameDialog(void *);
-int __cdecl d2_ShowNetworkLoadGame(void *);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
 int __cdecl d2_ConfirmTextIdMessageBox(char *, int);
 int __cdecl cm_SendQuitGameCommand(void);

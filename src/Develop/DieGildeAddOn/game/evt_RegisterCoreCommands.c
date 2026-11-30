@@ -6,7 +6,6 @@ int __cdecl PrintInt();
 int __cdecl ecmd_PrintFloat();
 int __cdecl ecmd_Rnd();
 int __cdecl GetTime();
-int __cdecl ecmd_RunScriptInt();
 int __cdecl RunScriptString();
 int __cdecl StopScript();
 #ifdef REBREW_GOLD

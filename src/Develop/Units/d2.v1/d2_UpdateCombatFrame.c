@@ -31,7 +31,6 @@ void __cdecl d2_UpdateCombatUnitHud(void);
 void __cdecl cut_UpdateCombatHoverTarget(void);
 void __cdecl d2_SelectClickedCombatWorker(void);
 void __cdecl cut_UpdateCombatEffects(void);
-void __cdecl d2_UpdateEntityOverlays(char*);
 void __cdecl cut_UpdateActiveBombs(void);
 void __cdecl d3_UpdateMineExplosions(void);
 ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);

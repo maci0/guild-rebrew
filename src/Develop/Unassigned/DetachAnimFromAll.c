@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 // SIZE 0xcc
 struct query_40f400 {
@@ -11,7 +12,6 @@ struct query_40f400 {
 
 extern int d3_ActiveScene;
 
-int __cdecl d3_RemoveAnimationIfNameContains();
 void __cdecl d3_VisitSceneObjects(char*, int, int, int (__cdecl*)(), struct query_40f400*);
 
 

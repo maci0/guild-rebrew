@@ -24,7 +24,6 @@ extern int shp_SuppressDraw;
 extern int d2_RenderSurfaceWidth;
 extern int shp_ShapeBlendMode;
 
-void __cdecl d2_StoreShapeSize(int, int, Surf*, Spr*);
 void __cdecl d2_ClearLastSpriteSize(int, int, int, Spr*);
 void __cdecl d2_ClearDrawnShapeSize(int, int, int, Spr*);
 

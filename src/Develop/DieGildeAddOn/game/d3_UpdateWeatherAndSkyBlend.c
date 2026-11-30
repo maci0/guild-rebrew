@@ -1,4 +1,5 @@
 #include <math.h>
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* Sky/time-of-day blend body: seeds the active slot from g_7f4c04, drives the
  * two host objects 0x7e453c/0x7e4538, then selects a sky texture class by the
@@ -20,7 +21,6 @@ int __cdecl fcn_0065f220(const char*, const char*);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl d3_SetSnowEffectOptions(int, ...);
 void __cdecl d3_SetRainEffectOptions(int, ...);
-void __cdecl d3_SetSkyLayerTexture(void*, void*);
 void __cdecl d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 void __cdecl d3_SetSkyLayerScrollSpeed(void*, void*, float);
 

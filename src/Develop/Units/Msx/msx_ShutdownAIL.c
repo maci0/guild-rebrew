@@ -3,7 +3,7 @@
 
 void __cdecl msx_CloseAllStreams(void);
 void __cdecl msx_ReleaseAllWaveSamples(void);
-void __cdecl msx_CloseAllWaveDrivers(void);
+#include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) void __stdcall AIL_shutdown(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

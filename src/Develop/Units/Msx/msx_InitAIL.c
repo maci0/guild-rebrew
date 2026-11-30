@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl msx_RegisterAILShutdown(void);
+#include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) int __stdcall AIL_startup(void);
 __declspec(dllimport) char* __stdcall AIL_last_error(void);
 

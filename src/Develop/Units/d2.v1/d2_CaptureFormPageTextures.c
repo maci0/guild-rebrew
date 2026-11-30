@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 
 typedef struct Obj {
 	char pad0[0x190];
@@ -19,7 +20,6 @@ extern D2_FORM_RECORD d2_Forms[];
 extern int g_14ce86c;
 
 char* __cdecl d3_FindTextureByName(const char* name);
-void __cdecl d3_SetTextureFormatAndReload(char* p, int a);
 void __cdecl d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);
 
 #if defined(REBREW_GOLD)

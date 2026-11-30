@@ -3,10 +3,10 @@ extern int d3_ActiveScene;
 
 
 void __cdecl d3_TraverseSceneObjects(int, int, int, void (__cdecl*)(void));
-void __cdecl d3_ReparentFackelLights(void);
 void __cdecl d3_FreeQuadtreeNode(int);
 int __cdecl d3_BuildSceneQuadtree(int, int, int, int);
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x004ff8a0 */
 void __cdecl d3_RebuildSceneQuadtreeAndLighting(void)

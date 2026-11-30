@@ -51,5 +51,7 @@ int __cdecl ch_FindNearbyWalkers(char* self, char** out);
 void __cdecl ch_RunQueuedAniScript(char* task);
 #endif
 char* __cdecl ch_AttachEntityGfxScript(char* ent, int script_id);
+int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2);
+int __cdecl ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6);
 
 #endif

@@ -193,5 +193,63 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level);
 int __cdecl d2_SelectBetriebsPruefungTarget(int unused, char* e);
 void __cdecl d2_SelectPlauschTarget(void);
 void __cdecl d2_SetHoverTooltip(char* obj, int text_id, char* name);
+int __cdecl d2_CheckTutCh4Cat02ActionGate(int* m);
+void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity);
+int __cdecl d2_RunDeathPactDialog(char* gebaeude);
+void __cdecl d2_ShowCityTradeInfoDialog(char* building);
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunGraveyardDialog(unsigned char* input);
+#endif
+
+int __cdecl d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex);
+void __cdecl d2_ShowMeisterbriefDialog(void);
+void __cdecl d2_ShowNewCartDialog(int sourceObj);
+int __cdecl d2_ShowTaschendiebstahlDialog(char* obj);
+void __cdecl d2_StoreShapeSize(int x, int y, int surf, short* shape);
+int __cdecl d2_UpdateTutCh1Cat0aStep(int* ev);
+int __cdecl d2_UpdateTutCh2Node13Step(int* m);
+int __cdecl d2_UpdateTutCh4Cat12Msg11Step(int* ev);
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param);
+#endif
+
+#ifndef REBREW_SERVER
+char __cdecl d2_CollectDebugObject(int value);
+#endif
+
+#ifndef REBREW_SERVER
+unsigned int __cdecl d2_EvictOldestActionPopupSlot(void);
+void __cdecl d2_SelectBriberyTarget(int e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_ShowCabinetSpyDialog(char* building);
+int __cdecl d2_ShowHauntingDialog(char* subject);
+void __cdecl d2_ShowWeinkellerDialog(void);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ShowNetworkLoadGame(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_StartZollkasseTargetSelect(int building);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_UpdateEntityOverlays(int context);
+#endif
+int __cdecl shp_ConvertTo16(char* p, int mode);
+int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags);
+void __cdecl d2_SetEditControlText(int slot, char* text);
+void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
+int __cdecl d2_ShowProductionDialog(char* building);
+void __cdecl d2_StartThievesGuildSpyPicker(unsigned char* building);
 
 #endif

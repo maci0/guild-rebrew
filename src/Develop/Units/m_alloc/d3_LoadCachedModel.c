@@ -3,12 +3,12 @@
 extern char s_67ade8[];
 extern char* g_1042efc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 char* __cdecl d3_AppendVfsAssetPath(char* s, char* sub);
 void __cdecl d3_LoadTextureSet(char* name, int* a, int* b, int* c);
 char* __cdecl d3_LoadAGF(char* buf, char* name, int a, int b, int c);
 void __cdecl m_FreeTracked(int p);
-void __cdecl d3_ReleaseAGFMesh(void);
 void __cdecl d3_ComputeNodeBoundsBox(void);
 float __cdecl d3_GetModelRadius(int, char*);
 

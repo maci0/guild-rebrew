@@ -48,7 +48,6 @@ char *__cdecl he_StartHandlungSearch(int, ...);
 char *__cdecl he_fn_Handlung(void);
 int __cdecl d2_ShowGiftDialog(void *, void *);
 int __cdecl d2_ShowChooseProfessionDialog2(void *, void *);
-int __cdecl d2_RunStudiumOfferDialog(void *, void *);
 int __cdecl _ftol(void);
 int __cdecl d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"

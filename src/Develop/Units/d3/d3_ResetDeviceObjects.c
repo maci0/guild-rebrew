@@ -12,15 +12,14 @@ struct IRes {
 extern unsigned long d3_LastReleaseRefCount;
 extern int d3_CurrentFloor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 void __cdecl d3_ReleaseVertexBufferPtr(void);
-void __cdecl d3_ReleaseTerrainSurfaces(int a);
 void __cdecl d3_ReleaseSkyDomeBuffers(int a);
 void __cdecl d3_ResetSceneAuxSlots(void);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_ReleaseAllShadowTextures(void);
 void __cdecl d3_InvalidateDeviceResources(void);
-void __cdecl d3_ResetGraphicsDevice(void);
 int __cdecl d3_TestCooperativeLevel(void);
 int __cdecl d3_RestoreDeviceResources(void);
 void __cdecl d3_ResetRenderStates(int a);

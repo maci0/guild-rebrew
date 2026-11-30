@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d3/d3_object.h"
 
 /* SIZE 0x4 */
 typedef struct {
@@ -9,7 +10,6 @@ typedef struct {
 } Bytes4;
 
 int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (__cdecl* cb)(void));
-void __cdecl d3_UpdateBloodSprayParticles(void);
 
 #if defined(REBREW_GOLD)
 

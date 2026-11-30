@@ -4,7 +4,6 @@
 extern unsigned int g_67a0d8;
 
 unsigned int __cdecl d3_GetAnimSize(char*);
-char __cdecl d3_ReleaseUnusedAnimations(unsigned int, unsigned int);
 void __cdecl m_FreeTracked(void*);
 
 /* Drops a reference to an animation; an unreferenced one stays cached

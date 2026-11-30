@@ -1,7 +1,7 @@
 extern void* g_6b5c5c;
 
 int __cdecl ch_WorldToGridCoordinates(float*, float*, int*, int*);
-int __cdecl ch_ConvertGridPointToCharacterGrid(int, int, int, int, int, int);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 /* ADDRESS: GOLDTL 0x00408320 */
 /* ADDRESS: GOLDDE 0x004074c0 */

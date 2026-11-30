@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "Develop/Units/d3/client_scene_loader.h"
 
 // SIZE 0x40
 typedef struct {
@@ -38,7 +39,6 @@ typedef struct {
 	unsigned char flags;
 } Ent;
 
-void __cdecl d3_PackTextureFlags(Tex*, int*, int*);
 Tex* __cdecl d3_LoadOrReuseTexture(Cell*, int, int, int);
 void __cdecl d3_LoadTextureSurfaceTl(Tex*);
 void __cdecl d3_ReleaseTexture(Tex*);

@@ -13,7 +13,7 @@ void __cdecl he_StartAbbau(char*);
 void __cdecl he_RunAbbau(char*);
 void __cdecl he_AllocProduktion(char*);
 void __cdecl he_RunProduktion(char*);
-void __cdecl he_FreeActionThunk(char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl fcn_00572770(char*);
 void __cdecl he_StartSuchen(char*);
 void __cdecl he_RunSuchen(char*);

@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d3/client_scene_loader.h"
 
 // SIZE 0x288
 typedef struct {
@@ -52,7 +53,6 @@ typedef struct {
 	Set* set;
 } Ent;
 
-Mesh* __cdecl d3_FindCachedModel(int);
 void* __cdecl m_alloc(unsigned int, const char*);
 void __cdecl d3_AddRefTexture(int, int);
 void* __cdecl d3_SelectObjectLod(Ent*);

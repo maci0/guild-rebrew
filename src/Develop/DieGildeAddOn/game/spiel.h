@@ -60,6 +60,21 @@ int __cdecl ai_RunDrohen(int actor, int a2, int a3);
 int __cdecl ai_RunErpressen(int a1, int a2, int a3);
 int __cdecl ai_RunMedicusAufsuchen(char* name);
 int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq);
+int __cdecl ai_RunSecretRoom(int a1, char* p, int a3);
+int __cdecl ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params);
+int __cdecl ai_RunStammtisch(char* a1, char* a2);
+int __cdecl ai_RunUseAmt(int a1, int a2, int a3);
+int __cdecl ai_RunUseObjectGemeinheit(char* e, int* p, int* q);
+int __cdecl ai_RunUsePrivs(int a, int b, int c);
+int __cdecl ai_RunWohnsitzKaufen(int a1, char* a2);
+int __cdecl ai_ScoreAmtsbewerbung(float* o1, float* o2, int actionIdx, char* entity, int skip, int extraA, int extraB);
+int __cdecl ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* candidateRecord, int a4, int a5, int a6);
+int __cdecl ai_ScoreErpressen(int* firstOut, int* secondOut, int a3, int a4, int a5, int a6, int a7);
+int __cdecl ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
+int __cdecl ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
+unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
+int __cdecl ai_StartDummyFortpflanzung(int action, int entity, int phase);
+int __cdecl ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result);
 #endif
 
 #ifndef REBREW_SERVER
@@ -172,6 +187,49 @@ void __cdecl d2_RunBuergerrechtDialog(char* p);
 #ifndef REBREW_SERVER
 void __cdecl d2_RunMineInteriorHud(int a);
 void __cdecl d2_RunSeanceAction(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunDivorceAction(char* p);
+int __cdecl ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2);
+int __cdecl d2_ShowExpelWorkersDialog(char* e);
+int __cdecl d2_RunZunftLevel2Dialog(int unused, char* target);
+char __cdecl d3_RemoveAnimationIfNameContains(int a, int b);
+void __cdecl d2_SelectWealthOverviewTarget(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_SetBookmarkSlotEntity(int idx, char* e);
+void __cdecl d3snd_PlayShopFavorGreeting(void *arg);
+#endif
+
+#ifndef REBREW_SERVER
+unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ShowMedicusDialog(unsigned char* e);
+double __cdecl gm_AgeAndUpdateEntity(char* entity);
+int __cdecl gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags);
+void __cdecl gm_CollectAllTaxes(void);
+int __cdecl gm_DispatchDebugActionKeys(void);
+int __cdecl gm_FindEntityCandidate(unsigned short* actor, int queryFlags, unsigned int excludedCount, char* excludedIds, float minScore, float maxScore, unsigned short* outId);
+void __cdecl gm_HandleLoesegeld(char* action);
+int __cdecl gm_HasEntityTypes13AndOptionalOwnership(int key);
+int __cdecl gm_HasNoType5Owner(void);
+int __cdecl gm_HasZeroLaw0x11To1cSum(void);
+unsigned int __cdecl gm_NextRandMod(unsigned int n);
+void __cdecl gm_PushCityHistorySample(void);
+int __cdecl gm_SendRandomTurnEvents(int maxExtra, int entityId);
+void __cdecl gm_UpdateActiveEntities(void);
+int __cdecl gv_RequestActivateSection(char* owner, char* entity, int fieldType);
+void __cdecl he_InitDunkleEcke(char* u);
+void __cdecl he_RunApTraitAction(char* t);
+void __cdecl he_RunTimedEffectAction(char* action);
+void __cdecl UsingGate(char* ev);
+unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude);
+int __cdecl gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out);
+int __cdecl gm_GetJobTrainingAttributes(int skill, int* first, int* second);
 #endif
 
 #endif

@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdlib.h>
+#include "Develop/Units/d3/d3_object.h"
 extern void __cdecl io_LoadIniSettings(void);
 extern void __cdecl main_PumpWindowMessages(void);
 extern int __cdecl d3_EnumerateDisplayAdapters(unsigned int, unsigned int, unsigned char);
@@ -17,7 +18,6 @@ extern void __cdecl main_SetScreensaverActive(int);
 extern void __cdecl gm_ApplyGameSettings(void);
 extern void __cdecl d3_ApplyGraphicsOptions(void);
 extern void __cdecl d3_SetTextureRootPath(char*);
-extern void __cdecl d3_SetObjectBasePath(char*);
 extern int __cdecl d2_Open(HWND, int, int, char*, char*);
 extern void __cdecl d2_InitOverlayState(void);
 extern int __cdecl sprintf(char*, const char*, ...);

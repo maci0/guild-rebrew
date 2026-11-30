@@ -50,7 +50,7 @@ int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int*);
 void __cdecl d2_IsTutorialStepAllowed(void);
 void __cdecl d2_UpdateTutCh1FocusStep(void);
-void __cdecl d2_UpdateTutCh1Cat0aStep(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x00566b90 */
 int* __cdecl d2_CreateTutorialChapter1(void)

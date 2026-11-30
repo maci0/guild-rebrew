@@ -28,6 +28,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_14ad0d8;
 extern int g_14ad0dc;
 extern int g_6a25e0;
@@ -39,7 +40,6 @@ void __cdecl io_AppendText(char* fmt, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
 int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
-int __cdecl gm_CollectBuildingSubObjects(unsigned char* store, unsigned short* item, int a);
 int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
 
 /* ADDRESS: GOLDDE 0x00516be0 */

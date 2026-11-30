@@ -11,7 +11,6 @@ typedef struct Msg {
 // SIZE 0x18
 
 
-int __cdecl ai_SendHeimsuchung(char* e, char* home, Msg* m, Msg* out);
 
 /* ADDRESS: GOLDTL 0x0048fdd0 */
 /* ADDRESS: GOLDDE 0x0047eca0 */

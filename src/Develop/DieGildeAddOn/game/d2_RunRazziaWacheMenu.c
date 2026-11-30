@@ -5,6 +5,7 @@ extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern char* sv_SelectedBuilding;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ad118;
 extern int g_14ad160;
 extern int g_14ad140;
@@ -22,7 +23,6 @@ int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_ShowLagerOptions(int, int);
 void __cdecl d2_RunEquipmentDialog(int);
 void __cdecl d2_OpenRazziaDialog(int);
-void __cdecl d2_StartThievesGuildSpyPicker(int);
 void __cdecl d2_RunDiebesgildeInfoDialog(int);
 void __cdecl d2_OpenTransportPanel(int);
 

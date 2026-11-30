@@ -16,7 +16,6 @@ extern float g_66291c;
 #include <math.h>
 #include <string.h>
 
-extern int __cdecl ch_ReplanBlockedPath(void *, int, char *);
 extern void __cdecl ch_FinishAni(void *);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_ground.h"

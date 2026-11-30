@@ -31,7 +31,6 @@ void __cdecl vfs_WriteInt(void* s, int v);
 void __cdecl vfs_WriteInt32(void* s, int v);
 void __cdecl vfs_WriteVec3(void* s, int* v);
 void __cdecl d3_VisitSceneObjects(int list, int a, int kind, void* fn, void* ctx);
-void __cdecl d3_WriteSceneObjectCallback(void);
 void __cdecl vfs_WriteByte(void* s, int v);
 #include "Develop/Units/vfs/vfs.h"
 

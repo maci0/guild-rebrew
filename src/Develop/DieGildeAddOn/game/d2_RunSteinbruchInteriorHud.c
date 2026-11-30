@@ -3,6 +3,7 @@
 
 extern int d2_SelectedEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ad208;
 extern int g_14ad238;
 extern int g_14ad0f8;
@@ -17,7 +18,6 @@ void __cdecl d3_UpdateBuildingInteriorState(void);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_RunGelageDialog(char*);
 void __cdecl d2_RunProductionTradeDialog(char*);
-void __cdecl d2_ShowProductionDialog(char*);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_RunMetalProduktionDialog(char*);
 void __cdecl d2_RunWorkerTrainingDialog(char*);

@@ -11,7 +11,7 @@ extern char g_6aa38c[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowProductionDialog(int);
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_RunProductionTradeDialog(int);
 
 /* ADDRESS: GOLDDE 0x00581a00 */

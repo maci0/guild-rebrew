@@ -14,6 +14,7 @@ typedef struct StateProto { unsigned char kind; unsigned char rest[0x24c]; } Sta
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Msg55c270 {
 	char pad0[4];
 	unsigned char kind;
@@ -39,7 +40,6 @@ extern unsigned char* __cdecl gm_QueryEntities(int, int, int, int);
 extern int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 extern int __cdecl cm_GetCommandStatus(int);
 extern char* __cdecl cm_GetCommandResult(int);
-extern void __cdecl gv_RequestActivateSection(char*, char*, int);
 extern void __cdecl cm_SendCopyEntityData(char*);
 extern char* __cdecl gm_FindBuildingOwner(char*);
 extern void __cdecl he_FreeAction(char*);

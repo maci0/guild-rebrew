@@ -7,7 +7,6 @@ int __cdecl gm_CheckEntityAgeLimit(unsigned short id);
 int __cdecl amt_CheckZunftTaxLaw(int k);
 void __cdecl gm_CollectCityTaxOffers(unsigned short id, int* out, int c);
 void __cdecl gm_ApplySteuerLaw0aToSlots(unsigned short id, int* out, int c);
-void __cdecl gm_ApplyLaw0x0bTaxSlot(unsigned short id, int* out, int c);
 void __cdecl gm_CalcLaw0x0dTaxSlot(unsigned short id, int* out, int c);
 void __cdecl gm_CalcLaw0x0cTaxSlot(unsigned short id, int* out, int c);
 

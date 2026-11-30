@@ -52,7 +52,7 @@ void __cdecl d2_CheckTutCh2RathausStepDone(void);
 void __cdecl d2_UpdateTutCh2Action110Step(void);
 void __cdecl d2_UpdateTutCh2Cat0dStep(void);
 void __cdecl d2_InitTutCh2GildeStep(void);
-void __cdecl d2_UpdateTutCh2Node13Step(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_FocusTutorialBuilding0x0a(void);
 void __cdecl d2_UpdateTutCh2Node74Step(void);
 

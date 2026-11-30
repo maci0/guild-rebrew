@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
 void __cdecl io_SaveIniSettings(void);
 void __cdecl gm_FreeBuffer773d44(void);
@@ -8,7 +9,6 @@ void __cdecl main_CloseFrameRateTimer(void);
 void __cdecl d3snd_Shutdown(void);
 void __cdecl d3_FreeBuffer6b5d08(void);
 void __cdecl msx_ShutdownDrivers(void);
-void __cdecl msx_ShutdownAIL(void);
 void __cdecl d3sndw_Shutdown(void);
 void __cdecl io_SaveMessageFilterMask(void);
 void __cdecl txt_ReleaseTextBanks(void);

@@ -17,6 +17,9 @@ extern int __cdecl vfs_GetByte(void* stream);
 
 #ifndef REBREW_SERVER
 void __cdecl txt_ReleaseTextBank(int bankName);
+char __cdecl d3_WriteSceneObjectCallback(void* node, void* stream);
+int __cdecl ls_SaveRelationMatrices(int x);
+unsigned int __cdecl txt_loadTextFile(char* name);
 #endif
 
 #endif /* VFS_H */

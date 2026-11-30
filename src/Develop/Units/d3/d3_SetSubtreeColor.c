@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 
 
 // SIZE 0x3
@@ -9,7 +10,6 @@ typedef struct {
 
 extern int d3_ActiveScene;
 void __cdecl d3_VisitSceneObjects(int a, char* e, int mask, void (__cdecl* cb)(void), RGB_COLOR* c);
-void __cdecl d3_SetObjectColorBytes(void);
 
 /* ADDRESS: GOLDDE 0x00413240 */
 void __cdecl d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b)

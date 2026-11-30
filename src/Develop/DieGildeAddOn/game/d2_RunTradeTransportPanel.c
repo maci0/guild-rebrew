@@ -103,7 +103,6 @@ void __cdecl d2_CloseInventoryPanel(void);
 int __cdecl d2_SellObjectsDialog(int, int);
 int __cdecl cm_DispatchCartTransfer(int, int, int, int);
 void __cdecl cm_CompleteAction0x0f(int);
-int __cdecl d2_ShowNewCartDialog(int);
 void __cdecl d2_CalcTradeCartCost(int, float, int);
 int __cdecl gm_eval_SlotVoll(int, int, int);
 int __cdecl d2_DispatchTutorialEvent(int, int, int, int);

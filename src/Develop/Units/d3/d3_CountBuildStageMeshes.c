@@ -14,12 +14,12 @@ struct list {
 };
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 extern int d3_ActiveScene;
 
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, struct list*);
-char __cdecl d3_CollectObjectCallback(int v, int* list);
 
 /* ADDRESS: GOLDDE 0x0055a0d0 */
 int __cdecl d3_CountBuildStageMeshes(char* action)

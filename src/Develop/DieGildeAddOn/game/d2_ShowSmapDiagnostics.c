@@ -17,6 +17,7 @@ extern int g_775280;
 extern char* g_778b20[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab5f8[];
 extern char s_6ab5cc[];
 extern char s_6ab588[];
@@ -30,7 +31,6 @@ char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d2_UpdateWindowDrag(char*);
 void __cdecl d2_CloseWindow(int);
-void __cdecl d2_CollectDebugObject(void);
 
 void __cdecl d2_ShowSmapDiagnostics(void)
 {

@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_camera.h"
 
 void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, int force);
-void __cdecl d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity);
 
 /* ADDRESS: GOLDTL 0x00414830 */
 /* ADDRESS: GOLDDE 0x00412de0 */

@@ -8,6 +8,7 @@ typedef struct D3_LIGHT_SLOT {
 } D3_LIGHT_SLOT;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 extern void* d3_ActiveLights;
 extern int g_6b8700;
 extern char* g_1041d00;
@@ -21,7 +22,6 @@ extern int g_6b86f8;
 extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
-void __cdecl d3_ClassifySceneLightNode(void);
 
 /* ADDRESS: GOLDDE 0x00446890 */
 void __cdecl d3_CollectSceneLights(int ctx, unsigned char mask)

@@ -21,14 +21,10 @@ int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d3_TriggerFriedhofChatScript(int);
 void __cdecl he_DispatchEntityInteractReturn(int);
-void __cdecl d2_RunAlternLassenDialog(int);
-void __cdecl d2_ShowHauntingDialog(int);
 void __cdecl d2_RunRohstoffsuchenDialog(int);
 void __cdecl d2_StartGrabpflege(int);
-void __cdecl d2_RunDeathPactDialog(int);
 void __cdecl d2_RunLiegeplanDialog(int);
 void __cdecl d2_OpenTransportPanel(int);
-void __cdecl d2_RunGraveyardDialog(int);
 void __cdecl d2_OpenFriedhofFogDialog(int);
 void __cdecl d3_UpdateBuildingInteriorState(void);
 

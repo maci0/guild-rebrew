@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include "Develop/Units/Msx/msx.h"
 
 /* entry of the 0x21c-stride table at 0x7f4ca0 */
 typedef struct {
@@ -26,7 +27,6 @@ extern char g_67728c[]; /* "%s%s" */
 extern char g_68a47c[]; /* "Voicesample not found:\n%s" */
 extern char g_68a498[]; /* "Voicesample not found in variation:\n%s %i" */
 
-int __cdecl sb_IsSampleType2(int a0, char* text);
 int __cdecl sb_PreparePrioritizedVoice(int a0, char* text, int n);
 int __cdecl sb_PrepareVoice(int a0, char* text);
 

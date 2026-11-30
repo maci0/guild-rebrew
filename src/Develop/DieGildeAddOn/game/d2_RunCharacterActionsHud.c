@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 
@@ -24,7 +25,6 @@ void __cdecl d2_RunTalenteDialog(char*, int, int);
 void __cdecl d2_RunOwnBeweiseSichtenDialog(char*);
 void __cdecl d2_RunMeisterpruefungDialog(char*);
 void __cdecl d2_OpenSpionageTargetPicker(char*);
-void __cdecl d2_ShowWeinkellerDialog(char*);
 void __cdecl d2_ShowGeliebteDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00585640 */

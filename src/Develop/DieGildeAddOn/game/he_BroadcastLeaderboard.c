@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/Units/net/net.h"
 
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_CityDisplayNames[];
@@ -14,7 +15,6 @@ void __cdecl gm_AddTime(char*, int, int, int);
 void __cdecl gm_RankPlayers(int*, char*);
 int __cdecl io_FormatTextBuffer(char*, char*, ...);
 char* __cdecl fcn_0064d530(char*, const char*, unsigned int);
-void __cdecl nt_SendBroadcast(void*, int);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 
 #pragma pack(push, 1)

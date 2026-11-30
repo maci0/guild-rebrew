@@ -8,7 +8,7 @@ struct path_421350 {
 
 char* __cdecl d3sm_GetObjectSuperMap(int);
 char __cdecl d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
-int __cdecl d3sm_FindNearestValidCell(int, int, int, int*, int*);
+#include "Develop/Units/d3/d3_object.h"
 char __cdecl ch_FindWalkableCell(char*, float*, float*, int, int, int*, int*, int, int);
 unsigned short __cdecl FindPath(struct path_421350*, char*, int, int, int, int, int);
 void __cdecl m_FreeTracked(int);

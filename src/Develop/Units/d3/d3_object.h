@@ -138,6 +138,38 @@ void __cdecl d3_RegisterSceneObject(char* object);
 int __cdecl FindTableEntryIndex(int value, int* p);
 int __cdecl PreloadAnim(char*** arg1, char** arg2);
 void __cdecl cut_CleanupCombatScene(int dlg);
+char __cdecl d3_CollectConquerNode(int node);
+char __cdecl d3_DisposeSceneContext(int idx);
+char __cdecl d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float keyFraction);
+unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float* outx, float* outy);
+short __cdecl d3_ReleaseBackBuffer(void);
+char __cdecl d3_ResetGraphicsDevice(void);
+void __cdecl d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int maxSize, int unused2, int unused3, char formatFlag, char tryAdditionalModes, int shadowDepth);
+void __cdecl d3_SetObjectBasePath(int path);
+char __cdecl d3_SetSubObjectVisibleCallback(char* o, char on);
+unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick);
+int __cdecl d3_UpdateCameraFromMouse(void);
+int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now);
+char __cdecl d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int* outCol, int* outRow);
+char __cdecl d3_AccumulateObjectMemorySize(int object, int* state);
+char __cdecl d3_CollectEnemyWareNode(char* node, char* entity);
+void __cdecl d3_CopyOctreePalette(char* out_palette);
+int __cdecl d3_GetSceneMemorySize(int mask, int flags, char keep);
+void __cdecl d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra);
+void __cdecl d3_ResetMorphExt(char* a, int v);
+char __cdecl d3_SetObjectColorBytes(char* object, char* rgb);
+char __cdecl d3_SetTextureFormatAndReload(char* a, int v);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_ReparentFackelLights(int x);
+char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow);
+void __cdecl d3_InitBuildingSceneAnimRates(char* o);
+void __cdecl d3_ReleaseTerrainSurfaces(char* o);
 #endif
 
 #endif

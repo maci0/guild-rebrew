@@ -28,5 +28,6 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext);
 #endif
 void __cdecl ch_ExecuteAttachAnimation(char* task);
 void __cdecl ch_RunWalkToRandomDummy(char* ev);
+void __cdecl ch_RunAnimationEvent(char* ev);
 
 #endif

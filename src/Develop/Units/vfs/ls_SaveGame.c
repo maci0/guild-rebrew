@@ -12,6 +12,7 @@ extern char g_100dc00[];
 extern char cut_NextCutsceneId[];
 extern char cm_LastCrimeId[];
 #include <string.h>
+#include "Develop/Units/vfs/vfs.h"
 
 struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
@@ -29,7 +30,6 @@ int __cdecl ls_SaveDynamicEntities(void* stream);
 int __cdecl ls_SaveEntities(void* stream);
 int __cdecl ls_SaveFiguresAndAnimQueue(void* stream);
 int __cdecl ls_SaveMarketsAndSeasons(void* stream);
-int __cdecl ls_SaveRelationMatrices(void* stream);
 int __cdecl ls_SaveCityStatsAndCrimeGrid(void* stream);
 int __cdecl ls_SaveAvatarStatesThunk(void* stream);
 int __cdecl he_SaveEvents(void* stream);

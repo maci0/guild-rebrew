@@ -1,4 +1,4 @@
-void __cdecl d3_ReadAnimFramePose(char*, int*, int, float*, float*);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_LerpVec3(float*, float*, float, float*);
 void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 float* __stdcall fcn_005eb970(float*, const float*, const float*);

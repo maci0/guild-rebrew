@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char* g_entity_ptr;
 
 int __cdecl gm_RandomMod(int a0);
-int __cdecl ai_MatchesBuildingFilter(unsigned short* a0, int* a1, int a2);
 float __cdecl gm_CalcEntityFavor(unsigned short a0, unsigned short a1, int a2);
 
 /* ADDRESS: GOLDTL 0x004a5e60 */

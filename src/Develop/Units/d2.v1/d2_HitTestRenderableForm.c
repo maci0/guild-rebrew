@@ -1,6 +1,7 @@
 #include <string.h>
+#include "Develop/Units/d3/d3_object.h"
 extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
-char* __cdecl d3_FindTextureByName(char*); char __cdecl d3_PickObjectSurfaceUV(float, float, int, char*, float*, float*);
+char* __cdecl d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x0046acf0 */
 /* ADDRESS: GOLDDE 0x0045e4e0 */

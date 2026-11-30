@@ -4,10 +4,10 @@ extern char* evt_CurrentScript;
 extern int evt_LastGfxScriptId;
 extern int evt_ActiveContextId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl evt_InvokeExternalCommand(char*);
-void __cdecl evt_ExecuteStatements(char*);
 
 
 /* Runs a script until it blocks, with the script pushed as the current one

@@ -10,13 +10,11 @@ void __cdecl ecmd_RotateObject();
 void __cdecl ecmd_MoveObjectRelative();
 void __cdecl ecmd_RotateObjectRelative();
 void __cdecl d3_SetSceneLightColor();
-void __cdecl ecmd_ReplaceObject();
 void __cdecl ecmd_LoadScene();
 void __cdecl AttachAnimLoopedToAll();
 void __cdecl DetachAnimFromAll();
 void __cdecl GetObjectHandle();
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl ecmd_GetSubObjectHandle();
 void __cdecl SetNoTextures();
 void __cdecl SetLightSet();
 void __cdecl SetFogSet();

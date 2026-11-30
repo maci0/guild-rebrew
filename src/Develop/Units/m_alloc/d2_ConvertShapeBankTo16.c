@@ -1,10 +1,10 @@
 #include <string.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern char s_67da58[];
 
 extern void* __cdecl m_alloc(int, char*);
 extern void __cdecl m_FreeTracked(void*);
-extern void* __cdecl shp_ConvertTo16(char*, int);
 extern void __cdecl d2_AppendShapeToBank(void*, void*);
 
 

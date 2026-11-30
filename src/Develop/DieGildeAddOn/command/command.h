@@ -15,6 +15,7 @@ extern int __cdecl lb_ExLobbyServerCommand(unsigned int* cmd, int result);
 extern int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg);
 #ifndef REBREW_SERVER
 int __cdecl cm_SendSlotReleaseById(int a1);
+int __cdecl cm_AppendDesireDelta(unsigned char kind, int value);
 #endif
 
 #endif /* COMMAND_H */

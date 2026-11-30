@@ -48,6 +48,7 @@ extern int g_67a374;
 extern unsigned char g_6b7ff8;
 extern char g_6b8018;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float g_1052bbc;
 extern float d3_ProjectionDist;
 extern float g_1052bc4;
@@ -61,7 +62,6 @@ void __cdecl d3_InitTextures(unsigned int n, int a2);
 void __cdecl d3_ResetRenderStates(int* a);
 void __cdecl d3_SetFogEnabled(char on);
 void __cdecl d3_SetFloorRenderFlags(char a, char b);
-void __cdecl d3_SelectShadowTextureFormat(int, int, int, int, int, int, int);
 void __cdecl InitColorTable(void);
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 void __cdecl d3_InitRenderVertexBuffer(void);
