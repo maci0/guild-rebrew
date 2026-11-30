@@ -9,6 +9,9 @@ extern void* __cdecl vfs_OpenStream(unsigned char* buf, unsigned int size, char*
 struct VFS_DIR;
 extern void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 
+/* Text bank buffer size in bytes, summed while parsing (inferred role). */
+extern int g_6b7fa4;
+
 /* Low-level Stream Functions */
 extern int __cdecl vfs_GetByte(void* stream);
 

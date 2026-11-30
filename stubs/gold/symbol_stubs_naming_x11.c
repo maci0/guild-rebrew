@@ -37,10 +37,7 @@ int __cdecl cm_ExMoveObjekt(void)
 	return 0;
 }
 
-int __cdecl cm_ValidateGeneric(void)
-{
-	return 0;
-}
+
 
 int __cdecl he_ShutdownCoreActionHandlers(void)
 {

@@ -5,4 +5,22 @@
 
 void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
 
+int __cdecl AttachAnimLooped(char** character, char** animation, int* kind);
+
+int __cdecl CallUserFunction(int** pp, int** pp2);
+
+int __cdecl CameraFlight(int* a1, int* a2, int* a3);
+
+int __cdecl CreateObjectAtDummy(int* a1, char** dummy);
+
+int __cdecl DeleteRain(int* arg);
+int __cdecl GetSampleHandle(int* a, int* b);
+int* __cdecl SpeechQueued(int* a1, int* a2, int* a3, int* a4, int* a5);
+
+int __cdecl GetRndObjectHandle(char** name);
+
+char* __cdecl RunScript(int* scriptName);
+
+int __cdecl LightCalc(char* p);
+
 #endif

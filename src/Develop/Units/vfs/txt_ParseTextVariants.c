@@ -1,6 +1,7 @@
 #include <stdio.h>
 extern void* txt_TextBuffer;
-extern int g_6b7fa4, txt_EntryCount;
+#include "Develop/Units/vfs/vfs.h"
+extern int txt_EntryCount;
 extern int g_11bb000[], g_14b731c[];
 extern char g_1053000[][0x50], g_1335120[][0x50];
 #include <string.h>

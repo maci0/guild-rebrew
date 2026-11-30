@@ -233,10 +233,7 @@ int __cdecl ai_StartAlchemistryItems(void)
 	return 0;
 }
 
-int __cdecl ai_StartBlutrache(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartCannonTower(void)
 {

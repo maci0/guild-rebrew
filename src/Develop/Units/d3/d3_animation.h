@@ -14,6 +14,9 @@ typedef struct D3_ANIMATION_OPTIONS {
 	unsigned char pad8[3];
 } D3_ANIMATION_OPTIONS;
 
+/* Animation memory budget in bytes (inferred role). */
+extern unsigned int g_5f927c;
+
 /* Reconstructed animation byte views; no allocation ownership is implied. */
 char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
 char* __cdecl d3_FindAnimByName(const char* name);

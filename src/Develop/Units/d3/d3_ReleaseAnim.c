@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_animation.h"
 
-extern unsigned int g_5f927c;
 extern unsigned int g_67a0d8;
 
 unsigned int __cdecl d3_GetAnimSize(char*);

@@ -2,6 +2,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float g_696550[];
 extern float g_696540[];
@@ -11,7 +12,6 @@ char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ahm_CheckFlag(char*);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl he_NotifyDomizil01(char*, char*, int, int);
-void __cdecl ahm_UnlockSlotRecipe(char*, int);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);
 void __cdecl he_FreeAction(char*);
 int __cdecl ahm_HasActiveLabFeature(char*, int);

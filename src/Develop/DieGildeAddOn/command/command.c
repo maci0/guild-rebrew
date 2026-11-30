@@ -4498,7 +4498,7 @@ int __cdecl cm_ExAddStraftat(char* src, char* out)
 	char msg[0x200];
 	int taeter;
 	int idx;
-	unsigned short slot;
+	int slot;
 
 	if (nt_ClientSocket != -1) {
 		cm_LastCrimeId = *(int*) (src + 0x10);

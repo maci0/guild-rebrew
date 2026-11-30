@@ -140,6 +140,8 @@ extern int g_1040494;
 
 extern char* d2_FileObjTable;
 extern int d2_ResourceOffset;
+/* Liegeplan status text id (inferred role). */
+extern int g_14b5730;
 
 /* Inferred argument-slot view; complete backing allocation and owner unknown. */
 /* ADDRESS: GOLD 0x00fa6038 */

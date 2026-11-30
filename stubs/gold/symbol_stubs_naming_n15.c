@@ -24,10 +24,7 @@ int __cdecl d3_CreateSceneModelObject(int a0, float * a1, float * a2, char * a3)
 	return 0;
 }
 
-int __cdecl gm_ConvertUnitsToAmount(int a, int b)
-{
-	return 0;
-}
+
 
 
 

@@ -19,6 +19,11 @@ typedef struct {
 
 #define MIN411FE0(a, b) ((a) < (b) ? (a) : (b))
 #define MAX411FE0(a, b) ((a) > (b) ? (a) : (b))
+#if defined(REBREW_GOLDDE)
+#define IO_MOUSE_SCALE 0x622224
+#else
+#define IO_MOUSE_SCALE 0x6772b8
+#endif
 
 /* Reads the 0x14-byte UI event records of the active input object and applies
  * them to the cursor position and the three button latches. Cases 0/4 scale the
@@ -55,17 +60,17 @@ void __cdecl io_PollMouseInput(void)
 		}
 		switch (ev.dwOfs) {
 		case 0:
-			v = (int) ((*(int*) 0x6772b8 / 256.0f) * ev.dwData);
+			v = (int) ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
 			*(short*) io_ActiveInputState += (short) v;
 			((short*) io_ActiveInputState)[3] = (short) v;
 			break;
 		case 4:
-			v = (int) ((*(int*) 0x6772b8 / 256.0f) * ev.dwData);
+			v = (int) ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
 			io_MouseY += (short) v;
 			((short*) io_ActiveInputState)[4] = (short) v;
 			break;
 		case 8:
-			v = *(int*) 0x6772b8 * ev.dwData;
+			v = *(int*) IO_MOUSE_SCALE * ev.dwData;
 			v >>= 8;
 			if (v > 0) {
 				io_ActiveInputState[17] = 1;

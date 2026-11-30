@@ -25,7 +25,7 @@ extern unsigned char g_14a0b20[];
 extern char str_empty[];
 extern int g_6b7f9c;
 #include "GOLDTL.txt_OpenText_gconf.h"
-extern int g_6b7fa4;
+#include "Develop/Units/vfs/vfs.h"
 
 char* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);

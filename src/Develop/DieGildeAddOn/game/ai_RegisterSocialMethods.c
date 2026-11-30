@@ -1,14 +1,13 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int __cdecl ai_StartBlutrache(void);
 int __cdecl ai_RunBlutrache(void);
 int __cdecl ai_StartVerfluchen(void);
-int __cdecl ai_RunVerfluchen(void);
 int __cdecl ai_StartTheater(void);
-int __cdecl ai_RunTheater(void);
 int __cdecl ai_StartEhrerbietung(void);
 int __cdecl ai_RunEhrerbietung(void);
 

@@ -2,6 +2,7 @@ void __cdecl main_RunGameLoop();
 extern char g_85a0a4[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 char __cdecl d3_DeinitUniverse(int);
 int __cdecl d3_InitUniverse();
 int __cdecl d3_SelectSceneContext();
@@ -16,7 +17,6 @@ int __cdecl d2_CreateGuiWindow();
 int __cdecl d2_SetElementEnabled();
 int __cdecl d2_SetForm();
 int __cdecl d2_ClearSurface();
-int __cdecl ai_RollNpcActionFlags();
 int __cdecl gm_ReplenishOfficeCandidates();
 int __cdecl hst_ShowDueHistoryScroll();
 int __cdecl plt_UpdatePlantStages();

@@ -154,7 +154,7 @@ void __cdecl cm_RequestChangeBits(int handle, int a, int b, int c, int d);
 void __cdecl gm_ModifyHealth(int id, int amount);
 void* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 void* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_RandomMod(int);
+int __cdecl gm_RandomMod(unsigned short);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl he_PostEntityMessage(int a1, int a2, void* p, int a4, int a5, void* p6);
@@ -2639,6 +2639,11 @@ int __cdecl amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out)
 }
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDE)
+#define SPAWN_TOGGLE 0x6383a8
+#else
+#define SPAWN_TOGGLE 0x68de28
+#endif
 /* ADDRESS: GOLDTL 0x004e9730 */
 /* ADDRESS: GOLDDE 0x004d5c70 */
 unsigned int __cdecl amt_SpawnOfficeCandidate(unsigned int role)
@@ -2652,16 +2657,15 @@ unsigned int __cdecl amt_SpawnOfficeCandidate(unsigned int role)
 	if (amt_GetRankLimits((int) role, &t) == 0) {
 		return 0xffffffff;
 	}
-	if (*(int*) 0x68de28 == 2) {
-		*(int*) 0x68de28 = gm_RandomMod(2) & 0xffff;
+	if (*(int*) SPAWN_TOGGLE == 2) {
+		*(int*) SPAWN_TOGGLE = gm_RandomMod(2) & 0xffff;
 	}
 	x = t.c;
 	r = (gm_RandomMod(t.d - x + 1) & 0xffff) + x;
 	v = gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, r);
-	x = t.lo;
-	v = cm_RequestAllocSpieler(0x13, -1, -1, (short) (gm_RandomMod(t.hi - x + 1) + x), -1, (char) v, 0, *(char*) 0x68de28);
+	v = cm_RequestAllocSpieler(0x13, -1, -1, (short) (gm_RandomMod(t.hi - t.lo + 1) + t.lo), -1, (char) v, 0, *(char*) SPAWN_TOGGLE);
 
-	*(int*) 0x68de28 = 1 - *(int*) 0x68de28;
+	*(int*) SPAWN_TOGGLE = 1 - *(int*) SPAWN_TOGGLE;
 	return v;
 }
 #endif

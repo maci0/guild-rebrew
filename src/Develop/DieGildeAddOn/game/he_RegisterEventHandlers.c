@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 void __cdecl fcn_00549b30();
 void __cdecl fcn_00549b40();
 void __cdecl he_RunAction0x2c();
@@ -14,7 +16,6 @@ void __cdecl he_StartPeriodicApDrain();
 void __cdecl he_StartSchutzgeldDialog();
 void __cdecl he_RunSchutzgeldDialog();
 void __cdecl he_StartAllocGeliebte();
-void __cdecl EvtSensenmann();
 void __cdecl fcn_0055a030();
 int __cdecl he_RegisterHandler(int, void*, void*);
 int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
@@ -88,7 +89,6 @@ void __cdecl he_RunBetriebsPruefung(void);
 void __cdecl he_AllocMultiActorAction(void);
 void __cdecl he_RunUmlandPatrol(void);
 void __cdecl he_StartSimUnfall(void);
-void __cdecl RunSimUnfall(void);
 void __cdecl he_StartPacht(void);
 void __cdecl he_RunPacht(void);
 void __cdecl he_InitAction0x69(void);

@@ -11,7 +11,7 @@ extern int g_14b57bc;
 extern int g_14b5794;
 extern int g_14b57e0;
 extern int g_14b56f0;
-extern int g_14b5730;
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ad100;
 extern int g_14b5734;
 

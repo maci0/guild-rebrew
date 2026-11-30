@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int __cdecl am_StartDummyRechtschaffenheit(void);
@@ -22,7 +23,6 @@ int __cdecl ai_RunDummyVergnuegen(void);
 int __cdecl ai_StartBildung(void);
 int __cdecl ai_RunBildung(void);
 int __cdecl ai_StartBildungBeruf(void);
-int __cdecl ai_RunBildungBeruf(void);
 int __cdecl ai_ScoreBestechung(void);
 int __cdecl ai_StartBestechung(void);
 int __cdecl ai_RunBestechung(void);
@@ -53,12 +53,10 @@ int __cdecl ai_StartMedicusAufsuchen(void);
 int __cdecl ai_RunMedicusAufsuchen(void);
 int __cdecl ai_ScoreSabotieren(void);
 int __cdecl ai_StartSabotieren(void);
-int __cdecl ai_RunSabotieren(void);
 int __cdecl ai_ScoreVerpruegeln(void);
 int __cdecl ai_StartBeatUp(void);
 int __cdecl ai_RunBeatUp(void);
 int __cdecl PrepareBuergerrecht(void*, char*, int, char*);
-int __cdecl ai_RunBuergerrecht(void);
 int __cdecl ai_StartApsSparen(void);
 int __cdecl cm_RunApsSparen(void);
 int __cdecl ai_StartUseObjectMilitary(void);
@@ -68,7 +66,6 @@ int __cdecl ai_RunUseObjectAnsehen(void);
 int __cdecl ai_StartUseObjectAps(void);
 int __cdecl ai_RunUseObjectAps(void);
 int __cdecl ai_StartEducationObject(void);
-int __cdecl ai_RunEducationObject(void);
 int __cdecl ai_StartUseObjectUnversehrtheit(void);
 int __cdecl ai_RunUseObjectUnversehrtheit(void);
 int __cdecl ai_StartUseDynastyObject(void);
@@ -98,7 +95,6 @@ int __cdecl ai_ScorePamphlete(void);
 int __cdecl ai_StartPamphlete(void);
 int __cdecl ai_RunPamphlete(void);
 int __cdecl ai_StartAnschwaerzen(void);
-int __cdecl ai_RunAnschwaerzen(void);
 int __cdecl ai_ScoreBeleidigen(void);
 int __cdecl ai_StartBeleidigen(void);
 int __cdecl ai_RunBeleidigen(void);
@@ -139,7 +135,6 @@ int __cdecl ai_StartUpgradeZunft(void);
 int __cdecl ai_RunUpgradeZunft(void);
 int __cdecl ai_ScoreBerufsausbildung(void);
 int __cdecl ai_StartBerufsausbildung(void);
-int __cdecl ai_RunBerufsausbildung(void);
 int __cdecl ai_StartStudium(void);
 int __cdecl ai_RunStudium(void);
 

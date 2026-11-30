@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 int __cdecl ecmd_Dummy();
 int __cdecl evt_PrintStub();
@@ -5,7 +6,6 @@ int __cdecl PrintInt();
 int __cdecl ecmd_PrintFloat();
 int __cdecl ecmd_Rnd();
 int __cdecl GetTime();
-int __cdecl RunScript();
 int __cdecl ecmd_RunScriptInt();
 int __cdecl RunScriptInt2();
 int __cdecl RunScriptString();
@@ -16,7 +16,6 @@ int __cdecl StopScript();
 int __cdecl ecmd_Sleep();
 int __cdecl FindScript();
 int __cdecl KillLocalScripts();
-int __cdecl CallUserFunction();
 int __cdecl CallUserFunctionExtended();
 int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 

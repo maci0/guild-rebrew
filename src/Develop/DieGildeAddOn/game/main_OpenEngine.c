@@ -46,7 +46,7 @@ extern int g_6f246c;
 extern char g_75e5a0[];
 extern unsigned char g_6f258c;
 extern int g_5fb920;
-extern int g_5f927c;
+#include "Develop/Units/d3/d3_animation.h"
 
 void __cdecl fcn_0042cbc0(char*, int);
 int __cdecl txt_LoadTextDefinitionList(char*);

@@ -1,4 +1,4 @@
-int __cdecl ai_ExecuteAmtAction(int a1, int a2, int a3);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x0049c7e0 */
 /* ADDRESS: GOLDDE 0x0048b220 */

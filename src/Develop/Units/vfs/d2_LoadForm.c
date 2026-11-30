@@ -30,7 +30,6 @@ int __cdecl d2_CreateWindow(int a, int b, int c, int d, int e);
 int __cdecl d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 void __cdecl d2_LoadBackgroundTexture(char*, int);
 void __cdecl d2_SetBackgroundTexture(const char* name, int win);
-int __cdecl fcn_00468880(char*);
 int __cdecl d2_FindResourceByName(const char* name);
 void __cdecl d2_AddRefcount(int);
 int __cdecl d2_AddElementToWindow(short, short, int, int);
@@ -171,9 +170,9 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
             }
             window = (char*)&g_00f8f120[*winSlot];
             if (ver == 2) {
-                S16(window + 0x27c) = (short)fcn_00468880(record[0xe90] ? record + 0xe90 : "_FONT");
+                S16(window + 0x27c) = (short)d2_FindResourceByName(record[0xe90] ? record + 0xe90 : "_FONT");
                 if (record[0xed4]) {
-                    resource = fcn_00468880(record + 0xed4);
+                    resource = d2_FindResourceByName(record + 0xed4);
                     I32(window + 0x388) = resource;
                     d2_AddRefcount(resource);
                 }
@@ -182,7 +181,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 S16(window + 0x14) = S16(record + 0xf18);
                 S16(window + 0x16) = S16(record + 0xf1a);
                 if (U8(window + 0xc) & 4) {
-                    resource = fcn_00468880(record + 0xf90);
+                    resource = d2_FindResourceByName(record + 0xf90);
                     I32(window + 0x278) = resource;
                     if (resource == -1) {
                         I32(window + 0x278) = I32(0x5fe744);
@@ -199,7 +198,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 typePtr = (int*)(record + 0xd90);
                 do {
                     if (typePtr[-0x330] < 0x40) {
-                        resource = fcn_00468880(imageName);
+                        resource = d2_FindResourceByName(imageName);
                         if (resource != -1) {
                             element = d2_AddElementToWindow(S16(coords), S16(coords + 0x60), resource, windowID);
                             if (*typePtr == 0x12) {
@@ -228,7 +227,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                     } else if (typePtr[-0x330] == 'E') {
                         aux = (unsigned char*)typePtr;
                         aux0 = aux[0];
-                        resource = fcn_00468880(imageName);
+                        resource = d2_FindResourceByName(imageName);
                         element = d2_AddWindowSlider(S16(coords), S16(coords + 0x60), U8(record + 0xf1c + j), 0, 100, resource, aux0, windowID);
                         g_00f8f080[element].f40 = dialogOff + 0xfb1020;
                     }
@@ -254,7 +253,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 S16(window + 0x16) = S16(record + 0xea2);
                 resource = S16(record + 0xe90);
                 if (resource == 0) {
-                    resource = fcn_00468880("_FONT");
+                    resource = d2_FindResourceByName("_FONT");
                 }
                 S16(window + 0x27c) = (short)resource;
                 if (I32(record + 0xe98) >= 1) {

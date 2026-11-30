@@ -786,3 +786,18 @@ impl = ""
 
 [specials.amt_ProcessPrivilegeIncome]
 impl = ""
+
+[specials.d2_BuildProduktionSlotGrid]
+impl = ""
+
+[specials.d2_ClearAndScrollSubform]
+impl = ""
+
+[specials.gm_ConvertUnitsToAmount]
+impl = ""
+
+[specials.ai_StartBlutrache]
+impl = ""
+
+[specials.cm_ValidateGeneric]
+impl = ""

@@ -31,6 +31,18 @@ void __cdecl snd_PlayMarketAmbient(void)
 	}
 }
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x004c3140 */
+void __cdecl snd_StopMarketAmbient(void)
+{
+	if (*(int*) 0x6f0b80 != 0) {
+		SetSoundControlValue(*(int*) 0x6f0b80, 0);
+		d3snd_StopObjectVoice(*(int*) 0x6f0b80, 1);
+		d3snd_StopSourceVoice(*(int*) 0x6f0b80);
+		*(int*) 0x6f0b80 = 0;
+	}
+}
+#else
 /* ADDRESS: GOLDTL 0x004c3a10 */
 /* ADDRESS: GOLDDE 0x004b14c0 */
 void __cdecl snd_StopMarketAmbient(void)
@@ -42,3 +54,4 @@ void __cdecl snd_StopMarketAmbient(void)
 		g_772d30 = 0;
 	}
 }
+#endif

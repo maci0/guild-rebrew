@@ -46,4 +46,6 @@ int __cdecl cut_BroadcastCutsceneNotice(char* event);
 /* ADDRESS: GOLD 0x0092c500 */
 extern char he_EventCallbacks[];
 
+void __cdecl EvtSensenmann(char* e);
+
 #endif
