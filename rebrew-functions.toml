@@ -980976,3 +980976,39 @@ name = "_close"
 kind = "LIBRARY"
 updated_by = "match"
 updated_at = "2026-11-30T07:12:53+00:00"
+
+["SERVERDE.0x1001a3eb"]
+size = 141
+file = "src/library_libcmt.h"
+symbol = "__stbuf"
+name = "_stbuf"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-11-30T07:24:38+00:00"
+
+["SERVERDE.0x1001a4b0"]
+size = 123
+file = "src/library_libcmt.h"
+symbol = "_strlen"
+name = "strlen"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-11-30T07:24:47+00:00"
+
+["SERVERDE.0x1001a52b"]
+size = 368
+file = "src/library_libcmt.h"
+symbol = "__openfile"
+name = "_openfile"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-11-30T07:24:52+00:00"
+
+["SERVERDE.0x1001a69b"]
+size = 200
+file = "src/library_libcmt.h"
+symbol = "__getstream"
+name = "_getstream"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-11-30T07:24:59+00:00"
