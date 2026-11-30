@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl gm_SummarizeBuildingOwnership(int, void*);
-int __cdecl ai_FilterCandidateLimit(int, int, int);
 
 struct BUILDING_OWNERSHIP_STATS {
 	int value;

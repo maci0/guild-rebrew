@@ -6,7 +6,7 @@ void __cdecl d2_InitPlayerBar(int, int);
 void __cdecl d2_RunCityScrollMapDialog(int, int, int, void*, int);
 void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_ConfirmPatrol(void);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern int g_14abcdc;
 
 /* ADDRESS: GOLDDE 0x00594400 */

@@ -256,5 +256,6 @@ void __cdecl d2_ShowGeliebteDialog(char *building);
 void __cdecl d2_ClearGauge(int* gauge);
 void __cdecl d2_RunDiebesgildeInfoDialog(char* p);
 void __cdecl d2_RefreshTownView(unsigned char a0, int a1);
+void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr);
 
 #endif

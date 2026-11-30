@@ -21,7 +21,7 @@ extern unsigned char* lpGebaeudePROT;
 
 int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d2_EnterObjektInterior(int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl d3_UpdateBuildingView(unsigned char*, int);
 void __cdecl d3_SetupInteriorScene(unsigned char*, int);
 void __cdecl d2_OpenContactEinkaufPanel(unsigned char*);

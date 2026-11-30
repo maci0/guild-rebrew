@@ -18,8 +18,8 @@ extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl ahm_CalcWorkshopOutputScore(char*);
 char* __cdecl ahm_GetWorkshopOwner(char*);
 float __cdecl ahm_GetEssenceValue(char*, int);
 int __cdecl d2_LoadForm(int, int, char*);

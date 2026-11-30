@@ -30,7 +30,6 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 void __cdecl he_RegisterApEvent(int, char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl gm_IncreaseEntitySkill(ENTITY_RECORD* e, int v);
 
 /* ADDRESS: GOLDDE 0x00537dd0 */
 void __cdecl he_RunApTraitAction(char* t)

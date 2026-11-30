@@ -79,4 +79,6 @@ int __cdecl msx_StopSample(int key);
 char* __cdecl sbs_FindSetSample(int id, const char* name);
 char* __cdecl sb_FindSampleBank(char* key);
 
+void __cdecl cut_RunCombatFlightOutro(void);
+void __cdecl sb_SetVoiceLoopCount(int* p, int value);
 #endif

@@ -180,6 +180,7 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2);
 char __cdecl d3_BindAnimTrackNodes(char* obj);
 char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
 void __cdecl d3_ResetRenderStates(unsigned char* flags);
+int __cdecl d3_ResolveSceneObjectProtoId(char* obj);
 #endif
 
 #endif

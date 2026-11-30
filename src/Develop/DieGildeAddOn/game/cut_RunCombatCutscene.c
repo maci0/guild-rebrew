@@ -64,7 +64,7 @@ void __cdecl cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
 void __cdecl d2_DestroyElement(int);
 void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
-void __cdecl cut_RunCombatFlightOutro(COMBAT_CUTSCENE_DLG*);
+#include "Develop/Units/Msx/msx.h"
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowMessageBox(char*, unsigned int);
 int __cdecl gm_QueryEntities(int, int, int, ...);

@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
-void __cdecl ai_FilterCandidateLimit(int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a2b20 */
 void __cdecl gm_HasMissionOfficeWithinLimit(char* entity, int holder, int* spec)

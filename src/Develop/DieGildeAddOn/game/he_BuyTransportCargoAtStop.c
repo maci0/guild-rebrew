@@ -4,6 +4,7 @@ typedef struct Slots {
 } Slots;
 // SIZE 0xb8
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/vfs/vfs.h"
 extern unsigned char* lpGebaeudePROT;
 extern char gm_TownTable[];
 extern unsigned char gm_ActiveTownIndex;
@@ -19,7 +20,6 @@ int __cdecl gm_GetMsgField(char*, char*);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 int __cdecl gm_GetSeasonTreasury(char*, char);
-void __cdecl txt_GetCitySelectInfo(char*, char*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);

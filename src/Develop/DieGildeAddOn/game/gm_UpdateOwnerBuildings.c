@@ -10,6 +10,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 extern void (__stdcall* g_662068)(unsigned int);
@@ -30,7 +31,6 @@ void __cdecl gv_UpdateGraveyardPlots(char*);
 void __cdecl gm_AdjustGebaeudeCondition(char*, int);
 unsigned char* __cdecl gm_FindBuildingOwner(unsigned char*);
 unsigned char* __cdecl ahm_GetWorkshopOwner(unsigned char*);
-int __cdecl ahm_CalcWorkshopOutputScore(char*);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl gm_SearchTable67(int);
 int __cdecl gm_GetBuildingProtLevel(unsigned char*);

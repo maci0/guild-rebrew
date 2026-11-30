@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include "Develop/Units/Msx/msx.h"
 
-void __cdecl sb_SetVoiceLoopCount(char* o, int v);
 int __cdecl sb_StartVoice(char* o, int a, int b);
 
 /* ADDRESS: GOLDDE 0x00416ff0 */

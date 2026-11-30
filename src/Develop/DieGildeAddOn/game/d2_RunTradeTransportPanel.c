@@ -49,7 +49,6 @@ int __cdecl d2_LayoutProduktionSlotGrid(int, int, int, int);
 int __cdecl d2_SyncWareProduktionSlotGrid(int, int);
 int __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl d2_SyncProduktionSlotGrid(int, int);
-int __cdecl d2_DrawProduktionSlotGrid(int, int, int, int, int);
 int __cdecl gm_IsWarehouse(int);
 int __cdecl gm_CanTradeWithObject(int, int);
 void __cdecl d2_DestroyGuiElement(int);

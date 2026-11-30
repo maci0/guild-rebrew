@@ -3,11 +3,11 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 int sprintf(char*, const char*, ...);
 void __cdecl d3_SetSubtreeVisible(char*, int);
-void __cdecl d3_ResolveSceneObjectProtoId(char*);
 
 /* ADDRESS: GOLDDE 0x004fb4f0 */
 void __cdecl d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)

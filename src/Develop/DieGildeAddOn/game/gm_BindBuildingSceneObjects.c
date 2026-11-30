@@ -1,6 +1,6 @@
 #pragma intrinsic(strcpy, strcmpi)
 
-int __cdecl d3_ResolveSceneObjectProtoId(int a0);
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl gm_AllocGebaeude(int a0, int a1);
 char* __cdecl fcn_0064d1a0(int a0, int a1);
 int __cdecl fcn_0065f220(const char* a0, const char* a1);

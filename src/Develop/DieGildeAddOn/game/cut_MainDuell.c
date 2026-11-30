@@ -27,6 +27,7 @@ extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern int g_9afde0;
 extern int cut_DuelFighterB;
 
@@ -53,7 +54,6 @@ int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 int __cdecl sb_CheckVoicePlaying(int* a);
 void __cdecl cut_WaitTicks(int dur);
 char* __cdecl d3_FindSceneObject(int o, int flags, int ptr, char* name);
-void __cdecl ch_QueueWalkToDummy(char* owner, char* text);
 char* __cdecl ch_CreateAction(char* e, int kind, int p);
 char* __cdecl ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int __cdecl d3snd_PlaySoundEffect(int a, int b, int c, int d);

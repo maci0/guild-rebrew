@@ -3,6 +3,7 @@ extern unsigned char gm_ActiveTownIndex;
 /* Reconstructed from native disassembly; stack slots bound to the native frame offsets. */
 
 #include <math.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int d2_CurrentWindowId;
 
@@ -38,7 +39,6 @@ int __cdecl d2_ResetBuildingUiSlots();
 int __cdecl d2_SyncWareProduktionSlotGrid();
 int __cdecl d2_RefreshWorkshopInventoryGrids();
 int __cdecl d2_SyncProduktionSlotGrid();
-int __cdecl d2_DrawProduktionSlotGrid();
 int __cdecl d2_RunRoomSlotDialog();
 
 #define v23 (*(int *)(frame + 0x1c))

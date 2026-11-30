@@ -2,6 +2,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float g_696550[];
 extern float g_696540[];
@@ -14,7 +15,6 @@ float __cdecl gm_RandomFloat01(void);
 void __cdecl ahm_SendSetFloatValue(char*, float);
 int __cdecl cm_SendSetHE(int, char*);
 int __cdecl he_GetActionProgress(char*, int*, float*, int);
-void __cdecl he_TriggerAhmLabEvent(char*, char*, char*, int);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0055c420 */

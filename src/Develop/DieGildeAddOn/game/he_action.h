@@ -167,6 +167,11 @@ void __cdecl he_StartAllocGeliebte(char* action);
 void __cdecl he_StartCourtship(char* e);
 void __cdecl he_StartHauchDesVerfalls(char* e);
 void __cdecl he_StartNecromancerFog(char* p);
+void __cdecl he_StartPeriodicStipend(char* u);
+void __cdecl he_StartSideChange(char* e);
+void __cdecl he_StartTaschendieb(char* p);
+void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode);
+void __cdecl he_UpdateEvent0a0(char* p);
 #endif
 
 #endif

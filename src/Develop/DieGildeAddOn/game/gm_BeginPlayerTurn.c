@@ -106,7 +106,6 @@ void __cdecl d2_ReleaseOverlaySprite(void*);
 void __cdecl sv_WaitForNetworkSync(int);
 void __cdecl d2_DestroyScrollPerga(void);
 void __cdecl gm_BuildDealSummary(int, void*);
-void __cdecl gm_FindRichestEntity(short*, int*);
 void* __cdecl cm_RequestSysMessage(int, void*);
 int __cdecl cm_GetCommandStatus(void*);
 void __cdecl cm_StepCommandQueue(void);

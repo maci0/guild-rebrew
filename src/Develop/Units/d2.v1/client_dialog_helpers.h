@@ -226,4 +226,6 @@ void __cdecl he_RunMeisterpruefung(char* a);
 void __cdecl he_RunMeisterpruefungNoticePrompt(char* u);
 void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2);
 
+int __cdecl d2_CheckTutCh4Cat12Action78Gate(int* m);
+int __cdecl d2_ConfirmPatrol(int unused, char* str);
 #endif /* CLIENT_DIALOG_HELPERS_H */

@@ -37,6 +37,7 @@ int __cdecl ls_SaveWeatherAndSlots(int stream);
 
 #ifndef REBREW_SERVER
 int __cdecl ls_WriteBuildingEntityState(char* file);
+int __cdecl txt_GetCitySelectInfo(char* key, char* out);
 #endif
 
 #endif /* VFS_H */

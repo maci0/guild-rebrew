@@ -8,6 +8,7 @@ extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
 // SIZE 0xf8
 typedef struct {
@@ -39,7 +40,6 @@ typedef struct {
 } D2_ERPRESSUNG_CRIME_REC;
 
 char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gs_CollectEvidenceForTarget(int, int*, unsigned short);
 int __cdecl gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);

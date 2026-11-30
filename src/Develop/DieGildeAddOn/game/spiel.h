@@ -79,6 +79,7 @@ int __cdecl ai_StartMedicusAufsuchen(int busy, char* name);
 int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, char* out2);
 int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2);
 int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
+void __cdecl d2_EnterObjektInterior(void* objMessage);
 #endif
 
 #ifndef REBREW_SERVER
@@ -279,6 +280,30 @@ void __cdecl gm_UpdateAllTownSeasonPrices(void);
 void __cdecl he_RunMeisterpruefungExam(char* u);
 void __cdecl he_RunMeisterpruefungPrompt(char* u);
 int __cdecl gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl gm_IncreaseEntitySkill(unsigned char* e, int idx);
+int __cdecl ahm_CalcWorkshopOutputScore(char* a0);
+int __cdecl gm_FindRichestEntity(short* out, int* value);
+int __cdecl gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl gs_CollectEvidenceForTarget(int targetId, int* outIds, unsigned short holderSlot);
+int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id);
+#endif
+
+#ifndef REBREW_SERVER
+void* __cdecl ahm_PickRandomUnknownRecipe(int player);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_FilterCandidateLimit(void* p, int flag, int limit);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_SelectZunftPrivilegeGroup(void* entity);
 #endif
 
 #endif

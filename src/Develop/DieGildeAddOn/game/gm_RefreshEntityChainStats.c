@@ -7,9 +7,9 @@ extern int cm_PacketDeltaBase;
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern double g_6640f0;
 
-void __cdecl gm_FindRichestEntity(short*, int*);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);

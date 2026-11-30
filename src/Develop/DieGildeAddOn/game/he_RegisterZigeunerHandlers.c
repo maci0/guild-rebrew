@@ -6,7 +6,6 @@ void __cdecl he_InitEvent09e(void);
 void __cdecl he_UpdateEvent09e(void);
 void __cdecl he_ScheduleZigeunerActionExpiry(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_UpdateEvent0a0(void);
 void __cdecl he_UpdateEvent0a1(char*);
 void __cdecl he_InitEvent0a3(void);
 void __cdecl he_UpdateEvent0a3(void);

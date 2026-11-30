@@ -56,13 +56,13 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
 int __cdecl he_GetActionProgress(char*, int*, float*, int);
-int __cdecl ahm_PickRandomUnknownRecipe(int);
 int __cdecl he_SendEvent096(char*, int*, int);
 int __cdecl d2_SendAlchemyResearch(char*, int*);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDE 0x0056acf0 */

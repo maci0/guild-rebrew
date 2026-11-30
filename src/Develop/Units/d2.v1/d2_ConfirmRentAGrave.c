@@ -18,10 +18,10 @@ extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int he_GraveSlotTextIds[];
 extern int main_LoopFlags;
 
-int __cdecl gv_CalcGravePrice(ENTITY_RECORD*, int, int, int, int*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);

@@ -26,10 +26,10 @@ extern int g_14abe78;
 extern int g_14abe80;
 extern int g_14abe84;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/vfs.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
-void __cdecl txt_GetCitySelectInfo(char*, char*);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);

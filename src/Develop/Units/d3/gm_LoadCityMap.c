@@ -49,7 +49,6 @@ void* __cdecl d3_FindSceneObject(int, int, int, char*);
 
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
 void __cdecl gm_BindBuildingSceneObjects(void);
-void __cdecl d3_ResolveSceneObjectProtoId(void);
 void __cdecl d3_InheritSceneNodeData(void);
 void __cdecl d3_PlaceBuildingProxyBoxes(char*);
 void __cdecl cm_BeginCommandSync(void);
