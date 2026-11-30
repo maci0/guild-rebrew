@@ -19,7 +19,6 @@ void __cdecl he_StartSuchen(char*);
 void __cdecl he_RunSuchen(char*);
 void __cdecl he_StartResourceSuchen(char*);
 void __cdecl he_RunResourceSuchen(char*);
-void __cdecl he_StartVorkommenGefundenMsg(char*);
 void __cdecl he_RunNeueVorkommenSuchen(char*);
 void __cdecl he_StartHandelsrouteTrade(char*);
 void __cdecl he_RunHandelsrouteTrade(char*);

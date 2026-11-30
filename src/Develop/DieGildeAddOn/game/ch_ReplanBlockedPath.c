@@ -9,7 +9,6 @@ int __cdecl ch_MarkGridDiamond();
 int __cdecl ch_DownsamplePath();
 char __cdecl ch_FindWalkableCell();
 int __cdecl ch_CopyMapBounds();
-int __cdecl ch_WorldToGridCoordinates();
 int __cdecl ch_CollectCharacterOccupiedCells();
 int __cdecl d3_GetContextIndex();
 int __cdecl fcn_0041db70();

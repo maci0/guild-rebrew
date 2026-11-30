@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -17,7 +18,6 @@ extern char gm_EntitySlotTable[];
 extern unsigned short gm_GameTimeHour;
 
 float __cdecl gm_RandomFloat01(void);
-void __cdecl he_SetEntityScriptFlag(Ent* e, int a2);
 
 /* ADDRESS: GOLDTL 0x004833a0 */
 /* ADDRESS: GOLDDE 0x00472350 */

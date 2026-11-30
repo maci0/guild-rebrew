@@ -1,4 +1,4 @@
-int __cdecl ai_DispatchPrivilege(int a1, int a2, int a3);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x0049d160 */
 /* ADDRESS: GOLDDE 0x0048bba0 */

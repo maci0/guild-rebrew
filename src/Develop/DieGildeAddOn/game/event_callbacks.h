@@ -69,5 +69,7 @@ void __cdecl cut_RunGfxCutscene(void);
 void __cdecl cut_SkipCombatCutscene(void* p, void* q);
 void __cdecl cut_UpdateCombatSelectionBox(int a0);
 void __cdecl cut_WaitForScriptExit(int script_id);
+void __cdecl cut_WaitSeconds(int secs);
 
+void __cdecl cut_PlayHitReaction(char* o);
 #endif

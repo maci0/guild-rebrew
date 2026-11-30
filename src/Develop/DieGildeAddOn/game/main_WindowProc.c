@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/Msx/msx.h"
 
 extern int g_77493c;
 extern char g_774944;
@@ -17,7 +18,6 @@ void __cdecl d3_CreateRenderVertexBuffers(void);
 void __cdecl io_AcquireKeyboard(int);
 void __cdecl io_AcquireMouse(int);
 void __cdecl msx_ReleaseAllDrivers(void);
-void __cdecl msx_ReacquireWaveDriver(int, int, int);
 void __cdecl msx_ReacquireAllWaveDrivers(int, int);
 void __cdecl d3_ResetDeviceObjects(void);
 void __cdecl d3_AcquireBackBuffer(void);

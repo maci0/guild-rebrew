@@ -36,7 +36,6 @@ int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_StartEinbruchTargetSelect(unsigned char*);
 void __cdecl d2_OpenAngriffDialog(unsigned char*);
 void __cdecl d2_ShowPersonalbuch(unsigned char*, char*);
-void __cdecl d2_RunDiebesgildeInfoDialog(unsigned char*);
 void __cdecl d2_OpenMeisterbriefDialog(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x00592cc0 */

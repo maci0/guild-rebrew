@@ -53,5 +53,8 @@ void __cdecl ch_RunQueuedAniScript(char* task);
 char* __cdecl ch_AttachEntityGfxScript(char* ent, int script_id);
 int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2);
 int __cdecl ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6);
+int __cdecl ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
+int __cdecl ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy);
+void __cdecl ch_CollectContextCharacters(char* b);
 
 #endif

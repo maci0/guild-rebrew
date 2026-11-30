@@ -14,6 +14,7 @@ extern int d2_InsideBuildingActive;
 extern int d3_SelectionBoxActive;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern int gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 extern int g_14a5544;
@@ -120,7 +121,6 @@ extern void d3_UpdateDaylightPhase();
 extern void d3_UpdateFrustumCellVisibility();
 extern void d3_UpdateCameraAnimAndSunRays();
 extern void d3_RenderDefaultFrame();
-extern void ch_CollectContextCharacters();
 extern void d3_UpdateBuildingSceneScripts();
 extern void d2_UpdateBuildingWorkerSlots();
 extern void ch_UpdatePendingPositions();

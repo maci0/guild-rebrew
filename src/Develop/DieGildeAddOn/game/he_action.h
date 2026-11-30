@@ -86,5 +86,87 @@ void __cdecl he_StartRazzia(char* o);
 void __cdecl he_StartSellGebaeudeObjekt(char* action);
 void __cdecl he_StartTalentLevelAction(void* action);
 void __cdecl he_StartUeberfall(char* o);
+void __cdecl he_ArrangeEntityMarkers(char* entity);
+int __cdecl he_HasActiveAction0x99(int k);
+
+#ifndef REBREW_SERVER
+void __cdecl he_AllocBuildingDamageEvent(char* u);
+void __cdecl he_InitAction0x69(char* e);
+void __cdecl he_InitEvent0a1(char* u);
+int __cdecl he_InitEventSystem(void);
+void __cdecl he_InitSpecialOffices(void *self);
+void __cdecl he_NotifyAlchemistDiscovery(void* entity, void* actor, void* building, void* record);
+void __cdecl he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId);
+void __cdecl he_RunAction0x5a(char* a0);
+void __cdecl he_RunAction0x90(char* o);
+int __cdecl he_RunAction0x9f(int* event);
+void __cdecl he_RunAhmRefineRecipe(char* u);
+#endif
+void __cdecl he_NotifyConfession(void* entity, void* recipient, int church);
+
+#ifndef REBREW_SERVER
+void __cdecl he_ChargeOrCurseZigeuner(char* o, int lvl);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl he_CountEntityActions(unsigned short* e, char* b, int* out);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl he_IsEntityEligibleForAccident(unsigned short* e);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_NotifyContractBatch(void* recipient, int sourceName, int count, int total);
+void __cdecl he_RunFreeActionStub(char* u);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_NotifyDomizilStatus(void* recipient, void* subject, int variant);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr, int actionKind, int amount, int bonus);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_NotifyHeimsuchung(void* subject, void* recipient, void* target);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_NotifyStorageTransfer(void* entity, void* otherEntity, int count, int tableIndex);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_RunAction0x9b(void* action);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_RunNone(void* event);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_SetEntityScriptFlag(char* obj, unsigned int flag);
+void __cdecl he_ScheduleDelayedAction(char* o);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_ShowZigeunerMessage(char* a, char* b);
+void __cdecl he_StartAction0x82SkillModifier(char* e);
+void __cdecl he_StartAction0x93(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_StartAction0x9b(char* e);
+void __cdecl he_StartAhmAction0x98(char* o);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_StartVorkommenGefundenMsg(void);
+void __cdecl he_StartAllocGeliebte(char* action);
+void __cdecl he_StartCourtship(char* e);
+void __cdecl he_StartHauchDesVerfalls(char* e);
+void __cdecl he_StartNecromancerFog(char* p);
+#endif
 
 #endif

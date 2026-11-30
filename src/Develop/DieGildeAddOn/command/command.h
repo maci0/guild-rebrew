@@ -18,4 +18,11 @@ int __cdecl cm_SendSlotReleaseById(int a1);
 int __cdecl cm_AppendDesireDelta(unsigned char kind, int value);
 #endif
 
+/* Client-only callers; declared in server sources these move server code. */
+#ifndef REBREW_SERVER
+void __cdecl cm_PruneCompletedStraftaten(void);
+void __cdecl cm_RequestSellObjekt(char* e);
+int __cdecl cm_UpdateStraftatState(int a, int b, unsigned int st, int flag);
+#endif
+
 #endif /* COMMAND_H */

@@ -1,7 +1,7 @@
 extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
 
-int __cdecl sb_FindSampleBank(int* a0);
+#include "Develop/Units/Msx/msx.h"
 int __cdecl sb_LoadEntry(int a0, int* a1);
 int __cdecl fcn_0064d3f8(void);
 int __cdecl msx_SetSampleData(int a0, int a1, int a2, int a3);

@@ -4,10 +4,8 @@
 int __cdecl he_RegisterHandler(int, void*, void*);
 void __cdecl he_RunAhmUnlockRecipe(void);
 void __cdecl he_StartAhmRefineRecipe(void);
-void __cdecl he_RunAhmRefineRecipe(void);
 void __cdecl he_StartAhmBoostEssence(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_StartAhmAction0x98(void);
 void __cdecl he_RunAhmAction0x98(void);
 int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
 

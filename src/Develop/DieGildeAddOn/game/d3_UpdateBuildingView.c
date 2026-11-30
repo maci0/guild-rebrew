@@ -15,6 +15,7 @@ extern char d3_GfxDetails;
 extern char d3_CurrentSeason;
 extern char g_6b8061;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern int evt_ActiveContextId;
 extern int g_6b86d8;
 extern int d3_ActiveScene;
@@ -30,7 +31,6 @@ char __cdecl d3_SetSubtreeVisible(int, unsigned char);
 int __cdecl gm_CheckEntityType(char*);
 void __cdecl d3_TraverseSceneObjects(int, int, int, void (__cdecl*)(void));
 void __cdecl d3_ShowPflanzenMapEntries(int);
-void __cdecl ch_CollectContextCharacters(char*);
 void __cdecl gm_UpdateResidenceOwnerDecor(char*);
 int __cdecl d3_GetContextIndex(int);
 void __cdecl ch_SetVisible(char*, int);

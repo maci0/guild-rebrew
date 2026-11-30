@@ -11,6 +11,7 @@ struct good {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 
 
@@ -20,7 +21,6 @@ extern unsigned char* lpGebaeudePROT;
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl gv_SendSetGraveOwner(int, unsigned char*, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_NotifyStorageTransfer(ENTITY_RECORD*, char*, unsigned char*, int);
 
 /* ADDRESS: GOLDDE 0x00560fc0 */
 void __cdecl he_RemoveAction0x92Favor(char* u)

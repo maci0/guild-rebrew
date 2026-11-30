@@ -17,13 +17,13 @@ extern int nt_NetSyncFlags;
 extern char* g_14ac5f0;
 extern char* g_14ac5fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 void __cdecl d2_ShowNetworkLoadStatus(char* s);
 void __cdecl main_PumpWindowMessages(void);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl ls_SendGame(char* s);
 void __cdecl cm_RequestSysMessage(int kind, Msg* m);
-void __cdecl ls_LoadSavegame(char* s, int n);
 void __cdecl sv_WaitForNetworkSync(int v);
 void __cdecl init_LocalData(void);
 

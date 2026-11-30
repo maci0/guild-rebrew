@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 /*
  * Personnel book window builder.
  *
@@ -76,7 +77,6 @@ void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_SendTraceEnd(int);
 void __cdecl d2_UpdateGauge(unsigned char*, Row*, int);
-void __cdecl d2_ClearGauge(Row*);
 float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl gm_CollectBuildingObjectSlots(unsigned char*, int*);

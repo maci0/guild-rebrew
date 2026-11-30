@@ -5,11 +5,11 @@ extern volatile int gm_GameTicks;
 extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_UpdateFloatingStatTexts(void);
 void __cdecl d2_AppendPendingPlayerNames(int);
-void __cdecl cut_WaitSeconds(int);
 
 /* ADDRESS: GOLDDE 0x004d1680 */
 int __cdecl cut_WaitForTimeoutOrInput(int secs, int(__cdecl* cb)(int), int arg)

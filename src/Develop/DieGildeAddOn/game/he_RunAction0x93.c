@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 /* SIZE 0xe */
 
 
@@ -37,7 +38,6 @@ char* __cdecl gm_FindBuildingOwner(char* e);
 float __cdecl gm_RandomFloat01(void);
 unsigned short __cdecl gm_RandomMod(unsigned short n);
 int __cdecl gm_GetEntityRelation(int a, int b);
-void __cdecl he_SetEntityScriptFlag(char* s, int v);
 void __cdecl cm_SendCopyEntityData(Msg5* m);
 void __cdecl gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 void __cdecl he_FreeAction(char* e);

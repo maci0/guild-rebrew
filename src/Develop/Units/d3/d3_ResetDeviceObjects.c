@@ -22,7 +22,6 @@ void __cdecl d3_ReleaseAllShadowTextures(void);
 void __cdecl d3_InvalidateDeviceResources(void);
 int __cdecl d3_TestCooperativeLevel(void);
 int __cdecl d3_RestoreDeviceResources(void);
-void __cdecl d3_ResetRenderStates(int a);
 void __cdecl d3_AllocRenderVertexBuffer(void);
 void __cdecl d3_RebuildFloorMeshes(int a);
 void __cdecl d3_CreateSkyDomeBuffers(int a);

@@ -34,6 +34,8 @@ extern int g_77497c;			/* 0x0077497c */
 extern int g_774950;			/* 0x00774950 */
 extern unsigned int main_PlayerTurnIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"		/* 0x00774970 */
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern unsigned char nt_NetSyncFlags;		/* 0x0077494c */
 extern unsigned char ls_SaveSlotIndex;		/* 0x00773de8 */
 extern unsigned char gm_ActiveTownIndex;		/* 0x00773d75 */
@@ -111,8 +113,6 @@ void __cdecl gm_InitCityAndTradeState(unsigned char);
 void __cdecl init_LocalData(void);
 void __cdecl gm_RestockTownMarket(unsigned char);
 void __cdecl gm_InitStartingBuildingsAndWorkers(void);
-int __cdecl ls_LoadSavegame(void*, int);
-void __cdecl gm_UpdateDaylightSchedule(void*);
 int __cdecl gm_QuerySeason(void*);
 void __cdecl gm_UpdateWeatherAndSky(void*, int);
 void __cdecl d3_ResetWorldSceneState(void);

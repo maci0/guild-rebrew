@@ -1,4 +1,4 @@
-void __cdecl msx_StopSample(int);
+#include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDTL 0x004257f0 */
 void __cdecl msx_StopActiveSample(void)

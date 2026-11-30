@@ -12,7 +12,7 @@ typedef struct Msg {
 char* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
-int __cdecl he_HasActiveAction0x99(int id);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl ai_PrepareSecretRoomAction0(char* e, Msg* a, Msg* b);
 int __cdecl ai_SetupSecretRoomMode1(char* e, Msg* a, Msg* b);

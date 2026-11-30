@@ -219,6 +219,8 @@ int __cdecl d2_ReleaseQuadVertexBufferThunk(void);
 #ifndef REBREW_SERVER
 void __cdecl d2_ShowGildenkasseDialog(char* e);
 int __cdecl gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action);
+void __cdecl he_HandleDeathPactPrompt(char* u);
+void __cdecl he_RunDuellIntro(char* o);
 #endif
 void __cdecl he_RunMeisterpruefung(char* a);
 void __cdecl he_RunMeisterpruefungNoticePrompt(char* u);

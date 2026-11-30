@@ -74,5 +74,9 @@ int __cdecl msx_CloseAllWaveDrivers(void);
 int __cdecl msx_RegisterAILShutdown(void);
 int __cdecl msx_ShutdownAIL(void);
 int __cdecl sb_IsSampleType2(int bank, int name);
+void __cdecl msx_ReacquireWaveDriver(int* audio, int window, unsigned int message);
+int __cdecl msx_StopSample(int key);
+char* __cdecl sbs_FindSetSample(int id, const char* name);
+char* __cdecl sb_FindSampleBank(char* key);
 
 #endif

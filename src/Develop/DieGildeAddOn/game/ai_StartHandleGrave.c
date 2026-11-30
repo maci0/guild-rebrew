@@ -1,4 +1,4 @@
-void __cdecl gv_MatchEntityGraveyardSlot();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl gv_IsGraveSlotFree();
 extern char g_7f4c00[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

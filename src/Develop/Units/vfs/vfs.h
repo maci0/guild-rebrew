@@ -20,6 +20,23 @@ void __cdecl txt_ReleaseTextBank(int bankName);
 char __cdecl d3_WriteSceneObjectCallback(void* node, void* stream);
 int __cdecl ls_SaveRelationMatrices(int x);
 unsigned int __cdecl txt_loadTextFile(char* name);
+int __cdecl vfs_WriteArray(int stream, int size, int count, int buffer);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl gm_SaveSceneSnapshot(int a);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ls_SaveCutscenes(int f);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ls_SaveWeatherAndSlots(int stream);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ls_WriteBuildingEntityState(char* file);
 #endif
 
 #endif /* VFS_H */

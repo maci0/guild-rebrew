@@ -3,7 +3,7 @@ extern int d2_HudTopBarWindowId;
 
 
 void __cdecl d2_ClearSurface(int);
-void __cdecl d2_RefreshTownView(int, int);
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_UpdateViewportCenter(int);
 void __cdecl d2_PositionWindow(int, int);
 

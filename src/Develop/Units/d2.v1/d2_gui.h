@@ -251,5 +251,10 @@ void __cdecl d2_SetEditControlText(int slot, char* text);
 void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
 int __cdecl d2_ShowProductionDialog(char* building);
 void __cdecl d2_StartThievesGuildSpyPicker(unsigned char* building);
+void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude);
+void __cdecl d2_ShowGeliebteDialog(char *building);
+void __cdecl d2_ClearGauge(int* gauge);
+void __cdecl d2_RunDiebesgildeInfoDialog(char* p);
+void __cdecl d2_RefreshTownView(unsigned char a0, int a1);
 
 #endif

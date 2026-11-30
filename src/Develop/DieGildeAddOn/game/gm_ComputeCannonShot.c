@@ -26,7 +26,6 @@ extern unsigned char gm_ActiveTownIndex;
 int __cdecl gm_LookupSlot170ByKey(int);
 int __cdecl gm_GetCannonShotEndpoints(char*, void*, int, void*);
 void __cdecl gm_GetArtilleryLimits(char*, int*, int*);
-void __cdecl gm_ComputeCannonShotStats(int, void*);
 float __cdecl gm_GetCannonPowerScale(char*);
 int __cdecl d3_CalcParticleSphereMass(float, float, float*);
 void __cdecl d3_CalcSpeedRangeFromMass(float, float, char*, float*);
@@ -39,6 +38,7 @@ int __cdecl gm_RandomMod(int);
 
 extern float flt_100_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x004a6210 */
 /* ADDRESS: GOLDDE 0x00494c10 */

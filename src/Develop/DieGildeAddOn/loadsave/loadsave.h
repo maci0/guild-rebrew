@@ -14,6 +14,7 @@ int __cdecl ls_LoadGraveyardData(void* stream, unsigned char* field);
 char __cdecl d3_ClearSceneObjectActiveFlag(unsigned char* obj);
 int __cdecl ls_LoadHighOfficeTargets(void* stream);
 int __cdecl ls_ReloadAvatarStatesWrapper(void);
+int __cdecl ls_LoadSavegame(char* cpath);
 #endif
 
 #endif /* LOADSAVE_H */

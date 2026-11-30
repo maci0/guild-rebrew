@@ -24,7 +24,6 @@ void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_LoadObjectFile(char* name, int a, int b);
 void __cdecl d3_SetNodePosition(char*, struct vec3*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_AlignObjectToTerrain(char*, int, int);
 void __cdecl d3_SetSubtreeVisible(char*, int);
 void __cdecl d3_UpdateBuildStageMeshes(char*);
 void __cdecl d3_BindEntitySceneObject(char*, unsigned char*, int);

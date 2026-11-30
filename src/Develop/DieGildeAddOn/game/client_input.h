@@ -55,4 +55,5 @@ extern INPUT_SYSTEM* io_DirectInput;
 
 int __cdecl io_AcquireKeyboard(int acquire);
 int __cdecl io_AcquireMouse(int acquire);
+int __cdecl io_ReadRegistryDword(int a1, int a2);
 #endif

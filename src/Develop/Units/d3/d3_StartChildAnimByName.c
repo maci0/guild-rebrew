@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d3/d3_object.h"
 
 extern char str_empty;
 
@@ -40,7 +41,6 @@ typedef struct D3_ANIM_OBJ {
 	struct D3_ANIM_OBJ* parent;
 } D3_ANIM_OBJ;
 
-void __cdecl d3_BindAnimTrackNodes(D3_ANIM_OBJ* o);
 void __cdecl d3_UpdateObjectAnimPose(D3_ANIM_OBJ* o);
 
 /* ADDRESS: GOLDTL 0x0043a720 */

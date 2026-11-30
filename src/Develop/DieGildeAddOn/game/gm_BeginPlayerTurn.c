@@ -96,7 +96,6 @@ extern unsigned char io_LastKeyScancode[];
 int __cdecl fcn_00509570(void*);
 int __cdecl gm_GetSeason(int*);
 int __cdecl gm_QuerySeason(pos14_7f4c00*);
-void __cdecl gm_UpdateDaylightSchedule(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);

@@ -24,6 +24,7 @@ int __cdecl SetEmitterMaxTrigger(char** a, int* c);
 void __cdecl ch_FreeMap(int allocation);
 int __cdecl SetEmitterVelocity(char** obj, int* x, int* y, int* z);
 int __cdecl SetParticlePos(char** a, int* x, int* y, int* z);
+unsigned int __cdecl ch_BuildWalkPathBuffer(int self);
 #endif
 
 #ifndef REBREW_SERVER
@@ -40,6 +41,10 @@ void __cdecl d3_ReleaseAGFMesh(char* e);
 
 #ifndef REBREW_SERVER
 void __cdecl d3_SetSkyLayerTexture(void* a1, int assetName);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl evt_FreeScript(char* script);
 #endif
 
 #endif /* M_ALLOC_H */

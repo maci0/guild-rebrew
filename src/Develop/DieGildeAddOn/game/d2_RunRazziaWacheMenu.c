@@ -23,7 +23,6 @@ int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_ShowLagerOptions(int, int);
 void __cdecl d2_RunEquipmentDialog(int);
 void __cdecl d2_OpenRazziaDialog(int);
-void __cdecl d2_RunDiebesgildeInfoDialog(int);
 void __cdecl d2_OpenTransportPanel(int);
 
 /* ADDRESS: GOLDDE 0x005948a0 */

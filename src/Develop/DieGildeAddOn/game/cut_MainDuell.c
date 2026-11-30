@@ -26,6 +26,7 @@ extern unsigned char cut_DuelDamageReductionB;
 extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_9afde0;
 extern int cut_DuelFighterB;
 
@@ -35,7 +36,6 @@ void __cdecl cut_HandleDuellOfficeLoss(char* a0);
 void __cdecl cut_ResetEventSlots(void* event);
 void __cdecl cut_StartSceneCutscene(char* name);
 void __cdecl cut_InitShufflePool(int v);
-void __cdecl d3_UpdateSeasonTextures(void);
 int __cdecl gm_GetSeason(int* p);
 int __cdecl d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3);
 char __cdecl d3_InterpolateSceneFog(unsigned int a, unsigned int b, float t);

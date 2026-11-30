@@ -18,7 +18,6 @@ int __cdecl ch_ExecTurnTowards();
 int __cdecl ch_Move2Universe();
 int __cdecl ch_ExecuteTurn90();
 int __cdecl ch_WalkOnPath();
-int __cdecl ch_DequeueIfIdle();
 int __cdecl ch_UpdateFade();
 int __cdecl ch_UpdateWait();
 char* __cdecl m_alloc(int, const char*);

@@ -5,7 +5,7 @@ int __cdecl gv_CanHireGraveyardWorker(char* e, int* out);
 int* __cdecl gv_PickRandomFieldEntry(char* e);
 int* __cdecl gv_LookupWorkerSlot(char* e, int* r);
 int __cdecl gm_GetEntitySlotIndex(int d, int* s);
-int __cdecl gv_SendAllocGraveyardWorker(char* e, int a, int b, int c, int d);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004df7b0 */
 int __cdecl gv_AssignGraveyardField(char* e)

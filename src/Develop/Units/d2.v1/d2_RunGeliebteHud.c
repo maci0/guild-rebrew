@@ -1,6 +1,6 @@
 int __cdecl main_RunFrameLoop(void*, const char*);
 int __cdecl RegisterStatusText(const char*, int, int);
-void __cdecl d2_ShowGeliebteDialog(int);
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14abc58;
 extern int sv_ClickedObjekt;
 

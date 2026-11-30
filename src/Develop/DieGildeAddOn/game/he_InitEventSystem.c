@@ -7,10 +7,10 @@ extern Rec7dc6e0 g_7dc6e0[64];
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 int __cdecl he_RegisterHandler(int, void*, void*);
 void __cdecl he_AllocNone(void*);
-void __cdecl he_RunNone(void);
 void __cdecl he_AllocDummyEvent(void);
 void __cdecl he_RunDummyEvent(void);
 int __cdecl he_RegisterEventHandlers(void);

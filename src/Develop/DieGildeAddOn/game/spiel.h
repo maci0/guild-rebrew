@@ -75,6 +75,10 @@ int __cdecl ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
 unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
 int __cdecl ai_StartDummyFortpflanzung(int action, int entity, int phase);
 int __cdecl ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result);
+int __cdecl ai_StartMedicusAufsuchen(int busy, char* name);
+int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, char* out2);
+int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2);
+int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
 #endif
 
 #ifndef REBREW_SERVER
@@ -231,6 +235,50 @@ unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec,
 int __cdecl gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out);
 int __cdecl gm_GetJobTrainingAttributes(int skill, int* first, int* second);
 int __cdecl gm_HandleVerhoer(unsigned char* e, unsigned char* action);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_TriggerFriedhofChatScript(void);
+void __cdecl d3_UpdateSeasonTextures(void);
+int __cdecl gm_HasMinBuildingOwnershipShare(int unused, char* spec);
+int __cdecl gm_CalcTrialTortureRounds(char* trial);
+unsigned int __cdecl gm_FindFilteredEntity(unsigned short *entity, int filterFlags, int excludeCount, char *excludeIds, float minFavor, float maxFavor, unsigned short *out);
+int __cdecl gm_HasThreeEntityHoldings(int ownerRef);
+unsigned int __cdecl gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2, float lo, float hi, unsigned short* out);
+void __cdecl gm_UpdateDaylightSchedule(int date);
+int __cdecl gs_RemoveStraftat(int key, int force);
+int __cdecl gv_MatchEntityGraveyardSlot(char* a1, char* a2);
+int __cdecl gv_SendAllocGraveyardWorker(char* obj, int fieldId, int slotIndex, int workerId, int actionKind);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl gm_ComputeCannonShotStats(int value, int* out);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl gm_HandleBecircen(char* e, char* o);
+void __cdecl he_AllocPredigt(char* u);
+#endif
+
+#ifndef REBREW_SERVER
+#endif
+
+#ifndef REBREW_SERVER
+unsigned int __cdecl gm_MissionRandomMod(unsigned int n);
+void __cdecl he_AllocSmokeEffect(char* o);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl gv_RequestUpdateProductionProgress(int building, int slot_type, int slot_index, int delta);
+void __cdecl he_RunBuildingDamageEvent(char* u);
+void __cdecl gm_UpdateAllTownSeasonPrices(void);
+void __cdecl he_RunMeisterpruefungExam(char* u);
+void __cdecl he_RunMeisterpruefungPrompt(char* u);
+int __cdecl gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
 #endif
 
 #endif

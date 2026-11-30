@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 
 
-void __cdecl he_ShowZigeunerMessage(int, int);
 void __cdecl he_ApplyZigeunerFavorPenalty(int, int);
 void __cdecl he_ApplyZigeunerBetrothal(int, int);
 void __cdecl he_SwapZigeunerMoods(int, int);

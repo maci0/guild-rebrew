@@ -59,7 +59,6 @@ extern char d3_Universes[];
 void __cdecl d3_InitSceneObject(char* o);
 void __cdecl d3_InitLightBuffers(int nlist, int nactive);
 void __cdecl d3_InitTextures(unsigned int n, int a2);
-void __cdecl d3_ResetRenderStates(int* a);
 void __cdecl d3_SetFogEnabled(char on);
 void __cdecl d3_SetFloorRenderFlags(char a, char b);
 void __cdecl InitColorTable(void);

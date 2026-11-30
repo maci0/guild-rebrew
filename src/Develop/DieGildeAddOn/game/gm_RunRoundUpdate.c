@@ -26,7 +26,7 @@ int __cdecl cut_ResetEventSlots();
 char __cdecl cut_RunPendingCutscenes(int);
 int __cdecl srv_FormatStatEntity();
 int __cdecl amt_UpdateAllOffices();
-int __cdecl cm_PruneCompletedStraftaten();
+#include "Develop/DieGildeAddOn/command/command.h"
 int __cdecl gm_UpdateAllTitles();
 int __cdecl gm_UpdateEconomyStats();
 int __cdecl gm_GetDisasterState();
@@ -35,7 +35,6 @@ int __cdecl gm_UpdateDisasterState();
 int __cdecl gm_UpdateBuildingSubsidies();
 int __cdecl gm_AdvanceRoundCounters();
 int __cdecl gm_PackGameTime();
-int __cdecl gm_UpdateAllTownSeasonPrices();
 int __cdecl gm_FindNextFilteredEntity();
 int __cdecl gm_StartFilteredEntitySearch();
 int __cdecl init_AllocateGebaeudeSceneSlot();

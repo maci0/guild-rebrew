@@ -10,7 +10,7 @@ extern stamp14 g_68bf38;
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 char* __cdecl ch_CreateQueuedAction(int, void*, int, int, int);
-void __cdecl ch_HideAttachedCharacter(void);
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 
 /* ADDRESS: GOLDDE 0x004c52e0 */
 void __cdecl cut_QueueHideCharacter(int* a)

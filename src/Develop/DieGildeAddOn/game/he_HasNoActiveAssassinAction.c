@@ -2,7 +2,7 @@ extern int g_14b52fc;
 
 
 
-void* __cdecl he_HasActiveAction0x99(int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl d2_ShowModalMessageBox(int, int);
 
 /* ADDRESS: GOLDDE 0x0056f5b0 */

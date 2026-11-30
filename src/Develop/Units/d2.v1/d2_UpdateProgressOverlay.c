@@ -30,7 +30,6 @@ int __cdecl d2_CreateValueGauge(int x, int y, int w, int a, int b, int c, int d)
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_DestroyElement(int h);
 void __cdecl d2_StartScreenFade(int a, int b, int w, int h, char* s, int c, int d);
-void __cdecl d2_RefreshTownView(int a, int b);
 void __cdecl d2_RenderAllElements(int v);
 void __cdecl d3_PresentFrame(void);
 

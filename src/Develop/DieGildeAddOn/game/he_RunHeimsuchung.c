@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl cm_GetCommandStatus(int);
@@ -10,7 +11,6 @@ int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
 void __cdecl he_FreeAction(char*);
-void __cdecl he_NotifyHeimsuchung(char*, char*, char*);
 
 
 /* Runs the plague-heimsuchung action message through its states and updates

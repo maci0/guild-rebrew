@@ -20,9 +20,9 @@ extern char* sv_SelectedBuilding;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 
-void __cdecl he_InitEventSystem(void);
 void __cdecl gm_AdvanceGameClock(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl he_TickEventDeals(void);
 void __cdecl cm_InitCrimeRecords(void);
 void __cdecl gm_ResetCityStats(void);

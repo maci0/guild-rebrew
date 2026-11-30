@@ -9,7 +9,7 @@ typedef struct {
 // SIZE 0x8
 
 int __cdecl io_OpenRegistryKey(const char* sub, int mode);
-int __cdecl io_ReadRegistryDword(int h, const char* name);
+#include "Develop/DieGildeAddOn/game/client_input.h"
 int __cdecl io_TryReadRegistryDword(int h, const char* name, int* out);
 int __cdecl io_ReadRegistryString(int h, const char* name, char* out);
 void __cdecl io_CloseRegistryKey(int h);

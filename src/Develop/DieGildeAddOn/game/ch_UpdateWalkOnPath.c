@@ -20,7 +20,7 @@ extern void __cdecl ch_FinishAni(void *);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-extern void __cdecl ch_BuildWalkPathBuffer(void *);
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern void __cdecl m_FreeTracked(void *);
 extern void __cdecl d3_SetNodePosition(int, void *);
 extern float __cdecl d3_ComputeYawToTarget(int, float *);

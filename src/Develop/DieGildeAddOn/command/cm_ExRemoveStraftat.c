@@ -1,7 +1,7 @@
 
 
 
-int __cdecl gs_RemoveStraftat(int, int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004b7410 */
 int __cdecl cm_ExRemoveStraftat(char* request, char* output)

@@ -35,4 +35,12 @@ int __cdecl evt_TrySkipIfFalseBlock(void);
 int __cdecl evt_LoadAndRunGfxScript(int a1, int a2, int a3);
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl evt_ParseIfHead(void);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl evt_SkipBlock(char dir);
+#endif
+
 #endif

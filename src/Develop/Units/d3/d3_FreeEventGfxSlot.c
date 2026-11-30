@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 
 
 
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3_FindSceneObject(int, int, char*, int);
-void __cdecl he_ArrangeEntityMarkers(char*);
 
 
 /* ADDRESS: GOLDDE 0x0052ce60 */

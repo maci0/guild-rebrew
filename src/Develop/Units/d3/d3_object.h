@@ -174,6 +174,12 @@ void __cdecl d3_ReleaseTerrainSurfaces(char* o);
 
 #ifndef REBREW_SERVER
 void __cdecl d3snd_PlayNamedSceneSound(char* p);
+void __cdecl d3_SaveFloor(void* stream, char* model);
+void __cdecl d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b);
+int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2);
+char __cdecl d3_BindAnimTrackNodes(char* obj);
+char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
+void __cdecl d3_ResetRenderStates(unsigned char* flags);
 #endif
 
 #endif

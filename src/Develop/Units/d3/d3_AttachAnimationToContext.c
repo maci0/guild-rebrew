@@ -1,13 +1,13 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern volatile int gm_GameTicks;
 
 void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh);
 int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
 int __cdecl d3_CreateObjectMesh(char* e);
-char __cdecl d3_BindAnimTrackNodes(char* obj);
 void __cdecl d3_UpdateObjectAnimPose(int obj);
 
 #if defined(REBREW_GOLD)

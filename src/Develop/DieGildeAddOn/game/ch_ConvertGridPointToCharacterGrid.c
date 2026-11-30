@@ -2,7 +2,7 @@
 
 
 char __cdecl d3_GridPointToWorld(int, int, int, float*);
-int __cdecl ch_WorldToGridCoordinates(int, float*, int, int);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 /* ADDRESS: GOLDDE 0x00407470 */
 int __cdecl ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6)

@@ -13,15 +13,14 @@ extern int g_14b57e0;
 extern int g_14b56f0;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_14ad100;
 extern int g_14b5734;
 
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_TriggerFriedhofChatScript(int);
 void __cdecl he_DispatchEntityInteractReturn(int);
-void __cdecl d2_RunRohstoffsuchenDialog(int);
 void __cdecl d2_StartGrabpflege(int);
 void __cdecl d2_RunLiegeplanDialog(int);
 void __cdecl d2_OpenTransportPanel(int);

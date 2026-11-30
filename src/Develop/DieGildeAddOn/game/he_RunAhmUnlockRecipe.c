@@ -4,6 +4,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float g_696550[];
 extern float g_696540[];
@@ -12,7 +13,6 @@ int __cdecl gm_GetSeason(pos14_7f4c00*);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ahm_CheckFlag(char*);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl he_NotifyDomizil01(char*, char*, int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);
 void __cdecl he_FreeAction(char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);

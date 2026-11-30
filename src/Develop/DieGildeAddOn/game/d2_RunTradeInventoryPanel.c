@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char gm_ActiveTownIndex;
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -20,7 +21,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_OpenEntityQuickSlots(int, int, int, int, int);
 void __cdecl d2_ResetUiInputAndBounds(void);
-int __cdecl gm_IsGebaeudeOpen(int, int, int);
 int __cdecl gm_HasActiveSpecialObject(char*, int);
 int __cdecl d2_BuildProduktionSlotGrid(int, int);
 int __cdecl d2_LayoutProduktionSlotGrid(int, int, int, int);

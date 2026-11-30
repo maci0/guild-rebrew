@@ -6,9 +6,9 @@ extern int g_14ce8cc;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern char g_6a9834[];
 
-void __cdecl he_SetEntityScriptFlag(char*, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00574ce0 */
