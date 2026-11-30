@@ -230,6 +230,7 @@ void __cdecl UsingGate(char* ev);
 unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude);
 int __cdecl gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out);
 int __cdecl gm_GetJobTrainingAttributes(int skill, int* first, int* second);
+int __cdecl gm_HandleVerhoer(unsigned char* e, unsigned char* action);
 #endif
 
 #endif

@@ -11,8 +11,8 @@ blk19 str_bewegung_zu_boden_sinken = { "bewegung/zu_boden_sinken" };
 float __cdecl gm_GetEntityHealthRatio(char*);
 void __cdecl d3_SpawnBlutEffect(char*, int, float, float, float, float);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 char* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);
-void __cdecl d3_SpawnBlutlacheEffect(char*);
 
 int __cdecl cut_TriggerUnitCollapse(char* e)
 {

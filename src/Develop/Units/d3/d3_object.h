@@ -172,4 +172,8 @@ void __cdecl d3_InitBuildingSceneAnimRates(char* o);
 void __cdecl d3_ReleaseTerrainSurfaces(char* o);
 #endif
 
+#ifndef REBREW_SERVER
+void __cdecl d3snd_PlayNamedSceneSound(char* p);
+#endif
+
 #endif

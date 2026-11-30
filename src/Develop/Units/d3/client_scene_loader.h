@@ -76,4 +76,12 @@ char __cdecl d3_SetupD3DLight(int index, char* e, float scale, float* m4, float*
 #ifndef REBREW_SERVER
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl d3_SpawnBlutlacheEffect(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos);
+#endif
+
 #endif

@@ -34,7 +34,6 @@ Contact* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_SetObjectVisible(Contact*, int);
 void __cdecl evt_StartShopIntroScript(Player*, void*);
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
-void __cdecl d3snd_PlayNamedSceneSound(void);
 void __cdecl d3snd_PlayBuildingAmbient(Player*);
 int __cdecl gm_CheckEntityType(Player*);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, Player*);
@@ -42,6 +41,7 @@ void __cdecl d3_UpdateSceneDetailLevel(int, char);
 void __cdecl d3_UpdateTerrainSeasonTextures(void);
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_ApplySceneLightingPreset(void);
 
 /* ADDRESS: GOLDDE 0x005016c0 */
