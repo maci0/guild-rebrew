@@ -12,7 +12,7 @@ int __cdecl d2_CreateElementAt(short, short, int);
 void __cdecl d2_ReorderControlInWindow(int, char*);
 void __cdecl d2_GetWindowBorderSize(void*, int*, int*);
 int __cdecl d2_CreateElement(int x, int y, int a3);
-void __cdecl d2_AddWindowChild(int id, int win);
+int __cdecl d2_AddWindowChild(int id, int win);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004731c0 */

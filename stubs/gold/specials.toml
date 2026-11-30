@@ -774,3 +774,21 @@ impl = ""
 
 [specials.nt_ReportWinsockError]
 impl = ""
+
+[specials.am_RunBuergermeisterUpgrade]
+impl = ""
+
+[specials.cm_ExProdObjekt]
+impl = ""
+
+[specials.d2_CreateWindowTextButton]
+impl = ""
+
+[specials.d2_SaveScreenshot]
+impl = "void __cdecl d2_SaveScreenshot(void) {}"
+
+[specials.gm_EvaluateCardGameBoard]
+impl = ""
+
+[specials.hst_IsCandidateUnlisted]
+impl = ""

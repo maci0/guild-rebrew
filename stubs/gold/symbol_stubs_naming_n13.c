@@ -67,10 +67,7 @@ int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e)
 	return 0;
 }
 
-int __cdecl d2_CreateWindowTextButton(int a, int b, int c)
-{
-	return 0;
-}
+
 
 void __cdecl d2_DrawPersonCard(int a, int b, int c, int d, void* e, int f)
 {
@@ -210,9 +207,7 @@ void __cdecl d2_RunWorkerTrainingDialog(char* a)
 {
 }
 
-void __cdecl d2_SaveScreenshot(void)
-{
-}
+
 
 void __cdecl d2_SetLabelText(int a, char* b)
 {
@@ -367,9 +362,7 @@ void __cdecl gm_DealFourthCard(void)
 {
 }
 
-void __cdecl gm_EvaluateCardGameBoard(void)
-{
-}
+
 
 unsigned short* __cdecl gm_FindMostWantedCrimeTarget(void* a, int b, int* c, int* d)
 {

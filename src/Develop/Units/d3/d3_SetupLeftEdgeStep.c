@@ -1,3 +1,12 @@
+#ifdef REBREW_GOLD
+#define ARR_X ((int*) 0xfc50d0)
+#define ARR_Y ((int*) 0xfc50e0)
+#define ARR_Z ((int*) 0xfc29b0)
+#define STEP_X (*(int*) 0xfc2de4)
+#define STEP_Z (*(int*) 0xfc2dd0)
+#define CUR_X (*(int*) 0xfc5334)
+#define CUR_Z (*(int*) 0xfc2de8)
+#else
 extern int g_1043030[];
 extern int g_1043040[];
 extern int g_10425f0[];
@@ -5,7 +14,16 @@ extern int g_1042a0c;
 extern int g_1042a1c;
 extern int g_1042a20;
 extern int g_1043290;
+#define ARR_X g_1043030
+#define ARR_Y g_1043040
+#define ARR_Z g_10425f0
+#define STEP_X g_1042a1c
+#define STEP_Z g_1042a0c
+#define CUR_X g_1043290
+#define CUR_Z g_1042a20
+#endif
 
+/* ADDRESS: GOLD 0x00459e40 */
 /* ADDRESS: GOLDTL 0x00456400 */
 void __cdecl d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
@@ -18,22 +36,22 @@ void __cdecl d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	int sz;
 	int span;
 
-	x0 = g_1043030[topIdx];
-	y0 = g_1043040[topIdx];
+	x0 = ARR_X[topIdx];
+	y0 = ARR_Y[topIdx];
 
-	dy = g_1043040[botIdx] - y0;
+	dy = ARR_Y[botIdx] - y0;
 	if (dy < 0x10000) {
-		slope = 0x40000000 / dy; z0 = g_10425f0[topIdx];
-		sx = (g_1043030[botIdx] - x0 * slope) >> 14;
-		g_1042a1c = sx; sz = (g_10425f0[botIdx] - z0 * slope) >> 14;
+		slope = 0x40000000 / dy; z0 = ARR_Z[topIdx];
+		sx = (ARR_X[botIdx] - x0 * slope) >> 14;
+		STEP_X = sx; sz = (ARR_Z[botIdx] - z0 * slope) >> 14;
 	}
 	else {
-		sx = (int) (((__int64) g_1043030[botIdx] - x0) * 0x10000 / dy);
-		z0 = g_10425f0[topIdx]; g_1042a1c = sx; sz = (int) (((__int64) g_10425f0[botIdx] - z0) * 0x10000 / dy);
+		sx = (int) (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy);
+		z0 = ARR_Z[topIdx]; STEP_X = sx; sz = (int) (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy);
 	}
 
-	g_1042a0c = sz;
+	STEP_Z = sz;
 	span = ((y0 + 0xffff) & 0xffff0000) - y0;
-	g_1043290 = (sx * span >> 16) + x0;
-	g_1042a20 = (sz * span >> 16) + z0;
+	CUR_X = (sx * span >> 16) + x0;
+	CUR_Z = (sz * span >> 16) + z0;
 }

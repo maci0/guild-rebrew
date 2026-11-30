@@ -5829,6 +5829,7 @@ int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
  * to ahm_ExAllocAlchemist. */
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000f180 */
 int __cdecl cm_ExAllocAlchemist(int cmd, char* result)
 {
 	uint alloc_id;

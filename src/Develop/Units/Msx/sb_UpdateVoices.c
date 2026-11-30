@@ -62,11 +62,10 @@ void __cdecl sb_UpdateVoices(void)
                 {
                     if (p->flags14 & 3)
                     {
-                        dt = now - p->start10;
-                        if ((unsigned int)dt < (unsigned int)g_678de8)
+                        if ((unsigned int)(now - p->start10) < (unsigned int)g_678de8)
                         {
                             if (p->flags14 & 1)
-                                msx_SetSampleVolume(p->obj, (int)((float)(unsigned int)dt / (unsigned int)g_678de8 * (unsigned int)p->speed24));
+                                msx_SetSampleVolume(p->obj, (int)((float)(unsigned int)(now - p->start10) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
                             else
                                 msx_SetSampleVolume(p->obj, (int)((float)(unsigned int)(p->start10 - now + g_678de8) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
                         }
@@ -74,9 +73,9 @@ void __cdecl sb_UpdateVoices(void)
                         {
                             msx_EndSample(p->obj);
                             value = p->flags14 | 8;
-                            p->flags14 = value;
+                            *(volatile int *)&p->flags14 = value;
                             p->start10 = 0;
-                            p->flags14 = value & ~3;
+                            p->flags14 = p->flags14 & ~3;
                         }
                         else
                         {
@@ -124,10 +123,9 @@ void __cdecl sb_UpdateVoices(void)
                 {
                     value = 0;
                     now = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
-                    dt = now - p->start10;
-                    if ((unsigned int)dt < (unsigned int)g_678dec)
+                    if ((unsigned int)(now - p->start10) < (unsigned int)g_678dec)
                         msx_SetSampleVolume(p->obj,
-                            (int)((float)(unsigned int)dt / (unsigned int)g_678dec * (unsigned int)p->speed24));
+                            (int)((float)(unsigned int)(now - p->start10) / (unsigned int)g_678dec * (unsigned int)p->speed24));
                     else
                         sb_StopVoice(p, 0);
                 }

@@ -2776,10 +2776,7 @@ int __cdecl cm_StartUseTrank(void)
 	return 0;
 }
 
-int __cdecl am_RunBuergermeisterUpgrade(void)
-{
-	return 0;
-}
+
 
 
 int __cdecl fcn_004a5340(char* e, int a, int* b, int c, float r, int* out)

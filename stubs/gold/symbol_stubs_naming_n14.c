@@ -271,10 +271,7 @@ void __cdecl he_StartNecromancerFog(void)
 {
 }
 
-int __cdecl hst_IsCandidateUnlisted(int a)
-{
-	return 0;
-}
+
 
 void __cdecl hst_ShowDueTextScroll(void)
 {

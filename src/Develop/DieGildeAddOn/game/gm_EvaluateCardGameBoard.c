@@ -9,6 +9,13 @@ typedef Card_1007ce0 Card;
 extern Card_1007ce0 g_1007ce0[24];
 
 /* The 0x180-byte native table is addressed literally; no data row owns it. */
+#ifdef REBREW_GOLD
+#define CARD_TABLE_8 0x00f83668
+#define CARD_TABLE_C 0x00f8366c
+#else
+#define CARD_TABLE_8 0x01007ce8
+#define CARD_TABLE_C 0x01007cec
+#endif
 /* ADDRESS: GOLDTL 0x004a7be0 */
 /* ADDRESS: GOLDDE 0x00495f30 */
 void __cdecl gm_EvaluateCardGameBoard(void)
@@ -34,7 +41,7 @@ void __cdecl gm_EvaluateCardGameBoard(void)
 		for (g = 0; g < 6; g++) {
 			c = 0;
 			for (j = 0; j < 4; j++) {
-				if (((int*) 0x01007ce8)[(g * 4 + j) * 4] == i) {
+				if (((int*) CARD_TABLE_8)[(g * 4 + j) * 4] == i) {
 					c++;
 				}
 			}
@@ -47,7 +54,7 @@ void __cdecl gm_EvaluateCardGameBoard(void)
 		for (g = 0; g < 4; g++) {
 			c = 0;
 			for (j = 0; j < 6; j++) {
-				if (((int*) 0x01007ce8)[g * 4 + j * 16] == i) {
+				if (((int*) CARD_TABLE_8)[g * 4 + j * 16] == i) {
 					c++;
 				}
 			}
@@ -63,8 +70,8 @@ void __cdecl gm_EvaluateCardGameBoard(void)
 			*(int*) (g_1007cd4 + 0x30 + off) = 2;
 		} else if (*(int*) g_1007cd4 < 6 && (unsigned char) g_1007cd4[0xb5] - best <= 1) {
 			for (c = 0; c < 6; c++) {
-				if (((int*) 0x01007cec)[bestColumn * 4 + c * 16 - 1] != i &&
-				    ((int*) 0x01007cec)[bestColumn * 4 + c * 16] == 0) {
+				if (((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16 - 1] != i &&
+				    ((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16] == 0) {
 					break;
 				}
 			}

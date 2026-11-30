@@ -15,9 +15,7 @@ void __cdecl amt_ProcessPrivilegeIncome(short a, int b, void* c)
 {
 }
 
-void __cdecl cm_ExProdObjekt(void)
-{
-}
+
 
 
 

@@ -20,10 +20,10 @@ int __cdecl gm_CalcPersonBirthDate(char* e, char* out)
 	if (e[8] != 0) {
 		return 0;
 	}
-	time[0] = *(short*) (e + 0x28);
-	age = time[0];
+	age = *(short*) (e + 0x28);
+	time[0] = age;
 	gm_PackGameTime(time, packed);
-	seed = *(unsigned int*) (e + 0x30) ^ *(short*) (packed + 2);
+	seed = *(short*) (packed + 2) ^ *(unsigned int*) (e + 0x30);
 	packed[1] = (char) ((unsigned int) ((seed >> 3) % 7 + age % 0x13) % 0xc + 1);
 	packed[0] = (char) ((seed >> 5) % 0x1c + 1);
 	*(GM_PACKED_BIRTH_TIME*) out = *(GM_PACKED_BIRTH_TIME*) packed;

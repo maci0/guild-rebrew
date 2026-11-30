@@ -63,83 +63,69 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 	return (int) (acc * (scale * 0.01f));
 }
 #else
-#pragma pack(push, 1)
-/* SIZE 0x24d */
-typedef struct {
-	char pad0[0x23];
-	unsigned short ids[0x40];
-	char pad_a3[0x1a6];
-	int value;
-} Lvl50cf;
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-/* SIZE 0x41 */
-typedef struct {
-	unsigned char kind;
-	char pad1[0x40];
-} Kind50cf;
-#pragma pack(pop)
-
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
-
 
 float __cdecl eval_ObjektPreis2Credits(int, unsigned char);
 char* __cdecl gm_QueryEntities(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0050cf50 */
 /* ADDRESS: GOLDDE 0x004f7ce0 */
-int __cdecl gm_CalculateGebaeudeValue(unsigned char* buildingRecordArg, int percentScale)
+int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 {
-	BUILDING_PROTOTYPE* lvl;
-	char* t;
-	char* q;
-	unsigned char k;
-	unsigned char flag;
-	/* two slots: the native frame is 8 bytes while only one holds the
-	   int/float accumulator pun at [ebp-8] */
-	int acc[2];
+	char* record;
+	unsigned short* query_result;
+	int total;
+	char have_query;
+	unsigned short* comp_ptr;
+	unsigned short* sub;
 	int i;
-	int id;
+	unsigned short comp;
+	unsigned short next_comp;
+	int q_slot;
+	char* comp_record;
 
-	lvl = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[buildingRecordArg[0]];
-	acc[0] = lvl->base_value * 0xf00;
-	t = 0;
-	flag = 0;
-	for (i = 0; i < 0x40; i++) {
-		if (lvl->components[i] == 0) {
+	record = (char*) lpGebaeudePROT + (unsigned char) obj[0] * 0x24d;
+	total = *(int*) (record + 0x249) * 0xf00;
+	query_result = 0;
+	have_query = 0;
+	i = 0;
+	comp_ptr = (unsigned short*) (record + 0x25);
+	while (i < 0x40) {
+		comp = comp_ptr[-1];
+		if (comp == 0) {
 			break;
 		}
-		id = lvl->components[i] & 0x7fff;
-		k = ((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind;
-		if (!flag) {
-			if (k == 2 || k == 6) {
-				t = gm_QueryEntities(*(int*) (buildingRecordArg + 0x5d), 1, 0, id);
-				if (t != 0) {
-					acc[0] = (int) (acc[0] + eval_ObjektPreis2Credits(*(unsigned short*) t, *(unsigned char*) (t + 0x12)));
+		comp_record = (char*) lpObjektePROT + (comp & 0x7fff) * 0x41;
+		if (have_query == 0) {
+			if (*comp_record == 2 || *comp_record == 6) {
+				query_result = (unsigned short*) gm_QueryEntities(*(int*) (obj + 0x5d), 1, 0, comp & 0x7fff);
+				if (query_result != 0) {
+					q_slot = *query_result;
+					total = (int) (eval_ObjektPreis2Credits(q_slot, *(unsigned char*) ((char*) query_result + 0x12)) + (double) total);
 					if (i < 0x3f) {
-						k = ((OBJECT_PROTOTYPE*) lpObjektePROT)[lvl->components[i + 1] & 0x7fff].kind;
-						if (k != 2 && k != 6) {
-							flag = 1;
+						next_comp = *comp_ptr;
+						if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 2 && ((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 6) {
+							have_query = 1;
 						}
 					}
 				}
 			}
-		} else {
-			if (t != 0) {
-				q = gm_QueryEntities(*(int*) (t + 0x14), 1, 0, id);
-				if (q != 0) {
-					acc[0] = (int) (acc[0] + eval_ObjektPreis2Credits(*(unsigned short*) q, *(unsigned char*) (q + 0x12)));
-				}
-				if (i < 0x3f) {
-					k = ((OBJECT_PROTOTYPE*) lpObjektePROT)[lvl->components[i + 1] & 0x7fff].kind;
-					if (k == 2 || k == 6) {
-						flag = 0;
-					}
+		} else if (query_result != 0) {
+			sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) query_result + 0x14), 1, 0, comp & 0x7fff);
+			if (sub != 0) {
+				total = (int) (eval_ObjektPreis2Credits(*sub, *(unsigned char*) ((char*) sub + 0x12)) + (double) total);
+			}
+			if (i < 0x3f) {
+				next_comp = *comp_ptr;
+				if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 2 || ((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 6) {
+					have_query = 0;
 				}
 			}
 		}
+		i++;
+		comp_ptr++;
 	}
-	return (int) (acc[0] * (0.01f * percentScale));
+	return (int) ((param2 * 0.01f) * total);
 }
 #endif

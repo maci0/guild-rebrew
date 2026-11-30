@@ -1098,7 +1098,7 @@ extern int __cdecl _ftol(void);
 /* ADDRESS: SERVERDE 0x10010190 */
 /* ADDRESS: GOLDTL 0x004f2880 */
 /* ADDRESS: GOLDDE 0x004de940 */
-int __cdecl gv_ExtendProductionTime(void* building)
+unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 {
 	void* entity;
 	void* workers;
@@ -1793,7 +1793,7 @@ extern void* __cdecl memset(void* dest, int c, unsigned int size);
 extern char* __cdecl strcpy(char* dest, const char* src);
 
 /* ADDRESS: GOLDDE 0x004df3d0 */
-int __cdecl gv_ExAllocGraveyardWorker(void* req)
+uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 {
 	void* entry;
 	void* entity;
