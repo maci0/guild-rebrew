@@ -1,3 +1,14 @@
+#include <string.h>
+
+typedef struct ENTITY_DEFECT_WORD {
+	unsigned int reserved_low : 4;
+	unsigned int mode2 : 4;
+	unsigned int mode3 : 4;
+	unsigned int mode4 : 2;
+	unsigned int mode5 : 3;
+	unsigned int reserved_high : 15;
+} ENTITY_DEFECT_WORD;
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl gm_GetKindRecord(int, int*);
@@ -16,6 +27,7 @@ int __cdecl gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 	int left;
 	int mode;
 	int flags;
+	ENTITY_DEFECT_WORD encoded;
 	int value;
 	int amount;
 
@@ -42,13 +54,12 @@ int __cdecl gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 	}
 	r = gm_RandomMod(4);
 	left = 4;
-	while (avail[r] != 1) {
+	do {
+		if (avail[r] == 1) break;
 		left--;
-		r = (r + 1) & 3;
-		if (left == 0) {
-			return 0;
-		}
-	}
+		r = (r + 1) % 4;
+		if (left == 0) return 0;
+	} while (1);
 	if (r == -1) {
 		return 0;
 	}
@@ -61,27 +72,17 @@ int __cdecl gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 		return 0;
 	}
 	amount = (int) ((float) r * *(float*) &avail[1]);
-	value = rec[0xb];
+	memcpy(&encoded, rec + 0xb, sizeof(encoded));
 	if (mode == 2) {
-		r <<= 4;
-		r ^= value;
-		r &= 0xf0;
+		encoded.mode2 = r;
 	} else if (mode == 3) {
-		r <<= 8;
-		r ^= value;
-		r &= 0xf00;
+		encoded.mode3 = r;
 	} else if (mode == 4) {
-		r <<= 0xc;
-		r ^= value;
-		r &= 0x3000;
+		encoded.mode4 = r;
 	} else if (mode == 5) {
-		r <<= 0xe;
-		r ^= value;
-		r &= 0x1c000;
-	} else {
-		r = 0;
+		encoded.mode5 = r;
 	}
-	value ^= r;
+	memcpy(&value, &encoded, sizeof(value));
 	cm_BeginPacketFieldDelta(rec, rec[1]);
 	cm_AppendPacketFieldDelta(4, 1, 0x2c, &value);
 	cm_RequestChangeAttribute();

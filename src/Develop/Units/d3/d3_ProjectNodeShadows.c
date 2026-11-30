@@ -43,7 +43,11 @@ void __cdecl d3_TransformPoint(char*, char*, D3_SHADOW_PROJ_VEC4*);
 void __cdecl d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
 float __cdecl d3_GetShadowPlaneHeight(char*, char*, char*);
 unsigned char __cdecl d3_TestBoxAgainstFrustum(float*, int, int);
+#if defined(REBREW_GOLD)
+void __cdecl d3_UpdateNodeShadowMap(char*, char*, int);
+#else
 void __cdecl d3_UpdateNodeShadowMap(char*, char*, int, float);
+#endif
 
 /* ADDRESS: GOLDTL 0x00456ef0 */
 /* ADDRESS: GOLDDE 0x0044c6b0 */
@@ -62,6 +66,57 @@ void __cdecl d3_ProjectNodeShadows(char* node)
 	char* ctx;
 	int i;
 
+#if defined(REBREW_GOLD)
+	unsigned int light_index;
+
+	*(unsigned char*) (node + 0x213) &= 0xfd;
+	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
+		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
+	}
+	for (light_index = 0; light_index < *(unsigned int*)0xfb9264; light_index++) {
+		ctx = *(char**) (node + 0x1cc);
+		s = ((char**)0xfb91e0)[light_index];
+		if (ctx == 0) {
+			break;
+		}
+		d3_TransformPoint(s, s + 0x4c, &position);
+		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
+		h = d3_GetShadowPlaneHeight(node, ctx, s);
+		base = (*(float* (__cdecl**)(char*, char*, char*))
+		    (*(char**)(ctx + 0x10) + 0x1f4))(node, ctx, *(char**) (node + 0x1ec) + 8);
+		q = base;
+		i = 8;
+		do {
+			if (*(unsigned char*) (s + 0x211) & 0x10) {
+				t = -((q[1] - h) / direction.y);
+				r.x = direction.x * t + q[0];
+				r.y = direction.y * t + q[1];
+				r.z = direction.z * t + q[2];
+			} else {
+				d.x = position.x - q[0];
+				d.y = position.y - q[1];
+				d.z = position.z - q[2];
+				t = -((position.y - h) / d.y);
+				r.x = d.x * t + position.x;
+				r.y = d.y * t + position.y;
+				r.z = d.z * t + position.z;
+			}
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera;
+			d.x = r.x - cam->x;
+			d.y = r.y - cam->y;
+			d.z = r.z - cam->z;
+			q[0] = d.z * cam->m20 + d.y * cam->m10 + d.x * cam->m00 + cam->tx;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera; q[1] = d.z * cam->m21 + d.y * cam->m11 + d.x * cam->m01 + cam->ty;
+			cam = (D3_SHADOW_CAMERA*) d3_ActiveCamera; q[2] = d.z * cam->m22 + d.y * cam->m12 + d.x * cam->m02 + cam->tz;
+			q += 0x14;
+			i--;
+		} while (i != 0);
+		if (!(d3_TestBoxAgainstFrustum(base, 0, 0) & 0x40)) {
+			*(unsigned char*) (node + 0x213) |= 2;
+			d3_UpdateNodeShadowMap(node, s, d3_CurrentFloor);
+		}
+	}
+#else
 	*(unsigned char*) (node + 0x216) &= 0x7f;
 	if (!(*(unsigned char*) (node + 0x215) & 1)) {
 		return;
@@ -114,4 +169,5 @@ void __cdecl d3_ProjectNodeShadows(char* node)
 			d3_UpdateNodeShadowMap(node, s, d3_CurrentFloor, h);
 		}
 	}
+#endif
 }

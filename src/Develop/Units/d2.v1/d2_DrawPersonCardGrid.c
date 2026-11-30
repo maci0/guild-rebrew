@@ -15,11 +15,14 @@ typedef struct D2_PERSON_CARD_ITEM {
 	int pad2c[3];		/* +0x2c */
 } D2_PERSON_CARD_ITEM;			/* SIZE 0x38 */
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_AddElementToWindow();
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
+int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 int __cdecl io_FormatTextBuffer();
 int __cdecl d2_ShowCenteredText();
 int __cdecl d2_AddWindowValueGauge();
-int __cdecl d2_CreateGuiWindow();
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int __cdecl d2_SetElementEnabled();
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, int, int);
@@ -143,9 +146,9 @@ int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D
 			if (item->obj != (int*) owner && *(char*) ((int) item->obj + 2) != 6) {
 				item->win2 = d2_AddWindowValueGauge(x - 0x23, (int) *(short*) (d2_FileObjTable + 0x1ebda) + 5 + y, 0x40, 0, 100, 0x75, 0x442, d2_CurrentWindowId);
 				if (*(char*) ((int) item->obj + 2) == 7) {
-					d2_CreateGuiWindow(item->win2, 0, 100, 0, 1);
+					d2_SetElementValue(item->win2, 0, 100, 0, 1);
 				} else {
-					d2_CreateGuiWindow(item->win2, 0, 100, (int) gm_CalcEntityFavor(*(unsigned short*) owner, *(unsigned short*) item->obj, 1));
+					d2_SetElementValue(item->win2, 0, 100, (int) gm_CalcEntityFavor(*(unsigned short*) owner, *(unsigned short*) item->obj, 1));
 				}
 				d2_SetElementEnabled(item->win2, 1);
 #ifdef REBREW_GOLD

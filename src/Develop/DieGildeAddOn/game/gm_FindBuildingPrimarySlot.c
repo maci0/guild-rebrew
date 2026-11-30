@@ -32,7 +32,8 @@ int __cdecl gm_FindBuildingPrimarySlot(unsigned char* building)
 			if (*slot != 0xffff) {
 				item = *slot & 0x7fff;
 				if (((OBJECT_PROTOTYPE*)lpObjektePROT)[item].kind == 2 && item != 0xfd) {
-					return gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, item);
+					found = gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, item);
+					break;
 				}
 			}
 		}

@@ -1168,3 +1168,33 @@ flags = 16
 run = 20
 textId = 24
 level = 26
+
+[types.entity_defect_word.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
+symbol = "ENTITY_DEFECT_WORD"
+size = 4
+native_size = 4
+extent = "allocation"
+evidence = "Inferred 4-byte entity+2c field/local word view. NativeTL508661..5086ab andDE4f37e1..4f382b use shifts4/8/12/14 andmasksf0/f00/3000/1c000. Packetlength4 offset2c. Bothfullfunction bodiesRELOC419B150instructions. Not an entity allocation claim."
+cflags = "/O2 /Gd"
+source_hash = "42d5f51fd1516c682928e1c677d2b5829a3245099c4a712183c1b1b71a30aa4d"
+headers_hash = "1563d52a801d89199284570c86dfff11f56cc541ced1a6a0756451eb6d9812f6"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.entity_defect_word.GOLDTL.offsets]
+
+[types.entity_defect_word.GOLDDE]
+file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
+symbol = "ENTITY_DEFECT_WORD"
+size = 4
+native_size = 4
+extent = "allocation"
+evidence = "Inferred 4-byte entity+2c field/local word view. NativeDE4f37e1..4f382b andTL508661..5086ab use shifts4/8/12/14 andmasksf0/f00/3000/1c000. Packetlength4 offset2c. Bothfullfunction bodiesRELOC419B150instructions. Not an entity allocation claim."
+cflags = "/O2 /Gd"
+source_hash = "42d5f51fd1516c682928e1c677d2b5829a3245099c4a712183c1b1b71a30aa4d"
+headers_hash = "1563d52a801d89199284570c86dfff11f56cc541ced1a6a0756451eb6d9812f6"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types.entity_defect_word.GOLDDE.offsets]

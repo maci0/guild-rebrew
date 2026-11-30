@@ -36,7 +36,6 @@ void __cdecl d2_InitProdSettingControls(int id, int* out, int* value, int* slots
 	unsigned char* type, int text, Ce800Config cfg, int* handle, int source);
 void __cdecl d2_CreateButtonRow(int a, int b, int* c, int d, int e, int f);
 int __cdecl d2_GetControlValue(int a);
-void __cdecl d2_CreateGuiWindow(int a, int b, int c, int d);
 void __cdecl d2_SetElementEnabled(int a, int b);
 void __cdecl cm_BeginPacketFieldDelta(void* p, unsigned int value);
 void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* value);
@@ -126,7 +125,7 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 							v26 = (unsigned char*) v27 + 4;
 							do {
 								if (v12[v23] != -1) {
-									d2_CreateGuiWindow(v12[v23], 0, 100,
+									d2_SetElementValue(v12[v23], 0, 100,
 										*v26);
 								}
 								v23 += 1;
@@ -184,7 +183,7 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 								v26 = (unsigned char*) v27 + 4;
 								do {
 									if (v12[v23] != -1) {
-										d2_CreateGuiWindow(v12[v23], 0, 100,
+										d2_SetElementValue(v12[v23], 0, 100,
 											*v26);
 									}
 									v23 += 1;
