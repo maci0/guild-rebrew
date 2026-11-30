@@ -775679,9 +775679,8 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDTL]
-source_hash = "b8d4c4fee3572a3b60db4419e7566db0f1aea433d02d173c90cd927c1c094c5b"
-evidence = "native 0x430776..0x43079a (core LEA at 0x430782) is the reviewed fixed-EBX copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep movs), which MSVC6 memcpy never emits; same reviewed inline copy exception as copy_43fa10 (r3-02, .scratch/sol/r3/02/4306b0-asm.txt) Round 5 changed one C line outside the asm block; the copy core is unchanged."
-
+source_hash = "cee50df66526ef0cd10dbcb48d062e5807f24c60ec32f14a00c2c84362fe2ebb"
+evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseCommandline_1st_Pass.GOLD]
 source_hash = "49e812d3c639f28d858b28beee1d5281af75e6a34e522b0964dc2b22b4ace289"

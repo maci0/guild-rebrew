@@ -11723,8 +11723,9 @@ kind = "DATA"
 type = "char[96]"
 size = 96
 section = ".data"
-updated_by = "data"
-updated_at = "2026-11-30T05:18:50+00:00"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:41+00:00"
+status = "EXACT"
 
 ["SERVER.0x10027084".verification]
 status = "EXACT"
@@ -14468,17 +14469,18 @@ kind = "GLOBAL"
 type = "unsigned char[928]"
 size = 928
 section = ".data"
-updated_by = "data"
-updated_at = "2026-11-30T05:16:31+00:00"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:42+00:00"
+status = "EXACT"
 
 ["SERVER.0x1002c050".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1df69dc862509e112bcfb860f6ff2d966e3e5ee883d702851f714c2e958a7b1b"
-definition_hash = "d8d5972e5b619bdc6c205a483cd51cc08ca4e25aac3183e9883c27e0a3cadd24"
+input_hash = "3d1b6ac95e72876fb1a3f5cf2d10cc079d9f63ae54a5dee725abc15f52700033"
+definition_hash = "1af4ce8b3d89b2c81fc77200e18871fa37537c68a2e24fd02e973db04ba172dd"
 built_va = "0x1002c050"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-11-30T05:24:42+00:00"
 
 ["SERVER.0x1002c3f0"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
@@ -15894,8 +15896,9 @@ kind = "DATA"
 type = "int[2720]"
 size = 10880
 section = ".data"
-updated_by = "data"
-updated_at = "2026-11-30T05:18:50+00:00"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:42+00:00"
+status = "EXACT"
 
 ["SERVER.0x1002dde0".verification]
 status = "EXACT"
@@ -16257,8 +16260,9 @@ kind = "GLOBAL"
 type = "unsigned char[780]"
 size = 780
 section = ".data"
-updated_by = "data"
-updated_at = "2026-11-30T05:18:50+00:00"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:42+00:00"
+status = "EXACT"
 
 ["SERVER.0x10030ba0".verification]
 status = "EXACT"
