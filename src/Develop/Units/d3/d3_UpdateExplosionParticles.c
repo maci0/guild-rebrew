@@ -23,9 +23,15 @@ struct track_417bf0 {
 	unsigned int length;
 	char pad24[4];
 	struct key_417bf0* keys;
+#if defined(REBREW_GOLD)
+	char pad2c[0xa4];
+	int count;
+	char padd4[0x10];
+#else
 	char pad2c[0xac];
 	int count;
 	char paddc[8];
+#endif
 	float volume;
 };
 

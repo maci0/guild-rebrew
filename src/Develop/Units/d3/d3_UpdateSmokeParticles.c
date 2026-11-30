@@ -16,14 +16,18 @@ struct key_417f00 {
 	char pad52[2];
 };
 
-// SIZE 0xdc
+/* Partial track view: Gold 0xd4, add-ons 0xdc. Native allocation extent is unknown. */
 struct track_417f00 {
 	float scale;
 	char pad4[0x1c];
 	unsigned int length;
 	char pad24[4];
 	struct key_417f00* keys;
+#if defined(REBREW_GOLD)
+	char pad2c[0xa4];
+#else
 	char pad2c[0xac];
+#endif
 	int count;
 };
 

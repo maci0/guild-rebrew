@@ -3,7 +3,7 @@ int __cdecl cm_ResolveSpecialEntityId(char*, int);
 int __cdecl gm_ResolveEntityById(int*, char**, int*, int);
 int __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
-char* __cdecl fcn_0050d490(char*);
+short* __cdecl gm_ResolveParentEntity(short*);
 int __cdecl gm_CheckInventoryCapacity(int, int, int);
 int __cdecl gm_QueryEntitySum(int, char);
 
@@ -60,7 +60,7 @@ int __cdecl cm_ChkClientSellObjekt(char* request)
 				    *(int*) (request + 0x1f)) {
 				return 1;
 			}
-			obj = (int) fcn_0050d490(record);
+			obj = (int) gm_ResolveParentEntity((short*)record);
 		} else {
 			if (gm_CheckInventoryCapacity(v12, *(unsigned short*) (request + 0x18), *(int*) (request + 0x1f)) <
 			    *(int*) (request + 0x1f)) {

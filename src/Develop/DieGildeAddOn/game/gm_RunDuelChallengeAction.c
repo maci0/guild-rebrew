@@ -1,9 +1,6 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
 
@@ -28,6 +25,7 @@ int __cdecl gm_RunDuelChallengeAction(char* actor, char* request)
 	int found;
 	unsigned short id;
 	int ret;
+	int actor_id;
 
 	ret = 2;
 	if (*(unsigned char*) (actor + 2) != 6 && *(unsigned char*) (actor + 2) != 7) {
@@ -40,16 +38,14 @@ int __cdecl gm_RunDuelChallengeAction(char* actor, char* request)
 		id = gm_RandomMod(9);
 		id += 0x1d6d;
 		memset(rec, 0, sizeof(rec));
-		*(int*) (rec + 8) = *(int*) (actor + 4);
-		*(int*) (rec + 0xc) = *(int*) (actor + 4);
-		*(int*) (rec + 0x58) = *(int*) (actor + 4);
-		*(int*) (rec + 0x28) = gm_GameTime;
-		*(int*) (rec + 0x30) = gm_GameTimeSliceDword;
-		*(int*) (rec + 0x2c) = gm_GameTimeHour;
+		actor_id = *(int*) (actor + 4);
+		*(pos14_7f4c00*) (rec + 0x28) = gm_GameTime;
+		*(int*) (rec + 8) = actor_id;
+		*(int*) (rec + 0xc) = actor_id;
+		*(int*) (rec + 0x58) = actor_id;
 		*(unsigned short*) (rec + 0x60) = id;
 		*(char*) (rec + 4) = 0x47;
 		*(char*) (rec + 0x36) = 2;
-		*(unsigned short*) (rec + 0x34) = gm_GameTimeTailWord;
 		*(unsigned short*) (rec + 0x62) = owner;
 		*(int*) (rec + 0x5c) = *(int*) (found + 4);
 		cm_SendCopyEntityData(rec);

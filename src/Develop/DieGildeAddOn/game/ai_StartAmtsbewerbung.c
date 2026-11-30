@@ -13,8 +13,14 @@ typedef struct Msg {
 extern int __cdecl gm_EstimateEntityDeathAge(char* p);
 extern int __cdecl amt_SelectOfficeCandidates(void* p, int n, void* out);
 extern int __cdecl ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Msg* out);
-extern int __cdecl ai_SelectBestMethod(int kind, unsigned short id, int a3, Msg* b, Msg* a);
+extern int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
 extern unsigned short __cdecl gm_RandomMod(unsigned short n);
+
+#if defined(REBREW_GOLDDE)
+#define AMTSBEWERBUNG_DAY_VA 0x79cca4
+#else
+#define AMTSBEWERBUNG_DAY_VA 0x7f4c04
+#endif
 
 #pragma optimize("y", off)
 
@@ -22,8 +28,8 @@ extern unsigned short __cdecl gm_RandomMod(unsigned short n);
 /* ADDRESS: GOLDDE 0x00485900 */
 int __cdecl ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {
-	Msg b;
 	char items[0x18];
+	Msg b;
 	Msg a;
 	int r;
 	int v;
@@ -61,11 +67,10 @@ int __cdecl ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out
 		if (r) {
 			*out1 = b;
 			*out2 = a;
-			return r;
 		}
-		return 0;
+		return r;
 	}
-	if (*(unsigned short*) 0x7f4c04 < 0xd) {
+	if (*(unsigned short*) AMTSBEWERBUNG_DAY_VA < 0xd) {
 		return 0;
 	}
 	if (*(unsigned char*) (actor + 0x168)) {

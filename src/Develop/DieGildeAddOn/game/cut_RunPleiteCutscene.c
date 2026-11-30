@@ -58,7 +58,11 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	unsigned char flags;
 
 	obj = (void*) gm_LookupEntityRecordById(*(void**) ((char*) arg + 0x34));
+#if defined(REBREW_GOLDDE)
+	mask = *(unsigned int*) 0x79cca4;
+#else
 	mask = *(unsigned int*) 0x7f4c04;
+#endif
 	i = 0;
 	table[0] = 8;
 	table[1] = 0xa;

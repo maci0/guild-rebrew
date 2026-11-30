@@ -18,6 +18,12 @@ void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 #define AHM_ERR_BUSY_STR 0x144a2e0
 #define AHM_ORDER_NAME1_TBL 0x144a7a8
 #define AHM_ORDER_NAME2_TBL 0x144a80c
+#elif defined(REBREW_GOLDDE)
+#define AHM_PLAYER_TBL_0 0x79cd40
+#define AHM_PLAYER_TBL_4 0x79cd44
+#define AHM_ERR_BUSY_STR 0x145a3a0
+#define AHM_ORDER_NAME1_TBL 0x145a868
+#define AHM_ORDER_NAME2_TBL 0x145a8cc
 #else
 #define AHM_PLAYER_TBL_0 0x7f4ca0
 #define AHM_PLAYER_TBL_4 0x7f4ca4
@@ -48,8 +54,10 @@ int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
                 if (r != -1) {
                     int q;
 
-                    while ((q = cm_GetCommandStatus(r)) == 0)
-                        main_RunFrameLoop(q, 0x20007);
+                    do {
+                        q = cm_GetCommandStatus(r);
+                        if (q == 0) main_RunFrameLoop(q, 0x20007);
+                    } while (q == 0);
                 }
                 if (cm_GetCommandStatus(r) == 1) {
                     ahm_ClearDrawSlot((int) order);

@@ -55,6 +55,17 @@ void __cdecl io_ResetInputToCursor(void)
 	io_PollKeyboardInput();
 }
 
+#if defined(REBREW_GOLD)
+#define IO_QUEUED_PENDING_BASE 0x1467488
+#define IO_QUEUED_COORD_BASE 0x1467446
+#elif defined(REBREW_GOLDDE)
+#define IO_QUEUED_PENDING_BASE 0x14738c8
+#define IO_QUEUED_COORD_BASE 0x1473886
+#else
+#define IO_QUEUED_PENDING_BASE 0x14ce9c8
+#define IO_QUEUED_COORD_BASE 0x14ce986
+#endif
+
 /* ADDRESS: GOLDTL 0x00412630 */
 /* ADDRESS: GOLDDE 0x00411160 */
 void __cdecl io_PopQueuedInputState(void)
@@ -75,8 +86,8 @@ void __cdecl io_PopQueuedInputState(void)
 	((int*) &io_ActiveCursorX)[12] = 0;
 	((int*) &io_ActiveCursorX)[15] = 0;
 	for (; i < 32; i++) {
-		if (*(int*) (0x14ce9c8 + i * 0x4c) != 0) {
-			rec = (unsigned char*) (0x14ce986 + i * 0x4c);
+		if (*(int*) (IO_QUEUED_PENDING_BASE + i * 0x4c) != 0) {
+			rec = (unsigned char*) (IO_QUEUED_COORD_BASE + i * 0x4c);
 			*(int*) &g_14ce8cc = *(int*) (rec + 6);
 			*(int*) &g_14ce8d0 = *(int*) (rec + 0xa);
 			*(int*) &g_14ce8d4 = *(int*) (rec + 0xe);
@@ -95,7 +106,7 @@ void __cdecl io_PopQueuedInputState(void)
 			*(short*) &g_14ce8c6 = *(short*) (rec + 0);
 			*(short*) &g_14ce8c8 = *(short*) (rec + 2);
 			*(short*) &g_14ce8ca = *(short*) (rec + 4);
-			*(int*) (0x14ce9c8 + i * 0x4c) = 0;
+			*(int*) (IO_QUEUED_PENDING_BASE + i * 0x4c) = 0;
 			io_PollKeyboardInput();
 			return;
 		}
