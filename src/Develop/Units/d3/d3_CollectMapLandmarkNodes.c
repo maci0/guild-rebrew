@@ -45,7 +45,7 @@ int __cdecl d3_CollectMapLandmarkNodes(char* node, char* entries)
 		if (angle >= 4.319690018892288 && angle < 5.1050882041454315) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1c;
 		}
-		if (angle >= 4.319690018892288 && angle < 5.890486389398575) {
+		if (angle >= *(const double*) 0x6660a0 && angle < *(const double*) 0x666090) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1c;
 		}
 		if (angle >= 5.890486389398575 && angle <= 6.2831854820251465) {

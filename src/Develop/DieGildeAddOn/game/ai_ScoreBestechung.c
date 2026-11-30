@@ -137,10 +137,10 @@ int __cdecl ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, A
 	}
 fallback:
 	gm_GetLawEntry(0x10, rec);
-	if (rec[6] == 0) {
-		return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, resultData, extra);
+	if (rec[6] != 0) {
+		return ai_ComputeActionScore(firstScore, secondScore, idx, actor, rec);
 	}
-	return ai_ComputeActionScore(firstScore, secondScore, idx, actor, rec);
+	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, resultData, extra);
 calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {
@@ -150,13 +150,11 @@ calc:
 
 		}
 		if (method->other_effects[i].value > 0.0f) {
-			if (method->other_effects[i].type == actor->kind) {
-				*secondScore += actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.02f;
-			} else {
-				*secondScore += actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.01f;
-			}
-
+			*secondScore += method->other_effects[i].type == actor->kind
+				? actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.02f
+				: actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.01f;
 		}
+
 	}
 	return 1;
 }

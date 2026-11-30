@@ -2703,7 +2703,8 @@ done:
 	return result;
 cleanup:
 	m_pool_free((void*) &g_stream_pool, stream);
-	return 0;
+	result = 0;
+	goto done;
 }
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
@@ -2718,6 +2719,14 @@ typedef struct {
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } vfs_mode_bits_tl;
+
+#if defined(REBREW_GOLDDE)
+#define VFS_CLIENT_GZIP_MAGIC_1F 0x624ac4
+#define VFS_CLIENT_GZIP_MAGIC_8B 0x624ac8
+#else
+#define VFS_CLIENT_GZIP_MAGIC_1F 0x679e60
+#define VFS_CLIENT_GZIP_MAGIC_8B 0x679e64
+#endif
 
 /* ADDRESS: GOLDTL 0x00430cb0 */
 /* ADDRESS: GOLDDE 0x0042a4c0 */
@@ -2763,7 +2772,7 @@ void* __cdecl vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_f
 		if (mode13 != 0) {
 			if (size <= 10) {
 				mode18 = 0;
-			} else if (buf[0] == *(int*) 0x679e60 && buf[1] == *(int*) 0x679e64) {
+			} else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
 				mode18 = 1;
 				goto inflate_setup;
 			} else {
@@ -2792,8 +2801,8 @@ void* __cdecl vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_f
 		if (size < 0x12) {
 			goto cleanup;
 		}
-		buf[0] = *(unsigned char*) 0x679e60;
-		buf[1] = *(unsigned char*) 0x679e64;
+		buf[0] = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_1F;
+		buf[1] = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_8B;
 		buf[2] = 8;
 		buf[8] = 0;
 		buf[7] = 0;
@@ -2828,7 +2837,8 @@ done:
 	return result;
 cleanup:
 	m_pool_free(vfs_StreamPool, stream);
-	return 0;
+	result = 0;
+	goto done;
 }
 #endif
 /* Client-only (TL client 0x430f70, discarded): calls cb for every file of dir and its subdirectories

@@ -32,10 +32,9 @@ int __cdecl gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow,
 				n = centerRow - r;
 				do {
 					d = i - abs(n);
-					lo = centerColumn - d;
-					hi = centerColumn + d;
-					if (lo < 0) lo = 0;
 					hi = *(int*) (map + 0x20) - 1 < centerColumn + d ? *(int*) (map + 0x20) - 1 : centerColumn + d;
+					lo = centerColumn - d;
+					lo = lo < 0 ? 0 : lo;
 					for (c = lo; c <= hi; c++) {
 						int cell = *(int*) (*(char**) (map + 0x24) + (*(int*) (map + 0x20) * r + c) * 0x1c);
 						if (cell != 0 && cell != 0xd) {

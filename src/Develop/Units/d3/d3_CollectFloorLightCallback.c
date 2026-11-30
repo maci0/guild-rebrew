@@ -1,3 +1,9 @@
+#if defined(REBREW_GOLDDE)
+#define D3_FLOOR_LIGHT_SCALE_BASE 0x661628
+#else
+#define D3_FLOOR_LIGHT_SCALE_BASE 0x6b8308
+#endif
+
 #include <math.h>
 extern const double g_6629c8;
 
@@ -66,40 +72,40 @@ char __cdecl d3_CollectFloorLightCallback(char* node, LightIter* it)
 	if (!(t > 0.0)) {
 		return 1;
 	}
-	scale = sqrt(t) / (*(float*) 0x6b8308 + sc->f60);
+	scale = sqrt(t) / (*(float*) D3_FLOOR_LIGHT_SCALE_BASE + sc->f60);
 	w = sc->width;
 	offset = w * centerY + centerX;
-	if (!(scale > g_6629c8)) {
-		sc->data[offset] |= 0x80;
-		return 1;
-	}
-	r = (int) scale;
-	r2 = (int) (scale * scale + g_6628cc);
-	y0 = centerY - r;
-	if (y0 < 0) {
-		y0 = 0;
-	}
-	y1 = centerY + r;
-	if (y1 > w - 1) {
-		y1 = w - 1;
-	}
-	if (y0 > y1) {
-		return 1;
-	}
-	for (y = y0; y <= y1; y++) {
-		x0 = centerX - r;
-		if (x0 < 0) {
-			x0 = 0;
+	if (scale > g_6629c8) {
+		r = (int) scale;
+		r2 = (int) (scale * scale + g_6628cc);
+		y0 = centerY - r;
+		if (y0 < 0) {
+			y0 = 0;
 		}
-		x1 = centerX + r;
-		if (x1 > sc->width - 1) {
-			x1 = sc->width - 1;
+		y1 = centerY + r;
+		if (y1 > w - 1) {
+			y1 = w - 1;
 		}
-		for (x = x0; x <= x1; x++) {
-			if ((x - centerX) * (x - centerX) + (y - centerY) * (y - centerY) < r2) {
-				sc->data[y * sc->width + x] |= 0x80;
+		if (y0 > y1) {
+			return 1;
+		}
+		for (y = y0; y <= y1; y++) {
+			x0 = centerX - r;
+			if (x0 < 0) {
+				x0 = 0;
+			}
+			x1 = centerX + r;
+			if (x1 > sc->width - 1) {
+				x1 = sc->width - 1;
+			}
+			for (x = x0; x <= x1; x++) {
+				if ((x - centerX) * (x - centerX) + (y - centerY) * (y - centerY) < r2) {
+					sc->data[y * sc->width + x] |= 0x80;
+				}
 			}
 		}
+	} else {
+		sc->data[offset] |= 0x80;
 	}
 	return 1;
 }

@@ -1,3 +1,10 @@
+#if defined(REBREW_GOLDDE)
+#define D2_POPUP_WINDOW_VALUE_ADDRESS 0x00fbb62c
+#else
+#define D2_POPUP_WINDOW_VALUE_ADDRESS 0x010161cc
+#endif
+
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_9ba2e0[0x20];
 extern int d2_CurrentWindowId;
 extern double g_662c38;
@@ -6,11 +13,10 @@ char __cdecl d3_GetObjectScreenRect(int, int*);
 void __cdecl gm_FindOrCreateEntitySlot(int, int);
 int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl gm_GetScaledEntitySkill(int, int, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int);
+int __cdecl gm_GetScaledEntitySkill(char*, int);
+void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 float __cdecl gm_GetEntityHealthRatio(char*);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004cfab0 */
 /* ADDRESS: GOLDDE 0x004bcf90 */
@@ -42,11 +48,11 @@ void __cdecl d2_OpenEntityStatusPopup(int owner, int targetEntity)
 			g_9ba2e0[slot] = d2_CreateWindow(x0, y0, w, h, 0x10);
 			d2_AddElementToWindow(0, 0, 0x7b0, d2_CurrentWindowId);
 			d2_AddElementToWindow(w - 0x18, 0, 0x7b1, d2_CurrentWindowId);
-			*(int*) (0x10161cc + d2_CurrentWindowId * 0x3cc) = 0x54;
-			d2_DrawSegmentedBar(4, 4, gm_GetScaledEntitySkill(targetEntity, 3, 0x4df));
+			*(int*) (D2_POPUP_WINDOW_VALUE_ADDRESS + d2_CurrentWindowId * 0x3cc) = 0x54;
+			d2_DrawSegmentedBar(4, 4, gm_GetScaledEntitySkill((char*) targetEntity, 3), 0x4df);
 			scaledValue = (int) (gm_GetEntityHealthRatio((char*) targetEntity) * 100.0);
 			rectValue = d2_AddWindowValueGauge(0, 0xe, 0x40, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
-			d2_CreateGuiWindow(rectValue, 0, 0x64, scaledValue);
+			d2_SetElementValue(rectValue, 0, 0x64, scaledValue);
 			return;
 		}
 	}
