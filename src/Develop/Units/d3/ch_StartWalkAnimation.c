@@ -20,9 +20,9 @@ extern char ch_SceneDebugSwitch;
 
 void __cdecl d3_RemoveObjectAnimation(char*, char*);
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 void __cdecl d3_RemoveObjectAnim(void*);
 void __cdecl ch_EnsureCharacterMeshes(char*);
-struct anim_409ae0* __cdecl ch_AttachAni(char*, const char*, int);
 void __cdecl m_FreeTracked(void*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 

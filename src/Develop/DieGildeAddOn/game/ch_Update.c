@@ -23,7 +23,6 @@ void __cdecl ch_SelectNearbyPosition(char* src, float* dst);
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
 char* __cdecl ch_CreateAction(char* e, int kind, int a, int b, int c);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-char* __cdecl ch_AttachAni(char* e, char* name, int flag);
 #include "Develop/Units/Error/error_message.h"
 void __cdecl ch_UpdateFades(void);
 

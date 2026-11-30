@@ -1,6 +1,6 @@
 extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void* buffer, int format, ...);
-void __cdecl gm_HandleAbbitte(void* rec, void* ctx);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 /* ADDRESS: GOLDTL 0x004f98e0 */
 /* ADDRESS: GOLDDE 0x004e56c0 */

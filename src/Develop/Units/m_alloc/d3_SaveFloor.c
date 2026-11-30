@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs.h"
 // SIZE 0x60
 typedef struct {
 	char pad0[0x54];
@@ -40,7 +41,6 @@ void __cdecl fcn_004011f0(int, unsigned char);
 #if defined(REBREW_GOLD)
 void __cdecl vfs_WriteCString(int, char*);
 int __cdecl vfs_WriteArray(int, int, int, int);
-void __cdecl vfs_WriteVec4(int, int*);
 void __cdecl vfs_WriteVec3(int, int*);
 
 /* ADDRESS: GOLD 0x0044a770 */
@@ -133,8 +133,6 @@ void __cdecl d3_SaveFloor(int stream, char* model)
 #else
 void __cdecl vfs_WriteCString(void* s, void* str);
 void __cdecl vfs_WriteVec3(void* s, void* v);
-void __cdecl vfs_WriteVec4(void* s, int* v);
-void __cdecl vfs_WriteArray(void* s, int a, int b, void* data);
 
 /* ADDRESS: GOLDTL 0x004469e0 */
 /* ADDRESS: GOLDDE 0x0043e440 */

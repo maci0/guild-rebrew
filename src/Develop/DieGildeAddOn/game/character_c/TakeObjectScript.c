@@ -19,7 +19,6 @@ void __cdecl d3_UpdateObjectLighting(char*);
 #define fcn_0040cfb0 fcn_0040c090
 #endif
 
-void __cdecl d3_SetObjectPosition(void*, float*);
 int __cdecl d3_GetContextIndex(void*);
 void __cdecl ch_EnsureCharacterMeshes(char*);
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);

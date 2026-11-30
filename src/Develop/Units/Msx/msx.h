@@ -23,7 +23,7 @@ extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
 extern CRITICAL_SECTION msx_TrackLock;
 
-void __cdecl msx_GetStreamMsPosition(int handle, void* position);
+int __cdecl msx_GetStreamMsPosition(int streamHandle, int outMsPos);
 void __cdecl msx_PauseStream(int handle, int mode);
 void __cdecl msx_CloseStream(int handle);
 
@@ -73,6 +73,7 @@ int __cdecl msx_GetStreamLengthMs(int streamHandle, int outLengthMs);
 int __cdecl msx_ReleaseAllDrivers(void);
 int* __cdecl sbs_GetFirstRootSample(int dst, int size);
 int __cdecl msx_SetMasterVolume(int* audio, int value);
+char* __cdecl sbs_GetFirstSetSample(char* name, char* dst, int n);
 #endif
 int __cdecl msx_CloseAllWaveDrivers(void);
 int __cdecl msx_RegisterAILShutdown(void);

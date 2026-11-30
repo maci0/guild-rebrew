@@ -50,6 +50,7 @@ extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char gm_EntityIdField[];
 char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
@@ -61,7 +62,6 @@ unsigned short* __cdecl gm_QueryEntities(int container, int count, int arg, int 
 char* __cdecl cm_GetCommandResult(int rc);
 int __cdecl cm_GetCommandStatus(int rc);
 int __cdecl cm_AreQueuedCommandsDone(void);
-int __cdecl cm_FlushCommandQueue(void);
 int __cdecl cm_PollCommandQueue(void);
 int __cdecl cm_ExecCommand(void);
 int __cdecl cm_RequestAllocThemaPredigt(int entity_id, tag7 key);

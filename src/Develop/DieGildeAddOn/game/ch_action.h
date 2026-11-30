@@ -58,5 +58,6 @@ int __cdecl ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy);
 void __cdecl ch_CollectContextCharacters(char* b);
 char* __cdecl ch_QueueWalkToDummy(char* owner, char* e);
 char __cdecl ch_FindWalkableCell(char* map, float* from, float* to, int x, int y, int* outX, int* outY, int maxRows, int flags);
+char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force);
 
 #endif

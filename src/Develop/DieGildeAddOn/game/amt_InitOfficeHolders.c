@@ -6,7 +6,7 @@ void __cdecl amt_CalcOfficeHolderAges(int n, int *out, unsigned char *src);
 void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_EndCommandSync(void);
 int __cdecl cm_AreQueuedCommandsDone(void);
-void __cdecl cm_FlushCommandQueue(void);
+#include "Develop/DieGildeAddOn/command/command.h"
 void __cdecl cm_PollCommandQueue(void);
 void __cdecl fcn_004c4b00(void);
 char *__cdecl cm_GetCommandResult(int h);

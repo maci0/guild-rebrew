@@ -24,7 +24,6 @@ extern float g_6660f4;
 extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_LookupSlot170ByKey(int);
-int __cdecl gm_GetCannonShotEndpoints(char*, void*, int, void*);
 void __cdecl gm_GetArtilleryLimits(char*, int*, int*);
 float __cdecl gm_GetCannonPowerScale(char*);
 int __cdecl d3_CalcParticleSphereMass(float, float, float*);

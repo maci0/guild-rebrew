@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern int gm_GameTime;
@@ -25,7 +26,6 @@ extern void __cdecl gv_SendSpawnEntities(char* record, int value);
 extern void* __cdecl gm_LookupEntityRecordById(int id);
 extern int __cdecl gm_GetSeasonTreasury(char* slot, char mode);
 extern int __cdecl cm_GetCommandStatus(int handle);
-extern void __cdecl cm_FlushCommandQueue(void);
 extern void __cdecl cm_PollCommandQueue(void);
 extern int __cdecl cm_ExecCommand(void);
 extern int __cdecl cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);

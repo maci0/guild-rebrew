@@ -1,4 +1,4 @@
-void __cdecl d3_SpawnCombatFlagObjects();
+#include "Develop/Units/d3/client_scene_loader.h"
 extern char d3_ActiveScene[];
 extern char g_772f08[];
 /* fcn_004d1cf0 — start the worker with the fixed queue geometry. */

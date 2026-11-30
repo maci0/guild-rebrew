@@ -195,6 +195,12 @@ struct Ent;
 char __cdecl d3_ReparentObject(struct Ent* e, struct Ent* parent);
 int __cdecl d3_ApplyGammaRamp(void);
 void __cdecl d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint);
+void __cdecl d3_SetObjectPosition(char* o, int* v);
+#endif
+
+/* Client-only callers; declared in server sources these move server code. */
+#ifndef REBREW_SERVER
+void __cdecl d3snd_StopObjectVoice(char* sound_obj);
 #endif
 
 #endif

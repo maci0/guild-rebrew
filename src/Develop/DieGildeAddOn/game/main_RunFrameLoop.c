@@ -15,6 +15,7 @@ extern int d3_SelectionBoxActive;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 extern int g_14a5544;
@@ -112,7 +113,6 @@ extern void d2_UpdateActionPopupFocus();
 extern void he_RunQueuedActions();
 extern void cm_RequestUpdateGameTime();
 extern int cut_UpdateCutscenes();
-extern void cm_FlushCommandQueue();
 extern void cm_PollCommandQueue();
 extern int cm_ExecCommand();
 extern void ProcessActiveContexts();

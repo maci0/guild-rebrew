@@ -18,8 +18,8 @@ struct anim_406410 {
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
-struct anim_406410* __cdecl ch_AttachAni(char* obj, char* name, int mode);
 void __cdecl d3_SetAnimFrame(int h, struct anim_406410* a, int n);
 int __cdecl ch_FinishAnimation(char* ev);
 int __cdecl d3_GetContextIndex(char* p);

@@ -18,7 +18,7 @@ void __cdecl GetObjectHandle();
 void __cdecl SetNoTextures();
 void __cdecl SetLightSet();
 void __cdecl SetFogSet();
-void __cdecl ecmd_ZoomOnObject();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl CameraFlightEnhanced();
 void __cdecl NewCameraFlight();
 void __cdecl ObjectFlight();

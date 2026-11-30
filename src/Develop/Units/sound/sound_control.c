@@ -8,7 +8,7 @@ void __cdecl SetSoundControlValue(int stream, unsigned int value);
 void __cdecl d3snd_PlaySource(int, int, int, int);
 
 void __cdecl SetSoundControlValue(int stream, unsigned int value);
-void __cdecl d3snd_StopObjectVoice(int, int);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3snd_StopSourceVoice(int);
 
 /* ADDRESS: GOLDTL 0x004c39b0 */

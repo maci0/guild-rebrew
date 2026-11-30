@@ -1,6 +1,6 @@
 
 
-void __cdecl cm_FlushCommandQueue(void);
+#include "Develop/DieGildeAddOn/command/command.h"
 void __cdecl cm_PollCommandQueue(void);
 int __cdecl cm_ExecCommand(void);
 

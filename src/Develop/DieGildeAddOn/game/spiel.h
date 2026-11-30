@@ -88,6 +88,12 @@ void __cdecl d2_RunTheaterInteriorHud(int a);
 void __cdecl d2_RunUpgradeTechTreeHud(int a);
 void __cdecl d2_ShowBuildingTurnSummary(unsigned char* a);
 void __cdecl d2_ShowGebaeudeSaleDialog(char* e);
+int __cdecl ecmd_ZoomOnObject(int* a0, int* a1);
+unsigned int __cdecl gm_ApplyRandomAffliction(unsigned short* objectContext);
+int __cdecl gm_ExecCannonFire(int* a, int flag);
+int __cdecl gm_FindStraftatId(unsigned int key, int start, int* out);
+int __cdecl gm_GetCannonShotEndpoints(char* a, float* pa, char* b, float* pb);
+int __cdecl gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx);
 #endif
 
 #ifndef REBREW_SERVER

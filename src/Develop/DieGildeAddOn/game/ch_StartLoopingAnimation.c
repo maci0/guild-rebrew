@@ -1,7 +1,7 @@
 
 
 
-char* __cdecl ch_AttachAni(char* e, char* name, int flag);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 void __cdecl d3_SetAnimFrame(int h, char* s, int n);
 
 /* ADDRESS: GOLDDE 0x0040b260 */

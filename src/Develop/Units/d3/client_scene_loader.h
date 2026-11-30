@@ -111,4 +111,7 @@ struct Corner* __cdecl d3_TransformBoundsCorners(struct Box* b, float* o, float*
 int __cdecl d3_FreeRenderVertexBuffers(void);
 char __cdecl d3_MatchObjectNameCallback(int a1, int a2);
 int __cdecl d3_ReloadFloorTextureSlot(char* floor, int name, int idx);
+void __cdecl d3_SetHighlightMode(unsigned char a);
+void __cdecl d3_SetTextureRootPath(int path);
+char __cdecl d3_SpawnCombatFlagObjects(char* dummy);
 #endif

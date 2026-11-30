@@ -5,7 +5,7 @@ extern float g_662d78;
 
 void __cdecl d3_NormalizeVector(float* v);
 int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-void __cdecl d3_SetObjectPosition(char* o, float* v);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_SetNodePosition(char* p, float* v);
 
 /* ADDRESS: GOLDTL 0x00405760 */

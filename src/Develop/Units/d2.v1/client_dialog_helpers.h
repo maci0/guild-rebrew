@@ -246,4 +246,5 @@ int __cdecl d2_RunMeisterpruefungDialog(void);
 int __cdecl d2_RunStadtwacheDispatchDialog(int unused, char* param);
 int __cdecl d2_UpdateTutCh2Action110Step(int* msg);
 int __cdecl d2_UpdateTutCh4Cat02Msg10Step(int* ev);
+int __cdecl gm_HandleAbbitte(char* e, char* o);
 #endif /* CLIENT_DIALOG_HELPERS_H */

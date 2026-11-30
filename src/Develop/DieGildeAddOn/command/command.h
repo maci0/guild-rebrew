@@ -29,6 +29,7 @@ void __cdecl cm_RequestSetEntityLevel(int entityId, char level);
 #ifndef REBREW_SERVER
 void* __cdecl gv_PickRandomFieldEntry(unsigned char* e);
 void __cdecl cm_RequestPlayAnimation(int entity_id, int anim_name, char count);
+int __cdecl cm_FlushCommandQueue(void);
 #endif
 
 #endif /* COMMAND_H */

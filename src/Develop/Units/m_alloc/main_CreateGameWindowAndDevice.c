@@ -17,7 +17,7 @@ extern int __cdecl main_IsScreensaverActive(void);
 extern void __cdecl main_SetScreensaverActive(int);
 extern void __cdecl gm_ApplyGameSettings(void);
 extern void __cdecl d3_ApplyGraphicsOptions(void);
-extern void __cdecl d3_SetTextureRootPath(char*);
+#include "Develop/Units/d3/client_scene_loader.h"
 extern int __cdecl d2_Open(HWND, int, int, char*, char*);
 extern void __cdecl d2_InitOverlayState(void);
 extern int __cdecl sprintf(char*, const char*, ...);
