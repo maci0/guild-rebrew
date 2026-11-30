@@ -1,3 +1,13 @@
+#if defined(REBREW_GOLDDE)
+#define TRAINING_ENTITY_LIST 0x78c560
+#define TRAINING_ENTITY_LIST_END 0x78c5e0
+#define TRAINING_HEALTH_FORMAT 0x6562ec
+#else
+#define TRAINING_ENTITY_LIST 0x7e4260
+#define TRAINING_ENTITY_LIST_END 0x7e42e0
+#define TRAINING_HEALTH_FORMAT 0x6ac790
+#endif
+
 #include "Develop/Units/d2.v1/d2_training_rows.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
@@ -44,6 +54,7 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 	int h;
 	int v;
 	int built;
+	int found;
 
 	built = 0;
 	d2_SetForm(dialog, form);
@@ -52,11 +63,14 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 		if (!d2_TrainingRows[i].entity)
 			continue;
 		g_775334++;
-		for (list = (int*) 0x7e4260; (int) list < 0x7e42e0; list++) {
-			if (*list == d2_TrainingRows[i].entity)
+		found = 0;
+		for (list = (int*) TRAINING_ENTITY_LIST; (int) list < TRAINING_ENTITY_LIST_END; list++) {
+			if (d2_TrainingRows[i].entity == *list) {
+				found = 1;
 				break;
+			}
 		}
-		if ((int) list >= 0x7e42e0) {
+		if (!found) {
 			d2_TrainingRows[i].entity = 0;
 			if (d2_TrainingRows[i].portrait_element != -1) {
 				d2_DestroyElement(d2_TrainingRows[i].portrait_element);
@@ -82,7 +96,7 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 			}
 		}
 		d2_CurrentWindowId = d2_TrainingRows[i].window;
-		io_AppendText(0x6ac790, *(unsigned short*) d2_TrainingRows[i].entity,
+		io_AppendText(TRAINING_HEALTH_FORMAT, *(unsigned short*) d2_TrainingRows[i].entity,
 			(int) (gm_GetEntityHealthRatio((char*) d2_TrainingRows[i].entity) * 100.0));
 		io_AppendText(0x16ac);
 		d2_DrawSegmentedBar(0x50, 0x16, *(unsigned char*) (d2_TrainingRows[i].entity + 0x83), 0x4f1);
@@ -112,7 +126,7 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 			item = gm_NextEntityQueryMatch();
 		}
 	}
-	for (list = (int*) 0x7e4260; (int) list < 0x7e42e0; list++) {
+	for (list = (int*) TRAINING_ENTITY_LIST; (int) list < TRAINING_ENTITY_LIST_END; list++) {
 		if (!*list)
 			continue;
 		k = gm_MapEntityToCategorySlot(*(unsigned char*) (*list + 0x165));

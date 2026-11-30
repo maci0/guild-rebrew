@@ -372,6 +372,7 @@ void __cdecl vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, i
 					len += strlen(dir->files[i].name) + 1;
 				}
 				mem = (VFS_FILE*) m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
+				dst = (char*) mem;
 				names = (char*) (mem + dir->count + 1);
 				for (i = 0; i < dir->count; i++) {
 					strcpy(names, dir->files[i].name);
@@ -379,7 +380,6 @@ void __cdecl vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, i
 					names += strlen(dir->files[i].name) + 1;
 				}
 				off = mid * sizeof(VFS_FILE);
-				dst = (char*) mem;
 				src = (char*) dir->files;
 				__asm {
 					mov edi, dst

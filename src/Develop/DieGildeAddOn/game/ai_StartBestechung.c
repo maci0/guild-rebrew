@@ -70,8 +70,7 @@ int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, 
             if (count <= 0) return 0;
             for (i = 0; i < count; i++) {
                 if (list[i] != (unsigned char*)ai_FeudTargetEntity) {
-                    value = gm_CalcEntityFavor(*(unsigned short*)ent, *(unsigned short*)list[i], 1);
-                    if (value < best_value) {
+                    if ((value = gm_CalcEntityFavor(*(unsigned short*)ent, *(unsigned short*)list[i], 1)) < best_value) {
                         best_value = value;
                         best = i;
                     }
@@ -111,8 +110,7 @@ int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, 
     value = (float)strength * flt_0_01;
     if (!(value > 3200.0f)) value = 3200.0f;
     lower = (int)value;
-    value = (float)strength * 0.15f;
-    if (!(value < 160000.0f)) value = 160000.0f;
+    value = ((float)strength * 0.15f < 160000.0f) ? (float)strength * 0.15f : 160000.0f;
     out2->kind = 0x12;
     out2->f1 = 0;
     chosen = (int)(gm_RandomFloat01() * ((int)value - lower) + lower);
