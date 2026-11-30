@@ -26,5 +26,7 @@ extern CH_ACTION_DECLARATION ch_ActionDefinitions[64];
 #ifndef REBREW_SERVER
 unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext);
 #endif
+void __cdecl ch_ExecuteAttachAnimation(char* task);
+void __cdecl ch_RunWalkToRandomDummy(char* ev);
 
 #endif

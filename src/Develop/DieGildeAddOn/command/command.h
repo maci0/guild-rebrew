@@ -13,5 +13,8 @@ extern int __cdecl lb_ExPlayerlist(unsigned int* cmd, unsigned char* result);
 extern int __cdecl lb_ExPlayerReadyStatus(unsigned int* cmd, unsigned char* result);
 extern int __cdecl lb_ExLobbyServerCommand(unsigned int* cmd, int result);
 extern int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg);
+#ifndef REBREW_SERVER
+int __cdecl cm_SendSlotReleaseById(int a1);
+#endif
 
 #endif /* COMMAND_H */

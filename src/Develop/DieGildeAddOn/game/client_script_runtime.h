@@ -22,5 +22,8 @@ int __cdecl GetRndObjectHandle(char** name);
 char* __cdecl RunScript(int* scriptName);
 
 int __cdecl LightCalc(char* p);
+int __cdecl AttachAnim(char** character, char** animation, int* kind);
+int __cdecl CallUserFunctionExtended(int** pp, int** pp2, int** pp3);
+char* __cdecl RunScriptInt2(int* a, int* b, int* c);
 
 #endif

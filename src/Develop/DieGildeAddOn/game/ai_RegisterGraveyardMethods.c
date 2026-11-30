@@ -6,7 +6,6 @@
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int __cdecl ai_StartGraveyardOwner(void);
 int __cdecl ai_StartHandleGrave(void);
-int __cdecl ai_RunHandleGrave(void);
 int __cdecl ai_StartUseSeance(void);
 int __cdecl ai_RunUseSeance(void);
 

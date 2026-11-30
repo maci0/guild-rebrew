@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 extern unsigned short* cut_CombatDefenderEntity;
 
-float* __cdecl cut_GetCombatActionWeights(char*);
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 float __cdecl cut_ScoreCombatUnitMode(void*, unsigned int);
 float __cdecl cut_RandFloat(void);

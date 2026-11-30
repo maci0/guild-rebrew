@@ -42,6 +42,8 @@ typedef struct COMBAT_CUTSCENE_DLG {
 	int owner;
 } COMBAT_CUTSCENE_DLG;
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 int __cdecl cut_GetRandSeed(void);
 void __cdecl cut_SetRandSeed(int);
 Ent* __cdecl gm_LookupEntityRecordById(int);
@@ -56,7 +58,6 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RefreshCombatContextCharacters(void);
 void __cdecl cut_PlaceCombatTeamAtDummies(int*, int);
-void __cdecl cut_RunGfxCutscene(COMBAT_CUTSCENE_DLG*);
 void __cdecl d3_UpdateDaylightPhase(char*);
 void __cdecl d3_BlendSceneLightingPreset(int, int, float, int);
 void __cdecl cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
@@ -64,7 +65,6 @@ void __cdecl cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
 void __cdecl d2_DestroyElement(int);
 void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RunCombatFlightOutro(COMBAT_CUTSCENE_DLG*);
-void __cdecl cut_CleanupCombatScene(COMBAT_CUTSCENE_DLG*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowMessageBox(char*, unsigned int);
 int __cdecl gm_QueryEntities(int, int, int, ...);

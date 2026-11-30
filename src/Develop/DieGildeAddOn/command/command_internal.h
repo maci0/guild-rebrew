@@ -73,4 +73,8 @@ extern int __cdecl gm_RemoveObjectByType(void**, unsigned int);
  * `srand` directly is relocation-masked by `rebrew test`, so the difference
  * hid behind six RELOC passes. */
 extern void __cdecl srv_SeedRandom(unsigned int seed);
+#ifndef REBREW_SERVER
+char* __cdecl cm_WaitForQueuedCommand(char kind, int timeout);
+#endif
+
 #endif /* COMMAND_INTERNAL_H */

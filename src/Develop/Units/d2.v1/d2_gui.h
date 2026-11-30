@@ -164,4 +164,34 @@ int __cdecl d2_ShowTxt(short x, short y, char* text, int win);
 int __cdecl d2_ShowTxt(int x, int y, char* text, int win);
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunBlutracheDialog(char* entity);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_HitTestWindow(int x, int y);
+#endif
+
+void __cdecl d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
+void __cdecl d2_ClearDrawnSpriteSize(void);
+int __cdecl d2_ConfirmEinbruch(int unused, char* e);
+int __cdecl d2_ConfirmUseObjekt(unsigned short* item);
+int __cdecl d2_CreateRenderToSurface(void);
+int __cdecl d2_FindRadioSlotByValue(int a);
+int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out);
+int __cdecl d2_RunPaymentTargetDialog(char* entity);
+int __cdecl d2_RunSpionageDialog(char* rec);
+void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level);
+int __cdecl d2_SelectBetriebsPruefungTarget(int unused, char* e);
+void __cdecl d2_SelectPlauschTarget(void);
+void __cdecl d2_SetHoverTooltip(char* obj, int text_id, char* name);
+
 #endif

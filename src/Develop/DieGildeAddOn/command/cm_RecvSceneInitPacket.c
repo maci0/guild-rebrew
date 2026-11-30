@@ -1,4 +1,4 @@
-char* __cdecl cm_WaitForQueuedCommand(int, int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 void __cdecl d3_InitSceneState(int, int);
 void __cdecl cm_RecycleCommandQueueNode(char*);
 

@@ -3,6 +3,7 @@
  * is compiler-generated from the case labels below. */
 
 #include <windows.h>
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 extern int g_77493c;
 extern char g_774944;
@@ -23,7 +24,6 @@ void __cdecl d3_AcquireBackBuffer(void);
 void __cdecl d2_ClearSurface(int);
 void __cdecl d2_OnLostRenderToSurface(void);
 void __cdecl d2_ResetRenderToSurface(void);
-void __cdecl d2_ReleaseQuadVertexBufferThunk(void);
 void __cdecl d2_RebuildQuadVertexBuffer(void);
 
 #define WM_PRIVATE_7E7 0x7e7

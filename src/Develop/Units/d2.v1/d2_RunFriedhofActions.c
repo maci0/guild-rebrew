@@ -12,6 +12,7 @@ extern int g_14b5794;
 extern int g_14b57e0;
 extern int g_14b56f0;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern int g_14ad100;
 extern int g_14b5734;
 
@@ -24,7 +25,6 @@ void __cdecl d2_RunAlternLassenDialog(int);
 void __cdecl d2_ShowHauntingDialog(int);
 void __cdecl d2_RunRohstoffsuchenDialog(int);
 void __cdecl d2_StartGrabpflege(int);
-void __cdecl d2_OpenFriedhofGehilfenDialog(int);
 void __cdecl d2_RunDeathPactDialog(int);
 void __cdecl d2_RunLiegeplanDialog(int);
 void __cdecl d2_OpenTransportPanel(int);

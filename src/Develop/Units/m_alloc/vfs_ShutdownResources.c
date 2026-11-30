@@ -24,6 +24,7 @@ extern int d2_ZOrderStack;
 extern FILE* g_772564;
 #include "Develop/Units/d2.v1/d2_surface.h"
 #include "Develop/Units/d2.v1/d2_capacity.h"
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern int d2_DirtyRectBuffers;
 extern int d2_RedrawInfo1;
 extern int d2_RedrawInfo2;
@@ -40,7 +41,6 @@ void __cdecl m_FreeTracked(void* p);
 void __cdecl d2_ReleaseSurface(void* o);
 void __cdecl fcn_00477550(void);
 void __cdecl d3_SafeReleaseSceneResource(int a1);
-void __cdecl d2_DestroyQuadVertexBuffer(void);
 void __cdecl d2_ReleaseRenderToSurface(void);
 
 /* Shuts the resource system down: drops the animation tracks, every entry of

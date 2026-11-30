@@ -16,7 +16,7 @@ extern char* g_14abce8;
 
 int __cdecl d2_CheckOwnerBlocked(int);
 void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_SelectBetriebsPruefungTarget(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl sv_ClearObjectSelection(void);

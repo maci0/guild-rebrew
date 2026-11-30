@@ -16,11 +16,11 @@ extern float g_66291c;
 #include <math.h>
 #include <string.h>
 
-extern int __cdecl ch_FindNearbyWalkers(void *, char *);
 extern int __cdecl ch_ReplanBlockedPath(void *, int, char *);
 extern void __cdecl ch_FinishAni(void *);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern void __cdecl ch_BuildWalkPathBuffer(void *);
 extern void __cdecl m_FreeTracked(void *);
 extern void __cdecl d3_SetNodePosition(int, void *);

@@ -20,6 +20,14 @@ void __cdecl ch_AssertValidCharacterSlot(char* p);
 int __cdecl GetRndSubObjectHandle(int* a, char** name);
 int __cdecl KillEmitter(int* allocation);
 int __cdecl SetEmitterDirection(char** a, int* x, int* y, int* z);
+int __cdecl SetEmitterMaxTrigger(char** a, int* c);
+void __cdecl ch_FreeMap(int allocation);
+int __cdecl SetEmitterVelocity(char** obj, int* x, int* y, int* z);
+int __cdecl SetParticlePos(char** a, int* x, int* y, int* z);
+#endif
+
+#ifndef REBREW_SERVER
+char* __cdecl d2_LoadObj(int idx, const char* path);
 #endif
 
 #endif /* M_ALLOC_H */

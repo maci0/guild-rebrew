@@ -1,6 +1,6 @@
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern char g_67d934[];
 
-unsigned int __cdecl d2_ReadBmpDimensions(void*);
 void* __cdecl m_alloc(unsigned int, char*);
 unsigned char __cdecl d2_GetBMPData(void* a0, void* a1, int a3);
 

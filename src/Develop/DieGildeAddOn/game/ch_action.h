@@ -43,4 +43,13 @@ CH_ACTION* __cdecl ch_NewAction(char* e);
 int __cdecl ch_QueueDropObject(char* e, const char* name, const char* name2, int param);
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl ch_FindNearbyWalkers(char* self, char** out);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl ch_RunQueuedAniScript(char* task);
+#endif
+char* __cdecl ch_AttachEntityGfxScript(char* ent, int script_id);
+
 #endif

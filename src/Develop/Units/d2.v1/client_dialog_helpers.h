@@ -164,4 +164,56 @@ int __cdecl ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd,
  * argument is the active player byte. */
 int __cdecl gm_GetSeasonTreasury(short* ent, unsigned char player);
 
+#ifndef REBREW_SERVER
+int __cdecl d2_CheckTutCh5Msg29Node155Gate(int* msg);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ConfirmUeberfall(char* name);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_GetTutCh5SubStep(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_GrantTutorialCh5Reward(int a);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_CheckTutCh4Cat12Action0cGate(int* m);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_PromptDuellAcceptDialog(char* state);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunBeweiseSichtenAltDialog(char* e, char* request);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ConfirmGrabpflege(char* who, char* request);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_DestroyQuadVertexBuffer(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_OpenFriedhofGehilfenDialog(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ReadBmpDimensions(const char* name);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ReleaseQuadVertexBufferThunk(void);
+#endif
+
 #endif /* CLIENT_DIALOG_HELPERS_H */

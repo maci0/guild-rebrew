@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 
 
@@ -22,7 +23,6 @@ void __cdecl d2_InitPlayerBar(int, int);
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_OpenTaschendiebstahlDialog(void);
 
 /* ADDRESS: GOLDDE 0x00592ab0 */
 void __cdecl d2_OpenAngriffDialog(int a)

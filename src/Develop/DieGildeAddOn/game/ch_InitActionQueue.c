@@ -4,6 +4,7 @@ extern char* tp_ch_ActionQueue;
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern int g_1551f40[0x30];
 extern void* g_6b5c5c;
 extern char str_empty[];
@@ -15,12 +16,9 @@ int __cdecl UsingGate();
 int __cdecl ch_TakingObject();
 int __cdecl ch_DroppingObject();
 int __cdecl ch_ExecTurnTowards();
-int __cdecl ch_ExecuteAttachAnimation();
 int __cdecl ch_Move2Universe();
 int __cdecl ch_ExecuteTurn90();
 int __cdecl ch_WalkOnPath();
-int __cdecl ch_WalkOnPath58();
-int __cdecl ch_RunWalkToRandomDummy();
 int __cdecl ch_DequeueIfIdle();
 int __cdecl ch_UpdateFade();
 int __cdecl ch_UpdateWait();

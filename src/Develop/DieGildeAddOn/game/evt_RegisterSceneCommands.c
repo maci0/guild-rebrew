@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl CreateObject();
 void __cdecl CreateObjectGroupAtDummy();
 void __cdecl ecmd_KillObject();
@@ -11,8 +12,6 @@ void __cdecl ecmd_RotateObjectRelative();
 void __cdecl d3_SetSceneLightColor();
 void __cdecl ecmd_ReplaceObject();
 void __cdecl ecmd_LoadScene();
-void __cdecl AttachAnim();
-void __cdecl PreloadAnim();
 void __cdecl AttachAnimLoopedToAll();
 void __cdecl DetachAnimFromAll();
 void __cdecl GetObjectHandle();
@@ -37,7 +36,6 @@ void __cdecl CreateEmitter();
 void __cdecl SetEmitterAmplitude();
 void __cdecl SetEmitterPhasespeed();
 void __cdecl evt_SetEmitterSize();
-void __cdecl SetEmitterVelocity();
 void __cdecl SetEmitterAcceleration();
 void __cdecl SetEmitterRndVelocity();
 void __cdecl SetEmitterPlane();
@@ -49,9 +47,7 @@ void __cdecl SetEmitterRebirthFill();
 void __cdecl SetEmitterTextureMode();
 void __cdecl SetEmitterIsTrigger();
 void __cdecl SetEmitterTriggerOnce();
-void __cdecl SetEmitterMaxTrigger();
 void __cdecl TriggerEmitter();
-void __cdecl SetParticlePos();
 void __cdecl SelectAllTextureSets();
 #if defined(REBREW_GOLD)
 int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);

@@ -49,8 +49,8 @@ extern int g_67d38c;
 extern int g_67d388;
 extern int g_67d374;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_HitTestWindow(int x, int y);
 int __cdecl d2_HitTestRenderableForm(int x, int y);
 
 /* ADDRESS: GOLDTL 0x0046aee0 */

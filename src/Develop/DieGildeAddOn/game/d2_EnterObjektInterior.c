@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_675310, g_67530c, g_774658, g_774650, d2_SuppressOverlay, d3_CameraHorizontalIndex, d3_CameraVerticalStep;
 extern unsigned int g_6a2520;
 void __cdecl sv_ResetSelectionState(void); void __cdecl sv_ClearObjectSelection(void);
@@ -20,12 +21,9 @@ void __cdecl d2_RunFriedhofKapelleMenu(void*);
 void __cdecl d2_RunUpgradeTechTreeHud(void*);
 void __cdecl d2_RunWorkshopBookHud(void*);
 void __cdecl d2_RunWacheInteriorHud(void*);
-void __cdecl d2_RunMineInteriorHud(void*);
-void __cdecl d2_RunGildeInfoHud(void*);
 void __cdecl d2_RunFriedhofInteriorHud(void*);
 void __cdecl d2_RunFriedhofSeanceMenu(void*);
 void __cdecl d2_RunContactMenu(void*);
-void __cdecl d2_RunFortuneTellerHud(void*);
 void __cdecl d2_RunTheaterInteriorHud(void*);
 
 /* Saves the current render/scene state, notifies the game of the incoming

@@ -176,7 +176,6 @@ char __cdecl d3_MoveObjectToScene(void*, void*, void*);
 void __cdecl d3_SetObjectPosition(void*, float*);
 int __cdecl d3_GetContextIndex(void*);
 void __cdecl ch_EnsureCharacterMeshes(char*);
-void __cdecl ch_RunAnimationScript();
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 

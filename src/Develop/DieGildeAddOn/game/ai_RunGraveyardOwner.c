@@ -12,8 +12,6 @@ typedef struct Msg {
 
 
 int __cdecl ai_SendHeimsuchung(char* e, char* home, Msg* m, Msg* out);
-int __cdecl ai_SendNecromancerFog(char* e, char* home, Msg* m, Msg* out);
-int __cdecl ai_RunDeathPact(char* e, char* home, Msg* m, Msg* out);
 
 /* ADDRESS: GOLDTL 0x0048fdd0 */
 /* ADDRESS: GOLDDE 0x0047eca0 */

@@ -40,7 +40,6 @@ void __cdecl d2_UpdateActiveItemSlots(void);
 
 int __cdecl gm_LookupSpecialObject(int);
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_ConfirmUseObjekt(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 int __cdecl d2_ShowModalMessageBox(int, int);

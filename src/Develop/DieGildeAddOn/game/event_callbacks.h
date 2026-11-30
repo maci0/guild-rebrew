@@ -48,4 +48,25 @@ extern char he_EventCallbacks[];
 
 void __cdecl EvtSensenmann(char* e);
 
+#ifndef REBREW_SERVER
+void __cdecl cut_AssignCombatTeamOrders(char* teamActor);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl cut_CollectGroundItem(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl cut_ExitPendingEvtScripts(void);
+#endif
+int __cdecl cut_GetCombatActionWeights(int id);
+void __cdecl cut_HandleProzessEvent(char* context, int* ev);
+void __cdecl cut_RunGfxCutscene(void);
+void __cdecl cut_SkipCombatCutscene(void* p, void* q);
+void __cdecl cut_UpdateCombatSelectionBox(int a0);
+
 #endif

@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
-int __cdecl d2_CreateBitmapElement(int x, int y, int a3, int a4, int a5);
 int __cdecl d2_AddWindowChild(int r, int i);
 
 /* ADDRESS: GOLDTL 0x004692c0 */

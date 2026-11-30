@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ahm_CheckFlag(char*);
-int __cdecl ahm_SetMatchingSlotValue(char*, int);
 int __cdecl ahm_ApplyColorComponent(char*, int);
-int __cdecl ahm_HandleFireCommand(char*, int, char*);
 int __cdecl ahm_SlotClearMatch(char*, int, char*);
 int __cdecl ahm_AllocateEntitySlot(char*, int, char*);
 

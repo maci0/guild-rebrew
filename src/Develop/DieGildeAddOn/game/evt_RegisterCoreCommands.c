@@ -7,7 +7,6 @@ int __cdecl ecmd_PrintFloat();
 int __cdecl ecmd_Rnd();
 int __cdecl GetTime();
 int __cdecl ecmd_RunScriptInt();
-int __cdecl RunScriptInt2();
 int __cdecl RunScriptString();
 int __cdecl StopScript();
 #ifdef REBREW_GOLD
@@ -16,7 +15,6 @@ int __cdecl StopScript();
 int __cdecl ecmd_Sleep();
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl KillLocalScripts();
-int __cdecl CallUserFunctionExtended();
 int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 
 

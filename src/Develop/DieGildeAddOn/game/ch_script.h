@@ -46,4 +46,8 @@ int __cdecl FindInCharacterName(char** a1, int* a2);
 
 void __cdecl ch_RegisterScriptCommands(void);
 
+#ifndef REBREW_SERVER
+void __cdecl ch_RunAnimationScript(char* task);
+#endif
+
 #endif

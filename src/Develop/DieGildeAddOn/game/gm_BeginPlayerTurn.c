@@ -97,7 +97,7 @@ int __cdecl fcn_00509570(void*);
 int __cdecl gm_GetSeason(int*);
 int __cdecl gm_QuerySeason(pos14_7f4c00*);
 void __cdecl gm_UpdateDaylightSchedule(pos14_7f4c00*);
-int __cdecl ahm_DealPlayerPrototypes(void);
+#include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetBackdropResource(int);

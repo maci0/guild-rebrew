@@ -134,4 +134,10 @@ extern char* d3_SceneRootSentinelTail;
 void __cdecl d3_RegisterSceneObject(char* object);
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl FindTableEntryIndex(int value, int* p);
+int __cdecl PreloadAnim(char*** arg1, char** arg2);
+void __cdecl cut_CleanupCombatScene(int dlg);
+#endif
+
 #endif

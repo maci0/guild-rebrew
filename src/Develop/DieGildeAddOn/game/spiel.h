@@ -50,6 +50,16 @@ void __cdecl RunSimUnfall(char* s);
 int __cdecl ahm_UnlockSlotRecipe(char* p, int id);
 int __cdecl FindScript(int* a);
 void __cdecl LoadSampleBank(int* p);
+int __cdecl ai_RunBeatUp(int actor, char* request);
+int __cdecl StopScript(int* p);
+int __cdecl ai_RunAlchemistryItems(char* e, char* p, char* q);
+int __cdecl ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg);
+int __cdecl ai_RunBuergermeisterKerker(char* actor, char* a2, char* target);
+int __cdecl ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry);
+int __cdecl ai_RunDrohen(int actor, int a2, int a3);
+int __cdecl ai_RunErpressen(int a1, int a2, int a3);
+int __cdecl ai_RunMedicusAufsuchen(char* name);
+int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq);
 #endif
 
 #ifndef REBREW_SERVER
@@ -108,6 +118,60 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 
 #ifndef REBREW_SERVER
 int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_SendNecromancerFog(char* actor, char* home, int req, char* plan);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_ShouldAcquitTrial(unsigned short* assessor, char* trial);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_RunEhrerbietung(char* entity, char* action);
+int __cdecl ai_RunDeathPact(char* actor, char* home, int req, char* out);
+int __cdecl ai_RunHandleGrave(int a1, char* p, char* q);
+int __cdecl ai_RunPamphlete(char* a, int b, int c);
+int __cdecl ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, char* actor, int flag, int a6, int a7);
+void __cdecl ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6);
+int __cdecl ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx, char* entity, int extraA, int extraB, int extraC);
+void __cdecl ai_ScoreVerpruegeln(unsigned int* outFirst, unsigned int* outSecond, unsigned int methodIndex, unsigned char* entity, unsigned int extra1, unsigned int extra2, unsigned int extra3);
+void __cdecl ai_SendAction0x8f(char* e);
+int __cdecl ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
+void __cdecl ai_StartGrabpflege(char* obj);
+int __cdecl ai_StartUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut);
+int __cdecl ai_StartZunftAufruhr(int a1, char* e, int a3, char* out);
+void __cdecl ai_UpdateEntityDrives(char* e);
+int __cdecl aip_ExecPamphlet(char* actor, int a2, char* x);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_OpenStraftatAccusePicker(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunTutorialOfficeStep(int action);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_OpenShopTradePanel(void* p);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int level);
+void __cdecl d2_RunFortuneTellerHud(int a);
+void __cdecl d2_RunFriedhofUpgradeWorkerDialog(char* who);
+void __cdecl d2_RunGildeInfoHud(int a);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunBuergerrechtDialog(char* p);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunMineInteriorHud(int a);
+void __cdecl d2_RunSeanceAction(char* e);
 #endif
 
 #endif
