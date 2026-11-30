@@ -12,5 +12,6 @@ extern HEAD_SET g_690648[35];
 extern HEAD_SET g_690f98[35];
 extern HEAD_SET gm_MaleHeadSets[95];
 extern HEAD_SET gm_FemaleHeadSets[95];
+extern HEAD_SET g_SpyHeadSets[3];
 
 #endif

@@ -10,6 +10,16 @@ typedef struct {
 	char active;
 	char pad113;
 } IdGroup;
-// SIZE 0x114
+/* Size 0x114. */
+extern IdGroup msx_LocationTrackGroups[26];
+
+typedef struct MSX_LOCATION_TRACK_MAP {
+    int kind;
+    int owner;
+    int season;
+    char names[6][0x60];
+} MSX_LOCATION_TRACK_MAP;
+
+extern MSX_LOCATION_TRACK_MAP g_6819b8[45];
 
 #endif

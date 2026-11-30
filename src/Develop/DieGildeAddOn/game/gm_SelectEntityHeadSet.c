@@ -53,7 +53,7 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 		return (HEAD_SET*) (entOff + 0x99ed60);
 	}
 	if (*(char*) (entOff + 0x7f4ca2) == 0x11) {
-		return (HEAD_SET*) ((unsigned short) gm_RandomMod(3) * 0x44 + 0x6960a8);
+		return &g_SpyHeadSets[(unsigned short) gm_RandomMod(3)];
 	}
 	if (roleId) {
 		if (*(char*) (entOff + 0x7f4ca9)) {

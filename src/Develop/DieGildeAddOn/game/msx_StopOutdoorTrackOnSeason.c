@@ -23,7 +23,6 @@ extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern unsigned char* lpGebaeudePROT;
 extern pos14_7f4c00 gm_GameTime;
-extern IdGroup msx_LocationTrackGroups[];
 
 int __cdecl msx_FindActiveGroup(void);
 int __cdecl msx_FindGroupByKey(int);

@@ -1,3 +1,5 @@
+#include "client_game_tables.h"
+#include "Develop/Units/Msx/id_group.h"
 #include "client_table_names.h"
 #include "g_68e020.h"
 #include "g_680bd0.h"
@@ -1215,4 +1217,175 @@ BuildingMotionSet g_699b18[19] = {
 	{0, {
 		"bewegung/dreh_90_links", "bewegung/dreh_90_rechts", "bewegung/gehen"
 	}},
+};
+
+/* ADDRESS: GOLDTL 0x006819b8 */
+/* ADDRESS: GOLD 0x00602d50 */
+/* ADDRESS: GOLDDE 0x0062c008 */
+MSX_LOCATION_TRACK_MAP g_6819b8[45] = {
+	{7, 0, -1, {"cd1\\LichtUndGnade.mp3", "cd1\\Moenchsgesang.mp3", "cd1\\Sakral.mp3", "cd2\\AmKuehlenGrabe.mp3"}},
+	{2, 23, -1, {"cd1\\AufDemBall.mp3"}},
+	{2, 20, -1, {"cd1\\FinsterePlaene.mp3", "cd1\\RuestetEuch.mp3", "cd1\\FinstererPriester.mp3"}},
+	{2, 19, -1, {"cd1\\Rittersleut.mp3", "cd1\\Burgfraeulein.mp3"}},
+	{2, 21, -1, {"cd2\\DerSeuchenzug.mp3", "cd1\\ImDunklenTann.mp3"}},
+	{2, 24, -1, {"cd1\\AufDemBall.mp3"}},
+	{2, 22, -1, {"cd1\\finsterePlaene.mp3"}},
+	{22, 0, -1, {"cd1\\AufspielZumTanz.mp3", "cd1\\ZurSommerzeit.mp3", "cd2\\KraeuterUndPhiolen.mp3"}},
+	{19, 0, -1, {"cd1\\RuestetEuch.mp3", "cd1\\ImDunklenTann.mp3", "cd1\\Flucht.mp3", "cd1\\Rittersleut.mp3"}},
+	{4, 0, -1, {"cd1\\FinsterePlaene.mp3", "cd1\\Flucht.mp3", "cd2\\ImKerker.mp3", "cd1\\Hungerlohn.mp3"}},
+	{16, 0, -1, {"cd1\\FinsterePlaene.mp3", "cd1\\flucht.mp3", "cd1\\Hungerlohn.mp3", "cd1\\ImDunklenTann.mp3"}},
+	{11, 0, -1, {"cd1\\BeiDerQuelle.mp3", "cd1\\ImDunklenTann.mp3"}},
+	{13, 0, 2, {"cd1\\Immerkalt.mp3"}},
+	{13, 0, 3, {"cd1\\Immerkalt.mp3"}},
+	{13, 0, -1, {"cd1\\Hungerlohn.mp3"}},
+	{12, 0, 2, {"cd1\\Immerkalt.mp3"}},
+	{12, 0, 3, {"cd1\\Immerkalt.mp3"}},
+	{12, 0, -1, {"cd1\\Hungerlohn.mp3"}},
+	{28, 0, -1, {""}},
+	{14, 0, -1, {"cd2\\DasParfuem.mp3", "cd2\\DerFernhaendler.mp3", "cd2\\KraeuterUndPhiolen.mp3"}},
+	{8, 0, -1, {"cd2\\KraeuterUndPhiolen.mp3", "cd2\\DasParfuem.mp3", "cd2\\DerFernhaendler.mp3"}},
+	{6, 0, -1, {"cd2\\ArmerDelinquent.mp3", "cd2\\ImKerker.mp3"}},
+	{18, 0, -1, {"cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{18, 0, 2, {"cd1\\ImmerKalt.mp3", "cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{18, 0, 3, {"cd1\\ImmerKalt.mp3", "cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{20, 0, -1, {"cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{20, 0, 2, {"cd1\\ImmerKalt.mp3", "cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{20, 0, 3, {"cd1\\ImmerKalt.mp3", "cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{21, 0, -1, {"cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{21, 0, 2, {"cd1\\ImmerKalt.mp3", "cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{21, 0, 3, {"cd1\\ImmerKalt.mp3", "cd1\\DieTaeglichMueh.mp3", "cd1\\Hungerlohn.mp3", "cd2\\AufDemMarkt.mp3"}},
+	{5, 0, -1, {"cd2\\DerFernhaendler.mp3", "cd2\\ZumGutenEnd.mp3", "cd1\\mauerundtor.mp3"}},
+	{9, 0, -1, {"cd2\\DerFernhaendler.mp3", "cd2\\ZumGutenEnd.mp3", "cd1\\mauerundtor.mp3"}},
+	{15, 0, -1, {"cd1\\AufDemBall.mp3", "cd2\\Hochzeit.mp3", "cd1\\mauerundtor.mp3"}},
+	{23, 0, -1, {"cd1\\AufDemBall.mp3", "cd2\\Hochzeit.mp3"}},
+	{24, 0, -1, {"cd1\\AufDemBall.mp3", "cd2\\Hochzeit.mp3"}},
+	{25, 0, -1, {"cd1\\AufDemBall.mp3", "cd2\\Hochzeit.mp3"}},
+	{26, 0, -1, {"cd1\\AufDemBall.mp3", "cd2\\Hochzeit.mp3"}},
+	{29, 0, -1, {"CD3\\DuestresGemaeuer.mp3", "CD3\\DunkleMondesnacht.mp3", "CD2\\AmKuehlenGrabe.mp3", "CD1\\FinstrerPriester.mp3", "CD3\\Grabesklang.mp3", "CD2\\DerSeuchenzug.mp3"}},
+	{31, 0, -1, {"CD3\\DerStolzenTraum.mp3", "CD3\\Vagabundentanz.mp3", "CD3\\SchmerzlichErinnerung.mp3", "CD1\\ImDunklenTann.mp3", "CD1\\BeiDerQuelle.mp3", "CD1\\AufspielZumTanz.mp3"}},
+	{32, 0, -1, {"CD3\\MitFlinkemStich.mp3", "CD3\\Medley.mp3", "CD2\\DasParfum.mp3", "CD2\\DerFernhaendler.mp3", "CD2\\Hochzeit.mp3", "CD1\\AufDemBall.mp3"}},
+	{30, 587, -1, {"CD2\\ZumGutenEnd.mp3", "cd2\\DasParfuem.mp3", "cd2\\KraeuterUndPhiolen.mp3", "CD2\\DerFernhaendler.mp3"}},
+	{30, 598, -1, {"CD3\\BurgUndFeste.mp3", "CD3\\Heldenglanz.mp3", "CD2\\Krieg.mp3", "CD2\\Satisfaktion.mp3", "CD1\\AufDenStrassen.mp3", "CD1\\FinsterePlaene.mp3"}},
+	{30, 614, -1, {"CD2\\ArmerDelinquent.mp3", "CD2\\DerSeuchenzug.mp3", "CD1\\FinstererPriester.mp3", "CD1\\FinsterePlaene.mp3", "CD1\\AufDemBall.mp3", "CD3\\Heldenglanz.mp3"}},
+	{0, 0, -1, {""}},
+};
+
+/* ADDRESS: GOLDTL 0x00688118 */
+/* ADDRESS: GOLD 0x006094b0 */
+/* ADDRESS: GOLDDE 0x00632768 */
+IdGroup msx_LocationTrackGroups[26] = {
+	{{7, 0, 0, 0}, "", -20, 0, 0},
+	{{2, 0, 0, 0}, "", -20, 0, 0},
+	{{22, 0, 0, 0}, "", -20, 0, 0},
+	{{19, 0, 0, 0}, "", -20, 0, 0},
+	{{4, 0, 0, 0}, "", -20, 0, 0},
+	{{16, 0, 0, 0}, "", -20, 0, 0},
+	{{11, 0, 0, 0}, "", -20, 0, 0},
+	{{13, 0, 0, 0}, "", -20, 0, 0},
+	{{12, 0, 0, 0}, "", -20, 0, 0},
+	{{28, 0, 0, 0}, "", -20, 0, 0},
+	{{14, 8, 0, 0}, "", -20, 0, 0},
+	{{6, 0, 0, 0}, "", -20, 0, 0},
+	{{18, 20, 21, 0}, "", -20, 0, 0},
+	{{5, 0, 0, 0}, "", -20, 0, 0},
+	{{9, 0, 0, 0}, "", -20, 0, 0},
+	{{15, 0, 0, 0}, "", -20, 0, 0},
+	{{23, 0, 0, 0}, "", -20, 0, 0},
+	{{24, 0, 0, 0}, "", -20, 0, 0},
+	{{25, 0, 0, 0}, "", -20, 0, 0},
+	{{26, 0, 0, 0}, "", -20, 0, 0},
+	{{29, 0, 0, 0}, "", -20, 0, 0},
+	{{31, 0, 0, 0}, "", -20, 0, 0},
+	{{32, 0, 0, 0}, "", -20, 0, 0},
+	{{30, 0, 0, 0}, "", -20, 0, 0},
+	{{9876, 0, 0, 0}, "", -20, 0, 0},
+	{{0, 0, 0, 0}, "", 0, 0, 0},
+};
+
+/* ADDRESS: GOLDTL 0x006aa0b0 */
+/* ADDRESS: GOLD 0x0062afa0 */
+/* ADDRESS: GOLDDE 0x00654258 */
+BuildingHours g_6aa0b0[19] = {
+	{5, 9, 20, 0},
+	{6, 7, 22, 0},
+	{8, 9, 20, 0},
+	{9, 9, 20, 0},
+	{14, 9, 20, 0},
+	{15, 6, 22, 0},
+	{18, 9, 20, 0},
+	{19, 9, 20, 0},
+	{20, 9, 20, 0},
+	{21, 9, 20, 0},
+	{22, 12, 23, 0},
+	{23, 7, 22, 0},
+	{24, 7, 22, 0},
+	{25, 7, 22, 0},
+	{26, 7, 22, 0},
+	{32, 9, 20, 0},
+	{31, 9, 20, 0},
+	{29, 9, 20, 0},
+	{0, 0, 0, 0},
+};
+
+/* ADDRESS: GOLDTL 0x006960a8 */
+/* ADDRESS: GOLD 0x00617378 */
+/* ADDRESS: GOLDDE 0x00640628 */
+HEAD_SET g_SpyHeadSets[3] = {
+	{0, "spion_MEDIUM", {255, 255, 255, 255}},
+	{0, "spion2_MEDIUM", {255, 255, 255, 255}},
+	{0, "spion2_MEDIUM", {255, 255, 255, 255}},
+};
+
+/* ADDRESS: GOLDTL 0x00696540 */
+/* ADDRESS: GOLD 0x00617810 */
+/* ADDRESS: GOLDDE 0x00640ac0 */
+float g_696540[4] = {
+	8.0f,
+	7.0f,
+	8.0f,
+	9.0f,
+};
+
+/* ADDRESS: GOLDTL 0x00696550 */
+/* ADDRESS: GOLD 0x00617820 */
+/* ADDRESS: GOLDDE 0x00640ad0 */
+float g_696550[4] = {
+	20.0f,
+	21.0f,
+	20.0f,
+	19.0f,
+};
+
+/* ADDRESS: GOLDTL 0x00696560 */
+/* ADDRESS: GOLD 0x00617830 */
+/* ADDRESS: GOLDDE 0x00640ae0 */
+SeasonKindRecord g_696560[10] = {
+	{0, 0.0f, 0x1},
+	{1, 40.0f, 0x10},
+	{2, 15.0f, 0x10},
+	{3, 20.0f, 0x10},
+	{4, 10.0f, 0x4},
+	{5, 0.0f, 0x8},
+	{6, 8.0f, 0x8},
+	{7, 5.0f, 0x8},
+	{8, 3.0f, 0x4},
+	{9, 12.0f, 0x10},
+};
+
+/* ADDRESS: GOLDTL 0x006a2528 */
+/* ADDRESS: GOLD 0x006237d8 */
+/* ADDRESS: GOLDDE 0x0064ca60 */
+CameraPreset g_6a2528[3] = {
+	{1200.0f, -0.9f},
+	{650.0f, -0.4712389f},
+	{190.0f, -0.10471976f},
+};
+
+/* ADDRESS: GOLDTL 0x006a2540 */
+/* ADDRESS: GOLD 0x006237f0 */
+/* ADDRESS: GOLDDE 0x0064ca78 */
+CameraPreset g_6a2540[3] = {
+	{1200.0f, -0.9f},
+	{1800.0f, -1.0821041f},
+	{2400.0f, -1.0471976f},
 };

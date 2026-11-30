@@ -775450,9 +775450,8 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 
 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_SelectOfficeCandidates.GOLD]
-source_hash = "0643aec48a0483a976bc706d853423c20f8a6ab87db87f321e47524b9f97ea12"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4e717e. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
+source_hash = "98e1b4e87a56570d1dc787cfe568ecffff01077c12800b0cdd0eb1ab8e31b409"
+evidence = "GOLD 0x4e717e..0x4e7197 uses the reviewed fixed EBX count and LEA(3*EDI)&3 alignment, followed by REP STOSB, STOSD and STOSB passes. This matches the original assembly family documented in Goal108 and docs/assembly-audit.md. The office-role alias changes only C operands outside the core."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_ValidateActionLinks.c".ch_ValidateActionLinks.GOLD]
 source_hash = "b1e820b92d76ffe2347fcba381909c1737f29102bbb5119137f41a892d57807c"

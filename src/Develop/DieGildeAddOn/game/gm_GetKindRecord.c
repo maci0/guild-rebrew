@@ -1,17 +1,7 @@
-
-
-
-typedef struct {
-	int a;
-	int b;
-	int c;
-} Rec12;
-// SIZE 0xc
-
-extern Rec12 g_696560[];
+#include "client_game_tables.h"
 
 /* ADDRESS: GOLDDE 0x004f33a0 */
-int __cdecl gm_GetKindRecord(int idx, Rec12* out)
+int __cdecl gm_GetKindRecord(int idx, SeasonKindRecord* out)
 {
 	if (idx >= 10) {
 		*out = g_696560[0];

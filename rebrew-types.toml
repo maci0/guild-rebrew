@@ -948,9 +948,9 @@ symbol = "HEAD_SET"
 size = 68
 native_size = 68
 extent = "stride"
-evidence = "GOLDTL 0x6918e8 and 0x693228: 0x44 stride and 0x5f loop bound in gm_FindOrAllocHeadSet."
+evidence = "GOLDTL 0x6918e8 and 0x693228: 0x44 stride and 0x5f loop bound in gm_FindOrAllocHeadSet. gm_SelectEntityHeadSet selects one of three more records at 0x6960a8."
 cflags = "/O2 /Gd"
-source_hash = "6c3f01d1c963007dcce6f74873f336cbeb8ca7dd084dda98750ec80fbf5ae932"
+source_hash = "4e1f77975905310c22e8ab3c11da9d58862b2c61acef3ead5c36fc48fc04fc94"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -959,7 +959,6 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 key = 0
 name = 4
 head = 52
-
 [types.mission_spec_record.GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/g_680bd0.h"
 symbol = "Entry680bd0"
@@ -1010,3 +1009,94 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 [types.building_motion_record.GOLDTL.offsets]
 key = 0
 names = 4
+
+[types.location_track_map.GOLDTL]
+file = "src/Develop/Units/Msx/id_group.h"
+symbol = "MSX_LOCATION_TRACK_MAP"
+size = 588
+native_size = 588
+extent = "stride"
+evidence = "GOLDTL 0x6819b8: msx_StartLocationTrack walks 0x24c bytes per row through the zero-kind terminator. It reads owner, season and six 0x60-byte track names."
+cflags = "/O2 /Gd"
+source_hash = "73bedd5f4478c2abdbdb3edb759f27c4e5d66664ae5e43e6c987f17c3d92fd5b"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.location_track_map.GOLDTL.offsets]
+kind = 0
+owner = 4
+season = 8
+names = 12
+
+[types.location_track_group.GOLDTL]
+file = "src/Develop/Units/Msx/id_group.h"
+symbol = "IdGroup"
+size = 276
+native_size = 276
+extent = "stride"
+evidence = "GOLDTL 0x688118: msx_FindActiveGroup uses a 0x114 stride and reads the active byte at 0x112 until the zero-ID row."
+cflags = "/O2 /Gd"
+source_hash = "73bedd5f4478c2abdbdb3edb759f27c4e5d66664ae5e43e6c987f17c3d92fd5b"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.location_track_group.GOLDTL.offsets]
+ids = 0
+name = 16
+score = 272
+active = 274
+
+[types.building_opening_hours.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
+symbol = "BuildingHours"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "GOLDTL 0x6aa0b0: gm_IsGebaeudeOpen searches 8-byte category rows until key 0 and compares the two hour bytes."
+cflags = "/O2 /Gd"
+source_hash = "d3812994eb0b9509c2243023affaf5b6f90d6628e75862a1b4799d5b10e08ef6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.building_opening_hours.GOLDTL.offsets]
+key = 0
+lo = 4
+hi = 5
+
+[types.season_kind_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
+symbol = "SeasonKindRecord"
+size = 12
+native_size = 12
+extent = "stride"
+evidence = "GOLDTL 0x696560: gm_GetKindRecord selects among ten 12-byte records and copies the complete record."
+cflags = "/O2 /Gd"
+source_hash = "d3812994eb0b9509c2243023affaf5b6f90d6628e75862a1b4799d5b10e08ef6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.season_kind_record.GOLDTL.offsets]
+kind = 0
+value = 4
+flags = 8
+
+[types.camera_preset.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
+symbol = "CameraPreset"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "GOLDTL 0x6a2528 and 0x6a2540: d3_ApplyGraphicsOptions copies one 8-byte pair from each three-row preset table."
+cflags = "/O2 /Gd"
+source_hash = "d3812994eb0b9509c2243023affaf5b6f90d6628e75862a1b4799d5b10e08ef6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.camera_preset.GOLDTL.offsets]
+height = 0
+angle = 4

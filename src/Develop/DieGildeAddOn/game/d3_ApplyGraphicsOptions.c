@@ -1,3 +1,4 @@
+#include "client_game_tables.h"
 
 
 typedef struct Flags215 {
@@ -14,12 +15,6 @@ typedef struct Node {
 	void* owner;
 } Node;
 // SIZE 0x8c
-
-typedef struct Pair {
-	int a;
-	int b;
-} Pair;
-// SIZE 0x8
 
 extern int d3_GfxDetails;
 extern unsigned char g_776665;
@@ -42,8 +37,6 @@ extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern float g_67a964;
 extern char d3_Universes[];
-extern Pair g_6a2528[];
-extern Pair g_6a2540[];
 extern char gm_InWorldHud;
 extern float g_774694;
 extern unsigned char g_6b8304;
@@ -110,8 +103,8 @@ void __cdecl d3_ApplyGraphicsOptions(void)
 		}
 	}
 	ch_SetLowPolyMode(g_77666b);
-	(*(Pair*)&g_6a2558) = g_6a2528[g_776669];
-	(*(Pair*)&g_6a2560) = g_6a2540[g_776669];
+	(*(CameraPreset*)&g_6a2558) = g_6a2528[g_776669];
+	(*(CameraPreset*)&g_6a2560) = g_6a2540[g_776669];
 	if ((*(unsigned char*)&gm_InWorldHud)) {
 		d3_SetCameraHeightFraction((*(int*)&g_774694));
 	}

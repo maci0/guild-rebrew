@@ -1,3 +1,4 @@
+#include "client_game_tables.h"
 extern char* lpObjektePROT;
 extern int g_7798a0;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -196,8 +197,8 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			state = 0;
 			idx = gm_GetSeason((int*) 0x7f4c00);
 			key = *(int*) 0x7f4c04 & 0xffff;
-			if ((float) key >= *(float*) (idx * 4 + 0x696540)
-			    && (float) key < *(float*) (idx * 4 + 0x696550)) {
+			if ((float) key >= *(float*) (idx * 4 + (int) g_696540)
+			    && (float) key < *(float*) (idx * 4 + (int) g_696550)) {
 				if (*found == 4 && *(int*) (found + 0xc8) == 0) {
 					state = 0x4fc;
 				} else if (*found == 4) {
