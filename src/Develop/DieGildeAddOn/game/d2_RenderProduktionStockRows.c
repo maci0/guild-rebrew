@@ -98,31 +98,30 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 	}
 
 	for (i = 0; i < rowCount; i++) {
-		row = g_row(i);
 		delta = 0;
 		pick = 0;
-		if (g_row_handle(row) < 0) {
-			idx = d2_CreateChildWindow(g_row_arg0(row), g_row_arg1(row), 0xcd, 0x57, 0x10,
+		if (g_row_handle(g_row(i)) < 0) {
+			idx = d2_CreateChildWindow(g_row_arg0(g_row(i)), g_row_arg1(g_row(i)), 0xcd, 0x57, 0x10,
 			                   d2_CurrentWindowId);
-			g_row_handle(row) = idx;
+			g_row_handle(g_row(i)) = idx;
 			*(int*) (idx * 0x3cc + 0x10161cc) = 0x54;
 			d2_AddElementToWindow(0, 0, 0x74c, idx);
-			g_row_sub(row) = d2_AddElementToWindow(0xd, 5, g_row_type(row) + 0xdf,
-			                              g_row_handle(row));
+			g_row_sub(g_row(i)) = d2_AddElementToWindow(0xd, 5, g_row_type(g_row(i)) + 0xdf,
+			                              g_row_handle(g_row(i)));
 			key = 0x26;
 			delta = 0x11;
-			slot = row + 0x3c;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_05c = 1;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_1e8 = -1;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_1ec = -1;
+			slot = g_row(i) + 0x3c;
+			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_05c = 1;
+			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1e8 = -1;
+			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1ec = -1;
 			do {
 				if (*(int*) (slot - 0x38)) {
 					*(int*) slot = d2_AddWindowImage(delta, 0x3a,
 					                            *(int*) (slot - 0x38) + 0xdf,
-					                            g_row_handle(row), -2);
+					                            g_row_handle(g_row(i)), -2);
 					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_05c = 1;
 					d2_SetElementFont(*(int*) slot, 0x54);
-					_itoa(g_id_field(row, key), numbuf, 10);
+					_itoa(g_id_field(g_row(i), key), numbuf, 10);
 					d2_SetControlText(*(int*) slot, (int) numbuf);
 					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1dc = -8;
 					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e0 = 6;
@@ -133,15 +132,15 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 				slot += 4;
 				delta += 0x31;
 			} while (key < 0x2e);
-			idx = d2_CreateChildWindow(0x43, 4, 0x88, 0x32, 0x10, g_row_handle(row));
-			g_row_last(row) = idx;
+			idx = d2_CreateChildWindow(0x43, 4, 0x88, 0x32, 0x10, g_row_handle(g_row(i)));
+			g_row_last(g_row(i)) = idx;
 			*(int*) (idx * 0x3cc + 0x10161cc) = 0x54;
 		}
 
 		key = 0x26;
 		status = 0;
 		cnt = 0;
-		slot = row + 0x3c;
+		slot = g_row(i) + 0x3c;
 		do {
 			if (*(int*) (slot - 0x38)) {
 				for (idx = 0; idx < stock.n; idx++) {
@@ -150,7 +149,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 					}
 				}
 				if (idx < stock.n) {
-					if ((int) g_id_field(row, key) <= stock.vals[idx]) {
+					if ((int) g_id_field(g_row(i), key) <= stock.vals[idx]) {
 						*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74d;
 						pick = delta;
 					} else {
@@ -158,14 +157,14 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 						if (status <= 1) {
 							status = 1;
 						}
-						delta = (unsigned int) g_id_field(row, key) - stock.vals[idx];
+						delta = (unsigned int) g_id_field(g_row(i), key) - stock.vals[idx];
 						pick = delta;
 					}
 				} else {
 					status = 2;
 					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74f;
-					if (g_row_sel(row) == cnt) {
-						delta = (unsigned int) g_id_field(row, key);
+					if (g_row_sel(g_row(i)) == cnt) {
+						delta = (unsigned int) g_id_field(g_row(i), key);
 						pick = delta;
 					}
 				}
@@ -174,11 +173,11 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			cnt++;
 			slot += 4;
 		} while (key < 0x2e);
-		*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_1e4 = status + 0x750;
+		*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1e4 = status + 0x750;
 
 		found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (ent + 1));
 		while (found != 0) {
-			if ((unsigned int) *(unsigned short*) (found + 0xac) == (unsigned int) g_row_type(row)) {
+			if ((unsigned int) *(unsigned short*) (found + 0xac) == (unsigned int) g_row_type(g_row(i))) {
 				break;
 			}
 			found = he_fn_Handlung();
@@ -186,7 +185,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 		if (found == 0) {
 			found = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (ent + 1));
 			while (found != 0) {
-				if ((unsigned int) *(unsigned short*) (found + 0xac) == (unsigned int) g_row_type(row)) {
+				if ((unsigned int) *(unsigned short*) (found + 0xac) == (unsigned int) g_row_type(g_row(i))) {
 					break;
 				}
 				found = he_fn_Handlung();
@@ -213,34 +212,34 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 					state = 0x50c;
 				}
 			}
-			if (g_row_extra(row) >= 0
-			    && *(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_extra(row)].value_008 != state) {
-				d2_DestroyElement(g_row_extra(row));
-				g_row_extra(row) = -1;
+			if (g_row_extra(g_row(i)) >= 0
+			    && *(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_extra(g_row(i))].value_008 != state) {
+				d2_DestroyElement(g_row_extra(g_row(i)));
+				g_row_extra(g_row(i)) = -1;
 			}
-			if (g_row_extra(row) <= -1) {
-				g_row_extra(row) = d2_AddElementToWindow(0xd, 5, state, g_row_handle(row));
+			if (g_row_extra(g_row(i)) <= -1) {
+				g_row_extra(g_row(i)) = d2_AddElementToWindow(0xd, 5, state, g_row_handle(g_row(i)));
 			}
 			delta = *(int*) (found + 0x18) + *(int*) (found + 0x14);
 			if (*found == 4) {
-				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_1f4.real =
+				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real =
 					g_6629c8 - *(float*) (found + 0xb4) / *(float*) (found + 0xb8);
 			} else if (*found == 3) {
-				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_1f4.real =
+				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real =
 					g_6629c8 - (float) *(int*) (found + 0xb0) / *(float*) (found + 0xb4);
 			}
 		} else {
-			if (g_row_extra(row) != -1) {
-				d2_DestroyElement(g_row_extra(row));
-				g_row_extra(row) = -1;
+			if (g_row_extra(g_row(i)) != -1) {
+				d2_DestroyElement(g_row_extra(g_row(i)));
+				g_row_extra(g_row(i)) = -1;
 			}
-			if (g_row_sub(row) != -1) {
-				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(row)].value_1f4.real = 0.0f;
+			if (g_row_sub(g_row(i)) != -1) {
+				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real = 0.0f;
 			}
 			idx = 0;
 		}
 
-		slot = row + 0x3c;
+		slot = g_row(i) + 0x3c;
 		for (j = 4; j != 0; j--) {
 			if (*(int*) (slot - 0x38)) {
 				*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_03c = 0;
@@ -248,49 +247,49 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			slot += 4;
 		}
 
-		key = g_row_sel(row);
+		key = g_row_sel(g_row(i));
 		if (key <= -1) {
-			d2_CurrentWindowId = g_row_last(row);
+			d2_CurrentWindowId = g_row_last(g_row(i));
 			if (mode != 0) {
 				if (mode != 1) {
-					io_AppendText(0x6aa164, delta, 0x51e, 0xbb, g_row_type(row) * 2 + 0x9a8);
+					io_AppendText(0x6aa164, delta, 0x51e, 0xbb, g_row_type(g_row(i)) * 2 + 0x9a8);
 				} else {
-					io_AppendText(0x6aa17c, delta, 0x51e, 0xba, g_row_type(row) * 2 + 0x9a8);
+					io_AppendText(0x6aa17c, delta, 0x51e, 0xba, g_row_type(g_row(i)) * 2 + 0x9a8);
 				}
 			} else {
-				io_AppendText(0x6aa194, delta, 0x51e, 0xb8, g_row_type(row) * 2 + 0x9a8);
+				io_AppendText(0x6aa194, delta, 0x51e, 0xb8, g_row_type(g_row(i)) * 2 + 0x9a8);
 			}
 		} else if (pick != 0) {
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(row, key)].value_03c = 1;
-			d2_CurrentWindowId = g_row_last(row);
-			if (g_id_field(row, 0x36) == 1) {
+			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
+			d2_CurrentWindowId = g_row_last(g_row(i));
+			if (g_id_field(g_row(i), 0x36) == 1) {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc1, (unsigned int) g_id_field(row, 0x36),
-					             g_row_type(row) * 2 + 0x9a8);
+					io_AppendText(0xc1, (unsigned int) g_id_field(g_row(i), 0x36),
+					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				case 1:
-					io_AppendText(0xc1, g_row_type(row) * 2 + 0x9a8,
-					             (unsigned int) g_id_field(row, 0x36));
+					io_AppendText(0xc1, g_row_type(g_row(i)) * 2 + 0x9a8,
+					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				}
 			} else {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc2, g_row_type(row) * 2 + 0x9a8,
-					             (unsigned int) g_id_field(row, 0x36));
+					io_AppendText(0xc2, g_row_type(g_row(i)) * 2 + 0x9a8,
+					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				case 1:
-					io_AppendText(0xc2, (unsigned int) g_id_field(row, 0x36),
-					             g_row_type(row) * 2 + 0x9a8);
+					io_AppendText(0xc2, (unsigned int) g_id_field(g_row(i), 0x36),
+					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				}
 			}
-			state = g_row_val(row, key);
+			state = g_row_val(g_row(i), key);
 			if (state == 1) {
-				io_AppendText(0xc3, pick, g_row_cat(row, key) * 2 + 0x9a8);
+				io_AppendText(0xc3, state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			} else {
-				io_AppendText(0xc4, state, g_row_cat(row, key) * 2 + 0x9a8);
+				io_AppendText(0xc4, state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			}
 			if (pick == 1) {
 				io_AppendText(0xc5);
@@ -299,36 +298,36 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			}
 		} else {
 			pick = 1;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(row, key)].value_03c = 1;
-			d2_CurrentWindowId = g_row_last(row);
-			if (g_id_field(row, 0x36) == 1) {
+			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
+			d2_CurrentWindowId = g_row_last(g_row(i));
+			if (g_id_field(g_row(i), 0x36) == 1) {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc1, (unsigned int) g_id_field(row, 0x36),
-					             g_row_type(row) * 2 + 0x9a8);
+					io_AppendText(0xc1, (unsigned int) g_id_field(g_row(i), 0x36),
+					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				case 1:
-					io_AppendText(0xc1, g_row_type(row) * 2 + 0x9a8,
-					             (unsigned int) g_id_field(row, 0x36));
+					io_AppendText(0xc1, g_row_type(g_row(i)) * 2 + 0x9a8,
+					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				}
 			} else {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc2, g_row_type(row) * 2 + 0x9a8,
-					             (unsigned int) g_id_field(row, 0x36));
+					io_AppendText(0xc2, g_row_type(g_row(i)) * 2 + 0x9a8,
+					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				case 1:
-					io_AppendText(0xc2, (unsigned int) g_id_field(row, 0x36),
-					             g_row_type(row) * 2 + 0x9a8);
+					io_AppendText(0xc2, (unsigned int) g_id_field(g_row(i), 0x36),
+					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				}
 			}
-			state = g_row_val(row, key);
+			state = g_row_val(g_row(i), key);
 			if (state == 1) {
-				io_AppendText(0xc3, pick, g_row_cat(row, key) * 2 + 0x9a8);
+				io_AppendText(0xc3, pick, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			} else {
-				io_AppendText(0xc4, state, g_row_cat(row, key) * 2 + 0x9a8);
+				io_AppendText(0xc4, state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			}
 		}
 

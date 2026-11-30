@@ -193,8 +193,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 							strcpy((char*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), *(char**) rec);
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
-							txt = gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), idx);
-							d2_FormatCurrencyString(txt, gm_ActiveTownIndex, buf);
+							d2_FormatCurrencyString(gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), idx), gm_ActiveTownIndex, buf);
 							txt = d2_ShowTxt((count % 3) * 0x46 + 2, (count / 3) * 0x5a + 0x3f, str_empty, d2_CurrentWindowId);
 							d2_SetElementFont(txt, 0x54);
 							d2_SetLabelText(txt, buf);

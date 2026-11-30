@@ -101,9 +101,9 @@ void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
 				}
 			}
 			d3_NormalizeVector(sum);
-			sum[0] += flt_1_0;
-			sum[1] += flt_1_0;
-			sum[2] += flt_1_0;
+			sum[0] = sum[0] + flt_1_0;
+			sum[1] = sum[1] + flt_1_0;
+			sum[2] = sum[2] + flt_1_0;
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (char) (sum[0] * g_662c70);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (char) (sum[1] * g_662c70);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (char) (sum[2] * g_662c70);
@@ -129,42 +129,42 @@ void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
 	for (i = 0; i < *(int*) (anim + 0x148); i++) {
 		if (i > 0) {
 			bbox[i * 8 + 0] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x84) > bbox[i * 8 + 0] ?
+			    (double) bbox[i * 8 + 0] < (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x84) ?
 			    bbox[i * 8 + 0] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x84);
 			bbox[i * 8 + 1] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x80) > bbox[i * 8 + 1] ?
+			    (double) bbox[i * 8 + 1] < (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x80) ?
 			    bbox[i * 8 + 1] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x80);
 			bbox[i * 8 + 2] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x7c) > bbox[i * 8 + 2] ?
+			    (double) bbox[i * 8 + 2] < (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x7c) ?
 			    bbox[i * 8 + 2] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x7c);
 			bbox[i * 8 + 4] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x78) < bbox[i * 8 + 4] ?
+			    (double) bbox[i * 8 + 4] > (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x78) ?
 			    bbox[i * 8 + 4] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x78);
 			bbox[i * 8 + 5] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x74) < bbox[i * 8 + 5] ?
+			    (double) bbox[i * 8 + 5] > (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x74) ?
 			    bbox[i * 8 + 5] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x74);
 			bbox[i * 8 + 6] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x70) < bbox[i * 8 + 6] ?
+			    (double) bbox[i * 8 + 6] > (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x70) ?
 			    bbox[i * 8 + 6] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 - 0x70);
 		}
 		if (i < *(int*) (anim + 0x148) - 1) {
 			bbox[i * 8 + 0] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0xfc) > bbox[i * 8 + 0] ?
+			    (double) bbox[i * 8 + 0] < (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0xfc) ?
 			    bbox[i * 8 + 0] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0xfc);
 			bbox[i * 8 + 1] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x100) > bbox[i * 8 + 1] ?
+			    (double) bbox[i * 8 + 1] < (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x100) ?
 			    bbox[i * 8 + 1] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x100);
 			bbox[i * 8 + 2] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x104) > bbox[i * 8 + 2] ?
+			    (double) bbox[i * 8 + 2] < (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x104) ?
 			    bbox[i * 8 + 2] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x104);
 			bbox[i * 8 + 4] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x108) < bbox[i * 8 + 4] ?
+			    (double) bbox[i * 8 + 4] > (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x108) ?
 			    bbox[i * 8 + 4] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x108);
 			bbox[i * 8 + 5] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x10c) < bbox[i * 8 + 5] ?
+			    (double) bbox[i * 8 + 5] > (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x10c) ?
 			    bbox[i * 8 + 5] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x10c);
 			bbox[i * 8 + 6] =
-			    *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x110) < bbox[i * 8 + 6] ?
+			    (double) bbox[i * 8 + 6] > (double) *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x110) ?
 			    bbox[i * 8 + 6] : *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x110);
 		}
 	}

@@ -41,7 +41,7 @@ void __cdecl d3_RenderScene(unsigned int pass, int overlay)
             *(unsigned char*) 0x6334a1, *(unsigned char*) 0x6334a0);
     *(int*) 0x633b08 = 0;
     *(int*) 0x633b0c = 0;
-    *(float*) 0xfc5338 = 0.0f;
+    *(float*) 0xfc5338 = 0.0;
     *(float*) 0xfc5344 = 10000000000.0f;
     object = *(char**) 0x633448;
     *(int*) (*(char**) (object + 0x1ec) + 0x100) = 0;
@@ -79,11 +79,11 @@ void __cdecl d3_RenderScene(unsigned int pass, int overlay)
         d3_RenderSky(*(void**) 0x633dd4);
     if ((unsigned char) overlay)
         d3_UpdateSceneOverlayObjects();
-    if ((*(unsigned char*) 0xfe7670 & 0x40) && *(int*) 0x63344c &&
+    if ((*(unsigned char*) 0xfe7670 & 0x40) == 0x40 && *(int*) 0x63344c &&
         *(int*) 0xfb9904 && *(int*) 0xfb9908 && (*(unsigned char*) 0xfb9928 & 1))
         d3_VisitSceneObjectsUntilStopped(*(char**) 0x5fb5b0, 0, pass, d3_RenderMirroredObject, (void*) 0xfb9900);
     if (*(float*) 0xfc5344 == g_5ebaa4)
-        *(float*) 0xfc5344 = 0.0f;
+        *(float*) 0xfc5344 = 0.0;
     *(int*) 0x633470 = *(int*) 0xfc2dcc;
     *(int*) 0x633488 = *(int*) 0xfe75b0;
     *(int*) 0x633474 = *(int*) 0xfc7b60;

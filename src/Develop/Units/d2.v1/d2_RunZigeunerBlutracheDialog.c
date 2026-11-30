@@ -31,7 +31,7 @@ extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, 
 extern volatile unsigned int gm_GameTicks;
 extern char *d2_FileObjTable, *d2_Controls;
 extern char gm_EntitySlotTable[], d2_WindowMetricsView[], str_dollar_C[];
-extern char *g_14b59f0, *g_14b59f4;
+extern char *g_14b59f0[2];
 
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
 int __cdecl d2_LoadForm(int, int, char *);
@@ -73,11 +73,11 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
     int refresh;
     unsigned int last;
 
-    memset(items, 0, sizeof(items));
-    for (i = 0; i < 5; ++i) cache[i] = -1;
     refresh = 1;
     cost = 0;
     last = 0;
+    memset(items, 0, sizeof(items));
+    for (i = 0; i < 5; ++i) cache[i] = -1;
     house = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
     if (house[0x1cc] & 8) {
         d2_ShowGreenMessageBox(g_14b59e8, g_14b59ec, 0);
@@ -133,8 +133,7 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
         if (io_RightButtonReleased) d2_DialogCloseRequested = 1;
         else if (d2_DialogButtonAction != -1) {
             if (d2_CurrentElementId == buttons[0]) {
-                house = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
-                if (d2_CheckActionBlocker(house, cost) == 1) {
+                if (d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], cost) == 1) {
                     p = items[0].entity;
                     io_FormatTextBuffer(text, 0x41bf, *(unsigned short *)p);
                     n = 0;
@@ -162,9 +161,10 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
                             if (j != i) request.excluded[n++] = items[j].entity ? *(unsigned short *)items[j].entity : 0xffff;
                         }
                         request.field8 = gm_TargetPersonTypeMask; request.fieldc = g_66601c;
+                        request.field14 = 2;
                         request.enabled = 1; request.size = 0x400;
-                        request.kind = 6; request.field14 = 2;
-                        p = d2_OpenTargetPicker(&request, i ? g_14b59f4 : g_14b59f0, 0, 0);
+                        request.kind = 6;
+                        p = d2_OpenTargetPicker(&request, g_14b59f0[i != 0], 0, 0);
                         items[i].entity = p;
                         cache[i] = p ? *(int *)(p + 4) : -1;
                         refresh = 1;

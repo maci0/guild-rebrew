@@ -84,6 +84,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 	
 	
 	int v36;
+	int count;
 	int v38;
 	int v4;
 	int dialog;
@@ -130,7 +131,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 				v4 = 1;
 				d2_SuppressOverlay = 1;
 				v6 = d2_OpenMessageBox(g_14ac5e4, 0);
-				v36 = nt_ListenForServerAnnouncements(0x3039, 3000, ((char*) hosts), 8);
+				count = nt_ListenForServerAnnouncements(0x3039, 3000, ((char*) hosts), 8);
 				d2_DestroyForm(v6);
 				v32 = 0;
 				d2_SuppressOverlay = 0;
@@ -140,7 +141,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 					d2_ClearRadioGroup(group);
 				}
 				group = (int) d2_CreateRadioGroup(0);
-				if (v36 >= 1) {
+				if (count > 0) {
 					v12 = -0x116;
 					v34 = 0;
 					v35 = 0xc;
@@ -221,10 +222,10 @@ label_539d27:
 						v32 += 0x80;
 						v12 -= 0x80;
 						v35 += 0x80;
-						v36 -= 1;
+						count -= 1;
 						v34 = v32;
 						v37 = v12;
-					} while (v36 != 0);
+					} while (count != 0);
 				}
 				v4 = 0;
 				v36 = gm_GameTicks;

@@ -94,32 +94,26 @@ char* __cdecl d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int 
 						count++;
 					}
 				}
-			} else if (1 <= officeKind && officeKind <= 6) {
+			} else if (officeKind > 0 && officeKind < 7) {
 				char buf[0x90];
 				count = amt_FindOfficeSlotsByKind(officeKind, 6, buf);
-				if (count > 0) {
-					for (i = 0; i < count; i++) {
-						rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
-						rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
-					}
+				for (i = 0; i < count; i++) {
+					rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
+					rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
 				}
 			} else if (officeKind == 7) {
 				char buf[0x90];
 				count = amt_CollectOfficeGroup7(0, 6, buf);
-				if (count > 0) {
-					for (i = 0; i < count; i++) {
-						rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
-						rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
-					}
+				for (i = 0; i < count; i++) {
+					rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
+					rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
 				}
 			} else if (officeKind == 8) {
 				char buf[0x78];
 				count = amt_FindOfficeSlotsByKind(officeKind, 5, buf);
-				if (count > 0) {
-					for (i = 0; i < count; i++) {
-						rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
-						rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
-					}
+				for (i = 0; i < count; i++) {
+					rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
+					rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
 				}
 			} else {
 				goto fail;

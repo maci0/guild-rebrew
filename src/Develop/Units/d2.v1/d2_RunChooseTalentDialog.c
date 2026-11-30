@@ -38,6 +38,7 @@ int __cdecl d2_RunChooseTalentDialog(void)
 	int ids[14];
 	int i;
 	int j;
+	int k;
 	int y;
 
 	v_ret = 0;
@@ -159,13 +160,14 @@ int __cdecl d2_RunChooseTalentDialog(void)
 					for (j = 0; j < 0xc; j++) {
 						if (d2_CurrentElementId != ids[j])
 							continue;
+						k = j / 2;
 						if (j % 2 != 0) {
 							if (v_len > 0) {
-								st[6 + j / 2] = (int) (st[6 + j / 2] + 21.0f);
+								st[6 + k] = (int) (st[6 + k] + 21.0f);
 								v_len = (int) (v_len - 21.0f);
 							}
-						} else if (st[6 + j / 2] > ((int*) 0x7e1fd8)[j / 2]) {
-							st[6 + j / 2] = (int) (st[6 + j / 2] - 21.0f);
+						} else if (st[6 + k] > ((int*) 0x7e1fd8)[k]) {
+							st[6 + k] = (int) (st[6 + k] - 21.0f);
 							v_len = (int) (v_len + 21.0f);
 						}
 					}

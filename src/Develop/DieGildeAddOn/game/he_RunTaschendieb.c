@@ -34,8 +34,6 @@ int __cdecl he_FreeAction(int);
 /* ADDRESS: GOLDDE 0x00538e10 */
 void __cdecl he_RunTaschendieb(int event)
 {
-	unsigned char v1;
-	unsigned char v2;
 	int v4;
 	int v5;
 	int v6;
@@ -50,6 +48,8 @@ void __cdecl he_RunTaschendieb(int event)
 	int* v16;
 	int v17;
 	int v18;
+	int* t;
+	int i;
 
 	v4 = gm_GetElapsedMinutes((char*) event + 0xc4, (char*) 0x7f4c00);
 	v14 = 0;
@@ -78,11 +78,12 @@ void __cdecl he_RunTaschendieb(int event)
 			*(unsigned char*) (event + 0xd2) = *(unsigned char*) (event + 0xd2) + 1;
 		} while (v14 == 0);
 		*(int*) (event + 0x70) = 0x1e0 < v4;
-		*(int*) (event + 0x52) = gm_GameTime;
-		*(int*) (event + 0x56) = *(int*) &gm_GameTimeHour;
-		*(int*) (event + 0x5a) = gm_GameTimeSliceDword;
-		*(unsigned short*) (event + 0x5e) = gm_GameTimeTailWord;
-		gm_AddTime((int*) (event + 0x52), 0, 6, 0);
+		t = (int*) (event + 0x52);
+		t[0] = gm_GameTime;
+		t[1] = *(int*) &gm_GameTimeHour;
+		t[2] = gm_GameTimeSliceDword;
+		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
+		gm_AddTime(t, 0, 6, 0);
 		*(unsigned char*) (event + 0xd2) =
 		    (unsigned char) (*(unsigned char*) (event + 0xd2) % 6);
 		v15 = (int) v14;
@@ -104,13 +105,10 @@ void __cdecl he_RunTaschendieb(int event)
 						v6 = (int) (*(unsigned char*) (v14 + 0x41)
 						    * 0.023809524f + 1.0f);
 						v7 = (gm_RandomMod(4) & 0xffff) + 3;
-						if (v7 != 0) {
-							do {
-								v7 -= 1;
-								v15 = v15
-								    + ((gm_RandomMod((unsigned short) ((v6 + 1) * v6)) & 0xffff)
-								    + v6 * 2) * 2;
-							} while (v7);
+						for (i = 0; i < v7; i++) {
+							v15 = v15
+							    + ((gm_RandomMod((unsigned short) ((v6 + 1) * v6)) & 0xffff)
+							    + v6 * 2) * 2;
 						}
 						cm_SendCancelCharacterActions(*(int*) (v14 + 2));
 						ch_StartMovement(*(int*) (v14 + 2),
@@ -147,8 +145,8 @@ void __cdecl he_RunTaschendieb(int event)
 			he_FreeAction(event);
 			return;
 		}
-	} else if (v14 != 0
-	    && *(int*) (*(int*) ((char*) v14 + 0x184) + 0x128) == 0) {
+	} else if (v15 != 0
+	    && *(int*) (*(int*) (v15 + 0x184) + 0x128) == 0) {
 		v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1,
 		    *(int*) (event + 0xac + v17 * 4));
 		v13[0] = 10;
@@ -158,7 +156,7 @@ void __cdecl he_RunTaschendieb(int event)
 		v13[4] = 0xf;
 		v9 = v13[gm_RandomMod(5) & 0xffff];
 		if (v8 != 0) {
-			v6 = (int) (*(unsigned char*) (v14 + 0x41) * 0.023809524f
+			v6 = (int) (*(unsigned char*) (v15 + 0x82) * 0.023809524f
 			    + 1.0f);
 			v9 = (gm_RandomMod((unsigned short) ((v6 + 1) * v6))
 			    & 0xffff) + v6 * 2;
@@ -169,9 +167,9 @@ void __cdecl he_RunTaschendieb(int event)
 				do {
 					v6 -= 1;
 					v7 = (gm_RandomMod(0x300) & 0xffff) * 0x21c;
-					if (*(short*) (v7 + 0x7f4ca0) != -1
-					    && *(char*) (v7 + 0x7f4ca8) != 0
-					    && *(unsigned char*) (v7 + 0x7f4ca2) <= 9
+					if (*(unsigned short*) (v7 + 0x7f4ca0) != 0xffff
+					    && *(unsigned char*) (v7 + 0x7f4ca8) > 0
+					    && *(unsigned char*) (v7 + 0x7f4ca2) < 10
 					    && *(char*) (v7 + 0x7f4e05) != 2
 					    && *(char*) (v7 + 0x7f4e05) != 1
 					    && *(int*) (v7 + 0x7f4ca4)
@@ -185,9 +183,16 @@ void __cdecl he_RunTaschendieb(int event)
 				} while (v6);
 				*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
 				if (v4 != 0) {
-					v1 = *(unsigned char*) (v4 + 0x82);
-					v2 = *(unsigned char*) (v14 + 0x41);
-					if (v1 - v2 <= (gm_RandomMod(0x7e) & 0xffff)) {
+					v11 = *(unsigned char*) (v4 + 0x82)
+					    - *(unsigned char*) (v14 + 0x41);
+					if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
+						if (*(char*) (v4 + 2) == 6
+						    || *(char*) (v4 + 2) == 7) {
+							io_FormatTextBuffer(v12, 0x19f3);
+							he_PostEntityMessage(*(int*) (v4 + 4),
+							    *(int*) (v4 + 4), v12, 0, 0x5f0, 0);
+						}
+					} else {
 						cm_RequestTransferCurrencyNoKill(-1, *(int*) (v4 + 4),
 						    gm_ActiveTownIndex, v5);
 						if (*(char*) (v4 + 2) == 6
@@ -199,11 +204,6 @@ void __cdecl he_RunTaschendieb(int event)
 							    0, 0x5f0,
 							    (char*) 0x6a5ba8);
 						}
-					} else if (*(char*) (v4 + 2) == 6
-					    || *(char*) (v4 + 2) == 7) {
-						io_FormatTextBuffer(v12, 0x19f3);
-						he_PostEntityMessage(*(int*) (v4 + 4),
-						    *(int*) (v4 + 4), v12, 0, 0x5f0, 0);
 					}
 				}
 			}
@@ -214,7 +214,9 @@ void __cdecl he_RunTaschendieb(int event)
 		}
 		v5 = 0;
 		v9 = gm_StartFilteredEntitySearch(1, 5, v9);
-		if (v9 != 0) {
+		if (v9 == 0) {
+			v9 = gm_StartFilteredEntitySearch(1, 5, 10);
+		} else {
 			do {
 				if (4 <= v5) {
 					break;
@@ -224,8 +226,6 @@ void __cdecl he_RunTaschendieb(int event)
 				v9 = gm_FindNextFilteredEntity();
 			} while (v9 != 0);
 			v9 = v13[gm_RandomMod((unsigned short) v5) & 0xffff];
-		} else {
-			v9 = gm_StartFilteredEntitySearch(1, 5, 10);
 		}
 		he_AssignActionSlot(v9, 0, *v14, event);
 		cm_SendCancelCharacterActions(*(int*) (v14 + 2));

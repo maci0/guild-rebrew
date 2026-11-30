@@ -75,7 +75,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 		d2_SetForm((int) dlg, 0);
 		d2_InitWindowBounds(d2_CurrentWindowId);
 		d2_SetForm((int) dlg, 1);
-		io_AppendText(0x1976, p->id, d, 2 * (0x75 <= gm_GameTime) + 0x197a + 1 - p->state);
+		io_AppendText(0x1976, p->id, d, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + 1 - p->state);
 		d2_SetForm((int) dlg, 2);
 		s = io_AppendText(0x1977);
 		firstButton = d2_GetWindowListItem((int) dlg, 2, s);
@@ -104,13 +104,13 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 								}
 							}
 						}
-						io_FormatTextBuffer(buf, 0x1978, p->id, e, 2 * (0x75 <= gm_GameTime) + 0x197a + x);
-						for (i = 0x7f4ca4; i < 0x85a0a4; i += 0x21c) {
+						io_FormatTextBuffer(buf, 0x1978, p->id, e, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + x);
+						for (i = (int) (gm_EntitySlotTable + 4); i < (int) (gm_EntitySlotTable + 0x65404); i += 0x21c) {
 							if (*(int*) i != p->handle && (*(char*) (i - 2) == 6 || *(char*) (i - 2) == 7)) {
 								he_PostEntityMessage(*(int*) i, -1, buf, 0, 0x5fe, 0);
 							}
 						}
-						io_FormatTextBuffer(buf, 0x1979, 2 * (0x75 <= gm_GameTime) + 0x197a + x);
+						io_FormatTextBuffer(buf, 0x1979, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + x);
 						d2_ShowModalMessageBox(buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
@@ -136,7 +136,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 		d2_SetForm((int) dlg, 0);
 		d2_InitWindowBounds(d2_CurrentWindowId);
 		d2_SetForm((int) dlg, 1);
-		io_AppendText(0x1971, p->id, t, 2 * (0x75 <= gm_GameTime) + 0x197a + q->state);
+		io_AppendText(0x1971, p->id, t, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + q->state);
 		d2_SetForm((int) dlg, 2);
 		s = io_AppendText(0x1972);
 		firstButton = d2_GetWindowListItem((int) dlg, 2, s);
@@ -158,7 +158,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 							io_FormatTextBuffer(buf, 0x1974, p->id, t);
 							he_PostEntityMessage(q->handle, -1, buf, 0, 0x5ff, 0);
 						}
-						io_FormatTextBuffer(buf, 0x1973, 2 * (0x75 <= gm_GameTime) + 0x197a + q->state);
+						io_FormatTextBuffer(buf, 0x1973, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + q->state);
 						d2_ShowModalMessageBox(buf, 0);
 						d2_DialogCloseRequested = 1;
 					}

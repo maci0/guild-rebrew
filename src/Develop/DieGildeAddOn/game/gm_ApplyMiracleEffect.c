@@ -137,7 +137,7 @@ void __cdecl gm_ApplyMiracleEffect(unsigned char *e, int mode)
 		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[b];
 		picked = -1;
 		n = gm_RandomMod(5);
-		for (i = 5; i != 0; i--) {
+		for (i = 5; i > 0; i--) {
 			if (*((unsigned char *) best + 0x80 + n) < 0xe7) {
 				picked = n;
 				break;
