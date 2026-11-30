@@ -767,11 +767,13 @@ int __cdecl ls_SaveEntities(void* file)
 	none = -1;
 #if defined(REBREW_SERVER)
 	if (vfs_fwrite(&none, 2, 1, s) <= 0) {
-#else
-	if (vfs_fwrite((void*) 0x774970, 2, 1, s) <= 0) {
-#endif
 		return 0;
 	}
+#else
+	if (vfs_fwrite((void*) 0x774970, 2, 1, s) <= 0) {
+		return 0;
+	}
+#endif
 	count = 0;
 	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
 		if (*(unsigned short*) slot != 0xffff) {
@@ -859,12 +861,14 @@ int __cdecl ls_SaveEntities(void* file)
 		}
 #if defined(REBREW_SERVER)
 		if (vfs_fwrite(slot + 0x54, 4, 1, s) <= 0) {
+			return 0;
+		}
 #else
 		tmp = *(int*) (slot + 0x54) - 0x59a;
 		if (vfs_fwrite(&tmp, 4, 1, s) <= 0) {
-#endif
 			return 0;
 		}
+#endif
 		if (vfs_fwrite(slot + 0x58, 1, 1, s) <= 0) {
 			return 0;
 		}
@@ -918,12 +922,14 @@ int __cdecl ls_SaveEntities(void* file)
 		}
 #if defined(REBREW_SERVER)
 		if (vfs_fwrite(slot + 0x18c, 4, 1, s) <= 0) {
+			return 0;
+		}
 #else
 		tmp = *(int*) (slot + 0x18c) - 0x639;
 		if (vfs_fwrite(&tmp, 4, 1, s) <= 0) {
-#endif
 			return 0;
 		}
+#endif
 		if (vfs_fwrite(slot + 0x190, 4, 1, s) <= 0) {
 			return 0;
 		}

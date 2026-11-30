@@ -20,8 +20,8 @@ int __cdecl ai_RunSelectedMethod(int entity_idx)
 	int i;
 
 	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
-	if (((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx].unk_132) {
-		fn = am_Methods[((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx].unk_132].run;
+	if (entity->unk_132) {
+		fn = am_Methods[entity->unk_132].run;
 		if (fn && ((int (__cdecl*) (void*, void*, void*)) fn) (entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
 			cm_BeginSecondaryPacketDelta(entity);
 			for (i = 0; i < 4; i++) {

@@ -62,12 +62,12 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 			ls_LoadSavegameHeader(f, hdr);
 			gm_PlayerCount = hdr[0x31];
 			memcpy(g_7e2000, g_6a3a1c, 10);
-			nt_LocalSessionInfo.mode = gm_PlayerCount;
+			nt_LocalSessionInfo.port = nt_ServerPort;
 			gm_ClientModeFlags |= 0x50;
+			nt_LocalSessionInfo.mode = gm_PlayerCount;
 			nt_LocalSessionInfo.size = 0x6a;
 			nt_LocalSessionInfo.a = 1;
 			nt_LocalSessionInfo.b = 4;
-			nt_LocalSessionInfo.port = nt_ServerPort;
 			i = 0;
 			do {
 				c = hdr[5 + i];
@@ -99,8 +99,8 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 					g_9badb0[i] = c;
 					i++;
 				} while (c != 0);
-				g_9badcc = *(int*) (hdr + 0x64);
 				g_9badc8 = *(int*) (hdr + 0x63) & 0xff;
+				g_9badcc = *(int*) (hdr + 0x64);
 			}
 			CloseVfsStream(f);
 			return 1;

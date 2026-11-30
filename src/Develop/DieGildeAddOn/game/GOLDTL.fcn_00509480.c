@@ -24,8 +24,12 @@ int __cdecl fcn_00509480(char* a, char* b)
 		}
 		if (i == 0) {
 			first = 2;
-		} else
-			return gm_CheckEntityAgeLimit(*(unsigned short*) b) == 0;
+		} else {
+			if (gm_CheckEntityAgeLimit(*(unsigned short*) b) == 0) {
+				goto allow;
+			}
+			return 0;
+		}
 	}
 	else {
 		if (age_diff != 0 || *(unsigned short*) (a + 0x50) != *(unsigned short*) (b + 0x50)) {
@@ -33,7 +37,7 @@ int __cdecl fcn_00509480(char* a, char* b)
 		}
 		first = 3;
 	}
-	for (i = 3, p = refs + 3; i < 8; i++, p++) {
+	for (i = 3, p = (int*) (a + 0x5c) + 3; i < 8; i++, p++) {
 		if (*p == -1) {
 			continue;
 		}
@@ -48,5 +52,6 @@ int __cdecl fcn_00509480(char* a, char* b)
 			return 0;
 		}
 	}
+allow:
 	return 1;
 }

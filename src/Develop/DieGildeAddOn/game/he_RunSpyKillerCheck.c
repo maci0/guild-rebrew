@@ -20,11 +20,15 @@ unsigned int __cdecl he_RunSpyKillerCheck(char* assassin, char* action, char* sp
 	unsigned char* v1;
 	unsigned char* v8;
 	unsigned short slot;
+	float p1[3];
+	float p2[3];
 	float dx;
-	double dy;
-	double dz;
+	float dy;
+	float dz;
 	float t0;
 	float t1;
+	float s0;
+	float s1;
 
 	if (spyAction != 0 && *spyAction == 0x18) {
 		if (*(unsigned int*) (action + 0xc4) < 0x14) {
@@ -32,16 +36,24 @@ unsigned int __cdecl he_RunSpyKillerCheck(char* assassin, char* action, char* sp
 			ent = gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xd8));
 			if (ent != 0 && *(int*) (ent + 0x184) != 0) {
 				v3 = (char*) *(int*) (*(int*) (assassin + 0x184) + 0x34);
+				p1[0] = *(float*) (v3 + 0x4c);
+				p1[1] = *(float*) (v3 + 0x50);
+				p1[2] = *(float*) (v3 + 0x54);
 				ent = (char*) *(int*) (*(int*) (ent + 0x184) + 0x34);
-				dx = *(float*) (v3 + 0x4c) - *(float*) (ent + 0x4c);
-				dy = (double) *(float*) (v3 + 0x50) - *(float*) (ent + 0x50);
-				dz = (double) *(float*) (v3 + 0x54) - *(float*) (ent + 0x54);
-				if (sqrt(dz * dz + dy * dy + (double) dx * dx) < 1850.0f) {
+				p2[0] = *(float*) (ent + 0x4c);
+				p2[1] = *(float*) (ent + 0x50);
+				p2[2] = *(float*) (ent + 0x54);
+				dx = p1[0] - p2[0];
+				dy = p1[1] - p2[1];
+				dz = p1[2] - p2[2];
+				if ((float) sqrt(dz * dz + dy * dy + dx * dx) < 1850.0f) {
 				v1 = (unsigned char*) (0x7f4ca0 + *(unsigned short*) (spyAction + 8) * 0x21c);
 				v8 = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xc4));
 				t0 = (float) (*(int*) (spyAction + 0xe8) + 1) * 0.5f;
 				t1 = (float) (*(int*) (action + 0xc0) + 1) * 0.5f;
-				if (gm_GetEntitySkill((char*) v1, 2) + t0 < gm_GetEntitySkill((char*) v8, 2) + t1) {
+				s0 = gm_GetEntitySkill((char*) v1, 2);
+				s1 = gm_GetEntitySkill((char*) v8, 2);
+				if (s1 + t1 > s0 + t0) {
 					*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
 					io_FormatTextBuffer(message, (char*) 0x4028, *(unsigned short*) v8);
 					he_PostEntityMessage(*(unsigned int*) (v1 + 4), -1, message, 1, 0x5fb, (char*) 0x6a7ea8);

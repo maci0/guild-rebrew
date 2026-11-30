@@ -19,7 +19,6 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 	int j;
 	int cnt;
 	int px;
-	int py;
 	float f1;
 	float f2;
 
@@ -61,50 +60,57 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 	}
 	return -1;
 found:
-	px = (int) ((double) *(unsigned int*) (obj + 0x64) * f1);
-	py = (int) ((double) *(unsigned int*) (obj + 0x64) * f2);
+	px = (int) (*(unsigned int*) (obj + 0x64) * f1);
+	screenY = (int) (*(unsigned int*) (obj + 0x64) * f2);
 	if (i == 1) {
-		py += 0x100;
+		screenY += 0x100;
 	}
 	g_102d028 = px;
-	g_102d02c = py;
+	g_102d02c = screenY;
 	strcpy((char*) 0x1015d00, obj);
 
 
 
 	screenX = *(int*) (q - 0x14) - 1;
-	p = q - 0x194 + screenX * 4;
-	for (; screenX >= 0; screenX--) {
-		t = (char*) 0x1015f40 + *(int*) p * 0x3cc;
-		cnt = *(int*) (t + 0x2c);
-		list = *(int**) (t + 0x28);
-		{
-			for (j = 0; j < cnt; j++) {
-				obj = (char*) &((D2_CONTROL_TL*) d2_Controls)[list[j]];
-				if (px < *(int*) (obj + 0x10)) {
-					continue;
-				}
-				if (px > *(int*) (obj + 0x10) + *(int*) (obj + 0x18)) {
-					continue;
-				}
-				if (py < *(int*) (obj + 0x14)) {
-					continue;
-				}
-				if (py > *(int*) (obj + 0x14) + *(int*) (obj + 0x1c)) {
-					continue;
-				}
-				if (*(int*) (obj + 0x20) == 0x40) {
-					g_67d388 = *(int*) (obj + 0x88);
-					continue;
-				}
-				d2_CurrentElementId = (*(int**) (t + 0x28))[j];
-				if (*(int*) (obj + 0x40)) {
-					g_67d388 = **(int**) (obj + 0x40);
-				}
-				return *(int*) (obj + 8);
+	if (screenX >= 0) {
+		p = q - 0x194 + screenX * 4;
+		do {
+			t = (char*) 0x1015f40 + *(int*) p * 0x3cc;
+			cnt = *(int*) (t + 0x2c);
+			j = 0;
+			if (cnt > 0) {
+				list = *(int**) (t + 0x28);
+				do {
+					obj = (char*) &((D2_CONTROL_TL*) d2_Controls)[*list];
+					if (px < *(int*) (obj + 0x10)) {
+						goto next_j;
+					}
+					if (px > *(int*) (obj + 0x10) + *(int*) (obj + 0x18)) {
+						goto next_j;
+					}
+					if (screenY < *(int*) (obj + 0x14)) {
+						goto next_j;
+					}
+					if (screenY > *(int*) (obj + 0x14) + *(int*) (obj + 0x1c)) {
+						goto next_j;
+					}
+					if (*(int*) (obj + 0x20) == 0x40) {
+						g_67d388 = *(int*) (obj + 0x88);
+						goto next_j;
+					}
+					d2_CurrentElementId = (*(int**) (t + 0x28))[j];
+					if (*(int*) (obj + 0x40)) {
+						g_67d388 = **(int**) (obj + 0x40);
+					}
+					return *(int*) (obj + 8);
+next_j:
+					j++;
+					list++;
+				} while (j < cnt);
 			}
-		}
-		p -= 4;
+			screenX--;
+			p -= 4;
+		} while (screenX >= 0);
 	}
 	d2_CurrentElementId = -1;
 	return -1;

@@ -13,7 +13,6 @@ float __cdecl ahm_CalcResearchStep(char* actor, unsigned int* recipe, int* maxDu
 	float x;
 	int* obj;
 	int requested;
-	int v4;
 	int adjusted;
 	int amount;
 
@@ -29,14 +28,14 @@ float __cdecl ahm_CalcResearchStep(char* actor, unsigned int* recipe, int* maxDu
 	if (requested <= 0) {
 		return 0.0f;
 	}
-	v4 = ahm_CalcResearchDuration(actor, (char*) recipe);
-	adjusted = (int) ((float) v4 * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
+	adjusted = (int) ((float) ahm_CalcResearchDuration(actor, (char*) recipe) * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
 	if (adjusted <= 0) {
 		return 0.0f;
 	}
-	amount = adjusted;
 	if (requested < adjusted) {
 		amount = requested;
+	} else {
+		amount = adjusted;
 	}
 	*maxDuration = amount;
 	return ((float) amount / (float) adjusted) * (1.0f - *((float*) obj + 1));

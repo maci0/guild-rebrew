@@ -952,9 +952,7 @@ int __cdecl msx_FindGroupByKey(int a)
 	return 0;
 }
 
-void __cdecl nt_ReportWinsockError(int a)
-{
-}
+
 
 
 

@@ -28,7 +28,7 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 	unsigned int pos;
 	float f;
 	unsigned char kind;
-	unsigned char b;
+	char b;
 
 	pick = 0;
 	roll = gm_RandomMod(3);
@@ -70,9 +70,8 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		} while (left != 0);
 	} else if (kind == 0xa) {
 		code = 0xc00;
-		pos = gm_RandomMod(0x1e);
 		if (gm_FindEntityCandidatesInRange((unsigned short*) actorEntity, 1, &code, 0.0f,
-				 (float) (int) pos + g_662c98, (unsigned short*) &pos) == 0) {
+				 (float) gm_RandomMod(0x1e) + g_662c98, (unsigned short*) &pos) == 0) {
 			goto other;
 		}
 		pick = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(pos & 0xffff)]);
@@ -82,9 +81,9 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		cm_BeginPacketFieldDelta(sermonObj, *(int*) (sermonObj + 2));
 		cm_AppendPacketFieldDelta(4, 1, 0x1e, pick + 4);
 		cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
-		b = (unsigned char) gm_RandomMod(8);
+		b = (char) gm_RandomMod(8);
 		cm_AppendPacketFieldDelta(1, 1, 0x1c, &b);
-		b = (unsigned char) gm_RandomMod(8);
+		b = (char) gm_RandomMod(8);
 		cm_AppendPacketFieldDelta(1, 1, 0x1d, &b);
 		cm_RequestChangeAttribute();
 		return 1;
@@ -100,7 +99,7 @@ other:
 	cm_BeginPacketFieldDelta(sermonObj, *(int*) (sermonObj + 2));
 	cm_AppendPacketFieldDelta(4, 1, 0x1e, &m);
 	cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
-	b = 0xff;
+	b = -1;
 	cm_AppendPacketFieldDelta(1, 1, 0x1c, &b);
 	cm_AppendPacketFieldDelta(1, 1, 0x1d, &b);
 	cm_RequestChangeAttribute();

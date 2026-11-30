@@ -20,11 +20,25 @@ typedef struct Combo {
 	int scroll;		/* +0x15c */
 } Combo;
 
+#ifdef REBREW_GOLD
+typedef struct ComboList {
+	char pad0[0x18];
+	int* items;		/* +0x18 */
+	short count;		/* +0x1c */
+} ComboList;
+#define D2_CTRL_VIEW D2_CONTROL_GOLD
+#define D2_CTRL_FLAG value_02c
+#define D2_CTRL_HIDDEN value_038
+#else
 typedef struct ComboList {
 	char pad0[0x28];
 	int* items;		/* +0x28 */
 	int count;		/* +0x2c */
 } ComboList;
+#define D2_CTRL_VIEW D2_CONTROL_TL
+#define D2_CTRL_FLAG value_03c
+#define D2_CTRL_HIDDEN value_048
+#endif
 
 extern short io_ActiveCursorY;
 extern unsigned char io_LastKeyScancode;
@@ -73,7 +87,7 @@ void __cdecl d2_HandleTextInput(void)
 			goto common_tail;
 		}
 	case 28:
-		((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
+		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
 		g_7725e4 = 0;
 		if (g_67d8ec != -1) {
@@ -111,14 +125,14 @@ common_tail:
 		ComboList* list;
 		int i;
 
-		list = (ComboList*) *(int*) (&((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
+		list = (ComboList*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
 		if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 			if (g_100f1cc >= list->count - 1) {
 				g_100f1cc = -1;
 			}
 			for (i = g_100f1cc + 1; i < list->count; i++) {
-				if (((D2_CONTROL_TL*) d2_Controls)[list->items[i]].kind == 0x41 &&
-				    ((D2_CONTROL_TL*) d2_Controls)[list->items[i]].value_048 == 0) {
+				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
+				    ((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
@@ -127,8 +141,8 @@ common_tail:
 				g_100f1cc = list->count;
 			}
 			for (i = g_100f1cc - 1; i >= 0; i--) {
-				if (((D2_CONTROL_TL*) d2_Controls)[list->items[i]].kind == 0x41 &&
-				    ((D2_CONTROL_TL*) d2_Controls)[list->items[i]].value_048 == 0) {
+				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
+				    ((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
@@ -136,9 +150,9 @@ common_tail:
 		goto tail15;
 found15:
 		g_100f1cc = i;
-		((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 0;
-		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&((D2_CONTROL_TL*) d2_Controls)[list->items[i]].data);
-		((D2_CONTROL_TL*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].value_03c = 1;
+		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].data);
+		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
 		g_100f1d4 = d2_MouseBottomBoundary - saved;
 		g_100f940 = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 		g_100f950 = 0;

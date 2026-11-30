@@ -128,9 +128,9 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 		*(unsigned short *) ((char*) g_100e7a0 + 0x10 + e->value_088 * 20) = (unsigned short) e->y;
 		break;
 	case 0x40:
-		xo = d2_Windows[e->value_088].x;
-		yo = d2_Windows[e->value_088].y;
-		w = (Win2_469 *) d2_Windows + e->value_088;
+		w = &d2_Windows[e->value_088];
+		xo = w->x;
+		yo = w->y;
 		w->x = a1;
 		w->y = a2;
 		if (e->clip_right > g_1040494) {

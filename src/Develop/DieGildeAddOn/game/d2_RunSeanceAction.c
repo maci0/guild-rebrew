@@ -61,8 +61,8 @@ void __cdecl d2_RunSeanceAction(char* e)
 
 	rec = FindSlotEntryFiltered((int) (g_slot_table + gm_LocalPlayerSlot * 0x21c), e, 0, (void*) 0x4f1820, 0xff);
 	if (rec != 0) {
-		dlg.rec = (char*) rec;
 		dlg.rec_id = *(int*) rec;
+		dlg.rec = (char*) rec;
 		v = (unsigned char) gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
 		dlg.rec_state = v;
 		io_FormatTextBuffer(text, 0x4107, he_GraveSlotTextIds[*(int*) rec]);

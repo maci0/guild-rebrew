@@ -126,8 +126,8 @@ void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
 			r->f6c = *++p + r->f5c;
 			break;
 		case 3:
-			v = (float) *++p * g_662a8c;
-			r->limit54 = MAX(r->limit54, v);
+			t = *++p;
+			r->limit54 = MAX(r->limit54, (float) t * g_662a8c);
 			break;
 		}
 		i++;

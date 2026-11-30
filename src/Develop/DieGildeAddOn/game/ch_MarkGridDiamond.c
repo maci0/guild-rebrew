@@ -33,7 +33,7 @@ int __cdecl ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
 	int w;
 
 	g = ((Grid**) tp_ch_PathGrid)[(id & 0xff) * 247];
-	if (g != ((Grid**) tp_ch_PathGrid)[0] && g != *(Grid**) (d3_ActiveScene + 0xb0)) {
+	if (((Grid**) tp_ch_PathGrid)[0] != g && *(Grid**) (d3_ActiveScene + 0xb0) != g) {
 		return 0;
 	}
 	if (g == 0) {
@@ -43,18 +43,12 @@ int __cdecl ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
 		if (r >= radius) {
 			break;
 		}
-		rowend = g->n - 2;
-		if (b + r < rowend) {
-			rowend = b + r;
-		}
+		rowend = g->n - 2 < b + r ? g->n - 2 : b + r;
 		row = b - r < 1 ? 1 : b - r;
 		for (; row <= rowend; row++) {
 			dy = abs(b - row);
 			w = r - dy;
-			colend = g->n - 2;
-			if (a + w < colend) {
-				colend = a + w;
-			}
+			colend = g->n - 2 < a + w ? g->n - 2 : a + w;
 			col = a - w;
 			if (col < 1) {
 				col = 1;

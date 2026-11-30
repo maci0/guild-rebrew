@@ -85,12 +85,27 @@ int __cdecl d3_UpdateCameraController(void)
 	}
 	g_774668 = 0;
 	if (g_6772c4 == 0) {
+#if defined(REBREW_GOLD)
+		int r;
+		int cx;
+		int b;
+		r = *(short*) 0xfb9072;
+		cx = io_ActiveCursorX;
+		b = *(short*) 0xfb9070;
+		g_6b5c80 = 0;
+		d2_MouseTopBoundary = 0;
+		d2_MouseRightBoundary = r - 8;
+		d2_MouseBottomBoundary = b;
+		g_6772c4 = 1;
+		io_SetMouseCursorPos(cx, cx);
+#else
 		g_6b5c80 = 0;
 		d2_MouseTopBoundary = 0;
 		d2_MouseRightBoundary = g_1040494 - 8;
 		d2_MouseBottomBoundary = d2_ScreenHeight;
 		g_6772c4 = 1;
 		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorX);
+#endif
 	}
 	return 0;
 }

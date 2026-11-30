@@ -3016,10 +3016,7 @@ int __cdecl fcn_004e3250(int a)
 	return 0;
 }
 
-int __cdecl cut_RunAuction(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_004e3de0(void)
 {

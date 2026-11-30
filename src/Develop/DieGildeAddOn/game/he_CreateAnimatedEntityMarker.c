@@ -70,7 +70,12 @@ char* __cdecl he_CreateAnimatedEntityMarker(char* effectState, char* name, char*
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
 		d3_SetObjectColorRgb(obj, 0xc0, 0xa0, 0x80);
 		memset(&flags, 0, sizeof(flags));
+		flags.f2 = 0;
+		flags.f4 = 0;
 		flags.e = 1;
+		flags.f3 = 0;
+		flags.b0 = 0;
+		flags.f0 = 0;
 		frames[0].id = 0x8c0;
 		frames[0].rot[0] = 0.0f;
 		frames[0].rot[1] = 0.0f;
@@ -78,12 +83,12 @@ char* __cdecl he_CreateAnimatedEntityMarker(char* effectState, char* name, char*
 		frames[0].pos[0] = 0.0f;
 		frames[0].pos[1] = 0.0f;
 		frames[0].pos[2] = 0.0f;
+		frames[1].rot[0] = 0.0f;
+		frames[1].rot[2] = 0.0f;
 		frames[1].pos[0] = 0.0f;
 		frames[1].pos[1] = 0.0f;
 		frames[1].pos[2] = 0.0f;
-		frames[1].rot[0] = 0.0f;
 		frames[1].rot[1] = 201.061935f;
-		frames[1].rot[2] = 0.0f;
 		d3_CreateObjectAnimation(obj, flags, 2, frames);
 		he_ArrangeEntityMarkers(entity);
 	}

@@ -110,9 +110,15 @@ void __cdecl d3_UpdateCannonProjectiles(void)
 						if (runs != 0) {
 							if (SLOTS[slot].objects[i] == 0) {
 								SLOTS[slot].objects[i] = d3_CreateSceneModelObject(0, (float*) &d3_ZeroVec4, (float*) &g_662d80, "kugel");
+#if defined(REBREW_GOLD)
+								*(unsigned char*) (SLOTS[slot].objects[i] + 0x211) |= 4;
+								*(unsigned char*) (SLOTS[slot].objects[i] + 0x212) |= 0xc;
+								*(unsigned char*) (SLOTS[slot].objects[i] + 0x211) &= ~8;
+#else
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x215) |= 1;
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x216) |= 3;
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x215) &= ~2;
+#endif
 							}
 							d3_SetNodePosition(SLOTS[slot].objects[i], &SLOTS[slot].entry[i].obj);
 						}

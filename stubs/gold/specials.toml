@@ -768,3 +768,9 @@ impl = ""
 
 [specials.cm_ExecCommand]
 impl = ""
+
+[specials.cut_RunAuction]
+impl = ""
+
+[specials.nt_ReportWinsockError]
+impl = ""

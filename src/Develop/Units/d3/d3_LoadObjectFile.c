@@ -44,12 +44,16 @@ int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
 			} else {
 				result = rd_object(s, parent, magic, 1);
 			}
-		}
-		if (stream == 0) {
-			CloseVfsStream(s);
-		}
-		if (result != 0 && parent != 0) {
-			d3_AttachSceneNode(parent, result);
+			if (stream == 0) {
+				CloseVfsStream(s);
+			}
+			if (result != 0 && parent != 0) {
+				d3_AttachSceneNode(parent, result);
+			}
+		} else {
+			if (stream == 0) {
+				CloseVfsStream(s);
+			}
 		}
 	}
 	return (int) result;
