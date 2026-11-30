@@ -17,7 +17,7 @@ char __cdecl d2_GetResourceKind(char* buf)
 	u.shape[8] = 0;
 	memcpy(u.shape, buf, 8);
 	u.shape[8] = 0;
-	if (!memcmp(u.shape, (char*) 0x67d8bc, 9)) {
+	if (strcmp(u.shape, "SHAPBANK") == 0) {
 		if (*(int*) buf == 0 && *(unsigned short*) (buf + 4) > 1)
 			return 5;
 		tag = *(int*) buf;

@@ -33,8 +33,11 @@ unsigned int* __cdecl d3_CreateSkyLayer(char* a0, unsigned int a1, int a2, unsig
 				node[8] = 0;
 				tail = (int*) *(int*) (a0 + 0x24);
 				if (tail != 0) {
-					while ((nx = (int*) *(int*) ((char*) tail + 0x20)) != 0)
+					nx = (int*) *(int*) ((char*) tail + 0x20);
+					while (nx != 0) {
 						tail = nx;
+						nx = (int*) *(int*) ((char*) tail + 0x20);
+					}
 					*(int**) ((char*) tail + 0x20) = (int*) node;
 				} else {
 					*(int**) (a0 + 0x24) = (int*) node;

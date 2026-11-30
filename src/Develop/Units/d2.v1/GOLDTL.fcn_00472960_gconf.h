@@ -1,6 +1,0 @@
-#ifndef GOLDTL_FCN_00472960_GCONF_H
-#define GOLDTL_FCN_00472960_GCONF_H
-
-extern int d2_PlotRadius;
-
-#endif /* GOLDTL_FCN_00472960_GCONF_H */

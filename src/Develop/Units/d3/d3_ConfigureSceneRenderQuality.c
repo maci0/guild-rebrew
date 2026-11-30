@@ -25,7 +25,7 @@ void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_ResetSceneAuxSlots(void);
 void __cdecl d3_ReleaseAllShadowTextures(void);
 void __cdecl d3_AllocShadowTextures(void);
-void __cdecl fcn_0043bbf0(unsigned char);
+void __cdecl d3_SetFloorMipmapping(unsigned char);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x004325a0 */
@@ -49,7 +49,7 @@ void __cdecl d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned c
 	d3_RenderQualityFlags.on = a4 > 0;
 	g_104061c = t < a4 ? t : a4;
 	d3_AllocShadowTextures();
-	fcn_0043bbf0(a1);
+	d3_SetFloorMipmapping(a1);
 	if (g_6b7ff8 != a3) {
 		g_6b7ff8 = a3;
 		d3_ReloadSceneTextureSurfaces(progress);

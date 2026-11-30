@@ -17,7 +17,7 @@ typedef struct {
 	char* node;
 	char pad[0x3d8];
 } D3_SCENE_CTX_ENTRY;
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 
 /* Flushes cached timing and walks the scene tree, then refreshes both
  * frame-rate counters. Re-entrant calls only run the trailing mode hook. */
@@ -63,9 +63,9 @@ void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, c
 				entry++;
 			} while ((int) entry < (int) 0x1052a40);
 		}
-		scale = tb_TimerDelay;
 		elapsed = now - *(unsigned int*) 0x6b806c;
 		frames = ++*(unsigned int*) 0x6b8070;
+		scale = tb_TimerDelay;
 		if (elapsed > 60 && elapsed > 0) {
 			*(unsigned int*) 0x6b8070 = 0;
 			*(unsigned int*) 0x6b806c = now;

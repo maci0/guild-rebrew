@@ -2306,6 +2306,7 @@ extern int g_file_version; /* 0x1002d4ec */
  * (ls_ReadVfsDataChecked, db/server.dll_functions.csv) and the only global
  * is 0x1002d4ec (g_file_version, rebrew_globals.h:18). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl ls_LoadTownData(void* file)
 {
 	int count; extern unsigned char g_city_records[];
@@ -2534,6 +2535,7 @@ int __cdecl ls_LoadTownData(void* file)
 
 	return 1;
 }
+#endif
 
 /* Client-only: reads the two 768x768 relationship matrices of a savegame
  * (256 or 512 rows in older versions).  No server function calls it, so

@@ -22,7 +22,7 @@ void __cdecl gm_HandleAllianceCommand(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x004ccf10 */
 /* ADDRESS: GOLDDE 0x004ba6f0 */
-int __cdecl fcn_004ccf10(int cmd, char* result)
+int __cdecl cm_ClientExElectionOrTrade(int cmd, char* result)
 {
 	void* entity;
 	void* site;
@@ -92,7 +92,7 @@ int __cdecl fcn_004ccf10(int cmd, char* result)
 
 /* ADDRESS: GOLDTL 0x004cd090 */
 /* ADDRESS: GOLDDE 0x004ba870 */
-int __cdecl fcn_004cd090(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
+int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 {
 	int h;
 	int p;

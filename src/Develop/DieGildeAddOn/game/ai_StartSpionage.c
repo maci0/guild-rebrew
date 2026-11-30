@@ -35,9 +35,7 @@ int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char
 	}
 	p = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) idx];
 	first = (float) gm_CalcPersonWealth(*target) * g_664138;
-	score = (int) ((float) gm_CalcPersonWealth(*(unsigned short*) p) * g_664138 + first);
-	first = (float) score;
-	score = (int) (first * ((float) rnd * g_664188 + 1.0f));
+	score = (int) ((float) (int) ((float) gm_CalcPersonWealth(*(unsigned short*) p) * g_664138 + first) * ((float) rnd * g_664188 + 1.0f));
 	if ((float) thr * g_664160 < (float) score) {
 		return 0;
 	}

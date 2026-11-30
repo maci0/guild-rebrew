@@ -32,7 +32,7 @@ char __cdecl d3_BindAnimTrackNodes(char* obj)
 				if (i >= *(int*) (elem + 0x144)) break;
 				for (node = *(char**) (obj + 0x200); node != 0; node = *(char**) (node + 0x1f4)) {
 					if (strcmp((char*) (*(int*) (node + 0x1ec) + 0xb4), ent) == 0) {
-						rec[n] = (char) i;
+						*(n + rec) = (char) i;
 						n++;
 					}
 				}

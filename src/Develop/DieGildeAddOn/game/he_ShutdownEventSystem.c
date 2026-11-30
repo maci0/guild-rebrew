@@ -4,7 +4,7 @@
 void __cdecl he_FreeAllActions(void);
 int __cdecl fcn_0055bc30(void);
 int __cdecl fcn_005710f0(void);
-int __cdecl fcn_005758e0(void);
+int __cdecl he_ShutdownCoreActionHandlers(void);
 
 /* ADDRESS: GOLDDE 0x0052bc00 */
 int __cdecl he_ShutdownEventSystem(void)
@@ -16,5 +16,5 @@ int __cdecl he_ShutdownEventSystem(void)
 	if (fcn_005710f0() != 0) {
 		return 1;
 	}
-	return fcn_005758e0() != 0;
+	return he_ShutdownCoreActionHandlers() != 0;
 }

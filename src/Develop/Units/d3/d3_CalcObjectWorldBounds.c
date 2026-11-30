@@ -1,41 +1,39 @@
+#include <stdlib.h>
 #include "Develop/Units/d3/d3_camera.h"
 
 void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, char force);
 
 /* ADDRESS: GOLDTL 0x00414ab0 */
 /* ADDRESS: GOLDDE 0x00413060 */
-void __cdecl d3_CalcObjectWorldBounds(float* outA, float* outB, char* ent)
+void __cdecl d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
-	float* p;
+	float* corner;
 	int i;
 
-	if (*(int*) (ent + 0x1cc) == 0) {
+	if (*(int*) (obj + 0x1cc) == 0) {
 		return;
 	}
-	if (!(*(unsigned char*) (ent + 0x216) & 0x20)) {
-		d3_UpdateObjectCameraTransform(ent, d3_ActiveCamera, 0);
+	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
+		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
 	}
-	p = (float*) ((float* (__cdecl*) (char*, char*, int))
-		*(int*) (*(int*) (*(int*) (ent + 0x1cc) + 0x318) + 0x1f0))
-		(ent, *(char**) (ent + 0x1cc), *(int*) (ent + 0x1ec) + 8);
-	if (p == 0) {
+	corner = (float*) (*(int (__cdecl**) (char*, int, int)) (*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0)) (obj, *(int*) (obj + 0x1cc), *(int*) (obj + 0x1ec) + 8);
+	if (corner == 0) {
 		return;
 	}
-	outA[0] = p[0];
-	outA[1] = p[1];
-	outA[2] = p[2];
-	outB[0] = p[0];
-	outB[1] = p[1];
-	outB[2] = p[2];
-	i = 7; p += 0x14;
-	do {
-
-		outA[0] = (outA[0] < p[0]) ? outA[0] : p[0];
-		outA[1] = ((double) outA[1] < (double) p[1]) ? outA[1] : p[1];
-		outA[2] = ((double) outA[2] < (double) p[2]) ? outA[2] : p[2];
-		outB[0] = (outB[0] > p[0]) ? outB[0] : p[0];
-		outB[1] = ((double) outB[1] > (double) p[1]) ? outB[1] : p[1];
-		outB[2] = ((double) outB[2] > (double) p[2]) ? outB[2] : p[2];
-		i--; p += 0x14;
-	} while (i != 0);
+	minBounds[0] = corner[0];
+	minBounds[1] = corner[1];
+	minBounds[2] = corner[2];
+	maxBounds[0] = corner[0];
+	maxBounds[1] = corner[1];
+	maxBounds[2] = corner[2];
+	corner += 0x14;
+	for (i = 7; i != 0; i--) {
+		minBounds[0] = __min(minBounds[0], corner[0]);
+		minBounds[1] = __min(minBounds[1], corner[1]);
+		minBounds[2] = __min(minBounds[2], corner[2]);
+		maxBounds[0] = __max(maxBounds[0], corner[0]);
+		maxBounds[1] = __max(maxBounds[1], corner[1]);
+		maxBounds[2] = __max(maxBounds[2], corner[2]);
+		corner += 0x14;
+	}
 }

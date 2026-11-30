@@ -28,7 +28,7 @@ int __cdecl fcn_0064d3f8(void);
 /* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
 /* ADDRESS: GOLDDE 0x004bb040 */
-int __cdecl fcn_004cd860(char* input, char* response)
+int __cdecl cm_ExUpdateWarEvent(char* input, char* response)
 {
 	char* e1;
 	char* e2;

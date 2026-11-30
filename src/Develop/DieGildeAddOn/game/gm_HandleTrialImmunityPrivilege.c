@@ -6,7 +6,7 @@ void __cdecl d2_ShowPrivilegMessage(void* buf, int a, char* b);
 
 /* ADDRESS: GOLDTL 0x004f8570 */
 /* ADDRESS: GOLDDE 0x004e4350 */
-int __cdecl fcn_004f8570(char* entity, int* request)
+int __cdecl gm_HandleTrialImmunityPrivilege(char* entity, int* request)
 {
     char buf[0x200];
 

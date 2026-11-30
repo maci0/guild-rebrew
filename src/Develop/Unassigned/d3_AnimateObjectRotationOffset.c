@@ -9,7 +9,7 @@ typedef struct {
 void __cdecl d3_AnimateObjectTransform(char *, char *, D3_OFFSET_VEC3 *, int, int);
 
 /* ADDRESS: GOLDTL 0x00535970 */
-void __cdecl fcn_00535970(char *e)
+void __cdecl d3_AnimateObjectRotationOffset(char *e)
 {
     D3_OFFSET_VEC3 v;
 

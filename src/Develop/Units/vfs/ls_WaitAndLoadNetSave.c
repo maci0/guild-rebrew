@@ -42,7 +42,7 @@ void __cdecl m_FreeTracked(char*);
 int __cdecl ls_LoadClientBuildingEntityState(void* stream);
 
 
-int __cdecl fcn_00524040(void* stream);
+int __cdecl ls_LoadTownData(void* stream);
 int __cdecl amt_fio_LoadAemter(void* stream, int version);
 #include "Develop/Units/d3/client_scene_loader.h"
 int __cdecl gm_RebuildLoadedReferences(void);
@@ -126,7 +126,7 @@ int __cdecl ls_WaitAndLoadNetSave(void)
 			((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state = 5;
 		}
 	}
-	if (fcn_00524040(f) == 0) {
+	if (ls_LoadTownData(f) == 0) {
 		CloseVfsStream(f);
 		m_FreeTracked(cm_LoadBuf);
 		cm_LoadBuf = 0;

@@ -1749,6 +1749,7 @@ int __cdecl cm_ChkOfficeCandidate(void* obj)
  * to amt_ValidateCommand with payload at cmd+0x10. Returns 1
  * if validation failed, 0 on success. */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ValidateGeneric(void* cmd, char* result)
 {
 	int validate_result;
@@ -1758,6 +1759,7 @@ int __cdecl cm_ValidateGeneric(void* cmd, char* result)
 	validate_result = amt_ValidateCommand((char*) ((int) cmd + 0x10));
 	return validate_result == 0;
 }
+#endif
 
 /* Validation handler: checks preconditions for election ('elec')
  * or trade ('buy ') commands by resolving the entity and
@@ -2102,6 +2104,7 @@ int __cdecl cm_ExAllocRaum(int cmd, char* result)
  * Initializes player structure with defaults, links entity
  * records, and assigns the initial player state. */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExAllocSpieler(int cmd, char* result)
 {
 	int seed;
@@ -2161,7 +2164,9 @@ int __cdecl cm_ExAllocSpieler(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 {
 	unsigned int entity;
@@ -2214,6 +2219,7 @@ int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExChangePlayerIdentity(int cmd, char* result)
@@ -3277,6 +3283,7 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExMoveObjekt(int cmd, char* result)
 {
 	int object_id;
@@ -3370,6 +3377,7 @@ int __cdecl cm_ExMoveObjekt(int cmd, char* result)
 
 	return 0;
 }
+#endif
 
 /* Execution handler: clears an inventory slot of a warehouse-like
  * entity.  Resolves the entity, verifies the slot holds a movable
@@ -5275,10 +5283,12 @@ int __cdecl cm_ExEmployWorker(int cmd, char* result)
  * success, 0 on failure. */
 
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExAssignOffice(void* obj)
 {
 	return amt_ValidateAndAssignOffice((unsigned int*) obj + 4) == 0;
 }
+#endif
 
 /* Execution handler: executes an office action by delegating
  * to amt_SwapOfficeHolders with the payload at cmd+0x10.
@@ -5296,6 +5306,7 @@ int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
 
 /* Round-536: ascending REF VA decl order (R521/R531–R535 mid-pocket lever; 2-string cluster). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExAllocCharacter(int cmd, char* result)
 {
 	int field;
@@ -5347,6 +5358,7 @@ int __cdecl cm_ExAllocCharacter(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: removes a transporter entity. Resolves
  * entity by ID and deallocates it from the game world. */

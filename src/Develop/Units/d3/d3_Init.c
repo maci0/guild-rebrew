@@ -60,7 +60,7 @@ void __cdecl d3_InitLightBuffers(int nlist, int nactive);
 void __cdecl d3_InitTextures(unsigned int n, int a2);
 void __cdecl d3_ResetRenderStates(int* a);
 void __cdecl d3_SetFogEnabled(char on);
-void __cdecl fcn_0043bc00(char a, char b);
+void __cdecl d3_SetFloorRenderFlags(char a, char b);
 void __cdecl d3_SelectShadowTextureFormat(int, int, int, int, int, int, int);
 void __cdecl InitColorTable(void);
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
@@ -129,7 +129,7 @@ char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
 	d3_SetFogEnabled(1);
 	d3_FogColor = 0;
 	g_6b7ff8 = g_10529e0.b34;
-	fcn_0043bc00(g_10529e0.b30, g_10529e0.b28);
+	d3_SetFloorRenderFlags(g_10529e0.b30, g_10529e0.b28);
 	d3_SelectShadowTextureFormat(g_10529e0.bpp, 0x80, 0x100, 0x20, 0, 1, 0x20);
 	InitColorTable();
 	g_6b8018 = 1;

@@ -35,12 +35,12 @@ float __cdecl d3_SignedPlanarAngle(float* vecA, float* vecB)
 	if (CompareVector3WithinTolerance(va, nvb, 1.0e-7f)) {
 		return -3.1415927f;
 	}
-	cr[0] = vb[2] * va[1] - vb[1] * va[2];
+	cr[0] = vb[2] * va[1] - va[2] * vb[1];
 	cr[1] = vb[0] * va[2] - vb[2] * va[0];
 	cr[2] = vb[1] * va[0] - vb[0] * va[1];
 	cross = d3_BasisUpX * cr[0] + d3_BasisUpY * cr[1] + d3_BasisUpZ * cr[2];
 	if (cross > 0.0f) {
-		return (float) (-asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]));
+		return (float) (-asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]));
 	}
-	return (float) (asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]) - g_662958);
+	return (float) (asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]) - g_662958);
 }

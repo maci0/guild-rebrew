@@ -27,7 +27,7 @@ float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 				do {
 					for (dx = -4; dx < 4; dx = dx + 1) {
 						if (row + k < width - 1 && dx + col < width - 1 && row + k > 0 && dx + col > 0) {
-							acc = acc + ((float) *(unsigned char*) (*(char**) (map + 0x28) + off + dx + col) * *(float*) (map + 0x14) + *(float*) (map + 4));
+							acc = acc + ((float) *(unsigned char*) (*(char**) (map + 0x28) + col + off + dx) * *(float*) (map + 0x14) + *(float*) (map + 4));
 						} else {
 							acc = acc + height;
 						}

@@ -16,7 +16,7 @@ extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char s_67d7d0[];
 
-#include "GOLDTL.fcn_00472960_gconf.h"
+#include "d2_plot_radius.h"
 
 void __cdecl d2_LockSurface(void*);
 int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);

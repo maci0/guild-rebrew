@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLDTL 0x0043bc00 */
 /* ADDRESS: GOLDDE 0x00434990 */
-void __cdecl fcn_0043bc00(char a, char b)
+void __cdecl d3_SetFloorRenderFlags(char a, char b)
 {
 	*(char*) FLAG_PAIR = a;
 	*(char*) (FLAG_PAIR + 1) = b;

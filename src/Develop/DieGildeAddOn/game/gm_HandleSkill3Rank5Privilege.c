@@ -7,7 +7,7 @@ int __cdecl d2_ShowPrivilegMessage(void*, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e3900 */
-int __cdecl fcn_004f7b20(unsigned char* obj, int* request)
+int __cdecl gm_HandleSkill3Rank5Privilege(unsigned char* obj, int* request)
 {
 	char buf[0x200];
 

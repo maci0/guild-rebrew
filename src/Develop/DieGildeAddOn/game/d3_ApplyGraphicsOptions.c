@@ -46,7 +46,7 @@ void __cdecl d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 void __cdecl ch_SetLowPolyMode(unsigned char);
 void __cdecl d3_SetCameraHeightFraction(int);
-void __cdecl fcn_0043bbf0(unsigned char);
+void __cdecl d3_SetFloorMipmapping(unsigned char);
 void __cdecl d3_ReleaseUnusedSceneObjects(void);
 void __cdecl d3_SetHighlightMode(int);
 void __cdecl d3_SetGammaParams(float*, float*, float*);
@@ -109,7 +109,7 @@ void __cdecl d3_ApplyGraphicsOptions(void)
 		d3_SetCameraHeightFraction((*(int*)&g_774694));
 	}
 	if (g_6b8304 != g_776668) {
-		fcn_0043bbf0(g_776668);
+		d3_SetFloorMipmapping(g_776668);
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);

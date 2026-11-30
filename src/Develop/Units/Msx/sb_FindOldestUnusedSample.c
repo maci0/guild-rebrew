@@ -58,7 +58,7 @@ char* __cdecl sb_FindOldestUnusedSample(void)
 					break;
 				}
 				idx++;
-				*(int*) (p + 4) = 0;
+				*(void**) (p + 4) = 0;
 				p = sb_FindVoiceBySample((int) found, &idx);
 			} while (p != 0);
 		}

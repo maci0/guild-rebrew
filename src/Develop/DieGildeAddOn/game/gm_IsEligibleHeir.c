@@ -2,7 +2,7 @@ int __cdecl gm_CheckEntityAgeLimit(unsigned short id);
 char* __cdecl gm_LookupEntityRecordById(int a1);
 
 /* ADDRESS: GOLDTL 0x00509480 */
-int __cdecl fcn_00509480(char* a, char* b)
+int __cdecl gm_IsEligibleHeir(char* a, char* b)
 {
 	char* other; int* refs; int* p;
 	int age_diff;

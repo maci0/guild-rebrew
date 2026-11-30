@@ -37,7 +37,7 @@ void __cdecl gm_KillAllSpieler(void);
 void __cdecl ch_ClearCharacters(void);
 void __cdecl d3_ClearAllSceneContexts(void);
 int __cdecl d3_LoadSceneAndTerrain(void* stream);
-int __cdecl fcn_00524040(void* stream);
+int __cdecl ls_LoadTownData(void* stream);
 int __cdecl ls_LoadExistingEntities(void* stream);
 int __cdecl ls_LoadClientBuildingEntityState(void* stream);
 void __cdecl m_FreeTracked(char* p);
@@ -146,7 +146,7 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	if (ls_LoadEntities(stream) == 0) {
 		goto fail;
 	}
-	if (fcn_00524040(stream) == 0) {
+	if (ls_LoadTownData(stream) == 0) {
 		goto fail;
 	}
 	if (ls_SaveVersion >= 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {

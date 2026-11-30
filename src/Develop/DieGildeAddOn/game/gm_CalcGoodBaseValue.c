@@ -14,20 +14,19 @@ extern char* lpObjektePROT;
 
 /* ADDRESS: GOLDTL 0x0050b840 */
 /* ADDRESS: GOLDDE 0x004f6880 */
-float __cdecl gm_CalcGoodBaseValue(int id)
+float __cdecl gm_CalcGoodBaseValue(int goodId)
 {
 	unsigned char* base;
 	float acc;
 	int i;
-	int t;
-	OBJECT_PROTOTYPE* r;
+	int buildingType;
 
 	base = *(unsigned char**) 0x868050;
-	t = ((int*) 0x99e0a0)[id];
+	buildingType = ((int*) 0x99e0a0)[goodId];
 	acc = 0.0f;
 	for (i = 0; i < 2; i++) {
-		acc += base[t * 0x24d + 0x233 + i] * 896.0f * 0.0013888888888888887;
+		acc += base[buildingType * 0x24d + 0x233 + i] * 896.0f * 0.0013888888888888887;
 	}
-	r = (OBJECT_PROTOTYPE*) lpObjektePROT + id;
-	return acc * r->value_022 / r->value_036;
+	return acc * ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_022
+		/ ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_036;
 }

@@ -36,12 +36,14 @@ int __cdecl ahm_RequestSetMatchingSlotValue(void* obj, int id, float fraction)
 	if (fraction > 0.0f) {
 		if (fraction < 1.0f) {
 			m.f = fraction;
-			return cm_RequestAhmCommand(&m);
+			goto send;
 		}
-	} else {
-		m.f = 0.0f;
-		return cm_RequestAhmCommand(&m);
+		goto clamp_one;
 	}
+	m.f = 0.0f;
+	goto send;
+clamp_one:
 	m.f = 1.0f;
+send:
 	return cm_RequestAhmCommand(&m);
 }

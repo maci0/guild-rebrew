@@ -15,30 +15,31 @@ int __cdecl hst_ReadDueText(int a0, char* textOut)
 	int diff;
 
 	do {
-		if (hst_HistoryTextActive != 0) {
-			if (hst_ParseDate(g_67fca8, 3, v4, a0) != 0) {
-				diff = gm_GameTime - v4[0];
-				if (diff == 1) {
-					v5 = 1;
-					hst_ParseText_Real(textOut, g_67fca8 + 1);
-					if (*textOut == 0)
-						v5 = 6;
-				} else if (diff > 1) {
-					v5 = 0;
-				} else {
-					v5 = 2;
-					break;
-				}
-				g_67fca8 += 3;
-				if (g_67fca4 < g_67fca8)
-					hst_HistoryTextActive = 0;
-			} else {
-				hst_HistoryTextActive = 0;
-				return 4;
-			}
+		if (hst_HistoryTextActive == 0)
+			goto inactive;
+		if (hst_ParseDate(g_67fca8, 3, v4, a0) == 0)
+			goto parse_err;
+		diff = gm_GameTime - v4[0];
+		if (diff == 1) {
+			v5 = 1;
+			hst_ParseText_Real(textOut, g_67fca8 + 1);
+			if (*textOut == 0)
+				v5 = 6;
 		} else {
-			return 3;
+			if (diff <= 1) {
+				v5 = 2;
+				return v5;
+			}
+			v5 = 0;
 		}
+		g_67fca8 += 3;
+		if (g_67fca4 < g_67fca8)
+			hst_HistoryTextActive = 0;
 	} while (v5 == 0 || v5 == 6);
 	return v5;
+inactive:
+	return 3;
+parse_err:
+	hst_HistoryTextActive = 0;
+	return 4;
 }

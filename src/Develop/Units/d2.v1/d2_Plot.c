@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/Error/error_message.h"
-#include "GOLDTL.fcn_00472960_gconf.h"
+#include "d2_plot_radius.h"
 
 typedef D2_FORM_RECORD Obj;
 

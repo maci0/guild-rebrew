@@ -11,7 +11,7 @@ int __cdecl txt_FindEntryIndex(const char* name);
 
 /* ADDRESS: GOLDTL 0x00524040 */
 /* ADDRESS: GOLDDE 0x0050d310 */
-int __cdecl fcn_00524040(void* stream)
+int __cdecl ls_LoadTownData(void* stream)
 {
 	char buf[256];
 	int count;

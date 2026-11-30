@@ -50,7 +50,7 @@ typedef struct {
 	char pad85[3];
 } CornerBoundsOut;
 
-char __cdecl fcn_00448c20(char* node, CornerBoundsOut* out)
+char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 {
 	char* obj;
 	char* mesh;

@@ -16,8 +16,9 @@ float __cdecl cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 	case 0:
 		{
 			float f;
-			f = 1.0f;
-			if (*(char*) ((char*) obj + 0x1c4) != 0) {
+			if (*(char*) ((char*) obj + 0x1c4) == 0) {
+				f = 1.0f;
+			} else {
 				f = 0.5f;
 			}
 			n = *(int*) (gm_GetEquippedCombatGear(obj) + 0x58);
