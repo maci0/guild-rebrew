@@ -18,6 +18,7 @@ extern char s_6a6a40[];
 extern char s_68be9c[];
 extern char s_68bea4[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -29,7 +30,6 @@ int __cdecl gm_IsEntityAtBuilding(int, int);
 void __cdecl gm_AddTime(void*, int, int, int);
 int __cdecl he_DetectNearbyPatrolAction(int*);
 int __cdecl gm_TryRecordCrime(int, int, int, int, int);
-void __cdecl cm_RequestPlayAnimation(int, char*, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 char* __cdecl he_StartHandlungSearch(int, int, int);
 int __cdecl cm_GetCommandStatus(int);

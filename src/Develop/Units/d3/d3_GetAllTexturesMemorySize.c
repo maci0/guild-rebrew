@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 
-void __cdecl d3_ResetMemoryCountFlags(int a);
 
 /* ADDRESS: GOLDTL 0x0045a170 */
 int __cdecl d3_GetAllTexturesMemorySize(void)

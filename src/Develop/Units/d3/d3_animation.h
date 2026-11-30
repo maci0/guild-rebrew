@@ -28,5 +28,6 @@ char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1);
 #ifndef REBREW_SERVER
 char __cdecl d3_ReleaseUnusedAnimations(int need, int have);
 #endif
+unsigned int __cdecl d3_AnimateObjectToTransform( char* object, float targetX, float targetY, float targetZ, float targetRotX, float targetRotY, float targetRotZ, unsigned int duration, unsigned char flags);
 
 #endif

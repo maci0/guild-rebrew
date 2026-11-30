@@ -2,6 +2,7 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 typedef struct
 {
@@ -16,7 +17,6 @@ typedef struct
 
 int __cdecl ahm_CheckFlag(char* p);
 int __cdecl ahm_HasRecipeSlotCapacity(char* p);
-int* __cdecl ahm_FindRecipePrototypeByKey(int id);
 int __cdecl cm_RequestAhmCommand(Msg18* m);
 
 /* ADDRESS: GOLDDE 0x004dac70 */

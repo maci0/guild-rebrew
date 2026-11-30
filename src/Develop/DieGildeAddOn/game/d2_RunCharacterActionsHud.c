@@ -23,8 +23,8 @@ int __cdecl d2_IsTutorialInactive(void);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunTalenteDialog(char*, int, int);
 void __cdecl d2_RunOwnBeweiseSichtenDialog(char*);
-void __cdecl d2_RunMeisterpruefungDialog(char*);
-void __cdecl d2_OpenSpionageTargetPicker(char*);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x00585640 */
 void __cdecl d2_RunCharacterActionsHud(char* e, int mode)

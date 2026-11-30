@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 /* SIZE 0x70 */
 typedef struct Tex {
 	char name[0x40];
@@ -23,7 +24,6 @@ extern unsigned int d3_TextureBankCount;
 extern int g_67bd2c;
 
 int __cdecl d3_ResolveTexturePath(char* name);
-void __cdecl d3_LoadTextureFromFile(int a1, int a2, void* a3, int a4, int a5, int a6);
 void __cdecl d3_SyncClonedTextureHandles(Tex* a0);
 
 /* ADDRESS: GOLDTL 0x0045ce90 */

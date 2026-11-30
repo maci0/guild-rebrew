@@ -25,7 +25,6 @@ void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl d2_ShowLoadGameMenu(void);
 int __cdecl d2_RunSaveGameDialog(void *);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl d2_ConfirmTextIdMessageBox(char *, int);
 int __cdecl cm_SendQuitGameCommand(void);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);

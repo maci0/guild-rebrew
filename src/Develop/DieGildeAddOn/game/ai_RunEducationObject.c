@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* s;
 	int id;
@@ -12,7 +13,6 @@ extern float g_10096ec;
 
 unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
 float* __cdecl gm_LookupSpecialObject(int id);
-int __cdecl gm_UseSpecialObject(char* e, Req* r);
 
 /* ADDRESS: GOLDTL 0x0049aa80 */
 /* ADDRESS: GOLDDE 0x004894c0 */

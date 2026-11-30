@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 extern int evt_ReturnValue;
 extern int evt_ReturnValue;
 
@@ -6,7 +7,6 @@ extern int evt_ReturnValue;
 extern char* evt_CurrentScript;
 
 int __cdecl evt_EvaluateExpression(int);
-int __cdecl evt_PopCallFrame(int);
 void __cdecl evt_RequestScriptExit(int);
 
 /* ADDRESS: GOLDDE 0x00421f90 */

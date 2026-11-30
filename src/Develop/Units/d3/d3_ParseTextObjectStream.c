@@ -1,6 +1,6 @@
+#include "Develop/Units/d3/client_scene_loader.h"
 
 
-void __cdecl d3_ParseTextBlock(void*, int, int, int);
 
 void __cdecl d3_ParseTextObjectStream(void* stream, int ctx)
 {

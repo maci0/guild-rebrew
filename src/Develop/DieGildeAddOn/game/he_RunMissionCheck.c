@@ -32,10 +32,10 @@ extern char gm_MissionJobs[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 void __cdecl he_FreeAction(char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl gm_CheckMissionCondition(rec24*);
 int __cdecl cm_RequestSysMessage(int, struct req*);
 int __cdecl cm_GetCommandStatus(int);
 

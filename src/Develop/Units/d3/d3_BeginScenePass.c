@@ -16,6 +16,7 @@ typedef long (__stdcall* D3_TEXTURE_SET_FN)(D3D_DEVICE_VIEW*, int, int);
 
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 extern VECTOR3 d3_SceneAmbientColor;
 extern float g_1052bd8;
 extern int g_1052bdc;
@@ -25,7 +26,6 @@ extern char d3_RenderAmbientOnly;
 extern unsigned char g_6b7ffd;
 extern char d3_LightingEnabled;
 
-void __cdecl d3_SetScaledMaterial(float a, char* b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00437160 */
 /* ADDRESS: GOLDDE 0x00430660 */

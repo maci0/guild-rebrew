@@ -84,4 +84,31 @@ int __cdecl d3_SpawnBlutlacheEffect(char* e);
 char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos);
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl d2_TurnBookPages(void* book, signed char dir);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_ParseTextBlock(void* stream, void* tbl, int count, int user);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d3_ReloadFloorTextureSlots(void* o);
+#endif
+
+#ifndef REBREW_SERVER
+struct D3_SCENE_CTX;
+struct D3_SCENE_OBJ;
+char __cdecl d3_MoveObjectToScene(struct D3_SCENE_OBJ* o, struct D3_SCENE_CTX* from, struct D3_SCENE_CTX* to);
+#endif
+
+#ifndef REBREW_SERVER
+struct Box;
+struct Corner;
+struct Corner* __cdecl d3_TransformBoundsCorners(struct Box* b, float* o, float* m);
+#endif
+
+int __cdecl d3_FreeRenderVertexBuffers(void);
+char __cdecl d3_MatchObjectNameCallback(int a1, int a2);
+int __cdecl d3_ReloadFloorTextureSlot(char* floor, int name, int idx);
 #endif

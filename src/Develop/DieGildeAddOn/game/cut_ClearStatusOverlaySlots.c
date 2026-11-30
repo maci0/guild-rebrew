@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 struct CUT_STATUS_SLOT {
 	int f0;
 	char* obj;
@@ -9,7 +10,6 @@ struct CUT_STATUS_SLOT {
 
 extern struct CUT_STATUS_SLOT g_9b4bc0[32];
 
-void __cdecl d3_SetObjectColorRgb(char*, int, int, int);
 
 void __cdecl d2_CloseAllEntityStatusPopups(void);
 void __cdecl d2_DestroyHudForm(void);

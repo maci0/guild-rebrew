@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
@@ -33,7 +34,6 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl gm_RandomMod(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl he_GetEntityHomeTarget(char*, int*, int*, int*);
 int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 /* ADDRESS: GOLDTL 0x00567590 */

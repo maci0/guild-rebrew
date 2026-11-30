@@ -1,8 +1,8 @@
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_GammaBrightness[3];
 extern float d3_GammaContrast[3];
 extern float d3_GammaExponent[3];
 
-void __cdecl d3_ApplyGammaRamp(void);
 
 /* ADDRESS: GOLDTL 0x0041b820 */
 /* ADDRESS: GOLDDE 0x004194c0 */

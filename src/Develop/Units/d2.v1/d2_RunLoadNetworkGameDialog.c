@@ -38,7 +38,6 @@ int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_ConfirmTextIdMessageBox(int, unsigned int);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005c1e90 */

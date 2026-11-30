@@ -15,8 +15,8 @@
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d3/d3_object.h"
 
-int __cdecl d3snd_SelectVoiceCode(int, int);
 char* __cdecl d2_RunSeance(char*, char*);
 unsigned short* __cdecl gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
 float __cdecl gv_CalcSeanceBonus(char*);

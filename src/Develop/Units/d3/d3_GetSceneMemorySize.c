@@ -10,7 +10,6 @@ typedef struct Count {
 extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 
-void __cdecl d3_ResetMemoryCountFlags(unsigned int);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
 int __cdecl d3_GetTerrainMemorySize(int, int);
 int __cdecl d3sm_GetMemorySize(int);

@@ -57,5 +57,6 @@ int __cdecl ch_GenerateNearbyWalkablePoints(float* position, int count, float* o
 int __cdecl ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy);
 void __cdecl ch_CollectContextCharacters(char* b);
 char* __cdecl ch_QueueWalkToDummy(char* owner, char* e);
+char __cdecl ch_FindWalkableCell(char* map, float* from, float* to, int x, int y, int* outX, int* outY, int maxRows, int flags);
 
 #endif

@@ -38,7 +38,6 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 void __cdecl gm_AddTime(char*, int, int, int);
 int __cdecl d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
-int __cdecl d2_DrawPersonTile(int, int, int, DUELL_PERSON_SLOT*);
 void __cdecl cm_SendSetHE(int, void*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x0054f600 */

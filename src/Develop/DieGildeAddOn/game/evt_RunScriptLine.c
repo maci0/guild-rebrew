@@ -2,8 +2,8 @@ extern char g_677c94[];
 extern char g_6b23a4[];
 extern char g_6b25b0[];
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
-int __cdecl evt_RunScript(char* script);
 void __cdecl evt_CallScriptFunction(char* o, int n, ...);
 char* __cdecl fcn_0064f026(char* s, char* delim);
 int __cdecl _isctype(int c, int mask);

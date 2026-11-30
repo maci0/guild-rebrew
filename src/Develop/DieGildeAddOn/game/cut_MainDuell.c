@@ -28,6 +28,7 @@ extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_9afde0;
 extern int cut_DuelFighterB;
 
@@ -39,7 +40,6 @@ void __cdecl cut_StartSceneCutscene(char* name);
 void __cdecl cut_InitShufflePool(int v);
 int __cdecl gm_GetSeason(int* p);
 int __cdecl d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3);
-char __cdecl d3_InterpolateSceneFog(unsigned int a, unsigned int b, float t);
 void __cdecl d3_ResetActionTimers(void);
 void __cdecl msx_StartMusicIfAllowed(char* s);
 void* __cdecl sb_LoadSampleBank(char* name, int init);

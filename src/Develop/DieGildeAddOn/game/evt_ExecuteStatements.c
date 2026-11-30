@@ -33,7 +33,6 @@ extern char* evt_MemberScopeScript;
 void __cdecl evt_ReadToken(char* pos, void* t);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 void __cdecl evt_RequestScriptExit(char* g);
-int __cdecl evt_PopCallFrame(char* g);
 void __cdecl evt_ParseWhile(void);
 void __cdecl evt_IncludeScript(void);
 void __cdecl evt_ReturnFromFunction(void);

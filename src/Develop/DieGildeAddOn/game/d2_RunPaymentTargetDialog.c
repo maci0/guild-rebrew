@@ -23,7 +23,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl d2_ClampAmountToRange(int, int, int, int*);
 int __cdecl gm_AmountToUnits(int, unsigned char);
-void __cdecl d2_DrawLawCandidateStatus(int*);
 int __cdecl d2_GetControlValue(int);
 int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 int __cdecl gm_CheckEntityStock(void*, int, unsigned char);

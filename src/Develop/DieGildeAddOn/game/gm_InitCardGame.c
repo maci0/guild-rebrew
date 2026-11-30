@@ -43,6 +43,7 @@ typedef struct {
 } Game;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern Card_1007ce0 g_1007ce0[24];
 extern Player g_1007e60[2];
 extern unsigned char gm_ActiveTownIndex;
@@ -53,7 +54,6 @@ int __cdecl gm_FindHeadIconIndex(char* name);
 int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);
 int __cdecl gm_AmountToUnits(int a, unsigned char b);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char b);
-int __cdecl gm_ResetCardGameRound(Game* s);
 
 /* ADDRESS: GOLDDE 0x004955b0 */
 int __cdecl gm_InitCardGame(char* owner, Game* game)

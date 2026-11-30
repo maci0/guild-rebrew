@@ -228,4 +228,22 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2);
 
 int __cdecl d2_CheckTutCh4Cat12Action78Gate(int* m);
 int __cdecl d2_ConfirmPatrol(int unused, char* str);
+#ifndef REBREW_SERVER
+int __cdecl d2_DrawBankSpriteScaled(int x, int y, int unused, void* bank, int idx, float scale);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_HandleTalentLevelDialog(void* p);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_UpdateRoutePointImage(void* r);
+#endif
+
+void __cdecl d2_InitTutCh2RathausStep(void* mode);
+void __cdecl d2_ResetTextLog(void);
+int __cdecl d2_RunMeisterpruefungDialog(void);
+int __cdecl d2_RunStadtwacheDispatchDialog(int unused, char* param);
+int __cdecl d2_UpdateTutCh2Action110Step(int* msg);
+int __cdecl d2_UpdateTutCh4Cat02Msg10Step(int* ev);
 #endif /* CLIENT_DIALOG_HELPERS_H */

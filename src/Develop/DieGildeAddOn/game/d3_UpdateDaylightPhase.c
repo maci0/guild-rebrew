@@ -37,6 +37,7 @@ extern int g_6a292a;
 extern int g_6a2934;
 extern unsigned char* g_7e4548;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern Slot_1043340 g_1043340[64];
 extern int g_7e4468;
 extern int g_7e446c;
@@ -56,7 +57,6 @@ int __cdecl abs(int);
 #pragma intrinsic(fabs, abs)
 
 char __cdecl d3_ToggleSceneObjFlag(char* e, int flag);
-void __cdecl d3_InterpolateSceneFog(int a, int b, float v);
 void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char (__cdecl* fn)(char*, int), int arg);
 void __cdecl d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
 

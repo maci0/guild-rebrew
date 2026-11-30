@@ -17,4 +17,9 @@ int __cdecl ls_ReloadAvatarStatesWrapper(void);
 int __cdecl ls_LoadSavegame(char* cpath);
 #endif
 
+/* Client-only callers; declared in server sources these move server code. */
+#ifndef REBREW_SERVER
+char __cdecl d3_BindBuildingSceneObjects(char* e);
+#endif
+
 #endif /* LOADSAVE_H */

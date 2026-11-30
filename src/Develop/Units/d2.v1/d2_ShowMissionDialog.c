@@ -5,6 +5,7 @@
 extern char g_681130[];
 extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int h);
 int __cdecl d2_LoadForm(int a, int b, int* c);
@@ -13,7 +14,6 @@ void __cdecl d2_SetForm(int h, int on);
 void __cdecl io_AppendText(int id, int a, int b);
 int __cdecl main_RunFrameLoop(void (__cdecl* cb)(int), int flags);
 void __cdecl d2_DestroyForm(int h);
-void __cdecl main_ExitToGameLoop(int arg);
 
 /* ADDRESS: GOLDDE 0x004a44a0 */
 void __cdecl d2_ShowMissionDialog(int arg)

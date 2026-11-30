@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct
 {
 	int used;
@@ -33,7 +34,6 @@ typedef struct
 
 #define PARTS(t) (*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))
 
-void __cdecl d3_ResetMemoryCountFlags(int a);
 
 /* ADDRESS: GOLDTL 0x00459d90 */
 int __cdecl d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)

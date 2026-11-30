@@ -14,6 +14,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern VECTOR3 d3_SceneAmbientColor;
 extern float g_1052bd8;
@@ -28,7 +29,6 @@ extern unsigned char g_6b7fff;
 extern char g_6b8000;
 char d3_LightingEnabled = 1;
 
-void __cdecl d3_SetScaledMaterial(float a, char* b, int c, char d);
 
 /* ADDRESS: GOLDDE 0x004307d0 */
 void __cdecl d3_SetRenderMaterialState(unsigned char alpha, unsigned char flags, int color, unsigned char test, unsigned char cull)

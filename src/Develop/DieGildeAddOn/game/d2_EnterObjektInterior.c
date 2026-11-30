@@ -18,13 +18,10 @@ char __cdecl d3_DeinitUniverse(int);
 void* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_RunDefaultBuildingInterior(void*);
 void __cdecl d2_RunFriedhofKapelleMenu(void*);
-void __cdecl d2_RunUpgradeTechTreeHud(void*);
 void __cdecl d2_RunWorkshopBookHud(void*);
 void __cdecl d2_RunWacheInteriorHud(void*);
-void __cdecl d2_RunFriedhofInteriorHud(void*);
 void __cdecl d2_RunFriedhofSeanceMenu(void*);
 void __cdecl d2_RunContactMenu(void*);
-void __cdecl d2_RunTheaterInteriorHud(void*);
 
 /* Saves the current render/scene state, notifies the game of the incoming
  * message id, dispatches it to its handler and then restores the state. */

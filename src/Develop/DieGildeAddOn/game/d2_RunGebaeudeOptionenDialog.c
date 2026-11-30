@@ -8,6 +8,7 @@
  * +0x25 and +0x27, flags at +0x5a/+0x5b, side byte at +0x5c, byte at
  * +0x65, int at +0x69. */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	int len;
 	int other;
@@ -91,7 +92,6 @@ void __cdecl io_FormatTextBuffer(char* out, int id, ...);
 int __cdecl d2_ShowModalMessageBox(char* text, int mode);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
 void __cdecl d2_SetElementEnabled(int a, int b);
-void __cdecl d2_SetBildArgument(int a, int b);
 void __cdecl d2_SetFormVisibility(int a, int b);
 void __cdecl d2_DestroyForm(int a);
 int __cdecl d2_GetControlValue(int a);
@@ -108,7 +108,7 @@ int __cdecl fcn_0050d2a0(char* a);
 void __cdecl d2_RunTechTreeDialog(int a, int b);
 void __cdecl d2_ShowSellGebaeudeDialog(int a);
 void __cdecl d2_ShowRenovationDialog(int a);
-void __cdecl d2_ShowGebaeudeSaleDialog(int a);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl d2_RunRoomUpgradeDialog(int a);
 void __cdecl d2_RunBuildingUpgradeDialog(int a);
 void __cdecl d2_RunSellGebaeudeDialog(int a);

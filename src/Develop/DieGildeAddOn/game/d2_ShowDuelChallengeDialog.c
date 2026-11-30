@@ -34,6 +34,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char s_6ac494[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowModalMessageBox(char*, int);
@@ -42,7 +43,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
-void __cdecl d2_DrawLawCandidateStatus(int*);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl cm_SendCopyEntityData(struct msg*);

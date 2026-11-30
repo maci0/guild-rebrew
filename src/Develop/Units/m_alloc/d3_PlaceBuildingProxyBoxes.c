@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d3/d3_object.h"
 typedef struct BoxRec {
 	char name[0x40];
 	float lo[4];
@@ -29,7 +30,6 @@ void __cdecl d3_VisitSceneObjects(int, int, int, int (__cdecl*)(), Query*);
 int __cdecl d3_CollectMatchingSceneObjects(char* name, int* list);
 char* __cdecl d3_SpawnObject(int kind, char* name);
 void __cdecl d3_RegisterSceneObjectTl(char* o);
-char __cdecl d3_ReparentObject(char* e, char* parent);
 void __cdecl d3_SetNodePosition(char* o, float* pos);
 void __cdecl d3_SetObjectRotation(char* o, float* rot);
 void __cdecl fcn_004442be0(char* o);

@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 
@@ -9,7 +10,6 @@ extern char g_6ab07c[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenBeichteDialog(int);
 
 /* ADDRESS: GOLDDE 0x00590d60 */
 void __cdecl d2_RunBeichtstuhlMenu(int building)

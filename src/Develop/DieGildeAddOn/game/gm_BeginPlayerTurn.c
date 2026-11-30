@@ -98,6 +98,7 @@ int __cdecl gm_GetSeason(int*);
 int __cdecl gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetBackdropResource(int);
@@ -141,7 +142,6 @@ unsigned short __cdecl fcn_0042e410(int);
 int __cdecl gm_GetEntityMood(void*);
 int __cdecl gm_CalculateGebaeudeValue(void*, int);
 int __cdecl gm_IsNpcEntityState(void*);
-int __cdecl he_GetEntityHomeTarget(void*, int*, int*, int*);
 void* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
 void __cdecl fcn_00406120(void*);

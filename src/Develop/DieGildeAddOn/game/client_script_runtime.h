@@ -43,4 +43,14 @@ int __cdecl evt_ParseIfHead(void);
 int __cdecl evt_SkipBlock(char dir);
 #endif
 
+#ifndef REBREW_SERVER
+int __cdecl evt_CalcScriptMemSize(void* s);
+#endif
+int __cdecl evt_RunScript(char* script);
+
+#ifndef REBREW_SERVER
+struct script_427b40;
+int __cdecl evt_PopCallFrame(struct script_427b40* s);
+#endif
+
 #endif

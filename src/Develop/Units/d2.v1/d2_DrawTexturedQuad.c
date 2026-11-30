@@ -33,6 +33,7 @@ struct VB {
 };
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef int (__stdcall* Scene47c9c0Fn)(D3D_DEVICE_VIEW*);
 typedef int (__stdcall* Texture47c9c0Fn)(D3D_DEVICE_VIEW*, int, int);
 typedef int (__stdcall* Draw47c9c0Fn)(D3D_DEVICE_VIEW*, int, int, int);
@@ -57,7 +58,6 @@ extern int tp_d2_QuadVertexBuffer;
 
 
 int __cdecl d2_BuildQuadVertices(int, int, int, int, Quad*);
-void __cdecl d2_SetQuadAlpha(Quad*, int);
 void __cdecl d2_BindQuadVertexBuffer(void);
 void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 

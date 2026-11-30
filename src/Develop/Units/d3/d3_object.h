@@ -181,6 +181,20 @@ char __cdecl d3_BindAnimTrackNodes(char* obj);
 char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
 void __cdecl d3_ResetRenderStates(unsigned char* flags);
 int __cdecl d3_ResolveSceneObjectProtoId(char* obj);
+void __cdecl d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned char b);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d3snd_SelectVoiceCode(unsigned value, int mode);
+void __cdecl d3_ResetMemoryCountFlags(unsigned int flags);
+char __cdecl d3_InterpolateSceneFog(unsigned int slotA, unsigned int slotB, float t);
+#endif
+
+#ifndef REBREW_SERVER
+struct Ent;
+char __cdecl d3_ReparentObject(struct Ent* e, struct Ent* parent);
+int __cdecl d3_ApplyGammaRamp(void);
+void __cdecl d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint);
 #endif
 
 #endif

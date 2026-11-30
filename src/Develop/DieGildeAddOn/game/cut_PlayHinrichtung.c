@@ -2,6 +2,7 @@
 #include <string.h>
 #include "game_data.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int cut_EventLoopFlags;
 extern int d2_SuppressOverlay;
 extern int cut_StartTick;
@@ -24,7 +25,6 @@ void __cdecl d3_DestroySkyLayer(void);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl msx_RestoreMusicIfAllowed(void);
 int __cdecl d3_BlendSceneLightingPreset(int, float, float, int);
-void __cdecl d3_InterpolateSceneFog(int, int, float);
 
 /* ADDRESS: GOLDTL 0x004e1b00 */
 /* ADDRESS: GOLDDE 0x004ce510 */

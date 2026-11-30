@@ -2,6 +2,7 @@ extern char gm_EntitySlotTable[];
 extern char g_6a69c8[];
 extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
@@ -12,7 +13,6 @@ int __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl cm_SendBlockCharacter(int, int, int);
-int __cdecl he_GetEntityHomeTarget(char*, int*, int*, int*);
 int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
 int __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl he_fn_Handlung(void);

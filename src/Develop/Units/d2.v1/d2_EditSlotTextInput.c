@@ -13,8 +13,6 @@ extern int tp_d2_SelectedControl;
 
 void __cdecl d2_SetElementFont(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SelectControl(int);
-void __cdecl d2_SetBildArgument(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyElement(int);

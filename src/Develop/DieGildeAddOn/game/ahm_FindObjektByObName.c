@@ -1,5 +1,5 @@
 
-void __cdecl gm_FindObjektPrototypeByName(int value);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004da120 */
 void __cdecl ahm_FindObjektByObName(int value)

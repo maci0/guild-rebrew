@@ -69,6 +69,10 @@ int __cdecl msx_ReleaseDigitalHandle(int* audio);
 
 #ifndef REBREW_SERVER
 void __cdecl msx_OverrideMusicTrack(char* snd);
+int __cdecl msx_GetStreamLengthMs(int streamHandle, int outLengthMs);
+int __cdecl msx_ReleaseAllDrivers(void);
+int* __cdecl sbs_GetFirstRootSample(int dst, int size);
+int __cdecl msx_SetMasterVolume(int* audio, int value);
 #endif
 int __cdecl msx_CloseAllWaveDrivers(void);
 int __cdecl msx_RegisterAILShutdown(void);

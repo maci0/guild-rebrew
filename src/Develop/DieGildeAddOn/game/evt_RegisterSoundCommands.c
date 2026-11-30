@@ -15,7 +15,6 @@ int __cdecl PlaySample();
 int __cdecl StopSample();
 int __cdecl GetSampleBankHandle();
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-int __cdecl WaitForSample();
 int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 void __cdecl evt_RegisterVariable(const char*, void*, ...);
 

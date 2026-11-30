@@ -16,7 +16,6 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText();
 int __cdecl d2_BuildPersonStatusDesc(struct sel*);
-void __cdecl d2_DrawPersonTile(int, int, int, struct sel*);
 float __cdecl gm_GetEntityAge(unsigned short);
 int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"

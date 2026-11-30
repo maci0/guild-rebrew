@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
  * with id 8 through fcn_004e7160 at 0x4e7299; frame is a 0x23EC-byte local
  * block (single `add esp,0x23EC; ret` exit at 0x4e3018/0x4e301e). */
@@ -9,7 +10,6 @@ int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
 void __cdecl cut_StartSceneCutscene(char* s);
 void __cdecl d3_InitSkyLayer(char* s);
 void __cdecl d3_BlendSceneLightingPreset(int a, int b, float f, int c);
-void __cdecl d3_InterpolateSceneFog(int a, int b, float f);
 int __cdecl evt_StartGfxScript(char* s, void* p);
 int __cdecl cut_WaitForTimeoutOrInput(int a, int b, int c);
 void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);

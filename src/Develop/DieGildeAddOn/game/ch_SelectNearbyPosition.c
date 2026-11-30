@@ -2,7 +2,7 @@ extern int d3_ActiveScene;
 
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 unsigned short __cdecl gm_RandomMod(int);
-char __cdecl ch_FindWalkableCell(char*, float*, float*, int, int, int*, int*, int, int);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 void __cdecl d3_GridPointToWorld(char*, int, int, int);
 
 

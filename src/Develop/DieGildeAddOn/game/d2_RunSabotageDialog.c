@@ -3,6 +3,7 @@ extern char g_662b10[];
 extern char g_6ac494[];
 extern char g_67eac4[];
 #include <string.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern unsigned char gm_ActiveTownIndex;
 extern int d2_CurrentElementId;
@@ -32,7 +33,6 @@ void __cdecl d2_SetForm(int dlg, int flag);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl io_AppendText(int id, ...);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
-int __cdecl d2_DrawLawCandidateStatus(unsigned int* ids);
 int __cdecl main_RunFrameLoop(void* fn, int key);
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendCopyEntityData(char* msg);

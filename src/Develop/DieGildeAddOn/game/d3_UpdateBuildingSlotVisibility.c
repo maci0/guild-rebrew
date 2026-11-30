@@ -8,12 +8,12 @@ extern char* lpObjektePROT;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* d2_InteriorBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char d3_CurrentSeason;
 
 extern void* __cdecl gm_QueryEntities(int list, int a, int b, ...);
 extern void* __cdecl gm_NextEntityQueryMatch(void);
 extern int __cdecl gm_IsRawItem(int handle);
-extern int __cdecl gm_FindObjektPrototypeByName(char* key);
 extern int __cdecl gm_GetEntityUiFlags(int a, void* table, void* record, int mode);
 extern void __cdecl d3_SetSubtreeVisible(char* record, int mode);
 extern char __cdecl d3_ComputeObjectBoundingSphere(char* record, char* scene, float* out, float* value);

@@ -7,7 +7,6 @@ int __cdecl d3sm_GetObjectSuperMap();
 int __cdecl ch_RestoreGridRegion();
 int __cdecl ch_MarkGridDiamond();
 int __cdecl ch_DownsamplePath();
-char __cdecl ch_FindWalkableCell();
 int __cdecl ch_CopyMapBounds();
 int __cdecl ch_CollectCharacterOccupiedCells();
 int __cdecl d3_GetContextIndex();

@@ -1,6 +1,6 @@
 
 
-void __cdecl d3_SetObjectColorRgb(char*, char, char, char);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x00413220 */
 char __cdecl d3_SetObjectColorBytes(char* object, char* rgb)

@@ -23,6 +23,12 @@ int __cdecl cm_AppendDesireDelta(unsigned char kind, int value);
 void __cdecl cm_PruneCompletedStraftaten(void);
 void __cdecl cm_RequestSellObjekt(char* e);
 int __cdecl cm_UpdateStraftatState(int a, int b, unsigned int st, int flag);
+void __cdecl cm_RequestSetEntityLevel(int entityId, char level);
+#endif
+
+#ifndef REBREW_SERVER
+void* __cdecl gv_PickRandomFieldEntry(unsigned char* e);
+void __cdecl cm_RequestPlayAnimation(int entity_id, int anim_name, char count);
 #endif
 
 #endif /* COMMAND_H */

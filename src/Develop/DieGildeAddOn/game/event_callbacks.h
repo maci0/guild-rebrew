@@ -72,4 +72,9 @@ void __cdecl cut_WaitForScriptExit(int script_id);
 void __cdecl cut_WaitSeconds(int secs);
 
 void __cdecl cut_PlayHitReaction(char* o);
+#ifndef REBREW_SERVER
+struct COMBAT_WORLD;
+char* __cdecl cut_ResolveCombatWinner(struct COMBAT_WORLD* world);
+#endif
+
 #endif

@@ -258,4 +258,17 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p);
 void __cdecl d2_RefreshTownView(unsigned char a0, int a1);
 void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr);
 
+#ifndef REBREW_SERVER
+int __cdecl d2_DrawPersonTile(int x, int y, int win, void* selection);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_SetQuadAlpha(void* verts, unsigned char alpha);
+void __cdecl d2_OpenBeichteDialog(unsigned char* e);
+#endif
+int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags);
+void __cdecl d2_DrawLawCandidateStatus(int* o);
+void __cdecl d2_SelectControl(int slot);
+void __cdecl d2_SetBildArgument(int i, int v);
+
 #endif

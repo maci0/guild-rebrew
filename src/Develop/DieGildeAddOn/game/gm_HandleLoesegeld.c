@@ -1,5 +1,6 @@
 extern char g_7f4c00[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern int cm_PacketDeltaBase;
 extern unsigned char gm_ActiveTownIndex;
 
@@ -19,7 +20,6 @@ void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int __cdecl ch_StartMovement(int, int, int, int, int, char*);
 int __cdecl cm_SendBlockCharacter(int, int, int);
-int __cdecl he_GetEntityHomeTarget(unsigned short*, int*, int*, int);
 int __cdecl gm_GetEntityTableEntry(char*);
 int __cdecl cm_SendSetHE(int, void*);
 void __cdecl he_FreeAction(char*);

@@ -80,6 +80,14 @@ int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, 
 int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2);
 int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5);
 void __cdecl d2_EnterObjektInterior(void* objMessage);
+void __cdecl d2_OpenLagerTradeMode2(void* p);
+void __cdecl d2_OpenSpionageTargetPicker(void);
+int __cdecl d2_RunEntfuehrungDialog(void* a0);
+void __cdecl d2_RunFriedhofInteriorHud(int a);
+void __cdecl d2_RunTheaterInteriorHud(int a);
+void __cdecl d2_RunUpgradeTechTreeHud(int a);
+void __cdecl d2_ShowBuildingTurnSummary(unsigned char* a);
+void __cdecl d2_ShowGebaeudeSaleDialog(char* e);
 #endif
 
 #ifndef REBREW_SERVER
@@ -262,9 +270,6 @@ void __cdecl he_AllocPredigt(char* u);
 #endif
 
 #ifndef REBREW_SERVER
-#endif
-
-#ifndef REBREW_SERVER
 unsigned int __cdecl gm_MissionRandomMod(unsigned int n);
 void __cdecl he_AllocSmokeEffect(char* o);
 #endif
@@ -304,6 +309,36 @@ int __cdecl ai_FilterCandidateLimit(void* p, int flag, int limit);
 
 #ifndef REBREW_SERVER
 int __cdecl ai_SelectZunftPrivilegeGroup(void* entity);
+int __cdecl gm_FindObjektPrototypeByName(char* name);
+void __cdecl main_ExitToGameLoop(void* fn);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl gm_ResetCardGameRound(void* game_state);
+void __cdecl WaitForSample(int* sample);
+#endif
+
+#ifndef REBREW_SERVER
+struct Ent;
+struct Ent* __cdecl ai_PickIdleGraveyardWorker(int owner);
+#endif
+
+#ifndef REBREW_SERVER
+struct Cmd;
+int __cdecl gm_CheckMissionCondition(struct Cmd* c);
+#endif
+
+#ifndef REBREW_SERVER
+struct Hand;
+int __cdecl gm_FindCardHighStraight(struct Hand* in, struct Hand* out, int disabled);
+#endif
+
+#ifndef REBREW_SERVER
+struct Cmd;
+struct Ent;
+int __cdecl gm_UseSpecialObject(struct Ent* ent, struct Cmd* cmd);
+char* __cdecl gm_FindMissionByEntityId(int* query);
+int __cdecl gm_HandleGegenspionage(unsigned char* e);
 #endif
 
 #endif

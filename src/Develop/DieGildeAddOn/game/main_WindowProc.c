@@ -17,7 +17,6 @@ void __cdecl d3_ReleaseRenderVertexBuffers(void);
 void __cdecl d3_CreateRenderVertexBuffers(void);
 void __cdecl io_AcquireKeyboard(int);
 void __cdecl io_AcquireMouse(int);
-void __cdecl msx_ReleaseAllDrivers(void);
 void __cdecl msx_ReacquireAllWaveDrivers(int, int);
 void __cdecl d3_ResetDeviceObjects(void);
 void __cdecl d3_AcquireBackBuffer(void);

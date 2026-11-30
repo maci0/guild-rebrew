@@ -4,7 +4,7 @@ char* __cdecl gm_FindOrCreateEntitySlot(int, char*);
 char* __cdecl gm_GetEquippedCombatGear(char*);
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 char __cdecl d3sm_3D2SuperMap(int, int, void*, void*, void*);
-void __cdecl d3_SetObjectColorRgb(int, int, int, int);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowStatusBanner(char*);
 

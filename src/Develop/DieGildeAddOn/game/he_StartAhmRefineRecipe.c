@@ -2,11 +2,11 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float flt_0_0;
 
 char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl ahm_FindRecipePrototypeByKey(int);
 float __cdecl ahm_CalcResearchStep(char*, char*, int*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);

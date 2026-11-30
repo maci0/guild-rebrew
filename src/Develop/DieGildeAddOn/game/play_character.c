@@ -5,10 +5,10 @@ extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 
 #include "Develop/Units/Msx/client_sound.h"
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 int __cdecl evt_LoadGfxScript(const char* name);
-int __cdecl evt_RunScript(char* script);
 
 extern int evt_ActiveContextId;
 

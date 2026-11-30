@@ -1,6 +1,6 @@
 
 
-void __cdecl d3_SetObjectColorRgb(int, int, int, int);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x004131e0 */
 void __cdecl d3_SetObjectGreyTint(int a1, int enabled)

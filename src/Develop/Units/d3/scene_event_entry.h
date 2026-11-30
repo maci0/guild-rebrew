@@ -8,4 +8,6 @@ typedef struct SCENE_EVENT_ENTRY {
 } SCENE_EVENT_ENTRY;
 // SIZE 0x24
 
+extern SCENE_EVENT_ENTRY d3_SceneEvents[8];
+
 #endif

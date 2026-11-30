@@ -6,9 +6,9 @@ extern char gm_TownTable[];
 extern char g_1015da0[];
 extern char g_6ac3d0[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern float g_6ab3e0;
 
-void __cdecl d2_ReleaseSurfaceGroup(int, int);
 int __cdecl fcn_0064d41a(char*, const char*, ...);
 int* __cdecl d2_LoadBmp24Surface(char*);
 int __cdecl d2_CreateTiledSurface(int, int, int, int, int*, int);

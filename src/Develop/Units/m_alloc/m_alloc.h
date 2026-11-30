@@ -47,4 +47,19 @@ void __cdecl d3_SetSkyLayerTexture(void* a1, int assetName);
 int __cdecl evt_FreeScript(char* script);
 #endif
 
+#ifndef REBREW_SERVER
+struct VAL_OBJ;
+void __cdecl ch_ValidateActorPtrs(struct VAL_OBJ* o);
+#endif
+
+#ifndef REBREW_SERVER
+struct Group;
+void __cdecl d2_ReleaseSurfaceGroup(struct Group* g);
+#endif
+
+#ifndef REBREW_SERVER
+struct unk_436ff0;
+void __cdecl d3_LoadTextureFromFile(char* name, int format, struct unk_436ff0** tex, unsigned char mips, unsigned int width, unsigned int height);
+#endif
+
 #endif /* M_ALLOC_H */

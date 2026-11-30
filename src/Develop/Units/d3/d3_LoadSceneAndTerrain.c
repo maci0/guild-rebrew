@@ -21,7 +21,6 @@ void __cdecl d3_SelectSceneContext(int, int);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 int __cdecl d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
-void __cdecl d3_BindBuildingSceneObjects(void);
 
 /* ADDRESS: GOLDDE 0x0050b570 */
 int __cdecl d3_LoadSceneAndTerrain(void* stream)

@@ -174,4 +174,19 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 void __cdecl he_UpdateEvent0a0(char* p);
 #endif
 
+#ifndef REBREW_SERVER
+void __cdecl he_RunDuellChallenge(void* o);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_StartPamphlet(unsigned char* action);
+#endif
+int __cdecl he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3);
+
+#ifndef REBREW_SERVER
+struct house;
+void __cdecl he_SwapZigeunerMoods(struct house* a, struct house* b);
+void __cdecl he_SendZigeunerMsg9f(char* a, char* b);
+#endif
+
 #endif

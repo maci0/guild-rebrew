@@ -1,12 +1,9 @@
 extern char* evt_CurrentScript;
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
-int __cdecl d3_AnimateObjectToTransform(char* e, float x, float y, float z, float rx, float ry, float rz, int w, int f);
+#include "Develop/Units/d3/d3_animation.h"
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
-int __cdecl d3_AnimateObjectToTransform(char* e, float x, float y, float z, float rx, float ry, float rz, int w, int f);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
-int __cdecl d3_AnimateObjectToTransform(char* e, float x, float y, float z, float rx, float ry, float rz, int w, int f);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
-int __cdecl d3_AnimateObjectToTransform(char* e, float x, float y, float z, float rx, float ry, float rz, int w, int f);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 void __cdecl d3_ReplaceObjectModel(char* e, int v);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);

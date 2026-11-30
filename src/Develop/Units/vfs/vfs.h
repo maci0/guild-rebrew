@@ -40,4 +40,9 @@ int __cdecl ls_WriteBuildingEntityState(char* file);
 int __cdecl txt_GetCitySelectInfo(char* key, char* out);
 #endif
 
+#ifndef REBREW_SERVER
+struct Node;
+void __cdecl d3_WriteSceneNodeTree(int stream, struct Node* n);
+#endif
+
 #endif /* VFS_H */
