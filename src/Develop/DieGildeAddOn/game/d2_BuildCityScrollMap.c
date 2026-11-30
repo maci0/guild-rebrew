@@ -1,3 +1,4 @@
+#include "client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "game_data.h"
@@ -275,8 +276,8 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 		d3_SelectSceneContext(0, 1);
 		g_cur_dir = g_town_dir(town);
 		g_cur_building = (char*) &d2_Windows[g_town_dir(town)];
-		p = (char*) 0x6a4770;
-		while (p < (char*) 0x6a4870) {
+		p = g_AmbushLocationNames[0];
+		while (p < (char*) (g_AmbushLocationNames + 8)) {
 			obj = d3_FindSceneObject(0, 0x100, 0, p);
 			if (obj != 0) {
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);

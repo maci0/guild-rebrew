@@ -45,7 +45,7 @@ extern unsigned char* lpGebaeudePROT;
 #define AHM_BUILDING_PROTOTYPES ((char*)lpGebaeudePROT)
 #endif
 extern unsigned char g_alchemy_random_table[];
-extern int g_alchemy_entity_table[];
+extern unsigned char g_alchemy_entity_table[928];
 
 int* __cdecl ahm_LookupEntityInTable(int);
 
@@ -1064,9 +1064,9 @@ int* __cdecl ahm_LookupEntityInTable(int entity_id)
 	int i;
 	int* table_cursor;
 
-	for (i = 0, table_cursor = g_alchemy_entity_table; (int) table_cursor < (int) (g_alchemy_entity_table + 0x17 * 10); table_cursor += 0x17, i++) {
+	for (i = 0, table_cursor = (int*) g_alchemy_entity_table; (int) table_cursor < (int) (g_alchemy_entity_table + 0x5c * 10); table_cursor += 0x17, i++) {
 		if (*table_cursor == entity_id) {
-			return g_alchemy_entity_table + i * 0x17;
+			return (int*) (g_alchemy_entity_table + i * 0x5c);
 		}
 	}
 	return (int*) 0;

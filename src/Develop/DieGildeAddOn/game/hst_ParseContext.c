@@ -1,3 +1,4 @@
+#include "client_table_names.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -68,11 +69,11 @@ lookup:
 	} else {
 		text += 1;
 		index = 0;
-		for (t = (char*) 0x680378; (int) t < 0x680738; t += 0x40, index++) {
+		for (t = hst_ContextNames[0]; (int) t < (int) (hst_ContextNames + 15); t += 0x40, index++) {
 			if (memcmp(text, t, strlen(t)) == 0)
 				break;
 		}
-		if ((int) t >= 0x680738) {
+		if ((int) t >= (int) (hst_ContextNames + 15)) {
 			p = (char*) 0x68092c;
 			goto error;
 		}

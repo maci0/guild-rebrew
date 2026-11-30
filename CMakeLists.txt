@@ -511,6 +511,8 @@ if(REBREW_BUILD_GOLD)
 
   if(GOLD_SOURCES)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})
+    target_sources(europa1400gold PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
+
 
     target_link_libraries(europa1400gold PRIVATE ${REBREW_EXTERNAL_LIBS})
 
@@ -665,6 +667,8 @@ if(REBREW_BUILD_GOLDTL)
 
   if(GOLDTL_SOURCES)
     add_executable(europa1400gold_tl WIN32 ${GOLDTL_SOURCES})
+    target_sources(europa1400gold_tl PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
+
 
     # Move CTLFWR32 to the end: it sits before LIBCMT in the configured list and
     # its Util.Obj satisfies common CRT symbols for the C++ archive members,
