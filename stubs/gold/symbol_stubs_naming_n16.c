@@ -182,7 +182,6 @@ int gm_RelationDeltaMatrix = 0;
 signed char gm_SelectedMissionIndex = 0;
 int gm_SlotTableKindView[768] = {0};
 char gm_SmallEntityTable[1] = {0};
-int gm_SpecialObjectOffers[1] = {0};
 int gm_SyncGameTime = 0;
 float gm_TargetCityPopulation = 0;
 int gm_TargetPersonTypeMask = 0;

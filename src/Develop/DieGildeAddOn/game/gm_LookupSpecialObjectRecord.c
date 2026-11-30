@@ -1,5 +1,4 @@
 #include "offer.h"
-extern Offer gm_SpecialObjectOffers[];
 
 /* ADDRESS: GOLD 0x005ba7b0 */
 /* ADDRESS: GOLDTL 0x005c6220 */
@@ -9,17 +8,17 @@ char* __cdecl gm_LookupSpecialObjectRecord(int key, int* out)
 	int n;
 	int v;
 
-	v = *(int*) gm_SpecialObjectOffers;
+	v = gm_SpecialObjectOffers[0].id;
 	n = 0;
 	while (v != 0) {
 		if (v == key) {
 			if (out != 0) {
 				*out = n;
 			}
-			return (char*) gm_SpecialObjectOffers + n * 0x1c;
+			return (char*) &gm_SpecialObjectOffers[n];
 		}
 		n++;
-		v = *(int*) ((char*) gm_SpecialObjectOffers + n * 0x1c);
+		v = gm_SpecialObjectOffers[n].id;
 	}
 	return 0;
 }

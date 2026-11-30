@@ -319,9 +319,6 @@ impl = "char g_68b400[0x398] = {0};"
 [specials.g_688118]
 impl = "int g_688118[0x702] = {0};"
 
-[specials.g_6abb08]
-impl = "int g_6abb08[0x1ce] = {0};"
-
 [specials.g_68a9cc]
 impl = "int g_68a9cc = 0;"
 

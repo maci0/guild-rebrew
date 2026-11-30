@@ -1,16 +1,16 @@
 extern char gm_EntitySlotTable[];
 #include <string.h>
+#include "spiel.h"
 
 extern float g_6629d0;
 
 extern unsigned char gm_ActiveTownIndex;
 extern void* txt_TargetBuildingPrompt;
 
-int __cdecl fcn_005015e0(int* out, int a, int b, int c);
 int __cdecl d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
 int __cdecl gm_QueryEntities(int a, int b, ...);
-int __cdecl fcn_00502850(void);
-float __cdecl fcn_0042e450(void);
+void* __cdecl gm_NextEntityQueryMatch(void);
+double __cdecl gm_RandomFloat01(void);
 void __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char e, int f);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
@@ -18,6 +18,7 @@ void __cdecl d2_ShowUseObjDialog(char* buf);
 
 /* ADDRESS: GOLDTL 0x005de420 */
 /* ADDRESS: GOLDDE 0x005bf9c0 */
+/* ADDRESS: GOLD 0x005d1ef0 */
 int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 {
 	int one;
@@ -44,7 +45,7 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 		if (recordAddr == 0)
 			return 0;
 	} else {
-		fcn_005015e0(&recordAddr, 0, 0, *(int*) (action + 4));
+		gm_ResolveEntityById((void**) &recordAddr, 0, 0, *(int*) (action + 4));
 		if (recordAddr == 0)
 			return 0;
 	}
@@ -58,14 +59,14 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 		f = (int*) gm_QueryEntities(*(int*) ((char*) e + 0x14), one, 5);
 		while (f != 0) {
 			if (*(int*) ((char*) f + 0xe) > one) {
-				quantity = (((int) ((fcn_0042e450() * g_6629d0 + 0.1f)
+				quantity = (((int) (((float) gm_RandomFloat01() * g_6629d0 + 0.1f)
 				    * *(int*) ((char*) f + 0xe))) < one) ? one
-				    : (int) ((fcn_0042e450() * g_6629d0 + 0.1f)
+				    : (int) (((float) gm_RandomFloat01() * g_6629d0 + 0.1f)
 				    * *(int*) ((char*) f + 0xe));
 				cm_SendSellObjekt(-1, *(int*) ((char*) e + 2),
 				    *(unsigned short*) f, quantity, gm_ActiveTownIndex, 0);
 			}
-			f = (int*) fcn_00502850();
+			f = (int*) gm_NextEntityQueryMatch();
 		}
 	}
 

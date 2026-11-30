@@ -84,11 +84,6 @@ int __cdecl gm_CollectPaymentOrLiquidate(int a, void* b, int c, char* d)
 
 
 
-unsigned short __cdecl gm_PickUniqueOfferId(int a, unsigned short* b)
-{
-	return 0;
-}
-
 void __cdecl gm_RunDuelChallengeAction(void* a, void* b)
 {
 }

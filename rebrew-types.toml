@@ -1100,3 +1100,72 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 [types.camera_preset.GOLDTL.offsets]
 height = 0
 angle = 4
+
+[types."client.special_object_offer".GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/offer.h"
+symbol = "Offer"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6."
+cflags = "/O2 /Gd"
+source_hash = "7a744ec8a2cb6e6b5261be3567a2f7d83f746700784a4aa71f4dbf3779a0da29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."client.special_object_offer".GOLDTL.offsets]
+id = 0
+reuseDelay = 4
+crimeKind = 8
+aiWeight = 12
+flags = 16
+run = 20
+textId = 24
+level = 26
+
+[types."client.special_object_offer".GOLD]
+file = "src/Develop/DieGildeAddOn/game/offer.h"
+symbol = "Offer"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6."
+cflags = "/O2 /Gd"
+source_hash = "7a744ec8a2cb6e6b5261be3567a2f7d83f746700784a4aa71f4dbf3779a0da29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."client.special_object_offer".GOLD.offsets]
+id = 0
+reuseDelay = 4
+crimeKind = 8
+aiWeight = 12
+flags = 16
+run = 20
+textId = 24
+level = 26
+
+[types."client.special_object_offer".GOLDDE]
+file = "src/Develop/DieGildeAddOn/game/offer.h"
+symbol = "Offer"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6."
+cflags = "/O2 /Gd"
+source_hash = "7a744ec8a2cb6e6b5261be3567a2f7d83f746700784a4aa71f4dbf3779a0da29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."client.special_object_offer".GOLDDE.offsets]
+id = 0
+reuseDelay = 4
+crimeKind = 8
+aiWeight = 12
+flags = 16
+run = 20
+textId = 24
+level = 26

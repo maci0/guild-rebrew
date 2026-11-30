@@ -8,6 +8,7 @@ void __cdecl d2_ShowUseObjDialog(void* buf);
 
 /* ADDRESS: GOLDTL 0x005de9a0 */
 /* ADDRESS: GOLDDE 0x005bff40 */
+/* ADDRESS: GOLD 0x005d2470 */
 int __cdecl gm_ObjSetEntityFlag0x200000(char* actor, char* action)
 {
 	char desc[0x50];

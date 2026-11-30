@@ -1681,13 +1681,16 @@ input_hash = "e93fe0e08a4659f4a3a0725d7b59bbe41f01884dee01f4eca3cb60062e8b2042"
 definition_hash = "ff3474ecb6d6ec1c9bf7e4013abba728df5f26f2ac40d7074e9f7f3670a0716c"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0062c420"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
 name = "gm_SpecialObjectOffers"
-kind = "GLOBAL"
-type = "Offer[]"
+kind = "DATA"
+type = "Offer[66]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:29+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+size = 1848
+storage_kind = "object"
+note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
 
 ["GOLD.0x0062c420".verification]
 status = "DISPLACED"
@@ -28137,3 +28140,63 @@ storage_kind = "object"
 note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
 updated_by = "data"
 updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x006abb08"]
+name = "gm_SpecialObjectOffers"
+type = "Offer[66]"
+size = 1848
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLDTL.0x006ac240"]
+name = "gm_SpecialObjectOfferCount"
+type = "int"
+size = 4
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "Native row count includes the zero-ID terminator."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLD.0x0062cb58"]
+name = "gm_SpecialObjectOfferCount"
+type = "int"
+size = 4
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "Native row count includes the zero-ID terminator."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLDDE.0x006556d8"]
+name = "gm_SpecialObjectOffers"
+type = "Offer[66]"
+size = 1848
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLDDE.0x00655e10"]
+name = "gm_SpecialObjectOfferCount"
+type = "int"
+size = 4
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "Native row count includes the zero-ID terminator."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"

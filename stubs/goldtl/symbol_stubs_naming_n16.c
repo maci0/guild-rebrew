@@ -246,7 +246,6 @@ char gm_PrivilegeHandlers[1] = {0};
 int gm_QueuedCommandCount = 0;
 int gm_RelationDeltaMatrix = 0;
 int gm_SlotTableKindView[768] = {0};
-int gm_SpecialObjectOffers[1] = {0};
 int gm_SyncGameTime = 0;
 float gm_TargetCityPopulation = 0;
 const int gm_TargetPersonTypeMask = 0;
