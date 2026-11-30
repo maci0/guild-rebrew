@@ -70,16 +70,18 @@ int __cdecl gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 	n = end->day;
 	if (i < n) {
 		acc = (int) (f2 * 60.0f - (float) (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f));
-		i = ++t.day;
+		++t.day;
 		sim_SetSyncParams((int) &t, (unsigned char) (int) f1, 0, 0);
+		i = t.day;
 	} else {
 		acc = 0;
 	}
 	if (i < n) {
 		d = f2 * 60.0f - f1 * 60.0f;
-		for (k = n - i; k != 0; k--) {
+		k = n - i;
+		do {
 			acc = (int) ((double) acc + d);
-		}
+		} while (--k != 0);
 	}
 	res1 = (int) CLAMPF((float) (end->min + end->hour * 60), f1 * 60.0f, f2 * 60.0f);
 	return acc - (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f) + res1;

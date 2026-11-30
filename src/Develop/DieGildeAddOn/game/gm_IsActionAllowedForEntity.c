@@ -54,7 +54,7 @@ int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsig
 	if ((other & 0x80000000) && (entity[0x5a] & 1)) {
 		return 0;
 	}
-	if ((masks == 0 && other == 0) || (masks & lo) || (other & hi)) {
+	if ((masks == 0 && other == 0) || (lo & (unsigned int) action[2]) || (other & hi)) {
 		match = 1;
 	}
 	if (action[4] == 0) {
