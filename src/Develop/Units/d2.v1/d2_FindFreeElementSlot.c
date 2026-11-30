@@ -19,6 +19,12 @@ int __cdecl d2_FindFreeElementSlot(void)
 	return -1;
 }
 #else
+#if defined(REBREW_GOLDDE)
+#define D2_FIND_FREE_TBL_ADDR 0xfbb300
+#else
+#define D2_FIND_FREE_TBL_ADDR 0x1015ea0
+#endif
+
 /* ADDRESS: GOLDTL 0x00465920 */
 /* ADDRESS: GOLDDE 0x00459550 */
 int __cdecl d2_FindFreeElementSlot(void)
@@ -26,7 +32,7 @@ int __cdecl d2_FindFreeElementSlot(void)
 	int i;
 	char* p;
 
-	for (i = 0, p = (char*) (*(int*) 0x1015ea0 + 4); i < d2_ELEMENT_CAPACITY - 1; i++, p += 0x2f4) {
+	for (i = 0, p = (char*) (*(int*) D2_FIND_FREE_TBL_ADDR + 4); i < d2_ELEMENT_CAPACITY - 1; i++, p += 0x2f4) {
 		if (*(int*) p == 0) {
 			return i;
 		}

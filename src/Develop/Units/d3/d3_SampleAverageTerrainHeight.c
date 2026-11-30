@@ -35,9 +35,8 @@ float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 					k = k + 1;
 					off = off + width;
 				} while (k < 4);
-				return acc * *(float*) 0x662a38;
+				acc = acc * *(float*) 0x662a38;
 			}
-			acc = *(float*) &acc;
 			return acc;
 		}
 	}

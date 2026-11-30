@@ -63,7 +63,7 @@ int __cdecl cm_GetCommandStatus(int rc);
 int __cdecl cm_AreQueuedCommandsDone(void);
 int __cdecl cm_FlushCommandQueue(void);
 int __cdecl cm_PollCommandQueue(void);
-void __cdecl cm_ExecCommand(void);
+int __cdecl cm_ExecCommand(void);
 int __cdecl cm_RequestAllocThemaPredigt(int entity_id, tag7 key);
 int __cdecl cm_SendCopyEntityData(SERMON_ACTION_PKT* m);
 int __cdecl cm_RequestChangeAttribute(void);

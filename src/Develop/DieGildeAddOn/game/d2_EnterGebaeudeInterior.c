@@ -23,7 +23,7 @@ void __cdecl evt_RequestScriptExit(void* p);
 void __cdecl evt_WaitForScriptExit(int a0);
 void __cdecl d3snd_FreeObjectSoundBanks(void);
 void __cdecl d3_CleanupBuildingScene(int a0);
-void __cdecl d3_DeinitUniverse(int a0);
+char __cdecl d3_DeinitUniverse(int a0);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d2_RunSchmiedeInteriorHud(int a0);
 void __cdecl d2_RunHolzfaellerInteriorHud(int a0);

@@ -11,11 +11,18 @@
 void __cdecl gfx_UnpackPixelRgb(int pixel, char *out1, char *out2, char *out3)
 {
 	__asm {
-		_emit 0xa1		; mov eax, dword ptr [0x14ce86c]
+		_emit 0xa1		; mov eax, dword ptr [0x14ce86c / GOLDDE 0x147376c]
+#if defined(REBREW_GOLDDE)
+		_emit 0x6c
+		_emit 0x37
+		_emit 0x47
+		_emit 0x01
+#else
 		_emit 0x6c
 		_emit 0xe8
 		_emit 0x4c
 		_emit 0x01
+#endif
 		sub	esp, 8
 		cmp	eax, 0x17
 		_emit 0x53		; push ebx

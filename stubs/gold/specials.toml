@@ -759,3 +759,12 @@ impl = ""
 
 [specials.he_GetEntityHomeTarget]
 impl = ""
+
+[specials.gm_CollectCardGameAnte]
+impl = ""
+
+[specials.gm_SettleCardGameRound]
+impl = ""
+
+[specials.cm_ExecCommand]
+impl = ""

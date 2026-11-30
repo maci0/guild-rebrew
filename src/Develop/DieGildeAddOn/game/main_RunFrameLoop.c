@@ -112,7 +112,7 @@ extern void cm_RequestUpdateGameTime();
 extern int cut_UpdateCutscenes();
 extern void cm_FlushCommandQueue();
 extern void cm_PollCommandQueue();
-extern void cm_ExecCommand();
+extern int cm_ExecCommand();
 extern void ProcessActiveContexts();
 extern void fcn_465fe0();
 extern void d3_UpdateDaylightPhase();

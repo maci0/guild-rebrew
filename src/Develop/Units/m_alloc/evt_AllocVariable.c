@@ -29,11 +29,10 @@ int __cdecl evt_AllocVariable(char* obj, int type, int count)
 	}
 	rec = (int*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108));
 	*rec = (*rec ^ type) & 0xf ^ *rec;
-	size = size * count;
 	*(int*) (*(int*) (obj + 0x114) * 0x30 + 0x2c + *(int*) (obj + 0x108)) =
-		(int) m_alloc(size, g_679478);
+		(int) m_alloc(size * count, g_679478);
 	memset((void*) *(int*) (*(int*) (obj + 0x114) * 0x30 + 0x2c
-		+ *(int*) (obj + 0x108)), 0, size);
+		+ *(int*) (obj + 0x108)), 0, size * count);
 	*(int*) (*(int*) (obj + 0x114) * 0x30 + 0x24 + *(int*) (obj + 0x108)) = count;
 	return *(int*) (obj + 0x108) + (*(int*) (obj + 0x114))++ * 0x30;
 }

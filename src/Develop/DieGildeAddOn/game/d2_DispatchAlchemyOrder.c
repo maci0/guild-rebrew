@@ -12,6 +12,20 @@ int __cdecl main_RunFrameLoop(int a1, int a2);
 void __cdecl ahm_ClearDrawSlot(int a1);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
+#if defined(REBREW_GOLD)
+#define AHM_PLAYER_TBL_0 0x770b80
+#define AHM_PLAYER_TBL_4 0x770b84
+#define AHM_ERR_BUSY_STR 0x144a2e0
+#define AHM_ORDER_NAME1_TBL 0x144a7a8
+#define AHM_ORDER_NAME2_TBL 0x144a80c
+#else
+#define AHM_PLAYER_TBL_0 0x7f4ca0
+#define AHM_PLAYER_TBL_4 0x7f4ca4
+#define AHM_ERR_BUSY_STR 0x14b5440
+#define AHM_ORDER_NAME1_TBL 0x14b5908
+#define AHM_ORDER_NAME2_TBL 0x14b596c
+#endif
+
 /* ADDRESS: GOLDTL 0x00584f00 */
 /* ADDRESS: GOLDDE 0x0056abc0 */
 int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
@@ -21,14 +35,14 @@ int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
     int r;
 
     h = ahm_GetWorkshopOwner(building);
-    if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + 0x7f4ca0), cost,
+    if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + AHM_PLAYER_TBL_0), cost,
                      gm_ActiveTownIndex) != 0) {
         if (h != 0) {
-            d2_ShowModalMessageBox((void*) *(int*) 0x14b5440, 0x100);
+            d2_ShowModalMessageBox((void*) *(int*) AHM_ERR_BUSY_STR, 0x100);
         } else {
             io_FormatTextBuffer(buf, 0x4044,
-                         *(int*) (0x14b5908 + *(int*) (order + 0x10) * 4),
-                         *(int*) (0x14b596c + *(int*) (order + 0x14) * 4));
+                         *(int*) (AHM_ORDER_NAME1_TBL + *(int*) (order + 0x10) * 4),
+                         *(int*) (AHM_ORDER_NAME2_TBL + *(int*) (order + 0x14) * 4));
             if (d2_ShowModalMessageBox(buf, 1) != 0) {
                 r = ahm_DispatchAlchemistCommand(building, (int) order);
                 if (r != -1) {
@@ -39,7 +53,7 @@ int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
                 }
                 if (cm_GetCommandStatus(r) == 1) {
                     ahm_ClearDrawSlot((int) order);
-                    cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4 + 540 * gm_LocalPlayerSlot),
+                    cm_RequestMoveCredits(-1, *(int*) (AHM_PLAYER_TBL_4 + 540 * gm_LocalPlayerSlot),
                                  gm_ActiveTownIndex, cost);
                     return 1;
                 }

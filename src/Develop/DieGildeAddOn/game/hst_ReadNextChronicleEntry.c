@@ -34,7 +34,8 @@ int __cdecl hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 			}
 		} else {
 			if (diff <= 1) {
-				return 2;
+				result = 2;
+				break;
 			}
 			result = 0;
 		}

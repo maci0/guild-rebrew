@@ -27,7 +27,7 @@ extern int __cdecl gm_GetSeasonTreasury(char* slot, char mode);
 extern int __cdecl cm_GetCommandStatus(int handle);
 extern void __cdecl cm_FlushCommandQueue(void);
 extern void __cdecl cm_PollCommandQueue(void);
-extern void __cdecl cm_ExecCommand(void);
+extern int __cdecl cm_ExecCommand(void);
 extern int __cdecl cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
 extern void __cdecl he_NotifyContractBatch(int slot, int record, int count, int total);
 extern void __cdecl he_NotifyContractDefault(int slot, int record);

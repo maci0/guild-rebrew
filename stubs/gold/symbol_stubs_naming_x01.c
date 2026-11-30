@@ -309,9 +309,7 @@ void __cdecl ch_SpawnAmbientLivestock(void* a, int b)
 {
 }
 
-void __cdecl cm_ExecCommand(void)
-{
-}
+
 
 void __cdecl cm_InitCommandQueuePool(void)
 {

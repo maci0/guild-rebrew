@@ -12,13 +12,12 @@ void __cdecl d2_SetControlText(int id, char* text)
     GuiEnt* entry;
     char* left;
     char* right;
-    int offset;
+    int idx;
     int unused;
-    int width;
     int data;
 
-    offset = id * 0x2ec;
-    entry = (GuiEnt*) ((char*) g_00f8f080 + offset);
+    idx = id;
+    entry = &g_00f8f080[idx];
     if (entry->kind == 9) {
         data = (int) entry->data;
         left = (char*) d2_GetResourceBankEntry(data, 0);
@@ -27,16 +26,15 @@ void __cdecl d2_SetControlText(int id, char* text)
             + *(unsigned short*) (right + 6) + 4
             + *(unsigned short*) (left + 6);
         strncpy((char*) entry + 0x7c, text, 0x3f);
-        ((GuiEnt*) ((char*) g_00f8f080 + offset))->w = (short) id;
+        g_00f8f080[idx].w = (short) id;
         return;
     }
     if (!d2_QueryElementResourceSize(id, &id, &unused))
         id = 0x18;
-    strncpy((char*) g_00f8f080 + offset + 0x7c, text, 0x3f);
-    entry = (GuiEnt*) ((char*) g_00f8f080 + offset);
+    strncpy((char*) &g_00f8f080[idx] + 0x7c, text, 0x3f);
+    entry = &g_00f8f080[idx];
     if (*(int*) ((char*) entry + 0x5c) == 0) {
-        width = d2_CalcTextWidth(text, entry->font) + 6 + id;
-        ((GuiEnt*) ((char*) g_00f8f080 + offset))->w = (short) width;
+        g_00f8f080[idx].w = (short) (d2_CalcTextWidth(text, entry->font) + id + 6);
     } else {
         entry->w = (short) id;
     }

@@ -23,6 +23,8 @@ int __cdecl gm_GetBuildingTypeCategory(int);
 #ifdef REBREW_GOLD
 extern char gm_SmallEntityTable[];
 #define gm_SMALL_ENTITY_BASE ((int)gm_SmallEntityTable)
+#elif defined(REBREW_GOLDDE)
+#define gm_SMALL_ENTITY_BASE 0x95c7c0
 #else
 #define gm_SMALL_ENTITY_BASE 0x9b4a40
 #endif

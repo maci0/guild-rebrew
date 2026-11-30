@@ -13,7 +13,7 @@ void __cdecl d2_ClearStatusTextSlots(void);
 void* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
 void __cdecl evt_WaitForScriptExit(int);
-void __cdecl d3_DeinitUniverse(int);
+char __cdecl d3_DeinitUniverse(int);
 void* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_RunDefaultBuildingInterior(void*);
 void __cdecl d2_RunFriedhofKapelleMenu(void*);

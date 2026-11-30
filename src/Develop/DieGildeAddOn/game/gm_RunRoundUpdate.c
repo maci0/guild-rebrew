@@ -2,7 +2,7 @@ void __cdecl main_RunGameLoop();
 extern char g_85a0a4[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-int __cdecl d3_DeinitUniverse();
+char __cdecl d3_DeinitUniverse(int);
 int __cdecl d3_InitUniverse();
 int __cdecl d3_SelectSceneContext();
 int __cdecl d2_RenderAndPresentFrame();

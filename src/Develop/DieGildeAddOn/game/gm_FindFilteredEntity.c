@@ -38,10 +38,7 @@ unsigned int __cdecl gm_FindFilteredEntity(unsigned short *entity, int filterFla
 	memset(&q, 0, sizeof(q));
 	{
 	len = excludeCount * 2;
-	if (len > 0x20) {
-		len = 0x20;
-	}
-	memcpy(q.name, excludeIds, len);
+	memcpy(q.name, excludeIds, len > 0x20 ? 0x20 : len);
 	q.kind = 2;
 	if (ai_FeudTargetEntity != 0) {
 		q.x40 = 0;
@@ -60,13 +57,7 @@ unsigned int __cdecl gm_FindFilteredEntity(unsigned short *entity, int filterFla
 	count = 0x300;
 	found = 0;
 	i = gm_RandomMod(0x300);
-	do {
-		if (count == 0) {
-			if (found) {
-				return 1;
-			}
-			return 0;
-		}
+	while (!found && count != 0) {
 		if (gm_MatchesTargetFilter(*entity, (unsigned short) i, &q, 0) != 0) {
 			if (flag == 0 || (val = gm_CalcEntityFavor(i, *entity, 1), !(val < minFavor) && !(val > maxFavor))) {
 				found = 1;
@@ -75,7 +66,10 @@ unsigned int __cdecl gm_FindFilteredEntity(unsigned short *entity, int filterFla
 		}
 		count--;
 		i = (i + step) % 0x300;
-	} while (!found);
+	}
+	if (!found) {
+		return 0;
+	}
 	return 1;
 	}
 }

@@ -220,9 +220,7 @@ float __cdecl gm_CalcWeightedLawFactor(int* a)
 	return 0.0f;
 }
 
-void __cdecl gm_CollectCardGameAnte(void)
-{
-}
+
 
 void __cdecl gm_CollectCardGameBets(void)
 {
@@ -248,9 +246,7 @@ float __cdecl gm_NextLCGFloat(char* o)
 	return 0.0f;
 }
 
-void __cdecl gm_SettleCardGameRound(void)
-{
-}
+
 
 void __cdecl gm_UpdateCityEconomyStats(void* a)
 {

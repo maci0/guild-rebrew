@@ -74,7 +74,7 @@ int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_BeginPacketFieldDelta(char *, int);
 int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char *);
 void __cdecl cm_PollCommandQueue(void);
-void __cdecl cm_ExecCommand(void);
+int __cdecl cm_ExecCommand(void);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 int __cdecl cm_SendSellObjekt(int, int, short, int, char, int);
 void __cdecl cm_RequestChangeAttribute(void);

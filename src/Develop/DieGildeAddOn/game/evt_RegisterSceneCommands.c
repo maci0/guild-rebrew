@@ -1,5 +1,5 @@
 void __cdecl CreateObject();
-void __cdecl CreateObjectAtDummy();
+int __cdecl CreateObjectAtDummy();
 void __cdecl CreateObjectGroupAtDummy();
 void __cdecl ecmd_KillObject();
 void __cdecl ecmd_SetPos();
