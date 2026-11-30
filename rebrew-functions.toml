@@ -628878,38 +628878,44 @@ file = "src/Develop/DieGildeAddOn/game/d2_RunLoesegeldDialog.c"
 symbol = "_d2_RunLoesegeldDialog"
 name = "d2_RunLoesegeldDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-11-30T17:38:17+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 97.77015437392797
+similarity = 98.29351535836177
 
 ["GOLDTL.0x005aeab0".verification]
-source_hash = "0ca1c4ababc5ce0a14757174987dfb913f0ce99be17853c29618fb4883cea0e4"
+source_hash = "7c1a0c4aac36d9351eb16fe1fb5d124c82bb3d58ea8cc64f69a56efb9abe8f82"
 reference_hash = "f3978c44c915859b3dbbb22c9dde0bcbc8c3a066f7ac8c4ed426467e796a5575"
 reference_size = "990"
-headers_hash = "6cb1dc2d5de0bb33337aca436065144f684f1fb6bcb70b8577f7cfa22f9aa431"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "a2964d6ef024d2d302a8d0965402636df52260061e56d6acc5e1e63955335dda"
+compiler_hash = "f0cd7e3d0b24d18829e36cfa017f6a518b5acbcb4475e1849c2c1270496d5899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5aeab0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ec88cbb93dc533419a18563114b49650ae86a1c7f83a8b33dc58fb1218178309"
-aligned_pairs = 285
+input_hash = "212225c0aa94eeaaecf59e5a775af59aa3ec403708a98cadb49ac50906b62c18"
+aligned_pairs = 288
 target_instructions = 293
-candidate_instructions = 290
-hunks = 6
-similarity = 97.77015437392797
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T11:56:29+00:00"
+candidate_instructions = 293
+hunks = 5
+similarity = 98.29351535836177
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-11-30T17:38:17+00:00"
 
 [["GOLDTL.0x005aeab0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T05:26:46.733726+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005aeab0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-11-30T17:38:17.794553+00:00"
 updated_by = "test"
 ["GOLDTL.0x00555d30"]
 size = 984
@@ -638126,38 +638132,43 @@ file = "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c"
 symbol = "_ahm_LoadAlchemyDataIni"
 name = "ahm_LoadAlchemyDataIni"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 88.31488314883148
+updated_by = "test"
+updated_at = "2026-11-30T17:33:59+00:00"
+status = "RELOC"
+similarity = 92.61083743842364
 
 ["GOLDTL.0x004ed240".verification]
-source_hash = "937f07c37d1f51b6b1cb2d4ff1d0189424e167e989a4025226db34c78add58ec"
+source_hash = "d4c3738be9b4f35e3cf051fb592952fb94fd6bedf695bef3a89e24e4dfe620b2"
 reference_hash = "f79fa3a17bdf1f7cee8f258650f0fcd9f348e5a4ea63183ad4dbb083e3421502"
 reference_size = "1467"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+compiler_hash = "f0cd7e3d0b24d18829e36cfa017f6a518b5acbcb4475e1849c2c1270496d5899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4ed240"
 context_hash = ""
 defines = "(none)"
-input_hash = "64e44e66331ef95aad29b42828ea8af6a1b17a4c985bfc3c5f30916e682c2f5f"
-aligned_pairs = 359
+input_hash = "5798ce17b3f654e96fe05e6e7e23bf1055a0d48d8fa2f8f3503c99801fce81a2"
+aligned_pairs = 376
 target_instructions = 406
-candidate_instructions = 407
-hunks = 31
-similarity = 88.31488314883148
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T11:56:27+00:00"
+candidate_instructions = 406
+hunks = 23
+similarity = 92.61083743842364
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-30T17:33:59+00:00"
 
 [["GOLDTL.0x004ed240".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T14:44:36.430910+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004ed240".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-11-30T17:33:59.473377+00:00"
 updated_by = "test"
 ["GOLDTL.0x005624a0"]
 size = 1460
@@ -869979,32 +869990,39 @@ name = "d2_RunLoesegeldDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunLoesegeldDialog"
 size = 990
-status = "SIZE_MISMATCH"
-similarity = 97.77015437392797
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+status = "NEAR_MATCHING"
+similarity = 98.29351535836177
+updated_by = "test"
+updated_at = "2026-11-30T17:38:22+00:00"
 
 ["GOLDDE.0x005934b0".verification]
-source_hash = "ac7bc8790f6c517c9a7ac49b5e9ec79d34ca5192c2ead3ade48250edd20d3110"
+source_hash = "7c1a0c4aac36d9351eb16fe1fb5d124c82bb3d58ea8cc64f69a56efb9abe8f82"
 reference_hash = "0f4b0bb8807632fa6d92f5a1abb1c2eebb97ddd4997aac1ae04eac456c5c93e0"
 reference_size = "990"
-headers_hash = "6f660c84943dca8c8c87267f5577db5e39da0ad87a01eb8198949d5103dc4422"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "a2964d6ef024d2d302a8d0965402636df52260061e56d6acc5e1e63955335dda"
+compiler_hash = "f0cd7e3d0b24d18829e36cfa017f6a518b5acbcb4475e1849c2c1270496d5899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5934b0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "90c43e72ee3ff8517ecad0aa2085a64ef55b13f640560c1cd810bccaa10e18df"
-aligned_pairs = 285
+input_hash = "bcf9c901b3e784a34a62bfebed1e4748aa1f7b060114d8fab45206c445b11f03"
+aligned_pairs = 288
 target_instructions = 293
-candidate_instructions = 290
-hunks = 6
-similarity = 97.77015437392797
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T15:53:02+00:00"
+candidate_instructions = 293
+hunks = 5
+similarity = 98.29351535836177
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-11-30T17:38:22+00:00"
+
+
+[["GOLDDE.0x005934b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-11-30T17:38:22.002917+00:00"
+updated_by = "test"
 ["GOLDDE.0x005812a0"]
 file = "src/Develop/DieGildeAddOn/game/d2_RunMetalProduktionDialog.c"
 name = "d2_RunMetalProduktionDialog"
@@ -966605,32 +966623,39 @@ name = "ahm_LoadAlchemyDataIni"
 kind = "FUNCTION"
 symbol = "_ahm_LoadAlchemyDataIni"
 size = 1467
-status = "SIZE_MISMATCH"
-similarity = 88.31488314883148
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+status = "RELOC"
+similarity = 92.61083743842364
+updated_by = "test"
+updated_at = "2026-11-30T17:34:04+00:00"
 
 ["GOLDDE.0x004d9690".verification]
-source_hash = "7187031a75c11e544671e35baae9db216218492af176014469f90defdca5a5c9"
+source_hash = "d4c3738be9b4f35e3cf051fb592952fb94fd6bedf695bef3a89e24e4dfe620b2"
 reference_hash = "e761eae0b0a943a7c9b569594633fa6719460cfb27b8b8fe4f85891609efa5fe"
 reference_size = "1467"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+compiler_hash = "f0cd7e3d0b24d18829e36cfa017f6a518b5acbcb4475e1849c2c1270496d5899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4d9690"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "b0a2871201b4d8515ccf4ff4d3345d9fb18add56e66fff11a78b10ec0d9059d9"
-aligned_pairs = 359
+input_hash = "3ce29b53cab8143ad23315689daefbd3cbd25c46e7c4f6336c03ae8d23beed74"
+aligned_pairs = 376
 target_instructions = 406
-candidate_instructions = 407
-hunks = 31
-similarity = 88.31488314883148
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T15:52:58+00:00"
+candidate_instructions = 406
+hunks = 23
+similarity = 92.61083743842364
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-30T17:34:04+00:00"
+
+
+[["GOLDDE.0x004d9690".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-11-30T17:34:04.754900+00:00"
+updated_by = "test"
 ["GOLDDE.0x0052dcd0"]
 file = "src/Develop/Units/m_alloc/ai_SpawnRoundImmigrants.c"
 name = "ai_SpawnRoundImmigrants"
