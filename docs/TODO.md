@@ -23,8 +23,8 @@ whole-binary checks. The [1.20.0 release](releases/1.20.0.md#validation) records
 the full gate, including compilation and Wine. Both client images still differ
 and use placeholders. Rebuild before reporting a new working-tree result. [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
-`uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.93.0) reported
-5,166 files passed per target and zero lint findings.
+`uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.94.0, 2026-11-30) reported
+5,169 files passed per target and zero lint findings.
 
 ## Open work
 
