@@ -30,6 +30,15 @@ int __cdecl ai_SelectAction037Target(char*, char*, int, char*, int);
 
 int __cdecl fcn_004a8d30(char*, char*, int, char*, int);
 
+#if defined(REBREW_GOLDDE)
+int __cdecl CheckGameDisc();
+#define PRIVILEGE_IDS_BEGIN 0x62a0a8
+#define PRIVILEGE_IDS_END 0x62a0f4
+#else
+#define PRIVILEGE_IDS_BEGIN 0x67fa58
+#define PRIVILEGE_IDS_END 0x67faa4
+#endif
+
 /* ADDRESS: GOLDTL 0x004a9b20 */
 /* ADDRESS: GOLDDE 0x00497e60 */
 int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char* ctx, int unused4)
@@ -60,7 +69,7 @@ int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unuse
 	if (*ctx == 0) {
 		*(int*) c.text = 1;
 		n1 = 0;
-		for (p = (int*) 0x67fa58; (int) p < (int) 0x67faa4; p++) {
+		for (p = (int*) PRIVILEGE_IDS_BEGIN; (int) p < (int) PRIVILEGE_IDS_END; p++) {
 			if (gm_CheckPrivilege(*p, actorEntity, (int) &c) & 2) {
 				ids1[n1] = *p;
 				n1++;
@@ -69,7 +78,7 @@ int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unuse
 		if (c.found != 0) {
 			*(int*) c.text = 2;
 			n2 = 0;
-			for (p = (int*) 0x67fa58; (int) p < (int) 0x67faa4; p++) {
+			for (p = (int*) PRIVILEGE_IDS_BEGIN; (int) p < (int) PRIVILEGE_IDS_END; p++) {
 				if (gm_CheckPrivilege(*p, actorEntity, (int) &c) & 2) {
 					ids2[n2] = *p;
 					n2++;
@@ -136,7 +145,11 @@ int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unuse
 		r = ai_CheckAction01dPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
 		break;
 	case 0x21:
+#if defined(REBREW_GOLDDE)
+		r = CheckGameDisc(unused0, actorEntity, (int) &c, ctx, unused4);
+#else
 		r = fcn_004a8d30(unused0, actorEntity, (int) &c, ctx, unused4);
+#endif
 		break;
 	case 0x24:
 		r = ai_CheckUseTrankPredicate(unused0, actorEntity, (int) &c, ctx, unused4);
