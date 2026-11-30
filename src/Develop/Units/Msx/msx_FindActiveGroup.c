@@ -1,6 +1,4 @@
 #include "Develop/Units/Msx/id_group.h"
-extern IdGroup msx_LocationTrackGroups[];
-extern IdGroup msx_LocationTrackGroups[];
 
 /* ADDRESS: GOLD 0x004c1f90 */
 /* ADDRESS: GOLDTL 0x004c27f0 */

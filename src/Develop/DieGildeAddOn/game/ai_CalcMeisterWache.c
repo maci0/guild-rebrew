@@ -1,3 +1,4 @@
+#include "client_table_names.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -349,7 +350,7 @@ umland:
 	*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
 	msg[0x36] = 2;
 	action = gm_RandomMod(8);
-	strcpy(msg + 0x58, (char *) 0x6a4770 + (action & 0xffff) * 0x20);
+	strcpy(msg + 0x58, g_AmbushLocationNames[action & 0xffff]);
 	*(int *) (msg + 0x78) = *(int *) (bld + 1);
 	it = gm_SetupEntityQuery(bld);
 	if (it == 0) {

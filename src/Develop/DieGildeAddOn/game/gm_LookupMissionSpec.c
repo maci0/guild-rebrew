@@ -1,6 +1,4 @@
 #include "g_680bd0.h"
-extern Entry680bd0 gm_MissionSpecs[48];
-extern Entry680bd0 gm_MissionSpecs[48];
 
 /* ADDRESS: GOLD 0x004b3ae0 */
 /* ADDRESS: GOLDTL 0x004b3c50 */

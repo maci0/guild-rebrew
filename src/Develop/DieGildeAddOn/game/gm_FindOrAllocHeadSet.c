@@ -8,7 +8,6 @@
 
 // SIZE 0x44
 
-extern HEAD_SET gm_MaleHeadSets[];
 
 
 void __cdecl gm_ResolveHeadSetIcons(HEAD_SET*);

@@ -25412,8 +25412,17 @@
   },
   {
     "va": 6019968,
-    "size": 944,
-    "name": "fcn.005bdb80"
+    "size": 938,
+    "name": "fcn.005bdb80",
+    "extent_history": [
+      {
+        "old_size": 944,
+        "new_size": 938,
+        "reason": "Special-offer item 0x178 points to this function. The body agrees in full with the GoldTL sibling after address operands are masked, with six following alignment NOPs.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-11-30T06:30:53.837675+00:00"
+      }
+    ]
   },
   {
     "va": 6020912,

@@ -1,17 +1,21 @@
-#ifndef G_6ABB08_H
-#define G_6ABB08_H
+#ifndef OFFER_H
+#define OFFER_H
 
-/* GOLDTL 0x6abb08: table of these, terminated by id 0. */
+/* The native cdecl callbacks use zero, one, or both dispatch arguments. */
+typedef int (__cdecl *OfferEffect)();
+
 typedef struct {
-	int id;
-	int f4;
-	int f8;
-	int fc;
-	int f10;
-	int f14;
-	unsigned short level;
-	short pad;
+    int id;
+    int reuseDelay;
+    int crimeKind;
+    float aiWeight;
+    unsigned int flags;
+    OfferEffect run;
+    unsigned short textId;
+    unsigned short level;
 } Offer;
-// SIZE 0x1c
+
+extern Offer gm_SpecialObjectOffers[66];
+extern int gm_SpecialObjectOfferCount;
 
 #endif

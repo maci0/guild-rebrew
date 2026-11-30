@@ -1,3 +1,4 @@
+#include "client_table_names.h"
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -282,7 +283,7 @@ send48:
 		*(short*) (msg + 0x34) = gm_GameTime.d;
 		msg[0x36] = 2;
 		r = gm_RandomMod(8);
-		strcpy(msg + 0x58, (char*) 0x6a4770 + r * 0x20);
+		strcpy(msg + 0x58, g_AmbushLocationNames[r]);
 		limit = freehits;
 		if (limit >= 8) {
 			limit = 8;

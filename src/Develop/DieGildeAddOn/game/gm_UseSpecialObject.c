@@ -21,16 +21,7 @@ typedef struct Cmd {
 } Cmd;
 // SIZE 0x14
 
-typedef struct Desc {
-	char pad0[4];
-	int value;
-	int action;
-	char padc[4];
-	int flags;
-	int (__cdecl* run)(Ent*, Cmd*);
-} Desc;
-// SIZE 0x18
-
+#include "offer.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -39,7 +30,7 @@ extern int g_7f4c06;
 extern int g_7f4c0a;
 extern unsigned char gm_ActiveTownIndex;
 
-Desc* __cdecl gm_LookupSpecialObject(int);
+char* __cdecl gm_LookupSpecialObject(int);
 double __cdecl gm_RandomFloat01(void);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -60,8 +51,8 @@ int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 	int v8;
 	int vc;
 	char text[0x800];
-	Desc* d;
-	char* rec;
+	Offer* d;
+	Offer* rec;
 
 	if (ent == 0) {
 		return -1;
@@ -73,7 +64,7 @@ int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 	if (cmd->rec == 0) {
 		return -3;
 	}
-	d = gm_LookupSpecialObject(*cmd->rec);
+	d = (Offer*) gm_LookupSpecialObject(*cmd->rec);
 	if (d == 0) {
 		return -4;
 	}
@@ -91,8 +82,8 @@ int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 		if (d->flags != 0) {
 			cm_RequestChangeBits(ent->handle, 0x1ec, 4, d->flags, 0);
 		}
-		if (d->value != 0) {
-			vc = d->value;
+		if (d->reuseDelay != 0) {
+			vc = d->reuseDelay;
 			v8 = 1;
 			one = 1;
 			cm_BeginPacketFieldDelta((char*) cmd->rec, *(int*) (cmd->rec + 1));
@@ -105,20 +96,20 @@ int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x37), &g_7f4c0a);
 			cm_RequestChangeAttribute();
 		}
-		if (d->value == 0) {
+		if (d->reuseDelay == 0) {
 			cm_SendSellObjekt(-1, ent->handle, *cmd->rec, 1, gm_ActiveTownIndex, 0);
 		}
-		if (d->action != -1) {
+		if (d->crimeKind != -1) {
 			if (ent->home) {
-				gm_TryRecordCrime(d->action, 1, ent->handle, -1, *(int*) (ent->home + 1));
+				gm_TryRecordCrime(d->crimeKind, 1, ent->handle, -1, *(int*) (ent->home + 1));
 			} else {
-				gm_TryRecordCrime(d->action, 1, ent->handle, -1, -1);
+				gm_TryRecordCrime(d->crimeKind, 1, ent->handle, -1, -1);
 			}
 		}
 		if (ent->kind == 6 && cmd->done == 0) {
-			rec = gm_LookupSpecialObjectRecord(*cmd->rec, &v8);
+			rec = (Offer*) gm_LookupSpecialObjectRecord(*cmd->rec, &v8);
 			if (cmd->shown == 1) {
-				io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1);
+				io_FormatTextBuffer(text, 0xfe8, rec->textId + 1);
 			}
 			d2_ShowUseObjDialog(text);
 		}

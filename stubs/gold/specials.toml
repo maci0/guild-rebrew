@@ -133,20 +133,11 @@ impl = "char __cdecl fcn_0058fa00(char *a, void *b) { return 0; }"
 impl = "void __cdecl fcn_005b46e0(char *a) {}"
 
 # These comparison capacities cover observed accesses; native ownership and aliasing remain unknown.
-[specials.g_680bd4]
-impl = "char g_680bd4[0x540] = {0};"
-
 [specials.g_68b400]
 impl = "char g_68b400[0x398] = {0};"
 
 [specials.g_688118]
 impl = "int g_688118[0x702] = {0};"
-
-[specials.g_6abb08]
-impl = "int g_6abb08[0x1ce] = {0};"
-
-[specials.g_680bd0]
-impl = "int g_680bd0[0x150] = {0};"
 
 [specials.g_68a9cc]
 impl = "int g_68a9cc = 0;"

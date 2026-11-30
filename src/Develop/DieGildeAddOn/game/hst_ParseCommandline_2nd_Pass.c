@@ -1,3 +1,4 @@
+#include "client_table_names.h"
 #include <string.h>
 #include <stdlib.h>
 
@@ -105,12 +106,12 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 					start = buf + 2;
 				}
 				for (i = 0; i < 27; i++) {
-					if (memcmp(start, (char*) (0x67fcb8 + i * 0x40), strlen((char*) (0x67fcb8 + i * 0x40))) == 0) {
+					if (memcmp(start, hst_CommandNames[i], strlen(hst_CommandNames[i])) == 0) {
 						break;
 					}
 				}
 				if (i < 27 && i < 0x1b) {
-					end = start + strlen((char*) (0x67fcb8 + i * 0x40));
+					end = start + strlen(hst_CommandNames[i]);
 					(*(void (__cdecl**)(int, int, char*)) (0x680798 + i * 4))(rec, len, end);
 				}
 				inToken = 0;
@@ -137,12 +138,12 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 			start = buf + 2;
 		}
 		for (i = 0; i < 27; i++) {
-			if (memcmp(start, (char*) (0x67fcb8 + i * 0x40), strlen((char*) (0x67fcb8 + i * 0x40))) == 0) {
+			if (memcmp(start, hst_CommandNames[i], strlen(hst_CommandNames[i])) == 0) {
 				break;
 			}
 		}
 		if (i < 27 && i < 0x1b) {
-			end = start + strlen((char*) (0x67fcb8 + i * 0x40));
+			end = start + strlen(hst_CommandNames[i]);
 			(*(void (__cdecl**)(int, int, char*)) (0x680798 + i * 4))(rec, textRef, end);
 		}
 	}

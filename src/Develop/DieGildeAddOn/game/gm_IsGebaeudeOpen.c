@@ -1,15 +1,7 @@
+#include "client_game_tables.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
-// SIZE 0x8
-typedef struct {
-	int key;
-	unsigned char lo;
-	unsigned char hi;
-	short pad;
-} Range;
-
-extern Range g_6aa0b0[];
 extern unsigned char* lpGebaeudePROT;
 extern unsigned short gm_GameTimeHour;
 

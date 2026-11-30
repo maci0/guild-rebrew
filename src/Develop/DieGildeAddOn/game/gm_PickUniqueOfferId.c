@@ -1,8 +1,5 @@
 #include "offer.h"
 
-extern Offer gm_SpecialObjectOffers[];
-extern int g_6ac240;
-
 unsigned short __cdecl gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDTL 0x005b5660 */
@@ -14,8 +11,8 @@ unsigned short __cdecl gm_PickUniqueOfferId(int count, unsigned short* ids)
 	int tries;
 	Offer* o;
 
-	idx = gm_RandomMod(g_6ac240);
-	for (tries = g_6ac240; tries != 0; tries--) {
+	idx = gm_RandomMod(gm_SpecialObjectOfferCount);
+	for (tries = gm_SpecialObjectOfferCount; tries != 0; tries--) {
 		o = &gm_SpecialObjectOffers[idx];
 		i = 0;
 		while (i < count && ids[i] != o->id) {
@@ -24,7 +21,7 @@ unsigned short __cdecl gm_PickUniqueOfferId(int count, unsigned short* ids)
 		if (i >= count) {
 			return (unsigned short) o->id;
 		}
-		idx = (idx + 1) % g_6ac240;
+		idx = (idx + 1) % gm_SpecialObjectOfferCount;
 	}
 	return 0;
 }

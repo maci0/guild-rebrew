@@ -5,8 +5,10 @@
 typedef struct {
 	int f0;
 	int key;
-	char pad8[0x14];
+	int data[5];
 } Entry680bd0;
-// SIZE 0x1c
+/* Size 0x1c. */
+
+extern Entry680bd0 gm_MissionSpecs[48];
 
 #endif

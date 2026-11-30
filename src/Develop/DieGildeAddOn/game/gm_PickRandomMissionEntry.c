@@ -1,6 +1,5 @@
 #include "g_680bd0.h"
 
-extern Entry680bd0 gm_MissionSpecs[48];
 
 int __cdecl gm_CountMissionEntriesByKey(int);
 int __cdecl gm_MissionRandomMod(int);

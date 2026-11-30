@@ -1,4 +1,4 @@
-extern char g_696540[];
+#include "client_game_tables.h"
 extern char g_6a6bcc[];
 extern char g_7766b9[];
 extern char g_7f4c06[];
@@ -68,14 +68,14 @@ void __cdecl he_RunNightWatchmanAnnouncements(char* action)
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0xc0), -1, 0x3e8);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-		*(unsigned short*) (action + 0x56) = (unsigned short) (int) *(float*) (idx * 4 + ((int) &g_696540 + 0x10));
+		*(unsigned short*) (action + 0x56) = (unsigned short) (int) *(float*) (idx * 4 + (int) g_696550);
 		*(int*) (action + 0x58) = 0;
 		*(int*) (action + 0x70) += 1;
 		return;
 	case 1:
 		w = *(int*) &gm_GameTimeHour & 0xffff;
 
-		if (!((float) w >= *(float*) (idx * 4 + ((int) &g_696540 + 0x10))) || !((float) w < *(float*) (idx * 4 + ((int) &g_696540 + 0x10)) + 1.0f)) {
+		if (!((float) w >= *(float*) (idx * 4 + (int) g_696550)) || !((float) w < *(float*) (idx * 4 + (int) g_696550) + 1.0f)) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			goto sync_time;
 		}
@@ -84,14 +84,14 @@ void __cdecl he_RunNightWatchmanAnnouncements(char* action)
 		if (*(char*) &g_7766b9 != 0 && *(char*) &gm_InWorldHud != 0 &&
 		    (gm_RandomMod(10) & 0xffff) > 7 && *(char*) &gm_InWorldHud != 0) {
 			d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x164), -1, 0xfa);
-			if (*(float*) (idx * 4 + ((int) &g_696540 + 0x10)) == 19.0f) {
+			if (*(float*) (idx * 4 + (int) g_696550) == 19.0f) {
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0xa0), -1, 0xfa);
-			} else if (*(float*) (idx * 4 + ((int) &g_696540 + 0x10)) == 20.0f) {
+			} else if (*(float*) (idx * 4 + (int) g_696550) == 20.0f) {
 				if (idx == 2)
 					d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x7c), -1, 0xfa);
 				else
 					d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x5c), -1, 0xfa);
-			} else if (*(float*) (idx * 4 + ((int) &g_696540 + 0x10)) == 21.0f) {
+			} else if (*(float*) (idx * 4 + (int) g_696550) == 21.0f) {
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x3c), -1, 0xfa);
 			}
 			if ((gm_RandomMod(10) & 0xffff) > 7)

@@ -920,3 +920,252 @@ slot = 636
 active = 656
 tex = 928
 alpha = 932
+
+[types.preset_character_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/g_68e020.h"
+symbol = "Entry68e020"
+size = 244
+native_size = 244
+extent = "stride"
+evidence = "GOLDTL 0x68e020: 32 records, multiplied stride in gm_PickUnusedPresetCharacter and key/state offsets in ls_SaveAvatarStates."
+cflags = "/O2 /Gd"
+source_hash = "bd5492364dd8a1f07dbd247aaa0d526ea359e7c28fdd097e34b19820465e73c8"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.preset_character_record.GOLDTL.offsets]
+key = 0
+name = 4
+family_name = 20
+traits = 44
+appearance = 215
+state = 242
+
+[types.headset_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/head_set.h"
+symbol = "HEAD_SET"
+size = 68
+native_size = 68
+extent = "stride"
+evidence = "GOLDTL 0x6918e8 and 0x693228: 0x44 stride and 0x5f loop bound in gm_FindOrAllocHeadSet. gm_SelectEntityHeadSet selects one of three more records at 0x6960a8."
+cflags = "/O2 /Gd"
+source_hash = "4e1f77975905310c22e8ab3c11da9d58862b2c61acef3ead5c36fc48fc04fc94"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.headset_record.GOLDTL.offsets]
+key = 0
+name = 4
+head = 52
+[types.mission_spec_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/g_680bd0.h"
+symbol = "Entry680bd0"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "GOLDTL 0x680bd0: 48 records, key at +4 and 0x1c stride in gm_CountMissionEntriesByKey."
+cflags = "/O2 /Gd"
+source_hash = "ca6ae5333a729fb6f01972121bdcf25b905fc3a691fa3ddb5e941979cb7979a2"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.mission_spec_record.GOLDTL.offsets]
+f0 = 0
+key = 4
+data = 8
+
+[types.character_stat_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/character_stat_record.h"
+symbol = "CharacterStatRecord"
+size = 6
+native_size = 6
+extent = "stride"
+evidence = "GOLDTL 0x699398 and 0x6995d8: separate 95- and 35-row templates with six-byte strides in character allocation."
+cflags = "/O2 /Gd"
+source_hash = "2799886fdd7f6635abbe97d691f11d486196b6501182d64919b62f5e6534a999"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.character_stat_record.GOLDTL.offsets]
+w = 0
+
+[types.building_motion_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_table_names.h"
+symbol = "BuildingMotionSet"
+size = 1732
+native_size = 1732
+extent = "stride"
+evidence = "GOLDTL 0x699b18: 19 records ending in the zero building-category fallback; 36 names per record at 48-byte stride."
+cflags = "/O2 /Gd"
+source_hash = "fd93fe03f962fa19ed9a444465d4b9d43beb131928e59d890e0e601638c4beed"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.building_motion_record.GOLDTL.offsets]
+key = 0
+names = 4
+
+[types.location_track_map.GOLDTL]
+file = "src/Develop/Units/Msx/id_group.h"
+symbol = "MSX_LOCATION_TRACK_MAP"
+size = 588
+native_size = 588
+extent = "stride"
+evidence = "GOLDTL 0x6819b8: msx_StartLocationTrack walks 0x24c bytes per row through the zero-kind terminator. It reads owner, season and six 0x60-byte track names."
+cflags = "/O2 /Gd"
+source_hash = "73bedd5f4478c2abdbdb3edb759f27c4e5d66664ae5e43e6c987f17c3d92fd5b"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.location_track_map.GOLDTL.offsets]
+kind = 0
+owner = 4
+season = 8
+names = 12
+
+[types.location_track_group.GOLDTL]
+file = "src/Develop/Units/Msx/id_group.h"
+symbol = "IdGroup"
+size = 276
+native_size = 276
+extent = "stride"
+evidence = "GOLDTL 0x688118: msx_FindActiveGroup uses a 0x114 stride and reads the active byte at 0x112 until the zero-ID row."
+cflags = "/O2 /Gd"
+source_hash = "73bedd5f4478c2abdbdb3edb759f27c4e5d66664ae5e43e6c987f17c3d92fd5b"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.location_track_group.GOLDTL.offsets]
+ids = 0
+name = 16
+score = 272
+active = 274
+
+[types.building_opening_hours.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
+symbol = "BuildingHours"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "GOLDTL 0x6aa0b0: gm_IsGebaeudeOpen searches 8-byte category rows until key 0 and compares the two hour bytes."
+cflags = "/O2 /Gd"
+source_hash = "d3812994eb0b9509c2243023affaf5b6f90d6628e75862a1b4799d5b10e08ef6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.building_opening_hours.GOLDTL.offsets]
+key = 0
+lo = 4
+hi = 5
+
+[types.season_kind_record.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
+symbol = "SeasonKindRecord"
+size = 12
+native_size = 12
+extent = "stride"
+evidence = "GOLDTL 0x696560: gm_GetKindRecord selects among ten 12-byte records and copies the complete record."
+cflags = "/O2 /Gd"
+source_hash = "d3812994eb0b9509c2243023affaf5b6f90d6628e75862a1b4799d5b10e08ef6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.season_kind_record.GOLDTL.offsets]
+kind = 0
+value = 4
+flags = 8
+
+[types.camera_preset.GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_game_tables.h"
+symbol = "CameraPreset"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "GOLDTL 0x6a2528 and 0x6a2540: d3_ApplyGraphicsOptions copies one 8-byte pair from each three-row preset table."
+cflags = "/O2 /Gd"
+source_hash = "d3812994eb0b9509c2243023affaf5b6f90d6628e75862a1b4799d5b10e08ef6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types.camera_preset.GOLDTL.offsets]
+height = 0
+angle = 4
+
+[types."client.special_object_offer".GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/offer.h"
+symbol = "Offer"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6."
+cflags = "/O2 /Gd"
+source_hash = "7a744ec8a2cb6e6b5261be3567a2f7d83f746700784a4aa71f4dbf3779a0da29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."client.special_object_offer".GOLDTL.offsets]
+id = 0
+reuseDelay = 4
+crimeKind = 8
+aiWeight = 12
+flags = 16
+run = 20
+textId = 24
+level = 26
+
+[types."client.special_object_offer".GOLD]
+file = "src/Develop/DieGildeAddOn/game/offer.h"
+symbol = "Offer"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6."
+cflags = "/O2 /Gd"
+source_hash = "7a744ec8a2cb6e6b5261be3567a2f7d83f746700784a4aa71f4dbf3779a0da29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."client.special_object_offer".GOLD.offsets]
+id = 0
+reuseDelay = 4
+crimeKind = 8
+aiWeight = 12
+flags = 16
+run = 20
+textId = 24
+level = 26
+
+[types."client.special_object_offer".GOLDDE]
+file = "src/Develop/DieGildeAddOn/game/offer.h"
+symbol = "Offer"
+size = 28
+native_size = 28
+extent = "stride"
+evidence = "Stride 0x1c at GOLDTL 0x6abb08, GOLD 0x62c420 and GOLDDE 0x6556d8. The dispatcher calls offset 0x14. The formatter and random picker read the word at 0x18. The word at 0x1a contains the recorded level values 1 through 6."
+cflags = "/O2 /Gd"
+source_hash = "7a744ec8a2cb6e6b5261be3567a2f7d83f746700784a4aa71f4dbf3779a0da29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."client.special_object_offer".GOLDDE.offsets]
+id = 0
+reuseDelay = 4
+crimeKind = 8
+aiWeight = 12
+flags = 16
+run = 20
+textId = 24
+level = 26

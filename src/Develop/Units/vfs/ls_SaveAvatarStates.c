@@ -3,7 +3,6 @@
 
 #include "Develop/DieGildeAddOn/game/g_68e020.h"
 
-extern Entry68e020 g_68e020[32];
 
 int __cdecl vfs_fwrite(void* buf, int size, int count, int stream);
 

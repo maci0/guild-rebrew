@@ -1,3 +1,4 @@
+#include "client_game_tables.h"
 extern int g_677508;
 extern int g_773ddc;
 extern int d3_CurrentFloor;
@@ -139,8 +140,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 
 		if (state == 0) {
 			fx = gm_GameTimeHour & 0xffff;
-			if ((float) fx < *(float*) (v7 * 4 + 0x696540)
-				|| *(float*) (v7 * 4 + 0x696550) <= (float) fx) {
+			if ((float) fx < *(float*) (v7 * 4 + (int) g_696540)
+				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) fx) {
 				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (*(int*) (v8 + 0x95) != -1) {
@@ -155,8 +156,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 			}
 		} else if (state == 1) {
 			fx = gm_GameTimeHour & 0xffff;
-			if (*(float*) (v7 * 4 + 0x696540) <= (float) fx
-				&& (float) fx < *(float*) (v7 * 4 + 0x696550)) {
+			if (*(float*) (v7 * 4 + (int) g_696540) <= (float) fx
+				&& (float) fx < *(float*) (v7 * 4 + (int) g_696550)) {
 				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (*(int*) (v8 + 0x95) == -1)
@@ -167,8 +168,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 			}
 		} else if (state == 2) {
 			fx = gm_GameTimeHour & 0xffff;
-			if ((float) fx < *(float*) (v7 * 4 + 0x696540)
-				|| *(float*) (v7 * 4 + 0x696550) <= (float) fx) {
+			if ((float) fx < *(float*) (v7 * 4 + (int) g_696540)
+				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) fx) {
 				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (*(int*) (v8 + 0x95) != -1) {

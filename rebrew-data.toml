@@ -1290,13 +1290,15 @@ input_hash = "869644f0dfcf039b2312a2595ace17dbba8e37cf2fb8cee0e861c279a9eca3ed"
 definition_hash = "2e6239f172bf7a5b1b70e9e9623cdba9c7c20ed19ef3bb98609fe804deba0767"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00601f68"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 name = "gm_MissionSpecs"
-kind = "GLOBAL"
+kind = "DATA"
 type = "Entry680bd0[48]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:04+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+size = 1344
+storage_kind = "object"
 
 ["GOLD.0x00601f68".verification]
 status = "DISPLACED"
@@ -1305,13 +1307,17 @@ input_hash = "86cabdbe2531ae2cb2a6c3b82d416ce33a9751f1b2dc2571ebb77996ac5ffb30"
 definition_hash = "35272c0a863a84dddd3e956b4528db4a1ed76a441196e038b32844e166638752"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00601f6c"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 name = "gm_MissionSpecKeyView"
-kind = "GLOBAL"
-type = "char[]"
+kind = "DATA"
+type = "int"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:08+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+size = 4
+storage_kind = "alias"
+backing = "gm_MissionSpecs"
+note = "Interior key field at +4. Traverse using the mission-record stride."
 
 ["GOLD.0x00601f6c".verification]
 status = "DISPLACED"
@@ -1354,13 +1360,15 @@ input_hash = "feb36afcabc634311141f814578e9555ec85a32edd960dfd6d97c4bdbe9b2ef6"
 definition_hash = "9db132ca08bea3fbda489163074901977f591b510d00f80c689528f6cf54e275"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x006094b0"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 name = "msx_LocationTrackGroups"
-kind = "GLOBAL"
-type = "IdGroup[]"
+kind = "DATA"
+type = "IdGroup[26]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:11+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+size = 7176
+storage_kind = "object"
 
 ["GOLD.0x006094b0".verification]
 status = "DISPLACED"
@@ -1549,17 +1557,17 @@ input_hash = "342e86dc604d99c13ddd3aecbf41a4a2888d89628c14128a18898e026611a466"
 definition_hash = "1d3c37af5ca978f8a2d1f8a383e0ef5b33a4d8141ce1f00c69f8ac1951344e89"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0060ed38"]
-file = ""
-name = "amt_OfficeRoleTemplates"
-kind = "GLOBAL"
-type = "int[40][6]"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+name = "g_office_role_templates"
+kind = "DATA"
+type = "OFFICE_ROLE_TEMPLATE[40]"
 size = 960
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_g_office_role_templates"
-note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8."
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:19+00:00"
+note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
 
 ["GOLD.0x0060ed38".verification]
 status = "DISPLACED"
@@ -1673,13 +1681,16 @@ input_hash = "e93fe0e08a4659f4a3a0725d7b59bbe41f01884dee01f4eca3cb60062e8b2042"
 definition_hash = "ff3474ecb6d6ec1c9bf7e4013abba728df5f26f2ac40d7074e9f7f3670a0716c"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0062c420"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
 name = "gm_SpecialObjectOffers"
-kind = "GLOBAL"
-type = "Offer[]"
+kind = "DATA"
+type = "Offer[66]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:29+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+size = 1848
+storage_kind = "object"
+note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
 
 ["GOLD.0x0062c420".verification]
 status = "DISPLACED"
@@ -4989,8 +5000,8 @@ name = "g_log_format_table"
 kind = "DATA"
 type = "char[384]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:44:55+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T05:18:50+00:00"
 
 ["GOLDTL.0x00677948".verification]
 status = "DISPLACED"
@@ -11717,9 +11728,9 @@ kind = "DATA"
 type = "char[96]"
 size = 96
 section = ".data"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-11-30T05:24:41+00:00"
+status = "EXACT"
 
 ["SERVER.0x10027084".verification]
 status = "EXACT"
@@ -14460,21 +14471,21 @@ measured_at = "2026-11-14T03:08:40+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "g_alchemy_entity_table"
 kind = "GLOBAL"
-type = "int[232]"
+type = "unsigned char[928]"
 size = 928
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:42+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T08:54:56+00:00"
 
 ["SERVER.0x1002c050".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1df69dc862509e112bcfb860f6ff2d966e3e5ee883d702851f714c2e958a7b1b"
-definition_hash = "d8d5972e5b619bdc6c205a483cd51cc08ca4e25aac3183e9883c27e0a3cadd24"
+input_hash = "3d1b6ac95e72876fb1a3f5cf2d10cc079d9f63ae54a5dee725abc15f52700033"
+definition_hash = "1af4ce8b3d89b2c81fc77200e18871fa37537c68a2e24fd02e973db04ba172dd"
 built_va = "0x1002c050"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-11-30T05:24:42+00:00"
 
 ["SERVER.0x1002c3f0"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
@@ -15890,9 +15901,9 @@ kind = "DATA"
 type = "int[2720]"
 size = 10880
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:42+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x1002dde0".verification]
 status = "EXACT"
@@ -16254,9 +16265,9 @@ kind = "GLOBAL"
 type = "unsigned char[780]"
 size = 780
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-11-30T05:24:42+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x10030ba0".verification]
 status = "EXACT"
@@ -25138,13 +25149,16 @@ built_va = "0x87fed4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006918e8"]
-type = "Rec44[]"
+type = "HEAD_SET[95]"
 name = "gm_MaleHeadSets"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec44[]' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:25:46+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+kind = "DATA"
+size = 6460
+storage_kind = "object"
 
 ["GOLDTL.0x006918e8".verification]
 status = "DISPLACED"
@@ -25155,13 +25169,16 @@ built_va = "0x87b6fc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00693228"]
-type = "Rec44[]"
+type = "HEAD_SET[95]"
 name = "gm_FemaleHeadSets"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec44[]' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:25:50+00:00"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+kind = "DATA"
+size = 6460
+storage_kind = "object"
 
 ["GOLDTL.0x00693228".verification]
 status = "DISPLACED"
@@ -27391,3 +27408,795 @@ section = ".data"
 kind = "GLOBAL"
 name = "msx_MusicEnabled"
 section = ".data"
+
+["GOLDTL.0x0068e020"]
+name = "g_68e020"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "Entry68e020[32]"
+size = 7808
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x0060f2f0"]
+name = "g_68e020"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "Entry68e020[32]"
+size = 7808
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x006385a0"]
+name = "g_68e020"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "Entry68e020[32]"
+size = 7808
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x00690648"]
+name = "g_690648"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[35]"
+size = 2380
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x00611918"]
+name = "g_690648"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[35]"
+size = 2380
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x0063abc8"]
+name = "g_690648"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[35]"
+size = 2380
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x00690f98"]
+name = "g_690f98"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[35]"
+size = 2380
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x00612268"]
+name = "g_690f98"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[35]"
+size = 2380
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x0063b518"]
+name = "g_690f98"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[35]"
+size = 2380
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x00612bb8"]
+name = "gm_MaleHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[95]"
+size = 6460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x0063be68"]
+name = "gm_MaleHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[95]"
+size = 6460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x006144f8"]
+name = "gm_FemaleHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[95]"
+size = 6460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x0063d7a8"]
+name = "gm_FemaleHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[95]"
+size = 6460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x00680bd0"]
+name = "gm_MissionSpecs"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "Entry680bd0[48]"
+size = 1344
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x00680bd4"]
+name = "gm_MissionSpecKeyView"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "int"
+size = 4
+section = ".data"
+storage_kind = "alias"
+backing = "gm_MissionSpecs"
+note = "Interior key field at +4. Traverse using the mission-record stride."
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x0062b220"]
+name = "gm_MissionSpecs"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "Entry680bd0[48]"
+size = 1344
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x0062b224"]
+name = "gm_MissionSpecKeyView"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "int"
+size = 4
+section = ".data"
+storage_kind = "alias"
+backing = "gm_MissionSpecs"
+note = "Interior key field at +4. Traverse using the mission-record stride."
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x00699398"]
+name = "g_699398"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CharacterStatRecord[95]"
+size = 570
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x0061a668"]
+name = "g_699398"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CharacterStatRecord[95]"
+size = 570
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x00643918"]
+name = "g_699398"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CharacterStatRecord[95]"
+size = 570
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x006995d8"]
+name = "g_6995d8"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CharacterStatRecord[35]"
+size = 210
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLD.0x0061a8a8"]
+name = "g_6995d8"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CharacterStatRecord[35]"
+size = 210
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDDE.0x00643b58"]
+name = "g_6995d8"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CharacterStatRecord[35]"
+size = 210
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:16:31+00:00"
+
+["GOLDTL.0x006a4770"]
+name = "g_AmbushLocationNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[8][32]"
+size = 256
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLD.0x00625720"]
+name = "g_AmbushLocationNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[8][32]"
+size = 256
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDDE.0x0064e9e0"]
+name = "g_AmbushLocationNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[8][32]"
+size = 256
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDTL.0x006a4870"]
+name = "he_ActionNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[115][32]"
+size = 3680
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLD.0x00625820"]
+name = "he_ActionNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[115][32]"
+size = 3680
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDDE.0x0064eae0"]
+name = "he_ActionNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[115][32]"
+size = 3680
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDTL.0x0067fcb8"]
+name = "hst_CommandNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[27][64]"
+size = 1728
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLD.0x00601050"]
+name = "hst_CommandNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[27][64]"
+size = 1728
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDDE.0x0062a308"]
+name = "hst_CommandNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[27][64]"
+size = 1728
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDTL.0x00680378"]
+name = "hst_ContextNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[15][64]"
+size = 960
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLD.0x00601710"]
+name = "hst_ContextNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[15][64]"
+size = 960
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDDE.0x0062a9c8"]
+name = "hst_ContextNames"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "char[15][64]"
+size = 960
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDTL.0x00699b18"]
+name = "g_699b18"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "BuildingMotionSet[19]"
+size = 32908
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLD.0x0061ade8"]
+name = "g_699b18"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "BuildingMotionSet[19]"
+size = 32908
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDDE.0x00644098"]
+name = "g_699b18"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "BuildingMotionSet[19]"
+size = 32908
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:23:18+00:00"
+
+["GOLDTL.0x006819b8"]
+name = "g_6819b8"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "MSX_LOCATION_TRACK_MAP[45]"
+size = 26460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x00602d50"]
+name = "g_6819b8"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "MSX_LOCATION_TRACK_MAP[45]"
+size = 26460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x0062c008"]
+name = "g_6819b8"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "MSX_LOCATION_TRACK_MAP[45]"
+size = 26460
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x00688118"]
+name = "msx_LocationTrackGroups"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "IdGroup[26]"
+size = 7176
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00632768"]
+name = "msx_LocationTrackGroups"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "IdGroup[26]"
+size = 7176
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x006aa0b0"]
+name = "g_6aa0b0"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "BuildingHours[19]"
+size = 152
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x0062afa0"]
+name = "g_6aa0b0"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "BuildingHours[19]"
+size = 152
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00654258"]
+name = "g_6aa0b0"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "BuildingHours[19]"
+size = 152
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x006960a8"]
+name = "g_SpyHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[3]"
+size = 204
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x00617378"]
+name = "g_SpyHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[3]"
+size = 204
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00640628"]
+name = "g_SpyHeadSets"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "HEAD_SET[3]"
+size = 204
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x00696540"]
+name = "g_696540"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "float[4]"
+size = 16
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x00617810"]
+name = "g_696540"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "float[4]"
+size = 16
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00640ac0"]
+name = "g_696540"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "float[4]"
+size = 16
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x00696550"]
+name = "g_696550"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "float[4]"
+size = 16
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x00617820"]
+name = "g_696550"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "float[4]"
+size = 16
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00640ad0"]
+name = "g_696550"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "float[4]"
+size = 16
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x00696560"]
+name = "g_696560"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "SeasonKindRecord[10]"
+size = 120
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x00617830"]
+name = "g_696560"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "SeasonKindRecord[10]"
+size = 120
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00640ae0"]
+name = "g_696560"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "SeasonKindRecord[10]"
+size = 120
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x006a2528"]
+name = "g_6a2528"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CameraPreset[3]"
+size = 24
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x006237d8"]
+name = "g_6a2528"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CameraPreset[3]"
+size = 24
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x0064ca60"]
+name = "g_6a2528"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CameraPreset[3]"
+size = 24
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x006a2540"]
+name = "g_6a2540"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CameraPreset[3]"
+size = 24
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLD.0x006237f0"]
+name = "g_6a2540"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CameraPreset[3]"
+size = 24
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x0064ca78"]
+name = "g_6a2540"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+kind = "DATA"
+type = "CameraPreset[3]"
+size = 24
+section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x0068da68"]
+name = "g_office_role_templates"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+kind = "DATA"
+type = "OFFICE_ROLE_TEMPLATE[40]"
+size = 960
+section = ".data"
+storage_kind = "object"
+note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDDE.0x00637fe8"]
+name = "g_office_role_templates"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
+kind = "DATA"
+type = "OFFICE_ROLE_TEMPLATE[40]"
+size = 960
+section = ".data"
+storage_kind = "object"
+note = "Shared 40-entry initializer from aemter.c; rank is the low byte at record offset 8."
+updated_by = "data"
+updated_at = "2026-11-30T05:43:40+00:00"
+
+["GOLDTL.0x006abb08"]
+name = "gm_SpecialObjectOffers"
+type = "Offer[66]"
+size = 1848
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLDTL.0x006ac240"]
+name = "gm_SpecialObjectOfferCount"
+type = "int"
+size = 4
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "Native row count includes the zero-ID terminator."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLD.0x0062cb58"]
+name = "gm_SpecialObjectOfferCount"
+type = "int"
+size = 4
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "Native row count includes the zero-ID terminator."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLDDE.0x006556d8"]
+name = "gm_SpecialObjectOffers"
+type = "Offer[66]"
+size = 1848
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "65 item records and a zero-ID terminator. Offset 0x14 holds the native effect callback."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLDDE.0x00655e10"]
+name = "gm_SpecialObjectOfferCount"
+type = "int"
+size = 4
+kind = "DATA"
+storage_kind = "object"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
+note = "Native row count includes the zero-ID terminator."
+updated_by = "data"
+updated_at = "2026-11-30T06:30:54+00:00"

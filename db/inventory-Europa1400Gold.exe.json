@@ -31345,8 +31345,31 @@
   },
   {
     "va": 6094032,
-    "size": 1008,
-    "name": "fcn.005cfcd0"
+    "size": 128,
+    "name": "fcn.005cfcd0",
+    "extent_history": [
+      {
+        "old_size": 1008,
+        "new_size": 128,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6094160,
+    "size": 869,
+    "name": "fcn.005cfd50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 869,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
   },
   {
     "va": 6095040,
@@ -31378,8 +31401,17 @@
   },
   {
     "va": 6096512,
-    "size": 432,
-    "name": "fcn.005d0680"
+    "size": 423,
+    "name": "fcn.005d0680",
+    "extent_history": [
+      {
+        "old_size": 432,
+        "new_size": 423,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
   },
   {
     "va": 6096944,
@@ -31440,8 +31472,31 @@
   },
   {
     "va": 6098032,
-    "size": 832,
-    "name": "fcn.005d0c70"
+    "size": 335,
+    "name": "fcn.005d0c70",
+    "extent_history": [
+      {
+        "old_size": 832,
+        "new_size": 335,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6098368,
+    "size": 484,
+    "name": "fcn.005d0dc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 484,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
   },
   {
     "va": 6098864,
@@ -31494,8 +31549,31 @@
   },
   {
     "va": 6102144,
-    "size": 1152,
-    "name": "fcn.005d1c80"
+    "size": 624,
+    "name": "fcn.005d1c80",
+    "extent_history": [
+      {
+        "old_size": 1152,
+        "new_size": 624,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6102768,
+    "size": 525,
+    "name": "fcn.005d1ef0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 525,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
   },
   {
     "va": 6103296,
@@ -31504,8 +31582,31 @@
   },
   {
     "va": 6104112,
-    "size": 352,
-    "name": "fcn.005d2430"
+    "size": 62,
+    "name": "fcn.005d2430",
+    "extent_history": [
+      {
+        "old_size": 352,
+        "new_size": 62,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6104176,
+    "size": 284,
+    "name": "fcn.005d2470",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 284,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
   },
   {
     "va": 6104464,
@@ -31528,8 +31629,17 @@
   },
   {
     "va": 6105200,
-    "size": 576,
-    "name": "fcn.005d2870"
+    "size": 573,
+    "name": "fcn.005d2870",
+    "extent_history": [
+      {
+        "old_size": 576,
+        "new_size": 573,
+        "reason": "Special-offer .data callback pointers certify the function heads. Complete MSVC bodies agree with GoldTL after address operands are masked, followed by alignment NOPs. Shorten merged inventory heads to their existing source-backed extents.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T06:29:28.200269+00:00"
+      }
+    ]
   },
   {
     "va": 6105776,

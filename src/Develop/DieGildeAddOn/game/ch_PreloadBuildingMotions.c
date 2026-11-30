@@ -1,12 +1,6 @@
+#include "client_table_names.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-
-// SIZE 0x6c4
-typedef struct {
-	int key;
-	char names[16][48];
-	char pad304[0x6c4 - 0x304];
-} NameSet;
 
 // SIZE 0x21c
 typedef struct {
@@ -17,7 +11,6 @@ typedef struct {
 	char pad188[0x21c - 0x188];
 } Obj;
 
-extern NameSet g_699b18[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char* lpGebaeudePROT;
 
@@ -27,7 +20,7 @@ void __cdecl ch_PreloadCharacterMotions(char* view, int n, ...);
 /* ADDRESS: GOLDDE 0x00501110 */
 void __cdecl ch_PreloadBuildingMotions(unsigned char* home)
 {
-	NameSet* s;
+	BuildingMotionSet* s;
 	int k;
 	unsigned char* rec;
 	int i;

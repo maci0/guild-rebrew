@@ -1,3 +1,4 @@
+#include "client_game_tables.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
@@ -61,8 +62,8 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	mode = 0;
 	valid = 0;
 	value = (int) (gm_GameTimeHour & 0xffff);
-	if ((*(float*) (handle * 4 + 0x696550) <= (float) value
-			|| (float) value < *(float*) (handle * 4 + 0x696540))
+	if ((*(float*) (handle * 4 + (int) g_696550) <= (float) value
+			|| (float) value < *(float*) (handle * 4 + (int) g_696540))
 		&& *(int*) (event + 0x70) != -1 && *(int*) (event + 0x70) != -2) {
 		gm_AddTime(event + 0x52, 0, 5, 0);
 		return;

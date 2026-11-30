@@ -5,10 +5,18 @@
  * savegame did not mention. */
 typedef struct {
 	int key;
-	char name[0xf2 - 4];
+	char name[16];
+	char family_name[16];
+	unsigned char modifiers[8];
+	float traits[14][3];
+	unsigned char attributes_d4[3];
+	char appearance[25];
+	unsigned short unknown_f0;
 	unsigned char state;
 	char padf3;
 } Entry68e020;
-// SIZE 0xf4
+/* Size 0xf4. */
+
+extern Entry68e020 g_68e020[32];
 
 #endif

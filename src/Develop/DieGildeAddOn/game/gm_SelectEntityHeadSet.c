@@ -4,7 +4,6 @@
 
 
 
-extern HEAD_SET gm_MaleHeadSets[];
 
 
 int __cdecl gm_RandomMod(unsigned short n);
@@ -54,12 +53,12 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 		return (HEAD_SET*) (entOff + 0x99ed60);
 	}
 	if (*(char*) (entOff + 0x7f4ca2) == 0x11) {
-		return (HEAD_SET*) ((unsigned short) gm_RandomMod(3) * 0x44 + 0x6960a8);
+		return &g_SpyHeadSets[(unsigned short) gm_RandomMod(3)];
 	}
 	if (roleId) {
 		if (*(char*) (entOff + 0x7f4ca9)) {
 			if (*(char*) (entOff + 0x7f4ca9) == 1) {
-				headSet = (HEAD_SET*) 0x693228;
+				headSet = gm_FemaleHeadSets;
 			}
 		} else {
 			headSet = gm_MaleHeadSets;
@@ -81,10 +80,10 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 	if (*(unsigned char*) (entOff + 0x7f4e05)) {
 		if (*(char*) (entOff + 0x7f4ca9)) {
 			if (*(char*) (entOff + 0x7f4ca9) == 1) {
-				headSet = (HEAD_SET*) 0x690f98;
+				headSet = g_690f98;
 			}
 		} else {
-			headSet = (HEAD_SET*) 0x690648;
+			headSet = g_690648;
 		}
 		headEntry = (int*) headSet;
 		do {
@@ -103,10 +102,10 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 		} while (idx < 0x23);
 	}
 	if (!*(char*) (entOff + 0x7f4ca9)) {
-		return (HEAD_SET*) 0x690648;
+		return g_690648;
 	}
 	if (*(char*) (entOff + 0x7f4ca9) != 1) {
 		return headSet;
 	}
-	return (HEAD_SET*) 0x690f98;
+	return g_690f98;
 }
