@@ -7,10 +7,16 @@ void __cdecl amt_SetSpecialOfficeIndex(int value)
     g_006f0720 = value;
 }
 #else
+#if defined(REBREW_GOLDDE)
+#define SPECIAL_OFFICE_INDEX 0x71bbf0
+#else
+#define SPECIAL_OFFICE_INDEX 0x7728d0
+#endif
+
 /* ADDRESS: GOLDTL 0x004ad2d0 */
 /* ADDRESS: GOLDDE 0x0049b610 */
 void __cdecl amt_SetSpecialOfficeIndex(int index)
 {
-	*(int*) 0x7728d0 = index;
+	*(int*) SPECIAL_OFFICE_INDEX = index;
 }
 #endif

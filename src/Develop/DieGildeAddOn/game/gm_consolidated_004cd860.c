@@ -1,4 +1,6 @@
+#if !defined(REBREW_GOLD)
 extern char g_699364[];
+#endif
 typedef struct {
 	short v[7];
 } stamp14;
@@ -12,6 +14,7 @@ char* __cdecl gm_QueryEntities(int, int, int, int);
 char* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl gm_AllocObjekt(int, int, int);
 
+#if !defined(REBREW_GOLD)
 int __cdecl gv_BuryInGrave(char*);
 int __cdecl gv_RentGravePlot(char*);
 int __cdecl fcn_004f2880(char*);
@@ -20,7 +23,9 @@ int __cdecl fcn_004f2c00(char*);
 int __cdecl fcn_004f2d90(char*);
 int __cdecl fcn_004f2ee0(char*);
 int __cdecl fcn_0064d3f8(void);
+#endif
 
+/* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
 /* ADDRESS: GOLDDE 0x004bb040 */
 int __cdecl fcn_004cd860(char* input, char* response)
@@ -62,6 +67,7 @@ found:
 	return 0;
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004cd990 */
 /* ADDRESS: GOLDDE 0x004bb170 */
 int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
@@ -109,3 +115,4 @@ int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
 		response[0] = 1;
 	return r;
 }
+#endif

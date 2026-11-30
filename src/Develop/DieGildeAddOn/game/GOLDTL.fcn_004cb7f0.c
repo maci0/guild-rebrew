@@ -54,6 +54,21 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char*);
 void __cdecl gm_RefreshLocalMarketStock(int);
 int __cdecl fcn_0064d41a(char*, char*, ...);
 
+/* Raw addresses per edition; GOLDDE values from the pushes in its native body. */
+#if defined(REBREW_GOLDDE)
+#define UPG_FMT_VARIANT 0x629710
+#define UPG_GFX_SCRIPT 0x635878
+#define UPG_GAME_TIME 0x79cca0
+#define UPG_SEASON_VISIT 0x4ff7f0
+#define UPG_SCENE_VISIT 0x43dab0
+#else
+#define UPG_FMT_VARIANT 0x67f0c0
+#define UPG_GFX_SCRIPT 0x68b228
+#define UPG_GAME_TIME 0x7f4c00
+#define UPG_SEASON_VISIT 0x514d80
+#define UPG_SCENE_VISIT 0x445d20
+#endif
+
 /* ADDRESS: GOLDTL 0x004cb7f0 */
 /* ADDRESS: GOLDDE 0x004b8fd0 */
 int __cdecl fcn_004cb7f0(char* upgradeCmd, char* replyData)
@@ -66,7 +81,6 @@ int __cdecl fcn_004cb7f0(char* upgradeCmd, char* replyData)
 	float vec[4];
 	float direction[3];
 	float angles[3];
-	float radius;
 	int saved;
 	int h;
 	int obj;
@@ -104,7 +118,7 @@ int __cdecl fcn_004cb7f0(char* upgradeCmd, char* replyData)
 				fcn_0064d41a(path, "%sgebaeude/*%s_B.ogr", g_7e1ae0, name);
 			}
 		} else if (i != 0) {
-			fcn_0064d41a(path, (char*)0x67f0c0, g_7e1ae0, name, (int)(char)(i + '@'));
+			fcn_0064d41a(path, (char*)UPG_FMT_VARIANT, g_7e1ae0, name, (int)(char)(i + '@'));
 		} else {
 			fcn_0064d41a(path, g_67f0ac, g_7e1ae0, name);
 		}
@@ -126,6 +140,8 @@ int __cdecl fcn_004cb7f0(char* upgradeCmd, char* replyData)
 		ReportClientMessage(name);
 		goto restore;
 	} else {
+		float radius;
+
 		d3_TransformDirection((char*) *(int*)(upgradeBuilding + 0x61), d3_UnitAxisVectors, direction);
 		angles[0] = 0;
 		angles[1] = 0;
@@ -140,7 +156,7 @@ int __cdecl fcn_004cb7f0(char* upgradeCmd, char* replyData)
 		d3_DestroyObject(*(int*)(upgradeBuilding + 0x61));
 		if (*(int*) (obj + 0x1ec) != 0 && d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (int)(radius * 1.8);
-			h = (int) evt_LoadGfxScript(0x68b228);
+			h = (int) evt_LoadGfxScript(UPG_GFX_SCRIPT);
 			if (h != 0) {
 				evt_CallScriptFunction((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
 				             (int)radius, res, obj);
@@ -148,27 +164,28 @@ int __cdecl fcn_004cb7f0(char* upgradeCmd, char* replyData)
 			}
 		}
 		d3_BindEntitySceneObject(obj, upgradeBuilding, 2);
-	}
-	d3_CreateEntityFlagPennant(upgradeBuilding);
-	h = *(int*) (upgradeBuilding + 0x61);
-	if (h != 0) {
-		float f;
-		res = gm_GetSeason((char*) 0x7f4c00);
-		if (res == 1) d3_CurrentSeason = (unsigned char)res;
-		else if (res == 0) d3_CurrentSeason = (unsigned char)res;
-		else if (res == 2) d3_CurrentSeason = (unsigned char)res;
-		else if (res == 3) d3_CurrentSeason = (unsigned char)res;
-		d3_ApplySeasonTextureSet(*(int*)(upgradeBuilding + 0x61));
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) *(int*)(upgradeBuilding + 0x61), 0x2c0, (void (__cdecl*) (char*)) 0x514d80);
-		f = (float) g_774728 + g_6a2bec;
-		d3_VisitSceneObjects(d3_ActiveScene, *(int*)(upgradeBuilding + 0x61), 0x21e, 0x445d20, &f);
-		if (*(int*) (upgradeBuilding + 0x95) != -1) {
-			obj = (int) evt_FindScriptById(*(int*) (upgradeBuilding + 0x95));
-			if (obj != 0) {
-				evt_RequestScriptExit(obj);
+		d3_CreateEntityFlagPennant(upgradeBuilding);
+		h = *(int*) (upgradeBuilding + 0x61);
+		if (h != 0) {
+			float f;
+
+			res = gm_GetSeason((char*) UPG_GAME_TIME);
+			if (res == 1) d3_CurrentSeason = (unsigned char)res;
+			else if (res == 0) d3_CurrentSeason = (unsigned char)res;
+			else if (res == 2) d3_CurrentSeason = (unsigned char)res;
+			else if (res == 3) d3_CurrentSeason = (unsigned char)res;
+			d3_ApplySeasonTextureSet(*(int*)(upgradeBuilding + 0x61));
+			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) *(int*)(upgradeBuilding + 0x61), 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
+			f = (float) g_774728 + g_6a2bec;
+			d3_VisitSceneObjects(d3_ActiveScene, *(int*)(upgradeBuilding + 0x61), 0x21e, UPG_SCENE_VISIT, &f);
+			if (*(int*) (upgradeBuilding + 0x95) != -1) {
+				obj = (int) evt_FindScriptById(*(int*) (upgradeBuilding + 0x95));
+				if (obj != 0) {
+					evt_RequestScriptExit(obj);
+				}
+				*(int*) (upgradeBuilding + 0x95) = -1;
+				gm_UpdateBuildingSmokeEffect((char*) upgradeBuilding);
 			}
-			*(int*) (upgradeBuilding + 0x95) = -1;
-			gm_UpdateBuildingSmokeEffect((char*) upgradeBuilding);
 		}
 	}
 restore:

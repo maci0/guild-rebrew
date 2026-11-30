@@ -54,7 +54,11 @@ extern char* d2_SelectedBuilding;
 extern char* d3_FocusedEntityObject;
 
 int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
+#ifdef REBREW_GOLD
+void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
+#else
 float* __stdcall D3DXMatrixTranspose(float* out, float* in);
+#endif
 void __cdecl d3_TransformPoint(char* src, char* pos, Vec3* out);
 float __cdecl d3_SampleAverageTerrainHeight(Vec3* p);
 void __cdecl d3_FreeObjectAnimation(View* v);
@@ -84,7 +88,11 @@ void __cdecl d3_SnapCameraToEntity(Ent* entity)
 
 	obj = entity->obj;
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
+#ifdef REBREW_GOLD
+	d3_TransposeMatrix4x4((int*) ((View*)d3_ActiveCamera)->mat, (int*) m);
+#else
 	D3DXMatrixTranspose(m, ((View*)d3_ActiveCamera)->mat);
+#endif
 	a = d3_UnitAxisVectors[0] * -600.0f;
 	b = d3_UnitAxisVectors[1] * -600.0f;
 	c = d3_UnitAxisVectors[2] * -600.0f;

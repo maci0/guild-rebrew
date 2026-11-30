@@ -27,11 +27,17 @@ typedef struct {
 	char pad128[0x2f4 - 0x128];
 } SkyFrame;
 
-/* SIZE 0x3dc */
+#if defined(REBREW_GOLD)
+#define D3_CONTEXT_SLOT_SIZE 0x3e0
+#else
+#define D3_CONTEXT_SLOT_SIZE 0x3dc
+#endif
+
+/* SIZE D3_CONTEXT_SLOT_SIZE: 0x3e0 in GOLD, 0x3dc elsewhere */
 typedef struct {
 	char pad0[0x2c];
 	int f2c;
-	char pad30[0x3dc - 0x30];
+	char pad30[D3_CONTEXT_SLOT_SIZE - 0x30];
 } D3_CONTEXT_SLOT;
 
 #include "Develop/client_types.h"

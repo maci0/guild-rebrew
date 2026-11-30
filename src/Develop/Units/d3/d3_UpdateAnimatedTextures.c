@@ -61,12 +61,11 @@ char __cdecl d3_UpdateAnimatedTextures(char* o, unsigned int t)
 			if (e != 0 && e->frames > 0 && e->f5d == 0 && (e->f5e & 0xf) > 0 && e->f40 > 0) {
 				x50 = e->x50;
 				res = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(e - ((D3_TEX_ANIM_SLOT*)d3_TextureBank), (t / ((unsigned int*) 0x5ebc60)[e->f5e & 0xf] + h) % e->frames);
-				if (mat_count > 0) {
-					mat = (D3_TEX_ANIM_SLOT**) (*(char**) (*(char**) (o + 0x1cc) + 4) + 0x14);
-					for (j = mat_count; j != 0; j--, mat = (D3_TEX_ANIM_SLOT**) ((char*) mat + 0x28)) {
-						if (*mat != 0 && (*mat)->x50 == x50) {
-							*mat = res;
-						}
+				m = *(char**) (*(char**) (o + 0x1cc) + 4);
+				for (j = 0; j < mat_count; j++) {
+					mat = (D3_TEX_ANIM_SLOT**) (m + j * 0x28 + 0x14);
+					if (*mat != 0 && (*mat)->x50 == x50) {
+						*mat = res;
 					}
 				}
 			}

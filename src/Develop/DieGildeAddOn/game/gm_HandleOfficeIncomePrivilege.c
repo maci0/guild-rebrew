@@ -13,7 +13,7 @@ typedef struct {
 extern char g_690560[];
 extern char str_fmt_s[];
 
-void __cdecl amt_ProcessPrivilegeIncome(short, int, Info*);
+int __cdecl amt_ProcessPrivilegeIncome(unsigned short, int, void*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl d2_ShowPrivilegMessage(void*, int, int);
 

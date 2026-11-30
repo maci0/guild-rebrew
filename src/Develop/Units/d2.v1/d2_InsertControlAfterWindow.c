@@ -32,6 +32,13 @@ extern char s_67d59c[];
 
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+/* GOLDDE native has no bound test before either memmove (0x462bf7). */
+#if defined(REBREW_GOLDDE)
+#define MOVE_BOUND_CHECK 1
+#else
+#define MOVE_BOUND_CHECK (i < d2_ELEMENT_CAPACITY - 1)
+#endif
 /* ADDRESS: GOLDTL 0x0046f650 */
 /* ADDRESS: GOLDDE 0x00462bb0 */
 void __cdecl d2_InsertControlAfterWindow(int slot, char* parent)
@@ -43,7 +50,7 @@ void __cdecl d2_InsertControlAfterWindow(int slot, char* parent)
 		if (((Slot**)d2_ZOrderStack)[i] == (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot]) {
 			if (i == d2_ELEMENT_CAPACITY - 1) {
 				((Slot**)d2_ZOrderStack)[d2_ELEMENT_CAPACITY - 1] = 0;
-			} else if (i < d2_ELEMENT_CAPACITY - 1) {
+			} else if (MOVE_BOUND_CHECK) {
 				memmove(&((Slot**)d2_ZOrderStack)[i], &((Slot**)d2_ZOrderStack)[i + 1], (d2_ELEMENT_CAPACITY - 2) * 4 - i * 4);
 			}
 			break;
@@ -56,7 +63,7 @@ void __cdecl d2_InsertControlAfterWindow(int slot, char* parent)
 		}
 	}
 	if (i >= 0) {
-		if (i < d2_ELEMENT_CAPACITY - 1) {
+		if (MOVE_BOUND_CHECK) {
 			memmove(&((Slot**)d2_ZOrderStack)[i + 2], &((Slot**)d2_ZOrderStack)[i + 1], (d2_ELEMENT_CAPACITY - 2) * 4 - i * 4);
 		}
 		((Slot**)d2_ZOrderStack)[i + 1] = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];

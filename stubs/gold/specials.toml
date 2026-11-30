@@ -785,10 +785,13 @@ impl = ""
 impl = ""
 
 [specials.d2_SaveScreenshot]
-impl = "void __cdecl d2_SaveScreenshot(void) {}"
+impl = ""
 
 [specials.gm_EvaluateCardGameBoard]
 impl = ""
 
 [specials.hst_IsCandidateUnlisted]
+impl = ""
+
+[specials.amt_ProcessPrivilegeIncome]
 impl = ""

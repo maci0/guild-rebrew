@@ -44,8 +44,8 @@ int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, 
 	p[0x19] = texSize;
 	p[0x1a] = texSize;
 	p[0x11] = (texSize * texSize - 1) | (texSize - 1);
-	p[0x16] = colorKey;
 	p[0x13] = 0;
+	p[0x16] = colorKey;
 	p[0x14] = 0;
 	g = ((unsigned char*) &colorKey)[1];
 	p[0x1b] = (g << 8 | g) << 8 | g;

@@ -3,7 +3,7 @@
 
 extern int gm_QueuedCommandCount;
 
-void __cdecl amt_ProcessPrivilegeIncome(int, int, int*);
+int __cdecl amt_ProcessPrivilegeIncome(unsigned short, int, void*);
 void __cdecl cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x004e8b80 */

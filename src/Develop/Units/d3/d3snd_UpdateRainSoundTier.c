@@ -67,6 +67,7 @@ extern float g_664e88;
 #define d3snd_WIND_INT ((int*) 0x6817f8)
 #endif
 
+/* ADDRESS: GOLDDE 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
 void __cdecl d3snd_UpdateRainSoundTier(void)
 {

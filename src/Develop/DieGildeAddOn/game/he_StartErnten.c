@@ -7,7 +7,7 @@ char* __cdecl plt_FindRecordById(int a, int b);
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_QueryEntities(int a, int b, int c, int d);
 void __cdecl he_AssignActionSlot(char* obj, int a, int id, int b);
-int __cdecl cm_SendChainRecordLookup(int a, char b, char c, short d, char e, int f);
+int __cdecl cm_SendChainRecordLookup(int a, char b, char c, int d, char e, int f);
 void __cdecl he_FreeAction(char* obj);
 
 /* ADDRESS: GOLDTL 0x00565980 */

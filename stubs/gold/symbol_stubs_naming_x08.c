@@ -11,7 +11,7 @@
 
 
 /* Special forwarding stubs */
-void __cdecl d2_SaveScreenshot(void) {}
+
 
 /* Function stubs */
 int __cdecl ai_EvalBlackjackAction(void)

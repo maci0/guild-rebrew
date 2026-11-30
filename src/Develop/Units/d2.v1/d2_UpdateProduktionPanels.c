@@ -71,7 +71,7 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 		if (p->c[1] < 0) {
 			w = d2_CreateChildWindow(p->x24, p->x28, 0xcd, 0x57, 0x10, d2_CurrentWindowId);
 			p->c[1] = w;
-			*(int*) (0x10161cc + w * 0x3cc) = 0x54;
+			*(int*) (0x10161cc + (w) * 0x3cc) = 0x54;
 			d2_AddElementToWindow(0, 0, 0x749, w);
 			if (i == 0) {
 				((Panel*) d2_ProductionPanels)->c[2] = d2_AddElementToWindow(0xd, 5, 0x74a, ((Panel*) d2_ProductionPanels)->c[1]);
@@ -92,7 +92,7 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 			}
 			w = d2_CreateChildWindow(0x43, 4, 0x88, 0x32, 0x10, p->c[1]);
 			p->x4c = w;
-			*(int*) (0x10161cc + w * 0x3cc) = 0x54;
+			*(int*) (0x10161cc + (w) * 0x3cc) = 0x54;
 		}
 
 		status = 0;

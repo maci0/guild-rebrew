@@ -11,9 +11,7 @@
 
 
 /* Function stubs */
-void __cdecl amt_ProcessPrivilegeIncome(short a, int b, void* c)
-{
-}
+
 
 
 

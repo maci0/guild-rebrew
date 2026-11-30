@@ -106,7 +106,11 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 	if (v) {
 		i = d3_CurrentContextIndex;
 		g_6b89c0 = 0;
+#if defined(REBREW_GOLD)
+		*(int*) ((int) &g_1043378 + i * 0x3e0) = 0;
+#else
 		*(int*) ((int) &g_1043378 + i * 0x3dc) = 0;
+#endif
 	}
 	cut_CleanupCutscene();
 	msx_RestoreMusicVolume();

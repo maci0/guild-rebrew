@@ -9,23 +9,23 @@ int __cdecl ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
 {
 	int* p;
 	int* q; int* start;
-	char* b; char* obj;
+	int* c;
+	char* b;
 	unsigned char* s;
 	int n;
 	int end;
-
-
 	int flags;
 
-	b = *(char**) (a1 + 0x128); obj = a1;
 	p = start = a2;
-	if (*(int**) (obj + 0x124) != 0) {
+	c = *(int**) (a1 + 0x124);
+	b = *(char**) (a1 + 0x128);
+	if (c != 0) {
 		ch_WorldToGridCoordinates((float*) g_6b5c5c,
-			(float*) ((char*) (**(int**) (obj + 0x124)) + 0x4c), p, p + 1);
+			(float*) ((char*) (*c) + 0x4c), p, p + 1);
 		p[2] = 8;
 		p += 3;
 	}
-	ch_WorldToGridCoordinates((float*) g_6b5c5c, (float*) (*(char**) (obj + 0x34) + 0x4c), (int*) &a2, (int*) &a1);
+	ch_WorldToGridCoordinates((float*) g_6b5c5c, (float*) (*(char**) (a1 + 0x34) + 0x4c), (int*) &a2, (int*) &a1);
 	p[0] = (int) a2;
 	p[1] = (int) a1;
 	p[2] = 1;
@@ -33,7 +33,7 @@ int __cdecl ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
 	if (b != 0 && b[9] == '-' && *(int*) (b + 0xf4) != 0
 		&& *(int*) (b + 0x154) == -1) {
 		n = *(int*) (b + 0xf8);
-		end = n + (*(int**) (obj + 0x124) != 0 ? 2 : 1);
+		end = n + (c != 0 ? 2 : 1);
 		while (n < end && n < *(int*) (b + 0xf0)) {
 			s = (unsigned char*) (*(int*) (b + 0xf4) + n * 2);
 			ch_ConvertGridPointToCharacterGrid(a0, s[0], s[1], (int) g_6b5c5c, (int) p, (int) (p + 1));

@@ -10,7 +10,7 @@ extern char* gm_CityEntity;
 /* ADDRESS: GOLDTL 0x005cfd00 */
 int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
 {
-	unsigned char type;
+	BUILDING_PROTOTYPE* proto;
 	unsigned int lo;
 	unsigned int hi;
 	unsigned int masks;
@@ -34,13 +34,13 @@ int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsig
 	if (masks == 0 && action[4] == 0) {
 		return 1;
 	}
-	type = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[entity[0]].category;
+	proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[entity[0]];
 	lo = 0;
 	hi = 0;
-	if (type > 0x1f) {
-		hi = 1 << (type - 0x20);
+	if (proto->category > 0x1f) {
+		hi = 1 << (proto->category - 0x20);
 	} else {
-		lo = 1 << type;
+		lo = 1 << proto->category;
 	}
 	if ((g_action_class_lo & lo) || (g_action_class_hi & hi)) {
 		if (action[3] & 0x40000000) {

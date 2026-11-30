@@ -1556,7 +1556,7 @@ extern char gm_TownTable[];
 /* ADDRESS: GOLDDE 0x004df0a0 */
 int __cdecl gv_MoveSlotEntry(void* a)
 {
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 	void* cmd;
 	void* rec2;
 	void* slot;
@@ -1663,6 +1663,108 @@ done:
 		 * the conversion is an implicit cast, not a pushed double. */
 		i = (int) ((float) *(int*) ((char*) cmd + 0x11) *
 		           g_output_share[*(int*) ((char*) cmd + 0xd)]);
+		gm_AddObjekt(*(int*) ((int) g_slot_table + 4 +
+		                                 (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
+		                         (unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
+		                                                             g_current_season * 756),
+		                         i);
+	}
+	return 0;
+
+fail7:
+	return -7;
+
+fail1:
+	return -1;
+#elif defined(REBREW_SERVERDE)
+	void* entity;
+	void* rec2;
+	void* slot;
+	void* found2;
+	void* found;
+	int* src_entry;
+	int* dst_entry;
+	int* dst_end;
+	int* src_end;
+	int src_count;
+	int clear;
+	int count;
+	int i;
+
+	gm_ResolveEntityById(0, 0, &entity, *(int*) a);
+	if (entity == 0)
+		return -6;
+	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) a + 4));
+	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
+	    (unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
+	        g_entity_table_end)
+		goto fail1;
+	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 +
+	    *(unsigned char*) rec2 * 588) != 0x1d)
+		return -2;
+	slot = *(void**) ((char*) rec2 + 0x65);
+	if (slot == 0)
+		return -3;
+	if (!gv_CheckSlotActive(slot, *(int*) ((char*) a + 8)))
+		return -4;
+	found = gv_GetSlotEntry(slot, *(int*) ((char*) a + 8),
+	                     *(unsigned char*) ((char*) a + 0xc));
+	if (found == 0)
+		goto fail7;
+	if (*(unsigned short*) ((char*) found + 8) != *(unsigned short*) ((char*) entity + 0x50))
+		goto fail7;
+
+	src_entry = *(int**) ((char*) found + 0x10);
+	src_count = g_worker_entry_count[*(int*) ((char*) a + 8)];
+	found2 = FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei,
+	                               *(int*) ((char*) a + 0xd));
+	if (found2 == 0)
+		goto fail7;
+	dst_entry = *(int**) ((char*) found2 + 0x10);
+	dst_end = dst_entry + g_worker_entry_count[*(int*) ((char*) a + 0xd)] * 17;
+	src_end = src_entry + src_count * 17;
+
+	if (dst_entry < dst_end) {
+		for (;;) {
+			if (*dst_entry == -1) {
+				while (src_entry < src_end) {
+					if (*src_entry != -1) {
+						memcpy(dst_entry, src_entry, 0x44);
+						memset(src_entry, 0, 0x44);
+						*src_entry = -1;
+						break;
+					}
+					src_entry += 0x11;
+				}
+				if (src_entry >= src_end)
+					goto done;
+			}
+			dst_entry += 0x11;
+			if (dst_entry < dst_end)
+				continue;
+			break;
+		}
+	}
+done:
+
+	*(int*) ((char*) found2 + 4) = *(int*) ((char*) found + 4);
+	*(int*) ((char*) found + 4) = -1;
+	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
+	*(unsigned short*) ((char*) found + 8) = 0xffff;
+	clear = 0xff;
+	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
+	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
+	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
+	*(int*) ((char*) a + 0x15) = gm_NextObjectId;
+
+	count = *(int*) ((char*) a + 0x11);
+	if (count > 0) {
+		gm_SubObjectNoKill(*(int*) ((char*) entity + 4),
+		                   (unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
+		                                                       g_current_season * 756),
+		                   count);
+		i = (int) ((float) *(int*) ((char*) a + 0x11) *
+		           g_output_share[*(int*) ((char*) a + 0xd)]);
 		gm_AddObjekt(*(int*) ((int) g_slot_table + 4 +
 		                                 (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
 		                         (unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +

@@ -48,8 +48,9 @@ void __cdecl cm_RequestModifyHealth(int, int);
 
 /* ADDRESS: GOLDTL 0x004fcda0 */
 /* ADDRESS: GOLDDE 0x004e88d0 */
-int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, PRIVILEGE_INCOME_INFO* out)
+int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 {
+	PRIVILEGE_INCOME_INFO* out = (PRIVILEGE_INCOME_INFO*) out_ptr;
 	Rec18 q;
 	int info[9];
 	float mult;

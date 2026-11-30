@@ -71,15 +71,15 @@ void __cdecl he_RunDuellCutscene(Order_54fd60* o)
         if (a != 0) {
             if (b != 0) {
                 memset(msg, 0, sizeof(msg));
+                *(int*) (msg + 0xc) = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
                 *(int*) (msg + 0x34) = a->id;
                 *(int*) (msg + 0x1c) = gm_GameTimeHour;
                 msg[8] = 4;
                 msg[0x26] = 0xa2;
                 *(int*) (msg + 0x14) = -1;
                 msg[0x30] = 2;
-                *(int*) (msg + 0xc) = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
-                *(int*) (msg + 0x38) = b->id;
                 *(int*) (msg + 0x18) = (*(int*) &gm_GameTime);
+                *(int*) (msg + 0x38) = b->id;
                 msg[0x7c] = 0;
                 *(int*) (msg + 0x20) = gm_GameTimeSliceDword;
                 *(short*) (msg + 0x24) = gm_GameTimeTailWord;

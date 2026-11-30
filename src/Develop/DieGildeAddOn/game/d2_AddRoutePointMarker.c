@@ -62,7 +62,11 @@ int __cdecl d2_AddRoutePointMarker(int* town, char* building, char* routeHead, c
 	v = d2_AddElementToWindow((int) p.x - 0x20, (int) p.y - 0x20, v, town[2]);
 	n = g_772900;
 	d2_RadioSlots[n].id = v;
+#if defined(REBREW_GOLD)
+	g_00f8f080[v].dirty = 1;
+#else
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v].value_058)) = 1;
+#endif
 	if (d2_RouteRadioGroupId == -1) {
 		d2_RouteRadioGroupId = d2_CreateRadioGroup(1, d2_RadioSlots[g_772900].id);
 	} else {

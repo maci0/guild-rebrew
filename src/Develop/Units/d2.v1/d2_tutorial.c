@@ -30,12 +30,18 @@ void __cdecl d2_CloseTutorialProgress(void)
 	}
 }
 
+#if defined(REBREW_GOLDDE)
+#define TUTORIAL_STATE 0x618de0
+#else
+#define TUTORIAL_STATE 0x665f08
+#endif
+
 /* ADDRESS: GOLDTL 0x005809d0 */
 /* ADDRESS: GOLDDE 0x00566770 */
 void __cdecl d2_ResetTutorialStep(void)
 {
-	*(int*) (*(int*) 0x665f08 + 0x1c) = 0;
-	*(int*) (*(int*) 0x665f08 + 0x20) = -1;
+	*(int*) (*(int*) TUTORIAL_STATE + 0x1c) = 0;
+	*(int*) (*(int*) TUTORIAL_STATE + 0x20) = -1;
 }
 
 /* ADDRESS: GOLDTL 0x005809f0 */

@@ -42,7 +42,7 @@ int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
 int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
 void __cdecl d2_SetElementFont(int a, int b);
 void __cdecl d2_SetLabelText(int a, int b);
-int __cdecl d2_CheckFundsAndNotify(int, int, int, int);
+int __cdecl d2_CheckFundsAndNotify(int, int, int, char);
 int __cdecl lc_GebaeudeAusrichten(int, char*);
 void __cdecl d3_TransformPoint(int a, int b, void* c);
 void __cdecl d3_ComputeObjectYawToTarget(void* a, int b);
@@ -86,13 +86,13 @@ void __cdecl d2_RunStadtBauenDialog(void)
 	query = gm_QueryEntities(raw, 2, 6, 0, 0x115);
 	dlg = d2_LoadForm(0, 0, (char*) 0x6aa2a8);
 	d2_CenterDialogWindows(dlg);
-	g_7746f8 = 1;
 	d2_SetForm(dlg, 0);
 	i = d2_CurrentWindowId * 0x3cc;
 	*(int*) (i + 0x10162e8) = 0x18;
 	*(int*) (i + 0x10162ec) = 0x18;
 	*(int*) (i + 0x10162f0) = 0x18;
 	*(int*) (i + 0x10162f4) = 0x18;
+	g_7746f8 = 1;
 	d2_SetForm(dlg, 1);
 	io_AppendText((void*) 0x17f3);
 	d2_SetForm(dlg, 2);
@@ -100,8 +100,8 @@ void __cdecl d2_RunStadtBauenDialog(void)
 	row = 0x40;
 	for (i = 0; cats[i] != 0; i++) {
 		cat = cats[i];
+		kind = ((D2_STADT_BAUEN_PROTO*)lpGebaeudePROT)[cat].kind;
 		rec = &((D2_STADT_BAUEN_PROTO*)lpGebaeudePROT)[cat];
-		kind = rec->kind;
 		if (kind != last && last != -1) {
 			row += 0x50;
 			ofs = 0;
@@ -144,13 +144,13 @@ void __cdecl d2_RunStadtBauenDialog(void)
 				ent = lc_GebaeudeAusrichten(i, name);
 				if (ent != 0) {
 					msg.kind = 0x0d;
-					msg.mode = 2;
 					msg.actor = *(int*)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 4);
 					msg.target = msg.actor;
 					msg.pos.a = gm_GameTime;
 					msg.pos.b = gm_GameTimeHour;
 					msg.pos.c = gm_GameTimeSliceDword;
 					msg.pos.d = gm_GameTimeTailWord;
+					msg.mode = 2;
 					msg.owner = *(int*)(gm_CityEntity + 4);
 					msg.category = i;
 					msg.cost = gm_CalcBuildingCost((int)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), i);

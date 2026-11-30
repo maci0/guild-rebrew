@@ -4388,6 +4388,7 @@ int __cdecl cm_ExKillSpieler(int cmd)
 
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+/* ADDRESS: SERVERDE 0x1000df90 */
 int __cdecl cm_ExAddStraftat(int cmd, char* result)
 {
 	(void) result;

@@ -90,8 +90,8 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	v8 = (unsigned int*) ((char*) v6 + 0x32);
 	for (row = 0; row < (int) *(unsigned short*) ((char*) v6 + 0xa); row++) {
 		memcpy(v8, &pixels[((y + row) * stride + x) * 3], *(unsigned short*) ((char*) v6 + 6) * 3);
-		*(unsigned int*) ((char*) v6 + 0x2e) += *(unsigned short*) ((char*) v6 + 6);
 		v8 = (unsigned int*) ((char*) v8 + *(unsigned short*) ((char*) v6 + 6) * 3);
+		*(unsigned int*) ((char*) v6 + 0x2e) += *(unsigned short*) ((char*) v6 + 6);
 		*(unsigned int*) v6 += *(unsigned short*) ((char*) v6 + 6) * 3;
 	}
 	*(unsigned int*) ((char*) v6 + 0x2a) = 0;

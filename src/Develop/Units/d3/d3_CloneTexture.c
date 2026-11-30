@@ -1,6 +1,28 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x70
+#if defined(REBREW_GOLD)
+/* SIZE 0x80 */
+typedef struct {
+	char pad0[0x40];
+	int x40;
+	char pad44[8];
+	int x4c;
+	int x50;
+	char pad54[8];
+	int x5c;
+	char pad60[8];
+	unsigned char flags;
+	char p69[3];
+	int x6c;
+	unsigned char x70;
+	char pad71[0xf];
+} Tex;
+
+extern void* g_fb9074;
+extern unsigned int g_fb9084;
+extern unsigned int g_fb91a8;
+#else
+/* SIZE 0x70 */
 typedef struct {
 	char name[0x40];
 	int x40;
@@ -22,9 +44,9 @@ typedef struct {
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern int g_10405c0;
+#endif
 
 Tex* __cdecl d3_AllocTextureSlot(int, int);
-
 
 /* ADDRESS: GOLDTL 0x0045d1e0 */
 /* ADDRESS: GOLDDE 0x00452190 */
@@ -32,15 +54,21 @@ Tex* __cdecl d3_CloneTexture(Tex* src, int color, char recurse)
 {
 	Tex* p;
 	int n;
-	int c;
 	unsigned int i;
+#if !defined(REBREW_GOLD)
+	int c;
+#endif
 
 	if (src == 0) {
 		return 0;
 	}
 	p = d3_AllocTextureSlot(color, 0);
 	if (p != 0) {
+#if defined(REBREW_GOLD)
+		n = 0x80;
+#else
 		n = 0x70;
+#endif
 		/*
 		 * TODO: replace this inline-asm copy with proper C once a spelling is
 		 * found; recorded C copy probes did not emit the prelude
@@ -63,6 +91,27 @@ Tex* __cdecl d3_CloneTexture(Tex* src, int color, char recurse)
 			add ecx, ebx
 			rep movsb
 		}
+#if defined(REBREW_GOLD)
+		p->x6c = color;
+		p->x40 = 1;
+		p->flags |= 2;
+		p->x5c = (int) src;
+		if (src->flags & 2) {
+			p->x4c = src->x4c;
+		} else {
+			p->x4c = src - ((Tex*) g_fb9074);
+		}
+		g_fb91a8++;
+		if (p->x50 != -1 && p->x70 > 0 && recurse) {
+			p->x50 = *(int*) 0xfb91a0;
+			for (i = 0; i < g_fb9084; i++) {
+				if (((Tex*) g_fb9074)[i].x40 > 0 && ((Tex*) g_fb9074)[i].x50 == src->x50) {
+					d3_CloneTexture(&((Tex*) g_fb9074)[i], color, 0);
+				}
+			}
+			++(*(int*) 0xfb91a0);
+		}
+#else
 		p->x58 = color;
 		c = ((unsigned char*) &color)[1];
 		p->x40 = 1;
@@ -84,6 +133,7 @@ Tex* __cdecl d3_CloneTexture(Tex* src, int color, char recurse)
 			}
 			g_10405c0++;
 		}
+#endif
 	}
 	return p;
 }

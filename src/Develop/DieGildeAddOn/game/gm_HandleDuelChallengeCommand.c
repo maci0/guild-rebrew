@@ -1,7 +1,7 @@
 
 
 
-void __cdecl gm_RunDuelChallengeAction(void*, void*);
+int __cdecl gm_RunDuelChallengeAction(char*, char*);
 extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void*, int, int);
 

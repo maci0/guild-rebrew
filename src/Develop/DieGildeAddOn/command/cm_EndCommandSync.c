@@ -8,10 +8,18 @@ void __cdecl cm_EndCommandSync(void)
     g_00a68c04 = g_00f81168 + 1;
 }
 #else
+#if defined(REBREW_GOLDDE)
+#define COMMAND_SYNC_END 0xa94dc4
+#define COMMAND_TICK 0xfad328
+#else
+#define COMMAND_SYNC_END 0xaed204
+#define COMMAND_TICK 0x1005768
+#endif
+
 /* ADDRESS: GOLDTL 0x004c44b0 */
 /* ADDRESS: GOLDDE 0x004b1ec0 */
 void __cdecl cm_EndCommandSync(void)
 {
-	*(int*) 0xaed204 = *(int*) 0x1005768 + 1;
+	*(int*) COMMAND_SYNC_END = *(int*) COMMAND_TICK + 1;
 }
 #endif

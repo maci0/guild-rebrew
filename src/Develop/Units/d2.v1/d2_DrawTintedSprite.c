@@ -60,47 +60,52 @@ int __cdecl d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
 	count = sprite->count;
 	if (count == 1 && sprite->count2 == 1) {
 		q = (D2_QUAD *) d2_QueueScaledQuad(x, y, (char *) sprite, scale);
-		if (q)
+		if (q) {
 			d2_SetQuadVertexColor(q, r, g, b);
-		return (int) q;
-	}
-	whole = sprite->size;
-	if (whole >= *(int *) ((char *) *sprite->lists + 4)) {
-		tile = *(int *) ((char *) *sprite->lists + 4);
-		n = (int) ((float) sprite->tile / (float) tile + 0.99f);
-		i = 0;
-		if (count > 0) {
-			do {
-				q = d2_QueueTexturedQuad(
-				    (i % n) * tile + x, (i / n) * tile + y, tile,
-				    tile, *(int *) ((char *) sprite->lists[i] + 0x20),
-				    0);
-				if (q)
-					d2_SetQuadVertexColor(q, r, g, b);
-				i++;
-			} while (i < sprite->count);
 			return (int) q;
 		}
 	} else {
-		n = (int) ((float) sprite->tile / (float) whole + 0.99f);
-		i = 0;
-		if (sprite->count2 > 0) {
-			off = 0;
-			do {
-				whole = sprite->size;
-				q = d2_QueueClippedTexturedQuad(
-				    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->u,
-				    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->v,
-				    whole, whole,
-				    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->tex,
-				    (i % n) * whole + x, (i / n) * whole + y);
-				if (q)
-					d2_SetQuadVertexColor(q, r, g, b);
-				i++;
-				off += 0xc;
-			} while (i < sprite->count2);
-			return (int) q;
+		whole = sprite->size;
+		if (whole >= *(int *) ((char *) *sprite->lists + 4)) {
+			tile = *(int *) ((char *) *sprite->lists + 4);
+			n = (int) ((float) sprite->tile / (float) tile + 0.99f);
+			i = 0;
+			if (count > 0) {
+				do {
+					q = d2_QueueTexturedQuad(
+					    (i % n) * tile + x, (i / n) * tile + y, tile,
+					    tile, *(int *) ((char *) sprite->lists[i] + 0x20),
+					    0);
+					if (q)
+						d2_SetQuadVertexColor(q, r, g, b);
+					i++;
+				} while (i < sprite->count);
+				return (int) q;
+			}
+			goto ret_y;
+		} else {
+			n = (int) ((float) sprite->tile / (float) whole + 0.99f);
+			i = 0;
+			if (sprite->count2 > 0) {
+				off = 0;
+				do {
+					q = d2_QueueClippedTexturedQuad(
+					    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->u,
+					    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->v,
+					    sprite->size, sprite->size,
+					    ((D2_SPRITE_CELL *) ((char *) sprite->cells + off))->tex,
+					    (i % n) * sprite->size + x,
+					    (i / n) * sprite->size + y);
+					if (q)
+						d2_SetQuadVertexColor(q, r, g, b);
+					i++;
+					off += 0xc;
+				} while (i < sprite->count2);
+			} else {
+ret_y:
+				return y;
+			}
 		}
 	}
-	return y;
+	return (int) q;
 }

@@ -508,6 +508,9 @@ if(REBREW_BUILD_GOLD)
   # Cross-import batch x08 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x08.c")
+  # Cross-import batch x09 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
+  rebrew_append_scaffold(GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x09.c")
 
   if(GOLD_SOURCES)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})
@@ -582,6 +585,9 @@ if(REBREW_BUILD_GOLDTL)
   # Naming batch n17: names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
   rebrew_append_scaffold(GOLDTL_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_n17.c")
+  # Cross-import batch x09 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
+  rebrew_append_scaffold(GOLDTL_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x09.c")
   # German twins: data globals that raw English addresses in shared bodies now name and no GOLDTL
   # body defines yet (rebrew build symbol-stubs from the GoldTL link log; placeholders link, they do not run).
   rebrew_append_scaffold(GOLDTL_SOURCES

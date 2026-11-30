@@ -5681,3 +5681,11 @@ GOLDTL.0x004e9580	amt_GetRankLimits	0	RENAMED+CLEANED	src/Develop/Unassigned/GOL
 2026-11-30	GOLD.0x0049dee0	fcn_0049dee0	am_RunBuergermeisterUpgrade	inferred	medium	GOLDTL.0x0049d920	twin-row: identical 3B xor eax,eax; ret body with GOLDTL am_RunBuergermeisterUpgrade; EXACT 3/3
 2026-11-30	GOLD.0x004a8c10	fcn_004a8c10	fcn_004a8d30	inferred	medium	GOLDTL.0x004a8d30	twin-row: identical 6B mov eax,1; ret body matching GOLDTL/GOLDDE fcn_004a8d30; EXACT 6/6
 2026-11-30	GOLDDE.0x00456ae0	fcn_00456ae0	d2_InitDirtyRectOwner	inferred	high	GOLD.0x00465df0	same shape as GOLD.0x00465df0; tail-calls d2_ResetDirtyRectOwner (GOLD.0x00465e60)
+2026-11-30	GOLD.0x00425d20	fcn_00425d20	sb_UpdateVoices	inferred	high	GOLDTL.0x00423f40	Round 2 cross-target bind onto Units/Msx/sb_UpdateVoices.c (777/777 RELOC)
+2026-11-30	GOLD.0x00477580	fcn_00477580	d2_HandleTextInput	inferred	high	GOLDTL.0x0047b960	Round 2 cross-target bind onto Units/d2.v1/d2_HandleTextInput.c (487/1248 SIZE_MISMATCH, GOLD D2_CONTROL_GOLD)
+2026-11-30	GOLD.0x004a7ac0	fcn_004a7ac0	gm_EvaluateCardGameBoard	inferred	high	GOLDTL.0x004a8e90	Round 2 cross-target bind onto game/gm_EvaluateCardGameBoard.c (371/345 SIZE_MISMATCH)
+2026-11-30	GOLD.0x004adfb0	fcn_004adfb0	hst_IsCandidateUnlisted	inferred	high	GOLDTL.0x004ae0f0	Round 2 cross-target bind onto game/hst_IsCandidateUnlisted.c (49/49 RELOC)
+2026-11-30	GOLD.0x004fa700	fcn_004fa700	amt_ProcessPrivilegeIncome	inferred	high	GOLDTL.0x004fcda0	Round 2 cross-target bind onto game/amt_ProcessPrivilegeIncome.c (681/681 RELOC)
+2026-11-30	GOLD.0x004b7550	fcn_004b7550	gm_HandleMsg11GrantBonus	inferred	high	GOLDTL.0x004b7800,GOLDDE.0x004a59b0	twin-row: identical 341B body matching gm_HandleMsg11GrantBonus; RELOC 341/341
+2026-11-30	GOLD.0x004bdb30	fcn_004bdb30	d2_AddRoutePointMarker	inferred	high	GOLDTL.0x004be3d0,GOLDDE.0x004abf50	twin-row: identical 351B body using REBREW_GOLD g_00f8f080[v].dirty; RELOC 351/351
+2026-11-30	GOLD.0x004614e0	fcn_004614e0	d3_CloneTexture	inferred	high	GOLDTL 0x0045d1e0, GOLDDE 0x00452190	REBREW_GOLD twin of d3_CloneTexture with 0x80 Tex struct and 0xfb9074/0xfb91a8; 92.68% aligned

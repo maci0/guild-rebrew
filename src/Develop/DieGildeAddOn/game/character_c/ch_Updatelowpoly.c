@@ -118,19 +118,19 @@ void __cdecl ch_Updatelowpoly(char* character)
                 attached = d3_AttachAnimationToContext(*(char**)(*(char**)(character + 0x22c) + 0x1ec) + 0xf4, name, opt);
                 if (!attached) {
                     sprintf(error, "ch_Updatelowpoly(): Could not attach ani: %s", path);
-                    *(unsigned char*)(character + 0x8c) |= 0x80;
+                    *(unsigned short*)(character + 0x8c) |= 0x80;
                     return;
                 }
                 I32(*(char**)(*(char**)(character + 0x22c) + 0x1cc) + 0x1c) = I32(*(char**)(character + 0x70));
                 I32(attached + 0x3c) = -1;
                 return;
             }
-            if (!high && I32(animation + 0x84)) {
+            if (*(char**)(character + 0x70) == 0 && I32(*(char**)(*(char**)(character + 0x22c) + 0x1cc) + 0x84)) {
                 d3_RemoveObjectAnim(*(char**)(character + 0x22c));
                 return;
             }
-            if (high && I32(animation + 0x84))
-                I32(animation + 0x7c) = I32(high + 0x60);
+            if (*(char**)(character + 0x70) != 0 && I32(*(char**)(*(char**)(character + 0x22c) + 0x1cc) + 0x84))
+                I32(*(char**)(*(char**)(character + 0x22c) + 0x1cc) + 0x7c) = I32(*(char**)(character + 0x70) + 0x60);
             return;
         }
         if ((I32(character + 0x2c) == I32(0x5f1294) && I32(character + 0x30) == I32(0x5f1298)) || !I32(character + 0x30)) {

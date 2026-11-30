@@ -22,6 +22,7 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 	unsigned char b2[0x100];
 	unsigned char loc[0x21c];
 	unsigned char* p;
+	int i;
 	b1[0] = str_empty[0];
 	memset(&b1[1], 0, 255);
 	b3[0] = str_empty[0];
@@ -46,8 +47,6 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		}
 		return 1;
 	}
-	{
-	int i;
 	switch (format) {
 	case 1:
 		strcpy(out, (char*) p + 0x30);
@@ -59,14 +58,14 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		} else {
 			strcat(out, "s");
 		}
-		return 1;
+		break;
 	case 2:
 		if (*(unsigned char*) (p + 0xd)) {
 			sprintf(out, "%s$A%s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), (char*) p + 0x30);
 		} else {
 			sprintf(out, "%s", (char*) p + 0x30);
 		}
-		return 1;
+		break;
 	case 3:
 		if (*(unsigned char*) (p + 0x166)) {
 			if (p[0x40]) {
@@ -87,7 +86,7 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		} else {
 			strcat(out, "s");
 		}
-		return 1;
+		break;
 	case 4:
 		if (*(unsigned char*) (p + 0x164)) {
 			sprintf(out, "%s$A%s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (p + 0x164)], 1, 4), (char*) p + 0x30);
@@ -110,17 +109,17 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		} else {
 			strcat(out, "s");
 		}
-		return 1;
+		break;
 	case 5:
 		sprintf(out, "%s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4));
-		return 1;
+		break;
 	case 6:
 		if (p[0x40]) {
 			strcpy(out, (char*) p + 0x40);
 		} else {
 			strcpy(out, (char*) p + 0x30);
 		}
-		return 1;
+		break;
 	case 7:
 		if (a2 == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x40)) {
@@ -139,7 +138,7 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		} else {
 			sprintf(out, "%s", (char*) p + 0x30);
 		}
-		return 1;
+		break;
 	case 8:
 		if (*(unsigned char*) (p + 0xd)) {
 			strcpy((char*) b3, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4));
@@ -154,8 +153,12 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 				sprintf((char*) b1, "%ss", (char*) p + 0x30);
 			}
 		}
-		sprintf(out, "%s$A%s", (char*) (*(unsigned char*) (p + 0x166) ? b2 : b3), (char*) b1);
-		return 1;
+		if (*(unsigned char*) (p + 0x166)) {
+			sprintf(out, "%s$A%s", (char*) b2, (char*) b1);
+		} else {
+			sprintf(out, "%s$A%s", (char*) b3, (char*) b1);
+		}
+		break;
 	case 9:
 		if (*(unsigned int*) (p + 0x1cc) & 0x3e00) {
 			if (*(unsigned int*) (p + 0x1cc) & 0x1000) {
@@ -188,8 +191,7 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 			strcpy((char*) b1, (char*) p + 0x30);
 		}
 		sprintf(out, "%s %s", (char*) (i != 0 ? b2 : b3), (char*) b1);
-		return 1;
-	}
+		break;
 	}
 	return 1;
 }

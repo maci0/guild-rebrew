@@ -1,4 +1,18 @@
 
+#if defined(REBREW_GOLD)
+#define SCENE_CTX_START 0xfd7f75
+#define SCENE_CTX_END 0xfe7775
+#define SCENE_CTX_STRIDE 0x3e0
+#elif defined(REBREW_GOLDDE)
+#define SCENE_CTX_START 0xfe8595
+#define SCENE_CTX_END 0xff7c95
+#define SCENE_CTX_STRIDE 0x3dc
+#else
+#define SCENE_CTX_START 0x1043695
+#define SCENE_CTX_END 0x1052d95
+#define SCENE_CTX_STRIDE 0x3dc
+#endif
+
 /* ADDRESS: GOLDTL 0x00413160 */
 /* ADDRESS: GOLDDE 0x004118d0 */
 int __cdecl d3_FindFreeSceneContext(void)
@@ -7,7 +21,7 @@ int __cdecl d3_FindFreeSceneContext(void)
 	int a;
 
 	i = 0;
-	for (a = 0x1043695; a < 0x1052d95; a += 0x3dc, i++) {
+	for (a = SCENE_CTX_START; a < SCENE_CTX_END; a += SCENE_CTX_STRIDE, i++) {
 		if (*(char*) (a - 1) == 0 && *(char*) a == 0) {
 			return i;
 		}

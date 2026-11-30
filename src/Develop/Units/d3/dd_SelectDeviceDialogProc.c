@@ -89,6 +89,7 @@ int __stdcall dd_EnumDevicesCallback(int a1, int a2, int a3, int a4, int a5, int
 BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	int saved;
+	int i;
 	char text[512];
 	char guidtext[256];
 
@@ -99,8 +100,8 @@ BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPA
 		case 0x66: {
 			int sel;
 			GUID *driver;
-			IDirectDraw *ddraw1;
 			IDirectDraw4 *ddraw4;
+			IDirectDraw *ddraw1;
 
 			sel = (int) SendMessageA(dd_DriverCombo, CB_GETCURSEL, 0, 0);
 			if (sel == dd_LastDriver)
@@ -138,9 +139,6 @@ BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPA
 				dd_ComResult = (int) ddraw1->lpVtbl->Release(ddraw1);
 				ddraw1 = 0;
 			}
-			{
-			int i;
-
 			for (i = 0; i < dd_DeviceCount; i++) {
 				int added;
 
@@ -152,7 +150,6 @@ BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPA
 				SendMessageA(dd_DeviceCombo, CB_SETITEMDATA, (WPARAM) added, (LPARAM) &dd_Devices[i].guid);
 				if ((dd_Devices[i].flag & 4) == 0)
 					saved = added;
-			}
 			}
 			SendMessageA(dd_DeviceCombo, CB_SETCURSEL, (WPARAM) saved, 0);
 			return 1;
@@ -171,7 +168,6 @@ BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPA
 		SetDlgItemTextA(hwnd, 0x68, dd_StaticText68);
 		SetDlgItemTextA(hwnd, 0x69, dd_StaticText69);
 		if (DialogArgument4 != 0) {
-			int i;
 			IDirect3D3 *d3d;
 
 			SetWindowLongA(hwnd, GWL_STYLE, GetWindowLongA(hwnd, GWL_STYLE) & 0xff3fffff);
@@ -202,8 +198,6 @@ BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPA
 			BringWindowToTop(hwnd);
 			return 1;
 		} else {
-			int i;
-
 			for (i = 0; i < dd_DriverCount; i++) {
 				int added;
 
