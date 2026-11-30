@@ -13,7 +13,7 @@ void __cdecl d2_CloseActionPopup(char*);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl sb_FindBankByName(char*);
+#include "Develop/Units/Msx/msx.h"
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 int __cdecl io_AppendText(int, ...);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);

@@ -384,6 +384,10 @@ extern unsigned int g_104061c;
 extern unsigned short ls_SavePreviewPixels[];
 extern void* tp_d3_RenderVertexBuffer;
 extern void* ch_CharacterSlots[];
+/* Message key; defined in he_NotifyHauchDesVerfalls.c. */
+extern char str_NACHRICHTEN_FRIEDHOF_00[25];
+/* Float constant read by ch_UpdateWalkOnPath and d2 HUD code (inferred role). */
+extern float g_66291c;
 
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)

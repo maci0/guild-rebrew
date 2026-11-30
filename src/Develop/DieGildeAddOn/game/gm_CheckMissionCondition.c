@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Cmd {
 	int op;
 	int id;
@@ -18,7 +19,6 @@ extern signed char gm_SelectedMissionIndex;
 
 Spec* __cdecl gm_LookupMissionSpec(int op);
 char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl ai_ExceedsEntityGoldThreshold(char* t, Spec* s);
 int __cdecl gm_CheckStatRankThreshold(char* t, Spec* s);
 int __cdecl ai_FilterRankCandidateLimit(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasMinDynastyWealth(char* t, Spec* s);

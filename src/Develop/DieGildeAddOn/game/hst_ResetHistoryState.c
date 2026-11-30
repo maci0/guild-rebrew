@@ -14,6 +14,7 @@ typedef struct {
 // SIZE 0x44
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
 extern char g_680890[];
@@ -21,7 +22,6 @@ extern int g_67fca4;
 extern int g_67fcb0;
 
 int __cdecl fcn_0064d41a(char*, char*, ...);
-void __cdecl txt_ReleaseTextBank(char*);
 
 /* ADDRESS: GOLDDE 0x004a02a0 */
 void __cdecl hst_ResetHistoryState(void)

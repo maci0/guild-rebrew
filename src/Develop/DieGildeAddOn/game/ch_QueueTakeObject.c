@@ -4,7 +4,6 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-CH_ACTION* __cdecl ch_NewAction(char* e);
 void __cdecl ch_TakingObject(CH_ACTION* t);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 

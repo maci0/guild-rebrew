@@ -14,7 +14,7 @@ int __cdecl StopScript();
 #define ecmd_Sleep fcn_0040c630
 #endif
 int __cdecl ecmd_Sleep();
-int __cdecl FindScript();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl KillLocalScripts();
 int __cdecl CallUserFunctionExtended();
 int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);

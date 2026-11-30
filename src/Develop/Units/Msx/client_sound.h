@@ -43,4 +43,5 @@ int __cdecl d3snd_PlayObjectSound(char* obj, void* label, int mode, float amount
 
 void __cdecl PlayEntitySound(char* cmd);
 
+int __cdecl PlaySample3D(int* a, int* b, int* c, int* d);
 #endif

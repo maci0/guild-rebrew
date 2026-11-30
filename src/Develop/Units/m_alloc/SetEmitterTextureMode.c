@@ -13,6 +13,14 @@ extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
+/* Offset of the texture-mode bits in the emitter object. */
+#if defined(REBREW_GOLD)
+#define TEXTURE_MODE_BITS 0xcc
+#else
+#define TEXTURE_MODE_BITS 0xd4
+#endif
+
+/* ADDRESS: GOLD 0x0040f750 */
 /* ADDRESS: GOLDDE 0x0040f460 */
 int __cdecl SetEmitterTextureMode(char** a, unsigned char* k)
 {
@@ -23,6 +31,6 @@ int __cdecl SetEmitterTextureMode(char** a, unsigned char* k)
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	((Bits*) (e + 0xd4))->kind = *k;
+	((Bits*) (e + TEXTURE_MODE_BITS))->kind = *k;
 	return 0;
 }

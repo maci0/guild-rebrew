@@ -1,6 +1,5 @@
 int __cdecl ai_RunSecretRoomDomizilAttack(int a1, char* p, int a3);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl ai_RunSecretRoomMode2(int a1, char* p, int a3);
 int __cdecl ai_RunSecretRoomSpyKiller(int a1, char* p, int a3);
 
 /* ADDRESS: GOLD 0x0048eaa0 */

@@ -5,7 +5,6 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-CH_ACTION* __cdecl ch_NewAction(char* e);
 void __cdecl UsingGate(CH_ACTION* t);
 #include "Develop/Units/Error/error_message.h"
 

@@ -1,9 +1,9 @@
 
 #include "../command/command_internal.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 /* Name inferred from the task allocation and animation callback. */
 
-void* __cdecl ch_NewAction(char*);
 void __cdecl ch_RunAnimationEvent(char*);
 
 /* ADDRESS: GOLDDE 0x004056b0 */

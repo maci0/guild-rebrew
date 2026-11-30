@@ -48,6 +48,66 @@ int __cdecl ai_RunZunftLevel3(int a, char* e);
 void __cdecl RunSimUnfall(char* s);
 
 int __cdecl ahm_UnlockSlotRecipe(char* p, int id);
+int __cdecl FindScript(int* a);
+void __cdecl LoadSampleBank(int* p);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_ExceedsEntityGoldThreshold(int id, char* thr);
+#endif
+
+#ifndef REBREW_SERVER
+struct Msg;
+int __cdecl ai_RunGraveyardOwner(char* e, struct Msg* m, struct Msg* out);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_RunBlutrache(int actor, char *a2, char *a3);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_RunDomizil(char* kontext, char* ziel, char* aktion);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_RunSculpture(char* a1, char* a2, char* a3);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_RunSecretRoomMode2(char* entity, char* request, char* params);
+#endif
+
+#ifndef REBREW_SERVER
+struct AI_TURN_ENTITY;
+void __cdecl ai_UpdateEntityTurn(struct AI_TURN_ENTITY* entity);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_AllocRndGeselle(char* o);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_RunAction0x7f(char* u);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl he_RunHireJourneymanAction(char* action);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl he_TryDispatchNpcAction(char* s, int n, int m);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out);
 #endif
 
 #endif

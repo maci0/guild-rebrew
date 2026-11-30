@@ -12,7 +12,7 @@ extern char g_6b5c38[];
 extern char g_66292c[];
 extern char g_662924[];
 extern char g_662920[];
-extern char g_66291c[];
+extern float g_66291c;
 #include <math.h>
 #include <string.h>
 

@@ -6,4 +6,5 @@ extern char* d3_ActiveCamera;
 
 void __cdecl d3_SetActiveCamera(char* object);
 
+int __cdecl SetCameraToDummy(char** name);
 #endif

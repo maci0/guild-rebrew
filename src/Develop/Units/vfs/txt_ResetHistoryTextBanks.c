@@ -14,10 +14,10 @@ typedef struct {
 } TXT_BANK_HEADER;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 extern char str_historie_prefix[];
 
 int __cdecl _strnicmp(char*, char*, int);
-void __cdecl txt_ReleaseTextBank(TXT_BANK_HEADER*);
 
 
 /* ADDRESS: GOLDTL 0x004b2070 */

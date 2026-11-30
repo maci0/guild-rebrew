@@ -15,4 +15,8 @@ extern int g_6b7fa4;
 /* Low-level Stream Functions */
 extern int __cdecl vfs_GetByte(void* stream);
 
+#ifndef REBREW_SERVER
+void __cdecl txt_ReleaseTextBank(int bankName);
+#endif
+
 #endif /* VFS_H */

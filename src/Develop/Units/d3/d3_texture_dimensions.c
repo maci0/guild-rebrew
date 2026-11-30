@@ -1,4 +1,4 @@
-// fcn_0044e570 — (popcount32(a) == 1).
+// d3_IsPowerOfTwo: popcount32(value) == 1.
 
 /* ADDRESS: GOLDTL 0x0044cba0 */
 /* ADDRESS: GOLDDE 0x00442b90 */
@@ -16,7 +16,7 @@ unsigned char __cdecl d3_IsPowerOfTwo(int value)
 
 
 
-// Lives in fcn_0044e570's file on purpose: with the callee defined in the same
+// Lives beside d3_IsPowerOfTwo on purpose: with the callee defined in the same
 // TU, c2 knows the size check writes no memory and keeps h in edi across it.
 
 #include <string.h>

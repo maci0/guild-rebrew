@@ -1446,10 +1446,17 @@ int __cdecl amt_ClearEntityOffices(char* obj)
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDE)
+#define BASE_A 0x9512f4
+#define END_A  0x9516e4
+#define BASE_B 0x9512ec
+#define END_B  0x9516dc
+#else
 #define BASE_A 0x9a9234
 #define END_A  0x9a9624
 #define BASE_B 0x9a922c
 #define END_B  0x9a961c
+#endif
 /* ADDRESS: GOLDTL 0x004e89e0 */
 /* ADDRESS: GOLDDE 0x004d4ff0 */
 void __cdecl amt_ReleaseEntityOffices(char* obj, int flag)
@@ -1500,32 +1507,35 @@ void __cdecl amt_ReleaseEntityOffices(char* obj, int flag)
 /* ADDRESS: GOLD 0x004e6e20 */
 void __cdecl ClearUserRecords(GOLDUser *p, int who)
 {
+	int a;
+	int v;
 	unsigned short lim = GOLD_limit;
-	int i;
 
-	for (i = 0; i < 42; i++) {
-		if (((OFFICESLOT *)g_office_slots)[i].owner == p->f04 && who) {
-			((OFFICESLOT *)g_office_slots)[i].owner = -1;
-			((OFFICESLOT *)g_office_slots)[i].count = 0;
-			((OFFICESLOT *)g_office_slots)[i].state = (lim > 11) ? 4 : 3;
-		} else if (((OFFICESLOT *)g_office_slots)[i].holder == p->f04) {
-			((OFFICESLOT *)g_office_slots)[i].state = 1;
+	a = 0x925134;
+	do {
+		v = p->f04;
+		if (*(int*) (a - 0x10) == v && who) {
+			*(int*) (a - 0x10) = -1;
+			*(int*) (a - 8) = 0;
+			*(unsigned char*) (a - 4) = (unsigned char) ((lim > 11) + 3);
+		} else if (*(int*) a == v) {
+			*(unsigned char*) (a - 4) = 1;
 		} else {
+			a += 0x18;
 			continue;
 		}
-		((OFFICESLOT *)g_office_slots)[i].holder = -1;
-	}
-
+		*(int*) a = -1;
+		a += 0x18;
+	} while (a < 0x925524);
 	if (p->b168) {
-		for (i = 0; i < 42; i++) {
-			if (((OFFICESLOT *)g_office_slots)[i].kind == (unsigned char)p->b168) {
-				if (((OFFICESLOT *)g_office_slots)[i].count > 0) {
-					((OFFICESLOT *)g_office_slots)[i].count--;
-				}
+		a = 0x92512c;
+		do {
+			if (*(unsigned char*) (a - 4) == (unsigned char) p->b168 && *(int*) a > 0) {
+				*(int*) a = *(int*) a - 1;
 			}
-		}
+			a += 0x18;
+		} while (a < 0x92551c);
 	}
-
 	p->b168 = 0;
 	if (who) {
 		p->b166 = 0;

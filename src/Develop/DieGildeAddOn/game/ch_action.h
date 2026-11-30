@@ -35,4 +35,12 @@ struct CH_ACTION {
 int __cdecl ch_ExecuteAction(char* object);
 void __cdecl ch_ClearSitting(unsigned char* object);
 
+#ifndef REBREW_SERVER
+CH_ACTION* __cdecl ch_NewAction(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ch_QueueDropObject(char* e, const char* name, const char* name2, int param);
+#endif
+
 #endif

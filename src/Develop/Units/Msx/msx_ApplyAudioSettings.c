@@ -1,3 +1,4 @@
+#include "Develop/Units/Msx/msx.h"
 #ifdef REBREW_GOLD
 #define fcn_004c3140 fcn_00423a50
 #endif
@@ -11,7 +12,6 @@ extern unsigned char g_7766a4[4];
 extern float g_681750;
 extern float g_6819b0;
 
-void __cdecl sb_SetMasterVolume(int);
 void __cdecl SetMasterVolume(int);
 void __cdecl fcn_004c3140(int);
 

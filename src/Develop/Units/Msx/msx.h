@@ -43,4 +43,32 @@ void __cdecl SetTrackPath(const char* path);
 Chan_14cc460* __cdecl FindTrackByName(const char* name);
 Chan_14cc460* __cdecl FindFreeTrack(void);
 
+#ifndef REBREW_SERVER
+void __cdecl sb_SetMasterVolume(int volume);
+#endif
+
+#ifndef REBREW_SERVER
+int* __cdecl sb_FindBankByName(int key);
+#endif
+
+#ifndef REBREW_SERVER
+int* __cdecl sb_FindBankByPath(int needle);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl sb_ResumeOrStartVoice(int* voice);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl msx_OpenStream(int* device, int filename, int* outHandle);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl msx_ReleaseDigitalHandle(int* audio);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl msx_OverrideMusicTrack(char* snd);
+#endif
+
 #endif

@@ -16,7 +16,7 @@ void __cdecl PreloadAnim();
 void __cdecl AttachAnimLoopedToAll();
 void __cdecl DetachAnimFromAll();
 void __cdecl GetObjectHandle();
-void __cdecl GetRndSubObjectHandle();
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl ecmd_GetSubObjectHandle();
 void __cdecl SetNoTextures();
 void __cdecl SetLightSet();
@@ -28,16 +28,14 @@ void __cdecl ObjectFlight();
 void __cdecl CreateRain();
 void __cdecl CreateParticle();
 void __cdecl cm_ExKillSpieler();
-void __cdecl SetCameraToDummy();
+#include "Develop/Units/d3/d3_camera.h"
 void __cdecl d3_RemoveCameraAnim();
 void __cdecl RenameObject();
 void __cdecl SetBlocked();
 void __cdecl SetTransient();
 void __cdecl CreateEmitter();
-void __cdecl KillEmitter();
 void __cdecl SetEmitterAmplitude();
 void __cdecl SetEmitterPhasespeed();
-void __cdecl SetEmitterDirection();
 void __cdecl evt_SetEmitterSize();
 void __cdecl SetEmitterVelocity();
 void __cdecl SetEmitterAcceleration();

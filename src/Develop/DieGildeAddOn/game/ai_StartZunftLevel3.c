@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/aemter.h"
 int __cdecl amt_CheckHighOfficeEligibility(char* e);
-char* __cdecl ai_PickOfficeRival(char* e);
 int __cdecl ai_SelectZunftPrivilege0x20Target(char* e);
 int __cdecl ai_SelectZunftPrivilegeGroup(char* e);
 

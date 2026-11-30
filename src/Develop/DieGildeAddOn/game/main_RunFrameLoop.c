@@ -13,6 +13,7 @@ extern int main_LoopFlags;
 extern int d2_InsideBuildingActive;
 extern int d3_SelectionBoxActive;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/Msx/msx.h"
 extern int gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 extern int g_14a5544;
@@ -165,7 +166,6 @@ extern void io_PollMouseInput();
 extern void d2_UpdateViewportCenter();
 extern void d3_PresentFrame();
 extern void SetMasterVolume();
-extern void sb_SetMasterVolume();
 extern void fcn_5e43f0();
 extern void d2_UpdateQuickChatOverlay();
 extern void d2_RunChatConsole();

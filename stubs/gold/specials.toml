@@ -801,3 +801,6 @@ impl = ""
 
 [specials.cm_ValidateGeneric]
 impl = ""
+
+[specials.d3_UpdateSunRays]
+impl = ""
