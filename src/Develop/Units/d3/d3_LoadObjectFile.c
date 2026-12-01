@@ -9,6 +9,11 @@ void __cdecl d3_AppendObjectSibling(char* object, char* sibling);
 void __cdecl d3_AttachSceneNode(char* object, char* child);
 
 /* Reads one object, or a list of objects, and attaches them under the parent. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x440060: addresses read from its body (D18) */
+#define ADDR_6750E8 0x620094
+#else
+#define ADDR_6750E8 0x6750e8
+#endif
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDE 0x00440060 */
 int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
@@ -24,7 +29,7 @@ int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
 	if (stream != 0) {
 		s = stream;
 	} else {
-		s = vfs_Tfopen(path, (char*) 0x6750e8, vfs_RootDir);
+		s = vfs_Tfopen(path, (char*) ADDR_6750E8, vfs_RootDir);
 	}
 	if (s != 0) {
 		fcn_004011f0(s, &magic);

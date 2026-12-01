@@ -51,6 +51,11 @@ int __cdecl d2_ShowChooseProfessionDialog2(void *, void *);
 int __cdecl _ftol(void);
 int __cdecl d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b2ff0: addresses read from its body (D18) */
+#define ADDR_679794 0x62449c
+#else
+#define ADDR_679794 0x679794
+#endif
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDE 0x005b2ff0 */
 void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
@@ -127,11 +132,11 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 		io_AppendText("$5<$R%s$0<$3>$L%T$A$0>", 0x1f58, gm_CalcPersonWealth(*person));
 	} else {
 		gm_CalcPersonWealth(*person);
-		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, 0x679794);
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, ADDR_679794);
 	}
 	p = gm_LookupEntityRecordById(*(int *)((char *)person + 0x5c));
 	if (ok != 0) {
-		*(unsigned short *)buf12 = *(unsigned short *)0x679794;
+		*(unsigned short *)buf12 = *(unsigned short *)ADDR_679794;
 		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", g_14ad084, buf12);
 	} else if (p != 0 && *((unsigned char *)p + 8) > 0) {
 		io_FormatTextBuffer(buf12, 0x1f5f, *(unsigned short *)p);

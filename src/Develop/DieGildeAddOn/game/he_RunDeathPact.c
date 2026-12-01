@@ -45,6 +45,13 @@ typedef struct Msg578 {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Death-pact action state machine; resolves the target entity and reports the
  * chosen announcement to the message queue. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55eda0: addresses read from its body (D18) */
+#define ADDR_6A7F08 0x652178
+#define ADDR_7F4E6C 0x79cf0c
+#else
+#define ADDR_6A7F08 0x6a7f08
+#define ADDR_7F4E6C 0x7f4e6c
+#endif
 /* ADDRESS: GOLDTL 0x00578ed0 */
 /* ADDRESS: GOLDDE 0x0055eda0 */
 void __cdecl he_RunDeathPact(char* event)
@@ -79,7 +86,7 @@ void __cdecl he_RunDeathPact(char* event)
 					*(int*) (event + 0x70) = -1;
 					return;
 				}
-				ch_StartMovement(*(int*) (event + 0xac), *(int*) (e + 1), -1, 0, 1, (char*) 0x6a7f08);
+				ch_StartMovement(*(int*) (event + 0xac), *(int*) (e + 1), -1, 0, 1, (char*) ADDR_6A7F08);
 				*(int*) (event + 0x70) += 1;
 				return;
 			case 2:
@@ -107,7 +114,7 @@ found_one:
 				k = gm_AmountToUnits(gm_CalcPersonWealth(found), gm_ActiveTownIndex);
 				*(unsigned short*) (event + 0xc8 + *(int*) (event + 0xb0) * 2) = (unsigned short) found;
 				if (k > ref &&
-				    (*(unsigned char*) ((found & 0xffff) * 0x21c + 0x7f4e6c) & 1) == 0) {
+				    (*(unsigned char*) ((found & 0xffff) * 0x21c + ADDR_7F4E6C) & 1) == 0) {
 					if (*(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_SlotTableKindView) == 6 ||
 					    *(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_SlotTableKindView) == 7) {
 						msg.f08 = *(int*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_EntityIdField);
@@ -150,7 +157,7 @@ found_one:
 					return;
 				}
 				ch_StartMovement(*(int*) (event + 0xac), *(int*) (*(int*) (e + 0x16c) + 1), -1, 0, 0,
-					(char*) 0x6a7f08);
+					(char*) ADDR_6A7F08);
 				*(int*) (event + 0x70) += 1;
 				return;
 			case 4:

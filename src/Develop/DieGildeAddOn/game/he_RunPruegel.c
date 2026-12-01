@@ -21,6 +21,13 @@ int __cdecl cm_RequestLinkEvidence(int a0, int a1);
 void __cdecl cm_RequestKillSpieler(int a0, int a1);
 void __cdecl he_FreeAction(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x548d70: addresses read from its body (D18) */
+#define ADDR_6A659C 0x65080c
+#define ADDR_6A6538 0x6507a8
+#else
+#define ADDR_6A659C 0x6a659c
+#define ADDR_6A6538 0x6a6538
+#endif
 /* ADDRESS: GOLDTL 0x00562ba0 */
 /* ADDRESS: GOLDDE 0x00548d70 */
 void __cdecl he_RunPruegel(int eventCursor)
@@ -67,7 +74,7 @@ void __cdecl he_RunPruegel(int eventCursor)
 	case 1:
 		v6 = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventBase + 0xd0));
 		if (v6 != 0) {
-			*(int*) (eventBase + 0xcc) = ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (v6 + 1), -1, 0, 1, 0x6a659c);
+			*(int*) (eventBase + 0xcc) = ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (v6 + 1), -1, 0, 1, ADDR_6A659C);
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
 		}
@@ -137,13 +144,13 @@ label_562e74:
 			gm_AddTime((int*) (eventBase + 0x52), 0, 6, 0);
 			return;
 		}
-		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, 0x6a659c);
+		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, ADDR_6A659C);
 		*(pos14_7f4c00*) (eventBase + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime((int*) (eventBase + 0x52), 0, 4, 0);
 		*(int*) (eventBase + 0x70) = 5;
 		return;
 	case 3:
-		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, 0x6a659c);
+		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, ADDR_6A659C);
 		*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 		return;
 	case 4:
@@ -165,7 +172,7 @@ label_562e74:
 			}
 			if (*(char*) (v7 + 2) == 6 || *(char*) (v7 + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x1010);
-				he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, (char*) 0x6a6538);
+				he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, (char*) ADDR_6A6538);
 			}
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
@@ -181,7 +188,7 @@ label_562e74:
 			if (v4 != 0) {
 				if (targetType == 6 || targetType == 7) {
 					io_FormatTextBuffer(buf, 0x173b, 2);
-					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, (char*) 0x6a6538);
+					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, (char*) ADDR_6A6538);
 				}
 				if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
 					io_FormatTextBuffer(buf, 0x173a, *(unsigned short*) v7);

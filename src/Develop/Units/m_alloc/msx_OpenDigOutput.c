@@ -14,6 +14,11 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 #pragma optimize("y", off)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x424ab0: addresses read from its body (D18) */
+#define ADDR_679874 0x62457c
+#else
+#define ADDR_679874 0x679874
+#endif
 /* ADDRESS: GOLDTL 0x0042a120 */
 /* ADDRESS: GOLDDE 0x00424ab0 */
 int __cdecl msx_OpenDigOutput(int* out, int channels, int bits, int rate)
@@ -31,7 +36,7 @@ int __cdecl msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	if (index < 0) {
 		goto fail;
 	}
-	rec = m_alloc(0x1c, (char*) 0x679874);
+	rec = m_alloc(0x1c, (char*) ADDR_679874);
 	msx_WaveDrivers[index] = (int*) rec;
 	*(short*) ((char*) msx_WaveDrivers[index] + 4) = 1;
 	*(short*) ((char*) msx_WaveDrivers[index] + 6) = (short) channels;
@@ -50,8 +55,8 @@ fail:
 	if (msx_CountActiveWaveDrivers() == 1 && msx_SampleHandleLimit == 0) {
 		msx_SetSampleHandleLimit(AIL_get_preference(1));
 	}
-	msx_SampleHandles[index] = m_alloc(msx_SampleHandleLimit * 4, (char*) 0x679874);
-	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, (char*) 0x679874);
+	msx_SampleHandles[index] = m_alloc(msx_SampleHandleLimit * 4, (char*) ADDR_679874);
+	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, (char*) ADDR_679874);
 	/* Reviewed native fill cores at 0x0042a24a-0x0042a26a and 0x0042a284-0x0042a2a4. */
 	{
 

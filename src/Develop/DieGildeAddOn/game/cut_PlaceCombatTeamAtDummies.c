@@ -13,6 +13,13 @@ extern int __cdecl sub_455140(void *, float *, float *);
 extern float __cdecl sub_451380(float *, float *);
 extern void __cdecl sub_438cb0(void *, float *);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bff70: addresses read from its body (D18) */
+#define ADDR_68BCD8 0x636310
+#define ADDR_68BCC4 0x6362fc
+#else
+#define ADDR_68BCD8 0x68bcd8
+#define ADDR_68BCC4 0x68bcc4
+#endif
 /* ADDRESS: GOLDTL 0x004d2c80 */
 /* ADDRESS: GOLDDE 0x004bff70 */
 void __cdecl cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
@@ -34,11 +41,11 @@ void __cdecl cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
         q = (unsigned long *)p;
         if (q != 0 && (*q == 0x174 || *q == 0x176 || *q == 0x15e || *q == 0x160)) {
 
-            sub_64d41a(buf, 0x68bcd8, teamTag, special++);
+            sub_64d41a(buf, ADDR_68BCD8, teamTag, special++);
 
 
         } else {
-            sub_64d41a(buf, 0x68bcc4, teamTag, ordinary++);
+            sub_64d41a(buf, ADDR_68BCC4, teamTag, ordinary++);
         }
         dummy = sub_445600(0, 0x100, 0, buf);
         if (dummy == 0)

@@ -15,6 +15,13 @@ void __cdecl evt_ReadToken(int lex, EVT_TOKEN* t);
 void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
 void __cdecl evt_RequestScriptExit(char* c);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x422060: addresses read from its body (D18) */
+#define ADDR_679460 0x624168
+#define ADDR_67944C 0x624154
+#else
+#define ADDR_679460 0x679460
+#define ADDR_67944C 0x67944c
+#endif
 /* ADDRESS: GOLDTL 0x00427600 */
 /* ADDRESS: GOLDDE 0x00422060 */
 int __cdecl evt_ParseFunctionArgs(char* g, int arg)
@@ -33,11 +40,11 @@ int __cdecl evt_ParseFunctionArgs(char* g, int arg)
 			evt_ReadToken(*(int*) (evt_CurrentScript + 0x118), &t);
 			if (t.type != 0) {
 				if (t.type == 2) {
-					evt_LogScriptError(g, *(int*) (g + 0x118), (char*) 0x679460);
+					evt_LogScriptError(g, *(int*) (g + 0x118), (char*) ADDR_679460);
 					evt_RequestScriptExit(g);
 					return 0;
 				}
-				evt_LogScriptError(g, *(int*) (g + 0x118), (char*) 0x67944c);
+				evt_LogScriptError(g, *(int*) (g + 0x118), (char*) ADDR_67944C);
 				evt_RequestScriptExit(g);
 				return 0;
 			}

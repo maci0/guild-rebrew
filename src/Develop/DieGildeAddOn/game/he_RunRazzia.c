@@ -32,6 +32,15 @@ void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, 
 void __cdecl he_AssignActionSlot(char*, char*, unsigned int, char*);
 void __cdecl he_FreeAction(char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x534830: addresses read from its body (D18) */
+#define ADDR_6A5AD8 0x64fd48
+#define ADDR_7F4E0C 0x79ceac
+#define ADDR_85A20C 0x8022ac
+#else
+#define ADDR_6A5AD8 0x6a5ad8
+#define ADDR_7F4E0C 0x7f4e0c
+#define ADDR_85A20C 0x85a20c
+#endif
 /* ADDRESS: GOLDTL 0x0054e390 */
 /* ADDRESS: GOLDDE 0x00534830 */
 void __cdecl he_RunRazzia(char* e)
@@ -78,7 +87,7 @@ void __cdecl he_RunRazzia(char* e)
 						he_AssignActionSlot(own, 0, *(unsigned short*) u, e);
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, *(int*) (own + 1), -1, 0, 0,
-						             (char*) 0x6a5ad8);
+						             (char*) ADDR_6A5AD8);
 					} else {
 						*(int*) p = -1;
 					}
@@ -115,7 +124,7 @@ void __cdecl he_RunRazzia(char* e)
 					if (u != 0 && *(unsigned char*) (u + 8) > 0) {
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, *(int*) (own + 1), *(int*) (slot + 2), 0, 0,
-						             (char*) 0x6a5ad8);
+						             (char*) ADDR_6A5AD8);
 						he_AssignActionSlot(own, 0, *(unsigned short*) u, e);
 					} else {
 						*(int*) p = -1;
@@ -219,7 +228,7 @@ label_54e6a1:
 					i++;
 				} while (i < 16);
 				i = 0;
-				for (p = (char*) 0x7f4e0c; (int) p < 0x85a20c; p += sizeof(ENTITY_RECORD)) {
+				for (p = (char*) ADDR_7F4E0C; (int) p < ADDR_85A20C; p += sizeof(ENTITY_RECORD)) {
 					if (i >= 0x10 || i >= 6) {
 						break;
 					}
@@ -327,7 +336,7 @@ label_54e6a1:
 					if (u != 0) {
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, *(int*) (own + 1), *(int*) (slot + 2), 0, 0,
-						             (char*) 0x6a5ad8);
+						             (char*) ADDR_6A5AD8);
 						he_AssignActionSlot(own, 0, *(unsigned short*) u, 0);
 					}
 				}

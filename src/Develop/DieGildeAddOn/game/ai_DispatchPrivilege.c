@@ -6,6 +6,19 @@ char* __cdecl he_fn_Handlung(void);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckPrivilege(int, void*, void*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x498890: addresses read from its body (D18) */
+#define ADDR_67FB1C 0x62a16c
+#define ADDR_67FB04 0x62a154
+#define ADDR_67FAF4 0x62a144
+#define ADDR_67FADC 0x62a12c
+#define ADDR_67FAC8 0x62a118
+#else
+#define ADDR_67FB1C 0x67fb1c
+#define ADDR_67FB04 0x67fb04
+#define ADDR_67FAF4 0x67faf4
+#define ADDR_67FADC 0x67fadc
+#define ADDR_67FAC8 0x67fac8
+#endif
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDE 0x00498890 */
 int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
@@ -38,19 +51,19 @@ int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 	*(int*) msg = *(int*) (request + 8);
 	switch (*(int*) (request + 4)) {
 	case 0:
-		format = (char*) 0x67fb1c;
+		format = (char*) ADDR_67FB1C;
 		break;
 	case 3:
-		format = (char*) 0x67fb04;
+		format = (char*) ADDR_67FB04;
 		break;
 	case 4:
-		format = (char*) 0x67faf4;
+		format = (char*) ADDR_67FAF4;
 		break;
 	case 7:
-		format = (char*) 0x67fadc;
+		format = (char*) ADDR_67FADC;
 		break;
 	case 8:
-		format = (char*) 0x67fac8;
+		format = (char*) ADDR_67FAC8;
 		break;
 	default:
 		return 0;

@@ -59,6 +59,11 @@ extern float g_662a8c;
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x414700: addresses read from its body (D18) */
+#define ADDR_677604 0x622504
+#else
+#define ADDR_677604 0x677604
+#endif
 /* ADDRESS: GOLDTL 0x00416300 */
 /* ADDRESS: GOLDDE 0x00414700 */
 void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
@@ -85,7 +90,7 @@ void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
 		case 1:
 			if (*++p >= r->cap) {
 				k = *p + 100;
-				buf = (Flake*) m_alloc(k * sizeof(Flake), (char*) 0x677604);
+				buf = (Flake*) m_alloc(k * sizeof(Flake), (char*) ADDR_677604);
 				if (buf == 0) {
 					return;
 				}

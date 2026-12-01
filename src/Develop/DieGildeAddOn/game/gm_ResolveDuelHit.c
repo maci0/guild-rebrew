@@ -24,6 +24,33 @@ void __cdecl d2_ShowStatusBanner(char*);
 /* Message-dialog handler: look up the topic text and the current page, pick
    the reply text by message kind, then lay out the portrait, the speaker and
    the page counter. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c18a0: addresses read from its body (D18) */
+#define ADDR_68BE54 0x63648c
+#define ADDR_772EF4 0x71c214
+#define ADDR_772EF8 0x71c218
+#define ADDR_68BDE4 0x63641c
+#define ADDR_772ECC 0x71c1ec
+#define ADDR_68BE48 0x636480
+#define ADDR_68BE40 0x636478
+#define ADDR_772EC8 0x71c1e8
+#define ADDR_68BE34 0x63646c
+#define ADDR_772ED0 0x71c1f0
+#define ADDR_68BE20 0x636458
+#define ADDR_68BE08 0x636440
+#else
+#define ADDR_68BE54 0x68be54
+#define ADDR_772EF4 0x772ef4
+#define ADDR_772EF8 0x772ef8
+#define ADDR_68BDE4 0x68bde4
+#define ADDR_772ECC 0x772ecc
+#define ADDR_68BE48 0x68be48
+#define ADDR_68BE40 0x68be40
+#define ADDR_772EC8 0x772ec8
+#define ADDR_68BE34 0x68be34
+#define ADDR_772ED0 0x772ed0
+#define ADDR_68BE20 0x68be20
+#define ADDR_68BE08 0x68be08
+#endif
 /* ADDRESS: GOLDTL 0x004d4950 */
 /* ADDRESS: GOLDDE 0x004c18a0 */
 void __cdecl gm_ResolveDuelHit(int ctx)
@@ -73,12 +100,12 @@ void __cdecl gm_ResolveDuelHit(int ctx)
         }
         if (r > 8) {
             if (*(int*) (ctx + 0x188) != *(int*) ((int)cut_CombatDefenderEntity + 4)) {
-                d3snd_QueueSound(*v4, *(int*) 0x772ef4, (char*) 0x68be54, -1, 500);
+                d3snd_QueueSound(*v4, *(int*) ADDR_772EF4, (char*) ADDR_68BE54, -1, 500);
             } else {
-                d3snd_QueueSound(*v4, *(int*) 0x772ef8, (char*) 0x68be54, -1, 500);
+                d3snd_QueueSound(*v4, *(int*) ADDR_772EF8, (char*) ADDR_68BE54, -1, 500);
             }
         } else if (r > 5) {
-            sb_PlayVoice((char*) 0, (char*) 0x68bde4, 1, 0x3f, 0x7f, 0, 0);
+            sb_PlayVoice((char*) 0, (char*) ADDR_68BDE4, 1, 0x3f, 0x7f, 0, 0);
         }
     }
     if (!*(char*) ((char*) v4 + 8)) {
@@ -92,25 +119,25 @@ void __cdecl gm_ResolveDuelHit(int ctx)
     }
     if (*v7 == 0x156 || *v7 == 0x158) {
         if (v22) {
-            sb_PlayVoice(0, (char*) 0x68be40, 1, 0x3f, 0x7f, 0, 0);
+            sb_PlayVoice(0, (char*) ADDR_68BE40, 1, 0x3f, 0x7f, 0, 0);
         } else {
-            sb_PlayVoice(*(char**) 0x772ed0, (char*) 0x68be34, 1, 0x3f, 0x7f, 0, 0);
+            sb_PlayVoice(*(char**) ADDR_772ED0, (char*) ADDR_68BE34, 1, 0x3f, 0x7f, 0, 0);
         }
     } else if (*v7 == 0x154 || *v7 == 0x16e || *v7 == 0x172) {
         if (v22) {
-            sb_PlayVoice(0, (char*) 0x68be40, 1, 0x3f, 0x7f, 0, 0);
+            sb_PlayVoice(0, (char*) ADDR_68BE40, 1, 0x3f, 0x7f, 0, 0);
         } else {
-            sb_PlayVoice(*(char**) 0x772ec8, (char*) 0x68be34, 1, 0x3f, 0x7f, 0, 0);
+            sb_PlayVoice(*(char**) ADDR_772EC8, (char*) ADDR_68BE34, 1, 0x3f, 0x7f, 0, 0);
         }
     } else if (*v7 == 0x15e) {
-        sb_PlayVoice(*(char**) 0x772ecc, (char*) 0x68be48, 1, 0x3f, 0x7f, 0, 0);
+        sb_PlayVoice(*(char**) ADDR_772ECC, (char*) ADDR_68BE48, 1, 0x3f, 0x7f, 0, 0);
     } else {
         if (*v7 == 0x160) {
             if (!v22) goto draw;
         } else if (*v7) {
             goto draw;
         }
-        sb_PlayVoice(0, (char*) 0x68be40, 1, 0x3f, 0x7f, 0, 0);
+        sb_PlayVoice(0, (char*) ADDR_68BE40, 1, 0x3f, 0x7f, 0, 0);
     }
 draw:
     if (cut_HandleUnitDefeat((char*) v4)) {
@@ -137,11 +164,11 @@ draw:
             ch_CancelActionQueue((char*) *(int*) ((char*) v4 + 0x184));
             if (*v7 != 0x15e && *v7 != 0x160) {
                 ch_NewAnimationAction(*(unsigned int*) ((char*) v4 + 0x184),
-                             (char*) 0x68be20, 1, 1.4f);
+                             (char*) ADDR_68BE20, 1, 1.4f);
                 return;
             }
             ch_NewAnimationAction(*(unsigned int*) ((char*) v4 + 0x184),
-                         (char*) 0x68be08, 1, 1.4f);
+                         (char*) ADDR_68BE08, 1, 1.4f);
             return;
         }
     }

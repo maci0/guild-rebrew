@@ -17,6 +17,21 @@ int __cdecl gm_CalcPersonWealth(unsigned short);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 int __cdecl sprintf(char*, const char*, ...);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f4350: addresses read from its body (D18) */
+#define ADDR_7F4CA2 0x79cd42
+#define ADDR_85A0A2 0x802142
+#define ADDR_7F4D20 0x79cdc0
+#define ADDR_7F4CAD 0x79cd4d
+#define ADDR_7F4E06 0x79cea6
+#define ADDR_7F4E09 0x79cea9
+#else
+#define ADDR_7F4CA2 0x7f4ca2
+#define ADDR_85A0A2 0x85a0a2
+#define ADDR_7F4D20 0x7f4d20
+#define ADDR_7F4CAD 0x7f4cad
+#define ADDR_7F4E06 0x7f4e06
+#define ADDR_7F4E09 0x7f4e09
+#endif
 /* ADDRESS: GOLDTL 0x005091d0 */
 /* ADDRESS: GOLDDE 0x004f4350 */
 void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
@@ -39,7 +54,7 @@ void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 	int off;
 
 	q = rows;
-	p = (unsigned char*) 0x7f4ca2;
+	p = (unsigned char*) ADDR_7F4CA2;
 	i = 0;
 	do {
 		if (n >= 8) {
@@ -52,7 +67,7 @@ void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		}
 		p += 0x21c;
 		i++;
-	} while ((int) p < 0x85a0a2);
+	} while ((int) p < ADDR_85A0A2);
 	*pn = n;
 	if (n == 0) {
 		return;
@@ -61,19 +76,19 @@ void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		r = rows + i;
 		sum = 0;
 		off = r->id * 0x21c;
-		p = (unsigned char*) (off + 0x7f4d20);
+		p = (unsigned char*) (off + ADDR_7F4D20);
 		for (j = 0; j < 5; j++) {
 			sum += *p++;
 		}
 		r->v18 = (float) sum * 0.0007936508f;
-		r->vc = (float) *(unsigned char*) (off + 0x7f4cad) * 0.11111111f;
-		amt_GetRoleTemplate(*(unsigned char*) (off + 0x7f4e06), tmp);
+		r->vc = (float) *(unsigned char*) (off + ADDR_7F4CAD) * 0.11111111f;
+		amt_GetRoleTemplate(*(unsigned char*) (off + ADDR_7F4E06), tmp);
 		statValue = (float) (tmp[2] & 0xff);
-		amt_GetRoleTemplate(*(unsigned char*) (r->id * 0x21c + 0x7f4e09), tmp);
+		amt_GetRoleTemplate(*(unsigned char*) (r->id * 0x21c + ADDR_7F4E09), tmp);
 		r->v10 = ((float) (tmp[2] & 0xff) + statValue) * 0.07692308f;
 		fsum = 0.0f;
 		cnt = 0;
-		for (j = 0, p = (unsigned char*) 0x7f4ca2; (int) p < 0x85a0a2; j++, p += 0x21c) {
+		for (j = 0, p = (unsigned char*) ADDR_7F4CA2; (int) p < ADDR_85A0A2; j++, p += 0x21c) {
 			if (j == r->id) {
 				continue;
 			}

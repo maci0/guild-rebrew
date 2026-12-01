@@ -8,6 +8,17 @@ char* __cdecl strcpy(char* a0, const char* a1);
 int __cdecl strcmpi(const char* a0, const char* a1);
 int __cdecl sprintf(char* a0, const char* a1, ...);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fb6c0: addresses read from its body (D18) */
+#define ADDR_868354 0x8103f4
+#define ADDR_868C30 0x810cd0
+#define ADDR_6A1BDC 0x64c15c
+#define ADDR_868060 0x810100
+#else
+#define ADDR_868354 0x868354
+#define ADDR_868C30 0x868c30
+#define ADDR_6A1BDC 0x6a1bdc
+#define ADDR_868060 0x868060
+#endif
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDE 0x004fb6c0 */
 void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
@@ -31,22 +42,22 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 					v = gm_AllocGebaeude(0x47, 0xffff);
 					strcpy(name, (char*) fcn_0064d1a0(sceneObject, 0x5f) + 1);
 					i = 1;
-					p = (char*) 0x868354;
+					p = (char*) ADDR_868354;
 					do {
 						if (*p == 0) break;
 						if (strcmpi(name, p) == 0) {
 							*(int*) (v + 0x65) = i;
-							strcpy((char*) (v + 5), (char*) (0x868060 + i * 0x2f4));
+							strcpy((char*) (v + 5), (char*) (ADDR_868060 + i * 0x2f4));
 							break;
 						}
 						p += 0x2f4;
 						i++;
-					} while ((int) p < 0x868c30);
+					} while ((int) p < ADDR_868C30);
 				} else {
 					v = gm_AllocGebaeude(id, 0xffff);
 				}
 				if (v != 0) {
-					sprintf(buf, (char*) 0x6a1bdc, *(int*) (0x14a6558 + id * 56));
+					sprintf(buf, (char*) ADDR_6A1BDC, *(int*) (0x14a6558 + id * 56));
 					*(int*) (v + 0x61) = sceneObject;
 					*(int*) (sceneObject + 0x204) = v;
 				}

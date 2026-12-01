@@ -56,6 +56,47 @@ typedef struct D3_WINDOW_GFX_CONFIG {
 
 /* Creates the game window and the D3D8.1 device: work-area sizing, window
  * style round-trip, render-state defaults and the gfx file list. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x520050: addresses read from its body (D18) */
+#define ADDR_6A3904 0x64dca0
+#define ADDR_7E246C 0x78a7ec
+#define ADDR_774974 0x71da94
+#define ADDR_6A38F8 0x64dc94
+#define ADDR_6A38EC 0x64dc88
+#define ADDR_6A38E0 0x64dc8c
+#define ADDR_67AC98 0x64dc90
+#define ADDR_6A38F0 0x64dc7c
+#define ADDR_6A38F4 0x62570c
+#define ADDR_67ACA0 0x625710
+#define ADDR_6A38D8 0x64dc74
+#define ADDR_6A38C4 0x64dc78
+#define ADDR_7E1AE0 0x64dc68
+#define ADDR_6790C8 0x64dc70
+#define ADDR_67D268 0x623df4
+#define ADDR_6790D0 0x623df8
+#define ADDR_679888 0x624590
+#define ADDR_6A38B0 0x64dc4c
+#define ADDR_6A3550 0x64d920
+#else
+#define ADDR_6A3904 0x6a3904
+#define ADDR_7E246C 0x7e246c
+#define ADDR_774974 0x774974
+#define ADDR_6A38F8 0x6a38f8
+#define ADDR_6A38EC 0x6a38ec
+#define ADDR_6A38E0 0x6a38e0
+#define ADDR_67AC98 0x67ac98
+#define ADDR_6A38F0 0x6a38f0
+#define ADDR_6A38F4 0x6a38f4
+#define ADDR_67ACA0 0x67aca0
+#define ADDR_6A38D8 0x6a38d8
+#define ADDR_6A38C4 0x6a38c4
+#define ADDR_7E1AE0 0x7e1ae0
+#define ADDR_6790C8 0x6790c8
+#define ADDR_67D268 0x67d268
+#define ADDR_6790D0 0x6790d0
+#define ADDR_679888 0x679888
+#define ADDR_6A38B0 0x6a38b0
+#define ADDR_6A3550 0x6a3550
+#endif
 /* ADDRESS: GOLDTL 0x00538850 */
 /* ADDRESS: GOLDDE 0x00520050 */
 int __cdecl main_CreateGameWindowAndDevice(int topmost)
@@ -146,7 +187,7 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	g.f7c = (float) (512.0 / (640.0 / (double) (unsigned int) g_6acf80));
 	d3_EnumerateDisplayAdapters(g_6acf80, g_6acf84, topmost == 1);
 	if (!d3_CreateGraphicsDevice((HWND) g_774940, (void*) 0x5387c0, topmost == 1, 1)) {
-		ReportClientMessage((char*) 0x6a3904);
+		ReportClientMessage((char*) ADDR_6A3904);
 		d3_ClearDisplayAdapterList();
 		m_ShutdownAllocator();
 		ShutdownClientLogAndErrorHandler();
@@ -159,9 +200,9 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	while (ShowCursor(0) > 0)
 		;
 	if (topmost == 0) {
-		if (*(int*) 0x7e246c == 0) {
-			*(int*) 0x774974 = main_IsScreensaverActive();
-			if (*(int*) 0x774974 != 0)
+		if (*(int*) ADDR_7E246C == 0) {
+			*(int*) ADDR_774974 = main_IsScreensaverActive();
+			if (*(int*) ADDR_774974 != 0)
 				main_SetScreensaverActive(0);
 		}
 		io_InitDirectInputMouse((HWND) g_774940, main_Instance, 1);
@@ -170,21 +211,21 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 		io_InitDirectInputMouse((HWND) g_774940, main_Instance, 6);
 	}
 	gm_ApplyGameSettings();
-	d3_SetTextureRootPath((char*) 0x6a38f8);
-	*(int*) 0x67ac98 = *(int*) 0x6a38ec;
-	*(int*) 0x67ac9c = *(int*) 0x6a38f0;
-	*(int*) 0x67aca0 = *(int*) 0x6a38f4;
-	d3_SetObjectBasePath((char*) 0x6a38e0);
-	*(int*) 0x7e1ae0 = *(int*) 0x6a38d8;
+	d3_SetTextureRootPath((char*) ADDR_6A38F8);
+	*(int*) ADDR_67AC98 = *(int*) ADDR_6A38EC;
+	*(int*) 0x67ac9c = *(int*) ADDR_6A38F0;
+	*(int*) ADDR_67ACA0 = *(int*) ADDR_6A38F4;
+	d3_SetObjectBasePath((char*) ADDR_6A38E0);
+	*(int*) ADDR_7E1AE0 = *(int*) ADDR_6A38D8;
 	*(int*) 0x7e1ae4 = *(int*) 0x6a38dc;
-	*(int*) 0x6790c8 = *(int*) 0x6a38cc;
+	*(int*) ADDR_6790C8 = *(int*) 0x6a38cc;
 	*(int*) 0x6790cc = *(int*) 0x6a38d0;
-	*(unsigned char*) 0x6790d0 = *(unsigned char*) 0x6a38d4;
-	sprintf((char*) 0x67d268, (char*) 0x6a38c4);
+	*(unsigned char*) ADDR_6790D0 = *(unsigned char*) 0x6a38d4;
+	sprintf((char*) ADDR_67D268, (char*) ADDR_6A38C4);
 	d3_ApplyGraphicsOptions();
-	sprintf(text, (char*) 0x6a38b0, (char*) 0x679888);
+	sprintf(text, (char*) ADDR_6A38B0, (char*) ADDR_679888);
 	if (!d2_Open((HWND) g_774940, g_6acf80, g_6acf84,
-			(char*) 0x6a3550, text))
+			(char*) ADDR_6A3550, text))
 		return 0;
 	g_1015ce0 = (int) g_774940;
 	d2_MouseRightBoundary = g_1040494 - 8;

@@ -44,6 +44,11 @@ void __cdecl cm_SendLogAction(char*);
 void __cdecl cm_SendTraceEnd(char*);
 void __cdecl cm_SendCopyEntityData(void*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a19c0: addresses read from its body (D18) */
+#define ADDR_6811B0 0x62b800
+#else
+#define ADDR_6811B0 0x6811b0
+#endif
 /* ADDRESS: GOLDTL 0x005bf580 */
 /* ADDRESS: GOLDDE 0x005a19c0 */
 int __cdecl d2_RunSpionageDialog(char* rec)
@@ -116,7 +121,7 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 			n = (int) ((float) w2 * 0.005f + f2);
 			n = (int) ((float) n * f);
 			d2_SetForm((int) h, 1);
-			io_AppendText((char*) ((int) 0x6811b0));
+			io_AppendText((char*) ((int) ADDR_6811B0));
 			io_AppendText((char*) (0x42b8), n, *(unsigned short*) rec);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == sel[0]

@@ -22,6 +22,11 @@ int __cdecl sprintf(char*, const char*, ...);
 #pragma optimize("y", off)
 
 /* Sends one behaviour event to the server when its delay has elapsed. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x538100: addresses read from its body (D18) */
+#define ADDR_67728C 0x6221fc
+#else
+#define ADDR_67728C 0x67728c
+#endif
 /* ADDRESS: GOLDTL 0x00551d50 */
 /* ADDRESS: GOLDDE 0x00538100 */
 void __cdecl he_RunTalentBoost(char* actionRecord)
@@ -88,7 +93,7 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 				cm_SendCopyEntityData(packet);
 			} else {
 				sprintf(msg, s_6a5b74, byte);
-				io_FormatTextBuffer(buf, 0x67728c, 0x16f2, *(unsigned char*) (actionRecord + 0xae) + 0x16f3);
+				io_FormatTextBuffer(buf, ADDR_67728C, 0x16f2, *(unsigned char*) (actionRecord + 0xae) + 0x16f3);
 				id = ((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*)(actionRecord + 8)].entity_id;
 				he_PostEntityMessage(id, id, buf, 0, 0x5fd, msg);
 			}

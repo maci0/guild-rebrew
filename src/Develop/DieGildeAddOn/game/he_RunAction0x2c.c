@@ -16,6 +16,17 @@ void __cdecl gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
 void __cdecl he_FreeAction(char* unit);
 char* __cdecl gm_LookupEntityRecordById(int id);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x531150: addresses read from its body (D18) */
+#define ADDR_6A59E8 0x64fc58
+#define ADDR_6A59D4 0x64fc44
+#define ADDR_6A59C0 0x64fc30
+#define ADDR_6A59AC 0x64fc1c
+#else
+#define ADDR_6A59E8 0x6a59e8
+#define ADDR_6A59D4 0x6a59d4
+#define ADDR_6A59C0 0x6a59c0
+#define ADDR_6A59AC 0x6a59ac
+#endif
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDE 0x00531150 */
 void __cdecl he_RunAction0x2c(char* action)
@@ -61,31 +72,31 @@ void __cdecl he_RunAction0x2c(char* action)
 							 *(unsigned short*) (action + 0x56), *(unsigned short*) c,
 							 *(unsigned short*) d, *(unsigned short*) f);
 				he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), text, 0, 0x5f5,
-							 (char*) 0x6a59e8);
+							 (char*) ADDR_6A59E8);
 			}
 			if (b[2] == 6 || a[2] == 7) {
 				io_FormatTextBuffer(text, 0x1bbf, *(unsigned short*) a, action + 0x52,
 							 *(unsigned short*) (action + 0x56), *(unsigned short*) c,
 							 *(unsigned short*) d, *(unsigned short*) f);
 				he_PostEntityMessage(*(int*) (b + 4), *(int*) (b + 4), text, 1, 0x5f5,
-							 (char*) 0x6a59d4);
+							 (char*) ADDR_6A59D4);
 			}
 			io_FormatTextBuffer(text, 0x1bc1, *(unsigned short*) b, *(unsigned short*) a,
 						 action + 0x52, *(unsigned short*) (action + 0x56));
 			if (d[2] == 6 || d[2] == 7)
 				he_PostEntityMessage(*(int*) (d + 4), *(int*) (d + 4), text, 0, 0x5f5,
-							 (char*) 0x6a59c0);
+							 (char*) ADDR_6A59C0);
 			if (f[2] == 6 || f[2] == 7)
 				he_PostEntityMessage(*(int*) (f + 4), *(int*) (f + 4), text, 0, 0x5f5,
-							 (char*) 0x6a59c0);
+							 (char*) ADDR_6A59C0);
 			io_FormatTextBuffer(text, 0x1bc2, *(unsigned short*) b, *(unsigned short*) a,
 						 action + 0x52, *(unsigned short*) (action + 0x56));
 			if (c[2] == 6 || c[2] == 7)
 				he_PostEntityMessage(*(int*) (c + 4), *(int*) (c + 4), text, 0, 0x5f5,
-							 (char*) 0x6a59ac);
+							 (char*) ADDR_6A59AC);
 			if (g != 0 && (g[2] == 6 || g[2] == 7))
 				he_PostEntityMessage(*(int*) (g + 4), *(int*) (g + 4), text, 0, 0x5f5,
-							 (char*) 0x6a59ac);
+							 (char*) ADDR_6A59AC);
 			cm_SendSetHE(1, action);
 			return;
 		}
