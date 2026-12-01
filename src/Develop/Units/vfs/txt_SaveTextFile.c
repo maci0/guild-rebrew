@@ -4,7 +4,7 @@ extern void __cdecl sub_64e48f(void *, int, int);
 extern void __cdecl sub_64ed28(void *, int, int, void *);
 extern void __cdecl sub_64e1fd(void *);
 extern void __cdecl sub_41ddd0(unsigned long);
-#include "GOLDTL.txt_OpenText_gconf.h"
+#include "txt_text_buffer.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_1052f00[];
 extern char g_1053000[][0x50];

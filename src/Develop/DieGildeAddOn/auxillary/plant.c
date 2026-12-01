@@ -199,6 +199,18 @@ int __cdecl plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int 
 		i++;
 		record_cursor += 0x18;
 	}
+#if defined(REBREW_SERVERDE)
+	i = 0;
+	record_cursor = (char*) zone_table + 0xd;
+	for (;;) {
+		if (i >= 0x40) return 0;
+		if (record_cursor[0] == (char) marker) {
+			goto store_new;
+		}
+		i++;
+		record_cursor += 0x18;
+	}
+#else
 	i = 0;
 	record_cursor = (char*) zone_table + 0xd;
 	while (i < 0x40) {
@@ -208,6 +220,7 @@ int __cdecl plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int 
 		i++;
 		record_cursor += 0x18;
 	}
+#endif
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 0x9b, "plt_SetPlantMap(): Could not find map-entry!", 1);
 	return 0;
 store_new:

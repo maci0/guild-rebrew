@@ -17,6 +17,7 @@ int __cdecl ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out
 {
 	char* q;
 	char* best;
+	char* slots;
 	int i;
 	int scale;
 	int rnd;
@@ -73,8 +74,9 @@ int __cdecl ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out
 	if (*(unsigned char*) (ent + 2) == 5) {
 		q = gm_GetEntityTableEntry(ent);
 		rnd = gm_RandomMod(0x10) & 0xffff;
+		slots = q + 0x74;
 		for (i = 0x10; i != 0; i--) {
-			if (rnd != 0 && q[rnd + 0x74] == 0) {
+			if (rnd != 0 && slots[rnd] == 0) {
 				idx = rnd;
 				break;
 			}

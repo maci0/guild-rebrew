@@ -35,12 +35,16 @@ void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt)
 int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Pos* b, Pos* a);
 int __cdecl gm_RandomMod(unsigned short n);
 
+#if defined(REBREW_GOLDDE)
+#define MILITARY_ENTITY_END 0x802305
+#else
+#define MILITARY_ENTITY_END 0x85a265
+#endif
+
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDE 0x00488800 */
 int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
 {
-	Pos a;
-	Pos b;
 	Slot slot;
 	Counts cnt;
 	F8 f;
@@ -72,7 +76,7 @@ int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos*
 						sum += *(unsigned char*) q;
 					}
 					q += 0x21c;
-				} while ((int) q < 0x85a265);
+				} while ((int) q < MILITARY_ENTITY_END);
 				roll = (unsigned short) gm_RandomMod(4);
 				if (!((float) roll + (float) sum / (float) count < 6.0f)) {
 					memset(&slot, 0, sizeof(slot));
@@ -80,6 +84,8 @@ int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos*
 					gm_CheckEntityObjectSlots(e, 1, &slot, &cnt);
 					if (!(cnt.total == 6 && cnt.free == 0) && cnt.blocked != 1) {
 						if (cnt.total < 6 && cnt.free == 0) {
+							Pos a;
+							Pos b;
 							a.valid = 2;
 							a.v[0] = slot.id;
 							a.v[1] = 1;
@@ -95,11 +101,13 @@ int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos*
 							return r;
 						}
 						if (cnt.free != 0) {
+							Pos a;
+							Pos b;
 							a.valid = 1;
 							a.v[0] = slot.b;
+							b.valid = 4;
 							b.v[0] = *(int*) (p + 1);
 							a.v[1] = 1;
-							b.valid = 4;
 							b.v[1] = -1;
 							b.v[3] = 0x1b;
 							*out1 = a;

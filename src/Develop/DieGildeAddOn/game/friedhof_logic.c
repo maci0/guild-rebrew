@@ -1894,6 +1894,15 @@ extern void __cdecl LogMessageInternal(char* module, unsigned int line, char* ms
 extern void* __cdecl memset(void* dest, int c, unsigned int size);
 extern char* __cdecl strcpy(char* dest, const char* src);
 
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#define GV_ADDON_CLIENT 1
+struct Figure;
+char* __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
+void __cdecl ch_AssignHeadIcon(struct Figure*);
+#else
+#define GV_ADDON_CLIENT 0
+#endif
+
 /* ADDRESS: GOLDDE 0x004df3d0 */
 uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 {
@@ -1944,8 +1953,12 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 		}
 		slot_ptr = q;
 	}
+#if GV_ADDON_CLIENT
+	if (*(int*) entry != job_id) goto fail_ffff;
+#else
 	if (!entry || *(int*) entry != job_id)
 		goto fail_ffff;
+#endif
 	chosen = 0;
 	grave_cursor = (int) g_slot_table;
 	while (grave_cursor < (int) ((char*) g_slot_table + 0x65400)) {
@@ -1964,7 +1977,12 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 			chosen++;
 		}
 		if (chosen == 0x300) {
+#if !GV_ADDON_CLIENT
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c", 0x6ef, "gv_ExAllocGraveyardWorker: array overflow...", 1);
+#endif
+#if GV_ADDON_CLIENT
+fail_ffff:
+#endif
 			return 0xffff;
 		}
 	}
@@ -1978,7 +1996,9 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 	 * this one, giving the reference's `or eax,-1; mov word ptr [ebp],0xffff`
 	 * at 0x10011db0.  The later slot-index store goes through the symbol,
 	 * not `grave`, or msvc6 drops this store as dead. */
+#if !GV_ADDON_CLIENT
 	*(unsigned short*) grave = 0xffff;
+#endif
 	*(int*) ((char*) g_slot_table + 4 + off) = -1;
 	/* A loop, not memset: msvc6 turns it into the same rep stosd, but the
 	 * destination stays its own register (`lea edx,[edx+...]; mov edi,edx`
@@ -1987,6 +2007,9 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 	 * through the raw address it is `add edx,0x100358fc`. */
 	for (j = 0; j < 8; j++)
 		*(int*) (g_slot_table + 0x5c + off + j * 4) = -1;
+#if GV_ADDON_CLIENT
+	*(unsigned short*) grave = 0xffff;
+#endif
 	/* Stores in the reference's order, compiled without /Ow.  Plain /O2
 	 * chains no stores, so equal-priority stores issue in source order.
 	 * The slot-index store through the symbol may alias every later `grave`
@@ -2000,12 +2023,21 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 	{
 		unsigned char type;
 
+#if GV_ADDON_CLIENT
+		g_citizen_count++;
+		*(int*) (grave + 4) = gm_NextObjectId++;
+		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
+		*(unsigned char*) (grave + 2) = 0x14;
+		*(int*) (grave + 0x170) = (int) entity;
+		*(int*) (grave + 0x16c) = (int) entity;
+#else
 		*(int*) (grave + 0x170) = (int) entity;
 		*(int*) (grave + 0x16c) = (int) entity;
 		g_citizen_count++;
 		*(int*) (grave + 4) = gm_NextObjectId++;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
+#endif
 		*(int*) (grave + 0x1f0) = 0;
 		*(int*) (grave + 0x210) = -1;
 		*(unsigned char*) (grave + 0x215) = 0;
@@ -2068,11 +2100,26 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 			g_relationship_matrix_secondary[*(unsigned short*) grave * 0x300 + n] = 0;
 		}
 	}
+#if GV_ADDON_CLIENT
+	init_SpawnBuildingCharacter(*(int*)(grave + 4), *(int*)((char*)entity + 1), -1, 0, 0);
+	ch_AssignHeadIcon((struct Figure*)grave);
+#endif
 	if (*(int*) entry == *(int*) ((char*) slot + 4)) {
 		int n;
 		count = g_worker_entry_count[*(int*) ((char*) req + 0xc)];
 		if (count > 0) {
 			slot_ptr = *(void**) ((char*) slot + 0x10);
+#if GV_ADDON_CLIENT
+			n = 0;
+			do {
+				if (*(int*)slot_ptr != -1 && *(int*)slot_ptr != *(int*)entry) {
+					*(int*)((char*)slot + 4) = *(int*)slot_ptr;
+					goto clear_entry;
+				}
+				++n;
+				slot_ptr = (char*)slot_ptr + 0x44;
+			} while (n < count);
+#else
 			for (n = 0; n < count; n++, slot_ptr = (char*) slot_ptr + 0x44) {
 				if (*(int*) slot_ptr == -1)
 					continue;
@@ -2081,6 +2128,7 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 					goto clear_entry;
 				}
 			}
+#endif
 		}
 		*(int*) ((char*) slot + 4) = -1;
 		*(unsigned short*) ((char*) slot + 8) = 0xffff;
@@ -2095,8 +2143,10 @@ clear_entry:
 	/* With this label inside the log block, msvc6 routes the three
 	 * entry-search exits to the `!slot` epilogue at 0x10011cdb; placed here
 	 * they reach the log path's epilogue at 0x10011d77, as in the reference. */
+#if !GV_ADDON_CLIENT
 fail_ffff:
 	return 0xffff;
+#endif
 }
 
 /* Client-only: the graveyard's upgrade bonus, 0.0125 per point of its
