@@ -11,7 +11,7 @@ char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ahm_CheckFlag(char*);
 char* __cdecl ahm_FindRecipeSlot(char*, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl he_NotifyDomizil03(char*, char*, int, int);
+void __cdecl he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId);
 void __cdecl ahm_RequestSetMatchingSlotValue(char*, int, float);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);
 void __cdecl he_FreeAction(char*);

@@ -40,6 +40,7 @@ void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int 
 
 /* ADDRESS: GOLD 0x4884a0 */
 /* ADDRESS: GOLDDE 0x00476920 */
+/* ADDRESS: GOLD 0x004884a0 */
 void __cdecl gm_TryAutoUpgradeBuildingSlots(char* building, char* owner, int chance)
 {
 	char msg[0xf8];

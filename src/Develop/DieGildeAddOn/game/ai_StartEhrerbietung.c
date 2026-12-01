@@ -14,6 +14,7 @@ unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);
 
 
+/* ADDRESS: GOLD 0x004abd00 */
 /* ADDRESS: GOLDTL 0x004abe20 */
 /* ADDRESS: GOLDDE 0x0049a160 */
 int __cdecl ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result)

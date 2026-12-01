@@ -165,13 +165,9 @@ unsigned short __cdecl RunForwardPathSearch(char* a, int b, int c, int d, int e,
 	return 0;
 }
 
-void __cdecl RunSimUnfall(void)
-{
-}
 
-void __cdecl ahm_FreeAlchemyPrototypes(void)
-{
-}
+
+
 
 void __cdecl ai_CollectThiefGoodsResources(char * a, char * b, int c)
 {
@@ -194,34 +190,23 @@ void __cdecl ai_RebalanceCityStock(char * a, char * b)
 {
 }
 
-void __cdecl ai_RequestAusbauUpgrade(int a, int b, int c)
-{
-}
 
-int __cdecl ai_RunAlchemistryItems(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl ai_RunBlutrache(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunCannonTower(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunEhrerbietung(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunTheater(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunVerfluchen(void)
 {
@@ -248,10 +233,7 @@ int __cdecl ai_StartDomizil(void)
 	return 0;
 }
 
-int __cdecl ai_StartEhrerbietung(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartSculpture(void)
 {
@@ -263,10 +245,7 @@ int __cdecl ai_StartSecretRoom(void)
 	return 0;
 }
 
-int __cdecl ai_StartTheater(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartVerfluchen(void)
 {
@@ -283,13 +262,9 @@ int __cdecl amt_CheckZunftTaxLaw(int k)
 	return 0;
 }
 
-void __cdecl anm_UpdateCat(void* a)
-{
-}
 
-void __cdecl anm_UpdateSheep(void* a)
-{
-}
+
+
 
 void __cdecl ch_BuildWalkPathBuffer(void * a)
 {
@@ -300,13 +275,9 @@ int __cdecl ch_ReplanBlockedPath(void * a, int b, char * c)
 	return 0;
 }
 
-void __cdecl ch_SelectNearbyPosition(char* src, float* dst)
-{
-}
 
-void __cdecl ch_SpawnAmbientLivestock(void* a, int b)
-{
-}
+
+
 
 
 
@@ -318,19 +289,14 @@ void __cdecl cut_AssignCombatUnitOrder(char* a, char* b)
 {
 }
 
-int __cdecl cut_CutsceneReady(void)
-{
-	return 0;
-}
+
 
 float* __cdecl cut_GetCombatActionWeights(char* a)
 {
 	return (void*) 0;
 }
 
-void __cdecl cut_PlunderBuildingCarts(void* a, int b, int c, int d, float e)
-{
-}
+
 
 float __cdecl cut_ScoreCombatUnitMode(void* a, unsigned int b)
 {
@@ -397,10 +363,7 @@ void __cdecl d2_StoreShapeSize(int a, int b, void* c, void* d)
 {
 }
 
-int __cdecl d3_AcquireCachedShadowTexture(void)
-{
-	return 0;
-}
+
 
 void __cdecl d3_AppendObjectSibling(char* object, char* sibling)
 {
@@ -499,9 +462,7 @@ int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d)
 	return 0;
 }
 
-void __cdecl d3sndw_Shutdown(void)
-{
-}
+
 
 char* __cdecl fcn_004ef570(void* a, int b, unsigned char c)
 {
@@ -537,23 +498,15 @@ void __cdecl fcn_0055a030(void)
 {
 }
 
-void* __cdecl gm_AllocAmbientAnimalSlot(void)
-{
-	return (void*) 0;
-}
 
-void __cdecl gm_ApplyBardPoemEffect(unsigned char* a, int b, unsigned short c)
-{
-}
+
+
 
 void __cdecl gm_ApplyCannonImpact(int a, int b, int c, int* d)
 {
 }
 
-int __cdecl gm_CalcBardPoemCost(unsigned short* a)
-{
-	return 0;
-}
+
 
 int __cdecl gm_CalcProzessBasePenalty(char* p)
 {
@@ -567,13 +520,9 @@ int __cdecl gm_CollectItemSuppliers(int type)
 	return 0;
 }
 
-void __cdecl gm_DestroyAmbientAnimal(void* a)
-{
-}
 
-void __cdecl gm_FreeHistoricalTable(void)
-{
-}
+
+
 
 unsigned int __cdecl gm_RebuildLoadedReferences(void)
 {
@@ -601,9 +550,7 @@ int __cdecl he_AimSensenmann(char* e)
 	return 0;
 }
 
-void __cdecl he_AllocAction0x7f(void)
-{
-}
+
 
 void __cdecl he_AllocBuildingDamageEvent(void)
 {
@@ -635,21 +582,15 @@ void __cdecl he_InitInvitation(void)
 {
 }
 
-void __cdecl he_InitOfficeAudit(void)
-{
-}
 
-void __cdecl he_InitPoliticians(void)
-{
-}
+
+
 
 void __cdecl he_InitSimKrankheiten(void)
 {
 }
 
-void __cdecl he_InitTitleAward(char* a)
-{
-}
+
 
 void __cdecl he_PickNextSensenmannTarget(void)
 {
@@ -663,9 +604,7 @@ void __cdecl he_RunAction0x5a(void)
 {
 }
 
-void __cdecl he_RunAction0x6f(void)
-{
-}
+
 
 void __cdecl he_RunAction0x81(void)
 {
@@ -739,9 +678,7 @@ void __cdecl he_RunInvitation(void)
 {
 }
 
-void __cdecl he_RunLevelTraining(void)
-{
-}
+
 
 void __cdecl he_RunMeisterpruefungExam(void)
 {
@@ -824,17 +761,13 @@ int __cdecl he_SpawnSensenmann(char* a)
 	return 0;
 }
 
-void __cdecl he_StartAction0x2e(void)
-{
-}
+
 
 void __cdecl he_StartAllocGeliebte(void)
 {
 }
 
-void __cdecl he_StartCountdownAction(void)
-{
-}
+
 
 void __cdecl he_StartCourtAction(void)
 {
@@ -848,17 +781,13 @@ void __cdecl he_StartCourtship(void)
 {
 }
 
-void __cdecl he_StartDuellChallenge(void)
-{
-}
+
 
 void __cdecl he_StartDuellCutscene(void)
 {
 }
 
-void __cdecl he_StartElectionCampaign(void)
-{
-}
+
 
 void __cdecl he_StartFest(void)
 {
@@ -941,15 +870,9 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(int a, int b)
 
 
 
-int __cdecl ls_LoadClientBuildingEntityState(void* stream)
-{
-	return 0;
-}
 
-int __cdecl msx_FindGroupByKey(int a)
-{
-	return 0;
-}
+
+
 
 
 
@@ -964,8 +887,3 @@ int __cdecl shp_Convert8To16(char* a)
 {
 	return 0;
 }
-
-void __cdecl txt_ReleaseTextBanks(void)
-{
-}
-

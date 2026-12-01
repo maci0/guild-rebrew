@@ -16,6 +16,7 @@ void __cdecl ch_ClearSceneActionFinishCallbacks(int);
 /* ADDRESS: GOLD 0x5136e0 */
 
 /* ADDRESS: GOLDDE 0x00501940 */
+/* ADDRESS: GOLD 0x005136e0 */
 void __cdecl d3_CleanupBuildingScene(void)
 {
 	char* p;

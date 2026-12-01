@@ -14,6 +14,7 @@ unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
 float* __cdecl gm_LookupSpecialObject(int id);
 int __cdecl gm_UseSpecialObject(char* e, Req* r);
 
+/* ADDRESS: GOLD 0x0049bff0 */
 /* ADDRESS: GOLDTL 0x0049ba30 */
 /* ADDRESS: GOLDDE 0x0048a470 */
 int __cdecl ai_RunSecurityObject(char* e, int* p)

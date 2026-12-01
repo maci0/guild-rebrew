@@ -23,7 +23,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 
-void __cdecl gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
+int __cdecl gm_CalcBuildingRoundBalance(unsigned char* bld, int ownerIdx, char* out);
 int __cdecl gm_GetEntityMood(unsigned char*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);

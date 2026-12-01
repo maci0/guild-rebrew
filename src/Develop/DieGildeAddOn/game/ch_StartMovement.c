@@ -27,6 +27,7 @@ char* __cdecl gm_SetupEntityQuery(char*);
 int __cdecl cm_EnqueueClientPacket(pkt99*);
 
 
+/* ADDRESS: GOLD 0x004c52e0 */
 /* ADDRESS: GOLDTL 0x004c5da0 */
 /* ADDRESS: GOLDDE 0x004b3660 */
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text)

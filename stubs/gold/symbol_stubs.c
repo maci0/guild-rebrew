@@ -1906,15 +1906,9 @@ unsigned char g_6752a4 = 1;
 int g_9b4840[48] = {0};
 
 /* Function stubs */
-int __cdecl CharacterSitsDown(void)
-{
-	return 0;
-}
 
-int __cdecl CharacterSitting(void)
-{
-	return 0;
-}
+
+
 
 char __cdecl SelectTextureSet(void* e, void* o, unsigned char lod, char refresh)
 {
@@ -2059,19 +2053,13 @@ int __cdecl fcn_0040d270(void)
 	return 0;
 }
 
-int __cdecl d3_AttachMatchingAnimation(void)
-{
-	return 0;
-}
 
 
 
 
 
-int __cdecl d3_MatchObjectNameCallback(void)
-{
-	return 0;
-}
+
+
 
 void __cdecl d3_ApplyObjectAnimation(int a0, char* a1)
 {
@@ -2151,10 +2139,7 @@ int __cdecl fcn_0041e680(char* a, int b, int c, int d, int e, int f, int g, int 
 	return 0;
 }
 
-int __cdecl msx_ShutdownDrivers(void)
-{
-	return 0;
-}
+
 
 int __cdecl msx_SetFadeDuration(int a)
 {
@@ -2223,10 +2208,7 @@ int __cdecl fcn_004273d0(int a, int b, int c)
 	return 0;
 }
 
-int __cdecl evt_ParseScript(char* s)
-{
-	return 0;
-}
+
 
 int __cdecl evt_RunScriptLine(char* a, int b)
 {
@@ -2669,10 +2651,7 @@ int __cdecl cm_RunDummyUnversehrtheit(void)
 	return 0;
 }
 
-int __cdecl ai_StartDummyBeruf(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00495a50(void)
 {
@@ -2754,15 +2733,9 @@ int __cdecl ai_StartEducationObject(void)
 	return 0;
 }
 
-int __cdecl ai_StartUseParfuem(void)
-{
-	return 0;
-}
 
-int __cdecl cm_StartUseTrank(void)
-{
-	return 0;
-}
+
+
 
 
 
@@ -2772,10 +2745,7 @@ int __cdecl fcn_004a5340(char* e, int a, int* b, int c, float r, int* out)
 	return 0;
 }
 
-int __cdecl gm_FindSimilarEntities(char* e, int a2, int kind, float lo, float hi, unsigned short* ids)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_004a79d0(int a, int b)
 {
@@ -3520,10 +3490,7 @@ int __cdecl fcn_00572da0(char* a)
 	return 0;
 }
 
-int __cdecl d3_CollectObjectCallback(void)
-{
-	return 0;
-}
+
 
 int __cdecl gm_HandleHausbau(char* a)
 {
@@ -3576,10 +3543,7 @@ int __cdecl fcn_00579460(void)
 	return 0;
 }
 
-int __cdecl he_RunGrabpflege(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0057ae40(void)
 {
@@ -3969,10 +3933,7 @@ int __cdecl fcn_005ce460(int a)
 	return 0;
 }
 
-int __cdecl d2_ShowMeisterbriefDialog(unsigned char* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005cf720(unsigned short a, unsigned short b, void* c, int d)
 {

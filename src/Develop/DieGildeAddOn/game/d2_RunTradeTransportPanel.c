@@ -68,7 +68,7 @@ void __cdecl fcn_0051af00(int, int, ...);
 int __cdecl cm_BeginPacketFieldDelta(char*, int);
 int __cdecl cm_AppendCommandSyncField(int, int, int, void*);
 void __cdecl cm_SendSetAttribute(void);
-void __cdecl d2_ShowStatusBanner(int);
+void __cdecl d2_ShowStatusBanner(char* a);
 int __cdecl d2_SetControlText(int, int);
 int __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_RunTradeRouteEditor(int);

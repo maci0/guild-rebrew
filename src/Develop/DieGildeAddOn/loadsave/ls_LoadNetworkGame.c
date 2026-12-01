@@ -18,7 +18,7 @@ extern char* g_14ac5f0;
 extern char* g_14ac5fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_ShowNetworkLoadStatus(char* s);
+void __cdecl d2_ShowNetworkLoadStatus(unsigned int message);
 void __cdecl main_PumpWindowMessages(void);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl ls_SendGame(char* s);

@@ -1,4 +1,12 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+
+#ifdef REBREW_GOLD
+#define VA_507910 0x5048e0
+#else
+#define VA_507910 0x507910
+#endif
+
+/* ADDRESS: GOLD 0x005048e0 */
 /* ADDRESS: GOLDTL 0x00507910 */
 /* ADDRESS: GOLDDE 0x004f2ab0 */
 int __cdecl gm_MapBuildingCatToGuildSlot(int k)
@@ -51,6 +59,7 @@ float __cdecl gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
 
 /* Lives in this file because it must see fcn_00507910 above it: msvc6 then
  * knows the callee leaves edx alone and keeps k there across the call. */
+/* ADDRESS: GOLD 0x0050cd40 */
 /* ADDRESS: GOLDTL 0x005101e0 */
 /* ADDRESS: GOLDDE 0x004faeb0 */
 float __cdecl gm_GetHireWage(unsigned char* p, int k, int a, int b)

@@ -3,6 +3,13 @@
 int __cdecl fcn_0065f220(const char* a, const char* b);
 #include <stdio.h>
 
+#ifdef REBREW_GOLD
+#define VA_42D630 0x42e2e0
+#else
+#define VA_42D630 0x42d630
+#endif
+
+
 typedef struct {
 	char name[0x60];
 	int first;
@@ -24,6 +31,7 @@ void __cdecl CloseVfsStream(void* f);
 int* __cdecl m_alloc(int size, const char* tag);
 void __cdecl m_FreeTracked(void* p);
 
+/* ADDRESS: GOLD 0x0042e2e0 */
 /* ADDRESS: GOLDTL 0x0042d630 */
 /* ADDRESS: GOLDDE 0x004275d0 */
 int __cdecl txt_FindTextBank(const char* name)
@@ -39,6 +47,7 @@ int __cdecl txt_FindTextBank(const char* name)
 }
 
 /* Reloads a text bank from its language resource file. */
+/* ADDRESS: GOLD 0x0042e360 */
 /* ADDRESS: GOLDTL 0x0042d6b0 */
 /* ADDRESS: GOLDDE 0x00427650 */
 int __cdecl txt_ReloadTextFile(const char* name)

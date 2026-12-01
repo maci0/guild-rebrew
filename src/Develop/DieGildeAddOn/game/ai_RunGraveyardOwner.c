@@ -14,8 +14,9 @@ typedef struct Msg {
 int __cdecl ai_SendHeimsuchung(char* e, char* home, Msg* m, Msg* out);
 int __cdecl ai_SendNecromancerFog(char* e, char* home, Msg* m, Msg* out);
 int __cdecl ai_SendHauchDesVerfalls(char* e, char* home, Msg* m, Msg* out);
-int __cdecl ai_RunDeathPact(char* e, char* home, Msg* m, Msg* out);
+int __cdecl ai_RunDeathPact(char* actor, char* home, int req, char* out);
 
+/* ADDRESS: GOLD 0x00490820 */
 /* ADDRESS: GOLDTL 0x0048fdd0 */
 /* ADDRESS: GOLDDE 0x0047eca0 */
 int __cdecl ai_RunGraveyardOwner(char* e, Msg* m, Msg* out)

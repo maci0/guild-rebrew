@@ -20,6 +20,7 @@ void __cdecl d2_RunSpionageDialog(void);
 void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005854b0 */
+/* ADDRESS: GOLD 0x00597460 */
 void __cdecl d2_OpenSpionageTargetPicker(void)
 {
 	Query q;

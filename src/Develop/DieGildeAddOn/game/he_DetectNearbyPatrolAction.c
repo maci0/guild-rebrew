@@ -19,7 +19,7 @@ char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl cm_RequestPlayAnimation(int, char*, int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);

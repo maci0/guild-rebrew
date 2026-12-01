@@ -1,9 +1,17 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/d3/d3_animation.h"
+
+#ifdef REBREW_GOLD
+#define VA_40EFF0 0x40e0e0
+#else
+#define VA_40EFF0 0x40eff0
+#endif
+
 char* __cdecl StripPathAndExt(char* path);
 void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
 
+/* ADDRESS: GOLD 0x0040e0e0 */
 /* ADDRESS: GOLDTL 0x0040eff0 */
 /* ADDRESS: GOLDDE 0x0040ddf0 */
 int __cdecl AttachAnimLooped(char** character, char** animation, int* kind)

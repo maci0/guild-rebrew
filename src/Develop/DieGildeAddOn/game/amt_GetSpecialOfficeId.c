@@ -1,3 +1,11 @@
+#ifdef REBREW_GOLD
+#define VA_664E10 0x5edb78
+#define VA_7728D0 0x6f0720
+#else
+#define VA_664E10 0x664e10
+#define VA_7728D0 0x7728d0
+#endif
+
 #if defined(REBREW_GOLD)
 #define SPECIAL_OFFICE_HOLDER 0x6f0720
 #define SPECIAL_OFFICE_IDS 0x5edb78
@@ -5,12 +13,13 @@
 #define SPECIAL_OFFICE_HOLDER 0x71bbf0
 #define SPECIAL_OFFICE_IDS 0x617d00
 #else
-#define SPECIAL_OFFICE_HOLDER 0x7728d0
-#define SPECIAL_OFFICE_IDS 0x664e10
+#define SPECIAL_OFFICE_HOLDER VA_7728D0
+#define SPECIAL_OFFICE_IDS VA_664E10
 #endif
 
-// fcn_004ad190 — if((unsigned)[0x7728d0]<3) return [0x664e10 + h*4]; return 0.
+// fcn_004ad190 — if((unsigned)[VA_7728D0]<3) return [VA_664E10 + h*4]; return 0.
 
+/* ADDRESS: GOLD 0x004ad190 */
 /* ADDRESS: GOLDTL 0x004ad2b0 */
 /* ADDRESS: GOLDDE 0x0049b5f0 */
 int __cdecl amt_GetSpecialOfficeId(void)

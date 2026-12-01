@@ -1,11 +1,20 @@
+#ifdef REBREW_GOLD
+#define VA_9B4904 0x9304c4
+#define VA_9B4A44 0x930604
+#else
+#define VA_9B4904 0x9b4904
+#define VA_9B4A44 0x9b4a44
+#endif
+
 #if defined(REBREW_GOLDDE)
 #define ACTION_TIMERS 0x95c684
 #define ACTION_TIMERS_END 0x95c7c4
 #else
-#define ACTION_TIMERS 0x9b4904
-#define ACTION_TIMERS_END 0x9b4a44
+#define ACTION_TIMERS VA_9B4904
+#define ACTION_TIMERS_END VA_9B4A44
 #endif
 
+/* ADDRESS: GOLD 0x004cef80 */
 /* ADDRESS: GOLDTL 0x004cfe00 */
 /* ADDRESS: GOLDDE 0x004bd2e0 */
 void __cdecl d3_ResetActionTimers(void)

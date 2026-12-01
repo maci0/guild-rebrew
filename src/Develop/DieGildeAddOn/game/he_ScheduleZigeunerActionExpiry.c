@@ -4,6 +4,7 @@ void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 extern pos14_7f4c00 gm_GameTime;
 
 
+/* ADDRESS: GOLD 0x00574320 */
 /* ADDRESS: GOLDTL 0x0057c860 */
 /* ADDRESS: GOLDDE 0x00562690 */
 void __cdecl he_ScheduleZigeunerActionExpiry(char* o)

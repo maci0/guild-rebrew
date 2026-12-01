@@ -13,10 +13,7 @@ int g_772900 = 0;
 char g_86834c[1] = {0};
 
 /* Function stubs */
-int __cdecl d2_FindLinkedRecordIndex(char* a, char* b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_ProjectMapCoordToScreen(char* a, int b, int c)
 {

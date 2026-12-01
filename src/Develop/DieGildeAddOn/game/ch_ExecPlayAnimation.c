@@ -4,8 +4,8 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 extern float flt_0_0;
-void __cdecl ch_LoadCharacterMotion(char* e, char* name, int n);
-int __cdecl ch_IsAnimationFinished(char* e);
+char* __cdecl ch_LoadCharacterMotion(char* obj, char* name, char slot);
+int __cdecl ch_IsAnimationFinished(void *self);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void __cdecl ch_CheckAniMorph(char* e);
 

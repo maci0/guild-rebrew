@@ -2,6 +2,13 @@ extern volatile int g_6b7fbc;
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 
+#ifdef REBREW_GOLD
+#define VA_42DCD0 0x42e7b0
+#else
+#define VA_42DCD0 0x42dcd0
+#endif
+
+
 extern volatile int tb_TimerTicks;
 extern volatile int tb_TimerPaused;
 extern volatile int gm_GameTicks;
@@ -21,6 +28,7 @@ __declspec(dllimport) unsigned int __stdcall timeSetEvent(unsigned int, unsigned
 
 /* Multimedia timer tick: runs the periodic callbacks and re-arms the
  * one-shot timer. */
+/* ADDRESS: GOLD 0x0042e7b0 */
 /* ADDRESS: GOLDTL 0x0042dcd0 */
 /* ADDRESS: GOLDDE 0x00427aa0 */
 void __stdcall tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long user, unsigned long dw1, unsigned long dw2)

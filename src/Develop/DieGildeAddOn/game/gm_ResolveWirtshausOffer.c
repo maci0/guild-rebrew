@@ -29,6 +29,7 @@ int __cdecl gm_AmountToUnits(int a, unsigned char k);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
 float __cdecl gm_RandomFloat01(void);
 
+/* ADDRESS: GOLD 0x004931f0 */
 /* ADDRESS: GOLDTL 0x004927c0 */
 /* ADDRESS: GOLDDE 0x00481670 */
 int __cdecl gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)

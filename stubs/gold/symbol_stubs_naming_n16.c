@@ -15,8 +15,8 @@ void* ahm_RecipePrototypes = 0;
 int ai_ActiveMethodCount = 0;
 int ai_ActiveMethodStack[1] = {0};
 int ai_ArmorGoodsIds[1] = {0};
-float ai_DifficultyFactor = 0;
-float ai_DifficultyRate = 0;
+
+
 int ai_DispatchedTradeCount = 0;
 char * ai_FeudTargetEntity = 0;
 int ai_MeisterDebugState = 0;

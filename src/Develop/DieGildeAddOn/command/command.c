@@ -4247,10 +4247,10 @@ void __cdecl d3sm_Rebuild(int a, int b);
 void __cdecl amt_SetSpecialOfficeIndex(int v);
 void __cdecl fcn_004b3d40(int a, int b);
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl d3_UpdateBuildingView(void* ent, int v);
+void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
 void __cdecl gm_UpdateWeatherAndSky(void* t, int flag);
 void __cdecl d3_UpdateBuildingWimpelTextures(int idx);
-void __cdecl d2_ShowStatusBanner(void* p);
+void __cdecl d2_ShowStatusBanner(char* a);
 void __cdecl gm_ApplyGameSettings(void);
 
 /* ADDRESS: GOLDTL 0x004c9550 */
@@ -5454,7 +5454,7 @@ void __cdecl d3_BindEntitySceneObject(int h, void* p, int n);
 void __cdecl lc_GetBauplatzPrefix(int id, char* dst);
 int __cdecl lc_GetGebaeudeBauplatz(char* name, void* p);
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
-void __cdecl lc_CollectVegetationObjects(void);
+char __cdecl lc_CollectVegetationObjects(char* obj, void* list);
 void __cdecl ReportClientMessage(char* msg);
 void __cdecl d3_CreateEntityFlagPennant(void* p);
 void __cdecl rd_ConnectBuildingToSupermap(int a, int b);

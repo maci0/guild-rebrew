@@ -107,9 +107,7 @@ void __cdecl cut_SetupBattleArena(void* a)
 {
 }
 
-void __cdecl d2_ClearTabGroups(void)
-{
-}
+
 
 void __cdecl d2_DestroyElement(int a)
 {
@@ -164,18 +162,14 @@ int __cdecl fcn_0042e410(int a)
 	return 0;
 }
 
-void __cdecl gm_CheckCombatGearWear(void* a)
-{
-}
+
 
 int __cdecl gm_QuerySeason(void* a)
 {
 	return 0;
 }
 
-void __cdecl gm_TransferAndSellAssets(int a, int b, int c, int d)
-{
-}
+
 
 int __cdecl he_InflictAffliction(void* a, float b, int c, int* d)
 {

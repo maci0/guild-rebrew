@@ -8,11 +8,11 @@ int __cdecl ai_RunDomizil(void);
 int __cdecl ai_StartSecretRoom(void);
 int __cdecl ai_RunSecretRoom(void);
 int __cdecl ai_StartCannonTower(void);
-int __cdecl ai_RunCannonTower(void);
+int __cdecl ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry);
 int __cdecl ai_StartSculpture(void);
 int __cdecl ai_RunSculpture(void);
 int __cdecl ai_StartAlchemistryItems(void);
-int __cdecl ai_RunAlchemistryItems(void);
+int __cdecl ai_RunAlchemistryItems(char* e, char* p, char* q);
 
 /* ADDRESS: GOLDTL 0x0048f110 */
 /* ADDRESS: GOLDDE 0x0047dfe0 */

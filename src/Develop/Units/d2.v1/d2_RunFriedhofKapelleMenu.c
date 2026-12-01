@@ -1,6 +1,13 @@
 extern int d2_SelectedEntityUiFlags;
 extern int g_14b5874;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#ifdef REBREW_GOLD
+#define VA_58FDC0 0x587820
+#else
+#define VA_58FDC0 0x58fdc0
+#endif
+
 extern int sv_ClickedObjekt;
 
 extern char g_6a9934[];
@@ -20,6 +27,7 @@ void __cdecl d2_RunPersonalbuchDialog(char*, char*);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_OpenMeisterbriefDialog(char*);
 
+/* ADDRESS: GOLD 0x00587820 */
 /* ADDRESS: GOLDTL 0x0058fdc0 */
 /* ADDRESS: GOLDDE 0x00575a80 */
 void __cdecl d2_RunFriedhofKapelleMenu(char* e)

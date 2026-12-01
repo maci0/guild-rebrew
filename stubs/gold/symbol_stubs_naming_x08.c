@@ -47,9 +47,3 @@ int __cdecl gm_ExecuteDiceStage(void)
 {
 	return 0;
 }
-
-int __cdecl gm_ResolveWirtshausOffer(void)
-{
-	return 0;
-}
-

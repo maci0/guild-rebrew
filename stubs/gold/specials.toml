@@ -336,9 +336,6 @@ impl = ""
 [specials.fcn_004c09b0]
 impl = ""
 
-[specials.fcn_004c30a0]
-impl = ""
-
 [specials.fcn_004c3fa0]
 impl = ""
 
@@ -785,4 +782,504 @@ impl = ""
 impl = ""
 
 [specials.amt_ProcessPrivilegeIncome]
+impl = ""
+
+# 2026-12-01 upstream-sync replay of swarm/wave-0 (claude-matcher): real Gold
+# definitions now exist for these; emit no placeholder (they caused LNK2005 in the Gold link).
+[specials.CharacterSitsDown]
+impl = ""
+
+[specials.CharacterSitting]
+impl = ""
+
+[specials.PlayVideo]
+impl = ""
+
+[specials.RunSimUnfall]
+impl = ""
+
+[specials.ahm_FreeAlchemyPrototypes]
+impl = ""
+
+[specials.ai_DifficultyFactor]
+impl = ""
+
+[specials.ai_DifficultyRate]
+impl = ""
+
+[specials.ai_PushActiveMethod]
+impl = ""
+
+[specials.ai_RequestAusbauUpgrade]
+impl = ""
+
+[specials.ai_RunAlchemistryItems]
+impl = ""
+
+[specials.ai_RunAnschwaerzen]
+impl = ""
+
+[specials.ai_RunBeleidigen]
+impl = ""
+
+[specials.ai_RunBerufsausbildung]
+impl = ""
+
+[specials.ai_RunCannonTower]
+impl = ""
+
+[specials.ai_RunChangeProfession]
+impl = ""
+
+[specials.ai_RunDrohen]
+impl = ""
+
+[specials.ai_RunDunkleEcke]
+impl = ""
+
+[specials.ai_RunEducationObject]
+impl = ""
+
+[specials.ai_RunErpressen]
+impl = ""
+
+[specials.ai_RunObjektKaufen]
+impl = ""
+
+[specials.ai_RunPamphlete]
+impl = ""
+
+[specials.ai_RunRaumKaufen]
+impl = ""
+
+[specials.ai_RunSecretRoomDomizilAttack]
+impl = ""
+
+[specials.ai_RunSecretRoomMode1]
+impl = ""
+
+[specials.ai_RunSecretRoomMode2]
+impl = ""
+
+[specials.ai_RunSecretRoomSpyKiller]
+impl = ""
+
+[specials.ai_RunSecurityObject]
+impl = ""
+
+[specials.ai_RunTheater]
+impl = ""
+
+[specials.ai_RunUseAmt]
+impl = ""
+
+[specials.ai_RunUseDynastyObject]
+impl = ""
+
+[specials.ai_RunUseObjectAnsehen]
+impl = ""
+
+[specials.ai_RunUseObjectMilitary]
+impl = ""
+
+[specials.ai_RunUseObjectUnversehrtheit]
+impl = ""
+
+[specials.ai_RunUseParfuem]
+impl = ""
+
+[specials.ai_RunZunftAufruhr]
+impl = ""
+
+[specials.ai_RunZunftLevel3]
+impl = ""
+
+[specials.ai_ScoreAmtsbewerbung]
+impl = ""
+
+[specials.ai_ScoreBeleidigen]
+impl = ""
+
+[specials.ai_ScoreBerufsausbildung]
+impl = ""
+
+[specials.ai_ScoreChangeProfession]
+impl = ""
+
+[specials.ai_ScoreSabotieren]
+impl = ""
+
+[specials.ai_ScoreUseParfuem]
+impl = ""
+
+[specials.ai_StartDummyBeruf]
+impl = ""
+
+[specials.ai_StartDummyFortpflanzung]
+impl = ""
+
+[specials.ai_StartDummyVergnuegen]
+impl = ""
+
+[specials.ai_StartEhrerbietung]
+impl = ""
+
+[specials.ai_StartObjektKaufen]
+impl = ""
+
+[specials.ai_StartTheater]
+impl = ""
+
+[specials.ai_StartUseParfuem]
+impl = ""
+
+[specials.ai_StartZunftLevel3]
+impl = ""
+
+[specials.ai_StepEntityTurns]
+impl = ""
+
+[specials.am_StartDummyRechtschaffenheit]
+impl = ""
+
+[specials.am_StartDummySicherheit]
+impl = ""
+
+[specials.anm_UpdateCat]
+impl = ""
+
+[specials.anm_UpdateSheep]
+impl = ""
+
+[specials.ch_AttachMotion]
+impl = ""
+
+[specials.ch_CreateMesh]
+impl = ""
+
+[specials.ch_DroppingObject]
+impl = ""
+
+[specials.ch_IsAnimationFinished]
+impl = ""
+
+[specials.ch_LoadCharacterMotion]
+impl = ""
+
+[specials.ch_ResetGridAndUniverseCache]
+impl = ""
+
+[specials.ch_RunWalkToRandomDummy]
+impl = ""
+
+[specials.ch_SelectNearbyPosition]
+impl = ""
+
+[specials.ch_SpawnAmbientLivestock]
+impl = ""
+
+[specials.ch_StartMovement]
+impl = ""
+
+[specials.ch_TakingObject]
+impl = ""
+
+[specials.cm_ExAllocCharacter]
+impl = ""
+
+[specials.cm_ExAllocClientSpieler]
+impl = ""
+
+[specials.cm_ExMoveObjekt]
+impl = ""
+
+[specials.cm_PruneCompletedStraftaten]
+impl = ""
+
+[specials.cm_SendCommandQueueInit]
+impl = ""
+
+[specials.cm_StartUseTrank]
+impl = ""
+
+[specials.cut_CutsceneReady]
+impl = ""
+
+[specials.cut_InitCutsceneRegistry]
+impl = ""
+
+[specials.cut_PlunderBuildingCarts]
+impl = ""
+
+[specials.cut_ResetEventSlots]
+impl = ""
+
+[specials.d2_CheckTutCh2RathausStepDone]
+impl = ""
+
+[specials.d2_CheckTutCh2Step3Done]
+impl = ""
+
+[specials.d2_ClearTabGroups]
+impl = ""
+
+[specials.d2_DestroySelectionPanel]
+impl = ""
+
+[specials.d2_FindLinkedRecordIndex]
+impl = ""
+
+[specials.d2_OpenSpionageTargetPicker]
+impl = ""
+
+[specials.d2_RemoveElement]
+impl = ""
+
+[specials.d2_RunGraveyardDialog]
+impl = ""
+
+[specials.d2_RunLiegeplanDialog]
+impl = ""
+
+[specials.d2_SelectClickedCombatWorker]
+impl = ""
+
+[specials.d2_SelectRadioGroup]
+impl = ""
+
+[specials.d2_ShowMeisterbriefPendingDialog]
+impl = ""
+
+[specials.d2_ShowNetworkLoadStatus]
+impl = ""
+
+[specials.d2_ShowStatusBanner]
+impl = ""
+
+[specials.d2_ShowUseObjDialog]
+impl = ""
+
+[specials.d3_AcquireCachedShadowTexture]
+impl = ""
+
+[specials.d3_AttachMatchingAnimation]
+impl = ""
+
+[specials.d3_ClearSceneObjectCache]
+impl = ""
+
+[specials.d3_CollectObjectCallback]
+impl = ""
+
+[specials.d3_DestroyEntityWimpelNodes]
+impl = ""
+
+[specials.d3_FindSceneEventId]
+impl = ""
+
+[specials.d3_MatchObjectNameCallback]
+impl = ""
+
+[specials.d3_UpdateBuildingView]
+impl = ""
+
+[specials.d3sndw_Shutdown]
+impl = ""
+
+[specials.evt_ClearScriptFlowState]
+impl = ""
+
+[specials.evt_ParseScript]
+impl = ""
+
+[specials.evt_ParseSymbolDeclaration]
+impl = ""
+
+[specials.evt_ParseVariableAssignment]
+impl = ""
+
+[specials.evt_ParseWhile]
+impl = ""
+
+[specials.evt_RunScript]
+impl = ""
+
+[specials.gm_AllocAmbientAnimalSlot]
+impl = ""
+
+[specials.gm_ApplyBardPoemEffect]
+impl = ""
+
+[specials.gm_CalcBardPoemCost]
+impl = ""
+
+[specials.gm_CalcBuildingRoundBalance]
+impl = ""
+
+[specials.gm_CalcWeightedLawFactor]
+impl = ""
+
+[specials.gm_CheckCombatGearWear]
+impl = ""
+
+[specials.gm_CollectCardGameBets]
+impl = ""
+
+[specials.gm_DealFifthCard]
+impl = ""
+
+[specials.gm_DealFourthCard]
+impl = ""
+
+[specials.gm_DealInitialCards]
+impl = ""
+
+[specials.gm_DestroyAmbientAnimal]
+impl = ""
+
+[specials.gm_FindSimilarEntities]
+impl = ""
+
+[specials.gm_FreeHistoricalTable]
+impl = ""
+
+[specials.gm_InitTownGoodsTable]
+impl = ""
+
+[specials.gm_MapBuildingCatToGuildSlot]
+impl = ""
+
+[specials.gm_MapZunftToBuildingCategory]
+impl = ""
+
+[specials.gm_NextLCGFloat]
+impl = ""
+
+[specials.gm_PickCardGameBet]
+impl = ""
+
+[specials.gm_PushCityHistorySample]
+impl = ""
+
+[specials.gm_ReplenishOfficeCandidates]
+impl = ""
+
+[specials.gm_ResolveWirtshausOffer]
+impl = ""
+
+[specials.gm_RunIntimidationAction]
+impl = ""
+
+[specials.gm_TransferAndSellAssets]
+impl = ""
+
+[specials.gm_ValidateProzessCharge]
+impl = ""
+
+[specials.gv_CalcGravePrice]
+impl = ""
+
+[specials.he_AllocAction0x7f]
+impl = ""
+
+[specials.he_HandleEntlassen]
+impl = ""
+
+[specials.he_InitOfficeAudit]
+impl = ""
+
+[specials.he_InitPoliticians]
+impl = ""
+
+[specials.he_InitSpionage]
+impl = ""
+
+[specials.he_InitTitleAward]
+impl = ""
+
+[specials.he_RunAction0x6f]
+impl = ""
+
+[specials.he_RunBuildingOfferAction]
+impl = ""
+
+[specials.he_RunDailyActionMaintenance]
+impl = ""
+
+[specials.he_RunGrabpflege]
+impl = ""
+
+[specials.he_RunKredit]
+impl = ""
+
+[specials.he_RunLevelTraining]
+impl = ""
+
+[specials.he_RunUpgraden]
+impl = ""
+
+[specials.he_ScheduleZigeunerActionExpiry]
+impl = ""
+
+[specials.he_StartAction0x2e]
+impl = ""
+
+[specials.he_StartAction0x9b]
+impl = ""
+
+[specials.he_StartCountdownAction]
+impl = ""
+
+[specials.he_StartDuellChallenge]
+impl = ""
+
+[specials.he_StartElectionCampaign]
+impl = ""
+
+[specials.he_StartUeberfall]
+impl = ""
+
+[specials.he_TickApEvents]
+impl = ""
+
+[specials.hst_LoadHistoryText]
+impl = ""
+
+[specials.ls_LoadClientBuildingEntityState]
+impl = ""
+
+[specials.ls_LoadTownData]
+impl = ""
+
+[specials.ls_SaveCityStatsAndCrimeGrid]
+impl = ""
+
+[specials.ls_SaveCrimeRecords]
+impl = ""
+
+[specials.ls_SaveRoutes]
+impl = ""
+
+[specials.msx_CountActiveWaveDrivers]
+impl = ""
+
+[specials.msx_FindGroupByKey]
+impl = ""
+
+[specials.msx_GetStreamMsPosition]
+impl = ""
+
+[specials.msx_ShutdownDrivers]
+impl = ""
+
+[specials.rd_ProjectWorldToSupermap]
+impl = ""
+
+[specials.tb_TimerCallback]
+impl = ""
+
+[specials.txt_FindTextBank]
+impl = ""
+
+[specials.txt_ReleaseTextBanks]
 impl = ""

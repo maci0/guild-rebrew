@@ -6,7 +6,7 @@ void __cdecl he_StartAssassinAction(void);
 void __cdecl he_RunAssassinAction(void);
 void __cdecl he_StartAction0x9a(void);
 void __cdecl fcn_00577720(void);
-void __cdecl he_StartAction0x9b(void);
+void __cdecl he_StartAction0x9b(char* e);
 void __cdecl he_RunAction0x9b(void);
 
 /* ADDRESS: GOLDDE 0x0055ca10 */

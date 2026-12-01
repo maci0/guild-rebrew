@@ -9,7 +9,7 @@ extern int sv_ClickedObjekt;
 
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_RunZunftLevel2Menu(void);
+void __cdecl d2_RunZunftLevel2Menu(int a);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl amt_CheckHighOfficeEligibility(char*);
 void __cdecl d2_RunGildenkasseDialog(char*);

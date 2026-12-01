@@ -18,14 +18,9 @@ void __cdecl ai_ComputeBaseActionScore(unsigned int* a0, unsigned int* a1)
 {
 }
 
-int __cdecl ai_RunSecretRoomMode1(int a1, char* p, int a3)
-{
-	return 0;
-}
 
-void __cdecl ai_StepEntityTurns(void)
-{
-}
+
+
 
 void __cdecl ch_FreeMap(void* p)
 {
@@ -86,17 +81,13 @@ unsigned short* __cdecl d2_OpenTargetPicker(int* a, char* b, int c, int d)
 	return (void*) 0;
 }
 
-void __cdecl d2_RemoveElement(int a)
-{
-}
+
 
 void __cdecl d2_RenderAndPresentFrame(void)
 {
 }
 
-void __cdecl d2_RunGraveyardDialog(int a)
-{
-}
+
 
 int __cdecl d2_SetBackdropResource(int a)
 {
@@ -141,9 +132,7 @@ int __cdecl evt_CallScriptFunction(char* handle, int a, ...)
 	return 0;
 }
 
-void __cdecl evt_ClearScriptFlowState(void)
-{
-}
+
 
 
 
@@ -155,9 +144,7 @@ void __cdecl evt_SetScriptFlowState2(void)
 {
 }
 
-void __cdecl gm_DealFifthCard(void)
-{
-}
+
 
 int __cdecl gm_FindBestBalancedTile(char* a, int b, int c, int d, unsigned int* e, unsigned int* f)
 {

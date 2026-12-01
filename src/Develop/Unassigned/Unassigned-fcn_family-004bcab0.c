@@ -17,15 +17,8 @@ char* __cdecl anm_QueueAnimalModel(char*);
 /* ADDRESS: GOLDTL 0x004bcab0 */
 char* __cdecl anm_QueueAnimalModel(char* name)
 {
-	int index;
-	char* found;
-
-	found = d3_AcquireModel(name, name);
-	index = g_7728f4;
-	g_1006920[index] = found;
-	found = ((char**) g_1006920)[index];
-	g_7728f4 = index + 1;
-	return found;
+	g_1006920[g_7728f4++] = d3_AcquireModel(name, name);
+	return g_1006920[g_7728f4 - 1];
 }
 
 /* ADDRESS: GOLDTL 0x004bcae0 */

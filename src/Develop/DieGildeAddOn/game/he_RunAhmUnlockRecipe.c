@@ -10,7 +10,7 @@ int __cdecl gm_GetSeason(pos14_7f4c00*);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ahm_CheckFlag(char*);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl he_NotifyDomizil01(char*, char*, int, int);
+void __cdecl he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId);
 void __cdecl ahm_UnlockSlotRecipe(char*, int);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);
 void __cdecl he_FreeAction(char*);

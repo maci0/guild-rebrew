@@ -1,5 +1,5 @@
 
-// Collects the goods ids of the two id lists (0x100e760, 0x100e720) into the
+// Collects the goods ids of the two id lists (VA_100E760, VA_100E720) into the
 // segment table, then adds each production record's stock to the matching
 // segments. The second list prices its entries by the first list's id at the
 // same index.
@@ -20,6 +20,15 @@ typedef struct Stats {
 // SIZE 0xb8
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#ifdef REBREW_GOLD
+#define VA_100E720 0xf8a0a0
+#define VA_100E760 0xf8a0e0
+#else
+#define VA_100E720 0x100e720
+#define VA_100E760 0x100e760
+#endif
+
 extern int ai_ArmorGoodsIds[];
 extern int ai_WeaponGoodsIds[];
 extern unsigned char gm_ActiveTownIndex;
@@ -34,6 +43,7 @@ int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s);
 
 /* ADDRESS: GOLD 0x486180 */
 /* ADDRESS: GOLDDE 0x00474600 */
+/* ADDRESS: GOLD 0x00486180 */
 void __cdecl ai_CollectGoodsResources(char* a, char* b)
 {
 	int i;

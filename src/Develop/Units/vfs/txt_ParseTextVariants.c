@@ -11,6 +11,7 @@ char* __cdecl txt_SkipLeadingSpaces(char* s);
 void __cdecl txt_TrimTrailingSpaces(char* s);
 char* __cdecl fcn_0064e790(const char* s, int c);
 
+/* ADDRESS: GOLD 0x0042c4b0 */
 /* ADDRESS: GOLDTL 0x0042b810 */
 /* ADDRESS: GOLDDE 0x004257a0 */
 int __cdecl txt_ParseTextVariants(char* text, int index)

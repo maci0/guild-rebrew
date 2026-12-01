@@ -4,6 +4,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl gm_HandleDrainTargetAP(char*, int*);
 
 
+/* ADDRESS: GOLD 0x004f70f0 */
 /* ADDRESS: GOLDTL 0x004f94e0 */
 /* ADDRESS: GOLDDE 0x004e52c0 */
 int __cdecl gm_HandleDrainTargetApPrivilege(char* e, int* s)

@@ -27,6 +27,7 @@ int __cdecl d2_DrawPersonCard();
 int __cdecl gm_LookupEntityRecordById();
 int __cdecl fcn_00591990();
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* ADDRESS: GOLD 0x00597f50 */
 /* ADDRESS: GOLDTL 0x005a1130 */
 /* ADDRESS: GOLDDE 0x00585fb0 */
 int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)

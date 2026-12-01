@@ -1,4 +1,5 @@
 
+/* ADDRESS: GOLD 0x0056b9f0 */
 /* ADDRESS: GOLDTL 0x00573de0 */
 /* ADDRESS: GOLDDE 0x00559d60 */
 char __cdecl d3_CollectObjectCallback(int v, int* list)

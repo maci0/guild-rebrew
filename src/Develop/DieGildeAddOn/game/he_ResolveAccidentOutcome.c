@@ -37,7 +37,7 @@ int __cdecl he_GetEntityHomeTarget(char *, int *, int *, int *);
 void __cdecl he_AssignActionSlot(int, int, int, int);
 char *__cdecl evt_FindScriptById(int);
 int __cdecl evt_RequestScriptExit(char *);
-void __cdecl ch_StartMovement(int, int, int, int, int, char *);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 
 /* ADDRESS: GOLDDE 0x0052fdf0 */
 void __cdecl he_ResolveAccidentOutcome(char *a1, char *entity, char *a3, char *a4, int a5, float value)

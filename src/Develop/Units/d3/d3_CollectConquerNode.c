@@ -5,6 +5,7 @@ extern char g_772f10[];
 
 int __cdecl fcn_0064f170(int, int, int);
 
+/* ADDRESS: GOLD 0x004d2650 */
 /* ADDRESS: GOLDTL 0x004d36b0 */
 /* ADDRESS: GOLDDE 0x004c09a0 */
 char __cdecl d3_CollectConquerNode(int node)

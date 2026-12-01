@@ -2,6 +2,7 @@ char* __cdecl cut_FindCutsceneById(int id);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 /* Inferred distinct client handler name. */
+/* ADDRESS: GOLD 0x004c93b0 */
 /* ADDRESS: GOLDTL 0x004c9f50 */
 /* ADDRESS: GOLDDE 0x004b7730 */
 int __cdecl cm_ExAddCutsceneParticipant(char* command, char* result)

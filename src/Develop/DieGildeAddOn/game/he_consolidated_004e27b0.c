@@ -159,6 +159,7 @@ void __cdecl cut_PlayBirthCutscene(char* event)
 	d2_SuppressOverlay = 0;
 }
 
+/* ADDRESS: GOLD 0x004e1220 */
 /* ADDRESS: GOLDTL 0x004e2b40 */
 /* ADDRESS: GOLDDE 0x004cf550 */
 int __cdecl cut_CheckDeathCutscene(char* event)

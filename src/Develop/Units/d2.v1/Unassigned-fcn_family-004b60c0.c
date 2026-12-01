@@ -10,10 +10,20 @@ extern int nt_ClientSocket;
 extern int g_6a3760;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
+#ifdef REBREW_GOLD
+#define VA_4B60C0 0x4b5ef0
+#define VA_4B62C0 0x4b60f0
+#else
+#define VA_4B60C0 0x4b60c0
+#define VA_4B62C0 0x4b62c0
+#endif
+
+
 int __cdecl d2_DispatchMissionDialog(void);
 int __cdecl d2_DispatchMissionBriefing(void);
 int __cdecl d2_FinishHistoryMissionDialog(void);
 
+/* ADDRESS: GOLD 0x004b5ef0 */
 /* ADDRESS: GOLDTL 0x004b60c0 */
 /* ADDRESS: GOLDDE 0x004a4350 */
 int __cdecl d2_DispatchMissionDialog(void)
@@ -23,6 +33,7 @@ int __cdecl d2_DispatchMissionDialog(void)
 	return d2_RunMissionDialog();
 }
 
+/* ADDRESS: GOLD 0x004b60f0 */
 /* ADDRESS: GOLDTL 0x004b62c0 */
 /* ADDRESS: GOLDDE 0x004a4550 */
 int __cdecl d2_DispatchMissionBriefing(void)
@@ -32,6 +43,7 @@ int __cdecl d2_DispatchMissionBriefing(void)
 	return d2_ShowMissionDialog();
 }
 
+/* ADDRESS: GOLD 0x004b62a0 */
 /* ADDRESS: GOLDTL 0x004b6470 */
 /* ADDRESS: GOLDDE 0x004a4700 */
 int __cdecl d2_HandleMissionTurnEnd(void)

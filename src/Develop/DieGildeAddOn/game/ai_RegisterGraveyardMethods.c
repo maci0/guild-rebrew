@@ -10,6 +10,7 @@ int __cdecl ai_RunHandleGrave(void);
 int __cdecl ai_StartUseSeance(void);
 int __cdecl ai_RunUseSeance(void);
 
+/* ADDRESS: GOLD 0x00490c00 */
 /* ADDRESS: GOLDTL 0x004901d0 */
 /* ADDRESS: GOLDDE 0x0047f080 */
 int __cdecl ai_RegisterGraveyardMethods(char* e)

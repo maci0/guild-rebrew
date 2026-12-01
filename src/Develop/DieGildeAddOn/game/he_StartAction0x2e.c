@@ -21,6 +21,7 @@ int __cdecl io_FormatTextBuffer(char* dst, int id, ...);
 int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
 
+/* ADDRESS: GOLD 0x00543260 */
 /* ADDRESS: GOLDTL 0x0054b150 */
 /* ADDRESS: GOLDDE 0x00531610 */
 void __cdecl he_StartAction0x2e(char* entity)

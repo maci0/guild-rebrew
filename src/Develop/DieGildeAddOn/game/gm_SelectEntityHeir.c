@@ -4,6 +4,7 @@ char* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
 void __cdecl cm_RequestChangeAttribute(void);
 
+/* ADDRESS: GOLD 0x00493e90 */
 /* ADDRESS: GOLDTL 0x004934c0 */
 /* ADDRESS: GOLDDE 0x00482310 */
 char* __cdecl gm_SelectEntityHeir(char* e)

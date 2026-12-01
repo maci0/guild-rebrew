@@ -53,6 +53,7 @@ void __cdecl he_FreeAction(char* a0);
 /* Placement step for the transport/warehouse action: validates the current
    map cell, advances the hauled amount along the way, places the icon and
    reports the action text. */
+/* ADDRESS: GOLD 0x00571940 */
 /* ADDRESS: GOLDTL 0x00579de0 */
 /* ADDRESS: GOLDDE 0x0055fc40 */
 void __cdecl he_RunGrabpflege(char* a0)

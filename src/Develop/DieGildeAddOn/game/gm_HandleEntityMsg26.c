@@ -12,6 +12,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 
 
+/* ADDRESS: GOLD 0x004b9420 */
 /* ADDRESS: GOLDTL 0x004b97d0 */
 /* ADDRESS: GOLDDE 0x004a7880 */
 int __cdecl gm_HandleEntityMsg26(int* request)

@@ -7,6 +7,7 @@ float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int 
 void __cdecl d2_BuildPersonStatusDesc(void*);
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, int, int);
 
+/* ADDRESS: GOLD 0x005bf450 */
 /* ADDRESS: GOLDTL 0x005cb670 */
 /* ADDRESS: GOLDDE 0x005ad100 */
 int __cdecl d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3)

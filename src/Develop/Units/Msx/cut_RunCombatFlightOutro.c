@@ -8,7 +8,7 @@ extern char g_68bd78[];
 
 #include "Develop/Units/Msx/msx.h"
 char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_RunScript(char*);
+int __cdecl evt_RunScript(char* script);
 void __cdecl evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0200 */

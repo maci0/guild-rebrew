@@ -16,6 +16,7 @@ unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 extern GRAPH_SAMPLE g_99ec20[16];
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 
+/* ADDRESS: GOLD 0x0051b940 */
 /* ADDRESS: GOLDTL 0x005208e0 */
 /* ADDRESS: GOLDDE 0x00509bb0 */
 int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)

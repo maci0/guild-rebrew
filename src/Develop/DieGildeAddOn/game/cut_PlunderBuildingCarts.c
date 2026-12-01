@@ -15,6 +15,7 @@ float __cdecl gm_GetSeasonPrice(int, unsigned char);
 void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 
+/* ADDRESS: GOLD 0x004d3ea0 */
 /* ADDRESS: GOLDTL 0x004d52a0 */
 /* ADDRESS: GOLDDE 0x004c21f0 */
 int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker,

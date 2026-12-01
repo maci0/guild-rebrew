@@ -12,10 +12,3 @@
 int g_67a590 = 0;
 
 /* Function stubs */
-int __cdecl d3_FindSceneEventId(char* a)
-{
-	return 0;
-}
-
-
-

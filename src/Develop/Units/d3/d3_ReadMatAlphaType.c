@@ -17,6 +17,7 @@ typedef struct
 
 int __cdecl vfs_ReadByte(void* stream, void* dst);
 
+/* ADDRESS: GOLD 0x0044f100 */
 /* ADDRESS: GOLDTL 0x0044da30 */
 /* ADDRESS: GOLDDE 0x00443770 */
 void __cdecl d3_ReadMatAlphaType(void* stream, D3_BIN_MAT_ALPHA_CTX* ctx)

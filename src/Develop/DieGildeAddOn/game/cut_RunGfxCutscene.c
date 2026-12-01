@@ -17,7 +17,7 @@ void __cdecl msx_OverrideMusicTrack(char*);
 void __cdecl d3_UpdateWeatherAndSkyBlend(void);
 void __cdecl d3_UpdateDaylightPhase(char*);
 char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_RunScript(char*);
+int __cdecl evt_RunScript(char* script);
 void __cdecl evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0150 */

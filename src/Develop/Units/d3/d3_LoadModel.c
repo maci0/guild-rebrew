@@ -4,6 +4,7 @@ char __cdecl d3_FormatModelVariantName(int a, int b, int mode, char* key, char* 
 int __cdecl d3_FindCachedModel(char* s);
 int __cdecl d3_LoadCachedModel(char* key, char* val);
 
+/* ADDRESS: GOLD 0x0044e080 */
 /* ADDRESS: GOLDTL 0x0044c200 */
 /* ADDRESS: GOLDDE 0x004426a0 */
 int __cdecl d3_LoadModel(int baseName, int altName)

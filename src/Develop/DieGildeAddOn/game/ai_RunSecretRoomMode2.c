@@ -20,6 +20,7 @@ typedef struct F8 {
 
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
+/* ADDRESS: GOLD 0x0048edb0 */
 /* ADDRESS: GOLDTL 0x0048e360 */
 /* ADDRESS: GOLDDE 0x0047d230 */
 int __cdecl ai_RunSecretRoomMode2(char* entity, char* request, char* params)

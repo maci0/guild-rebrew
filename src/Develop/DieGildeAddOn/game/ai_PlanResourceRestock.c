@@ -17,6 +17,7 @@ float __cdecl eval_ObjektPreis2Credits(int id, int pct);
 char* __cdecl gm_FindCityItemHolder(int id);
 Ware* __cdecl gm_QueryEntities(int, int, int, int);
 
+/* ADDRESS: GOLD 0x0047ec10 */
 /* ADDRESS: GOLDTL 0x0047e0e0 */
 /* ADDRESS: GOLDDE 0x0046d090 */
 void __cdecl ai_PlanResourceRestock(int building, char* pkt)

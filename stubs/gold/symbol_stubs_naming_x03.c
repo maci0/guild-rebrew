@@ -47,34 +47,23 @@ char str_fmt_s[1] = {0};
 int __cdecl CheckGameDisc(void) { return 1; }
 
 /* Function stubs */
-void __cdecl ai_PushActiveMethod(int a)
-{
-}
+
 
 int __cdecl ai_RunAblassKaufen(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunAnschwaerzen(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunBeatUp(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunBeleidigen(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunBerufsausbildung(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl ai_RunBetriebUpgradenAP(void)
 {
@@ -106,95 +95,50 @@ int __cdecl ai_RunBuyObject(void)
 	return 0;
 }
 
-int __cdecl ai_RunChangeProfession(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunDrohen(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl ai_RunDummyVergnuegen(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunDunkleEcke(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunEducationObject(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunErpressen(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunObjektKaufen(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunPamphlete(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunRaumKaufen(void)
-{
-	return 0;
-}
+
+
+
+
+
+
 
 int __cdecl ai_RunRepairBuilding(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunSecurityObject(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunStudium(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunUseAmt(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunUseDynastyObject(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunUseObjectAnsehen(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunUseObjectMilitary(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunUseObjectUnversehrtheit(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunUseParfuem(void)
-{
-	return 0;
-}
+
+
+
+
+
+
 
 int __cdecl ai_RunUseTrank(void)
 {
@@ -211,30 +155,15 @@ int __cdecl ai_RunWohnsitzUpgraden(void)
 	return 0;
 }
 
-int __cdecl ai_RunZunftAufruhr(void)
-{
-	return 0;
-}
 
-int __cdecl ai_RunZunftLevel3(void)
-{
-	return 0;
-}
 
-int __cdecl ai_ScoreAmtsbewerbung(void)
-{
-	return 0;
-}
 
-int __cdecl ai_ScoreBeleidigen(void)
-{
-	return 0;
-}
 
-int __cdecl ai_ScoreBerufsausbildung(void)
-{
-	return 0;
-}
+
+
+
+
+
 
 int __cdecl ai_ScoreBestechung(void)
 {
@@ -246,10 +175,7 @@ int __cdecl ai_ScoreBuergermeister(void)
 	return 0;
 }
 
-int __cdecl ai_ScoreChangeProfession(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_ScoreDrohen(void)
 {
@@ -266,15 +192,9 @@ int __cdecl ai_ScorePamphlete(void)
 	return 0;
 }
 
-int __cdecl ai_ScoreSabotieren(void)
-{
-	return 0;
-}
 
-int __cdecl ai_ScoreUseParfuem(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl ai_ScoreUseTrank(void)
 {
@@ -381,15 +301,9 @@ int __cdecl ai_StartDrohen(void)
 	return 0;
 }
 
-int __cdecl ai_StartDummyFortpflanzung(void)
-{
-	return 0;
-}
 
-int __cdecl ai_StartDummyVergnuegen(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl ai_StartErpressen(void)
 {
@@ -401,10 +315,7 @@ int __cdecl ai_StartKreditNehmen(void)
 	return 0;
 }
 
-int __cdecl ai_StartObjektKaufen(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartPamphlete(void)
 {
@@ -496,10 +407,7 @@ int __cdecl ai_StartWohnsitzUpgraden(void)
 	return 0;
 }
 
-int __cdecl ai_StartZunftLevel3(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartZunftPreismanipulation(void)
 {
@@ -526,34 +434,23 @@ int __cdecl am_StartBetriebUpgradenAP(void)
 	return 0;
 }
 
-int __cdecl am_StartDummyRechtschaffenheit(void)
-{
-	return 0;
-}
 
-int __cdecl am_StartDummySicherheit(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl amt_UpdateAllOffices(void)
 {
 	return 0;
 }
 
-int __cdecl cm_PruneCompletedStraftaten(void)
-{
-	return 0;
-}
+
 
 int __cdecl cm_RunDummyBeruf(void)
 {
 	return 0;
 }
 
-void __cdecl cut_ResetEventSlots(unsigned char* a)
-{
-}
+
 
 int __cdecl d2_CreateScrollPerga(void)
 {
@@ -579,20 +476,14 @@ int __cdecl gm_AdvanceRoundCounters(void)
 	return 0;
 }
 
-int __cdecl gm_PushCityHistorySample(void)
-{
-	return 0;
-}
+
 
 int __cdecl gm_RefreshEntityChainStats(void)
 {
 	return 0;
 }
 
-int __cdecl gm_ReplenishOfficeCandidates(void)
-{
-	return 0;
-}
+
 
 int __cdecl gm_SaveSceneSnapshot(void* stream)
 {
@@ -631,15 +522,9 @@ void __cdecl he_NotifyFriedhofEvent08(char* a, void* b, void* c, int d, int e, i
 {
 }
 
-int __cdecl he_RunDailyActionMaintenance(void)
-{
-	return 0;
-}
 
-int __cdecl he_TickApEvents(void)
-{
-	return 0;
-}
+
+
 
 void __cdecl ls_PrepareSavedSceneRefs(void)
 {
@@ -654,15 +539,9 @@ int __cdecl ls_SaveAvatarStatesThunk(void* stream)
 	return 0;
 }
 
-int __cdecl ls_SaveCityStatsAndCrimeGrid(void* stream)
-{
-	return 0;
-}
 
-int __cdecl ls_SaveCrimeRecords(void* stream)
-{
-	return 0;
-}
+
+
 
 int __cdecl ls_SaveFiguresAndAnimQueue(void* stream)
 {
@@ -679,10 +558,7 @@ int __cdecl ls_SaveNodePools(void* stream)
 	return 0;
 }
 
-int __cdecl ls_SaveRoutes(void* stream)
-{
-	return 0;
-}
+
 
 int __cdecl main_PlayOutroMovie(void)
 {
@@ -693,8 +569,3 @@ int __cdecl plt_UpdatePlantStages(void)
 {
 	return 0;
 }
-
-void __cdecl rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** context)
-{
-}
-

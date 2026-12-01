@@ -14,6 +14,7 @@ void __cdecl d2_RunZunftPreismanipulationDialog(int);
 
 /* ADDRESS: GOLD 0x5a1bb0 */
 /* ADDRESS: GOLDDE 0x0058f9e0 */
+/* ADDRESS: GOLD 0x005a1bb0 */
 void __cdecl d2_RunZunftPreismanipMenu(int a)
 {
 	int x;

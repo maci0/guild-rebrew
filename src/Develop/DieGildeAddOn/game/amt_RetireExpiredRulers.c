@@ -19,6 +19,7 @@ struct HISTORICAL_OFFICE_SLOT {
 // SIZE 0x18
 
 
+/* ADDRESS: GOLD 0x004ace40 */
 /* ADDRESS: GOLDTL 0x004acf60 */
 /* ADDRESS: GOLDDE 0x0049b2a0 */
 void __cdecl amt_RetireExpiredRulers(void)

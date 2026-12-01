@@ -58,9 +58,7 @@ int __cdecl gm_CanBuildBuildingType(int k, int id)
 	return 0;
 }
 
-void __cdecl gm_PickCardGameBet(void)
-{
-}
+
 
 void __cdecl gm_ResetWarehouseStock(void)
 {

@@ -22,6 +22,7 @@ int __cdecl cm_RequestCutsceneReady(Msg*);
 void __cdecl cm_SendTraceEnd(char*);
 
 
+/* ADDRESS: GOLD 0x004e4b50 */
 /* ADDRESS: GOLDTL 0x004e64e0 */
 /* ADDRESS: GOLDDE 0x004d2d30 */
 int __cdecl cut_CutsceneReady(int* c)

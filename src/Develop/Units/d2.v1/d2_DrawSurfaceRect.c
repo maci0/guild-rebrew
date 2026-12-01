@@ -13,6 +13,7 @@ typedef struct Surf {
 
 void __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, Surf* s);
 
+/* ADDRESS: GOLD 0x00479be0 */
 /* ADDRESS: GOLDTL 0x00476f90 */
 void __cdecl d2_DrawSurfaceRect(int x, int y, int w, int h, unsigned char r, unsigned char g, unsigned char b, Surf* s)
 {

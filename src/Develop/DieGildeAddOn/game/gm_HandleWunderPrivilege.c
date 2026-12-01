@@ -2,6 +2,7 @@ extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void* buffer, int format, ...);
 void __cdecl gm_HandleWunder(void* rec, void* ctx);
 
+/* ADDRESS: GOLD 0x004f76e0 */
 /* ADDRESS: GOLDTL 0x004f9ad0 */
 /* ADDRESS: GOLDDE 0x004e58b0 */
 int __cdecl gm_HandleWunderPrivilege(char* rec, int* ctx)

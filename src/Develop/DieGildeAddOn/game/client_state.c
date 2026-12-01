@@ -31,6 +31,7 @@ struct IO_CURSOR_STATE {
 void __cdecl io_PollKeyboardInput(void);
 void __cdecl io_PollKeyboardInput(void);
 
+/* ADDRESS: GOLD 0x004113f0 */
 /* ADDRESS: GOLDTL 0x004125c0 */
 /* ADDRESS: GOLDDE 0x00411110 */
 void __cdecl io_SetMouseCursorPos(int x, int y)

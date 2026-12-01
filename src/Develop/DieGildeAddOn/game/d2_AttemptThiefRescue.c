@@ -21,6 +21,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void __cdecl d3_EndCameraAndUiMode(void);
 float __cdecl gm_RandomFloat01(void);
 
+/* ADDRESS: GOLD 0x005a5a60 */
 /* ADDRESS: GOLDTL 0x005aee90 */
 /* ADDRESS: GOLDDE 0x00593890 */
 void __cdecl d2_AttemptThiefRescue(char* rec)

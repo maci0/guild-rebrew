@@ -4,6 +4,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl gm_HandleBecircen(char*, int*);
 
 
+/* ADDRESS: GOLD 0x004f66b0 */
 /* ADDRESS: GOLDTL 0x004f8aa0 */
 /* ADDRESS: GOLDDE 0x004e4880 */
 int __cdecl gm_HandleBecircenPrivilege(char* e, int* s)

@@ -3541,7 +3541,7 @@ void __cdecl gm_UpdateResidenceOwnerDecor(Estate*);
 Figure* __cdecl gm_FindBuildingOwner(Estate*);
 int __cdecl d3_GetContextIndex(int);
 void __cdecl ch_EnsureCharacterMeshes(Model*);
-void __cdecl d3_DestroyEntityWimpelNodes(Estate*);
+void __cdecl d3_DestroyEntityWimpelNodes(char* e);
 void __cdecl d3_CreateEntityFlagPennant(Estate*);
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)

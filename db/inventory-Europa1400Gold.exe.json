@@ -4012,8 +4012,17 @@
   },
   {
     "va": 4358816,
-    "size": 512,
-    "name": "fcn.004282a0"
+    "size": 507,
+    "name": "fcn.004282a0",
+    "extent_history": [
+      {
+        "old_size": 512,
+        "new_size": 507,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 507 bytes; the stored 512-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T12:02:57.554667+00:00"
+      }
+    ]
   },
   {
     "va": 4359328,
@@ -4147,8 +4156,17 @@
   },
   {
     "va": 4363888,
-    "size": 816,
-    "name": "fcn.00429670"
+    "size": 803,
+    "name": "fcn.00429670",
+    "extent_history": [
+      {
+        "old_size": 816,
+        "new_size": 803,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 803 bytes; the stored 816-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T12:14:08.272020+00:00"
+      }
+    ]
   },
   {
     "va": 4364704,
@@ -4201,8 +4219,17 @@
   },
   {
     "va": 4369344,
-    "size": 480,
-    "name": "fcn.0042abc0"
+    "size": 476,
+    "name": "fcn.0042abc0",
+    "extent_history": [
+      {
+        "old_size": 480,
+        "new_size": 476,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 476 bytes; the stored 480-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T12:10:42.866396+00:00"
+      }
+    ]
   },
   {
     "va": 4369824,
@@ -5720,7 +5747,7 @@
   },
   {
     "va": 4448640,
-    "size": 48,
+    "size": 47,
     "name": "fcn.0043e180",
     "extent_history": [
       {
@@ -5729,6 +5756,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.247916+00:00"
+      },
+      {
+        "old_size": 48,
+        "new_size": 47,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 47 bytes; the stored 116-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T12:19:59.272689+00:00"
       }
     ]
   },
@@ -9363,7 +9397,7 @@
   },
   {
     "va": 4649328,
-    "size": 32,
+    "size": 29,
     "name": "fcn.0046f170",
     "extent_history": [
       {
@@ -9372,6 +9406,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.257249+00:00"
+      },
+      {
+        "old_size": 32,
+        "new_size": 29,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 29 bytes; the stored 1722-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:48:49.346959+00:00"
       }
     ]
   },
@@ -10966,8 +11007,17 @@
   },
   {
     "va": 4756208,
-    "size": 384,
-    "name": "fcn.004892f0"
+    "size": 378,
+    "name": "fcn.004892f0",
+    "extent_history": [
+      {
+        "old_size": 384,
+        "new_size": 378,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 378 bytes; the stored 384-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T12:41:28.970878+00:00"
+      }
+    ]
   },
   {
     "va": 4756592,
@@ -13121,8 +13171,17 @@
   },
   {
     "va": 4897472,
-    "size": 416,
-    "name": "fcn.004abac0"
+    "size": 407,
+    "name": "fcn.004abac0",
+    "extent_history": [
+      {
+        "old_size": 416,
+        "new_size": 407,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 407 bytes; the stored 416-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T13:51:23.365013+00:00"
+      }
+    ]
   },
   {
     "va": 4897888,
@@ -14281,8 +14340,17 @@
   },
   {
     "va": 4948064,
-    "size": 320,
-    "name": "fcn.004b8060"
+    "size": 306,
+    "name": "fcn.004b8060",
+    "extent_history": [
+      {
+        "old_size": 320,
+        "new_size": 306,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 306 bytes; the stored 320-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T14:10:00.775906+00:00"
+      }
+    ]
   },
   {
     "va": 4948384,
@@ -14373,13 +14441,31 @@
   },
   {
     "va": 4955936,
-    "size": 400,
-    "name": "fcn.004b9f20"
+    "size": 389,
+    "name": "fcn.004b9f20",
+    "extent_history": [
+      {
+        "old_size": 400,
+        "new_size": 389,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 389 bytes; the stored 400-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T14:18:02.097990+00:00"
+      }
+    ]
   },
   {
     "va": 4956336,
-    "size": 528,
-    "name": "fcn.004ba0b0"
+    "size": 519,
+    "name": "fcn.004ba0b0",
+    "extent_history": [
+      {
+        "old_size": 528,
+        "new_size": 519,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 519 bytes; the stored 528-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T14:18:08.767748+00:00"
+      }
+    ]
   },
   {
     "va": 4956864,
@@ -14849,7 +14935,7 @@
   },
   {
     "va": 4976768,
-    "size": 736,
+    "size": 734,
     "name": "fcn.004bf080",
     "extent_history": [
       {
@@ -14858,6 +14944,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.267435+00:00"
+      },
+      {
+        "old_size": 736,
+        "new_size": 734,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 734 bytes; the stored 809-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T14:29:10.904375+00:00"
       }
     ]
   },
@@ -16705,8 +16798,17 @@
   },
   {
     "va": 5038144,
-    "size": 240,
-    "name": "fcn.004ce040"
+    "size": 225,
+    "name": "fcn.004ce040",
+    "extent_history": [
+      {
+        "old_size": 240,
+        "new_size": 225,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 225 bytes; the stored 240-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T14:46:33.594917+00:00"
+      }
+    ]
   },
   {
     "va": 5038384,
@@ -16973,7 +17075,7 @@
   },
   {
     "va": 5048608,
-    "size": 272,
+    "size": 267,
     "name": "fcn.004d0920",
     "extent_history": [
       {
@@ -16982,6 +17084,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.279714+00:00"
+      },
+      {
+        "old_size": 272,
+        "new_size": 267,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 267 bytes; the stored 272-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T14:49:38.529470+00:00"
       }
     ]
   },
@@ -19887,8 +19996,17 @@
   },
   {
     "va": 5201664,
-    "size": 432,
-    "name": "fcn.004f5f00"
+    "size": 418,
+    "name": "fcn.004f5f00",
+    "extent_history": [
+      {
+        "old_size": 432,
+        "new_size": 418,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 418 bytes; the stored 432-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T15:11:30.116635+00:00"
+      }
+    ]
   },
   {
     "va": 5202096,
@@ -19917,8 +20035,17 @@
   },
   {
     "va": 5204800,
-    "size": 288,
-    "name": "fcn.004f6b40"
+    "size": 282,
+    "name": "fcn.004f6b40",
+    "extent_history": [
+      {
+        "old_size": 288,
+        "new_size": 282,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 282 bytes; the stored 288-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T15:13:13.132802+00:00"
+      }
+    ]
   },
   {
     "va": 5205088,
@@ -22295,7 +22422,7 @@
   },
   {
     "va": 5312080,
-    "size": 48,
+    "size": 41,
     "name": "fcn.00510e50",
     "extent_history": [
       {
@@ -22304,6 +22431,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.294459+00:00"
+      },
+      {
+        "old_size": 48,
+        "new_size": 41,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 41 bytes; the stored 1200-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T15:29:28.326768+00:00"
       }
     ]
   },
@@ -24110,7 +24244,7 @@
   },
   {
     "va": 5446784,
-    "size": 48,
+    "size": 35,
     "name": "fcn.00531c80",
     "extent_history": [
       {
@@ -24119,6 +24253,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.318177+00:00"
+      },
+      {
+        "old_size": 48,
+        "new_size": 35,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 35 bytes; the stored 1344-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T15:43:17.873171+00:00"
       }
     ]
   },
@@ -24762,7 +24903,7 @@
   },
   {
     "va": 5509696,
-    "size": 48,
+    "size": 35,
     "name": "fcn.00541240",
     "extent_history": [
       {
@@ -24771,6 +24912,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.322079+00:00"
+      },
+      {
+        "old_size": 48,
+        "new_size": 35,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 35 bytes; the stored 117-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T15:47:13.874191+00:00"
       }
     ]
   },
@@ -25915,8 +26063,17 @@
   },
   {
     "va": 5612160,
-    "size": 1472,
-    "name": "fcn.0055a280"
+    "size": 1460,
+    "name": "fcn.0055a280",
+    "extent_history": [
+      {
+        "old_size": 1472,
+        "new_size": 1460,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 1460 bytes; the stored 1472-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:02:24.857984+00:00"
+      }
+    ]
   },
   {
     "va": 5613632,
@@ -26267,8 +26424,17 @@
   },
   {
     "va": 5662224,
-    "size": 1216,
-    "name": "fcn.00566610"
+    "size": 1208,
+    "name": "fcn.00566610",
+    "extent_history": [
+      {
+        "old_size": 1216,
+        "new_size": 1208,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 1208 bytes; the stored 1216-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:04:08.537373+00:00"
+      }
+    ]
   },
   {
     "va": 5663440,
@@ -27959,7 +28125,7 @@
   },
   {
     "va": 5796992,
-    "size": 32,
+    "size": 30,
     "name": "fcn.00587480",
     "extent_history": [
       {
@@ -27968,6 +28134,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.345226+00:00"
+      },
+      {
+        "old_size": 32,
+        "new_size": 30,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 30 bytes; the stored 32-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:11:07.994610+00:00"
       }
     ]
   },
@@ -28667,7 +28840,7 @@
   },
   {
     "va": 5862496,
-    "size": 112,
+    "size": 107,
     "name": "fcn.00597460",
     "extent_history": [
       {
@@ -28676,6 +28849,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.355632+00:00"
+      },
+      {
+        "old_size": 112,
+        "new_size": 107,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 107 bytes; the stored 112-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:19:59.121322+00:00"
       }
     ]
   },
@@ -28725,7 +28905,7 @@
   },
   {
     "va": 5865296,
-    "size": 768,
+    "size": 753,
     "name": "fcn.00597f50",
     "extent_history": [
       {
@@ -28734,6 +28914,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.359556+00:00"
+      },
+      {
+        "old_size": 768,
+        "new_size": 753,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 753 bytes; the stored 3907-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:20:03.944093+00:00"
       }
     ]
   },
@@ -29302,7 +29489,7 @@
   },
   {
     "va": 5921376,
-    "size": 688,
+    "size": 686,
     "name": "fcn.005a5a60",
     "extent_history": [
       {
@@ -29311,6 +29498,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.385817+00:00"
+      },
+      {
+        "old_size": 688,
+        "new_size": 686,
+        "reason": "claude-matcher (claude-upstream-sync) measured this function at 686 bytes; the stored 1106-byte extent adds trailing padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-11-30T16:23:03.623184+00:00"
       }
     ]
   },

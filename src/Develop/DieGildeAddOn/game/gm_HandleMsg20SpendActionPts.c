@@ -8,6 +8,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 void __cdecl gm_ModifyHealth(int, int);
 
 
+/* ADDRESS: GOLD 0x004b8870 */
 /* ADDRESS: GOLDTL 0x004b8c20 */
 /* ADDRESS: GOLDDE 0x004a6cd0 */
 int __cdecl gm_HandleMsg20SpendActionPts(int* request)

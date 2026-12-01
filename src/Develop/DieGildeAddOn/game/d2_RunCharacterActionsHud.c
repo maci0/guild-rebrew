@@ -23,7 +23,7 @@ int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunTalenteDialog(char*, int, int);
 void __cdecl fcn_005c0020(char*);
 void __cdecl d2_RunMeisterpruefungDialog(char*);
-void __cdecl d2_OpenSpionageTargetPicker(char*);
+void __cdecl d2_OpenSpionageTargetPicker(void);
 void __cdecl d2_ShowWeinkellerDialog(char*);
 void __cdecl d2_ShowGeliebteDialog(char*);
 

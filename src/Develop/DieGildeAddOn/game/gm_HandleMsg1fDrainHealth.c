@@ -15,6 +15,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
 
+/* ADDRESS: GOLD 0x004b86c0 */
 /* ADDRESS: GOLDTL 0x004b8a70 */
 /* ADDRESS: GOLDDE 0x004a6b20 */
 int __cdecl gm_HandleMsg1fDrainHealth(int* request)

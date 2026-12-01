@@ -28,6 +28,7 @@ void __cdecl he_StartNightWatchmanAnnouncements(char* a0)
 
 /* Night-watchman clock action: starts the evening/morning announce sequence
  * when the game time enters the action's window. */
+/* ADDRESS: GOLD 0x00566610 */
 /* ADDRESS: GOLDTL 0x0056e980 */
 /* ADDRESS: GOLDDE 0x00554980 */
 void __cdecl he_RunNightWatchmanAnnouncements(char* action)

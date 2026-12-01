@@ -30,6 +30,7 @@ int __cdecl sprintf(char* buf, const char* fmt, ...);
 int __cdecl txt_FindTextBank(const char* name);
 int __cdecl txt_ReloadTextFile(const char* name);
 
+/* ADDRESS: GOLD 0x004b1d20 */
 /* ADDRESS: GOLDTL 0x004b1e60 */
 /* ADDRESS: GOLDDE 0x004a0180 */
 void __cdecl hst_LoadHistoryText(void)

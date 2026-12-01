@@ -16,9 +16,3 @@ char __cdecl d3sm_3D2SuperMap(char * a, float * b, int * c, int * d, float * e)
 {
 	return 0;
 }
-
-int __cdecl gv_CalcGravePrice(int slot, int byte, int item, int zero, int* out)
-{
-	return 0;
-}
-

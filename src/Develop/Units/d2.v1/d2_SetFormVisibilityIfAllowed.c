@@ -2,6 +2,7 @@ extern int cut_SkipMode;
 
 void __cdecl d2_SetFormVisibility(int k, int flag);
 
+/* ADDRESS: GOLD 0x004e2bd0 */
 /* ADDRESS: GOLDTL 0x004e4450 */
 /* ADDRESS: GOLDDE 0x004d0e40 */
 void __cdecl d2_SetFormVisibilityIfAllowed(int k, int flag)

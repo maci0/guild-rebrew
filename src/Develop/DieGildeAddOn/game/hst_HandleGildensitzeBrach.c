@@ -22,6 +22,7 @@ struct slot_4b11a0 {
 // SIZE 0x18
 
 
+/* ADDRESS: GOLD 0x004b1060 */
 /* ADDRESS: GOLDTL 0x004b11a0 */
 /* ADDRESS: GOLDDE 0x0049f4c0 */
 int __cdecl hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)

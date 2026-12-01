@@ -44,6 +44,7 @@ void __cdecl d3_ApplySeasonTextureSet(void);
 void __cdecl d3_UpdateBuildingSlotVisibility(void);
 void __cdecl d3_InitGateNodeFlags(void);
 
+/* ADDRESS: GOLD 0x00513080 */
 /* ADDRESS: GOLDTL 0x005167c0 */
 /* ADDRESS: GOLDDE 0x00501230 */
 void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)

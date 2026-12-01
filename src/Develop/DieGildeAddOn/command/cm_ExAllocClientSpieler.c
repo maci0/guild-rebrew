@@ -10,6 +10,7 @@ char* __cdecl strncpy(char*, const char*, unsigned int);
 char* __cdecl gm_LookupEntityRecordById(int);
 
 
+/* ADDRESS: GOLD 0x004c6cd0 */
 /* ADDRESS: GOLDTL 0x004c7870 */
 /* ADDRESS: GOLDDE 0x004b5050 */
 int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)

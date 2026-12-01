@@ -15,7 +15,7 @@ void __cdecl ls_QuickSave(void);
 void __cdecl cm_RequestIncreaseGameSpeed(void);
 void __cdecl cm_SendDecreaseGameSpeed(void);
 void __cdecl gm_ApplyGameSettings(void);
-void __cdecl d2_ShowStatusBanner(int);
+void __cdecl d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDE 0x00578180 */
 void __cdecl main_HandleHotkeyAction(void)

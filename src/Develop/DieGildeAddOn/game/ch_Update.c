@@ -19,7 +19,7 @@ void __cdecl d3_RemoveObjectAnimation(char* a, char* b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 int __cdecl ch_FindNearbyCharacters(char* self, char** out, float range);
 char* __cdecl d3sm_GetObjectSuperMap(char* obj);
-void __cdecl ch_SelectNearbyPosition(char* src, float* dst);
+int __cdecl ch_SelectNearbyPosition(float* pos, int marker);
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
 char* __cdecl ch_CreateAction(char* e, int kind, int a, int b, int c);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"

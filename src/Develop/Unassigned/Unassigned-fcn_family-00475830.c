@@ -36,6 +36,7 @@ void __cdecl d2_LockSurface(void* t);
 void __cdecl d2_LoadBmpToSurface(const char* name, void* t);
 void __cdecl d2_UnlockSurface(void* t);
 
+/* ADDRESS: GOLD 0x00478970 */
 /* ADDRESS: GOLDTL 0x00475830 */
 /* ADDRESS: GOLDDE 0x00468000 */
 int __cdecl d2_ReadBmp24Dimensions(const char* name)

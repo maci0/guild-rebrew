@@ -28,7 +28,7 @@ void __cdecl d2_OpenFriedhofGehilfenDialog(int);
 void __cdecl d2_RunDeathPactDialog(int);
 void __cdecl d2_RunLiegeplanDialog(int);
 void __cdecl d2_OpenTransportPanel(int);
-void __cdecl d2_RunGraveyardDialog(int);
+void __cdecl d2_RunGraveyardDialog(unsigned char* input);
 void __cdecl d2_OpenFriedhofFogDialog(int);
 void __cdecl d3_UpdateBuildingInteriorState(void);
 

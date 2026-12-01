@@ -7,9 +7,9 @@ int __cdecl ai_StartBlutrache(void);
 int __cdecl ai_RunBlutrache(void);
 int __cdecl ai_StartVerfluchen(void);
 int __cdecl ai_RunVerfluchen(void);
-int __cdecl ai_StartTheater(void);
-int __cdecl ai_RunTheater(void);
-int __cdecl ai_StartEhrerbietung(void);
+int __cdecl ai_StartTheater(int a1, unsigned short* entity, int a3, char* action);
+int __cdecl ai_RunTheater(char* actor, char* x);
+int __cdecl ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result);
 int __cdecl ai_RunEhrerbietung(void);
 
 /* ADDRESS: GOLDTL 0x004abff0 */

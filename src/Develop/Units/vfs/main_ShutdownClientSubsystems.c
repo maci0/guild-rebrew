@@ -8,6 +8,7 @@ void __cdecl ShutdownClientLogAndErrorHandler(void);
 void __cdecl ShutdownVideo(void);
 
 /* ADDRESS: GOLDDE 0x0051ff90 */
+/* ADDRESS: GOLD 0x00531c80 */
 void __cdecl main_ShutdownClientSubsystems(void)
 {
 	tb_ShutdownTimer();

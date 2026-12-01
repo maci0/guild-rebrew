@@ -17,6 +17,7 @@ void __cdecl fcn_64d41a(char*, char*, int);
 void __cdecl he_FreeAction(int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
+/* ADDRESS: GOLD 0x0055c950 */
 /* ADDRESS: GOLDTL 0x00564b90 */
 /* ADDRESS: GOLDDE 0x0054ad40 */
 void __cdecl he_RunKredit(int loanEvent)

@@ -5,6 +5,7 @@ extern char* gm_CityEntity;
 int __cdecl atoi(const char* s);
 void __cdecl cm_SendCopyEntityData(char* msg);
 
+/* ADDRESS: GOLD 0x004b17c0 */
 /* ADDRESS: GOLDTL 0x004b1900 */
 /* ADDRESS: GOLDDE 0x0049fc20 */
 int __cdecl hst_CmdFernhandelRaubritter(int unused1, int unused2, char* s)

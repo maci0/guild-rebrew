@@ -3,6 +3,7 @@ extern char* g_6b7fd4;
 extern char* g_6b7fd8;
 void __cdecl m_FreeTracked(void* ptr);
 
+/* ADDRESS: GOLD 0x0042ebc0 */
 /* ADDRESS: GOLDTL 0x0042e0e0 */
 /* ADDRESS: GOLDDE 0x00427eb0 */
 void __cdecl tr_FreeStartupBuffer(void)

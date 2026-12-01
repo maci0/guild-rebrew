@@ -4,6 +4,7 @@ extern char str_space[];
 void* __cdecl fcn_0064f026(int, int);
 float __cdecl fcn_0064d62e(void*);
 
+/* ADDRESS: GOLD 0x0044eaa0 */
 /* ADDRESS: GOLDTL 0x0044d310 */
 /* ADDRESS: GOLDDE 0x004430c0 */
 void __cdecl d3_ParseMatVOffset(int unused, int ctx)

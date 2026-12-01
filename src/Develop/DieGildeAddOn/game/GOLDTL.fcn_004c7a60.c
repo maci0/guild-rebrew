@@ -1,4 +1,10 @@
-/* The native caller 0x4C7A60 keeps a live ecx across the call to 0x4C4DC0
+#ifdef REBREW_GOLD
+#define VA_4C4DC0 0x4c4450
+#else
+#define VA_4C4DC0 0x4c4dc0
+#endif
+
+/* The native caller 0x4C7A60 keeps a live ecx across the call to VA_4C4DC0
  * and stores through it after the call, which MSVC 6 only emits when the callee
  * is defined in the same translation unit. Both bodies live in this file. */
 
@@ -27,6 +33,7 @@ int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_
 int __cdecl gm_FreeGebaeude(void* entity);
 void __cdecl gm_KillSpieler(int entity_id, int flag);
 
+/* ADDRESS: GOLD 0x004c6ec0 */
 /* ADDRESS: GOLDTL 0x004c7a60 */
 /* ADDRESS: GOLDDE 0x004b5240 */
 int __cdecl cm_ExFreeEntity(void* e, char* flag)

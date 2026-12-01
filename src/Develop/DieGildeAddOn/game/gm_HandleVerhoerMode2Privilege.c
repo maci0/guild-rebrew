@@ -5,6 +5,7 @@ int  __cdecl gm_HandleVerhoerMode2(void*, void*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 
+/* ADDRESS: GOLD 0x004f7fc0 */
 /* ADDRESS: GOLDTL 0x004fa3b0 */
 /* ADDRESS: GOLDDE 0x004e6190 */
 int __cdecl gm_HandleVerhoerMode2Privilege(void* obj, void* request)

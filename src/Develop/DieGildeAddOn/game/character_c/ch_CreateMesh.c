@@ -70,6 +70,7 @@ void __cdecl d3_PreloadLowPolyAnims(char*, int, ...);
 #endif
 
 #undef ch_UNIVERSE_STRIDE
+/* ADDRESS: GOLD 0x00403070 */
 /* ADDRESS: GOLDTL 0x00403880 */
 /* ADDRESS: GOLDDE 0x00402db0 */
 int __cdecl ch_CreateMesh(char* model, char* resource, float* position)

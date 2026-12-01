@@ -1337,6 +1337,7 @@ void __cdecl vfs_FreeDirs(VFS_DIR* n)
 
 /* Creates every missing directory of path below dir. */
 /* ADDRESS: GOLDDE 0x004295d0 */
+/* ADDRESS: GOLD 0x004302e0 */
 char __cdecl vfs_MakeDirs(char* path, VFS_DIR* dir)
 {
 	char* s;
@@ -2914,6 +2915,13 @@ extern int g_6b7fec;
 extern char vfs_StreamPool[];
 extern char vfs_CaseSensitive;
 #include "Develop/Units/Error/error_message.h"
+
+#ifdef REBREW_GOLD
+#define VA_42F420 0x42fbf0
+#else
+#define VA_42F420 0x42f420
+#endif
+
 #define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLDDE 0x0042a800 */
