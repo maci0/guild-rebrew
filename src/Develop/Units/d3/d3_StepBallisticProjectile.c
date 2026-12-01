@@ -1,4 +1,10 @@
-/* Same record layout as src/Develop/Units/d3/GOLDTL.fcn_004efde0.c, its caller. */
+#if defined(REBREW_GOLDDE)
+#define PROJECTILE_TIME_STEP (0x618f7c)
+#else
+#define PROJECTILE_TIME_STEP (0x6660ec)
+#endif
+
+/* Record layout shared with d3_UpdateCannonProjectiles. */
 typedef struct Sefde0Entry {
 	int f00[12];
 	int obj;
@@ -16,6 +22,7 @@ char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 
 /* ADDRESS: GOLDTL 0x005e9870 */
+/* ADDRESS: GOLDDE 0x005ca390 */
 int __cdecl d3_StepBallisticProjectile(Sefde0Entry *entry)
 {
 	char *obj;
@@ -39,8 +46,8 @@ int __cdecl d3_StepBallisticProjectile(Sefde0Entry *entry)
 
 	obj = (char *)entry;
 	map = tp_ch_PathGrid;
-	step = *(float *)0x6660ec * g_6660e8;
-	inv = *(float *)0x6660ec / *(float*) (obj + 0x54);
+	step = *(float *)PROJECTILE_TIME_STEP * g_6660e8;
+	inv = *(float *)PROJECTILE_TIME_STEP / *(float*) (obj + 0x54);
 	if (*(int*) (obj + 0x5c) != 1) {
 		return 0;
 	}
@@ -84,9 +91,9 @@ int __cdecl d3_StepBallisticProjectile(Sefde0Entry *entry)
 		*(float*) (obj + 0x10) = v[0];
 		*(float*) (obj + 0x14) = v[1];
 		*(float*) (obj + 0x18) = v[2];
-		pf[0] += v[0] * 39.37008f * *(float *)0x6660ec;
-		pf[1] += v[1] * 39.37008f * *(float *)0x6660ec;
-		pf[2] += v[2] * 39.37008f * *(float *)0x6660ec;
+		pf[0] += v[0] * 39.37008f * *(float *)PROJECTILE_TIME_STEP;
+		pf[1] += v[1] * 39.37008f * *(float *)PROJECTILE_TIME_STEP;
+		pf[2] += v[2] * 39.37008f * *(float *)PROJECTILE_TIME_STEP;
 		nx = ox;
 		ny = oy;
 		if (d3_TraceTerrainSegment(map, (float*) (obj + 0x30), pf, ox, oy, &nx, &ny) != 0 && *(unsigned int*) (obj + 0x64) > 0x32) {

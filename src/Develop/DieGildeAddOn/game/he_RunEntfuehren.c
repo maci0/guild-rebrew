@@ -34,7 +34,21 @@ void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, ch
 void __cdecl he_FreeAction(int);
 int __cdecl gm_HasActiveSpecialObject(char*, int);
 
-#if defined(REBREW_GOLDDE)
+/* Gold operands verified in the native kidnapping handler at 0x00560bf0. */
+#if defined(REBREW_GOLD)
+#define ENTFUEHREN_MOVE_TAG (0x62796c)
+#define ENTFUEHREN_CAPTURE_TAG (0x627958)
+#define ENTFUEHREN_SUCCESS_TAG (0x627944)
+#define ENTFUEHREN_VICTIM_TAG (0x627930)
+#define ENTFUEHREN_WITNESS_TAG (0x62791c)
+#define ENTFUEHREN_FAILURE_TAG (0x627908)
+#define ENTFUEHREN_PLAYER_ID_BASE (0x770b84)
+#define ENTFUEHREN_PLAYER_ID_END (0x7d5f84)
+#define g_6629c8 (*(double*) 0x5eb8a8)
+#define g_6653f8 (*(double*) 0x5ee150)
+#define g_6628cc (*(float*) 0x5eb7ac)
+#define flt_1_0 (*(float*) 0x5eb780)
+#elif defined(REBREW_GOLDDE)
 #define ENTFUEHREN_MOVE_TAG (0x650c2c)
 #define ENTFUEHREN_CAPTURE_TAG (0x650c18)
 #define ENTFUEHREN_SUCCESS_TAG (0x650c04)

@@ -1,9 +1,17 @@
-#if defined(REBREW_GOLDDE)
+/* Gold scan/time operands and cleanup field verified at 0x00564c50. */
+#if defined(REBREW_GOLD)
+#define HAUSBRAND_PLAYER_SCAN_END (0x7d6104)
+#define HAUSBRAND_CURRENT_TIME (0x770ae0)
+#define HAUSBRAND_VOICE_FIELD (0x20c)
+#elif defined(REBREW_GOLDDE)
 #define HAUSBRAND_PLAYER_SCAN_END (0x8022c4)
 #define HAUSBRAND_CURRENT_TIME (0x79cca0)
 #else
 #define HAUSBRAND_PLAYER_SCAN_END (0x85a224)
 #define HAUSBRAND_CURRENT_TIME (0x7f4c00)
+#endif
+#if !defined(REBREW_GOLD)
+#define HAUSBRAND_VOICE_FIELD (0x210)
 #endif
 
 #include "Develop/client_types.h"
@@ -61,6 +69,23 @@ int __cdecl evt_CallScriptFunction(int, int, int, int, int);
 char *__cdecl gm_FindNearestBuildingByKind(char *, int);
 void __cdecl cm_RequestChangePlayerHe(int, int, int);
 void __cdecl cm_RequestPlayAnimation(int, char *, int);
+
+/* Gold native pushes name these existing string views and lookup callee. */
+#if defined(REBREW_GOLD)
+#define g_6a2edc ((char*) 0x62418c)
+#define g_6a6ad0 ((char*) 0x627a80)
+#define g_6a6ae0 ((char*) 0x627a90)
+#define g_6a6af4 ((char*) 0x627aa4)
+#define g_6a6afc ((char*) 0x627aac)
+#define g_6a6b0c ((char*) 0x627abc)
+#define g_6a6b28 ((char*) 0x627ad8)
+#define g_6a6b38 ((char*) 0x627ae8)
+#define g_6a6b48 ((char*) 0x627af8)
+#define str_empty ((char*) 0x631090)
+#define str_dummy_TUER ((char*) 0x602834)
+char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+#define d3_FindSceneObject d3_FindSceneObjectGold
+#endif
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDE 0x00552fc0 */
@@ -307,7 +332,7 @@ inc_step:
 				evt_RequestScriptExit((char *)n);
 		}
 		if (e != 0 && *(int *)(e + 0x61) != 0 &&
-		    (n = *(int *)(*(int *)(e + 0x61) + 0x210)) != 0)
+		    (n = *(int *)(*(int *)(e + 0x61) + HAUSBRAND_VOICE_FIELD)) != 0)
 			d3snd_StopSourceVoiceSafe(n);
 		he_FreeAction(action);
 		break;

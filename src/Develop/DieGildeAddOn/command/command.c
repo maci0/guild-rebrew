@@ -4617,9 +4617,17 @@ int cut_NextCutsceneId = 1;
 char* __cdecl cut_AllocCutscene(void* src);
 
 /* ADDRESS: GOLDTL 0x004c9e20 */
+/* ADDRESS: GOLDDE 0x004b7600 */
 int __cdecl cm_ExAllocCutscene(int* obj, char* result)
 {
     extern unsigned short gm_LocalPlayerSlot;
+#if defined(REBREW_GOLDDE)
+#define cm_IncomingPacketData ((unsigned char*) 0xa94f00)
+#define nt_ClientSocket (*(int*) 0x1470ba0)
+#define gm_ClientModeFlags (*(unsigned char*) 0x71d8d0)
+#define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)
+#define gm_EntityIdField ((char*) 0x79cd44)
+#endif
     unsigned int payload[69];
     char* entry;
     int ret;
@@ -4653,6 +4661,13 @@ post_alloc:
 null_entry:
     ret = 1;
     goto post_alloc;
+#if defined(REBREW_GOLDDE)
+#undef cm_IncomingPacketData
+#undef nt_ClientSocket
+#undef gm_ClientModeFlags
+#undef gm_LocalPlayerSlot
+#undef gm_EntityIdField
+#endif
 }
 #endif
 

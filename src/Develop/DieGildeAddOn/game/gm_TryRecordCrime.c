@@ -27,8 +27,12 @@ typedef struct {
 #pragma pack()
 
 /* ADDRESS: GOLDTL 0x004f4f60 */
+/* ADDRESS: GOLDDE 0x004e1000 */
 int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
 {
+#if defined(REBREW_GOLDDE)
+#define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
+#endif
 	char rec[36];
 	CRIME_REPORT_MSG msg;
 	char* h1;
@@ -103,4 +107,7 @@ int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int lo
 	return cm_SendAddStraftat(&msg);
 fail:
 	return -1;
+#if defined(REBREW_GOLDDE)
+#undef gm_GameTime
+#endif
 }

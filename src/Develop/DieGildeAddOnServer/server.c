@@ -18,7 +18,7 @@ extern unsigned char g_host_flags; /* 0x101de464 */
 
 extern int g_list_head;
 extern unsigned int g_player_slot_field;
-int __stdcall ServerMainThread(void* lpThreadParameter);
+SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter);
 extern char s_Cant_set_SO_RCVBUF[];
 extern char s_Cant_set_SO_SNDBUF[];
 
@@ -281,6 +281,7 @@ int __cdecl Init(LPVOID param)
 
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x10008cf0 */
 void __cdecl Exit(void)
 {
 	if (!srv_ThreadHandle) {
@@ -290,8 +291,10 @@ void __cdecl Exit(void)
 	do {
 		Sleep(10);
 	} while (srv_ShutdownRequested);
+#if !defined(REBREW_SERVERDE)
 	TerminateThread(srv_ThreadHandle, 0);
 	CloseHandle(srv_ThreadHandle);
+#endif
 }
 #endif
 
@@ -300,7 +303,8 @@ void __cdecl Exit(void)
  * commands, advances simulation, and handles I/O. */
 
 #if defined(REBREW_SERVER)
-int __stdcall ServerMainThread(void* lpThreadParameter)
+/* ADDRESS: SERVERDE 0x10008d20 */
+SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 {
 	char* module_path;
 	char* ini_tail;
@@ -651,7 +655,11 @@ send_start_commands:
 	for (;;) {
 		if (*(int*) &srv_ShutdownRequested != 0) {
 			*(int*) &srv_ShutdownRequested = 0;
+#if defined(REBREW_SERVERDE)
+			return;
+#else
 			return 0;
+#endif
 		}
 
 		Sleep(0x1e);
@@ -799,7 +807,9 @@ send_start_commands:
 
 cleanup_and_exit:
 	srv_CleanupSockets();
+#if !defined(REBREW_SERVERDE)
 	return 0;
+#endif
 }
 #endif
 

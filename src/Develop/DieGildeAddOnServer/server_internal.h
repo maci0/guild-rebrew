@@ -5,7 +5,14 @@
 
 /* Server Core Lifecycle */
 extern int __cdecl srv_Init(int port);
-extern int __stdcall ServerMainThread(void* param);
+#if defined(REBREW_SERVERDE)
+#define SERVER_THREAD_RET void
+#define SERVER_THREAD_CC __cdecl
+#else
+#define SERVER_THREAD_RET int
+#define SERVER_THREAD_CC __stdcall
+#endif
+extern SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* param);
 
 /* Global Initialization */
 extern int __cdecl Init(void* param);

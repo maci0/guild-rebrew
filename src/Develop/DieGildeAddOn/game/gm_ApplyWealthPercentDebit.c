@@ -12,12 +12,17 @@ void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
 #define WEALTH_DEBIT_RANDOM_BASE 0x005eb8a8
 #define WEALTH_DEBIT_RATE 0x005ece60
 #define WEALTH_DEBIT_CURRENCY 0x006f1bc5
+#elif defined(REBREW_GOLDDE)
+#define WEALTH_DEBIT_RANDOM_BASE 0x006158e8
+#define WEALTH_DEBIT_RATE 0x00616fd8
+#define WEALTH_DEBIT_CURRENCY 0x0071d095
 #else
 #define WEALTH_DEBIT_RANDOM_BASE 0x006629c8
 #define WEALTH_DEBIT_RATE 0x006640e8
 #define WEALTH_DEBIT_CURRENCY 0x00773d75
 #endif
 
+/* ADDRESS: GOLDDE 0x004a5b10 */
 int __cdecl gm_ApplyWealthPercentDebit(void* noticeRequest)
 {
 	char buf[0x400];

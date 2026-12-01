@@ -34,9 +34,7 @@ char s_ls_tmp_1002d4fc[1] = "";
 int __cdecl d2_MeasureTextWidth(char* text, int font) { return 0; }
 
 /* Function stubs */
-void __cdecl amt_ResolveOfficeApplications(int a, int b, void* c)
-{
-}
+
 
 
 

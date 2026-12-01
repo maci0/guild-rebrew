@@ -40,6 +40,20 @@ void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+/* Gold hover/window accesses and state views verified at 0x005d4400. */
+#if defined(REBREW_GOLD)
+#define main_LoopFlags (*(int*) 0x760638)
+#define d2_HoveredWindow (*(int*) 0xf8aad0)
+#define NETWORK_MENU_HOVER_PARENT ((char*) g_00f8f080[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
+#define NETWORK_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
+#define g_14ce8d8 (*(int*) 0x1467398)
+#define g_14ac644 (*(int*) 0x14414e4)
+#define g_7e21a0 ((char*) 0x75e360)
+#else
+#define NETWORK_MENU_HOVER_PARENT (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
+#define NETWORK_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
+#endif
+
 /* ADDRESS: GOLDDE 0x005c1e90 */
 int __cdecl d2_RunLoadNetworkGameDialog(void)
 {
@@ -75,9 +89,7 @@ int __cdecl d2_RunLoadNetworkGameDialog(void)
 				if (items[i].used != 0 && items[i].slot != -1
 				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
 				        || (d2_HoveredWindow != -1
-				            && *(char**)&((D2_CONTROL_TL*)d2_Controls)
-				                   [((D2_WIN*)d2_Windows)[d2_HoveredWindow].slot].parent
-				                == (char*) &((D2_WIN*)d2_Windows)[items[i].slot]))) {
+				            && NETWORK_MENU_HOVER_PARENT == NETWORK_MENU_WINDOW(items[i].slot)))) {
 					goto found;
 				}
 			}

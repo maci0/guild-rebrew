@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLDDE)
+#define LAW_TARGET_SLOT_END (0x802140)
+#define LAW_TARGET_NAME_FORMAT (0x653824)
+#else
+#define LAW_TARGET_SLOT_END (0x85a0a0)
+#define LAW_TARGET_NAME_FORMAT (0x6a9680)
+#endif
+
 int __cdecl main_RunFrameLoop(void* handler, int screen_id);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Screen arm body for the "Gesetze\Auswahl2" dialog (laws selection).
@@ -81,10 +89,10 @@ int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
+int __cdecl d2_ShowTxt(int, int, char*, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
+void __cdecl d2_SetElementValue(int, ...);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_PositionControl(int, int, int);
 void __cdecl d2_ClearRadioGroup(int);
@@ -92,6 +100,7 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005cff20 */
+/* ADDRESS: GOLDDE 0x005b1930 */
 int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
                          void (__cdecl* cb)(int, int))
 {
@@ -150,7 +159,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 				n++;
 			}
 			h++;
-		} while ((int) h < 0x85a0a0);
+		} while ((int) h < LAW_TARGET_SLOT_END);
 	}
 	if ((type > 3 && type < 10) || (type > 10 && type < 15) || type == 16
 	    || (type > 17 && type < 23)) {
@@ -164,7 +173,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 				n++;
 			}
 			h++;
-		} while ((int) h < 0x85a0a0);
+		} while ((int) h < LAW_TARGET_SLOT_END);
 	}
 	dlg = (int) d2_LoadForm(0, 0, "Gesetze\\Auswahl2");
 	d2_SetOverlayAnimation(0, 0);
@@ -212,8 +221,8 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 					s->label = d2_AddElementToWindow(0x98, y + 1,
 					                        ((D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable)[s->id].f18c,
 					                        d2_CurrentWindowId);
-					io_FormatTextBuffer(text, 0x6a9680, s->id);
-					name = d2_EqualizeWindowButtonWidths(0x96 - (0xa0 - width) / 2,
+					io_FormatTextBuffer(text, LAW_TARGET_NAME_FORMAT, s->id);
+					name = d2_ShowTxt(0x96 - (0xa0 - width) / 2,
 					                    dy + y - 0x46, text, d2_CurrentWindowId);
 					s->name = name;
 					((D2_CONTROL_TL*) (d2_Controls))[name].value_06c = 1;
@@ -224,7 +233,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 					slider = d2_AddWindowValueGauge(0x8c, dy + y + 4, 0x40, 0, 0x64,
 					                      0x75, 0x442, d2_CurrentWindowId);
 					s->slider = slider;
-					d2_CreateGuiWindow(slider, 0, 0x64, progress);
+					d2_SetElementValue(slider, 0, 0x64, progress);
 					d2_SetElementEnabled(slider, 0);
 					d2_PositionControl(((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->x
 					                 - (((D2_CONTROL_TL*) (d2_Controls))[slider].width - width) / 2

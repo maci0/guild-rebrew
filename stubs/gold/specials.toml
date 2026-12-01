@@ -1307,3 +1307,21 @@ impl = ""
 
 [specials.init_SetPflanzenMap]
 impl = ""
+
+[specials.amt_ResolveOfficeApplications]
+impl = ""
+
+[specials.he_RunEntfuehren]
+impl = ""
+
+[specials.he_RunFireEvent]
+impl = ""
+
+[specials.he_RunHausbrand]
+impl = ""
+
+[specials.he_StartHausbrand]
+impl = ""
+
+[specials.he_UpdateErnten]
+impl = ""

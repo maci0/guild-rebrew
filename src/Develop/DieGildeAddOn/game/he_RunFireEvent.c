@@ -1,4 +1,8 @@
-#if defined(REBREW_GOLDDE)
+/* Native Gold fire-event sound operands at 0x005647b9/0x00564a6d. */
+#if defined(REBREW_GOLD)
+#define FIRE_EVENT_START_SOUND (0x627a70)
+#define FIRE_EVENT_STOP_SOUND (0x627a64)
+#elif defined(REBREW_GOLDDE)
 #define FIRE_EVENT_START_SOUND (0x650d30)
 #define FIRE_EVENT_STOP_SOUND (0x650d24)
 #else

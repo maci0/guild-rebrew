@@ -25,6 +25,7 @@ void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x005d6540 */
+/* ADDRESS: GOLDDE 0x005b7da0 */
 int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
 {
 	int rec[9];

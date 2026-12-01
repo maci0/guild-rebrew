@@ -92,9 +92,7 @@ void __cdecl he_RunEinbruch(void)
 {
 }
 
-void __cdecl he_RunEntfuehren(void)
-{
-}
+
 
 void __cdecl he_RunEntfuehrungHostage(void)
 {
@@ -108,9 +106,7 @@ void __cdecl he_RunEventMessagebox(void)
 {
 }
 
-void __cdecl he_RunFireEvent(void)
-{
-}
+
 
 void __cdecl he_RunGebSpionage(void)
 {
@@ -128,9 +124,7 @@ void __cdecl he_RunGetier(void)
 {
 }
 
-void __cdecl he_RunHausbrand(void)
-{
-}
+
 
 void __cdecl he_RunHireMasterJob(void)
 {
@@ -242,9 +236,7 @@ void __cdecl he_StartGebaeudeReparieren(void)
 {
 }
 
-void __cdecl he_StartHausbrand(void)
-{
-}
+
 
 void __cdecl he_StartHireWorkerJob(void)
 {
@@ -272,7 +264,5 @@ void __cdecl he_StartWorkerStealAction(void)
 {
 }
 
-void __cdecl he_UpdateErnten(void)
-{
-}
+
 

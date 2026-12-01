@@ -17,6 +17,25 @@ int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyElement(int);
 
+/* Gold native bitmap-index/argument/state operands at 0x005d4610. */
+#if defined(REBREW_GOLD)
+#define SLOT_INPUT_BILD_INDEX(h) (g_00f8f080[h].bild_offset)
+#define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
+#define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
+#define d2_FontHeight (*(int*) 0xf8f084)
+#define main_LoopFlags (*(int*) 0x760638)
+#define io_LastKeyScancode (*(char*) 0x1468410)
+#define tp_d2_SelectedControl (*(int*) 0x6ed9dc)
+void __cdecl d2_AssignElementFont(int, int);
+void __cdecl d2_DestroyGuiElement(int);
+#define d2_SetElementFont d2_AssignElementFont
+#define d2_DestroyElement d2_DestroyGuiElement
+#else
+#define SLOT_INPUT_BILD_INDEX(h) (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_088))
+#define SLOT_INPUT_ARG1 g_102d150
+#define SLOT_INPUT_ARG2 g_102d29c
+#endif
+
 /* ADDRESS: GOLDDE 0x005c20a0 */
 int __cdecl d2_EditSlotTextInput(int a, int b, char* text)
 {
@@ -28,8 +47,8 @@ int __cdecl d2_EditSlotTextInput(int a, int b, char* text)
 	d2_SetElementFont(h, 0x53);
 	d2_SetElementValue(h, text);
 	d2_SelectControl(h);
-	*(int*) (g_102d150 + *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_088)) * 0x160) = 0x80;
-	*(int*) (g_102d29c + *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_088)) * 0x160) = 0x110;
+	*(int*) (SLOT_INPUT_ARG1 + SLOT_INPUT_BILD_INDEX(h) * 0x160) = 0x80;
+	*(int*) (SLOT_INPUT_ARG2 + SLOT_INPUT_BILD_INDEX(h) * 0x160) = 0x110;
 	d2_SetBildArgument(h, 0x1f);
 	while (main_RunFrameLoop(d2_EditSlotTextInput, main_LoopFlags) != 0) {
 		if ((*(unsigned char*)&io_LastKeyScancode) == 0x1c) {

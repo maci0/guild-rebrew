@@ -42,6 +42,19 @@ void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
+#if defined(REBREW_GOLD)
+#define d2_Controls ((char*) g_00f8f080)
+#define LOAD_MENU_HOVER_PARENT ((char*) ((GuiEnt*) d2_Controls)[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
+#define LOAD_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
+#define g_14ce8d8 (*(int*) 0x1467398)
+#define g_14ac644 (*(int*) 0x14414e4)
+#define g_7e21a0 ((char*) 0x75e360)
+#else
+#define LOAD_MENU_HOVER_PARENT (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
+#define LOAD_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
+#endif
+
 /* ADDRESS: GOLDDE 0x005c1c60 */
 int __cdecl d2_ShowLoadGameMenu(void)
 {
@@ -78,9 +91,7 @@ int __cdecl d2_ShowLoadGameMenu(void)
 				if (items[i].used != 0 && items[i].slot != -1
 				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
 				        || (d2_HoveredWindow != -1
-				            && *(char**) (&((D2_CONTROL_TL*) d2_Controls)
-				                   [((D2_WIN*)d2_Windows)[d2_HoveredWindow].slot].parent)
-				                == (char*) &((D2_WIN*)d2_Windows)[items[i].slot]))) {
+				            && LOAD_MENU_HOVER_PARENT == LOAD_MENU_WINDOW(items[i].slot)))) {
 					goto found;
 				}
 			}
