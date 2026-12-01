@@ -32,7 +32,7 @@ A score, rename or comment edit earns no verdict; reverify changed inputs.
 Probe in scratch, preserve known matches, and verify every affected target before
 adopting a source, declaration or compiler change.
 
-## 7. The Snowball Effect (Iterative Enrichment)
+## 7. Reuse Verified Evidence
 
 Start with well-supported, tractable work. Feed verified names, types, calls and
 library identities back into the canonical catalog.
@@ -43,7 +43,7 @@ BinSync carries native names, signatures, comments, locals, globals and types.
 Rebrew owns statuses, flags, blockers and verification. Preview/failure must not
 advance a shared baseline; remote deletions require explicit resolution.
 
-## 9. RAG over Hallucination
+## 9. Use Native Evidence
 
 Retrieve addresses, offsets, conventions and ownership from native evidence and
 canonical inputs. Derived coverage and declarations are not evidence owners.
@@ -53,7 +53,7 @@ canonical inputs. Derived coverage and declarations are not evidence owners.
 Use generated code as a hypothesis. Native review, compiler comparisons and
 bounded matching tools decide whether it holds.
 
-## 11. Tiered Context Budgets
+## 11. Start with Direct Dependencies
 
 Prioritize referenced types, callee contracts and direct native evidence over
 distant context. Retrieve more when a concrete question requires it.
@@ -87,7 +87,7 @@ actual comparison results, never the search budget or a proposed source shape.
 
 ## 17. Source / Metadata Separation
 
-Locked writers own function/data/source/type stores. Registration preserves
+Locked writers own the function, data, type, and library stores. Registration preserves
 existing evidence; edit stamps, external origins, verification and caches remain
 separate. Never hand-edit managed stores or put STATUS in C.
 
