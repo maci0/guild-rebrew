@@ -9,6 +9,17 @@ extern double g_6629c8;
 
 void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
+#if defined(REBREW_GOLD)
+/* Native Gold camera, viewport and unit-float loads. */
+#define d3_ActiveCamera (*(char**)0xfc2dec)
+#define g_1042570 (*(int*)0xfc2930)
+#define g_1042574 (*(int*)0xfc2934)
+#define d3_ViewportRight (*(int*)0xfc2938)
+#define d3_ViewportBottom (*(int*)0xfc293c)
+extern float flt_1;
+#define flt_1_0 flt_1
+#endif
+
 typedef struct {
 	int count;		/* +0x00 */
 	char pad04[0x34];	/* +0x04 */

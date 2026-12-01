@@ -9,12 +9,12 @@
 /* Global variable stubs */
 #include <time.h>
 
-int DropObject = 0;
-int DropObjectLeft = 0;
-int GetUp = 0;
-int SitDown = 0;
 
-int TakeObjectLeft = 0;
+
+
+
+
+
 
 
 

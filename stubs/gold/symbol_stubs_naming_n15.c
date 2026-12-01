@@ -11,9 +11,7 @@
 
 
 /* Function stubs */
-void __cdecl ch_EnsureCharacterMeshes(char* a)
-{
-}
+
 
 void __cdecl d3_ClearSceneState(void)
 {

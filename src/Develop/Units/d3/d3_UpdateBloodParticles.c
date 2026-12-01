@@ -32,14 +32,21 @@ typedef struct
 {
     unsigned char pad00[0x28];
     PARTICLE *items;
+#if defined(REBREW_GOLD)
+    unsigned char pad2c[0xd0 - 0x2c];
+    int count;
+    unsigned char padd4[0xe4 - 0xd4];
+#else
     unsigned char pad2c[0xd8 - 0x2c];
     int count;
     unsigned char pade0[0xe4 - 0xdc];
+#endif
     int xE4;
 } PARTICLE_CTX;
 
 /* ADDRESS: GOLDTL 0x0040f9d0 */
 /* ADDRESS: GOLDDE 0x0040e7d0 */
+/* ADDRESS: GOLD 0x0040eac0 */
 void __cdecl d3_UpdateBloodParticles(PARTICLE_CTX *ctx, int arg)
 {
     int i;

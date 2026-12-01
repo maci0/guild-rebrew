@@ -16,7 +16,11 @@ typedef struct {
 	int q;
 	int pad1;
 	char* particles;
+#if defined(REBREW_GOLD)
+	char pad2[0xa4];
+#else
 	char pad2[0xac];
+#endif
 	int count;
 } Explosion417d00;
 

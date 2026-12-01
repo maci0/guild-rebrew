@@ -31,8 +31,10 @@ extern int* d3_CurrentFloor;
 extern char* d3_ActiveCamera;
 extern unsigned char d3snd_AmbientEnabled;
 extern float* d3snd_ProbeSinTable;
+#if !defined(REBREW_GOLD)
 char* d3sndw_SlotWaterIds = 0;
 char* d3sndw_SlotStates = 0;
+#endif
 extern unsigned short g_6b5d18;
 extern int d3_ActiveScene;
 extern int g_6b5dcc;
@@ -56,14 +58,54 @@ unsigned char __cdecl d3_GetFloorHeight(int* world, float* pos, unsigned int fla
 int __cdecl d3_GetFloorWaterType(int* world, int x, int y);
 float* __stdcall D3DXMatrixTranspose(float* matrix, const float* camera);
 void __cdecl d3_NormalizeVector(float* v);
+#if defined(REBREW_GOLD)
+unsigned int __cdecl d3snd_AcquireAmbientVoice(int id, int* which);
+#else
 char* __cdecl d3snd_AcquireAmbientVoice(int id, int* which);
+#endif
 char* __cdecl sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
 void __cdecl sb_StopVoice(int* handle, int fade);
 void __cdecl sb_SetVoicePan(int* handle, int value);
 int __cdecl sb_SetVoiceVolume(int* handle, int value);
+#if defined(REBREW_GOLD)
+void __cdecl d3snd_SetVoiceFlag0x10(int* handle, int on);
+#else
 void __cdecl d3snd_SetVoiceFlag0x10(char* handle, int on);
+#endif
 void __cdecl d3snd_PlaySource(char* voice, int a2, int vol, int pan);
 void* __cdecl d3snd_GetObjectVoiceStatus(char* voice);
+
+#if defined(REBREW_GOLD)
+/* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
+#define d3_CurrentFloor (*(int**)0x633738)
+#define d3_ActiveCamera (*(char**)0xfc2dec)
+#define d3snd_AmbientEnabled (*(unsigned char*)0x6f0b60)
+#define d3snd_ProbeSinTable (*(float**)0x631134)
+#define d3sndw_SlotWaterIds (*(char**)0x631138)
+#define d3sndw_SlotStates (*(char**)0x63113c)
+#define g_6b5d18 (*(unsigned short*)0x631140)
+#define d3_ActiveScene (*(int*)0x5fb5b0)
+#define g_6b5dcc (*(int*)0x6311f4)
+#define g_6b5d54 (*(int*)0x63117c)
+#define g_6b5da8 (*(int*)0x6311d0)
+#define g_6b5dc8 (*(int*)0x6311f0)
+extern float flt_1;
+#define flt_1_0 flt_1
+#define g_662a80 (*(float*)0x5eb960)
+#define g_662b60 (*(float*)0x5eba30)
+#define d3_TwoPi (*(float*)0x5eb7a8)
+#define d3_UnitAxisVectors ((float*)0x5ebb74)
+#define flt_677688 (*(float*)0x5f38a8)
+#define flt_677684 ((float*)0x5f38a4)
+#define int_67769c ((int*)0x5f38bc)
+#define str_6776b8 ((char*)0x5f38d8)
+#define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
+void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
+#define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*)(src), (int*)(dst))
+#define d3snd_SetVoiceFlag0x10(handle, on) d3snd_SetVoiceFlag0x10((int*)(handle), on)
+#else
+#define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x7da0
+#endif
 
 /* ADDRESS: GOLDTL 0x00419990 */
 /* ADDRESS: GOLDDE 0x004176d0 */
@@ -132,7 +174,7 @@ void __cdecl d3snd_UpdateAmbientSources(void)
 	if (run < 0) {
 		goto fill_one;
 	}
-	cell = *(int*) ((char*) d3_CurrentFloor + 0x7da0);
+	cell = *(int*) ((char*) d3_CurrentFloor + D3_AMBIENT_TERRAIN_CELLS_OFFSET);
 	id = *(int*) ((char*) cell + run * 344 + 0x154);
 	if (id <= 3 && id != 0) {
 		entries[0].id = id;
@@ -162,7 +204,7 @@ fill_one:
 				if (d3_GetFloorHeight(d3_CurrentFloor, pos, 0, &raw_x, &raw_y, &height)) {
 					run = d3_GetFloorWaterType(d3_CurrentFloor, raw_x, raw_y);
 					if (run >= 0) {
-						cell = *(int*) ((char*) d3_CurrentFloor + 0x7da0);
+						cell = *(int*) ((char*) d3_CurrentFloor + D3_AMBIENT_TERRAIN_CELLS_OFFSET);
 						((int*) d3sndw_SlotWaterIds)[slot] = *(int*) ((char*) cell + run * 344 + 0x154);
 					} else {
 						((int*) d3sndw_SlotWaterIds)[slot] = 0;

@@ -6,8 +6,14 @@ char* __cdecl StripPathAndExt(char* path);
 
 /* ADDRESS: GOLDTL 0x0040ed40 */
 /* ADDRESS: GOLDDE 0x0040db40 */
+/* ADDRESS: GOLD 0x0040de30 */
 int __cdecl AttachAnim(char** character, char** animation, int* kind)
 {
+#if defined(REBREW_GOLD)
+#define ATTACH_ANIM_SLOTS 0x178
+#else
+#define ATTACH_ANIM_SLOTS 0x484
+#endif
 	D3_ANIMATION_OPTIONS options;
 	char path[256];
 	char name[256];
@@ -21,7 +27,7 @@ int __cdecl AttachAnim(char** character, char** animation, int* kind)
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) AttachAnim) {
 		draw = *(char**) (object + 0x1ec);
 		i = 0;
-		slot = (char**) (draw + 0x484);
+		slot = (char**) (draw + ATTACH_ANIM_SLOTS);
 		for (; i < 3; i++, slot = (char**) ((char*) slot + 0x7c)) {
 			if (*slot != 0) {
 				*(void**) (evt_CurrentScript + 0xc60) = (void*) AttachAnim;
@@ -57,4 +63,5 @@ int __cdecl AttachAnim(char** character, char** animation, int* kind)
 		*(void**) (evt_CurrentScript + 0xc60) = (void*) AttachAnim;
 	}
 	return 0;
+#undef ATTACH_ANIM_SLOTS
 }

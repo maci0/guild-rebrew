@@ -3,6 +3,15 @@
 
 void __cdecl d3_NormalizeVector(float *v);
 
+/* Native Gold emitter count/color precede the add-on fields by eight bytes. */
+#if defined(REBREW_GOLD)
+#define D3_PARTICLE_COUNT_OFFSET 0xd0
+#define D3_PARTICLE_COLOR_OFFSET 0xc8
+#else
+#define D3_PARTICLE_COUNT_OFFSET 0xd8
+#define D3_PARTICLE_COLOR_OFFSET 0xd0
+#endif
+
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -29,7 +38,7 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
             (2.0f * *(float *)(P + 0xc) + *(float *)(P + 4));
     E = *(unsigned char **)(P + 0x28);
 
-    for (i = 0; i < *(int *)(P + 0xd8); i++, E += 0x54) {
+    for (i = 0; i < *(int *)(P + D3_PARTICLE_COUNT_OFFSET); i++, E += 0x54) {
         if ((*(unsigned *)(P + 0x20) & 1u) == 0 &&
             ((*(unsigned char *)(E + 0x51) & 1u) != 0 ||
              (unsigned)spawned >= *(unsigned *)(P + 0x24))) {
@@ -113,7 +122,7 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
         *(float *)(E + 4) *= ratio;
         *(float *)(E + 8) *= ratio;
         *(float *)(E + 0x10) = 255.0f;
-        *(int *)(E + 0x4c) = *(int *)(P + 0xd0);
+        *(int *)(E + 0x4c) = *(int *)(P + D3_PARTICLE_COLOR_OFFSET);
         *(int *)(E + 0x48) = *(int *)(P + 0xe4);
         *(int *)(E + 0x30) = pos;
         *(unsigned char *)(E + 0x51) |= 1u;

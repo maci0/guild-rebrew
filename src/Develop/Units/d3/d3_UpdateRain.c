@@ -5,6 +5,16 @@ extern char* d3_ActiveCamera;
 
 void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
+#if defined(REBREW_GOLD)
+/* Native Gold camera and viewport views; particle and matrix layouts agree. */
+#define d3_ActiveCamera (*(char**)0xfc2dec)
+#define g_1042570 (*(int*)0xfc2930)
+#define g_1042574 (*(int*)0xfc2934)
+#define d3_ViewportRight (*(int*)0xfc2938)
+#define d3_ViewportBottom (*(int*)0xfc293c)
+#endif
+
+
 /* SIZE 0x5c */
 typedef struct {
 	int count;		/* +0x00 */

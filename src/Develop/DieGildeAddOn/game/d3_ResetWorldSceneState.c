@@ -71,7 +71,7 @@ int __cdecl gm_GetSeason(char*);
 void __cdecl d3_SetNodePosition(Camera*, char*);
 void __cdecl d3_SetObjectRotation(Camera*, char*);
 int __cdecl d3_GetContextIndex(int);
-void __cdecl ch_EnsureCharacterMeshes(Obj*);
+void __cdecl ch_EnsureCharacterMeshes(char*);
 void __cdecl ch_SetVisible(Obj*, int);
 void __cdecl d3_UpdateEntityTextureVariant(Entity*);
 void __cdecl d3_TraverseSceneObjects(Scene*, int, int, void (__cdecl*)(void));
@@ -107,7 +107,7 @@ void __cdecl d3_ResetWorldSceneState(void)
 		if (((Entity*)gm_EntitySlotTable)[i].obj != 0 && d3_GetContextIndex(((Entity*)gm_EntitySlotTable)[i].obj->model) == 0 && ((Entity*)gm_EntitySlotTable)[i].obj->owner == -1) {
 			if (((Entity*)gm_EntitySlotTable)[i].obj->body->visible == 0
 				|| (((Entity*)gm_EntitySlotTable)[i].obj->rider != 0 && ((Entity*)gm_EntitySlotTable)[i].obj->rider->visible == 0)) {
-				ch_EnsureCharacterMeshes(((Entity*)gm_EntitySlotTable)[i].obj);
+				ch_EnsureCharacterMeshes((char*) ((Entity*)gm_EntitySlotTable)[i].obj);
 			}
 			ch_SetVisible(((Entity*)gm_EntitySlotTable)[i].obj, 1);
 			d3_UpdateEntityTextureVariant(&((Entity*)gm_EntitySlotTable)[i]);

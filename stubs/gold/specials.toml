@@ -1382,3 +1382,21 @@ impl = ""
 
 [specials.WalkToDummyVerified]
 impl = ""
+
+[specials.ch_EnsureCharacterMeshes]
+impl = ""
+
+[specials.DropObject]
+impl = ""
+
+[specials.DropObjectLeft]
+impl = ""
+
+[specials.GetUp]
+impl = ""
+
+[specials.SitDown]
+impl = ""
+
+[specials.TakeObjectLeft]
+impl = ""

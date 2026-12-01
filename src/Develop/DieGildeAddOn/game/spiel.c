@@ -3540,7 +3540,7 @@ void __cdecl hp_AddProdSetting(Estate*);
 void __cdecl gm_UpdateResidenceOwnerDecor(Estate*);
 Figure* __cdecl gm_FindBuildingOwner(Estate*);
 int __cdecl d3_GetContextIndex(int);
-void __cdecl ch_EnsureCharacterMeshes(Model*);
+void __cdecl ch_EnsureCharacterMeshes(char*);
 void __cdecl d3_DestroyEntityWimpelNodes(char* e);
 void __cdecl d3_CreateEntityFlagPennant(Estate*);
 
@@ -3628,7 +3628,7 @@ void __cdecl gm_AssignBuildingOwner(Estate* building, unsigned short owner, int 
 			}
 			d3_SelectSceneContext(d3_GetContextIndex(model->res), 1);
 			if (model->body->visible == 0) {
-				ch_EnsureCharacterMeshes(model);
+				ch_EnsureCharacterMeshes((char*) model);
 			}
 			SelectTextureSet((D3_OBJECT*)*model->parts, (void*)(*model->parts)->visible, (unsigned char)sc, 1);
 			d3_SelectSceneContext(saved, 1);

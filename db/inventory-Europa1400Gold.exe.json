@@ -1474,8 +1474,31 @@
   },
   {
     "va": 4250016,
-    "size": 176,
-    "name": "fcn.0040d9a0"
+    "size": 112,
+    "name": "fcn.0040d9a0",
+    "extent_history": [
+      {
+        "old_size": 176,
+        "new_size": 112,
+        "reason": "Gold inventory 0x40d9a0 (176 bytes) held two functions: CreateObjectGroupAtDummy ends with add esp,0x1c; ret at 0x40da0f, and a second function starts at 0x40da10 (mov eax,[esp+4]; calls d3_DestroyObject 0x447190 or logs a DestroyObject error) and returns at 0x40da48, followed by 7 NOPs to 0x40da50 (rebrew binary asm show). Split into 0x40d9a0=112 and 0x40da10=64.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:02:51.598821+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4250128,
+    "size": 64,
+    "name": "fcn.0040da10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 64,
+        "reason": "Gold inventory 0x40d9a0 (176 bytes) held two functions: CreateObjectGroupAtDummy ends with add esp,0x1c; ret at 0x40da0f, and a second function starts at 0x40da10 (mov eax,[esp+4]; calls d3_DestroyObject 0x447190 or logs a DestroyObject error) and returns at 0x40da48, followed by 7 NOPs to 0x40da50 (rebrew binary asm show). Split into 0x40d9a0=112 and 0x40da10=64.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:02:51.598821+00:00"
+      }
+    ]
   },
   {
     "va": 4250192,
@@ -1590,8 +1613,31 @@
   },
   {
     "va": 4251184,
-    "size": 688,
-    "name": "fcn.0040de30"
+    "size": 400,
+    "name": "fcn.0040de30",
+    "extent_history": [
+      {
+        "old_size": 688,
+        "new_size": 400,
+        "reason": "Gold inventory 0x40de30 (688 bytes) held two functions: AttachAnim ends with ret at 0x40dfbd plus 2 NOPs, and a second function starts at 0x40dfc0 (mov eax,[esp+4]; mov ecx,[esp+8]; sub esp,0x20c) and returns at 0x40e0d2, NOPs to the existing AttachAnimLooped at 0x40e0e0 (rebrew binary asm show). Split into 0x40de30=400 and 0x40dfc0=288.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:16:57.115916+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4251584,
+    "size": 288,
+    "name": "fcn.0040dfc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 288,
+        "reason": "Gold inventory 0x40de30 (688 bytes) held two functions: AttachAnim ends with ret at 0x40dfbd plus 2 NOPs, and a second function starts at 0x40dfc0 (mov eax,[esp+4]; mov ecx,[esp+8]; sub esp,0x20c) and returns at 0x40e0d2, NOPs to the existing AttachAnimLooped at 0x40e0e0 (rebrew binary asm show). Split into 0x40de30=400 and 0x40dfc0=288.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:16:57.115916+00:00"
+      }
+    ]
   },
   {
     "va": 4251872,
@@ -1649,13 +1695,101 @@
   },
   {
     "va": 4253712,
-    "size": 688,
-    "name": "fcn.0040e810"
+    "size": 160,
+    "name": "fcn.0040e810",
+    "extent_history": [
+      {
+        "old_size": 688,
+        "new_size": 160,
+        "reason": "Gold inventory 0x40e810 (688 bytes) held five functions, each checked with rebrew binary asm show: NewCameraFlight ret at 0x40e8ad + 2 NOPs; 0x40e8b0 (mov eax,[0x6332dc]; sub esp,0x14) ret at 0x40e9ff; 0x40ea00 (mov eax,[0x6332dc]) ret at 0x40ea8e + NOP; 0x40ea90 tail jmp d3_CreateRain 0x413b30 at 0x40ea9a + NOP; 0x40eaa0 ret at 0x40eab1, NOPs to the next function at 0x40eac0.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:24:18.352596+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4253872,
+    "size": 336,
+    "name": "fcn.0040e8b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 336,
+        "reason": "Gold inventory 0x40e810 (688 bytes) held five functions, each checked with rebrew binary asm show: NewCameraFlight ret at 0x40e8ad + 2 NOPs; 0x40e8b0 (mov eax,[0x6332dc]; sub esp,0x14) ret at 0x40e9ff; 0x40ea00 (mov eax,[0x6332dc]) ret at 0x40ea8e + NOP; 0x40ea90 tail jmp d3_CreateRain 0x413b30 at 0x40ea9a + NOP; 0x40eaa0 ret at 0x40eab1, NOPs to the next function at 0x40eac0.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:24:18.352596+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4254208,
+    "size": 144,
+    "name": "fcn.0040ea00",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 144,
+        "reason": "Gold inventory 0x40e810 (688 bytes) held five functions, each checked with rebrew binary asm show: NewCameraFlight ret at 0x40e8ad + 2 NOPs; 0x40e8b0 (mov eax,[0x6332dc]; sub esp,0x14) ret at 0x40e9ff; 0x40ea00 (mov eax,[0x6332dc]) ret at 0x40ea8e + NOP; 0x40ea90 tail jmp d3_CreateRain 0x413b30 at 0x40ea9a + NOP; 0x40eaa0 ret at 0x40eab1, NOPs to the next function at 0x40eac0.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:24:18.352596+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4254352,
+    "size": 16,
+    "name": "fcn.0040ea90",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "Gold inventory 0x40e810 (688 bytes) held five functions, each checked with rebrew binary asm show: NewCameraFlight ret at 0x40e8ad + 2 NOPs; 0x40e8b0 (mov eax,[0x6332dc]; sub esp,0x14) ret at 0x40e9ff; 0x40ea00 (mov eax,[0x6332dc]) ret at 0x40ea8e + NOP; 0x40ea90 tail jmp d3_CreateRain 0x413b30 at 0x40ea9a + NOP; 0x40eaa0 ret at 0x40eab1, NOPs to the next function at 0x40eac0.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:24:18.352596+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4254368,
+    "size": 32,
+    "name": "fcn.0040eaa0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 32,
+        "reason": "Gold inventory 0x40e810 (688 bytes) held five functions, each checked with rebrew binary asm show: NewCameraFlight ret at 0x40e8ad + 2 NOPs; 0x40e8b0 (mov eax,[0x6332dc]; sub esp,0x14) ret at 0x40e9ff; 0x40ea00 (mov eax,[0x6332dc]) ret at 0x40ea8e + NOP; 0x40ea90 tail jmp d3_CreateRain 0x413b30 at 0x40ea9a + NOP; 0x40eaa0 ret at 0x40eab1, NOPs to the next function at 0x40eac0.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:24:18.352596+00:00"
+      }
+    ]
   },
   {
     "va": 4254400,
-    "size": 768,
-    "name": "fcn.0040eac0"
+    "size": 432,
+    "name": "fcn.0040eac0",
+    "extent_history": [
+      {
+        "old_size": 768,
+        "new_size": 432,
+        "reason": "Gold inventory 0x40eac0 (768 bytes) held two functions: a callback ending with ret at 0x40ec6d + 2 NOPs, and 0x40ec70 (push ecx; push ebx; xor ebx,ebx; passes 0x40eac0 as callback to 0x455820) ending with pop ecx; ret at 0x40edb7, NOPs to the next function at 0x40edc0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:28:56.536799+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4254832,
+    "size": 336,
+    "name": "fcn.0040ec70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 336,
+        "reason": "Gold inventory 0x40eac0 (768 bytes) held two functions: a callback ending with ret at 0x40ec6d + 2 NOPs, and 0x40ec70 (push ecx; push ebx; xor ebx,ebx; passes 0x40eac0 as callback to 0x455820) ending with pop ecx; ret at 0x40edb7, NOPs to the next function at 0x40edc0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:28:56.536799+00:00"
+      }
+    ]
   },
   {
     "va": 4255168,
@@ -1769,8 +1903,45 @@
   },
   {
     "va": 4256656,
-    "size": 352,
-    "name": "fcn.0040f390"
+    "size": 112,
+    "name": "fcn.0040f390",
+    "extent_history": [
+      {
+        "old_size": 352,
+        "new_size": 112,
+        "reason": "Gold inventory 0x40f390 (352 bytes) held three emitter callbacks, each ending pop esi; ret (0x40f3fd, 0x40f46d, 0x40f4e9) with NOP padding, the next two starting mov eax,[esp+4] at 0x40f400 and 0x40f470, next function at 0x40f4f0 (rebrew binary asm show); 0x40fe2e registers the first.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:40:02.050889+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4256768,
+    "size": 112,
+    "name": "fcn.0040f400",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 112,
+        "reason": "Gold inventory 0x40f390 (352 bytes) held three emitter callbacks, each ending pop esi; ret (0x40f3fd, 0x40f46d, 0x40f4e9) with NOP padding, the next two starting mov eax,[esp+4] at 0x40f400 and 0x40f470, next function at 0x40f4f0 (rebrew binary asm show); 0x40fe2e registers the first.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:40:02.050889+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4256880,
+    "size": 128,
+    "name": "fcn.0040f470",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 128,
+        "reason": "Gold inventory 0x40f390 (352 bytes) held three emitter callbacks, each ending pop esi; ret (0x40f3fd, 0x40f46d, 0x40f4e9) with NOP padding, the next two starting mov eax,[esp+4] at 0x40f400 and 0x40f470, next function at 0x40f4f0 (rebrew binary asm show); 0x40fe2e registers the first.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T13:40:02.050889+00:00"
+      }
+    ]
   },
   {
     "va": 4257008,

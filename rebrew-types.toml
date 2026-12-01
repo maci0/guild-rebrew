@@ -1198,3 +1198,22 @@ context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types.entity_defect_word.GOLDDE.offsets]
+
+[types."d3.flight_keyframe".GOLD]
+file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
+symbol = "D3_FLIGHT_KEYFRAME"
+size = 88
+native_size = 88
+extent = "stride"
+evidence = "Gold413a46/413a8a advance frame rotation pointer by0x58,413a59 addresses position4 and413a79 writes prior duration0. Gold413960 allocates/zeros64 frames1600B; unobserved tail20..57 is a byte view. Private Gold C recovery preserves existing other-target implementation."
+cflags = "/O2 /Gd"
+source_hash = "754209d23abc912db1f9574852b2e98cc00932e7feed5d67c45b17cb2053251f"
+headers_hash = "c60454144847c5b2281567fed502a6a64a6ab3bb32dc62fc25a88f314a6b8ee7"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3.flight_keyframe".GOLD.offsets]
+duration = 0
+position = 4
+rotation = 20
+unknown_20 = 32

@@ -27,8 +27,11 @@ void* __cdecl m_alloc(int size, const char* tag);
 void __cdecl m_FreeTracked(void* p);
 int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
+#if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
+#endif
 
+/* ADDRESS: GOLD 0x004014d0 */
 /* ADDRESS: GOLDTL 0x00401650 */
 /* ADDRESS: GOLDDE 0x004014d0 */
 char __cdecl vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
@@ -190,6 +193,11 @@ read_pixels:
 		rowA = pixels;
 		rowB = pixels + (abs(bih.biHeight) - 1) * bpr;
 		while (n > 0) {
+#if defined(REBREW_GOLD)
+            memcpy(tmp, rowA, bpr);
+            memcpy(rowA, rowB, bpr);
+            memcpy(rowB, tmp, bpr);
+#else
             __asm {
                 mov edi, tmp
                 mov esi, rowA
@@ -241,6 +249,7 @@ read_pixels:
                 add ecx, ebx
                 rep movsb
             }
+#endif
 			rowA += bpr;
 			rowB -= bpr;
 			n--;

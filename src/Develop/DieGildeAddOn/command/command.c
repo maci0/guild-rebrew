@@ -2220,8 +2220,8 @@ int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 	return 0;
 }
 #endif
-
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVERDE 0x1000c810 */
 int __cdecl cm_ExChangePlayerIdentity(int cmd, char* result)
 {
 	int impl_result;
