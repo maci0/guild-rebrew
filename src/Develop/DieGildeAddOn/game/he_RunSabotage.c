@@ -16,6 +16,7 @@ extern char g_6a6538[];
 extern char ch_PickupAnimName[];
 extern char g_677640[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 void *__cdecl gm_GetEntityTableEntry(void *);
@@ -26,7 +27,6 @@ int __cdecl ch_StartMovement(int, int, int, int, int, char *);
 void *__cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_AddTime(void *, int, int, int);
 int __cdecl he_DetectNearbyPatrolAction(void *);
-void __cdecl cm_RequestPlayAnimation(int, char *, int);
 int __cdecl gm_TryRecordCrime(int, int, int, int, int);
 int __cdecl gm_CompareGameTime(void *, int *);
 float __cdecl gm_CalcSkillDuelScore(void *, void *, int);

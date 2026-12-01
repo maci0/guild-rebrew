@@ -14,7 +14,6 @@ typedef struct {
 } Entry;
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-CH_ACTION* __cdecl ch_NewAction(char* e);
 
 
 

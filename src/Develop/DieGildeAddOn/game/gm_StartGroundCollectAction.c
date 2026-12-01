@@ -9,9 +9,9 @@ extern blk24 ch_PickupAnimName;
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 char* __cdecl d3_FindSceneObject(int, int, int, int*);
 char* __cdecl ch_CreateQueuedAction(int, void*, int, int, int);
-void __cdecl cut_CollectGroundItem(void);
 
 /* ADDRESS: GOLD 0x004d7000 */
 /* ADDRESS: GOLDDE 0x004c5350 */

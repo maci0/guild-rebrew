@@ -2,8 +2,8 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
-unsigned int __cdecl gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2, float lo, float hi, unsigned short* out);
 
 /* ADDRESS: GOLDDE 0x005b4140 */
 void __cdecl gm_FindWerbungCandidates(char* e, int* count, int* out)

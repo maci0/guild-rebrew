@@ -13,6 +13,7 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned char gm_ClientModeFlags;
 extern char g_5438c0[];
 
@@ -21,7 +22,6 @@ int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
 void __cdecl msx_StartMusicIfAllowed(char* s);
 void __cdecl cut_StartSceneCutscene(char* s);
 void __cdecl d3_BlendSceneLightingPreset(int a, int b, float f, int c);
-void __cdecl d3_InterpolateSceneFog(int a, int b, float f);
 void __cdecl d3_InitSkyLayer(char* s);
 int __cdecl evt_StartGfxScript(char* s, char* buf);
 int __cdecl cut_WaitForTimeoutOrInput(int a, int b, int c);
@@ -58,7 +58,11 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	unsigned char flags;
 
 	obj = (void*) gm_LookupEntityRecordById(*(void**) ((char*) arg + 0x34));
+#if defined(REBREW_GOLDDE)
+	mask = *(unsigned int*) 0x79cca4;
+#else
 	mask = *(unsigned int*) 0x7f4c04;
+#endif
 	i = 0;
 	table[0] = 8;
 	table[1] = 0xa;

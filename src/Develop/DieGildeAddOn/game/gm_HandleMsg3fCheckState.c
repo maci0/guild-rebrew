@@ -2,7 +2,7 @@
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(unsigned short*, int);
-int __cdecl gm_ApplyRandomAffliction(unsigned short*);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 

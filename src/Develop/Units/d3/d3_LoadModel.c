@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
 
-char __cdecl d3_FormatModelVariantName(int a, int b, int mode, char* key, char* val);
-int __cdecl d3_FindCachedModel(char* s);
-int __cdecl d3_LoadCachedModel(char* key, char* val);
 
 /* ADDRESS: GOLD 0x0044e080 */
 /* ADDRESS: GOLDTL 0x0044c200 */

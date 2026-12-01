@@ -76,6 +76,14 @@ extern unsigned int g_6a2520;
 extern char ch_StepSampleName[];
 char* __cdecl strcpy(char*, const char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+void __cdecl d3_ClearAuxSlotState(char*);
+#if defined(REBREW_GOLDDE)
+#define VISIT_MSG 0x71d7ec
+#define VISIT_FLAGS 0xfe8595
+#else
+#define VISIT_MSG 0x7746d0
+#define VISIT_FLAGS 0x1043695
+#endif
 /* ADDRESS: GOLDTL 0x005a76b0 */
 /* ADDRESS: GOLDDE 0x0058c3b0 */
 int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
@@ -94,12 +102,12 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
         return 0;
     }
     d2_ResetUiInputAndBounds();
-    main_RunFrameLoop((void*) 0x5a76b0, 0x20007);
+    main_RunFrameLoop((void*) gm_RunGebaeudeVisit, 0x20007);
     g_6a2520 = 0;
     sv_ResetSelectionState();
     fcn_005305a0();
     x = *(int*) &d3_CurrentContextIndex;
-    *(int*) 0x7746d0 = 0;
+    *(int*) VISIT_MSG = 0;
     *(u16*) (o + 0x29) = (u16) p2;
     *(int*) &saved.pos[0] = *(int*) &d3_SavedCameraPos;
     *(int*) &saved.pos[1] = *(int*) &d3_SavedCameraPosY;
@@ -110,9 +118,9 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     if (p2 == 0)
         *(int*) &d2_VisitedBuilding = 0;
     if (*(u16*) (o + 0x27) == *(u16*) &gm_LocalPlayerSlot)
-        sb_PlayVoice(g_7747c8, (void*) 0x6aadc8, 1, 0x3f, 0x7f, 0, 0);
+        sb_PlayVoice(g_7747c8, "EigenesGebaeudeBetreten_s", 1, 0x3f, 0x7f, 0, 0);
     else
-        sb_PlayVoice(g_7747c8, (void*) 0x6aadac, 1, 0x3f, 0x7f, 0, 0);
+        sb_PlayVoice(g_7747c8, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
     strcpy(ch_StepSampleName, "normal_s");
 
     gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, (int) *(u16*) (o + 0x29));
@@ -125,7 +133,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
             c = ((u8*) &init_SceneContextIndices)[*(u16*) msg];
             if (c != 0xfe) {
                 if (c == 0xff ||
-                    *(signed char*) (0x1043695 + 0x3dc * (int) (signed char) c) != 0) {
+                    *(signed char*) (VISIT_FLAGS + 0x3dc * (int) (signed char) c) != 0) {
                     d2_SuppressOverlay = 1;
                     main_RunFrameLoop((void*) 0, 0x603c7);
                     main_RunFrameLoop((void*) 0, 0x603c7);
@@ -142,7 +150,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                 *(u16*) (o + 0x29) = *(u16*) msg;
                 d3_SelectSceneContext((int) (signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
                 d3_InitUniverse(3);
-                d3_TraverseSceneObjects((void*) *(int*) &d3_ActiveScene, 0, 0xe0, (void*) 0x456df0);
+                d3_TraverseSceneObjects((void*) *(int*) &d3_ActiveScene, 0, 0xe0, (void*) d3_ClearAuxSlotState);
                 ch_PreloadBuildingMotions(o);
                 t = *(int*) &d2_VisitedBuilding;
                 d3_UpdateBuildingView((char*) t, (int) *(u16*) (t + 0x29));
@@ -320,7 +328,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                 break;
             }
             d2_DispatchTutorialInput(0x1a, msg, 0, 0);
-            *(int*) 0x7746d0 = (int) msg;
+            *(int*) VISIT_MSG = (int) msg;
             if (r != -1) {
                 msg = (char*) evt_FindScriptById(r);
                 if (msg != 0) {
@@ -348,7 +356,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                 d3_DeinitUniverse(3);
             }
         }
-    } while (main_RunFrameLoop((void*) 0x5a76b0, 0x67fff) != 0);
+    } while (main_RunFrameLoop((void*) gm_RunGebaeudeVisit, 0x67fff) != 0);
 
     sv_ResetSelectionState();
     fcn_005305a0();
@@ -367,5 +375,5 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     *(int*) &d3_CameraTargetRotation = *(int*) &saved.rot[0];
     *(int*) &d3_CameraTargetRotY = *(int*) &saved.rot[1];
     *(int*) &d3_CameraTargetRotZ = *(int*) &saved.rot[2];
-    return sb_PlayVoice(g_7747c8, (void*) 0x6aad8c, 1, 0x3f, 0x7f, 0, 0);
+    return sb_PlayVoice(g_7747c8, "GebaeudeVerlassen_s", 1, 0x3f, 0x7f, 0, 0);
 }

@@ -22,7 +22,6 @@ extern int d2_InsideBuildingActive;
 
 
 int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
-int __cdecl gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_ShowGreenMessageBox(char*, char*, int);
 

@@ -3,11 +3,11 @@ extern int g_14b5280;
 extern int cm_PacketDeltaBase;
 extern float flt_665ecc;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 char* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-int __cdecl he_GetEntityHomeTarget(char*, int*, int*, int);
 int __cdecl ch_StartMovement(int, int, int, int, int, int);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);

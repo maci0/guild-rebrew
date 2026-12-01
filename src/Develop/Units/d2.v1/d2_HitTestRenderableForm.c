@@ -1,7 +1,20 @@
 #include <string.h>
+#include "Develop/Units/d3/d3_object.h"
 extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
-char* __cdecl d3_FindTextureByName(char*); char __cdecl d3_PickObjectSurfaceUV(float, float, int, char*, float*, float*);
+char* __cdecl d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE)
+#define HIT_TEXTURE_NAME 0xfbb180
+#define HIT_FORM_BEGIN 0xfdd738
+#define HIT_FORM_END 0xfe5a78
+#define HIT_WINDOW_BASE 0xfbb3a0
+#else
+#define HIT_TEXTURE_NAME 0x1015d00
+#define HIT_FORM_BEGIN 0x10382d8
+#define HIT_FORM_END 0x1040618
+#define HIT_WINDOW_BASE 0x1015f40
+#endif
+
 /* ADDRESS: GOLDTL 0x0046acf0 */
 /* ADDRESS: GOLDDE 0x0045e4e0 */
 int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
@@ -24,8 +37,8 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 
 	g_102d028 = 0;
 	g_102d02c = 0;
-	*(char*) 0x1015d00 = 0;
-	for (q = (char*) 0x10382d8; (int) q < 0x1040618; q += 0x2bc) {
+	*(char*) HIT_TEXTURE_NAME = 0;
+	for (q = (char*) HIT_FORM_BEGIN; (int) q < HIT_FORM_END; q += 0x2bc) {
 		if (!*(int*) (q - 8)) {
 			continue;
 		}
@@ -67,7 +80,7 @@ found:
 	}
 	g_102d028 = px;
 	g_102d02c = screenY;
-	strcpy((char*) 0x1015d00, obj);
+	strcpy((char*) HIT_TEXTURE_NAME, obj);
 
 
 
@@ -75,7 +88,7 @@ found:
 	if (screenX >= 0) {
 		p = q - 0x194 + screenX * 4;
 		do {
-			t = (char*) 0x1015f40 + *(int*) p * 0x3cc;
+			t = (char*) HIT_WINDOW_BASE + *(int*) p * 0x3cc;
 			cnt = *(int*) (t + 0x2c);
 			j = 0;
 			if (cnt > 0) {

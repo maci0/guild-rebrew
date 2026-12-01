@@ -1,6 +1,6 @@
 extern int d3_ActiveScene;
 
-char __cdecl d3_SetSubObjectVisibleCallback(void* p, int arg);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char(__cdecl* fn)(void*, int), int arg);
 
 /* ADDRESS: GOLDTL 0x00442d50 */

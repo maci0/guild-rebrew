@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
-int  __cdecl d2_ShowMedicusDialog(void*, void*);
 extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void*, int, int);
 

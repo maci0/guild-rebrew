@@ -51,13 +51,12 @@ unsigned short __cdecl gm_RandomMod(int n);
 void __cdecl cut_RefreshCombatContextCharacters(void);
 void __cdecl d2_InitCombatHud(int);
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl ch_SetAnimationPaused(Obj*, int);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl d2_UpdateCombatFrame(int);
 Ent* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cut_AssignCombatTeamOrders(Ent*);
-void __cdecl cut_ResolveCombatWinner(Party*);
 void __cdecl gm_UpdateTaskProgress(Slot*);
 void __cdecl d2_DestroyCombatHud(void);
 

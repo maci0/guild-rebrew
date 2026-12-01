@@ -13,7 +13,6 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 {
 	char digits[0x40];
 	char text[0x80];
-	char* c;
 	int scaled;
 	int n;
 	int p;
@@ -32,16 +31,21 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 			n = strlen(digits);
 			p = (int) ((double) (strlen(digits) - 1) * g_662a68
 				+ strlen(digits));
-			c = text + p;
 			
-			for (i = strlen(digits); i >= 0; i--) {
-				*c = digits[i];
-				c--;
-				if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
-					*c = '.';
+			
+			i = strlen(digits);
+			if (i >= 0) {
+				char* c;
+				c = text + p;
+				do {
+					*c = digits[i];
 					c--;
-				}
-				written++;
+					if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
+						*c = '.';
+						c--;
+					}
+					written++;
+				} while (--i >= 0);
 			}
 			text[p] = 0;
 			sprintf(dst, "-%s%c", text, 0x11);
@@ -56,17 +60,22 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 		itoa(scaled, digits, 10); written = -1;
 		n = strlen(digits);
 		p = (int) ((double) (strlen(digits) - 1) * g_662a68
-			+ strlen(digits));
-		c = text + p;
+			+ (int) strlen(digits));
 		
-		for (i = strlen(digits); i >= 0; i--) {
-			*c = digits[i];
-			c--;
-			if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
-				*c = '.';
+		
+		i = strlen(digits);
+		if (i >= 0) {
+			char* c;
+			c = text + p;
+			do {
+				*c = digits[i];
 				c--;
-			}
-			written++;
+				if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
+					*c = '.';
+					c--;
+				}
+				written++;
+			} while (--i >= 0);
 		}
 		text[p] = 0;
 		sprintf(dst, "%s%c", text, 0x11);

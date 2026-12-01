@@ -15,13 +15,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char g_6ac494[];
 
-int __cdecl he_CountEntityActions(void*, unsigned short*, int*);
 int __cdecl he_HasNoActiveAction0x88(unsigned short*, void*);
 int __cdecl d2_CheckActionBlocker(void*, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
@@ -31,7 +32,6 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
-void __cdecl d2_DrawLawCandidateStatus(int*);
 int __cdecl main_RunFrameLoop(void*, int);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned short __cdecl gm_RandomMod(int n);

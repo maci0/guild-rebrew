@@ -53,7 +53,7 @@ unsigned char* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_CalculateGebaeudeValue(int, int);
 int __cdecl gm_SumTreasury(unsigned short*);
 int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl fcn_005085f0(int, unsigned char);
+int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, int, char*);
@@ -157,7 +157,7 @@ void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, 
 		cm_SendRemoveLinkedObject(*(int*) (entity + 2), -1, *(int*) (p + 2));
 		p = gm_NextEntityQueryMatch();
 	}
-	cm_RequestMoveCredits(*(int*) (entity + 2), -1, (*(unsigned char*) 0x6f1bc5), fcn_005085f0(0x5dc, (*(unsigned char*) 0x6f1bc5)));
+	cm_RequestMoveCredits(*(int*) (entity + 2), -1, (*(unsigned char*) 0x6f1bc5), gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) 0x6f1bc5)));
 	if (resetStats != 0) {
 		i = 100;
 		ui_f08 = 0x10;
@@ -208,7 +208,7 @@ void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, 
 		}
 		r = cm_SendSetAttribute();
 	}
-	io_FormatTextBuffer(outputText, 0x1c4f, *entity, fcn_005085f0(0x5dc, (*(unsigned char*) 0x6f1bc5)));
+	io_FormatTextBuffer(outputText, 0x1c4f, *entity, gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) 0x6f1bc5)));
 	if (prev != 0) {
 		io_FormatTextBuffer(buf, 0x61ac78, prev);
 		strcat(outputText, buf);

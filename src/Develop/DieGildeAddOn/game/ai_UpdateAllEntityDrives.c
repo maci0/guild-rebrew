@@ -1,7 +1,7 @@
 extern char gm_EntitySlotTable[];
 // for slots: if([p]!=0xffff) ai_UpdateEntityDrives(p).
 
-void __cdecl ai_UpdateEntityDrives(int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047da70 */

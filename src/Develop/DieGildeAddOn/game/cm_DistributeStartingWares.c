@@ -13,12 +13,12 @@ extern int g_7e1fa0[];
 extern unsigned char gm_ActiveTownIndex;
 extern int g_7747f8;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_EndCommandSync(void);
 int __cdecl cm_AreQueuedCommandsDone(void);
-void __cdecl cm_FlushCommandQueue(void);
 void __cdecl cm_PollCommandQueue(void);
 void __cdecl ls_ID2Ptr(void);
 int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);

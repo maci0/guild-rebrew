@@ -35,13 +35,13 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/Msx/msx.h"
 void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeLabel(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d2_GetControlValue(int);
-void __cdecl sb_SetMasterVolume(int);
 void __cdecl SetMasterVolume(int);
 int __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
 void __cdecl io_SaveIniSettings(void);

@@ -27,6 +27,7 @@ typedef struct {
 // SIZE 0x21c
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
@@ -34,7 +35,6 @@ extern char gm_EntitySlotTable[];
 void __cdecl he_FreeAction(char* s);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl he_IsEntityEligibleForAccident(Player* p);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl gm_GetBuildingTechEffect(Home* h, int a, int b);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);

@@ -5,7 +5,7 @@ extern char* evt_CurrentScript;
 extern int evt_ActiveContextId;
 int __cdecl sb_PrepareVoice(int a, int b);
 int __cdecl sb_StartVoice(int o, int a, int b);
-void __cdecl sb_SetVoiceLoopCount(int o, int v);
+#include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/client_sound.h"
 
 /* ADDRESS: GOLDDE 0x0040fdc0 */

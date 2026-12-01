@@ -1,6 +1,7 @@
 #include "production_goods.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int ai_MeisterDebugState;
 extern int g_100dc3c;
 int __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -10,7 +11,6 @@ void __cdecl gm_TryAutoUpgradeBuildingSlots(int, int, int);
 void __cdecl ai_RequestAusbauUpgrade(int, int, int);
 void __cdecl ai_BuyStallGoods(int);
 void __cdecl ai_FlagWorkerTrainingNeeded(int);
-void __cdecl ai_SendAction0x8f(int);
 void __cdecl gm_UpdateWorkerArrival(int);
 int __cdecl ai_CanProduceGood(int, void *, int);
 void __cdecl ai_PlanGoodIngredients(int, void *);
@@ -23,7 +23,6 @@ void __cdecl ai_RequestProductionGoods(int);
 void __cdecl ai_PlanResourceRestock(int, int);
 void __cdecl ai_CancelBlockedActions(int, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl ai_StartGrabpflege(int);
 void __cdecl ai_MeisterCollectTrans(int);
 void __cdecl ai_MeisterTrade(int, int);
 void __cdecl ai_DispatchMeisterAction(void *);

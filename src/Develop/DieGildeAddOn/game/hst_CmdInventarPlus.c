@@ -2,13 +2,13 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_IsSlotActivePerson(unsigned short);
 int __cdecl fcn_0064fcaf(char*);
-int __cdecl gm_FindObjektPrototypeByName(char*);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDE 0x004a00f0 */

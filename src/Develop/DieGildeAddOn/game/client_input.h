@@ -55,4 +55,9 @@ extern INPUT_SYSTEM* io_DirectInput;
 
 int __cdecl io_AcquireKeyboard(int acquire);
 int __cdecl io_AcquireMouse(int acquire);
+int __cdecl io_ReadRegistryDword(int a1, int a2);
+#ifndef REBREW_SERVER
+int __cdecl io_TryReadRegistryDword(int a1, int value, int* out);
+#endif
+
 #endif

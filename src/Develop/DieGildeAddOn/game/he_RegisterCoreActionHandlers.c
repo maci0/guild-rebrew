@@ -13,13 +13,12 @@ void __cdecl he_StartAbbau(char*);
 void __cdecl he_RunAbbau(char*);
 void __cdecl he_AllocProduktion(char*);
 void __cdecl he_RunProduktion(char*);
-void __cdecl he_FreeActionThunk(char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl fcn_00572770(char*);
 void __cdecl he_StartSuchen(char*);
 void __cdecl he_RunSuchen(char*);
 void __cdecl he_StartResourceSuchen(char*);
 void __cdecl he_RunResourceSuchen(char*);
-void __cdecl he_StartVorkommenGefundenMsg(char*);
 void __cdecl he_RunNeueVorkommenSuchen(char*);
 void __cdecl he_StartHandelsrouteTrade(char*);
 void __cdecl he_RunHandelsrouteTrade(char*);

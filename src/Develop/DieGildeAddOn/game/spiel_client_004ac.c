@@ -1,7 +1,6 @@
 #define MAXV(a, b) ((a) < (b) ? (b) : (a))
 #define MINV(a, b) ((b) < (a) ? (b) : (a))
 
-void __cdecl gm_FindRichestEntity(short* a, int* b);
 int __cdecl gm_AccumulateTyped2(unsigned short* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char gm_ActiveTownIndex;

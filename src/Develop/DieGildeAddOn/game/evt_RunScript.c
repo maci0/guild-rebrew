@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 // SIZE 0x84
 struct log_428230 {
@@ -11,7 +12,6 @@ extern int g_6b7eb0;
 extern void* evt_ScriptErrorLog;
 
 int __cdecl evt_ParseScript(char*);
-void __cdecl evt_FreeScript(char*);
 int __cdecl evt_FindDefinition(char*, const char*);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 void __cdecl evt_EnterFunction(char*, int);

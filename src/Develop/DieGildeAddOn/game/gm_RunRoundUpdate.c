@@ -2,6 +2,7 @@ void __cdecl main_RunGameLoop();
 extern char g_85a0a4[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 char __cdecl d3_DeinitUniverse(int);
 int __cdecl d3_InitUniverse();
 int __cdecl d3_SelectSceneContext();
@@ -16,7 +17,6 @@ int __cdecl d2_CreateGuiWindow();
 int __cdecl d2_SetElementEnabled();
 int __cdecl d2_SetForm();
 int __cdecl d2_ClearSurface();
-int __cdecl ai_RollNpcActionFlags();
 void __cdecl gm_ReplenishOfficeCandidates(void);
 int __cdecl hst_ShowDueHistoryScroll();
 int __cdecl plt_UpdatePlantStages();
@@ -26,19 +26,15 @@ void __cdecl cut_ResetEventSlots(int* event);
 char __cdecl cut_RunPendingCutscenes(int);
 int __cdecl srv_FormatStatEntity();
 int __cdecl amt_UpdateAllOffices();
-void __cdecl cm_PruneCompletedStraftaten(void);
+#include "Develop/DieGildeAddOn/command/command.h"
 int __cdecl gm_UpdateAllTitles();
-void __cdecl gm_PushCityHistorySample(void);
 int __cdecl gm_UpdateEconomyStats();
 int __cdecl gm_GetDisasterState();
 void __cdecl gm_InitDisasterState(int, int, int, float);
 int __cdecl gm_UpdateDisasterState();
 int __cdecl gm_UpdateBuildingSubsidies();
-int __cdecl gm_CollectAllTaxes();
 int __cdecl gm_AdvanceRoundCounters();
-int __cdecl gm_UpdateActiveEntities();
 int __cdecl gm_PackGameTime();
-int __cdecl gm_UpdateAllTownSeasonPrices();
 int __cdecl gm_FindNextFilteredEntity();
 int __cdecl gm_StartFilteredEntitySearch();
 int __cdecl init_AllocateGebaeudeSceneSlot();

@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 
 
@@ -12,7 +13,6 @@
 
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, int* out);
-int __cdecl he_CountEntityActions(char* e, ENTITY_RECORD* t, int* cnt);
 int __cdecl he_HasNoActiveAction0x88(ENTITY_RECORD* t, char* e);
 double __cdecl gm_RandomFloat01(void);
 

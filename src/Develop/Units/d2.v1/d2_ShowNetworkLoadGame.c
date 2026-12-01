@@ -80,7 +80,6 @@ typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl d2_EditSlotTextInput(int, int, char*);
-int __cdecl d2_ConfirmTextIdMessageBox(char*, int);
 int __cdecl ls_CanSaveGame(void);
 void __cdecl d2_ShowStatusBanner(char*);
 int __cdecl cm_RequestSysMessage(int, Msg*);

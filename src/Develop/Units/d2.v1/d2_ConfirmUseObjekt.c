@@ -59,10 +59,10 @@ int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-int __cdecl gm_UseSpecialObject(Ent* e, Req* r);
 
 /* ADDRESS: GOLDDE 0x005a87c0 */
 int __cdecl d2_ConfirmUseObjekt(unsigned short* item)

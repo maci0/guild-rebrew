@@ -1,7 +1,7 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char g_774a64[];
 
 
-void __cdecl d2_ReleaseSurfaceGroup(void*, int);
 
 /* ADDRESS: GOLDDE 0x005a9f30 */
 void __cdecl d2_ClearPreviewTexture(void)

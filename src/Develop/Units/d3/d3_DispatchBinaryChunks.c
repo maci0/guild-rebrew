@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int d3_BinaryChunkDepth;
 
 int __cdecl vfs_ReadStreamToken(void* h);
-int __cdecl FindTableEntryIndex(int a1, int* p, int kind);
 
 /* ADDRESS: GOLDTL 0x0044d7e0 */
 /* ADDRESS: GOLDDE 0x00443530 */

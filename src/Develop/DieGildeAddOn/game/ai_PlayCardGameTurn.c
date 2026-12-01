@@ -106,13 +106,10 @@ void __cdecl ai_PlayCardGameTurn(void)
 			break;
 		case 3:
 			if (pairs == 1) {
-				if (g_1007ce0[*(int*) (seat + 8)].rank != best_row) {
-					if (g_1007ce0[*(int*) (seat + 0xc)].rank == best_row) {
-						break;
-					}
-					move = 1;
-				} else {
+				if (g_1007ce0[*(int*) (seat + 8)].rank == best_row) {
 					move = 0;
+				} else if (g_1007ce0[*(int*) (seat + 0xc)].rank != best_row) {
+					move = 1;
 				}
 			}
 			break;

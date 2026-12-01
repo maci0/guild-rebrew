@@ -5,7 +5,6 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-CH_ACTION* __cdecl ch_NewAction(char* e);
 void __cdecl ch_ExecPlayAnimation(CH_ACTION* t);
 
 /* ADDRESS: GOLDDE 0x004054e0 */

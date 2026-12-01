@@ -164,4 +164,87 @@ int __cdecl ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd,
  * argument is the active player byte. */
 int __cdecl gm_GetSeasonTreasury(short* ent, unsigned char player);
 
+#ifndef REBREW_SERVER
+int __cdecl d2_CheckTutCh5Msg29Node155Gate(int* msg);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ConfirmUeberfall(char* name);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_GetTutCh5SubStep(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_GrantTutorialCh5Reward(int a);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_CheckTutCh4Cat12Action0cGate(int* m);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_PromptDuellAcceptDialog(char* state);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunBeweiseSichtenAltDialog(char* e, char* request);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ConfirmGrabpflege(char* who, char* request);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_DestroyQuadVertexBuffer(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_OpenFriedhofGehilfenDialog(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ReadBmpDimensions(const char* name);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ReleaseQuadVertexBufferThunk(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_ShowGildenkasseDialog(char* e);
+int __cdecl gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action);
+void __cdecl he_HandleDeathPactPrompt(char* u);
+void __cdecl he_RunDuellIntro(char* o);
+#endif
+void __cdecl he_RunMeisterpruefung(char* a);
+void __cdecl he_RunMeisterpruefungNoticePrompt(char* u);
+void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2);
+
+int __cdecl d2_CheckTutCh4Cat12Action78Gate(int* m);
+int __cdecl d2_ConfirmPatrol(int unused, char* str);
+#ifndef REBREW_SERVER
+int __cdecl d2_DrawBankSpriteScaled(int x, int y, int unused, void* bank, int idx, float scale);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_HandleTalentLevelDialog(void* p);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_UpdateRoutePointImage(void* r);
+#endif
+
+void __cdecl d2_InitTutCh2RathausStep(void* mode);
+void __cdecl d2_ResetTextLog(void);
+int __cdecl d2_RunMeisterpruefungDialog(void);
+int __cdecl d2_RunStadtwacheDispatchDialog(int unused, char* param);
+int __cdecl d2_UpdateTutCh2Action110Step(int* msg);
+int __cdecl d2_UpdateTutCh4Cat02Msg10Step(int* ev);
+int __cdecl gm_HandleAbbitte(char* e, char* o);
 #endif /* CLIENT_DIALOG_HELPERS_H */

@@ -42,7 +42,7 @@ extern double g_6628f0;
 
 void __cdecl d3_TransformDirection(char*, float*, float*);
 float __cdecl d3_SignedPlanarAngle(float*, float*);
-char* __cdecl ch_AttachAni(char*, char*, unsigned char);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 void __cdecl d3_FreeObjectAnimation(char*);
 void __cdecl d3_RemoveObjectAnimation(char*, char*);

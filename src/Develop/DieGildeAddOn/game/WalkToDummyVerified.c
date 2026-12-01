@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 
-void __cdecl ch_QueueWalkToDummy(char* a, char* b);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040bb30 */

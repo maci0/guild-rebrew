@@ -50,11 +50,11 @@ extern void* d3_LightSortList;
 extern void* d3_DirectionalLightList;
 extern void* d3_SceneLightListHead;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 extern int d3_MaxLightListCount;
 extern int d3_LightSortCount;
 
 int __cdecl d3_CompareLightWeightDesc(float*, float*);
-void __cdecl d3_SetupD3DLight(int, char*, float, float*, float*);
 
 /* ADDRESS: GOLDTL 0x00450e90 */
 /* ADDRESS: GOLDDE 0x00446a70 */

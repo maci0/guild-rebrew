@@ -1,6 +1,7 @@
 
 
 #include <string.h>
+#include "Develop/Units/d3/client_scene_loader.h"
 
 // SIZE 0x4
 typedef struct {
@@ -31,7 +32,6 @@ typedef struct {
 extern float d3_ZeroVec4[4];
 System* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, char* e, void (__cdecl* cb)(void));
 void __cdecl d3_SetEffectPosition(System* s, float* pos);
-void __cdecl d3_UpdateParticleSystem(void);
 
 /* ADDRESS: GOLDDE 0x00415580 */
 System* __cdecl d3_CreateObjectParticleEffect(char* e, const char* name, unsigned char flag, int kind, V3* pos, int n, int unused, int a, int p0, int p1, int p2, int p3)

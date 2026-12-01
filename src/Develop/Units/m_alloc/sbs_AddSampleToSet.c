@@ -1,9 +1,9 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
 char* __cdecl m_alloc(int size, char* tag);
 char* __cdecl sbs_FindSet(int id);
-int* __cdecl sbs_FindSetSample(int a0, int a1);
 char* __cdecl sbs_GetLastSetSample(int a1);
 int __cdecl sbs_GetFileSize(unsigned int a0);
 

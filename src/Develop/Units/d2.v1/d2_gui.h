@@ -140,6 +140,8 @@ extern int g_1040494;
 
 extern char* d2_FileObjTable;
 extern int d2_ResourceOffset;
+/* Liegeplan status text id (inferred role). */
+extern int g_14b5730;
 
 /* Inferred argument-slot view; complete backing allocation and owner unknown. */
 /* ADDRESS: GOLD 0x00fa6038 */
@@ -161,5 +163,112 @@ int __cdecl d2_ShowTxt(short x, short y, char* text, int win);
 #else
 int __cdecl d2_ShowTxt(int x, int y, char* text, int win);
 #endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunBlutracheDialog(char* entity);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_HitTestWindow(int x, int y);
+#endif
+
+void __cdecl d2_BlitRleSprite(int x, int y, int dst_bits, int sprite);
+void __cdecl d2_ClearDrawnSpriteSize(void);
+int __cdecl d2_ConfirmEinbruch(int unused, char* e);
+int __cdecl d2_ConfirmUseObjekt(unsigned short* item);
+int __cdecl d2_CreateRenderToSurface(void);
+int __cdecl d2_FindRadioSlotByValue(int a);
+int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out);
+int __cdecl d2_RunPaymentTargetDialog(char* entity);
+int __cdecl d2_RunSpionageDialog(char* rec);
+void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level);
+int __cdecl d2_SelectBetriebsPruefungTarget(int unused, char* e);
+void __cdecl d2_SelectPlauschTarget(void);
+void __cdecl d2_SetHoverTooltip(char* obj, int text_id, char* name);
+int __cdecl d2_CheckTutCh4Cat02ActionGate(int* m);
+void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity);
+int __cdecl d2_RunDeathPactDialog(char* gebaeude);
+void __cdecl d2_ShowCityTradeInfoDialog(char* building);
+
+#ifndef REBREW_SERVER
+void __cdecl d2_RunGraveyardDialog(unsigned char* input);
+#endif
+
+int __cdecl d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex);
+void __cdecl d2_ShowMeisterbriefDialog(void);
+void __cdecl d2_ShowNewCartDialog(int sourceObj);
+int __cdecl d2_ShowTaschendiebstahlDialog(char* obj);
+void __cdecl d2_StoreShapeSize(int x, int y, int surf, short* shape);
+int __cdecl d2_UpdateTutCh1Cat0aStep(int* ev);
+int __cdecl d2_UpdateTutCh2Node13Step(int* m);
+int __cdecl d2_UpdateTutCh4Cat12Msg11Step(int* ev);
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param);
+#endif
+
+#ifndef REBREW_SERVER
+char __cdecl d2_CollectDebugObject(int value);
+#endif
+
+#ifndef REBREW_SERVER
+unsigned int __cdecl d2_EvictOldestActionPopupSlot(void);
+void __cdecl d2_SelectBriberyTarget(int e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_ShowCabinetSpyDialog(char* building);
+int __cdecl d2_ShowHauntingDialog(char* subject);
+void __cdecl d2_ShowWeinkellerDialog(void);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl d2_ShowNetworkLoadGame(void);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_StartZollkasseTargetSelect(int building);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_UpdateEntityOverlays(int context);
+#endif
+int __cdecl shp_ConvertTo16(char* p, int mode);
+int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags);
+void __cdecl d2_SetEditControlText(int slot, char* text);
+void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg);
+int __cdecl d2_ShowProductionDialog(char* building);
+void __cdecl d2_StartThievesGuildSpyPicker(unsigned char* building);
+void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude);
+void __cdecl d2_ShowGeliebteDialog(char *building);
+void __cdecl d2_ClearGauge(int* gauge);
+void __cdecl d2_RunDiebesgildeInfoDialog(char* p);
+void __cdecl d2_RefreshTownView(unsigned char a0, int a1);
+void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr);
+
+#ifndef REBREW_SERVER
+int __cdecl d2_DrawPersonTile(int x, int y, int win, void* selection);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl d2_SetQuadAlpha(void* verts, unsigned char alpha);
+void __cdecl d2_OpenBeichteDialog(unsigned char* e);
+#endif
+int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags);
+void __cdecl d2_DrawLawCandidateStatus(int* o);
+void __cdecl d2_SelectControl(int slot);
+void __cdecl d2_SetBildArgument(int i, int v);
 
 #endif

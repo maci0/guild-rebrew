@@ -97,7 +97,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 		weight = 0.02f;
 	}
 	v = gm_CalcPersonWealth(*(unsigned short*) ent);
-	prob = (double) v;
+	prob = (double) (int) (float) v;
 	if (((double) gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0
 	    < prob) {
 		prob = ((double) gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0;

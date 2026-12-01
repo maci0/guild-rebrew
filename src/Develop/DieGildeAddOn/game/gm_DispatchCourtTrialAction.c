@@ -1,7 +1,7 @@
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern char str_fmt_s[];
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_RunBeweiseSichtenAltDialog(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f75e0 */

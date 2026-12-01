@@ -1,5 +1,6 @@
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl CreateObject();
-int __cdecl CreateObjectAtDummy();
 void __cdecl CreateObjectGroupAtDummy();
 void __cdecl ecmd_KillObject();
 void __cdecl ecmd_SetPos();
@@ -9,42 +10,30 @@ void __cdecl ecmd_RotateObject();
 void __cdecl ecmd_MoveObjectRelative();
 void __cdecl ecmd_RotateObjectRelative();
 void __cdecl d3_SetSceneLightColor();
-void __cdecl LightCalc();
-void __cdecl ecmd_ReplaceObject();
 void __cdecl ecmd_LoadScene();
-void __cdecl AttachAnim();
-void __cdecl PreloadAnim();
-int __cdecl AttachAnimLooped(char** character, char** animation, int* kind);
 void __cdecl AttachAnimLoopedToAll();
 int __cdecl DetachAnimFromAll(char** args);
 void __cdecl GetObjectHandle();
-void __cdecl GetRndObjectHandle();
-void __cdecl GetRndSubObjectHandle();
-void __cdecl ecmd_GetSubObjectHandle();
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl SetNoTextures();
 void __cdecl SetLightSet();
 void __cdecl SetFogSet();
-void __cdecl CameraFlight();
-void __cdecl ecmd_ZoomOnObject();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl CameraFlightEnhanced();
 void __cdecl NewCameraFlight();
 void __cdecl ObjectFlight();
 void __cdecl CreateRain();
-void __cdecl DeleteRain();
 void __cdecl CreateParticle();
 void __cdecl cm_ExKillSpieler();
-void __cdecl SetCameraToDummy();
+#include "Develop/Units/d3/d3_camera.h"
 void __cdecl d3_RemoveCameraAnim();
 void __cdecl RenameObject();
 void __cdecl SetBlocked();
 void __cdecl SetTransient();
 void __cdecl CreateEmitter();
-void __cdecl KillEmitter();
 void __cdecl SetEmitterAmplitude();
 void __cdecl SetEmitterPhasespeed();
-void __cdecl SetEmitterDirection();
 void __cdecl evt_SetEmitterSize();
-void __cdecl SetEmitterVelocity();
 void __cdecl SetEmitterAcceleration();
 void __cdecl SetEmitterRndVelocity();
 void __cdecl SetEmitterPlane();
@@ -56,9 +45,7 @@ void __cdecl SetEmitterRebirthFill();
 void __cdecl SetEmitterTextureMode();
 void __cdecl SetEmitterIsTrigger();
 void __cdecl SetEmitterTriggerOnce();
-void __cdecl SetEmitterMaxTrigger();
 void __cdecl TriggerEmitter();
-void __cdecl SetParticlePos();
 void __cdecl SelectAllTextureSets();
 #if defined(REBREW_GOLD)
 int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);

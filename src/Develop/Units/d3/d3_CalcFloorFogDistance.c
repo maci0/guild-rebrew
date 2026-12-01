@@ -106,12 +106,8 @@ float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot
 float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 {
 	float* tp;
-	float u0;
-	float u1;
-	float u2;
-	float t0;
-	float t1;
-	float t2;
+	float t[4];
+	float u[4];
 	float c0;
 	float c1;
 	float c2;
@@ -120,48 +116,54 @@ float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot
 	float v2;
 	float k;
 	float d;
-	float t;
+	float cross_t;
 	float mn;
 	float best;
 	float plane[4][4];
 	int i;
 	int j;
 
-	u0 = floor[20] - camPos[0];
-	u1 = floor[21] - camPos[1];
-	u2 = floor[22] - camPos[2];
-	t0 = u0*camRot[0] + u2*camRot[8] + u1*camRot[4];
-	t1 = u0*camRot[1] + u2*camRot[9] + u1*camRot[5];
-	t2 = u2*camRot[10] + u1*camRot[6] + u0*camRot[2];
+	u[0] = floor[20] - camPos[0];
+	u[1] = floor[21] - camPos[1];
+	u[2] = floor[22] - camPos[2];
+	t[0] = u[0]*camRot[0] + u[2]*camRot[8] + u[1]*camRot[4];
+	t[1] = u[0]*camRot[1] + u[2]*camRot[9] + u[1]*camRot[5];
+	t[2] = u[2]*camRot[10] + u[1]*camRot[6] + u[0]*camRot[2];
 	c0 = camRot[4]*0.0f;
-	plane[0][0] = (camRot[0]*0.0f - camRot[8]*flt_1_0) + c0;
+	plane[0][0] = (camRot[0]*0.0f - camRot[8] * flt_1_0) + c0;
 	c1 = camRot[5]*0.0f;
-	plane[0][1] = (camRot[1]*0.0f - camRot[9]*flt_1_0) + c1;
+	plane[0][1] = (camRot[1]*0.0f - camRot[9] * flt_1_0) + c1;
 	c2 = camRot[6]*0.0f;
-	plane[0][2] = (camRot[2]*0.0f - camRot[10]*flt_1_0) + c2;
-	plane[0][3] = plane[0][2]*t2 + plane[0][1]*t1 + plane[0][0]*t0;
+	plane[0][2] = (camRot[2]*0.0f - camRot[10] * flt_1_0) + c2;
+	plane[0][3] = plane[0][2]*t[2] + plane[0][1]*t[1] + plane[0][0]*t[0];
 	v0 = camRot[8]*0.0f + c0;
 	plane[1][0] = v0 + camRot[0];
 	v1 = camRot[9]*0.0f + c1;
 	plane[1][1] = v1 + camRot[1];
 	v2 = camRot[10]*0.0f + c2;
 	plane[1][2] = v2 + camRot[2];
-	plane[1][3] = plane[1][2]*t2 + plane[1][1]*t1 + plane[1][0]*t0;
+	plane[1][3] = plane[1][2]*t[2] + plane[1][1]*t[1] + plane[1][0]*t[0];
 	k = (float) (*(int*) floor - 4);
-	u0 = (floor[20] + k*floor[24] + k*floor[28]) - camPos[0];
-	u1 = (floor[21] + k*floor[25] + k*floor[29]) - camPos[1];
-	u2 = (floor[22] + k*floor[26] + k*floor[30]) - camPos[2];
-	t0 = u0*camRot[0] + u2*camRot[8] + u1*camRot[4];
-	t1 = u0*camRot[1] + u2*camRot[9] + u1*camRot[5];
-	t2 = u2*camRot[10] + u1*camRot[6] + u0*camRot[2];
-	plane[2][0] = v0 - camRot[0]*flt_1_0;
-	plane[2][1] = v1 - camRot[1]*flt_1_0;
-	plane[2][2] = v2 - camRot[2]*flt_1_0;
-	plane[2][3] = plane[2][2]*t2 + plane[2][1]*t1 + plane[2][0]*t0;
+	u[0] = k*floor[24] + floor[20];
+	u[1] = k*floor[25] + floor[21];
+	u[2] = k*floor[26] + floor[22];
+	u[0] += k*floor[28];
+	u[1] += k*floor[29];
+	u[2] += k*floor[30];
+	u[0] -= camPos[0];
+	u[1] -= camPos[1];
+	u[2] -= camPos[2];
+	t[0] = u[0]*camRot[0] + u[2]*camRot[8] + u[1]*camRot[4];
+	t[1] = u[0]*camRot[1] + u[2]*camRot[9] + u[1]*camRot[5];
+	t[2] = u[2]*camRot[10] + u[1]*camRot[6] + u[0]*camRot[2];
+	plane[2][0] = v0 - camRot[0] * flt_1_0;
+	plane[2][1] = v1 - camRot[1] * flt_1_0;
+	plane[2][2] = v2 - camRot[2] * flt_1_0;
+	plane[2][3] = plane[2][2]*t[2] + plane[2][1]*t[1] + plane[2][0]*t[0];
 	plane[3][0] = camRot[0]*0.0f + c0 + camRot[8];
 	plane[3][1] = camRot[1]*0.0f + c1 + camRot[9];
 	plane[3][2] = camRot[2]*0.0f + c2 + camRot[10];
-	plane[3][3] = plane[3][2]*t2 + plane[3][1]*t1 + plane[3][0]*t0;
+	plane[3][3] = plane[3][2]*t[2] + plane[3][1]*t[1] + plane[3][0]*t[0];
 	mn = MIN(plane[0][3], MIN(plane[1][3], MIN(plane[2][3], plane[3][3])));
 	best = 1e10;
 	tp = g_10425a0;
@@ -169,11 +171,11 @@ float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot
 		for (i = 0; i < 4; i++) {
 			d = plane[i][0]*tp[0] + plane[i][2]*tp[2] + tp[1]*plane[i][1];
 			if (d < -1e-7f || d > 1e-7f) {
-				t = plane[i][3] / d;
-				if (t > 0.0f) {
-					if (t > mn) {
-						if (t < best) {
-							best = t;
+				cross_t = plane[i][3] / d;
+				if (cross_t > 0.0f) {
+					if (cross_t > mn) {
+						if (cross_t < best) {
+							best = cross_t;
 						}
 					}
 				}

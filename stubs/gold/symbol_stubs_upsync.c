@@ -26,16 +26,20 @@ unsigned char cut_DuelAccuracyBoostB = 0;
 unsigned char cut_DuelDamageReductionA = 0;
 unsigned char cut_DuelDamageReductionB = 0;
 int cut_DuelFighterB = 0;
+int cut_HandleProzessEvent = 0;
 int cut_NotifyCombatCutscene = 0;
 int cut_NotifyHinrichtung = 0;
 int cut_PlayDeathCutscene = 0;
 int cut_RunOfficeSessions = 0;
 int cut_RunPleiteCutscene = 0;
 int cut_RunTobyCutscene = 0;
+int cut_SkipCombatCutscene = 0;
 int d2_ActiveRouteListHead = 0;
 int d2_CombatUnitCards[6] = {0};
 int d2_CurrentValueBar = 0;
+int d2_RunSpionageDialog = 0;
 int d3_SceneLightingColors[1] = {0};
+int d3_SpawnCombatFlagObjects = 0;
 double dbl_0_01 = 0;
 char g_10085d0[1] = {0};
 char g_1043695[1] = {0};
@@ -87,7 +91,6 @@ char g_67bcb0[1] = {0};
 int g_67d920 = 0;
 char g_67e348[1] = {0};
 char g_67ed14[1] = {0};
-char g_68a9a8[1] = {0};
 char g_68b820[1] = {0};
 int g_68bfc0 = 0;
 int g_68cc34 = 0;
@@ -134,7 +137,6 @@ char g_6b89bd = 0;
 int g_6f0d68 = 0;
 int g_6f0d6c = 0;
 int g_6f0d70 = 0;
-int g_772d30 = 0;
 int g_772f44 = 0;
 int g_772f48 = 0;
 unsigned char * g_772f50 = 0;
@@ -181,13 +183,14 @@ int __cdecl ai_IsEntityTurnActive(void* a)
 	return 0;
 }
 
-int __cdecl ai_MatchesBuildingFilter(unsigned short* a0, int* a1, int a2)
+int __cdecl ai_MatchesBuildingFilter(void)
 {
 	return 0;
 }
 
-void __cdecl ai_RunSelectedMethod(int a)
+int __cdecl ai_RunSelectedMethod(void)
 {
+	return 0;
 }
 
 int __cdecl ai_SelectEntityMethod(int a)
@@ -237,10 +240,6 @@ void __cdecl cut_HandleOfficeSessionEvent(void)
 {
 }
 
-void __cdecl cut_HandleProzessEvent(void)
-{
-}
-
 void __cdecl cut_MainDuell(char* a)
 {
 }
@@ -262,10 +261,6 @@ int __cdecl cut_ShowSessionDialog(char c, char* a, int* args, int* out)
 	return 0;
 }
 
-void __cdecl cut_SkipCombatCutscene(void)
-{
-}
-
 void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
 {
 }
@@ -282,7 +277,7 @@ void __cdecl d2_ClearRoutePointSlot(int a)
 {
 }
 
-void* __cdecl d2_CreateSurface(void* d, int fmt)
+char* __cdecl d2_CreateSurface(void* d, int kind)
 {
 	return (void*) 0;
 }
@@ -314,12 +309,14 @@ int __cdecl d2_RunActiveHistoryMissionDialog(void)
 	return 0;
 }
 
-void __cdecl d2_RunBeweiseSichtenAltDialog(char* a, int* b)
+int __cdecl d2_RunBeweiseSichtenAltDialog(void)
 {
+	return 0;
 }
 
-void __cdecl d2_RunBlutracheDialog(int a)
+int __cdecl d2_RunBlutracheDialog(void)
 {
+	return 0;
 }
 
 int __cdecl d2_RunCouncilVoteDialog(char* a, char* p, char* q, int* out)
@@ -341,10 +338,6 @@ int __cdecl d2_RunMissionDialog(void)
 }
 
 void __cdecl d2_RunPersonalbuchDialog(char* a, char* b)
-{
-}
-
-void __cdecl d2_RunSpionageDialog(void)
 {
 }
 
@@ -378,9 +371,8 @@ void __cdecl d2_UnlockSurface(int a)
 {
 }
 
-int __cdecl d2_WaitHistoryMissionDialog(void)
+void __cdecl d2_WaitHistoryMissionDialog(int a)
 {
-	return 0;
 }
 
 void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m)
@@ -405,12 +397,12 @@ int __cdecl d3_CreateTexture(char* a, unsigned int b, int c, int d, int e, int f
 	return 0;
 }
 
-int __cdecl d3_FindCachedModel(char* s)
+int __cdecl d3_FindCachedModel(void)
 {
 	return 0;
 }
 
-char __cdecl d3_FormatModelVariantName(int a, int b, int mode, char* key, char* val)
+int __cdecl d3_FormatModelVariantName(void)
 {
 	return 0;
 }
@@ -419,9 +411,9 @@ void __cdecl d3_InitGateNodeFlags(void)
 {
 }
 
-char* __cdecl d3_LoadCachedModel(char* key, char* val)
+int __cdecl d3_LoadCachedModel(void)
 {
-	return (void*) 0;
+	return 0;
 }
 
 char __cdecl d3_LoadScene(const char* filename, void* stream, int progress)
@@ -433,11 +425,11 @@ void __cdecl d3_PreloadLowPolyAnims(char* a, int b, ...)
 {
 }
 
-void __cdecl d3_ReloadFloorTextureSlot(char* a, char* b, int c)
+void __cdecl d3_ReloadFloorTextureSlot(void)
 {
 }
 
-char __cdecl d3_ReparentObject(char* a, int b)
+int __cdecl d3_ReparentObject(void)
 {
 	return 0;
 }
@@ -455,10 +447,6 @@ void __cdecl d3_SetSkyLayerTransition(void* a, void* b, unsigned char c, float d
 }
 
 void __cdecl d3_ShowPflanzenMapEntries(int a)
-{
-}
-
-void __cdecl d3_SpawnCombatFlagObjects(void)
 {
 }
 
@@ -716,7 +704,7 @@ void __cdecl fcn_00517700(void* a, int b, ...)
 {
 }
 
-int __cdecl fcn_00519190(int a, ...)
+int __cdecl fcn_00519190(int id, ...)
 {
 	return 0;
 }
@@ -802,8 +790,9 @@ int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id)
 	return 0;
 }
 
-void __cdecl gm_FindRichestEntity(int* a, int* b)
+int __cdecl gm_FindRichestEntity(void)
 {
+	return 0;
 }
 
 int __cdecl gm_GetEntityOfficeRank(unsigned short a, int b)
@@ -811,8 +800,9 @@ int __cdecl gm_GetEntityOfficeRank(unsigned short a, int b)
 	return 0;
 }
 
-void __cdecl gm_GetJobTrainingAttributes(int k, int* a, int* b)
+int __cdecl gm_GetJobTrainingAttributes(void)
 {
+	return 0;
 }
 
 int __cdecl gm_PickRandomType26HeadPortrait(void)

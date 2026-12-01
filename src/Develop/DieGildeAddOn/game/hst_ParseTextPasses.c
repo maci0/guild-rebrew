@@ -1,4 +1,4 @@
-int __cdecl hst_ParseText_Fake_1st_Pass(int, int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl hst_ParseText_Fake_2nd_Pass(int, int);
 void __cdecl hst_ParseCommandline_2nd_Pass(int);
 

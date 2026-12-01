@@ -1,6 +1,6 @@
 extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void* buffer, int format, ...);
-void __cdecl gm_HandleFriedenStiften(void* rec, void* ctx);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLD 0x004f7400 */
 /* ADDRESS: GOLDTL 0x004f97f0 */

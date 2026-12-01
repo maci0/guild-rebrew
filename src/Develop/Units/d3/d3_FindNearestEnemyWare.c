@@ -5,9 +5,9 @@
 
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* g_9b46c0[];
 
-int __cdecl d3_CollectEnemyWareNode(char*, char*);
 void __cdecl d3_VisitSceneObjects(char*, int, int, int(__cdecl*)(char*, char*), char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char g_14ad1b0[];
 extern char d2_SelectedEntityUiFlags[];
 extern char g_14a7d28[];
@@ -6,7 +7,6 @@ void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void* p, int n);
 char* __cdecl RegisterStatusText(char* name, int id, int len);
 void __cdecl d2_OpenMeisterbriefDialog(char* obj);
-void __cdecl d2_SelectWealthOverviewTarget(char* obj);
 void __cdecl d2_ShowMoneyExchangeDialog(char* obj);
 void __cdecl d2_ShowLoanDialog(char* obj);
 void __cdecl d2_RunGeldleiheWechselDialog(char* obj);

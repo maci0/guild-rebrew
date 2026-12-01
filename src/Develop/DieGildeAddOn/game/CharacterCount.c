@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
-#ifdef REBREW_GOLD
-#define VA_67A370 0x5fb5b0
-#define VA_14D0020 0x1468ae0
-#define VA_14D0C20 0x14696e0
+#if defined(REBREW_GOLDDE)
+#define CHARACTER_CONTEXT_PTR 0x624f50
+#define CHARACTER_TABLE_VA 0x1474f20
+#elif defined(REBREW_GOLD)
+#define CHARACTER_CONTEXT_PTR 0x5fb5b0
+#define CHARACTER_TABLE_VA 0x1468ae0
 #else
-#define VA_67A370 0x67a370
-#define VA_14D0020 0x14d0020
-#define VA_14D0C20 0x14d0c20
+#define CHARACTER_CONTEXT_PTR 0x67a370
+#define CHARACTER_TABLE_VA 0x14d0020
 #endif
 
-
-// fcn_0040cd70 — count nodes with [n+0x88]==[VA_67A370].
+// fcn_0040cd70 — count nodes with [n+0x88]==[0x67a370].
 
 /* ADDRESS: GOLD 0x0040cd70 */
 /* ADDRESS: GOLDTL 0x0040dca0 */
@@ -21,9 +21,9 @@ int __cdecl CharacterCount(void)
 	int i;
 	int n;
 	int find;
-	find = *(int*) VA_67A370;
+	find = *(int*) CHARACTER_CONTEXT_PTR;
 	n = 0;
-	for (i = VA_14D0020; i < VA_14D0C20; i += 4) {
+	for (i = CHARACTER_TABLE_VA; i < CHARACTER_TABLE_VA + 0xc00; i += 4) {
 		int p;
 		p = *(int*) i;
 		if (p != 0 && *(int*) (p + 0x88) == find) {

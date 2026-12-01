@@ -4,6 +4,7 @@
 extern char* lpGebaeudePROT;
 extern float g_6629d0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern float g_662b10;
 
 unsigned short __cdecl gm_RandomMod(int range);
@@ -16,7 +17,6 @@ void __cdecl ahm_RequestSetMatchingSlotValue(int city, int id, float value);
 void __cdecl gm_IncreaseEntityStat(int a, unsigned short b);
 void __cdecl he_NotifyDomizilAccident(char* slot, int a, char* object);
 void __cdecl he_NotifyDomizilEvent(char* slot, int a, char* object);
-void __cdecl he_NotifyAlchemistDiscovery(char* slot, int a, char* object, void* record);
 void __cdecl he_NotifyDomizilSkillGain(char* slot, int a, char* object, int id);
 
 /* ADDRESS: GOLDTL 0x00576750 */

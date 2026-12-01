@@ -4,7 +4,7 @@ extern int d3_ActiveScene;
 
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
-char __cdecl d3_MatchObjectNameCallback(int a1, int a2);
+#include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x00411620 */
 int __cdecl d3_FindSceneObjectByName(int a1, int flags)

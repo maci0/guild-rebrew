@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 
 
 
@@ -9,7 +10,6 @@ int __cdecl d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count);
 void __cdecl d3_ReduceOctreeColors(unsigned int limit);
 void __cdecl d3_AssignOctreePalette(int a, int b);
 int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
-void __cdecl d3_CopyOctreePalette(int a);
 
 /* ADDRESS: GOLDDE 0x00419970 */
 int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)

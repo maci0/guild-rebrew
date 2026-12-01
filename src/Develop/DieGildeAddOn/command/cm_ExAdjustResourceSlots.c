@@ -1,4 +1,4 @@
-int __cdecl gm_ExecCannonFire(char*, char*);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 /* ADDRESS: GOLD 0x004cd1e0 */

@@ -40,7 +40,7 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005c0020 */
 /* ADDRESS: GOLDDE 0x005a2460 */
-void __cdecl fcn_005c0020(void)
+void __cdecl d2_RunOwnBeweiseSichtenDialog(void)
 {
 	int ids[32];
 	int v11[32];
@@ -119,7 +119,7 @@ void __cdecl fcn_005c0020(void)
 				d2_ShowBeweiseDetails((char*) &gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c,
 				    recs[selected].x0);
 		}
-	} while (main_RunFrameLoop((void*) fcn_005c0020, 0x657c7) != 0);
+	} while (main_RunFrameLoop((void*) d2_RunOwnBeweiseSichtenDialog, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }

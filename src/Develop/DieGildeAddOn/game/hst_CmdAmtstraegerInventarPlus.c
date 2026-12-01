@@ -1,11 +1,11 @@
 extern char g_7f4e09[];
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_IsSlotActivePerson(unsigned short);
 int __cdecl fcn_0064fcaf(char*);
-int __cdecl gm_FindObjektPrototypeByName(char*);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004b0a90 */

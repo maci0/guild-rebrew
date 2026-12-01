@@ -1,4 +1,4 @@
-int __cdecl d2_DrawBankSpriteScaled(int, int, int, void*, int, float);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 void __cdecl d2_SetQuadVertexColor(int, unsigned char, unsigned char, unsigned char);
 
 

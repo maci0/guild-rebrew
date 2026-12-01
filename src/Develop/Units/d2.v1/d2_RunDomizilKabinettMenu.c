@@ -12,6 +12,7 @@ extern char g_6a9604[];
 extern char g_6a95e8[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 
 void __cdecl d2_ClearStatusTextSlots(void);
@@ -19,7 +20,6 @@ int __cdecl main_RunFrameLoop(void (__cdecl*)(int, char*), int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunDomizilKabinettDialog(int, char*);
 void __cdecl d2_RunSpyCabinetDialog(int);
-void __cdecl d2_ShowCabinetSpyDialog(int);
 void __cdecl d2_RunSchleichendeLaehmungDialog(int);
 void __cdecl d2_RunBeweiseFaelschenDialog(int);
 

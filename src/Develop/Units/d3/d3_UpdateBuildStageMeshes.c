@@ -3,6 +3,7 @@ extern int g_6b23a4;
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 
 void __cdecl d3_VisitSceneObjects(int, int, int, int, void*);
 void __cdecl d3_SetSubtreeVisible(int, int);
@@ -11,7 +12,6 @@ int __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
 void __cdecl d3_DestroyObject(int);
 int __cdecl gm_SearchTable67(int);
-void __cdecl d3_CollectObjectCallback(void);
 int __cdecl fcn_0064d41a(char*, const char*, ...);
 char* __cdecl fcn_0064d1a0(char*, int);
 char* __cdecl fcn_0064d530(char*, const char*, unsigned int);

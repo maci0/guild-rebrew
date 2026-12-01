@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 extern char* g_14a5adc[15];
 
@@ -22,7 +23,6 @@ int __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_SetGroupVisibility(int, int);
 int __cdecl d2_CheckActionBlocker(char*, int);
 int __cdecl gm_GetRangeStatId(int, int);
-void __cdecl cm_RequestSetEntityLevel(int, int);
 void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"

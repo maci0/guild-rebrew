@@ -1,17 +1,16 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 extern int d3_ActiveScene;
 
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);
-int __cdecl ch_GenerateNearbyWalkablePoints(int*, int, float*);
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 char* __cdecl ch_CreateAction(char*, int, int, int, int);
 
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);
-int __cdecl ch_GenerateNearbyWalkablePoints(int*, int, float*);
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 char* __cdecl ch_CreateAction(char*, int, int, int, int);
 

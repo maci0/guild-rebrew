@@ -13,6 +13,7 @@
 
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -29,7 +30,6 @@ typedef struct S143b0Box {
 	float max[4];
 } S143b0Box;
 
-char __cdecl d3_ReparentObject(char*, int);
 void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
 int __cdecl d3_GetObjectVerticalBounds(char*, float*, float*);
 int __cdecl d3_ComputeObjectFootprintCorners(char*, float, float*, float*, float*, float*);

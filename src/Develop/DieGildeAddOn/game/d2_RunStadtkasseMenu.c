@@ -3,6 +3,7 @@
 
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern char gm_EntitySlotTable[];
 extern int g_14abb58;
 extern char g_6aae28[];
@@ -10,7 +11,6 @@ extern char g_6aae28[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowGildenkasseDialog(int);
 
 /* ADDRESS: GOLDDE 0x0058dc30 */
 void __cdecl d2_RunStadtkasseMenu(int building)

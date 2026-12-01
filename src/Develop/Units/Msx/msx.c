@@ -6,8 +6,6 @@
 extern int g_6b719c;
 extern char g_6b6f90[];
 int __cdecl msx_GetTimerHighestDelay(void);
-int __cdecl msx_OpenStream(int* lib, char* path, int* out);
-int __cdecl msx_GetStreamLengthMs(int h, int* len);
 int __cdecl msx_SetStreamVolume(int h, int v);
 int __cdecl msx_StartStream(int h);
 int __cdecl msx_SetStreamMsPosition(int h, int pos);

@@ -33,7 +33,7 @@ typedef struct
 extern PREDIGT_ENTITY gm_EntitySlotTable[];
 extern char gm_ActiveTownIndex;
 
-void __cdecl gm_FindRichestEntity(int* a, int* b);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 float __cdecl gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
 int __cdecl gm_GetLawEntry(int idx, PREDIGT_LAW_STAT* dst);
 int __cdecl gm_GetBuildingTechEffect(char* a, int b, int c);

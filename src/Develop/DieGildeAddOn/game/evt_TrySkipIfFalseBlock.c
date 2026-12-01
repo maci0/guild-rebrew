@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 
 
 extern char* evt_CurrentScript;
 
 void __cdecl evt_ReadToken(char* pos, void* t);
-void __cdecl evt_SkipBlock(int);
 void __cdecl evt_SeekSemicolon(void);
 
 /* ADDRESS: GOLDDE 0x00422000 */

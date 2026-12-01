@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs.h"
 typedef struct {
 	char pad_000[0x1fc];
 	void* kinder;
@@ -11,7 +12,6 @@ extern char s_6790b0[];
 void* __cdecl vfs_Tfopen(void*, char*, struct VFS_DIR*);
 int __cdecl CloseVfsStream(void*);
 void __cdecl vfs_WriteInt(int, int);
-void __cdecl d3_WriteSceneNodeTree(int, ITEM_448a00*);
 void __cdecl ReportClientMessage(const char*);
 void __cdecl d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);
 void __cdecl d3_UnlinkObject(ITEM_448a00*);

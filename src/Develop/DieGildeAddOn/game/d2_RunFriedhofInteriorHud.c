@@ -11,7 +11,7 @@ extern char g_6a998c[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunFriedhofUpgradeWorkerDialog(int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl d2_OpenFriedhofFogDialog(int);
 
 /* ADDRESS: GOLDDE 0x00575ff0 */

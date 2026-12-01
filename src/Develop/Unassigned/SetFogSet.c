@@ -4,7 +4,7 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-char __cdecl d3_InterpolateSceneFog(unsigned int a, unsigned int b, float v);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x0040e380 */
 int __cdecl SetFogSet(int* a, int* b, int* pct)

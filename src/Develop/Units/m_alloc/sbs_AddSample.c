@@ -22,9 +22,9 @@ unsigned int __cdecl sbs_AddSample(unsigned int bankName)
 		return 0xffffffff;
 	}
 	v2 = (char*) sbs_GetLastRootSample();
-	v3 = m_alloc(0x108, (char*) 0x679000);
 	v4 = bankName;
 	if (v2 != 0) {
+		v3 = m_alloc(0x108, (char*) 0x679000);
 		*(char**) (v2 + 0x104) = v3;
 		if (v3 != 0) {
 			int fn;
@@ -56,6 +56,7 @@ unsigned int __cdecl sbs_AddSample(unsigned int bankName)
 			return 0;
 		}
 	} else {
+		v3 = m_alloc(0x108, (char*) 0x679000);
 		*(char**) (sbs_BankManager + 0x38) = v3;
 		v3 = *(char**) (sbs_BankManager + 0x38);
 		if (v3 != 0) {

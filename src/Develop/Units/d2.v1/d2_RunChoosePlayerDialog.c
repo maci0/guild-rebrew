@@ -13,6 +13,7 @@ extern char* d2_Controls;
 extern char io_LastKeyScancode;
 extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/vfs/vfs.h"
 extern char g_7e22c0[];
 extern char g_7e23ea[];
 extern char g_7e240a[];
@@ -44,11 +45,8 @@ char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, ...);
-void __cdecl d2_SetBildArgument(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_ResetSelectionAndInput(void);
-void __cdecl d2_SelectControl(int);
-int __cdecl txt_GetCitySelectInfo(char*, char*);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);

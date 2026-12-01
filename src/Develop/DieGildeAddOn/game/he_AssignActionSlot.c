@@ -94,7 +94,7 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 		if ((((float) (int) tick < g_696550[cls] && g_696540[cls] <= (float) (int) tick)
 		     || rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d)
 		    && contextIdx >= 0 && slot->owner != 0
-		    && contextIdx * 0x3dc + 0x10432c0 != ((ACTION_CONTEXT_REC*) slot->owner)->field88) {
+		    && ((ACTION_CONTEXT_REC*) slot->owner)->field88 != contextIdx * 0x3dc + 0x10432c0) {
 			r = ch_CreateAction(slot->owner, 0x33, contextIdx, *(int*) (activeRec + 1), *(int*) (sceneObj + 2));
 			strcpy(r + 0x70, "sv_ChangePlayerHE");
 

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 // SIZE 0x64
 struct tok_4291c0 {
@@ -32,15 +33,12 @@ extern char* evt_MemberScopeScript;
 void __cdecl evt_ReadToken(char* pos, void* t);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 void __cdecl evt_RequestScriptExit(char* g);
-int __cdecl evt_PopCallFrame(char* g);
 int __cdecl evt_ParseWhile(void);
-void __cdecl evt_ParseIfHead(void);
 void __cdecl evt_IncludeScript(void);
 void __cdecl evt_ReturnFromFunction(void);
 void __cdecl evt_SetScriptFlowState1(void);
 void __cdecl evt_SetScriptFlowState2(void);
 void __cdecl evt_ClearScriptFlowState(void);
-void __cdecl evt_TrySkipIfFalseBlock(void);
 void __cdecl evt_ExecuteCommand(int);
 int __cdecl evt_ParseVariableAssignment(struct var_428d50* v);
 void __cdecl evt_EnterFunction(char*, int);

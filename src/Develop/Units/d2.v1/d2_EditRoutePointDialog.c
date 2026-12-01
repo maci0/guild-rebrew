@@ -47,7 +47,6 @@ void __cdecl d2_AddRoutePointMarker(int*, char*, int, int);
 int __cdecl d2_RunChooseRoutingGoodDialog(char*, int);
 unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char*, int, unsigned int);
 unsigned int __cdecl d2_ChooseRoutingGood(char*, int, unsigned int);
-int __cdecl d2_FindRadioSlotByValue(int*);
 void __cdecl d2_ClearRoutePointSlot(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x004bf1b0 */

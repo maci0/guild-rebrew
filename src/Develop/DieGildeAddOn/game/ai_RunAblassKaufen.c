@@ -2,6 +2,7 @@
 /* Command handler for the entity selection dialog: reacts to the show (0x12)
  * and hide (0x0f) command of the dialog record and drives the GUI helpers. */
 #include <math.h>
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 #pragma intrinsic(log10)
 
@@ -23,7 +24,6 @@ int __cdecl cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
 void __cdecl gs_ClearTargetStraftaten(int a0, int a1);
 void __cdecl he_NotifyAblassPurchase(int a0, char* a1, int a2, int a3, int a4);
 void __cdecl gm_ModifyHealth(int a0, int a1);
-void __cdecl he_NotifyConfession(int a0, char* a1, int a2);
 
 /* ADDRESS: GOLDTL 0x0049c590 */
 /* ADDRESS: GOLDDE 0x0048afd0 */

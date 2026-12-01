@@ -142,9 +142,7 @@ void __cdecl d3_UpdateSceneDetailLevel(int a, int b)
 {
 }
 
-void __cdecl d3_UpdateSunRays(char* a)
-{
-}
+
 
 char __cdecl d3sm_SampleHeight(char * a, float * b, int * c, int * d, float * e)
 {

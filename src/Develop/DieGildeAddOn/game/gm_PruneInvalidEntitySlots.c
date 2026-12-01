@@ -25,11 +25,11 @@ typedef struct
 // SIZE 0x170
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern unsigned char* lpGebaeudePROT;
 
 
-void __cdecl cm_SendSlotReleaseById(int id);
 
 void __cdecl gm_PruneInvalidEntitySlots(void)
 {

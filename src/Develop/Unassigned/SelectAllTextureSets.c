@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d3/client_scene_loader.h"
 
 // SIZE 0xcc
 struct query_40f4b0 {
@@ -12,7 +13,6 @@ struct query_40f4b0 {
 extern char str_empty[];
 extern int d3_ActiveScene;
 
-int __cdecl d3_SelectMatchingTextureSet();
 void __cdecl d3_VisitSceneObjects(char*, int, int, int (__cdecl*)(), struct query_40f4b0*);
 
 /* ADDRESS: GOLDTL 0x0040f4b0 */

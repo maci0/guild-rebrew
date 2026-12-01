@@ -4,9 +4,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
-CH_ACTION* __cdecl ch_NewAction(char* e);
-void __cdecl UsingGate(CH_ACTION* t);
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x004059f0 */

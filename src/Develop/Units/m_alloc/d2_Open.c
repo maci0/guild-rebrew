@@ -87,7 +87,6 @@ char* __cdecl m_alloc(int size, const char* tag);
 int __cdecl ReportClientMessage(const char* text);
 int __cdecl d2_FindResourceByName(const char* name);
 int __cdecl d2_Show(int idx, char* path);
-void __cdecl d2_CreateRenderToSurface(void);
 void __cdecl d2_InitQuadVertexBuffer(void);
 int __cdecl d2_SetClipRect(int a0, int a1, int a2, int a3);
 int __cdecl shp_InitRenderState(int a0, int a1);

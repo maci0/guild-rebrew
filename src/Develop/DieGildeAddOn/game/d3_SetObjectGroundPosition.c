@@ -2,7 +2,7 @@
 
 
 void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_AlignObjectToTerrain(char*, int, int);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x0057e010 */

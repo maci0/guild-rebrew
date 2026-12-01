@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl sb_CheckVoicePlaying(int);
-void __cdecl WaitForSample(int* a0);
 
 extern int* evt_WaitingScriptTask;
 extern int* evt_CurrentScript;

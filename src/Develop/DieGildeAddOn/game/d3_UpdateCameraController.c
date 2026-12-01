@@ -28,6 +28,7 @@ extern char g_14cf70f;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char gm_EntitySlotTable[];
 extern float g_774694;
 extern float d3_SavedCameraPos[3];
@@ -41,7 +42,6 @@ extern int g_1040494;
 extern int d2_ScreenHeight;
 
 int __cdecl d3_PanCameraFromInput(void);
-void __cdecl d3_UpdateCameraFromMouse(void);
 void __cdecl d3_AdjustCameraHeight(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl io_SetMouseCursorPos(int a, int b);

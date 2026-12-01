@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl cut_StartSceneCutscene(char *);
-int __cdecl d3_UpdateSeasonTextures(void);
 int __cdecl d3_UpdateWeatherAndSkyBlend(void);
 void __cdecl d3_ResetSkyDomeNormals(int, int);
 int __cdecl sb_LoadSampleBank(char *, int);

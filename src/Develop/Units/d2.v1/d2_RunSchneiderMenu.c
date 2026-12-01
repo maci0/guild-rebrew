@@ -7,6 +7,7 @@ extern int g_14b5be4;
 extern int g_14ab314;
 extern int g_14b5bb8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ad414[];
 extern char s_6ad3f0[];
 extern char s_6ad3e0[];
@@ -24,7 +25,6 @@ void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_ShowPersonalbuch(char*, char*);
 void __cdecl d2_OpenMeisterbriefDialog(char*);
 void __cdecl d2_ShowHandelSearch(char*, int);
-void __cdecl d2_SelectPlauschTarget(char*, int);
 void __cdecl d2_OpenContactEinkaufPanel(char*);
 
 /* ADDRESS: GOLDDE 0x005c64b0 */

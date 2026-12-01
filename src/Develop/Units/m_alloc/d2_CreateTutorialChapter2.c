@@ -46,13 +46,12 @@ void __cdecl d2_AllowTutCh2RathausMsg19(void);
 void __cdecl d2_AllowTutCh2Cat0fOr02Msg19(void);
 void __cdecl d2_AllowTutCh2Cat0fOr02Or12Msg19(void);
 void __cdecl d2_CheckTutCh2Step2Done(void);
-void __cdecl d2_InitTutCh2RathausStep(void);
-int __cdecl d2_CheckTutCh2Step3Done(int* msg);
-int __cdecl d2_CheckTutCh2RathausStepDone(int* msg);
-void __cdecl d2_UpdateTutCh2Action110Step(void);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
+void __cdecl d2_CheckTutCh2Step3Done(void);
+void __cdecl d2_CheckTutCh2RathausStepDone(void);
 void __cdecl d2_UpdateTutCh2Cat0dStep(void);
 void __cdecl d2_InitTutCh2GildeStep(void);
-void __cdecl d2_UpdateTutCh2Node13Step(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_FocusTutorialBuilding0x0a(void);
 void __cdecl d2_UpdateTutCh2Node74Step(void);
 

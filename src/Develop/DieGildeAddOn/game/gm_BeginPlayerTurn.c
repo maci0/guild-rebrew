@@ -96,8 +96,9 @@ extern unsigned char io_LastKeyScancode[];
 int __cdecl fcn_00509570(void*);
 int __cdecl gm_GetSeason(int*);
 int __cdecl gm_QuerySeason(pos14_7f4c00*);
-void __cdecl gm_UpdateDaylightSchedule(pos14_7f4c00*);
-int __cdecl ahm_DealPlayerPrototypes(void);
+#include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetBackdropResource(int);
@@ -106,7 +107,6 @@ void __cdecl d2_ReleaseOverlaySprite(void*);
 void __cdecl sv_WaitForNetworkSync(int);
 void __cdecl d2_DestroyScrollPerga(void);
 void __cdecl gm_BuildDealSummary(int, void*);
-void __cdecl gm_FindRichestEntity(short*, int*);
 void* __cdecl cm_RequestSysMessage(int, void*);
 int __cdecl cm_GetCommandStatus(void*);
 void __cdecl cm_StepCommandQueue(void);
@@ -117,7 +117,6 @@ void __cdecl cm_SendLogAction(int);
 void __cdecl cm_SendTraceEnd(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl gm_SendRandomTurnEvents(int, int);
 int __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_ToggleActionPopupBar(int);
 int __cdecl d2_CreateScrollPerga(void);
@@ -143,7 +142,6 @@ unsigned short __cdecl fcn_0042e410(int);
 int __cdecl gm_GetEntityMood(void*);
 int __cdecl gm_CalculateGebaeudeValue(void*, int);
 int __cdecl gm_IsNpcEntityState(void*);
-int __cdecl he_GetEntityHomeTarget(void*, int*, int*, int*);
 void* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
 void __cdecl fcn_00406120(void*);

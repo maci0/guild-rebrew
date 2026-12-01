@@ -2,6 +2,7 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* The caller (0x4f56b0) copies 0x2d bytes onto the stack: 11 dwords + 1 byte. */
 // SIZE 0x2d
@@ -9,7 +10,6 @@ typedef struct tag_req_2d {
 	char raw[0x2d];
 } STRAFTAT_TEXT_REQ;
 
-extern char str_Hm_das_ist_doch_nicht_verboten[];
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 

@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 // SIZE 0xe
@@ -15,7 +16,6 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-MISSION_RECORD* __cdecl gm_FindMissionByEntityId(int);
 
 
 /* ADDRESS: GOLD 0x004b3a90 */

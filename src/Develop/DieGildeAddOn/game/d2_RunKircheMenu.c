@@ -7,6 +7,7 @@ extern int g_14ab8f4;
 extern int g_14ab918;
 extern int g_14ab934;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 extern char io_LastKeyScancode;
 extern int gm_AllEntitiesControllable;
@@ -17,7 +18,6 @@ int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_RunChurchSermonDialog(char*);
 void __cdecl d2_RunTaufeDialog(char*, int);
-void __cdecl d2_OpenBeichteDialog(char*);
 void __cdecl d2_RunKircheSpendenDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00591790 */

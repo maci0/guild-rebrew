@@ -4,12 +4,12 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern int d3_ActiveScene;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl ch_QueuePlayAnimation(char* e, char* name, int param);
-int __cdecl ch_GenerateNearbyWalkablePoints(int, int, float (*)[4]);
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 char* __cdecl ch_CreateAction(char*, int, int, int, int);
 

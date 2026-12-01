@@ -13,7 +13,7 @@ struct snd_418e00 {
 	int keep;
 };
 
-extern char* tp_SoundSources;
+#include "Develop/Units/Msx/client_sound.h"
 
 void __cdecl sb_StopVoice(char*, int);
 void __cdecl d3snd_SetVoiceFlag0x10(char*, int);

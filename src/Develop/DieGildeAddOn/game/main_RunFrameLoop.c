@@ -13,6 +13,9 @@ extern int main_LoopFlags;
 extern int d2_InsideBuildingActive;
 extern int d3_SelectionBoxActive;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 extern int g_14a5544;
@@ -110,7 +113,6 @@ extern void d2_UpdateActionPopupFocus();
 extern void he_RunQueuedActions();
 extern void cm_RequestUpdateGameTime();
 extern int cut_UpdateCutscenes();
-extern void cm_FlushCommandQueue();
 extern void cm_PollCommandQueue();
 extern int cm_ExecCommand();
 extern void ProcessActiveContexts();
@@ -119,7 +121,6 @@ extern void d3_UpdateDaylightPhase();
 extern void d3_UpdateFrustumCellVisibility();
 extern void d3_UpdateCameraAnimAndSunRays();
 extern void d3_RenderDefaultFrame();
-extern void ch_CollectContextCharacters();
 extern void d3_UpdateBuildingSceneScripts();
 extern void d2_UpdateBuildingWorkerSlots();
 extern void ch_UpdatePendingPositions();
@@ -165,7 +166,6 @@ extern void io_PollMouseInput();
 extern void d2_UpdateViewportCenter();
 extern void d3_PresentFrame();
 extern void SetMasterVolume();
-extern void sb_SetMasterVolume();
 extern void fcn_5e43f0();
 extern void d2_UpdateQuickChatOverlay();
 extern void d2_RunChatConsole();

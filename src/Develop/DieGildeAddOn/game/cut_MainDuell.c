@@ -25,6 +25,10 @@ extern unsigned char cut_DuelDamageReductionB;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_9afde0;
 extern int cut_DuelFighterB;
 
@@ -34,10 +38,8 @@ void __cdecl cut_HandleDuellOfficeLoss(char* a0);
 void __cdecl cut_ResetEventSlots(void* event);
 void __cdecl cut_StartSceneCutscene(char* name);
 void __cdecl cut_InitShufflePool(int v);
-void __cdecl d3_UpdateSeasonTextures(void);
 int __cdecl gm_GetSeason(int* p);
 int __cdecl d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3);
-char __cdecl d3_InterpolateSceneFog(unsigned int a, unsigned int b, float t);
 void __cdecl d3_ResetActionTimers(void);
 void __cdecl msx_StartMusicIfAllowed(char* s);
 void* __cdecl sb_LoadSampleBank(char* name, int init);
@@ -52,7 +54,6 @@ int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 int __cdecl sb_CheckVoicePlaying(int* a);
 void __cdecl cut_WaitTicks(int dur);
 char* __cdecl d3_FindSceneObject(int o, int flags, int ptr, char* name);
-void __cdecl ch_QueueWalkToDummy(char* owner, char* text);
 char* __cdecl ch_CreateAction(char* e, int kind, int p);
 char* __cdecl ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int __cdecl d3snd_PlaySoundEffect(int a, int b, int c, int d);
@@ -70,7 +71,6 @@ void __cdecl io_FormatTextBuffer(char* out, int id, int a, int b);
 int __cdecl he_PostEntityMessage(int id, int arg, char* t1, int flags, int value, char* t2);
 int __cdecl cut_DestroyActiveCharacter(int a);
 void __cdecl evt_StopScriptIfActive(int a);
-void __cdecl cut_WaitForScriptExit(int a);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl cut_FadeToBlack(void);
 void __cdecl sb_ReleaseSampleBank(char* p);

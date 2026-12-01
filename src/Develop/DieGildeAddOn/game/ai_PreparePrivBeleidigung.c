@@ -8,12 +8,12 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int id);
 char* __cdecl he_StartHandlungSearch(int a, int b, int c);
 char* __cdecl he_fn_Handlung(void);
-unsigned int __cdecl gm_FindSimilarEntities(unsigned short* e, unsigned int max, int a2, float lo, float hi, unsigned short* out);
 unsigned short __cdecl gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x004a91a0 */

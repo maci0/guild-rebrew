@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl io_FormatTextBuffer(void *buf, int len);
 int __cdecl d2_OpenEntityPicker(char *a0, char *a1);
 int __cdecl gm_LookupEntityRecordById(int value);
-int __cdecl gm_IncreaseEntitySkill(unsigned char *e, int idx);
 
 /* ADDRESS: GOLDTL 0x005dd130 */
 /* ADDRESS: GOLDDE 0x005be6d0 */

@@ -14,4 +14,13 @@ int __cdecl amt_SendOfficeCommand(unsigned char id, unsigned char* ea, unsigned 
 int __cdecl amt_AssignEntityOfficeDefault(unsigned char* a1, unsigned char* a2);
 int __cdecl amt_FindOfficeSlotsByKind(int kind, int max, OFFICE_SLOT* out);
 
+#ifndef REBREW_SERVER
+struct ENTITY_RECORD;
+struct ENTITY_RECORD* __cdecl ai_PickOfficeRival(struct ENTITY_RECORD* subject);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ai_StartTheater(int a1, unsigned short* entity, int a3, char* action);
+#endif
+
 #endif

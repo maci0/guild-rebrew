@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #pragma pack(push, 1)
 
 /* SIZE 0x29 */
@@ -65,7 +66,6 @@ extern unsigned char gm_SelectedMissionIndex;
 
 int __cdecl gm_RandomMod(int);
 void __cdecl d3_TransformPoint(char *, char *, char *);
-void __cdecl cm_FlushCommandQueue(void);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 void __cdecl cm_BeginCommandSync(void);

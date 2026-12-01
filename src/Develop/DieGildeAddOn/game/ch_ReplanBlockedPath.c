@@ -1,15 +1,13 @@
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */
 #include <math.h>
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern void* g_6b5c5c; extern int d3_ActiveScene; extern char* d3_CurrentFloor;
 extern double g_662908; extern float g_662914;  extern float g_6628cc; extern const float flt_1_0;
 int __cdecl d3sm_GetObjectSuperMap();
 int __cdecl ch_RestoreGridRegion();
 int __cdecl ch_MarkGridDiamond();
 int __cdecl ch_DownsamplePath();
-char __cdecl ch_FindWalkableCell();
 int __cdecl ch_CopyMapBounds();
-int __cdecl ch_WorldToGridCoordinates();
-int __cdecl ch_ConvertGridPointToCharacterGrid();
 int __cdecl ch_CollectCharacterOccupiedCells();
 int __cdecl d3_GetContextIndex();
 int __cdecl fcn_0041db70();

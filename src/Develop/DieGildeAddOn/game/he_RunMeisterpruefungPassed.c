@@ -10,6 +10,7 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 extern unsigned char gm_InWorldHud;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
 int __cdecl gm_CompareGameTime(void*, void*);
 int __cdecl gm_LookupEntityRecordById(int);
@@ -23,7 +24,6 @@ void __cdecl io_AppendText(int, ...);
 void __cdecl cm_RequestSetEntityLevel(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl sb_FindBankByName(char*);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void __cdecl d2_CloseActionPopup(int);
 

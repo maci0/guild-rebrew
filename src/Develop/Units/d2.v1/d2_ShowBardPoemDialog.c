@@ -27,6 +27,14 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl he_StartHandlungSearch();
 
+#if defined(REBREW_GOLD)
+#define BARD_ACCEPT_ACTION 0
+#define BARD_WINDOW_STRIDE 0x3c4
+#else
+#define BARD_ACCEPT_ACTION 2
+#define BARD_WINDOW_STRIDE 0x3cc
+#endif
+
 /* ADDRESS: GOLDTL 0x005c1490 */
 /* ADDRESS: GOLDDE 0x005a38d0 */
 void __cdecl d2_ShowBardPoemDialog(void)
@@ -88,7 +96,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
 			} else if (d2_DialogButtonAction != -1) {
-				if (d2_DialogButtonAction == 2) {
+				if (d2_DialogButtonAction == BARD_ACCEPT_ACTION) {
 					gm_ApplyBardPoemEffect((unsigned char*)
 					    ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(int) gm_LocalPlayerSlot]), (int) e2,
 					    *(unsigned short*) (elem + 0xac));
@@ -117,7 +125,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 		idx = d2_CurrentWindowId;
 		d2_SetForm(h, 3);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, idx, 0x767);
-		*(int*) (g_10161b4 + idx * 0x3cc) = 0x30;
+		*(int*) (g_10161b4 + idx * BARD_WINDOW_STRIDE) = 0x30;
 		d2_SetForm(h, 2);
 		io_AppendText((int) *(unsigned short*) (rec + 0xc) + 2);
 		d2_DialogButtonAction = -1;
@@ -134,7 +142,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 		io_AppendText(0x1e5c);
 		d2_SetForm(h, 2);
 		io_AppendText(str_dollar_C);
-		*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc) = 0;
+		*(int*) (g_1016198 + d2_CurrentWindowId * BARD_WINDOW_STRIDE) = 0;
 		if (*(int*) rec == 0) {
 			io_AppendText(0x1e5e, (int) *(unsigned short*) (rec + 4) + 0x16b7);
 		} else if (*(int*) rec == 1) {

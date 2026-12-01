@@ -19,11 +19,8 @@ void __cdecl d3_UpdateObjectLighting(char*);
 #define fcn_0040cfb0 fcn_0040c090
 #endif
 
-char __cdecl d3_MoveObjectToScene(void*, void*, void*);
-void __cdecl d3_SetObjectPosition(void*, float*);
 int __cdecl d3_GetContextIndex(void*);
 void __cdecl ch_EnsureCharacterMeshes(char*);
-void __cdecl ch_RunAnimationScript();
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 
@@ -63,6 +60,7 @@ void __cdecl d3_PreloadLowPolyAnims(char*, int, ...);
 #include <stdarg.h>
 #include "../ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 
 #ifdef REBREW_GOLD
 #define ch_UNIVERSE_STRIDE 0x3e0

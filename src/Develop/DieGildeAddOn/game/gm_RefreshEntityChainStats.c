@@ -6,9 +6,10 @@ extern unsigned char g_slot_table[2];
 extern int cm_PacketDeltaBase;
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern double g_6640f0;
 
-void __cdecl gm_FindRichestEntity(short*, int*);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
@@ -16,7 +17,6 @@ void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl cm_RequestChangeFloat(int, int, float);
 void __cdecl cm_BeginSecondaryPacketDelta(int*);
-int __cdecl cm_AppendDesireDelta(unsigned char, float);
 void __cdecl cm_SendChangeDesire(void);
 
 /* ADDRESS: GOLDTL 0x004fd0a0 */

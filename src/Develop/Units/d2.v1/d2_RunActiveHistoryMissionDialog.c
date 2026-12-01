@@ -5,6 +5,7 @@ extern int d2_CurrentElementId;
 extern char gm_SelectedMissionIndex;
 extern int g_7728dc;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 int __cdecl gm_LookupMissionSpec(int a);
 void __cdecl d2_RunMissionBriefingDialog(int a, int b);
@@ -20,7 +21,6 @@ void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void* a, int b);
 void __cdecl d2_DestroyForm(int a);
 void __cdecl d2_ShowMissionSpecDialog(int a, int b);
-void __cdecl main_ExitToGameLoop(int a);
 void __cdecl sb_ReleaseSampleBank(int a);
 
 /* The dialog message the three choice handlers send. Only three fields are

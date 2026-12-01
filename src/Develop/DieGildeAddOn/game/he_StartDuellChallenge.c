@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 #pragma pack(push, 1)
 
 
@@ -21,7 +22,6 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
 void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-int __cdecl gs_CollectEvidenceForTarget(int id, int* out, unsigned short k);
 void __cdecl gm_GenerateShuffledIndices(int n, int* out);
 void __cdecl cm_RequestClearEvidenceLink(int a1, int a2, int a3);
 int __cdecl gm_IncrementMissionActionCount(char* a1, int kind);

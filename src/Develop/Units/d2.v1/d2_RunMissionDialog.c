@@ -36,6 +36,7 @@ extern char gm_MissionJobs[];
 extern int d2_CurrentElementId;
 extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern signed char gm_SelectedMissionIndex;
 
 Spec* __cdecl gm_LookupMissionSpec(int op);
@@ -52,7 +53,6 @@ void __cdecl cm_StepCommandQueue(void);
 void __cdecl d2_DestroyForm(int);
 int* __cdecl gm_AllocRandomMissionJob(int a, int b, int c);
 void __cdecl d2_ShowMissionSpecDialog(int a1, int flags);
-void __cdecl main_ExitToGameLoop(int flags);
 
 /* ADDRESS: GOLDTL 0x004b5df0 */
 /* ADDRESS: GOLDDE 0x004a4080 */

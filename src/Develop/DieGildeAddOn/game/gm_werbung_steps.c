@@ -16,6 +16,8 @@ float __cdecl gm_GetEntityAge(int a)
 {
 #ifdef REBREW_GOLD
 	return (float) (unsigned short) *(unsigned short*) (0x770b8a + (a & 0xffff) * 540);
+#elif defined(REBREW_GOLDDE)
+	return (float) (unsigned short) *(unsigned short*) (0x79cd4a + (a & 0xffff) * 540);
 #else
 	return (float) (unsigned short) *(unsigned short*) (0x7f4caa + (a & 0xffff) * 540);
 #endif

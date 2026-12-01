@@ -1,10 +1,10 @@
 #include <string.h>
+#include "Develop/Units/Msx/msx.h"
 
 #pragma intrinsic(strlen, strcpy, strcat)
 
 char* __cdecl fcn_00423a50(int);
 
-char* __cdecl sbs_GetFirstSetSample(int dir, char* buf, int size);
 char* __cdecl sbs_GetNextSample(char* p, char* buf, int size);
 
 /* ADDRESS: GOLDTL 0x00423f60 */

@@ -6,6 +6,7 @@ extern int sv_ClickedObjekt;
 extern int g_14abcbc;
 extern int g_14abcd8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14abce4;
 extern char s_6ab3a0[];
 extern char s_6ab394[];
@@ -21,7 +22,6 @@ char* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_ShowPersonalbuch(char*, char*);
 void __cdecl d2_ShowProductionSelection(char*);
 void __cdecl d2_SelectPatrolTarget(char*);
-void __cdecl d2_StartZollkasseTargetSelect(char*);
 void __cdecl d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00594720 */

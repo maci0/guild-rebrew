@@ -12,6 +12,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 extern char s_6ab6b8[];
 extern char s_6ab67c[];
 extern char s_6ab63c[];
@@ -23,7 +24,6 @@ void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl evt_CountActiveScripts(void);
-int __cdecl evt_CalcScriptMemSize(char*);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl d2_UpdateWindowDrag(char*);
 void __cdecl d2_CloseWindow(int);

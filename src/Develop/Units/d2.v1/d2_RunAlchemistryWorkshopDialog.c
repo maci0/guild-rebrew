@@ -34,6 +34,7 @@ extern char g_6a93c0[];
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -54,7 +55,6 @@ void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl d2_AddWindowTextButton(int, int, int, char*, int);
 void __cdecl d2_SetElementWidth(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-char* __cdecl ahm_CalcWorkshopOutputScore(char*);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
@@ -62,7 +62,6 @@ int __cdecl d2_RunDomizilSkillConfirmDialog(char*, int*, int);
 int __cdecl d2_RunDomizilSkillDialog(char*, int*);
 int __cdecl d2_ConfirmFireAlchemist(char*, int*);
 void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_ShowAlchemyFormulaBook(int);
 
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDE 0x0056b5d0 */

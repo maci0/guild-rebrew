@@ -2,7 +2,6 @@
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_FindEntityCandidate(short*, int, int, unsigned short*, float, float, unsigned short*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float __cdecl gm_RandomFloat01(void);
 

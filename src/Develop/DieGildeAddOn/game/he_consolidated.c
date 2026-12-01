@@ -15,10 +15,8 @@ struct CUTSCENE_EVENT_SLOT {
 
 extern char cut_Cutscenes[];
 
-void __cdecl cut_SkipCombatCutscene(void);
 void __cdecl cut_HandleOfficeSessionStep(void);
 void __cdecl cut_HandleOfficeSessionEvent(void);
-void __cdecl cut_HandleProzessEvent(void);
 void __cdecl cut_SelectDuellResponse(void);
 void __cdecl d2_RunDuellPromptDialog(void);
 void __cdecl cut_NoopTobyCutsceneStep(void);

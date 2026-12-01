@@ -39,6 +39,7 @@ void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3_ClearSceneState(void);
 int __cdecl main_GetLanguage(void);
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl ReportClientMessage(char *);
 void __cdecl d3_SetViewport(float, float, int, int, int, int, int, int, int);
 void __cdecl d2_ClearScreen(void);
@@ -55,7 +56,6 @@ void __cdecl msx_SetFadeDuration(int);
 void __cdecl evt_ResetCurrentContextId(void);
 int __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_OpenFileSelector(int, int, char *, char *, char *, char *);
 int __cdecl fcn_0064d41a(char *, char *, char *, ...);
 int __cdecl main_LoadCitySelectionScene(char *, int);
 int __cdecl d2_ShowCreditsScreen(void);

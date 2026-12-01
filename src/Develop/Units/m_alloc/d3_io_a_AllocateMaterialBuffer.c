@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 char str_d3_io_a_AGIMaterialBuffer[] = "d3_io_a:AGIMaterialBuffer";
-extern char str_d3_io_a_AGIMaterialBuffer[];
 
 char* __cdecl fcn_0064f026(char* s, const char* delim);
 int __cdecl atoi(const char* s);

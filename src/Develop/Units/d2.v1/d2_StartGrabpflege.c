@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern int d2_GrabpflegeTitleId;
 extern int d2_GrabpflegeTitleId;
 
@@ -6,7 +7,6 @@ extern int d2_GrabpflegeTitleId;
 int __cdecl d2_CheckOwnerBlocked(int);
 void __cdecl d2_RunGraveyardPickerDialog(int, int, int, int, void*);
 void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_ConfirmGrabpflege(void);
 
 /* ADDRESS: GOLDDE 0x00575820 */
 void __cdecl d2_StartGrabpflege(int a)

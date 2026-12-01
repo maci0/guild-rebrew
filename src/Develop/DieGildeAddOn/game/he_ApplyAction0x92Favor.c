@@ -1,6 +1,7 @@
 extern unsigned char* lpGebaeudePROT;
 extern float g_6652d8[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 // SIZE 0x21c
 struct s_7f4ca0 {
 	char pad[2];
@@ -16,7 +17,6 @@ extern char gm_EntitySlotTable[];
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gv_SendExtendProductionTime(char*, unsigned char*, int, int, short, int);
-void __cdecl he_NotifyFriedhofEvent0x414f(struct s_7f4ca0*, char*, unsigned char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00560ed0 */
 void __cdecl he_ApplyAction0x92Favor(char* o)

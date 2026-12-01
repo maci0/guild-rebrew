@@ -48,7 +48,6 @@ void __cdecl ch_SetLowPolyMode(unsigned char);
 void __cdecl d3_SetCameraHeightFraction(int);
 void __cdecl d3_SetFloorMipmapping(unsigned char);
 void __cdecl d3_ReleaseUnusedSceneObjects(void);
-void __cdecl d3_SetHighlightMode(int);
 void __cdecl d3_SetGammaParams(float*, float*, float*);
 
 /* ADDRESS: GOLDDE 0x005c3800 */

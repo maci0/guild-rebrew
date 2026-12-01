@@ -1,4 +1,6 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -36,9 +38,7 @@ void __cdecl d3_TransformPoint(char* object, float* in, float* out);
 int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
 char* __cdecl d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 void __cdecl d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
-void __cdecl d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned char b);
 int __cdecl d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
-int __cdecl he_ArrangeEntityMarkers(char* entity);
 
 /* ADDRESS: GOLDTL 0x00546590 */
 /* ADDRESS: GOLDDE 0x0052cc10 */

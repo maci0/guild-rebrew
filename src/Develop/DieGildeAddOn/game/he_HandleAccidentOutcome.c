@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 /* Message object handed to fcn_004c5530. Field offsets and the 0xf8 extent
  * come from the reference stores and its `rep stosd` clear. */
@@ -39,7 +40,6 @@ int __cdecl cm_SendCopyEntityData(ACCIDENT_DEATH_MSG* msg);
 void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
 int __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* text);
 float __cdecl gm_GetEntityMaxHealth(unsigned short* e);
-int __cdecl he_GetEntityHomeTarget(unsigned short* e, int* a, int* b, int c);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 int __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d,
                                    int e, int f, int g, void* h);

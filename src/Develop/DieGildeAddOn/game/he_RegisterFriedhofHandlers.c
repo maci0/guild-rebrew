@@ -5,30 +5,23 @@ int __cdecl he_RegisterHandler(int, void (__cdecl*)(char*), void (__cdecl*)(char
 int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
 void __cdecl he_StartAction0x88(void);
 void __cdecl he_RunHeimsuchung(void);
-void __cdecl he_StartHauchDesVerfalls(void);
 void __cdecl he_RunHauchDesVerfalls(void);
 void __cdecl he_StartRohstoffsuchen(void);
 void __cdecl he_RunRohstoffsuchen(void);
-void __cdecl he_StartGrabpflege(void);
 void __cdecl he_RunGrabpflege(char* a0);
 void __cdecl he_StartDeathPact(void);
 void __cdecl he_RunDeathPact(void);
 void __cdecl he_StartDeathPactPrompt(void);
-void __cdecl he_HandleDeathPactPrompt(void);
 void __cdecl he_StartAction0x8e(void);
 void __cdecl he_RunDeathPactCollection(void);
 void __cdecl he_StartUpgraden(void);
-void __cdecl he_RunUpgraden(char* e);
-void __cdecl he_StartAction0x90(void);
-void __cdecl he_RunAction0x90(void);
-void __cdecl he_StartNecromancerFog(void);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl he_UpdateNecromancerFog(void);
-void __cdecl he_StartAction0x93(void);
 void __cdecl he_RunAction0x93(void);
 void __cdecl he_StartFriedhofStealAction(char*);
 void __cdecl he_RunFriedhofStealAction(char*);
 void __cdecl he_StartMeisterpruefung(void);
-void __cdecl he_RunMeisterpruefung(void);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 /* ADDRESS: GOLDDE 0x0055df80 */
 int __cdecl he_RegisterFriedhofHandlers(void)

@@ -2,10 +2,10 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int);
-int* __cdecl ahm_PickRandomUnknownRecipe(char*);
 int __cdecl ahm_CalcUnlockDuration(char*, int*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);

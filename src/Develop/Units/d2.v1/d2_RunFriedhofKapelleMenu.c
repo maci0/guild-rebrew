@@ -1,6 +1,7 @@
 extern int d2_SelectedEntityUiFlags;
 extern int g_14b5874;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 #ifdef REBREW_GOLD
 #define VA_58FDC0 0x587820
@@ -19,7 +20,6 @@ extern char g_6a9580[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d3_TriggerFriedhofChatScript(char*);
 void __cdecl he_DispatchEntityInteractReturn(char*);
 void __cdecl d2_RunProduktionDialog(char*);
 void __cdecl d2_OpenTransportPanel(char*);

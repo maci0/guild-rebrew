@@ -8,6 +8,7 @@ typedef struct {
 
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_14aad38;
 extern int g_14aac9c;
 extern char g_7d4190[];
@@ -15,7 +16,6 @@ extern char g_7d4190[];
 int __cdecl amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_CheckActionBlocker(ZUNFT_UPGRADE_ENTITY_VIEW* e, int);
-void __cdecl d2_RunZunftLevel2Dialog(void);
 void __cdecl d2_RunCityScrollMapDialog(int, char*, int, void (__cdecl*)(void), int);
 
 #pragma optimize("y", off)

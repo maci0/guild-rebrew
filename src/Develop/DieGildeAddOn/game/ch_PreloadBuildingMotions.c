@@ -12,9 +12,9 @@ typedef struct {
 } Obj;
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 extern unsigned char* lpGebaeudePROT;
 
-void __cdecl ch_CollectContextCharacters(unsigned char* home);
 void __cdecl ch_PreloadCharacterMotions(char* view, int n, ...);
 
 /* ADDRESS: GOLDDE 0x00501110 */

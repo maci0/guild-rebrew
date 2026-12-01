@@ -23,7 +23,7 @@ int __cdecl d2_InitWindowBounds(int);
 int __cdecl d2_PopulateOwnerBuildingList(char*, int, int*);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl d2_ShowBuildingTurnSummary(int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"

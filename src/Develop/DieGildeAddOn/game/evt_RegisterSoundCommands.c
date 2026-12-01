@@ -7,16 +7,14 @@ extern int g_67719c;
 extern int g_6771a0;
 extern int g_6771a4;
 
-int __cdecl LoadSampleBank();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl KillSampleBank();
 int __cdecl PlaySampleHandle();
 int __cdecl PlaySample();
-int __cdecl PlaySample3D();
+#include "Develop/Units/Msx/client_sound.h"
 int __cdecl StopSample();
 int __cdecl GetSampleBankHandle();
-int __cdecl GetSampleHandle();
-int __cdecl SpeechQueued();
-int __cdecl WaitForSample();
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 void __cdecl evt_RegisterVariable(const char*, void*, ...);
 

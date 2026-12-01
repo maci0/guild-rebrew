@@ -25,10 +25,7 @@ void __cdecl ai_PlayCardGameTurn(void)
 {
 }
 
-int __cdecl d2_BuildProduktionSlotGrid(int a, int b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_EnterObjektInterior(int a)
 {

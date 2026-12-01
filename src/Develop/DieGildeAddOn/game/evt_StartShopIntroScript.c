@@ -1,4 +1,4 @@
-void __cdecl d3snd_PlayShopFavorGreeting();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char g_6a1f54[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "game_data.h"

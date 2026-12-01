@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int gm_QueuedCommandCount;
 #pragma pack(2)
 typedef struct {
@@ -20,7 +21,6 @@ void __cdecl cm_StepCommandQueue(void);
 void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
 int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void __cdecl cm_RequestChangeAttribute(void);
-float __cdecl gm_AgeAndUpdateEntity(void*);
 void __cdecl cm_SendSwapEntityModel(int entity_id, char* model_name);
 void __cdecl gm_MaintainNpcPopulation(void);
 

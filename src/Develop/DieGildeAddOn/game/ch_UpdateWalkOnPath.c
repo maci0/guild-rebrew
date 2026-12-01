@@ -12,16 +12,15 @@ extern char g_6b5c38[];
 extern char g_66292c[];
 extern char g_662924[];
 extern char g_662920[];
-extern char g_66291c[];
+extern float g_66291c;
 #include <math.h>
 #include <string.h>
 
-extern int __cdecl ch_FindNearbyWalkers(void *, char *);
-extern int __cdecl ch_ReplanBlockedPath(void *, int, char *);
 extern void __cdecl ch_FinishAni(void *);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
-extern void __cdecl ch_BuildWalkPathBuffer(void *);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern void __cdecl m_FreeTracked(void *);
 extern void __cdecl d3_SetNodePosition(int, void *);
 extern float __cdecl d3_ComputeYawToTarget(int, float *);

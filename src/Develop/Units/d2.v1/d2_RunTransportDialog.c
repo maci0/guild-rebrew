@@ -61,7 +61,6 @@ int __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl io_AppendText(int, ...);
 void __cdecl d2_ResetBuildingUiSlots(void);
 void __cdecl d2_SyncProduktionSlotGrid(char*, int);
-void __cdecl d2_DrawProduktionSlotGrid(int, int, int, char*, int);
 
 /* Transport dialog: shows the export/import pick for building b and
  * redraws whenever the direction changes. */

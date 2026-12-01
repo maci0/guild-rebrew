@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
@@ -11,8 +12,6 @@ void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d3_UpdateBuildingInteriorState(void);
-void __cdecl d2_OpenShopTradePanel(int);
-void __cdecl d2_OpenLagerTradeMode2(int);
 
 /* ADDRESS: GOLDDE 0x00583220 */
 void __cdecl d2_RunKontorTradeHud(int a)

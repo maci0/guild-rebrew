@@ -1,9 +1,9 @@
-#ifdef REBREW_GOLD
-#define VA_7DCAE0 0x758ca0
-#define VA_7E1AE0 0x75dca0
+#if defined(REBREW_GOLDDE)
+#define AP_EVENT_TABLE_VA 0x784e60
+#elif defined(REBREW_GOLD)
+#define AP_EVENT_TABLE_VA 0x758ca0
 #else
-#define VA_7DCAE0 0x7dcae0
-#define VA_7E1AE0 0x7e1ae0
+#define AP_EVENT_TABLE_VA 0x7dcae0
 #endif
 
 
@@ -15,7 +15,7 @@ void __cdecl he_TickApEvents(void)
 	int a;
 	signed char* p;
 
-	for (a = VA_7DCAE0; a < VA_7E1AE0; a += 0x50) {
+	for (a = AP_EVENT_TABLE_VA; a < AP_EVENT_TABLE_VA + 0x5000; a += 0x50) {
 		p = (signed char*) a;
 		*p = (signed char) (*p - 1);
 		if (*p <= 0) {

@@ -32,6 +32,7 @@ typedef struct Req {
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char gm_MissionJobs[];
 extern signed char gm_SelectedMissionIndex;
 
@@ -43,7 +44,6 @@ int __cdecl gm_AllocMissionJob(int a1, int a2, int a3);
 int __cdecl cm_RequestSysMessage(int, Req*);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
-void __cdecl main_ExitToGameLoop(int flags);
 
 /* ADDRESS: GOLDTL 0x004b62e0 */
 /* ADDRESS: GOLDDE 0x004a4570 */

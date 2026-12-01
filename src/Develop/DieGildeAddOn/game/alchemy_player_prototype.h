@@ -30,5 +30,7 @@ typedef struct {
 	int b;
 } ALCHEMY_RECIPE_PROTOTYPE;
 // SIZE 0xc
+void __cdecl ahm_ClearDrawSlot(ALCHEMY_DRAW_SLOT* slot);
+ALCHEMY_RECIPE_PROTOTYPE* __cdecl ahm_FindRecipePrototypeByKey(int key);
 
 #endif

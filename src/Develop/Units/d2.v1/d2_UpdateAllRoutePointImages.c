@@ -1,7 +1,7 @@
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern char d2_RadioSlots[];
 
 
-void __cdecl d2_UpdateRoutePointImage(void*);
 
 /* ADDRESS: GOLDDE 0x004ad790 */
 void __cdecl d2_UpdateAllRoutePointImages(void)

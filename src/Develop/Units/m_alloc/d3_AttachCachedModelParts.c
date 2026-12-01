@@ -13,11 +13,11 @@ typedef struct
 // SIZE 0x1384
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 
-int __cdecl d3_FindCachedModel(char* s);
 void __cdecl d3_AddObjectDrawData(char* o);
 void __cdecl d3_AttachModelPart(char* o, void* part, char* name);
-char __cdecl d3_FormatModelVariantName(char* a, int b, int mode, char* key, char* val);
 
 /* ADDRESS: GOLDTL 0x00449f90 */
 /* ADDRESS: GOLDDE 0x00440670 */

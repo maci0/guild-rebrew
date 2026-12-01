@@ -46,10 +46,7 @@ void __cdecl d2_CheckTutCh2Step2Done(void)
 {
 }
 
-int __cdecl d2_ClearAndScrollSubform(int a, int b, int c)
-{
-	return 0;
-}
+
 
 int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e)
 {

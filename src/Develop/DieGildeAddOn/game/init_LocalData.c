@@ -3,6 +3,7 @@
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
@@ -23,7 +24,6 @@ extern char* gm_RichterEvangelisch;
 extern char* g_773db4[];
 
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl gm_UpdateAllTownSeasonPrices(void);
 void __cdecl gm_InitTownGoodsTable(int);
 #include "Develop/Units/Error/error_message.h"
 void __cdecl init_AssignBuildingNames(void);

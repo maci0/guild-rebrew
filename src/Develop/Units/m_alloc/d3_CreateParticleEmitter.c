@@ -1,6 +1,6 @@
 void __cdecl d3_UpdateDirectedEmitter();
 void __cdecl d3_UpdateDriftEmitter();
-void __cdecl d3_StepParticleEmitter();
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #pragma optimize("y", off)

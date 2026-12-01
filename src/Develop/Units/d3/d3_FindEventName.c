@@ -9,7 +9,6 @@ SCENE_EVENT_ENTRY d3_SceneEvents[8] = {
     { "SCENE_EXIT", 5 },
     { "SCENE_SUPERVISOR", 6 },
 };
-extern SCENE_EVENT_ENTRY d3_SceneEvents[8];
 
 /* ADDRESS: GOLD 0x0043e710 */
 /* ADDRESS: GOLDTL 0x0043b550 */

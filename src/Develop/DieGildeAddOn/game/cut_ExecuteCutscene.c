@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern double dbl_6640e8;
 extern double dbl_6629c8;
@@ -32,7 +33,6 @@ void __cdecl tb_CloseFunction(char* a);
 void __cdecl d2_RestoreHudPanels(void);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_ResetSkyDomeNormals(int a, int b);
-void __cdecl d3_InterpolateSceneFog(int a, int b, int c);
 void __cdecl d3_UpdateSceneDetailLevel(int a, int b);
 void __cdecl d3_PrecacheAllSceneTextures(int a);
 void __cdecl d2_ReleaseOverlaySprite(int a);

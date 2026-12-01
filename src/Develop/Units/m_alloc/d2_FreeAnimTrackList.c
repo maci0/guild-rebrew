@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	char pad0[0x4];
 	unsigned short count;
@@ -6,7 +7,6 @@ typedef struct {
 } D2_ANIM_TRACK_LIST;
 // SIZE 0x1c
 
-void __cdecl d2_ReleaseSurfaceGroup(void*, D2_ANIM_TRACK_LIST*);
 void __cdecl m_FreeTracked(void*);
 
 

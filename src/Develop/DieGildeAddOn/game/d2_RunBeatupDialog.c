@@ -15,7 +15,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl io_AppendText(int, int, int, int);
-void __cdecl d2_DrawLawCandidateStatus(int*);
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl gm_SelectRandomEntityCandidate(unsigned short*);

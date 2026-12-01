@@ -49,6 +49,12 @@ struct item_table {
 
 /* Modal sub-dialog for picking the guard shift. The first block drives the
  * generic selection page, the second the concrete shift of one guard. */
+#if defined(REBREW_GOLD)
+#define COMBAT_START_ACCEPT_ACTION 0
+#else
+#define COMBAT_START_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x004d5940 */
 /* ADDRESS: GOLDDE 0x004c2890 */
 unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
@@ -139,7 +145,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				cut_CombatResolved = 1;
 				answer = 0;
 			}
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == COMBAT_START_ACCEPT_ACTION) {
 				answer = 1;
 				d2_DialogCloseRequested = 1;
 			} else if (d2_DialogButtonAction == 1) {

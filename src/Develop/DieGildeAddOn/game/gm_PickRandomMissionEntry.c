@@ -1,8 +1,8 @@
 #include "g_680bd0.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 int __cdecl gm_CountMissionEntriesByKey(int);
-int __cdecl gm_MissionRandomMod(int);
 
 
 /* ADDRESS: GOLDTL 0x004b3db0 */

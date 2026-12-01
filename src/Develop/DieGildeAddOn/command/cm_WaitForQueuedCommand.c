@@ -3,8 +3,8 @@
 
 extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
-void __cdecl cm_FlushCommandQueue(void);
 int __cdecl cm_PollCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x004b23b0 */

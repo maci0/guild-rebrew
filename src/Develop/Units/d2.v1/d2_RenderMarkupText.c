@@ -41,7 +41,6 @@ int __cdecl d2_SetFieldTextId(int a, int b);
 int __cdecl d2_AddElementToWindow(int x, int y, int img, int a1);
 void __cdecl d2_SetControlText(int img, char* text);
 int __cdecl d2_AddWindowText(int x, int y, int img, int a1);
-int __cdecl d2_SetEditControlText(int a, int b);
 int __cdecl d2_AddWindowTextButton(int x, int y, int name, int table, int a1);
 int __cdecl _isctype(int c, int type);
 int __cdecl d2_GetResourceData(int table, int index);

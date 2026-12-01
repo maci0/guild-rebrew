@@ -3882,6 +3882,16 @@ void __cdecl gm_KillSpieler(unsigned int index, int arg2)
  * link fields and sets capacity counters. */
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#include "game_timestamp.h"
+/* Per-slot id list at slot + 0x5c: GOLDDE lea edi,[ebp+0x79cd9c] at 0x4f1feb,
+ * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b. */
+#if defined(REBREW_GOLDDE)
+#define KILL_SLOT_IDS 0x79cd9c
+#else
+#define KILL_SLOT_IDS 0x7f4cfc
+#endif
+extern Rec2d_9a3800 cm_CrimeRecords[512];
+extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern int gm_EntityCount;
 void __cdecl gm_CleanupPlayerActions(void*);
 void __cdecl he_NotifyStraftatExpired(void*, void*);
@@ -3907,31 +3917,31 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 	int v5;
 
 	v12 = slotIndex * 0x21c;
-	ent = (char*) 0x7f4ca0 + v12;
+	ent = gm_EntitySlotTable + v12;
 	v4 = *(int*) (ent + 4);
 	if (ent[2] != 0x0f) {
-		*(unsigned short*) (ent + 0x28) = *(unsigned short*) 0x7f4c00;
 		ent[8] = 0;
+		*(unsigned short*) (ent + 0x28) = *(unsigned short*) &gm_GameTime;
 		gm_CleanupPlayerActions(ent);
 		ent[2] = 0x0f;
 		e = 0;
 		v15 = 0;
 		v9 = 0;
-		p = (char*) 0x7f4ca2;
+		p = gm_EntitySlotTable + 2;
 		do {
 			if (*p == 0x06) {
-				e = (char*) (v9 * 0x21c + 0x7f4ca0);
+				e = gm_EntitySlotTable + v9 * 0x21c;
 				break;
 			}
 			p += 0x21c;
 			v9 += 1;
-		} while ((int) p < 0x85a0a2);
+		} while ((int) p < (int) (gm_EntitySlotTable + 0x65402));
 		v9 = *(int*) (ent + 4);
-		v10 = (int*) 0x9a3816;
+		v10 = (int*) ((char*) cm_CrimeRecords + 0x16);
 		do {
 			if (*v10 == v9) {
 				v5 = *(int*) ((char*) v10 - 0x16);
-				v8 = (int*) 0x99f800;
+				v8 = (int*) cm_CrimeEvidenceLinks;
 				do {
 					if (v8[1] == v5) {
 						if (e != 0 && *(int*) (e + 4) == *v8) {
@@ -3941,13 +3951,13 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 						*v8 = -1;
 					}
 					v8 += 2;
-				} while ((int) v8 < 0x9a3800);
+				} while ((int) v8 < (int) &cm_CrimeEvidenceLinks[0x800]);
 				v10[-1] = -1;
 				*v10 = -1;
 				*(int*) ((char*) v10 - 0x16) = -1;
 			}
 			v10 = (int*) ((char*) v10 + 0x2d);
-		} while ((int) v10 < 0x9a9216);
+		} while ((int) v10 < (int) ((char*) cm_CrimeRecords + 0x5a16));
 		if (v15 != 0 && e != 0 && e != ent) {
 			he_NotifyStraftatExpired(e, ent);
 		}
@@ -3969,7 +3979,7 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 		if (*(unsigned short*) ent != 0xffff) {
 			gm_EntityCount -= 1;
 		}
-		v10 = (int*) 0x7f4cfc;
+		v10 = (int*) (gm_EntitySlotTable + 0x5c);
 		do {
 			v9 = 8;
 			v8 = v10;
@@ -3981,15 +3991,15 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 				v9 -= 1;
 			} while (v9 != 0);
 			v10 += 0x87;
-		} while ((int) v10 < 0x85a0fc);
+		} while ((int) v10 < (int) (gm_EntitySlotTable + 0x6545c));
 		v10 = (int*) ent;
 		for (v9 = 0; v9 < 0x87; v9++) {
 			v10[v9] = 0;
 		}
 		v9 = 8;
-		v14 = (unsigned int*) (0x7f4cfc + v12);
+		v14 = (unsigned int*) (KILL_SLOT_IDS + v12);
 		*(unsigned short*) ent = 0xffff;
-		*(int*) (0x7f4ca4 + v12) = -1;
+		*(int*) (gm_EntityIdField + v12) = -1;
 		do {
 			*v14 = 0xffffffff;
 			v14 += 1;
@@ -3998,10 +4008,10 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 		if (removeMode != 1) {
 			return;
 		}
-		fcn_0064d41a(buf, (char*) 0x699918, v4);
+		fcn_0064d41a(buf, "gm_KillSpieler: Killing Player <id = %i> permanently", v4);
 		return;
 	}
-	fcn_0064d41a(buf, (char*) 0x6998e0, v4);
+	fcn_0064d41a(buf, "gm_KillSpieler: Killing Player <id = %i>, holding data", v4);
 }
 #endif
 

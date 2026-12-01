@@ -31,5 +31,14 @@ char* __cdecl cut_CreateCharacterAtPosition(char* resource, float* position);
 void __cdecl ch_GetCameraView(char* object, int view, float* position, float* rotation);
 void __cdecl ch_SetCameraView(char* object, int view);
 void __cdecl ch_AnimateCameraView(char* object, int view, int mode);
+#ifndef REBREW_SERVER
+void __cdecl ch_WalkOnPath58(char* obj);
+#endif
+
+/* Client-only callers; declared in server sources these move server code. */
+#ifndef REBREW_SERVER
+void __cdecl ch_DequeueIfIdle(char* a);
+void __cdecl ch_HideAttachedCharacter(char* entity);
+#endif
 
 #endif

@@ -23,4 +23,11 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...);
 /* ADDRESS: GOLD 0x01469700 */
 extern CH_ACTION_DECLARATION ch_ActionDefinitions[64];
 
+#ifndef REBREW_SERVER
+unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext);
+#endif
+void __cdecl ch_ExecuteAttachAnimation(char* task);
+void __cdecl ch_RunWalkToRandomDummy(char* ev);
+void __cdecl ch_RunAnimationEvent(char* ev);
+
 #endif

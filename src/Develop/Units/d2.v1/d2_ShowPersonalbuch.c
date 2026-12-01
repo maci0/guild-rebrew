@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 /* Personnel/mercenary book controller. Native extent 0x005b6300..0x005b787b
@@ -149,7 +150,6 @@ void __cdecl d2_SelectRadioGroup(int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
 void __cdecl d2_UpdateGauge(int, int, int);
-void __cdecl d2_ClearGauge(int);
 void __cdecl d2_PopulateBookActionGauge(int, int, int, int);
 void __cdecl fcn_00473a90(int, int);
 int __cdecl main_RunFrameLoop(int, int);

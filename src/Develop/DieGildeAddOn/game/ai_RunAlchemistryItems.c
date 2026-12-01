@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* s;
 	int id;
@@ -13,7 +14,6 @@ extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_QueryEntities(int a, int b, int c, ...);
 float* __cdecl gm_LookupSpecialObject(int id);
-int __cdecl gm_UseSpecialObject(char* e, Req* r);
 char* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
 int __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
 void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);

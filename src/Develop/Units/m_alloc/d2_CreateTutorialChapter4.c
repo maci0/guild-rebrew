@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 
@@ -27,11 +29,6 @@ int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int*);
 int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 void __cdecl d2_UpdateTutCh4Cat12Msg10Step(void);
-void __cdecl d2_CheckTutCh4Cat12Action0cGate(void);
-void __cdecl d2_UpdateTutCh4Cat12Msg11Step(void);
-void __cdecl d2_CheckTutCh4Cat12Action78Gate(void);
-void __cdecl d2_UpdateTutCh4Cat02Msg10Step(void);
-void __cdecl d2_CheckTutCh4Cat02ActionGate(void);
 void __cdecl d2_GrantTutorialGold(void);
 void __cdecl d2_FocusTutorialBuilding0x12(void);
 

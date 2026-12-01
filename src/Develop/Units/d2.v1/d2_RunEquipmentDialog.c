@@ -43,7 +43,6 @@ int __cdecl d2_CreateWindowScrollbar(int, int, int, int);
 int __cdecl d2_SyncWareProduktionSlotGrid(int, int);
 int __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl d2_SyncProduktionSlotGrid(int, int);
-int __cdecl d2_DrawProduktionSlotGrid(int, int, int, int, int);
 int __cdecl d2_GetControlValue(int);
 int* __cdecl gm_LookupWeaponSpec(int);
 int* __cdecl gm_GetEquippedCombatGear(int);

@@ -1,6 +1,7 @@
 
 
 #include <windows.h>
+#include "Develop/Units/d3/d3_object.h"
 
 typedef struct Font Font;
 
@@ -32,7 +33,6 @@ extern void* g_6b5de0;
 extern void* g_6b5de4;
 extern void* g_6b5df4;
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
-int __cdecl d3_ApplyGammaRamp(void);
 
 /* ADDRESS: GOLDDE 0x004196e0 */
 int __cdecl d3_RestoreDeviceResources(void)

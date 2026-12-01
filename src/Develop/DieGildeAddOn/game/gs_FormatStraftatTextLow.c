@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
-extern char str_Hm_das_ist_doch_nicht_verboten[];
 
 
 

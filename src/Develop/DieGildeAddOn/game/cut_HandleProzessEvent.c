@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned short* cut_ActivePlayerEntity;
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -7,7 +8,6 @@ int __cdecl ai_SelectRandomTorture(int*);
 int __cdecl ai_ShouldSpareTrialTorture(int*);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl ai_ShouldAcquitTrial(char*, int*);
 int __cdecl ai_ChooseProzessSentence(char*, int*);
 
 

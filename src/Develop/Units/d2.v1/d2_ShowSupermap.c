@@ -72,7 +72,11 @@ void __cdecl d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 							if (v > 0xff) {
 								v = 0xff;
 							}
-							d2_Plot(x, y, (type == 12) ? 0 : 0x60, v, 0);
+							if (type == 12) {
+							d2_Plot(x, y, 0, v, 0);
+						} else {
+							d2_Plot(x, y, 0x60, v, 0);
+						}
 						}
 						else {
 							d2_Plot(x, y, pal[c].r, pal[c].g, pal[c].b);

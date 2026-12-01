@@ -53,6 +53,7 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 	int i;
 	int j;
 	int k;
+	int* subjectFields;
 
 	d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7);
 	w = d2_LoadForm(0, 0, g_6a97f8);
@@ -61,12 +62,13 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 	d2_SetForm(w, 0);
 	h = evt_LoadGfxScript(g_6a97d4);
 	if (h != 0) {
+		subjectFields = &scriptSubject->x48;
 		p = gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, gm_EntitySlotTable[gm_LocalPlayerSlot].b164);
 		if (p == 0)
 			gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, 0);
-		q = gm_FindOrAllocHeadSet(scriptSubject->x4c, scriptSubject->x48);
+		q = gm_FindOrAllocHeadSet(subjectFields[1], subjectFields[0]);
 		if (q == 0)
-			q = gm_FindOrAllocHeadSet(scriptSubject->x4c, 0);
+			q = gm_FindOrAllocHeadSet(subjectFields[1], 0);
 		fcn_0064d41a(text, g_68b3f8, p + 4, q + 4);
 		evt_RunScriptLine(h, text);
 	}

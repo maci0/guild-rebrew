@@ -15,6 +15,7 @@ extern char* sv_SelectedBuilding;
 extern int gm_ClientModeFlags;
 extern int g_774804;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 void __cdecl ch_QueuePlayAnimation(char*, char*, int);
 char* __cdecl CreateAnimationEvent(char*, char*);
@@ -29,7 +30,6 @@ int __cdecl cm_RequestSysMessage(int, void*);
 void __cdecl cm_EnqueueStagedPacket(void*);
 int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_RequestSetEntityLevel(int, int);
 int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_StepCommandQueue(void);

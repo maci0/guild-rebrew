@@ -1,4 +1,4 @@
-void __cdecl d3_InterpolateObjectKeyframe(int a, unsigned int i, float f);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x00445d20 */
 /* ADDRESS: GOLDDE 0x0043dab0 */

@@ -1,4 +1,5 @@
 #include <math.h>
+#include "Develop/Units/d3/d3_object.h"
 
 extern int d3_ActiveScene;
 extern int g_772f10;
@@ -7,7 +8,6 @@ extern double dbl_10;
 extern double g_6628d0;
 extern double g_664f08;
 
-char __cdecl d3_CollectConquerNode(char*);
 int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
 void __cdecl d3_VisitSceneObjects(char*, int, int, char(__cdecl*)(char*), char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);

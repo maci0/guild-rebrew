@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 extern int d3_CurrentContextIndex;
 extern char g_1043695[];
@@ -12,7 +13,6 @@ int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl ch_QueueStandUpAnimation(char*, char*);
-char* __cdecl ch_QueueWalkToDummy(char*, char*);
 char* __cdecl ch_CreateAction(char*, int, int);
 
 

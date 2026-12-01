@@ -1,4 +1,4 @@
-void __cdecl gv_MatchEntityGraveyardSlot();
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl gv_IsGraveSlotFree();
 extern char g_7f4c00[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -7,7 +7,6 @@ int __cdecl fcn_0047d220(char* p);
 void* __cdecl fcn_004f18d0(char* a1, char* a2, int a3, int a4, int a5);
 int __cdecl gv_CalcGraveUpgradePrice(int a, int b, int c, int* out);
 int __cdecl gm_GetSeasonTreasury(int a, char b);
-int __cdecl gv_CalcGravePrice(char* a1, int a2, int a3, int a4, int* out);
 int __cdecl gm_GetEntitySlotIndex(int a, int* b);
 int __cdecl fcn_0042e410(int a);
 extern unsigned char* lpGebaeudePROT;

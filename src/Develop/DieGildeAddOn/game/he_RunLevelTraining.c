@@ -28,7 +28,6 @@ extern pos14_7f4c00 gm_GameTime;
 int __cdecl cm_GetCommandStatus(int id);
 void __cdecl he_FreeAction(char* t);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl gm_GetJobTrainingAttributes(int k, int* a, int* b);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 int __cdecl gm_RandomMod(int n);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);

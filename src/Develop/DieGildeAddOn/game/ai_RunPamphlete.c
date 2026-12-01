@@ -1,4 +1,4 @@
-int __cdecl aip_ExecPamphlet(char*, int, int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 

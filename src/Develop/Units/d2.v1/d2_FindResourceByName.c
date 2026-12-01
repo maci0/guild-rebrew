@@ -1,5 +1,24 @@
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00468880 */
+int __cdecl d2_FindResourceByName(const char* name)
+{
+	char* row;
+	int i;
+
+	row = *(char**) 0x6ed918;
+	i = 0;
+	while (i < 0x800) {
+		if (row[0] != 0 && strcmp(name, row) == 0) {
+			return i;
+		}
+		i++;
+		row += 0x54;
+	}
+	return -1;
+}
+#else
 extern char* d2_FileObjTable;
 
 /* ADDRESS: GOLDTL 0x00465950 */
@@ -15,3 +34,4 @@ int __cdecl d2_FindResourceByName(const char* name)
 	}
 	return -1;
 }
+#endif

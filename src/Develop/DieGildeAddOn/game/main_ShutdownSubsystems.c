@@ -6,7 +6,7 @@ void __cdecl d2_ShutdownOverlayState(void);
 void __cdecl io_SaveIniSettings(void);
 void __cdecl vfs_ShutdownResources(void);
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_FreeRenderVertexBuffers(void);
+#include "Develop/Units/d3/client_scene_loader.h"
 void __cdecl d3_Shutdown(void);
 void __cdecl d3_ReleaseGraphicsInterfaces(void);
 void __cdecl io_ShutdownInput(void);

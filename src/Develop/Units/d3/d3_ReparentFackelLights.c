@@ -20,7 +20,6 @@ struct FACKEL_OBJ_LIST {
 };
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, struct FACKEL_OBJ_LIST*);
-void __cdecl d3_ReparentObject(char*, int);
 
 char __cdecl d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
 

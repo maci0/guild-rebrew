@@ -17,6 +17,7 @@ extern int g_7747f0;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char*, int);
@@ -32,8 +33,6 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 char* __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, char*);
-void __cdecl d2_SetBildArgument(int, int);
-void __cdecl d2_SelectControl(int);
 char* __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);

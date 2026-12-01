@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14b5458;
@@ -24,7 +25,6 @@ void __cdecl d2_RunProduktionDialog(char*);
 #define d2_ShowAlchemyFormulaBook fcn_0057c950
 #endif
 
-void __cdecl d2_ShowAlchemyFormulaBook(char*);
 void __cdecl d2_RunAlchemistryWorkshopDialog(char*);
 void __cdecl d2_RunAlchemyDialog(char*);
 

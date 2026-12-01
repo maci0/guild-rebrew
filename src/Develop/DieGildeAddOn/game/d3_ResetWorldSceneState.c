@@ -69,7 +69,6 @@ extern char g_6b859b;
 int __cdecl gm_GetSeason(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl d3_SetNodePosition(Camera*, char*);
-void __cdecl d3_SetCameraHeightFraction(float);
 void __cdecl d3_SetObjectRotation(Camera*, char*);
 int __cdecl d3_GetContextIndex(int);
 void __cdecl ch_EnsureCharacterMeshes(Obj*);

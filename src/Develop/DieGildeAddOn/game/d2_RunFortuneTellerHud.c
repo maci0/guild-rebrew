@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 extern int sv_ClickedObjekt;
@@ -7,7 +8,6 @@ extern char g_6ad4c0[];
 void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunBlutracheDialog(int);
 
 /* ADDRESS: GOLD 0x5a3c70 */
 /* ADDRESS: GOLDDE 0x005c7ba0 */

@@ -13,7 +13,7 @@ typedef struct Slot {
 } Slot;
 
 #include "Develop/Units/d3/d3_animation.h"
-void __cdecl d3_BindAnimTrackNodes(int);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_UpdateObjectAnimPose(int);
 
 /* ADDRESS: GOLDDE 0x0042eac0 */

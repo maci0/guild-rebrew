@@ -2,12 +2,12 @@ extern char *d2_FileObjTable;
 extern unsigned short gm_LocalPlayerSlot;
 /* Council session controller, native frame layout by slot. */
 #include <stddef.h>
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, void *);
 int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char *, int);
 int __cdecl msx_StartMusicIfAllowed(int);
-void __cdecl cut_WaitSeconds(int, ...);
 int __cdecl cm_WaitNetworkSyncBanner(int);
 int __cdecl amt_GetOfficeGroupHumanFlags(int);
 int __cdecl amt_ResolveOfficeApplications(int, int, void *);
@@ -38,7 +38,6 @@ int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_StepCommandQueue(void);
 int __cdecl cm_RequestCopyEntityData(int, int, int, int);
 int __cdecl cut_FadeToBlack(void);
-int __cdecl cut_WaitForScriptExit(int);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_AddCouncilSeatMarker(int, void *);

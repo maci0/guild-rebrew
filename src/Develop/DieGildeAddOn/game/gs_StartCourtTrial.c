@@ -31,6 +31,7 @@ typedef struct Ent {
 
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char* lpGebaeudePROT;
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
@@ -38,7 +39,6 @@ extern char* gm_RichterEvangelisch;
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_AddObjekt(void);
 int __cdecl gm_RandomMod(int);
-int __cdecl gm_FindFilteredEntity(Ent*, int, int, unsigned short*, int, float, int*);
 void __cdecl cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDE 0x005bb500 */

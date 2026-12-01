@@ -11,13 +11,13 @@ struct job {
 };
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl he_ReturnPoliticianFromJob(struct job*);
 void __cdecl gm_SimulatePoliticians(struct job*);
-int __cdecl he_TryDispatchNpcAction(struct job*, int, int);
 int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_FreeAction(char*);
 

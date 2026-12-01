@@ -1,3 +1,9 @@
+#if defined(REBREW_GOLDDE)
+#define NETWORK_SAVE_READ_MODE 0x620094
+#else
+#define NETWORK_SAVE_READ_MODE 0x6750e8
+#endif
+
 /* Loads the network savegame header and publishes the net slot record. */
 
 #include <stdio.h>
@@ -34,7 +40,6 @@ extern int vfs_RootDir;
 extern int gm_ClientModeFlags;
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
-extern int g_9baadc;
 extern int g_9badc0;
 extern int g_9badc4;
 extern int g_9badc8;
@@ -57,17 +62,17 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 
 	if (d2_RunLoadNetworkGameDialog()) {
 		sprintf(path, g_6a1ea4, g_7e21a0);
-		f = vfs_Tfopen(path, (char*) 0x6750e8, (struct VFS_DIR*) vfs_RootDir);
+		f = vfs_Tfopen(path, (char*) NETWORK_SAVE_READ_MODE, (struct VFS_DIR*) vfs_RootDir);
 		if (f != 0) {
 			ls_LoadSavegameHeader(f, hdr);
 			gm_PlayerCount = hdr[0x31];
 			memcpy(g_7e2000, g_6a3a1c, 10);
-			nt_LocalSessionInfo.port = nt_ServerPort;
 			gm_ClientModeFlags |= 0x50;
 			nt_LocalSessionInfo.mode = gm_PlayerCount;
 			nt_LocalSessionInfo.size = 0x6a;
 			nt_LocalSessionInfo.a = 1;
 			nt_LocalSessionInfo.b = 4;
+			nt_LocalSessionInfo.port = nt_ServerPort;
 			i = 0;
 			do {
 				c = hdr[5 + i];
@@ -83,7 +88,7 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 			memcpy(nt_LocalSessionInfo.rest + 0x20, hdr + 0x78, 0x20);
 			g_9baa70.info = nt_LocalSessionInfo;
 			memset(g_9bada0, 0, 0x30);
-			g_9baadc = 0x7f;
+			g_9baa70.x = 0x7f;
 			g_9badc0 = *(int*) (hdr + 0x60) & 0xff;
 			g_9badc4 = *(int*) (hdr + 0x6c) & 0xff;
 			i = 0;

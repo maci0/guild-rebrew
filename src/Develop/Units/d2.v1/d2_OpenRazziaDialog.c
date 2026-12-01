@@ -19,7 +19,7 @@ extern char* g_14abcd0;
 
 int __cdecl d2_CheckOwnerBlocked(int);
 void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_RunStadtwacheDispatchDialog(void);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl sv_ClearObjectSelection(void);

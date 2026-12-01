@@ -71,11 +71,11 @@ typedef struct {
 } TexDesc;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int tp_d2_QuadVertexBuffer;
 
 
 int __cdecl d2_BuildQuadVertices(int, int, int, int, Quad*);
-void __cdecl d2_SetQuadAlpha(Quad*, int);
 void __cdecl d2_BindQuadVertexBuffer(void);
 void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 

@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_fmt_s[];
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
-unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action);
 
 
 /* ADDRESS: GOLD 0x004f7200 */

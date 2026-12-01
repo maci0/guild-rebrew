@@ -1,9 +1,10 @@
-#ifdef REBREW_GOLD
-#define VA_664480 0x5ed1e8
+#if defined(REBREW_GOLD)
+#define BARD_EVENTS_VA 0x5ed1e8
 #else
-#define VA_664480 0x664480
+#define BARD_EVENTS_VA 0x664480
 #endif
 
+/* Return the selected bard-event record, or zero for an invalid index. */
 
 // fcn_004ac1e0 — if((unsigned short)a < 0x33) return VA_664480 + (a&0xffff)*0x30; return 0.
 
@@ -17,5 +18,5 @@ int __cdecl gm_GetBardEventEntry(int a)
 	if (i >= 0x33) {
 		return 0;
 	}
-	return VA_664480 + (int) i * 0x30;
+	return BARD_EVENTS_VA + (int) i * 0x30;
 }

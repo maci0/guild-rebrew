@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int main_LoopFlags;
 #include "Develop/client_types.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char g_68bd68[];
 extern char g_68bd54[];
@@ -13,11 +15,9 @@ extern char g_68bd14[];
 extern char g_68bcec[];
 
 unsigned short __cdecl gm_RandomMod(int);
-void __cdecl msx_OverrideMusicTrack(char*);
 void __cdecl d3_UpdateWeatherAndSkyBlend(void);
 void __cdecl d3_UpdateDaylightPhase(char*);
 char* __cdecl evt_LoadGfxScript(char*);
-int __cdecl evt_RunScript(char* script);
 void __cdecl evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0150 */

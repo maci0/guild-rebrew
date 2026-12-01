@@ -2,8 +2,8 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
-char* __cdecl ch_NewAction(char*);
 void __cdecl ch_RunStandUpAnimation(void);
 
 /* ADDRESS: GOLDDE 0x00405810 */

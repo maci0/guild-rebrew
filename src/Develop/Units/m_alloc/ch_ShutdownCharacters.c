@@ -13,7 +13,7 @@ typedef struct {
 extern void* g_6b5c5c;
 char* tp_ch_ActionQueue = 0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl ch_FreeMap(void* p);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl m_FreeTracked(void* p);
 void __cdecl ch_DestroyCharacter(char* e);
 

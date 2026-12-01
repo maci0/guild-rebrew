@@ -1,4 +1,3 @@
-void __cdecl he_SendZigeunerMsg9f(char*, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -24,6 +23,7 @@ struct msg {
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 void __cdecl cm_SendCopyEntityData(struct msg*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);

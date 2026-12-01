@@ -12,6 +12,7 @@ typedef struct
 // SIZE 0x21c
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char gm_EntitySlotTable[];
 extern int sv_ClickedObjekt;
 extern int g_14aa2f0;
@@ -30,7 +31,6 @@ int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl d2_IsTutorialActionAllowed(int);
 void __cdecl d2_RunGesetzbuchDialog(int);
-void __cdecl d2_RunBuergerrechtDialog(int);
 void __cdecl d2_ShowOfficeApplicationDialog(void);
 
 /* ADDRESS: GOLDDE 0x0058e760 */

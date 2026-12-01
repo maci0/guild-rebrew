@@ -42,8 +42,6 @@ void __cdecl vfs_WriteInt32(void*, float);
 void __cdecl vfs_WriteVec3(void*, Vec3*);
 void __cdecl vfs_WriteByte(void*, char);
 void* __cdecl d3_NextVisibleSceneNode(void*);
-void __cdecl d3_WriteSceneNodeTree(void*, void*);
-void __cdecl d3_SaveFloor(void*, int);
 void __cdecl d3_WriteEventTable(void*, int);
 #include "Develop/Units/vfs/vfs.h"
 

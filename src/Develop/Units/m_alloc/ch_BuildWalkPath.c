@@ -9,6 +9,7 @@ extern int __cdecl d3_FindAnimByName();
 extern int __cdecl d3_RemoveObjectAnim();
 extern int __cdecl d3_GetContextIndex();
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #ifdef REBREW_GOLD
 #define VA_6B5C38 0x631068
@@ -22,7 +23,6 @@ extern int __cdecl ch_FindCharacterByName();
 extern char __cdecl d3sm_3D2SuperMap();
 extern void __cdecl m_FreeTracked(void* ptr);
 extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern int __cdecl ch_FindWalkableCell();
 extern short __cdecl FindPath();
 extern int __cdecl ch_DownsamplePath();
 extern int __cdecl d3_GridPointToWorld();

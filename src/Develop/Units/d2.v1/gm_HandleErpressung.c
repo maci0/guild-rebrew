@@ -24,8 +24,8 @@ extern char s_6acc74[];
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl gs_CollectEvidenceForTarget(int, char*, unsigned short);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);

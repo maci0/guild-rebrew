@@ -10,7 +10,6 @@ extern unsigned* lb_LobbyPlayerList;
 extern int g_779c40;
 extern char* d2_LobbyLocalPlayerEntry;
 extern int* tp_d3_SceneState;
-extern void* d2_Controls;
 extern void* d2_NetLobbyForm;
 
 extern void* __cdecl d2_LoadForm(int, int, char*);
@@ -20,9 +19,7 @@ extern int __cdecl d2_DestroyForm(void*);
 extern int __cdecl d2_GetControlValue(void*);
 extern int __cdecl d2_GetWindowListItem(void*, int, int);
 extern int __cdecl d2_CreateGuiWindow(void*, char*);
-extern int __cdecl d2_SetBildArgument(void*, int);
 extern int __cdecl fcn_004727a0(void*, int);
-extern int __cdecl d2_SelectControl(void*);
 extern int __cdecl d2_SetBackdropResource(int);
 extern int __cdecl d2_ClearBackdropResource(void);
 extern int __cdecl d2_ResetTextLog(void);
@@ -48,7 +45,7 @@ extern int __cdecl d2_InitNetLobbyScrollbar(void);
 extern int __cdecl d2_DrawCityCoatOfArms(void);
 extern int __cdecl d2_DrawNetLobbyPlayerInfo(void);
 extern int __cdecl d3_FlushLoadAndPreloadQueue(void);
-extern int __cdecl d2_PopulateNetLobbyPlayerList(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int __cdecl d2_RunPlayerEditorDialog(int, int);
 extern int __cdecl d2_ChooseProfession(int);
 extern int __cdecl d2_RefreshNetLobbyChatLog(void);

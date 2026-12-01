@@ -1,7 +1,5 @@
 #include "scene_event_entry.h"
 
-extern SCENE_EVENT_ENTRY d3_SceneEvents[8];
-
 int __cdecl fcn_0065f220(const char* a, const char* b);
 
 /* ADDRESS: GOLD 0x0043e6c0 */

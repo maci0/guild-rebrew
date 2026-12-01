@@ -5,11 +5,11 @@ extern char g_6b25b0[];
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 extern char str_empty[];
 
 int __cdecl io_ParseCsvIntList(char*, int*, int);
-int __cdecl gm_FindObjektPrototypeByName(char*);
 int __cdecl gm_FindGebaeudePrototypeByName(const char*);
 int __cdecl _isctype(int, int);
 

@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char io_LastKeyScancode; extern unsigned char g_1040600; extern char* d3_ObjectListHead;
-int __cdecl d3_ResetRenderStates(void *flags);
 int __cdecl d3_SetFogEnabled(int enable);
 void *__cdecl d3_NextVisibleSceneNode(void *node);
 int __cdecl d3_TraverseSceneObjects(int a, int b, int c, const char *s);

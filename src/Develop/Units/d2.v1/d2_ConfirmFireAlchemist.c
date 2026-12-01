@@ -6,6 +6,7 @@ extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 
 char* __cdecl ahm_GetWorkshopOwner(char*);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -17,7 +18,6 @@ int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(char*), int);
 void __cdecl he_CancelErforschenActions(char*);
-void __cdecl ahm_SendFireCommand(char*);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0056c740 */

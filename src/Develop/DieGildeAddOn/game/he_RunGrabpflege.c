@@ -1,6 +1,7 @@
 extern char g_662a3c[];
 extern char g_6628bc[];
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
@@ -43,7 +44,6 @@ void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 char* __cdecl gv_GetSlotEntry(int a, int b, unsigned char c);
 int __cdecl gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
 
-int __cdecl gv_RequestUpdateProductionProgress(char* p, int a, int b, int c);
 char* __cdecl gm_FindBuildingOwner(char* p);
 void __cdecl io_FormatTextBuffer(char* buf, int a, int b, int c, char* p);
 void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e,

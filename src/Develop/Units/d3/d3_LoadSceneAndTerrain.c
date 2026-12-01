@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 // SIZE 0x8038
 struct D3_FLOOR_HEADER {
@@ -16,12 +17,10 @@ extern int d3_ActiveScene;
 
 
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_DisposeSceneContext(int);
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 int __cdecl d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
-void __cdecl d3_BindBuildingSceneObjects(void);
-void __cdecl d3_ClearSceneObjectActiveFlag(void);
 
 /* ADDRESS: GOLDDE 0x0050b570 */
 int __cdecl d3_LoadSceneAndTerrain(void* stream)

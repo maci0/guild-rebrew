@@ -17,11 +17,11 @@ typedef struct
 // SIZE 0x50
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
 void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_RunPaymentTargetDialog(void);
 
 /* ADDRESS: GOLDDE 0x005a2ab0 */
 void __cdecl d2_OpenPaymentTargetPicker(void)

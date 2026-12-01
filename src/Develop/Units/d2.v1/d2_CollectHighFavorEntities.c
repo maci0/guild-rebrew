@@ -1,7 +1,7 @@
 extern char gm_EntitySlotTable[];
 #include <string.h>
 
-extern float g_66291c;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 void __cdecl d2_BuildPersonStatusDesc(void*);

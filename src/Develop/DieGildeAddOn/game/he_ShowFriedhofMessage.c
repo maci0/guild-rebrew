@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_NACHRICHTEN_FRIEDHOF_00[];
 
 
 

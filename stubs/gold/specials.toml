@@ -784,6 +784,24 @@ impl = ""
 [specials.amt_ProcessPrivilegeIncome]
 impl = ""
 
+[specials.d2_BuildProduktionSlotGrid]
+impl = ""
+
+[specials.d2_ClearAndScrollSubform]
+impl = ""
+
+[specials.gm_ConvertUnitsToAmount]
+impl = ""
+
+[specials.ai_StartBlutrache]
+impl = ""
+
+[specials.cm_ValidateGeneric]
+impl = ""
+
+[specials.d3_UpdateSunRays]
+impl = ""
+
 # 2026-12-01 upstream-sync replay of swarm/wave-0 (claude-matcher): real Gold
 # definitions now exist for these; emit no placeholder (they caused LNK2005 in the Gold link).
 [specials.CharacterSitsDown]

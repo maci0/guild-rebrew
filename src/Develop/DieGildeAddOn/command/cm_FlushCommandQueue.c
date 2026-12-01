@@ -19,10 +19,10 @@ typedef struct node99 {
 #pragma pack()
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/net.h"
 extern unsigned char* g_14cbca8;
 
 int __cdecl cm_EnqueueCommand(node99*);
-void __cdecl nt_FlushSend(void);
 
 /* ADDRESS: GOLDDE 0x004b1a00 */
 int __cdecl cm_FlushCommandQueue(void)

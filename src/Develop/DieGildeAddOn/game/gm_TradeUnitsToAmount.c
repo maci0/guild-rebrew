@@ -1,9 +1,10 @@
-#ifdef REBREW_GOLD
-#define VA_6995BC 0x61a88c
+#if defined(REBREW_GOLD)
+#define TRADE_UNIT_AMOUNTS_VA 0x61a88c
+#elif defined(REBREW_GOLDDE)
+#define TRADE_UNIT_AMOUNTS_VA 0x643b3c
 #else
-#define VA_6995BC 0x6995bc
+#define TRADE_UNIT_AMOUNTS_VA 0x6995bc
 #endif
-
 
 // fcn_00508620 — (param1) * table[param2].
 
@@ -12,5 +13,5 @@
 /* ADDRESS: GOLDDE 0x004f67f0 */
 int __cdecl gm_TradeUnitsToAmount(int a, int b)
 {
-	return a * *(int*) ((char*) VA_6995BC + b * 4);
+	return a * *(int*) ((char*) TRADE_UNIT_AMOUNTS_VA + b * 4);
 }

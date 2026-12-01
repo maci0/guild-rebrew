@@ -2,11 +2,11 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float flt_0_0;
 
 char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl ahm_ConsumeEssenceCapacity(char*, int, int*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);

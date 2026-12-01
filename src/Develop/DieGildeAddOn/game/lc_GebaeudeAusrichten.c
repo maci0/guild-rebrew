@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+#include "Develop/Units/d3/d3_object.h"
 
 #pragma intrinsic(sqrt)
 
@@ -95,7 +96,6 @@ void __cdecl d3_SetObjectGroundPosition(char*, float*);
 void __cdecl d3_TransformPoint(char*, float*, float*);
 void* __cdecl d3_LoadObjectFile(char*, int, int);
 int __cdecl vfs_ResolvePath(char*, int, int, char*);
-char __cdecl d3_AlignObjectToTerrain(char*, int, int);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 void __cdecl d3_ComputeObjectWorldBounds(float*, float*, char*);
@@ -103,7 +103,6 @@ void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
 void __cdecl d3_ObjectNoopStub(char*);
 char __cdecl d3_DestroyObject(char*);
-void __cdecl d3_SetSubtreeColor(char*, unsigned char, unsigned char, unsigned char);
 void __cdecl d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl ReportClientMessage(char*);

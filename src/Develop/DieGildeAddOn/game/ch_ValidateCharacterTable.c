@@ -1,6 +1,6 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 
-void __cdecl ch_ValidateActorPtrs(int);
 
 void __cdecl ch_ValidateCharacterTable(void)
 {

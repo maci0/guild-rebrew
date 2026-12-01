@@ -17,11 +17,11 @@ extern int g_14b5784;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_ShowGraveyardConfirm(char*, int, unsigned char);
 int __cdecl d2_RunRentGraveDialog(char*, int, unsigned char);
 int __cdecl main_RunFrameLoop(void*, int);
 

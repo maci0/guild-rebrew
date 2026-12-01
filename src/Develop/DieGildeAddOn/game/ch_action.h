@@ -35,4 +35,29 @@ struct CH_ACTION {
 int __cdecl ch_ExecuteAction(char* object);
 void __cdecl ch_ClearSitting(unsigned char* object);
 
+#ifndef REBREW_SERVER
+CH_ACTION* __cdecl ch_NewAction(char* e);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ch_QueueDropObject(char* e, const char* name, const char* name2, int param);
+#endif
+
+#ifndef REBREW_SERVER
+int __cdecl ch_FindNearbyWalkers(char* self, char** out);
+#endif
+
+#ifndef REBREW_SERVER
+void __cdecl ch_RunQueuedAniScript(char* task);
+#endif
+char* __cdecl ch_AttachEntityGfxScript(char* ent, int script_id);
+int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2);
+int __cdecl ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6);
+int __cdecl ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
+int __cdecl ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy);
+void __cdecl ch_CollectContextCharacters(char* b);
+char* __cdecl ch_QueueWalkToDummy(char* owner, char* e);
+char __cdecl ch_FindWalkableCell(char* map, float* from, float* to, int x, int y, int* outX, int* outY, int maxRows, int flags);
+char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force);
+
 #endif

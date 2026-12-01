@@ -26,7 +26,7 @@ void __cdecl gm_AddTime(int, int, int, int);
 int __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_NotifyThemaPredigt(PredigtEntityRecord*, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl cm_BeginPacketFieldDelta(int, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);

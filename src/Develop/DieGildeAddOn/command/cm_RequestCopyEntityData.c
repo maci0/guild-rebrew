@@ -1,4 +1,4 @@
-extern float ai_DifficultyFactor;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float ai_DifficultyRate;
 
 

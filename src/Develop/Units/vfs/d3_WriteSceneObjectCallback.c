@@ -1,7 +1,7 @@
+#include "Develop/Units/vfs/vfs.h"
 
 
 void __cdecl vfs_WriteByte(void*, int);
-void __cdecl d3_WriteSceneNodeTree(void*, void*);
 
 char __cdecl d3_WriteSceneObjectCallback(void* node, void* stream)
 {

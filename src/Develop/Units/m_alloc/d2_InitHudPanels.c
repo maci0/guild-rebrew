@@ -49,12 +49,12 @@ extern int g_7ea380[15];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_d2_GroundplanSurface;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 void __cdecl d2_SetClipRect(int, int, int, int);
 int __cdecl d2_AllocHudRectSlot(int, int, int, int, int);
 int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_CenterWindow(int, unsigned char);
-char* __cdecl d2_LoadObj(char*, int);
 Surface* __cdecl d2_CreateSurface(SurfaceDesc*, int);
 int __cdecl d2_LockSurface(Surface*);
 void __cdecl d2_DrawShapeToArgbSurface(int, int, char*, Surface*);

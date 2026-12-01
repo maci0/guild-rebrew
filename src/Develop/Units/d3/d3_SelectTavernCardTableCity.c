@@ -9,6 +9,7 @@ extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6a41a4[];
 
 int __cdecl sprintf(char*, const char*, ...);
@@ -21,7 +22,6 @@ char* __cdecl d3_FindSceneObjectAtScreenPoint(float, float, int, int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
 char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d2_ShowCityTradeInfoDialog(char*, int);
 
 void __cdecl d3_ClearSceneObjectCache(void);
 void __cdecl d3_EndCameraAndUiMode(void);

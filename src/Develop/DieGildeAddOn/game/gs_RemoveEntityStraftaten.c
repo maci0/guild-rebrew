@@ -1,7 +1,6 @@
 
 
-int __cdecl gm_FindStraftatId(int, int, int*);
-void __cdecl gs_RemoveStraftat(int, int);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 int __cdecl gs_RemoveEntityStraftaten(int key)
 {

@@ -18,13 +18,12 @@ struct vec3 {
 
 extern struct modelent g_6a6ee8[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_LoadObjectFile(char* name, int a, int b);
 void __cdecl d3_SetNodePosition(char*, struct vec3*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_ReparentFackelLights(char*);
-void __cdecl d3_AlignObjectToTerrain(char*, int, int);
 void __cdecl d3_SetSubtreeVisible(char*, int);
 void __cdecl d3_UpdateBuildStageMeshes(char*);
 void __cdecl d3_BindEntitySceneObject(char*, unsigned char*, int);

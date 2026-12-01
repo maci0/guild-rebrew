@@ -19,7 +19,7 @@ typedef struct Unit {
 	float mood;
 } Unit;
 
-unsigned int __cdecl gm_CalcTrialTortureRounds(Plan* p);
+#include "Develop/DieGildeAddOn/game/spiel.h"
 Unit* __cdecl gm_LookupEntityRecordById(int id);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 unsigned short __cdecl gm_RandomMod(int n);

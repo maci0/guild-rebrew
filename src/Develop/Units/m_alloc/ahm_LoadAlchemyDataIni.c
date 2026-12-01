@@ -57,7 +57,7 @@ unsigned int __cdecl ahm_LoadAlchemyDataIni(void)
 	GetPrivateProfileStringA(s_68dfa8, s_68dfbc, s_6b5c60, out, 0x100, path);
 	ahm_PlayerPrototypeCount = atoi(out);
 	if (ahm_PlayerPrototypeCount <= 0) {
-		goto drop_second;
+		goto drop_first;
 	}
 	if (ahm_PlayerPrototypes) {
 		m_FreeTracked(ahm_PlayerPrototypes);
@@ -88,7 +88,7 @@ unsigned int __cdecl ahm_LoadAlchemyDataIni(void)
 			ahm_PlayerPrototypes[i * 0xc + 3] = (unsigned char) (v >= 0xfc ? 0xfc : v);
 			GetPrivateProfileStringA(app, s_68df54, s_68df5c, out, 0x100, path);
 			v = atoi(out);
-			v = v > 0x12 ? (v < 0x1e ? v : 0x1e) : 0x12;
+			v = min(max(v, 0x12), 0x1e);
 
 
 
@@ -112,55 +112,21 @@ unsigned int __cdecl ahm_LoadAlchemyDataIni(void)
 	if (ahm_RecipePrototypes == 0) {
 		goto drop_first;
 	}
-	if (g_772fe0 <= 0) {
-		return 1;
-	}
 
-	for (i = 0; i < g_772fe0; i++) {
+	i = 0;
+	if (g_772fe0 > 0) {
+	do {
 		sprintf(app, s_68def0, i);
 		GetPrivateProfileStringA(app, s_68df78, s_68deec, out, 0x100, path);
-		f = atof(out) * 0.01;
-		if (f > 0.0) {
-			f = atof(out) * 0.01;
-			if (f < 1.0) {
-				goto clamp_low;
-			}
-			f = 1.0;
-		}
-		else {
-clamp_low:
-			f = atof(out) * 0.01;
-			if (f <= 0.0) {
-				f = 0.0;
-			}
-			else {
-				f = atof(out) * 0.01;
-			}
-		}
+		f = min(max(atof(out) * 0.01, 0.0), 1.0);
 		*(float*) (ahm_RecipePrototypes + i * 0xc + 4) = (float) f;
 		GetPrivateProfileStringA(app, s_68df70, s_68dee8, out, 0x100, path);
-		f = atof(out) * 0.01;
-		if (f > 0.0) {
-			f = atof(out) * 0.01;
-			if (f < 1.0) {
-				goto clamp_low2;
-			}
-			f = 1.0;
-		}
-		else {
-clamp_low2:
-			f = atof(out) * 0.01;
-			if (f <= 0.0) {
-				f = 0.0;
-			}
-			else {
-				f = atof(out) * 0.01;
-			}
-		}
+		f = min(max(atof(out) * 0.01, 0.0), 1.0);
 		*(float*) (ahm_RecipePrototypes + i * 0xc + 8) = (float) f;
 		GetPrivateProfileStringA(app, s_68dee0, s_68df4c, out, 0x100, path);
 		*(int*) (ahm_RecipePrototypes + i * 0xc) = ahm_FindObjektByObName(out);
 
+	} while (++i < g_772fe0);
 	}
 	return 1;
 drop_first:

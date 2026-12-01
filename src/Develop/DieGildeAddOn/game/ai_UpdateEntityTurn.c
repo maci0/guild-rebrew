@@ -6,6 +6,7 @@ extern char gm_SlotTableKindView[];
 extern char g_7f4c06[];
 extern char ai_FeudTargetEntity[];
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 #pragma pack(push, 1)
 typedef struct AI_TURN_ENTITY {
@@ -47,7 +48,6 @@ AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY*);
 void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY*);
 void __cdecl cm_RequestAssignWorker(AI_TURN_BUILDING*, int, int, int);
 int __cdecl ai_SelectEntityMethod(int);
-void __cdecl ai_RunSelectedMethod(int);
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl sprintf(char*, char*, ...);
 

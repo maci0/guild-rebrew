@@ -1,11 +1,12 @@
-#ifdef REBREW_GOLD
-#define VA_665F14 0x5eec6c
-#define VA_665F18 0x5eec70
+#if defined(REBREW_GOLD)
+#define KANONE_PROGRESS_RANGE_VA 0x5eec6c
+#elif defined(REBREW_GOLDDE)
+#define KANONE_PROGRESS_RANGE_VA 0x618dec
 #else
-#define VA_665F14 0x665f14
-#define VA_665F18 0x665f18
+#define KANONE_PROGRESS_RANGE_VA 0x665f14
 #endif
 
+/* Normalize cannon progress between the configured limits. */
 
 // fcn_00580070 — (a[0x10] - c0) / (c1 - c0) where c0=VA_665F18 c1=VA_665F14.
 
@@ -14,5 +15,6 @@
 /* ADDRESS: GOLDDE 0x0056e3b0 */
 float __cdecl d2_CalcKanoneProgress(float* a)
 {
-	return (a[4] - *(float*) VA_665F18) / (*(float*) VA_665F14 - *(float*) VA_665F18);
+	return (a[4] - *(float*) (KANONE_PROGRESS_RANGE_VA + 4)) /
+	       (*(float*) KANONE_PROGRESS_RANGE_VA - *(float*) (KANONE_PROGRESS_RANGE_VA + 4));
 }

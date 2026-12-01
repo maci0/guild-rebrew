@@ -1,7 +1,7 @@
 
 
 
-int __cdecl cm_UpdateStraftatState(int, int, int, int);
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x004b9580 */
 int __cdecl cm_ExUpdateStraftatState(void* input, char* response)

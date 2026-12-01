@@ -1,5 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern int gm_GameTime;
@@ -18,19 +21,14 @@ extern void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int
 extern int __cdecl gm_GetEntitySlotIndex(char* a, void* e);
 extern int __cdecl gv_SendExtendProductionTime(int slot, int record, int item, int value, int a, int b);
 extern int __cdecl gv_SendSetGraveOwner(int a, int record, int item, int value);
-extern int __cdecl gv_RequestUpdateProductionProgress(int record, int item, int value, int delta);
-extern int __cdecl gv_CalcGravePrice(int slot, int byte, int item, int zero, int* out);
 extern int __cdecl cm_CountOccupiedBuildingStats(char* record);
 extern void __cdecl gv_SendSpawnEntities(char* record, int value);
 extern void* __cdecl gm_LookupEntityRecordById(int id);
 extern int __cdecl gm_GetSeasonTreasury(char* slot, char mode);
 extern int __cdecl cm_GetCommandStatus(int handle);
-extern void __cdecl cm_FlushCommandQueue(void);
 extern void __cdecl cm_PollCommandQueue(void);
 extern int __cdecl cm_ExecCommand(void);
 extern int __cdecl cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
-extern void __cdecl he_NotifyContractBatch(int slot, int record, int count, int total);
-extern void __cdecl he_NotifyContractDefault(int slot, int record);
 
 extern char gm_EntitySlotTable[];
 extern int __cdecl gm_IsSlotEntryValid();

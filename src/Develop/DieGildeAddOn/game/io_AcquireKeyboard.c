@@ -9,6 +9,8 @@ int __cdecl io_AcquireKeyboard(int acquire)
 
 #ifdef REBREW_GOLD
 	obj = *(int**) 0x1467360;
+#elif defined(REBREW_GOLDDE)
+	obj = *(int**) 0x14737a0;
 #else
 	obj = *(int**) 0x14ce8a0;
 #endif

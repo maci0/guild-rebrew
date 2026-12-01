@@ -26,10 +26,10 @@ extern int g_14abe78;
 extern int g_14abe80;
 extern int g_14abe84;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/vfs.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
-void __cdecl txt_GetCitySelectInfo(char*, char*);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -38,9 +38,7 @@ int __cdecl d2_CreateRadioGroup(int, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_AddToRadioGroup(int, int);
 void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_SetBildArgument(int, int);
 void __cdecl d2_ResetSelectionAndInput(void);
-void __cdecl d2_SelectControl(int);
 int __cdecl d2_SetSlotVisibility(int, int);
 char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);

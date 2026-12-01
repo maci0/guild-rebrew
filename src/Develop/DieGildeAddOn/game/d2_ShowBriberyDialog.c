@@ -1,3 +1,8 @@
+#if defined(REBREW_GOLDDE)
+#define BRIBERY_VA(tl, de) (de)
+#else
+#define BRIBERY_VA(tl, de) (tl)
+#endif
 #include "game_data.h"
 #include "game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -106,7 +111,7 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 				*(int*) (packet + 0x58) = *(int*) (obj + 1);
 				*(int*) (packet + 0x5c) = *(int*) (d2_InteriorBuilding + 1);
 				i = 0;
-				for (entity = 0x7f4ca4; entity < 0x85a0a4 && i < 8; entity += 0x21c) {
+				for (entity = BRIBERY_VA(0x7f4ca4, 0x79cd44); entity < BRIBERY_VA(0x85a0a4, 0x802144) && i < 8; entity += 0x21c) {
 					if (*(char*) (entity + 0x184) != 0) {
 						((unsigned int*) (packet + 0x38))[i] = *(unsigned int*) entity;
 						i++;
@@ -116,17 +121,16 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 					cm_SendCopyEntityData((int) packet);
 					d3snd_PlayWorkerOrderVoice();
 					sv_ClearObjectSelection();
-					d2_DialogCloseRequested = 1;
 				}
 				else {
 					d2_ShowModalMessageBox((char*) g_14abaac, 0);
-					d2_DialogCloseRequested = 1;
 				}
+				d2_DialogCloseRequested = 1;
 			}
 			else if (d2_CurrentElementId == index) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop(0x59d6b0, 0x677c7));
+	} while (main_RunFrameLoop(BRIBERY_VA(0x59d6b0, 0x582950), 0x677c7));
 	d2_DestroyForm(option);
 }

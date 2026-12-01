@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/aemter.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl amt_CheckHighOfficeEligibility(char* e);
-char* __cdecl ai_PickOfficeRival(char* e);
 int __cdecl ai_SelectZunftPrivilege0x20Target(char* e);
-int __cdecl ai_SelectZunftPrivilegeGroup(char* e);
 
 /* ADDRESS: GOLD 0x004a0890 */
 /* ADDRESS: GOLDTL 0x004a02d0 */

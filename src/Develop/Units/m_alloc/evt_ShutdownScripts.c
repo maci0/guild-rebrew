@@ -13,12 +13,12 @@ typedef struct {
 } Var;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern void* g_6b7e9c;
 extern void* evt_GlobalVariables;
 extern void* g_6b7ea0;
 extern void* g_6b7ea4;
 extern void* evt_ScriptErrorLog;
-void __cdecl evt_FreeScript(Ctx* c);
 void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDDE 0x00424220 */

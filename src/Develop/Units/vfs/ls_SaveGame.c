@@ -12,6 +12,7 @@ extern char g_100dc00[];
 extern char cut_NextCutsceneId[];
 extern char cm_LastCrimeId[];
 #include <string.h>
+#include "Develop/Units/vfs/vfs.h"
 
 struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
@@ -22,21 +23,16 @@ unsigned int __cdecl vfs_fwrite(const void* data, int size, int count, void* str
 void __cdecl ls_PrepareSavedSceneRefs(void);
 void __cdecl ls_RebindSavedSceneRefs(void);
 int __cdecl ls_WriteSaveHeader(void* stream, int flags);
-int __cdecl gm_SaveSceneSnapshot(void* stream);
 int __cdecl ls_fio_SaveObjekteINST(void* stream);
-int __cdecl ls_WriteBuildingEntityState(void* stream);
 int __cdecl ls_SaveDynamicEntities(void* stream);
 int __cdecl ls_SaveEntities(void* stream);
 int __cdecl ls_SaveFiguresAndAnimQueue(void* stream);
 int __cdecl ls_SaveMarketsAndSeasons(void* stream);
-int __cdecl ls_SaveRelationMatrices(void* stream);
 int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp);
 int __cdecl ls_SaveAvatarStatesThunk(void* stream);
 int __cdecl he_SaveEvents(void* stream);
-int __cdecl ls_SaveCutscenes(void* stream);
 int __cdecl ls_SaveHistoryState(void* stream);
 int __cdecl ls_SaveNodePools(void* stream);
-int __cdecl ls_SaveWeatherAndSlots(void* stream);
 int __cdecl amt_fio_SaveAemter(void* stream);
 int __cdecl ls_SaveCrimeRecords(int fp);
 int __cdecl ls_SaveMissionJobs(void* stream);

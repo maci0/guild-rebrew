@@ -7,6 +7,7 @@ extern int g_6a3760;
 extern int g_774954;
 extern char gm_SelectedMissionIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 int __cdecl gm_LookupMissionSpec(int);
 char* __cdecl d2_LoadForm(int, int, char*);
@@ -18,7 +19,6 @@ int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(char*);
 void __cdecl d2_ShowMissionSpecDialog(int, int);
 void __cdecl d2_RunSpecialMissionDialog(int);
-void __cdecl main_ExitToGameLoop(int);
 void __cdecl d2_WaitHistoryMissionDialog(int);
 
 /* ADDRESS: GOLDTL 0x004b60e0 */

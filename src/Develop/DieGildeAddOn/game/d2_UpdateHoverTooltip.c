@@ -5,6 +5,7 @@
  * action code and finally dispatches it to the tooltip channel. */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_HoveredCharacter;
 extern int d2_HoveredSceneObject;
 extern int d2_VisitedBuilding;
@@ -24,7 +25,6 @@ int __cdecl gm_MapEntityToCategorySlot(int a);
 int __cdecl gm_MapEntityStatRange(int a);
 int __cdecl gm_SearchTable67(int a);
 int __cdecl gm_LookupEntityRecordById(int a);
-int __cdecl d2_SetHoverTooltip(int a, int b, void* c);
 float __cdecl gm_GetCityStatsSummary(char* p);
 float __cdecl gm_GetBuildingLevelRatio(void);
 

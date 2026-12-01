@@ -3,7 +3,7 @@
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 int __cdecl d3_LoadObjectFile(char* name, int a, int b);
 void __cdecl d3_SetNodePosition(char* h, float* pos);
-void __cdecl d3_GetObjectEulerRotation(char* src, float* out);
+#include "Develop/Units/d3/d3_camera.h"
 void __cdecl d3_SetObjectRotation(char* h, float* v);
 
 /* ADDRESS: GOLDDE 0x0040d6b0 */

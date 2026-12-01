@@ -28,10 +28,10 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int __cdecl d2_GetControlValue(int);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 void __cdecl gm_ModifyHealth(int, int);
-void __cdecl he_NotifyConfession(ENTITY_RECORD*, ENTITY_RECORD*, unsigned char*);
 void __cdecl gs_ClearTargetStraftaten(int, int);
 int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl main_RunFrameLoop(void*, int);

@@ -9,7 +9,7 @@ struct OWNER_406e70 {
 	unsigned char f8c;
 };
 
-int __cdecl ch_AttachAni(void* owner, void* name, int flags);
+#include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDTL 0x00406e70 */

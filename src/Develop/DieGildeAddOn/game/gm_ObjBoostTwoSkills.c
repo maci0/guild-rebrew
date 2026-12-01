@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 
 void __cdecl gm_GenerateShuffledIndices(int, int*);
-void __cdecl gm_IncreaseEntitySkill(unsigned char*, int);
 void __cdecl cm_RequestUpdateResidenceDecor(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowUseObjDialog(char*);

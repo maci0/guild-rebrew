@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* __cdecl ch_AttachAni(char* e, char* name, int flag);
 int __cdecl ch_FinishAnimation(CH_ACTION* t);
 
 

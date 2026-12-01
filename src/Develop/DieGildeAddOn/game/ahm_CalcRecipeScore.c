@@ -1,4 +1,4 @@
-char* __cdecl ahm_FindRecipePrototypeByKey(int id);
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 /* ADDRESS: GOLDTL 0x004ee0b0 */
 /* ADDRESS: GOLDDE 0x004da4f0 */

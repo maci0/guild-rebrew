@@ -66,7 +66,6 @@ Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
 Plane* __stdcall fcn_005ee04a(Plane*, Plane*, Mat*);
 Plane* __stdcall fcn_005ed45f(void*, Plane*);
 void __cdecl d3_VisitSceneObjects(int, int, int, void (__cdecl*)(void), void*);
-void __cdecl d3_VisitRenderSceneNode(void);
 
 
 /* ADDRESS: GOLDTL 0x00451df0 */

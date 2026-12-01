@@ -2,6 +2,7 @@
 
 
 #include <string.h>
+#include "Develop/Units/d3/d3_animation.h"
 
 // SIZE 0xcc
 typedef struct {
@@ -14,7 +15,6 @@ typedef struct {
 
 extern int d3_ActiveScene;
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void (__cdecl* cb)(void), Query* q);
-char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1);
 
 /* ADDRESS: GOLDDE 0x0040e140 */
 int __cdecl AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)

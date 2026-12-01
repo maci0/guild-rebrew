@@ -2,7 +2,7 @@
 
 
 unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestPlayAnimation(int, char*, int);
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x0053fd20 */
 void __cdecl ch_PlayRandomGesture(char* o)

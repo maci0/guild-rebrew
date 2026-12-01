@@ -28,6 +28,7 @@ extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab048[];
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -39,7 +40,6 @@ void __cdecl gm_GetKircheTop5(int*, int*);
 void __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl io_AppendText(int, ...);
 void __cdecl d2_BuildPersonStatusDesc(Item*);
-void __cdecl d2_DrawPersonTile(int, int, int, Item*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowWrappedText(char*, int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);

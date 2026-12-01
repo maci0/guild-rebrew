@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* SIZE 0x10 */
 typedef struct Slot {
@@ -42,7 +43,6 @@ extern float g_1009638;
 extern float g_1009658;
 char* __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_LookupSpecialObject(int);
-int __cdecl gm_UseSpecialObject(char* ctx, UseObjectQuery* q);
 
 /* Method 0x1d (UseObject) start callback: looks up the target object record and its
  * type entry, queries it, and stores the resulting speed (+/-) in the shared float. */

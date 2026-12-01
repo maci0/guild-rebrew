@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/client_scene_loader.h"
 
 
 typedef struct MODEL_SUBMESH_INFO {
@@ -26,7 +27,6 @@ typedef struct MODEL_SCENE_OBJ {
 
 MODEL_SCENE_OBJ* __cdecl d3_SpawnObject(int kind, int id);
 void __cdecl d3_AttachSceneNode(MODEL_SCENE_OBJ* parent, MODEL_SCENE_OBJ* o);
-int __cdecl d3_FindCachedModel(int id);
 void __cdecl d3_LoadModel(int a, int b);
 void __cdecl d3_AttachCachedModelParts(MODEL_SCENE_OBJ* o, int z, int id);
 void __cdecl d3_LoadTextureSurfaceTl(int* t);

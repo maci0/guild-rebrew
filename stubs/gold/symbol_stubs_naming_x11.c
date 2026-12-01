@@ -28,10 +28,7 @@ int __cdecl cm_ExAssignOffice(void)
 
 
 
-int __cdecl cm_ValidateGeneric(void)
-{
-	return 0;
-}
+
 
 int __cdecl he_ShutdownCoreActionHandlers(void)
 {
