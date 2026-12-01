@@ -1,4 +1,12 @@
 #include <string.h>
+#if defined(REBREW_GOLDDE)
+#define EVIDENCE_ENTITY_BASE 0x79cd40
+#define EVIDENCE_EMPTY_TEXT 0x62b800
+#else
+#define EVIDENCE_ENTITY_BASE 0x7f4ca0
+#define EVIDENCE_EMPTY_TEXT 0x6811b0
+#endif
+
 
 /* Slot row passed to fcn_005ca560/fcn_005ca740. */
 struct sel {
@@ -88,14 +96,14 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 	char* p;
 	char* e;
 
+	vals[0] = 0;
+	vals[1] = 0;
+	vals[2] = 0;
 	y = -1;
 	seen[0] = -1;
 	seen[1] = -1;
 	seen[2] = -1;
 	h = 0;
-	vals[0] = 0;
-	vals[1] = 0;
-	vals[2] = 0;
 	memset(sel, 0, sizeof(sel));
 	h = d2_LoadForm(0, 0, "locations\\Wirtshaus\\DUNKLEECKE");
 	d2_CenterDialogWindows(h);
@@ -106,15 +114,15 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 	changed = 1;
 	do {
 		p = entry + 0x1c;
-		for (j = 0; j < 3; j++) {
+		for (j = 0; j < 3; j++, p += 4) {
 			int out1;
 			int out2;
-			if (gm_GetStraftatEvidenceOffer(*(int*) p, (*(unsigned short*) (building + 0x27)) * 540 + 0x7f4ca0,
+			if (gm_GetStraftatEvidenceOffer(*(int*) p, (*(unsigned short*) (building + 0x27)) * 540 + EVIDENCE_ENTITY_BASE,
 				&out1, &out2, &idx[j])) {
-				if (*(int*) p != seen[j]) {
+				if (seen[j] != *(int*) p) {
 					changed = 1;
 				}
-				sel[j].who = (char*) ((out2 & 0xffff) * 540 + 0x7f4ca0);
+				sel[j].who = (char*) ((out2 & 0xffff) * 540 + EVIDENCE_ENTITY_BASE);
 				seen[j] = *(int*) p;
 				vals[j] = out1;
 			} else if (seen[j] != -1) {
@@ -123,7 +131,6 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 				seen[j] = -1;
 				vals[j] = 0;
 			}
-			p += 4;
 		}
 		if (changed) {
 			d2_SetForm(h, 1);
@@ -154,7 +161,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 				}
 			}
 			d2_SetForm(h, 2);
-			io_AppendText(0x6811b0);
+			io_AppendText(EVIDENCE_EMPTY_TEXT);
 			if (found) {
 				io_AppendText(0x18a8);
 			} else if (*(int*) (entry + 0x28) < gm_GameTime) {

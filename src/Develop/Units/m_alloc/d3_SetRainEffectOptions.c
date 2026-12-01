@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdarg.h>
 #include <string.h>
 
 /* SIZE 0x28 */
@@ -43,7 +44,7 @@ void __cdecl d3_SetRainEffectOptions(Rain* r, int n, ...)
 {
 	Drop* d;
 	Drop* buf;
-	int* p;
+	va_list args;
 	int i;
 	int k;
 
@@ -51,27 +52,28 @@ void __cdecl d3_SetRainEffectOptions(Rain* r, int n, ...)
 	if (n <= 0) {
 		return;
 	}
-	p = &n;
+	va_start(args, n);
 	do {
 		int t;
 
-		t = *++p;
+		t = va_arg(args, int);
 		if (t >= 0) {
 			if (t > 1) {
 				if (t == 2) {
-					r->size24 = (float) *++p * 0.001f;
+					r->size24 = (float) va_arg(args, int) * 0.001f;
 					r->f14 = r->f1c;
 					r->f18 = r->f20;
-					r->size28 = (float) *++p * 0.001f;
+					r->size28 = (float) va_arg(args, int) * 0.001f;
 					r->f38 = r->f2c;
-					r->f3c = *++p + r->f2c;
+					r->f3c = va_arg(args, int) + r->f2c;
 				}
 			}
 			else {
-				if (*++p >= r->cap) {
-					k = *p + 100;
+				if (va_arg(args, int) >= r->cap) {
+					k = *((int*)args - 1) + 100;
 					buf = (Drop*) m_alloc(k * sizeof(Drop), g_67756c);
 					if (buf == 0) {
+						va_end(args);
 						return;
 					}
 					memcpy(buf, r->drops, r->cap * sizeof(Drop));
@@ -93,16 +95,17 @@ void __cdecl d3_SetRainEffectOptions(Rain* r, int n, ...)
 					}
 				}
 				if (t == 0) {
-					r->count = *p;
+					r->count = *((int*)args - 1);
 				}
 				else {
 					r->f08 = r->count;
-					r->f0c = *p;
+					r->f0c = *((int*)args - 1);
 					r->f30 = r->f2c;
-					r->f34 = *++p + r->f2c;
+					r->f34 = va_arg(args, int) + r->f2c;
 				}
 			}
 		}
 		i++;
 	} while (i < n);
+	va_end(args);
 }

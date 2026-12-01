@@ -15,7 +15,7 @@ void __cdecl d3_BuildAnimSplineTangents(int *state)
     if (*state <= 2) {
         i = 0;
         if (*state > 0) {
-            do {
+            for (; i < *state; i++) {
                 if ((*(unsigned char *)((int)state + 0x34) & 1) != 0 &&
                     i < *state - 1) {
                     d3_WrapEulerAnglesPi((int *)(i * 0x58 + (char *)state[0x10] + 0x6c),
@@ -35,8 +35,7 @@ void __cdecl d3_BuildAnimSplineTangents(int *state)
                 *(int *)(i * 0x58 + (char *)state[0x10] + 0x4c) = 0;
                 *(int *)(i * 0x58 + (char *)state[0x10] + 0x50) = 0;
                 *(int *)(i * 0x58 + (char *)state[0x10] + 0x54) = 0;
-                i++;
-            } while (i < *state);
+            }
         }
     } else {
         for (j = 0; j < *state; j++) {
