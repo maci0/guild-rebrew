@@ -4,7 +4,7 @@
 #include "Develop/client_types.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl fcn_00590650(void);
+void __cdecl main_ClearStartupBuffer(void);
 void __cdecl ls_FreeList774a78(void);
 float __cdecl eval_ObjektPreis2Credits(int, int);
 void __cdecl sb_SetSampleBasePath(char*);
@@ -110,7 +110,7 @@ int __cdecl main_OpenEngine(void)
 	fcn_00515990(0x73, g_75e760);
 	nt_ConnectToHost(0, 0);
 	fcn_004c3480();
-	fcn_00590650();
+	main_ClearStartupBuffer();
 	sprintf(path, "%sdata\\", g_624698);
 	gm_InitializeGameTables(path);
 	fcn_004eddf0();
@@ -291,7 +291,7 @@ int __cdecl main_OpenEngine(void)
 #endif
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
-	fcn_00590650();
+	main_ClearStartupBuffer();
 	sprintf(path, "%sdata\\", g_6a3550);
 	gm_InitGameData(path);
 	gm_ResetSlot170Table();

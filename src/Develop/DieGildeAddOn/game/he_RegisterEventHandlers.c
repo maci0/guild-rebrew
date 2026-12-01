@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-void __cdecl fcn_00549b30();
-void __cdecl fcn_00549b40();
+void __cdecl he_EventCreateHandler34Noop();
+void __cdecl he_EventDispatchHandler34Noop();
 void __cdecl he_RunAction0x2c();
 void __cdecl he_FinishCourtAction();
 void __cdecl he_RunAction0x42EntityMsg();
@@ -12,11 +12,11 @@ void __cdecl he_StartRaubritter();
 void __cdecl he_StepActionTimer();
 #include "Develop/DieGildeAddOn/command/command.h"
 void __cdecl he_StartSchutzgeldDialog();
-void __cdecl fcn_0055a030();
+void __cdecl he_FreeActionHandler123StepThunk();
 int __cdecl he_RegisterHandler(int, void*, void*);
 int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
-void __cdecl fcn_00549b50(void);
-void __cdecl fcn_00549b80(void);
+void __cdecl he_InitializeAction41Time(void);
+void __cdecl he_FreeActionEvent41Thunk(void);
 void __cdecl he_StartElectionCampaign(void);
 void __cdecl he_RunPredigt(void);
 void __cdecl he_StartCourtAction(void);
@@ -71,7 +71,7 @@ void __cdecl he_RunUnkendunk(void);
 void __cdecl he_PickNextSensenmannTarget(void);
 void __cdecl he_BroadcastLeaderboard(void);
 void __cdecl he_RunPoliticians(void);
-void __cdecl fcn_0055a020(void);
+void __cdecl he_FreeActionHandler123InitThunk(void);
 void __cdecl he_InitOfficeAudit(void);
 void __cdecl he_RunOfficeAudit(void);
 void __cdecl he_StartMeisterpruefungNotice(void);
@@ -89,10 +89,10 @@ void __cdecl d2_ShowTitleAward(void);
 /* ADDRESS: GOLDDE 0x00541690 */
 int __cdecl he_RegisterEventHandlers(void)
 {
-	if (he_RegisterHandler(34, (void*) fcn_00549b30, (void*) fcn_00549b40) != 0) {
+	if (he_RegisterHandler(34, (void*) he_EventCreateHandler34Noop, (void*) he_EventDispatchHandler34Noop) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(41, (void*) fcn_00549b50, (void*) fcn_00549b80) != 0) {
+	if (he_RegisterHandler(41, (void*) he_InitializeAction41Time, (void*) he_FreeActionEvent41Thunk) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(42, (void*) he_StartElectionCampaign, (void*) he_RunElectionCampaign) != 0) {
@@ -265,7 +265,7 @@ int __cdecl he_RegisterEventHandlers(void)
 	if (he_RegisterHandler(122, (void*) he_InitPoliticians, (void*) he_RunPoliticians) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(123, (void*) fcn_0055a020, (void*) fcn_0055a030) != 0) {
+	if (he_RegisterHandler(123, (void*) he_FreeActionHandler123InitThunk, (void*) he_FreeActionHandler123StepThunk) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(125, (void*) he_InitOfficeAudit, (void*) he_RunOfficeAudit) != 0) {

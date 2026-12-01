@@ -5,7 +5,7 @@ extern void __cdecl d2_ShowPrivilegMessage(char *buf, int a1, int a2);
 
 /* ADDRESS: GOLDTL 0x004f8660 */
 /* ADDRESS: GOLDDE 0x004e4440 */
-int __cdecl fcn_004f8660(char *obj, int *msg)
+int __cdecl gm_HandlePrivilegeSlot23(char *obj, int *msg)
 {
 	if (*msg != 3 && *msg != 1) {
 		return 1;

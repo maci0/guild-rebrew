@@ -49,8 +49,8 @@ int __cdecl gm_UpdateOwnerBuildings();
 int __cdecl CheckGameDisc();
 #if defined(REBREW_GOLDDE)
 /* The German round check calls the return-one body at 0x529e60. */
-int __cdecl fcn_004a8d30(void);
-#define gm_CheckRoundDisc fcn_004a8d30
+int __cdecl ai_PrivilegeAction33AlwaysAllowed(void);
+#define gm_CheckRoundDisc ai_PrivilegeAction33AlwaysAllowed
 #else
 #define gm_CheckRoundDisc CheckGameDisc
 #endif
@@ -60,7 +60,7 @@ int __cdecl he_TickEventDeals();
 int __cdecl he_TickApEvents();
 int __cdecl ai_SpawnRoundImmigrants();
 int __cdecl he_RunDailyActionMaintenance();
-int __cdecl fcn_005490d0();
+int __cdecl gm_RunRoundPostActionsNoop();
 int __cdecl io_FormatTextBuffer();
 int __cdecl d2_CreateScrollPerga();
 int __cdecl cm_StepCommandQueue();
@@ -208,7 +208,7 @@ void __cdecl gm_RunRoundUpdate(void)
 		cm_StepCommandQueue();
 		Sleep(100);
 		he_RunDailyActionMaintenance();
-		fcn_005490d0();
+		gm_RunRoundPostActionsNoop();
 		cm_StepCommandQueue();
 		Sleep(100);
 		gm_UpdateAllTitles();

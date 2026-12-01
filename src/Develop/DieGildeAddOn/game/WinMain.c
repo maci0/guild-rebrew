@@ -46,7 +46,7 @@ void __cdecl d2_PositionControl(int, int, int);
 void __cdecl io_AppendText(int, char*);
 void __cdecl nt_ConnectTcp(int, int);
 void __cdecl cm_ResetCommandQueue(void);
-void __cdecl fcn_00590650(void);
+void __cdecl main_ClearStartupBuffer(void);
 void __cdecl gm_InitGameData(char*);
 void __cdecl gm_ResetSlot170Table(void);
 void __cdecl init_LoadCharacterNames(void);

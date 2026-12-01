@@ -28,7 +28,7 @@ int __cdecl ai_CheckDunkleEckePredicate(char*, char*, int, char*, int);
 int __cdecl ai_CheckAction035Predicate(char*, char*, int, char*, int);
 int __cdecl ai_SelectAction037Target(char*, char*, int, char*, int);
 
-int __cdecl fcn_004a8d30(char*, char*, int, char*, int);
+int __cdecl ai_PrivilegeAction33AlwaysAllowed(char*, char*, int, char*, int);
 
 #if defined(REBREW_GOLDDE)
 int __cdecl CheckGameDisc();
@@ -148,7 +148,7 @@ int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unuse
 #if defined(REBREW_GOLDDE)
 		r = CheckGameDisc(unused0, actorEntity, (int) &c, ctx, unused4);
 #else
-		r = fcn_004a8d30(unused0, actorEntity, (int) &c, ctx, unused4);
+		r = ai_PrivilegeAction33AlwaysAllowed(unused0, actorEntity, (int) &c, ctx, unused4);
 #endif
 		break;
 	case 0x24:

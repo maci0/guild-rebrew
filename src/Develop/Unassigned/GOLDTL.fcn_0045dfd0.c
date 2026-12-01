@@ -3,7 +3,7 @@
 int __cdecl fcn_0045df20(z_streamp strm);
 
 /* ADDRESS: GOLDTL 0x0045dfd0 */
-int __cdecl fcn_0045dfd0(z_streamp dest, z_streamp source)
+int __cdecl CopyClientDeflateStream(z_streamp dest, z_streamp source)
 {
 	deflate_state* ds;
 	deflate_state* ss;

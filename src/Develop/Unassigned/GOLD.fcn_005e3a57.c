@@ -3,7 +3,7 @@
 
 int __cdecl fcn_005e5990(void*);
 
-int __cdecl fcn_005e3a57(void* a)
+int __cdecl ReadBufferedInputCharacter(void* a)
 {
 	unsigned int c;
 

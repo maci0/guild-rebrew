@@ -5,7 +5,7 @@ void __cdecl he_FreeAction(void);
 
 /* ADDRESS: GOLDTL 0x00005756f0 */
 /* ADDRESS: GOLDDE 0x0055b650 */
-void __cdecl fcn_005756f0(void)
+void __cdecl he_FreeActionHandlerThunk(void)
 {
 	he_FreeAction();
 }

@@ -7,7 +7,7 @@ void* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int  __cdecl gm_HasActiveSpecialObject(void*, int);
-void __cdecl fcn_004b73a0(void*);
+void __cdecl gm_EntityMessageNoop(void*);
 void __cdecl io_FormatTextBuffer(void*, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
@@ -29,7 +29,7 @@ int __cdecl gm_HandleEntityMsg0c(void* request)
 		return 0x400;
 	}
 	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
-		fcn_004b73a0(p);
+		gm_EntityMessageNoop(p);
 		return 0x400;
 	}
 	v = gm_RandomMod(3);

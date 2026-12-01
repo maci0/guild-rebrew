@@ -39,7 +39,7 @@ void __cdecl d2_DestroyElement(int id);
 void __cdecl d2_FreeAnimTrackList(void* p);
 void __cdecl m_FreeTracked(void* p);
 void __cdecl d2_ReleaseSurface(void* o);
-void __cdecl fcn_00477550(void);
+void __cdecl vfs_ResourceShutdownNoop(void);
 void __cdecl d3_SafeReleaseSceneResource(int a1);
 void __cdecl d2_ReleaseRenderToSurface(void);
 
@@ -95,7 +95,7 @@ void __cdecl vfs_ShutdownResources(void)
 		d2_ReleaseSurface(d2_WhiteSurface);
 		d2_WhiteSurface = 0;
 	}
-	fcn_00477550();
+	vfs_ResourceShutdownNoop();
 	if (d2_BlackTexture != 0) {
 		d3_SafeReleaseSceneResource(d2_BlackTexture);
 		d2_BlackTexture = 0;

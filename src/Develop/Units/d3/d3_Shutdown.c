@@ -26,10 +26,10 @@ void __cdecl d3_ReleaseRenderVertexBuffer(void);
 void __cdecl m_pool_free_all(int* p);
 void __cdecl d3_DestroySkySystem(void);
 void __cdecl d3s_ReleaseCache(void);
-void __cdecl fcn_0043bc20(void);
+void __cdecl d3_ShutdownNoop(void);
 void __cdecl d3_ReleaseAllRenderTextures(void);
 void __cdecl d3_ResetLightBuffers(void);
-void __cdecl fcn_00436fc0(void);
+void __cdecl d3_ShutdownFinalNoop(void);
 
 /* ADDRESS: GOLDTL 0x00439490 */
 /* ADDRESS: GOLDDE 0x004323a0 */
@@ -95,9 +95,9 @@ void __cdecl d3_Shutdown(void)
 	m_pool_free_all(&g_6b8064);
 	d3_DestroySkySystem();
 	d3s_ReleaseCache();
-	fcn_0043bc20();
+	d3_ShutdownNoop();
 	d3_ReleaseAllRenderTextures();
 	d3_ResetLightBuffers();
 	g_1041d08 = 0;
-	fcn_00436fc0();
+	d3_ShutdownFinalNoop();
 }

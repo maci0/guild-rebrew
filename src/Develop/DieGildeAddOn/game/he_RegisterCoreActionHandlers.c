@@ -30,7 +30,7 @@ void __cdecl fcn_00575450(char*);
 void __cdecl fcn_00575460(char*);
 void __cdecl he_StartMissionCheck(char*);
 void __cdecl he_RunMissionCheck(char*);
-void __cdecl fcn_005756f0(char*);
+void __cdecl he_FreeActionHandlerThunk(char*);
 void __cdecl fcn_00575700(char*);
 
 /* ADDRESS: GOLDDE 0x0055b660 */
@@ -73,5 +73,5 @@ int __cdecl he_RegisterCoreActionHandlers(void)
 	if (he_RegisterHandler(0x4c, he_StartMissionCheck, he_RunMissionCheck) != 0) {
 		return 1;
 	}
-	return he_RegisterHandler(0x4d, fcn_005756f0, fcn_00575700) != 0;
+	return he_RegisterHandler(0x4d, he_FreeActionHandlerThunk, fcn_00575700) != 0;
 }

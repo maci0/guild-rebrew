@@ -24,7 +24,7 @@ void __cdecl d2_UpdateSelectedControl(void);
 void __cdecl d2_UpdateMouseHoverAndScroll(void);
 void __cdecl sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
 void __cdecl d2_CreateGuiWindow(int object, int selected);
-void __cdecl fcn_0046e790(int index);
+void __cdecl d2_WindowScrollChangedNoop(int index);
 
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDE 0x00467b80 */
@@ -160,7 +160,7 @@ void __cdecl d2_ProcessMouseInput(void)
 					*(int*) (v4 + 0x248) = v2;
 					*(int*) (v4 + 0x44) = *(int*) (v4 + 0x48 + v2 * 4);
 					if (v7 != *(int*) (v4 + 0x25c)) {
-						fcn_0046e790(v8);
+						d2_WindowScrollChangedNoop(v8);
 					}
 				}
 			}

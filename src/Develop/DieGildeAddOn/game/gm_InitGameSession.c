@@ -32,7 +32,7 @@ void __cdecl msx_SetFadeDuration(int);
 void __cdecl d2_CreateEventBar(void);
 void __cdecl d3_ClearSceneObjectCache(void);
 void __cdecl d2_ClearStatusTextSlots(void);
-void __cdecl fcn_005c80c0(void);
+void __cdecl gm_SessionInitNoop(void);
 void __cdecl gm_AllocAmbientAnimals(void);
 void __cdecl ch_ResetGridAndUniverseCache(void);
 void __cdecl d2_ResetBookmarkSlots(void);
@@ -74,7 +74,7 @@ void __cdecl gm_InitGameSession(void)
 	(*(int*)&sv_SelectedBuilding) = 0;
 	(*(int*)&d2_VisitedBuilding) = 0;
 	(*(int*)&d2_InteriorBuilding) = 0;
-	fcn_005c80c0();
+	gm_SessionInitNoop();
 	gm_AllocAmbientAnimals();
 	ch_ResetGridAndUniverseCache();
 	d2_ResetBookmarkSlots();

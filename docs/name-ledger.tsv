@@ -5699,3 +5699,42 @@ GOLDTL.0x004e9580	amt_GetRankLimits	0	RENAMED+CLEANED	src/Develop/Unassigned/GOL
 2026-11-30	GOLD.0x00418ce0	fcn_00418ce0	dd_BuildGlyphIndexTable	inferred	medium	-	body fills a 256-byte table mapping space/A-Z/a-z/punct/0-9/~ to glyph ids 1..0x5a; sole caller GOLD 0x41d2e0 uses Dd_vesa.c strings
 2026-11-30	GOLDTL.0x0041fd30	fcn_004c3140	msx_SetAmbientVolume	inferred	high	GOLDDE.0x0041cd40 GOLD.0x00423a50	sets msx_AmbientDriver master volume under the track lock and stores it; Gold twin GOLD.fcn_00423a50.c names the driver; sibling of sb_SetMasterVolume
 2026-11-30	GOLDTL.0x004172e0	fcn_004172e0	d3_UpdateLensFlareParticles	inferred	high	-	update callback of the "Ref-Map-Linse" particle system (d3_CreateLensFlareEmitter.c:27); respawns and integrates particles, bounces at floor
+2026-12-01	GOLDTL.0x005490d0	fcn_005490d0	gm_RunRoundPostActionsNoop	inferred	high	-	RET;gm_RunRoundUpdate call5433c3 after daily actions5490a0,before titles4f7100.
+2026-12-01	GOLDTL.0x00549b30	fcn_00549b30	he_EventCreateHandler34Noop	inferred	high	-	he_EventCreateHandlers[34];push55b3e5/register55b3ec;paired dispatch549b40;RET.
+2026-12-01	GOLDTL.0x00549b80	fcn_00549b80	he_FreeActionEvent41Thunk	inferred	high	-	JMP546190 he_FreeAction;dispatch callback41,push55b3fe/register55b40a.
+2026-12-01	GOLDTL.0x005710f0	fcn_005710f0	he_EventShutdownPreCoreNoop	inferred	high	-	XOR EAX/RET;shutdown call545564;failure aborts,before core shutdown545573.
+2026-12-01	GOLDTL.0x00577720	fcn_00577720	he_FreeActionEvent154Thunk	inferred	high	-	JMP546190 he_FreeAction;event154 dispatch push576afb/register576b0a.
+2026-12-01	GOLDTL.0x004a8d30	fcn_004a8d30	ai_PrivilegeAction33AlwaysAllowed	inferred	high	GOLD,GOLDDE	RET 1; ai_SelectPrivilegeAction case 33, call 4a9e0e; no action meaning claimed.
+2026-12-01	GOLDTL.0x004f8e60	fcn_004f8e60	gm_HandlePrivilegeSlot32	inferred	high	GOLDDE	690478[32],call4fa5df;166=e/a,msg1/3=>2 else1;kind6 texts1dbf/1dc0.
+2026-12-01	GOLDTL.0x0055bc30	fcn_0055bc30	he_EventShutdownPostFreeNoop	inferred	high	-	RET0; shutdown call545555 follows FreeAllActions, before pre-core check; shutdown-events-asm.json.
+2026-12-01	GOLDTL.0x0042e3c0	fcn_0042e3c0	d3_MeshVisitNoopCallback	inferred	high	-	AL=1; callback pushed42e3d7, d3_VisitSceneMeshesNoop calls scene visitor4379a0 with mask40.
+2026-12-01	GOLDTL.0x0043f6a0	fcn_0043f6a0	d3_UniverseFloorInitNoop	inferred	high	-	RET; InitUniverse call43aa89(CurrentFloor), flags&2 after RebuildFloorMeshes; use-only no-op name.
+2026-12-01	GOLDTL.0x00549b40	fcn_00549b40	he_EventDispatchHandler34Noop	inferred	high	-	RET; push55b3e0, slot34, RegisterHandler55b3ec stores EventDispatchHandlers; register-events-asm.json.
+2026-12-01	GOLDTL.0x005c80c0	fcn_005c80c0	gm_SessionInitNoop	inferred	high	-	RET; sole call53fa52 in gm_InitGameSession before gm_AllocAmbientAnimals; use-only name.
+2026-12-01	GOLDTL.0x0046e790	fcn_0046e790	d2_WindowScrollChangedNoop	inferred	high	-	RET; ProcessMouseInput call475207(window) after scrollbar position changes; use-only no-op name.
+2026-12-01	GOLDTL.0x0051c840	fcn_0051c840	d2_AppendPlaceholderMarkup	inferred	high	-	Markup expands placeholders999/9999 (51d058/51d3bc); done51de9c appends window buffer; original overload unknown.
+2026-12-01	GOLDTL.0x00436fc0	fcn_00436fc0	d3_ShutdownFinalNoop	inferred	high	-	RET; sole native use d3_Shutdown tail JMP439682, after render-texture/light cleanup; use-only name.
+2026-12-01	GOLDTL.0x004f8660	fcn_004f8660	gm_HandlePrivilegeSlot23	inferred	high	GOLDDE.0x004e4440	tbl0x690478[23];dispatch0x4fa5df;169==1c;msg1/3=>2 else1;txt1da3/1da4
+2026-12-01	GOLDTL.0x004fa460	fcn_004fa460	gm_HandlePrivilegeSlot56	inferred	high	GOLDDE.0x004e6240	tbl0x690478[56];dispatch0x4fa5df;1cc&400;msg1/3=>2 else1;txt1e21/1e22
+2026-12-01	GOLDTL.0x004b73a0	fcn_004b73a0	gm_EntityMessageNoop	inferred	medium	GOLDDE.0x004a5550	Native Msg0c hook; DE dirty-rect initializer also calls ret.
+2026-12-01	GOLDTL.0x004fa160	fcn_004fa160	gm_HandlePrivilege52	inferred	high	GOLDDE.0x004e5f40	Native privilege table slot52; list/activate callback.
+2026-12-01	GOLDTL.0x004fc280	fcn_004fc280	gm_CalcRelativePopulationDifference	inferred	medium	-	Clamps (value-population)/population; unknown numerator value.
+2026-12-01	GOLDTL.0x00549b50	fcn_00549b50	he_InitializeAction41Time	inferred	high	-	Native event registration slot41 initializer copies gm_GameTime.
+2026-12-01	GOLDTL.0x0055a020	fcn_0055a020	he_FreeActionHandler123InitThunk	inferred	high	-	Native event handler123 initializer; jmp he_FreeAction.
+2026-12-01	GOLDTL.0x005756f0	fcn_005756f0	he_FreeActionHandlerThunk	inferred	high	GOLDDE.0x0055b650	TL handler77, DE several registrations; jmp he_FreeAction.
+2026-12-01	GOLDTL.0x00590650	fcn_00590650	main_ClearStartupBuffer	inferred	medium	GOLDDE.0x00576300	main_OpenEngine startup call clears buffer; deeper role unknown.
+2026-12-01	GOLDTL.0x004f8800	fcn_004f8800	gm_HandlePrivilege25	inferred	high	-	Native privilege dispatch table slot25; list/activate callback.
+2026-12-01	GOLDTL.0x004fa090	fcn_004fa090	gm_HandlePrivilege51	inferred	high	GOLDDE.0x004e5e70	Native privilege dispatch table slot51; list/activate callback.
+2026-12-01	GOLDTL.0x0055a030	fcn_0055a030	he_FreeActionHandler123StepThunk	inferred	high	-	Native event handler123 step callback; jmp he_FreeAction.
+2026-12-01	GOLDTL.0x005758f0	fcn_005758f0	gm_PlayerActionCleanupNoop	inferred	medium	-	Native cleanup hook in gm_CleanupPlayerActions; bare ret.
+2026-12-01	GOLDTL.0x005dcba0	fcn_005dcba0	gm_SpecialObjectOffer29Noop	inferred	high	-	Native return1; named special-object offer table effect slot29.
+2026-12-01	GOLD.0x005e3a57	fcn_005e3a57	ReadBufferedInputCharacter	inferred	high	-	Native private input helper: FILE count/byte/refill; provider not asserted.
+2026-12-01	GOLDTL.0x0043f690	fcn_0043f690	d3_UniverseCleanupNoop	inferred	medium	-	Native d3_DeinitUniverse floor-cleanup hook; bare ret.
+2026-12-01	GOLDTL.0x0045dfd0	fcn_0045dfd0	CopyClientDeflateStream	inferred	high	-	Client deflateCopy body; inferred name distinct from linked vendored zlib.
+2026-12-01	GOLDTL.0x0045fd70	fcn_0045fd70	InflateClientBlocks	inferred	high	GOLDDE.0x00454550	Client inflate block state machine; inferred name keeps vendor copy separate.
+2026-12-01	GOLDTL.0x005c8090	fcn_005c8090	d2_RunRightClickDismissLoop	inferred	high	-	Native right-button release sets dialog-close flag and runs frame loop.
+2026-12-01	GOLDTL.0x004f8730	fcn_004f8730	gm_HandlePrivilege24	inferred	high	-	Native privilege dispatch table slot24; list/activate callback.
+2026-12-01	GOLDTL.0x00465fe0	fcn_00465fe0	main_FrameLoopNoop	inferred	medium	-	Native main_RunFrameLoop hook; bare ret, no narrower role evidenced.
+2026-12-01	GOLDTL.0x00475320	fcn_00475320	d2_SwapWordBytesExceptLast	inferred	high	-	Native swaps adjacent bytes of first n-1 words; leaves last word.
+2026-12-01	GOLDTL.0x00477550	fcn_00477550	vfs_ResourceShutdownNoop	inferred	medium	-	Native vfs_ShutdownResources hook after surface release; bare ret.
+2026-12-01	GOLDTL.0x0043bc20	fcn_0043bc20	d3_ShutdownNoop	inferred	medium	-	Native d3_Shutdown cleanup hook after scene cache release; bare ret.

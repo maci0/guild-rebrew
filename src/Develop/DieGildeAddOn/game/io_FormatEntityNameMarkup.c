@@ -13,6 +13,14 @@ char* __cdecl io_SelectDelimitedString(char*, int, int);
 /* genitive ending test on the last character of a name */
 #define ENDS_APOSTROPHE(x) ((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 || (x)[strlen(x) - 1] == 'x')
 
+#if defined(REBREW_GOLDDE)
+#define NAME_ENTITY_SLOTS 0x79cd40
+#define NAME_TOWN_TABLE 0x810100
+#else
+#define NAME_ENTITY_SLOTS 0x7f4ca0
+#define NAME_TOWN_TABLE 0x868060
+#endif
+
 /* ADDRESS: GOLDTL 0x005186c0 */
 /* ADDRESS: GOLDDE 0x00503130 */
 int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigned char format, char* out)
@@ -34,14 +42,14 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		return 0;
 	}
 	if (entityIndex != 0xfffe) {
-		p = (unsigned char*) 0x7f4ca0 + entityIndex * 0x21c;
+		p = (unsigned char*) NAME_ENTITY_SLOTS + entityIndex * 0x21c;
 	} else {
 		memset(loc, 0, 0x21c);
 		p = loc;
 		strcpy((char*) p + 0x30, g_14a5770[2]);
 	}
 	if (p == (unsigned char*) gm_CityEntity) {
-		strcpy(out, (char*) 0x868060 + gm_ActiveTownIndex * 0x2f4);
+		strcpy(out, (char*) NAME_TOWN_TABLE + gm_ActiveTownIndex * 0x2f4);
 		if (a2 == 2) {
 			strcat(out, "s");
 		}
@@ -117,7 +125,17 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		if (p[0x40]) {
 			strcpy(out, (char*) p + 0x40);
 		} else {
-			strcpy(out, (char*) p + 0x30);
+			char* name;
+			char c;
+			unsigned int delta;
+
+			name = (char*) p + 0x30;
+			delta = (unsigned int) out - (unsigned int) name;
+			do {
+				c = *name;
+				*(delta + name) = c;
+				name++;
+			} while (c != 0);
 		}
 		break;
 	case 7:
@@ -190,7 +208,11 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		} else {
 			strcpy((char*) b1, (char*) p + 0x30);
 		}
-		sprintf(out, "%s %s", (char*) (i != 0 ? b2 : b3), (char*) b1);
+		if (i != 0) {
+			sprintf(out, "%s %s", (char*) b2, (char*) b1);
+		} else {
+			sprintf(out, "%s %s", (char*) b3, (char*) b1);
+		}
 		break;
 	}
 	return 1;

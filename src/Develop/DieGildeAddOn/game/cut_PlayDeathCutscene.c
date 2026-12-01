@@ -1,3 +1,36 @@
+#if defined(REBREW_GOLDDE)
+#define DEATH_TIME_WORD 0x79cca4
+#define DEATH_SCENE_FLAG 0x71b8e8
+#define DEATH_MUSIC 0x63634c
+#define DEATH_SAMPLE_BANK 0x637900
+#define DEATH_SCENE_NAME 0x6378f8
+#define DEATH_SKY_NAME 0x6378e8
+#define DEATH_SCRIPT_NAME 0x6378cc
+#define DEATH_SCRIPT_CONTEXT 0x65ef80
+#define DEATH_TRACK_NAME 0x6378c4
+#define DEATH_CLOCK 0x6612cc
+#define DEATH_VOICE_NAME 0x6378b8
+#define DEATH_ENTITY_ID_BASE 0x79cd44
+#define DEATH_PLAYER_SLOT 0x71da90
+#define DEATH_DIALOG_ARGUMENT 0x1450d48
+#define DEATH_FRAME_CALLBACK 0x52a150
+#else
+#define DEATH_TIME_WORD 0x7f4c04
+#define DEATH_SCENE_FLAG 0x7725c8
+#define DEATH_MUSIC 0x68bd14
+#define DEATH_SAMPLE_BANK 0x68d2d0
+#define DEATH_SCENE_NAME 0x68d2c8
+#define DEATH_SKY_NAME 0x68d2b8
+#define DEATH_SCRIPT_NAME 0x68d29c
+#define DEATH_SCRIPT_CONTEXT 0x6b5c60
+#define DEATH_TRACK_NAME 0x68d294
+#define DEATH_CLOCK 0x6b7fac
+#define DEATH_VOICE_NAME 0x68d288
+#define DEATH_ENTITY_ID_BASE 0x7f4ca4
+#define DEATH_PLAYER_SLOT 0x774970
+#define DEATH_DIALOG_ARGUMENT 0x14abde8
+#define DEATH_FRAME_CALLBACK 0x5438c0
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
@@ -54,7 +87,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 	unsigned int mask;
 
 	obj = (void*) gm_LookupEntityRecordById(*(int*) ((char*) arg + 0x34));
-	mask = *(unsigned int*) 0x7f4c04;
+	mask = *(unsigned int*) DEATH_TIME_WORD;
 	i = 0;
 	w[0] = 8;
 	w[1] = 0xa;
@@ -64,7 +97,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 	w[5] = 0x14;
 	state = 6;
 	cut_EventLoopFlags = 0x702c6;
-	*(int*) 0x7725c8 = 1;
+	*(int*) DEATH_SCENE_FLAG = 1;
 	mask &= 0xffff;
 	while (i < 6) {
 		if ((int) mask < w[i]) {
@@ -73,31 +106,31 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 		}
 		i++;
 	}
-	msx_StartMusicIfAllowed((char*) 0x68bd14);
-	handle = sb_LoadLocalizedSampleBank((char*) 0x68d2d0, 1);
-	cut_StartSceneCutscene((char*) 0x68d2c8);
-	d3_InitSkyLayer((char*) 0x68d2b8);
+	msx_StartMusicIfAllowed((char*) DEATH_MUSIC);
+	handle = sb_LoadLocalizedSampleBank((char*) DEATH_SAMPLE_BANK, 1);
+	cut_StartSceneCutscene((char*) DEATH_SCENE_NAME);
+	d3_InitSkyLayer((char*) DEATH_SKY_NAME);
 	d3_BlendSceneLightingPreset(state, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
-	xslot = evt_StartGfxScript((char*) 0x68d29c, (void*) 0x6b5c60);
+	xslot = evt_StartGfxScript((char*) DEATH_SCRIPT_NAME, (void*) DEATH_SCRIPT_CONTEXT);
 	r = cut_WaitForTimeoutOrInput(3000, 0, 0);
 	if (r == 0) {
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d294, 0, 0);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d294, 2, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d294, 3, 3000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d294, 4, 2000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d294, 5, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) 0x68d294, 6, 500);
+		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 0, 0);
+		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 2, 4000);
+		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 3, 3000);
+		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 4, 2000);
+		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 5, 4000);
+		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 6, 500);
 		state = cut_WaitForTimeoutOrInput(0x2af8, 0, 0);
 		if (state == 0) {
-			start = *(int*) 0x6b7fac;
-			while (*(volatile unsigned int*) 0x6b7fac < (unsigned int) (start + 0x339) && state == 0) {
+			start = *(int*) DEATH_CLOCK;
+			while (*(volatile unsigned int*) DEATH_CLOCK < (unsigned int) (start + 0x339) && state == 0) {
 				main_RunFrameLoop(0, cut_EventLoopFlags);
 				if (io_RightButtonReleased != 0) {
 					state = 1;
 				}
-				if ((float) (unsigned int) (*(int*) 0x6b7fac - start) * (1.0f / 825.0f) < 1.0f) {
-					f10 = (float) (unsigned int) (*(int*) 0x6b7fac - start) * (1.0f / 825.0f);
+				if ((float) (unsigned int) (*(int*) DEATH_CLOCK - start) * (1.0f / 825.0f) < 1.0f) {
+					f10 = (float) (unsigned int) (*(int*) DEATH_CLOCK - start) * (1.0f / 825.0f);
 				} else {
 					f10 = 1.0f;
 				}
@@ -107,8 +140,8 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 			cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
 		}
 	}
-	sb_PlayVoice(0, (char*) 0x68d288, 1, 0x3f, 0x7f, 0, 0);
-	*(int*) 0x7725c8 = 0;
+	sb_PlayVoice(0, (char*) DEATH_VOICE_NAME, 1, 0x3f, 0x7f, 0, 0);
+	*(int*) DEATH_SCENE_FLAG = 0;
 	r = gm_CountChildren(obj, &yslot);
 	if (r != 0) {
 		if ((*(int*) ((char*) obj + 0x1cc) & 1) == 0)
@@ -119,7 +152,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 		io_FormatTextBuffer(buf1, 0x40fb, 0x40f5, idxval);
 		if (d2_ShowMessageBox(buf1, 0x10) == 0) {
 		dialog_fallback:
-			d2_RunStammbaumDialog(*(int*) (0x7f4ca4 + 540 * (unsigned short) *(unsigned short*) 0x774970), 0xa, *(int*) 0x14abde8, cut_EventLoopFlags);
+			d2_RunStammbaumDialog(*(int*) (DEATH_ENTITY_ID_BASE + 540 * (unsigned short) *(unsigned short*) DEATH_PLAYER_SLOT), 0xa, *(int*) DEATH_DIALOG_ARGUMENT, cut_EventLoopFlags);
 		} else {
 			int alo;
 			alo = 0;
@@ -156,7 +189,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 				io_FormatTextBuffer(buf1, 0x1ab3, *(unsigned short*) obj);
 			}
 			d2_ShowMessageBox(buf1, 0);
-			main_ExitToFrameHandler(0x5438c0);
+			main_ExitToFrameHandler(DEATH_FRAME_CALLBACK);
 		} else {
 			gm_LiquidateEntityAssets(obj, buf2, 1);
 			d2_ShowMessageBox(buf2, 0x10);

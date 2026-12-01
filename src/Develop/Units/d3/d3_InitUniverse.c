@@ -8,7 +8,7 @@ extern char g_67a448[];
 
 int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl d3_RebuildFloorMeshes(int);
-void __cdecl fcn_0043f6a0(int);
+void __cdecl d3_UniverseFloorInitNoop(int);
 void __cdecl d3sm_Rebuild(int, int);
 
 /* ADDRESS: GOLDDE 0x004337f0 */
@@ -20,7 +20,7 @@ char __cdecl d3_InitUniverse(int flags)
 	if (d3_CurrentFloor != 0) {
 		d3_RebuildFloorMeshes(d3_CurrentFloor);
 		if ((flags & 2) != 0) {
-			fcn_0043f6a0(d3_CurrentFloor);
+			d3_UniverseFloorInitNoop(d3_CurrentFloor);
 		}
 	}
 	g_6b8058 = ~flags & 3;

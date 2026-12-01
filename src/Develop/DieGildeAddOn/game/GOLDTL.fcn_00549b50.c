@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x00549b50 */
-void __cdecl fcn_00549b50(char* dst)
+void __cdecl he_InitializeAction41Time(char* dst)
 {
 	dst += 0x52;
 	*(int*) dst = *(int*) 0x7f4c00;

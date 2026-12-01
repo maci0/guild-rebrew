@@ -61,7 +61,7 @@ int __cdecl _ltoa(long, char*, int);
 int __cdecl __isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x0051c840 */
-int __cdecl fcn_0051c840(int id)
+int __cdecl d2_AppendPlaceholderMarkup(int id)
 {
 	int base;
 	int state;

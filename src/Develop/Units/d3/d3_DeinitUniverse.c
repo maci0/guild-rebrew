@@ -11,7 +11,7 @@ void __cdecl fcn_00441db0(int);
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void*);
 void __cdecl fcn_0043da00(void);
 #else
-void __cdecl fcn_0043f690(int);
+void __cdecl d3_UniverseCleanupNoop(int);
 void __cdecl d3_ReleaseTerrainSurfaces(int);
 #endif
 
@@ -31,7 +31,7 @@ char __cdecl d3_DeinitUniverse(int flags)
 #else
 	if (d3_CurrentFloor != 0) {
 		if ((flags & 2) != 0) {
-			fcn_0043f690(d3_CurrentFloor);
+			d3_UniverseCleanupNoop(d3_CurrentFloor);
 		}
 		d3_ReleaseTerrainSurfaces(d3_CurrentFloor);
 	}

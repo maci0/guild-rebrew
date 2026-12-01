@@ -43,14 +43,14 @@ int __cdecl gm_UseSkillModifier82Stats3And5(char* e, char* request);
 int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target);
 
 #if defined(REBREW_GOLD)
-int __cdecl fcn_004a8d30(void);
-#define OFFER_017C_CALLBACK fcn_004a8d30
+int __cdecl ai_PrivilegeAction33AlwaysAllowed(void);
+#define OFFER_017C_CALLBACK ai_PrivilegeAction33AlwaysAllowed
 #elif defined(REBREW_GOLDDE)
 int __cdecl CheckGameDisc(void);
 #define OFFER_017C_CALLBACK CheckGameDisc
 #else
-int __cdecl fcn_005dcba0(void);
-#define OFFER_017C_CALLBACK fcn_005dcba0
+int __cdecl gm_SpecialObjectOffer29Noop(void);
+#define OFFER_017C_CALLBACK gm_SpecialObjectOffer29Noop
 #endif
 
 /* ADDRESS: GOLDTL 0x006abb08 */

@@ -4,7 +4,7 @@ void __cdecl d2_ShowPrivilegMessage(void* buf, int a, char* b);
 
 /* ADDRESS: GOLDTL 0x004fa090 */
 /* ADDRESS: GOLDDE 0x004e5e70 */
-int __cdecl fcn_004fa090(char* a0, int* a1)
+int __cdecl gm_HandlePrivilege51(char* a0, int* a1)
 {
 	char buf[0x100];
 	int* pa;

@@ -2,19 +2,19 @@ void *memset(void *, int, unsigned int);
 int __cdecl io_FormatTextBuffer(void *, int, int);
 int __cdecl d2_ShowPrivilegMessage(void *, int, int);
 
-/* ADDRESS: GOLDTL 0x004f8730 */
-int __cdecl fcn_004f8730(char *dx, int *si)
+/* ADDRESS: GOLDTL 0x004f8800 */
+int __cdecl gm_HandlePrivilege25(char *dx, int *si)
 {
     unsigned char buf[0x200];
 
     if (si[0] != 3 && si[0] != 1) return 1;
-    if (dx[0x169] != 0x1d) return 1;
+    if (dx[0x169] != 0x22) return 1;
     if (si[0] == 3 && dx[2] == 6) {
         memset(buf, 0, 0x200);
-        io_FormatTextBuffer(buf, 0x1da6, dx[9] ? 0x298 : 0x270);
+        io_FormatTextBuffer(buf, 0x1da8, dx[9] ? 0x29d : 0x275);
         d2_ShowPrivilegMessage(buf, 0, 0x657c7);
     } else if (si[0] == 1 && dx[2] == 6) {
-        io_FormatTextBuffer(si + 5, 0x679060, 0x1da5);
+        io_FormatTextBuffer(si + 5, 0x679060, 0x1da7);
     }
     return 2;
 }

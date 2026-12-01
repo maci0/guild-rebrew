@@ -7,7 +7,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDTL 0x004fa460 */
 /* ADDRESS: GOLDDE 0x004e6240 */
-int __cdecl fcn_004fa460(void* a1, void* a2)
+int __cdecl gm_HandlePrivilegeSlot56(void* a1, void* a2)
 {
 	char buf[0x100];
 

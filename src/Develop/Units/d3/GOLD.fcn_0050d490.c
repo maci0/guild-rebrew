@@ -3,12 +3,12 @@ extern signed char g_76faa0[];
 extern signed char g_76fa60[];
 
 // SIZE 0x3e0
-struct s_fd7c50 {
+struct GOLD_SCENE_CONTEXT_SLOT {
 	int p;
 	char pad[0x3dc];
 };
 
-extern struct s_fd7c50 g_fd7c50[64];
+extern struct GOLD_SCENE_CONTEXT_SLOT g_fd7c50[64];
 
 
 /* Twin of GOLDTL 0x510930; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
