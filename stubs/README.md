@@ -106,6 +106,14 @@ signatures may need separate TUs.
 allocations. `omitted-sources.cmake` records collision choices, not native identity.
 Do not link server BSS-owner files into client scaffolds.
 
-[linked_manifest.py](linked_manifest.py) reads a successful link map but counts
-only `symbol_stubs.c.obj` and `abi_stubs.c.obj`, so its total is not a complete
-scaffold inventory. Keep its output under ignored `build/`.
+Read providers from a successful link map with Rebrew. List the scaffold
+objects explicitly. The count covers only the selected scaffold objects.
+Keep the output under ignored `build/`.
+
+```sh
+uv run --frozen rebrew build link-providers build/Europa1400Gold.map \
+  --scaffold-object symbol_stubs.c.obj --scaffold-object abi_stubs.c.obj \
+  --symbol '_WinMain@16' --symbol _cm_TestCommandResult \
+  --symbol '_IID_IDirect*' \
+  --symbol _inflate --symbol _crc32 --symbol _g_slot_table --json > build/gold-symbols.json
+```
