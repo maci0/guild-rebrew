@@ -853,4 +853,3 @@ void __cdecl init_SetPflanzenMap(void* slot, int mode)
 void __cdecl tb_ShutdownTimer(void)
 {
 }
-
