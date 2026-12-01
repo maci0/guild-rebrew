@@ -35,6 +35,14 @@ void __cdecl he_StartWorkerQuitAction(char* h)
 	he_FreeAction(h);
 }
 
+#if defined(REBREW_GOLDDE)
+#define QUIT_MOVE_TAG ((char*) 0x650b20)
+#define QUIT_MESSAGE_TAG ((char*) 0x650b44)
+#else
+#define QUIT_MOVE_TAG "Entlassen"
+#define QUIT_MESSAGE_TAG "_NACHRICHTEN_HS_01"
+#endif
+
 /* ADDRESS: GOLDDE 0x0054c810 */
 void __cdecl he_RunWorkerQuitAction(char* u)
 {
@@ -60,22 +68,28 @@ void __cdecl he_RunWorkerQuitAction(char* u)
 		cm_SendSetAttribute();
 		if (gm_FindFallbackPublicBuilding(h, &a, &b) != 0) {
 			if (b != -1) {
-				ch_StartMovement(*(int*) (h + 4), a, b, 0, 0, "Entlassen");
+				ch_StartMovement(*(int*) (h + 4), a, b, 0, 0, QUIT_MOVE_TAG);
 			} else {
-				ch_StartMovement(*(int*) (h + 4), a, -1, 0, 1, "Entlassen");
+				ch_StartMovement(*(int*) (h + 4), a, -1, 0, 1, QUIT_MOVE_TAG);
 			}
 		}
 		v = -5;
 		cm_RequestCopyEntityData(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id, *(int*) (h + 4), v, 1);
 		q = gm_FindBuildingPrimarySlot(*(char**) (h + 0x16c));
 		io_FormatTextBuffer(text, 0x1bac, *(unsigned short*) h, *(char**) (h + 0x16c));
+#if defined(REBREW_GOLDDE)
+		h = *(char**) (h + 0x16c);
+		he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), *(int*) (q + 2), 0,
+		    QUIT_MESSAGE_TAG);
+#else
 		if (q != 0) {
 			h = *(char**) (h + 0x16c);
 			he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), *(int*) (q + 2), 0,
-			    "_NACHRICHTEN_HS_01");
+			    QUIT_MESSAGE_TAG);
 		} else {
-			he_PostEntityMessage(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id, -1, text, 0, 0x5f2, "_NACHRICHTEN_HS_01");
+			he_PostEntityMessage(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id, -1, text, 0, 0x5f2, QUIT_MESSAGE_TAG);
 		}
+#endif
 		he_FreeAction(u);
 		return;
 	case -2:

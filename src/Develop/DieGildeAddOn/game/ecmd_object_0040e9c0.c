@@ -16,7 +16,11 @@ int __cdecl ecmd_SetAngle(char** a, float* x, float* y, float* z)
 		*(float*) (*a + 0x84) = *x * 0.017453292f;
 		*(float*) (*a + 0x88) = *y * 0.017453292f;
 		*(float*) (*a + 0x8c) = *z * 0.017453292f;
+#if defined(REBREW_GOLD)
+		*(unsigned char*) (*a + 0x210) |= 4;
+#else
 		*(unsigned char*) (*a + 0x214) |= 4;
+#endif
 		return 0;
 	}
 	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
