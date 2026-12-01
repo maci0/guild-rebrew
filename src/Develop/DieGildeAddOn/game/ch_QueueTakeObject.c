@@ -7,6 +7,13 @@
 void __cdecl ch_TakingObject(CH_ACTION* t);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
+#if defined(REBREW_GOLD)
+/* Native Gold loads the source model name at104; TL uses40c. */
+#define TAKE_SOURCE_MODEL_NAME 0x104
+#else
+#define TAKE_SOURCE_MODEL_NAME 0x40c
+#endif
+
 /* ADDRESS: GOLDDE 0x00405bb0 */
 int __cdecl ch_QueueTakeObject(char* e, const char* name, char* src, int param)
 {
@@ -28,7 +35,7 @@ int __cdecl ch_QueueTakeObject(char* e, const char* name, char* src, int param)
 		t->unbekannt_038 = 2;
 		strcpy(t->name, name);
 		if (src != 0 && *(char**) (src + 0x1ec) != 0) {
-			s = *(char**) (*(char**) (src + 0x1ec) + 0x40c);
+			s = *(char**) (*(char**) (src + 0x1ec) + TAKE_SOURCE_MODEL_NAME);
 			if (s != 0) {
 				d = t->name_2;
 				do {

@@ -1,6 +1,9 @@
 #if defined(REBREW_GOLDDE)
 #define UEBERFALL_MOVE_TAG (0x650d10)
 #define UEBERFALL_DOOR_TAG (0x64c290)
+#elif defined(REBREW_GOLD)
+#define UEBERFALL_MOVE_TAG (0x627a50)
+#define UEBERFALL_DOOR_TAG (0x622fe0)
 #else
 #define UEBERFALL_MOVE_TAG (0x6a6aa0)
 #define UEBERFALL_DOOR_TAG (0x6a1d10)
@@ -56,10 +59,19 @@ extern int __cdecl gm_RandomMod(unsigned short);
 extern void __cdecl gm_EquipDuelist(char*, unsigned char);
 extern int __cdecl cm_EnqueueStagedPacket(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDE 0x00551700 */
+/* ADDRESS: GOLD 0x005633d0 */
 void __cdecl he_RunUeberfall(char* obj)
 {
+#if defined(REBREW_GOLD)
+#define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
+#define d3_CurrentContextIndex (*(int*) 0x633444)
+#define g_664168 (*(float*) 0x5ecedc)
+#endif
 	int count;
 	int i;
 	int prev;
@@ -315,4 +327,9 @@ label_56b858:
 	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 	limit = (gm_RandomMod(5) & 0xffff) + 10;
 	gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, limit, 0);
+#if defined(REBREW_GOLD)
+#undef gm_GameTime
+#undef d3_CurrentContextIndex
+#undef g_664168
+#endif
 }

@@ -17,6 +17,21 @@ char* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
+#if defined(REBREW_GOLD)
+/* Native405bb0..405bbd select the 992-byte Gold scene record. */
+#define GATE_SCENE_MAP(room) (((char**)0xfd7c50)[(room) * 248])
+#define d3_CurrentContextIndex (*(int*)0x633444)
+int __cdecl d3_GetSceneContextIndex(char*);
+char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
+#define d3_FindSceneObject d3_FindSceneObjectGold
+#define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), pos, x, y, height)
+#else
+#define GATE_SCENE_MAP(room) (((struct room_4066d0*)tp_ch_PathGrid)[room].map)
+#endif
+
+
 
 
 /* Steps a change-room event: puts the character's exit object into the new
@@ -50,7 +65,7 @@ void __cdecl UsingGate(char* ev)
 	d3_SelectSceneContext(room, 1);
 	door = d3_FindSceneObject(0, 0x120, 0, ev + 0x130);
 	if (door != 0) {
-		map = ((struct room_4066d0*)tp_ch_PathGrid)[room].map;
+		map = GATE_SCENE_MAP(room);
 		d3_TransformPoint(door, door + 0x4c, pos);
 		if (d3sm_3D2SuperMap(map, pos, &col, &row, &height)) {
 			ch_InsertAction(obj, ev, 0x2d, col, row, room);

@@ -4,10 +4,14 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
+#if defined(REBREW_GOLD)
+#define ch_QueueWalkToDummyRotate ch_QueueObjectWalkAndFace
+#endif
 void __cdecl ch_QueueWalkToDummyRotate(char* a, char* b);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040b9b0 */
+/* ADDRESS: GOLD 0x0040bc80 */
 int __cdecl WalkToDummyRotate(char** a, char** b)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummyRotate) {
@@ -17,7 +21,7 @@ int __cdecl WalkToDummyRotate(char** a, char** b)
 		return 0;
 	}
 	if (*b == 0 || *a == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "WalkToDummyRotate(): invalid character or dummy");
 		return 0;
 	}
 	if (!m_is_tracked(*b)) {
@@ -32,3 +36,6 @@ int __cdecl WalkToDummyRotate(char** a, char** b)
 	}
 	return 1;
 }
+#if defined(REBREW_GOLD)
+#undef ch_QueueWalkToDummyRotate
+#endif

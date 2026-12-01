@@ -1,3 +1,10 @@
+#if defined(REBREW_GOLD)
+#define fcn_00503fe0 gm_StartFilteredEntitySearch
+#define fcn_00502850 gm_NextEntityQueryMatch
+#define fcn_0042e410 gm_RandomMod
+#define fcn_00545e80 he_MessageBoxQuickjump
+#define fcn_00504b30 gm_SetupEntityQuery
+#endif
 #include "Develop/client_types.h"
 char* __cdecl fcn_00503fe0(int a, int b, int c);
 char* __cdecl gm_LookupEntityRecordById(int id);
@@ -25,8 +32,29 @@ int __cdecl memset(void* dst, int c, unsigned int n);
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
 /* ADDRESS: GOLDDE 0x00551fd0 */
+/* ADDRESS: GOLD 0x00563c60 */
 void __cdecl he_RunAngriff(char* ent)
 {
+#if defined(REBREW_GOLD)
+#define ANGRIFF_VA_6A6AAC 0x627a5c
+#define ANGRIFF_VA_774800 0x6f2448
+#define ANGRIFF_VA_774970 0x6f25b8
+#define ANGRIFF_VA_7F4CA0 0x770b80
+#define ANGRIFF_VA_7F4CA2 0x770b82
+#define ANGRIFF_VA_7F4CA4 0x770b84
+#define ANGRIFF_VA_7F4E0C 0x770cec
+#define ANGRIFF_VA_85A20C 0x7d60ec
+#define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
+#else
+#define ANGRIFF_VA_6A6AAC 0x6a6aac
+#define ANGRIFF_VA_774800 0x774800
+#define ANGRIFF_VA_774970 0x774970
+#define ANGRIFF_VA_7F4CA0 0x7f4ca0
+#define ANGRIFF_VA_7F4CA2 0x7f4ca2
+#define ANGRIFF_VA_7F4CA4 0x7f4ca4
+#define ANGRIFF_VA_7F4E0C 0x7f4e0c
+#define ANGRIFF_VA_85A20C 0x85a20c
+#endif
 	int count;
 	int* ids;
 	float value;
@@ -55,7 +83,7 @@ void __cdecl he_RunAngriff(char* ent)
 					slot = (int) gm_LookupEntityRecordById(j);
 					cm_SendCancelCharacterActions(*ids);
 					ch_StartMovement(*ids, *(int*) (e2 + 1),
-					    -1, 0, 0, (char*) 0x6a6aac);
+					    -1, 0, 0, (char*) ANGRIFF_VA_6A6AAC);
 					he_AssignActionSlot((int) e2, 0,
 					    *(unsigned short*) slot,
 					    (int) ent);
@@ -107,9 +135,9 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (ent + 0x70) = -1;
 			return;
 		}
-		j = (int) (0x7f4ca0
+		j = (int) (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (e2 + 0x27) * 0x21c);
-		i = (int) (0x7f4ca0
+		i = (int) (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (ent + 8) * 0x21c);
 		slot = gm_GetBuildingTechEffect(e2, 5, 1);
 		prob = (float) ((double) slot * 0.01 + 1.0);
@@ -125,7 +153,7 @@ void __cdecl he_RunAngriff(char* ent)
 			target = fcn_00502850();
 			count = (int) target;
 		}
-		if (*(int*) 0x774800 != 0) {
+		if (*(int*) ANGRIFF_VA_774800 != 0) {
 			value = 10.0f;
 		}
 		rnd = fcn_0042e410(0x4b) & 0xffff;
@@ -136,8 +164,8 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (msg + 0x14) = *(int*) (e2 + 1);
 			msg[0x30] = 2;
 			msg[0x7c] = 2;
-			*(int*) (msg + 0xc) = *(int*) (0x7f4ca4
-			    + *(unsigned short*) 0x774970 * 0x21c);
+			*(int*) (msg + 0xc) = *(int*) (ANGRIFF_VA_7F4CA4
+			    + *(unsigned short*) ANGRIFF_VA_774970 * 0x21c);
 			*(int*) (msg + 0x34) = *(int*) ((char*) i + 4);
 			*(int*) (msg + 0x38) = *(int*) ((char*) j + 4);
 			for (i = 0; i < 0x10; i++) {
@@ -145,7 +173,7 @@ void __cdecl he_RunAngriff(char* ent)
 				*(int*) (msg + 0x80 + i * 4) = -1;
 			}
 			n = 0;
-			i = 0x7f4e0c;
+			i = ANGRIFF_VA_7F4E0C;
 			do {
 				if (n >= 6) {
 					break;
@@ -157,7 +185,7 @@ void __cdecl he_RunAngriff(char* ent)
 					n++;
 				}
 				i += 0x21c;
-			} while (i < 0x85a20c);
+			} while (i < ANGRIFF_VA_85A20C);
 			*(int*) (msg + 0x100) = -1;
 			*(int*) (msg + 0x104) = -1;
 			*(int*) (msg + 0x108) = -1;
@@ -195,21 +223,21 @@ void __cdecl he_RunAngriff(char* ent)
 			}
 			e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
 			target = fcn_00503fe0(1, 1, *(int*) (ent + 0xac));
-			j = gm_TransferAndSellAssets(target, e2, (char*) (0x7f4ca0
+			j = gm_TransferAndSellAssets(target, e2, (char*) (ANGRIFF_VA_7F4CA0
 			    + *(unsigned short*) (ent + 8) * 0x21c),
-			    (char*) (0x7f4ca0
+			    (char*) (ANGRIFF_VA_7F4CA0
 			    + *(unsigned short*) (e2 + 0x27) * 0x21c));
 			if (e2 != 0) {
 				*(int*) (e2 + 0x4d) += j;
 			}
 			io_FormatTextBuffer(text, 0x1c54, target, j);
-			fcn_00545e80(*(int*) (0x7f4ca4
+			fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
 			    + *(unsigned short*) (e2 + 0x27) * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			io_FormatTextBuffer(text, 0x1c55,
 			    (int) *(unsigned short*) (target + 0x27),
 			    target, j);
-			fcn_00545e80(*(int*) (0x7f4ca4
+			fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
 			    + *(unsigned short*) (ent + 8) * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
@@ -233,15 +261,15 @@ tail:
 		j = cut_GetBuildingCombatType(e2) + 0x1125;
 		io_FormatTextBuffer(text, 0x114b, j,
 		    (int) *(unsigned short*) (target + 0x27), target, j);
-		fcn_00545e80(*(int*) (0x7f4ca4
+		fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
 		    + *(unsigned short*) (ent + 8) * 0x21c),
 		    -1, text, 0, 0x5f0, *(int*) (target + 1), -1, 0, 0);
-		if (*(unsigned char*) (0x7f4ca2
+		if (*(unsigned char*) (ANGRIFF_VA_7F4CA2
 		    + *(unsigned short*) (target + 0x27) * 0x21c) == 6
-		    || *(unsigned char*) (0x7f4ca2
+		    || *(unsigned char*) (ANGRIFF_VA_7F4CA2
 		    + *(unsigned short*) (target + 0x27) * 0x21c) == 7) {
 			io_FormatTextBuffer(text, 0x1c56, target);
-			fcn_00545e80(*(int*) (0x7f4ca4
+			fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
 			    + *(unsigned short*) (target + 0x27) * 0x21c),
 			    -1, text, 0, 0x5f0,
 			    *(int*) (target + 1), -1, 0, 0);
@@ -297,7 +325,7 @@ tail:
 						    *(int*) (target + 4),
 						    *(int*) (e2 + 1),
 						    *(int*) ((char*) slot + 2),
-						    0, 0, (char*) 0x6a6aac);
+						    0, 0, (char*) ANGRIFF_VA_6A6AAC);
 					}
 					he_AssignActionSlot(0, 0,
 					    *(unsigned short*) target, 0);
@@ -312,4 +340,23 @@ tail:
 	(void) prob;
 	(void) rnd;
 	(void) i;
+#undef ANGRIFF_VA_6A6AAC
+#undef ANGRIFF_VA_774800
+#undef ANGRIFF_VA_774970
+#undef ANGRIFF_VA_7F4CA0
+#undef ANGRIFF_VA_7F4CA2
+#undef ANGRIFF_VA_7F4CA4
+#undef ANGRIFF_VA_7F4E0C
+#undef ANGRIFF_VA_85A20C
+#if defined(REBREW_GOLD)
+#undef gm_GameTime
+#endif
 }
+
+#if defined(REBREW_GOLD)
+#undef fcn_00503fe0
+#undef fcn_00502850
+#undef fcn_0042e410
+#undef fcn_00545e80
+#undef fcn_00504b30
+#endif

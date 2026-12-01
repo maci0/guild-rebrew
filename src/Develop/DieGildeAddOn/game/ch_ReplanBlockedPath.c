@@ -17,7 +17,31 @@ int __cdecl d3_GridPointToWorld();
 char __cdecl d3sm_3D2SuperMap();
 int __cdecl fcn_0064d228();
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+/* Native Gold uses scene stride992 and its own grid/path-buffer views. */
+#include "Develop/Units/m_alloc/m_alloc.h"
+int __cdecl d3_GetSceneContextIndex(char*);
+char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
+#define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), (float*)(pos), (int*)(x), (int*)(y), (float*)(height))
+#define fcn_0041db70(size, tag) ((unsigned int)m_alloc(size, tag))
+#define fcn_0041ddd0(ptr) m_FreeTracked((void*)(ptr))
+#define g_6b5c5c (*(void**)0x63108c)
+#define d3_ActiveScene (*(int*)0x5fb5b0)
+#define d3_CurrentFloor (*(char**)0x633738)
+#define g_662914 (*(float*)0x5eb7f4)
+#define g_6628cc (*(float*)0x5eb7ac)
+#define flt_1_0 (*(float*)0x5eb780)
+#define CH_PATH_CONTEXT_STRIDE 0x3e0
+#define CH_PATH_CONTEXT 0xfd7ba0
+#define CH_PATH_RESULT 0x14696e0
+#define CH_PATH_STORAGE 0x14686e0
+#define CH_PATH_ALLOCATION_NAME 0x5f1a50
+#define CH_PATH_OFFSET_X 0x631068
+#define CH_PATH_OFFSET_Y 0x63106c
+#define CH_PATH_OFFSET_Z 0x631070
+#elif defined(REBREW_GOLDDE)
+#define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define g_6b5c5c (*(void**)0x0065ef7c)
 #define d3_ActiveScene (*(int*)0x00624f50)
 #define d3_CurrentFloor (*(char**)0x00661620)
@@ -32,6 +56,7 @@ int __cdecl fcn_0064d228();
 #define CH_PATH_OFFSET_Y 0x0065ef5c
 #define CH_PATH_OFFSET_Z 0x0065ef60
 #else
+#define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define CH_PATH_CONTEXT 0x010432c0
 #define CH_PATH_RESULT 0x014d0c20
 #define CH_PATH_STORAGE 0x014cfc20
@@ -94,7 +119,7 @@ int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2)
   if (v36 > 10)
     v36 = 10;
   v10 = *(int *)(v28 + 0xf8);
-  if (*(int *)(d3_ActiveScene + 0xac + v6 * 0x3dc)) 
+  if (*(int *)(d3_ActiveScene + 0xac + v6 * CH_PATH_CONTEXT_STRIDE))
     *(unsigned int *)(((int)g_6b5c5c) + 0x10) = 0x42700000;
   else {
     *(unsigned int *)(((int)g_6b5c5c) + 0x10) = 0x42700000;

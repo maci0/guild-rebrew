@@ -15,10 +15,7 @@ void __cdecl ch_LeaveLowPolyUnchanged(char* e)
 {
 }
 
-char* __cdecl ch_QueueWalkToDummy(char* a, char* b)
-{
-	return (void*) 0;
-}
+
 
 void __cdecl init_SetPflanzenMap(void* slot, int mode)
 {

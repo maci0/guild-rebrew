@@ -21,6 +21,7 @@ int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 
 /* ADDRESS: GOLDTL 0x0040cae0 */
 /* ADDRESS: GOLDDE 0x0040b8f0 */
+/* ADDRESS: GOLD 0x0040bbc0 */
 int __cdecl WalkToDummy(char** character, char** dummy)
 {
     if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummy) {

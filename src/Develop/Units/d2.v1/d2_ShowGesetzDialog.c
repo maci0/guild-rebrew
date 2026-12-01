@@ -26,8 +26,16 @@ int __cdecl main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x005d6540 */
 /* ADDRESS: GOLDDE 0x005b7da0 */
+/* ADDRESS: GOLD 0x005ca2a0 */
 int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
 {
+#if defined(REBREW_GOLD)
+#define GESETZ_CONFIRM_BUTTON 0
+#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
+#define io_RightButtonReleased (*(int*) 0x14673a0)
+#else
+#define GESETZ_CONFIRM_BUTTON 2
+#endif
 	int rec[9];
 	int r;
 	int limit;
@@ -135,7 +143,7 @@ int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == GESETZ_CONFIRM_BUTTON) {
 				if (d2_CheckActionBlocker(entity, 2) != 0) {
 					if (*(unsigned char*) ((char*) rec + 1) == 2) {
 						delta = 1 - rec[6];
@@ -160,4 +168,9 @@ int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
 	} while (main_RunFrameLoop((void*) d2_ShowGesetzDialog, 0x657c7) != 0);
 	d2_DestroyForm(dlg);
 	return r;
+#undef GESETZ_CONFIRM_BUTTON
+#if defined(REBREW_GOLD)
+#undef d2_DialogCloseRequested
+#undef io_RightButtonReleased
+#endif
 }

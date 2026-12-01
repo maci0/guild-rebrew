@@ -2,6 +2,12 @@ extern void* g_6b5c5c;
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
+#if defined(REBREW_GOLD)
+/* Native Gold loads the current character-grid pointer from63108c. */
+#define g_6b5c5c (*(void**)0x63108c)
+#endif
+
+
 /* ADDRESS: GOLDTL 0x00408320 */
 /* ADDRESS: GOLDDE 0x004074c0 */
 int __cdecl ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)

@@ -317,7 +317,7 @@ void __cdecl ch_AssignHeadIcon(unsigned short*);
  *
  * Matches the reference (1002 bytes).  The inline comments at each block say
  * which spelling is load-bearing. */
-
+/* ADDRESS: SERVERDE 0x1000b0d0 */
 /* ADDRESS: GOLDDE 0x004da6d0 */
 unsigned int __cdecl ahm_ExAllocAlchemist(int cmd_payload)
 {

@@ -1435,8 +1435,8 @@ extern int g_sequence_counter;
  * 2nd param stops zero-extension) and the sub/jns balance check all
  * match structurally. */
 
-
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVERDE 0x1000bde0 */
 int __cdecl cm_ChkMoveCredits(int cmd, char* result)
 {
 	void* entity_or_node;

@@ -167,9 +167,13 @@ int __cdecl sim_IsUnrelated(unsigned char* entity)
 /* Searches for matching parent entities by type and creates
  * family tree linkages. Used in citizen creation to find
  * compatible parents for stat inheritance. */
-
-
 #if defined(REBREW_SERVER)
+#if defined(REBREW_SERVERDE)
+#define SIM_PARENT_AGE_OK(a, b) !(a < b)
+#else
+#define SIM_PARENT_AGE_OK(a, b) a >= b
+#endif
+/* ADDRESS: SERVERDE 0x10013c60 */
 unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 {
 	int weights[6];
@@ -183,7 +187,6 @@ unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 	int k;
 	float f1;
 	float f2;
-
 	weights[0] = 0x60;
 	weights[1] = 0x4b;
 	weights[2] = 0x28;
@@ -200,7 +203,7 @@ unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 			continue;
 		}
 		f1 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
-		if (g_slot_table[off + 0x2] < 6 && f1 >= *(float*) &g_slot_table[off + 0x20] &&
+		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f1, *(float*) &g_slot_table[off + 0x20]) &&
 		    g_slot_table[off + 0x8] != 0) {
 			count = 0;
 			for (k = 0; k < 5; k++) {
@@ -219,7 +222,6 @@ done1:
 	if (parentA == 0xffff) {
 		return 0;
 	}
-
 	for (j = 0; j < 0x10; j++) {
 		rnd = gm_RandomMod(i);
 		parentB = rnd;
@@ -229,7 +231,7 @@ done1:
 			continue;
 		}
 		f2 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
-		if (g_slot_table[off + 0x2] < 6 && f2 >= *(float*) &g_slot_table[off + 0x20] &&
+		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f2, *(float*) &g_slot_table[off + 0x20]) &&
 		    g_slot_table[off + 0x8] != 0) {
 			count = 0;
 			for (k = 0; k < 5; k++) {
@@ -248,7 +250,6 @@ done2:
 	if (parentB == 0xffff) {
 		return 0;
 	}
-
 	return (unsigned short) gm_AllocSpieler(
 		0,
 		*(int*) &g_slot_table[SIM_ENT_OFF(parentA) + 0x4],
@@ -261,7 +262,6 @@ done2:
 /* The T&L build of fcn_004ffd90 (SERVER 0x100151e0). The
  * Processor Pack code generator needs the weight test spelled as
  * !(f < w) to emit the reference's test ah,5 / jnp. */
-
 /* ADDRESS: GOLDTL 0x004ffd90 */
 /* ADDRESS: GOLD 0x004fd5c0 */
 /* ADDRESS: GOLDDE 0x004eb7a0 */

@@ -860,7 +860,7 @@
   },
   {
     "va": 268484208,
-    "size": 394,
+    "size": 464,
     "name": "fcn.1000be70",
     "extent_history": [
       {
@@ -869,6 +869,13 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      },
+      {
+        "old_size": 394,
+        "new_size": 464,
+        "reason": "SERVERDE 0x1000be70 (cm_ChkSellObjekt, twin of SERVER 0x1000cbd0) ended mid-function at 0x1000bffa while its own branches reach 0x1000bffe and 0x1000c031; the body ends with add esp,0xc; ret at 0x1000c037, 8 NOPs follow and the next function starts at 0x1000c040 (rebrew binary asm show). Extent 464 includes that padding; body 456.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-01T12:16:22.438755+00:00"
       }
     ]
   },
@@ -888,7 +895,7 @@
   },
   {
     "va": 268485088,
-    "size": 33,
+    "size": 48,
     "name": "fcn.1000c1e0",
     "extent_history": [
       {
@@ -897,6 +904,13 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      },
+      {
+        "old_size": 33,
+        "new_size": 48,
+        "reason": "SERVERDE 0x1000c1e0 (cm_ChkSetGebBesitzer, twin of SERVER 0x1000cfe0) ended after the success ret at 0x1000c200, but both je at 0x1000c1f6/0x1000c1fc jump to the failure path mov eax,1 at 0x1000c201 with ret at 0x1000c206; 9 NOPs follow to the next function at 0x1000c210 (rebrew binary asm show). Extent 48 includes the padding; body 39.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-01T12:27:48.906169+00:00"
       }
     ]
   },

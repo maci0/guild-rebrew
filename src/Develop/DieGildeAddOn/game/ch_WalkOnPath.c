@@ -35,8 +35,25 @@ void __cdecl ch_WalkOnPathRotation(char*);
 
 /* ADDRESS: GOLDTL 0x0040a600 */
 /* ADDRESS: GOLDDE 0x00409500 */
+/* ADDRESS: GOLD 0x004097d0 */
 void __cdecl ch_WalkOnPath(char* obj)
 {
+#if defined(REBREW_GOLD)
+#define CH_WALK_MODEL_FIELD 0x200
+#define ch_UpdateTime (*(int*) 0x631054)
+#define d3_CurrentContextIndex (*(int*) 0x633444)
+#define g_6629c8 (*(double*) 0x5eb8a8)
+#define g_6629c0 (*(float*) 0x5eb8a0)
+#define g_6629bc (*(float*) 0x5eb89c)
+#define g_6629b8 (*(float*) 0x5eb898)
+#define g_6629b4 (*(float*) 0x5eb894)
+#define g_6629b0 (*(float*) 0x5eb890)
+#define g_675308 (*(float*) 0x5f1290)
+#define g_675504 ((char*) 0x5f148c)
+#define g_6753fc ((char*) 0x5f1384)
+#else
+#define CH_WALK_MODEL_FIELD 0x204
+#endif
 	char buf[256];
 	char* inst;
 	char* anim;
@@ -185,7 +202,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 		}
 		speed = g_6629c0;
 		if (*(int*) (inst + 0x2c) == -1 &&
-		    *(int*) (*(char**) (inst + 0x34) + 0x204) != 0) {
+		    *(int*) (*(char**) (inst + 0x34) + CH_WALK_MODEL_FIELD) != 0) {
 			speed = g_675308;
 		}
 		if (*(unsigned int*) (inst + 4) & 8) {
@@ -210,6 +227,20 @@ void __cdecl ch_WalkOnPath(char* obj)
 		                            *(float*) (inst + 0x1a4)) * speed) *
 		                          g_6629b0;
 	}
+#undef CH_WALK_MODEL_FIELD
+#if defined(REBREW_GOLD)
+#undef ch_UpdateTime
+#undef d3_CurrentContextIndex
+#undef g_6629c8
+#undef g_6629c0
+#undef g_6629bc
+#undef g_6629b8
+#undef g_6629b4
+#undef g_6629b0
+#undef g_675308
+#undef g_675504
+#undef g_6753fc
+#endif
 }
 char ch_SceneDebugSwitch = 0;
 unsigned char _dpad_6b5c28[148] = {

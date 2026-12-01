@@ -13,11 +13,11 @@ int DropObject = 0;
 int DropObjectLeft = 0;
 int GetUp = 0;
 int SitDown = 0;
-int TakeObject = 0;
+
 int TakeObjectLeft = 0;
-int WalkToDummyRotate = 0;
-int WalkToDummyRotateVerified = 0;
-int WalkToDummyVerified = 0;
+
+
+
 int ai_LastTurnTimestamp = 0;
 int ai_TurnCarryAccumulator = 0;
 int cut_BroadcastCutsceneNotice = 0;
@@ -355,10 +355,7 @@ void __cdecl d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned ch
 {
 }
 
-int __cdecl d2_ShowGesetzDialog(void* a, void* b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_ShowIntimidationDialog(void)
 {

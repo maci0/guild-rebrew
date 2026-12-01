@@ -19,6 +19,20 @@ extern int g_675324;
 extern int g_6b5c4c;
 extern int g_6b5c50;
 
+#if defined(REBREW_GOLD)
+/* Gold404fd2..404fe3 select a 992-byte scene record, TL uses988. */
+#define GRID_CONTEXT_POINTER_STRIDE 248
+#define tp_ch_PathGrid ((char*)0xfd7c50)
+#define d3_ActiveScene (*(int*)0x5fb5b0)
+#define g_675320 (*(int*)0x5f12a8)
+#define g_675324 (*(int*)0x5f12ac)
+#define g_6b5c4c (*(int*)0x63107c)
+#define g_6b5c50 (*(int*)0x631080)
+#else
+#define GRID_CONTEXT_POINTER_STRIDE 247
+#endif
+
+
 /* ADDRESS: GOLDTL 0x00405a50 */
 /* ADDRESS: GOLDDE 0x00404cf0 */
 int __cdecl ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
@@ -32,7 +46,7 @@ int __cdecl ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
 	int dy;
 	int w;
 
-	g = ((Grid**) tp_ch_PathGrid)[(id & 0xff) * 247];
+	g = ((Grid**) tp_ch_PathGrid)[(id & 0xff) * GRID_CONTEXT_POINTER_STRIDE];
 	if (((Grid**) tp_ch_PathGrid)[0] != g && *(Grid**) (d3_ActiveScene + 0xb0) != g) {
 		return 0;
 	}

@@ -62,9 +62,7 @@ void __cdecl he_ResetActionEndTime(void)
 {
 }
 
-void __cdecl he_RunAngriff(void)
-{
-}
+
 
 void __cdecl he_RunBefoerdern(void)
 {
@@ -192,9 +190,7 @@ void __cdecl he_RunTransport(void)
 {
 }
 
-void __cdecl he_RunUeberfall(void)
-{
-}
+
 
 void __cdecl he_RunUpgradeDummy(void)
 {

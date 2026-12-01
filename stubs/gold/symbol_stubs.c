@@ -1912,10 +1912,7 @@ int g_9b4840[48] = {0};
 
 
 
-int __cdecl UsingGate(void* t)
-{
-	return 0;
-}
+
 
 
 
@@ -2021,10 +2018,7 @@ int __cdecl ch_ExecuteTurn90(void)
 	return 0;
 }
 
-int __cdecl ch_FindWalkableCell(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00408220(float a)
 {

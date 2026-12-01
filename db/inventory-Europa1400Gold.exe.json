@@ -828,8 +828,31 @@
   },
   {
     "va": 4233168,
-    "size": 4400,
-    "name": "fcn.004097d0"
+    "size": 1024,
+    "name": "fcn.004097d0",
+    "extent_history": [
+      {
+        "old_size": 4400,
+        "new_size": 1024,
+        "reason": "Gold inventory 0x4097d0 (4400 bytes) held two functions: ch_WalkOnPath ends with ret at 0x409bcd plus 2 NOPs, and a second function starts at 0x409bd0 (sub esp,0x1a8; TL twin 0x40aa00) and ends with ret at 0x40a8f9 plus NOPs to 0x40a900 (rebrew binary asm show). Split into 0x4097d0=1024 and 0x409bd0=3376.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T11:57:58.783540+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4234192,
+    "size": 3376,
+    "name": "fcn.00409bd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3376,
+        "reason": "Gold inventory 0x4097d0 (4400 bytes) held two functions: ch_WalkOnPath ends with ret at 0x409bcd plus 2 NOPs, and a second function starts at 0x409bd0 (sub esp,0x1a8; TL twin 0x40aa00) and ends with ret at 0x40a8f9 plus NOPs to 0x40a900 (rebrew binary asm show). Split into 0x4097d0=1024 and 0x409bd0=3376.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-01T11:57:58.783540+00:00"
+      }
+    ]
   },
   {
     "va": 4237568,

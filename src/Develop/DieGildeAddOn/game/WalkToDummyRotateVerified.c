@@ -4,10 +4,14 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 
+#if defined(REBREW_GOLD)
+#define ch_QueueWalkToDummyRotate ch_QueueObjectWalkAndFace
+#endif
 void __cdecl ch_QueueWalkToDummyRotate(char* a, char* b);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040ba70 */
+/* ADDRESS: GOLD 0x0040bd40 */
 int __cdecl WalkToDummyRotateVerified(char** a, char** b, int* c)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummyRotateVerified) {
@@ -17,11 +21,11 @@ int __cdecl WalkToDummyRotateVerified(char** a, char** b, int* c)
 		return 0;
 	}
 	if (*b == 0 || *a == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "WalkToDummyRotateVerified(): invalid character or dummy");
 		return 0;
 	}
 	if (DummyBlocked(b, c)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "object busy");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "WalkToDummyRotateVerified(): dummy blocked");
 		return 0;
 	}
 	ch_QueueWalkToDummyRotate(*a, *b);
@@ -30,3 +34,6 @@ int __cdecl WalkToDummyRotateVerified(char** a, char** b, int* c)
 	}
 	return 1;
 }
+#if defined(REBREW_GOLD)
+#undef ch_QueueWalkToDummyRotate
+#endif

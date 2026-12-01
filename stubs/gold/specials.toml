@@ -1340,3 +1340,45 @@ impl = ""
 
 [specials.d3_PreloadLowPolyAnims]
 impl = ""
+
+[specials.ch_FindWalkableCell]
+impl = ""
+
+[specials.UsingGate]
+impl = ""
+
+[specials.ch_ExecFinishAnimation]
+impl = ""
+
+[specials.ch_BuildWalkPathBuffer]
+impl = ""
+
+[specials.ch_ReplanBlockedPath]
+impl = ""
+
+[specials.ch_WalkOnPath]
+impl = ""
+
+[specials.he_RunAngriff]
+impl = ""
+
+[specials.he_RunUeberfall]
+impl = ""
+
+[specials.d2_ShowGesetzDialog]
+impl = ""
+
+[specials.ch_SceneDebugSwitch]
+impl = ""
+
+[specials.TakeObject]
+impl = ""
+
+[specials.WalkToDummyRotateVerified]
+impl = ""
+
+[specials.WalkToDummyRotate]
+impl = ""
+
+[specials.WalkToDummyVerified]
+impl = ""

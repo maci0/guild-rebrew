@@ -47,10 +47,7 @@ int __cdecl ch_Move2Universe(void)
 
 
 
-int __cdecl ch_WalkOnPath(void)
-{
-	return 0;
-}
+
 
 int __cdecl ch_WalkOnPath58(void)
 {

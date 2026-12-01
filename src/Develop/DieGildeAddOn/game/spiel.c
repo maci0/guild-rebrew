@@ -1844,10 +1844,8 @@ unsigned short* __cdecl gm_ff_Objekt(int container_id, int arg_count, int first_
 			}
 			i--;
 		} while (i != 0);
-
 		g_query_flag1 = flag1;
 		g_query_flag2 = flag2;
-
 		if (flag1 != 0) {
 			if (flag2 != 0) {
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xb66, "gm_ff_Objekt: Invalid Combination of Flags", 1);
@@ -1857,11 +1855,9 @@ unsigned short* __cdecl gm_ff_Objekt(int container_id, int arg_count, int first_
 			goto query_tail;
 		}
 	}
-
 	if (container_id == 0) {
 		return (unsigned short*) container_id;
 	}
-
 query_tail:
 	gm_QueryCursor = (unsigned short*) container_id;
 	return gm_NextEntityQueryMatch();
@@ -1875,7 +1871,6 @@ char* __cdecl gm_AllocateObjectSlot(void)
 	char* node;
 	int i;
 	char* result;
-
 	node = (char*) g_query_base;
 	result = NULL;
 	i = 0;
@@ -1899,7 +1894,6 @@ int __cdecl gm_RemoveObjectByType(int a, int b)
 	LinkedNode* node;
 	LinkedNode* prev;
 	int index;
-
 	head = (LinkedNode**) a;
 	prev = NULL;
 	if (a == NULL)
@@ -1908,7 +1902,6 @@ int __cdecl gm_RemoveObjectByType(int a, int b)
 	if (node == NULL)
 		return -1;
 	index = 0;
-
 	while (node != NULL && node->type != b) {
 		prev = node;
 		node = node->next;
@@ -1916,7 +1909,6 @@ int __cdecl gm_RemoveObjectByType(int a, int b)
 	}
 	if (node == NULL)
 		return -2;
-
 	if (node->children != NULL)
 		gm_FreeObjectListRecursive(&node->children);
 	gm_ClearObjektResources(node);
@@ -1928,7 +1920,6 @@ int __cdecl gm_RemoveObjectByType(int a, int b)
 	g_query_limit--;
 	return 0;
 }
-
 /* ADDRESS: GOLDDE 0x004ee250 */
 /* ADDRESS: SERVERDE 0x10014f00 */
 void __cdecl gm_ClearObjektResources(LinkedNode* node)
@@ -1949,14 +1940,12 @@ int __cdecl gm_RemoveLinkedNodeById(int a, int b, int c)
 	LinkedNode* node;
 	LinkedNode* prev;
 	int index;
-
 	head = (LinkedNode**) a;
 	node = *head;
 	prev = NULL;
 	if (node == NULL)
 		return -1;
 	index = 0;
-
 	while (node != NULL && node->entity_id != b) {
 		prev = node;
 		node = node->next;
@@ -1964,7 +1953,6 @@ int __cdecl gm_RemoveLinkedNodeById(int a, int b, int c)
 	}
 	if (node == NULL)
 		return -2;
-
 	if (node->children != NULL)
 		gm_FreeObjectListRecursive(&node->children);
 	gm_ClearObjektResources(node);
@@ -1976,13 +1964,11 @@ int __cdecl gm_RemoveLinkedNodeById(int a, int b, int c)
 	g_query_limit--;
 	return 0;
 }
-
 /* ADDRESS: GOLDDE 0x004ee310 */
 /* ADDRESS: SERVERDE 0x10014f90 */
 int __cdecl gm_FreeObjectListRecursive(LinkedNode** head)
 {
 	LinkedNode* node;
-
 	if (head == NULL)
 		return 0;
 	node = *head;
@@ -1997,9 +1983,7 @@ int __cdecl gm_FreeObjectListRecursive(LinkedNode** head)
 	} while (node != NULL);
 	return 0;
 }
-
 /* 0x1001a299 */
-
 #ifndef REBREW_SERVER
 #include "../../Units/d3/d3_object.h"
 extern int d3_CurrentContextIndex;
@@ -2015,7 +1999,23 @@ void* __cdecl ch_AttachTransport(char*, D3_OBJECT*);
 char __cdecl SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
 void __cdecl ch_SetVisible(char*, int);
 #endif
+#if defined(REBREW_GOLD)
+char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+char* __cdecl d3_SpawnModelObject(char*, float*, float*, char*);
+#define OBJ_NEXT_ID gm_NextEntityId
+#define OBJ_ENTITY_ID_FIELD (*(int*)((char*)g_slot_table + 4))
+#define OBJ_FIND_SCENE d3_FindSceneObjectGold
+#define OBJ_CREATE_MODEL(parent, pos, rot, name) ((D3_OBJECT*)d3_SpawnModelObject((char*)(parent), pos, rot, name))
+#define OBJ_BIND_SCENE ((void (__cdecl*)(char*, unsigned char*, int))0x50d380)
+#else
+#define OBJ_NEXT_ID gm_NextObjectId
+#define OBJ_ENTITY_ID_FIELD g_entity_id_field
+#define OBJ_FIND_SCENE d3_FindSceneObject
+#define OBJ_CREATE_MODEL d3_CreateSceneModelObject
+#define OBJ_BIND_SCENE d3_BindEntitySceneObject
+#endif
 
+/* ADDRESS: GOLD 0x00500190 */
 /* ADDRESS: GOLDTL 0x00502fe0 */
 /* ADDRESS: GOLDDE 0x004ee360 */
 /* ADDRESS: SERVERDE 0x10014fe0 */
@@ -2114,12 +2114,12 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 
 	entry = g_item_def_table + (type << 6) + type;
 	*(unsigned short*) slot = (unsigned short) type;
-	sprintf(buffer, "----->ObjID= %i ObjProt= %i", gm_NextObjectId, type & 0xffff);
+	sprintf(buffer, "----->ObjID= %i ObjProt= %i", OBJ_NEXT_ID, type & 0xffff);
 #ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xcee, buffer, 8);
 #endif
-	*(int*) (slot + 2) = gm_NextObjectId;
-	gm_NextObjectId++;
+	*(int*) (slot + 2) = OBJ_NEXT_ID;
+	OBJ_NEXT_ID++;
 	if (dynamic != NULL) {
 		*(int*) (slot + 0xa) = *(int*) ((char*) dynamic + 1);
 	} else if (existing != NULL) {
@@ -2157,7 +2157,7 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 	case 0x135:
 	case 0x136:
 		if (dynamic != NULL) {
-			*(int*) (slot + 0xa) = *(int*) ((char*) &g_entity_id_field
+			*(int*) (slot + 0xa) = *(int*) ((char*) &OBJ_ENTITY_ID_FIELD
 				+ *(unsigned short*) ((char*) dynamic + 0x27) * 0x21c);
 		} else if (existing != NULL) {
 			*(int*) (slot + 0xa) = *(int*) ((char*) gm_ResolveParentEntity((short*) existing) + 4);
@@ -2197,9 +2197,9 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 		saved_mode = d3_CurrentContextIndex;
 		d3_SelectSceneContext(universe, 1);
 		if (gm_CheckEntityType((unsigned char*) existing) != 0)
-			found = d3_FindSceneObject(NULL, 0x100, NULL, "dummy_TRANSPORTER");
+			found = OBJ_FIND_SCENE(NULL, 0x100, NULL, "dummy_TRANSPORTER");
 		else
-			found = d3_FindSceneObject(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
+			found = OBJ_FIND_SCENE(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
 		if (found != NULL) {
 			d3_TransformPoint(found, (float*) (found + 0x4c), position);
 		} else if (*(char**) ((char*) existing + 0x61) != NULL) {
@@ -2224,15 +2224,15 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 		}
 		*(char**) (slot + 0x3b) = model;
 		ch_PreloadCharacterMotions(model, 1, "bewegung/karren_ziehen");
-		d3_BindEntitySceneObject(*(char**) (model + 0x34), (unsigned char*) slot, 1);
+		OBJ_BIND_SCENE(*(char**) (model + 0x34), (unsigned char*) slot, 1);
 		sprintf(*(char**) (model + 0x34), "sp_%i", *(int*) (slot + 2));
 		scene = NULL;
 		if (type == 0x134)
-			scene = d3_CreateSceneModelObject(NULL, position, rotation, "ob_KARREN_klein");
+			scene = OBJ_CREATE_MODEL(NULL, position, rotation, "ob_KARREN_klein");
 		else if (type == 0x135)
-			scene = d3_CreateSceneModelObject(NULL, position, rotation, "ob_KARREN_mittel");
+			scene = OBJ_CREATE_MODEL(NULL, position, rotation, "ob_KARREN_mittel");
 		else if (type == 0x136)
-			scene = d3_CreateSceneModelObject(NULL, position, rotation, "ob_KARREN_GROSS");
+			scene = OBJ_CREATE_MODEL(NULL, position, rotation, "ob_KARREN_GROSS");
 		if (scene != NULL) {
 #ifdef REBREW_GOLD
 			scene->flags2 = (scene->flags2 & ~8) | 4;
@@ -2252,7 +2252,7 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 					SelectTextureSet(scene, scene->kontext, lod, 1);
 			}
 			scene->unbekannt_224 = 1;
-			d3_BindEntitySceneObject((char*) scene, (unsigned char*) slot, 1);
+			OBJ_BIND_SCENE((char*) scene, (unsigned char*) slot, 1);
 		}
 		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) == 0) {
 			ch_SetVisible(model, 0);

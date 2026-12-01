@@ -8,6 +8,9 @@ struct path_421350 {
 
 char* __cdecl d3sm_GetObjectSuperMap(int);
 char __cdecl d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+#if defined(REBREW_GOLD)
+char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+#endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 unsigned short __cdecl FindPath(struct path_421350*, char*, int, int, int, int, int);
@@ -17,8 +20,23 @@ int __cdecl ch_DownsamplePath(char*, void*, char*, void*);
 
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDE 0x004081c0 */
+/* ADDRESS: GOLD 0x00408490 */
 unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
 {
+#if defined(REBREW_GOLD)
+#define WALK_PATH_COUNT 0x14696e0
+#define WALK_PATH_CAPACITY 0x14696e4
+#define WALK_PATH_CELLS_PTR 0x14696e8
+#define WALK_PATH_CELLS 0x14686e0
+#define WALK_PATH_ALLOC_TAG 0x5f1a60
+#define d3sm_3D2SuperMap d3_SampleHeightmap
+#else
+#define WALK_PATH_COUNT 0x14d0c20
+#define WALK_PATH_CAPACITY 0x14d0c24
+#define WALK_PATH_CELLS_PTR 0x14d0c28
+#define WALK_PATH_CELLS 0x14cfc20
+#define WALK_PATH_ALLOC_TAG 0x675ad8
+#endif
 	int a0;
 	int v1;
 	char* v4;
@@ -67,9 +85,9 @@ unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
 	             (float*) (self + 0x144), v12, v11, &v14, &v13, 4, 0);
 	v12 = v14;
 	v11 = v13;
-	*(int*) 0x14d0c28 = 0x14cfc20;
-	*(int*) 0x14d0c24 = 0x200;
-	pathResult = FindPath((struct path_421350*) 0x14d0c20, v4, a0, v10, v14, v13,
+	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
+	*(int*) WALK_PATH_CAPACITY = 0x200;
+	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v14, v13,
 	                  *(unsigned char*) (v1 + 0x240));
 	if (pathResult == -1) {
 		return 0;
@@ -78,13 +96,13 @@ unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
 		m_FreeTracked(*(int*) (self + 0xf4));
 		*(int*) (self + 0xf4) = 0;
 	}
-	v6 = m_alloc(*(int*) 0x14d0c20 * 2, (char*) 0x675ad8);
+	v6 = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
 	*(int*) (self + 0xf4) = v6;
 	if (v6 == 0) {
 		__asm { int 3 }
 	}
 	*(int*) (self + 0xf0) =
-	    ch_DownsamplePath((char*) v1, (void*) 0x14d0c20, (char*) *(int*) (self + 0xf4),
+	    ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4),
 	                 v4);
 	v1 = *(int*) (self + 0x110);
 	*(int*) (self + 0xf8) = 0;
@@ -93,4 +111,12 @@ unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
 	*(int*) (self + 0x138) = *(int*) (*(int*) (v1 + 0x34) + 0x50);
 	*(int*) (self + 0x13c) = *(int*) (*(int*) (v1 + 0x34) + 0x54);
 	return 1;
+#undef WALK_PATH_COUNT
+#undef WALK_PATH_CAPACITY
+#undef WALK_PATH_CELLS_PTR
+#undef WALK_PATH_CELLS
+#undef WALK_PATH_ALLOC_TAG
+#if defined(REBREW_GOLD)
+#undef d3sm_3D2SuperMap
+#endif
 }

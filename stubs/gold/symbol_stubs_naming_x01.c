@@ -10,7 +10,7 @@
 #include <time.h>
 
 unsigned int ch_LastUpdateTime = 0;
-char ch_SceneDebugSwitch[1] = {0};
+
 int cut_BombSampleBank = 0;
 unsigned short * cut_CombatDefenderEntity = 0;
 int d2_CenterX = 0;
@@ -260,14 +260,9 @@ float __cdecl amt_CalcOfficeFavor(void* a, void* b, int c, unsigned int d)
 
 
 
-void __cdecl ch_BuildWalkPathBuffer(void * a)
-{
-}
 
-int __cdecl ch_ReplanBlockedPath(void * a, int b, char * c)
-{
-	return 0;
-}
+
+
 
 
 

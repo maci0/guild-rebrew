@@ -8,6 +8,7 @@ extern char* evt_CurrentScript;
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040bb30 */
+/* ADDRESS: GOLD 0x0040be00 */
 int __cdecl WalkToDummyVerified(char** a, char** b, int* c)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummyVerified) {
@@ -17,11 +18,11 @@ int __cdecl WalkToDummyVerified(char** a, char** b, int* c)
 		return 0;
 	}
 	if (*b == 0 || *a == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "WalkToDummyVerified(): invalid character or dummy");
 		return 0;
 	}
 	if (DummyBlocked(b, c)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "object busy");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "WalkToDummyVerified(): dummy blocked");
 		return 0;
 	}
 	ch_QueueWalkToDummy(*a, *b);

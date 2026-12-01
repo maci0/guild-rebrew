@@ -70,10 +70,7 @@ int __cdecl ch_ClearSitting(void)
 
 
 
-int __cdecl ch_ExecFinishAnimation(void)
-{
-	return 0;
-}
+
 
 
 
