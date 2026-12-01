@@ -2,6 +2,7 @@ extern char g_6b7e98[];
 extern char evt_WaitingScriptTask[];
 void __cdecl free(void* p);
 
+/* ADDRESS: GOLD 0x0042abc0 */
 /* ADDRESS: GOLDTL 0x00429490 */
 /* ADDRESS: GOLDDE 0x00423eb0 */
 int __cdecl evt_InvokeExternalCommand(char* ctx)

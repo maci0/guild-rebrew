@@ -1,6 +1,7 @@
 extern volatile int gm_GameTicks;
 extern int *d2_TutorialState;
 
+/* ADDRESS: GOLD 0x00576be0 */
 /* ADDRESS: GOLDTL 0x0057f180 */
 /* ADDRESS: GOLDDE 0x00564f50 */
 int __cdecl d2_CheckTutCh2RathausStepDone(int* msg)

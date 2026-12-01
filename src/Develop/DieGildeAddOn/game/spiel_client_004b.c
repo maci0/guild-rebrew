@@ -20,6 +20,7 @@ int __cdecl fcn_004b49a0(int id, char* thr)
 	return gm_AmountToUnits(*(int*) (p + 0x34) + *(int*) (p + 0x2c), (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
+/* ADDRESS: GOLD 0x004b4870 */
 /* ADDRESS: GOLDTL 0x004b49e0 */
 /* ADDRESS: GOLDDE 0x004a2cd0 */
 int __cdecl fcn_004b49e0(int id, char* thr)
@@ -32,6 +33,7 @@ int __cdecl fcn_004b49e0(int id, char* thr)
 	return gm_AmountToUnits(*(int*) (p + 0x30), (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
+/* ADDRESS: GOLD 0x004b48b0 */
 /* ADDRESS: GOLDTL 0x004b4a20 */
 /* ADDRESS: GOLDDE 0x004a2d10 */
 int __cdecl fcn_004b4a20(int id, char* thr)

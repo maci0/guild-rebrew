@@ -33,7 +33,7 @@ char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindRecordById(int);
 void __cdecl he_ApplyTransportSpeedModifiers(char*, char*);
 void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 int __cdecl cm_RequestMoveObjekt(int, int, int);
 int __cdecl gm_IsWarehouse(char*);
 void __cdecl cm_SendCreateAction0x38(int, int);
@@ -44,6 +44,7 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d2_RunTradeInventoryPanel(void*, int);
 
+/* ADDRESS: GOLD 0x005558e0 */
 /* ADDRESS: GOLDTL 0x0055dab0 */
 /* ADDRESS: GOLDDE 0x00543cc0 */
 void __cdecl he_StepTransportCarrier(char* e)

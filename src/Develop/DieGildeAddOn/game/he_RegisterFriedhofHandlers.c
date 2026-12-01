@@ -8,7 +8,7 @@ void __cdecl he_RunHeimsuchung(void);
 void __cdecl he_RunHauchDesVerfalls(void);
 void __cdecl he_StartRohstoffsuchen(void);
 void __cdecl he_RunRohstoffsuchen(void);
-void __cdecl he_RunGrabpflege(void);
+void __cdecl he_RunGrabpflege(char* a0);
 void __cdecl he_StartDeathPact(void);
 void __cdecl he_RunDeathPact(void);
 void __cdecl he_StartDeathPactPrompt(void);

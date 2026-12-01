@@ -15,6 +15,7 @@ void __cdecl d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x5cf970 */
 
 /* ADDRESS: GOLDDE 0x005bd430 */
+/* ADDRESS: GOLD 0x005cf970 */
 void __cdecl d2_ShowUseObjDialog(char* text)
 {
 	int h;

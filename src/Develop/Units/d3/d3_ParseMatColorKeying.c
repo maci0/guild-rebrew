@@ -5,6 +5,7 @@ int __cdecl fcn_0064f026(int, void*);
 int __cdecl atoi(int);
 
 /* ADDRESS: GOLDDE 0x00442f40 */
+/* ADDRESS: GOLD 0x0044e920 */
 void __cdecl d3_ParseMatColorKeying(int unused, char* ctx)
 {
 	char v;

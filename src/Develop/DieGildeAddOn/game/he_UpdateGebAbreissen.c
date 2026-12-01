@@ -30,7 +30,7 @@ extern unsigned char* lpGebaeudePROT;
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl cm_RequestCancelEntityEvent(int);
 int __cdecl gm_FindFallbackPublicBuilding(struct house*, int*, int*);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);

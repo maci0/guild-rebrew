@@ -13,10 +13,7 @@
 /* Function stubs */
 
 
-char* __cdecl ch_AttachMotion(char* obj, int kind)
-{
-	return (void*) 0;
-}
+
 
 int __cdecl evt_LoadScript(char* a)
 {

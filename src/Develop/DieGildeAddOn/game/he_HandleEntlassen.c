@@ -11,9 +11,10 @@ void __cdecl cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
 void __cdecl cm_RequestChangePlayerHe(int a0, int a1, int a2);
 void __cdecl cm_RequestCancelEntityEvent(int a0);
 int __cdecl gm_FindFallbackPublicBuilding(char* a0, int* a1, int* a2);
-void __cdecl ch_StartMovement(int a0, int a1, int a2, int a3, int a4, char* a5);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl he_FreeAction(int a0);
 
+/* ADDRESS: GOLD 0x0055de60 */
 /* ADDRESS: GOLDTL 0x00566110 */
 /* ADDRESS: GOLDDE 0x0054c220 */
 void __cdecl he_HandleEntlassen(int event)

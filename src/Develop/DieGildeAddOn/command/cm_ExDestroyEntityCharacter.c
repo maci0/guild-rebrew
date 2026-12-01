@@ -2,6 +2,7 @@ char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl ch_DestroyCharacter(char*);
 
 
+/* ADDRESS: GOLD 0x004cc920 */
 /* ADDRESS: GOLDTL 0x004cd4a0 */
 /* ADDRESS: GOLDDE 0x004bac80 */
 int __cdecl cm_ExDestroyEntityCharacter(char* packet, char* reply)

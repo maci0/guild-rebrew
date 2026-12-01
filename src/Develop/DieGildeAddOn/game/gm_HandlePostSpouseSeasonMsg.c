@@ -22,6 +22,7 @@ struct PACKED_DATE_MSG {
 // SIZE 0xc
 
 
+/* ADDRESS: GOLD 0x004bb250 */
 /* ADDRESS: GOLDTL 0x004bb640 */
 /* ADDRESS: GOLDDE 0x004a96b0 */
 int __cdecl gm_HandlePostSpouseSeasonMsg(int* a1)

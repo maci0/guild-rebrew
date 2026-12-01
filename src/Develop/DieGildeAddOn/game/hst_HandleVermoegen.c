@@ -6,6 +6,7 @@ int __cdecl gm_AccumulateTyped2(char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
 
+/* ADDRESS: GOLD 0x004b0360 */
 /* ADDRESS: GOLDTL 0x004b04a0 */
 /* ADDRESS: GOLDDE 0x0049e7c0 */
 int __cdecl hst_HandleVermoegen(int* entries, int index, char* text)

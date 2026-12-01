@@ -4,6 +4,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl d2_RunUnterschlagungDialog(char*, int*);
 
 
+/* ADDRESS: GOLD 0x004f6b40 */
 /* ADDRESS: GOLDTL 0x004f8f30 */
 /* ADDRESS: GOLDDE 0x004e4d10 */
 int __cdecl gm_HandleUnterschlagungPrivilege(char* e, int* s)

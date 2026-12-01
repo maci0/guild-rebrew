@@ -24,6 +24,7 @@ int __cdecl CharacterSitsDown(char** object)
 
 
 /* ADDRESS: GOLDDE 0x0040cf50 */
+/* ADDRESS: GOLD 0x0040d220 */
 int __cdecl FindInCharacterName(char** character, int* needle)
 {
 	char* p;

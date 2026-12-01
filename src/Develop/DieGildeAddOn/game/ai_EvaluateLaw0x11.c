@@ -5,6 +5,7 @@ typedef struct Stat {
 int __cdecl gm_MapEntityStatRange(int raw_idx);
 void __cdecl gm_GetLawEntry(int idx, Stat* st);
 
+/* ADDRESS: GOLD 0x00491fa0 */
 /* ADDRESS: GOLDTL 0x00491570 */
 /* ADDRESS: GOLDDE 0x00480420 */
 int __cdecl ai_EvaluateLaw0x11(char* entity, int unused, int* out)

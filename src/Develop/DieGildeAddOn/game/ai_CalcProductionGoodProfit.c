@@ -30,6 +30,7 @@ extern unsigned char gm_ActiveTownIndex;
 float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
 float __cdecl gm_CalcGoodBaseValue(int id);
 
+/* ADDRESS: GOLD 0x00487030 */
 /* ADDRESS: GOLDTL 0x00486500 */
 /* ADDRESS: GOLDDE 0x004754b0 */
 void __cdecl ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good)

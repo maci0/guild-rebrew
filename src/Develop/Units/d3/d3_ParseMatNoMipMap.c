@@ -5,6 +5,7 @@ int __cdecl fcn_0064f026(int, void*);
 int __cdecl atoi(int);
 
 /* ADDRESS: GOLDDE 0x00442f80 */
+/* ADDRESS: GOLD 0x0044e960 */
 void __cdecl d3_ParseMatNoMipMap(int unused, char* ctx)
 {
 	char v;

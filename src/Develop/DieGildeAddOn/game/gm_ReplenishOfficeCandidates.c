@@ -37,6 +37,7 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x4ad7a0 */
 /* ADDRESS: GOLDDE 0x0049bc00 */
+/* ADDRESS: GOLD 0x004ad7a0 */
 void __cdecl gm_ReplenishOfficeCandidates(void)
 {
 	int cnt;

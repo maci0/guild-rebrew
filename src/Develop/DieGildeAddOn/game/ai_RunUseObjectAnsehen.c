@@ -14,6 +14,7 @@ extern float g_10095c4;
 unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
 float* __cdecl gm_LookupSpecialObject(int id);
 
+/* ADDRESS: GOLD 0x0049aa70 */
 /* ADDRESS: GOLDTL 0x0049a4b0 */
 /* ADDRESS: GOLDDE 0x00488ef0 */
 int __cdecl ai_RunUseObjectAnsehen(char* e, int* p, int* q)

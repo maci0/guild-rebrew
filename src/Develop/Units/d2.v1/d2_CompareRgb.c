@@ -1,4 +1,5 @@
 
+/* ADDRESS: GOLD 0x00478920 */
 /* ADDRESS: GOLDTL 0x00475780 */
 /* ADDRESS: GOLDDE 0x00467fd0 */
 int __cdecl d2_CompareRgb(char* left, char* right)

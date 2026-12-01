@@ -10,7 +10,7 @@ extern int g_7747d4;
 
 void __cdecl main_InitComMovieState(void);
 int __cdecl OpenMovieWindow(char*, int, int, int, int, int, int, int);
-void __cdecl PlayVideo(int);
+int __cdecl PlayVideo(int id);
 void __cdecl main_PumpWindowMessages(void);
 
 /* ADDRESS: GOLDDE 0x0052afe0 */

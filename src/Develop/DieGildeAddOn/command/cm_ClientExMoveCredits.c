@@ -7,6 +7,7 @@ int __cdecl gm_RemoveObjectQuantity(int, int, int);
 int __cdecl gm_AddObjekt(int, int, int);
 
 
+/* ADDRESS: GOLD 0x004c6f60 */
 /* ADDRESS: GOLDTL 0x004c7b00 */
 /* ADDRESS: GOLDDE 0x004b52e0 */
 int __cdecl cm_ClientExMoveCredits(unsigned char* command, char* result)

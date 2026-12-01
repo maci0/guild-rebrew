@@ -1,4 +1,5 @@
 
+/* ADDRESS: GOLD 0x005a8490 */
 /* ADDRESS: GOLDTL 0x005b1910 */
 /* ADDRESS: GOLDDE 0x00596310 */
 float __cdecl gm_NextLCGFloat(int* rng)

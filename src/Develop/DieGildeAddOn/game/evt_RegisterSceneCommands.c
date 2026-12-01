@@ -12,7 +12,7 @@ void __cdecl ecmd_RotateObjectRelative();
 void __cdecl d3_SetSceneLightColor();
 void __cdecl ecmd_LoadScene();
 void __cdecl AttachAnimLoopedToAll();
-void __cdecl DetachAnimFromAll();
+int __cdecl DetachAnimFromAll(char** args);
 void __cdecl GetObjectHandle();
 #include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl SetNoTextures();

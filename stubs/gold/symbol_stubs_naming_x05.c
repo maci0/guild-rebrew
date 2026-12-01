@@ -38,9 +38,7 @@ void __cdecl gm_HandleLoesegeld(void)
 {
 }
 
-void __cdecl he_HandleEntlassen(void)
-{
-}
+
 
 void __cdecl he_InitAngriff(void)
 {
@@ -58,9 +56,7 @@ void __cdecl he_InitRaubzug(void)
 {
 }
 
-void __cdecl he_InitSpionage(void)
-{
-}
+
 
 void __cdecl he_ResetActionEndTime(void)
 {
@@ -78,9 +74,7 @@ void __cdecl he_RunBuildingExpansion(void)
 {
 }
 
-void __cdecl he_RunBuildingOfferAction(void)
-{
-}
+
 
 void __cdecl he_RunCaptiveReleaseOffer(void)
 {
@@ -150,9 +144,7 @@ void __cdecl he_RunKraeuter(void)
 {
 }
 
-void __cdecl he_RunKredit(void)
-{
-}
+
 
 void __cdecl he_RunLagerErweitern(void)
 {
@@ -274,9 +266,7 @@ void __cdecl he_StartTradeCartRoutes(void)
 {
 }
 
-void __cdecl he_StartUeberfall(void)
-{
-}
+
 
 void __cdecl he_StartWorkerStealAction(void)
 {

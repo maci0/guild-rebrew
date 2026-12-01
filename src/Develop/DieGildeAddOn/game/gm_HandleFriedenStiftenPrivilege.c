@@ -2,6 +2,7 @@ extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void* buffer, int format, ...);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+/* ADDRESS: GOLD 0x004f7400 */
 /* ADDRESS: GOLDTL 0x004f97f0 */
 /* ADDRESS: GOLDDE 0x004e55d0 */
 int __cdecl gm_HandleFriedenStiftenPrivilege(char* rec, int* ctx)

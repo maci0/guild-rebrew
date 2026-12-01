@@ -29,6 +29,7 @@ void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
 void __cdecl cm_RequestModifyHealth(int a1, int a2);
 int __cdecl cm_SendSetHE(int a1, char* e);
 
+/* ADDRESS: GOLD 0x00546e90 */
 /* ADDRESS: GOLDTL 0x0054ee10 */
 /* ADDRESS: GOLDDE 0x005352b0 */
 void __cdecl he_StartDuellChallenge(char* t)

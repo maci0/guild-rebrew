@@ -8,6 +8,7 @@ void __cdecl he_PruneStammtischSeats(void);
 void __cdecl gm_RolloverBuilding0x16Stats(void);
 void __cdecl he_EnsureAhmAction0x98(void);
 
+/* ADDRESS: GOLD 0x00541240 */
 /* ADDRESS: GOLDTL 0x005490a0 */
 /* ADDRESS: GOLDDE 0x0052f600 */
 void __cdecl he_RunDailyActionMaintenance(void)

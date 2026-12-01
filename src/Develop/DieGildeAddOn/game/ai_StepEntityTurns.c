@@ -36,13 +36,14 @@ extern unsigned char gm_ClientModeFlags;
 
 int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 int __cdecl fcn_0064d41a(char*, char*, ...);
-void __cdecl ai_RepairMeisterObjects(AI_STEP_ENTITY* e);
+void __cdecl ai_RepairMeisterObjects(char* e);
 int __cdecl gm_IsLocalSimEntity(AI_STEP_ENTITY* e);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 
+/* ADDRESS: GOLD 0x0047e550 */
 /* ADDRESS: GOLDTL 0x0047da10 */
 /* ADDRESS: GOLDDE 0x0046c9d0 */
 void __cdecl ai_StepEntityTurns(void)

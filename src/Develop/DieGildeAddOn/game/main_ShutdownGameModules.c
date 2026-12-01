@@ -15,7 +15,7 @@ void __cdecl txt_ReleaseTextBanks(void);
 void __cdecl gm_CleanupAllEntities(void);
 void __cdecl ls_FreeList774a78(void);
 void __cdecl ahm_FreeAlchemyPrototypes(void);
-void __cdecl gm_FreeHistoricalTable(void);
+int __cdecl gm_FreeHistoricalTable(void);
 void __cdecl d3_DestroySceneSlotObjects(void);
 void __cdecl ch_ShutdownCharacters(void);
 void __cdecl cm_InitCommandQueuePool(void);

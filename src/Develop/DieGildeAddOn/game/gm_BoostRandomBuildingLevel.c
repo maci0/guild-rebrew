@@ -23,6 +23,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 
 
+/* ADDRESS: GOLD 0x004ba2c0 */
 /* ADDRESS: GOLDTL 0x004ba690 */
 /* ADDRESS: GOLDDE 0x004a8730 */
 int __cdecl gm_BoostRandomBuildingLevel(int* request)

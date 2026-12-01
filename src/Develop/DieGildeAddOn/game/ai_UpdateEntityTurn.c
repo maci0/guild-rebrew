@@ -51,6 +51,7 @@ int __cdecl ai_SelectEntityMethod(int);
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl sprintf(char*, char*, ...);
 
+/* ADDRESS: GOLD 0x0047e350 */
 /* ADDRESS: GOLDTL 0x0047d810 */
 /* ADDRESS: GOLDDE 0x0046c7d0 */
 void __cdecl ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)

@@ -14,6 +14,7 @@ extern float g_1009780;
 unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
 float* __cdecl gm_LookupSpecialObject(int id);
 
+/* ADDRESS: GOLD 0x0049b2a0 */
 /* ADDRESS: GOLDTL 0x0049ace0 */
 /* ADDRESS: GOLDDE 0x00489720 */
 int __cdecl ai_RunUseObjectUnversehrtheit(char* entity, int* args)

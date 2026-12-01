@@ -29,6 +29,7 @@ void* __cdecl ahm_GetWorkshopOwner(unsigned char* e);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int, unsigned char b);
 
+/* ADDRESS: GOLD 0x00508db0 */
 /* ADDRESS: GOLDTL 0x0050c1b0 */
 /* ADDRESS: GOLDDE 0x004f6f50 */
 int __cdecl gm_CalcBuildingRoundBalance(unsigned char* bld, int ownerIdx, char* out)

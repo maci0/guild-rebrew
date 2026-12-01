@@ -9,6 +9,7 @@ extern short gm_GameTimeTailWord;
 void __cdecl gm_ModifyHealth(int id, int amount);
 void __cdecl cm_SendCopyEntityData(char* msg);
 
+/* ADDRESS: GOLD 0x004abc60 */
 /* ADDRESS: GOLDTL 0x004abd80 */
 /* ADDRESS: GOLDDE 0x0049a0c0 */
 int __cdecl ai_RunTheater(char* actor, char* x)

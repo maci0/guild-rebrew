@@ -1,5 +1,12 @@
 #include <string.h>
 
+#ifdef REBREW_GOLD
+#define VA_456590 0x45abb0
+#else
+#define VA_456590 0x456590
+#endif
+
+
 typedef struct Col {
 	unsigned char a;
 	unsigned char b;
@@ -65,6 +72,7 @@ int __cdecl d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int 
 	return t->h;
 }
 
+/* ADDRESS: GOLD 0x0045ac50 */
 /* ADDRESS: GOLDTL 0x00456630 */
 /* ADDRESS: GOLDDE 0x0044bdf0 */
 int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused)

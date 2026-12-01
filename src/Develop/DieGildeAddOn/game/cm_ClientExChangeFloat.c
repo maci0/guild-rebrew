@@ -2,6 +2,7 @@ int __cdecl cm_ResolveSpecialEntityId(char*, int);
 int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 
 
+/* ADDRESS: GOLD 0x004c81d0 */
 /* ADDRESS: GOLDTL 0x004c8d70 */
 /* ADDRESS: GOLDDE 0x004b6550 */
 int __cdecl cm_ClientExChangeFloat(char* m, char* out)

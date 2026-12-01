@@ -3,6 +3,7 @@
 int __cdecl amt_CheckHighOfficeEligibility(char* e);
 int __cdecl ai_SelectZunftPrivilege0x20Target(char* e);
 
+/* ADDRESS: GOLD 0x004a0890 */
 /* ADDRESS: GOLDTL 0x004a02d0 */
 /* ADDRESS: GOLDDE 0x0048ed00 */
 int __cdecl ai_StartZunftLevel3(int a1, char* e, int a3, char* out)

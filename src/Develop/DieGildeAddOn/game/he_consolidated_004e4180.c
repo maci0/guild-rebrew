@@ -9,6 +9,13 @@ void __cdecl cut_CleanupCutscene(void);
 void __cdecl msx_RestoreMusicIfAllowed(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+
+#ifdef REBREW_GOLD
+#define VA_4E4230 0x4e2910
+#else
+#define VA_4E4230 0x4e4230
+#endif
+
 extern int cut_SkipMode;
 extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
@@ -33,9 +40,10 @@ int __cdecl fcn_00505370(unsigned char*);
 void __cdecl init_LoadGebaeudeScene(int);
 void __cdecl fcn_00510c90(int);
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_UpdateBuildingView(unsigned char*, unsigned int);
+void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
 void __cdecl d3_InitUniverse(char);
 
+/* ADDRESS: GOLD 0x004e2860 */
 /* ADDRESS: GOLDTL 0x004e4180 */
 /* ADDRESS: GOLDDE 0x004d0b90 */
 void __cdecl he_RunSalonEvent(char* event)

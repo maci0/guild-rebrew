@@ -4,7 +4,7 @@ extern int cut_CombatCancelledEntity;
 
 int __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl d2_ShowStatusBanner(void*);
+void __cdecl d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDE 0x004c54a0 */
 void __cdecl cut_CancelActorActions(void* request)

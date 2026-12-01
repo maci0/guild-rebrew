@@ -4,7 +4,7 @@
 int __cdecl he_RegisterHandler(int, void*, void*);
 void __cdecl he_InitEvent09e(void);
 void __cdecl he_UpdateEvent09e(void);
-void __cdecl he_ScheduleZigeunerActionExpiry(void);
+void __cdecl he_ScheduleZigeunerActionExpiry(char* o);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl he_UpdateEvent0a1(char*);
 void __cdecl he_InitEvent0a3(void);

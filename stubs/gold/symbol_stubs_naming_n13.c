@@ -16,20 +16,11 @@ int __cdecl OpenMovieWindow(char* a, void* b, void* c, int d, int e, int f, int 
 	return 0;
 }
 
-int __cdecl ai_RunSecretRoomDomizilAttack(int a1, char* p, int a3)
-{
-	return 0;
-}
 
-int __cdecl ai_RunSecretRoomMode2(int a1, char* p, int a3)
-{
-	return 0;
-}
 
-int __cdecl ai_RunSecretRoomSpyKiller(int a1, char* p, int a3)
-{
-	return 0;
-}
+
+
+
 
 int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a2)
 {
@@ -49,9 +40,7 @@ void __cdecl cut_UpdateCombatSelectionBox(char* a)
 {
 }
 
-void __cdecl d2_CheckTutCh2RathausStepDone(void)
-{
-}
+
 
 void __cdecl d2_CheckTutCh2Step2Done(void)
 {
@@ -171,9 +160,7 @@ void __cdecl d2_RunHandelSuchenDialog(int a, int b)
 {
 }
 
-void __cdecl d2_RunLiegeplanDialog(int a)
-{
-}
+
 
 void __cdecl d2_RunOfficeFeudDialog(int a)
 {
@@ -224,9 +211,7 @@ int __cdecl d2_ShowModalMessageBox(char* a, int b)
 	return 0;
 }
 
-void __cdecl d2_ShowNetworkLoadStatus(char* s)
-{
-}
+
 
 void __cdecl d2_ShowTaschendiebstahlDialog(unsigned char* a)
 {
@@ -256,9 +241,7 @@ char __cdecl d3_ApplyLightingVectorsToObject(char* a)
 	return 0;
 }
 
-void __cdecl d3_ClearSceneObjectCache(void)
-{
-}
+
 
 int __cdecl d3_CollectEntityStageMeshNode(void)
 {
@@ -355,9 +338,7 @@ int __cdecl evt_PrintStub(void)
 	return 0;
 }
 
-void __cdecl gm_DealFourthCard(void)
-{
-}
+
 
 
 
@@ -371,9 +352,7 @@ int __cdecl gm_FormatEntityTitleAndName(int a, unsigned char b, int c, char* d)
 	return 0;
 }
 
-void __cdecl gm_InitTownGoodsTable(int a)
-{
-}
+
 
 
 
@@ -426,9 +405,7 @@ void __cdecl he_StartVorkommenGefundenMsg(char* a)
 {
 }
 
-void __cdecl hst_LoadHistoryText(void)
-{
-}
+
 
 void __cdecl init_AssignBuildingNames(void)
 {

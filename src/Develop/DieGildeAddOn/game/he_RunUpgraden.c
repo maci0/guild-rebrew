@@ -42,6 +42,7 @@ void __cdecl he_AssignActionSlot(char*, int, int, int);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00560230 */
+/* ADDRESS: GOLD 0x00571f30 */
 void __cdecl he_RunUpgraden(char* e)
 {
 	char* who;

@@ -12,7 +12,7 @@ extern char str_empty[];
 
 int __cdecl ch_ExecPlayAnimation();
 int __cdecl ch_RunStandUpAnimation();
-int __cdecl ch_TakingObject();
+void __cdecl ch_TakingObject(char* ev);
 int __cdecl ch_DroppingObject();
 int __cdecl ch_ExecTurnTowards();
 int __cdecl ch_Move2Universe();

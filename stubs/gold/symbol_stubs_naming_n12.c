@@ -26,9 +26,7 @@ void __cdecl ch_AssignHeadIcon(char* a)
 {
 }
 
-void __cdecl d2_CheckTutCh2Step3Done(void)
-{
-}
+
 
 int __cdecl d2_ClearBackdropResource(void)
 {
@@ -44,9 +42,7 @@ int __cdecl d2_CreateWindow(int a, int b, int c, int d, int e)
 	return 0;
 }
 
-void __cdecl d2_DestroySelectionPanel(void)
-{
-}
+
 
 int __cdecl d2_DrawProduktionSlotGrid(int a, int b, int c, int d, int e)
 {
@@ -100,13 +96,9 @@ void __cdecl d2_ShowGeliebteDialog(char* a)
 {
 }
 
-void __cdecl d2_ShowMeisterbriefPendingDialog(unsigned char* a)
-{
-}
 
-void __cdecl d2_ShowUseObjDialog(char* a)
-{
-}
+
+
 
 void __cdecl d2_UpdateHudVisibility(int a)
 {
@@ -171,9 +163,7 @@ void __cdecl gm_CollectBuildingObjectSlots(char* obj, void* out)
 {
 }
 
-void __cdecl gm_DealInitialCards(void)
-{
-}
+
 
 int __cdecl gm_GetEntitySlotIndex(char* a, void* e)
 {
@@ -201,10 +191,7 @@ void __cdecl main_ShutdownEngine(void)
 {
 }
 
-int __cdecl msx_CountActiveWaveDrivers(void)
-{
-	return 0;
-}
+
 
 int __cdecl msx_FindFreeSampleSlot(int* a)
 {
@@ -231,10 +218,7 @@ int __cdecl msx_GetStreamLengthMs(int h, int* len)
 	return 0;
 }
 
-int __cdecl msx_GetStreamMsPosition(void)
-{
-	return 0;
-}
+
 
 int __cdecl msx_GetTimerHighestDelay(void)
 {
@@ -260,8 +244,3 @@ int __cdecl msx_SetStreamVolume(int h, int v)
 {
 	return 0;
 }
-
-void __stdcall tb_TimerCallback(unsigned int a, unsigned int b, unsigned long c, unsigned long d, unsigned long e)
-{
-}
-

@@ -20,6 +20,7 @@ int __cdecl amt_GetRoleLevel(int k);
 int __cdecl gm_SumQueryEntryValues(int a, char b);
 int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);
 
+/* ADDRESS: GOLD 0x0048e820 */
 /* ADDRESS: GOLDTL 0x0048ddd0 */
 /* ADDRESS: GOLDDE 0x0047cca0 */
 int __cdecl ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)

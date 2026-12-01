@@ -6,6 +6,7 @@ void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
 #define fcn_004ab3e0 fcn_004ab2c0
 #endif
 
+/* ADDRESS: GOLD 0x0049ee20 */
 /* ADDRESS: GOLDTL 0x0049e860 */
 /* ADDRESS: GOLDDE 0x0048d290 */
 int __cdecl ai_RunDunkleEcke(char* e, char* a, char* b)

@@ -31,13 +31,14 @@ char* __cdecl cm_GetCommandResult(int);
 int __cdecl cm_SendSetHE(int, void*);
 void __cdecl cm_RequestKillSpieler(int, int);
 void __cdecl cm_SendCancelCharacterActions(unsigned int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl gm_AddTime(void*, int, int, int);
 void __cdecl gm_ResolveEntityById(void**, int, int, int);
 int __cdecl gm_CompareGameTime(void*, void*);
 int __cdecl gm_IsEntityAtBuilding(void*, void*);
 char* __cdecl gm_GetEntityTableEntry(char*);
 
+/* ADDRESS: GOLD 0x0055a280 */
 /* ADDRESS: GOLDTL 0x005624a0 */
 /* ADDRESS: GOLDDE 0x00548670 */
 void __cdecl he_RunSpionage(char* ctx)

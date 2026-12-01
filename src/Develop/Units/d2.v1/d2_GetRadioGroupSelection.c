@@ -6,6 +6,9 @@
 #define RADIO_GROUP_SELECTION_VA 0x102cbc8
 #endif
 
+// fcn_0046c690: table entry at VA_102CBC8 + arg*140.
+
+/* ADDRESS: GOLD 0x0046c690 */
 /* ADDRESS: GOLDTL 0x00469610 */
 /* ADDRESS: GOLDDE 0x0045cf30 */
 int __cdecl d2_GetRadioGroupSelection(int a)

@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 
 
+/* ADDRESS: GOLD 0x004bd710 */
 /* ADDRESS: GOLDTL 0x004bdfb0 */
 /* ADDRESS: GOLDDE 0x004abb30 */
 void __cdecl rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** ctx)

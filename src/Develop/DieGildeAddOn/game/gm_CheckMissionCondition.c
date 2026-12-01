@@ -29,7 +29,7 @@ int __cdecl gm_HasMissionOfficeWithinLimit(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasMatureCategory2Building(char* t, Spec* s);
 int __cdecl gm_HasThreeFullyEquippedBuildings(char* t, Spec* s);
 int __cdecl fcn_004b49a0(char* t, Spec* s);
-int __cdecl fcn_004b49e0(char* t, Spec* s);
+int __cdecl fcn_004b49e0(int id, char* thr);
 int __cdecl gm_HasMinOwnedEntityPercent(char* t, Spec* s);
 int __cdecl gm_HasThreeType7Entities(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasBuildingGroupMonopoly(char* t, Spec* s);

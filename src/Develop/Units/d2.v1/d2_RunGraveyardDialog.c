@@ -29,6 +29,7 @@ void __cdecl d2_OpenRentAGraveDialog(unsigned char* a1);
 int __cdecl d2_ShowModalMessageBox(int a, int b);
 void __cdecl d3_EndCameraAndUiMode(void);
 
+/* ADDRESS: GOLD 0x005874a0 */
 /* ADDRESS: GOLDTL 0x0058fa40 */
 /* ADDRESS: GOLDDE 0x00575700 */
 void __cdecl d2_RunGraveyardDialog(unsigned char* input)

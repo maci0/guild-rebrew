@@ -37,6 +37,13 @@ void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
+
+#ifdef REBREW_GOLD
+#define VA_4BF8E0 0x4bf080
+#else
+#define VA_4BF8E0 0x4bf8e0
+#endif
+
 void __cdecl d2_ClearRoutePointSlot(int);
 void __cdecl d2_ResetRouteRadioGroup(void);
 ROUTING_NODE* __cdecl rt_AllocRoutePoint(ROUTING_NODE*);
@@ -49,6 +56,7 @@ int __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl io_ClearInputState(void);
 
+/* ADDRESS: GOLD 0x004bf080 */
 /* ADDRESS: GOLDTL 0x004bf8e0 */
 /* ADDRESS: GOLDDE 0x004ad460 */
 void __cdecl d2_RunRoutingSettingsDialog(char* p, int arg)

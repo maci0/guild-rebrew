@@ -6,6 +6,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern void __cdecl gm_GenerateShuffledIndices(int a, void* p);
 
 
+/* ADDRESS: GOLD 0x00551f50 */
 /* ADDRESS: GOLDTL 0x0055a040 */
 /* ADDRESS: GOLDDE 0x00540380 */
 void __cdecl he_InitOfficeAudit(char* action)

@@ -10,6 +10,15 @@ extern int __cdecl d3_RemoveObjectAnim();
 extern int __cdecl d3_GetContextIndex();
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+
+#ifdef REBREW_GOLD
+#define VA_6B5C38 0x631068
+#define VA_14D0C20 0x14696e0
+#else
+#define VA_6B5C38 0x6b5c38
+#define VA_14D0C20 0x14d0c20
+#endif
+
 extern int __cdecl ch_FindCharacterByName();
 extern char __cdecl d3sm_3D2SuperMap();
 extern void __cdecl m_FreeTracked(void* ptr);
@@ -24,10 +33,10 @@ struct path_421350 {
 	int max;
 	unsigned char* cells;
 };
-/* Path start offset vector, 0x6b5c38..0x6b5c44. */
+/* Path start offset vector, VA_6B5C38..0x6b5c44. */
 float g_6b5c38[3];
 extern char ch_SceneDebugSwitch;
-/* Path scratch header at 0x14d0c20..0x14d0c2c. */
+/* Path scratch header at VA_14D0C20..0x14d0c2c. */
 struct path_421350 g_14d0c20;
 
 typedef struct {
@@ -38,6 +47,7 @@ typedef struct {
 
 /* Rebuilds one object's render state from its definition record. Native
  * extent 1056 bytes. */
+/* ADDRESS: GOLD 0x00408690 */
 /* ADDRESS: GOLDTL 0x004094c0 */
 /* ADDRESS: GOLDDE 0x004083c0 */
 unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)

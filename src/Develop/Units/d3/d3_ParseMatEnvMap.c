@@ -23,6 +23,7 @@ char* __cdecl fcn_0064f026(char* s, char* delim);
 char* __cdecl fcn_0064d1a0(char* s, int c);
 void __cdecl d3_ValidateTextureDimensions(char* name, int flag);
 
+/* ADDRESS: GOLD 0x0044e7e0 */
 /* ADDRESS: GOLDTL 0x0044d010 */
 /* ADDRESS: GOLDDE 0x00442e00 */
 void __cdecl d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)

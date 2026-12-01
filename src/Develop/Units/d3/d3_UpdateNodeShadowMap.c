@@ -91,8 +91,7 @@ void __cdecl d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* t);
 void __cdecl d3_TransformPoint(char* object, float* in, float* out);
 void __cdecl d3_TransformDirection(char* node, float* in, float* out);
 int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-int __cdecl d3_AcquireCachedShadowTexture(void* obj, char b, unsigned int key,
-                         unsigned int stamp, int unused);
+int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused);
 int __cdecl d3_RenderProjectedShadow(char* a0, char* p2, char* p1, char* a2, float* va,
                          float* vb, char* a1, D3_SHADOW_MAP_ITEM* rec, char* a3);
 int __cdecl d3_SubmitShadowPatch(D3_SHADOW_MAP_ITEM* rec, unsigned int map);

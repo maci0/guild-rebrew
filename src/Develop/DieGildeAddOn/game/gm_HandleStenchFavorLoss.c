@@ -12,6 +12,7 @@ void __cdecl io_FormatTextBuffer(void*, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
 
 
+/* ADDRESS: GOLD 0x004b81a0 */
 /* ADDRESS: GOLDTL 0x004b8550 */
 /* ADDRESS: GOLDDE 0x004a6600 */
 int __cdecl gm_HandleStenchFavorLoss(void* a1)

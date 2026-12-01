@@ -21,8 +21,32 @@ void __cdecl evt_LogScriptError(char*, int, const char*);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
+#ifdef REBREW_GOLD
+#define VA_40D130 0x40c210
+#else
+#define VA_40D130 0x40d130
+#endif
+
+
+#ifdef REBREW_GOLD
+#define VA_40CFB0 0x40c090
+#define VA_40CFF0 0x40c0d0
+#else
+#define VA_40CFB0 0x40cfb0
+#define VA_40CFF0 0x40cff0
+#endif
+
+
+#ifdef REBREW_GOLD
+#define VA_40CEE0 0x40bfc0
+#else
+#define VA_40CEE0 0x40cee0
+#endif
+
+
 /* PlayCharacterAniSound(): queues a character animation task with a sound;
  * the calling script waits for it when it blocks. */
+/* ADDRESS: GOLD 0x0040bfc0 */
 /* ADDRESS: GOLDTL 0x0040cee0 */
 /* ADDRESS: GOLDDE 0x0040bcf0 */
 int __cdecl PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level, char** sound)
@@ -67,6 +91,7 @@ void __cdecl ch_RunAnimationScript(char* task)
 
 /* PlayCharacterAniScript(): queues a character animation task that runs a
  * script; the calling script waits for it when it blocks. */
+/* ADDRESS: GOLD 0x0040c0d0 */
 /* ADDRESS: GOLDTL 0x0040cff0 */
 /* ADDRESS: GOLDDE 0x0040be00 */
 int __cdecl PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* level, char** func)
@@ -101,6 +126,7 @@ int __cdecl PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned
 
 /* PlayCharacterAniScriptInt(): like PlayCharacterAniScript() with an
  * integer parameter handed to the script. */
+/* ADDRESS: GOLD 0x0040c210 */
 /* ADDRESS: GOLDTL 0x0040d130 */
 /* ADDRESS: GOLDDE 0x0040bf40 */
 int __cdecl PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char* level, char** func, int* param)

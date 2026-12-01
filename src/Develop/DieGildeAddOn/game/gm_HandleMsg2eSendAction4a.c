@@ -30,6 +30,7 @@ char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
 void __cdecl cm_SendCopyEntityData(void*);
 
 
+/* ADDRESS: GOLD 0x004ba0b0 */
 /* ADDRESS: GOLDTL 0x004ba480 */
 /* ADDRESS: GOLDDE 0x004a8520 */
 int __cdecl gm_HandleMsg2eSendAction4a(int* request)

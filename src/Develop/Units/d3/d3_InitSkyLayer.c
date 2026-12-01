@@ -16,6 +16,7 @@ int __cdecl d3_CreateSkyLayer(int h, int a, int b, D3_SKY_COLOR c, float d, int 
 void __cdecl d3_SetSkyLayerScrollSpeed(int h, int s, int a);
 void __cdecl d3_SetSkyLayerTransition(int h, int s, int a, float b);
 
+/* ADDRESS: GOLD 0x004e32f0 */
 /* ADDRESS: GOLDTL 0x004e4b60 */
 /* ADDRESS: GOLDDE 0x004d14e0 */
 void __cdecl d3_InitSkyLayer(int textureName)

@@ -39,6 +39,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+/* ADDRESS: GOLD 0x004f2b30 */
 /* ADDRESS: GOLDTL 0x004f4c40 */
 /* ADDRESS: GOLDDE 0x004e0d00 */
 int __cdecl ls_LoadCrimeRecords(void* f)

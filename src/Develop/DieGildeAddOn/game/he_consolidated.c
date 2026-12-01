@@ -1,6 +1,13 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include <string.h>
 
+#ifdef REBREW_GOLD
+#define VA_4E7160 0x4e5730
+#else
+#define VA_4E7160 0x4e7160
+#endif
+
+
 struct CUTSCENE_EVENT_SLOT {
 	int id;
 	char rest[0x110];
@@ -17,6 +24,7 @@ void __cdecl cut_RunAuctionBidDialog(void);
 void __cdecl cut_HandleAuctionEvent(void);
 void __cdecl cut_MainDuell(char*);
 
+/* ADDRESS: GOLD 0x004e5730 */
 /* ADDRESS: GOLDTL 0x004e7160 */
 /* ADDRESS: GOLDDE 0x004d3900 */
 void __cdecl cut_RegisterEventCallbacks(int idx, EVENT_RUN runEvent, void* a3, void* a4, EVENT_CHECK checkEvent, unsigned char a6)
@@ -31,6 +39,7 @@ void __cdecl cut_RegisterEventCallbacks(int idx, EVENT_RUN runEvent, void* a3, v
 	*(unsigned char*) (he_EventCallbacks + 0xc + o) = a6;
 }
 
+/* ADDRESS: GOLD 0x004e5770 */
 /* ADDRESS: GOLDTL 0x004e71a0 */
 /* ADDRESS: GOLDDE 0x004d3940 */
 void __cdecl cut_InitCutsceneRegistry(void)

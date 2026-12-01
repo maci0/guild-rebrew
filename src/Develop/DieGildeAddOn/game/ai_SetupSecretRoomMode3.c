@@ -10,6 +10,7 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);
 
+/* ADDRESS: GOLD 0x0048e9e0 */
 /* ADDRESS: GOLDTL 0x0048df90 */
 /* ADDRESS: GOLDDE 0x0047ce60 */
 int __cdecl ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut)

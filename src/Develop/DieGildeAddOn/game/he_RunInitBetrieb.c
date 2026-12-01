@@ -24,7 +24,7 @@ void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 int __cdecl he_GetEntityReturnTarget(char*, int*, int*);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00553f50 */

@@ -17,6 +17,7 @@ typedef struct {
 
 int __cdecl cm_EnqueueClientPacket(msg9c*);
 
+/* ADDRESS: GOLD 0x004cd650 */
 /* ADDRESS: GOLDTL 0x004ce210 */
 /* ADDRESS: GOLDDE 0x004bb9b0 */
 int __cdecl lb_RequestToggleReady(int a1)

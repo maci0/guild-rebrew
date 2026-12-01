@@ -4,6 +4,17 @@
 #include "ch_motion.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
+#ifdef REBREW_GOLD
+#define VA_40CAE0 0x40bbc0
+#define VA_40D980 0x40ca60
+#define VA_40DAC0 0x49dee0
+#else
+#define VA_40CAE0 0x40cae0
+#define VA_40D980 0x40d980
+#define VA_40DAC0 0x40dac0
+#endif
+
+
 char* __cdecl ch_QueueWalkToDummy(char*, char*);
 void __cdecl evt_LogScriptError(char*, unsigned int, const char*);
 int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
@@ -34,6 +45,7 @@ int __cdecl WalkToDummy(char** character, char** dummy)
     return 0;
 }
 
+/* ADDRESS: GOLD 0x0040ca60 */
 /* ADDRESS: GOLDTL 0x0040d980 */
 /* ADDRESS: GOLDDE 0x0040c790 */
 int __cdecl MoveCharacterCamera(char** character, char** view, int* mode)
@@ -63,6 +75,7 @@ int __cdecl PreloadSitMesh(char** character)
 }
 
 /* Inferred name and source placement; native recipes are identical in both clients. */
+/* ADDRESS: GOLD 0x0040d270 */
 /* ADDRESS: GOLDTL 0x0040e1a0 */
 /* ADDRESS: GOLDDE 0x0040cfa0 */
 void __cdecl ch_RegisterScriptCommands(void)

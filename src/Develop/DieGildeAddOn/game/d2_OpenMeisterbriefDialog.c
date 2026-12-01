@@ -28,7 +28,7 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
 void __cdecl d2_ConfirmMeisterbrief(unsigned char*, int);
 void __cdecl d2_RunProdSettingsDialog(int, unsigned short*);
-void __cdecl d2_ShowMeisterbriefPendingDialog(unsigned char*);
+void __cdecl d2_ShowMeisterbriefPendingDialog(void);
 void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005b0f80 */

@@ -8,6 +8,9 @@
 
 /* Normalize cannon progress between the configured limits. */
 
+// fcn_00580070: (a[0x10] - c0) / (c1 - c0) where c0=VA_665F18 c1=VA_665F14.
+
+/* ADDRESS: GOLD 0x00580070 */
 /* ADDRESS: GOLDTL 0x005886f0 */
 /* ADDRESS: GOLDDE 0x0056e3b0 */
 float __cdecl d2_CalcKanoneProgress(float* a)

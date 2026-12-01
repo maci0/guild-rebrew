@@ -13,6 +13,7 @@ int __cdecl sprintf(char* buf, const char* fmt, ...);
 int __cdecl atoi(const char* s);
 void __cdecl hst_ResetHistoryGroup(int n);
 
+/* ADDRESS: GOLD 0x004b2380 */
 /* ADDRESS: GOLDTL 0x004b24c0 */
 /* ADDRESS: GOLDDE 0x004a07e0 */
 Slot* __cdecl hst_ParseCommandline_1st_Pass(int id)

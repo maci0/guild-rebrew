@@ -97,7 +97,7 @@ int __cdecl gm_IsInRange(int cls);
 int __cdecl gm_GetEntityRelation(int a, int i);
 int __cdecl gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h);
 int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-int __cdecl d2_ReadBmp24Dimensions(char* path);
+int __cdecl d2_ReadBmp24Dimensions(const char* name);
 int __cdecl d2_LoadBmp24Surface(char* path);
 int __cdecl shp_CreateSpriteFromSurface(int a, int b, int c, int d, int h, int e, int f);
 void __cdecl d2_AppendShapeToBank(int o, int x);

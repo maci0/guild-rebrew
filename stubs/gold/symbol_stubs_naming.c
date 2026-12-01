@@ -11,10 +11,7 @@
 
 
 /* Function stubs */
-int __cdecl ch_StartMovement(int a, int b, int c, char* d, int e, char* f)
-{
-	return 0;
-}
+
 
 void __cdecl d2_OpenEntityStatusPopup(int a, void* b)
 {
@@ -29,9 +26,7 @@ int __cdecl d3_StartCameraFlight(int a, int b, int c, int d)
 	return 0;
 }
 
-void __cdecl d3_UpdateBuildingView(unsigned char* a, int b)
-{
-}
+
 
 float __cdecl gm_CalcActionCompletionTime(int a, int* b)
 {

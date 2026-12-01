@@ -10,7 +10,7 @@ typedef struct {
 extern char* evt_CurrentScript;
 void __cdecl evt_ReadToken(char* pos, void* t);
 char* __cdecl evt_LoadGfxScript(const char* name);
-void __cdecl evt_ParseScript(char* s);
+int __cdecl evt_ParseScript(char* g);
 void __cdecl evt_LogScriptError(char* g, char* pos, const char* msg);
 int __cdecl evt_RequestScriptExit(char* c);
 

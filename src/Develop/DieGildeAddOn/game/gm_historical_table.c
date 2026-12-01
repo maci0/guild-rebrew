@@ -28,6 +28,7 @@ int __cdecl gm_LoadHistoricalTable(void)
 	return r;
 }
 
+/* ADDRESS: GOLD 0x004acdc0 */
 /* ADDRESS: GOLDTL 0x004acee0 */
 /* ADDRESS: GOLDDE 0x0049b220 */
 void __cdecl gm_ResetHistoricalCursors(void)

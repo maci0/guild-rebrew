@@ -16,6 +16,7 @@ char* __cdecl gm_NextEntityQueryMatch(void);
 void __cdecl gm_AddTime(SIM_CLOCK_489920* clock, int arg2, int arg3, int arg4);
 void __cdecl cm_SendCopyEntityData(int msg);
 
+/* ADDRESS: GOLD 0x0048a370 */
 /* ADDRESS: GOLDTL 0x00489920 */
 /* ADDRESS: GOLDDE 0x004787f0 */
 void __cdecl ai_RepairMeisterObjects(char* e)

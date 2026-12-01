@@ -38,25 +38,16 @@ void __cdecl amt_ResolveOfficeApplications(int a, int b, void* c)
 {
 }
 
-int __cdecl ch_DroppingObject(void)
-{
-	return 0;
-}
+
 
 int __cdecl ch_Move2Universe(void)
 {
 	return 0;
 }
 
-int __cdecl ch_RunWalkToRandomDummy(void)
-{
-	return 0;
-}
 
-int __cdecl ch_TakingObject(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl ch_WalkOnPath(void)
 {
@@ -82,15 +73,9 @@ void* __cdecl d3_GetDefaultParticleColor(void)
 	return (void*) 0;
 }
 
-int __cdecl gm_MapZunftToBuildingCategory(int k)
-{
-	return 0;
-}
 
-int __cdecl gm_ValidateProzessCharge(char* a, unsigned int b)
-{
-	return 0;
-}
+
+
 
 void __cdecl io_PollMouseInput(void)
 {

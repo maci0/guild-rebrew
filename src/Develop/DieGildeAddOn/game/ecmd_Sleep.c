@@ -1,3 +1,9 @@
+#ifdef REBREW_GOLD
+#define VA_40C630 0x40b710
+#else
+#define VA_40C630 0x40c630
+#endif
+
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 extern volatile int gm_GameTicks;
@@ -6,6 +12,7 @@ extern volatile int gm_GameTicks;
  * clock reaches the stored base plus the tick count divided by 14.
  * A count of -1 waits forever. The first entry records the clock. */
 
+/* ADDRESS: GOLD 0x0040b710 */
 /* ADDRESS: GOLDTL 0x0040c630 */
 /* ADDRESS: GOLDDE 0x0040b440 */
 int __cdecl ecmd_Sleep(int* ticks)

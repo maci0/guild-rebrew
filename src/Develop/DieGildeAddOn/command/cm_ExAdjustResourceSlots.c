@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
+/* ADDRESS: GOLD 0x004cd1e0 */
 /* ADDRESS: GOLDTL 0x004cdd60 */
 /* ADDRESS: GOLDDE 0x004bb540 */
 int __cdecl cm_ExAdjustResourceSlots(char* a1, char* output)

@@ -24,6 +24,7 @@ typedef struct CUTSCENE_LOAD_SLOT {
 /* Reads the 0x114-byte slot records of the table at g_9a9660 from a save
  * stream. Records written by version 0x1003f and later carry a timestamp;
  * older ones reuse g_7f4c00. */
+/* ADDRESS: GOLD 0x00520030 */
 /* ADDRESS: GOLDTL 0x00524fc0 */
 /* ADDRESS: GOLDDE 0x0050e290 */
 int __cdecl ls_LoadCutscenes(void* fp)

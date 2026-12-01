@@ -5,7 +5,7 @@ extern int d3_ActiveScene;
 
 int __cdecl vfs_ReadDword(void* stream, void* dst);
 char* __cdecl vfs_ReadCString(void* stream, char* text);
-int __cdecl d3_FindSceneEventId(char*);
+int __cdecl d3_FindSceneEventId(const char* name);
 char __cdecl d3e_RegisterSceneEvent(char*, int, int, char*);
 
 /* ADDRESS: GOLD 0x0043ea10 */

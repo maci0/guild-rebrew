@@ -1,4 +1,5 @@
 
+/* ADDRESS: GOLD 0x00495fc0 */
 /* ADDRESS: GOLDTL 0x00495990 */
 /* ADDRESS: GOLDDE 0x00484440 */
 int __cdecl am_StartDummySicherheit(int actorKind, int unused, int busy)

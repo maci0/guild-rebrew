@@ -11,6 +11,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 
+/* ADDRESS: GOLD 0x004bb150 */
 /* ADDRESS: GOLDTL 0x004bb540 */
 /* ADDRESS: GOLDDE 0x004a95b0 */
 int __cdecl gm_HandleMsgGrantPercentWealth(void* record)

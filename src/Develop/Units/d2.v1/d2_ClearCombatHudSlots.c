@@ -19,6 +19,7 @@ int __cdecl d2_CloseWindow(int slot);
 void __cdecl d2_DestroyElement(int slot);
 #endif
 
+/* ADDRESS: GOLD 0x004cfe70 */
 /* ADDRESS: GOLDTL 0x004d0ec0 */
 /* ADDRESS: GOLDDE 0x004be1b0 */
 void __cdecl d2_ClearCombatHudSlots(void)

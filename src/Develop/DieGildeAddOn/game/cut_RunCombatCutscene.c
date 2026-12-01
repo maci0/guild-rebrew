@@ -51,7 +51,7 @@ int __cdecl gm_FindRecordById(int);
 void __cdecl gm_CalcEntityInventoryStats(int, Query*);
 int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 float __cdecl gm_CalcCombatStrength(Ent*);
-void __cdecl gm_CheckCombatGearWear(Ent*);
+char __cdecl gm_CheckCombatGearWear(char* entity);
 int __cdecl _ftol(void);
 unsigned short __cdecl gm_RandomMod(int);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
@@ -68,8 +68,8 @@ void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowMessageBox(char*, unsigned int);
 int __cdecl gm_QueryEntities(int, int, int, ...);
-void __cdecl gm_TransferAndSellAssets(int, int, int, int);
-void __cdecl cut_PlunderBuildingCarts(COMBAT_CUTSCENE_DLG*, int, int, int, float);
+int __cdecl gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
+int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x004d77e0 */
 /* ADDRESS: GOLDDE 0x004c4730 */

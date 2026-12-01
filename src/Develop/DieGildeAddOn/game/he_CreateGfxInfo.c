@@ -9,6 +9,7 @@ void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
 char* __cdecl he_CreateAnimatedEntityMarker(char*, char*, char*);
 
+/* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */
 /* ADDRESS: GOLDDE 0x0052cda0 */
 void __cdecl he_CreateGfxInfo(unsigned char* p, char* name, char* entity)

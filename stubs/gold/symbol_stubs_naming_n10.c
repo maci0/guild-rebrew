@@ -16,10 +16,7 @@ char g_67e33c[1] = {0};
 /* Function stubs */
 
 
-int __cdecl PlayVideo(int a)
-{
-	return 0;
-}
+
 
 float __cdecl ahm_CalcResearchStep(char* a, char* b, int* c)
 {
@@ -40,14 +37,9 @@ void __cdecl amt_ReleaseEntityOffices(unsigned char* a, int b)
 {
 }
 
-int __cdecl ch_IsAnimationFinished(char* e)
-{
-	return 0;
-}
 
-void __cdecl ch_ResetGridAndUniverseCache(void)
-{
-}
+
+
 
 int __cdecl ch_SpawnEntityCharacter(char* a0, int a1, int* a2, int* a3, int a4, int* a5)
 {
@@ -58,9 +50,7 @@ void __cdecl cut_FadeToBlack(void)
 {
 }
 
-void __cdecl cut_InitCutsceneRegistry(void)
-{
-}
+
 
 void __cdecl d2_EnterBuildingObjekt(void* p, int a, void* b)
 {

@@ -16,11 +16,10 @@ extern char* gm_CityEntity;
 /* ADDRESS: GOLDDE 0x005b1720 */
 int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
 {
-	BUILDING_PROTOTYPE* proto;
-	unsigned int lo;
-	unsigned int hi;
-	unsigned int masks;
-	unsigned int other;
+	BUILDING_PROTOTYPE* row;
+	int lo;
+	int hi;
+	int other;
 	int match;
 	int allow;
 	int unlisted;
@@ -36,17 +35,16 @@ int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsig
 	if (self == 0) {
 		return 0;
 	}
-	masks = (unsigned int) action[2];
-	if (masks == 0 && action[4] == 0) {
+	if (action[2] == 0 && action[4] == 0) {
 		return 1;
 	}
-	proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[entity[0]];
+	row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[entity[0]];
 	lo = 0;
 	hi = 0;
-	if (proto->category > 0x1f) {
-		hi = 1 << (proto->category - 0x20);
+	if (row->category > 0x1f) {
+		hi = 1 << (row->category - 0x20);
 	} else {
-		lo = 1 << proto->category;
+		lo = 1 << row->category;
 	}
 	if ((g_action_class_lo & lo) || (g_action_class_hi & hi)) {
 		if (action[3] & 0x40000000) {
@@ -56,11 +54,11 @@ int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsig
 	match = 0;
 	allow = 0;
 	unlisted = 1;
-	other = (unsigned int) action[3];
+	other = action[3];
 	if ((other & 0x80000000) && (entity[0x5a] & 1)) {
 		return 0;
 	}
-	if ((masks == 0 && other == 0) || (lo & (unsigned int) action[2]) || (other & hi)) {
+	if ((action[2] == 0 && other == 0) || (lo & action[2]) != 0 || (hi & other) != 0) {
 		match = 1;
 	}
 	if (action[4] == 0) {

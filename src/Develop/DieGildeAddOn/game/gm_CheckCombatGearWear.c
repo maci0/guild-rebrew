@@ -13,6 +13,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 
+/* ADDRESS: GOLD 0x004cdb80 */
 /* ADDRESS: GOLDTL 0x004ce740 */
 /* ADDRESS: GOLDDE 0x004bbee0 */
 char __cdecl gm_CheckCombatGearWear(char* entity)

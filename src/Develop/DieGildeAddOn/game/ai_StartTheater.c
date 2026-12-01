@@ -15,6 +15,7 @@ int __cdecl he_HasActiveAction0xa0(unsigned char*);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 
 
+/* ADDRESS: GOLD 0x004abac0 */
 /* ADDRESS: GOLDTL 0x004abbe0 */
 /* ADDRESS: GOLDDE 0x00499f20 */
 int __cdecl ai_StartTheater(int a1, unsigned short* entity, int a3, char* action)

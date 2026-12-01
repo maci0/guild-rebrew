@@ -21,6 +21,7 @@ void __cdecl d3snd_SetVoiceFlag0x10(char**, int);
 void __cdecl m_FreeTracked(struct D3SND_VOICE_NODE*);
 
 
+/* ADDRESS: GOLD 0x004c02e0 */
 /* ADDRESS: GOLDTL 0x004c0b40 */
 /* ADDRESS: GOLDDE 0x004ae660 */
 void __cdecl d3snd_UpdateVoiceQueue(void)

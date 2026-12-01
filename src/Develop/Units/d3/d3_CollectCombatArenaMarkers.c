@@ -5,6 +5,7 @@ extern char g_772f08[];
 
 void __cdecl d3_VisitSceneObjects(int, int, int, int, int);
 
+/* ADDRESS: GOLD 0x004d0ca0 */
 /* ADDRESS: GOLDTL 0x004d1cf0 */
 /* ADDRESS: GOLDDE 0x004befe0 */
 void __cdecl d3_CollectCombatArenaMarkers(void)

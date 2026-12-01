@@ -1,9 +1,16 @@
+#ifdef REBREW_GOLD
+#define VA_772D34 0x6f0b84
+#else
+#define VA_772D34 0x772d34
+#endif
+
 #if defined(REBREW_GOLDDE)
 #define TRACKED_VOICES 0x71c054
 #else
-#define TRACKED_VOICES 0x772d34
+#define TRACKED_VOICES VA_772D34
 #endif
 
+/* ADDRESS: GOLD 0x004c0210 */
 /* ADDRESS: GOLDTL 0x004c0a60 */
 /* ADDRESS: GOLDDE 0x004ae590 */
 void* __cdecl d3snd_GetLastTrackedVoice(void)

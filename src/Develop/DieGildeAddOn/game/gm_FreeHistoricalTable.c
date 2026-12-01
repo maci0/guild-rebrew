@@ -9,6 +9,7 @@ extern Entry2c* g_67fbb4;
 void __cdecl m_FreeTracked(void*);
 
 
+/* ADDRESS: GOLD 0x004acde0 */
 /* ADDRESS: GOLDTL 0x004acf00 */
 /* ADDRESS: GOLDDE 0x0049b240 */
 int __cdecl gm_FreeHistoricalTable(void)

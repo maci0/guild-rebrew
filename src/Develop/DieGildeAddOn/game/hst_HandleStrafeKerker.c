@@ -5,6 +5,7 @@ void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
 void __cdecl cm_RequestChangeAttribute(void);
 
 
+/* ADDRESS: GOLD 0x004b08e0 */
 /* ADDRESS: GOLDTL 0x004b0a20 */
 /* ADDRESS: GOLDDE 0x0049ed40 */
 int __cdecl hst_HandleStrafeKerker(int* record, int slot, char* arg)

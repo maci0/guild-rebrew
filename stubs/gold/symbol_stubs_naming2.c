@@ -31,9 +31,7 @@ void __cdecl d2_EnterObjektInterior(int a)
 {
 }
 
-void __cdecl d2_OpenSpionageTargetPicker(char* a)
-{
-}
+
 
 void __cdecl d2_RunBuergerrechtDialog(int a)
 {
@@ -57,9 +55,7 @@ void __cdecl d2_RunWorldHudLoop(void)
 {
 }
 
-void __cdecl d2_RunZunftLevel2Menu(int a, void* b)
-{
-}
+
 
 int __cdecl d2_SyncProduktionSlotGrid(int a, int b)
 {
@@ -143,17 +139,13 @@ void __cdecl he_RunRohstoffsuchen(void)
 {
 }
 
-void __cdecl he_RunUpgraden(void)
-{
-}
+
 
 void __cdecl he_StartAbbau(char* a)
 {
 }
 
-void __cdecl he_StartAction0x9b(void)
-{
-}
+
 
 void __cdecl he_StartDeathPact(void)
 {

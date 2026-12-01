@@ -11,6 +11,7 @@ typedef struct Rec38 {
 char* __cdecl fcn_0064f026(char* s, const char* delim);
 int __cdecl atoi(const char* s);
 
+/* ADDRESS: GOLD 0x0044ec70 */
 /* ADDRESS: GOLDTL 0x0044d500 */
 /* ADDRESS: GOLDDE 0x00443290 */
 void __cdecl d3_ParseMeshMaterialRef(int unused, char* ctx)

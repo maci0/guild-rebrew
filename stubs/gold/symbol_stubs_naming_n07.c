@@ -72,10 +72,7 @@ void __cdecl gm_ApplyMiracleEffect(char* a, int b)
 {
 }
 
-int __cdecl gm_CalcBuildingRoundBalance(void* a, int b, int* c)
-{
-	return 0;
-}
+
 
 int __cdecl gm_CollectPaymentOrLiquidate(int a, void* b, int c, char* d)
 {
@@ -88,10 +85,7 @@ void __cdecl gm_RunDuelChallengeAction(void* a, void* b)
 {
 }
 
-int __cdecl gm_RunIntimidationAction(void* a, void* b)
-{
-	return 0;
-}
+
 
 int __cdecl gm_SumContainerCredits(int a)
 {
@@ -102,13 +96,9 @@ void __cdecl gm_TickStampedItems(void)
 {
 }
 
-void __cdecl he_NotifyDomizil01(char* a, char* b, int c, int d)
-{
-}
 
-void __cdecl he_NotifyDomizil03(char* a, char* b, int c, int d)
-{
-}
+
+
 
 void __cdecl he_NotifyFriedhofEvent0x414f(void* a, char* b, unsigned char* c, int d, int e, int f)
 {

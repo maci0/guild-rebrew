@@ -20,6 +20,7 @@ int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
 #endif
 
 
+/* ADDRESS: GOLD 0x004cfeb0 */
 /* ADDRESS: GOLDTL 0x004d0f00 */
 /* ADDRESS: GOLDDE 0x004be1f0 */
 void __cdecl d2_SelectClickedCombatWorker(void)

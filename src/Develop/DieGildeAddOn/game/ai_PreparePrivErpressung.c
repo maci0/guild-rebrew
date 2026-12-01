@@ -9,6 +9,7 @@ int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl amt_GetRoleTemplate(int job, Info* info);
 
+/* ADDRESS: GOLD 0x004a9350 */
 /* ADDRESS: GOLDTL 0x004a9470 */
 /* ADDRESS: GOLDDE 0x004977b0 */
 int __cdecl ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int unused4, char* out)

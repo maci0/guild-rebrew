@@ -15,6 +15,13 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
+#ifdef REBREW_GOLD
+#define VA_5D81F0 0x5cbf50
+#else
+#define VA_5D81F0 0x5d81f0
+#endif
+
+
 
 
 
@@ -55,6 +62,7 @@ extern void __cdecl d2_DestroyForm(int);
 
 /* Validates the current entity action against its target and executes the
  * action's announce/notify path; returns one of the 0x10/0x20/0x60/0x81 codes. */
+/* ADDRESS: GOLD 0x005cbf50 */
 /* ADDRESS: GOLDTL 0x005d81f0 */
 /* ADDRESS: GOLDDE 0x005b9a50 */
 unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)

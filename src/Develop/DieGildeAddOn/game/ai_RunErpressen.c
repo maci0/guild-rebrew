@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+/* ADDRESS: GOLD 0x0049d720 */
 /* ADDRESS: GOLDTL 0x0049d160 */
 /* ADDRESS: GOLDDE 0x0048bba0 */
 int __cdecl ai_RunErpressen(int a1, int a2, int a3)

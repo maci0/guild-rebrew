@@ -12,15 +12,9 @@
 int fcn_0040c630 = 0;
 
 /* Function stubs */
-int __cdecl cm_ExAllocCharacter(void)
-{
-	return 0;
-}
 
-int __cdecl cm_ExAllocClientSpieler(void)
-{
-	return 0;
-}
+
+
 
 int __cdecl cm_ExAllocSpieler(void)
 {
@@ -32,10 +26,7 @@ int __cdecl cm_ExAssignOffice(void)
 	return 0;
 }
 
-int __cdecl cm_ExMoveObjekt(void)
-{
-	return 0;
-}
+
 
 
 
@@ -43,9 +34,3 @@ int __cdecl he_ShutdownCoreActionHandlers(void)
 {
 	return 0;
 }
-
-int __cdecl ls_LoadTownData(void* stream)
-{
-	return 0;
-}
-

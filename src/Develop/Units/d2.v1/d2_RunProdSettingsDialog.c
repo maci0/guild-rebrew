@@ -21,7 +21,7 @@ typedef struct Ce800Config {
 
 int* __cdecl hp_FindProdSetting(int a);
 int* __cdecl hp_AddProdSetting(int a);
-void __cdecl hp_SyncProdSetting(int a);
+void __cdecl hp_SyncProdSetting(char* p);
 void __cdecl gm_AdjustProductionShare(int a, unsigned int b, unsigned int c);
 void __cdecl hp_SetProdSettingScale(int a, float v);
 int __cdecl d2_LoadForm(int a, int b, char* name);

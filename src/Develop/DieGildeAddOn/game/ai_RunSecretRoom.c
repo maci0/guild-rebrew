@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+int __cdecl ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry);
 
 /* ADDRESS: GOLD 0x0048eaa0 */
 /* ADDRESS: GOLDTL 0x0048e050 */

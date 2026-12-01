@@ -11,7 +11,7 @@ void __cdecl cm_RequestCancelEntityEvent(int);
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 void __cdecl cm_SendSetAttribute(void);
 int __cdecl gm_FindFallbackPublicBuilding(char*, int*, int*);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 char* __cdecl gm_FindBuildingPrimarySlot(char*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);

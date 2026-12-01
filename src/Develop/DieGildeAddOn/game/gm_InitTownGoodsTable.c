@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_town.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
 extern char* lpObjektePROT;
 extern int __cdecl gm_CalcTownSlotTargetStock(int a, int b);
 extern int __cdecl gm_CalcTownSlotProductionSupply(int a, int b);
@@ -8,11 +9,15 @@ extern float __cdecl eval_ObjektPreis2Credits(int a, int b);
 #if defined(REBREW_GOLDDE)
 #define TOWN_GOODS_DEST_BASE 0x802c60
 #define TOWN_GOODS_TEMPLATE_BASE 0x640b88
+#elif defined(REBREW_GOLD)
+#define TOWN_GOODS_DEST_BASE 0x7d6aa0
+#define TOWN_GOODS_TEMPLATE_BASE 0x6178d8
 #else
 #define TOWN_GOODS_DEST_BASE 0x85abc0
 #define TOWN_GOODS_TEMPLATE_BASE 0x696608
 #endif
 
+/* ADDRESS: GOLD 0x004feb60 */
 /* ADDRESS: GOLDTL 0x005016f0 */
 /* ADDRESS: GOLDDE 0x004ecd30 */
 void __cdecl gm_InitTownGoodsTable(int which)

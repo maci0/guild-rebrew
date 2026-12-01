@@ -11,6 +11,7 @@ void __cdecl SetSoundControlValue(int stream, unsigned int value);
 #include "Develop/Units/d3/d3_object.h"
 void __cdecl d3snd_StopSourceVoice(int);
 
+/* ADDRESS: GOLD 0x004c30e0 */
 /* ADDRESS: GOLDTL 0x004c39b0 */
 /* ADDRESS: GOLDDE 0x004b1460 */
 void __cdecl snd_PlayMarketAmbient(void)

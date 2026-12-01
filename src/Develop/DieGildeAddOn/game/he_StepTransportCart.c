@@ -38,7 +38,7 @@ char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl gm_FindRecordById(int);
 void __cdecl he_ApplyTransportSpeedModifiers(char* e, char* r);
 void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
+int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 int __cdecl cm_RequestMoveObjekt(int, int, int);
 #include "Develop/Units/d3/client_scene_transform.h"
 int __cdecl gm_IsWarehouse(char*);
@@ -52,6 +52,7 @@ void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLDDE 0x00543980 */
+/* ADDRESS: GOLD 0x005555a0 */
 void __cdecl he_StepTransportCart(char* e)
 {
 	char* s44;

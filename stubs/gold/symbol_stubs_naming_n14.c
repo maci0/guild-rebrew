@@ -35,9 +35,7 @@ void __cdecl cm_RequestAssignWorker(void* a, int b, int c, int d)
 {
 }
 
-void __cdecl cm_SendCommandQueueInit(void)
-{
-}
+
 
 void __cdecl cm_SendRawEntityPacket(char* a, int b, char* c)
 {
@@ -125,9 +123,7 @@ void __cdecl d2_RunTradeRouteEditor(int a)
 {
 }
 
-void __cdecl d2_SelectClickedCombatWorker(void)
-{
-}
+
 
 void __cdecl d2_ShowGreenMessageBox(char* a, char* b, int c)
 {
@@ -137,9 +133,7 @@ void __cdecl d2_ShowHistoryScrollDialog(int a)
 {
 }
 
-void __cdecl d2_ShowStatusBanner(void)
-{
-}
+
 
 void __cdecl d2_ShowWealthOverviewDialog(void)
 {
@@ -180,9 +174,7 @@ int* __cdecl d3_CreateParticleSystem(int n, const char* name, int f, float a, in
 	return (void*) 0;
 }
 
-void __cdecl d3_DestroyEntityWimpelNodes(char* a)
-{
-}
+
 
 void __cdecl d3_FreeSkyDome(int a)
 {
@@ -215,21 +207,13 @@ void __cdecl d3snd_TrackQueuedVoice(int* a, int b)
 
 
 
-float __cdecl gm_CalcWeightedLawFactor(int* a)
-{
-	return 0.0f;
-}
 
 
 
-void __cdecl gm_CollectCardGameBets(void)
-{
-}
 
-int __cdecl gm_MapBuildingCatToGuildSlot(int a)
-{
-	return 0;
-}
+
+
+
 
 int __cdecl gm_MatchSlotEntryId(int* a, int* b)
 {
@@ -241,10 +225,7 @@ int __cdecl gm_MatchesTargetFilter(unsigned short a, unsigned short b, void* c, 
 	return 0;
 }
 
-float __cdecl gm_NextLCGFloat(char* o)
-{
-	return 0.0f;
-}
+
 
 
 
@@ -320,10 +301,7 @@ void __cdecl snd_ReleaseAllSampleBanks(void)
 
 
 
-int __cdecl txt_FindTextBank(const char* name)
-{
-	return 0;
-}
+
 
 void __cdecl vfs_WriteInt(void* a, int b)
 {

@@ -1,5 +1,12 @@
 #include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
 
+#ifdef REBREW_GOLD
+#define VA_5B1A80 0x5a8600
+#else
+#define VA_5B1A80 0x5b1a80
+#endif
+
+
 extern Node* hp_ProdEntryList;
 
 
@@ -22,6 +29,7 @@ char* __cdecl hp_FindProdSettingNode(int key)
 void __cdecl hp_UpdateProdSetting(int a, char* o);
 
 
+/* ADDRESS: GOLD 0x005a89a0 */
 /* ADDRESS: GOLDTL 0x005b1e20 */
 /* ADDRESS: GOLDDE 0x00596820 */
 void __cdecl hp_SyncProdSetting(char* p)
@@ -34,10 +42,11 @@ void __cdecl hp_SyncProdSetting(char* p)
 	}
 }
 
-float __cdecl gm_NextLCGFloat(char* o);
+float __cdecl gm_NextLCGFloat(int* rng);
 extern float flt_100_0;
 
 
+/* ADDRESS: GOLD 0x005a89c0 */
 /* ADDRESS: GOLDTL 0x005b1e40 */
 /* ADDRESS: GOLDDE 0x00596840 */
 int __cdecl hp_PickWeightedProdItem(char* p)

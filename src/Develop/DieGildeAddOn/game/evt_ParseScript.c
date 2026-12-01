@@ -18,6 +18,7 @@ void __cdecl evt_IncludeScript(void);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x00422960 */
+/* ADDRESS: GOLD 0x00429670 */
 int __cdecl evt_ParseScript(char* g)
 {
 	int tok[0x19];

@@ -17,6 +17,7 @@ extern volatile int gm_GameTicks;
 int __cdecl fcn_0064d41a(char*, char*, ...);
 
 
+/* ADDRESS: GOLD 0x004c9170 */
 /* ADDRESS: GOLDTL 0x004c9d10 */
 /* ADDRESS: GOLDDE 0x004b74f0 */
 int __cdecl cm_ExSendCutInfo(char* cmd, char* out)

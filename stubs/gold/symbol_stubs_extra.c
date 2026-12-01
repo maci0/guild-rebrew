@@ -73,10 +73,7 @@ int __cdecl ch_ClearSitting(void)
 
 
 
-int __cdecl ch_CreateMesh(void* a, char* b, void* c)
-{
-	return 0;
-}
+
 
 int __cdecl ch_ExecFinishAnimation(void)
 {
@@ -98,9 +95,7 @@ int __cdecl d2_CreateRadioGroup(int a, int b, int c, int d)
 
 
 
-void __cdecl d2_SelectRadioGroup(int obj, int a)
-{
-}
+
 
 
 
@@ -128,32 +123,21 @@ void __cdecl evt_EnterFunction(char* a, int b)
 
 
 
-void __cdecl evt_RunScript(char* a)
-{
-}
-
-void __cdecl ch_LoadCharacterMotion(char* e, char* name, int n)
-{
-}
 
 
 
 
 
-int __cdecl evt_ParseSymbolDeclaration(char* a, int b)
-{
-	return 0;
-}
-
-void __cdecl evt_ParseWhile(void)
-{
-}
 
 
 
-void __cdecl evt_ParseVariableAssignment(int a)
-{
-}
+
+
+
+
+
+
+
 
 
 
@@ -376,9 +360,7 @@ void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2)
 
 
 
-void __cdecl he_ScheduleZigeunerActionExpiry(void)
-{
-}
+
 
 
 

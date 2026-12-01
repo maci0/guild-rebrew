@@ -27,7 +27,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_DrawPartyStoreItems(int, int, int);
 void __cdecl d2_DrawCombatParticipants(char*, int, int);
 int __cdecl d2_ShowMessageBox(char*, unsigned int);
-int __cdecl cut_PlunderBuildingCarts(int, int, char*, char*, float);
+int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl gm_RandomMod(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);

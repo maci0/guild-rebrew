@@ -1,0 +1,19 @@
+void __cdecl fcn_0043f300(void *p);
+void __cdecl d3_ResetFloorTileCache(void);
+/* ADDRESS: GOLD 0x0043f8a0 */
+void __cdecl fcn_0043f8a0(unsigned int n)
+{
+    unsigned int v, shift;
+    unsigned char level;
+    if (n > 256 || n < 4) return;
+    v = n > 64 ? 64 : n;
+    shift = 0;
+    while (!(v & 1)) { v >>= 1; ++shift; }
+    *(unsigned char *)0x633751 = 2;
+    *(unsigned int *)0x633748 = 1 << shift;
+    *(unsigned char *)0x633750 = 6 - shift;
+    level = (unsigned char)(n >> 7);
+    if (level <= 2) *(unsigned char *)0x633751 = level;
+    fcn_0043f300((void *)0xfc0d60);
+    d3_ResetFloorTileCache();
+}

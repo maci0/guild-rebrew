@@ -17,6 +17,7 @@ void __cdecl d3_VisitSceneObjects(char*, int, int, int (__cdecl*)(), struct quer
 
 /* Script command: runs the name query callback over every object of the
  * current room. */
+/* ADDRESS: GOLD 0x0040e4f0 */
 /* ADDRESS: GOLDTL 0x0040f400 */
 /* ADDRESS: GOLDDE 0x0040e200 */
 int __cdecl DetachAnimFromAll(char** args)

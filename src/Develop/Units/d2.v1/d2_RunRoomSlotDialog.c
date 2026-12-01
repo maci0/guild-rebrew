@@ -4,6 +4,13 @@ extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+
+#ifdef REBREW_GOLD
+#define VA_5BDFC0 0x5b2680
+#else
+#define VA_5BDFC0 0x5bdfc0
+#endif
+
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl io_AppendText(char*, ...);
@@ -11,6 +18,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+/* ADDRESS: GOLD 0x005b2680 */
 /* ADDRESS: GOLDTL 0x005bdfc0 */
 /* ADDRESS: GOLDDE 0x005a0420 */
 int __cdecl d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slotCountA, int slotCountB)

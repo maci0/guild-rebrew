@@ -41,6 +41,7 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a75e0 */
+/* ADDRESS: GOLD 0x004b9180 */
 int __cdecl gm_HandleMsg24FineWorkshop(Cmd* cmd)
 {
 	char* shop;
