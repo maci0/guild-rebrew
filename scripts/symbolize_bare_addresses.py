@@ -16,7 +16,7 @@ missing declaration is added at the top of the file as `extern char g_<X>[];` un
 translation unit already declares the name. GoldTL placeholders for new names come from
 `rebrew build symbol-stubs`, as for D12. Measure every target afterwards and restore files whose
 verdicts fall: a literal in that range can also be a plain number (single-bit values are skipped
-as masks, e.g. 0x800000). Run scripts/check_symbol_rewrites.py after --apply: the textual
+as masks, e.g. 0x800000). Run rebrew source check-symbol-rewrites after --apply: the textual
 declaration and scope handling here is a prefilter, the compiler is the proof.
 """
 import re, sys

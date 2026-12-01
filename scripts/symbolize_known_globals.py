@@ -13,7 +13,7 @@ not match (GOLDDE NEAR_MATCHING/STUB, English twin EXACT/RELOC) becomes `(T *) &
 The file gets `extern ... g_<va>;` at its top, copied from an existing declaration in the
 translation unit, else `extern char g_<va>[];`. This is the named-global form the project already
 uses for raw addresses; German operand identities stay unproven until checked separately.
-The textual checks here are a prefilter: after --apply, run scripts/check_symbol_rewrites.py
+The textual checks here are a prefilter: after --apply, run rebrew source check-symbol-rewrites
 (the compiler proves each new reference reaches the object as that symbol) and relink the
 clients (every link defines the name).
 

@@ -48,9 +48,9 @@ snapshot against live project state.
 ```sh
 mkdir -p .scratch
 uv run --frozen rebrew status --all-targets --json > .scratch/status.json
-uv run --frozen python scripts/progress_svg.py < .scratch/status.json > docs/assets/reconstruction-status.svg
-uv run --frozen python scripts/progress_svg.py --map < .scratch/status.json > docs/assets/function-map.svg
-uv run --frozen python scripts/progress_svg.py --data < .scratch/status.json > docs/assets/data-verification.svg
+uv run --frozen rebrew coverage progress-svg .scratch/status.json --mode summary --output docs/assets/reconstruction-status.svg
+uv run --frozen rebrew coverage progress-svg .scratch/status.json --mode map --output docs/assets/function-map.svg
+uv run --frozen rebrew coverage progress-svg .scratch/status.json --mode data --output docs/assets/data-verification.svg
 ```
 
 </details>
