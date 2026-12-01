@@ -1,5 +1,14 @@
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLDDE)
+/* German twin GOLDDE 0x4122c0 reads 0x615958 and 0x6157c8 where the English twin reads 0x662a38 and 0x6628a8 (D18) */
+#define TERRAIN_AVG_SCALE 0x615958
+#define TERRAIN_AVG_DEFAULT 0x6157c8
+#else
+#define TERRAIN_AVG_SCALE 0x662a38
+#define TERRAIN_AVG_DEFAULT 0x6628a8
+#endif
+
 /* ADDRESS: GOLDTL 0x00413d10 */
 /* ADDRESS: GOLDDE 0x004122c0 */
 float __cdecl d3_SampleAverageTerrainHeight(float* pos)
@@ -35,10 +44,10 @@ float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 					k = k + 1;
 					off = off + width;
 				} while (k < 4);
-				acc = acc * *(float*) 0x662a38;
+				acc = acc * *(float*) TERRAIN_AVG_SCALE;
 			}
 			return acc;
 		}
 	}
-	return *(float*) 0x6628a8;
+	return *(float*) TERRAIN_AVG_DEFAULT;
 }
