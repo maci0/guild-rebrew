@@ -1,4 +1,4 @@
-#include "client_game_tables.h"
+#include "Develop/DieGildeAddOn/game/client_game_tables.h"
 extern char* lpObjektePROT;
 extern int g_7798a0;
 #include "Develop/Units/d2.v1/d2_gui.h"

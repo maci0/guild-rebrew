@@ -1,7 +1,7 @@
-#include "client_table_names.h"
+#include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "game_data.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_774a68;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_6ab3e0;

@@ -1,6 +1,6 @@
 #include <string.h>
 extern volatile int gm_GameTicks;
-#include "../d3/d3_animation.h"
+#include "Develop/Units/d3/d3_animation.h"
 void __cdecl d3_FreeObjectAnimation(char* a0);
 char* __cdecl m_alloc(unsigned int size, char* file);
 int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);

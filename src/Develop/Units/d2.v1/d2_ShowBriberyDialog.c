@@ -3,8 +3,8 @@
 #else
 #define BRIBERY_VA(tl, de) (tl)
 #endif
-#include "game_data.h"
-#include "game_player.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14abaac;
