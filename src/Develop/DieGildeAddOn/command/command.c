@@ -4908,7 +4908,10 @@ int __cdecl cm_ChainNoop(void)
 	return 0;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: GOLDTL 0x004cb650 */
+/* ADDRESS: GOLD 0x004caaa0 */
+/* ADDRESS: GOLDDE 0x004b8e30 */
+/* ADDRESS: SERVERDE 0x1000e290 */
 int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 {
 	ushort* building;
@@ -4919,34 +4922,40 @@ int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 
 	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x10));
 	if (building == (ushort*) 0) {
+#if defined(REBREW_SERVER) /* the clients do not log here; serverde_build.h compiles it out for SERVERDE */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4972,
 			"cm_ExSetGebBesitzer(): Could not find geb",
 			1
 		);
+#endif
 		return 1;
 	}
 
 	old_owner = (ushort*) gm_LookupEntityRecordById(*(int*) (cmd + 0x18));
 	if ((old_owner == (ushort*) 0) && (*(int*) (cmd + 0x18) != -1)) {
+#if defined(REBREW_SERVER) /* the clients do not log here; serverde_build.h compiles it out for SERVERDE */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4980,
 			"cm_ExSetGebBesitzer(): Could not find besitzer_id",
 			1
 		);
+#endif
 		return 1;
 	}
 
 	new_owner = (ushort*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
 	if ((new_owner == (ushort*) 0) && (*(int*) (cmd + 0x14) != -1)) {
+#if defined(REBREW_SERVER) /* the clients do not log here; serverde_build.h compiles it out for SERVERDE */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4990,
 			"cm_ExSetGebBesitzer(): Could not find eigentuemer_id",
 			1
 		);
+#endif
 		return 2;
 	}
 
@@ -4961,35 +4970,6 @@ int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
-#if !defined(REBREW_SERVER)
-/* ADDRESS: GOLDTL 0x004cb650 */
-/* ADDRESS: GOLD 0x004caaa0 */
-/* ADDRESS: GOLDDE 0x004b8e30 */
-int __cdecl cm_ExSetGebBesitzer(char* x, char* out)
-{
-	char* e;
-	unsigned short* a;
-	unsigned short* b;
-
-	e = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (x + 0x10));
-	if (e == 0)
-		return 1;
-	a = (unsigned short*) gm_LookupEntityRecordById(*(int*) (x + 0x18));
-	if (a == 0 && *(int*) (x + 0x18) != -1)
-		return 1;
-	b = (unsigned short*) gm_LookupEntityRecordById(*(int*) (x + 0x14));
-	if (b == 0 && *(int*) (x + 0x14) != -1)
-		return 2;
-	gm_AssignBuildingOwner(e, *b, *a);
-	if (out != 0) {
-		out[0] = 2;
-		out[1] = 0;
-		*(int*) (out + 6) = 0;
-	}
-	return 0;
-}
-#endif
 
 int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
 {

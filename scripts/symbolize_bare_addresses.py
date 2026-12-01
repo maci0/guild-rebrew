@@ -79,6 +79,8 @@ def main():
         if m != "GOLDDE" or r.get("status") not in ("NEAR_MATCHING", "STUB"): continue
         others = by_def[(r["file"], r["name"])]
         if not any(o == "GOLDTL" and x.get("status") in ("EXACT", "RELOC") for o, x in others): continue
+        # D16: --allow-exact accepts EXACT->RELOC on client rows; an EXACT server row still blocks (raw server link)
+        if any(o == "SERVER" and x.get("status") == "EXACT" for o, x in others): continue
         if "--allow-exact" not in sys.argv and any(o in ("GOLDTL", "GOLD", "SERVER") and x.get("status") == "EXACT" for o, x in others): continue
         if incl is not None and (r["file"], r["name"]) not in incl: continue
         if (only is None or r["file"] in only) and (r["file"], r["name"]) not in exclude:

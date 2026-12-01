@@ -61,6 +61,9 @@ def main() -> int:
         others = by_def[(row["file"], row["name"])]
         if not any(m == "GOLDTL" and r.get("status") in ("EXACT", "RELOC") for m, r in others):
             continue
+        # D16: --allow-exact accepts EXACT->RELOC on client rows; an EXACT server row still blocks (raw server link)
+        if any(m == "SERVER" and r.get("status") == "EXACT" for m, r in others):
+            continue
         if "--allow-exact" not in sys.argv and any(m in ("GOLDTL", "GOLD", "SERVER") and r.get("status") == "EXACT" for m, r in others):
             continue
         work[row["file"]].add(row["name"])
