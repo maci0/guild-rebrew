@@ -919745,32 +919745,39 @@ name = "gm_GetBardEventEntry"
 kind = "FUNCTION"
 symbol = "_gm_GetBardEventEntry"
 size = 30
-status = "NEAR_MATCHING"
-similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+status = "RELOC"
+similarity = 90.0
+updated_by = "test"
+updated_at = "2026-12-01T23:14:49+00:00"
 
 ["GOLDDE.0x0049a640".verification]
-source_hash = "2a83ffbffceaeab445b9698b2d1b7162e98819ab4b5ee1eb9b7e1f52d92df520"
+source_hash = "6ba966c11049d1b08e690550e1c622bdf01888b598cecf3bc212686d12c04fe7"
 reference_hash = "73fb92c9963d2d2710aefb18cd8f820a48e55b5979ec03bfe4a3ecfb45835964"
 reference_size = "30"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "f0cd7e3d0b24d18829e36cfa017f6a518b5acbcb4475e1849c2c1270496d5899"
+compiler_hash = "a1e018a35dd850bbcc6a5fe9d447aca558ac62e6f38441c4c8cfbb1a37342e7f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x49a640"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "6345e36b194c29ce80981751530da1b468cf0eee3f78d2f555794d0ff856eb5c"
-aligned_pairs = 10
+input_hash = "2ba058caadd2c5fc76d08093011d46544edc967fdf017d7417ad2940504c489e"
+aligned_pairs = 9
 target_instructions = 10
 candidate_instructions = 10
-hunks = 0
-similarity = 100.0
-status = "NEAR_MATCHING"
+hunks = 1
+similarity = 90.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-11-30T21:39:55+00:00"
+measured_at = "2026-12-01T23:14:49+00:00"
+
+
+[["GOLDDE.0x0049a640".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-01T23:14:49.240609+00:00"
+updated_by = "test"
 ["GOLDDE.0x004fb1d0"]
 file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingBonusTier.c"
 name = "gm_GetBuildingBonusTier"
