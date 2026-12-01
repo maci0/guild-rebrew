@@ -59,7 +59,7 @@ void* __cdecl d2_LoadForm(short a, short b, char* name);
 void __cdecl d2_CenterDialogWindows(int h);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 void __cdecl d2_SetForm(int h, int stage);
-int __cdecl io_AppendText(int id, int a, void* p);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int h, int a, int b);
 void __cdecl cm_SendCopyEntityData(void* p);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
@@ -133,7 +133,7 @@ int __cdecl d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 				d2_CenterDialogWindows((int) dlg);
 				d2_SetOverlayAnimation(0, 0);
 				d2_SetForm((int) dlg, 1);
-				r1 = io_AppendText(0x19f7, (int) ent->id, obj);
+				r1 = io_AppendText((char*) (0x19f7), (int) ent->id, obj);
 				cnt = d2_GetWindowListItem((int) dlg, 1, r1);
 				r1 = d2_GetWindowListItem((int) dlg, 1, r1 + 1);
 				d2_DialogButtonAction = -1;

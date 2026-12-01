@@ -1,3 +1,35 @@
+#if defined(REBREW_GOLDDE)
+#define TRANSPORT_GAME_TIME ((*(pos14_7f4c00*) 0x79cca0))
+#define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
+#define TRANSPORT_VOICE_HANDLE ((*(int*) 0x71d8ec))
+#define TRANSPORT_VISITED_BUILDING ((*(char**) 0x71d7e0))
+#define TRANSPORT_INTERIOR_BUILDING ((*(char**) 0x71d7e4))
+#define TRANSPORT_ACTIVE_TOWN ((*(unsigned char*) 0x71d095))
+#define TRANSPORT_CITY_ENTITY ((*(unsigned short**) 0x71d0c8))
+#define TRANSPORT_SNOW_EFFECT ((*(int**) 0x78c7dc))
+#define TRANSPORT_RAIN_EFFECT ((*(int**) 0x78c7d8))
+#define TRANSPORT_BASE_CHANCE ((*(float*) 0x615bf8))
+#define TRANSPORT_SNOW_PENALTY ((*(float*) 0x615858))
+#define TRANSPORT_RAIN_PENALTY ((*(float*) 0x616fbc))
+#define TRANSPORT_ERROR_TEXT (((char*) 0x65065c))
+#define TRANSPORT_VOICE_TAG (((char*) 0x65064c))
+#else
+#define TRANSPORT_GAME_TIME (gm_GameTime)
+#define TRANSPORT_ENTITY_SLOTS (gm_EntitySlotTable)
+#define TRANSPORT_VOICE_HANDLE (g_7747cc)
+#define TRANSPORT_VISITED_BUILDING (d2_VisitedBuilding)
+#define TRANSPORT_INTERIOR_BUILDING (d2_InteriorBuilding)
+#define TRANSPORT_ACTIVE_TOWN (gm_ActiveTownIndex)
+#define TRANSPORT_CITY_ENTITY (gm_CityEntity)
+#define TRANSPORT_SNOW_EFFECT (d3_SnowEffect)
+#define TRANSPORT_RAIN_EFFECT (d3_RainEffect)
+#define TRANSPORT_BASE_CHANCE (flt_100_0)
+#define TRANSPORT_SNOW_PENALTY (g_662938)
+#define TRANSPORT_RAIN_PENALTY (g_6640cc)
+#define TRANSPORT_ERROR_TEXT (g_6a63ec)
+#define TRANSPORT_VOICE_TAG (g_6a63dc)
+#endif
+
 #include "Develop/client_types.h"
 
 typedef struct Slot21c {
@@ -56,6 +88,7 @@ void __cdecl d2_CloseWindow(int);
 int __cdecl gm_IsGebaeudeOpen(char *, int, int);
 
 /* ADDRESS: GOLDTL 0x0055ea30 */
+/* ADDRESS: GOLDDE 0x00544c40 */
 void __cdecl he_RunTransport(char *e)
 {
 	char *p44;
@@ -102,7 +135,7 @@ void __cdecl he_RunTransport(char *e)
 			break;
 		}
 		r = e + 0x52;
-		if (gm_CompareGameTime(r, (int) &gm_GameTime) >= 0) {
+		if (gm_CompareGameTime(r, (int) &TRANSPORT_GAME_TIME) >= 0) {
 			break;
 		}
 		n = *(int *)(e + 0xec);
@@ -124,18 +157,18 @@ void __cdecl he_RunTransport(char *e)
 		} else if (n == 4) {
 			he_StepTransportEntry(e);
 		} else {
-			ReportClientMessage(g_6a63ec);
+			ReportClientMessage(TRANSPORT_ERROR_TEXT);
 		}
 		*(int *)(e + 0xd4) = *(int *)(e + 0xd4) + 1;
-		*(pos14_7f4c00 *)(e + 0x60) = gm_GameTime;
+		*(pos14_7f4c00 *)(e + 0x60) = TRANSPORT_GAME_TIME;
 		r = e + 0x52;
-		*(pos14_7f4c00 *)r = gm_GameTime;
+		*(pos14_7f4c00 *)r = TRANSPORT_GAME_TIME;
 		gm_AddTime(r, 0, 5, 0);
 		if (*(int *)(e + 0xd4) == 5) {
 			gm_ResolveEntityById(0, &q, 0, *(int *)(e + 0xac));
 			if ((unsigned short)gm_RandomMod(0x1e) > *(unsigned char *)(q + 0x12)) {
 				io_FormatTextBuffer(buf, 0x1c46, *(unsigned short *)q * 2 + 0x9a8);
-				he_PostEntityMessage(gm_EntitySlotTable[(unsigned short)*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x5ec, 0);
+				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x5ec, 0);
 				cm_SendKillTransporter(*(int *)(q + 2));
 				*(int *)(e + 0x84) = cm_SendSetHE(-1, e);
 				return;
@@ -151,21 +184,21 @@ void __cdecl he_RunTransport(char *e)
 		gm_ResolveEntityById(0, &q, 0, *(int *)(e + 0xac));
 		r = gm_SearchTable67(*(int *)(q + 0x1c));
 		if (r != 0) {
-			f = (float)gm_GetBuildingTechEffect(r, 2, 1) + flt_100_0;
+			f = (float)gm_GetBuildingTechEffect(r, 2, 1) + TRANSPORT_BASE_CHANCE;
 		}
-		if (d3_SnowEffect != 0 && *d3_SnowEffect > 0x64) {
-			f = f - g_662938;
+		if (TRANSPORT_SNOW_EFFECT != 0 && *TRANSPORT_SNOW_EFFECT > 0x64) {
+			f = f - TRANSPORT_SNOW_PENALTY;
 		} else {
-			if (d3_RainEffect != 0 && *d3_RainEffect > 200) {
-				f = f - g_6640cc;
+			if (TRANSPORT_RAIN_EFFECT != 0 && *TRANSPORT_RAIN_EFFECT > 200) {
+				f = f - TRANSPORT_RAIN_PENALTY;
 			}
 		}
 		n = (unsigned short)gm_RandomMod(0x69);
 		if (n > (f * 0.01) * *(unsigned char *)(q + 0x12)) {
-			if ((gm_EntitySlotTable[(unsigned short)*(unsigned short *)(e + 8)].kind == 6 || gm_EntitySlotTable[(unsigned short)*(unsigned short *)(e + 8)].kind == 7) &&
+			if ((TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].kind == 6 || TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].kind == 7) &&
 				(*(unsigned char *)(q + 0x20) & 1) == 0) {
 				io_FormatTextBuffer(buf, 0x1c45);
-				he_PostEntityMessage(gm_EntitySlotTable[(unsigned short)*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x608, 0);
+				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x608, 0);
 			}
 			gm_ChangeObjektZustand(*(char **)(q + 2), -0xa);
 			*(char *)(e + 0xf1) = 2;
@@ -181,13 +214,13 @@ void __cdecl he_RunTransport(char *e)
 		if (n == -1 || cm_GetCommandStatus(n)) {
 			*(int *)(e + 0xec) = -1;
 			gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
-			stamp = gm_GameTime;
+			stamp = TRANSPORT_GAME_TIME;
 			gm_AddTime((char *)&stamp, 0, 0, 1);
 			r = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
 			v = *(int *)(r + 1);
 			cm_RequestSysMessage(4, &v);
-			if (d2_VisitedBuilding == r || d2_InteriorBuilding == r) {
-				sb_PlayVoice(g_7747cc, g_6a63dc, 1, 0x3f, 0x7f, 0, 0);
+			if (TRANSPORT_VISITED_BUILDING == r || TRANSPORT_INTERIOR_BUILDING == r) {
+				sb_PlayVoice(TRANSPORT_VOICE_HANDLE, TRANSPORT_VOICE_TAG, 1, 0x3f, 0x7f, 0, 0);
 			}
 			*(int *)(e + 0x84) = cm_SendSetHE(3, e);
 			return;
@@ -207,7 +240,7 @@ void __cdecl he_RunTransport(char *e)
 			break;
 		}
 		r = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
-		c = gm_ActiveTownIndex;
+		c = TRANSPORT_ACTIVE_TOWN;
 		if (*r == 'G') {
 			c = *(unsigned char *)(r + 0x65);
 		}
@@ -227,7 +260,7 @@ void __cdecl he_RunTransport(char *e)
 			goto ret_minus1;
 		}
 		if (gm_IsGebaeudeOpen(q, 0, 0) != 0) {
-			c = gm_ActiveTownIndex;
+			c = TRANSPORT_ACTIVE_TOWN;
 			if (*q == 'G') {
 				c = *(unsigned char *)(q + 0x65);
 			}
@@ -236,11 +269,11 @@ void __cdecl he_RunTransport(char *e)
 			return;
 		}
 		r = e + 0x52;
-		*(pos14_7f4c00 *)r = gm_GameTime;
+		*(pos14_7f4c00 *)r = TRANSPORT_GAME_TIME;
 		gm_AddTime(r, 0, 0xf, 0);
 		return;
 	case -2:
-		he_SetActionSubject(e, *gm_CityEntity);
+		he_SetActionSubject(e, *TRANSPORT_CITY_ENTITY);
 		if (*(int *)(e + 0xc4) == *(int *)(p44 + 1)) {
 			*(int *)(e + 0x84) = cm_SendSetHE(1, e);
 			return;

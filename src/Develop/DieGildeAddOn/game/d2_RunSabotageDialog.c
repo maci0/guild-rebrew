@@ -31,7 +31,7 @@ int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int dlg);
 void __cdecl d2_SetForm(int dlg, int flag);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
 int __cdecl main_RunFrameLoop(void* fn, int key);
 void __cdecl cm_SendLogAction(char* s);
@@ -105,7 +105,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
 	evid = d2_GetWindowListItem(dlg, 1,
-		io_AppendText(0x1700, 0x1711, value, *(unsigned short*) (record + 0x27),
+		io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27),
 			*(unsigned char*) record * 0xe + 0x48e));
 	/* The native 0x1705 text and later packet share ev. */
 	memset(ids, 0xff, 6 * sizeof(unsigned int));

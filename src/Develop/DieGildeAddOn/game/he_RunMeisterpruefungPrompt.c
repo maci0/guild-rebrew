@@ -26,7 +26,7 @@ void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 void __cdecl gm_AdjustOfficeHoldersFavor(unsigned short, int);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x00536bd0 */
 void __cdecl he_RunMeisterpruefungPrompt(char* u)
@@ -44,8 +44,8 @@ void __cdecl he_RunMeisterpruefungPrompt(char* u)
 				d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5ec);
 			}
 			d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
-			io_AppendText((int) str_dollar_C);
-			io_AppendText(0x10b1, *(unsigned short*) (u + 8), v);
+			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) (0x10b1), *(unsigned short*) (u + 8), v);
 			*(int*) (u + 0x70) = 1;
 			break;
 		case 1:

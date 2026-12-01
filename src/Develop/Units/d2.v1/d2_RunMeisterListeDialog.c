@@ -33,7 +33,7 @@ extern char g_68be7c[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -63,7 +63,7 @@ int __cdecl d2_RunMeisterListeDialog(void)
 	h = d2_LoadForm(0, 0, g_6ac878);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1934);
+	io_AppendText((char*) (0x1934));
 	for (k = 0; k < 128; k++) {
 		g_777d00[k].btn = -1;
 		g_777d00[k].bar = -1;
@@ -76,9 +76,9 @@ int __cdecl d2_RunMeisterListeDialog(void)
 	*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc + 0x160) = -1;
 	*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc + 0x164) = -1;
 	d2_SetForm(h, 3);
-	io_AppendText(0x1935);
+	io_AppendText((char*) (0x1935));
 	d2_SetForm(h, 4);
-	io_AppendText(0x1936);
+	io_AppendText((char*) (0x1936));
 	d2_SetForm(h, 2);
 	e = gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
 	if (e != 0) {

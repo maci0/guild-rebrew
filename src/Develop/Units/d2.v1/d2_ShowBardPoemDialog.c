@@ -21,7 +21,7 @@ int __cdecl gm_GetBardEventEntry(unsigned short);
 unsigned short __cdecl d2_GetBardPoemTextId(unsigned short, unsigned short);
 int __cdecl gm_CalcBardPoemCost(unsigned short*);
 void __cdecl gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -65,7 +65,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 			*(int*) (e2 + 0x70) = -1;
 		}
 		if (*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[(int) gm_LocalPlayerSlot].flags_1c8 & 0x20000) {
-			io_AppendText(0x1e27);
+			io_AppendText((char*) (0x1e27));
 			do {
 				if (io_RightButtonReleased != 0) {
 					d2_DialogCloseRequested = 1;
@@ -78,7 +78,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 		e2 = (char*) gm_CalcBardPoemCost((unsigned short*)
 		    ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(int) gm_LocalPlayerSlot]));
 		if (e2 == 0) {
-			io_AppendText(0x1e28);
+			io_AppendText((char*) (0x1e28));
 			do {
 				if (io_RightButtonReleased != 0) {
 					d2_DialogCloseRequested = 1;
@@ -89,7 +89,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 			return;
 		}
 		msx_SetFadeDuration(0x3e8);
-		io_AppendText(0x1e2a, (int) *(unsigned short*) (rec + 0xc) + 1, e2);
+		io_AppendText((char*) (0x1e2a), (int) *(unsigned short*) (rec + 0xc) + 1, e2);
 		sprintf(buf, "Gedichte_Announcement\\%s.mp3", rec + 0xe);
 		r = 0;
 		do {
@@ -120,14 +120,14 @@ void __cdecl d2_ShowBardPoemDialog(void)
 		d2_SetOverlayAnimation(0, 0);
 		d2_DialogButtonAction = -1;
 		d2_SetForm(h, 1);
-		io_AppendText((int) *(unsigned short*) (rec + 0xc));
+		io_AppendText((char*) ((int) *(unsigned short*) (rec + 0xc)));
 		d2_SetForm(h, 2);
 		idx = d2_CurrentWindowId;
 		d2_SetForm(h, 3);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, idx, 0x767);
 		*(int*) (g_10161b4 + idx * BARD_WINDOW_STRIDE) = 0x30;
 		d2_SetForm(h, 2);
-		io_AppendText((int) *(unsigned short*) (rec + 0xc) + 2);
+		io_AppendText((char*) ((int) *(unsigned short*) (rec + 0xc) + 2));
 		d2_DialogButtonAction = -1;
 		sprintf(buf, "gedichte\\%s.mp3", rec + 0xe);
 		do {
@@ -139,16 +139,16 @@ void __cdecl d2_ShowBardPoemDialog(void)
 		io_AppendText(str_dollar_C);
 		d2_SetForm(h, 1);
 		io_AppendText(str_dollar_C);
-		io_AppendText(0x1e5c);
+		io_AppendText((char*) (0x1e5c));
 		d2_SetForm(h, 2);
 		io_AppendText(str_dollar_C);
 		*(int*) (g_1016198 + d2_CurrentWindowId * BARD_WINDOW_STRIDE) = 0;
 		if (*(int*) rec == 0) {
-			io_AppendText(0x1e5e, (int) *(unsigned short*) (rec + 4) + 0x16b7);
+			io_AppendText((char*) (0x1e5e), (int) *(unsigned short*) (rec + 4) + 0x16b7);
 		} else if (*(int*) rec == 1) {
-			io_AppendText(0x1e5d, (int) *(unsigned short*) (rec + 4) + 0x1ee);
+			io_AppendText((char*) (0x1e5d), (int) *(unsigned short*) (rec + 4) + 0x1ee);
 		} else {
-			io_AppendText(0x1e5f);
+			io_AppendText((char*) (0x1e5f));
 		}
 		do {
 			if (io_RightButtonReleased != 0) {
@@ -159,7 +159,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	io_AppendText(0x1e26);
+	io_AppendText((char*) (0x1e26));
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

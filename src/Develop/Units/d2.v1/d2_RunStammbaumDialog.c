@@ -35,7 +35,7 @@ void* __cdecl d2_LoadForm(short, short, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearPaintbox(void);
 int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -94,9 +94,9 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 2);
 	if (a2) {
-		io_AppendText(a2);
+		io_AppendText((char*) (a2));
 	} else {
-		io_AppendText(0x9f);
+		io_AppendText((char*) (0x9f));
 	}
 	d2_SetForm(win, 1);
 	count = 1;

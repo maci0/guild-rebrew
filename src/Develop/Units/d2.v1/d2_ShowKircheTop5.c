@@ -38,7 +38,7 @@ void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl gm_GetKircheTop5(int*, int*);
 void __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_BuildPersonStatusDesc(Item*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowWrappedText(char*, int, int, int, int);
@@ -85,7 +85,7 @@ void __cdecl d2_ShowKircheTop5(void)
 		if (dirty != 0) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText(0x196b);
+			io_AppendText((char*) (0x196b));
 			half = *(int*) (d2_CurrentWindow + 0xc) / 2;
 			x = half - *(short*) (d2_FileObjTable + 0x1ebd8) - 0x87;
 			left = half - 0x64;

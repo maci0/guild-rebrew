@@ -48,7 +48,7 @@ int __cdecl cm_SendCopyEntityData(D2_ERPRESSUNG_MSG*);
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 void __cdecl d2_BuildPersonStatusDesc(D2_ERPRESSUNG_CRIME_REC*);
 void __cdecl d2_DrawPersonCard(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int);
@@ -116,7 +116,7 @@ int __cdecl d2_RunErpressungDialog(unsigned char* p, int* q)
 	dlg = d2_LoadForm(0, 0, "privillegien\\erpressung");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1d55);	d2_SetForm(dlg, 2);
+	io_AppendText((char*) (0x1d55));	d2_SetForm(dlg, 2);
 	k = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, k, 0x767);
@@ -150,7 +150,7 @@ int __cdecl d2_RunErpressungDialog(unsigned char* p, int* q)
 			} while (--k != 0);
 		}
 	} else {
-		io_AppendText(0x1d50);
+		io_AppendText((char*) (0x1d50));
 	}
 	result = 0x20;
 	d2_DialogButtonAction = -1;

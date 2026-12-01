@@ -6,7 +6,7 @@ void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char *, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);

@@ -1,4 +1,4 @@
 /* ADDRESS: GOLDTL 0x00444180 */
-void __cdecl fcn_00444180(void)
+void __cdecl d3_LeaveSceneCamerasUnchanged(void)
 {
 }

@@ -40,7 +40,7 @@ void __cdecl d2_DrawPanelFrame(int, int, int);
 int __cdecl d2_ShowTxt(int, int, char*, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetMouseTooltip(char*);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowStatusBanner(char*);
 int __cdecl d2_PopulateInventoryGrid(int, void*, int, int, int);
@@ -115,9 +115,9 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[8] = 0xe;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[12] = 0xe;
 	d2_SetForm(dialogId, 1);
-	io_AppendText(0x18f5);
+	io_AppendText((char*) (0x18f5));
 	d2_SetForm(dialogId, 2);
-	io_AppendText(0x18f6, *(int*)(a0 + 0x69),
+	io_AppendText((char*) (0x18f6), *(int*)(a0 + 0x69),
 		*(unsigned short*)(gm_ActiveTownIndex * 0x2f4 + 0x8680b4) * 2 + 0x9a8, *(int*)(a0 + 0x6d));
 	d2_SetMouseTooltip(g_14ab6fc);
 	d2_SetOverlayAnimation(0, 0);

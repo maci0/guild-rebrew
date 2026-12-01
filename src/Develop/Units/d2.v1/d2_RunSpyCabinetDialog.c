@@ -46,7 +46,7 @@ void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl d2_CheckActionBlocker(char*, int);
@@ -113,7 +113,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 	d2_SetElementValue(elem, 0, 2, 0, 1);
 	d2_SetValueGaugeStepLabels(elem, 3, *(int*) 0x14b5320, *(int*) 0x14b5324, *(int*) 0x14b5328);
 	d2_SetForm(dlg, 3);
-	v16 = io_AppendText(0x4003);
+	v16 = io_AppendText((char*) (0x4003));
 	confirmButton = d2_GetWindowListItem(dlg, 3, v16);
 	cancelButton = d2_GetWindowListItem(dlg, 3, v16 + 1);
 	d2_DialogButtonAction = -1;
@@ -121,9 +121,9 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 		sel = d2_GetControlValue(elem);
 		v16 = sel;
 		d2_SetForm(dlg, 1);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x3ffd, 0x3ffb, *(unsigned short*) targetEntity, n);
-		cost = ids[sel]; io_AppendText(0x3ffe, cost);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x3ffd), 0x3ffb, *(unsigned short*) targetEntity, n);
+		cost = ids[sel]; io_AppendText((char*) (0x3ffe), cost);
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {

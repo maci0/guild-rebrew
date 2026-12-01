@@ -12,7 +12,7 @@ extern int d2_CurrentElementId;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_SelectRadioGroup(int, int);
@@ -37,7 +37,7 @@ int __cdecl d2_RunChooseIntroMenu(void)
 	h = d2_LoadForm(0, 0, g_6a4120);
 	d2_CenterDialogWindows(h);
 	gm_DifficultyLevel = g_77670a;
-	s = io_AppendText(0x1abf);
+	s = io_AppendText((char*) (0x1abf));
 	option0 = d2_GetWindowListItem(h, 0, s);
 	option1 = d2_GetWindowListItem(h, 0, s + 1);
 	option2 = d2_GetWindowListItem(h, 0, s + 2);

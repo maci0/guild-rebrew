@@ -17,7 +17,7 @@ extern char g_7e240a[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CreateGuiWindow(int, char*);
@@ -52,7 +52,7 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 	win = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER_NEW");
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 1);
-	io_AppendText(0x1acf, g_7e1d00);
+	io_AppendText((char*) (0x1acf), g_7e1d00);
 	d2_SetForm(win, 2);
 	n = (*(int*) (d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) - 0x20) / 0x30;
 	for (i = 0; i < 8; i++) {
@@ -81,9 +81,9 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 		}
 	}
 	d2_SetForm(win, 3);
-	r3 = d2_GetWindowListItem(win, 3, io_AppendText((int) "%2mt", 0x489, 0x489));
+	r3 = d2_GetWindowListItem(win, 3, io_AppendText((char*) ((int) "%2mt"), 0x489, 0x489));
 	d2_SetForm(win, 4);
-	r4 = d2_GetWindowListItem(win, 4, io_AppendText((int) "%2mt", 0x486, 0x486));
+	r4 = d2_GetWindowListItem(win, 4, io_AppendText((char*) ((int) "%2mt"), 0x486, 0x486));
 	w3 = d2_GetWindowListItem(win, 0, 3);
 	w4 = d2_GetWindowListItem(win, 0, 5);
 	*(unsigned int*) (d2_BildArgument2 + ((D2_CONTROL_TL*) d2_Controls)[w3].value_088 * 0x160) = 0xc;

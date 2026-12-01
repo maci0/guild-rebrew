@@ -19,7 +19,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_PositionControl(int, int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 double __cdecl eval_ObjektPreis2Credits(int, int);
 
 /* ADDRESS: GOLDDE 0x00576e40 */
@@ -46,18 +46,18 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int id)
 	}
 	d2_SetForm(0, 2);
 	d2_AddElementToWindow(0, 0, id + 0xdf, d2_CurrentWindowId);
-	io_AppendText(id * 2 + 0x9a9);
+	io_AppendText((char*) (id * 2 + 0x9a9));
 	d2_SetForm(0, 1);
-	io_AppendText(id * 2 + 0x9a8);
+	io_AppendText((char*) (id * 2 + 0x9a8));
 	rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]);
 	d2_SetForm(0, 3);
 	if (rec[0x40] != 0) {
-		io_AppendText(0x21, (unsigned char) rec[0x40]);
+		io_AppendText((char*) (0x21), (unsigned char) rec[0x40]);
 	} else {
 		f = (float)(gm_DifficultyLevel * 0.25 + 0.5);
-		io_AppendText(0x23, (int) (eval_ObjektPreis2Credits(id, 100) * f));
+		io_AppendText((char*) (0x23), (int) (eval_ObjektPreis2Credits(id, 100) * f));
 	}
-	io_AppendText(0x20, *(int*) (rec + 0x22));
+	io_AppendText((char*) (0x20), *(int*) (rec + 0x22));
 	sel = ((unsigned char*)d2_VisitedBuilding);
 	if (sel == 0) {
 		sel = d2_InteriorBuilding;
@@ -72,13 +72,13 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int id)
 				a = (unsigned char) ((BUILDING_PROTOTYPE*)r)->component_kind[k];
 				b = (unsigned char) ((BUILDING_PROTOTYPE*)r)->component_value[k];
 				if (a != 0 && a != -1 && a != 0xff) {
-					io_AppendText(0x24);
+					io_AppendText((char*) (0x24));
 					if (a == 3) {
-						io_AppendText((int) "+%a %s$N", b, 0xf9e);
+						io_AppendText((char*) ((int) "+%a %s$N"), b, 0xf9e);
 					} else if (a == 0x24) {
-						io_AppendText((int) "+%i %s$N", b, 0xfe0);
+						io_AppendText((char*) ((int) "+%i %s$N"), b, 0xfe0);
 					} else {
-						io_AppendText((int) "%i%% %s$N", b, a * 2 + 0xf98);
+						io_AppendText((char*) ((int) "%i%% %s$N"), b, a * 2 + 0xf98);
 					}
 				}
 				break;

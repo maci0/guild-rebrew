@@ -8,7 +8,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_RefreshRentAGraveOptions(char*, int, int, int*, int*);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
@@ -33,10 +33,10 @@ void __cdecl d2_OpenRentAGraveDialog(char* a0)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x410a, 0x4108);
+	io_AppendText((char*) (0x410a), 0x4108);
 	d2_RefreshRentAGraveOptions(a0, dlg, 2, ids, &sel);
 	d2_SetForm(dlg, 3);
-	task = d2_GetWindowListItem(dlg, 3, io_AppendText(0x6a4078, 0x4117));
+	task = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x6a4078), 0x4117));
 	selected = sel; d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {

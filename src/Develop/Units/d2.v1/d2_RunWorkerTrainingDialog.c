@@ -90,7 +90,7 @@ char* __cdecl he_fn_Handlung(void);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d2_InitPlayerBar(unsigned char*, int);
@@ -134,7 +134,7 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 	d2_SetForm(dlg, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x72f, 0);
 	d2_SetForm(dlg, 3);
-	io_AppendText(0x1a46);
+	io_AppendText((char*) (0x1a46));
 	d2_InitPlayerBar(obj, 1);
 	d2_SetForm(dlg, 2);
 	hwnd = d2_CurrentWindowId;
@@ -209,11 +209,11 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 		}
 		hwnd = d2_CurrentWindowId;
 		d2_CurrentWindowId = out[2];
-		io_AppendText(s_6aa194, cnt2, 0x51e, 0x1a47, 0x16b9);
+		io_AppendText((char*) (s_6aa194), cnt2, 0x51e, 0x1a47, 0x16b9);
 		d2_CurrentWindowId = out[5];
-		io_AppendText(s_6aa194, cnt3, 0x51e, 0x1a47, 0x16ba);
+		io_AppendText((char*) (s_6aa194), cnt3, 0x51e, 0x1a47, 0x16ba);
 		d2_CurrentWindowId = out[8];
-		io_AppendText(s_6ac7dc, cnt6c, 0x51e, 0x1a48);
+		io_AppendText((char*) (s_6ac7dc), cnt6c, 0x51e, 0x1a48);
 		if (d2_DialogButtonAction != -1 && CountDisplayCounters() != 0) {
 			for (i = 0; i < 3; i++) {
 				if (out[i * 3] != -1 && d2_CurrentElementId == out[i * 3]) {

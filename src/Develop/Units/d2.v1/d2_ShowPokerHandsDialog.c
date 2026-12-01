@@ -7,7 +7,7 @@ int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char *, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int *, int *, int *);
 int __cdecl d2_AddElementToWindow(int, int, int, int);

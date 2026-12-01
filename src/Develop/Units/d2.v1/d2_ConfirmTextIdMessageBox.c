@@ -29,7 +29,7 @@ extern char s_68d704[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CreateRadioGroup(int);
 void __cdecl d2_AddToRadioGroup(int, int);
@@ -71,7 +71,7 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	if (flags & 8) {
 		wflags = 0x717c6;
 	}
-	io_AppendText(arg);
+	io_AppendText((char*) (arg));
 	d2_CenterDialogWindows(h);
 	g_77534d = 1;
 	ctx = d2_CreateRadioGroup(0);

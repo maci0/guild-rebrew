@@ -38,7 +38,7 @@ extern int g_85ab60;
 int __cdecl d2_LoadForm(int a, int b, int c);
 void __cdecl d2_CenterDialogWindows(int h);
 void __cdecl d2_SetForm(int h, int mode);
-void __cdecl io_AppendText(char* fmt, int a, int b);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildDependencyDiagram(unsigned char* a, unsigned short* b, int w, int h);
 void __cdecl d2_DestroyForm(int h);
 void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b);

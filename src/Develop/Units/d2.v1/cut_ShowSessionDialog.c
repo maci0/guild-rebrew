@@ -15,7 +15,7 @@ int __cdecl ai_SelectOfficeCandidate(char*, int, int*, void*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
-unsigned int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, char*);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int __cdecl d2_UpdateProgressBar(int, int, int);
@@ -64,15 +64,15 @@ int __cdecl cut_ShowSessionDialog(char* a0, int a1, int* entityIds, int* a3)
 	d2_CenterForm(gui, 1);
 	d2_SetForm(gui, 0);
 	if (n < 2) {
-		io_AppendText(0x12dc, *(unsigned short*) a1, *(unsigned short*) a1,
+		io_AppendText((char*) (0x12dc), *(unsigned short*) a1, *(unsigned short*) a1,
 		    (*(int*) (info + 8) & 0xff) + 0x253);
 	} else {
-		io_AppendText(0x12dd, *(unsigned short*) a1, *(unsigned short*) a1,
+		io_AppendText((char*) (0x12dd), *(unsigned short*) a1, *(unsigned short*) a1,
 		    (*(int*) (info + 8) & 0xff) + 0x253);
 	}
 	for (i = 0; i < found; i++) {
 		handles[i] = d2_GetWindowListItem(gui, 0,
-		    (char*) io_AppendText(0x68c354, *(unsigned short*) ents[i]));
+		    (char*) io_AppendText((char*) (0x68c354), *(unsigned short*) ents[i]));
 	}
 	for (i = found; i < 4; i++) {
 		handles[i] = -1;

@@ -1,7 +1,7 @@
 extern int __cdecl d2_LoadForm(int a, int b, char *name);
 void __cdecl d2_CenterDialogWindows(int obj);
 void __cdecl d2_SetForm(int obj, int a);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_PopulateDealSummaryList(int win, int sub, int idx, int flag);
 int __cdecl d2_GetControlValue(int key);
 int __cdecl main_RunFrameLoop(void *proc, int msg);
@@ -19,7 +19,7 @@ void __cdecl d2_ShowApPanel(void)
 	dlg = d2_LoadForm(0, 0, (char *) 0x6ac6b4);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1ef9);
+	io_AppendText((char*) (0x1ef9));
 	d2_PopulateDealSummaryList(dlg, 0, *(unsigned short *) 0x774970, 0);
 	*(int *) 0x100f1dc = -1;
 	do {
@@ -34,7 +34,7 @@ void __cdecl d2_ShowApPanel(void)
 				if (p[i * 2] != 0 && q[i * 2] == v) {
 					*(int *) (p[i * 2] + 8) = d2_GetControlValue(q[i * 2]);
 					d2_SetForm(dlg, 0);
-					io_AppendText(0x6811b0);
+					io_AppendText((char*) (0x6811b0));
 					d2_PopulateDealSummaryList(dlg, 0, *(unsigned short *) 0x774970, 0);
 					break;
 				}

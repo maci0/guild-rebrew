@@ -10,7 +10,7 @@ void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*)
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer(void*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_CurrentWindowId;
@@ -77,11 +77,11 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
         v19 = *(unsigned int*) (a1[3] * 0x3cc + 0x1016198);
     }
     d2_SetForm(*a1, 3);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     d2_SetForm(*v2, 5);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     d2_SetForm(*v2, 7);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     d2_CreateWindowScrollbar(0, 0, v2[6], v2[3],
                  *(unsigned int*) (v2[3] * 0x3cc + 0x1015f50), (int*) v11,
                  (int*) v10, (int*) v9);
@@ -132,11 +132,11 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
     }
     *(unsigned int*) (v2[3] * 0x3cc + 0x1016198) = v19;
     d2_SetForm(*v2, 7);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     if (v1[1] == -1) {
         v12[0] = 0;
         io_FormatTextBuffer(v12, 0x4100, *(unsigned int*) (*v1 * 4 + 0x665f78));
-        io_AppendText(0x6a2f5c, (int) v12);
+        io_AppendText((char*) (0x6a2f5c), (int) v12);
     } else {
         v5 = (unsigned short*) gm_LookupEntityRecordById(v1[1]);
         v12[0] = 0;
@@ -156,14 +156,14 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
                 } while (v14 < rowCount);
             }
         }
-        io_AppendText((int) 0x6a9668, 0x4101, (int) v12);
+        io_AppendText((char*) ((int) 0x6a9668), 0x4101, (int) v12);
         io_FormatTextBuffer(v12, 0x6a9660,
                      *(unsigned short*) ((char*) v1 + 10) + 0x578);
-        io_AppendText((int) 0x6a9668, 0x4102, (int) v12);
+        io_AppendText((char*) ((int) 0x6a9668), 0x4102, (int) v12);
         io_FormatTextBuffer(v12, 0x6a9658,
                      (int) (((float) *(unsigned char*) ((char*) v1 + 0xc) /
                             255.0f) * 100.0f));
-        io_AppendText((int) 0x6a9668, 0x4103, (int) v12);
+        io_AppendText((char*) ((int) 0x6a9668), 0x4103, (int) v12);
         if (a3 == 1) {
             v14 = d2_CurrentWindowId;
             v6 = d2_AddWindowTextButton(

@@ -11,7 +11,7 @@ unsigned short* __cdecl gm_LookupEntityRecordById(int h);
 int __cdecl d2_LoadForm(int a, int b, int* c);
 void __cdecl d2_CenterDialogWindows(int h);
 void __cdecl d2_SetForm(int h, int on);
-void __cdecl io_AppendText(int id, int a, int b);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void (__cdecl* cb)(int), int flags);
 void __cdecl d2_DestroyForm(int h);
 
@@ -27,7 +27,7 @@ void __cdecl d2_ShowMissionDialog(int arg)
 	h = d2_LoadForm(mode, mode, &(*(int*)g_681130));
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1b97, *p, *p);
+	io_AppendText((char*) (0x1b97), *p, *p);
 	d2_DialogButtonAction = -1;
 	do {
 		if (g_6a3760 == -1) {

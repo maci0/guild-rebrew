@@ -56,7 +56,7 @@ int __cdecl cm_RequestSysMessage(int, void*);
 void __cdecl cm_WaitNetworkSyncBanner(int);
 int __cdecl d2_ShowStatusBanner(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl cm_StageRawPacketPayload(int, rec35c*);
 int __cdecl cm_RequestSendCutInfo(int, int);
 int __cdecl cm_GetCommandStatus(int);
@@ -126,8 +126,8 @@ label_4e526f:
 				((cmd_entry*) g_9b0844)[cutscene[8]].f4(rec, id);
 			}
 			d2_SetForm(*(int*) (cutscene + 0x2c), 0);
-			io_AppendText((int) ((char*) rec + 0x14));
-			io_AppendText((int) s_68b300);
+			io_AppendText((char*) ((int) ((char*) rec + 0x14)));
+			io_AppendText((char*) ((int) s_68b300));
 		}
 	} else if (gm_ClientModeFlags & 4) {
 		cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + 0x7f4ca0;

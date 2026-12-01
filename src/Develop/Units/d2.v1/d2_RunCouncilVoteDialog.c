@@ -9,7 +9,7 @@ extern int d2_CurrentElementId;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int __cdecl d2_UpdateProgressBar(int, int, int);
@@ -34,7 +34,7 @@ int __cdecl d2_RunCouncilVoteDialog(unsigned short* a1, unsigned short* a2, unsi
 	h = d2_LoadForm(0, 0, g_68c340);
 	d2_CenterForm(h, 1);
 	d2_SetForm(h, 0);
-	t = io_AppendText(0x12c6, *a2, *a1);
+	t = io_AppendText((char*) (0x12c6), *a2, *a1);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);

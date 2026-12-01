@@ -16,7 +16,7 @@ void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);
@@ -35,12 +35,12 @@ int __cdecl d2_PromptNetworkHost(void)
 	h = d2_LoadForm(0, 0, g_6a3a34);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
-	io_AppendText(0x1cae);
+	io_AppendText((char*) (0x1cae));
 	d2_SetForm(h, 0);
 	e = d2_GetWindowListItem(h, 0, 0);
 	d2_SetElementValue(e, buf);
 	d2_SetForm(h, 1);
-	ok = d2_GetWindowListItem(h, 1, io_AppendText(0x1cb0));
+	ok = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x1cb0)));
 	while (main_RunFrameLoop(d2_PromptNetworkHost, 0x24087) != 0) {
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;

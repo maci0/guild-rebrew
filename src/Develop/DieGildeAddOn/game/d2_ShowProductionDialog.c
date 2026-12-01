@@ -29,7 +29,7 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
 int __cdecl d2_SetLabelText(int, char*);
 int __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitPlayerBar(int, int);
 void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl d3_EndCameraAndUiMode(void);
@@ -105,7 +105,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 	d2_CenterDialogWindows(h);
 	d2_InitPlayerBar((int) building, 0);
 	d2_SetForm(h, 3);
-	io_AppendText(0xc7);
+	io_AppendText((char*) (0xc7));
 	d2_ResetBuildingUiSlots();
 	*(int*) d2_ProductionPanels = 0;
 	count = 1;

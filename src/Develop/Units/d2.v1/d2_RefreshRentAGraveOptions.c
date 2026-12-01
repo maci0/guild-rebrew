@@ -26,7 +26,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -38,7 +38,7 @@ void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, i
 
 	s = *(char**) (a + 0x65);
 	d2_SetForm(dlg, mode);
-	io_AppendText((int) str_dollar_C);
+	io_AppendText((char*) ((int) str_dollar_C));
 	for (i = 0; i < 4; i++) {
 		ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, g_665f58[i], d2_CurrentWindowId);
 		((D2_CONTROL_TL*) d2_Controls)[ids[i]].value_05c = 1;

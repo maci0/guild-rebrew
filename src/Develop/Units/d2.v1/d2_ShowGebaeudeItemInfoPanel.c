@@ -36,7 +36,7 @@ extern int g_6a25ec;
 
 int __cdecl d2_LoadForm(int a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
-void __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
 int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);

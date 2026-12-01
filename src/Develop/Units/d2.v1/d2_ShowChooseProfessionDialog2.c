@@ -71,7 +71,7 @@ extern int g_14ce8d8;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 int __cdecl main_RunFrameLoop(void*, int);
 char __cdecl gm_GetRangeStatId(int, int);
@@ -101,7 +101,7 @@ int __cdecl d2_ShowChooseProfessionDialog2(Ent* e, Req* p)
 	colw = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x40) / 5;
 	rowh = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].height - 0x84) / 3;
 	x0 = (colw - ((Font*) d2_FileObjTable)->w) / 2;
-	io_AppendText(0x1a9a, (p->female != 0) + 0x1aa0, p->id, n);
+	io_AppendText((char*) (0x1a9a), (p->female != 0) + 0x1aa0, p->id, n);
 	for (i = 1; i <= 15; i++) {
 		id = d2_AddElementToWindow((i - 1) % 5 * colw + x0 + 0x20, (i - 1) / 5 * rowh + x0 + 0x64, i - 1 + 0x5a2, d2_CurrentWindowId);
 		((D2_CONTROL_TL*)d2_Controls)[id].value_05c = 1;

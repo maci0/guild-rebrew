@@ -34,7 +34,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int n, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
 void __cdecl d2_AddToRadioGroup(int g, int id);
@@ -72,7 +72,7 @@ void __cdecl d2_ChooseWappen(void)
 	d2_SetForm(d, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(d, 1);
-	io_AppendText(0x85);
+	io_AppendText((char*) (0x85));
 	d2_SetForm(d, 2);
 	grp = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
@@ -88,7 +88,7 @@ void __cdecl d2_ChooseWappen(void)
 		}
 	}
 	d2_SetForm(d, 3);
-	back = d2_GetWindowListItem(d, 3, io_AppendText(0x7f));
+	back = d2_GetWindowListItem(d, 3, io_AppendText((char*) (0x7f)));
 	g_102cbc4[grp].sel = -1;
 	d2_ResetUiInputAndBounds();
 	do {

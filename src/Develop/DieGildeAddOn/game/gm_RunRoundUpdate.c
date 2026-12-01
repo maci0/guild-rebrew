@@ -38,7 +38,7 @@ int __cdecl gm_PackGameTime();
 int __cdecl gm_FindNextFilteredEntity();
 int __cdecl gm_StartFilteredEntitySearch();
 int __cdecl init_AllocateGebaeudeSceneSlot();
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl fcn_00522c0();
 int __cdecl d2_ShowModalMessageBox();
 int __cdecl main_ExitToFrameHandler();
@@ -149,7 +149,7 @@ void __cdecl gm_RunRoundUpdate(void)
 		tmpVal = d2_LoadForm(0, 0, ((int) &g_6a3420 + 0xf8c));
 		d2_CenterForm(tmpVal, 3);
 		d2_SetForm(tmpVal, 1);
-		io_AppendText(0x7d);
+		io_AppendText((char*) (0x7d));
 #if defined(REBREW_GOLD)
 		gm_PackGameTime((int) &g_current_year, timeBuf);
 #else
@@ -246,9 +246,9 @@ void __cdecl gm_RunRoundUpdate(void)
 		if (g_774965 && !(gm_ClientModeFlags & 4)) {
 			tmpVal = d2_CreateScrollPerga();
 			d2_SetForm(tmpVal, 2);
-			io_AppendText(0x7d);
+			io_AppendText((char*) (0x7d));
 			d2_SetForm(tmpVal, 1);
-			io_AppendText(0x1ba0, *(int*) &gm_LocalPlayerSlot & 0xffff, *(int*) &gm_LocalPlayerSlot & 0xffff);
+			io_AppendText((char*) (0x1ba0), *(int*) &gm_LocalPlayerSlot & 0xffff, *(int*) &gm_LocalPlayerSlot & 0xffff);
 			d3snd_QueueSound(0xfffffff9, 0, ((int) &g_6a3420 + 0xf6c), 0xffffffff, 0);
 			tmpIdx = main_RunFrameLoop((int) gm_RunRoundUpdate, 0x66087);
 			while (tmpIdx) {

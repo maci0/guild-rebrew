@@ -19,7 +19,7 @@ extern char s_68d704[];
 
 int __cdecl gm_CheckEntityStock(Player*, int, char);
 int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_AccumulateTyped2(Player*);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -44,7 +44,7 @@ int __cdecl d2_PromptSoeldnerAmountDialog(void)
 		return 0;
 	}
 	dlg = d2_LoadForm(0, 0, s_68d704);
-	ctl = d2_GetWindowListItem(dlg, 0, io_AppendText(0x1a34, (unsigned char) (*(char*)&gm_ActiveTownIndex)));
+	ctl = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x1a34), (unsigned char) (*(char*)&gm_ActiveTownIndex)));
 	v = gm_AccumulateTyped2(((Player *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	if (v >= 0x12c0) {
 		v = 0x12c0;

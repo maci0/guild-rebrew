@@ -44,7 +44,7 @@ void __cdecl d2_RunMissionBriefingDialog(Spec* s, int flags);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl cm_RequestSysMessage(int, Req*);
@@ -93,12 +93,12 @@ void __cdecl d2_RunMissionDialog(int flags)
 	dlg = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1b94, ent->entity_index);
+	io_AppendText((char*) (0x1b94), ent->entity_index);
 	if (level > -1 && level < 4) {
-		b_ok = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1b96, 0x1b98));
+		b_ok = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b98));
 	}
-	b_back = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1b96, 0x1b99));
-	b_quit = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1b96, 0x1b9a));
+	b_back = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
+	b_quit = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
 	d2_DialogButtonAction = -1;
 	mode = flags | 0x80;
 	do {

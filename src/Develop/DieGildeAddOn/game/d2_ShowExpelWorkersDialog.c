@@ -17,7 +17,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 int __cdecl main_RunFrameLoop(void*, int);
@@ -44,8 +44,8 @@ int __cdecl d2_ShowExpelWorkersDialog(char* e)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1e24, (e[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (e + 0x166));
-	id = io_AppendText(0x1e25);
+	io_AppendText((char*) (0x1e24), (e[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (e + 0x166));
+	id = io_AppendText((char*) (0x1e25));
 	ok = d2_GetWindowListItem(dlg, 1, id);
 	cancel = d2_GetWindowListItem(dlg, 1, id + 1);
 	d2_DialogButtonAction = -1;

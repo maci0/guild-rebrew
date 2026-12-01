@@ -6,7 +6,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -33,7 +33,7 @@ void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 2);
-	saved = d2_GetWindowListItem(win, 2, io_AppendText(0x17cc, e, *(int*) (u + 0xb0)));
+	saved = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17cc), e, *(int*) (u + 0xb0)));
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop((void*) 0, 0x677c7);
 	do {

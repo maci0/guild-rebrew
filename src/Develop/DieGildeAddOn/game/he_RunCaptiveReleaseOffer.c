@@ -5,7 +5,7 @@ int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, int);
 void __cdecl d2_CreateActionPopupSlot(int, int, int, int, int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int, int, int, int, int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CloseActionPopup(int);
 void __cdecl he_FreeAction(int);
 void __cdecl io_FormatTextBuffer(char*, int, int, ...);
@@ -45,7 +45,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		d2_CreateActionPopupSlot(action, 0, 0, (int) &g_6a5a10, 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = *a;
-		io_AppendText(0x19b2, entityId, *(int*) (action + 0xb4), entityId, entityId);
+		io_AppendText((char*) (0x19b2), entityId, *(int*) (action + 0xb4), entityId, entityId);
 		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
 		return;
 	case 1:

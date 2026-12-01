@@ -21,7 +21,7 @@ int __cdecl hst_ReadNextChronicleEntry(char* name, char* text, int arg);
 int __cdecl d2_CreateScrollPerga(void);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 void __cdecl d2_UpdateScrollPerga(void);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -94,13 +94,13 @@ void __cdecl d2_ShowHistoryScrollDialog(int arg)
 	d2_SetForm(h, 1);
 	w = d2_CurrentWindowId;
 	d2_SetForm(h, 2);
-	io_AppendText(0x10b0);
+	io_AppendText((char*) (0x10b0));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 	*(int*) &((D2_WIN*)d2_Windows)[w].pad3c[0x238] = 0x18;
 	d2_SetForm(h, 1);
-	io_AppendText((int) "$C%s", text);
+	io_AppendText((char*) ((int) "$C%s"), text);
 	d2_SetForm(h, 3);
-	io_AppendText((int) "$C$Z$[%s$]", name);
+	io_AppendText((char*) ((int) "$C$Z$[%s$]"), name);
 	d2_DialogButtonAction = -1;
 	do {
 		d2_UpdateScrollPerga();
@@ -159,15 +159,15 @@ void __cdecl d2_ShowHistoryScrollDialog(int arg)
 				d2_DialogCloseRequested = 1;
 			} else {
 				d2_SetForm(h, 2);
-				io_AppendText(0x10b0);
+				io_AppendText((char*) (0x10b0));
 				d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 				*(int*) &((D2_WIN*)d2_Windows)[w].pad3c[0x238] = 0x18;
 				d2_SetForm(h, 1);
-				io_AppendText((int) "$C%s", text);
+				io_AppendText((char*) ((int) "$C%s"), text);
 				*(int*) &((D2_WIN*)d2_CurrentWindow)->pad3c[0x21c] = 0;
 				((D2_WIN*)d2_CurrentWindow)->pad3c[0x234] = 2;
 				d2_SetForm(h, 3);
-				io_AppendText((int) "$C$Z$[%s$]", name);
+				io_AppendText((char*) ((int) "$C$Z$[%s$]"), name);
 			}
 		}
 	} while (main_RunFrameLoop(d2_ShowHistoryScrollDialog, 0x66087) != 0);

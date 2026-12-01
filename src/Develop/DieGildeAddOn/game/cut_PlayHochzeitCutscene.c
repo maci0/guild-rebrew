@@ -16,7 +16,7 @@ void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl evt_StartGfxScript(char*, char*);
 int __cdecl cut_WaitForTimeoutOrInput(int, int, int*);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d3snd_PlaySoundEffectIfAllowed(int, int, char*, int);
 int __cdecl sb_CheckVoicePlaying(int);
 int __cdecl cut_WaitForScriptOrInput(int, void*, int*);

@@ -14,7 +14,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int, int, int, int);
+int __cdecl io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
@@ -87,7 +87,7 @@ int __cdecl d2_RunBeatupDialog(unsigned short* entity)
 	d2_SetOverlayAnimation(0, 0);
 	if (entity) {
 		d2_SetForm(hwnd, 1);
-		idx = d2_GetWindowListItem(hwnd, 1, io_AppendText(0x1708, 0x1711, timeout, *entity));
+		idx = d2_GetWindowListItem(hwnd, 1, io_AppendText((char*) (0x1708), 0x1711, timeout, *entity));
 	}
 	for (i = 0; i < 6; i++) {
 		t[i] = -1;

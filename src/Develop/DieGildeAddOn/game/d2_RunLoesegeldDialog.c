@@ -26,7 +26,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
@@ -109,7 +109,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	d2_CenterDialogWindows((int) ctx);
 	d2_SetForm((int) ctx, 1);
 
-	v = io_AppendText(0x19c4, *(unsigned short*) ent, (int) (act + 0xb4),
+	v = io_AppendText((char*) (0x19c4), *(unsigned short*) ent, (int) (act + 0xb4),
 	    2, cnt, *(unsigned short*) ent, *(unsigned short*) ent);
 	b1 = d2_GetWindowListItem((int) ctx, 1, v);
 	b2 = d2_GetWindowListItem((int) ctx, 1, v + 1);

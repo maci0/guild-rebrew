@@ -14,7 +14,7 @@ void __cdecl d2_DestroyForm(void*);
 int __cdecl gm_CalculateGebaeudeValue(char*, int);
 int __cdecl gm_AmountToUnits(int, char);
 int __cdecl d2_SetForm(void*, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(void*, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -47,7 +47,7 @@ void __cdecl d2_RunSellGebaeudeDialog(char* e)
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);
 	d2_SetForm(dlg, 2);
 	ctl = d2_GetWindowListItem(dlg, 2,
-	                   io_AppendText(0x17de, *(unsigned short*) (e + 0x25), e,
+	                   io_AppendText((char*) (0x17de), *(unsigned short*) (e + 0x25), e,
 	                                gm_ActiveTownIndex));
 	x = (int) ((double) w * 10.0);
 	y = (int) ((double) w * 0.5);

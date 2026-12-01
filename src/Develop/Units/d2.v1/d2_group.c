@@ -33,7 +33,7 @@ extern char io_LastKeyScancode;
 
 int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(char *);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CreateRadioGroup(int);
 void __cdecl d2_AddToRadioGroup(int, int);

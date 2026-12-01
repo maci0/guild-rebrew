@@ -15,7 +15,7 @@ int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Msx/msx.h"
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 
@@ -59,7 +59,7 @@ void __cdecl he_RunMeisterpruefungNotice(char* u)
 				r = sb_FindBankByName("ADDON_BERUF_TRAINING_SPIELER_WEIBLICH");
 				d3snd_QueueSound(-8, r, "BERUF_TRAINING_SPIELER_WEIBLICH", n - 0xd, 0);
 			}
-			io_AppendText(0x159a, *(unsigned short*) h, lvl + 0x1556, n + text, 4);
+			io_AppendText((char*) (0x159a), *(unsigned short*) h, lvl + 0x1556, n + text, 4);
 		}
 		(*(int*) (u + 0x70))++;
 		break;

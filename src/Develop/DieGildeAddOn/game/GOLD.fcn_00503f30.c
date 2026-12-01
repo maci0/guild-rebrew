@@ -29,7 +29,7 @@ int __cdecl gm_IsInRange(int x)
 	return 2;
 }
 
-int __cdecl fcn_00506e10(void)
+int __cdecl gm_GetDefaultStatRangeResult(void)
 {
 	return 2;
 }

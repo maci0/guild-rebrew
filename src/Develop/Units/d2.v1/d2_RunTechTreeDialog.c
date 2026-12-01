@@ -39,7 +39,7 @@ int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl gm_CollectGebaeudeUpgrades(char*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ShowTechTreeEffects(char*);
@@ -104,7 +104,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 	}
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 4);
-	h = d2_GetWindowListItem(h, 4, io_AppendText(0x17e2));
+	h = d2_GetWindowListItem(h, 4, io_AppendText((char*) (0x17e2)));
 	gm_CollectGebaeudeUpgrades(a0);
 	while (main_RunFrameLoop((void*) d2_RunTechTreeDialog, 0x657c7)) {
 		if (io_RightButtonReleased)

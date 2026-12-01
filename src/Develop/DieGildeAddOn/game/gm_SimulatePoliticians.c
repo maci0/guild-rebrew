@@ -1,3 +1,21 @@
+#if defined(REBREW_GOLDDE)
+#define POLITICIAN_RAIN_EFFECT ((*(int*) 0x78c7d8))
+#define POLITICIAN_SNOW_EFFECT ((*(int*) 0x78c7dc))
+#define POLITICIAN_CHANCE ((*(float*) 0x6157ec))
+#define POLITICIAN_BUILDING_INST ((*(unsigned char**) 0x8b6134))
+#define POLITICIAN_BUILDING_PROT ((*(unsigned char**) 0x8100f0))
+#define POLITICIAN_GAME_HOUR ((*(int*) 0x79cca4))
+#define POLITICIAN_MOVEMENT_TAG (0x6502a8)
+#else
+#define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
+#define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
+#define POLITICIAN_CHANCE (g_6628cc)
+#define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
+#define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
+#define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
+#define POLITICIAN_MOVEMENT_TAG (0x6a6038)
+#endif
+
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 
 /* SIZE 0x10, matches the job record used by callers in this subsystem. */
@@ -37,6 +55,7 @@ extern void __cdecl gm_SearchTable67(int value);
 extern void __cdecl ch_PlayRandomGesture(char* entity);
 
 /* ADDRESS: GOLDTL 0x00559aa0 */
+/* ADDRESS: GOLDDE 0x0053fe00 */
 void __cdecl gm_SimulatePoliticians(struct job* job)
 {
 	char* entity;
@@ -66,8 +85,8 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 	gm_ResolveEntityById((void**) &record, 0, 0, job->item);
 	found = 0;
 	if (record != 0) {
-		divisor = (gm_RandomMod(6) & 0xffff) + 2 + (d3_SnowEffect != 0)
-			+ (d3_RainEffect != 0 ? 2 : 0);
+		divisor = (gm_RandomMod(6) & 0xffff) + 2 + (POLITICIAN_SNOW_EFFECT != 0)
+			+ (POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0);
 		if (gm_IsEntityAtBuilding(entity, record) == 0)
 			return;
 		candidate = *(char**) (entity + 0x184);
@@ -76,11 +95,11 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 			found = 1;
 			job->flags |= 0x40;
 			if (job->pada[2] == 0xff) { /* never true (signed char vs 0xff), as in the original; do not "fix" */
-				job->pada[2] = (char) gm_GameTimeHour;
+				job->pada[2] = (char) POLITICIAN_GAME_HOUR;
 				cm_RequestChangeBits(*(unsigned int*) (entity + 4), 0x1c8, 4, 0, 0x1000);
 				return;
 			}
-			if ((gm_GameTimeHour & 0xffff) <= (signed char) job->pada[2] + 1)
+			if ((POLITICIAN_GAME_HOUR & 0xffff) <= (signed char) job->pada[2] + 1)
 				return;
 			job->flags &= 0xbf;
 			cm_RequestChangeBits(*(unsigned int*) (entity + 4), 0x1c8, 4, 0x1000, 0);
@@ -104,15 +123,15 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 	}
 	job->flags &= 0xef;
 	cm_SendCancelCharacterActions(*(unsigned int*) (entity + 4));
-	if (!(gm_RandomFloat01() > g_6628cc)) {
+	if (!(gm_RandomFloat01() > POLITICIAN_CHANCE)) {
 		divisor = (unsigned char) job->pada[0];
 		found = 0x100;
 		value = ((unsigned char) job->pada[1] + divisor) % 0x100;
 		do {
-			candidate = (char*) (lpGebaeudeINST + value * 0xa9);
+			candidate = (char*) (POLITICIAN_BUILDING_INST + value * 0xa9);
 			record = candidate;
 			if (*candidate != 0) {
-				type = ((GebProt_559aa0*) lpGebaeudePROT)[(unsigned char) *candidate].type;
+				type = ((GebProt_559aa0*) POLITICIAN_BUILDING_PROT)[(unsigned char) *candidate].type;
 				bit_lo = 0;
 				bit_hi = 0;
 				if (type > 0x1f) {
@@ -156,9 +175,9 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 	job->pada[1] = (char) value;
 	job->item = *(int*) (record + 1);
 	job->f8 = (unsigned char) (job->f8 + 1);
-	type = ((GebProt_559aa0*) lpGebaeudePROT)[(unsigned char) *record].type;
+	type = ((GebProt_559aa0*) POLITICIAN_BUILDING_PROT)[(unsigned char) *record].type;
 	if (type != 0x16 && type != 7 && type != 0x0f)
-		ch_StartMovement(job->house, job->item, -1, 0, 1, (char*) 0x6a6038);
+		ch_StartMovement(job->house, job->item, -1, 0, 1, (char*) POLITICIAN_MOVEMENT_TAG);
 	else
-		ch_StartMovement(job->house, job->item, -1, 0, 0, (char*) 0x6a6038);
+		ch_StartMovement(job->house, job->item, -1, 0, 0, (char*) POLITICIAN_MOVEMENT_TAG);
 }

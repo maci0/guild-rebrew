@@ -16,6 +16,16 @@ void __cdecl ch_QueueStandUpAnimation(char*, char*);
 char* __cdecl ch_CreateAction(char*, int, int);
 
 
+#if defined(REBREW_GOLD)
+#include <stdio.h>
+#define fcn_0064d41a sprintf
+#define CHR_DUMMY_SCENE_BUSY ((char*)0x00fd7f75)
+#define CHR_DUMMY_SCENE_STRIDE 992
+#else
+#define CHR_DUMMY_SCENE_BUSY g_1043695
+#define CHR_DUMMY_SCENE_STRIDE 988
+#endif
+
 /* ADDRESS: GOLDTL 0x004ca3d0 */
 /* ADDRESS: GOLDDE 0x004b7bb0 */
 int __cdecl cm_ExChrWalkToDummy(char* a1, char* a2)
@@ -48,7 +58,7 @@ int __cdecl cm_ExChrWalkToDummy(char* a1, char* a2)
 		k = 0;
 	if (k == -1)
 		return 2;
-	if (g_1043695[k * 988] != 0)
+	if (CHR_DUMMY_SCENE_BUSY[k * CHR_DUMMY_SCENE_STRIDE] != 0)
 		return 3;
 	if (a1[0x1c] != 0) {
 		d3_SelectSceneContext(k, 1);

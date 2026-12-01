@@ -28,7 +28,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl cm_RequestLinkEvidence(int, int);
 void __cdecl gm_IncreaseEntityStat(ENTITY_RECORD*, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -71,15 +71,15 @@ void __cdecl d2_RunSeanceDialog(char* e, char* res)
 			cm_RequestLinkEvidence(list[i], ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 		}
 		gm_IncreaseEntityStat(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1);
-		io_AppendText(0x40ef, 0x40cc, *p);
+		io_AppendText((char*) (0x40ef), 0x40cc, *p);
 		d3snd_QueueSound(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
 	} else if (b == 1) {
 		v = (gm_RandomMod(0x200) + 0x200) << 5;
 		cm_RequestMoveCredits(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -1, gm_ActiveTownIndex, v);
-		io_AppendText(0x40f0, 0x40cc, v);
+		io_AppendText((char*) (0x40f0), 0x40cc, v);
 		d3snd_QueueSound(t, 0, "GEIST_KOMMT", gm_RandomMod(8), 0xfa);
 	} else {
-		io_AppendText(0x40d3, 0x40cc);
+		io_AppendText((char*) (0x40d3), 0x40cc);
 		d3snd_QueueSound(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8), 0xfa);
 	}
 	do {

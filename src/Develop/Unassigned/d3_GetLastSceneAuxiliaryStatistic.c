@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x00438a60 */
-int __cdecl fcn_00438a60(void)
+int __cdecl d3_GetLastSceneAuxiliaryStatistic(void)
 {
 	return *(int *) 0x6b8038;
 }

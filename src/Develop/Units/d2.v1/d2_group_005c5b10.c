@@ -55,7 +55,7 @@ extern char s_6ac730[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_AccumulateTyped2(Player*);
 int __cdecl gm_AmountToUnits(int, char);
@@ -81,7 +81,7 @@ extern int g_10161cc[];
 
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x006abb00 */
 int d2_InventoryPanelWindowId = 0xffffffff;
@@ -197,9 +197,9 @@ void __cdecl d2_RunGelageDialog(char* a)
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[8] = 0xe;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[12] = 0xe;
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x19a9);
+	io_AppendText((char*) (0x19a9));
 	d2_SetForm(dlg, 2);
-	s = io_AppendText(0x19aa, gm_ActiveTownIndex);
+	s = io_AppendText((char*) (0x19aa), gm_ActiveTownIndex);
 	sl = d2_GetWindowListItem(dlg, 2, s);
 	btn2 = d2_GetWindowListItem(dlg, 2, s + 1);
 	v = gm_AmountToUnits(gm_AccumulateTyped2(&((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot]),
@@ -252,6 +252,6 @@ void __cdecl d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who
 		d2_AddElementToWindow(0, 0, 0x587, d2_InventoryPanelWindowId);
 		d2_CreateChildWindow(0, 0x2c, *(int*) (d2_CurrentWindow + 0xc), 0x1e, 0x110, d2_CurrentWindowId);
 		g_10161cc[d2_CurrentWindowId * 243] = 0x54;
-		io_AppendText(text);
+		io_AppendText((char*) (text));
 	}
 }

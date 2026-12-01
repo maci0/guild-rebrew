@@ -16,7 +16,7 @@ void __cdecl d2_ClearScreen(void);
 void __cdecl d2_SetBackdropResource(int);
 int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_CenterWindow(int, unsigned char);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CloseWindow(int);
 
 #if defined(REBREW_GOLD)
@@ -43,7 +43,7 @@ void __cdecl d2_ShowCreditsScreen(void)
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, g_fb9070, 0x10);
 	d2_CenterWindow(win, 1);
-	io_AppendText(0x2004);
+	io_AppendText((char*) (0x2004));
 	(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow)->scroll = -g_fb9070;
 	i = 0;
 	d2_SuppressOverlay = 1;
@@ -116,7 +116,7 @@ void __cdecl d2_ShowCreditsScreen(void)
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, d2_ScreenHeight, 0x10);
 	d2_CenterWindow(win, 1);
-	io_AppendText(0x2004);
+	io_AppendText((char*) (0x2004));
 	*(int*) &(*(D2_WIN**)&d2_CurrentWindow)->pad3c[0x21c] = -d2_ScreenHeight;
 	i = 0;
 	d2_SuppressOverlay = 1;

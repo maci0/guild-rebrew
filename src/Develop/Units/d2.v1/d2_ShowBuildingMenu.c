@@ -54,7 +54,7 @@ void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl gm_GetBuildingTypeCategory(int);
 unsigned int __cdecl gm_CanBuildBuildingType(int, int);
@@ -121,7 +121,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 	*(int*) (i + 0x10162f4) = 0x18;
 	d2_CreateWindowScrollbar(0x20c, 0x168, d2_CurrentWindowId, d2_GetFormWindow(hwnd, 3), 0x5a, &ida, &idc, &idb);
 	d2_SetForm(hwnd, 1);
-	io_AppendText(0x17eb);
+	io_AppendText((char*) (0x17eb));
 	d2_SetForm(hwnd, 2);
 	count = 0;
 	flag = 0;

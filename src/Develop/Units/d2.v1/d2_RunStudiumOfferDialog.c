@@ -63,7 +63,7 @@ void __cdecl gm_CalcStudiumOffers(ENTITY_RECORD*, Share*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -89,7 +89,7 @@ int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 	dlg = d2_LoadForm(0, 0, s_6ace6c);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1a9d, (((unsigned char*) p)[9] != 0) + 0x1aa0, *p, 5);
+	io_AppendText((char*) (0x1a9d), (((unsigned char*) p)[9] != 0) + 0x1aa0, *p, 5);
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < 3; i++) {
 		ids[i] = d2_AddElementToWindow(0x14, i * 0x5a + 10, 0x4c6, d2_CurrentWindowId);
@@ -105,7 +105,7 @@ int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 		d2_ShowTxt(0xbe, i * 0x5a + 10 + 0x3c, text, d2_CurrentWindowId);
 	}
 	d2_SetForm(dlg, 3);
-	ids[3] = d2_GetWindowListItem(dlg, 3, io_AppendText(0x1ba8));
+	ids[3] = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1ba8)));
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;
 	result = 0;

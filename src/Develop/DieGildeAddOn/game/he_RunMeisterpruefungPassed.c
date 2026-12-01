@@ -20,7 +20,7 @@ void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl he_FreeAction(char*);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_CenterDialogWindows(int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl cm_RequestSetEntityLevel(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -73,7 +73,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		z = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 1);
-		io_AppendText(0x15c3, gm_ActiveTownIndex * 0x2f4 + (int) (int) &gm_CityDisplayNames, (int) (int) &g_7f4c00,
+		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) (int) &gm_CityDisplayNames, (int) (int) &g_7f4c00,
 			*(unsigned char*) (action + 0xb1) + y, (int) ((float) ((z - 1) * 0.5) + (3 * x + 0x155a)), x + 0x158a);
 		cm_RequestSetEntityLevel(*(int*) (ent + 4), *(unsigned char*) (action + 0xb1));
 		kind = *(char*) (ent + 2);

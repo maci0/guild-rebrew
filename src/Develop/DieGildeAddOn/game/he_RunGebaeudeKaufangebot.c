@@ -17,7 +17,7 @@ char* __cdecl gm_SearchTable67(int id);
 void __cdecl he_FreeAction(char* e);
 void __cdecl d2_CreateActionPopupSlot(char* e, int a, int b, char* tag, int c);
 void __cdecl d2_SetForm(int dlg, int page);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CompareGameTime(int* pos, int base);
 int __cdecl gm_CalculateGebaeudeValue(char* e, int n);
 char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
@@ -56,7 +56,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		if (type == 6 || type == 7) {
 			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
-			io_AppendText(0x17e8, *q, p, *(int*) (e + 0xb0));
+			io_AppendText((char*) (0x17e8), *q, p, *(int*) (e + 0xb0));
 			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 			return;
 		}

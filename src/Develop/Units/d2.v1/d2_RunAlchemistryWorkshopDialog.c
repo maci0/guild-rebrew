@@ -46,7 +46,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
@@ -95,10 +95,10 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	d2_SetForm(ids[0], 2);
 	ids[1] = d2_CurrentWindowId;
 	d2_SetForm(ids[0], 1);
-	io_AppendText(0x4039);
+	io_AppendText((char*) (0x4039));
 	if (data == 0) {
 		d2_SetForm(ids[0], 2);
-		io_AppendText(0x4051, 0x182);
+		io_AppendText((char*) (0x4051), 0x182);
 		do {
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
@@ -152,11 +152,11 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	d2_SetElementFont(ids[8], 0x54);
 	d2_DrawSegmentedBar(((D2_WIN*)d2_Windows)[ids[1]].width / 3 + 0xa, 0xc2, *((unsigned char*) src + 11), 0x4df);
 	d2_SetForm(ids[0], 3);
-	ids[3] = d2_GetWindowListItem(ids[0], 3, io_AppendText(0x4049));
+	ids[3] = d2_GetWindowListItem(ids[0], 3, io_AppendText((char*) (0x4049)));
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm(ids[0], 4);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		if (sel != 0) {
 			ids[9] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
@@ -181,7 +181,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 				return;
 			}
 			d2_SetForm(ids[0], 2);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
 			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
 			ids[2] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);

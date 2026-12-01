@@ -38,7 +38,7 @@ void __cdecl gm_GetEntityDate(char *, char *);
 int __cdecl gm_CalcPersonBirthDate(char *, char *);
 int __cdecl gm_AccumulateTyped2(char *);
 int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer();
 int __cdecl d2_ShowModalMessageBox(char *, int);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, char *, char *);
@@ -87,7 +87,7 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1f53, *person);
+	io_AppendText((char*) (0x1f53), *person);
 	d2_SetForm(h, 2);
 	gm_GetEntityDate((char *)person, (char *)&dt);
 	io_FormatTextBuffer(buf12, "*%i.%i.%i", dt.day, dt.month, dt.year);
@@ -263,7 +263,7 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 	}
 	if (read_only != 0) {
 		d2_SetForm(h, 4);
-		r5 = d2_GetWindowListItem(h, 4, io_AppendText(0x1f50, *person));
+		r5 = d2_GetWindowListItem(h, 4, io_AppendText((char*) (0x1f50), *person));
 	} else {
 		if ((*((char *)gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 9) == 0 &&
 		     *(int *)((char *)person + 0x60) == *(int *)(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 4)) ||
@@ -311,7 +311,7 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 		} else if (*(int *)(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 4) == *(int *)((char *)person + 4) &&
 		    gm_HasActiveMission(*(int *)((char *)person + 4)) != 0) {
 			d2_SetForm(h, 4);
-			r3 = d2_GetWindowListItem(h, 4, io_AppendText(0x1f49));
+			r3 = d2_GetWindowListItem(h, 4, io_AppendText((char*) (0x1f49)));
 		}
 	}
 label_2281:

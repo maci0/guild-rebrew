@@ -44,7 +44,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CheckActionBlocker(struct house*, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -84,12 +84,12 @@ int __cdecl d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	io_AppendText(0x40ce, 0x40cc);
+	io_AppendText((char*) (0x40ce), 0x40cc);
 	d2_SetForm(h, 2);
-	b4 = d2_GetWindowListItem(h, 2, io_AppendText(0x40cf, 4));
-	b6 = d2_GetWindowListItem(h, 2, io_AppendText(0x40d0, 6));
-	b8 = d2_GetWindowListItem(h, 2, io_AppendText(0x40d1, 8));
-	cancel = d2_GetWindowListItem(h, 2, io_AppendText(0x40d2));
+	b4 = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x40cf), 4));
+	b6 = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x40d0), 6));
+	b8 = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x40d1), 8));
+	cancel = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x40d2)));
 	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {

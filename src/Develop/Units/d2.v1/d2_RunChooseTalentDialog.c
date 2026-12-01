@@ -19,7 +19,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -59,18 +59,18 @@ int __cdecl d2_RunChooseTalentDialog(void)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	io_AppendText(0x1ae2);
+	io_AppendText((char*) (0x1ae2));
 	if (main_RunFrameLoop((void*) d2_RunChooseTalentDialog, 0x12d6) != 0) {
 		do {
 			if (io_RightButtonReleased != 0)
 				d2_DialogCloseRequested = 1;
 			if (v_first != 0) {
 				d2_SetForm(dlg, 1);
-				io_AppendText((int) s_6a3bcc);
+				io_AppendText((char*) ((int) s_6a3bcc));
 				i = 0;
 				y = 0x1c;
 				for (; i < 5; i++, y += 0x25) {
-					io_AppendText((int) s_6a3bc4, i + 0x16b7);
+					io_AppendText((char*) ((int) s_6a3bc4), i + 0x16b7);
 					d2_DrawSegmentedBar(0xd2, y, st[6 + i], 0x4d9);
 					id = d2_AddElementToWindow(*(int*) (d2_CurrentWindow + 0xc) - 0x2c, y, 0x519, d2_CurrentWindowId);
 					ids[2 * i] = id;
@@ -81,9 +81,9 @@ int __cdecl d2_RunChooseTalentDialog(void)
 					((D2_CONTROL_TL*) (d2_Controls))[id].value_05c = 1;
 					((D2_CONTROL_TL*) (d2_Controls))[id].flags_1d0 = 3;
 				}
-				io_AppendText(0x1ae3);
+				io_AppendText((char*) (0x1ae3));
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
-				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1ae4));
+				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ae4)));
 				for (i = 0; i < 5; i++) {
 					if (st[6 + i] > ((int*)0x7e1fd8)[i]) {
 						id = ids[2 * i];

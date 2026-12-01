@@ -28,7 +28,7 @@ int __cdecl d2_BuildPersonStatusDesc(void *);
 int __cdecl d2_DrawPersonCard(int, int, int, int, int *, int);
 void __cdecl d2_UpdateVoteTallyIcons(int, int, int);
 int __cdecl d3snd_QueueSoundIfAllowed(int, ...);
-int __cdecl io_AppendText(char *, ...);
+int __cdecl io_AppendText(char*, ...);
 unsigned int __cdecl cut_RandMod(unsigned int, ...);
 int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl cut_RunTurnRound(unsigned int *, void *);

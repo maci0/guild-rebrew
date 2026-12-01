@@ -40,7 +40,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
@@ -107,10 +107,10 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	d2_SetForm(win, 2);
 	wnd = d2_CurrentWindowId;
 	d2_SetForm(win, 1);
-	io_AppendText(0x404f);
+	io_AppendText((char*) (0x404f));
 	if (data == 0) {
 		d2_SetForm(win, 2);
-		io_AppendText(0x4051, 0x182);
+		io_AppendText((char*) (0x4051), 0x182);
 		do {
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
@@ -124,7 +124,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	btn0 = two[0];
 	btn1 = two[1];
 	d2_SetForm(win, 2);
-	io_AppendText(0x6811b0);
+	io_AppendText((char*) (0x6811b0));
 	list = d2_CreateRadioGroup(0);
 	count = 0;
 	ids = items;
@@ -151,7 +151,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm(win, 4);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		if (sel != 0) {
 			dlg = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
@@ -175,7 +175,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			owner = d2_RadioGroupItems[list].n;
 			d2_ClearRadioGroup(list);
 			d2_SetForm(win, 2);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			list = d2_CreateRadioGroup(0);
 			count = 0;
 			ids = items;

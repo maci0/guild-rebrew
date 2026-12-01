@@ -29,7 +29,7 @@ void __cdecl he_FreeAction(Panel* p);
 void __cdecl d2_CreateActionPopupSlot(Panel* p, int a1, int a2, char* fmt, int a4);
 void __cdecl d2_CenterDialogWindows(int dlg);
 void __cdecl d2_SetForm(int dlg, int a1);
-void __cdecl io_AppendText(int a0);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d3snd_QueueSound(int a0, int a1, char* fmt, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x00555a80 */
@@ -97,21 +97,21 @@ open:
 	}
 	d2_CenterDialogWindows(*(int*) (p->handle + 8));
 	d2_SetForm(*(int*) (p->handle + 8), 1);
-	io_AppendText(0x16c8);
+	io_AppendText((char*) (0x16c8));
 	v = p->base + (int) p->kind * 6 + 0x16c9;
-	io_AppendText(v);
+	io_AppendText((char*) (v));
 	d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftKurz", 0, 0x64);
 	d3snd_QueueSound(-8, 0, "_TALENT_MAIN", p->base + (int) p->kind * 6, 0xfa);
 	if (p->sub < 6) {
-		io_AppendText(p->sub + 0x16e6);
+		io_AppendText((char*) (p->sub + 0x16e6));
 		d3snd_QueueSound(-8, 0, "_TALENT_STUFE", p->sub - 1, 0x64);
 	} else {
-		io_AppendText((int) p->kind + 0x16ec);
+		io_AppendText((char*) ((int) p->kind + 0x16ec));
 		d3snd_QueueSound(-8, 0, "_TALENT_MAX", (int) p->kind, 0x64);
 	}
 	d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
 	d2_SetForm(*(int*) (p->handle + 8), 2);
-	io_AppendText(0x16f1);
+	io_AppendText((char*) (0x16f1));
 	p->state = 1;
 	return;
 update:

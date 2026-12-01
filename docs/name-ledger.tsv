@@ -5738,3 +5738,54 @@ GOLDTL.0x004e9580	amt_GetRankLimits	0	RENAMED+CLEANED	src/Develop/Unassigned/GOL
 2026-12-01	GOLDTL.0x00475320	fcn_00475320	d2_SwapWordBytesExceptLast	inferred	high	-	Native swaps adjacent bytes of first n-1 words; leaves last word.
 2026-12-01	GOLDTL.0x00477550	fcn_00477550	vfs_ResourceShutdownNoop	inferred	medium	-	Native vfs_ShutdownResources hook after surface release; bare ret.
 2026-12-01	GOLDTL.0x0043bc20	fcn_0043bc20	d3_ShutdownNoop	inferred	medium	-	Native d3_Shutdown cleanup hook after scene cache release; bare ret.
+2026-12-01	GOLDTL.0x00495950	fcn_00495950	am_InitDummyMethodsNoop	inferred	medium	-	RET; no xrefs; precedes four am dummy methods. Context inferred.
+2026-12-01	GOLDTL.0x00506f70	fcn_00506f70	gm_MapClassToBuildingCategory	inferred	medium	-	Switch 1..7 to category codes; beside class/building maps; no xrefs.
+2026-12-01	GOLDTL.0x00537200	fcn_00537200	main_InitFrameLoopNoop	inferred	low	-	RET; no xrefs; next to advance-dialog/frame-loop helpers; scope inferred.
+2026-12-01	GOLDTL.0x005a73f0	fcn_005a73f0	gm_InitGebaeudeVisitsNoop	inferred	low	-	RET; no xrefs; beside room/open/enter/visit helpers; scope inferred.
+2026-12-01	GOLDTL.0x00502fd0	fcn_00502fd0	gm_GetDefaultObjektResult	inferred	low	-	Returns zero; no xrefs; between Objekt free/allocate routines; scope inferred.
+2026-12-01	GOLDTL.0x0050e490	fcn_0050e490	gm_GetDefaultBuildingLookupResult	inferred	low	-	Returns zero; no xrefs; precedes guild/category/church lookups; scope inferred.
+2026-12-01	GOLDTL.0x0041e600	fcn_0041e600	main_InitVideoWindowNoop	inferred	low	-	RET; no xrefs; beside VideoWindowProc and movie lifecycle helpers; scope inferred.
+2026-12-01	GOLDTL.0x0041f620	fcn_0041f620	main_FinalizeVideoCloseNoop	inferred	low	-	RET; no xrefs; between CloseVideo and visibility helpers; scope inferred.
+2026-12-01	GOLDTL.0x0046b2a0	fcn_0046b2a0	d2_FinalizeElementLookupNoop	inferred	low	-	RET; no xrefs; between window hit tests and element destruction; scope inferred.
+2026-12-01	GOLDTL.0x00478cb0	fcn_00478cb0	d2_DrawAlternateScaledSpriteNoop	inferred	medium	-	Returns 1; scaled-shape alternate branch passes five draw args at 479d2a.
+2026-12-01	GOLDTL.0x0047a310	fcn_0047a310	d2_FinalizeAnimationSlotsNoop	inferred	low	-	RET; no xrefs; follows animation slot clearing before sprite blits; scope inferred.
+2026-12-01	GOLDTL.0x004f5cc0	fcn_004f5cc0	gm_CheckStraftatCategoryClass	inferred	low	-	True iff class=1 and high nibble<3; no xrefs; inside Straftat group; scope inferred.
+2026-12-01	GOLDTL.0x00511570	fcn_00511570	init_FinalizeBuildingSceneLoadNoop	inferred	low	-	RET; no xrefs; follows init_LoadGebaeudeScene before city initialization; scope inferred.
+2026-12-01	GOLDTL.0x00563b90	fcn_00563b90	he_FinalizeBuildingRepairNoop	inferred	low	-	RET; no xrefs; follows RunGebaeudeReparieren before upgrade actions; scope inferred.
+2026-12-01	GOLDTL.0x005c6e90	fcn_005c6e90	d2_FinalizeTrainingRowsNoop	inferred	low	-	RET; no xrefs; between UpdateTrainingRows and ShowTrainingDialog; scope inferred.
+2026-12-01	GOLDTL.0x005dfa30	fcn_005dfa30	gm_GetDefaultObjektActionResult	inferred	low	-	Returns 0; no xrefs; follows object action effect handlers; scope inferred.
+2026-12-01	GOLDTL.0x00438a60	fcn_00438a60	d3_GetLastSceneAuxiliaryStatistic	inferred	low	-	Reads saved render statistic copied by RenderScene; counter meaning unknown; no callers.
+2026-12-01	GOLDTL.0x004f4eb0	fcn_004f4eb0	gm_GetDefaultCrimeLoadResult	inferred	low	-	Native returns 0; no xrefs; after crime-record loading before reporting; scope inferred.
+2026-12-01	GOLDTL.0x004fc260	fcn_004fc260	gm_GetDefaultPopulationFactor	inferred	low	-	Loads float zero; no xrefs; among city population/economy factors; scope inferred.
+2026-12-01	GOLDTL.0x0057bb90	fcn_0057bb90	he_GetDefaultSpecialOfficeResult	inferred	low	-	Native returns 0; no xrefs; follows special-office runners; scope inferred.
+2026-12-01	GOLDTL.0x0057bbb0	fcn_0057bbb0	he_FinalizeSpecialOfficesNoop	inferred	low	-	RET; no xrefs; between special offices and Zigeuner registration; scope inferred.
+2026-12-01	GOLDTL.0x00477410	fcn_00477410	d2_FinalizeSurfaceClearNoop	inferred	low	-	RET; no xrefs; follows ClearSurfaceRect before render-target helpers; scope inferred.
+2026-12-01	GOLDTL.0x00477510	fcn_00477510	shp_AcceptRenderState	inferred	low	-	Returns 1; no xrefs; immediately before shp_InitRenderState; role inferred.
+2026-12-01	GOLDTL.0x005e6df0	fcn_005e6df0	d2_FinalizeCardGameFormNoop	inferred	low	-	RET; no xrefs; between DestroyCardGameForm and RunCardGameDialog; scope inferred.
+2026-12-01	GOLDTL.0x00506e10	fcn_00506e10	gm_GetDefaultStatRangeResult	inferred	medium	-	Native6B returns2; follows gm_IsInRange default2; no xrefs.
+2026-12-01	GOLDTL.0x0047de40	fcn_0047de40	gm_LeaveEntityStateUnchanged	inferred	medium	-	Native1B ret; no xrefs; between entity-state reset and AI planning.
+2026-12-01	GOLDTL.0x005095c0	fcn_005095c0	gm_GetDefaultEntityResult	inferred	medium	-	Native6B returns1; no users; adjacent dynasty lookup/child-count helpers.
+2026-12-01	GOLDTL.0x005492d0	fcn_005492d0	he_LeaveActionStateUnchanged	inferred	medium	-	Native1B ret; no refs; adjacent he action restart/abort helpers.
+2026-12-01	GOLDTL.0x00427060	fcn_00427060	evt_GetDefaultParseResult	inferred	medium	-	Native3B returns0; no refs; between evt_ProcessString/evt_ParseWhile.
+2026-12-01	GOLDTL.0x0050b700	fcn_0050b700	gm_ClearRecordState	inferred	medium	-	Native15B clears byte and two DWORDs; no refs; game value utilities.
+2026-12-01	GOLDTL.0x005b44f0	fcn_005b44f0	d2_LeaveDebugCountersUnchanged	inferred	medium	-	Native1B ret; no refs; between action counter and debug-count window.
+2026-12-01	GOLDTL.0x00403870	fcn_00403870	ch_LeaveLowPolyUnchanged	inferred	medium	-	Native3B returns0; low-poly setup calls it before ch_Updatelowpoly.
+2026-12-01	GOLDTL.0x0041e610	fcn_0041e610	main_LeaveMovieStateUnchanged	inferred	medium	-	Native1B ret; no refs; movie unit immediately before COM initializer.
+2026-12-01	GOLDTL.0x00449120	fcn_00449120	d3_GetDefaultCameraInputResult	inferred	medium	-	Native3B returns0; no refs; immediately before free-camera input update.
+2026-12-01	GOLDTL.0x004774c0	fcn_004774c0	d2_LeaveRenderSurfaceUnchanged	inferred	medium	-	Native1B ret; no refs; follows render-to-surface lost/reset helpers.
+2026-12-01	GOLDTL.0x0047a300	fcn_0047a300	d2_LeaveAnimationSlotsUnchanged	inferred	medium	-	Native1B ret; no refs; follows d2_ClearAllAnimationSlots.
+2026-12-01	GOLDTL.0x004ee050	fcn_004ee050	ahm_GetDrawSlotCount	inferred	high	-	Native returns3; adjacent ahm_GetDrawSlot bounds index at3 over draw array.
+2026-12-01	GOLDTL.0x0050ccd0	fcn_0050ccd0	gm_GetDefaultStockResult	inferred	medium	-	Native6B returns12; no refs; game stock/value utility context.
+2026-12-01	GOLDTL.0x00525e81	fcn_00525e81	main_ReturnFromDebugBreak	inferred	medium	-	Native ret immediately after aligned INT3; before frame profiling; no refs.
+2026-12-01	GOLDTL.0x00563ba0	fcn_00563ba0	he_LeaveBuildingActionUnchanged	inferred	medium	-	Native1B ret; no refs; between building repair and upgrade action code.
+2026-12-01	GOLDTL.0x005cff10	fcn_005cff10	d2_ReturnEmptyLawTargetSelection	inferred	high	-	Native3B returns0; category branch of d2_DispatchLawTargetDialog.
+2026-12-01	GOLDTL.0x00436fb0	fcn_00436fb0	d3_GetDefaultRenderResult	inferred	medium	-	Native3B AL=1; no refs; beside fog state and renderer shutdown helpers.
+2026-12-01	GOLDTL.0x004f4ec0	fcn_004f4ec0	gm_GetDefaultCrimeResult	inferred	medium	-	Native3B returns0; no refs; beside crime report chance/record routines.
+2026-12-01	GOLDTL.0x004fc270	fcn_004fc270	gm_GetDefaultPopulationDelta	inferred	medium	-	Native7B returns float0; no refs; between city population/difference helpers.
+2026-12-01	GOLDTL.0x0057bba0	fcn_0057bba0	he_LeaveZigeunerStateUnchanged	inferred	medium	-	Native1B ret; no refs; near he_RegisterZigeunerHandlers.
+2026-12-01	GOLDTL.0x005e0060	fcn_005e0060	ls_FindEmptySavegameSlot	inferred	medium	-	Native43B scans records from index2 for -1; beside save-slot assign/list.
+2026-12-01	GOLDTL.0x004774d0	fcn_004774d0	d2_LeaveSpriteStateUnchanged	inferred	medium	-	Native1B ret; no refs; immediately before last-sprite-size reset group.
+2026-12-01	GOLDTL.0x005bebc0	fcn_005bebc0	d2_ResetAuxiliaryDialogSlots	inferred	medium	-	Native29B resets16 records with0/-1 sentinels; beside modal/talent UI.
+2026-12-01	GOLDTL.0x00479f20	fcn_00479f20	shp_SuppressBankEntryDraw	inferred	medium	-	Native77B forces kind3 around blit; d2_BlitShape handles only0/1/2.
+2026-12-01	GOLDTL.0x00444180	fcn_00444180	d3_LeaveSceneCamerasUnchanged	inferred	medium	-	Native1B ret; no refs; between camera creation and frame/camera render.
+2026-12-01	GOLDTL.0x00438a30	fcn_00438a30	d3_GetAuxiliaryFrameStatistic	inferred	medium	-	Native6B reads integer reset per frame by d3_RenderScene; no getter users.

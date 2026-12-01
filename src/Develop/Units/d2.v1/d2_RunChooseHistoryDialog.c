@@ -2,7 +2,7 @@ extern int __cdecl d2_LoadForm(int a, int b, const char *name);
 extern void __cdecl d2_CenterDialogWindows(int obj);
 extern void __cdecl d2_SetForm(int obj, int a);
 extern int __cdecl main_GetLanguage(void);
-extern int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(int obj, int a, int b);
 extern int __cdecl d2_CreateRadioGroup(int a, int b, int c, int d);
 extern void __cdecl d2_SelectRadioGroup(int obj, int a);
@@ -59,12 +59,12 @@ int __cdecl d2_RunChooseHistoryDialog(void)
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	if (main_GetLanguage()) {
-		v4 = io_AppendText(0x1ac0, 0x1ac2, 0x1ac4, 0x1ac2, 0x1ac4, 1);
+		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac4, 0x1ac2, 0x1ac4, 1);
 		firstOption = d2_GetWindowListItem(obj, 0, v4);
 		lastOption = d2_GetWindowListItem(obj, 0, v4 + 1);
 		dlg = d2_CreateRadioGroup(3, firstOption, lastOption, d2_GetWindowListItem(obj, 0, v4 + 2));
 	} else {
-		v4 = io_AppendText(0x1ac0, 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3,
+		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3,
 		    0x1ac4, 1);
 		firstOption = d2_GetWindowListItem(obj, 0, v4);
 		v12 = d2_GetWindowListItem(obj, 0, v4 + 1);

@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x00506f70 */
-int __cdecl fcn_00506f70(int k)
+int __cdecl gm_MapClassToBuildingCategory(int k)
 {
 	switch (k) {
 	case 1:

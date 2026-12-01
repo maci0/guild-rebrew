@@ -120,7 +120,7 @@ void* __cdecl d2_LoadForm(short a, short b, char* name);
 void __cdecl d2_SetForm(int dlg, int stage);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
 void __cdecl d2_CreateGuiWindow(int a, int b, int c, int d, int e);
-int __cdecl io_AppendText(void* id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void* fn, int message);
 void __cdecl d2_DestroyForm(int handle);
 /* inferred: two-argument form from fcn_005a4bb0 */

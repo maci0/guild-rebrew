@@ -40,7 +40,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl gm_ExecZunftAufruhr(ZUNFT_ENTITY_VIEW*, ZUNFT_LEVEL2_REQUEST*);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -67,14 +67,14 @@ int __cdecl d2_RunZunftLevel2Dialog(int unused, char* target)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	io_AppendText(0x165f);
+	io_AppendText((char*) (0x165f));
 	d2_SetForm(h, 2);
 	if ((*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender) == 0) {
 		name = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x253;
 	} else {
 		name = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x27b;
 	}
-	t = io_AppendText(0x1660, name, 5, cost, *(unsigned short*) (target + 0x27), target);
+	t = io_AppendText((char*) (0x1660), name, 5, cost, *(unsigned short*) (target + 0x27), target);
 	w1 = d2_GetWindowListItem(h, 2, t);
 	w2 = d2_GetWindowListItem(h, 2, t + 1);
 	d2_DialogButtonAction = -1;

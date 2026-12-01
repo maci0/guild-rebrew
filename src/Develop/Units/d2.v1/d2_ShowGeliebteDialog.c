@@ -25,7 +25,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 char *__cdecl he_StartHandlungSearch(int, int, int);
 char *__cdecl he_fn_Handlung(void);
@@ -76,9 +76,9 @@ void __cdecl d2_ShowGeliebteDialog(char *building)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
 	if (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 == 0) {
-		item = d2_GetWindowListItem(dlg, 2, io_AppendText(0x1a50));
+		item = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a50)));
 	} else {
-		item = d2_GetWindowListItem(dlg, 2, io_AppendText(0x1a51));
+		item = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a51)));
 	}
 	d2_DialogButtonAction = -1;
 	do {
@@ -103,13 +103,13 @@ void __cdecl d2_ShowGeliebteDialog(char *building)
 		d2_SetForm(dlg, 1);
 		io_AppendText("$C");
 		io_AppendText("$Z$[%s$]$N", 0x1a4e);
-		io_AppendText(0x1a4f);
+		io_AppendText((char*) (0x1a4f));
 		for (i = 0; i < 4; i++) {
 			ent = gm_LookupEntityRecordById(ids[i]);
 			if (ent == 0) {
 				break;
 			}
-			buttons[i] = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1a52, *(unsigned short *) ent));
+			buttons[i] = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1a52), *(unsigned short *) ent));
 			d2_SetElementEnabled(buttons[i], avail[i]);
 		}
 		if (n >= 4) {

@@ -24,7 +24,7 @@ int __cdecl d2_GetControlValue(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
@@ -90,19 +90,19 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1986);
+	io_AppendText((char*) (0x1986));
 	if (!ok) {
-		io_AppendText(0x1987, gm_LocalPlayerSlot,
+		io_AppendText((char*) (0x1987), gm_LocalPlayerSlot,
 			*(unsigned short*) (g_8680b4 + (unsigned char) gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 	} else {
-		c = io_AppendText(0x1988, gm_LocalPlayerSlot, *(unsigned short*) (gebaeude + 0x27), 0x48c,
+		c = io_AppendText((char*) (0x1988), gm_LocalPlayerSlot, *(unsigned short*) (gebaeude + 0x27), 0x48c,
 			*(unsigned short*) (g_8680b4 + (unsigned char) gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 		d2_ClampAmountToRange(cnt, v, 0x20, &b);
 		c = d2_GetWindowListItem(dlg, 1, c);
 		d2_CreateGuiWindow(c, gm_AmountToUnits(cnt, gm_ActiveTownIndex), gm_AmountToUnits(b, gm_ActiveTownIndex),
 			gm_AmountToUnits(cnt, gm_ActiveTownIndex));
 		d2_SetForm(dlg, 2);
-		n = io_AppendText(0x1989);
+		n = io_AppendText((char*) (0x1989));
 		a = d2_GetWindowListItem(dlg, 2, n);
 		b = d2_GetWindowListItem(dlg, 2, n + 1);
 	}

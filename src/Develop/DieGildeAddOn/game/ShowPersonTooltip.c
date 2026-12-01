@@ -14,7 +14,7 @@ struct sel {
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(struct sel*);
 float __cdecl gm_GetEntityAge(unsigned short);
 int __cdecl gm_GetOppositeStatIndex(int);
@@ -54,11 +54,11 @@ void __cdecl ShowPersonTooltip(char* w)
 	}
 	d2_SetForm(0, 2);
 	if (w[2] != 0x14) {
-		io_AppendText(0x2b, (int) gm_GetEntityAge(*(unsigned short*) w));
+		io_AppendText((char*) (0x2b), (int) gm_GetEntityAge(*(unsigned short*) w));
 	}
-	io_AppendText(0x2c, (w[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (w + 0x164),
+	io_AppendText((char*) (0x2c), (w[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (w + 0x164),
 	    gm_GetOppositeStatIndex(*(unsigned char*) (w + 0x164)));
-	io_AppendText(0x2d);
+	io_AppendText((char*) (0x2d));
 	if (w[0x166] == 0 && w[0x169] == 0) {
 		io_AppendText("$3>%s$A", 0x253);
 	} else {
@@ -69,12 +69,12 @@ void __cdecl ShowPersonTooltip(char* w)
 			io_AppendText("$3>%s$A", (w[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (w + 0x169));
 		}
 	}
-	io_AppendText(0x37, (w[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (w + 0xd));
-	io_AppendText(0x2e, gm_CalcPersonWealth(*(unsigned short*) w));
-	io_AppendText(0x2f);
+	io_AppendText((char*) (0x37), (w[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (w + 0xd));
+	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(*(unsigned short*) w));
+	io_AppendText((char*) (0x2f));
 	q = gm_LookupEntityRecordById(*(int*) (w + 0x5c));
 	if (q != 0 && *(unsigned char*) (q + 8) > 0) {
-		io_AppendText(0x30, *(unsigned short*) q);
+		io_AppendText((char*) (0x30), *(unsigned short*) q);
 	} else {
 		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
 			if (*(int*) (e + 0xac) == *(int*) (w + 4)) {
@@ -82,14 +82,14 @@ void __cdecl ShowPersonTooltip(char* w)
 			}
 		}
 		if (e != 0 && (q = gm_LookupEntityRecordById(*(int*) (e + 0xb0))) != 0) {
-			io_AppendText(0x31, *(unsigned short*) q);
+			io_AppendText((char*) (0x31), *(unsigned short*) q);
 		} else {
-			io_AppendText(0x32);
+			io_AppendText((char*) (0x32));
 		}
 	}
-	io_AppendText(0x33, *(unsigned char*) (w + 0xc) + 0x486);
+	io_AppendText((char*) (0x33), *(unsigned char*) (w + 0xc) + 0x486);
 	any = 0;
-	io_AppendText(0x34);
+	io_AppendText((char*) (0x34));
 	for (i = 0; i < 5; i++) {
 		q = gm_LookupEntityRecordById(((int*) (w + 0x68))[i]);
 		if (q != 0) {

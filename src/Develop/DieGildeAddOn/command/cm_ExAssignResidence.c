@@ -18,6 +18,10 @@ char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 
 
+#if defined(REBREW_GOLD)
+#define lpGebaeudePROT (*(unsigned char**)0x007e3f30)
+#endif
+
 /* ADDRESS: GOLDTL 0x004cb6f0 */
 /* ADDRESS: GOLDDE 0x004b8ed0 */
 int __cdecl cm_ExAssignResidence(char* a1, char* out)

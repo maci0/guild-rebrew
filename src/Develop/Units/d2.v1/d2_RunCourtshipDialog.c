@@ -6,7 +6,7 @@ char* __cdecl he_StartHandlungSearch(int n, ...);
 char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int a1);
 char* __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-char* __cdecl io_AppendText(int fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_LoadForm(int a, int b, char* name);
 int __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetOverlayAnimation(int, int);
@@ -97,17 +97,17 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1cf3);
+	io_AppendText((char*) (0x1cf3));
 	if (mode == 2) {
 		p = gm_LookupEntityRecordById(id);
 		d = (char) *(e + 0xb9);
 		d -= (char) *(e + 0xb8);
 		d = d < 0 ? 0 : d;
-		io_AppendText(0x1ce7, *(unsigned short*) entity, *(unsigned short*) p, d, 0x5d);
+		io_AppendText((char*) (0x1ce7), *(unsigned short*) entity, *(unsigned short*) p, d, 0x5d);
 	} else if (mode == 3) {
 		p = gm_LookupEntityRecordById(id);
-		io_AppendText(0x1ce3);
-		io_AppendText(0x1d31, *(unsigned short*) p);
+		io_AppendText((char*) (0x1ce3));
+		io_AppendText((char*) (0x1d31), *(unsigned short*) p);
 	} else if (mode == 4) {
 		p = gm_LookupEntityRecordById(id);
 		lv[0] = *(int*) (e + 0xc0);
@@ -121,14 +121,14 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 		}
 		d = (char) *(e + 0xb9);
 		d -= (char) *(e + 0xb8);
-		io_AppendText(0x1cf4, *(unsigned short*) p, 0x5d, d, 0x5d);
+		io_AppendText((char*) (0x1cf4), *(unsigned short*) p, 0x5d, d, 0x5d);
 		ids[0] = d2_GetWindowListItem((char*) h, 1,
-		                      (char*) io_AppendText(0x1cf5, lv[3] + 0x1d11, lv[0]));
+		                      (char*) io_AppendText((char*) (0x1cf5), lv[3] + 0x1d11, lv[0]));
 		ids[1] = d2_GetWindowListItem((char*) h, 1,
-		                      (char*) io_AppendText(0x1cf6, lv[4] + 0x1d11, lv[1]));
+		                      (char*) io_AppendText((char*) (0x1cf6), lv[4] + 0x1d11, lv[1]));
 		ids[2] = d2_GetWindowListItem((char*) h, 1,
-		                      (char*) io_AppendText(0x1cf7, lv[5] + 0x1d11, lv[2]));
-		ids[3] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText(0x1cf8));
+		                      (char*) io_AppendText((char*) (0x1cf7), lv[5] + 0x1d11, lv[2]));
+		ids[3] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf8)));
 	}
 	d2_DialogButtonAction = -1;
 	do {

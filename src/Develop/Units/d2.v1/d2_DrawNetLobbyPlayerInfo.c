@@ -20,7 +20,7 @@ extern char g_779c82[];
 
 int __cdecl d3_GetSceneEntry(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
 int __cdecl fcn_0064d41a(char*, char*, ...);
@@ -41,7 +41,7 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 	if (rec != 0)
 		g_779c6c = *(int*) (rec + 0xc);
 	d2_SetForm(d2_NetLobbyForm, 3);
-	io_AppendText((int) str_dollar_C);
+	io_AppendText((char*) ((int) str_dollar_C));
 	i = *(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)].width + 0xf;
 	if (!g_779c70) {
 		v = txt_MaleTitleFirst;

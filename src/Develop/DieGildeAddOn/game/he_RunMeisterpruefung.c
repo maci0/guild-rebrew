@@ -15,7 +15,7 @@ void __cdecl he_RemoveAction0x92Favor(char* a);
 void __cdecl d2_CenterDialogWindows(int id);
 void __cdecl d2_SetForm(int a, int b);
 void __cdecl d3snd_QueueSound(int a, int b, char* c, int d, int e);
-int __cdecl io_AppendText(int a, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CompareGameTime(void* a, void* b);
 
 /* ADDRESS: GOLDTL 0x0057b1f0 */
@@ -65,8 +65,8 @@ void __cdecl he_RunMeisterpruefung(char* a)
 	}
 	d2_CenterDialogWindows(*(int*) (*(int*) (a + 0x74) + 8));
 	d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
-	io_AppendText((int) &str_dollar_C);
-	io_AppendText(0x411c, *(int*) (a + 0xb8));
+	io_AppendText((char*) ((int) &str_dollar_C));
+	io_AppendText((char*) (0x411c), *(int*) (a + 0xb8));
 	d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
 	*(int*) (a + 0x70) = 1;
 	}

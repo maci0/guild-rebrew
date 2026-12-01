@@ -6,7 +6,7 @@ extern char io_LastKeyScancode;
 
 
 int __cdecl d2_CreateWindow(int, int, int, int, int);
-int __cdecl io_AppendText(char*);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl main_RunFrameLoop(void*, int);

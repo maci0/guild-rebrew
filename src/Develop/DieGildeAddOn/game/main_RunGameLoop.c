@@ -92,7 +92,7 @@ int __cdecl d2_ShowModalMessageBox(void*, int);
 void __cdecl d2_RenderAndPresentFrame(void);
 int __cdecl d2_LoadForm(int, int, const char*);
 void __cdecl d2_CenterDialogWindows(int);
-int __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl nt_InitBroadcastSocket(int);
@@ -235,7 +235,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			}
 			h = d2_LoadForm(0, 0, g_68d714);
 			d2_CenterDialogWindows(h);
-			io_AppendText(0x3ff6);
+			io_AppendText((char*) (0x3ff6));
 			main_RunFrameLoop(0, 0x24087);
 			proc = GetProcAddress((void*) g_7e2500, g_6a44f4);
 			if (proc == 0) {

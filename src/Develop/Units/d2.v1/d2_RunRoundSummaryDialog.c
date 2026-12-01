@@ -23,7 +23,7 @@ extern char gm_GameTime[];
 extern char gm_EntitySlotTable[];
 extern double dbl_0_01;
 
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 int __cdecl main_RunFrameLoop(int, int);
@@ -124,86 +124,86 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	}
 	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, "BLACK", 0x1e, 10);
 	d2_SetForm(dlg, 2);
-	io_AppendText(0x7d);
+	io_AppendText((char*) (0x7d));
 	gm_PackGameTime((void*) (char*) gm_GameTime, stamp);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x2007);
+	io_AppendText((char*) (0x2007));
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 	runningTotal = *(int*) (k + 0x7f4e3c);
 	c1fc = runningTotal - *(int*) (k + 0x7f4e38);
 	if (runningTotal != 0) {
-		io_AppendText(0x2008, runningTotal);
+		io_AppendText((char*) (0x2008), runningTotal);
 	}
 	runningTotal = *(int*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + 0x7f4e38);
 	if (runningTotal != 0) {
-		io_AppendText(0x2009, runningTotal);
+		io_AppendText((char*) (0x2009), runningTotal);
 	}
 	runningTotal = c1fc;
 	if (*(int*) (sel + 0x40) != 0) {
-		io_AppendText(0x2014, *(int*) (sel + 0x40));
+		io_AppendText((char*) (0x2014), *(int*) (sel + 0x40));
 		b200 = *(int*) (sel + 0x40);
 		runningTotal = c1fc - b200;
 	}
 	if (*(int*) (sel + 0x44) != 0) {
-		io_AppendText(0x2016, *(int*) (sel + 0x44));
+		io_AppendText((char*) (0x2016), *(int*) (sel + 0x44));
 		runningTotal -= *(int*) (sel + 0x44);
 		b200 += *(int*) (sel + 0x44);
 	}
 	if (*(int*) (sel + 0x48) != 0) {
-		io_AppendText(0x201b, *(int*) (sel + 0x48));
+		io_AppendText((char*) (0x201b), *(int*) (sel + 0x48));
 		runningTotal -= *(int*) (sel + 0x48);
 		b200 += *(int*) (sel + 0x48);
 	}
 	if (*(int*) (sel + 0x4c) != 0) {
-		io_AppendText(0x201a, *(int*) (sel + 0x4c));
+		io_AppendText((char*) (0x201a), *(int*) (sel + 0x4c));
 		runningTotal -= *(int*) (sel + 0x4c);
 		b200 += *(int*) (sel + 0x4c);
 	}
 	if (*(int*) (sel + 0x54) != 0) {
-		io_AppendText(0x2015, *(int*) (sel + 0x54));
+		io_AppendText((char*) (0x2015), *(int*) (sel + 0x54));
 		runningTotal -= *(int*) (sel + 0x54);
 		b200 += *(int*) (sel + 0x54);
 	}
 	if (*(int*) (sel + 0x28) != 0) {
-		io_AppendText(0x201c, *(int*) (sel + 0x28));
+		io_AppendText((char*) (0x201c), *(int*) (sel + 0x28));
 		runningTotal -= *(int*) (sel + 0x28);
 		b200 += *(int*) (sel + 0x28);
 	}
 	if (*(int*) (sel + 0x14) != 0) {
-		io_AppendText(0x200d, *(int*) (sel + 0x14));
+		io_AppendText((char*) (0x200d), *(int*) (sel + 0x14));
 		runningTotal += *(int*) (sel + 0x14);
 		c1fc += *(int*) (sel + 0x14);
 	}
 	if (*(int*) (sel + 0x18) != 0) {
-		io_AppendText(0x200c, *(int*) (sel + 0x18));
+		io_AppendText((char*) (0x200c), *(int*) (sel + 0x18));
 		runningTotal += *(int*) (sel + 0x18);
 		c1fc += *(int*) (sel + 0x18);
 	}
 	if (*(int*) (sel + 0x1c) != 0) {
-		io_AppendText(0x200b, *(int*) (sel + 0x1c));
+		io_AppendText((char*) (0x200b), *(int*) (sel + 0x1c));
 		runningTotal += *(int*) (sel + 0x1c);
 		c1fc += *(int*) (sel + 0x1c);
 	}
 	if (*(int*) (sel + 0x20) != 0) {
-		io_AppendText(0x2010, *(int*) (sel + 0x20));
+		io_AppendText((char*) (0x2010), *(int*) (sel + 0x20));
 		runningTotal += *(int*) (sel + 0x20);
 		c1fc += *(int*) (sel + 0x20);
 	}
 	if (*(int*) (sel + 0x50) != 0) {
-		io_AppendText(0x201d, *(int*) (sel + 0x50));
+		io_AppendText((char*) (0x201d), *(int*) (sel + 0x50));
 		runningTotal -= *(int*) (sel + 0x50);
 		b200 += *(int*) (sel + 0x50);
 	}
 	if (runningTotal == 0) {
-		io_AppendText(0x201e);
+		io_AppendText((char*) (0x201e));
 	} else {
-		io_AppendText(0x204c, runningTotal);
+		io_AppendText((char*) (0x204c), runningTotal);
 	}
 	d2_SetForm(dlg, 3);
 	*(int*) ((char*) d2_CurrentWindow + 0x28c) = 0x55;
-	io_AppendText(0x2005);
+	io_AppendText((char*) (0x2005));
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x68112c);
+	io_AppendText((char*) (0x68112c));
 	ent = (char*) fcn_00503fe0(1, 6);
 	while (ent != 0) {
 		if (*(short*) (ent + 0x27) == (short) (((unsigned short)gm_LocalPlayerSlot) & 0xffff) ||
@@ -232,7 +232,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 			i++;
 		} while (i < n);
 		if (k != 0) {
-			io_AppendText(0x2048, k);
+			io_AppendText((char*) (0x2048), k);
 		}
 	}
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
@@ -242,11 +242,11 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		h1f0 = (-(*(char*) (k + 0x7f4ca9) != 0) & 0x28) + 0x253;
 		b = *(unsigned char*) (k + 0x7f4e06);
 		if (b != 0) {
-			io_AppendText(0x2049, (int) b + h1f0, v1d0[1]);
+			io_AppendText((char*) (0x2049), (int) b + h1f0, v1d0[1]);
 		}
 		b = *(unsigned char*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + 0x7f4e09);
 		if (b != 0) {
-			io_AppendText(0x2049, (int) b + h1f0, v1d0[2]);
+			io_AppendText((char*) (0x2049), (int) b + h1f0, v1d0[2]);
 		}
 		d1f8 += v1d0[1] + v1d0[2];
 		c1fc += v1d0[1] + v1d0[2];
@@ -259,7 +259,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 			if (revenue.names[i] == 0) {
 				break;
 			}
-			io_AppendText(0x6a4340, (unsigned char) revenue.names[i] + 0x1f64,
+			io_AppendText((char*) (0x6a4340), (unsigned char) revenue.names[i] + 0x1f64,
 				revenue.vals2[i], revenue.vals[i]);
 			b200 += revenue.vals[i];
 			d1f8 -= revenue.vals[i];
@@ -269,7 +269,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		} while (i < 6);
 	}
 	if (e1ec != 0) {
-		io_AppendText(0x204a, e1ec);
+		io_AppendText((char*) (0x204a), e1ec);
 	}
 	n = he_GetActiveKrediteByBorrower(((unsigned short)gm_LocalPlayerSlot) & 0xffff, 0, v1d0);
 	runningTotal = 0;
@@ -285,17 +285,17 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		} while (i < n);
 	}
 	if (b200 != 0 && runningTotal != 0) {
-		io_AppendText(0x204b, runningTotal);
+		io_AppendText((char*) (0x204b), runningTotal);
 	}
-	io_AppendText(0x204c, d1f8);
+	io_AppendText((char*) (0x204c), d1f8);
 	c1fc -= b200;
 	if (c1fc > 0) {
-		io_AppendText(0x204d, c1fc);
+		io_AppendText((char*) (0x204d), c1fc);
 	} else if (c1fc < 0) {
-		io_AppendText(0x204e, c1fc);
+		io_AppendText((char*) (0x204e), c1fc);
 	}
 	n = fcn_0050d2a0((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
-	io_AppendText(0x2029, ((n - f1e8) - e1ec) - runningTotal);
+	io_AppendText((char*) (0x2029), ((n - f1e8) - e1ec) - runningTotal);
 	d2_ToggleActionPopupBar(0xffff);
 	d2_ClearSurface(d2_ScreenSurface);
 	d2_SetBackdropResource(0x79d);
@@ -307,7 +307,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	d2_SetForm(dlg, 1);
 	k = d2_CurrentWindowId;
 	d2_SetForm(dlg, 2);
-	io_AppendText(0x7d);
+	io_AppendText((char*) (0x7d));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, k, 0x767);
 	*(int*) (k * 0x3cc + 0x10161b4) = 0x18;
 	sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);

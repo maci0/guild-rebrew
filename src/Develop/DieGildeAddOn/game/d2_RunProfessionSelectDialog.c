@@ -9,7 +9,7 @@ void __cdecl d2_DispatchTutorialInput(int, char*, int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckStatLevel(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
@@ -60,7 +60,7 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
     colW = (*(int*) (d2_CurrentWindowId * 0x3cc + 0x1015f4c) - 0x40) / 5;
     rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + 0x1015f50) - 0x84) / 3;
     padOrProf = (colW - *(short*) ((int) d2_FileObjTable + 0x1d978)) / 2;
-    io_AppendText(0x1d36);
+    io_AppendText((char*) (0x1d36));
     iconPtr = (unsigned int*) g_14a5adc;
     textBase = *(char*) ((char*) ent + 9) ? 0x18f : 0x130;
     idx = 0;

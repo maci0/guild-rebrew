@@ -17,7 +17,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_CheckEntityStock(char*, int, int);
 int __cdecl cm_BeginPacketFieldDelta(char*, int);
@@ -76,13 +76,13 @@ void __cdecl d2_RunAblassDialog(char* churchBuilding)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1960);
+	io_AppendText((char*) (0x1960));
 	if (cost > 0) {
-		io_AppendText(0x1962, count, cost);
+		io_AppendText((char*) (0x1962), count, cost);
 		d2_SetForm(dlg, 2);
-		item = d2_GetWindowListItem(dlg, 2, io_AppendText(0x1963));
+		item = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1963)));
 	} else {
-		io_AppendText(0x1961, gm_LocalPlayerSlot);
+		io_AppendText((char*) (0x1961), gm_LocalPlayerSlot);
 	}
 	d2_DialogButtonAction = -1;
 	changed = 0;

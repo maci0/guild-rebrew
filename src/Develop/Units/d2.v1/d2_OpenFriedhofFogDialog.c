@@ -12,7 +12,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 void __cdecl d2_SetValueGaugeFlags(int, int);
@@ -94,7 +94,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_SetForm(dialogId, 0);
 	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
 	d2_SetForm(dialogId, 1);
-	io_AppendText(0x40b7, 0x40b6, *(unsigned short*) (rec + 0x27), rec);
+	io_AppendText((char*) (0x40b7), 0x40b6, *(unsigned short*) (rec + 0x27), rec);
 	firstControl = d2_AddWindowValueGauge(100, 0xa0, 200, 0, 2, 0x7b, 0x82,
 	                  *(int*) &d2_CurrentWindowId);
 	d2_CreateGuiWindow(firstControl, 0, 2, 0);
@@ -110,16 +110,16 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) 0x14b5630, *(int*) 0x14b5634,
 	             *(int*) 0x14b5638);
 	d2_SetForm(dialogId, 2);
-	v30 = io_AppendText(0x40be);
+	v30 = io_AppendText((char*) (0x40be));
 	v27 = d2_GetWindowListItem(dialogId, 2, v30);
 	v30 = d2_GetWindowListItem(dialogId, 2, v30 + 1);
 	d2_DialogButtonAction = -1;
 	do {
 		d2_SetForm(dialogId, 3);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		v6 = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
-		io_AppendText(0x40b9);
-		io_AppendText(0x40ba, v6);
+		io_AppendText((char*) (0x40b9));
+		io_AppendText((char*) (0x40ba), v6);
 		if (io_RightButtonReleased) {
 			goto label_58df76;
 		}

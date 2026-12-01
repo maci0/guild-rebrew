@@ -69,7 +69,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitGraveyardSelectionList(char*, SelDlg*);
 void __cdecl d2_PopulateBuildingSlotList(char*, DialogState*, unsigned int);
 void __cdecl d2_PopulateHireCandidateRows(unsigned int, unsigned int*, int, int);
@@ -110,7 +110,7 @@ void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, in
 	d2_SetForm(st.handle, 1);
 	st.filter = d2_CurrentWindowId;
 
-	io_AppendText((int) str_CZ_s, titleId);
+	io_AppendText((char*) ((int) str_CZ_s), titleId);
 	d2_SetForm(st.handle, 2);
 	st.slot = d2_CurrentWindowId;
 	d2_SetForm(st.handle, 3);

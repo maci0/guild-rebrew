@@ -22,7 +22,7 @@ int __cdecl gm_SearchTable67(int);
 char* __cdecl gm_FindBuildingTreasury(char*);
 int __cdecl gm_GetEntityTableEntry(char*);
 int __cdecl gm_CalculateGebaeudeValue(char*, int);
-int __cdecl io_AppendText(int, char*, int, int, int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckEntityStock(char*, int, char);
 int __cdecl d2_CheckFundsAndNotify(char*, int, int, char);
 int __cdecl d2_ShowModalMessageBox(char*, int);
@@ -71,7 +71,7 @@ void __cdecl d2_ShowRenovationDialog(char* e)
 	a = (int) (n * x);
 	b = (int) (n * x * 0.5);
 	c = (int) (n * x * 0.25);
-	h = io_AppendText(0x17c8, e, c, b, a);
+	h = io_AppendText((char*) (0x17c8), e, c, b, a);
 	h0 = d2_GetWindowListItem(win, 2, h);
 	h1 = d2_GetWindowListItem(win, 2, h + 1);
 	h2 = d2_GetWindowListItem(win, 2, h + 2);

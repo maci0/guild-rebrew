@@ -48,7 +48,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl cm_SendCopyEntityData(struct msg*);
@@ -75,8 +75,8 @@ void __cdecl d2_OpenBlutracheDialog(char* e)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText((int) s_6811b0);
-	io_AppendText(0x41e7, 0x41e6, 0xed6);
+	io_AppendText((char*) ((int) s_6811b0));
+	io_AppendText((char*) (0x41e7), 0x41e6, 0xed6);
 	d2_SetForm(dlg, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5ac0, g_14b5ac4);
 	do {

@@ -26,7 +26,7 @@ void __cdecl d2_CenterDialogWindows(int);
 int __cdecl gm_CalculateGebaeudeValue(void*, int);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, void*, int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -57,7 +57,7 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 	p = gm_CalculateGebaeudeValue(e, *(char*) (e + 0x5c));
 	v = gm_AmountToUnits(p, gm_ActiveTownIndex);
 	d2_SetForm(win, 2);
-	h = d2_GetWindowListItem(win, 2, io_AppendText(0x17c5, e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + 0x8680b4) * 2 + 0x9a8));
+	h = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + 0x8680b4) * 2 + 0x9a8));
 	d2_CreateGuiWindow(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);

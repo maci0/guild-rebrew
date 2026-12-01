@@ -118,7 +118,7 @@ char* __cdecl gm_FindBuildingOwner(char*);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateGauge(void*, int, int);
 int __cdecl d2_ShowTxt(int, int, int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
@@ -236,9 +236,9 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			*(int*) 0x14abbe0, *(int*) 0x14abbe4, *(int*) 0x14abbe8);
 	}
 	d2_SetForm(*(int*) (book + 0x228), 3);
-	io_AppendText(0x6ac2c8);
-	io_AppendText(0x6ac2c8);
-	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText(0x1a20));
+	io_AppendText((char*) (0x6ac2c8));
+	io_AppendText((char*) (0x6ac2c8));
+	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText((char*) (0x1a20)));
 	if (f.row[0] != 5 && f.row[0] != 9) {
 		d2_SetForm(*(int*) (book + 0x228), 3);
 		d2_CreateGauge(&f.sel.a08, 0x20, *(int*) (0x77255c + 0xc) / 2 - 0x18);
@@ -249,13 +249,13 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	}
 	for (i = 0; i < 4; i++) {
 		d2_SetForm(G(book + 0x228 + i * 4), 1);
-		io_AppendText(0x1a1d);
+		io_AppendText((char*) (0x1a1d));
 		if (i == 0) {
 			d2_SetForm(G(book + 0x228), 5);
 		} else {
 			d2_SetForm(G(book + 0x228 + i * 4), 4);
 		}
-		io_AppendText(0x6a2310, 0x1a37, i);
+		io_AppendText((char*) (0x6a2310), 0x1a37, i);
 	}
 	if (f.row[0] == 4 || f.row[0] == 0x13 || f.row[0] == 0x10) {
 		el = d2_GetWindowListItem(G(book + 0x228), 3, 3);
@@ -336,7 +336,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 L6901:
 		fcn_004727a0(G(f.book + 0x228), 4);
 		gm_CalcBuildingRoundBalance((int) a1, *(unsigned short*) 0x774970, f.rec2);
-		io_AppendText(0x1a2c, G(f.rec2 + 0xc));
+		io_AppendText((char*) (0x1a2c), G(f.rec2 + 0xc));
 		f.v2c = (int) gm_FindBuildingOwner(a1);
 		n = G(&f.sel.a1c);
 		if (f.v2c == 0)
@@ -365,7 +365,7 @@ L69b6:
 		if (G(0x67d370) == f.sel.a0c && f.sel.a0c != -1) {
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 			}
 			f.v28 = -1;
 			f.v1c = -1;
@@ -379,12 +379,12 @@ L69b6:
 				e = fcn_0064d228();
 				fcn_004727a0(f.sel.a58, 2);
 				f.v48 = d2_GetWindowListItem(f.sel.a58, 2,
-					io_AppendText(0x1a22, (int) e, f.row[0x223] + 0x130));
+					io_AppendText((char*) (0x1a22), (int) e, f.row[0x223] + 0x130));
 			} else if (t == 1) {
 				fcn_004727a0(f.sel.a58, 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 				f.v34 = d2_GetWindowListItem(f.sel.a58, 2,
-					io_AppendText(0x1a21, *(unsigned short*) f.sel.a08));
+					io_AppendText((char*) (0x1a21), *(unsigned short*) f.sel.a08));
 			}
 		}
 		if (d2_DialogButtonAction == -1)
@@ -465,7 +465,7 @@ L6cb7:
 L6e44:
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 			}
 			f.sel.a20 = 2;
 			goto L6f92;
@@ -476,7 +476,7 @@ L6e44:
 			goto L6fa2;
 		for (i = 0; i < 3; i++) {
 			fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 		}
 		memset(&f.msg, 0, 0xf8);
 		f.msg.type = 0x31;
@@ -491,7 +491,7 @@ L6e44:
 		cm_SendCopyEntityData(&f.msg);
 		for (i = 0; i < 3; i++) {
 			fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 		}
 		f.v18 = -1;
 L6f92:
@@ -558,7 +558,7 @@ L6fa2:
 			f.v34 = -1;
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 			}
 		}
 		if (d2_DialogButtonAction == -1)
@@ -568,7 +568,7 @@ L6fa2:
 				continue;
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 			}
 			f.v28 = -1;
 			f.v1c = -1;
@@ -582,15 +582,15 @@ L6fa2:
 				e = fcn_0064d228();
 				fcn_004727a0(f.rows[k].a58, 2);
 				f.v28 = d2_GetWindowListItem(f.rows[k].a58, 2,
-					io_AppendText(0x1a22, (int) e, (unsigned char) f.row[0x230] + 0x20d));
+					io_AppendText((char*) (0x1a22), (int) e, (unsigned char) f.row[0x230] + 0x20d));
 			} else if (f.rows[k].a20 == 1) {
 				fcn_004727a0(f.rows[k].a58, 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 				f.v1c = d2_GetWindowListItem(f.rows[k].a58, 2,
-					io_AppendText(0x1a21, *(unsigned short*) f.rows[k].a08));
+					io_AppendText((char*) (0x1a21), *(unsigned short*) f.rows[k].a08));
 				if (*(unsigned char*) (f.rows[k].a08 + 0x165) == f.row[0x230])
 					f.v20 = d2_GetWindowListItem(f.rows[k].a58, 2,
-						io_AppendText(0x1a25, *(unsigned short*) f.rows[k].a08));
+						io_AppendText((char*) (0x1a25), *(unsigned short*) f.rows[k].a08));
 			}
 		}
 		f.v10 = 0xc;
@@ -621,7 +621,7 @@ L6fa2:
 			f.v18 = -1;
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 			}
 			d2_DispatchTutorialInput(0x22, 0, 0, 0);
 		} else if (c == f.v1c && f.v18 != -1
@@ -630,7 +630,7 @@ L6fa2:
 				goto L77c4;
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 			}
 			memset(&f.msg, 0, 0xf8);
 			f.msg.type = 0x31;
@@ -683,7 +683,7 @@ L6fa2:
 				p = f.book + 0x228;
 				for (i = 0; i < 3; i++) {
 					fcn_004727a0(G(p), 2);
-					io_AppendText(0x6811b0);
+					io_AppendText((char*) (0x6811b0));
 					p += 4;
 				}
 				f.v18 = -1;

@@ -36,7 +36,7 @@ extern char g_67d444[];
 
 int __cdecl gm_GetEntityMood(char* a);
 void __cdecl d2_SetForm(int h, int mode);
-void __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
 char* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
 int __cdecl gm_GetElapsedMinutes(void* a, void* b);

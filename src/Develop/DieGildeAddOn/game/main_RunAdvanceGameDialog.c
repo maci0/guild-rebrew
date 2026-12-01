@@ -14,7 +14,7 @@ int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void (__cdecl*)(void), int);
 void __cdecl d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x530820 */
@@ -36,7 +36,7 @@ void __cdecl main_RunAdvanceGameDialog(void)
 		g_675308 = 4.9375f;
 		h = d2_LoadForm(0, 0, g_6a33b4);
 		d2_CenterDialogWindows(h);
-		io_AppendText(0x82);
+		io_AppendText((char*) (0x82));
 		while (main_RunFrameLoop(main_RunAdvanceGameDialog, flags) != 0) {
 			if (io_LastKeyScancode != 0 || g_14ce8cc != 0 || io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;

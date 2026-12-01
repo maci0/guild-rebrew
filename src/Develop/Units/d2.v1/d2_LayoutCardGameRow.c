@@ -61,7 +61,7 @@ extern unsigned short gm_LocalPlayerSlot;
 extern short g_776658;
 extern int g_664454;
 
-char* __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddElementToWindow(int x, int y, int gfx, int win);
@@ -83,7 +83,7 @@ void __cdecl d2_LayoutCardGameRow(int row, int count, int* list)
 	unsigned char* info;
 
 	d2_CurrentWindowId = g_6ad584[row].win;
-	io_AppendText((int) "$C");
+	io_AppendText((char*) ((int) "$C"));
 	w = ((D2_CARD_WIN*)d2_Windows)[d2_CurrentWindowId].w;
 	h = ((D2_CARD_WIN*)d2_Windows)[d2_CurrentWindowId].h;
 	x = (w - 0xc4) / 2;

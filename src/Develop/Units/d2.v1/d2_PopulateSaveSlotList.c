@@ -15,7 +15,7 @@ int __cdecl d2_ShowTxt(int, int, char *, int);
 int __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowBitmapElement(int, int, int, int, void *, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x005e0140 */
 void __cdecl d2_PopulateSaveSlotList(int a, int b, void *items, void *records, char *path, int mode)
@@ -74,9 +74,9 @@ void __cdecl d2_PopulateSaveSlotList(int a, int b, void *items, void *records, c
         *(int *)(d2_CurrentWindowId * 0x3cc + 0x10161cc) = 0x54;
         *(int *)(d2_CurrentWindowId * 0x3cc + 0x1015f60) = 0;
         sprintf(text, (char *)0x699a68, *(int *)(header + 0x68), 0x11);
-        io_AppendText(0x1cc5, header + 5, *(int *)(header + 0x32) + 0x578,
+        io_AppendText((char*) (0x1cc5), header + 5, *(int *)(header + 0x32) + 0x578,
                       *(unsigned short *)(header + 0x36), *(int *)(header + 0x38) % 60);
-        io_AppendText(0x1cc6, (header[0x6c] ? 10 : 0) + 0x114 + (unsigned char)header[0x62], header + 0x40,
+        io_AppendText((char*) (0x1cc6), (header[0x6c] ? 10 : 0) + 0x114 + (unsigned char)header[0x62], header + 0x40,
                       (header[0x6c] ? 0x5f : 0) + 0x130 + (unsigned char)header[0x60],
                       (header[0x6c] ? 0x28 : 0) + 0x253 + (unsigned char)header[0x61], text,
                       *(int *)(0x14ac550 + *(int *)(header + 0x98) * 4));
@@ -106,6 +106,6 @@ void __cdecl d2_PopulateSaveSlotList(int a, int b, void *items, void *records, c
         *(int *)(d2_Controls + *(int *)(row + 4) * 0x2f4 + 0x1d0) = 3;
         d2_CreateChildWindow(0xa4, 0x18, (short)(*(short *)((int)d2_CurrentWindow + 0xc) - 0xb0), 0x60, 16, d2_CurrentWindowId);
         *(int *)(d2_CurrentWindowId * 0x3cc + 0x10161cc) = 0x54;
-        io_AppendText(0x1cc7);
+        io_AppendText((char*) (0x1cc7));
     }
 }

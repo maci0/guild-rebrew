@@ -23,7 +23,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(void*, int);
 int __cdecl gm_CheckEntityStock(void*, int, char);
 int __cdecl gm_AccumulateTyped2(char*);
@@ -81,7 +81,7 @@ int __cdecl d2_RunDivorceAction(char* p)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	base = 0x114 + (*(unsigned char*) (p + 9) ? 0xa : 0);
-	x = io_AppendText(0x1d8f, base + *(unsigned char*) (p + 0xd), 8, s.n - (int) (w * g_6629a0), *(unsigned short*) obj, *(unsigned short*) obj);
+	x = io_AppendText((char*) (0x1d8f), base + *(unsigned char*) (p + 0xd), 8, s.n - (int) (w * g_6629a0), *(unsigned short*) obj, *(unsigned short*) obj);
 	d2_GetWindowListItem(dlg, 1, x);
 	d2_GetWindowListItem(dlg, 1, x + 1);
 	d2_DialogButtonAction = -1;
@@ -109,8 +109,8 @@ int __cdecl d2_RunDivorceAction(char* p)
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
-				io_AppendText((int) str_dollar_C);
-				io_AppendText(0x1d90);
+				io_AppendText((char*) ((int) str_dollar_C));
+				io_AppendText((char*) (0x1d90));
 				d2_DialogCloseRequested = 1;
 				s.mode = 0x81;
 			} else if (d2_DialogButtonAction == 1) {

@@ -34,7 +34,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -105,7 +105,7 @@ int __cdecl d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	s = io_AppendText(0x1dc9, 6, pb->entity_index, pa->entity_index);
+	s = io_AppendText((char*) (0x1dc9), 6, pb->entity_index, pa->entity_index);
 	yes = d2_GetWindowListItem(h, 1, s);
 	no = d2_GetWindowListItem(h, 1, s + 1);
 	d2_DialogButtonAction = -1;

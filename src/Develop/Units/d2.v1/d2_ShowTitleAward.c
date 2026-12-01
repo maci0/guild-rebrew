@@ -16,7 +16,7 @@ char* __cdecl gm_LookupEntityRecordById(int);
 int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CompareGameTime(void*, void*);
 
 /* ADDRESS: GOLDTL 0x0055b020 */
@@ -134,7 +134,7 @@ void __cdecl d2_ShowTitleAward(char* o)
 			end = 0x253;
 		else
 			end = *(int*) (o + 0xc0) + 0x27b;
-		io_AppendText(kind, code, (int) (o + 0xac), end);
+		io_AppendText((char*) (kind), code, (int) (o + 0xac), end);
 	} else {
 		st = *(int*) (o + 0xc0);
 		kind = 0;
@@ -148,9 +148,9 @@ void __cdecl d2_ShowTitleAward(char* o)
 			end = 0x253;
 		else
 			end = st + 0x27b;
-		io_AppendText(kind, *(unsigned short*) g, end);
+		io_AppendText((char*) (kind), *(unsigned short*) g, end);
 	}
 	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
-	io_AppendText(0x161c);
+	io_AppendText((char*) (0x161c));
 	*(int*) (o + 0x70) = 1;
 }

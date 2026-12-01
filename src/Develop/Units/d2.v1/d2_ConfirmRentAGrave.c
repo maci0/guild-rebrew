@@ -27,7 +27,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
 int __cdecl gv_RequestRentGrave(ENTITY_RECORD*, char*, int, int, int);
@@ -63,12 +63,12 @@ int __cdecl d2_ConfirmRentAGrave(char* who, int k)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	if (*(unsigned short*) (who + 0x27) == gm_LocalPlayerSlot) {
-		io_AppendText(0x410c, 0x4109, who, he_GraveSlotTextIds[k]);
+		io_AppendText((char*) (0x410c), 0x4109, who, he_GraveSlotTextIds[k]);
 	} else {
-		io_AppendText(0x410b, 0x4108, he_GraveSlotTextIds[k], x);
+		io_AppendText((char*) (0x410b), 0x4108, he_GraveSlotTextIds[k], x);
 	}
 	d2_SetForm(h, 2);
-	s = io_AppendText(0x410d);
+	s = io_AppendText((char*) (0x410d));
 	ok = d2_GetWindowListItem(h, 2, s);
 	cancel = d2_GetWindowListItem(h, 2, s + 1);
 	d2_DialogButtonAction = -1;

@@ -17,7 +17,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00536b10 */
 /* ADDRESS: GOLDDE 0x0051e4d0 */
@@ -34,8 +34,8 @@ void __cdecl d2_UpdateQuickChatOverlay(void)
 			}
 		}
 		d2_SetForm(g_6a2c20, 0);
-		io_AppendText((int) str_dollar_C);
-		io_AppendText((int) g_7e3a60);
+		io_AppendText((char*) ((int) str_dollar_C));
+		io_AppendText((char*) ((int) g_7e3a60));
 		return;
 	}
 	if (g_6a2c20 == -1) {

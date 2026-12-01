@@ -11,7 +11,7 @@ struct sel {
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(struct sel*);
 float __cdecl gm_GetEntityAge(unsigned short);
 int __cdecl gm_GetOppositeStatIndex(int);
@@ -46,7 +46,7 @@ int __cdecl d2_CreatePersonTooltip(char* entity)
 	}
 	d2_SetForm(0, 2);
 	if (entity[2] != 0x14) {
-		io_AppendText(0x2b, (int) gm_GetEntityAge(*(unsigned short*) entity));
+		io_AppendText((char*) (0x2b), (int) gm_GetEntityAge(*(unsigned short*) entity));
 	}
 	if (entity[0x166] == 0 && entity[0x169] == 0 && (*(int*) (entity + 0x1cc) & 0xe00) == 0) {
 		if ((*(int*) (entity + 0x1cc) & 0x3000) != 0) {
@@ -61,11 +61,11 @@ int __cdecl d2_CreatePersonTooltip(char* entity)
 			} else {
 				roleOffset = (*(int*) (entity + 0x1cc) & 0x200) != 0 ? 0x23 : 0;
 			}
-			io_AppendText(0x2d);
+			io_AppendText((char*) (0x2d));
 			io_AppendText("$3>%s$A", (entity[9] != 0 ? 0x27b : 0x253) + roleOffset);
 			io_AppendText("$A");
 		} else {
-			io_AppendText(0x2c, (entity[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (entity + 0x164),
+			io_AppendText((char*) (0x2c), (entity[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (entity + 0x164),
 			    gm_GetOppositeStatIndex(*(unsigned char*) (entity + 0x164)));
 		}
 	} else {
@@ -80,9 +80,9 @@ int __cdecl d2_CreatePersonTooltip(char* entity)
 		} else {
 			roleOffset = (*(int*) (entity + 0x1cc) & 0x200) != 0 ? 0x23 : 0;
 		}
-		io_AppendText(0x2c, (entity[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (entity + 0x164),
+		io_AppendText((char*) (0x2c), (entity[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (entity + 0x164),
 		    gm_GetOppositeStatIndex(*(unsigned char*) (entity + 0x164)));
-		io_AppendText(0x2d);
+		io_AppendText((char*) (0x2d));
 		if ((*(int*) (entity + 0x1cc) & 0xe00) != 0) {
 			io_AppendText("$3>%s$A", (entity[9] != 0 ? 0x27b : 0x253) + roleOffset);
 		}
@@ -94,14 +94,14 @@ int __cdecl d2_CreatePersonTooltip(char* entity)
 		}
 	}
 	if ((*(int*) (entity + 0x1cc) & 0x3000) == 0) {
-		io_AppendText(0x37, (entity[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd));
+		io_AppendText((char*) (0x37), (entity[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd));
 	}
-	io_AppendText(0x2e, gm_CalcPersonWealth(*(unsigned short*) entity));
+	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(*(unsigned short*) entity));
 	if ((*(int*) (entity + 0x1cc) & 0x3000) == 0) {
-		io_AppendText(0x2f);
+		io_AppendText((char*) (0x2f));
 		target = gm_LookupEntityRecordById(*(int*) (entity + 0x5c));
 		if (target != 0 && *(unsigned char*) (target + 8) > 0) {
-			io_AppendText(0x30, *(unsigned short*) target);
+			io_AppendText((char*) (0x30), *(unsigned short*) target);
 		} else {
 			for (action = he_StartHandlungSearch(1, 0, 0x41); action != 0; action = he_fn_Handlung()) {
 				if (*(int*) (action + 0xac) == *(int*) (entity + 4)) {
@@ -109,16 +109,16 @@ int __cdecl d2_CreatePersonTooltip(char* entity)
 				}
 			}
 			if (action != 0 && (target = gm_LookupEntityRecordById(*(int*) (action + 0xb0))) != 0) {
-				io_AppendText(0x31, *(unsigned short*) target);
+				io_AppendText((char*) (0x31), *(unsigned short*) target);
 			} else {
-				io_AppendText(0x32);
+				io_AppendText((char*) (0x32));
 			}
 		}
 	}
-	io_AppendText(0x33, *(unsigned char*) (entity + 0xc) + 0x486);
+	io_AppendText((char*) (0x33), *(unsigned char*) (entity + 0xc) + 0x486);
 	if ((*(int*) (entity + 0x1cc) & 0x3000) == 0) {
 		any = 0;
-		io_AppendText(0x34);
+		io_AppendText((char*) (0x34));
 		for (i = 0; i < 5; i++) {
 			target = gm_LookupEntityRecordById(((int*) (entity + 0x68))[i]);
 			if (target != 0) {

@@ -33,7 +33,7 @@ extern int* d2_TutorialState;
 
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -96,7 +96,7 @@ int __cdecl d2_ShowTutorialStep(void)
 			((struct tutor*)d2_TutorialState)->state = ((struct tutor*)d2_TutorialState)->lesson->steps[((struct tutor*)d2_TutorialState)->index].kind;
 		}
 		d2_SetForm(((struct tutor*)d2_TutorialState)->dlg, 1);
-		io_AppendText(((struct tutor*)d2_TutorialState)->lesson->steps[((struct tutor*)d2_TutorialState)->index].text);
+		io_AppendText((char*) (((struct tutor*)d2_TutorialState)->lesson->steps[((struct tutor*)d2_TutorialState)->index].text));
 		d2_SetForm(((struct tutor*)d2_TutorialState)->dlg, 2);
 		((struct tutor*)d2_TutorialState)->button = d2_GetWindowListItem(((struct tutor*)d2_TutorialState)->dlg, 2, io_AppendText("$Z%s", 0x7d));
 		if (((struct tutor*)d2_TutorialState)->lesson->steps[((struct tutor*)d2_TutorialState)->index].sound != 0) {

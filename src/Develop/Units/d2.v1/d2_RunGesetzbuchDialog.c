@@ -22,7 +22,7 @@ extern int d2_DialogButtonAction;
 
 Book *__cdecl d2_OpenJournalBook(char *, char *, int, char *, char *);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl gm_FormatLawName(char *, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl gm_GetLawEntry(int, Law *);
@@ -78,7 +78,7 @@ void __cdecl d2_RunGesetzbuchDialog(int cmd)
 		return;
 	}
 	d2_SetForm(w->left, 1);
-	io_AppendText(title);
+	io_AppendText((char*) (title));
 	d2_SetForm(w->left, 2);
 	col = w->left;
 	for (i = first, n = 0; i < last; i++, n++) {
@@ -90,9 +90,9 @@ void __cdecl d2_RunGesetzbuchDialog(int cmd)
 		items[n] = d2_GetWindowListItem(col, 2, io_AppendText("%it$1>%s$N$0>", buf));
 	}
 	d2_SetForm(w->left, 3);
-	io_AppendText(0x1a38, 1);
+	io_AppendText((char*) (0x1a38), 1);
 	d2_SetForm(w->right, 3);
-	io_AppendText(0x1a38, 2);
+	io_AppendText((char*) (0x1a38), 2);
 	d2_DialogButtonAction = -1;
 	do {
 		if (d2_DialogButtonAction != -1) {

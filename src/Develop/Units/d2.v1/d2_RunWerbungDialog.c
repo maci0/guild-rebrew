@@ -38,7 +38,7 @@ int __cdecl gm_CalcWerbungSteps(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl cm_SendCopyEntityData(Packet*);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
@@ -59,7 +59,7 @@ int __cdecl d2_RunWerbungDialog(unsigned short* target)
 	dlg = d2_LoadForm(0, 0, "privillegien\\werbung2");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1ce5, *target, cost);
+	io_AppendText((char*) (0x1ce5), *target, cost);
 	d2_DialogButtonAction = -1;
 	r = 0;
 	do {

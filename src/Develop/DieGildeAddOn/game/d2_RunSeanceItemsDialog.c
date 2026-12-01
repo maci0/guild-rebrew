@@ -45,7 +45,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl gm_IncreaseEntityStat(ENTITY_RECORD*, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -111,15 +111,15 @@ void __cdecl d2_RunSeanceItemsDialog(char* e, char* res)
 	if (mode == 0) {
 		cm_SendSellObjekt(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -1, id, 1, gm_ActiveTownIndex, 0);
 		gm_IncreaseEntityStat(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 2);
-		io_AppendText(0x40f2, 0x40cc, id * 2 + 0x9a8);
+		io_AppendText((char*) (0x40f2), 0x40cc, id * 2 + 0x9a8);
 		d3snd_PlaySoundEffect(t, 0, "GEIST_KOMMT", gm_RandomMod(8));
 	} else if (mode == 1) {
 		v = (gm_RandomMod(0x400) + 1000) << 5;
 		cm_RequestMoveCredits(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -1, gm_ActiveTownIndex, v);
-		io_AppendText(0x40f3, 0x40cc, v);
+		io_AppendText((char*) (0x40f3), 0x40cc, v);
 		d3snd_PlaySoundEffect(t, 0, "GEIST_KOMMT", gm_RandomMod(8));
 	} else {
-		io_AppendText(0x40d3, 0x40cc);
+		io_AppendText((char*) (0x40d3), 0x40cc);
 		d3snd_PlaySoundEffect(t, 0, "GEIST_KOMMT_NICHT", gm_RandomMod(8));
 	}
 	do {

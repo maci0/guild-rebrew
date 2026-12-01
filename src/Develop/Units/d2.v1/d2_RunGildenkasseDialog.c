@@ -30,7 +30,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClampAmountToRange(int, int, int, int*);
 int __cdecl gm_AmountToUnits(int a, unsigned char b);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -83,11 +83,11 @@ void __cdecl d2_RunGildenkasseDialog(unsigned char* p)
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(d, 1);
-	io_AppendText(0x1a1a, n);
+	io_AppendText((char*) (0x1a1a), n);
 	if (ok != 0) {
 		int col;
 
-		b = io_AppendText(0x1a1b, *(unsigned short*) (((char(*)[0x2f4])gm_TownTable)[gm_ActiveTownIndex] + 0x54) * 2 + 0x9a8);
+		b = io_AppendText((char*) (0x1a1b), *(unsigned short*) (((char(*)[0x2f4])gm_TownTable)[gm_ActiveTownIndex] + 0x54) * 2 + 0x9a8);
 		d2_ClampAmountToRange(0x640, acc, 0x20, &col);
 		d2_SetElementValue(d2_GetWindowListItem(d, 1, b), gm_AmountToUnits(0x640, gm_ActiveTownIndex), gm_AmountToUnits(col, gm_ActiveTownIndex), gm_AmountToUnits(0x640, gm_ActiveTownIndex));
 		h1 = d2_GetWindowListItem(d, 1, b + 1);

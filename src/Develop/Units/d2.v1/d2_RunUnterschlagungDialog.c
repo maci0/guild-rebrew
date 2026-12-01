@@ -10,7 +10,7 @@ void* __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 void __cdecl d2_CenterDialogWindows(int dlg);
 void __cdecl d2_SetForm(int dlg, int a);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl amt_ProcessPrivilegeIncome(u16 id, int a, void* out);
 int __cdecl gm_RandomMod(int a);
 int __cdecl _ftol(void);
@@ -72,7 +72,7 @@ int __cdecl d2_RunUnterschlagungDialog(int actor, int a1)
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 1);
-    io_AppendText(0x1dc2, *(u16*) actor);
+    io_AppendText((char*) (0x1dc2), *(u16*) actor);
     d2_DialogButtonAction = -1;
     for (;;) {
         if (d2_DialogButtonAction != -1) {

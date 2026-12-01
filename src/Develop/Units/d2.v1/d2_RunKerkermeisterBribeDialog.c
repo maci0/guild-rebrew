@@ -13,7 +13,7 @@ void __cdecl d2_SetForm(void*, int);
 int __cdecl d2_GetWindowListItem(void*, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_SumSlotTreasury(int);
 int __cdecl gm_AmountToUnits(int, char);
 int __cdecl gm_ConvertUnitsToAmount(int, char);
@@ -64,7 +64,7 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	h = *(unsigned char*) &gm_ActiveTownIndex;
-	id = io_AppendText(0x19b1, h, h, *(unsigned short*) obj);
+	id = io_AppendText((char*) (0x19b1), h, h, *(unsigned short*) obj);
 	ctl1 = d2_GetWindowListItem(dlg, 1, id);
 	ctl2 = d2_GetWindowListItem(dlg, 1, id + 1);
 	msg.ctl = ctl2;

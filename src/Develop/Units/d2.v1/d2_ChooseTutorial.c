@@ -11,7 +11,7 @@ void __cdecl d2_DestroyForm(char*);
 int __cdecl d2_GetWindowListItem(char*, int, char*);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(char*, int);
-char* __cdecl io_AppendText(char*, int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(char*, int);
 typedef struct { int i[0x2f4 / 4]; } Row_5845e0;
 

@@ -9,7 +9,7 @@ int __cdecl d3_GetContextIndex(int p);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_RemoveObjectAnim(int h);
 
-void __cdecl fcn_00403870(char* e);
+void __cdecl ch_LeaveLowPolyUnchanged(char* e);
 
 /* ADDRESS: GOLDDE 0x00402860 */
 void __cdecl ch_SetLowPolyMode(unsigned char mode)
@@ -31,7 +31,7 @@ void __cdecl ch_SetLowPolyMode(unsigned char mode)
 					*(int*) (e + 0x22c) = 0;
 				}
 			} else if ((mode == 0 || mode == 1) && *(int*) (e + 0x22c) == 0) {
-				fcn_00403870(e);
+				ch_LeaveLowPolyUnchanged(e);
 				ch_Updatelowpoly(e);
 			}
 		}

@@ -1,7 +1,7 @@
 extern char str_dollar_C[];
 extern int* d2_TutorialState;
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetFormVisibility(int, int);
 extern int* d2_TutorialState; extern char d2_TutorialActive[];
 
@@ -13,7 +13,7 @@ int __cdecl d2_StartTutorial();
 void __cdecl d2_HideTutorialHint(void)
 {
 	d2_SetForm(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
-	io_AppendText((int) &str_dollar_C);
+	io_AppendText((char*) ((int) &str_dollar_C));
 	d2_SetFormVisibility(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);
 }
 

@@ -21,7 +21,7 @@ int __cdecl cm_SendCopyEntityData();
 int __cdecl gm_QueryEntities();
 int __cdecl fcn_00509570();
 int __cdecl gm_SumQueryEntryValues();
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer();
 int __cdecl d2_CheckOwnerBlocked();
 int __cdecl gm_CheckEntityStock();
@@ -136,7 +136,7 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   dialogId = d2_LoadForm(0,0,(char *)0x6ac468);
   d2_CenterDialogWindows(dialogId);
   d2_SetForm(dialogId,3);
-  io_AppendText(0xfa);
+  io_AppendText((char*) (0xfa));
   d2_SetForm(dialogId,0);
   d2_DrawPanelFrame(d2_CurrentWindowId,0x70b,0x740);
   d2_SetForm(dialogId,4);
@@ -159,33 +159,33 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
     v7 = he_StartHandlungSearch(2,0,0x13,3,*(unsigned int *)&v2[1]);
     d2_SetForm(dialogId,2);
     if (*v4 != 0x116) { // branch-flip
-      io_AppendText(0xfe,(unsigned char)v4[0xe],*(unsigned char *)(v18 + 0x240));
-      io_AppendText(0xff,8000);
+      io_AppendText((char*) (0xfe),(unsigned char)v4[0xe],*(unsigned char *)(v18 + 0x240));
+      io_AppendText((char*) (0xff),8000);
       if (v3) // branch-flip
-        io_AppendText(0x100,*(unsigned int *)(v3 + 0xb0));
+        io_AppendText((char*) (0x100),*(unsigned int *)(v3 + 0xb0));
       else {
-        io_AppendText(0x101);
+        io_AppendText((char*) (0x101));
       }
-      io_AppendText(0x102,*(unsigned char *)((int)v4 + 0x1d),*(unsigned char *)(v18 + 0x241));
-      io_AppendText(0xff,8000);
+      io_AppendText((char*) (0x102),*(unsigned char *)((int)v4 + 0x1d),*(unsigned char *)(v18 + 0x241));
+      io_AppendText((char*) (0xff),8000);
       if (v6) // branch-flip
-        io_AppendText(0x100,*(unsigned int *)(v6 + 0xb4));
+        io_AppendText((char*) (0x100),*(unsigned int *)(v6 + 0xb4));
       else {
         v11 = 0x101;
 label_5be43c:
-        io_AppendText(v11);
+        io_AppendText((char*) v11);
       }
     }
     else {
-      io_AppendText(0x104,(unsigned char)v4[0xe],*(unsigned char *)(v18 + 0x242));
-      io_AppendText(0x105,8000);
+      io_AppendText((char*) (0x104),(unsigned char)v4[0xe],*(unsigned char *)(v18 + 0x242));
+      io_AppendText((char*) (0x105),8000);
       if (!v3) {
         v11 = 0x107;
         goto label_5be43c;
       }
-      io_AppendText(0x106,*(unsigned int *)(v3 + 0xb0));
+      io_AppendText((char*) (0x106),*(unsigned int *)(v3 + 0xb0));
     }
-    io_AppendText(0x103,*(int *)&v4[7] + 0x107,0x3200);
+    io_AppendText((char*) (0x103),*(int *)&v4[7] + 0x107,0x3200);
     if ((*(int *)0x100f1dc) != -1) {
       if (!((*(int *)0x67d370) != v29)) {
         v15 = (unsigned int)*(unsigned char *)&v4[0xe];
@@ -365,7 +365,7 @@ label_5bea6c:
       if (v28 != -1)
         d2_SetSlotVisibility(v28,0);
       d2_SetForm(dialogId,4);
-      io_AppendText(0x112);
+      io_AppendText((char*) (0x112));
       v28 = -1;
       v29 = -1;
     }

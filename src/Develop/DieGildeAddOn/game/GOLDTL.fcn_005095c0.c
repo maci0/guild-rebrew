@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x005095c0 */
-int __cdecl fcn_005095c0(void)
+int __cdecl gm_GetDefaultEntityResult(void)
 {
 	return 1;
 }

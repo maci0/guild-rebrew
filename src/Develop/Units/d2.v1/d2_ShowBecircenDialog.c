@@ -11,7 +11,7 @@ void* __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 void __cdecl d2_CenterDialogWindows(int dlg);
 void __cdecl d2_SetForm(int dlg, int a);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
 void __cdecl d2_CreateGuiWindow(int a, int b, int c, int d);
 void __cdecl io_FormatTextBuffer(char* out, int id, ...);
@@ -51,7 +51,7 @@ int __cdecl d2_ShowBecircenDialog(int entity)
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 1);
     wnd = d2_GetWindowListItem(dlg, 1,
-                       io_AppendText(0x1db4, *(u16*) entity, *(u16*) entity));
+                       io_AppendText((char*) (0x1db4), *(u16*) entity, *(u16*) entity));
     d2_CreateGuiWindow(wnd, 1, 5, 1);
     d2_DialogButtonAction = -1;
     for (;;) {

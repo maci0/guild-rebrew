@@ -11,7 +11,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, int, int);
 void __cdecl d2_UpdateRadioGroup(int);
@@ -34,9 +34,9 @@ int __cdecl d2_ShowNetworkLoadDialog(void)
 	dlg = d2_LoadForm(0, 0, g_6a3a80);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	io_AppendText(0x1ca5);
-	host_btn = d2_GetWindowListItem(dlg, 0, io_AppendText(0x1ca9));
-	join_btn = d2_GetWindowListItem(dlg, 0, io_AppendText(0x1caa));
+	io_AppendText((char*) (0x1ca5));
+	host_btn = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x1ca9)));
+	join_btn = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x1caa)));
 	radio_group = d2_CreateRadioGroup(2, host_btn, join_btn);
 	while (main_RunFrameLoop(d2_ShowNetworkLoadDialog, 0x24087) != 0) {
 		d2_UpdateRadioGroup(radio_group);

@@ -50,7 +50,7 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d2_GetControlValue(int);
@@ -93,12 +93,12 @@ void __cdecl d2_RunChatConsole(void)
 	win = d2_AddWindowTextButton(0, 0, 0xc5, g_14ac628, d2_CurrentWindowId);
 	d2_SetElementFont(win, 0x54);
 	d2_SetForm(dlg, 2);
-	edit = d2_GetWindowListItem(dlg, 2, io_AppendText(0x1cc3, str_empty));
+	edit = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1cc3), str_empty));
 	d2_SetBildArgument(edit, 0x60);
 	while (main_RunFrameLoop(d2_RunChatConsole, 0x657c7)) {
 		d2_SetForm(dlg, 1);
-		io_AppendText((int) "$C");
-		io_AppendText((int) g_7e3a60);
+		io_AppendText((char*) ((int) "$C"));
+		io_AppendText((char*) ((int) g_7e3a60));
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}

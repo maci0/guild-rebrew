@@ -52,7 +52,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
@@ -81,7 +81,7 @@ int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	s = io_AppendText(0x19ee, *(unsigned short*) (e + 0x27), e);
+	s = io_AppendText((char*) (0x19ee), *(unsigned short*) (e + 0x27), e);
 	btn1 = d2_GetWindowListItem(dlg, 1, s);
 	btn2 = d2_GetWindowListItem(dlg, 1, s + 1);
 	d2_DialogButtonAction = -1;

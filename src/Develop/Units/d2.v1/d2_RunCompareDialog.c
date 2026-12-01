@@ -48,7 +48,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ShowCenteredText(char*, int, int, int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
@@ -92,7 +92,7 @@ void __cdecl d2_RunCompareDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1f35);
+	io_AppendText((char*) (0x1f35));
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < count; i++) {
 		fl = (int) (list[i].f1c * 100.0f);

@@ -46,7 +46,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int __cdecl vfs_ListFilesByExtension(int, int, Rec*);
@@ -83,7 +83,7 @@ int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, c
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText(title);
+	io_AppendText((char*) (title));
 	d2_SetForm(dlg, 0);
 	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
@@ -91,7 +91,7 @@ int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, c
 	flag = mode & 1;
 	if (!flag) {
 		d2_SetForm(dlg, 3);
-		ok = d2_GetWindowListItem(dlg, 3, io_AppendText(0x1ccc));
+		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1ccc)));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
 		d2_SetElementValue(list, g_14ac654);

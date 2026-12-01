@@ -58,7 +58,7 @@ void __cdecl d2_SetBackgroundTexture(char*, int);
 void __cdecl d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ResetBuildingUiSlots(void);
 void __cdecl d2_SyncProduktionSlotGrid(char*, int);
 
@@ -117,7 +117,7 @@ void __cdecl d2_RunTransportDialog(char* b)
 					return;
 				}
 				d2_SetForm(h, 3);
-				io_AppendText(0x1c47, gm_TownTable + *(int*) (b + 0x65) * 0x2f4);
+				io_AppendText((char*) (0x1c47), gm_TownTable + *(int*) (b + 0x65) * 0x2f4);
 			}
 			else {
 				grp = gm_QueryEntities(*(int*) (b + 0x5d), 2, 0, 0x1dc, 6);
@@ -125,7 +125,7 @@ void __cdecl d2_RunTransportDialog(char* b)
 					return;
 				}
 				d2_SetForm(h, 3);
-				io_AppendText(0x1c48, gm_TownTable + *(int*) (b + 0x65) * 0x2f4);
+				io_AppendText((char*) (0x1c48), gm_TownTable + *(int*) (b + 0x65) * 0x2f4);
 			}
 			((D2_CONTROL_TL*)d2_Controls)[a].disabled = sel;
 			((D2_CONTROL_TL*)d2_Controls)[a].value_060 = sel;

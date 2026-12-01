@@ -17,7 +17,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetBackgroundTexture(const char* name, int win);
 char* __cdecl gm_QueryEntities(int, ...);
 char* __cdecl gm_FindSlotById(int, int);

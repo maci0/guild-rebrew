@@ -47,7 +47,7 @@ char* __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_CheckPrivilege(int, char*, Query*);
 void __cdecl d2_ShowPrivilegMessage(char*, int, int);
@@ -142,28 +142,28 @@ void __cdecl d2_ShowPrivilegien(void)
 			if (changed) {
 				changed = 0;
 				d2_SetForm((int) dlg, 2);
-				io_AppendText((int) str_dollar_C);
+				io_AppendText((char*) ((int) str_dollar_C));
 				sel = -1;
 				*(int*) (d2_CurrentWindowId * 0x3cc + 0x1016194) = 0;
 				*(int*) (d2_CurrentWindowId * 0x3cc + 0x1016198) = 0;
 				if (mode == 2) {
 					d2_SetForm((int) dlg, 1);
-					io_AppendText(0x1cdd);
+					io_AppendText((char*) (0x1cdd));
 					if (ptr != 0) {
 						d2_SetForm((int) dlg, 3);
 						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText(0x1cdc, *(unsigned short*) ptr));
+							io_AppendText((char*) (0x1cdc), *(unsigned short*) ptr));
 					}
 				} else if (mode == 10) {
 					if (ptr != 0) {
 						d2_SetForm((int) dlg, 1);
-						io_AppendText(0x1cde);
+						io_AppendText((char*) (0x1cde));
 						d2_SetForm((int) dlg, 3);
 						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText(0x1cdb, *(unsigned short*) ptr));
+							io_AppendText((char*) (0x1cdb), *(unsigned short*) ptr));
 					} else {
 						d2_SetForm((int) dlg, 1);
-						io_AppendText(0x1cdd);
+						io_AppendText((char*) (0x1cdd));
 						mode = 2;
 					}
 				}
@@ -175,17 +175,17 @@ void __cdecl d2_ShowPrivilegien(void)
 					state[i] = r;
 					if (r == mode) {
 						if (count) {
-							io_AppendText((int) g_68b300);
+							io_AppendText((char*) ((int) g_68b300));
 						}
 						keys[i] = d2_GetWindowListItem((int) dlg, 2,
-							io_AppendText((int) fmt, q.name));
+							io_AppendText((char*) ((int) fmt), q.name));
 						count++;
 					} else if (mode == 2 && r == 9) {
 						if (count) {
-							io_AppendText((int) g_68b300);
+							io_AppendText((char*) ((int) g_68b300));
 						}
 						h = d2_GetWindowListItem((int) dlg, 2,
-							io_AppendText((int) fmt, q.name));
+							io_AppendText((char*) ((int) fmt), q.name));
 						keys[i] = -1;
 						((D2_CONTROL_TL*) d2_Controls)[h].disabled = 1;
 						((D2_CONTROL_TL*) d2_Controls)[h].value_060 = 1;
@@ -196,11 +196,11 @@ void __cdecl d2_ShowPrivilegien(void)
 					d2_SetForm((int) dlg, 2);
 					win = d2_CurrentWindowId;
 					d2_SetForm((int) dlg, 4);
-					io_AppendText((int) str_dollar_C);
+					io_AppendText((char*) ((int) str_dollar_C));
 					d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, win, 0x767);
 				} else {
 					d2_SetForm((int) dlg, 4);
-					io_AppendText((int) str_dollar_C);
+					io_AppendText((char*) ((int) str_dollar_C));
 				}
 			}
 		}

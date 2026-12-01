@@ -72,7 +72,7 @@ void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
@@ -113,7 +113,7 @@ int __cdecl d2_RunSaveGameDialog(Blob* src)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(0, 2);
-	io_AppendText(0x1c58);
+	io_AppendText((char*) (0x1c58));
 	d2_SetForm(0, 0);
 	d2_CreateWindowScrollbar(0x214, 0x168, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x82, &a, &b, &c);
 	d2_PopulateSaveSlotList(dlg, 1, slots, recs, s_6acfcc, 0);

@@ -40,7 +40,7 @@ extern int __cdecl d2_LoadForm(int, int, char*);
 extern void __cdecl d2_CenterDialogWindows(int);
 extern void __cdecl d2_SetOverlayAnimation(int, int);
 extern void __cdecl d2_SetForm(int, int);
-extern int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(int, int, int);
 extern void __cdecl d3snd_PlayWorkerOrderVoice(void);
 extern void __cdecl cm_SendCopyEntityData(Msg_59d380*);
@@ -95,7 +95,7 @@ int __cdecl d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
-	text = io_AppendText(0x1a8b, object);
+	text = io_AppendText((char*) (0x1a8b), object);
 	item1 = d2_GetWindowListItem(dlg, 1, text);
 	item2 = d2_GetWindowListItem(dlg, 1, text + 1);
 	d2_DialogButtonAction = -1;

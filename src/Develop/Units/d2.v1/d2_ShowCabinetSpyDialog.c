@@ -52,7 +52,7 @@ void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -107,17 +107,17 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	d2_SetValueGaugeStepLabels(lst, 3, *(int*) 0x14b53a4, *(int*) 0x14b53a8,
 	             *(int*) 0x14b53ac);
 	d2_SetForm(dlg, 3);
-	btn = io_AppendText(0x4024);
+	btn = io_AppendText((char*) (0x4024));
 	act.no = d2_GetWindowListItem(dlg, 3, btn);
 	act.yes = d2_GetWindowListItem(dlg, 3, btn + 1);
 	*(int*) &d2_DialogButtonAction = -1;
 	do {
 		j = d2_GetControlValue(lst);
 		d2_SetForm(dlg, 1);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x401e, 0x401c);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x401e), 0x401c);
 		amt = act.amt[j];
-		io_AppendText(0x401f, amt);
+		io_AppendText((char*) (0x401f), amt);
 		if (*(int*) 0x14ce8e0) {
 			*(int*) 0x774654 = 1;
 		} else if (*(int*) &d2_DialogButtonAction != -1) {

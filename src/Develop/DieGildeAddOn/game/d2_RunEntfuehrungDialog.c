@@ -17,7 +17,7 @@ int __cdecl d2_LoadForm(int a1, int a2, char* text);
 void __cdecl d2_CenterDialogWindows(int a1);
 void __cdecl d2_SetOverlayAnimation(int a1, int a2);
 void __cdecl d2_SetForm(int a1, int a2);
-int __cdecl io_AppendText(int a1, int a2, int a3, int a4);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int a1, int a2, int a3);
 int __cdecl main_RunFrameLoop(void* a1, int a2);
 void __cdecl d2_DestroyForm(int a1);
@@ -69,7 +69,7 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 	d2_CenterDialogWindows(dialogId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialogId, 1);
-	v9 = io_AppendText(0x19b9, *(unsigned short*) a0, 3, *(unsigned short*) a0);
+	v9 = io_AppendText((char*) (0x19b9), *(unsigned short*) a0, 3, *(unsigned short*) a0);
 	v10 = d2_GetWindowListItem(dialogId, 1, v9);
 	v9 = d2_GetWindowListItem(dialogId, 1, v9 + 1);
 	*(int*) &d2_DialogButtonAction = -1;

@@ -20,7 +20,7 @@ extern List8c_102cbc8 d2_RadioGroupItems[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl d2_CreateRadioGroup(int);
 int* __cdecl gm_FindNextMissionSpec(int, int*);
@@ -49,7 +49,7 @@ int __cdecl d2_ChooseMission(int missionKey)
 	h = d2_LoadForm(0, 0, g_68114c);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1ace);
+	io_AppendText((char*) (0x1ace));
 	d2_SetForm(h, 2);
 	prev = d2_CurrentWindowId;
 	d2_SetForm(h, 0);
@@ -57,7 +57,7 @@ int __cdecl d2_ChooseMission(int missionKey)
 	d2_SetForm(h, 2);
 	lst = d2_CreateRadioGroup(0);
 	for (it = gm_FindNextMissionSpec(missionKey, 0); it != 0; it = gm_FindNextMissionSpec(missionKey, it)) {
-		k = d2_GetWindowListItem(h, 2, io_AppendText((int) g_681140, it[2]));
+		k = d2_GetWindowListItem(h, 2, io_AppendText((char*) ((int) g_681140), it[2]));
 		*(int**) (((char*)&((D2_CONTROL_TL*)d2_Controls)[k].associated_object)) = it;
 		d2_AddToRadioGroup(lst, k);
 	}

@@ -39,6 +39,15 @@ typedef struct {
 } D3_SCENE_CTX_ENTRY;
 /* SIZE 0x3dc */
 
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0043e4d0 */
+int __cdecl d3_UpdateScene(void)
+{
+	/* stub */
+	return 0;
+}
+#else
 /* Flushes cached timing and walks the scene tree, then refreshes both
  * frame-rate counters. Re-entrant calls only run the trailing mode hook. */
 /* ADDRESS: GOLDTL 0x0043b170 */
@@ -102,3 +111,4 @@ void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, c
 	d3_IncrementScenePass(mode);
 	d3_SceneRenderLock--;
 }
+#endif

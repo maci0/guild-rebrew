@@ -47,7 +47,7 @@ void __cdecl d2_CenterDialogWindows(int h);
 void __cdecl d2_DestroyForm(int h);
 void __cdecl d2_SetForm(int h, int a);
 int __cdecl d2_GetWindowListItem(int h, int a, int b);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(char* e, int a);
 int __cdecl gm_CheckEntityStock(void* e, int a, char b);
 void __cdecl d2_ShowModalMessageBox(char* text, int a);
@@ -138,7 +138,7 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 1);
-	ret = io_AppendText(0x1dd1, 4, v, firstEntity->id, secondEntity->id);
+	ret = io_AppendText((char*) (0x1dd1), 4, v, firstEntity->id, secondEntity->id);
 	r1 = d2_GetWindowListItem(dialog, 1, ret);
 	r2 = d2_GetWindowListItem(dialog, 1, ret + 1);
 	d2_DialogButtonAction = -1;

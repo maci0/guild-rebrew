@@ -19,7 +19,7 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl gm_GetLawEntry(int, void*);
 int __cdecl gm_SetLawValue(char*, unsigned char, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(char*, int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -94,26 +94,26 @@ int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1ba9);
+	io_AppendText((char*) (0x1ba9));
 	switch (*(unsigned char*) ((char*) rec + 1)) {
 	case 0:
-		id = io_AppendText(0x13d0, id, 0x13d3);
+		id = io_AppendText((char*) (0x13d0), id, 0x13d3);
 		ctl = d2_GetWindowListItem(dlg, 1, id);
 		box = d2_GetWindowListItem(dlg, 1, id + 1);
 		d2_SetElementValue(ctl, rec[1], rec[2], rec[6]);
 		break;
 	case 1:
-		id = io_AppendText(0x13da, id, 0x13dd, rec[6] + 0x13dd);
+		id = io_AppendText((char*) (0x13da), id, 0x13dd, rec[6] + 0x13dd);
 		ctl = d2_GetWindowListItem(dlg, 1, id);
 		box = d2_GetWindowListItem(dlg, 1, id + 1);
 		add = 0x13dd;
 		break;
 	case 2:
-		ctl = d2_GetWindowListItem(dlg, 1, io_AppendText(0x13e3, id, id, 0x13e7 - rec[6]));
+		ctl = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x13e3), id, id, 0x13e7 - rec[6]));
 		keep = 0;
 		break;
 	case 3:
-		id = io_AppendText(0x13e9, 0x13ec, rec[6] + 0x13ec);
+		id = io_AppendText((char*) (0x13e9), 0x13ec, rec[6] + 0x13ec);
 		ctl = d2_GetWindowListItem(dlg, 1, id);
 		box = d2_GetWindowListItem(dlg, 1, id + 1);
 		add = 0x13ec;

@@ -40,7 +40,7 @@ void __cdecl he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 
@@ -74,8 +74,8 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 			return;
 		}
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
-		io_AppendText((int) "$C");
-		io_AppendText(0x10b4, *(unsigned short*) (u + 8), v);
+		io_AppendText((char*) ((int) "$C"));
+		io_AppendText((char*) (0x10b4), *(unsigned short*) (u + 8), v);
 		*(int*) (u + 0x70) = 1;
 		break;
 	case 1:

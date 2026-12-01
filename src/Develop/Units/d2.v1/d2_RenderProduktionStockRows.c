@@ -15,7 +15,7 @@ int __cdecl d2_AddWindowImage(int, int, int, int, int);
 void __cdecl d2_SetControlText(int, int);
 void __cdecl d2_SetElementFont(int, int);
 void __cdecl d2_DestroyElement(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_GetSeason(int*);
 int __cdecl main_GetLanguage(void);
 #include <stdlib.h>
@@ -252,12 +252,12 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			d2_CurrentWindowId = g_row_last(g_row(i));
 			if (mode != 0) {
 				if (mode != 1) {
-					io_AppendText(0x6aa164, delta, 0x51e, 0xbb, g_row_type(g_row(i)) * 2 + 0x9a8);
+					io_AppendText((char*) (0x6aa164), delta, 0x51e, 0xbb, g_row_type(g_row(i)) * 2 + 0x9a8);
 				} else {
-					io_AppendText(0x6aa17c, delta, 0x51e, 0xba, g_row_type(g_row(i)) * 2 + 0x9a8);
+					io_AppendText((char*) (0x6aa17c), delta, 0x51e, 0xba, g_row_type(g_row(i)) * 2 + 0x9a8);
 				}
 			} else {
-				io_AppendText(0x6aa194, delta, 0x51e, 0xb8, g_row_type(g_row(i)) * 2 + 0x9a8);
+				io_AppendText((char*) (0x6aa194), delta, 0x51e, 0xb8, g_row_type(g_row(i)) * 2 + 0x9a8);
 			}
 		} else if (pick != 0) {
 			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
@@ -265,36 +265,36 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			if (g_id_field(g_row(i), 0x36) == 1) {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc1, (unsigned int) g_id_field(g_row(i), 0x36),
+					io_AppendText((char*) (0xc1), (unsigned int) g_id_field(g_row(i), 0x36),
 					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				case 1:
-					io_AppendText(0xc1, g_row_type(g_row(i)) * 2 + 0x9a8,
+					io_AppendText((char*) (0xc1), g_row_type(g_row(i)) * 2 + 0x9a8,
 					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				}
 			} else {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc2, g_row_type(g_row(i)) * 2 + 0x9a8,
+					io_AppendText((char*) (0xc2), g_row_type(g_row(i)) * 2 + 0x9a8,
 					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				case 1:
-					io_AppendText(0xc2, (unsigned int) g_id_field(g_row(i), 0x36),
+					io_AppendText((char*) (0xc2), (unsigned int) g_id_field(g_row(i), 0x36),
 					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				}
 			}
 			state = g_row_val(g_row(i), key);
 			if (state == 1) {
-				io_AppendText(0xc3, state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
+				io_AppendText((char*) (0xc3), state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			} else {
-				io_AppendText(0xc4, state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
+				io_AppendText((char*) (0xc4), state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			}
 			if (pick == 1) {
-				io_AppendText(0xc5);
+				io_AppendText((char*) (0xc5));
 			} else {
-				io_AppendText(0xc6, pick);
+				io_AppendText((char*) (0xc6), pick);
 			}
 		} else {
 			pick = 1;
@@ -303,31 +303,31 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			if (g_id_field(g_row(i), 0x36) == 1) {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc1, (unsigned int) g_id_field(g_row(i), 0x36),
+					io_AppendText((char*) (0xc1), (unsigned int) g_id_field(g_row(i), 0x36),
 					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				case 1:
-					io_AppendText(0xc1, g_row_type(g_row(i)) * 2 + 0x9a8,
+					io_AppendText((char*) (0xc1), g_row_type(g_row(i)) * 2 + 0x9a8,
 					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				}
 			} else {
 				switch (main_GetLanguage()) {
 				case 0:
-					io_AppendText(0xc2, g_row_type(g_row(i)) * 2 + 0x9a8,
+					io_AppendText((char*) (0xc2), g_row_type(g_row(i)) * 2 + 0x9a8,
 					             (unsigned int) g_id_field(g_row(i), 0x36));
 					break;
 				case 1:
-					io_AppendText(0xc2, (unsigned int) g_id_field(g_row(i), 0x36),
+					io_AppendText((char*) (0xc2), (unsigned int) g_id_field(g_row(i), 0x36),
 					             g_row_type(g_row(i)) * 2 + 0x9a8);
 					break;
 				}
 			}
 			state = g_row_val(g_row(i), key);
 			if (state == 1) {
-				io_AppendText(0xc3, pick, g_row_cat(g_row(i), key) * 2 + 0x9a8);
+				io_AppendText((char*) (0xc3), pick, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			} else {
-				io_AppendText(0xc4, state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
+				io_AppendText((char*) (0xc4), state, g_row_cat(g_row(i), key) * 2 + 0x9a8);
 			}
 		}
 

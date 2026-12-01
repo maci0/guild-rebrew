@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x00436fb0 */
-char __cdecl fcn_00436fb0(void)
+char __cdecl d3_GetDefaultRenderResult(void)
 {
     return 1;
 }

@@ -47,7 +47,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_PositionFormWindows(int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -160,7 +160,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 	d2_CenterForm(win1, 3);
 	d2_PositionFormWindows(win1, 1);
 	d2_SetForm(win1, 0);
-	io_AppendText(0x1abb);
+	io_AppendText((char*) (0x1abb));
 	d3_SetViewport((float) g_1040494, (float) d2_ScreenHeight, 0.0f, 0.0f, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
 	win2 = d2_LoadForm(0, 0, (char*) 0x6a4194);
 	d2_CenterForm(win2, 3);
@@ -190,7 +190,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 			dir[1] = 0.0f;
 			dir[2] = 0.0f;
 			d2_SetForm(win2, 1);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			pos[0] = pos[0] + *(float*) (sel + 0x4c);
 			pos[1] = pos[1] + *(float*) (sel + 0x50);
 			pos[2] = pos[2] + *(float*) (sel + 0x54);
@@ -204,9 +204,9 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 						idx = txt_FindEntryIndex(data.keybuf);
 						if (idx != -1) {
 							d2_SetForm(win2, 1);
-							io_AppendText(idx);
-							io_AppendText(0x68b300);
-							io_AppendText(idx + 1);
+							io_AppendText((char*) (idx));
+							io_AppendText((char*) (0x68b300));
+							io_AppendText((char*) (idx + 1));
 						}
 						d3_SetObjectVisible(sel, 0);
 						highlight = data.values[i];

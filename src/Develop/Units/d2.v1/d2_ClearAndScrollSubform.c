@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 void __cdecl d2_SetForm(int, int);
-char* __cdecl io_AppendText(char*, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearWindowChildren(int, int);
 void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 

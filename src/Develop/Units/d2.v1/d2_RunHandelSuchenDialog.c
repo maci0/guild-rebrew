@@ -39,7 +39,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitPlayerBar(int, int);
 void __cdecl d2_ResetBuildingUiSlots(void);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -103,7 +103,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	d2_SetForm(total, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(total, 3);
-	io_AppendText(0x1806);
+	io_AppendText((char*) (0x1806));
 	d2_InitPlayerBar(gebaeude, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterDialogWindows(total);

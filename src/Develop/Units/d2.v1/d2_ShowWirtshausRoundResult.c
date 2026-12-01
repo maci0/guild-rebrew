@@ -14,7 +14,7 @@ int __cdecl gm_UpdateDiceGameState();
 int __cdecl cm_RequestTransferCurrencyNoKill();
 int __cdecl gm_LookupEntityRecordById();
 int __cdecl gm_AmountToUnits();
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer();
 int __cdecl d3_EndCameraAndUiMode();
 int __cdecl d2_InitWindowBounds();
@@ -44,7 +44,7 @@ int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)
 
 	if (*(unsigned char*) (*(char**) (self + 0xc) + 2) == 6) {
 		d2_SetForm(window, 3);
-		io_AppendText((int) &str_CZ_s, *(char**) (self + 0xc) + 0x30);
+		io_AppendText((char*) ((int) &str_CZ_s), *(char**) (self + 0xc) + 0x30);
 		i = 0;
 		x = 0x1c;
 		y = 0x1d;
@@ -56,7 +56,7 @@ int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)
 		}
 	} else {
 		d2_SetForm(window, 2);
-		io_AppendText((int) &str_CZ_s, *(char**) (self + 0xc) + 0x30);
+		io_AppendText((char*) ((int) &str_CZ_s), *(char**) (self + 0xc) + 0x30);
 		i = 0;
 		x = 0x1c;
 		y = 0x1d;
@@ -74,7 +74,7 @@ int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)
 
 	if (*(unsigned char*) (*(char**) (self + 0x30) + 2) == 6) {
 		d2_SetForm(window, 3);
-		io_AppendText((int) &str_CZ_s, *(char**) (self + 0x30) + 0x30);
+		io_AppendText((char*) ((int) &str_CZ_s), *(char**) (self + 0x30) + 0x30);
 		i = 0;
 		x = 0x1c;
 		y = 0x1d;
@@ -86,7 +86,7 @@ int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)
 		}
 	} else {
 		d2_SetForm(window, 2);
-		io_AppendText((int) &str_CZ_s, *(char**) (self + 0x30) + 0x30);
+		io_AppendText((char*) ((int) &str_CZ_s), *(char**) (self + 0x30) + 0x30);
 		i = 0;
 		x = 0x1c;
 		y = 0x1d;
@@ -106,7 +106,7 @@ int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)
 	d2_ClearWindowChildren(*(int*) &d2_CurrentWindowId, 1);
 	if ((*(int*) (self + 8) == 5 && *(unsigned char*) (*(char**) (self + 0xc) + 2) == 6)
 		|| (*(int*) (self + 8) == 6 && *(unsigned char*) (*(char**) (self + 0x30) + 2) == 6)) {
-		return io_AppendText(0x1887, *(int*) (self + 0x54));
+		return io_AppendText((char*) (0x1887), *(int*) (self + 0x54));
 	}
-	return io_AppendText(0x1888, *(int*) (self + 0x54) / 2);
+	return io_AppendText((char*) (0x1888), *(int*) (self + 0x54) / 2);
 }

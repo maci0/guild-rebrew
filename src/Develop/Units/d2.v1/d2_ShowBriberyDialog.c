@@ -19,7 +19,7 @@ int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int dlg);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 void __cdecl d2_SetForm(int dlg, int flag);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
 void __cdecl cm_SendCopyEntityData(int a1);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
@@ -92,7 +92,7 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 	d2_CenterDialogWindows(option);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(option, 1);
-	index = io_AppendText(0x19f7, *(unsigned short*) choice, obj);
+	index = io_AppendText((char*) (0x19f7), *(unsigned short*) choice, obj);
 	other = d2_GetWindowListItem(option, 1, index);
 	index = d2_GetWindowListItem(option, 1, index + 1);
 	d2_DialogButtonAction = -1;

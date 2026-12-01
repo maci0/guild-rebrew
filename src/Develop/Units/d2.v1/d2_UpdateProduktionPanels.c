@@ -33,7 +33,7 @@ void __cdecl d2_DestroyElement(int id);
 int __cdecl gm_GetElapsedMinutes(void* a, void* b);
 void* __cdecl he_StartHandlungSearch(int n, ...);
 void* __cdecl he_fn_Handlung(void);
-void __cdecl io_AppendText(int a, ...);
+int __cdecl io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00594de0 */
 /* ADDRESS: GOLDDE 0x0057a8a0 */
@@ -151,10 +151,10 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 
 		if (i == 0) {
 			d2_CurrentWindowId = p->x4c;
-			io_AppendText(0xc8, span, 0x51e);
+			io_AppendText((char*) (0xc8), span, 0x51e);
 		} else {
 			d2_CurrentWindowId = p->x4c;
-			io_AppendText(0xc9, span, 0x51e, p->x0 * 2 + 0x9a8);
+			io_AppendText((char*) (0xc9), span, 0x51e, p->x0 * 2 + 0x9a8);
 		}
 		d2_SetForm(formIdArg, formTabArg);
 	}

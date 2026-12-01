@@ -26,7 +26,7 @@ void __cdecl he_AcceptDeathPactPayment(char*, struct house*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0055f2c0 */
@@ -58,8 +58,8 @@ void __cdecl he_HandleDeathPactPrompt(char* u)
 		}
 		d2_CenterDialogWindows(*(int*) (*(char**) (u + 0x74) + 8));
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
-		io_AppendText((int) str_dollar_C);
-		io_AppendText(0x40fd, *(unsigned short*) h, *(int*) (u + 0xb8));
+		io_AppendText((char*) ((int) str_dollar_C));
+		io_AppendText((char*) (0x40fd), *(unsigned short*) h, *(int*) (u + 0xb8));
 		d3snd_QueueSound(-7, 0, g_6a7f1c, -1, 0);
 		*(int*) (u + 0x70) = 1;
 		break;

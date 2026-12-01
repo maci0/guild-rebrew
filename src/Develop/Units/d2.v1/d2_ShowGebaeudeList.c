@@ -18,7 +18,7 @@ typedef struct {
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_InitWindowBounds(int);
 int __cdecl d2_PopulateOwnerBuildingList(char*, int, int*);
 int __cdecl d2_GetFormWindow(int, int);
@@ -42,7 +42,7 @@ void __cdecl d2_ShowGebaeudeList(void)
 	d2_SetForm(obj, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(obj, 1);
-	io_AppendText(0xb2);
+	io_AppendText((char*) (0xb2));
 	d2_SetForm(obj, 2);
 	n = d2_PopulateOwnerBuildingList(table, 0x80, rec.ids);
 	d2_SetForm(obj, 0);

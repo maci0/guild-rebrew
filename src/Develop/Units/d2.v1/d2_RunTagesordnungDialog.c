@@ -9,7 +9,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl amt_GetSpecialOfficeId(void);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -51,9 +51,9 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 	d2_SetForm(dialog, 5);
 	d2_AddWindowScrollButtons(0xffffffff, 0xffffffff, d2_CurrentWindowId, w, 0x767);
 	d2_SetForm(dialog, 1);
-	io_AppendText(a0 + 0x13a3);
+	io_AppendText((char*) (a0 + 0x13a3));
 	d2_SetForm(dialog, 2);
-	io_AppendText(0x139e);
+	io_AppendText((char*) (0x139e));
 	found = 0;
 	for (i = 0; i < n; i++) {
 		if (rec[i * 0x18 + 0x10] == 2) {
@@ -66,22 +66,22 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 				} else {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x27b;
 				}
-				io_AppendText(0x139f, *(unsigned short*) otherEntity, *(unsigned short*) s, v9);
+				io_AppendText((char*) (0x139f), *(unsigned short*) otherEntity, *(unsigned short*) s, v9);
 			}
 		}
 	}
 	if (found == 0) {
-		io_AppendText(0x139d);
+		io_AppendText((char*) (0x139d));
 	}
 	d2_SetForm(dialog, 3);
 	if (a0 < 8) {
-		io_AppendText(0x13a0);
+		io_AppendText((char*) (0x13a0));
 		any = 0;
 		for (j = 0; j < n; j++) {
 			if (rec[j * 0x18 + 0x10] == 3) {
 				found = 0;
 				any |= 1;
-				io_AppendText(0x13a1, *(unsigned char*) (rec + j * 0x18 + 8) + 0x253);
+				io_AppendText((char*) (0x13a1), *(unsigned char*) (rec + j * 0x18 + 8) + 0x253);
 				k = 0;
 				h = (unsigned short*) gm_EntitySlotTable;
 				do {
@@ -90,13 +90,13 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 					}
 					if (*(unsigned char*) ((char*) h + 0x168) == *(unsigned char*) (rec + j * 0x18 + 8)) {
 						found |= 1;
-						io_AppendText((int) "$A$Z%1N2", *h);
+						io_AppendText((char*) ((int) "$A$Z%1N2"), *h);
 						k += 1;
 					}
 					h = (unsigned short*) ((char*) h + 0x21c);
 				} while ((int) h < (int) &g_85a0a0);
 				if (found == 0) {
-					io_AppendText(0x139d);
+					io_AppendText((char*) (0x139d));
 				}
 			}
 		}
@@ -129,20 +129,20 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 			h = (unsigned short*) ((char*) h + 0x21c);
 		} while (i < 4);
 		any = i;
-		io_AppendText(0x13a2);
+		io_AppendText((char*) (0x13a2));
 		if (k != 0) {
-			io_AppendText(0x13a3, k + 0x253);
+			io_AppendText((char*) (0x13a3), k + 0x253);
 			for (j = 0; j < i; j++) {
 				if (j == 0) {
-					io_AppendText((int) "$2A$Z%1N2", *pick[0]);
+					io_AppendText((char*) ((int) "$2A$Z%1N2"), *pick[0]);
 				} else {
-					io_AppendText((int) "$A$Z%1N2", *pick[j]);
+					io_AppendText((char*) ((int) "$A$Z%1N2"), *pick[j]);
 				}
 			}
 		}
 	}
 	if (any == 0) {
-		io_AppendText(0x139d);
+		io_AppendText((char*) (0x139d));
 	}
 	do {
 		if (*(int*) &io_RightButtonReleased != 0) {

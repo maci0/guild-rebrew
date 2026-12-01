@@ -36,7 +36,7 @@ int __cdecl fcn_00502850();
 int __cdecl gm_QueryEntities();
 int __cdecl fcn_00503fe0();
 int __cdecl gm_LookupEntityRecordById();
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer();
 int __cdecl d3_AnimateCameraToStoredTransform();
 int __cdecl sv_ResetSelectionState();
@@ -146,8 +146,8 @@ label_5c221e:
     d2_CenterDialogWindows(v9);
     d2_SetOverlayAnimation(0,0);
     d2_SetForm(v9,1);
-    io_AppendText(0x6811b0);
-    io_AppendText(0x1780,&timer);
+    io_AppendText((char*) (0x6811b0));
+    io_AppendText((char*) (0x1780),&timer);
     party.count = 0;
     v12 = 0;
     do {
@@ -155,15 +155,15 @@ label_5c221e:
       if (v2) {
         party.members[party.count].ent = v2;
         party.count++;
-        io_AppendText(0x1781,*v2);
+        io_AppendText((char*) (0x1781),*v2);
       }
       v12 += 1;
     } while (v12 < 4);
-    io_AppendText(0x1782,v13 + 0x1773);
+    io_AppendText((char*) (0x1782),v13 + 0x1773);
     if (v37)
-      io_AppendText(0x1783,v5 + 0x177a);
+      io_AppendText((char*) (0x1783),v5 + 0x177a);
     gm_ResolveDinnerParty(&party,0);
-    io_AppendText(0x1784,party.text);
+    io_AppendText((char*) (0x1784),party.text);
     d2_DialogButtonAction = -1;
     do {
       if (io_RightButtonReleased)
@@ -179,8 +179,8 @@ label_5c221e:
     d2_SetOverlayAnimation(0,0);
     d2_DialogButtonAction = 0xffffffff;
     d2_SetForm(v9,1);
-    io_AppendText(0x6811b0);
-    io_AppendText(0x1772);
+    io_AppendText((char*) (0x6811b0));
+    io_AppendText((char*) (0x1772));
     v18 = 0;
     do {
       v13 = v18 & 0xff;
@@ -223,8 +223,8 @@ label_5c221e:
     if (v10) {
       if (v37) { 
         d2_SetForm(v28,1);
-        io_AppendText(0x6811b0);
-        io_AppendText(0x1779);
+        io_AppendText((char*) (0x6811b0));
+        io_AppendText((char*) (0x1779));
         v18 = 0;
         do {
           v13 = v18 & 0xff;
@@ -289,8 +289,8 @@ label_5c221e:
             v12 = 0;
             v18 = 0;
             d2_SetForm(v9,1);
-            io_AppendText(0x6811b0);
-            io_AppendText(0x1769,&timer);
+            io_AppendText((char*) (0x6811b0));
+            io_AppendText((char*) (0x1769),&timer);
             party.text = 0;
             v10 = 0;
             party.count = 0;
@@ -300,7 +300,7 @@ label_5c221e:
             do {
               v2 = *(unsigned short **)((int)v20 + v12);
               if (v2) { 
-                v11 = io_AppendText(0x176a,*v2);
+                v11 = io_AppendText((char*) (0x176a),*v2);
                 *(unsigned int *)((int)v17 + v12) = d2_GetWindowListItem(v9,1,v11);
                 party.members[party.count].ent = v2;
                 v10 += 1;
@@ -313,14 +313,14 @@ label_5c221e:
             } while (v12 < 0x10);
             gm_ResolveDinnerParty(&party,0);
             d2_SetForm(v9,2);
-            io_AppendText(0x6811b0);
-            v11 = io_AppendText(0x176b,party.text);
+            io_AppendText((char*) (0x6811b0));
+            v11 = io_AppendText((char*) (0x176b),party.text);
             v12 = d2_GetWindowListItem(v9,2,v11);
             v36 = v12;
             if (v10 == 4)
               d2_SetElementEnabled(v12,0);
             d2_SetForm(v9,3);
-            io_AppendText(0x6811b0);
+            io_AppendText((char*) (0x6811b0));
             io_FormatTextBuffer(buttonLabelA,0x176c);
             io_FormatTextBuffer(buttonLabelB,0x176d);
             d2_CreateButtonRow(d2_CurrentWindowId,0,buttons,2,buttonLabelA,buttonLabelB);

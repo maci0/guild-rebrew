@@ -13,7 +13,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 unsigned char __cdecl d2_GetControlValue(int);
 void __cdecl d2_SetFormVisibility(int, int);
@@ -39,9 +39,9 @@ int __cdecl d2_ChoosePlayerCount(void)
 	d2_SetElementValue(d, 2, 8, (unsigned char) (*(int*)&gm_PlayerCount));
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1ab5);
+	io_AppendText((char*) (0x1ab5));
 	d2_SetForm(h, 2);
-	io_AppendText((int) g_6a2300, 0x7d, 0x7e);
+	io_AppendText((char*) ((int) g_6a2300), 0x7d, 0x7e);
 	while (main_RunFrameLoop(d2_ChoosePlayerCount, 0x24087) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

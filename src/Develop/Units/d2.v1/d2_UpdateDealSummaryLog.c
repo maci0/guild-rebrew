@@ -35,7 +35,7 @@ extern volatile int gm_GameTicks;
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x0056dcc0 */
 void __cdecl d2_UpdateDealSummaryLog(char* w)
@@ -70,14 +70,14 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 				}
 			}
 			if (j != 0) {
-				io_AppendText((int) "$A");
+				io_AppendText((char*) ((int) "$A"));
 			} else {
-				io_AppendText((int) "$C");
+				io_AppendText((char*) ((int) "$C"));
 			}
 			if (*(unsigned short*) (o + 0x27) != 0xffff && &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (o + 0x27)] != ((ENTITY_RECORD*)gm_CityEntity)) {
-				io_AppendText(0x406d, *(unsigned short*) (o + 0x27), o, msg);
+				io_AppendText((char*) (0x406d), *(unsigned short*) (o + 0x27), o, msg);
 			} else {
-				io_AppendText(0x406c, o, msg);
+				io_AppendText((char*) (0x406c), o, msg);
 			}
 			cnt++;
 		}
@@ -90,8 +90,8 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 		if (g_774a1c != 0) {
 			g_774a1c = 0;
 			((struct deal*)d2_KanoneHitTable)[i].state = -1;
-			io_AppendText((int) "$C");
-			io_AppendText(0x406e);
+			io_AppendText((char*) ((int) "$C"));
+			io_AppendText((char*) (0x406e));
 			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
 			return;
 		}

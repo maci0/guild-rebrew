@@ -29,7 +29,7 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -79,7 +79,7 @@ void __cdecl d2_ShowLoanDialog(char* p)
 	*(int*) (arg + 0x10162f0) = 0x18;
 	*(int*) (arg + 0x10162f4) = 0x18;
 	d2_SetForm(dialog, 1);
-	io_AppendText(0x18c9, *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+	io_AppendText((char*) (0x18c9), *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 	d2_SetOverlayAnimation(0, 0);
 	while (main_RunFrameLoop(d2_ShowLoanDialog, 0x677c7) != 0) {
 		if (refresh) {
@@ -97,16 +97,16 @@ void __cdecl d2_ShowLoanDialog(char* p)
 			d2_SetForm(dialog, 4);
 			io_AppendText(str_dollar_C);
 			if (count >= 9) {
-				io_AppendText(0x18cb);
+				io_AppendText((char*) (0x18cb));
 				refresh = 1;
 			} else if (count >= 3) {
-				io_AppendText(0x18cc);
+				io_AppendText((char*) (0x18cc));
 				refresh = 1;
 			} else {
 				if (count == 0) {
-					io_AppendText(0x18cd, *(unsigned short*) (p + 0x27), p);
+					io_AppendText((char*) (0x18cd), *(unsigned short*) (p + 0x27), p);
 				} else {
-					io_AppendText(0x18ca, *(unsigned short*) (p + 0x27), p, count, n);
+					io_AppendText((char*) (0x18ca), *(unsigned short*) (p + 0x27), p, count, n);
 				}
 				refresh = 0;
 			}
@@ -134,7 +134,7 @@ void __cdecl d2_ShowLoanDialog(char* p)
 					rows[i].line = line;
 					*(int*) (rows[i].image * 0x3cc + 0x10161cc) = 0x56;
 					*(int*) (rows[i].image * 0x3cc + 0x1015f58) = 0x10;
-					io_AppendText(0x18d6, *(unsigned int*) (line + 0xb4), *(unsigned int*) (line + 0xc0), line + 0xc4);
+					io_AppendText((char*) (0x18d6), *(unsigned int*) (line + 0xb4), *(unsigned int*) (line + 0xc0), line + 0xc4);
 					index++;
 					y += h + 8;
 				}

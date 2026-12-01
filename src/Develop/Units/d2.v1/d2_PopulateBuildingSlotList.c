@@ -1,5 +1,5 @@
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void* __cdecl FindSlotEntryFiltered(int, char*, void*, void*, int);
 char __cdecl gm_GetEntitySlotIndex(int, int*);
@@ -58,9 +58,9 @@ void __cdecl d2_PopulateBuildingSlotList(char* building, DialogState* st, unsign
 		saved = *(int*) (g_1016198 + st->slot * 0x3cc);
 	}
 	d2_SetForm(st->handle, 2);
-	io_AppendText((int) str_dollar_C);
+	io_AppendText((char*) ((int) str_dollar_C));
 	d2_SetForm(st->handle, 4);
-	io_AppendText((int) str_dollar_C);
+	io_AppendText((char*) ((int) str_dollar_C));
 	{
 		int id2;
 		d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &id2, &id1, (int*) &type);

@@ -22,7 +22,7 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_GetControlValue(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(void*, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl gm_ModifyHealth(int, int);
@@ -76,8 +76,8 @@ void __cdecl d2_RunEhrerbietungDialog(char* entity)
     do {
         amount = d2_GetControlValue(control);
         d2_SetForm(dialog, 1);
-        io_AppendText((int) str_dollar_C);
-        io_AppendText(0x420a, 0x4207, *(unsigned short*) target, amount);
+        io_AppendText((char*) ((int) str_dollar_C));
+        io_AppendText((char*) (0x420a), 0x4207, *(unsigned short*) target, amount);
         if (io_RightButtonReleased != 0) {
             d2_DialogCloseRequested = 1;
         } else if (d2_DialogButtonAction != -1) {

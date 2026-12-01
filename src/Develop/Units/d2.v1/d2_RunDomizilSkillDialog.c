@@ -27,7 +27,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -68,10 +68,10 @@ int __cdecl d2_RunDomizilSkillDialog(char* e, int* unused)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	line = d2_GetWindowListItem(h, 1, io_AppendText(0x403a, 0x182, gm_ActiveTownIndex));
+	line = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x403a), 0x182, gm_ActiveTownIndex));
 	d2_SetElementValue(line, gm_AmountToUnits(tenth, gm_ActiveTownIndex), gm_AmountToUnits(n, gm_ActiveTownIndex), gm_AmountToUnits(tenth, gm_ActiveTownIndex));
 	d2_SetForm(h, 2);
-	s = io_AppendText(0x403b);
+	s = io_AppendText((char*) (0x403b));
 	ok = d2_GetWindowListItem(h, 2, s);
 	cancel = d2_GetWindowListItem(h, 2, s + 1);
 	d2_DialogButtonAction = -1;

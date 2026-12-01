@@ -31,7 +31,7 @@ unsigned short __cdecl gm_RandomMod(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-char* __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, char*);
 char* __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(int, int);
@@ -126,11 +126,11 @@ void __cdecl cut_PlayBirthCutscene(char* event)
 	d2_CenterDialogWindows(sc);
 	d2_SetForm(sc, 1);
 	if (child[9] == 0)
-		io_AppendText(0x1aae);
+		io_AppendText((char*) (0x1aae));
 	else
-		io_AppendText(0x1aaf);
+		io_AppendText((char*) (0x1aaf));
 	d2_SetForm(sc, 2);
-	w = d2_GetWindowListItem(sc, 2, io_AppendText((int) "$L%t", child + 0x30));
+	w = d2_GetWindowListItem(sc, 2, io_AppendText((char*) ((int) "$L%t"), child + 0x30));
 	d2_SetBildArgument(w, 0xf);
 	d2_SelectControl(w);
 	for (;;) {

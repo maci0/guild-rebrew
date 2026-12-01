@@ -36,7 +36,7 @@ void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, char*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00554f00 */
 /* ADDRESS: GOLDDE 0x0053b2b0 */
@@ -120,15 +120,15 @@ state_zero:
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 9) {
-		io_AppendText(0x42a3, name);
+		io_AppendText((char*) (0x42a3), name);
 	} else if (c == 8) {
-		io_AppendText(0x42a1, name);
+		io_AppendText((char*) (0x42a1), name);
 	} else if (c == 7) {
-		io_AppendText(0x429f, name);
+		io_AppendText((char*) (0x429f), name);
 	} else if (c == 2) {
-		io_AppendText(0x1618, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x116);
+		io_AppendText((char*) (0x1618), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x116);
 	} else {
-		io_AppendText(0x1617, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114));
+		io_AppendText((char*) (0x1617), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114));
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 2) {
@@ -163,15 +163,15 @@ state_zero:
 	c = *(unsigned char*) (obj + 0xac);
 	w = *(unsigned short*) p;
 	if (c == 9) {
-		io_AppendText(0x42a4, (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11d, (int) w);
+		io_AppendText((char*) (0x42a4), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11d, (int) w);
 	} else if (c == 8) {
-		io_AppendText(0x42a2, (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11c, (int) w);
+		io_AppendText((char*) (0x42a2), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11c, (int) w);
 	} else if (c == 7) {
-		io_AppendText(0x42a0, (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11b, (int) w);
+		io_AppendText((char*) (0x42a0), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11b, (int) w);
 	} else if (c == 2) {
-		io_AppendText(0x161b, (int) w);
+		io_AppendText((char*) (0x161b), (int) w);
 	} else {
-		io_AppendText(0x161a, (int) w, (int) w, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114), (int) w);
+		io_AppendText((char*) (0x161a), (int) w, (int) w, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114), (int) w);
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 2) {
@@ -189,6 +189,6 @@ state_zero:
 
 tail:
 	d2_SetForm(*(int*) (*(char**) (obj + 0x74) + 8), 2);
-	io_AppendText(0x161c);
+	io_AppendText((char*) (0x161c));
 	*(int*) (obj + 0x70) = 1;
 }

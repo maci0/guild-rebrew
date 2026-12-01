@@ -61,7 +61,7 @@ void __cdecl d2_InitWindowBounds(int a);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl gm_GetStraftatEvidenceOffer(int id, char* rec, int* out1, int* out2, int* idx);
 void __cdecl d2_ClearWindowChildren(int a, int b);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(struct sel* s);
 void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
@@ -135,7 +135,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 		if (changed) {
 			d2_SetForm(h, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText(0x18a3);
+			io_AppendText((char*) (0x18a3));
 			x = *(int*) (d2_CurrentWindow + 0xc) / 2;
 			y = (x - *(short*) (d2_FileObjTable + 0x1ebd8)) - 0x28;
 			for (j = 0, line = 0x46; line < 0x181; j++, line += 0x69) {
@@ -161,11 +161,11 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 				}
 			}
 			d2_SetForm(h, 2);
-			io_AppendText(EVIDENCE_EMPTY_TEXT);
+			io_AppendText((char*) (EVIDENCE_EMPTY_TEXT));
 			if (found) {
-				io_AppendText(0x18a8);
+				io_AppendText((char*) (0x18a8));
 			} else if (*(int*) (entry + 0x28) < gm_GameTime) {
-				rc = d2_GetWindowListItem(h, 2, io_AppendText(0x18a7));
+				rc = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x18a7)));
 				y = rc;
 			}
 		}

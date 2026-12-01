@@ -27,7 +27,7 @@ extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CreateRadioGroup(int);
 void __cdecl d2_AddToRadioGroup(int, int);
@@ -75,7 +75,7 @@ int __cdecl d2_RunMessageBox(int parent, int flags)
 	if (flags & 8) {
 		style = 0x717c6;
 	}
-	io_AppendText(parent);
+	io_AppendText((char*) (parent));
 	d2_CenterDialogWindows(dlg);
 	g_77470e = 1;
 	list = d2_CreateRadioGroup(0);

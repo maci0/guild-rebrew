@@ -13,7 +13,7 @@ extern char str_fmt_s[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl gm_CollectTradeItemsByKind(int);
 int __cdecl gm_QueryEntities(int, int, ...);
@@ -46,7 +46,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 	a2 = d2_LoadForm(0, 0, (char*) 0x6816e8);
 	d2_CenterDialogWindows(a2);
 	d2_SetForm(a2, 4);
-	d2_GetWindowListItem(a2, 4, io_AppendText(0x7d));
+	d2_GetWindowListItem(a2, 4, io_AppendText((char*) (0x7d)));
 	d2_SetForm(a2, 2);
 	win = a2;
 	if ((((BUILDING_PROTOTYPE*)src)->category) == 0x1c) {

@@ -12,7 +12,7 @@ void __cdecl d2_RunMissionBriefingDialog(int a, int b);
 int __cdecl d2_LoadForm(int a, int b, char* s);
 void __cdecl d2_CenterDialogWindows(int a);
 void __cdecl d2_SetForm(int a, int b);
-int __cdecl io_AppendText(int a, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int a, int b, int c);
 int __cdecl gm_AllocRandomMissionJob(int a, int b, int c);
 int __cdecl cm_RequestSysMessage(int a, void* b);
@@ -70,10 +70,10 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	dlg = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1b95, *(unsigned short*) slot);
-	r1 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1b96, 0x1b98));
-	r2 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1b96, 0x1b99));
-	r3 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1b96, 0x1b9a));
+	io_AppendText((char*) (0x1b95), *(unsigned short*) slot);
+	r1 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b98));
+	r2 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
+	r3 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
 
 	d2_DialogButtonAction = -1;
 	do {

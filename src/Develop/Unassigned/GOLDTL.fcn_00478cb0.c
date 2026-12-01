@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x00478cb0 */
-int __cdecl fcn_00478cb0(void)
+int __cdecl d2_DrawAlternateScaledSpriteNoop(void)
 {
     return 1;
 }

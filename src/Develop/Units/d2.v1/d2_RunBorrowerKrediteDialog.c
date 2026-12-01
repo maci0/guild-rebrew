@@ -5,7 +5,7 @@ extern int d2_CurrentWindowId, io_RightButtonReleased, d2_DialogCloseRequested;
 void* __cdecl d2_LoadForm(int a, int b, char* c);
 void __cdecl d2_CenterDialogWindows(int a);
 void __cdecl d2_SetForm(int a, int b);
-void __cdecl io_AppendText(void* id, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl main_RunFrameLoop(void* a, int b);
 void __cdecl d2_CloseWindow(int w);

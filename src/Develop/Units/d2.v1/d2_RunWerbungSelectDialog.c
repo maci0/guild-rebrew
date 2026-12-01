@@ -27,7 +27,7 @@ int __cdecl gm_FindWerbungCandidates(char*, int*, int*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_BuildPersonStatusDesc(Item*);
 int __cdecl gm_CalcWerbungSteps(int, int);
@@ -58,7 +58,7 @@ int __cdecl d2_RunWerbungSelectDialog(char* a0)
 	dlg = d2_LoadForm(0, 0, (char*) 0x6acbd4);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1ce3);
+	io_AppendText((char*) (0x1ce3));
 	d2_SetForm(dlg, 2);
 	w = (((int*) d2_CurrentWindow)[3] - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) / 4;
 	off = (((int*) d2_CurrentWindow)[3] - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) % 4 / 2;

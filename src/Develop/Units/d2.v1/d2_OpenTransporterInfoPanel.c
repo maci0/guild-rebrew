@@ -32,7 +32,7 @@ extern int g_6b5c48;
 unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
 int __cdecl d2_LoadForm(int a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
-void __cdecl io_AppendText(char* fmt, int a, int b);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
 int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);

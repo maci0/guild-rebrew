@@ -35,7 +35,7 @@ int __cdecl gs_StartCourtTrial(char* e, char* who, int n, int a4);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind);
 int __cdecl d2_BuildPersonStatusDesc(Row* r);
@@ -82,7 +82,7 @@ int __cdecl d2_RunBeweiseSichtenDialog(char* e, char* a2)
 	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Sichten");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x173f);
+	io_AppendText((char*) (0x173f));
 	d2_SetForm(dlg, 2);
 	win = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
@@ -109,7 +109,7 @@ int __cdecl d2_RunBeweiseSichtenDialog(char* e, char* a2)
 			d2_CreateRightAlignedText(text, ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x - 0xf, i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
 		}
 	} else {
-		io_AppendText(0x1741, gm_LocalPlayerSlot);
+		io_AppendText((char*) (0x1741), gm_LocalPlayerSlot);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;

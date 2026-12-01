@@ -23,7 +23,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 void __cdecl gm_ModifyHealth(int, int);
@@ -54,9 +54,9 @@ void __cdecl d2_RunDomizilKabinettDialog(int unused, char* p)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	io_AppendText("$C");
-	io_AppendText(0x407d, 0x4171, b);
+	io_AppendText((char*) (0x407d), 0x4171, b);
 	d2_SetForm(h, 2);
-	s = io_AppendText(0x407e);
+	s = io_AppendText((char*) (0x407e));
 	ok = d2_GetWindowListItem(h, 2, s);
 	cancel = d2_GetWindowListItem(h, 2, s + 1);
 	do {

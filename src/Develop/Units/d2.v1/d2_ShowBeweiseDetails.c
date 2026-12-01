@@ -42,7 +42,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ShowWrappedText(int, int, int, int, int);
 int __cdecl gm_GetLawEntry(int, Stat5bfd*);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
@@ -82,7 +82,7 @@ void __cdecl d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1742, *e);
+	io_AppendText((char*) (0x1742), *e);
 	d2_SetForm(h, 2);
 	for (k = 0; k < n; k++) {
 		d2_ShowWrappedText(g_14aa314[recs[k].kind].name, 10, k * 0x28 + 10, 0x13b, 0x55);
@@ -96,7 +96,7 @@ void __cdecl d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 	q[0] = 1;
 	d2_SetForm(h, 3);
 	if (gm_CheckPrivilege(0x16, e, q) & 2) {
-		io_AppendText(0x174a);
+		io_AppendText((char*) (0x174a));
 	}
 	d2_DialogButtonAction = -1;
 	do {

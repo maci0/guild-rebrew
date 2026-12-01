@@ -12,7 +12,7 @@ int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_AccumulateTyped2(int);
 int __cdecl d2_LoadForm(int, int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetFormWindow(int, int);
 int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
@@ -64,15 +64,15 @@ int __cdecl d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
     *(int *)(WEALTH_VA(0x10162f4, 0xfbb754) + g * 0x3cc) = 0xc;
 
     d2_SetForm(dialogWindow, 1);
-    io_AppendText(0x18ed);
+    io_AppendText((char*) (0x18ed));
     d2_SetForm(dialogWindow, 4);
-    io_AppendText(0x18ee, *subjectRecord);
-    io_AppendText(0x18ef, edi, r);
+    io_AppendText((char*) (0x18ee), *subjectRecord);
+    io_AppendText((char*) (0x18ef), edi, r);
 
     d2_SetForm(dialogWindow, 3);
-    q1 = d2_GetWindowListItem(dialogWindow, 3, io_AppendText(0x18f0));
+    q1 = d2_GetWindowListItem(dialogWindow, 3, io_AppendText((char*) (0x18f0)));
     d2_SetForm(dialogWindow, 5);
-    q2 = d2_GetWindowListItem(dialogWindow, 5, io_AppendText(0x18f1));
+    q2 = d2_GetWindowListItem(dialogWindow, 5, io_AppendText((char*) (0x18f1)));
     d2_SetForm(dialogWindow, 0);
 
     d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId,
@@ -112,13 +112,13 @@ int __cdecl d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
         if (edi == 1)
         {
             if (d2_PopulateOwnerBuildingList((int)subjectRecord, 0, 0) <= 0)
-                io_AppendText(0x18f2, *subjectRecord);
+                io_AppendText((char*) (0x18f2), *subjectRecord);
         }
         else if (edi == 2)
         {
             r = d2_PopulateKreditCards((int)subjectRecord, 9, (int)arr, dialogWindow, edi);
             if (r == 0)
-                io_AppendText(0x18f3, *subjectRecord);
+                io_AppendText((char*) (0x18f3), *subjectRecord);
         }
 
         }

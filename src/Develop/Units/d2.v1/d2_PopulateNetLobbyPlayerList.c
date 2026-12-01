@@ -31,7 +31,7 @@ extern int g_779c40;
 
 char* __cdecl d3_GetSceneEntry(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -47,7 +47,7 @@ void __cdecl d2_PopulateNetLobbyPlayerList(void)
 
 	y = 10;
 	d2_SetForm(d2_NetLobbyForm, 1);
-	io_AppendText((int) "$C");
+	io_AppendText((char*) ((int) "$C"));
 	for (i = 0; i < 8; i++) {
 		p = d3_GetSceneEntry(lb_LobbyPlayerList[i + 1]);
 		if (p != 0) {

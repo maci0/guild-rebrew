@@ -37,7 +37,7 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 void* __cdecl gm_SearchTable67(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x005ab170 */
 void __cdecl d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int dlg, int n)
@@ -65,7 +65,7 @@ void __cdecl d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int
 		*(int*) &((D2_WIN*)d2_Windows)[rows[i].text].pad14[4] = 0x10;
 		t = gm_SearchTable67(*(int*) (rows[i].obj + 0xac));
 		if (t != 0) {
-			io_AppendText(0x1f41, t, *(int*) (rows[i].obj + 0xb4), *(int*) (rows[i].obj + 0xc0), rows[i].obj + 0xc4);
+			io_AppendText((char*) (0x1f41), t, *(int*) (rows[i].obj + 0xb4), *(int*) (rows[i].obj + 0xc0), rows[i].obj + 0xc4);
 		}
 	}
 }

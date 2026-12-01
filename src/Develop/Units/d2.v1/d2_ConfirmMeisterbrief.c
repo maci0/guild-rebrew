@@ -61,7 +61,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
@@ -93,14 +93,14 @@ void __cdecl d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 	d2_SetForm(dlg, 1);
 	switch (mode) {
 	case 0x20:
-		s = io_AppendText(0x1938);
+		s = io_AppendText((char*) (0x1938));
 		btn1 = d2_GetWindowListItem(dlg, 1, s);
 		btn2 = d2_GetWindowListItem(dlg, 1, s + 1);
 		break;
 	case 0x10:
-		io_AppendText(0x1949);
-		io_AppendText(0x194b);
-		btn1 = d2_GetWindowListItem(dlg, 1, io_AppendText(0x194d));
+		io_AppendText((char*) (0x1949));
+		io_AppendText((char*) (0x194b));
+		btn1 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x194d)));
 		break;
 	default:
 		d2_DestroyForm(dlg);

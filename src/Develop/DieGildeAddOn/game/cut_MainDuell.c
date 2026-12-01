@@ -48,7 +48,7 @@ int __cdecl cut_PlayEventScript(char* name);
 int __cdecl ch_SpawnEntityCharacter(char* a0, int a1, int* a2, int* a3, int a4, int* a5);
 void __cdecl ch_SetBodyAttachment(char* e, int mode, char* name);
 int __cdecl d2_SetForm(int k, int i);
-void __cdecl io_AppendText(int a, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl fcn_0064d41a(char* out, char* fmt, ...);
 int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 int __cdecl sb_CheckVoicePlaying(int* a);
@@ -169,8 +169,8 @@ void __cdecl cut_MainDuell(char* a0)
     lvl = lvl * 3 + 0x10cb;
     do {
         d2_SetForm(g_68bfc0, 0);
-        io_AppendText(0x6811b0);
-        io_AppendText(lvl + i);
+        io_AppendText((char*) (0x6811b0));
+        io_AppendText((char*) (lvl + i));
         fcn_0064d41a(buf1, (char*) 0x68cd94, i);
         p = (char*) d3snd_PlaySoundEffectIfAllowed(-7, 0, buf1, -1);
         if (p != 0) {
@@ -186,10 +186,10 @@ void __cdecl cut_MainDuell(char* a0)
     ch_CreateAction((char*) sA.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd3c));
 
     d2_SetForm(g_68bfc0, 0);
-    io_AppendText(0x6811b0);
-    io_AppendText(0x10dd);
+    io_AppendText((char*) (0x6811b0));
+    io_AppendText((char*) (0x10dd));
     cut_WaitTicks(4);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     d3snd_PlaySoundEffect(-7, 0, (int) 0x68cd18, -1);
 
     cut_RunTurnRound((unsigned int*) a0, 0);
@@ -203,8 +203,8 @@ void __cdecl cut_MainDuell(char* a0)
     if (*(unsigned char*) (e + 0x94) == 1) {
         t = gm_NextCyclicShuffledIndex(6);
         d2_SetForm(g_68bfc0, 0);
-        io_AppendText(t + 0x10df);
-        io_AppendText(0x68b300);
+        io_AppendText((char*) (t + 0x10df));
+        io_AppendText((char*) (0x68b300));
         d3snd_PlaySoundEffect(sel0, bank, (int) 0x68cce4, t);
         p = ch_CreateQueuedAction((char*) sB.entity, 0x4dff50, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sB;
@@ -223,7 +223,7 @@ void __cdecl cut_MainDuell(char* a0)
     if (*(unsigned char*) (e + 0x94) == 1) {
         t = gm_NextCyclicShuffledIndex(6);
         d2_SetForm(g_68bfc0, 0);
-        io_AppendText(t + 0x10df);
+        io_AppendText((char*) (t + 0x10df));
         d3snd_PlaySoundEffect(sel0, bank, (int) 0x68cce4, t);
         p = ch_CreateQueuedAction((char*) sA.entity, 0x4dff50, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sA;
@@ -254,12 +254,12 @@ void __cdecl cut_MainDuell(char* a0)
         if ((cut_DuelAccuracyBoostA != 0 || cut_DuelDamageReductionA != 0) && (cut_DuelAccuracyBoostB != 0 || cut_DuelDamageReductionB != 0)) {
             t = cut_RandMod(9);
             d2_SetForm(g_68bfc0, 0);
-            io_AppendText(t + 0x1113);
+            io_AppendText((char*) (t + 0x1113));
             d3snd_PlaySoundEffect(-5, 0, (int) 0x68ccac, t);
             cut_WaitTicks(5);
         }
         d2_SetForm(g_68bfc0, 0);
-        io_AppendText(0x6811b0);
+        io_AppendText((char*) (0x6811b0));
         j++;
     }
     if (g_772f44 != 0) {
@@ -269,58 +269,58 @@ void __cdecl cut_MainDuell(char* a0)
             other = p = (char*) &sB;
         }
         d2_SetForm(g_68bfc0, 0);
-        io_AppendText(0x6811b0);
+        io_AppendText((char*) (0x6811b0));
         n = *(unsigned short*) p;
-        io_AppendText(0x111d, n, n);
+        io_AppendText((char*) (0x111d), n, n);
         cut_WaitTicks(5);
     } else {
         d2_SetForm(g_68bfc0, 0);
-        io_AppendText(0x6811b0);
-        io_AppendText(0x111c);
+        io_AppendText((char*) (0x6811b0));
+        io_AppendText((char*) (0x111c));
         p = other;
     }
 
     d2_SetForm(g_68bfc0, 0);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     if (keepA == 0) {
         if (g_772f58 != 0) {
-            io_AppendText(0x111e, sB.id & 0xffff);
+            io_AppendText((char*) (0x111e), sB.id & 0xffff);
             gm_ApplyEntityHealthDelta(sB.id, (int) ((g_772f58 & 0xff) * 5.0));
             sB.acc = (int) ((g_772f58 & 0xff) * 5.0 + sB.acc);
         } else {
-            io_AppendText(0x111f, sB.id & 0xffff, sB.id & 0xffff);
+            io_AppendText((char*) (0x111f), sB.id & 0xffff, sB.id & 0xffff);
         }
     } else {
         if (g_772f58 != 0)
-            io_AppendText(0x1120, sB.id & 0xffff);
+            io_AppendText((char*) (0x1120), sB.id & 0xffff);
         else
-            io_AppendText(0x1121, sB.id & 0xffff);
+            io_AppendText((char*) (0x1121), sB.id & 0xffff);
     }
     cut_WaitTicks(4);
 
     d2_SetForm(g_68bfc0, 0);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     if (keepB == 0) {
         if (g_772f59 != 0) {
-            io_AppendText(0x111e, sA.id & 0xffff);
+            io_AppendText((char*) (0x111e), sA.id & 0xffff);
             gm_ApplyEntityHealthDelta(sA.id, (int) ((g_772f59 & 0xff) * 5.0));
             sA.acc = (int) ((g_772f59 & 0xff) * 5.0 + sA.acc);
         } else {
-            io_AppendText(0x111f, sA.id & 0xffff, sA.id & 0xffff);
+            io_AppendText((char*) (0x111f), sA.id & 0xffff, sA.id & 0xffff);
         }
     } else {
         if (g_772f59 != 0)
-            io_AppendText(0x1120, sA.id & 0xffff);
+            io_AppendText((char*) (0x1120), sA.id & 0xffff);
         else
-            io_AppendText(0x1121, sA.id & 0xffff);
+            io_AppendText((char*) (0x1121), sA.id & 0xffff);
     }
     cut_WaitTicks(4);
 
     d2_SetForm(g_68bfc0, 0);
-    io_AppendText(0x6811b0);
+    io_AppendText((char*) (0x6811b0));
     if (p != 0) {
         if (*(unsigned char*) (p + 0x166) != 0) {
-            io_AppendText(0x1123 + *(unsigned char*) (p + 9), *(unsigned short*) p);
+            io_AppendText((char*) (0x1123 + *(unsigned char*) (p + 9)), *(unsigned short*) p);
             d3snd_PlaySoundEffect(-8, 0, (int) 0x68cc9c, *(unsigned char*) (p + 9) + 1);
             if (srv_GetEntityOfficeSlot(p, outR, outS) != 0) {
                 if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + (gm_LocalPlayerSlot & 0xffff) * 0x21c)) {
@@ -339,7 +339,7 @@ void __cdecl cut_MainDuell(char* a0)
             }
         }
     } else {
-        io_AppendText(0x1122, sB.id & 0xffff, sA.id & 0xffff);
+        io_AppendText((char*) (0x1122), sB.id & 0xffff, sA.id & 0xffff);
         d3snd_PlaySoundEffect(-8, 0, (int) 0x68cc9c, 0);
     }
 

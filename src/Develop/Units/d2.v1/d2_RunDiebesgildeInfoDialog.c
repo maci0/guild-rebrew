@@ -25,7 +25,7 @@ extern char g_6ab1e4[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -71,11 +71,11 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 	d = d2_LoadForm(0, 0, g_6ab1e4);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 1);
-	io_AppendText(0x19fb);
+	io_AppendText((char*) (0x19fb));
 	d2_SetOverlayAnimation(0, 0);
 	d2_ResetSelectionAndInput();
 	d2_SetForm(d, 3);
-	back = d2_GetWindowListItem(d, 3, io_AppendText(0x1ba6));
+	back = d2_GetWindowListItem(d, 3, io_AppendText((char*) (0x1ba6)));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(d, 2), 0x767);
 	do {
 		if (io_RightButtonReleased != 0) {
@@ -106,7 +106,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 							continue;
 						}
 						gm_EvalEntityInventoryValue(q, val);
-						b = d2_GetWindowListItem(d, 2, io_AppendText(0x19fc, *q + 0x427, *(unsigned short*) (q + 0x27), q, e + 0x1c, val[0], val[1], e[0x37], e[0x36]));
+						b = d2_GetWindowListItem(d, 2, io_AppendText((char*) (0x19fc), *q + 0x427, *(unsigned short*) (q + 0x27), q, e + 0x1c, val[0], val[1], e[0x37], e[0x36]));
 						btns[n] = b;
 						(*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[b].associated_object) = q;
 						if (grp == -1) {

@@ -36,7 +36,7 @@ int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_RunCharacterDebugDialog(void*);
-char* __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl he_CountActiveHandlungen(Ent_5b4c80*);
 int __cdecl d2_GetWindowListItem(int, int, char*);
 void __cdecl d2_UpdateWindowDrag(D2_WIN*);
@@ -84,8 +84,8 @@ void __cdecl d2_ShowCharacterActionDebug(void)
 			if (fill) {
 				d2_CurrentWindowId = left;
 				saved = *(int*) &((D2_WIN*)d2_Windows)[left].pad3c[0x21c];
-				io_AppendText((int) "$C");
-				ids[0] = d2_GetWindowListItem(-1, d2_CurrentWindowId, io_AppendText((int) "%ib[NIEMAND]$6THeCnt:%i$A", 2, he_CountActiveHandlungen(0)));
+				io_AppendText((char*) ((int) "$C"));
+				ids[0] = d2_GetWindowListItem(-1, d2_CurrentWindowId, io_AppendText((char*) ((int) "%ib[NIEMAND]$6THeCnt:%i$A"), 2, he_CountActiveHandlungen(0)));
 				((D2_CONTROL_TL*) d2_Controls)[ids[0]].associated_object = 0;
 				((D2_CONTROL_TL*) d2_Controls)[ids[0]].value_05c = 1;
 				n = 1;
@@ -95,7 +95,7 @@ void __cdecl d2_ShowCharacterActionDebug(void)
 					}
 					ids[i] = -1;
 					if (((Ent_5b4c80*)gm_EntitySlotTable)[i].slot != 0xffff) {
-						ids[i] = d2_GetWindowListItem(-1, d2_CurrentWindowId, io_AppendText((int) "%it[%1N4]$6THeCnt:%i$A", ((Ent_5b4c80*)gm_EntitySlotTable)[i].slot,
+						ids[i] = d2_GetWindowListItem(-1, d2_CurrentWindowId, io_AppendText((char*) ((int) "%it[%1N4]$6THeCnt:%i$A"), ((Ent_5b4c80*)gm_EntitySlotTable)[i].slot,
 							he_CountActiveHandlungen(&((Ent_5b4c80*)gm_EntitySlotTable)[i])));
 						((D2_CONTROL_TL*) d2_Controls)[ids[i]].associated_object = &((Ent_5b4c80*)gm_EntitySlotTable)[i];
 						n++;
@@ -106,7 +106,7 @@ void __cdecl d2_ShowCharacterActionDebug(void)
 							break;
 						}
 						d2_CurrentWindowId = right;
-						io_AppendText((int) "$C");
+						io_AppendText((char*) ((int) "$C"));
 						n = 0;
 					}
 				}

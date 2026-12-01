@@ -11,7 +11,7 @@ void __cdecl d2_SetControlText(int element, int a2);
 char* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 char* __cdecl gm_EntityAccumulate(int entity);
 int __cdecl gm_CollectEntityCarts(char* a, void** out);
-void __cdecl io_AppendText(int a1, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 
 /* ADDRESS: GOLDTL 0x005b5eb0 */
@@ -35,8 +35,8 @@ void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
         p++;
     } while ((int) p < 0x777ce8);
     d2_SetForm(*(int*) (windowContext + 0x234), 1);
-    io_AppendText(0x6811b0);
-    io_AppendText(0x1a1f);
+    io_AppendText((char*) (0x6811b0));
+    io_AppendText((char*) (0x1a1f));
     d2_SetForm(*(int*) (windowContext + 0x234), 3);
     v = gm_CollectEntityCarts(entityName, (void**) 0x777cc4);
     *(int*) 0x777cc0 = v;

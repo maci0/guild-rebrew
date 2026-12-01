@@ -45,7 +45,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -77,13 +77,13 @@ int __cdecl d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x4045, kind + 0x4172);
-	io_AppendText(kind + 0x4176);
+	io_AppendText((char*) (0x4045), kind + 0x4172);
+	io_AppendText((char*) (kind + 0x4176));
 	if (ok) {
-		io_AppendText(0x4046, 0x182);
+		io_AppendText((char*) (0x4046), 0x182);
 	}
 	d2_SetForm(dlg, 2);
-	item_idx = io_AppendText(0x4047);
+	item_idx = io_AppendText((char*) (0x4047));
 	yes = d2_GetWindowListItem(dlg, 2, item_idx);
 	no = d2_GetWindowListItem(dlg, 2, item_idx + 1);
 	d2_SetElementEnabled(yes, ok);

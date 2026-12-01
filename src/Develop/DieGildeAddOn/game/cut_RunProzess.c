@@ -25,7 +25,7 @@ void __cdecl cut_WaitTicks(int dur);
 void __cdecl d2_SetForm(int k, int i);
 int __cdecl gm_CalcTrialCourtFee(unsigned short* a, unsigned short* b);
 unsigned int* __cdecl gm_SelectEntityHeadSet(unsigned int a0);
-int __cdecl io_AppendText(int fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl sprintf(char*, const char*, ...);
 unsigned int __cdecl strlen(const char*);
 float __cdecl gm_CalcEntityFavor(unsigned int a, unsigned int b, unsigned int c);
@@ -223,21 +223,21 @@ int __cdecl cut_RunProzess(int a0)
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
 	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x1491);
+	io_AppendText((char*) (0x1491));
 	hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p3c, h2, "_PROZESS_NEU", 5);
 	while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x6811b0);
-	io_AppendText(0x1492, *(unsigned short*) p34, *(unsigned short*) p38,
+	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (0x1492), *(unsigned short*) p34, *(unsigned short*) p38,
 		*(unsigned short*) p34);
 	cut_WaitTicks(4);
 	h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x6811b0);
-	io_AppendText(0x1499, *(unsigned short*) p38);
+	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (0x1499), *(unsigned short*) p38);
 	hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p34, h2, "_PROZESS_NEU",
 		*(char*) (p38 + 9) == 1);
 	while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
@@ -287,8 +287,8 @@ int __cdecl cut_RunProzess(int a0)
 				h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 				gs_FormatStraftatText((int) work, *(S2d*) rec.c, flags[j]);
 				d2_SetForm(g_68bfc0, 0);
-				io_AppendText(0x68c998);
-				io_AppendText((int) work);
+				io_AppendText((char*) (0x68c998));
+				io_AppendText((char*) ((int) work));
 				hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p34, h2, "_PROZESS_GESETZ",
 					tbl.c[0x1e] & 0xff);
 				while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
@@ -296,14 +296,14 @@ int __cdecl cut_RunProzess(int a0)
 				}
 				cut_WaitTicks(1);
 				cut_RandMod(0x1e);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 				cut_WaitForScript(h);
 			}
 		}
 	}
 	msg.f04 = fsum;
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
-	io_AppendText(0x14ba, *(unsigned short*) p38, n);
+	io_AppendText((char*) (0x14ba), *(unsigned short*) p38, n);
 	{
 		char ch;
 
@@ -315,7 +315,7 @@ int __cdecl cut_RunProzess(int a0)
 	}
 	cut_WaitTicks(1);
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x6811b0);
+	io_AppendText((char*) (0x6811b0));
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-angeklagter.esc", (int) "0");
 	d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
 	{
@@ -351,7 +351,7 @@ int __cdecl cut_RunProzess(int a0)
 		msg.f0c = *(float*) &v2;
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		msg.state = 4;
 		if (v1 == 1) {
 			float fm;
@@ -363,12 +363,12 @@ int __cdecl cut_RunProzess(int a0)
 			msg.f04 = fsum - fm;
 			h = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_3_SCHULDIG.sbf", 0);
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, h, "_PROZESS_3_SCHULDIG", 0, 0);
-			io_AppendText(0x14bd, *(unsigned short*) p38, 0x14be);
+			io_AppendText((char*) (0x14bd), *(unsigned short*) p38, 0x14be);
 		} else {
 			h = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_3_NICHT_SCHULDIG.sbf", 0);
 			msg.i08 = 0;
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, h, "_PROZESS_3_NICHT_SCHULDIG", 0, 0);
-			io_AppendText(0x14bd, *(unsigned short*) p38, 0x14c4);
+			io_AppendText((char*) (0x14bd), *(unsigned short*) p38, 0x14c4);
 			if (p48 != 0 && n > 2) {
 				msg.state = 1;
 			}
@@ -384,12 +384,12 @@ int __cdecl cut_RunProzess(int a0)
 	if (msg.state == 1) {
 		msg.pad[1] = gm_CalcTrialTortureFee((int) p34, (int) p38);
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x14ca, *(unsigned short*) p34, *(unsigned short*) p38, msg.pad[1]);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x14ca), *(unsigned short*) p34, *(unsigned short*) p38, msg.pad[1]);
 		cut_WaitTicks(4);
 		h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-1.esc", (int) "");
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
 		cut_RunTurnRound((unsigned int*) a0, (int) &msg);
 		cut_WaitForScript(h);
@@ -408,7 +408,7 @@ int __cdecl cut_RunProzess(int a0)
 		st = *(int*) (cut_TrialVerdicts + i * 0x35c);
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		if (st == 1) {
 			rnd = cut_RandMod(6);
 			votes = cut_RandMod(6);
@@ -416,14 +416,14 @@ int __cdecl cut_RunProzess(int a0)
 			msg.hnd[5] = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_4_FOLTER_2.sbf", 0);
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, msg.hnd[2], "_PROZESS_4_FOLTER_1", rnd, 0x32);
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, msg.hnd[5], "_PROZESS_4_FOLTER_2", votes, 0x12c);
-			io_AppendText(0x14d9);
+			io_AppendText((char*) (0x14d9));
 			cut_WaitTicks(1);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-3.esc", (int) "1");
 			msg.pad[6] = 1;
 		} else {
 			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-2.esc", (int) "");
-			io_AppendText(0x14d8);
+			io_AppendText((char*) (0x14d8));
 			msg.pad[6] = 0;
 		}
 		cut_WaitTicks(4);
@@ -464,7 +464,7 @@ int __cdecl cut_RunProzess(int a0)
 			pend = work + strlen(work);
 			pent = gm_LookupEntityRecordById(*(int*) (a0 + 0x48));
 			d2_SetForm(g_68bfc0, 0);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "0");
 			msg.state = 2;
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
@@ -503,11 +503,11 @@ int __cdecl cut_RunProzess(int a0)
 			sprintf(buf, "_PROZESS_5_FOLTER2_%s", folterName[msg.pad[3]]);
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 			d2_SetForm(g_68bfc0, 0);
-			io_AppendText(0x6811b0);
-			io_AppendText(0x14dd, *(unsigned short*) p34, msg.pad[3] * 2 + 0xb20);
+			io_AppendText((char*) (0x6811b0));
+			io_AppendText((char*) (0x14dd), *(unsigned short*) p34, msg.pad[3] * 2 + 0xb20);
 			cut_WaitTicks(4);
 			d2_SetForm(g_68bfc0, 0);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
 			cut_WaitTicks(2);
 			cut_WaitForScript(h);
@@ -539,8 +539,8 @@ int __cdecl cut_RunProzess(int a0)
 			evt_StartGfxScript((int) "cutscenes\\prozess\\folter-create.esc", (int) str);
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 			d2_SetForm(g_68bfc0, 0);
-			io_AppendText(0x6811b0);
-			io_AppendText(0x14e4);
+			io_AppendText((char*) (0x6811b0));
+			io_AppendText((char*) (0x14e4));
 			hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p3c, h2, "_PROZESS_NEU", 4);
 			while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 				cut_WaitTicks(1);
@@ -552,15 +552,15 @@ int __cdecl cut_RunProzess(int a0)
 			} while (folterFile[msg.pad[3]][i++] != 0);
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
 			d2_SetForm(g_68bfc0, 0);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			h = evt_StartGfxScript((int) work, (int) "");
 			cut_WaitTicks(5);
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 			d2_SetForm(g_68bfc0, 0);
 			rnd = cut_RandMod(5);
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, msg.hnd[3], buf, rnd, 0x320);
-			io_AppendText(0x6811b0);
-			io_AppendText(0x14ec, tbl.i[msg.pad[3]] + rnd);
+			io_AppendText((char*) (0x6811b0));
+			io_AppendText((char*) (0x14ec), tbl.i[msg.pad[3]] + rnd);
 			cut_WaitTicks(5);
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
 			cut_EvaluateTortureStep(&msg);
@@ -573,10 +573,10 @@ int __cdecl cut_RunProzess(int a0)
 				d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, msg.hnd[1], "_PROZESS_5_FOLTER2_WEITER", 0, 0x1f4);
 				d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 				d2_SetForm(g_68bfc0, 0);
-				io_AppendText(0x6811b0);
-				io_AppendText(rnd + 0x1514);
-				io_AppendText(0x68112c);
-				io_AppendText(0x1510);
+				io_AppendText((char*) (0x6811b0));
+				io_AppendText((char*) (rnd + 0x1514));
+				io_AppendText((char*) (0x68112c));
+				io_AppendText((char*) (0x1510));
 				cut_WaitTicks(4);
 				didFolter = 1;
 			} else {
@@ -584,8 +584,8 @@ int __cdecl cut_RunProzess(int a0)
 				rnd = cut_RandMod(6);
 				d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 				d2_SetForm(g_68bfc0, 0);
-				io_AppendText(0x6811b0);
-				io_AppendText(rnd + 0x14e6);
+				io_AppendText((char*) (0x6811b0));
+				io_AppendText((char*) (rnd + 0x14e6));
 				d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, msg.hnd[0], "_PROZESS_5_FOLTER2_UNSCHULDSBETEUERUNG", rnd, 0x1f4);
 				cut_WaitTicks(5);
 			}
@@ -598,12 +598,12 @@ int __cdecl cut_RunProzess(int a0)
 	if (msg.pad[6] != 0) {
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 		if (msg.pad[7] != 0) {
-			io_AppendText(0x151e, *(unsigned short*) p38, *(unsigned short*) p34);
+			io_AppendText((char*) (0x151e), *(unsigned short*) p38, *(unsigned short*) p34);
 			msg.f04 = msg.f04 * 1.1f;
 		} else {
-			io_AppendText(0x151f, *(unsigned short*) p38, *(unsigned short*) p34);
+			io_AppendText((char*) (0x151f), *(unsigned short*) p38, *(unsigned short*) p34);
 			msg.f04 = msg.f04 * 0.8f;
 		}
 		cut_WaitTicks(4);
@@ -621,16 +621,16 @@ int __cdecl cut_RunProzess(int a0)
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "1");
 	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x6811b0);
+	io_AppendText((char*) (0x6811b0));
 	if (msg.pad[6] != 0) {
 		h0 = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_FOLTERERGEBNIS.sbf", 0);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
 		if (didFolter != 0) {
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, h0, "_PROZESS_6_FOLTERERGEBNIS", 0, 0x64);
-			io_AppendText(0x1520, *(unsigned short*) p38, 0x1521);
+			io_AppendText((char*) (0x1520), *(unsigned short*) p38, 0x1521);
 		} else {
 			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, h0, "_PROZESS_6_FOLTERERGEBNIS", 1, 0x64);
-			io_AppendText(0x1520, *(unsigned short*) p38, 0x1522);
+			io_AppendText((char*) (0x1520), *(unsigned short*) p38, 0x1522);
 		}
 		cut_WaitTicks(4);
 	}
@@ -639,8 +639,8 @@ int __cdecl cut_RunProzess(int a0)
 	d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, hAnk, "_PROZESS_6_ANKUENDIGUNG", 0, 0);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x6811b0);
-	io_AppendText(0x1523);
+	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (0x1523));
 	cut_WaitTicks(4);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "1");
@@ -664,13 +664,13 @@ int __cdecl cut_RunProzess(int a0)
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-3.esc", (int) "");
 	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 	d2_SetForm(g_68bfc0, 0);
-	io_AppendText(0x6811b0);
-	io_AppendText(0x1528, *(unsigned short*) p3c);
+	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (0x1528), *(unsigned short*) p3c);
 	cut_WaitTicks(2);
 	acc = *(int*) (cut_TrialVerdicts + i * 0x35c);
 	votes = cut_RandMod(3) + *(int*) (cut_TrialVerdicts + i * 0x35c) * 3;
 	d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
-	io_AppendText(acc + 0x152c);
+	io_AppendText((char*) (acc + 0x152c));
 	cut_WaitTicks(2);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "1");
@@ -680,10 +680,10 @@ int __cdecl cut_RunProzess(int a0)
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-1.esc", (int) "");
 		d2_SetForm(g_68bfc0, 0);
 		nam = gm_LookupEntityRecordById(msg.id[3]);
-		io_AppendText(0x68112c);
-		io_AppendText(0x1528, *(unsigned short*) nam);
+		io_AppendText((char*) (0x68112c));
+		io_AppendText((char*) (0x1528), *(unsigned short*) nam);
 		cut_WaitTicks(2);
-		io_AppendText(x74 + 0x152c);
+		io_AppendText((char*) (x74 + 0x152c));
 		votes = cut_RandMod(3) + *(int*) (g_9b1210 + i * 0x35c) * 3;
 		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 		cut_WaitTicks(2);
@@ -695,10 +695,10 @@ int __cdecl cut_RunProzess(int a0)
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-2.esc", (int) "");
 		d2_SetForm(g_68bfc0, 0);
 		nam = gm_LookupEntityRecordById(msg.id[4]);
-		io_AppendText(0x68112c);
-		io_AppendText(0x1528, *(unsigned short*) nam);
+		io_AppendText((char*) (0x68112c));
+		io_AppendText((char*) (0x1528), *(unsigned short*) nam);
 		cut_WaitTicks(2);
-		io_AppendText(x74 + 0x152c);
+		io_AppendText((char*) (x74 + 0x152c));
 		votes = cut_RandMod(3) + *(int*) (g_9b156c + i * 0x35c) * 3;
 		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 		cut_WaitTicks(2);
@@ -735,9 +735,9 @@ int __cdecl cut_RunProzess(int a0)
 		}
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x152f, *(unsigned short*) p38);
-		io_AppendText(0x1530);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x152f), *(unsigned short*) p38);
+		io_AppendText((char*) (0x1530));
 		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_7_SCHULDIG",
 			((*(char*) (p38 + 9) == 1) & 1), 0x64);
 		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_7_SCHULDIG", 2, 0xfa);
@@ -746,7 +746,7 @@ int __cdecl cut_RunProzess(int a0)
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
 		cut_FormatProzessPunishment((int) p38, st, buf);
-		io_AppendText((int) buf);
+		io_AppendText((char*) ((int) buf));
 		if (*(char*) (p38 + 0x166) != 0) {
 			if (st == 4 || st == 6 || st == 8) {
 				int* p;
@@ -764,7 +764,7 @@ int __cdecl cut_RunProzess(int a0)
 		if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 			cut_ExecuteProzessPunishment((int) p38, st, (int) p3c, (int) p40, (int) p44);
 		}
-		io_AppendText(0x1531);
+		io_AppendText((char*) (0x1531));
 		eIdx = gm_LocalPlayerSlot;
 		if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 			div3 = msg.pad[0] / 3;
@@ -776,8 +776,8 @@ int __cdecl cut_RunProzess(int a0)
 				*(signed char*) 0x773d75, div3);
 		}
 		cut_WaitTicks(6);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x1557, msg.pad[0], *(unsigned short*) p38);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x1557), msg.pad[0], *(unsigned short*) p38);
 		cut_WaitTicks(4);
 	} else {
 		/* 0x4dee4f: not guilty verdict */
@@ -789,11 +789,11 @@ int __cdecl cut_RunProzess(int a0)
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-3.esc", (int) "");
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x152e, *(unsigned short*) p38);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x152e), *(unsigned short*) p38);
 		cut_WaitTicks(4);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x1557, msg.pad[0], *(unsigned short*) p34);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x1557), msg.pad[0], *(unsigned short*) p34);
 		cut_WaitTicks(4);
 		eIdx = gm_LocalPlayerSlot;
 		if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {

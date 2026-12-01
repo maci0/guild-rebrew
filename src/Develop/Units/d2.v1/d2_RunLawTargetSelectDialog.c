@@ -73,7 +73,7 @@ void* __cdecl d2_LoadForm(short, short, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 void __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -171,7 +171,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 	d2_CenterDialogWindows(dlg);
 	if (a3 != 0) {
 		d2_SetForm(dlg, 1);
-		io_AppendText(a3);
+		io_AppendText((char*) (a3));
 	}
 	if (n > 2) {
 		d2_SetForm(dlg, 2);

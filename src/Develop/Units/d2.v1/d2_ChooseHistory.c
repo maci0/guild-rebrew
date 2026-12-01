@@ -14,7 +14,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_SelectRadioGroup(int, int);
@@ -40,14 +40,14 @@ int __cdecl d2_ChooseHistory(void)
 	dialogHandle = d2_LoadForm(0, 0, g_68116c);
 	d2_CenterDialogWindows(dialogHandle);
 	d2_SetForm(dialogHandle, 0);
-	textStart = io_AppendText(0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
+	textStart = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
 	option0 = d2_GetWindowListItem(dialogHandle, 0, textStart);
 	option1 = d2_GetWindowListItem(dialogHandle, 0, textStart + 1);
 	option2 = d2_GetWindowListItem(dialogHandle, 0, textStart + 2);
 	option3 = d2_GetWindowListItem(dialogHandle, 0, textStart + 3);
 	option4 = d2_GetWindowListItem(dialogHandle, 0, textStart + 4);
 	option5 = d2_GetWindowListItem(dialogHandle, 0, textStart + 5);
-	option6 = d2_GetWindowListItem(dialogHandle, 0, io_AppendText((int) g_6a4078, 0x1acd));
+	option6 = d2_GetWindowListItem(dialogHandle, 0, io_AppendText((char*) ((int) g_6a4078), 0x1acd));
 	if (g_776704 <= -1) {
 		g_776704 = -1;
 	}

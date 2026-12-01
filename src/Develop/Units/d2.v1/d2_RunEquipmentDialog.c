@@ -33,7 +33,7 @@ int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ResetTrainingRows(int);
 int __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_ResetBuildingUiSlots(void);
@@ -116,7 +116,7 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 	win = d2_LoadForm(0, 0, s_6ac7b0);
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 3);
-	io_AppendText(0x19db);
+	io_AppendText((char*) (0x19db));
 	d2_ResetTrainingRows(v7);
 	d2_SetOverlayAnimation(0, 0);
 	d2_ResetBuildingUiSlots();

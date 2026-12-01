@@ -7,7 +7,7 @@ extern char d2_DialogButtonAction[];
 int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int k);
 int __cdecl d2_SetForm(int k, int i);
-void __cdecl io_AppendText(int a);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void* p, int a);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 int __cdecl gm_CountChildren(char* e, int* out_count);
@@ -27,9 +27,9 @@ void __cdecl d2_ShowWeinkellerDialog(void)
 	h = d2_LoadForm(0, 0, "locations\\wohnsitz\\weinkeller");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x42cf);
+	io_AppendText((char*) (0x42cf));
 	d2_SetForm(h, 2);
-	io_AppendText(0x42d1);
+	io_AppendText((char*) (0x42d1));
 	while (main_RunFrameLoop((void*) d2_ShowWeinkellerDialog, 0x677c7) != 0) {
 		if (*(int*) &io_RightButtonReleased != 0) {
 			*(int*) &d2_DialogCloseRequested = 1;

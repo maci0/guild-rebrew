@@ -34,7 +34,7 @@ extern char* d2_Controls;
 extern char* lpObjektePROT;
 
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
@@ -47,10 +47,10 @@ void __cdecl d2_PopulateProdSettingBars(int dlg, Entry* list, int* bars, int* ic
 	int h;
 
 	d2_SetForm(dlg, 1);
-	io_AppendText((int) "$C");
-	io_AppendText(0x1949);
+	io_AppendText((char*) ((int) "$C"));
+	io_AppendText((char*) (0x1949));
 	d2_SetForm(dlg, 2);
-	io_AppendText((int) "$C");
+	io_AppendText((char*) ((int) "$C"));
 	for (i = 0; i < 7; i++) {
 		if (list[i].id != 0) {
 			h = d2_AddElementToWindow(0xf, i * 0x30, list[i].id + 0xdf, d2_CurrentWindowId);

@@ -31,7 +31,7 @@ unsigned short* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
 float __cdecl eval_ObjektPreis2Credits(int, int);
@@ -125,7 +125,7 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 	han = d2_LoadForm(0, 0, g_6ac628);
 	d2_CenterDialogWindows(han);
 	d2_SetForm(han, 1);
-	io_AppendText(0x17ce);
+	io_AppendText((char*) (0x17ce));
 	d2_SetForm(han, 0);
 	if (nslots > 4) {
 		d2_CreateWindowScrollbar((*(int**) 0x77255c)[4] - 0x4c, (*(int**) 0x77255c)[3] - 0x20,
@@ -230,7 +230,7 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			}
 		}
 		d2_SetForm(han, 3);
-		io_AppendText(0x17cf, productionBuilding,
+		io_AppendText((char*) (0x17cf), productionBuilding,
 		             (int) (unsigned char) *(base + 0x21) - total - removed,
 		             0x17d4);
 	} while (main_RunFrameLoop((void*) 0x5c2a40, 0x657c7) != 0);

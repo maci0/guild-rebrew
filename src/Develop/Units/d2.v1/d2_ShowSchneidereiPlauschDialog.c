@@ -30,7 +30,7 @@ void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_ClearStatusTextSlots(void);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -69,11 +69,11 @@ void __cdecl d2_ShowSchneidereiPlauschDialog(ENTITY_RECORD* other)
 	d2_CenterDialogWindows(dlg);
 	d2_ClearStatusTextSlots();
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x4227);
-	io_AppendText(0x422b, other->entity_index, count, 0x422c, other->entity_index, 1);
+	io_AppendText((char*) (0x4227));
+	io_AppendText((char*) (0x422b), other->entity_index, count, 0x422c, other->entity_index, 1);
 	d2_SetForm(dlg, 2);
-	yes = d2_GetWindowListItem(dlg, 2, io_AppendText((int) s_681140, 0x422d));
-	io_AppendText((int) s_6ad3bc, 0x422e);
+	yes = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) ((int) s_681140), 0x422d));
+	io_AppendText((char*) ((int) s_6ad3bc), 0x422e);
 	if (found == 0 || count == 0) {
 		d2_SetElementEnabled(yes, 0);
 	}

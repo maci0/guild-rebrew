@@ -1,3 +1,9 @@
+#if defined(REBREW_GOLDDE)
+#define UNKENDUNK_ENTITY_IDS ((char*) 0x79cd44)
+#else
+#define UNKENDUNK_ENTITY_IDS (gm_EntityIdField)
+#endif
+
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
@@ -15,6 +21,7 @@ int __cdecl gm_CompareGameTime(void* a, void* b);
 void __cdecl he_FreeAction(char* u);
 
 /* ADDRESS: GOLDTL 0x00558220 */
+/* ADDRESS: GOLDDE 0x0053e580 */
 void __cdecl he_RunUnkendunk(char* obj)
 {
 	char* rec;
@@ -40,7 +47,7 @@ void __cdecl he_RunUnkendunk(char* obj)
 		return;
 	}
 	for (i = 0; i < 768; i++) {
-		rec = gm_EntityIdField + i * 0x21c;
+		rec = UNKENDUNK_ENTITY_IDS + i * 0x21c;
 		if (*(unsigned char*) (rec + 4) > 0 && *(int*) (rec + 0x180) != 0 && *(void**) (rec + 0x168) == q && *(int*) (rec + 0x16c) != 0 && gm_RandomFloat01() > 0.5 &&
 		    *(int*) (*(int*) (rec + 0x180) + 0x2c) == *(int*) (obj + 0xac)) {
 			e = (char*) sim_StartEntityQueryByType((unsigned char*) *(int*) (rec + 0x16c));

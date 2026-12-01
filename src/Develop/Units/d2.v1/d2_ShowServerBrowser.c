@@ -37,7 +37,7 @@ void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int, int);
 int __cdecl d2_SetElementEnabled(int, int);
 int __cdecl main_RunFrameLoop(int, int);
@@ -120,7 +120,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 	d2_SetForm(dialog, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dialog, 1);
-	io_AppendText(0x1ca5);
+	io_AppendText((char*) (0x1ca5));
 	d2_SetForm(dialog, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 3, g_14ac614, g_14ac618, g_14ac61c);
 	d2_SetElementEnabled(buttons[0], 0);
@@ -211,7 +211,7 @@ label_539ba4:
 							v32 = d2_CreateChildWindow(0x88, v35, 400, 0x78, 0x10, d2_CurrentWindowId);
 							v31[1] = v32;
 							d2_SetElementFont(*(int*) (d2_CurrentWindowId * 0x3cc + 0x10161bc), 0x53);
-							io_AppendText(0x1cbc, &((char*) hosts)[v34], v8, ((unsigned char*) hosts + 0x36)[v34]);
+							io_AppendText((char*) (0x1cbc), &((char*) hosts)[v34], v8, ((unsigned char*) hosts + 0x36)[v34]);
 							v12 = v37;
 							v32 = v34;
 						} else {

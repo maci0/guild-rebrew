@@ -8,7 +8,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
@@ -29,7 +29,7 @@ int __cdecl d2_CreateGebaeudeListPanel(void)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	io_AppendText(0xb2);
+	io_AppendText((char*) (0xb2));
 	d2_SetForm(h, 2);
 	g_775338 = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &g_775338 + 0x35c8));
 	d2_SetForm(h, 0);

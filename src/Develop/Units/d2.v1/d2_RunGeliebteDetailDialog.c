@@ -24,7 +24,7 @@ void __cdecl d2_SetForm(int dialog, int slot);
 void __cdecl d2_InitWindowBounds(int screen);
 void __cdecl d2_CenterDialogWindows(int dialog);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl io_AppendText(const char* text, int value);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateButtonRow(int screen, int a, int* out, int count, int b,
 	int c);
 void __cdecl d2_BuildPersonStatusDesc(void* desc);

@@ -18,7 +18,7 @@ int __cdecl d2_LoadForm(short, short, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl d2_ClampAmountToRange(int, int, int, int*);
@@ -65,7 +65,7 @@ int __cdecl d2_RunPaymentTargetDialog(char* entity)
     d2_CenterDialogWindows(dlg);
     d2_SetOverlayAnimation(0, 0);
     d2_SetForm(dlg, 1);
-    text_id = io_AppendText(0x174d, *(unsigned short*)entity, gm_ActiveTownIndex);
+    text_id = io_AppendText((char*) (0x174d), *(unsigned short*)entity, gm_ActiveTownIndex);
     edit = d2_GetWindowListItem(dlg, 1, text_id);
     accept = d2_GetWindowListItem(dlg, 1, text_id + 1);
     amount = gm_CalcPersonWealth(gm_LocalPlayerSlot);
@@ -74,7 +74,7 @@ int __cdecl d2_RunPaymentTargetDialog(char* entity)
     d2_ClampAmountToRange(amount, command, 0x20, &limit);
     d2_SetElementValue(edit, gm_AmountToUnits(amount, gm_ActiveTownIndex),
         gm_AmountToUnits(limit, gm_ActiveTownIndex), gm_AmountToUnits(amount, gm_ActiveTownIndex));
-    cancel = d2_GetWindowListItem(dlg, 1, io_AppendText(0x174e));
+    cancel = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x174e)));
     memset(ids, 0xff, sizeof(ids));
     ids[0] = dlg;
     ids[1] = 2;

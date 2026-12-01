@@ -29,7 +29,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ShowWrappedText(int, int, int, int, int);
 int __cdecl gm_GetLawEntry(int, D2_ALT_TRIAL_LAW_STAT*);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
@@ -81,7 +81,7 @@ int __cdecl d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned 
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1742, *subject);
+	io_AppendText((char*) (0x1742), *subject);
 	d2_SetForm(dlg, 2);
 	for (k = 0; k < n; k++) {
 		d2_ShowWrappedText(g_14aa314[rows[k].x1c].name, 10, k * 0x28 + 10, 0x13b, 0x55);
@@ -95,7 +95,7 @@ int __cdecl d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned 
 
 	q[0] = 1;
 	d2_SetForm(dlg, 3);
-	sel = d2_GetWindowListItem(dlg, 3, io_AppendText(0x1745));
+	sel = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1745)));
 	if ((gm_CheckPrivilege(0x16, subject, q) & 2) != 0 || flag == 0) {
 		d2_SetElementEnabled(sel, 0);
 	}

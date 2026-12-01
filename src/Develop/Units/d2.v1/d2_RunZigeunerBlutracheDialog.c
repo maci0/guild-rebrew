@@ -41,7 +41,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl gm_CountBuildingExtensions(char *);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_BuildPersonStatusDesc(ITEM *);
 void __cdecl d2_DrawPersonCard(int, int, int, int, ITEM *, int);
 void __cdecl d2_SetElementEnabled(int, int);
@@ -107,8 +107,8 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
             last = gm_GameTicks;
             refresh = 0;
             d2_SetForm(window, 1);
-            io_AppendText((int)str_dollar_C);
-            io_AppendText(0x41b2);
+            io_AppendText((char*) ((int)str_dollar_C));
+            io_AppendText((char*) (0x41b2));
             cost = 0;
             for (i = 0; i < 5; ++i) {
                 if (i >= count) { items[i].entity = 0; cache[i] = -1; }
@@ -126,8 +126,8 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
                 cost += (items[i].entity && i) ? (amt_GetRoleLevel((unsigned char)items[i].entity[0x166]) / 3 + 2) : 0;
             }
             d2_SetForm(window, 2);
-            io_AppendText((int)str_dollar_C, cost);
-            io_AppendText(0x41b6, cost);
+            io_AppendText((char*) ((int)str_dollar_C), cost);
+            io_AppendText((char*) (0x41b6), cost);
             d2_SetElementEnabled(buttons[0], items[0].entity != 0 && cost != 0);
         }
         if (io_RightButtonReleased) d2_DialogCloseRequested = 1;

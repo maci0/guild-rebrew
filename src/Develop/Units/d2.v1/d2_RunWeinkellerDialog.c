@@ -24,7 +24,7 @@ int __cdecl gm_SumContainerCredits(int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_AmountToUnits(int, char);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -53,9 +53,9 @@ void __cdecl d2_RunWeinkellerDialog(void)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1a4c);
+	io_AppendText((char*) (0x1a4c));
 	d2_SetForm(dlg, 2);
-	sl = d2_GetWindowListItem(dlg, 2, io_AppendText(0x1a4d, gm_ActiveTownIndex));
+	sl = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a4d), gm_ActiveTownIndex));
 	max = gm_AmountToUnits(stock, gm_ActiveTownIndex) + gm_AmountToUnits(have, gm_ActiveTownIndex) > gm_AmountToUnits(stock, gm_ActiveTownIndex) ?
 	      gm_AmountToUnits(stock, gm_ActiveTownIndex) + gm_AmountToUnits(have, gm_ActiveTownIndex) : gm_AmountToUnits(stock, gm_ActiveTownIndex);
 	d2_SetElementValue(sl, 0, max, gm_AmountToUnits(stock, gm_ActiveTownIndex));

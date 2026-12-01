@@ -31,7 +31,7 @@ extern int g_14abe84;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_CreateRadioGroup(int, ...);
@@ -97,22 +97,22 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	d2_CenterDialogWindows(h);
 	txt_GetCitySelectInfo((char*) 0x9baa76, text);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1acf, text);
-	first = d2_GetWindowListItem(h, 1, io_AppendText(0x1ad0, 0x1ad2));
+	io_AppendText((char*) (0x1acf), text);
+	first = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x1ad0), 0x1ad2));
 	d2_SetForm(h, 2);
-	second = d2_GetWindowListItem(h, 2, io_AppendText(0x1ad1, 0x1ad3));
+	second = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x1ad1), 0x1ad3));
 	d2_SetForm(h, 3);
-	io_AppendText(0x1ad4);
+	io_AppendText((char*) (0x1ad4));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, g_14abe74, g_14abe78);
 	sex0 = out[0];
 	sex1 = out[1];
 	d2_SetForm(h, 4);
-	io_AppendText(0x1ad7);
+	io_AppendText((char*) (0x1ad7));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, g_14abe80, g_14abe84);
 	faith1 = out[1];
 	faith0 = out[0];
 	d2_SetForm(h, 5);
-	io_AppendText(0x1adb);
+	io_AppendText((char*) (0x1adb));
 	cols = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x20) / 0x30;
 	group = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
@@ -125,7 +125,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 		d2_AddToRadioGroup(group, ids[i]);
 	}
 	d2_SetForm(h, 6);
-	elem6 = d2_GetWindowListItem(h, 6, io_AppendText(0x7e));
+	elem6 = d2_GetWindowListItem(h, 6, io_AppendText((char*) (0x7e)));
 	d2_SetElementValue(first, g_7e23ea);
 	d2_SetElementValue(second, g_7e240a);
 	for (i = 0; i < 8; i++) {

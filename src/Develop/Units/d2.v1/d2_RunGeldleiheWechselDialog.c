@@ -31,7 +31,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d2_DrawPanelFrame(int, int, int);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, void*, int);
@@ -123,14 +123,14 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 	*(int*) (0x10162f0 + i * 0x3cc) = 0xe;
 	*(int*) (0x10162f4 + i * 0x3cc) = 0xe;
 	d2_SetForm(h, 1);
-	io_AppendText(0x1900);
+	io_AppendText((char*) (0x1900));
 	d2_SetForm(h, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, g_14ab738, g_14b5278);
 
 	d270 = gm_SumContainerCredits(*(int*) (obj + 0x5d));
 	if (d270 <= 0) {
 		d2_SetForm(h, 5);
-		io_AppendText(0x190a, obj);
+		io_AppendText((char*) (0x190a), obj);
 	}
 	d2_PopulateGeldleiheRows(list1, h, 4, 0);
 	for (i = 0; i < 16; i++) {
@@ -144,12 +144,12 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 				cur = he_fn_Handlung();
 		}
 		d2_SetForm(h, 2);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x1902, *(int*) (obj + 0x69));
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x1902), *(int*) (obj + 0x69));
 		if (cur == 0)
-			io_AppendText(0x1903);
+			io_AppendText((char*) (0x1903));
 		else
-			io_AppendText(0x1901, gm_TownTable + (unsigned char) ((char*) cur)[0xb0] * 0x2f4);
+			io_AppendText((char*) (0x1901), gm_TownTable + (unsigned char) ((char*) cur)[0xb0] * 0x2f4);
 		if (io_RightButtonReleased != 0)
 			d2_DialogCloseRequested = 1;
 		ResetDisplayCounters();

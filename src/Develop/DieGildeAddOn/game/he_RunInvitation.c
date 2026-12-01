@@ -13,7 +13,7 @@ extern void __cdecl d2_CloseActionPopup(char*);
 extern int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 extern int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 extern int __cdecl d2_SetForm(int, int);
-extern void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 extern void __cdecl gm_AddTime(void*, int, int, int);
 extern int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -212,9 +212,9 @@ void __cdecl he_RunInvitation(char* action)
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		v6 = *v7;
 		if (*(int*) (action + 0xbc) == 0)
-			io_AppendText(0x1770, *(unsigned short*) (v10 + 0x27), *v3, action + 0xac, v10, v6, *v3);
+			io_AppendText((char*) (0x1770), *(unsigned short*) (v10 + 0x27), *v3, action + 0xac, v10, v6, *v3);
 		else
-			io_AppendText(0x1771, *(unsigned short*) (v10 + 0x27), *v3, action + 0xac, v6, *v3);
+			io_AppendText((char*) (0x1771), *(unsigned short*) (v10 + 0x27), *v3, action + 0xac, v6, *v3);
 		*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0x18, 0, 0);

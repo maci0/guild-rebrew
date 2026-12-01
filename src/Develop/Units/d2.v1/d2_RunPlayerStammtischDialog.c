@@ -17,7 +17,7 @@ void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void* __cdecl gm_FindNextFilteredEntity(void);
 char* __cdecl gm_QueryEntities(int, ...);
 int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(void*);
 void __cdecl d2_DrawPersonCard(int, int, int, int, void*, int);
 int __cdecl d2_GetWindowListItem(int, int, int);

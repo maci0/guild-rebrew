@@ -32,7 +32,7 @@ extern char s_6ab6d0[];
 int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d3sm_GetMemorySize(int);
 int __cdecl d3_GetTerrainMemorySize(int, int);
 int __cdecl d3_GetAnimSize(char*);
@@ -57,34 +57,34 @@ void __cdecl d2_ShowMemoryStats(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_CurrentWindowId = h;
-		io_AppendText((int) "$C");
-		io_AppendText((int) s_6ab7e4);
+		io_AppendText((char*) ((int) "$C"));
+		io_AppendText((char*) ((int) s_6ab7e4));
 		total = d3_GetSceneMemorySize(0x1ff, 0x80, 0);
-		io_AppendText((int) s_6ab7cc, total);
+		io_AppendText((char*) ((int) s_6ab7cc), total);
 		v = d3_GetSceneMemorySize(0x1ff, 1, 0);
 		total += v;
-		io_AppendText((int) s_6ab7ac, v);
+		io_AppendText((char*) ((int) s_6ab7ac), v);
 		v = d3_GetSceneMemorySize(0x1ff, 2, 0);
 		total += v;
-		io_AppendText((int) s_6ab790, v);
+		io_AppendText((char*) ((int) s_6ab790), v);
 		v = d3sm_GetMemorySize(*(int*) (((char*)d3_ActiveScene) + 0xb0));
 		total += v;
-		io_AppendText((int) s_6ab778, v);
+		io_AppendText((char*) ((int) s_6ab778), v);
 		v = d3_GetTerrainMemorySize(d3_CurrentFloor, 1);
 		total += v;
-		io_AppendText((int) s_6ab764, v);
+		io_AppendText((char*) ((int) s_6ab764), v);
 		v = d3_GetSceneMemorySize(0x1ff, 0x28, 0);
 		total += v;
-		io_AppendText((int) s_6ab748, v);
+		io_AppendText((char*) ((int) s_6ab748), v);
 		n = 0;
 		for (p = g_1042320; p != g_1052a40; p = *(char**) (p + 0x160)) {
 			n += d3_GetAnimSize(p);
 		}
-		io_AppendText((int) s_6ab728, n);
-		io_AppendText((int) s_6ab710, total);
-		io_AppendText((int) s_6ab6f8, ch_CountCharacters(-1, 1));
-		io_AppendText((int) s_6ab6e4, gm_EntityCount);
-		io_AppendText((int) s_6ab6d0, g_773d8c);
+		io_AppendText((char*) ((int) s_6ab728), n);
+		io_AppendText((char*) ((int) s_6ab710), total);
+		io_AppendText((char*) ((int) s_6ab6f8), ch_CountCharacters(-1, 1));
+		io_AppendText((char*) ((int) s_6ab6e4), gm_EntityCount);
+		io_AppendText((char*) ((int) s_6ab6d0), g_773d8c);
 		d2_UpdateWindowDrag((char*)w);
 	}
 	d2_CloseWindow(h);

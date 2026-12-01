@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x005bebc0 */
-void __cdecl fcn_005bebc0(void)
+void __cdecl d2_ResetAuxiliaryDialogSlots(void)
 {
 	int a;
 

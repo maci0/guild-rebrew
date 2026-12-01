@@ -80,7 +80,7 @@ int __cdecl d2_GetWindowListItem(int dlg, int page, int id);
 void __cdecl d2_SetElementEnabled(int button, int state);
 int __cdecl d2_ClearWindowChildren(int win, int keep);
 void __cdecl d2_InitWindowBounds(int win);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void* fn, int msg);
 int __cdecl d2_CheckActionBlocker(char* house, int mode);
 void __cdecl gm_ModifyHealth(int id, int amount);
@@ -207,22 +207,22 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 		btnCancel = -1;
 		if (state == 0) {
 			d2_SetForm(dlg, 1);
-			io_AppendText((int) str_dollar_C);
-			io_AppendText(0x19a5, 1, unit + 0x52);
+			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) (0x19a5), 1, unit + 0x52);
 			d2_SetForm(dlg, 2);
-			io_AppendText((int) str_dollar_C);
-			i = io_AppendText(0x19a6);
+			io_AppendText((char*) ((int) str_dollar_C));
+			i = io_AppendText((char*) (0x19a6));
 			btnState0 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 		} else if (state == 1) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((int) str_dollar_C);
-			io_AppendText(0x19a0, unit + 0x52);
+			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) (0x19a0), unit + 0x52);
 			d2_SetForm(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((int) str_dollar_C);
-			i = io_AppendText(0x19a1);
+			io_AppendText((char*) ((int) str_dollar_C));
+			i = io_AppendText((char*) (0x19a1));
 			btnState1 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
@@ -233,8 +233,8 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 		} else if (state == 2) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((int) str_dollar_C);
-			io_AppendText(0x198e, unit + 0x52, *(char*) (obj + 0x1c) + 0x1990,
+			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) (0x198e), unit + 0x52, *(char*) (obj + 0x1c) + 0x1990,
 			    *(char*) (obj + 0x1d) + 0x1998, *(unsigned short*) info);
 			sel.e = info;
 			sel.x = *(int*) (d2_CurrentWindow + 0xc) / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
@@ -244,8 +244,8 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 			d2_DrawPersonCard(sel.x, sel.y, d2_CurrentWindowId, 0x54, &sel, 1);
 			d2_SetForm(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((int) str_dollar_C);
-			i = io_AppendText(0x198f);
+			io_AppendText((char*) ((int) str_dollar_C));
+			i = io_AppendText((char*) (0x198f));
 			btnState2 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {

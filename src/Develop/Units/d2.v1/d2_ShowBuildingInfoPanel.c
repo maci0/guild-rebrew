@@ -52,7 +52,7 @@ int __cdecl gm_GetEntityMood(unsigned char* s);
 int __cdecl d2_LoadForm(int a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
 void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
-void __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -21,7 +21,7 @@ extern char s_6ac848[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 void __cdecl gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
 int __cdecl gm_GetEntityMood(unsigned char*);
@@ -39,57 +39,57 @@ void __cdecl d2_ShowBuildingStatsDetail(unsigned char* a)
 	dlg = d2_LoadForm(0x3c, 0, s_6ac850);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
-	io_AppendText((int) s_6ac848, a);
+	io_AppendText((char*) ((int) s_6ac848), a);
 	d2_SetForm(dlg, 1);
 	gm_GetBuildingTypeCategory(a[0]);
 	gm_CalcBuildingRoundBalance(a, gm_LocalPlayerSlot, st);
-	io_AppendText(0xa3, gm_GetEntityMood(a));
+	io_AppendText((char*) (0xa3), gm_GetEntityMood(a));
 	if (st[0] != 0) {
-		io_AppendText(0xa4, st[0]);
+		io_AppendText((char*) (0xa4), st[0]);
 	}
 	if (st[2] != 0) {
-		io_AppendText(0xa5, st[2]);
+		io_AppendText((char*) (0xa5), st[2]);
 	}
 	if (st[6] != 0) {
-		io_AppendText(0xa6, t->worker_kind[0] + 0x130, st[6]);
+		io_AppendText((char*) (0xa6), t->worker_kind[0] + 0x130, st[6]);
 	}
 	if (st[4] + st[5] != 0) {
-		io_AppendText(0xa7, st[4] + st[5]);
+		io_AppendText((char*) (0xa7), st[4] + st[5]);
 	}
 	if (st[8] != 0) {
-		io_AppendText(0xa8, st[8]);
+		io_AppendText((char*) (0xa8), st[8]);
 	}
 	if (st[12] != 0) {
-		io_AppendText(0xa9, st[12]);
+		io_AppendText((char*) (0xa9), st[12]);
 	}
 	if (st[15] != 0) {
-		io_AppendText(0xaa, st[15]);
+		io_AppendText((char*) (0xaa), st[15]);
 	}
 	if (st[13] != 0) {
-		io_AppendText(0xab, st[13]);
+		io_AppendText((char*) (0xab), st[13]);
 	}
 	if (st[14] != 0) {
-		io_AppendText(0xac, st[14]);
+		io_AppendText((char*) (0xac), st[14]);
 	}
 	if (st[19] != 0) {
-		io_AppendText(0xad, st[19]);
+		io_AppendText((char*) (0xad), st[19]);
 	}
 	if (st[18] != 0) {
 		if (t->category == 4 || t->category == 0x10 || t->category == 0x13) {
-			io_AppendText(0xb3, st[18]);
+			io_AppendText((char*) (0xb3), st[18]);
 		}
 		else {
-			io_AppendText(0xae, st[18]);
+			io_AppendText((char*) (0xae), st[18]);
 		}
 	}
 	if (st[1] != 0) {
-		io_AppendText(0xaf, st[1]);
+		io_AppendText((char*) (0xaf), st[1]);
 	}
 	if (st[20] > 0) {
-		io_AppendText(0xb0, st[20]);
+		io_AppendText((char*) (0xb0), st[20]);
 	}
 	else if (st[20] < 0) {
-		io_AppendText(0xb1, st[20] + st[18]);
+		io_AppendText((char*) (0xb1), st[20] + st[18]);
 	}
 	if (main_RunFrameLoop((void*) d2_ShowBuildingStatsDetail, 0x677c7) != 0) {
 		do {

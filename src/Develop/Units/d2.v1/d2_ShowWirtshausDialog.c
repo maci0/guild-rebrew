@@ -33,7 +33,7 @@ int __cdecl fcn_00503fe0();
 int __cdecl fcn_00509570();
 int __cdecl gm_AmountToUnits(int a,unsigned char b);
 int __cdecl fcn_0050dac0(unsigned short a);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer();
 int __cdecl d3_AnimateCameraToStoredTransform();
 int __cdecl sv_ResetSelectionState();
@@ -118,19 +118,19 @@ void __cdecl d2_ShowWirtshausDialog(void)
   d2_CenterDialogWindows(windowId);
   d2_SetForm(windowId,1);
   d2_SetOverlayAnimation(0,0);
-  io_AppendText(0x1874);
+  io_AppendText((char*) (0x1874));
   if ((fcn_0042e450() < *(float *)(v7 + 0x5c)) && ((*(unsigned short *)&gm_GameTimeHour) > 0xb) && (v11 >= 10000)) {
     d2_SetForm(windowId,2);
-    io_AppendText(0x1876);
+    io_AppendText((char*) (0x1876));
     d2_SetForm(windowId,3);
-    v29 = d2_GetWindowListItem(windowId,3,io_AppendText(0x1877));
-    v28 = d2_GetWindowListItem(windowId,3,io_AppendText(0x1878));
-    v30 = d2_GetWindowListItem(windowId,3,io_AppendText(0x1879));
+    v29 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x1877)));
+    v28 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x1878)));
+    v30 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x1879)));
     *(float *)(v7 + 0x5c) = *(float *)(v7 + 0x5c) * 0.66f - 0.1f;
   }
   else {
     d2_SetForm(windowId,2);
-    io_AppendText(0x1875);
+    io_AppendText((char*) (0x1875));
     if ((*(unsigned short *)&gm_GameTimeHour) > 0xb) {
       *(float *)(v7 + 0x5c) = *(float *)(v7 + 0x5c) * 0.66f - 0.02f;
     }
@@ -162,10 +162,10 @@ void __cdecl d2_ShowWirtshausDialog(void)
   /* Phase 3: guest/order subdialog opened from the Wirtshaus menu. */
   if ((!v2) && (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8))) {
     d2_SetForm(windowId,3);
-    io_AppendText(0x6811b0);
-    v11 = d2_GetWindowListItem(windowId,3,io_AppendText(0x187a));
-    v7 = d2_GetWindowListItem(windowId,3,io_AppendText(0x187b));
-    v8 = d2_GetWindowListItem(windowId,3,io_AppendText(0x187c));
+    io_AppendText((char*) (0x6811b0));
+    v11 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187a)));
+    v7 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187b)));
+    v8 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187c)));
     (*(int *)&d2_DialogButtonAction) = -1;
     do {
       if ((*(int *)&d2_DialogButtonAction) != -1) {
@@ -184,16 +184,16 @@ void __cdecl d2_ShowWirtshausDialog(void)
     } while (main_RunFrameLoop(0x5a1430,0x777c7));
     if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
       d2_SetForm(windowId,2);
-      io_AppendText(0x6811b0);
+      io_AppendText((char*) (0x6811b0));
       if (v13[2] == v3) {
-        io_AppendText(0x187e,v14);
+        io_AppendText((char*) (0x187e),v14);
       }
       else {
-        io_AppendText(0x187d,v14);
+        io_AppendText((char*) (0x187d),v14);
       }
       d2_SetForm(windowId,3);
-      io_AppendText(0x6811b0);
-      io_AppendText(0x187f);
+      io_AppendText((char*) (0x6811b0));
+      io_AppendText((char*) (0x187f));
       (*(int *)&d2_DialogButtonAction) = -1;
       do {
         if ((*(int *)&d2_DialogButtonAction) == 2)
@@ -236,7 +236,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
         d2_CenterDialogWindows(windowId);
         d2_SetForm(windowId,1);
         d2_SetOverlayAnimation(0,0);
-        io_AppendText(0x1874);
+        io_AppendText((char*) (0x1874));
         v32 = 0;
         v33 = 0;
         if (v25) {
@@ -293,7 +293,7 @@ label_5a1b81:
                       v2 = 0;
                       d2_SetForm(windowId,4);
                       d2_ClearWindowChildren((*(int *)&d2_CurrentWindowId),1);
-                      io_AppendText(0x6811b0);
+                      io_AppendText((char*) (0x6811b0));
                       v10 = v22;
                       v31 = 3;
                       do {
@@ -316,7 +316,7 @@ label_5a1b81:
                         if ((*(int *)0x67d370) == *v10) {
                           v2 = 1;
                           d2_SetForm(windowId,4);
-                          io_AppendText(0x6811b0);
+                          io_AppendText((char*) (0x6811b0));
                           d2_ClearWindowChildren((*(int *)&d2_CurrentWindowId),1);
                           d2_ShowWirtshausDiceStep(&v14,v12,v22[v11 * 0x43 + 1],windowId,3,0x96,0);
                           gm_ExecuteDiceStage(&v14,v3,v22[v11 * 0x43 + 1]);

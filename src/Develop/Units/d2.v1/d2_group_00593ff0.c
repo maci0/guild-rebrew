@@ -21,7 +21,7 @@ extern char s_6a3f8c[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_AddToRadioGroup(int, int);
@@ -52,7 +52,7 @@ extern char* g_14b5d58;
 char* __cdecl d2_GetCurrentTextLogRecord(void);
 char* __cdecl d2_NextTextLogRecord(void);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 char* __cdecl d3_GetSceneEntry(int);
 int __cdecl sprintf(char*, const char*, ...);
 void __cdecl d2_UpdateWindowScroll(int);
@@ -87,7 +87,7 @@ int __cdecl d2_ChooseProfession(int a1)
 	dlg = d2_LoadForm(0, 0, s_6a3f8c);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	io_AppendText(0x1afa);
+	io_AppendText((char*) (0x1afa));
 	grp = d2_CreateRadioGroup(0);
 	for (i = 0; i < 11; i++) {
 		t = types[i];
@@ -138,7 +138,7 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 	e = d2_GetCurrentTextLogRecord();
 	d2_SetForm(d2_NetLobbyForm, 5);
 	h = *(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x218];
-	io_AppendText((int) "$C");
+	io_AppendText((char*) ((int) "$C"));
 	g_774a3c = 0;
 	while (e != 0) {
 		g_774a3c++;
@@ -155,7 +155,7 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 		} else {
 			sprintf(buf, "$%dFF%s: %s$A", n, e + 0x40, e);
 		}
-		last = io_AppendText((int) buf);
+		last = io_AppendText((char*) ((int) buf));
 		e = d2_NextTextLogRecord();
 	}
 	if (g_774a3c > g_774a38 && last >= 0 && h > ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].height) {

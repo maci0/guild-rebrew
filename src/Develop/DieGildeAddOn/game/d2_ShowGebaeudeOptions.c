@@ -15,7 +15,7 @@ void __cdecl gm_CollectGebaeudeUpgrades(unsigned char* e);
 char* __cdecl gm_SearchTable67(int id);
 void __cdecl d2_SetForm(int, int);
 int __cdecl gm_GetEntityMood(unsigned char* e);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int i, int flag);
 void __cdecl d2_SetFormVisibility(int k, int flag);
@@ -70,23 +70,23 @@ void __cdecl d2_ShowGebaeudeOptions(unsigned char* p)
 			d2_SetForm(d, 1);
 			k = (int) (9 - gm_GetEntityMood(p) / 10 + 0.5);
 			if (*(unsigned short*) (p + 0x27) != gm_LocalPlayerSlot && *(unsigned short*) (p + 0x25) != gm_LocalPlayerSlot) {
-				io_AppendText(0x17a0, *(unsigned short*) (p + 0x25), p, k + 0x17b1, k + 0x17bb, r);
+				io_AppendText((char*) (0x17a0), *(unsigned short*) (p + 0x25), p, k + 0x17b1, k + 0x17bb, r);
 				if (*tbl == 1) {
-					io_AppendText(0x17a2, p[0x65]);
+					io_AppendText((char*) (0x17a2), p[0x65]);
 				}
 			}
-			io_AppendText(0x179e, p, k + 0x17b1, k + 0x17bb, r);
+			io_AppendText((char*) (0x179e), p, k + 0x17b1, k + 0x17bb, r);
 			if (*tbl == 1) {
-				io_AppendText(0x17a2, p[0x65]);
+				io_AppendText((char*) (0x17a2), p[0x65]);
 			}
-			h2 = d2_GetWindowListItem(d, 1, io_AppendText(0x17a5));
+			h2 = d2_GetWindowListItem(d, 1, io_AppendText((char*) (0x17a5)));
 			if (*tbl != 3) {
-				h1 = d2_GetWindowListItem(d, 1, io_AppendText(0x17ac));
+				h1 = d2_GetWindowListItem(d, 1, io_AppendText((char*) (0x17ac)));
 			}
 			if (tbl[0x21] > 1) {
-				h3 = d2_GetWindowListItem(d, 1, io_AppendText(0x17a8));
+				h3 = d2_GetWindowListItem(d, 1, io_AppendText((char*) (0x17a8)));
 			}
-			h4 = d2_GetWindowListItem(d, 1, io_AppendText(0x17ab));
+			h4 = d2_GetWindowListItem(d, 1, io_AppendText((char*) (0x17ab)));
 			redraw = 0;
 		}
 		if ((p[0x5a] & 4) != 0) {

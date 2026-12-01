@@ -42,7 +42,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl cm_SendCopyEntityData(struct msg*);
@@ -74,7 +74,7 @@ int __cdecl d2_ShowDuelChallengeDialog(unsigned char* e)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1d67, *(unsigned short*) e, 2, *(unsigned short*) e, kind, *(unsigned short*) e);
+	io_AppendText((char*) (0x1d67), *(unsigned short*) e, 2, *(unsigned short*) e, kind, *(unsigned short*) e);
 	{
 		int arr[6];
 

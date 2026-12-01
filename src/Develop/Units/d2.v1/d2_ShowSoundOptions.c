@@ -32,7 +32,7 @@ void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/Msx/msx.h"
@@ -78,7 +78,7 @@ void __cdecl d2_ShowSoundOptions(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
-	io_AppendText(0x1c5b);
+	io_AppendText((char*) (0x1c5b));
 	d2_SetForm(dlg, 1);
 	s0 = d2_GetWindowListItem(dlg, 1, 0);
 	s1 = d2_GetWindowListItem(dlg, 1, 1);

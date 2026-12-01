@@ -14,7 +14,7 @@ void __cdecl d2_CenterForm(int, int);
 void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl cut_GetBuildingCombatType(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 float __cdecl gm_GetEntitySkill(char*, int);
 int __cdecl gm_GetScaledEntitySkill(char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -91,9 +91,9 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 	d2_SetForm(win, 1);
 	if (*((char*) cut_CombatDefenderEntity + 2) == 6) {
 		if (*(unsigned char*) (dialogState + 0x7c) & 2) {
-			io_AppendText(0x1138, k + 0x1125, rec, *g_772e98, id);
+			io_AppendText((char*) (0x1138), k + 0x1125, rec, *g_772e98, id);
 			d2_SetForm(win, 2);
-			sel = io_AppendText(0x113a, *g_772e98, id);
+			sel = io_AppendText((char*) (0x113a), *g_772e98, id);
 		} else if (*(unsigned char*) (dialogState + 0x7c) & 1) {
 			p = (int*) (dialogState + 0x100);
 			i = 3;
@@ -105,14 +105,14 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				i--;
 			} while (i);
 			v = gm_GetEntitySkill((char*) cut_CombatDefenderEntity, 3);
-			io_AppendText(0x112e, rec, *g_772e98);
+			io_AppendText((char*) (0x112e), rec, *g_772e98);
 			d2_SetForm(win, 2);
-			io_AppendText(0x112f, count, 0xc10);
+			io_AppendText((char*) (0x112f), count, 0xc10);
 			if (v >= 0.5) {
 				if (*(int*) (dialogState + 0x110)) {
-					io_AppendText(0x1134);
+					io_AppendText((char*) (0x1134));
 				} else {
-					io_AppendText(0x1135);
+					io_AppendText((char*) (0x1135));
 				}
 			}
 			if (v >= dbl_0_75) {
@@ -121,20 +121,20 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				if (t > 4) {
 					t = 4;
 				}
-				io_AppendText(0x1131, (t < 0 ? 0 : t) + 0x1128);
+				io_AppendText((char*) (0x1131), (t < 0 ? 0 : t) + 0x1128);
 			}
 			if (!*((char*) g_772e98 + 9)) {
-				sel = io_AppendText(0x1133, 0x1136);
+				sel = io_AppendText((char*) (0x1133), 0x1136);
 			} else {
-				sel = io_AppendText(0x1133, 0x1137);
+				sel = io_AppendText((char*) (0x1133), 0x1137);
 			}
 		} else if (*(unsigned char*) (dialogState + 0x7c) & 4) {
-			io_AppendText(0x113b, rec, *g_772e98);
+			io_AppendText((char*) (0x113b), rec, *g_772e98);
 			d2_SetForm(win, 2);
-			sel = io_AppendText(0x113c, *g_772e98, id);
+			sel = io_AppendText((char*) (0x113c), *g_772e98, id);
 		}
 		d2_SetForm(win, 1);
-		io_AppendText(0x1132);
+		io_AppendText((char*) (0x1132));
 		d2_DrawCombatParticipants((char*) (dialogState + 0xc0), 0, 0xb4);
 		d2_GetWindowListItem(win, 2, sel);
 		d2_GetWindowListItem(win, 2, sel + 1);
@@ -180,7 +180,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 		} while (i);
 		sel = *(int*) (gm_QueryEntities(0, 2, 7, 1, *(int*) (dialogState + 0x100)) + 0x24);
 		d2_SetForm(win, 1);
-		io_AppendText((int) &str_dollar_C);
+		io_AppendText((char*) ((int) &str_dollar_C));
 		if (sel) {
 			sel = gm_SearchTable67(*(unsigned int*) (sel + 0xb4));
 			r = 0;
@@ -194,7 +194,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				i--;
 			} while (i);
 			if (sel) {
-				io_AppendText(0x113d, count, 0xc10, sel, *cut_CombatDefenderEntity, r);
+				io_AppendText((char*) (0x113d), count, 0xc10, sel, *cut_CombatDefenderEntity, r);
 			}
 		}
 		t = gm_GetScaledEntitySkill((char*) g_772e98, 3);
@@ -203,9 +203,9 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			t = 4;
 		}
 		if (*(int*) (dialogState + 0x110)) {
-			io_AppendText(0x113e, (t < 0 ? 0 : t) + 0x1128);
+			io_AppendText((char*) (0x113e), (t < 0 ? 0 : t) + 0x1128);
 		} else {
-			io_AppendText(0x113f);
+			io_AppendText((char*) (0x113f));
 		}
 		d2_DrawPartyStoreItems(0x10, 0x96, 0);
 		p = (int*) (dialogState + 0x100);
@@ -228,8 +228,8 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			i--;
 		} while (i);
 		d2_SetForm(win, 2);
-		io_AppendText((int) &str_dollar_C);
-		t = io_AppendText(0x1141, (int) (total * 0.1), (int) (total * 0.5), (int) (total * g_664108));
+		io_AppendText((char*) ((int) &str_dollar_C));
+		t = io_AppendText((char*) (0x1141), (int) (total * 0.1), (int) (total * 0.5), (int) (total * g_664108));
 		sel = d2_GetWindowListItem(win, 2, t);
 		r = d2_GetWindowListItem(win, 2, t + 1);
 		n = d2_GetWindowListItem(win, 2, t + 2);

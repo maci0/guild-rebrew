@@ -22,7 +22,7 @@ int __cdecl gm_CheckDuelKnockout(char*, int);
 void __cdecl d3_SpawnBlutEffect(char*, int, float, float, float, float);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);
 int __cdecl gm_NextCyclicShuffledIndex(int);
-char* __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl d3_ScheduleActionTimer(char*, int, int);
@@ -83,7 +83,7 @@ void __cdecl cut_ResolveDuelShot(char* task)
 			}
 			d2_SetForm(g_68bfc0, 0);
 			task = (char*) gm_NextCyclicShuffledIndex(6);
-			io_AppendText((int) task + 0x1102, *(unsigned short*) foe);
+			io_AppendText((char*) ((int) task + 0x1102), *(unsigned short*) foe);
 			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, (char*) 0x68cbb8, (int) task);
 			{
 				float x;
@@ -99,7 +99,7 @@ void __cdecl cut_ResolveDuelShot(char* task)
 				ch_QueuePlayAnimation(*(char**) (foe + 0x184), (char*) 0x68cba0, 1);
 			}
 			task = (char*) gm_NextCyclicShuffledIndex(9);
-			io_AppendText((int) task + 0x1109, *(unsigned short*) foe);
+			io_AppendText((char*) ((int) task + 0x1109), *(unsigned short*) foe);
 			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, (char*) 0x68cb74, (int) task);
 		}
 	} else {

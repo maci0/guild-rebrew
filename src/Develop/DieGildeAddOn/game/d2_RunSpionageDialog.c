@@ -38,7 +38,7 @@ void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckEntityStock(void*, int, unsigned char);
 void __cdecl cm_SendLogAction(char*);
 void __cdecl cm_SendTraceEnd(char*);
@@ -116,8 +116,8 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 			n = (int) ((float) w2 * 0.005f + f2);
 			n = (int) ((float) n * f);
 			d2_SetForm((int) h, 1);
-			io_AppendText((int) 0x6811b0);
-			io_AppendText(0x42b8, n, *(unsigned short*) rec);
+			io_AppendText((char*) ((int) 0x6811b0));
+			io_AppendText((char*) (0x42b8), n, *(unsigned short*) rec);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == sel[0]
 					&& gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n, gm_ActiveTownIndex) != 0) {

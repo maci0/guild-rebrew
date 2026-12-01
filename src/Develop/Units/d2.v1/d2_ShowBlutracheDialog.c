@@ -82,7 +82,7 @@ int __cdecl gm_GetBuildingOptionCount(char*);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
 int __cdecl he_HasActiveAction0xa0(char*);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetControlValue(int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetSlotVisibility(int, int);
@@ -154,13 +154,13 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 				d2_SetElementValue(timer1, 0, 100, 0);
 			}
 			d2_SetForm(dlg, 1);
-			io_AppendText((int) s_6811b0);
+			io_AppendText((char*) ((int) s_6811b0));
 			if (entity != 0) {
 				if (*(int*) (entity + 0x70) == 0) {
-					io_AppendText(0x41f8, 0x41f4, *(int*) (entity + 0xac) + 0x41fb, &st);
+					io_AppendText((char*) (0x41f8), 0x41f4, *(int*) (entity + 0xac) + 0x41fb, &st);
 				}
 				else {
-					io_AppendText(0x41f9, 0x41f4);
+					io_AppendText((char*) (0x41f9), 0x41f4);
 				}
 			}
 			else {
@@ -171,7 +171,7 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 				else {
 					stage = (idx >= 7) + 3;
 				}
-				io_AppendText(0x41f5, 0x41f4, stage, idx + 0x41fb, &st);
+				io_AppendText((char*) (0x41f5), 0x41f4, stage, idx + 0x41fb, &st);
 			}
 			d2_SetElementEnabled(ids[0], entity == 0);
 			d2_SetElementEnabled(ids[1], entity == 0);

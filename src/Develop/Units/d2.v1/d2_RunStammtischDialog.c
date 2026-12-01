@@ -11,7 +11,7 @@ int __cdecl d2_InitWindowBounds(int a);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl d2_ClearWindowChildren(int a, int b);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_BuildPersonStatusDesc(void* slot);
 void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, void* slot, int c);
 int __cdecl main_RunFrameLoop(void (*fn)(void), int code);

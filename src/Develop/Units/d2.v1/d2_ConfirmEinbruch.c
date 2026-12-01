@@ -47,7 +47,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
@@ -87,7 +87,7 @@ int __cdecl d2_ConfirmEinbruch(int unused, char* e)
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
-	s = io_AppendText(0x19e4, p->entity_index, e);
+	s = io_AppendText((char*) (0x19e4), p->entity_index, e);
 	btn1 = d2_GetWindowListItem(dlg, 1, s);
 	btn2 = d2_GetWindowListItem(dlg, 1, s + 1);
 	d2_DialogButtonAction = -1;

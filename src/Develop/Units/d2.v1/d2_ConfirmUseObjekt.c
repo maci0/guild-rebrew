@@ -50,7 +50,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 char* __cdecl gm_LookupSpecialObject(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_ResetUiInputAndBounds(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -83,9 +83,9 @@ int __cdecl d2_ConfirmUseObjekt(unsigned short* item)
 		d2_CenterDialogWindows(dlg);
 		d2_SetForm(dlg, 1);
 		if ((rec->mask & ((Ent *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->mask) == 0 && gm_LookupSpecialObject(id = *item) != 0) {
-			io_AppendText(0xfe3, id * 2 + 0x9a8, rec->price, id * 2 + 0x9a8);
+			io_AppendText((char*) (0xfe3), id * 2 + 0x9a8, rec->price, id * 2 + 0x9a8);
 		} else {
-			io_AppendText(0xfe4, *item * 2 + 0x9a8);
+			io_AppendText((char*) (0xfe4), *item * 2 + 0x9a8);
 		}
 		d2_SetOverlayAnimation(0, 0);
 		d2_ResetUiInputAndBounds();

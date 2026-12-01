@@ -43,7 +43,7 @@ extern int __cdecl d2_LoadForm(int, int, char*);
 extern void __cdecl d2_SetOverlayAnimation(int, int);
 extern void __cdecl d2_CenterDialogWindows(int);
 extern void __cdecl d2_SetForm(int, int);
-extern int __cdecl io_AppendText(int, int, int, int);
+int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(int, int, int);
 extern int __cdecl d2_CheckActionBlocker(char*, int);
 extern int __cdecl cm_GetCommandStatus(int);
@@ -140,7 +140,7 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(j);
 	d2_SetForm(j, 1);
-	i = io_AppendText(0x1ddd, 5, *(unsigned short*) state_ptr, rec);
+	i = io_AppendText((char*) (0x1ddd), 5, *(unsigned short*) state_ptr, rec);
 	kid = d2_GetWindowListItem(j, 1, i);
 	i = d2_GetWindowListItem(j, 1, i + 1);
 	d2_DialogButtonAction = -1;

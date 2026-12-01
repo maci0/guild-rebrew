@@ -28,7 +28,7 @@ char* __cdecl he_fn_Handlung(void);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_CloseWindow(int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
 
 /* ADDRESS: GOLDTL 0x0050ee80 */
@@ -160,7 +160,7 @@ skip_st3:
 				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x20) = 1;
 				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x24) = 1;
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8);
+					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
 			} else if (st == 2) {
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 4, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y - 4, 0x36, 0x36, 0x400, v1);
@@ -180,7 +180,7 @@ skip_st3:
 				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x20) = 1;
 				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x24) = 1;
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8);
+					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
 			} else {
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 4, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y - 4, 0x36, 0x36, 0x400, v1);
@@ -200,7 +200,7 @@ skip_st3:
 				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x20) = 1;
 				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x24) = 1;
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
-					io_AppendText(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8);
+					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
 				*(int*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_064) = 1;
 			}

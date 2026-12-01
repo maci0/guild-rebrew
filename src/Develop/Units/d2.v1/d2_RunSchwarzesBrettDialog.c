@@ -19,7 +19,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 char* __cdecl he_fn_Handlung(void);
 int __cdecl he_StartHandlungSearch();
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
@@ -64,7 +64,7 @@ int __cdecl d2_RunSchwarzesBrettDialog(void)
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
-	io_AppendText(0x1912);
+	io_AppendText((char*) (0x1912));
 	*(int*) &d2_DialogButtonAction = -1;
 	do {
 		if (t <= (unsigned int) gm_GameTicks) {
@@ -90,13 +90,13 @@ int __cdecl d2_RunSchwarzesBrettDialog(void)
 						p = gm_LookupEntityRecordById(ent->fbc);
 						if (p != 0) {
 							d2_SetForm(h, i - 1);
-							io_AppendText(0x6811b0);
-							io_AppendText(0x1913, 0x1916 + (int) ent->fc1,
+							io_AppendText((char*) (0x6811b0));
+							io_AppendText((char*) (0x1913), 0x1916 + (int) ent->fc1,
 							    (int) *p);
 							d2_SetForm(h, i);
-							io_AppendText(0x6811b0);
+							io_AppendText((char*) (0x6811b0));
 							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i,
-							    io_AppendText(0x1914, 2));
+							    io_AppendText((char*) (0x1914), 2));
 							*(int*) ((char*) b + k) = ent->f4;
 							d2_SetSlotVisibility(*(int*) ((char*) &d2_WindowElementIdView
 							    + 0x3cc * *(int*) ((char*) &d2_Forms
@@ -113,7 +113,7 @@ int __cdecl d2_RunSchwarzesBrettDialog(void)
 				j = n * 2 - 1;
 				do {
 					d2_SetForm(h, j);
-					io_AppendText(0x6811b0);
+					io_AppendText((char*) (0x6811b0));
 					d2_SetSlotVisibility(*(int*) ((char*) &d2_WindowElementIdView
 					    + 0x3cc * *q), 0);
 					j += 2; q += 2;

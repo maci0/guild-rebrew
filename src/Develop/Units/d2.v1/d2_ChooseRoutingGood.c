@@ -7,7 +7,7 @@ extern int d2_DialogCloseRequested;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CreateRadioGroup(int);
 int __cdecl d2_CreateWindowTextButton(int, int, int);
@@ -60,7 +60,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 	d2_SetForm(g, 1);
 	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (a0 + 0x27), a0);
 	d2_SetForm(g, 4);
-	closeButton = d2_GetWindowListItem(g, 4, io_AppendText(0x7d));
+	closeButton = d2_GetWindowListItem(g, 4, io_AppendText((char*) (0x7d)));
 	d2_SetForm(g, 3);
 	k = d2_CreateRadioGroup(0);
 	for (i = 0; i < 7; i++) {

@@ -4,7 +4,7 @@ void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_DestroyForm(int);
 void __cdecl io_ClearInputState(void);
 int __cdecl main_RunFrameLoop(int, int);
@@ -63,7 +63,7 @@ int __cdecl d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
 	menu = d2_LoadForm(0, 0, (char*) &g_6816e8);
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 4);
-	active = d2_GetWindowListItem(menu, 4, io_AppendText(0x7d));
+	active = d2_GetWindowListItem(menu, 4, io_AppendText((char*) (0x7d)));
 	d2_SetForm(menu, 2);
 	for (i = 0; i < count; i++) {
 		entry = d2_AddElementToWindow((i % 4) << 6, (i / 4) << 6, values[i] + 0xdf,

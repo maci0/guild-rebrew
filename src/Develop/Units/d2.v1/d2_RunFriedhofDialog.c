@@ -17,7 +17,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_CheckEntityStock(void*, int, char);
 int __cdecl gv_SendMoveSlotEntry(void*, int, char*, int, int, int);
@@ -49,12 +49,12 @@ int __cdecl d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int cho
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	if (*(unsigned short*) (entity + 0x27) == gm_LocalPlayerSlot) {
-		io_AppendText(0x4115, 0x4112, entity, he_GraveSlotTextIds[choice]);
+		io_AppendText((char*) (0x4115), 0x4112, entity, he_GraveSlotTextIds[choice]);
 	} else {
-		io_AppendText(0x4114, 0x4112, he_GraveSlotTextIds[choice], cost);
+		io_AppendText((char*) (0x4114), 0x4112, he_GraveSlotTextIds[choice], cost);
 	}
 	d2_SetForm(dlg, 2);
-	id = io_AppendText(0x4116);
+	id = io_AppendText((char*) (0x4116));
 	ok = d2_GetWindowListItem(dlg, 2, id);
 	cancel = d2_GetWindowListItem(dlg, 2, id + 1);
 	d2_DialogButtonAction = -1;

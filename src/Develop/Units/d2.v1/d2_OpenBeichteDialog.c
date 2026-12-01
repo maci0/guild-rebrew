@@ -25,7 +25,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -64,16 +64,16 @@ void __cdecl d2_OpenBeichteDialog(unsigned char* e)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x197f);
+	io_AppendText((char*) (0x197f));
 	if (amt != 0) {
-		btnB = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1981, amt));
+		btnB = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1981), amt));
 		d2_SetElementValue(btnB, 2, 6, 2);
-		btnA = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1982));
-		btnC = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1983));
+		btnA = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1982)));
+		btnC = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1983)));
 		flag = 1;
 	}
 	else {
-		io_AppendText(0x1980);
+		io_AppendText((char*) (0x1980));
 	}
 	d2_DialogButtonAction = -1;
 	do {

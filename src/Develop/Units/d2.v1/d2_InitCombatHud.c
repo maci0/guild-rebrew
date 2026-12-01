@@ -13,7 +13,7 @@ int __cdecl d2_AddWindowTextButton(int, int, int, unsigned int, unsigned int);
 void __cdecl d2_CenterElement(int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, unsigned int, int, int,
                         unsigned int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearCombatHudSlots(void);
 void __cdecl d2_InitCombatUnitCards(void);
 
@@ -43,7 +43,7 @@ void __cdecl d2_InitCombatHud(void)
 	                      0x2f4 +
 	                  0x5c) = 1;
 	d2_SetForm(*(unsigned int*) ((int) &g_68b7a4 + 0x81c), 0);
-	io_AppendText((int) &str_dollar_C);
+	io_AppendText((char*) ((int) &str_dollar_C));
 	d2_ClearCombatHudSlots();
 	d2_InitCombatUnitCards();
 }

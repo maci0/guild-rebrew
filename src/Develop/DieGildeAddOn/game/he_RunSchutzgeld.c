@@ -1,3 +1,25 @@
+#if defined(REBREW_GOLDDE)
+#define SCHUTZGELD_MOVEMENT_TAG (0x64fe94)
+#define SCHUTZGELD_PAID_TAG (0x64fe80)
+#define SCHUTZGELD_REFUSAL_TAG (0x64fe6c)
+#define SCHUTZGELD_VALUE_SCALE (0x618d70)
+#define SCHUTZGELD_CHANCE_SCALE (0x61594c)
+#define SCHUTZGELD_SLOT_CLASS (0x79ce70)
+#define SCHUTZGELD_SLOT_CHANCE (0x79ce54)
+#define SCHUTZGELD_SLOT_KIND (0x79cd42)
+#define SCHUTZGELD_OWNER_FIELD (0x79cd44)
+#else
+#define SCHUTZGELD_MOVEMENT_TAG (0x6a5c24)
+#define SCHUTZGELD_PAID_TAG (0x6a5c10)
+#define SCHUTZGELD_REFUSAL_TAG (0x6a5bfc)
+#define SCHUTZGELD_VALUE_SCALE (0x665e98)
+#define SCHUTZGELD_CHANCE_SCALE (0x662a2c)
+#define SCHUTZGELD_SLOT_CLASS (0x7f4dd0)
+#define SCHUTZGELD_SLOT_CHANCE (0x7f4db4)
+#define SCHUTZGELD_SLOT_KIND ((unsigned long)&gm_SlotTableKindView)
+#define SCHUTZGELD_OWNER_FIELD ((unsigned long)&gm_EntityIdField)
+#endif
+
 #include "Develop/client_types.h"
 
 /* 0xf8-byte action packet sent through fcn_004c5530. */
@@ -37,6 +59,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00553490 */
+/* ADDRESS: GOLDDE 0x00539840 */
 void __cdecl he_RunSchutzgeld(char* self)
 {
 	Msg553490 msg;
@@ -80,7 +103,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 	case 1:
 		he_AssignActionSlot(p, 0, *(unsigned short*) ent, self);
 		cm_SendCancelCharacterActions(*(int*) (ent + 4));
-		ch_StartMovement(*(int*) (ent + 4), *(int*) (p + 1), -1, 0, 1, (char*) 0x6a5c24);
+		ch_StartMovement(*(int*) (ent + 4), *(int*) (p + 1), -1, 0, 1, (char*) SCHUTZGELD_MOVEMENT_TAG);
 		*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 10, 0);
 		*(int*) (self + 0x70) = 2;
@@ -94,9 +117,9 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x84) = cm_SendSetHE(2, self);
 			return;
 		}
-		*(int*) (self + 0xb4) = (int) (gm_CalculateGebaeudeValue(p, 100) * *(float*) 0x665e98);
+		*(int*) (self + 0xb4) = (int) (gm_CalculateGebaeudeValue(p, 100) * *(float*) SCHUTZGELD_VALUE_SCALE);
 		slotofs = *(unsigned short*) (p + 0x27) * 0x21c;
-		kind = *(unsigned char*) (slotofs + (unsigned long)&gm_SlotTableKindView);
+		kind = *(unsigned char*) (slotofs + SCHUTZGELD_SLOT_KIND);
 		if (kind != 6 && kind != 7) {
 			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, (gm_RandomMod(0x10) & 0xffff) + 2, 0);
@@ -105,8 +128,8 @@ void __cdecl he_RunSchutzgeld(char* self)
 				*(int*) (self + 0xb8) = 2;
 			} else {
 				slotofs = *(unsigned short*) (p + 0x27) * 0x21c;
-				if (*(unsigned char*) (slotofs + 0x7f4dd0) == 11 ||
-				    (threshold = *(float*) (slotofs + 0x7f4db4) * *(float*) 0x662a2c,
+				if (*(unsigned char*) (slotofs + SCHUTZGELD_SLOT_CLASS) == 11 ||
+				    (threshold = *(float*) (slotofs + SCHUTZGELD_SLOT_CHANCE) * *(float*) SCHUTZGELD_CHANCE_SCALE,
 				     threshold > gm_RandomFloat01())) {
 					*(int*) (self + 0xb8) = 1;
 				} else {
@@ -118,7 +141,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 		}
 		memset(&msg, 0, sizeof(msg));
 		msg.id = *(int*) (p + 1);
-		msg.seed = *(int*) (slotofs + (unsigned long)&gm_EntityIdField);
+		msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
 		msg.value = *(int*) (self + 4);
 		msg.pos = (*(pos14_7f4c00*) &gm_GameTime);
 		msg.type = 0x63;
@@ -134,8 +157,8 @@ void __cdecl he_RunSchutzgeld(char* self)
 		if (*(int*) (self + 0xb8) == 1) {
 			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0x100, 0);
 			cm_RequestTransferCurrencyNoKill(
-				*(int*) (*(unsigned short*) (self + 8) * 0x21c + (unsigned long)&gm_EntityIdField),
-				*(int*) (*(unsigned short*) (p + 0x27) * 0x21c + (unsigned long)&gm_EntityIdField),
+				*(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD),
+				*(int*) (*(unsigned short*) (p + 0x27) * 0x21c + SCHUTZGELD_OWNER_FIELD),
 				0, *(int*) (self + 0xb4));
 			if (*(int*) (self + 0xbc) != -1) {
 				q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0xbc));
@@ -147,8 +170,8 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x70) = step;
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8d, *(unsigned short*) (p + 0x27), p, *(int*) (self + 0xb4));
-			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + (unsigned long)&gm_EntityIdField);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) 0x6a5c10);
+			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_PAID_TAG);
 			return;
 		}
 		if (*(int*) (self + 0xb8) != 0) {
@@ -157,8 +180,8 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x70) = step;
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8f, *(unsigned short*) (p + 0x27), p);
-			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + (unsigned long)&gm_EntityIdField);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) 0x6a5bfc);
+			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_REFUSAL_TAG);
 			return;
 		} else {
 			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
@@ -166,21 +189,21 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x70) = step;
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8e, *(unsigned short*) (p + 0x27), p);
-			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + (unsigned long)&gm_EntityIdField);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) 0x6a5bfc);
+			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_REFUSAL_TAG);
 			return;
 		}
 	case 4:
 		if (*(int*) (self + 0xb8) == 1) {
 			io_FormatTextBuffer(buf, 0x1a90, p);
-			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + (unsigned long)&gm_EntityIdField);
+			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, 0);
-			i = *(int*) (*(unsigned short*) (p + 0x27) * 0x21c + (unsigned long)&gm_EntityIdField);
+			i = *(int*) (*(unsigned short*) (p + 0x27) * 0x21c + SCHUTZGELD_OWNER_FIELD);
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, 0);
 		}
 		he_AssignActionSlot(p, 0, *(unsigned short*) ent, 0);
 		cm_SendCancelCharacterActions(*(int*) (ent + 4));
-		ch_StartMovement(*(int*) (ent + 4), *(int*) (self + 0xbc), *(int*) (self + 0xc0), 0, 0, (char*) 0x6a5c24);
+		ch_StartMovement(*(int*) (ent + 4), *(int*) (self + 0xbc), *(int*) (self + 0xc0), 0, 0, (char*) SCHUTZGELD_MOVEMENT_TAG);
 		*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 2, 0);
 		*(int*) (self + 0x70) = -1;

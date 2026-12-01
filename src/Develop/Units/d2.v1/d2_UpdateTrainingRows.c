@@ -29,7 +29,7 @@ extern int g_775334;
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_DestroyElement(int);
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl d2_AddWindowField(int, int, int, int, int);
 int __cdecl d2_GetControlValue(int);
@@ -96,11 +96,11 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 			}
 		}
 		d2_CurrentWindowId = d2_TrainingRows[i].window;
-		io_AppendText(TRAINING_HEALTH_FORMAT, *(unsigned short*) d2_TrainingRows[i].entity,
+		io_AppendText((char*) (TRAINING_HEALTH_FORMAT), *(unsigned short*) d2_TrainingRows[i].entity,
 			(int) (gm_GetEntityHealthRatio((char*) d2_TrainingRows[i].entity) * 100.0));
-		io_AppendText(0x16ac);
+		io_AppendText((char*) (0x16ac));
 		d2_DrawSegmentedBar(0x50, 0x16, *(unsigned char*) (d2_TrainingRows[i].entity + 0x83), 0x4f1);
-		io_AppendText(0x16ad);
+		io_AppendText((char*) (0x16ad));
 		d2_DrawSegmentedBar(0x50, 0x25, *(unsigned char*) (d2_TrainingRows[i].entity + 0x82), 0x4f1);
 		item = gm_QueryEntities(*(int*) (d2_TrainingRows[i].entity + 0x178), 1, 5);
 		while (item) {
@@ -152,7 +152,7 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 		h = d2_CreateChildWindow(0x40, i * 0x78, 0xb4, 0x50, 0x10, d2_CurrentWindowId);
 		d2_TrainingRows[i].window = h;
 		d2_SetElementFont(*(int*) (d2_WindowElementIdView + h * 0x3cc), 0x54);
-		io_AppendText(0x16ab, *(unsigned short*) d2_TrainingRows[i].entity,
+		io_AppendText((char*) (0x16ab), *(unsigned short*) d2_TrainingRows[i].entity,
 			*(unsigned char*) (d2_TrainingRows[i].entity + 0x83));
 	next_list:
 		;

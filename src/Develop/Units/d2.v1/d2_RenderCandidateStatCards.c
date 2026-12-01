@@ -9,7 +9,7 @@ int __cdecl d2_SetForm(int win, int layer);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 int __cdecl d2_EqualizeWindowButtonWidths(int x, int y, char* text, int win);
 void __cdecl d2_SetElementFont(int element, int value);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5,
                            int* id2, int* id1, int* id3);

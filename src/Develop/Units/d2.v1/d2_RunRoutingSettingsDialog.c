@@ -28,7 +28,7 @@ extern int g_772900;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_SetControlText(int, int);
@@ -64,10 +64,10 @@ void __cdecl d2_RunRoutingSettingsDialog(char* p, int arg)
 	dlg = d2_LoadForm(0, 0, s_681730);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x42e2);
+	io_AppendText((char*) (0x42e2));
 	list = d2_GetWindowListItem(dlg, 2, 0);
 	d2_SetForm(dlg, 4);
-	io_AppendText(*(unsigned char*) (p + 0x33) + 0x42ec);
+	io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
 	d2_SetForm(dlg, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 3, g_14b5e9c, g_14b5eac, g_14b5ed8[*(unsigned char*) (p + 0x33)]);
 	ok = ids[0];
@@ -82,7 +82,7 @@ void __cdecl d2_RunRoutingSettingsDialog(char* p, int arg)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_SetForm(dlg, 4);
-		io_AppendText(*(unsigned char*) (p + 0x33) + 0x42ec);
+		io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
 		d2_SetControlText(flip, g_14b5ed8[*(unsigned char*) (p + 0x33)]);
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == clear) {
 			if (d2_ActiveRouteListHead != 0) {

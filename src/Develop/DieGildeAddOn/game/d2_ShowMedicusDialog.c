@@ -21,7 +21,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CheckActionBlocker(unsigned char*, int);
 int __cdecl gm_CheckEntityStock(unsigned char*, int, char);
@@ -67,7 +67,7 @@ int __cdecl d2_ShowMedicusDialog(unsigned char* e)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	id = io_AppendText(0x1d3b, 2, money);
+	id = io_AppendText((char*) (0x1d3b), 2, money);
 	ok = d2_GetWindowListItem(dlg, 1, id);
 	cancel = d2_GetWindowListItem(dlg, 1, id + 1);
 	d2_DialogButtonAction = -1;

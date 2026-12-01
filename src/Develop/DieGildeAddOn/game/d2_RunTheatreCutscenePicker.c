@@ -32,7 +32,7 @@ void __cdecl cm_SendCopyEntityData(void*);
 void __cdecl cm_EnqueueStagedPacket(void*);
 void __cdecl cut_ExecuteCutscene(void*);
 void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl io_AppendText(char*);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_RandomMod(unsigned short);

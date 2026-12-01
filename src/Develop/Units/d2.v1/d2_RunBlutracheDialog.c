@@ -46,7 +46,7 @@ void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl gm_GetBuildingSlotCapacity(char*);
 int __cdecl d2_GetControlValue(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckEntityStock(char*, int, unsigned char);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
@@ -110,10 +110,10 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 		d2_SetElementValue(control, 0, max_val, val, 1);
 		io_FormatTextBuffer(text, val + 0x41d0, *(unsigned short*) target);
 		d2_SetForm(dialog, 1);
-		io_AppendText((int) str_dollar_C);
-		io_AppendText(0x41d6, 0x41c1, val + 0x41c4, text);
+		io_AppendText((char*) ((int) str_dollar_C));
+		io_AppendText((char*) (0x41d6), 0x41c1, val + 0x41c4, text);
 		if (gm_LocalPlayerSlot != *(unsigned short*) (entity + 0x27)) {
-			io_AppendText(0x41d7, (val > 1 ? val : 1) * 32000);
+			io_AppendText((char*) (0x41d7), (val > 1 ? val : 1) * 32000);
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

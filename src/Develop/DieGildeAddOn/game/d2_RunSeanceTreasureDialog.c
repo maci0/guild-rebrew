@@ -43,7 +43,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl gm_IncreaseEntityStat(struct house*, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -100,11 +100,11 @@ void __cdecl d2_RunSeanceTreasureDialog(char* e, char* res)
 	d2_SetForm(h, 1);
 	if (mode == 0) {
 		d3snd_QueueSound(t, 0, g_6a9828, gm_RandomMod(8), 0xfa);
-		io_AppendText(0x40f1, 0x40cc, amt);
+		io_AppendText((char*) (0x40f1), 0x40cc, amt);
 	}
 	else {
 		d3snd_QueueSound(t, 0, g_6a9814, gm_RandomMod(8), 0xfa);
-		io_AppendText(0x40d3, 0x40cc);
+		io_AppendText((char*) (0x40d3), 0x40cc);
 	}
 	do {
 		if (io_RightButtonReleased != 0) {

@@ -39,7 +39,7 @@ void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -110,16 +110,16 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	d2_SetValueGaugeStepLabels(elem, 3, *(int*) 0x14b5364, *(int*) 0x14b5368,
 	             *(int*) 0x14b536c);
 	d2_SetForm(dlg, 3);
-	btn = io_AppendText(0x4014);
+	btn = io_AppendText((char*) (0x4014));
 	no = d2_GetWindowListItem(dlg, 3, btn);
 	yes = d2_GetWindowListItem(dlg, 3, btn + 1);
 	d2_DialogButtonAction = -1;
 	do {
 		sel = d2_GetControlValue(elem);
 		d2_SetForm(dlg, 1);
-		io_AppendText(0x6811b0);
-		io_AppendText(0x400e, 0x400c, *(unsigned short*) selectedEntity);
-		io_AppendText(0x400f, amt[sel], ids[sel]);
+		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (0x400e), 0x400c, *(unsigned short*) selectedEntity);
+		io_AppendText((char*) (0x400f), amt[sel], ids[sel]);
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {

@@ -21,7 +21,7 @@ void* __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitPlayerBar(int, int);
 void __cdecl d2_ResetBuildingUiSlots(void);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -130,7 +130,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(menu, 3);
 	screen = (((char)(((BUILDING_PROTOTYPE*)ents)->category)) != 0x1f) ? 0x4128 : 0x421e;
-	io_AppendText(screen);
+	io_AppendText((char*) (screen));
 	d2_InitPlayerBar((int) gebaeude, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterDialogWindows(menu);

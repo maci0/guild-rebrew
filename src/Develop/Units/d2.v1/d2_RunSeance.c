@@ -31,7 +31,7 @@ int __cdecl sbs_IsReady(void);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
 int __cdecl sb_CheckVoicePlaying(int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_DestroyForm(int);
 
 typedef struct { char pad[0x48]; int x48; int x4c; } S58;
@@ -84,7 +84,7 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 			while (sb_CheckVoicePlaying(wait[j]) == 0)
 				main_RunFrameLoop(0, 0x743c7);
 			d2_SetForm(w, 0);
-			io_AppendText(snd[j]);
+			io_AppendText((char*) (snd[j]));
 			while (sb_CheckVoicePlaying(wait[j]) != 0)
 				main_RunFrameLoop(0, 0x743c7);
 		}
@@ -107,7 +107,7 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 					d2_DialogCloseRequested = 1;
 				} else {
 					d2_SetForm(w, 0);
-					io_AppendText(snd[i]);
+					io_AppendText((char*) (snd[i]));
 					i++;
 				}
 			}

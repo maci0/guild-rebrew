@@ -14,7 +14,7 @@ char* __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(char*);
 void __cdecl d2_SetForm(char*, int);
 void __cdecl d2_RunMissionBriefingDialog(int, int);
-void __cdecl io_AppendText(int, int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(char*);
 void __cdecl d2_ShowMissionSpecDialog(int, int);
@@ -40,7 +40,7 @@ void __cdecl d2_WaitHistoryMissionDialog(int flags)
 	v = (flags & 0xfffffff6) | 0x100;
 	d2_RunMissionBriefingDialog(tag, v);
 	d2_SetForm(obj, 1);
-	io_AppendText(0x1b95, *tab);
+	io_AppendText((char*) (0x1b95), *tab);
 	d2_DialogButtonAction = -1;
 	for (;;) {
 		if (g_6a3760 == -1) {

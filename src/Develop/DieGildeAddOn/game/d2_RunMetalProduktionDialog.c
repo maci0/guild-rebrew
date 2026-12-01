@@ -22,7 +22,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_InitPlayerBar(char*, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ResetBuildingUiSlots(void);
 void __cdecl d2_DrawPanelFrame(int, int, int);
 int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
@@ -103,7 +103,7 @@ int __cdecl d2_RunMetalProduktionDialog(char* building)
 	d2_CenterDialogWindows(h);
 	d2_InitPlayerBar(building, 0);
 	d2_SetForm(h, 3);
-	io_AppendText(0xcb);
+	io_AppendText((char*) (0xcb));
 	d2_ResetBuildingUiSlots();
 	count = 0;
 	d2_SetForm(h, 0);

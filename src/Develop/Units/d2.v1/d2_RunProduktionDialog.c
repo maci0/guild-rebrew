@@ -13,7 +13,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_InitPlayerBar(void*, unsigned int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ResetBuildingUiSlots(void);
 void __cdecl d2_DrawPanelFrame(int, int, int);
 int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
@@ -87,7 +87,7 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 		d2_InitPlayerBar(p, 0);
 	}
 	d2_SetForm(window, 3);
-	io_AppendText(0xb7);
+	io_AppendText((char*) (0xb7));
 	d2_ResetBuildingUiSlots();
 	count = 0;
 	d2_SetForm(window, 0);

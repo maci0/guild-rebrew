@@ -13,7 +13,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_DestroyForm(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl gm_GetOppositeStatIndex(int);
 float __cdecl gm_CalcActionCompletionTime(int, int*);
@@ -58,36 +58,36 @@ int __cdecl d2_RunMeisterpruefungDialog(void)
 		base = *(char*) (slot + 9) != 0 ? 0x18f : 0x130;
 		gm_MapEntityStatRange(*(unsigned char*) (slot + 0x164));
 		d2_SetForm(h, 1);
-		io_AppendText(0x15bb);
+		io_AppendText((char*) (0x15bb));
 		d2_SetForm(h, 2);
-		io_AppendText(0x15bf, *(unsigned short*) slot, 4,
+		io_AppendText((char*) (0x15bf), *(unsigned short*) slot, 4,
 		    base + *(unsigned char*) (slot + 0x164) - 1);
 		if (n % 2 != 0) {
-			io_AppendText(0x15c0);
+			io_AppendText((char*) (0x15c0));
 		}
 		d2_SetForm(h, 3);
-		io_AppendText(0x15c1);
+		io_AppendText((char*) (0x15c1));
 	}
 	else if (r != 0) {
 		d2_SetForm(h, 1);
-		io_AppendText(0x15bb);
+		io_AppendText((char*) (0x15bb));
 		d2_SetForm(h, 2);
 		if (*(char*) (slot + 9) != 0) {
 			base = 0x18f;
 		} else {
 			base = 0x130;
 		}
-		io_AppendText(0x15bd, *(unsigned short*) slot,
+		io_AppendText((char*) (0x15bd), *(unsigned short*) slot,
 		    base + *(unsigned char*) (slot + 0x164) - 1);
 	}
 	else {
 		if (n >= 7) {
-			d2_SetForm(h, 1); io_AppendText(0x15bb); d2_SetForm(h, 2);
-			io_AppendText(0x15be, *(unsigned short*) slot);
+			d2_SetForm(h, 1); io_AppendText((char*) (0x15bb)); d2_SetForm(h, 2);
+			io_AppendText((char*) (0x15be), *(unsigned short*) slot);
 		}
 		else {
-			d2_SetForm(h, 1); io_AppendText(0x15bb); d2_SetForm(h, 2);
-			io_AppendText(0x15bc, *(unsigned short*) slot, info);
+			d2_SetForm(h, 1); io_AppendText((char*) (0x15bb)); d2_SetForm(h, 2);
+			io_AppendText((char*) (0x15bc), *(unsigned short*) slot, info);
 			d = d2_AddWindowValueGauge(0x1c,
 			    *(int*) (d2_CurrentWindow + 0x10) - 0x3c,
 			    *(int*) (d2_CurrentWindow + 0xc) - 0x40, 0, 0x64, 0x83,

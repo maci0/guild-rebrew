@@ -35,7 +35,7 @@ char* __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(char* dlg);
 void __cdecl d2_SetForm(char* dlg, int page);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 float __cdecl gm_GetCityStatsSummary(Gfx* g);
 void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int rec);
 char* __cdecl d2_AddElementToWindow(int x, int y, int id, int layer);
@@ -92,23 +92,23 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1f0e, (int) gm_ActiveTownIndex * 0x2f4 + 0x868080, 0x7f4c00);
+	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + 0x868080, 0x7f4c00);
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
-	io_AppendText(0x1f14, (int) gm_CityPopulation);
+	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);
 	n = (int) ((gfx.f[9] + dbl_1_0) * g_662cc0);
 	if (n > 4) {
 		n = 4;
 	}
-	io_AppendText(0x1f15, n + 0x1f16);
+	io_AppendText((char*) (0x1f15), n + 0x1f16);
 	n = (int) (gfx.f[2] * 5.0f);
 	if (n > 4) {
 		n = 4;
 	}
-	io_AppendText(0x1f1b, n + 0x1f1c);
-	io_AppendText(0x1f21, (int) (gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
+	io_AppendText((char*) (0x1f1b), n + 0x1f1c);
+	io_AppendText((char*) (0x1f21), (int) (gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
 	n = (int) ((gfx.f[3] > 0.0 ? gfx.f[3] : 0.0) * g_662c38);
-	io_AppendText(0x1f22, n);
+	io_AppendText((char*) (0x1f22), n);
 	d2_SetForm(dlg, 3);
 	d2_DrawCityHistoryCharts((unsigned short) g_775340, gfx, d2_CurrentWindowId);
 	d2_SetForm(dlg, 4);

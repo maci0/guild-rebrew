@@ -13,7 +13,7 @@ int __cdecl gm_AmountToUnits(int, unsigned char);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
-char* __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
@@ -66,8 +66,8 @@ void __cdecl cut_RunAuctionBidDialog(char* a, int* b)
 	d2_CenterForm(dlg, 3);
 	d2_DialogButtonAction = -1;
 	d2_SetForm(dlg, 0);
-	t = io_AppendText(0x1aa6, gm_ActiveTownIndex);
-	io_AppendText(0x1aa7);
+	t = io_AppendText((char*) (0x1aa6), gm_ActiveTownIndex);
+	io_AppendText((char*) (0x1aa7));
 	w = d2_GetWindowListItem(dlg, 0, t);
 	d2_SetElementValue(w, lo, hi, lo);
 	bar = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 0x12c) / 2 - 8, 8, 0x12c, 0, 100, 0x75, 0x42, d2_CurrentWindowId);

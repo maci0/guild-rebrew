@@ -18,7 +18,7 @@ char* __cdecl he_StartHandlungSearch(int, ...);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x005406c0 */
 void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
@@ -37,8 +37,8 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 			}
 			d2_CenterDialogWindows(*(int*) (*(char**) (u + 0x74) + 8));
 			d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
-			io_AppendText((int) str_dollar_C);
-			io_AppendText(0x10b9, &gm_CityDisplayNames[gm_ActiveTownIndex], *(unsigned short*) (u + 8));
+			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) (0x10b9), &gm_CityDisplayNames[gm_ActiveTownIndex], *(unsigned short*) (u + 8));
 			*(int*) (u + 0x70) = 1;
 			break;
 		case 1:

@@ -14,6 +14,11 @@ void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl init_SetPflanzenMap(char*, int);
 
 
+#if defined(REBREW_GOLD)
+#define g_7728f8 (*(int*)0x006f0748)
+#define lpGebaeudePROT (*(unsigned char**)0x007e3f30)
+#endif
+
 /* ADDRESS: GOLDTL 0x004ca0c0 */
 /* ADDRESS: GOLDDE 0x004b78a0 */
 int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)

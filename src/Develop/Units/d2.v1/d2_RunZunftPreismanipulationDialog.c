@@ -14,7 +14,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl gm_CheckZunftPreismanipulation(char*);
 unsigned int __cdecl gm_ExecZunftPreismanipulation(char*, int*);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(void*, int);
 int __cdecl d2_ShowModalMessageBox(void*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
@@ -60,7 +60,7 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1643);
+	io_AppendText((char*) (0x1643));
 	d2_SetForm(h, 2);
 	i = 0;
 	do {
@@ -78,7 +78,7 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 	} else {
 		n = ((ENTITY_RECORD*)gm_EntitySlotTable)[n].unk_165[4] + 0x27b;
 	}
-	io_AppendText(0x1644, n, 3, 0x1649);
+	io_AppendText((char*) (0x1644), n, 3, 0x1649);
 	d2_SetForm(h, 4);
 	d2_CreateButtonRow(*(int*) &d2_CurrentWindowId, 0, sel, 3,
 	    *(char**) &g_14aac34, *(char**) &g_14aac38, *(char**) &g_14aac3c);
@@ -112,14 +112,14 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 						cur = j;
 						((D2_CONTROL_TL*)*(void**)&d2_Controls)[ids[j]].value_03c = 1;
 						d2_SetForm(h, 3);
-						io_AppendText((int) &str_dollar_C);
+						io_AppendText((char*) ((int) &str_dollar_C));
 						n = (unsigned int) *(unsigned short*) &gm_LocalPlayerSlot;
 						if (((ENTITY_RECORD*)gm_EntitySlotTable)[n].gender == 0) {
 							n = ((ENTITY_RECORD*)gm_EntitySlotTable)[n].unk_165[4] + 0x253;
 						} else {
 							n = ((ENTITY_RECORD*)gm_EntitySlotTable)[n].unk_165[4] + 0x27b;
 						}
-						io_AppendText(0x1644, n, 3, j + 0x1649);
+						io_AppendText((char*) (0x1644), n, 3, j + 0x1649);
 						break;
 					}
 					j++;

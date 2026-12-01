@@ -6,7 +6,7 @@ extern void __cdecl d3snd_StopTrackedVoices(void);
 extern void *__cdecl d2_LoadForm(int a, int b, const char *name);
 extern void __cdecl d2_CenterDialogWindows(void *obj);
 extern void __cdecl d2_SetForm(void *obj, int a);
-extern int __cdecl io_AppendText(int id);
+int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(void *obj, int a, int b);
 extern int __cdecl sbs_IsReady(void);
 extern void *__cdecl d3snd_PlaySoundEffect(int a, int b, const char *name, int c);
@@ -30,10 +30,10 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	obj = d2_LoadForm(0, 0, (const char *) 0x681130);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 1);
-	io_AppendText(0x1b9b);
+	io_AppendText((char*) (0x1b9b));
 	d2_SetForm(obj, 2);
-	io_AppendText(0x6811b0);
-	tab = d2_GetWindowListItem(obj, 2, io_AppendText(0x7d));
+	io_AppendText((char*) (0x6811b0));
+	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
 	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) 0x68119c, 0);
@@ -60,7 +60,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText(0x1b9c);
+	io_AppendText((char*) (0x1b9c));
 	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) 0x68119c, 1);
@@ -87,7 +87,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText(0x1b9d);
+	io_AppendText((char*) (0x1b9d));
 	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) 0x68119c, 2);
@@ -114,9 +114,9 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText(0x6811b0);
-	io_AppendText(0x1b9e);
-	io_AppendText(*(int *) (mission + 8) + 2);
+	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (0x1b9e));
+	io_AppendText((char*) (*(int *) (mission + 8) + 2));
 	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		sprintf(buf, (const char *) 0x681180, *(unsigned *) (mission + 0x10));

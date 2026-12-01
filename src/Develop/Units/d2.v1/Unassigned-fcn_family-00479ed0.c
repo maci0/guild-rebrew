@@ -18,7 +18,7 @@ int __cdecl shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx
 }
 
 /* ADDRESS: GOLDTL 0x00479f20 */
-int __cdecl fcn_00479f20(int x, int y, int surface, char* h, int idx)
+int __cdecl shp_SuppressBankEntryDraw(int x, int y, int surface, char* h, int idx)
 {
 	char* e;
 	char save;

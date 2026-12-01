@@ -14,7 +14,7 @@ extern void* d2_NetLobbyForm;
 
 extern void* __cdecl d2_LoadForm(int, int, char*);
 extern void __cdecl d2_CenterDialogWindows(void*);
-extern void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_DestroyForm(void*);
 extern int __cdecl d2_GetControlValue(void*);
 extern int __cdecl d2_GetWindowListItem(void*, int, int);
@@ -91,7 +91,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 	if (tp_d3_SceneState == 0) {
 		h = (void*)d2_LoadForm(0, 0, (char*)0x68d714);
 		d2_CenterDialogWindows(h);
-		io_AppendText(0x87);
+		io_AppendText((char*) (0x87));
 		(*(int*)0x100f1dc) = -1;
 		do {
 			if (io_RightButtonReleased != 0 || *(char*)0x14cf950 == 1) {
@@ -150,7 +150,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 	if (d2_LobbyLocalPlayerEntry == 0) {
 		h = (void*)d2_LoadForm(0, 0, (char*)0x68d714);
 		d2_CenterDialogWindows(h);
-		io_AppendText(0x87);
+		io_AppendText((char*) (0x87));
 		(*(int*)0x100f1dc) = -1;
 		do {
 			if (io_RightButtonReleased != 0 || *(char*)0x14cf950 == 1) {

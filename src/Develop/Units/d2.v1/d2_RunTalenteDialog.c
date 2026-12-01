@@ -61,7 +61,7 @@ void __cdecl d2_CenterDialogWindows(int h);
 void __cdecl d2_DestroyForm(int h);
 void __cdecl d2_SetForm(int h, int a);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int layer);
 void __cdecl d2_InitWindowBounds(int i);
 void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
@@ -125,8 +125,8 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	d2_SetOverlayAnimation(0, 0);
-	io_AppendText(0x16af, broadcastSlot + 0x16b7);
-	io_AppendText(broadcastSlot + 0x16c3);
+	io_AppendText((char*) (0x16af), broadcastSlot + 0x16b7);
+	io_AppendText((char*) (broadcastSlot + 0x16c3));
 	d2_SetForm(h, 2);
 	x = ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x;
 	f = (float) *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) * 0.023809524f;
@@ -137,30 +137,30 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	d2_DrawSegmentedBar(x / 2 - 0x23, 0x3c, *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot), 0x4df);
 	d2_SetForm(h, 3);
 	if (slot != 0) {
-		io_AppendText(0x16b3, *(unsigned char*) (slot + 0xae) + 0x16b7, broadcastSlot + 0x16b7);
+		io_AppendText((char*) (0x16b3), *(unsigned char*) (slot + 0xae) + 0x16b7, broadcastSlot + 0x16b7);
 	} else if (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) >= 0xfc) {
-		io_AppendText(0x16b2);
+		io_AppendText((char*) (0x16b2));
 	} else if (*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x194) >= (int) color) {
 		if (miss == 0) {
 			switch (main_GetLanguage()) {
 			case 0:
-				io_AppendText(0x16b1, color, broadcastSlot + 0x16b7);
+				io_AppendText((char*) (0x16b1), color, broadcastSlot + 0x16b7);
 				break;
 			case 1:
-				io_AppendText(0x16b1, color, broadcastSlot + 0x16b7);
+				io_AppendText((char*) (0x16b1), color, broadcastSlot + 0x16b7);
 				break;
 			}
 			flag = 1;
 		} else {
 			switch (main_GetLanguage()) {
 			case 0:
-				io_AppendText(0x16b0,
+				io_AppendText((char*) (0x16b0),
 					     (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0 ? 0x28 : 0) + 0x253 +
 						     *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x169),
 					     color, broadcastSlot + 0x16b7);
 				break;
 			case 1:
-				io_AppendText(0x16b0,
+				io_AppendText((char*) (0x16b0),
 					     (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0 ? 0x28 : 0) + 0x253 +
 						     *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x169),
 					     broadcastSlot + 0x16b7, color);
@@ -169,7 +169,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 			flag = 1;
 		}
 	} else {
-		io_AppendText(0x16b4, color, broadcastSlot + 0x16b7);
+		io_AppendText((char*) (0x16b4), color, broadcastSlot + 0x16b7);
 	}
 	do {
 		if (slot != 0 && found != -1) {

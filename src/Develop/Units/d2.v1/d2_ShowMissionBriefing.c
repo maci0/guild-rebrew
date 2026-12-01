@@ -7,7 +7,7 @@ char* __cdecl gm_LookupMissionSpec(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_FreeWindowSlot(int);
@@ -26,9 +26,9 @@ void __cdecl d2_ShowMissionBriefing(int id, int flags)
 	window = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterTopLevelWindows(window);
 	d2_SetForm(window, 1);
-	io_AppendText(*(int*) (rec + 8) + 1);
-	io_AppendText((int) "$N");
-	io_AppendText(0x7d);
+	io_AppendText((char*) (*(int*) (rec + 8) + 1));
+	io_AppendText((char*) ((int) "$N"));
+	io_AppendText((char*) (0x7d));
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (rec + 0xc));
 	sound = d3snd_PlaySoundEffect(-7, 0, (int) text, -1);
 	while (main_RunFrameLoop(d2_ShowMissionBriefing, flags)) {

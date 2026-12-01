@@ -29,7 +29,7 @@ extern float g_6660d4;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, char*);
 int __cdecl amt_CollectOfficeGroup7(int, int, char*);
@@ -71,15 +71,15 @@ char* __cdecl d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int 
 	for (;;) {
 		if (again) {
 			d2_SetForm(dlg, 2);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			if (sel)
-				io_AppendText(0xa0, *(unsigned short*) p);
+				io_AppendText((char*) (0xa0), *(unsigned short*) p);
 			else
-				io_AppendText(0x6a9ac4, officeKind + 0x12b2);
+				io_AppendText((char*) (0x6a9ac4), officeKind + 0x12b2);
 			d2_SetForm(dlg, 3);
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			if (titleId || fallbackTitleId)
-				io_AppendText(titleId ? titleId : fallbackTitleId);
+				io_AppendText((char*) (titleId ? titleId : fallbackTitleId));
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			for (i = 0; i < 8; i++) {

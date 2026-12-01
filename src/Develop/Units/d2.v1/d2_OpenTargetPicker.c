@@ -9,7 +9,7 @@ extern char s_6ac994[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
@@ -48,12 +48,12 @@ int __cdecl d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* 
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	if (titleTextId) {
-		io_AppendText(titleTextId);
+		io_AppendText((char*) (titleTextId));
 	} else {
-		io_AppendText(0xa1);
+		io_AppendText((char*) (0xa1));
 	}
 	d2_SetForm(dlg, 3);
-	id = d2_GetWindowListItem(dlg, 3, io_AppendText(0x1687));
+	id = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1687)));
 	d2_SetForm(dlg, 1);
 	btn[0] = d2_AddElementToWindow(0x45, 0x3c, 0x589, d2_CurrentWindowId);
 	btn[1] = d2_AddElementToWindow(0x10f, 0x25, 0x599, d2_CurrentWindowId);

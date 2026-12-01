@@ -25,7 +25,7 @@ typedef struct {
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -63,7 +63,7 @@ void __cdecl d2_RunOwnBeweiseSichtenDialog(void)
 	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Sichten");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x173f);
+	io_AppendText((char*) (0x173f));
 	d2_SetForm(dlg, 2);
 	h2 = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
@@ -102,7 +102,7 @@ void __cdecl d2_RunOwnBeweiseSichtenDialog(void)
 
 	}
 	else {
-		io_AppendText(0x1741, gm_LocalPlayerSlot);
+		io_AppendText((char*) (0x1741), gm_LocalPlayerSlot);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;

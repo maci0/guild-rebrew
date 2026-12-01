@@ -39,7 +39,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
 int __cdecl d2_IsTutorialInactive(void);
 unsigned short __cdecl gm_RandomMod(int);
@@ -78,7 +78,7 @@ void __cdecl d2_RunBuergerrechtDialog(char* p)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x19fe, ent->entity_index, 0x3e80, &((Row5a92*)gm_CityDisplayNames)[gm_ActiveTownIndex]);
+	io_AppendText((char*) (0x19fe), ent->entity_index, 0x3e80, &((Row5a92*)gm_CityDisplayNames)[gm_ActiveTownIndex]);
 	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {

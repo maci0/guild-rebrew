@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x0050ccd0 */
-int __cdecl fcn_0050ccd0(void)
+int __cdecl gm_GetDefaultStockResult(void)
 {
     return 12;
 }

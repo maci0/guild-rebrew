@@ -31,7 +31,7 @@ int __cdecl d2_LoadForm(int, int, void*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned short __cdecl gm_RandomMod(int n);
@@ -79,7 +79,7 @@ int __cdecl d2_RunAction0x35Dialog(unsigned short* obj)
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(d, 1);
-	io_AppendText(0x1910, *obj, *obj, 1, *obj);
+	io_AppendText((char*) (0x1910), *obj, *obj, 1, *obj);
 	memset(arr, 0xff, sizeof(arr));
 	arr[0] = d;
 	arr[3] = 4;

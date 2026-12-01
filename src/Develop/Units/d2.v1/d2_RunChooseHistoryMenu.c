@@ -30,7 +30,7 @@ typedef struct {
 
 int __cdecl gm_FindHeadIconIndex();
 Name6_53e020 __cdecl gm_GetStatRecord(int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_OpenMessageBox();
 int __cdecl main_RunFrameLoop();
 int __cdecl d2_RunParentProfessionSelection();
@@ -61,13 +61,13 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 	dialog = d2_LoadForm(0, 0, 0x68116c);
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
-	v3 = io_AppendText(0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca);
+	v3 = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca);
 	v4 = d2_GetWindowListItem(dialog, 0, v3);
 	v5 = d2_GetWindowListItem(dialog, 0, v3 + 1);
 	v6 = d2_GetWindowListItem(dialog, 0, v3 + 2);
 	v3 = d2_GetWindowListItem(dialog, 0, v3 + 3);
 	if (*(unsigned char*) &gm_PlayerCount > 1) {
-		v13 = d2_GetWindowListItem(dialog, 0, io_AppendText(0x681164, 2, 0x1acb));
+		v13 = d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x681164), 2, 0x1acb));
 	}
 	if (*(int*) 0x776700 <= -1) {
 		*(int*) 0x776700 = -1;
@@ -79,7 +79,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 	} else {
 		d2_SelectRadioGroup(group, 0);
 	}
-	d2_AddToRadioGroup(group, d2_GetWindowListItem(dialog, 0, io_AppendText(0x7e)));
+	d2_AddToRadioGroup(group, d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x7e))));
 	for (;;) {
 		if (main_RunFrameLoop((int)d2_RunChooseHistoryMenu, 0xc6) == 0) {
 			break;

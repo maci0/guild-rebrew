@@ -21,7 +21,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -49,7 +49,7 @@ void __cdecl d2_RunChooseOpponentsDialog(int n)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	io_AppendText(0x42c5);
+	io_AppendText((char*) (0x42c5));
 	d2_SetForm(h, 3);
 	w = (int) (g_6640cc / n * g_66292c);
 	x = (*(int*) (d2_CurrentWindow + 0x10) - w * n) / 2 + 0xe;
@@ -62,7 +62,7 @@ void __cdecl d2_RunChooseOpponentsDialog(int n)
 		d2_SetValueGaugeStepLabels(ids[i], 5, g_14b5e3c, g_14b5e40, g_14b5e44, g_14b5e48, g_14b5e4c);
 	}
 	d2_SetForm(h, 2);
-	ok = d2_GetWindowListItem(h, 2, io_AppendText(0x7d));
+	ok = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x7d)));
 	while (main_RunFrameLoop(d2_RunChooseOpponentsDialog, 0xc6) != 0) {
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || (d2_DialogButtonAction == 2 && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;

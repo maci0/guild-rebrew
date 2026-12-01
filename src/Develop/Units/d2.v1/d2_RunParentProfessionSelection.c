@@ -48,7 +48,7 @@ int __cdecl d3_BlendSceneLightingPreset(unsigned int, float, float, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl main_RunFrameLoop(int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_FreeObjectAnimation(void *);
 void __cdecl d3_AnimateObjectTransform(char *, Vec3 *, Vec3 *, int, int);
 char *__cdecl d3_FindSceneObject(char *, int, char *, char *);
@@ -150,8 +150,8 @@ int __cdecl d2_RunParentProfessionSelection(void)
 				}
 				if (i < 6) {
 					d2_SetForm(obj, 0);
-					io_AppendText(0x6811b0);
-					io_AppendText(0x1ae6, i + 0x1aea);
+					io_AppendText((char*) (0x6811b0));
+					io_AppendText((char*) (0x1ae6), i + 0x1aea);
 					if (i % 2) {
 						parentA = *(Vec3 *) (d3_ActiveCamera + 0xfc);
 						parentB = *(Vec3 *) (d3_ActiveCamera + 0x108);
@@ -206,7 +206,7 @@ slot_found:
 			}
 			if (i >= 6) {
 				d2_SetForm(obj, 0);
-				io_AppendText(0x6811b0);
+				io_AppendText((char*) (0x6811b0));
 				d2_SetFormVisibility(obj, 0);
 				d3_FreeObjectAnimation(d3_ActiveCamera);
 				d3_CameraAnimating = 0;

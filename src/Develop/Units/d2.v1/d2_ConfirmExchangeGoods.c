@@ -27,7 +27,7 @@ extern unsigned char gm_ActiveTownIndex;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl gm_TradeUnitsToAmount(int, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
@@ -48,7 +48,7 @@ int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 	h = d2_LoadForm(0, 0, g_6aacdc);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1909, w, n * 2 + 0x9a8, &((D2_GOODS_PROTO_ROW*)gm_TownTable)[k], k);
+	io_AppendText((char*) (0x1909), w, n * 2 + 0x9a8, &((D2_GOODS_PROTO_ROW*)gm_TownTable)[k], k);
 	if (main_RunFrameLoop(d2_ConfirmExchangeGoods, 0x677c7) != 0) {
 		do {
 			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {

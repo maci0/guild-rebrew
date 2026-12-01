@@ -13,7 +13,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, int, int, int);
 void __cdecl d2_UpdateRadioGroup(int);
@@ -38,10 +38,10 @@ int __cdecl d2_ShowChooseNetworkDialog(void)
 	h = d2_LoadForm(0, 0, g_6a3a80);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
-	io_AppendText(0x1ca5);
-	a = d2_GetWindowListItem(h, 0, io_AppendText(0x1ca6));
-	b = d2_GetWindowListItem(h, 0, io_AppendText(0x1ca7));
-	c = d2_GetWindowListItem(h, 0, io_AppendText(0x1ca8));
+	io_AppendText((char*) (0x1ca5));
+	a = d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x1ca6)));
+	b = d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x1ca7)));
+	c = d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x1ca8)));
 	list = d2_CreateRadioGroup(3, a, b, c);
 	(*(unsigned char*)&gm_SelectedMissionIndex) = 0xfe;
 	while (main_RunFrameLoop(d2_ShowChooseNetworkDialog, 0x24087) != 0) {

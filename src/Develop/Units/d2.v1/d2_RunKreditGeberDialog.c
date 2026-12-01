@@ -11,7 +11,7 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_DrawPanelFrame(int, int, int);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_CloseWindow(int);
@@ -66,7 +66,7 @@ void __cdecl d2_RunKreditGeberDialog(char* building)
 	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0x8] = 0xe;
 	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0xc] = 0xe;
 	d2_SetForm(h, 1);
-	io_AppendText(0x18d9);
+	io_AppendText((char*) (0x18d9));
 	d2_SetForm(h, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, tmp, 1, g_14ab694);
 	close_btn = tmp[0];
@@ -85,7 +85,7 @@ void __cdecl d2_RunKreditGeberDialog(char* building)
 					items[i][2] = 0;
 				}
 			}
-			io_AppendText((int) str_dollar_C);
+			io_AppendText((char*) ((int) str_dollar_C));
 			n = he_GetActiveKrediteByLender(*(unsigned short*) (building + 0x27), building, 0xffff, out);
 			for (i = 0; i < 16; i++) {
 				ids[i] = -1;
@@ -107,10 +107,10 @@ void __cdecl d2_RunKreditGeberDialog(char* building)
 				}
 			}
 			d2_SetForm(h, 2);
-			io_AppendText(0x18de,
+			io_AppendText((char*) (0x18de),
 			    *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 			if (count == 0) {
-				io_AppendText(0x48d);
+				io_AppendText((char*) (0x48d));
 			}
 			gm_SortEntitiesByName(count, ids, 0);
 			for (i = 0; i < count; i++) {
@@ -121,7 +121,7 @@ void __cdecl d2_RunKreditGeberDialog(char* building)
 					sum += *(int*) (out[j] + 0xb4);
 				}
 				items[i][1] = d2_GetWindowListItem(h, 2,
-				    io_AppendText(0x18df, ids[i], v, sum));
+				    io_AppendText((char*) (0x18df), ids[i], v, sum));
 			}
 			first = 0;
 		}

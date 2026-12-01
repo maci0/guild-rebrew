@@ -28,7 +28,7 @@ void __cdecl d2_InitWindowBounds(int a);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl gm_GetStraftatEvidenceOffer(int id, char* record, int* out1, int* out2, int* idx);
 void __cdecl d2_ClearWindowChildren(int a, int b);
-int __cdecl io_AppendText(int id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(struct sel* s);
 void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
@@ -100,7 +100,7 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 		if (changed) {
 			d2_SetForm(handle, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText(0x18a3);
+			io_AppendText((char*) (0x18a3));
 			line = 0x46;
 			x = *(int*) (d2_CurrentWindow + 0xc) / 2;
 			height = *(short*) (d2_FileObjTable + 0x1ebd8);

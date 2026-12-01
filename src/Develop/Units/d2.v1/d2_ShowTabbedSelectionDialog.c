@@ -42,7 +42,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ClearAndScrollSubform(int, int, int);
 void __cdecl d2_ClearTabGroups(void);
@@ -101,7 +101,7 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 	d2_SetForm(h, 2);
 	win = d2_CurrentWindowId;
 	d2_SetForm(h, 1);
-	io_AppendText(name);
+	io_AppendText((char*) (name));
 	d2_SetForm(h, 4);
 #if defined(REBREW_GOLD)
 	rem = ((GuiWin*)d2_Windows)[d2_CurrentWindowId].height - 0x107;

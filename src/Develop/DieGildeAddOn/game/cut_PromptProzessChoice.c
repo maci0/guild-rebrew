@@ -6,7 +6,7 @@ char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int __cdecl d2_UpdateProgressBar(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -62,7 +62,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x14bc, *(unsigned short*) own);
+        io_AppendText((char*) (0x14bc), *(unsigned short*) own);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -87,7 +87,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x14cb, *(unsigned short*) own, *(unsigned short*) other);
+        io_AppendText((char*) (0x14cb), *(unsigned short*) own, *(unsigned short*) other);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -115,10 +115,10 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\folterwahl");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x14db, *(unsigned short*) own);
+        io_AppendText((char*) (0x14db), *(unsigned short*) own);
         for (i = 0; i < 3; i++) {
             choice = order[i];
-            buttons[i] = d2_GetWindowListItem(dialog, 0, io_AppendText(0x14dc,
+            buttons[i] = d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x14dc),
                 choice * 2 + 0xb20, rates[choice] * value));
         }
         d2_DialogButtonAction = -1;
@@ -146,7 +146,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\folterwahl");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x14e3, *(unsigned short*) own, *(unsigned short*) other, *(unsigned short*) other);
+        io_AppendText((char*) (0x14e3), *(unsigned short*) own, *(unsigned short*) other, *(unsigned short*) other);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -172,7 +172,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x1512, *(unsigned short*) own);
+        io_AppendText((char*) (0x1512), *(unsigned short*) own);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -198,9 +198,9 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x1529, *(unsigned short*) own);
-        io_AppendText(0x152a);
-        io_AppendText(0x152b);
+        io_AppendText((char*) (0x1529), *(unsigned short*) own);
+        io_AppendText((char*) (0x152a));
+        io_AppendText((char*) (0x152b));
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 1;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -229,11 +229,11 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText(0x1532, *(unsigned short*) own);
+        io_AppendText((char*) (0x1532), *(unsigned short*) own);
         i = 0;
         text_id = base * 3 + 0x1534;
         do {
-            choice = d2_GetWindowListItem(dialog, 0, io_AppendText(0x1533, text_id));
+            choice = d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x1533), text_id));
             available[i] = choice;
             if (gm_ValidateProzessCharge(other, i + base)) d2_SetElementEnabled(choice, 0);
             i++;

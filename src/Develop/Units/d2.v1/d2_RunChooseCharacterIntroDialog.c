@@ -10,7 +10,7 @@ extern int d2_DialogButtonAction;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_UpdateRadioGroup(int);
@@ -29,11 +29,11 @@ int __cdecl d2_RunChooseCharacterIntroDialog(void)
 	result = 0;
 	h = d2_LoadForm(0, 0, g_6a4120);
 	d2_CenterDialogWindows(h);
-	io_AppendText(0x1adf);
+	io_AppendText((char*) (0x1adf));
 	if ((*(char*)&gm_SelectedMissionIndex) != -1) {
-		io_AppendText(0x1ae0);
+		io_AppendText((char*) (0x1ae0));
 	}
-	s = io_AppendText(0x1ae1);
+	s = io_AppendText((char*) (0x1ae1));
 	a = d2_GetWindowListItem(h, 0, s);
 	list = d2_CreateRadioGroup(2, a, d2_GetWindowListItem(h, 0, s + 1));
 	while (main_RunFrameLoop(d2_RunChooseCharacterIntroDialog, 0xc6) != 0) {

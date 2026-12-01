@@ -35,7 +35,7 @@ void __cdecl he_FreeAction(char*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl gm_AddTime(char*, int, int, int);
 int __cdecl d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
 void __cdecl cm_SendSetHE(int, void*);
@@ -88,7 +88,7 @@ void __cdecl he_RunDuellIntro(char* o)
 					sb_PlayVoice(g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
-				io_AppendText(0x1d6c);
+				io_AppendText((char*) (0x1d6c));
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
 				s.e = v4;
 				if (d2_BuildPersonStatusDesc(&s) != 0) {
@@ -98,7 +98,7 @@ void __cdecl he_RunDuellIntro(char* o)
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].associated_object = s.e;
 				}
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 3);
-				io_AppendText(0x1d6b, (int) *(unsigned short*) (entity + 0xb4),
+				io_AppendText((char*) (0x1d6b), (int) *(unsigned short*) (entity + 0xb4),
 				    (int) *(unsigned short*) v4, (int) *(unsigned short*) (entity + 0xb6),
 				    (int) *(unsigned short*) v4);
 				*(pos14_7f4c00*) (o + 0x44) = gm_GameTime;

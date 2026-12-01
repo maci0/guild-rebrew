@@ -15,7 +15,7 @@ int __cdecl gm_RandomMod(unsigned short);
 int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl io_AppendText(char *, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl d2_OpenPokerDialog(void);

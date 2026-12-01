@@ -38,7 +38,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_PopulateInventoryGrid(int, D2_GELD_INFO_TAB*, int, int, int);
 void __cdecl d2_CloseWindow(int);
 void __cdecl d2_DestroyElement(int);
@@ -81,11 +81,11 @@ int __cdecl d2_RunGeldInfoDialog(void)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 2);
-	io_AppendText(0x1f3e);
+	io_AppendText((char*) (0x1f3e));
 	d2_SetForm(h, 4);
-	io_AppendText(0x1f3f);
+	io_AppendText((char*) (0x1f3f));
 	d2_SetForm(h, 5);
-	io_AppendText(0x1f40);
+	io_AppendText((char*) (0x1f40));
 	d2_SetForm(h, 1);
 	d2_PopulateInventoryGrid((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].object_list), g_776aa0, h, 1, 0);
 	for (k = 0; k < 9; k++) {
@@ -100,9 +100,9 @@ int __cdecl d2_RunGeldInfoDialog(void)
 	he_GetActiveKrediteByBorrower(gm_LocalPlayerSlot, 0, list);
 	n = he_GetActiveKrediteByBorrower(gm_LocalPlayerSlot, 0, list);
 	d2_SetForm(h, 3);
-	io_AppendText((int) str_dollar_C);
+	io_AppendText((char*) ((int) str_dollar_C));
 	if (n >= 9) {
-		io_AppendText(0x18cb);
+		io_AppendText((char*) (0x18cb));
 	}
 	cy = *(short*) (d2_FileObjTable + 0x269d8);
 	d2_SetForm(h, 0);
@@ -117,7 +117,7 @@ int __cdecl d2_RunGeldInfoDialog(void)
 		*(int*) &((D2_WIN*)d2_Windows)[lines[i].bar].pad14[4] = 0x10;
 		r = gm_SearchTable67(*(int*) (lines[i].e + 0xac));
 		if (r != 0) {
-			io_AppendText(0x1f41, r, *(int*) (lines[i].e + 0xb4), *(int*) (lines[i].e + 0xc0), lines[i].e + 0xc4);
+			io_AppendText((char*) (0x1f41), r, *(int*) (lines[i].e + 0xb4), *(int*) (lines[i].e + 0xc0), lines[i].e + 0xc4);
 		}
 	}
 	return h;

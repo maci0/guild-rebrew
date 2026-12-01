@@ -14,7 +14,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(void *);
 void __cdecl d2_SetForm(void *, int);
 void __cdecl d2_InitWindowBounds(int);
-void __cdecl io_AppendText(int);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char *, int);
@@ -85,7 +85,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 	d2_SetForm(w, 3);
 	last = d2_CurrentWindowId;
 	d2_SetForm(w, 1);
-	io_AppendText(0x4039);
+	io_AppendText((char*) (0x4039));
 	d2_SetForm(w, 2);
 	idx = d2_CreateRadioGroup(0);
 	y = 0x31;

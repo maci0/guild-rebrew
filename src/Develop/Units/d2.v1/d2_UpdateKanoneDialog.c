@@ -20,7 +20,7 @@ float __cdecl gm_GetNormalizedWeatherStrength(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 float __cdecl d2_CalcKanoneProgress(float*);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
 void __cdecl d2_SetElementFont(int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
@@ -76,7 +76,7 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, char* panel, char* a2)
 	d2_CreateGuiWindow(*(int*) (panel + 0xc4), 0, 100,
 	             (int) (*(float*) (a2 + 8 + *(int*) (panel + 0xa0) * 4) * 100.0f), 1);
 	d2_SetForm(*(int*) (panel + 0xc0), 2);
-	io_AppendText((int) &str_dollar_C);
+	io_AppendText((char*) ((int) &str_dollar_C));
 	rec = d2_EqualizeWindowButtonWidths(0, 0xf, *(char**) &g_14b54c0, *(int*) &d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =

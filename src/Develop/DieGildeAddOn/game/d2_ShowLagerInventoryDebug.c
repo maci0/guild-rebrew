@@ -1,7 +1,7 @@
 int __cdecl d2_CreateWindow(int x, int y, int w, int h, int a5);
 void __cdecl d2_SetElementFont(int i, int v);
 int __cdecl main_RunFrameLoop(void* fn, int line);
-int __cdecl io_AppendText(int fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 float __cdecl eval_ObjektPreis2Credits(int id, int pct);
 int __cdecl d2_UpdateWindowDrag(void* win);
 void __cdecl d2_CloseWindow(int);
@@ -50,15 +50,15 @@ void __cdecl d2_ShowLagerInventoryDebug(void)
 				d2_DialogCloseRequested = 1;
 			}
 			d2_CurrentWindowId = idx;
-			io_AppendText(0x6811b0);
+			io_AppendText((char*) (0x6811b0));
 			save = (char*) 0x85abac;
 			base = (char*) 0x868060;
 			do {
 				if (*base == 0) {
 					break;
 				}
-				io_AppendText(0x6ab848, base);
-				io_AppendText(0x6ab834);
+				io_AppendText((char*) (0x6ab848), base);
+				io_AppendText((char*) (0x6ab834));
 				n = 0x55;
 				p = save;
 				do {
@@ -67,7 +67,7 @@ void __cdecl d2_ShowLagerInventoryDebug(void)
 						id = rec->f00;
 						slot = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]);
 						v1c = rec->f1c;
-						io_AppendText(0x6ab804, slot + 1, (int) rec->f20, rec->f24,
+						io_AppendText((char*) (0x6ab804), slot + 1, (int) rec->f20, rec->f24,
 							(int) rec->f38, (int) eval_ObjektPreis2Credits(id, 100), rec->f10,
 							rec->f14, v1c, rec->f18);
 					}

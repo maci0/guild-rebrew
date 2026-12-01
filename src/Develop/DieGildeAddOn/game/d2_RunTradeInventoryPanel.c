@@ -15,7 +15,7 @@ unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
 void __cdecl d2_DrawPanelFrame(int, int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ResetBuildingUiSlots(void);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -457,14 +457,14 @@ l_after:
 	d2_SetForm(f.v2c, 3);
 
 	if (modeFlags == 2) {
-		io_AppendText(0xd0, (char*) (0x868060 + *(int*) (f.v14 + 0x65) * 0x2f4));
+		io_AppendText((char*) (0xd0), (char*) (0x868060 + *(int*) (f.v14 + 0x65) * 0x2f4));
 	} else if (modeFlags == 4) {
-		io_AppendText(0xcf, (char*) (0x868060 + *(int*) (f.v14 + 0x65) * 0x2f4));
+		io_AppendText((char*) (0xcf), (char*) (0x868060 + *(int*) (f.v14 + 0x65) * 0x2f4));
 	} else if (*(int*) 0x7746cc != 0 && *(int*) 0x7746c4 == 0
 	           && *(int*) 0x7746c8 == 0) {
-		io_AppendText(0x9a8 + *(unsigned short*) (*(int*) 0x7746cc) * 2);
+		io_AppendText((char*) (0x9a8 + *(unsigned short*) (*(int*) 0x7746cc) * 2));
 	} else {
-		io_AppendText(f.v3c != 0 ? 0xcd : 0xcc);
+		io_AppendText((char*) (f.v3c != 0 ? 0xcd : 0xcc));
 	}
 
 	d2_SetForm(f.v2c, 2);
@@ -712,7 +712,7 @@ l_slot:
 	e = (Ent5ba910*) ((char*) f.v6D8 + f.v28);
 	if (e->f10 != -1) {
 		*(int*) 0x772514 = e->f10;
-		io_AppendText(0x6811b0);
+		io_AppendText((char*) (0x6811b0));
 	}
 	idx = e->f00;
 	if (idx == 0) {
@@ -731,7 +731,7 @@ l_slot:
 		} while (j < f.v158);
 	}
 	if ((*(char*) (idx + 0x13) & 0x20) != 0) {
-		io_AppendText(0xde, (char*) 0x6a2f5c);
+		io_AppendText((char*) (0xde), (char*) 0x6a2f5c);
 	}
 	if (e->f14 != -1) {
 		d2_CreateGuiWindow(e->f14, 0, 0x64, (int) (*(unsigned char*) (idx + 0x12)));

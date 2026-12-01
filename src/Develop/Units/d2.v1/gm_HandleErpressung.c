@@ -30,7 +30,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendCopyEntityData(struct msg*);
@@ -68,9 +68,9 @@ int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1d57, *(unsigned short*) o, *(unsigned short*) o, *(unsigned short*) o,
+	io_AppendText((char*) (0x1d57), *(unsigned short*) o, *(unsigned short*) o, *(unsigned short*) o,
 		*(unsigned short*) o, 2);
-	io_AppendText(0x1d58);
+	io_AppendText((char*) (0x1d58));
 	d2_DialogButtonAction = -1;
 	result = 0;
 	do {

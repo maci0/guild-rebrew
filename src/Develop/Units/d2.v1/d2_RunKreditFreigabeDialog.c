@@ -11,7 +11,7 @@ typedef unsigned int   u32;
 void* __cdecl d2_LoadForm(short a, short b, char* c);
 void __cdecl d2_CenterDialogWindows(int a);
 void __cdecl d2_SetForm(int a, int b);
-int __cdecl io_AppendText(void* id, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int a, int b, int c);
 int __cdecl gm_AmountToUnits(int a, unsigned char b);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char index);

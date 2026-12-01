@@ -11,7 +11,7 @@ extern char s_6ac994[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -40,9 +40,9 @@ void __cdecl d2_RunAmtChamberMenu(void (*cb)(int), int textId, int enableFirst)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	if (textId)
-		io_AppendText(textId);
+		io_AppendText((char*) (textId));
 	else
-		io_AppendText(0xa2);
+		io_AppendText((char*) (0xa2));
 	d2_SetForm(dlg, 1);
 	btn[0] = d2_AddElementToWindow(0x10f, 0x25, 0x599, d2_CurrentWindowId);
 	btn[1] = d2_AddElementToWindow(0x10f, 0x93, 0x58d, d2_CurrentWindowId);

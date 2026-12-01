@@ -11,7 +11,7 @@ extern int main_LoopFlags;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_SelectRadioGroup(int, int);
@@ -45,7 +45,7 @@ int __cdecl d2_RunChooseMissionDialog(void)
 	h = d2_LoadForm(0, 0, g_68116c);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
-	t = io_AppendText(0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
+	t = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	b1 = d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
@@ -53,10 +53,10 @@ int __cdecl d2_RunChooseMissionDialog(void)
 	b4 = d2_GetWindowListItem(h, 0, t + 4);
 	b5 = d2_GetWindowListItem(h, 0, t + 5);
 	if (gm_PlayerCount > 1)
-		b6 = d2_GetWindowListItem(h, 0, io_AppendText((int) g_681164, 2, 0x1acd));
+		b6 = d2_GetWindowListItem(h, 0, io_AppendText((char*) ((int) g_681164), 2, 0x1acd));
 	lst = d2_CreateRadioGroup(6, b0, b1, b2, b3, b4, b5);
 	d2_SelectRadioGroup(lst, 0);
-	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_AppendText(0x7e)));
+	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x7e))));
 	while (main_RunFrameLoop(d2_RunChooseMissionDialog, main_LoopFlags) != 0) {
 		d2_UpdateRadioGroup(lst);
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1) {

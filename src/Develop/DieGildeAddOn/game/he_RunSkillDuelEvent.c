@@ -11,7 +11,7 @@ void __cdecl d2_CloseActionPopup(char*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 void __cdecl io_FormatTextBuffer(int, int, ...);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
@@ -52,7 +52,7 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 			return;
 		}
 		d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
-		io_AppendText(0x1763, *(unsigned short*) v4, *(unsigned short*) entityA);
+		io_AppendText((char*) (0x1763), *(unsigned short*) v4, *(unsigned short*) entityA);
 		*(pos14_7f4c00*) (a + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 		gm_AddTime(a + 0x52, 0x18, 0, 0);

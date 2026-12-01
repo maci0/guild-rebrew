@@ -8,7 +8,7 @@ extern int d2_CurrentWindowId;
 extern char* d2_Controls;
 
 void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_FindResourceByName(char* name);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 
@@ -26,7 +26,7 @@ void __cdecl d2_DrawCityCoatOfArms(void)
 	int x; int i;
 
 	d2_SetForm(d2_NetLobbyForm, 2);
-	io_AppendText((int) 0x6811b0);
+	io_AppendText((char*) ((int) 0x6811b0));
 	if (g_9baadc == 0x3f) {
 		i = 0; do { ch = ((unsigned char*) 0x9baa76)[i]; s1[i++] = ch; } while (ch);
 		i = 0; do { ch = ((unsigned char*) 0x9baa76)[i]; s2[i++] = ch; } while (ch);

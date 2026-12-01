@@ -47,7 +47,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, ...);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_ResetSelectionAndInput(void);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 
@@ -96,24 +96,24 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 	d2_CenterDialogWindows(dlg);
 	txt_GetCitySelectInfo(g_7e1d00, buf);
 	d2_SetForm(dlg, 1);
-	io_AppendText(0x1acf, buf);
-	firstNameField = d2_GetWindowListItem(dlg, 1, io_AppendText(0x1ad0, 0x1ad2));
+	io_AppendText((char*) (0x1acf), buf);
+	firstNameField = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ad0), 0x1ad2));
 	d2_SetForm(dlg, 2);
-	surnameField = d2_GetWindowListItem(dlg, 2, io_AppendText(0x1ad1, 0x1ad3));
+	surnameField = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1ad1), 0x1ad3));
 	d2_SetForm(dlg, 3);
-	io_AppendText(0x1ad4);
+	io_AppendText((char*) (0x1ad4));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, v11, 2, g_14abe74,
 	    g_14abe78);
 	s1a = (char*) v11[0];
 	s1b = (char*) v11[1];
 	d2_SetForm(dlg, 4);
-	io_AppendText(0x1ad7);
+	io_AppendText((char*) (0x1ad7));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, v11, 2, g_14abe80,
 	    g_14abe84);
 	s2a = (char*) v11[0];
 	s2b = (char*) v11[1];
 	d2_SetForm(dlg, 5);
-	io_AppendText(0x1adb);
+	io_AppendText((char*) (0x1adb));
 	rows = (*(int*) (d2_CurrentWindowId * 0x3cc + 0x1015f4c) - 0x20) / 0x30;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
@@ -128,7 +128,7 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 		d2_AddToRadioGroup(list, id);
 	}
 	d2_SetForm(dlg, 6);
-	v27 = d2_GetWindowListItem(dlg, 6, io_AppendText(0x7e));
+	v27 = d2_GetWindowListItem(dlg, 6, io_AppendText((char*) (0x7e)));
 	d2_CreateGuiWindow(firstNameField, g_7e23ea);
 	d2_CreateGuiWindow(surnameField, g_7e240a);
 	for (j = 0; j < 8; j++) {

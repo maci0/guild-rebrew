@@ -7,7 +7,7 @@ extern signed char gm_SelectedMissionIndex;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_SetElementEnabled(int, int);
@@ -40,7 +40,7 @@ int __cdecl d2_RunChooseHistoryLevelDialog(int n)
 	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	base = io_AppendText(0x1b9f);
+	base = io_AppendText((char*) (0x1b9f));
 	b0 = d2_GetWindowListItem(dlg, 0, base);
 	b1 = d2_GetWindowListItem(dlg, 0, base + 1);
 	b2 = d2_GetWindowListItem(dlg, 0, base + 2);

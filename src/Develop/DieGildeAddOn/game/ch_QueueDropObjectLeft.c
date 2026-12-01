@@ -6,6 +6,12 @@
 
 void __cdecl ch_DroppingObject(CH_ACTION* t);
 
+#if defined(REBREW_GOLD)
+#define CH_DROP_LEFT_CALLBACK ((void (__cdecl*)(CH_ACTION*))0x00405fb0)
+#else
+#define CH_DROP_LEFT_CALLBACK ch_DroppingObject
+#endif
+
 /* ADDRESS: GOLDDE 0x00405eb0 */
 int __cdecl ch_QueueDropObjectLeft(char* e, const char* name, const char* name2, int param)
 {
@@ -18,7 +24,7 @@ int __cdecl ch_QueueDropObjectLeft(char* e, const char* name, const char* name2,
 	t->besitzer = e;
 	t->parameter = param;
 	t->zustand = 0;
-	t->ausfuehren = ch_DroppingObject;
+	t->ausfuehren = CH_DROP_LEFT_CALLBACK;
 	t->art = 0x32;
 	t->naechste = 0;
 	t->merkmale = 0;

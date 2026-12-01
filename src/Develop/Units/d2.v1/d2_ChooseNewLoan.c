@@ -47,7 +47,7 @@ void __cdecl gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -84,15 +84,15 @@ void __cdecl d2_ChooseNewLoan(char* p)
 	h = d2_LoadForm(0, 0, g_6aaba0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x18d0);
+	io_AppendText((char*) (0x18d0));
 	d2_SetForm(h, 2);
-	io_AppendText(0x18d1, *(unsigned short*) (p + 0x25), p);
+	io_AppendText((char*) (0x18d1), *(unsigned short*) (p + 0x25), p);
 	for (i = 0; i < 3; i++) {
 		if (list[i].n > 0) {
-			list[i].handle = d2_GetWindowListItem(h, 2, io_AppendText(0x18d2, list[i].n, list[i].y, list[i].x, 0x5d));
+			list[i].handle = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x18d2), list[i].n, list[i].y, list[i].x, 0x5d));
 		}
 	}
-	io_AppendText(0x18d3);
+	io_AppendText((char*) (0x18d3));
 	d2_SetOverlayAnimation(0, 0);
 	while (main_RunFrameLoop(d2_ChooseNewLoan, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0) {

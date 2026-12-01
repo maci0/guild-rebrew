@@ -35,7 +35,7 @@ extern int g_665f84[4];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -47,7 +47,7 @@ void __cdecl d2_InitGraveyardSelectionList(char* a, struct seldlg* d)
 
 	s = *(char**) (a + 0x65);
 	d2_SetForm(d->dlg, 6);
-	io_AppendText((int) str_dollar_C);
+	io_AppendText((char*) ((int) str_dollar_C));
 	for (i = 0; i < 4; i++) {
 		d->ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, g_665f58[i], d->font);
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].value_05c = 1;

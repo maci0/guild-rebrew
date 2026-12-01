@@ -39,7 +39,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
+int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_BuildPersonStatusDesc(Item5a96* s);
@@ -105,7 +105,7 @@ int __cdecl d2_RunAmtsbewerbungDialog(char* who, int id)
 					d2_CenterDialogWindows(d);
 					d2_SetOverlayAnimation(0, 0);
 					d2_SetForm(d, 1);
-					io_AppendText(0x1a07, id + 0x253);
+					io_AppendText((char*) (0x1a07), id + 0x253);
 					d2_SetForm(d, 3);
 					d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 3, g_14abb40, g_14abb44, g_14abb48);
 					ha = ids[0];
@@ -114,9 +114,9 @@ int __cdecl d2_RunAmtsbewerbungDialog(char* who, int id)
 				}
 				d2_SetForm(d, 2);
 				d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-				io_AppendText(0x1a0b);
+				io_AppendText((char*) (0x1a0b));
 				if (n <= 0) {
-					io_AppendText(0x1a0c);
+					io_AppendText((char*) (0x1a0c));
 				}
 				else {
 					w = (((int*)d2_CurrentWindow)[3] - *(short*) (d2_FileObjTable + 0x1ebd8) * 2) / 3;

@@ -37,7 +37,7 @@ int __cdecl gm_GetEntityRelation(int a, int b);
 int __cdecl gm_MapEntityToCategorySlot(int k);
 float __cdecl gm_GetEntityHealthRatio(char* e);
 void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
-void __cdecl io_AppendText(char* fmt, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
 #include "Develop/Units/d2.v1/d2_gui.h"

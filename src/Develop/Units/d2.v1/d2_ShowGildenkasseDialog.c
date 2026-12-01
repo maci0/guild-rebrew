@@ -11,7 +11,7 @@ int __cdecl gm_SumQueryEntryValues(int, char);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
@@ -28,7 +28,7 @@ void __cdecl d2_ShowGildenkasseDialog(char* e)
 	h = d2_LoadForm(0, 0, g_6aae08);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
-	io_AppendText(0x1a0f, v);
+	io_AppendText((char*) (0x1a0f), v);
 	while (main_RunFrameLoop(d2_ShowGildenkasseDialog, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

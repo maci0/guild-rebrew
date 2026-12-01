@@ -43,7 +43,7 @@ void __cdecl d2_ClearScreen(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_PositionWindow(int, int);
 void __cdecl d2_PositionControl(int, int, int);
-void __cdecl io_AppendText(int, char*);
+int __cdecl io_AppendText(char*, ...);
 void __cdecl nt_ConnectTcp(int, int);
 void __cdecl cm_ResetCommandQueue(void);
 void __cdecl main_ClearStartupBuffer(void);
@@ -126,6 +126,13 @@ extern void __cdecl main_RunGameLoop(int v);
 extern void __cdecl main_SetScreensaverActive(void* p);
 
 int __cdecl main_OpenEngine(void);
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0053cf50 */
+int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)
+{
+    return 0;
+}
+#else
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDE 0x0052b320 */
 int __stdcall WinMain(void *instance, void *previous, char *command, int show)
@@ -338,3 +345,4 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 		main_SetScreensaverActive((void*) 1);
 	return 1;
 }
+#endif
