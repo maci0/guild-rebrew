@@ -496,8 +496,8 @@ requires-dist = [
     { name = "isort", marker = "extra == 'dev'", specifier = ">=9.0.2" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=2.4.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2.0" },
-    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/releases/download/v6.97.1/rebrew-6.97.1-py3-none-any.whl" },
-    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/releases/download/v6.97.1/rebrew-6.97.1-py3-none-any.whl" },
+    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/releases/download/v6.99.0/rebrew-6.99.0-py3-none-any.whl" },
+    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/releases/download/v6.99.0/rebrew-6.99.0-py3-none-any.whl" },
     { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v8.8.2/recoverage-8.8.2-py3-none-any.whl" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.3" },
 ]
@@ -1375,8 +1375,8 @@ wheels = [
 
 [[package]]
 name = "rebrew"
-version = "6.97.1"
-source = { url = "https://github.com/maci0/rebrew/releases/download/v6.97.1/rebrew-6.97.1-py3-none-any.whl" }
+version = "6.99.0"
+source = { url = "https://github.com/maci0/rebrew/releases/download/v6.99.0/rebrew-6.99.0-py3-none-any.whl" }
 dependencies = [
     { name = "cachetools" },
     { name = "capstone" },
@@ -1405,7 +1405,7 @@ dependencies = [
     { name = "typer" },
 ]
 wheels = [
-    { url = "https://github.com/maci0/rebrew/releases/download/v6.97.1/rebrew-6.97.1-py3-none-any.whl", hash = "sha256:87853823de5ed3f5bd7c8d4e2036ae84267927b19f4346470f2b42c586ea05c8" },
+    { url = "https://github.com/maci0/rebrew/releases/download/v6.99.0/rebrew-6.99.0-py3-none-any.whl", hash = "sha256:8b226d864382368c5f50ccefd9decc19998500d3456b41368d8b66f3a3f49154" },
 ]
 
 [package.optional-dependencies]
