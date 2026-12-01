@@ -11,6 +11,14 @@ extern int g_6a4764;
 
 void __cdecl ReportClientMessage(const char* msg);
 
+#if defined(REBREW_GOLDDE)
+#define HANDLUNG_BAD_SLOT_MESSAGE 0x64f9f4
+#elif defined(REBREW_GOLD)
+#define HANDLUNG_BAD_SLOT_MESSAGE 0x626734
+#else
+#define HANDLUNG_BAD_SLOT_MESSAGE 0x6a5784
+#endif
+
 /* ADDRESS: GOLDTL 0x005462a0 */
 /* ADDRESS: GOLDDE 0x0052c920 */
 HE_ACTION* __cdecl he_fn_Handlung(void)
@@ -26,7 +34,7 @@ HE_ACTION* __cdecl he_fn_Handlung(void)
 	matched = 0;
 	base = 0;
 	if (he_LastEventSlot < 0 || he_LastEventSlot >= 0x400) {
-		ReportClientMessage((const char*) 0x6a5784);
+		ReportClientMessage((const char*) HANDLUNG_BAD_SLOT_MESSAGE);
 	} else {
 		base = &he_ActionSlots[he_LastEventSlot];
 	}

@@ -1,3 +1,13 @@
+/* Each existing block holds two 0x70-byte lighting presets. */
+extern unsigned char _dpad_6a2938[224];
+extern unsigned char _dpad_6a2a88[224];
+#if defined(REBREW_GOLDDE)
+#define LIGHT_DAY_ALT 0x64cee0
+#define LIGHT_NIGHT_ALT 0x64d030
+#else
+#define LIGHT_DAY_ALT 0x6a29a8
+#define LIGHT_NIGHT_ALT 0x6a2af8
+#endif
 extern int g_7e4530;
 /* ADDRESS: GOLDTL 0x0052a320 */
 /* ADDRESS: GOLDDE 0x00513530 */
@@ -6,22 +16,26 @@ char __cdecl d3_ApplyLightingVectorsToObject(char* e)
 	char* base;
 	int* src;
 	int i;
+	char** meshSlot;
 
 	if (g_7e4530 == 0) {
-		base = (char*) 0x6a2938;
 		if (e[0x215] & 4)
-			base = (char*) 0x6a29a8;
+			base = (char*) LIGHT_DAY_ALT;
+		else
+			base = (char*) _dpad_6a2938;
 	} else {
-		base = (char*) 0x6a2a88;
-		if (e[0x215] & 4)
-			base = (char*) 0x6a2af8;
+		base = (char*) LIGHT_NIGHT_ALT;
+		if ((e[0x215] & 4) == 0)
+			base = (char*) _dpad_6a2a88;
 	}
+
+	meshSlot = (char**) (e + 0x1e8);
 	src = (int*) base;
 	for (i = 0; i < 0x150; i += 0x38) {
-		*(int*) (*(char**) (e + 0x1e8) + i + 0x18) = *src;
-		*(int*) (*(char**) (e + 0x1e8) + i + 0x1c) = src[1];
-		*(int*) (*(char**) (e + 0x1e8) + i + 0x20) = src[2];
-		*(int*) (*(char**) (e + 0x1e8) + i + 0x24) = src[3];
+		*(int*) (*meshSlot + i + 0x18) = *src;
+		*(int*) (*meshSlot + i + 0x1c) = src[1];
+		*(int*) (*meshSlot + i + 0x20) = src[2];
+		*(int*) (*meshSlot + i + 0x24) = src[3];
 		src += 4;
 	}
 	return 1;

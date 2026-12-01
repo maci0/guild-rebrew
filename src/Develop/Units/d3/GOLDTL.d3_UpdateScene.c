@@ -1,3 +1,23 @@
+#if defined(REBREW_GOLDDE)
+#define SCENE_CONTEXT_START 0xfe8240
+#define SCENE_CONTEXT_END 0xff7940
+#define SCENE_LAST_FRAME_TICK 0x66138c
+#define SCENE_FRAME_COUNT 0x661390
+#define SCENE_FRAME_RATE 0x661368
+#define SCENE_LAST_SHORT_TICK 0x661394
+#define SCENE_SHORT_COUNT 0x661398
+#define SCENE_SHORT_RATE 0x66136c
+#else
+#define SCENE_CONTEXT_START 0x1043340
+#define SCENE_CONTEXT_END 0x1052a40
+#define SCENE_LAST_FRAME_TICK 0x6b806c
+#define SCENE_FRAME_COUNT 0x6b8070
+#define SCENE_FRAME_RATE 0x6b8048
+#define SCENE_LAST_SHORT_TICK 0x6b8074
+#define SCENE_SHORT_COUNT 0x6b8078
+#define SCENE_SHORT_RATE 0x6b804c
+#endif
+
 extern int d3_ActiveScene;
 extern char d3_SceneObjectSentinel[];
 extern unsigned int tb_TimerDelay;
@@ -48,7 +68,7 @@ void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, c
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, fl, d3_UpdateSceneObjectAnimCallback, (void*) now);
 		if (deep) {
 			i = 0;
-			entry = (D3_SCENE_CTX_ENTRY*) 0x1043340;
+			entry = (D3_SCENE_CTX_ENTRY*) SCENE_CONTEXT_START;
 			do {
 				if (i != d3_CurrentContextIndex) {
 					node = entry->node;
@@ -61,22 +81,22 @@ void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, c
 				}
 				i++;
 				entry++;
-			} while ((int) entry < (int) 0x1052a40);
+			} while ((int) entry < (int) SCENE_CONTEXT_END);
 		}
-		elapsed = now - *(unsigned int*) 0x6b806c;
-		frames = ++*(unsigned int*) 0x6b8070;
+		elapsed = now - *(unsigned int*) SCENE_LAST_FRAME_TICK;
+		frames = ++*(unsigned int*) SCENE_FRAME_COUNT;
 		scale = tb_TimerDelay;
 		if (elapsed > 60 && elapsed > 0) {
-			*(unsigned int*) 0x6b8070 = 0;
-			*(unsigned int*) 0x6b806c = now;
-			*(unsigned int*) 0x6b8048 = frames * 1000 / (elapsed * scale);
+			*(unsigned int*) SCENE_FRAME_COUNT = 0;
+			*(unsigned int*) SCENE_LAST_FRAME_TICK = now;
+			*(unsigned int*) SCENE_FRAME_RATE = frames * 1000 / (elapsed * scale);
 		}
-		elapsed = now - *(unsigned int*) 0x6b8074;
-		frames = ++*(unsigned int*) 0x6b8078;
+		elapsed = now - *(unsigned int*) SCENE_LAST_SHORT_TICK;
+		frames = ++*(unsigned int*) SCENE_SHORT_COUNT;
 		if (elapsed > 10 && elapsed > 0) {
-			*(unsigned int*) 0x6b8078 = 0;
-			*(unsigned int*) 0x6b8074 = now;
-			*(unsigned int*) 0x6b804c = frames * 1000 / (elapsed * scale);
+			*(unsigned int*) SCENE_SHORT_COUNT = 0;
+			*(unsigned int*) SCENE_LAST_SHORT_TICK = now;
+			*(unsigned int*) SCENE_SHORT_RATE = frames * 1000 / (elapsed * scale);
 		}
 	}
 	d3_IncrementScenePass(mode);

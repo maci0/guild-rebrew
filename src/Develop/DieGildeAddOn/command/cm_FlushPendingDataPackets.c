@@ -38,35 +38,38 @@ int __cdecl cm_FlushPendingDataPackets(void)
 {
 	CLIENT_QUEUED_PACKET* p;
 	CLIENT_QUEUED_PACKET* last;
-	CLIENT_QUEUED_PACKET* prev;
-	int n;
-	int i;
+	struct {
+		int daten_offset;
+		CLIENT_QUEUED_PACKET* voriges;
+		int erste_folge;
+	} state;
 	int seq;
 
 	if (g_aed330 == 0)
 		return 0;
 	if (nt_ConnectionClosed != 0)
 		return 0;
-	prev = 0;
-	n = g_1005768;
-	n++;
-	for (i = 0; i < g_aed330; i += 0x80) {
+	state.voriges = 0;
+	state.erste_folge = g_1005768 + 1;
+	for (state.daten_offset = 0; state.daten_offset < g_aed330; state.daten_offset += 0x80) {
 		seq = (g_1005768 += 1) & 0x7fff;
 		p = &g_aed740[seq];
 		p->type = 7;
 		p->crc = ahm_GetCommandPayloadSize((unsigned char*) p);
 #ifdef REBREW_GOLD
-		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xa68800 + i);
+		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xa68800 + state.daten_offset);
+#elif defined(REBREW_GOLDDE)
+		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xa949c0 + state.daten_offset);
 #else
-		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xaece00 + i);
+		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xaece00 + state.daten_offset);
 #endif
 		p->flag = 0;
 		p->seq = seq;
 		p->cur = g_1005768;
 		p->nextseq = 0;
-		if (prev != 0)
-			prev->nextseq = g_1005768;
-		prev = p;
+		if (state.voriges != 0)
+			state.voriges->nextseq = g_1005768;
+		state.voriges = p;
 		cm_CommandStatusQueue[seq].f0 = 0;
 		cm_CommandStatusQueue[seq].f2 = seq;
 		last = (*(CLIENT_QUEUED_PACKET**) &g_1005760);
@@ -82,5 +85,5 @@ int __cdecl cm_FlushPendingDataPackets(void)
 		p->next = 0;
 	}
 	g_aed330 = 0;
-	return n;
+	return state.erste_folge;
 }

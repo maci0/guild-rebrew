@@ -6,6 +6,14 @@ char* __cdecl he_StartHandlungSearch(int mode, int ownerId, int actionType);
 char* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, int arg);
 
+#if defined(REBREW_GOLDDE)
+#define COURTSHIP_PLAYER_BASE 0x79cd44
+#define COURTSHIP_FALLBACK_FORMAT 0x623dd8
+#else
+#define COURTSHIP_PLAYER_BASE 0x7f4ca4
+#define COURTSHIP_FALLBACK_FORMAT 0x679060
+#endif
+
 /* ADDRESS: GOLDTL 0x004f7210 */
 /* ADDRESS: GOLDDE 0x004e2ff0 */
 int __cdecl gm_HandleCourtshipCommand(int entity, int* command)
@@ -24,13 +32,13 @@ int __cdecl gm_HandleCourtshipCommand(int entity, int* command)
 			r = d2_RunCourtshipDialog(entity, command) | 2;
 		} else if (*command == 1 && *(char*) (entity + 2) == 6) {
 			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
-				if (*(int*) (e + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4)) {
+				if (*(int*) (e + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + COURTSHIP_PLAYER_BASE)) {
 					p = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
 					io_FormatTextBuffer((char*) command + 0x14, 0x1ce2, *(unsigned short*) p);
 					return r;
 				}
 			}
-			io_FormatTextBuffer((char*) command + 0x14, 0x679060, 0x1ce1);
+			io_FormatTextBuffer((char*) command + 0x14, COURTSHIP_FALLBACK_FORMAT, 0x1ce1);
 		}
 		return r;
 	}

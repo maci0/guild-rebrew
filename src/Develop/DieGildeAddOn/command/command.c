@@ -2750,6 +2750,8 @@ LAB_1000e0e7:
 	return 0;
 #else
 	extern unsigned char gm_ActiveTownIndex;
+	extern int nt_ClientSocket;
+	extern int gm_NextEntityId;
 	extern short gm_LocalPlayerSlot;
 	extern char cm_LastObjectId[];
 	extern int __cdecl io_FormatTextBuffer();
@@ -2774,7 +2776,11 @@ LAB_1000e0e7:
 	int amount;
 	char obj_category;
 	char log_buffer[512];
-	resolve_result = *(int*)0x14cbca0;
+#if defined(REBREW_GOLDDE)
+	resolve_result = *(int*) 0x1470ba0;
+#else
+	resolve_result = nt_ClientSocket;
+#endif
 	source_object = (ushort*)0;
 	dest_owner_entity = (short*)0;
 	source_owner_entity = (short*)0;
@@ -2787,7 +2793,11 @@ LAB_1000e0e7:
 	dest_existing_entity = (char*)0;
 	source_static_entity = (short*)0;
 	if (resolve_result != -1) {
-		*(int*)0x699364 = *(int*)(cmd + 0x1a);
+#if defined(REBREW_GOLDDE)
+		*(int*) 0x6438e4 = *(int*) (cmd + 0x1a);
+#else
+		gm_NextEntityId = *(int*) (cmd + 0x1a);
+#endif
 	}
 	if (*(int*)(cmd + 0x14) != -1) {
 		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x14));
@@ -4257,6 +4267,11 @@ void __cdecl gm_ApplyGameSettings(void);
 /* ADDRESS: GOLDDE 0x004b6d30 */
 int __cdecl cm_ExSysMessage(char* pkt, char* out)
 {
+#if defined(REBREW_GOLDDE)
+#define SYSMSG_ADDRESS(tl, de) de
+#else
+#define SYSMSG_ADDRESS(tl, de) tl
+#endif
 	int status;
 	char buf[0x99];
 	unsigned int cmd;
@@ -4281,7 +4296,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		break;
 	}
 	case 2:
-		*(int*) 0xfb5744 = 1;
+		*(int*) SYSMSG_ADDRESS(0xfb5744, 0xf5d304) = 1;
 		if (*(int*) (buf + 0x11) != 0)
 			nt_NetSyncFlags = (nt_NetSyncFlags & 0xffffffef) | 8;
 		else
@@ -4291,11 +4306,11 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		v = tb_IsCallbackPaused((void*) gm_AdvanceGameClock);
 		if (v == 0)
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
-		*(int*) 0x7f4c00 = *(int*) (buf + 0x11);
-		*(unsigned short*) 0x7f4c04 = *(unsigned short*) (buf + 0x15);
-		*(int*) 0x7f4c06 = *(int*) (buf + 0x17);
-		*(int*) 0x7f4c0a = *(int*) (buf + 0x1b);
-		*(Stamp*) 0x7e1f70 = *(Stamp*) 0x7f4c00;
+		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0) = *(int*) (buf + 0x11);
+		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4) = *(unsigned short*) (buf + 0x15);
+		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6) = *(int*) (buf + 0x17);
+		*(int*) SYSMSG_ADDRESS(0x7f4c0a, 0x79ccaa) = *(int*) (buf + 0x1b);
+		*(Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0) = *(Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0);
 		if (v == 0)
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		break;
@@ -4315,10 +4330,10 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		g_1007cd0 = 0;
 		break;
 	case 7:
-		*(int*) 0x14cbcb4 = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4) = *(int*) (buf + 0x11);
 		break;
 	case 6:
-		*(char*) 0x6a375c = (char) (cmd >> 8);
+		*(char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c) = (char) (cmd >> 8);
 		break;
 	case 8:
 		if (g_6a3760 != -1)
@@ -4329,8 +4344,8 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		g_6a3760 = v;
 		break;
 	case 9:
-		*(char*) 0x6a3440 = (char) (cmd >> 8);
-		*(unsigned int*) 0x7e1f60 = *(unsigned int*) (buf + 0x15);
+		*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810) = (char) (cmd >> 8);
+		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
 		if (g_6a3760 != *(int*) (buf + 0x11))
@@ -4339,28 +4354,28 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		g_6a3760 = -1;
 		if (v == 1)
 			g_774954 = 1;
-		if (*(char*) 0x6a3440 == 5)
+		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810) == 5)
 			gm_SetFirstMissionJob(
-			    *(int*) (0x7f4ca4 + (unsigned int) *(unsigned short*) 0x774970 * 0x21c),
+			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, 0x79cd44) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) * 0x21c),
 			    *(int*) (buf + 0x31));
 		break;
 	case 12:
-		saved = *(int*) 0x6b8010;
+		saved = *(int*) SYSMSG_ADDRESS(0x6b8010, 0x661330);
 		d3_SelectSceneContext(0, 1);
-		d3sm_Rebuild(*(int*) (*(int*) 0x67a370 + 0xb0), *(int*) 0x6b8300);
+		d3sm_Rebuild(*(int*) (*(int*) SYSMSG_ADDRESS(0x67a370, 0x624f50) + 0xb0), *(int*) SYSMSG_ADDRESS(0x6b8300, 0x661620));
 		d3_SelectSceneContext(saved, 1);
-		*(char**) 0x6b5c54 = 0;
+		*(char**) SYSMSG_ADDRESS(0x6b5c54, 0x65ef74) = 0;
 		break;
 	case 13:
 		d3_UpdateBuildingWimpelTextures(*(int*) (buf + 0x11));
 		break;
 	case 15:
-		*(int*) 0x774980 = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0) = *(int*) (buf + 0x11);
 		{
 			char* d;
 			char* s;
 
-			d = (char*) 0x774988;
+			d = (char*) SYSMSG_ADDRESS(0x774988, 0x71daa8);
 			s = buf + 0x15;
 			while ((*d++ = *s++) != 0)
 				;
@@ -4368,32 +4383,32 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		break;
 	case 16:
 		for (i = 0; i < 8; i++) {
-			if (*(int*) (0x7f3ac0 + i * 8) == -1) {
-				*(int*) (0x7f3ac0 + i * 8) = *(int*) (buf + 0x11);
-				*(int*) (0x7f3ac0 + i * 8 + 4) = *(int*) (buf + 0x15);
+			if (*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0) + i * 8) == -1) {
+				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0) + i * 8) = *(int*) (buf + 0x11);
+				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0) + i * 8 + 4) = *(int*) (buf + 0x15);
 				break;
 			}
 		}
 		break;
 	case 17:
-		if (*(unsigned short*) 0x774970 != 0xffff &&
-		    (*(int*) (0x7f4eac +
-		              (unsigned int) *(unsigned short*) 0x774970 * 0x21c) !=
+		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) != 0xffff &&
+		    (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c) +
+		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) * 0x21c) !=
 		         *(int*) (buf + 0x11) ||
 		     *(int*) (buf + 0x11) == -1))
-			*(int*) 0x772e84 = *(int*) 0x772e84 + 1;
+			*(int*) SYSMSG_ADDRESS(0x772e84, 0x71c1a4) = *(int*) SYSMSG_ADDRESS(0x772e84, 0x71c1a4) + 1;
 		break;
 	case 18:
 		v = *(int*) (pkt + 0x11);
 		if (v >= 4)
 			v = 4;
-		*(int*) 0x68a9cc = v;
-		*(int*) 0x68a9c8 = *(int*) (0x664ea8 + v * 4);
-		d2_ShowStatusBanner(*(void**) (0x14ac528 + v * 4));
+		*(int*) SYSMSG_ADDRESS(0x68a9cc, 0x63501c) = v;
+		*(int*) SYSMSG_ADDRESS(0x68a9c8, 0x635018) = *(int*) (SYSMSG_ADDRESS(0x664ea8, 0x617d98) + v * 4);
+		d2_ShowStatusBanner(*(void**) (SYSMSG_ADDRESS(0x14ac528, 0x1451488) + v * 4));
 		gm_ApplyGameSettings();
 		break;
 	case 19:
-		*(int*) 0x68a9dc = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(0x68a9dc, 0x63502c) = *(int*) (buf + 0x11);
 		break;
 	case 20:
 		amt_SetSpecialOfficeIndex(*(int*) (buf + 0x11));
@@ -4410,7 +4425,9 @@ done:
 		*(int*) (out + 6) = 0;
 	}
 	return 0;
+#undef SYSMSG_ADDRESS
 }
+
 #endif
 
 
@@ -5464,6 +5481,13 @@ void __cdecl rd_ConnectBuildingToSupermap(int a, int b);
 /* ADDRESS: GOLDDE 0x004ba000 */
 int __cdecl cm_ExCreateGeb(char* request, char* out)
 {
+#if defined(REBREW_GOLDDE)
+#define CREATE_GEB_ID_SLOT 0x635024
+#define CREATE_GEB_DATA_ROOT 0x789e60
+#else
+#define CREATE_GEB_ID_SLOT 0x68a9d4
+#define CREATE_GEB_DATA_ROOT 0x7e1ae0
+#endif
 	char name[260];
 	char tmp[128];
 	char found[260];
@@ -5491,7 +5515,7 @@ int __cdecl cm_ExCreateGeb(char* request, char* out)
 	                                        *(unsigned short*) model);
 	if (geb == 0)
 		return 1;
-	*(int*) 0x68a9d4 = *(int*) (geb + 1);
+	*(int*) CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
 	kind = *geb;
 	/* Prefix literal at native 0x6798d4. */
 	strcpy(name, "gb_");
@@ -5499,10 +5523,10 @@ int __cdecl cm_ExCreateGeb(char* request, char* out)
 	strupr(name + 2);
 	for (i = 0; i < 4; i++) {
 		if (i != 0)
-			sprintf(path, "%sgebaeude/*%s_%c.ogr", (char*) 0x7e1ae0, name,
+			sprintf(path, "%sgebaeude/*%s_%c.ogr", (char*) CREATE_GEB_DATA_ROOT, name,
 			        (char) (i + '@'));
 		else
-			sprintf(path, "%sgebaeude/*%s.ogr", (char*) 0x7e1ae0, name);
+			sprintf(path, "%sgebaeude/*%s.ogr", (char*) CREATE_GEB_DATA_ROOT, name);
 		if (vfs_ResolvePath(path, (int) vfs_RootDir, (int) vfs_RootDir, found) != 0)
 			goto load;
 	}
@@ -5554,7 +5578,10 @@ done:
 		*(void**) (out + 6) = geb;
 	}
 	return 0;
+#undef CREATE_GEB_ID_SLOT
+#undef CREATE_GEB_DATA_ROOT
 }
+
 #endif
 
 /*

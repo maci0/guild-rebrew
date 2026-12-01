@@ -804,3 +804,6 @@ impl = ""
 
 [specials.d3_UpdateSunRays]
 impl = ""
+
+[specials.SelectTextureSet]
+impl = ""

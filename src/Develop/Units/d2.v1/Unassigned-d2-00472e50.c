@@ -1,9 +1,24 @@
+void __cdecl d2_ClearSurface(int a);
+
+#if defined(REBREW_GOLD)
+
+
+#include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+
+extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
+extern int g_006ed938; /* 0x006ed938 */
+extern char s_005feb68[]; /* 0x005feb68 */
+extern char s_005feb3c[]; /* 0x005feb3c */
+
+void __cdecl fcn_004222b0(const char* msg);
+
+#else
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_CurrentWindowId;
 
 #include "Develop/Units/Error/error_message.h"
-void __cdecl d2_ClearSurface(int a);
 typedef struct Win {
 	int pad0;
 	int left;
@@ -53,6 +68,27 @@ void __cdecl d2_LockSurface(int surf);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, int src, int mode);
 void __cdecl d2_UnlockSurface(int surf);
 
+#endif
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00476700 */
+void __cdecl d2_ClearPaintbox(void)
+{
+	GOLD_GUI_WINDOW* m;
+
+	m = &g_00f8f120[g_006ed938];
+	if (m->active == 0) {
+		fcn_004222b0(s_005feb68);
+		return;
+	}
+	if (m->unk_028 == 0) {
+		fcn_004222b0(s_005feb3c);
+		return;
+	}
+	d2_ClearSurface(m->unk_028);
+}
+
+#else
 /* ADDRESS: GOLDTL 0x00472e50 */
 /* ADDRESS: GOLDDE 0x00466010 */
 void __cdecl d2_ClearPaintbox(void)
@@ -111,3 +147,5 @@ void __cdecl d2_DrawShape(int x, int y, int id)
 		d2_UnlockSurface(w->i[0x38 / 4]);
 	}
 }
+
+#endif
