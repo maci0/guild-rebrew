@@ -381,6 +381,7 @@ int __cdecl gm_CheckEntityAgeLimit(int index)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ffff0 */
+/* ADDRESS: GOLDDE 0x004eba00 */
 char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 {
 	char* e;

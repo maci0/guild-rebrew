@@ -7,6 +7,14 @@ extern int gv_00675318;
 void __cdecl vfs_ToSlashes(char* name);
 int __cdecl d3_GetContextIndex(int object);
 
+#if defined(REBREW_GOLD)
+/* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
+int __cdecl d3_GetSceneContextIndex(char*);
+#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
+#define gv_00675318 (*(int*)0x5f12a0)
+#endif
+
+
 #pragma intrinsic(memcmp, memcpy, memset, strcmp, strcpy, strlen, abs, labs, fabs)
 #pragma auto_inline(off)
 /* ADDRESS: GOLDTL 0x00404dc0 */

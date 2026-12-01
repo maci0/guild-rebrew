@@ -21,8 +21,32 @@ int __cdecl sprintf(char*, const char*, ...);
 char* __cdecl strrchr(const char*, int);
 
 /* ADDRESS: GOLDTL 0x00527540 */
+/* ADDRESS: GOLDDE 0x00510750 */
 void __cdecl d2_LoadBuildingGroundplan(void)
 {
+#if defined(REBREW_GOLDDE)
+#define GROUNDPLAN_VA_6A24EC 0x64ca24
+#define GROUNDPLAN_VA_6A2519 0x64ca51
+#define GROUNDPLAN_VA_774680 0x71d79c
+#define GROUNDPLAN_VA_774684 0x71d7a0
+#define GROUNDPLAN_VA_7746C4 0x71d7e0
+#define GROUNDPLAN_VA_7746C8 0x71d7e4
+#define GROUNDPLAN_VA_7EA380 0x7924a0
+#define GROUNDPLAN_VA_1015DA0 0xfbb200
+#define GROUNDPLAN_VA_1040494 0xfe58f4
+#define lpGebaeudePROT (*(char**) 0x8100f0)
+#define lpObjektePROT (*(char**) 0x946cb0)
+#else
+#define GROUNDPLAN_VA_6A24EC 0x6a24ec
+#define GROUNDPLAN_VA_6A2519 0x6a2519
+#define GROUNDPLAN_VA_774680 0x774680
+#define GROUNDPLAN_VA_774684 0x774684
+#define GROUNDPLAN_VA_7746C4 0x7746c4
+#define GROUNDPLAN_VA_7746C8 0x7746c8
+#define GROUNDPLAN_VA_7EA380 0x7ea380
+#define GROUNDPLAN_VA_1015DA0 0x1015da0
+#define GROUNDPLAN_VA_1040494 0x1040494
+#endif
 	char buf[256];
 	char key[4];
 	char white[3];
@@ -50,7 +74,7 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 	white[0] = (char) 0xff;
 	white[1] = (char) 0xff;
 	white[2] = (char) 0xff;
-	prefix = (char*) 0x1015da0;
+	prefix = (char*) GROUNDPLAN_VA_1015DA0;
 	v3 = 0;
 	c = 0;
 
@@ -58,22 +82,22 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 	v19 = 0;
 	v21 = 0;
 	v13 = 0;
-	v8 = *(int*) 0x7746c4 ? (unsigned char*) *(int*) 0x7746c4 : (unsigned char*) *(int*) 0x7746c8;
+	v8 = *(int*) GROUNDPLAN_VA_7746C4 ? (unsigned char*) *(int*) GROUNDPLAN_VA_7746C4 : (unsigned char*) *(int*) GROUNDPLAN_VA_7746C8;
 	v20 = v8;
-	if (*(int*) 0x774680) {
-		d2_ReleaseSurface(*(int*) 0x774680);
-		*(int*) 0x774680 = 0;
+	if (*(int*) GROUNDPLAN_VA_774680) {
+		d2_ReleaseSurface(*(int*) GROUNDPLAN_VA_774680);
+		*(int*) GROUNDPLAN_VA_774680 = 0;
 	}
-	if (*(int*) 0x774684) {
-		d2_ReleaseSurface(*(int*) 0x774684);
-		*(int*) 0x774684 = 0;
+	if (*(int*) GROUNDPLAN_VA_774684) {
+		d2_ReleaseSurface(*(int*) GROUNDPLAN_VA_774684);
+		*(int*) GROUNDPLAN_VA_774684 = 0;
 	}
 	q = (char*) (((char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) *v8]));
 	p = q + 1;
 	r = q;
 	sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
-	*(int*) 0x774680 = d2_LoadBmp24Surface(buf);
-	if (*(int*) 0x774680)
+	*(int*) GROUNDPLAN_VA_774680 = d2_LoadBmp24Surface(buf);
+	if (*(int*) GROUNDPLAN_VA_774680)
 		goto have_image;
 	v3 = gm_GetBuildingTypeCategory(*v8);
 	if (v3 == 1) {
@@ -85,8 +109,8 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 			sprintf(buf, "%sbmp\\groundplans\\riss_tinkturei.bmp", prefix);
 		else {
 			sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
-			*(int*) 0x774680 = d2_LoadBmp24Surface(buf);
-			if (*(int*) 0x774680)
+			*(int*) GROUNDPLAN_VA_774680 = d2_LoadBmp24Surface(buf);
+			if (*(int*) GROUNDPLAN_VA_774680)
 				goto have_image;
 			sprintf(buf, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", prefix);
 		}
@@ -111,33 +135,33 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 		else {
 			sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
 			v3 = d2_LoadBmp24Surface(buf);
-			*(int*) 0x774680 = v3;
+			*(int*) GROUNDPLAN_VA_774680 = v3;
 			if (v3)
 				goto have_image;
 			sprintf(buf, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", prefix);
 		}
 	}
 have_image:
-	v3 = *(int*) 0x774680;
+	v3 = *(int*) GROUNDPLAN_VA_774680;
 	if (!v3) {
 		v3 = d2_LoadBmp24Surface(buf);
-		*(int*) 0x774680 = v3;
+		*(int*) GROUNDPLAN_VA_774680 = v3;
 		if (!v3)
 			return;
 	}
 	d2_LockSurface(v3);
-	*(int*) 0x774684 = d2_LoadBmp24Surface(buf);
-	if (*(int*) 0x774680) {
-		d2_ReleaseSurface(*(int*) 0x774680);
-		*(int*) 0x774680 = 0;
+	*(int*) GROUNDPLAN_VA_774684 = d2_LoadBmp24Surface(buf);
+	if (*(int*) GROUNDPLAN_VA_774680) {
+		d2_ReleaseSurface(*(int*) GROUNDPLAN_VA_774680);
+		*(int*) GROUNDPLAN_VA_774680 = 0;
 	}
 	q = strrchr(buf, '.');
 	*q = 0;
 	strcat(buf, "_C.bmp");
-	*(int*) 0x774680 = d2_LoadBmp24Surface(buf);
+	*(int*) GROUNDPLAN_VA_774680 = d2_LoadBmp24Surface(buf);
 	v22 = 0;
-	d2_LockSurface(*(int*) 0x774680);
-	v12 = *(int*) 0x774680;
+	d2_LockSurface(*(int*) GROUNDPLAN_VA_774680);
+	v12 = *(int*) GROUNDPLAN_VA_774680;
 	v3 = 0;
 	if (!v12)
 		return;
@@ -146,8 +170,8 @@ have_image:
 			d2_ReadSurfacePixel(v14, v3, v12, key);
 			if (d2_CompareRgb(key, white))
 				goto next_pixel;
-			d2_ReadSurfacePixel(v14 + 1, v3, *(int*) 0x774680, key);
-			for (i = 0, q = (char*) 0x6a24ec; q < (char*) 0x6a2519; q += 3, i++) {
+			d2_ReadSurfacePixel(v14 + 1, v3, *(int*) GROUNDPLAN_VA_774680, key);
+			for (i = 0, q = (char*) GROUNDPLAN_VA_6A24EC; q < (char*) GROUNDPLAN_VA_6A2519; q += 3, i++) {
 				if (!d2_CompareRgb(key, q)) {
 					if (i >= 0xf)
 						goto next_pixel;
@@ -188,15 +212,28 @@ found:
 			if (v4 != 0) {
 				v13 = gm_GetWareIconId(v4);
 				if (v13 != -1) {
-					v6 = d2_CreateElement(*(int*) 0x1040494 + v14 - 0x7e,
+					v6 = d2_CreateElement(*(int*) GROUNDPLAN_VA_1040494 + v14 - 0x7e,
 						v3 + 0x4c, v13);
-					*(int*) (v22 * 4 + 0x7ea380) = v6;
+					*(int*) (v22 * 4 + GROUNDPLAN_VA_7EA380) = v6;
 					v22++;
 				}
 			}
 next_pixel:
-			v12 = *(int*) 0x774680;
+			v12 = *(int*) GROUNDPLAN_VA_774680;
 		}
 	}
 	d2_UnlockSurface(v12);
+#undef GROUNDPLAN_VA_6A24EC
+#undef GROUNDPLAN_VA_6A2519
+#undef GROUNDPLAN_VA_774680
+#undef GROUNDPLAN_VA_774684
+#undef GROUNDPLAN_VA_7746C4
+#undef GROUNDPLAN_VA_7746C8
+#undef GROUNDPLAN_VA_7EA380
+#undef GROUNDPLAN_VA_1015DA0
+#undef GROUNDPLAN_VA_1040494
+#if defined(REBREW_GOLDDE)
+#undef lpGebaeudePROT
+#undef lpObjektePROT
+#endif
 }

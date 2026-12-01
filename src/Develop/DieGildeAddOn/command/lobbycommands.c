@@ -243,6 +243,7 @@ int __cdecl d2_ShowIncitingHatredDialog(char*, char*);
 /* arg1 = packet (byte +2 kind, +0x166, +0x1c8 flags), arg2 = player record
  * (state +0, payload +0x14, entity +0x21c). */
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x10013640 */
 int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 {
 	int result;
@@ -250,7 +251,9 @@ int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	unsigned char* rec;
 
 	if ((*player & 0x6000) != 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x31d, "invalid client state", 1);
+#endif
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
@@ -339,6 +342,7 @@ extern int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data
  * "no-op" result. Otherwise scans the entity table for the
  * target entity and copies its record into the message. */
 
+/* ADDRESS: SERVERDE 0x10013720 */
 int __cdecl lb_HandleEntitySync(int player, int msg)
 {
 	int tab;
@@ -348,7 +352,9 @@ int __cdecl lb_HandleEntitySync(int player, int msg)
 	char* message;
 
 	if ((*(unsigned int*) player & 0x6000) != 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x354, "invalid client state", 1);
+#endif
 		*(char*) msg = 2;
 		return (srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1) ? -1 : 0;
 	}
@@ -376,13 +382,16 @@ int __cdecl lb_HandleEntitySync(int player, int msg)
 	return (srv_PutConnSCommand((unsigned int*) player, (unsigned char*) message) == -1) ? -1 : 0;
 }
 
+/* ADDRESS: SERVERDE 0x100137a0 */
 int __cdecl cm_RouteCommand(unsigned int* player, unsigned char* msg)
 {
 	unsigned int* conn;
 	int i;
 
 	if ((*player & 0x6000) != 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x37b, "invalid client state", 1);
+#endif
 		*msg = 2;
 		return (srv_PutConnSCommand(player, msg) + 1 == 0) ? -1 : 0;
 	}
@@ -422,12 +431,15 @@ int __cdecl lb_ExPlayerRecordBroadcast(unsigned int*, unsigned char*);
 int __cdecl lb_HandleEntitySync(unsigned int*, unsigned char*);
 int __cdecl cm_RouteCommand(unsigned int*, unsigned char*);
 
+/* ADDRESS: SERVERDE 0x10013880 */
 int __cdecl lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 {
 	char buf[0x80];
 
 	sprintf(buf, "lb_ExLobbyServerCommand: %i", *(unsigned char*) (msg + 0x10));
+#if !defined(REBREW_SERVERDE)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x3a5, buf, 1);
+#endif
 	switch (*(int*) (msg + 0x10)) {
 	case 0:
 		return lb_ExPlayerlist(player, msg);

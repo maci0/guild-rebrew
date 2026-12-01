@@ -57,14 +57,9 @@ int __cdecl amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3)
 	return 0;
 }
 
-char* __cdecl ch_AttachAni(char* e, char* name, int flag)
-{
-	return (void*) 0;
-}
 
-void __cdecl ch_CheckAniMorph(char* e)
-{
-}
+
+
 
 int __cdecl ch_ClearSitting(void)
 {

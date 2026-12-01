@@ -2588,6 +2588,7 @@ int __cdecl ls_LoadRelationships(void* stream_ctx)
 // original do/while over nxt copy-propagates into `mov eax,[eax+0x3f]`
 // (488/491). Probed in .scratch/pv3/w3-w6.c.
 
+/* ADDRESS: SERVERDE 0x10012d60 */
 unsigned int ls_ID2Ptr(void)
 {
 	int v1;
@@ -2604,8 +2605,10 @@ unsigned int ls_ID2Ptr(void)
 
 	g_entity_table_end = gm_LookupEntityRecordById(g_entity_table_end);
 	if (g_entity_table_end == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x1016,
 		    "ls_ID2Ptr(): Stadtspieler Id not found", 1);
+#endif
 		return 0;
 	}
 	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
@@ -2638,8 +2641,10 @@ unsigned int ls_ID2Ptr(void)
 		}
 		if (*(int*) (record_cursor + 6) != -1) {
 			if (!gm_ResolveEntityById(&v1, &v2, &v3, *(int*) (record_cursor + 6))) {
+#if !defined(REBREW_SERVERDE)
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x1050,
 				    "ls_ID2Ptr(): Houston, wir haben ein Problem...", 1);
+#endif
 			} else if (v1 != 0) {
 				node = *(void**) (v1 + 0x5d);
 				if (node == 0) {
@@ -2696,6 +2701,7 @@ extern int vfs_OpenStreamCount; /* 0x10034678 */
 extern int g_query_filter_owner;
 
 
+/* ADDRESS: SERVERDE 0x10012f20 */
 int srv_RecvGame(void)
 {
 	void* file_handle;
@@ -2704,24 +2710,28 @@ int srv_RecvGame(void)
 
 	file_handle = vfs_OpenStream((unsigned char*) g_download_buffer, g_download_total_size, s_gzip_mode_rb); /* shortcut: integer buffer view; type after download-state ownership review. */
 	if (file_handle == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x11fe,
 			"ls_RecvGame(): Can\'t open File",
 			1
 		);
+#endif
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
 		return 0;
 	}
 	ls_LoadSavegameHeader(file_handle, (char*) g_save_info);
 	if (((g_save_info[1] & 2) == 0) || (0x1005a < g_save_info[0]) || (g_save_info[0] < 0x10013)) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x120a,
 			"srv_RecvGame(): Can\'t load Counter",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2736,12 +2746,14 @@ int srv_RecvGame(void)
 		|| ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0
 		|| ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0
 		|| ls_ReadVfsDataChecked((void*) &g_citizen_count, 4, 1, file_handle) == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x121e,
 			"srv_RecvGame(): Can\'t load Counter",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2759,12 +2771,14 @@ int srv_RecvGame(void)
 	}
 	load_status = ls_LoadExistingEntities(file_handle);
 	if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x1234,
 			"srv_RecvGame(): Can\'t load Objects",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2772,12 +2786,14 @@ int srv_RecvGame(void)
 	}
 	load_status = ls_LoadBuildingEntityState(file_handle);
 	if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x123d,
 			"LoadGame(): Can\'t load Buildings",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2785,12 +2801,14 @@ int srv_RecvGame(void)
 	}
 	load_status = ls_LoadDynamicEntities(file_handle);
 	if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x1246,
 			"srv_RecvGame(): Can\'t load Dynasties",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2798,12 +2816,14 @@ int srv_RecvGame(void)
 	}
 	load_status = ls_LoadEntities(file_handle);
 	if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x124f,
 			"srv_RecvGame(): Can\'t load Players",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2819,12 +2839,14 @@ int srv_RecvGame(void)
 	} while ((int) entity_state_ptr < (int) ((char*) &g_entity_state_base + 0x65400));
 	load_status = ls_LoadTownData(file_handle);
 	if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x125b,
 			"srv_RecvGame(): Can\'t load Towns",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;
@@ -2833,24 +2855,28 @@ int srv_RecvGame(void)
 	if (g_file_version >= 0x10045) {
 		load_status = amt_fio_LoadAemter(file_handle, g_file_version);
 		if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 				0x1266,
 				"srv_RecvGame(): Can\'t load Aemter",
 				1
 			);
+#endif
 			CloseVfsStream(file_handle);
 			return 0;
 		}
 	}
 	load_status = ls_ID2Ptr();
 	if (load_status == 0) {
+#if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
 			0x126f,
 			"srv_RecvGame(): Can\'t convert IDs to Pointers",
 			1
 		);
+#endif
 		CloseVfsStream(file_handle);
 		m_FreeTracked((void*) g_recv_game_buffer);
 		g_recv_game_buffer = 0;

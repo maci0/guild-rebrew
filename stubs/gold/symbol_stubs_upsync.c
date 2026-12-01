@@ -418,9 +418,7 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, int progress)
 	return 0;
 }
 
-void __cdecl d3_PreloadLowPolyAnims(char* a, int b, ...)
-{
-}
+
 
 void __cdecl d3_ReloadFloorTextureSlot(void)
 {

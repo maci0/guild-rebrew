@@ -1571,6 +1571,7 @@ int __cdecl cm_CheckCommandGroup(char* cmd_payload);
 int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
 extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 
+/* ADDRESS: SERVERDE 0x1000a1b0 */
 int __cdecl cm_ProcessCommandQueue(void* a)
 {
 	char* tab;
@@ -1678,6 +1679,7 @@ int __cdecl cm_ProcessCommandQueue(void* a)
 }
 
 
+/* ADDRESS: SERVERDE 0x1000a3c0 */
 void __cdecl srv_LogWinsockError(int err_code)
 {
 	char buf[256];

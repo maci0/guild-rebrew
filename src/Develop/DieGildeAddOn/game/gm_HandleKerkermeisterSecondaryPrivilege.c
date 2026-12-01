@@ -6,8 +6,14 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_ShowPrivilegMessage(void*, int, char*);
 
 /* ADDRESS: GOLDTL 0x004f8d90 */
+/* ADDRESS: GOLDDE 0x004e4b70 */
 int __cdecl gm_HandleKerkermeisterSecondaryPrivilege(char* entity, int* command)
 {
+#if defined(REBREW_GOLDDE)
+#define KERKERMEISTER_SECONDARY_FORMAT 0x623dd8
+#else
+#define KERKERMEISTER_SECONDARY_FORMAT 0x679060
+#endif
 	char buf[0x400];
 	char sep;
 
@@ -29,8 +35,9 @@ int __cdecl gm_HandleKerkermeisterSecondaryPrivilege(char* entity, int* command)
 	}
 	if (*command == 1) {
 		if (*(unsigned char*) (entity + 2) == sep) {
-			io_FormatTextBuffer((char*) command + 0x14, 0x679060, 0x1dbd);
+			io_FormatTextBuffer((char*) command + 0x14, KERKERMEISTER_SECONDARY_FORMAT, 0x1dbd);
 		}
 	}
 	return 2;
+#undef KERKERMEISTER_SECONDARY_FORMAT
 }

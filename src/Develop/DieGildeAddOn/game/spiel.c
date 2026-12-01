@@ -840,8 +840,8 @@ void __cdecl gm_InitObjektHersteller(void)
  * pointer in a local (671), an `unsigned char` count (697), seeding the count
  * from the byte instead of zero (711), and keeping `row_index * 0x24d` in
  * `table_offset` rather than inlining it at each use (798). */
-
-int __cdecl gm_Open(int map_id)
+/* ADDRESS: SERVERDE 0x100142f0 */
+int __cdecl gm_Open(char* map_id)
 {
 	unsigned int* src_player_ptr; extern char s_gzip_mode_rb[];
 	unsigned int* dst_player_ptr;

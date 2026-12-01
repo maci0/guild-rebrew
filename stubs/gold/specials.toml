@@ -1325,3 +1325,18 @@ impl = ""
 
 [specials.he_UpdateErnten]
 impl = ""
+
+[specials.ch_AttachAni]
+impl = ""
+
+[specials.ch_CheckAniMorph]
+impl = ""
+
+[specials.amt_CheckZunftTaxLaw]
+impl = ""
+
+[specials.d3_StepBallisticProjectile]
+impl = ""
+
+[specials.d3_PreloadLowPolyAnims]
+impl = ""

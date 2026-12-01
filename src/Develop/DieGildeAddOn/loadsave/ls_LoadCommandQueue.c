@@ -35,6 +35,18 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
 #define g_100581c (*(unsigned int*) 0xf8121c)
 #define g_aed204 (*(unsigned int*) 0xa68c04)
 #define LS_COMMAND_TRAILER 0x60bd68
+#elif defined(REBREW_GOLDDE)
+#define g_9bade0 ((char*) 0x9629a0)
+#define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa95300)
+#define cm_CommandStatusQueue ((COMMAND_STATUS_SLOT*) 0xf5d320)
+#define cm_CommandQueueHead (*(char**) 0xa94ee4)
+#define g_aed200 (*(char**) 0xa94dc0)
+#define ls_SaveVersion (*(int*) 0x64c8e0)
+#define g_1005760 (*(int*) 0xfad320)
+#define g_1005768 (*(int*) 0xfad328)
+#define g_100581c (*(unsigned int*) 0xfad3dc)
+#define g_aed204 (*(unsigned int*) 0xa94dc4)
+#define LS_COMMAND_TRAILER 0x635020
 #else
 #define LS_COMMAND_TRAILER 0x68a9d0
 #endif
@@ -43,6 +55,7 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
  * 0xfb5760 from a save stream, turning the stored link indices back into
  * absolute addresses. */
 /* ADDRESS: GOLDTL 0x005252d0 */
+/* ADDRESS: GOLDDE 0x0050e5a0 */
 int __cdecl ls_LoadCommandQueue(void* fp)
 {
 	char* r;

@@ -17144,8 +17144,17 @@
   },
   {
     "va": 5199968,
-    "size": 3888,
-    "name": "fcn.004f5860"
+    "size": 3872,
+    "name": "fcn.004f5860",
+    "extent_history": [
+      {
+        "old_size": 3888,
+        "new_size": 3872,
+        "reason": "native gm_AllocClientSpieler body ends with add esp,0x428; ret at 0x4f677f and the next inventory function starts at 0x4f6780 (rebrew binary asm show); the 3888-byte extent took 16 bytes of that function. 3872 bytes equals the TL twin 0x50a7e0.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-01T11:04:25.884324+00:00"
+      }
+    ]
   },
   {
     "va": 5203840,

@@ -254,10 +254,7 @@ float __cdecl amt_CalcOfficeFavor(void* a, void* b, int c, unsigned int d)
 	return 0.0f;
 }
 
-int __cdecl amt_CheckZunftTaxLaw(int k)
-{
-	return 0;
-}
+
 
 
 
@@ -425,10 +422,7 @@ char* __cdecl d3_SpawnObject(int kind, char* name)
 	return (void*) 0;
 }
 
-int __cdecl d3_StepBallisticProjectile(void* a)
-{
-	return 0;
-}
+
 
 int __cdecl d3_StepProjectileHeun(void* a)
 {

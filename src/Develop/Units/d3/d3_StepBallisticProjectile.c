@@ -1,4 +1,6 @@
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define PROJECTILE_TIME_STEP (0x5eee00)
+#elif defined(REBREW_GOLDDE)
 #define PROJECTILE_TIME_STEP (0x618f7c)
 #else
 #define PROJECTILE_TIME_STEP (0x6660ec)
@@ -20,6 +22,17 @@ extern int tp_ch_PathGrid;
 
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
+
+#if defined(REBREW_GOLD)
+/* Native Gold5dc5f0/TL5e9870 use identical fields and integration steps. */
+char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+#define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), pos, x, y, height)
+#define tp_ch_PathGrid (*(int*)0xfd7c50)
+#define gm_GameTicks (*(int*)0x6333cc)
+#define g_6ad620 (*(float*)0x62de58)
+#define g_6660e8 (*(float*)0x5eedfc)
+#endif
+
 
 /* ADDRESS: GOLDTL 0x005e9870 */
 /* ADDRESS: GOLDDE 0x005ca390 */

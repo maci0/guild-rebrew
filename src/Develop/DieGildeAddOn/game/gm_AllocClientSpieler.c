@@ -30,8 +30,44 @@ void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
 #define F(p, o) (*(float*) ((char*) (p) + (o)))
 
 /* ADDRESS: GOLDTL 0x0050a7e0 */
+/* ADDRESS: GOLDDE 0x004f5860 */
 short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int arg4, char* location, int arg6, int arg7, int arg8)
 {
+#if defined(REBREW_GOLDDE)
+#define GM_ALLOC_VA_665408 0x6182f0
+#define GM_ALLOC_VA_69939D 0x64391d
+#define GM_ALLOC_VA_6999D8 0x643f58
+#define GM_ALLOC_VA_6999FC 0x643f7c
+#define GM_ALLOC_VA_7F4CA0 0x79cd40
+#define GM_ALLOC_VA_7F4CA2 0x79cd42
+#define GM_ALLOC_VA_7F4CF4 0x79cd94
+#define GM_ALLOC_VA_85A0F4 0x802194
+#define GM_ALLOC_VA_869480 0x811520
+#define GM_ALLOC_VA_90E0A0 0x8b6140
+#define GM_ALLOC_VA_14A5DBC 0x144ad1c
+#define GM_ALLOC_VA_14A60D0 0x144b030
+#define GM_ALLOC_VA_14A62D8 0x144b238
+#define gm_EntityCount (*(int*) 0x71d090)
+#define gm_NextEntityId (*(int*) 0x6438e4)
+#define g_773d68 (*(int*) 0x71d088)
+#define gm_CurrentHumanFamilyCount (*(int*) 0x71d08c)
+#define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
+#define gm_AllEntitiesControllable (*(int*) 0x71d920)
+#else
+#define GM_ALLOC_VA_665408 0x665408
+#define GM_ALLOC_VA_69939D 0x69939d
+#define GM_ALLOC_VA_6999D8 0x6999d8
+#define GM_ALLOC_VA_6999FC 0x6999fc
+#define GM_ALLOC_VA_7F4CA0 0x7f4ca0
+#define GM_ALLOC_VA_7F4CA2 0x7f4ca2
+#define GM_ALLOC_VA_7F4CF4 0x7f4cf4
+#define GM_ALLOC_VA_85A0F4 0x85a0f4
+#define GM_ALLOC_VA_869480 0x869480
+#define GM_ALLOC_VA_90E0A0 0x90e0a0
+#define GM_ALLOC_VA_14A5DBC 0x14a5dbc
+#define GM_ALLOC_VA_14A60D0 0x14a60d0
+#define GM_ALLOC_VA_14A62D8 0x14a62d8
+#endif
     char work[0x400];
     int iv;
     int best_father;
@@ -49,29 +85,29 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
     float weight;
 
     for (idx = 0; idx < 0x300; idx++) {
-        if (W((char*) 0x7f4ca0 + idx * 0x21c, 0) == 0xffff)
+        if (W((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0) == 0xffff)
             break;
     }
     if (idx == 0x300) {
         for (idx = 0; idx < 0x300; idx++) {
-            if (B((char*) 0x7f4ca2 + idx * 0x21c, 0) == 0xf)
+            if (B((char*) GM_ALLOC_VA_7F4CA2 + idx * 0x21c, 0) == 0xf)
                 break;
         }
     }
-    if (B((char*) 0x7f4ca0 + idx * 0x21c, 2) == 0xf) {
+    if (B((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 2) == 0xf) {
         (gm_EntityCount)--;
     }
     if (idx == 0x300)
         return -1;
-    slot = (char*) 0x7f4ca0 + idx * 0x21c;
+    slot = (char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c;
     memset(slot, 0, 0x21c);
-    D((char*) 0x7f4ca0 + idx * 0x21c, 4) = -1;
-    W((char*) 0x7f4ca0 + idx * 0x21c, 0) = 0xffff;
+    D((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 4) = -1;
+    W((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0) = 0xffff;
     for (n = 0; n < 8; n++) {
-        D((char*) 0x7f4ca0 + idx * 0x21c, 0x5c + n * 4) = -1;
+        D((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0x5c + n * 4) = -1;
     }
     (gm_EntityCount)++;
-    W((char*) 0x7f4ca0 + idx * 0x21c, 0) = (unsigned short) idx;
+    W((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0) = (unsigned short) idx;
     B(slot, 2) = (unsigned char) type;
     D(slot, 0x170) = 0;
     D(slot, 0x16c) = 0;
@@ -81,7 +117,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
     B(slot, 0x216) = 0;
     B(slot, 0x217) = 0;
     B(slot, 0x218) = 1;
-    sprintf(work, (char*) 0x6999fc, gm_NextEntityId, type);
+    sprintf(work, (char*) GM_ALLOC_VA_6999FC, gm_NextEntityId, type);
     D(slot, 4) = gm_NextEntityId;
     (gm_NextEntityId)++;
     B(slot, 0x165) = (unsigned char) arg7;
@@ -235,7 +271,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             }
         }
         dst = slot + 0x88;
-        p = (char*) 0x665408 + n * 0x70;
+        p = (char*) GM_ALLOC_VA_665408 + n * 0x70;
         for (n = 0xe; n != 0; n--) {
             F(dst, 0) = (float) (gm_RandomFloat01() * (double) (F(p, 4) - F(p, 0)) + F(p, 0));
             F(dst, 8) = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
@@ -246,10 +282,10 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         F(slot, 0x124) = (float) ((gm_RandomFloat01() + 2.0) * 8.0);
         F(slot, 0x128) = (float) ((double) F(slot, 0x124) * 0.001);
         for (n = 0; n < 0x300; n++) {
-            B((char*) 0x90e0a0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
-            B((char*) 0x869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-            B((char*) 0x869480 + W(slot, 0) + n * 0x300, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-            B((char*) 0x90e0a0 + W(slot, 0) + n * 0x300, 0) = 0;
+            B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
+            B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+            B((char*) GM_ALLOC_VA_869480 + W(slot, 0) + n * 0x300, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+            B((char*) GM_ALLOC_VA_90E0A0 + W(slot, 0) + n * 0x300, 0) = 0;
         }
         B(slot, 0xc) = (char) gm_RandomMod(2);
         F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
@@ -265,7 +301,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             }
         }
         if (type != 6 && type != 7) {
-            B(slot, 0xd) = B((char*) 0x69939d, B(slot, 0x164) * 6);
+            B(slot, 0xd) = B((char*) GM_ALLOC_VA_69939D, B(slot, 0x164) * 6);
         }
         memset(slot + 0x5c, 0xff, 0x20);
         D(slot, 0x64) = father_id;
@@ -297,11 +333,11 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
                 for (id = 0x59a; id < 0x5a2; id++) {
                     char* q;
 
-                    for (q = (char*) 0x7f4cf4; q < (char*) 0x85a0f4; q += 0x21c) {
+                    for (q = (char*) GM_ALLOC_VA_7F4CF4; q < (char*) GM_ALLOC_VA_85A0F4; q += 0x21c) {
                         if (D(q, 0) == id)
                             break;
                     }
-                    if (q >= (char*) 0x85a0f4) {
+                    if (q >= (char*) GM_ALLOC_VA_85A0F4) {
                         D(slot, 0x54) = id;
                         break;
                     }
@@ -320,7 +356,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         F(slot, 0x10) = (float) ((double) (F(slot, 0x1c) * 0.33f) -
                                  (double) (F(slot, 0x1c) * 0.1f) +
                                  (double) (unsigned short) gm_RandomMod((int) (F(slot, 0x1c) * 0.2)));
-        strncpy(slot + 0x40, *(char**) ((char*) 0x14a62d8 + (gm_RandomMod(0x95) & 0xffff) * 4), 0xf);
+        strncpy(slot + 0x40, *(char**) ((char*) GM_ALLOC_VA_14A62D8 + (gm_RandomMod(0x95) & 0xffff) * 4), 0xf);
         D(slot, 0x18) = D(slot, 0x1c);
     } else {
         char* dst;
@@ -428,18 +464,18 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
                                  (double) (unsigned short) gm_RandomMod((int) (F(slot, 0x1c) * 0.2)) -
                                  (double) (F(slot, 0x1c) * 0.1f));
         for (n = 0; n < 0x300; n++) {
-            B((char*) 0x90e0a0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
-            B((char*) 0x869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-            B((char*) 0x869480 + W(slot, 0) + n * 0x300, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-            B((char*) 0x90e0a0 + W(slot, 0) + n * 0x300, 0) = 0;
+            B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
+            B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+            B((char*) GM_ALLOC_VA_869480 + W(slot, 0) + n * 0x300, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+            B((char*) GM_ALLOC_VA_90E0A0 + W(slot, 0) + n * 0x300, 0) = 0;
         }
-        B((char*) 0x869480 + ((W(slot, 0) * 3) << 8) + W(father, 0), 0) =
+        B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + W(father, 0), 0) =
             (char) (0x7f - gm_RandomMod(0x20));
-        B((char*) 0x869480 + ((W(mother, 0) * 3) << 8) + W(slot, 0), 0) =
+        B((char*) GM_ALLOC_VA_869480 + ((W(mother, 0) * 3) << 8) + W(slot, 0), 0) =
             (char) (0x7f - gm_RandomMod(0x20));
-        B((char*) 0x869480 + ((W(slot, 0) * 3) << 8) + W(mother, 0), 0) =
+        B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + W(mother, 0), 0) =
             (char) (0x7f - gm_RandomMod(0x20));
-        B((char*) 0x869480 + ((W(father, 0) * 3) << 8) + W(slot, 0), 0) =
+        B((char*) GM_ALLOC_VA_869480 + ((W(father, 0) * 3) << 8) + W(slot, 0), 0) =
             (char) (0x7f - gm_RandomMod(0x20));
         if (B(father, 2) != 6 && B(father, 2) != 7 && B(father, 2) != 5) {
             strcpy(slot + 0x40, mother + 0x40);
@@ -449,10 +485,10 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
     }
     if (B(slot, 9) == 0) {
         strncpy(slot + 0x30,
-                *(char**) ((char*) 0x14a5dbc + (gm_RandomMod(0xbf) & 0xffff) * 4), 0xf);
+                *(char**) ((char*) GM_ALLOC_VA_14A5DBC + (gm_RandomMod(0xbf) & 0xffff) * 4), 0xf);
     } else {
         strncpy(slot + 0x30,
-                *(char**) ((char*) 0x14a60d0 + (gm_RandomMod(0x70) & 0xffff) * 4), 0xf);
+                *(char**) ((char*) GM_ALLOC_VA_14A60D0 + (gm_RandomMod(0x70) & 0xffff) * 4), 0xf);
     }
     if ((float) W(slot, 0xa) > F(slot, 0x20)) {
         float acc;
@@ -475,6 +511,27 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         rnd = gm_RandomMod(3) & 0xffff;
         B(slot, 0x82 + rnd) = (char) (B(slot, 0x82 + rnd) + 0x2a);
     }
-    sprintf(work, (char*) 0x6999d8, gm_NextEntityId, slot + 0x30);
+    sprintf(work, (char*) GM_ALLOC_VA_6999D8, gm_NextEntityId, slot + 0x30);
     return (short) idx;
+#undef GM_ALLOC_VA_665408
+#undef GM_ALLOC_VA_69939D
+#undef GM_ALLOC_VA_6999D8
+#undef GM_ALLOC_VA_6999FC
+#undef GM_ALLOC_VA_7F4CA0
+#undef GM_ALLOC_VA_7F4CA2
+#undef GM_ALLOC_VA_7F4CF4
+#undef GM_ALLOC_VA_85A0F4
+#undef GM_ALLOC_VA_869480
+#undef GM_ALLOC_VA_90E0A0
+#undef GM_ALLOC_VA_14A5DBC
+#undef GM_ALLOC_VA_14A60D0
+#undef GM_ALLOC_VA_14A62D8
+#if defined(REBREW_GOLDDE)
+#undef gm_EntityCount
+#undef gm_NextEntityId
+#undef g_773d68
+#undef gm_CurrentHumanFamilyCount
+#undef lpGebaeudePROT
+#undef gm_AllEntitiesControllable
+#endif
 }

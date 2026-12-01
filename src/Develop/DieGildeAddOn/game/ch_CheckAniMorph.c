@@ -20,6 +20,27 @@ int __cdecl d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int
 int __cdecl d3_UpdateObjectAnimPose(char*);
 void __cdecl ReportClientMessage(const char*);
 
+#if defined(REBREW_GOLD)
+/* Model views differ at native Gold403f60/404058/404062. */
+#define MORPH_MODEL_STREAM 0x10
+#define MORPH_MODEL_FIELD1 0x84
+#define MORPH_MODEL_FIELD2 0x100
+#define ch_MorphAnimFmt ((char*)0x5f14c4)
+#define g_675584 ((char*)0x5f150c)
+#define g_675548 ((char*)0x5f14d0)
+#define g_675598 ((char*)0x5f1520)
+#define g_675314 (*(int*)0x5f129c)
+#define g_675318 (*(int*)0x5f12a0)
+#define g_6628cc (*(float*)0x5eb7ac)
+int __cdecl d3_GetSceneContextIndex(char*);
+#define d3_GetContextIndex d3_GetSceneContextIndex
+#else
+#define MORPH_MODEL_STREAM 0x318
+#define MORPH_MODEL_FIELD1 0x390
+#define MORPH_MODEL_FIELD2 0x40c
+#endif
+
+
 /* Completes a pending animation morph on the character. A finished morph is
  * reported and released, a pending morph stream is created against the
  * current animation, and a plain pending animation stream is attached after
@@ -86,7 +107,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 			interp = (int) ((float) ((prev + d) / 2) + g_6628cc);
 			name = *(char**) (entity + 0x1cc);
 			if (name != 0) {
-				if (d3_CreateMorphAnimation(*(char**) (name + 0x318), frames,
+				if (d3_CreateMorphAnimation(*(char**) (name + MORPH_MODEL_STREAM), frames,
 				                 *(int*) src * 0xc0 + *(int*) (frames + 0x15c),
 				                 anim,
 				                 *(int*) (anim + 0x15c) + step * 0xc0, 0,
@@ -117,8 +138,8 @@ void __cdecl ch_CheckAniMorph(char* obj)
 			frames = *(char**) (src + 0x68);
 			d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, frames);
 			name = *(char**) (entity + 0x1cc);
-			if (name != 0 && *(int*) (name + 0x390) != 0 &&
-			    *(int*) (name + 0x40c) != 0) {
+			if (name != 0 && *(int*) (name + MORPH_MODEL_FIELD1) != 0 &&
+			    *(int*) (name + MORPH_MODEL_FIELD2) != 0) {
 				ReportClientMessage(g_675598);
 			}
 			*(char**) (obj + 0x70) = 0;
