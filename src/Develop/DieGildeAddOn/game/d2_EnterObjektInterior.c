@@ -1,3 +1,9 @@
+#if defined(REBREW_GOLDDE)
+#define OBJEKT_SCENE_DIRTY_FLAGS (0xfe8595)
+#else
+#define OBJEKT_SCENE_DIRTY_FLAGS (0x1043695)
+#endif
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_675310, g_67530c, g_774658, g_774650, d2_SuppressOverlay, d3_CameraHorizontalIndex, d3_CameraVerticalStep;
@@ -26,6 +32,7 @@ void __cdecl d2_RunContactMenu(void*);
 /* Saves the current render/scene state, notifies the game of the incoming
  * message id, dispatches it to its handler and then restores the state. */
 /* ADDRESS: GOLDTL 0x005a86a0 */
+/* ADDRESS: GOLDDE 0x0058d3a0 */
 void __cdecl d2_EnterObjektInterior(void* objMessage)
 {
 	void* message;
@@ -54,7 +61,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	sv_ClearObjectSelection();
 	v1 = *(char*) (*(unsigned short*) message + (unsigned long)&init_SceneContextIndices);
 	if (v1 != (char) 0xfe) {
-		if (v1 == (char) 0xff || *(char*) ((int) v1 * 0x3dc + 0x1043695) != 0) {
+		if (v1 == (char) 0xff || *(char*) ((int) v1 * 0x3dc + OBJEKT_SCENE_DIRTY_FLAGS) != 0) {
 			d2_SuppressOverlay = 1;
 			init_LoadObjektScene(*(unsigned short*) message);
 			d2_SuppressOverlay = 0;

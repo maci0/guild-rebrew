@@ -19,8 +19,17 @@ extern pos14_7f4c00 gm_GameTime;
 // SIZE 0xe
 
 /* ADDRESS: GOLDTL 0x004b1740 */
+/* ADDRESS: GOLDDE 0x0049fa60 */
 int __cdecl he_ScheduleSellObjektForPersons(void)
 {
+#if defined(REBREW_GOLDDE)
+#define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
+#define HE_SELL_PERSON_START 0x79cd44
+#define HE_SELL_PERSON_END 0x802144
+#else
+#define HE_SELL_PERSON_START 0x7f4ca4
+#define HE_SELL_PERSON_END 0x85a0a4
+#endif
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;
 	char* rec;
@@ -31,7 +40,7 @@ int __cdecl he_ScheduleSellObjektForPersons(void)
 	memset(msg, 0, sizeof(msg));
 	stamp.minute = 0;
 	i = 0;
-	rec = (char*) 0x7f4ca4;
+	rec = (char*) HE_SELL_PERSON_START;
 	do {
 		if (gm_IsSlotLivingPerson(i) != 0) {
 			memset(msg, 0, sizeof(msg));
@@ -46,6 +55,11 @@ int __cdecl he_ScheduleSellObjektForPersons(void)
 		}
 		rec += 0x21c;
 		i++;
-	} while ((int) rec < 0x85a0a4);
+	} while ((int) rec < HE_SELL_PERSON_END);
 	return 1;
+#undef HE_SELL_PERSON_START
+#undef HE_SELL_PERSON_END
+#if defined(REBREW_GOLDDE)
+#undef gm_GameTime
+#endif
 }

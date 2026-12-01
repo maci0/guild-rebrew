@@ -25,8 +25,26 @@ extern int __cdecl gm_GenerateLoanOffers(char*, short*, int, int*);
 extern int __cdecl gm_GetLawEntry(int, int*);
 
 /* ADDRESS: GOLDTL 0x0049e900 */
+/* ADDRESS: GOLDDE 0x0048d330 */
 int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
+#if defined(REBREW_GOLDDE)
+#define g_6643d8 ((int*) 0x6172c8)
+#define gm_GameTimeHour (*(int*) 0x79cca4)
+#define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
+#define lpGebaeudeINST (*(unsigned char**) 0x8b6134)
+#define g_662a94 (*(float*) 0x6159b4)
+#define flt_0_0 (*(float*) 0x6157c8)
+#define AI_CREDIT_THRESHOLD_1 0x617268
+#define AI_CREDIT_THRESHOLD_2 0x617264
+#define AI_CREDIT_THRESHOLD_3 0x617260
+#define AI_CREDIT_RATE_SCALE 0x615cbc
+#else
+#define AI_CREDIT_THRESHOLD_1 0x664378
+#define AI_CREDIT_THRESHOLD_2 0x664374
+#define AI_CREDIT_THRESHOLD_3 0x664370
+#define AI_CREDIT_RATE_SCALE 0x662dbc
+#endif
 	int v[4];
 	int rec[9];
 	int msg[9];
@@ -64,9 +82,9 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 			t = 10;
 		d = (10 - t) * 0.1f;
 		d = d * d;
-		v[1] = (int) (*(float*) 0x664378 * d);
-		v[2] = (int) (*(float*) 0x664374 * d);
-		v[3] = (int) (d * *(float*) 0x664370);
+		v[1] = (int) (*(float*) AI_CREDIT_THRESHOLD_1 * d);
+		v[2] = (int) (*(float*) AI_CREDIT_THRESHOLD_2 * d);
+		v[3] = (int) (d * *(float*) AI_CREDIT_THRESHOLD_3);
 		i = 0x100;
 		j = gm_RandomMod(i);
 		for (; ; ) {
@@ -98,7 +116,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 			return 0;
 		gm_GetLawEntry(0xe, msg);
 		for (i = 0; i < n; i++)
-			score[i + 1] = (float) (msg[6] - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) 0x662dbc) * rec[i * 3];
+			score[i + 1] = (float) (msg[6] - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
 		d = flt_0_0;
 		best = -1;
 		for (i = 0; i < n; i++) {
@@ -138,7 +156,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	gm_GetLawEntry(0xe, msg);
 	for (i = 0; i < n; i++) {
 		if ((unsigned int) rec[i * 3] > *(unsigned int*) (out1 + 8))
-			score[i + 1] = (float) (msg[6] - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) 0x662dbc) * rec[i * 3];
+			score[i + 1] = (float) (msg[6] - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
 		else
 			score[i + 1] = g_662a94;
 	}
@@ -160,4 +178,16 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	out2[0] = 0x14;
 	*(int*) (out2 + 0x10) = rec[best * 3 + 2];
 	return 0x33;
+#undef AI_CREDIT_THRESHOLD_1
+#undef AI_CREDIT_THRESHOLD_2
+#undef AI_CREDIT_THRESHOLD_3
+#undef AI_CREDIT_RATE_SCALE
+#if defined(REBREW_GOLDDE)
+#undef g_6643d8
+#undef gm_GameTimeHour
+#undef lpGebaeudePROT
+#undef lpGebaeudeINST
+#undef g_662a94
+#undef flt_0_0
+#endif
 }

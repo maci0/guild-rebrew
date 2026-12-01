@@ -47,8 +47,16 @@ int __cdecl gm_LookupSpecialObject(int);
 /* Method 0x1d (UseObject) start callback: looks up the target object record and its
  * type entry, queries it, and stores the resulting speed (+/-) in the shared float. */
 /* ADDRESS: GOLDTL 0x0049a7b0 */
+/* ADDRESS: GOLDDE 0x004891f0 */
 int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 {
+#if defined(REBREW_GOLDDE)
+#define g_1009638 (*(float*) 0xfb1178)
+#define g_1009658 (*(float*) 0xfb1198)
+#define AI_USE_OBJECT_NEGATIVE_SCALE (*(float*) 0x6157ec)
+#else
+#define AI_USE_OBJECT_NEGATIVE_SCALE (*(float*) 0x6628cc)
+#endif
 	char* e;
 	char* rec;
 	int r;
@@ -73,12 +81,17 @@ int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 			}
 			if (q.c == -1) {
 				t = g_1009638 * *(float*) (rec + 0xc);
-				g_1009658 = -(t * *(float*) 0x6628cc);
+				g_1009658 = -(t * AI_USE_OBJECT_NEGATIVE_SCALE);
 			}
 			return 0x1d;
 		}
 	}
 	return 0;
+#undef AI_USE_OBJECT_NEGATIVE_SCALE
+#if defined(REBREW_GOLDDE)
+#undef g_1009638
+#undef g_1009658
+#endif
 }
 
 /* ADDRESS: GOLDTL 0x0049a880 */

@@ -37,8 +37,22 @@ static __inline void fill0(char* dst, int size)
 }
 
 /* ADDRESS: GOLDTL 0x004b2670 */
+/* ADDRESS: GOLDDE 0x004a0990 */
 int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 {
+#if defined(REBREW_GOLDDE)
+#define g_1052de0 (*(int*) 0xff7ce0)
+#define txt_TextEntries ((int**) 0x144a280)
+#define g_680748 (*(int*) 0x62ad98)
+#define g_68074d (*(int*) 0x62ad9d)
+#define hst_HistoryTextBase (*(int*) 0x62a2f0)
+#define hst_CommandNames ((char (*)[64]) 0x62a308)
+#define HST_COMMAND_GROUP_BASE 0xfaf700
+#define HST_COMMAND_CALLBACKS 0x62ade8
+#else
+#define HST_COMMAND_GROUP_BASE 0x1007bc0
+#define HST_COMMAND_CALLBACKS 0x680798
+#endif
 	char label[0x17d0];
 	char buf[0x100];
 	int rec;
@@ -83,7 +97,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 			sprintf(buf, "hst_ParseCommandline_2nd_Pass() failed: Invalid GROUP reference in Label %i", textRef - hst_HistoryTextBase);
 			return 0;
 		}
-		rec = i * 0x44 + 0x1007bc0;
+		rec = i * 0x44 + HST_COMMAND_GROUP_BASE;
 		if (*(int*) rec == 0) {
 			return 0;
 		}
@@ -112,7 +126,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 				}
 				if (i < 27 && i < 0x1b) {
 					end = start + strlen(hst_CommandNames[i]);
-					(*(void (__cdecl**)(int, int, char*)) (0x680798 + i * 4))(rec, len, end);
+					(*(void (__cdecl**)(int, int, char*)) (HST_COMMAND_CALLBACKS + i * 4))(rec, len, end);
 				}
 				inToken = 0;
 				fill0(buf, 0x100);
@@ -144,8 +158,18 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 		}
 		if (i < 27 && i < 0x1b) {
 			end = start + strlen(hst_CommandNames[i]);
-			(*(void (__cdecl**)(int, int, char*)) (0x680798 + i * 4))(rec, textRef, end);
+			(*(void (__cdecl**)(int, int, char*)) (HST_COMMAND_CALLBACKS + i * 4))(rec, textRef, end);
 		}
 	}
 	return 1;
+#undef HST_COMMAND_GROUP_BASE
+#undef HST_COMMAND_CALLBACKS
+#if defined(REBREW_GOLDDE)
+#undef g_1052de0
+#undef txt_TextEntries
+#undef g_680748
+#undef g_68074d
+#undef hst_HistoryTextBase
+#undef hst_CommandNames
+#endif
 }

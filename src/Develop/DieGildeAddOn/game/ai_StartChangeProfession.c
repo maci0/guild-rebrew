@@ -17,8 +17,14 @@ int __cdecl ai_PrepareBuildSite(int, int, int, int*, int*, int);
 int __cdecl gm_GetTypeProductValue(int);
 
 /* ADDRESS: GOLDTL 0x0049f000 */
+/* ADDRESS: GOLDDE 0x0048da30 */
 unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
 {
+#if defined(REBREW_GOLDDE)
+#define gm_ActiveTownIndex (*(char*) 0x71d095)
+#define lpGebaeudeINST (*(unsigned char**) 0x8b6134)
+#define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
+#endif
 	int v8;
 	int v15[6];
 	int v14[6];
@@ -104,4 +110,9 @@ unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3,
 		v7--;
 	} while (v7 != 0);
 	return 0;
+#if defined(REBREW_GOLDDE)
+#undef gm_ActiveTownIndex
+#undef lpGebaeudeINST
+#undef lpGebaeudePROT
+#endif
 }

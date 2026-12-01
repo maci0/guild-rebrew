@@ -10,7 +10,6 @@ extern char* cm_PacketDeltaBase;
 
 int __cdecl gm_RandomMod(unsigned short);
 float __cdecl gm_RandomFloat01(void);
-unsigned short __cdecl fcn_0042e410(unsigned short);
 int __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 void __cdecl cm_RequestChangeAttribute(void);
@@ -35,6 +34,26 @@ void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, ch
 void __cdecl he_FreeAction(int);
 int __cdecl gm_HasActiveSpecialObject(char*, int);
 
+#if defined(REBREW_GOLDDE)
+#define ENTFUEHREN_MOVE_TAG (0x650c2c)
+#define ENTFUEHREN_CAPTURE_TAG (0x650c18)
+#define ENTFUEHREN_SUCCESS_TAG (0x650c04)
+#define ENTFUEHREN_VICTIM_TAG (0x650bf0)
+#define ENTFUEHREN_WITNESS_TAG (0x650bdc)
+#define ENTFUEHREN_FAILURE_TAG (0x650bc8)
+#define ENTFUEHREN_PLAYER_ID_BASE (0x79cd44)
+#define ENTFUEHREN_PLAYER_ID_END (0x802144)
+#else
+#define ENTFUEHREN_MOVE_TAG (0x6a69bc)
+#define ENTFUEHREN_CAPTURE_TAG (0x6a69a8)
+#define ENTFUEHREN_SUCCESS_TAG (0x6a6994)
+#define ENTFUEHREN_VICTIM_TAG (0x6a6980)
+#define ENTFUEHREN_WITNESS_TAG (0x6a696c)
+#define ENTFUEHREN_FAILURE_TAG (0x6a6958)
+#define ENTFUEHREN_PLAYER_ID_BASE (0x7f4ca4)
+#define ENTFUEHREN_PLAYER_ID_END (0x85a0a4)
+#endif
+
 /* queued scene action handed to the packet builder */
 /* SIZE 0xf8 */
 typedef struct {
@@ -56,6 +75,7 @@ typedef struct {
 /* Runs the three-step trade window: open it, wait until a scene slot reports
  * the matching partner, then queue the packet for the selected house. */
 /* ADDRESS: GOLDTL 0x00568ed0 */
+/* ADDRESS: GOLDDE 0x0054ef10 */
 void __cdecl he_RunEntfuehren(char* action)
 {
 	char buf[0x200];
@@ -94,7 +114,7 @@ void __cdecl he_RunEntfuehren(char* action)
 				he_AssignActionSlot(0, 0, *(unsigned short*) hs, (unsigned char*) action);
 				cm_SendCancelCharacterActions(*(int*) p);
 				ch_StartMovement(*(int*) p, *(int*) (obj + 1), *(int*) (ent + 2), 0, 1,
-				             (char*) 0x6a69bc);
+				             (char*) ENTFUEHREN_MOVE_TAG);
 			}
 			p += 4;
 		} while (--i != 0);
@@ -131,7 +151,7 @@ void __cdecl he_RunEntfuehren(char* action)
 	case 2:
 		obj = (char*) gm_LookupEntityRecordById(*(int*) (action + 0xac));
 		hs = (char*) gm_LookupEntityRecordById(
-		    *(int*) (0x7f4ca4 + (unsigned short) *(unsigned short*) (action + 8) * 0x21c));
+		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + (unsigned short) *(unsigned short*) (action + 8) * 0x21c));
 		ent = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
 		if (ent == 0 || obj == 0 || hs == 0) {
 			*(int*) (action + 0x70) = -1;
@@ -149,7 +169,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			if (*(int*) p != -1) {
 				cm_SendCancelCharacterActions(*(int*) p);
 				ch_StartMovement(*(int*) p, *(int*) (ent + 1), *(int*) (ent2 + 2), 0, 0,
-				             (char*) 0x6a69bc);
+				             (char*) ENTFUEHREN_MOVE_TAG);
 				cnt++;
 				r = (char*) gm_LookupEntityRecordById(*(int*) p);
 				total = total + (float) *(unsigned char*) (r + 0x83);
@@ -182,21 +202,21 @@ void __cdecl he_RunEntfuehren(char* action)
 			if (*(int*) (obj + 0x184) != 0) {
 				cm_SendCancelCharacterActions(*(int*) (obj + 4));
 				cm_RequestChrMoveToUniverse(*(int*) (obj + 4), *(int*) (ent + 1), *(int*) (r + 2),
-				             (char*) 0x6a69a8);
+				             (char*) ENTFUEHREN_CAPTURE_TAG);
 			}
 			if (*(unsigned char*) (hs + 2) == 6 || *(unsigned char*) (hs + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x19bc, 0x19c1, *(unsigned short*) obj,
 				             *(unsigned short*) obj, ent);
 				he_MessageBoxQuickjump(*(int*) (hs + 4), *(int*) (hs + 4), buf, 0, 0x5fa,
-				             *(int*) (ent + 1), *(int*) (r + 2), 0, (char*) 0x6a6994);
+				             *(int*) (ent + 1), *(int*) (r + 2), 0, (char*) ENTFUEHREN_SUCCESS_TAG);
 			}
 			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x19be);
 				he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 0, 0x5fb,
-				             (char*) 0x6a6980);
+				             (char*) ENTFUEHREN_VICTIM_TAG);
 			}
 			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 5) {
-				for (n = 0x7f4ca4; n < 0x85a0a4; n += 0x21c) {
+				for (n = ENTFUEHREN_PLAYER_ID_BASE; n < ENTFUEHREN_PLAYER_ID_END; n += 0x21c) {
 					if (*(unsigned char*) (n - 2) != 6 &&
 					    *(unsigned char*) (n - 2) != 7) {
 						continue;
@@ -206,7 +226,7 @@ void __cdecl he_RunEntfuehren(char* action)
 						continue;
 					}
 					io_FormatTextBuffer(buf, 0x19c0, *(unsigned short*) obj);
-					he_PostEntityMessage(*(int*) n, -1, buf, 0, 0x5ec, (char*) 0x6a696c);
+					he_PostEntityMessage(*(int*) n, -1, buf, 0, 0x5ec, (char*) ENTFUEHREN_WITNESS_TAG);
 				}
 			}
 			cm_BeginPacketFieldDelta(ent, *(int*) (ent + 1));
@@ -230,7 +250,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			if (*(unsigned char*) (hs + 2) == 6 || *(unsigned char*) (hs + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x19bd, *(unsigned short*) obj, 0x19c1);
 				he_PostEntityMessage(*(int*) (hs + 4), *(int*) (hs + 4), buf, 1, 0x5f0,
-				             (char*) 0x6a6958);
+				             (char*) ENTFUEHREN_FAILURE_TAG);
 			}
 			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x19bf, *(unsigned short*) hs);
@@ -241,7 +261,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			do {
 				if (*(int*) p != -1) {
 					r = (char*) gm_LookupEntityRecordById(*(int*) p);
-					upto = fcn_0042e410((int) *(float*) (r + 0x1c));
+					upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
 					gm_ApplyEntityHealthDelta(*(unsigned short*) r,
 					             (int) -((double) upto * g_6653f8 +
 					                     (double) *(float*) (r + 0x1c) * 0.5));
@@ -277,7 +297,7 @@ void __cdecl he_RunEntfuehren(char* action)
 					if (obj != 0) {
 						if (i != 0) {
 							ch_StartMovement(*(int*) p, *(int*) (obj + 1),
-							             *(int*) (i + 2), 0, 0, (char*) 0x6a69bc);
+							             *(int*) (i + 2), 0, 0, (char*) ENTFUEHREN_MOVE_TAG);
 						}
 						he_AssignActionSlot((unsigned char*) obj, 0, *(unsigned short*) hs, 0);
 					}

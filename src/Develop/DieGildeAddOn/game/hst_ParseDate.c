@@ -79,8 +79,27 @@ static __inline void copy0(char* d, char* s, int n)
 
 
 /* ADDRESS: GOLDTL 0x004b3010 */
+/* ADDRESS: GOLDDE 0x004a1330 */
 int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 {
+#if defined(REBREW_GOLDDE)
+#define g_1052de0 (*(int*) 0xff7ce0)
+#define hst_HistoryTextBase (*(int*) 0x62a2f0)
+#define txt_TextEntries ((char**) 0x144a280)
+#define gm_ActiveTownIndex (*(unsigned char*) 0x71d095)
+#define gm_CityDisplayNames ((char*) 0x810120)
+#define HST_DATE_DIAGNOSTIC 0x62b1d4
+#define HST_DATE_FORMAT_YEAR 0x62b1cc
+#define HST_DATE_FORMAT_MONTH 0x62b1c0
+#define HST_DATE_FORMAT_DAY 0x62b1b0
+#define HST_DATE_CACHE_ADDRESS 0xfaf6e0
+#else
+#define HST_DATE_DIAGNOSTIC 0x680b84
+#define HST_DATE_FORMAT_YEAR 0x680b7c
+#define HST_DATE_FORMAT_MONTH 0x680b70
+#define HST_DATE_FORMAT_DAY 0x680b60
+#define HST_DATE_CACHE_ADDRESS offset g_1007ba0
+#endif
 	char buf[0x17d0];
 	Parts parts;
 	short c;
@@ -115,7 +134,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 			strcpy(buf, (char*) key);
 		}
 		if (strlen(buf) != 0xa) {
-			sprintf(buf, (char*) 0x680b84, key - hst_HistoryTextBase);
+			sprintf(buf, (char*) HST_DATE_DIAGNOSTIC, key - hst_HistoryTextBase);
 			break;
 		}
 		copy0((char*) tmp, buf, 2);
@@ -160,13 +179,13 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 		} else if ((flags & 2) != 0) {
 			switch (mode) {
 			case 2:
-				io_FormatTextBuffer(text, (char*) 0x680b7c, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, c);
+				io_FormatTextBuffer(text, (char*) HST_DATE_FORMAT_YEAR, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, c);
 				break;
 			case 1:
-				io_FormatTextBuffer(text, (char*) 0x680b70, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, b + 0x4f, c);
+				io_FormatTextBuffer(text, (char*) HST_DATE_FORMAT_MONTH, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, b + 0x4f, c);
 				break;
 			case 0:
-				io_FormatTextBuffer(text, (char*) 0x680b60, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, a, b + 0x4f, c);
+				io_FormatTextBuffer(text, (char*) HST_DATE_FORMAT_DAY, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, a, b + 0x4f, c);
 				break;
 			}
 		}
@@ -176,7 +195,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 
 			n7 = 0x10;
 			__asm {
-				mov edi, offset g_1007ba0
+				mov edi, HST_DATE_CACHE_ADDRESS
 				mov ebx, n7
 				xor eax, eax
 				lea ecx, [edi+edi*2]
@@ -195,7 +214,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 			n7 = 0xa;
 			s8 = buf;
 			__asm {
-				mov edi, offset g_1007ba0
+				mov edi, HST_DATE_CACHE_ADDRESS
 				mov esi, s8
 				mov ebx, n7
 				lea ecx, [edi+edi*2]
@@ -215,5 +234,19 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 		return 1;
 	} while (0);
 	return 0;
+#undef HST_DATE_DIAGNOSTIC
+#undef HST_DATE_FORMAT_YEAR
+#undef HST_DATE_FORMAT_MONTH
+#undef HST_DATE_FORMAT_DAY
+#undef HST_DATE_CACHE_ADDRESS
+#if defined(REBREW_GOLDDE)
+#undef g_1052de0
+#undef hst_HistoryTextBase
+#undef txt_TextEntries
+#undef gm_ActiveTownIndex
+#undef gm_CityDisplayNames
+#endif
 }
+#if !defined(REBREW_GOLDDE)
 unsigned char _dpad_868080[5120];
+#endif

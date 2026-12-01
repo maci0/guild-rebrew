@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLDDE)
+#define FIRE_EVENT_START_SOUND (0x650d30)
+#define FIRE_EVENT_STOP_SOUND (0x650d24)
+#else
+#define FIRE_EVENT_START_SOUND (0x6a6ac0)
+#define FIRE_EVENT_STOP_SOUND (0x6a6ab4)
+#endif
+
 #include <math.h>
 
 #include "Develop/client_types.h"
@@ -18,6 +26,7 @@ void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x0056caf0 */
+/* ADDRESS: GOLDDE 0x00552af0 */
 /* Five-state job machine. State 0 queues the search request, state 1 picks
  * the nearest of the sixteen stored entity ids and stores it as the new
  * target, state 2 drops that target and reports the removal, state 3
@@ -41,7 +50,7 @@ void __cdecl he_RunFireEvent(char* a0)
 	best = 1.0e8f;
 	switch (*(int*) (a0 + 0x70)) {
 	case 0:
-		d3snd_QueueSound(-8, 0, (char*) 0x6a6ac0, -1, 100);
+		d3snd_QueueSound(-8, 0, (char*) FIRE_EVENT_START_SOUND, -1, 100);
 		*(int*) (a0 + 0x70) += 1;
 		return;
 	case 1:
@@ -117,7 +126,7 @@ void __cdecl he_RunFireEvent(char* a0)
 			rec = he_fn_Handlung();
 		}
 		if (rec == 0) {
-			d3snd_QueueSound(-8, 0, (char*) 0x6a6ab4, -1, 100);
+			d3snd_QueueSound(-8, 0, (char*) FIRE_EVENT_STOP_SOUND, -1, 100);
 			he_FreeAction(a0);
 			return;
 		}

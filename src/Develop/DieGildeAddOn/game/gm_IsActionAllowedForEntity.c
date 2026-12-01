@@ -4,10 +4,16 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char* lpGebaeudePROT;
 extern char* gm_CityEntity;
+#if defined(REBREW_GOLDDE)
+#define g_action_class_lo (*(unsigned int*) 0x618f00)
+#define g_action_class_hi (*(unsigned int*) 0x618f04)
+#else
 #define g_action_class_lo (*(unsigned int*) 0x666030)
 #define g_action_class_hi (*(unsigned int*) 0x666034)
+#endif
 
 /* ADDRESS: GOLDTL 0x005cfd00 */
+/* ADDRESS: GOLDDE 0x005b1720 */
 int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
 {
 	BUILDING_PROTOTYPE* proto;

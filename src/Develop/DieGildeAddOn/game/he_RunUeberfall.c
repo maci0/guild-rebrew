@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLDDE)
+#define UEBERFALL_MOVE_TAG (0x650d10)
+#define UEBERFALL_DOOR_TAG (0x64c290)
+#else
+#define UEBERFALL_MOVE_TAG (0x6a6aa0)
+#define UEBERFALL_DOOR_TAG (0x6a1d10)
+#endif
+
 #include <string.h>
 #include "Develop/client_types.h"
 
@@ -49,6 +57,7 @@ extern void __cdecl gm_EquipDuelist(char*, unsigned char);
 extern int __cdecl cm_EnqueueStagedPacket(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x0056b700 */
+/* ADDRESS: GOLDDE 0x00551700 */
 void __cdecl he_RunUeberfall(char* obj)
 {
 	int count;
@@ -87,7 +96,7 @@ void __cdecl he_RunUeberfall(char* obj)
 					rec = gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						he_AssignActionSlot(0, 0, *(unsigned short*) rec, obj);
-						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, (char*) 0x6a6aa0);
+						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, (char*) UEBERFALL_MOVE_TAG);
 						*(int*) (obj + 0xe4) += *(unsigned char*) (rec + 0x82);
 						count++;
 					}
@@ -141,7 +150,7 @@ void __cdecl he_RunUeberfall(char* obj)
 					rec = gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						if (ent != 0)
-							ch_StartMovement(*(int*) (rec + 4), *(int*) (ent + 1), -1, 0, 0, (char*) 0x6a6aa0);
+							ch_StartMovement(*(int*) (rec + 4), *(int*) (ent + 1), -1, 0, 0, (char*) UEBERFALL_MOVE_TAG);
 						he_AssignActionSlot(0, 0, *(unsigned short*) rec, 0);
 					}
 				}
@@ -265,7 +274,7 @@ label_56b858:
 				buf.msg[0x7c] = 1;
 				*(int*) (buf.msg + 0x38) = prev;
 				*(int*) (buf.msg + 0x34) = *(int*) ((unsigned int) *(unsigned short*) (slot + 0x27) * 0x21c + (unsigned long)&gm_EntityIdField);
-				if (door != 0 && strstr(door, (char*) 0x6a1d10) != 0)
+				if (door != 0 && strstr(door, (char*) UEBERFALL_DOOR_TAG) != 0)
 					buf.msg[0x7c] |= 8;
 				for (i = 0; i < 0x10; i++) {
 					*(int*) (buf.msg + 0xc0 + i * 4) = -1;

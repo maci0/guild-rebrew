@@ -56,7 +56,24 @@ typedef struct TreeRec {
 	int f12;			/* +12 */
 } TreeRec;
 
+/* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
+#if defined(REBREW_GOLDDE)
+#define d2_FileObjTable (*(char**)0x71b820)
+#define d2_CurrentWindowId (*(int*)0x71b834)
+#define d2_DialogButtonAction (*(int*)0xfb66d4)
+#define d2_Controls (*(char**)0xfbb300)
+#define io_RightButtonReleased (*(int*)0x14737e0)
+#define d2_DialogCloseRequested (*(int*)0x71d770)
+#define d2_CurrentElementId (*(int*)0x627b78)
+#define gm_EntitySlotTable ((char*)0x79cd40)
+#define d2_WindowMetricsView ((s_1015f4c*)0xfbb3ac)
+#define TREE_ADDRESS(tl, de) (de)
+#else
+#define TREE_ADDRESS(tl, de) (tl)
+#endif
+
 /* ADDRESS: GOLDTL 0x005d0660 */
+/* ADDRESS: GOLDDE 0x005b1ec0 */
 void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, unsigned int a3)
 {
 	char buf[768];
@@ -89,7 +106,7 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 	if (!ent) {
 		return;
 	}
-	win = (int) d2_LoadForm(0, 0, (char*) 0x6acab0);
+	win = (int) d2_LoadForm(0, 0, (char*) TREE_ADDRESS(0x6acab0, 0x6565b8));
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 2);
@@ -519,7 +536,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) (p + 4)]) + 0x5c) =
 						    ((a1 & 1) && !(a1 & 0xc)) ||
 						    (a1 & 0x10) ? 1 : 0;
-						io_FormatTextBuffer(buf + 0x100, 0x6ac96c,
+						io_FormatTextBuffer(buf + 0x100, TREE_ADDRESS(0x6ac96c, 0x6564b4),
 						    *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -540,7 +557,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 						}
 						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) (p + 4)]) + 0x5c) =
 						    (a1 & 0xc) ? 0 : 1;
-						io_FormatTextBuffer(buf, 0x6ac96c,
+						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4),
 						    *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -565,7 +582,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 						    *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 (*(short*) p & 0xffff)]) + 0xa) > 0xa)
 						    ? 1 : 0;
-						io_FormatTextBuffer(buf + 0x200, 0x6ac96c,
+						io_FormatTextBuffer(buf + 0x200, TREE_ADDRESS(0x6ac96c, 0x6564b4),
 						    *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -639,10 +656,23 @@ id]) + 0x18c), d2_CurrentWindowId);
 				count = 1;
 			}
 		}
-		if (!main_RunFrameLoop((void*) 0x5d0660, a3)) {
+		if (!main_RunFrameLoop((void*) TREE_ADDRESS(0x5d0660, 0x5b1ec0), a3)) {
 			break;
 		}
 	}
 	d2_DestroyForm(win);
 	d2_DispatchTutorialInput(6, 0, 1, 0);
 }
+
+#undef TREE_ADDRESS
+#if defined(REBREW_GOLDDE)
+#undef d2_FileObjTable
+#undef d2_CurrentWindowId
+#undef d2_DialogButtonAction
+#undef d2_Controls
+#undef io_RightButtonReleased
+#undef d2_DialogCloseRequested
+#undef d2_CurrentElementId
+#undef gm_EntitySlotTable
+#undef d2_WindowMetricsView
+#endif

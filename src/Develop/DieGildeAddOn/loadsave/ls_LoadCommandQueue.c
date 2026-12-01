@@ -22,6 +22,23 @@ extern unsigned int g_aed204;
 
 int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 
+/* Gold pool and save trailer addresses verified at 0x00520340. */
+#if defined(REBREW_GOLD)
+#define g_9bade0 ((char*) 0x9367e0)
+#define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa69140)
+#define cm_CommandStatusQueue ((COMMAND_STATUS_SLOT*) 0xf31160)
+#define cm_CommandQueueHead (*(char**) 0xa68d24)
+#define g_aed200 (*(char**) 0xa68c00)
+#define ls_SaveVersion (*(int*) 0x623658)
+#define g_1005760 (*(int*) 0xf81160)
+#define g_1005768 (*(int*) 0xf81168)
+#define g_100581c (*(unsigned int*) 0xf8121c)
+#define g_aed204 (*(unsigned int*) 0xa68c04)
+#define LS_COMMAND_TRAILER 0x60bd68
+#else
+#define LS_COMMAND_TRAILER 0x68a9d0
+#endif
+
 /* Loads the 0x99-byte node pool at 0x9bade0 and the parallel cell table at
  * 0xfb5760 from a save stream, turning the stored link indices back into
  * absolute addresses. */
@@ -113,12 +130,12 @@ read_failed: return 0;
 	if (!ls_ReadVfsDataChecked(&g_aed204, 4, 1, fp)) {
 		return 0;
 	}
-	*(int*) 0x68a9d0 = 0;
-	if (!ls_ReadVfsDataChecked((void*) 0x68a9d0, 4, 1, fp)) {
+	*(int*) LS_COMMAND_TRAILER = 0;
+	if (!ls_ReadVfsDataChecked((void*) LS_COMMAND_TRAILER, 4, 1, fp)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) 0x68a9d4, 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked((void*) (LS_COMMAND_TRAILER + 4), 4, 1, fp)) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked((void*) 0x68a9d8, 4, 1, fp) != 0;
+	return ls_ReadVfsDataChecked((void*) (LS_COMMAND_TRAILER + 8), 4, 1, fp) != 0;
 }

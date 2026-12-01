@@ -90,6 +90,34 @@ int __cdecl gm_RandomMod(int);
 int __cdecl __isctype(int, int);
 int sprintf(char*, const char*, ...);
 
+/* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
+#if defined(REBREW_GOLDDE)
+#define g_1052de0 (*(int*)0xff7ce0)
+#define txt_TextEntries ((char **)0x144a280)
+#define g_11bb000 ((int*)0x115ff20)
+#define g_14a5400 ((char **)0x144a360)
+#define g_14a540c ((char **)0x144a36c)
+#define g_14a5418 ((char **)0x144a378)
+#define g_14a5450 ((char **)0x144a3b0)
+#define d2_ObjektNameTable ((char **)0x144c920)
+#define g_6b25b0 (*(int*)0x65c0b0)
+#define g_6b23a4 (*(int*)0x65bea4)
+#define txt_EntryCount (*(int*)0x6612b8)
+#define g_6a22d8 ((char*)0x64c824)
+#define g_68b3f8 ((char*)0x635a48)
+#define g_6a2308 ((char*)0x64c854)
+#define g_6a2310 ((char*)0x64c85c)
+#define g_6a2318 ((char*)0x64c864)
+#define g_6a2348 ((char*)0x64c894)
+#define g_6a2354 ((char*)0x64c8a0)
+#define g_699a68 ((char*)0x643fe8)
+#define gm_ActiveTownIndex ((char*)0x71d095)
+#define IO_FORMAT_ENTITY_BASE 0x810154
+#else
+#define IO_FORMAT_ENTITY_BASE 0x8680b4
+#endif
+
+/* ADDRESS: GOLDDE 0x00505970 */
 void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 {
 	char num[0x14];
@@ -402,7 +430,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cursor += 4;
 			res = *(int*) (cursor - 4);
 			res = (int) io_SelectDelimitedString(
-				d2_ObjektNameTable[*(unsigned short*) (0x8680b4 + res * 189 * 4) * 2],
+				d2_ObjektNameTable[*(unsigned short*) (IO_FORMAT_ENTITY_BASE + res * 189 * 4) * 2],
 				1, 8);
 			strcpy(text.tmp, (char*) res);
 			cp_src = text.tmp;
@@ -725,3 +753,27 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 done:
 	strcpy(output, text.buf);
 }
+
+#undef IO_FORMAT_ENTITY_BASE
+#if defined(REBREW_GOLDDE)
+#undef g_1052de0
+#undef txt_TextEntries
+#undef g_11bb000
+#undef g_14a5400
+#undef g_14a540c
+#undef g_14a5418
+#undef g_14a5450
+#undef d2_ObjektNameTable
+#undef g_6b25b0
+#undef g_6b23a4
+#undef txt_EntryCount
+#undef g_6a22d8
+#undef g_68b3f8
+#undef g_6a2308
+#undef g_6a2310
+#undef g_6a2318
+#undef g_6a2348
+#undef g_6a2354
+#undef g_699a68
+#undef gm_ActiveTownIndex
+#endif

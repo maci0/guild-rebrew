@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLDDE)
+#define HAUSBRAND_PLAYER_SCAN_END (0x8022c4)
+#define HAUSBRAND_CURRENT_TIME (0x79cca0)
+#else
+#define HAUSBRAND_PLAYER_SCAN_END (0x85a224)
+#define HAUSBRAND_CURRENT_TIME (0x7f4c00)
+#endif
+
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern volatile int tb_TimerTicks;
@@ -55,6 +63,7 @@ void __cdecl cm_RequestChangePlayerHe(int, int, int);
 void __cdecl cm_RequestPlayAnimation(int, char *, int);
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
+/* ADDRESS: GOLDDE 0x00552fc0 */
 void __cdecl he_RunHausbrand(char *action)
 {
 	char *e;
@@ -183,7 +192,7 @@ inc_step:
 						q++;
 					}
 					h += 0x21c;
-				} while ((int)h < 0x85a224);
+				} while ((int)h < HAUSBRAND_PLAYER_SCAN_END);
 			}
 		}
 		if (*(unsigned char *)(action + 0xb4) >= 3)
@@ -202,7 +211,7 @@ inc_step:
 
 				f = 1.0f;
 				p = (int *)(action + 0x60);
-				tmp = (float)gm_CalcWorkMinutesBetween(p, (int *)0x7f4c00) * (1.0f / 6.0f);
+				tmp = (float)gm_CalcWorkMinutesBetween(p, (int *)HAUSBRAND_CURRENT_TIME) * (1.0f / 6.0f);
 				n = (int)(tmp + tmp);
 				if (d3_RainEffect != 0) {
 					dtmp = *(int *)d3_RainEffect * 0.002;
