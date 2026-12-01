@@ -25,6 +25,20 @@ Baseline 2026-11-27 (upstream a66112fe): 4,141 twins bound, 3,126 byte-identical
 38.3 % of German `.text`. Of the English-matched twins 3,125 of 3,509 match; 364 NEAR_MATCHING and 20 STUB are
 German-specific work. The 505 SIZE_MISMATCH are unfinished in English too.
 
+## Reviewing additional twins and inventory extents
+
+```sh
+mkdir -p .scratch
+sed '1s/^en_va,de_va/source_va,destination_va/' docs/de/map-en-de.csv > .scratch/client-pair-anchors.csv
+uv run --frozen rebrew source import-related --from Europa1400Gold_TL.exe \
+  --target GildeGold_TL.exe --pair-evidence --pair-anchors .scratch/client-pair-anchors.csv --json
+uv run --frozen rebrew binary preview-extents --target GildeGold_TL.exe --json
+```
+
+Use the server targets and their map for the DLLs. Pair scores and caller
+references are review evidence. Use the ordinary digest-guarded
+`binary repair-extents` for accepted inventory changes.
+
 ## Moving the German work onto a new upstream main
 
 Upstream (maci0/guild-rebrew) moves, merges and renames source files often, so a literal

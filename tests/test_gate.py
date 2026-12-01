@@ -114,14 +114,13 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
     assert "no per-file toolchain pins" not in result.stdout
 
 
-@pytest.mark.parametrize("failure", [None, "build", "verify-command", "verify-report", "pin-input"])
+@pytest.mark.parametrize("failure", [None, "build", "verify-command", "verify-report", "pin-input", "wine"])
 def test_gate_entry_point_propagates_failures(
     tmp_path: Path, monkeypatch, failure: str | None
 ) -> None:
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     shutil.copyfile(GATE, scripts / "gate.sh")
-    (scripts / "wine_load_check.sh").write_text("echo 'wine fixture OK'\n")
     (scripts / "verify_objective.py").write_text("print('objective fixture OK')\n")
     reference = tmp_path / "original/Server/server.dll"
     reference.parent.mkdir(parents=True)
@@ -164,6 +163,7 @@ def test_gate_entry_point_propagates_failures(
     for name, body in {
         "rebrew": """case "$1 $2" in
 'build check') exit 0 ;;
+'build wine-load') test "$3 $4 $5" = 'build/server.dll Init Exit' && test "$FAIL_STAGE" != wine ;;
 'lint --json') cat reports/lint.json ;;
 'verify --no-cache') cat reports/verify.json; test "$FAIL_STAGE" != verify-command ;;
 'toolchain detect') echo '{"codegen":"plain","aligned":true}' ;;

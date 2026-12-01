@@ -2,7 +2,7 @@
 
 usage: uv run --frozen python scripts/de_global_align.py > docs/de/map-en-de-global.csv
 
-Unlike de_gap_align.py this ignores link order: every unbound German inventory row (game code,
+This search ignores link order: every unbound German inventory row (game code,
 below the external range) is compared with every English GOLDTL function row that has a C
 definition and no German binding, by capstone mnemonic similarity (size ratio 0.8..1.25). A pair is
 kept when its score is >= 0.9 and at least 0.05 above the next candidate on both sides, so

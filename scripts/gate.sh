@@ -121,7 +121,7 @@ fi
 # Load the DLL and resolve Init/Exit. Missing Wine or the cross-compiler fails
 # this check; successful linking alone does not establish that the DLL loads.
 echo "== wine load + exports"
-if bash scripts/wine_load_check.sh build/server.dll > .scratch/gate-wine.log 2>&1; then
+if WINEPREFIX="${WINEPREFIX:-$HOME/.wine-rebrew}" rebrew build wine-load build/server.dll Init Exit > .scratch/gate-wine.log 2>&1; then
     tail -1 .scratch/gate-wine.log
 else
     echo "REGRESSION: wine load check failed --"

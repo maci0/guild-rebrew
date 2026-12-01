@@ -19,6 +19,15 @@ needed for normal reconstruction.
 | Organize source/link order | `source organize`, `build anchors`, `build link-order` |
 | Check library origin/providers | `library inspect`, `library match`, `library review-native`, `library adopt` |
 | Reproduce vendor sources | `library vendor` |
+| Review global and callback rewrites | `source check-symbol-rewrites --base HEAD --file FILE` |
+| Replace evidenced code addresses and import calls | `source symbolize FILE --kind code\|imports --dry-run` |
+| Preview raw strings | `source inline-strings --raw-addresses --files FILE --json` |
+| Review related-target pairs | `source import-related --from TARGET --pair-evidence` |
+| Preview extents from byte verdicts | `binary preview-extents` |
+| Compare translation-unit objects | `build compare-objects OLD NEW` |
+| Report successful link-map providers | `build link-providers MAP` |
+| Load a trusted DLL and resolve its exports | `build wine-load DLL Init Exit` |
+| Render status SVGs | `coverage progress-svg STATUS.json` |
 
 Read the command's help before composing flags. Preview guarded writes and use
 the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair rules.
@@ -29,11 +38,8 @@ the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair
 | --- | --- |
 | `scripts/gate.sh` | Server acceptance checks |
 | `scripts/verify_objective.py` | Independent server file equality and PE checks |
-| `scripts/wine_load_check.sh` | Load the server DLL and resolve Init/Exit |
 | `scripts/gen_import_includes.py` | Native import retention/order recipe |
-| `scripts/progress_svg.py` | Graphics from a canonical status report |
 | `scripts/gen_library_headers.py` | Rewrite `src/library_*.h` as lists of their LIBRARY rows; run after `library adopt` or `source rehome` |
-| `stubs/linked_manifest.py` | Scaffold attribution from a successful link map |
 
 Layout generators do not establish original storage owners.
 `scripts/gen_text_lead.py` is disabled by default and is not a reconstruction
