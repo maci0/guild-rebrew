@@ -10,7 +10,19 @@ void __cdecl sb_StopVoice(char*, int);
 void __cdecl m_FreeTracked(void*);
 int __cdecl fcn_0064d41a(char*, char*, ...);
 
+#if defined(REBREW_GOLDDE)
+#include <stdio.h>
+#define sb_WaveDriver (*(int*)0x0066109c)
+#define MemUsed (*(int*)0x00661094)
+#define sb_BankListHead (*(char**)0x00661098)
+#define g_14cbae0 ((char*)0x014709e0)
+#define g_678f70 ((char*)0x00623d88)
+#define g_678f28 ((char*)0x00623d40)
+#define fcn_0064d41a sprintf
+#endif
+
 /* ADDRESS: GOLDTL 0x004230e0 */
+/* ADDRESS: GOLDDE 0x0041fe90 */
 int __cdecl sb_ReleaseSampleBank(char* a0)
 {
 	int r;

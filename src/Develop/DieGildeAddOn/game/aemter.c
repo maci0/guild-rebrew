@@ -3135,6 +3135,13 @@ int __cdecl amt_GetGroupVacancyFlags(int group)
 /* ADDRESS: GOLDDE 0x004d6580 */
 unsigned int __cdecl amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 {
+#if defined(REBREW_GOLDDE)
+#define OFFICE_ENTITY_SCAN_START 0x79cd42
+#define OFFICE_ENTITY_SCAN_END 0x802142
+#else
+#define OFFICE_ENTITY_SCAN_START 0x7f4ca2
+#define OFFICE_ENTITY_SCAN_END 0x85a0a2
+#endif
 	EVT_ARG args[6];
 	int flag;
 	int n;
@@ -3168,8 +3175,8 @@ unsigned int __cdecl amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 			if (args[i].n <= 0) {
 				continue;
 			}
-			p = (char*) 0x7f4ca2;
-			while ((int) p < 0x85a0a2) {
+			p = (char*) OFFICE_ENTITY_SCAN_START;
+			while ((int) p < OFFICE_ENTITY_SCAN_END) {
 				if ((char) p[0x166] == (char) args[i].c8) {
 					flag = flag | 1;
 					if ((*p == 6 || *p == 7) && p[0x1af] == 0) {
@@ -3197,6 +3204,8 @@ done:
 		}
 	}
 	return (flag & 2) >> 1;
+#undef OFFICE_ENTITY_SCAN_START
+#undef OFFICE_ENTITY_SCAN_END
 }
 #endif
 

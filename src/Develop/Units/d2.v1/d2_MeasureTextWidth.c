@@ -1,3 +1,8 @@
+#if defined(REBREW_GOLDDE)
+#define MEASURE_TRACKING (*(int*) 0x627b8c)
+#else
+#define MEASURE_TRACKING (*(int*) 0x67d384)
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
@@ -25,10 +30,10 @@ int __cdecl d2_MeasureTextWidth(char* inputText, int fontId)
 			if (i != 0 && inputText[i - 1] != ' ')
 				total -= *(unsigned short*) (entry + 0x11);
 			if (c != ' ')
-				total += *(unsigned short*) (entry + 0x15) + *(int*) 0x67d384;
+				total += *(unsigned short*) (entry + 0x15) + MEASURE_TRACKING;
 			else
-				total += *(unsigned short*) (entry + 0x15) + g_67d380 + *(int*) 0x67d384;
+				total += *(unsigned short*) (entry + 0x15) + g_67d380 + MEASURE_TRACKING;
 		}
 	}
-	return *(int*) 0x67d384 + total;
+	return MEASURE_TRACKING + total;
 }

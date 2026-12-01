@@ -10,6 +10,7 @@ int __cdecl d3_GetContextIndex(int object);
 #pragma intrinsic(memcmp, memcpy, memset, strcmp, strcpy, strlen, abs, labs, fabs)
 #pragma auto_inline(off)
 /* ADDRESS: GOLDTL 0x00404dc0 */
+/* ADDRESS: GOLDDE 0x004041d0 */
 char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
 {
     D3_ANIMATION_OPTIONS opt;
@@ -46,7 +47,11 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
         if (d3_GetContextIndex(*(int*) (obj + 0x88)) == 0) {
             *(int*) (anim + 0x3c) = -1;
         } else {
+#if defined(REBREW_GOLDDE)
+            int frame = *(int*) 0x620290;
+#else
             int frame = gv_00675318;
+#endif
             *(int*) (anim + 0x3c) = frame;
         }
     }

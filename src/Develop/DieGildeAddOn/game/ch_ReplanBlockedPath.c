@@ -17,7 +17,32 @@ int __cdecl d3_GridPointToWorld();
 char __cdecl d3sm_3D2SuperMap();
 int __cdecl fcn_0064d228();
 
+#if defined(REBREW_GOLDDE)
+#define g_6b5c5c (*(void**)0x0065ef7c)
+#define d3_ActiveScene (*(int*)0x00624f50)
+#define d3_CurrentFloor (*(char**)0x00661620)
+#define g_662914 (*(float*)0x00615834)
+#define g_6628cc (*(float*)0x006157ec)
+#define flt_1_0 (*(float*)0x006157c0)
+#define CH_PATH_CONTEXT 0x00fe81c0
+#define CH_PATH_RESULT 0x01475b20
+#define CH_PATH_STORAGE 0x01474b20
+#define CH_PATH_ALLOCATION_NAME 0x00620a40
+#define CH_PATH_OFFSET_X 0x0065ef58
+#define CH_PATH_OFFSET_Y 0x0065ef5c
+#define CH_PATH_OFFSET_Z 0x0065ef60
+#else
+#define CH_PATH_CONTEXT 0x010432c0
+#define CH_PATH_RESULT 0x014d0c20
+#define CH_PATH_STORAGE 0x014cfc20
+#define CH_PATH_ALLOCATION_NAME 0x00675ac8
+#define CH_PATH_OFFSET_X 0x006b5c38
+#define CH_PATH_OFFSET_Y 0x006b5c3c
+#define CH_PATH_OFFSET_Z 0x006b5c40
+#endif
+
 /* ADDRESS: GOLDTL 0x00408540 */
+/* ADDRESS: GOLDDE 0x004076e0 */
 int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2)
 {
   float *v1;
@@ -293,7 +318,7 @@ label_40892d:
       }
       v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + v27 * 2);
       v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v27 * 2);
-      if ((*(int *)(a0 + 0x88) == 0x10432c0) || (v27 = 2, d3_CurrentFloor))
+      if ((*(int *)(a0 + 0x88) == CH_PATH_CONTEXT) || (v27 = 2, d3_CurrentFloor))
         v27 = 5;
       v4 = ch_FindWalkableCell(v35,*(int *)(a0 + 0x34) + 0x4c,v28 + 0x144,v23,v22,&v14,&v26,v36 * v27,*(unsigned int *)(v28 + 0x160) | 1);
       v13 = v35;
@@ -303,10 +328,10 @@ label_40892d:
       }
       v23 = v14;
       v22 = v26;
-      (*(int *)0x14d0c28) = 0x14cfc20;
-      (*(int *)0x14d0c24) = 0x200;
+      (*(int *)(CH_PATH_RESULT + 8)) = CH_PATH_STORAGE;
+      (*(int *)(CH_PATH_RESULT + 4)) = 0x200;
       if (*(int *)(*(int *)(v35 + 0x24) + (int)(*(int *)(v35 + 0x20) * v15 + (int)v24) * 0x1c) == 0xd) { 
-        if ((*(int *)(a0 + 0x88) == 0x10432c0) || (v27 = 2, d3_CurrentFloor))
+        if ((*(int *)(a0 + 0x88) == CH_PATH_CONTEXT) || (v27 = 2, d3_CurrentFloor))
           v27 = 5;
         v4 = ch_FindWalkableCell(v35,*(int *)(a0 + 0x34) + 0x4c,v28 + 0x144,v24,v15,&v14,&v26,v36 * v27,*(unsigned int *)(v28 + 0x160) | 1);
         if (v4) { 
@@ -323,8 +348,8 @@ label_40892d:
         v8 = v15;
         v14 = v24;
       }
-      v5 = FindPath(0x14d0c20,v13,v14,v8,v23,v22,*(unsigned char *)(a0 + 0x240));
-      v27 = (*(int *)0x14d0c20);
+      v5 = FindPath(CH_PATH_RESULT,v13,v14,v8,v23,v22,*(unsigned char *)(a0 + 0x240));
+      v27 = (*(int *)CH_PATH_RESULT);
       if (v5 == -1) {
         ch_RestoreGridRegion(v13);
         return -1;
@@ -333,9 +358,9 @@ label_40892d:
         fcn_0041ddd0(*(int *)(v28 + 0xf4));
         *(unsigned int *)(v28 + 0xf4) = 0;
       }
-      v34 = fcn_0041db70((v27 + v10) * 2,(char *)0x675ac8);
+      v34 = fcn_0041db70((v27 + v10) * 2,(char *)CH_PATH_ALLOCATION_NAME);
       *(unsigned int *)(v28 + 0xf4) = v34;
-      v16 = ch_DownsamplePath(a0,0x14d0c20,v34,v13);
+      v16 = ch_DownsamplePath(a0,CH_PATH_RESULT,v34,v13);
       v27 = 0;
       if (1 <= v10) {
         v6 = v16 * 2;
@@ -356,9 +381,9 @@ label_40892d:
       v18 = v13;
       d3_GridPointToWorld(v13,v23,v22,v1);
       v27 = *(int *)(v28 + 0xf0);
-      *v1 = (*(float *)0x6b5c38) + *v1;
-      *(float *)(v28 + 0x128) = (*(float *)0x6b5c3c) + *(float *)(v28 + 0x128);
-      *(float *)(v28 + 300) = (*(float *)0x6b5c40) + *(float *)(v28 + 300);
+      *v1 = (*(float *)CH_PATH_OFFSET_X) + *v1;
+      *(float *)(v28 + 0x128) = (*(float *)CH_PATH_OFFSET_Y) + *(float *)(v28 + 0x128);
+      *(float *)(v28 + 300) = (*(float *)CH_PATH_OFFSET_Z) + *(float *)(v28 + 300);
       if (((2 <= v27) && (v6 = *(int *)(v28 + 0xf4), *(char *)(v6 + -2 + v27 * 2) == *(char *)(v6 + -4 + v27 * 2))) && (*(char *)(v6 + -1 + v27 * 2) == *(char *)(v6 + -3 + v27 * 2)))
         *(int *)(v28 + 0xf0) = v27 + -1;
       ch_RestoreGridRegion(v13);

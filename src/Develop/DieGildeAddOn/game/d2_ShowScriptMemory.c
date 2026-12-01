@@ -22,7 +22,7 @@ extern char s_6ab610[];
 int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl evt_CountActiveScripts(void);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl d2_UpdateWindowDrag(char*);
@@ -45,20 +45,20 @@ void __cdecl d2_ShowScriptMemory(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_CurrentWindowId = h;
-		io_AppendText((int) "$C");
-		io_AppendText((int) s_6ab6b8, evt_CountActiveScripts());
-		io_AppendText((int) s_6ab67c);
-		io_AppendText((int) s_6ab63c);
+		io_AppendText((char*) "$C");
+		io_AppendText((char*) s_6ab6b8, evt_CountActiveScripts());
+		io_AppendText((char*) s_6ab67c);
+		io_AppendText((char*) s_6ab63c);
 		total = 0;
 		for (i = 0; i < 128; i++) {
 			e = evt_ScriptSlots + i * 0xc98;
 			if ((e[0] != 0 && *(int*) (e + 0x100) != -1) || (e[0x124] & 1)) {
 				sprintf(buf, s_6ab624, *(int*) (e + 0x100), e, *(int*) (e + 0x110), *(int*) (e + 0x114), evt_CalcScriptMemSize(e));
-				io_AppendText((int) buf);
+				io_AppendText((char*) buf);
 				total += evt_CalcScriptMemSize(e);
 			}
 		}
-		io_AppendText((int) s_6ab610, total);
+		io_AppendText((char*) s_6ab610, total);
 		d2_UpdateWindowDrag((char*)w);
 	}
 	d2_CloseWindow(h);

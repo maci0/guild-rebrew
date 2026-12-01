@@ -3665,8 +3665,17 @@
   },
   {
     "va": 4345648,
-    "size": 192,
-    "name": "fcn.00424f30"
+    "size": 96,
+    "name": "fcn.00424f30",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 96,
+        "reason": "German 0x424f30 returns at 0x424f8e (ret) with one NOP at 0x424f8f; the next inventory entry 0x424f90 (96 bytes) starts the following function, so the stored 192-byte extent overlapped it. 96 bytes as the neighbours count their trailing padding. Found by lane 180 (no-source pass); first body is the twin of TL 0x42a6a0 msx_ReleaseSampleHandle.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-01T05:34:30.600111+00:00"
+      }
+    ]
   },
   {
     "va": 4345744,

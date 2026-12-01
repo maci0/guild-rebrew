@@ -9,8 +9,14 @@ char* __cdecl strncpy(char* d, const char* s, unsigned int n);
 void __cdecl d3_CreateTextureSurface(char* a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
+/* ADDRESS: GOLDDE 0x00452080 */
 int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps)
 {
+#if defined(REBREW_GOLDDE)
+#define CREATE_TEXTURE_COUNT (*(int*) 0xfe5a04)
+#else
+#define CREATE_TEXTURE_COUNT g_10405c4
+#endif
 	int* p;
 	int n;
 	unsigned char b;
@@ -56,7 +62,8 @@ int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, 
 	b = (unsigned char) ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
 	((unsigned char*) p)[0x56] = (unsigned char) (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
 	((unsigned char*) p)[0x54] = (unsigned char) ((((((noMipmaps == 0) << 2) ^ b) & 4) ^ b));
-	g_10405c4++;
+	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
 	return p;
+#undef CREATE_TEXTURE_COUNT
 }

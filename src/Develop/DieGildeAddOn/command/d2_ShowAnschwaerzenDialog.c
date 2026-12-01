@@ -28,7 +28,7 @@ int __cdecl d2_LoadForm(int, int, void*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
+int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl cm_SendCopyEntityData(char* msg);
@@ -86,7 +86,7 @@ void __cdecl d2_ShowAnschwaerzenDialog(int selected_obj)
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);
-	text_idx = io_AppendText(0x1761, crime_count, (crime_count != 1) + 0x1752, *judge, *accused);
+	text_idx = io_AppendText((char*) 0x1761, crime_count, (crime_count != 1) + 0x1752, *judge, *accused);
 	confirm_btn = d2_GetWindowListItem(dlg, 1, text_idx);
 	cancel_btn = d2_GetWindowListItem(dlg, 1, text_idx + 1);
 	d2_DialogButtonAction = -1;

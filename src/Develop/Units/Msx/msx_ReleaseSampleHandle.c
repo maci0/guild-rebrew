@@ -9,6 +9,7 @@ extern g_6623bc_f imp_AIL_release_sample_handle;
 int __cdecl msx_FindSampleDriverIndex(int);
 int __cdecl msx_FindSampleHandleIndex(int);
 
+/* ADDRESS: GOLDDE 0x00424f30 */
 int __cdecl msx_ReleaseSampleHandle(int handle)
 {
 	int r = 0;

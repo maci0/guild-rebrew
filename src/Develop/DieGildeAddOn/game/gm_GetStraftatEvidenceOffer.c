@@ -1,3 +1,10 @@
+#if defined(REBREW_GOLDDE)
+#define EVIDENCE_KIND_FIELD 0x94b8dc
+#define EVIDENCE_ENTITY_FIELD 0x94b8d6
+#else
+#define EVIDENCE_KIND_FIELD 0x9a381c
+#define EVIDENCE_ENTITY_FIELD 0x9a3816
+#endif
 int __cdecl FindStraftatIndexById(int a);
 int __cdecl gm_GetLawEntry(int idx, void* dst);
 char* __cdecl gm_LookupEntityRecordById(int a1);
@@ -18,10 +25,10 @@ int __cdecl gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, sho
 	if (id != -1) {
 		idx = FindStraftatIndexById(id);
 		if (idx != -1) {
-			if (gm_GetLawEntry(*(unsigned char*) (0x9a381c + idx * 0x2d), rec) != 0) {
+			if (gm_GetLawEntry(*(unsigned char*) (EVIDENCE_KIND_FIELD + idx * 0x2d), rec) != 0) {
 				sum = rec[3];
 				if (sum != 0) {
-					o = gm_LookupEntityRecordById(*(int*) (0x9a3816 + idx * 0x2d));
+					o = gm_LookupEntityRecordById(*(int*) (EVIDENCE_ENTITY_FIELD + idx * 0x2d));
 					if (o != 0) {
 						*outEntityId = *(short*) o;
 						extra = amt_GetEffectiveRoleLevel(*(unsigned short*) o, 1);

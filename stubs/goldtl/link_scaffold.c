@@ -19,7 +19,6 @@ int __cdecl amt_UpdateEntityLinks(void) { return 0; }
 int __cdecl amt_ValidateAndAssignOffice(void) { return 0; }
 int __cdecl amt_ValidateCommand(void) { return 0; }
 int __cdecl crt_toupper(void) { return 0; }
-int __cdecl fcn_00403870(void) { return 0; }
 int __cdecl fcn_004047a0(void) { return 0; }
 int __cdecl fcn_0041db70(void) { return 0; }
 int __cdecl fcn_0041ddd0(void) { return 0; }
@@ -42,7 +41,6 @@ int __cdecl fcn_00464460(void) { return 0; }
 int __cdecl fcn_0046fac0(void) { return 0; }
 int __cdecl fcn_00472380(void) { return 0; }
 int __cdecl fcn_00476850(void) { return 0; }
-int __cdecl fcn_00478cb0(void) { return 0; }
 int __cdecl fcn_0047d220(void) { return 0; }
 int __cdecl fcn_004bb6c0(void) { return 0; }
 int __cdecl fcn_004c6230(void) { return 0; }
@@ -71,7 +69,6 @@ int __cdecl fcn_00575460(void) { return 0; }
 int __cdecl fcn_00575700(void) { return 0; }
 int __cdecl fcn_00591990(void) { return 0; }
 int __cdecl fcn_005a8690(void) { return 0; }
-int __cdecl fcn_005cff10(void) { return 0; }
 int __stdcall fcn_005eb250(int a0, int a1, int a2) { return 0; }
 int __stdcall fcn_005eb970(int a0, int a1, int a2) { return 0; }
 int __stdcall fcn_005ebea2(int a0, int a1, int a2) { return 0; }

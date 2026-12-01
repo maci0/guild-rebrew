@@ -6,6 +6,14 @@
 #define STEP_Z (*(int*) 0xfc2dd0)
 #define CUR_X (*(int*) 0xfc5334)
 #define CUR_Z (*(int*) 0xfc2de8)
+#elif defined(REBREW_GOLDDE)
+#define ARR_X ((int*) 0xfe7f30)
+#define ARR_Y ((int*) 0xfe7f40)
+#define ARR_Z ((int*) 0xfe78f0)
+#define STEP_X (*(int*) 0xfe791c)
+#define STEP_Z (*(int*) 0xfe790c)
+#define CUR_X (*(int*) 0xfe8190)
+#define CUR_Z (*(int*) 0xfe7920)
 #else
 extern int g_1043030[];
 extern int g_1043040[];
@@ -25,6 +33,7 @@ extern int g_1043290;
 
 /* ADDRESS: GOLD 0x00459e40 */
 /* ADDRESS: GOLDTL 0x00456400 */
+/* ADDRESS: GOLDDE 0x0044bbc0 */
 void __cdecl d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
 	int y0;
