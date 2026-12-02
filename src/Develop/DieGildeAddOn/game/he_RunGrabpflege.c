@@ -1,5 +1,5 @@
-extern char g_662a3c[];
-extern char g_6628bc[];
+extern float g_662a3c;
+extern float g_6628bc;
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

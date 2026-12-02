@@ -1,8 +1,8 @@
 extern char g_85a0a2[];
 extern char str_empty[];
-extern char g_774950[];
+extern int g_774950;
 extern char gm_SlotTableKindView[];
-extern char nt_ClientSocket[];
+extern int nt_ClientSocket;
 /* Round-begin HUD refresh: walks the entity slot table and attaches the role,
  * action, office and building icons of each visible entity. */
 

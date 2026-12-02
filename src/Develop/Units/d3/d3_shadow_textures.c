@@ -30,17 +30,7 @@ extern char g_67bcb0[];
 
 void __cdecl d3_ReleaseTexture(int);
 int __cdecl d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
-typedef struct
-{
-	int f00;
-	int f04;
-	unsigned int stamp;
-	unsigned int key;
-	char b;
-	char pad11[0x14 - 0x11];
-} D3_SHADOW_TEX_CACHE_SLOT;
-
-extern D3_SHADOW_TEX_CACHE_SLOT* g_6b89b4;
+#include "d3_shadow_textures.h"
 extern unsigned int g_6b89a8;
 extern unsigned int g_6b89ac;
 

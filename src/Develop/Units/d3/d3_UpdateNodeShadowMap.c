@@ -1,10 +1,10 @@
 extern char g_662da0[];
-extern char g_10405fc[];
+extern unsigned int g_10405fc;
 extern char g_10405f8[];
 extern char g_1040601[];
-extern char g_104061c[];
+extern unsigned int g_104061c;
 extern char dbl_0_0[];
-extern char g_6b8008[];
+extern int g_6b8008;
 extern char d3_UnitAxisVectors[];
 typedef struct D3_SHADOW_MAP_ITEM D3_SHADOW_MAP_ITEM;
 typedef struct D3_SHADOW_MAP_MASTER D3_SHADOW_MAP_MASTER;

@@ -1,6 +1,6 @@
 extern char gm_MarketStockTable[];
-extern char g_662908[];
-extern char g_6628f0[];
+extern double g_662908;
+extern double g_6628f0;
 extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"

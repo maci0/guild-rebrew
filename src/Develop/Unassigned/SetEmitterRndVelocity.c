@@ -1,6 +1,6 @@
 extern char g_6b7e98[];
 extern char g_676b38[];
-extern char flt_0_01[];
+extern float flt_0_01;
 int __cdecl fcn_0041dd90(void*);
 void __cdecl evt_LogScriptError(void*, int, char*);
 

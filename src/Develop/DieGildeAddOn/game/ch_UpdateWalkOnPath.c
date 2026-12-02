@@ -2,16 +2,16 @@ extern char d3_Universes[];
 extern char g_6b5c24[];
 extern char g_662928[];
 extern char d3_ActiveScene[];
-extern char g_66293c[];
-extern char g_662938[];
-extern char dbl_3_0[];
-extern char g_662914[];
-extern char g_662918[];
+extern float g_66293c;
+extern float g_662938;
+extern double dbl_3_0;
+extern float g_662914;
+extern float g_662918;
 extern char ch_SceneDebugSwitch[];
-extern char g_6b5c38[];
-extern char g_66292c[];
-extern char g_662924[];
-extern char g_662920[];
+extern float g_6b5c38[3];
+extern float g_66292c;
+extern float g_662924;
+extern float g_662920;
 extern float g_66291c;
 #include <math.h>
 #include <string.h>

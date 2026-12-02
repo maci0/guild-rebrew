@@ -1,6 +1,6 @@
-extern char g_772f6c[];
+extern int g_772f6c;
 /* fcn_004e4c60 — release the global handle when the status slot is clear. */
-extern char cut_SkipMode[];
+extern int cut_SkipMode;
 void __cdecl d3_DestroyRain(int);
 
 /* ADDRESS: GOLDTL 0x004e4c60 */

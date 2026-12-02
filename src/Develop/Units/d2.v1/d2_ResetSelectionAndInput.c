@@ -1,4 +1,4 @@
-extern char d2_DialogButtonAction[];
+extern int d2_DialogButtonAction;
 extern char io_LastKeyScancode[];
 void __cdecl io_ClearInputState(void);
 

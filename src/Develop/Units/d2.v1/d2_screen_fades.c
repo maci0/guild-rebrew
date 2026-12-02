@@ -1,4 +1,4 @@
-extern char d2_OverlaySprites[];
+#include "client_sprites.h"
 extern volatile int tb_TimerTicks; extern char d2_ScreenSurface[];
 
 typedef struct Fade Fade;

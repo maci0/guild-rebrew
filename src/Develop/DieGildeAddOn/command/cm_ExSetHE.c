@@ -1,4 +1,4 @@
-extern char cm_IncomingPacketData[];
+extern unsigned char cm_IncomingPacketData[];
 #include <stdio.h>
 #include <string.h>
 

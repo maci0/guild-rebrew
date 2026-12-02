@@ -1,4 +1,4 @@
-extern char g_9ba2e0[];
+extern int g_9ba2e0[0x20];
 
 
 void __cdecl d2_CloseWindow(int);

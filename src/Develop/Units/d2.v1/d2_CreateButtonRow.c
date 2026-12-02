@@ -5,7 +5,8 @@
 
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern GuiWin g_00f8f120[0x60];
+#include "gold_window.h"
+extern GOLD_GUI_WINDOW g_00f8f120[0x60];
 #else
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
@@ -36,7 +37,7 @@ void __cdecl d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount
 	int start;
 
 #ifdef REBREW_GOLD
-	winp = &g_00f8f120[windowId];
+	winp = &((GuiWin*) g_00f8f120)[windowId];
 #else
 	winp = &((D2_WIN*) d2_Windows)[windowId];
 #endif

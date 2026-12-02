@@ -1,7 +1,7 @@
 extern char g_664398[];
 extern char g_7f4e06[];
 extern char dbl_0_0[];
-extern char g_662c38[];
+extern double g_662c38;
 #include <stdlib.h>
 #include <string.h>
 

@@ -1,5 +1,5 @@
 extern char g_6b7e98[];
-extern char evt_ActiveContextId[];
+extern int evt_ActiveContextId;
 int* __cdecl d3snd_QueueSound(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00411090 */

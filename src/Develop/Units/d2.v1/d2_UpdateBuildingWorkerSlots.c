@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern unsigned char* g_entity_type_table;
+extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_CurrentWindowId;
 extern char str_empty[]; extern int g_6a25b4; extern char g_774724;

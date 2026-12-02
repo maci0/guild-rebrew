@@ -1,5 +1,5 @@
 extern char gm_EntitySlotTable[];
-extern char g_85a0a0[];
+#include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
 int __cdecl amt_ListPromotionOffices(unsigned char* a1, int max, int* out);
 int __cdecl d2_BuildPersonStatusDesc(void* sel);
 int __cdecl gm_MatchesTargetFilter(unsigned short a, unsigned short b, int c, int d);

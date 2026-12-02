@@ -1,6 +1,6 @@
 extern char g_68b820[];
-extern char g_9b46c0[];
-extern char g_772f10[];
+extern char* g_9b46c0[];
+extern int g_772f10;
 /* fcn_004d36b0 — register the game in the pending table unless it exists. */
 
 int __cdecl fcn_0064f170(int, int, int);

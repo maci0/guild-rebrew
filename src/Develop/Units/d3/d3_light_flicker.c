@@ -1,5 +1,5 @@
 extern char gm_GameTicks[];
-extern char g_662a18[];
+extern float g_662a18;
 #include <stdlib.h>
 
 typedef struct D3_FLICKER_ANIM {

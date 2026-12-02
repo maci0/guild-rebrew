@@ -1,4 +1,4 @@
-extern char nt_ClientSocket[];
+extern int nt_ClientSocket;
 extern char g_699364[];
 extern char g_68a9d8[];
 #include <string.h>

@@ -1,6 +1,6 @@
-extern char g_7725ec[];
+extern int g_7725ec;
 extern char g_6b5de0[];
-extern char g_14ce86c[];
+extern int g_14ce86c;
 
 
 void __stdcall fcn_005ef8cf(int, int, int, int, int, int, int);

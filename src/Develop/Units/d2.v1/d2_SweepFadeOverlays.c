@@ -1,9 +1,7 @@
-extern char d2_OverlaySprites[];
+#include "client_sprites.h"
 
 
 // fcn_00472a50 — table: if(n && *(int*)n&8) { fcn_00476850(n); *p=0; } else if(n) *(int*)n|=4.
-
-int __cdecl d2_FreeOverlaySprite(int);
 
 /* ADDRESS: GOLDDE 0x00466330 */
 void __cdecl d2_SweepFadeOverlays(void)
@@ -16,7 +14,7 @@ void __cdecl d2_SweepFadeOverlays(void)
 		if (n != 0) {
 			f = *(int*) n;
 			if (f & 8) {
-				d2_FreeOverlaySprite(n);
+				d2_FreeOverlaySprite((void*) n);
 				*(int*) p = 0;
 			} else {
 				*(int*) n = f | 4;

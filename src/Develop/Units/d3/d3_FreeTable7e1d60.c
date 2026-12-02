@@ -1,4 +1,4 @@
-extern char g_7e1d60[];
+extern int g_7e1d60[0x80];
 /* Drop every entry of a second pointer table. */
 
 int __cdecl sb_UnloadSampleBank(int);

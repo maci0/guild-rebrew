@@ -18,7 +18,8 @@ typedef GuiEnt D2_TEXT_ENTRY;
 #define D2E_bild_offset bild_offset
 typedef short D2_TEXT_COORD;
 
-extern GuiWin g_00f8f120[];
+#include "gold_window.h"
+extern GOLD_GUI_WINDOW g_00f8f120[];
 extern short g_00f8f084;
 extern short g_005fe73c;
 extern char s_5fe7ac[];
@@ -27,7 +28,7 @@ int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_CalcTextWidth(char* text, int font);
 void __cdecl d2_ReorderControlInWindow(int id, GuiWin* parent);
 
-#define d2_TEXT_WINDOWS g_00f8f120
+#define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) g_00f8f120)
 #define d2_TEXT_ENTRIES g_00f8f080
 #define d2_TEXT_ERROR s_5fe7ac
 #define d2_TEXT_DEFAULT_FONT g_005fe73c

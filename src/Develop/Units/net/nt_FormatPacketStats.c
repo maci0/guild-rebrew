@@ -1,12 +1,8 @@
-extern char nt_PacketStats[];
 /* Formats the network statistics summary and its 106 hourly rows. */
 
 #include <stdio.h>
 
-extern unsigned int nt_ReceivedPacketCount;
-extern unsigned int nt_ReceivedBytes;
-extern unsigned int nt_SentPacketCount;
-extern unsigned int nt_SentBytes;
+#include "net.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

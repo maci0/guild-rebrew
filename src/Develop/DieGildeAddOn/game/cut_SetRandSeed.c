@@ -1,4 +1,4 @@
-extern char cut_RandomSeed[];
+extern unsigned int cut_RandomSeed;
 
 #include <stdio.h>
 

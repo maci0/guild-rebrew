@@ -1,4 +1,4 @@
-extern char g_7766bb[];
+extern unsigned char g_7766bb;
 #include <stdio.h>
 #include "he_tables.h"
 

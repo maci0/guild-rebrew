@@ -1,5 +1,5 @@
 __declspec(dllimport) int __stdcall AIL_set_stream_volume(int, int);
-extern char msx_Initialized[];
+extern int msx_Initialized;
 
 
 int __cdecl msx_FindStreamIndex(int);

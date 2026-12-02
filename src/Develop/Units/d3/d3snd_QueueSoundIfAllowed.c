@@ -1,4 +1,4 @@
-extern char cut_SkipMode[];
+extern int cut_SkipMode;
 
 
 int __cdecl d3snd_QueueSound(void);

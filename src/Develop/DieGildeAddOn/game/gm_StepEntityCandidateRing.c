@@ -1,12 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_candidate.h"
 
-typedef struct {
-	ENTITY_CANDIDATE* cur;
-	int step;
-} fcn_004a34d0_ring;
-
 extern unsigned int gm_EntityCandidateCount;
-extern fcn_004a34d0_ring* g_664448;
 
 
 /* ADDRESS: GOLDTL 0x004a34d0 */
@@ -14,7 +8,7 @@ extern fcn_004a34d0_ring* g_664448;
 ENTITY_CANDIDATE* __cdecl gm_StepEntityCandidateRing(void)
 {
 	unsigned int n;
-	fcn_004a34d0_ring* r;
+	ENTITY_CANDIDATE_RING* r;
 	ENTITY_CANDIDATE* cur;
 
 	n = gm_EntityCandidateCount;

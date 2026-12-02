@@ -16,19 +16,20 @@ Use one state Git repository per exact reference binary. Give each
 analyst and bridge its own BinSync username and branch. Use separate checkouts
 for live clients with different users; do not switch branches under another client.
 
-This project keeps three ignored state repositories, one per current reference
-binary, each set by `binsync_state_dir` in `rebrew-project.toml`:
+Each reference binary has an ignored state repository, set by
+`binsync_state_dir` in `rebrew-project.toml`:
 
 | Target | State directory |
 |---|---|
 | `server.dll` | `binsync/` |
 | `Europa1400Gold_TL.exe` | `binsync-goldtl/` |
 | `Europa1400Gold.exe` | `binsync-gold/` |
+| `GildeGold_TL.exe` | `binsync-goldde/` |
+| `server_de.dll` | `binsync-serverde/` |
 
 `binsync-2026-09-22/` is the archived September state. It is bound to a binary that
-is none of the three current ones and holds the user's own annotations: preserve it,
-never initialize, push or prune over it. Preserve the three current repositories
-too rather than initializing over them. Names and source similarity do not
+differs from the configured references and holds the user's own annotations.
+Preserve that archive and all existing state repositories. Names and source similarity do not
 establish a compatible state repository.
 
 ## Review an exchange

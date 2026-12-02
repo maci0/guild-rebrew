@@ -1,4 +1,4 @@
-extern char d2_RouteRadioGroupId[];
+extern int d2_RouteRadioGroupId;
 
 
 void __cdecl d2_ClearRadioGroup(int);

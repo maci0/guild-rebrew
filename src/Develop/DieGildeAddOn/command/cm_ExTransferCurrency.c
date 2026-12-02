@@ -1,4 +1,4 @@
-extern char nt_ClientSocket[];
+extern int nt_ClientSocket;
 extern char g_699364[];
 extern char g_8680b4[];
 #pragma pack(push, 1)

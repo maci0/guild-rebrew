@@ -9,7 +9,7 @@ extern char* evt_CurrentScript;
 #else
 extern char g_6b7e98[];
 extern char g_676b0c[];
-extern char g_662a2c[];
+extern float g_662a2c;
 int __cdecl fcn_0041dd90(void*);
 #define EMITTER_ACCELERATION_OFFSET 0x98
 #endif
@@ -31,9 +31,9 @@ int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
             (char*) &g_676b0c);
         return 0;
     }
-    scaledY = (float) *y * *(float*) &g_662a2c;
-    scaledZ = (float) *z * *(float*) &g_662a2c;
-    scaledX = (float) *x * *(float*) &g_662a2c;
+    scaledY = (float) *y * g_662a2c;
+    scaledZ = (float) *z * g_662a2c;
+    scaledX = (float) *x * g_662a2c;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET) = scaledX;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET + 4) = scaledY;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET + 8) = scaledZ;

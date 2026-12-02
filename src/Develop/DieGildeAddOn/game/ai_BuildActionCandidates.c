@@ -14,7 +14,6 @@ typedef struct
 
 extern int g_664418[];
 extern int g_664440[];
-extern int* g_664448;
 extern int gm_EntityCandidateCount;
 extern int gm_DifficultyLevel;
 
@@ -310,19 +309,19 @@ void __cdecl ai_BuildActionCandidates(char* subjectEnt)
 			divisor--;
 			pv--;
 		}
-		g_664448[0] = (int) &g_10082a0[gm_RandomMod(n) & 0xffff];
-		g_664448[1] = g_664418[gm_RandomMod(divisor) & 0xffff];
-		if (g_664448[1] > 1) {
-			if (gm_EntityCandidateCount % g_664448[1] == 0) {
+		g_664448->cur = &g_10082a0[gm_RandomMod(n) & 0xffff];
+		g_664448->step = g_664418[gm_RandomMod(divisor) & 0xffff];
+		if (g_664448->step > 1) {
+			if (gm_EntityCandidateCount % g_664448->step == 0) {
 				i = ((unsigned short) gm_RandomMod(2) != 0) ? 1 : -1;
-				g_664448[1] += i;
+				g_664448->step += i;
 				return;
 			}
 			return;
 		}
 		return;
 	}
-	g_664448[0] = (int) &g_10082a0[0];
-	g_664448[1] = 1;
+	g_664448->cur = &g_10082a0[0];
+	g_664448->step = 1;
 	return;
 }

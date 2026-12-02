@@ -1,7 +1,7 @@
 extern char str_dollar_C[];
 extern char g_7f4c00[];
-extern char g_100f884[];
-extern char d2_DialogButtonAction[];
+extern int g_100f884;
+extern int d2_DialogButtonAction;
 extern char g_6a5a10[];
 #include "Develop/client_types.h"
 

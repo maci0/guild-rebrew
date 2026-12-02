@@ -1,5 +1,5 @@
 extern char g_6b7e98[];
-extern char evt_ActiveContextId[];
+extern int evt_ActiveContextId;
 void* __cdecl sb_PrepareVoice(int, int);
 #include "Develop/Units/Msx/msx.h"
 void __cdecl sb_StartVoice(void*, int, int);

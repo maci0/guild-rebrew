@@ -1,4 +1,4 @@
-extern char g_6b89c0[];
+extern int g_6b89c0;
 
 
 void __cdecl d3_FreeSkyDome(void*);

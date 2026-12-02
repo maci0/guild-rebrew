@@ -2,7 +2,8 @@ extern char d2_FormPageWindows[];
 extern char g_778d40[];
 extern char d2_FileObjTable[];
 extern char d2_Controls[];
-extern char g_778da0[];
+#include "Develop/client_types.h"
+extern Slot_778da0 g_778da0[16];
 extern void __cdecl d2_SetForm(int, int);
 extern int __cdecl d2_AddElementToWindow(int, int, int, int);
 extern void __cdecl d2_SetElementImage(int, int);

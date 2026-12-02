@@ -1,4 +1,4 @@
-extern char g_1041d08[];
+extern int g_1041d08;
 extern char vfs_RootDir[];
 
 

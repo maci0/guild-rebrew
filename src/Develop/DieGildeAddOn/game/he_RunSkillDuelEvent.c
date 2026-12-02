@@ -1,6 +1,6 @@
 extern char g_6a59fc[];
 extern char g_7f4c00[];
-extern char d2_DialogButtonAction[];
+extern int d2_DialogButtonAction;
 #include "Develop/client_types.h"
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);

@@ -1,4 +1,4 @@
-extern char g_68b7a4[];
+extern int g_68b7a4;
 extern char g_772514[];
 extern char g_14a9a14[];
 extern char d2_Controls[];

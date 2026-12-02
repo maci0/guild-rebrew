@@ -1,6 +1,6 @@
-extern char g_85a0a0[];
-extern char io_RightButtonReleased[];
-extern char d2_DialogCloseRequested[];
+#include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
+extern int io_RightButtonReleased;
+extern int d2_DialogCloseRequested;
 extern int d2_CurrentWindowId;
 extern char gm_EntitySlotTable[];
 
