@@ -38,6 +38,7 @@ endif()
 
 option(REBREW_WERROR "Treat warnings as errors" OFF)
 option(REBREW_BUILD_SERVER "Build server.dll reconstruction" ON)
+option(REBREW_BUILD_SERVERDE "Build the German server.dll (server_de.dll) comparison link" OFF)
 option(REBREW_BUILD_GOLD "Build Europa1400Gold.exe reconstruction" OFF)
 option(REBREW_BUILD_GOLDTL "Build Europa1400Gold_TL.exe reconstruction" OFF)
 option(REBREW_ALLOW_NAKED "Allow __declspec(naked)+__asm for byte-identical verification build (fenced #ifdef)" ON)
@@ -331,6 +332,85 @@ if(REBREW_BUILD_SERVER)
     target_compile_definitions(server_dll PRIVATE REBREW_ALLOW_NAKED=1)
     message(STATUS "server.dll: REBREW_ALLOW_NAKED=1 (naked+__asm fenced for byte-identical build)")
   endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# German server.dll (server_de.dll, module SERVERDE) comparison target
+# ---------------------------------------------------------------------------
+# Same shared sources as server.dll, selected and ordered by SERVERDE rows and
+# compiled by the Processor Pack code generator (docs/de/decisions.md D11, D14).
+
+if(REBREW_BUILD_SERVERDE)
+  if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
+    set(_REBREW_SERVERDE_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
+  else()
+    find_program(_REBREW_SERVERDE_BIN rebrew REQUIRED)
+  endif()
+  execute_process(
+    COMMAND "${_REBREW_SERVERDE_BIN}" build cmake-sources --target "server_de.dll"
+            -o ${CMAKE_BINARY_DIR}/rebrew-sources-serverde.cmake
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    RESULT_VARIABLE _REBREW_SERVERDE_RC)
+  if(NOT _REBREW_SERVERDE_RC EQUAL 0)
+    message(FATAL_ERROR "rebrew build cmake-sources failed for server_de.dll")
+  endif()
+  include(${CMAKE_BINARY_DIR}/rebrew-sources-serverde.cmake)
+  set(SERVERDE_SOURCES ${REBREW_SOURCES})
+  set(SERVERDE_EXTERNAL_LIBS ${REBREW_EXTERNAL_LIBS})
+  list(FILTER SERVERDE_SOURCES INCLUDE REGEX "\\.c$")
+  list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/_[^/]*\\.c$")
+  list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/crt_region/")
+  # shortcut: the English layout's data-owner TUs supply the globals until German data rows
+  # exist; their contents and positions are English (docs/de/decisions.md O15).
+  foreach(_data_tu
+      src/bss_layout/bss_head.c src/bss_layout/bss_head2.c src/bss_layout/bss_late.c
+      src/Develop/Units/net/net.c src/Develop/Units/vfs/readonly_strings.c
+      src/Develop/DieGildeAddOn/game/spiel_data.c src/Develop/DieGildeAddOn/game/game_float_constants.c
+      src/Develop/DieGildeAddOn/game/type_adjustments.c)
+    list(APPEND SERVERDE_SOURCES "${PROJECT_SOURCE_DIR}/${_data_tu}")
+  endforeach()
+
+  # First VAs are the lowest SERVERDE row of each vendored file.
+  execute_process(
+    COMMAND "${_REBREW_SERVERDE_BIN}" build order-sources ${SERVERDE_SOURCES}
+      --target server_de.dll --module SERVERDE
+      --first-va adler32.c=0x10001000
+      --first-va crc32.c=0x100011d0
+      --first-va deflate.c=0x10001310
+      --first-va gzio.c=0x100035e0
+      --first-va infblock.c=0x10003ae0
+      --first-va infcodes.c=0x10004890
+      --first-va inffast.c=0x10004ff0
+      --first-va inflate.c=0x10005350
+      --first-va inftrees.c=0x10005930
+      --first-va infutil.c=0x10006050
+      --first-va trees.c=0x10006930
+      --first-va unzip.c=0x10008380
+      --first-va zutil.c=0x10008c80
+      --first-va bss_head.c=0x10001000
+      --first-va net.c=0x1000692f
+      --first-va bss_head2.c=0x10008c81
+      --first-va spiel_data.c=0x100142ef
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+    OUTPUT_VARIABLE _SERVERDE_ORDERED
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE _SERVERDE_ORDER_RC)
+  if(NOT _SERVERDE_ORDER_RC EQUAL 0)
+    message(FATAL_ERROR "rebrew build order-sources failed for server_de.dll")
+  endif()
+  string(REPLACE "\n" ";" SERVERDE_SOURCES "${_SERVERDE_ORDERED}")
+
+  add_library(server_de_dll SHARED ${SERVERDE_SOURCES})
+  target_include_directories(server_de_dll PRIVATE
+    "${PROJECT_SOURCE_DIR}/src/Develop"
+    "${PROJECT_SOURCE_DIR}/src"
+    "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
+  target_link_libraries(server_de_dll PRIVATE ${SERVERDE_EXTERNAL_LIBS})
+  set_property(TARGET server_de_dll PROPERTY OUTPUT_NAME "server")
+  set_property(TARGET server_de_dll PROPERTY PREFIX "")
+  set_property(TARGET server_de_dll PROPERTY SUFFIX ".dll")
+  list(LENGTH SERVERDE_SOURCES _SERVERDE_COUNT)
+  message(STATUS "server_de.dll: ${_SERVERDE_COUNT} source files")
 endif()
 
 # ---------------------------------------------------------------------------
@@ -866,6 +946,46 @@ if (MSVC_FOR_DECOMP)
       target_link_options(server_dll PRIVATE /debug)
     endif()
   endif()
+
+  if(TARGET server_de_dll)
+    set_property(TARGET server_de_dll PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
+    # The forced include mirrors server_de.dll's base_cflags in rebrew-project.toml (D14).
+    target_compile_options(server_de_dll PRIVATE
+      "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp"
+      "SHELL:/FI \"${PROJECT_SOURCE_DIR}/src/Develop/Units/Error/serverde_build.h\"")
+    execute_process(
+      COMMAND "${_REBREW_SERVERDE_BIN}" binary pe --target server_de.dll --json
+      WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+      RESULT_VARIABLE _SERVERDE_PE_RC OUTPUT_VARIABLE _SERVERDE_PE
+      OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(NOT _SERVERDE_PE_RC EQUAL 0)
+      message(FATAL_ERROR "Cannot read native server_de.dll build timestamps")
+    endif()
+    string(JSON _SERVERDE_LINK_EPOCH GET "${_SERVERDE_PE}" timestamp)
+    string(JSON _SERVERDE_EXPORT_EPOCH GET "${_SERVERDE_PE}" export_timestamp)
+    set(_SERVERDE_EXPORT_DIR "${CMAKE_CURRENT_BINARY_DIR}/native-export-de")
+    set(_SERVERDE_EXP "${_SERVERDE_EXPORT_DIR}/server.exp")
+    set(_SERVERDE_ARCHIVE_COMMAND "${CMAKE_AR}")
+    if(DEFINED REBREW_CMAKE_AR_COMMAND)
+      set(_SERVERDE_ARCHIVE_COMMAND ${REBREW_CMAKE_AR_COMMAND})
+    endif()
+    add_custom_command(OUTPUT "${_SERVERDE_EXP}"
+      BYPRODUCTS "${_SERVERDE_EXPORT_DIR}/server.lib"
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_SERVERDE_EXPORT_DIR}"
+      COMMAND "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${_SERVERDE_EXPORT_EPOCH}"
+        ${_SERVERDE_ARCHIVE_COMMAND} /nologo /MACHINE:IX86
+        "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${_SERVERDE_EXPORT_DIR}/server.lib"
+      DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${PROJECT_SOURCE_DIR}/rebrew-project.toml"
+      VERBATIM)
+    set_source_files_properties("${_SERVERDE_EXP}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+    target_sources(server_de_dll PRIVATE "${_SERVERDE_EXP}")
+    set_property(TARGET server_de_dll PROPERTY RULE_LAUNCH_LINK
+      "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_SERVERDE_LINK_EPOCH}")
+    target_link_options(server_de_dll PRIVATE
+      "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt"
+      "/OPT:REF" "/NODEFAULTLIB:LIBCMTD"
+      "/MAP:${CMAKE_CURRENT_BINARY_DIR}/server.map")
+  endif()
 endif()
 
 # The pinned SDK must be the selected input at configure time and at each link.
@@ -982,6 +1102,9 @@ endfunction()
 if(MSVC_FOR_DECOMP)
   if(TARGET server_dll)
     rebrew_apply_cflags("server.dll" server_dll SERVER_SOURCES "")
+  endif()
+  if(TARGET server_de_dll)
+    rebrew_apply_cflags("server_de.dll" server_de_dll SERVERDE_SOURCES "-serverde")
   endif()
   if(TARGET europa1400gold)
     rebrew_apply_cflags("Europa1400Gold.exe" europa1400gold GOLD_SOURCES "-gold")

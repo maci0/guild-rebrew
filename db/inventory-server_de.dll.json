@@ -52,6 +52,34 @@
     "name": "fcn.10001510"
   },
   {
+    "va": 268440976,
+    "size": 685,
+    "name": "fcn.10001590",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 685,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268441664,
+    "size": 47,
+    "name": "fcn.10001840",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 47,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
     "va": 268441712,
     "size": 114,
     "name": "fcn.10001870"
@@ -60,6 +88,104 @@
     "va": 268441840,
     "size": 176,
     "name": "fcn.100018f0"
+  },
+  {
+    "va": 268442016,
+    "size": 147,
+    "name": "fcn.100019a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 147,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268442176,
+    "size": 324,
+    "name": "fcn.10001a40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 324,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268442512,
+    "size": 290,
+    "name": "fcn.10001b90",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 290,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268442816,
+    "size": 113,
+    "name": "fcn.10001cc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 113,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268442944,
+    "size": 821,
+    "name": "fcn.10001d40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 821,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268443776,
+    "size": 367,
+    "name": "fcn.10002080",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 367,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268444144,
+    "size": 1067,
+    "name": "fcn.100021f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1067,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
   },
   {
     "va": 268445216,
@@ -158,6 +284,20 @@
     ]
   },
   {
+    "va": 268450128,
+    "size": 180,
+    "name": "fcn.10003950",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 180,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
     "va": 268450320,
     "size": 65,
     "name": "fcn.10003a10"
@@ -183,6 +323,20 @@
     "name": "fcn.10003b60"
   },
   {
+    "va": 268450816,
+    "size": 3140,
+    "name": "fcn.10003c00",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3140,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
     "va": 268453968,
     "size": 57,
     "name": "fcn.10004850"
@@ -193,9 +347,37 @@
     "name": "fcn.10004890"
   },
   {
+    "va": 268454096,
+    "size": 1792,
+    "name": "fcn.100048d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1792,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
     "va": 268455888,
     "size": 20,
     "name": "fcn.10004fd0"
+  },
+  {
+    "va": 268455920,
+    "size": 849,
+    "name": "fcn.10004ff0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 849,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
   },
   {
     "va": 268456784,
@@ -239,6 +421,20 @@
     "va": 268458288,
     "size": 163,
     "name": "fcn.10005930"
+  },
+  {
+    "va": 268458464,
+    "size": 1198,
+    "name": "fcn.100059e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1198,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
   },
   {
     "va": 268459664,
@@ -345,14 +541,126 @@
     ]
   },
   {
+    "va": 268462384,
+    "size": 109,
+    "name": "fcn.10006930",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 109,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268462496,
+    "size": 1,
+    "name": "fcn.100069a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
     "va": 268462512,
     "size": 102,
     "name": "fcn.100069b0"
   },
   {
+    "va": 268462624,
+    "size": 160,
+    "name": "fcn.10006a20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 160,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268462784,
+    "size": 517,
+    "name": "fcn.10006ac0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 517,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268463312,
+    "size": 486,
+    "name": "fcn.10006cd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 486,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268463808,
+    "size": 537,
+    "name": "fcn.10006ec0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 537,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
     "va": 268464352,
     "size": 224,
     "name": "fcn.100070e0"
+  },
+  {
+    "va": 268464576,
+    "size": 528,
+    "name": "fcn.100071c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 528,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268465104,
+    "size": 119,
+    "name": "fcn.100073d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 119,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
   },
   {
     "va": 268465232,
@@ -379,6 +687,118 @@
         "reason": "Start of a German function that measures EXACT/RELOC against its English twin (admitted extent up to the next row; scripts/de_inventory_plan.py)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-28T07:34:50.206128+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268465584,
+    "size": 586,
+    "name": "fcn.100075b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 586,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268466176,
+    "size": 1303,
+    "name": "fcn.10007800",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1303,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268467488,
+    "size": 1037,
+    "name": "fcn.10007d20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1037,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268468528,
+    "size": 116,
+    "name": "fcn.10008130",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 116,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268468656,
+    "size": 31,
+    "name": "fcn.100081b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 31,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268468688,
+    "size": 135,
+    "name": "fcn.100081d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 135,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268468832,
+    "size": 121,
+    "name": "fcn.10008260",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 121,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268468960,
+    "size": 145,
+    "name": "fcn.100082e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 145,
+        "reason": "zlib 1.1.3 German twins: same link order as the English server's LIBRARY rows (deflate.c, gzio.c, infblock.c, infcodes.c, inffast.c, inftrees.c, trees.c); each extent is the size of the sp5-pp object of the vendored source, which measures EXACT/RELOC/NEAR against this VA; remainder up to the next function is 0x90 padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:13:40.882066+00:00"
       }
     ]
   },
