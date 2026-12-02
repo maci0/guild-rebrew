@@ -712382,7 +712382,11 @@ measured_at = "2026-11-29T10:37:18+00:00"
 ["GOLD.0x0041d230"]
 size = 162
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:37+00:00"
+updated_at = "2026-12-02T04:46:16+00:00"
+file = "src/Develop/Units/dd_vesa/dd_EnumerateDisplayModes.c"
+name = "dd_EnumerateDisplayModes"
+symbol = "_dd_EnumerateDisplayModes"
+kind = "FUNCTION"
 
 ["GOLD.0x0041d230".verification]
 source_hash = "00309525b12dbc0bef3c33512b0aa5aea99fa606ca1ef480d860ced34d636976"
@@ -712434,6 +712438,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x0041d230".binding_history.replacement]
+
+[["GOLD.0x0041d230".binding_history]]
+action = "rebind"
+reason = "New faithful C for Gold41d230 DirectDraw4 mode enumeration. Native vtable20 flags2,bpp context,callback41d1c0 andexpression5f6878;temporaryDDraw ownership,three resolutionflags,HR logging/release. Dd_vesa.c nativepath5f65e0 proves unit. Complete162B independent function contradicts merged-library-band retirement."
+changed_at = "2026-12-02T04:46:16.661659+00:00"
+counterpart_va = 0
+
+["GOLD.0x0041d230".binding_history.previous]
+size = 162
+
+["GOLD.0x0041d230".binding_history.previous.verification]
+source_hash = "00309525b12dbc0bef3c33512b0aa5aea99fa606ca1ef480d860ced34d636976"
+reference_hash = "119d232ec01f66fcb20fe3198c44b82e26fd2a71b6401b7c8a6048086c63045e"
+reference_size = "176"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x41d230"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "bd49a0df8c90f2d8f908601cb06100df8a07d6bdedeba2b856ba19a534325080"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x0041d230".binding_history.replacement]
+file = "src/Develop/Units/dd_vesa/dd_EnumerateDisplayModes.c"
+name = "dd_EnumerateDisplayModes"
+symbol = "_dd_EnumerateDisplayModes"
+kind = "FUNCTION"
 ["GOLD.0x005d3b50"]
 size = 161
 updated_by = "test"
