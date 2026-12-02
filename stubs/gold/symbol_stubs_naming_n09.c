@@ -11,9 +11,7 @@
 
 
 /* Function stubs */
-void __cdecl ai_EvaluateCardGameFold(void)
-{
-}
+
 
 int __cdecl ai_FindDunkleEckeStraftat(unsigned short* e, void* o1, void* o2)
 {

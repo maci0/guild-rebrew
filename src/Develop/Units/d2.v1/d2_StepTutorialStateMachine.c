@@ -34,8 +34,10 @@ void __cdecl d2_UpdateTutorialArrow(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x563e90: addresses read from its body (D18) */
 #define ADDR_6B5C60 0x65ef80
+#define ADDR_14A5320 0x144a280
 #else
 #define ADDR_6B5C60 0x6b5c60
+#define ADDR_14A5320 0x14a5320
 #endif
 /* ADDRESS: GOLDTL 0x0057e0a0 */
 /* ADDRESS: GOLDDE 0x00563e90 */
@@ -252,7 +254,7 @@ label7:
 		if (*(int *)((int)d2_TutorialState[6] + 0x24) == 0) {
 			break;
 		}
-		d2_ShowStatusBanner(*(int *)(*(int *)((int)d2_TutorialState[6] + 0x24) * 4 + 0x14a5320));
+		d2_ShowStatusBanner(*(int *)(*(int *)((int)d2_TutorialState[6] + 0x24) * 4 + ADDR_14A5320));
 		if (*(int *)((int)d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {
@@ -284,7 +286,7 @@ label7:
 		if (*(int *)((int)d2_TutorialState[6] + 0x24) == 0) {
 			break;
 		}
-		d2_ShowStatusBanner(*(int *)(*(int *)((int)d2_TutorialState[6] + 0x24) * 4 + 0x14a5320));
+		d2_ShowStatusBanner(*(int *)(*(int *)((int)d2_TutorialState[6] + 0x24) * 4 + ADDR_14A5320));
 		if (*(int *)((int)d2_TutorialState[6] + 0x28) != 0) {
 			if (d2_TutorialState[5] != 0) {
 				if (sb_CheckVoicePlaying(d2_TutorialState[5]) != 0) {

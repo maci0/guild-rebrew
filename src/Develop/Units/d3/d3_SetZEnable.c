@@ -3,11 +3,9 @@
 /* ADDRESS: GOLD 0x00437060 */
 void __cdecl d3_SetZEnable(unsigned char mode)
 {
-	int value;
-	void* obj;
-
-	if ((obj = d3d_Device) != 0 && *(int*) 0x633420 != 0 && (*(unsigned char*) 0xfe798d & 0x10) != 0 && mode != *(unsigned char*) 0x63342d) {
-		value = (mode != 0) + 1;
+	if (d3d_Device != 0 && *(int*) 0x633420 != 0 && (*(unsigned char*) 0xfe798d & 0x10) != 0 && mode != *(unsigned char*) 0x63342d) {
+		void* obj = d3d_Device;
+		int value = (mode != 0) + 1;
 		*(int*) 0xfe79a0 = value;
 		d3d_LastResult = ((int (__stdcall*)(void*, int, int)) (*(int**) obj)[0x58 / 4])(obj, 7, value);
 		if (d3d_LastResult != 0) {
@@ -27,16 +25,17 @@ void __cdecl d3d_ReleaseRenderDevice(void)
     void* object;
 
     m_FreeTracked(*(void**)0x633410);
+    object = *(void**)0x633420;
     *(void**)0x633410 = 0;
-    if (*(void**)0x633420 != 0) {
-        object = *(void**)0x631208;
-        if (object != 0) {
+    if (object != 0) {
+        if (*(void**)0x631208 != 0) {
+            void* surf = *(void**)0x631208;
             d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
-                (*(void***)object)[8])(object, 0, *(void**)0x633420);
+                (*(void***)surf)[8])(surf, 0, object);
             if (d3d_LastResult != 0)
                 d3d_LogResultError((char*)0x5f944c, 0x2e1, (char*)0x5fa388);
+            object = *(void**)0x633420;
         }
-        object = *(void**)0x633420;
         dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
         *(void**)0x633420 = 0;
     }

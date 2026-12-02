@@ -31,10 +31,7 @@ int __cdecl d2_AddDisplayCounter(int a, int b)
 	return 0;
 }
 
-int __cdecl d2_AddWindowField(int a, int b, int c, int d, int e)
-{
-	return 0;
-}
+
 
 int __cdecl d2_AddWindowInputIcon(int x, int y, int a, int b, int c, int d)
 {

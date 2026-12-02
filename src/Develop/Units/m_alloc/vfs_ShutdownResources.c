@@ -42,13 +42,119 @@ void __cdecl d2_ReleaseSurface(void* o);
 void __cdecl vfs_ResourceShutdownNoop(void);
 void __cdecl d3_SafeReleaseSceneResource(int a1);
 void __cdecl d2_ReleaseRenderToSurface(void);
+#if defined(REBREW_GOLD)
+extern void* g_00f8f080;
+extern void* g_77250c;
+void __cdecl d2_ClearOverlaySprites(void);
+void __cdecl d2_DestroyGuiElement(int id);
+void __cdecl d2_DestroySurface(void* o);
+void __cdecl d2_FreeSpriteRemapLut(void);
+void __cdecl d3_ReleaseSceneResource(void* a1);
+#endif
 
 /* Shuts the resource system down: drops the animation tracks, every entry of
  * the file table, the open archive handles and the tracked allocations. */
 /* ADDRESS: GOLDTL 0x00465c60 */
 /* ADDRESS: GOLDDE 0x00459890 */
+/* ADDRESS: GOLD 0x00468a80 */
 void __cdecl vfs_ShutdownResources(void)
 {
+#if defined(REBREW_GOLD)
+	int* track;
+	int i;
+	VfsEntry* entry;
+	void* p;
+	int sz;
+
+	d2_ClearOverlaySprites();
+	i = 0;
+	track = (int*) 0xf8f3a0;
+	do {
+		if (*track == 1) {
+			d2_CloseWindow(i);
+		}
+		track = (int*) ((char*) track + 0x3c4);
+		i++;
+	} while ((int) track < 0xfa5d20);
+	i = 0;
+	do {
+		d2_DestroyGuiElement(i);
+		i++;
+	} while (i < 0x2ff);
+	for (i = 0; i < 0x800; i++) {
+		entry = (VfsEntry*) (d2_FileObjTable + i * 0x54);
+		if (entry->data != 0 && entry->size != 0) {
+			m_FreeTracked(entry->data);
+			sz = entry->size;
+			entry->data = 0;
+			*(int*) 0x6ed920 -= sz;
+		}
+	}
+	p = *(void**) 0x6ed92c;
+	if (p != 0) {
+		d2_DestroySurface(p);
+		*(void**) 0x6ed92c = 0;
+	}
+	if (g_77250c != 0) {
+		d2_DestroySurface(g_77250c);
+		g_77250c = 0;
+	}
+	p = *(void**) 0x6ed928;
+	if (p != 0) {
+		d2_DestroySurface(p);
+		*(void**) 0x6ed928 = 0;
+	}
+	p = *(void**) 0x6ed930;
+	if (p != 0) {
+		d2_DestroySurface(p);
+		*(void**) 0x6ed930 = 0;
+	}
+	d2_FreeSpriteRemapLut();
+	p = *(void**) 0x6ed960;
+	if (p != 0) {
+		d3_ReleaseSceneResource(p);
+		*(void**) 0x6ed960 = 0;
+	}
+	p = *(void**) 0x6ed988;
+	if (p != 0) {
+		fclose((FILE*) p);
+	}
+	*(int*) 0x6ed948 = 0;
+	*(void**) 0x6ed988 = 0;
+	p = *(void**) 0x6ed964;
+	if (p != 0) {
+		m_FreeTracked(p);
+		*(void**) 0x6ed964 = 0;
+	}
+	if (g_00f8f080 != 0) {
+		m_FreeTracked(g_00f8f080);
+		g_00f8f080 = 0;
+	}
+	if (d2_FileObjTable != 0) {
+		m_FreeTracked(d2_FileObjTable);
+		d2_FileObjTable = 0;
+	}
+	p = *(void**) 0x6ed994;
+	if (p != 0) {
+		m_FreeTracked(p);
+		*(void**) 0x6ed994 = 0;
+	}
+	p = *(void**) 0x6ed998;
+	if (p != 0) {
+		m_FreeTracked(p);
+		*(void**) 0x6ed998 = 0;
+	}
+	p = *(void**) 0x6ed99c;
+	if (p != 0) {
+		m_FreeTracked(p);
+		*(void**) 0x6ed99c = 0;
+	}
+	p = *(void**) 0x6ed9a0;
+	if (p != 0) {
+		m_FreeTracked(p);
+		*(void**) 0x6ed9a0 = 0;
+	}
+#else
 	int* track;
 
 	int i;
@@ -139,4 +245,5 @@ void __cdecl vfs_ShutdownResources(void)
 	}
 	d2_DestroyQuadVertexBuffer();
 	d2_ReleaseRenderToSurface();
+#endif
 }

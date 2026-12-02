@@ -236,9 +236,5 @@ void __cdecl he_RunGebSpionage(char* action)
 		}
 		he_FreeAction(action);
 		return;
-
-	default:
-		break;
 	}
-	he_FreeAction(action);
 }

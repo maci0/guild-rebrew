@@ -14,3 +14,22 @@ void __cdecl d3_SetSkyLayerScrollSpeed(char* skyCtx, char* output, float value)
 		}
 	}
 }
+
+#if defined(REBREW_GOLD)
+void __cdecl d3_SetSkyLayerFade(int owner, char* layer, char targetAlpha, float duration)
+{
+	if (owner == 0 || layer == 0) {
+		return;
+	}
+	layer[0x24] = layer[0x26];
+	if (duration != 0.0f) {
+		*(int*) (layer + 0xc) = 0;
+		layer[0x25] = targetAlpha;
+		*(float*) (layer + 0x10) = (float) (1.0 / (double) duration);
+		return;
+	}
+	*(float*) (layer + 0xc) = 1.0f;
+	*(int*) (layer + 0x10) = 0;
+	layer[0x25] = layer[0x26];
+}
+#endif

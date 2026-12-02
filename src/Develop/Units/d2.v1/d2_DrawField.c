@@ -38,11 +38,192 @@ void __cdecl d2_SetClipRect(int a, int b, int c, int d);
 fcn_00466550_Glyph* __cdecl d2_GetBankEntry(char* font, int c);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
+#if defined(REBREW_GOLD)
+typedef struct
+{
+	unsigned short f0;
+	unsigned short f2;
+	unsigned short f4;
+	unsigned short w;
+	unsigned short f8;
+	unsigned short h;
+} D2_FIELD_GLYPH_GOLD;
+
+typedef struct
+{
+	int id;
+	char pad04[0xc];
+	short x;
+	short y;
+	short w;
+	short h;
+	char pad18[0x14];
+	int hover;
+	char pad30[0x20];
+	int dimmed;
+	char pad54[0x68];
+	char tooltip;
+	char padbd[0x107];
+	int img_w;
+	int img_h;
+	char pad1cc[0x18];
+	float progress;
+	char pad1e8[0x104];
+} D2_FIELD_ENT_GOLD;
+
+extern short g_00fb9070;
+extern short g_00fb9072;
+extern int g_77250c;
+
+int __cdecl d2_CalcTextWidth(char* s, int font);
+void __cdecl d2_SetCurrentFont(int font);
+D2_FIELD_GLYPH_GOLD* __cdecl d2_GetResourceBankEntry(char* font, int c);
+void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
+void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+#endif
 
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDE 0x0045a0d0 */
+/* ADDRESS: GOLD 0x004694b0 */
 void __cdecl d2_DrawField(int idx, int surf)
 {
+#if defined(REBREW_GOLD)
+	UI_FIELD* f;
+	D2_FIELD_ENT_GOLD* e;
+	D2_FIELD_GLYPH_GOLD* g0;
+	D2_FIELD_GLYPH_GOLD* g1;
+	D2_FIELD_GLYPH_GOLD* g2;
+	char* font;
+	unsigned int flags;
+	int w0;
+	int v;
+	int n;
+	int i;
+	int y;
+	int width;
+	char buf[32];
+	char buf2[32];
+	char buf3[40];
+
+	f = &((UI_FIELD*) 0xfa6020)[idx];
+	d2_SetCurrentFont(f->font);
+	flags = f->flags;
+	if (flags & 1) {
+		if (f->def == -1 && !(flags & 0x200)) {
+			f->w = d2_CalcTextWidth(((char*) f + 0x2c), f->font);
+		} else {
+			f->w = ((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].w;
+		}
+		if (f->w < 0x30) {
+			f->w = 0x30;
+		}
+		v = *(int*) ((char*) f + 0x15c);
+		if (v >= 1) {
+			if (f->w < v) {
+				v = f->w;
+			}
+			f->w = v;
+		}
+		d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+		((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].w = (short) f->w;
+		if (((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].hover != 0 || *(int*) 0x5fe710 == f->ent) {
+			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 2);
+		} else {
+			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 0);
+		}
+	} else if (flags & 2) {
+		v = f->max;
+		for (n = 0; n < 10; n++) {
+			if (v <= 0) {
+				break;
+			}
+			v /= 10;
+		}
+		f->digits = n;
+		if (flags & 4) {
+			v = f->f140 * f->f12c;
+			if (v < 1000) {
+				sprintf(buf, (char*) 0x5fe7f0, v);
+			} else if (v < 1000000) {
+				sprintf(buf, (char*) 0x5fe7e8, (double) v * *(double*) 0x5eb900);
+			} else {
+				sprintf(buf, (char*) 0x5fe7e0, (double) v * *(double*) 0x5ece18);
+			}
+		} else if (flags & 8) {
+			sprintf(buf2, (char*) 0x5fe7d4, f->digits);
+			sprintf(buf, buf2, f->f140 * f->f12c);
+		} else {
+			sprintf(buf, (char*) 0x5fe7d0, f->f12c);
+		}
+		e = &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent];
+		if (f->def == -1) {
+			font = (char*) d2_GetResourceData(*(int*) 0x5fe740);
+			g0 = d2_GetResourceBankEntry(font, 0);
+			g1 = d2_GetResourceBankEntry(font, 1);
+			g2 = d2_GetResourceBankEntry(font, 2);
+			f->w = g0->w + f->digits * 14 + g2->w;
+			e->w = (short) f->w;
+			e->x = (short) f->x;
+			v = e->w - g0->w - g1->w;
+			d2_DrawShapeFrame(f->x, e->y, surf, font, 0);
+			d2_DrawShapeFrame(f->x + e->w - g1->w, e->y, surf, font, 1);
+			w0 = e->x + g0->w;
+			d2_SetClipRect(w0 - 1, *(int*) 0x6f045c, w0 + v, *(int*) 0x5fed60);
+			i = 0;
+			if (0.0 < (double) (v / g2->w) + 0.5) {
+				do {
+					d2_DrawShapeFrame(g2->w * i + g0->w + e->x, e->y, surf, font, 2);
+					i++;
+				} while ((double) i < (double) (v / g2->w) + 0.5);
+			}
+			d2_SetCurrentFont(*(int*) 0x5fe73c);
+			d2_RenderWrappedText(f->x, e->y + 1, v, e->h, surf, buf, 0x10);
+		} else {
+			font = (char*) d2_GetResourceData(f->def);
+			e->img_w = *(unsigned short*) (font + 6);
+			e->img_h = *(unsigned short*) (font + 8);
+			if (e->dimmed != 0 && e->progress == flt_0_0) {
+				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
+			} else {
+				d2_DrawShapeFrame(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
+			}
+			if (e->progress != flt_0_0) {
+				y = (int) ((*(double*) 0x5eb8a8 - e->progress) * e->h + f->y);
+				if (y > *(int*) 0x5fed60) {
+					y = *(int*) 0x5fed60;
+				}
+				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, y);
+				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
+				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, *(int*) 0x5fed60);
+				if (*(int*) 0x5fe710 != e->id) {
+					width = (int) (((((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].progress > *(double*) 0x5eb8a8)
+					    ? *(double*) 0x5eb8a8
+					    : ((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].progress) * *(double*) 0x5eba38);
+					sprintf(buf3, (char*) 0x5fe7c8, width);
+					d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
+					d2_RenderWrappedText(f->x, e->y + e->h - 0xf,
+					    *(unsigned short*) (font + 6), f->h, surf, buf3, 0x28);
+				}
+			}
+		}
+		if (f->def != -1 && !(flags & 0x100) && f->f12c != 0 && !(flags & 0x20)) {
+			if (e->hover != 0) {
+				d2_DrawDefaultFontText(f->x, f->y + *(short*) (d2_FileObjTable + f->def * 0x54 + 0x52), surf, buf, 2);
+			} else {
+				d2_DrawDefaultFontText(f->x, f->y + *(short*) (d2_FileObjTable + f->def * 0x54 + 0x52), surf, buf, 0);
+			}
+		} else {
+			strcpy(((char*) f + 0x2c), buf);
+		}
+	}
+	if (*(int*) 0x5fe714 != -1
+	    && ((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].tooltip != 0
+	    && &((D2_FIELD_ENT_GOLD*) g_00f8f080)[*(int*) 0x5fe714] == &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent]
+	    && *(int*) 0x6ed9dc == 0) {
+		*(int*) 0x6ed9bc = (int) &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent];
+		*(int*) 0x6ed9b8 = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent] + 0x18);
+	}
+#else
 	UI_FIELD* f;
 	fcn_00466550_Ent* e;
 	fcn_00466550_Glyph* g0;
@@ -187,4 +368,5 @@ void __cdecl d2_DrawField(int idx, int surf)
 		g_7725a4 = (int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[f->ent]);
 		g_7725a0 = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[f->ent].parent);
 	}
+#endif
 }

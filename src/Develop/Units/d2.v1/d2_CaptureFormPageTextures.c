@@ -23,10 +23,45 @@ char* __cdecl d3_FindTextureByName(const char* name);
 void __cdecl d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);
 
 #if defined(REBREW_GOLD)
+typedef struct ObjGold {
+	char pad0[0x1a4];
+	char* h1;
+	char* h2;
+	char name1[0x40];
+	char name2[0x40];
+	char pad22c[0x2ac - 0x22c];
+} ObjGold;
+
+void __cdecl d3_SetTextureColorKey(char* tex, int flag);
+void __cdecl d2_BlitSurfaceToTexture(int a, int b, int c, int d, int e, int f, int g, char* h);
+void __cdecl d2_BlitSurfaceToSurface(int a, int b, int c, int d, void* e, int f, int g, void* h);
+
 /* ADDRESS: GOLD 0x00474d80 */
-void __cdecl d2_CaptureFormPageTextures(int slot, void* upper, void* lower)
+void __cdecl d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 {
-	/* Stub: native provider identity restored; body not recovered. */
+	ObjGold* form;
+	char* upperTex;
+	char* lowerTex;
+
+	form = &((ObjGold*) 0xfb1020)[slot];
+	upperTex = 0;
+	if (upper != 0) {
+		strcpy(form->name1, upper);
+		upperTex = d3_FindTextureByName(upper);
+		if (upperTex != 0) {
+			d3_SetTextureColorKey(upperTex, 1);
+			d2_BlitSurfaceToTexture(0, 0, *(int*) (upperTex + 0x74), *(int*) (upperTex + 0x74), *(int*) (upperTex + 0x60), 0, 0, form->h2);
+		}
+	}
+	if (lower != 0) {
+		strcpy(form->name2, lower);
+		lowerTex = d3_FindTextureByName(lower);
+		if (lowerTex != 0) {
+			d3_SetTextureColorKey(lowerTex, 1);
+			d2_BlitSurfaceToTexture(0, 0, *(int*) (lowerTex + 0x74), *(int*) (form->h2 + 8) - *(int*) (upperTex + 0x74), *(int*) (lowerTex + 0x60), 0, *(int*) (upperTex + 0x74), form->h2);
+		}
+	}
+	d2_BlitSurfaceToSurface(0, 0, *(int*) (form->h1 + 4), *(int*) (form->h1 + 8), form->h2, 0, 0, form->h1);
 }
 #else
 /* ADDRESS: GOLDTL 0x004713b0 */

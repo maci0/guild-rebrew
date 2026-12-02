@@ -30,7 +30,7 @@ extern char g_67bcb0[];
 
 #if defined(REBREW_GOLD)
 void __cdecl d3_ReleaseSceneResourceRef(int);
-int __cdecl d3_CreateTexture(char*, unsigned int, int, Col, int, int, int, void*, char);
+int __cdecl d3_CreateSceneTexture(char*, int, char, int, unsigned char, unsigned char, unsigned int, unsigned int, char);
 #else
 void __cdecl d3_ReleaseTexture(int);
 int __cdecl d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
@@ -72,7 +72,7 @@ int __cdecl d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int 
 		t->flag = flag;
 		c.a = 0x7f;
 #if defined(REBREW_GOLD)
-		t->h = d3_CreateTexture((char*) 0x5fcdec, id, 1, c, 0, 0, 2, (void*) 0x5ebbe0, flag);
+		t->h = d3_CreateSceneTexture((char*) 0x5fcdec, (int) id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
 #else
 		t->h = d3_CreateTexture(g_67bcb0, id, g_6b89b8, g_6b89bd != 0, c, 0, 0, flag);
 #endif

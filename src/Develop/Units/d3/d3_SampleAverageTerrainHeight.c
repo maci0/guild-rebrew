@@ -29,7 +29,6 @@ float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 	int width;
 	int k;
 	int dx;
-	int off;
 
 	acc = 0.0f;
 	world = (char*) d3_ActiveScene;
@@ -39,18 +38,15 @@ float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 			if (d3sm_3D2SuperMap(map, pos, &col, &row, &height) != 0) {
 				k = -4;
 				width = *(int*) (map + 0x20);
-				off = (row - 4) * width;
-				do {
-					for (dx = -4; dx < 4; dx = dx + 1) {
+				for (; k < 4; k++) {
+					for (dx = -4; dx < 4; dx++) {
 						if (row + k < width - 1 && dx + col < width - 1 && row + k > 0 && dx + col > 0) {
-							acc = acc + ((float) *(unsigned char*) (*(char**) (map + 0x28) + col + off + dx) * *(float*) (map + 0x14) + *(float*) (map + 4));
+							acc = acc + ((float) *(unsigned char*) (*(char**) (map + 0x28) + (row + k) * width + col + dx) * *(float*) (map + 0x14) + *(float*) (map + 4));
 						} else {
 							acc = acc + height;
 						}
 					}
-					k = k + 1;
-					off = off + width;
-				} while (k < 4);
+				}
 				acc = acc * *(float*) D3_AVERAGE_HEIGHT_FACTOR;
 			}
 			return acc;

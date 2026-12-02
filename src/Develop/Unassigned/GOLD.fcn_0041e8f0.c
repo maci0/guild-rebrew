@@ -38,9 +38,9 @@ void __cdecl dd_GetPixelMaskShifts(unsigned int red, unsigned int green,
     }
     bitsR = bitsG = bitsB = 0;
     for (i = 32; i != 0; --i) {
-        if ((red & 1) != 0) { red >>= 1; ++bitsR; }
-        if ((green & 1) != 0) { green >>= 1; ++bitsG; }
-        if ((blue & 1) != 0) { blue >>= 1; ++bitsB; }
+        if ((red & 1) == 1) { red >>= 1; ++bitsR; }
+        if ((green & 1) == 1) { green >>= 1; ++bitsG; }
+        if ((blue & 1) == 1) { blue >>= 1; ++bitsB; }
     }
     *redLoss = 8 - bitsR;
     *greenLoss = 8 - bitsG;
@@ -55,20 +55,17 @@ void __cdecl dd_GetPixelMaskShifts(unsigned int red, unsigned int green,
 void __cdecl dd_BuildPixelChannelTables(unsigned int red, unsigned int green,
     unsigned int blue, unsigned int* table)
 {
-    unsigned char lossR;
-    unsigned char shiftR;
-    unsigned char lossG;
-    unsigned char shiftG;
-    unsigned char lossB;
-    unsigned char shiftB;
+    unsigned int shiftG;
+    unsigned int lossB;
+    unsigned int shiftB;
     unsigned int i;
 
-    dd_GetPixelMaskShifts(red, green, blue, &lossR, &shiftR,
-        &lossG, &shiftG, &lossB, &shiftB);
+    dd_GetPixelMaskShifts(red, green, blue, (unsigned char*)&blue, (unsigned char*)&green,
+        (unsigned char*)&red, (unsigned char*)&shiftG, (unsigned char*)&lossB, (unsigned char*)&shiftB);
     for (i = 0; i < 256; ++i) {
-        table[i] = (i >> (lossR & 31)) << (shiftR & 31);
-        table[i + 256] = (i >> (lossG & 31)) << (shiftG & 31);
-        table[i + 512] = (i >> (lossB & 31)) << (shiftB & 31);
+        table[i] = (i >> (unsigned char)blue) << (unsigned char)green;
+        table[i + 256] = (i >> (unsigned char)red) << (unsigned char)shiftG;
+        table[i + 512] = (i >> (unsigned char)lossB) << (unsigned char)shiftB;
     }
 }
 

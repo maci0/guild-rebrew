@@ -29,3 +29,64 @@ char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, flo
 	}
 	return 1;
 }
+
+void __cdecl d3_TransposeMatrix4x4(float*, float*);
+
+char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
+{
+	float px, py, pz;
+	float nx, ny;
+	float m[16];
+	float dx, dz, adx, adz;
+	double dy, maxStep;
+	float invMax, minBound, maxBound, mapSizeF;
+	int mapSize;
+	unsigned char* hmap;
+	char* cam;
+
+	if (smap == 0) {
+		return 0;
+	}
+	cam = *(char**) 0xfc2dec;
+	px = (*(float*) (cam + 0x4c) - smap[0]) / smap[4];
+	py = (*(float*) (cam + 0x50) - smap[1]) / smap[5];
+	pz = (*(float*) (cam + 0x54) - smap[2]) / smap[6];
+	nx = ((float) sx - *(float*) 0xfe75fc) / *(float*) 0xfc5348;
+	ny = ((float) sy - *(float*) 0xfe7604) / *(float*) 0xfc2944;
+	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
+	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
+	dy = (double) (m[1] * nx + m[5] * ny + m[9]) / (double) smap[5];
+	dz = (m[2] * nx + m[6] * ny + m[10]) / smap[6];
+	mapSize = ((int*) smap)[8];
+	hmap = ((unsigned char**) smap)[10];
+	adx = dx < 0.0f ? -dx : dx;
+	adz = dz < 0.0f ? -dz : dz;
+	if ((double) adx < 0.0001 && (double) adz < 0.0001) {
+		if (dy <= 0.0 || (double) hmap[mapSize * (int) pz + (int) px] >= (double) py) {
+			*outX = (int) px;
+			*outY = (int) pz;
+			return 1;
+		}
+		return 0;
+	}
+	maxStep = (adx >= adz) ? (double) adx : (double) adz;
+	invMax = (float) (1.0 / maxStep);
+	minBound = (float) (-mapSize) * 0.75f;
+	maxBound = (float) mapSize * 1.75f;
+	mapSizeF = (float) mapSize;
+	while (px >= minBound && px < maxBound && pz > -maxBound && pz < maxBound) {
+		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
+			int ix = (int) ((double) px + 0.5);
+			int iz = (int) ((double) pz + 0.5);
+			if ((double) py <= (double) hmap[iz * mapSize + ix]) {
+				*outX = ix;
+				*outY = iz;
+				return 1;
+			}
+		}
+		px += (float) ((1.0 / maxStep) * (double) dx);
+		py += (float) ((double) invMax * dy);
+		pz += (float) ((double) invMax * (double) dz);
+	}
+	return 0;
+}

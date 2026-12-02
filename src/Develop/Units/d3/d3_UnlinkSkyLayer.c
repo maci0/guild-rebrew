@@ -27,3 +27,50 @@ void __cdecl d3_UnlinkSkyLayer(char* owner, char* n)
 	d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (n + 0x1c));
 	m_FreeTracked(n);
 }
+
+void* __cdecl m_alloc(int, int);
+
+void* __cdecl d3_AddSkyLayer(char* owner, int prepend, const char* texName, unsigned int style, unsigned int u0, unsigned int u4, unsigned int u18, unsigned int u14)
+{
+	unsigned int* node;
+	SCENE_RESOURCE* tex;
+	char* cur;
+	char* next;
+
+	if (owner == 0 || texName == 0) {
+		return 0;
+	}
+	node = (unsigned int*) m_alloc(0x2c, 0x5fcf7c);
+	if (node != 0) {
+		node[0] = u0;
+		node[5] = u14;
+		node[1] = u4;
+		node[2] = 0;
+		node[6] = u18;
+		((unsigned char*) node)[0x24] = (unsigned char) style;
+		((unsigned char*) node)[0x25] = (unsigned char) style;
+		node[3] = 0x3f800000;
+		node[4] = 0;
+		node[8] = style;
+		tex = d3_LoadTexture(texName, style, 0, 0);
+		node[7] = (unsigned int) tex;
+		if (tex != 0) {
+			d3_LoadTextureSurface(tex, 0);
+		}
+		if (prepend != 0) {
+			node[10] = *(unsigned int*) (owner + 0xac0);
+		} else {
+			node[10] = 0;
+			cur = *(char**) (owner + 0xac0);
+			if (cur != 0) {
+				for (next = *(char**) (cur + 0x28); next != 0; next = *(char**) (next + 0x28)) {
+					cur = next;
+				}
+				*(unsigned int**) (cur + 0x28) = node;
+				return node;
+			}
+		}
+		*(unsigned int**) (owner + 0xac0) = node;
+	}
+	return node;
+}

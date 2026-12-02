@@ -3,6 +3,76 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+
+#include "Develop/Units/d3/client_scene_resources.h"
+
+int __cdecl vfs_FileExists(int);
+int __cdecl d3_ResolveTexturePath(char*);
+
+/* ADDRESS: GOLD 0x00460370 */
+void __cdecl d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigned int flags, unsigned int flags2)
+{
+	char name[0x100];
+	char buf2[0x40];
+	char buf1[0x40];
+	char buf0[0x40];
+	unsigned int outStyle;
+	char found;
+	char* p;
+	char* q;
+	unsigned int len;
+	unsigned int i;
+	int n;
+	SCENE_RESOURCE* e;
+	unsigned int k;
+
+	found = 0;
+	strcpy(buf0, t->name);
+	strcpy(buf1, buf0);
+	strcpy(buf2, buf0);
+	strupr(buf2);
+	i = strlen(buf0);
+	while (isdigit((unsigned char) buf0[--i]) && i > 0) {
+		found = 1;
+	}
+	len = strlen(buf0);
+	if (i < len - 1 && i > 1 && buf2[i - 1] == 'A' && buf2[i - 2] == '_'
+	    && found != 0) {
+		n = atoi(&buf0[i + 1]);
+		if (n == 0 || (style & 0x40000) != 0) {
+			outStyle = style | 0x40000;
+			t->id = *(int*) 0xfb91a0;
+			t->byte71 = (unsigned char) n;
+			buf1[i + 1] = 0;
+			p = (char*) d3_ResolveTexturePath(buf0);
+			if (p != 0) {
+				q = strrchr(p, '/');
+				if (q != 0) {
+					*q = 0;
+				}
+				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
+				if (vfs_FileExists((int) name) != 0) {
+					sprintf(name, "%s%i", buf1, n + 1);
+					d3_LoadTexture(name, outStyle, (unsigned char) flags, (unsigned char) flags2);
+				} else {
+					e = d3_TextureBank;
+					for (k = 0; k < d3_TextureBankCount; k++, e++) {
+						if (e->level > 0 && e->id == *(int*) 0xfb91a0) {
+							if (strstr(e->name, buf1) != 0) {
+								e->byte70 = (unsigned char) (n + 1);
+							}
+						}
+					}
+					(*(int*) 0xfb91a0)++;
+				}
+			}
+		}
+	}
+}
+
+#else
+
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern int g_10405c0;
@@ -117,3 +187,5 @@ void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, uns
 		}
 	}
 }
+
+#endif

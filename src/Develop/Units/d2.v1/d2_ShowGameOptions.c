@@ -48,6 +48,9 @@ void __cdecl d2_EnterMenuScreen(void);
 #define ADDR_67D370 0x627b78
 #define ADDR_774964 0x71da84
 #define ADDR_774714 0x71d830
+#define ADDR_14AC4F8 0x1451458
+#define ADDR_14CE8E0 0x14737e0
+#define ADDR_14CF950 0x1474850
 #else
 #define ADDR_7E46AC 0x7e46ac
 #define ADDR_6AD30C 0x6ad30c
@@ -67,6 +70,9 @@ void __cdecl d2_EnterMenuScreen(void);
 #define ADDR_67D370 0x67d370
 #define ADDR_774964 0x774964
 #define ADDR_774714 0x774714
+#define ADDR_14AC4F8 0x14ac4f8
+#define ADDR_14CE8E0 0x14ce8e0
+#define ADDR_14CF950 0x14cf950
 #endif
 /* ADDRESS: GOLDTL 0x005e3520 */
 /* ADDRESS: GOLDDE 0x005c4a70 */
@@ -99,53 +105,54 @@ void __cdecl d2_ShowGameOptions(void)
   v14 = d2_GetWindowListItem(v3,1,0xc);
   d2_SetElementValue(v4,0,0xa0,*(unsigned int *)ADDR_7766A8);
   d2_SetValueGaugeFlags(v4,0x882);
-  d2_SetValueGaugeLabel(v4,*(unsigned int *)0x14ac578);
+  d2_SetValueGaugeLabel(v4,*(unsigned int *)(ADDR_14AC4F8 + 0x80));
   d2_SetElementValue(v5,0,500,*(unsigned int *)ADDR_7766B0);
   d2_SetValueGaugeFlags(v5,0x882);
-  d2_SetValueGaugeLabel(v5,*(unsigned int *)0x14ac57c);
+  d2_SetValueGaugeLabel(v5,*(unsigned int *)(ADDR_14AC4F8 + 0x84));
   d2_SetElementValue(v6,0,100,*(unsigned int *)ADDR_7766B4);
   d2_SetValueGaugeFlags(v6,0x882);
-  d2_SetValueGaugeLabel(v6,*(unsigned int *)0x14ac580);
+  d2_SetValueGaugeLabel(v6,*(unsigned int *)(ADDR_14AC4F8 + 0x88));
   d2_SetElementValue(v7,0,100,*(unsigned int *)ADDR_7766AC & 0xff);
   d2_SetValueGaugeFlags(v7,0x882);
-  d2_SetValueGaugeLabel(v7,*(unsigned int *)0x14ac584);
+  d2_SetValueGaugeLabel(v7,*(unsigned int *)(ADDR_14AC4F8 + 0x8c));
   d2_SetElementValue(v8,0,1,*(unsigned int *)ADDR_7766B8 & 0xff);
   d2_SetValueGaugeFlags(v8,0x82);
-  d2_SetValueGaugeLabel(v8,*(unsigned int *)0x14ac588);
-  d2_SetValueGaugeStepLabels(v8,2,*(unsigned int *)0x14ac50c,*(unsigned int *)0x14ac510);
+  d2_SetValueGaugeLabel(v8,*(unsigned int *)(ADDR_14AC4F8 + 0x90));
+  d2_SetValueGaugeStepLabels(v8,2,*(unsigned int *)(ADDR_14AC4F8 + 0x14),*(unsigned int *)(ADDR_14AC4F8 + 0x18));
   d2_SetSlotVisibility(v8,0);
   d2_SetElementValue(v9,0,1,*(unsigned char *)ADDR_7766BA);
   d2_SetValueGaugeFlags(v9,0x82);
-  d2_SetValueGaugeLabel(v9,*(unsigned int *)0x14ac58c);
-  d2_SetValueGaugeStepLabels(v9,2,*(unsigned int *)0x14ac50c,*(unsigned int *)0x14ac510);
+  d2_SetValueGaugeLabel(v9,*(unsigned int *)(ADDR_14AC4F8 + 0x94));
+  d2_SetValueGaugeStepLabels(v9,2,*(unsigned int *)(ADDR_14AC4F8 + 0x14),*(unsigned int *)(ADDR_14AC4F8 + 0x18));
   d2_SetElementValue(v10,0,1,*(unsigned char *)ADDR_7766BB);
   d2_SetValueGaugeFlags(v10,0x82);
-  d2_SetValueGaugeLabel(v10,*(unsigned int *)0x14ac590);
-  d2_SetValueGaugeStepLabels(v10,2,*(unsigned int *)0x14ac50c,*(unsigned int *)0x14ac510);
+  d2_SetValueGaugeLabel(v10,*(unsigned int *)(ADDR_14AC4F8 + 0x98));
+  d2_SetValueGaugeStepLabels(v10,2,*(unsigned int *)(ADDR_14AC4F8 + 0x14),*(unsigned int *)(ADDR_14AC4F8 + 0x18));
   d2_SetElementValue(v11,0,4,*(unsigned int *)ADDR_776708 & 0xff);
   d2_SetValueGaugeFlags(v11,0x82);
-  d2_SetValueGaugeLabel(v11,*(unsigned int *)0x14ac594);
-  d2_SetValueGaugeStepLabels(v11,5,*(unsigned int *)0x14ac4f8,*(unsigned int *)0x14ac4fc,*(unsigned int *)0x14ac500,*(unsigned int *)0x14ac504,*(unsigned int *)0x14ac508);
+  d2_SetValueGaugeLabel(v11,*(unsigned int *)(ADDR_14AC4F8 + 0x9c));
+  d2_SetValueGaugeStepLabels(v11,5,*(unsigned int *)(ADDR_14AC4F8 + 0x00),*(unsigned int *)(ADDR_14AC4F8 + 0x04),
+    *(unsigned int *)(ADDR_14AC4F8 + 0x08),*(unsigned int *)(ADDR_14AC4F8 + 0x0c),*(unsigned int *)(ADDR_14AC4F8 + 0x10));
   d2_SetElementValue(v12,0,1,*(unsigned char *)ADDR_776709);
   d2_SetValueGaugeFlags(v12,0x82);
-  d2_SetValueGaugeLabel(v12,*(unsigned int *)0x14ac598);
-  d2_SetValueGaugeStepLabels(v12,2,*(unsigned int *)0x14ac50c,*(unsigned int *)0x14ac510);
+  d2_SetValueGaugeLabel(v12,*(unsigned int *)(ADDR_14AC4F8 + 0xa0));
+  d2_SetValueGaugeStepLabels(v12,2,*(unsigned int *)(ADDR_14AC4F8 + 0x14),*(unsigned int *)(ADDR_14AC4F8 + 0x18));
   d2_SetSlotVisibility(v12,0);
   d2_SetElementValue(v14,0,1,*(unsigned int *)ADDR_77670C & 0xff);
   d2_SetValueGaugeFlags(v14,0x82);
-  d2_SetValueGaugeLabel(v14,*(unsigned int *)0x14ac5a4);
-  d2_SetValueGaugeStepLabels(v14,2,*(unsigned int *)0x14ac50c,*(unsigned int *)0x14ac510);
+  d2_SetValueGaugeLabel(v14,*(unsigned int *)(ADDR_14AC4F8 + 0xac));
+  d2_SetValueGaugeStepLabels(v14,2,*(unsigned int *)(ADDR_14AC4F8 + 0x14),*(unsigned int *)(ADDR_14AC4F8 + 0x18));
   d2_SetElementValue(v13,0,1,*(unsigned char *)ADDR_77670B);
   d2_SetValueGaugeFlags(v13,0x82);
-  d2_SetValueGaugeLabel(v13,*(unsigned int *)0x14ac5a0);
-  d2_SetValueGaugeStepLabels(v13,2,*(unsigned int *)0x14ac50c,*(unsigned int *)0x14ac510);
+  d2_SetValueGaugeLabel(v13,*(unsigned int *)(ADDR_14AC4F8 + 0xa8));
+  d2_SetValueGaugeStepLabels(v13,2,*(unsigned int *)(ADDR_14AC4F8 + 0x14),*(unsigned int *)(ADDR_14AC4F8 + 0x18));
   d2_SetForm(v3,3);
-  d2_CreateButtonRow(*(unsigned int *)ADDR_772514,0,&selection[0],2,*(unsigned int *)0x14ac5a8,*(unsigned int *)0x14ac5ac);
+  d2_CreateButtonRow(*(unsigned int *)ADDR_772514,0,&selection[0],2,*(unsigned int *)(ADDR_14AC4F8 + 0xb0),*(unsigned int *)(ADDR_14AC4F8 + 0xb4));
   sel0 = selection[0];
   sel1 = selection[1];
   if (main_RunFrameLoop((void *)d2_ShowGameOptions,v16)) {
     do {
-      if ((*(unsigned int *)0x14ce8e0) || (*(unsigned char *)0x14cf950 == 1))
+      if ((*(unsigned int *)ADDR_14CE8E0) || (*(unsigned char *)ADDR_14CF950 == 1))
         *(unsigned int *)ADDR_774654 = 1;
       if (d2_DialogButtonAction != -1) {
         v15 = *(unsigned int *)ADDR_67D370;

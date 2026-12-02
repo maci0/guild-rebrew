@@ -1496,3 +1496,9 @@ impl = ""
 
 [specials.d2_RunUnterschlagungDialog]
 impl = ""
+
+[specials.ai_EvaluateCardGameFold]
+impl = ""
+
+[specials.d2_AddWindowField]
+impl = ""

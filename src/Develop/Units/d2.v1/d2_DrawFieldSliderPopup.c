@@ -30,11 +30,76 @@ void __cdecl d2_SetClipRect(int a, int b, int c, int d);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void __cdecl d2_SelectFont(int font);
 void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+#if defined(REBREW_GOLD)
+typedef struct
+{
+	unsigned short f0;
+	unsigned short f2;
+	unsigned short f4;
+	unsigned short w;
+	unsigned short f8;
+	unsigned short h;
+} D2_POPUP_GLYPH_GOLD;
+
+typedef struct
+{
+	char pad0[0x10];
+	short x;
+	char pad12[0x2ec - 0x12];
+} D2_POPUP_ELEMENT_GOLD;
+
+extern char* g_00f8f080;
+extern short g_00fb9070;
+extern short g_00fb9072;
+extern short io_CursorYGold;
+
+D2_POPUP_GLYPH_GOLD* __cdecl d2_GetResourceBankEntry(char* font, int c);
+void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
+void __cdecl d2_AddDirtyRect(int x, int y, int w, int h);
+void __cdecl d2_SetCurrentFont(int font);
+void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+#endif
 
 /* ADDRESS: GOLDTL 0x004663e0 */
 /* ADDRESS: GOLDDE 0x00459f60 */
+/* ADDRESS: GOLD 0x00469300 */
 void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
 {
+#if defined(REBREW_GOLD)
+	D2_POPUP_ELEMENT_GOLD* e;
+	char* font;
+	D2_POPUP_GLYPH_GOLD* g0;
+	D2_POPUP_GLYPH_GOLD* g1;
+	D2_POPUP_GLYPH_GOLD* g2;
+	D2_POPUP_GLYPH_GOLD* g3;
+	int x;
+	int y;
+	char buf[24];
+
+	e = &((D2_POPUP_ELEMENT_GOLD*) g_00f8f080)[*(int*) (f + 0x134)];
+	font = d2_GetResourceData(*(int*) 0x5fe738);
+	g0 = d2_GetResourceBankEntry(font, 0);
+	g1 = d2_GetResourceBankEntry(font, 1);
+	g2 = d2_GetResourceBankEntry(font, 2);
+	g3 = d2_GetResourceBankEntry(font, 3);
+	x = e->x - 0x20;
+	y = *(int*) (f + 0x20) - g0->h - 0x64;
+	d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+	d2_DrawShapeFrame(x, y, surf, font, 0);
+	d2_DrawShapeFrame(x, g0->h + y + 0x64, surf, font, 1);
+	d2_DrawShapeFrame(x, g0->h + y, surf, font, 2);
+	d2_AddDirtyRect(x - 0xc, y, 0x40, g1->h + g0->h + 0x64);
+	y = io_CursorYGold - g3->h / 2;
+	x += g0->w / 2 - g3->w / 2;
+	d2_DrawShapeFrame(x, y, surf, font, 3);
+	*(int*) 0xfa5f08 = x;
+	*(int*) 0xfa5f0c = y;
+	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
+		d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
+		_itoa(*(int*) (f + 0x12c), buf, 10);
+		d2_RenderWrappedText(*(int*) 0xfa5f08, *(int*) 0xfa5f0c, g3->w, g3->h, surf, buf, 8);
+	}
+#else
 	D2_POPUP_ELEMENT* e;
 	char* font;
 	D2_POPUP_GLYPH* g0;
@@ -67,4 +132,5 @@ void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
 		_itoa(*(int*) (f + 0x12c), buf, 10);
 		d2_DrawWordWrappedText(x, y, g3->w, g3->h, surf, buf, 8);
 	}
+#endif
 }

@@ -13,7 +13,7 @@ void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e)
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+unsigned short __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 
 #define shp_LightTable (*(unsigned short**) 0x6f0460)
 
@@ -21,22 +21,29 @@ unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned 
 int __cdecl shp_BuildLightTable(signed char bias)
 {
 	int i;
-	int limit;
 	unsigned char red = 0;
 	unsigned char green = 0;
 	unsigned char blue = 0;
 
 	shp_LightTable = (unsigned short*) m_alloc(0x20000, "d2:shp:shp_LightTable");
-	if (shp_LightTable == 0)
-		return 0;
-
-	limit = 255 - bias;
-	for (i = 0; i < 0x10000; i++) {
-		d3_UnpackSurfaceRgb(i, &red, &green, &blue);
-		red = red < limit ? (unsigned char) (red + bias) : 255;
-		green = green < limit ? (unsigned char) (green + bias) : 255;
-		blue = blue < limit ? (unsigned char) (blue + bias) : 255;
-		shp_LightTable[i] = (unsigned short) d3_PackSurfaceRgb(red, green, blue);
+	if (shp_LightTable != 0) {
+		for (i = 0; i < 0x10000; i++) {
+			d3_UnpackSurfaceRgb(i, &red, &green, &blue);
+			if (blue < 255 - bias)
+				blue += bias;
+			else
+				blue = 255;
+			if (green < 255 - bias)
+				green += bias;
+			else
+				green = 255;
+			if (red < 255 - bias)
+				red += bias;
+			else
+				red = 255;
+			shp_LightTable[i] = d3_PackSurfaceRgb(red, green, blue);
+		}
+		return 1;
 	}
-	return 1;
+	return 0;
 }
