@@ -1031802,7 +1031802,6 @@ name = "ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 symbol = "_ahm_GetCommandPayloadSize"
 size = 752
-cflags = "/O2 /Gd /G5"
 updated_by = "verify"
 updated_at = "2026-12-02T02:56:25+00:00"
 status = "SIZE_MISMATCH"
