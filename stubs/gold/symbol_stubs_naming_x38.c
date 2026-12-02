@@ -12,10 +12,7 @@
 double dbl_1_5 = 0;
 
 /* Function stubs */
-int __cdecl d2_ConfirmTextIdMessageBox(void)
-{
-	return 0;
-}
+
 
 int __cdecl d2_OpenInputIcon(void)
 {

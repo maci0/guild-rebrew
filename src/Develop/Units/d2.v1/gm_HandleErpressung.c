@@ -44,6 +44,14 @@ void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define ERPRESSUNG_ACCEPT 0
+#define s_6acc74 ((char*) 0x62d4c4)
+#define d2_ShowModalMessageBox ((void (__cdecl *)(char*, int)) 0x521180)
+#else
+#define ERPRESSUNG_ACCEPT 2
+#endif
+
 /* ADDRESS: GOLDDE 0x005b6ed0 */
 int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
 {
@@ -75,7 +83,7 @@ int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
 	result = 0;
 	do {
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == ERPRESSUNG_ACCEPT) {
 				if (chance >= gm_RandomMod(8)) {
 					pos = gm_GameTime;
 					gm_AddTime(&pos, 0x60, 0, 0);

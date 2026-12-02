@@ -291,9 +291,7 @@ void __cdecl sb_ReleaseSampleBank(char* p)
 {
 }
 
-void __cdecl snd_ReleaseAllSampleBanks(void)
-{
-}
+
 
 
 

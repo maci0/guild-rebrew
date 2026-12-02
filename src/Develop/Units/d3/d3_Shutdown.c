@@ -1,3 +1,106 @@
+#ifdef REBREW_GOLD
+#include "Develop/Units/m_alloc/m_alloc.h"
+void __cdecl d3_SelectSceneContext(int, int);
+void __cdecl d3_DisposeObject(char*);
+void __cdecl d3_DestroyEffect(char*);
+void __cdecl d3_DestroyFloor(char*);
+void __cdecl d3_DestroySky(char*);
+void __cdecl d3_DestroyAllEffects(void);
+void __cdecl d3_ReleaseAnim(char*, char);
+void __cdecl d3_DestroyActiveSky(void);
+void __cdecl d3_ShutdownFloorTiles(void);
+void __cdecl d3_ResetGeometryScratchState(void);
+void __cdecl d3d_ReleaseRenderDevice(void);
+void __cdecl dd_ReleaseDisplayResources(void);
+
+/* ADDRESS: GOLD 0x0043c240 */
+void __cdecl d3_Shutdown(void)
+{
+    int saved;
+    int i;
+    char* context;
+
+    if (*(unsigned char*)0x633451 == 0) {
+        return;
+    }
+    *(unsigned char*)0x633451 = 0;
+    *(unsigned int*)(*(char**)(*(char**)0x633448 + 0x1ec) + 0xfc) = (*(unsigned int*)0x633dc4 >> 4) * 25;
+    saved = *(int*)0x633444;
+    *(unsigned int*)(*(char**)(*(char**)0x633448 + 0x1ec) + 0x100) = *(unsigned int*)0x633dc4 * 2;
+    d3_DisposeObject(*(char**)0x633448);
+    *(char**)0x633448 = 0;
+    context = (char*)0xfd7c20;
+    for (i = 0; i < 64; ++i, context += 0x3e0) {
+        if (i != saved && *(int*)context != 0) {
+            d3_SelectSceneContext(i, 1);
+            while (*(char**)0xfc52f0 != (char*)0xfc2700) {
+                d3_DisposeObject(*(char**)0xfc52f0);
+            }
+            *(int*)0x6338c4 = 0;
+            while (*(char**)0xfb98f4 != (char*)0xfb9280) {
+                d3_DestroyEffect(*(char**)0xfb98f4);
+            }
+            if (*(char**)0x633738 != 0) {
+                d3_DestroyFloor(*(char**)0x633738);
+                *(char**)0x633738 = 0;
+            }
+            if (*(char**)0x633dd4 != 0) {
+                d3_DestroySky(*(char**)0x633dd4);
+                *(char**)0x633dd4 = 0;
+            }
+            if (*(void**)(*(char**)0x5fb5b0 + 0x3c8) != 0) {
+                m_FreeTracked(*(void**)(*(char**)0x5fb5b0 + 0x3c8));
+                *(void**)(*(char**)0x5fb5b0 + 0x3c8) = 0;
+            }
+        }
+    }
+    if (saved != *(int*)0x633444) {
+        d3_SelectSceneContext(saved, 1);
+    }
+    while (*(char**)0xfc52f0 != (char*)0xfc2700) {
+        d3_DisposeObject(*(char**)0xfc52f0);
+    }
+    if (*(char**)0x633738 != 0) {
+        d3_DestroyFloor(*(char**)0x633738);
+        *(char**)0x633738 = 0;
+    }
+    if (*(char**)0x633dd4 != 0) {
+        d3_DestroySky(*(char**)0x633dd4);
+        *(char**)0x633dd4 = 0;
+    }
+    d3_DestroyAllEffects();
+    if (*(void**)(*(char**)0x5fb5b0 + 0x3c8) != 0) {
+        m_FreeTracked(*(void**)(*(char**)0x5fb5b0 + 0x3c8));
+        *(void**)(*(char**)0x5fb5b0 + 0x3c8) = 0;
+    }
+    while (*(char**)0xfc2ffc != (char*)0xfc4a40) {
+        (*(void (__cdecl**)(char*))(*(char**)0xfc2ffc + 0x1e8))(*(char**)0xfc2ffc);
+    }
+    while (*(char**)0xfc26e0 != (char*)0xfe7440) {
+        d3_ReleaseAnim(*(char**)0xfc26e0, 1);
+    }
+    if (*(int*)0xfb9900 != 0 && *(void**)0xfb9908 != 0) {
+        m_FreeTracked(*(void**)0xfb9908);
+        *(void**)0xfb9908 = 0;
+        *(int*)0xfb9900 = 0;
+        *(int*)0xfb9904 = 0;
+    }
+    m_FreeTracked(*(void**)0xfc2de0);
+    *(void**)0xfc2de0 = 0;
+    m_FreeTracked(*(void**)0xfe75c0);
+    *(void**)0xfe75c0 = 0;
+    d3_DestroyActiveSky();
+    ((void (__cdecl*)(void))0x45aed0)();
+    d3_ShutdownFloorTiles();
+    ((void (__cdecl*)(void))0x45fcf0)();
+    d3_ResetGeometryScratchState();
+    *(int*)0xfba940 = 0;
+    if (*(unsigned char*)0x63345c != 0) {
+        d3d_ReleaseRenderDevice();
+    }
+    dd_ReleaseDisplayResources();
+}
+#else
 typedef struct {
 	int used;
 	char pad4[0x3d8];
@@ -101,3 +204,5 @@ void __cdecl d3_Shutdown(void)
 	g_1041d08 = 0;
 	d3_ShutdownFinalNoop();
 }
+
+#endif

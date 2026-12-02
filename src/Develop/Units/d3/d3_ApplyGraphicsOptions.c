@@ -1,4 +1,4 @@
-#include "client_game_tables.h"
+#include "../../DieGildeAddOn/game/client_game_tables.h"
 
 
 typedef struct Flags215 {

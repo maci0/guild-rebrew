@@ -3627,8 +3627,7 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 		return;
 	}
 	if (existing != 0) {
-		t = *(unsigned char*) (best + 0x164);
-		if (abs(*(unsigned char*) (existing + 0x164) - t) < 6) {
+		if (abs(*(unsigned char*) (existing + 0x164) - *(unsigned char*)(best + 0x164)) < 6) {
 			amt_NotifyOfficeLost(existing, *(unsigned char*) (existing + 0x169));
 			amt_NotifyOfficeAppointed(best, *(unsigned char*) (existing + 0x169));
 			t = *(unsigned char*) (best + 0x164);
@@ -3639,6 +3638,7 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 			}
 			return;
 		}
+		t = *(unsigned char*)(best + 0x164);
 		if (t >= 1 && t <= 6) {
 			amt_SendOfficeCommand((unsigned char) b[0], best, 0, 1, 0xff);
 			amt_SendOfficeCommand((unsigned char) a[0], 0, 0, 1, 0xff);

@@ -40,10 +40,19 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 
+#if defined(REBREW_GOLD)
+#define g_6ac4c8 ((char*) 0x62cd7c)
+#define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
+#define d2_ShowWrappedText ((void (__cdecl *)(int, int, int, int, int)) 0x5bd340)
+#define d2_SetElementEnabled ((void (__cdecl *)(int, int)) 0x475e30)
+#endif
+
 /* ADDRESS: GOLDTL 0x005d9f70 */
 /* ADDRESS: GOLDDE 0x005bb7d0 */
-int __cdecl d2_RunBeweiseDetailsTrialDialog(unsigned short* entity, unsigned short* other)
+int __cdecl d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 {
+	unsigned short* entity = (unsigned short*) actor;
+	unsigned short* other = (unsigned short*) target;
 	int flag;
 	int sel;
 	int n;

@@ -9,7 +9,7 @@ extern int g_100f884;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
-#include "game_player.h"
+#include "../../DieGildeAddOn/game/game_player.h"
 extern char* sv_SelectedBuilding;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_GameTimeHour;

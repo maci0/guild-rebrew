@@ -32,15 +32,9 @@ int __cdecl d2_RunStudiumOfferDialog(void)
 	return 0;
 }
 
-int __cdecl d2_ShowChooseProfessionDialog2(void * a, void * b)
-{
-	return 0;
-}
 
-int __cdecl d2_ShowGiftDialog(void * a, void * b)
-{
-	return 0;
-}
+
+
 
 void __cdecl d3_CloseBookPagerDialog(void* a)
 {

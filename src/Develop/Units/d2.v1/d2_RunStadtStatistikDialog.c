@@ -47,12 +47,32 @@ int __cdecl d2_GetControlValue(int id);
 int __cdecl main_RunFrameLoop(void* fn, int id);
 void __cdecl d2_DestroyForm(char* dlg);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_7F4C00 0x770ae0
+#define ADDR_868080 0x7e3f60
+#define STATS_FORM ((char*) 0x62d440)
+#define STATS_VALUE_05C (*(int*) (d2_Controls + n * 0x2ec + 0x4c))
+#define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))
+#define STATS_WINDOW_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define STATS_POSITIVE_VALUE gfx.f[1]
+#define dbl_1_0 (*(double*) 0x5eb8a8)
+#define g_662cc0 (*(double*) 0x5ebaf8)
+#define g_662c38 (*(double*) 0x5eba38)
+#define d2_EqualizeWindowButtonWidths ((void (__cdecl *)(int, int, char*, int)) 0x473640)
+#define d2_CreateGuiWindow ((int (__cdecl *)(int, int)) 0x475ca0)
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
 #define ADDR_7F4C00 0x79cca0
 #define ADDR_868080 0x810120
 #else
 #define ADDR_7F4C00 0x7f4c00
 #define ADDR_868080 0x868080
+#endif
+#if !defined(REBREW_GOLD)
+#define STATS_FORM "panel\\statistik_stadt"
+#define STATS_VALUE_05C (((D2_CONTROL_TL*) d2_Controls)[n].value_05c)
+#define STATS_VALUE_058 (((D2_CONTROL_TL*) d2_Controls)[n].value_058)
+#define STATS_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
+#define STATS_POSITIVE_VALUE gfx.f[3]
 #endif
 /* ADDRESS: GOLDTL 0x005d42e0 */
 /* ADDRESS: GOLDDE 0x005b5b40 */
@@ -95,7 +115,7 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0xc, 0, 0, 0);
-	dlg = d2_LoadForm(0, 0, "panel\\statistik_stadt");
+	dlg = d2_LoadForm(0, 0, STATS_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -114,7 +134,7 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 	}
 	io_AppendText((char*) (0x1f1b), n + 0x1f1c);
 	io_AppendText((char*) (0x1f21), (int) (gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
-	n = (int) ((gfx.f[3] > 0.0 ? gfx.f[3] : 0.0) * g_662c38);
+	n = (int) ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * g_662c38);
 	io_AppendText((char*) (0x1f22), n);
 	d2_SetForm(dlg, 3);
 	d2_DrawCityHistoryCharts((unsigned short) g_775340, gfx, d2_CurrentWindowId);
@@ -128,15 +148,15 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 		items[row] = n;
 		io_FormatTextBuffer(buf, row + 0x1f25);
 		d2_EqualizeWindowButtonWidths(0x19, i, buf, d2_CurrentWindowId);
-		((D2_CONTROL_TL*) d2_Controls)[n].value_05c = 1;
-		((D2_CONTROL_TL*) d2_Controls)[n].value_058 = 1;
+		STATS_VALUE_05C = 1;
+		STATS_VALUE_058 = 1;
 		d2_CreateGuiWindow(n, mask);
 		*(char*) &r = cp[-1];
 		*(char*) &g = cp[0];
 		*(char*) &b = cp[1];
 		for (j = i + 5; j < i + 15; j++) {
-			d2_DrawLine(((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 1, j,
-				((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0xb, j, r, g, b);
+			d2_DrawLine(STATS_WINDOW_WIDTH - 1, j,
+				STATS_WINDOW_WIDTH - 0xb, j, r, g, b);
 		}
 		row++;
 		cp += 3;

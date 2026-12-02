@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/client_types.h"
 extern char* sv_SelectedBuilding;
-#include "game_data.h"
+#include "../../DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 extern volatile int gm_GameTicks;
 extern char* lpObjektePROT;

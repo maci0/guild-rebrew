@@ -59,10 +59,28 @@ char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_1016198 0xf8f368
+#define PRIV_WINDOW_STRIDE 0x3c4
+#define PRIV_WINDOW_FIRST 0xf8f364
+#define PRIV_MESSAGE (*(char**) 0x144153c)
+#define PRIV_FORM ((char*) 0x62d480)
+#define str_dollar_C ((char*) 0x602548)
+#define g_68b300 ((char*) 0x60c6a0)
+#define PRIV_DISABLED (*(int*) (d2_Controls + h * 0x2ec + 0x3c))
+#define PRIV_VALUE (*(int*) (d2_Controls + h * 0x2ec + 0x50))
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8
 #else
 #define ADDR_1016198 0x1016198
+#endif
+#if !defined(REBREW_GOLD)
+#define PRIV_WINDOW_STRIDE 0x3cc
+#define PRIV_WINDOW_FIRST 0x1016194
+#define PRIV_MESSAGE (*(char**) 0x14ac69c)
+#define PRIV_FORM "panel\\privilegien"
+#define PRIV_DISABLED (((D2_CONTROL_TL*) d2_Controls)[h].disabled)
+#define PRIV_VALUE (((D2_CONTROL_TL*) d2_Controls)[h].value_060)
 #endif
 /* ADDRESS: GOLDTL 0x005d4a20 */
 /* ADDRESS: GOLDDE 0x005b6280 */
@@ -90,7 +108,7 @@ void __cdecl d2_ShowPrivilegien(void)
 	mode = 2;
 	ptr = 0;
 	if (((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f1b1 != 0) {
-		d2_ShowPrivilegMessage(*(char**)0x14ac69c, 0, 0x657c7);
+		d2_ShowPrivilegMessage(PRIV_MESSAGE, 0, 0x657c7);
 		return;
 	}
 	if (!d2_TutorialAllowsFlag(2)) {
@@ -101,7 +119,7 @@ void __cdecl d2_ShowPrivilegien(void)
 		((int*) &q)[i] = 0;
 	}
 	q.kind = 1;
-	dlg = d2_LoadForm(0, 0, "panel\\privilegien");
+	dlg = d2_LoadForm(0, 0, PRIV_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) dlg);
 	changed = 1;
@@ -149,8 +167,8 @@ void __cdecl d2_ShowPrivilegien(void)
 				d2_SetForm((int) dlg, 2);
 				io_AppendText((char*) ((int) str_dollar_C));
 				sel = -1;
-				*(int*) (d2_CurrentWindowId * 0x3cc + 0x1016194) = 0;
-				*(int*) (d2_CurrentWindowId * 0x3cc + ADDR_1016198) = 0;
+				*(int*) (d2_CurrentWindowId * PRIV_WINDOW_STRIDE + PRIV_WINDOW_FIRST) = 0;
+				*(int*) (d2_CurrentWindowId * PRIV_WINDOW_STRIDE + ADDR_1016198) = 0;
 				if (mode == 2) {
 					d2_SetForm((int) dlg, 1);
 					io_AppendText((char*) (0x1cdd));
@@ -192,8 +210,8 @@ void __cdecl d2_ShowPrivilegien(void)
 						h = d2_GetWindowListItem((int) dlg, 2,
 							io_AppendText((char*) ((int) fmt), q.name));
 						keys[i] = -1;
-						((D2_CONTROL_TL*) d2_Controls)[h].disabled = 1;
-						((D2_CONTROL_TL*) d2_Controls)[h].value_060 = 1;
+						PRIV_DISABLED = 1;
+						PRIV_VALUE = 1;
 						count++;
 					}
 				}

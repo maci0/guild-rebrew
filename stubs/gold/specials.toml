@@ -1451,3 +1451,48 @@ impl = ""
 
 [specials.d3_ComputeObjectWorldBounds]
 impl = ""
+
+[specials.d2_ShowBecircenDialog]
+impl = ""
+
+[specials.evt_ParseIfHead]
+impl = ""
+
+[specials.ls_LoadSavegame]
+impl = ""
+
+[specials.d2_RunDivorceAction]
+impl = ""
+
+[specials.gm_ApplyMiracleEffect]
+impl = ""
+
+[specials.gm_RunDuelChallengeAction]
+impl = ""
+
+[specials.d2_RunErpressungDialog]
+impl = ""
+
+[specials.d3_InvalidateSceneRenderCache]
+impl = ""
+
+[specials.snd_ReleaseAllSampleBanks]
+impl = ""
+
+[specials.d3_LoadSceneAndTerrain]
+impl = ""
+
+[specials.d2_ConfirmTextIdMessageBox]
+impl = ""
+
+[specials.d2_ShowChooseProfessionDialog2]
+impl = ""
+
+[specials.d2_ShowGiftDialog]
+impl = ""
+
+[specials.d2_RunBeweiseSichtenAltDialog]
+impl = ""
+
+[specials.d2_RunUnterschlagungDialog]
+impl = ""

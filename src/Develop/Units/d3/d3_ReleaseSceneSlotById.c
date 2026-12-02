@@ -1,7 +1,7 @@
 
 
 
-#include "he_tables.h"
+#include "../../DieGildeAddOn/game/he_tables.h"
 
 extern Rec7dc6e0 g_7dc6e0[64];
 

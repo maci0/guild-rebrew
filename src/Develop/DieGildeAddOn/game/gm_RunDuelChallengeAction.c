@@ -14,6 +14,12 @@ int __cdecl d2_ShowDuelChallengeDialog(unsigned char*);
 /* Two dialog outcomes: the shop path builds a 0xf8-byte request record from
  * the owner id and four random-range globals; the quest path fills a
  * five-dword descriptor and looks up the record for id 0x1d66. */
+#if defined(REBREW_GOLD)
+#define gm_TargetPersonTypeMask (*(int*) 0x5eed68)
+#define g_66601c (*(int*) 0x5eed6c)
+#define d2_OpenTargetPicker ((int (__cdecl *)(void*, char*, int, void*)) 0x5c1280)
+#endif
+
 /* ADDRESS: GOLDTL 0x005d6030 */
 /* ADDRESS: GOLDDE 0x005b7890 */
 int __cdecl gm_RunDuelChallengeAction(char* actor, char* request)

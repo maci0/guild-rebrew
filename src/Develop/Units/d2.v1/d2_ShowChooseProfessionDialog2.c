@@ -78,9 +78,33 @@ char __cdecl gm_GetRangeStatId(int, int);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define PROFESSION_FORM ((char*) 0x62d660)
+#define PROFESSION_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define PROFESSION_HEIGHT (*(short*) (0xf8f12a + d2_CurrentWindowId * 0x3c4))
+#define PROFESSION_CONTROL ((char*) g_00f8f080 + id * 0x2ec)
+#define PROFESSION_SHOWN (*(int*) (PROFESSION_CONTROL + 0x4c))
+#define PROFESSION_FLAGS (*(int*) (PROFESSION_CONTROL + 0x1c0))
+#define PROFESSION_TEXT (PROFESSION_CONTROL + 0xbc)
+#define PROFESSION_COLOR (*(int*) (PROFESSION_CONTROL + 0x1bc))
+#define g_14a5adc ((char**) 0x143a97c)
+#define g_14ce8d8 (*(int*) 0x1467398)
+#define main_LoopFlags (*(int*) 0x760638)
+#else
+#define PROFESSION_FORM "privillegien\\CHOOSEPROFESSION2"
+#define PROFESSION_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)
+#define PROFESSION_HEIGHT (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].height)
+#define PROFESSION_SHOWN (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
+#define PROFESSION_FLAGS (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
+#define PROFESSION_TEXT (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0xcc))
+#define PROFESSION_COLOR (((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)
+#endif
+
 /* ADDRESS: GOLDDE 0x005bce80 */
-int __cdecl d2_ShowChooseProfessionDialog2(Ent* e, Req* p)
+int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
 {
+	Ent* e = (Ent*) actor;
+	Req* p = (Req*) request;
 	int colw;
 	int n;
 	int dlg;
@@ -95,24 +119,24 @@ int __cdecl d2_ShowChooseProfessionDialog2(Ent* e, Req* p)
 	int i;
 
 	n = (int)(gm_CalcPersonWealth(e->id) * 0.015f);
-	dlg = d2_LoadForm(0, 0, "privillegien\\CHOOSEPROFESSION2");
+	dlg = d2_LoadForm(0, 0, PROFESSION_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	colw = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x40) / 5;
-	rowh = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].height - 0x84) / 3;
+	colw = (PROFESSION_WIDTH - 0x40) / 5;
+	rowh = (PROFESSION_HEIGHT - 0x84) / 3;
 	x0 = (colw - ((Font*) d2_FileObjTable)->w) / 2;
 	io_AppendText((char*) (0x1a9a), (p->female != 0) + 0x1aa0, p->id, n);
 	for (i = 1; i <= 15; i++) {
 		id = d2_AddElementToWindow((i - 1) % 5 * colw + x0 + 0x20, (i - 1) / 5 * rowh + x0 + 0x64, i - 1 + 0x5a2, d2_CurrentWindowId);
-		((D2_CONTROL_TL*)d2_Controls)[id].value_05c = 1;
-		((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0 = 3;
+		PROFESSION_SHOWN = 1;
+		PROFESSION_FLAGS = 3;
 		s = g_14a5adc[i - 1];
-		d = ((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0xcc);
+		d = PROFESSION_TEXT;
 		do {
 			c = *s++;
 			*d++ = c;
 		} while (c != 0);
-		((D2_CONTROL_TL*)d2_Controls)[id].value_1cc = 0x56;
+		PROFESSION_COLOR = 0x56;
 	}
 	result = 0;
 	while (main_RunFrameLoop(d2_ShowChooseProfessionDialog2, main_LoopFlags) != 0) {

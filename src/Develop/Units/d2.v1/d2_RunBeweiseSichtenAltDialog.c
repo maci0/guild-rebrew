@@ -47,6 +47,18 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl d2_RunBeweiseSichtenDialog(char*, char*);
 
+#if defined(REBREW_GOLD)
+#define EVIDENCE_FORM ((char*) 0x62cda8)
+#define EVIDENCE_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define gm_CollectEntityCrimesByGroup ((int (__cdecl *)(int*, int*, int*, short)) 0x4f3dd0)
+#define d2_DrawPersonCard ((void (__cdecl *)(int, int, int, int, Row*, int)) 0x5be500)
+#define d2_CreateRightAlignedText ((void (__cdecl *)(char*, int, int, int, int)) 0x5bd2e0)
+#define d2_RunBeweiseSichtenDialog ((int (__cdecl *)(char*, char*)) 0x5cdfe0)
+#else
+#define EVIDENCE_FORM "privillegien\\Beweise_Sichten"
+#define EVIDENCE_WIDTH (((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x)
+#endif
+
 /* ADDRESS: GOLDTL 0x005da820 */
 /* ADDRESS: GOLDDE 0x005bbdc0 */
 int __cdecl d2_RunBeweiseSichtenAltDialog(char* e, char* request)
@@ -80,7 +92,7 @@ int __cdecl d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 		}
 		return gs_StartCourtTrial(e, who, b[0], 1);
 	}
-	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Sichten");
+	dlg = d2_LoadForm(0, 0, EVIDENCE_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x173f));
@@ -107,7 +119,7 @@ int __cdecl d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 			rows[i].x = 0x32;
 			rows[i].y = i * 0x69 + 10;
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, &rows[i], 1);
-			d2_CreateRightAlignedText(text, ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x - 0xf, i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
+			d2_CreateRightAlignedText(text, EVIDENCE_WIDTH - 0xf, i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
 		}
 	} else {
 		io_AppendText((char*) (0x1741), gm_LocalPlayerSlot);

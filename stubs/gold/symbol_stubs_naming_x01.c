@@ -389,10 +389,7 @@ void* __cdecl d3_LoadOrReuseTexture(char* a, int b, unsigned int c, unsigned int
 	return (void*) 0;
 }
 
-int __cdecl d3_LoadSceneAndTerrain(void* stream)
-{
-	return 0;
-}
+
 
 void __cdecl d3_LoadTextureSurfaceTl(void* resource)
 {

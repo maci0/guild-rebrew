@@ -1,5 +1,5 @@
-#include "../../Units/Error/error.h"
-#include "../../Units/m_alloc/m_alloc.h"
+#include "../Error/error.h"
+#include "../m_alloc/m_alloc.h"
 
 #include <stdio.h>
 #include <stdlib.h>

@@ -27,10 +27,16 @@ void __cdecl amt_SendOfficeCommand(void *, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char *, int, int, char *);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+#define ai_FindEntityInFavorRange ((int (__cdecl *)(void*, int, F8, float, float, int*)) 0x4a63f0)
+#define gm_FindEntityCandidatesInRange ((unsigned int (__cdecl *)(void*, unsigned int, unsigned int*, float, float, unsigned short*)) 0x4a5b50)
+#endif
+
 /* ADDRESS: GOLDTL 0x005d9000 */
 /* ADDRESS: GOLDDE 0x005ba860 */
-void __cdecl gm_ApplyMiracleEffect(unsigned char *e, int mode)
+void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
 {
+	unsigned char *e = (unsigned char*) actor;
 	char msg[0x400];
 	char t1[0x400];
 	char t2[0x400];

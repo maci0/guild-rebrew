@@ -29,6 +29,7 @@ typedef struct
 void __cdecl d3_SetObjectEulerRotation(char* o, int a, int b, int c);
 void __cdecl d3_SetNodePositionXYZ(char* o, int a, int b, int c);
 
+/* ADDRESS: GOLD 0x0043ce60 */
 /* ADDRESS: GOLDTL 0x00439e70 */
 /* ADDRESS: GOLDDE 0x00432d80 */
 void __cdecl d3_InitSceneObject(char* o)
@@ -44,6 +45,18 @@ void __cdecl d3_InitSceneObject(char* o)
 		((D3_OBJ_INIT_VIEW*) o)->rec[i].v[4] = 0;
 		((D3_OBJ_INIT_VIEW*) o)->rec[i].v[5] = 0;
 	}
+#ifdef REBREW_GOLD
+    o[0x211] = (o[0x211] & 0xa2) | 2;
+    o[0x210] = (o[0x210] & 0x18) | 0x65;
+    o[0x212] &= 0xc1;
+    o[0x213] &= 0xcf;
+    *(int*)(o + 0x214) = 0;
+    *(int*)(o + 0x1f4) = 0;
+    *(int*)(o + 0x1f0) = 0;
+    *(int*)(o + 0x1fc) = 0;
+    *(int*)(o + 0x1f8) = 0;
+    *(int*)(o + 0x20c) = 0;
+#else
 	*(int*) (o + 0x1f8) = 0;
 	*(int*) (o + 0x1f4) = 0;
 	*(int*) (o + 0x200) = 0;
@@ -53,6 +66,7 @@ void __cdecl d3_InitSceneObject(char* o)
 	o[0x216] &= 0xf0;
 	o[0x214] = (o[0x214] & 8) | 0x95;
 	o[0x217] &= 0xf3;
+#endif
 	*(int*) (o + 0x218) = 1;
 	*(int*) (o + 0x220) = 0;
 	*(int*) (o + 0x224) = 0;
@@ -61,8 +75,14 @@ void __cdecl d3_InitSceneObject(char* o)
 	*(int*) (o + 0x1d4) = 0;
 	*(int*) (o + 0x44) = 0;
 	if (*(char**) (o + 0x1e8) != 0) {
+#ifdef REBREW_GOLD
+        *(int*)(*(char**)(o + 0x1e8) + 0x198) = 0;
+        *(int*)(*(char**)(o + 0x1e8) + 0x1a0) = 15;
+        *(float*)(*(char**)(o + 0x1e8) + 0x19c) = 0.3f;
+#else
 		*(int*) (*(char**) (o + 0x1e8) + 0x19c) = 15;
 		*(float*) (*(char**) (o + 0x1e8) + 0x198) = 0.3f;
+#endif
 		*(int*) (*(char**) (o + 0x1e8) + 0x1a4) = 0;
 		for (j = 0; j < 7; j++) {
 			(*(D3_OBJ_ANIM_BANK**) (o + 0x1e8))->lvl[j].n = 15;

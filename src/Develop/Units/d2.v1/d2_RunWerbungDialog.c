@@ -46,6 +46,16 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl io_ClearInputButtonFlags(int);
 
+#if defined(REBREW_GOLD)
+#define WERBUNG_ACCEPT 0
+#define WERBUNG_FORM ((char*) 0x62d40c)
+#define gm_CalcWerbungSteps ((int (__cdecl *)(int, int)) 0x5c6770)
+#define io_ClearInputButtonFlags ((void (__cdecl *)(int)) 0x4115b0)
+#else
+#define WERBUNG_ACCEPT 2
+#define WERBUNG_FORM "privillegien\\werbung2"
+#endif
+
 /* ADDRESS: GOLDDE 0x005b4590 */
 int __cdecl d2_RunWerbungDialog(unsigned short* target)
 {
@@ -56,7 +66,7 @@ int __cdecl d2_RunWerbungDialog(unsigned short* target)
 	int h;
 
 	cost = gm_CalcWerbungSteps(*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*) (target + 2));
-	dlg = d2_LoadForm(0, 0, "privillegien\\werbung2");
+	dlg = d2_LoadForm(0, 0, WERBUNG_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ce5), *target, cost);
@@ -67,7 +77,7 @@ int __cdecl d2_RunWerbungDialog(unsigned short* target)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == WERBUNG_ACCEPT) {
 				memset(&pkt, 0, sizeof(pkt));
 				pkt.type = 0x41;
 				pkt.x8 = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;

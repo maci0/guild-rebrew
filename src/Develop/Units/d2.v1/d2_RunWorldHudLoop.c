@@ -1,4 +1,4 @@
-#include "client_game_tables.h"
+#include "../../DieGildeAddOn/game/client_game_tables.h"
 extern int g_677508;
 extern int g_773ddc;
 extern int d3_CurrentFloor;

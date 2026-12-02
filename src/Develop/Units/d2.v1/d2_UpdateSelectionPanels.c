@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 #include <string.h>
-#include "game_data.h"
+#include "../../DieGildeAddOn/game/game_data.h"
 typedef struct SelectProto { unsigned char kind; unsigned char rest[0x24c]; } SelectProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6a25b4;

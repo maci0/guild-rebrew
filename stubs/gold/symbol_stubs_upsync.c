@@ -303,10 +303,7 @@ int __cdecl d2_RunActiveHistoryMissionDialog(void)
 	return 0;
 }
 
-int __cdecl d2_RunBeweiseSichtenAltDialog(void)
-{
-	return 0;
-}
+
 
 int __cdecl d2_RunBlutracheDialog(void)
 {
@@ -335,10 +332,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* a, char* b)
 {
 }
 
-int __cdecl d2_RunUnterschlagungDialog(char* a, int* b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_RunWeinkellerDialog(void)
 {

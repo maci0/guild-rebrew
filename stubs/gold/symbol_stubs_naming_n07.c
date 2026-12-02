@@ -33,10 +33,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(int a)
 {
 }
 
-int __cdecl d2_RunDivorceAction(unsigned char* a1, int* a2)
-{
-	return 0;
-}
+
 
 void __cdecl d2_RunKircheSpendenDialog(char* a)
 {
@@ -68,9 +65,7 @@ void __cdecl d3_SetAnimFrame(int h, void* a, int n)
 {
 }
 
-void __cdecl gm_ApplyMiracleEffect(char* a, int b)
-{
-}
+
 
 
 
@@ -81,9 +76,7 @@ int __cdecl gm_CollectPaymentOrLiquidate(int a, void* b, int c, char* d)
 
 
 
-void __cdecl gm_RunDuelChallengeAction(void* a, void* b)
-{
-}
+
 
 
 

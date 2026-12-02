@@ -60,10 +60,26 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 
+#if defined(REBREW_GOLD)
+#define ERPRESSUNG_FORM ((char*) 0x62d4e0)
+#define ERPRESSUNG_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define ERPRESSUNG_MESSAGE (*(char**) 0x1441704)
+#define gm_CollectEntityCrimesByGroup ((int (__cdecl *)(int*, int*, int*, unsigned short)) 0x4f3dd0)
+#define d2_DrawPersonCard ((void (__cdecl *)(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int)) 0x5be500)
+#define d2_CreateRightAlignedText ((void (__cdecl *)(char*, int, int, int, int)) 0x5bd2e0)
+#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#else
+#define ERPRESSUNG_FORM "privillegien\\erpressung"
+#define ERPRESSUNG_WIDTH (*(int*) (d2_CurrentWindowId * 0x3cc + (int) &d2_WindowMetricsView))
+#define ERPRESSUNG_MESSAGE (*(char**) &g_14ac864)
+#endif
+
 /* ADDRESS: GOLDTL 0x005d5930 */
 /* ADDRESS: GOLDDE 0x005b7190 */
-int __cdecl d2_RunErpressungDialog(unsigned char* p, int* q)
+int __cdecl d2_RunErpressungDialog(void* entity, void* request)
 {
+	unsigned char* p = (unsigned char*) entity;
+	int* q = (int*) request;
 	D2_ERPRESSUNG_CRIME_REC recs[0x20];
 	char buf[0x200];
 	int c[0x20];
@@ -113,7 +129,7 @@ int __cdecl d2_RunErpressungDialog(unsigned char* p, int* q)
 			return 0x10;
 		}
 	}
-	dlg = d2_LoadForm(0, 0, "privillegien\\erpressung");
+	dlg = d2_LoadForm(0, 0, ERPRESSUNG_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1d55));	d2_SetForm(dlg, 2);
@@ -144,7 +160,7 @@ int __cdecl d2_RunErpressungDialog(unsigned char* p, int* q)
 				r->x10 = 0x32;
 				r->x14 = y;
 				d2_DrawPersonCard(0x32, y, d2_CurrentWindowId, 0x56, r, 1);
-				d2_CreateRightAlignedText(text, *(int*) (d2_CurrentWindowId * 0x3cc + (int) &d2_WindowMetricsView) - 0xf, y + 0x2d, 200, 0x55);
+				d2_CreateRightAlignedText(text, ERPRESSUNG_WIDTH - 0xf, y + 0x2d, 200, 0x55);
 				r++;
 				y += 0x69;
 			} while (--k != 0);
@@ -163,7 +179,7 @@ int __cdecl d2_RunErpressungDialog(unsigned char* p, int* q)
 							io_FormatTextBuffer(buf, 0x1d52, *(unsigned short*) recs[i].p0);
 							d2_ShowModalMessageBox(buf, 0);
 						} else if (recs[i].x34 < 3) {
-							d2_ShowModalMessageBox(*(char**) &g_14ac864, 0);
+							d2_ShowModalMessageBox(ERPRESSUNG_MESSAGE, 0);
 						} else {
 							obj = gm_LookupEntityRecordById(ids[i]);
 							if (gm_HandleErpressung(p, (unsigned char*) obj) != 0) {

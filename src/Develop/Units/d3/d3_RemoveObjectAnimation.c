@@ -16,6 +16,39 @@ typedef struct Slot {
 #include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_UpdateObjectAnimPose(int);
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x00435740 */
+void __cdecl d3_RemoveObjectAnimation(char* o, char* name)
+{
+	int h;
+	Slot* slots;
+	int i;
+
+	if (o == 0) {
+		return;
+	}
+	h = *(int*) (o + 0x18);
+	slots = (Slot*) (o + 0x84);
+	for (i = 0; i < 3; i++) {
+		if (slots[i].name != 0 && strcmp(name, slots[i].name) == 0) {
+			slots[i].active = 0;
+			d3_ReleaseAnim(slots[i].name, 0);
+			slots[i].name = 0;
+		}
+	}
+	for (i = 0; i < 3; i++) {
+		if (slots[i].name != 0) {
+			break;
+		}
+	}
+	if (i == 3) {
+		o[0x194] = 0;
+	}
+	d3_BindAnimTrackNodes(h);
+	d3_UpdateObjectAnimPose(h);
+}
+
+#else
 /* ADDRESS: GOLDDE 0x0042eac0 */
 void __cdecl d3_RemoveObjectAnimation(char* o, char* name)
 {
@@ -46,3 +79,5 @@ void __cdecl d3_RemoveObjectAnimation(char* o, char* name)
 	d3_BindAnimTrackNodes(h);
 	d3_UpdateObjectAnimPose(h);
 }
+
+#endif

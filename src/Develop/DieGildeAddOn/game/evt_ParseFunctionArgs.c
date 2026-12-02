@@ -15,7 +15,10 @@ void __cdecl evt_ReadToken(int lex, EVT_TOKEN* t);
 void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
 void __cdecl evt_RequestScriptExit(char* c);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x422060: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_679460 0x5f86a8
+#define ADDR_67944C 0x5f8694
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x422060: addresses read from its body (D18) */
 #define ADDR_679460 0x624168
 #define ADDR_67944C 0x624154
 #else

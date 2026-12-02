@@ -25,10 +25,22 @@ int __cdecl d2_DestroyForm(int dlg);
 int __cdecl main_RunFrameLoop(void* fn, int msg);
 int __cdecl d2_CheckActionBlocker(int a, int b);
 
+#if defined(REBREW_GOLD)
+#define UNTERSCHLAGUNG_ACCEPT 0
+#define UNTERSCHLAGUNG_FORM ((char*) 0x62d538)
+#define g_664138 (*(float*) 0x5eceb0)
+#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#else
+#define UNTERSCHLAGUNG_ACCEPT 2
+#define UNTERSCHLAGUNG_FORM "privillegien\\unterschlagung"
+#endif
+
 /* ADDRESS: GOLDTL 0x005d6c50 */
 /* ADDRESS: GOLDDE 0x005b84b0 */
-int __cdecl d2_RunUnterschlagungDialog(int actor, int a1)
+int __cdecl d2_RunUnterschlagungDialog(char* entity, int* request)
 {
+    int actor = (int) entity;
+    int a1 = (int) request;
     char frame[0x114];
     u16* p;
     int dlg;
@@ -67,7 +79,7 @@ int __cdecl d2_RunUnterschlagungDialog(int actor, int a1)
         cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000, 0);
         return *(int*) (frame + 0);
     }
-    dlg = (int) d2_LoadForm(0, 0, "privillegien\\unterschlagung");
+    dlg = (int) d2_LoadForm(0, 0, UNTERSCHLAGUNG_FORM);
     *(int*) (frame + 0x8) = dlg;
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
@@ -76,7 +88,7 @@ int __cdecl d2_RunUnterschlagungDialog(int actor, int a1)
     d2_DialogButtonAction = -1;
     for (;;) {
         if (d2_DialogButtonAction != -1) {
-            if (d2_DialogButtonAction == 2) {
+            if (d2_DialogButtonAction == UNTERSCHLAGUNG_ACCEPT) {
                 if (d2_CheckActionBlocker(actor, 4) != 0) {
                     cm_RequestTransferCurrencyNoKill(*(int*) (actor + 4), -1, 0, h2);
                     cm_RequestModifyHealth(*(int*) (actor + 4), -4);

@@ -1,3 +1,26 @@
+#ifdef REBREW_GOLD
+char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+/* ADDRESS: GOLD 0x0043b6e0 */
+void __cdecl d3_InvalidateSceneRenderCache(unsigned char a)
+{
+    d3_VisitSceneObjectsUntilStopped(*(char**)0x5fb5b0, 0, 0x1ff,
+        (char (__cdecl*)(char*, void*))0x43b670, (void*)(unsigned int)a);
+    if (*(void**)0x633dd4 != 0) {
+        ((void (__cdecl*)(void*, int))0x45d680)(*(void**)0x633dd4, 0);
+    }
+    if (*(char**)0x633738 != 0) {
+        (*(char**)0x633738)[0x1c70] |= 1;
+    }
+    if (*(char**)0x633448 != 0 && *(char**)(*(char**)0x633448 + 0x1ec) != 0) {
+        *(int*)(*(char**)(*(char**)0x633448 + 0x1ec) + 0x100) = 0;
+        *(int*)(*(char**)(*(char**)0x633448 + 0x1ec) + 0xfc) = 0;
+        (*(unsigned char**)0x633448)[0x210] |= 4;
+        (*(unsigned char**)0x633448)[0x213] &= 0xfe;
+        *(int*)0xfb925c = 0;
+        *(int*)0xfb9220 = 0;
+    }
+}
+#else
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_CurrentFloor;
@@ -18,3 +41,5 @@ void __cdecl d3_InvalidateSceneRenderCache(unsigned char a)
 		((char*)d3_CurrentFloor)[0x8036] |= 1;
 	}
 }
+
+#endif

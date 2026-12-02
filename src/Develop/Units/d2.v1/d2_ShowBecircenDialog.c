@@ -24,10 +24,21 @@ int __cdecl gm_CalcBecircenFavor(void* tbl, int a0, int player);
 void __cdecl cm_RequestModifyHealth(int a, int b);
 void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 
+#if defined(REBREW_GOLD)
+#define BECIRCEN_ACCEPT 0
+#define BECIRCEN_FORM ((char*) 0x62d554)
+#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#define d2_CreateGuiWindow ((void (__cdecl *)(int, int, int, int)) 0x475ca0)
+#else
+#define BECIRCEN_ACCEPT 2
+#define BECIRCEN_FORM "privillegien\\becircen"
+#endif
+
 /* ADDRESS: GOLDTL 0x005d6ea0 */
 /* ADDRESS: GOLDDE 0x005b8700 */
-int __cdecl d2_ShowBecircenDialog(int entity)
+int __cdecl d2_ShowBecircenDialog(unsigned short* target)
 {
+    int entity = (int) target;
     int dlg;
     int wnd;
     char buf[0x100];
@@ -46,7 +57,7 @@ int __cdecl d2_ShowBecircenDialog(int entity)
         d2_ShowModalMessageBox(buf, 0);
         return 0;
     }
-    dlg = (int) d2_LoadForm(0, 0, "privillegien\\becircen");
+    dlg = (int) d2_LoadForm(0, 0, BECIRCEN_FORM);
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 1);
@@ -56,7 +67,7 @@ int __cdecl d2_ShowBecircenDialog(int entity)
     d2_DialogButtonAction = -1;
     for (;;) {
         if (d2_DialogButtonAction != -1) {
-            if (d2_DialogButtonAction == 2) {
+            if (d2_DialogButtonAction == BECIRCEN_ACCEPT) {
                 player = d2_GetControlValue(wnd);
                 if (d2_CheckActionBlocker((void*) ((int) &gm_EntitySlotTable + 540 * *(u16*) &gm_LocalPlayerSlot),
                                  player) != 0) {

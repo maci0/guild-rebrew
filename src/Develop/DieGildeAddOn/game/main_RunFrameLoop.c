@@ -190,6 +190,15 @@ extern void ls_SaveNetworkGame();
 extern void cm_SaveGameAndWait();
 
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x005309d0 */
+int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
+{
+	/* stub */
+	return 0;
+}
+
+#else
 /* ADDRESS: GOLDTL 0x005373e0 */
 /* ADDRESS: GOLDDE 0x0051ed60 */
 int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
@@ -574,3 +583,5 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 	}
 	return result;
 }
+
+#endif

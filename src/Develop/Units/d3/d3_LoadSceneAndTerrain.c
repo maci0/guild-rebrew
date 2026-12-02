@@ -22,6 +22,48 @@ void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
 
+#if defined(REBREW_GOLD)
+struct D3SM;
+struct D3SM* __cdecl d3sm_Create(int, int, int);
+char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
+void __cdecl d3_SetFloorTextureResolution(unsigned int);
+
+/* Gold has a smaller floor layout and explicitly refreshes texture resolution. */
+/* ADDRESS: GOLD 0x0051d300 */
+int __cdecl d3_LoadSceneAndTerrain(void* stream)
+{
+    int save;
+    char* floor;
+    int size;
+
+    d3_SelectSceneContext(1, 0);
+    ((void (__cdecl*)(int))0x447e60)(0);
+    d3_SelectSceneContext(0, 0);
+    d3_LoadSceneStream(0, stream, (SCENE_PROGRESS)0x537dc0);
+    d3_SelectSceneContext(1, 0);
+    d3_SelectSceneContext(0, 0);
+    floor = *(char**)0x633738;
+    if (*(int*)floor != 0x80 && *(int*)floor == 0x40)
+        size = 0x80;
+    else
+        size = 0x100;
+    *(struct D3SM**)0xfd7c50 = d3sm_Create((int)floor, size, 2);
+    save = *(int*)0x633444;
+    d3_SelectSceneContext(0, 0);
+    floor = *(char**)0x633738;
+    if (floor != 0) {
+        floor[0x1c70] = (floor[0x1c70] & ~0x1c) |
+            ((*(unsigned char*)0x61add8 << 2) & 0x1c);
+        d3_SetFloorTextureResolution(0x80);
+    }
+    d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0x1c0,
+        (void (__cdecl*)(char*))0x51d520);
+    d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0xc0,
+        (void (__cdecl*)(char*))0x51d560);
+    d3_SelectSceneContext(save, 0);
+    return 1;
+}
+#else
 /* ADDRESS: GOLDDE 0x0050b570 */
 int __cdecl d3_LoadSceneAndTerrain(void* stream)
 {
@@ -50,3 +92,4 @@ int __cdecl d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectSceneContext(save, 0);
 	return 1;
 }
+#endif

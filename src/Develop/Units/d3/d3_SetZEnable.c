@@ -16,3 +16,49 @@ void __cdecl d3_SetZEnable(unsigned char mode)
 		*(unsigned char*) 0x63342d = mode;
 	}
 }
+
+#include "Develop/Units/m_alloc/m_alloc.h"
+extern int dd_ComResult;
+
+/* Inferred name: releases Gold's depth surface, viewport and rendering device. */
+/* ADDRESS: GOLD 0x004370e0 */
+void __cdecl d3d_ReleaseRenderDevice(void)
+{
+    void* object;
+
+    m_FreeTracked(*(void**)0x633410);
+    *(void**)0x633410 = 0;
+    if (*(void**)0x633420 != 0) {
+        object = *(void**)0x631208;
+        if (object != 0) {
+            d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
+                (*(void***)object)[8])(object, 0, *(void**)0x633420);
+            if (d3d_LastResult != 0)
+                d3d_LogResultError((char*)0x5f944c, 0x2e1, (char*)0x5fa388);
+        }
+        object = *(void**)0x633420;
+        dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
+        *(void**)0x633420 = 0;
+    }
+    if (*(void**)0x63341c != 0) {
+        object = d3d_Device;
+        d3d_LastResult = ((int (__stdcall*)(void*, void*))
+            (*(void***)object)[6])(object, *(void**)0x63341c);
+        if (d3d_LastResult != 0)
+            d3d_LogResultError((char*)0x5f944c, 0x2e6, (char*)0x5fa348);
+        object = *(void**)0x63341c;
+        dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
+        *(void**)0x63341c = 0;
+    }
+    object = d3d_Device;
+    if (object != 0) {
+        dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
+        d3d_Device = 0;
+    }
+    object = *(void**)0x633414;
+    if (object != 0) {
+        dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
+        *(void**)0x633414 = 0;
+    }
+    *(unsigned char*)0x63342d = 0;
+}

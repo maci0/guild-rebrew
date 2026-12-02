@@ -2189,10 +2189,7 @@ void* __cdecl fcn_00426fd0(char* name)
 	return (void*) 0;
 }
 
-int __cdecl evt_ParseIfHead(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_004273d0(int a, int b, int c)
 {
@@ -3282,10 +3279,7 @@ int __cdecl fcn_0051e490(void* stream, int flags)
 	return 0;
 }
 
-int __cdecl ls_LoadSavegame(char* s, int n)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00526120(char* a, int b)
 {
@@ -3938,10 +3932,7 @@ int __cdecl fcn_005d6c50(char* a, int* b)
 	return 0;
 }
 
-int __cdecl d2_ShowBecircenDialog(unsigned short* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005da250(void* a, void* b)
 {

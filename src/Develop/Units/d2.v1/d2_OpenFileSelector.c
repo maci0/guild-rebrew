@@ -59,6 +59,29 @@ int __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define s_6acf98 ((char*) 0x62d7e8)
+#define s_6acf90 ((char*) 0x62d7e0)
+#define g_14ac654 (*(char**) 0x14414f4)
+#define g_14ce8d8 (*(int*) 0x1467398)
+#define SELECT_CONTROL (d2_Controls + recs[i].id * 0x2ec)
+#define SELECT_SHOWN (*(int*) (SELECT_CONTROL + 0x4c))
+#define SELECT_VALUE (*(int*) (SELECT_CONTROL + 0x5c))
+#define SELECT_WIDTH (*(short*) (SELECT_CONTROL + 0x14))
+#define SELECT_FLAGS (*(int*) (SELECT_CONTROL + 0x1c0))
+#define SELECT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
+#define d2_GetFormWindow ((int (__cdecl *)(int, int)) 0x475fe0)
+#define d2_CreateWindowScrollbar ((void (__cdecl *)(int, int, int, int, int, int*, int*, int*)) 0x52e890)
+#define d2_SetLabelText ((void (__cdecl *)(int, char*)) 0x4734c0)
+#define d2_SetElementFont ((void (__cdecl *)(int, int)) 0x4760a0)
+#else
+#define SELECT_SHOWN (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_05c)
+#define SELECT_VALUE (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_06c)
+#define SELECT_WIDTH (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].width)
+#define SELECT_FLAGS (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].flags_1d0)
+#define SELECT_WINDOW_WIDTH (((Win*)d2_CurrentWindow)->fc)
+#endif
+
 /* ADDRESS: GOLDDE 0x005c10d0 */
 int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
 {
@@ -99,10 +122,10 @@ int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, c
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {
 		recs[i].id = d2_ShowTxt(0, (short) (i * 24), recs[i].name, d2_CurrentWindowId);
-		((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_05c = 1;
-		((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_06c = 1;
-		((D2_CONTROL_TL*) d2_Controls)[recs[i].id].width = ((Win*)d2_CurrentWindow)->fc;
-		((D2_CONTROL_TL*) d2_Controls)[recs[i].id].flags_1d0 = 3;
+		SELECT_SHOWN = 1;
+		SELECT_VALUE = 1;
+		SELECT_WIDTH = SELECT_WINDOW_WIDTH;
+		SELECT_FLAGS = 3;
 	}
 	_itoa(count, buf, 10);
 	d2_SetLabelText(field, buf);

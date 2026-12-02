@@ -65,13 +65,53 @@ void __cdecl d3_RefreshBuildingPennants(void);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d3_UpdateSceneDetailLevel(int a, char b);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x50abf0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+/* Gold operands reviewed against the complete native loader at 0x51c980. */
+void __cdecl ch_DestroyAllCharacters(void);
+#define ch_ClearCharacters ch_DestroyAllCharacters
+#define d3_ClearAllSceneContexts ((void (__cdecl*)(void))0x50d490)
+#define d3_LoadSceneAndTerrain ((int (__cdecl*)(void*))0x51d300)
+#define gm_RebuildLoadedReferences ((unsigned int (__cdecl*)(void))0x5206e0)
+#define ls_ReloadAvatarStatesWrapper ((int (__cdecl*)(void*))0x51fbb0)
+#define ls_LoadActionsAndEvents ((int (__cdecl*)(void*))0x51fbc0)
+#define d3_RebuildWorldScene ((void (__cdecl*)(void))0x5117c0)
+#define ls_LoadCharacter ((int (__cdecl*)(void*))0x51e930)
+#define ls_LoadRoutePoints ((int (__cdecl*)(int))0x4c0040)
+#define d3_ResetWorldSceneState ((void (__cdecl*)(void))0x513770)
+#define d3_UpdateSceneDetailLevel ((void (__cdecl*)(int, char))0x5135c0)
+#define cm_LoadBuf (*(char**)0xf31140)
+#define ls_SaveVersion (*(int*)0x623658)
+#define gm_NextEntityId (*(int*)0x61a634)
+#define cut_NextCutsceneId (*(int*)0x61a638)
+#define g_7749d0 (*(int*)0x6f2618)
+#define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
+#define gm_SyncGameTime (*(pos14_7f4c00*)0x75e130)
+#define gm_ActiveTownIndex (*(unsigned char*)0x6f1bc5)
+#define gm_CityEntity (*(char**)0x6f1bf8)
+#define g_773d68 (*(int*)0x6f1bb8)
+#define g_773d6c (*(int*)0x6f1bbc)
+#define gm_EntityCount (*(int*)0x6f1bc0)
+#define g_773d7c (*(int*)0x6f1bcc)
+#define cm_LastCrimeId (*(int*)0x6f1b88)
+#define g_100dc00 (*(int*)0xf89580)
+#define gm_RichterKatholisch (*(char**)0x6f1bfc)
+#define gm_RichterEvangelisch (*(char**)0x6f1c00)
+#define gm_DifficultyLevel (*(int*)0x6f23fc)
+#define d3_CurrentFloor (*(int*)0x633738)
+#define g_7e2480 ((char*)0x75e640)
+#define g_7f3a5c ((char*)0x76f9bc)
+#define g_7f39c0 ((char*)0x76f920)
+#define vfs_RootDir (*(struct VFS_DIR**)0x6333fc)
+#define ADDR_6750E8 0x5f1084
+#define ADDR_7F3A58 0x76f9b8
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x50abf0: addresses read from its body (D18) */
 #define ADDR_6750E8 0x620094
 #define ADDR_7F3A58 0x79bb78
 #else
 #define ADDR_6750E8 0x6750e8
 #define ADDR_7F3A58 0x7f3a58
 #endif
+/* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
 /* ADDRESS: GOLDDE 0x0050abf0 */
 int __cdecl ls_LoadSavegame(char* cpath)

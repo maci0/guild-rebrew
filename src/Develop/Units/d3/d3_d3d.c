@@ -103,3 +103,70 @@ void __cdecl d3d_EndScene(void)
     }
 }
 unsigned char _dpad_fc28f4[151852];
+
+#if defined(REBREW_GOLD)
+typedef int (__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
+#define SET_BLEND_STATE(state, value, line, expression) do { \
+    d3d_LastResult = ((D3D_BLEND_METHOD)(*(void***)d3d_Device)[22])( \
+        d3d_Device, (state), (value)); \
+    if (d3d_LastResult != 0) \
+        d3d_LogResultError((char*)0x5f944c, (line), (char*)(expression)); \
+} while (0)
+
+/* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
+/* ADDRESS: GOLD 0x004387b0 */
+void __cdecl d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
+{
+    unsigned char key;
+    int enabled;
+
+    key = (unsigned char)test;
+    if (blend || additive) {
+        if (*(unsigned char*)0x63342e == 0) {
+            SET_BLEND_STATE(0x2f, 0x10, 0x505, 0x5fb360);
+            if (*(unsigned char*)0x5f9448)
+                SET_BLEND_STATE(0xe, 0, 0x507, 0x5fb308);
+            SET_BLEND_STATE(0x1b, 1, 0x508, 0x5fb2b0);
+            if (*(unsigned char*)0xfe798d & 8)
+                SET_BLEND_STATE(0x21, 1, 0x50a, 0x5fb258);
+            *(unsigned char*)0x63342e = 1;
+        }
+        if (additive) {
+            if (*(unsigned char*)0x63342f == 0) {
+                SET_BLEND_STATE(0x14, *(unsigned int*)0xfe79ac, 0x50f, 0x5fb1e8);
+                SET_BLEND_STATE(0x13, *(unsigned int*)0xfe79b0, 0x510, 0x5fb178);
+                if (*(unsigned char*)0x633432)
+                    SET_BLEND_STATE(0x1c, 0, 0x512, 0x5fb128);
+                *(unsigned char*)0x63342f = 1;
+            }
+        } else {
+            SET_BLEND_STATE(0x14, *(unsigned int*)0xfe79a4, 0x517, 0x5fb0b8);
+            SET_BLEND_STATE(0x13, *(unsigned int*)0xfe79a8, 0x518, 0x5fb048);
+            if (*(unsigned char*)0x633432)
+                SET_BLEND_STATE(0x1c, 1, 0x51a, 0x5faff8);
+            *(unsigned char*)0x63342f = 0;
+        }
+    } else if (*(unsigned char*)0x63342e != 0) {
+        SET_BLEND_STATE(0x2f, 0, 0x520, 0x5fb568);
+        if (*(unsigned char*)0x5f9448)
+            SET_BLEND_STATE(0xe, 1, 0x522, 0x5fb510);
+        SET_BLEND_STATE(0x1b, 0, 0x523, 0x5fb4b8);
+        if (*(unsigned char*)0xfe798d & 8)
+            SET_BLEND_STATE(0x21, 0, 0x525, 0x5fb460);
+        SET_BLEND_STATE(0x14, 1, 0x526, 0x5fb408);
+        SET_BLEND_STATE(0x13, 2, 0x527, 0x5fb3b0);
+        *(unsigned char*)0x63342e = 0;
+        *(unsigned char*)0x63342f = 0;
+    }
+    if (key != *(unsigned char*)0x633430) {
+        SET_BLEND_STATE(0x29, key, 0x52c, 0x5fafa0);
+        *(unsigned char*)0x633430 = key;
+    }
+    enabled = key != 0 && *(unsigned char*)0x63342e == 0;
+    if (enabled != *(unsigned char*)0x633431) {
+        SET_BLEND_STATE(0xf, enabled, 0x531, 0x5faf38);
+        *(unsigned char*)0x633431 = key != 0 && *(unsigned char*)0x63342e == 0;
+    }
+}
+#undef SET_BLEND_STATE
+#endif

@@ -31,6 +31,17 @@ extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 
+#if defined(REBREW_GOLD)
+#define COURTSHIP_FORM 0x62d40c
+#define g_6628b0 (*(float*) 0x5eb790)
+#define g_6628cc (*(float*) 0x5eb7ac)
+#define flt_0_0 (*(float*) 0x5eb788)
+#define d2_RunWerbungSelectDialog ((int (__cdecl *)(char*, int*)) 0x5c6bf0)
+#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#else
+#define COURTSHIP_FORM 0x6acbbc
+#endif
+
 /* ADDRESS: GOLDTL 0x005d3120 */
 /* ADDRESS: GOLDDE 0x005b4980 */
 int __cdecl d2_RunCourtshipDialog(int entity, int* request)
@@ -93,7 +104,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 	if (mode == 1) {
 		return d2_RunWerbungSelectDialog((char*) entity, request);
 	}
-	h = d2_LoadForm(0, 0, (char*) 0x6acbbc);
+	h = d2_LoadForm(0, 0, (char*) COURTSHIP_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 1);

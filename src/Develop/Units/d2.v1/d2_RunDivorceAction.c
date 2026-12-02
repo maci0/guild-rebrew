@@ -34,6 +34,18 @@ typedef struct {
 	int n;
 } DivorceDlgSel;
 
+#if defined(REBREW_GOLD)
+#define DIVORCE_ACCEPT 0
+#define DIVORCE_FORM ((char*) 0x62d4ac)
+#define g_6660d8 (*(double*) 0x5eede8)
+#define g_664ee8 (*(double*) 0x5edc48)
+#define g_6629a0 (*(double*) 0x5eb880)
+#define str_dollar_C ((char*) 0x602548)
+#else
+#define DIVORCE_ACCEPT 2
+#define DIVORCE_FORM "privillegien\\scheidung"
+#endif
+
 /* ADDRESS: GOLDTL 0x005d52d0 */
 /* ADDRESS: GOLDDE 0x005b6b30 */
 int __cdecl d2_RunDivorceAction(char* p)
@@ -76,7 +88,7 @@ int __cdecl d2_RunDivorceAction(char* p)
 	w = (float) gm_CalcPersonWealth(*(unsigned short*) p);
 	s.n = (int) (w * g_664ee8);
 	obj = gm_LookupEntityRecordById(*(int*) (p + 0x5c));
-	dlg = d2_LoadForm(0, 0, "privillegien\\scheidung");
+	dlg = d2_LoadForm(0, 0, DIVORCE_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -87,7 +99,7 @@ int __cdecl d2_RunDivorceAction(char* p)
 	d2_DialogButtonAction = -1;
 	for (;;) {
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == DIVORCE_ACCEPT) {
 				if (d2_CheckActionBlocker(p, 8) == 0 || gm_CheckEntityStock(p, s.n, gm_ActiveTownIndex) == 0) {
 					goto tail;
 				}

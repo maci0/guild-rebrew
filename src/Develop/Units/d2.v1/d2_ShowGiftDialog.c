@@ -23,10 +23,19 @@ extern int io_RightButtonReleased, d2_CurrentElementId, d2_DialogCloseRequested;
 #define SHP_REC (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]))
 #define SHP_ID (*(unsigned short*) SHP_REC)
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+#define GIFT_FORM 0x62d3fc
+#define GIFT_TRACE 0x62d3f4
+#else
+#define GIFT_FORM 0x6acbac
+#define GIFT_TRACE 0x6acba4
+#endif
+
 /* ADDRESS: GOLDTL 0x005d2470 */
 /* ADDRESS: GOLDDE 0x005b3cd0 */
-int __cdecl d2_ShowGiftDialog(int* arg2, unsigned short* arg3)
+int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 {
+	unsigned short* arg3 = (unsigned short*) target;
 	int v14 = -1;
 	float v4;
 	float selected;
@@ -69,7 +78,7 @@ int __cdecl d2_ShowGiftDialog(int* arg2, unsigned short* arg3)
 		if (ebp <= 0) return 0;
 	}
 	flag = (*(unsigned int*) ((char*) arg2 + 0x1c8) >> 5) & 1;
-	dlg = d2_LoadForm(0, 0, (char*) 0x6acbac);
+	dlg = d2_LoadForm(0, 0, (char*) GIFT_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -103,14 +112,14 @@ int __cdecl d2_ShowGiftDialog(int* arg2, unsigned short* arg3)
 *(unsigned short*) &gm_LocalPlayerSlot])), uv,
 				*(unsigned char*) &gm_ActiveTownIndex) != 0) {
 				flags = *(unsigned int*) ((char*) arg2 + 0x1c8) | 0x20;
-				cm_SendLogAction((char*) 0x6acba4);
+				cm_SendLogAction((char*) GIFT_TRACE);
 				cm_RequestMoveCredits(*(int*) ((char*) arg3 + 4),
 				    *(int*) ((char*) arg2 + 4),
 				    *(unsigned char*) &gm_ActiveTownIndex, uv);
 				cm_BeginPacketFieldDelta(arg2, *(int*) ((char*) arg2 + 4));
 				cm_AppendPacketFieldDelta(4, 1, 0x1c8, (char*) &flags);
 				cm_RequestChangeAttribute();
-				cm_SendTraceEnd((char*) 0x6acba4);
+				cm_SendTraceEnd((char*) GIFT_TRACE);
 			}
 			r = 1;
 			d2_DialogCloseRequested = 1;

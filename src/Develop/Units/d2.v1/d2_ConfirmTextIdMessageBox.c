@@ -39,6 +39,28 @@ void __cdecl d2_BringFormToFront(int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define CONFIRM_ACCEPT 0
+#define s_68d760 ((char*) 0x60eaa4)
+#define s_68d74c ((char*) 0x60ea90)
+#define s_68d730 ((char*) 0x60ea74)
+#define s_68d714 ((char*) 0x60ea58)
+#define s_68d704 ((char*) 0x60ea48)
+#define g_77534d (*(char*) 0x6f2f95)
+#define gm_GameTicks (*(volatile int*) 0x6333cc)
+#define main_LoopFlags (*(int*) 0x760638)
+#define CONFIRM_COUNT (*(short*) (d2_CurrentWindow + 0x1c))
+#define CONFIRM_IDS (*(int**) (d2_CurrentWindow + 0x18))
+#define CONFIRM_KIND (*(int*) ((char*) g_00f8f080 + id * 0x2ec + 0x18))
+#define d2_CreateRadioGroup ((int (__cdecl *)(int)) 0x46c480)
+#define d2_UpdateRadioGroup ((void (__cdecl *)(int)) 0x46c6b0)
+#else
+#define CONFIRM_ACCEPT 2
+#define CONFIRM_COUNT (((IdList*)d2_CurrentWindow)->count)
+#define CONFIRM_IDS (((IdList*)d2_CurrentWindow)->ids)
+#define CONFIRM_KIND (((D2_CONTROL_TL*)d2_Controls)[id].kind)
+#endif
+
 /* ADDRESS: GOLDDE 0x005c1410 */
 int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 {
@@ -75,9 +97,9 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	d2_CenterDialogWindows(h);
 	g_77534d = 1;
 	ctx = d2_CreateRadioGroup(0);
-	for (i = 0; i < ((IdList*)d2_CurrentWindow)->count; i++) {
-		id = ((IdList*)d2_CurrentWindow)->ids[i];
-		if (((D2_CONTROL_TL*)d2_Controls)[id].kind != 0x40) {
+	for (i = 0; i < CONFIRM_COUNT; i++) {
+		id = CONFIRM_IDS[i];
+		if (CONFIRM_KIND != 0x40) {
 			d2_AddToRadioGroup(ctx, id);
 		}
 	}
@@ -86,7 +108,7 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
 		}
-		if (d2_DialogButtonAction != 2) {
+		if (d2_DialogButtonAction != CONFIRM_ACCEPT) {
 			if (d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 				result = 0;

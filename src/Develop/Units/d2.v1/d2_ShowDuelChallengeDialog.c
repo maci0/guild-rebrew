@@ -52,6 +52,15 @@ void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define DUEL_ACCEPT 0
+#define s_6ac494 ((char*) 0x62cd48)
+#define d2_ShowModalMessageBox ((void (__cdecl *)(char*, int)) 0x521180)
+#define d2_DrawLawCandidateStatus ((void (__cdecl *)(int*)) 0x5bd3a0)
+#else
+#define DUEL_ACCEPT 2
+#endif
+
 /* ADDRESS: GOLDDE 0x005b75d0 */
 int __cdecl d2_ShowDuelChallengeDialog(unsigned char* e)
 {
@@ -90,7 +99,7 @@ int __cdecl d2_ShowDuelChallengeDialog(unsigned char* e)
 	d2_DialogButtonAction = -1;
 	do {
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == DUEL_ACCEPT) {
 				if (d2_CheckActionBlocker(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 2)) {
 					struct msg m;
 

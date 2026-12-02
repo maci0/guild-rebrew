@@ -139,10 +139,7 @@ void __cdecl d2_RunEquipmentDialog(int a)
 {
 }
 
-int __cdecl d2_RunErpressungDialog(void* a, void* b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_RunGebHotkeysDialog(void)
 {
@@ -266,9 +263,7 @@ int __cdecl d3_InitUniverse(void)
 	return 0;
 }
 
-void __cdecl d3_InvalidateSceneRenderCache(unsigned char a)
-{
-}
+
 
 char __cdecl d3_LoadCityScene(char* a)
 {

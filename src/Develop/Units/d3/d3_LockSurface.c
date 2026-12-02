@@ -32,3 +32,113 @@ locked:
 	*(unsigned int*) 0x1464fa0 = bits >> 3;
 	return (void*) desc[0x24 / 4];
 }
+
+void* __cdecl dd_LockPrimarySurface(void* surface);
+
+/* Inferred name: select software storage or lock the DirectDraw surface. */
+/* ADDRESS: GOLD 0x0041dec0 */
+char __cdecl dd_LockDrawingBuffer(void)
+{
+    void* buffer;
+
+    switch (*(unsigned int*)0x14635ac) {
+    case 0:
+        buffer = *(void**)0x14635a0;
+        if (buffer != 0) {
+            *(void**)0x1463590 = buffer;
+            *(int*)0x1463588 = -*(int*)0x1464fac;
+            *(int*)0x14661a0 = -*(int*)0x1463598;
+            return 1;
+        }
+        *(void**)0x1463590 = *(void**)0x1463584;
+        *(int*)0x1463588 = *(int*)0x1464fac;
+        *(int*)0x14661a0 = *(int*)0x1463598;
+        return 1;
+    case 1:
+    case 3:
+        buffer = dd_LockPrimarySurface(*(void**)0x631208);
+        *(void**)0x1463590 = buffer;
+        return buffer != 0;
+    case 2:
+    case 4:
+        *(void**)0x1463590 = *(void**)0x1463584;
+        *(int*)0x1463588 = *(int*)0x1464fac;
+        *(int*)0x14661a0 = *(int*)0x1463598;
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+/* Inferred name: DirectDraw path uses the helper that adds flags 0x801. */
+/* ADDRESS: GOLD 0x0041df80 */
+char __cdecl dd_LockDrawingBufferWithWait(void)
+{
+    void* buffer;
+
+    switch (*(unsigned int*)0x14635ac) {
+    case 0:
+        buffer = *(void**)0x14635a0;
+        if (buffer != 0) {
+            *(void**)0x1463590 = buffer;
+            *(int*)0x1463588 = -*(int*)0x1464fac;
+            *(int*)0x14661a0 = -*(int*)0x1463598;
+            return 1;
+        }
+        *(void**)0x1463590 = *(void**)0x1463584;
+        *(int*)0x1463588 = *(int*)0x1464fac;
+        *(int*)0x14661a0 = *(int*)0x1463598;
+        return 1;
+    case 1:
+    case 3:
+        buffer = d3_LockSurface(*(void**)0x631208, 0);
+        *(void**)0x1463590 = buffer;
+        return buffer != 0;
+    case 2:
+    case 4:
+        *(void**)0x1463590 = *(void**)0x1463584;
+        *(int*)0x1463588 = *(int*)0x1464fac;
+        *(int*)0x14661a0 = *(int*)0x1463598;
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+/* Inferred name: releases the active drawing buffer for valid display modes. */
+/* ADDRESS: GOLD 0x0041e050 */
+void __cdecl dd_UnlockDrawingBuffer(void)
+{
+    void* surface;
+
+    if (*(void**)0x1463590 != 0) {
+        switch (*(unsigned int*)0x14635ac) {
+        case 1:
+        case 3:
+            surface = *(void**)0x631208;
+            ((int (__stdcall*)(void*, void*))(*(void***)surface)[32])(surface, 0);
+        case 0:
+        case 2:
+        case 4:
+            *(void**)0x1463590 = 0;
+        }
+    }
+}
+
+/* Inferred name: color-fill Blt, restoring and retrying a lost surface. */
+/* ADDRESS: GOLD 0x0041e0a0 */
+char __cdecl dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
+{
+    unsigned int effects[25];
+    int result;
+
+    effects[0] = 100;
+    effects[20] = color;
+    while ((result = ((int (__stdcall*)(void*, void*, void*, void*, unsigned int, void*))
+        (*(void***)surface)[5])(surface, rect, 0, 0, 0x1000400, effects)) != 0) {
+        if (result != (int)0x887601c2)
+            return 0;
+        ((int (__stdcall*)(void*))(*(void***)surface)[27])(surface);
+    }
+    return 1;
+}
