@@ -42,9 +42,9 @@ void __cdecl d3_BuildMorphFrameNormals(char* anim, char* mesh)
 	float* normals;
 	float* bbox;
 	char* frame;
-	float pmin[4];
-	float pmax[4];
-	float sum[4];
+	float pmin[3];
+	float pmax[3];
+	float sum[3];
 	int i;
 	int j;
 	int k;
@@ -127,9 +127,9 @@ void __cdecl d3_BuildMorphFrameNormals(char* anim, char* mesh)
 			sum[0] = sum[0] + (*(float*)0x5eb780);
 			sum[1] = sum[1] + (*(float*)0x5eb780);
 			sum[2] = sum[2] + (*(float*)0x5eb780);
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (char) (sum[0] * (*(double*)0x5eba78));
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (char) (sum[1] * (*(double*)0x5eba78));
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (char) (sum[2] * (*(double*)0x5eba78));
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (char) (sum[0] * 127.5);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (char) (sum[1] * 127.5);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (char) (sum[2] * 127.5);
 		}
 		*(float*) (frame + 0x3c) = pmin[0];
 		*(float*) (frame + 0x40) = pmin[1];

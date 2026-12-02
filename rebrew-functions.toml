@@ -27141,7 +27141,7 @@ name = "d3_GetMaxVertexDistance"
 similarity = 100.0
 
 ["GOLD.0x00434d00".verification]
-source_hash = "19e95959e8be9f46e94066d9cf963efa099b6427c8aac4aa691c424a1536062d"
+source_hash = "64f6e76083f2b51ecc1867defbce3dc885d7b8eb7d21196fd7f5e91b427a13d8"
 reference_hash = "dfcf63fce76245ad314c395dffc7a6ad64f7dc3247c88ebcc8542aa9776fcd3e"
 reference_size = "83"
 headers_hash = "8a3ed6aa348123fdf7cad0c7f7015bd167204e28023a95d0db8c620b83d8d7b8"
@@ -27152,7 +27152,7 @@ module = "GOLD"
 va = "0x434d00"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f9d384a776484c576a39985d84403edf4740dabf5bc950178a3443df8fe20783"
+input_hash = "7425c581caecb5756df7dc1f5c07f2ec4ac05fe7ca818303932600d5bb065733"
 aligned_pairs = 32
 target_instructions = 32
 candidate_instructions = 32
@@ -27160,7 +27160,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-02T07:29:56+00:00"
+measured_at = "2026-12-02T16:34:26+00:00"
 
 ["GOLD.0x00435900"]
 size = 69
@@ -164852,7 +164852,7 @@ name = "d3_GetMaxVertexDistance"
 similarity = 100.0
 
 ["GOLDTL.0x004353b0".verification]
-source_hash = "19e95959e8be9f46e94066d9cf963efa099b6427c8aac4aa691c424a1536062d"
+source_hash = "64f6e76083f2b51ecc1867defbce3dc885d7b8eb7d21196fd7f5e91b427a13d8"
 reference_hash = "1a5d4cf58bc12eef5eb3612eb9a58a38e833a4fdfe5f74e5fe8203ad7cd77a98"
 reference_size = "83"
 headers_hash = "8a3ed6aa348123fdf7cad0c7f7015bd167204e28023a95d0db8c620b83d8d7b8"
@@ -164863,7 +164863,7 @@ module = "GOLDTL"
 va = "0x4353b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "bdc44b4582d0af839468b21467326903ad34e062cfed35a2d7a9c03486a20c72"
+input_hash = "48f427cbf93a484aed18e32ee9cd388d7c7f623c3ca8bada4918d7f302706c56"
 aligned_pairs = 32
 target_instructions = 32
 candidate_instructions = 32
@@ -164871,7 +164871,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-02T07:26:35+00:00"
+measured_at = "2026-12-02T16:34:58+00:00"
 
 ["GOLDTL.0x00435410"]
 size = 226
@@ -733453,25 +733453,36 @@ symbol = "_fcn_00446e10"
 kind = "FUNCTION"
 ["GOLD.0x0043da00"]
 size = 289
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:39+00:00"
+updated_by = "verify"
+updated_at = "2026-12-02T16:20:09+00:00"
+file = "src/Develop/Units/d3/d3_FreeObjectInflatedBanks.c"
+name = "d3_FreeObjectInflatedBanks"
+symbol = "_d3_FreeObjectInflatedBanks"
+kind = "FUNCTION"
+status = "SIZE_MISMATCH"
+similarity = 81.57894736842105
 
 ["GOLD.0x0043da00".verification]
-source_hash = "4bca38524d79171e599377d9c399044e8b073d318dd70821b3d2cede59f2799e"
+source_hash = "2b26531f654d9e718842bb0739ef89c04cef95c21699d444cf86ffe59f5056a6"
 reference_hash = "ab01d7618052c3e82fa0dcab13988afe33ccf35f2e0c10e0379d1d3105e95867"
 reference_size = "289"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "8a3ed6aa348123fdf7cad0c7f7015bd167204e28023a95d0db8c620b83d8d7b8"
+compiler_hash = "2007364c4102af72ad5c122cc437b0af08ce6759a9bd0a7220853c5c55607f3a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x43da00"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "1105a6ea3bc543eb28db07b08405019f535456ab16e03c5fe1ca34fc8f98f2f8"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:53+00:00"
+defines = "REBREW_GOLD"
+input_hash = "5fdffd97498c57fdef84d54af66095cccb9ce7b7b9a4639e73e33a86b854e41d"
+aligned_pairs = 62
+target_instructions = 76
+candidate_instructions = 76
+hunks = 11
+similarity = 81.57894736842105
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-02T16:20:44+00:00"
 
 [["GOLD.0x0043da00".binding_history]]
 action = "retire"
@@ -733506,6 +733517,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x0043da00".binding_history.replacement]
+
+[["GOLD.0x0043da00".binding_history]]
+action = "rebind"
+reason = "Current inventory head 43da00; callback push 43db8d; native frees four 198-stride inflated banks, clears object 1cc, then visits scene; prior blanket library-band retirement is contradicted by D3 native body."
+changed_at = "2026-12-02T16:19:56.192453+00:00"
+counterpart_va = 0
+
+["GOLD.0x0043da00".binding_history.previous]
+size = 289
+
+["GOLD.0x0043da00".binding_history.previous.verification]
+source_hash = "4bca38524d79171e599377d9c399044e8b073d318dd70821b3d2cede59f2799e"
+reference_hash = "ab01d7618052c3e82fa0dcab13988afe33ccf35f2e0c10e0379d1d3105e95867"
+reference_size = "289"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x43da00"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "1105a6ea3bc543eb28db07b08405019f535456ab16e03c5fe1ca34fc8f98f2f8"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x0043da00".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_FreeObjectInflatedBanks.c"
+name = "d3_FreeObjectInflatedBanks"
+symbol = "_d3_FreeObjectInflatedBanks"
+kind = "FUNCTION"
 ["GOLD.0x004621b0"]
 size = 290
 updated_by = "verify"
@@ -811735,17 +811778,17 @@ measured_at = "2026-10-22T08:35:58+00:00"
 ["GOLD.0x00535a60".binding_history.replacement]
 ["GOLD.0x00434d60"]
 size = 2023
-updated_by = "verify"
-updated_at = "2026-12-02T07:29:44+00:00"
+updated_by = "test"
+updated_at = "2026-12-02T16:34:26+00:00"
 file = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 name = "d3_BuildMorphFrameNormals"
 symbol = "_d3_BuildMorphFrameNormals"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 55.97920277296361
+status = "NEAR_MATCHING"
+similarity = 87.12522045855378
 
 ["GOLD.0x00434d60".verification]
-source_hash = "19e95959e8be9f46e94066d9cf963efa099b6427c8aac4aa691c424a1536062d"
+source_hash = "64f6e76083f2b51ecc1867defbce3dc885d7b8eb7d21196fd7f5e91b427a13d8"
 reference_hash = "fb876bf77a0a225b439a3beebd27fc1308aff96ae03110d27e532dfae3471152"
 reference_size = "2023"
 headers_hash = "8a3ed6aa348123fdf7cad0c7f7015bd167204e28023a95d0db8c620b83d8d7b8"
@@ -811756,15 +811799,15 @@ module = "GOLD"
 va = "0x434d60"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3b0473adabdbf069954afc2d3d0ef6a1e0ef47e1bff571e1750c3628513002aa"
-aligned_pairs = 323
+input_hash = "8feeb43d4ca5dc01cdd23c400f63e3c8dc3024118f4a70d71782f978f729eeee"
+aligned_pairs = 494
 target_instructions = 567
-candidate_instructions = 587
-hunks = 86
-similarity = 55.97920277296361
-status = "SIZE_MISMATCH"
+candidate_instructions = 567
+hunks = 57
+similarity = 87.12522045855378
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-02T07:29:56+00:00"
+measured_at = "2026-12-02T16:34:26+00:00"
 
 [["GOLD.0x00434d60".binding_history]]
 action = "retire"
@@ -811831,6 +811874,12 @@ file = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 name = "d3_BuildMorphFrameNormals"
 symbol = "_d3_BuildMorphFrameNormals"
 kind = "FUNCTION"
+
+[["GOLD.0x00434d60".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-02T16:34:26.399342+00:00"
+updated_by = "test"
 ["GOLD.0x005338c0"]
 size = 2026
 updated_by = "rehome"
@@ -1003992,7 +1004041,7 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x0042e970".verification]
-source_hash = "19e95959e8be9f46e94066d9cf963efa099b6427c8aac4aa691c424a1536062d"
+source_hash = "64f6e76083f2b51ecc1867defbce3dc885d7b8eb7d21196fd7f5e91b427a13d8"
 reference_hash = "6f89405f6f8e1686ed2b6746c80a9b6af73e415fbba950df88eee68d8985d0e6"
 reference_size = "83"
 headers_hash = "8a3ed6aa348123fdf7cad0c7f7015bd167204e28023a95d0db8c620b83d8d7b8"
@@ -1004003,7 +1004052,7 @@ module = "GOLDDE"
 va = "0x42e970"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "c31ace617d246886dc9765a759f439bd82a40764231d6da0c7d806a66a925d49"
+input_hash = "a2526442c218bb9547329c92aaa814890fc18088f396a5f83a9f105e66688ee2"
 aligned_pairs = 32
 target_instructions = 32
 candidate_instructions = 32
@@ -1004011,7 +1004060,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-02T07:26:41+00:00"
+measured_at = "2026-12-02T16:34:29+00:00"
 ["GOLDDE.0x00442560"]
 file = "src/Develop/Units/d3/d3_GetModelRadius.c"
 name = "d3_GetModelRadius"
