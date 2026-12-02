@@ -47,6 +47,13 @@ int __cdecl d2_GetControlValue(int id);
 int __cdecl main_RunFrameLoop(void* fn, int id);
 void __cdecl d2_DestroyForm(char* dlg);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
+#define ADDR_7F4C00 0x79cca0
+#define ADDR_868080 0x810120
+#else
+#define ADDR_7F4C00 0x7f4c00
+#define ADDR_868080 0x868080
+#endif
 /* ADDRESS: GOLDTL 0x005d42e0 */
 /* ADDRESS: GOLDDE 0x005b5b40 */
 void __cdecl d2_RunStadtStatistikDialog(void)
@@ -92,7 +99,7 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + 0x868080, 0x7f4c00);
+	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + ADDR_868080, ADDR_7F4C00);
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);

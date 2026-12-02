@@ -35,6 +35,13 @@ void __cdecl d2_RunFriedhofActions(int a0);
 void __cdecl d2_RunZigeunerInteriorHud(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_774658, d3_CameraHorizontalIndex, d3_CameraVerticalStep, d2_SuppressOverlay, g_67530c, g_675310;
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58cdd0: addresses read from its body (D18) */
+#define ADDR_6752A8 0x654f1c
+#define ADDR_1043378 0x661ce0
+#else
+#define ADDR_6752A8 0x6752a8
+#define ADDR_1043378 0x1043378
+#endif
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDE 0x0058cdd0 */
 void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
@@ -73,12 +80,12 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 	s3 = *(int*) &d3_CameraTargetRotation;
 	s4 = *(int*) &d3_CameraTargetRotY;
 	s5 = *(int*) &d3_CameraTargetRotZ;
-	*(int*) 0x6752a8 = *(int*) 0x6aada0;
+	*(int*) ADDR_6752A8 = *(int*) 0x6aada0;
 	*(int*) 0x6752ac = *(int*) 0x6aada4;
 	*(unsigned char*) 0x6752b0 = *(unsigned char*) 0x6aada8;
 	n = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	w = n * 0x3dc;
-	*(int*) (w + 0x1043378) = *(int*) 0x1043378;
+	*(int*) (w + ADDR_1043378) = *(int*) ADDR_1043378;
 	if (n != 0) {
 		sb_LoadBuildingVoiceBanks(buildingPtr);
 		if (n == -1 || *(char*) (w + 0x1043695) != 0) {
@@ -182,7 +189,7 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 		break;
 	}
 	if (n != -1) {
-		*(int*) (w + 0x1043378) = 0;
+		*(int*) (w + ADDR_1043378) = 0;
 		*(int*) 0x6b89c0 = 0;
 	}
 	sv_ResetSelectionState();

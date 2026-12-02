@@ -33,6 +33,13 @@ typedef struct Dlg005ad000 {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x591b10: addresses read from its body (D18) */
+#define ADDR_6AB180 0x6552f8
+#define ADDR_6AB168 0x982484
+#else
+#define ADDR_6AB180 0x6ab180
+#define ADDR_6AB168 0x6ab168
+#endif
 /* ADDRESS: GOLDTL 0x005ad000 */
 /* ADDRESS: GOLDDE 0x00591b10 */
 void __cdecl d2_RunKerkermeisterBribeDialog(void)
@@ -60,7 +67,7 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, (void*) 0x6ab180);
+	dlg = d2_LoadForm(0, 0, (void*) ADDR_6AB180);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	h = *(unsigned char*) &gm_ActiveTownIndex;
@@ -87,12 +94,12 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 			h = *(unsigned char*) &gm_ActiveTownIndex;
 			*(int*) (msg.pkt + 0x78) = gm_ConvertUnitsToAmount(
 			    d2_GetControlValue(ctl1), h);
-			cm_SendLogAction((void*) 0x6ab168);
+			cm_SendLogAction((void*) ADDR_6AB168);
 			cm_RequestMoveCredits(*(int*) (obj + 4),
 			             *(int*) ((unsigned long)&gm_EntityIdField + *(unsigned short*) &gm_LocalPlayerSlot * 0x21c),
 			             *(char*) &gm_ActiveTownIndex, *(int*) (msg.pkt + 0x78));
 			cm_SendCopyEntityData(msg.pkt + 0x18);
-			cm_SendTraceEnd((void*) 0x6ab168);
+			cm_SendTraceEnd((void*) ADDR_6AB168);
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) 0x5ad000, 0x677c7) != 0);

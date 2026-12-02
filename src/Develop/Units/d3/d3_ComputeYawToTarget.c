@@ -47,6 +47,13 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 
 #else
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x43c490: addresses read from its body (D18) */
+#define ADDR_662D40 0x615c40
+#define ADDR_662988 0x6158a8
+#else
+#define ADDR_662D40 0x662d40
+#define ADDR_662988 0x662988
+#endif
 /* ADDRESS: GOLDTL 0x00444700 */
 /* ADDRESS: GOLDDE 0x0043c490 */
 float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
@@ -60,7 +67,7 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 	float s;
 	float c;
 
-	d3_TransformToObjectSpace(obj, (float*) 0x662d40, a);
+	d3_TransformToObjectSpace(obj, (float*) ADDR_662D40, a);
 	d3_TransformPoint(obj, obj + 0x4c, pos);
 	a[0] -= pos[0];
 	a[2] -= pos[2];
@@ -74,8 +81,8 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 	dot = y + td[0] * a[0] + td[2] * a[2];
 	dot = ((-1.0f) > dot) ? -1.0f : ((dot < 1.0f) ? (((-1.0f) > dot) ? -1.0f : dot) : 1.0f);
 	ang = (float) acos(dot);
-	s = (float) sin(*(double*) 0x662988);
-	c = (float) cos(*(double*) 0x662988);
+	s = (float) sin(*(double*) ADDR_662988);
+	c = (float) cos(*(double*) ADDR_662988);
 	if (y + td[0] * (c * a[0] + s * a[2]) + td[2] * (c * a[2] - s * a[0]) > 0.0f) {
 		ang = -ang;
 	}

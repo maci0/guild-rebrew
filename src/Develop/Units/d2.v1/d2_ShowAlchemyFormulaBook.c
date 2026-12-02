@@ -64,6 +64,11 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56acf0: addresses read from its body (D18) */
+#define ADDR_6811B0 0x62b800
+#else
+#define ADDR_6811B0 0x6811b0
+#endif
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDE 0x0056acf0 */
 void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
@@ -124,7 +129,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	btn0 = two[0];
 	btn1 = two[1];
 	d2_SetForm(win, 2);
-	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (ADDR_6811B0));
 	list = d2_CreateRadioGroup(0);
 	count = 0;
 	ids = items;
@@ -151,7 +156,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm(win, 4);
-		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (ADDR_6811B0));
 		if (sel != 0) {
 			dlg = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
@@ -175,7 +180,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			owner = d2_RadioGroupItems[list].n;
 			d2_ClearRadioGroup(list);
 			d2_SetForm(win, 2);
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText((char*) (ADDR_6811B0));
 			list = d2_CreateRadioGroup(0);
 			count = 0;
 			ids = items;

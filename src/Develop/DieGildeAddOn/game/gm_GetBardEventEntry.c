@@ -1,5 +1,10 @@
 #if defined(REBREW_GOLD)
 #define BARD_EVENTS_VA 0x5ed1e8
+#elif defined(REBREW_GOLDDE)
+/* German twin GOLDDE 0x49a640 adds the relocated table address 0x617370 where the English twin adds 0x664480
+   (D18). As a plain number divisible by 0x30 the compiler would fold it into the multiplication, so it is a symbol. */
+extern char g_617370[];
+#define BARD_EVENTS_VA ((int) g_617370)
 #else
 #define BARD_EVENTS_VA 0x664480
 #endif

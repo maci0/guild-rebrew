@@ -22,6 +22,11 @@ float __cdecl gm_GetJusticeRating(void);
 float __cdecl gm_CalcWeightedLawFactor(int*);
 double __cdecl gm_CalcLaw00And01Factor(int*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
+#define ADDR_99F590 0x6157c0
+#else
+#define ADDR_99F590 0x99f590
+#endif
 /* ADDRESS: GOLDTL 0x004faed0 */
 /* ADDRESS: GOLDDE 0x004e6cb0 */
 void __cdecl gm_CollectOccupancyStats(float* out)
@@ -145,7 +150,7 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 	out[3] = flt_1_0 - (double) slot1_count / f;
 	out[1] = flt_1_0 - (double) slot0_count / f;
 	scale = flt_1_0 / (f + f);
-	for (rec = (char*) g_99ef90; rec < (char*) 0x99f590;) {
+	for (rec = (char*) g_99ef90; rec < (char*) ADDR_99F590;) {
 		for (n = 8; n != 0; n--) {
 			f = *(float*) rec;
 			if (!(f > flt_1_0)) {

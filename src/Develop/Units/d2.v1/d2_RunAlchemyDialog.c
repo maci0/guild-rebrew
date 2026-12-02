@@ -31,6 +31,11 @@ void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_DispatchAlchemyOrder(int, void *, int);
 void __cdecl d2_ShowGreenMessageBox(void *, char *, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56a570: addresses read from its body (D18) */
+#define ADDR_67D370 0x10071d7
+#else
+#define ADDR_67D370 0x67d370
+#endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDE 0x0056a570 */
 void __cdecl d2_RunAlchemyDialog(int a0)
@@ -159,7 +164,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {
-			if (*(unsigned int *)0x67d370 == pt[0]) {
+			if (*(unsigned int *)ADDR_67D370 == pt[0]) {
 				for (id = 0; id < 3; id++) {
 					if (exp == (unsigned int)id) {
 						if (d2_DispatchAlchemyOrder(a0, rec[id], val[id])) {
@@ -167,7 +172,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 						}
 					}
 				}
-			} else if (*(unsigned int *)0x67d370 == pt[1]) {
+			} else if (*(unsigned int *)ADDR_67D370 == pt[1]) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

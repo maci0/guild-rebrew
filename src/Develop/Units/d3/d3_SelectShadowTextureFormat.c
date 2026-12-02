@@ -17,6 +17,11 @@ extern char g_6b89bd;
 	    (int) g_6b5ddc, *(int*) 0x14ce744, *(int*) 0x14ce72c, \
 	    g_14ce86c, 1, 3, (f))
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44bf10: addresses read from its body (D18) */
+#define ADDR_10405F8 0xfe5a38
+#else
+#define ADDR_10405F8 0x10405f8
+#endif
 /* ADDRESS: GOLDTL 0x00456750 */
 /* ADDRESS: GOLDDE 0x0044bf10 */
 void __cdecl d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int maxSize, int unused2, int unused3,
@@ -37,7 +42,7 @@ void __cdecl d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int max
 	g_6b89b0 = shadowDepth;
 	g_1040600 = 1;
 	*(char*) 0x1040601 = formatFlag;
-	*(char*) 0x10405f8 = 1;
+	*(char*) ADDR_10405F8 = 1;
 	d3s_AllocCache(unused2, unused3);
 	r = 0;
 	g_6b89b8 = r;

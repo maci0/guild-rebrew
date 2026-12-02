@@ -2352,6 +2352,13 @@ void __cdecl srv_InitBuildingTypeTable(void)
 #pragma optimize("", on)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d4020: addresses read from its body (D18) */
+#define ADDR_665190 0x618078
+#define ADDR_665260 0x618148
+#else
+#define ADDR_665190 0x665190
+#define ADDR_665260 0x665260
+#endif
 /* ADDRESS: GOLDTL 0x004e7990 */
 /* ADDRESS: GOLDDE 0x004d4020 */
 float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
@@ -2381,7 +2388,7 @@ float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQu
 			}
 			tbl += 10;
 			j++;
-		} while ((int) tbl < 0x665190);
+		} while ((int) tbl < ADDR_665190);
 	}
 	code = *(int*) (target + 0x1cc);
 	if (code & 0x1000) {
@@ -2409,7 +2416,7 @@ float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQu
 					}
 					tbl += 10;
 					j++;
-				} while ((int) tbl < 0x665260);
+				} while ((int) tbl < ADDR_665260);
 			}
 		}
 		if (buildingQual >= 3) {

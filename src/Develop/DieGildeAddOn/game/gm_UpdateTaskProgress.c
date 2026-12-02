@@ -73,6 +73,11 @@ static int ent34(char* e)
 	return *(int*)(*(int*)(e + 0x184) + 0x34);
 }
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c59f0: addresses read from its body (D18) */
+#define ADDR_102D024 0x850fc0
+#else
+#define ADDR_102D024 0x102d024
+#endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
 /* ADDRESS: GOLDDE 0x004c59f0 */
 void __cdecl gm_UpdateTaskProgress(char* context)
@@ -337,9 +342,9 @@ lvl3:
 			msg.f[0] = *(int*)(obj + 4);
 			msg.f[1] = 0;
 			if (!d3sm_3D2SuperMap(base, (float*)(ent34(obj) + 0x4c),
-				(int*)0x102d020, (int*)0x102d024, &v28))
+				(int*)0x102d020, (int*)ADDR_102D024, &v28))
 				break;
-			if (gm_FindBestBalancedTile(obj, *(int*)0x102d020, *(int*)0x102d024, 0xc,
+			if (gm_FindBestBalancedTile(obj, *(int*)0x102d020, *(int*)ADDR_102D024, 0xc,
 				(unsigned int*)&v10, (unsigned int*)&v14))
 				p->timer = cm_RequestChTalkAction((char*)ent34(obj), v10, v14, 0);
 			p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*)(context + 0x10), msg.f);
@@ -353,9 +358,9 @@ tail1_body:
 			if (!p->f20)
 				break;
 			if (!d3sm_3D2SuperMap(base, (float*)(ent34(obj) + 0x4c),
-				(int*)0x102d020, (int*)0x102d024, &v28))
+				(int*)0x102d020, (int*)ADDR_102D024, &v28))
 				break;
-			if (gm_FindBestBalancedTile(obj, *(int*)0x102d020, *(int*)0x102d024, 0xc,
+			if (gm_FindBestBalancedTile(obj, *(int*)0x102d020, *(int*)ADDR_102D024, 0xc,
 				(unsigned int*)&v10, (unsigned int*)&v14))
 				p->timer = cm_RequestChTalkAction((char*)ent34(obj), v10, v14, 0);
 			msg.f[0] = *(int*)(obj + 4);

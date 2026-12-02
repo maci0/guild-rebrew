@@ -18,6 +18,11 @@ int __cdecl gm_CheckPrivilege(int, unsigned short*, unsigned int*);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 unsigned short __cdecl gm_RandomMod(int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f8420: addresses read from its body (D18) */
+#define ADDR_7F4CA2 0x79cd42
+#else
+#define ADDR_7F4CA2 0x7f4ca2
+#endif
 /* ADDRESS: GOLDTL 0x0050d6d0 */
 /* ADDRESS: GOLDDE 0x004f8420 */
 unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, unsigned int maxOffers,
@@ -47,7 +52,7 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 		if ((char) borrower[1] == 6) {
 			if (gm_GameTime.a < 6) {
 				v6 = (int) *(unsigned short*) (bank + 0x27);
-				v2 = *(char*) ((unsigned int) v6 * 0x21c + 0x7f4ca2);
+				v2 = *(char*) ((unsigned int) v6 * 0x21c + ADDR_7F4CA2);
 				if (v2 != 6 && v2 != 7) {
 					float have;
 
@@ -115,7 +120,7 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 				              * ((float) v6 * 0.16666667f));
 				v2 = *(char*) ((unsigned int) *(unsigned short*) (bank + 0x27) *
 				                   0x21c +
-				               0x7f4ca2);
+				               ADDR_7F4CA2);
 				if (v2 != 6 && v2 != 7 &&
 				    ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
 					offer = (float) v18;

@@ -18,6 +18,11 @@ void __cdecl m_FreeTracked(int);
 int __cdecl m_alloc(int, char*);
 int __cdecl ch_DownsamplePath(char*, void*, char*, void*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4081c0: addresses read from its body (D18) */
+#define ADDR_675AD8 0x13315e8
+#else
+#define ADDR_675AD8 0x675ad8
+#endif
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDE 0x004081c0 */
 /* ADDRESS: GOLD 0x00408490 */
@@ -35,7 +40,7 @@ unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
 #define WALK_PATH_CAPACITY 0x14d0c24
 #define WALK_PATH_CELLS_PTR 0x14d0c28
 #define WALK_PATH_CELLS 0x14cfc20
-#define WALK_PATH_ALLOC_TAG 0x675ad8
+#define WALK_PATH_ALLOC_TAG ADDR_675AD8
 #endif
 	int a0;
 	int v1;

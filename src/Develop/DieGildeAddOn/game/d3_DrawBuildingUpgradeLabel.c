@@ -7,6 +7,13 @@ void* __cdecl gm_QueryEntities(int, int, ...);
 char __cdecl d3_GetObjectScreenRect(void*, int*);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51b0d0: addresses read from its body (D18) */
+#define ADDR_6A1F84 0x64c4d0
+#define ADDR_68B3F8 0x635a48
+#else
+#define ADDR_6A1F84 0x6a1f84
+#define ADDR_68B3F8 0x68b3f8
+#endif
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDE 0x0051b0d0 */
 void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
@@ -26,7 +33,7 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 		}
 		ownerRec = d2_VisitedBuilding;
 	}
-	if (strstr(sceneNode, (char*) 0x6a1f84) == 0) {
+	if (strstr(sceneNode, (char*) ADDR_6A1F84) == 0) {
 		return;
 	}
 	strcpy(key, sceneNode + 0x10);
@@ -53,16 +60,16 @@ found:
 	}
 	if (*hit == 0xfd) {
 		if ((int) sv_SelectedBuilding != 0) {
-			sprintf(value, (char*) 0x68b3f8,
+			sprintf(value, (char*) ADDR_68B3F8,
 				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + 0x14a79c0),
 				*(char**) 0x14a5530);
 		} else {
-			sprintf(value, (char*) 0x68b3f8,
+			sprintf(value, (char*) ADDR_68B3F8,
 				*(char**) ((int) *(unsigned char*) ownerRec * 0x38 + 0x14a6558),
 				*(char**) 0x14a5530);
 		}
 	} else {
-		sprintf(value, (char*) 0x68b3f8,
+		sprintf(value, (char*) ADDR_68B3F8,
 			*(char**) ((int) *hit * 8 + 0x14a79c0), *(char**) 0x14a552c);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {

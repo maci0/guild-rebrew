@@ -23,6 +23,11 @@ typedef struct PathGrid {
 	int width;
 	PathNode* nodes;
 } PathGrid;
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41ea70: addresses read from its body (D18) */
+#define ADDR_678C10 0xfd0c8d
+#else
+#define ADDR_678C10 0x678c10
+#endif
 #if defined(REBREW_GOLD)
 /* Native Gold path state and neighbor/cost tables. */
 #define g_678c08 (*(int*) 0x005f7f60)
@@ -39,7 +44,7 @@ typedef struct PathGrid {
 #define PATH_STEP_ADDRESS 0x005f7f88
 #define PATH_ZERO_ADDRESS 0x005eb830
 #else
-#define PATH_X_ADDRESS 0x00678c10
+#define PATH_X_ADDRESS ADDR_678C10
 #define PATH_STEP_ADDRESS 0x00678c30
 #define PATH_ZERO_ADDRESS 0x00662950
 #endif

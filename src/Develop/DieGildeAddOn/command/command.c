@@ -4270,6 +4270,17 @@ void __cdecl d3_UpdateBuildingWimpelTextures(int idx);
 void __cdecl d2_ShowStatusBanner(char* a);
 void __cdecl gm_ApplyGameSettings(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b6d30: addresses read from its body (D18) */
+#define ADDR_79CCAA 0x79cca4
+#define ADDR_79CD44 0x130e908
+#define ADDR_71DA90 0x71c1a4
+#define ADDR_71C1A4 0x635018
+#else
+#define ADDR_79CCAA 0x79ccaa
+#define ADDR_79CD44 0x79cd44
+#define ADDR_71DA90 0x71da90
+#define ADDR_71C1A4 0x71c1a4
+#endif
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDE 0x004b6d30 */
 int __cdecl cm_ExSysMessage(char* pkt, char* out)
@@ -4316,7 +4327,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0) = *(int*) (buf + 0x11);
 		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4) = *(unsigned short*) (buf + 0x15);
 		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6) = *(int*) (buf + 0x17);
-		*(int*) SYSMSG_ADDRESS(0x7f4c0a, 0x79ccaa) = *(int*) (buf + 0x1b);
+		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA) = *(int*) (buf + 0x1b);
 		*(Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0) = *(Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0);
 		if (v == 0)
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
@@ -4363,7 +4374,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 			g_774954 = 1;
 		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810) == 5)
 			gm_SetFirstMissionJob(
-			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, 0x79cd44) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) * 0x21c),
+			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) * 0x21c),
 			    *(int*) (buf + 0x31));
 		break;
 	case 12:
@@ -4398,12 +4409,12 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		}
 		break;
 	case 17:
-		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) != 0xffff &&
+		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) != 0xffff &&
 		    (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c) +
-		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) * 0x21c) !=
+		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) * 0x21c) !=
 		         *(int*) (buf + 0x11) ||
 		     *(int*) (buf + 0x11) == -1))
-			*(int*) SYSMSG_ADDRESS(0x772e84, 0x71c1a4) = *(int*) SYSMSG_ADDRESS(0x772e84, 0x71c1a4) + 1;
+			*(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4) = *(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4) + 1;
 		break;
 	case 18:
 		v = *(int*) (pkt + 0x11);
@@ -4917,7 +4928,10 @@ int __cdecl cm_ChainNoop(void)
 }
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: GOLDTL 0x004cb650 */
+/* ADDRESS: GOLD 0x004caaa0 */
+/* ADDRESS: GOLDDE 0x004b8e30 */
+/* ADDRESS: SERVERDE 0x1000e290 */
 int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 {
 	ushort* building;
@@ -4928,34 +4942,40 @@ int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 
 	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x10));
 	if (building == (ushort*) 0) {
+#if defined(REBREW_SERVER) /* the clients do not log here; serverde_build.h compiles it out for SERVERDE */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4972,
 			"cm_ExSetGebBesitzer(): Could not find geb",
 			1
 		);
+#endif
 		return 1;
 	}
 
 	old_owner = (ushort*) gm_LookupEntityRecordById(*(int*) (cmd + 0x18));
 	if ((old_owner == (ushort*) 0) && (*(int*) (cmd + 0x18) != -1)) {
+#if defined(REBREW_SERVER) /* the clients do not log here; serverde_build.h compiles it out for SERVERDE */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4980,
 			"cm_ExSetGebBesitzer(): Could not find besitzer_id",
 			1
 		);
+#endif
 		return 1;
 	}
 
 	new_owner = (ushort*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
 	if ((new_owner == (ushort*) 0) && (*(int*) (cmd + 0x14) != -1)) {
+#if defined(REBREW_SERVER) /* the clients do not log here; serverde_build.h compiles it out for SERVERDE */
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x4990,
 			"cm_ExSetGebBesitzer(): Could not find eigentuemer_id",
 			1
 		);
+#endif
 		return 2;
 	}
 
@@ -4970,35 +4990,6 @@ int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
-#if !defined(REBREW_SERVER)
-/* ADDRESS: GOLDTL 0x004cb650 */
-/* ADDRESS: GOLD 0x004caaa0 */
-/* ADDRESS: GOLDDE 0x004b8e30 */
-int __cdecl cm_ExSetGebBesitzer(char* x, char* out)
-{
-	char* e;
-	unsigned short* a;
-	unsigned short* b;
-
-	e = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (x + 0x10));
-	if (e == 0)
-		return 1;
-	a = (unsigned short*) gm_LookupEntityRecordById(*(int*) (x + 0x18));
-	if (a == 0 && *(int*) (x + 0x18) != -1)
-		return 1;
-	b = (unsigned short*) gm_LookupEntityRecordById(*(int*) (x + 0x14));
-	if (b == 0 && *(int*) (x + 0x14) != -1)
-		return 2;
-	gm_AssignBuildingOwner(e, *b, *a);
-	if (out != 0) {
-		out[0] = 2;
-		out[1] = 0;
-		*(int*) (out + 6) = 0;
-	}
-	return 0;
-}
-#endif
 
 /* ADDRESS: SERVERDE 0x1000e330 */
 int __cdecl cm_ExSetWohnsitz(int cmd, char* result)

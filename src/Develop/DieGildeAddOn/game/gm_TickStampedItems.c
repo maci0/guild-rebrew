@@ -23,6 +23,11 @@ extern unsigned char gm_ActiveTownIndex;
  * each stamped object counts down, and expired ones are released with their
  * effect and sound. */
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a8590: addresses read from its body (D18) */
+#define ADDR_775320 0x71e440
+#else
+#define ADDR_775320 0x775320
+#endif
 /* ADDRESS: GOLDTL 0x005c6310 */
 /* ADDRESS: GOLDDE 0x005a8590 */
 void __cdecl gm_TickStampedItems(void)
@@ -39,7 +44,7 @@ void __cdecl gm_TickStampedItems(void)
 	if (gm_LocalPlayerSlot >= 0x300) {
 		return;
 	}
-	gm_GetElapsedMinutes((void*) 0x775320, &gm_GameTime);
+	gm_GetElapsedMinutes((void*) ADDR_775320, &gm_GameTime);
 	n = g_775330;
 	off = n * 0x21c;
 	for (; n < g_775330 + 0x20; n++) {

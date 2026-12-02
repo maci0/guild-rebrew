@@ -22,6 +22,13 @@ typedef struct BLD_PRODUCER_PROTO {
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4ec550: addresses read from its body (D18) */
+#define ADDR_8F9480 0x8a1520
+#define ADDR_99E0A0 0x946140
+#else
+#define ADDR_8F9480 0x8f9480
+#define ADDR_99E0A0 0x99e0a0
+#endif
 /* ADDRESS: GOLDTL 0x00500e40 */
 /* ADDRESS: GOLDDE 0x004ec550 */
 void __cdecl init_BuildObjectProducerTables(void)
@@ -42,24 +49,24 @@ void __cdecl init_BuildObjectProducerTables(void)
 	int cnt;
 	int n;
 
-	memset((void*) 0x8f9480, 0, 0x64);
+	memset((void*) ADDR_8F9480, 0, 0x64);
 	run = 0;
 	count = 0;
 	i = 0;
 	for (n = 0; n < 0x2dc; n++) {
-		((int*) 0x99e0a0)[n] = 0x58;
+		((int*) ADDR_99E0A0)[n] = 0x58;
 	}
 	bld = (unsigned char*) lpGebaeudePROT;
-	((int*) 0x8f9480)[8] = 0x2f;
-	((int*) 0x8f9480)[7] = 0x32;
-	((int*) 0x8f9480)[6] = 0x29;
-	((int*) 0x8f9480)[10] = 0x21;
-	((int*) 0x8f9480)[14] = 0x1e;
-	((int*) 0x8f9480)[15] = 0x1f;
-	((int*) 0x8f9480)[16] = 0x20;
-	((int*) 0x8f9480)[11] = 0x17;
-	((int*) 0x8f9480)[12] = 0x35;
-	((int*) 0x8f9480)[9] = 0x14;
+	((int*) ADDR_8F9480)[8] = 0x2f;
+	((int*) ADDR_8F9480)[7] = 0x32;
+	((int*) ADDR_8F9480)[6] = 0x29;
+	((int*) ADDR_8F9480)[10] = 0x21;
+	((int*) ADDR_8F9480)[14] = 0x1e;
+	((int*) ADDR_8F9480)[15] = 0x1f;
+	((int*) ADDR_8F9480)[16] = 0x20;
+	((int*) ADDR_8F9480)[11] = 0x17;
+	((int*) ADDR_8F9480)[12] = 0x35;
+	((int*) ADDR_8F9480)[9] = 0x14;
 	prev = 0x58;
 	do {
 		type = ((BUILDING_PROTOTYPE*)bld)->category;
@@ -89,7 +96,7 @@ void __cdecl init_BuildObjectProducerTables(void)
 			do {
 				if (*(unsigned short*) r != 0xffff) {
 					id = *(unsigned short*) r & 0x7fff;
-					tgt = ((int*) 0x8f9480)[((OBJECT_PROTOTYPE*) lpObjektePROT)[id].subtype];
+					tgt = ((int*) ADDR_8F9480)[((OBJECT_PROTOTYPE*) lpObjektePROT)[id].subtype];
 					t = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[tgt];
 					kind = ((BUILDING_PROTOTYPE*)t)->category;
 					cnt = 0;
@@ -105,8 +112,8 @@ void __cdecl init_BuildObjectProducerTables(void)
 						} while (j < 0x58);
 					}
 					tgt += cnt * run / count;
-					if (tgt < ((int*) 0x99e0a0)[id]) {
-						((int*) 0x99e0a0)[id] = tgt;
+					if (tgt < ((int*) ADDR_99E0A0)[id]) {
+						((int*) ADDR_99E0A0)[id] = tgt;
 					}
 				}
 				k++;
@@ -116,11 +123,11 @@ void __cdecl init_BuildObjectProducerTables(void)
 		bld += 0x24d;
 		i++;
 	} while (i < 0x58);
-	r = (unsigned char*) 0x99e0a0;
+	r = (unsigned char*) ADDR_99E0A0;
 	t = (unsigned char*) lpObjektePROT + 0x21;
 	do {
 		if (*(int*) r == 0x58) {
-			*(int*) r = ((int*) 0x8f9480)[*t];
+			*(int*) r = ((int*) ADDR_8F9480)[*t];
 		}
 		r += 4;
 		t += 0x41;

@@ -51,6 +51,11 @@ int __cdecl d2_ShowChooseProfessionDialog2(void *, void *);
 int __cdecl _ftol(void);
 int __cdecl d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b2ff0: addresses read from its body (D18) */
+#define ADDR_679794 0x62449c
+#else
+#define ADDR_679794 0x679794
+#endif
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_05c)
@@ -62,7 +67,7 @@ int __cdecl d2_ShowTxt(int, int, char *, int);
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].width)
 #define PLAYER_INFO_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
-#define PLAYER_INFO_EMPTY_TEXT 0x679794
+#define PLAYER_INFO_EMPTY_TEXT ADDR_679794
 #define PLAYER_INFO_PARTNER_LABEL g_14ad084
 #endif
 

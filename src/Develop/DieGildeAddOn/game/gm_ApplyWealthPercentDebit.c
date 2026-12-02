@@ -22,7 +22,7 @@ void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
 #define WEALTH_DEBIT_CURRENCY 0x00773d75
 #endif
 
-/* ADDRESS: GOLDDE 0x004a5b10 */
+/* GOLDDE 0x004a5b10 is the folded German body of both handlers; bound to gm_ApplyWealthPercentCredit (O14, decisions.md D17). */
 int __cdecl gm_ApplyWealthPercentDebit(void* noticeRequest)
 {
 	char buf[0x400];

@@ -40,6 +40,11 @@ int __cdecl cut_AssignTargetOrder(int, int, int, int, int);
 int __cdecl cut_RandMod(int);
 int __cdecl gm_HasActiveSpecialObject(int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c56b0: addresses read from its body (D18) */
+#define ADDR_9B0E20 0x128888b
+#else
+#define ADDR_9B0E20 0x9b0e20
+#endif
 /* ADDRESS: GOLDTL 0x004d89c0 */
 /* ADDRESS: GOLDDE 0x004c56b0 */
 unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetEnt)
@@ -107,8 +112,8 @@ unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int
 	if (*(int*) (cut_ActivePlayerEntity + 4) == g_68b79c && p[0x16] == 0) {
 		v9 = 0;
 		for (i = 0; i < *(unsigned char*) (g_772eb4 + 0x30); i++) {
-			if (*(int*) (g_772eb4 + 0x34 + i * 4) != -1 && ctx != 0x9b0e20 + i * 0x35c) {
-				v9 = 0x9b0e20 + i * 0x35c;
+			if (*(int*) (g_772eb4 + 0x34 + i * 4) != -1 && ctx != ADDR_9B0E20 + i * 0x35c) {
+				v9 = ADDR_9B0E20 + i * 0x35c;
 				break;
 			}
 		}

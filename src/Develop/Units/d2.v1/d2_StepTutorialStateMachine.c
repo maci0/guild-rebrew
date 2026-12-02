@@ -32,6 +32,11 @@ void __cdecl d2_ShowTutorialStep(void);
 int __cdecl d2_CheckTutorialCueClicked(void);
 void __cdecl d2_UpdateTutorialArrow(int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x563e90: addresses read from its body (D18) */
+#define ADDR_6B5C60 0x65ef80
+#else
+#define ADDR_6B5C60 0x6b5c60
+#endif
 /* ADDRESS: GOLDTL 0x0057e0a0 */
 /* ADDRESS: GOLDDE 0x00563e90 */
 int __cdecl d2_StepTutorialStateMachine(void)
@@ -305,7 +310,7 @@ label7:
 		d2_TutorialState[6] = *(int *)((int)d2_TutorialState[6] + 0x70);
 		d2_TutorialState[0] = 1;
 		d2_TutorialState[1] = 1;
-		d2_ShowStatusBanner((int)(void *)0x6b5c60);
+		d2_ShowStatusBanner((int)(void *)ADDR_6B5C60);
 		break;
 	default:
 		break;

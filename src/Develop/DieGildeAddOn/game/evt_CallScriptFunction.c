@@ -11,6 +11,15 @@ void __cdecl evt_EnterFunction(int a0, int a1);
 int __cdecl sprintf(char* a0, const char* a1, ...);
 char* __cdecl strcpy(char* a0, const char* a1);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x422da0: addresses read from its body (D18) */
+#define ADDR_679608 0x624310
+#define ADDR_6795D0 0x6242d8
+#define ADDR_679610 0x624318
+#else
+#define ADDR_679608 0x679608
+#define ADDR_6795D0 0x6795d0
+#define ADDR_679610 0x679610
+#endif
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDE 0x00422da0 */
 int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
@@ -26,13 +35,13 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	if (evt_ParseScript((int) scriptCtx) == 0) {
 		return 0;
 	}
-	obj = evt_FindDefinition((int) scriptCtx, (char*) 0x679608);
+	obj = evt_FindDefinition((int) scriptCtx, (char*) ADDR_679608);
 	if (obj == 0) {
-		evt_LogScriptError((int) scriptCtx, 0, (char*) 0x6795d0);
+		evt_LogScriptError((int) scriptCtx, 0, (char*) ADDR_6795D0);
 		return 0;
 	}
 	if (argCount != *(char*) (obj + 0x24)) {
-		evt_LogScriptError((int) scriptCtx, 0, (char*) 0x679610);
+		evt_LogScriptError((int) scriptCtx, 0, (char*) ADDR_679610);
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}

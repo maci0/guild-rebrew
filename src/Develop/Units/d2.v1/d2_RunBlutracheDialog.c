@@ -55,6 +55,17 @@ void __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c6d10: addresses read from its body (D18) */
+#define ADDR_6AD46C 0x656f74
+#define ADDR_6AD434 0x656f3c
+#define ADDR_67D370 0x627b78
+#define ADDR_6AD454 0x656f5c
+#else
+#define ADDR_6AD46C 0x6ad46c
+#define ADDR_6AD434 0x6ad434
+#define ADDR_67D370 0x67d370
+#define ADDR_6AD454 0x6ad454
+#endif
 /* ADDRESS: GOLDTL 0x005e5a50 */
 /* ADDRESS: GOLDDE 0x005c6d10 */
 void __cdecl d2_RunBlutracheDialog(char* entity)
@@ -71,7 +82,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 	int val;
 
 	if (*(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) {
-		d3snd_PlaySoundEffect(-7, 0, (char*) 0x6ad46c, -1);
+		d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6AD46C, -1);
 		d2_ShowGreenMessageBox(*(int*) 0x14b5a24, *(int*) 0x14b5a28, 0);
 		return;
 	}
@@ -87,7 +98,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dialog = d2_LoadForm(0, 0, (char*) 0x6ad434);
+	dialog = d2_LoadForm(0, 0, (char*) ADDR_6AD434);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
@@ -117,7 +128,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {
-			int clicked = *(int*) 0x67d370;
+			int clicked = *(int*) ADDR_67D370;
 			if (clicked == ids[0]) {
 				if (gm_CheckEntityStock((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], val, gm_ActiveTownIndex) != 0) {
 					cm_RequestChangeBits(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, 0x1cc, 4, 0x10, 0);
@@ -135,7 +146,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 					pkt.target_id = *(int*) (target + 4);
 					cm_SendCopyEntityData(&pkt);
 					io_FormatTextBuffer(text, 0x41da, 0x41c1);
-					sprintf(buf, (char*) 0x6ad454, val);
+					sprintf(buf, (char*) ADDR_6AD454, val);
 					d3snd_PlaySoundEffect(-7, 0, buf, -1);
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;

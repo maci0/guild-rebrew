@@ -38,6 +38,13 @@ void __cdecl cm_SendCopyEntityData(Msg5c23b0*);
 int __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a47f0: addresses read from its body (D18) */
+#define ADDR_8680B4 0x810154
+#define ADDR_14AB238 0x6a0145
+#else
+#define ADDR_8680B4 0x8680b4
+#define ADDR_14AB238 0x14ab238
+#endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
 /* ADDRESS: GOLDDE 0x005a47f0 */
 void __cdecl d2_ShowSellGebaeudeDialog(char* e)
@@ -57,7 +64,7 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 	p = gm_CalculateGebaeudeValue(e, *(char*) (e + 0x5c));
 	v = gm_AmountToUnits(p, gm_ActiveTownIndex);
 	d2_SetForm(win, 2);
-	h = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + 0x8680b4) * 2 + 0x9a8));
+	h = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8));
 	d2_CreateGuiWindow(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
@@ -78,7 +85,7 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 			m.other = *(int*) (e + 1);
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData(&m);
-			d2_ShowModalMessageBox(*(int*) 0x14ab238, 0);
+			d2_ShowModalMessageBox(*(int*) ADDR_14AB238, 0);
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction == 1) {

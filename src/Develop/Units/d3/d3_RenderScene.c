@@ -148,6 +148,17 @@ extern char d3_RenderQualityFlags[1];
 extern unsigned char g_6b7ffe;
 #define DEV_43ad20 ((D3_SCENE_DEVICE*) g_6b5de0)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x433ae0: addresses read from its body (D18) */
+#define ADDR_6B8014 0x661334
+#define ADDR_1042570 0xfe7870
+#define ADDR_1043028 0x139a1e8
+#define ADDR_6B8040 0x661358
+#else
+#define ADDR_6B8014 0x6b8014
+#define ADDR_1042570 0x1042570
+#define ADDR_1043028 0x1043028
+#define ADDR_6B8040 0x6b8040
+#endif
 /* ADDRESS: GOLDTL 0x0043ad20 */
 /* ADDRESS: GOLDDE 0x00433ae0 */
 void __cdecl d3_RenderScene(char a0, int a1)
@@ -164,17 +175,17 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		v3 = 0;
 		d3_SceneRenderLock = 0;
 	}
-	if (g_6b8018 && !v3 && *(int*) 0x6b8014) {
+	if (g_6b8018 && !v3 && *(int*) ADDR_6B8014) {
 		v10 = 3;
 		d3_SceneRenderLock = 1;
-		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, (void*) 0x1042570, 3, *(int*) 0x6b805c, 1.0f, 0);
+		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, (void*) ADDR_1042570, 3, *(int*) 0x6b805c, 1.0f, 0);
 		*(int*) 0x1043294 = 0;
 		*(int*) 0x10432a0 = 0x501502f9;
 		if (*(int*) 0x6b8300) {
 			d3_UpdateFloorVisibility(*(int*) 0x6b8300);
 		}
-		*(int*) 0x1043028 = 0;
-		d3_CollectSceneLights(*(int*) 0x6b8014, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
+		*(int*) ADDR_1043028 = 0;
+		d3_CollectSceneLights(*(int*) ADDR_6B8014, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
 		if (a0) {
 			d3_UpdateSceneLightFlickers();
 		}
@@ -183,7 +194,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		}
 		if (*(int*) 0x6b8300) {
 			if (g_6b8060 && g_6b8061) {
-				fogDistance = d3_CalcFloorFogDistance(*(int*) 0x6b8300, *(int*) 0x6b8014 + 0x4c, *(int*) 0x6b8014 + 0x18c);
+				fogDistance = d3_CalcFloorFogDistance(*(int*) 0x6b8300, *(int*) ADDR_6B8014 + 0x4c, *(int*) ADDR_6B8014 + 0x18c);
 				if (fogDistance < g_104329c) {
 					d3_SetFogRange((1.0f - (g_104329c - fogDistance) / g_104329c) * g_10425fc, fogDistance);
 				} else {
@@ -207,8 +218,8 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		for (v3 = (int) g_6b86ec; v3; v3 = *(int*) (v3 + 0x1f0)) {
 			d3_RenderRootSceneObjects(v3, 0);
 		}
-		if (*(int*) 0x1043028) {
-			d3_RenderPlanarReflections(*(int*) 0x1043028);
+		if (*(int*) ADDR_1043028) {
+			d3_RenderPlanarReflections(*(int*) ADDR_1043028);
 		}
 		for (outer = (int*) g_6b8068; outer; outer = (int*) outer[10]) {
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
@@ -236,7 +247,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, (g_6b7ffe == 0) * 2 + 1);
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 0);
 		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
-			d3_RenderShadowPatches(*(int*) 0x6b8014);
+			d3_RenderShadowPatches(*(int*) ADDR_6B8014);
 		}
 		if (*(int*) 0x6b8300) {
 			d3_RenderWaterFloorCells(*(int*) 0x6b8300, a1);
@@ -253,7 +264,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		*(int*) 0x6b803c = *(int*) 0x1042a00;
 		*(int*) 0x6b8030 = d3_FrameFaceCount;
 		d3_SceneRenderLock -= 1;
-		*(int*) 0x6b8040 = d3_FrameVertexCount;
+		*(int*) ADDR_6B8040 = d3_FrameVertexCount;
 		g_6b8034 = 0;
 		*(int*) 0x6b8038 = *(int*) 0x1052bb0;
 	}

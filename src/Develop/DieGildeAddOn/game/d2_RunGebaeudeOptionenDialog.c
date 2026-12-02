@@ -116,6 +116,11 @@ void __cdecl d2_ShowTechTreeEffects(int a);
 void __cdecl d2_RunFireExtinguishDialog(int a);
 int __cdecl main_RunFrameLoop(void* fn, int message);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a6350: addresses read from its body (D18) */
+#define ADDR_6AC690 0x6561fc
+#else
+#define ADDR_6AC690 0x6ac690
+#endif
 /* ADDRESS: GOLDTL 0x005c3f10 */
 /* ADDRESS: GOLDDE 0x005a6350 */
 void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
@@ -166,7 +171,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			return;
 	}
 	v.mode = gm_GetBuildingTypeCategory((unsigned char) ent[0]);
-	dlg = d2_LoadForm(0, 0, (char*) 0x6ac690);
+	dlg = d2_LoadForm(0, 0, (char*) ADDR_6AC690);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	v.ptr = gm_CalculateGebaeudeValue(ent, ent[0x5c]);

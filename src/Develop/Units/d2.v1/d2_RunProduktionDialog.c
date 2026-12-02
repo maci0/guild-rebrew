@@ -43,6 +43,11 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, void*);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_RestoreHudAfterDialog(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x579f90: addresses read from its body (D18) */
+#define ADDR_6AA148 0x6542f0
+#else
+#define ADDR_6AA148 0x6aa148
+#endif
 /* ADDRESS: GOLDTL 0x005944d0 */
 /* ADDRESS: GOLDDE 0x00579f90 */
 unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
@@ -78,7 +83,7 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 		return 0;
 	}
 	d2_DispatchTutorialInput(0x1f, 0, 0, 0);
-	window = d2_LoadForm(0, 0, (char*) 0x6aa148);
+	window = d2_LoadForm(0, 0, (char*) ADDR_6AA148);
 	saved = window;
 	d2_CenterDialogWindows(window);
 	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*p].category == 0x1e) {

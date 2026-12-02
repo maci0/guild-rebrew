@@ -101,6 +101,25 @@ int __cdecl gm_CheckEntityType(int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59b0b0: addresses read from its body (D18) */
+#define ADDR_6AC328 0x655ef8
+#define ADDR_6AC314 0x655ee4
+#define ADDR_6AC300 0x655ed0
+#define ADDR_6AC340 0x655f10
+#define ADDR_6A42C8 0x64e61c
+#define ADDR_100F1DC 0x13c840f
+#define ADDR_6AC2BC 0x71d095
+#define ADDR_7F4C04 0x108248c
+#else
+#define ADDR_6AC328 0x6ac328
+#define ADDR_6AC314 0x6ac314
+#define ADDR_6AC300 0x6ac300
+#define ADDR_6AC340 0x6ac340
+#define ADDR_6A42C8 0x6a42c8
+#define ADDR_100F1DC 0x100f1dc
+#define ADDR_6AC2BC 0x6ac2bc
+#define ADDR_7F4C04 0x7f4c04
+#endif
 /* ADDRESS: GOLDTL 0x005b88b0 */
 /* ADDRESS: GOLDDE 0x0059b0b0 */
 void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
@@ -147,8 +166,8 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 	hC = -1;
 	hD = -1;
 
-	win = (char*) d2_OpenJournalBook(winCtx, 0x6a42c8, 4, 0x6ac340, 0x6ac300, 0x6ac314,
-	                          0x6ac328);
+	win = (char*) d2_OpenJournalBook(winCtx, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300, ADDR_6AC314,
+	                          ADDR_6AC328);
 	d2_UpdatePagedPanel(win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, numA);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x25), 1, 2, numB);
@@ -266,7 +285,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 		if (*(char*) (win + 0x270)) {
 			goto packet2;
 		}
-		if (*(int*) 0x100f1dc != -1 && *(int*) 0x67d370 == hE && nSlots != 0
+		if (*(int*) ADDR_100F1DC != -1 && *(int*) 0x67d370 == hE && nSlots != 0
 		    && (ret = d2_RunBonusAmountDialog()) != 0) {
 			tv = ret / nSlots;
 			thirds = tv / 3;
@@ -278,7 +297,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 					if (rows[i].obj == 0) {
 						continue;
 					}
-					cm_SendLogAction(0x6ac2bc);
+					cm_SendLogAction(ADDR_6AC2BC);
 					tv3 = gm_ConvertUnitsToAmount(tv, *(unsigned char*) 0x773d75);
 					cm_RequestMoveCredits(*(int*) (rows[i].obj + 4), -1,
 					             *(unsigned char*) 0x773d75, tv3);
@@ -286,7 +305,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 					                      + *(unsigned short*) 0x774970
 					                            * 0x21c),
 					             *(int*) (rows[i].obj + 4), thirds, 0);
-					cm_SendTraceEnd(0x6ac2bc);
+					cm_SendTraceEnd(ADDR_6AC2BC);
 				}
 			cm_RequestMoveCredits(-1,
 			             *(int*) (0x7f4ca4
@@ -320,7 +339,7 @@ clear_gage:
 			hA = -1;
 		}
 after_gage:
-		if (*(int*) 0x100f1dc != -1 && *(int*) 0x67d370 == gage.icon
+		if (*(int*) ADDR_100F1DC != -1 && *(int*) 0x67d370 == gage.icon
 		    && gage.icon != -1) {
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(*(int*) (win + 0x228 + i * 4), 2);
@@ -345,7 +364,7 @@ after_gage:
 				                                *(unsigned short*) gage.obj));
 			}
 		}
-		if (*(int*) 0x100f1dc == -1) {
+		if (*(int*) ADDR_100F1DC == -1) {
 			goto after2;
 		}
 		if (*(int*) 0x67d370 != hD || gage.obj != 0) {
@@ -375,7 +394,7 @@ after_gage:
 		*(int*) (pkt + 8) = *(int*) (0x7f4ca4
 		                             + *(unsigned short*) 0x774970 * 0x21c);
 		*(int*) (pkt + 0x28) = *(int*) 0x7f4c00;
-		*(int*) (pkt + 0x2c) = *(int*) 0x7f4c04;
+		*(int*) (pkt + 0x2c) = *(int*) ADDR_7F4C04;
 		*(unsigned short*) (pkt + 0x34) = *(unsigned short*) 0x7f4c0c;
 		if (gm_CheckEntityType((int) building)) {
 			*(int*) (pkt + 0x5c) = -1;
@@ -388,7 +407,7 @@ after_gage:
 		d2_ShowModalMessageBox(textA, 0);
 
 packet2:
-		if (*(int*) 0x100f1dc == -1 || *(int*) 0x67d370 != hE) {
+		if (*(int*) ADDR_100F1DC == -1 || *(int*) 0x67d370 != hE) {
 			goto after2;
 		}
 		if (gage.obj == 0) {
@@ -408,7 +427,7 @@ packet2:
 		*(int*) (pkt + 8) = *(int*) (0x7f4ca4
 		                             + *(unsigned short*) 0x774970 * 0x21c);
 		*(int*) (pkt + 0x28) = *(int*) 0x7f4c00;
-		*(int*) (pkt + 0x2c) = *(int*) 0x7f4c04;
+		*(int*) (pkt + 0x2c) = *(int*) ADDR_7F4C04;
 		*(unsigned short*) (pkt + 0x34) = *(unsigned short*) 0x7f4c0c;
 		*(int*) (pkt + 0x30) = *(int*) 0x7f4c08;
 		*(int*) (pkt + 0x5c) = *(int*) (gage.obj + 4);
@@ -547,7 +566,7 @@ after2:
 				io_AppendText((char*) 0x6811b0);
 			}
 		}
-		if (*(int*) 0x100f1dc != -1) {
+		if (*(int*) ADDR_100F1DC != -1) {
 			for (i = 0; i < 12; i++) {
 				if (rows[i].icon != *(int*) 0x67d370) {
 					continue;

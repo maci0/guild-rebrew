@@ -52,6 +52,11 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl gm_GetElapsedMinutes(char*, char*);
 void __cdecl d2_SetLabelText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a4e80: addresses read from its body (D18) */
+#define ADDR_7F4C00 0x79cca0
+#else
+#define ADDR_7F4C00 0x7f4c00
+#endif
 /* ADDRESS: GOLDTL 0x005c2a40 */
 /* ADDRESS: GOLDDE 0x005a4e80 */
 void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
@@ -212,7 +217,7 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 					d2_SetLabelText(slots[sel * 3 + 2], *(int*) 0x14ab264);
 					lo = (float) gm_GetElapsedMinutes(r + 0x44, r + 0x52);
 					hi = (float) gm_GetElapsedMinutes(r + 0x44,
-					                          (char*) 0x7f4c00);
+					                          (char*) ADDR_7F4C00);
 					((D2_CONTROL_TL*) (d2_Controls))[handle].value_1f4.real =
 					    hi / lo;
 					break;

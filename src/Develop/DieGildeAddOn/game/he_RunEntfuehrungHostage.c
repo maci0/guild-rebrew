@@ -22,6 +22,11 @@ void __cdecl cm_SendCopyEntityData(int);
  * clears the entity's event flag and frees its track. */
 /* Entity event handler: state 0 builds and posts the event message, state -1
  * clears the entity's event flag and frees its track. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54f7a0: addresses read from its body (D18) */
+#define ADDR_6A69C8 0x650c38
+#else
+#define ADDR_6A69C8 0x6a69c8
+#endif
 /* ADDRESS: GOLDTL 0x00569760 */
 /* ADDRESS: GOLDDE 0x0054f7a0 */
 void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
@@ -67,7 +72,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 					int x;
 					int y;
 					if (he_GetEntityHomeTarget(e, &x, &y, 0) != 0) {
-						ch_StartMovement(*(int*) (e + 4), x, y, 0, 0, (int) 0x6a69c8);
+						ch_StartMovement(*(int*) (e + 4), x, y, 0, 0, (int) ADDR_6A69C8);
 					}
 				}
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));

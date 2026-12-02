@@ -6,10 +6,15 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(m, p, c, r, h) d3_SampleHeightmap((float*) (m), p, c, r, h)
 #define D3_AVERAGE_HEIGHT_FACTOR 0x5eb918
 #define D3_EMPTY_HEIGHT (&flt_0_0)
+#elif defined(REBREW_GOLDDE)
+/* German twin GOLDDE 0x4122c0 reads 0x615958 and 0x6157c8 where the English twin reads 0x662a38 and 0x6628a8 (D18) */
+#define D3_AVERAGE_HEIGHT_FACTOR 0x615958
+#define D3_EMPTY_HEIGHT 0x6157c8
 #else
 #define D3_AVERAGE_HEIGHT_FACTOR 0x662a38
 #define D3_EMPTY_HEIGHT 0x6628a8
 #endif
+
 /* ADDRESS: GOLDTL 0x00413d10 */
 /* ADDRESS: GOLDDE 0x004122c0 */
 /* ADDRESS: GOLD 0x00412550 */

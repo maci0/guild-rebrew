@@ -70,6 +70,19 @@ int __cdecl gm_AddTime(void*, int, int, int);
 int __cdecl gm_QueryEntitySum(int, int);
 
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47bc80: addresses read from its body (D18) */
+#define ADDR_100D0F4 0xfb4c34
+#define ADDR_100D10C 0xfb4c4c
+#define ADDR_100E74C 0xfb628c
+#define ADDR_100DBC0 0xfb5700
+#define ADDR_7F4CA4 0x79cd44
+#else
+#define ADDR_100D0F4 0x100d0f4
+#define ADDR_100D10C 0x100d10c
+#define ADDR_100E74C 0x100e74c
+#define ADDR_100DBC0 0x100dbc0
+#define ADDR_7F4CA4 0x7f4ca4
+#endif
 /* ADDRESS: GOLDTL 0x0048cdb0 */
 /* ADDRESS: GOLDDE 0x0047bc80 */
 unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
@@ -95,15 +108,15 @@ unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
 
 	n = 0;
 	k = 0;
-	if (*(float*) 0x100d0f4 <= 0.0f || *(int*) 0x100d10c == 0)
+	if (*(float*) ADDR_100D0F4 <= 0.0f || *(int*) ADDR_100D10C == 0)
 		return 0;
 	gm_CollectBuildingStock(*(char**) (o + 0x16c), name, 0);
-	for (i = 0; i < *(int*) 0x100e74c; i++) {
-		item = (char*) *(int*) (0x100dbc0 + i * 4);
+	for (i = 0; i < *(int*) ADDR_100E74C; i++) {
+		item = (char*) *(int*) (ADDR_100DBC0 + i * 4);
 		if (*(unsigned char*) (item + 0x12) < 0x21) {
 			memset(&m, 0, 0xf8);
 			m.type = 0x10;
-			m.state = *(int*) (*(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c + 0x7f4ca4);
+			m.state = *(int*) (*(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c + ADDR_7F4CA4);
 			m.f0c = *(int*) (*(int*) (o + 0x16c) + 1);
 			m.p28 = gm_GameTime;
 			m.p2c = gm_GameTimeHour;
@@ -151,12 +164,12 @@ unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
 				}
 			}
 			amt = gm_GetStorageSlotCapacity(q, *(int*) 0x100d0c0);
-			lim = *(int*) 0x100d10c;
+			lim = *(int*) ADDR_100D10C;
 			if (amt < lim)
 				lim = amt;
 			sprintf(line, (char*) 0x67e358, *(int*) (q + 2), *(int*) (req + 2), *(int*) 0x100d0c0, lim, gm_ActiveTownIndex, 0);
-			if (*(int*) 0x100d10c <= amt)
-				amt = *(int*) 0x100d10c;
+			if (*(int*) ADDR_100D10C <= amt)
+				amt = *(int*) ADDR_100D10C;
 			cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(short*) 0x100d0c0, amt, (char) gm_ActiveTownIndex, 0);
 			m.ids[n] = *(unsigned short*) 0x100d0c0;
 			m.slots[n] = *(int*) (*(int*) 0x100d0d4 + 1);
@@ -230,15 +243,15 @@ unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
 				if (want > sum) {
 					want = (want * 9) / 8;
 					cm_SendLogAction((int) (char*) 0x67e8b0);
-					cm_RequestMoveCredits(*(int*) (0x7f4ca4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) k, want);
-					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) gm_ActiveTownIndex, (int) ((double) want * 1.03));
+					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) k, want);
+					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) gm_ActiveTownIndex, (int) ((double) want * 1.03));
 					cm_SendTraceEnd((int) (char*) 0x67e8b0);
 				}
 				else if (want * 2 < sum) {
 					want = sum - (want * 9) / 8;
 					cm_SendLogAction((int) (char*) 0x67e8b0);
-					cm_RequestMoveCredits(*(int*) (0x7f4ca4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) gm_ActiveTownIndex, want);
-					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) k, (int) ((double) want * 1.03));
+					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) gm_ActiveTownIndex, want);
+					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) k, (int) ((double) want * 1.03));
 					cm_SendTraceEnd((int) (char*) 0x67e8b0);
 				}
 			}
@@ -246,7 +259,7 @@ unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
 			if (lim == -1)
 				lim = m.slots[3];
 			m.type = 0x0b;
-			m.state = *(int*) (*(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c + 0x7f4ca4);
+			m.state = *(int*) (*(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c + ADDR_7F4CA4);
 			m.f0c = *(int*) (*(int*) (o + 0x16c) + 1);
 			m.p28 = gm_GameTime;
 			m.p2c = gm_GameTimeHour;

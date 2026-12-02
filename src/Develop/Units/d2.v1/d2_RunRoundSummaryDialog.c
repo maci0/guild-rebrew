@@ -60,6 +60,11 @@ void __cdecl gm_ResetDynastySlot(int);
 
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x527eb0: addresses read from its body (D18) */
+#define ADDR_7F4E09 0xff2538
+#else
+#define ADDR_7F4E09 0x7f4e09
+#endif
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDE 0x00527eb0 */
 void __cdecl d2_RunRoundSummaryDialog(void)
@@ -236,7 +241,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		}
 	}
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
-	if (*(char*) (k + 0x7f4e06) != 0 || *(char*) (k + 0x7f4e09) != 0) {
+	if (*(char*) (k + 0x7f4e06) != 0 || *(char*) (k + ADDR_7F4E09) != 0) {
 		amt_ProcessPrivilegeIncome(((unsigned short)gm_LocalPlayerSlot), 0, v1d0);
 		k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 		h1f0 = (-(*(char*) (k + 0x7f4ca9) != 0) & 0x28) + 0x253;
@@ -244,7 +249,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		if (b != 0) {
 			io_AppendText((char*) (0x2049), (int) b + h1f0, v1d0[1]);
 		}
-		b = *(unsigned char*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + 0x7f4e09);
+		b = *(unsigned char*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + ADDR_7F4E09);
 		if (b != 0) {
 			io_AppendText((char*) (0x2049), (int) b + h1f0, v1d0[2]);
 		}

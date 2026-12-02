@@ -43,6 +43,17 @@ void* __cdecl d3_GetObjectMesh(char* o, float* r);
 void __cdecl d3_SetRenderMaterialState(unsigned char a, unsigned char b, int c, unsigned char d, unsigned char e);
 void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
+#define ADDR_1043028 0xfe7f28
+#define ADDR_6B8064 0x661384
+#define ADDR_6B5DE0 0x65f100
+#define ADDR_6B8054 0xff7aac
+#else
+#define ADDR_1043028 0x1043028
+#define ADDR_6B8064 0x6b8064
+#define ADDR_6B5DE0 0x6b5de0
+#define ADDR_6B8054 0x6b8054
+#endif
 /* ADDRESS: GOLDTL 0x004385e0 */
 /* ADDRESS: GOLDDE 0x00431830 */
 unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
@@ -68,7 +79,7 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 	v17 = 0;
 	flag = 0;
 	if (v1->mesh->f2a1 & 4) {
-		*(int*) 0x1043028 = a0;
+		*(int*) ADDR_1043028 = a0;
 	}
 	m = v1->mesh;
 	v14 = v14 + m->f1dc;
@@ -81,7 +92,7 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 		if (v16 != m->f268
 		    && (*(unsigned char*) ((char*) rec + 0x58) < 0xff
 			|| (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
-			p = (Particle4385e0*) m_PoolAlloc((void*) 0x6b8064, 0x2c, 0x10);
+			p = (Particle4385e0*) m_PoolAlloc((void*) ADDR_6B8064, 0x2c, 0x10);
 			p->f00 = a0;
 			p->f08 = v16;
 			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;
@@ -104,13 +115,13 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 		} else {
 			if (!flag) {
 				d3_SelectActiveObjectLights(v14, v15, v1->f280, 0, 0);
-				(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) 0x6b5de0) + 0x94))
-				    ((void*) *(int*) 0x6b5de0, 0x100,
+				(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) ADDR_6B5DE0) + 0x94))
+				    ((void*) *(int*) ADDR_6B5DE0, 0x100,
 					(void*) (*(int*) (a0 + 0x1ec) + 0x48));
 				flag = 1;
 			}
-			(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) 0x6b5de0) + 0xf4))
-			    ((void*) *(int*) 0x6b5de0, 0,
+			(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) ADDR_6B5DE0) + 0xf4))
+			    ((void*) *(int*) ADDR_6B5DE0, 0,
 				(void*) *(int*) ((char*) rec + 0x50));
 			d3_SetRenderMaterialState(*(unsigned char*) ((char*) rec + 0x58),
 			    (*(unsigned char*) ((char*) rec + 0x54) & 1) * 2
@@ -123,7 +134,7 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 	}
 tail:
 	d3_RenderedVertexCount += v1->f310;
-	(*(int*) 0x6b8054)++;
+	(*(int*) ADDR_6B8054)++;
 	d3_RenderedFaceCount += v1->f314;
 	return 1;
 }

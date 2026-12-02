@@ -21,6 +21,47 @@ int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 
 #pragma optimize("y", off)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x567b90: addresses read from its body (D18) */
+#define ADDR_6A89DC 0x652c4c
+#define ADDR_6A8E7C 0x6530ec
+#define ADDR_6A8E6C 0x6530dc
+#define ADDR_6A8E50 0x6530c0
+#define ADDR_6A8E3C 0x6530ac
+#define ADDR_6A8E28 0x653098
+#define ADDR_6A8E14 0x653084
+#define ADDR_6A8E00 0x653070
+#define ADDR_6A8DE8 0x653058
+#define ADDR_6A8DD0 0x653040
+#define ADDR_6A8DB8 0x653028
+#define ADDR_6A8D9C 0x65300c
+#define ADDR_6A8D88 0x652ff8
+#define ADDR_6A8D74 0x652fe4
+#define ADDR_6A8D5C 0x652fcc
+#define ADDR_6A8D48 0x652fb8
+#define ADDR_6A8D30 0x652fa0
+#define ADDR_6A8D18 0x652f88
+#define ADDR_6A8D00 0x652f70
+#else
+#define ADDR_6A89DC 0x6a89dc
+#define ADDR_6A8E7C 0x6a8e7c
+#define ADDR_6A8E6C 0x6a8e6c
+#define ADDR_6A8E50 0x6a8e50
+#define ADDR_6A8E3C 0x6a8e3c
+#define ADDR_6A8E28 0x6a8e28
+#define ADDR_6A8E14 0x6a8e14
+#define ADDR_6A8E00 0x6a8e00
+#define ADDR_6A8DE8 0x6a8de8
+#define ADDR_6A8DD0 0x6a8dd0
+#define ADDR_6A8DB8 0x6a8db8
+#define ADDR_6A8D9C 0x6a8d9c
+#define ADDR_6A8D88 0x6a8d88
+#define ADDR_6A8D74 0x6a8d74
+#define ADDR_6A8D5C 0x6a8d5c
+#define ADDR_6A8D48 0x6a8d48
+#define ADDR_6A8D30 0x6a8d30
+#define ADDR_6A8D18 0x6a8d18
+#define ADDR_6A8D00 0x6a8d00
+#endif
 /* ADDRESS: GOLDTL 0x00581e20 */
 /* ADDRESS: GOLDDE 0x00567b90 */
 TaskNode* __cdecl d2_CreateTutorialChapter3(void)
@@ -29,7 +70,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	int* p;
 
 	first = 0;
-	p = (int*) m_alloc(0x74, (char*) 0x6a89dc);
+	p = (int*) m_alloc(0x74, (char*) ADDR_6A89DC);
 	if (p == 0) {
 		goto fail;
 	}
@@ -61,7 +102,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x6e747233;
 	p[0x2] = 0x0;
 	p[0x3] = 0x3f72;
-	p[0x4] = 0x6a8e6c;
+	p[0x4] = ADDR_6A8E6C;
 	p[0x5] = 0x0;
 	p[0x6] = 0x0;
 	p[0x7] = 0x0;
@@ -78,7 +119,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	p[0x1c] = 0x0;
 	first = p;
 
-	p[0x1c] = (int) m_alloc(0x74, (char*) 0x6a8e7c);
+	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8E7C);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -112,11 +153,11 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337331;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f74;
-	p[0x4] = 0x6a8e3c;
+	p[0x4] = ADDR_6A8E3C;
 	p[0x5] = 0x3f7a;
-	p[0x6] = 0x6a8e28;
+	p[0x6] = ADDR_6A8E28;
 	p[0x9] = 0x3f79;
-	p[0xa] = 0x6a8e14;
+	p[0xa] = ADDR_6A8E14;
 	p[0x7] = 0x0;
 	p[0x8] = 0x0;
 	p[0xb] = 0x429;
@@ -132,7 +173,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x0;
 	p[0x14] = 0x3;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x30, (char*) 0x6a8e50);
+	p[0x16] = (int) m_alloc(0x30, (char*) ADDR_6A8E50);
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -140,17 +181,17 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x0] = 0x2c6;
 	((int*) p[0x16])[0x1] = 0x1;
 	((int*) p[0x16])[0x2] = 0x3f76;
-	((int*) p[0x16])[0x3] = 0x6a8de8;
+	((int*) p[0x16])[0x3] = ADDR_6A8DE8;
 	((int*) p[0x16])[0x4] = 0x2c6;
 	((int*) p[0x16])[0x5] = 0x0;
 	((int*) p[0x16])[0x6] = 0x3f77;
-	((int*) p[0x16])[0x7] = 0x6a8dd0;
+	((int*) p[0x16])[0x7] = ADDR_6A8DD0;
 	((int*) p[0x16])[0x8] = 0x2c6;
 	((int*) p[0x16])[0x9] = 0x2;
 	((int*) p[0x16])[0xa] = 0x3f78;
-	((int*) p[0x16])[0xb] = 0x6a8db8;
+	((int*) p[0x16])[0xb] = ADDR_6A8DB8;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) 0x6a8e00);
+	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8E00);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -184,13 +225,13 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	p[0x1] = 0x63337332;
 	p[0x2] = 0x2;
 	p[0x3] = 0x3f7b;
-	p[0x4] = 0x6a8d88;
+	p[0x4] = ADDR_6A8D88;
 	p[0x5] = 0x3f80;
-	p[0x6] = 0x6a8d74;
+	p[0x6] = ADDR_6A8D74;
 	p[0x7] = 0x3f7f;
-	p[0x8] = 0x6a8d5c;
+	p[0x8] = ADDR_6A8D5C;
 	p[0x9] = 0x3f81;
-	p[0xa] = 0x6a8d48;
+	p[0xa] = ADDR_6A8D48;
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xd] = 0x57f9a0;
@@ -204,7 +245,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x20;
 	p[0x14] = 0x2;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x20, (char*) 0x6a8d9c);
+	p[0x16] = (int) m_alloc(0x20, (char*) ADDR_6A8D9C);
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -212,13 +253,13 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x0] = 0x2c6;
 	((int*) p[0x16])[0x1] = 0x1;
 	((int*) p[0x16])[0x2] = 0x3f7d;
-	((int*) p[0x16])[0x3] = 0x6a8d18;
+	((int*) p[0x16])[0x3] = ADDR_6A8D18;
 	((int*) p[0x16])[0x4] = 0x2c6;
 	((int*) p[0x16])[0x5] = 0x0;
 	((int*) p[0x16])[0x6] = 0x3f7e;
-	((int*) p[0x16])[0x7] = 0x6a8d00;
+	((int*) p[0x16])[0x7] = ADDR_6A8D00;
 	p[0x17] = 0x1;
-	p[0x19] = (int) m_alloc(0x2c, (char*) 0x6a8d30);
+	p[0x19] = (int) m_alloc(0x2c, (char*) ADDR_6A8D30);
 	if (p[0x19] == 0) {
 		goto fail;
 	}

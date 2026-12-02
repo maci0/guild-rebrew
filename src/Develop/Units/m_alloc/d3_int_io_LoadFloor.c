@@ -66,6 +66,11 @@ int __cdecl d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned int, unsigne
 int __cdecl d3_LoadTextureSurfaceTl(int);
 char* __cdecl d3_LoadFloorPatch(char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x43f5b0: addresses read from its body (D18) */
+#define ADDR_67AC08 0x6256c0
+#else
+#define ADDR_67AC08 0x67ac08
+#endif
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDE 0x0043f5b0 */
 int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
@@ -130,7 +135,7 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 					if (version >= 0x3a6c00ad) {
 						bio_rd_array_quick(stream, desc.listA, &desc.listD);
 					}
-					desc.recs = (FLOOR_WATER_REC*) m_alloc(desc.count * 0x158, (char*) 0x67ac08);
+					desc.recs = (FLOOR_WATER_REC*) m_alloc(desc.count * 0x158, (char*) ADDR_67AC08);
 					saved = 0;
 
 					while (saved < desc.count) {

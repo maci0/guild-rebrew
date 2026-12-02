@@ -65,6 +65,11 @@ int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d3_EndCameraAndUiMode(void);
 char* __cdecl itoa(int, char*, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58a6e0: addresses read from its body (D18) */
+#define ADDR_8680B4 0x8c8d00
+#else
+#define ADDR_8680B4 0x8680b4
+#endif
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDE 0x0058a6e0 */
 int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
@@ -118,7 +123,7 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 	io_AppendText((char*) (0x18f5));
 	d2_SetForm(dialogId, 2);
 	io_AppendText((char*) (0x18f6), *(int*)(a0 + 0x69),
-		*(unsigned short*)(gm_ActiveTownIndex * 0x2f4 + 0x8680b4) * 2 + 0x9a8, *(int*)(a0 + 0x6d));
+		*(unsigned short*)(gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8, *(int*)(a0 + 0x6d));
 	d2_SetMouseTooltip(g_14ab6fc);
 	d2_SetOverlayAnimation(0, 0);
 	v29 = -1;

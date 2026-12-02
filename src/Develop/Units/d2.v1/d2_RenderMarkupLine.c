@@ -83,6 +83,7 @@ typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, void*, int);
 #define MARKUP_HEIGHT(t) ((t)->height)
 #define MARKUP_COUNT (*(int*) 0x6ed954)
 #define MARKUP_TOKEN(i) (&((D2_MARKUP_TOKEN*) 0xf8abe0)[i])
+#define MARKUP_TOKEN_F108(i) (MARKUP_TOKEN(i)->f108)
 #define MARKUP_GAP (*(int*) 0x5fe724)
 #define MARKUP_SPACING (*(int*) 0x5fe728)
 #define MARKUP_FONT_HEIGHT (*(int*) 0xf8f084)
@@ -109,6 +110,11 @@ int __cdecl d2_DrawSpriteFromSet(int, int, int, char*, int);
 int __cdecl d2_DrawHighlightSprite(int, int, int, char*, int);
 int __cdecl d2_DrawBankSpriteColored(int, int, int, char*, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45ec70: addresses read from its body (D18) */
+#define ADDR_1011AE8 0xfb6f68
+#else
+#define ADDR_1011AE8 0x1011ae8
+#endif
 typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, char*, int);
 
 #define MARKUP_WINDOW(n) (&d2_Windows[n])
@@ -122,6 +128,7 @@ typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define MARKUP_HEIGHT(t) ((t)->h1c)
 #define MARKUP_COUNT (*(int*) 0x772530)
 #define MARKUP_TOKEN(i) ((D2_MARKUP_TOKEN*) (0x10119e0 + (i) * 0x10c))
+#define MARKUP_TOKEN_F108(i) (*(int*) (ADDR_1011AE8 + (i) * 0x10c))
 #define MARKUP_GAP g_67d380
 #define MARKUP_SPACING g_67d384
 #define MARKUP_FONT_HEIGHT d2_FontHeight
@@ -185,7 +192,7 @@ void __cdecl d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag,
 	}
 	cnt = MARKUP_COUNT;
 	for (n = 0; n < cnt; n++) {
-		sum += MARKUP_TOKEN(n)->f108;
+		sum += MARKUP_TOKEN_F108(n);
 	}
 	base = MARKUP_CHILD_BASE(MARKUP_FLAGS(w));
 	if (base < w->count) {

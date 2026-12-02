@@ -14,6 +14,11 @@ extern char* ai_FeudTargetEntity;
 extern float flt_0_01;
 extern double dbl_10;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4852b0: addresses read from its body (D18) */
+#define ADDR_7F4CA0 0x79cd40
+#else
+#define ADDR_7F4CA0 0x7f4ca0
+#endif
 /* ADDRESS: GOLDTL 0x00496810 */
 /* ADDRESS: GOLDDE 0x004852b0 */
 int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
@@ -82,7 +87,7 @@ int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, 
             if ((*(unsigned int*)((char*)ent + 0x1cc) & 0x1c000) != 0) return 0;
             mode = 0x10000500;
             if (ai_SelectRankedCandidates((unsigned short*)ent, 1, (unsigned int*)&mode, 0.0f, (float)(unsigned short)gm_RandomMod(0x19) + dbl_10, (unsigned short*)&targetSlot) == 0) return 0;
-            e = (unsigned char*)0x7f4ca0 + *(unsigned short*)&targetSlot * 0x21c;
+            e = (unsigned char*)ADDR_7F4CA0 + *(unsigned short*)&targetSlot * 0x21c;
         }
         if (e == 0) return 0;
         out1->kind = 7;

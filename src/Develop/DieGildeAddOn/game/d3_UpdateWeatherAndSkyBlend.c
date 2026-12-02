@@ -23,6 +23,15 @@ void __cdecl d3_SetRainEffectOptions(int, ...);
 void __cdecl d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 void __cdecl d3_SetSkyLayerScrollSpeed(void*, void*, float);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51e570: addresses read from its body (D18) */
+#define ADDR_6A2600 0x64cb38
+#define ADDR_6A2730 0x64cc68
+#define ADDR_6A2818 0x64cd50
+#else
+#define ADDR_6A2600 0x6a2600
+#define ADDR_6A2730 0x6a2730
+#define ADDR_6A2818 0x6a2818
+#endif
 /* ADDRESS: GOLDTL 0x00536bb0 */
 /* ADDRESS: GOLDDE 0x0051e570 */
 void __cdecl d3_UpdateWeatherAndSkyBlend(void)
@@ -74,22 +83,22 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 	if (g_7e4544[0x2a] == 0) {
 		if (lim < 0x32) {
 			i = (int) (unsigned int) gm_RandomMod(4);
-			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2600 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
 				i++;
 			}
-			name = (char*) (0x6a2600 + i * 0x4c);
+			name = (char*) (ADDR_6A2600 + i * 0x4c);
 		} else if (lim < 0x96) {
 			i = (int) (unsigned int) gm_RandomMod(3);
-			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2730 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
 				i++;
 			}
-			name = (char*) (0x6a2730 + i * 0x4c);
+			name = (char*) (ADDR_6A2730 + i * 0x4c);
 		} else {
 			i = (int) (unsigned int) gm_RandomMod(2);
-			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2818 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
 				i++;
 			}
-			name = (char*) (0x6a2818 + i * 0x4c);
+			name = (char*) (ADDR_6A2818 + i * 0x4c);
 		}
 		d3_SetSkyLayerTexture(g_7e4544, name);
 		*(int*) g_7e4544 = *(int*) (name + 0x40);
@@ -100,22 +109,22 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 	if (g_7e4544[0x2a] == 0xff) {
 		if (lim < 0x32) {
 			i = (int) (unsigned int) gm_RandomMod(4);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2600 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
 				i++;
 			}
-			name = (char*) (0x6a2600 + i * 0x4c);
+			name = (char*) (ADDR_6A2600 + i * 0x4c);
 		} else if (lim < 0x96) {
 			i = (int) (unsigned int) gm_RandomMod(3);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2730 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
 				i++;
 			}
-			name = (char*) (0x6a2730 + i * 0x4c);
+			name = (char*) (ADDR_6A2730 + i * 0x4c);
 		} else {
 			i = (int) (unsigned int) gm_RandomMod(2);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2818 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
 				i++;
 			}
-			name = (char*) (0x6a2818 + i * 0x4c);
+			name = (char*) (ADDR_6A2818 + i * 0x4c);
 		}
 		d3_SetSkyLayerTexture(d3_SkyLayers, name);
 		*(int*) d3_SkyLayers = *(int*) (name + 0x40);

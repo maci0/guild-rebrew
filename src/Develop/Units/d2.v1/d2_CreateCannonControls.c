@@ -15,6 +15,13 @@ void __cdecl d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
 float __cdecl gm_GetNormalizedWeatherStrength(int a0);
 extern char * d2_Controls; extern char d2_WindowElementIdView[]; extern float flt_100_0; extern int gm_GameTicks; extern char * d2_FileObjTable; extern int d2_CurrentWindowId;
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f090: addresses read from its body (D18) */
+#define ADDR_9A9214 0xb08689
+#define ADDR_9A9218 0xb48689
+#else
+#define ADDR_9A9214 0x9a9214
+#define ADDR_9A9218 0x9a9218
+#endif
 /* ADDRESS: GOLDTL 0x005893d0 */
 /* ADDRESS: GOLDDE 0x0056f090 */
 void __cdecl d2_CreateCannonControls(int w, int a1)
@@ -59,14 +66,14 @@ void __cdecl d2_CreateCannonControls(int w, int a1)
 	d2_SetForm(*(int*) (w + 0xa4), 1);
 	*(int*) (w + 0xb0) = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82,
 	    *(int*) &d2_CurrentWindowId);
-	d2_CreateGuiWindow(*(int*) (w + 0xb0), 0, 4, *(int*) 0x9a9214, 1);
+	d2_CreateGuiWindow(*(int*) (w + 0xb0), 0, 4, *(int*) ADDR_9A9214, 1);
 	d2_SetValueGaugeLabel(*(int*) (w + 0xb0), *(int*) 0x14b54a4);
 	d2_SetValueGaugeStepLabels(*(int*) (w + 0xb0), 5, *(int*) 0x14b54ac,
 	    *(int*) 0x14b54b0, *(int*) 0x14b54b4, *(int*) 0x14b54b8,
 	    *(int*) 0x14b54bc);
 	*(int*) (w + 0xb4) = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82,
 	    *(int*) &d2_CurrentWindowId);
-	d2_CreateGuiWindow(*(int*) (w + 0xb4), 0, 100, *(int*) 0x9a9218, 1);
+	d2_CreateGuiWindow(*(int*) (w + 0xb4), 0, 100, *(int*) ADDR_9A9218, 1);
 	d2_SetValueGaugeLabel(*(int*) (w + 0xb4), *(int*) 0x14b54a8);
 	*(int*) (w + 0xc8) = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *(int*) &d2_CurrentWindowId);
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) (w + 0xc8)].value_05c) = 1;

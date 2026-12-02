@@ -4,6 +4,13 @@ extern int g_6b5c8c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Watch the cursor and the two button click latches, then publish the new
  * /selection state into the shared UI state block. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4107e0: addresses read from its body (D18) */
+#define ADDR_6B5C90 0x65efb0
+#define ADDR_6B5CAC 0x65efcc
+#else
+#define ADDR_6B5C90 0x6b5c90
+#define ADDR_6B5CAC 0x6b5cac
+#endif
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/client_cursor.h"
 #define io_ActiveInputState (*(int (*)[19]) &CursorX2)
@@ -28,7 +35,7 @@ void __cdecl io_UpdateMouseClickState(void)
 	int* probe;
 
 	t = tb_TimerTicks;
-	if (*(int*) IO_CLICK_ADDRESS(0x6b5c90, 0x6310c0)) {
+	if (*(int*) IO_CLICK_ADDRESS(ADDR_6B5C90, 0x6310c0)) {
 		return;
 	}
 	pressed = *(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8);
@@ -41,12 +48,12 @@ void __cdecl io_UpdateMouseClickState(void)
 			io_ActiveInputState[5] = 1;
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8) = 0;
 			pressed = 0;
-			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc) = -1;
+			*(int*) IO_CLICK_ADDRESS(ADDR_6B5CAC, 0x6310dc) = -1;
 			armed = -1;
 			goto after_check;
 		}
 	}
-	armed = *(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc);
+	armed = *(int*) IO_CLICK_ADDRESS(ADDR_6B5CAC, 0x6310dc);
 after_check:
 	if (io_ActiveInputState[3] && g_6b5c8c) {
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8) = 0;
@@ -63,16 +70,16 @@ after_check:
 	if (armed != -1 && t - armed > 0x28) {
 		armed = -1;
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8) = 0;
-		*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc) = -1;
+		*(int*) IO_CLICK_ADDRESS(ADDR_6B5CAC, 0x6310dc) = -1;
 	}
 	if (io_ActiveInputState[3]) {
 		if (armed == -1 || 0x28 <= t - armed) {
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8) = 0;
-			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc) = t;
+			*(int*) IO_CLICK_ADDRESS(ADDR_6B5CAC, 0x6310dc) = t;
 			if (io_ActiveInputState[5]) {
 label_411cbe:
 				io_ActiveInputState[3] = 0;
-				*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc) = -1;
+				*(int*) IO_CLICK_ADDRESS(ADDR_6B5CAC, 0x6310dc) = -1;
 label_411cca:
 				*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8) = 0;
 				io_ActiveInputState[5] = 0;
@@ -82,7 +89,7 @@ label_411cca:
 		} else {
 			io_ActiveInputState[7] = 1;
 			io_ActiveInputState[3] = 0;
-			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc) = -1;
+			*(int*) IO_CLICK_ADDRESS(ADDR_6B5CAC, 0x6310dc) = -1;
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8) = 0;
 		}
 	}

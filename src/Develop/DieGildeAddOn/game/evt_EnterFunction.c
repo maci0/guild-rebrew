@@ -46,6 +46,13 @@ typedef struct EvtSymbol {
  * their parameters by type code (1 int, 2 byte, 6 string, 7 float) and resets
  * the interpreter's depth to the function's stack size. */
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4226a0: addresses read from its body (D18) */
+#define ADDR_679518 0x624220
+#define ADDR_6794EC 0x6241f4
+#else
+#define ADDR_679518 0x679518
+#define ADDR_6794EC 0x6794ec
+#endif
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDE 0x004226a0 */
 void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
@@ -63,7 +70,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 
 	pos = 0;
 	if (fn == 0) {
-		evt_LogScriptError(ip, ip->depth, (char*) 0x679518);
+		evt_LogScriptError(ip, ip->depth, (char*) ADDR_679518);
 		return;
 	}
 	while (pos < 0x10) {
@@ -73,7 +80,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 		pos++;
 	}
 	if (pos >= 0x10) {
-		evt_LogScriptError(ip, ip->depth, (char*) 0x6794ec);
+		evt_LogScriptError(ip, ip->depth, (char*) ADDR_6794EC);
 		return;
 	}
 	if (pos > 0) {

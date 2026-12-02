@@ -11,6 +11,13 @@ extern int __cdecl d2_SetElementEnabled(int element, int a);
  * labels, format the two lines of text into the message buffer, draw the
  * unit icon plus its 0xca-wide gauges, then create the element and kick off
  * its animation. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5ac1d0: addresses read from its body (D18) */
+#define ADDR_6AC96C 0x6564b4
+#define ADDR_6AC95C 0x6564a4
+#else
+#define ADDR_6AC96C 0x6ac96c
+#define ADDR_6AC95C 0x6ac95c
+#endif
 /* ADDRESS: GOLDTL 0x005ca740 */
 /* ADDRESS: GOLDDE 0x005ac1d0 */
 int __cdecl d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
@@ -47,10 +54,10 @@ int __cdecl d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
 			                 *(unsigned char*) (row[0] + 0xd),
 			             *(unsigned short*) row[0]);
 		else
-			io_FormatTextBuffer(buf, (const char*) 0x6ac96c, *(unsigned short*) row[0]);
+			io_FormatTextBuffer(buf, (const char*) ADDR_6AC96C, *(unsigned short*) row[0]);
 		v7 = a3;
 		d2_ShowCenteredText(buf, v10, row[5], 0xca, a3);
-		io_FormatTextBuffer(buf, (const char*) 0x6ac95c, *(unsigned short*) row[0]);
+		io_FormatTextBuffer(buf, (const char*) ADDR_6AC95C, *(unsigned short*) row[0]);
 		d2_ShowCenteredText(buf, v10, row[5] + 0xe, 0xca, v7);
 		if (*(unsigned char*) (row[0] + 2) != 6) {
 			v6 = d2_AddWindowValueGauge(v10 - 0x23, ((D2_BILD_GROESSE*)d2_FileObjTable)[0x5da].hoehe + 0x1e + a1,

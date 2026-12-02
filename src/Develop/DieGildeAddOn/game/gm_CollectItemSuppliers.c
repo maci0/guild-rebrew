@@ -8,6 +8,11 @@ int __cdecl gm_GetStorageSlotCapacity(int, int);
 int __cdecl gm_GetMsgField(int, int);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eedf0: addresses read from its body (D18) */
+#define ADDR_86805C 0xfc158b
+#else
+#define ADDR_86805C 0x86805c
+#endif
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDE 0x004eedf0 */
 int __cdecl gm_CollectItemSuppliers(int itemId)
@@ -30,14 +35,14 @@ int __cdecl gm_CollectItemSuppliers(int itemId)
 	if (!lpGebaeudePROT) {
 		return 1;
 	}
-	*(int*) 0x86805c = 0;
+	*(int*) ADDR_86805C = 0;
 	n = 0x58;
 	p = (char*) g_entity_ptr;
 	do {
 		v5 = itemId;
 		if (*p) {
 			v4 = 0;
-			count = *(int*) 0x86805c * 0x18;
+			count = *(int*) ADDR_86805C * 0x18;
 			*(int*) (count + 0x868c40) = 0;
 			*(int*) (count + 0x868c48) = 0;
 			*(int*) (count + 0x868c54) = 0;
@@ -46,7 +51,7 @@ int __cdecl gm_CollectItemSuppliers(int itemId)
 				if (v6) {
 					v7 = gm_QueryEntities(*(int*) (v6 + 0x14), 1, 0, v5);
 					if (v7) {
-						count = *(int*) 0x86805c * 0x18;
+						count = *(int*) ADDR_86805C * 0x18;
 						*(char**) (count + 0x868c40) = p;
 						*(int*) (count + 0x868c44) = v6;
 						*(void**) (count + 0x868c48) = (void*) v7;
@@ -56,12 +61,12 @@ add:
 						v9 = gm_GetMsgField(v6, v7);
 						t = *(int*) (v7 + 0x1c);
 						v9 = v9 - ((unsigned int) (v8 * t) >> 2);
-						*(int*) (*(int*) 0x86805c * 0x18 + 0x868c4c) = v9;
+						*(int*) (*(int*) ADDR_86805C * 0x18 + 0x868c4c) = v9;
 						if ((int) v9 < 0) {
 							v9 = 0;
 						}
-						*(int*) (*(int*) 0x86805c * 0x18 + 0x868c4c) = v9;
-						*(int*) 0x86805c = *(int*) 0x86805c + 1;
+						*(int*) (*(int*) ADDR_86805C * 0x18 + 0x868c4c) = v9;
+						*(int*) ADDR_86805C = *(int*) ADDR_86805C + 1;
 					}
 				}
 			}
@@ -71,15 +76,15 @@ add:
 					v7 = gm_QueryEntities(*(int*) (v7 + 0x14), 1, 0, itemId);
 					if (v7) {
 						v4 = 1;
-						*(char**) (*(int*) 0x86805c * 0x18 + 0x868c40) = p;
-						*(int*) (*(int*) 0x86805c * 0x18 + 0x868c54) = 1;
+						*(char**) (*(int*) ADDR_86805C * 0x18 + 0x868c40) = p;
+						*(int*) (*(int*) ADDR_86805C * 0x18 + 0x868c54) = 1;
 					}
 				}
 				v6 = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
 				if (v6) {
 					v7 = gm_QueryEntities(*(int*) (v6 + 0x14), 1, 0, itemId);
 					if (v7) {
-						count = *(int*) 0x86805c * 0x18;
+						count = *(int*) ADDR_86805C * 0x18;
 						*(char**) (count + 0x868c40) = p;
 						*(int*) (count + 0x868c44) = v6;
 						*(void**) (count + 0x868c48) = (void*) v7;
@@ -88,7 +93,7 @@ add:
 					}
 				}
 				if (v4) {
-					*(int*) 0x86805c = *(int*) 0x86805c + 1;
+					*(int*) ADDR_86805C = *(int*) ADDR_86805C + 1;
 				}
 			}
 		}
@@ -99,16 +104,16 @@ add:
 		}
 	} while (1);
 	v6 = 0;
-	if (*(int*) 0x86805c > 0) {
+	if (*(int*) ADDR_86805C > 0) {
 		p = (char*) 0x868c50;
 		do {
 			f = gm_GetSeasonPrice(itemId, *(unsigned char*) 0x773d75);
 			v6++;
 			*(float*) p = f * *(float*) (*(int*) (p - 0x10) + 0x49);
 			p += 0x18;
-		} while (v6 < *(int*) 0x86805c);
+		} while (v6 < *(int*) ADDR_86805C);
 	}
-	count = *(int*) 0x86805c;
+	count = *(int*) ADDR_86805C;
 	if (count <= 0) {
 		goto fail_0;
 	}

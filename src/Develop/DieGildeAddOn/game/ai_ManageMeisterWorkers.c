@@ -33,6 +33,19 @@ void __cdecl cm_SendCopyEntityData(char*);
 /* Offers a building slot to the local player: counts the records and work
  * slots already bound to the entity's owner, and either reports the pending
  * offer or asks for a new builder. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x475fb0: addresses read from its body (D18) */
+#define ADDR_7F4E05 0x79cea5
+#define ADDR_85A205 0x8022a5
+#define ADDR_7F4E0C 0x79ceac
+#define ADDR_85A20C 0x8022ac
+#define ADDR_7F4CA0 0x79cd40
+#else
+#define ADDR_7F4E05 0x7f4e05
+#define ADDR_85A205 0x85a205
+#define ADDR_7F4E0C 0x7f4e0c
+#define ADDR_85A20C 0x85a20c
+#define ADDR_7F4CA0 0x7f4ca0
+#endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDE 0x00475fb0 */
 void __cdecl ai_ManageMeisterWorkers(char* meister)
@@ -56,14 +69,14 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		return;
 	}
 	*(unsigned int*) (meister + 0x1b4) |= 0x40;
-	if ((*(unsigned char*) ((char*) 0x7f4ca0
+	if ((*(unsigned char*) ((char*) ADDR_7F4CA0
 	                        + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 6
-	     || *(unsigned char*) ((char*) 0x7f4ca0 + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 7)
+	     || *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 7)
 	    && !(*(unsigned int*) (meister + 0x1b4) & 2)) {
 		return;
 	}
 	ent = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) (*(char**) (meister + 0x16c))];
-	for (p = 0x7f4e05; p < 0x85a205; p += 0x21c) {
+	for (p = ADDR_7F4E05; p < ADDR_85A205; p += 0x21c) {
 		rec = (char*) (p - 0x165);
 		if (*(unsigned short*) rec == 0xffff) {
 			continue;
@@ -94,7 +107,7 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		cm_SendCopyEntityData(msg);
 	}
 	n = 0;
-	for (q = 0x7f4e0c; q < 0x85a20c; q += 0x21c) {
+	for (q = ADDR_7F4E0C; q < ADDR_85A20C; q += 0x21c) {
 		if (*(unsigned short*) (q - 0x16c) == 0xffff) {
 			continue;
 		}
@@ -122,7 +135,7 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 	                                     [*(unsigned char*) (*(char**) (meister + 0x16c))].capacity_232)) {
 		return;
 	}
-	tick = (int) gm_GetHireWage((unsigned char*) ((char*) 0x7f4ca0
+	tick = (int) gm_GetHireWage((unsigned char*) ((char*) ADDR_7F4CA0
 	                                           + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c),
 	                          *(unsigned char*) (*(char**) (meister + 0x16c)), -1, 1);
 	if (n != 0) {

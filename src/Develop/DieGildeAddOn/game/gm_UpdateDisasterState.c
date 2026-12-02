@@ -26,6 +26,15 @@ extern short gm_GameTimeTailWord;
 
 #pragma optimize("y", off)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e73f0: addresses read from its body (D18) */
+#define ADDR_99F5BC 0x94765c
+#define ADDR_99F5A0 0x947640
+#define ADDR_7F4C00 0x79cca0
+#else
+#define ADDR_99F5BC 0x99f5bc
+#define ADDR_99F5A0 0x99f5a0
+#define ADDR_7F4C00 0x7f4c00
+#endif
 /* ADDRESS: GOLDTL 0x004fb7a0 */
 /* ADDRESS: GOLDDE 0x004e73f0 */
 void __cdecl gm_UpdateDisasterState(void)
@@ -41,8 +50,8 @@ void __cdecl gm_UpdateDisasterState(void)
 	if (gm_DisasterState.head != 1) {
 		return;
 	}
-	memcpy(st, (void*) 0x99f5a0, sizeof(st));
-	phase = *(int*) 0x99f5bc;
+	memcpy(st, (void*) ADDR_99F5A0, sizeof(st));
+	phase = *(int*) ADDR_99F5BC;
 	if (phase > 0) {
 		if (phase == 1) {
 			if (he_StartHandlungSearch(1, 0, 0x59)) {
@@ -68,7 +77,7 @@ void __cdecl gm_UpdateDisasterState(void)
 	}
 	memset(ev, 0, sizeof(ev));
 	st[1] += 1;
-	st[2] = *(int*) 0x7f4c00;
+	st[2] = *(int*) ADDR_7F4C00;
 	if (st[8] >= 4) {
 		st[8] = 0;
 		st[7] = 3;

@@ -67,6 +67,17 @@ typedef struct {
 	char pad74[0x88];
 } Req_59ba40;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x580ce0: addresses read from its body (D18) */
+#define ADDR_10162E8 0xfbb748
+#define ADDR_10162EC 0xfbb74c
+#define ADDR_10162F0 0xfbb750
+#define ADDR_10162F4 0xfbb754
+#else
+#define ADDR_10162E8 0x10162e8
+#define ADDR_10162EC 0x10162ec
+#define ADDR_10162F0 0x10162f0
+#define ADDR_10162F4 0x10162f4
+#endif
 /* ADDRESS: GOLDTL 0x0059ba40 */
 /* ADDRESS: GOLDDE 0x00580ce0 */
 int __cdecl d2_RunProductionTradeDialog(char* building)
@@ -102,10 +113,10 @@ int __cdecl d2_RunProductionTradeDialog(char* building)
 	d2_SetForm(h, 0);
 	k = d2_CurrentWindowId;
 	m = k * 0x3cc;
-	*(int*) (m + 0x10162e8) = 0xe;
-	*(int*) (m + 0x10162ec) = 0xe;
-	*(int*) (m + 0x10162f0) = 0xe;
-	*(int*) (m + 0x10162f4) = 0xe;
+	*(int*) (m + ADDR_10162E8) = 0xe;
+	*(int*) (m + ADDR_10162EC) = 0xe;
+	*(int*) (m + ADDR_10162F0) = 0xe;
+	*(int*) (m + ADDR_10162F4) = 0xe;
 	d2_DrawPanelFrame(k, 0x70b, 0x742);
 	d2_CreateWindowScrollbar(0x270, 0x15e, d2_CurrentWindowId, d2_GetFormWindow(h, 2, 0x78, &v16, &v15, &item));
 	*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[item].font = 0x54;

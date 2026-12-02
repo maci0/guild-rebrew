@@ -60,6 +60,11 @@ void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x583b40: addresses read from its body (D18) */
+#define ADDR_6A9750 0x6538f4
+#else
+#define ADDR_6A9750 0x6a9750
+#endif
 /* ADDRESS: GOLDTL 0x0059ecc0 */
 /* ADDRESS: GOLDDE 0x00583b40 */
 void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
@@ -98,7 +103,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		} while (i < 3);
 		h = he_fn_Handlung();
 	}
-	total = d2_LoadForm(0, 0, (char*) 0x6a9750);
+	total = d2_LoadForm(0, 0, (char*) ADDR_6A9750);
 	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);

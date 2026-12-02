@@ -43,6 +43,23 @@ int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
+#define ADDR_6AC890 0x6563ec
+#define ADDR_77533C 0x71e45c
+#define ADDR_776AA0 0x71f840
+#define ADDR_7F4E18 0x79ceb8
+#define ADDR_778900 0x720ea0
+#define ADDR_777D14 0x7202b4
+#define ADDR_778914 0x720eb4
+#else
+#define ADDR_6AC890 0x6ac890
+#define ADDR_77533C 0x77533c
+#define ADDR_776AA0 0x776aa0
+#define ADDR_7F4E18 0x7f4e18
+#define ADDR_778900 0x778900
+#define ADDR_777D14 0x777d14
+#define ADDR_778914 0x778914
+#endif
 /* ADDRESS: GOLDTL 0x005c8c40 */
 /* ADDRESS: GOLDDE 0x005aaaa0 */
 void __cdecl d2_OpenPlayerStats(void)
@@ -69,7 +86,7 @@ void __cdecl d2_OpenPlayerStats(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x13, 0, 0, 0);
-	save = d2_LoadForm(0, 0, (char*) 0x6ac890);
+	save = d2_LoadForm(0, 0, (char*) ADDR_6AC890);
 	d2_CenterDialogWindows(save);
 	d2_SetForm(save, 0);
 	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
@@ -81,7 +98,7 @@ void __cdecl d2_OpenPlayerStats(void)
 	idx = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
 	ofs = idx * 0x8c;
 	*(int*) (ofs + (unsigned long)&d2_RadioGroups) = *(int*) (ofs + (unsigned long)&d2_RadioGroups) | 1;
-	d2_SelectRadioGroup(idx, *(int*) 0x77533c);
+	d2_SelectRadioGroup(idx, *(int*) ADDR_77533C);
 	if (v4 == -1) {
 		d2_SetElementEnabled(out[2], 0);
 	}
@@ -105,11 +122,11 @@ void __cdecl d2_OpenPlayerStats(void)
 		}
 		if (firstWindow != -1) {
 			d2_SetForm(firstWindow, 1);
-			d2_PopulateInventoryGrid(*(int*) (0x7f4e18 + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), (char*) 0x776aa0, firstWindow, 1, 0);
+			d2_PopulateInventoryGrid(*(int*) (ADDR_7F4E18 + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), (char*) ADDR_776AA0, firstWindow, 1, 0);
 		}
 		if (v3 != -1 && *(int*) &d2_DialogButtonAction != -1) {
 			for (i = 0; i < g_775338; i++) {
-				if (d2_CurrentElementId == *(int*) (0x778900 + i * 4)) {
+				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
 					d2_SetGroupVisibility(save, 0);
 					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_TL*) (*(int*) &d2_Controls))[d2_CurrentElementId].associated_object));
 					d2_SetGroupVisibility(save, 1);
@@ -130,8 +147,8 @@ void __cdecl d2_OpenPlayerStats(void)
 					d2_ScrollWindow(0, -0x3e, t2);
 				}
 			}
-			i = 0x777d14;
-			while (i < 0x778914) {
+			i = ADDR_777D14;
+			while (i < ADDR_778914) {
 				h = *(int*) (i - 0x10);
 				if (h != -1) {
 					cur = d2_GetControlValue(h);
@@ -157,7 +174,7 @@ void __cdecl d2_OpenPlayerStats(void)
 		if (main_RunFrameLoop((int) d2_OpenPlayerStats, 0x657c7) != 0) {
 			continue;
 		}
-		*(int*) 0x77533c = *(int*) (ofs + (unsigned long)&d2_RadioGroupItems);
+		*(int*) ADDR_77533C = *(int*) (ofs + (unsigned long)&d2_RadioGroupItems);
 		d2_ClearRadioGroup(idx);
 		d2_DestroyForm(save);
 		if (firstWindow != -1) {

@@ -30,6 +30,17 @@ extern void __cdecl cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, in
 extern int __cdecl gm_GetEntityTableEntry(int a0);
 extern void __cdecl cm_SendSellObjekt(int a0, int a1, int a2, int a3, char a4, int a5);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59c180: addresses read from its body (D18) */
+#define ADDR_6AC354 0x655f24
+#define ADDR_102CBC8 0xfd2028
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA4 0x79cd44
+#else
+#define ADDR_6AC354 0x6ac354
+#define ADDR_102CBC8 0x102cbc8
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA4 0x7f4ca4
+#endif
 /* ADDRESS: GOLDTL 0x005b9980 */
 /* ADDRESS: GOLDDE 0x0059c180 */
 void __cdecl d2_ShowNewCartDialog(int sourceObj)
@@ -53,7 +64,7 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
         d2_ShowModalMessageBox(messageBuf, 0);
         return;
     }
-    h = d2_LoadForm(0, 0, (char *)0x6ac354);
+    h = d2_LoadForm(0, 0, (char *)ADDR_6AC354);
     d2_CenterDialogWindows(h);
     d2_SetForm(h, 2);
     io_AppendText((char*) (0xd8));
@@ -82,7 +93,7 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
             if (d2_CurrentElementId == confirmButton)
             {
                 priceValue = (int) eval_ObjektPreis2Credits(choiceIndex + 0x134, 100);
-                if (gm_CheckEntityStock((char *)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca0), priceValue,
+                if (gm_CheckEntityStock((char *)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0), priceValue,
                         (priceValue & 0xffffff00) | gm_ActiveTownIndex))
                 {
                     switch (main_GetLanguage())
@@ -96,9 +107,9 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
                     }
                     if (d2_ShowModalMessageBox(confirmBuf, 0x101))
                     {
-                        cm_RequestTransferCurrencyNoKill(-1, *(int *)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),
+                        cm_RequestTransferCurrencyNoKill(-1, *(int *)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),
                             gm_ActiveTownIndex, priceValue);
-                        v = gm_GetEntityTableEntry(gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+                        v = gm_GetEntityTableEntry(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
                         if (v != 0)
                             *(int *)(v + 0x50) = *(int *)(v + 0x50) + priceValue;
                         cm_SendSellObjekt(*(int *)(sourceObj + 1), -1, choiceIndex + 0x134, 1,
@@ -108,7 +119,7 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
                 }
             }
         }
-        if (*(int *)(0x102cbc8 + groupOffset * 4) != -1)
+        if (*(int *)(ADDR_102CBC8 + groupOffset * 4) != -1)
         {
             io_FormatTextBuffer(messageBuf, (char *)0xda, choiceIndex * 2 + 0xc10,
                 (int) eval_ObjektPreis2Credits(choiceIndex + 0x134, 100));

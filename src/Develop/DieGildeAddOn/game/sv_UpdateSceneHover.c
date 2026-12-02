@@ -43,6 +43,13 @@ unsigned short* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
+#define ADDR_679060 0x71d7f8
+#define ADDR_14A552C 0x71d7d8
+#else
+#define ADDR_679060 0x679060
+#define ADDR_14A552C 0x14a552c
+#endif
 /* ADDRESS: GOLDTL 0x0052fde0 */
 /* ADDRESS: GOLDDE 0x00518760 */
 void __cdecl sv_UpdateSceneHover(void)
@@ -123,10 +130,10 @@ void __cdecl sv_UpdateSceneHover(void)
 			v = (unsigned int) *(unsigned short*) sv_HoveredObjekt;
 			c = g_item_def_table[v * 0x41];
 			if (!((c != 6 && c != 2) || !(g_7746dc & 0x4000))) {
-				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) 0x14a552c);
+				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) ADDR_14A552C);
 				d2_CursorStateId = 0xb;
 			} else {
-				sprintf(d2_HoverTextBuffer, (char*) 0x679060, d2_ObjektNameTable[v * 2]);
+				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, d2_ObjektNameTable[v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -210,7 +217,7 @@ void __cdecl sv_UpdateSceneHover(void)
 						}
 					} else {
 						v = d2_ObjektNameTable[*sv_HoveredInteriorItem * 2];
-						text = *(char**) 0x14a552c;
+						text = *(char**) ADDR_14A552C;
 					}
 					sprintf(d2_HoverTextBuffer, s_68b3f8, v, text);
 				} else {
@@ -224,13 +231,13 @@ void __cdecl sv_UpdateSceneHover(void)
 		if (g_7746dc & 1) {
 			d2_CursorStateId = 0xb;
 			if (target[5]) {
-				sprintf(d2_HoverTextBuffer, s_6a2ff8, *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558), target + 5, *(char**) 0x14a552c);
+				sprintf(d2_HoverTextBuffer, s_6a2ff8, *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558), target + 5, *(char**) ADDR_14A552C);
 				cur = d2_HoveredSceneObject;
 				goto done;
 			}
 			v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
 			name = s_68b3f8;
-			text = *(char**) 0x14a552c;
+			text = *(char**) ADDR_14A552C;
 		} else {
 			text = target + 5;
 			if (!target[5]) {

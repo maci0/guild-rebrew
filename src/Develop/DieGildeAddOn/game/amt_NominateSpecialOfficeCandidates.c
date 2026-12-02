@@ -14,6 +14,17 @@ void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
 int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
 int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b620: addresses read from its body (D18) */
+#define ADDR_664E18 0x617d08
+#define ADDR_664E0C 0x617cfc
+#define ADDR_664E24 0x617d14
+#define ADDR_664E34 0x617d24
+#else
+#define ADDR_664E18 0x664e18
+#define ADDR_664E0C 0x664e0c
+#define ADDR_664E24 0x664e24
+#define ADDR_664E34 0x664e34
+#endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
 /* ADDRESS: GOLDDE 0x0049b620 */
 void __cdecl amt_NominateSpecialOfficeCandidates(void)
@@ -39,11 +50,11 @@ void __cdecl amt_NominateSpecialOfficeCandidates(void)
 	if (idx == 0) {
 		return;
 	}
-	requiredMask = *(int*) (idx * 4 + 0x664e18);
-	v4 = *(int*) (idx * 4 + 0x664e0c);
-	excludedMask = *(int*) (idx * 4 + 0x664e24);
+	requiredMask = *(int*) (idx * 4 + ADDR_664E18);
+	v4 = *(int*) (idx * 4 + ADDR_664E0C);
+	excludedMask = *(int*) (idx * 4 + ADDR_664E24);
 	idx--;
-	v6 = *(int*) (idx * 4 + 0x664e34);
+	v6 = *(int*) (idx * 4 + ADDR_664E34);
 	amt_SendSpecialOfficeSlot(idx);
 	obj = amt_GetOfficeOverlord(v4);
 	if (obj == 0) {

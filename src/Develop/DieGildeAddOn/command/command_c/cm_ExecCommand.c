@@ -11,6 +11,13 @@ void __cdecl cm_ReassembleQueuedCommand(char*);
 int __cdecl cm_CheckCommandGroup(char*);
 void __cdecl main_ExitToFrameHandler(int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */
+#define ADDR_FB5760 0xf5d320
+#define ADDR_1005760 0xfad320
+#else
+#define ADDR_FB5760 0xfb5760
+#define ADDR_1005760 0x1005760
+#endif
 /* ADDRESS: GOLDTL 0x004c4b00 */
 /* ADDRESS: GOLDDE 0x004b2510 */
 int __cdecl cm_ExecCommand(void)
@@ -40,11 +47,11 @@ int __cdecl cm_ExecCommand(void)
 			cm_RecycleCommandQueueNode(node);
 			node = cm_CommandQueueHead;
 		}
-		p = (char*) 0xfb5760;
+		p = (char*) ADDR_FB5760;
 		do {
 			*p = 2;
 			p += 10;
-		} while ((int) p < 0x1005760);
+		} while ((int) p < ADDR_1005760);
 		if (!g_774954) {
 			g_774954 = 1;
 			main_ExitToFrameHandler(0x5438c0);

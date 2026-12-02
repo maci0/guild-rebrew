@@ -26,6 +26,17 @@ int __cdecl sprintf(char*, char*, ...);
 
 /* Master AI: counts the transports the master already runs, then reports a
    free transporter (job 0x135/0x136) to the server. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x478120: addresses read from its body (D18) */
+#define ADDR_67E488 0x628ad8
+#define ADDR_67E438 0x628a88
+#define ADDR_67E3FC 0x628a4c
+#define ADDR_67E3A8 0x6289f8
+#else
+#define ADDR_67E488 0x67e488
+#define ADDR_67E438 0x67e438
+#define ADDR_67E3FC 0x67e3fc
+#define ADDR_67E3A8 0x67e3a8
+#endif
 /* ADDRESS: GOLDTL 0x00489250 */
 /* ADDRESS: GOLDDE 0x00478120 */
 void __cdecl ai_MeisterCollectTrans(char* e)
@@ -52,7 +63,7 @@ void __cdecl ai_MeisterCollectTrans(char* e)
 			return;
 		}
 		*(int*) (e + 0x1b4) = flags | 0x80;
-		sprintf(buf, (char*) 0x67e488, *(unsigned short*) &gm_GameTimeHour,
+		sprintf(buf, (char*) ADDR_67E488, *(unsigned short*) &gm_GameTimeHour,
 		        g_7f4c06);
 		count = 0;
 		n136 = 0;
@@ -108,7 +119,7 @@ void __cdecl ai_MeisterCollectTrans(char* e)
 						*(int*) (pkt + 0x60) = *(int*) (*(char**) (e + 0x16c) + 1);
 						*(int*) (pkt + 0xa0) = -1;
 						cm_SendCopyEntityData(pkt);
-						sprintf(buf, (char*) 0x67e438, (char*) found + 5, *(char**) (e + 0x16c) + 5);
+						sprintf(buf, (char*) ADDR_67E438, (char*) found + 5, *(char**) (e + 0x16c) + 5);
 					}
 				}
 			}
@@ -125,7 +136,7 @@ next:
 				                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
 				             (char) gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x134, 1, (char) gm_ActiveTownIndex, 0);
-				sprintf(buf, (char*) 0x67e3fc, *(char**) (e + 0x16c) + 5);
+				sprintf(buf, (char*) ADDR_67E3FC, *(char**) (e + 0x16c) + 5);
 				return;
 			}
 			if (n136 == 0) {
@@ -147,7 +158,7 @@ next:
 				                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
 				             (char) gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x136, 1, (char) gm_ActiveTownIndex, 0);
-				sprintf(buf, (char*) 0x67e3a8, *(unsigned short*) &gm_GameTimeHour,
+				sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
 				        g_7f4c06, *(char**) (e + 0x16c) + 5);
 				*(int*) (e + 0x1c8) |= 8;
 				return;
@@ -171,7 +182,7 @@ next:
 				                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
 				             (char) gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, id, 1, (char) gm_ActiveTownIndex, 0);
-				sprintf(buf, (char*) 0x67e3a8, *(unsigned short*) &gm_GameTimeHour,
+				sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
 				        g_7f4c06, *(char**) (e + 0x16c) + 5);
 				*(int*) (e + 0x1c8) |= 8;
 				return;
@@ -189,7 +200,7 @@ next:
 			                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
 			             (char) gm_ActiveTownIndex, t);
 			cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x134, 1, (char) gm_ActiveTownIndex, 0);
-			sprintf(buf, (char*) 0x67e3fc, *(char**) (e + 0x16c) + 5);
+			sprintf(buf, (char*) ADDR_67E3FC, *(char**) (e + 0x16c) + 5);
 			return;
 		}
 		if (*(char*) (gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 6
@@ -215,7 +226,7 @@ next:
 		cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
 		             (char) gm_ActiveTownIndex, t);
 		cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x135, 1, (char) gm_ActiveTownIndex, 0);
-		sprintf(buf, (char*) 0x67e3a8, *(unsigned short*) &gm_GameTimeHour,
+		sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
 		        g_7f4c06, *(char**) (e + 0x16c) + 5);
 		*(int*) (e + 0x1c8) |= 8;
 	} else {

@@ -12,6 +12,11 @@ typedef struct {
 extern char am_Methods[];
 extern unsigned char g_slot_table[2];
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x483c40: addresses read from its body (D18) */
+#define ADDR_100AF9C 0xfb2adc
+#else
+#define ADDR_100AF9C 0x100af9c
+#endif
 /* ADDRESS: GOLDTL 0x00495180 */
 /* ADDRESS: GOLDDE 0x00483c40 */
 int __cdecl ai_SelectEntityMethod(int entityId)
@@ -93,7 +98,7 @@ int __cdecl ai_SelectEntityMethod(int entityId)
 				memcpy(bestYy, posB, 0x18);
 			}
 		}
-	} while (++i, (int) ((char*) ++plan + 0x28) < 0x100af9c);
+	} while (++i, (int) ((char*) ++plan + 0x28) < ADDR_100AF9C);
 	if (bx != 0.0f && bx >= by) {
 		p[0x131] = (char) kindX;
 		memcpy(p + 0x134, bestX, 0x18);

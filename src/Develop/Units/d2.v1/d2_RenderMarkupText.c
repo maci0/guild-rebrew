@@ -198,10 +198,10 @@ int __cdecl d2_GetResourceData(int table, int index);
 #define MARKUP_CLOSE 0x67d520
 #define MARKUP_CLOSE_END 0x67d522
 #define MARKUP_OPEN 0x67d524
-#define MARKUP_OPEN_END 0x67d526
+#define MARKUP_OPEN_END ADDR_67D526
 #define MARKUP_TAB 0x67d528
 #define MARKUP_TAB_END 0x67d52a
-#define MARKUP_TAB_TEXT 0x67d52c
+#define MARKUP_TAB_TEXT ADDR_67D52C
 #define MARKUP_M 0x67d530
 #define MARKUP_M_END 0x67d532
 #define MARKUP_MISSING_BRACKET 0x67d540
@@ -254,6 +254,13 @@ int __cdecl d2_GetResourceData(int table, int index);
  * glyph buffer and emits the runs through the draw helpers. */
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45fc20: addresses read from its body (D18) */
+#define ADDR_67D52C 0x627bbc
+#define ADDR_67D526 0xfb6e60
+#else
+#define ADDR_67D52C 0x67d52c
+#define ADDR_67D526 0x67d526
+#endif
 #endif
 /* ADDRESS: GOLDTL 0x0046c5a0 */
 /* ADDRESS: GOLDDE 0x0045fc20 */

@@ -122,6 +122,11 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 	return rc;
 }
 #else
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41f950: addresses read from its body (D18) */
+#define ADDR_6750E8 0x620094
+#else
+#define ADDR_6750E8 0x6750e8
+#endif
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
 int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
@@ -143,7 +148,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
         return 0;
     if (loadState->block != 0 || a0 == 0)
         return -1;
-    f = fopen(a0 + 0x32, (char *)0x6750e8);
+    f = fopen(a0 + 0x32, (char *)ADDR_6750E8);
     if (f == 0)
         return -1;
     if (fseek(f, loadState->offset, 0) != 0)

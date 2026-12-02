@@ -77,6 +77,23 @@ int __cdecl cm_SendCopyEntityData(char*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57eb00: addresses read from its body (D18) */
+#define ADDR_6AA298 0x654440
+#define ADDR_10162E8 0xfbb748
+#define ADDR_10162EC 0xfbb74c
+#define ADDR_10162F0 0xfbb750
+#define ADDR_10162F4 0xfbb754
+#define ADDR_7F4E06 0x79cea6
+#define ADDR_7F4E04 0x79cea4
+#else
+#define ADDR_6AA298 0x6aa298
+#define ADDR_10162E8 0x10162e8
+#define ADDR_10162EC 0x10162ec
+#define ADDR_10162F0 0x10162f0
+#define ADDR_10162F4 0x10162f4
+#define ADDR_7F4E06 0x7f4e06
+#define ADDR_7F4E04 0x7f4e04
+#endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDE 0x0057eb00 */
 void __cdecl d2_ShowBuildingMenu(void)
@@ -111,14 +128,14 @@ void __cdecl d2_ShowBuildingMenu(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0xe, 0, 0, 0);
-	hwnd = d2_LoadForm(0, 0, (char*) 0x6aa298);
+	hwnd = d2_LoadForm(0, 0, (char*) ADDR_6AA298);
 	d2_CenterDialogWindows(hwnd);
 	d2_SetForm(hwnd, 0);
 	i = d2_CurrentWindowId * 0x3cc;
-	*(int*) (i + 0x10162e8) = 0x18;
-	*(int*) (i + 0x10162ec) = 0x18;
-	*(int*) (i + 0x10162f0) = 0x18;
-	*(int*) (i + 0x10162f4) = 0x18;
+	*(int*) (i + ADDR_10162E8) = 0x18;
+	*(int*) (i + ADDR_10162EC) = 0x18;
+	*(int*) (i + ADDR_10162F0) = 0x18;
+	*(int*) (i + ADDR_10162F4) = 0x18;
 	d2_CreateWindowScrollbar(0x20c, 0x168, d2_CurrentWindowId, d2_GetFormWindow(hwnd, 3), 0x5a, &ida, &idc, &idb);
 	d2_SetForm(hwnd, 1);
 	io_AppendText((char*) (0x17eb));
@@ -130,13 +147,13 @@ void __cdecl d2_ShowBuildingMenu(void)
 			continue;
 		}
 		if (i == 3) {
-			v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4e06);
+			v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E06);
 			if (v != 0x0f && v != 0x0a) {
 				flag = 1;
 			}
 		} else {
 			if (i == 7) {
-				v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4e04);
+				v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E04);
 				if (v < 0x34 || v > 0x39) {
 					flag = 1;
 				}

@@ -68,6 +68,13 @@ void __cdecl d2_EnterBuildingObjekt(int a, int b, int c);
 int __cdecl sprintf(char*, const char*, ...);
 char* __cdecl strupr(char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x510c00: addresses read from its body (D18) */
+#define ADDR_6A24EC 0x64ca24
+#define ADDR_6A2519 0x64ca51
+#else
+#define ADDR_6A24EC 0x6a24ec
+#define ADDR_6A2519 0x6a2519
+#endif
 /* ADDRESS: GOLDTL 0x005279f0 */
 /* ADDRESS: GOLDDE 0x00510c00 */
 void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
@@ -140,13 +147,13 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 				d2_LockSurface(d2_GroundplanMaskSurface);
 				d2_ReadSurfacePixel(x, y, d2_GroundplanMaskSurface, (unsigned char*) key);
 				v6 = 0;
-				q = (char*) 0x6a24ec;
+				q = (char*) ADDR_6A24EC;
 				do {
 					if (!d2_CompareRgb(key, q))
 						break;
 					q += 3;
 					v6++;
-				} while ((int) q < 0x6a2519);
+				} while ((int) q < ADDR_6A2519);
 				d2_UnlockSurface(d2_GroundplanMaskSurface);
 				if (v6 < 0xf) {
 					if (d2_VisitedBuilding) {

@@ -56,6 +56,21 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f9c0: addresses read from its body (D18) */
+#define ADDR_6A9514 0x6536b8
+#define ADDR_1015F4C 0xfbb3ac
+#define ADDR_6811B0 0x62b800
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_6A9508 0x6536ac
+#else
+#define ADDR_6A9514 0x6a9514
+#define ADDR_1015F4C 0x1015f4c
+#define ADDR_6811B0 0x6811b0
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_6A9508 0x6a9508
+#endif
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDE 0x0056f9c0 */
 void __cdecl d2_RunBeweiseFaelschenDialog(int building)
@@ -94,7 +109,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	ids[0] = (int) (0.01f * (float) total);
 	ids[1] = (int) (0.015f * (float) total);
 	ids[2] = (int) ((float) total * 0.02f);
-	dlg = d2_LoadForm(0, 0, (char*) 0x6a9514);
+	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A9514);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -103,7 +118,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	elem = d2_EqualizeWindowButtonWidths(0, 3, *(int*) 0x14b5360, d2_CurrentWindowId);
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[elem].value_06c)) = 1;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[elem].width)) =
-	    *(int*) (d2_CurrentWindowId * 0x3cc + 0x1015f4c);
+	    *(int*) (d2_CurrentWindowId * 0x3cc + ADDR_1015F4C);
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_CreateGuiWindow(elem, 0, 2, 0, 1);
@@ -117,7 +132,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	do {
 		sel = d2_GetControlValue(elem);
 		d2_SetForm(dlg, 1);
-		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (ADDR_6811B0));
 		io_AppendText((char*) (0x400e), 0x400c, *(unsigned short*) selectedEntity);
 		io_AppendText((char*) (0x400f), amt[sel], ids[sel]);
 		if (io_RightButtonReleased != 0) {
@@ -128,30 +143,30 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 				char* p;
 
 				if (gm_CheckEntityStock(
-				        (char*) (0x7f4ca0 +
+				        (char*) (ADDR_7F4CA0 +
 				                 (unsigned int) gm_LocalPlayerSlot *
 				                     0x21c),
 				        ids[sel], gm_ActiveTownIndex) != 0 &&
 				    d2_CheckActionBlocker(
-				        (char*) (0x7f4ca0 +
+				        (char*) (ADDR_7F4CA0 +
 				                 (unsigned int) gm_LocalPlayerSlot *
 				                     0x21c),
 				        amt[sel]) == 1 &&
 				    he_HasNoActiveAssassinAction((void*) building) != 0) {
 					p = gm_GetEntityTableEntry(
-					    (char*) (0x7f4ca0 +
+					    (char*) (ADDR_7F4CA0 +
 					             (unsigned int) gm_LocalPlayerSlot *
 					                 0x21c));
 					if (p != 0)
 						*(int*) (p + 0x28) += ids[sel];
 					cm_RequestTransferCurrencyNoKill(
 					    -1,
-					    *(int*) (0x7f4ca4 +
+					    *(int*) (ADDR_7F4CA4 +
 					             (unsigned int) gm_LocalPlayerSlot *
 					                 0x21c),
 					    gm_ActiveTownIndex, ids[sel]);
 					gm_ModifyHealth(
-					    *(int*) (0x7f4ca4 +
+					    *(int*) (ADDR_7F4CA4 +
 					             (unsigned int) gm_LocalPlayerSlot *
 					                 0x21c),
 					    -amt[sel]);
@@ -162,7 +177,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 					req.f68 = 2;
 					req.f6c = sel;
 					req.owner =
-					    *(int*) (0x7f4ca4 +
+					    *(int*) (ADDR_7F4CA4 +
 					             (unsigned int) *(unsigned short*) (building + 0x27) *
 					                 0x21c);
 					id = *(int*) (building + 1);
@@ -179,7 +194,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 						f.mask = 0x7b4c4a0;
 						f.b = 0;
 						ai_FindEntityInFavorRange(
-						    (unsigned short*) (0x7f4ca0 +
+						    (unsigned short*) (ADDR_7F4CA0 +
 						                       (unsigned int) gm_LocalPlayerSlot *
 						                           0x21c),
 						    0, f, 0, 100.0f, &n);
@@ -193,7 +208,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 							main_RunFrameLoop(0, 0x20007);
 						} while (1);
 					}
-					d3snd_PlaySoundEffect(-7, 0, (char*) 0x6a9508, 0);
+					d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6A9508, 0);
 					d2_DialogCloseRequested = 1;
 				}
 			} else if (pick == yes) {

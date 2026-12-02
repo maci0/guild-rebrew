@@ -17,6 +17,11 @@ unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* Writes the 0x99-byte node pools at 0x9bade0 and 0xaed740 into a save stream,
  * turning each linked-list pointer back into its pool index. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x50a800: addresses read from its body (D18) */
+#define ADDR_9BAE71 0x962a31
+#else
+#define ADDR_9BAE71 0x9bae71
+#endif
 /* ADDRESS: GOLDTL 0x00521530 */
 /* ADDRESS: GOLDDE 0x0050a800 */
 int __cdecl ls_SaveNodePools(void* fp)
@@ -26,7 +31,7 @@ int __cdecl ls_SaveNodePools(void* fp)
 	char* r;
 	char* cell;
 
-	for (r = (char*) 0x9bae71; (int) r < (int) 0xaece71; r += 0x99) {
+	for (r = (char*) ADDR_9BAE71; (int) r < (int) 0xaece71; r += 0x99) {
 		buf = *(node99_save*) (r - 0x91);
 		index = *(unsigned int*) r ? (*(unsigned int*) r - 0x9bade0) / 0x99 : 0xffffffff; buf.prev = index;
 		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - 0x9bade0) / 0x99 : 0xffffffff;

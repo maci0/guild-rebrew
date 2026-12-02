@@ -10,6 +10,13 @@ extern char* g_773d44;
 
 
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e97f0: addresses read from its body (D18) */
+#define ADDR_69649C 0x640a1c
+#define ADDR_696488 0x640a08
+#else
+#define ADDR_69649C 0x69649c
+#define ADDR_696488 0x696488
+#endif
 /* ADDRESS: GOLDTL 0x004fdd70 */
 /* ADDRESS: GOLDDE 0x004e97f0 */
 void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
@@ -33,7 +40,7 @@ void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
 		*p = 0;
 	}
 	for (i = 0, slot = hs->head; i < 4; slot++, i++) {
-		sprintf(icon, (char*) 0x69649c, base, i, kind);
+		sprintf(icon, (char*) ADDR_69649C, base, i, kind);
 		*slot = 0xff;
 		for (j = 0, off = 0; j < g_773d40; j++, off += 0x30) {
 			p = g_773d44 + off;
@@ -44,7 +51,7 @@ void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
 				goto found;
 			}
 		}
-		sprintf(icon, (char*) 0x696488, base, i);
+		sprintf(icon, (char*) ADDR_696488, base, i);
 		*slot = 0xff;
 		for (j = 0, off = 0; j < g_773d40; j++, off += 0x30) {
 			p = g_773d44 + off;

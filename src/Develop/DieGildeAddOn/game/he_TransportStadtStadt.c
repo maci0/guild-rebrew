@@ -22,6 +22,11 @@ extern void __cdecl io_FormatTextBuffer(char *, int, ...);
 extern void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
 					   int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x544190: addresses read from its body (D18) */
+#define ADDR_6B8010 0x661330
+#else
+#define ADDR_6B8010 0x6b8010
+#endif
 /* ADDRESS: GOLDTL 0x0055df80 */
 /* ADDRESS: GOLDDE 0x00544190 */
 void __cdecl he_TransportStadtStadt(char *transportEvent)
@@ -49,7 +54,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 	v4 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb0));
 	v5 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb4));
 	if (*(int *)(transportEvent + 0xc4) == *(int *)(v4 + 1) && !*(char *)(transportEvent + 0xd0)) {
-		l_saved = *(int *)0x6b8010;
+		l_saved = *(int *)ADDR_6B8010;
 		d3_SelectSceneContext(0, 1);
 		v6 = he_PickRandomTransporterDummy(*(char **)(v5 + 0x61));
 		if (!v6)

@@ -29,6 +29,15 @@ void __cdecl d3_EndCameraAndUiMode(void);
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
 #pragma optimize("y", off)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5738a0: addresses read from its body (D18) */
+#define ADDR_6A9780 0x653924
+#define ADDR_6A9768 0x65390c
+#define ADDR_6811B0 0x62b800
+#else
+#define ADDR_6A9780 0x6a9780
+#define ADDR_6A9768 0x6a9768
+#define ADDR_6811B0 0x6811b0
+#endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDE 0x005738a0 */
 void __cdecl d2_OpenFriedhofFogDialog(int building)
@@ -50,7 +59,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 
 	io_FormatTextBuffer(text, 0x40c8, 0x40b6);
 	if (he_StartHandlungSearch(2, 0, 0x90, 3, *(int*) (building + 1))) {
-		d3snd_QueueSound(0xffffffff, 0, (char*) 0x6a9780, 0, 100);
+		d3snd_QueueSound(0xffffffff, 0, (char*) ADDR_6A9780, 0, 100);
 		d2_ShowModalMessageBox(text, 0);
 		return;
 	}
@@ -88,7 +97,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dialogId = d2_LoadForm(0, 0, (char*) 0x6a9768);
+	dialogId = d2_LoadForm(0, 0, (char*) ADDR_6A9768);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialogId);
 	d2_SetForm(dialogId, 0);
@@ -116,7 +125,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_DialogButtonAction = -1;
 	do {
 		d2_SetForm(dialogId, 3);
-		io_AppendText((char*) (0x6811b0));
+		io_AppendText((char*) (ADDR_6811B0));
 		v6 = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
 		io_AppendText((char*) (0x40b9));
 		io_AppendText((char*) (0x40ba), v6);

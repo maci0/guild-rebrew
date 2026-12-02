@@ -39,6 +39,17 @@ extern float flt_100_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x494c10: addresses read from its body (D18) */
+#define ADDR_665290 0x618178
+#define ADDR_66528C 0x618174
+#define ADDR_665288 0x618170
+#define ADDR_7728A0 0x71bbc0
+#else
+#define ADDR_665290 0x665290
+#define ADDR_66528C 0x66528c
+#define ADDR_665288 0x665288
+#define ADDR_7728A0 0x7728a0
+#endif
 /* ADDRESS: GOLDTL 0x004a6210 */
 /* ADDRESS: GOLDDE 0x00494c10 */
 int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
@@ -80,10 +91,10 @@ int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	if (*(int*) (actor + 0x194) < profile[1]) return 0;
 	value.level = gm_GetCannonPowerScale(building);
 	row = gm_RandomMod(row + 1) & 0xffff;
-	d3_CalcParticleSphereMass(g_6660f4, *(float*) (col * 0xc + 0x665290), entry);
+	d3_CalcParticleSphereMass(g_6660f4, *(float*) (col * 0xc + ADDR_665290), entry);
 	off = col * 0xc;
-	d3_CalcSpeedRangeFromMass(*(float*) (off + 0x665288),
-		value.level * *(float*) (off + 0x66528c), (char*) entry, range);
+	d3_CalcSpeedRangeFromMass(*(float*) (off + ADDR_665288),
+		value.level * *(float*) (off + ADDR_66528C), (char*) entry, range);
 	bounds[0] = range[0];
 	bounds[1] = range[1];
 	bounds[2] = -0.2617994f;
@@ -116,7 +127,7 @@ int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	g_772890 = *(int*) &trajectory;
 	g_772898 = state;
 	g_77289c = col;
-	memcpy((void*) 0x7728a0, entry, sizeof(entry));
+	memcpy((void*) ADDR_7728A0, entry, sizeof(entry));
 
 	return 1;
 }

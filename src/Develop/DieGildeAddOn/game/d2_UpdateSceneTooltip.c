@@ -9,6 +9,11 @@ int __cdecl d2_ShowContactTooltip(int);
 int __cdecl d2_ShowPersonTooltip(int*);
 void __cdecl d2_BringFormToFront(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x576320: addresses read from its body (D18) */
+#define ADDR_774A24 0x653b94
+#else
+#define ADDR_774A24 0x774a24
+#endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDE 0x00576320 */
 void __cdecl d2_UpdateSceneTooltip(void)
@@ -27,19 +32,19 @@ void __cdecl d2_UpdateSceneTooltip(void)
 	v3 = g_100f888;
 	tooltipWindow = g_6a99e8;
 	if ((v3 == -1 && *(int*) 0x6a99ec != -1)
-		|| (*(int*) 0x774a24 != 0 && g_14ce8e8 == 0 && tooltipWindow != -1)) {
+		|| (*(int*) ADDR_774A24 != 0 && g_14ce8e8 == 0 && tooltipWindow != -1)) {
 		d2_DestroyForm(g_6a99e8);
 		g_6a99e8 = -1;
 		*(int*) 0x6a99f0 = -1;
 		*(int*) 0x6a99ec = -1;
-		*(int*) 0x774a24 = 0;
+		*(int*) ADDR_774A24 = 0;
 		g_6772c4 = 1;
 		io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
 		v3 = g_100f888;
 		tooltipWindow = g_6a99e8;
 	}
 	v7 = 0;
-	if (*(int*) &d2_HoveredSceneObject != 0 && *(int*) 0x774a24 != *(int*) &d2_HoveredSceneObject
+	if (*(int*) &d2_HoveredSceneObject != 0 && *(int*) ADDR_774A24 != *(int*) &d2_HoveredSceneObject
 		&& g_14ce8e8 != 0) {
 		v4 = 0;
 		if (*(int*) &sv_HoveredObjekt == 0) {
@@ -51,7 +56,7 @@ void __cdecl d2_UpdateSceneTooltip(void)
 				v7 = *(int*) &d2_HoveredSceneObject;
 			}
 		}
-		*(int*) 0x774a24 = *(int*) &d2_HoveredSceneObject;
+		*(int*) ADDR_774A24 = *(int*) &d2_HoveredSceneObject;
 		*(int*) 0x6a99ec = -1;
 	}
 	if (v3 != -1 && v3 != *(int*) 0x6a99ec) {
@@ -98,7 +103,7 @@ void __cdecl d2_UpdateSceneTooltip(void)
 				v6 = v3 - 0x427;
 			}
 		}
-		*(int*) 0x774a24 = 0;
+		*(int*) ADDR_774A24 = 0;
 	}
 	if (v4 != 0 || v6 != 0 || v7 != 0 || p != 0) {
 		if (tooltipWindow != -1) {
@@ -136,7 +141,7 @@ void __cdecl d2_UpdateSceneTooltip(void)
 		}
 		if (tooltipWindow == -1) {
 			*(int*) 0x6a99ec = -1;
-			*(int*) 0x774a24 = 0;
+			*(int*) ADDR_774A24 = 0;
 		}
 		else {
 			*(int*) 0x6a99ec = v3;

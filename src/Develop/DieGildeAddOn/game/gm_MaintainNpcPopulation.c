@@ -18,6 +18,11 @@ void __cdecl cm_StepCommandQueue(void);
 int __cdecl gm_GetRangeStatId(int, int);
 int __cdecl gm_IsNpcEntityState(void*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eb300: addresses read from its body (D18) */
+#define ADDR_85A0A2 0x6a006a
+#else
+#define ADDR_85A0A2 0x85a0a2
+#endif
 /* ADDRESS: GOLDTL 0x004ff8f0 */
 /* ADDRESS: GOLDDE 0x004eb300 */
 void __cdecl gm_MaintainNpcPopulation(void)
@@ -43,7 +48,7 @@ void __cdecl gm_MaintainNpcPopulation(void)
 		if (*(short*) s != -1 && s[8])
 			active++;
 	}
-	for (s = g_slot_table + 2; (int) s < 0x85a0a2; s += 0x21c) {
+	for (s = g_slot_table + 2; (int) s < ADDR_85A0A2; s += 0x21c) {
 		e = s - 2;
 		if (*(short*) e == -1 || !s[6] || s[0] != 3)
 			continue;
@@ -56,7 +61,7 @@ void __cdecl gm_MaintainNpcPopulation(void)
 			}
 		}
 	}
-	for (s = g_slot_table + 2; (int) s < 0x85a0a2; s += 0x21c) {
+	for (s = g_slot_table + 2; (int) s < ADDR_85A0A2; s += 0x21c) {
 		e = s - 2;
 		if (*(short*) e == -1 || s[6] <= 1)
 			continue;

@@ -7,6 +7,11 @@ char* __cdecl gm_LookupEntityRecordById(int id);
 float __cdecl gm_GetEntityHealthRatio(char* e);
 float __cdecl gm_CalcAvgEntityFavor(int k, int n, int* ids);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4faf30: addresses read from its body (D18) */
+#define ADDR_7F4CA0 0x79cd40
+#else
+#define ADDR_7F4CA0 0x7f4ca0
+#endif
 /* ADDRESS: GOLDTL 0x00510260 */
 /* ADDRESS: GOLDDE 0x004faf30 */
 float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
@@ -33,7 +38,7 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;
 	e = gm_FindBuildingOwner((int) buildingData);
 	if (e == 0) {
-		e = (char*)&((ENTITY_RECORD*)0x7f4ca0)[(int) *(unsigned short*) (buildingData + 0x27)];
+		e = (char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[(int) *(unsigned short*) (buildingData + 0x27)];
 	}
 	if (*(unsigned char*) (e + 2) == 6 || *(unsigned char*) (e + 2) == 7) {
 		f = (float) (*(unsigned char*) (e + 0x81) * 0.000992063492063492);

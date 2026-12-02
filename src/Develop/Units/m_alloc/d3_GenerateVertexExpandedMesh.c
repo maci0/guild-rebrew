@@ -30,6 +30,13 @@ typedef struct {
 void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
 void __cdecl m_FreeTracked(void* p);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x440fd0: addresses read from its body (D18) */
+#define ADDR_67AE90 0x625900
+#define ADDR_67AE78 0x6258e8
+#else
+#define ADDR_67AE90 0x67ae90
+#define ADDR_67AE78 0x67ae78
+#endif
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */
 void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
@@ -54,8 +61,8 @@ void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
 	int stride;
 	unsigned short* ip;
 
-	counts = (int*) m_alloc(m->nverts * 4, (char*) 0x67ae90);
-	m->indices = (unsigned short*) m_alloc(m->nfaces * 6, (char*) 0x67ae78);
+	counts = (int*) m_alloc(m->nverts * 4, (char*) ADDR_67AE90);
+	m->indices = (unsigned short*) m_alloc(m->nfaces * 6, (char*) ADDR_67AE78);
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
 			m->indices[f * 3 + k] = (unsigned short) m->faces[f].idx[k];
@@ -72,7 +79,7 @@ void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
 	}
 	max = max + 1;
 	m_FreeTracked(counts);
-	repeat = (int*) m_alloc(m->nverts * max * 4, (char*) 0x67ae90);
+	repeat = (int*) m_alloc(m->nverts * max * 4, (char*) ADDR_67AE90);
 	corner = 0;
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {

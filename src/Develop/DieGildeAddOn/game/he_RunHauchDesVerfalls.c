@@ -28,6 +28,11 @@ float __cdecl gm_GetEntitySkill(char*, int);
 void __cdecl he_NotifyHauchDesVerfalls(char*, char*, char*, int);
 void __cdecl he_ShowFriedhofMessage(char*, char*, char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55e8e0: addresses read from its body (D18) */
+#define ADDR_6A7EF4 0x652164
+#else
+#define ADDR_6A7EF4 0x6a7ef4
+#endif
 /* ADDRESS: GOLDTL 0x00578a10 */
 /* ADDRESS: GOLDDE 0x0055e8e0 */
 int __cdecl he_RunHauchDesVerfalls(char* event)
@@ -62,7 +67,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 			*(int*) (event + 0x70) = s;
 			return;
 		}
-		ch_StartMovement(*(int*) (event + 0xb4), *(unsigned int*) (q + 1), s, 0, 1, 0x6a7ef4);
+		ch_StartMovement(*(int*) (event + 0xb4), *(unsigned int*) (q + 1), s, 0, 1, ADDR_6A7EF4);
 		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
 	case 2:
 		gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac));
@@ -100,7 +105,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 			*(int*) (event + 0x70) = s;
 			return;
 		}
-		ch_StartMovement(*(int*) (event + 0xb4), *(unsigned int*) (o + 1), s, 0, 0, 0x6a7ef4);
+		ch_StartMovement(*(int*) (event + 0xb4), *(unsigned int*) (o + 1), s, 0, 0, ADDR_6A7EF4);
 		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
 	case 4:
 		m = gm_LookupEntityRecordById(*(int*) (event + 0xb4));

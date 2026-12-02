@@ -42,6 +42,13 @@ void __cdecl cm_SendCopyEntityData(Msg5* m);
 void __cdecl gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 void __cdecl he_FreeAction(char* e);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5611f0: addresses read from its body (D18) */
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_85A0A0 0x802140
+#else
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_85A0A0 0x85a0a0
+#endif
 /* ADDRESS: GOLDTL 0x0057b390 */
 /* ADDRESS: GOLDDE 0x005611f0 */
 void __cdecl he_RunAction0x93(char* e)
@@ -66,7 +73,7 @@ void __cdecl he_RunAction0x93(char* e)
 			if (*(unsigned short*) (u + 0x27) != 0xffff) {
 				lim = (float) gm_GetBuildingTechEffect(u, 0x15, 1) * 0.0025f;
 				count = 0;
-				for (p = 0x7f4ca0; p < 0x85a0a0; p += 0x21c) {
+				for (p = ADDR_7F4CA0; p < ADDR_85A0A0; p += 0x21c) {
 					if (*(unsigned short*) p != 0xffff && *(int*) (p + 0x16c) == (int) u) {
 						list[count++] = (char*) p;
 					}
@@ -107,7 +114,7 @@ void __cdecl he_RunAction0x93(char* e)
 		while (u != 0) {
 			count = 0;
 			cur = gm_FindBuildingOwner(u);
-			for (p = 0x7f4ca0; p < 0x85a0a0; p += 0x21c) {
+			for (p = ADDR_7F4CA0; p < ADDR_85A0A0; p += 0x21c) {
 				if (*(unsigned short*) p != 0xffff && *(int*) (p + 0x16c) == (int) u) {
 					list[count++] = (char*) p;
 				}

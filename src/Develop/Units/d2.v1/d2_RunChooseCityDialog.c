@@ -62,6 +62,19 @@ void __cdecl d3_DestroyObject(char*);
 void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
 /* Local frame layout; the 0x8984-byte frame is mostly the city name table. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x525880: addresses read from its body (D18) */
+#define ADDR_6A41B8 0x64e50c
+#define ADDR_6A41B0 0x64e504
+#define ADDR_6A3778 0x64db48
+#define ADDR_6750E8 0x620094
+#define ADDR_6A22A8 0x64c7f4
+#else
+#define ADDR_6A41B8 0x6a41b8
+#define ADDR_6A41B0 0x6a41b0
+#define ADDR_6A3778 0x6a3778
+#define ADDR_6750E8 0x6750e8
+#define ADDR_6A22A8 0x6a22a8
+#endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDE 0x00525880 */
 int __cdecl d2_RunChooseCityDialog(int unused, int network)
@@ -105,12 +118,12 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 	d3_SetObjectRotation(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x90));
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
-		count = vfs_ListFilesByExtension((char*) 0x6a3778, (char*) 0x6a41b8, data.names);
+		count = vfs_ListFilesByExtension((char*) ADDR_6A3778, (char*) ADDR_6A41B8, data.names);
 	} else {
-		count = vfs_ListFilesByExtension((char*) 0x6a3778, (char*) 0x6a41b0, data.names);
+		count = vfs_ListFilesByExtension((char*) ADDR_6A3778, (char*) ADDR_6A41B0, data.names);
 	}
 	for (i = 0; i < count; i++) {
-		h = vfs_Tfopen(data.names[i].path, (char*) 0x6750e8, vfs_RootDir);
+		h = vfs_Tfopen(data.names[i].path, (char*) ADDR_6750E8, vfs_RootDir);
 		if (h == 0) {
 			return 0;
 		}
@@ -123,7 +136,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		city = d3_SpawnCityMapMarker(data.hdr + 5);
 		data.cities[i] = city;
 		if (city != 0) {
-			sprintf(data.keybuf, (char*) 0x6a22a8, data.hdr + 5);
+			sprintf(data.keybuf, (char*) ADDR_6A22A8, data.hdr + 5);
 			_strupr(data.keybuf);
 			idx = txt_FindEntryIndex(data.keybuf);
 			if (idx != -1) {

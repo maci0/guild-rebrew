@@ -37,6 +37,15 @@ void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short*);
 void __cdecl d2_ShowBuildingInfoPanel(unsigned char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518130: addresses read from its body (D18) */
+#define ADDR_774788 0x71d8a0
+#define ADDR_774780 0x71d8a8
+#define ADDR_774648 0x71d8a0
+#else
+#define ADDR_774788 0x774788
+#define ADDR_774780 0x774780
+#define ADDR_774648 0x774648
+#endif
 /* ADDRESS: GOLDTL 0x0052f7b0 */
 /* ADDRESS: GOLDDE 0x00518130 */
 void __cdecl d2_UpdateSelectionPanels(void)
@@ -123,11 +132,11 @@ void __cdecl d2_UpdateSelectionPanels(void)
     }
 refresh:
     d2_UpdateSelectionPanel();
-    if (d2_SelectedBuilding == *(char**)0x774780 &&
+    if (d2_SelectedBuilding == *(char**)ADDR_774780 &&
         d2_InteriorBuilding == *(u8**)0x77477c &&
         d2_VisitedBuilding == *(char**)0x774778 &&
         sv_SelectedBuilding == *(char**)0x774784 &&
-        d2_SelectedItem == *(int**)0x774788 &&
+        d2_SelectedItem == *(int**)ADDR_774788 &&
         d2_SelectedPerson == *(int*)0x77478c &&
         (unsigned char)g_7746f4 == *(int*)0x774790 &&
         g_7746f0 == *(int*)0x774794 && g_6a2524 == 0)
@@ -168,14 +177,14 @@ snapshot:
     *(int*)0x774790 = (unsigned char)g_7746f4;
     *(int*)0x774794 = count;
     if (d3_FocusedEntityObject == 0 && d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0) {
-        *(unsigned short**)0x774788 = item;
+        *(unsigned short**)ADDR_774788 = item;
         selected = d2_SelectedBuilding;
         *(u8**)0x77477c = 0;
         *(char**)0x774778 = 0;
-        *(char**)0x774648 = 0;
+        *(char**)ADDR_774648 = 0;
         *(char**)0x774784 = record;
         *(int*)0x77478c = focus;
-        *(char**)0x774780 = selected;
+        *(char**)ADDR_774780 = selected;
         return;
     }
     selected = d2_SelectedBuilding;
@@ -183,10 +192,10 @@ snapshot:
     *(char**)0x774778 = d2_VisitedBuilding;
     *(char**)0x774784 = record;
     *(int*)0x77478c = focus;
-    *(unsigned short**)0x774788 = item;
-    *(char**)0x774780 = selected;
+    *(unsigned short**)ADDR_774788 = item;
+    *(char**)ADDR_774780 = selected;
     if ((item != 0 || record != 0) && g_6a25b8 == -1) {
-        *(char**)0x774648 = d3_FocusedEntityObject;
+        *(char**)ADDR_774648 = d3_FocusedEntityObject;
         if (item != 0) {
             d2_ShowGebaeudeItemInfoPanel(item);
             d2_UpdateSelectionPanel();
@@ -199,10 +208,10 @@ snapshot:
         return;
     }
     if (d2_SelectedBuilding == 0 && d2_InteriorBuilding == 0) {
-        *(char**)0x774648 = 0;
+        *(char**)ADDR_774648 = 0;
         return;
     }
-    *(char**)0x774648 = d3_FocusedEntityObject;
+    *(char**)ADDR_774648 = d3_FocusedEntityObject;
     if (d2_SelectedBuilding != 0)
         pick = d2_SelectedBuilding;
     else if (d2_InteriorBuilding != 0)

@@ -14,6 +14,19 @@ int __cdecl gm_CollectEntityCarts(char* a, void** out);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5986b0: addresses read from its body (D18) */
+#define ADDR_777CDC 0x72027c
+#define ADDR_777CC0 0x720260
+#define ADDR_777CE8 0x720288
+#define ADDR_6811B0 0x62b800
+#define ADDR_777CC4 0x720264
+#else
+#define ADDR_777CDC 0x777cdc
+#define ADDR_777CC0 0x777cc0
+#define ADDR_777CE8 0x777ce8
+#define ADDR_6811B0 0x6811b0
+#define ADDR_777CC4 0x777cc4
+#endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
 /* ADDRESS: GOLDDE 0x005986b0 */
 void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
@@ -27,22 +40,22 @@ void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
     int v;
     char* name;
 
-    *(int*) 0x777cc0 = 0;
-    p = (int*) 0x777cdc;
+    *(int*) ADDR_777CC0 = 0;
+    p = (int*) ADDR_777CDC;
     do {
         p[-3] = -1;
         p[0] = -1;
         p++;
-    } while ((int) p < 0x777ce8);
+    } while ((int) p < ADDR_777CE8);
     d2_SetForm(*(int*) (windowContext + 0x234), 1);
-    io_AppendText((char*) (0x6811b0));
+    io_AppendText((char*) (ADDR_6811B0));
     io_AppendText((char*) (0x1a1f));
     d2_SetForm(*(int*) (windowContext + 0x234), 3);
-    v = gm_CollectEntityCarts(entityName, (void**) 0x777cc4);
-    *(int*) 0x777cc0 = v;
+    v = gm_CollectEntityCarts(entityName, (void**) ADDR_777CC4);
+    *(int*) ADDR_777CC0 = v;
     if (v > 3) {
         v = 3;
-        *(int*) 0x777cc0 = 3;
+        *(int*) ADDR_777CC0 = 3;
     }
     if (v <= 0) {
         return;
@@ -57,12 +70,12 @@ void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
         workerIcons[3] = gm_FindHeadIconIndex("handwerker3_MANN");
         d2_AddElementToWindow(0xe, y - 2, 0x5db, d2_CurrentWindowId);
         d2_AddElementToWindow(0x10, y,
-                     workerIcons[*(int*) (*(int*) (i * 4 + 0x777cc4) + 2) & 3] + 0x639,
+                     workerIcons[*(int*) (*(int*) (i * 4 + ADDR_777CC4) + 2) & 3] + 0x639,
                      d2_CurrentWindowId);
         d2_AddElementToWindow(0x50, x - 0x5a,
-                     *(unsigned short*) (*(int*) (i * 4 + 0x777cc4)) + 0x4b1,
+                     *(unsigned short*) (*(int*) (i * 4 + ADDR_777CC4)) + 0x4b1,
                      d2_CurrentWindowId);
-        v = *(int*) (i * 4 + 0x777cc4);
+        v = *(int*) (i * 4 + ADDR_777CC4);
         if (*(int*) (v + 0x24) != 0) {
             name = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (*(int*) (v + 0x24) + 0xb4));
             if (name != 0) {
@@ -76,7 +89,7 @@ void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
             io_FormatTextBuffer(buf, 0x1a3e, name);
         }
         v = d2_ShowTxt(0, x - 0x12, buf, d2_CurrentWindowId);
-        *(int*) (i * 4 + 0x777cdc) = v;
+        *(int*) (i * 4 + ADDR_777CDC) = v;
         d2_SetElementFont(v, 0x56);
         if (entityName != name) {
             v = d2_AddElementToWindow(0, x, 5, d2_CurrentWindowId);
@@ -92,5 +105,5 @@ void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
         i++;
         y += 0x6e;
         x += 0x78;
-    } while (i < *(int*) 0x777cc0);
+    } while (i < *(int*) ADDR_777CC0);
 }

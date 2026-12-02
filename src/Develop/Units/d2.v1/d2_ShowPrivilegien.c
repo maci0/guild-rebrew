@@ -59,6 +59,11 @@ char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
+#define ADDR_1016198 0xfbb5f8
+#else
+#define ADDR_1016198 0x1016198
+#endif
 /* ADDRESS: GOLDTL 0x005d4a20 */
 /* ADDRESS: GOLDDE 0x005b6280 */
 void __cdecl d2_ShowPrivilegien(void)
@@ -145,7 +150,7 @@ void __cdecl d2_ShowPrivilegien(void)
 				io_AppendText((char*) ((int) str_dollar_C));
 				sel = -1;
 				*(int*) (d2_CurrentWindowId * 0x3cc + 0x1016194) = 0;
-				*(int*) (d2_CurrentWindowId * 0x3cc + 0x1016198) = 0;
+				*(int*) (d2_CurrentWindowId * 0x3cc + ADDR_1016198) = 0;
 				if (mode == 2) {
 					d2_SetForm((int) dlg, 1);
 					io_AppendText((char*) (0x1cdd));

@@ -17,6 +17,15 @@ void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
 void __cdecl d2_FormatWorkerFullName(void* a1, void* a2);
 void __cdecl d2_FormatCandidateRolePair(char* o, char* buf);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x571c90: addresses read from its body (D18) */
+#define ADDR_1016198 0xfbb5f8
+#define ADDR_1015F50 0xfbb3b0
+#define ADDR_1015F4C 0xfbb3ac
+#else
+#define ADDR_1016198 0x1016198
+#define ADDR_1015F50 0x1015f50
+#define ADDR_1015F4C 0x1015f4c
+#endif
 /* ADDRESS: GOLDTL 0x0058bfd0 */
 /* ADDRESS: GOLDDE 0x00571c90 */
 void __cdecl d2_RenderCandidateStatCards(int* ctx)
@@ -64,44 +73,44 @@ void __cdecl d2_RenderCandidateStatCards(int* ctx)
 			r += 3;
 		} while (--i);
 	}
-	saved = *(int*) (ctx[2] * 0x3cc + 0x1016198);
+	saved = *(int*) (ctx[2] * 0x3cc + ADDR_1016198);
 	d2_SetForm(ctx[0], 2);
 	io_AppendText(str_dollar_C);
 	d2_SetForm(ctx[0], 3);
 	io_AppendText(str_dollar_C);
 	d2_SetForm(ctx[0], 5);
 	io_AppendText(str_dollar_C);
-	d2_CreateWindowScrollbar(0, 0, ctx[4], ctx[2], *(int*) (ctx[2] * 0x3cc + 0x1015f50),
+	d2_CreateWindowScrollbar(0, 0, ctx[4], ctx[2], *(int*) (ctx[2] * 0x3cc + ADDR_1015F50),
 	             &v9, &v11, &v10);
 	d2_SetForm(ctx[0], 2);
 	i = 0;
 	if (n > 0) {
 		r = ctx + 0xb;
 		do {
-			h = *(int*) (ctx[2] * 0x3cc + 0x1015f4c);
+			h = *(int*) (ctx[2] * 0x3cc + ADDR_1015F4C);
 			y = (h - *(short*) (d2_FileObjTable + 0x2399c)) / 2;
 			r[-1] = d2_AddElementToWindow(y,
-			                     *(int*) (ctx[2] * 0x3cc + 0x1015f50) * i + 2,
+			                     *(int*) (ctx[2] * 0x3cc + ADDR_1015F50) * i + 2,
 			                     0x6c7, ctx[2]);
 			h = d2_AddElementToWindow(y + 2,
-			                 *(int*) (ctx[2] * 0x3cc + 0x1015f50) * i + 4,
+			                 *(int*) (ctx[2] * 0x3cc + ADDR_1015F50) * i + 4,
 			                 *(int*) (*r + 0x3c), ctx[2]);
 			r[-1] = h;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_05c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[r[-1]].flags_1d0)) = 3;
 			d2_FormatWorkerFullName((void*) *r, buf);
 			d2_FormatCandidateRolePair((char*) *r, buf2);
-			y = *(int*) (ctx[2] * 0x3cc + 0x1015f50) * i + 0x38;
+			y = *(int*) (ctx[2] * 0x3cc + ADDR_1015F50) * i + 0x38;
 			h = d2_EqualizeWindowButtonWidths(0, y, buf, ctx[2]);
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_06c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].width)) =
-			    *(int*) (ctx[2] * 0x3cc + 0x1015f4c);
+			    *(int*) (ctx[2] * 0x3cc + ADDR_1015F4C);
 			d2_SetElementFont(h, 0x54);
 			y += 0xd;
 			h = d2_EqualizeWindowButtonWidths(0, y, buf2, ctx[2]);
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_06c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].width)) =
-			    *(int*) (ctx[2] * 0x3cc + 0x1015f4c);
+			    *(int*) (ctx[2] * 0x3cc + ADDR_1015F4C);
 			d2_SetElementFont(h, 0x54);
 			y += 0x12;
 			j = 0;
@@ -119,7 +128,7 @@ void __cdecl d2_RenderCandidateStatCards(int* ctx)
 			r += 3;
 		} while (i < n);
 	}
-	*(int*) (ctx[2] * 0x3cc + 0x1016198) = saved;
+	*(int*) (ctx[2] * 0x3cc + ADDR_1016198) = saved;
 	d2_SetForm(ctx[0], 5);
 	io_AppendText(str_dollar_C);
 	io_FormatTextBuffer(buf, "%1N3",

@@ -10,6 +10,15 @@ int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl he_PostEntityMessage();
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55dd40: addresses read from its body (D18) */
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_6A7EA8 0x652118
+#define ADDR_6A7E3C 0x6520ac
+#else
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_6A7EA8 0x6a7ea8
+#define ADDR_6A7E3C 0x6a7e3c
+#endif
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDE 0x0055dd40 */
 unsigned int __cdecl he_RunSpyKillerCheck(char* assassin, char* action, char* spyAction)
@@ -47,7 +56,7 @@ unsigned int __cdecl he_RunSpyKillerCheck(char* assassin, char* action, char* sp
 				dy = p1[1] - p2[1];
 				dz = p1[2] - p2[2];
 				if ((float) sqrt(dz * dz + dy * dy + dx * dx) < 1850.0f) {
-				v1 = (unsigned char*) (0x7f4ca0 + *(unsigned short*) (spyAction + 8) * 0x21c);
+				v1 = (unsigned char*) (ADDR_7F4CA0 + *(unsigned short*) (spyAction + 8) * 0x21c);
 				v8 = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xc4));
 				t0 = (float) (*(int*) (spyAction + 0xe8) + 1) * 0.5f;
 				t1 = (float) (*(int*) (action + 0xc0) + 1) * 0.5f;
@@ -56,16 +65,16 @@ unsigned int __cdecl he_RunSpyKillerCheck(char* assassin, char* action, char* sp
 				if (s1 + t1 > s0 + t0) {
 					*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
 					io_FormatTextBuffer(message, (char*) 0x4028, *(unsigned short*) v8);
-					he_PostEntityMessage(*(unsigned int*) (v1 + 4), -1, message, 1, 0x5fb, (char*) 0x6a7ea8);
+					he_PostEntityMessage(*(unsigned int*) (v1 + 4), -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
 					io_FormatTextBuffer(message, (char*) 0x4029, *(unsigned short*) v1);
-					he_PostEntityMessage(*(unsigned int*) (v8 + 4), -1, message, 1, 0x5fb, (char*) 0x6a7ea8);
+					he_PostEntityMessage(*(unsigned int*) (v8 + 4), -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
 					return 1;
 				}
 				} else {
 					if (*(int*) (spyAction + 0xb4) != *(int*) (action + 0xac)) {
 						*(int*) (action + 0xac) = *(int*) (spyAction + 0xb4);
 						cm_SendCancelCharacterActions(*(unsigned int*) (assassin + 4));
-						ch_StartMovement(*(unsigned int*) (assassin + 4), *(unsigned int*) (spyAction + 0xb4), -1, 0, 1, (char*) 0x6a7e3c);
+						ch_StartMovement(*(unsigned int*) (assassin + 4), *(unsigned int*) (spyAction + 0xb4), -1, 0, 1, (char*) ADDR_6A7E3C);
 					}
 					return 0;
 				}

@@ -12,6 +12,11 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_FindResourceByName(char* name);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x578eb0: addresses read from its body (D18) */
+#define ADDR_6811B0 0x68ffee
+#else
+#define ADDR_6811B0 0x6811b0
+#endif
 /* ADDRESS: GOLDTL 0x00593200 */
 /* ADDRESS: GOLDDE 0x00578eb0 */
 void __cdecl d2_DrawCityCoatOfArms(void)
@@ -26,7 +31,7 @@ void __cdecl d2_DrawCityCoatOfArms(void)
 	int x; int i;
 
 	d2_SetForm(d2_NetLobbyForm, 2);
-	io_AppendText((char*) ((int) 0x6811b0));
+	io_AppendText((char*) ((int) ADDR_6811B0));
 	if (g_9baadc == 0x3f) {
 		i = 0; do { ch = ((unsigned char*) 0x9baa76)[i]; s1[i++] = ch; } while (ch);
 		i = 0; do { ch = ((unsigned char*) 0x9baa76)[i]; s2[i++] = ch; } while (ch);

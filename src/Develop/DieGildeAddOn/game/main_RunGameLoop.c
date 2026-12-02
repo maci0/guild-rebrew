@@ -175,6 +175,13 @@ typedef struct {
 	short h;
 } SyncRect;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52a150: addresses read from its body (D18) */
+#define ADDR_7F4CA2 0x79cd42
+#define ADDR_7F4CA4 0xffff25
+#else
+#define ADDR_7F4CA2 0x7f4ca2
+#define ADDR_7F4CA4 0x7f4ca4
+#endif
 /* ADDRESS: GOLDTL 0x005438c0 */
 /* ADDRESS: GOLDDE 0x0052a150 */
 void __cdecl main_RunGameLoop(int skipBuildingInit)
@@ -374,7 +381,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			} else {
 				n = (5 - gm_DifficultyLevel) * 250;
 			}
-			p = 0x7f4ca2;
+			p = ADDR_7F4CA2;
 			do {
 				if ((*(char*) (p + 6) != 0) &&
 				    ((*(char*) p == 6) || (*(char*) p == 7))) {
@@ -425,7 +432,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		if ((gm_LocalPlayerSlot >= 0x300) || (g_774954 != 0)) {
 			break;
 		}
-		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + 0x7f4ca2) == 6) {
+		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
 			break;
 		}
 		gm_LocalPlayerSlot++;
@@ -437,7 +444,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		*(int*) (buf + 0xc) = -1;
 		buf[0x36] = 9;
 		*(int*) (buf + 8) =
-		    *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + 0x7f4ca4);
+		    *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4);
 		cm_SendCopyEntityData(buf);
 	}
 	for (;;) {
@@ -456,7 +463,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			c = 0;
 			count = gm_LocalPlayerSlot;
 			if (count != 0) {
-				p = 0x7f4ca2;
+				p = ADDR_7F4CA2;
 				do {
 					if (*(char*) p == 6) {
 						c++;
@@ -472,12 +479,12 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 				break;
 			}
 			if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c +
-			    0x7f4ca2) == 6) {
+			    ADDR_7F4CA2) == 6) {
 				break;
 			}
 			gm_LocalPlayerSlot++;
 		}
-		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + 0x7f4ca2) != 6) {
+		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) != 6) {
 			goto l_gate;
 		}
 		if (!(gm_ClientModeFlags & 0x46)) {
@@ -617,7 +624,7 @@ l_gate:
 			if (amt_ProcessOfficeElections() != 0) {
 				memset(msg, 0, 0x114);
 				c = 0;
-				for (p = 0x7f4ca4; p < 0x85a0a4; p += 0x21c) {
+				for (p = ADDR_7F4CA4; p < 0x85a0a4; p += 0x21c) {
 					if (*(char*) (p - 2) == 6) {
 						*(int*) (msg + 0xc) = *(int*) p;
 						*(int*) (msg + 0x34 + c * 4) =
@@ -660,7 +667,7 @@ l_step:
 	if (gm_ClientModeFlags & 4) {
 		if (g_68a9dc != -1) {
 			if (g_68a9dc !=
-			    *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + 0x7f4ca4)) {
+			    *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4)) {
 				d2_ShowModalMessageBox(g_6a4420, 0);
 			}
 		} else {

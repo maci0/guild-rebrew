@@ -112,6 +112,13 @@ void __cdecl d3_NormalizeVector(float* v);
 
 #pragma data_seg(".text")
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510: addresses read from its body (D18) */
+#define ADDR_662A18 0x615938
+#define ADDR_6628C8 0x6157e8
+#else
+#define ADDR_662A18 0x662a18
+#define ADDR_6628C8 0x6628c8
+#endif
 /* ADDRESS: GOLDTL 0x00452c60 */
 /* ADDRESS: GOLDDE 0x00448510 */
 unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)
@@ -152,20 +159,20 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 			if ((e->d4 & 0x80) && !(e->d5 & 2))
 				continue;
 			cnt++;
-			p->f10 = (float) rand() * *(float*) 0x662a18 * *(float*) 0x6628c8;
-			p->f14 = (float) rand() * *(float*) 0x662a18 * *(float*) 0x6628c8;
-			p->f18 = (float) rand() * *(float*) 0x662a18 * *(float*) 0x6628c8;
-			p->f1c = (float) rand() * *(float*) 0x662a18 * *(float*) 0x6628c8;
-			p->f0c = (float) rand() * *(float*) 0x662a18 * *(float*) 0x6628c8;
+			p->f10 = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
+			p->f14 = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
+			p->f18 = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
+			p->f1c = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
+			p->f0c = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
 			p->f50 = (char) (i % den);
 			p->f4e = (char) ((rand() & e->d3) + e->d2);
 			p->f4d = (char) ((rand() & e->d3) + e->d1);
 			p->f4c = (char) ((rand() & e->d3) + e->d0);
 			p->f4f = 0;
 			p->f30 = t;
-			v[0] = (float) rand() * *(float*) 0x662a18 - 0.5f;
-			v[1] = (float) rand() * *(float*) 0x662a18 - 0.5f;
-			v[2] = (float) rand() * *(float*) 0x662a18 - 0.5f;
+			v[0] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
+			v[1] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
+			v[2] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
 			d3_NormalizeVector(v);
 			if (!(e->d4 & 0x60)) {
 				p->f34 = t;
@@ -173,7 +180,7 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 				p->f24 = v[1] * (e->f68 * 1.0f);
 				p->f28 = v[2] * (e->f68 * 1.0f);
 			} else {
-				r = (float) rand() * *(float*) 0x662a18;
+				r = (float) rand() * *(float*) ADDR_662A18;
 				p->f34 = (int) ((double) t - e->cc * r);
 				lo = GOLDTL_MIN(e->f68, e->f6c);
 				hi = GOLDTL_MAX(e->f68, e->f6c);
@@ -185,9 +192,9 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 			p->f00 = v[0] * len;
 			p->f04 = v[1] * len;
 			p->f08 = v[2] * len;
-			v[0] = (float) rand() * *(float*) 0x662a18;
-			v[1] = (float) rand() * *(float*) 0x662a18;
-			v[2] = (float) rand() * *(float*) 0x662a18;
+			v[0] = (float) rand() * *(float*) ADDR_662A18;
+			v[1] = (float) rand() * *(float*) ADDR_662A18;
+			v[2] = (float) rand() * *(float*) ADDR_662A18;
 			v[0] *= e->f8c;
 			v[1] *= e->f90;
 			v[2] *= e->f94;

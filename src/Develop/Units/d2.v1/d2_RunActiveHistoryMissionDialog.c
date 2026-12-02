@@ -37,6 +37,11 @@ typedef struct DLG_MSG {
 /* Mission announcement dialog for the special\mission sequence: opens the
  * dialog, resolves three choice strings, waits for the selection, then tears
  * the dialog and the arena down. Native body: 684 bytes, frame 0x190. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4a3dd0: addresses read from its body (D18) */
+#define ADDR_7F4CA0 0x79cd40
+#else
+#define ADDR_7F4CA0 0x7f4ca0
+#endif
 /* ADDRESS: GOLDTL 0x004b5b40 */
 /* ADDRESS: GOLDDE 0x004a3dd0 */
 void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
@@ -60,7 +65,7 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	changed = 0;
 	arena_done = 0;
 	obj = 0;
-	slot = (char*) (0x7f4ca0 + (int) gm_LocalPlayerSlot * 0x21c);
+	slot = (char*) (ADDR_7F4CA0 + (int) gm_LocalPlayerSlot * 0x21c);
 	h = gm_LookupMissionSpec(gm_MissionJobs[0]);
 	for (i = 0; i < 9; i++) {
 		gm_MissionJobs[i] = 0;

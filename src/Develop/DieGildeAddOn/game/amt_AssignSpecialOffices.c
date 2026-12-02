@@ -46,6 +46,11 @@ void __cdecl amt_SendSpecialOfficeSlot(int a1);
 
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
+#define ADDR_85A0A0 0x802140
+#else
+#define ADDR_85A0A0 0x85a0a0
+#endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
 /* ADDRESS: GOLDDE 0x0049b9e0 */
 void __cdecl amt_AssignSpecialOffices(void)
@@ -83,7 +88,7 @@ void __cdecl amt_AssignSpecialOffices(void)
 			count++;
 		}
 		rec += 0x21c;
-	} while ((int) rec < 0x85a0a0);
+	} while ((int) rec < ADDR_85A0A0);
 	obj = amt_GetOfficeOverlord(id);
 	if (obj == 0) {
 		for (i = 0; i < count; i++) {

@@ -39,6 +39,13 @@ void __cdecl FreeVideoListNode(char*);
 
 /* Creates the MOVIEWNDCLASS movie window for a file, opens the DirectShow
    filter graph on it and returns the movie client id, or 0 on failure. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41c0b0: addresses read from its body (D18) */
+#define ADDR_66F900 0x120958d
+#define ADDR_66F920 0x1248d8d
+#else
+#define ADDR_66F900 0x66f900
+#define ADDR_66F920 0x66f920
+#endif
 /* ADDRESS: GOLDTL 0x0041e680 */
 /* ADDRESS: GOLDDE 0x0041c0b0 */
 int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int h, int flags)
@@ -106,11 +113,11 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 		goto fail;
 	}
 	filter = *(Com**) (v + 0x11c);
-	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) 0x66f900, (void**) (v + 0x128)) < 0) {
+	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) ADDR_66F900, (void**) (v + 0x128)) < 0) {
 		goto fail;
 	}
 	filter = *(Com**) (v + 0x11c);
-	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) 0x66f920, (void**) (v + 0x12c)) < 0) {
+	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) ADDR_66F920, (void**) (v + 0x12c)) < 0) {
 		goto fail;
 	}
 	filter = *(Com**) (v + 0x11c);

@@ -17,6 +17,11 @@ int __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 int __cdecl gm_AdvanceGameTime(char* p, int id, int a, int b, int c);
 int __cdecl cm_SendCopyEntityData(void* p);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x535db0: addresses read from its body (D18) */
+#define ADDR_6A5B08 0x64fd78
+#else
+#define ADDR_6A5B08 0x6a5b08
+#endif
 /* ADDRESS: GOLDTL 0x0054f910 */
 /* ADDRESS: GOLDDE 0x00535db0 */
 void __cdecl he_StartDuellCutscene(char* action)
@@ -93,7 +98,7 @@ void __cdecl he_StartDuellCutscene(char* action)
 			    *(unsigned short*) (target));
 			he_PostEntityMessage(*(int*) (challenger + 4),
 			    *(int*) (challenger + 4),
-			    text, 0, 0x5fa, (int) (char*) 0x6a5b08);
+			    text, 0, 0x5fa, (int) (char*) ADDR_6A5B08);
 		}
 		*(int*) (action + 0x84) = cm_SendSetHE(2, action);
 		return;

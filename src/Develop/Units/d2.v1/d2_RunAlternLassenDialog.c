@@ -51,6 +51,17 @@ struct hand_s {
     void* a170;
 };
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575360: addresses read from its body (D18) */
+#define ADDR_6A96D8 0x65387c
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_85A228 0x8022c8
+#define ADDR_7F4CA4 0x79cd44
+#else
+#define ADDR_6A96D8 0x6a96d8
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_85A228 0x85a228
+#define ADDR_7F4CA4 0x7f4ca4
+#endif
 /* ADDRESS: GOLDTL 0x0058f6a0 */
 /* ADDRESS: GOLDDE 0x00575360 */
 void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
@@ -81,7 +92,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
         return;
     }
     d2_InitPlayerBar((int) entity, 0);
-    dlg = d2_LoadForm(0, 0, (char*) 0x6a96d8);
+    dlg = d2_LoadForm(0, 0, (char*) ADDR_6A96D8);
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 0);
@@ -100,7 +111,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
             if (dword_67d370 == ok) {
                 denied = 0;
                 found = 0;
-                r = d2_CheckActionBlocker(0x7f4ca0 + word_774970 * 0x21c, 4);
+                r = d2_CheckActionBlocker(ADDR_7F4CA0 + word_774970 * 0x21c, 4);
                 if (r == 0) {
                     denied = 1;
                 }
@@ -108,12 +119,12 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                 pe = byte_7f4e28;
                 do {
                     if (*pe != 0) {
-                        found = (struct entry_s*) (0x7f4ca0 + i * 0x21c);
+                        found = (struct entry_s*) (ADDR_7F4CA0 + i * 0x21c);
                         break;
                     }
                     i++;
                     pe += 0x21c;
-                } while ((int) pe < 0x85a228);
+                } while ((int) pe < ADDR_85A228);
                 if (denied == 0) {
                     if (found == 0) {
                         d2_ShowModalMessageBox((char*) dword_14b556c, 0);
@@ -122,7 +133,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                         msg[4] = 0x89;
                         msg[0x36] = 1;
                         *(int*) (msg + 0x64) = 4;
-                        *(int*) (msg + 8) = *(int*) (0x7f4ca4 + *(unsigned short*) (entity + 0x27) * 0x21c);
+                        *(int*) (msg + 8) = *(int*) (ADDR_7F4CA4 + *(unsigned short*) (entity + 0x27) * 0x21c);
                         *(int*) (msg + 0xc) = *(int*) (entity + 1);
                         *(int*) (msg + 0x28) = dword_7f4c00;
                         *(int*) (msg + 0x30) = dword_7f4c08;
@@ -139,7 +150,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                             selected = -1;
                             f.mask = 0x7b4c4a0;
                             f.b = 0;
-                            ai_FindEntityInFavorRange((unsigned short*) (0x7f4ca0 + word_774970 * 0x21c),
+                            ai_FindEntityInFavorRange((unsigned short*) (ADDR_7F4CA0 + word_774970 * 0x21c),
                                 0, f, 0, 100.0f, &selected);
                             *(int*) (msg + 0x58) = selected;
                         }

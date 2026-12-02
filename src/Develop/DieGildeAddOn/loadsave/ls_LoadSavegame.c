@@ -65,6 +65,13 @@ void __cdecl d3_RefreshBuildingPennants(void);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d3_UpdateSceneDetailLevel(int a, char b);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x50abf0: addresses read from its body (D18) */
+#define ADDR_6750E8 0x620094
+#define ADDR_7F3A58 0x79bb78
+#else
+#define ADDR_6750E8 0x6750e8
+#define ADDR_7F3A58 0x7f3a58
+#endif
 /* ADDRESS: GOLDTL 0x00521920 */
 /* ADDRESS: GOLDDE 0x0050abf0 */
 int __cdecl ls_LoadSavegame(char* cpath)
@@ -72,7 +79,7 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	void* stream;
 	int version;
 
-	stream = vfs_Tfopen(cpath, (char*) 0x6750e8, vfs_RootDir);
+	stream = vfs_Tfopen(cpath, (char*) ADDR_6750E8, vfs_RootDir);
 	if (stream == 0) {
 		goto ret0;
 	}
@@ -122,7 +129,7 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	ls_ReadVfsDataChecked(&g_100dc00, 0x18, 1, stream);
 	gm_SyncGameTime = gm_GameTime;
 	if (!(g_7f39c0[4] & 2)) {
-		gm_DifficultyLevel = *(int*) 0x7f3a58;
+		gm_DifficultyLevel = *(int*) ADDR_7F3A58;
 	}
 	if (ls_SaveVersion >= 0x10030) {
 		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, stream);
