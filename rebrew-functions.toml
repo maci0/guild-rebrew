@@ -417511,26 +417511,26 @@ name = "cm_RejectCommand"
 similarity = 100.0
 
 ["SERVER.0x1000d340".verification]
-source_hash = "5dafff671d21b9efbf2ce1c73a6277deadf66ba2914e12e26e4771ebb84dc393"
+source_hash = "0fff303c5a49ef71e31dc1386498cd8309eb4d59244a44f12dd04b11ebff72da"
 reference_hash = "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67"
 reference_size = "6"
 headers_hash = "ed2d43c67c71b6c868fd7081a9ea01a4c2404c667d2d700c9d2bb925c4230e8d"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000d340"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "d82c0cc0b76de5ba506bdc1583d899bcf013d6a68bb9d3c0459a832e87a66c5a"
+input_hash = "67aca6531754179712b03e1dc55d8799ff219e39d163915493d32dd4ad0476cc"
 aligned_pairs = 2
 target_instructions = 2
 candidate_instructions = 2
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-02T00:34:51+00:00"
+writer = "test"
+measured_at = "2026-12-02T03:16:08+00:00"
 
 ["SERVER.0x1000d350"]
 size = 267
@@ -448724,26 +448724,26 @@ name = "cm_ChainNoop"
 similarity = 100.0
 
 ["SERVER.0x1000f3a0".verification]
-source_hash = "5dafff671d21b9efbf2ce1c73a6277deadf66ba2914e12e26e4771ebb84dc393"
+source_hash = "d7c55b674066f29ee8d5c4f68020db21ad0604184e34fd7f305d6d3b6ebb0ba8"
 reference_hash = "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
 reference_size = "3"
 headers_hash = "ed2d43c67c71b6c868fd7081a9ea01a4c2404c667d2d700c9d2bb925c4230e8d"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000f3a0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "ddce7ba388a12ccb72bfac41c43c721aab62bd38fe96482b6ab9077473160e6f"
+input_hash = "7107961e3de99253b51531275618395476e598cc6144869358aa835baf6da013"
 aligned_pairs = 2
 target_instructions = 2
 candidate_instructions = 2
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-02T00:34:51+00:00"
+writer = "test"
+measured_at = "2026-12-02T03:17:22+00:00"
 
 ["SERVER.0x1000f3b0"]
 size = 206
@@ -460730,26 +460730,26 @@ name = "cm_ExCondWrite"
 similarity = 100.0
 
 ["SERVER.0x1000fbd0".verification]
-source_hash = "5dafff671d21b9efbf2ce1c73a6277deadf66ba2914e12e26e4771ebb84dc393"
+source_hash = "687ba613c4b2ecd77519094bad7daab2fa0e51f0d432d05aa04e9dcd93cf6ac1"
 reference_hash = "76a3dc55bf45201ceba432de6db6e197611f1006429d60d8068c2f5444e8abb0"
 reference_size = "22"
 headers_hash = "ed2d43c67c71b6c868fd7081a9ea01a4c2404c667d2d700c9d2bb925c4230e8d"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000fbd0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "1f65f5e51bdf13cfa446798cf5df9a5916e8c1a5a5c53b0c8085c9e377774820"
+input_hash = "c80bc90e2609ab7dca7a9704c45063b8320406448f711d2135f8589f0d461b52"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-02T00:34:51+00:00"
+writer = "test"
+measured_at = "2026-12-02T03:19:33+00:00"
 
 ["SERVER.0x1000fbf0"]
 size = 25
@@ -1018581,7 +1018581,7 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:53:32+00:00"
 
 ["SERVERDE.0x1000e970".verification]
-source_hash = "34e5ea589b3dfa847543eb275d6267a2521d29d11d2efcb9663f99d1be9fc919"
+source_hash = "687ba613c4b2ecd77519094bad7daab2fa0e51f0d432d05aa04e9dcd93cf6ac1"
 reference_hash = "76a3dc55bf45201ceba432de6db6e197611f1006429d60d8068c2f5444e8abb0"
 reference_size = "22"
 headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
@@ -1018592,15 +1018592,15 @@ module = "SERVERDE"
 va = "0x1000e970"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "ed8dd50d527e0709266c0254ba5e39bd4644db69d8ff76e559e051435c85d761"
+input_hash = "1b2975d206b423cfc65c30baeba03865b6954930b39a7287751af40911d1f138"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-02T02:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-02T03:19:13+00:00"
 ["SERVERDE.0x1000ea10"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_InitDefaultResponse"
@@ -1032190,3 +1032190,166 @@ similarity = 85.5072463768116
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-02T02:56:25+00:00"
+
+["SERVERDE.0x1000c4f0"]
+file = "src/Develop/DieGildeAddOn/command/command.c"
+name = "cm_RejectCommand"
+kind = "FUNCTION"
+symbol = "_cm_RejectCommand"
+size = 6
+status = "EXACT"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-02T03:15:58+00:00"
+
+["SERVERDE.0x1000c4f0".verification]
+source_hash = "0fff303c5a49ef71e31dc1386498cd8309eb4d59244a44f12dd04b11ebff72da"
+reference_hash = "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67"
+reference_size = "6"
+headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
+compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x1000c4f0"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
+input_hash = "20ce59560ce9534de6ffb5f8dc28bf5b4424510bf63599d269b844d575199459"
+aligned_pairs = 2
+target_instructions = 2
+candidate_instructions = 2
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-02T03:15:58+00:00"
+
+["SERVERDE.0x1000e7e0"]
+file = "src/Develop/DieGildeAddOn/command/command.c"
+name = "cm_ChainNoop"
+kind = "FUNCTION"
+symbol = "_cm_ChainNoop"
+size = 3
+status = "EXACT"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-02T03:17:12+00:00"
+
+["SERVERDE.0x1000e7e0".verification]
+source_hash = "d7c55b674066f29ee8d5c4f68020db21ad0604184e34fd7f305d6d3b6ebb0ba8"
+reference_hash = "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
+reference_size = "3"
+headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
+compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x1000e7e0"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
+input_hash = "215b66f40c6f9d5692deb43100dcd370443723af5160d20e4dee8990e9cbb68d"
+aligned_pairs = 2
+target_instructions = 2
+candidate_instructions = 2
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-02T03:17:12+00:00"
+
+["SERVERDE.0x1000e7f0"]
+file = "src/Develop/DieGildeAddOn/command/command.c"
+name = "cm_ExAllocCharacter"
+kind = "FUNCTION"
+symbol = "_cm_ExAllocCharacter"
+size = 305
+updated_by = "test"
+updated_at = "2026-12-02T03:18:24+00:00"
+status = "RELOC"
+similarity = 95.32710280373831
+
+["SERVERDE.0x1000e7f0".verification]
+source_hash = "f198a67c43983083d249f232d3829ba2533a48289164372b36796f517636d008"
+reference_hash = "317e3215f982ec7af008ccd666d9dc3ad57f804551f5fd8659aa670fc791eacc"
+reference_size = "305"
+headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
+compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x1000e7f0"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
+input_hash = "928099e57d68bb93a95739ae0daf67b87d985dd04839b6a1e93bd60f7d15b797"
+aligned_pairs = 102
+target_instructions = 107
+candidate_instructions = 107
+hunks = 4
+similarity = 95.32710280373831
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T03:18:24+00:00"
+["SERVERDE.0x1000e930"]
+file = "src/Develop/DieGildeAddOn/command/command.c"
+name = "cm_ExKillTransporter"
+kind = "FUNCTION"
+symbol = "_cm_ExKillTransporter"
+size = 60
+updated_by = "test"
+updated_at = "2026-12-02T03:18:38+00:00"
+status = "RELOC"
+similarity = 100.0
+
+["SERVERDE.0x1000e930".verification]
+source_hash = "f198a67c43983083d249f232d3829ba2533a48289164372b36796f517636d008"
+reference_hash = "249f2b1363ac58f4c816871684271396627ccce3928473240d4a03d512bee766"
+reference_size = "60"
+headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
+compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x1000e930"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
+input_hash = "a8cedf7f11b9f0ac411cf4d0d5d07ca246b710d75c348f0504168c6d955e2a0d"
+aligned_pairs = 20
+target_instructions = 20
+candidate_instructions = 20
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T03:18:38+00:00"
+["SERVERDE.0x1000e990"]
+file = "src/Develop/DieGildeAddOn/command/command.c"
+name = "cm_ExCreateGeb"
+kind = "FUNCTION"
+symbol = "_cm_ExCreateGeb"
+size = 121
+updated_by = "test"
+updated_at = "2026-12-02T03:18:51+00:00"
+status = "RELOC"
+similarity = 100.0
+
+["SERVERDE.0x1000e990".verification]
+source_hash = "687ba613c4b2ecd77519094bad7daab2fa0e51f0d432d05aa04e9dcd93cf6ac1"
+reference_hash = "af62110dba6e80a8507e0bc290d23074ee351f65e789dcad5a27c966645a9599"
+reference_size = "121"
+headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
+compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x1000e990"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
+input_hash = "89cae4657a57de8a16d13e8bdcd921462254e3942d38d11c4a877bf03208560d"
+aligned_pairs = 45
+target_instructions = 45
+candidate_instructions = 45
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T03:19:23+00:00"

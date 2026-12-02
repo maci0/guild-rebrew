@@ -1499,6 +1499,20 @@
     ]
   },
   {
+    "va": 268485872,
+    "size": 6,
+    "name": "fcn.1000c4f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "cm_RejectCommand's German twin: the 6-byte return-1 body between cm_ChkCommandType and cm_MarkAndReturn, the same body and neighbours as English cm_RejectCommand at 0x1000d340 (the German build defines it before cm_MarkAndReturn).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:15:46.894619+00:00"
+      }
+    ]
+  },
+  {
     "va": 268485888,
     "size": 14,
     "name": "fcn.1000c500",
@@ -1957,6 +1971,62 @@
     ]
   },
   {
+    "va": 268494816,
+    "size": 3,
+    "name": "fcn.1000e7e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "cm_ChainNoop's German twin: 3-byte xor eax,eax; ret at 0x1000e7e0 after cm_ExExecuteOffice; 37 of the 106 German dispatch-table slots (0x1002a530) point to it, as 37 English slots (0x1002c3f8) point to English cm_ChainNoop 0x1000f3a0.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:17:00.395086+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268494832,
+    "size": 305,
+    "name": "fcn.1000e7f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 320,
+        "reason": "German twins of cm_ExAllocCharacter, cm_ExKillTransporter and cm_ExCreateGeb: they follow the German cm_ChainNoop (0x1000e7e0) in the English link order, with cm_ExCondWrite (0x1000e970) between cm_ExKillTransporter and cm_ExCreateGeb; extents are the discovered function ends.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:17:49.036876+00:00"
+      },
+      {
+        "old_size": 320,
+        "new_size": 305,
+        "reason": "cm_ExAllocCharacter ends at 0x1000e920; 0x1000e921..0x1000e92f is 0x90 padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:18:15.057301+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268495152,
+    "size": 60,
+    "name": "fcn.1000e930",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 64,
+        "reason": "German twins of cm_ExAllocCharacter, cm_ExKillTransporter and cm_ExCreateGeb: they follow the German cm_ChainNoop (0x1000e7e0) in the English link order, with cm_ExCondWrite (0x1000e970) between cm_ExKillTransporter and cm_ExCreateGeb; extents are the discovered function ends.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:17:49.036876+00:00"
+      },
+      {
+        "old_size": 64,
+        "new_size": 60,
+        "reason": "cm_ExKillTransporter ends at 0x1000e96b; 0x1000e96c..0x1000e96f is 0x90 padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:18:27.621386+00:00"
+      }
+    ]
+  },
+  {
     "va": 268495216,
     "size": 22,
     "name": "fcn.1000e970",
@@ -1967,6 +2037,27 @@
         "reason": "Start of a German function that measures EXACT/RELOC against its English twin (admitted extent up to the next row; scripts/de_inventory_plan.py)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-28T07:34:50.206128+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268495248,
+    "size": 121,
+    "name": "fcn.1000e990",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 128,
+        "reason": "German twins of cm_ExAllocCharacter, cm_ExKillTransporter and cm_ExCreateGeb: they follow the German cm_ChainNoop (0x1000e7e0) in the English link order, with cm_ExCondWrite (0x1000e970) between cm_ExKillTransporter and cm_ExCreateGeb; extents are the discovered function ends.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:17:49.036876+00:00"
+      },
+      {
+        "old_size": 128,
+        "new_size": 121,
+        "reason": "cm_ExCreateGeb ends at 0x1000ea08; 0x1000ea09..0x1000ea0f is 0x90 padding.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:18:41.164822+00:00"
       }
     ]
   },

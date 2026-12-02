@@ -1993,6 +1993,15 @@ int __cdecl cm_ChkCommandType(char* p, char* out)
 }
 #endif
 
+#if defined(REBREW_SERVERDE)
+/* The German server defines this one before cm_MarkAndReturn (0x1000c4f0). */
+/* ADDRESS: SERVERDE 0x1000c4f0 */
+int __cdecl cm_RejectCommand(void)
+{
+	return 1;
+}
+#endif
+
 /* ADDRESS: GOLDDE 0x004b4dd0 */
 /* ADDRESS: SERVERDE 0x1000c500 */
 int __cdecl cm_MarkAndReturn(int cmd, char* result)
@@ -2033,10 +2042,12 @@ int __cdecl fcn_004c6a60(char* cmd, char* result)
  * }
  */
 
+#if !defined(REBREW_SERVERDE)
 int __cdecl cm_RejectCommand(void)
 {
 	return 1;
 }
+#endif
 
 int __cdecl cm_ExAllocRaum(int cmd, char* result)
 {
@@ -4899,10 +4910,12 @@ int __cdecl cm_ExAllocThemaPredigt(char* x, char* out)
 
 /* Chain handler: no-op stub that always returns 0. */
 
+#if !defined(REBREW_SERVERDE)
 int __cdecl cm_ChainNoop(void)
 {
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
@@ -5338,9 +5351,19 @@ int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
 	return assignResult == 0;
 }
 
+#if defined(REBREW_SERVERDE)
+/* The German server defines the chain no-op here; its 37 dispatch slots point to 0x1000e7e0. */
+/* ADDRESS: SERVERDE 0x1000e7e0 */
+int __cdecl cm_ChainNoop(void)
+{
+	return 0;
+}
+#endif
+
 /* Round-536: ascending REF VA decl order (R521/R531–R535 mid-pocket lever; 2-string cluster). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVERDE 0x1000e7f0 */
 int __cdecl cm_ExAllocCharacter(int cmd, char* result)
 {
 	int field;
@@ -5398,6 +5421,7 @@ int __cdecl cm_ExAllocCharacter(int cmd, char* result)
  * entity by ID and deallocates it from the game world. */
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000e930 */
 int __cdecl cm_ExKillTransporter(int cmd, char* result)
 {
 	void* record;
@@ -5443,7 +5467,22 @@ int __cdecl cm_ExKillTransporter(char* input, char* response)
 }
 #endif
 
+#if defined(REBREW_SERVERDE)
+/* The German server defines this one before cm_ExCreateGeb. */
+/* ADDRESS: SERVERDE 0x1000e970 */
+int __cdecl cm_ExCondWrite(void* obj, char* buf)
+{
+	if (buf != (char*) 0) {
+		*buf = 1;
+		buf[1] = 0;
+		*(int*) (buf + 6) = 0;
+	}
+	return 0;
+}
+#endif
+
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+/* ADDRESS: SERVERDE 0x1000e990 */
 int __cdecl cm_ExCreateGeb(int cmd, char* result)
 {
 	unsigned short* owner_record;
@@ -5624,7 +5663,7 @@ done:
  * }
  */
 
-/* ADDRESS: SERVERDE 0x1000e970 */
+#if !defined(REBREW_SERVERDE)
 int __cdecl cm_ExCondWrite(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
@@ -5634,6 +5673,7 @@ int __cdecl cm_ExCondWrite(void* obj, char* buf)
 	}
 	return 0;
 }
+#endif
 
 /*
  * Ghidra decompilation reference:
