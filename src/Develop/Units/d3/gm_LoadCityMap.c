@@ -88,6 +88,8 @@ int __cdecl gm_LoadCityMap(char* map)
 	}
 	srv_InitBuildingTypeTable();
 	cm_InitCrimeRecords();
+#if !defined(REBREW_GOLDDE)
+	/* The German build removes no language folder from the city scene. */
 	if (main_GetLanguage() != 0) {
 		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_GER");
 	} else {
@@ -96,6 +98,7 @@ int __cdecl gm_LoadCityMap(char* map)
 	if (folder != 0) {
 		d3_DestroyObject((D3_OBJECT*) (folder));
 	}
+#endif
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x140, gm_BindBuildingSceneObjects);
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x40, d3_ResolveSceneObjectProtoId);
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x20, d3_InheritSceneNodeData);

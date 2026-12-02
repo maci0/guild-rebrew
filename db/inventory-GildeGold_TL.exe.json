@@ -275,8 +275,17 @@
   },
   {
     "va": 4211152,
-    "size": 416,
-    "name": "fcn.004041d0"
+    "size": 404,
+    "name": "fcn.004041d0",
+    "extent_history": [
+      {
+        "old_size": 416,
+        "new_size": 404,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4211568,
@@ -573,8 +582,17 @@
   },
   {
     "va": 4224736,
-    "size": 2784,
-    "name": "fcn.004076e0"
+    "size": 2776,
+    "name": "fcn.004076e0",
+    "extent_history": [
+      {
+        "old_size": 2784,
+        "new_size": 2776,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4227520,
@@ -3257,8 +3275,17 @@
   },
   {
     "va": 4325008,
-    "size": 528,
-    "name": "fcn.0041fe90"
+    "size": 521,
+    "name": "fcn.0041fe90",
+    "extent_history": [
+      {
+        "old_size": 528,
+        "new_size": 521,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4325536,
@@ -3525,8 +3552,17 @@
   },
   {
     "va": 4338208,
-    "size": 1360,
-    "name": "fcn.00423220"
+    "size": 1352,
+    "name": "fcn.00423220",
+    "extent_history": [
+      {
+        "old_size": 1360,
+        "new_size": 1352,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4339568,
@@ -4115,8 +4151,17 @@
   },
   {
     "va": 4364128,
-    "size": 1584,
-    "name": "fcn.00429760"
+    "size": 1573,
+    "name": "fcn.00429760",
+    "extent_history": [
+      {
+        "old_size": 1584,
+        "new_size": 1573,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4365712,
@@ -4775,8 +4820,17 @@
   },
   {
     "va": 4417344,
-    "size": 4544,
-    "name": "fcn.00436740"
+    "size": 4530,
+    "name": "fcn.00436740",
+    "extent_history": [
+      {
+        "old_size": 4544,
+        "new_size": 4530,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4421888,
@@ -4819,8 +4873,17 @@
   },
   {
     "va": 4425088,
-    "size": 1696,
-    "name": "fcn.00438580"
+    "size": 1695,
+    "name": "fcn.00438580",
+    "extent_history": [
+      {
+        "old_size": 1696,
+        "new_size": 1695,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4426784,
@@ -7049,7 +7112,7 @@
   },
   {
     "va": 4575968,
-    "size": 624,
+    "size": 609,
     "name": "fcn.0045d2e0",
     "extent_history": [
       {
@@ -7077,6 +7140,13 @@
           "name": "fcn.0045d49e",
           "extent_history": []
         }
+      },
+      {
+        "old_size": 624,
+        "new_size": 609,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
       }
     ]
   },
@@ -7125,8 +7195,17 @@
   },
   {
     "va": 4577536,
-    "size": 2848,
-    "name": "fcn.0045d900"
+    "size": 2843,
+    "name": "fcn.0045d900",
+    "extent_history": [
+      {
+        "old_size": 2848,
+        "new_size": 2843,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4580384,
@@ -7165,8 +7244,17 @@
   },
   {
     "va": 4582512,
-    "size": 1488,
-    "name": "fcn.0045ec70"
+    "size": 1482,
+    "name": "fcn.0045ec70",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1482,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4584000,
@@ -7213,8 +7301,17 @@
   },
   {
     "va": 4586528,
-    "size": 6080,
-    "name": "fcn.0045fc20"
+    "size": 6068,
+    "name": "fcn.0045fc20",
+    "extent_history": [
+      {
+        "old_size": 6080,
+        "new_size": 6068,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4592608,
@@ -7363,8 +7460,17 @@
   },
   {
     "va": 4606352,
-    "size": 1440,
-    "name": "fcn.00464990"
+    "size": 1429,
+    "name": "fcn.00464990",
+    "extent_history": [
+      {
+        "old_size": 1440,
+        "new_size": 1429,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4607792,
@@ -7740,8 +7846,17 @@
   },
   {
     "va": 4623392,
-    "size": 192,
-    "name": "fcn.00468c20"
+    "size": 186,
+    "name": "fcn.00468c20",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 186,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4623584,
@@ -9238,8 +9353,17 @@
   },
   {
     "va": 4757488,
-    "size": 880,
-    "name": "fcn.004897f0"
+    "size": 867,
+    "name": "fcn.004897f0",
+    "extent_history": [
+      {
+        "old_size": 880,
+        "new_size": 867,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4758368,
@@ -9248,8 +9372,17 @@
   },
   {
     "va": 4758576,
-    "size": 1168,
-    "name": "fcn.00489c30"
+    "size": 1164,
+    "name": "fcn.00489c30",
+    "extent_history": [
+      {
+        "old_size": 1168,
+        "new_size": 1164,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4759744,
@@ -11724,8 +11857,17 @@
   },
   {
     "va": 4909040,
-    "size": 2544,
-    "name": "fcn.004ae7f0"
+    "size": 2542,
+    "name": "fcn.004ae7f0",
+    "extent_history": [
+      {
+        "old_size": 2544,
+        "new_size": 2542,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 4911584,
@@ -14148,7 +14290,7 @@
   },
   {
     "va": 5043584,
-    "size": 1200,
+    "size": 1187,
     "name": "fcn.004cf580",
     "extent_history": [
       {
@@ -14157,6 +14299,13 @@
         "reason": "Real function start after the NOP alignment following the preceding ret; ends where the retired row ended (0x40bdc0: native-body twin of GOLDTL 0x40cfb0, 51 bytes)",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-11-28T07:00:31.532373+00:00"
+      },
+      {
+        "old_size": 1200,
+        "new_size": 1187,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
       }
     ]
   },
@@ -16733,8 +16882,17 @@
   },
   {
     "va": 5175120,
-    "size": 1488,
-    "name": "fcn.004ef750"
+    "size": 1486,
+    "name": "fcn.004ef750",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1486,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5176608,
@@ -16778,8 +16936,17 @@
   },
   {
     "va": 5178032,
-    "size": 1040,
-    "name": "fcn.004f02b0"
+    "size": 1034,
+    "name": "fcn.004f02b0",
+    "extent_history": [
+      {
+        "old_size": 1040,
+        "new_size": 1034,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5179072,
@@ -16861,8 +17028,17 @@
   },
   {
     "va": 5183232,
-    "size": 1776,
-    "name": "fcn.004f1700"
+    "size": 1773,
+    "name": "fcn.004f1700",
+    "extent_history": [
+      {
+        "old_size": 1776,
+        "new_size": 1773,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5185008,
@@ -18010,8 +18186,17 @@
   },
   {
     "va": 5258240,
-    "size": 7536,
-    "name": "fcn.00503c00"
+    "size": 7527,
+    "name": "fcn.00503c00",
+    "extent_history": [
+      {
+        "old_size": 7536,
+        "new_size": 7527,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5265776,
@@ -18348,7 +18533,7 @@
   },
   {
     "va": 5307360,
-    "size": 576,
+    "size": 569,
     "name": "fcn.0050fbe0",
     "extent_history": [
       {
@@ -18376,6 +18561,13 @@
           "name": "fcn.0050fde7",
           "extent_history": []
         }
+      },
+      {
+        "old_size": 576,
+        "new_size": 569,
+        "reason": "German code ends earlier than the English twin size copied into these rows: each extent ends at the last ret (or, for 0x5b1720, at the end of its 8-entry jump table) before the next inventory function (0x5b1930, 0x50fe20); the bytes in between are NOP fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T22:38:12.444909+00:00"
       }
     ]
   },
@@ -20165,8 +20357,17 @@
   },
   {
     "va": 5478464,
-    "size": 2000,
-    "name": "fcn.00539840"
+    "size": 1992,
+    "name": "fcn.00539840",
+    "extent_history": [
+      {
+        "old_size": 2000,
+        "new_size": 1992,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5480464,
@@ -20394,8 +20595,17 @@
   },
   {
     "va": 5504512,
-    "size": 1008,
-    "name": "fcn.0053fe00"
+    "size": 1001,
+    "name": "fcn.0053fe00",
+    "extent_history": [
+      {
+        "old_size": 1008,
+        "new_size": 1001,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5505520,
@@ -20602,7 +20812,7 @@
   },
   {
     "va": 5524544,
-    "size": 1984,
+    "size": 1972,
     "name": "fcn.00544c40",
     "extent_history": [
       {
@@ -20617,6 +20827,13 @@
           "name": "fcn.005452eb",
           "extent_history": []
         }
+      },
+      {
+        "old_size": 1984,
+        "new_size": 1972,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
       }
     ]
   },
@@ -20966,7 +21183,7 @@
   },
   {
     "va": 5566224,
-    "size": 2096,
+    "size": 2088,
     "name": "fcn.0054ef10",
     "extent_history": [
       {
@@ -20981,6 +21198,13 @@
           "name": "fcn.0054f0e8",
           "extent_history": []
         }
+      },
+      {
+        "old_size": 2096,
+        "new_size": 2088,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
       }
     ]
   },
@@ -21006,8 +21230,17 @@
   },
   {
     "va": 5570608,
-    "size": 3776,
-    "name": "fcn.00550030"
+    "size": 3772,
+    "name": "fcn.00550030",
+    "extent_history": [
+      {
+        "old_size": 3776,
+        "new_size": 3772,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5574384,
@@ -21021,8 +21254,17 @@
   },
   {
     "va": 5576448,
-    "size": 2192,
-    "name": "fcn.00551700"
+    "size": 2188,
+    "name": "fcn.00551700",
+    "extent_history": [
+      {
+        "old_size": 2192,
+        "new_size": 2188,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5578640,
@@ -21041,8 +21283,17 @@
   },
   {
     "va": 5581552,
-    "size": 896,
-    "name": "fcn.00552af0"
+    "size": 892,
+    "name": "fcn.00552af0",
+    "extent_history": [
+      {
+        "old_size": 896,
+        "new_size": 892,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5582448,
@@ -21051,8 +21302,17 @@
   },
   {
     "va": 5582784,
-    "size": 2304,
-    "name": "fcn.00552fc0"
+    "size": 2300,
+    "name": "fcn.00552fc0",
+    "extent_history": [
+      {
+        "old_size": 2304,
+        "new_size": 2300,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5585088,
@@ -23799,13 +24059,31 @@
   },
   {
     "va": 5819856,
-    "size": 1488,
-    "name": "fcn.0058cdd0"
+    "size": 1475,
+    "name": "fcn.0058cdd0",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1475,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5821344,
-    "size": 1424,
-    "name": "fcn.0058d3a0"
+    "size": 1418,
+    "name": "fcn.0058d3a0",
+    "extent_history": [
+      {
+        "old_size": 1424,
+        "new_size": 1418,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5822768,
@@ -25115,13 +25393,31 @@
   },
   {
     "va": 5969696,
-    "size": 544,
-    "name": "fcn.005b1720"
+    "size": 528,
+    "name": "fcn.005b1720",
+    "extent_history": [
+      {
+        "old_size": 544,
+        "new_size": 528,
+        "reason": "German code ends earlier than the English twin size copied into these rows: each extent ends at the last ret (or, for 0x5b1720, at the end of its 8-entry jump table) before the next inventory function (0x5b1930, 0x50fe20); the bytes in between are NOP fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T22:38:12.444909+00:00"
+      }
+    ]
   },
   {
     "va": 5970224,
-    "size": 1344,
-    "name": "fcn.005b1930"
+    "size": 1340,
+    "name": "fcn.005b1930",
+    "extent_history": [
+      {
+        "old_size": 1344,
+        "new_size": 1340,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5971568,
@@ -25260,8 +25556,17 @@
   },
   {
     "va": 5995936,
-    "size": 1040,
-    "name": "fcn.005b7da0"
+    "size": 1036,
+    "name": "fcn.005b7da0",
+    "extent_history": [
+      {
+        "old_size": 1040,
+        "new_size": 1036,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 5996976,
@@ -25657,8 +25962,17 @@
   },
   {
     "va": 6035104,
-    "size": 1472,
-    "name": "fcn.005c16a0"
+    "size": 1462,
+    "name": "fcn.005c16a0",
+    "extent_history": [
+      {
+        "old_size": 1472,
+        "new_size": 1462,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 6036576,
@@ -25921,8 +26235,17 @@
   },
   {
     "va": 6062256,
-    "size": 3440,
-    "name": "fcn.005c80b0"
+    "size": 3436,
+    "name": "fcn.005c80b0",
+    "extent_history": [
+      {
+        "old_size": 3440,
+        "new_size": 3436,
+        "reason": "Row sizes included the trailing NOP fill up to the next function (or the English twin size); each extent now ends at the German function's last instruction, the remaining bytes are 0x90/0xcc alignment fill",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-02T23:05:24.019973+00:00"
+      }
+    ]
   },
   {
     "va": 6065696,

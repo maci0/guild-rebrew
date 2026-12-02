@@ -93,5 +93,5 @@
 // GOLDTL 0x006607f8 n/a CreateDIBSection
 // GOLDTL 0x006607fe n/a CreateCompatibleDC
 // GOLDTL 0x00660804 n/a RegOpenKeyA
-// GOLDTL 0x00660ace 6 _fcn_00660ace
+// GOLDTL 0x00660ace 6 _GetCurrentDirectoryA
 // SERVER 0x10023840 6 RtlUnwind
