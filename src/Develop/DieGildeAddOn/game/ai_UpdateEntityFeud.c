@@ -22,10 +22,13 @@ int __cdecl he_NotifyFeudDeclared(void*, void*);
 void* __cdecl he_NotifyFeudEscalated(void*, void*);
 void __cdecl he_NotifyFeudEnded(void*, void*);
 
+typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
+
 /* ADDRESS: GOLDTL 0x0047d2a0 */
 /* ADDRESS: GOLDDE 0x0046c260 */
-int __cdecl ai_UpdateEntityFeud(char* entity)
+AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 {
+	char* entity;
 	register char* h;
 	register char* other;
 	int best;
@@ -37,6 +40,7 @@ int __cdecl ai_UpdateEntityFeud(char* entity)
 	unsigned char b2;
 	unsigned char zeroVal;
 
+	entity = (char*) entityArg;
 	if (*(int*) (entity + 0x210) == -1) {
 		if (entity[0x166] == 0 && entity[0x169] == 0 && entity[2] != 5) {
 			return 0;
@@ -106,7 +110,7 @@ int __cdecl ai_UpdateEntityFeud(char* entity)
 		goto pulse2;
 	}
 	if ((unsigned char) entity[0x215] > 3) {
-		return (int) other;
+		return (AI_TURN_ENTITY*) other;
 	}
 	b = (unsigned char) ((int) gm_RandomMod(2) + 1);
 	cm_BeginPacketFieldDelta((int) entity, *(int*) (entity + 4));
@@ -119,7 +123,7 @@ int __cdecl ai_UpdateEntityFeud(char* entity)
 		return 0;
 	}
 	he_NotifyFeudEscalated(entity, other);
-	return (int) other;
+	return (AI_TURN_ENTITY*) other;
 
 reset:
 	b = 0;

@@ -131,6 +131,14 @@ void __cdecl cm_SendCopyEntityData(int a1);
 char* __cdecl gm_FindCityItemHolder(int who);
 double __cdecl gm_RandomFloat01(void);
 
+#if defined(REBREW_GOLD)
+#define PRODUCER_TABLE_BASE 0x00f86a40
+#define TOWN_STOCK_TABLE_BASE 0x00f88a40
+#else
+#define PRODUCER_TABLE_BASE 0x0100b0c0
+#define TOWN_STOCK_TABLE_BASE 0x0100d0c0
+#endif
+
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x478940: addresses read from its body (D18) */
 #define ADDR_67E4D8 0xfb2be8
 #else
@@ -174,7 +182,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 
 	/* 0x002d-0x00b0: producer records holding more than a third of demand */
 	for (i = 0; i < ai_ResourceCount; i++) {
-		pr = (Prod*) 0x100b0c0 + i;
+		pr = (Prod*) PRODUCER_TABLE_BASE + i;
 		if ((pr->flags & 6) != 0) {
 			continue;
 		}
@@ -195,7 +203,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 		if ((*(int*) (o + 0x1b4) & 0x200) == 0) {
 			/* 0x00c0-0x0198: sell town stock on a good price */
 			for (i = 0; i < ai_ProductionGoodsCount; i++) {
-				t = (Town*) 0x100d0c0 + i;
+				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
@@ -262,7 +270,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 			}
 			i = 0;
 			for (; tmp < 0x7d00 && i < ai_ProductionGoodsCount; i++) {
-				t = (Town*) 0x100d0c0 + i;
+				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
@@ -285,7 +293,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 dump_stock:
 			/* 0x02a5-0x0334: dump full town stock */
 			for (i = 0; i < ai_ProductionGoodsCount; i++) {
-				t = (Town*) 0x100d0c0 + i;
+				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
@@ -319,7 +327,7 @@ dump_stock:
 
 	/* 0x03a7-0x0420: drop producer requests already being handled */
 	for (i = 0; i < ai_ResourceCount; i++) {
-		pr = (Prod*) 0x100b0c0 + i;
+		pr = (Prod*) PRODUCER_TABLE_BASE + i;
 		if ((pr->flags & 6) == 0) {
 			continue;
 		}
@@ -343,7 +351,7 @@ dump_stock:
 	if (type == 0xd || type == 0xb || type == 0xc) {
 		/* 0x0420-0x04b7: drop town requests already being handled */
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
-			t = (Town*) 0x100d0c0 + i;
+			t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 			if ((t->flags54 & 6) != 0) {
 				continue;
 			}
@@ -436,7 +444,7 @@ next_request:
 		sprintf(v.line, (char*) 0x67e634, *(char**) (o + 0x16c) + 5,
 		    v.s2.vals[i], ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
 		pr = 0;
-		for (pp = (Prod*) 0x100b0c0; pp < (Prod*) 0x100d0c0 &&
+		for (pp = (Prod*) PRODUCER_TABLE_BASE; pp < (Prod*) TOWN_STOCK_TABLE_BASE &&
 		    pr == 0; pp++) {
 			if (pp->id == id) {
 				pr = pp;
@@ -578,7 +586,7 @@ next_auto:
 			continue;
 		}
 		found = 0;
-		t = (Town*) 0x100d0c0;
+		t = (Town*) TOWN_STOCK_TABLE_BASE;
 		for (j = 0; j < ai_ProductionGoodsCount; j++, t++) {
 			if (t->id == id) {
 				found = 1;
@@ -589,7 +597,7 @@ next_auto:
 			continue;
 		}
 		found = 0;
-		pr = (Prod*) 0x100b0c0;
+		pr = (Prod*) PRODUCER_TABLE_BASE;
 		for (j = 0; j < ai_ResourceCount; j++, pr++) {
 			if (pr->id == id) {
 				found = 1;
@@ -636,7 +644,7 @@ next_auto:
 				continue;
 			}
 			found = 0;
-			t = (Town*) 0x100d0c0;
+			t = (Town*) TOWN_STOCK_TABLE_BASE;
 			for (j = 0; j < ai_ProductionGoodsCount && found == 0; j++, t++) {
 				if (t->id == (unsigned short) id) {
 					found = 1;
@@ -646,7 +654,7 @@ next_auto:
 				continue;
 			}
 			found = 0;
-			pr = (Prod*) 0x100b0c0;
+			pr = (Prod*) PRODUCER_TABLE_BASE;
 			for (j = 0; j < ai_ResourceCount && found == 0; j++, pr++) {
 				if (pr->id == (unsigned short) id) {
 					found = 1;
@@ -692,7 +700,7 @@ next_auto:
 	/* 0x0d30-0x0f60: sell collected stock, town first */
 	if (cnt < 3) {
 		for (i = 0; i < ai_ProductionGoodsCount && cnt < 3; i++) {
-			t = (Town*) 0x100d0c0 + i;
+			t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 			if (t->qty44 == 0) {
 				continue;
 			}
@@ -726,7 +734,7 @@ next_auto:
 	}
 	if (cnt < 3) {
 		for (i = 0; i < ai_ResourceCount && cnt < 3; i++) {
-			pr = (Prod*) 0x100b0c0 + i;
+			pr = (Prod*) PRODUCER_TABLE_BASE + i;
 			if (pr->qty18 == 0) {
 				continue;
 			}
@@ -782,7 +790,7 @@ next_auto:
 	cnt = 0;
 	sent = 0;
 	n = 0;
-	for (i = 0, pr = (Prod*) 0x100b0c0; i < ai_ResourceCount && n < 3;
+	for (i = 0, pr = (Prod*) PRODUCER_TABLE_BASE; i < ai_ResourceCount && n < 3;
 	    i++, pr++) {
 		int* w = (int*) ((char*) pr + 0x14);
 

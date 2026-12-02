@@ -3740,10 +3740,7 @@ int __cdecl fcn_005a6e90(void)
 	return 0;
 }
 
-int __cdecl d2_OpenRathausGebInfo(void)
-{
-	return 0;
-}
+
 
 int __cdecl d2_RunAmtsbewerbungDialog(void* a, int b)
 {

@@ -14,10 +14,7 @@ double dbl_1_5 = 0;
 /* Function stubs */
 
 
-int __cdecl d2_OpenInputIcon(void)
-{
-	return 0;
-}
+
 
 void __cdecl d2_PopulateSaveSlotList(int a, int b, void* c, void* d, char* e, int f)
 {

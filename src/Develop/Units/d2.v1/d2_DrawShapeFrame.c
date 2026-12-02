@@ -1,6 +1,19 @@
+#include <stdio.h>
+
+void __cdecl d2_BlitShape(int a, int b, int c, void* shape);
+
 /* ADDRESS: GOLD 0x0047c6e0 */
-int __cdecl d2_DrawShapeFrame(void)
+int __cdecl d2_DrawShapeFrame(int a, int b, int c, char* shape, unsigned char frame)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+	char buf[0x80];
+
+	if (shape == 0) {
+		return 0;
+	}
+	if ((unsigned short) frame > *(unsigned short*) (shape + 0x2a)) {
+		sprintf(buf, (const char*) 0x005feea8, shape + 0xa);
+		return 0;
+	}
+	d2_BlitShape(a, b, c, shape + *(int*) (shape + 0x45 + (unsigned int) frame * 4));
+	return 1;
 }

@@ -51,41 +51,23 @@ char g_9b4908[1] = {0};
 char s_67ed14[1] = "";
 
 /* Function stubs */
-void __cdecl ai_CalcMeisterBank(void* a)
-{
-}
 
-void __cdecl ai_CalcMeisterDiebe(void* a)
-{
-}
 
-void __cdecl ai_CalcMeisterRaeuber(void* a)
-{
-}
 
-void __cdecl ai_CalcMeisterWache(void* a)
-{
-}
 
-void __cdecl ai_PlanMasterProduction(void* a)
-{
-}
 
-void __cdecl ai_RunResourceMaster(void* a)
-{
-}
 
-void __cdecl ai_RunWorkshopMaster(void* a)
-{
-}
 
-void __cdecl ai_StartMeisterProduction(void* a)
-{
-}
 
-void __cdecl ai_UpdateMeisterBuilding(void* a)
-{
-}
+
+
+
+
+
+
+
+
+
 
 void __cdecl cut_PlaceCombatTeamAtDummies(int* a, int b)
 {

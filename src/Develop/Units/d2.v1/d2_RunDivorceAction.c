@@ -37,9 +37,9 @@ typedef struct {
 #if defined(REBREW_GOLD)
 #define DIVORCE_ACCEPT 0
 #define DIVORCE_FORM ((char*) 0x62d4ac)
-#define g_6660d8 (*(double*) 0x5eede8)
-#define g_664ee8 (*(double*) 0x5edc48)
-#define g_6629a0 (*(double*) 0x5eb880)
+#define g_6660d8 0.12
+#define g_664ee8 0.08
+#define g_6629a0 (-0.04)
 #define str_dollar_C ((char*) 0x602548)
 #else
 #define DIVORCE_ACCEPT 2

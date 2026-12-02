@@ -48,8 +48,8 @@ void __cdecl io_PollDirectInputMouse(void)
 		g_14ce8d8 = 0;
 		g_14ce8d0 = 0;
 	}
-	dx = (short) (io_ActiveInputState[0] + state.lX);
-	dy = (short) (io_MouseY + *(short*) &state.lY);
+	dx = (short) (*(short*) io_ActiveInputState + state.lX);
+	dy = (short) (io_MouseY + state.lY);
 	g_6772c4 = 1;
 	io_ActiveCursorX = dx;
 	*(short*) io_PolledCursorState = dx;

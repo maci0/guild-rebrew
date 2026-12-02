@@ -12,6 +12,7 @@ void __cdecl d3_RebuildFloorMeshes(char*);
 
 /* ADDRESS: GOLDTL 0x0043c2c0 */
 /* ADDRESS: GOLDDE 0x00434e90 */
+/* ADDRESS: GOLD 0x00441300 */
 void __cdecl d3_BuildFloorGeometry(int* floor)
 {
 	unsigned char div[3];
@@ -66,7 +67,12 @@ void __cdecl d3_BuildFloorGeometry(int* floor)
 		}
 	}
 	PrepareFloorWater((char*) floor);
+#if defined(REBREW_GOLD)
+	/* Native 441553/44161c: Gold stores its bounds in 0x64-byte tiles. */
+	rec = (unsigned char*) floor + 0x13c;
+#else
 	rec = (unsigned char*) floor + 0x28c;
+#endif
 	for (ty = 0; ty < 8; ty++) {
 		for (tx = 0; tx < 8; tx++) {
 			mn = 0xff;
@@ -93,12 +99,21 @@ void __cdecl d3_BuildFloorGeometry(int* floor)
 			rec[1] = mx;
 			rec[0] = mn;
 			rec[3] = 0xff;
+#if defined(REBREW_GOLD)
+			rec += 0x64;
+#else
 			rec += 0x1f4;
+#endif
 		}
 	}
+#if !defined(REBREW_GOLD)
 	*(float*) ((char*) floor + 0x802c) = 0.05f;
 	*(float*) ((char*) floor + 0x8030) = 0.25f;
 	d3_BuildTerrainTileMeshes((Tile*) floor);
 	d3_RebuildFloorMeshes((char*) floor);
 	*(unsigned char*) ((char*) floor + 0x8036) |= 1;
+#else
+	/* Native 44163e..441648 returns after marking the Gold floor dirty. */
+	*(unsigned char*) ((char*) floor + 0x1c70) |= 1;
+#endif
 }

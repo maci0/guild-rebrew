@@ -81,12 +81,15 @@ void __cdecl ai_DispatchMeisterAction(Req*);
 void __cdecl ai_MeisterCollectTrans(Bld*);
 void __cdecl ai_MeisterTrade(Bld*, int);
 
+typedef struct Master47de Master47de;
+
 /* Starts the production of the current goods if any producer in the building
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047ebc0 */
 /* ADDRESS: GOLDDE 0x0046db70 */
-void __cdecl ai_StartMeisterProduction(Bld* bld)
+void __cdecl ai_StartMeisterProduction(Master47de* master)
 {
+	Bld* bld;
 	char name[0x100];
 	int order[0x20];
 	Req put;
@@ -101,6 +104,7 @@ void __cdecl ai_StartMeisterProduction(Bld* bld)
 	int val;
 	PRODUCTION_GOODS_RECORD* rec;
 
+	bld = (Bld*) master;
 	hit = 0;
 	prod = gm_QueryEntities(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0xff);
 	if (prod == 0)

@@ -121,10 +121,13 @@ static __inline void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECO
 	}
 }
 
+typedef struct Master47de Master47de;
+
 /* ADDRESS: GOLDTL 0x00483f20 */
 /* ADDRESS: GOLDDE 0x00472ed0 */
-void __cdecl ai_RunWorkshopMaster(AI_MASTER_ENTITY* e)
+void __cdecl ai_RunWorkshopMaster(Master47de* master)
 {
+	AI_MASTER_ENTITY* e;
 	PRODUCTION_GOODS_RECORD* prod;
 	PRODUCTION_GOODS_RECORD* scan;
 	Res483f20* res;
@@ -145,6 +148,7 @@ void __cdecl ai_RunWorkshopMaster(AI_MASTER_ENTITY* e)
 	int n;
 	int id;
 
+	e = (AI_MASTER_ENTITY*) master;
 	rec = gm_QueryEntities(*(int*) ((char*) e->root + 0x5d), 2, 6, 0, 0xff);
 	if (rec == 0) {
 		return;

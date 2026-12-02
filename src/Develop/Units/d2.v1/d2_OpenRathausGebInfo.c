@@ -74,7 +74,11 @@ void __cdecl d2_OpenRathausGebInfo(void)
 	d2_SetForm(dlg, 0);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 	d2_SetOverlayAnimation(0, 0);
+#if defined(REBREW_GOLD)
+	*(unsigned int*) (w * 0x3c4 + 0xf8f384) = 0x5a;
+#else
 	*(int*) &((D2_WIN*)d2_Windows)[w].pad3c[0x238] = 0x5a;
+#endif
 	do {
 		if (flag != 0) {
 			d2_SetForm(dlg, 1);

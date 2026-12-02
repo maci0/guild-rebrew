@@ -3992,12 +3992,19 @@ int __cdecl cm_ExCopyEntityData(char* cmd_ptr, char* response)
 	uint level;
 
 	{
+#if defined(REBREW_SERVERDE)
+#define cmd cmd_ptr
+#else
 		char* cmd = (char*) cmd_ptr;
+#endif
 		rel_value = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = rel_value;
 		target_field = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = target_field;
 		ebx_type = *(int*) (cmd + 0x1c);
+#if defined(REBREW_SERVERDE)
+#undef cmd
+#endif
 	}
 
 	if (ebx_type == 4) {
@@ -4650,23 +4657,26 @@ int __cdecl cm_ExAllocCutscene(int* obj, char* result)
     char* entry;
     int ret;
     int idx;
+    int socket;
 
+    socket = nt_ClientSocket;
     ret = 0;
     memcpy(payload, cm_IncomingPacketData, sizeof(payload));
-    if (nt_ClientSocket != -1)
+    if (socket != -1)
         cut_NextCutsceneId = *(int*) ((char*) obj + 0x10);
     entry = cut_AllocCutscene(payload);
-    if (entry == 0)
-        goto null_entry;
-    if (gm_ClientModeFlags & 4)
-        *(unsigned char*) (entry + 0x26) |= 0x80;
-    *(int*) (entry + 0x78) = *(int*) ((char*) obj + 0x14);
-    if (result != 0) {
-        result[0] = 1;
-        result[1] = 9;
-        *(char**) (result + 6) = entry;
+    if (entry != 0) {
+        if (gm_ClientModeFlags & 4)
+            *(unsigned char*) (entry + 0x26) |= 0x80;
+        *(int*) (entry + 0x78) = *(int*) ((char*) obj + 0x14);
+        if (result != 0) {
+            result[0] = 1;
+            result[1] = 9;
+            *(char**) (result + 6) = entry;
+        }
+    } else {
+        ret = 1;
     }
-post_alloc:
     if (*(unsigned char*) (entry + 8) == 5) {
         idx = (unsigned short) gm_LocalPlayerSlot;
         if (*(int*) (gm_EntityIdField + idx * 0x21c) != *(int*) (entry + 0x34)) {
@@ -4676,9 +4686,6 @@ post_alloc:
     }
     cut_NextCutsceneId++;
     return ret;
-null_entry:
-    ret = 1;
-    goto post_alloc;
 #if defined(REBREW_GOLDDE)
 #undef cm_IncomingPacketData
 #undef nt_ClientSocket
@@ -6025,21 +6032,33 @@ int __cdecl cm_ExModifyStat(int* cmd)
 	int stat_index;
 	int entity_record;
 	float new_stat_value;
+#if defined(REBREW_SERVERDE)
+	unsigned int current_stat;
+	int delta;
+#define CM_STAT_SUM (current_stat)
+#else
+#define CM_STAT_SUM (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record))
+#endif
 
 	entity_record = gm_LookupEntityRecordById(cmd[4]);
 	if ((entity_record == 0) || ((stat_index = cmd[5], stat_index < 0) || (4 < stat_index))) {
 		return 1;
 	}
-	if (!((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) < g_color_scale)) goto retest;
+#if defined(REBREW_SERVERDE)
+	delta = cmd[6];
+	current_stat = *(unsigned char*) (stat_index + 0x80 + entity_record);
+	current_stat += (unsigned int) delta;
+#endif
+	if (!((float) (int) CM_STAT_SUM < g_color_scale)) goto retest;
 #if defined(REBREW_SERVERDE)
 	/* `>` rather than `!(<=)`: the German compare is `and eax,0x4100` (NaN reaches use_min). */
-	if ((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) > g_const_0_0) goto retest;
+	if ((float) (int) CM_STAT_SUM > g_const_0_0) goto retest;
 #else
-	if (!((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) <= g_const_0_0)) goto retest;
+	if (!((float) (int) CM_STAT_SUM <= g_const_0_0)) goto retest;
 #endif
 	goto use_min;
 retest:
-	new_stat_value = (float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record));
+	new_stat_value = (float) (int) CM_STAT_SUM;
 	if (new_stat_value < g_color_scale) goto store;
 	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) g_color_scale;
 	return 0;
@@ -6048,6 +6067,7 @@ use_min:
 store:
 	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) new_stat_value;
 	return 0;
+#undef CM_STAT_SUM
 }
 
 /* Execution handler: allocates a war/battle event entity.  Resolves

@@ -22,7 +22,7 @@ void __cdecl d3_SetObjectGreyTint(int a1, int enabled)
 		return;
 	if (enabled != 0) {
 		triangle = *(char**) (mesh + 4);
-		for (i = 0; i < *(int*) (*(char**) (object + 0x1cc) + 0xc); i++, triangle += 0x28) {
+		for (i = 0; i < *(int*) (*(char**) (object + 0x1cc) + 0xc); triangle += 0x28, i++) {
 			for (j = 0; j < 3; j++) {
 				((char**) triangle)[j][0x46] = 0x80;
 				((char**) triangle)[j][0x45] = 0x80;
@@ -30,11 +30,12 @@ void __cdecl d3_SetObjectGreyTint(int a1, int enabled)
 			}
 		}
 		*(unsigned char*) (object + 0x212) |= 2;
+		*(unsigned char*) (object + 0x210) |= 4;
 	} else {
 		*(unsigned char*) (object + 0x212) &= ~2;
 		d3_UpdateObjectLighting(object);
+		*(unsigned char*) (object + 0x210) |= 4;
 	}
-	*(unsigned char*) (object + 0x210) |= 4;
 }
 #else
 /* ADDRESS: GOLDDE 0x004131e0 */

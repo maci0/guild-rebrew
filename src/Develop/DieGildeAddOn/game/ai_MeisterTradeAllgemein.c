@@ -131,6 +131,13 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 #define ADDR_100B0AC 0xfb2bec
 #define ADDR_100B0C0 0xffff25
 #define ADDR_67E358 0x6a168b
+#elif defined(REBREW_GOLD)
+#define ADDR_100B0A8 0xf86a28
+#define ADDR_100B0FC 0xf86a7c
+#define ADDR_7F4C04 0x770ae4
+#define ADDR_100B0AC 0xf86a2c
+#define ADDR_100B0C0 0xf86a40
+#define ADDR_67E358 0x67e358
 #else
 #define ADDR_100B0A8 0x100b0a8
 #define ADDR_100B0FC 0x100b0fc
@@ -138,6 +145,11 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 #define ADDR_100B0AC 0x100b0ac
 #define ADDR_100B0C0 0x100b0c0
 #define ADDR_67E358 0x67e358
+#endif
+#if defined(REBREW_GOLD)
+#define TOWN_STOCK_TABLE_BASE 0xf88a40
+#else
+#define TOWN_STOCK_TABLE_BASE 0x100d0c0
 #endif
 /* ADDRESS: GOLDTL 0x0048b220 */
 /* ADDRESS: GOLDDE 0x0047a0f0 */
@@ -189,7 +201,7 @@ int __cdecl ai_MeisterTradeAllgemein(char* o, char* bld)
 		if ((*(int*) (o + 0x1b4) & 0x200) == 0) {
 			/* 0x0a0-0x198: town stock, selling on a good margin */
 			for (i = 0; i < *(int*) ADDR_100B0AC; i++) {
-				t = (Town*) 0x100d0c0 + i;
+				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
@@ -240,7 +252,7 @@ int __cdecl ai_MeisterTradeAllgemein(char* o, char* bld)
 				/* 0x2a5-0x334: fill the market up to 32000 */
 				for (; i < *(int*) ADDR_100B0AC && acc < 0x7d00;
 				    i++) {
-					t = (Town*) 0x100d0c0 + i;
+					t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 					if ((t->flags54 & 6) != 0) {
 						continue;
 					}
@@ -267,7 +279,7 @@ int __cdecl ai_MeisterTradeAllgemein(char* o, char* bld)
 clear_stack:
 			/* 0x334-0x3a7: dump full town stock */
 			for (i = 0; i < *(int*) ADDR_100B0AC; i++) {
-				t = (Town*) 0x100d0c0 + i;
+				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
@@ -382,7 +394,7 @@ next_request:
 
 			pr = 0;
 			for (t = (Prod*) ADDR_100B0C0;
-			    (char*) t < (char*) 0x100d0c0;
+			    (char*) t < (char*) TOWN_STOCK_TABLE_BASE;
 			    t = (Prod*) ((char*) t + 0x40)) {
 				if (t->id == (int) *ip) {
 					pr = t;
@@ -558,7 +570,7 @@ after_auto:
 				goto next_collect;
 			}
 			found = 0;
-			for (j = 0, t = (Town*) 0x100d0c0;
+			for (j = 0, t = (Town*) TOWN_STOCK_TABLE_BASE;
 			    j < *(int*) ADDR_100B0AC && !found;
 			    j++, t = (Town*) ((char*) t + 0x58)) {
 				if (t->id == id) {
@@ -618,7 +630,7 @@ next_collect:
 		if (cnt < 3) {
 			for (i = 0;
 			    i < *(int*) ADDR_100B0AC && cnt < 3; i++) {
-				Town* w = (Town*) 0x100d0c0 + i;
+				Town* w = (Town*) TOWN_STOCK_TABLE_BASE + i;
 
 				if (w->qty44 == 0) {
 					continue;

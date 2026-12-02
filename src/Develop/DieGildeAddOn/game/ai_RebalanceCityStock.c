@@ -85,7 +85,7 @@ int __cdecl gm_QueryEntitySum(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0048cdb0 */
 /* ADDRESS: GOLDDE 0x0047bc80 */
-unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
+void __cdecl ai_RebalanceCityStock(char* o, char* req)
 {
 	Msg m;
 	Stats st;
@@ -109,7 +109,7 @@ unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
 	n = 0;
 	k = 0;
 	if (*(float*) ADDR_100D0F4 <= 0.0f || *(int*) ADDR_100D10C == 0)
-		return 0;
+		return;
 	gm_CollectBuildingStock(*(char**) (o + 0x16c), name, 0);
 	for (i = 0; i < *(int*) ADDR_100E74C; i++) {
 		item = (char*) *(int*) (ADDR_100DBC0 + i * 4);
@@ -275,5 +275,5 @@ unsigned int __cdecl ai_RebalanceCityStock(char* o, char* req)
 			}
 		}
 	}
-	return 1;
+	return;
 }

@@ -1502,3 +1502,63 @@ impl = ""
 
 [specials.d2_AddWindowField]
 impl = ""
+
+[specials.d2_OpenRathausGebInfo]
+impl = ""
+
+[specials.d2_EnterObjektInterior]
+impl = ""
+
+[specials.d2_AddWindowInputIcon]
+impl = ""
+
+[specials.ai_CollectThiefGoodsResources]
+impl = ""
+
+[specials.ai_MeisterCollectTrans]
+impl = ""
+
+[specials.ai_RebalanceCityStock]
+impl = ""
+
+[specials.ai_StartSculpture]
+impl = ""
+
+[specials.shp_Convert24To16]
+impl = ""
+
+[specials.shp_Convert8To16]
+impl = ""
+
+[specials.ai_CalcMeisterBank]
+impl = ""
+
+[specials.ai_CalcMeisterDiebe]
+impl = ""
+
+[specials.ai_CalcMeisterRaeuber]
+impl = ""
+
+[specials.ai_CalcMeisterWache]
+impl = ""
+
+[specials.ai_PlanMasterProduction]
+impl = ""
+
+[specials.ai_RunResourceMaster]
+impl = ""
+
+[specials.ai_RunWorkshopMaster]
+impl = ""
+
+[specials.ai_StartMeisterProduction]
+impl = ""
+
+[specials.ai_UpdateMeisterBuilding]
+impl = ""
+
+[specials.d2_OpenInputIcon]
+impl = ""
+
+[specials.ai_UpdateEntityFeud]
+impl = ""

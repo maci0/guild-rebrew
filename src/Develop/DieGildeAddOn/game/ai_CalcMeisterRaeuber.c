@@ -45,10 +45,13 @@ void __cdecl ai_FlagIdleWorkersForRecovery(char*);
 void __cdecl ai_DispatchWorkerRecovery(char*);
 void __cdecl ai_CalcAngriff(char*, int);
 
+typedef struct Master47de Master47de;
+
 /* ADDRESS: GOLDTL 0x004823c0 */
 /* ADDRESS: GOLDDE 0x00471370 */
-void __cdecl ai_CalcMeisterRaeuber(char* meister)
+void __cdecl ai_CalcMeisterRaeuber(Master47de* master)
 {
+	char* meister;
 	char buf[0x400];
 	char msg[0xf8];
 	char* bld;
@@ -80,6 +83,7 @@ void __cdecl ai_CalcMeisterRaeuber(char* meister)
 	float w;
 	double rnd;
 
+	meister = (char*) master;
 	res = gm_QueryEntities(*(int*) (*(char**) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x116);
 	if (res != 0) {
 		ai_ProductionGoodsCount = 0;

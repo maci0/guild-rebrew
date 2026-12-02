@@ -24,13 +24,16 @@ extern char gm_EntityIdField[];
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
 
+typedef struct Master47de Master47de;
+
 /* Nudges the stock level of the entity's home building towards the level the
    entity is drifting to, then rebalances the building's per-kind stock against
    the entity's total. */
 /* ADDRESS: GOLDTL 0x00482b60 */
 /* ADDRESS: GOLDDE 0x00471b10 */
-void __cdecl ai_CalcMeisterBank(char* e)
+void __cdecl ai_CalcMeisterBank(Master47de* master)
 {
+	char* e;
 	Stat st;
 	char* o;
 	int n;
@@ -41,6 +44,7 @@ void __cdecl ai_CalcMeisterBank(char* e)
 	int r;
 	int total;
 
+	e = (char*) master;
 	if (*(int*) (e + 0x1c8) & 8) {
 		return;
 	}

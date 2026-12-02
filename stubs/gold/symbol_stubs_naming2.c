@@ -27,9 +27,7 @@ void __cdecl ai_PlayCardGameTurn(void)
 
 
 
-void __cdecl d2_EnterObjektInterior(int a)
-{
-}
+
 
 
 

@@ -1,23 +1,22 @@
+extern int g_7725fc;
+extern int d2_ClipBottom;
+extern int g_005fed64;
+void __cdecl sub_47d950(int, int, int);
+
 /* ADDRESS: GOLD 0x0047ce50 */
 void __cdecl d2_BlitClippedRegion(int arg0, int arg1, int arg2, int arg3, char* arg4)
 {
-	void __cdecl sub_47d950(int, int, int);
-	extern int g_005fed64;
-	int start = arg1;
-	
+	int save;
 
-	if (start < *(int*) 0x6f045c) {
-		start -= *(int*) 0x6f045c;
-		arg3 += start;
-		start = 0;
+	if (arg1 < g_7725fc) {
+		arg3 += arg1 - g_7725fc;
+		arg1 = 0;
 	}
-	if (start + arg3 > *(int*) 0x5fed60) {
-		arg3 = *(int*) 0x5fed60 - start - 1;
+	if (arg1 + arg3 > d2_ClipBottom) {
+		arg3 = d2_ClipBottom - arg1 - 1;
 	}
-	{
-		int save = g_005fed64;
-		g_005fed64 = *(int*) (arg4 + 0x10);
-		sub_47d950(*(int*) (arg4 + 0x1c) + 2 * (*(int*) (arg4 + 0x10) * start + arg0), arg2, arg3);
-		g_005fed64 = save;
-	}
+	save = g_005fed64;
+	g_005fed64 = *(int*) (arg4 + 0x10);
+	sub_47d950(*(int*) (arg4 + 0x1c) + 2 * (*(int*) (arg4 + 0x10) * arg1 + arg0), arg2, arg3);
+	g_005fed64 = save;
 }

@@ -24,12 +24,67 @@ extern Tex_102d278 g_102d278[];
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
+#if !defined(REBREW_GOLD)
 void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+typedef struct
+{
+	char pad00[4];
+	short left;
+	short top;
+	short width;
+	short height;
+	char pad0c[6];
+	short f12;
+	char pad14[4];
+	int* children;
+	short count;
+	char pad1e[0x22a];
+	int scroll_y;
+	char pad24c[0x20];
+	int slot;
+	char pad270[0xc];
+	short f27c;
+	short pad27e;
+	int active;
+	char pad284[0x3c4 - 0x284];
+} D2_WIN_GOLD;
+
+void __cdecl d2_ReorderControlInWindow(int slot, D2_WIN_GOLD* parent);
+#endif
 /* ADDRESS: GOLDTL 0x00467480 */
 /* ADDRESS: GOLDDE 0x0045aec0 */
+/* ADDRESS: GOLD 0x0046a350 */
 int __cdecl d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int win)
 {
+#if defined(REBREW_GOLD)
+	D2_WIN_GOLD* par;
+	int id;
+
+	par = &((D2_WIN_GOLD*) 0xf8f120)[win];
+	if (par->active == 0) {
+		return -1;
+	}
+	if (par->count >= 0x180) {
+		ReportClientMessage((char*) 0x5fe7ac);
+		return -1;
+	}
+	id = d2_OpenInputIcon(par->left + x, par->top - par->scroll_y + y, width, height, flags);
+	d2_ReorderControlInWindow(id, par);
+	*(int*) ((char*) &g_00f8f080[id] + 0x30) = (int) par;
+	*(int*) ((char*) &g_00f8f080[id] + 0x40) = *(int*) ((char*) &g_00f8f080[par->slot] + 0x40);
+	*(short*) ((char*) &g_00f8f080[id] + 0x22) = par->top;
+	*(short*) ((char*) &g_00f8f080[id] + 0x24) = (short) (par->height + par->top);
+	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = par->left;
+	*(short*) ((char*) &g_00f8f080[id] + 0x20) = (short) (par->left + par->width);
+	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &g_00f8f080[id] + 0x78)].i[0] = par->f27c;
+	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &g_00f8f080[id] + 0x78)].i[0x24 / 4] = par->left - *(short*) ((char*) &g_00f8f080[id] + 0x10) - par->f12 + par->width;
+	par->children[par->count] = id;
+	par->count++;
+	return id;
+#else
 	D2_WIN* par;
 	int id;
 
@@ -54,4 +109,5 @@ int __cdecl d2_AddWindowInputIcon(int x, int y, int width, int height, int flags
 	par->children[par->count] = id;
 	par->count++;
 	return id;
+#endif
 }

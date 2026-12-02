@@ -169,26 +169,20 @@ unsigned short __cdecl RunForwardPathSearch(char* a, int b, int c, int d, int e,
 
 
 
-void __cdecl ai_CollectThiefGoodsResources(char * a, char * b, int c)
-{
-}
+
 
 int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
 {
 	return 0;
 }
 
-void __cdecl ai_MeisterCollectTrans(char * a)
-{
-}
+
 
 void __cdecl ai_MeisterTradeFernEinkauf(char * a, char * b)
 {
 }
 
-void __cdecl ai_RebalanceCityStock(char * a, char * b)
-{
-}
+
 
 
 
@@ -232,10 +226,7 @@ int __cdecl ai_StartDomizil(void)
 
 
 
-int __cdecl ai_StartSculpture(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartSecretRoom(void)
 {
@@ -861,12 +852,6 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(int a, int b)
 
 
 
-int __cdecl shp_Convert24To16(char* a)
-{
-	return 0;
-}
 
-int __cdecl shp_Convert8To16(char* a)
-{
-	return 0;
-}
+
+

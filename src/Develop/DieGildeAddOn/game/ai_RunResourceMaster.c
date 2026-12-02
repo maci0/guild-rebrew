@@ -115,10 +115,13 @@ int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 int __cdecl hp_PickWeightedProdItem(int);
 int __cdecl plt_CheckZoneAvailability(int, int, int, int);
 int __cdecl gm_RandomMod(int);
+typedef struct Master47de Master47de;
+
 /* ADDRESS: GOLDTL 0x0047f6b0 */
 /* ADDRESS: GOLDDE 0x0046e660 */
-int __cdecl ai_RunResourceMaster(char* meister)
+void __cdecl ai_RunResourceMaster(Master47de* master)
 {
+	char* meister;
 	Msg st;
 	char* prod_slot;
 	int* p2;
@@ -133,17 +136,18 @@ int __cdecl ai_RunResourceMaster(char* meister)
 	int v;
 	char* craft_slot;
 
+	meister = (char*) master;
 	prod_slot = gm_QueryEntities(*(int*) (*(char**) (meister + 0x16c) + 0x5d), 2, 6, 0, 0xff);
 	if (prod_slot == 0) {
-		return 0;
+		return;
 	}
 	craft_slot = gm_QueryEntities(*(int*) (*(char**) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x2a);
 	if (craft_slot == 0) {
-		return 0;
+		return;
 	}
 	store_slot = gm_QueryEntities(*(int*) (*(char**) (meister + 0x16c) + 0x5d), 1, 0, 0xfe);
 	if (store_slot == 0) {
-		return 0;
+		return;
 	}
 	ai_CollectBuildingGoodsPlan(meister, prod_slot, craft_slot);
 
@@ -416,7 +420,7 @@ after:
 	if (st.avail == 0 || st.want == 0) {
 		ai_MeisterCollectTrans(meister);
 		ai_MeisterTrade(meister, craft_slot);
-		return 0;
+		return;
 	}
 
 	st.p0c = craft_slot;
@@ -437,7 +441,7 @@ after:
 	v = init_AllocateGebaeudeSceneSlot(*(char**) (meister + 0x16c));
 	p2 = *(char**) (0x104336c + v * 0x3dc);
 	if (p2 == 0) {
-		return 0;
+		return;
 	}
 	n = *(int*) (*(char**) (meister + 0x16c) + 0x71);
 	{
@@ -525,5 +529,5 @@ next_rec:
 	ai_RequestProductionGoods(craft_slot);
 	ai_MeisterCollectTrans(meister);
 	ai_MeisterTrade(meister, craft_slot);
-	return 0;
+	return;
 }

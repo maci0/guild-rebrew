@@ -3,6 +3,7 @@
 
 extern unsigned char g_slot_table[2];
 unsigned short __cdecl sim_FindAndMatchParents(unsigned int);
+short __cdecl gm_CreateCharacterEntity(int, int, int, int, char*, int, int, int);
 unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char*);
 int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
 
@@ -22,8 +23,7 @@ char* __cdecl sim_CreateCitizenFromFlags(unsigned char flags, int a2, int a3, in
 			*(char*)&((ENTITY_RECORD_VIEW*)g_slot_table)[i].stat_category = (char) a4;
 		}
 	} else {
-		i = ((int (__cdecl*)(int,int,int,int,int,int,int,int))0x507690)(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2)
-			& 0xffff;
+		i = gm_CreateCharacterEntity(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2) & 0xffff;
 	}
 	if (i == 0xffff) {
 		return 0;

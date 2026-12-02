@@ -1,12 +1,14 @@
 #ifdef REBREW_GOLD
 char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+char __cdecl fcn_0043b670(char*, void*);
+void __cdecl d3_ResetSkyDomeVertices(void*, int);
 /* ADDRESS: GOLD 0x0043b6e0 */
 void __cdecl d3_InvalidateSceneRenderCache(unsigned char a)
 {
     d3_VisitSceneObjectsUntilStopped(*(char**)0x5fb5b0, 0, 0x1ff,
-        (char (__cdecl*)(char*, void*))0x43b670, (void*)(unsigned int)a);
+        fcn_0043b670, (void*)(unsigned int)a);
     if (*(void**)0x633dd4 != 0) {
-        ((void (__cdecl*)(void*, int))0x45d680)(*(void**)0x633dd4, 0);
+        d3_ResetSkyDomeVertices(*(void**)0x633dd4, 0);
     }
     if (*(char**)0x633738 != 0) {
         (*(char**)0x633738)[0x1c70] |= 1;

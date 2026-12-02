@@ -33,10 +33,7 @@ int __cdecl d2_AddDisplayCounter(int a, int b)
 
 
 
-int __cdecl d2_AddWindowInputIcon(int x, int y, int a, int b, int c, int d)
-{
-	return 0;
-}
+
 
 int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx)
 {

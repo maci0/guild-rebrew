@@ -73,10 +73,13 @@ float __cdecl gm_RandomFloat01(void);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
+typedef struct Master47de Master47de;
+
 /* ADDRESS: GOLDTL 0x004813b0 */
 /* ADDRESS: GOLDDE 0x00470360 */
-void __cdecl ai_CalcMeisterDiebe(unsigned char* rec)
+void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 {
+	unsigned char* rec;
 	GOLDTL_Msg481 msg;
 	char text[0x400];
 	float factor;
@@ -98,6 +101,7 @@ void __cdecl ai_CalcMeisterDiebe(unsigned char* rec)
 	unsigned char* best;
 	unsigned char* handle;
 
+	rec = (unsigned char*) master;
 	handle = 0;
 	saved = (int) handle;
 	found = gm_QueryEntities(*(int*) (*(int*) (rec + 0x16c) + 0x5d), 2, 6, 0, 0x116);

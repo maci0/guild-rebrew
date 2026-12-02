@@ -134,11 +134,14 @@ char __cdecl dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
 
     effects[0] = 100;
     effects[20] = color;
-    while ((result = ((int (__stdcall*)(void*, void*, void*, void*, unsigned int, void*))
-        (*(void***)surface)[5])(surface, rect, 0, 0, 0x1000400, effects)) != 0) {
+    do {
+        result = ((int (__stdcall*)(void*, void*, void*, void*, unsigned int, void*))
+            (*(void***)surface)[5])(surface, rect, 0, 0, 0x1000400, effects);
+        if (result == 0)
+            return 1;
         if (result != (int)0x887601c2)
-            return 0;
+            break;
         ((int (__stdcall*)(void*))(*(void***)surface)[27])(surface);
-    }
-    return 1;
+    } while (1);
+    return 0;
 }

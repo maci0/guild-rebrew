@@ -69,8 +69,9 @@ void __cdecl gm_CalcEntityInventoryStats(int a, int* out);
 
 /* ADDRESS: GOLDTL 0x00485970 */
 /* ADDRESS: GOLDDE 0x00474920 */
-void __cdecl ai_CollectThiefGoodsResources(char* actor, int building, int skipSell)
+void __cdecl ai_CollectThiefGoodsResources(char* actor, char* buildingPtr, int skipSell)
 {
+	int building;
 	AI_THIEF_BUY_ENTRY* pa;
 	AI_THIEF_SELL_ENTRY* pb;
 	AI_THIEF_BUY_ENTRY ta;
@@ -96,6 +97,7 @@ void __cdecl ai_CollectThiefGoodsResources(char* actor, int building, int skipSe
 	float fa;
 	float fb;
 
+	building = (int) buildingPtr;
 	pa = (AI_THIEF_BUY_ENTRY*) 0x100b0c0;
 	pb = (AI_THIEF_SELL_ENTRY*) 0x100d0c0;
 	ai_ProductionGoodsCount = 0;

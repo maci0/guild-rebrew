@@ -92,12 +92,12 @@ int __cdecl d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int s
 	if (t != 0) {
 		source[0] = x;
 		source[1] = y;
-		source[2] = x + w;
 		source[3] = y + h;
+		source[2] = x + w;
 		destination[0] = sx;
 		destination[1] = sy;
-		destination[2] = sx + w;
 		destination[3] = sy + h;
+		destination[2] = sx + w;
 		surface = *(Target**) (src + 0x20);
 		surface->vtable->Blt(surface, destination, t, source, 0x1000000UL, 0);
 	}

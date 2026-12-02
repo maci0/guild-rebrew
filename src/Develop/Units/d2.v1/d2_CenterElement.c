@@ -26,9 +26,30 @@ extern int g_1040494;
 
 void __cdecl d2_PositionControl(int x, int y, int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+extern short g_00fb9072;
+void __cdecl d2_MoveElement(int x, int y, int slot);
+#endif
 /* ADDRESS: GOLDDE 0x0045ca10 */
+/* ADDRESS: GOLD 0x0046c1c0 */
 void __cdecl d2_CenterElement(int slot)
 {
+#if defined(REBREW_GOLD)
+	char* s;
+	char* r;
+
+	s = (char*) &g_00f8f080[slot];
+	if (*(int*) (s + 0x5c) != 0) {
+		r = *(char**) (s + 0x30);
+		if (r != 0) {
+			d2_MoveElement(*(short*) (r + 8) / 2 - *(short*) (s + 0x14) / 2 + *(short*) (r + 4),
+			    *(short*) (s + 0x12), slot);
+			return;
+		}
+		d2_MoveElement(g_00fb9072 / 2 - *(short*) (s + 0x14) / 2,
+		    *(short*) (s + 0x12), slot);
+	}
+#else
 	D2_CENTER_ELEMENT_SLOT* s;
 	D2_CENTER_PARENT_RECT* r;
 	int x;
@@ -46,4 +67,5 @@ void __cdecl d2_CenterElement(int slot)
 		}
 		d2_PositionControl(x, y, slot);
 	}
+#endif
 }

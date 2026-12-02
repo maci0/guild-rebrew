@@ -28,11 +28,8 @@ void __cdecl d2_PositionFormWindows(int groupIndex, int a1)
 	int id;
 	int t;
 
-	i = 0;
 	base = FORM_WINDOWS(groupIndex);
-	if (*(int*) (base + 0x184) <= 0)
-		return;
-	for (; i < *(int*) (base + 0x184); i++) {
+	for (i = 0; i < *(int*) (base + 0x184); i++) {
 		id = *(int*) (base + 4 + i * 4);
 		t = FORM_WINDOW_CONTROL(id);
 		if (!FORM_CONTROL_HAS_PARENT(t)) {

@@ -14,6 +14,18 @@ void __cdecl nt_LogWinsockError(int err);
 void __cdecl sprintf(char* buf, char* fmt, int a, int b);
 void __cdecl nt_RecordPacketStats(char* buf, int len, int flag);
 
+#if defined(REBREW_GOLDDE)
+#define NT_RECV_SYNC_COUNT (*(int*)0xa949a0)
+#define NT_RECV_FORMAT_SYNC ((char*)0x6239b8)
+#define NT_RECV_FORMAT_TYPE_0E ((char*)0x623978)
+#define NT_RECV_FORMAT_SEQUENCE ((char*)0x623930)
+#else
+#define NT_RECV_SYNC_COUNT (*(int*)0xaecde0)
+#define NT_RECV_FORMAT_SYNC ((char*)0x678ba0)
+#define NT_RECV_FORMAT_TYPE_0E ((char*)0x678b60)
+#define NT_RECV_FORMAT_SEQUENCE ((char*)0x678b18)
+#endif
+
 /* ADDRESS: GOLDTL 0x004210a0 */
 /* ADDRESS: GOLDDE 0x0041df70 */
 int __cdecl nt_Recv(void)
@@ -75,16 +87,16 @@ fail:
 	}
 	n = *(int*) (g_14cbca4 + 8);
 	if (n != g_14cbc84 + 1) {
-		if (n == *(int*) 0xaecde0) {
-			sprintf(buf, (char*) 0x678ba0, n, *(int*) 0xaecde0);
+		if (n == NT_RECV_SYNC_COUNT) {
+			sprintf(buf, NT_RECV_FORMAT_SYNC, n, NT_RECV_SYNC_COUNT);
 			goto purge;
 		}
 		if (*(unsigned char*) g_14cbca4 == ' ' &&
 		    *(unsigned char*) (g_14cbca4 + 0x10) == 0x0e) {
-			sprintf(buf, (char*) 0x678b60, n, g_14cbc84);
+			sprintf(buf, NT_RECV_FORMAT_TYPE_0E, n, g_14cbc84);
 			goto purge;
 		}
-		sprintf(buf, (char*) 0x678b18, n, g_14cbc84);
+		sprintf(buf, NT_RECV_FORMAT_SEQUENCE, n, g_14cbc84);
 	}
 	g_14cbc84 = n;
 purge:

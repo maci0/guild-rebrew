@@ -1,6 +1,38 @@
+typedef struct D2_SLIDER_WIN {
+	char pad0[0x4];
+	short x;
+	short y;
+	char pad8[0x1c - 0x8];
+	short count;
+	char pad1e[0x248 - 0x1e];
+	int base;
+	char pad24c[0x280 - 0x24c];
+	int active;
+	char pad284[0x3c4 - 0x284];
+} D2_SLIDER_WIN;
+
+void __cdecl ReportClientMessage(const char* msg);
+int __cdecl d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
+void __cdecl d2_AddWindowChild(int child, int win_id);
+
 /* ADDRESS: GOLD 0x0046a950 */
-int __cdecl d2_AddWindowSlider(void)
+int __cdecl d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+	D2_SLIDER_WIN* win;
+	int id;
+
+	if (win_id < 0 || win_id > 0x60) {
+		return -1;
+	}
+	win = &((D2_SLIDER_WIN*) 0x00f8f120)[win_id];
+	if (win->active == 0) {
+		return -1;
+	}
+	if (win->count >= 0x180) {
+		ReportClientMessage((const char*) 0x005fe7ac);
+		return -1;
+	}
+	id = d2_CreateValueGauge(win->x + x, win->y - win->base + y, a3, a4, a5, a6, a7);
+	d2_AddWindowChild(id, win_id);
+	return id;
 }

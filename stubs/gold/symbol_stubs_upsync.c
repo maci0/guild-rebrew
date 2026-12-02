@@ -210,10 +210,7 @@ int __cdecl ai_StartHandleGrave(void)
 	return 0;
 }
 
-void* __cdecl ai_UpdateEntityFeud(void* a)
-{
-	return (void*) 0;
-}
+
 
 void __cdecl amt_HandleOfficeAction(int a, int* b)
 {

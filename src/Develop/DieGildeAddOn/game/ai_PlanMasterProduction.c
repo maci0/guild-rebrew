@@ -37,14 +37,21 @@ typedef struct {
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x472430: addresses read from its body (D18) */
 #define ADDR_99EC10 0xffff25
 #define ADDR_100DC40 0xfb5760
+#elif defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#define ADDR_99EC10 0x91aaf0
+#define ADDR_100DC40 0xf895c0
 #else
 #define ADDR_99EC10 0x99ec10
 #define ADDR_100DC40 0x100dc40
 #endif
+typedef struct Master47de Master47de;
+
 /* ADDRESS: GOLDTL 0x00483480 */
 /* ADDRESS: GOLDDE 0x00472430 */
-void __cdecl ai_PlanMasterProduction(int entityRecord)
+void __cdecl ai_PlanMasterProduction(Master47de* master)
 {
+	int entityRecord;
 	void *rec1;
 	int i;
 	struct ARG {
@@ -66,6 +73,7 @@ void __cdecl ai_PlanMasterProduction(int entityRecord)
 	int gate;
 	short mode;
 
+	entityRecord = (int) master;
 	found = 0;
 	rec0 = (void *) gm_QueryEntities(*(int *) (*(int *) (entityRecord + 0x16c) + 0x5d), 2, 6, 0, 0xff);
 	if (rec0 == 0) {

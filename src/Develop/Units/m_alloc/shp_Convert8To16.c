@@ -7,8 +7,9 @@ void __cdecl shp_WriteFrameOffsets(int*, int*);
 extern char g_100eb80[];
 
 /* ADDRESS: GOLDTL 0x00479110 */
-int* __cdecl shp_Convert8To16(int* src, int unused, char* dest)
+int __cdecl shp_Convert8To16(char* raw)
 {
+	int* src;
 	unsigned short pal[256];
 	unsigned short work[0x480];
 	int offs[0x360];
@@ -23,6 +24,7 @@ int* __cdecl shp_Convert8To16(int* src, int unused, char* dest)
 	unsigned int j;
 	char flag;
 
+	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) == -1) {
 		ReportClientMessage((char*) 0x67da10);
 		return 0;
@@ -70,5 +72,5 @@ int* __cdecl shp_Convert8To16(int* src, int unused, char* dest)
 	*(int*) ((char*) res + 0x2a) = *(int*) res;
 	*(int*) res += *(unsigned short*) ((char*) res + 0xa) * 4;
 	shp_WriteFrameOffsets(offs, res);
-	return res;
+	return (int) res;
 }

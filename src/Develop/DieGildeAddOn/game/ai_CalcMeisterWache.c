@@ -30,10 +30,13 @@ int __cdecl gm_GetEntityRelation(unsigned short, unsigned short);
 char *__cdecl gm_SetupEntityQuery(char *);
 void *__cdecl gm_SearchTable67(int);
 
+typedef struct Master47de Master47de;
+
 /* ADDRESS: GOLDTL 0x00480330 */
 /* ADDRESS: GOLDDE 0x0046f2e0 */
-void __cdecl ai_CalcMeisterWache(char *meister)
+void __cdecl ai_CalcMeisterWache(Master47de* master)
 {
+	char *meister;
 	char msg[0xf8];
 	char buf[0x400];
 	char *bld;
@@ -53,6 +56,7 @@ void __cdecl ai_CalcMeisterWache(char *meister)
 	int seen;
 	int n;
 
+	meister = (char *) master;
 	res = gm_QueryEntities(*(int *) (*(int *) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x2a);
 	if (res != 0) {
 		ai_ProductionGoodsCount = 0;

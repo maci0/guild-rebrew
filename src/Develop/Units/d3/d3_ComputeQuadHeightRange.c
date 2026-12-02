@@ -10,30 +10,28 @@ int __cdecl d3_ComputeTriangleHeightRange(void* o, void* a, void* b, void* c, vo
 /* ADDRESS: GOLD 0x00412480 */
 int __cdecl d3_ComputeQuadHeightRange(void* obj, float* outA, float* outB, void* p4, void* p5, void* p6, void* p7)
 {
-    void* thirdPoint;
-    void* first;
-    void* object;
+    float min1;
+    float max1;
+    float min2;
+    float max2;
     int r1;
     int r2;
 
-    object = obj;
-    first = p4;
-    thirdPoint = p6;
-    r1 = d3_ComputeTriangleHeightRange(obj, &p6, &p5, p4, p5, thirdPoint);
-    r2 = d3_ComputeTriangleHeightRange(object, &p4, &obj, thirdPoint, p7, first);
+    r1 = d3_ComputeTriangleHeightRange(obj, &min1, &max1, p4, p5, p6);
+    r2 = d3_ComputeTriangleHeightRange(obj, &min2, &max2, p6, p7, p4);
     if (r1 != 0 && r2 != 0)
         return 1;
     if (r1 == 0) {
         if (r2 == 0) {
-            *outA = *(float*) &p6 < *(float*) &p4 ? *(float*) &p6 : *(float*) &p4;
-            *outB = *(float*) &p5 > *(float*) &obj ? *(float*) &p5 : *(float*) &obj;
+            *outA = min1 < min2 ? min1 : min2;
+            *outB = max1 > max2 ? max1 : max2;
             return 0;
         }
-        *outA = *(float*) &p6;
-        *outB = *(float*) &p5;
+        *outA = min1;
+        *outB = max1;
         return 0;
     }
-    *outA = *(float*) &p4;
-    *outB = *(float*) &obj;
+    *outA = min2;
+    *outB = max2;
     return 0;
 }

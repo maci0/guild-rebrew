@@ -18,17 +18,11 @@ extern pos14_7f4c00 gm_GameTime;
 #pragma pack()
 // SIZE 0xe
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49fa60: addresses read from its body (D18) */
-#define ADDR_79CCA0 0x79cca4
-#else
-#define ADDR_79CCA0 0x79cca0
-#endif
 /* ADDRESS: GOLDTL 0x004b1740 */
 /* ADDRESS: GOLDDE 0x0049fa60 */
 int __cdecl he_ScheduleSellObjektForPersons(void)
 {
 #if defined(REBREW_GOLDDE)
-#define gm_GameTime (*(pos14_7f4c00*) ADDR_79CCA0)
 #define HE_SELL_PERSON_START 0x79cd44
 #define HE_SELL_PERSON_END 0x802144
 #else
@@ -41,7 +35,14 @@ int __cdecl he_ScheduleSellObjektForPersons(void)
 	int i;
 	int id;
 
+#if defined(REBREW_GOLDDE)
+	*(int*) &stamp = *(int*) 0x79cca0;
+	*((int*) &stamp + 1) = *(int*) 0x79cca4;
+	*((int*) &stamp + 2) = *(int*) 0x79cca8;
+	*((short*) &stamp + 6) = *(short*) 0x79ccac;
+#else
 	stamp = *(GAME_TIMESTAMP*) &gm_GameTime;
+#endif
 	memset(msg, 0, sizeof(msg));
 	stamp.minute = 0;
 	i = 0;
@@ -64,7 +65,4 @@ int __cdecl he_ScheduleSellObjektForPersons(void)
 	return 1;
 #undef HE_SELL_PERSON_START
 #undef HE_SELL_PERSON_END
-#if defined(REBREW_GOLDDE)
-#undef gm_GameTime
-#endif
 }

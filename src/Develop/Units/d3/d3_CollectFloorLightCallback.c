@@ -1,7 +1,15 @@
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define D3_FLOOR_LIGHT_SCALE_BASE 0x633740
+#define D3_FLOOR_LIGHT_FLAG_OFFSET 0x211
+#define D3_FLOOR_LIGHT_FLAG_MASK 0x10
+#elif defined(REBREW_GOLDDE)
 #define D3_FLOOR_LIGHT_SCALE_BASE 0x661628
 #else
 #define D3_FLOOR_LIGHT_SCALE_BASE 0x6b8308
+#endif
+#if !defined(REBREW_GOLD)
+#define D3_FLOOR_LIGHT_FLAG_OFFSET 0x215
+#define D3_FLOOR_LIGHT_FLAG_MASK 4
 #endif
 
 #include <math.h>
@@ -17,11 +25,19 @@ typedef struct Scene {
 	int pad4;
 	char pad8[0x14];
 	unsigned char* data;
+#if defined(REBREW_GOLD)
+	char pad20[0x80]; /* Gold native 441757 reads the scale at +0xa0. */
+#else
 	char pad20[0x40];
+#endif
 	float f60;
 } Scene;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+#define g_6629c8 (*(const double*) 0x5eb8a8)
+#define g_6628cc (*(float*) 0x5eb7ac)
+#endif
 
 void __cdecl d3_TransformPoint(char* object, float* in, float* out);
 int __cdecl d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3,
@@ -29,6 +45,7 @@ int __cdecl d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int*
 
 /* ADDRESS: GOLDTL 0x0043ed30 */
 /* ADDRESS: GOLDDE 0x00437900 */
+/* ADDRESS: GOLD 0x00441660 */
 char __cdecl d3_CollectFloorLightCallback(char* node, LightIter* it)
 {
 	float pt[4];
@@ -51,7 +68,9 @@ char __cdecl d3_CollectFloorLightCallback(char* node, LightIter* it)
 	Scene* sc;
 
 	if (*(int*) (node + 0x218) == 7) {
-		if ((*(unsigned char*) (node + 0x215) & 4) != 0 && it->item == 0) {
+		/* Gold native 441676 tests byte +0x211, bit 0x10. */
+		if ((*(unsigned char*) (node + D3_FLOOR_LIGHT_FLAG_OFFSET)
+		    & D3_FLOOR_LIGHT_FLAG_MASK) != 0 && it->item == 0) {
 			it->item = node;
 		}
 		return 1;

@@ -12,12 +12,13 @@ int __cdecl atoi(void*);
 typedef struct Parts {
 	char a;
 	char b;
+	short year;
 } Parts;
 
 /*
  * Native frame is 0x17f8, but bytes -0x24..-0x1d are never read, written or
  * addressed by any instruction and no spill, fill or copy window lands there.
- * With evidenced locals only the frame is 0x17f4, so the 8-byte gap is
+ * With evidenced locals only the frame is 0x17f0, so the 8-byte gap is
  * unreachable from C without inventing dead members; it is left unreproduced.
  */
 
@@ -102,7 +103,6 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 #endif
 	char buf[0x17d0];
 	Parts parts;
-	short c;
 	int mode;
 	unsigned char tmp[0x10];
 	char* src;
@@ -110,6 +110,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 
 #define a parts.a
 #define b parts.b
+#define c parts.year
 
 	mode = 0;
 	do {
@@ -239,6 +240,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 #undef HST_DATE_FORMAT_MONTH
 #undef HST_DATE_FORMAT_DAY
 #undef HST_DATE_CACHE_ADDRESS
+#undef c
 #if defined(REBREW_GOLDDE)
 #undef g_1052de0
 #undef hst_HistoryTextBase

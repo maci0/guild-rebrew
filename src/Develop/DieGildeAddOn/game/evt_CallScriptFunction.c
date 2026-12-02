@@ -15,10 +15,14 @@ char* __cdecl strcpy(char* a0, const char* a1);
 #define ADDR_679608 0x624310
 #define ADDR_6795D0 0x6242d8
 #define ADDR_679610 0x624318
+#define ADDR_14CB540 0x14704c0
+#define ADDR_6795C0 0x6242c8
 #else
 #define ADDR_679608 0x679608
 #define ADDR_6795D0 0x6795d0
 #define ADDR_679610 0x679610
+#define ADDR_14CB540 0x14cb540
+#define ADDR_6795C0 0x6795c0
 #endif
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDE 0x00422da0 */
@@ -47,7 +51,7 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	}
 	argp = &argCount;
 	kinds = (int*) (obj + 0x28);
-	text = (char*) 0x14cb540;
+	text = (char*) ADDR_14CB540;
 	for (i = 0; i < *(char*) (obj + 0x24); i++) {
 		kind = *kinds;
 		if (kind == 6) {
@@ -66,7 +70,7 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	evt_EnterFunction((int) scriptCtx, obj);
 	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | 1;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
-	sprintf((char*) &evt_ScriptErrorLog[g_6b7eb0 * 0x21 + 1], (char*) 0x6795c0, scriptCtx);
+	sprintf((char*) &evt_ScriptErrorLog[g_6b7eb0 * 0x21 + 1], (char*) ADDR_6795C0, scriptCtx);
 	evt_ScriptErrorLog[g_6b7eb0 * 0x21] = 0;
 	g_6b7eb0 = g_6b7eb0 + 1;
 	if (g_6b7eb0 > 0x1e) {

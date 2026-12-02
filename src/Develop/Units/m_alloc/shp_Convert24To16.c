@@ -4,8 +4,9 @@ int __cdecl d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned ch
 void __cdecl shp_WriteFrameOffsets(int*, int*);
 
 /* ADDRESS: GOLDTL 0x00479330 */
-int* __cdecl shp_Convert24To16(int* src)
+int __cdecl shp_Convert24To16(char* raw)
 {
+	int* src;
 	int* in;
 	char* out;
 	int j;
@@ -18,6 +19,7 @@ int* __cdecl shp_Convert24To16(int* src)
 	char* s;
 	int size;
 
+	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) != -1) {
 		size = *(int*) src - *(int*) ((char*) src + 0x2e);
 		res = m_alloc(size, (char*) 0x67d9fc);
@@ -68,7 +70,7 @@ int* __cdecl shp_Convert24To16(int* src)
 		*(int*) ((char*) res + 0x2a) = *(int*) res;
 		*(int*) res += *(unsigned short*) ((char*) res + 0xa) * 4;
 		shp_WriteFrameOffsets(offs, res);
-		return res;
+		return (int) res;
 	}
 	size = *(int*) src - *(int*) ((char*) src + 0x2e);
 	res = m_alloc(size, (char*) 0x67d9fc);
@@ -106,5 +108,5 @@ int* __cdecl shp_Convert24To16(int* src)
 		} while (j < *(unsigned short*) ((char*) src + 0xa));
 	}
 	*(int*) ((char*) res + 0x2a) = 0;
-	return res;
+	return (int) res;
 }
