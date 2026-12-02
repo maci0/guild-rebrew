@@ -4922,6 +4922,7 @@ int __cdecl cm_ExAllocThemaPredigt(char* x, char* out)
 /* Chain handler: no-op stub that always returns 0. */
 
 #if !defined(REBREW_SERVERDE)
+/* ADDRESS: SERVER 0x1000f3a0 */
 int __cdecl cm_ChainNoop(void)
 {
 	return 0;
