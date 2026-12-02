@@ -1294,8 +1294,17 @@ int __cdecl srv_LoadBuf(void)
 	unsigned int status;
 	unsigned char admin_flags;
 
+#if defined(REBREW_SERVERDE)
+	/* The German build indexes the connection table by slot number. */
+#define LB_SLOT(off) (g_connections + i * 0x264264 + (off))
+	for (i = 0; i < 8; i++) {
+		conn = (unsigned int*) LB_SLOT(0);
+		if ((*LB_SLOT(0) & 1) != 0) {
+#else
+#define LB_SLOT(off) ((unsigned char*) conn + (off))
 	for (i = 0, conn = (unsigned int*) g_connections; (int) conn < (int) (g_connections + 8 * 0x264264); conn = (unsigned int*) ((char*) conn + 0x264264), i++) {
 		if ((*(unsigned char*) conn & 1) != 0) {
+#endif
 			do {
 				ret = srv_ReceivePacketHeader(conn);
 				if (ret == -1) {
@@ -1314,12 +1323,23 @@ int __cdecl srv_LoadBuf(void)
 					 * of the [ebp+0x2c] store, so it stays after it without
 					 * `volatile`. A volatile read also orders the pushes behind
 					 * it, which kept `push eax` out of cycle 0. */
-					pkt = (unsigned char*) conn + 0x18;
+					pkt = LB_SLOT(0x18);
 					if (*pkt == 3) {
-						status = conn[1];
+#if defined(REBREW_SERVERDE)
+						header = conn;
+						*(unsigned int*) LB_SLOT(0x2c) = *(unsigned int*) LB_SLOT(4);
+						if (status & 0x400) {
+							*(unsigned int*) LB_SLOT(0x30) = 1;
+						}
+						else {
+							*(unsigned int*) LB_SLOT(0x30) = 2;
+						}
+#else
+						status = *(unsigned int*) LB_SLOT(4);
 						header = (unsigned int*) (pkt - 0x18);
-						conn[0xb] = status;
+						*(unsigned int*) LB_SLOT(0x2c) = status;
 						conn[0xc] = (*header & 0x400) ? 1 : 2;
+#endif
 						if (srv_PutConnSCommand(header, pkt) == -1) {
 							return -1;
 						}
@@ -1333,8 +1353,8 @@ int __cdecl srv_LoadBuf(void)
 				}
 				if (status & 0x200) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5df, "LOBBY mode", 1);
-					if (*(unsigned char*) (conn + 6) == 0x5f) {
-						if (lb_ExLobbyServerCommand(conn, (int) ((unsigned char*) conn + 0x18)) == -1) {
+					if (*LB_SLOT(0x18) == 0x5f) {
+						if (lb_ExLobbyServerCommand(conn, (int) LB_SLOT(0x18)) == -1) {
 							return -1;
 						}
 						sprintf(logbuf_lo, "status after lb_ExLobbyServerCommand: %i", *conn);
@@ -1346,9 +1366,9 @@ int __cdecl srv_LoadBuf(void)
 					goto done_inner;
 				}
 				if (status & 8) {
-					if (*(unsigned char*) (conn + 6) == 8) {
+					if (*LB_SLOT(0x18) == 8) {
 						unsigned int total;
-						total = conn[10];
+						total = *(unsigned int*) LB_SLOT(0x28);
 						/* Both stores plain and issued before the memset: that is
 						 * what lets msvc6 sink the rep stosd below the two pushes
 						 * the way the original does. Making either store volatile,
@@ -1359,7 +1379,7 @@ int __cdecl srv_LoadBuf(void)
 						memset(g_download_slots, 0xff, 32);
 						g_download_buffer = (unsigned int) m_alloc(total, "srv_LoadBuf");
 					}
-					else if (*(unsigned char*) (conn + 6) == 9) {
+					else if (*LB_SLOT(0x18) == 9) {
 						unsigned int rec;
 						unsigned int buf;
 						/* Both addends in plain locals, received first: the two
@@ -1371,7 +1391,7 @@ int __cdecl srv_LoadBuf(void)
 						 * and emit `add edi,ecx`. */
 						rec = srv_DownloadReceivedBytes;
 						buf = g_download_buffer;
-						memcpy((void*) (buf + rec), conn + 10, 0x80);
+						memcpy((void*) (buf + rec), LB_SLOT(0x28), 0x80);
 						srv_DownloadReceivedBytes = srv_DownloadReceivedBytes + 0x80;
 					}
 					if (srv_DownloadReceivedBytes >= g_download_total_size) {
@@ -1395,15 +1415,15 @@ int __cdecl srv_LoadBuf(void)
 				 * srv_QueueCommandForProcessing prefix, so each arm keeps the
 				 * original's own `mov [ebp+0x1b],bl` / `lea` / `push` / `call`. */
 				if (status & 0x10) {
-					*((unsigned char*) conn + 0x1b) = (unsigned char) i;
-					if (srv_QueueCommandForProcessing(conn, (unsigned char*) (conn + 6)) != 0) {
+					*LB_SLOT(0x1b) = (unsigned char) i;
+					if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
 						return -1;
 					}
 					status = *conn & 0xffffff6f;
 					goto set_status;
 				}
-				*((unsigned char*) conn + 0x1b) = (unsigned char) i;
-				if (srv_QueueCommandForProcessing(conn, (unsigned char*) (conn + 6)) != 0) {
+				*LB_SLOT(0x1b) = (unsigned char) i;
+				if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
 					return -1;
 				}
 				status = *conn & 0xffffff7f;
@@ -1411,7 +1431,9 @@ int __cdecl srv_LoadBuf(void)
 				*conn = status;
 			done_inner:;
 			} while ((*(unsigned char*) conn & 1) != 0);
-			if (ret == -1) {
+			/* Compared unsigned: with `ret == -1` the Processor Pack optimizer folds this
+			 * check away, while the German server keeps it (0x10009eea). */
+			if ((unsigned int) ret == 0xffffffff) {
 				return -1;
 			}
 		}
@@ -1435,6 +1457,7 @@ int __cdecl srv_LoadBuf(void)
 	}
 done:
 	return 0;
+#undef LB_SLOT
 }
 
 void __cdecl list_unlink_relink(char* ctx, char* node);
@@ -1617,10 +1640,20 @@ int __cdecl cm_ProcessCommandQueue(void* a)
 	int ok;
 	unsigned char type;
 	unsigned char t2;
+#if defined(REBREW_SERVERDE)
+	int tab_slot;
+#endif
 
 	(void) a;
+#if defined(REBREW_SERVERDE)
+	/* The German build indexes the per-slot queue tables by slot number. */
+#define PQ_TAB(off) ((char*) g_connections + tab_slot * 0x264264 + 0x2641f0 + (off))
+	for (tab_slot = 0; tab_slot < 8; tab_slot++) {
+#else
+#define PQ_TAB(off) (tab + (off))
 	for (tab = (char*) g_connections + 0x2641f0; (int) tab < (int) g_connections + 0x1585510; tab += 0x264264) {
-		pkt = *(char**) tab;
+#endif
+		pkt = *(char**) PQ_TAB(0);
 		held = 0;
 		while (pkt != 0) {
 			next = *(char**) (pkt + 0x95);
@@ -1647,15 +1680,15 @@ int __cdecl cm_ProcessCommandQueue(void* a)
 				goto advance;
 			}
 			/* Unlink pkt from the incoming queue head and push it onto the freelist. */
-			if (pkt == *(char**) tab) {
-				*(char**) tab = next;
+			if (pkt == *(char**) PQ_TAB(0)) {
+				*(char**) PQ_TAB(0) = next;
 			} else {
 				*(char**) (*(char**) (pkt + 0x91) + 0x95) = *nextp;
 				*(char**) (*nextp + 0x91) = *(char**) (pkt + 0x91);
 			}
 			*(char**) (pkt + 0x91) = 0;
-			*nextp = *(char**) (tab + 8);
-			*(char**) (tab + 8) = pkt;
+			*nextp = *(char**) PQ_TAB(8);
+			*(char**) PQ_TAB(8) = pkt;
 
 			t2 = *(unsigned char*) pkt;
 			if (t2 < 0x6a) {
@@ -1709,6 +1742,7 @@ int __cdecl cm_ProcessCommandQueue(void* a)
 		}
 	}
 	return 0;
+#undef PQ_TAB
 }
 
 

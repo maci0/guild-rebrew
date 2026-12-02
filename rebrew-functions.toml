@@ -370713,11 +370713,11 @@ changed_at = "2026-12-01T11:29:18.433366+00:00"
 updated_by = "verify"
 ["SERVER.0x1000a570"]
 size = 750
-status = "EXACT"
+status = "RELOC"
 note = "Iterates over g_player_slots. If a slot is connected, loops calling ReceivePacketHeader to ingest stream data into the receive_buffer. Once a full CommandPacket is received, validates and queues it onto the incoming_cmd_queue via QueueCommandForProcessing. It also handles commands for bulk transfer (0x08, 0x09)."
 analysis = "Iterates over g_player_slots. If a slot is connected, loops calling ReceivePacketHeader to ingest stream data into the receive_buffer. Once a full CommandPacket is received, validates and queues it onto the incoming_cmd_queue via QueueCommandForProcessing. It also handles commands for bulk transfer (0x08, 0x09)."
-updated_by = "verify"
-updated_at = "2026-12-01T11:29:18+00:00"
+updated_by = "test"
+updated_at = "2026-12-02T02:37:47+00:00"
 file = "src/Develop/DieGildeAddOnServer/server.c"
 symbol = "_srv_LoadBuf"
 kind = "FUNCTION"
@@ -370725,28 +370725,26 @@ name = "srv_LoadBuf"
 similarity = 91.5929203539823
 
 ["SERVER.0x1000a570".verification]
-source_hash = "e571be719cdcfabdb73bda6934330d49bdc7800590468007619c4c4c6e346340"
+source_hash = "308580dd05922d62abecb669b100f32146dd642505ce7a9e320df9ee5d52f809"
 reference_hash = "8e48bcd60dd23107ea5f2e1c00448df813524049e98fd35028651b1039d4eba4"
 reference_size = "750"
 headers_hash = "f91e4f110a0e466514cd2a991c65ba4153c2e7bbc4ebb7ce03d6f44ed6aad45a"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000a570"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-linked_image = "build/server.dll"
-linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
-input_hash = "d670739f84b1bafc99b87cf047cc5a49551c38f2ed6702f095385f4f26adb555"
+input_hash = "a88ed5a5db59829a32db220430a72978691d67c17fac9cfaf2eb6e8ecd619dcd"
 aligned_pairs = 207
 target_instructions = 226
 candidate_instructions = 226
 hunks = 17
 similarity = 91.5929203539823
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-01T12:37:04+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T02:41:46+00:00"
 
 [["SERVER.0x1000a570".status_history]]
 old_status = "RELOC"
@@ -371791,6 +371789,12 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-01T11:29:18.448147+00:00"
 updated_by = "verify"
+
+[["SERVER.0x1000a570".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-02T02:37:47.603329+00:00"
+updated_by = "test"
 ["SERVER.0x1000a860"]
 size = 131
 status = "EXACT"
@@ -375125,11 +375129,11 @@ measured_at = "2026-12-01T12:37:04+00:00"
 
 ["SERVER.0x1000aac0"]
 size = 639
-status = "EXACT"
+status = "RELOC"
 note = "Master Command Router. Iterates over every slot's incoming_cmd_queue. Evaluates commands via g_command_handlers. Upon validation, pushes valid commands to the sender's outgoing queue (to acknowledge) and broadcasts them to all other connected players' outgoing queues. Recognizes 0x05/0x06 to batch list and pass to ahm_ProcessEntityChain."
 analysis = "Master Command Router. Iterates over every slot's incoming_cmd_queue. Evaluates commands via g_command_handlers. Upon validation, pushes valid commands to the sender's outgoing queue (to acknowledge) and broadcasts them to all other connected players' outgoing queues. Recognizes 0x05/0x06 to batch list and pass to ahm_ProcessEntityChain."
-updated_by = "verify"
-updated_at = "2026-12-01T11:29:18+00:00"
+updated_by = "test"
+updated_at = "2026-12-02T02:43:41+00:00"
 file = "src/Develop/DieGildeAddOnServer/server.c"
 symbol = "_cm_ProcessCommandQueue"
 kind = "FUNCTION"
@@ -375137,28 +375141,26 @@ name = "cm_ProcessCommandQueue"
 similarity = 94.6341463414634
 
 ["SERVER.0x1000aac0".verification]
-source_hash = "e571be719cdcfabdb73bda6934330d49bdc7800590468007619c4c4c6e346340"
+source_hash = "19dfe5e3f90dde07d9664f816b2eb7cdbf428d66ddcb62d52d806017493e9674"
 reference_hash = "adf2c37a043704f06838f95c704d66702762d707d86f8d946f175f9d37344c79"
 reference_size = "639"
 headers_hash = "f91e4f110a0e466514cd2a991c65ba4153c2e7bbc4ebb7ce03d6f44ed6aad45a"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000aac0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-linked_image = "build/server.dll"
-linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
-input_hash = "636fcc60a3bc5c3eba92cf3b43a017805811cac919664ec73ff98b434491fb4e"
+input_hash = "49e3a17610511dc467a536e568e766e91bcbfa3e541080fd453502f55e90d820"
 aligned_pairs = 194
 target_instructions = 205
 candidate_instructions = 205
 hunks = 10
 similarity = 94.6341463414634
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-01T12:37:04+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T02:43:41+00:00"
 
 [["SERVER.0x1000aac0".status_history]]
 old_status = "RELOC"
@@ -376203,6 +376205,12 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-01T11:29:18.549975+00:00"
 updated_by = "verify"
+
+[["SERVER.0x1000aac0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-02T02:43:41.712751+00:00"
+updated_by = "test"
 ["SERVER.0x1000ad40"]
 size = 758
 status = "EXACT"
@@ -379516,9 +379524,9 @@ changed_at = "2026-12-01T11:29:18.610892+00:00"
 updated_by = "verify"
 ["SERVER.0x1000b290"]
 size = 425
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-01T11:29:18+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-02T02:46:10+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ValidateAndAssignOffice"
 kind = "FUNCTION"
@@ -379526,28 +379534,26 @@ name = "amt_ValidateAndAssignOffice"
 similarity = 83.46456692913385
 
 ["SERVER.0x1000b290".verification]
-source_hash = "44d8a51f03f48838e8beb54430f1734d9df1f94893a05373fff3993f8c19704d"
+source_hash = "c8c7c3d22cf335ae81846ebbcbb73588ef5c6c7c6893ed32d598b3839ab909fc"
 reference_hash = "7c30cc3359eee9958a0c9e7b372eec275ff05f25d1ecfb368cf67475abd419ca"
 reference_size = "425"
 headers_hash = "98ac9605754a2be3ffa89f1c5ed44397d8381b63fa110d8f72d2bee6419af724"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b290"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-linked_image = "build/server.dll"
-linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
-input_hash = "2781d233a2f2d1cc4cf93adae692e8d4747c0cf4f8b9a8687dac29f16ebbef43"
+input_hash = "99334fffa09ce5bb9254d4089b855386907418165c5c57f57e3abc8cadf3be9a"
 aligned_pairs = 106
 target_instructions = 127
 candidate_instructions = 127
 hunks = 20
 similarity = 83.46456692913385
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-01T12:37:04+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T02:46:10+00:00"
 
 [["SERVER.0x1000b290".status_history]]
 old_status = "RELOC"
@@ -380580,6 +380586,12 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-01T11:29:18.646793+00:00"
 updated_by = "verify"
+
+[["SERVER.0x1000b290".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-02T02:46:10.730546+00:00"
+updated_by = "test"
 ["SERVER.0x1000b440"]
 size = 133
 status = "EXACT"
@@ -1019057,7 +1019069,7 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:53:32+00:00"
 
 ["SERVERDE.0x1000a6c0".verification]
-source_hash = "44d8a51f03f48838e8beb54430f1734d9df1f94893a05373fff3993f8c19704d"
+source_hash = "c8c7c3d22cf335ae81846ebbcbb73588ef5c6c7c6893ed32d598b3839ab909fc"
 reference_hash = "f56285c1e15ad90b37c8f2bd417fdd9df71cc49fd146e6a7bca0f5726d48a50f"
 reference_size = "425"
 headers_hash = "1104ed40597907674d4bb5acb596e898e85c812442e1a070c5a18689484f91db"
@@ -1019068,15 +1019080,15 @@ module = "SERVERDE"
 va = "0x1000a6c0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "c48b5214a202c7fc187babdc646d63393cf0075f58de8f261a5eb46bc773d186"
+input_hash = "48b3e0bc6913f66a69fefc18926dd26c3f60451adaaa42854679d74cd6a1d24a"
 aligned_pairs = 87
 target_instructions = 127
 candidate_instructions = 124
 hunks = 27
 similarity = 69.32270916334662
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-02T02:13:56+00:00"
+writer = "test"
+measured_at = "2026-12-02T02:47:30+00:00"
 ["SERVERDE.0x1000a870"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_ValidateCommand"
@@ -1028986,13 +1028998,13 @@ name = "cm_ProcessCommandQueue"
 kind = "FUNCTION"
 symbol = "_cm_ProcessCommandQueue"
 size = 528
-updated_by = "verify"
-updated_at = "2026-12-01T11:12:12+00:00"
-status = "SIZE_MISMATCH"
-similarity = 92.7710843373494
+updated_by = "test"
+updated_at = "2026-12-02T02:43:15+00:00"
+status = "RELOC"
+similarity = 96.3855421686747
 
 ["SERVERDE.0x1000a1b0".verification]
-source_hash = "e571be719cdcfabdb73bda6934330d49bdc7800590468007619c4c4c6e346340"
+source_hash = "19dfe5e3f90dde07d9664f816b2eb7cdbf428d66ddcb62d52d806017493e9674"
 reference_hash = "68ab8df1d4cbe87d3cc60f1a5e5a076bb717c6a53618bd7c6fcdf844c3a91be6"
 reference_size = "528"
 headers_hash = "fe96eeca80970f75ca983ce55bb4a605e11194d7d818457f2af2ebfb0347c3b4"
@@ -1029003,16 +1029015,21 @@ module = "SERVERDE"
 va = "0x1000a1b0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "6edd496460272640f2423c68ca6d4e8bf51ab075e3e094356c2dff561c509f62"
-aligned_pairs = 154
+input_hash = "77687a58897fb7a892899b6502b19b4150edf445818bc5c14928458e1d7a3e73"
+aligned_pairs = 160
 target_instructions = 166
 candidate_instructions = 166
-hunks = 10
-similarity = 92.7710843373494
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-02T02:13:56+00:00"
+hunks = 4
+similarity = 96.3855421686747
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T02:43:15+00:00"
 
+[["SERVERDE.0x1000a1b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-02T02:43:15.497168+00:00"
+updated_by = "test"
 ["GOLDDE.0x00510750"]
 file = "src/Develop/DieGildeAddOn/game/d2_LoadBuildingGroundplan.c"
 name = "d2_LoadBuildingGroundplan"
@@ -1031809,4 +1031826,30 @@ file = "src/Develop/DieGildeAddOnServer/server.c"
 name = "srv_LoadBuf"
 kind = "FUNCTION"
 symbol = "_srv_LoadBuf"
-size = 720
+size = 717
+updated_by = "test"
+updated_at = "2026-12-02T02:41:33+00:00"
+status = "RELOC"
+similarity = 85.5072463768116
+
+["SERVERDE.0x10009ca0".verification]
+source_hash = "308580dd05922d62abecb669b100f32146dd642505ce7a9e320df9ee5d52f809"
+reference_hash = "abf44b8f50d04c8a903166c979149666eef2a1e2d625a59a2272727c90841e56"
+reference_size = "717"
+headers_hash = "fe96eeca80970f75ca983ce55bb4a605e11194d7d818457f2af2ebfb0347c3b4"
+compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x10009ca0"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
+input_hash = "adea76db036ef36f311158179a39ac7fb8fab998f6c152b929d9e861e7899179"
+aligned_pairs = 177
+target_instructions = 207
+candidate_instructions = 207
+hunks = 25
+similarity = 85.5072463768116
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T02:41:33+00:00"
