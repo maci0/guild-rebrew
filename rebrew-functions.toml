@@ -1019423,12 +1019423,12 @@ symbol = "_ahm_ClampFloatValue"
 size = 91
 blocker = "German twin of the shared SERVER 0x1000c3c0 definition does not reproduce the German bytes (rebrew test STUB: STUB: 48 byte diffs). German variant not reconstructed yet."
 status = "SIZE_MISMATCH"
-similarity = 64.28571428571429
+similarity = 87.5
 updated_by = "test"
-updated_at = "2026-12-02T03:09:52+00:00"
+updated_at = "2026-12-02T03:21:34+00:00"
 
 ["SERVERDE.0x1000b680".verification]
-source_hash = "3ca35920096a1bab89a4856da27f84def37a03a78330d07942e5ec6afe4e8755"
+source_hash = "abaabbe8630e8717c101d4a1391cb15d0a809715883b27afffbe53f77d163875"
 reference_hash = "d5e009f8a2bb8ca2eafdcc219b9bb0759e8c199d79502b9c67291c0658dc7fbb"
 reference_size = "91"
 headers_hash = "03ee9c9f82377a72f706d6d00bbb7f577b3c505e20b1929ce6390d1d395f5d67"
@@ -1019439,15 +1019439,15 @@ module = "SERVERDE"
 va = "0x1000b680"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "139cc61da8c8417969636460010643ba099f67db4f98fcc4cb2889e5cc7c1e8e"
-aligned_pairs = 18
+input_hash = "202f291925a45c44abcd478f494df27bebf32ae78eda85e2db1d9f60f4c0031a"
+aligned_pairs = 21
 target_instructions = 26
-candidate_instructions = 30
-hunks = 4
-similarity = 64.28571428571429
+candidate_instructions = 22
+hunks = 1
+similarity = 87.5
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-02T03:09:52+00:00"
+measured_at = "2026-12-02T03:21:34+00:00"
 
 [["SERVERDE.0x1000b680".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1019471,6 +1019471,18 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-02T03:09:42.246305+00:00"
+updated_by = "test"
+
+[["SERVERDE.0x1000b680".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-02T03:21:14.049732+00:00"
+updated_by = "test"
+
+[["SERVERDE.0x1000b680".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-02T03:21:34.174822+00:00"
 updated_by = "test"
 ["SERVERDE.0x1000b6e0"]
 file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
@@ -1030392,13 +1030404,13 @@ name = "cm_ExModifyStat"
 kind = "FUNCTION"
 symbol = "_cm_ExModifyStat"
 size = 161
-updated_by = "verify"
-updated_at = "2026-12-01T14:05:33+00:00"
-status = "SIZE_MISMATCH"
-similarity = 91.22807017543859
+updated_by = "test"
+updated_at = "2026-12-02T03:20:30+00:00"
+status = "NEAR_MATCHING"
+similarity = 94.73684210526315
 
 ["SERVERDE.0x1000eec0".verification]
-source_hash = "0a5ad224acc53fb8cef01361257a7e493a8b33a6bf972fbb863ec613cab8f27e"
+source_hash = "9f11dc7f1f34b54482cb7a15929ddf7c3f26d82d7afe9bfbf01c9b336544918f"
 reference_hash = "eb4861a654f5f0d47c1968a3947d81b87c074c8f6c136a7a9259dec5786c4748"
 reference_size = "161"
 headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
@@ -1030409,16 +1030421,21 @@ module = "SERVERDE"
 va = "0x1000eec0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "ae9e7b75da82d486df685fc1e4fc2733a233e3b59f79210afa77c3b7c628ba29"
-aligned_pairs = 52
+input_hash = "14a7d73e1cc2700f322b844d16dbeebadaa53478b5a1ba4c8b2cbeca545b000e"
+aligned_pairs = 54
 target_instructions = 57
 candidate_instructions = 57
-hunks = 3
-similarity = 91.22807017543859
-status = "SIZE_MISMATCH"
+hunks = 2
+similarity = 94.73684210526315
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-02T03:11:38+00:00"
+measured_at = "2026-12-02T03:20:30+00:00"
 
+[["SERVERDE.0x1000eec0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-02T03:20:30.423416+00:00"
+updated_by = "test"
 ["SERVERDE.0x1000ef70"]
 size = 275
 file = "src/Develop/DieGildeAddOn/command/command.c"

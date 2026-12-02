@@ -6039,7 +6039,12 @@ int __cdecl cm_ExModifyStat(int* cmd)
 		return 1;
 	}
 	if (!((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) < g_color_scale)) goto retest;
+#if defined(REBREW_SERVERDE)
+	/* `>` rather than `!(<=)`: the German compare is `and eax,0x4100` (NaN reaches use_min). */
+	if ((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) > g_const_0_0) goto retest;
+#else
 	if (!((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) <= g_const_0_0)) goto retest;
+#endif
 	goto use_min;
 retest:
 	new_stat_value = (float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record));
