@@ -38,6 +38,11 @@ extern unsigned long d3_LastReleaseRefCount;
 
 #pragma optimize("y", off)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x436740: addresses read from its body (D18) */
+#define ADDR_67A748 0x625328
+#else
+#define ADDR_67A748 0x67a748
+#endif
 /* ADDRESS: GOLDTL 0x0043db70 */
 /* ADDRESS: GOLDDE 0x00436740 */
 void __cdecl PrepareFloorWater(char* e)
@@ -225,7 +230,7 @@ void __cdecl PrepareFloorWater(char* e)
 		} while (v13 < *(int*) e);
 	}
 
-	v7 = (char*) m_alloc(*(int*) e * *(int*) e, (char*) 0x67a748);
+	v7 = (char*) m_alloc(*(int*) e * *(int*) e, (char*) ADDR_67A748);
 	memset(v7, 0xff, *(int*) e * *(int*) e);
 	v13 = 0;
 	do {

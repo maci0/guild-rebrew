@@ -98,6 +98,11 @@ typedef struct BGF_OBJ {
 BGF_OBJ* __cdecl d3_LoadFastChunk(char*, char*, char*, int, int);
 
 #pragma optimize("y", off)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x441920: addresses read from its body (D18) */
+#define ADDR_67AF00 0x625970
+#else
+#define ADDR_67AF00 0x67af00
+#endif
 /* ADDRESS: GOLDTL 0x0044b480 */
 /* ADDRESS: GOLDDE 0x00441920 */
 BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
@@ -149,7 +154,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	res = 0;
 	strcpy(buf, name);
 	_strupr(buf);
-	if (!strstr(buf, (char*) 0x67af00)) {
+	if (!strstr(buf, (char*) ADDR_67AF00)) {
 		goto done;
 	}
 	ok = d3_CheckVfsHeaderFlag(buf);

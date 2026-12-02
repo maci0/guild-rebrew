@@ -33,6 +33,13 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_ModifyHealth(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a3550: addresses read from its body (D18) */
+#define ADDR_6AC514 0x656080
+#define ADDR_6811B0 0x68ffec
+#else
+#define ADDR_6AC514 0x6ac514
+#define ADDR_6811B0 0x6811b0
+#endif
 /* ADDRESS: GOLDTL 0x005c1110 */
 /* ADDRESS: GOLDDE 0x005a3550 */
 int __cdecl d2_RunSchwarzesBrettDialog(void)
@@ -60,7 +67,7 @@ int __cdecl d2_RunSchwarzesBrettDialog(void)
 	b[2] = -1;
 	b[3] = -1;
 	t = (unsigned int) gm_GameTicks;
-	h = d2_LoadForm(0, 0, (char*) 0x6ac514);
+	h = d2_LoadForm(0, 0, (char*) ADDR_6AC514);
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
@@ -90,11 +97,11 @@ int __cdecl d2_RunSchwarzesBrettDialog(void)
 						p = gm_LookupEntityRecordById(ent->fbc);
 						if (p != 0) {
 							d2_SetForm(h, i - 1);
-							io_AppendText((char*) (0x6811b0));
+							io_AppendText((char*) (ADDR_6811B0));
 							io_AppendText((char*) (0x1913), 0x1916 + (int) ent->fc1,
 							    (int) *p);
 							d2_SetForm(h, i);
-							io_AppendText((char*) (0x6811b0));
+							io_AppendText((char*) (ADDR_6811B0));
 							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i,
 							    io_AppendText((char*) (0x1914), 2));
 							*(int*) ((char*) b + k) = ent->f4;
@@ -113,7 +120,7 @@ int __cdecl d2_RunSchwarzesBrettDialog(void)
 				j = n * 2 - 1;
 				do {
 					d2_SetForm(h, j);
-					io_AppendText((char*) (0x6811b0));
+					io_AppendText((char*) (ADDR_6811B0));
 					d2_SetSlotVisibility(*(int*) ((char*) &d2_WindowElementIdView
 					    + 0x3cc * *q), 0);
 					j += 2; q += 2;

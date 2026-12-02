@@ -1,5 +1,10 @@
 int __cdecl FindStraftatIndexById(int key);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e1fa0: addresses read from its body (D18) */
+#define ADDR_9A3800 0x94b8c0
+#else
+#define ADDR_9A3800 0x9a3800
+#endif
 /* ADDRESS: GOLDTL 0x004f61c0 */
 /* ADDRESS: GOLDDE 0x004e1fa0 */
 int __cdecl gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
@@ -42,7 +47,7 @@ int __cdecl gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* t
 		if (pos == -1) {
 			continue;
 		}
-		rec = (unsigned char*) (0x9a3800 + pos * 0x2d);
+		rec = (unsigned char*) (ADDR_9A3800 + pos * 0x2d);
 		if (*(unsigned int*) (rec + 0x25) <= 0) {
 			continue;
 		}

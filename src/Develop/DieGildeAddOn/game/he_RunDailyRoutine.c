@@ -36,6 +36,11 @@ unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54d5d0: addresses read from its body (D18) */
+#define ADDR_85A20C 0x8022ac
+#else
+#define ADDR_85A20C 0x85a20c
+#endif
 /* ADDRESS: GOLDTL 0x00567590 */
 /* ADDRESS: GOLDDE 0x0054d5d0 */
 void __cdecl he_RunDailyRoutine(char* action)
@@ -67,7 +72,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 	case 0:
 		idx = 0;
 		p = (char*) 0x7f4e0c;
-		while ((int) p < 0x85a20c) {
+		while ((int) p < ADDR_85A20C) {
 			if (1 <= found) {
 				break;
 			}
@@ -219,7 +224,7 @@ after1:
 		moved = found;
 		idx = 0;
 		p = (char*) 0x7f4e0c;
-		while ((int) p < 0x85a20c) {
+		while ((int) p < ADDR_85A20C) {
 			if (1 <= moved) {
 				break;
 			}

@@ -9,6 +9,11 @@
 int __cdecl gm_RandomMod(unsigned short n);
 void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e9560: addresses read from its body (D18) */
+#define ADDR_7F4E94 0x79cf34
+#else
+#define ADDR_7F4E94 0x7f4e94
+#endif
 /* ADDRESS: GOLDTL 0x004fda30 */
 /* ADDRESS: GOLDDE 0x004e9560 */
 HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
@@ -32,8 +37,8 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 		}
 		return (HEAD_SET*) 0x6905b8;
 	}
-	srcName = (char*) (entOff + 0x7f4e94);
-	if (*(char*) (entOff + 0x7f4e94) && (portraitId = *(int*) (entOff + 0x7f4e2c)) != -1) {
+	srcName = (char*) (entOff + ADDR_7F4E94);
+	if (*(char*) (entOff + ADDR_7F4E94) && (portraitId = *(int*) (entOff + 0x7f4e2c)) != -1) {
 		*(int*) 0x773d60 = (*(int*) 0x773d60 + 1) & 0x80000007;
 		if (*(int*) 0x773d60 <= -1) {
 			*(int*) 0x773d60 = (*(int*) 0x773d60 - 1 | 0xfffffff8) + 1;

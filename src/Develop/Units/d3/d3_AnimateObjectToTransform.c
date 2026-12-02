@@ -14,6 +14,11 @@ void __cdecl d3_SetObjectRotation(void* a0, void* a1);
 
 /* The native body keeps an EBP frame (/Oy-, non-frame-omitted build). */
 #pragma optimize("y", off)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4113a0: addresses read from its body (D18) */
+#define ADDR_6B5CBC 0x65efdc
+#else
+#define ADDR_6B5CBC 0x6b5cbc
+#endif
 /* ADDRESS: GOLDTL 0x00412b10 */
 /* ADDRESS: GOLDDE 0x004113a0 */
 unsigned int __cdecl d3_AnimateObjectToTransform(
@@ -29,7 +34,7 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 	void* fill_dst;
 	int fill_size;
 
-	if (*(int*) 0x6b5cbc != 0 && (char*) d3_ActiveCamera == object) {
+	if (*(int*) ADDR_6B5CBC != 0 && (char*) d3_ActiveCamera == object) {
 		return 0;
 	}
 	fill_dst = &z;
@@ -89,7 +94,7 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 	if (object != (char*) d3_ActiveCamera) {
 		return 1;
 	}
-	*(int*) 0x6b5cbc = 1;
+	*(int*) ADDR_6B5CBC = 1;
 	*(int**) 0x6b5cc0 = v3;
 	*(unsigned char*) ((char*) v3 + 0x2d) |= 8;
 	return 1;

@@ -12,6 +12,15 @@ extern char __cdecl d3_LoadSavedDisplayConfig(unsigned int *adapter, int *mode);
 extern char __cdecl d3_ShowDisplaySetupDialog(int a, int b);
 extern int __cdecl d3_RestoreDeviceResources(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4186b0: addresses read from its body (D18) */
+#define ADDR_6B5DDC 0x65f0fc
+#define ADDR_6B5DE8 0x65f108
+#define ADDR_6B5DEC 0x65f10c
+#else
+#define ADDR_6B5DDC 0x6b5ddc
+#define ADDR_6B5DE8 0x6b5de8
+#define ADDR_6B5DEC 0x6b5dec
+#endif
 /* ADDRESS: GOLDTL 0x0041a970 */
 /* ADDRESS: GOLDDE 0x004186b0 */
 char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
@@ -30,12 +39,12 @@ char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned c
 	char *csrc;
 	int ccnt;
 
-	ready = *(int *) 0x6b5ddc;
+	ready = *(int *) ADDR_6B5DDC;
 	*(int *) 0x14ce730 = hwnd;
-	if (ready == 0 || *(unsigned int *) 0x6b5de8 <= 0)
+	if (ready == 0 || *(unsigned int *) ADDR_6B5DE8 <= 0)
 		goto done;
 	slot = -1;
-	*(unsigned char *) 0x6b5dec = (indexCallback != 0);
+	*(unsigned char *) ADDR_6B5DEC = (indexCallback != 0);
 	found = d3_LoadSavedDisplayConfig((unsigned int *) &slot, pos);
 	while (!found) {
 		if (!d3_ShowDisplaySetupDialog(0, hwnd))
@@ -94,42 +103,42 @@ char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned c
 		&& (*(unsigned int *) (rec + 0x4c8) & 0x10);
 	*(int *) &g_6b5de0 = 0;
 	if (ok) {
-		(*(VTBLFN *) (*(int *) (*(int *) 0x6b5ddc) + 0x3c))(
-			(void *) *(int *) 0x6b5ddc, slot, 1, hwnd, 0x50,
+		(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
+			(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x50,
 			(void *) &d3d_PresentParams, (int *) &g_6b5de0);
 		if (*(int *) &g_6b5de0)
 			goto success;
 		if (triple_buffer) {
-			(*(VTBLFN *) (*(int *) (*(int *) 0x6b5ddc) + 0x3c))(
-				(void *) *(int *) 0x6b5ddc, slot, 1, hwnd, 0x50,
+			(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
+				(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x50,
 				(void *) &d3d_PresentParams, (int *) &g_6b5de0);
 			if (*(int *) &g_6b5de0)
 				goto success;
 		}
 		*(int *) 0x14ce82c = triple_buffer + 1;
-		(*(VTBLFN *) (*(int *) (*(int *) 0x6b5ddc) + 0x3c))(
-			(void *) *(int *) 0x6b5ddc, slot, 1, hwnd, 0x40,
+		(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
+			(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x40,
 			(void *) &d3d_PresentParams, (int *) &g_6b5de0);
 		if (*(int *) &g_6b5de0)
 			goto success;
 		if (triple_buffer) {
-			(*(VTBLFN *) (*(int *) (*(int *) 0x6b5ddc) + 0x3c))(
-				(void *) *(int *) 0x6b5ddc, slot, 1, hwnd, 0x40,
+			(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
+				(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x40,
 				(void *) &d3d_PresentParams, (int *) &g_6b5de0);
 			if (*(int *) &g_6b5de0)
 				goto success;
 		}
 	}
 	*(int *) 0x14ce82c = triple_buffer + 1;
-	(*(VTBLFN *) (*(int *) (*(int *) 0x6b5ddc) + 0x3c))(
-		(void *) *(int *) 0x6b5ddc, slot, 1, hwnd, 0x20,
+	(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
+		(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x20,
 		(void *) &d3d_PresentParams, (int *) &g_6b5de0);
 	if (*(int *) &g_6b5de0)
 		goto success;
 	if (!triple_buffer)
 		goto done;
-	(*(VTBLFN *) (*(int *) (*(int *) 0x6b5ddc) + 0x3c))(
-		(void *) *(int *) 0x6b5ddc, slot, 1, hwnd, 0x20,
+	(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
+		(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x20,
 		(void *) &d3d_PresentParams, (int *) &g_6b5de0);
 	if (!*(int *) &g_6b5de0)
 		goto done;

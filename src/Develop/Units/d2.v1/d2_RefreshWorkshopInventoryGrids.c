@@ -9,6 +9,25 @@ void __cdecl ResetDisplayCounters(void);
 void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
                           unsigned int a5);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57beb0: addresses read from its body (D18) */
+#define ADDR_1038144 0xfdd5a4
+#define ADDR_1015F40 0xfbb3a0
+#define ADDR_778D50 0x7210d0
+#define ADDR_772514 0x71b834
+#define ADDR_778DA0 0x721120
+#define ADDR_779130 0x7214b0
+#define ADDR_779158 0x7214d8
+#define ADDR_7798AC 0x721c2c
+#else
+#define ADDR_1038144 0x1038144
+#define ADDR_1015F40 0x1015f40
+#define ADDR_778D50 0x778d50
+#define ADDR_772514 0x772514
+#define ADDR_778DA0 0x778da0
+#define ADDR_779130 0x779130
+#define ADDR_779158 0x779158
+#define ADDR_7798AC 0x7798ac
+#endif
 /* ADDRESS: GOLDTL 0x005963f0 */
 /* ADDRESS: GOLDDE 0x0057beb0 */
 void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int a3)
@@ -22,23 +41,23 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsi
 	int* v;
 	char* tbl;
 
-	idx = *(int*) ((form + dialog * 0xaf) * 4 + 0x1038144);
-	p = (int*) 0x1015f40 + idx * 0xf3;
+	idx = *(int*) ((form + dialog * 0xaf) * 4 + ADDR_1038144);
+	p = (int*) ADDR_1015F40 + idx * 0xf3;
 	v1 = p[3];
 
 	d2_SetForm(dialog, form);
 
-	for (v = (int*) 0x778d50; (int) v < 0x778da0; v += 5) {
+	for (v = (int*) ADDR_778D50; (int) v < ADDR_778DA0; v += 5) {
 		if (*v == -1) {
-			*v = d2_AddElementToWindow(0, 0, 0x743, *(int*) 0x772514);
+			*v = d2_AddElementToWindow(0, 0, 0x743, *(int*) ADDR_772514);
 		}
 	}
 
 	d2_SetForm(dialog, form);
 
-	for (v = (int*) 0x779130; (int) v < 0x779158; v += 5) {
+	for (v = (int*) ADDR_779130; (int) v < ADDR_779158; v += 5) {
 		if (*v == -1) {
-			*v = d2_AddElementToWindow(0, 0, 0x743, *(int*) 0x772514);
+			*v = d2_AddElementToWindow(0, 0, 0x743, *(int*) ADDR_772514);
 		}
 	}
 
@@ -76,7 +95,7 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsi
 
 	d2_SetForm(dialog, form);
 
-	for (v = (int*) 0x778d50; (int) v < 0x778da0; v += 5) {
+	for (v = (int*) ADDR_778D50; (int) v < ADDR_778DA0; v += 5) {
 		if (v[-2] > 1) {
 			((D2_CONTROL_TL*) (d2_Controls))[*v].value_048 = 0;
 			d2_PositionControl(v[-4] + p[1], v[-3] + p[2], *v);
@@ -132,11 +151,11 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsi
 		*v = *(int*) ((char*) 0x779124 + k * 0x14);
 		d2_UpdateProduktionSlotTile(dialog, form, v - 3, a2, 2, a3);
 		v += 0xe;
-	} while ((int) v < 0x7798ac);
+	} while ((int) v < ADDR_7798AC);
 
 	if (a2) {
 		ResetDisplayCounters();
-		for (v = (int*) 0x778db0; (int) v < 0x779130; v += 0xe) {
+		for (v = (int*) 0x778db0; (int) v < ADDR_779130; v += 0xe) {
 			if (*v != -1) {
 				d2_SetDisplayCounter(v[-4] + 0xdf, d2_GetControlValue(*v));
 			}

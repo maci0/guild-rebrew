@@ -59,6 +59,11 @@ int __cdecl d2_DrawSpriteFromSet(int, int, int, char*, int);
 int __cdecl d2_DrawHighlightSprite(int, int, int, char*, int);
 int __cdecl d2_DrawBankSpriteColored(int, int, int, char*, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45ec70: addresses read from its body (D18) */
+#define ADDR_1011AE8 0xfb6f68
+#else
+#define ADDR_1011AE8 0x1011ae8
+#endif
 /* ADDRESS: GOLDTL 0x0046b5f0 */
 /* ADDRESS: GOLDDE 0x0045ec70 */
 void __cdecl d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
@@ -103,7 +108,7 @@ void __cdecl d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag,
 	}
 	cnt = *(int*) 0x772530;
 	for (n = 0; n < cnt; n++) {
-		sum += *(int*) (0x1011ae8 + n * 0x10c);
+		sum += *(int*) (ADDR_1011AE8 + n * 0x10c);
 	}
 	base = (((*(int*) &w->pad14[0]) & 8) >> 3) + (((*(int*) &w->pad14[0]) & 0x20) ? 2 : 0);
 	if (base < w->count) {

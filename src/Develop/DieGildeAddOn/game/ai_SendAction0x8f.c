@@ -8,6 +8,15 @@ extern unsigned char* lpGebaeudePROT;
 void __cdecl cm_SendCopyEntityData(int a1);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x477ce0: addresses read from its body (D18) */
+#define ADDR_85A20C 0x8022ac
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_85A21C 0x8022bc
+#else
+#define ADDR_85A20C 0x85a20c
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_85A21C 0x85a21c
+#endif
 /* ADDRESS: GOLDTL 0x00488e10 */
 /* ADDRESS: GOLDDE 0x00477ce0 */
 void __cdecl ai_SendAction0x8f(char* e)
@@ -31,7 +40,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 			cnt--;
 		}
 		rec++;
-	} while ((int) &rec->unk_16c < 0x85a20c);
+	} while ((int) &rec->unk_16c < ADDR_85A20C);
 	if (cnt <= 0) {
 		return;
 	}
@@ -45,7 +54,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 	}
 	memset(s, 0, 0xf8);
 	q = *(char**) (e + 0x16c); *(char*) (s + 4) = 0x8f;
-	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + 0x7f4ca4);
+	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + ADDR_7F4CA4);
 	*(int*) (s + 0xc) = *(int*) (q + 1);
 	*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
 
@@ -55,7 +64,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 	*(int*) (s + 0x60) = *(int*) (r + 2);
 	p = (char*) 0x7f4ca0;
 	do {
-		if ((int) (p + 0x17c) >= 0x85a21c) {
+		if ((int) (p + 0x17c) >= ADDR_85A21C) {
 			break;
 		}
 		if (*(unsigned short*) p == 0xffff) {

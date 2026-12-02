@@ -53,6 +53,13 @@ int __cdecl d2_GetResourceData(int table, int index);
  * '%'/'$' markup through the switch below, word-wraps the token into the
  * glyph buffer and emits the runs through the draw helpers. */
 #pragma optimize("y", off)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45fc20: addresses read from its body (D18) */
+#define ADDR_67D52C 0x627bbc
+#define ADDR_67D526 0xfb6e60
+#else
+#define ADDR_67D52C 0x67d52c
+#define ADDR_67D526 0x67d526
+#endif
 /* ADDRESS: GOLDTL 0x0046c5a0 */
 /* ADDRESS: GOLDDE 0x0045fc20 */
 void __cdecl d2_RenderMarkupText(int a0, int a1)
@@ -473,7 +480,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 				if (d == -1) {
 					d = 1;
 				}
-				span = d2_MeasureTextWidth((char*) 0x67d52c, *(int*) (slot + 0x28c)) * d;
+				span = d2_MeasureTextWidth((char*) ADDR_67D52C, *(int*) (slot + 0x28c)) * d;
 				span = xr + span + span * 2;
 				if (span <= g_102d020) {
 					i += 1;
@@ -497,7 +504,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 					d = 0;
 				}
 				DRAW_RUN(1, g_102d020);
-				span = d2_MeasureTextWidth((char*) 0x67d52c, *(int*) (slot + 0x28c)) * d;
+				span = d2_MeasureTextWidth((char*) ADDR_67D52C, *(int*) (slot + 0x28c)) * d;
 				xr = (*(int*) (slot + 4) + *(int*) (slot + 0x18)) + span * 2;
 				g_102d020 = xr;
 				i += 1;
@@ -507,7 +514,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 					d = 0;
 				}
 				DRAW_RUN(1, g_102d020);
-				span = d2_MeasureTextWidth((char*) 0x67d52c, *(int*) (slot + 0x28c)) * d;
+				span = d2_MeasureTextWidth((char*) ADDR_67D52C, *(int*) (slot + 0x28c)) * d;
 				yr = ((*(int*) (slot + 4) - *(int*) (slot + 0x1c)) - span * 2) +
 				    *(int*) (slot + 0xc);
 				i += 1;
@@ -516,7 +523,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 				tmp = g_772530;
 				span = tmp * 0x10c;
 				*(unsigned short*) (span + 0x10119e0) = *(unsigned short*) 0x67d524;
-				tailCh = *(char*) 0x67d526;
+				tailCh = *(char*) ADDR_67D526;
 			colon_run:
 				*(char*) (span + 0x10119e2) = tailCh;
 				len = (d2_CurrentFont - d2_DefaultFont) + g_67d3b4 * 2;

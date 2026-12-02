@@ -33,6 +33,15 @@ void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl fcn_005305a0(void);
 int __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowModalMessageBox(int a1, int a2);
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575890: addresses read from its body (D18) */
+#define ADDR_6A96D8 0x65387c
+#define ADDR_7F4E28 0x79cec8
+#define ADDR_85A228 0x8022c8
+#else
+#define ADDR_6A96D8 0x6a96d8
+#define ADDR_7F4E28 0x7f4e28
+#define ADDR_85A228 0x85a228
+#endif
 /* ADDRESS: GOLDTL 0x0058fbd0 */
 /* ADDRESS: GOLDDE 0x00575890 */
 int __cdecl d2_RunDeathPactDialog(char* gebaeude)
@@ -46,7 +55,7 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 	int sel;
 
 	d2_InitPlayerBar(gebaeude, 0);
-	dlg = d2_LoadForm(0, 0, (char*) 0x6a96d8);
+	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A96D8);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -69,14 +78,14 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 				char* h;
 
 				i = 0;
-				p = (char*) 0x7f4e28;
+				p = (char*) ADDR_7F4E28;
 				do {
 					if (*(char*) p != 0) {
 						goto found;
 					}
 					p += 0x21c;
 					i++;
-				} while ((int) p < 0x85a228);
+				} while ((int) p < ADDR_85A228);
 				goto nofree;
 found:
 				h = (char*) (0x7f4ca0 + i * 0x21c);

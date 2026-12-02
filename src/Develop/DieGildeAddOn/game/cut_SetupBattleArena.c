@@ -37,6 +37,17 @@ int __cdecl gm_CheckEntityType(void *);
 extern double g_664ef8;
 extern int g_6b89c0; extern char g_6a2574[];
 typedef struct BuildingRow4d1ff0 { unsigned char kind; char fields[0x24c]; } BuildingRow4d1ff0;
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bf2e0: addresses read from its body (D18) */
+#define ADDR_9B8E40 0x961bc0
+#define ADDR_772F04 0x634f34
+#define ADDR_772EE8 0x6360bc
+#define ADDR_772EF0 0x71c208
+#else
+#define ADDR_9B8E40 0x9b8e40
+#define ADDR_772F04 0x772f04
+#define ADDR_772EE8 0x772ee8
+#define ADDR_772EF0 0x772ef0
+#endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */
 void __cdecl cut_SetupBattleArena(void *arg)
@@ -130,7 +141,7 @@ void __cdecl cut_SetupBattleArena(void *arg)
 		p[0] = 0;
 		p[2] = 0;
 	}
-	for (p = (int *) 0x9b8e40, i = 0x400; i != 0; i--)
+	for (p = (int *) ADDR_9B8E40, i = 0x400; i != 0; i--)
 		*p++ = 0;
 	for (p = (int *) &d3_ActiveBombs, i = 0x40; i != 0; i--)
 		*p++ = 0;
@@ -178,30 +189,30 @@ void __cdecl cut_SetupBattleArena(void *arg)
 	}
 	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int *) (o + 0x14));
 	if (first != 0)
-		*(int *) 0x772f04 = cut_GetBuildingCombatType((void *) first);
-	if (*(int *) 0x772f04 == *(int *) 0x772f00) {
+		*(int *) ADDR_772F04 = cut_GetBuildingCombatType((void *) first);
+	if (*(int *) ADDR_772F04 == *(int *) 0x772f00) {
 		*(int *) 0x772ed8 = *(int *) 0x772ed4;
 		*(int *) 0x772ee0 = *(int *) 0x772edc;
-		*(int *) 0x772ee8 = *(int *) 0x772ee4;
-		*(int *) 0x772ef0 = *(int *) 0x772eec;
+		*(int *) ADDR_772EE8 = *(int *) 0x772ee4;
+		*(int *) ADDR_772EF0 = *(int *) 0x772eec;
 		*(int *) 0x772ef8 = *(int *) 0x772ef4;
-	} else if (*(int *) 0x772f04 == 2) {
+	} else if (*(int *) ADDR_772F04 == 2) {
 		*(int *) 0x772ed8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
 		*(int *) 0x772ee0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
-		*(int *) 0x772ee8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
-		*(int *) 0x772ef0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
+		*(int *) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
+		*(int *) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
 		*(int *) 0x772ef8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
-	} else if (*(int *) 0x772f04 == 1) {
+	} else if (*(int *) ADDR_772F04 == 1) {
 		*(int *) 0x772ed8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
 		*(int *) 0x772ee0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
-		*(int *) 0x772ee8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
-		*(int *) 0x772ef0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
+		*(int *) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
+		*(int *) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
 		*(int *) 0x772ef8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
-	} else if (*(int *) 0x772f04 == 0) {
+	} else if (*(int *) ADDR_772F04 == 0) {
 		*(int *) 0x772ed8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
 		*(int *) 0x772ee0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
-		*(int *) 0x772ee8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
-		*(int *) 0x772ef0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
+		*(int *) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
+		*(int *) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
 		*(int *) 0x772ef8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
 	}
 	*(int *) 0x772f0c = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");

@@ -4,6 +4,13 @@ extern int g_6b5c8c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Watch the cursor and the two button click latches, then publish the new
  * /selection state into the shared UI state block. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4107e0: addresses read from its body (D18) */
+#define ADDR_6B5C90 0x65efb0
+#define ADDR_6B5CAC 0x65efcc
+#else
+#define ADDR_6B5C90 0x6b5c90
+#define ADDR_6B5CAC 0x6b5cac
+#endif
 /* ADDRESS: GOLDTL 0x00411b80 */
 /* ADDRESS: GOLDDE 0x004107e0 */
 void __cdecl io_UpdateMouseClickState(void)
@@ -17,7 +24,7 @@ void __cdecl io_UpdateMouseClickState(void)
 	int* probe;
 
 	t = tb_TimerTicks;
-	if (*(int*) 0x6b5c90) {
+	if (*(int*) ADDR_6B5C90) {
 		return;
 	}
 	pressed = *(int*) 0x6b5c98;
@@ -30,12 +37,12 @@ void __cdecl io_UpdateMouseClickState(void)
 			io_ActiveInputState[5] = 1;
 			*(int*) 0x6b5c98 = 0;
 			pressed = 0;
-			*(int*) 0x6b5cac = -1;
+			*(int*) ADDR_6B5CAC = -1;
 			armed = -1;
 			goto after_check;
 		}
 	}
-	armed = *(int*) 0x6b5cac;
+	armed = *(int*) ADDR_6B5CAC;
 after_check:
 	if (io_ActiveInputState[3] && g_6b5c8c) {
 		*(int*) 0x6b5c98 = 0;
@@ -52,16 +59,16 @@ after_check:
 	if (armed != -1 && t - armed > 0x28) {
 		armed = -1;
 		*(int*) 0x6b5c98 = 0;
-		*(int*) 0x6b5cac = -1;
+		*(int*) ADDR_6B5CAC = -1;
 	}
 	if (io_ActiveInputState[3]) {
 		if (armed == -1 || 0x28 <= t - armed) {
 			*(int*) 0x6b5c98 = 0;
-			*(int*) 0x6b5cac = t;
+			*(int*) ADDR_6B5CAC = t;
 			if (io_ActiveInputState[5]) {
 label_411cbe:
 				io_ActiveInputState[3] = 0;
-				*(int*) 0x6b5cac = -1;
+				*(int*) ADDR_6B5CAC = -1;
 label_411cca:
 				*(int*) 0x6b5c98 = 0;
 				io_ActiveInputState[5] = 0;
@@ -71,7 +78,7 @@ label_411cca:
 		} else {
 			io_ActiveInputState[7] = 1;
 			io_ActiveInputState[3] = 0;
-			*(int*) 0x6b5cac = -1;
+			*(int*) ADDR_6B5CAC = -1;
 			*(int*) 0x6b5c98 = 0;
 		}
 	}

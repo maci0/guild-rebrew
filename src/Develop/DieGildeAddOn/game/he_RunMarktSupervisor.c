@@ -76,6 +76,11 @@ void __cdecl he_SetActionSubject(char*, int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
 int __cdecl fcn_64d41a(char*, const char*, ...);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54e0a0: addresses read from its body (D18) */
+#define ADDR_868354 0x80c381
+#else
+#define ADDR_868354 0x868354
+#endif
 /* ADDRESS: GOLDTL 0x00568060 */
 /* ADDRESS: GOLDDE 0x0054e0a0 */
 void __cdecl he_RunMarktSupervisor(char* action)
@@ -287,7 +292,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 	/* pass 3: the three trade lagers next to each market hall */
 	i = 1;
 	lager = gm_MarketStockTable + 0x2a90;
-	bar = (char*) 0x868354;
+	bar = (char*) ADDR_868354;
 	do {
 		if (*bar == 0) {
 			break;

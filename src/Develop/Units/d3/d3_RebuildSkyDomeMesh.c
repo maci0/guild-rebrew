@@ -16,6 +16,13 @@ float* __stdcall D3DXMatrixTranspose(float*, const float*);
 /* Rebuild one 6x8 terrain patch: place every lattice vertex through the
  * camera basis, shade it into a byte, then lock the patch vertex buffer
  * and write two triangles for every visible cell. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44e810: addresses read from its body (D18) */
+#define ADDR_10425B8 0xfe78b8
+#define ADDR_10425B4 0xfe78b4
+#else
+#define ADDR_10425B8 0x10425b8
+#define ADDR_10425B4 0x10425b4
+#endif
 /* ADDRESS: GOLDTL 0x00459050 */
 /* ADDRESS: GOLDDE 0x0044e810 */
 void __cdecl d3_RebuildSkyDomeMesh(int self)
@@ -61,9 +68,9 @@ void __cdecl d3_RebuildSkyDomeMesh(int self)
 	cr[0] = *(float*) 0x10425c4 * m[4] + *(float*) 0x10425c8 * m[8] + g_10425c0[0] * m[0];
 	cr[1] = *(float*) 0x10425c4 * m[5] + *(float*) 0x10425c8 * m[9] + g_10425c0[0] * m[1];
 	cr[2] = *(float*) 0x10425c4 * m[6] + *(float*) 0x10425c8 * m[10] + g_10425c0[0] * m[2];
-	br[0] = *(float*) 0x10425b4 * m[4] + *(float*) 0x10425b8 * m[8] + g_10425b0[0] * m[0];
-	br[1] = *(float*) 0x10425b4 * m[5] + *(float*) 0x10425b8 * m[9] + g_10425b0[0] * m[1];
-	br[2] = *(float*) 0x10425b4 * m[6] + *(float*) 0x10425b8 * m[10] + g_10425b0[0] * m[2];
+	br[0] = *(float*) ADDR_10425B4 * m[4] + *(float*) ADDR_10425B8 * m[8] + g_10425b0[0] * m[0];
+	br[1] = *(float*) ADDR_10425B4 * m[5] + *(float*) ADDR_10425B8 * m[9] + g_10425b0[0] * m[1];
+	br[2] = *(float*) ADDR_10425B4 * m[6] + *(float*) ADDR_10425B8 * m[10] + g_10425b0[0] * m[2];
 	ar[0] = g_10425a0[1] * m[4] + g_10425a0[2] * m[8] + g_10425a0[0] * m[0];
 	ar[1] = g_10425a0[1] * m[5] + g_10425a0[2] * m[9] + g_10425a0[0] * m[1];
 	ar[2] = g_10425a0[1] * m[6] + g_10425a0[2] * m[10] + g_10425a0[0] * m[2];

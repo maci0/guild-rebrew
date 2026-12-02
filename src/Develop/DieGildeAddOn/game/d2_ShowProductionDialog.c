@@ -74,6 +74,13 @@ typedef struct Msg59b {
 	char pad68[0x90];
 } Msg59b;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x580500: addresses read from its body (D18) */
+#define ADDR_6AA148 0x6542f0
+#define ADDR_7E30D0 0x78b960
+#else
+#define ADDR_6AA148 0x6aa148
+#define ADDR_7E30D0 0x7e30d0
+#endif
 /* ADDRESS: GOLDTL 0x0059b260 */
 /* ADDRESS: GOLDDE 0x00580500 */
 int __cdecl d2_ShowProductionDialog(char* building)
@@ -101,7 +108,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 	if (d2_CheckOwnerBlocked((int) building) != 0) {
 		return 0;
 	}
-	h = d2_LoadForm(0, 0, (char*) 0x6aa148);
+	h = d2_LoadForm(0, 0, (char*) ADDR_6AA148);
 	d2_CenterDialogWindows(h);
 	d2_InitPlayerBar((int) building, 0);
 	d2_SetForm(h, 3);
@@ -154,7 +161,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 					e = (char*) ((int) d2_ProductionPanels + i * 0x58);
 					if (d2_CurrentElementId == *(int*) (e + 0x34)) {
 						if (hasAny == 0) {
-							q = (char*) 0x7e30d0;
+							q = (char*) ADDR_7E30D0;
 							do {
 								n = *(int*) q;
 								if (n == 0xffff) {
@@ -236,7 +243,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 								}
 							}
 							if (p != 0) {
-								q = (char*) 0x7e30d0;
+								q = (char*) ADDR_7E30D0;
 								do {
 									n = *(int*) q;
 									if (n == 0xffff) {
@@ -274,7 +281,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 				q += 0x28;
 			} while (hasAny == 0);
 			if (hasAny != 0) {
-				q = (char*) 0x7e30d0;
+				q = (char*) ADDR_7E30D0;
 				do {
 					n = *(int*) q;
 					if (n == 0xffff) {

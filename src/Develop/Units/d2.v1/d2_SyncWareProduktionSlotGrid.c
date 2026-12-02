@@ -16,6 +16,11 @@ void __cdecl cm_SendSetAttribute(void);
 int __cdecl d2_GetControlValue(int);
 int __cdecl CountDisplayCounters(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57b8e0: addresses read from its body (D18) */
+#define ADDR_778DA0 0xf4e9ec
+#else
+#define ADDR_778DA0 0x778da0
+#endif
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDE 0x0057b8e0 */
 int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
@@ -135,7 +140,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		goto next;
 
 	add16:
-		for (i = 0, p = (unsigned int*) 0x778da0; (int) p < 0x779120; p += 0xe) {
+		for (i = 0, p = (unsigned int*) ADDR_778DA0; (int) p < 0x779120; p += 0xe) {
 			if (*p == *ent)
 				break;
 			i++;
@@ -147,13 +152,13 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			*(int*) (i * 0x38 + 0x778dd4) = gm_GetStorageSlotCapacity(a1, *ent);
 			goto next;
 		}
-		for (i = 0, p = (unsigned int*) 0x778da0; (int) p < 0x779120; p += 0xe) {
+		for (i = 0, p = (unsigned int*) ADDR_778DA0; (int) p < 0x779120; p += 0xe) {
 			if (*p == 0)
 				break;
 			i++;
 		}
 		if (i < 16) {
-			*(int*) (i * 0x38 + 0x778da0) = *ent;
+			*(int*) (i * 0x38 + ADDR_778DA0) = *ent;
 			*(int*) (i * 0x38 + 0x778dcc) =
 			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
 			*(int*) (i * 0x38 + 0x778dd0) = gm_GetMsgField(a1, ent);
@@ -164,7 +169,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		ent = (unsigned short*) gm_NextEntityQueryMatch();
 	}
 
-	for (p = (unsigned int*) 0x778da0; (int) p < 0x779120; p += 0xe) {
+	for (p = (unsigned int*) ADDR_778DA0; (int) p < 0x779120; p += 0xe) {
 		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, *p))
 			*p = 0;
 	}

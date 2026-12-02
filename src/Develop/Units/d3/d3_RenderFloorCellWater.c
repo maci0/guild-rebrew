@@ -27,6 +27,15 @@ struct IDev {
 void __cdecl d3_NormalizeVector(float* v);
 void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x439230: addresses read from its body (D18) */
+#define ADDR_1042160 0xfe7470
+#define ADDR_6B86C8 0xffbd10
+#define ADDR_67BBE4 0x6619e8
+#else
+#define ADDR_1042160 0x1042160
+#define ADDR_6B86C8 0x6b86c8
+#define ADDR_67BBE4 0x67bbe4
+#endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDE 0x00439230 */
 void __cdecl d3_RenderFloorCellWater(char* o, char* c)
@@ -69,7 +78,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 	    || *(int*) (c + 0x1a0) == 0 || *(int*) (c + 0x1a4) == 0) {
 		return;
 	}
-	v[0] = *(float*) 0x1042160;
+	v[0] = *(float*) ADDR_1042160;
 	v[1] = *(float*) 0x1042164;
 	v[2] = *(float*) 0x1042168;
 	d3_NormalizeVector(v);
@@ -140,13 +149,13 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 					}
 					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x94) + *(float*) 0x67bbe0;
 					if ((sb & 0x80) != 0) {
-						f = f + *(float*) 0x6b86c8;
+						f = f + *(float*) ADDR_6B86C8;
 					}
 					c1 = (unsigned int) (int) f;
 					if (c1 > 0xff) {
 						c1 = 0xff;
 					}
-					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x98) + *(float*) 0x67bbe4;
+					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x98) + *(float*) ADDR_67BBE4;
 					if ((sb & 0x80) != 0) {
 						f = f + *(float*) 0x6b86cc;
 					}

@@ -79,6 +79,13 @@ void __cdecl msx_StopTrack(int, int);
    local at [ebp-*] (FPO off). */
 #pragma optimize("y", off)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521c00: addresses read from its body (D18) */
+#define ADDR_67D67C 0x627e84
+#define ADDR_7747D0 0x10071b8
+#else
+#define ADDR_67D67C 0x67d67c
+#define ADDR_7747D0 0x7747d0
+#endif
 /* ADDRESS: GOLDTL 0x0053a400 */
 /* ADDRESS: GOLDDE 0x00521c00 */
 void __cdecl main_Menue(void)
@@ -107,7 +114,7 @@ void __cdecl main_Menue(void)
 	io_PopQueuedInputState();
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
-	v4 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char *)0x67d67c, 0, 1);
+	v4 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char *)ADDR_67D67C, 0, 1);
 	while ((*(unsigned char *)v4 & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -179,18 +186,18 @@ void __cdecl main_Menue(void)
 	if (msx_MusicEnabled != 0) {
 		switch (fcn_0064d3f8() % 3) {
 		case 0:
-			*(int *)0x7747d0 = msx_StartTrack((char *)0x6a3adc, 1);
+			*(int *)ADDR_7747D0 = msx_StartTrack((char *)0x6a3adc, 1);
 			break;
 		case 1:
-			*(int *)0x7747d0 = msx_StartTrack((char *)0x6a3af0, 1);
+			*(int *)ADDR_7747D0 = msx_StartTrack((char *)0x6a3af0, 1);
 			break;
 		case 2:
-			*(int *)0x7747d0 = msx_StartTrack((char *)0x6a3b04, 1);
+			*(int *)ADDR_7747D0 = msx_StartTrack((char *)0x6a3b04, 1);
 			break;
 		}
 	}
 	d2_ReleaseOverlaySprite((int)v4);
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char *)0x67d67c, 0x5a, 10);
+	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char *)ADDR_67D67C, 0x5a, 10);
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
@@ -287,7 +294,7 @@ label_53a8e3:
 				d2_SetSlotVisibility(v5, 1);
 				if (msx_MusicEnabled != 0) {
 					msx_SetFadeDuration(1000);
-					msx_StartTrackInternal(*(int *)0x7747d0, 1);
+					msx_StartTrackInternal(*(int *)ADDR_7747D0, 1);
 				}
 			}
 		}
@@ -304,10 +311,10 @@ label_53a8e3:
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
 	msx_SetFadeDuration(1000);
-	if (*(int *)0x7747d0 != 0) {
-		msx_StopTrack(*(int *)0x7747d0, 1);
+	if (*(int *)ADDR_7747D0 != 0) {
+		msx_StopTrack(*(int *)ADDR_7747D0, 1);
 		d2_SuppressOverlay = 1;
-		while (*(char *)(*(int *)0x7747d0 + 0x104)) {
+		while (*(char *)(*(int *)ADDR_7747D0 + 0x104)) {
 			main_RunFrameLoop(0, main_LoopFlags);
 		}
 		Sleep(1000);

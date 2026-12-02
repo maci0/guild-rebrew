@@ -37,6 +37,11 @@ void __cdecl d2_ChooseNewLoan(char*);
 void __cdecl d2_AcceptLoanOffer(char*, char*);
 
 /* Inferred name and source home; the native registry selects this callback. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body (D18) */
+#define ADDR_102CBC8 0x6a02eb
+#else
+#define ADDR_102CBC8 0x102cbc8
+#endif
 /* ADDRESS: GOLDTL 0x005a4490 */
 /* ADDRESS: GOLDDE 0x005891a0 */
 void __cdecl d2_ShowLoanDialog(char* p)
@@ -157,14 +162,14 @@ void __cdecl d2_ShowLoanDialog(char* p)
 			d2_DialogCloseRequested = 1;
 		}
 		if (second != -1) {
-			arg = count > 0 && *(int*) (slot * 0x8c + 0x102cbc8) != -1;
+			arg = count > 0 && *(int*) (slot * 0x8c + ADDR_102CBC8) != -1;
 			d2_SetElementEnabled(second, arg);
 		}
 		if (d2_DialogButtonAction != -1 && d2_DialogButtonAction == 2) {
 			if (d2_CurrentElementId != first || first == -1) {
 				if (d2_CurrentElementId == second && second != -1) {
 					d2_SetFormVisibility(dialog, 0);
-					d2_AcceptLoanOffer(p, rows[*(int*) (slot * 0x8c + 0x102cbc8)].line);
+					d2_AcceptLoanOffer(p, rows[*(int*) (slot * 0x8c + ADDR_102CBC8)].line);
 					refresh = 1;
 					d2_SetFormVisibility(dialog, 1);
 				}

@@ -4263,6 +4263,17 @@ void __cdecl d3_UpdateBuildingWimpelTextures(int idx);
 void __cdecl d2_ShowStatusBanner(char* a);
 void __cdecl gm_ApplyGameSettings(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b6d30: addresses read from its body (D18) */
+#define ADDR_79CCAA 0x79cca4
+#define ADDR_79CD44 0x130e908
+#define ADDR_71DA90 0x71c1a4
+#define ADDR_71C1A4 0x635018
+#else
+#define ADDR_79CCAA 0x79ccaa
+#define ADDR_79CD44 0x79cd44
+#define ADDR_71DA90 0x71da90
+#define ADDR_71C1A4 0x71c1a4
+#endif
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDE 0x004b6d30 */
 int __cdecl cm_ExSysMessage(char* pkt, char* out)
@@ -4309,7 +4320,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0) = *(int*) (buf + 0x11);
 		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4) = *(unsigned short*) (buf + 0x15);
 		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6) = *(int*) (buf + 0x17);
-		*(int*) SYSMSG_ADDRESS(0x7f4c0a, 0x79ccaa) = *(int*) (buf + 0x1b);
+		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA) = *(int*) (buf + 0x1b);
 		*(Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0) = *(Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0);
 		if (v == 0)
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
@@ -4356,7 +4367,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 			g_774954 = 1;
 		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810) == 5)
 			gm_SetFirstMissionJob(
-			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, 0x79cd44) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) * 0x21c),
+			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) * 0x21c),
 			    *(int*) (buf + 0x31));
 		break;
 	case 12:
@@ -4391,12 +4402,12 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		}
 		break;
 	case 17:
-		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) != 0xffff &&
+		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) != 0xffff &&
 		    (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c) +
-		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, 0x71da90) * 0x21c) !=
+		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) * 0x21c) !=
 		         *(int*) (buf + 0x11) ||
 		     *(int*) (buf + 0x11) == -1))
-			*(int*) SYSMSG_ADDRESS(0x772e84, 0x71c1a4) = *(int*) SYSMSG_ADDRESS(0x772e84, 0x71c1a4) + 1;
+			*(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4) = *(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4) + 1;
 		break;
 	case 18:
 		v = *(int*) (pkt + 0x11);

@@ -49,6 +49,17 @@ typedef struct {
 	float f08;
 } FxRow_4a6550;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x494f50: addresses read from its body (D18) */
+#define ADDR_665288 0x618170
+#define ADDR_772860 0x71bb80
+#define ADDR_772880 0x71bba0
+#define ADDR_772870 0x71bb90
+#else
+#define ADDR_665288 0x665288
+#define ADDR_772860 0x772860
+#define ADDR_772880 0x772880
+#define ADDR_772870 0x772870
+#endif
 /* ADDRESS: GOLDTL 0x004a6550 */
 /* ADDRESS: GOLDDE 0x00494f50 */
 int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
@@ -79,7 +90,7 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 	factor = gm_GetCannonPowerScale(cannon);
 	p2 = g_7728b8;
 	p1 = g_7728b4;
-	entry = &((FxRow_4a6550*) 0x665288)[g_77289c];
+	entry = &((FxRow_4a6550*) ADDR_665288)[g_77289c];
 	bits = entry->f08;
 	speed = (factor * entry->f04 - entry->f00)
 		* ((float) g_772898 * 0.01f) + entry->f00;
@@ -91,10 +102,10 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 		pos.x += g_772850;
 		pos.y += g_772854;
 		pos.z += g_772858;
-		d3_SpawnPhysicsParticle(buf1, &pos.x, (float*) 0x772860, speed,
+		d3_SpawnPhysicsParticle(buf1, &pos.x, (float*) ADDR_772860, speed,
 			bits, g_6660f4);
-		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) 0x772870, ss[0],
-			(float*) 0x772880, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
+			(float*) ADDR_772880, ss[1]);
 		gm_SendCannonVolleys(cannon, actor, (float*) buf1, 0, 0,
 			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 1), p2, (unsigned int) p1);
 		return 1;
@@ -118,14 +129,14 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 		pos2.x += g_664450 * g_772870;
 		pos2.y += g_664450 * g_772874;
 		pos2.z += g_664450 * g_772878;
-		d3_SpawnPhysicsParticle(buf2, &pos.x, (float*) 0x772860, speed,
+		d3_SpawnPhysicsParticle(buf2, &pos.x, (float*) ADDR_772860, speed,
 			bits, g_6660f4);
-		d3_SpawnPhysicsParticle(buf1, &pos2.x, (float*) 0x772860, speed,
+		d3_SpawnPhysicsParticle(buf1, &pos2.x, (float*) ADDR_772860, speed,
 			bits, g_6660f4);
-		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) 0x772870, ss[0],
-			(float*) 0x772880, ss[1]);
-		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) 0x772870, ss[0],
-			(float*) 0x772880, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0],
+			(float*) ADDR_772880, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
+			(float*) ADDR_772880, ss[1]);
 		gm_SendCannonVolleys(cannon, actor, (float*) buf2, (float*) buf1, 0,
 			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 2), p2, (unsigned int) p1);
 		return 1;
@@ -164,18 +175,18 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 		pos2.x += g_664450 * g_772870;
 		pos2.y += g_664450 * g_772874;
 		pos2.z += g_664450 * g_772878;
-		d3_SpawnPhysicsParticle(buf3, &pos3.x, (float*) 0x772860, speed,
+		d3_SpawnPhysicsParticle(buf3, &pos3.x, (float*) ADDR_772860, speed,
 			bits, g_6660f4);
-		d3_SpawnPhysicsParticle(buf1, &pos2.x, (float*) 0x772860, speed,
+		d3_SpawnPhysicsParticle(buf1, &pos2.x, (float*) ADDR_772860, speed,
 			bits, g_6660f4);
-		d3_SpawnPhysicsParticle(buf2, &pos.x, (float*) 0x772860, speed,
+		d3_SpawnPhysicsParticle(buf2, &pos.x, (float*) ADDR_772860, speed,
 			bits, g_6660f4);
-		d3_PerturbParticleVelocity((float*) buf3, ss[0], (float*) 0x772870, ss[0],
-			(float*) 0x772880, ss[1]);
-		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) 0x772870, ss[0],
-			(float*) 0x772880, ss[1]);
-		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) 0x772870, ss[0],
-			(float*) 0x772880, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf3, ss[0], (float*) ADDR_772870, ss[0],
+			(float*) ADDR_772880, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
+			(float*) ADDR_772880, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0],
+			(float*) ADDR_772880, ss[1]);
 		gm_SendCannonVolleys(cannon, actor, (float*) buf3, (float*) buf1, (float*) buf2,
 			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 3), p2, (unsigned int) p1);
 		return 1;

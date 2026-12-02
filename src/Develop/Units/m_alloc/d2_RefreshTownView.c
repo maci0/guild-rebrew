@@ -106,6 +106,13 @@ struct town_frame {
 	char buf[0x100];	/* 0x220 */
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x511170: addresses read from its body (D18) */
+#define ADDR_6A24D8 0x64ca10
+#define ADDR_7F4C00 0x79cca0
+#else
+#define ADDR_6A24D8 0x6a24d8
+#define ADDR_7F4C00 0x7f4c00
+#endif
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDE 0x00511170 */
 void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
@@ -128,7 +135,7 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 			     g_774678);
 	}
 	if (g_77467c) {
-		d2_DrawSprite(*(int*) (0x6a24d8 + g_77534c * 4), 0, d2_ScreenSurface,
+		d2_DrawSprite(*(int*) (ADDR_6A24D8 + g_77534c * 4), 0, d2_ScreenSurface,
 			     g_77467c);
 	}
 
@@ -264,7 +271,7 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 
 	d2_UpdateBuildingGroundplan(a1);
 	d2_SelectFont(0x55);
-	gm_PackGameTime((int*) 0x7f4c00, (char*) &fr.pos);
+	gm_PackGameTime((int*) ADDR_7F4C00, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {
 		sprintf(fr.text, (char*) 0x6a2e5c,
 			*(int*) (0x14a5450

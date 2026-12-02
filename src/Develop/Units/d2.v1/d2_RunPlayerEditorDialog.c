@@ -56,6 +56,11 @@ char* __cdecl itoa(int, char*, int);
 /* Player name editor: loads the stored name, religion, sex and crest, lays out
  * the eight crest buttons and runs the modal edit loop until the dialog
  * closes, then writes the selected name back to the ini file. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5793a0: addresses read from its body (D18) */
+#define ADDR_9BAA76 0x962636
+#else
+#define ADDR_9BAA76 0x9baa76
+#endif
 /* ADDRESS: GOLDTL 0x005936f0 */
 /* ADDRESS: GOLDDE 0x005793a0 */
 int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
@@ -95,7 +100,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	g_7e23e9 = (char) GetPrivateProfileIntA("Network", "Glauben", 0, g_7e22c0);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	d2_CenterDialogWindows(h);
-	txt_GetCitySelectInfo((char*) 0x9baa76, text);
+	txt_GetCitySelectInfo((char*) ADDR_9BAA76, text);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1acf), text);
 	first = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x1ad0), 0x1ad2));

@@ -39,6 +39,11 @@ void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
 void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5835c0: addresses read from its body (D18) */
+#define ADDR_679060 0x13c248c
+#else
+#define ADDR_679060 0x679060
+#endif
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLDDE 0x005835c0 */
 void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
@@ -152,7 +157,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 				} else if (ids[i + 3] > 1) {
 					io_FormatTextBuffer(buf, 0x1800, ids[i + 3], ids[i] * 2 + 0x9a8);
 				} else {
-					io_FormatTextBuffer(buf, (int) 0x679060, ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, (int) ADDR_679060, ids[i] * 2 + 0x9a8);
 				}
 				d2_SetControlText(handles[i], buf);
 			}

@@ -47,6 +47,13 @@ void __cdecl d3_UpdateSceneDetailLevel(int, int);
 void __cdecl d3_PrecacheAllSceneTextures(int);
 void __cdecl d2_RestoreHudPanels(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56c8d0: addresses read from its body (D18) */
+#define ADDR_662D80 0x68ffec
+#define ADDR_6A93F8 0x618e00
+#else
+#define ADDR_662D80 0x662d80
+#define ADDR_6A93F8 0x6a93f8
+#endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDE 0x0056c8d0 */
 void __cdecl d2_RunKanoneUI(char* obj)
@@ -184,15 +191,15 @@ void __cdecl d2_RunKanoneUI(char* obj)
     anchor[2] = *(float*) ((char*) S + 0x18);
     anchor[0] = 0.0f;
     *(char**) ((char*) S + 0x98) = d3_CreateSceneModelObject(0, (float*) 0x662d70, anchor, (char*) 0x6a946c);
-    *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) 0x662d80, (char*) 0x6a945c);
-    *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) 0x662d80, (char*) 0x6a9444);
-    *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) 0x662d80, (char*) 0x6a942c);
+    *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a945c);
+    *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a9444);
+    *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a942c);
     d3_SetNodePosition(*(char**) ((char*) S + 0x98), (int*) S);
     d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (int*) ((char*) S + 0x10));
     *(int*) ((char*) S + 0xa0) = g_9a9200[7];
     *(int*) ((char*) S + 0x20) = 0;
-    *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x665f28, (float*) 0x662d80, (char*) 0x6a9418);
-    d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) 0x6a93f8, 1);
+    *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x665f28, (float*) ADDR_662D80, (char*) 0x6a9418);
+    d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) ADDR_6A93F8, 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (u8) (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) |= 0x10;
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x214) &= 0x7f;

@@ -31,6 +31,11 @@ extern int g_7e242c;
 extern int g_7e2468;
 extern int main_LoopFlags;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x524ec0: addresses read from its body (D18) */
+#define ADDR_68116C 0x62b7bc
+#else
+#define ADDR_68116C 0x68116c
+#endif
 /* ADDRESS: GOLDTL 0x0053dc20 */
 /* ADDRESS: GOLDDE 0x00524ec0 */
 int __cdecl d2_RunChooseHistoryDialog(void)
@@ -55,7 +60,7 @@ int __cdecl d2_RunChooseHistoryDialog(void)
 	v12 = -1;
 	v13 = 0xff;
 	v2 = 0;
-	obj = d2_LoadForm(0, 0, (const char *) 0x68116c);
+	obj = d2_LoadForm(0, 0, (const char *) ADDR_68116C);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	if (main_GetLanguage()) {

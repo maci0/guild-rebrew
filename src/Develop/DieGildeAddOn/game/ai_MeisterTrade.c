@@ -131,6 +131,11 @@ void __cdecl cm_SendCopyEntityData(int a1);
 char* __cdecl gm_FindCityItemHolder(int who);
 double __cdecl gm_RandomFloat01(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x478940: addresses read from its body (D18) */
+#define ADDR_67E4D8 0xfb2be8
+#else
+#define ADDR_67E4D8 0x67e4d8
+#endif
 /* ADDRESS: GOLDTL 0x00489a70 */
 /* ADDRESS: GOLDDE 0x00478940 */
 int __cdecl ai_MeisterTrade(char* o, char* bld)
@@ -811,7 +816,7 @@ next_auto:
 		if (o == g_100e748) {
 			for (i = 0; i < 3; i++) {
 				if (v.m.ids[i] != 0) {
-					sprintf(v.line, (char*) 0x67e4d8,
+					sprintf(v.line, (char*) ADDR_67E4D8,
 					    (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[
 					    v.m.ids[i]] + 1);
 				}

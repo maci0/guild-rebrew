@@ -116,6 +116,11 @@ int __cdecl d3_UpdateCameraController(void);
 void* __cdecl d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int __cdecl main_RunFrameLoop(int, int);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57e060: addresses read from its body (D18) */
+#define ADDR_67F0C0 0x789e60
+#else
+#define ADDR_67F0C0 0x67f0c0
+#endif
 /* ADDRESS: GOLDTL 0x005988b0 */
 /* ADDRESS: GOLDDE 0x0057e060 */
 int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
@@ -161,7 +166,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	pTemp = (char*) f.cGruppen;
 	for (f.fPruef = 0.0f; f.fPruef < 128.0f; f.fPruef += 1.0f) {
 		if (f.fPruef != 0.0f) {
-			sprintf(f.cPfad, (char*) 0x67f0c0, (char*) 0x7e1ae0, f.cName,
+			sprintf(f.cPfad, (char*) ADDR_67F0C0, (char*) 0x7e1ae0, f.cName,
 				(char) (f.fPruef + 65.0f - 1.0f));
 		} else {
 			sprintf(f.cPfad, (char*) 0x67f0ac, (char*) 0x7e1ae0, f.cName);

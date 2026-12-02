@@ -173,6 +173,33 @@ int __cdecl d3_EndCameraAndUiMode(void);
 #define G(p) (*(int*) (p))
 
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598b00: addresses read from its body (D18) */
+#define ADDR_6AC328 0x655ef8
+#define ADDR_6AC314 0x655ee4
+#define ADDR_6AC300 0x655ed0
+#define ADDR_6AC2EC 0x655ebc
+#define ADDR_6A42C8 0x64e61c
+#define ADDR_6AC2CC 0x655e9c
+#define ADDR_773D75 0x6a0071
+#define ADDR_774970 0x79cca4
+#define ADDR_14ABBF8 0xf8840f
+#define ADDR_67D370 0x1000000
+#define ADDR_7F4C00 0x1000000
+#define ADDR_7F4CA4 0xb42494
+#else
+#define ADDR_6AC328 0x6ac328
+#define ADDR_6AC314 0x6ac314
+#define ADDR_6AC300 0x6ac300
+#define ADDR_6AC2EC 0x6ac2ec
+#define ADDR_6A42C8 0x6a42c8
+#define ADDR_6AC2CC 0x6ac2cc
+#define ADDR_773D75 0x773d75
+#define ADDR_774970 0x774970
+#define ADDR_14ABBF8 0x14abbf8
+#define ADDR_67D370 0x67d370
+#define ADDR_7F4C00 0x7f4c00
+#define ADDR_7F4CA4 0x7f4ca4
+#endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDE 0x00598b00 */
 int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
@@ -211,9 +238,9 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	f.row = tbl + t * 0x24c;
 
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
-		book = (char*) d2_OpenJournalBook(a2, 0x6a42c8, 4, 0x6ac2ec, 0x6ac300, 0x6ac314, 0x6ac328);
+		book = (char*) d2_OpenJournalBook(a2, ADDR_6A42C8, 4, ADDR_6AC2EC, ADDR_6AC300, ADDR_6AC314, ADDR_6AC328);
 	} else {
-		book = (char*) d2_OpenJournalBook(a2, 0x6a42c8, 4, 0x6ac2cc, 0x6ac300, 0x6ac314, 0x6ac328);
+		book = (char*) d2_OpenJournalBook(a2, ADDR_6A42C8, 4, ADDR_6AC2CC, ADDR_6AC300, ADDR_6AC314, ADDR_6AC328);
 	}
 	f.book = book;
 	d2_UpdatePagedPanel((int) book);
@@ -335,13 +362,13 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		}
 L6901:
 		fcn_004727a0(G(f.book + 0x228), 4);
-		gm_CalcBuildingRoundBalance((int) a1, *(unsigned short*) 0x774970, f.rec2);
+		gm_CalcBuildingRoundBalance((int) a1, *(unsigned short*) ADDR_774970, f.rec2);
 		io_AppendText((char*) (0x1a2c), G(f.rec2 + 0xc));
 		f.v2c = (int) gm_FindBuildingOwner(a1);
 		n = G(&f.sel.a1c);
 		if (f.v2c == 0)
 			goto L6993;
-		if (*(unsigned short*) f.v2c == *(unsigned short*) 0x774970)
+		if (*(unsigned short*) f.v2c == *(unsigned short*) ADDR_774970)
 			goto L698c;
 		if (*(char*) (f.v2c + 8) == 0)
 			goto L6993;
@@ -362,7 +389,7 @@ L6993:
 L69b6:
 		if (d2_DialogButtonAction == -1)
 			goto L6fa2;
-		if (G(0x67d370) == f.sel.a0c && f.sel.a0c != -1) {
+		if (G(ADDR_67D370) == f.sel.a0c && f.sel.a0c != -1) {
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
@@ -389,15 +416,15 @@ L69b6:
 		}
 		if (d2_DialogButtonAction == -1)
 			goto L6fa2;
-		if (G(0x67d370) == f.v58 && f.v38 != 0
+		if (G(ADDR_67D370) == f.v58 && f.v38 != 0
 			&& *(signed char*) 0x7747b0 >= 0) {
 			e = (char*) d2_PromptSoeldnerAmountDialog();
 			if (e == 0)
 				goto L6cb7;
 			y = (int) e / f.v38;
 			x = y % 3;
-			trec = *(unsigned short*) 0x774970 * 0x21c;
-			t = gm_ConvertUnitsToAmount((int) e, *(char*) 0x773d75);
+			trec = *(unsigned short*) ADDR_774970 * 0x21c;
+			t = gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75);
 			if (gm_CheckEntityStock((int) (trec + 0x7f4ca0), t) == 0)
 				goto L6cb7;
 			if (f.v30 > 0) {
@@ -407,10 +434,10 @@ L69b6:
 					e = *(char**) f.v10;
 					if (e != 0) {
 						cm_SendLogAction(0x6ac2bc);
-						cm_RequestMoveCredits(G(e + 4), -1, *(char*) 0x773d75,
-							gm_ConvertUnitsToAmount(y, *(char*) 0x773d75));
-						trec = *(unsigned short*) 0x774970 * 0x21c;
-						cm_RequestCopyEntityData(G(0x7f4ca4 + trec), G(e + 4), x, 0);
+						cm_RequestMoveCredits(G(e + 4), -1, *(char*) ADDR_773D75,
+							gm_ConvertUnitsToAmount(y, *(char*) ADDR_773D75));
+						trec = *(unsigned short*) ADDR_774970 * 0x21c;
+						cm_RequestCopyEntityData(G(ADDR_7F4CA4 + trec), G(e + 4), x, 0);
 						cm_SendTraceEnd(0x6ac2bc);
 					}
 					f.v10 += 0x5c;
@@ -418,19 +445,19 @@ L69b6:
 			}
 			if (f.sel.a08 != 0) {
 				cm_SendLogAction(0x6ac2b0);
-				cm_RequestMoveCredits(G(f.sel.a08 + 4), -1, *(char*) 0x773d75,
-					gm_ConvertUnitsToAmount(y, *(char*) 0x773d75));
-				trec = *(unsigned short*) 0x774970 * 0x21c;
-				cm_RequestCopyEntityData(G(0x7f4ca4 + trec), G(f.sel.a08 + 4), x, 0);
+				cm_RequestMoveCredits(G(f.sel.a08 + 4), -1, *(char*) ADDR_773D75,
+					gm_ConvertUnitsToAmount(y, *(char*) ADDR_773D75));
+				trec = *(unsigned short*) ADDR_774970 * 0x21c;
+				cm_RequestCopyEntityData(G(ADDR_7F4CA4 + trec), G(f.sel.a08 + 4), x, 0);
 				cm_SendTraceEnd(0x6ac2b0);
 			}
-			trec = *(unsigned short*) 0x774970 * 0x21c;
-			cm_RequestMoveCredits(G(0x7f4ca4 + trec), -1, *(char*) 0x773d75, gm_ConvertUnitsToAmount((int) e, *(char*) 0x773d75));
+			trec = *(unsigned short*) ADDR_774970 * 0x21c;
+			cm_RequestMoveCredits(G(ADDR_7F4CA4 + trec), -1, *(char*) ADDR_773D75, gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75));
 		}
 L6cb7:
 		if (d2_DialogButtonAction == -1)
 			goto L6fa2;
-		c = G(0x67d370);
+		c = G(ADDR_67D370);
 		if (c == f.v48 && f.v48 != -1
 			&& *(signed char*) 0x7747b0 >= 0) {
 			e = (char*) f.v2c;
@@ -449,8 +476,8 @@ L6cb7:
 			f.msg.b36 = 1;
 			f.msg.f5c[0] = 1;
 			f.msg.f0c = *(int*) (a1 + 1);
-			f.msg.f08 = G(0x7f4ca4 + *(unsigned short*) 0x774970 * 0x21c);
-			f.msg.f28 = G(0x7f4c00);
+			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
+			f.msg.f28 = G(ADDR_7F4C00);
 			f.msg.f2c = G(0x7f4c04);
 			f.msg.f30 = G(0x7f4c08);
 			f.msg.w34 = *(short*) 0x7f4c0c;
@@ -472,7 +499,7 @@ L6e44:
 		}
 		if (c != f.v34 || f.sel.a08 == 0)
 			goto L6fa2;
-		if (d2_ShowModalMessageBox(*(char**) 0x14abbf8, 1) == 0)
+		if (d2_ShowModalMessageBox(*(char**) ADDR_14ABBF8, 1) == 0)
 			goto L6fa2;
 		for (i = 0; i < 3; i++) {
 			fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
@@ -481,9 +508,9 @@ L6e44:
 		memset(&f.msg, 0, 0xf8);
 		f.msg.type = 0x31;
 		f.msg.b36 = 1;
-		f.msg.f08 = G(0x7f4ca4 + *(unsigned short*) 0x774970 * 0x21c);
+		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 		f.msg.f0c = *(int*) (a1 + 1);
-		f.msg.f28 = G(0x7f4c00);
+		f.msg.f28 = G(ADDR_7F4C00);
 		f.msg.f2c = G(0x7f4c04);
 		f.msg.f30 = G(0x7f4c08);
 		f.msg.w34 = *(short*) 0x7f4c0c;
@@ -564,7 +591,7 @@ L6fa2:
 		if (d2_DialogButtonAction == -1)
 			goto L77c4;
 		for (k = 0; k < 0xc; k++) {
-			if (G(0x67d370) != f.rows[k].a0c)
+			if (G(ADDR_67D370) != f.rows[k].a0c)
 				continue;
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
@@ -594,7 +621,7 @@ L6fa2:
 			}
 		}
 		f.v10 = 0xc;
-		c = G(0x67d370);
+		c = G(ADDR_67D370);
 		if (c == f.v28 && f.v18 != -1) {
 			el = he_StartHandlungSearch(2, 0, 6, 3, G(a1 + 1));
 			if (el != 0) {
@@ -603,9 +630,9 @@ L6fa2:
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 6;
 				f.msg.b36 = 1;
-				f.msg.f08 = G(0x7f4ca4 + *(unsigned short*) 0x774970 * 0x21c);
+				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 				f.msg.f0c = *(int*) (a1 + 1);
-				f.msg.f28 = G(0x7f4c00);
+				f.msg.f28 = G(ADDR_7F4C00);
 				f.msg.f2c = G(0x7f4c04);
 				f.msg.f30 = G(0x7f4c08);
 				f.msg.w34 = *(short*) 0x7f4c0c;
@@ -626,7 +653,7 @@ L6fa2:
 			d2_DispatchTutorialInput(0x22, 0, 0, 0);
 		} else if (c == f.v1c && f.v18 != -1
 			&& *(signed char*) 0x7747b0 >= 0) {
-			if (d2_ShowModalMessageBox(*(char**) 0x14abbf8, 1) == 0)
+			if (d2_ShowModalMessageBox(*(char**) ADDR_14ABBF8, 1) == 0)
 				goto L77c4;
 			for (i = 0; i < 3; i++) {
 				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
@@ -635,9 +662,9 @@ L6fa2:
 			memset(&f.msg, 0, 0xf8);
 			f.msg.type = 0x31;
 			f.msg.b36 = 1;
-			f.msg.f08 = G(0x7f4ca4 + *(unsigned short*) 0x774970 * 0x21c);
+			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 			f.msg.f0c = *(int*) (a1 + 1);
-			f.msg.f28 = G(0x7f4c00);
+			f.msg.f28 = G(ADDR_7F4C00);
 			f.msg.f2c = G(0x7f4c04);
 			f.msg.f30 = G(0x7f4c08);
 			f.msg.w34 = *(short*) 0x7f4c0c;
@@ -672,9 +699,9 @@ L6fa2:
 				memset(&f.msg, 0, 0xf8);
 				f.msg.type = 0x32;
 				f.msg.b36 = 2;
-				f.msg.f08 = G(0x7f4ca4 + *(unsigned short*) 0x774970 * 0x21c);
+				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 				f.msg.f0c = *(int*) (a1 + 1);
-				f.msg.f28 = G(0x7f4c00);
+				f.msg.f28 = G(ADDR_7F4C00);
 				f.msg.f2c = G(0x7f4c04);
 				f.msg.f30 = G(0x7f4c08);
 				f.msg.w34 = *(short*) 0x7f4c0c;

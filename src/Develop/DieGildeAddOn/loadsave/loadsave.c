@@ -751,6 +751,11 @@ int __cdecl ls_SaveDynamicEntities(void* f)
  * the server reads that field into a local because it has no such variable; and the client writes the
  * fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds back and the server's
  * loader does not. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x508750: addresses read from its body (D18) */
+#define ADDR_774970 0x71da90
+#else
+#define ADDR_774970 0x774970
+#endif
 /* ADDRESS: GOLDDE 0x00508750 */
 int __cdecl ls_SaveEntities(void* file)
 {
@@ -770,7 +775,7 @@ int __cdecl ls_SaveEntities(void* file)
 		return 0;
 	}
 #else
-	if (vfs_fwrite((void*) 0x774970, 2, 1, s) <= 0) {
+	if (vfs_fwrite((void*) ADDR_774970, 2, 1, s) <= 0) {
 		return 0;
 	}
 #endif

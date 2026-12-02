@@ -31,6 +31,13 @@ int __cdecl fcn_0064e1fd(void*);
 void* __cdecl m_alloc(int, int);
 void __cdecl m_FreeTracked(void*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x468080: addresses read from its body (D18) */
+#define ADDR_6750E8 0x620094
+#define ADDR_67D940 0x6280d8
+#else
+#define ADDR_6750E8 0x6750e8
+#define ADDR_67D940 0x67d940
+#endif
 /* ADDRESS: GOLDTL 0x00475a00 */
 /* ADDRESS: GOLDDE 0x00468080 */
 int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
@@ -51,7 +58,7 @@ int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
 	unsigned char t;
 	void* f;
 
-	f = fcn_0064e2f9(name, (char*) 0x6750e8);
+	f = fcn_0064e2f9(name, (char*) ADDR_6750E8);
 	if (f != 0) {
 		fcn_0064e48f(f, 0xe, 0);
 		fcn_0064ebe4(&bi, 1, 0x28, f);
@@ -61,7 +68,7 @@ int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
 			rev = h >= 0;
 			bi.height = abs(h);
 			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3,
-			    (char*) 0x67d940);
+			    (char*) ADDR_67D940);
 			i = 0;
 			if (bi.height > 0) {
 			align = (bi.width * 3) & 3;

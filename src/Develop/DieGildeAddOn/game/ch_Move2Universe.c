@@ -16,6 +16,11 @@ void __cdecl ch_SetPosition(char* obj, float* position, int flag);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl ch_SetVisible(char* obj, int shown);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x406530: addresses read from its body (D18) */
+#define ADDR_675A40 0x6209b8
+#else
+#define ADDR_675A40 0x675a40
+#endif
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDE 0x00406530 */
 void __cdecl ch_Move2Universe(char* a0)
@@ -32,7 +37,7 @@ void __cdecl ch_Move2Universe(char* a0)
 	contextIndex = *(int*) (a0 + 0x30);
 	character = *(char**) (a0 + 0x14);
 	if (contextIndex < 0) {
-		ReportClientMessage((char*) 0x675a40);
+		ReportClientMessage((char*) ADDR_675A40);
 		ch_RemoveQueueEntry(action);
 		return;
 	}

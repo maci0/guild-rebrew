@@ -71,6 +71,13 @@ typedef struct {
 	char pad70[0x88];
 } Req_59c000;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5812a0: addresses read from its body (D18) */
+#define ADDR_7E35E0 0xffffba
+#define ADDR_779160 0x7214e0
+#else
+#define ADDR_7E35E0 0x7e35e0
+#define ADDR_779160 0x779160
+#endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLDDE 0x005812a0 */
 int __cdecl d2_RunMetalProduktionDialog(char* building)
@@ -127,7 +134,7 @@ int __cdecl d2_RunMetalProduktionDialog(char* building)
 			any = 0;
 			p = (int*) 0x7e30e0;
 			do {
-				if ((int) p >= 0x7e35e0)
+				if ((int) p >= ADDR_7E35E0)
 					break;
 				if (p[-4] == 0xffff)
 					break;
@@ -145,7 +152,7 @@ int __cdecl d2_RunMetalProduktionDialog(char* building)
 								if (*p == 0xffff)
 									break;
 								row = *(char**) (*p * 0x21c + 0x7f4e1c);
-								if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) && (*(unsigned short*) (row + 0xac) == *(unsigned int*) (0x779160 + k * 0x58)))
+								if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) && (*(unsigned short*) (row + 0xac) == *(unsigned int*) (ADDR_779160 + k * 0x58)))
 									*(char*) (*p * 0x21c + 0x7f4e28) = 1;
 								p += 10;
 							} while ((int) p < 0x7e35d0);
@@ -167,7 +174,7 @@ int __cdecl d2_RunMetalProduktionDialog(char* building)
 							req.c2c = gm_GameTimeHour;
 							req.c30 = gm_GameTimeSliceDword;
 							req.c34 = gm_GameTimeTailWord;
-							req.id = *(unsigned short*) (0x779160 + k * 0x58);
+							req.id = *(unsigned short*) (ADDR_779160 + k * 0x58);
 							req.f12 = *(unsigned int*) (building + 1);
 							req.f16 = 0;
 							req.f20 = 0;
@@ -215,7 +222,7 @@ located:
 			any = 0;
 			p = (int*) 0x7e30e0;
 			do {
-				if ((int) p >= 0x7e35e0)
+				if ((int) p >= ADDR_7E35E0)
 					break;
 				if (p[-4] == 0xffff)
 					break;
@@ -239,7 +246,7 @@ located:
 		gm_CollectTradeItemsByKind(building);
 		if (count < 0x10) {
 			p = (int*) 0x90d520;
-			acc = (int*) (0x779160 + count * 0x58);
+			acc = (int*) (ADDR_779160 + count * 0x58);
 			for (i = 0; i < (int) (unsigned short) g_7f3ee4 && (int) acc < 0x7796e0; i++) {
 				row = (char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*p]));
 				if (*row == 0x17)
@@ -254,7 +261,7 @@ located:
 				}
 				if (found) {
 					for (m = 0; m < count; m++) {
-						if (*(int*) (0x779160 + m * 0x58) == *p)
+						if (*(int*) (ADDR_779160 + m * 0x58) == *p)
 							break;
 					}
 					if (m == count) {
@@ -274,7 +281,7 @@ nextcand:
 			for (k = 0; k < count; k++) {
 				*acc = 0x7fffffff;
 				for (j = 0; j < 4; j++) {
-					row = (char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (0x779160 + k * 0x58)]));
+					row = (char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (ADDR_779160 + k * 0x58)]));
 					*(int*) (0x779164 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_ids[j];
 					*(int*) (0x779174 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_amounts[j];
 					if (!*(int*) (0x779164 + k * 0x58 + j * 4))
@@ -287,8 +294,8 @@ nextcand:
 							*acc = gm_GetMsgField(q, m) / *(int*) (0x779174 + k * 0x58 + j * 4);
 					}
 				}
-				*acc = ((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (0x779160 + k * 0x58)].value_036 * *acc;
-				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) (0x779160 + k * 0x58));
+				*acc = ((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (ADDR_779160 + k * 0x58)].value_036 * *acc;
+				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) (ADDR_779160 + k * 0x58));
 				if (m)
 					acc[1] = gm_GetMsgField(q, m);
 				else

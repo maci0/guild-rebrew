@@ -86,6 +86,13 @@ int __cdecl d2_RunRoomSlotDialog();
 /* Record blocks begin at 0x3c/0x134/0x22c; the 0x400-byte text buffer
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
+#define ADDR_7F4C08 0xac2484
+#define ADDR_1015EA0 0xfbb300
+#else
+#define ADDR_7F4C08 0x7f4c08
+#define ADDR_1015EA0 0x1015ea0
+#endif
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDE 0x005a05a0 */
 void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
@@ -219,7 +226,7 @@ label_5be43c:
                   v14 = v1;
                 }
                 v42 = 0x12;
-                v47 = (*(int *)0x7f4c08);
+                v47 = (*(int *)ADDR_7F4C08);
                 v14 = (unsigned int *)(frame + 0x134);
                 v49 = 1;
                 v51 = 0;
@@ -269,7 +276,7 @@ label_5be43c:
                 v34 = (*(int *)0x7f4c00);
                 v35 = (*(int *)0x7f4c04);
                 v39 = *(unsigned int *)&v4[1];
-                v36 = (*(int *)0x7f4c08);
+                v36 = (*(int *)ADDR_7F4C08);
                 v37 = (*(int *)0x7f4c0c);
                 v14 = (unsigned int *)(frame + 0x3c);
 label_5be96f:
@@ -312,7 +319,7 @@ label_5be970:
                 v56 = (*(int *)0x7f4c00);
                 v57 = (*(int *)0x7f4c04);
                 v61 = *(unsigned int *)&v4[1];
-                v58 = (*(int *)0x7f4c08);
+                v58 = (*(int *)ADDR_7F4C08);
                 v59 = (*(int *)0x7f4c0c);
                 v14 = (unsigned int *)(frame + 0x22c);
                 goto label_5be96f;
@@ -333,8 +340,8 @@ label_5be970:
       if (((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe]) && ((int)v15 <= (int)(unsigned int)*(unsigned char *)((int)v4 + 0x1d))) {
 label_5bea02:
         if (v29 != -1) {
-          *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *)0x1015ea0)) = 1;
-          *(unsigned int *)(v29 * 0x2f4 + 0x4c + (*(int *)0x1015ea0)) = 1;
+          *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
+          *(unsigned int *)(v29 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
         }
       }
     }
@@ -347,16 +354,16 @@ label_5bea02:
     }
     if ((3 <= *(int *)&v4[7]) || (v7)) {
       if (v28 != -1) {
-        *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)0x1015ea0)) = 1;
-        *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)0x1015ea0)) = 1;
+        *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
+        *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
         if (!v7) goto label_5bea6c;
         v11 = (*(int *)0x14a5714);
         d2_SetControlText(v28,v11); // crossjump-dupe
       }
     }
     else if (v28 != -1) {
-      *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)0x1015ea0)) = 0;
-      *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)0x1015ea0)) = 0;
+      *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 0;
+      *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 0;
 label_5bea6c:
       v11 = (*(int *)0x14a5710);
       d2_SetControlText(v28,v11);

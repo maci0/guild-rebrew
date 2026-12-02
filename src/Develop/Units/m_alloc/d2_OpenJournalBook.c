@@ -15,6 +15,11 @@ extern void __cdecl d2_SetGroupVisibility(int a0, int a1);
 extern void __cdecl d3_SetFogEnabled(int a0);
 extern void __cdecl sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a6);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
+#define ADDR_6A3180 0x64d6b8
+#else
+#define ADDR_6A3180 0x6a3180
+#endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDE 0x0051d530 */
 int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
@@ -32,7 +37,7 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
     unsigned int *v10;
     unsigned int *v1;
 
-    v3 = (int *)m_alloc(0x274, (char *)0x6a3180);
+    v3 = (int *)m_alloc(0x274, (char *)ADDR_6A3180);
     if (v3 == 0)
         return 0;
     v4 = d3_FindSceneObjectByName(a0, 1);

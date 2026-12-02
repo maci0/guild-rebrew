@@ -31,6 +31,11 @@ int __cdecl d2_CloseWindow(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f9bc0: addresses read from its body (D18) */
+#define ADDR_1038150 0xfdd5b0
+#else
+#define ADDR_1038150 0x1038150
+#endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
 /* ADDRESS: GOLDDE 0x004f9bc0 */
 void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
@@ -47,7 +52,7 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 	int k;
 
 	i = 0;
-	v1 = *(int*) (0x1038150 + g_7f4c10 * 0x2bc);
+	v1 = *(int*) (ADDR_1038150 + g_7f4c10 * 0x2bc);
 	for (; i < g_85ab60; i++) {
 		st = 0;
 		if (((OBJECT_PROTOTYPE *)lpObjektePROT)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id].kind == 6) {

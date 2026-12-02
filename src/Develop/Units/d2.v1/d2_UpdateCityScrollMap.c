@@ -28,6 +28,19 @@ void __cdecl d2_DestroyElement(int);
 void __cdecl d2_ScrollWindow(int, int, int);
 char* __cdecl fcn_0050d490(char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x595bf0: addresses read from its body (D18) */
+#define ADDR_86834C 0x8103ec
+#define ADDR_868350 0x8103f0
+#define ADDR_1015F40 0xfbb3a0
+#define ADDR_7F4CA2 0x79cd42
+#define ADDR_7F4CF4 0x79cd94
+#else
+#define ADDR_86834C 0x86834c
+#define ADDR_868350 0x868350
+#define ADDR_1015F40 0x1015f40
+#define ADDR_7F4CA2 0x7f4ca2
+#define ADDR_7F4CF4 0x7f4cf4
+#endif
 /* ADDRESS: GOLDTL 0x005b11f0 */
 /* ADDRESS: GOLDDE 0x00595bf0 */
 void __cdecl d2_UpdateCityScrollMap(int* state)
@@ -55,15 +68,15 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 	unsigned char kind;
 
 	view = *(char**) tp_ch_PathGrid;
-	ox = *(int*) (gm_ActiveTownIndex * 0x2f4 + 0x86834c);
-	oy = *(int*) (gm_ActiveTownIndex * 0x2f4 + 0x868350);
+	ox = *(int*) (gm_ActiveTownIndex * 0x2f4 + ADDR_86834C);
+	oy = *(int*) (gm_ActiveTownIndex * 0x2f4 + ADDR_868350);
 	d2_CurrentWindowId = state[2];
-	d2_CurrentWindow = (char*) (state[2] * 0x3cc + 0x1015f40);
+	d2_CurrentWindow = (char*) (state[2] * 0x3cc + ADDR_1015F40);
 	t = d2_CurrentWindow;
 	if (g_6ab3dc) {
 		state[0x9e7] = 0;
-		state[0x9e7] = d2_UpdateWindowDrag((char*) (state[2] * 0x3cc + 0x1015f40));
-		state[0x9e7] |= d2_ScrollMapViewport((char*) (state[2] * 0x3cc + 0x1015f40));
+		state[0x9e7] = d2_UpdateWindowDrag((char*) (state[2] * 0x3cc + ADDR_1015F40));
+		state[0x9e7] |= d2_ScrollMapViewport((char*) (state[2] * 0x3cc + ADDR_1015F40));
 		if (state[0x9e7] != 0) {
 			state[0x9e8] = gm_GameTicks;
 		}
@@ -77,7 +90,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 			if (i != -1 && i == *(int*) (p - 4)) {
 				w = *(unsigned short*) (*(int*) p + 0x27);
 				if (w != 0xffff
-				    && *(unsigned char*) (w * 0x21c + 0x7f4ca2) < 10) {
+				    && *(unsigned char*) (w * 0x21c + ADDR_7F4CA2) < 10) {
 					d2_RunPersonDialog((char*) (w * 0x21c + 0x7f4ca0));
 					i = d2_CurrentElementId;
 				}
@@ -133,10 +146,10 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 				if (w == 0xffff) {
 					goto check;
 				}
-				kind = *(unsigned char*) (w * 0x21c + 0x7f4ca2);
+				kind = *(unsigned char*) (w * 0x21c + ADDR_7F4CA2);
 				if (kind == 6 || kind == 7 || kind == 5) {
 					n = d2_CreateElement(*(int*) (d2_CurrentWindow + 4) + sx, *(int*) (d2_CurrentWindow + 8) + sy,
-					    *(int*) (w * 0x21c + 0x7f4cf4) - 0x53);
+					    *(int*) (w * 0x21c + ADDR_7F4CF4) - 0x53);
 					*slot = n;
 					if (n == -1) {
 						goto next;

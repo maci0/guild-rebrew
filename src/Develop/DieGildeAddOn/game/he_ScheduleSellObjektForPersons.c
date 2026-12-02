@@ -18,12 +18,17 @@ extern pos14_7f4c00 gm_GameTime;
 #pragma pack()
 // SIZE 0xe
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49fa60: addresses read from its body (D18) */
+#define ADDR_79CCA0 0x79cca4
+#else
+#define ADDR_79CCA0 0x79cca0
+#endif
 /* ADDRESS: GOLDTL 0x004b1740 */
 /* ADDRESS: GOLDDE 0x0049fa60 */
 int __cdecl he_ScheduleSellObjektForPersons(void)
 {
 #if defined(REBREW_GOLDDE)
-#define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
+#define gm_GameTime (*(pos14_7f4c00*) ADDR_79CCA0)
 #define HE_SELL_PERSON_START 0x79cd44
 #define HE_SELL_PERSON_END 0x802144
 #else

@@ -26,6 +26,13 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
 void __cdecl he_FreeAction(char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: addresses read from its body (D18) */
+#define ADDR_6A7E18 0x652088
+#define ADDR_6A7E3C 0x1000000
+#else
+#define ADDR_6A7E18 0x6a7e18
+#define ADDR_6A7E3C 0x6a7e3c
+#endif
 /* ADDRESS: GOLDTL 0x00576c90 */
 /* ADDRESS: GOLDDE 0x0055cbc0 */
 void __cdecl he_RunAssassinAction(char* e)
@@ -71,7 +78,7 @@ void __cdecl he_RunAssassinAction(char* e)
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
 			goto done;
 		}
-		*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, (char*) 0x6a7e18);
+		*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, (char*) ADDR_6A7E18);
 		cm_SendSetHE(1, e);
 		goto done;
 	case 1:
@@ -146,7 +153,7 @@ void __cdecl he_RunAssassinAction(char* e)
 		if (p == 0) {
 			goto minus_one;
 		}
-		*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (e + 0xb8), *(int*) (e + 0xb0), -1, 0, 0, (char*) 0x6a7e18);
+		*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (e + 0xb8), *(int*) (e + 0xb0), -1, 0, 0, (char*) ADDR_6A7E18);
 		*(int*) (e + 0x84) = cm_SendSetHE(5, e);
 		goto done;
 	case 5:
@@ -197,7 +204,7 @@ void __cdecl he_RunAssassinAction(char* e)
 			*(int*) (e + 0xc4) = *(int*) (r + 4);
 			*(int*) (e + 0xc8) = 1;
 			cm_SendCancelCharacterActions(*(int*) (q + 4));
-			ch_StartMovement(*(int*) (q + 4), *(int*) (e + 0xac), -1, 0, 1, (char*) 0x6a7e3c);
+			ch_StartMovement(*(int*) (q + 4), *(int*) (e + 0xac), -1, 0, 1, (char*) ADDR_6A7E3C);
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 5, 0);
 			*(int*) (e + 0x84) = cm_SendSetHE(7, e);
@@ -207,7 +214,7 @@ void __cdecl he_RunAssassinAction(char* e)
 		*(int*) (e + 0xc4) = -1;
 		*(int*) (e + 0xc8) = 0;
 		cm_SendCancelCharacterActions(*(int*) (q + 4));
-		ch_StartMovement(*(int*) (q + 4), *(int*) (e + 0xac), -1, 0, 1, (char*) 0x6a7e3c);
+		ch_StartMovement(*(int*) (q + 4), *(int*) (e + 0xac), -1, 0, 1, (char*) ADDR_6A7E3C);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0xf, 0);
 		*(int*) (e + 0x84) = cm_SendSetHE(6, e);

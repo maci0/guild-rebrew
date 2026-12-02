@@ -78,6 +78,13 @@ void __cdecl d3_ClearActionTimers(void);
 void __cdecl ReportClientMessage(char* msg);
 int __cdecl msx_RestoreMusicIfAllowed(void);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4cd040: addresses read from its body (D18) */
+#define ADDR_68BD14 0x636364
+#define ADDR_68CC9C 0x6a0003
+#else
+#define ADDR_68BD14 0x68bd14
+#define ADDR_68CC9C 0x68cc9c
+#endif
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDE 0x004cd040 */
 void __cdecl cut_MainDuell(char* a0)
@@ -143,7 +150,7 @@ void __cdecl cut_MainDuell(char* a0)
     else if (sel == 1)
         msx_StartMusicIfAllowed((char*) 0x68bd2c);
     else
-        msx_StartMusicIfAllowed((char*) 0x68bd14);
+        msx_StartMusicIfAllowed((char*) ADDR_68BD14);
 
     snd = (int) sb_LoadSampleBank((char*) 0x68ce14, 0);
     bank = sb_LoadLocalizedSampleBank((char*) 0x68ce08, 0);
@@ -321,7 +328,7 @@ void __cdecl cut_MainDuell(char* a0)
     if (p != 0) {
         if (*(unsigned char*) (p + 0x166) != 0) {
             io_AppendText((char*) (0x1123 + *(unsigned char*) (p + 9)), *(unsigned short*) p);
-            d3snd_PlaySoundEffect(-8, 0, (int) 0x68cc9c, *(unsigned char*) (p + 9) + 1);
+            d3snd_PlaySoundEffect(-8, 0, (int) ADDR_68CC9C, *(unsigned char*) (p + 9) + 1);
             if (srv_GetEntityOfficeSlot(p, outR, outS) != 0) {
                 if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + (gm_LocalPlayerSlot & 0xffff) * 0x21c)) {
                     amt_SendOfficeCommand(outS[0], 0, 0, 4, 0xff);
@@ -340,7 +347,7 @@ void __cdecl cut_MainDuell(char* a0)
         }
     } else {
         io_AppendText((char*) (0x1122), sB.id & 0xffff, sA.id & 0xffff);
-        d3snd_PlaySoundEffect(-8, 0, (int) 0x68cc9c, 0);
+        d3snd_PlaySoundEffect(-8, 0, (int) ADDR_68CC9C, 0);
     }
 
     cut_WaitTicks(5);

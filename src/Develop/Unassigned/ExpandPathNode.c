@@ -23,6 +23,11 @@ typedef struct PathGrid {
 	int width;
 	PathNode* nodes;
 } PathGrid;
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41ea70: addresses read from its body (D18) */
+#define ADDR_678C10 0xfd0c8d
+#else
+#define ADDR_678C10 0x678c10
+#endif
 /* ADDRESS: GOLDTL 0x00421ba0 */
 /* ADDRESS: GOLDDE 0x0041ea70 */
 unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
@@ -48,7 +53,7 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 	}
 	for (i = 0; i < 8; i++) {
 		t = g_678c20[i & 7];
-		t += ((short*) 0x678c10)[i & 7];
+		t += ((short*) ADDR_678C10)[i & 7];
 		idx = (unsigned short) (node + t);
 		q = &grid->nodes[idx];
 		if (q->mark == g_14cbc72 && (q->flags & g_14cbc68) != 0) {

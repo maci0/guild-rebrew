@@ -10,6 +10,11 @@ float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int 
 /* Aggregates the city records by vote state, averages a weighted random score
  * over them and posts one of three localized messages for the winning side, or
  * -5 when that side has no identified representative. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b10a0: addresses read from its body (D18) */
+#define ADDR_68A958 0x71c18c
+#else
+#define ADDR_68A958 0x68a958
+#endif
 /* ADDRESS: GOLDTL 0x004c35f0 */
 /* ADDRESS: GOLDDE 0x004b10a0 */
 void __cdecl d3snd_PlayWorkerOrderVoice(void)
@@ -72,7 +77,7 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 			return;
 		}
 		if (average == 1) {
-			d3snd_PlaySoundEffect(loudId, g_772e6c, (char*) 0x68a958, -1);
+			d3snd_PlaySoundEffect(loudId, g_772e6c, (char*) ADDR_68A958, -1);
 			return;
 		}
 		if (average >= 2) {
@@ -84,7 +89,7 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 	if (quietId == 0xffff) {
 no_representative:
 		quietId = -5;
-		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) 0x68a958, -1);
+		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) ADDR_68A958, -1);
 		return;
 	}
 	if (average == 0) {
@@ -92,7 +97,7 @@ no_representative:
 		return;
 	}
 	if (average == 1) {
-		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) 0x68a958, -1);
+		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) ADDR_68A958, -1);
 		return;
 	}
 	if (average >= 2) {

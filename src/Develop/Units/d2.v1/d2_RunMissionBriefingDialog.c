@@ -15,6 +15,15 @@ extern void __cdecl sb_StopVoice(void *node, int a);
 extern void __cdecl main_RunFrameLoop(int a, int b);
 extern void __cdecl d2_DestroyForm(void *obj);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4a38c0: addresses read from its body (D18) */
+#define ADDR_681130 0x62b780
+#define ADDR_6811B0 0x62b800
+#define ADDR_681180 0x62b800
+#else
+#define ADDR_681130 0x681130
+#define ADDR_6811B0 0x6811b0
+#define ADDR_681180 0x681180
+#endif
 /* ADDRESS: GOLDTL 0x004b5630 */
 /* ADDRESS: GOLDDE 0x004a38c0 */
 void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
@@ -27,12 +36,12 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	unsigned i;
 
 	d3snd_StopTrackedVoices();
-	obj = d2_LoadForm(0, 0, (const char *) 0x681130);
+	obj = d2_LoadForm(0, 0, (const char *) ADDR_681130);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9b));
 	d2_SetForm(obj, 2);
-	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (ADDR_6811B0));
 	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
 	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
@@ -114,12 +123,12 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) (0x6811b0));
+	io_AppendText((char*) (ADDR_6811B0));
 	io_AppendText((char*) (0x1b9e));
 	io_AppendText((char*) (*(int *) (mission + 8) + 2));
 	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
-		sprintf(buf, (const char *) 0x681180, *(unsigned *) (mission + 0x10));
+		sprintf(buf, (const char *) ADDR_681180, *(unsigned *) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 		if (sb_CheckVoicePlaying(node)) {
 			while (main_RunFrameLoop(0, b), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {

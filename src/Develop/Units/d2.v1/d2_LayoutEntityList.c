@@ -9,6 +9,11 @@ void __cdecl d2_PositionControl(int, int, int);
  * xor eax on any exit); the sole observed caller at 0x005a5744 ignores
  * EAX (overwrites at 0x005a574c). Return 0 documented as scoped
  * limitation, not native-evidenced void. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x589ed0: addresses read from its body (D18) */
+#define ADDR_6AAC68 0xc02484
+#else
+#define ADDR_6AAC68 0x6aac68
+#endif
 /* ADDRESS: GOLDTL 0x005a51c0 */
 /* ADDRESS: GOLDDE 0x00589ed0 */
 int __cdecl d2_LayoutEntityList(unsigned char* entity)
@@ -63,7 +68,7 @@ int __cdecl d2_LayoutEntityList(unsigned char* entity)
 			slot_val = *(int*) slot_ptr;
 			if (slot_val == (int) sort_key) {
 				*(int*) name_a = *(int*) 0x6aac64;
-				*(int*) (name_a + 4) = *(int*) 0x6aac68;
+				*(int*) (name_a + 4) = *(int*) ADDR_6AAC68;
 				*(unsigned short*) (name_a + 8) = *(unsigned short*) 0x6aac6c;
 			} else if (slot_val == 0) {
 				*(int*) name_a = *(int*) 0x6aac58;
@@ -76,7 +81,7 @@ int __cdecl d2_LayoutEntityList(unsigned char* entity)
 			slot_val = *(int*) next_field;
 			if (slot_val == (int) sort_key) {
 				*(int*) name_b = *(int*) 0x6aac64;
-				*(int*) (name_b + 4) = *(int*) 0x6aac68;
+				*(int*) (name_b + 4) = *(int*) ADDR_6AAC68;
 				*(unsigned short*) (name_b + 8) = *(unsigned short*) 0x6aac6c;
 			} else if (slot_val == 0) {
 				*(int*) name_b = *(int*) 0x6aac58;

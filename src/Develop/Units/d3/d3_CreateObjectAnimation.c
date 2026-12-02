@@ -8,6 +8,13 @@ void __cdecl d3_BuildAnimSplineTangents(void* a0);
 
 #pragma optimize("y", off)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x42cfa0: addresses read from its body (D18) */
+#define ADDR_67A0F8 0x624d5c
+#define ADDR_67A0DC 0x624d40
+#else
+#define ADDR_67A0F8 0x67a0f8
+#define ADDR_67A0DC 0x67a0dc
+#endif
 /* ADDRESS: GOLDTL 0x004339e0 */
 /* ADDRESS: GOLDDE 0x0042cfa0 */
 int* __cdecl d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
@@ -23,7 +30,7 @@ int* __cdecl d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int 
 		d3_FreeObjectAnimation(a0);
 	}
 	if (*(int*) (a0 + 0x218) == 4 || *(int*) (a0 + 0x218) == 3) {
-		animation = (int*) m_alloc(0x44, (char*) 0x67a0f8);
+		animation = (int*) m_alloc(0x44, (char*) ADDR_67A0F8);
 		animation[0] = frameCount;
 		*(D3_ANIMATION_OPTIONS*) (animation + 0xb) = flags;
 		animation[4] = 100;
@@ -33,7 +40,7 @@ int* __cdecl d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int 
 		
 		*(unsigned char*) ((char*) animation + 0x2d) = *(unsigned char*) ((char*) animation + 0x2d) & 0xdf;
 		*(unsigned char*) ((char*) animation + 0x34) = *(unsigned char*) ((char*) animation + 0x34) & 0xdf | 0x10;
-		v3 = (int*) m_alloc(frameCount * 0x58, (char*) 0x67a0dc);
+		v3 = (int*) m_alloc(frameCount * 0x58, (char*) ADDR_67A0DC);
 		animation[0x10] = (int) v3;
 		copy_count = *animation * 0x58;
 		__asm {

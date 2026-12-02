@@ -155,6 +155,19 @@ void __cdecl fcn_004c2d90(float, int);
 #define ENTCLASS(t) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(t)].level)
 #define OBJBYTE (*(unsigned char *) obj)
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */
+#define ADDR_67D67C 0x627e84
+#define ADDR_662318 0x6152b0
+#define ADDR_10161B4 0xfbb614
+#define ADDR_774654 0x71d770
+#define ADDR_7E46AC 0x78c7f8
+#else
+#define ADDR_67D67C 0x67d67c
+#define ADDR_662318 0x662318
+#define ADDR_10161B4 0x10161b4
+#define ADDR_774654 0x774654
+#define ADDR_7E46AC 0x7e46ac
+#endif
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDE 0x00526b30 */
 void __cdecl gm_BeginPlayerTurn(void)
@@ -197,13 +210,13 @@ void __cdecl gm_BeginPlayerTurn(void)
 		g_1040484 = 0;
 		g_104048c = d2_ScreenHeight;
 		if (g_774978 == 0) {
-			hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0, 1);
+			hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0, 1);
 			while (!(*(unsigned char*) hp & 4)) {
 				main_RunFrameLoop(0, 0x24087);
 			}
 			d2_SetBackdropResource(0x79d);
 			d2_ReleaseOverlaySprite(hp);
-			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x32, 0xa);
+			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x32, 0xa);
 		}
 	}
 	if (gm_ClientModeFlags & 4) {
@@ -216,7 +229,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	gm_FindRichestEntity(&pos.out, &i);
 	i = 0;
 	tm.stamp = pos.clock.a;
-	tm.now = (*(int (__stdcall **) (void)) 0x662318) ();
+	tm.now = (*(int (__stdcall **) (void)) ADDR_662318) ();
 	wait = cm_RequestSysMessage(0, &tm);
 	while (cm_GetCommandStatus(wait) == 0) {
 		cm_StepCommandQueue();
@@ -321,7 +334,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		fcn_004727a0(w, 2);
 		fcn_00519190(0x7d);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(w, 1), 0x767);
-		*(int*) (0x10161b4 + d2_GetFormWindow(w, 1) * 972) = 0x18;
+		*(int*) (ADDR_10161B4 + d2_GetFormWindow(w, 1) * 972) = 0x18;
 		fcn_004727a0(w, 1);
 		fcn_00519190(0x2051, &pos, (int) g_696540[season],
 			     (int) g_696550[season] % 12);
@@ -367,12 +380,12 @@ void __cdecl gm_BeginPlayerTurn(void)
 		fcn_00519190(0x1efa, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x194));
 		while (main_RunFrameLoop(0x540020, 0x24087) != 0) {
 			if (d2_DialogButtonAction == 2 || io_LastKeyScancode[0] == 0x1c) {
-				*(int*) 0x774654 = 1;
+				*(int*) ADDR_774654 = 1;
 			}
 		}
-		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x1e, 1);
+		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x1e, 1);
 		while (!(*(unsigned char*) hp & 4)) {
-			main_RunFrameLoop(0, *(int*) 0x7e46ac | 0x80);
+			main_RunFrameLoop(0, *(int*) ADDR_7E46AC | 0x80);
 		}
 		d2_DestroyScrollPerga();
 		d2_ClearBackdropResource();
@@ -395,7 +408,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		if (hp != 0) {
 			d2_ReleaseOverlaySprite(hp);
 		}
-		d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x32, 0xa);
+		d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x32, 0xa);
 	}
 	if (g_6a25b8 != -1) {
 		d2_SetFormVisibility(g_6a25b8, 1);

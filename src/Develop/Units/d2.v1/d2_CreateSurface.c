@@ -14,6 +14,11 @@ int __stdcall fcn_00610011(void* device, int width, int height, int kind, int st
 /* Texture wrapper: copies the source descriptor, derives the surface format,
  * rounds the size up to the power of two the device needs and allocates.
  * The descriptor filled by the resource callback is an inferred view. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x468e70: addresses read from its body (D18) */
+#define ADDR_67D944 0x6280dc
+#else
+#define ADDR_67D944 0x67d944
+#endif
 /* ADDRESS: GOLDTL 0x004770a0 */
 /* ADDRESS: GOLDDE 0x00468e70 */
 int __cdecl d2_CreateSurface(int* src, int flags)
@@ -39,7 +44,7 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	int* cb;
 	TexDesc desc;
 
-	tex = (int*) m_alloc(0x5c, (char*) 0x67d944);
+	tex = (int*) m_alloc(0x5c, (char*) ADDR_67D944);
 	if (tex == 0) {
 		return 0;
 	}

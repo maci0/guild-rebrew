@@ -24,6 +24,13 @@ void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5229b0: addresses read from its body (D18) */
+#define ADDR_7E1FD8 0x78a358
+#define ADDR_7E1FC0 0x78a340
+#else
+#define ADDR_7E1FD8 0x7e1fd8
+#define ADDR_7E1FC0 0x7e1fc0
+#endif
 /* ADDRESS: GOLDTL 0x0053b1b0 */
 /* ADDRESS: GOLDDE 0x005229b0 */
 int __cdecl d2_RunChooseTalentDialog(void)
@@ -42,10 +49,10 @@ int __cdecl d2_RunChooseTalentDialog(void)
 	int y;
 
 	v_ret = 0;
-	memset((void*) 0x7e1fd8, 0, 24);
+	memset((void*) ADDR_7E1FD8, 0, 24);
 	v_first = 1;
 	v_len = 0x7e;
-	memcpy(st, (void*) 0x7e1fc0, 44);
+	memcpy(st, (void*) ADDR_7E1FC0, 44);
 	v_id = -1;
 	for (i = 4; i < 6; i++) {
 		if (i < 4)
@@ -53,7 +60,7 @@ int __cdecl d2_RunChooseTalentDialog(void)
 		else
 			st[6 + st[i]] = (int) (st[6 + st[i]] + 63.0);
 	}
-	memcpy((void*) 0x7e1fc0, st, 44);
+	memcpy((void*) ADDR_7E1FC0, st, 44);
 	dlg = d2_LoadForm(0, 0, s_6a3bd4);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -85,7 +92,7 @@ int __cdecl d2_RunChooseTalentDialog(void)
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
 				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ae4)));
 				for (i = 0; i < 5; i++) {
-					if (st[6 + i] > ((int*)0x7e1fd8)[i]) {
+					if (st[6 + i] > ((int*)ADDR_7E1FD8)[i]) {
 						id = ids[2 * i];
 						((D2_CONTROL_TL*) (d2_Controls))[id].disabled = 0;
 						((D2_CONTROL_TL*) (d2_Controls))[id].value_060 = 0;
@@ -149,7 +156,7 @@ int __cdecl d2_RunChooseTalentDialog(void)
 						*(char*) 0x7e23e1 = 0x49;
 						break;
 					}
-					memcpy((void*) 0x7e1fc0, st, 44);
+					memcpy((void*) ADDR_7E1FC0, st, 44);
 					d2_DialogCloseRequested = 1;
 				} else if (d2_DialogButtonAction == 1) {
 					d2_DialogCloseRequested = 1;
@@ -166,7 +173,7 @@ int __cdecl d2_RunChooseTalentDialog(void)
 								st[6 + k] = (int) (st[6 + k] + 21.0f);
 								v_len = (int) (v_len - 21.0f);
 							}
-						} else if (st[6 + k] > ((int*) 0x7e1fd8)[k]) {
+						} else if (st[6 + k] > ((int*) ADDR_7E1FD8)[k]) {
 							st[6 + k] = (int) (st[6 + k] - 21.0f);
 							v_len = (int) (v_len + 21.0f);
 						}

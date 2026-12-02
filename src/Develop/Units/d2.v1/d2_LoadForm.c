@@ -283,6 +283,11 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
     return slot;
 }
 #else
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x463d60: addresses read from its body (D18) */
+#define ADDR_1038580 0xfe5a64
+#else
+#define ADDR_1038580 0x1038580
+#endif
 /* ADDRESS: GOLDTL 0x00470820 */
 /* ADDRESS: GOLDDE 0x00463d60 */
 int __cdecl d2_LoadForm(int posX, int posY, char* formName)
@@ -367,7 +372,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 	CloseVfsStream((void*) v15);
 	v35 = 1;
 	if (g_1038580) {
-		v15 = 0x1038580;
+		v15 = ADDR_1038580;
 		do {
 			if (v15 >= 0x1040604)
 				return -1;

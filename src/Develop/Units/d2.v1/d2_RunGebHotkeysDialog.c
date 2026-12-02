@@ -39,6 +39,11 @@ void __cdecl d2_FocusBookmarkSlot(void);
 int __cdecl main_RunFrameLoop(int, int); void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x577b50: addresses read from its body (D18) */
+#define ADDR_779D04 0x6a1c24
+#else
+#define ADDR_779D04 0x779d04
+#endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDE 0x00577b50 */
 void __cdecl d2_RunGebHotkeysDialog(void)
@@ -148,7 +153,7 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 		}
 		d2_UpdateRadioGroup(last_win);
 		i = *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1 &&
-			*(int*) (*(int*) (y + (unsigned long)&d2_RadioGroupItems) * 0xc + 0x779d04) != -1;
+			*(int*) (*(int*) (y + (unsigned long)&d2_RadioGroupItems) * 0xc + ADDR_779D04) != -1;
 		d2_SetElementEnabled(clicks[1], i);
 		d2_SetElementEnabled(clicks[0], *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1);
 		d2_FocusBookmarkSlot();

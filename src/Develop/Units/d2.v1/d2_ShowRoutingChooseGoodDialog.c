@@ -27,6 +27,11 @@ void __cdecl io_ClearInputState(void);
 /* Route one enhanced-building selection through the query engine: build the
  * window, walk the candidate query, spawn one icon record per hit, then keep
  * dispatching until the master loop closes the dialog. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4ac0e0: addresses read from its body (D18) */
+#define ADDR_6816E8 0x62bd38
+#else
+#define ADDR_6816E8 0x6816e8
+#endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDE 0x004ac0e0 */
 unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsigned int a2)
@@ -43,7 +48,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 
 	ret = a2;
 	src = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) *building];
-	a2 = d2_LoadForm(0, 0, (char*) 0x6816e8);
+	a2 = d2_LoadForm(0, 0, (char*) ADDR_6816E8);
 	d2_CenterDialogWindows(a2);
 	d2_SetForm(a2, 4);
 	d2_GetWindowListItem(a2, 4, io_AppendText((char*) (0x7d)));

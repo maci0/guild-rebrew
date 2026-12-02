@@ -27,6 +27,11 @@ int d2_GetEntityGearIcons(char* entity, int* out);
 void sv_ClearObjectSelection(void);
 void d2_DrawSkillBar(int a, int b, char* entity, int c, int d);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x512aa0: addresses read from its body (D18) */
+#define ADDR_7E30D0 0x6a0e8b
+#else
+#define ADDR_7E30D0 0x7e30d0
+#endif
 /* ADDRESS: GOLDTL 0x00529890 */
 /* ADDRESS: GOLDDE 0x00512aa0 */
 void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
@@ -96,7 +101,7 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 					}
 				}
 				v6 = 0;
-				v13 = (int*) 0x7e30d0;
+				v13 = (int*) ADDR_7E30D0;
 				do {
 					if (*v13 == v3) {
 						if (v6 < 0x20) {
@@ -108,7 +113,7 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 					v6 += 1;
 				} while ((int) v13 < 0x7e35d0);
 				v6 = 0;
-				v13 = (int*) 0x7e30d0;
+				v13 = (int*) ADDR_7E30D0;
 				do {
 					if (*v13 == 0xffff) {
 						break;
@@ -141,7 +146,7 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 					d2_CloseWindow(*(int*) (v6 + 0x7e30d8));
 					*(unsigned int*) (v6 + 0x7e30d8) = 0xffffffff;
 				}
-				*(int*) (v6 + 0x7e30d0) = v3;
+				*(int*) (v6 + ADDR_7E30D0) = v3;
 				*(unsigned int*) (v6 + 0x7e30dc) = 0;
 				v1 = *v12;
 				if (v1 == 0x10 || v1 == 0x13 || v1 == 0x04) {
@@ -151,11 +156,11 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 					*(unsigned int*) (v6 + 0x7e30d8) = v16;
 					d2_AddElementToWindow(4, 1, 0x5df, d2_CurrentWindowId);
 					d2_DrawSkillBar(0x10, 4,
-						(char*) (*(int*) (v6 + 0x7e30d0) * 0x21c
+						(char*) (*(int*) (v6 + ADDR_7E30D0) * 0x21c
 							+ 0x7f4ca0), 2, 0x4f1);
 					d2_AddElementToWindow(0x28, 1, 0x5e0, d2_CurrentWindowId);
 					d2_DrawSkillBar(0x34, 4,
-						(char*) (*(int*) (v6 + 0x7e30d0) * 0x21c
+						(char*) (*(int*) (v6 + ADDR_7E30D0) * 0x21c
 							+ 0x7f4ca0), 3, 0x4f1);
 				}
 				v16 = *(unsigned int*) (v6 + 0x7e30c0);
@@ -166,7 +171,7 @@ label_529c64:
 			v3 += 1;
 		} while ((int) v11 < 0x85a205);
 		v2 = (unsigned char*) building;
-		v13 = (int*) 0x7e30d0;
+		v13 = (int*) ADDR_7E30D0;
 		do {
 			if (*(int*) 0x100f1dc != -1) {
 				v3 = *v13;
@@ -304,7 +309,7 @@ label_529fe5:
 			v3 += 0x4e;
 			v13 = &v13[10];
 		} while (v3 < 0x9e8);
-		v13 = (int*) 0x7e30d0;
+		v13 = (int*) ADDR_7E30D0;
 		do {
 			if (*v13 != 0xffff) {
 				v7 = (unsigned int) (*(char*) (*v13 * 0x21c
@@ -316,7 +321,7 @@ label_529fe5:
 			v13 = &v13[10];
 		} while ((int) v13 < 0x7e35d0);
 		if (*(int*) 0x100f1dc == 0x51d) {
-			v14 = (unsigned int*) 0x7e30d0;
+			v14 = (unsigned int*) ADDR_7E30D0;
 			do {
 				if (v14[4]) {
 					he_AssignActionSlot(building, 0, *v14, 0);

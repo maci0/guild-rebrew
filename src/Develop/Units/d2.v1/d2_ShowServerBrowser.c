@@ -62,6 +62,13 @@ int __cdecl d2_PromptNetworkHost(void);
 int __cdecl d2_SelectRadioGroup(int, int);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(char*, char*, char*, char*);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521130: addresses read from its body (D18) */
+#define ADDR_9BADA0 0xff2500
+#define ADDR_9BADB0 0xa32494
+#else
+#define ADDR_9BADA0 0x9bada0
+#define ADDR_9BADB0 0x9badb0
+#endif
 /* ADDRESS: GOLDTL 0x00539930 */
 /* ADDRESS: GOLDDE 0x00521130 */
 unsigned int __cdecl d2_ShowServerBrowser(int a0)
@@ -300,7 +307,7 @@ label_539d27:
 								fcn_00521eb0(v32, (char*) ((int*) header2));
 								CloseVfsStream(v32);
 							}
-							memset((void*) 0x9bada0, 0, 0x30);
+							memset((void*) ADDR_9BADA0, 0, 0x30);
 
 
 
@@ -314,14 +321,14 @@ label_539d27:
 							v32 = 0;
 							do {
 								v2 = header2[0x40 + v32];
-								((char*) 0x9bada0)[v32] = v2;
+								((char*) ADDR_9BADA0)[v32] = v2;
 								v32 += 1;
 							} while (v2 != 0);
 							if (((int*) header2)[0] >= 0x10054) {
 								v32 = 0;
 								do {
 									v2 = header2[0x50 + v32];
-									((char*) 0x9badb0)[v32] = v2;
+									((char*) ADDR_9BADB0)[v32] = v2;
 									v32 += 1;
 								} while (v2 != 0);
 								g_9badc8 = (int) ((*(unsigned int*) (header2 + 0x63)) & 0xff);

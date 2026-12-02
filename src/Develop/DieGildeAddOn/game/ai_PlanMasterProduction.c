@@ -34,6 +34,13 @@ typedef struct {
 	int v[0x10];
 } MEISTER_COPY_BLK64;
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x472430: addresses read from its body (D18) */
+#define ADDR_99EC10 0xffff25
+#define ADDR_100DC40 0xfb5760
+#else
+#define ADDR_99EC10 0x99ec10
+#define ADDR_100DC40 0x100dc40
+#endif
 /* ADDRESS: GOLDTL 0x00483480 */
 /* ADDRESS: GOLDDE 0x00472430 */
 void __cdecl ai_PlanMasterProduction(int entityRecord)
@@ -90,7 +97,7 @@ void __cdecl ai_PlanMasterProduction(int entityRecord)
 					sp = (void *) (i * 0x58 + (int) ai_ProductionGoodsPlans);
 					if (*(int *) sp == (int) *(unsigned short *) (entityRecord + 0x1bc)) {
 						if (*(int *) ((char *) sp + 0x40) >=
-							    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) 0x99ec10) &&
+							    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 						    ai_CanProduceGood(entityRecord, sp, 1) != 0) {
 							*(unsigned int *) ((char *) sp + 0x54) |= 8;
 							ai_PlanGoodIngredients(entityRecord, sp);
@@ -111,7 +118,7 @@ void __cdecl ai_PlanMasterProduction(int entityRecord)
 			sp = (void *) (i * 0x58 + (int) ai_ProductionGoodsPlans);
 			if (*(int *) sp == (int) *(unsigned short *) (entityRecord + 0x1bc)) {
 				if (*(int *) ((char *) sp + 0x40) >=
-					    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) 0x99ec10) &&
+					    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 				    ai_CanProduceGood(entityRecord, sp, 1) != 0) {
 					*(unsigned int *) ((char *) sp + 0x54) |= 8;
 					ai_PlanGoodIngredients(entityRecord, sp);
@@ -139,10 +146,10 @@ type6:
 					if ((int) *(unsigned char *) ((int) rec1 + 0x1c) >= *(int *) ((char *) sp + 0x1c) &&
 					    (int) *(unsigned char *) ((int) rec1 + 0x1d) >= *(int *) ((char *) sp + 0x20) &&
 					    *(int *) ((char *) sp + 0x40) >=
-						    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) 0x99ec10) &&
+						    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 					    (res = gm_FindCityItemHolder(*(int *) sp)) != 0) {
 						have = gm_eval_SlotVoll(res, *(int *) sp, 1000000);
-						if ((int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) 0x99ec10) +
+						if ((int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) +
 							    *(int *) ((char *) sp + 0x3c) <= have) {
 							if (ai_CanProduceGood(entityRecord, sp, 1) != 0) {
 								*(unsigned int *) ((char *) sp + 0x54) |= 8;
@@ -150,7 +157,7 @@ type6:
 								*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
 								fcn_0064d41a(msg,
 									"Produktion von %s starten, da Humanplayer es so will.",
-									*(int *) sp * 0x41 + 1 + *(int *) 0x99ec10);
+									*(int *) sp * 0x41 + 1 + *(int *) ADDR_99EC10);
 								goto tail;
 							}
 							if (ai_CanProduceGood(entityRecord, sp, 0) != 0) {
@@ -158,7 +165,7 @@ type6:
 								*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
 								fcn_0064d41a(msg,
 									"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
-									*(int *) sp * 0x41 + 1 + *(int *) 0x99ec10);
+									*(int *) sp * 0x41 + 1 + *(int *) ADDR_99EC10);
 								goto tail;
 							}
 						}
@@ -194,25 +201,25 @@ shuffle:
 			continue;
 		}
 		typ = *(int *) (off + (int) ai_ProductionGoodsPlans);
-		if ((*(char *) (typ * 0x41 + *(int *) 0x99ec10) == 0x17 ||
-		     *(char *) (typ * 0x41 + *(int *) 0x99ec10) == 0x25) &&
+		if ((*(char *) (typ * 0x41 + *(int *) ADDR_99EC10) == 0x17 ||
+		     *(char *) (typ * 0x41 + *(int *) ADDR_99EC10) == 0x25) &&
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) < 5) {
 			continue;
 		}
 		if ((int) *(unsigned char *) ((int) rec1 + 0x1c) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x1c)) &&
 		    (int) *(unsigned char *) ((int) rec1 + 0x1d) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x20)) &&
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x40)) >=
-			    (int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) 0x99ec10) &&
+			    (int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 		    (res = gm_FindCityItemHolder(typ)) != 0) {
 			have = gm_eval_SlotVoll(res, typ, 1000000);
-			if ((int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) 0x99ec10) +
+			if ((int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) ADDR_99EC10) +
 				    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) <= have &&
 			    ai_CanProduceGood(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans), 1) != 0) {
 				*(unsigned int *) (off + ((int) ai_ProductionGoodsPlans + 0x54)) |= 8;
 				ai_PlanGoodIngredients(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans));
 				*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
 				fcn_0064d41a(msg, "Produktion von %s starten",
-					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) 0x99ec10);
+					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) ADDR_99EC10);
 				goto tail;
 			}
 		}
@@ -228,24 +235,24 @@ shuffle:
 			continue;
 		}
 		typ = *(int *) (off + (int) ai_ProductionGoodsPlans);
-		if ((*(char *) (typ * 0x41 + *(int *) 0x99ec10) == 0x17 ||
-		     *(char *) (typ * 0x41 + *(int *) 0x99ec10) == 0x25) &&
+		if ((*(char *) (typ * 0x41 + *(int *) ADDR_99EC10) == 0x17 ||
+		     *(char *) (typ * 0x41 + *(int *) ADDR_99EC10) == 0x25) &&
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) < 5) {
 			continue;
 		}
 		if ((int) *(unsigned char *) ((int) rec1 + 0x1c) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x1c)) &&
 		    (int) *(unsigned char *) ((int) rec1 + 0x1d) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x20)) &&
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x40)) >=
-			    (int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) 0x99ec10) &&
+			    (int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 		    (res = gm_FindCityItemHolder(typ)) != 0) {
 			have = gm_eval_SlotVoll(res, typ, 1000000);
-			if ((int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) 0x99ec10) +
+			if ((int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) ADDR_99EC10) +
 				    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) <= have &&
 			    ai_CanProduceGood(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans), 0) != 0) {
 				ai_PlanGoodIngredients(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans));
 				*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
 				fcn_0064d41a(msg, "Produktion von %s starten obwohl Rohstoffe fehlen",
-					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) 0x99ec10);
+					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) ADDR_99EC10);
 				goto tail;
 			}
 		}
@@ -267,7 +274,7 @@ tail:
 				int k;
 
 				src = (int *) ((char *) fl - 0x50);
-				pt = (unsigned short *) (fl[-0x15] * 0x41 + 0x26 + *(int *) 0x99ec10);
+				pt = (unsigned short *) (fl[-0x15] * 0x41 + 0x26 + *(int *) ADDR_99EC10);
 				for (k = 0; k < 4; k++) {
 					if (*(int *) (*src * 0x40 + 0x100b0e8) < (int) (unsigned int) *pt) {
 						*fl &= 0xfffffff7u;
@@ -323,10 +330,10 @@ tail:
 					int *d2;
 
 					s2 = (int *) ((char *) ai_ResourceRequests + id * 0x40);
-					d2 = (int *) ((*(int *) (g_100dc38 * 4 + 0x100dc40) +
+					d2 = (int *) ((*(int *) (g_100dc38 * 4 + ADDR_100DC40) +
 						       g_100dc38 * 4) * 0x40 + 0x100df20);
 					*(MEISTER_COPY_BLK64 *) d2 = *(MEISTER_COPY_BLK64 *) s2;
-					*(int *) (g_100dc38 * 4 + 0x100dc40) += 1;
+					*(int *) (g_100dc38 * 4 + ADDR_100DC40) += 1;
 				}
 			}
 			g_100dc38 += 1;

@@ -12,6 +12,11 @@ int __cdecl ch_GetQueueEntryByIndex(int a);
 int __cdecl m_is_tracked(void* object);
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, unsigned int handle);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x509290: addresses read from its body (D18) */
+#define ADDR_7F4E24 0x79cec4
+#else
+#define ADDR_7F4E24 0x7f4e24
+#endif
 /* ADDRESS: GOLDTL 0x0051ffc0 */
 /* ADDRESS: GOLDDE 0x00509290 */
 int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
@@ -26,7 +31,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	int idx;
 
 	n = 0;
-	for (i = 0x7f4e24; i < 0x85a224; i += 0x21c) {
+	for (i = ADDR_7F4E24; i < 0x85a224; i += 0x21c) {
 		if (*(int*) i != 0) {
 			n += 1;
 		}
@@ -35,7 +40,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	if (vfs_fwrite(&count, 4, 1, handle) <= 0) {
 		return 0;
 	}
-	for (i = 0x7f4e24; i < 0x85a224; i += 0x21c) {
+	for (i = ADDR_7F4E24; i < 0x85a224; i += 0x21c) {
 		n = *(int*) i;
 		if (n != 0 && !vfs_WriteFigure(n, *(int*) (i - 0x180), handle)) {
 			return 0;

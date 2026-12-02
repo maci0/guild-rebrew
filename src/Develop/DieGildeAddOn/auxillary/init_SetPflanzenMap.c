@@ -15,6 +15,11 @@ extern void __cdecl d3_SetNodePosition(void*, float*);
 
 /* Loads the 3D object named by the plant info record, appends the caller's
  * object name and places it with the two axes of the placement cell. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4aada0: addresses read from its body (D18) */
+#define ADDR_6B8300 0x661620
+#else
+#define ADDR_6B8300 0x6b8300
+#endif
 /* ADDRESS: GOLDTL 0x004bcf20 */
 /* ADDRESS: GOLDDE 0x004aada0 */
 void __cdecl init_SetPflanzenMap(char* a0, int a1)
@@ -50,7 +55,7 @@ void __cdecl init_SetPflanzenMap(char* a0, int a1)
 	sprintf(b2, s_6815c0, *(int*) a0);
 	strcat(obj, b2);
 	*(int*) (obj + 0x224) = 1;
-	mat = (char*) *(int*) 0x6b8300;
+	mat = (char*) *(int*) ADDR_6B8300;
 	if (mat == NULL)
 		return;
 	pos[0] = *(float*) (mat + 0x50);

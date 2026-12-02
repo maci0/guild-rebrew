@@ -15,6 +15,17 @@ int __cdecl d2_GetControlValue(int);
    attribute rows selected by the packet's type byte, merge the queried
    message records into the 0x38-byte slot rows, then resolve each slot
    reference to its field values. */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57cfa0: addresses read from its body (D18) */
+#define ADDR_778D4C 0x7210cc
+#define ADDR_778D9C 0x72111c
+#define ADDR_778DA0 0x721120
+#define ADDR_779120 0x7214a0
+#else
+#define ADDR_778D4C 0x778d4c
+#define ADDR_778D9C 0x778d9c
+#define ADDR_778DA0 0x778da0
+#define ADDR_779120 0x779120
+#endif
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDE 0x0057cfa0 */
 int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
@@ -102,18 +113,18 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
     layoutValues[0x42] = 4;
     layoutValues[0x43] = 4;
     v10 = 0;
-    v13 = (unsigned int*) 0x778d4c;
+    v13 = (unsigned int*) ADDR_778D4C;
     do {
         v8 = v10 + *(unsigned char*) (v3 + 0x1c) * 4;
         v10 += 1;
         *v13 = layoutValues[v8];
         v13 += 5;
-    } while ((int) v13 < 0x778d9c);
+    } while ((int) v13 < ADDR_778D9C);
 
     v5 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 5);
     while (v5) {
         v10 = 0;
-        v6 = (unsigned int*) 0x778da0;
+        v6 = (unsigned int*) ADDR_778DA0;
         do {
             if (*v6 == (unsigned int) *v5) {
                 if (v10 < 0x10) {
@@ -125,9 +136,9 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
             }
             v6 = &v6[0xe];
             v10 += 1;
-        } while ((int) v6 < 0x779120);
+        } while ((int) v6 < ADDR_779120);
         v10 = 0;
-        v7 = (int*) 0x778da0;
+        v7 = (int*) ADDR_778DA0;
         do {
             if (!*v7) {
                 if (v10 < 0x10) {
@@ -144,13 +155,13 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
             }
             v7 = &v7[0xe];
             v10 += 1;
-        } while ((int) v7 < 0x779120);
+        } while ((int) v7 < ADDR_779120);
         goto next_match;
     store_slot:
         v10 *= 0x38;
         v2 = *v5;
         *(unsigned int*) (v10 + 0x778dcc) = 0;
-        *(unsigned int*) (v10 + 0x778da0) = (unsigned int) v2;
+        *(unsigned int*) (v10 + ADDR_778DA0) = (unsigned int) v2;
         *(unsigned int*) (v10 + 0x778dd0) = 0;
         *(unsigned int*) (v10 + 0x778dd4) = 0;
     next_match:
