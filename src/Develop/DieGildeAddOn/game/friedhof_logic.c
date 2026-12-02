@@ -1955,7 +1955,7 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 		}
 		slot_ptr = q;
 	}
-#if GV_ADDON_CLIENT
+#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
 	if (*(int*) entry != job_id) goto fail_ffff;
 #else
 	if (!entry || *(int*) entry != job_id)
@@ -1982,7 +1982,7 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 #if !GV_ADDON_CLIENT
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c", 0x6ef, "gv_ExAllocGraveyardWorker: array overflow...", 1);
 #endif
-#if GV_ADDON_CLIENT
+#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
 fail_ffff:
 #endif
 			return 0xffff;
@@ -1998,7 +1998,7 @@ fail_ffff:
 	 * this one, giving the reference's `or eax,-1; mov word ptr [ebp],0xffff`
 	 * at 0x10011db0.  The later slot-index store goes through the symbol,
 	 * not `grave`, or msvc6 drops this store as dead. */
-#if !GV_ADDON_CLIENT
+#if !GV_ADDON_CLIENT && !defined(REBREW_SERVERDE)
 	*(unsigned short*) grave = 0xffff;
 #endif
 	*(int*) ((char*) g_slot_table + 4 + off) = -1;
@@ -2009,7 +2009,7 @@ fail_ffff:
 	 * through the raw address it is `add edx,0x100358fc`. */
 	for (j = 0; j < 8; j++)
 		*(int*) (g_slot_table + 0x5c + off + j * 4) = -1;
-#if GV_ADDON_CLIENT
+#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
 	*(unsigned short*) grave = 0xffff;
 #endif
 	/* Stores in the reference's order, compiled without /Ow.  Plain /O2
@@ -2025,7 +2025,7 @@ fail_ffff:
 	{
 		unsigned char type;
 
-#if GV_ADDON_CLIENT
+#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
 		g_citizen_count++;
 		*(int*) (grave + 4) = gm_NextObjectId++;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
@@ -2145,7 +2145,7 @@ clear_entry:
 	/* With this label inside the log block, msvc6 routes the three
 	 * entry-search exits to the `!slot` epilogue at 0x10011cdb; placed here
 	 * they reach the log path's epilogue at 0x10011d77, as in the reference. */
-#if !GV_ADDON_CLIENT
+#if !GV_ADDON_CLIENT && !defined(REBREW_SERVERDE)
 fail_ffff:
 	return 0xffff;
 #endif

@@ -1752,7 +1752,7 @@
   },
   {
     "va": 268491584,
-    "size": 896,
+    "size": 889,
     "name": "fcn.1000db40",
     "extent_history": [
       {
@@ -1761,6 +1761,13 @@
         "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      },
+      {
+        "old_size": 896,
+        "new_size": 889,
+        "reason": "cm_ExCopyEntityData ends at 0x1000deb8; 0x1000deb9..0x1000debf is 0x90 padding before cm_ExSetHE (0x1000dec0). The remaining difference is an esi/edi swap.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T03:10:14.975622+00:00"
       }
     ]
   },

@@ -493807,12 +493807,12 @@ symbol = "_gv_MoveSlotEntry"
 kind = "FUNCTION"
 ["SERVER.0x10011bf0"]
 size = 1040
-status = "EXACT"
+status = "RELOC"
 note = "Allocates a graveyard worker (type 0x1b or 0x1c). Validates parent building is graveyard type (0x1d), finds production entry matching requested job, allocates a free static entity slot, initializes all fields including skills (halved from template), name, relationships (random +/-32), and coordinates."
 ghidra = "AllocGraveyardWorker"
 analysis = "Allocates a graveyard worker (type 0x1b or 0x1c). Validates parent building is graveyard type (0x1d), finds production entry matching requested job, allocates a free static entity slot, initializes all fields including skills (halved from template), name, relationships (random +/-32), and coordinates."
-updated_by = "verify"
-updated_at = "2026-12-01T01:53:53+00:00"
+updated_by = "test"
+updated_at = "2026-12-02T03:12:57+00:00"
 file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_ExAllocGraveyardWorker"
 kind = "FUNCTION"
@@ -493820,28 +493820,26 @@ name = "gv_ExAllocGraveyardWorker"
 similarity = 94.8948948948949
 
 ["SERVER.0x10011bf0".verification]
-source_hash = "2cb4432110eeae907373d54b9cf6e09158c523b17b8122d9afc398c79880aff3"
+source_hash = "d736e7d1f2c30e2d69050db63ab395a6ca21913226f64ff1501ccc9654370751"
 reference_hash = "0b2ce5bee8884f83ada4c7e212c8094c7940a09fe8fd798ea6e1a49545a7c4b3"
 reference_size = "1040"
 headers_hash = "3ee3a657e45061e17c208a4f793f9050899498d35c85fff3fab7f0aee798cd70"
-compiler_hash = "199df230f3e5d020fc60cc3e608332eb0a6ce88824e3c23bfa378aa6e55b0155"
+compiler_hash = "67f28f5c3740f1332891a3ab425c5d604731b0010769903f6cc66c4e183e6d1e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x10011bf0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-linked_image = "build/server.dll"
-linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
-input_hash = "abb34cffb75106930bd93cc868e85d172df539fa4d46840bc35074346770da15"
+input_hash = "71e7fbac2de3123f3e70c6401f077a1d9a04d0252ca6eca50ae364ad01108bfa"
 aligned_pairs = 316
 target_instructions = 333
 candidate_instructions = 333
 hunks = 14
 similarity = 94.8948948948949
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-01T07:58:25+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-02T03:13:55+00:00"
 
 [["SERVER.0x10011bf0".status_history]]
 old_status = "RELOC"
@@ -494868,6 +494866,12 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-01T01:53:53.217705+00:00"
 updated_by = "verify"
+
+[["SERVER.0x10011bf0".status_history]]
+old_status = "EXACT"
+new_status = "RELOC"
+changed_at = "2026-12-02T03:12:57.477944+00:00"
+updated_by = "test"
 ["SERVER.0x10012000"]
 size = 728
 status = "EXACT"
@@ -1019418,13 +1019422,13 @@ kind = "FUNCTION"
 symbol = "_ahm_ClampFloatValue"
 size = 91
 blocker = "German twin of the shared SERVER 0x1000c3c0 definition does not reproduce the German bytes (rebrew test STUB: STUB: 48 byte diffs). German variant not reconstructed yet."
-status = "NEAR_MATCHING"
-similarity = 76.92307692307693
+status = "SIZE_MISMATCH"
+similarity = 64.28571428571429
 updated_by = "test"
-updated_at = "2026-12-02T02:52:15+00:00"
+updated_at = "2026-12-02T03:09:52+00:00"
 
 ["SERVERDE.0x1000b680".verification]
-source_hash = "0cd28ee7efec91f0c1d6129eed20b6aaaa0ae7802f7743a729edc4a79e2744f7"
+source_hash = "3ca35920096a1bab89a4856da27f84def37a03a78330d07942e5ec6afe4e8755"
 reference_hash = "d5e009f8a2bb8ca2eafdcc219b9bb0759e8c199d79502b9c67291c0658dc7fbb"
 reference_size = "91"
 headers_hash = "03ee9c9f82377a72f706d6d00bbb7f577b3c505e20b1929ce6390d1d395f5d67"
@@ -1019435,15 +1019439,15 @@ module = "SERVERDE"
 va = "0x1000b680"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "1a9127266e438fba420141b27e997791657a50b2c01221c86b41777147d36fdc"
-aligned_pairs = 20
+input_hash = "139cc61da8c8417969636460010643ba099f67db4f98fcc4cb2889e5cc7c1e8e"
+aligned_pairs = 18
 target_instructions = 26
-candidate_instructions = 26
-hunks = 2
-similarity = 76.92307692307693
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-02T02:56:25+00:00"
+candidate_instructions = 30
+hunks = 4
+similarity = 64.28571428571429
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-02T03:09:52+00:00"
 
 [["SERVERDE.0x1000b680".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1019455,6 +1019459,18 @@ updated_by = "test"
 old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-02T02:51:10.656183+00:00"
+updated_by = "test"
+
+[["SERVERDE.0x1000b680".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-02T03:08:52.587132+00:00"
+updated_by = "test"
+
+[["SERVERDE.0x1000b680".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-02T03:09:42.246305+00:00"
 updated_by = "test"
 ["SERVERDE.0x1000b6e0"]
 file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
@@ -1030382,7 +1030398,7 @@ status = "SIZE_MISMATCH"
 similarity = 91.22807017543859
 
 ["SERVERDE.0x1000eec0".verification]
-source_hash = "34e5ea589b3dfa847543eb275d6267a2521d29d11d2efcb9663f99d1be9fc919"
+source_hash = "0a5ad224acc53fb8cef01361257a7e493a8b33a6bf972fbb863ec613cab8f27e"
 reference_hash = "eb4861a654f5f0d47c1968a3947d81b87c074c8f6c136a7a9259dec5786c4748"
 reference_size = "161"
 headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
@@ -1030393,15 +1030409,15 @@ module = "SERVERDE"
 va = "0x1000eec0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "56a7a4ee8aaf3e6499dea6a7ba94563d9cf311857d109b691e741ed9ceae6ed6"
+input_hash = "ae9e7b75da82d486df685fc1e4fc2733a233e3b59f79210afa77c3b7c628ba29"
 aligned_pairs = 52
 target_instructions = 57
 candidate_instructions = 57
 hunks = 3
 similarity = 91.22807017543859
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-02T02:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-02T03:11:38+00:00"
 
 ["SERVERDE.0x1000ef70"]
 size = 275
@@ -1031538,16 +1031554,16 @@ file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExCopyEntityData"
 kind = "FUNCTION"
 symbol = "_cm_ExCopyEntityData"
-size = 896
-status = "SIZE_MISMATCH"
-similarity = 78.15631262525051
-updated_by = "verify"
-updated_at = "2026-12-02T02:56:25+00:00"
+size = 889
+status = "NEAR_MATCHING"
+similarity = 79.26829268292683
+updated_by = "test"
+updated_at = "2026-12-02T03:10:25+00:00"
 
 ["SERVERDE.0x1000db40".verification]
-source_hash = "34e5ea589b3dfa847543eb275d6267a2521d29d11d2efcb9663f99d1be9fc919"
-reference_hash = "3fd0ea8edd860e07702654255bc34d2eb18ce5f1dbd31c2000e8ec4d6e7f143c"
-reference_size = "896"
+source_hash = "0a5ad224acc53fb8cef01361257a7e493a8b33a6bf972fbb863ec613cab8f27e"
+reference_hash = "b4ee1f177ac680702f39b8a6d0a17110f392479241ac7f9ca50a748f75243ceb"
+reference_size = "889"
 headers_hash = "96ab9fd769b01acc8d9daedb3cc7f07cd56384fc38dd041c477d3e19327cf7c8"
 compiler_hash = "1a00e1f656e109dffb85fa04733132c63d8844cfdfbcaf75feb9f4985022a089"
 toolchain = "(default)"
@@ -1031556,15 +1031572,22 @@ module = "SERVERDE"
 va = "0x1000db40"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "9f4e51fc75f94ce704d2674b587db91ab0711cfd3807aedb247a2784b2eff929"
+input_hash = "1d3761491cb6d68cd3ae9aa4e96dc3a7fc9c834eff685db6a6e1c5e9134a4803"
 aligned_pairs = 195
-target_instructions = 253
+target_instructions = 246
 candidate_instructions = 246
-hunks = 42
-similarity = 78.15631262525051
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-02T02:56:25+00:00"
+hunks = 41
+similarity = 79.26829268292683
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-02T03:10:25+00:00"
+
+
+[["SERVERDE.0x1000db40".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-02T03:10:25.168839+00:00"
+updated_by = "test"
 ["SERVERDE.0x1000dec0"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExSetHE"
@@ -1031918,12 +1031941,12 @@ kind = "FUNCTION"
 symbol = "_gv_ExAllocGraveyardWorker"
 size = 960
 status = "SIZE_MISMATCH"
-similarity = 89.64401294498381
+similarity = 90.5844155844156
 updated_by = "verify"
 updated_at = "2026-12-02T02:56:25+00:00"
 
 ["SERVERDE.0x100109b0".verification]
-source_hash = "b1f9da740e8f927aae78b0aa8dead2b46d5574b5e8ef94eac035f94a77779c5c"
+source_hash = "d736e7d1f2c30e2d69050db63ab395a6ca21913226f64ff1501ccc9654370751"
 reference_hash = "d6076666760ed0c53d71439d50c82ab80bc86e55a857ea83744c1202874d3aa0"
 reference_size = "960"
 headers_hash = "f97c7ab82b80c06d2e07ae12cd90e10a0695edfb40d8bda6a8798089c23b1af3"
@@ -1031934,15 +1031957,15 @@ module = "SERVERDE"
 va = "0x100109b0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "8b08365d9aab333529f0eb16820f614f07c18ae9d031b25efa1ac03f307d90c6"
-aligned_pairs = 277
+input_hash = "da70ac33b9e569fc04daa6be04419ea0e477361582c93acfa19cd3da8d3ade6a"
+aligned_pairs = 279
 target_instructions = 308
-candidate_instructions = 310
-hunks = 26
-similarity = 89.64401294498381
-writer = "verify"
+candidate_instructions = 308
+hunks = 23
+similarity = 90.5844155844156
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-02T02:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-02T03:13:27+00:00"
 ["SERVERDE.0x10014020"]
 file = "src/Develop/DieGildeAddOn/game/sim.c"
 name = "sim_AdvanceGameClock"
