@@ -348,7 +348,7 @@ unsigned int __cdecl ahm_ExAllocAlchemist(int cmd_payload)
 
 	building_type = (unsigned char) *(char*) dynamic;
 	if (*((char*) (AHM_BUILDING_PROTOTYPES + building_type + building_type * 0x24c)) != 0x1e) {
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x451, "ahm_ExAllocAlchemist: wrong type of target geb...", 1);
 		goto ret_false;
 #else
@@ -366,7 +366,7 @@ unsigned int __cdecl ahm_ExAllocAlchemist(int cmd_payload)
 				break;
 		}
 		if (slot_index == 0x300) {
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x45d, "ahm_ExAllocAlchemist: array overflow...", 1);
 ret_false:
 #endif
@@ -743,6 +743,19 @@ int __cdecl ahm_ClampFloatValue(float* arg1, float* arg2)
 	float clamp;
 
 	sum = arg1[4] + arg2[1];
+#if defined(REBREW_SERVERDE)
+	if (sum > g_const_0_0 && sum >= 1.0f) {
+		clamp = 1.0f;
+	}
+	else if (sum <= g_const_0_0) {
+		clamp = g_const_0_0;
+	}
+	else {
+		clamp = sum;
+	}
+	arg2[1] = clamp;
+	return 1;
+#endif
 	if (sum > g_const_0_0 && sum < 1.0f) {
 		arg2[1] = sum;
 		return 1;

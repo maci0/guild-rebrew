@@ -1860,7 +1860,7 @@
   },
   {
     "va": 268493616,
-    "size": 256,
+    "size": 242,
     "name": "fcn.1000e330",
     "extent_history": [
       {
@@ -1869,6 +1869,13 @@
         "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      },
+      {
+        "old_size": 256,
+        "new_size": 242,
+        "reason": "cm_ExSetWohnsitz ends at 0x1000e421 (ret); 0x1000e422..0x1000e42f is 0x90 padding before cm_ExSetGebUpgrade (0x1000e430).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:57:22.113648+00:00"
       }
     ]
   },
@@ -2236,7 +2243,7 @@
   },
   {
     "va": 268500384,
-    "size": 496,
+    "size": 487,
     "name": "fcn.1000fda0",
     "extent_history": [
       {
@@ -2245,6 +2252,13 @@
         "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      },
+      {
+        "old_size": 496,
+        "new_size": 487,
+        "reason": "AssignProductionSlot ends at 0x1000ff86; 0x1000ff87..0x1000ff8f is 0x90 padding before gv_HireProductionWorker (0x1000ff90).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:57:35.468721+00:00"
       }
     ]
   },
