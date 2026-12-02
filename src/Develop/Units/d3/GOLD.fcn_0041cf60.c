@@ -74,7 +74,7 @@ char __cdecl dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner
             key = io_OpenRegistryKey((char*) 0x5f66b4, 1);
             if (key != -1) {
                 if (io_ReadRegistryString((HKEY) key, (char*) 0x5f6688, buffer)) {
-                    if (memcmp(buffer, (void*) 0x5f6690, 0x24) == 0) {
+                    if (strcmp("00000000-0000-0000-0000000000000000", buffer) == 0) {
                         selected = 0;
                         need_prompt = 0;
                     } else if (d3_ParseGuid(buffer, &parsed_guid)) {

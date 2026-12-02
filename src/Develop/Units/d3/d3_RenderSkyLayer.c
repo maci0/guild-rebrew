@@ -1,3 +1,67 @@
+#if defined(REBREW_GOLD)
+void __cdecl d3d_LogResultError(const char*, int, const char*);
+void __cdecl d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
+
+/* ADDRESS: GOLD 0x0045ce50 */
+char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
+{
+	void* dev;
+	float scale;
+	int hr;
+	unsigned int color;
+	unsigned char shade;
+	int i;
+	float* uv;
+	unsigned int* vtx;
+
+	if (dome == 0 || *(int*) (dome + 0xaa8) <= 0 || layer == 0 || *(int*) (layer + 0x1c) == 0) {
+		return 0;
+	}
+	scale = *(float*) layer * 0.5f * 0.31830987334251404f;
+	if (((unsigned char*) layer)[0x26] != 0) {
+		dev = *(void**) 0x633418;
+		hr = (*(int (__stdcall**) (void*, int, int)) (*(int*) dev + 0x98))(dev, 0, *(int*) (*(int*) (layer + 0x1c) + 0x64));
+		*(int*) 0x14661a4 = hr;
+		if (hr != 0) {
+			d3d_LogResultError((const char*) 0x5fcf1c, 0x26, (const char*) 0x5fcf3c);
+		}
+		d3d_SetBlendAndAlphaState((unsigned char) (((unsigned char*) layer)[0x26] != 0xff),
+			(unsigned char) (((unsigned char*) layer)[0x22] & 1),
+			(unsigned char) ((((unsigned char*) layer)[0x22] >> 1) & 1));
+		if (((unsigned char*) layer)[0x22] & 1) {
+			shade = ((unsigned char*) dome)[0xaa7];
+			color = (((unsigned int) (((unsigned int) ((unsigned char*) dome)[0xaa6] * shade) >> 8) << 16)
+				| ((unsigned int) (((unsigned int) ((unsigned char*) dome)[0xaa5] * shade) >> 8) << 8)
+				| (unsigned int) (((unsigned int) ((unsigned char*) dome)[0xaa4] * shade) >> 8));
+		} else {
+			color = ((unsigned int) ((unsigned char*) layer)[0x26] << 24)
+				| ((unsigned int) ((unsigned char*) dome)[0xaa6] << 16)
+				| ((unsigned int) ((unsigned char*) dome)[0xaa5] << 8)
+				| (unsigned int) ((unsigned char*) dome)[0xaa4];
+		}
+		vtx = (unsigned int*) (dome + 0x10);
+		uv = (float*) (dome + 0x604);
+		for (i = 0; i < *(int*) (dome + 0xaa8); i++, uv += 4, vtx += 8) {
+			if (((unsigned char*) vtx)[6] != 0) {
+				vtx[0] = color;
+				*(float*) &vtx[2] = (uv[2] + *(float*) (dome + 0xab0)) * scale + *(float*) (layer + 4);
+				*(float*) &vtx[3] = -(*(float*) (layer + 0x18) * uv[0]) + *(float*) (layer + 0x14);
+			}
+		}
+		if (*(int*) (dome + 0xaa8) != 0 && *(int*) (dome + 0xaac) != 0) {
+			dev = *(void**) 0x633418;
+			hr = (*(int (__stdcall**) (void*, int, int, void*, int, void*, int, int)) (*(int*) dev + 0x74))(
+				dev, 4, 0x1c4, dome, *(int*) (dome + 0xaa8), dome + 0x900, *(int*) (dome + 0xaac), 0x1c);
+			*(int*) 0x14661a4 = hr;
+			if (hr != 0) {
+				d3d_LogResultError((const char*) 0x5fcf1c, 0x43, (const char*) 0x5fce40);
+			}
+			return *(int*) 0x14661a4 == 0;
+		}
+	}
+	return 1;
+}
+#else
 void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44e5c0: addresses read from its body (D18) */
@@ -86,3 +150,4 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 	}
 	return 0;
 }
+#endif

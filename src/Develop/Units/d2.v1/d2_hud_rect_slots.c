@@ -54,7 +54,15 @@ int __cdecl d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 void __cdecl d2_FreeHudRectSlot(int i)
 {
 	if (HUD_RECT_COUNT >= 1 && i >= 0) {
+#if defined(REBREW_GOLD)
+		int* p = (int*) &HUD_RECT_TABLE[i];
+		p[0] = 0;
+		p[1] = 0;
+		p[2] = 0;
+		p[3] = 0;
+#else
 		memset(&HUD_RECT_TABLE[i], 0, sizeof(HUD_RECT_TABLE[i]));
+#endif
 		HUD_RECT_COUNT--;
 	}
 }

@@ -996,15 +996,13 @@ after_old_clear:
 #define OFFICE_ASSIGN_KIND_END 0x9253f8
 #define OFFICE_ASSIGN_COUNCIL_END 0x92549c
 #define OFFICE_ASSIGN_ENTITY_FLAGS 0x770d4c
-#define OFFICE_ASSIGN_ENTITY_FLAGS_END 0x7d614c
 #else
-#define OFFICE_ASSIGN_OWNER_BASE 0x9a9224
-#define OFFICE_ASSIGN_COUNCIL_BASE 0x9a94f4
-#define OFFICE_ASSIGN_KIND_BASE 0x9a9228
-#define OFFICE_ASSIGN_KIND_END 0x9a94f8
-#define OFFICE_ASSIGN_COUNCIL_END 0x9a959c
-#define OFFICE_ASSIGN_ENTITY_FLAGS 0x7f4e6c
-#define OFFICE_ASSIGN_ENTITY_FLAGS_END 0x85a26c
+#define OFFICE_ASSIGN_OWNER_BASE ((char*)amt_OfficeSlots + 4)
+#define OFFICE_ASSIGN_COUNCIL_BASE ((char*)amt_OfficeSlots + 0x2d4)
+#define OFFICE_ASSIGN_KIND_BASE ((char*)amt_OfficeSlots + 8)
+#define OFFICE_ASSIGN_KIND_END ((char*)amt_OfficeSlots + 0x2d8)
+#define OFFICE_ASSIGN_COUNCIL_END ((char*)amt_OfficeSlots + 0x37c)
+#define OFFICE_ASSIGN_ENTITY_FLAGS ((int)gm_EntitySlotTable + 0x1cc)
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -1133,8 +1131,14 @@ int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 				*(int*) (ent + 0x1cc) = flags | 0x800;
 				k = 0x10000;
 			}
-			for (ip = (int*) OFFICE_ASSIGN_ENTITY_FLAGS; (int) ip < (int) OFFICE_ASSIGN_ENTITY_FLAGS_END; ip = (int*) ((char*) ip + 0x21c))
-				*ip &= ~k;
+			{
+				int row;
+				row = 0;
+				do {
+					*(int*) ((int) OFFICE_ASSIGN_ENTITY_FLAGS + row * 0x21c) &= ~k;
+					row++;
+				} while (row < 768);
+			}
 		}
 	}
 	((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f04 = other;
@@ -3495,13 +3499,11 @@ void __cdecl amt_NotifyOfficeLost(void* entity, char* role)
 /* Gold table operands: 4e8922/4e89a0, 4e89f1=925480, 4e8a1e=925120. */
 #if defined(REBREW_GOLD)
 #define OFFICE_RICH_ENTITY_TABLE g_slot_table
-#define OFFICE_RICH_SCAN_START ((char*)amt_OfficeSlots + 0x360)
-#define OFFICE_RICH_SCAN_END ((int)amt_OfficeSlots)
 #else
 #define OFFICE_RICH_ENTITY_TABLE gm_EntitySlotTable
-#define OFFICE_RICH_SCAN_START ((char*)0x9a9580)
-#define OFFICE_RICH_SCAN_END 0x9a9220
 #endif
+#define OFFICE_RICH_SCAN_START ((char*)amt_OfficeSlots + 0x360)
+#define OFFICE_RICH_SCAN_END ((int)amt_OfficeSlots)
 /* ADDRESS: GOLD 0x004e88a0 */
 /* ADDRESS: GOLDTL 0x004ea620 */
 /* ADDRESS: GOLDDE 0x004d6a70 */
@@ -3755,15 +3757,15 @@ void __cdecl amt_FillOffice0x22FromRichest(void)
 #define GUILD_OFFICE_START ((char*)amt_OfficeSlots + 0x360)
 #define GUILD_OFFICE_END ((int)amt_OfficeSlots)
 #else
-#define GUILD_ENTITY_BASE 0x7f4ca0
+#define GUILD_ENTITY_BASE ((int)gm_EntitySlotTable)
 #define GUILD_BUILDING_PROTOS lpGebaeudePROT
 #define GUILD_PREFIX_DWORD g_6798d4
 #define GUILD_ASSET_FORMAT g_67f0ac
 #define GUILD_ASSET_ROOT g_7e1ae0
 #define GUILD_DATE_DWORD gm_GameTime.a
 #define GUILD_NO_PLOT g_68de2c
-#define GUILD_OFFICE_START ((char*)0x9a9580)
-#define GUILD_OFFICE_END 0x9a9220
+#define GUILD_OFFICE_START ((char*)amt_OfficeSlots + 0x360)
+#define GUILD_OFFICE_END ((int)amt_OfficeSlots)
 #endif
 /* ADDRESS: GOLD 0x004e8dc0 */
 /* ADDRESS: GOLDTL 0x004eab40 */
@@ -3786,6 +3788,7 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 	char* best;
 	char* existing;
 	unsigned int found;
+	int value;
 	int pass;
 	int sel;
 	int row;
@@ -3795,7 +3798,7 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 	int total;
 	int i;
 	int n;
-	int value;
+	int best_i;
 	float rotation[3];
 
 	memset(info.office, 0, sizeof(info.office));
@@ -3870,47 +3873,42 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 				n = d3_CollectUnusedSceneObjects(names, ids);
 				rec = (char*) ids[gm_RandomMod(n) & 0xffff];
 				i = 0;
-				if (rec == 0) {
-					do {
-						if (i >= n) {
-							break;
-						}
-						if (ids[i] != 0) {
-							rec = (char*) ids[i];
-						}
-						i++;
-					} while (rec == 0);
-					if (rec == 0) {
-						ReportClientMessage(GUILD_NO_PLOT);
-						return;
+				while (rec == 0) {
+					if (i >= n) {
+						break;
 					}
+					if (ids[i] != 0) {
+						rec = (char*) ids[i];
+					}
+					i++;
 				}
-				d3_TransformPoint(rec, (float*) (rec + 0x4c), info.position);
-				d3_ComputeObjectYawToTarget(rotation, (int) rec);
-				d3_SelectSceneContext((int) found, 1);
-				cand[0] = (unsigned int) GUILD_PREFIX_DWORD;
-				strcat((char*) cand, rowbase + 1);
-				strupr((char*) cand + 2);
-				sprintf(buf, GUILD_ASSET_FORMAT, GUILD_ASSET_ROOT, (char*) cand);
-				req[4] = 0xd;
-				*(int*) (req + 0x08) = *(int*) (gm_CityEntity + 4);
-				*(int*) (req + 0x0c) = -1;
-				*(int*) (req + 0x28) = GUILD_DATE_DWORD;
-				*(int*) (req + 0x2c) = (*(int*) &gm_GameTimeHour);
-				*(int*) (req + 0x30) = gm_GameTimeSliceDword;
-				*(unsigned short*) (req + 0x34) = gm_GameTimeTailWord;
-				req[0x36] = 2;
-				*(int*) (req + 0x58) = *(int*) (gm_CityEntity + 4);
-				*(int*) (req + 0x5c) = row;
-				*(int*) (req + 0x60) = 0;
-				memcpy(req + 0x80, info.position, sizeof(info.position));
-				memcpy(req + 0x90, rotation, sizeof(rotation));
-
-
-
-
-				strcpy((char*) (req + 0x9c), buf);
-				cm_SendCopyEntityData(req);
+				if (rec != 0) {
+					d3_TransformPoint(rec, (float*) (rec + 0x4c), info.position);
+					d3_ComputeObjectYawToTarget(rotation, (int) rec);
+					d3_SelectSceneContext((int) found, 1);
+					cand[0] = (unsigned int) GUILD_PREFIX_DWORD;
+					strcat((char*) cand, rowbase + 1);
+					strupr((char*) cand + 2);
+					sprintf(buf, GUILD_ASSET_FORMAT, GUILD_ASSET_ROOT, (char*) cand);
+					req[4] = 0xd;
+					*(int*) (req + 0x08) = *(int*) (gm_CityEntity + 4);
+					*(int*) (req + 0x0c) = -1;
+					*(int*) (req + 0x28) = GUILD_DATE_DWORD;
+					*(int*) (req + 0x2c) = (*(int*) &gm_GameTimeHour);
+					*(int*) (req + 0x30) = gm_GameTimeSliceDword;
+					*(unsigned short*) (req + 0x34) = gm_GameTimeTailWord;
+					req[0x36] = 2;
+					*(int*) (req + 0x58) = *(int*) (gm_CityEntity + 4);
+					*(int*) (req + 0x5c) = row;
+					*(int*) (req + 0x60) = 0;
+					memcpy(req + 0x80, info.position, sizeof(info.position));
+					memcpy(req + 0x90, rotation, sizeof(rotation));
+					strcpy((char*) (req + 0x9c), buf);
+					cm_SendCopyEntityData(req);
+				}
+				else {
+					ReportClientMessage(GUILD_NO_PLOT);
+				}
 				return;
 			}
 			if ((t[0x5a] & 1) == 0) {
@@ -3928,14 +3926,16 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 					rec -= 0x18;
 				} while ((int) rec >= GUILD_OFFICE_END);
 				existing = 0;
-				value = 0;
 				if (info.office[1] != -1 &&
 				    (existing = gm_LookupEntityRecordById(info.office[1])) != 0) {
 					value = gm_CalcPersonWealth(*(unsigned short*) existing);
 				}
+				else {
+					value = 0;
+				}
 				best = 0;
-				for (i = 0; i < count; i++) {
-					rec = (char*) cand[i];
+				for (best_i = 0; best_i < count; best_i++) {
+					rec = (char*) cand[best_i];
 					n = gm_CalcPersonWealth(*(unsigned short*) rec);
 					if (n > value) {
 						best = rec;
@@ -4674,15 +4674,13 @@ unsigned int __cdecl amt_HandleOfficeAction(char* e, unsigned int* target)
 			g = gm_GetEntitySkill(e, 4);
 			value = (int) (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
 			for (i = 0; i < n - 1; i++) {
-				id1 = arr[i].mplayerid;
-				if (id1 == *(int*) (e + 4) || id1 == -1)
-					continue;
-				for (k = i + 1; k < n; k++) {
-					id2 = arr[k].mplayerid;
-					if (id2 == *(int*) (e + 4) || id2 == -1)
-						continue;
-					cm_RequestCopyEntityData(id2, id1, -value, 1);
-					cm_RequestCopyEntityData(id1, id2, -value, 1);
+				if (arr[i].mplayerid != *(int*) (e + 4) && arr[i].mplayerid != -1) {
+					for (k = i + 1; k < n; k++) {
+						if (arr[k].mplayerid != *(int*) (e + 4) && arr[k].mplayerid != -1) {
+							cm_RequestCopyEntityData(arr[k].mplayerid, arr[i].mplayerid, -value, 1);
+							cm_RequestCopyEntityData(arr[i].mplayerid, arr[k].mplayerid, -value, 1);
+						}
+					}
 				}
 			}
 		} else {

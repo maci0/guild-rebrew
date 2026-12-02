@@ -164,8 +164,17 @@ void __cdecl d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int t
     }
     enabled = key != 0 && *(unsigned char*)0x63342e == 0;
     if (enabled != *(unsigned char*)0x633431) {
-        SET_BLEND_STATE(0xf, enabled, 0x531, 0x5faf38);
-        *(unsigned char*)0x633431 = key != 0 && *(unsigned char*)0x63342e == 0;
+        SET_BLEND_STATE(0xf, key != 0 && *(unsigned char*)0x63342e == 0, 0x531, 0x5faf38);
+        if (key != 0) {
+            unsigned char blending;
+
+            blending = *(unsigned char*)0x63342e;
+            *(unsigned char*)0x633431 = 1;
+            if (blending != 0)
+                *(unsigned char*)0x633431 = 0;
+        } else {
+            *(unsigned char*)0x633431 = 0;
+        }
     }
 }
 #undef SET_BLEND_STATE
