@@ -611,6 +611,7 @@ int __cdecl gm_GetSeason(int* time)
  * bound below ~3900 makes LoopSeer discard the state before the function
  * terminates; lower bounds report "no terminal states". */
 
+/* ADDRESS: SERVERDE 0x100140f0 */
 void __cdecl gm_InitObjektHersteller(void)
 {
 	int* table_cursor; extern char g_minimum_manufacturer[]; extern char g_manufacturer_types[];
@@ -4015,6 +4016,7 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 #endif
 
 /* ADDRESS: GOLDDE 0x004f2050 */
+/* ADDRESS: SERVERDE 0x100167e0 */
 void __cdecl gm_KillAllSpieler(void)
 {
 	int i;
@@ -5347,6 +5349,7 @@ int __cdecl gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 /* 0x10035430 */
 
 #pragma intrinsic(memcpy, memset, strlen, strcpy)
+/* ADDRESS: SERVERDE 0x10016f60 */
 unsigned short __cdecl gm_AllocSpieler(int type, int mother_id, int father_id, int arg4, int location, int arg6, int arg7, int arg8)
 {
 	char* slot; extern const float g_player_trait_ranges[];

@@ -134,3 +134,27 @@ uv run --frozen bash scripts/gate.sh
 
 A matching server file does not mean every gate check passed. Report the results
 separately; see [measurement rules](measure-traps.md).
+
+## Build the German server
+
+The German v2.06 `server.dll` (target `server_de.dll`, reference
+`original/de/server.dll`, SHA-256 `b341730b...`) links from the same tree with
+`-DREBREW_BUILD_SERVERDE=ON`. It also needs the `msvc-6.0-sp5-pp` image:
+
+```sh
+uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build/serverde \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON \
+  -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
+  -DREBREW_DEBUG_INFO=OFF
+uv run --frozen cmake --build build/serverde --parallel "$(nproc)"
+uv run --frozen rebrew binary score --built build/serverde/server.dll \
+  --target server_de.dll --json
+```
+
+The link is not byte-identical yet. Its data comes from the English layout's
+data-owner files ([open item O15](de/decisions.md#open)), and it links VC6's import
+libraries instead of the [Visual Studio .NET 2003 ones](platform-sdk-inputs.md)
+the reference used.

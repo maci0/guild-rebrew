@@ -13,7 +13,7 @@
 | Exchange native analysis | [Git and BinSync](collaboration.md) |
 | Choose a CLI command or report a tooling gap | [Rebrew tooling](tooling-upstream.md) |
 | Measure changes and handle caches | [Workflow](workflow-traps.md), [comparison results](measure-traps.md), [verification performance](verify-performance.md) |
-| Prepare SDKs or regenerate vendor sources | [DirectX](directx-inputs.md), [Miles 6.1c](../references/mss-6.1c/README.md), [vendoring](vendoring.md) |
+| Prepare SDKs or regenerate vendor sources | [DirectX](directx-inputs.md), [Platform SDK import libraries](platform-sdk-inputs.md), [Miles 6.1c](../references/mss-6.1c/README.md), [vendoring](vendoring.md) |
 
 <a id="reference-map"></a>
 
@@ -24,7 +24,7 @@
 | Source locations and shared definitions | [Source layout](source-layout.md) |
 | Names and original spellings | [Naming conventions](naming_conventions.md), [name ledger](name-ledger.tsv) |
 | Global storage and placement | [Data ownership](data-ownership.md) |
-| Target compiler and runtime evidence | [Build facts](general-knowledge.md) |
+| Original toolchains, options, SDKs; compiler and runtime evidence | [Build facts](general-knowledge.md#original-toolchains-and-sdks) |
 | MSVC6 code generation | [C shapes](msvc6-c-shapes.md), [register allocation](msvc6-allocator.md), [search results](codegen-walls.md) |
 | Linked image layout | [Link layout](msvc6-link-layout.md) |
 | Original and reconstructed assembly | [Assembly audit](assembly-audit.md) |

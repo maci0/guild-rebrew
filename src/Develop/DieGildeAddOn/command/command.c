@@ -1447,26 +1447,25 @@ int __cdecl cm_ChkMoveCredits(int cmd, char* result)
 
 	(void) result;
 
-	if (*(int*) (cmd + 0x14) == -1) {
-		return 0;
-	}
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
-	*(int*) (cmd + 0x14) = field;
-	if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x22f9,
-		                   "cm_ChkMoveCredits(): Invalid 'quell_besitzer_id'", 1);
-		return 1;
-	}
-	if (resolved != 0)
-		sum_src = (int*) (resolved + 0x5d);
-	else if (entity_or_node != 0)
-		sum_src = (int*) ((char*) entity_or_node + 0x14);
-	else
-		sum_src = (int*) ((char*) ent_c + 0x178);
-	if (gm_QueryEntitySum(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x231b,
-		                   "cm_ChkMoveCredits(): Not enough money at source", 1);
-		return 1;
+	if (*(int*) (cmd + 0x14) != -1) {
+		field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+		*(int*) (cmd + 0x14) = field;
+		if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
+			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x22f9,
+			                   "cm_ChkMoveCredits(): Invalid 'quell_besitzer_id'", 1);
+			return 1;
+		}
+		if (resolved != 0)
+			sum_src = (int*) (resolved + 0x5d);
+		else if (entity_or_node != 0)
+			sum_src = (int*) ((char*) entity_or_node + 0x14);
+		else
+			sum_src = (int*) ((char*) ent_c + 0x178);
+		if (gm_QueryEntitySum(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
+			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x231b,
+			                   "cm_ChkMoveCredits(): Not enough money at source", 1);
+			return 1;
+		}
 	}
 	return 0;
 }
@@ -1641,6 +1640,7 @@ int __cdecl cm_ChkChangeAttribute(int cmd, char* result)
 }
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000c150 */
 int __cdecl cm_ChkChangeBits(int cmd, char* result)
 {
 	void* ent_c;
@@ -1657,16 +1657,8 @@ int __cdecl cm_ChkChangeBits(int cmd, char* result)
 		return 1;
 	}
 	sel = ent_a ? ent_a : (entity_or_node ? entity_or_node : ent_c);
-	if (ent_c == 0) {
-		return 0;
-	}
-	if (*(int *) (cmd + 0x14) + (int) sel != (int) ent_c + 0x1c8) {
-		return 0;
-	}
-	if (!(*(int *) (cmd + 0x1c) & 0x800000)) {
-		return 0;
-	}
-	if (*(int *) ((char*) ent_c + 0x1c8) & 0x800000) {
+	if (ent_c != 0 && *(int *) (cmd + 0x14) + (int) sel == (int) ent_c + 0x1c8 &&
+	    (*(int *) (cmd + 0x1c) & 0x800000) && (*(int *) ((char*) ent_c + 0x1c8) & 0x800000)) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2533, "cm_ChkChangeBits() Invalid action on player flags <<pef_GELIEBTE already set>>", 1);
 		return 1;
 	}
@@ -2001,6 +1993,15 @@ int __cdecl cm_ChkCommandType(char* p, char* out)
 }
 #endif
 
+#if defined(REBREW_SERVERDE)
+/* The German server defines this one before cm_MarkAndReturn (0x1000c4f0). */
+/* ADDRESS: SERVERDE 0x1000c4f0 */
+int __cdecl cm_RejectCommand(void)
+{
+	return 1;
+}
+#endif
+
 /* ADDRESS: GOLDDE 0x004b4dd0 */
 /* ADDRESS: SERVERDE 0x1000c500 */
 int __cdecl cm_MarkAndReturn(int cmd, char* result)
@@ -2041,10 +2042,12 @@ int __cdecl fcn_004c6a60(char* cmd, char* result)
  * }
  */
 
+#if !defined(REBREW_SERVERDE)
 int __cdecl cm_RejectCommand(void)
 {
 	return 1;
 }
+#endif
 
 int __cdecl cm_ExAllocRaum(int cmd, char* result)
 {
@@ -3850,6 +3853,7 @@ int __cdecl cm_ExChangeDesire(char* x, char* out)
  * one instruction each and scored 126/208. */
 
 
+/* ADDRESS: SERVERDE 0x1000da10 */
 int __cdecl cm_ExChangeBits(int cmd, char* result)
 {
 	void* ent_a;
@@ -3908,6 +3912,7 @@ int __cdecl cm_ExChangeBits(int cmd, char* result)
  * to the field at the given offset. */
 
 
+/* ADDRESS: SERVERDE 0x1000dad0 */
 int __cdecl cm_ExChangeFloat(int cmd, char* result)
 {
 	void* ent_a;
@@ -3972,6 +3977,7 @@ int __cdecl cm_ExChangeFloat(int cmd, char* result)
  * byte-neutral there but moved the type-1 arm's src_slot scale from eax to
  * edx (3 linked bytes). */
 
+/* ADDRESS: SERVERDE 0x1000db40 */
 int __cdecl cm_ExCopyEntityData(char* cmd_ptr, char* response)
 {
 	int rel_value;
@@ -4199,6 +4205,7 @@ level_done:
 
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+/* ADDRESS: SERVERDE 0x1000dec0 */
 int __cdecl cm_ExSetHE(int cmd, char* result)
 {
 	(void) result;
@@ -4903,10 +4910,12 @@ int __cdecl cm_ExAllocThemaPredigt(char* x, char* out)
 
 /* Chain handler: no-op stub that always returns 0. */
 
+#if !defined(REBREW_SERVERDE)
 int __cdecl cm_ChainNoop(void)
 {
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
@@ -4991,6 +5000,7 @@ int __cdecl cm_ExSetGebBesitzer(char* x, char* out)
 }
 #endif
 
+/* ADDRESS: SERVERDE 0x1000e330 */
 int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
 {
 	ushort* building;
@@ -5058,6 +5068,7 @@ int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
  * via gm_SetBuildingWorkerLimits, and adjusts building quality.
  * Returns 1 if already at max upgrade level. */
 
+/* ADDRESS: SERVERDE 0x1000e430 */
 int __cdecl cm_ExSetGebUpgrade(int cmd, char* result)
 {
 	ushort* building;
@@ -5124,6 +5135,7 @@ int __cdecl gm_FreeGebaeude(unsigned char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x004b9470 */
+/* ADDRESS: SERVERDE 0x1000e510 */
 int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 {
 #ifndef REBREW_SERVER
@@ -5210,6 +5222,7 @@ int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 	return 0;
 }
 
+/* ADDRESS: SERVERDE 0x1000e5b0 */
 int __cdecl cm_ExEmployWorker(int cmd, char* result)
 {
 	int random_seed;
@@ -5316,6 +5329,7 @@ int __cdecl cm_ExEmployWorker(int cmd, char* result)
 
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVERDE 0x1000e7a0 */
 int __cdecl cm_ExAssignOffice(void* obj)
 {
 	return amt_ValidateAndAssignOffice((unsigned int*) obj + 4) == 0;
@@ -5326,6 +5340,7 @@ int __cdecl cm_ExAssignOffice(void* obj)
  * to amt_SwapOfficeHolders with the payload at cmd+0x10.
  * Returns 1 if the swap failed, 0 on success. */
 
+/* ADDRESS: SERVERDE 0x1000e7c0 */
 int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
 {
 	int assignResult;
@@ -5336,9 +5351,19 @@ int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
 	return assignResult == 0;
 }
 
+#if defined(REBREW_SERVERDE)
+/* The German server defines the chain no-op here; its 37 dispatch slots point to 0x1000e7e0. */
+/* ADDRESS: SERVERDE 0x1000e7e0 */
+int __cdecl cm_ChainNoop(void)
+{
+	return 0;
+}
+#endif
+
 /* Round-536: ascending REF VA decl order (R521/R531–R535 mid-pocket lever; 2-string cluster). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVERDE 0x1000e7f0 */
 int __cdecl cm_ExAllocCharacter(int cmd, char* result)
 {
 	int field;
@@ -5396,6 +5421,7 @@ int __cdecl cm_ExAllocCharacter(int cmd, char* result)
  * entity by ID and deallocates it from the game world. */
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000e930 */
 int __cdecl cm_ExKillTransporter(int cmd, char* result)
 {
 	void* record;
@@ -5441,7 +5467,22 @@ int __cdecl cm_ExKillTransporter(char* input, char* response)
 }
 #endif
 
+#if defined(REBREW_SERVERDE)
+/* The German server defines this one before cm_ExCreateGeb. */
+/* ADDRESS: SERVERDE 0x1000e970 */
+int __cdecl cm_ExCondWrite(void* obj, char* buf)
+{
+	if (buf != (char*) 0) {
+		*buf = 1;
+		buf[1] = 0;
+		*(int*) (buf + 6) = 0;
+	}
+	return 0;
+}
+#endif
+
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+/* ADDRESS: SERVERDE 0x1000e990 */
 int __cdecl cm_ExCreateGeb(int cmd, char* result)
 {
 	unsigned short* owner_record;
@@ -5622,7 +5663,7 @@ done:
  * }
  */
 
-/* ADDRESS: SERVERDE 0x1000e970 */
+#if !defined(REBREW_SERVERDE)
 int __cdecl cm_ExCondWrite(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
@@ -5632,6 +5673,7 @@ int __cdecl cm_ExCondWrite(void* obj, char* buf)
 	}
 	return 0;
 }
+#endif
 
 /*
  * Ghidra decompilation reference:
@@ -5997,7 +6039,12 @@ int __cdecl cm_ExModifyStat(int* cmd)
 		return 1;
 	}
 	if (!((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) < g_color_scale)) goto retest;
+#if defined(REBREW_SERVERDE)
+	/* `>` rather than `!(<=)`: the German compare is `and eax,0x4100` (NaN reaches use_min). */
+	if ((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) > g_const_0_0) goto retest;
+#else
 	if (!((float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record)) <= g_const_0_0)) goto retest;
+#endif
 	goto use_min;
 retest:
 	new_stat_value = (float) (int) (cmd[6] + (unsigned int) *(unsigned char*) (stat_index + 0x80 + entity_record));

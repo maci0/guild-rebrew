@@ -442,6 +442,12 @@ unsigned int __cdecl amt_ValidateAndAssignOffice(unsigned int* arg1)
 	OFFICE_ROLE_TEMPLATE copy;
 	int i;
 	int j;
+#if defined(REBREW_SERVERDE)
+	unsigned char amt;
+#define OFFICE_AMT amt
+#else
+#define OFFICE_AMT (*(unsigned char*) &arg1)
+#endif
 	cmd = (unsigned char*) arg1;
 	rec = gm_LookupEntityRecordById(*(int*) cmd);
 	if (rec == 0)
@@ -457,8 +463,8 @@ unsigned int __cdecl amt_ValidateAndAssignOffice(unsigned int* arg1)
 	}
 	if (i >= 30)
 		return 0;
-	*(unsigned char*) &arg1 = cmd[6];
-	if (*(unsigned char*) &arg1 != ((OFFICE_SLOT*) g_office_slots)[i].mamt)
+	OFFICE_AMT = cmd[6];
+	if (OFFICE_AMT != ((OFFICE_SLOT*) g_office_slots)[i].mamt)
 		return 0;
 	x5 = cmd[5];
 	if (x5 != 0xff) {
@@ -471,11 +477,26 @@ unsigned int __cdecl amt_ValidateAndAssignOffice(unsigned int* arg1)
 		if (((OFFICE_SLOT*) g_office_slots)[i].mamt != ((OFFICE_SLOT*) g_office_slots)[j].mamt)
 			return 0;
 		copy = g_office_role_templates[((OFFICE_SLOT*) g_office_slots)[i].mamt];
+#if defined(REBREW_SERVERDE)
+		if (copy.f0 != (int) OFFICE_AMT || copy.f10 == 0)
+			return 0;
+		if (((OFFICE_SLOT*) g_office_slots)[i].mplayerid != -1 ||
+		    ((OFFICE_SLOT*) g_office_slots)[i].status != 3 ||
+		    ((OFFICE_SLOT*) g_office_slots)[i].pcount >= 4 ||
+		    ((OFFICE_SLOT*) g_office_slots)[j].mplayerid != -1 ||
+		    ((OFFICE_SLOT*) g_office_slots)[j].pcount >= 4)
+			return 0;
+		rec[0x168] = OFFICE_AMT;
+		((OFFICE_SLOT*) g_office_slots)[i].pcount++;
+		((OFFICE_SLOT*) g_office_slots)[j].pcount++;
+		return 1;
+#else
 		arg1_alias = (unsigned int*) &arg1;
 		arg1_value = *arg1_alias;
 		f0v = copy.f0;
 		if (f0v != (int) (arg1_value & 0xff) || copy.f10 == 0)
 			return 0;
+#endif
 		{
 			int type_i;
 			int type_j;
@@ -500,10 +521,11 @@ unsigned int __cdecl amt_ValidateAndAssignOffice(unsigned int* arg1)
 		    ((OFFICE_SLOT*) g_office_slots)[i].status != 3 ||
 		    ((OFFICE_SLOT*) g_office_slots)[i].pcount >= 4)
 			return 0;
-		rec[0x168] = *(unsigned char*) &arg1;
+		rec[0x168] = OFFICE_AMT;
 		((OFFICE_SLOT*) g_office_slots)[i].pcount++;
 		return 1;
 	}
+#undef OFFICE_AMT
 }
 #endif
 
@@ -4081,6 +4103,7 @@ ret0:
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000ba30 */
+/* ADDRESS: SERVERDE 0x1000ae50 */
 void __cdecl amt_UpdateEntityLinks(char* entity, int arg2)
 {
 	OFFICE_SLOT* slot;

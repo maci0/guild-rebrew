@@ -348,7 +348,7 @@ unsigned int __cdecl ahm_ExAllocAlchemist(int cmd_payload)
 
 	building_type = (unsigned char) *(char*) dynamic;
 	if (*((char*) (AHM_BUILDING_PROTOTYPES + building_type + building_type * 0x24c)) != 0x1e) {
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x451, "ahm_ExAllocAlchemist: wrong type of target geb...", 1);
 		goto ret_false;
 #else
@@ -366,7 +366,7 @@ unsigned int __cdecl ahm_ExAllocAlchemist(int cmd_payload)
 				break;
 		}
 		if (slot_index == 0x300) {
-#if defined(REBREW_SERVER)
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x45d, "ahm_ExAllocAlchemist: array overflow...", 1);
 ret_false:
 #endif
@@ -743,6 +743,11 @@ int __cdecl ahm_ClampFloatValue(float* arg1, float* arg2)
 	float clamp;
 
 	sum = arg1[4] + arg2[1];
+#if defined(REBREW_SERVERDE)
+	if (!(sum > g_const_0_0) || sum < 1.0f) { if (!(sum > g_const_0_0)) clamp = g_const_0_0; else clamp = sum; } else clamp = 1.0f;
+	arg2[1] = clamp;
+	return 1;
+#endif
 	if (sum > g_const_0_0 && sum < 1.0f) {
 		arg2[1] = sum;
 		return 1;
@@ -1352,6 +1357,7 @@ int* __cdecl ahm_QueryEntityBuildingType(int arg1)
  * test before reading `cmd_payload[0x14]` into `count` pins the byte in dl.
  * The reverse order scores 742/752, and hoisting `total_size = 0x15` above
  * both scores 508/752. */
+/* ADDRESS: SERVERDE 0x1000b9d0 */
 int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 
 {
@@ -1361,6 +1367,208 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	int entry_size;
 
 	// switch table (103 cases) at 0x1000c864
+#if defined(REBREW_SERVERDE)
+	/* One return per case, in the clients' order: the Processor Pack compiler keeps
+	 * the German flat jump table and block order only in this spelling. */
+	switch ((unsigned char) *cmd_payload) {
+	case 0x3:
+		return 0x1c;
+	case 0x13:
+		return 0x1c;
+	case 0x1a:
+		return 0x1c;
+	case 0x25:
+		return 0x1c;
+	case 0x2b:
+		return 0x1c;
+	case 0x34:
+		return 0x1c;
+	case 0x36:
+		return 0x1c;
+	case 0x38:
+		return 0x1c;
+	case 0x47:
+		return 0x1c;
+	case 0x52:
+		return 0x1c;
+	case 0x54:
+		return 0x1c;
+	case 0x5b:
+		return 0x1c;
+	case 0x5d:
+		return 0x1c;
+	case 0x4:
+		return 0x11;
+	case 0x8:
+		return 0x14;
+	case 0x1c:
+		return 0x14;
+	case 0x28:
+		return 0x14;
+	case 0x31:
+		return 0x14;
+	case 0x3b:
+		return 0x14;
+	case 0x42:
+		return 0x14;
+	case 0x43:
+		return 0x14;
+	case 0x4a:
+		return 0x14;
+	case 0x4d:
+		return 0x14;
+	case 0x57:
+		return 0x14;
+	case 0x58:
+		return 0x14;
+	case 0x69:
+		return 0x14;
+	case 0xa:
+		return 0x50;
+	case 0xb:
+		return 0x2a;
+	case 0xc:
+		return 0x49;
+	case 0xf:
+		return 0x21;
+	case 0x2c:
+		return 0x21;
+	case 0x11:
+		return 0x27;
+	case 0x3d:
+		return 0x27;
+	case 0x12:
+		return 0x1e;
+	case 0x1e:
+		return 0x1e;
+	case 0x14:
+		return 0x16;
+	case 0x15:
+		return 0x39;
+	case 0x16:
+	case 0x17:
+		cursor = (*cmd_payload == 0x16) ? (cmd_payload + 0x15) : (cmd_payload + 0x15);
+		count = cmd_payload[0x14];
+		total_size = 0x15;
+		while (count > 0) {
+			entry_size = cursor[1] * *cursor + 4;
+			total_size = total_size + entry_size;
+			cursor = cursor + entry_size;
+			count = count - 1;
+		}
+		return total_size;
+	case 0x18:
+		return cmd_payload[0x14] * 5 + 0x15;
+	case 0x19:
+		return 0x24;
+	case 0x53:
+		return 0x24;
+	case 0x1d:
+		return 0x5f;
+	case 0x20:
+		return ((cmd_payload[0x10] != 0xe ? -1 : 0) & 0x7c) + 0x11;
+	case 0x22:
+		return 0x3d;
+	case 0xd:
+		return 0x18;
+	case 0x21:
+		return 0x18;
+	case 0x23:
+		return 0x18;
+	case 0x24:
+		return 0x18;
+	case 0x26:
+		return 0x18;
+	case 0x27:
+		return 0x18;
+	case 0x29:
+		return 0x18;
+	case 0x2a:
+		return 0x18;
+	case 0x33:
+		return 0x18;
+	case 0x39:
+		return 0x18;
+	case 0x3a:
+		return 0x18;
+	case 0x5a:
+		return 0x18;
+	case 0x66:
+		return 0x18;
+	case 0x68:
+		return 0x18;
+	case 0x2d:
+		return 0x1f;
+	case 0x45:
+		return 0x1f;
+	case 0x2e:
+		return 0x20;
+	case 0x3c:
+		return 0x20;
+	case 0x2f:
+		return 0x3c;
+	case 0x30:
+		return 0x3c;
+	case 0x32:
+		return 0x34;
+	case 0x35:
+		return 0x5d;
+	case 0x37:
+		return 0x45;
+	case 0x3e:
+		return 0x34;
+	case 0x4f:
+		return 0x34;
+	case 0x5e:
+		return 0x34;
+	case 0x63:
+		return 0x34;
+	case 0x40:
+		return 0x2f;
+	case 0x60:
+		return 0x2f;
+	case 0x41:
+		return 0x4a;
+	case 0x44:
+		return 0x17;
+	case 0x46:
+		return 0x19;
+	case 0x48:
+		return 0x15;
+	case 0x49:
+		return 0x36;
+	case 0x4b:
+		return 0x90;
+	case 0x67:
+		return 0x90;
+	case 0x4c:
+		return 0x35;
+	case 0x4e:
+		return 0x40;
+	case 0x50:
+		return 0x44;
+	case 0x51:
+		return 0x44;
+	case 0x55:
+		return 0x61;
+	case 0x56:
+		return 0x38;
+	case 0x5c:
+		return 0x1a;
+	case 0x61:
+		return 0x29;
+	case 0x62:
+		return 0x29;
+	case 0x1b:
+		return 0x28;
+	case 0x64:
+		return 0x28;
+	case 0x5f:
+		return 0x80;
+	default:
+		return 0x91;
+	}
+#else
 	switch ((unsigned char) *cmd_payload) {
 	case 0x3:
 	case 0x13:
@@ -1507,6 +1715,7 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	default:
 		return 0x91;
 	}
+#endif
 	return total_size;
 }
 #endif

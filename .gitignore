@@ -106,6 +106,7 @@ compile_commands.json
 # Downloaded SDK/tool inputs; source manifests and provenance remain tracked
 /tools/ghidra-cli
 /references/dxsdk8/
+/references/vs2003-psdk/
 /references/mss-6.0/*.lib
 /references/mss-6.1c/*.lib
 
