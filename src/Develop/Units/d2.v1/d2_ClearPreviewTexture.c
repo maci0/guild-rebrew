@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char g_774a64[];
+extern int g_774a64;
 
 
 

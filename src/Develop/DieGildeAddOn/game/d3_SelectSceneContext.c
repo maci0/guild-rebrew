@@ -1,9 +1,9 @@
 void __cdecl d3_ClearAuxSlotState();
-extern char g_10425fc[];
-extern char g_104329c[];
+extern float g_10425fc;
+extern float g_104329c;
 extern char d3_InteriorSupermap[];
-extern char g_6b89b0[];
-extern char g_6b859b[];
+extern int g_6b89b0;
+extern char g_6b859b;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
@@ -246,12 +246,12 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 			d3_RenderedFaceCount = 0;
 			d3_SetFog(CTX_TABLE[contextIndex].fd8,
 				CTX_TABLE[contextIndex].fdc, CTX_TABLE[contextIndex].fd4);
-			*(char*) &g_6b859b = 1;
+			g_6b859b = 1;
 		}
 		return 1;
 	}
 	if (a1 == 0)
-		*(char*) &g_6b859b = 1;
+		g_6b859b = 1;
 	return 1;
 }
 #pragma optimize("", on)

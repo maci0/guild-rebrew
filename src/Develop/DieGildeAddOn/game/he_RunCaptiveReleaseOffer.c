@@ -1,6 +1,6 @@
 extern char g_7f4c00[];
 extern char g_6a5a10[];
-extern char d2_DialogButtonAction[];
+extern int d2_DialogButtonAction;
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, int);
 void __cdecl d2_CreateActionPopupSlot(int, int, int, int, int);

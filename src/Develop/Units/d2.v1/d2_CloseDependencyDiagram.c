@@ -1,4 +1,4 @@
-extern char g_7f4c10[];
+extern int g_7f4c10;
 
 
 void __cdecl d2_DestroyForm(int);

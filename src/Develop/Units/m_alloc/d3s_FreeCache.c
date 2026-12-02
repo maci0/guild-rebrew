@@ -1,6 +1,6 @@
-extern char g_6b89b4[];
-extern char g_6b89ac[];
-extern char g_6b89a8[];
+#include "Develop/Units/d3/d3_shadow_textures.h"
+extern unsigned int g_6b89ac;
+extern unsigned int g_6b89a8;
 void __cdecl m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)

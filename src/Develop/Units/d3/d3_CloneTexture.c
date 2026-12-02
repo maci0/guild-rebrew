@@ -18,7 +18,8 @@ typedef struct {
 	char pad71[0xf];
 } Tex;
 
-extern void* g_fb9074;
+#include "tex_slot.h"
+extern TexSlot* g_fb9074;
 extern unsigned int g_fb9084;
 extern unsigned int g_fb91a8;
 #else

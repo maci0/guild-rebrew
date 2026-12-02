@@ -1,4 +1,4 @@
-extern char sb_WaveDriver[];
+extern int sb_WaveDriver;
 
 // sb_SetMasterVolume — if(*0x6b7d7c) msx_SetMasterVolume(*0x6b7d7c, arg).
 

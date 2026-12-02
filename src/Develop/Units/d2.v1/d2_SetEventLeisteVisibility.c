@@ -1,5 +1,5 @@
-extern char g_6a476c[];
-extern char g_77e8a0[];
+extern int g_6a476c;
+extern int g_77e8a0;
 
 
 void __cdecl d2_SetFormVisibility(int, int);

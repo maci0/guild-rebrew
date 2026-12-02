@@ -1,4 +1,4 @@
-extern char g_773dd8[];
+extern int g_773dd8;
 /* d3_DetachEntitySceneSubtree — notify the helper while a global handle is live. */
 
 void __cdecl d3_ReleaseSceneSlotById(int);

@@ -1,4 +1,4 @@
-extern char g_68b7a0[];
+extern int g_68b7a0;
 int __cdecl d2_FreeWindowSlot(int);
 void __cdecl d2_DestroyForm(int);
 

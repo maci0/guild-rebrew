@@ -1,16 +1,16 @@
 extern char g_773d70[];
 extern char g_7e2480[];
-extern char gm_NextEntityId[];
-extern char g_7749d0[];
+extern int gm_NextEntityId;
+extern int g_7749d0;
 extern char gm_GameTime[];
 extern char gm_ActiveTownIndex[];
 extern char gm_CityEntity[];
-extern char g_773d68[];
-extern char g_773d6c[];
-extern char g_773d7c[];
-extern char g_100dc00[];
-extern char cut_NextCutsceneId[];
-extern char cm_LastCrimeId[];
+extern int g_773d68;
+extern int g_773d6c;
+extern int g_773d7c;
+extern int g_100dc00;
+extern int cut_NextCutsceneId;
+extern int cm_LastCrimeId;
 #include <string.h>
 #include "Develop/Units/vfs/vfs.h"
 

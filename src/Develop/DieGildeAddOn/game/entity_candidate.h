@@ -10,4 +10,10 @@ typedef struct ENTITY_CANDIDATE {
 
 extern ENTITY_CANDIDATE g_10082a0[];
 
+typedef struct {
+	ENTITY_CANDIDATE* cur;
+	int step;
+} ENTITY_CANDIDATE_RING;
+extern ENTITY_CANDIDATE_RING* g_664448;
+
 #endif

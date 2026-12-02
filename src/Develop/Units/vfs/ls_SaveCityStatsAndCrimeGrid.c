@@ -1,13 +1,14 @@
 extern char gm_CityStatsBuffer[];
-extern char g_99f5e4[];
-extern char g_99f5e8[];
-extern char g_99f5ec[];
-extern char g_99f604[];
-extern char g_99ec14[];
+extern int g_99f5e4;
+extern int g_99f5e8;
+extern int g_99f5ec;
+extern int g_99f604;
+extern float g_99ec14;
 extern char gm_LastCityPopTime[];
-extern char gm_CityPopulation[];
-extern char gm_TargetCityPopulation[];
-extern char gm_DisasterState[];
+extern float gm_CityPopulation;
+extern float gm_TargetCityPopulation;
+#include "Develop/client_types.h"
+extern Rec24_99f5a0 gm_DisasterState;
 extern char g_99f6a0[];
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 

@@ -1,4 +1,4 @@
-extern char d3_FoundSceneObject[];
+extern int d3_FoundSceneObject;
 
 
 int __cdecl strcmpi(int, int);

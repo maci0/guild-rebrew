@@ -1,7 +1,9 @@
 extern char g_68aed0[];
-extern char g_7796e0[];
-extern char g_664ef8[];
-extern char g_778da0[];
+
+extern double g_664ef8;
+#include "Develop/client_types.h"
+extern Slot_778da0 g_778da0[16];
+extern Slot_778da0 g_7796e0[16];
 /*
  * Move the selected goods from the warehouse for every stock slot that covers
  * the requested amount, refresh the slot display and report the remainder.

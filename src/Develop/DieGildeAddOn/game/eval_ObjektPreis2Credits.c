@@ -111,7 +111,7 @@ extern float g_662acc;
 extern double g_665bd8;
 extern float g_665be0;
 
-extern unsigned char* g_entity_type_table; /* 0x868050 */
+extern char* g_entity_type_table; /* 0x868050 */
 extern int g_99e0a0[];
 extern char* lpObjektePROT;
 extern int d2_ObjektNameTable[];

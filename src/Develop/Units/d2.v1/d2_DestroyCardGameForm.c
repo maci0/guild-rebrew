@@ -1,4 +1,4 @@
-extern char g_6ad568[];
+extern int g_6ad568;
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e6dd0 */

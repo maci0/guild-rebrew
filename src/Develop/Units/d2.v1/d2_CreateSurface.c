@@ -1,8 +1,8 @@
 #include <string.h>
 
 extern int g_14ce86c;
-extern char g_67d91c;
-extern char g_67d91d;
+extern signed char g_67d91c;
+extern signed char g_67d91d;
 extern void* g_6b5de0;
 
 void* __cdecl m_alloc(int size, char* tag);

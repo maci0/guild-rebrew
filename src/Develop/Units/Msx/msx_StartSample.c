@@ -1,5 +1,5 @@
 __declspec(dllimport) void __stdcall AIL_start_sample(int);
-extern char msx_Initialized[];
+extern int msx_Initialized;
 
 
 int __cdecl msx_FindSampleHandleIndex(int);

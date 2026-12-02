@@ -1,7 +1,7 @@
 /* Sums the price of the entities resolved from a building's three linked
  * entries and books the result on the player's record. */
 
-extern char* g_772e98;
+extern unsigned short* g_772e98;
 extern char* cut_CombatDefenderEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern double g_662908;

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int nt_WsaInitialized;
 extern void (__stdcall *imp_shutdown)(int, int);
-extern void (__stdcall *imp_closesocket)(int);
+extern int (__stdcall *imp_closesocket)(int);
 extern void (__stdcall *imp_WSACleanup)(void);
 
 /* ADDRESS: GOLD 0x00424c30 */

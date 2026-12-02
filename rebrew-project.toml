@@ -58,6 +58,7 @@ MSVCRT = ""
 
 
 [targets."Europa1400Gold_TL.exe"]
+ghidra_program_path = "/Europa1400Gold_TL.exe"
 check_known_bindings = true
 # Code generator lock (round 1379): same compiler VERSION as the server
 # (cl 12.00.8804), different CODE GENERATOR.  Game code only (the D3DX8 band is
@@ -107,6 +108,7 @@ ADVAPI32 = "ADVAPI32.lib"
 GDI32 = ""
 
 [targets."Europa1400Gold.exe"]
+ghidra_program_path = "/Europa1400Gold.exe"
 check_known_bindings = true
 defines = ["REBREW_GOLD"]
 # Client (non-TL) build of the same game. Shares game logic with server.dll
@@ -147,6 +149,7 @@ ADVAPI32 = "ADVAPI32.lib"
 # (.text SHA-256 52877ae2...). Same compiler generation as the English TL; shares src/ with it.
 # Inventory and EN->DE address map from Lennard's work on the German build (Ghidra export, used with permission).
 [targets."GildeGold_TL.exe"]
+binsync_state_dir = "binsync-goldde"
 check_known_bindings = true
 # German-only source differences use #if defined(REBREW_GOLDDE) (see docs/de/decisions.md).
 defines = ["REBREW_GOLDDE"]
@@ -179,6 +182,7 @@ GDI32 = ""
 # German v2.06 server.dll (Steam DE = GOG DE, SHA-256 b341730b...). Shares src/ with server.dll
 # through stacked SERVERDE anchors. Inventory and EN->DE map from Lennard's work on the German build.
 [targets."server_de.dll"]
+binsync_state_dir = "binsync-serverde"
 check_known_bindings = true
 # REBREW_SERVERDE marks German-server code that differs from the English server
 # (docs/de/decisions.md D14), as REBREW_GOLDDE does for the German client.

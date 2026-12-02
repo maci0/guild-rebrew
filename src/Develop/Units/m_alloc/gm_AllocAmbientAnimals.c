@@ -1,4 +1,4 @@
-extern char g_7728e4[];
+extern int g_7728e4;
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 

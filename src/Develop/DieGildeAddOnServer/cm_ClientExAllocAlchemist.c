@@ -1,6 +1,6 @@
 extern char gm_EntitySlotTable[];
 extern char g_699364[];
-extern char nt_ClientSocket[];
+extern int nt_ClientSocket;
 int __cdecl rand(void);
 int __cdecl srv_SeedRandom(int);
 int __cdecl ahm_ExAllocAlchemist(int *);

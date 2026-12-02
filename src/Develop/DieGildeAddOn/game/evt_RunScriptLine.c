@@ -1,6 +1,6 @@
 extern char g_677c94[];
-extern char g_6b23a4[];
-extern char g_6b25b0[];
+extern int g_6b23a4;
+extern int g_6b25b0;
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 

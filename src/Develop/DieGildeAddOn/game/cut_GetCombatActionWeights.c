@@ -1,7 +1,7 @@
 #include <string.h>
 extern char* g_772eb4;
 extern int cut_CombatDefenderEntity;
-extern int g_772e98;
+extern unsigned short* g_772e98;
 extern int g_772f08;
 extern int d3_CombatFlagObjects[];
 extern int g_9b43e0[];
@@ -30,15 +30,15 @@ int __cdecl cut_GetCombatActionWeights(int id)
 	mode = 6;
 	if ((flags & 1) != 0 && cut_CombatDefenderEntity == id) {
 		mode = 0;
-	} else if ((flags & 1) != 0 && g_772e98 == id) {
+	} else if ((flags & 1) != 0 && (int) g_772e98 == id) {
 		mode = 1;
 	} else if ((flags & 2) != 0 && cut_CombatDefenderEntity == id) {
 		mode = 2;
-	} else if ((flags & 2) != 0 && g_772e98 == id) {
+	} else if ((flags & 2) != 0 && (int) g_772e98 == id) {
 		mode = 3;
 	} else if ((flags & 4) != 0 && cut_CombatDefenderEntity == id) {
 		mode = 4;
-	} else if ((flags & 4) != 0 && g_772e98 == id) {
+	} else if ((flags & 4) != 0 && (int) g_772e98 == id) {
 		mode = 5;
 	}
 	sum_lo = 0.0f;
@@ -88,7 +88,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 	} else {
 		band = 0;
 	}
-	if (id == g_772e98) {
+	if (id == (int) g_772e98) {
 		if (cnt == 1) {
 			band = cnt;
 		} else {

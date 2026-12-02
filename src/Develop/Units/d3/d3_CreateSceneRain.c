@@ -1,5 +1,5 @@
-extern char g_772f6c[];
-extern char cut_SkipMode[];
+extern int g_772f6c;
+extern int cut_SkipMode;
 
 int __cdecl d3_CreateRain(int);
 

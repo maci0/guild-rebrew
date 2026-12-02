@@ -1,5 +1,5 @@
-extern char g_6628ac[];
-extern char g_662b10[];
+extern float g_6628ac;
+extern float g_662b10;
 extern char g_6ac494[];
 extern char g_67eac4[];
 #include <string.h>

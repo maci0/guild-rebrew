@@ -1,8 +1,8 @@
 extern char g_14a5320[];
 extern char gm_EntitySlotTable[];
-extern char io_RightButtonReleased[];
-extern char d2_DialogCloseRequested[];
-extern char d2_DialogButtonAction[];
+extern int io_RightButtonReleased;
+extern int d2_DialogCloseRequested;
+extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int k);

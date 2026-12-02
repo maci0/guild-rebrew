@@ -1,7 +1,7 @@
 #include "client_game_tables.h"
 extern char g_6a6bcc[];
 extern char g_7766b9[];
-extern char g_7f4c06[];
+extern int g_7f4c06;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int __cdecl gm_GetSeason(char*); extern void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 extern void __cdecl he_FreeAction(char*);

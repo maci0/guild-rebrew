@@ -1,4 +1,4 @@
-extern char g_77534c[];
+extern unsigned char g_77534c;
 extern char g_6a4654[];
 #include <stdlib.h>
 

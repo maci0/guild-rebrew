@@ -1,8 +1,9 @@
 extern char d2_FormPageWindows[];
 extern char g_778d40[];
-extern char d2_CurrentWindowId[];
+extern int d2_CurrentWindowId;
 extern char* d2_FileObjTable;
-extern char g_778da0[];
+#include "Develop/client_types.h"
+extern Slot_778da0 g_778da0[16];
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_SetForm(int k, int i);

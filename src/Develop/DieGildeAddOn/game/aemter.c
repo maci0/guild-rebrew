@@ -1,4 +1,3 @@
-extern char g_664198[];
 extern char g_6629c8[];
 extern double g_6628f0;
 #include <stdio.h>
@@ -252,7 +251,6 @@ int __cdecl cm_RequestAllocSpieler(char, int, int, short, int, char, char, char)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 extern int g_9a9620[10];
 extern Rec18_68da68 g_9a9228[];
-extern int vfs_RootDir;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char g_67f0ac[];

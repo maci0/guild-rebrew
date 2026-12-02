@@ -1,4 +1,5 @@
-extern char g_102d278[];
+#include "Develop/client_types.h"
+extern Tex_102d278 g_102d278[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDTL 0x00472900 */

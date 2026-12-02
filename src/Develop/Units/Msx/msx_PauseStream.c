@@ -1,5 +1,5 @@
 __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);
-extern char msx_Initialized[];
+extern int msx_Initialized;
 
 
 int __cdecl msx_FindStreamIndex(int);

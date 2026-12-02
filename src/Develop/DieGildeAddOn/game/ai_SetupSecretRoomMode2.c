@@ -1,7 +1,7 @@
 extern char gm_ActiveTownIndex[];
-extern char flt_0_01[];
-extern char g_664150[];
-extern char g_6628ac[];
+extern float flt_0_01;
+extern float g_664150;
+extern float g_6628ac;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

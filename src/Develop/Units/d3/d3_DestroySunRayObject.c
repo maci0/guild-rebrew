@@ -1,5 +1,5 @@
 extern char d3_ActiveScene[];
-extern char g_6b5cfc[];
+extern int g_6b5cfc;
 #include "Develop/Units/d3/d3_object.h"
 
 

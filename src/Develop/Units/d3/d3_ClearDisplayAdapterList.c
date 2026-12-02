@@ -1,4 +1,4 @@
-extern char g_6b5de8[];
+extern unsigned int g_6b5de8;
 
 
 void __cdecl d3_RemoveDisplayAdapter(int);

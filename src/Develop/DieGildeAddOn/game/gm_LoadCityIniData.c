@@ -1,6 +1,6 @@
-extern char g_6b23a4[];
+extern int g_6b23a4;
 extern char gm_TownTable[];
-extern char g_6b25b0[];
+extern int g_6b25b0;
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

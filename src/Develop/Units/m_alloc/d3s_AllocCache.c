@@ -1,6 +1,6 @@
-extern char g_6b89a8[];
-extern char g_6b89ac[];
-extern char g_6b89b4[];
+extern unsigned int g_6b89a8;
+extern unsigned int g_6b89ac;
+#include "Develop/Units/d3/d3_shadow_textures.h"
 
 
 void* __cdecl m_alloc(int, void*);

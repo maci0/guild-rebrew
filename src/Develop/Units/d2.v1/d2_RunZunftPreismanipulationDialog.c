@@ -3,9 +3,9 @@ extern char g_14aac34[];
 extern char g_14aac38[];
 extern char g_14aac3c[];
 extern char g_67d370[];
-extern char g_14aad38[];
-extern char io_RightButtonReleased[];
-extern char d2_DialogCloseRequested[];
+extern int g_14aad38;
+extern int io_RightButtonReleased;
+extern int d2_DialogCloseRequested;
 int __cdecl d2_AddElementToWindow(int, int, int, int); int __cdecl d2_LoadForm(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_CenterDialogWindows(int);

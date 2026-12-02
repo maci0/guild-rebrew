@@ -1,4 +1,4 @@
-extern char g_6b5de8[];
+extern unsigned int g_6b5de8;
 #include <windows.h>
 
 extern BOOL __stdcall d3_DisplaySetupDlgProc(HWND, UINT, WPARAM, LPARAM);

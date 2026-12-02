@@ -87,7 +87,7 @@ extern char g_774988[];
 extern int cm_SaveRequestSlot;
 extern unsigned int g_772e84;
 extern int g_14ac5e8;
-extern char g_538060[];
+extern int g_538060;
 extern char g_5438c0[];
 extern char gm_SyncGameTime[];
 extern char str_empty[];
@@ -532,7 +532,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 			(nt_ClientSocket == -1 && (unsigned short) gm_GameTimeHour >= 0x17 && *roundEndRequested == 0)) {
 			if (!((gm_ClientModeFlags & 0x80))) {
 				g_774960 = 1;
-				tb_SetCallbackPaused(g_538060, 1);
+				tb_SetCallbackPaused(&g_538060, 1);
 				main_LoopFlags |= 0x100000;
 				d2_RunMessageBox(g_14a5524, 0xc4);
 				main_ExitToFrameHandler(g_5438c0);
@@ -545,9 +545,9 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 	}
 	if (i == 0 && g_7747ad == 0 && g_6a3760 != -1 && gm_InWorldHud != 0) {
 		g_7747ad = 1;
-		tb_SetCallbackPaused(g_538060, 1);
+		tb_SetCallbackPaused(&g_538060, 1);
 		d2_HandleMissionTurnEnd(0x65fff);
-		tb_SetCallbackPaused(g_538060, 0);
+		tb_SetCallbackPaused(&g_538060, 0);
 		g_7747ad = 0;
 	}
 	if (g_774988[0] != 0 && !(main_LoopFlags & 0x200000)) {

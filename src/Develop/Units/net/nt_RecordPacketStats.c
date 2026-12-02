@@ -1,7 +1,7 @@
 
 
 
-extern int nt_PacketStats[][4];
+#include "net.h"
 
 /* ADDRESS: GOLDDE 0x0041db00 */
 void __cdecl nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag)

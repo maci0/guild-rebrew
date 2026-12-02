@@ -15,7 +15,7 @@ extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern int g_7746f0;
 extern char g_7746f4;
-extern char* g_7e431c;
+extern unsigned short* g_7e431c;
 extern char* g_7e4320;
 extern int g_7e4318;
 extern int d2_InsideBuildingActive;
@@ -164,7 +164,7 @@ L744:
 		match = 1;
 	}
 	g_7e4318 = (int) sv_HoveredBuilding;
-	g_7e431c = sv_HoveredObjekt;
+	g_7e431c = (unsigned short*) sv_HoveredObjekt;
 	g_7e4320 = sv_HoveredCharacter;
 	g_7746b8 = sv_HoveredInteriorItem;
 	sv_ClickedObjekt = selected;

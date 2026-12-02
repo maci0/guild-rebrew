@@ -1,9 +1,9 @@
-extern char g_666028[];
+extern int g_666028;
 extern char g_85a0a2[];
 extern char g_10085d0[];
 extern char g_90e094[];
 extern char gm_SlotTableKindView[];
-extern char g_7f4c06[];
+extern int g_7f4c06;
 extern char ai_FeudTargetEntity[];
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

@@ -9,7 +9,7 @@ extern char* evt_CurrentScript;
 #else
 extern char g_6b7e98[];
 extern char g_676b0c[];
-extern char g_662a2c[];
+extern float g_662a2c;
 int __cdecl m_is_tracked(void*);
 #define EMITTER_ACCELERATION_OFFSET 0x98
 #endif

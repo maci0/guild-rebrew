@@ -1,5 +1,5 @@
 extern char str_dollar_C[];
-extern char g_7e1d40[];
+extern int g_7e1d40;
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_RenderAndPresentFrame(void);

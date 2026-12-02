@@ -1,4 +1,4 @@
-extern char g_9b0dc0[];
+extern char* g_9b0dc0[];
 
 
 void __cdecl cut_DestroyActiveCharacter(int);

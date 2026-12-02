@@ -1,6 +1,6 @@
 extern char gm_GameTimeHour[];
-extern char g_662b10[];
-extern char g_6628cc[];
+extern float g_662b10;
+extern float g_6628cc;
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 typedef struct Rec18 {

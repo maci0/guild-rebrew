@@ -1,4 +1,4 @@
-extern char cut_SkipMode[];
+extern int cut_SkipMode;
 
 
 int __cdecl sb_ReleaseSampleBank(void);

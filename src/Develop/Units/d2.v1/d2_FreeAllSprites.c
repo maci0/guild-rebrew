@@ -1,4 +1,4 @@
-extern char d2_OverlaySprites[];
+#include "client_sprites.h"
 
 
 void __cdecl d2_ReleaseOverlaySprite(int);

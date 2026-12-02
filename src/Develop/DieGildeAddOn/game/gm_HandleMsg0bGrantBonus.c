@@ -1,4 +1,4 @@
-extern char dbl_2_0[];
+extern double dbl_2_0;
 extern char gm_ActiveTownIndex[];
 
 
