@@ -165,9 +165,7 @@ char s_681730[1] = "";
 char s_6a1fdc[1] = "";
 
 /* Function stubs */
-void __cdecl ai_BuildActionCandidates(void* a)
-{
-}
+
 
 void __cdecl ai_ComputeActionScore(void* a0, void* a1, int a2, int a3, void* p)
 {
@@ -185,20 +183,11 @@ int __cdecl ai_IsEntityTurnActive(void* a)
 
 
 
-int __cdecl ai_RunSelectedMethod(void)
-{
-	return 0;
-}
 
-int __cdecl ai_SelectEntityMethod(int a)
-{
-	return 0;
-}
 
-int __cdecl ai_SelectZunftPrivilege0x20Target(char* e)
-{
-	return 0;
-}
+
+
+
 
 int __cdecl ai_StartGraveyardOwner(void)
 {
@@ -788,10 +777,7 @@ int __cdecl gm_PickRandomType26HeadPortrait(void)
 	return 0;
 }
 
-int __cdecl gm_PickWirtshausGuest(int kind)
-{
-	return 0;
-}
+
 
 void __cdecl gm_TransferEntityBuildings(char* a, int b)
 {

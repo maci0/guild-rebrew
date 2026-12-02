@@ -20,7 +20,8 @@ void __cdecl d2_SetFormVisibility(int, int);
 /* ADDRESS: GOLDDE 0x00572ce0 */
 void __cdecl d2_OpenRentAGraveDialog(char* a0)
 {
-	int sel; int selected;
+	int sel;
+	int selected;
 	int ids[4];
 	int dlg;
 	int task;
@@ -36,8 +37,9 @@ void __cdecl d2_OpenRentAGraveDialog(char* a0)
 	io_AppendText((char*) (0x410a), 0x4108);
 	d2_RefreshRentAGraveOptions(a0, dlg, 2, ids, &sel);
 	d2_SetForm(dlg, 3);
-	task = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x6a4078), 0x4117));
-	selected = sel; d2_DialogButtonAction = -1;
+	task = d2_GetWindowListItem(dlg, 3, io_AppendText("%ia[%s]", 0x4117));
+	selected = sel;
+	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -52,12 +54,13 @@ void __cdecl d2_OpenRentAGraveDialog(char* a0)
 				for (i = 0; i < 4; i++) {
 					if (d2_CurrentElementId == ids[i] && i != selected) {
 						sel = i;
-						d2_RefreshRentAGraveOptions(a0, dlg, 2, ids, &sel); selected = sel;
+						d2_RefreshRentAGraveOptions(a0, dlg, 2, ids, &sel);
+						selected = sel;
 						break;
 					}
 				}
 			}
 		}
-	} while (main_RunFrameLoop(0x58d020, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int) d2_OpenRentAGraveDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 }

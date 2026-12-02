@@ -18,6 +18,7 @@ int __cdecl ai_RunSelectedMethod(int entity_idx)
 	ENTITY_RECORD* entity;
 	void* fn;
 	int i;
+	void* (__cdecl *copy_effects)(void*, const void*, unsigned int);
 
 	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
 	if (entity->unk_132) {
@@ -52,7 +53,8 @@ int __cdecl ai_RunSelectedMethod(int entity_idx)
 				}
 			}
 			cm_SendChangeDesire();
-			memcpy(am_Methods[entity->unk_132].saved_effects, am_Methods[entity->unk_132].effects, 0x20);
+			copy_effects = memcpy;
+			copy_effects(am_Methods[entity->unk_132].saved_effects, am_Methods[entity->unk_132].effects, 0x20);
 			return 1;
 		}
 	}

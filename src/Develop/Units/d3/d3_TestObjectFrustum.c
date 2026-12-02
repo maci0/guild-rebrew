@@ -1,27 +1,36 @@
 #if defined(REBREW_GOLD)
+typedef struct Res {
+	unsigned char lo : 6;
+	unsigned char b6 : 1;
+	unsigned char b7 : 1;
+} Res;
+
 void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
-unsigned char __cdecl d3_CalcBoxFrustumMask(float*, float*, float*);
+Res __cdecl d3_CalcBoxFrustumMask(float*, float*, float*);
 typedef float* (__cdecl *GOLD_BOUNDS_QUERY)(char*, char*, char*);
 
 /* ADDRESS: GOLD 0x004399e0 */
-unsigned char __cdecl d3_CalcObjectFrustumMask(char* object, char* model, int context)
+Res __cdecl d3_CalcObjectFrustumMask(char* object, char* model, int context)
 {
+    Res r;
     char* methods;
-    char* transform;
     float* corners;
 
     d3_UpdateObjectCameraTransform(object, (char*)context, 0);
-    if (object[0x211] & 0x20)
-        return ((unsigned char)context & 0xbf) | 0x3f;
-    if (model != 0 && (methods = *(char**)(model + 0x10)) != 0) {
-        transform = *(char**)(object + 0x1ec);
-        corners = (*(GOLD_BOUNDS_QUERY*)(methods + 0x1f4))(object, model, transform + 0x48);
-        if (corners != 0) {
-            transform = *(char**)(object + 0x1ec);
-            return d3_CalcBoxFrustumMask(corners, (float*)(transform + 0x88), (float*)(transform + 0x8c));
-        }
+    if (object[0x211] & 0x20) {
+        r.lo = 0x3f;
+        r.b6 = 0;
+        return r;
     }
-    return (unsigned char)context | 0x40;
+    corners = 0;
+    if (model != 0 && (methods = *(char**)(model + 0x10)) != 0) {
+        corners = (*(GOLD_BOUNDS_QUERY*)(methods + 0x1f4))(object, model, *(char**)(object + 0x1ec) + 0x48);
+    }
+    if (corners == 0) {
+        r.b6 = 1;
+        return r;
+    }
+    return d3_CalcBoxFrustumMask(corners, (float*)(*(char**)(object + 0x1ec) + 0x88), (float*)(*(char**)(object + 0x1ec) + 0x8c));
 }
 #else
 

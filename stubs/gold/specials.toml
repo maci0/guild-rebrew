@@ -1562,3 +1562,69 @@ impl = ""
 
 [specials.ai_UpdateEntityFeud]
 impl = ""
+
+[specials.d2_UpdateRadioGroup]
+impl = ""
+
+[specials.ai_PlayCardGameTurn]
+impl = ""
+
+[specials.gm_ResolveDinnerParty]
+impl = ""
+
+[specials.ai_FindDunkleEckeStraftat]
+impl = ""
+
+[specials.gm_FindFilteredEntity]
+impl = ""
+
+[specials.ai_StartVerfluchen]
+impl = ""
+
+[specials.d2_GetBardPoemTextId]
+impl = ""
+
+[specials.gm_CalcProzessBasePenalty]
+impl = ""
+
+[specials.ai_RunBuergerrecht]
+impl = ""
+
+[specials.ai_StartChangeProfession]
+impl = ""
+
+[specials.ai_StartDrohen]
+impl = ""
+
+[specials.ai_StartRepairBuilding]
+impl = ""
+
+[specials.ai_StartWohnsitzKaufen]
+impl = ""
+
+[specials.gm_ResolveCardGameWinner]
+impl = ""
+
+[specials.ai_EvalBlackjackAction]
+impl = ""
+
+[specials.gm_ExecuteDiceStage]
+impl = ""
+
+[specials.ai_BuildActionCandidates]
+impl = ""
+
+[specials.ai_RunSelectedMethod]
+impl = ""
+
+[specials.ai_SelectEntityMethod]
+impl = ""
+
+[specials.ai_SelectZunftPrivilege0x20Target]
+impl = ""
+
+[specials.gm_PickWirtshausGuest]
+impl = ""
+
+[specials.ai_RunWohnsitzKaufen]
+impl = ""

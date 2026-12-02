@@ -85,10 +85,7 @@ int __cdecl ai_RunBuergermeisterRathaus(void)
 	return 0;
 }
 
-int __cdecl ai_RunBuergerrecht(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunBuyObject(void)
 {
@@ -145,10 +142,7 @@ int __cdecl ai_RunUseTrank(void)
 	return 0;
 }
 
-int __cdecl ai_RunWohnsitzKaufen(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunWohnsitzUpgraden(void)
 {
@@ -291,15 +285,9 @@ int __cdecl ai_StartBuyObjekt(void)
 	return 0;
 }
 
-int __cdecl ai_StartChangeProfession(void)
-{
-	return 0;
-}
 
-int __cdecl ai_StartDrohen(void)
-{
-	return 0;
-}
+
+
 
 
 
@@ -327,10 +315,7 @@ int __cdecl ai_StartRaumKaufen(void)
 	return 0;
 }
 
-int __cdecl ai_StartRepairBuilding(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartSabotieren(void)
 {
@@ -397,10 +382,7 @@ int __cdecl ai_StartWohnsitzBauen(void)
 	return 0;
 }
 
-int __cdecl ai_StartWohnsitzKaufen(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_StartWohnsitzUpgraden(void)
 {

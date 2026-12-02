@@ -15,8 +15,5 @@ void __cdecl cm_ReassembleQueuedCommand(char* a)
 {
 }
 
-short __cdecl gm_ResolveCardGameWinner(void)
-{
-	return 0;
-}
+
 

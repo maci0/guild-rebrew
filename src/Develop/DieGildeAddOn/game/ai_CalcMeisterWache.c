@@ -30,6 +30,14 @@ int __cdecl gm_GetEntityRelation(unsigned short, unsigned short);
 char *__cdecl gm_SetupEntityQuery(char *);
 void *__cdecl gm_SearchTable67(int);
 
+#if defined(REBREW_GOLD)
+#define ENTITY_TABLE_BASE 0x770b80
+#define ENTITY_TABLE_END 0x7d5f80
+#else
+#define ENTITY_TABLE_BASE 0x7f4ca0
+#define ENTITY_TABLE_END 0x85a0a0
+#endif
+
 typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00480330 */
@@ -84,7 +92,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 	*(unsigned int *) (meister + 0x1b4) |= 0x20;
 	seen = 0;
 	count = 0;
-	for (p = (char *) 0x7f4ca0; (int) p < 0x85a0a0; p += 0x21c) {
+	for (p = (char *) ENTITY_TABLE_BASE; (int) p < ENTITY_TABLE_END; p += 0x21c) {
 		if (*(unsigned char *) (p + 8) == 0) {
 			continue;
 		}
@@ -126,7 +134,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 		return;
 	}
 	bld = *(char **) (meister + 0x16c);
-	kind = *(unsigned char *) (*(unsigned short *) (bld + 0x27) * 0x21c + 0x7f4ca2);
+	kind = *(unsigned char *) (*(unsigned short *) (bld + 0x27) * 0x21c + (ENTITY_TABLE_BASE + 2));
 	if (kind == 6 || kind == 7) {
 		action = gm_RandomMod(3);
 		if (action != 0 && *(int *) (meister + 0x1c0) != -1 && gm_RandomMod(2) != 0) {
@@ -202,7 +210,7 @@ city:
 	msg[4] = 0x43;
 	bld = *(char **) (meister + 0x16c);
 	i = *(unsigned short *) (bld + 0x27);
-	*(int *) (msg + 8) = *(int *) (i * 0x21c + 0x7f4ca4);
+	*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
 	*(int *) (msg + 0xc) = *(int *) (bld + 1);
 	*(int *) (msg + 0x28) = gm_GameTime.a;
 	*(int *) (msg + 0x2c) = gm_GameTime.b;
@@ -297,7 +305,7 @@ check:
 		msg[4] = 0x64;
 		bld = *(char **) (meister + 0x16c);
 		i = *(unsigned short *) (bld + 0x27);
-		*(int *) (msg + 8) = *(int *) (i * 0x21c + 0x7f4ca4);
+		*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
 		*(int *) (msg + 0xc) = *(int *) (bld + 1);
 		*(int *) (msg + 0x28) = gm_GameTime.a;
 		*(int *) (msg + 0x2c) = gm_GameTime.b;
@@ -345,7 +353,7 @@ umland:
 	msg[4] = 0x65;
 	bld = *(char **) (meister + 0x16c);
 	i = *(unsigned short *) (bld + 0x27);
-	*(int *) (msg + 8) = *(int *) (i * 0x21c + 0x7f4ca4);
+	*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
 	*(int *) (msg + 0xc) = *(int *) (bld + 1);
 	*(int *) (msg + 0x28) = gm_GameTime.a;
 	*(int *) (msg + 0x2c) = gm_GameTime.b;

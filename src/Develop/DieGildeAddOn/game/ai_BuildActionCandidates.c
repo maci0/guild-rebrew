@@ -25,10 +25,13 @@ char* __cdecl gm_LookupEntityRecordById(int id);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 int __cdecl gm_RandomMod(int n);
 
+typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
+
 /* ADDRESS: GOLDTL 0x004a3530 */
 /* ADDRESS: GOLDDE 0x00491f60 */
-void __cdecl ai_BuildActionCandidates(char* subjectEnt)
+void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 {
+	char* subjectEnt;
 	Rec18 out[6];
 	Rec18 r;
 	int arr[8];
@@ -46,6 +49,7 @@ void __cdecl ai_BuildActionCandidates(char* subjectEnt)
 	char* e;
 	char* q;
 
+	subjectEnt = (char*) subjectArg;
 	n = 0;
 	gm_EntityCandidateCount = 0;
 	memset(g_10082a0, 0, 0x180);

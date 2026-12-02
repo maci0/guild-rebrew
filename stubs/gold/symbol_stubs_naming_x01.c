@@ -235,10 +235,7 @@ int __cdecl ai_StartSecretRoom(void)
 
 
 
-int __cdecl ai_StartVerfluchen(void)
-{
-	return 0;
-}
+
 
 float __cdecl amt_CalcOfficeFavor(void* a, void* b, int c, unsigned int d)
 {
@@ -317,10 +314,7 @@ int __cdecl d2_DrawPartyStoreItems(int a, int b, int c)
 	return 0;
 }
 
-unsigned short __cdecl d2_GetBardPoemTextId(unsigned short a, unsigned short b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_HandleTalentLevelDialog(void)
 {
@@ -482,10 +476,7 @@ void __cdecl gm_ApplyCannonImpact(int a, int b, int c, int* d)
 
 
 
-int __cdecl gm_CalcProzessBasePenalty(char* p)
-{
-	return 0;
-}
+
 
 
 

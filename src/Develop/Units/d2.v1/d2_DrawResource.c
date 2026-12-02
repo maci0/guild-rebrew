@@ -1,4 +1,7 @@
+#if !defined(REBREW_GOLD)
 extern int g_772504;
+extern signed char g_772510;
+#endif
 
 // SIZE 0x54
 typedef struct {
@@ -11,22 +14,71 @@ typedef struct {
 	int flags;
 	int p48;
 	int link;
-	char p50[4];
+	short w;
+	short h;
 } Rec;
 
 extern char* d2_FileObjTable;
-extern signed char g_772510;
 
 int __cdecl d2_GetResourceData(int);
+#if defined(REBREW_GOLD)
+int __cdecl d2_LockSurface(char* s);
+int __cdecl d3_UnlockSurfaceHandle(void* obj);
+void __cdecl d2_DrawShapeFrame(int, int, int, char*, unsigned char);
+void __cdecl d2_AddDirtyRect();
+#else
 int __cdecl d2_DrawSpriteFromSet(int, int, int, int, int);
+#endif
 
 
+/* ADDRESS: GOLD 0x0046d030 */
 /* ADDRESS: GOLDTL 0x00469ea0 */
 int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 {
 	int result;
 	int base;
+#if defined(REBREW_GOLD)
+	int type;
 
+	result = 0;
+	if (idx <= *(int*) 0x6ed91c) {
+		base = -1;
+		if ((((Rec*)d2_FileObjTable)[idx].type == 5 || ((Rec*)d2_FileObjTable)[idx].type == 8) && ((Rec*)d2_FileObjTable)[idx].x30 == 0) {
+			if (((Rec*)d2_FileObjTable)[((Rec*)d2_FileObjTable)[idx].link].x34 == 0) {
+				result = d2_GetResourceData(idx);
+			}
+			base = idx;
+			idx = ((Rec*)d2_FileObjTable)[idx].link;
+		} else if (((Rec*)d2_FileObjTable)[idx].x34 == 0) {
+			result = d2_GetResourceData(idx);
+		}
+		if (((Rec*)d2_FileObjTable)[idx].flags & 2) {
+			idx += *(signed char*) 0x6ed934;
+		}
+		if (result == 0) {
+			result = ((Rec*)d2_FileObjTable)[idx].x34;
+		}
+		type = (base == -1) ? ((Rec*)d2_FileObjTable)[idx].type : ((Rec*)d2_FileObjTable)[base].type;
+		if (d2_LockSurface((char*) surface)) {
+			switch (type) {
+			case 1:
+			case 4:
+				d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
+				break;
+			case 5:
+			case 8:
+				d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, (base != -1) ? (unsigned char) (base - idx) : 0);
+				break;
+			case 17:
+				((void (__cdecl *)(int, int, int, int)) 0x541cb0)(x, y, surface, result);
+				break;
+			}
+			d2_AddDirtyRect((short) x, (short) y, ((Rec*)d2_FileObjTable)[idx].w, ((Rec*)d2_FileObjTable)[idx].h);
+			d3_UnlockSurfaceHandle((void*) surface);
+		}
+	}
+	return result;
+#else
 	result = 0;
 	if (idx <= g_772504) {
 		base = -1;
@@ -64,4 +116,5 @@ int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 		}
 	}
 	return result;
+#endif
 }

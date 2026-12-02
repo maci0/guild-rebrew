@@ -42,6 +42,16 @@ extern int g_774658, d3_CameraHorizontalIndex, d3_CameraVerticalStep, d2_Suppres
 #define ADDR_6752A8 0x6752a8
 #define ADDR_1043378 0x1043378
 #endif
+#if defined(REBREW_GOLD)
+#define FLOOR_MODE_ADDRESS 0x6f35ca
+#define FLOOR_FLAGS_OFFSET 0x1c70
+#define INTERIOR_RESET_ADDRESS 0x6237d0
+#else
+#define FLOOR_MODE_ADDRESS 0x77666a
+#define FLOOR_FLAGS_OFFSET 0x8036
+#define INTERIOR_RESET_ADDRESS 0x6a2520
+#endif
+
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDE 0x0058cdd0 */
 void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
@@ -71,7 +81,7 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 	}
 	g_774658 = g_774650 + 1;
 	building = (unsigned char*) *(int*) &d3_CurrentContextIndex;
-	*(int*) 0x6a2520 = 0;
+	*(int*) INTERIOR_RESET_ADDRESS = 0;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
 	s0 = *(int*) &d3_SavedCameraPos;
@@ -106,10 +116,10 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 		d3_SelectSceneContext(n, 0);
 		d3_InitUniverse(3);
 		if (*(int*) &d3_CurrentFloor != 0) {
-			if (*(unsigned char*) 0x77666a == 2) {
-				*(unsigned char*) (*(int*) &d3_CurrentFloor + 0x8036) = (*(unsigned char*) (*(int*) &d3_CurrentFloor + 0x8036) & 0xe7) | 4;
+			if (*(unsigned char*) FLOOR_MODE_ADDRESS == 2) {
+				*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
 			} else {
-				*(unsigned char*) (*(int*) &d3_CurrentFloor + 0x8036) = (*(unsigned char*) (*(int*) &d3_CurrentFloor + 0x8036) & 0xeb) | 8;
+				*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
 			}
 		}
 		d3_UpdateBuildingView((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) p);

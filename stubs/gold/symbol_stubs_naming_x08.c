@@ -14,10 +14,7 @@
 
 
 /* Function stubs */
-int __cdecl ai_EvalBlackjackAction(void)
-{
-	return 0;
-}
+
 
 int __cdecl d2_ShowWirtshausDiceStep(void)
 {
@@ -43,7 +40,4 @@ int __cdecl fcn_0050dac0(short a)
 	return 0;
 }
 
-int __cdecl gm_ExecuteDiceStage(void)
-{
-	return 0;
-}
+

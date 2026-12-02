@@ -35,9 +35,11 @@ double __cdecl gm_RandomFloat01(void);
 int __cdecl amt_GetRoleTemplate(int, Rec18*);
 int __cdecl gm_GetStraftatEvidenceOffer(unsigned int, void*, void*, void*, void*);
 
+typedef Msg Blk24;
+
 /* ADDRESS: GOLDTL 0x004ab1a0 */
 /* ADDRESS: GOLDDE 0x004994e0 */
-unsigned int __cdecl ai_FindDunkleEckeStraftat(int* subject, Msg* firstMessage, Msg* secondMessage)
+int __cdecl ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessage, Blk24* secondMessage)
 {
 	Rec18 rec;
 	int found[16];

@@ -95,9 +95,7 @@ void __cdecl d2_SubRefcount(int v)
 {
 }
 
-void __cdecl d2_UpdateRadioGroup(int obj)
-{
-}
+
 
 
 

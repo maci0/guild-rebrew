@@ -32,9 +32,11 @@ int __cdecl gm_CalcPersonWealth(unsigned short id);
 void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
+typedef BANQUET_PARTY Party;
+
 /* ADDRESS: GOLDTL 0x00494470 */
 /* ADDRESS: GOLDDE 0x00482f30 */
-int __cdecl gm_ResolveDinnerParty(BANQUET_PARTY* p, int flag)
+int __cdecl gm_ResolveDinnerParty(Party* p, int flag)
 {
 	int i;
 	int n;

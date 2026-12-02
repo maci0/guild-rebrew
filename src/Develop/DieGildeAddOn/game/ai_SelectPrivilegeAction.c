@@ -34,6 +34,9 @@ int __cdecl ai_PrivilegeAction33AlwaysAllowed(char*, char*, int, char*, int);
 int __cdecl CheckGameDisc();
 #define PRIVILEGE_IDS_BEGIN 0x62a0a8
 #define PRIVILEGE_IDS_END 0x62a0f4
+#elif defined(REBREW_GOLD)
+#define PRIVILEGE_IDS_BEGIN 0x600df0
+#define PRIVILEGE_IDS_END 0x600e3c
 #else
 #define PRIVILEGE_IDS_BEGIN 0x67fa58
 #define PRIVILEGE_IDS_END 0x67faa4

@@ -19,6 +19,14 @@ void __cdecl cm_SendCopyEntityData(char*);
 /* Message layout (0xf8 bytes).  The type byte at +4 selects the payload:
    +8/+0xc entity ids, +0x10 selection counter, +0x28..+0x36 stamp, +0x38
    entity id list, +0x58 count/length, +0x5a..+0x6c per-type fields. */
+#if defined(REBREW_GOLD)
+#define WORKER_SCAN_BEGIN 0x770ce5
+#define WORKER_SCAN_END 0x7d60e5
+#else
+#define WORKER_SCAN_BEGIN 0x7f4e05
+#define WORKER_SCAN_END 0x85a205
+#endif
+
 /* ADDRESS: GOLDTL 0x00487f90 */
 /* ADDRESS: GOLDDE 0x00476e60 */
 void __cdecl ai_DispatchMeisterAction(int* actionCtx)
@@ -50,8 +58,8 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 				n = n - 1;
 			}
 		}
-		for (e = (char*) 0x7f4e05;
-		     actionCtx[8] < n && (int) e < 0x85a205; e += 0x21c) {
+		for (e = (char*) WORKER_SCAN_BEGIN;
+		     actionCtx[8] < n && (int) e < WORKER_SCAN_END; e += 0x21c) {
 			r = e - 0x165;
 			if (*(short*) (e - 0x165) == -1 ||
 			    *(int*) (e + 7) != *(int*) (actionCtx[1] + 0x16c) ||
@@ -113,8 +121,8 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 		*(short*) (m + 0x5a) = *(short*) actionCtx[2];
 		*(int*) (m + 0x5c) =
 		    *(int*) (gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c)) + 2);
-		for (e = (char*) 0x7f4e05;
-		     actionCtx[8] < n && (int) e < 0x85a205; e += 0x21c) {
+		for (e = (char*) WORKER_SCAN_BEGIN;
+		     actionCtx[8] < n && (int) e < WORKER_SCAN_END; e += 0x21c) {
 			if (*(short*) (e - 0x165) != -1 &&
 			    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
 			    *e != 0 && *(int*) (e + 0x17) == 0 &&
@@ -171,8 +179,8 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 				*(int*) (m + 0x60) = -1;
 			}
 		}
-		for (e = (char*) 0x7f4e05;
-		     actionCtx[8] < n && (int) e < 0x85a205; e += 0x21c) {
+		for (e = (char*) WORKER_SCAN_BEGIN;
+		     actionCtx[8] < n && (int) e < WORKER_SCAN_END; e += 0x21c) {
 			if (*(unsigned short*) (e - 0x165) != 0xffff &&
 			    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
 			    *e != 0 && *(int*) (e + 0x17) == 0 &&
@@ -218,8 +226,8 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 		*(short*) (m + 0x34) = gm_GameTimeTailWord;
 		m[0x36] = 1;
 		*(short*) (m + 0x58) = *(short*) actionCtx[2];
-		for (e = (char*) 0x7f4e05;
-		     actionCtx[8] < n && (int) e < 0x85a205; e += 0x21c) {
+		for (e = (char*) WORKER_SCAN_BEGIN;
+		     actionCtx[8] < n && (int) e < WORKER_SCAN_END; e += 0x21c) {
 			if (*(short*) (e - 0x165) != -1 &&
 			    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
 			    *e != 0 && *(int*) (e + 0x17) == 0 &&
@@ -307,8 +315,8 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 	} else if (actionCtx[0] == 4) {
 		v = (int) gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c));
 	}
-	for (e = (char*) 0x7f4e05;
-	     actionCtx[8] < n && (int) e < 0x85a205; e += 0x21c) {
+	for (e = (char*) WORKER_SCAN_BEGIN;
+	     actionCtx[8] < n && (int) e < WORKER_SCAN_END; e += 0x21c) {
 		id = *(unsigned short*) (e - 0x165);
 		if (id != 0xffff &&
 		    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&

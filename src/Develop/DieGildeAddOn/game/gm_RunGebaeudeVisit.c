@@ -80,9 +80,15 @@ void __cdecl d3_ClearAuxSlotState(char*);
 #if defined(REBREW_GOLDDE)
 #define VISIT_MSG 0x71d7ec
 #define VISIT_FLAGS 0xfe8595
+#define VISIT_STRIDE 0x3dc
+#elif defined(REBREW_GOLD)
+#define VISIT_MSG 0x6f2314
+#define VISIT_FLAGS 0xfd7f75
+#define VISIT_STRIDE 0x3e0
 #else
 #define VISIT_MSG 0x7746d0
 #define VISIT_FLAGS 0x1043695
+#define VISIT_STRIDE 0x3dc
 #endif
 /* ADDRESS: GOLDTL 0x005a76b0 */
 /* ADDRESS: GOLDDE 0x0058c3b0 */
@@ -133,7 +139,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
             c = ((u8*) &init_SceneContextIndices)[*(u16*) msg];
             if (c != 0xfe) {
                 if (c == 0xff ||
-                    *(signed char*) (VISIT_FLAGS + 0x3dc * (int) (signed char) c) != 0) {
+                    *(signed char*) (VISIT_FLAGS + VISIT_STRIDE * (int) (signed char) c) != 0) {
                     d2_SuppressOverlay = 1;
                     main_RunFrameLoop((void*) 0, 0x603c7);
                     main_RunFrameLoop((void*) 0, 0x603c7);

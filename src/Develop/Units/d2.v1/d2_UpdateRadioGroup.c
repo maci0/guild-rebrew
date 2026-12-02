@@ -1,12 +1,144 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#if !defined(REBREW_GOLD)
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern int g_14ce904, g_14ce900, d2_CurrentElementId, g_67d38c, g_14ce8d8, g_14ce8cc; void __cdecl d2_SelectRadioGroup(int, int); int __cdecl io_SetMouseCursorPos(int, int);
+extern int g_14ce904, g_14ce900, d2_CurrentElementId, g_67d38c, g_14ce8d8, g_14ce8cc;
+#endif
+void __cdecl d2_SelectRadioGroup(int, int);
+int __cdecl io_SetMouseCursorPos(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#if defined(REBREW_GOLD)
+extern char io_LastKeyScancode;
+extern char d2_RadioGroups[];
+extern int tp_d2_SelectedControl;
+
+typedef struct D2_RADIO_GROUP_GOLD {
+	int flags;
+	int count;
+	int sel;
+	int ids[32];
+} D2_RADIO_GROUP_GOLD;
+
+typedef struct RadioCtrlGold {
+	int id;
+	int pad04;
+	int value_008;
+	void* data;
+	short x;
+	short y;
+	short width;
+	short height;
+	int kind;
+	char pad1c[0x1c0 - 0x1c];
+	int flags_1c0;
+	char pad1c4[0x2ec - 0x1c4];
+} RadioCtrlGold;
+#endif
+
+/* ADDRESS: GOLD 0x0046c6b0 */
 /* ADDRESS: GOLDTL 0x00469630 */
 /* ADDRESS: GOLDDE 0x0045cf50 */
 void __cdecl d2_UpdateRadioGroup(int groupIndex)
 {
+#if defined(REBREW_GOLD)
+	D2_RADIO_GROUP_GOLD* grp;
+	int count;
+	int sel;
+	int i;
+	int id;
+	RadioCtrlGold* el;
+	char key;
+
+	grp = (D2_RADIO_GROUP_GOLD*) d2_RadioGroups;
+	count = grp[groupIndex].count;
+	if (count <= 0) {
+		return;
+	}
+	sel = grp[groupIndex].sel;
+	if (*(int*) 0x5fe75c) {
+		goto scan;
+	}
+	if (*(int*) 0x633f10 != (int) io_ActiveCursorX
+		|| *(int*) 0x633f14 != (int) io_ActiveCursorY) {
+		*(int*) 0x5fe75c = 1;
+scan:
+		if (!tp_d2_SelectedControl) {
+			for (i = 0; i < count; i++) {
+				if (grp[groupIndex].ids[i] == d2_CurrentElementId
+					&& (!((unsigned char) grp[groupIndex].flags & 1)
+						|| *(int*) 0x146738c)) {
+					sel = i;
+				}
+			}
+			if (sel == grp[groupIndex].sel) {
+				*(int*) 0x5fe75c = 0;
+			}
+		}
+	}
+	key = io_LastKeyScancode;
+	if (key == (char) 0xc8 || (*(int*) 0x14673c4 && *(int*) 0x5fe730 == -1)) {
+		sel--;
+		*(int*) 0x5fe75c = 0;
+		*(int*) 0x633f10 = io_ActiveCursorX;
+		*(int*) 0x633f14 = io_ActiveCursorY;
+		if (sel < 0) {
+			sel = count - 1;
+		}
+		sel %= count;
+		if (*(int*) 0x14673c4) {
+			id = grp[groupIndex].ids[sel];
+			el = &((RadioCtrlGold*) g_00f8f080)[id];
+			io_SetMouseCursorPos(
+				(int) (el->width * 0.5f + el->x),
+				(int) (el->height * 0.5f + el->y));
+		}
+	}
+	else if (key == (char) 0xd0 || (*(int*) 0x14673c0 && *(int*) 0x5fe730 == -1)) {
+		sel++;
+		*(int*) 0x5fe75c = 0;
+		*(int*) 0x633f10 = io_ActiveCursorX;
+		*(int*) 0x633f14 = io_ActiveCursorY;
+		if (sel < 0) {
+			sel = count - 1;
+		}
+		sel %= count;
+		if (*(int*) 0x14673c0) {
+			id = grp[groupIndex].ids[sel];
+			el = &((RadioCtrlGold*) g_00f8f080)[id];
+			io_SetMouseCursorPos(
+				(int) (el->width * 0.5f + el->x),
+				(int) (el->height * 0.5f + el->y));
+		}
+	}
+	if (sel != -1) {
+		if (sel < 0) {
+			sel = grp[groupIndex].count - 1;
+		}
+		sel %= grp[groupIndex].count;
+		if (sel != grp[groupIndex].sel || !*(int*) 0x5fe75c) {
+			d2_SelectRadioGroup(groupIndex, sel);
+		}
+		if (io_LastKeyScancode == 0x1c) {
+			*(int*) 0x1467398 = 1;
+			io_LastKeyScancode = 0;
+			id = grp[groupIndex].ids[sel];
+			d2_CurrentElementId = id;
+			el = &((RadioCtrlGold*) g_00f8f080)[id];
+			if (el->kind != 9) {
+				d2_DialogButtonAction = el->value_008;
+			}
+			else {
+				d2_DialogButtonAction = ((unsigned int) ((signed char) el->flags_1c0 & 0x10)) >> 4;
+			}
+		}
+	}
+	else {
+		if (grp[groupIndex].sel != -1) {
+			d2_SelectRadioGroup(groupIndex, -1);
+		}
+	}
+#else
 	int count;
 	int sel;
 	int i;
@@ -96,4 +228,5 @@ skip:
 	else {
 		d2_DialogButtonAction = (*(unsigned char*) &((D2_CONTROL_TL*) alt)->flags_1d0 & 0x10) ? 1 : 2;
 	}
+#endif
 }

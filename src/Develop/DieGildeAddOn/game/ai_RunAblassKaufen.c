@@ -49,7 +49,7 @@ int __cdecl ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandAr
 	cmd = *(unsigned char*) commandArg;
 	if (cmd == 0x12) {
 		n = *(int*) (purchaseReq + 0x10);
-		computedAmount = (int) (n / log10((double) n));
+		computedAmount = (int) ((float) n / log10((double) n));
 		cm_BeginPacketFieldDelta(entityArg, *(int*) (entityArg + 4));
 		cm_AppendPacketFieldValue(4, 1, 0x1ac, purchaseReq + 0x10);
 		cm_RequestChangeAttribute();

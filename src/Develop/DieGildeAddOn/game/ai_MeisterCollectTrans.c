@@ -31,6 +31,11 @@ int __cdecl sprintf(char*, char*, ...);
 #define ADDR_67E438 0x628a88
 #define ADDR_67E3FC 0x628a4c
 #define ADDR_67E3A8 0x6289f8
+#elif defined(REBREW_GOLD) /* GOLD 0x489ca0: native push addresses */
+#define ADDR_67E488 0x5ff820
+#define ADDR_67E438 0x5ff7d0
+#define ADDR_67E3FC 0x5ff794
+#define ADDR_67E3A8 0x5ff740
 #else
 #define ADDR_67E488 0x67e488
 #define ADDR_67E438 0x67e438

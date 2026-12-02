@@ -45,6 +45,12 @@ void __cdecl ai_FlagIdleWorkersForRecovery(char*);
 void __cdecl ai_DispatchWorkerRecovery(char*);
 void __cdecl ai_CalcAngriff(char*, int);
 
+#if defined(REBREW_GOLD)
+#define ENTITY_SCAN_END 0x7d5f80
+#else
+#define ENTITY_SCAN_END 0x85a0a0
+#endif
+
 typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x004823c0 */
@@ -107,7 +113,7 @@ void __cdecl ai_CalcMeisterRaeuber(Master47de* master)
 		*(int*) (meister + 0x1b4) |= 0x20;
 		hits = 0;
 		freehits = 0;
-		for (p = gm_EntitySlotTable; (int) p < 0x85a0a0; p += sizeof(ENTITY_RECORD)) {
+		for (p = gm_EntitySlotTable; (int) p < ENTITY_SCAN_END; p += sizeof(ENTITY_RECORD)) {
 			if (*(unsigned char*) (p + 8) == 0) {
 				continue;
 			}

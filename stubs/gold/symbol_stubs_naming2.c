@@ -21,9 +21,7 @@ int __cdecl ai_FindMissingBuildingUpgrade(void* a0, void* a1, char* a2, int a3)
 	return 0;
 }
 
-void __cdecl ai_PlayCardGameTurn(void)
-{
-}
+
 
 
 
@@ -76,10 +74,7 @@ int __cdecl gm_FindBuildingPrimarySlot(unsigned char* a)
 	return 0;
 }
 
-int __cdecl gm_ResolveDinnerParty(void* a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl gm_SelectEntityHeadSet(int a)
 {

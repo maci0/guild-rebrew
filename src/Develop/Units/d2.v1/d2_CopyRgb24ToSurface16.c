@@ -1,4 +1,4 @@
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 
 /* ADDRESS: GOLD 0x00478bc0 */
@@ -8,16 +8,15 @@ void __cdecl d2_CopyRgb24ToSurface16(int unused1, int unused2, unsigned int widt
     unsigned int x;
     unsigned int y;
     unsigned int color;
-    const unsigned char* pixel;
 
     for (y = 0; y < height; y++) {
-        pixel = pixels;
         for (x = 0; x < width; x++) {
-            color = d3_PackSurfaceRgb(pixel[0], pixel[1], pixel[2]);
+            color = d3_PackSurfaceRgb(
+                pixels[y * width * 3 + x * 3],
+                pixels[y * width * 3 + x * 3 + 1],
+                pixels[y * width * 3 + x * 3 + 2]);
             ((unsigned short*) *(char**) (surface + 0x1c))[y * *(int*) (surface + 0x10) + x] = (unsigned short) color;
-            pixel += 3;
         }
-        pixels += width * 3;
     }
 }
 
@@ -27,14 +26,14 @@ void __cdecl d2_CopySurface16ToRgb24(int unused1, int unused2, unsigned int widt
 {
     unsigned int x;
     unsigned int y;
-    unsigned char* pixel;
 
     for (y = 0; y < height; y++) {
-        pixel = pixels;
         for (x = 0; x < width; x++) {
-            d3_UnpackSurfaceRgb(surface[y * *(int*) 0x14661a0 + x], pixel, pixel + 1, pixel + 2);
-            pixel += 3;
+            d3_UnpackSurfaceRgb(
+                surface[y * *(int*) 0x14661a0 + x],
+                &pixels[y * width * 3 + x * 3],
+                &pixels[y * width * 3 + x * 3 + 1],
+                &pixels[y * width * 3 + x * 3 + 2]);
         }
-        pixels += width * 3;
     }
 }

@@ -80,6 +80,14 @@ void __cdecl ai_MeisterCollectTrans(Bld*);
 void __cdecl ai_MeisterTrade(Bld*, int);
 
 
+#if defined(REBREW_GOLD)
+#define ENTITY_SCAN_BEGIN 0x770b82
+#define ENTITY_SCAN_END 0x7d5f82
+#else
+#define ENTITY_SCAN_BEGIN 0x7f4ca2
+#define ENTITY_SCAN_END 0x85a0a2
+#endif
+
 typedef struct Master47de Master47de;
 
 /* Starts the production of the current goods if any producer in the building
@@ -271,7 +279,7 @@ done:
 	}
 	ai_CancelBlockedActions(bld, 4);
 	put.count = 0;
-	for (n = 0x7f4ca2; n < 0x85a0a2; n += (int)sizeof(ENTITY_RECORD)) {
+	for (n = ENTITY_SCAN_BEGIN; n < ENTITY_SCAN_END; n += (int)sizeof(ENTITY_RECORD)) {
 		if (*(unsigned char*) (n + 6) <= 0)
 			continue;
 		if (*(unsigned short*) (n - 2) == 0xffff)

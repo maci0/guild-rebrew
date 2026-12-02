@@ -1,3 +1,21 @@
+#if defined(REBREW_GOLDDE)
+#define ECO_STATS_BASE 0x947680
+#define ECO_FIELD_EC14 0x946cb4
+#define ECO_TIME_BASE  0x947630
+#define ECO_AVG_BASE   0x947620
+#define ECO_AVG_5      0x947625
+#define ECO_SLOT_START 0x79cd42
+#define ECO_SLOT_END   0x802142
+#else
+#define ECO_STATS_BASE 0x99f5e0
+#define ECO_FIELD_EC14 0x99ec14
+#define ECO_TIME_BASE  0x99f590
+#define ECO_AVG_BASE   0x99f580
+#define ECO_AVG_5      0x99f585
+#define ECO_SLOT_START 0x7f4ca2
+#define ECO_SLOT_END   0x85a0a2
+#endif
+
 void __cdecl gm_PostPeriodicCityReport(void);
 extern float gm_CityPopulation, gm_TargetCityPopulation;
 /* ADDRESS: GOLDTL 0x004fb4e0 */
@@ -15,23 +33,23 @@ void __cdecl gm_UpdateCityEconomyStats(char* a)
 
 	count = 0;
 	sum = 0;
-	*(int*) ((char*) 0x99f5e0 + 0x00) = *(int*) (a + 0x00);
-	*(int*) ((char*) 0x99f5e0 + 0x04) = *(int*) (a + 0x04);
-	*(int*) ((char*) 0x99f5e0 + 0x08) = *(int*) (a + 0x08);
-	*(int*) ((char*) 0x99f5e0 + 0x0c) = *(int*) (a + 0x0c);
-	*(int*) ((char*) 0x99f5e0 + 0x10) = *(int*) (a + 0x10);
+	*(int*) ((char*) ECO_STATS_BASE + 0x00) = *(int*) (a + 0x00);
+	*(int*) ((char*) ECO_STATS_BASE + 0x04) = *(int*) (a + 0x04);
+	*(int*) ((char*) ECO_STATS_BASE + 0x08) = *(int*) (a + 0x08);
+	*(int*) ((char*) ECO_STATS_BASE + 0x0c) = *(int*) (a + 0x0c);
+	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a + 0x10);
 	f14 = *(float*) (a + 0x14);
-	*(float*) ((char*) 0x99f5e0 + 0x14) = f14;
+	*(float*) ((char*) ECO_STATS_BASE + 0x14) = f14;
 	f18 = *(float*) (a + 0x18);
-	*(float*) ((char*) 0x99f5e0 + 0x18) = f18;
-	*(int*) ((char*) 0x99f5e0 + 0x1c) = *(int*) (a + 0x1c);
-	*(int*) ((char*) 0x99f5e0 + 0x20) = *(int*) (a + 0x20);
-	*(int*) ((char*) 0x99f5e0 + 0x24) = *(int*) (a + 0x24);
-	*(int*) 0x99ec14 = *(int*) (a + 0x28);
-	*(int*) 0x99f590 = *(int*) (a + 0x2c);
-	*(int*) 0x99f594 = *(int*) (a + 0x30);
-	*(int*) 0x99f598 = *(int*) (a + 0x34);
-	*(unsigned short*) 0x99f59c = *(unsigned short*) (a + 0x38);
+	*(float*) ((char*) ECO_STATS_BASE + 0x18) = f18;
+	*(int*) ((char*) ECO_STATS_BASE + 0x1c) = *(int*) (a + 0x1c);
+	*(int*) ((char*) ECO_STATS_BASE + 0x20) = *(int*) (a + 0x20);
+	*(int*) ((char*) ECO_STATS_BASE + 0x24) = *(int*) (a + 0x24);
+	*(int*) ECO_FIELD_EC14 = *(int*) (a + 0x28);
+	*(int*) (ECO_TIME_BASE + 0x00) = *(int*) (a + 0x2c);
+	*(int*) (ECO_TIME_BASE + 0x04) = *(int*) (a + 0x30);
+	*(int*) (ECO_TIME_BASE + 0x08) = *(int*) (a + 0x34);
+	*(unsigned short*) (ECO_TIME_BASE + 0x0c) = *(unsigned short*) (a + 0x38);
 	gm_CityPopulation = f18;
 	gm_TargetCityPopulation = f14;
 
@@ -40,7 +58,7 @@ void __cdecl gm_UpdateCityEconomyStats(char* a)
 	acc[2] = 0;
 	acc[3] = 0;
 	acc[4] = 0;
-	for (rec = (char*) 0x7f4ca2; (int) rec < (int) 0x85a0a2; rec += 0x21c) {
+	for (rec = (char*) ECO_SLOT_START; (int) rec < (int) ECO_SLOT_END; rec += 0x21c) {
 		if (*(short*) (rec - 2) == -1) {
 			continue;
 		}
@@ -59,8 +77,8 @@ void __cdecl gm_UpdateCityEconomyStats(char* a)
 		}
 	}
 	for (j = 0; j < 5; j++) {
-		*(unsigned char*) (0x99f580 + j) = (unsigned char) ((double) acc[j] / (double) count);
+		*(unsigned char*) (ECO_AVG_BASE + j) = (unsigned char) ((double) acc[j] / (double) count);
 	}
-	*(unsigned char*) 0x99f585 = (unsigned char) ((double) sum / (double) count);
+	*(unsigned char*) ECO_AVG_5 = (unsigned char) ((double) sum / (double) count);
 	gm_PostPeriodicCityReport();
 }

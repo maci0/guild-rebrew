@@ -1,6 +1,7 @@
 #if defined(REBREW_GOLD)
 int __cdecl d2_FindResourceByName(const char* name);
 int __cdecl d2_GetResourceData(int idx);
+void __cdecl d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 
 #define CURSOR_X (*(short*) 0xf8a674)
 #define CURSOR_Y (*(short*) 0xf8a676)
@@ -8,8 +9,7 @@ int __cdecl d2_GetResourceData(int idx);
 #define CURSOR_BANK_NAME ((const char*) 0x5fe988)
 #define CURSOR_MODE (*(int*) 0x1467390)
 #define CURSOR_SURFACE (*(int*) 0x6ed924)
-/* The native call passes two clip dimensions beyond the reconstructed prototype. */
-#define CURSOR_DRAW ((void (__cdecl *)(int, int, int, int, int)) 0x476ca0)
+#define CURSOR_DRAW d2_DrawSpriteGridSlot
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_7725c0;
@@ -37,10 +37,10 @@ int __cdecl d2_DrawMouseCursor(int x, int y)
 	int a;
 	int b;
 
-	px = CURSOR_X + x;
-	py = CURSOR_Y + y;
 	a = 6;
 	b = 6;
+	px = CURSOR_X + x;
+	py = CURSOR_Y + y;
 	if (!CURSOR_BANK) {
 		CURSOR_BANK = (char*) d2_GetResourceData(d2_FindResourceByName(CURSOR_BANK_NAME));
 	}

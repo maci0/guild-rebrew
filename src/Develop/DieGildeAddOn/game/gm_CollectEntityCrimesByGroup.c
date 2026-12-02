@@ -2,8 +2,14 @@ int __cdecl FindStraftatIndexById(int key);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e1fa0: addresses read from its body (D18) */
 #define ADDR_9A3800 0x94b8c0
+#define CRIME_ENTITY_BASE 0x79cd40
+#define CRIME_PAIR_BEGIN 0x9478a4
+#define CRIME_PAIR_END 0x94b8a4
 #else
 #define ADDR_9A3800 0x9a3800
+#define CRIME_ENTITY_BASE 0x7f4ca0
+#define CRIME_PAIR_BEGIN 0x99f804
+#define CRIME_PAIR_END 0x9a3804
 #endif
 /* ADDRESS: GOLDTL 0x004f61c0 */
 /* ADDRESS: GOLDDE 0x004e1fa0 */
@@ -37,9 +43,9 @@ int __cdecl gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* t
 	for (i = 0; i < 0x200; i++) {
 		found[i] = 0;
 	}
-	slot_id = *(int*) (0x7f4ca0 + (entityIndex & 0xffff) * 0x21c + 4);
+	slot_id = *(int*) (CRIME_ENTITY_BASE + (entityIndex & 0xffff) * 0x21c + 4);
 	n = 0;
-	for (p = (unsigned char*) 0x99f804; (int) p < 0x9a3804; p += 8) {
+	for (p = (unsigned char*) CRIME_PAIR_BEGIN; (int) p < CRIME_PAIR_END; p += 8) {
 		if (*(int*) (p - 4) != slot_id) {
 			continue;
 		}

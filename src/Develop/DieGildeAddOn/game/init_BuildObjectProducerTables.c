@@ -131,5 +131,5 @@ void __cdecl init_BuildObjectProducerTables(void)
 		}
 		r += 4;
 		t += 0x41;
-	} while ((int) r < 0x99ec10);
+	} while ((int) r < ADDR_99E0A0 + 0x2dc * 4);
 }

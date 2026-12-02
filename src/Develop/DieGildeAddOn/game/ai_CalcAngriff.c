@@ -28,6 +28,12 @@ int __cdecl gm_GetBuildingProtLevel(unsigned char*);
 int __cdecl gm_CalcOwnerAndStockValue(char*, int);
 void __cdecl cm_SendCopyEntityData(char*);
 
+#if defined(REBREW_GOLD)
+#define WORKER_SCAN_END 0x7d60e5
+#else
+#define WORKER_SCAN_END 0x85a205
+#endif
+
 /* ADDRESS: GOLDTL 0x00480c60 */
 /* ADDRESS: GOLDDE 0x0046fc10 */
 int __cdecl ai_CalcAngriff(char* attackerRec, int a2)
@@ -178,7 +184,7 @@ int __cdecl ai_CalcAngriff(char* attackerRec, int a2)
 		if (n > 0) {
 			rec = gm_EntitySlotTable + 0x165;
 			do {
-				if ((int) rec >= 0x85a205) {
+				if ((int) rec >= WORKER_SCAN_END) {
 					break;
 				}
 				if (*(short*) (rec - 0x165) != -1 && *(int*) (rec + 7) == *(int*) (attackerRec + 0x16c) && *(unsigned char*) rec != 0 && *(int*) (rec + 0x17) == 0 && *(int*) (rec + 0x1f) != 0 &&
@@ -236,7 +242,7 @@ int __cdecl ai_CalcAngriff(char* attackerRec, int a2)
 	if (n > 0) {
 		rec = gm_EntitySlotTable + 0x165;
 		do {
-			if ((int) rec >= 0x85a205) {
+			if ((int) rec >= WORKER_SCAN_END) {
 				break;
 			}
 			if (*(short*) (rec - 0x165) != -1 && *(int*) (rec + 7) == *(int*) (attackerRec + 0x16c) && *(unsigned char*) rec != 0 && *(int*) (rec + 0x17) == 0 && *(int*) (rec + 0x1f) != 0 &&

@@ -100,17 +100,13 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 	char pkt2[0x50];
 	SERMON_TARGET_SEL sel;
 	int prev;
+	int btnState0;
 	int btnState2;
 	int btnState1;
-	int btnState0;
 	char* info;
 	int btnCancel;
 	char* unit;
-	char v16;
-	char v15;
-	char v18;
 	int state;
-	char v12;
 	int flag;
 	char* obj;
 	int rc;
@@ -146,8 +142,8 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 	}
 	unit = he_StartHandlungSearch(2, 0, 0x2b, 3, *(int*) (building + 1));
 	if (unit == 0) {
-		pkt.pos = gm_GameTime;
 		pkt.b4 = 0x2b;
+		pkt.pos = gm_GameTime;
 		pkt.b36 = 2;
 		pkt.f8 = *(int*) (gm_CityEntity + 4);
 		pkt.fc = *(int*) (building + 1);
@@ -161,14 +157,11 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 	info = 0;
 	if (*(char*) (obj + 0x22) == 0) {
 		state = 0;
-	} else if (*(char*) (obj + 0x1c) == -1 || *(char*) (obj + 0x1d) == -1) {
-		state = 1;
-	} else {
-		info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e));
+	} else if (*(char*) (obj + 0x1c) != -1 && *(char*) (obj + 0x1d) != -1
+	    && (info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e))) != 0) {
 		state = 2;
-		if (info == 0) {
-			state = 1;
-		}
+	} else {
+		state = 1;
 	}
 	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Predigt");
 	d2_SetOverlayAnimation(0, 0);
@@ -193,7 +186,11 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 			} else if (*(char*) (obj + 0x1c) != -1 && *(char*) (obj + 0x1d) != -1
 			    && *(int*) (obj + 0x1e) != -1) {
 				info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e));
-				state = (info != 0) + 1;
+				if (info != 0) {
+					state = 2;
+				} else {
+					state = 1;
+				}
 			}
 		} else if (flag == 0) {
 			goto post;
@@ -236,10 +233,10 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 			io_AppendText((char*) ((int) str_dollar_C));
 			io_AppendText((char*) (0x198e), unit + 0x52, *(char*) (obj + 0x1c) + 0x1990,
 			    *(char*) (obj + 0x1d) + 0x1998, *(unsigned short*) info);
-			sel.e = info;
 			sel.x = *(int*) (d2_CurrentWindow + 0xc) / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
 			sel.y = 0xc3;
 			sel.f30 = 1;
+			sel.e = info;
 			d2_BuildPersonStatusDesc(&sel);
 			d2_DrawPersonCard(sel.x, sel.y, d2_CurrentWindowId, 0x54, &sel, 1);
 			d2_SetForm(dlg, 2);
@@ -261,6 +258,8 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 		} else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btnState0) {
 				if (d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 1) != 0) {
+					char v12;
+
 					v12 = 1;
 					gm_ModifyHealth(((ENTITY_RECORD*)(gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id, -1);
 					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
@@ -282,6 +281,9 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 				info = d2_OpenTargetPicker(pkt2, text, 0, 0);
 				obj = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, 0x1b5);
 				if (info != 0 && *(int*) (info + 4) != -1 && obj != 0) {
+					char v15;
+					char v16;
+
 					v15 = (char) gm_RandomMod(8);
 					v16 = (char) gm_RandomMod(8);
 					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
@@ -300,19 +302,21 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 					}
 				}
 			} else if (d2_CurrentElementId == btnState2) {
+				char c1;
+				char c2;
 				int id;
 
-				v12 = -1;
-				v18 = -1;
+				c1 = -1;
+				c2 = -1;
 				id = -1;
 				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
 				cm_AppendPacketFieldDelta(4, 1, 0x1e, (char*) &id);
 				cm_RequestChangeAttribute();
 				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
-				cm_AppendPacketFieldDelta(1, 1, 0x1c, &v12);
+				cm_AppendPacketFieldDelta(1, 1, 0x1c, &c1);
 				cm_RequestChangeAttribute();
 				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
-				cm_AppendPacketFieldDelta(1, 1, 0x1d, &v18);
+				cm_AppendPacketFieldDelta(1, 1, 0x1d, &c2);
 				rc = cm_RequestChangeAttribute();
 				flag = 1;
 				state = 1;

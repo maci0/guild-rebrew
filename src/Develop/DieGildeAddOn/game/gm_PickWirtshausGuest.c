@@ -8,7 +8,7 @@ extern unsigned char g_772628[];
 
 /* ADDRESS: GOLDTL 0x00492590 */
 /* ADDRESS: GOLDDE 0x00481440 */
-unsigned int __cdecl gm_PickWirtshausGuest(int kind)
+int __cdecl gm_PickWirtshausGuest(int kind)
 {
 	float tab[15];
 	float r;

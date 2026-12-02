@@ -13,10 +13,7 @@
 /* Function stubs */
 
 
-int __cdecl ai_FindDunkleEckeStraftat(unsigned short* e, void* o1, void* o2)
-{
-	return 0;
-}
+
 
 void __cdecl cut_UpdateCombatEffects(void)
 {
@@ -55,10 +52,7 @@ int __cdecl gm_FindEntityCandidatesInRange(void* a, int b, int* c, float d, floa
 	return 0;
 }
 
-int __cdecl gm_FindFilteredEntity(char* a, int b, int c, char* d, int e, int f, unsigned int* g)
-{
-	return 0;
-}
+
 
 void __cdecl he_UpdateEvent0a0(void)
 {

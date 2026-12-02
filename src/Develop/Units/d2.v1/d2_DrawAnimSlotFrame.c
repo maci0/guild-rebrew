@@ -1,6 +1,22 @@
+void __cdecl shp_ShowShapeFromBankMode2(int x, int y, int dst, void* rec, unsigned char frame);
+int __cdecl d2_DrawShapeFrame(int x, int y, int dst, void* rec, unsigned char frame);
+
 /* ADDRESS: GOLD 0x0047cda0 */
-int __cdecl d2_DrawAnimSlotFrame(void)
+void __cdecl d2_DrawAnimSlotFrame(int slot, int dst)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+	int off;
+	void* rec;
+	short y;
+	short x;
+
+	off = slot * 0x11;
+	rec = *(void**) (0x00f8a520 + off);
+	if (rec != 0) {
+		x = *(short*) (0x00f8a52d + off);
+		y = *(short*) (0x00f8a52f + off);
+		if (*(int*) (0x00f8a528 + off) != 0) {
+			shp_ShowShapeFromBankMode2(x + 6, y + 6, dst, rec, *(unsigned char*) (0x00f8a526 + off));
+		}
+		d2_DrawShapeFrame(x, y, dst, *(void**) (0x00f8a520 + off), *(unsigned char*) (0x00f8a526 + off));
+	}
 }
