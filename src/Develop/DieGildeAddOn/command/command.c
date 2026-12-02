@@ -1447,26 +1447,25 @@ int __cdecl cm_ChkMoveCredits(int cmd, char* result)
 
 	(void) result;
 
-	if (*(int*) (cmd + 0x14) == -1) {
-		return 0;
-	}
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
-	*(int*) (cmd + 0x14) = field;
-	if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x22f9,
-		                   "cm_ChkMoveCredits(): Invalid 'quell_besitzer_id'", 1);
-		return 1;
-	}
-	if (resolved != 0)
-		sum_src = (int*) (resolved + 0x5d);
-	else if (entity_or_node != 0)
-		sum_src = (int*) ((char*) entity_or_node + 0x14);
-	else
-		sum_src = (int*) ((char*) ent_c + 0x178);
-	if (gm_QueryEntitySum(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x231b,
-		                   "cm_ChkMoveCredits(): Not enough money at source", 1);
-		return 1;
+	if (*(int*) (cmd + 0x14) != -1) {
+		field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+		*(int*) (cmd + 0x14) = field;
+		if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
+			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x22f9,
+			                   "cm_ChkMoveCredits(): Invalid 'quell_besitzer_id'", 1);
+			return 1;
+		}
+		if (resolved != 0)
+			sum_src = (int*) (resolved + 0x5d);
+		else if (entity_or_node != 0)
+			sum_src = (int*) ((char*) entity_or_node + 0x14);
+		else
+			sum_src = (int*) ((char*) ent_c + 0x178);
+		if (gm_QueryEntitySum(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
+			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x231b,
+			                   "cm_ChkMoveCredits(): Not enough money at source", 1);
+			return 1;
+		}
 	}
 	return 0;
 }
@@ -1658,16 +1657,8 @@ int __cdecl cm_ChkChangeBits(int cmd, char* result)
 		return 1;
 	}
 	sel = ent_a ? ent_a : (entity_or_node ? entity_or_node : ent_c);
-	if (ent_c == 0) {
-		return 0;
-	}
-	if (*(int *) (cmd + 0x14) + (int) sel != (int) ent_c + 0x1c8) {
-		return 0;
-	}
-	if (!(*(int *) (cmd + 0x1c) & 0x800000)) {
-		return 0;
-	}
-	if (*(int *) ((char*) ent_c + 0x1c8) & 0x800000) {
+	if (ent_c != 0 && *(int *) (cmd + 0x14) + (int) sel == (int) ent_c + 0x1c8 &&
+	    (*(int *) (cmd + 0x1c) & 0x800000) && (*(int *) ((char*) ent_c + 0x1c8) & 0x800000)) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2533, "cm_ChkChangeBits() Invalid action on player flags <<pef_GELIEBTE already set>>", 1);
 		return 1;
 	}
