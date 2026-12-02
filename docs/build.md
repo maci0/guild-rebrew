@@ -155,5 +155,6 @@ uv run --frozen rebrew binary score --built build/serverde/server.dll \
 ```
 
 The link is not byte-identical yet. Its data comes from the English layout's
-data-owner files, and the reference's import libraries are not available
-([open items O15, O16](de/decisions.md#open)).
+data-owner files ([open item O15](de/decisions.md#open)), and it links VC6's import
+libraries instead of the [Visual Studio .NET 2003 ones](platform-sdk-inputs.md)
+the reference used.
