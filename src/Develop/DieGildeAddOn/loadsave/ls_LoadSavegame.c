@@ -1,6 +1,6 @@
 /* File-based savegame loader: opens the file, validates the savegame
  * header and version range, then walks the loader chain of the in-memory
- * counterpart (fcn_00525b40) with the per-version steps. */
+ * counterpart (ls_WaitAndLoadNetSave) with the per-version steps. */
 
 #include <string.h>
 #include "Develop/client_types.h"

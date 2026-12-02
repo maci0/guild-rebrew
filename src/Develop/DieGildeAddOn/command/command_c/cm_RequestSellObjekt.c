@@ -30,7 +30,7 @@ unsigned short __cdecl gm_RandomMod(int);
 char* __cdecl gm_QueryEntities();
 char* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -83,7 +83,7 @@ void __cdecl cm_RequestSellObjekt(char* e)
 							if (v < 1) {
 								v = 1;
 							}
-							fcn_0064d41a(dbg, "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)", -1, *(int*) (r + 2),
+							sprintf(dbg, "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)", -1, *(int*) (r + 2),
 							    *(unsigned short*) q, v, gm_ActiveTownIndex, 0);
 							cm_SendSellObjekt(-1, *(int*) (r + 2), *(unsigned short*) q, v, gm_ActiveTownIndex, 0);
 							amt = (int) (gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * v + amt);

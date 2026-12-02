@@ -1,5 +1,5 @@
 
-// fcn_004bf410 — clear slot a: free + reset.
+// d2_ClearRouteMarkerSlot — clear slot a: free + reset.
 
 void __cdecl d2_DestroyGuiElement(int);
 

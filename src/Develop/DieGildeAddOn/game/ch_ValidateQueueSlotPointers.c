@@ -1,4 +1,4 @@
-int __cdecl fcn_0041dd90(int);
+int __cdecl m_is_tracked(int);
 
 /* ADDRESS: GOLDTL 0x004e7340 */
 void __cdecl ch_ValidateQueueSlotPointers(void)
@@ -16,14 +16,14 @@ void __cdecl ch_ValidateQueueSlotPointers(void)
 		if (p == 0) {
 			continue;
 		}
-		if (!fcn_0041dd90((int) p)) {
+		if (!m_is_tracked((int) p)) {
 			__asm { int 3 }
 		}
 		p = *(int**) ((char*) p + 0x34);
 		if (p == 0) {
 			continue;
 		}
-		if (!fcn_0041dd90((int) p)) {
+		if (!m_is_tracked((int) p)) {
 			__asm { int 3 }
 		}
 	}

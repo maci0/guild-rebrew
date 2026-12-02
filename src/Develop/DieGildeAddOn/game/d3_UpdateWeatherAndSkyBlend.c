@@ -17,7 +17,6 @@ extern unsigned char* g_7e4544;
 extern unsigned char* g_7e4548;
 extern int g_6b89c0;
 
-int __cdecl fcn_0065f220(const char*, const char*);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl d3_SetSnowEffectOptions(int, ...);
 void __cdecl d3_SetRainEffectOptions(int, ...);
@@ -75,19 +74,19 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 	if (g_7e4544[0x2a] == 0) {
 		if (lim < 0x32) {
 			i = (int) (unsigned int) gm_RandomMod(4);
-			if (fcn_0065f220(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2600 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2600 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (0x6a2600 + i * 0x4c);
 		} else if (lim < 0x96) {
 			i = (int) (unsigned int) gm_RandomMod(3);
-			if (fcn_0065f220(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2730 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2730 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (0x6a2730 + i * 0x4c);
 		} else {
 			i = (int) (unsigned int) gm_RandomMod(2);
-			if (fcn_0065f220(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2818 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (0x6a2818 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (0x6a2818 + i * 0x4c);
@@ -101,19 +100,19 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 	if (g_7e4544[0x2a] == 0xff) {
 		if (lim < 0x32) {
 			i = (int) (unsigned int) gm_RandomMod(4);
-			if (fcn_0065f220(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2600 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2600 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (0x6a2600 + i * 0x4c);
 		} else if (lim < 0x96) {
 			i = (int) (unsigned int) gm_RandomMod(3);
-			if (fcn_0065f220(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2730 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2730 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (0x6a2730 + i * 0x4c);
 		} else {
 			i = (int) (unsigned int) gm_RandomMod(2);
-			if (fcn_0065f220(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2818 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (0x6a2818 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (0x6a2818 + i * 0x4c);

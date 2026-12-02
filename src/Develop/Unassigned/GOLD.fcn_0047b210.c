@@ -24,7 +24,7 @@ Img0047b210* __cdecl fcn_0047ab20(int, int, int, int, int, int, short);
 
 /* ADDRESS: GOLD 0x0047b210 */
 
-Img0047b210* __cdecl fcn_0047b210(int a1, int a2, int a3, int a4, Surf0047b210* s, int mode, char alpha)
+Img0047b210* __cdecl shp_CreateShapeFromSurface(int a1, int a2, int a3, int a4, Surf0047b210* s, int mode, char alpha)
 {
 	Img0047b210* r;
 	int kind;

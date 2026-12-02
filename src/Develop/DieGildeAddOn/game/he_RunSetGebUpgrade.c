@@ -1,4 +1,4 @@
-int __cdecl fcn_00503fe0(int, int, int);
+int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindBuildingOwner(char*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl fcn_00545e80(int, int, char*, int, int, int, int, int, int);
@@ -28,7 +28,7 @@ void __cdecl he_RunSetGebUpgrade(char* action)
 		if (state != 0) {
 			return;
 		}
-		ent = (char*) fcn_00503fe0(1, 1, *(int*) (action + 0xac));
+		ent = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xac));
 		if (ent != 0) {
 			p = gm_FindBuildingOwner(ent);
 			if (p != 0) {
@@ -68,7 +68,7 @@ void __cdecl he_RunSetGebUpgrade(char* action)
 	} else {
 		char* ne;
 
-		ne = (char*) fcn_00503fe0(1, 1, *(int*) (action + 0xac));
+		ne = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xac));
 		if (ne != 0) {
 			cm_RequestChangeBits(*(int*) (ne + 1), 0x5a, 2, 0, 0x40);
 		}

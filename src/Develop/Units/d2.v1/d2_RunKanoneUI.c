@@ -6,7 +6,7 @@ extern int g_9a9200[8]; extern char d2_KanoneHitTable[]; extern char* d3_Current
 #include "Develop/Units/d2.v1/d2_gui.h"
 void* __cdecl memset(void*, int, unsigned int);
 int __cdecl gm_LookupSlot170ByKey(int);
-int __cdecl fcn_004f08d0(char*);
+int __cdecl cm_SendSlotAddNCta(char*);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(int, unsigned int);
 void __cdecl gm_SetSlotCallback(int, void*, void*);
@@ -85,7 +85,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
 
     res = (char*) gm_LookupSlot170ByKey(*(int*) (obj + 1));
     if (res == 0) {
-        id = fcn_004f08d0(obj);
+        id = cm_SendSlotAddNCta(obj);
         if (id != -1) {
             while ((i = cm_GetCommandStatus(id)) == 0)
                 main_RunFrameLoop(i, 0x20007);

@@ -9,7 +9,7 @@ int __cdecl am_RunDummyRechtschaffenheit(void);
 int __cdecl am_RunDummySicherheit(void);
 int __cdecl am_RunDummyFortpflanzung(void);
 #ifdef REBREW_GOLD
-int __cdecl fcn_00496020(int cmd, int dummy, int result);
+int __cdecl cm_TestCommandResult(int cmd, int dummy, int result);
 #else
 int __cdecl cm_TestCommandResult(int cmd, int dummy, char* result);
 #endif
@@ -141,7 +141,7 @@ int __cdecl am_RegisterGameMethods(char* e)
 	strcpy(d.name, "DummyUnversehrtheit");
 	d.score = ai_ComputeBaseActionScore;
 #ifdef REBREW_GOLD
-	d.start = fcn_00496020;
+	d.start = cm_TestCommandResult;
 #else
 	d.start = cm_TestCommandResult;
 #endif

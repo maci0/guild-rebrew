@@ -49,14 +49,12 @@ int __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddMainMenuButton(int, int, int);
 int __cdecl d2_CreateRadioGroup(int, int, int, int, int, int, int, int, int, int);
-int __cdecl fcn_0064d3f8(void);
 int __cdecl msx_StartTrack(char *, int);
 void __cdecl d2_ReleaseOverlaySprite(int);
 void __cdecl msx_SetFadeDuration(int);
 void __cdecl evt_ResetCurrentContextId(void);
 int __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl fcn_0064d41a(char *, char *, char *, ...);
 int __cdecl main_LoadCitySelectionScene(char *, int);
 int __cdecl d2_ShowCreditsScreen(void);
 void __cdecl msx_StartTrackInternal(int, int);
@@ -177,7 +175,7 @@ void __cdecl main_Menue(void)
 		v28 = d2_CreateRadioGroup(9, b[4], b[7], b[10], b[3], b[8], b[2], b[5], b[11], b[6]);
 	}
 	if (msx_MusicEnabled != 0) {
-		switch (fcn_0064d3f8() % 3) {
+		switch (rand() % 3) {
 		case 0:
 			*(int *)0x7747d0 = msx_StartTrack((char *)0x6a3adc, 1);
 			break;
@@ -228,7 +226,7 @@ label_53a8e3:
 			} else if (d2_CurrentElementId == b[2]) {
 				d2_SetSlotVisibility(v5, 0);
 				if (d2_OpenFileSelector(0x24087, 1, (char *)0x6a3ab8, (char *)0x6a3778, (char *)0x6a3ac8, v7)) {
-					fcn_0064d41a(v8, (char *)0x67728c, (char *)0x6a3448, v7);
+					sprintf(v8, (char *)0x67728c, (char *)0x6a3448, v7);
 					read_profile((char *)0x6a2278, (char *)0x6a2288, (char *)0x6a2294, profileValueA, 0x60, v8);
 					main_LoadCitySelectionScene(profileValueA, 0);
 				}
@@ -236,7 +234,7 @@ label_53a8e3:
 			} else if (d2_CurrentElementId == b[5]) {
 				d2_SetSlotVisibility(v5, 0);
 				if (d2_OpenFileSelector(0x24087, 1, (char *)0x6a3ab8, (char *)0x6a3778, (char *)0x6a3ac8, v10)) {
-					fcn_0064d41a(v11, (char *)0x67728c, (char *)0x6a3448, v10);
+					sprintf(v11, (char *)0x67728c, (char *)0x6a3448, v10);
 					read_profile((char *)0x6a2278, (char *)0x6a2288, (char *)0x6a2294, profileValueB, 0x60, v11);
 					main_LoadCitySelectionScene(profileValueB, 1);
 				}

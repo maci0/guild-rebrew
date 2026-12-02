@@ -17,12 +17,12 @@ extern int d3_ActiveScene;
 extern int __cdecl d3sm_GetObjectSuperMap(char*);
 extern void __cdecl d3_RemoveObjectAnim(char*);
 extern int __cdecl d3_GetContextIndex(int);
-extern int __cdecl fcn_0041db70(int, const char*);
+extern int __cdecl m_alloc(int, const char*);
 extern void __cdecl d3_GridPointToWorld(char*, int, int, float*);
 extern int __cdecl d3_FindAnimByName(char*);
 extern void __cdecl d3_ReleaseAnim(int, int);
 extern void __cdecl d3_RemoveObjectAnimation(int, char*);
-extern char* __cdecl fcn_00404dc0(char*, char*, int);
+extern char* __cdecl ch_AttachAni(char*, char*, int);
 extern void __cdecl vfs_ToSlashes(char*);
 extern char* __cdecl ch_AdjustHeightToGround(char*);
 extern void __cdecl ch_EnsureCharacterMeshes(char*);
@@ -31,7 +31,7 @@ extern char* __cdecl sb_PrepareVoice(int, char*);
 extern float __cdecl d3_ComputeYawToTarget(char*, float*);
 extern void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
 extern void __cdecl ch_FinishAni(char*);
-extern void __cdecl fcn_0041ddd0(char*);
+extern void __cdecl m_FreeTracked(char*);
 
 /* ADDRESS: GOLDTL 0x0040aa00 */
 /* ADDRESS: GOLDDE 0x00409900 */
@@ -88,7 +88,7 @@ void __cdecl ch_WalkOnPath58(char* obj)
 			ch_RemoveQueueEntry(obj);
 			return;
 		}
-		r = fcn_0041db70(0x200, "ch_t:waypoints");
+		r = m_alloc(0x200, "ch_t:waypoints");
 		*(int*) (obj + 0xf4) = r;
 		if (!r) {
 			__asm { int 3 }
@@ -123,7 +123,7 @@ void __cdecl ch_WalkOnPath58(char* obj)
 			if (*(int*) (*(int*) (inst + 0x34) + 0x1cc) == 0) {
 				ch_EnsureCharacterMeshes(inst);
 			}
-			p = fcn_00404dc0(inst,
+			p = ch_AttachAni(inst,
 			                 *(int*) (inst + 0x124) != 0 ? "bewegung/karren_ziehen"
 			                                             : "bewegung/gehen",
 			                 1);
@@ -260,7 +260,7 @@ next:
 				*(unsigned char*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
 			}
 			if (*(int*) (obj + 0xf4) != 0) {
-				fcn_0041ddd0(*(char**) (obj + 0xf4));
+				m_FreeTracked(*(char**) (obj + 0xf4));
 				*(int*) (obj + 0xf4) = 0;
 			}
 			ch_RemoveQueueEntry(obj);
@@ -435,7 +435,7 @@ next:
 	}
 remove:
 	if (*(int*) (obj + 0xf4) != 0) {
-		fcn_0041ddd0(*(char**) (obj + 0xf4));
+		m_FreeTracked(*(char**) (obj + 0xf4));
 		*(int*) (obj + 0xf4) = 0;
 	}
 	ch_RemoveQueueEntry(obj);

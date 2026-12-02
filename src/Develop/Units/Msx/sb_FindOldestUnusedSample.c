@@ -4,6 +4,12 @@ extern char* sb_BankListHead;
 char* __cdecl sb_FindVoiceBySample(int key, int* idx);
 int __cdecl msx_GetSampleStatus(int a1);
 
+#if defined(REBREW_GOLD)
+#define SB_UNUSED_FALLBACK ((char*) 0x01460a60)
+#else
+#define SB_UNUSED_FALLBACK ((char*) 0x014cbc20)
+#endif
+
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDE 0x0041f640 */
 char* __cdecl sb_FindOldestUnusedSample(void)
@@ -19,7 +25,7 @@ char* __cdecl sb_FindOldestUnusedSample(void)
 	o = sb_BankListHead;
 	found = 0;
 	if (sb_WaveDriver == 0) {
-		return (char*) 0x14cbc20;
+		return SB_UNUSED_FALLBACK;
 	}
 	while (o != 0) {
 		i = 0;

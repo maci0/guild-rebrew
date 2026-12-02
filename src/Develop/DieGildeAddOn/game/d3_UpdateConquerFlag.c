@@ -11,7 +11,7 @@ void __cdecl d3_TransformPoint(char*, float*, float*);
 char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
 void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
 char __cdecl SelectTextureSet(void*, void*, unsigned char, char);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004d87f0 */
 /* ADDRESS: GOLDDE 0x004c54e0 */
@@ -60,7 +60,7 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 					}
 				}
 			}
-			fcn_0064d41a(obj, "CONQUER_FLAG");
+			sprintf(obj, "CONQUER_FLAG");
 			*(int*) (obj + 0x204) = 0;
 			*(int*) (obj + 0x220) = 4;
 			*(int*) (obj + 0x224) = 1;

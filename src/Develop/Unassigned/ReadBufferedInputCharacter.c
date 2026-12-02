@@ -1,7 +1,7 @@
 
-/* fcn_005e3a57 - if(--a[1] < 0) return fcn_005e5990(a); return (unsigned char)*(*a)++; */
+/* ReadBufferedInputCharacter - if(--a[1] < 0) return filbuf(a); return (unsigned char)*(*a)++; */
 
-int __cdecl fcn_005e5990(void*);
+int __cdecl filbuf(void*);
 
 int __cdecl ReadBufferedInputCharacter(void* a)
 {
@@ -11,5 +11,5 @@ int __cdecl ReadBufferedInputCharacter(void* a)
 		c = *(*(unsigned char**) a)++;
 		return (int) c;
 	}
-	return fcn_005e5990(a);
+	return filbuf(a);
 }

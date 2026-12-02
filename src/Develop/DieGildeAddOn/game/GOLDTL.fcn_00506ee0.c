@@ -10,7 +10,7 @@ typedef struct {
 extern char gm_EntitySlotTable[];
 
 /* ADDRESS: GOLDTL 0x00506ee0 */
-int __cdecl fcn_00506ee0(unsigned short id, int n, ...)
+int __cdecl gm_EntityKindMatchesAny(unsigned short id, int n, ...)
 {
 	ENTITY_KIND_SLOT_VIEW rec;
 	va_list ap;

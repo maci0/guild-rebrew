@@ -1,5 +1,5 @@
 
-// fcn_00413b00 — fcn_0043dbc0(a); for(p=a[0x1fc]; p; p=p[0x1f0]) fcn_00413b00(p).
+// d3_InflateObjectTree — d3_InflateObject(a); for(p=a[0x1fc]; p; p=p[0x1f0]) d3_InflateObjectTree(p).
 
 int __cdecl d3_InflateObject(void*);
 

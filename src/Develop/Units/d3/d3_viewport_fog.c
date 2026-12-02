@@ -32,7 +32,7 @@ extern float g_67a2a0;
 extern float g_67a2a4;
 extern float g_67a2a8;
 
-float* __stdcall fcn_005ecf13(float*, float, float, float, float);
+float* __stdcall D3DXMatrixPerspectiveFovLH(float*, float, float, float, float);
 typedef int(__stdcall* Fn3)(void* self, int a, int b);
 
 extern int g_14ce764;
@@ -64,7 +64,7 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 		g_67a298 = y;
 	}
 	if (fov != g_67a2a4 || aspect != g_67a2a8 || znear != g_67a29c || zfar != g_67a2a0) {
-		fcn_005ecf13(g_1052c00, fov, aspect, znear, zfar);
+		D3DXMatrixPerspectiveFovLH(g_1052c00, fov, aspect, znear, zfar);
 		((struct D3D_DEV_CTX*)g_6b5de0)->vtbl->SetTransform(((struct D3D_DEV_CTX*)g_6b5de0), 3, g_1052c00);
 		g_67a29c = znear;
 		g_67a2a0 = zfar;

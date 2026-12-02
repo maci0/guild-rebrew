@@ -102,10 +102,8 @@ typedef struct str7 {
 	char b[7];
 } Str7;
 
-extern char* __cdecl fcn_0064d1a0(char* s, int c);
 extern char* __cdecl fcn_0064e790(char* s, int c);
 extern int __cdecl atoi(char* s);
-extern int __cdecl fcn_0065f220(char* a, char* b);
 extern int __cdecl gm_RandomMod(int n);
 extern int __cdecl gm_FindHeadIconIndex(char* name);
 extern void __cdecl hst_SetHistoryScrollModeFlag(unsigned char v);
@@ -161,16 +159,16 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 
 	GetModuleFileNameA(*(HMODULE*) 0x7e1f80, (char*) 0x7e22c0, 0x104);
 	strcpy((char*) 0x7e2080, (char*) 0x7e22c0);
-	p = fcn_0064d1a0((char*) 0x7e2080, 0x5c);
+	p = strrchr((char*) 0x7e2080, 0x5c);
 	*p = 0;
-	p = fcn_0064d1a0((char*) 0x7e22c0, 0x5c) + 1;
+	p = strrchr((char*) 0x7e22c0, 0x5c) + 1;
 	strcpy(p, "game.INI");
 
 	main_LoadMessageFilterMask((char*) 0x7e22c0);
 
 	GetPrivateProfileStringA("Network", "Server", "Server\\Server.dll", (char*) 0x7e1be0, 0x104, (char*) 0x7e22c0);
 	strcpy((char*) 0x7e25e0, (char*) 0x7e1be0);
-	p = fcn_0064d1a0((char*) 0x7e25e0, 0x5c);
+	p = strrchr((char*) 0x7e25e0, 0x5c);
 	*p = 0;
 	_strupr(command);
 
@@ -288,7 +286,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 			n = 0x38;
 			if (*(char*) 0x774828 != 0) {
 				for (i = 0; i < 0x5f; i++) {
-					if (fcn_0065f220((char*) 0x774828, *(char**) (0x14a57e0 + i * 4)) == 0) {
+					if (strcmpi((char*) 0x774828, *(char**) (0x14a57e0 + i * 4)) == 0) {
 						n = i;
 						break;
 					}

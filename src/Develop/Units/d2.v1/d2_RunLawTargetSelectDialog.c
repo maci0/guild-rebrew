@@ -10,25 +10,25 @@ int __cdecl main_RunFrameLoop(void* handler, int screen_id);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Screen arm body for the "Gesetze\Auswahl2" dialog (laws selection).
  *
- * Registry model: fcn_005373e0(handler, screen_id) stores the handler in
+ * Registry model: main_RunFrameLoop(handler, screen_id) stores the handler in
  * g_7e46ac, validates the screen id against an 8-byte-entry table at
  * 0x7e35c0 and the current slot record at 0x7f4ca0, and returns nonzero to
  * pump the screen again. This body registers itself as
- * fcn_005373e0(fcn_005cff20, 0x677c7) and loops on that result until it is 0.
+ * main_RunFrameLoop(d2_RunLawTargetSelectDialog, 0x677c7) and loops on that result until it is 0.
  *
- * Called with four arguments by the small wrapper fcn_005d0460 after its
- * fcn_0050e520 dispatch check; the sibling arm for the other dispatch result
+ * Called with four arguments by the small wrapper d2_DispatchLawTargetDialog after its
+ * gm_GetBuildingCategorySlot dispatch check; the sibling arm for the other dispatch result
  * is the unrowed function at 0x5cff10, which the wrapper tail-jumps to.
  * arg1 is the dialog record pointer (null returns 0 early); its ushort at
  * +0x25 is compared with 0xffff. arg2 and arg3 are read inside.
  *
  * Body shape: frame 0x244, two returns, 413 instructions, 29 calls. It builds
- * the dialog with fcn_00470820(0, 0, "Gesetze\Auswahl2"), then 0x473a90 /
+ * the dialog with d2_LoadForm(0, 0, "Gesetze\Auswahl2"), then 0x473a90 /
  * 0x471b60 / 0x4727a0 widget tree calls, 0x519190 and 0x51af00 text, 0x5cf720,
  * 0x46f740 / 0x4693b0 / 0x469470 / 0x50f980 drawing helpers, 0x46e830,
  * 0x46f2c0, 0x46fac0, 0x472900, 0x4677e0, 0x472380, 0x472640, 0x469c40,
  * one indirect callback (call ecx from a frame slot), holder release through
- * d2_ClearRadioGroup and final teardown fcn_00471e30. No jump tables, no asm. */
+ * d2_ClearRadioGroup and final teardown d2_DestroyForm. No jump tables, no asm. */
 
 /* One lot/party record, stride 0x21c. */
 typedef struct D2_LAW_HOUSE_SLOT {
@@ -88,7 +88,7 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 int __cdecl d2_ShowTxt(int, int, char*, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);

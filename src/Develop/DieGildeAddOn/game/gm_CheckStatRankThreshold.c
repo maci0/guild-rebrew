@@ -1,7 +1,7 @@
 
 
 
-// fcn_004b4590 — fcn_00504ce0(a[0x164]) >= b[0x14].
+// gm_CheckStatRankThreshold — gm_GetOppositeStatIndex(a[0x164]) >= b[0x14].
 
 int __cdecl gm_GetOppositeStatIndex(int);
 

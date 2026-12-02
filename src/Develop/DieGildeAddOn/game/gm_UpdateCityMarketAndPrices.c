@@ -2,9 +2,9 @@
 void __cdecl gm_PackGameTime(int*, char*);
 void __cdecl gm_UpdateCityMarketStock(int);
 void __cdecl cm_SendRandomMarktSlotDelta(int);
-int __cdecl fcn_004ff8c0(int, int);
-int __cdecl fcn_004ff950(int, int);
-float __cdecl fcn_004ffa10(int, int);
+int __cdecl gm_CalcMarketPopulationDemand(int, int);
+int __cdecl gm_CalcMarketEntityDemand(int, int);
+float __cdecl gm_CalcMarketPriceFactor(int, int);
 /* DATA TODO: native .data virtual-tail city table0x7e3fa0 stride0x2f4,
  * city outputs0x7d6a60 stride0x2a90, item records through0x2a90;
  * 0x6f1bc5 current city byte, 0x1460ae0 state int. */
@@ -91,12 +91,12 @@ void __cdecl gm_UpdateCityMarketAndPrices(int city, int* date)
     for (i = 0; i < 0x55; ++i, p += 0x20) {
         kind = (((unsigned char*) g_item_def_table))[*(unsigned short*) (p - 12) * 0x41];
         if (kind != 0x17 && kind != 0x25) {
-            value = fcn_004ff8c0(city, i);
+            value = gm_CalcMarketPopulationDemand(city, i);
             *(float*) (p - 4) = (float) (((double) value - *(float*) (p - 4)) * 0.5 + *(float*) (p - 4));
         }
-        if (city == *(unsigned char*) 0x6f1bc5) p[1] = fcn_004ff950(city, i);
+        if (city == *(unsigned char*) 0x6f1bc5) p[1] = gm_CalcMarketEntityDemand(city, i);
         else p[1] = p[0];
-        *(float*) (p + 2) = fcn_004ffa10(city, i);
+        *(float*) (p + 2) = gm_CalcMarketPriceFactor(city, i);
         if (*(char*) (p + 4)) *(float*) (p - 4) = (float) p[1];
         p[-8] = 0;
         p[-7] = 0;

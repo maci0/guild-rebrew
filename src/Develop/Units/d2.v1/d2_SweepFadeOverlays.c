@@ -1,7 +1,7 @@
 extern char d2_OverlaySprites[];
 
 
-// fcn_00472a50 — table: if(n && *(int*)n&8) { fcn_00476850(n); *p=0; } else if(n) *(int*)n|=4.
+// d2_TickFadeOverlays — table: if(n && *(int*)n&8) { d2_FreeOverlaySprite(n); *p=0; } else if(n) *(int*)n|=4.
 
 int __cdecl d2_FreeOverlaySprite(int);
 

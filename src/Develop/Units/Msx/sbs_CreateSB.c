@@ -4,7 +4,7 @@
 extern char g_678fd0[];
 void __cdecl sbs_DestroySB(void);
 char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl fcn_0064d530(char* dst, const char* src, unsigned int n);
+char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
 
 int __cdecl sbs_CreateSB(char* s)
 {
@@ -32,7 +32,7 @@ int __cdecl sbs_CreateSB(char* s)
 				add ecx, ebx
 				rep stosb
 			}
-			fcn_0064d530(sbs_BankManager, s, 0x32);
+			strncpy(sbs_BankManager, s, 0x32);
 			g_6b7d6c++;
 			return 0;
 		}

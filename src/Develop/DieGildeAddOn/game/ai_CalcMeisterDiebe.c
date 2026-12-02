@@ -47,8 +47,8 @@ int __cdecl gm_ResolveEntityById(int, int*, int, int);
 void __cdecl ai_CollectGoodsResources(int, int);
 void __cdecl ai_PlanMeisterSupplies(int, int, int);
 void __cdecl ai_ArmMeisterWorkers(int, int);
-void __cdecl fcn_00489250(int);
-void __cdecl fcn_00489a70(int, int);
+void __cdecl ai_MeisterCollectTrans(int);
+void __cdecl ai_MeisterTrade(int, int);
 void __cdecl ai_ManageMeisterWorkers(int);
 void __cdecl gm_TryAutoUpgradeBuildingSlots(int, int, int);
 void __cdecl ai_RequestAusbauUpgrade(int, int, int);
@@ -138,8 +138,8 @@ void __cdecl ai_CalcMeisterDiebe(unsigned char* rec)
 			j = j + 1;
 		} while (g_100dc38 < 4);
 	}
-	fcn_00489250((int) rec);
-	fcn_00489a70((int) rec, saved);
+	ai_MeisterCollectTrans((int) rec);
+	ai_MeisterTrade((int) rec, saved);
 common:
 	ai_ManageMeisterWorkers((int) rec);
 	gm_TryAutoUpgradeBuildingSlots(saved, (int) rec, 10);

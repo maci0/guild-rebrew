@@ -6,7 +6,7 @@
  * +0x10/+0x14, depth byte at +0x42), then walks the triangle index list:
  * rejects triangles that fail the near-plane and viewport tests, clamps the
  * interpolated u/v against the viewport and emits the triangle through
- * fcn_00456080. The point buffer is released on exit.
+ * d3_RasterizeHeightTriangle. The point buffer is released on exit.
  *
  * Native body: 0x0045a9d0, 2040 bytes, 624 instructions, no frame pointer,
  * frame sub esp,0x58, cdecl, two pointer arguments, char result.

@@ -56,6 +56,21 @@ typedef struct TreeRec {
 	int f12;			/* +12 */
 } TreeRec;
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define TREE_CONTROL(id) ((char*)&g_00f8f080[(id)])
+#define TREE_FLAGS_OFFSET 0x1c0
+#define TREE_OBJECT_OFFSET 0x2e8
+#define TREE_ENABLED_OFFSET 0x4c
+#define TREE_WINDOW_ROWS (g_f8f120[d2_CurrentWindowId].width)
+#else
+#define TREE_CONTROL(id) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)])
+#define TREE_FLAGS_OFFSET 0x1d0
+#define TREE_OBJECT_OFFSET 0x2f0
+#define TREE_ENABLED_OFFSET 0x5c
+#define TREE_WINDOW_ROWS (*(int*)((char*)d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc))
+#endif
+
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 #if defined(REBREW_GOLDDE)
 #define d2_FileObjTable (*(char**)0x71b820)
@@ -67,14 +82,16 @@ typedef struct TreeRec {
 #define d2_CurrentElementId (*(int*)0x627b78)
 #define gm_EntitySlotTable ((char*)0x79cd40)
 #define d2_WindowMetricsView ((s_1015f4c*)0xfbb3ac)
-#define TREE_ADDRESS(tl, de) (de)
+#define TREE_ADDRESS(tl, de, gold) (de)
+#elif defined(REBREW_GOLD)
+#define TREE_ADDRESS(tl, de, gold) (gold)
 #else
-#define TREE_ADDRESS(tl, de) (tl)
+#define TREE_ADDRESS(tl, de, gold) (tl)
 #endif
 
 /* ADDRESS: GOLDTL 0x005d0660 */
 /* ADDRESS: GOLDDE 0x005b1ec0 */
-void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, unsigned int a3)
+void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 {
 	char buf[768];
 	TreeRec tabC[5];
@@ -106,7 +123,7 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 	if (!ent) {
 		return;
 	}
-	win = (int) d2_LoadForm(0, 0, (char*) TREE_ADDRESS(0x6acab0, 0x6565b8));
+	win = (int) d2_LoadForm(0, 0, (char*) TREE_ADDRESS(0x6acab0, 0x6565b8, 0x62d300));
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 2);
@@ -118,7 +135,7 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 	d2_SetForm(win, 1);
 	count = 1;
 	d2_DialogButtonAction = -1;
-	rows = *(int*) ((char*) d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc);
+	rows = TREE_WINDOW_ROWS;
 	for (;;) {
 		if (count) {
 			rows2 = rows / 2;
@@ -222,8 +239,8 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 					    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 					    d2_CurrentWindowId);
 					
-					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabA[0].text]) + 0x1d0) = 3;
-					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabA[0].text]) + 0x2f0) =
+					*(int*) (TREE_CONTROL(tabA[0].text) + TREE_FLAGS_OFFSET) = 3;
+					*(int*) (TREE_CONTROL(tabA[0].text) + TREE_OBJECT_OFFSET) =
 					    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 				} else {
 					d2_AddElementToWindow(idx, 0xc, 0x4fb, d2_CurrentWindowId);
@@ -243,8 +260,8 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 					    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 					    d2_CurrentWindowId);
 					
-					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabA[1].text]) + 0x1d0) = 3;
-					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabA[1].text]) + 0x2f0) =
+					*(int*) (TREE_CONTROL(tabA[1].text) + TREE_FLAGS_OFFSET) = 3;
+					*(int*) (TREE_CONTROL(tabA[1].text) + TREE_OBJECT_OFFSET) =
 					    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 				}
 
@@ -262,8 +279,8 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 						d2_AddElementToWindow(idx, 0x98,
 						    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 						    d2_CurrentWindowId);
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabB[2].text]) + 0x1d0) = 3;
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabB[2].text]) + 0x2f0) =
+						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_FLAGS_OFFSET) = 3;
+						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_OBJECT_OFFSET) =
 						    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 					}
 					tabB[3].text = d2_AddElementToWindow(rows2 + 0x10,
@@ -276,8 +293,8 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 						d2_AddElementToWindow(idx, 0x98,
 						    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 						    d2_CurrentWindowId);
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabB[3].text]) + 0x1d0) = 3;
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabB[3].text]) + 0x2f0) =
+						*(int*) (TREE_CONTROL(tabB[3].text) + TREE_FLAGS_OFFSET) = 3;
+						*(int*) (TREE_CONTROL(tabB[3].text) + TREE_OBJECT_OFFSET) =
 						    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 					} else {
 						d2_AddElementToWindow(idx, 0x98, 0x4fb, d2_CurrentWindowId);
@@ -295,8 +312,8 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 						d2_AddElementToWindow(idx, 0x98,
 						    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 						    d2_CurrentWindowId);
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabB[2].text]) + 0x1d0) = 3;
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[tabB[2].text]) + 0x2f0) =
+						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_FLAGS_OFFSET) = 3;
+						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_OBJECT_OFFSET) =
 						    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 					} else {
 						d2_AddElementToWindow(idx, 0x98, 0x4fb, d2_CurrentWindowId);
@@ -329,10 +346,10 @@ void __cdecl d2_RunStammbaumDialog(unsigned int a0, unsigned char a1, int a2, un
 							d2_AddElementToWindow(posX[k] + 2, 0x98,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 id]) + 0x18c), d2_CurrentWindowId);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x1d0) = 3;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x2f0) =
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
 							    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 							p += 0x10;
 						}
@@ -353,10 +370,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 							d2_AddElementToWindow(*px + 2, 0x98,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 id]) + 0x18c), d2_CurrentWindowId);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x1d0) = 3;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x2f0) =
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
 							    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 							px++;
 							p += 0x10;
@@ -430,10 +447,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 							d2_AddElementToWindow(posC[k] + 2, 0x124,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 id]) + 0x18c), d2_CurrentWindowId);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x1d0) = 3;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x2f0) =
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
 							    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 							p += 0x10;
 						}
@@ -456,10 +473,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 							d2_AddElementToWindow(posB[k] + 2, 0x124,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 id]) + 0x18c), d2_CurrentWindowId);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x1d0) = 3;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[
-*(int*) (p + 4)]) + 0x2f0) =
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(
+*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
 							    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
 							p += 0x10;
 						}
@@ -533,10 +550,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 						if (*(short*) p == -1) {
 							break;
 						}
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) (p + 4)]) + 0x5c) =
-						    ((a1 & 1) && !(a1 & 0xc)) ||
-						    (a1 & 0x10) ? 1 : 0;
-						io_FormatTextBuffer(buf + 0x100, TREE_ADDRESS(0x6ac96c, 0x6564b4),
+						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
+						    (((unsigned char)a1 & 1) && !((unsigned char)a1 & 0xc)) ||
+						    ((unsigned char)a1 & 0x10) ? 1 : 0;
+						io_FormatTextBuffer(buf + 0x100, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
 						    *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -555,9 +572,9 @@ id]) + 0x18c), d2_CurrentWindowId);
 						if (*(short*) p == -1) {
 							break;
 						}
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) (p + 4)]) + 0x5c) =
-						    (a1 & 0xc) ? 0 : 1;
-						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4),
+						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
+						    ((unsigned char)a1 & 0xc) ? 0 : 1;
+						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
 						    *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -576,13 +593,13 @@ id]) + 0x18c), d2_CurrentWindowId);
 						if (*(short*) p == -1) {
 							break;
 						}
-						*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) (p + 4)]) + 0x5c) =
-						    ((a1 & 1) && !(a1 & 0xc)) ||
-						    ((a1 & 2) && (a1 & 8) &&
+						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
+						    (((unsigned char)a1 & 1) && !((unsigned char)a1 & 0xc)) ||
+						    (((unsigned char)a1 & 2) && ((unsigned char)a1 & 8) &&
 						    *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 (*(short*) p & 0xffff)]) + 0xa) > 0xa)
 						    ? 1 : 0;
-						io_FormatTextBuffer(buf + 0x200, TREE_ADDRESS(0x6ac96c, 0x6564b4),
+						io_FormatTextBuffer(buf + 0x200, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
 						    *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -599,7 +616,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 				}
 			}
 		}
-		if (io_RightButtonReleased != 0 && !(a1 & 8)) {
+		if (io_RightButtonReleased != 0 && !((unsigned char)a1 & 8)) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
@@ -644,7 +661,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 			}
 			if (rec) {
 				d2_SetFormVisibility(win, 0);
-				if (!(a1 & 0x10) && (a1 & 8)) {
+				if (!((unsigned char)a1 & 0x10) && ((unsigned char)a1 & 8)) {
 					if (ent != rec) {
 						d2_ShowSpielerInfoDialog((void*) rec, 1);
 					} else {
@@ -656,7 +673,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 				count = 1;
 			}
 		}
-		if (!main_RunFrameLoop((void*) TREE_ADDRESS(0x5d0660, 0x5b1ec0), a3)) {
+		if (!main_RunFrameLoop((void*) TREE_ADDRESS(0x5d0660, 0x5b1ec0, 0x5c42a0), a3)) {
 			break;
 		}
 	}

@@ -5795,3 +5795,149 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-01	GOLD.0x0041bf80	fcn_0041bf80	dd_EnumDriversCallback	inferred	high	Dd_vesa.c	DirectDrawEnumerateExA registers this five-argument stdcall callback; driver stride532 with GUID pointer/storage, two strings and stop at8 independently matches canonical DD_DRIVER layout and count global. Original function spelling unproven.
 2026-12-01	GOLD.0x0041c080	fcn_0041c080	dd_ExtractDeviceCaps	inferred	high	Dd_vesa.c	Device enumeration passes a descriptor and its containing device record; body clears derived capability region30c..337 preserving mask04, translates render/filter/blend masks, sets texture limits and blend choices. Original function spelling unproven.
 2026-12-01	GOLD.0x0041cfb0	fcn_0041cfb0	dd_SelectDirectDrawDriver	inferred	high	Dd_vesa.c	Enumerates DirectDraw drivers with mode-specific flags, resolves saved registry GUID or prompts once, creates selected driver and queries IID_IDirectDraw4 with release-on-failure. Four-argument caller and char return verified. Original function spelling unproven.
+2026-12-01	GOLDTL.0x004e4720	fcn_004e4720	d3_FinalizeLodDebugInfoNoop	inferred	low	-	RET; no xrefs; follows FormatObjectLodDebugInfo before cutscene start; scope inferred.
+2026-12-01	GOLDTL.0x00438a70	fcn_00438a70	d3_GetLastSceneStatistic	inferred	low	-	Reads statistic saved by RenderScene from render work state; meaning unknown; no callers.
+2026-12-02	GOLD.0x004026c0	fcn_004026c0	ch_CountSceneCharacters	inferred	high	-	Native counts nonnull character slots filtered by context id and model state.
+2026-12-02	GOLD.0x004059c0	fcn_004059c0	ch_ClearSittingAnimation	inferred	high	-	Native removes the saved sitting animation and clears its pointer and sitting flag.
+2026-12-02	GOLD.0x0040edc0	fcn_0040edc0	ecmd_KillParticle	attested	high	-	Native error names ecmd_KillParticle; validates allocation then destroys effect.
+2026-12-02	GOLD.0x004175c0	fcn_004175c0	d3_FreeSlotBufferTables	inferred	high	-	Native frees and zeros pointer fields across four fixed tables of renderer slots.
+2026-12-02	GOLD.0x0041bdd0	fcn_0041bdd0	dd_RestoreAllSurfacesIfActive	inferred	high	-	Active DirectDraw4 object calls vtable RestoreAllSurfaces and returns success; absent object succeeds.
+2026-12-02	GOLD.0x0041c420	fcn_0041c420	dd_GetBitDepthFlag	inferred	high	-	Native maps 8/16/24/32 bits to DirectDraw depth flags and returns zero otherwise.
+2026-12-02	GOLD.0x0041cf60	fcn_0041cf60	dd_ShowDeviceSelectionDialog	inferred	high	-	Loads d3_resource.dll, passes dialog arguments, invokes dd_SelectDeviceDialogProc and unloads DLL.
+2026-12-02	GOLD.0x0041d1c0	fcn_0041d1c0	dd_CollectSupportedDisplayModes	inferred	high	-	EnumDisplayModes callback marks matching-depth 800x600,1024x768 and1152x864 modes supported.
+2026-12-02	GOLD.0x0041e6d0	fcn_0041e6d0	d3_UnpackSurfaceRgb	inferred	high	-	Native splits packed pixel into RGB using channel shifts; light-table builder consumes outputs as RGB.
+2026-12-02	GOLD.0x0041e720	fcn_0041e720	dd_ReleaseSurface	inferred	high	-	Null-safe COM Release call records returned reference count; called by surface destruction.
+2026-12-02	GOLD.0x0042c0d0	fcn_0042c0d0	msx_SetStreamPosition	inferred	high	-	Initialized/registered stream guard then imported AIL_set_stream_ms_position.
+2026-12-02	GOLD.0x0042c180	fcn_0042c180	msx_GetStreamPosition	inferred	high	-	Registered stream guard forwards stream and position output to AIL_stream_ms_position.
+2026-12-02	GOLD.0x0042c280	fcn_0042c280	msx_FindSampleIndex	inferred	high	-	Scans registered drivers and sample handles to return matching sample slot index.
+2026-12-02	GOLD.0x004364f0	fcn_004364f0	d3d_GetVertexBufferStorage	inferred	high	-	Native returns shared vertex buffer pointer and its fixed 2048-vertex capacity through output arguments.
+2026-12-02	GOLD.0x00436510	fcn_00436510	d3d_DrawTriangleList	inferred	high	-	Native diagnostic attests DrawPrimitive TRIANGLELIST; forwards buffer/count with renderer vertex format.
+2026-12-02	GOLD.0x0041e8f0	fcn_0041e8f0	dd_DrawLine	inferred	high	-	Locks software surface, draws five-argument endpoint/color line, unlocks; four calls draw rectangle edges.
+2026-12-02	GOLD.0x0043a6f0	fcn_0043a6f0	d3_SetFogParameters	inferred	high	-	Scene reader passes fog near/far/color; native applies fog range or disables fog when range is invalid.
+2026-12-02	GOLD.0x0043b670	fcn_0043b670	d3_InvalidateObjectState	inferred	high	-	Traversal callback sets dirty flag and clears cached state bits; used by d3_InvalidateSubTreeFlags.
+2026-12-02	GOLD.0x0043cc10	fcn_0043cc10	d3_AllocObjectGeometry	inferred	high	-	Native AllocObjectPolys/AllocObjectPoints tags; replaces polygon and padded point allocations.
+2026-12-02	GOLD.0x0043ce10	fcn_0043ce10	d3_ResetObjectAnimationContext	inferred	high	-	Resets animation context, owner link and its three animation slots; used during object context creation.
+2026-12-02	GOLD.0x0043e110	fcn_0043e110	d3_ToggleObjectLightNodes	inferred	high	-	Toggles special light-bearing object kind and frees light nodes on disable, then invalidates subtree.
+2026-12-02	GOLD.0x0043f8a0	fcn_0043f8a0	d3_SetFloorTextureResolution	inferred	high	-	Renderer quality setting computes tile resolution/shift, rebuilds scratch texture and resets floor cache.
+2026-12-02	GOLD.0x0043f910	fcn_0043f910	d3_RefreshFloorTexturesIfPresent	inferred	high	-	Null-safe tail wrapper to floor texture refresh, called when floor texture mode changes.
+2026-12-02	GOLD.0x0043f930	fcn_0043f930	d3_SetFloorTextureMode	inferred	high	-	Changes texture mode only when needed, resets floor cache and refreshes active and registered floors.
+2026-12-02	GOLD.0x0043faa0	fcn_0043faa0	d3_AcquireFloorTextureCacheSlot	inferred	high	-	Returns free cache slot or least recently used slot, updates timestamp and detaches old resource.
+2026-12-02	GOLD.0x00440280	fcn_00440280	d3_FindMappedVertex	inferred	high	-	Finds matching typed index range and returns mapped vertex address using native point stride.
+2026-12-02	GOLD.0x00442210	fcn_00442210	d3_RebuildFloorTextureLayer	inferred	high	-	Releases three layer buffers, rebuilds selected floor layer and invalidates floor caches on success.
+2026-12-02	GOLD.0x00446dc0	fcn_00446dc0	d3_SetFloorRenderMode	inferred	high	-	Changes floor render-mode nibble between teardown/rebuild calls, optionally refreshes geometry.
+2026-12-02	GOLD.0x00447f70	fcn_00447f70	d3_RefreshObjectEffects	inferred	high	-	Visits scene to clear object light nodes, updates binding and destroys effects belonging to object.
+2026-12-02	GOLD.0x0044e2c0	fcn_0044e2c0	d3_RefreshObjectMeshIfPresent	inferred	high	-	Null/count guard forwards populated object mesh to native geometry refresh routine.
+2026-12-02	GOLD.0x0044e9a0	fcn_0044e9a0	d3_ParseMeshRecordByte	inferred	high	-	Native token callback converts strtok token with atoi and stores byte in current mesh record.
+2026-12-02	GOLD.0x0044f5f0	fcn_0044f5f0	d3_AccumulateMeshCounts	inferred	high	-	Native reader callback adds pending point/polygon counts into totals and clears pending counters.
+2026-12-02	GOLD.0x0044f620	fcn_0044f620	d3_ReadBgiHeaderValue	inferred	high	-	Binary geometry reader callback reads one dword into object header state.
+2026-12-02	GOLD.0x0044f860	fcn_0044f860	d3_ReadBgiChunk	inferred	high	-	Reads binary geometry chunk prefix and dispatches typed chunk table after period token.
+2026-12-02	GOLD.0x00453980	fcn_00453980	d3_ResetGeometryScratchState	inferred	high	-	Native resets five shared renderer scratch-state words to zero and returns zero.
+2026-12-02	GOLD.0x00459f80	fcn_00459f80	d3_FillVertexRecordValues	inferred	high	-	Native writes same value to first word of each fixed-stride renderer record.
+2026-12-02	GOLD.0x0045ca10	fcn_0045ca10	d3_UpdateObjectShadowMaps	inferred	high	-	Flagged object iterates active node list and calls d3_UpdateNodeShadowMap for each node.
+2026-12-02	GOLD.0x0045d9e0	fcn_0045d9e0	d3_ReplaceOwnerTexture	inferred	high	-	Releases owner texture, loads replacement using owner flags and initializes its surface.
+2026-12-02	GOLD.0x00460dd0	fcn_00460dd0	d3_PropagateTextureAliasState	inferred	high	-	Copies loaded surface and dimensions from backing texture into live alias records referencing it.
+2026-12-02	GOLD.0x00461130	fcn_00461130	d3_ReloadTextureSurfaces	inferred	high	-	Releases two COM texture surfaces then reloads referenced non-special texture when needed.
+2026-12-02	GOLD.0x00465160	fcn_004616e0	vfs_InflateClientStream	inferred	high	-	Client zlib-copy inflate state machine; scoped name avoids collision with linked stock inflate.
+2026-12-02	GOLD.0x00468610	fcn_00468610	unz_GetCurrentFilePosition	inferred	high	-	ZIP context validates state then returns current file-position field, or UNZ_PARAMERROR.
+2026-12-02	GOLD.0x00468700	fcn_00468700	unz_ReadCurrentFileMetadata	inferred	high	-	ZIP context validates caller buffers and dispatches current-file info reader; records successful read.
+2026-12-02	GOLD.0x0046bc60	fcn_0046bc60	d2_SetElementLabel	inferred	high	-	Native copies bounded text into GUI element label buffer.
+2026-12-02	GOLD.0x0046bdc0	fcn_0046bdc0	d2_SetElementScrollLimit	inferred	high	-	Native writes control scroll-limit value consumed by window scrolling percentage branch.
+2026-12-02	GOLD.0x0046c380	fcn_0046c380	d2_AddWindowRawElement	inferred	high	-	Native callee allocates d2:raw pixel buffer; wrapper attaches raw element to window.
+2026-12-02	GOLD.0x0046cfc0	fcn_0046cfc0	d2_DrawSpritesWithSurfaceRestore	inferred	high	-	Draws background, saves front surface, draws sprites and presents, then restores saved surface.
+2026-12-02	GOLD.0x0046e140	fcn_0046e140	d2_UpdateUiAndPresent	inferred	high	-	Runs UI update, locks front surface, renders controls, unlocks and presents if lock succeeds.
+2026-12-02	GOLD.0x004713b0	fcn_004713b0	d2_RenderFormRecord	inferred	high	-	Native inspects form flags/short bounds and dispatches rendering paths for a form record and destination.
+2026-12-02	GOLD.0x00475e30	fcn_00475e30	d2_SetElementEnabledVisibility	inferred	high	-	Sets hidden and disabled flags from inverse enabled argument, with invalid-index guard.
+2026-12-02	GOLD.0x00475fe0	fcn_00475fe0	d2_GetWindowChildByIndex	inferred	high	-	Bounds-checks child index against window count then returns child slot or minus one.
+2026-12-02	GOLD.0x0047b210	fcn_0047b210	shp_CreateShapeFromSurface	inferred	high	-	Dispatches surface pixels by bit depth and alpha mode, then records shape format and mode.
+2026-12-02	GOLD.0x0047cad0	fcn_0047cad0	d2_DrawShapeFrameHighlighted	inferred	high	-	Selects indexed shape frame, temporarily applies highlight drawing mode, blits and restores mode.
+2026-12-02	GOLD.0x004ade60	fcn_004ade60	gm_AdvanceSecondaryQueryCursor	inferred	high	-	Finds selected entry in secondary query table, records current id and advances to next or minus one.
+2026-12-02	GOLD.0x004adec0	fcn_004adec0	gm_AdvancePrimaryQueryCursor	inferred	high	-	Finds selected entry in primary query table, records current id and advances to next or minus one.
+2026-12-02	GOLD.0x004b4830	fcn_004b49a0	gm_CheckCombinedAmountThreshold	inferred	high	-	Mission predicate converts combined account amounts to town units and compares mission threshold.
+2026-12-02	GOLD.0x004b4870	fcn_004b49e0	gm_CheckPrimaryAmountThreshold	inferred	high	-	Mission predicate converts primary account amount to town units and compares mission threshold.
+2026-12-02	GOLD.0x004b48b0	fcn_004b4a20	gm_CheckSecondaryAmountThreshold	inferred	high	-	Mission predicate converts secondary account amount to town units and compares mission threshold.
+2026-12-02	GOLD.0x004b70f0	fcn_004b70f0	gm_HandleUnusedUpdate	inferred	high	-	Native empty update hook returns immediately; called from frame/initialization paths.
+2026-12-02	GOLD.0x004bf3b0	fcn_004bf3b0	d2_UpdateActiveSlotImages	inferred	high	-	Native callee computes linked-record image index and calls d2_SetElementImage, without clearing slots.
+2026-12-02	GOLD.0x004cb4a0	fcn_004cb4a0	cm_ExReplaceCharacterModel	inferred	high	-	Spawns replacement model preserving transform/game link, swaps character mesh and reports command result.
+2026-12-02	GOLD.0x004d2550	fcn_004d2550	d3_CollectMismatchedWareObjects	inferred	high	-	Collects WARE_ scene nodes whose linked record id differs from requested id.
+2026-12-02	GOLD.0x004d8cb0	fcn_004d8cb0	d2_UpdateVoteTallyMarkers	inferred	high	-	Initializes three vote labels/counters or adds marker to selected tally row.
+2026-12-02	GOLD.0x004e3230	fcn_004e3230	cut_CreateCharacterIfActive	inferred	high	-	Native cutscene guard tailcalls character creation only when cutscene execution is enabled.
+2026-12-02	GOLD.0x004e3270	fcn_004e3270	cut_LoadLocalizedSampleBank	inferred	high	-	Cutscene guard forwards localized sample-bank loading when execution is enabled.
+2026-12-02	GOLD.0x004e32b0	fcn_004e32b0	cut_PlaySoundEffect	inferred	high	-	Cutscene guard forwards sound-effect playback when execution is enabled.
+2026-12-02	GOLD.0x004e32d0	fcn_004e32d0	cut_QueueSound	inferred	high	-	Cutscene guard forwards queued sound playback when execution is enabled.
+2026-12-02	GOLD.0x004ef6b0	fcn_004ef6b0	gv_GetEntryIndexByKind	inferred	high	-	Finds graveyard/work entry index relative to the owner's kind-specific twenty-byte record array.
+2026-12-02	GOLD.0x004ff8c0	fcn_004ff8c0	gm_CalcMarketPopulationDemand	inferred	high	-	Market updater computes item demand from city population and item rate, excluding special categories.
+2026-12-02	GOLD.0x004ff950	fcn_004ff950	gm_CalcMarketEntityDemand	inferred	high	-	Market updater sums four matching entity groups and applies item demand-rate scaling.
+2026-12-02	GOLD.0x004ffa10	fcn_004ffa10	gm_CalcMarketPriceFactor	inferred	high	-	Native market routine computes floating item/city factor used by price and stock updates.
+2026-12-02	GOLD.0x005115e0	fcn_005115e0	d3_CollectTorchNodes	inferred	high	-	Native traversal callback collects ub_FACKEL_ named nodes up to fixed list capacity.
+2026-12-02	GOLD.0x005127b0	fcn_005127b0	d3_MarkGateNodes	inferred	high	-	Marks scene nodes whose names contain gate and clears the corresponding node flag.
+2026-12-02	GOLD.0x005127f0	fcn_005127f0	d3snd_StopNamedNodeVoice	inferred	high	-	For sfx_ nodes, stops nonnull attached sound source through safe voice-stop helper.
+2026-12-02	GOLD.0x0051d520	fcn_0051d520	d3_ApplyMatchingSceneBindings	inferred	high	-	Scans binding records and applies matching entity id to supplied model node.
+2026-12-02	GOLD.0x00520f50	fcn_00520f50	d2_ResetScreenInputState	inferred	high	-	Resets overlay, display counters, input, status text, tooltip and screen edge state.
+2026-12-02	GOLD.0x00521eb0	fcn_00521eb0	d2_InitScreenControls	inferred	high	-	Native creates screen-sized GUI controls and initializes their layout; C stub does not describe behavior.
+2026-12-02	GOLD.0x0052e080	fcn_0052e080	d2_DrawHoverTooltip	inferred	high	-	When tooltip text and enable flag are present, draws wrapped hover text and marks dirty rectangle.
+2026-12-02	GOLD.0x0052ea60	fcn_0052ea60	d2_UpdateWindowSpriteBounds	inferred	high	-	Updates window dimensions from overlay sprite and assigns fixed frame margins.
+2026-12-02	GOLD.0x00533860	fcn_00533860	d2_AddStatusTextButton	inferred	high	-	Creates formatted row button, sets its state and applies standard wide status-button width.
+2026-12-02	GOLD.0x0054c710	fcn_0054c710	he_InitTimedActionState	inferred	high	-	Initializes action time record and resets timing/progress scratch fields.
+2026-12-02	GOLD.0x00552290	fcn_00552290	he_ScheduleActionFromCurrentTime	inferred	high	-	Copies current time to action deadline, advances it and resets progress.
+2026-12-02	GOLD.0x00555410	fcn_00555410	d3_CollectTransporterDummies	inferred	high	-	Native traversal callback collects dummy_TRANSPORTER nodes up to list capacity.
+2026-12-02	GOLD.0x00557d80	fcn_00557d80	he_ScheduleActionFromStartTime	inferred	high	-	Copies action start time into deadline and advances it through gm_AddTime.
+2026-12-02	GOLD.0x0055ce60	fcn_0055ce60	he_SetActionDeadlineToCurrentTime	inferred	high	-	Copies the current fourteen-byte time record into action deadline.
+2026-12-02	GOLD.0x005729a0	fcn_005729a0	he_ClearActionProgress	inferred	high	-	Native action callback clears its progress field and returns.
+2026-12-02	GOLD.0x00577e20	fcn_00577e20	d2_HideActionStatusPanel	inferred	high	-	Disables panel form, clears status text and hides panel after action completion.
+2026-12-02	GOLD.0x00578410	fcn_00578410	d2_ResetActionSelection	inferred	high	-	Resets selected action panel state and invalidates selected entry id.
+2026-12-02	GOLD.0x00585030	fcn_00585030	d2_OpenTradeSearch	inferred	high	-	Native dialog handler starts HANDEL_SUCHEN script and prepares trade-search interaction controls.
+2026-12-02	GOLD.0x00587960	fcn_00587960	d2_RunSeanceContactDialog	inferred	high	-	Runs modal frame loop for contact_SEANCE and executes action when matching contact is selected.
+2026-12-02	GOLD.0x005880b0	fcn_005880b0	d2_ClearInteractionScratchTable	inferred	high	-	Initialization clears fixed UI interaction table to zero.
+2026-12-02	GOLD.0x005a8440	fcn_005a8440	d2_DestroyControlPanel	inferred	high	-	Frees panel window and every live GUI control, invalidates slots and restores prior GUI state.
+2026-12-02	GOLD.0x005a9ae0	fcn_005a9ae0	he_PostFriedhofNews12	inferred	high	-	Formats randomized graveyard news and posts message with attested FRIEDHOF_12 resource key.
+2026-12-02	GOLD.0x005a9b30	fcn_005a9b30	he_PostFriedhofNews13	inferred	high	-	Formats randomized graveyard news and posts message with attested FRIEDHOF_13 resource key.
+2026-12-02	GOLD.0x005d7090	fcn_005d7090	d2_AddDialogChoiceButton	inferred	high	-	Creates indexed dialog row button, applies status flag and standard wide width.
+2026-12-02	GOLD.0x005d9c70	fcn_005d9c70	d2_RunCurseContactDialog	inferred	high	-	Runs modal contact_FLUCH_WIRKEN loop and dispatches selected curse target action.
+2026-12-02	GOLD.0x005de62f	fcn_005de62f	InitializeFloatConversionDispatch	inferred	high	-	CRT startup installs function pointers used by floating-point conversion dispatch.
+2026-12-02	GOLD.0x005e7f27	fcn_005e7f27	ConvertLongDoubleWithDefaultFormat	inferred	high	-	CRT wrapper forwards conversion inputs and default format descriptor to _ld12cvt.
+2026-12-02	GOLDDE.0x00453040	fcn_0045e520	vfs_DeflateClientFast	inferred	high	-	Client deflate fast path inserts strings, finds matches and flushes compressed blocks; scoped library-copy name.
+2026-12-02	GOLDDE.0x00455e50	fcn_004616e0	vfs_InflateClientStream	inferred	high	-	Same shared client inflate state machine already proposed for Gold; retain one name across editions.
+2026-12-02	GOLDDE.0x004a2c90	fcn_004b49a0	gm_CheckCombinedAmountThreshold	inferred	high	-	Shared mission threshold predicate already proposed for Gold definition.
+2026-12-02	GOLDDE.0x004a2cd0	fcn_004b49e0	gm_CheckPrimaryAmountThreshold	inferred	high	-	Shared mission threshold predicate already proposed for Gold definition.
+2026-12-02	GOLDDE.0x004a2d10	fcn_004b4a20	gm_CheckSecondaryAmountThreshold	inferred	high	-	Shared mission threshold predicate already proposed for Gold definition.
+2026-12-02	GOLDTL.0x0045d5f0	fcn_0045d5f0	GetStaticDataPointer	inferred	high	-	Returns a fixed static data address; no role or original spelling is established.
+2026-12-02	GOLDTL.0x0045e520	fcn_0045e520	vfs_DeflateClientFast	inferred	high	-	Shared TL/German deflate fast implementation, already proposed from German binding.
+2026-12-02	GOLDTL.0x004616e0	fcn_004616e0	vfs_InflateClientStream	inferred	high	-	Shared three-edition inflate implementation, already proposed from Gold binding.
+2026-12-02	GOLDTL.0x004b49a0	fcn_004b49a0	gm_CheckCombinedAmountThreshold	inferred	high	-	Shared three-edition mission threshold predicate, already proposed from Gold binding.
+2026-12-02	GOLDTL.0x004b49e0	fcn_004b49e0	gm_CheckPrimaryAmountThreshold	inferred	high	-	Shared three-edition mission threshold predicate, already proposed from Gold binding.
+2026-12-02	GOLDTL.0x004b4a20	fcn_004b4a20	gm_CheckSecondaryAmountThreshold	inferred	high	-	Shared three-edition mission threshold predicate, already proposed from Gold binding.
+2026-12-02	GOLDTL.0x00506ee0	fcn_00506ee0	gm_EntityKindMatchesAny	inferred	high	-	Reads entity kind and searches variadic list for matching kind, returning boolean result.
+2026-12-02	GOLDTL.0x005d04b0	fcn_005d04b0	d2_IgnoreLawTargetEvent	inferred	high	-	Native law-target-dialog hook returns immediately; distinct from the nonempty dispatcher.
+2026-12-02	GOLDTL.0x005eac16	fcn_005eac16	Direct3DCreate8Thunk	inferred	high	-	Native import thunk jumps directly through Direct3DCreate8 IAT slot.
+2026-12-02	GOLDTL.0x005eb318	fcn_005eb318	D3DXVec3UnprojectDispatch	inferred	high	-	Native dispatch slot initially points to attested init_D3DXVec3Unproject implementation.
+2026-12-02	GOLDTL.0x005eb970	fcn_005eb970	D3DXMatrixMultiplyDispatch	inferred	high	-	Indirect math entry selects matrix multiply implementation with alias-safe temporary output.
+2026-12-02	GOLDTL.0x005ebea2	fcn_005ebea2	D3DXMatrixInverseDispatch	inferred	high	-	Indirect matrix entry selects cofactor/determinant inverse implementation with optional determinant output.
+2026-12-02	GOLDTL.0x005ec4b3	fcn_005ec4b3	D3DXMatrixRotationXDispatch	inferred	high	-	Native implementation builds x-axis rotation matrix from sin/cos and identity-axis entries.
+2026-12-02	GOLDTL.0x005ec7a3	fcn_005ec7a3	D3DXMatrixRotationQuaternionDispatch	inferred	high	-	Native implementation builds rotation matrix from doubled quaternion cross-products.
+2026-12-02	GOLDTL.0x005ec8d0	fcn_005ec8d0	D3DXMatrixTransformationDispatch	inferred	high	-	Native caller passes seven arguments; affine initializer uses separate dispatch slot6ad6dc. Receipt naming-matrix-transform.out.
+2026-12-02	GOLDTL.0x005ed96d	fcn_005ed96d	D3DXQuaternionInverseDispatch	inferred	high	-	Implementation conjugates quaternion vector part and divides by squared norm.
+2026-12-02	GOLDTL.0x005eda34	fcn_005eda34	D3DXQuaternionLogDispatch	inferred	high	-	Implementation uses acos of scalar part, sine divisor and zero scalar output.
+2026-12-02	GOLDTL.0x005edac5	fcn_005edac5	D3DXQuaternionExpDispatch	inferred	high	-	Implementation takes vector length, sin/cos and scales vector for quaternion exponential.
+2026-12-02	GOLDTL.0x005edb8a	fcn_005edb8a	D3DXQuaternionSlerpDispatch	inferred	high	-	Dispatch slot points to attested init_D3DXQuaternionSlerp implementation.
+2026-12-02	GOLDTL.0x005eddde	fcn_005eddde	D3DXPlaneNormalizeDispatch	inferred	high	-	Implementation normalizes plane by three-component normal length and handles degenerate input.
+2026-12-02	GOLDTL.0x005edf88	fcn_005edf88	D3DXInitializePlaneFromPointsDispatch	inferred	high	-	Initializes CPU optimization dispatch then jumps to plane-from-three-points implementation.
+2026-12-02	GOLDTL.0x005edf95	fcn_005edf95	D3DXPlaneFromPointsDispatch	inferred	high	-	Dispatches plane-from-points implementation using cross-product of two point differences.
+2026-12-02	GOLDTL.0x005ee04a	fcn_005ee04a	D3DXPlaneTransformDispatch	inferred	high	-	Dispatches plane transformation implementation using four-component matrix products.
+2026-12-02	GOLDTL.0x005f02a4	fcn_005f02a4	D3DXReturnPointerArgument	inferred	high	-	Native stdcall helper returns its sole pointer argument unchanged.
+2026-12-02	GOLDTL.0x005f0e6f	fcn_005f0e6f	D3DXUnlockMeshAuxiliaryBuffer	inferred	high	-	Mesh method calls Unlock on its auxiliary Direct3D buffer member.
+2026-12-02	GOLDTL.0x005f0ecf	fcn_005f0ecf	D3DXUnlockMeshPrimaryBuffer	inferred	high	-	Mesh method calls Unlock on its primary Direct3D buffer member.
+2026-12-02	GOLDTL.0x0061358f	fcn_0061358f	D3DXAddObjectReference	inferred	high	-	Native reference helper increments and returns object's reference count.
+2026-12-02	GOLDTL.0x0061ed1b	fcn_0061ed1b	D3DXIgnoreCallback	inferred	high	-	Native library callback immediately returns without observable body effects.
+2026-12-02	GOLDTL.0x00624188	fcn_00624188	D3DXInitSurfaceLock	inferred	high	-	Surface-lock helper initializes owned pointer to null and returns this.
+2026-12-02	GOLDTL.0x006241a9	fcn_006241a9	D3DXAcquireSurfaceLock	inferred	high	-	Native surface-lock routine first releases prior lock through attested CD3DXLockSurface::Unlock.
+2026-12-02	GOLDTL.0x00628e2d	fcn_00628e2d	CD3DXCodec_Destroy	inferred	high	-	Native tail thunk forwards to attested CD3DXCodec destructor.
+2026-12-02	GOLDTL.0x0062a1cd	fcn_0062a1cd	CD3DXCodecYUV_Destroy	inferred	high	-	Native destructor thunk forwards to attested CD3DXCodecYUV destructor.
+2026-12-02	GOLDTL.0x0062a1d2	fcn_0062a1d2	CD3DXCodecYUV_Delete	inferred	high	-	Deleting destructor calls YUV destructor and conditionally operator delete from flag argument.
+2026-12-02	GOLDTL.0x0062ad3c	fcn_0062ad3c	CD3DXText_AddRef	inferred	high	-	Native text helper increments reference counter; adjacent destructor identifies class CD3DXText.
+2026-12-02	GOLDTL.0x0062ce8f	fcn_0062ce8f	D3DXDestroyJpegContext	inferred	high	-	Native leading thunk targets attested D3DX jpeg_destroy; listed extent also includes adjacent abort thunk.
+2026-12-02	GOLDTL.0x00642664	fcn_00642664	D3DXReturnCallbackResult	inferred	high	-	Native codec callback returns its third argument unchanged.
+2026-12-02	GOLDTL.0x0064267d	fcn_0064267d	D3DXReturnSuccess	inferred	high	-	Native codec callback returns zero success result without other effects.
+2026-12-02	GOLDTL.0x0064d4fa	fcn_0064d4fa	DispatchFloatRemainder	inferred	high	-	CRT floating helper selects binary intrinsic dispatch; adjacent remainder path uses fprem and adjustment.
+2026-12-02	GOLDTL.0x0064dca2	fcn_0064dca2	DispatchFloatingPointOperation	inferred	high	-	CRT helper normalizes control word, classifies exponent/NaN and dispatches floating operation handling.
+2026-12-02	GOLDTL.0x00658030	fcn_00658030	CopyOverlappingBytes	inferred	high	-	Proven complete CRT byte-copy body supports overlap; memcpy/memmove provider aliases remain unresolved.
+2026-12-02	GOLDTL.0x0065a7ce	fcn_0065a7ce	RestoreCppExceptionState	inferred	high	-	Native exception cleanup restores thread exception state and handles MSVC C++ exception marker.

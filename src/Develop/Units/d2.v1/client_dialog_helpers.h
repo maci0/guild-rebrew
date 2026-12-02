@@ -7,33 +7,33 @@
  * Conflicting declarations found while collecting this list:
  *  - Historical formatter conflict: an old GOLD stub had no parameters.
  *    io_FormatTextBuffer is now shared by GOLDTL and GOLD in
- *    game/GOLDTL.fcn_0051af00.c, with buffer, id and format arguments.
+ *    game/GOLDTL.io_FormatTextBuffer.c, with buffer, id and format arguments.
  *    The removed stub is not a current declaration context.
- *  - fcn_00471f80 appears with one argument in several files and with
- *    two in fcn_005a4bb0.c. The two-argument form is kept and marked
+ *  - d2_GetControlValue appears with one argument in several files and with
+ *    two in d2_RunKreditFreigabeDialog.c. The two-argument form is kept and marked
  *    inferred.
- *  - fcn_004c51a0 is declared returning int in some files and void in
+ *  - cm_RequestTransferCurrencyNoKill is declared returning int in some files and void in
  *    others; int is kept.
- *  - fcn_0050d320 is defined as (char* entity, char season) in
- *    GOLDTL.fcn_0050d320.c:7 and declared (char*, char) in
- *    GOLDTL.PrepareBuergerrecht.c:3 and GOLDTL.fcn_004c0460.c:21, but
+ *  - gm_GetSeasonTreasury is defined as (char* entity, char season) in
+ *    GOLDTL.gm_GetSeasonTreasury.c:7 and declared (char*, char) in
+ *    GOLDTL.PrepareBuergerrecht.c:3 and GOLDTL.he_BuyTransportCargoAtStop.c:21, but
  *    call sites treat the entity as a short* record and the season as
- *    an unsigned char (GOLDTL.fcn_004976e0.c:6, GOLDTL.fcn_0049c310.c:11).
+ *    an unsigned char (GOLDTL.fcn_004976e0.c:6, GOLDTL.ai_StartAblassKaufen.c:11).
  *    The short pointer form with unsigned char is kept.
  *  - ai_StartKreditNehmen (GoldTL 0x0049e900) is defined (int, short*, char*, char*, char*) in
  *    GOLDTL.fcn_0049e900.c:10 and declared with other shapes at
- *    GOLDTL.fcn_0048d6c0.c:11, GOLDTL.fcn_00497990.c:15,
- *    GOLDTL.fcn_0048e850.c:7, and with no arguments in
- *    GOLDTL.fcn_004a1130.c:124. The definition is kept.
- *  - fcn_004a4bb0 is defined (char*, char*, char*, char*, char*, int) in
- *    GOLDTL.fcn_004a4bb0.c:18 and declared with Cmd pointers, Blk24
- *    pointers, or int pointers at GOLDTL.fcn_0049e1e0.c:26,
- *    GOLDTL.fcn_0048d6c0.c:10 and GOLDTL.fcn_0048e850.c:6. The Cmd
+ *    GOLDTL.ai_StartDomizil.c:11, GOLDTL.ai_StartWohnsitzKaufen.c:15,
+ *    GOLDTL.ai_StartSculpture.c:7, and with no arguments in
+ *    GOLDTL.am_RegisterGameMethods.c:124. The definition is kept.
+ *  - ai_PrepareBuildSite is defined (char*, char*, char*, char*, char*, int) in
+ *    GOLDTL.ai_PrepareBuildSite.c:18 and declared with Cmd pointers, Blk24
+ *    pointers, or int pointers at GOLDTL.ai_StartBaumeister.c:26,
+ *    GOLDTL.ai_StartDomizil.c:10 and GOLDTL.ai_StartSculpture.c:6. The Cmd
  *    pointer form matches the row 0x00498670 call sites and is kept;
  *    the middle argument may be an int mode.
- *  - fcn_00497ec0 is defined (int, short*, int, Cmd*, Cmd*) in
- *    GOLDTL.fcn_00497ec0.c:22 and declared (void) in
- *    GOLDTL.fcn_004a1130.c:42. The definition is kept.
+ *  - ai_StartWohnsitzBauen is defined (int, short*, int, Cmd*, Cmd*) in
+ *    GOLDTL.ai_StartWohnsitzBauen.c:22 and declared (void) in
+ *    GOLDTL.am_RegisterGameMethods.c:42. The definition is kept.
  *  - g_868050 and g_90e094 appear as both char* and unsigned char*
  *    across files. unsigned char* is the majority form and is kept.
  *
@@ -53,8 +53,8 @@ typedef struct {
 } GRAPH_VALUE;
 
 /* Action packet passed between the AI selectors and the action runners,
- * SIZE 0x18. Same layout in GOLDTL.fcn_00497ec0.c, GOLDTL.fcn_0049e900.c
- * and GOLDTL.fcn_004a4bb0.c (there called Blk24). */
+ * SIZE 0x18. Same layout in GOLDTL.ai_StartWohnsitzBauen.c, GOLDTL.fcn_0049e900.c
+ * and GOLDTL.ai_PrepareBuildSite.c (there called Blk24). */
 typedef struct Cmd {
 	char kind;
 	int f1;
@@ -76,7 +76,7 @@ extern float g_662a94;
 extern int g_14ce86c;
 
 /* Dialog busy flag written while a modal dialog runs.
- * Used by fcn_005a4bb0 and row 0x00589d00. */
+ * Used by d2_RunKreditFreigabeDialog and row 0x00589d00. */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 /* Active player or team index byte. */
@@ -91,7 +91,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 
 /* Unit type table, indexed by the type byte of an entity record and
- * walked with a 0x24d stride. GOLDTL.fcn_004a4bb0.c. */
+ * walked with a 0x24d stride. GOLDTL.ai_PrepareBuildSite.c. */
 #if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudePROT;
 #else
@@ -99,10 +99,10 @@ extern unsigned char* lpGebaeudePROT;
 #endif
 
 /* Entity record array walked with a 0xa9 stride (0xa900 bytes total).
- * GOLDTL.fcn_00497990.c and row 0x00498670. */
+ * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
 extern unsigned char* lpGebaeudeINST;
 
-/* Graph and frame drawing. fcn_00472c30 draws one line segment.
+/* Graph and frame drawing. d2_DrawLine draws one line segment.
  * Matched sibling 0x005d3c20. */
 void __cdecl d2_DrawLine(int x0, int y0, int x1, int y1, int r, int g, int b);
 
@@ -115,7 +115,7 @@ void __cdecl d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h);
 void __cdecl d2_ClearPaintbox(void);
 int __cdecl d2_ClearWindowChildren(int win, int keep);
 
-/* Dialog construction, from fcn_005a4bb0. */
+/* Dialog construction, from d2_RunKreditFreigabeDialog. */
 void* __cdecl d2_LoadForm(short a, short b, char* name);
 void __cdecl d2_SetForm(int dlg, int stage);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
@@ -123,10 +123,10 @@ void __cdecl d2_CreateGuiWindow(int a, int b, int c, int d, int e);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void* fn, int message);
 void __cdecl d2_DestroyForm(int handle);
-/* inferred: two-argument form from fcn_005a4bb0 */
+/* inferred: two-argument form from d2_RunKreditFreigabeDialog */
 int __cdecl d2_GetControlValue(int handle, int player);
 
-/* Entity value accessors. fcn_004c51a0 additionally returns int. */
+/* Entity value accessors. cm_RequestTransferCurrencyNoKill additionally returns int. */
 void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
 void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, void* value);
 void __cdecl cm_AppendPacketFieldValue(int a, int b, int off, void* value);
@@ -149,9 +149,9 @@ int __cdecl he_PostEntityMessage(int id, int arg, char* text1, int flags, int va
 /* Entity float value. */
 float __cdecl gm_GetSeasonPrice(int id, unsigned char kind);
 
-/* AI action selection and scoring. fcn_00497ec0 picks the records for one
+/* AI action selection and scoring. ai_StartWohnsitzBauen picks the records for one
  * action code; ai_StartKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
- * fcn_004a4bb0 checks whether the unit can start the action. Types and
+ * ai_PrepareBuildSite checks whether the unit can start the action. Types and
  * argument shapes come from their own definitions; see conflicts above. */
 int __cdecl ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1,
     Cmd* out2);

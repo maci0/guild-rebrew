@@ -7,6 +7,7 @@ int __cdecl d3_ComputeTriangleHeightRange(void* o, void* a, void* b, void* c, vo
  * extremes of the two missing endpoints. */
 /* ADDRESS: GOLDTL 0x00413c40 */
 /* ADDRESS: GOLDDE 0x004121f0 */
+/* ADDRESS: GOLD 0x00412480 */
 int __cdecl d3_ComputeQuadHeightRange(void* obj, float* outA, float* outB, void* p4, void* p5, void* p6, void* p7)
 {
     void* thirdPoint;

@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 extern char d2_InventoryPanelWindowId[];
 
-// fcn_005ba750 — fcn_00476c60(); fcn_00472cd0([0x6abb00]); [0x6abb00]=-1.
+// fcn_005ba750 — ResetDisplayCounters(); d2_CloseWindow([0x6abb00]); [0x6abb00]=-1.
 
 
 int __cdecl d2_CloseWindow(int);

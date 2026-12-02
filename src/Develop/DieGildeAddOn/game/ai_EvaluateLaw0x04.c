@@ -12,9 +12,9 @@ extern float flt_lit1_252;
 /* ADDRESS: GOLDTL 0x664174 */
 extern float flt_lit1_1;
 
-int __cdecl fcn_00507b00(int a);
+int __cdecl gm_MapEntityStatRange(int a);
 float __cdecl gm_GetEntitySkill(char* p, int a);
-int __cdecl fcn_004fbd20(int a);
+int __cdecl gm_GetCitySkillAverage(int a);
 void __cdecl gm_GetLawEntry(int a, void* out);
 
 /* ADDRESS: GOLDTL 0x004909f0 */
@@ -29,9 +29,9 @@ int __cdecl ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 	char info[0x24];
 
 	(void) unused;
-	fcn_00507b00((int) (unsigned char) entity[0x164]);
+	gm_MapEntityStatRange((int) (unsigned char) entity[0x164]);
 	score = ((float) gm_GetEntitySkill(entity, 3)
-		- ((float) (fcn_004fbd20(3) & 0xff) + 1.0f) * 0.00396825420f)
+		- ((float) (gm_GetCitySkillAverage(3) & 0xff) + 1.0f) * 0.00396825420f)
 		* 0.0238095243f;
 	fA = (float) ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
 	fC = (float) ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));

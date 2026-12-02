@@ -21,7 +21,7 @@ typedef struct
 
 extern char s_662d18[];
 
-char* __cdecl fcn_0064f026(char* s, char* delim);
+char* __cdecl strtok(char* s, char* delim);
 int __cdecl atoi(char* s);
 
 /* ADDRESS: GOLD 0x0044eb70 */
@@ -31,10 +31,10 @@ void __cdecl d3_ParseMeshFaceIndex(void* stream, D3_MESH_FACE_CTX* ctx)
 {
 	char* tok;
 
-	tok = fcn_0064f026(0, s_662d18);
+	tok = strtok(0, s_662d18);
 	ctx->recs[ctx->n].a = atoi(tok) + ctx->base;
-	tok = fcn_0064f026(0, s_662d18);
+	tok = strtok(0, s_662d18);
 	ctx->recs[ctx->n].b = atoi(tok) + ctx->base;
-	tok = fcn_0064f026(0, s_662d18);
+	tok = strtok(0, s_662d18);
 	ctx->recs[ctx->n].c = atoi(tok) + ctx->base;
 }

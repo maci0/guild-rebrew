@@ -14,7 +14,7 @@ void __cdecl d2_SetElementEnabled(int handle, int value);
 void __cdecl d2_SetDisplayCounter(int id, int value);
 int __cdecl d2_AddWindowField(int x, int y, int id, int group, char* name);
 void __cdecl d2_DestroyElement(int handle);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
+int __cdecl sprintf(char* buf, char* fmt, ...);
 /* ADDRESS: GOLDTL 0x005c5e70 */
 /* ADDRESS: GOLDDE 0x005a80f0 */
 unsigned int __cdecl d2_UpdateActiveItemSlots(void)
@@ -37,7 +37,7 @@ unsigned int __cdecl d2_UpdateActiveItemSlots(void)
 			if (gm_QueryEntities(*(int*) (container + 0x178), 1, 0, *(unsigned short*) *slot) != 0) {
 				handle = d2_GetControlValue(slot[-1]);
 				d2_SetElementValue(slot[-1], 0, *(unsigned int*) (*slot + 0xe), handle);
-				fcn_0064d41a(((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]] + 0xcc), "%s~ %li %s",
+				sprintf(((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]] + 0xcc), "%s~ %li %s",
 				    (unsigned int) d2_ObjektNameTable[*(unsigned short*) *slot * 2], *(unsigned int*) (*slot + 0xe), g_14b52c4);
 				used = gm_LookupSpecialObject(*(unsigned short*) *slot);
 				if (used != 0) {
@@ -85,7 +85,7 @@ unsigned int __cdecl d2_UpdateActiveItemSlots(void)
 						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].flags_1d0)) = 0x23;
 						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1dc)) = 0xffffffff;
 						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1e0)) = 0;
-						fcn_0064d41a(((char*)&((D2_CONTROL_TL*)d2_Controls)[handle] + 0x0cc), "%s~ %li St",
+						sprintf(((char*)&((D2_CONTROL_TL*)d2_Controls)[handle] + 0x0cc), "%s~ %li St",
 						    (unsigned int) d2_ObjektNameTable[*match * 2],
 						    *(unsigned int*) ((char*) match + 0xe));
 						used = gm_LookupSpecialObject(*match);

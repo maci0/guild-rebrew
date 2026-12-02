@@ -9,8 +9,8 @@ typedef unsigned char u8;
 long __stdcall D3DXCreateMeshFVF(int a, int b, int c, int d, int e, int* f);
 long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out,
                             int* face_remap, void** vert_remap);
-void* __cdecl fcn_0041db70(int size, char* tag);
-void __cdecl fcn_0041ddd0(void* p);
+void* __cdecl m_alloc(int size, char* tag);
+void __cdecl m_FreeTracked(void* p);
 extern int g_6b5de0;
 extern int d3_LastReleaseRefCount;
 
@@ -37,14 +37,14 @@ int __cdecl d3_BuildStockObjectMesh(char* o)
     if (D3DXCreateMeshFVF(*(int*) (o + 0x4c), *(int*) (o + 0x4c) * 3, 0x110, 0x112,
                      g_6b5de0, (int*) &mesh) < 0)
         return r;
-    *(int*) (o + 0x27c) = (int) fcn_0041db70(*(int*) (o + 0x44) * 0xc,
+    *(int*) (o + 0x27c) = (int) m_alloc(*(int*) (o + 0x44) * 0xc,
                                              "d3io:StockObjectVertices");
     for (i = 0; i < *(int*) (o + 0x44); i++) {
         ((int*) *(int*) (o + 0x27c))[i * 3 + 0] = ((int*) (*(int*) (o + 0x40) + i * 0x18))[0];
         ((int*) *(int*) (o + 0x27c))[i * 3 + 1] = ((int*) (*(int*) (o + 0x40) + i * 0x18))[1];
         ((int*) *(int*) (o + 0x27c))[i * 3 + 2] = ((int*) (*(int*) (o + 0x40) + i * 0x18))[2];
     }
-    *(int*) (o + 0x280) = (int) fcn_0041db70(*(int*) (o + 0x4c) * 6, "d3io:Indices");
+    *(int*) (o + 0x280) = (int) m_alloc(*(int*) (o + 0x4c) * 6, "d3io:Indices");
     if (((LockFn) (*mesh)[0x58 / 4])(mesh, 0, &buf) >= 0) {
         for (i = 0; i < *(int*) (o + 0x4c); i++) {
             buf[i] = *(int*) (*(int*) (o + 0x48) + i * 0x38 + 0x28);
@@ -77,7 +77,7 @@ int __cdecl d3_BuildStockObjectMesh(char* o)
         }
         ((UnlockFn) (*mesh)[0x44 / 4])(mesh);
     }
-    buf = (int*) fcn_0041db70(*(int*) (o + 0x4c) * 0xc, "d3io:Adjacency");
+    buf = (int*) m_alloc(*(int*) (o + 0x4c) * 0xc, "d3io:Adjacency");
     fill_len = sizeof(eps);
     fill_dst = eps;
     __asm {
@@ -100,7 +100,7 @@ int __cdecl d3_BuildStockObjectMesh(char* o)
     D3DXWeldVertices(mesh, eps, 0, buf, 0, 0);
     ((long(__stdcall*) (void*, int, int*, int*, int*, void**)) (*mesh)[0x64 / 4])(
         mesh, 0x6000000, buf, 0, 0, 0);
-    fcn_0041ddd0(buf);
+    m_FreeTracked(buf);
     buf = 0;
     ((long(__stdcall*) (void*, int, int, int, int*)) (*mesh)[0x28 / 4])(
         mesh, 0x660, 0x112, g_6b5de0, &r);

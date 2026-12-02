@@ -1,5 +1,5 @@
 extern void __cdecl fcn_004011f0(void *p, void *field);
-extern void *__cdecl fcn_0041db70(int size, void *pool);
+extern void *__cdecl m_alloc(int size, void *pool);
 extern char g_0067b854;
 
 /* ADDRESS: GOLDTL 0x0044dcf0 */
@@ -12,5 +12,5 @@ void __cdecl d3_ReadNumMaterials(void *p, char *obj)
     count = *(int *)(obj + 0xc);
     *(int *)(obj + 8) = 0;
     if (count > 0)
-        *(void **)(obj + 0x10) = fcn_0041db70(count * 224, &g_0067b854);
+        *(void **)(obj + 0x10) = m_alloc(count * 224, &g_0067b854);
 }

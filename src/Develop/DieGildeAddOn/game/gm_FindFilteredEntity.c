@@ -16,7 +16,7 @@ typedef struct Query {
 extern char *ai_FeudTargetEntity;
 extern int gm_RandomSearchSteps[];
 
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, Query *, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 unsigned short __cdecl gm_RandomMod(int);
 float __cdecl gm_CalcEntityFavor(int, int, int);
 

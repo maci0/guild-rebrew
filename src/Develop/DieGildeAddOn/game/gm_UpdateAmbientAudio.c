@@ -4,8 +4,8 @@ extern int *sb_PlayVoice(char *bank, char *name, int loop, int pan, int vol,
     int a, int b);
 extern void sb_SetVoiceVolume(int *voice, int vol);
 extern void sb_StopVoice(int *voice, int flag);
-extern void fcn_0064d41a();
-extern int fcn_0064d3f8(void);
+extern void sprintf();
+extern int rand(void);
 extern int ch_CountCharacters(int a, int b);
 extern int ch_CountCharactersNear(int a, int b, char *buf, int d);
 extern void d3_TransformPoint(int a, int b, char *buf);
@@ -95,21 +95,21 @@ int __cdecl gm_UpdateAmbientAudio(void)
 		}
 		offset = g_772d4c * 100;
 		if ((unsigned) (tickOrOffset - *(int *) (offset + 0x681830)) >
-		    (unsigned) (fcn_0064d3f8() % 2000 + *(int *) (offset + 0x68182c))) {
+		    (unsigned) (rand() % 2000 + *(int *) (offset + 0x68182c))) {
 			if (metric < 0x15e) {
 				*(int *) (offset + 0x681830) = tickOrOffset;
 				offset = g_772d4c * 100;
-				if (1.0f < (float) fcn_0064d3f8() * 3.0518509447574615e-05f
+				if (1.0f < (float) rand() * 3.0518509447574615e-05f
 				    + *(float *) (offset + 0x681820)) {
 					sb_PlayVoice(0, s_68a124,
-					    fcn_0064d3f8() % *(int *) (g_772d4c * 100 + 0x681828) + 1,
+					    rand() % *(int *) (g_772d4c * 100 + 0x681828) + 1,
 					    0x3f,
 					    (int) ((float) (*(float *) (offset + 0x681824)) * 127.0f),
 					    0, 0);
 				}
-				if (fcn_0064d3f8() % 10 > 6) {
+				if (rand() % 10 > 6) {
 					sb_PlayVoice(0, s_68a124,
-					    fcn_0064d3f8() % *(int *) (g_772d4c * 100 + 0x681828) + 1,
+					    rand() % *(int *) (g_772d4c * 100 + 0x681828) + 1,
 					    0x3f,
 					    (int) (*(float *) (g_772d4c * 100 + 0x681824) * 127.0f),
 					    0, 0);
@@ -118,23 +118,23 @@ int __cdecl gm_UpdateAmbientAudio(void)
 		}
 		offset = g_772d4c * 100;
 		if ((unsigned) (tickOrOffset - *(int *) (offset + 0x681844)) <=
-		    (unsigned) (fcn_0064d3f8() % 2000 + *(int *) (offset + 0x681840)) || metric >= 100) {
+		    (unsigned) (rand() % 2000 + *(int *) (offset + 0x681840)) || metric >= 100) {
 			if (metric > 0x64 || g_772d4c == 3) {
 				if (g_772d44 != 0) {
-					fcn_0064d41a(&g_772b10, s_689f48, g_772d44);
+					sprintf(&g_772b10, s_689f48, g_772d44);
 					sb_StopVoice(g_772d44, 0);
 					g_772d44 = 0;
 					*(int *) ((char *) g_772d44 + 0x18) = 0; /* stores through the just-cleared pointer, as in the original */
 				}
 				if (g_772d48 != 0) {
-					fcn_0064d41a(&g_772b10, s_689ee8, g_772d48);
+					sprintf(&g_772b10, s_689ee8, g_772d48);
 					sb_StopVoice(g_772d48, 0);
 					*(int *) ((char *) g_772d48 + 0x18) = 0;
 					g_772d48 = 0;
 				}
 			}
 			else {
-				fcn_0064d41a(&g_772b10, s_689fac, g_772d48, g_772d44);
+				sprintf(&g_772b10, s_689fac, g_772d48, g_772d44);
 				if (g_772d44 != 0) {
 					sb_SetVoiceVolume(g_772d44,
 					    (int) (f * *(float *) (g_772d4c * 100 + 0x681838)
@@ -149,7 +149,7 @@ int __cdecl gm_UpdateAmbientAudio(void)
 		}
 		else {
 			*(int *) (offset + 0x681844) = tickOrOffset;
-			if (1.0f < (float) fcn_0064d3f8() * 3.0518509447574615e-05f
+			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (g_772d4c * 100 + 0x681834)) {
 				if (g_772d48 != 0) {
 					i = *(int *) ((char *) g_772d48 + 0xc);
@@ -160,14 +160,14 @@ int __cdecl gm_UpdateAmbientAudio(void)
 				else {
 					i = 0;
 				}
-				fcn_0064d41a(&g_772b10, s_68a0d0, g_772d48, i);
+				sprintf(&g_772b10, s_68a0d0, g_772d48, i);
 				g_772d48 = sb_PlayVoice(0, s_68a0c4,
-				    fcn_0064d3f8() % *(int *) (g_772d4c * 100 + 0x68183c) + 2,
+				    rand() % *(int *) (g_772d4c * 100 + 0x68183c) + 2,
 				    0x3f,
 				    (int) (f * *(float *) (g_772d4c * 100 + 0x681838)
 					* 127.0f),
 				    0, 0);
-				fcn_0064d41a(&g_772b10, s_68a09c, g_772d48);
+				sprintf(&g_772b10, s_68a09c, g_772d48);
 			}
 join:
 			if (g_772d4c == 1) {
@@ -175,28 +175,28 @@ join:
 					g_772d44 = sb_PlayVoice(0, s_68a0c4, 0, 0x3f,
 					    (int) (*(float *) (g_772d4c * 100 + 0x681838) * f
 						* 127.0f) >> 1, 0, 0);
-					fcn_0064d41a(&g_772b10, s_68a070, g_772d44);
+					sprintf(&g_772b10, s_68a070, g_772d44);
 				}
 				else {
 					sb_SetVoiceVolume(g_772d44,
 					    (int) (*(float *) (g_772d4c * 100 + 0x681838) * f
 						* 127.0f) >> 1);
-					fcn_0064d41a(&g_772b10, s_68a03c, g_772d44);
+					sprintf(&g_772b10, s_68a03c, g_772d44);
 				}
 			}
 			else if (g_772d44 != 0) {
-				fcn_0064d41a(&g_772b10, s_689ff0, g_772d44);
+				sprintf(&g_772b10, s_689ff0, g_772d44);
 				sb_StopVoice(g_772d44, 0);
 				g_772d44 = 0;
 				*(int *) ((char *) g_772d44 + 0x18) = 0; /* stores through the just-cleared pointer, as in the original */
 			}
 		}
 		offset = g_772d4c * 100;
-		if ((unsigned) (fcn_0064d3f8() % 2000 + *(int *) (offset + 0x68187c)) <
+		if ((unsigned) (rand() % 2000 + *(int *) (offset + 0x68187c)) <
 		    (unsigned) (tickOrOffset - *(int *) (offset + 0x681880))) {
 			*(int *) (offset + 0x681880) = tickOrOffset;
 			offset = g_772d4c * 100;
-			if (1.0f < (float) fcn_0064d3f8() * 3.0518509447574615e-05f
+			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (offset + 0x681820)) {
 				sb_PlayVoice(0, s_689ee0, 1, 0x3f,
 				    (int) (f * *(float *) (offset + 0x681874) * 127.0f),
@@ -204,13 +204,13 @@ join:
 			}
 		}
 		offset = g_772d4c * 100;
-		if ((unsigned) (fcn_0064d3f8() % 2000 + *(int *) (offset + 0x681868)) <
+		if ((unsigned) (rand() % 2000 + *(int *) (offset + 0x681868)) <
 		    (unsigned) (tickOrOffset - *(int *) (offset + 0x68186c))) {
 			*(int *) (offset + 0x68186c) = tickOrOffset;
-			if (1.0f < (float) fcn_0064d3f8() * 3.0518509447574615e-05f
+			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (g_772d4c * 100 + 0x68185c)) {
 				p = s_689ed4;
-				if (fcn_0064d3f8() % 10 >= 5) {
+				if (rand() % 10 >= 5) {
 					p = s_689ec8;
 				}
 				sb_PlayVoice(0, p, 1, 0x3f,
@@ -219,14 +219,14 @@ join:
 			}
 		}
 		offset = g_772d4c * 100;
-		if ((unsigned) (fcn_0064d3f8() % 2000 + *(int *) (offset + 0x681854)) <
+		if ((unsigned) (rand() % 2000 + *(int *) (offset + 0x681854)) <
 		    (unsigned) (tickOrOffset - *(int *) (offset + 0x681858))) {
 			*(int *) (offset + 0x681858) = tickOrOffset;
 			offset = g_772d4c * 100;
-			if (1.0f < (float) fcn_0064d3f8() * 3.0518509447574615e-05f
+			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (offset + 0x681848)) {
 				sb_PlayVoice(0, s_689ebc,
-				    fcn_0064d3f8() % *(int *) (g_772d4c * 100 + 0x681850) + 1,
+				    rand() % *(int *) (g_772d4c * 100 + 0x681850) + 1,
 				    0x3f,
 				    (int) (f * *(float *) (offset + 0x68184c)
 					* 127.0f), 0, 0);
@@ -249,13 +249,13 @@ join:
 			g_772d4c = gm_GetSeason((int *) 0x7f4c00);
 		}
 		if (g_772d44 != 0) {
-			fcn_0064d41a(&g_772b10, s_689e68, g_772d44);
+			sprintf(&g_772b10, s_689e68, g_772d44);
 			sb_StopVoice(g_772d44, 0);
 			*(int *) ((char *) g_772d44 + 0x18) = 0;
 			g_772d44 = 0;
 		}
 		if (g_772d48 != 0) {
-			fcn_0064d41a(&g_772b10, s_689e18, g_772d48);
+			sprintf(&g_772b10, s_689e18, g_772d48);
 			sb_StopVoice(g_772d48, 0);
 			*(int *) ((char *) g_772d48 + 0x18) = 0;
 			g_772d48 = 0;

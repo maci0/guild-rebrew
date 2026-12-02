@@ -33,7 +33,7 @@ void __cdecl d2_UpdateTextureBytes(char*);
 void __cdecl d2_ReleaseSurface(char*);
 int __cdecl d2_NextPowerOfTwo(int);
 char* __cdecl d2_GetBankEntry(char*, int);
-long __stdcall fcn_006114ff(int, int, int*, int, int, int*, int, unsigned int);
+long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
 
 
 /* ADDRESS: GOLDTL 0x0047acf0 */
@@ -190,7 +190,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 								srcRect.bottom = srcRect.top + sz;
 								srcRect.left = (y % sourceCols) * sz;
 								srcRect.right = srcRect.left + sz;
-								fcn_006114ff(*(int*) (surf + 0x24), 0, (int*) &dstRect, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
+								D3DXLoadSurfaceFromSurface(*(int*) (surf + 0x24), 0, (int*) &dstRect, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
 								*(float*) (*(int*) (node + 0x30) + y * 0xc) = (float) dstRect.left / (float) *(int*) (surf + 0x54);
 								*(float*) (*(int*) (node + 0x30) + y * 0xc + 4) = (float) dstRect.top / (float) *(int*) (surf + 0x58);
 								*(int*) (*(int*) (node + 0x30) + y * 0xc + 8) = (int) surf;
@@ -202,7 +202,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 						}
 					}
 					else {
-						fcn_006114ff(*(int*) (surf + 0x24), 0, 0, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
+						D3DXLoadSurfaceFromSurface(*(int*) (surf + 0x24), 0, 0, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
 						*(int*) (*(int*) (node + 0x30) + j * 0xc) = 0;
 						*(int*) (*(int*) (node + 0x30) + j * 0xc + 4) = 0;
 						*(int*) (*(int*) (node + 0x30) + j * 0xc + 8) = (int) surf;
@@ -296,7 +296,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					hdr[2] = *(int*) (surf + 8);
 					hdr[0xa] = 0x35545844;
 					base = d2_CreateSurface(hdr, 0);
-					fcn_006114ff(*(unsigned int*) (base + 0x24), 0, 0, *(unsigned int*) (surf + 0x24), 0, 0, -1, 0xff000000);
+					D3DXLoadSurfaceFromSurface(*(unsigned int*) (base + 0x24), 0, 0, *(unsigned int*) (surf + 0x24), 0, 0, -1, 0xff000000);
 					for (k = firstShape; k < x; k++) {
 						char* sn;
 

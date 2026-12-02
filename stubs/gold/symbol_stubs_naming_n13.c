@@ -112,9 +112,7 @@ void __cdecl d2_RunAmtCandidatesMenu(void)
 {
 }
 
-void __cdecl d2_RunAmtChamberMenu(void* a, int b, int c)
-{
-}
+
 
 void __cdecl d2_RunBeweiseSichtenDialog(void* a, void* b)
 {
@@ -150,9 +148,7 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 {
 }
 
-void __cdecl d2_RunGesetzbuchDialog(int a)
-{
-}
+
 
 void __cdecl d2_RunHandelSuchenDialog(int a, int b)
 {
@@ -230,9 +226,7 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 
 
 
-void __cdecl d3_AlignObjectToTerrain(char* a, int b, int c)
-{
-}
+
 
 char __cdecl d3_ApplyLightingVectorsToObject(char* a)
 {
@@ -289,10 +283,7 @@ void __cdecl d3_RenderSnowLines(int a)
 {
 }
 
-float __cdecl d3_SampleAverageTerrainHeight(float* pos)
-{
-	return 0.0f;
-}
+
 
 void __cdecl d3_SetObjectColorRgb(int a, int b, int c, int d)
 {

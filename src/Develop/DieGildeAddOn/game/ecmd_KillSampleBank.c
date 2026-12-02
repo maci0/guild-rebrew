@@ -1,5 +1,5 @@
 
-// fcn_0040ffe0 — fcn_00426ba0(*arg).
+// ecmd_KillSampleBank — sb_UnloadSampleBank(*arg).
 
 int __cdecl sb_UnloadSampleBank(int);
 

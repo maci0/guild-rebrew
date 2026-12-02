@@ -4,8 +4,8 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl fcn_0042e410(int);
-int __cdecl fcn_0050dac0(short);
+int __cdecl gm_RandomMod(int);
+int __cdecl gm_CalcPersonWealth(short);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
@@ -25,9 +25,9 @@ int __cdecl gm_HandleMsg01DebitWealth(int* noticeRequest)
 		return 1;
 	if (*(unsigned char*) ((char*) ent + 0x166) == 0xe)
 		return 0x400;
-	v = fcn_0042e410(3) & 0xffff;
+	v = gm_RandomMod(3) & 0xffff;
 	d = (double) v + 2.0;
-	w = fcn_0050dac0(*(short*) ent);
+	w = gm_CalcPersonWealth(*(short*) ent);
 	v = (int) (((double) w * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, v);
 	cm_RequestTransferCurrencyNoKill(*noticeRequest, -1, gm_ActiveTownIndex, v);

@@ -37,7 +37,7 @@ extern int d2_ScreenSurface;
 
 Tex* __cdecl d2_CreateSurface(TexDesc*, int);
 void __cdecl d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, Tex*);
-long __stdcall fcn_006114ff(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
+long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
 void __cdecl d2_LockSurface(Tex*);
 void __cdecl d2_UnlockSurface(Tex*);
 void __cdecl d2_ReleaseSurface(Tex*);
@@ -73,7 +73,7 @@ void __cdecl ls_CaptureSavePreview(void)
 	dst.top = 0;
 	dst.bottom = 0x78;
 	d2_BlitSurfaceToSurface(0, 0, g_1040494, d2_ScreenHeight, d2_ScreenSurface, 0, 0, big);
-	fcn_006114ff(small->surf, 0, &dst, big->surf, 0, &src, 4, 0xff000000);
+	D3DXLoadSurfaceFromSurface(small->surf, 0, &dst, big->surf, 0, &src, 4, 0xff000000);
 	d2_LockSurface(small);
 	k = 0;
 	for (y = 0; y < 0x78; y++) {

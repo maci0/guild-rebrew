@@ -51,9 +51,24 @@ int __cdecl d2_ShowChooseProfessionDialog2(void *, void *);
 int __cdecl _ftol(void);
 int __cdecl d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_05c)
+#define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].width)
+#define PLAYER_INFO_WINDOW_WIDTH (g_f8f120[d2_CurrentWindowId].width)
+#define PLAYER_INFO_EMPTY_TEXT 0x5f89d8
+#define PLAYER_INFO_PARTNER_LABEL (*(int*)0x1441f24)
+#else
+#define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)
+#define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].width)
+#define PLAYER_INFO_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
+#define PLAYER_INFO_EMPTY_TEXT 0x679794
+#define PLAYER_INFO_PARTNER_LABEL g_14ad084
+#endif
+
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDE 0x005b2ff0 */
-void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
+void __cdecl d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 {
 	char bufB[512];
 	char bufA[512];
@@ -75,7 +90,9 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 	char *p;
 	char *q;
 	char *r;
+	unsigned short* person;
 
+	person = (unsigned short*)raw_person;
 	r1 = -1;
 	r5 = -1;
 	r3 = -1;
@@ -127,12 +144,12 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 		io_AppendText("$5<$R%s$0<$3>$L%T$A$0>", 0x1f58, gm_CalcPersonWealth(*person));
 	} else {
 		gm_CalcPersonWealth(*person);
-		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, 0x679794);
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, PLAYER_INFO_EMPTY_TEXT);
 	}
 	p = gm_LookupEntityRecordById(*(int *)((char *)person + 0x5c));
 	if (ok != 0) {
-		*(unsigned short *)buf12 = *(unsigned short *)0x679794;
-		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", g_14ad084, buf12);
+		*(unsigned short *)buf12 = *(unsigned short *)PLAYER_INFO_EMPTY_TEXT;
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", PLAYER_INFO_PARTNER_LABEL, buf12);
 	} else if (p != 0 && *((unsigned char *)p + 8) > 0) {
 		io_FormatTextBuffer(buf12, 0x1f5f, *(unsigned short *)p);
 		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f59, buf12);
@@ -178,11 +195,11 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 		io_AppendText("$3>$L-$A$0>");
 	}
 	d2_SetForm(h, 3);
-	stamp = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width;
+	stamp = PLAYER_INFO_WINDOW_WIDTH;
 	io_FormatTextBuffer(buf12, 0x1f61);
 	idx = d2_ShowTxt(0, 1, buf12, d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-	((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+	PLAYER_INFO_FLAG(idx) = 1;
+	PLAYER_INFO_WIDTH(idx) = stamp;
 	inx = 2;
 	i = 0;
 	do {
@@ -195,70 +212,70 @@ void __cdecl d2_ShowSpielerInfoDialog(unsigned short *person, int read_only)
 	io_FormatTextBuffer(buf12, 0x1f63);
 	idx = d2_ShowTxt(0, 0x9a, buf12, d2_CurrentWindowId);
 	inx = 7;
-	((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-	((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+	PLAYER_INFO_FLAG(idx) = 1;
+	PLAYER_INFO_WIDTH(idx) = stamp;
 	if (*(int *)((char *)person + 0x2c) != 0) {
 		if (*(int *)((char *)person + 0x2c) & 0xf) {
 			io_FormatTextBuffer(buf12, 0x161e);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0xf0) {
 			io_FormatTextBuffer(buf12, 0x161f);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0xf00) {
 			io_FormatTextBuffer(buf12, 0x1620);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0x3000) {
 			io_FormatTextBuffer(buf12, 0x1621);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0x1c000) {
 			io_FormatTextBuffer(buf12, 0x1622);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0xe0000) {
 			io_FormatTextBuffer(buf12, 0x1623);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0x700000) {
 			io_FormatTextBuffer(buf12, 0x1624);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0x1800000) {
 			io_FormatTextBuffer(buf12, 0x1625);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 			inx++;
 		}
 		if (*(int *)((char *)person + 0x2c) & 0x1e000000) {
 			io_FormatTextBuffer(buf12, 0x1626);
 			idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls))[idx].value_06c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[idx].width = stamp;
+			PLAYER_INFO_FLAG(idx) = 1;
+			PLAYER_INFO_WIDTH(idx) = stamp;
 		}
 	}
 	if (read_only != 0) {

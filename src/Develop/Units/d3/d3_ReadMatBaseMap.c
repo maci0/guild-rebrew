@@ -1,5 +1,5 @@
 char* __cdecl vfs_ReadCString(void* a, char* buf);
-char* __cdecl fcn_0064d1a0(char* s, int c);
+char* __cdecl strrchr(char* s, int c);
 
 /* ADDRESS: GOLD 0x0044efd0 */
 /* ADDRESS: GOLDTL 0x0044d900 */
@@ -12,7 +12,7 @@ void __cdecl d3_ReadMatBaseMap(void* stream, char* ctx)
 	char c;
 
 	vfs_ReadCString(stream, buf);
-	p = fcn_0064d1a0(buf, '.');
+	p = strrchr(buf, '.');
 	if (p != 0) {
 		*p = 0;
 	}

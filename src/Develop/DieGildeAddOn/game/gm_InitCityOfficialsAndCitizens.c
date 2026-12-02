@@ -23,7 +23,7 @@ extern char* gm_RichterEvangelisch;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-void __cdecl fcn_0064d3f8(void);
+void __cdecl rand(void);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl gm_ConvertUnitsToAmount(int, char);
 
@@ -50,7 +50,7 @@ void __cdecl gm_InitCityOfficialsAndCitizens(void)
 	int catholic_judge_cmd;
 	int evang_judge_cmd;
 
-	fcn_0064d3f8();
+	rand();
 	for (i = 0; i < 16; i++) {
 		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type < 5) {
 			money = gm_ConvertUnitsToAmount(gm_RandomMod(0x122) + 10, (*(char*)&gm_ActiveTownIndex));

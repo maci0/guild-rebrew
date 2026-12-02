@@ -1,9 +1,9 @@
 
-// fcn_004c6780 — fcn_004e6360(arg+0x10) == 0.
+// cm_ChkOfficeCandidateGold — amt_ValidateOfficeCandidate(arg+0x10) == 0.
 
-int __cdecl fcn_004e6360(void*);
+int __cdecl amt_ValidateOfficeCandidate(void*);
 
 int __cdecl cm_ChkOfficeCandidateGold(void* a)
 {
-	return fcn_004e6360((char*) a + 0x10) == 0;
+	return amt_ValidateOfficeCandidate((char*) a + 0x10) == 0;
 }

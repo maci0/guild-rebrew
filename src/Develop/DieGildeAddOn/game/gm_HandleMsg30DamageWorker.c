@@ -1,11 +1,11 @@
 extern char gm_EntitySlotTable[];
 #include <string.h>
 
-int __cdecl fcn_0042e410(int n);
+int __cdecl gm_RandomMod(int n);
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_HasActiveSpecialObject(char* rec, int mode);
-int __cdecl fcn_00503fe0(int a, int b, int c);
-int __cdecl fcn_00504bd0(int type);
+int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
+int __cdecl gm_GetBuildingTypeCategory(int type);
 char* __cdecl fcn_00503e80(void);
 void __cdecl cm_RequestModifyEntityLevel(int a, int id, int off);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, int a, int b, int c, int d);
@@ -34,19 +34,19 @@ int __cdecl gm_HandleMsg30DamageWorker(unsigned short* request)
 	if (rec == 0)
 		return 1;
 	if (gm_HasActiveSpecialObject((char*) rec, 0x290) == 0) {
-		e = (char*) fcn_00503fe0(1, 3, (int) *rec);
+		e = (char*) gm_StartFilteredEntitySearch(1, 3, (int) *rec);
 		if (e != 0) {
 			do {
 				if (count >= 8)
 					break;
-				if (fcn_00504bd0((unsigned char) *e) == 1) {
+				if (gm_GetBuildingTypeCategory((unsigned char) *e) == 1) {
 					list[count] = (int) e;
 					count++;
 				}
 				e = (char*) fcn_00503e80();
 			} while (e != 0);
 			if (count != 0) {
-				pick = list[fcn_0042e410(count) & 0xffff];
+				pick = list[gm_RandomMod(count) & 0xffff];
 				i = 0;
 				for (p = (char*) ((int) &gm_EntitySlotTable + 0x16c); (int) p < ((int) &gm_EntitySlotTable + 0x6556c); p += 0x21c, i++) {
 					if (*(unsigned char*) (p - 0x16a) == 1 && *(int*) p == pick) {
@@ -57,11 +57,11 @@ int __cdecl gm_HandleMsg30DamageWorker(unsigned short* request)
 				if (pick != 0 && slot != 0) {
 					n = *(unsigned char*) ((char*) slot + 0x81);
 					if (n > 0) {
-						t = (fcn_0042e410(10) & 0xffff) + 5;
+						t = (gm_RandomMod(10) & 0xffff) + 5;
 						if (n < t)
 							v = n;
 						else
-							v = (fcn_0042e410(10) & 0xffff) + 5;
+							v = (gm_RandomMod(10) & 0xffff) + 5;
 						cm_RequestModifyEntityLevel(*(int*) (slot + 2), 1, -(int) (signed char) v);
 						io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
 						    *slot, pick, *slot, 0x16b8);

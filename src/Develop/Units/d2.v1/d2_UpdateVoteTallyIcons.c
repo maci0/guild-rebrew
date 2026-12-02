@@ -1,4 +1,4 @@
-/* Owned (GOLDTL) by src/GOLDTL.fcn_004da4d0.c. */
+/* Owned (GOLDTL) by src/GOLDTL.d2_AddCouncilSeatMarker.c. */
 extern int d2_CurrentWindowId;
 extern int d2_VoteRow0Count;
 extern int d2_VoteRow1Count;

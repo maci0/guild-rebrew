@@ -24,10 +24,7 @@ typedef struct Surface {
 	int fmt;
 } Surface;
 
-void* __cdecl fcn_0064e2f9(const char*, const char*);
-int __cdecl fcn_0064e48f(void*, int, int);
-int __cdecl fcn_0064ebe4(void*, int, int, void*);
-int __cdecl fcn_0064e1fd(void*);
+void* __cdecl _wfopen(const char*, const char*);
 void* __cdecl m_alloc(int, int);
 void __cdecl m_FreeTracked(void*);
 
@@ -51,11 +48,11 @@ int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
 	unsigned char t;
 	void* f;
 
-	f = fcn_0064e2f9(name, (char*) 0x6750e8);
+	f = _wfopen(name, (char*) 0x6750e8);
 	if (f != 0) {
-		fcn_0064e48f(f, 0xe, 0);
-		fcn_0064ebe4(&bi, 1, 0x28, f);
-		fcn_0064e48f(f, bi.clr_used * 4 + 0x36, 0);
+		fseek(f, 0xe, 0);
+		fread(&bi, 1, 0x28, f);
+		fseek(f, bi.clr_used * 4 + 0x36, 0);
 		if (bi.compression == 0 && bi.planes == 1 && bi.bits == 0x18) {
 			h = bi.height;
 			rev = h >= 0;
@@ -67,14 +64,14 @@ int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
 			align = (bi.width * 3) & 3;
 			do {
 				if (!rev)
-					fcn_0064ebe4(buf + i * bi.width * 3, 1, bi.width * 3, f);
+					fread(buf + i * bi.width * 3, 1, bi.width * 3, f);
 				else
-					fcn_0064ebe4(buf + (bi.height - i - 1) * bi.width * 3, 1, bi.width * 3, f);
+					fread(buf + (bi.height - i - 1) * bi.width * 3, 1, bi.width * 3, f);
 				if (align != 0)
-					fcn_0064e48f(f, 4 - align, 1);
+					fseek(f, 4 - align, 1);
 			} while (++i < bi.height);
 			}
-			fcn_0064e1fd(f);
+			fclose(f);
 			i = 0;
 			if (bi.width * bi.height > 0) {
 				p = buf + 2;
@@ -107,7 +104,7 @@ int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
 			m_FreeTracked(buf);
 			return 1;
 		}
-		fcn_0064e1fd(f);
+		fclose(f);
 		return 1;
 	}
 	return 0;

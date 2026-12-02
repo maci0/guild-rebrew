@@ -25,7 +25,7 @@ void __cdecl d2_InitPlayerBar(void*, int);
 int __cdecl d2_ShowModalMessageBox(void*, int);
 void __cdecl cm_SendCopyEntityData(void*);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl fcn_005305a0(void);
+void __cdecl sv_ClearObjectSelection(void);
 void __cdecl d2_RestoreHudAfterDialog(void);
 
 extern char sv_SelectedBuilding[];
@@ -61,7 +61,7 @@ void __cdecl d2_ConfirmHeilenAction(void* entity)
 		message.v70 = (selection != 0 && *(unsigned short*) selection != 0xfd) ? *(int*) ((char*) selection + 2) : -1;
 		cm_SendCopyEntityData(&message);
 		d3snd_PlayWorkerOrderVoice();
-		fcn_005305a0();
+		sv_ClearObjectSelection();
 	}
 	d2_RestoreHudAfterDialog();
 }

@@ -6,7 +6,7 @@ extern char str_ch_Create_Character[];
 extern char str_ch_Create_Too_many_characters[];
 void* __cdecl m_alloc(int, char*);
 void __cdecl m_FreeTracked(void*);
-void __cdecl fcn_004222b0(char*);
+void __cdecl ReportClientMessage(char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x01468ae0 */
@@ -30,7 +30,7 @@ void* __cdecl ch_Create(void)
 		return p;
 	}
 	m_FreeTracked(p);
-	fcn_004222b0((char*) 0x5f12d4);
+	ReportClientMessage((char*) 0x5f12d4);
 	return 0;
 }
 unsigned char _dpad_14683c2[1822] = {

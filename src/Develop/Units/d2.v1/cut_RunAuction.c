@@ -13,7 +13,7 @@ typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building4
 extern unsigned short gm_LocalPlayerSlot;
 
 void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
+int __cdecl sprintf(char* buf, char* fmt, ...);
 int __cdecl cut_RandMod(int a);
 void __cdecl msx_StartMusicIfAllowed(int a);
 int __cdecl gm_LookupEntityRecordById(int id);
@@ -41,7 +41,7 @@ void __cdecl cut_DestroyActiveCharacter(int a);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl cut_UnloadSampleBank(int a);
-void __cdecl fcn_004e4eb0(void);
+void __cdecl msx_RestoreMusicIfAllowed(void);
 int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amount);
 
 /* ADDRESS: GOLDTL 0x004e33a0 */
@@ -101,11 +101,11 @@ void __cdecl cut_RunAuction(int* arg)
 		return;
 	proto = &((Building4e33a0*) lpGebaeudePROT)[*(unsigned char*) npc];
 	if (proto->kind == 0x0b) {
-		fcn_0064d41a(name, (char*) 0x679060, "WALDSTUECK");
+		sprintf(name, (char*) 0x679060, "WALDSTUECK");
 	} else if (proto->kind == 0x0d) {
-		fcn_0064d41a(name, (char*) 0x679060, "MINE");
+		sprintf(name, (char*) 0x679060, "MINE");
 	} else if (proto->kind == 0x0c) {
-		fcn_0064d41a(name, (char*) 0x679060, "STEINBRUCH");
+		sprintf(name, (char*) 0x679060, "STEINBRUCH");
 	} else {
 		return;
 	}
@@ -140,17 +140,17 @@ void __cdecl cut_RunAuction(int* arg)
 		SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), i, 1);
 	}
 	if (result == 0) {
-		fcn_0064d41a(line, (char*) 0x679060, "buerger3_DICKER");
+		sprintf(line, (char*) 0x679060, "buerger3_DICKER");
 		result = -5;
-		fcn_0064d41a(label, (char*) 0x679060, "M1");
+		sprintf(label, (char*) 0x679060, "M1");
 	} else if (result == 1) {
-		fcn_0064d41a(line, (char*) 0x679060, "wirt2_DICKER");
+		sprintf(line, (char*) 0x679060, "wirt2_DICKER");
 		result = -4;
-		fcn_0064d41a(label, (char*) 0x679060, "M2");
+		sprintf(label, (char*) 0x679060, "M2");
 	} else {
-		fcn_0064d41a(line, (char*) 0x679060, "buergerin2_FRAU");
+		sprintf(line, (char*) 0x679060, "buergerin2_FRAU");
 		result = -2;
-		fcn_0064d41a(label, (char*) 0x679060, "W1");
+		sprintf(label, (char*) 0x679060, "W1");
 	}
 	auctioneer = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
 	if (auctioneer != 0)
@@ -162,13 +162,13 @@ void __cdecl cut_RunAuction(int* arg)
 		strcpy(*(char**) ((char*) auctioneer + 0x34), "Auktionator");
 	}
 	for (i = 0; i < n; i++) {
-		fcn_0064d41a(temp, (char*) 0x68d428, i);
+		sprintf(temp, (char*) 0x68d428, i);
 		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
 		if (npc2 != 0)
 			d3_TransformPoint((int) npc2, (int) npc2 + 0x4c, bid);
 		foundName = bidders[i] != 0 ? gm_SelectEntityHeadSet(*(unsigned short*) (char*) bidders[i]) : 0;
 		if (bidders[i] != 0 && foundName != 0) {
-			fcn_0064d41a(temp, (char*) 0x679060,
+			sprintf(temp, (char*) 0x679060,
 			    (char*) (foundName + 4));
 		} else {
 			switch (cut_RandMod(3)) {
@@ -194,9 +194,9 @@ void __cdecl cut_RunAuction(int* arg)
 	    "cutscenes\\auktion\\behavior_auktionator.esc", 0x6b5c60);
 	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc",
 	    0x6b5c60);
-	fcn_0064d41a(temp, (char*) 0x68d3b8, label);
+	sprintf(temp, (char*) 0x68d3b8, label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
-	fcn_0064d41a(temp, (char*) 0x68d3a0, name);
+	sprintf(temp, (char*) 0x68d3a0, name);
 	d3snd_QueueSoundIfAllowed(result, bank_intro, temp, cut_RandMod(3), 500);
 	dlg = (int) d2_LoadForm(0, 0, "cutscenes\\pacht_main");
 	if (cut_SkipMode != 0)
@@ -335,5 +335,5 @@ void __cdecl cut_RunAuction(int* arg)
 	cut_UnloadSampleBank(bank_intro);
 	cut_UnloadSampleBank(bank_bids);
 	cut_UnloadSampleBank(bank_comments);
-	fcn_004e4eb0();
+	msx_RestoreMusicIfAllowed();
 }

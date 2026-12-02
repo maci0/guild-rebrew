@@ -30,7 +30,7 @@ int __cdecl main_RunFrameLoop(void* a1, int a2);
 void __cdecl cm_SendCopyEntityData(struct D2_DEATH_PACT_MSG* m);
 void __cdecl d2_DestroyForm(int a1);
 void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl fcn_005305a0(void);
+void __cdecl sv_ClearObjectSelection(void);
 int __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowModalMessageBox(int a1, int a2);
 /* ADDRESS: GOLDTL 0x0058fbd0 */
@@ -102,6 +102,6 @@ nofree:
 	} while (main_RunFrameLoop((void*) d2_RunDeathPactDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
-	fcn_005305a0();
+	sv_ClearObjectSelection();
 	return d3_EndCameraAndUiMode();
 }

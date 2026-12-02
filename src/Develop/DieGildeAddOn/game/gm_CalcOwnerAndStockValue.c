@@ -7,9 +7,9 @@ typedef struct {
 	char pad[0x21c - 3];
 } OWNER_HEADER_STUB;
 
-int __cdecl fcn_0050d2a0(void*);
+int __cdecl gm_AccumulateTyped2(void*);
 int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl fcn_00502850(void);
+int __cdecl gm_NextEntityQueryMatch(void);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 
 /* ADDRESS: GOLD 0x00509cb0 */
@@ -26,7 +26,7 @@ int __cdecl gm_CalcOwnerAndStockValue(char* bld, int flag)
 	if (*(unsigned short*) (bld + 0x27) != 0xffff) {
 		i = *(unsigned short*) (bld + 0x27);
 		if ((unsigned char) gm_EntitySlotTable[i][2] < 0xa) {
-			val = fcn_0050d2a0(gm_EntitySlotTable[i]);
+			val = gm_AccumulateTyped2(gm_EntitySlotTable[i]);
 		}
 	}
 	if (flag != 0) {
@@ -38,7 +38,7 @@ int __cdecl gm_CalcOwnerAndStockValue(char* bld, int flag)
 					val = (int) (gm_GetSeasonPrice(*(unsigned short*) slot,
 					                          gm_ActiveTownIndex)
 					             + (float) val);
-					slot = (char*) fcn_00502850();
+					slot = (char*) gm_NextEntityQueryMatch();
 				} while (slot != 0);
 			}
 		}

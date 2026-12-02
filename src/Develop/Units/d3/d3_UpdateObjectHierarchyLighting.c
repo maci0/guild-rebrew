@@ -1,5 +1,5 @@
 
-// fcn_00453570 — if(a) fcn_00438e60([a+0x208], a, 0x240, 0x453270).
+// d3_UpdateObjectHierarchyLighting — if(a) d3_VisitSceneNodes([a+0x208], a, 0x240, 0x453270).
 
 int __cdecl d3_VisitSceneNodes(int, int, int, int);
 

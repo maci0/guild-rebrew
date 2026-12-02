@@ -2,7 +2,7 @@ extern char gm_EntitySlotTable[];
 extern char g_85a0a0[];
 int __cdecl amt_ListPromotionOffices(unsigned char* a1, int max, int* out);
 int __cdecl d2_BuildPersonStatusDesc(void* sel);
-int __cdecl gm_MatchesTargetFilter(unsigned short a, unsigned short b, int c, int d);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cc100 */
 /* ADDRESS: GOLDDE 0x005adb90 */

@@ -24,7 +24,6 @@ extern char s_67d3d4[];
 
 int __cdecl vfs_EvictOldestCacheEntry(void);
 char* __cdecl m_alloc(int size, char* tag);
-int __cdecl fcn_0065f220(const char* a, const char* b);
 char* __cdecl d2_BuildShapeBank(char* p);
 void __cdecl m_FreeTracked(char* p);
 
@@ -61,7 +60,7 @@ int __cdecl d2_Show(int idx, char* path)
 		if (((fcn_004659c0_Def*)d2_FileObjTable)[idx].fmt < 0x10) {
 			save = g_67dabc;
 			for (i = 0; i < g_7725b0; i++) {
-				if (fcn_0065f220(d2_ExcludedShapeNames + i * 0x30, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].name) == 0) {
+				if (strcmpi(d2_ExcludedShapeNames + i * 0x30, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].name) == 0) {
 					g_67dabc = 0;
 					break;
 				}

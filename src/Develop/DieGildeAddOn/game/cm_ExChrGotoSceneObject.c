@@ -2,7 +2,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
 char* __cdecl ch_FindCharacterByName(char*);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
 char* __cdecl gm_QueryEntities(int, int, int, ...);
@@ -35,7 +34,7 @@ int __cdecl cm_ExChrGotoSceneObject(char* x, char* out)
 	s = 0;
 	d = 0;
 	id = -1;
-	fcn_0064d41a(buf, g_68b0d8, *(int*) (x + 0x10));
+	sprintf(buf, g_68b0d8, *(int*) (x + 0x10));
 	o = ch_FindCharacterByName(buf);
 	if (o == 0)
 		return 1;

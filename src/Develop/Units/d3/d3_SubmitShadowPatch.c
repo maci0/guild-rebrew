@@ -1,6 +1,6 @@
 /* Terrain patch submit.  Builds the patch diffuse colour from the owning
  * entity, then refills the patch vertex and index buffers: the terrain walk
- * (fcn_00457c10 with a map, fcn_00457f40 without one) for a cell rectangle,
+ * (d3_BuildShadowPatchFromMap with a map, d3_BuildShadowPatchFromHeightGrid without one) for a cell rectangle,
  * or a single flat quad when the patch is not eligible for the walk.
  * Returns whether any index was written. */
 

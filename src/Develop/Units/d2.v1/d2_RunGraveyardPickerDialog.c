@@ -1,14 +1,14 @@
 /* Picker screen arm for the supplier/slot dialog.
  *
- * Body shape: creates the dialog context with fcn_00470820(0, 0, 0x6a969c),
- * registers the eight widget rows (fcn_004727a0 0,1,2,3,6,4,5,7), feeds the
- * title through the fcn_00519190 markup expander, fills the local dialog block
- * through the three widget ctors (fcn_0058b030 selection list, fcn_0058b1f0
- * slot rows, fcn_0058b440 trade rows), then loops while
- * fcn_005373e0(0x58bb10, 0x677c7) asks for another pass. Each pass rescans the
+ * Body shape: creates the dialog context with d2_LoadForm(0, 0, 0x6a969c),
+ * registers the eight widget rows (d2_SetForm 0,1,2,3,6,4,5,7), feeds the
+ * title through the io_AppendText markup expander, fills the local dialog block
+ * through the three widget ctors (d2_InitGraveyardSelectionList selection list, d2_PopulateBuildingSlotList
+ * slot rows, d2_PopulateHireCandidateRows trade rows), then loops while
+ * main_RunFrameLoop(0x58bb10, 0x677c7) asks for another pass. Each pass rescans the
  * focus handle at 0x67d370 against the three candidate tables, rebuilds only
  * the groups whose dirty bits are set, and hands the focus change to the
- * per-case callback while gating with fcn_00471af0. The selection result goes
+ * per-case callback while gating with d2_SetFormVisibility. The selection result goes
  * to arg1.
  *
  * Native extent 0x58bb10-0x58bfc4 (0x4b4 bytes): frame 0x1dc, one ret, 334

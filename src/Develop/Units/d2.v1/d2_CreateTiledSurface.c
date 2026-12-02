@@ -53,7 +53,7 @@ void __cdecl d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsign
 void __cdecl d2_UnlockSurface(Tex*);
 void __cdecl d2_ReleaseSurface(Tex*);
 void __cdecl d2_UpdateTextureBytes(Tex*);
-long __stdcall fcn_006114ff(void*, void*, void*, void*, void*, void*, int, unsigned int);
+long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, void*, void*, void*, void*, int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0047b640 */
 /* ADDRESS: GOLDDE 0x0046a630 */
@@ -120,7 +120,7 @@ Tiles* __cdecl d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int s
 			d.fmt = g_67dab8;
 		}
 		t2 = d2_CreateSurface(&d, 0);
-		fcn_006114ff(t2->surf, 0, 0, t->surf, 0, 0, -1, 0xff000000);
+		D3DXLoadSurfaceFromSurface(t2->surf, 0, 0, t->surf, 0, 0, -1, 0xff000000);
 		d2_ReleaseSurface(t);
 		d2_UpdateTextureBytes(t2);
 		g_772610 += t2->bytes;

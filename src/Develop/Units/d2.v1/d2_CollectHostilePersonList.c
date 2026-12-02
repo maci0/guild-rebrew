@@ -2,7 +2,7 @@
 
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 int __cdecl d2_BuildPersonStatusDesc(void*);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cb860 */
 /* ADDRESS: GOLDDE 0x005ad2f0 */

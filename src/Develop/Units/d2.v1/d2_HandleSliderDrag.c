@@ -26,7 +26,7 @@ extern int g_006ed9e8; /* 0x006ed9e8 */
 extern int g_006ed9ec; /* 0x006ed9ec */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl fcn_00477490(D2_SLIDER_STATE* p, int v, int a3, int a4);
+void __cdecl d2_UpdateSpinValue(D2_SLIDER_STATE* p, int v, int a3, int a4);
 
 void __cdecl d2_HandleSliderDrag(void)
 {
@@ -57,5 +57,5 @@ void __cdecl d2_HandleSliderDrag(void)
 		}
 		spin->pos = (g_006ed9c4 - spin->min) * 4 / step + g_006ed9ec;
 	}
-	fcn_00477490(g_006ed9dc, g_006ed9c4, g_006ed9ec, io_CursorYGold);
+	d2_UpdateSpinValue(g_006ed9dc, g_006ed9c4, g_006ed9ec, io_CursorYGold);
 }

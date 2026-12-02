@@ -1,6 +1,6 @@
 /* Terrain height probe: converts three map points to cell coordinates,
  * sorts them by row, then walks every scanline between them through
- * fcn_004137e0 while keeping the lowest and highest terrain height.  Each
+ * d3_ScanMapRowMinMax while keeping the lowest and highest terrain height.  Each
  * early guard bails out with 1; on success the two float outputs carry the
  * height range scaled back through the tile map. */
 
@@ -8,7 +8,11 @@ typedef struct GOLDTL_TileMap {
 	int stride;                 /* 0x00, cells per row */
 	char pad_04[0x0c];
 	unsigned char* cells;       /* 0x10 */
+#if defined(REBREW_GOLD)
+	char unknown_14[0x7c];
+#else
 	char pad_14[0x3c];
+#endif
 	float base_x;               /* 0x50 */
 	float base_y;               /* 0x54 */
 	float base_z;               /* 0x58 */
@@ -21,12 +25,16 @@ typedef struct GOLDTL_TileMap {
 } GOLDTL_TileMap;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+#define flt_1_0 (*(float*) 0x5eb780)
+#endif
 
 int __cdecl d3_ScanMapRowMinMax(GOLDTL_TileMap* m, int* lo, int* hi, int x0, int x1,
 	int y);
 
 /* ADDRESS: GOLDTL 0x00413870 */
 /* ADDRESS: GOLDDE 0x00411e20 */
+/* ADDRESS: GOLD 0x00412090 */
 int __cdecl d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	void* e)
 {

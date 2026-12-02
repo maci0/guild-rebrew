@@ -16,7 +16,6 @@ typedef struct {
 
 extern char* gm_CityEntity;
 
-int __cdecl fcn_00503fe0(int a, int b, int c);
 int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 void __cdecl gm_HandleAllianceCommand(int a, int b, int c, int d);
 
@@ -105,7 +104,7 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 		*(int*) (out + 6) = 0;
 	}
 	if (s->tag == 0x6a6f696e) {
-		h = fcn_00503fe0(1, 1, s->name);
+		h = gm_StartFilteredEntitySearch(1, 1, s->name);
 		if (h == 0) {
 			return 1;
 		}
@@ -134,7 +133,7 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 		return 0;
 	}
 	if (s->tag == 0x6c656176) {
-		h = fcn_00503fe0(1, 1, s->name);
+		h = gm_StartFilteredEntitySearch(1, 1, s->name);
 		if (h == 0) {
 			return 1;
 		}
@@ -160,7 +159,7 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 	if (s->tag == 0x636c6572) {
 		char* e;
 
-		h = fcn_00503fe0(1, 1, s->name);
+		h = gm_StartFilteredEntitySearch(1, 1, s->name);
 		if (h == 0) {
 			return 1;
 		}

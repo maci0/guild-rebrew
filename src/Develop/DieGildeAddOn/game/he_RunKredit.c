@@ -13,7 +13,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 int __cdecl cm_SendSetHE(int, int);
 int __cdecl gm_CollectPaymentOrLiquidate(int, int, int, char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl fcn_64d41a(char*, char*, int);
+void __cdecl sprintf(char*, char*, int);
 void __cdecl he_FreeAction(int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
@@ -73,7 +73,7 @@ void __cdecl he_RunKredit(int loanEvent)
 				*(int*) ((char*) obj + 0x55) = (int) (*(int*) ((char*) obj + 0x55) + f);
 			}
 			} else {
-				fcn_64d41a(info, (char*) &g_6a6620, *(int*) (loanEvent + 0xac));
+				sprintf(info, (char*) &g_6a6620, *(int*) (loanEvent + 0xac));
 				he_FreeAction(loanEvent);
 				return;
 			}

@@ -57,7 +57,6 @@ char* __cdecl gm_GetEntityTableEntry(char*);
 void __cdecl he_FreeAction(char*);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 int __cdecl gm_GetMsgField(int, int*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x0056ee80 */
 /* ADDRESS: GOLDDE 0x00554e40 */
@@ -303,7 +302,7 @@ label_1bc:
 						if (cnt <= 0) {
 							cnt = 1;
 						}
-						fcn_0064d41a(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + 0x14a79c0));
+						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + 0x14a79c0));
 						strcat(msg, str);
 						cm_SendSellObjekt(*(int*) (i + 2), *(int*) (h + 2), *(unsigned short*) q, cnt, gm_ActiveTownIndex, 0);
 						val = (int) ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);

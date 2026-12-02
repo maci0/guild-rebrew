@@ -1415,3 +1415,39 @@ impl = ""
 
 [specials.d2_CenterWindow]
 impl = ""
+
+[specials.d3_AnimateObjectToTransform]
+impl = ""
+
+[specials.sb_FindOldestUnusedSample]
+impl = ""
+
+[specials.d2_RunAmtChamberMenu]
+impl = ""
+
+[specials.d2_RunGesetzbuchDialog]
+impl = ""
+
+[specials.d3_AlignObjectToTerrain]
+impl = ""
+
+[specials.d3_SampleAverageTerrainHeight]
+impl = ""
+
+[specials.msx_UpdateTracks]
+impl = ""
+
+[specials.io_PollMouseInput]
+impl = ""
+
+[specials.d2_InitProdSettingControls]
+impl = ""
+
+[specials.d2_PopulateProdSettingBars]
+impl = ""
+
+[specials.ai_MatchesBuildingFilter]
+impl = ""
+
+[specials.d3_ComputeObjectWorldBounds]
+impl = ""

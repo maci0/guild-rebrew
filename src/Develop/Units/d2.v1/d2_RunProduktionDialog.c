@@ -35,7 +35,7 @@ int __cdecl d2_CanCloseWindowDuringTutorial(void);
 void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetMsgField(int, int);
-void __cdecl fcn_00657a73(int, int*, int);
+void __cdecl itoa(int, int*, int);
 void __cdecl d2_SetLabelText(int, int*);
 void __cdecl d2_RenderProduktionStockRows(int, int, int, int, int);
 void __cdecl d2_SyncWareProduktionSlotGrid(void*, int);
@@ -409,7 +409,7 @@ after_input:
 					rows--;
 				} while (rows);
 			}
-			fcn_00657a73(count, list, 10);
+			itoa(count, list, 10);
 			d2_SetLabelText(listControl, list);
 			window = saved;
 			*(unsigned int*) ((int) d2_Controls + 0x6c + listControl * 0x2f4) = 1;

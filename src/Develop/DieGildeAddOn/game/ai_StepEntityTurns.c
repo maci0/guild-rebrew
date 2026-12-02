@@ -35,7 +35,7 @@ extern unsigned char gm_ClientModeFlags;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 void __cdecl ai_RepairMeisterObjects(char* e);
 int __cdecl gm_IsLocalSimEntity(AI_STEP_ENTITY* e);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -80,7 +80,7 @@ void __cdecl ai_StepEntityTurns(void)
 			n++;
 		}
 	}
-	fcn_0064d41a(buf, "Player count: %i, Starting with: %i Count: %i Deltatime: %i", n, g_100dc00, n, d);
+	sprintf(buf, "Player count: %i, Starting with: %i Count: %i Deltatime: %i", n, g_100dc00, n, d);
 	idx = g_100dc00;
 	for (k = n; k != 0; k--) {
 		if ((*(unsigned short*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff) {
@@ -108,5 +108,5 @@ void __cdecl ai_StepEntityTurns(void)
 		ai_LastTurnTimestamp.second = 0;
 		(*(float *)&ai_TurnCarryAccumulator) = 0;
 	}
-	fcn_0064d41a(buf, "Next Player: %i", g_100dc00);
+	sprintf(buf, "Next Player: %i", g_100dc00);
 }

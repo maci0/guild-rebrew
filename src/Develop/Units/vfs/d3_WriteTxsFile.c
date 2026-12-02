@@ -9,7 +9,6 @@ typedef struct
 extern struct VFS_DIR* vfs_RootDir;
 
 char* __cdecl d3_AppendVfsAssetPath(char* s, char* sub);
-char* __cdecl fcn_0064d1a0(char* s, int c);
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void __cdecl vfs_WriteInt(void* s, int v);
 void __cdecl vfs_WriteCString(void* s, TXS_TILE_NAME* t);
@@ -33,7 +32,7 @@ void __cdecl d3_WriteTxsFile(char* o)
 		return;
 	}
 	strcpy(buf, p);
-	dot = fcn_0064d1a0(buf, '.');
+	dot = strrchr(buf, '.');
 	if (dot != 0) {
 		*dot = 0;
 	}

@@ -3,7 +3,7 @@ int __cdecl ai_RequestBuyGood(char* e, char* a, char* b);
 void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
 
 #ifdef REBREW_GOLD
-#define fcn_004ab3e0 fcn_004ab2c0
+#define fcn_004ab3e0 ai_RequestBuyGood
 #endif
 
 /* ADDRESS: GOLD 0x0049ee20 */

@@ -1,5 +1,5 @@
 extern char d2_RadioSlots[];
-/* fcn_004bfc70 — release the entry's handle and clear the pair. */
+/* d2_ClearRoutePointSlot — release the entry's handle and clear the pair. */
 
 void __cdecl d2_DestroyElement(int);
 

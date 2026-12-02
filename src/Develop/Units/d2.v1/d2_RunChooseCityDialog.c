@@ -32,7 +32,7 @@ char* __cdecl strcpy(char*, const char*);
 typedef struct { char unknown00[9]; char name[0x100]; char path[0x107]; } CITY_MAP_FILE_SLOT;
 int __cdecl vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
 int __cdecl vfs_Tfopen(char*, char*, int);
-int __cdecl fcn_00521eb0(int, char*);
+int __cdecl d2_InitScreenControls(int, char*);
 void __cdecl CloseVfsStream(int);
 char* __cdecl d3_SpawnCityMapMarker(char*);
 int __cdecl sprintf(char*, const char*, ...);
@@ -52,7 +52,6 @@ void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int)
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d3_FindSceneObjectAtScreenPoint(float, float, int, int);
-int __cdecl fcn_0064f170(char*, char*, int);
 void __cdecl d2_RunChooseOpponentsDialog(int);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl d2_RunChooseIntroMenu(void);
@@ -115,7 +114,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		if (h == 0) {
 			return 0;
 		}
-		if (fcn_00521eb0(h, data.hdr) == 0) {
+		if (d2_InitScreenControls(h, data.hdr) == 0) {
 			CloseVfsStream(h);
 			return 0;
 		}
@@ -178,7 +177,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		} else if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (sv_ClickedObjekt != 0 && fcn_0064f170(sv_ClickedObjekt, (char*) 0x6a418c, 6) == 0) {
+		if (sv_ClickedObjekt != 0 && strncmp(sv_ClickedObjekt, (char*) 0x6a418c, 6) == 0) {
 			sel = sv_ClickedObjekt;
 		}
 		if (sel != prev) {

@@ -5,9 +5,13 @@ extern char* d3_ActiveCamera;
 
 void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
 void __cdecl d3_TransformToObjectSpace(char*, float*, float*);
+#if defined(REBREW_GOLD)
+void __cdecl d3_UpdateObjectLodMesh(void*);
+#endif
 
 /* ADDRESS: GOLDTL 0x00413480 */
 /* ADDRESS: GOLDDE 0x00411a30 */
+/* ADDRESS: GOLD 0x00411d10 */
 int __cdecl d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, float* a4, float* a5)
 {
 	float lo[4];
@@ -23,6 +27,30 @@ int __cdecl d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, flo
 
 	if (*(int*) (obj + 0x218) != 4)
 		return 1;
+#if defined(REBREW_GOLD)
+	d3_UpdateObjectLodMesh(obj);
+	m = *(char**) (obj + 0x1cc);
+	n = *(int*) (m + 8);
+	e = *(char**) m;
+	for (i = 0; i < n; i++, e += 0x50) {
+		if (*(float*) (e + 4) <= a1) {
+			q = *(float**) (e + 0x48);
+			lo[0] = hi[0] = q[0];
+			lo[1] = hi[1] = q[1];
+			lo[2] = hi[2] = q[2];
+			break;
+		}
+	}
+	for (; i < n; i++, e += 0x50) {
+		if (*(float*) (e + 4) <= a1) {
+			q = *(float**) (e + 0x48);
+			for (j = 0; j < 3; j++) {
+				lo[j] = MIN(lo[j], q[j]);
+				hi[j] = MAX(hi[j], q[j]);
+			}
+		}
+	}
+#else
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0)
 		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
 	m = *(char**) (*(char**) (obj + 0x1cc) + 0x318);
@@ -61,6 +89,7 @@ int __cdecl d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, flo
 			n--;
 		} while (n);
 	}
+#endif
 	t[0] = lo[0];
 	t[1] = lo[1];
 	t[2] = lo[2];

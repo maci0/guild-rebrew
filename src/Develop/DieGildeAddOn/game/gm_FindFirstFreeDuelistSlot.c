@@ -1,4 +1,4 @@
-// fcn_004d0cd0: first index holding -1 in the 16-int array, else -1.
+// gm_FindFirstFreeDuelistSlot: first index holding -1 in the 16-int array, else -1.
 
 /* ADDRESS: GOLD 0x004d0cd0 */
 /* ADDRESS: GOLDTL 0x004d1d20 */

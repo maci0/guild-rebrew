@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
-/* Message object handed to fcn_004c5530: 0xf8 bytes, same field layout the
+/* Message object handed to cm_SendCopyEntityData: 0xf8 bytes, same field layout the
  * other packet builders in this unit store into. */
 typedef struct GOLDTL_Msg5c30 {
 	int f0;                     /* 0x00 */
@@ -60,7 +60,6 @@ void __cdecl cm_SendLogAction(char*);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl cm_SendTraceEnd(char*);
-int __cdecl fcn_0065f220(const char*, const char*);
 
 /* ADDRESS: GOLDTL 0x005c30e0 */
 /* ADDRESS: GOLDDE 0x005a5520 */
@@ -109,7 +108,7 @@ void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* buildingEntry)
 		}
 	} else {
 		lc_GetBauplatzPrefix(*(unsigned char*) buildingEntry + 1, (char*) &msg);
-		if (fcn_0065f220((char*) &msg, bp.name) != 0) {
+		if (strcmpi((char*) &msg, bp.name) != 0) {
 			io_FormatTextBuffer(buf, 0x17d8, *(unsigned char*) buildingEntry * 14 + 0x49c);
 			d2_ShowModalMessageBox(buf, 0);
 			return;

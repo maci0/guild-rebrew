@@ -144,13 +144,8 @@ void __cdecl cm_RequestMoveCredits(int, int, int, int);
 int __cdecl gm_ConvertUnitsToAmount(int, int);
 void __cdecl ls_LoadNetworkGame(void*);
 void __cdecl ls_StartNetworkGame(void*);
-int __cdecl fcn_0064d41a(char*, const char*, ...);
-void* __cdecl fcn_0064e2f9(char*, const char*);
-int __cdecl fcn_0064e48f(void*, int, int);
+void* __cdecl _wfopen(char*, const char*);
 int __cdecl fcn_0064e30c(void*);
-void __cdecl fcn_0064ebe4(void*, int, int, void*);
-void __cdecl fcn_0064ed28(void*, int, int, void*);
-void __cdecl fcn_0064e1fd(void*);
 void* __cdecl m_alloc(int, const char*);
 void __cdecl m_FreeTracked(void*);
 void __cdecl ls_LoadSavePreview(char*);
@@ -315,7 +310,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 	d2_SetProgressPercent(0, 10);
 	if (gm_ClientModeFlags & 0x41) {
 		if (!(gm_ClientModeFlags & 4)) {
-			fcn_0064d41a(name, g_6a44e8, g_6a3778, g_7e1d00);
+			sprintf(name, g_6a44e8, g_6a3778, g_7e1d00);
 			if (ls_LoadSavegame(name, 2) == 0) {
 				main_ShutdownEngine();
 				return;
@@ -526,27 +521,27 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		    (g_774954 == 0) && (!(gm_ClientModeFlags & 0x80))) {
 			ls_SaveSlotIndex = 0;
 			if (!(gm_ClientModeFlags & 4)) {
-				fcn_0064d41a(name, g_6a44c8, g_6a3448);
-				fp = (void*) fcn_0064e2f9(name, g_6750e8);
+				sprintf(name, g_6a44c8, g_6a3448);
+				fp = (void*) _wfopen(name, g_6750e8);
 				if (fp != 0) {
-					fcn_0064d41a(path, g_6a44a8, g_6a3448);
-					fcn_0064e48f(fp, 0, 2);
+					sprintf(path, g_6a44a8, g_6a3448);
+					fseek(fp, 0, 2);
 					n = fcn_0064e30c(fp);
-					fcn_0064e48f(fp, 0, 0);
+					fseek(fp, 0, 0);
 					base = m_alloc(n, g_67d940);
-					c = fcn_0064e2f9(path, g_6790b0);
+					c = _wfopen(path, g_6790b0);
 					if (base != 0) {
 						if (c != 0) {
-							fcn_0064ebe4(base, n, 1, fp);
-							fcn_0064ed28(base, n, 1,
+							fread(base, n, 1, fp);
+							fwrite(base, n, 1,
 							    (void*) c);
-							fcn_0064e1fd((void*) c);
+							fclose((void*) c);
 						}
 						m_FreeTracked(base);
 					}
-					fcn_0064e1fd(fp);
+					fclose(fp);
 				}
-				fcn_0064d41a(name, g_6a4498, g_6a3778);
+				sprintf(name, g_6a4498, g_6a3778);
 				ls_LoadSavePreview(name);
 				ls_SaveGame(g_6a4470, g_6a448c, 1);
 			} else {

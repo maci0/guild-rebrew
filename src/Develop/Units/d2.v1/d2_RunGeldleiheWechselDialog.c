@@ -51,7 +51,6 @@ void __cdecl d2_ClearSelectedControl(void);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 int __cdecl d2_CountActiveListRows(ListRow*);
 void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl fcn_00657a73(int, void*, int);
 void __cdecl d2_SetLabelText(int, void*);
 void __cdecl d2_ScrollWindow(int, int, int);
 void __cdecl d2_RunWechselGebuehrenDialog(char*);
@@ -183,7 +182,7 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 			d2_SetSlotVisibility(w1, 1);
 			d2_SetSlotVisibility(w0, 1);
 			d2_SetSlotVisibility(cb, 1);
-			fcn_00657a73(sel1, text, 0xa);
+			itoa(sel1, text, 0xa);
 			d2_SetLabelText(cb, text);
 		}
 		if (sel2 <= 4) {
@@ -194,7 +193,7 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 			d2_SetSlotVisibility(w2, 1);
 			d2_SetSlotVisibility(w3, 1);
 			d2_SetSlotVisibility(label2, 1);
-			fcn_00657a73(sel2, text, 0xa);
+			itoa(sel2, text, 0xa);
 			d2_SetLabelText(label2, text);
 		}
 		if (d2_DialogButtonAction == 3 || d2_DialogButtonAction == 4) {

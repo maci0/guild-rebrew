@@ -13,7 +13,7 @@ void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl gm_ApplyRandomDisease(char* slot, int a, int b);
 int __cdecl gm_HasActiveSpecialObject(char* slot, int mode);
 double __cdecl gm_RandomFloat01(void);
-int __cdecl fcn_00503fe0(int a, int b, int c);
+int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 
 /* Handles the two result kinds of a diebesgilde spionage dialog: report the
@@ -71,7 +71,7 @@ int __cdecl gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		}
 		return 1;
 	}
-	esi = (char*) fcn_00503fe0(1, 1, *(int*) (action + 4));
+	esi = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 4));
 	if (esi == 0 || *(short*) (esi + 0x27) == 0) {
 		return 0;
 	}

@@ -1,5 +1,5 @@
 
-// fcn_004ce270 — a[0x16c/4] != b[0x16c/4].
+// gm_EntitiesDifferByOwnerPtr — a[0x16c/4] != b[0x16c/4].
 
 /* ADDRESS: GOLDTL 0x004cf0f0 */
 /* ADDRESS: GOLDDE 0x004bc5d0 */

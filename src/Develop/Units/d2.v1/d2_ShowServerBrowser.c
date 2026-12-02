@@ -48,7 +48,7 @@ int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_ClearRadioGroup(int);
 int* __cdecl d2_CreateRadioGroup(int);
 int __cdecl vfs_Tfopen(char*, int, int);
-int __cdecl fcn_00521eb0(int, char*);
+int __cdecl d2_InitScreenControls(int, char*);
 int __cdecl CloseVfsStream(int);
 int __cdecl __strupr(char*);
 int __cdecl sprintf(char*, const char*, ...);
@@ -167,7 +167,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 							v32 = vfs_Tfopen(path, 0x6750e8, vfs_RootDir);
 							if (v32 != 0) {
 								v4 = 1;
-								fcn_00521eb0(v32, header1);
+								d2_InitScreenControls(v32, header1);
 								v12 = 0;
 								if ((int) ((*(unsigned int*) (header1 + 0x31)) & 0xff) > 0) {
 									do {
@@ -297,7 +297,7 @@ label_539d27:
 
 							v32 = vfs_Tfopen(savePath, 0x6750e8, vfs_RootDir);
 							if (v32 != 0) {
-								fcn_00521eb0(v32, (char*) ((int*) header2));
+								d2_InitScreenControls(v32, (char*) ((int*) header2));
 								CloseVfsStream(v32);
 							}
 							memset((void*) 0x9bada0, 0, 0x30);

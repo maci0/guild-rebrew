@@ -1,4 +1,4 @@
 /* ADDRESS: GOLDTL 0x004e4720 */
-void __cdecl fcn_004e4720(void)
+void __cdecl d3_FinalizeLodDebugInfoNoop(void)
 {
 }

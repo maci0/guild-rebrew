@@ -1,7 +1,7 @@
 extern char gm_EntitySlotTable[];
 extern char g_699364[];
 extern char nt_ClientSocket[];
-int __cdecl fcn_0064d3f8(void);
+int __cdecl rand(void);
 int __cdecl srv_SeedRandom(int);
 int __cdecl ahm_ExAllocAlchemist(int *);
 
@@ -19,7 +19,7 @@ int __cdecl cm_ClientExAllocAlchemist(int *p, unsigned char *out)
     if (*(int *) &nt_ClientSocket != -1) {
         *(int *) &g_699364 = p[5];
     } else {
-        p[4] = fcn_0064d3f8();
+        p[4] = rand();
     }
     srv_SeedRandom(p[4]);
     v = ahm_ExAllocAlchemist(&p[4]);

@@ -24,8 +24,6 @@ extern BoxRec* g_10058e4;
 extern int d3_ActiveScene;
 
 int __cdecl _strnicmp(const char* a, const char* b, int n);
-int __cdecl fcn_0065f220(const char* a, const char* b);
-void* __cdecl fcn_0064fde9(void* p, int size);
 void __cdecl d3_VisitSceneObjects(int, int, int, int (__cdecl*)(), Query*);
 int __cdecl d3_CollectMatchingSceneObjects(char* name, int* list);
 char* __cdecl d3_SpawnObject(int kind, char* name);
@@ -58,7 +56,7 @@ void __cdecl d3_PlaceBuildingProxyBoxes(char* name)
 	o = q.list[0];
 	if (_strnicmp(name, "bk_", 3) == 0 || _strnicmp(name, "!bk_", 4) == 0) {
 		for (i = 0; i < g_10058e0; i++) {
-			if (fcn_0065f220(name, g_10058e4[i].name) == 0) {
+			if (strcmpi(name, g_10058e4[i].name) == 0) {
 				break;
 			}
 		}
@@ -66,7 +64,7 @@ void __cdecl d3_PlaceBuildingProxyBoxes(char* name)
 			m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 			m[0] = m[5] = m[10] = m[15] = 1.0f;
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), m);
-			g_10058e4 = fcn_0064fde9(g_10058e4, (g_10058e0 + 1) * sizeof(BoxRec));
+			g_10058e4 = realloc(g_10058e4, (g_10058e0 + 1) * sizeof(BoxRec));
 			strcpy(g_10058e4[g_10058e0].name, name);
 			g_10058e4[g_10058e0].lo[0] = v->p[0];
 			g_10058e4[g_10058e0].lo[1] = v->p[1];

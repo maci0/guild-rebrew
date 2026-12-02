@@ -40,11 +40,8 @@ void __cdecl d2_ClearAnimationSlot(int handle);
 int __cdecl gm_GetEntityUiFlags(int a0, char* a1, unsigned short* a2, int a3);
 char* __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl fcn_0065f220(char* a, char* b);
 int __cdecl gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
-int __cdecl fcn_0064f170(char* a, char* b, unsigned int n);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x0052fde0 */
 /* ADDRESS: GOLDDE 0x00518760 */
@@ -126,10 +123,10 @@ void __cdecl sv_UpdateSceneHover(void)
 			v = (unsigned int) *(unsigned short*) sv_HoveredObjekt;
 			c = g_item_def_table[v * 0x41];
 			if (!((c != 6 && c != 2) || !(g_7746dc & 0x4000))) {
-				fcn_0064d41a(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) 0x14a552c);
+				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) 0x14a552c);
 				d2_CursorStateId = 0xb;
 			} else {
-				fcn_0064d41a(d2_HoverTextBuffer, (char*) 0x679060, d2_ObjektNameTable[v * 2]);
+				sprintf(d2_HoverTextBuffer, (char*) 0x679060, d2_ObjektNameTable[v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -140,7 +137,7 @@ void __cdecl sv_UpdateSceneHover(void)
 		g_7746dc = gm_GetEntityUiFlags((int) gm_LocalPlayerSlot, sv_HoveredBuilding, 0, 0);
 		if (sv_HoveredBuilding && !(sv_HoveredBuilding[0x5a] & 1)) {
 			if (sv_HoveredBuilding[5]) {
-				fcn_0064d41a(d2_HoverTextBuffer, s_6a2308, *(unsigned int*) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) g_14a6558), sv_HoveredBuilding + 5);
+				sprintf(d2_HoverTextBuffer, s_6a2308, *(unsigned int*) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) g_14a6558), sv_HoveredBuilding + 5);
 				g_7746e0 = g_7746dc;
 				target = sv_HoveredBuilding;
 			} else {
@@ -173,7 +170,7 @@ void __cdecl sv_UpdateSceneHover(void)
 	}
 	target = d2_InteriorBuilding;
 	if ((d2_InteriorBuilding || (target = d2_VisitedBuilding, d2_VisitedBuilding)) && cur) {
-		if (!fcn_0064f170(cur, s_6a300c, 0xd)) {
+		if (!strncmp(cur, s_6a300c, 0xd)) {
 			field = d2_HoveredSceneObject + 0x10;
 			strcpy(key, field);
 			if (d2_InteriorBuilding) {
@@ -186,7 +183,7 @@ void __cdecl sv_UpdateSceneHover(void)
 			rec = (unsigned short*) gm_QueryEntities(v, 1, 4, n);
 			while (rec) {
 				name = g_item_def_table + *(unsigned short*) rec * 0x41;
-				if (!fcn_0065f220(key, name + 1)) {
+				if (!strcmpi(key, name + 1)) {
 					sv_HoveredInteriorItem = rec;
 					break;
 				}
@@ -215,7 +212,7 @@ void __cdecl sv_UpdateSceneHover(void)
 						v = d2_ObjektNameTable[*sv_HoveredInteriorItem * 2];
 						text = *(char**) 0x14a552c;
 					}
-					fcn_0064d41a(d2_HoverTextBuffer, s_68b3f8, v, text);
+					sprintf(d2_HoverTextBuffer, s_68b3f8, v, text);
 				} else {
 					sv_HoveredInteriorItem = 0;
 				}
@@ -227,7 +224,7 @@ void __cdecl sv_UpdateSceneHover(void)
 		if (g_7746dc & 1) {
 			d2_CursorStateId = 0xb;
 			if (target[5]) {
-				fcn_0064d41a(d2_HoverTextBuffer, s_6a2ff8, *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558), target + 5, *(char**) 0x14a552c);
+				sprintf(d2_HoverTextBuffer, s_6a2ff8, *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558), target + 5, *(char**) 0x14a552c);
 				cur = d2_HoveredSceneObject;
 				goto done;
 			}
@@ -251,7 +248,7 @@ void __cdecl sv_UpdateSceneHover(void)
 			v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
 			name = s_6a2308;
 		}
-		fcn_0064d41a(d2_HoverTextBuffer, name, v, text);
+		sprintf(d2_HoverTextBuffer, name, v, text);
 		cur = d2_HoveredSceneObject;
 	} else {
 		field = (char*) 0x7e46c0;

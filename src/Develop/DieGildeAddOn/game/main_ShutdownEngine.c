@@ -3,7 +3,7 @@ extern char g_774974[];
 void __cdecl main_ShutdownGameModules(void);
 void __cdecl main_ShutdownSubsystems(void);
 void __cdecl main_ShutdownClientSubsystems(void);
-void __cdecl fcn_00538140(void);
+void __cdecl main_DestroyGameWindow(void);
 void __cdecl main_SetScreensaverActive(int v);
 
 /* ADDRESS: GOLDTL 0x00538220 */
@@ -13,7 +13,7 @@ void __cdecl main_ShutdownEngine(void)
 	main_ShutdownGameModules();
 	main_ShutdownSubsystems();
 	main_ShutdownClientSubsystems();
-	fcn_00538140();
+	main_DestroyGameWindow();
 	if (*(int*) &g_7e246c != 0)
 		return;
 	if (*(int*) &g_774974 == 0)

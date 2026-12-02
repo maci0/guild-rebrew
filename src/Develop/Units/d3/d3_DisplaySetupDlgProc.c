@@ -19,8 +19,8 @@ int __cdecl d3_GetFormatBpp(int a1, int a2);
 char* __cdecl d3_FormatGuid(Guid* g, char* out);
 char* __cdecl d3_FormatDisplayMode(int* v, char* buf);
 void __cdecl io_WriteRegistryString(int a1, int a2, char* a3);
-void __cdecl fcn_00411340(int a);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
+void __cdecl io_CloseRegistryKey(int a);
+int __cdecl sprintf(char* buf, char* fmt, ...);
 
 /* Dialog procedure for the spionage message box: WM_INITDIALOG fills the
  * entries of the 0x508-stride table, WM_COMMAND rebuilds the selected row,
@@ -52,7 +52,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 			for (i = 0; i < *(unsigned int*) (rows + 0x500); i++) {
 				row = (char*) (*(int*) (rows + 0x504) + i * 0x10);
 				v = d3_GetFormatBpp(*(int*) (row + 0xc), (int) d3_GetFormatName(*(int*) (row + 0xc)));
-				fcn_0064d41a(text, (char*) 0x677820, *(int*) row, *(int*) (row + 4), v);
+				sprintf(text, (char*) 0x677820, *(int*) row, *(int*) (row + 4), v);
 				v = (int) SendMessageA(*(HWND*) 0x6b5dd4, 0x143, 0, (LPARAM) text);
 				SendMessageA(*(HWND*) 0x6b5dd4, 0x151, v,
 				    *(int*) (rows + 0x504) + i * 0x10);
@@ -78,7 +78,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 		SendMessageA(*(HWND*) 0x6b5dd8, 0x14b, 0, 0);
 		for (i = 0; i < *(unsigned int*) 0x6b5de8; i++) {
 			row = (char*) (*(char**) 0x6b5dd0 + i * 0x508);
-			fcn_0064d41a(text, (char*) 0x67780c, row + 0x200, row,
+			sprintf(text, (char*) 0x67780c, row + 0x200, row,
 			    *(unsigned short*) (row + 0x406), *(unsigned short*) (row + 0x404),
 			    *(unsigned short*) (row + 0x402), *(unsigned short*) (row + 0x400));
 			v = (int) SendMessageA(*(HWND*) 0x6b5dd8, 0x143, 0, (LPARAM) text);
@@ -116,7 +116,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 					}
 				}
 			}
-			fcn_00411340(h);
+			io_CloseRegistryKey(h);
 		}
 		while (ShowCursor(0) > 0) {
 		}

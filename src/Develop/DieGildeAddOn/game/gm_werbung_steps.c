@@ -9,7 +9,7 @@ int __cdecl gm_CheckPrivilege(int, char*, int);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-/* fcn_00505e30: float of short [0x7f4caa + (a&0xffff)*540]. */
+/* gm_GetEntityAge: float of short [0x7f4caa + (a&0xffff)*540]. */
 /* ADDRESS: GOLDTL 0x00508e80 */
 /* ADDRESS: GOLDDE 0x004f4000 */
 float __cdecl gm_GetEntityAge(int a)

@@ -41,3 +41,103 @@ char __cdecl d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, voi
 fail_1:
 	return 1;
 }
+
+#include <math.h>
+
+/* ADDRESS: GOLD 0x00438f60 */
+void __cdecl d3_ProjectObjectVertices(char* object)
+{
+    char* mesh;
+    char* vertex;
+    char* face;
+    char* a;
+    char* b;
+    char* c;
+    unsigned int count;
+    unsigned int i;
+    unsigned int color;
+    unsigned char flags;
+    double inverse;
+    double fog;
+
+    mesh = *(char**)(object + 0x1cc);
+    count = *(unsigned int*)(mesh + 8);
+    if (*(unsigned char*)0x633450) {
+        if (*(unsigned char*)0x6334a4) {
+            vertex = *(char**)mesh;
+            for (i = count; i != 0; --i, vertex += 0x50) {
+                if (*(signed char*)(vertex + 0x4c) < 0) {
+                    inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
+                    *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
+                    *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
+                    *(int*)(vertex + 0x40) = *(int*)(vertex + 0x44);
+                    *(float*)(vertex + 0x1c) = inverse;
+                    *(float*)0xfc294c = *(float*)vertex * *(float*)vertex
+                        + *(float*)(vertex + 4) * *(float*)(vertex + 4) + *(float*)(vertex + 8) * *(float*)(vertex + 8);
+                    if (*(float*)0xfc294c > *(float*)0xfc5330) {
+                        fog = (sqrt(*(float*)0xfc294c) - *(float*)0xfc300c) * *(float*)0xfc2948;
+                        if (*(double*)0x5eb978 < fog)
+                            fog = *(double*)0x5eb978;
+                        fog = *(double*)0x5eb978 - fog;
+                    } else {
+                        fog = *(double*)0x5eb978;
+                    }
+                    *(unsigned char*)(vertex + 0x4f) = (unsigned char)(int)fog;
+                }
+            }
+        } else {
+            vertex = *(char**)mesh;
+            for (i = count; i != 0; --i, vertex += 0x50) {
+                if (*(signed char*)(vertex + 0x4c) < 0) {
+                    inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
+                    *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
+                    *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
+                    *(int*)(vertex + 0x40) = *(int*)(vertex + 0x44);
+                    *(float*)(vertex + 0x1c) = inverse;
+                }
+            }
+        }
+        if (*(int*)(object + 0x218) >= 5) {
+            if (*(int*)(object + 0x218) == 8)
+                color = 0x1f1fff;
+            else
+                color = ((unsigned int)(unsigned char)(int)*(float*)(object + 0x5c) << 16)
+                    | ((unsigned int)(unsigned char)(int)*(float*)(object + 0x60) << 8)
+                    | (unsigned char)(int)*(float*)(object + 0x64);
+            vertex = **(char***)(object + 0x1cc);
+            for (i = count; i != 0; --i, vertex += 0x50)
+                *(unsigned int*)(vertex + 0x40) = color;
+        }
+    } else {
+        vertex = *(char**)mesh;
+        for (i = count; i != 0; --i, vertex += 0x50) {
+            if (*(signed char*)(vertex + 0x4c) < 0) {
+                inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
+                vertex[0x42] = (unsigned char)vertex[0x46] >> 2;
+                *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
+                *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
+                *(float*)(vertex + 0x1c) = inverse;
+            }
+        }
+    }
+    mesh = *(char**)(object + 0x1cc);
+    face = *(char**)(mesh + 4);
+    for (i = *(unsigned int*)(mesh + 0xc); i != 0; --i, face += 0x28) {
+        flags = (unsigned char)face[0x24];
+        if ((signed char)flags < 0) {
+            a = *(char**)face;
+            b = *(char**)(face + 4);
+            c = *(char**)(face + 8);
+            if (flags & 0x10) {
+                flags |= 0x40;
+            } else {
+                if (!((*(float*)(a + 0x10) - *(float*)(c + 0x10)) * (*(float*)(a + 0x14) - *(float*)(b + 0x14))
+                    > (*(float*)(a + 0x10) - *(float*)(b + 0x10)) * (*(float*)(a + 0x14) - *(float*)(c + 0x14)))
+                    || (face[0x26] & 4))
+                    continue;
+                flags &= 0x7f;
+            }
+            face[0x24] = flags;
+        }
+    }
+}

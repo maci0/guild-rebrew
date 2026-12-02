@@ -19,7 +19,7 @@ extern int __cdecl d2_DestroyForm(void*);
 extern int __cdecl d2_GetControlValue(void*);
 extern int __cdecl d2_GetWindowListItem(void*, int, int);
 extern int __cdecl d2_CreateGuiWindow(void*, char*);
-extern int __cdecl fcn_004727a0(void*, int);
+extern int __cdecl d2_SetForm(void*, int);
 extern int __cdecl d2_SetBackdropResource(int);
 extern int __cdecl d2_ClearBackdropResource(void);
 extern int __cdecl d2_ResetTextLog(void);
@@ -35,8 +35,8 @@ extern int __cdecl cm_SendSyncStamp0x5f(void*);
 extern int __cdecl cm_SendUpdateSceneEntry(void*);
 extern int __cdecl cm_GetCommandStatus(int);
 extern int __cdecl gm_GetRangeStatId(int, int);
-extern int __cdecl fcn_00507b00(int);
-extern int __cdecl fcn_0051af00(char*, int);
+extern int __cdecl gm_MapEntityStatRange(int);
+extern int __cdecl io_FormatTextBuffer(char*, int);
 extern int __cdecl d2_ShowModalMessageBox(char*, int);
 extern int __cdecl cm_StepCommandQueue(void);
 extern int __cdecl main_RunFrameLoop(void*, int);
@@ -49,7 +49,6 @@ extern int __cdecl d3_FlushLoadAndPreloadQueue(void);
 extern int __cdecl d2_RunPlayerEditorDialog(int, int);
 extern int __cdecl d2_ChooseProfession(int);
 extern int __cdecl d2_RefreshNetLobbyChatLog(void);
-extern int __cdecl fcn_0064d41a(char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDE 0x005783a0 */
@@ -110,7 +109,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 	*(unsigned char*)0x779c70 = (unsigned char)GetPrivateProfileIntA((char*)0x6a1e4c, (char*)0x6a3ffc, 0, (char*)0x7e22c0);
 	*(unsigned char*)0x779c71 = (unsigned char)GetPrivateProfileIntA((char*)0x6a1e4c, (char*)0x6a3ff4, 0, (char*)0x7e22c0);
 	*(unsigned char*)0x779c6b = (unsigned char)GetPrivateProfileIntA((char*)0x6a1e4c, (char*)0x6a9bb0, 0, (char*)0x7e22c0);
-	d = fcn_00507b00(*(unsigned char*)0x779c6b);
+	d = gm_MapEntityStatRange(*(unsigned char*)0x779c6b);
 	*(unsigned char*)0x779c6b = (unsigned char)gm_GetRangeStatId(d, 1);
 
 	*(unsigned char*)0x7e23e2 = 0x10;
@@ -136,7 +135,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 	while (cm_GetCommandStatus(d) == 0)
 		cm_StepCommandQueue();
 	if (cm_GetCommandStatus(d) == 2) {
-		fcn_0051af00(v11, 0x88);
+		io_FormatTextBuffer(v11, 0x88);
 		d2_ShowModalMessageBox(v11, 0x100);
 		return -1;
 	}
@@ -171,7 +170,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 	d3_FlushLoadAndPreloadQueue();
 	d2_DrawNetLobbyPlayerInfo();
 	d2_PopulateNetLobbyPlayerList();
-	fcn_004727a0(d2_NetLobbyForm, 1);
+	d2_SetForm(d2_NetLobbyForm, 1);
 	h = (void*)d2_GetWindowListItem(d2_NetLobbyForm, 0, 0);
 	d2_SetBildArgument(h, 0x40);
 	flag = 0;
@@ -307,13 +306,13 @@ int __cdecl d2_RunNetLobbySetup(void)
 	strcpy((char*)0x7e23ea, (char*)(d2_LobbyLocalPlayerEntry + 0x12));
 	WritePrivateProfileStringA((char*)0x6a1e4c, (char*)0x6a1e54, (char*)0x7e23ea, (char*)0x7e22c0);
 	WritePrivateProfileStringA((char*)0x6a1e4c, (char*)0x6a1e3c, (char*)0x7e240a, (char*)0x7e22c0);
-	fcn_0064d41a(profileText, (char*)0x6a81d8, *(int*)0x7e23e4);
+	sprintf(profileText, (char*)0x6a81d8, *(int*)0x7e23e4);
 	WritePrivateProfileStringA((char*)0x6a1e4c, (char*)0x6a4008, profileText, (char*)0x7e22c0);
-	fcn_0064d41a(profileText, (char*)0x6a81d8, *(int*)0x7e23e8 & 0xff);
+	sprintf(profileText, (char*)0x6a81d8, *(int*)0x7e23e8 & 0xff);
 	WritePrivateProfileStringA((char*)0x6a1e4c, (char*)0x6a3ffc, profileText, (char*)0x7e22c0);
-	fcn_0064d41a(profileText, (char*)0x6a81d8, *(int*)0x7e23e8 >> 8 & 0xff);
+	sprintf(profileText, (char*)0x6a81d8, *(int*)0x7e23e8 >> 8 & 0xff);
 	WritePrivateProfileStringA((char*)0x6a1e4c, (char*)0x6a3ff4, profileText, (char*)0x7e22c0);
-	fcn_0064d41a(profileText, (char*)0x6a81d8, *(unsigned char*)0x7e23e3);
+	sprintf(profileText, (char*)0x6a81d8, *(unsigned char*)0x7e23e3);
 	WritePrivateProfileStringA((char*)0x6a1e4c, (char*)0x6a9bb0, profileText, (char*)0x7e22c0);
 	d2_ClearBackdropResource();
 	return ret;

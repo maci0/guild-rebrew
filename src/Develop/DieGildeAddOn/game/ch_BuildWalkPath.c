@@ -2,7 +2,6 @@ extern char g_14cfc20[];
 extern char g_675ad8[];
 #include <string.h>
 
-extern int __cdecl fcn_0064d41a(char* buf, const char* fmt, ...);
 extern int __cdecl d3_RemoveObjectAnimation();
 extern int __cdecl d3_ReleaseAnim();
 extern int __cdecl d3_FindAnimByName();
@@ -61,7 +60,7 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 
 	obj = *(int*) (rec + 0x14);
 	if (*(int*) (obj + 0x7c) != 0) {
-		fcn_0064d41a(buf, "morph_%i", obj);
+		sprintf(buf, "morph_%i", obj);
 		d3_RemoveObjectAnimation(*(int*) (*(int*) (obj + 0x34) + 0x1ec) + 0xf4, buf);
 		r = d3_FindAnimByName(buf);
 		d3_ReleaseAnim(r, 1);

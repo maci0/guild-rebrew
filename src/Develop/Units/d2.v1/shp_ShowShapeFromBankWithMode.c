@@ -1,4 +1,4 @@
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 int __cdecl d2_BlitShape(int a1, int a2, int a3, char* a4);
 
 /* ADDRESS: GOLDTL 0x00479e40 */
@@ -12,7 +12,7 @@ int __cdecl shp_ShowShapeFromBankWithMode(void* a1, void* a2, int a3, char* reco
 		return 0;
 	}
 	if (entryIndex > *(unsigned short*) (record + 0x2a)) {
-		fcn_0064d41a(buf, (char*) 0x67da68, record + 0xa);
+		sprintf(buf, (char*) 0x67da68, record + 0xa);
 		return 0;
 	}
 	entry = record + *(int*) (record + entryIndex * 4 + 0x45);

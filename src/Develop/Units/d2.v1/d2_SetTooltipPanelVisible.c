@@ -1,5 +1,5 @@
 
-// fcn_0053dd30 — if([0x62571c]!=-1) fcn_00475580([0x6faa60], a).
+// d2_SetTooltipPanelVisible — if([0x62571c]!=-1) d2_SetFormVisibility([0x6faa60], a).
 
 int __cdecl d2_SetFormVisibility(int, int);
 

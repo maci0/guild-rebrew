@@ -19,7 +19,7 @@ int __cdecl cm_GetCommandStatus();
 int __cdecl cm_RequestMoveCredits();
 int __cdecl cm_SendCopyEntityData();
 int __cdecl gm_QueryEntities();
-int __cdecl fcn_00509570();
+int __cdecl gm_GetEntityTableEntry();
 int __cdecl gm_SumQueryEntryValues();
 int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer();
@@ -205,7 +205,7 @@ label_5be43c:
               v12 = cm_GetCommandStatus(v11);
             }
             if (cm_GetCommandStatus(v11) == 1) {
-              v12 = fcn_00509570((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 8000;
               if (!v6) {
@@ -246,7 +246,7 @@ label_5be43c:
               v12 = cm_GetCommandStatus(v11);
             }
             if (cm_GetCommandStatus(v11) == 1) {
-              v12 = fcn_00509570((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 8000;
               if (v3) // branch-flip
@@ -292,7 +292,7 @@ label_5be970:
               v12 = cm_GetCommandStatus(v11);
             }
             if (cm_GetCommandStatus(v11) == 1) {
-              v12 = fcn_00509570((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 0x3200;
               if (!v7) {

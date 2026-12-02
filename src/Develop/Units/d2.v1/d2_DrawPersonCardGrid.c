@@ -25,7 +25,7 @@ int __cdecl d2_ShowCenteredText();
 int __cdecl d2_AddWindowValueGauge();
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int __cdecl d2_SetElementEnabled();
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, int, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005c99a0 */
 /* ADDRESS: GOLDDE 0x005ab430 */

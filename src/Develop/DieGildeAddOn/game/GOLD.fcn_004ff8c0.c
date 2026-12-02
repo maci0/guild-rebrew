@@ -4,7 +4,7 @@
 extern float gm_CityPopulation;
 
 /* ADDRESS: GOLD 0x004ff8c0 */
-int __cdecl fcn_004ff8c0(int a, int b)
+int __cdecl gm_CalcMarketPopulationDemand(int a, int b)
 {
 	unsigned short w;
 	OBJECT_PROTOTYPE* o;

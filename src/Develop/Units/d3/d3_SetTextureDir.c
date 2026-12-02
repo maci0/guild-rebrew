@@ -1,5 +1,5 @@
 
-// fcn_0045fb20 — *(void**)0xfb91b8 = fcn_0042f7e0(a, [0x6333fc]).
+// d3_SetTextureDir — *(void**)0xfb91b8 = vfs_FindPathNode(a, [0x6333fc]).
 
 int __cdecl vfs_FindPathNode(int, int);
 

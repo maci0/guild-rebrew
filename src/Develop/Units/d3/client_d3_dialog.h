@@ -12,6 +12,6 @@ extern int DialogArgument5;
 extern int DialogArgument1;
 
 BOOL __stdcall dd_SelectDeviceDialogProc(HWND a1, UINT a2, WPARAM a3, LPARAM a4);
-void __cdecl fcn_0041cf60(int a, int unused, HWND owner, char flag, int context);
+void __cdecl dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context);
 
 #endif

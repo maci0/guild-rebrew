@@ -32,7 +32,7 @@ typedef struct {
 	int flags;			/* +0x38 */
 } Res483f20;
 
-/* Start request handed to fcn_00487f90. */
+/* Start request handed to ai_DispatchMeisterAction. */
 typedef struct {
 	int kind;			/* +0x00 */
 	int ent;			/* +0x04 */
@@ -77,7 +77,7 @@ int __cdecl wsprintfA(char*, char*, ...);
 #define type_entry(id) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(id)]))
 #define slot_at(id) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(id)])
 
-/* Runs the start preconditions and returns fcn_00486640's answer. */
+/* Runs the start preconditions and returns ai_CanProduceGood's answer. */
 static __inline int can_start(AI_MASTER_ENTITY* e, void* rec, PRODUCTION_GOODS_RECORD* p, int human)
 {
 	char* type;

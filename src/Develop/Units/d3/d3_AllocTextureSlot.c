@@ -1,4 +1,4 @@
-/* GOLD twin of GOLDTL fcn_0045c290: the texture slot is 0x80 bytes here,
+/* GOLD twin of GOLDTL d3_AllocTextureSlot: the texture slot is 0x80 bytes here,
  * 0x70 in GOLDTL. */
 
 /* SIZE 0x4 */

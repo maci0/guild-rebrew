@@ -2,7 +2,7 @@ extern double dbl_5_0;
 extern double dbl_5_0;
 extern float flt_100_0;
 extern float flt_100_0;
-/* Owned (both targets) by src/GOLDTL.fcn_004b6f00.c. */
+/* Owned (both targets) by src/GOLDTL.gm_HandleEntityMsg08.c. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>

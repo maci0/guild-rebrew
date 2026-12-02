@@ -4,13 +4,13 @@ extern char* evt_CurrentScript;
 #define g_6b7e98 evt_CurrentScript
 #define g_676b0c (*(char*) 0x5f2a8c)
 #define g_662a2c (*(float*) 0x5eb90c)
-#define fcn_0041dd90 m_is_tracked
+#define m_is_tracked m_is_tracked
 #define EMITTER_ACCELERATION_OFFSET 0x90
 #else
 extern char g_6b7e98[];
 extern char g_676b0c[];
 extern char g_662a2c[];
-int __cdecl fcn_0041dd90(void*);
+int __cdecl m_is_tracked(void*);
 #define EMITTER_ACCELERATION_OFFSET 0x98
 #endif
 void __cdecl evt_LogScriptError(void*, int, char*);
@@ -25,7 +25,7 @@ int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
     float scaledY, scaledZ, scaledX;
 
     p = (char*) *emitter;
-    if (!fcn_0041dd90(p)) {
+    if (!m_is_tracked(p)) {
         evt_LogScriptError(*(void**) &g_6b7e98,
             *(int*) ((char*) *(void**) &g_6b7e98 + 0x118),
             (char*) &g_676b0c);

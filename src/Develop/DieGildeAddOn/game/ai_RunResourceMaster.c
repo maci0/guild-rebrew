@@ -62,7 +62,7 @@ typedef struct ItemDef {
 	char pad38[9];
 } ItemDef;
 
-/* Scheduler state handed to fcn_00487f90. */
+/* Scheduler state handed to ai_DispatchMeisterAction. */
 typedef struct Msg {
 	int kind;             /* 0x00 */
 	char* self;           /* 0x04 */

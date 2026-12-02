@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0041d1c0 */
-int __stdcall fcn_0041d1c0(int obj, int key)
+int __stdcall dd_CollectSupportedDisplayModes(int obj, int key)
 {
 	if ((*(unsigned char *)(obj + 0x4c) & 0x40) != 0) {
 		if (*(int *)(obj + 0x54) == key) {

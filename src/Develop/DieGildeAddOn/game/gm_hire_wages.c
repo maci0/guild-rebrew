@@ -57,7 +57,7 @@ extern unsigned char* lpGebaeudePROT;
 float __cdecl gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
 
 
-/* Lives in this file because it must see fcn_00507910 above it: msvc6 then
+/* Lives in this file because it must see gm_MapBuildingCatToGuildSlot above it: msvc6 then
  * knows the callee leaves edx alone and keeps k there across the call. */
 /* ADDRESS: GOLD 0x0050cd40 */
 /* ADDRESS: GOLDTL 0x005101e0 */

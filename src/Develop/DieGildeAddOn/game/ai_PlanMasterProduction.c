@@ -18,7 +18,7 @@ int __cdecl gm_RandomMod(unsigned short);
 int __cdecl hp_PickWeightedProdItem(int);
 int __cdecl gm_FindCityItemHolder(int);
 int __cdecl gm_eval_SlotVoll(int, int, int);
-void __cdecl fcn_0064d41a(char *, char *, ...);
+void __cdecl sprintf(char *, char *, ...);
 void __cdecl ai_RequestProductionGoods(int);
 void __cdecl ai_PlanResourceRestock(int, int);
 void __cdecl ai_CancelBlockedActions(int, int);
@@ -148,7 +148,7 @@ type6:
 								*(unsigned int *) ((char *) sp + 0x54) |= 8;
 								ai_PlanGoodIngredients(entityRecord, sp);
 								*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
-								fcn_0064d41a(msg,
+								sprintf(msg,
 									"Produktion von %s starten, da Humanplayer es so will.",
 									*(int *) sp * 0x41 + 1 + *(int *) 0x99ec10);
 								goto tail;
@@ -156,7 +156,7 @@ type6:
 							if (ai_CanProduceGood(entityRecord, sp, 0) != 0) {
 								ai_PlanGoodIngredients(entityRecord, sp);
 								*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
-								fcn_0064d41a(msg,
+								sprintf(msg,
 									"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
 									*(int *) sp * 0x41 + 1 + *(int *) 0x99ec10);
 								goto tail;
@@ -211,7 +211,7 @@ shuffle:
 				*(unsigned int *) (off + ((int) ai_ProductionGoodsPlans + 0x54)) |= 8;
 				ai_PlanGoodIngredients(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans));
 				*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
-				fcn_0064d41a(msg, "Produktion von %s starten",
+				sprintf(msg, "Produktion von %s starten",
 					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) 0x99ec10);
 				goto tail;
 			}
@@ -244,7 +244,7 @@ shuffle:
 			    ai_CanProduceGood(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans), 0) != 0) {
 				ai_PlanGoodIngredients(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans));
 				*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
-				fcn_0064d41a(msg, "Produktion von %s starten obwohl Rohstoffe fehlen",
+				sprintf(msg, "Produktion von %s starten obwohl Rohstoffe fehlen",
 					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) 0x99ec10);
 				goto tail;
 			}

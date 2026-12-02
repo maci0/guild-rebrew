@@ -4,7 +4,6 @@
 
 extern char s_67a464[];
 
-int __cdecl fcn_0065f220(const char* a, const char* b);
 void __cdecl d3_CleanupObjectResources(char* o);
 int __cdecl d3_LoadModel(char* a, char* b);
 void __cdecl d3_AttachCachedModelParts(char* o, int a, char* name);
@@ -35,7 +34,7 @@ char __cdecl d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* c
 	len = strlen(buf);
 	if (len > 2) {
 		ext = buf + len - 2;
-		if (!strcmp(ext, "_0") || !strcmp(ext, "_1") || fcn_0065f220(ext, s_67a464) == 0) {
+		if (!strcmp(ext, "_0") || !strcmp(ext, "_1") || strcmpi(ext, s_67a464) == 0) {
 			*ext = 0;
 		}
 	}

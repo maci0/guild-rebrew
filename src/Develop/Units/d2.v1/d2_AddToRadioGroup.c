@@ -14,7 +14,7 @@ extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern char* d2_Controls;
 
-void __cdecl fcn_0046c620(int g, int sel);
+void __cdecl d2_SelectRadioGroup(int g, int sel);
 void __cdecl d2_SelectRadioGroup(int g, int sel);
 
 #if defined(REBREW_GOLD)
@@ -26,7 +26,7 @@ void __cdecl d2_AddToRadioGroup(int g, int id)
 	g_00f8f080[id].flags &= ~2;
 	g_00fa5aa4[g].count++;
 	if (g_00fa5aa4[g].sel == -1) {
-		fcn_0046c620(g, 0);
+		d2_SelectRadioGroup(g, 0);
 	}
 }
 #else

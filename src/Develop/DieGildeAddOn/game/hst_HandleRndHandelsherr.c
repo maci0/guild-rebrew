@@ -60,7 +60,7 @@ int __cdecl hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, 
 	}
 	n = 0x200;
 	/* Block scope lets the fill pointer and the parse position share one
-	 * frame slot (same shape as fcn_004af800). */
+	 * frame slot (same shape as hst_HandleRndReich). */
 	{
 		int dst;
 

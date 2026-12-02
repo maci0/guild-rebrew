@@ -52,7 +52,6 @@ void* __cdecl evt_FindScriptById(int);
 int __cdecl evt_RequestScriptExit(int);
 void __cdecl gm_UpdateBuildingSmokeEffect(char*);
 void __cdecl gm_RefreshLocalMarketStock(int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 /* Raw addresses per edition; GOLDDE values from the pushes in its native body. */
 #if defined(REBREW_GOLDDE)
@@ -113,14 +112,14 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	for (;;) {
 		if (rec->kind == 0x21) {
 			if (*(char*) (g_7f4ca9 + (*(unsigned short*) (upgradeBuilding + 0x27)) * 0x21c) == 1) {
-				fcn_0064d41a(path, "%sgebaeude/*%s_A.ogr", g_7e1ae0, name);
+				sprintf(path, "%sgebaeude/*%s_A.ogr", g_7e1ae0, name);
 			} else {
-				fcn_0064d41a(path, "%sgebaeude/*%s_B.ogr", g_7e1ae0, name);
+				sprintf(path, "%sgebaeude/*%s_B.ogr", g_7e1ae0, name);
 			}
 		} else if (i != 0) {
-			fcn_0064d41a(path, (char*)UPG_FMT_VARIANT, g_7e1ae0, name, (int)(char)(i + '@'));
+			sprintf(path, (char*)UPG_FMT_VARIANT, g_7e1ae0, name, (int)(char)(i + '@'));
 		} else {
-			fcn_0064d41a(path, g_67f0ac, g_7e1ae0, name);
+			sprintf(path, g_67f0ac, g_7e1ae0, name);
 		}
 		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, tmp) != 0) {
 			break;

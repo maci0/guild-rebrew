@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0052ea60 */
-void __cdecl fcn_0052ea60(int index)
+void __cdecl d2_UpdateWindowSpriteBounds(int index)
 {
     int offset;
     int id;

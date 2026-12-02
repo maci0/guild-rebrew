@@ -25,7 +25,7 @@
  *   - the heights come from layout+0x27c, three floats per cell.
  *
  * Native facts: the layer walk compares the layer against local slot
- * [esp+0x64], which fcn_004356c0's return value fills at 0x435927 (the store
+ * [esp+0x64], which d3_SelectBaseMorphSlot's return value fills at 0x435927 (the store
  * runs before the argument pop, so it is [esp+0x68] there); `first` holds it.
  */
 

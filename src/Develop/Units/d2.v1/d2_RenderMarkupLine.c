@@ -69,7 +69,7 @@ typedef struct {
 int __cdecl d2_GetResourceBankEntry(int, unsigned int);
 void __cdecl d2_SetTextColor(unsigned char, unsigned char, unsigned char);
 int __cdecl d2_DrawShapeFrame(int, int, int, void*, int);
-int __cdecl fcn_0047cad0(int, int, int, char*, unsigned char);
+int __cdecl d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
 typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, void*, int);
 
 #define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) (0xf8f120 + (n) * 0x3c4))
@@ -288,7 +288,7 @@ void __cdecl d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag,
 								}
 								if (MARKUP_DRAW_HIGHLIGHT(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c)) {
 #if defined(REBREW_GOLD)
-									fcn_0047cad0(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c);
+									d2_DrawShapeFrameHighlighted(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c);
 #endif
 									x += glyph->adv + MARKUP_SPACING;
 								}

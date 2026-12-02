@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.fcn_004f7890.c. */
+/* Owned (both targets) by src/GOLDTL.gm_HandleSkill3Rank4Privilege.c. */
 extern char str_fmt_s[];
 
 int  __cdecl d2_ShowPrivilegMessage(void*, int, int);

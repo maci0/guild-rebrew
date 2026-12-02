@@ -1,6 +1,6 @@
 int __cdecl d2_BlitShape(int a1, int a2, int a3, char* a4);
 /* ADDRESS: GOLD 0x0047cad0 */
-int __cdecl fcn_0047cad0(int a, int b, int c, char *p, unsigned char index)
+int __cdecl d2_DrawShapeFrameHighlighted(int a, int b, int c, char *p, unsigned char index)
 {
     char *entry;
     unsigned char saved;

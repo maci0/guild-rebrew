@@ -22,7 +22,7 @@ void __cdecl d3_NormalizeVector(float *v);
 /* ADDRESS: GOLDDE 0x00415150 */
 char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
 {
-    float normal[4];    /* 16-byte slot: fcn_004518a0 normalizes v3[0..2] */
+    float normal[4];    /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
     unsigned char *E;
     int spawned;
     int killed;

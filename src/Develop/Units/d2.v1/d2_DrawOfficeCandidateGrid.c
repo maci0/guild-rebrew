@@ -6,7 +6,7 @@ int __cdecl d2_SetElementEnabled();
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int __cdecl io_FormatTextBuffer();
 int __cdecl d2_ShowCenteredText();
-int __cdecl gm_MatchesTargetFilter();
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 extern char * d2_Controls; extern char * d2_FileObjTable; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005c9f10 */

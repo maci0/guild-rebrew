@@ -4,7 +4,6 @@
 
 #include "../../Units/d3/d3_animation.h"
 
-int __cdecl fcn_0065f220(const char*, const char*);
 void __cdecl vfs_ToSlashes(char*);
 void __cdecl d3_RemoveObjectAnimation(char*, char*);
 
@@ -97,7 +96,7 @@ void __cdecl ch_PreloadCharacterMotions(char* obj, int n, ...)
 			continue;
 		}
 		looped = 0;
-		if (fcn_0065f220(name, "bewegung/gehen") == 0 || fcn_0065f220(name, "bewegung/karren_ziehen") == 0) {
+		if (strcmpi(name, "bewegung/gehen") == 0 || strcmpi(name, "bewegung/karren_ziehen") == 0) {
 			looped = 1;
 		}
 		sprintf(path, "character/%s/%s_%s.baf", obj + 0x130, name, obj + 0x130);

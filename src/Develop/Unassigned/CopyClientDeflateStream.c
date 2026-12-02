@@ -1,6 +1,6 @@
 #include "deflate.h"
 
-int __cdecl fcn_0045df20(z_streamp strm);
+int __cdecl deflateEnd(z_streamp strm);
 
 /* ADDRESS: GOLDTL 0x0045dfd0 */
 int __cdecl CopyClientDeflateStream(z_streamp dest, z_streamp source)
@@ -32,7 +32,7 @@ int __cdecl CopyClientDeflateStream(z_streamp dest, z_streamp source)
 	ds->pending_buf = (uchf*) overlay;
 
 	if (ds->window == Z_NULL || ds->prev == Z_NULL || ds->head == Z_NULL || ds->pending_buf == Z_NULL) {
-		fcn_0045df20(dest);
+		deflateEnd(dest);
 		return Z_MEM_ERROR;
 	}
 	zmemcpy(ds->window, ss->window, ds->w_size * 2 * sizeof(Byte));

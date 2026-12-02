@@ -168,8 +168,8 @@ void __cdecl d3_UpdateObjectLighting(char*);
 #ifdef REBREW_GOLD
 #define fcn_00443900 fcn_00447fd0
 #define d3_GetContextIndex d3_GetSceneContextIndex
-#define fcn_00402aa0 fcn_00402540
-#define fcn_0040cfb0 fcn_0040c090
+#define ch_EnsureCharacterMeshes ch_EnsureCharacterMeshes
+#define ch_RunAnimationScript ch_RunAnimationScript
 #endif
 
 void __cdecl d3_SetObjectPosition(void*, float*);

@@ -21,7 +21,7 @@ extern char g_680890[];
 extern int g_67fca4;
 extern int g_67fcb0;
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004a02a0 */
 void __cdecl hst_ResetHistoryState(void)
@@ -37,7 +37,7 @@ void __cdecl hst_ResetHistoryState(void)
 			((rec44*)hst_HistoryGroups)[i].slot[j].b = 0xffff;
 		}
 	}
-	fcn_0064d41a(buf, g_680890, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+	sprintf(buf, g_680890, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 	txt_ReleaseTextBank(buf);
 	hst_HistoryTextBase = -1;
 	g_67fca4 = -1;

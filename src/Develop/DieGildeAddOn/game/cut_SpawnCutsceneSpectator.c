@@ -2,7 +2,6 @@
 
 extern char* g_9b0dc0[];
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
 char* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 char* __cdecl gm_SelectEntityHeadSet(int);
@@ -25,7 +24,7 @@ char* __cdecl cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, i
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
 	pos[3] = 0.0f;
-	fcn_0064d41a(name, "%s_%02i", prefix, idx + 1);
+	sprintf(name, "%s_%02i", prefix, idx + 1);
 	w = d3_FindSceneObject(0, 0x100, 0, name);
 	if (w == 0)
 		goto fail;
@@ -46,7 +45,7 @@ char* __cdecl cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, i
 	g_9b0dc0[idx] = o;
 	if (o != 0) {
 		ch_SetToDummy(o, w);
-		fcn_0064d41a(name, "sp_%i", *(int*) (entity + 2));
+		sprintf(name, "sp_%i", *(int*) (entity + 2));
 		strcpy(*(char**) (o + 0x34), name);
 		strcpy(o + 8, name);
 		return o;

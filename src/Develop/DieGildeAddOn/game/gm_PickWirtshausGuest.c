@@ -2,7 +2,6 @@
 
 unsigned short __cdecl gm_RandomMod(int n);
 double __cdecl gm_RandomFloat01(void);
-char* __cdecl fcn_0064d530(char* dst, const char* src, unsigned int n);
 
 extern unsigned char g_772628[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -75,7 +74,7 @@ unsigned int __cdecl gm_PickWirtshausGuest(int kind)
 	} else {
 		src = gm_FemaleNames[gm_RandomMod(0x70) & 0xffff];
 	}
-	fcn_0064d530(((char *)g_772628) + 0x30, src, 0xf);
+	strncpy(((char *)g_772628) + 0x30, src, 0xf);
 	switch (kind) {
 	case 1:
 		bl = 0x15;

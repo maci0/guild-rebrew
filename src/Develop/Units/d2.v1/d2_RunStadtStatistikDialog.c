@@ -1,4 +1,4 @@
-/* Float block handed to fcn_005d3d90 and filled by fcn_004fc460. */
+/* Float block handed to d2_DrawCityHistoryCharts and filled by gm_GetCityStatsSummary. */
 typedef struct Gfx {
 	float f[10];
 } Gfx;

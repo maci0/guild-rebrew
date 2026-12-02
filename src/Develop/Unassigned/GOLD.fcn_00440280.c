@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00440280 */
-int __cdecl fcn_00440280(char *p, int position, int kind, unsigned char value)
+int __cdecl d3_FindMappedVertex(char *p, int position, int kind, unsigned char value)
 {
     int result;
     int *entry;

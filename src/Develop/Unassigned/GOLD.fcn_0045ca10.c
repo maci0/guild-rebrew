@@ -1,7 +1,7 @@
-int __cdecl fcn_0045c610(int, int, int);
+int __cdecl d3_UpdateNodeShadowMap(int, int, int);
 
 /* ADDRESS: GOLD 0x0045ca10 */
-void __cdecl fcn_0045ca10(int obj)
+void __cdecl d3_UpdateObjectShadowMaps(int obj)
 {
 	unsigned int i;
 
@@ -10,7 +10,7 @@ void __cdecl fcn_0045ca10(int obj)
 	i = 0;
 	if (*(unsigned int*) 0xfb9264 > 0) {
 		do {
-			fcn_0045c610(obj, *(int*) (0xfb91e0 + i * 4), *(int*) 0x633738);
+			d3_UpdateNodeShadowMap(obj, *(int*) (0xfb91e0 + i * 4), *(int*) 0x633738);
 			i++;
 		} while (i < *(unsigned int*) 0xfb9264);
 	}

@@ -17,8 +17,8 @@ extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_FindRecordById(int);
-int __cdecl fcn_00502020(int);
-int __cdecl fcn_004e50a0(int);
+int __cdecl gm_SearchTable67(int);
+int __cdecl cut_FindCutsceneById(int);
 
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_WriteSceneFile(int, int);
@@ -48,10 +48,10 @@ void __cdecl ls_ResolveSavedSceneRefs(void)
 				g_f31161[i].ref = gm_FindRecordById(g_f31161[i].ref);
 			}
 			if (g_f31161[i].type == 2) {
-				g_f31161[i].ref = fcn_00502020(g_f31161[i].ref);
+				g_f31161[i].ref = gm_SearchTable67(g_f31161[i].ref);
 			}
 			if (g_f31161[i].type == 9) {
-				g_f31161[i].ref = fcn_004e50a0(g_f31161[i].ref);
+				g_f31161[i].ref = cut_FindCutsceneById(g_f31161[i].ref);
 			}
 		}
 	}

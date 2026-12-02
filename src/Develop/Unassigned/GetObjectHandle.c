@@ -3,7 +3,7 @@ extern char str_GetObjectHandle_not_found[];
 
 
 int __cdecl d3_FindSceneObject(int, int, int, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 extern char* evt_CurrentScript;
 void __cdecl evt_LogScriptError(void*, int, char*);
 
@@ -15,7 +15,7 @@ int __cdecl GetObjectHandle(int* id)
 
 	r = d3_FindSceneObject(0, 0x140, 0, *id);
 	if (r == 0) {
-		fcn_0064d41a(buf, str_GetObjectHandle_not_found, *id);
+		sprintf(buf, str_GetObjectHandle_not_found, *id);
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 		return 0;
 	}

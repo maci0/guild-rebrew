@@ -9,7 +9,7 @@
 typedef pos14_7f4c00 Tbebe;
 
 
-/* Message packet handed to fcn_004c5530. Field names unknown, so the layout
+/* Message packet handed to cm_SendCopyEntityData. Field names unknown, so the layout
  * keeps raw offsets. */
 typedef struct
 {

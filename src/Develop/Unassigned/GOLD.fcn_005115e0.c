@@ -7,7 +7,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x005115e0 */
 
-char __cdecl fcn_005115e0(char* name, FACKEL_LIST* list)
+char __cdecl d3_CollectTorchNodes(char* name, FACKEL_LIST* list)
 {
 	if (strstr(name, "ub_FACKEL_") != 0) {
 		list->items[list->count] = (unsigned int) name;

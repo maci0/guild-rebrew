@@ -2,7 +2,7 @@ int __cdecl fcn_0046bf00(int, int, int, int, int);
 void __cdecl fcn_0046c250(int, int);
 
 /* ADDRESS: GOLD 0x00533860 */
-int __cdecl fcn_00533860(int a, int b, int c)
+int __cdecl d2_AddStatusTextButton(int a, int b, int c)
 {
 	int r;
 	int off;

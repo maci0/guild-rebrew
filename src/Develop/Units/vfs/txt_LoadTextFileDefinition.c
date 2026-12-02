@@ -6,12 +6,9 @@ extern char g_1052f00[];
 #include "Develop/Units/vfs/vfs.h"
 extern void* txt_TextBuffer;
 
-char* __cdecl fcn_0064d1a0(char*, int);
 char* __cdecl fcn_0064e790(char*, int);
 char* __cdecl fcn_0064e2f9(char*, char*);
-int __cdecl fcn_0064e1fd(char*);
 char* __cdecl fgets(char*, int, char*);
-void __cdecl fcn_0064d710(void);
 void __cdecl m_FreeTracked(void*);
 __declspec(dllimport) int __stdcall MessageBoxA(void*, char*, char*, int);
 
@@ -31,7 +28,7 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 	int len;
 
 	txt_EntryCount = 0;
-	p = fcn_0064d1a0(path, '\\');
+	p = strrchr(path, '\\');
 	if (p) {
 		len = (int) (p - path);
 		memcpy(g_1052f00, path, len + 1);
@@ -60,7 +57,7 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 				if (!q)
 					{ m_FreeTracked(txt_TextBuffer); txt_TextBuffer = 0; return 0; }
 				*q = 0;
-				r = fcn_0064d1a0(p, '.');
+				r = strrchr(p, '.');
 				*r = 0;
 				strcpy(names[n++], p);
 				if (n > 0x80)
@@ -68,7 +65,7 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 			}
 		}
 	} while (!(f[0xc] & 0x10));
-	fcn_0064e1fd(f);
+	fclose(f);
 	for (i = 0; i < n; i++) {
 		if (!txt_loadTextFile(names[i]))
 			return 0;

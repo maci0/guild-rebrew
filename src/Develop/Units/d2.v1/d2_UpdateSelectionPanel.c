@@ -52,7 +52,7 @@ char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 char* __cdecl gm_QueryEntities(int a, int b, int c, ...);
 char* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetMsgField(int a, int b);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
+int __cdecl sprintf(char* buf, char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/client_data.h"
 /* ADDRESS: GOLDTL 0x0052ea30 */
 /* ADDRESS: GOLDDE 0x005173c0 */
@@ -353,7 +353,7 @@ no_target:
 	k = 0;
 	for (i = 3; i < 0x83; i += 0x20) {
 		g_6a25c4[k] = d2_AddWindowImage(i, 0x28, *(unsigned short*) s + 0xdf, d2_CurrentWindowId, -2);
-		fcn_0064d41a(buf, "%i", gm_GetMsgField((int) e, (int) s));
+		sprintf(buf, "%i", gm_GetMsgField((int) e, (int) s));
 		n = d2_ShowTxt(i - 2, 0x1c, buf, d2_CurrentWindowId);
 		((D2_CONTROL_TL*) (d2_Controls))[n].value_05c = 1;
 		((D2_CONTROL_TL*) (d2_Controls))[n].value_06c = 1;

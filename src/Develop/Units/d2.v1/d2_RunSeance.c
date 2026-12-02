@@ -1,4 +1,4 @@
-/* Entity row walked by fcn_0058e220. */
+/* Entity row walked by d2_RunSeance. */
 // SIZE 0x21c
 typedef struct
 {
@@ -25,7 +25,7 @@ void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl evt_LoadGfxScript(char* name);
 char* __cdecl gm_FindOrAllocHeadSet(int, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 void __cdecl evt_RunScriptLine(int, char*);
 int __cdecl sbs_IsReady(void);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
@@ -69,7 +69,7 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 		q = gm_FindOrAllocHeadSet(subjectFields[1], subjectFields[0]);
 		if (q == 0)
 			q = gm_FindOrAllocHeadSet(subjectFields[1], 0);
-		fcn_0064d41a(text, g_68b3f8, p + 4, q + 4);
+		sprintf(text, g_68b3f8, p + 4, q + 4);
 		evt_RunScriptLine(h, text);
 	}
 	k = sbs_IsReady();
@@ -77,7 +77,7 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 	if (k != 0) {
 		for (; i < 8; i++) {
 			k = snd[i] - 0x40d7;
-			fcn_0064d41a(name, g_6a97b8, k / 6 + 1, k % 6);
+			sprintf(name, g_6a97b8, k / 6 + 1, k % 6);
 			wait[i] = d3snd_QueueSound(-7, 0, name, -1, 0x64);
 		}
 		for (j = 0; j < 8; j++) {

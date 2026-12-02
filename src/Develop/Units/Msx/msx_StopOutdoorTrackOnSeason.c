@@ -29,7 +29,6 @@ int __cdecl msx_FindGroupByKey(int);
 int __cdecl gm_GetSeason(int*);
 void __cdecl msx_StartLocationTrack(void);
 void __cdecl msx_SelectOutdoorTrack(void);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 int __cdecl msx_StopTrack(int, int);
 unsigned short __cdecl gm_RandomMod(int);
 
@@ -67,7 +66,7 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 			}
 			idx = slot * 0x114;
 			if (*(char*) (0x68822a + idx) != 0) {
-				fcn_0064d41a(g_772a10, (char*) 0x68a448, (char*) (0x688128 + idx));
+				sprintf(g_772a10, (char*) 0x68a448, (char*) (0x688128 + idx));
 				p = tp_msx_CurrentTrack;
 				*(short*) (0x688228 + idx) = (short) (*(short*) (0x688228 + idx) - 0x1e);
 				*(char*) (0x68822a + idx) = 0;
@@ -83,7 +82,7 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 			}
 			*(char*) (0x688128 + idx) = 0;
 			if (p != 0) {
-				fcn_0064d41a(g_772a10, (char*) 0x68a418, (char*) p);
+				sprintf(g_772a10, (char*) 0x68a418, (char*) p);
 			}
 			return;
 		}
@@ -101,13 +100,13 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 			if (tp_msx_CurrentTrack->f108 - tp_msx_CurrentTrack->f10c < 0x4e20) {
 				*(char*) (0x688128 + idx) = 0;
 			}
-			fcn_0064d41a(g_772a10, (char*) 0x68a3f8, (char*) (0x688128 + idx));
+			sprintf(g_772a10, (char*) 0x68a3f8, (char*) (0x688128 + idx));
 		}
 		strcpy(g_772d58, (char*) tp_msx_CurrentTrack);
 		tp_msx_CurrentTrack = 0;
 		g_689d20 = now;
 		g_772e60 = (int) ((flt_1_0 - g_6819b0) * g_664ea4);
-		fcn_0064d41a(g_772a10, (char*) 0x68a3cc, now, g_772e60);
+		sprintf(g_772a10, (char*) 0x68a3cc, now, g_772e60);
 		return;
 	}
 	goto noptr;
@@ -143,7 +142,7 @@ restart:
 			}
 		}
 		if (msx_LocationTrackGroups[slot].ids[j] == 0) {
-			fcn_0064d41a(g_772a10, (char*) 0x68a388, msx_LocationTrackGroups[slot].name, thr);
+			sprintf(g_772a10, (char*) 0x68a388, msx_LocationTrackGroups[slot].name, thr);
 			g_772e68 = now;
 			goto play;
 		}

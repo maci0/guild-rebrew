@@ -183,10 +183,7 @@ int __cdecl ai_IsEntityTurnActive(void* a)
 	return 0;
 }
 
-int __cdecl ai_MatchesBuildingFilter(void)
-{
-	return 0;
-}
+
 
 int __cdecl ai_RunSelectedMethod(void)
 {
@@ -382,9 +379,7 @@ char __cdecl d3_CollectFackelObjects(char* a, void* b)
 	return 0;
 }
 
-void __cdecl d3_ComputeObjectWorldBounds(float* a, float* b, char* c)
-{
-}
+
 
 int __cdecl d3_CreateTexture(char* a, unsigned int b, int c, int d, int e, int f, int g, char h)
 {

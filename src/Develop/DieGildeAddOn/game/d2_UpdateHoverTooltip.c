@@ -17,7 +17,7 @@ extern int g_67fcb4;
 extern char* g_14a5310[];
 extern char str_empty[];
 
-unsigned short __cdecl fcn_0042e410(int a);
+unsigned short __cdecl gm_RandomMod(int a);
 int __cdecl he_StartHandlungSearch(int n, ...);
 int __cdecl gm_GetEntityUiFlags(int a, int b, int c, int d);
 int __cdecl ch_FindCharacterByKey(int a, ...);
@@ -76,7 +76,7 @@ void __cdecl d2_UpdateHoverTooltip(void)
 		return;
 	if (sel != 0 && !(kind->class_id == 0x16 && *sv_SelectedBuilding == 0x120) && kind->class_id != 0x0f)
 		return;
-	fcn_0042e410(4);
+	gm_RandomMod(4);
 	id = -1;
 	text[0] = str_empty[0];
 	for (i = 1; i < 0x200; i++)
@@ -92,12 +92,12 @@ void __cdecl d2_UpdateHoverTooltip(void)
 			goto set_idx_00531d20;
 		if (i == 0x0b || i == 0x0c) {
 			mode = 0;
-			idx = (unsigned short) fcn_0042e410(4) + 1;
+			idx = (unsigned short) gm_RandomMod(4) + 1;
 			if (idx == 3)
 				idx = 4;
 		} else {
 		set_idx_00531d20:
-			idx = (unsigned short) fcn_0042e410(4) + 1;
+			idx = (unsigned short) gm_RandomMod(4) + 1;
 		}
 		rec = *(int*) (sv_HoveredCharacter + 0x17c);
 		if (rec != 0) {
@@ -108,25 +108,25 @@ void __cdecl d2_UpdateHoverTooltip(void)
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x124a + (fcn_0042e410(3) & 0xffff),
+					    0x124a + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x44:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x1259 + (fcn_0042e410(3) & 0xffff),
+					    0x1259 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x28:
 				io_FormatTextBuffer((char*) text,
-				    0x124d + (fcn_0042e410(3) & 0xffff));
+				    0x124d + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x3c:
 				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xac));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x1253 + (fcn_0042e410(3) & 0xffff),
+					    0x1253 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *idp);
 				break;
 			case 0x14:
@@ -134,65 +134,65 @@ void __cdecl d2_UpdateHoverTooltip(void)
 					ent = *(unsigned char**) (sv_HoveredCharacter + 0x16c);
 					if (((struct Building_531d20*) lpGebaeudePROT)[*ent].class_id == 0x20)
 						io_FormatTextBuffer((char*) text,
-						    0x1286 + (fcn_0042e410(3) & 0xffff));
+						    0x1286 + (gm_RandomMod(3) & 0xffff));
 					else
 						io_FormatTextBuffer((char*) text,
-						    0x1256 + (fcn_0042e410(3) & 0xffff));
+						    0x1256 + (gm_RandomMod(3) & 0xffff));
 				}
 				break;
 			case 0x19:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x125c + (fcn_0042e410(3) & 0xffff),
+					    0x125c + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x62:
 				io_FormatTextBuffer((char*) text,
-				    0x125f + (fcn_0042e410(3) & 0xffff));
+				    0x125f + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x18:
 				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xc4));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x1262 + (fcn_0042e410(3) & 0xffff),
+					    0x1262 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *idp);
 				break;
 			case 0x40:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0 && *(unsigned short*) (ent + 0x27) != 0xffff)
 					io_FormatTextBuffer((char*) text,
-					    0x1265 + (fcn_0042e410(3) & 0xffff),
+					    0x1265 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x43:
 				io_FormatTextBuffer((char*) text,
-				    0x1268 + (fcn_0042e410(3) & 0xffff));
+				    0x1268 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x61:
 				io_FormatTextBuffer((char*) text,
-				    0x126b + (fcn_0042e410(3) & 0xffff));
+				    0x126b + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x48:
 				io_FormatTextBuffer((char*) text,
-				    0x126e + (fcn_0042e410(3) & 0xffff));
+				    0x126e + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x64:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xb0));
 				if (ent != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x1271 + (fcn_0042e410(3) & 0xffff),
+					    0x1271 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x65:
 				io_FormatTextBuffer((char*) text,
-				    0x1274 + (fcn_0042e410(3) & 0xffff));
+				    0x1274 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x1a:
 				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xb4));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x1277 + (fcn_0042e410(3) & 0xffff),
+					    0x1277 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *idp);
 				break;
 			case 0x3f:
@@ -200,23 +200,23 @@ void __cdecl d2_UpdateHoverTooltip(void)
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
 				if (ent != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x1250 + (fcn_0042e410(3) & 0xffff),
+					    0x1250 + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x89:
 				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xb0));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
-					    0x127a + (fcn_0042e410(3) & 0xffff),
+					    0x127a + (gm_RandomMod(3) & 0xffff),
 					    (void*) (unsigned) *idp);
 				break;
 			case 0x8e:
 				io_FormatTextBuffer((char*) text,
-				    0x127d + (fcn_0042e410(3) & 0xffff));
+				    0x127d + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0xa1:
 				io_FormatTextBuffer((char*) text,
-				    0x1280 + (fcn_0042e410(3) & 0xffff));
+				    0x1280 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x8c:
 				if (*(int*) (sv_HoveredCharacter + 0x16c) != 0) {
@@ -225,27 +225,27 @@ void __cdecl d2_UpdateHoverTooltip(void)
 					bp = (unsigned char*) lpGebaeudePROT + *ent * 0x24d;
 					if (*bp == 0x1d)
 						io_FormatTextBuffer((char*) text,
-						    0x1283 + (fcn_0042e410(3) & 0xffff));
+						    0x1283 + (gm_RandomMod(3) & 0xffff));
 					else if (*bp == 0x1f)
 						io_FormatTextBuffer((char*) text,
-						    0x1289 + (fcn_0042e410(3) & 0xffff));
+						    0x1289 + (gm_RandomMod(3) & 0xffff));
 				}
 				break;
 			default:
-				idx = (unsigned short) fcn_0042e410(4) + 1;
+				idx = (unsigned short) gm_RandomMod(4) + 1;
 				if (mode == 0 && idx == 3)
 					idx = 4;
 				break;
 			}
 		}
 	} else {
-		idx = (unsigned short) fcn_0042e410(4) + 1;
+		idx = (unsigned short) gm_RandomMod(4) + 1;
 	}
 	if (idx >= 0 && idx <= 4) {
 		obj = idx * 0xf + 0x11e9;
 		id = obj;
 	}
-	if ((short) fcn_0042e410(2) == 0) {
+	if ((short) gm_RandomMod(2) == 0) {
 		if (he_StartHandlungSearch(1, 0, 0x52) != 0)
 			idx = 5;
 	}
@@ -253,19 +253,19 @@ void __cdecl d2_UpdateHoverTooltip(void)
 	switch (idx) {
 	case 1:
 		obj = (int) ((f[1] * 5.0) * 3.0 + id);
-		obj += fcn_0042e410(3) & 0xffff;
+		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 2:
 		obj = (int) ((gm_GetBuildingLevelRatio() * 5.0) * 3.0 + id);
-		obj += fcn_0042e410(3) & 0xffff;
+		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 3:
 		obj = (int) ((f[2] * 5.0) * 3.0 + id);
-		obj += fcn_0042e410(3) & 0xffff;
+		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 4:
 		obj = (int) ((f[0] * 5.0) * 3.0 + id);
-		obj += fcn_0042e410(3) & 0xffff;
+		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 5:
 		if (g_67fcb4 != -1) {
@@ -277,7 +277,7 @@ void __cdecl d2_UpdateHoverTooltip(void)
 				n++;
 				names++;
 			} while (n < 5);
-			obj = ((fcn_0042e410(n - 1) & 0xffff) - 5) + g_67fcb4;
+			obj = ((gm_RandomMod(n - 1) & 0xffff) - 5) + g_67fcb4;
 		}
 		break;
 	}

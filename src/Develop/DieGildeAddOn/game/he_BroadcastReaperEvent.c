@@ -5,7 +5,7 @@ extern char gm_EntityIdField[];
 
 
 unsigned short __cdecl gm_RandomMod(int);
-int  __cdecl fcn_0064d41a(char*, char*, int);
+int  __cdecl sprintf(char*, char*, int);
 void __cdecl io_FormatTextBuffer(void*, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
@@ -17,7 +17,7 @@ void __cdecl he_BroadcastReaperEvent(void)
 	int p;
 
 	id = gm_RandomMod(2);
-	fcn_0064d41a(buf, g_6ab44c, id + 0x12);
+	sprintf(buf, g_6ab44c, id + 0x12);
 	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20cd);
 	for (p = (int) gm_EntityIdField; p < (int) gm_EntityIdField + 0x65400; p += 0x21c) {
 		if (*(char*) (p - 2) == 6) {

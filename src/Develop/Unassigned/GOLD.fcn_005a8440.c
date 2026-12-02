@@ -2,7 +2,7 @@ void __cdecl d2_FreeWindowSlot(int);
 void __cdecl d2_DestroyGuiElement(int);
 
 /* ADDRESS: GOLD 0x005a8440 */
-void __cdecl fcn_005a8440(int obj)
+void __cdecl d2_DestroyControlPanel(int obj)
 {
 	int *p;
 	int n;

@@ -3,7 +3,7 @@
 extern int ai_FeudTargetEntity;
 
 int __cdecl gm_RandomMod(int);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x004a55c0 */

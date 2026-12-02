@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.fcn_00549330.c. */
+/* Owned (both targets) by src/GOLDTL.he_SetActionSubject.c. */
 extern char gm_EntityIdField[];
 
 

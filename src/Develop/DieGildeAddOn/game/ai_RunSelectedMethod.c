@@ -9,7 +9,7 @@ void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_SendChangeDesire(void);
 void __cdecl cm_AppendDesireDelta(int, float);
-void* __cdecl fcn_0064d740(void* dst, const void* src, unsigned int n);
+void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00495690 */
 /* ADDRESS: GOLDDE 0x00484150 */
@@ -52,7 +52,7 @@ int __cdecl ai_RunSelectedMethod(int entity_idx)
 				}
 			}
 			cm_SendChangeDesire();
-			fcn_0064d740(am_Methods[entity->unk_132].saved_effects, am_Methods[entity->unk_132].effects, 0x20);
+			memcpy(am_Methods[entity->unk_132].saved_effects, am_Methods[entity->unk_132].effects, 0x20);
 			return 1;
 		}
 	}

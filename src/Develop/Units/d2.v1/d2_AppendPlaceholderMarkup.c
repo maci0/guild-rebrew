@@ -47,7 +47,6 @@ extern char g_6a238e[];
 
 int sprintf(char*, const char*, ...);
 int __cdecl io_SelectDelimitedString(char*, int, int);
-int __cdecl fcn_0064d530(char*, const char*, unsigned int);
 int __cdecl atoi(char*);
 int __cdecl io_CopyTrailingDigits(char*, int, char*);
 int __cdecl main_GetLanguage(void);
@@ -119,7 +118,7 @@ int __cdecl d2_AppendPlaceholderMarkup(int id)
 		if (strlen(txt_TextEntries[id]) > 0x17c0) {
 			return -1;
 		}
-		fcn_0064d530(buf, txt_TextEntries[id], 0x17c0);
+		strncpy(buf, txt_TextEntries[id], 0x17c0);
 	} else {
 		strcpy(buf, (char*) id);
 	}
@@ -535,7 +534,7 @@ body:
 				}
 				k++;
 			}
-			fcn_0064d530((char*) tab78, buf + i + 3, k - i - 4);
+			strncpy((char*) tab78, buf + i + 3, k - i - 4);
 			res = atoi((char*) tab78);
 			for (j = id; j < txt_EntryCount; j++) {
 				if (g_11bb000[j] == e) {

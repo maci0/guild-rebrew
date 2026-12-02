@@ -3,7 +3,7 @@
  * GOLDTL 0x4f6520 — table-scan counter (real body; NOT the server
  * cm_ChkCutsceneReady body the import originally carried).
  *
- * Decoded from disasm: validates arg0 via fcn_00508e40, indexes 0x7f4ca0 by
+ * Decoded from disasm: validates arg0 via gm_LookupEntityRecordById, indexes 0x7f4ca0 by
  * (arg2 & 0xffff) ×540, scans rows [0x99f804, 0x9a3804) step 8, counts rows
  * whose key ([row-1] == [base+1]) and [0x9a3816 + FindStraftatIndexById([row])*0x2d]
  * == arg0, capped when count > 0x20.  Guard-first order (validation precedes

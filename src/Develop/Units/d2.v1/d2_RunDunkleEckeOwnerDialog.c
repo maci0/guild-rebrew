@@ -8,7 +8,7 @@
 #endif
 
 
-/* Slot row passed to fcn_005ca560/fcn_005ca740. */
+/* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
 struct sel {
 	char* who;           /* 0x00 */
 	char pad4[0x0c];
@@ -20,7 +20,7 @@ struct sel {
 };
 // SIZE 0x38
 
-/* Item record passed to fcn_004c5530. */
+/* Item record passed to cm_SendCopyEntityData. */
 typedef struct Rec {
 	char pad0[4];
 	unsigned char kind;  /* 0x04 */

@@ -3,9 +3,9 @@ extern char g_67d67c[];
 extern char g_6a3658[];
 #include <stdio.h>
 
-int __cdecl fcn_0041e620(void);
+int __cdecl main_InitComMovieState(void);
 void __cdecl ShutdownVideo(void);
-void __cdecl fcn_004c2d90(float, int);
+void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl main_RunFrameLoop(int, int);
 void __cdecl main_PumpWindowMessages(void);
@@ -37,9 +37,9 @@ void __cdecl main_PlayOutroMovie(void)
 	float vol;
 
 	if (*(int*) ((int) &g_7747d4 + 0x158) == 0) {
-		fcn_0041e620();
+		main_InitComMovieState();
 	}
-	fcn_004c2d90(0.0f, 0x3e8);
+	msx_FadeMasterVolumeIfTrackActive(0.0f, 0x3e8);
 	h = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char*) &g_67d67c, 0x5a, 1);
 	for (;;) {
 		if ((*h & 4) && !(msx_MasterFadeTarget >= 0.0f)) {
@@ -71,7 +71,7 @@ void __cdecl main_PlayOutroMovie(void)
 	vol = (float) *(unsigned char*) ((int) &g_774940 + 0x1d62);
 	*(int*) &g_6b5c90 = 0;
 	io_LastKeyScancode = 0;
-	fcn_004c2d90(vol * (1.0f / 127.0f), 0x3e8);
+	msx_FadeMasterVolumeIfTrackActive(vol * (1.0f / 127.0f), 0x3e8);
 	if (*(int*) ((int) &g_7747d4 + 0x158) == 0) {
 		d3snd_AmbientEnabled = (unsigned char) saved;
 		ShutdownVideo();

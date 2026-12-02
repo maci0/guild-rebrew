@@ -16,7 +16,7 @@ typedef struct Ent {
 	unsigned char live;
 } Ent;
 
-/* 0xb8-byte entity query accumulator filled by fcn_0050de80. */
+/* 0xb8-byte entity query accumulator filled by gm_CalcEntityInventoryStats. */
 typedef struct Query {
 	int count;
 	int f4;

@@ -8,14 +8,11 @@
 #define BMP_CLOSE fclose
 #define BMP_READ_MODE ((const char*) 0x5f1084)
 #else
-extern void* __cdecl fcn_0064e2f9(const char*, const char*);
-extern int __cdecl fcn_0064e48f(void*, int, int);
-extern int __cdecl fcn_0064ebe4(void*, int, int, void*);
-extern int __cdecl fcn_0064e1fd(void*);
-#define BMP_OPEN fcn_0064e2f9
-#define BMP_SEEK fcn_0064e48f
-#define BMP_READ fcn_0064ebe4
-#define BMP_CLOSE fcn_0064e1fd
+extern void* __cdecl _wfopen(const char*, const char*);
+#define BMP_OPEN _wfopen
+#define BMP_SEEK fseek
+#define BMP_READ fread
+#define BMP_CLOSE fclose
 #define BMP_READ_MODE ((const char*) 0x6750e8)
 #endif
 

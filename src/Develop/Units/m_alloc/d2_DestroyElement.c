@@ -14,7 +14,6 @@ void __cdecl d2_ClearAnimationSlot(int h);
 int __cdecl d2_DestroyWindow(int win);
 void __cdecl d2_SubRefcount(int i);
 void __cdecl d2_AddDirtyRect(int x, int y, int w, int h, void* owner);
-void* __cdecl fcn_0064d740(void* dst, const void* src, unsigned int n);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* Releases one entity slot: runs the state-specific teardown, detaches it from
@@ -83,7 +82,7 @@ void __cdecl d2_DestroyElement(int id)
 		}
 		i--;
 		if (i != n) {
-			fcn_0064d740((char*) *(int*) (list + 0x28) + i * 4,
+			memcpy((char*) *(int*) (list + 0x28) + i * 4,
 			    (char*) *(int*) (list + 0x28) + i * 4 + 4,
 			    (n - i) * 4);
 		}
@@ -98,7 +97,7 @@ void __cdecl d2_DestroyElement(int id)
 			if (i == d2_ELEMENT_CAPACITY - 1) {
 				d2_ZOrderStack[d2_ELEMENT_CAPACITY - 1] = 0;
 			} else {
-				fcn_0064d740(&d2_ZOrderStack[i], &d2_ZOrderStack[i + 1], (d2_ELEMENT_CAPACITY - 2 - i) * 4);
+				memcpy(&d2_ZOrderStack[i], &d2_ZOrderStack[i + 1], (d2_ELEMENT_CAPACITY - 2 - i) * 4);
 			}
 			break;
 		}

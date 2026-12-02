@@ -1,4 +1,4 @@
-int __cdecl fcn_004e67a0(int);
+int __cdecl amt_ApplyOfficeAssignment(int);
 
 /* ADDRESS: GOLD 0x004cb8d0 */
 int __cdecl fcn_004cb8d0(int a, char *b)
@@ -7,7 +7,7 @@ int __cdecl fcn_004cb8d0(int a, char *b)
 	int z;
 	unsigned char flag;
 
-	r = fcn_004e67a0(a + 0x10);
+	r = amt_ApplyOfficeAssignment(a + 0x10);
 	z = 0;
 	if (b != 0) {
 		flag = (unsigned char)((r == z) + 1);

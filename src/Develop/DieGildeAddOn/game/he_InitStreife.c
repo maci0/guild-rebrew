@@ -11,7 +11,6 @@ char* __cdecl gm_StartFilteredEntitySearch();
 char* __cdecl gm_AddObjekt(void);
 char* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl gm_GenerateShuffledIndices(int, int*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
 
@@ -63,7 +62,7 @@ void __cdecl he_InitStreife(char* e)
 			((int*) (e + 0xb4))[i] = cand[order[i]];
 		}
 	}
-	fcn_0064d41a(buf, "STREIFE_INIT: Target: %i, Way: %i, %i, %i, %i, Start: %i", *(int*) (e + 0xac), *(int*) (e + 0xb4),
+	sprintf(buf, "STREIFE_INIT: Target: %i, Way: %i, %i, %i, %i, Start: %i", *(int*) (e + 0xac), *(int*) (e + 0xb4),
 	    *(int*) (e + 0xb8), *(int*) (e + 0xbc), *(int*) (e + 0xc0), *(int*) (e + 0xb0));
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0, 1);

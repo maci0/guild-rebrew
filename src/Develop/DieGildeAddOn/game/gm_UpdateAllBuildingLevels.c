@@ -1,7 +1,7 @@
 
 
 
-// fcn_004f4d10 — for(i=0;i<0x300;i++) fcn_004f4970(i).
+// gm_UpdateAllTitles — for(i=0;i<0x300;i++) gm_CheckWealthRankMilestone(i).
 
 int __cdecl gm_CheckWealthRankMilestone(int);
 

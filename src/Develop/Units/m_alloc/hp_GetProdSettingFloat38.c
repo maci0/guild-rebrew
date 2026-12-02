@@ -1,5 +1,5 @@
 
-// fcn_005a8a30 — p=fcn_005a8690([a+1]); return p ? *(float*)(p+0x38) : *(float*)0x5eb780.
+// hp_GetProdSettingFloat38 — p=hp_FindProdSetting([a+1]); return p ? *(float*)(p+0x38) : *(float*)0x5eb780.
 
 int __cdecl hp_FindProdSetting(int);
 

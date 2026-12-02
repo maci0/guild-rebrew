@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00468610 */
-int __cdecl fcn_00468610(int param)
+int __cdecl unz_GetCurrentFilePosition(int param)
 {
     int ptr;
     if (param == 0) {

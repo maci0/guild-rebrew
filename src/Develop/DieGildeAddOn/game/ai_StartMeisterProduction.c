@@ -78,8 +78,8 @@ void __cdecl ai_PlanResourceRestock(Bld*, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
 void __cdecl ai_CancelBlockedActions(Bld*, int);
 void __cdecl ai_DispatchMeisterAction(Req*);
-void __cdecl fcn_00489250(Bld*);
-void __cdecl fcn_00489a70(Bld*, int);
+void __cdecl ai_MeisterCollectTrans(Bld*);
+void __cdecl ai_MeisterTrade(Bld*, int);
 
 /* Starts the production of the current goods if any producer in the building
  * table can run it in the current town. */
@@ -333,8 +333,8 @@ done:
 	if (put.flags >= put.count)
 		put.flags = put.count;
 	if (put.count == 0 || put.flags == 0) {
-		fcn_00489250(bld);
-		fcn_00489a70(bld, craft);
+		ai_MeisterCollectTrans(bld);
+		ai_MeisterTrade(bld, craft);
 		return;
 	}
 	if (ai_ProductionGoodsCount > 0) {
@@ -373,8 +373,8 @@ done:
 			}
 		}
 	}
-	fcn_00489250(bld);
-	fcn_00489a70(bld, craft);
+	ai_MeisterCollectTrans(bld);
+	ai_MeisterTrade(bld, craft);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_930600[452112];

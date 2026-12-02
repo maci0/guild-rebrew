@@ -5,10 +5,10 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl fcn_004e8ad0(int);
+int __cdecl amt_GetOfficeGroup(int);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, void*);
-int __cdecl fcn_0042e410(int);
-int __cdecl fcn_0050dac0(short);
+int __cdecl gm_RandomMod(int);
+int __cdecl gm_CalcPersonWealth(short);
 void __cdecl io_FormatTextBuffer(char*, int, int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
@@ -38,7 +38,7 @@ int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
 	if (*(unsigned char*) ((char*) ent + 0x166) == 0) {
 		return 0x400;
 	}
-	r = fcn_004e8ad0(*(unsigned char*) ((char*) ent + 0x166));
+	r = amt_GetOfficeGroup(*(unsigned char*) ((char*) ent + 0x166));
 	if (r == 0 || r >= 7) {
 		return 0x400;
 	}
@@ -70,9 +70,9 @@ int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
 	}
 	return 0x400;
 found:
-	v = fcn_0042e410(4) & 0xffff;
+	v = gm_RandomMod(4) & 0xffff;
 	d = (double) v + 2.0;
-	w = fcn_0050dac0(*(short*) hit);
+	w = gm_CalcPersonWealth(*(short*) hit);
 	v = (int) (((double) w * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
 	    *(unsigned short*) hit, *(unsigned short*) ent,

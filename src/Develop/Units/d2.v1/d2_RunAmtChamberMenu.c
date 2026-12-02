@@ -7,6 +7,13 @@ extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac994[];
+#if defined(REBREW_GOLD)
+#define CHAMBER_FORM ((char*)0x0062d224)
+#define CHAMBER_TITLES ((int*)0x0143ec88)
+#else
+#define CHAMBER_FORM s_6ac994
+#define CHAMBER_TITLES ((int*)g_14a9de8)
+#endif
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -21,7 +28,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005cde50 */
 /* ADDRESS: GOLDDE 0x005af8e0 */
-void __cdecl d2_RunAmtChamberMenu(void (*cb)(int), int textId, int enableFirst)
+void __cdecl d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 {
 	int btn[14];
 	int dlg;
@@ -36,7 +43,7 @@ void __cdecl d2_RunAmtChamberMenu(void (*cb)(int), int textId, int enableFirst)
 	btn[11] = 1;
 	btn[12] = 2;
 	btn[13] = 3;
-	dlg = d2_LoadForm(0, 0, s_6ac994);
+	dlg = d2_LoadForm(0, 0, CHAMBER_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	if (textId)
@@ -54,15 +61,28 @@ void __cdecl d2_RunAmtChamberMenu(void (*cb)(int), int textId, int enableFirst)
 	for (i = 0; i < 7; i++) {
 		if (i != 0 || enableFirst != 0) {
 			id = btn[i];
+#if defined(REBREW_GOLD)
+			g_00f8f080[id].f4c = 1;
+			g_00f8f080[id].flags = 3;
+#else
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
+#endif
 		}
 		id = btn[i];
+#if defined(REBREW_GOLD)
+		g_00f8f080[id].font = 0x55;
+		d2_ShowCenteredText(CHAMBER_TITLES[btn[i + 7]],
+			g_00f8f080[id].x - *(short*)(d2_CurrentWindow + 4) + 0x20,
+			g_00f8f080[id].y - *(short*)(d2_CurrentWindow + 6) - 0x19,
+			200, 0x55);
+#else
 		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].font)) = 0x55;
 		d2_ShowCenteredText(*(int*) ((int) &g_14a9de8 + btn[i + 7] * 4),
 			     *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].x)) - *(int*) (d2_CurrentWindow + 4) + 0x20,
 			     *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].y)) - *(int*) (d2_CurrentWindow + 8) - 0x19,
 			     200, 0x55);
+#endif
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;
@@ -79,7 +99,7 @@ void __cdecl d2_RunAmtChamberMenu(void (*cb)(int), int textId, int enableFirst)
 			}
 			if (cb != 0 && sel > -1 && sel < 7) {
 				d2_SetFormVisibility(dlg, 0);
-				(*cb)(btn[sel + 7]);
+				((void (__cdecl *)(int))cb)(btn[sel + 7]);
 				d2_SetFormVisibility(dlg, 1);
 			}
 		}

@@ -16,7 +16,7 @@ typedef struct {
 } Rec;
 
 extern int __cdecl _ftol(void);
-extern int __cdecl fcn_0064d3f8(void);
+extern int __cdecl rand(void);
 extern float g_6628cc;
 extern float g_6628d8;
 extern float g_662948;
@@ -77,20 +77,20 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 				break;
 			if (!(rec->fl & 1)) {
 				rec->fl |= 1;
-				rec->nx = (float) fcn_0064d3f8() * 3.0518509447574615e-05f - g_6628cc;
+				rec->nx = (float) rand() * 3.0518509447574615e-05f - g_6628cc;
 				rec->ny = (*(float*) (a0 + 4) + 1.0f) *
-				                            (float) fcn_0064d3f8() * 3.0518509447574615e-05f +
+				                            (float) rand() * 3.0518509447574615e-05f +
 				                        *(float*) (a0 + 0xc);
-				rec->nz = (float) fcn_0064d3f8() * 3.0518509447574615e-05f - g_6628cc;
-				rec->px = (float) fcn_0064d3f8() * *(float*) (a0 + 4) * 6.10370189e-05f -
+				rec->nz = (float) rand() * 3.0518509447574615e-05f - g_6628cc;
+				rec->px = (float) rand() * *(float*) (a0 + 4) * 6.10370189e-05f -
 				                *(float*) (a0 + 4);
 				v = (rec->ny - 55.0f) * *(float*) (a0 + 8);
-				rec->py = v - ((float) fcn_0064d3f8() * 3.05185108e-06f +
+				rec->py = v - ((float) rand() * 3.05185108e-06f +
 				                           0.2f);
 				rec->pz = ((rec->ny - 55.0f) +
 				                          rec->py) *
 				                         *(float*) a0 +
-				                     (float) fcn_0064d3f8() * g_662a40 +
+				                     (float) rand() * g_662a40 +
 				                     0.4f;
 				rec->t = timeNow;
 				rec->w = *(float*) (a0 + 0xe4);

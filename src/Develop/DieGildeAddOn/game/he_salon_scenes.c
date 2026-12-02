@@ -36,9 +36,9 @@ int __cdecl d2_ClearSurface(int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 void __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl fcn_00505370(unsigned char*);
+int __cdecl gm_CheckEntityType(unsigned char*);
 void __cdecl init_LoadGebaeudeScene(int);
-void __cdecl fcn_00510c90(int);
+void __cdecl init_LoadObjektScene(int);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
 void __cdecl d3_InitUniverse(char);
@@ -99,11 +99,11 @@ void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 	}
 	else {
 		if (gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, sceneId)) {
-			if (!fcn_00505370(entity)) {
+			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||
 					    g_1043695[init_SceneContextIndices[sceneId] * 0x3dc]) {
-						fcn_00510c90(sceneId);
+						init_LoadObjektScene(sceneId);
 					}
 					d3_SelectSceneContext(init_SceneContextIndices[sceneId], 0);
 					d3_UpdateBuildingView(entity, sceneId);

@@ -15,7 +15,7 @@ typedef struct tag7 {
 #pragma pack(pop)
 /* SIZE 0x7 */
 
-/* packet body built for fcn_004c5530: church sermon (type 0x2b) */
+/* packet body built for cm_SendCopyEntityData: church sermon (type 0x2b) */
 typedef struct SERMON_ACTION_PKT {
 	int f0;
 	char b4;
@@ -31,7 +31,7 @@ typedef struct SERMON_ACTION_PKT {
 } SERMON_ACTION_PKT;
 /* SIZE 0xf8 */
 
-/* picture/text description passed to fcn_005ca560 and fcn_005ca740 */
+/* picture/text description passed to d2_BuildPersonStatusDesc and d2_DrawPersonCard */
 typedef struct SERMON_TARGET_SEL {
 	char* e;
 	char pad4[0xc];

@@ -1,5 +1,5 @@
 /* Pleite cutscene setup handler, 0x4e3020..0x4e32be (671 bytes).  Registered
- * with id 9 through fcn_004e7160 at 0x4e72b9; frame is a 0x22D0-byte local
+ * with id 9 through cut_RegisterEventCallbacks at 0x4e72b9; frame is a 0x22D0-byte local
  * block with two `add esp,0x22D0; ret` exits at 0x4e329c/0x4e32a2 and
  * 0x4e32b8/0x4e32be. */
 
@@ -37,7 +37,7 @@ void __cdecl d3_DestroySceneRain(void);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl sb_ReleaseSampleBank(void* h);
-void __cdecl fcn_004e4eb0(void);
+void __cdecl msx_RestoreMusicIfAllowed(void);
 void __cdecl main_ExitToFrameHandler(int p);
 void __cdecl gm_LiquidateEntityAssets(void* a, void* b, int c);
 void __cdecl cut_RegisterEventCallbacks(void);
@@ -121,7 +121,7 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	cut_CleanupCutscene();
 	d3snd_StopTrackedVoices();
 	sb_ReleaseSampleBank((void*) handle);
-	fcn_004e4eb0();
+	msx_RestoreMusicIfAllowed();
 	flags = gm_ClientModeFlags;
 	cut_StartTick = 0;
 	if ((flags & 8) != 0) {

@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 extern D2_RADIO_SLOT d2_RadioSlots[8];
 extern D2_RADIO_SLOT d2_RadioSlots[8];
-// fcn_004bf3e0: first i with table[i].id != -1 && table[i].b == a
+// d2_FindRadioSlotByValue: first i with table[i].id != -1 && table[i].b == a
 // (GOLDTL 0x10058a0 / GOLD 0xf812a0).
 
 /* ADDRESS: GOLD 0x004bf3e0 */

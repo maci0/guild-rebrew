@@ -9,8 +9,8 @@ int __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
 int __cdecl cm_SendSetHE(int a, char* e);
 int __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 int __cdecl he_PostEntityMessage(int a, int b, char* s, int c, int d, int e);
-int __cdecl fcn_004e7b70(char* e, void* a, void* b);
-int __cdecl fcn_0042e410(int code);
+int __cdecl srv_GetEntityOfficeSlot(char* e, void* a, void* b);
+int __cdecl gm_RandomMod(int code);
 float __cdecl gm_GetEntitySkill(char* e, int a);
 int __cdecl amt_AdjustOfficeHoldersFavor(char* e, int a, int b);
 int __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
@@ -110,15 +110,15 @@ void __cdecl he_StartDuellCutscene(char* action)
 		    text, 0, 0x5fa, 0);
 	}
 	if (*(unsigned char*) (target + 0x166) != 0) {
-		home = fcn_004e7b70(target, tmp, tmp2);
+		home = srv_GetEntityOfficeSlot(target, tmp, tmp2);
 		if (home != 0) {
 			level = tmp[1];
 		} else {
-			level = (fcn_0042e410(3) & 0xffff) + 1;
+			level = (gm_RandomMod(3) & 0xffff) + 1;
 		}
 	}
 	dmg = -9 - (int) (gm_GetEntitySkill(challenger, 4) * 8.0f);
-	dmg -= fcn_0042e410(8) & 0xffff;
+	dmg -= gm_RandomMod(8) & 0xffff;
 	amt_AdjustOfficeHoldersFavor(target, level, dmg);
 	cm_RequestCopyEntityData(*(int*) (target + 4),
 	    *(int*) (challenger + 4), -0x14, 1);

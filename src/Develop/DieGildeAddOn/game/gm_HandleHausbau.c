@@ -34,12 +34,12 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
 void __cdecl cm_RequestSysMessage(int, void*);
 void __cdecl cm_RequestDestroyBuilding(int);
-void __cdecl fcn_005001e0(void*, int);
+void __cdecl sim_PriorityUpdate(void*, int);
 void __cdecl gm_AddTime(void*, int, int, int);
 int __cdecl gm_CompareGameTime(int*, int*);
 int __cdecl gm_GetSeason(int);
 void __cdecl fcn_005015e0(void*, int, int, int);
-int __cdecl fcn_00509570(int);
+int __cdecl gm_GetEntityTableEntry(int);
 int __cdecl gm_CalcWorkMinutesBetween(int*, int*);
 int __cdecl gm_DebitCityTreasury(int);
 int __cdecl d3_BindEntitySceneObject(int, void*, int);
@@ -51,11 +51,11 @@ void __cdecl d3_UpdateBuildStageMeshes(int);
 int __cdecl d3_CountBuildStageMeshes();
 int __cdecl he_CreateGebaeudeSceneModel(void*, void*, void*, void*, void*);
 void __cdecl d3_ReleaseUnusedSceneObjects();
-int __cdecl fcn_005985f0(void*, int);
-int __cdecl fcn_00508e40(int);
-int __cdecl fcn_0051af00(char*, int, ...);
-int __cdecl fcn_0064d228();
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl lc_GetGebaeudeBauplatz(void*, int);
+int __cdecl gm_LookupEntityRecordById(int);
+int __cdecl io_FormatTextBuffer(char*, int, ...);
+int __cdecl _ftol();
+int __cdecl sprintf(char*, char*, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 double __cdecl sqrt(double);
 
@@ -99,11 +99,11 @@ void __cdecl gm_HandleHausbau(int a0)
 			break;
 		}
 		if (*(int*) (buildAction + 0xac) != *(int*) ((int) gm_CityEntity + 4)) {
-			v8 = fcn_00508e40(*(int*) (buildAction + 0xac));
+			v8 = gm_LookupEntityRecordById(*(int*) (buildAction + 0xac));
 			if (v8) {
 				*(int*) (buildAction + 0xcc) = cm_RequestMoveCredits(-1, *(int*) (buildAction + 0xac),
 					(v8 & 0xffffff00) | gm_ActiveTownIndex, *(int*) (buildAction + 0xb4));
-				v8 = fcn_00509570(v8);
+				v8 = gm_GetEntityTableEntry(v8);
 				if (v8) {
 					*(int*) (v8 + 0x54) = *(int*) (v8 + 0x54) + *(int*) (buildAction + 0xb4);
 				}
@@ -203,7 +203,7 @@ LfailB:
 		*(int*) (buildAction + 0x84) = -1;
 		d3_SelectSceneContext(0, 1);
 		fcn_005015e0(&v15, 0, 0, *(int*) (buildAction + 0xb8));
-		if (!v15 || !fcn_005985f0(v16, (int) v15)) {
+		if (!v15 || !lc_GetGebaeudeBauplatz(v16, (int) v15)) {
 			*(int*) (buildAction + 0x84) = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
@@ -272,7 +272,7 @@ LfailB:
 		}
 		d3_SelectSceneContext(0, 1);
 		fcn_005015e0(&v15, 0, 0, *(int*) (buildAction + 0xb8));
-		if (!fcn_005985f0(v16, (int) v15)) {
+		if (!lc_GetGebaeudeBauplatz(v16, (int) v15)) {
 			*(int*) (buildAction + 0x84) = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
@@ -317,7 +317,7 @@ LfailB:
 		}
 		if (*(int*) (buildAction + 0xbc) == -1 && *(int*) (buildAction + 0xc8) >= 2) {
 			d3_SelectSceneContext(0, 1);
-			fcn_0064d41a(v19, (char*) 0x6a7d60, *(int*) (buildAction + 4));
+			sprintf(v19, (char*) 0x6a7d60, *(int*) (buildAction + 4));
 			v8 = d3_FindSceneObject(0, 0x1c0, 0, v19);
 			d3_TransformPoint((char*) v8, (char*) (v8 + 0x4c), (float*) v20);
 			v21 = 1e+35f;
@@ -431,13 +431,13 @@ LfailB:
 				}
 				if (gm_SlotTableKindView[*(unsigned short*) (v15 + 0x27)].kind == 6) {
 					if (*(unsigned char*) v15 >= 4 && *(unsigned char*) v15 <= 7) {
-						fcn_0051af00(messageText, 0x1c2f, v15);
+						io_FormatTextBuffer(messageText, 0x1c2f, v15);
 						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)].entity_id,
 							*(int*) (buildAction + 0x10), messageText, 1, 0x5f6, *(int*) (v15 + 1), -1, 0,
 							(char*) 0x6a7d8c);
 					}
 					else {
-						fcn_0051af00(messageText, 0x1c27, v15);
+						io_FormatTextBuffer(messageText, 0x1c27, v15);
 						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)].entity_id,
 							*(int*) (buildAction + 0x10), messageText, 0, 0x5f6, *(int*) (v15 + 1), -1, 0,
 							(char*) 0x6a7d8c);
@@ -450,7 +450,7 @@ LfailB:
 					do {
 						if ((*(char*) (v27 - 2) == 6 || *(char*) (v27 - 2) == 7)
 							&& *(int*) v27 != ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)].entity_id) {
-							fcn_0051af00(messageText, 0x1c30, *(unsigned short*) (v15 + 0x27),
+							io_FormatTextBuffer(messageText, 0x1c30, *(unsigned short*) (v15 + 0x27),
 								(void*) (*(unsigned char*) v15 * 0xe + 0x48e));
 							fcn_00545e80(*(int*) v27, -1, messageText, 0, 0x607, *(int*) (v15 + 1), -1, 0,
 								(char*) 0x6a7d68);
@@ -471,7 +471,7 @@ LfailB:
 					*(int*) v27 = (int) v15;
 				}
 			}
-			fcn_005001e0((void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)]),
+			sim_PriorityUpdate((void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)]),
 				(int) v15);
 			d3_SelectSceneContext(savedContext, 1);
 			*(int*) (buildAction + 0x7c) = 0;

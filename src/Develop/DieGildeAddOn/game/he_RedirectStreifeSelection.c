@@ -2,7 +2,7 @@ extern int g_7e4318;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntityIdField[];
 
-/* SIZE 0xf8: stack message sent through fcn_004c5530 */
+/* SIZE 0xf8: stack message sent through cm_SendCopyEntityData */
 typedef struct {
 	int h0;
 	unsigned char kind;

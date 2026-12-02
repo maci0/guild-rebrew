@@ -12,7 +12,7 @@ typedef struct Surf {
 } Surf;
 
 #if defined(REBREW_GOLD)
-void __cdecl fcn_0041e6d0(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 #endif
 
 /* ADDRESS: GOLD 0x004798e0 */
@@ -30,7 +30,7 @@ void __cdecl d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 	case 16:
 #if defined(REBREW_GOLD)
 		off = s->pitch * y + x;
-		fcn_0041e6d0(((unsigned short*) s->bits)[off], &c0, &c1, &c2);
+		d3_UnpackSurfaceRgb(((unsigned short*) s->bits)[off], &c0, &c1, &c2);
 #else
 		c0 = (unsigned char) y;
 		c1 = (unsigned char) y;

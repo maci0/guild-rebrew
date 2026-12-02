@@ -58,12 +58,12 @@ int __cdecl he_StartHandlungSearch(int, int, int, int, int, ...);
 int __cdecl d2_AddWindowValueGauge(int, ...);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 int __cdecl d2_SetElementFont(int, int);
-int __cdecl fcn_005462a0(void);
-int __cdecl fcn_00502850(void);
+int __cdecl he_fn_Handlung(void);
+int __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_CreateGuiWindow(int, ...);
 int __cdecl fcn_00466330(int, int);
 int __cdecl gm_CalcEscortCost(int, int);
-void __cdecl fcn_0051af00(int, int, ...);
+void __cdecl io_FormatTextBuffer(int, int, ...);
 int __cdecl cm_BeginPacketFieldDelta(char*, int);
 int __cdecl cm_AppendCommandSyncField(int, int, int, void*);
 void __cdecl cm_SendSetAttribute(void);
@@ -74,7 +74,6 @@ void __cdecl d2_RunTradeRouteEditor(int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl gm_GetStorageSlotCapacity(int, int);
 int __cdecl d2_AddWindowField(int, int, int, int, int);
-int __cdecl fcn_0064d41a(int, int, int, int, int);
 int __cdecl d2_UpdateActiveItemSlots(void);
 void __cdecl ResetDisplayCounters(void);
 int __cdecl d2_AddDisplayCounter(int, int);
@@ -110,7 +109,7 @@ int __cdecl cm_RequestClearLagerslot(int, int);
 int __cdecl d2_RunCityScrollMapDialog(int, int, int, int, int);
 int __cdecl gm_CheckEntityType(int);
 int __cdecl d3snd_PlayWorkerOrderVoice(void);
-int __cdecl fcn_005ba0e0(int, int, int, int, int, float, int, int);
+int __cdecl ob_TransportFromLager(int, int, int, int, int, float, int, int);
 void __cdecl gm_CalcEntityInventoryStats(int, int*);
 int __cdecl main_RunFrameLoop(void*, int);
 
@@ -693,10 +692,10 @@ l_next:
 			*(int*) (i + 0x5a) = gm_GameTimeSliceDword;
 			*(short*) (i + 0x5e) = gm_GameTimeTailWord;
 			*(int*) (i + 0x70) = -1;
-			i = fcn_005462a0();
+			i = he_fn_Handlung();
 		}
 l_fill_next:
-		f.v20 = (int) fcn_00502850();
+		f.v20 = (int) gm_NextEntityQueryMatch();
 		if (++f.v30 >= 0x10) {
 			break;
 		}
@@ -715,7 +714,7 @@ l_fill_next:
 					f.v6D8[j].f04 = i;
 				}
 			}
-			i = fcn_005462a0();
+			i = he_fn_Handlung();
 		} while (i != 0);
 	}
 	f.v48 = 0;
@@ -761,7 +760,7 @@ l_slot:
 	}
 	j = gm_CalcEscortCost(*(int*) (f.v15C + 0xac),
 	                 (int) (*(signed char*) (idx + 0x28)));
-	fcn_0051af00((int) (g_00f8f080[e->f18].u.text + 0x3c),
+	io_FormatTextBuffer((int) (g_00f8f080[e->f18].u.text + 0x3c),
 	             (int) (*(signed char*) (idx + 0x28)) + 0xe4, j);
 	if (d2_DialogButtonAction == -1) {
 		goto l_slot_handles;
@@ -856,7 +855,7 @@ l_slot_handles:
 					*(int*) ((int) g_00f8f080 + k + 0x1d0) = 0;
 					*(int*) ((int) g_00f8f080 + k + 0x5c) = 1;
 				}
-				fcn_0064d41a((int) (g_00f8f080[i].u.text + 0x3c), (int) "%s~ %li %s",
+				sprintf((int) (g_00f8f080[i].u.text + 0x3c), (int) "%s~ %li %s",
 				             d2_ObjektNameTable[(int) (*(unsigned short*) (f.v15C + 0x44 + f.v24 * 2)) * 2],
 				             ((int*) (f.v15C + 0x64))[f.v24],
 				             *(int*) 0x144a160);
@@ -1072,7 +1071,7 @@ l_5bc2f8:
 	if (f.v3c != 0 || f.v4c != 0) {
 		goto l_5bc370;
 	}
-	fcn_0051af00((int) f.v15D8, 0xee, f.v14);
+	io_FormatTextBuffer((int) f.v15D8, 0xee, f.v14);
 	d2_ShowStatusBanner((int) (f.v15D8 + 0xc));
 	goto l_5bc1d7;
 l_5bc370:
@@ -1168,7 +1167,7 @@ l_5bc253:
 		cm_SendSellObjekt(*(int*) (f.v18 + 2), *(int*) (f.v98 + 2), slot_value, idx,
 		             f.v34, (int) (*(float*) &f.v10 * *(float*) &f.v64));
 		if (*(float*) &f.v64 == 1.0f) {
-			fcn_0051af00((int) (f.v210 + 0x238), 0xed,
+			io_FormatTextBuffer((int) (f.v210 + 0x238), 0xed,
 			             (int) (*(float*) &f.v28 * *(float*) &f.v64
 			                    - *(float*) &f.v28));
 			d2_ShowStatusBanner((int) (f.v210 + 0x240));
@@ -1180,7 +1179,7 @@ l_5bc253:
 		if (j <= 0) {
 			continue;
 		}
-		fcn_0051af00((int) (f.v210 + 0x238), 0xeb, slot_value + slot_value + 0x9a8);
+		io_FormatTextBuffer((int) (f.v210 + 0x238), 0xeb, slot_value + slot_value + 0x9a8);
 		d2_ShowModalMessageBox((int) (f.v210 + 0x238), 0x100);
 	}
 l_5bcab6:
@@ -1268,7 +1267,7 @@ l_5bc453:
 		goto l_5bc1d3;
 	}
 	/* 0x5bc5a2: no trade entry, refresh the pick slot text */
-	fcn_0051af00((int) (f.v210 + 0x348), 0xef);
+	io_FormatTextBuffer((int) (f.v210 + 0x348), 0xef);
 	d2_ShowModalMessageBox((int) (f.v210 + 0x348), 0x100);
 	goto l_5bc1d3;
 
@@ -1280,7 +1279,7 @@ l_5bc5ce:
 	if (f.v3c != 0 || f.v4c != 0) {
 		goto l_5bc632;
 	}
-	fcn_0051af00((int) f.v16D8, 0xee, f.v14);
+	io_FormatTextBuffer((int) f.v16D8, 0xee, f.v14);
 	d2_ShowStatusBanner((int) (f.v16D8 + 0xc));
 	goto l_5bc1d7;
 
@@ -1559,7 +1558,7 @@ l_5bcf9f:
 				j++;
 			}
 		}
-		fcn_0051af00((int) (f.v210 + 0x138), 0xce, j, 0xc10);
+		io_FormatTextBuffer((int) (f.v210 + 0x138), 0xce, j, 0xc10);
 		idx = d2_RunCityScrollMapDialog(0x11, (int) f.v210, (int) (f.v210 + 0x138), 0, 0);
 		if (idx == 0 || idx == entity) {
 			goto l_5bd26b;
@@ -1578,7 +1577,7 @@ l_5bcf9f:
 				continue;
 			}
 			if (*(char*) idx == 0x47 && *(short*) e->f00 != 0x136) {
-				fcn_0051af00((int) (f.v210 + 0x138), 0xe9);
+				io_FormatTextBuffer((int) (f.v210 + 0x138), 0xe9);
 				d2_ShowModalMessageBox((int) (f.v210 + 0x138), 0x100);
 				continue;
 			}
@@ -1607,7 +1606,7 @@ l_5bd177:
 				continue;
 			}
 			if (*(char*) idx == 0x47 && *(short*) e->f00 != 0x136) {
-				fcn_0051af00((int) (f.v210 + 0x138), 0xe9);
+				io_FormatTextBuffer((int) (f.v210 + 0x138), 0xe9);
 				d2_ShowModalMessageBox((int) (f.v210 + 0x138), 0x100);
 				continue;
 			}
@@ -1629,7 +1628,7 @@ l_5bd177:
 
 l_5bd240:
 		if (f.v10 > 0) {
-			fcn_0051af00((int) (f.v210 + 0x138), 0xe3, f.v10);
+			io_FormatTextBuffer((int) (f.v210 + 0x138), 0xe3, f.v10);
 			d2_ShowStatusBanner((int) (f.v210 + 0x138));
 		}
 l_5bd26b:
@@ -1670,7 +1669,7 @@ l_5bd26b:
 		*(short*) &f.vC4 = gm_GameTimeTailWord;
 		gm_AddTime((int) &f.vB8, 0, f.vCC * 4, 0);
 		gm_PackGameTime((int) &f.vB8, (int) &f.vC8);
-		fcn_0051af00((int) (f.v210 + 0x348), 0xdd, f.v20, f.v24,
+		io_FormatTextBuffer((int) (f.v210 + 0x348), 0xdd, f.v20, f.v24,
 		             (int) ((signed char*) &f.vC8)[0],
 		             (int) ((signed char*) &f.vC8)[1],
 		             (int) *(short*) ((char*) &f.vC8 + 2));

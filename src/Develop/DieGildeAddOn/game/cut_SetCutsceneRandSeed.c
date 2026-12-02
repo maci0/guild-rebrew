@@ -1,5 +1,5 @@
 
-/* fcn_004e52a0: [0x92c4e0]=a; sprintf(buf, (const char*)0x60e9ec, a). */
+/* cut_SetCutsceneRandSeed: [0x92c4e0]=a; sprintf(buf, (const char*)0x60e9ec, a). */
 
 #include <stdio.h>
 

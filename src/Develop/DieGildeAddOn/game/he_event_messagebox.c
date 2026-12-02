@@ -25,8 +25,8 @@ int __cdecl gm_CompareGameTime(void*, void*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl he_FreeAction(char*);
 void __cdecl d2_CenterDialogWindows(int);
-int __cdecl fcn_004727a0(int, int);
-int __cdecl fcn_00519190(int, ...);
+int __cdecl d2_SetForm(int, int);
+int __cdecl io_AppendText(int, ...);
 void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
 void __cdecl d2_HighlightSelectedControl(int);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
@@ -35,7 +35,7 @@ void __cdecl gm_AddTime(void*, int, int, int);
 char* __cdecl cut_FindCutsceneById(int);
 int __cdecl cut_RemoveParticipant(int, int);
 void __cdecl cm_RequestRemoveCutsceneParticipant(int, int);
-int __cdecl fcn_00503fe0(int, int, int);
+int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 void __cdecl io_ClearInputState(void);
 void __cdecl d2_CloseActionPopup(char*);
@@ -83,25 +83,25 @@ void __cdecl he_RunEventMessagebox(char* e)
                 win = d2_VisitedBuilding;
             else if (d2_InteriorBuilding != 0)
                 win = d2_InteriorBuilding;
-            fcn_004727a0(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
             if (win != 0 && *(int*) (win + 1) == *(int*) (e + 0xb0) && *(unsigned char*) (e + 0xbc) == 0
                 && ((sv_SelectedBuilding != 0 && *(int*) (sv_SelectedBuilding + 2) == *(int*) (e + 0xb4)) || *(int*) (e + 0xb4) == -1)) {
-                fcn_00519190(0x1ba2);
+                io_AppendText(0x1ba2);
             } else {
-                fcn_00519190(0x1ba1);
+                io_AppendText(0x1ba1);
             }
         } else if (*(unsigned char*) (e + 0xf0) & 1) {
             d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_BIG", *(int*) (e + 0xac));
             if (*(int*) (e + 0x74) == 0)
                 goto done;
-            fcn_004727a0(*(int*) (*(int*) (e + 0x74) + 8), 1);
-            fcn_00519190(0x1ba3);
+            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            io_AppendText(0x1ba3);
         } else if (*(unsigned char*) (e + 0xf0) & 0x20) {
             d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMsgbox_History", *(int*) (e + 0xac));
             if (*(int*) (e + 0x74) == 0)
                 goto done;
-            fcn_004727a0(*(int*) (*(int*) (e + 0x74) + 8), 1);
-            fcn_00519190(0x1ba3);
+            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            io_AppendText(0x1ba3);
         } else if (*(unsigned char*) (e + 0xf0) & 4) {
             d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_Cutscenes", *(int*) (e + 0xac));
         } else if (*(unsigned char*) (e + 0xf0) & 0x40) {
@@ -110,8 +110,8 @@ void __cdecl he_RunEventMessagebox(char* e)
             d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox", *(int*) (e + 0xac));
             if (*(int*) (e + 0x74) == 0)
                 goto done;
-            fcn_004727a0(*(int*) (*(int*) (e + 0x74) + 8), 1);
-            fcn_00519190(0x7d);
+            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            io_AppendText(0x7d);
         }
 done:
         if (*(int*) (e + 0x74) == 0) {
@@ -119,8 +119,8 @@ done:
             return;
         }
         d2_CenterDialogWindows(*(int*) (*(int*) (e + 0x74) + 8));
-        fcn_004727a0(*(int*) (*(int*) (e + 0x74) + 8), 0);
-        fcn_00519190(0x679060, *(int*) (e + 0x7c));
+        d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 0);
+        io_AppendText(0x679060, *(int*) (e + 0x7c));
         if (gm_InWorldHud != 2)
             sb_PlayVoice((int) g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
         if (*(unsigned char*) (e + 0xf0) & 8)
@@ -242,7 +242,7 @@ exit_a:
                     *(int*) (rec + 4) = 1;
             }
             if (*(unsigned char*) (e + 0xf0) & 2) {
-                rec = (char*) fcn_00503fe0(1, 1, *(int*) (e + 0xb0));
+                rec = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
                 if (rec == 0)
                     return;
                 d2_EnterBuildingObjekt(rec, *(int*) (e + 0xb4), e + 0xbc);

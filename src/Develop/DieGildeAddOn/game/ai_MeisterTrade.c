@@ -85,7 +85,7 @@ typedef struct {
 	int flags54;			/* +0x54 */
 } Town;
 
-/* Stock/Stats record filled by fcn_0050cce0 and fcn_0050de80, 0xb8 bytes. */
+/* Stock/Stats record filled by gm_CollectBuildingStock and gm_CalcEntityInventoryStats, 0xb8 bytes. */
 typedef struct {
 	int cap;			/* +0x00 */
 	int n;				/* +0x04 */

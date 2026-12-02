@@ -18,6 +18,16 @@ typedef struct
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14aadc8;
 #include "Develop/DieGildeAddOn/game/aemter.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define OFFICE_WINDOWS g_f8f120
+#define OFFICE_TITLE (*(int*)0x0143fc68)
+#define OFFICE_NAMES ((char**)0x0143ab0c)
+#else
+#define OFFICE_WINDOWS ((D2_WIN*)d2_Windows)
+#define OFFICE_TITLE g_14aadc8
+#define OFFICE_NAMES amt_OfficeNames
+#endif
 
 int __cdecl d2_ClearAndScrollSubform(int, int, int);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
@@ -37,14 +47,14 @@ int __cdecl d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alter
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
-	half = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width / 2;
-	d2_ShowCenteredText(g_14aadc8, half, 8, half * 2, 0x55);
+	half = OFFICE_WINDOWS[d2_CurrentWindowId].width / 2;
+	d2_ShowCenteredText(OFFICE_TITLE, half, 8, half * 2, 0x55);
 	pos = 0x28;
 	cat = 0x28;
 	for (i = 0; i < n; i++) {
 		if (items[i].x34 != cat) {
 			cat = items[i].x34;
-			d2_ShowCenteredText((int) amt_OfficeNames[cat], half, pos, half * 2, 0x55);
+			d2_ShowCenteredText((int) OFFICE_NAMES[cat], half, pos, half * 2, 0x55);
 			pos += 0x19;
 		}
 		items[i].x10 = 0x4b;
@@ -53,7 +63,12 @@ int __cdecl d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alter
 		pos += 0x70;
 	}
 	d2_EnableDialogItems(n, items);
+#if defined(REBREW_GOLD)
+	g_f8f120[d2_CurrentWindowId].scroll = y;
+	g_f8f120[d2_CurrentWindowId].step = 0x70;
+#else
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+#endif
 	return 1;
 }

@@ -5,7 +5,7 @@
 int __cdecl d2_FindResourceByName(const char* name);
 int __cdecl d2_GetResourceBankEntry(int obj, unsigned int idx);
 int __cdecl d2_DrawShapeFrame(int x, int y, int surf, void* font, int c);
-int __cdecl fcn_0047cad0(int x, int y, int surf, char* font, unsigned char c);
+int __cdecl d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* font, unsigned char c);
 
 #define D2_DRAW_DIMMED ((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)
 #define DEFAULT_FONT_BANK (*(char**) 0x6ed948)
@@ -82,7 +82,7 @@ void __cdecl d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned
 				}
 				d2_DrawShapeFrame(x, y, surf, DEFAULT_FONT_BANK, c);
 				if (flags & 2) {
-					fcn_0047cad0(x, y, surf, DEFAULT_FONT_BANK, c);
+					d2_DrawShapeFrameHighlighted(x, y, surf, DEFAULT_FONT_BANK, c);
 				}
 				if (flags & 1) {
 					D2_DRAW_DIMMED(x, y, surf, DEFAULT_FONT_BANK, c);

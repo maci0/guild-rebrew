@@ -2,7 +2,7 @@ void __cdecl m_FreeTracked(int);
 int __cdecl m_alloc(int, int);
 
 /* ADDRESS: GOLD 0x0043cc10 */
-void __cdecl fcn_0043cc10(int p)
+void __cdecl d3_AllocObjectGeometry(int p)
 {
 	int a;
 	int n;

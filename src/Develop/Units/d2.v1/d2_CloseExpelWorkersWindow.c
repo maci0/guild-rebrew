@@ -1,5 +1,5 @@
 
-// fcn_005da160 — fcn_004758e0([0x62dda0]); [0x62dda0] = -1.
+// d2_CloseExpelWorkersWindow — d2_FreeWindowSlot([0x62dda0]); [0x62dda0] = -1.
 
 int __cdecl d2_FreeWindowSlot(int);
 

@@ -1,10 +1,7 @@
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
-int __cdecl fcn_0064e2f9(void*, int);
-int __cdecl fcn_0064e48f(void*, int, int);
-int __cdecl fcn_0064ebe4(void*, int, int, void*);
-int __cdecl fcn_0064e1fd(void*);
+int __cdecl _wfopen(void*, int);
 void* __cdecl m_alloc(int, int);
 void __cdecl m_FreeTracked(void*);
 
@@ -17,19 +14,19 @@ unsigned char __cdecl d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 	int v9;
 	int v12;
 
-	f = (void*) fcn_0064e2f9(path, 0x6750e8);
+	f = (void*) _wfopen(path, 0x6750e8);
 	if (f) {
-		fcn_0064e48f(f, 0xe, 0);
-		fcn_0064ebe4(&hdr, 1, 0x28, f);
+		fseek(f, 0xe, 0);
+		fread(&hdr, 1, 0x28, f);
 		if (!hdr.biClrUsed) {
 			hdr.biClrUsed = 0x100;
 		}
-		fcn_0064e48f(f, hdr.biClrUsed * 4 + 0x36, 0);
+		fseek(f, hdr.biClrUsed * 4 + 0x36, 0);
 		if (hdr.biCompression == 1) {
 			v12 = 0;
 			v9 = 0;
 			while (v9 < abs(hdr.biHeight)) {
-				fcn_0064ebe4(v10, 1, 2, f);
+				fread(v10, 1, 2, f);
 				if (!v10[0]) {
 					switch (v10[1]) {
 					case 0:
@@ -40,16 +37,16 @@ unsigned char __cdecl d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 						v9 = hdr.biHeight;
 						break;
 					case 2:
-						fcn_0064ebe4(v10, 1, 2, f);
+						fread(v10, 1, 2, f);
 						v12 += v10[0];
 						v9 += v10[1];
 						break;
 					default:
 						if ((v10[1] & 1) == 1) {
-							fcn_0064ebe4((char*) pixels + hdr.biWidth * v9 + v12, v10[1] + 1, 1, f);
+							fread((char*) pixels + hdr.biWidth * v9 + v12, v10[1] + 1, 1, f);
 						}
 						else {
-							fcn_0064ebe4((char*) pixels + hdr.biWidth * v9 + v12, v10[1], 1, f);
+							fread((char*) pixels + hdr.biWidth * v9 + v12, v10[1], 1, f);
 						}
 						v12 += v10[1];
 						break;
@@ -62,9 +59,9 @@ unsigned char __cdecl d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 			}
 		}
 		else {
-			fcn_0064ebe4(pixels, hdr.biHeight, hdr.biWidth, f);
+			fread(pixels, hdr.biHeight, hdr.biWidth, f);
 		}
-		fcn_0064e1fd(f);
+		fclose(f);
 		if (a3 && hdr.biHeight > 0) {
 			void* q;
 			int i;

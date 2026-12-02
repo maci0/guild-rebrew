@@ -14,7 +14,7 @@ typedef struct {
 extern char g_68ae9c[];
 
 int __cdecl cm_EnqueueClientPacket(char*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004b3e60 */
 int __cdecl cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
@@ -28,6 +28,6 @@ int __cdecl cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
 	buf[0x18] = (char) b;
 	*(quad16*) (buf + 0x19) = *(quad16*) v;
 	*(tri12*) (buf + 0x29) = *w;
-	fcn_0064d41a(buf + 0x9c, g_68ae9c, v[0], v[1], v[2]);
+	sprintf(buf + 0x9c, g_68ae9c, v[0], v[1], v[2]);
 	return cm_EnqueueClientPacket(buf);
 }

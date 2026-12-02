@@ -1,7 +1,7 @@
 /* Action handler registered for "bewegung/dreh_90_rechts" (index 7). It turns
  * the owner onto the requested heading and starts the matching 90 degree turn
  * animation. The 12 byte option block and the 2 x 0x58 frame pair are the same
- * aggregates StartObjectTransformAnimation hands to fcn_004339e0.
+ * aggregates StartObjectTransformAnimation hands to d3_CreateObjectAnimation.
  *
  * Reconstructed from the native body at 0x004079f0 (915 bytes).
  * The heading tests preserve x87 unordered handling: a NaN skips both

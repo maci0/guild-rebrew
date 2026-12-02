@@ -19,7 +19,7 @@ extern char s_67d8b0[];
 void* __cdecl m_alloc(int size, const char* tag);
 void* __cdecl d3_CreateSceneResource(int name, int a2);
 
-/* GOLD twin of GOLDTL fcn_004730c0: passes 1, not 0, as the second
+/* GOLD twin of GOLDTL d2_StartScreenFade: passes 1, not 0, as the second
  * argument of the texture load. */
 /* ADDRESS: GOLD 0x004767c0 */
 Sprite* __cdecl d2_CreateOverlaySprite(int x, int y, int w, int h, int textureName, int duration, int flags)

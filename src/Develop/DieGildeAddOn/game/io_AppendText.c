@@ -16,11 +16,7 @@ int __cdecl d2_FormatCurrencyString(int, int, char*);
 int __cdecl gm_FormatEntityTitleAndName(int, unsigned char, int, char*);
 int __cdecl io_CopyTrailingDigits(char*, int, char*);
 int __cdecl main_GetLanguage(void);
-char* __cdecl fcn_0064d41a(char*, char*, ...);
-char* __cdecl fcn_0064d530(char*, char*, unsigned);
-void* __cdecl fcn_0064d740(void*, const void*, unsigned);
 int __cdecl toupper(int);
-char* __cdecl fcn_00657a73(int, char*, int);
 long __cdecl atoi(char*);
 
 /*
@@ -97,7 +93,7 @@ int __cdecl io_AppendText(char* format_selector, ...)
 		if ((int)strlen((char*)v18) > 0x17c0) {
 			return -1;
 		}
-		fcn_0064d530(S.text, (char*)v18, 0x17c0);
+		strncpy(S.text, (char*)v18, 0x17c0);
 	} else {
 		strcpy(S.text, format_selector);
 	}
@@ -178,7 +174,7 @@ fmt:
 				return -1;
 			}
 			v20 = text_index - v08;
-			fcn_0064d740(S.text + v20 + 8 + strlen((char*)v18), S.text + text_index,
+			memcpy(S.text + v20 + 8 + strlen((char*)v18), S.text + text_index,
 				     strlen(S.text) - text_index + 2);
 		} else {
 		v20 = text_index - v08 - 1;
@@ -205,11 +201,11 @@ fmt:
 			v24 = io_SelectDelimitedString((char*)*(int*)(v1c * 4 + IO_APPEND_ADDRESS(0x14a540c, 0x144a36c)), digit, v08);
 			if (v20 >= 0) {
 				v20 = io_CopyTrailingDigits(S.text, v20, abuf[6]);
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x6a22d8, 0x64c824), (char*)v24,
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x6a22d8, 0x64c824), (char*)v24,
 					     abuf[6], (char*)v18);
 			} else {
 				v20 = text_index - v08;
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*)v24,
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*)v24,
 					     (char*)v18);
 			}
 			if (main_GetLanguage() == 0 && v10 == 2) {
@@ -224,11 +220,11 @@ fmt:
 			v24 = io_SelectDelimitedString((char*)*(int*)(v1c * 4 + IO_APPEND_ADDRESS(0x14a5400, 0x144a360)), digit, v08);
 			if (v20 >= 0) {
 				v20 = io_CopyTrailingDigits(S.text, v20, abuf[5]);
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x6a22d8, 0x64c824), (char*)v24,
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x6a22d8, 0x64c824), (char*)v24,
 					     abuf[5], (char*)v18);
 			} else {
 				v20 = text_index - v08;
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*)v24,
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*)v24,
 					     (char*)v18);
 			}
 			if (main_GetLanguage() == 0 && v10 == 4) {
@@ -243,11 +239,11 @@ fmt:
 			v24 = io_SelectDelimitedString((char*)*(int*)(v1c * 4 + IO_APPEND_ADDRESS(0x14a5418, 0x144a378)), digit, v08);
 			if (v20 >= 0) {
 				v20 = io_CopyTrailingDigits(S.text, v20, abuf[4]);
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x6a22d8, 0x64c824), (char*)v24,
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x6a22d8, 0x64c824), (char*)v24,
 					     abuf[4], (char*)v18);
 			} else {
 				v20 = text_index - v08;
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*)v24,
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48), (char*)v24,
 					     (char*)v18);
 			}
 			if (main_GetLanguage() == 0 && v10 == 6) {
@@ -307,7 +303,7 @@ fmt:
 			goto icon;
 		}
 		if (digit != -1) {
-			fcn_00657a73(digit, nbuf, 10);
+			itoa(digit, nbuf, 10);
 			*(short*)sbuf = *(short*)IO_APPEND_ADDRESS(0x6a238c, 0x64c8d8);
 			sbuf[2] = *(char*)IO_APPEND_ADDRESS(0x6a238e, 0x64c8da);
 			strcat(sbuf, nbuf);
@@ -317,7 +313,7 @@ fmt:
 			if (v28 > 1 || v28 == 0) {
 				v32 = 2;
 			}
-			fcn_0064d41a(S.work, sbuf, v28);
+			sprintf(S.work, sbuf, v28);
 			v04 = -1;
 			v08 = (unsigned)strlen(S.work) / 3;
 			v0c = (int)strlen(S.work);
@@ -347,7 +343,7 @@ fmt:
 		if (v28 > 1 || v28 == 0) {
 			v32 = 2;
 		}
-		fcn_0064d41a(sbuf, "%i", v28);
+		sprintf(sbuf, "%i", v28);
 		v04 = -1;
 		v08 = ((unsigned)strlen(sbuf) - 1) / 3;
 		v0c = (int)strlen(sbuf);
@@ -407,9 +403,9 @@ fmt:
 	case 'I':
 		if (digit != -1) {
 			ap += 4;
-			fcn_0064d41a(sbuf, (char*)IO_APPEND_ADDRESS(0x6a2354, 0x64c8a0), digit);
+			sprintf(sbuf, (char*)IO_APPEND_ADDRESS(0x6a2354, 0x64c8a0), digit);
 			v24 = *(int*)(ap - 4);
-			fcn_0064d41a(S.work, sbuf, v24);
+			sprintf(S.work, sbuf, v24);
 			memmove(S.text + text_index + strlen(S.work) - 3,
 				S.text + text_index,
 				strlen(S.text) - text_index + 1);
@@ -419,7 +415,7 @@ fmt:
 		}
 		v24 = *(int*)ap;
 		ap += 4;
-		fcn_0064d41a(S.work, "%i", v24);
+		sprintf(S.work, "%i", v24);
 	join:
 		memmove(S.text + text_index + strlen(S.work) - 1,
 			S.text + text_index + 1,
@@ -434,16 +430,16 @@ fmt:
 			v04 = 2;
 		}
 		if (digit != -1) {
-			fcn_00657a73(digit, nbuf, 10);
+			itoa(digit, nbuf, 10);
 			*(short*)sbuf = *(short*)IO_APPEND_ADDRESS(0x6a238c, 0x64c8d8);
 			sbuf[2] = *(char*)IO_APPEND_ADDRESS(0x6a238e, 0x64c8da);
 			strcat(sbuf, nbuf);
-			fcn_00657a73(v04, nbuf, 10);
+			itoa(v04, nbuf, 10);
 			*(short*)(sbuf + strlen(sbuf)) = *(short*)IO_APPEND_ADDRESS(0x6790c4, 0x623de8);
 			strcat(sbuf, nbuf);
 			*(short*)(sbuf + strlen(sbuf)) = *(short*)IO_APPEND_ADDRESS(0x6a2350, 0x64c89c);
 			ap += 8;
-			fcn_0064d41a(S.work, sbuf, *(double*)(ap - 8));
+			sprintf(S.work, sbuf, *(double*)(ap - 8));
 			v08 = (int)strlen(S.work);
 			if ((unsigned)v08 + text_index > 0x17cb) {
 				return -1;
@@ -455,13 +451,13 @@ fmt:
 			memmove((char*)v0c + v24, S.text + text_index, v08);
 			memmove((char*)v0c, S.work, v24);
 		} else {
-			fcn_00657a73(v04, nbuf, 10);
+			itoa(v04, nbuf, 10);
 			*(short*)sbuf = *(short*)IO_APPEND_ADDRESS(0x6a234c, 0x64c898);
 			sbuf[2] = *(char*)IO_APPEND_ADDRESS(0x6a234e, 0x64c89a);
 			strcat(sbuf, nbuf);
 			*(short*)(sbuf + strlen(sbuf)) = *(short*)IO_APPEND_ADDRESS(0x6a2350, 0x64c89c);
 			ap += 8;
-			fcn_0064d41a(S.work, sbuf, *(double*)(ap - 8));
+			sprintf(S.work, sbuf, *(double*)(ap - 8));
 			v08 = (int)strlen(S.work);
 			if ((unsigned)v08 + text_index > 0x17cb) {
 				return -1;
@@ -617,12 +613,12 @@ fmt:
 	case 'a':
 		v28 = 0x14;
 		if (S.text[text_index - 1] != 0x25) {
-			fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x6a2348, 0x64c894), v28);
+			sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x6a2348, 0x64c894), v28);
 			goto join;
 		}
 		v24 = *(int*)ap;
 		ap += 4;
-		fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x699a68, 0x643fe8), v24);
+		sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x699a68, 0x643fe8), v24);
 		memmove(S.text + text_index + strlen(S.work) - 1,
 			S.text + text_index + 1,
 			strlen(S.text) - text_index + 1);
@@ -646,7 +642,7 @@ fmt:
 			}
 		}
 		v14 = v08 - v18;
-		fcn_0064d530(rbuf, S.text + text_index + 3, v14);
+		strncpy(rbuf, S.text + text_index + 3, v14);
 		v14 = atoi(rbuf);
 		v24 = *(int*)&format_selector;
 		v28 = *(int*)IO_APPEND_ADDRESS(0x6b7f98, 0x6612b8);
@@ -677,7 +673,7 @@ fmt:
 		gm_PackGameTime(v24, dbuf);
 		v08 = gm_GetSeasonFromDate(dbuf, *(short*)(dbuf + 2));
 		v18 = *(int*)(v08 * 4 + IO_APPEND_ADDRESS(0x14a5450, 0x144a3b0));
-		fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x6a2310, 0x64c85c), (char*)v18);
+		sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x6a2310, 0x64c85c), (char*)v18);
 		v08 = (int)strlen(S.text) - text_index + 2;
 		memmove(S.text + text_index + strlen(S.work) - 2,
 			S.text + text_index, v08);
@@ -704,10 +700,10 @@ fmt:
 		}
 		v0c = v18 + 5;
 		if (*(char*)v0c != 0) {
-			fcn_0064d41a(abuf[0], (char*)IO_APPEND_ADDRESS(0x6a2308, 0x64c854), (char*)v24,
+			sprintf(abuf[0], (char*)IO_APPEND_ADDRESS(0x6a2308, 0x64c854), (char*)v24,
 				     (char*)v0c);
 		} else {
-			fcn_0064d740(abuf[0], (char*)v24,
+			memcpy(abuf[0], (char*)v24,
 				     (unsigned)strlen((char*)v24) + 1);
 		}
 		if (v10 == 0) {
@@ -730,7 +726,7 @@ fmt:
 				v24 = io_SelectDelimitedString(
 					(char*)*(int*)(v1c * 4 + IO_APPEND_ADDRESS(0x14a540c, 0x144a36c)),
 					digit, 4);
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
 					     (char*)v24, abuf[0]);
 				if (main_GetLanguage() == 0 && v10 == 2) {
 					S.work[0] = (char)toupper(S.work[0]);
@@ -740,7 +736,7 @@ fmt:
 				v24 = io_SelectDelimitedString(
 					(char*)*(int*)(v1c * 4 + IO_APPEND_ADDRESS(0x14a5400, 0x144a360)),
 					digit, 4);
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
 					     (char*)v24, abuf[0]);
 				if (main_GetLanguage() == 0 && v10 == 4) {
 					S.work[0] = (char)toupper(S.work[0]);
@@ -750,7 +746,7 @@ fmt:
 				v24 = io_SelectDelimitedString(
 					(char*)*(int*)(v1c * 4 + IO_APPEND_ADDRESS(0x14a5418, 0x144a378)),
 					digit, 4);
-				fcn_0064d41a(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
 					     (char*)v24, abuf[0]);
 				if (main_GetLanguage() == 0 && v10 == 6) {
 					S.work[0] = (char)toupper(S.work[0]);

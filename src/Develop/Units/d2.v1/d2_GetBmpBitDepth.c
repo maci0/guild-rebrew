@@ -1,7 +1,7 @@
-void* __cdecl fcn_0064e2f9(const char*, const char*);
-int __cdecl fcn_0064e48f(void*, int, int);
-int __cdecl fcn_0064ebe4(void*, int, int, void*);
-int __cdecl fcn_0064e1fd(void*);
+void* __cdecl _wfopen(const char*, const char*);
+int __cdecl fseek(void*, int, int);
+int __cdecl fread(void*, int, int, void*);
+int __cdecl fclose(void*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -12,11 +12,11 @@ int __cdecl d2_GetBmpBitDepth(const char* name)
 	unsigned char hdr[40];
 	void* f;
 
-	f = fcn_0064e2f9(name, g_6750e8);
+	f = _wfopen(name, g_6750e8);
 	if (f != 0) {
-		fcn_0064e48f(f, 14, 0);
-		fcn_0064ebe4(hdr, 1, 40, f);
-		fcn_0064e1fd(f);
+		fseek(f, 14, 0);
+		fread(hdr, 1, 40, f);
+		fclose(f);
 		return *(unsigned short*) (hdr + 14);
 	}
 	return -1;

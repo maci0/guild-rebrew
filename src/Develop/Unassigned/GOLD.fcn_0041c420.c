@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0041c420 */
-int __cdecl fcn_0041c420(int param)
+int __cdecl dd_GetBitDepthFlag(int param)
 {
     if (param == 8) {
         return 0x800;

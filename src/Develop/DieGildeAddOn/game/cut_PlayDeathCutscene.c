@@ -34,7 +34,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
- * with id 8 through fcn_004e7160 at 0x4e7299; frame is a 0x23EC-byte local
+ * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
  * block (single `add esp,0x23EC; ret` exit at 0x4e3018/0x4e301e). */
 
 int __cdecl gm_LookupEntityRecordById(int);
@@ -65,7 +65,7 @@ void __cdecl d3_DestroySkyLayer(void);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl sb_ReleaseSampleBank(void* h);
-void __cdecl fcn_004e4eb0(void);
+void __cdecl msx_RestoreMusicIfAllowed(void);
 
 /* ADDRESS: GOLDTL 0x004e2b70 */
 /* ADDRESS: GOLDDE 0x004cf580 */
@@ -202,6 +202,6 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 	cut_CleanupCutscene();
 	d3snd_StopTrackedVoices();
 	sb_ReleaseSampleBank((void*) handle);
-	fcn_004e4eb0();
+	msx_RestoreMusicIfAllowed();
 	cut_StartTick = 0;
 }

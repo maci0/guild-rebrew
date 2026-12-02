@@ -8,7 +8,7 @@
  * worker-slot rows (0x5c-byte gauge records) laid out four per page over
  * three pages, refreshes the row controls for the open record, then runs the
  * shared message loop. Every selection sends the packet-builder operations for
- * the clicked slot. Closes the window and hands the tail to fcn_00532ef0.
+ * the clicked slot. Closes the window and hands the tail to d3_EndCameraAndUiMode.
  *
  * Bar scale uses the compiler-literal doubles 0x666088 (128.0), 0x662c38
  * (100.0) and 0x665388 (1.0/255.0) through named externs: the pointer-cast
@@ -96,7 +96,7 @@ void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d3_CloseBookPagerDialog(char*);
 void __cdecl d3_EndCameraAndUiMode(void);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl fcn_0051af00(char*, char*, ...);
+void __cdecl io_FormatTextBuffer(char*, char*, ...);
 int __cdecl gm_CheckEntityType(int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
@@ -384,7 +384,7 @@ after_gage:
 		}
 		*(unsigned char*) (pkt + 0x58) = 0;
 		cm_SendCopyEntityData(pkt);
-		fcn_0051af00(textA, (char*) 0x1939, (((BUILDING_PROTOTYPE*)ent)->worker_kind[0]) + 0x130);
+		io_FormatTextBuffer(textA, (char*) 0x1939, (((BUILDING_PROTOTYPE*)ent)->worker_kind[0]) + 0x130);
 		d2_ShowModalMessageBox(textA, 0);
 
 packet2:
@@ -568,7 +568,7 @@ after2:
 				}
 			}
 			if (*(int*) 0x67d370 == hA && sel != -1) {
-				fcn_0051af00(textB, (char*) 0x4140,
+				io_FormatTextBuffer(textB, (char*) 0x4140,
 				             *(unsigned short*) rows[sel].obj);
 				if (d2_ShowModalMessageBox(textB, 1) != 0) {
 					for (i = 0; i < 3; i++) {

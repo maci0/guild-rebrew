@@ -27,7 +27,7 @@ int __cdecl io_OpenRegistryKey(const char* sub, int mode);
 int __cdecl io_ReadRegistryString(int h, const char* name, char* out);
 int __cdecl io_TryReadRegistryFloat(int h, const char* name, float* out);
 void __cdecl io_CloseRegistryKey(int h);
-int __cdecl fcn_0065f220(const char* a, const char* b);
+int __cdecl strcmpi(const char* a, const char* b);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -86,11 +86,11 @@ char __cdecl d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRe
 			io_TryReadRegistryDword(h, "d3d_z_buffer_depth", &cfg->z_buffer_depth);
 			io_TryReadRegistryDword(h, "d3d_static_texture_fourcc", &cfg->static_tex_fourcc);
 			if (io_ReadRegistryString(h, "d3io_LODMode", mode) != 0) {
-				if (fcn_0065f220(mode, "d3io_LOD_SWITCH") == 0) {
+				if (strcmpi(mode, "d3io_LOD_SWITCH") == 0) {
 					d3_LODMode = 1;
-				} else if (fcn_0065f220(mode, "d3io_LOD_LOW") == 0) {
+				} else if (strcmpi(mode, "d3io_LOD_LOW") == 0) {
 					d3_LODMode = 2;
-				} else if (fcn_0065f220(mode, "d3io_LOD_HIGH") == 0) {
+				} else if (strcmpi(mode, "d3io_LOD_HIGH") == 0) {
 					d3_LODMode = 4;
 				}
 			}

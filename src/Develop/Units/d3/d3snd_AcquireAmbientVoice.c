@@ -7,7 +7,6 @@ extern char str_6776b8[];
 int __cdecl d3snd_GetObjectVoiceStatus(char*);
 void __cdecl fcn_004225e0(int, int);
 int __cdecl sb_PrepareVoice(int, char*);
-char* __cdecl fcn_0064d530(char*, char*, int);
 
 #if defined(REBREW_GOLD)
 /* Native Gold ambient slots, handles, sample names and direct callees. */
@@ -18,7 +17,7 @@ char* __cdecl fcn_0064d530(char*, char*, int);
 #define str_6776b8 ((char*)0x5f38d8)
 void __cdecl d3snd_SetVoiceFlag0x10(int*, int);
 #define fcn_004225e0(voice, enabled) d3snd_SetVoiceFlag0x10((int*)(voice), enabled)
-#define fcn_0064d530 strncpy
+#define strncpy strncpy
 #else
 #define D3_AMBIENT_SLOT_A 0x6b5d20
 #define D3_AMBIENT_SLOT_B 0x6b5d74
@@ -45,7 +44,7 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 				goto done;
 			}
 			fcn_004225e0(g_6b5d54, 1);
-			fcn_0064d530((char*) D3_AMBIENT_SLOT_A,
+			strncpy((char*) D3_AMBIENT_SLOT_A,
 				(char*) (*(int*) (g_6b5d54 + 4) + 4), 0x32);
 			*cacheSlot = 0;
 			r = D3_AMBIENT_SLOT_A;
@@ -73,7 +72,7 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			goto done;
 		}
 		fcn_004225e0(g_6b5da8, 1);
-		fcn_0064d530((char*) D3_AMBIENT_SLOT_B,
+		strncpy((char*) D3_AMBIENT_SLOT_B,
 			(char*) (*(int*) (g_6b5da8 + 4) + 4), 0x32);
 		*cacheSlot = 1;
 		r = D3_AMBIENT_SLOT_B;
@@ -95,7 +94,7 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 					goto done;
 				}
 				fcn_004225e0(g_6b5da8, 1);
-				fcn_0064d530((char*) D3_AMBIENT_SLOT_B,
+				strncpy((char*) D3_AMBIENT_SLOT_B,
 					(char*) (*(int*) (g_6b5da8 + 4) + 4), 0x32);
 				*cacheSlot = 1;
 				r = D3_AMBIENT_SLOT_B;
@@ -116,7 +115,7 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			goto done;
 		}
 		fcn_004225e0(g_6b5d54, 1);
-		fcn_0064d530((char*) D3_AMBIENT_SLOT_A,
+		strncpy((char*) D3_AMBIENT_SLOT_A,
 			(char*) (*(int*) (g_6b5d54 + 4) + 4), 0x32);
 		*cacheSlot = 0;
 		r = D3_AMBIENT_SLOT_A;

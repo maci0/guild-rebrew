@@ -259,7 +259,7 @@ done2:
 }
 #endif
 #if !defined(REBREW_SERVER)
-/* The T&L build of fcn_004ffd90 (SERVER 0x100151e0). The
+/* The T&L build of sim_FindAndMatchParents (SERVER 0x100151e0). The
  * Processor Pack code generator needs the weight test spelled as
  * !(f < w) to emit the reference's test ah,5 / jnp. */
 /* ADDRESS: GOLDTL 0x004ffd90 */

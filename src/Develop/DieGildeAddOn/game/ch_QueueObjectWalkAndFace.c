@@ -1,7 +1,7 @@
 extern float d3_UnitAxisVectors[3];
 
 
-char* __cdecl fcn_00402140(char* p);
+char* __cdecl d3sm_GetObjectSuperMap(char* p);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 void __cdecl d3_TransformDirection(char* src, float* v, float* out);
 float __cdecl d3_SignedPlanarAngle(float* a, float* b);
@@ -20,7 +20,7 @@ void __cdecl ch_QueueObjectWalkAndFace(char* owner, char* e)
 	int z;
 	float ang;
 
-	g = fcn_00402140(owner);
+	g = d3sm_GetObjectSuperMap(owner);
 	d3_TransformPoint(e, e + 0x4c, a);
 	d3_TransformDirection(e, d3_UnitAxisVectors, b);
 	ang = d3_SignedPlanarAngle(d3_UnitAxisVectors, b);

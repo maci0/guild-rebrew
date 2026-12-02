@@ -46,7 +46,6 @@ extern char s_6a301c[];
 extern int g_6a256c;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
-extern int __cdecl fcn_0064d41a(char*, char*, ...);
 extern void __cdecl d3_AnimateCameraToNode(char*, int);
 extern int __cdecl gm_GetEntityUiFlags(int, int, int, void*);
 extern void __cdecl sv_ClearObjectSelection(void);
@@ -114,7 +113,7 @@ L66a:
 			d2_InsideBuildingActive = 0;
 			goto L6d3;
 		}
-		fcn_0064d41a(buf, s_6a301c, g_7e2714);
+		sprintf(buf, s_6a301c, g_7e2714);
 	}
 	selected = d2_HoveredSceneObject;
 	d2_InsideBuildingActive = 0;
@@ -137,7 +136,7 @@ L6d3:
 			d2_InsideBuildingActive = 0;
 			goto L744;
 		}
-		fcn_0064d41a(buf, s_6a301c, g_7e2714);
+		sprintf(buf, s_6a301c, g_7e2714);
 		selected = d2_HoveredSceneObject;
 	}
 	d2_InsideBuildingActive = 0;

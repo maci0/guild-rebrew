@@ -4255,7 +4255,7 @@ int __cdecl tb_SetCallbackPaused(void* fn, int flag);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3sm_Rebuild(int a, int b);
 void __cdecl amt_SetSpecialOfficeIndex(int v);
-void __cdecl fcn_004b3d40(int a, int b);
+void __cdecl gm_SetFirstMissionJob(int a, int b);
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
 void __cdecl gm_UpdateWeatherAndSky(void* t, int flag);

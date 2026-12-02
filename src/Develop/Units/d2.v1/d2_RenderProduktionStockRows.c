@@ -21,7 +21,7 @@ int __cdecl main_GetLanguage(void);
 #include <stdlib.h>
 extern const double g_6629c8;
 
-/* One stock row as produced by fcn_0050cce0. */
+/* One stock row as produced by gm_CollectBuildingStock. */
 typedef struct Stock {
 	int max;		/* 0x00 */
 	int n;			/* 0x04 */

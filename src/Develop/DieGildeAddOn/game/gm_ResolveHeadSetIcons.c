@@ -9,9 +9,6 @@ extern char* g_773d44;
 
 
 
-char* __cdecl fcn_0064d1a0(char* s, int c);
-int __cdecl fcn_0064d41a(char* buf, const char* fmt, ...);
-int __cdecl fcn_0065f220(const char* a, const char* b);
 
 /* ADDRESS: GOLDTL 0x004fdd70 */
 /* ADDRESS: GOLDDE 0x004e97f0 */
@@ -30,31 +27,31 @@ void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
 		return;
 	}
 	strcpy(base, hs->name);
-	p = fcn_0064d1a0(base, '_');
+	p = strrchr(base, '_');
 	if (p != 0) {
 		strcpy(kind, p + 1);
 		*p = 0;
 	}
 	for (i = 0, slot = hs->head; i < 4; slot++, i++) {
-		fcn_0064d41a(icon, (char*) 0x69649c, base, i, kind);
+		sprintf(icon, (char*) 0x69649c, base, i, kind);
 		*slot = 0xff;
 		for (j = 0, off = 0; j < g_773d40; j++, off += 0x30) {
 			p = g_773d44 + off;
 			if (*p == 0) {
 				break;
 			}
-			if (fcn_0065f220(icon, p) == 0) {
+			if (strcmpi(icon, p) == 0) {
 				goto found;
 			}
 		}
-		fcn_0064d41a(icon, (char*) 0x696488, base, i);
+		sprintf(icon, (char*) 0x696488, base, i);
 		*slot = 0xff;
 		for (j = 0, off = 0; j < g_773d40; j++, off += 0x30) {
 			p = g_773d44 + off;
 			if (*p == 0) {
 				break;
 			}
-			if (fcn_0065f220(icon, p) == 0) {
+			if (strcmpi(icon, p) == 0) {
 				goto found;
 			}
 		}

@@ -30,7 +30,7 @@ int* __cdecl sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol,
 int __cdecl sb_SetVoiceVolume(int* voice, int vol);
 void __cdecl sb_StopVoice(int* voice, int a2);
 int __cdecl _ftol(void);
-int __cdecl fcn_0064d3f8(void);
+int __cdecl rand(void);
 
 extern float g_664330;
 extern float flt_1_0;
@@ -300,13 +300,13 @@ void __cdecl d3snd_UpdateRainSoundTier(void)
                     + gm_GameTicks * 2) * 4
                 + gm_GameTicks;
             if (d3snd_WIND_PROB[g_772d3c * 3]
-                    + (float) fcn_0064d3f8() * flt_inv32768
+                    + (float) rand() * flt_inv32768
                 > flt_1) {
                 pick = 0;
                 if (scaled > 0x28a) {
-                    pick = fcn_0064d3f8() % 3;
+                    pick = rand() % 3;
                 } else if (scaled > 0xfa) {
-                    pick = fcn_0064d3f8() % 2;
+                    pick = rand() % 2;
                 }
                 sb_PlayVoice(0, (char*) (d3snd_WIND_NAMES + pick * 0x32), 1, 0x3f,
                     (int) (d3snd_WIND_VOL[g_772d3c * 3] * flt_127),

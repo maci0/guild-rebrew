@@ -113,14 +113,9 @@ void __cdecl d2_DestroyElement(int a)
 {
 }
 
-int __cdecl d2_InitProdSettingControls(void)
-{
-	return 0;
-}
 
-void __cdecl d2_PopulateProdSettingBars(int dlg, int* list, int* bars, int* icons)
-{
-}
+
+
 
 void __cdecl d2_ShowCombatEndCutscene(void* a)
 {

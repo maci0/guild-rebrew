@@ -3,8 +3,8 @@
 extern int io_RightButtonReleased;
 extern char gm_EntityIdField[];
 /* Dialog message loop for 0x6ac5d8: validates the click id through
-   fcn_00504f30, shows the dialog, then forwards the 0x39 packet to
-   fcn_004c5530 while fcn_005373e0 keeps the loop alive. */
+   gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
+   cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
 
 int __cdecl gm_CanBuildBuildingType(int, int);
 int __cdecl d2_ShowModalMessageBox(int, int);

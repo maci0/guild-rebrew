@@ -3,8 +3,8 @@
 
 extern char g_662d1c[];
 
-char* __cdecl fcn_0064f026(char*, char*);
-char* __cdecl fcn_0064d1a0(char*, int);
+char* __cdecl strtok(char*, char*);
+char* __cdecl strrchr(char*, int);
 void __cdecl d3_ValidateTextureDimensions(char*, int);
 
 /* ADDRESS: GOLDDE 0x00442d90 */
@@ -16,8 +16,8 @@ void __cdecl d3_ParseMatBumpMap(int unused, int* o)
 	char c;
 	char* q;
 
-	s = fcn_0064f026(0, g_662d1c);
-	p = fcn_0064d1a0(s, '.');
+	s = strtok(0, g_662d1c);
+	p = strrchr(s, '.');
 	if (p != 0) {
 		*p = 0;
 	}

@@ -5,7 +5,7 @@ extern char g_679e54[];
 extern char* g_679e2c;
 extern char* g_679e30;
 char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl fcn_0064d530(char* dst, const char* src, unsigned int n);
+char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
 
 
 /* ADDRESS: GOLDTL 0x0042dfb0 */
@@ -50,8 +50,8 @@ int __cdecl tr_AllocTraceBuffer(unsigned short count)
 		add ecx, ebx
 		rep stosb
 	}
-	fcn_0064d530(tmpl, g_679e2c, 0xd);
-	fcn_0064d530(tmpl + 0x74, g_679e30, 0xd);
+	strncpy(tmpl, g_679e2c, 0xd);
+	strncpy(tmpl + 0x74, g_679e30, 0xd);
 	for (p = g_6b7fd0; p < g_6b7fd4; p += 0x84) {
 		len2 = 0x84;
 		s = tmpl;

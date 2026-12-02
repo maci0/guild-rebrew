@@ -3,7 +3,7 @@ void __cdecl d2_RenderWrappedText(int, int, int, int, int, char*, int);
 void __cdecl d2_AddDirtyRect(int, int, int, int);
 
 /* ADDRESS: GOLD 0x0052e080 */
-void __cdecl fcn_0052e080(void)
+void __cdecl d2_DrawHoverTooltip(void)
 {
     if (*(char*) 0xf8aae0 && *(char*) 0x6f361a) {
         d2_SetCurrentFont(0x54);

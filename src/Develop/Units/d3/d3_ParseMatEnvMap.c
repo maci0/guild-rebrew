@@ -19,8 +19,6 @@ typedef struct
 
 extern char s_662d1c[];
 
-char* __cdecl fcn_0064f026(char* s, char* delim);
-char* __cdecl fcn_0064d1a0(char* s, int c);
 void __cdecl d3_ValidateTextureDimensions(char* name, int flag);
 
 /* ADDRESS: GOLD 0x0044e7e0 */
@@ -31,8 +29,8 @@ void __cdecl d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
 	char* tok;
 	char* dot;
 
-	tok = fcn_0064f026(0, s_662d1c);
-	dot = fcn_0064d1a0(tok, '.');
+	tok = strtok(0, s_662d1c);
+	dot = strrchr(tok, '.');
 	if (dot != 0) {
 		*dot = 0;
 	}

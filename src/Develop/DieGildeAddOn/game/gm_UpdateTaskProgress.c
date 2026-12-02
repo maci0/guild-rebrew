@@ -10,7 +10,7 @@
  * NEAR_MATCHING threshold). All eight dispatch bodies are transcribed in
  * native body order (5, 1, 2, 3, 6, 4, 7, 8) and the frame matches the native
  * 0x138. The reference stores -1 to p->timer as an immediate and keeps every
- * fcn_004c6680/fcn_004c67c0 call tail separate; here the state -1 test is
+ * cm_RequestChTalkAction/fcn_004c67c0 call tail separate; here the state -1 test is
  * spelled ~p->type == 0, the two case-6 tails evaluate ent34(obj) into n
  * ahead of the call, and three argument sites spell ent34 out in place (the
  * case-4 p->c0c == 1 CompareVector argument and the two case-2 sites below),

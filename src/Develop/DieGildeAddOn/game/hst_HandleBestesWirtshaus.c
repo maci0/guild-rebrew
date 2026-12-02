@@ -2,7 +2,7 @@
 
 
 
-/* Callees of this translation unit; see src/GOLDTL.fcn_004af2f0.c, the
+/* Callees of this translation unit; see src/GOLDTL.hst_HandleGeld.c, the
  * sibling in the same address family. */
 
 void* __cdecl gm_StartFilteredEntitySearch(int, int, int);

@@ -3,7 +3,7 @@ char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[] = "_PA_WERBUNG_EVENT_NACHRI
 extern char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[];
 char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[] = "_PA_WERBUNG_EVENT_ZUSAGE_M1_00";
 extern char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[];
-/* Owned (both targets) by src/GOLDTL.fcn_00549330.c. */
+/* Owned (both targets) by src/GOLDTL.he_SetActionSubject.c. */
 extern char gm_EntityIdField[];
 
 

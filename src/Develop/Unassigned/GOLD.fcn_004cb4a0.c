@@ -4,16 +4,16 @@
 extern int g_633444;
 extern char g_631090[];
 
-char* __cdecl fcn_00508e40(int);
+char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d3_GetSceneContextIndex(int);
-void __cdecl fcn_004478e0(int, int);
+void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_SpawnModelObject(int, float*, float*, char*);
 
-void __cdecl fcn_00453270(char*);
+void __cdecl d3_UpdateObjectLighting(char*);
 
 /* ADDRESS: GOLD 0x004cb4a0 */
 
-int __cdecl fcn_004cb4a0(char* cmd, char* result)
+int __cdecl cm_ExReplaceCharacterModel(char* cmd, char* result)
 {
 	char* o;
 	char* n;
@@ -22,11 +22,11 @@ int __cdecl fcn_004cb4a0(char* cmd, char* result)
 	int saved;
 	int keep;
 
-	o = fcn_00508e40(*(int*) (cmd + 0x10));
+	o = gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
 	if (o == 0 || *(char**) (o + 0x184) == 0)
 		return 1;
 	saved = g_633444;
-	fcn_004478e0(d3_GetSceneContextIndex(*(int*) (*(char**) (o + 0x184) + 0x88)), 1);
+	d3_SelectSceneContext(d3_GetSceneContextIndex(*(int*) (*(char**) (o + 0x184) + 0x88)), 1);
 	{
 		float pos[4];
 		float rot[3];
@@ -47,7 +47,7 @@ int __cdecl fcn_004cb4a0(char* cmd, char* result)
 		*(char**) (*(char**) (o + 0x184) + 0x34) = n;
 		*(int*) (*(char**) (*(char**) (o + 0x184) + 0x34) + 0x200) = keep;
 		*(int*) (*(char**) (*(char**) (o + 0x184) + 0x34) + 0x48) = 0x3000000;
-		fcn_00453270(*(char**) (*(char**) (o + 0x184) + 0x34));
+		d3_UpdateObjectLighting(*(char**) (*(char**) (o + 0x184) + 0x34));
 		*(unsigned char*) (*(char**) (*(char**) (o + 0x184) + 0x34) + 0x212) =
 		    *(unsigned char*) (*(char**) (*(char**) (o + 0x184) + 0x34) + 0x212) & 0xf7 | 4;
 		*(int*) (*(char**) (*(char**) (o + 0x184) + 0x34) + 0x220) = 2;
@@ -68,7 +68,7 @@ int __cdecl fcn_004cb4a0(char* cmd, char* result)
 				*(*(char**) (o + 0x184) + 0x130) = g_631090[0];
 			}
 		}
-		fcn_004478e0(saved, 1);
+		d3_SelectSceneContext(saved, 1);
 		if (result != 0) {
 			result[0] = 2;
 			result[1] = 1;
@@ -76,6 +76,6 @@ int __cdecl fcn_004cb4a0(char* cmd, char* result)
 		}
 		return 0;
 	}
-	fcn_004478e0(saved, 1);
+	d3_SelectSceneContext(saved, 1);
 	return 1;
 }

@@ -8,7 +8,6 @@ extern char g_6808b0[]; /* hst_ParseText_Fake_1st_Pass() failed: Syntax Error in
 extern char g_6808f0[]; /* hst_ParseText_Fake_1st_Pass() failed: Label %i is too long */
 
 int __cdecl sprintf(char*, const char*, ...);
-void* __cdecl fcn_0064d740(void* dst, const void* src, unsigned int n);
 
 
 /* ADDRESS: GOLDTL 0x004b20e0 */
@@ -81,8 +80,8 @@ int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
 				sprintf(msg, g_6808b0, id - hst_HistoryTextBase);
 				return 0;
 			}
-			fcn_0064d740(p, p + 1, strlen(p + 1) + 1);
-			fcn_0064d740(open, hash + 1, strlen(hash + 1) + 1);
+			memcpy(p, p + 1, strlen(p + 1) + 1);
+			memcpy(open, hash + 1, strlen(hash + 1) + 1);
 			p += (open - hash) - 1;
 			hash = 0;
 			open = 0;

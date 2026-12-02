@@ -6,17 +6,17 @@ extern char gm_EntitySlotTable[];
 extern char d2_DialogButtonAction[];
 extern char d2_DialogCloseRequested[];
 extern char io_RightButtonReleased[];
-extern int __cdecl sub_526010(void *, int, unsigned char);
-extern void * __cdecl sub_470820(int, int, int);
-extern int __cdecl sub_519190(int, int);
-extern void * __cdecl sub_472250(void *, int, int);
-extern int __cdecl sub_50d2a0(void *);
+extern int __cdecl gm_CheckEntityStock(void *, int, unsigned char);
+extern void * __cdecl d2_LoadForm(int, int, int);
+extern int __cdecl io_AppendText(int, int);
+extern void * __cdecl d2_GetWindowListItem(void *, int, int);
+extern int __cdecl gm_AccumulateTyped2(void *);
 extern int __cdecl sub_472380(void *, int, int, int);
-extern int __cdecl sub_471b60(void *);
-extern int __cdecl sub_5373e0(int, int);
-extern int __cdecl sub_526120(int, int);
-extern int __cdecl sub_471f80(void *);
-extern int __cdecl sub_471e30(void *);
+extern int __cdecl d2_CenterDialogWindows(void *);
+extern int __cdecl main_RunFrameLoop(int, int);
+extern int __cdecl d2_ShowModalMessageBox(int, int);
+extern int __cdecl d2_GetControlValue(void *);
+extern int __cdecl d2_DestroyForm(void *);
 
 /* ADDRESS: GOLDTL 0x005b8760 */
 /* ADDRESS: GOLDDE 0x0059af60 */
@@ -29,21 +29,21 @@ int __cdecl d2_RunBonusAmountDialog(void)
     void *edi, *esi;
 
     keep = x;
-    if (!sub_526010((int *) &gm_EntitySlotTable + *(unsigned short *)((int) &d2_DialogCloseRequested + 0x31c) * 135,
+    if (!gm_CheckEntityStock((int *) &gm_EntitySlotTable + *(unsigned short *)((int) &d2_DialogCloseRequested + 0x31c) * 135,
                     0x140, *(unsigned char *) &gm_ActiveTownIndex))
         return 0;
 
-    edi = sub_470820(0, 0, (int) &g_68d704);
-    v = sub_519190(0x4141, *(unsigned char *) &gm_ActiveTownIndex);
-    esi = sub_472250(edi, 0, v);
-    v = sub_50d2a0((int *) &gm_EntitySlotTable + *(unsigned short *)((int) &d2_DialogCloseRequested + 0x31c) * 135);
+    edi = d2_LoadForm(0, 0, (int) &g_68d704);
+    v = io_AppendText(0x4141, *(unsigned char *) &gm_ActiveTownIndex);
+    esi = d2_GetWindowListItem(edi, 0, v);
+    v = gm_AccumulateTyped2((int *) &gm_EntitySlotTable + *(unsigned short *)((int) &d2_DialogCloseRequested + 0x31c) * 135);
     if (v >= 0x12c0)
         v = 0x12c0;
     v = v / 32;
     sub_472380(esi, 0xa, v, 0xa);
-    sub_471b60(edi);
+    d2_CenterDialogWindows(edi);
 
-    if (sub_5373e0((int) d2_RunBonusAmountDialog, x) == 0)
+    if (main_RunFrameLoop((int) d2_RunBonusAmountDialog, x) == 0)
         goto done;
 
     for (;;) {
@@ -59,18 +59,18 @@ int __cdecl d2_RunBonusAmountDialog(void)
             ebp = 0;
             goto after;
         }
-        sub_526120(*(int *) &g_14b5828, 4);
+        d2_ShowModalMessageBox(*(int *) &g_14b5828, 4);
         *(int *) &d2_DialogCloseRequested = x;
-        ebp = sub_471f80(esi);
+        ebp = d2_GetControlValue(esi);
     after:
         if (*(int *) &io_RightButtonReleased)
             *(int *) &d2_DialogCloseRequested = x;
-        if (!sub_5373e0((int) d2_RunBonusAmountDialog, keep))
+        if (!main_RunFrameLoop((int) d2_RunBonusAmountDialog, keep))
             break;
     }
 
 done:
-    sub_471e30(edi);
+    d2_DestroyForm(edi);
     return ebp;
 }
 /* Layout scaffolding: shifts the next source object to its reference

@@ -4,7 +4,7 @@ void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned 
 int __cdecl d3_SetActiveCamera(int);
 void __cdecl d3_RenderScene(int, int);
 int __cdecl d3_UpdateScene(int, int, int, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004441c0 */
 void __cdecl d3_RenderSceneCameras(void)
@@ -52,7 +52,7 @@ void __cdecl d3_RenderSceneCameras(void)
 			switch (p[0x86]) {
 			case 0:
 				displayValue = (int) *((float*) p + 0x1a);
-				fcn_0064d41a(formatBuffer, (char*) 0x67aa40, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, (char*) 0x67aa40, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					displayValue, p);
 				*(char*) 0x6b85a1 = 0;
 				return;
@@ -60,14 +60,14 @@ void __cdecl d3_RenderSceneCameras(void)
 			case 2:
 			case 3:
 			case 4:
-				fcn_0064d41a(formatBuffer, (char*) 0x67aab8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, (char*) 0x67aab8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), p);
 				*(char*) 0x6b85a1 = 0;
 				return;
 			case 5:
 			case 6:
 				displayValue = (int) *((float*) p + 0x24);
-				fcn_0064d41a(formatBuffer, (char*) 0x67aa70,
+				sprintf(formatBuffer, (char*) 0x67aa70,
 				             (double) *((float*) p + 0x13), (double) *((float*) p + 0x14),
 				             (double) *((float*) p + 0x15), displayValue,
 				             (int) *((float*) p + 0x25), (double) *((float*) p + 0x26), p);
@@ -75,18 +75,18 @@ void __cdecl d3_RenderSceneCameras(void)
 				return;
 			case 7:
 				displayValue = (int) *((float*) p + 0x25);
-				fcn_0064d41a(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), displayValue, p);
 				break;
 			case 8:
 				if (!(*((unsigned char*) p + 0x215) & 4)) {
 					displayValue = (int) *((float*) p + 0x25);
-					fcn_0064d41a(formatBuffer, (char*) 0x67a9cc, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15), displayValue, p);
+					sprintf(formatBuffer, (char*) 0x67a9cc, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15), displayValue, p);
 					*(char*) 0x6b85a1 = 0;
 					return;
 				}
 				displayValue = (int) *((float*) p + 0x25);
-				fcn_0064d41a(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), displayValue, p);
 				*(char*) 0x6b85a1 = 0;
 				return;

@@ -3,7 +3,7 @@ void __cdecl fcn_00441ea0(int);
 void __cdecl fcn_00441860(int);
 
 /* ADDRESS: GOLD 0x00446dc0 */
-void __cdecl fcn_00446dc0(int obj, unsigned char tag, unsigned char flag)
+void __cdecl d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag)
 {
 	unsigned char cur;
 

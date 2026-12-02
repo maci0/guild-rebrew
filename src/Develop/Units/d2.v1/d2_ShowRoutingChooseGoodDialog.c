@@ -19,7 +19,7 @@ void __cdecl gm_CollectTradeItemsByKind(int);
 int __cdecl gm_QueryEntities(int, int, ...);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl fcn_0064d41a(char*, const char*, ...);
+int __cdecl sprintf(char*, const char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl io_ClearInputState(void);
@@ -110,7 +110,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1dc) = 4;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e0) = 0xf;
-				fcn_0064d41a((char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[t] + 0xcc),
+				sprintf((char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[t] + 0xcc),
 					"%s", d2_ObjektNameTable[g_90d520[n] * 2]);
 				n++;
 			}

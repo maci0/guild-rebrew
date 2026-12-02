@@ -18,7 +18,6 @@ extern void* __cdecl m_alloc(unsigned int size, const char* tag);
 extern void __cdecl m_FreeTracked(void* ptr);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int __cdecl fcn_0064d3f8(void);
 
 #define MATERIALS	8
 #define MASK_LIMIT	0x100
@@ -403,13 +402,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy = row != 0 ? t->jitter : 0;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx;
+								f = (float) rand() * g_662a18 * jx;
 								t->verts[2 * (t->W * (row + hh * y) + hx + col)] =
 									((float) (hx + col) * t->vstep + f + f) - jx;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy;
+								f = (float) rand() * g_662a18 * jy;
 								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] =
 									(hy * t->vstep + f + f) - jy;
 							}
@@ -422,13 +421,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy = row != 0 ? t->jitter : 0;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx;
+								f = (float) rand() * g_662a18 * jx;
 								t->verts[2 * (t->W * (row + hh * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * t->vstep + f + f) - jx;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy;
+								f = (float) rand() * g_662a18 * jy;
 								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] =
 									(hy * t->vstep + f + f) - jy;
 							}
@@ -441,13 +440,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy = row == t->H - 1 ? 0 : t->jitter;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx;
+								f = (float) rand() * g_662a18 * jx;
 								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col)] =
 									((float) (hx + col) * t->vstep + f + f) - jx;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row + 1;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy;
+								f = (float) rand() * g_662a18 * jy;
 								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 1] =
 									(hy * t->vstep + f + f) - jy;
 							}
@@ -460,13 +459,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy = row == t->H - 1 ? 0 : t->jitter;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx;
+								f = (float) rand() * g_662a18 * jx;
 								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * t->vstep + f + f) - jx;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row + 1;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy;
+								f = (float) rand() * g_662a18 * jy;
 								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 3] =
 									(hy * t->vstep + f + f) - jy;
 							}
@@ -570,13 +569,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy2 = row != 0 ? t->jitter : 0;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx2;
+								f = (float) rand() * g_662a18 * jx2;
 								t->verts[2 * (t->W * (row + hh * y) + hx + col)] =
 									((float) (hx + col) * t->vstep + f + f) - jx2;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy2;
+								f = (float) rand() * g_662a18 * jy2;
 								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] =
 									(hy * t->vstep + f + f) - jy2;
 							}
@@ -591,13 +590,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy2 = row != 0 ? t->jitter : 0;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx2;
+								f = (float) rand() * g_662a18 * jx2;
 								t->verts[2 * (t->W * (row + hh * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * t->vstep + f + f) - jx2;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy2;
+								f = (float) rand() * g_662a18 * jy2;
 								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] =
 									(hy * t->vstep + f + f) - jy2;
 							}
@@ -612,13 +611,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy2 = row == t->H - 1 ? 0 : t->jitter;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx2;
+								f = (float) rand() * g_662a18 * jx2;
 								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col)] =
 									((float) (hx + col) * t->vstep + f + f) - jx2;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row + 1;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy2;
+								f = (float) rand() * g_662a18 * jy2;
 								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 1] =
 									(hy * t->vstep + f + f) - jy2;
 							}
@@ -633,13 +632,13 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 								jy2 = row == t->H - 1 ? 0 : t->jitter;
 								hh = t->H;
 								hx = hh * x;
-								f = (float) fcn_0064d3f8() * g_662a18 * jx2;
+								f = (float) rand() * g_662a18 * jx2;
 								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * t->vstep + f + f) - jx2;
 								hh = t->H;
 								hx = hh * x;
 								hy = hh * y + row + 1;
-								f = (float) fcn_0064d3f8() * g_662a18 * jy2;
+								f = (float) rand() * g_662a18 * jy2;
 								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 3] =
 									(hy * t->vstep + f + f) - jy2;
 							}

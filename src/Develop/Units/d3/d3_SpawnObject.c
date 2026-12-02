@@ -5,7 +5,7 @@ extern int d3_ActiveScene;
 
 char* __cdecl m_alloc(int size, char* tag);
 void __cdecl d3_InitSceneObject(char* o);
-void __cdecl fcn_0064d530(char* dst, char* src, int n);
+void __cdecl strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLDTL 0x00439750 */
 /* ADDRESS: GOLDDE 0x00432660 */
@@ -49,7 +49,7 @@ char* __cdecl d3_SpawnObject(int kind, char* name)
 		break;
 	}
 	*(int*) (o + 0x21c) = *(int*) (o + 0x218);
-	fcn_0064d530(o, name, 0x40);
+	strncpy(o, name, 0x40);
 	*(int*) (o + 0x20c) = d3_ActiveScene;
 	return o;
 }

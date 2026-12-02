@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 
 char* __cdecl rd_GetBKSize(char* name);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
+int __cdecl sprintf(char* buf, char* fmt, ...);
 void __cdecl rd_FillSupermapQuad(char** context, float* points, unsigned char byte_value, int record_value);
 
 /* ADDRESS: GOLDTL 0x004bdda0 */
@@ -16,7 +16,7 @@ void __cdecl rd_AllBauplatzToSupermap(char** context, char* object)
 
 	box = (float*) rd_GetBKSize(object);
 	if (box == 0) {
-		fcn_0064d41a(msg, "rd_AllBauplatzToSupermap(): Unbekannter Bauplatz '%s'", object);
+		sprintf(msg, "rd_AllBauplatzToSupermap(): Unbekannter Bauplatz '%s'", object);
 		return;
 	}
 	t = box[0x10];

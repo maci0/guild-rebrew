@@ -5,7 +5,6 @@ extern char g_7f4e09[];
 extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_IsSlotActivePerson(unsigned short);
-int __cdecl fcn_0064fcaf(char*);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004b0a90 */
@@ -25,7 +24,7 @@ int __cdecl hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 		return 0;
 	}
 	s += 3;
-	fcn_0064fcaf(s + 1);
+	tolower(s + 1);
 	objId = gm_FindObjektPrototypeByName(s);
 	if (objId == 0) {
 		return 0;

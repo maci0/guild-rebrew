@@ -4,9 +4,9 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl fcn_00507b00(int);
-int __cdecl fcn_0042e410(int);
-int __cdecl fcn_0050dac0(short);
+int __cdecl gm_MapEntityStatRange(int);
+int __cdecl gm_RandomMod(int);
+int __cdecl gm_CalcPersonWealth(short);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
@@ -24,12 +24,12 @@ int __cdecl gm_HandleMsg04DebitWealth(int* request)
 	if (!ent) {
 		return 1;
 	}
-	if (fcn_00507b00(*(unsigned char*) ((char*) ent + 0x164)) == 7) {
+	if (gm_MapEntityStatRange(*(unsigned char*) ((char*) ent + 0x164)) == 7) {
 		return 0x400;
 	}
-	v = 0xffff & (fcn_0042e410)(4);
+	v = 0xffff & (gm_RandomMod)(4);
 	d = (double) v + 1.0;
-	v = (int) ((double) fcn_0050dac0(*(short*) ent) * d * 0.01);
+	v = (int) ((double) gm_CalcPersonWealth(*(short*) ent) * d * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
 	cm_RequestTransferCurrencyNoKill(*request, -1, gm_ActiveTownIndex, v);
 	he_PostEntityMessage(1[ent], ent[1], buf, 0x100 < strlen(buf), 0x603, 0);

@@ -465,9 +465,9 @@
 // GOLDTL 0x0065d94b n/a __isindst_lk
 // GOLDTL 0x0065daf7 n/a _cvtdate
 // GOLDTL 0x0065dc37 n/a _gmtime
-// GOLDTL 0x0065dd44 n/a fcn_0065dd44
-// GOLDTL 0x0065dd55 n/a fcn_0065dd55
-// GOLDTL 0x0065dd66 n/a fcn_0065dd66
+// GOLDTL 0x0065dd44 n/a __ismbbkalnum
+// GOLDTL 0x0065dd55 n/a __ismbbkprint
+// GOLDTL 0x0065dd66 n/a __ismbbkpunct
 // GOLDTL 0x0065dd77 n/a __ismbbalnum
 // GOLDTL 0x0065dd8b n/a __ismbbalpha
 // GOLDTL 0x0065dd9f n/a __ismbbgraph

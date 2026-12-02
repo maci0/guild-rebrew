@@ -8,7 +8,7 @@ int __cdecl d3_GetObjectEntity(char* p)
 	return *(int*) (p + 0x204);
 }
 
-/* 0x4d4790 lives in this file because it calls fcn_004cf9f0 and keeps a value
+/* 0x4d4790 lives in this file because it calls d3_GetObjectEntity and keeps a value
  * in edx across that call: msvc6 does that only for a callee compiled earlier in
  * the same translation unit, whose register use it has already seen. */
 

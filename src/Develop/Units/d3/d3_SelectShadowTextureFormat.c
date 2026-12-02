@@ -1,7 +1,7 @@
 extern int g_14ce86c;
 extern int g_6b89b0, g_6b89b8;
 /* Chooses a display mode through the device vtable, stores the accepted mode
-   and the flag bytes, then lets fcn_00456c80 build the surfaces. */
+   and the flag bytes, then lets d3_AllocShadowTextures build the surfaces. */
 
 void __cdecl d3s_AllocCache(int, int);
 void __cdecl d3_AllocShadowTextures(void);

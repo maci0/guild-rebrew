@@ -1,6 +1,6 @@
 #include <string.h>
 
-/* SIZE 0xb4; recipe calculation record (see fcn_004a40c0). */
+/* SIZE 0xb4; recipe calculation record (see ai_EvalRecipePriceRatios). */
 typedef struct Calc {
 	int id;
 	int count;

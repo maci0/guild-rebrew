@@ -50,7 +50,7 @@ void __cdecl d2_SetFormTextures(int, char*, char*);
 void __cdecl d2_SetGroupVisibility(int, int);
 void __cdecl d3_ApplyObjectAnimation(Model*, char*, int);
 void __cdecl d2_HandleBookPageButton(Book*);
-void* __cdecl fcn_00426fa0(char*, const char*, int, int, int, int, int);
+void* __cdecl sb_PlayVoice(char*, const char*, int, int, int, int, int);
 void* __cdecl sb_PlayVoice(char*, const char*, int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
@@ -116,7 +116,7 @@ int __cdecl d2_TurnBookPages(Book* book, signed char dir)
 	}
 	book->page += dir;
 	d2_HandleBookPageButton(book);
-	fcn_00426fa0(g_6f240c, "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(g_6f240c, "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
 	return 1;
 }
 #else

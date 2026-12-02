@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #pragma pack(1)
-/* message record handed to fcn_004c6be0 */
+/* message record handed to cm_RequestAllocWarEvent */
 typedef struct {
 	pos14_7f4c00 stamp;	/* +0x00 */
 	int f0e;		/* +0x0e */

@@ -541,6 +541,9 @@ if(REBREW_BUILD_GOLD)
   # Cross-import batch x42 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x42.c")
+  # Cross-import batch x43 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
+  rebrew_append_scaffold(GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x43.c")
   # Upstream-sync replay of swarm/wave-0 (2026-12-01): names the newly bound Gold bodies call
   # that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
@@ -624,6 +627,9 @@ if(REBREW_BUILD_GOLDTL)
   # Cross-import batch x09 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
   rebrew_append_scaffold(GOLDTL_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x09.c")
+  # Cross-import batch x43 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
+  rebrew_append_scaffold(GOLDTL_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x43.c")
   # German twins: data globals that raw English addresses in shared bodies now name and no GOLDTL
   # body defines yet (rebrew build symbol-stubs from the GoldTL link log; placeholders link, they do not run).
   rebrew_append_scaffold(GOLDTL_SOURCES

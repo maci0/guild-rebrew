@@ -1,7 +1,18 @@
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern float flt_0_0;
+char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+#define d3sm_3D2SuperMap(m, p, c, r, h) d3_SampleHeightmap((float*) (m), p, c, r, h)
+#define D3_AVERAGE_HEIGHT_FACTOR 0x5eb918
+#define D3_EMPTY_HEIGHT (&flt_0_0)
+#else
+#define D3_AVERAGE_HEIGHT_FACTOR 0x662a38
+#define D3_EMPTY_HEIGHT 0x6628a8
+#endif
 /* ADDRESS: GOLDTL 0x00413d10 */
 /* ADDRESS: GOLDDE 0x004122c0 */
+/* ADDRESS: GOLD 0x00412550 */
 float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 {
 	char* world;
@@ -35,10 +46,10 @@ float __cdecl d3_SampleAverageTerrainHeight(float* pos)
 					k = k + 1;
 					off = off + width;
 				} while (k < 4);
-				acc = acc * *(float*) 0x662a38;
+				acc = acc * *(float*) D3_AVERAGE_HEIGHT_FACTOR;
 			}
 			return acc;
 		}
 	}
-	return *(float*) 0x6628a8;
+	return *(float*) D3_EMPTY_HEIGHT;
 }

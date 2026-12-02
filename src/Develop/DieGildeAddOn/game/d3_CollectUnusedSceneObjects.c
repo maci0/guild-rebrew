@@ -8,10 +8,10 @@ extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, void*, int);
-char __cdecl fcn_0058f780(char* e, char* pfx);
+char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-char* __cdecl fcn_00501190(int, int);
-char* __cdecl fcn_00501030(void);
+char* __cdecl gm_StartFilteredEntitySearch(int, int);
+char* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
 char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx);
 char* __cdecl gm_StartFilteredEntitySearch(int, int);
@@ -33,7 +33,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 
 	g_6f2688 = 0;
 	g_6f5308 = list;
-	d3_VisitSceneObjectsUntilStopped((int) g_5fb5b0, 0, 0x180, (void*) fcn_0058f780, a1);
+	d3_VisitSceneObjectsUntilStopped((int) g_5fb5b0, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, a1);
 	for (i = 0; i < g_6f2688; i++) {
 		e = g_6f5308[i];
 		if (e == 0) {
@@ -42,7 +42,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 		o = *(char**) (e + 0x1f8);
 		if (o != 0) {
 			d3_TransformPoint(o, o + 0x4c, pa);
-			p = fcn_00501190(1, 6);
+			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
 				q = *(char**) (p + 0x61);
 				if (q != 0) {
@@ -52,13 +52,13 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 						break;
 					}
 				}
-				p = fcn_00501030();
+				p = gm_FindNextFilteredEntity();
 			}
 		}
 		for (e = *(char**) (e + 0x1fc); e != 0; e = *(char**) (e + 0x1f0)) {
 			if (strncmp(e, "bk_", 3) == 0) {
 				d3_TransformPoint(e, e + 0x4c, pa);
-				p = fcn_00501190(1, 6);
+				p = gm_StartFilteredEntitySearch(1, 6);
 				while (p != 0) {
 					q = *(char**) (p + 0x61);
 					if (q != 0) {
@@ -68,7 +68,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 							goto next;
 						}
 					}
-					p = fcn_00501030();
+					p = gm_FindNextFilteredEntity();
 				}
 			}
 		}

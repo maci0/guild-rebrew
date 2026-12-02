@@ -10,7 +10,6 @@ extern int gm_QueuedCommandCount;
 extern unsigned char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
 
-void* __cdecl fcn_0064d740(void* dst, const void* src, unsigned int n);
 int __cdecl gm_CalcEntityTaxSlots(unsigned short id, int* out, int c);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl gm_ApplyFaithLaw(void);
@@ -27,11 +26,11 @@ void __cdecl gm_AdvanceRoundCounters(int flag)
 	int i;
 	int n;
 
-	fcn_0064d740(g_99f6a0, g_99f6a0 + 4, 0x40);
-	fcn_0064d740(g_99f6a0 + 0x44, g_99f6a0 + 0x48, 0x40);
-	fcn_0064d740(g_99f6a0 + 0x88, g_99f6a0 + 0x8c, 0x40);
-	fcn_0064d740(g_99f6a0 + 0xcc, g_99f6a0 + 0xd0, 0x40);
-	fcn_0064d740(g_99f6a0 + 0x110, g_99f6a0 + 0x114, 0x40);
+	memcpy(g_99f6a0, g_99f6a0 + 4, 0x40);
+	memcpy(g_99f6a0 + 0x44, g_99f6a0 + 0x48, 0x40);
+	memcpy(g_99f6a0 + 0x88, g_99f6a0 + 0x8c, 0x40);
+	memcpy(g_99f6a0 + 0xcc, g_99f6a0 + 0xd0, 0x40);
+	memcpy(g_99f6a0 + 0x110, g_99f6a0 + 0x114, 0x40);
 	g_99f6e0 = 0;
 	g_99f724 = 0;
 	g_99f768 = 0;

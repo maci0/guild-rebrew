@@ -278,13 +278,12 @@ int __cdecl vfs_CompareFileKey(const char* a, const char** b)
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-int __cdecl fcn_0065f220(int, int);
 
 /* ADDRESS: GOLDTL 0x0042e680 */
 /* ADDRESS: GOLDDE 0x00428140 */
 int __cdecl fcn_0042e680(int a1, int* a2)
 {
-	return fcn_0065f220(a1, *a2);
+	return strcmpi(a1, *a2);
 }
 #endif
 
@@ -2081,7 +2080,7 @@ done:
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 struct z_stream_s;
-extern int __cdecl fcn_004616e0(struct z_stream_s* zstrm, int flush);
+extern int __cdecl vfs_InflateClientStream(struct z_stream_s* zstrm, int flush);
 
 /* ADDRESS: GOLDTL 0x004306b0 */
 /* ADDRESS: GOLDDE 0x00429ec0 */
@@ -2128,7 +2127,7 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
 		if (flags & 8) {
 			*(char**) (stream + 0x10c) = buf;
 			*(int*) (stream + 0x110) = total;
-			fcn_004616e0((struct z_stream_s*) zstrm, 2);
+			vfs_InflateClientStream((struct z_stream_s*) zstrm, 2);
 			result = total - *(int*) (stream + 0x110);
 			goto done;
 		}
@@ -2192,7 +2191,7 @@ done:
 #endif
 
 #if defined(REBREW_GOLD)
-int __cdecl fcn_004616e0(z_streamp, int);
+int __cdecl vfs_InflateClientStream(z_streamp, int);
 
 /* ADDRESS: GOLD 0x00430bd0 */
 int __cdecl vfs_ReadData(char* buffer, int size, int count, char* file)
@@ -2224,7 +2223,7 @@ int __cdecl vfs_ReadData(char* buffer, int size, int count, char* file)
         if (flags & 8) {
             *(void**) (file + 0x10c) = buffer;
             *(unsigned int*) (file + 0x110) = bytes;
-            fcn_004616e0((z_streamp) (file + 0x100), 2);
+            vfs_InflateClientStream((z_streamp) (file + 0x100), 2);
             result = bytes - *(unsigned int*) (file + 0x110);
             goto done;
         }

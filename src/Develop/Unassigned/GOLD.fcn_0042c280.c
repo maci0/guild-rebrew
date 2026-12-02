@@ -2,7 +2,7 @@ extern int* g_6b7ed0[16];
 extern int* msx_SampleHandles[16];
 /* ADDRESS: GOLD 0x0042c280 */
 
-int __cdecl fcn_0042c280(int key)
+int __cdecl msx_FindSampleIndex(int key)
 {
 	int i;
 	int j;

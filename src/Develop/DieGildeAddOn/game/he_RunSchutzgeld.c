@@ -22,7 +22,7 @@
 
 #include "Develop/client_types.h"
 
-/* 0xf8-byte action packet sent through fcn_004c5530. */
+/* 0xf8-byte action packet sent through cm_SendCopyEntityData. */
 typedef struct Msg553490 {
 	int pad0;
 	unsigned char type;

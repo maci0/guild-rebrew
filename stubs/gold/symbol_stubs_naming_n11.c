@@ -182,10 +182,7 @@ void __cdecl msx_SetSampleVolume(int a0, int a1)
 {
 }
 
-char* __cdecl sb_FindOldestUnusedSample(void)
-{
-	return (void*) 0;
-}
+
 
 void __cdecl sb_StartVoice(void* a0, int a1, int a2)
 {

@@ -1,4 +1,4 @@
-/* fcn_004514d0 — add the fixed offset unless the helper's value is at or below the base. */
+/* d3_WrapYawDelta — add the fixed offset unless the helper's value is at or below the base. */
 
 float __cdecl d3_SignedPlanarAngle(int, int);
 

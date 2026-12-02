@@ -17,7 +17,7 @@ void __cdecl vfs_ReadCString(void*, char*);
 int __cdecl vfs_ReadDword(void*, void*);
 void __cdecl vfs_ReadVec3(void*, void*);
 void __cdecl ReportClientMessage(const char*);
-void __cdecl fcn_0043a6f0(float, float, int);
+void __cdecl d3_SetFogParameters(float, float, int);
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, int*);
 void __cdecl d3_SetActiveCamera(char*);
@@ -104,7 +104,7 @@ char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRE
 			vfs_ReadDword(s, &fog_color);
 			vfs_ReadDword(s, &fog_a);
 			vfs_ReadDword(s, &fog_b);
-			fcn_0043a6f0(fog_a, fog_b, fog_color);
+			d3_SetFogParameters(fog_a, fog_b, fog_color);
 		}
 		/* The reference writes the row count into index before the loop
 		 * and never reads it back. */

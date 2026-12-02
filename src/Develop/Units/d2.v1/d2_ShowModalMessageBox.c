@@ -46,7 +46,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* Modal message box: flags pick the layout (2, 0x10, 0x20, 0x100), 8 the
  * wait value, 0x80 a progress bar, 4 closes after 0x1f4 ticks of g_6b7fac,
- * 0x40 calls fcn_004707d0 each frame.
+ * 0x40 calls d2_BringFormToFront each frame.
  * Returns the chosen entry + 1, or 0. */
 /* ADDRESS: GOLDTL 0x00526120 */
 /* ADDRESS: GOLDDE 0x0050f3e0 */

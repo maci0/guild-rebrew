@@ -6,7 +6,7 @@
  * extension (stride 0x4a4, three 0x7c slots each) and advances the animation
  * clock of every live slot; half two walks the path state at o+0x1d0. Both
  * halves carry the fraction of the clock into the whole-unit counter, clamp
- * the frame cursor through fcn_004321a0, and finish by pushing the frame
+ * the frame cursor through d3_StepAnimFrame, and finish by pushing the frame
  * position and rotation into the object.
  */
 

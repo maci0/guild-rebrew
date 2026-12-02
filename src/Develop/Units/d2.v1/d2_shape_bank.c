@@ -40,7 +40,7 @@ extern char s_67d8bc[];
 extern char g_100eb80[];
 
 
-/* fcn_00479890 must stay in this file: msvc6's same-TU callee analysis sees
+/* d2_SetShapeBankPalette must stay in this file: msvc6's same-TU callee analysis sees
  * that it leaves edx alone, so `b` stays in edx across the call. */
 /* ADDRESS: GOLDTL 0x004798c0 */
 int __cdecl d2_AppendShapeToBank(Shape* shape, Bank* bank)

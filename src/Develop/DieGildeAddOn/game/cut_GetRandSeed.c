@@ -2,9 +2,9 @@ char str_cut_getrandseed_i[] = "cut_getrandseed: %i";
 extern char str_cut_getrandseed_i[];
 extern unsigned int cut_RandomSeed;
 extern unsigned int cut_RandomSeed;
-/* fcn_004e6c80 — format a message with the current global string. */
+/* cut_GetRandSeed — format a message with the current global string. */
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLD 0x004e52c0 */
 /* ADDRESS: GOLDTL 0x004e6c80 */
@@ -13,7 +13,7 @@ char* __cdecl cut_GetRandSeed(void)
 {
 	char buf[0x40];
 
-	fcn_0064d41a(buf, str_cut_getrandseed_i, cut_RandomSeed);
+	sprintf(buf, str_cut_getrandseed_i, cut_RandomSeed);
 	return (char*) cut_RandomSeed;
 }
 unsigned char _dpad_68d6bc[436] = {

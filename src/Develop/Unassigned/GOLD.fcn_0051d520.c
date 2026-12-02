@@ -1,6 +1,6 @@
 extern void __cdecl fcn_0050d380(char *, char *, int);
 /* ADDRESS: GOLD 0x0051d520 */
-unsigned char __cdecl fcn_0051d520(char *p)
+unsigned char __cdecl d3_ApplyMatchingSceneBindings(char *p)
 {
     int offset;
     char *entry;

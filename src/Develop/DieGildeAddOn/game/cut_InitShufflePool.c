@@ -1,7 +1,7 @@
 extern char g_9afe00[];
 extern char g_68bfc8[];
 extern char g_772f60[];
-/* fcn_004dfef0 — register the name and clear the pending flag. */
+/* cut_InitShufflePool — register the name and clear the pending flag. */
 
 void __cdecl gm_GenerateShuffledIndices(int, int);
 

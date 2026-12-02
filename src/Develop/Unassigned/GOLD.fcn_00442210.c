@@ -3,7 +3,7 @@ int __cdecl fcn_00442080(char *p, int a, int b);
 void __cdecl d3_ResetFloorTileCache(void);
 void __cdecl d3_InvalidateFloorChunks(char* obj);
 /* ADDRESS: GOLD 0x00442210 */
-int __cdecl fcn_00442210(char *p, int a, int b)
+int __cdecl d3_RebuildFloorTextureLayer(char *p, int a, int b)
 {
     void **slot;
     int count, result;

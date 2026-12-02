@@ -1,4 +1,4 @@
-/* fcn_005a4040 — fcn_0052e1c0 once, then fcn_005309d0 until it returns 0. */
+/* fcn_005a4040 — d2_ClearInteractionSlots once, then main_RunFrameLoop until it returns 0. */
 
 int __cdecl d2_ClearInteractionSlots(void);
 int __cdecl main_RunFrameLoop(void *, int);

@@ -12,7 +12,7 @@ typedef struct {
 	float w;
 } Vec4;
 
-/* 0x68 bytes; layout shared with fcn_005e8e80's particle record. */
+/* 0x68 bytes; layout shared with d3_SpawnPhysicsParticle's particle record. */
 typedef struct {
 	Vec4 cur;       /* 0x00 */
 	Vec4 start;     /* 0x10 */

@@ -60,7 +60,6 @@ void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl cm_SendCopyEntityData(void*);
 int __cdecl cm_GetCommandStatus(int);
 char* __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x0059aa10 */
 /* ADDRESS: GOLDDE 0x0057fd30 */
@@ -203,7 +202,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 									;
 							}
 							_strupr(name);
-							fcn_0064d41a(text, s_68b7ac, name);
+							sprintf(text, s_68b7ac, name);
 							d2_EnterBuildingObjekt(a0, *(int*) ((char*) q + 2), text);
 						}
 					}

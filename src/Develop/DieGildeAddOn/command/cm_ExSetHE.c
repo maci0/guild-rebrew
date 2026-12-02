@@ -15,7 +15,7 @@ typedef struct Hdr14 {
 char* __cdecl he_StartHandlungSearch(int, int, int);
 
 /* Serializes one entity (cmd+0x14..cmd+0x3e) into the fresh record returned by
- * fcn_005463a0 and copies the 0xa0-byte message template into it. Native extent
+ * he_StartHandlungSearch and copies the 0xa0-byte message template into it. Native extent
  * is 244 bytes (ret at 0x004c9433); the stored 101-byte size is a stale split. */
 /* ADDRESS: GOLDTL 0x004c9340 */
 /* ADDRESS: GOLDDE 0x004b6b20 */

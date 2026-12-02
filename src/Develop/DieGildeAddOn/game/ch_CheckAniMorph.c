@@ -11,7 +11,6 @@ extern char g_675598[]; /* huston we got a problem */
 extern int g_675314;
 extern int g_675318;
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl d3_RemoveObjectAnimation(char*, char*);
 void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
 void __cdecl d3_ReleaseAnim(char*, char);

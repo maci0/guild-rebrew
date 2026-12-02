@@ -1,5 +1,5 @@
 int __cdecl d2_CreateOverlaySprite(int, int, int, int, int, int, int);
-void __cdecl fcn_005309d0(int, int);
+void __cdecl main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLD 0x004e3060 */
 void __cdecl fcn_004e3060(void)
@@ -12,7 +12,7 @@ void __cdecl fcn_004e3060(void)
 	*(int *)0x6f0da0 = r;
 	if ((*(unsigned char *)r & 4) == 0) {
 		do {
-			fcn_005309d0(0, *(int *)0x60d340 | 0x80);
+			main_RunFrameLoop(0, *(int *)0x60d340 | 0x80);
 		} while ((*(unsigned char *)*(int *)0x6f0da0 & 4) == 0);
 	}
 }

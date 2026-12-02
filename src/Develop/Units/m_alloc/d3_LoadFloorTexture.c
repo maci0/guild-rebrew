@@ -23,7 +23,6 @@ int __cdecl d3_ResolveTexturePath(char* name);
 void __cdecl d3_ReleaseTexture(int anim);
 int __cdecl d3_LoadOrReuseTexture(char* name, fcn_0043f7e0_Tint tint, int a, int b);
 void __cdecl d3_LoadTextureSurfaceTl(int anim);
-void __cdecl fcn_0064d530(char* dst, char* src, int n);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
 /* ADDRESS: GOLDDE 0x00438390 */
@@ -46,7 +45,7 @@ int __cdecl d3_LoadFloorTexture(fcn_0043f7e0_Floor* o, char* name, int slot)
 		strcpy(path, name);
 		strcat(path, "_high");
 		if (d3_ResolveTexturePath(path) != 0) {
-			fcn_0064d530(o->names[slot], name, 0x40);
+			strncpy(o->names[slot], name, 0x40);
 			strcpy(msg, name);
 			strcat(msg, "_high");
 			if (d3_ResolveTexturePath(msg) != 0) {

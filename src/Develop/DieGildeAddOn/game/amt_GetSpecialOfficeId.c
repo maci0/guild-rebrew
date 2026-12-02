@@ -17,7 +17,7 @@
 #define SPECIAL_OFFICE_IDS VA_664E10
 #endif
 
-// fcn_004ad190: if((unsigned)[VA_7728D0]<3) return [VA_664E10 + h*4]; return 0.
+// amt_GetSpecialOfficeId: if((unsigned)[VA_7728D0]<3) return [VA_664E10 + h*4]; return 0.
 
 /* ADDRESS: GOLD 0x004ad190 */
 /* ADDRESS: GOLDTL 0x004ad2b0 */

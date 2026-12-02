@@ -1,6 +1,6 @@
 
 
-/* GOLD twin of GOLDTL fcn_004545c0: the enable field is 0x104 (GOLDTL 0x40c)
+/* GOLD twin of GOLDTL d3_CollectActiveMeshObjects: the enable field is 0x104 (GOLDTL 0x40c)
  * and the flag is bit 4 of byte 0x213 (GOLDTL: bit 1 of 0x217). */
 
 // SIZE 0x8

@@ -19,12 +19,12 @@ typedef struct Sel {
 
 int __cdecl amt_CollectOfficeCandidates(int k, int max, char** out);
 int __cdecl d2_BuildPersonStatusDesc(Sel* s);
-int __cdecl gm_MatchesTargetFilter(unsigned short a, unsigned short b, void* q, int c);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 
-/* Fills out[] with the entries fcn_004e9310 lists for e[0x168], then up to
+/* Fills out[] with the entries amt_CollectOfficeCandidates lists for e[0x168], then up to
  * three players whose byte 0x168 matches. Returns the count filled; with
  * max == 0, the count available. The inventory entry also holds a second
  * function at 0x5cc100 (314 bytes). */

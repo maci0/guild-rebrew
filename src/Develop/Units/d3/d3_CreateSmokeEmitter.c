@@ -9,7 +9,6 @@ typedef struct {
     unsigned char d;
 } Bytes4;
 
-int __cdecl fcn_0064d3f8(void);
 int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (__cdecl* cb)(void));
 void __cdecl d3_SetEffectPosition(int* s, float* pos);
 void __cdecl d3_UpdateSmokeParticles(void);
@@ -19,7 +18,7 @@ extern volatile int gm_GameTicks;
 #if defined(REBREW_GOLD)
 /* Gold count loads4163d7/416530 and random calls41641d onward. */
 #define D3_SMOKE_PARTICLE_COUNT_INDEX 0x34
-#define fcn_0064d3f8 rand
+#define rand rand
 #else
 #define D3_SMOKE_PARTICLE_COUNT_INDEX 0x36
 #endif
@@ -61,9 +60,9 @@ int* __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, in
             *(float*) (rec + 0x14) = p[1];
             *(float*) (rec + 0x18) = p[2];
             *(float*) (rec + 0x14) = f6;
-            v[0] = (float) fcn_0064d3f8() * 3.0518509447574615e-05f;
-            v[1] = (float) fcn_0064d3f8() * 3.0518509447574615e-05f;
-            v[2] = (float) fcn_0064d3f8() * 3.0518509447574615e-05f;
+            v[0] = (float) rand() * 3.0518509447574615e-05f;
+            v[1] = (float) rand() * 3.0518509447574615e-05f;
+            v[2] = (float) rand() * 3.0518509447574615e-05f;
             v[0] *= f8;
             v[1] *= f8;
             v[2] *= f8;
@@ -78,10 +77,10 @@ int* __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, in
             *(float*) (rec + 0x1c) = v[3];
             *(float*) rec = 1.0f / v[3];
             *(float*) (rec + 4) = 1.0f / (1.0f - *(float*) (rec + 0x1c));
-            *(unsigned char*) (rec + 0x4e) = (unsigned char) ((fcn_0064d3f8() & mask) + color.c);
-            *(unsigned char*) (rec + 0x4d) = (unsigned char) ((fcn_0064d3f8() & mask) + color.b);
-            *(unsigned char*) (rec + 0x4c) = (unsigned char) ((fcn_0064d3f8() & mask) + color.a);
-            *(int*) (rec + 0x30) = (fcn_0064d3f8() & 7) + sum + k;
+            *(unsigned char*) (rec + 0x4e) = (unsigned char) ((rand() & mask) + color.c);
+            *(unsigned char*) (rec + 0x4d) = (unsigned char) ((rand() & mask) + color.b);
+            *(unsigned char*) (rec + 0x4c) = (unsigned char) ((rand() & mask) + color.a);
+            *(int*) (rec + 0x30) = (rand() & 7) + sum + k;
             sum += timeStep;
             rec += 0x54;
         } while (++i < s[D3_SMOKE_PARTICLE_COUNT_INDEX]); }

@@ -7,16 +7,16 @@
  * and locals run from esp+0x10 through esp+0x3b7.
  *
  * Local frame recovered from the esp offsets in the listing:
- *   0x10 int             loop counter, address-taken by fcn_004fd400
+ *   0x10 int             loop counter, address-taken by gm_FindRichestEntity
  *   0x14 int             age of the newest entity (float bit pattern)
  *   0x18 int             candidate age / scratch
  *   0x1c int             scratch
- *   0x20 Pos (0x14)      the clock record handed to fcn_0052a310; its +0x12
- *                        short is the entity index produced by fcn_004fd400
+ *   0x20 Pos (0x14)      the clock record handed to gm_QuerySeason; its +0x12
+ *                        short is the entity index produced by gm_FindRichestEntity
  *   0x34 Ev (0x7c)       HUD element record, always zeroed 0xf8 with 0x100
  *   0xb0 Ev (0x7c)       second element record, zeroed by the same rep stosd
  *   0x12c Ev (0x7c)      timer record, stamp/now at +0x00/+0x04
- *   0x1a8 char[0x220]    render list filled by fcn_0050e380 (0x210 in use,
+ *   0x1a8 char[0x220]    render list filled by gm_BuildDealSummary (0x210 in use,
  *                        0x10 of tail keeps the native 0x3b8 frame)
  */
 #include <string.h>
@@ -30,7 +30,7 @@ typedef struct {
 	pos14_7f4c00 clock;
 	short e;
 	short f;
-	short out;			/* +0x12, written by fcn_004fd400 */
+	short out;			/* +0x12, written by gm_FindRichestEntity */
 } Pos;					/* 0x14 */
 #pragma pack()
 
@@ -93,7 +93,6 @@ extern int g_6a4300;
 extern int d2_DialogButtonAction;
 extern unsigned char io_LastKeyScancode[];
 
-int __cdecl fcn_00509570(void*);
 int __cdecl gm_GetSeason(int*);
 int __cdecl gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
@@ -120,34 +119,34 @@ int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 int __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_ToggleActionPopupBar(int);
 int __cdecl d2_CreateScrollPerga(void);
-void __cdecl fcn_004727a0(int, int);
+void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl fcn_00519190(int, ...);
+int __cdecl io_AppendText(int, ...);
 void __cdecl cm_RequestKillSpieler(int, int);
 int __cdecl he_SumEventCostsForSubject(int);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d2_UpdateHudVisibility(int);
 void __cdecl d2_RestoreHudPanels(void);
-int __cdecl fcn_0050d2a0(void*);
-void* __cdecl fcn_00503fe0(int, int, int);
+int __cdecl gm_AccumulateTyped2(void*);
+void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl fcn_00502850(void);
+int __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_IsLocalSimEntity(void*);
 void __cdecl ch_SetVisible(int, int);
 void* __cdecl fcn_00503e80(void);
-int __cdecl fcn_00504bd0(int);
+int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl ai_IsEntityTurnActive(void*);
-unsigned short __cdecl fcn_0042e410(int);
+unsigned short __cdecl gm_RandomMod(int);
 int __cdecl gm_GetEntityMood(void*);
 int __cdecl gm_CalculateGebaeudeValue(void*, int);
 int __cdecl gm_IsNpcEntityState(void*);
 void* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
-void __cdecl fcn_00406120(void*);
+void __cdecl ch_CancelActionQueue(void*);
 char* __cdecl ch_CreateAction(void*, int, ...);
 void __cdecl amt_NotifyLowRankEligibility(void*);
-void __cdecl fcn_004c2d90(float, int);
+void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 
 #define SLOTPTR(k) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(k)])
 #define SLOT4(k) (*(int *) (SLOTPTR(k) + 4))
@@ -175,7 +174,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	int n;
 	int w;
 
-	v5 = (unsigned char*) fcn_00509570(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
+	v5 = (unsigned char*) gm_GetEntityTableEntry(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
 	hp = 0;
 	gm_GetSeason((int*) &gm_GameTime);
 	pos.clock.a = gm_GameTime.a;
@@ -318,15 +317,15 @@ void __cdecl gm_BeginPlayerTurn(void)
 	d2_ToggleActionPopupBar(0xffff);
 	if (g_6a3420 != 0) {
 		w = d2_CreateScrollPerga();
-		fcn_004727a0(w, 2);
-		fcn_00519190(0x7d);
+		d2_SetForm(w, 2);
+		io_AppendText(0x7d);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(w, 1), 0x767);
 		*(int*) (0x10161b4 + d2_GetFormWindow(w, 1) * 972) = 0x18;
-		fcn_004727a0(w, 1);
-		fcn_00519190(0x2051, &pos, (int) g_696540[season],
+		d2_SetForm(w, 1);
+		io_AppendText(0x2051, &pos, (int) g_696540[season],
 			     (int) g_696550[season] % 12);
-		fcn_00519190(0x1ef9);
-		fcn_00519190(0x1eff, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x190));
+		io_AppendText(0x1ef9);
+		io_AppendText(0x1eff, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x190));
 		i = 0;
 		while (i < 0x100) {
 			if ((he_ApEvents[i].value_08 != 0
@@ -335,24 +334,24 @@ void __cdecl gm_BeginPlayerTurn(void)
 			    && he_ApEvents[i].subject_id == (gm_LocalPlayerSlot & 0xffff)) {
 				if (he_ApEvents[i].value_08 != 0) {
 					if (he_ApEvents[i].value_08 >= 0) {
-						fcn_00519190(0x1efc,
+						io_AppendText(0x1efc,
 							     he_ApEvents[i].name,
 							     he_ApEvents[i].value_08);
 					} else {
-						fcn_00519190(0x1efb,
+						io_AppendText(0x1efb,
 							     he_ApEvents[i].name,
 							     he_ApEvents[i].value_08);
 					}
 				} else if (he_ApEvents[i].value_0c > 0) {
-					fcn_00519190(0x1efe,
+					io_AppendText(0x1efe,
 						     he_ApEvents[i].name,
 						     he_ApEvents[i].value_0c);
 				} else if (he_ApEvents[i].value_0c < 0) {
-					fcn_00519190(0x1efd,
+					io_AppendText(0x1efd,
 						     he_ApEvents[i].name,
 						     he_ApEvents[i].value_0c);
 				} else {
-					fcn_00519190(0x1efb,
+					io_AppendText(0x1efb,
 						     he_ApEvents[i].name);
 				}
 			}
@@ -362,9 +361,9 @@ void __cdecl gm_BeginPlayerTurn(void)
 			if (i >= 9) {
 				break;
 			}
-			fcn_00519190(0x1efd, arr[4 + i * 5] + 0x253, *(int*) (arr + 5 + i * 5));
+			io_AppendText(0x1efd, arr[4 + i * 5] + 0x253, *(int*) (arr + 5 + i * 5));
 		}
-		fcn_00519190(0x1efa, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x194));
+		io_AppendText(0x1efa, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x194));
 		while (main_RunFrameLoop(0x540020, 0x24087) != 0) {
 			if (d2_DialogButtonAction == 2 || io_LastKeyScancode[0] == 0x1c) {
 				*(int*) 0x774654 = 1;
@@ -420,7 +419,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	if (gm_ClientModeFlags & 8) {
 		char* p;
 
-		p = (char*) fcn_00503fe0(1, 0, 0x44);
+		p = (char*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 		obj = gm_QueryEntities(*(int*) (p + 0x5d), 1, 4, 0x1d);
 		if (obj != 0) {
 			char* s;
@@ -428,14 +427,14 @@ void __cdecl gm_BeginPlayerTurn(void)
 
 			do {
 				ent = *(int*) ((char*) obj + 0x3b);
-				p = fcn_00503fe0(1, 1, *(int*) ((char*) obj + 0x1c));
+				p = gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) obj + 0x1c));
 				if (p != 0
 				    && (s = SLOTPTR(*(unsigned short*) (p + 0x27))) != 0
 				    && gm_IsLocalSimEntity(s) != 0)
 					ch_SetVisible(ent, 1);
 				else
 					ch_SetVisible(ent, 0);
-			} while ((obj = fcn_00502850()) != 0);
+			} while ((obj = gm_NextEntityQueryMatch()) != 0);
 		}
 	}
 
@@ -448,14 +447,14 @@ void __cdecl gm_BeginPlayerTurn(void)
 		if (*(unsigned char*) (SLOTPTR(i) + 2) == 6 || *(unsigned char*) (SLOTPTR(i) + 2) == 7) {
 			continue;
 		}
-		leftw = fcn_0050d2a0(SLOTPTR(i)) * 75;
+		leftw = gm_AccumulateTyped2(SLOTPTR(i)) * 75;
 		left = leftw;
 		n = 0;
-		obj = fcn_00503fe0(1, 4, i);
+		obj = gm_StartFilteredEntitySearch(1, 4, i);
 		if (obj != 0) {
 			do {
-				if (fcn_00504bd0(OBJBYTE) == 1 || fcn_00504bd0(OBJBYTE) == 4
-				    || fcn_00504bd0(OBJBYTE) == 2 || ENTTYPE(OBJBYTE) == 0x13
+				if (gm_GetBuildingTypeCategory(OBJBYTE) == 1 || gm_GetBuildingTypeCategory(OBJBYTE) == 4
+				    || gm_GetBuildingTypeCategory(OBJBYTE) == 2 || ENTTYPE(OBJBYTE) == 0x13
 				    || ENTTYPE(OBJBYTE) == 4 || ENTTYPE(OBJBYTE) == 0x10
 				    || ENTTYPE(OBJBYTE) == 5 || ENTTYPE(OBJBYTE) == 9) {
 					unsigned char c = ENTCLASS(OBJBYTE);
@@ -469,7 +468,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 					}
 				}
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
-					if (gm_GetEntityMood(obj) < fcn_0042e410(0x5a)) {
+					if (gm_GetEntityMood(obj) < gm_RandomMod(0x5a)) {
 						int ent;
 
 						cand = gm_CalculateGebaeudeValue(obj, 0x64);
@@ -490,7 +489,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 								     (int) (*(float*) &agebits));
 							cm_SendCopyEntityData(&evs[0]);
 							cm_SendTraceEnd(0x67e330);
-							ent = (int) fcn_00509570(SLOTPTR(i));
+							ent = (int) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (ent != 0) {
 								*(int*) (ent + 0x44) =
 									(int) ((float) *(int*) (ent + 0x44)
@@ -504,14 +503,14 @@ void __cdecl gm_BeginPlayerTurn(void)
 			} while ((obj = fcn_00503e80()) != 0);
 		}
 
-		obj = fcn_00503fe0(1, 4, i);
+		obj = gm_StartFilteredEntitySearch(1, 4, i);
 		if (obj != 0) {
 			do {
 				unsigned char c;
 				int v;
 
-				if (fcn_00504bd0(OBJBYTE) != 1 && fcn_00504bd0(OBJBYTE) != 4
-				    && fcn_00504bd0(OBJBYTE) != 2 && ENTTYPE(OBJBYTE) != 0x13
+				if (gm_GetBuildingTypeCategory(OBJBYTE) != 1 && gm_GetBuildingTypeCategory(OBJBYTE) != 4
+				    && gm_GetBuildingTypeCategory(OBJBYTE) != 2 && ENTTYPE(OBJBYTE) != 0x13
 				    && ENTTYPE(OBJBYTE) != 4 && ENTTYPE(OBJBYTE) != 0x10
 				    && ENTTYPE(OBJBYTE) != 5 && ENTTYPE(OBJBYTE) != 9) {
 					goto next2;
@@ -582,7 +581,7 @@ next2:
 			if (*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28) != -1) {
 				evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28)));
 			}
-			fcn_00406120(*(char**) (SLOTPTR(i) + 0x184));
+			ch_CancelActionQueue(*(char**) (SLOTPTR(i) + 0x184));
 			if (agebits != -1) {
 				char* r = ch_CreateAction(*(char**) (SLOTPTR(i) + 0x184), 0x33, left, cand, agebits);
 
@@ -602,5 +601,5 @@ next2:
 
 	g_1007cd0 = 1;
 	amt_NotifyLowRankEligibility(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
-	fcn_004c2d90(1.0f, 0x7d0);
+	msx_FadeMasterVolumeIfTrackActive(1.0f, 0x7d0);
 }

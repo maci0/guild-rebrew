@@ -29,7 +29,7 @@ typedef struct Row {
 } Row;
 // SIZE 0x38
 
-/* Iterator node returned by fcn_005463a0 / fcn_005462a0. */
+/* Iterator node returned by he_StartHandlungSearch / he_fn_Handlung. */
 typedef struct Node {
 	char pad0[0xac];
 	int keyac;                /* 0xac */
@@ -39,7 +39,7 @@ typedef struct Node {
 
 int __cdecl gm_LookupEntityRecordById(int);
 void __cdecl d2_BuildPersonStatusDesc(Row*);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, int, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 Node* __cdecl he_fn_Handlung(void);
 Node* __cdecl he_StartHandlungSearch(int, int, int);
 

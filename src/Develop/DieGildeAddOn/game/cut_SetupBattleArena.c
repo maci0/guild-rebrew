@@ -19,7 +19,7 @@ void __cdecl cm_StepCommandQueue(void);
 int __cdecl cut_SpawnCombatActor(int, char *);
 void __cdecl SelectTextureSet(int, int, int, int);
 void __cdecl d3_TraverseSceneObjects(int, int, int, int);
-int __cdecl fcn_0064d41a(char *, char *, ...);
+int __cdecl sprintf(char *, char *, ...);
 int __cdecl d3_FindSceneObject(int, int, int, char *);
 void __cdecl d3_SetObjectVisible(int, int);
 void __cdecl gm_ShuffleBytes(int, void *);
@@ -261,7 +261,7 @@ void __cdecl cut_SetupBattleArena(void *arg)
 			*pp++ = (int *) sp;
 	}
 	for (i = 1; i < 9; i++) {
-		fcn_0064d41a(buf, "WARE_0%i", i);
+		sprintf(buf, "WARE_0%i", i);
 		h = d3_FindSceneObject(0, 0x40, 0, buf);
 		if (h != 0)
 			d3_SetObjectVisible(h, 0);
@@ -274,7 +274,7 @@ void __cdecl cut_SetupBattleArena(void *arg)
 		slots[2] = 0;
 		gm_ShuffleBytes(9, ids);
 		i++;
-		fcn_0064d41a(buf, "dummy_KARREN_0%i", i);
+		sprintf(buf, "dummy_KARREN_0%i", i);
 		h = d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p == -1) {
@@ -297,13 +297,13 @@ void __cdecl cut_SetupBattleArena(void *arg)
 					d3_TransformPoint(h, (int) h + 0x4c, pathbuf);
 					switch (*(short *) ent) {
 					case 0x134:
-						fcn_0064d41a(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", g_7e1ae0);
+						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", g_7e1ae0);
 						break;
 					case 0x135:
-						fcn_0064d41a(buf, "%s*ob_KARREN_MITTEL_KAMPF.ogr", g_7e1ae0);
+						sprintf(buf, "%s*ob_KARREN_MITTEL_KAMPF.ogr", g_7e1ae0);
 						break;
 					case 0x136:
-						fcn_0064d41a(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", g_7e1ae0);
+						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", g_7e1ae0);
 						break;
 					default:
 						break;
@@ -312,7 +312,7 @@ void __cdecl cut_SetupBattleArena(void *arg)
 					d3_SetNodePosition(e, pathbuf);
 					*(int *) (e + 0x204) = ent;
 					for (j = 0; j < 3; j++) {
-						fcn_0064d41a(buf, "WARE_0%i", ids[j] + 1);
+						sprintf(buf, "WARE_0%i", ids[j] + 1);
 						h = d3_FindSceneObject(0, 0xc0, 0, buf);
 						if (h != 0) {
 							if (n - 1 < j)

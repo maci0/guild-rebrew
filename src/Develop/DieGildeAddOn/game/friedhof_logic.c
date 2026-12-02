@@ -1090,7 +1090,7 @@ extern int __cdecl gm_AddObjekt(int a, int b, int c);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 extern unsigned char* lpGebaeudePROT;
-extern int __cdecl fcn_10016ea0(int a, int b, int c);
+extern int __cdecl gm_SubObjectNoKill(int a, int b, int c);
 extern int __cdecl _ftol(void);
 #define gv_ExtendValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ExtendType(field_id) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(field_id)].category)
@@ -1148,7 +1148,7 @@ unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 					    word2, ftol_val);
 #else
 					word1 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
-					fcn_10016ea0(obj4, word1, *(int*) ((char*) building + 0x13));
+					gm_SubObjectNoKill(obj4, word1, *(int*) ((char*) building + 0x13));
 					word2 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
 					ftol_val = (int) (*(int*) ((char*) building + 0x13) * g_output_share[*(int*) ((char*) building + 0xc)]);
 					gm_AddObjekt(*(int*) (gm_EntitySlotTable + 4 + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),

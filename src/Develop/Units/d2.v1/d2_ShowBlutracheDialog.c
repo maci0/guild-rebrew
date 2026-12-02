@@ -1,13 +1,13 @@
 /* "Locations\zigeuner\blutrache" blood-revenge dialog.
  *
- * Opens the dialog through fcn_00470820, installs the two range timers
- * (fcn_004677e0), fills the two choice ids with fcn_00533a60, then runs the
+ * Opens the dialog through d2_LoadForm, installs the two range timers
+ * (d2_AddWindowValueGauge), fills the two choice ids with d2_CreateButtonRow, then runs the
  * modal frame loop: each pass refreshes the local 0xe-byte UI time stamp from
  * the selected house entity at +0x52 (or from g_7f4c00 when no entity is
  * selected), drives the entity's progress ratio through the 0x500d20
  * stamps and fcn_00472380, updates the markup text through io_AppendText,
- * and on focus id 0 pays out through fcn_00525f60/fcn_005100f0 before filling
- * the 0xf8-byte panel record for fcn_004c5530.
+ * and on focus id 0 pays out through d2_CheckActionBlocker/gm_ModifyHealth before filling
+ * the 0xf8-byte panel record for cm_SendCopyEntityData.
  *
  * The stored row extent (1961 bytes) is wrong: this body ends at 0x5e635f
  * (add esp,0x128; jmp 0x532ef0, 1215 bytes). Bytes 0x5e6360-0x5e664f are a
@@ -30,7 +30,7 @@
 
 
 
-/* 0xf8-byte dialog panel record handed to fcn_004c5530. */
+/* 0xf8-byte dialog panel record handed to cm_SendCopyEntityData. */
 typedef struct {
 	int f0;                     /* 0x00 */
 	unsigned char b4;           /* 0x04 */
@@ -70,7 +70,7 @@ extern float flt_1_0;
 extern float flt_100_0;
 
 void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl fcn_0042e410(int);
+int __cdecl gm_RandomMod(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -112,7 +112,7 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 
 	st = *(GAME_TIMESTAMP*) &gm_GameTime;
 	gm_AddTime(&st, 0x18, 0, 0);
-	st.hour = (unsigned short) (fcn_0042e410(stage) + 0x15);
+	st.hour = (unsigned short) (gm_RandomMod(stage) + 0x15);
 	*(int*) ((char*) &st + 6) = 0;
 
 	dlg = d2_LoadForm(0, 0, s_6ad434);
@@ -149,7 +149,7 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 			else {
 				st = *(GAME_TIMESTAMP*) &gm_GameTime;
 				gm_AddTime(&st, 0x18, 0, 0);
-				st.hour = (unsigned short) (fcn_0042e410(2) + 0x15);
+				st.hour = (unsigned short) (gm_RandomMod(2) + 0x15);
 				*(int*) ((char*) &st + 6) = 0;
 				d2_SetElementValue(timer1, 0, 100, 0);
 			}

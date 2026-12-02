@@ -2,7 +2,6 @@
 
 void __cdecl vfs_ToSlashes(char*);
 #include "Develop/Units/d3/d3_animation.h"
-int __cdecl fcn_0065f220(const char*, const char*);
 
 
 /* Loads a character's motion into its motion slot and takes a reference. */
@@ -25,7 +24,7 @@ char* __cdecl ch_LoadCharacterMotion(char* obj, char* name, char slot)
 	sprintf(ani, "%s_%s", name, obj + 0x130);
 	vfs_ToSlashes(ani);
 	ani_obj = d3_FindAnimByName(ani);
-	if (fcn_0065f220(name, "bewegung/gehen") == 0 || fcn_0065f220(name, "bewegung/karren_ziehen") == 0) {
+	if (strcmpi(name, "bewegung/gehen") == 0 || strcmpi(name, "bewegung/karren_ziehen") == 0) {
 		looped = 1;
 	}
 	if (ani_obj == 0) {

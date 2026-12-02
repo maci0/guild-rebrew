@@ -3,7 +3,7 @@
    duel. */
 typedef struct {
     int  id;                /* +0x000  entity id (low word used) */
-    int  idx;               /* +0x004  lookup key for fcn_004e6a70 */
+    int  idx;               /* +0x004  lookup key for gm_FindPlayerById */
     char pad8[0x1c];
     int  acc;               /* +0x024  accumulated duel score */
     char pad28[0x15c];
@@ -49,7 +49,7 @@ int __cdecl ch_SpawnEntityCharacter(char* a0, int a1, int* a2, int* a3, int a4, 
 void __cdecl ch_SetBodyAttachment(char* e, int mode, char* name);
 int __cdecl d2_SetForm(int k, int i);
 int __cdecl io_AppendText(char*, ...);
-int __cdecl fcn_0064d41a(char* out, char* fmt, ...);
+int __cdecl sprintf(char* out, char* fmt, ...);
 int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
 int __cdecl sb_CheckVoicePlaying(int* a);
 void __cdecl cut_WaitTicks(int dur);
@@ -171,7 +171,7 @@ void __cdecl cut_MainDuell(char* a0)
         d2_SetForm(g_68bfc0, 0);
         io_AppendText((char*) (0x6811b0));
         io_AppendText((char*) (lvl + i));
-        fcn_0064d41a(buf1, (char*) 0x68cd94, i);
+        sprintf(buf1, (char*) 0x68cd94, i);
         p = (char*) d3snd_PlaySoundEffectIfAllowed(-7, 0, buf1, -1);
         if (p != 0) {
             while (sb_CheckVoicePlaying((int*) p) != 0)

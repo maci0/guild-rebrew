@@ -1,5 +1,5 @@
 
-// fcn_004556a0 — while([0xfb98f4] != 0xfb9280) fcn_00455750([0xfb98f4]).
+// d3_DestroyAllEffects — while([0xfb98f4] != 0xfb9280) d3_DestroyEffect([0xfb98f4]).
 
 int __cdecl d3_DestroyEffect(int);
 

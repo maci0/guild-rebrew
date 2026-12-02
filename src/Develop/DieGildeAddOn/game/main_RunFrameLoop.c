@@ -102,7 +102,7 @@ extern float g_662a68;
 extern void *memcpy(void *, const void *, unsigned int);
 
 extern void main_PumpWindowMessages();
-extern void fcn_412630();
+extern void io_PopQueuedInputState();
 extern void io_ClearInputState();
 extern int cut_FindCutsceneById();
 extern void d2_ShowStatusBanner();
@@ -116,7 +116,7 @@ extern int cut_UpdateCutscenes();
 extern void cm_PollCommandQueue();
 extern int cm_ExecCommand();
 extern void ProcessActiveContexts();
-extern void fcn_465fe0();
+extern void main_FrameLoopNoop();
 extern void d3_UpdateDaylightPhase();
 extern void d3_UpdateFrustumCellVisibility();
 extern void d3_UpdateCameraAnimAndSunRays();
@@ -154,7 +154,7 @@ extern void d2_DrawElapsedTimer();
 extern void d2_RenderHoverTooltips();
 extern void d2_DrawBuildingUpgradeLabels();
 extern void d2_DrawBuildingItemLabels();
-extern void fcn_4d03e0();
+extern void d2_DrawCameraPanArrows();
 extern void d2_DrawCameraScrollArrows();
 extern void d2_DrawMouseTooltip();
 extern void d2_DrawStatusBannerText();
@@ -166,7 +166,7 @@ extern void io_PollMouseInput();
 extern void d2_UpdateViewportCenter();
 extern void d3_PresentFrame();
 extern void SetMasterVolume();
-extern void fcn_5e43f0();
+extern void d2_RunPauseOptionsMenu();
 extern void d2_UpdateQuickChatOverlay();
 extern void d2_RunChatConsole();
 extern void main_RunAdvanceGameDialog();
@@ -208,7 +208,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 	z = 0;
 	main_LoopFlags = flags;
 	main_PumpWindowMessages();
-	fcn_412630();
+	io_PopQueuedInputState();
 	if (a0 != 0) {
 		if (*(int *) ((char *) main_FrameHandlerStack + g_774650 * 8) != a0) {
 			io_ClearInputState();
@@ -296,7 +296,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 	}
 	if (g_774670 == 0) {
 		if (flags & 0x80) {
-			fcn_465fe0();
+			main_FrameLoopNoop();
 		}
 		if (g_774670 == 0 && (flags & 0x40) && g_6a2c08 != 0) {
 			if (!(flags & 0x10000) && (flags & 0x40000)) {
@@ -430,7 +430,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 			}
 		}
 		if (flags & 0x80000) {
-			fcn_4d03e0();
+			d2_DrawCameraPanArrows();
 		} else if ((flags & 8) && (sv_SelectedBuilding != 0 || d2_InteriorBuilding != 0)) {
 			d2_DrawCameraScrollArrows();
 		}
@@ -459,7 +459,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 		t = (float) (msx_AudioVolumeSettings & 0xff) * g_665e44;
 		SetMasterVolume((int) (((float) *((unsigned char *) &msx_AudioVolumeSettings + 2) * t) * 0.33333334f));
 		sb_SetMasterVolume((int) (((float) *((unsigned char *) &msx_AudioVolumeSettings + 1) * t) * 0.33333334f));
-		fcn_5e43f0();
+		d2_RunPauseOptionsMenu();
 		t = (float) (msx_AudioVolumeSettings & 0xff) * g_665e44;
 		SetMasterVolume((int) ((float) *((unsigned char *) &msx_AudioVolumeSettings + 2) * t));
 		sb_SetMasterVolume((int) ((float) *((unsigned char *) &msx_AudioVolumeSettings + 1) * t));

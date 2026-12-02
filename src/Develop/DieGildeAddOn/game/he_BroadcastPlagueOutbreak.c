@@ -5,7 +5,7 @@ extern char gm_EntitySlotTable[];
 
 
 unsigned short __cdecl gm_RandomMod(int);
-int  __cdecl fcn_0064d41a(char*, char*, int);
+int  __cdecl sprintf(char*, char*, int);
 void __cdecl io_FormatTextBuffer(void*, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
@@ -17,7 +17,7 @@ void __cdecl he_BroadcastPlagueOutbreak(void)
 	int p;
 
 	id = gm_RandomMod(3);
-	fcn_0064d41a(buf, g_6ab430, id);
+	sprintf(buf, g_6ab430, id);
 	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20c7);
 	for (p = (int) gm_EntitySlotTable + 2; p < (int) gm_EntitySlotTable + 0x65402; p += 0x21c) {
 		if (*(char*) p == 6 || *(char*) p == 7) {

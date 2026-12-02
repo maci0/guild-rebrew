@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0043b670 */
-char __cdecl fcn_0043b670(char* a, char b)
+char __cdecl d3_InvalidateObjectState(char* a, char b)
 {
 	a[0x210] = (char) (a[0x210] | 4);
 	if (b != 0)

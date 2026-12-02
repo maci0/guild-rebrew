@@ -17,7 +17,6 @@ typedef struct {
 	short e;
 } TLBLK18;
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
 char* __cdecl ch_FindCharacterByName(char*);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
 int __cdecl gm_CheckEntityType(char*);
@@ -76,7 +75,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 	/* chunk 0: native ins 0-99 */
 	C = 0;
 	u = 0;
-	fcn_0064d41a(buf2, g_68b0d8, *(int*) (e + 0x10));
+	sprintf(buf2, g_68b0d8, *(int*) (e + 0x10));
 	o = ch_FindCharacterByName(buf2);
 	if (o == 0)
 		return 1;
@@ -101,7 +100,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 		if (*(int*) (o + 0x30) != -1) {
 			q = gm_QueryEntities(*(int*) (C + 0x5d), 1, 1, *(int*) (o + 0x30));
 			if (q != 0 && *(unsigned short*) q != 0xfd) {
-				fcn_0064d41a(buf, g_68b214,
+				sprintf(buf, g_68b214,
 				    strupr((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) q] + 1));
 				q = gm_QueryEntities(*(int*) (C + 0x5d), 1, 0, 0xfd);
 				k = init_AllocateGebaeudeSceneSlot(C);
@@ -305,7 +304,7 @@ b3:
 		ch_CreateAction(o, 0x38, 1);
 	} else if (*(unsigned short*) q != 0xfd) {
 		k = init_EnsureObjektSceneContext(q);
-		fcn_0064d41a(buf, g_68b214,
+		sprintf(buf, g_68b214,
 		    strupr((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) q] + 1));
 		if (C != 0) {
 			r = ch_UseGate(o, buf, g_675908, k, *(int*) (C + 1),

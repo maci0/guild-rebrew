@@ -1,6 +1,6 @@
 /* Master-dialog message loop: reads the 0x11 request packet, resolves the
    object, shows the 0x6ab180 dialog and forwards the 0x39 reply while
-   fcn_005373e0 keeps the loop alive. */
+   main_RunFrameLoop keeps the loop alive. */
 int __cdecl amt_FindOfficeSlotByType(int, void*);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_ShowModalMessageBox(int, int);

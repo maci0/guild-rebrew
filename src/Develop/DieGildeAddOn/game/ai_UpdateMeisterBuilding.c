@@ -71,7 +71,6 @@ int __cdecl hp_PickWeightedProdItem(int);
 int __cdecl gm_FindCityItemHolder(int);
 int __cdecl gm_eval_SlotVoll(int, int, int);
 int __cdecl gm_RandomMod(unsigned short);
-void __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl ai_RequestProductionGoods(int);
 void __cdecl ai_PlanResourceRestock(Bld*, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
@@ -169,7 +168,7 @@ void __cdecl ai_UpdateMeisterBuilding(Bld* bld)
 						if (ai_CanProduceGood(bld, &((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i], 0)) {
 							ai_PlanGoodIngredients(bld, &((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i]);
 							bld->id = (unsigned short) ((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i].goods_id;
-							fcn_0064d41a(name, "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
+							sprintf(name, "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
 							             ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i].goods_id]) + 1);
 							goto done;
 						}
@@ -177,7 +176,7 @@ void __cdecl ai_UpdateMeisterBuilding(Bld* bld)
 						((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i].flags |= 8;
 						ai_PlanGoodIngredients(bld, &((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i]);
 						bld->id = (unsigned short) ((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i].goods_id;
-						fcn_0064d41a(name, "Produktion von %s starten, da Humanplayer es so will.",
+						sprintf(name, "Produktion von %s starten, da Humanplayer es so will.",
 						             ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[i].goods_id]) + 1);
 						goto done;
 					}
@@ -216,7 +215,7 @@ void __cdecl ai_UpdateMeisterBuilding(Bld* bld)
 		((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].flags |= 8;
 		ai_PlanGoodIngredients(bld, &((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]]);
 		bld->id = (unsigned short) ((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].goods_id;
-		fcn_0064d41a(name, "Produktion von %s starten", ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].goods_id]) + 1);
+		sprintf(name, "Produktion von %s starten", ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].goods_id]) + 1);
 		goto done;
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -240,7 +239,7 @@ void __cdecl ai_UpdateMeisterBuilding(Bld* bld)
 			continue;
 		ai_PlanGoodIngredients(bld, &((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]]);
 		bld->id = (unsigned short) ((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].goods_id;
-		fcn_0064d41a(name, "Produktion von %s starten obwohl Rohstoffe fehlen", ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].goods_id]) + 1);
+		sprintf(name, "Produktion von %s starten obwohl Rohstoffe fehlen", ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans)[order[i]].goods_id]) + 1);
 		goto done;
 	}
 	bld->id = 0;

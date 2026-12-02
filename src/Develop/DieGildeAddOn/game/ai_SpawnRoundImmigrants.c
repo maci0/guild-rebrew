@@ -31,8 +31,8 @@ extern unsigned char gm_ActiveTownIndex;
 extern void *__cdecl memset(void *p, int v, u32 n);
 int __cdecl rand(void);
 
-int __cdecl fcn_0042e410();
-float __cdecl fcn_0042e450();
+int __cdecl gm_RandomMod();
+float __cdecl gm_RandomFloat01();
 int __cdecl cm_GetCommandStatus();
 int __cdecl cm_GetCommandResult();
 int __cdecl cm_BeginPacketFieldDelta();
@@ -155,7 +155,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             zer |= 4;
         }
         if (zer != 0) {
-            r = (u2)fcn_0042e410(3);
+            r = (u2)gm_RandomMod(3);
             for (j = 3; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
@@ -164,13 +164,13 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                 r = (u2)((r + 1) % 3);
             }
         } else {
-            if (fcn_0042e450() > thr) {
+            if (gm_RandomFloat01() > thr) {
                 return;
             }
             if ((a + c > b * 2) && ((msk & 2) != 0)) {
                 sel = 2;
             } else if (a + c >= b * 2) {
-                sel = 1 << fcn_0042e410(3);
+                sel = 1 << gm_RandomMod(3);
             } else if (a >= c) {
                 if ((msk & 4) != 0) {
                     sel = 4;
@@ -208,7 +208,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                 e2 = gm_GetTypeProductValue(0x27) * 2;
                 lvl = 0x2d;
             }
-            u = cm_RequestAllocSpieler(4, -1, -1, fcn_0042e410(4) + 0xf, -1, lvl, 0, 0);
+            u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, 0);
             if (u != -1) {
                 while (cm_GetCommandStatus(u) == 0) {
                     cm_StepCommandQueue();
@@ -274,10 +274,10 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             }
         }
         if (zer == 0) {
-            if (fcn_0042e450() > thr) {
+            if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)fcn_0042e410(4);
+            r = (u2)gm_RandomMod(4);
             for (j = 4; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
@@ -341,8 +341,8 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                     lvl = gm_GetRangeStatId(5, (u32)((BuildingProtoEntry*) q)->level * 2 - 1);
                 }
             }
-            u = cm_RequestAllocSpieler(4, -1, -1, fcn_0042e410(4) + 0xf, -1, lvl, 0,
-                             fcn_0042e410(2));
+            u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0,
+                             gm_RandomMod(2));
             if (u != -1) {
                 while (cm_GetCommandStatus(u) == 0) {
                     cm_StepCommandQueue();
@@ -386,10 +386,10 @@ void __cdecl ai_SpawnRoundImmigrants(void)
         if (zer != 0) {
             sel = zer;
         } else {
-            if (fcn_0042e450() > thr) {
+            if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)fcn_0042e410(2);
+            r = (u2)gm_RandomMod(2);
             for (j = 2; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
@@ -427,8 +427,8 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                     lvl = gm_GetRangeStatId(4, (u32)((BuildingProtoEntry*) q)->level * 2 - 1);
                 }
             }
-            u = cm_RequestAllocSpieler(4, -1, -1, fcn_0042e410(4) + 0xf, -1, lvl, 0,
-                             fcn_0042e410(2));
+            u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0,
+                             gm_RandomMod(2));
             if (u != -1) {
                 while (cm_GetCommandStatus(u) == 0) {
                     cm_StepCommandQueue();
@@ -456,7 +456,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
         if (cnt[5] > 0) {
             p2 = (float)cnt2[5] / (float)cnt[5];
         }
-        v = (u2)fcn_0042e410(2);
+        v = (u2)gm_RandomMod(2);
         sel = 0;
         if ((cnt[9] < 2) || (p1 >= 0.5f)) {
             msk |= 1;
@@ -479,10 +479,10 @@ void __cdecl ai_SpawnRoundImmigrants(void)
         if (zer != 0) {
             sel = zer;
         } else {
-            if (fcn_0042e450() > thr) {
+            if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)fcn_0042e410(3);
+            r = (u2)gm_RandomMod(3);
             for (j = 3; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
@@ -537,8 +537,8 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                     lvl = gm_GetRangeStatId(9, (u32)((BuildingProtoEntry*) q)->level * 2 - 1);
                 }
             }
-            u = cm_RequestAllocSpieler(4, -1, -1, fcn_0042e410(4) + 0xf, -1, lvl, 0,
-                             fcn_0042e410(2));
+            u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0,
+                             gm_RandomMod(2));
             if (u != -1) {
                 while (cm_GetCommandStatus(u) == 0) {
                     cm_StepCommandQueue();
@@ -593,10 +593,10 @@ void __cdecl ai_SpawnRoundImmigrants(void)
         if (zer != 0) {
             sel = zer;
         } else {
-            if (fcn_0042e450() > thr) {
+            if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)fcn_0042e410(3);
+            r = (u2)gm_RandomMod(3);
             for (j = 3; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
@@ -611,7 +611,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                 continue;
             }
             if (j == 0) {
-                v = (u2)fcn_0042e410(2);
+                v = (u2)gm_RandomMod(2);
                 if (cnt[32] < 3) {
                     e2 = gm_GetTypeProductValue(0x51) * 2;
                     lvl = gm_GetRangeStatId(0xf, 1);
@@ -648,7 +648,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                     lvl = gm_GetRangeStatId(0xd, (u32)((BuildingProtoEntry*) q)->level * 2 - 1);
                 }
             }
-            u = cm_RequestAllocSpieler(4, -1, -1, fcn_0042e410(4) + 0xf, -1, lvl, 0, v);
+            u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, v);
             if (u != -1) {
                 while (cm_GetCommandStatus(u) == 0) {
                     cm_StepCommandQueue();

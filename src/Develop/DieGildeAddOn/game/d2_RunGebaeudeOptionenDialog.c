@@ -76,18 +76,18 @@ extern double g_662908;
 
 int __cdecl d2_TutorialAllowsFlag(int a);
 void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
-int __cdecl fcn_00504bd0(int a);
+int __cdecl gm_GetBuildingTypeCategory(int a);
 int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int a);
-void __cdecl fcn_00473a90(int a, int b);
+void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl gm_CalculateGebaeudeValue(char* ent, int kind);
 int __cdecl gm_CanBuildBuildingType(int a, int b);
 int __cdecl he_StartHandlungSearch(int a, int b, int c);
-int __cdecl fcn_005462a0(void);
+int __cdecl he_fn_Handlung(void);
 void* __cdecl gm_SearchTable67(int a);
 int __cdecl gm_GetEntityMood(char* ent);
-void __cdecl fcn_004727a0(int a, int b);
-int __cdecl fcn_00519190(int id, ...);
+void __cdecl d2_SetForm(int a, int b);
+int __cdecl io_AppendText(int id, ...);
 void __cdecl io_FormatTextBuffer(char* out, int id, ...);
 int __cdecl d2_ShowModalMessageBox(char* text, int mode);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
@@ -104,7 +104,7 @@ void __cdecl cm_SendCopyEntityData(void* msg);
 void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
 void __cdecl cm_RequestSetWohnsitz(int a, int b);
 void __cdecl gm_BuyBuilding(int a, int b, int c, int d, int e);
-int __cdecl fcn_0050d2a0(char* a);
+int __cdecl gm_AccumulateTyped2(char* a);
 void __cdecl d2_RunTechTreeDialog(int a, int b);
 void __cdecl d2_ShowSellGebaeudeDialog(int a);
 void __cdecl d2_ShowRenovationDialog(int a);
@@ -165,10 +165,10 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 		if (d2_TutorialAllowsFlag(0x4000) == 0)
 			return;
 	}
-	v.mode = fcn_00504bd0((unsigned char) ent[0]);
+	v.mode = gm_GetBuildingTypeCategory((unsigned char) ent[0]);
 	dlg = d2_LoadForm(0, 0, (char*) 0x6ac690);
 	d2_CenterDialogWindows(dlg);
-	fcn_00473a90(0, 0);
+	d2_SetOverlayAnimation(0, 0);
 	v.ptr = gm_CalculateGebaeudeValue(ent, ent[0x5c]);
 	gm_CanBuildBuildingType((unsigned char) ent[0], gm_LocalPlayerSlot);
 	if ((*(unsigned char*) (ent + 0x5a) & 2) != 0
@@ -176,7 +176,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 		v.other = he_StartHandlungSearch(1, 0, 0x1b);
 		while (v.other != 0
 		    && *(int*) (ent + 1) != *(int*) (v.other + 0xac))
-			v.other = fcn_005462a0();
+			v.other = he_fn_Handlung();
 	}
 	do {
 		if ((*(unsigned char*) (ent + 0x5b) & 4) != 0
@@ -188,7 +188,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			h = he_StartHandlungSearch(1, 0, 0x4f);
 			while (h != 0
 			    && *(int*) (h + 0xac) != *(int*) (ent + 1))
-				h = fcn_005462a0();
+				h = he_fn_Handlung();
 			if (h != v.hover) {
 				changed = 1;
 				v.hover = h;
@@ -209,7 +209,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			v.h38 = -1;
 			v.h48 = -1;
 			v.h58 = -1;
-			fcn_004727a0(dlg, 1);
+			d2_SetForm(dlg, 1);
 			v.len = gm_GetEntityMood(ent);
 			if (*(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
 				if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot)
@@ -222,20 +222,20 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			}
 			n2 = (int) ((double) v.len * g_662a3c
 			    - g_665c0c + 0.5);
-			fcn_00519190(
+			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17fb : 0x17a0,
 			    (unsigned short) *(unsigned short*) (ent + 0x25),
 			    (int) ent, n2 + 0x17b1, n2 + 0x17bb, v.ptr);
 			if (v.rec[0] == 1)
-				fcn_00519190(0x17a2,
+				io_AppendText(0x17a2,
 				    (unsigned char) ent[0x65]);
 			if (v.mode != 3 && v.mode != 5 && v.rec[0] != 1) {
 				if (v.other != 0)
 					v.h54 = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17aa));
+					    io_AppendText(0x17aa));
 				else if (v.mode != 2 || v.rec[0] == 0x10)
 					v.h20 = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17ad));
+					    io_AppendText(0x17ad));
 				if ((*(unsigned char*) (ent + 0x5b) & 2) != 0)
 					d2_SetElementEnabled(v.h20, 0);
 			}
@@ -243,66 +243,66 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 build_other:
 			n2 = (int) ((double) v.len * g_662a3c
 			    - g_665c0c + 0.5);
-			fcn_00519190(
+			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17f9 : 0x179e,
 			    (int) ent, n2 + 0x17b1, n2 + 0x17bb, v.ptr);
 			if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot) {
 				if (v.rec[0] == 0x21)
 					v.h38 = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17fc, ent + 5));
+					    io_AppendText(0x17fc, ent + 5));
 				else
 					v.h38 = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17a1, ent + 5));
+					    io_AppendText(0x17a1, ent + 5));
 				d2_SetBildArgument(v.h38, 0x10);
 			}
 			if (v.rec[0] == 1)
-				fcn_00519190(0x17a2,
+				io_AppendText(0x17a2,
 				    (unsigned char) ent[0x65]);
 			if (v.mode == 2) {
 				v.h48 = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x17af));
+				    io_AppendText(0x17af));
 			} else {
 				if ((*(unsigned char*) (ent + 0x5a) & 2)
 				    != 0)
 					v.h44 = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17a7));
+					    io_AppendText(0x17a7));
 				else
 					v.h1c = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17a4));
+					    io_AppendText(0x17a4));
 			}
 			v.h3c = d2_GetWindowListItem(dlg, 1,
-			    fcn_00519190(0x17a5));
+			    io_AppendText(0x17a5));
 			if ((*(unsigned char*) (ent + 0x5a) & 0x18) == 0
 			    && v.mode != 2 && v.rec[0] != 0x10)
 				v.h30 = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x17a6));
+				    io_AppendText(0x17a6));
 			if (v.rec[0] != 3 && v.rec[0] != 0x21)
 				v.h34 = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x17ac));
+				    io_AppendText(0x17ac));
 			if ((unsigned char) v.rec[0x21] > 1)
 				v.h28 = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x17a8));
+				    io_AppendText(0x17a8));
 			else
 				v.h28 = -1;
 			if (v.mode != 2)
 				v.h18 = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x17ab));
+				    io_AppendText(0x17ab));
 			if (v.hover != 0)
 				v.h58 = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x17b0));
+				    io_AppendText(0x17b0));
 			if (*(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
-				fcn_004727a0(dlg, 1);
+				d2_SetForm(dlg, 1);
 				if (v.rec[0] == 2
 				    && *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
 
 					+ 0x170) != (int) ent)
 					v.h4c = d2_GetWindowListItem(dlg, 1,
-					    fcn_00519190(0x17a9));
+					    io_AppendText(0x17a9));
 			}
 after_build:
 			if (gm_AllEntitiesControllable != 0)
 				v.h5c = d2_GetWindowListItem(dlg, 1,
-				    fcn_00519190(0x1ba7));
+				    io_AppendText(0x1ba7));
 			changed = 0;
 		}
 		if ((*(unsigned char*) (ent + 0x5a) & 4) != 0) {
@@ -394,7 +394,7 @@ after_build:
 				goto loop_test;
 			}
 			d2_SetFormVisibility(dlg, 0);
-			if (fcn_0050d2a0((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
+			if (gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
 )
 			    > *(int*) (v.other + 0xb0)) {
 				io_FormatTextBuffer(text2, 0x17db,

@@ -50,7 +50,7 @@ int __cdecl ch_AdjustHeightToGround(char* ev)
 	return cell;
 }
 
-/* Pair list walked by fcn_00407760. count at +0, bytes at +8. */
+/* Pair list walked by ch_DownsamplePath. count at +0, bytes at +8. */
 // SIZE 0xc
 typedef struct PairRun {
 	int count;

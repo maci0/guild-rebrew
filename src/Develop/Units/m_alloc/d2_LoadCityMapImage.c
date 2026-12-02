@@ -9,7 +9,7 @@ extern char g_6ac3d0[];
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern float g_6ab3e0;
 
-int __cdecl fcn_0064d41a(char*, const char*, ...);
+int __cdecl sprintf(char*, const char*, ...);
 int* __cdecl d2_LoadBmp24Surface(char*);
 int __cdecl d2_CreateTiledSurface(int, int, int, int, int*, int);
 void __cdecl d2_ReleaseSurface(int*);
@@ -24,7 +24,7 @@ void __cdecl d2_LoadCityMapImage(void)
 		d2_ReleaseSurfaceGroup(g_774a64, 0);
 		g_774a64 = 0;
 	}
-	fcn_0064d41a(path, g_6ac3d0, g_1015da0, gm_TownTable + gm_ActiveTownIndex * 756);
+	sprintf(path, g_6ac3d0, g_1015da0, gm_TownTable + gm_ActiveTownIndex * 756);
 	img = d2_LoadBmp24Surface(path);
 	if (img != 0) {
 		g_774a64 = d2_CreateTiledSurface(0, 0, img[1], img[2], img, 0x100);

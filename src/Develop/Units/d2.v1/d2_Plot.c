@@ -15,7 +15,7 @@ extern char* d2_CurrentWindow;
 extern char s_67d54c[];
 extern char s_67d7d0[];
 
-void __cdecl fcn_004222b0(char*);
+void __cdecl ReportClientMessage(char*);
 void __cdecl d2_LockSurface(void*);
 int __cdecl d3_UnlockSurfaceHandle(void*);
 int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
@@ -37,7 +37,7 @@ void __cdecl d2_Plot(int x, int y, int r, int g, int b)
 		return;
 	}
 	if (win->unk_028 == 0) {
-		fcn_004222b0((char*) 0x5feb18);
+		ReportClientMessage((char*) 0x5feb18);
 		return;
 	}
 	border = *(unsigned int*) 0x6ed97c & 0xff;

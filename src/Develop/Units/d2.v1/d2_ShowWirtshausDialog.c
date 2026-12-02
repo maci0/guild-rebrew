@@ -8,7 +8,7 @@ extern int d2_CurrentWindowId; extern unsigned char gm_ActiveTownIndex; extern u
 #include <math.h>
 #include <string.h>
 
-float __cdecl fcn_0042e450(void);
+float __cdecl gm_RandomFloat01(void);
 int __cdecl d3_FreeObjectAnimation();
 int __cdecl d3_SetNodePosition();
 int __cdecl d3_SetObjectRotation();
@@ -27,12 +27,12 @@ int __cdecl gm_ExecuteDiceStage();
 int __cdecl ai_EvalBlackjackAction();
 int __cdecl gm_UpdateDiceGameState();
 int __cdecl cm_RequestTransferCurrencyNoKill();
-int __cdecl fcn_00502850();
+int __cdecl gm_NextEntityQueryMatch();
 int __cdecl gm_QueryEntities();
-int __cdecl fcn_00503fe0();
-int __cdecl fcn_00509570();
+int __cdecl gm_StartFilteredEntitySearch();
+int __cdecl gm_GetEntityTableEntry();
 int __cdecl gm_AmountToUnits(int a,unsigned char b);
-int __cdecl fcn_0050dac0(unsigned short a);
+int __cdecl gm_CalcPersonWealth(unsigned short a);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer();
 int __cdecl d3_AnimateCameraToStoredTransform();
@@ -110,8 +110,8 @@ void __cdecl d2_ShowWirtshausDialog(void)
   v28 = -1;
   v30 = -1;
   v29 = -1;
-  v11 = gm_AmountToUnits(fcn_0050dac0((unsigned short)playerSlot),(*(unsigned char *)&gm_ActiveTownIndex));
-  v7 = fcn_00509570(v3);
+  v11 = gm_AmountToUnits(gm_CalcPersonWealth((unsigned short)playerSlot),(*(unsigned char *)&gm_ActiveTownIndex));
+  v7 = gm_GetEntityTableEntry(v3);
   windowId = d2_LoadForm(0,0,(char *)0x6aa908);
   d2_SetForm(windowId,0);
   d2_InitWindowBounds((*(int *)&d2_CurrentWindowId));
@@ -119,7 +119,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
   d2_SetForm(windowId,1);
   d2_SetOverlayAnimation(0,0);
   io_AppendText((char*) (0x1874));
-  if ((fcn_0042e450() < *(float *)(v7 + 0x5c)) && ((*(unsigned short *)&gm_GameTimeHour) > 0xb) && (v11 >= 10000)) {
+  if ((gm_RandomFloat01() < *(float *)(v7 + 0x5c)) && ((*(unsigned short *)&gm_GameTimeHour) > 0xb) && (v11 >= 10000)) {
     d2_SetForm(windowId,2);
     io_AppendText((char*) (0x1876));
     d2_SetForm(windowId,3);

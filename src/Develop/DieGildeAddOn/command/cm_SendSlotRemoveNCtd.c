@@ -1,5 +1,5 @@
 
-// fcn_004eea70 twin — same shape as fcn_004eea70 (GOLDTL 0x4f08d0 / GOLD
+// cm_SendSlotAddNCta twin — same shape as cm_SendSlotAddNCta (GOLDTL 0x4f08d0 / GOLD
 // 0x4eea70) but the leading constant is 0x6454436e instead of 0x6154436e.
 
 int __cdecl cm_RequestSlot170Command(int*);

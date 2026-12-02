@@ -26,7 +26,6 @@ int __cdecl srv_GetEntityOfficeSlot(void *, void *, void *);
 void __cdecl amt_SendOfficeCommand(void *, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char *, int, int, char *);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl fcn_0064d41a(char *, char *, ...);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005d9000 */
 /* ADDRESS: GOLDDE 0x005ba860 */
@@ -69,9 +68,9 @@ void __cdecl gm_ApplyMiracleEffect(unsigned char *e, int mode)
 
 		io_FormatTextBuffer(t1, 0x1df9);
 		io_FormatTextBuffer(t2, 0x1dfa);
-		fcn_0064d41a(t3, "%s%s%s", msg, t1, t2);
+		sprintf(t3, "%s%s%s", msg, t1, t2);
 		io_FormatTextBuffer(t2, 0x1dfb);
-		fcn_0064d41a(t4, "%s%s", msg, t1, t2);
+		sprintf(t4, "%s%s", msg, t1, t2);
 		strcat(msg, t1);
 		for (i = 0; i < 768; i++) {
 			best = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];

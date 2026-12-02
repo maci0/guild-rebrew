@@ -2,8 +2,8 @@
 
 #include "Develop/Units/d3/d3_object.h"
 int __cdecl gm_AllocGebaeude(int a0, int a1);
-char* __cdecl fcn_0064d1a0(int a0, int a1);
-int __cdecl fcn_0065f220(const char* a0, const char* a1);
+char* __cdecl strrchr(int a0, int a1);
+int __cdecl strcmpi(const char* a0, const char* a1);
 char* __cdecl strcpy(char* a0, const char* a1);
 int __cdecl strcmpi(const char* a0, const char* a1);
 int __cdecl sprintf(char* a0, const char* a1, ...);
@@ -29,7 +29,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 			if (*(int*) (sceneObject + 0x218) != 0) {
 				if (id == 0x47) {
 					v = gm_AllocGebaeude(0x47, 0xffff);
-					strcpy(name, (char*) fcn_0064d1a0(sceneObject, 0x5f) + 1);
+					strcpy(name, (char*) strrchr(sceneObject, 0x5f) + 1);
 					i = 1;
 					p = (char*) 0x868354;
 					do {

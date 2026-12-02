@@ -1,4 +1,4 @@
-/* GOLD twin of GOLDTL fcn_00455280: the flag byte is 0x210 and the bit is 0x80
+/* GOLD twin of GOLDTL d3_TransformDirectionToRef: the flag byte is 0x210 and the bit is 0x80
  * (GOLDTL: 0x214, bit 0x20). */
 
 

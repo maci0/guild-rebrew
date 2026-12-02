@@ -3,7 +3,7 @@ int __cdecl io_OpenRegistryKey(int, int);
 void __cdecl io_WriteRegistryDword(int, char*, int);
 void __cdecl io_WriteRegistryString(int, char*, char*);
 void __cdecl io_WriteRegistryFloat(int, char*, int);
-void __cdecl fcn_00411340(int);
+void __cdecl io_CloseRegistryKey(int);
 
 /* ADDRESS: GOLDTL 0x0044c6f0 */
 void __cdecl d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
@@ -53,5 +53,5 @@ void __cdecl d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, in
 	io_WriteRegistryFloat(sectionId, (char*) 0x67b0ac, a21);
 	io_WriteRegistryFloat(sectionId, (char*) 0x67b094, a22);
 	io_WriteRegistryDword(sectionId, (char*) 0x67b080, 3);
-	fcn_00411340(sectionId);
+	io_CloseRegistryKey(sectionId);
 }

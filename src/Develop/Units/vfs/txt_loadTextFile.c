@@ -10,7 +10,6 @@ extern int __cdecl vfs_fseek(char* stream, int offset, int origin);
 extern void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 extern void* __cdecl m_alloc(unsigned int size, const char* tag);
 extern void __cdecl m_FreeTracked(void* ptr);
-extern int __cdecl fcn_0064d41a(char* buf, const char* fmt, ...);
 extern int __cdecl ReportClientMessage(char* text);
 
 /* Loader of one text table set: finds the next free name slot, opens the
@@ -46,10 +45,10 @@ unsigned int __cdecl txt_loadTextFile(char* name)
 found:
 	if (count >= 0x80)
 		return 0;
-	fcn_0064d41a(path, "textbin_%s\\%s.res", "german", name);
+	sprintf(path, "textbin_%s\\%s.res", "german", name);
 	stream = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (!stream) {
-		fcn_0064d41a(msg, "Could not open textfile:%s", path);
+		sprintf(msg, "Could not open textfile:%s", path);
 		ReportClientMessage(msg);
 		return 0;
 	}

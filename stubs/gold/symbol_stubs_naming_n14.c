@@ -280,9 +280,7 @@ int __cdecl msx_OpenDigOutput(int* out, int a, int b, int c)
 
 
 
-void __cdecl msx_UpdateTracks(void)
-{
-}
+
 
 int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char* a, int b)
 {

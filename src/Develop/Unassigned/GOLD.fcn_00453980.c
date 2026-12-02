@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00453980 */
-int __cdecl fcn_00453980(void)
+int __cdecl d3_ResetGeometryScratchState(void)
 {
     int zero = 0;
     *(int*)0x5fcc6c = zero;

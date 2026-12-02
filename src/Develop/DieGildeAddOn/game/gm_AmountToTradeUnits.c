@@ -12,7 +12,7 @@
 #define TRADE_UNITS_TABLE VA_6995BC
 #endif
 
-// fcn_00508640: (param1) / table[param2].
+// gm_AmountToTradeUnits: (param1) / table[param2].
 
 /* ADDRESS: GOLD 0x00508640 */
 /* ADDRESS: GOLDTL 0x0050b7a0 */

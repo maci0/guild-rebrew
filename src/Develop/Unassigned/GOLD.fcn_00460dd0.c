@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00460dd0 */
-void __cdecl fcn_00460dd0(int obj)
+void __cdecl d3_PropagateTextureAliasState(int obj)
 {
 	int base;
 	unsigned int n;

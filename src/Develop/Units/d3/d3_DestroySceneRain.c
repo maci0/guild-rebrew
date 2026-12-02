@@ -1,5 +1,5 @@
 extern char g_772f6c[];
-/* fcn_004e4c60 — release the global handle when the status slot is clear. */
+/* d3_DestroySceneRain — release the global handle when the status slot is clear. */
 extern char cut_SkipMode[];
 void __cdecl d3_DestroyRain(int);
 

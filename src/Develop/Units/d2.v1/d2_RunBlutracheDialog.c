@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-/* 0xf8-byte message panel record handed to fcn_004c5530. */
+/* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 typedef struct {
 	int f0;                     /* 0x00 */
 	unsigned char b4;           /* 0x04 */
@@ -51,7 +51,6 @@ int __cdecl gm_CheckEntityStock(char*, int, unsigned char);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
@@ -136,7 +135,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 					pkt.target_id = *(int*) (target + 4);
 					cm_SendCopyEntityData(&pkt);
 					io_FormatTextBuffer(text, 0x41da, 0x41c1);
-					fcn_0064d41a(buf, (char*) 0x6ad454, val);
+					sprintf(buf, (char*) 0x6ad454, val);
 					d3snd_PlaySoundEffect(-7, 0, buf, -1);
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;

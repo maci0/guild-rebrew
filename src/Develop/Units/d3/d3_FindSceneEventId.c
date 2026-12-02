@@ -1,6 +1,6 @@
 #include "scene_event_entry.h"
 
-int __cdecl fcn_0065f220(const char* a, const char* b);
+int __cdecl strcmpi(const char* a, const char* b);
 
 /* ADDRESS: GOLD 0x0043e6c0 */
 /* ADDRESS: GOLDTL 0x0043b500 */
@@ -10,7 +10,7 @@ int __cdecl d3_FindSceneEventId(const char* name)
 	unsigned int i;
 
 	for (i = 0; i < 8; i++) {
-		if (fcn_0065f220(name, d3_SceneEvents[i].name) == 0) {
+		if (strcmpi(name, d3_SceneEvents[i].name) == 0) {
 			return d3_SceneEvents[i].value;
 		}
 	}

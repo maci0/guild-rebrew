@@ -21,7 +21,7 @@ extern unsigned int g_5f927c;
 char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
 char* __cdecl d3_FindAnimByName(const char* name);
 char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
-char* __cdecl fcn_0044e1e0(char* path, char* name, char loop);
+char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char loop);
 void __cdecl d3_ReleaseAnim(char* animation, char force);
 char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1);
 

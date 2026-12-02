@@ -12,7 +12,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
@@ -34,7 +34,7 @@ void __cdecl d2_ShowMissionSpecDialog(int a1, int flags)
 	io_AppendText((char*) (*(int*) (r + 8) + 1));
 	io_AppendText((char*) ((int) g_68112c));
 	io_AppendText((char*) (0x7d));
-	fcn_0064d41a(buf, g_681110, *(int*) (r + 0xc));
+	sprintf(buf, g_681110, *(int*) (r + 0xc));
 	x = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 	while (main_RunFrameLoop(d2_ShowMissionSpecDialog, flags) != 0) {
 		if (io_RightButtonReleased != 0)

@@ -4,7 +4,7 @@ char* __cdecl gm_FindNextFilteredEntity(void);
 /* Sums the four group scores of city row a0, column a1, and scales by
  * rate/base unless the rate compares equal or unordered. */
 /* ADDRESS: GOLD 0x004ff950 */
-int __cdecl fcn_004ff950(int a0, int a1)
+int __cdecl gm_CalcMarketEntityDemand(int a0, int a1)
 {
 	char* row;
 	char* g;

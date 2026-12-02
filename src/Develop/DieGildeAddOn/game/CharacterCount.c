@@ -11,7 +11,7 @@
 #define CHARACTER_TABLE_VA 0x14d0020
 #endif
 
-// fcn_0040cd70: count nodes with [n+0x88]==[0x67a370].
+// CharacterCount: count nodes with [n+0x88]==[0x67a370].
 
 /* ADDRESS: GOLD 0x0040cd70 */
 /* ADDRESS: GOLDTL 0x0040dca0 */

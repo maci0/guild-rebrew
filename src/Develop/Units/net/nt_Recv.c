@@ -11,7 +11,7 @@ extern int (__stdcall* g_662364)(void);
 
 void __cdecl nt_CloseClientConnection(void);
 void __cdecl nt_LogWinsockError(int err);
-void __cdecl fcn_0064d41a(char* buf, char* fmt, int a, int b);
+void __cdecl sprintf(char* buf, char* fmt, int a, int b);
 void __cdecl nt_RecordPacketStats(char* buf, int len, int flag);
 
 /* ADDRESS: GOLDTL 0x004210a0 */
@@ -76,15 +76,15 @@ fail:
 	n = *(int*) (g_14cbca4 + 8);
 	if (n != g_14cbc84 + 1) {
 		if (n == *(int*) 0xaecde0) {
-			fcn_0064d41a(buf, (char*) 0x678ba0, n, *(int*) 0xaecde0);
+			sprintf(buf, (char*) 0x678ba0, n, *(int*) 0xaecde0);
 			goto purge;
 		}
 		if (*(unsigned char*) g_14cbca4 == ' ' &&
 		    *(unsigned char*) (g_14cbca4 + 0x10) == 0x0e) {
-			fcn_0064d41a(buf, (char*) 0x678b60, n, g_14cbc84);
+			sprintf(buf, (char*) 0x678b60, n, g_14cbc84);
 			goto purge;
 		}
-		fcn_0064d41a(buf, (char*) 0x678b18, n, g_14cbc84);
+		sprintf(buf, (char*) 0x678b18, n, g_14cbc84);
 	}
 	g_14cbc84 = n;
 purge:

@@ -1,4 +1,4 @@
-/* fcn_00546ce0 — drain the entries selected by the record's first word. */
+/* he_FreeActionsByKind — drain the entries selected by the record's first word. */
 
 void* __cdecl he_StartHandlungSearch(int, int, int);
 void __cdecl he_CancelInvalidBuildingAction(void*);

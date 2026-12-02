@@ -50,34 +50,34 @@ extern int g_5fb920;
 
 void __cdecl fcn_0042cbc0(char*, int);
 int __cdecl txt_LoadTextDefinitionList(char*);
-void __cdecl fcn_004222b0(char*);
-void __cdecl fcn_004b1f30(void);
+void __cdecl ReportClientMessage(char*);
+void __cdecl txt_ResetHistoryTextBanks(void);
 void __cdecl d2_ResetDisplaySurface(void);
 void __cdecl d2_CenterWindowAxes(int, int);
 void __cdecl d2_MoveElement(int, short, int);
-void __cdecl fcn_00515990(int, char*);
+void __cdecl io_AppendText(int, char*);
 void __cdecl nt_ConnectToHost(int, int);
-void __cdecl fcn_004c3480(void);
+void __cdecl cm_ResetCommandQueue(void);
 void __cdecl gm_InitializeGameTables(char*);
-void __cdecl fcn_004eddf0(void);
-void __cdecl fcn_004fde90(void);
-void __cdecl fcn_0042b720(void);
-int __cdecl fcn_00425bc0(int, int, int, int, int);
+void __cdecl gm_ResetSlot170Table(void);
+void __cdecl init_LoadCharacterNames(void);
+void __cdecl msx_InitAIL(void);
+int __cdecl sb_Init(int, int, int, int, int);
 void __cdecl d3snd_InitSoundSources(int);
-void __cdecl fcn_00417ec0(int);
+void __cdecl d3sndw_Init(int);
 int __cdecl sb_LoadSampleBankFromFile(char*, int);
-void __cdecl fcn_00423830(int, int, int);
+void __cdecl msx_InitDrivers(int, int, int);
 void __cdecl main_InitFrameRateTimer(void);
-void __cdecl fcn_0050d460(void);
-void __cdecl fcn_0040afb0(void);
+void __cdecl d3_ResetSceneContextIndices(void);
+void __cdecl ch_InitActionQueue(void);
 void __cdecl d3_InitSnowMipMaps(void);
 void __cdecl ai_InitGoodsAndContext(void);
-void __cdecl fcn_004eb480(int);
+void __cdecl ahm_ReloadAlchemyPrototypes(int);
 void __cdecl cut_InitCombatActionWeights(void);
 void __cdecl d2_FreeWindowSlot(int);
 unsigned char* __cdecl d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void __cdecl evt_InitScriptEngine(void);
-void __cdecl fcn_0040d270(void);
+void __cdecl ch_RegisterScriptCommands(void);
 void __cdecl fcn_0042b700(void);
 void __cdecl main_DrainWindowMessages(void);
 
@@ -97,24 +97,24 @@ int __cdecl main_OpenEngine(void)
 	} else {
 		sprintf(path, "%s%s", g_624698, "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {
-			fcn_004222b0("main_OpenEngine(): could not open txt-engine!");
+			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
 		}
 	}
-	fcn_004b1f30();
+	txt_ResetHistoryTextBanks();
 	d2_ResetDisplaySurface();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
 	d2_CenterWindowAxes(g_fb1024[screen].image, 3);
 	d2_MoveElement(0, g_fb9070 - ((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].height - 0x30,
 		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].id);
 	d2_CenterWindowAxes(g_fb1024[screen].window, 1);
-	fcn_00515990(0x73, g_75e760);
+	io_AppendText(0x73, g_75e760);
 	nt_ConnectToHost(0, 0);
-	fcn_004c3480();
+	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
 	sprintf(path, "%sdata\\", g_624698);
 	gm_InitializeGameTables(path);
-	fcn_004eddf0();
-	fcn_004fde90();
+	gm_ResetSlot170Table();
+	init_LoadCharacterNames();
 	ls_FreeList774a78();
 	eval_ObjektPreis2Credits(0x1d5, 100);
 	eval_ObjektPreis2Credits(0x1d7, 100);
@@ -124,13 +124,13 @@ int __cdecl main_OpenEngine(void)
 	eval_ObjektPreis2Credits(0x1d6, 100);
 	eval_ObjektPreis2Credits(0x1d8, 100);
 	if (g_6f257c != 0) {
-		fcn_0042b720();
-		if (fcn_00425bc0(10000000, 0x30, 2, 0x10, 44100) != 0) {
+		msx_InitAIL();
+		if (sb_Init(10000000, 0x30, 2, 0x10, 44100) != 0) {
 			g_6f257c = 0;
 			g_6f2578 = 0;
 		}
 		d3snd_InitSoundSources(0x40);
-		fcn_00417ec0(0x30);
+		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", g_624698);
 		sb_SetSampleBasePath(path);
 		g_6f2400 = sb_LoadSampleBankFromFile("system.sbf", 0);
@@ -138,17 +138,17 @@ int __cdecl main_OpenEngine(void)
 		main_PreloadSound(ini);
 	}
 	if (g_6f2578 != 0) {
-		fcn_00423830(2, 0x10, 44100);
+		msx_InitDrivers(2, 0x10, 44100);
 		sprintf(path, "%smsx\\", g_624698);
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();
 	main_InitFrameRateTimer();
-	fcn_0050d460();
-	fcn_0040afb0();
+	d3_ResetSceneContextIndices();
+	ch_InitActionQueue();
 	d3_InitSnowMipMaps();
 	ai_InitGoodsAndContext();
-	fcn_004eb480(g_6f2468);
+	ahm_ReloadAlchemyPrototypes(g_6f2468);
 	if (g_6f246c != 0) {
 		hmt_CreateBinaryFile();
 	}
@@ -187,7 +187,7 @@ int __cdecl main_OpenEngine(void)
 	evt_InitScriptEngine();
 	evt_RegisterCoreCommands();
 	evt_RegisterSceneCommands();
-	fcn_0040d270();
+	ch_RegisterScriptCommands();
 	evt_RegisterSoundCommands();
 	g_5fb920 = (int) fcn_0042b700;
 	g_5f927c = 0x400000;

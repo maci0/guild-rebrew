@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x004adec0 */
-void __cdecl fcn_004adec0(void)
+void __cdecl gm_AdvancePrimaryQueryCursor(void)
 {
     int i;
     int count;

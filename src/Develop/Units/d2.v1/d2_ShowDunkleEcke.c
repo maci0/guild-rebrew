@@ -9,7 +9,7 @@ extern char* d2_CurrentWindow;
 extern int d2_DialogButtonAction;
 extern unsigned char gm_ActiveTownIndex;
 
-/* Slot row passed to fcn_005ca560/fcn_005ca740. */
+/* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
 struct sel {
 	char* who;
 	char pad4[0x0c];

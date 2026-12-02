@@ -10,11 +10,11 @@ void __cdecl d2_UpdatePagedPanel(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl gm_FormatEntityName(int, int, int, void*);
 int __cdecl gm_FindBuildingOwner(void*);
-void __cdecl fcn_00475f60(int, int);
+void __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl fcn_00475ca0(int, int, int, int);
+void __cdecl d2_SetElementValue(int, int, int, int);
 void __cdecl d2_SetElementPipeStrings(int, int, int, int, int, int, int);
-int __cdecl fcn_00515990(int, ...);
+int __cdecl io_AppendText(int, ...);
 
 typedef struct {
 	int id;
@@ -144,19 +144,19 @@ int __cdecl d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int
 	} else {
 		gm_FormatEntityName(*(unsigned short*) r, 1, 1, f.txt204);
 	}
-	fcn_00475f60(*(int*) (book + 0x228), 3);
+	d2_SetForm(*(int*) (book + 0x228), 3);
 	f.v40 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 2);
-	fcn_00475ca0(f.v40, 0x32, 0x96, *(int*) (buildingRec + 0x3d));
+	d2_SetElementValue(f.v40, 0x32, 0x96, *(int*) (buildingRec + 0x3d));
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
 		f.v44 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 3);
-		fcn_00475ca0(f.v44, 0, 4, *(int*) (buildingRec + 0x41));
+		d2_SetElementValue(f.v44, 0, 4, *(int*) (buildingRec + 0x41));
 		d2_SetElementPipeStrings(f.v44, 5, *(int*) 0x1440a78, *(int*) 0x1440a7c,
 			*(int*) 0x1440a80, *(int*) 0x1440a84,
 			*(int*) 0x1440a88);
 	}
-	fcn_00475f60(*(int*) (book + 0x228), 3);
-	fcn_00515990(0x62cbe0);
-	fcn_00515990(0x62cbe0);
-	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, fcn_00515990(0x1a20));
+	d2_SetForm(*(int*) (book + 0x228), 3);
+	io_AppendText(0x62cbe0);
+	io_AppendText(0x62cbe0);
+	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText(0x1a20));
 	return 0;
 }

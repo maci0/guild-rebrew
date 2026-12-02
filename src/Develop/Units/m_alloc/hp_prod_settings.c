@@ -5,7 +5,7 @@ extern char s_6ab3f4[];
 
 char* __cdecl hp_LookupProdEntry(char*);
 char* __cdecl m_alloc(int, char*);
-int __cdecl fcn_0064d3f8(void);
+int __cdecl rand(void);
 void __cdecl hp_UpdateProdSetting(char*, char*);
 
 /* 0x5b1b10 must be defined in this file ahead of 0x5b1b30: the original
@@ -64,7 +64,7 @@ char* __cdecl hp_AddProdSetting(char* a)
 				rep stosb
 			}
 			*(int*) p = *(int*) (a + 1);
-			*(int*) (p + 4) = fcn_0064d3f8();
+			*(int*) (p + 4) = rand();
 			*(float*) (p + 0x44) = 1.0f;
 			hp_UpdateProdSetting(a, p);
 			hp_ProdEntryList = (Node*) p;
@@ -105,7 +105,7 @@ char* __cdecl hp_AddProdSetting(char* a)
 				rep stosb
 			}
 			*(int*) p = *(int*) (a + 1);
-			*(int*) (p + 4) = fcn_0064d3f8();
+			*(int*) (p + 4) = rand();
 			*(float*) (p + 0x44) = 1.0f;
 			hp_UpdateProdSetting(a, p);
 			*(char**) (p + 0x48) = (char*) hp_ProdEntryList;

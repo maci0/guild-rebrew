@@ -6,7 +6,7 @@
 extern int dd_ComResult;
 
 /* ADDRESS: GOLD 0x0041bdd0 */
-unsigned char __cdecl fcn_0041bdd0(void)
+unsigned char __cdecl dd_RestoreAllSurfacesIfActive(void)
 {
 	void* o;
 

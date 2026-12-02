@@ -18,12 +18,11 @@ void __cdecl d2_CenterForm(int, int);
 void __cdecl cut_StartSceneCutscene(char *);
 int __cdecl msx_StartAmbientTrack(char *, int);
 int __cdecl gm_SelectEntityHeadSet(int);
-int __cdecl fcn_0064d41a(char *, char *, ...);
 int __cdecl evt_StartGfxScript(char *, char *);
-int __cdecl fcn_0051af00(char *, char *, char *);
+int __cdecl io_FormatTextBuffer(char *, char *, char *);
 int __cdecl cut_WaitForScript(int);
 int __cdecl amt_IsCandidateInOffice(int, char *);
-int __cdecl fcn_004727a0(int, int);
+int __cdecl d2_SetForm(int, int);
 int __cdecl d2_BuildPersonStatusDesc(void *);
 int __cdecl d2_DrawPersonCard(int, int, int, int, int *, int);
 void __cdecl d2_UpdateVoteTallyIcons(int, int, int);
@@ -46,7 +45,7 @@ void __cdecl d2_AddCouncilSeatMarker(int, void *);
 int __cdecl amt_SyncAllOfficeSlots(void);
 int __cdecl cut_UnloadSampleBank(int);
 void __cdecl msx_StopAmbientTrack(int);
-int __cdecl fcn_004e4eb0(void);
+int __cdecl msx_RestoreMusicIfAllowed(void);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 
 
@@ -101,10 +100,10 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
 #define CUT_OFFICE_VA_1015EA0 0xfbb300
 #define d2_FileObjTable (*(char**) 0x71b820)
 #define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)
-#define fcn_0064d41a sprintf
-#define fcn_004727a0 d2_SetForm
-#define fcn_004e4eb0 msx_RestoreMusicIfAllowed
-#define fcn_0051af00(output, selector, value) io_FormatTextBuffer((output), (int) (selector), (value))
+#define sprintf sprintf
+#define d2_SetForm d2_SetForm
+#define msx_RestoreMusicIfAllowed msx_RestoreMusicIfAllowed
+#define io_FormatTextBuffer(output, selector, value) io_FormatTextBuffer((output), (int) (selector), (value))
 #else
 #define CUT_OFFICE_VA_6811B0 0x6811b0
 #define CUT_OFFICE_VA_68C010 0x68c010
@@ -363,18 +362,18 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
         for (i = 0; i < s44; i++) {
             s04 = gm_SelectEntityHeadSet((int)*(unsigned short *)blkA.s84[i]);
             if (s04 != 0)
-                fcn_0064d41a((char *)&mid[0x2a8], (char *)CUT_OFFICE_VA_68C1C8,
+                sprintf((char *)&mid[0x2a8], (char *)CUT_OFFICE_VA_68C1C8,
                              blkB.sD0[i], (char *)(s04 + 4));
             else
-                fcn_0064d41a((char *)&mid[0x2a8], (char *)CUT_OFFICE_VA_68C1B0,
+                sprintf((char *)&mid[0x2a8], (char *)CUT_OFFICE_VA_68C1B0,
                              blkB.sD0[i]);
             evt_StartGfxScript((char *)CUT_OFFICE_VA_68C184, (char *)&mid[0x2a8]);
         }
         for (i = 0; i < s44; i++) {
-            fcn_0064d41a((char *)&mid[0x2a8], "%i", blkB.sD0[i]);
+            sprintf((char *)&mid[0x2a8], "%i", blkB.sD0[i]);
             evt_StartGfxScript((char *)CUT_OFFICE_VA_68C158, (char *)&mid[0x2a8]);
         }
-        fcn_0051af00((char *)&mid[0x2a8], (char *)CUT_OFFICE_VA_68C140, flug[s30]);
+        io_FormatTextBuffer((char *)&mid[0x2a8], (char *)CUT_OFFICE_VA_68C140, flug[s30]);
         cut_WaitForScript(evt_StartGfxScript((char *)CUT_OFFICE_VA_6B5C60, (char *)&mid[0x2a8]));
         s3C = 1;
         cm_WaitNetworkSyncBanner(CUT_OFFICE_VA_6B5C60);
@@ -404,24 +403,24 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                 d2_CenterForm(s60, 3);
                 s10 = gm_LookupEntityRecordById(*(int *)s00);
                 s18 = gm_LookupEntityRecordById(*(int *)(s00 + 0x10));
-                fcn_004727a0(s60, 1);
+                d2_SetForm(s60, 1);
                 *(int *)((char *)&mid + 0x38) = s10;
                 *(int *)((char *)&mid + 0x4c) = 0;
                 *(int *)((char *)&mid + 0x68) = 0;
                 d2_BuildPersonStatusDesc((char *)&mid + 0x38);
                 d2_DrawPersonCard(0x28, 0, *(int *)CUT_OFFICE_VA_772514, 0x54,
                              (int *)((char *)&mid + 0x38), 1);
-                fcn_004727a0(s60, 2);
+                d2_SetForm(s60, 2);
                 d2_UpdateVoteTallyIcons(*(int *)CUT_OFFICE_VA_772514, 1, 0);
                 d3snd_QueueSoundIfAllowed(-8, s34, CUT_OFFICE_VA_68C0F0, s20 - 1, 0x32);
                 d2_SetFormVisibility((int)a0, 1);
-                fcn_004727a0((int)a0, 0);
+                d2_SetForm((int)a0, 0);
                 io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                 io_AppendText((char *)0x12c4);
                 io_AppendText((char *)0x12c5, (char *)s20 + 0x12a9, (char *)s20 + 0x12bb,
                               *(unsigned short *)s18, *(unsigned short *)s10);
                 cut_WaitSeconds(0x9c4);
-                fcn_004727a0(s5C, 0);
+                d2_SetForm(s5C, 0);
                 d2_ClearWindowChildren(*(int *)CUT_OFFICE_VA_772514, 1);
                 if (k > 0) {
                     int *lane;
@@ -462,12 +461,12 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                         if (*(int *)s80 < 3) {
                             s58 = gm_LookupEntityRecordById(*(int *)(s80 - 0x84));
                             v1[*(int *)s80] += 1;
-                            fcn_004727a0(s14, 0);
+                            d2_SetForm(s14, 0);
                             *(int *)(*(int *)CUT_OFFICE_VA_1015EA0 + *(int *)((char *)&mid + 0x3ac + i * 0x38) * 0x2f4 + 0x3c) = 1;
                             io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                             io_AppendText((char *)0x12c7, *(unsigned short *)s58);
                             cut_WaitSeconds(0x3e8);
-                            fcn_004727a0(s14, 0);
+                            d2_SetForm(s14, 0);
                             switch (*(int *)s80) {
                             case 0:
                                 d3snd_QueueSoundIfAllowed(*(unsigned short *)s58, s34, CUT_OFFICE_VA_68C0E0,
@@ -477,7 +476,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                                     io_AppendText((char *)((int)cut_RandMod(2, *(unsigned short *)s18) + 0x12cb));
                                 else if (*(int *)(s80 + 4) == 2)
                                     io_AppendText((char *)((int)cut_RandMod(2, *(unsigned short *)s18) + 0x12cf));
-                                fcn_004727a0(s60, 2);
+                                d2_SetForm(s60, 2);
                                 d2_UpdateVoteTallyIcons(*(int *)CUT_OFFICE_VA_772514, 0, 0);
                                 break;
                             case 1:
@@ -489,14 +488,14 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                                                                              *(unsigned short *)s10) + 0x12cd));
                                 else if (*(int *)(s80 + 4) == 2)
                                     io_AppendText((char *)((int)cut_RandMod(2, *(unsigned short *)s10) + 0x12d1));
-                                fcn_004727a0(s60, 2);
+                                d2_SetForm(s60, 2);
                                 d2_UpdateVoteTallyIcons(*(int *)CUT_OFFICE_VA_772514, 0, 1);
                                 break;
                             default:
                                 d3snd_QueueSoundIfAllowed(*(unsigned short *)s58, s34, CUT_OFFICE_VA_68C0B8,
                                              (int)cut_RandMod(4), 0x64);
                                 io_AppendText((char *)0x12c9);
-                                fcn_004727a0(s60, 2);
+                                d2_SetForm(s60, 2);
                                 d2_UpdateVoteTallyIcons(*(int *)CUT_OFFICE_VA_772514, 0, 2);
                                 break;
                             }
@@ -510,7 +509,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                 /* native 0x4db332..0x4db5c5: vote result text and packet pass */
                 if (v1[0] > v1[1]) {
                     d3snd_QueueSoundIfAllowed(-8, s60, CUT_OFFICE_VA_68C098, (int)cut_RandMod(3), 0x64);
-                    fcn_004727a0(s14, 0);
+                    d2_SetForm(s14, 0);
                     io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                     io_AppendText((char *)0x12d6, (char *)v1[0], (char *)v1[1],
                                   *(unsigned short *)s10);
@@ -538,7 +537,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                     int s70;
                     s70 = gm_LookupEntityRecordById(*(int *)s00);
                     d3snd_QueueSoundIfAllowed(-8, s60, CUT_OFFICE_VA_68C074, (int)cut_RandMod(3), 0x64);
-                    fcn_004727a0(s14, 0);
+                    d2_SetForm(s14, 0);
                     io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                     io_AppendText((char *)0x12d7, (char *)v1[0], (char *)v1[1],
                                   *(unsigned short *)s10, *(unsigned short *)s10);
@@ -569,7 +568,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                         }
                     }
                 }
-                fcn_004727a0(s14, 0);
+                d2_SetForm(s14, 0);
                 d2_SetFormVisibility(s14, 0);
                 io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                 d2_DestroyForm(s60);
@@ -599,17 +598,17 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
             for (i = 0; i < s44; i++) {
                 s04 = gm_SelectEntityHeadSet((int)*(unsigned short *)blkA.s84[i]);
                 if (s04 != 0)
-                    fcn_0064d41a((char *)&mid[0x1a8], (char *)CUT_OFFICE_VA_68C1C8,
+                    sprintf((char *)&mid[0x1a8], (char *)CUT_OFFICE_VA_68C1C8,
                                  blkB.sD0[i], (char *)(s04 + 4));
                 else
-                    fcn_0064d41a((char *)&mid[0x1a8], (char *)CUT_OFFICE_VA_68C1B0, blkB.sD0[i]);
+                    sprintf((char *)&mid[0x1a8], (char *)CUT_OFFICE_VA_68C1B0, blkB.sD0[i]);
                 evt_StartGfxScript((char *)CUT_OFFICE_VA_68C184, (char *)&mid[0x1a8]);
             }
             for (i = 0; i < s44; i++) {
-                fcn_0064d41a((char *)&mid[0x1a8], "%i", blkB.sD0[i]);
+                sprintf((char *)&mid[0x1a8], "%i", blkB.sD0[i]);
                 evt_StartGfxScript((char *)CUT_OFFICE_VA_68C158, (char *)&mid[0x1a8]);
             }
-            fcn_0051af00((char *)&mid[0x1a8], (char *)CUT_OFFICE_VA_68C140, flug[s30]);
+            io_FormatTextBuffer((char *)&mid[0x1a8], (char *)CUT_OFFICE_VA_68C140, flug[s30]);
             cut_WaitForScript(evt_StartGfxScript((char *)CUT_OFFICE_VA_6B5C60, (char *)&mid[0x1a8]));
             cm_WaitNetworkSyncBanner(CUT_OFFICE_VA_6B5C60);
             s3C = 1;
@@ -640,7 +639,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                 d2_CenterForm(s14, 3);
                 s50 = d2_LoadForm((char *)CUT_OFFICE_VA_68C058, 0, 0);
                 d2_CenterForm(s50, 2);
-                fcn_004727a0(s50, 0);
+                d2_SetForm(s50, 0);
                 {
                 int *lane;
                 int s80;
@@ -652,7 +651,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                         break;
                     if (*(unsigned char *)(s80 + 0x168) == *(unsigned char *)s00) {
                         blkA.sel[i] = s80;
-                        fcn_004727a0(s14, i + 1);
+                        d2_SetForm(s14, i + 1);
                         *lane = s80;
                         lane[5] = 0;
                         lane[11] = 0;
@@ -681,7 +680,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                     d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C050, s20 - 1, 0x64);
                     d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C044, numSel - 1, 0x1f4);
                     d2_SetFormVisibility(s14, 1);
-                    fcn_004727a0(s14, 0);
+                    d2_SetForm(s14, 0);
                     io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                     io_AppendText((char *)0x12d8);
                     io_AppendText((char *)0x12d9, s20 + 0x12a9, s20 + 0x12bb,
@@ -694,7 +693,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                         i += 1;
                     }
                     cut_WaitSeconds(0x9c4);
-                    fcn_004727a0(s38, 0);
+                    d2_SetForm(s38, 0);
                     d2_ClearWindowChildren(*(int *)CUT_OFFICE_VA_772514, 1);
                     if (rs20 > 0) {
                         s08 = (0x320 - *(short *)(d2_FileObjTable + 0x1ebd8) * rs20) / (rs20 + 1);
@@ -721,7 +720,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                 if (numSel == 1) {
                     d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C038, 0, 0x64);
                     *(int *)(*(int *)CUT_OFFICE_VA_1015EA0 + *(int *)((char *)&mid + 0xcc) * 0x2f4 + 0x3c) = numSel;
-                    fcn_004727a0(s14, 0);
+                    d2_SetForm(s14, 0);
                     io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                     io_AppendText((char *)0x12e0, *(unsigned short *)blkA.sel[0],
                                   *(unsigned char *)s00 + 0x253);
@@ -739,7 +738,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                     /* native 0x4dbbed: count == 0, single picked row */
                     s68 = (int)cut_RandMod((unsigned int)numSel);
                     d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C038, 1, 0x64);
-                    fcn_004727a0(s14, 0);
+                    d2_SetForm(s14, 0);
                     io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                     io_AppendText((char *)0x12e1);
                     cut_WaitSeconds(0x3e8);
@@ -776,7 +775,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                                 do {
                                     if (blkA.s98[jc] == curId) {
                                         *(int *)(*(int *)CUT_OFFICE_VA_1015EA0 + *(int *)s60 * 0x2f4 + 0x3c) = 1;
-                                        fcn_004727a0(s14, 0);
+                                        d2_SetForm(s14, 0);
                                         io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                                         io_AppendText((char *)0x12de,
                                                       *(unsigned short *)blkA.s84[s4C]);
@@ -784,10 +783,10 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                                         cut_WaitSeconds(0x3e8);
                                         pq = (int *)((char *)&mid + 0xcc + jc * 0x38);
                                         *(int *)(*(int *)CUT_OFFICE_VA_1015EA0 + *pq * 0x2f4 + 0x3c) = 1;
-                                        fcn_004727a0(s50, jc + 1);
+                                        d2_SetForm(s50, jc + 1);
                                         d2_AddCouncilSeatMarker(jc + 1,
                                                      (void *)((char *)&mid + 0xc8 + jc * 0x38));
-                                        fcn_004727a0(s14, 0);
+                                        d2_SetForm(s14, 0);
                                         io_AppendText((char *)0x12df,
                                                       *(unsigned short *)blkA.sel[jc]);
                                         cut_WaitSeconds(0xfa0);
@@ -826,7 +825,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                             *(int *)(*(int *)CUT_OFFICE_VA_1015EA0 +
                                      *(int *)((char *)&mid + 0xcc + s6C * 0x38) * 0x2f4 + 0x3c) = 1;
                             d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C038, 3, 0x64);
-                            fcn_004727a0(s14, 0);
+                            d2_SetForm(s14, 0);
                             io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                             io_AppendText((char *)0x12e5,
                                           *(unsigned short *)blkA.sel[s6C],
@@ -858,7 +857,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                         } while (i != 0);
                         {
                             d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C038, 2, 0x64);
-                            fcn_004727a0(s14, 0);
+                            d2_SetForm(s14, 0);
                             io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                             io_AppendText((char *)0x12e3);
                             cut_WaitSeconds(0x3e8);
@@ -880,7 +879,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
                         }
                     }
                     }
-                    fcn_004727a0(s14, 0);
+                    d2_SetForm(s14, 0);
                     io_AppendText((char *)CUT_OFFICE_VA_6811B0);
                     d2_SetFormVisibility(s14, 0);
                     d2_DestroyForm(s14);
@@ -910,7 +909,7 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
     cut_UnloadSampleBank(s38);
     if (s2C != 0)
         msx_StopAmbientTrack(s2C);
-    fcn_004e4eb0();
+    msx_RestoreMusicIfAllowed();
     memcpy(a0, a0c, 0x114);
     d2_DispatchTutorialInput(0x30, 0, 0, 0);
 
@@ -964,9 +963,9 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
 #if defined(REBREW_GOLDDE)
 #undef d2_FileObjTable
 #undef gm_LocalPlayerSlot
-#undef fcn_0064d41a
-#undef fcn_004727a0
-#undef fcn_004e4eb0
-#undef fcn_0051af00
+#undef sprintf
+#undef d2_SetForm
+#undef msx_RestoreMusicIfAllowed
+#undef io_FormatTextBuffer
 #endif
 }

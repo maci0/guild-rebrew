@@ -1,7 +1,11 @@
 extern char* d3_ActiveCamera;
 extern void* __cdecl m_alloc(unsigned int, const char*);
 extern void __cdecl m_FreeTracked(void*);
+#if defined(REBREW_GOLD)
+extern int __cdecl d3_TestTriangleBoxOverlap(float**, float*, float*);
+#else
 extern int __cdecl d3_TestTriangleBoxOverlap(float*, float*, float*, float*, float*);
+#endif
 extern int __cdecl d3_UpdateObjectCameraTransform(void*, char*, char);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -37,6 +41,10 @@ typedef struct I {
     unsigned short* idx;
 } I;
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object.h"
+typedef D3_OBJECT B;
+#else
 typedef struct B {
     char pad0[0x1cc];
     OBJ* obj;
@@ -51,6 +59,7 @@ typedef struct B {
     char pad5[1];
     int type;
 } B;
+#endif
 
 typedef struct A {
     char pad0[0x10];
@@ -66,6 +75,65 @@ typedef struct A {
     float f70;
 } A;
 
+#if defined(REBREW_GOLD)
+void __cdecl d3_UpdateObjectLodMesh(void*);
+void __cdecl d3_InvalidateSubTreeFlags(int, int);
+
+/* ADDRESS: GOLD 0x00412800 */
+int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
+{
+    int r;
+    int i;
+    VB bmax;
+    VB bmin;
+    V* vertex;
+    char* mesh;
+    char* triangle;
+    float** points;
+    B* child;
+
+    r = 1;
+    if (b->art == 4) {
+        if (b->kontext == 0)
+            return r;
+        d3_UpdateObjectLodMesh(b);
+        d3_InvalidateSubTreeFlags((int) b, 1);
+        mesh = (char*) b->kontext;
+        vertex = *(V**) mesh + *(int*) (mesh + 8);
+        bmin.x = bmax.x = vertex->x;
+        bmin.y = bmax.y = vertex->y;
+        bmin.z = bmax.z = vertex->z;
+        vertex++;
+        for (i = 0; i < 7; i++, vertex++) {
+            bmin.x = MIN(bmin.x, vertex->x);
+            bmin.y = MIN(bmin.y, vertex->y);
+            bmin.z = MIN(bmin.z, vertex->z);
+            bmax.x = MAX(bmax.x, vertex->x);
+            bmax.y = MAX(bmax.y, vertex->y);
+            bmax.z = MAX(bmax.z, vertex->z);
+        }
+        if (bmin.x < bounds->f68 && bounds->f58 < bmax.x && bounds->f6c > bmin.y &&
+            bounds->f70 > bmin.z && bounds->f60 < bmax.z) {
+            triangle = *(char**) (mesh + 4);
+            for (i = 0; i < *(int*) ((char*) b->kontext + 0xc); i++, triangle += 0x28) {
+                points = (float**) triangle;
+                if (d3_TestTriangleBoxOverlap(points, &bounds->f58, &bounds->f68)) {
+                    bounds->f10 = MIN(bounds->f10, points[0][1]);
+                    bounds->f10 = MIN(bounds->f10, points[1][1]);
+                    bounds->f10 = MIN(bounds->f10, points[2][1]);
+                    bounds->f14 = MAX(bounds->f14, points[0][1]);
+                    bounds->f14 = MAX(bounds->f14, points[1][1]);
+                    bounds->f14 = MAX(bounds->f14, points[2][1]);
+                }
+            }
+        }
+        r = 0;
+    }
+    for (child = b->kinder; child != 0; child = child->naechstes)
+        r &= d3_AccumulateMeshHeightRange(bounds, child);
+    return r;
+}
+#else
 /* ADDRESS: GOLDTL 0x00413fb0 */
 /* ADDRESS: GOLDDE 0x00412560 */
 int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
@@ -144,3 +212,4 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
     }
     return r;
 }
+#endif

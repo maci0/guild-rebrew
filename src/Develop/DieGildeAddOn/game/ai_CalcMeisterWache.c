@@ -22,7 +22,6 @@ void __cdecl ai_DispatchWorkerRecovery(char *);
 char *__cdecl ai_CalcAngriff(char *, int);
 unsigned short __cdecl gm_RandomMod(int);
 double __cdecl gm_RandomFloat01(void);
-void __cdecl fcn_0064d41a(char *, char *, ...);
 void *__cdecl cm_SendCopyEntityData(char *);
 void *__cdecl gm_StartFilteredEntitySearch(int, int);
 void *__cdecl gm_FindNextFilteredEntity(void);
@@ -119,7 +118,7 @@ void __cdecl ai_CalcMeisterWache(char *meister)
 		i = seen - i;
 	}
 	if (count < i) {
-		fcn_0064d41a(buf, "ai_CalcMeisterWache(): Meister %s hat gerade keine Leute...", meister + 0x30);
+		sprintf(buf, "ai_CalcMeisterWache(): Meister %s hat gerade keine Leute...", meister + 0x30);
 		return;
 	}
 	bld = *(char **) (meister + 0x16c);
@@ -153,7 +152,7 @@ void __cdecl ai_CalcMeisterWache(char *meister)
 	}
 city:
 
-	fcn_0064d41a(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte in der Stadt patroullieren", meister + 0x30);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte in der Stadt patroullieren", meister + 0x30);
 	cand = (char *) 0x99ef80;
 	idx1 = idx2 = 8;
 	for (p = cand; (int) p < 0x99f040; p += 0x18) {
@@ -194,7 +193,7 @@ city:
 	if (res == 0) {
 		goto umland;
 	}
-	fcn_0064d41a(buf, "ai_CalcMeisterWache(): Meister %s patroulliert bei '%s'", meister + 0x30, res + 5);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert bei '%s'", meister + 0x30, res + 5);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x43;
 	bld = *(char **) (meister + 0x16c);
@@ -249,7 +248,7 @@ check:
 	}
 	/* pruefen */
 	name = meister + 0x30;
-	fcn_0064d41a(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte Betrieb pr\xfc" "fen", name);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte Betrieb pr\xfc" "fen", name);
 	cand = (char *) 0x99ef80;
 	idx1 = idx2 = 8;
 	for (p = cand; (int) p < 0x99f040; p += 0x18) {
@@ -289,7 +288,7 @@ check:
 		it = gm_FindNextFilteredEntity();
 	}
 	if (res != 0) {
-		fcn_0064d41a(buf, "ai_CalcMeisterWache(): Meister %s \xfc" "berpr\xfc" "ft '%s'", name, res + 5);
+		sprintf(buf, "ai_CalcMeisterWache(): Meister %s \xfc" "berpr\xfc" "ft '%s'", name, res + 5);
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x64;
 		bld = *(char **) (meister + 0x16c);
@@ -337,7 +336,7 @@ check:
 	goto umland;
 	return;
 umland:
-	fcn_0064d41a(buf, "ai_CalcMeisterWache(): Meister %s patroulliert im Umland", meister + 0x30);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert im Umland", meister + 0x30);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x65;
 	bld = *(char **) (meister + 0x16c);
@@ -355,7 +354,7 @@ umland:
 	it = gm_SetupEntityQuery(bld);
 	if (it == 0) {
 failed:
-		fcn_0064d41a(buf, "ai_CalcMeisterWache() : gm_GetGebaeudeHauptraum() failed !!!");
+		sprintf(buf, "ai_CalcMeisterWache() : gm_GetGebaeudeHauptraum() failed !!!");
 		return;
 	}
 	*(int *) (msg + 0x7c) = *(int *) (it + 2);

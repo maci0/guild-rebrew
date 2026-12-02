@@ -6,7 +6,7 @@ typedef struct {
 	unsigned char f7 : 1;
 } H_4106b0;
 
-int __cdecl fcn_0041dd90(int);
+int __cdecl m_is_tracked(int);
 int __cdecl evt_LogScriptError(void *, int, int);
 
 /* ADDRESS: GOLDTL 0x004106b0 */
@@ -17,7 +17,7 @@ int __cdecl SetEmitterIsTrigger(int *o, unsigned char *p)
 	int *g;
 
 	h = (H_4106b0 *) o[0];
-	if (fcn_0041dd90((int) h) == 0) {
+	if (m_is_tracked((int) h) == 0) {
 		g = (int *) *(int *) &evt_CurrentScript;
 		evt_LogScriptError(g, *(int *) ((char *) g + 0x118), (int) &g_676c7c);
 		return 0;

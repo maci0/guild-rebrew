@@ -2,7 +2,7 @@ int __cdecl fcn_0042c2c0(int);
 typedef void (__stdcall *F)(int, int);
 
 /* ADDRESS: GOLD 0x0042c0d0 */
-int __cdecl fcn_0042c0d0(int a1, int a2)
+int __cdecl msx_SetStreamPosition(int a1, int a2)
 {
 	int r;
 

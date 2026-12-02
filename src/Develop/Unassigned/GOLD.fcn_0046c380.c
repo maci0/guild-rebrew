@@ -2,7 +2,7 @@ int __cdecl fcn_0046c280(int, int, int, int, int);
 int __cdecl d2_AddWindowChild(int, int);
 
 /* ADDRESS: GOLD 0x0046c380 */
-int __cdecl fcn_0046c380(int a, int b, int c, int d, int e, int i)
+int __cdecl d2_AddWindowRawElement(int a, int b, int c, int d, int e, int i)
 {
 	int base;
 	int r;

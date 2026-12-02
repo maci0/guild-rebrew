@@ -13,9 +13,9 @@ extern char g_14cbae0[];
 int __cdecl msx_OpenDigOutput(int* h, int a, int b, int c);
 char* __cdecl m_alloc(int size, char* tag);
 int __cdecl msx_AllocateSampleHandle(int h, char* slot);
-long __cdecl fcn_0064e561(long* t);
-void __cdecl fcn_0064d3eb(unsigned int seed);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
+long __cdecl time(long* t);
+void __cdecl srand(unsigned int seed);
+int __cdecl sprintf(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDDE 0x0041eeb0 */
 int __cdecl sb_Init(int id, int count, int a, int b, int c)
@@ -62,8 +62,8 @@ int __cdecl sb_Init(int id, int count, int a, int b, int c)
 				r = -1;
 			}
 		}
-		fcn_0064d3eb(fcn_0064e561(0));
-		fcn_0064d41a(g_14cbae0, g_678df0, id);
+		srand(time(0));
+		sprintf(g_14cbae0, g_678df0, id);
 		return r;
 	}
 fail:

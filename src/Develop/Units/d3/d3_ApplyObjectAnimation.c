@@ -7,7 +7,6 @@ char* __cdecl d3_FindAnimByName(const char* name);
 char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
 char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
 char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -77,7 +76,7 @@ int __cdecl d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 			return 1;
 		}
 	}
-	fcn_0064d41a(path, "%s%s.oam", (char*) g_1041d08, name);
+	sprintf(path, "%s%s.oam", (char*) g_1041d08, name);
 	anim = d3_LoadObjectAnim(path, obj, 1);
 	if (anim == 0) {
 		return 0;

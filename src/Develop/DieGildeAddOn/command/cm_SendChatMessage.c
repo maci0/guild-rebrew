@@ -22,7 +22,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl cm_EnqueueClientPacket(msg9c*);
-char* __cdecl fcn_0064d530(char*, char*, int);
 
 /* ADDRESS: GOLDDE 0x004bba40 */
 int __cdecl cm_SendChatMessage(int channel, char* text)
@@ -34,7 +33,7 @@ int __cdecl cm_SendChatMessage(int channel, char* text)
 	info.g = lb_LocalClientId;
 	m.kind = 0x5f;
 	info.a = channel;
-	fcn_0064d530(info.name, text, 0x3f);
+	strncpy(info.name, text, 0x3f);
 	info.name[0x3f] = 0;
 	m.f10 = 6;
 	m.info = info;

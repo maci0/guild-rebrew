@@ -11,7 +11,7 @@ typedef struct {
 } Bits;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl fcn_004273d0(char* g, int h, const char* msg);
+void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 int __cdecl evt_SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0)
 {
@@ -19,7 +19,7 @@ int __cdecl evt_SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned cha
 
 	e = *a;
 	if (!m_is_tracked(e)) {
-		fcn_004273d0(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
 	*(float*) (e + 0xac) = *s * 0.01f;

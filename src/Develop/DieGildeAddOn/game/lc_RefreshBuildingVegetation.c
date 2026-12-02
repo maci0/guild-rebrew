@@ -3,10 +3,10 @@
 #include <string.h>
 
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-char* __cdecl fcn_00501190(int, int);
-char* __cdecl fcn_00501030(void);
+char* __cdecl gm_StartFilteredEntitySearch(int, int);
+char* __cdecl gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
-void __cdecl fcn_0058fa60(char*, int);
+void __cdecl lc_SetVegetationVisible(char*, int);
 
 void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
 {
@@ -22,7 +22,7 @@ void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
 	o = *(char**) (sceneNode + 0x1f8);
 	if (o != 0) {
 		d3_TransformPoint(o, o + 0x4c, pa);
-		p = fcn_00501190(1, 6);
+		p = gm_StartFilteredEntitySearch(1, 6);
 		while (p != 0) {
 			q = *(char**) (p + 0x61);
 			if (q != 0) {
@@ -32,13 +32,13 @@ void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
 					break;
 				}
 			}
-			p = fcn_00501030();
+			p = gm_FindNextFilteredEntity();
 		}
 	}
 	for (s = *(char**) (sceneNode + 0x1fc); s != 0; s = *(char**) (s + 0x1f0)) {
 		if (strncmp(s, "bk_", 3) == 0 || strncmp(s, "!bk_", 4) == 0) {
 			d3_TransformPoint(s, s + 0x4c, pa);
-			p = fcn_00501190(1, 6);
+			p = gm_StartFilteredEntitySearch(1, 6);
 			while (p != 0) {
 				q = *(char**) (p + 0x61);
 				if (q != 0) {
@@ -48,10 +48,10 @@ void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
 						goto done;
 					}
 				}
-				p = fcn_00501030();
+				p = gm_FindNextFilteredEntity();
 			}
 		}
 	}
 done:
-	fcn_0058fa60(sceneNode, ok);
+	lc_SetVegetationVisible(sceneNode, ok);
 }

@@ -3,7 +3,7 @@ extern volatile int gm_GameTicks;
 
 #include "Develop/Units/Msx/msx.h"
 int __cdecl sb_LoadEntry(int a0, int* a1);
-int __cdecl fcn_0064d3f8(void);
+int __cdecl rand(void);
 int __cdecl msx_SetSampleData(int a0, int a1, int a2, int a3);
 void __cdecl msx_SetSampleVolume(int a0, int a1);
 void __cdecl msx_SetSamplePan(int a0, int a1);
@@ -48,7 +48,7 @@ int __cdecl sb_StartVoice(int* voice, int fade_in, int limit)
 		if ((*(unsigned char*) ((char*) voice + 0x14) & 4) != 0) {
 			index = voice[8];
 		} else {
-			index = fcn_0064d3f8() % p2[0];
+			index = rand() % p2[0];
 		}
 		entry = (char*) p2[1] + index * 0xc;
 	} else {

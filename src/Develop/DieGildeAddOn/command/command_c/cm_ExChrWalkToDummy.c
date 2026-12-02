@@ -4,7 +4,6 @@
 extern int d3_CurrentContextIndex;
 extern char g_1043695[];
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
 char* __cdecl ch_FindCharacterByName(char*);
 char* __cdecl gm_FindRecordById(int);
 char* __cdecl gm_SearchTable67(int);
@@ -18,7 +17,7 @@ char* __cdecl ch_CreateAction(char*, int, int);
 
 #if defined(REBREW_GOLD)
 #include <stdio.h>
-#define fcn_0064d41a sprintf
+#define sprintf sprintf
 #define CHR_DUMMY_SCENE_BUSY ((char*)0x00fd7f75)
 #define CHR_DUMMY_SCENE_STRIDE 992
 #else
@@ -41,7 +40,7 @@ int __cdecl cm_ExChrWalkToDummy(char* a1, char* a2)
 
 	s = 0;
 	r = 0;
-	fcn_0064d41a(buf, "sp_%i", *(int*) (a1 + 0x10));
+	sprintf(buf, "sp_%i", *(int*) (a1 + 0x10));
 	character = ch_FindCharacterByName(buf);
 	if (character == 0)
 		return 1;

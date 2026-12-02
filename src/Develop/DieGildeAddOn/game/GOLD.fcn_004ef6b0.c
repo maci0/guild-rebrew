@@ -2,7 +2,7 @@
  * (owner + 8 + kind * 4 holds the four array bases); -1 for other kinds. */
 
 /* ADDRESS: GOLD 0x004ef6b0 */
-int __cdecl fcn_004ef6b0(int owner, void* item)
+int __cdecl gv_GetEntryIndexByKind(int owner, void* item)
 {
 	if (*(int*) item == 0)
 		return ((int) item - *(int*) (owner + 8)) / 20;

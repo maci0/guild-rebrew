@@ -54,7 +54,7 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 	int t1;
 	int t2;
 
-	/* List record buffer: fcn_0050cce0 fills 0xb8 bytes. Only the count at
+	/* List record buffer: gm_CollectBuildingStock fills 0xb8 bytes. Only the count at
 	 * +4, the item ids at +0x48 and the values at +0x68 are read here. */
 	obj = 0;
 	if (d2_VisitedBuilding != 0) {

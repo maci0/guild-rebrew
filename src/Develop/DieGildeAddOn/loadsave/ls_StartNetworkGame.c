@@ -58,7 +58,7 @@ int __cdecl ls_StartNetworkGame(char *path)
 {
     char text[512];
     char file[260];
-    int msg[31];    /* 0x7c-byte message block for fcn_004c5790; only [0]/[1] set */
+    int msg[31];    /* 0x7c-byte message block for cm_RequestSysMessage; only [0]/[1] set */
     int flag;
     int session;
     int handle;

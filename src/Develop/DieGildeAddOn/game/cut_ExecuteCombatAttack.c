@@ -1,7 +1,7 @@
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-/* SIZE 0x2c: event record passed to fcn_004c6940 */
+/* SIZE 0x2c: event record passed to cm_SendCutCommand55 */
 typedef struct {
 	unsigned int ent;
 	unsigned int kind;

@@ -25,9 +25,6 @@ extern char g_69649c[];
 extern char g_6964b4[];
 extern char g_696488[];
 
-char* __cdecl fcn_0064d1a0(char* s, int c);
-int __cdecl fcn_0064d41a(char* buf, const char* fmt, ...);
-int __cdecl fcn_0065f220(const char* a, const char* b);
 HEAD_SET* __cdecl gm_SelectEntityHeadSet(int id);
 
 /* ADDRESS: GOLDTL 0x004fdfe0 */
@@ -62,12 +59,12 @@ void __cdecl ch_AssignHeadIcon(Figure* f)
 			}
 			if (strstr(name, "kopf") != 0 || strstr(name, "KOPF") != 0 || strstr(name, "HEAD") != 0
 			    || strstr(name, "head") != 0) {
-				fcn_0064d41a(icon, "%s_ICON.bmp", name);
+				sprintf(icon, "%s_ICON.bmp", name);
 				for (j = 0; j < g_773d40; j++) {
 					if (g_773d44[j * 0x30] == 0) {
 						break;
 					}
-					if (fcn_0065f220(icon, &g_773d44[j * 0x30]) == 0) {
+					if (strcmpi(icon, &g_773d44[j * 0x30]) == 0) {
 						found = 1;
 						f->icon = j + 0x639;
 						break;
@@ -89,23 +86,23 @@ void __cdecl ch_AssignHeadIcon(Figure* f)
 		n = 0;
 		if (hs->head[0] == 0xff) {
 			strcpy(base, hs->name);
-			p = fcn_0064d1a0(base, '_');
+			p = strrchr(base, '_');
 			if (p != 0) {
 				strcpy(kind, p + 1);
 				*p = 0;
 			}
 			hs->head[0] = 0;
 			for (i = 0; i < 4; i++) {
-				fcn_0064d41a(icon, g_69649c, base, i, kind);
+				sprintf(icon, g_69649c, base, i, kind);
 				if (strstr(base, g_6964b4) != 0) {
-					fcn_0064d41a(icon, g_696488, base, i);
+					sprintf(icon, g_696488, base, i);
 				}
 				hs->head[i] = 0xff;
 				for (j = 0; j < g_773d40; j++) {
 					if (g_773d44[j * 0x30] == 0) {
 						break;
 					}
-					if (fcn_0065f220(icon, &g_773d44[j * 0x30]) == 0) {
+					if (strcmpi(icon, &g_773d44[j * 0x30]) == 0) {
 						hs->head[i] = j;
 						break;
 					}

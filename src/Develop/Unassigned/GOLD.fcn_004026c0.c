@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x004026c0 */
-int __cdecl fcn_004026c0(int id, int flag)
+int __cdecl ch_CountSceneCharacters(int id, int flag)
 {
 	int n;
 	int p;

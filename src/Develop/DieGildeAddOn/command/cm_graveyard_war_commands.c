@@ -17,12 +17,12 @@ char* __cdecl gm_AllocObjekt(int, int, int);
 #if !defined(REBREW_GOLD)
 int __cdecl gv_BuryInGrave(char*);
 int __cdecl gv_RentGravePlot(char*);
-int __cdecl fcn_004f2880(char*);
-int __cdecl fcn_004f2a80(char*);
-int __cdecl fcn_004f2c00(char*);
-int __cdecl fcn_004f2d90(char*);
-int __cdecl fcn_004f2ee0(char*);
-int __cdecl fcn_0064d3f8(void);
+int __cdecl gv_ExtendProductionTime(char*);
+int __cdecl gv_SetGraveHolder(char*);
+int __cdecl gv_ActivateSection(char*);
+int __cdecl gv_UpdateGraveCondition(char*);
+int __cdecl gv_ValidateEntityAction(char*);
+int __cdecl rand(void);
 #endif
 
 /* ADDRESS: GOLD 0x004ccce0 */
@@ -83,7 +83,7 @@ int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
 	if (*(int*) &nt_ClientSocket != -1) {
 		*(int*) &g_699364 = *(int*) (input + 0x27);
 	} else {
-		*(int*) (input + 0x2b) = fcn_0064d3f8();
+		*(int*) (input + 0x2b) = rand();
 	}
 	p = input + 0x10;
 	switch (*(int*) p) {
@@ -94,19 +94,19 @@ int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
 		r = gv_RentGravePlot(p);
 		break;
 	case 2:
-		r = fcn_004f2880(p);
+		r = gv_ExtendProductionTime(p);
 		break;
 	case 3:
-		r = fcn_004f2a80(p);
+		r = gv_SetGraveHolder(p);
 		break;
 	case 4:
-		r = fcn_004f2c00(p);
+		r = gv_ActivateSection(p);
 		break;
 	case 5:
-		r = fcn_004f2d90(p);
+		r = gv_UpdateGraveCondition(p);
 		break;
 	case 6:
-		r = fcn_004f2ee0(p);
+		r = gv_ValidateEntityAction(p);
 		break;
 	default:
 		return -1;

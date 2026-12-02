@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-/* Message object handed to fcn_004c5530. Field offsets and the 0xf8 extent
+/* Message object handed to cm_SendCopyEntityData. Field offsets and the 0xf8 extent
  * come from the reference stores and its `rep stosd` clear. */
 typedef struct ACCIDENT_DEATH_MSG {
 	int f0;                     /* 0x00 */

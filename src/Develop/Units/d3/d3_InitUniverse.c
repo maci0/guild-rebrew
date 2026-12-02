@@ -6,7 +6,7 @@ extern int d3_CurrentFloor;
 extern int* d3_InteriorSupermap;
 extern char g_67a448[];
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 void __cdecl d3_RebuildFloorMeshes(int);
 void __cdecl d3_UniverseFloorInitNoop(int);
 void __cdecl d3sm_Rebuild(int, int);
@@ -16,7 +16,7 @@ char __cdecl d3_InitUniverse(int flags)
 {
 	char buf[0x100];
 
-	fcn_0064d41a(buf, g_67a448, g_6b8008, d3_ActiveScene, d3_CurrentContextIndex, g_6b8058, flags);
+	sprintf(buf, g_67a448, g_6b8008, d3_ActiveScene, d3_CurrentContextIndex, g_6b8058, flags);
 	if (d3_CurrentFloor != 0) {
 		d3_RebuildFloorMeshes(d3_CurrentFloor);
 		if ((flags & 2) != 0) {

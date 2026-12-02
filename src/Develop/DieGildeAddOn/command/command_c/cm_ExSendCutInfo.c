@@ -14,7 +14,7 @@ extern char cut_ParticipantSlots[];
 extern int* cut_ActiveCutscene;
 extern volatile int gm_GameTicks;
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 
 /* ADDRESS: GOLD 0x004c9170 */
@@ -30,7 +30,7 @@ int __cdecl cm_ExSendCutInfo(char* cmd, char* out)
 			if (cut_ActiveCutscene != 0 && *cut_ActiveCutscene == *(int*) (cmd + 0x14)) {
 				((struct cut_4c9d10*)cut_ParticipantSlots)[i] = (*(struct cut_4c9d10*) cm_IncomingPacketData);
 				((struct cut_4c9d10*)cut_ParticipantSlots)[i].fc = 0;
-				fcn_0064d41a(buf, "cm_ExSendCutInfo: PlayerId:%i Valid:%i  Ready:%i  Time:%i",
+				sprintf(buf, "cm_ExSendCutInfo: PlayerId:%i Valid:%i  Ready:%i  Time:%i",
 				    ((struct cut_4c9d10*)cut_ParticipantSlots)[i].id, ((struct cut_4c9d10*)cut_ParticipantSlots)[i].ready, ((struct cut_4c9d10*)cut_ParticipantSlots)[i].time, gm_GameTicks);
 			}
 			break;
@@ -38,7 +38,7 @@ int __cdecl cm_ExSendCutInfo(char* cmd, char* out)
 	}
 	if (i >= 16) {
 		if (cut_ActiveCutscene != 0 && *cut_ActiveCutscene == *(int*) (cmd + 0x14))
-			fcn_0064d41a(buf, "cm_ExSendCutInfo(): io-buffer has not been written, because player not found (player id %i)",
+			sprintf(buf, "cm_ExSendCutInfo(): io-buffer has not been written, because player not found (player id %i)",
 			    *(int*) (cmd + 0x10));
 		return 1;
 	}

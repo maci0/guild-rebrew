@@ -1,10 +1,10 @@
 extern char flt_1_0[];
-int __cdecl fcn_00507b00(int);
+int __cdecl gm_MapEntityStatRange(int);
 float __cdecl gm_GetEntitySkill(char*, int);
-int __cdecl fcn_004fbd20(int);
+int __cdecl gm_GetCitySkillAverage(int);
 int __cdecl gm_SumStraftatSeverity(int);
 void __cdecl gm_GetLawEntry(int, char*);
-int __cdecl fcn_0042e410(int);
+int __cdecl gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004903c0 */
 /* ADDRESS: GOLDDE 0x0047f270 */
@@ -21,9 +21,9 @@ int __cdecl ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 	int e;
 	char info[0x24];
 
-	kind = fcn_00507b00((unsigned char) obj[0x164]);
+	kind = gm_MapEntityStatRange((unsigned char) obj[0x164]);
 	skill = gm_GetEntitySkill(obj, 4);
-	n = fcn_004fbd20(4) & 0xff;
+	n = gm_GetCitySkillAverage(4) & 0xff;
 	sum = (skill - ((float) n + *(float*) &flt_1_0) * 0.003968254f) *
 	    0.023809524f;
 	fA = (*(float*) (obj + 0xf4) - 2.0) * *(float*) (obj + 0xfc);
@@ -41,7 +41,7 @@ int __cdecl ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 	gm_GetLawEntry(0, info);
 	if (q > *(float*) &flt_1_0) {
 		if (fC > fA && *(int*) (info + 0x18) < 2) {
-			*out = (fcn_0042e410(2) & 0xffff) + *(int*) (info + 0x18) + 1;
+			*out = (gm_RandomMod(2) & 0xffff) + *(int*) (info + 0x18) + 1;
 			return 1;
 		}
 		if (q > 1.4f) {
@@ -50,7 +50,7 @@ int __cdecl ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 		}
 	} else {
 		if (fA > fB && *(int*) (info + 0x18) > 2) {
-			*out = *(int*) (info + 0x18) - (fcn_0042e410(3) & 0xffff) - 1;
+			*out = *(int*) (info + 0x18) - (gm_RandomMod(3) & 0xffff) - 1;
 			return 1;
 		}
 	}

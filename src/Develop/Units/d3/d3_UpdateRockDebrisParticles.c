@@ -1,6 +1,5 @@
 #include <math.h>
 
-int __cdecl fcn_0064d3f8(void);
 
 /* ADDRESS: GOLDTL 0x00418210 */
 /* ADDRESS: GOLDDE 0x00416010 */
@@ -33,35 +32,35 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 		p = *(char**) (obj + 0x28);
 		for (i = 0; i < *(int*) (obj + 0xd8); i++, p += 0x54) {
 			if ((*(unsigned char*) (p + 0x51) & 1) == 0) {
-				r = fcn_0064d3f8();
+				r = rand();
 				*(unsigned char*) (p + 0x4e) = (unsigned char)
 				    ((r & mask) + ((unsigned char*) &color)[2]);
-				r = fcn_0064d3f8();
+				r = rand();
 				*(unsigned char*) (p + 0x4d) = (unsigned char)
 				    ((r & mask) + ((unsigned char*) &color)[1]);
-				r = fcn_0064d3f8();
+				r = rand();
 				*(unsigned char*) (p + 0x4c) = (unsigned char)
 				    ((r & mask) + ((unsigned char*) &color)[0]);
 				*(unsigned char*) (p + 0x50) =
 				    (unsigned char) (i % n);
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) (p + 0x38) = (float) (((float) r
 				    * 3.0518509e-05f) * 4.0) - 2.0f;
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) (p + 0x3c) = ((float) r
 				    * 3.0518509e-05f) * 1.5f;
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) (p + 0x40) = (float) (((float) r
 				    * 3.0518509e-05f) * 4.0) - 2.0f;
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) p = ((float) r * 3.0518509e-05f)
 				    * (*(float*) (obj + 0x10) * 2.0f)
 				    - *(float*) (obj + 0x10);
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) (p + 4) = ((float) r * 3.0518509e-05f)
 				    * *(float*) (obj + 0x18)
 				    + *(float*) (obj + 0x14);
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) (p + 8) = ((float) r * 3.0518509e-05f)
 				    * (*(float*) (obj + 0x10) * 2.0f)
 				    - *(float*) (obj + 0x10);
@@ -72,7 +71,7 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 				    || len < *(float*) (obj + 0x10) * 0.4) {
 					half = *(float*) (obj + 0x10)
 					    * 0.25f;
-					r = fcn_0064d3f8();
+					r = rand();
 					f = ((float) r * 3.0518509e-05f)
 					    * (half * 2.0f) - half
 					    + *(float*) (obj + 0x10);
@@ -81,10 +80,10 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 					*(float*) (p + 8) =
 					    f * *(float*) (p + 8);
 				}
-				r = fcn_0064d3f8();
+				r = rand();
 				*(float*) (p + 0x10) =
 				    (float) ((r & 0x3f) + 0xc0);
-				r = fcn_0064d3f8();
+				r = rand();
 				{
 					unsigned char fb;
 					int nnow;

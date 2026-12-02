@@ -16,8 +16,8 @@ typedef struct {
 int __cdecl ai_SelectBestMethod(int a, int b, int c, AI_METHOD_OUT* a4, AI_METHOD_OUT* a5);
 int* __cdecl gm_GetStatRecord(AI_STAT_RECORD* out, int id);
 int __cdecl he_StartHandlungSearch(int a, ...);
-int __cdecl fcn_0042e410(unsigned short a);
-int __cdecl fcn_004fbd20(int a);
+int __cdecl gm_RandomMod(unsigned short a);
+int __cdecl gm_GetCitySkillAverage(int a);
 int __cdecl gm_CheckPrivilege(int a, char* obj, int* frame);
 extern float g_662a94; extern float flt_0_0; extern float g_66413c;
 int __cdecl gm_QueryEntities(int a, int b, int c, int d);
@@ -101,8 +101,8 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 	if (r != 0) {
 		return 0;
 	}
-	w1 = fcn_0042e410(5);
-	w2 = fcn_0042e410(5);
+	w1 = gm_RandomMod(5);
+	w2 = gm_RandomMod(5);
 	idx1 = (int) w1;
 	idx2 = (int) w2;
 	loop = 0;
@@ -123,7 +123,7 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 			maxIdx = (int) pct;
 		}
 		marks[loop] = 1;
-		extra.values[loop] = fcn_004fbd20(loop) & 0xff;
+		extra.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
 		if (extra.values[loop] == 0) {
 			extra.values[loop] = 0xfc;
 		}
@@ -156,7 +156,7 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 	i = marks[idx2] + marks[idx1];
 	if (i != 0) {
 		if (i == 2) {
-			r = fcn_0042e410(2) == 0;
+			r = gm_RandomMod(2) == 0;
 		} else {
 			r = marks[idx1] == 0;
 		}

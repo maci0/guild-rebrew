@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 char str_d3_io_a_AGIMaterialBuffer[] = "d3_io_a:AGIMaterialBuffer";
 
-char* __cdecl fcn_0064f026(char* s, const char* delim);
+char* __cdecl strtok(char* s, const char* delim);
 int __cdecl atoi(const char* s);
 void* __cdecl m_alloc(int size, char* tag);
 
@@ -12,7 +12,7 @@ void __cdecl d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 {
 	int n;
 
-	n = atoi(fcn_0064f026(0, " "));
+	n = atoi(strtok(0, " "));
 	*(int*) (s + 0xc) = n;
 	*(int*) (s + 8) = 0;
 	if (n > 0) {

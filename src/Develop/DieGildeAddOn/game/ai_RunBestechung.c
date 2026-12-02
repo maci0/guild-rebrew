@@ -4,7 +4,7 @@ extern float flt_6;
 extern float flt_6;
 extern float flt_4;
 extern float flt_4;
-/* Owned (both targets) by src/GOLDTL.fcn_005b24b0.c. */
+/* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;
 
 void* __cdecl gm_LookupEntityRecordById(int);

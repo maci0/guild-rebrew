@@ -22,8 +22,8 @@ char* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 int __cdecl gm_CompareGameTime(char* a, char* b);
 void __cdecl gm_AddTime(int* r, int a, int b, int c);
 float __cdecl gm_GetEntitySkill(char* e, int i);
-float __cdecl fcn_0042e450(void);
-int __cdecl fcn_0042e410(int n);
+float __cdecl gm_RandomFloat01(void);
+int __cdecl gm_RandomMod(int n);
 void __cdecl cm_RequestLinkEvidence(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00557460 */
@@ -150,7 +150,7 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 			*(int*) (dlg + 0xc0) = *(int*) (dlg + 0xc0) + 1;
 		} else {
 			*(int*) (dlg + 0xc0) +=
-			    (fcn_0042e450() * 0.5f < f);
+			    (gm_RandomFloat01() * 0.5f < f);
 		}
 		if (*(int*) (dlg + 0xc0) > 2) {
 			*(int*) (dlg + 0xbc) = 0;
@@ -213,8 +213,8 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 			found[0] = -1;
 			found[1] = -1;
 			found[2] = -1;
-			idx = (unsigned short) fcn_0042e410(0x200);
-			step = gm_RandomSearchSteps[fcn_0042e410(8) & 0xffff];
+			idx = (unsigned short) gm_RandomMod(0x200);
+			step = gm_RandomSearchSteps[gm_RandomMod(8) & 0xffff];
 			tries = 0x200;
 			i = 0;
 			do {
@@ -286,15 +286,15 @@ fail:
 			f = gm_GetEntitySkill(gm_EntitySlotTable
 			    + *(unsigned short*) (hit + 0x27) * 0x21c, 2);
 			*(int*) (dlg + 0xc0) = *(int*) (dlg + 0xc0)
-			    + (fcn_0042e450() * 0.66f < f);
+			    + (gm_RandomFloat01() * 0.66f < f);
 			k--;
 		} while (k != 0);
 		if (*(int*) (dlg + 0xc0) != 0) {
 			found[0] = -1;
 			found[1] = -1;
 			found[2] = -1;
-			idx = (unsigned short) fcn_0042e410(0x200);
-			step = gm_RandomSearchSteps[fcn_0042e410(8) & 0xffff];
+			idx = (unsigned short) gm_RandomMod(0x200);
+			step = gm_RandomSearchSteps[gm_RandomMod(8) & 0xffff];
 			tries = 0x200;
 			i = 0;
 			do {

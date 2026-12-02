@@ -3,9 +3,9 @@ extern unsigned char gm_PlayerCount;
 extern unsigned int nt_LocalShardIndex;
 extern unsigned int main_PlayerTurnIndex;
 
-int __cdecl fcn_0047d220(char* a);
+int __cdecl gm_IsNpcEntityState(char* a);
 
-/* Wall: the reference keeps p in ecx across the fcn_0047d220 call and reads
+/* Wall: the reference keeps p in ecx across the gm_IsNpcEntityState call and reads
  * [ecx+4] after it; no conforming C compiler may assume a call preserves ecx,
  * so the first block cannot be reproduced from C. The body matches the guard,
  * the modulo gates and both comparisons. The 96-byte extent also includes the
@@ -17,7 +17,7 @@ int __cdecl ai_IsEntityTurnActive(char* entity)
 	int turn_slice;
 	unsigned int seed;
 
-	if (fcn_0047d220(entity) == 0) {
+	if (gm_IsNpcEntityState(entity) == 0) {
 		return 0;
 	}
 	if (gm_PlayerCount != 0) {

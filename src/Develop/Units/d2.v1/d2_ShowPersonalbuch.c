@@ -27,8 +27,8 @@ extern int d2_DialogButtonAction;
  * Transcribed: the opening block through the 12-row reset, the selection
  * population loop, the dialog message loop with its per-element updates, the
  * row/row2 comparison and teardown. The chkstk allocation is 0x1a4c like the
- * native body (no spill slots), and the epilogue matches: fcn_00534f30 runs,
- * then "add esp,0x1a60" / tail call to fcn_00532ef0. */
+ * native body (no spill slots), and the epilogue matches: d3_CloseBookPagerDialog runs,
+ * then "add esp,0x1a60" / tail call to d3_EndCameraAndUiMode. */
 
 
 typedef struct {
@@ -139,19 +139,19 @@ void __cdecl cm_SendLogAction(int);
 void __cdecl cm_SendTraceEnd(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl fcn_004727a0(int, int);
+int __cdecl d2_SetForm(int, int);
 void __cdecl fcn_00519190(int, ...);
-int __cdecl fcn_0051af00(char*, int, ...);
+int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl gm_CalcBuildingRoundBalance(int, int, void*);
-int __cdecl fcn_004693b0(void);
+int __cdecl d2_CreateRadioGroup(void);
 void __cdecl d2_AddToRadioGroup(int, int);
 void __cdecl d2_SelectRadioGroup(int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
 void __cdecl d2_UpdateGauge(int, int, int);
 void __cdecl d2_PopulateBookActionGauge(int, int, int, int);
-void __cdecl fcn_00473a90(int, int);
+void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(int, int);
 int __cdecl fcn_004c53b0(void);
 int __cdecl gm_CollectBuildingObjectSlots(int, void*);
@@ -160,11 +160,10 @@ int __cdecl gm_ConvertUnitsToAmount(int, char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 float __cdecl gm_GetTypeWageBase(unsigned char*, int, int, int);
 int __cdecl gm_CheckEntityStock(int, int);
-int __cdecl fcn_0051af00(char*, int, ...);
+int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl fcn_005462a0(void);
-int __cdecl fcn_00505370(void*);
-char* __cdecl fcn_0064d228(void);
+int __cdecl he_fn_Handlung(void);
+int __cdecl gm_CheckEntityType(void*);
 int __cdecl fcn_0064d228_b(void);
 int __cdecl d3_CloseBookPagerDialog(int);
 int __cdecl fcn_00532510(void);
@@ -290,12 +289,12 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 				break;
 		}
 		e = *(char**) p;
-		fcn_004727a0((int) e, 3);
+		d2_SetForm((int) e, 3);
 		f.rows[f.v10].a58 = (int) e;
 		d2_CreateGauge((void*) ((k % 2) * f.v44 + 0x28), y * f.v2c + 0x11,
 			(int) &f.rows[f.v10]);
 		if (f.v10 == 0 && f.v40 == -1) {
-			f.v40 = fcn_004693b0();
+			f.v40 = d2_CreateRadioGroup();
 			if (f.sel.a0c != -1) {
 				d2_AddToRadioGroup(f.v40, f.sel.a0c);
 			} else {
@@ -309,7 +308,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	d2_SelectRadioGroup(f.v40, -1);
 	f.v30 = f.v10;
 	d2_InitWorkerOverlaySlots(f.book, a1);
-	fcn_00473a90(0, 0);
+	d2_SetOverlayAnimation(0, 0);
 
 	while (main_RunFrameLoop((int) d2_ShowPersonalbuch, 0x677c7)) {
 		if (G(0x14ce8e0) != 0 && d2_CanCloseWindowDuringTutorial() == 1)
@@ -334,7 +333,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			}
 		}
 L6901:
-		fcn_004727a0(G(f.book + 0x228), 4);
+		d2_SetForm(G(f.book + 0x228), 4);
 		gm_CalcBuildingRoundBalance((int) a1, *(unsigned short*) 0x774970, f.rec2);
 		io_AppendText((char*) (0x1a2c), G(f.rec2 + 0xc));
 		f.v2c = (int) gm_FindBuildingOwner(a1);
@@ -364,7 +363,7 @@ L69b6:
 			goto L6fa2;
 		if (G(0x67d370) == f.sel.a0c && f.sel.a0c != -1) {
 			for (i = 0; i < 3; i++) {
-				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
 			}
 			f.v28 = -1;
@@ -376,12 +375,12 @@ L69b6:
 				e = (char*) gm_GetHireWage(
 					(char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + 0x7f4ca0),
 					*a1, 0, (char*) -1);
-				e = fcn_0064d228();
-				fcn_004727a0(f.sel.a58, 2);
+				e = _ftol();
+				d2_SetForm(f.sel.a58, 2);
 				f.v48 = d2_GetWindowListItem(f.sel.a58, 2,
 					io_AppendText((char*) (0x1a22), (int) e, f.row[0x223] + 0x130));
 			} else if (t == 1) {
-				fcn_004727a0(f.sel.a58, 2);
+				d2_SetForm(f.sel.a58, 2);
 				io_AppendText((char*) (0x6811b0));
 				f.v34 = d2_GetWindowListItem(f.sel.a58, 2,
 					io_AppendText((char*) (0x1a21), *(unsigned short*) f.sel.a08));
@@ -441,7 +440,7 @@ L6cb7:
 				do {
 					if (*(char*) (t + 0xac) == 0)
 						goto L6e44;
-					t = fcn_005462a0();
+					t = he_fn_Handlung();
 				} while (t != 0);
 			}
 			memset(&f.msg, 0, 0xf8);
@@ -454,17 +453,17 @@ L6cb7:
 			f.msg.f2c = G(0x7f4c04);
 			f.msg.f30 = G(0x7f4c08);
 			f.msg.w34 = *(short*) 0x7f4c0c;
-			if (fcn_00505370((int) a1) != 0)
+			if (gm_CheckEntityType((int) a1) != 0)
 				f.msg.f5c[1] = -1;
 			else
 				f.msg.f5c[1] = G(G(0x7746cc) + 8);
 			*(char*) &f.msg.f58 = 0;
 			cm_SendCopyEntityData(&f.msg);
-			fcn_0051af00(f.txt800, 0x1939, f.row[0x223] + 0x130);
+			io_FormatTextBuffer(f.txt800, 0x1939, f.row[0x223] + 0x130);
 			d2_ShowModalMessageBox(f.txt800, 0);
 L6e44:
 			for (i = 0; i < 3; i++) {
-				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
 			}
 			f.sel.a20 = 2;
@@ -475,7 +474,7 @@ L6e44:
 		if (d2_ShowModalMessageBox(*(char**) 0x14abbf8, 1) == 0)
 			goto L6fa2;
 		for (i = 0; i < 3; i++) {
-			fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+			d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 			io_AppendText((char*) (0x6811b0));
 		}
 		memset(&f.msg, 0, 0xf8);
@@ -490,7 +489,7 @@ L6e44:
 		f.msg.f58 = G(f.sel.a08 + 4);
 		cm_SendCopyEntityData(&f.msg);
 		for (i = 0; i < 3; i++) {
-			fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+			d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 			io_AppendText((char*) (0x6811b0));
 		}
 		f.v18 = -1;
@@ -557,7 +556,7 @@ L6fa2:
 			f.v20 = -1;
 			f.v34 = -1;
 			for (i = 0; i < 3; i++) {
-				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
 			}
 		}
@@ -567,7 +566,7 @@ L6fa2:
 			if (G(0x67d370) != f.rows[k].a0c)
 				continue;
 			for (i = 0; i < 3; i++) {
-				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
 			}
 			f.v28 = -1;
@@ -579,12 +578,12 @@ L6fa2:
 				gm_GetHireWage(
 					(char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + 0x7f4ca0),
 					*a1, -1, 1);
-				e = fcn_0064d228();
-				fcn_004727a0(f.rows[k].a58, 2);
+				e = _ftol();
+				d2_SetForm(f.rows[k].a58, 2);
 				f.v28 = d2_GetWindowListItem(f.rows[k].a58, 2,
 					io_AppendText((char*) (0x1a22), (int) e, (unsigned char) f.row[0x230] + 0x20d));
 			} else if (f.rows[k].a20 == 1) {
-				fcn_004727a0(f.rows[k].a58, 2);
+				d2_SetForm(f.rows[k].a58, 2);
 				io_AppendText((char*) (0x6811b0));
 				f.v1c = d2_GetWindowListItem(f.rows[k].a58, 2,
 					io_AppendText((char*) (0x1a21), *(unsigned short*) f.rows[k].a08));
@@ -610,7 +609,7 @@ L6fa2:
 				f.msg.f30 = G(0x7f4c08);
 				f.msg.w34 = *(short*) 0x7f4c0c;
 				f.msg.f5c[f.v18] = 1;
-				if (fcn_00505370((int) a1) != 0)
+				if (gm_CheckEntityType((int) a1) != 0)
 					f.msg.f8c = -1;
 				else
 					f.msg.f8c = G(G(0x7746cc) + 8);
@@ -620,7 +619,7 @@ L6fa2:
 			}
 			f.v18 = -1;
 			for (i = 0; i < 3; i++) {
-				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
 			}
 			d2_DispatchTutorialInput(0x22, 0, 0, 0);
@@ -629,7 +628,7 @@ L6fa2:
 			if (d2_ShowModalMessageBox(*(char**) 0x14abbf8, 1) == 0)
 				goto L77c4;
 			for (i = 0; i < 3; i++) {
-				fcn_004727a0(G(f.book + 0x228 + i * 4), 2);
+				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
 				io_AppendText((char*) (0x6811b0));
 			}
 			memset(&f.msg, 0, 0xf8);
@@ -647,10 +646,10 @@ L6fa2:
 		} else if (c == f.v20 && f.v18 != -1) {
 			e = (char*) f.rows[f.v18].a08;
 			if (G(e + 0x184) != 0 && G(e + 0x184) + 0x2c != G(a1 + 1)) {
-				fcn_0051af00(f.txt124c, 0x42c4, *(unsigned short*) e);
+				io_FormatTextBuffer(f.txt124c, 0x42c4, *(unsigned short*) e);
 				d2_ShowModalMessageBox(f.txt124c, 4);
 			} else if (G(0x774800) == 0 && G(e + 0x174) < 4) {
-				fcn_0051af00(f.txt164c, 0x1a27, 4);
+				io_FormatTextBuffer(f.txt164c, 0x1a27, 4);
 				d2_ShowModalMessageBox(f.txt164c, 4);
 			} else {
 				t = (int) (gm_GetTypeWageBase(
@@ -659,11 +658,11 @@ L6fa2:
 				x = (int) (gm_GetTypeWageBase((unsigned char*) e, *a1, -1, 0) *
 					((double) *(int*) (a1 + 0x3d) * 0.01));
 				if (*(char*) (e + 9)) {
-					fcn_0051af00(f.txt9fc, 0x1a29,
+					io_FormatTextBuffer(f.txt9fc, 0x1a29,
 						*(unsigned short*) e,
 						(unsigned char) f.row[0x22f] + 0x230);
 				} else {
-					fcn_0051af00(f.txt9fc, 0x1a28,
+					io_FormatTextBuffer(f.txt9fc, 0x1a28,
 						*(unsigned short*) e,
 						(unsigned char) f.row[0x22f] + 0x20d);
 				}
@@ -682,7 +681,7 @@ L6fa2:
 				cm_SendCopyEntityData(&f.msg);
 				p = f.book + 0x228;
 				for (i = 0; i < 3; i++) {
-					fcn_004727a0(G(p), 2);
+					d2_SetForm(G(p), 2);
 					io_AppendText((char*) (0x6811b0));
 					p += 4;
 				}

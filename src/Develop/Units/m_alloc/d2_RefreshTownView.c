@@ -82,10 +82,9 @@ char* __cdecl gm_FindPublicTreasury(int);
 int __cdecl gm_SumContainerCredits(int);
 int __cdecl gm_QueryEntitySum(int, int);
 int __cdecl gm_AmountToUnits(int, int);
-int __cdecl fcn_0051af00(char*, int, ...);
+int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_FindResourceByName(const char*);
 int __cdecl d2_SetForm(int, int);
-void __cdecl fcn_0066080a(char*);
 
 /* Element record field: 0x2f4-byte stride behind the g_1015ea0 pointer. */
 #define ELEM(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)])
@@ -346,7 +345,7 @@ hidden:
 	} else {
 		if (g_6a2580 == -1) {
 			strcpy(fr.name, (char*) (0x868060 + gm_ActiveTownIndex * 0x2f4));
-			fcn_0066080a(fr.name);
+			strupr(fr.name);
 			sprintf(fr.buf, (char*) 0x6a2e38, fr.name);
 			id = d2_FindResourceByName(fr.buf);
 			if (id != -1) {
@@ -391,7 +390,7 @@ hidden:
 	if (g_6a25a4 != -1) {
 		if (val != 0) {
 			fr.tmp = gm_AmountToUnits(val, si);
-			fcn_0051af00(fr.text, (int) 0x6a2e48,
+			io_FormatTextBuffer(fr.text, (int) 0x6a2e48,
 				     (int) (double) fr.tmp, si);
 			d2_SetLabelText(g_6a25a4, fr.text);
 		} else {

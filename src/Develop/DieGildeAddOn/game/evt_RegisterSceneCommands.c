@@ -50,7 +50,7 @@ int __cdecl SelectAllTextureSets(char** args, char* pflag);
 #if defined(REBREW_GOLD)
 int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
 
-/* 62 straight-line fcn_0042b5b0 calls: name string, handler address, then the
+/* 62 straight-line evt_ImportCommand calls: name string, handler address, then the
  * argument list. DATA TODO: the name strings
  * (0x5f2cc0..0x5f30f8) and handlers (0x40d680..0x40f8f0) are raw addresses. */
 /* ADDRESS: GOLD 0x0040f960 */

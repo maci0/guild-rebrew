@@ -10,7 +10,7 @@ void __cdecl d3sm_Build(void*, int);
 void* __cdecl d3sm_Create(int, int, int);
 void __cdecl d3_ClearObjectOverlayCoords(char*);
 void __cdecl d3_VisitSceneNodes(char*, int, int, void*);
-void __cdecl fcn_0043a6f0(int, int, int);
+void __cdecl d3_SetFogParameters(int, int, int);
 #define I32(p) (*(int*)(p))
 #define U32(p) (*(unsigned int*)(p))
 #define U8(p) (*(unsigned char*)(p))
@@ -200,7 +200,7 @@ char __cdecl d3_SelectSceneContext(int index, char force)
         }
         I32(0xfc2dc8) = I32(0xfc2de0);
         I32(0xfc2dcc) = 0;
-        fcn_0043a6f0(I32(next + 0xd8), I32(next + 0xdc), I32(next + 0xd4));
+        d3_SetFogParameters(I32(next + 0xd8), I32(next + 0xdc), I32(next + 0xd4));
     } else if (force) {
         return 1;
     }

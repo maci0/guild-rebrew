@@ -1,5 +1,5 @@
 
-// fcn_00476b00 — for table: if(*p) fcn_00476890(*p, [0x6ed924]).
+// d2_DrawAllSprites — for table: if(*p) d2_DrawAnimatedSprite(*p, [0x6ed924]).
 
 int __cdecl d2_DrawAnimatedSprite(int, int);
 

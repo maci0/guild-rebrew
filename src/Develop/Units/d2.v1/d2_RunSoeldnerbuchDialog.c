@@ -5,10 +5,10 @@
  * (3794 bytes), chkstk frame 0x110c, no frame pointer, saved registers
  * ebx/ebp/esi/edi.  Native order:
  *
- * 1. Building record and book window (fcn_00534c40 / fcn_005350d0), id
- *    buffers through fcn_00517c00, header labels and the four slot buttons.
+ * 1. Building record and book window (d2_OpenJournalBook / d2_UpdatePagedPanel), id
+ *    buffers through gm_FormatEntityTitleAndName, header labels and the four slot buttons.
  * 2. Twelve 0x5c-byte row records laid out over three pages, four rows per
- *    page; each row carries a radio button (fcn_004693b0 / fcn_00469470), a
+ *    page; each row carries a radio button (d2_CreateRadioGroup / d2_AddToRadioGroup), a
  *    d2 icon, a label and a value control.
  * 3. Dialog loop: broadcast gating, per-row packet builds (types 6, 0x31,
  *    0x32), row refresh from the entity table at 0x7f4ca0 (0x21c-byte
@@ -130,15 +130,15 @@ int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl fcn_0051af00(char*, char*, ...);
+int __cdecl io_FormatTextBuffer(char*, char*, ...);
 int __cdecl gm_GetEntityRelation(int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
-int __cdecl fcn_004693b0(int, int);
+int __cdecl d2_CreateRadioGroup(int, int);
 void __cdecl d2_AddToRadioGroup(int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d3_CloseBookPagerDialog(char*);
 void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl fcn_00505370(char*);
+int __cdecl gm_CheckEntityType(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x005b7880 */
 /* ADDRESS: GOLDDE 0x0059a080 */
@@ -223,7 +223,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		f.rows[i].icon = d2_AddElementToWindow(f.tv, f.rows[i].y, 0x5db,
 		                              *(int*) 0x772514);
 		if (i == 0) {
-			f.hRadio = fcn_004693b0(1, f.rows[i].icon);
+			f.hRadio = d2_CreateRadioGroup(1, f.rows[i].icon);
 		} else {
 			d2_AddToRadioGroup(f.hRadio, f.rows[i].icon);
 		}
@@ -521,7 +521,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				f.msg.f2c = *(int*) 0x7f4c04;
 				f.msg.w34 = *(short*) 0x7f4c0c;
 				f.msg.f5c[f.hA] = 1;
-				if (fcn_00505370((char*) building) != 0) {
+				if (gm_CheckEntityType((char*) building) != 0) {
 					f.msg.f8c = -1;
 				} else {
 					f.msg.f8c = *(int*) (*(int*) 0x7746cc
@@ -565,7 +565,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		if (*(int*) 0x67d370 == f.hD && f.hA != -1) {
 			p = (char*) f.rows[f.hA].obj;
 			if (*(int*) (p + 0x174) < 4) {
-				fcn_0051af00(f.text, (char*) 0x1a27, 4);
+				io_FormatTextBuffer(f.text, (char*) 0x1a27, 4);
 				d2_ShowModalMessageBox(f.text, 0);
 			} else {
 				memset(&f.msg, 0, 0xf8);

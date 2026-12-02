@@ -19,7 +19,7 @@ typedef void(__cdecl* CutsceneUiCallback)(char*, int, char*, int);
 
 int __cdecl d3_FindFreeSceneContext(void);
 void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 #include "Develop/Units/d3/client_scene_loader.h"
 void __cdecl d3_SetFloorDetailLevel(char*, int, int);
 void __cdecl d2_ClearSurface(int);
@@ -45,7 +45,7 @@ void __cdecl cut_StartSceneCutscene(char* sceneName)
 
 		s = d3_FindFreeSceneContext();
 		d3_SelectSceneContext(s, 0);
-		fcn_0064d41a(buf, "scenes/*%s", sceneName);
+		sprintf(buf, "scenes/*%s", sceneName);
 		d3_LoadScene(buf, 0, 0);
 		d3_SelectSceneContext(0, 1);
 		d3_SelectSceneContext(s, 0);

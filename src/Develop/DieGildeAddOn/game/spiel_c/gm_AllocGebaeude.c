@@ -35,7 +35,6 @@ char* __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl hp_AddProdSetting(char*);
 char* __cdecl m_alloc(int, char*);
 int __cdecl gm_RandomMod(unsigned short);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 
 #pragma pack(push, 1)
@@ -100,7 +99,7 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	{
 	char buf[0x100];
 	char msg[0x200];
-	fcn_0064d41a(buf, s_699858, gm_NextEntityId, (int) type);
+	sprintf(buf, s_699858, gm_NextEntityId, (int) type);
 	*(int*) (geb + 1) = gm_NextEntityId;
 	gm_NextEntityId = gm_NextEntityId + 1;
 	*(unsigned short*) (geb + 0x25) = owner;
@@ -176,7 +175,7 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		if (strlen(tmp) < 0x20) {
 			strcpy(names[n++], tmp);
 		} else {
-			fcn_0064d41a(msg, s_69983c, tmp);
+			sprintf(msg, s_69983c, tmp);
 		}
 	}
 	}

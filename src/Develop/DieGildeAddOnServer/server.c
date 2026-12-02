@@ -243,7 +243,6 @@ extern char g_68d960[];
 extern char* g_14a6554;
 
 char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl srv_FormatStatFamily(char* x, char* out);
 #endif
 
@@ -1920,9 +1919,9 @@ void __cdecl srv_FormatStatFamily(char* x, char* out)
 	for (i = 0; i < 8; i++, p++) {
 		e = gm_LookupEntityRecordById(*p);
 		if (e != 0)
-			fcn_0064d41a(buf, g_68d960, *(int*) (e + 4), e + 0x30);
+			sprintf(buf, g_68d960, *(int*) (e + 4), e + 0x30);
 		else
-			fcn_0064d41a(buf, g_68d960, -1, g_14a6554);
+			sprintf(buf, g_68d960, -1, g_14a6554);
 		strcat(out, buf);
 	}
 }

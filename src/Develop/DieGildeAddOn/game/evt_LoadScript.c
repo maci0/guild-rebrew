@@ -37,7 +37,6 @@ extern int g_6791cc;
 extern char g_6790c8[];
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl fcn_0064d41a(char *, char *, ...);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
 char *__cdecl m_alloc(int, char *);
@@ -58,7 +57,7 @@ Script *__cdecl evt_LoadScript(char *name)
 
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f == 0) {
-		fcn_0064d41a(msg, "evt_LoadScript: Could not open t_vfs_file: %s!", name);
+		sprintf(msg, "evt_LoadScript: Could not open t_vfs_file: %s!", name);
 		ReportClientMessage(msg);
 		return 0;
 	}
@@ -68,7 +67,7 @@ Script *__cdecl evt_LoadScript(char *name)
 		}
 	}
 	if (i >= 0x80) {
-		fcn_0064d41a(msg, "evt_LoadScript: Could not load script %s, because too many scripts are currently in memory!", name);
+		sprintf(msg, "evt_LoadScript: Could not load script %s, because too many scripts are currently in memory!", name);
 		CloseVfsStream(f);
 		return 0;
 	}

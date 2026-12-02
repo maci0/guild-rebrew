@@ -5,7 +5,6 @@ extern char g_6a9ac4[];
 
 char* __cdecl strcpy(char*, const char*);
 #pragma intrinsic(strcpy)
-int __cdecl fcn_0064d41a(char*, const char*, ...);
 int __cdecl txt_FindEntryIndex(char*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -22,7 +21,7 @@ int __cdecl d2_ShowContactTooltip(char* name)
 
 	strcpy(base, name);
 	_strupr(base);
-	fcn_0064d41a(path, g_6a9ae8, base);
+	sprintf(path, g_6a9ae8, base);
 	idx = txt_FindEntryIndex(path);
 	if (idx == -1) {
 		return -1;

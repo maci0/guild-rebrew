@@ -1,4 +1,4 @@
-/* fcn_004d85c0 — tail-call the handler with the record's field. */
+/* gm_CancelEntityActionQueue — tail-call the handler with the record's field. */
 
 void* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"

@@ -12,14 +12,14 @@ void __cdecl d2_SetOverlayAnimation(int a, int b);
 void __cdecl ResetDisplayCounters(void);
 void __cdecl io_ClearInputState(void);
 void __cdecl d2_SetMouseTooltip(char* text);
-extern void __cdecl fcn_0052e360(char *);
+extern void __cdecl d2_ShowStatusBanner(char *);
 /* ADDRESS: GOLD 0x00520f50 */
-void __cdecl fcn_00520f50(void)
+void __cdecl d2_ResetScreenInputState(void)
 {
     d2_SetOverlayAnimation(0, 0);
     ResetDisplayCounters();
     io_ClearInputState();
-    fcn_0052e360((char *)0x631090);
+    d2_ShowStatusBanner((char *)0x631090);
     d2_SetMouseTooltip((char *)0x631090);
     g_5f3240 = 1;
     g_6310b0 = 0;

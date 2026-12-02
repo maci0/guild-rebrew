@@ -8,7 +8,7 @@ extern char g_662c38[];
 extern int ai_FeudTargetEntity;
 
 unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, void*, int);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int __cdecl amt_GetRoleLevel(int);
 

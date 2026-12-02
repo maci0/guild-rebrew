@@ -1,5 +1,5 @@
 /* The game's main window procedure (registered as lpfnWndProc by
- * fcn_00539090).  stdcall, four args; the switch table at 0x538454/0x538464
+ * main_CreateWindow).  stdcall, four args; the switch table at 0x538454/0x538464
  * is compiler-generated from the case labels below. */
 
 #include <windows.h>

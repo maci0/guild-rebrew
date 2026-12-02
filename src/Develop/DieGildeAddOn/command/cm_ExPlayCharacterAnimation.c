@@ -1,5 +1,5 @@
 extern char g_68b0d8[];
-int __cdecl fcn_0064d41a(char *, const char *, int);
+int __cdecl sprintf(char *, const char *, int);
 int __cdecl ch_FindCharacterByName(char *);
 int __cdecl ch_QueuePlayAnimation(int, char *, int);
 
@@ -10,7 +10,7 @@ int __cdecl cm_ExPlayCharacterAnimation(void *s, char *out)
     char buf[0x80];
     int r;
 
-    fcn_0064d41a(buf, (int) &g_68b0d8, *(int *)((char *)s + 0x10));
+    sprintf(buf, (int) &g_68b0d8, *(int *)((char *)s + 0x10));
     r = ch_FindCharacterByName(buf);
     if (r == 0) return 2;
     ch_QueuePlayAnimation(r, (char *)s + 0x14, ((unsigned char *)s)[0x44]);

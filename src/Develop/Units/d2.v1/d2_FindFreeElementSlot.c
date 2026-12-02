@@ -3,7 +3,7 @@
 extern char* g_f8f080;
 
 #if defined(REBREW_GOLD)
-/* GOLD twin of GOLDTL fcn_00465920: 0x2ff slots of 0x2ec bytes here,
+/* GOLD twin of GOLDTL d2_FindFreeElementSlot: 0x2ff slots of 0x2ec bytes here,
  * 0x3ff slots of 0x2f4 bytes in GOLDTL. */
 /* ADDRESS: GOLD 0x00468850 */
 int __cdecl d2_FindFreeElementSlot(void)

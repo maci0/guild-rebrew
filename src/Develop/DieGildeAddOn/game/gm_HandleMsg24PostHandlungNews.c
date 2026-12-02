@@ -7,8 +7,8 @@ void* __cdecl gm_LookupEntityRecordById(int);
 void* __cdecl he_StartHandlungSearch(int, int, int);
 void* __cdecl he_fn_Handlung(void);
 void __cdecl fcn_005015e0(void*, void*, void*, int);
-int __cdecl fcn_00505370(char*);
-unsigned short __cdecl fcn_0042e410(int);
+int __cdecl gm_CheckEntityType(char*);
+unsigned short __cdecl gm_RandomMod(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 
@@ -51,8 +51,8 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 		if (obj != 0 && *(int*) (obj + 0xa) == *(unsigned short*) e) {
 			fcn_005015e0(&v848, 0, 0, *(int*) (it + 0xb4));
 			fcn_005015e0(&v84c, 0, 0, *(int*) (it + 0xb0));
-			if ((v848 != 0 && fcn_00505370((char*) v848) != 0)
-			    || (v84c != 0 && fcn_00505370((char*) v84c) != 0)) {
+			if ((v848 != 0 && gm_CheckEntityType((char*) v848) != 0)
+			    || (v84c != 0 && gm_CheckEntityType((char*) v84c) != 0)) {
 				if ((*(char*) v84c == 0x47)
 				    || *(char*) v848 == 0x47) {
 					cand[n] = it;
@@ -66,7 +66,7 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 	if (n == 0) {
 		return 0x400;
 	}
-	r = (int) fcn_0042e410(n) & 0xffff;
+	r = (int) gm_RandomMod(n) & 0xffff;
 	obj = cand[r];
 	resolvedObject = ids[r];
 	fcn_005015e0(&v84c, 0, 0, *(int*) (obj + 0xb0));

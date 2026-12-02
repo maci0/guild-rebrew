@@ -5,7 +5,6 @@ extern char g_6b25b0[];
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 void __cdecl evt_CallScriptFunction(char* o, int n, ...);
-char* __cdecl fcn_0064f026(char* s, char* delim);
 int __cdecl _isctype(int c, int mask);
 int __cdecl atoi(char* s);
 
@@ -32,7 +31,7 @@ void __cdecl evt_RunScriptLine(char* o, char* line)
 	*(unsigned short*) delim = *(const unsigned short*) &g_677c94;
 	count = 0;
 	strcpy(buf, line);
-	p = fcn_0064f026(buf, delim);
+	p = strtok(buf, delim);
 	if (p != 0) {
 		q = tokens;
 		do {
@@ -44,7 +43,7 @@ void __cdecl evt_RunScriptLine(char* o, char* line)
 				c = *s++;
 				*d++ = c;
 			} while (c != 0);
-			p = fcn_0064f026(0, delim);
+			p = strtok(0, delim);
 		} while (p != 0);
 	}
 	for (i = 0; i < count; i++) {

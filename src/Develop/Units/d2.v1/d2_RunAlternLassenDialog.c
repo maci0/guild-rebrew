@@ -15,31 +15,31 @@ extern unsigned int dword_7e46ac;
 extern int dword_774654;
 extern int dword_772514;
 
-extern int __cdecl sub_5cd440(char*, int, int, void*);
-extern void __cdecl sub_52a0c0(int, char);
-extern int __cdecl sub_470820(int, int, char*);
-extern void __cdecl sub_473a90(int, int);
-extern void __cdecl sub_471b60(int);
-extern void __cdecl sub_4727a0(int, int);
-extern void __cdecl sub_5340f0(int);
-extern int __cdecl sub_519190(int, ...);
-extern int __cdecl sub_472250(int, int, int);
-extern int __cdecl sub_525f60(int, int);
-extern int __cdecl sub_526120(char*, int);
+extern int __cdecl d2_OpenTargetPicker(char*, int, int, void*);
+extern void __cdecl d2_InitPlayerBar(int, char);
+extern int __cdecl d2_LoadForm(int, int, char*);
+extern void __cdecl d2_SetOverlayAnimation(int, int);
+extern void __cdecl d2_CenterDialogWindows(int);
+extern void __cdecl d2_SetForm(int, int);
+extern void __cdecl d2_InitWindowBounds(int);
+extern int __cdecl io_AppendText(int, ...);
+extern int __cdecl d2_GetWindowListItem(int, int, int);
+extern int __cdecl d2_CheckActionBlocker(int, int);
+extern int __cdecl d2_ShowModalMessageBox(char*, int);
 struct f8_s {
     int mask;
     int b;
 };
 
-extern int __cdecl sub_4a5e60(unsigned short*, int, struct f8_s, int, float, int*);
-extern int __cdecl sub_4c5530(char*);
+extern int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, struct f8_s, int, float, int*);
+extern int __cdecl cm_SendCopyEntityData(char*);
 extern int __cdecl sub_4c4450(int);
-extern int __cdecl sub_5373e0(int, int);
-extern int __cdecl sub_51af00(char*, int, ...);
-extern void __cdecl sub_471e30(int);
-extern void __cdecl sub_52a2d0(void);
-extern void __cdecl sub_5305a0(void);
-extern void __cdecl sub_532ef0(void);
+extern int __cdecl main_RunFrameLoop(int, int);
+extern int __cdecl io_FormatTextBuffer(char*, int, ...);
+extern void __cdecl d2_DestroyForm(int);
+extern void __cdecl d2_RestoreHudAfterDialog(void);
+extern void __cdecl sv_ClearObjectSelection(void);
+extern void __cdecl d3_EndCameraAndUiMode(void);
 
 struct entry_s {
     unsigned char data[0x21c];
@@ -75,23 +75,23 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
     query[0] = 1;
     query[1] = 0x400;
     query[4] = 6;
-    hdl = (struct hand_s*) sub_5cd440((char*) query, d2_AlternLassenTitleTextId, 0, 0);
+    hdl = (struct hand_s*) d2_OpenTargetPicker((char*) query, d2_AlternLassenTitleTextId, 0, 0);
     if (hdl == 0) {
-        sub_532ef0();
+        d3_EndCameraAndUiMode();
         return;
     }
-    sub_52a0c0((int) entity, 0);
-    dlg = sub_470820(0, 0, (char*) 0x6a96d8);
-    sub_473a90(0, 0);
-    sub_471b60(dlg);
-    sub_4727a0(dlg, 0);
-    sub_5340f0(dword_772514);
-    sub_4727a0(dlg, 1);
-    sub_519190(0x40a4, 0x40a3, *(unsigned short*) hdl, 4);
-    sub_4727a0(dlg, 2);
-    r = sub_519190(0x40a5);
-    ok = sub_472250(dlg, 2, r);
-    cancel = sub_472250(dlg, 2, r + 1);
+    d2_InitPlayerBar((int) entity, 0);
+    dlg = d2_LoadForm(0, 0, (char*) 0x6a96d8);
+    d2_SetOverlayAnimation(0, 0);
+    d2_CenterDialogWindows(dlg);
+    d2_SetForm(dlg, 0);
+    d2_InitWindowBounds(dword_772514);
+    d2_SetForm(dlg, 1);
+    io_AppendText(0x40a4, 0x40a3, *(unsigned short*) hdl, 4);
+    d2_SetForm(dlg, 2);
+    r = io_AppendText(0x40a5);
+    ok = d2_GetWindowListItem(dlg, 2, r);
+    cancel = d2_GetWindowListItem(dlg, 2, r + 1);
     dword_100f1dc = -1;
     do {
         if (dword_14ce8e0 != 0) {
@@ -100,7 +100,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
             if (dword_67d370 == ok) {
                 denied = 0;
                 found = 0;
-                r = sub_525f60(0x7f4ca0 + word_774970 * 0x21c, 4);
+                r = d2_CheckActionBlocker(0x7f4ca0 + word_774970 * 0x21c, 4);
                 if (r == 0) {
                     denied = 1;
                 }
@@ -116,7 +116,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                 } while ((int) pe < 0x85a228);
                 if (denied == 0) {
                     if (found == 0) {
-                        sub_526120((char*) dword_14b556c, 0);
+                        d2_ShowModalMessageBox((char*) dword_14b556c, 0);
                     } else {
                         memset(msg, 0, sizeof(msg));
                         msg[4] = 0x89;
@@ -139,17 +139,17 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                             selected = -1;
                             f.mask = 0x7b4c4a0;
                             f.b = 0;
-                            sub_4a5e60((unsigned short*) (0x7f4ca0 + word_774970 * 0x21c),
+                            ai_FindEntityInFavorRange((unsigned short*) (0x7f4ca0 + word_774970 * 0x21c),
                                 0, f, 0, 100.0f, &selected);
                             *(int*) (msg + 0x58) = selected;
                         }
-                        r = sub_4c5530(msg);
+                        r = cm_SendCopyEntityData(msg);
                         while (r != -1 && sub_4c4450(r) == 0) {
-                            sub_5373e0(0, 0x20007);
+                            main_RunFrameLoop(0, 0x20007);
                         }
                         dword_7e46ac = 0x677c7;
-                        sub_51af00(text, 0x40a7, *(unsigned short*) found->data);
-                        sub_526120(text, 0);
+                        io_FormatTextBuffer(text, 0x40a7, *(unsigned short*) found->data);
+                        d2_ShowModalMessageBox(text, 0);
                         dword_774654 = 1;
                     }
                 }
@@ -157,9 +157,9 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                 dword_774654 = 1;
             }
         }
-    } while (sub_5373e0((int) d2_RunAlternLassenDialog, 0x677c7) != 0);
-    sub_471e30(dlg);
-    sub_52a2d0();
-    sub_5305a0();
-    sub_532ef0();
+    } while (main_RunFrameLoop((int) d2_RunAlternLassenDialog, 0x677c7) != 0);
+    d2_DestroyForm(dlg);
+    d2_RestoreHudAfterDialog();
+    sv_ClearObjectSelection();
+    d3_EndCameraAndUiMode();
 }

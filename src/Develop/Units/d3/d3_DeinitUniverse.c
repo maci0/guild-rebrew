@@ -5,7 +5,7 @@ extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 extern char g_67a42c[];
 
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 #ifdef REBREW_GOLD
 void __cdecl fcn_00441db0(int);
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void*);
@@ -20,7 +20,7 @@ char __cdecl d3_DeinitUniverse(int flags)
 {
 	char buf[0x100];
 
-	fcn_0064d41a(buf, g_67a42c, g_6b8008, d3_ActiveScene, d3_CurrentContextIndex, g_6b8058, flags);
+	sprintf(buf, g_67a42c, g_6b8008, d3_ActiveScene, d3_CurrentContextIndex, g_6b8058, flags);
 #ifdef REBREW_GOLD
 	if ((flags & 2) != 0 && d3_CurrentFloor != 0) {
 		fcn_00441db0(d3_CurrentFloor);

@@ -5,7 +5,7 @@
 
 #pragma intrinsic(sqrt)
 
-/* Key4 view: fcn_0043a3f0 takes the 4-byte colour key by value. */
+/* Key4 view: d3_ChangeObjectTransparency takes the 4-byte colour key by value. */
 typedef struct {
 	unsigned char b0 : 1;
 	unsigned char b1 : 1;

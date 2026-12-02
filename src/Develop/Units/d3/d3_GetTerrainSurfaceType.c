@@ -4,7 +4,7 @@ extern int* d3_CachedTerrainMap;
 extern int d3_TerrainLayerSurfaceTypes[8];
 extern char d3_TerrainSurfaceNames[15][9];
 
-/* GOLD twin of GOLDTL fcn_0045a2e0: the name strings sit at img + 0x1a64
+/* GOLD twin of GOLDTL d3sm_GetCellMaterial: the name strings sit at img + 0x1a64
  * instead of 0x7e24. */
 
 

@@ -8,7 +8,6 @@ extern char g_678f28[]; /* Finished unloading Samplebank %s ... MemUsed after un
 char* __cdecl sb_FindVoiceBySample(int, int*);
 void __cdecl sb_StopVoice(char*, int);
 void __cdecl m_FreeTracked(void*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
@@ -18,7 +17,7 @@ int __cdecl fcn_0064d41a(char*, char*, ...);
 #define g_14cbae0 ((char*)0x014709e0)
 #define g_678f70 ((char*)0x00623d88)
 #define g_678f28 ((char*)0x00623d40)
-#define fcn_0064d41a sprintf
+#define sprintf sprintf
 #endif
 
 /* ADDRESS: GOLDTL 0x004230e0 */
@@ -65,7 +64,7 @@ found:
 		sb_BankListHead = *(char**) (bank + 0x13c);
 	}
 	name = a0 + 0x32;
-	fcn_0064d41a(g_14cbae0, g_678f70, name, MemUsed);
+	sprintf(g_14cbae0, g_678f70, name, MemUsed);
 	i = 0;
 	if (*(int*) (bank + 0x134) > 0) {
 		do {
@@ -90,7 +89,7 @@ found:
 		} while (i < *(int*) (bank + 0x134));
 	}
 	MemUsed += -0x144 - *(int*) (bank + 0x134) * 0x40;
-	fcn_0064d41a(g_14cbae0, g_678f28, name, MemUsed);
+	sprintf(g_14cbae0, g_678f28, name, MemUsed);
 	m_FreeTracked(bank);
 done: return r;
 }

@@ -53,7 +53,7 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 void __cdecl d2_SetBackgroundTexture(char*, int);
 void __cdecl d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
 void __cdecl d2_SetSlotVisibility(int, int);
@@ -102,7 +102,7 @@ void __cdecl d2_RunTransportDialog(char* b)
 			d2_SetForm(h, 0);
 			d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x73f);
 			slot = (D2_WIN*) &d2_Windows[((Dlg*)d2_Forms)[h].slot];
-			fcn_0064d41a(buf, "ief_Wappen%li", *(int*) (b + 0x65));
+			sprintf(buf, "ief_Wappen%li", *(int*) (b + 0x65));
 			d2_SetBackgroundTexture(buf, slot->pad0);
 			slot->alpha = 0.0f;
 			t0 = *(unsigned int*)&gm_GameTicks;

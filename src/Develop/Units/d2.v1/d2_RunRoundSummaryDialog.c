@@ -27,7 +27,7 @@ int __cdecl io_AppendText(char*, ...);
 char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 int __cdecl main_RunFrameLoop(int, int);
-int __cdecl fcn_00509570(int);
+int __cdecl gm_GetEntityTableEntry(int);
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, int*);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -37,13 +37,13 @@ int __cdecl d2_CreateScrollPerga(void);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl gm_PackGameTime(void*, void*);
-int __cdecl fcn_00503fe0(int, int);
+int __cdecl gm_StartFilteredEntitySearch(int, int);
 int __cdecl fcn_00503e80(void);
-int __cdecl fcn_00504bd0(int);
+int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl gm_CalcBuildingRoundBalance(char*, int, int*);
 int __cdecl he_GetActiveKrediteByLender(int, int, int, int*);
 int __cdecl he_GetActiveKrediteByBorrower(int, char*, int*);
-int __cdecl fcn_0050d2a0(int);
+int __cdecl gm_AccumulateTyped2(int);
 int __cdecl amt_ProcessPrivilegeIncome(unsigned short, int, int*);
 int __cdecl gm_CalcEntityTaxSlots(unsigned short, int*, int);
 void __cdecl d2_ToggleActionPopupBar(int);
@@ -104,7 +104,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		g1f4 = (int) win;
 	}
 
-	sel = (int) fcn_00509570((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
+	sel = (int) gm_GetEntityTableEntry((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 	*(int*) (sel + 0x3c) += *(int*) (k + 0x7f4e44) + *(int*) (k + 0x7f4e40);
 	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (sel + 0x8c));
@@ -204,12 +204,12 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	io_AppendText((char*) (0x2005));
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x68112c));
-	ent = (char*) fcn_00503fe0(1, 6);
+	ent = (char*) gm_StartFilteredEntitySearch(1, 6);
 	while (ent != 0) {
 		if (*(short*) (ent + 0x27) == (short) (((unsigned short)gm_LocalPlayerSlot) & 0xffff) ||
 		    *(short*) (ent + 0x25) == (short) (((unsigned short)gm_LocalPlayerSlot) & 0xffff)) {
 			b = *(unsigned char*) ent;
-			kind = fcn_00504bd0((int) b);
+			kind = gm_GetBuildingTypeCategory((int) b);
 			n = gm_CalcBuildingRoundBalance(ent, (int) (((unsigned short)gm_LocalPlayerSlot) & 0xffff), info);
 			if (n != 0 || (kind != 5 && kind != 6)) {
 				c1fc += *(int*) ((char*) info + 0x44);
@@ -294,7 +294,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	} else if (c1fc < 0) {
 		io_AppendText((char*) (0x204e), c1fc);
 	}
-	n = fcn_0050d2a0((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
+	n = gm_AccumulateTyped2((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
 	io_AppendText((char*) (0x2029), ((n - f1e8) - e1ec) - runningTotal);
 	d2_ToggleActionPopupBar(0xffff);
 	d2_ClearSurface(d2_ScreenSurface);

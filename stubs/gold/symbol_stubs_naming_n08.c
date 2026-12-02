@@ -39,10 +39,7 @@ void __cdecl d2_RunStraftatAccuseDialog(void)
 {
 }
 
-int __cdecl d3_AnimateObjectToTransform(char* a, float b, float c, float d, float e, float f, float g, int h, int i)
-{
-	return 0;
-}
+
 
 int __stdcall dd_EnumDevicesCallback(int a1, int a2, int a3, int a4, int a5, int a6)
 {

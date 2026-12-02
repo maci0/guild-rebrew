@@ -3,7 +3,7 @@
  *
  * Entries 4 and 5 of the 0x7e1fc0 table select the father and mother slot;
  * each of the six 48-byte rows below holds the relation named by the
- * fcn_0053b090 profession figures ("dummy_VATER", "dummy_MUTTER", the four
+ * ch_CreateCharacterAtSceneObject profession figures ("dummy_VATER", "dummy_MUTTER", the four
  * grandparent relations).  The candidate figure comes from the dialog at
  * 0x7746a0 and is stored in its +0x23c slot field once picked.
  */

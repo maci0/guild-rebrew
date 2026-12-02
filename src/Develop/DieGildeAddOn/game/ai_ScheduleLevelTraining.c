@@ -1,6 +1,6 @@
 #include <string.h>
 
-/* Message object handed to fcn_004c5530: 0xf8 bytes, the stores pin
+/* Message object handed to cm_SendCopyEntityData: 0xf8 bytes, the stores pin
  * +0x04/+0x08/+0x0c/+0x36/+0x58/+0x5c/+0x60. */
 typedef struct AI_LEVEL_TRAINING_MSG {
 	int f0;                     /* 0x00 */

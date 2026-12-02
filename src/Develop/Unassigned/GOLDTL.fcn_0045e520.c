@@ -24,18 +24,18 @@ typedef enum { need_more, block_done, finish_started, finish_done } block_state;
    if (s->strm->avail_out == 0) return (eof) ? finish_started : need_more; \
 }
 
-#define fill_window fcn_0045e370
-#define longest_match fcn_0045e860
-#define flush_pending fcn_0045dea0
+#define fill_window fill_window
+#define longest_match longest_match
+#define flush_pending flush_pending
 
-void fcn_0045e370(deflate_state* s);
-uInt fcn_0045e860(deflate_state* s, IPos cur_match);
-void fcn_0045dea0(z_streamp strm);
+void fill_window(deflate_state* s);
+uInt longest_match(deflate_state* s, IPos cur_match);
+void flush_pending(z_streamp strm);
 
 
 /* ADDRESS: GOLDTL 0x0045e520 */
 /* ADDRESS: GOLDDE 0x00453040 */
-block_state fcn_0045e520(s, flush)
+block_state vfs_DeflateClientFast(s, flush)
     deflate_state *s;
     int flush;
 {

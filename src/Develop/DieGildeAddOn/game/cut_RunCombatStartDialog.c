@@ -33,7 +33,7 @@ int __cdecl gm_RandomMod(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_DestroyForm(int);
 
-/* Record buffer filled by fcn_0050de80: two counts, a per-entry value table,
+/* Record buffer filled by gm_CalcEntityInventoryStats: two counts, a per-entry value table,
  * the id table and the weight table. */
 struct item_table {
 	int count_a;

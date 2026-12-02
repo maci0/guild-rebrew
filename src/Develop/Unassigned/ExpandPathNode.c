@@ -23,6 +23,27 @@ typedef struct PathGrid {
 	int width;
 	PathNode* nodes;
 } PathGrid;
+#if defined(REBREW_GOLD)
+/* Native Gold path state and neighbor/cost tables. */
+#define g_678c08 (*(int*) 0x005f7f60)
+#define g_678c0c (*(int*) 0x005f7f64)
+#define g_678c20 ((short*) 0x005f7f78)
+#define g_14cbc60 (*(unsigned char*) 0x01460aa0)
+#define g_14cbc64 (*(float**) 0x01460aa4)
+#define g_14cbc68 (*(unsigned char*) 0x01460aa8)
+#define g_14cbc72 (*(short*) 0x01460ab2)
+#define g_14cbc7c (*(unsigned short*) 0x01460abc)
+#define g_14cbc7e (*(unsigned short*) 0x01460abe)
+#define g_14cbc80 (*(float*) 0x01460ac0)
+#define PATH_X_ADDRESS 0x005f7f68
+#define PATH_STEP_ADDRESS 0x005f7f88
+#define PATH_ZERO_ADDRESS 0x005eb830
+#else
+#define PATH_X_ADDRESS 0x00678c10
+#define PATH_STEP_ADDRESS 0x00678c30
+#define PATH_ZERO_ADDRESS 0x00662950
+#endif
+
 /* ADDRESS: GOLDTL 0x00421ba0 */
 /* ADDRESS: GOLDDE 0x0041ea70 */
 unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
@@ -48,7 +69,7 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 	}
 	for (i = 0; i < 8; i++) {
 		t = g_678c20[i & 7];
-		t += ((short*) 0x678c10)[i & 7];
+		t += ((short*) PATH_X_ADDRESS)[i & 7];
 		idx = (unsigned short) (node + t);
 		q = &grid->nodes[idx];
 		if (q->mark == g_14cbc72 && (q->flags & g_14cbc68) != 0) {
@@ -58,8 +79,8 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 			return node;
 		}
 		costs = g_14cbc64;
-		ng = *(float*) (0x678c30 + i * 4) * costs[q->type] + p->g;
-		if (costs[q->type] >= *(double*) 0x662950) {
+		ng = *(float*) (PATH_STEP_ADDRESS + i * 4) * costs[q->type] + p->g;
+		if (costs[q->type] >= *(double*) PATH_ZERO_ADDRESS) {
 			if (q->mark == g_14cbc72) {
 				if (!(ng < q->g)) {
 					continue;

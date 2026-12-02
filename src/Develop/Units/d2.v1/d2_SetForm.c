@@ -24,7 +24,7 @@ extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char s_67d7d0[];
 
-void __cdecl fcn_004222b0(const char* msg);
+void __cdecl ReportClientMessage(const char* msg);
 void __cdecl d3_SafeReleaseSceneResource(void* tex);
 void* __cdecl d3_LoadTextureWithDefaultTint(const char* name, int a2);
 void __cdecl d2_LockSurface(void*);
@@ -41,7 +41,7 @@ int __cdecl d2_SetForm(int k, int i)
 		k = g_006ed958;
 	}
 	if (i > g_00fb1020[k].count || i < 0) {
-		fcn_004222b0(s_005feaf4);
+		ReportClientMessage(s_005feaf4);
 		return 0;
 	}
 	g_006ed938 = g_00fb1020[k].wins[i];

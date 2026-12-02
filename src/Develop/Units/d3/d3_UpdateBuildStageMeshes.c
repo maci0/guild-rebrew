@@ -12,9 +12,6 @@ int __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
 void __cdecl d3_DestroyObject(int);
 int __cdecl gm_SearchTable67(int);
-int __cdecl fcn_0064d41a(char*, const char*, ...);
-char* __cdecl fcn_0064d1a0(char*, int);
-char* __cdecl fcn_0064d530(char*, const char*, unsigned int);
 int __cdecl atoi(char*);
 int __cdecl _isctype(int, int);
 
@@ -48,7 +45,7 @@ void __cdecl d3_UpdateBuildStageMeshes(int action)
 
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	fcn_0064d41a(name, "he_%i", *(int*) (action + 4));
+	sprintf(name, "he_%i", *(int*) (action + 4));
 	obj = d3_FindSceneObject(0, 0x1c0, 0, name);
 	cur = *(int*) (action + 0xc8);
 	if (cur == -1 && obj != 0) {
@@ -111,13 +108,13 @@ next_mark:
 			while ((*dst++ = *src++) != 0)
 				;
 		}
-		p = fcn_0064d1a0(buf, '_');
+		p = strrchr(buf, '_');
 		if (p != 0) {
 
 			do {
 				if (num >= 2)
 					break;
-				fcn_0064d530((char*) digits, p + 1, 2);
+				strncpy((char*) digits, p + 1, 2);
 				digits[2] = 0;
 				leader = 0;
 				if (g_6b25b0 > 1)
@@ -129,7 +126,7 @@ next_mark:
 				if (flag)
 					range[num++] = atoi((char*) digits);
 				*p = 0;
-				p = fcn_0064d1a0(buf, '_');
+				p = strrchr(buf, '_');
 			} while (p != 0);
 			if (num == 1) {
 				if (*(int*) (action + 0xc8) >= range[0])

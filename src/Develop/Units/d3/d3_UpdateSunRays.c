@@ -10,7 +10,7 @@ int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 float __cdecl d3_Smoothstep(float, float, float);
-/* Light colour word passed by value; byte layout from fcn_0043a3f0. */
+/* Light colour word passed by value; byte layout from d3_ChangeObjectTransparency. */
 typedef struct SUNRAY_COLOR {
 	unsigned char a;
 	unsigned char b;

@@ -6,11 +6,11 @@ int __cdecl gm_CanEnterGebaeude(char*);
 void __cdecl d2_ResetUiInputAndBounds(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl sv_ResetSelectionState(void);
-void __cdecl fcn_005305a0(void);
+void __cdecl sv_ClearObjectSelection(void);
 int __cdecl sb_PlayVoice(int, void*, int, int, int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl sb_LoadBuildingVoiceBanks(char*);
-int __cdecl fcn_00510c90(int);
+int __cdecl init_LoadObjektScene(int);
 void __cdecl d3_DeinitUniverse(int);
 int __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_InitUniverse(int);
@@ -20,7 +20,7 @@ void __cdecl d3_UpdateBuildingView(char*, int);
 void __cdecl d3_SetupInteriorScene(char*, char*);
 void __cdecl d3_SetNodePosition(void*, void*);
 void __cdecl d3_SetObjectRotation(void*, void*);
-int __cdecl fcn_00504bd0(int);
+int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
 void __cdecl d2_DispatchTutorialInput(int, void*, int, int);
 int __cdecl evt_FindScriptById(int);
@@ -29,7 +29,7 @@ void __cdecl evt_WaitForScriptExit(int);
 void __cdecl d3_CleanupBuildingScene(char*);
 void __cdecl d3snd_FreeObjectSoundBanks(void);
 void __cdecl d3_ResetWorldSceneState(void);
-void __cdecl fcn_00597fd0(void*);
+void __cdecl d2_RunDefaultBuildingInterior(void*);
 void __cdecl d2_RunCharacterActionsHud(int, void*);
 void __cdecl d2_RunSabotageActionsHud(int, void*);
 void __cdecl d2_RunWeinschrankMenu(int, void*);
@@ -105,7 +105,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     main_RunFrameLoop((void*) gm_RunGebaeudeVisit, 0x20007);
     g_6a2520 = 0;
     sv_ResetSelectionState();
-    fcn_005305a0();
+    sv_ClearObjectSelection();
     x = *(int*) &d3_CurrentContextIndex;
     *(int*) VISIT_MSG = 0;
     *(u16*) (o + 0x29) = (u16) p2;
@@ -137,7 +137,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                     d2_SuppressOverlay = 1;
                     main_RunFrameLoop((void*) 0, 0x603c7);
                     main_RunFrameLoop((void*) 0, 0x603c7);
-                    fcn_00510c90((int) *(u16*) msg);
+                    init_LoadObjektScene((int) *(u16*) msg);
                     d2_SuppressOverlay = 0;
                 }
                 if (*(int*) &d3_CurrentContextIndex != 0)
@@ -170,7 +170,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                 }
                 r = *(int*) &evt_LastGfxScriptId;
                 if (*(u16*) (o + 0x27) != *(u16*) &gm_LocalPlayerSlot) {
-                    i = fcn_00504bd0((int) *(u8*) o);
+                    i = gm_GetBuildingTypeCategory((int) *(u8*) o);
                     if (i == 1 || i == 8) {
                         if (CompareVector3WithinTolerance((char*) *(void**) &d3_ActiveCamera + 0x114,
                                          (void*) &d3_ZeroVec4, 0.1f) == 0) {
@@ -324,7 +324,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
         d2_RunDomizilKanoneMenu(*(int*)&d2_VisitedBuilding, msg);
         break;
             default:
-                fcn_00597fd0(msg);
+                d2_RunDefaultBuildingInterior(msg);
                 break;
             }
             d2_DispatchTutorialInput(0x1a, msg, 0, 0);
@@ -359,7 +359,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     } while (main_RunFrameLoop((void*) gm_RunGebaeudeVisit, 0x67fff) != 0);
 
     sv_ResetSelectionState();
-    fcn_005305a0();
+    sv_ClearObjectSelection();
     *(int*) &d2_SelectedPerson = 0;
     d3snd_FreeObjectSoundBanks();
     d3_SelectSceneContext(x, 0);

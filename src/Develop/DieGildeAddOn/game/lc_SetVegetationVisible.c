@@ -6,7 +6,7 @@ extern int d3_GfxDetails;
 
 #ifdef REBREW_GOLD
 char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
-#define lc_Collect fcn_0058fa00
+#define lc_Collect lc_CollectVegetationObjects
 #define lc_WalkScene d3_VisitSceneObjectsUntilStopped
 #else
 char __cdecl d3_VisitSceneObjects(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);

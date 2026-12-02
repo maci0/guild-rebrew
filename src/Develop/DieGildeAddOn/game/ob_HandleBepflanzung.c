@@ -42,7 +42,6 @@ void __cdecl d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
 void __cdecl d2_SelectRadioGroup(int a, int b);
 int __cdecl plt_FindPlantInfo(int a);
 void __cdecl d3_DestroyObject(int a);
-int __cdecl fcn_0064d41a(char* buf, char* fmt, ...);
 int __cdecl d3_LoadObjectFile(char* a, int b, int c);
 void __cdecl d3_VisitObjectAttachments(int a, int p);
 void __cdecl ReportClientMessage(char* a);
@@ -275,11 +274,11 @@ void __cdecl ob_HandleBepflanzung(int gebaeude)
 			if (v6) {
 				d3_DestroyObject(v6);
 			}
-			fcn_0064d41a(v14, (char*) 0x6ac704, (char*) 0x7e1ae0,
+			sprintf(v14, (char*) 0x6ac704, (char*) 0x7e1ae0,
 				&v4[1]);
 			v6 = d3_LoadObjectFile(v14, 0, 0);
 			if (!v6) {
-				fcn_0064d41a(v15, (char*) 0x6ac6c4, v14);
+				sprintf(v15, (char*) 0x6ac6c4, v14);
 				ReportClientMessage(v15);
 				d2_DialogCloseRequested = 1;
 			}

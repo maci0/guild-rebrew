@@ -23,7 +23,7 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x00593360 */
 /* ADDRESS: GOLDDE 0x00579010 */
@@ -48,7 +48,7 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 	} else {
 		v = txt_FemaleTitleFirst;
 	}
-	fcn_0064d41a(buf, "%s %s %s", v, g_779c72, g_779c82);
+	sprintf(buf, "%s %s %s", v, g_779c72, g_779c82);
 	x = 10;
 	y = *(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_EqualizeWindowButtonWidths(i, x, buf, d2_CurrentWindowId)].height + 2;
 	x = x + y;
@@ -56,10 +56,10 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 		v = g_14a595c[g_779c6b];
 	else
 		v = g_14a57e0[g_779c6b];
-	fcn_0064d41a(buf, "%s: %s", g_14b5d40, v);
+	sprintf(buf, "%s: %s", g_14b5d40, v);
 	d2_EqualizeWindowButtonWidths(i, x, buf, d2_CurrentWindowId);
 	v = g_14a6538[g_779c71];
-	fcn_0064d41a(buf, "%s: %s", g_14b5d44, v);
+	sprintf(buf, "%s: %s", g_14b5d44, v);
 	y = x + y;
 	d2_EqualizeWindowButtonWidths(i, y, buf, d2_CurrentWindowId);
 }

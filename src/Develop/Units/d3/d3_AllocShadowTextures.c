@@ -6,7 +6,7 @@ extern int g_6b89b8;
 extern void* g_6b5de0;
 extern void** g_1040610[];
 
-long __stdcall fcn_005ef8cf(void*, unsigned int, unsigned int, int, int, int, void**);
+long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
 
 /* ADDRESS: GOLDDE 0x0044c440 */
 void __cdecl d3_AllocShadowTextures(void)
@@ -20,7 +20,7 @@ void __cdecl d3_AllocShadowTextures(void)
 			if (i > 2) {
 				return;
 			}
-			fcn_005ef8cf(g_6b5de0, s, s, g_6b89b8, 0, 0, &((void**)g_1040610)[i]);
+			D3DXCreateRenderToSurface(g_6b5de0, s, s, g_6b89b8, 0, 0, &((void**)g_1040610)[i]);
 			i++;
 		}
 	} else {

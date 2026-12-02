@@ -5,7 +5,7 @@ int __cdecl gm_GetStorageSlotCapacity(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int __cdecl d2_AddWindowField(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 
 
 /* ADDRESS: GOLDTL 0x004bf000 */
@@ -32,12 +32,12 @@ int __cdecl d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, 
 	((D2_CONTROL_GOLD*) g_00f8f080)[id].flags_1c0 = 0x22;
 	((D2_CONTROL_GOLD*) g_00f8f080)[id].value_1cc = 4;
 	((D2_CONTROL_GOLD*) g_00f8f080)[id].value_1d0 = 0xf;
-	fcn_0064d41a(((char*) &((D2_CONTROL_GOLD*) g_00f8f080)[id] + 0xbc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
+	sprintf(((char*) &((D2_CONTROL_GOLD*) g_00f8f080)[id] + 0xbc), "%s", ((char**) d2_ObjektNameTable)[a3 * 2]);
 #else
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 0x22;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1dc)) = 4;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1e0)) = 0xf;
-	fcn_0064d41a(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc), "%s", ((char**)d2_ObjektNameTable)[a3 * 2]);
+	sprintf(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc), "%s", ((char**)d2_ObjektNameTable)[a3 * 2]);
 #endif
 	return id;
 }

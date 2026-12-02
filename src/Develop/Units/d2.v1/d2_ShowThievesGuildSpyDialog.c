@@ -17,7 +17,7 @@ typedef struct TypeRec {
 } TypeRec;
 /* SIZE 0x24d */
 
-/* message handed to fcn_004c5530; the trailing object list is filled first and
+/* message handed to cm_SendCopyEntityData; the trailing object list is filled first and
    scanned before the message is posted, so it is modelled as part of the same
    stack object (the split between +0x60 and +0xf8 has no native evidence). */
 typedef struct ObjMsg {
@@ -52,7 +52,7 @@ int __cdecl he_HasNoActiveAction0x62(void*);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 int __cdecl d2_ShowModalMessageBox(char* buf, int zero);
 int __cdecl gm_QueryEntities(int val, int a, int b, int c);
-int __cdecl fcn_00502850(void);
+int __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl he_StartHandlungSearch(int a, int b, int idx, int c, int d);
 int __cdecl he_fn_Handlung(void);
 void* __cdecl d2_LoadForm(short a, short b, char* name);
@@ -65,7 +65,7 @@ void __cdecl cm_SendCopyEntityData(void* p);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl main_RunFrameLoop(void* fn, int msg);
 void __cdecl d2_DestroyForm(int h);
-void __cdecl fcn_005305a0(void);
+void __cdecl sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x005ad640 */
 /* ADDRESS: GOLDDE 0x00592150 */
@@ -110,7 +110,7 @@ int __cdecl d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 						msg.objs[n] = (unsigned char*) item;
 						n = n + 1;
 					}
-					item = fcn_00502850();
+					item = gm_NextEntityQueryMatch();
 				}
 			}
 			for (item = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x40); item; item = he_fn_Handlung()) {
@@ -178,7 +178,7 @@ int __cdecl d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 					}
 				} while (main_RunFrameLoop(d2_ShowThievesGuildSpyDialog, 0x677c7));
 				d2_DestroyForm((int) dlg);
-				fcn_005305a0();
+				sv_ClearObjectSelection();
 				return ret;
 			}
 		}

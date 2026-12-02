@@ -2,6 +2,14 @@
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define GELIEBTE_WINDOWS g_f8f120
+#define GELIEBTE_TITLE (*(int*)0x0143fc30)
+#else
+#define GELIEBTE_WINDOWS ((D2_WIN*)d2_Windows)
+#define GELIEBTE_TITLE g_14aad94
+#endif
 // SIZE 0x3cc
 
 typedef struct
@@ -34,15 +42,20 @@ int __cdecl d2_LayoutGeliebteCandidateList(int dialog, int selectedForm, int alt
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
-	half = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width / 2;
-	d2_ShowCenteredText(g_14aad94, half, 8, half * 2, 0x55);
+	half = GELIEBTE_WINDOWS[d2_CurrentWindowId].width / 2;
+	d2_ShowCenteredText(GELIEBTE_TITLE, half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
-		items[i].x10 = (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
+		items[i].x10 = (GELIEBTE_WINDOWS[d2_CurrentWindowId].width - *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
 		items[i].x14 = i * 0x70 + 0x28;
 		d2_DrawPersonCard(items[i].x10, i * 0x70 + 0x28, d2_CurrentWindowId, 0x56, &items[i], 1);
 	}
 	d2_EnableDialogItems(n, items);
+#if defined(REBREW_GOLD)
+	g_f8f120[d2_CurrentWindowId].scroll = y;
+	g_f8f120[d2_CurrentWindowId].step = 0x70;
+#else
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+#endif
 	return 1;
 }

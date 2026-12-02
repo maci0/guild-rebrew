@@ -12,10 +12,17 @@ int* __cdecl d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int 
 void __cdecl d3_WrapEulerAnglesPi(void* a0, void* a1, void* a2, void* a3);
 void __cdecl d3_SetObjectRotation(void* a0, void* a1);
 
+#if defined(REBREW_GOLD)
+#define D3_ANIMATION_ADDRESS(tl, gold) gold
+#else
+#define D3_ANIMATION_ADDRESS(tl, gold) tl
+#endif
+
 /* The native body keeps an EBP frame (/Oy-, non-frame-omitted build). */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00412b10 */
 /* ADDRESS: GOLDDE 0x004113a0 */
+/* ADDRESS: GOLD 0x00411680 */
 unsigned int __cdecl d3_AnimateObjectToTransform(
 	char* object, float targetX, float targetY, float targetZ,
 	float targetRotX, float targetRotY, float targetRotZ,
@@ -29,7 +36,7 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 	void* fill_dst;
 	int fill_size;
 
-	if (*(int*) 0x6b5cbc != 0 && (char*) d3_ActiveCamera == object) {
+	if (*(int*) D3_ANIMATION_ADDRESS(0x6b5cbc, 0x6310e4) != 0 && (char*) d3_ActiveCamera == object) {
 		return 0;
 	}
 	fill_dst = &z;
@@ -68,12 +75,12 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 		d3_SetObjectRotation(object, v6);
 	}
 	if (object == (char*) d3_ActiveCamera) {
-		*(float*) 0x14ce890 = rotation[0];
-		*(float*) 0x14ce894 = rotation[1];
-		*(float*) 0x14ce898 = rotation[2];
-		*(float*) 0x14ce880 = targetX;
-		*(float*) 0x14ce884 = targetY;
-		*(float*) 0x14ce888 = targetZ;
+		*(float*) D3_ANIMATION_ADDRESS(0x14ce890, 0x1466630) = rotation[0];
+		*(float*) D3_ANIMATION_ADDRESS(0x14ce894, 0x1466634) = rotation[1];
+		*(float*) D3_ANIMATION_ADDRESS(0x14ce898, 0x1466638) = rotation[2];
+		*(float*) D3_ANIMATION_ADDRESS(0x14ce880, 0x1466620) = targetX;
+		*(float*) D3_ANIMATION_ADDRESS(0x14ce884, 0x1466624) = targetY;
+		*(float*) D3_ANIMATION_ADDRESS(0x14ce888, 0x1466628) = targetZ;
 	}
 	frames[1].position[0] = targetX - *(float*) (object + 0x4c);
 	frames[1].position[1] = targetY - *(float*) (object + 0x50);
@@ -89,8 +96,8 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 	if (object != (char*) d3_ActiveCamera) {
 		return 1;
 	}
-	*(int*) 0x6b5cbc = 1;
-	*(int**) 0x6b5cc0 = v3;
+	*(int*) D3_ANIMATION_ADDRESS(0x6b5cbc, 0x6310e4) = 1;
+	*(int**) D3_ANIMATION_ADDRESS(0x6b5cc0, 0x6310e8) = v3;
 	*(unsigned char*) ((char*) v3 + 0x2d) |= 8;
 	return 1;
 }

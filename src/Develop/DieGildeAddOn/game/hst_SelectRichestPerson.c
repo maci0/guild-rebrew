@@ -43,7 +43,7 @@ int __cdecl hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, v
 	want = 0;
 	n = 0x200;
 	/* Block scope lets the fill pointer and the parse position share the
-	 * reference's [ebp-8] slot (same shape as fcn_004af800). */
+	 * reference's [ebp-8] slot (same shape as hst_HandleRndReich). */
 	{
 		int dst;
 

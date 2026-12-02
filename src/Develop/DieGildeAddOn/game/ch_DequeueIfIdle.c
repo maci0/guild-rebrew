@@ -1,7 +1,7 @@
 
 
 
-// fcn_0040abd0 — if(!a[0xc]) { fcn_00402480(a[0x14], a[0x30]); fcn_004047a0(a); }.
+// ch_DequeueIfIdle — if(!a[0xc]) { ch_SetVisible(a[0x14], a[0x30]); ch_RemoveQueueEntry(a); }.
 
 int __cdecl ch_SetVisible(int, int);
 int __cdecl ch_RemoveQueueEntry(void*);

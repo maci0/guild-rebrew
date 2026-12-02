@@ -1,7 +1,7 @@
 extern char flt_1_0[];
 
 
-/* fcn_005a8a30: p=fcn_005b1b10(*(int*)(a+1)); return p ? *(float*)(p+0x38) : *(float*)0x6628a0. */
+/* hp_GetProdSettingFloat38: p=hp_FindProdSetting(*(int*)(a+1)); return p ? *(float*)(p+0x38) : *(float*)0x6628a0. */
 
 int __cdecl hp_FindProdSetting(int);
 

@@ -1,4 +1,4 @@
-/* fcn_00407690: e=m_alloc(0x14, 0x5f1a48); *(int*)(e+0x10)=a; return e. */
+/* ch_AllocMap: e=m_alloc(0x14, 0x5f1a48); *(int*)(e+0x10)=a; return e. */
 
 void* __cdecl m_alloc(int, void*);
 

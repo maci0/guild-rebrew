@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0043faa0 */
-void* __cdecl fcn_0043faa0(void)
+void* __cdecl d3_AcquireFloorTextureCacheSlot(void)
 {
     char* slot;
     char* oldest;

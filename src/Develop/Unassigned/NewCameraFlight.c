@@ -6,7 +6,7 @@ extern int d3_ActiveCameraAnimation;
 void __cdecl d3_StartCameraFlight(int, int, int, int, int, int, int, int);
 
 
-/* Script command: forwards its seven arguments to fcn_00414d20, the first
+/* Script command: forwards its seven arguments to d3_StartCameraFlight, the first
  * divided by 14; while the script is suspended it re-arms itself. */
 /* ADDRESS: GOLDTL 0x0040f720 */
 /* ADDRESS: GOLDDE 0x0040e520 */

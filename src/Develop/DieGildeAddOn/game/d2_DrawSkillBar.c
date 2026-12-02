@@ -1,5 +1,5 @@
 
-// Draws a two-colour bar: the current value (fcn_00507e30) against the
+// Draws a two-colour bar: the current value (gm_GetScaledEntitySkill) against the
 // stored one at p[idx + 0x80], one segment image per 21 units and a half
 // segment for an odd count. Values within 1% draw as one plain bar. When
 // cur > max the odd stored-value segment reuses image `bar`, not `bar + 1`;

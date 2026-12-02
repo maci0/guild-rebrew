@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-void __cdecl fcn_005880b0(void)
+void __cdecl d2_ClearInteractionScratchTable(void)
 {
 	memset((void*) 0x6f5f60, 0, 0x4000);
 }

@@ -8,7 +8,7 @@ typedef struct Rec38 {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl fcn_0064f026(char* s, const char* delim);
+char* __cdecl strtok(char* s, const char* delim);
 int __cdecl atoi(const char* s);
 
 /* ADDRESS: GOLD 0x0044ec70 */
@@ -18,7 +18,7 @@ void __cdecl d3_ParseMeshMaterialRef(int unused, char* ctx)
 {
 	char* tok;
 
-	tok = fcn_0064f026(0, " ");
+	tok = strtok(0, " ");
 	(*(Rec38**) (ctx + 0x20))[*(int*) (ctx + 0x18)].a = -1;
 	(*(Rec38**) (ctx + 0x20))[*(int*) (ctx + 0x18)].b = atoi(tok);
 	*(int*) (ctx + 0x18) += 1;

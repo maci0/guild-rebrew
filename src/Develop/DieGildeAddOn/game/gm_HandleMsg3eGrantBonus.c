@@ -1,7 +1,7 @@
 extern unsigned char gm_ActiveTownIndex;
 #include <string.h>
 
-int __cdecl fcn_0042e410(int);
+int __cdecl gm_RandomMod(int);
 unsigned char *__cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 int __cdecl gm_ApplyRandomEntityDefect(int *);
@@ -19,7 +19,7 @@ unsigned int __cdecl gm_HandleMsg3eGrantBonus(void *request)
     int h;
     unsigned int len;
 
-    h = gm_ConvertUnitsToAmount((fcn_0042e410(5) & 0xffff) + 1, gm_ActiveTownIndex);
+    h = gm_ConvertUnitsToAmount((gm_RandomMod(5) & 0xffff) + 1, gm_ActiveTownIndex);
     entity = gm_LookupEntityRecordById(*(int *)request);
     if (entity == 0)
     {

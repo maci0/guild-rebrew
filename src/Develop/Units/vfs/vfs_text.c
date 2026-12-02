@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl fcn_0065f220(const char* a, const char* b);
 #include <stdio.h>
 
 #ifdef REBREW_GOLD
@@ -39,7 +38,7 @@ int __cdecl txt_FindTextBank(const char* name)
 	int i;
 
 	for (i = 0; i < 128; i++) {
-		if (fcn_0065f220(txt_TextBanks[i], name) == 0 && txt_TextBanks[i][0] != 0) {
+		if (strcmpi(txt_TextBanks[i], name) == 0 && txt_TextBanks[i][0] != 0) {
 			return i;
 		}
 	}

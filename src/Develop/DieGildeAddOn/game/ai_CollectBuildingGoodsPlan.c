@@ -30,7 +30,7 @@
 
 
 
-/* Statistics block filled by fcn_0050de80. */
+/* Statistics block filled by gm_CalcEntityInventoryStats. */
 typedef struct Stats {
 	int x0;
 	int n;

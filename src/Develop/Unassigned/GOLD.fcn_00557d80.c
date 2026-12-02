@@ -7,11 +7,11 @@ struct blk14 {
 };
 #pragma pack(pop)
 
-void __cdecl fcn_004fe140(int, int, int, int);
+void __cdecl gm_AddTime(int, int, int, int);
 
 /* ADDRESS: GOLD 0x00557d80 */
-void __cdecl fcn_00557d80(char* e)
+void __cdecl he_ScheduleActionFromStartTime(char* e)
 {
 	*(struct blk14*) (e + 0x52) = *(struct blk14*) (e + 0x44);
-	fcn_004fe140(e + 0x52, 2, 0, 0);
+	gm_AddTime(e + 0x52, 2, 0, 0);
 }

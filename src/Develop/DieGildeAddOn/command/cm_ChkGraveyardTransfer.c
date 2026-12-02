@@ -1,7 +1,7 @@
 
 
 
-// fcn_004cced0 — set b header; r=fcn_004f0ed0(a+0x10); if(b&&!r) b[0]=1.
+// cm_ChkGraveyardTransfer — set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1.
 
 int __cdecl gv_MoveSlotEntry(void*);
 

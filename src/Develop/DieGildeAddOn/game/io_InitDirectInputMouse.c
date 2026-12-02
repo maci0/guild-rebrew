@@ -70,7 +70,34 @@ void __cdecl io_FormatInputError(int a1, int a2, char* fmt, ...);
 
 int __cdecl io_BuildKeyTranslateTable(void);
 
+#if defined(REBREW_GOLD)
+#define g_14ce8a4 (*(HINSTANCE*) 0x1467364)
+#define g_6b5c88 (*(int*) 0x6310b8)
+#define g_14ce924 (*(short*) 0x14673e4)
+#include "Develop/Units/d2.v1/client_cursor.h"
+#define io_ActiveInputState (&CursorX2)
+#define io_MouseY CursorY2
+#define g_66cc50 ((char*) 0x5eee60)
+#define g_66cc40 ((char*) 0x5eee50)
+#define g_6711b4 ((char*) 0x5eee38)
+#define g_670fac ((char*) 0x5eee20)
+#define g_67747c ((char*) 0x5f33f8)
+#define g_67745c ((char*) 0x5f33d8)
+#define g_67743c ((char*) 0x5f33b8)
+#define g_67741c ((char*) 0x5f3398)
+#define g_677404 ((char*) 0x5f3380)
+#define g_6773e0 ((char*) 0x5f335c)
+#define g_6773b4 ((char*) 0x5f3330)
+#define g_677380 ((char*) 0x5f32fc)
+#define g_677354 ((char*) 0x5f32d0)
+#define g_677334 ((char*) 0x5f32b0)
+#define g_677318 ((char*) 0x5f3294)
+#define g_6772f8 ((char*) 0x5f3274)
+#define g_6772d8 ((char*) 0x5f3254)
+#endif
+
 /* ADDRESS: GOLDDE 0x00410480 */
+/* ADDRESS: GOLD 0x00410770 */
 int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 {
 	HRESULT hr;
@@ -79,7 +106,11 @@ int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	g_14ce8a4 = hinst;
 	g_6b5c88 = flags;
 	io_InputHwnd = hwnd;
+#if defined(REBREW_GOLD)
+	hr = DirectInputCreateA(hinst, 0x700, (LPDIRECTINPUTA*) &io_DirectInput, 0);
+#else
 	hr = DirectInput8Create(hinst, 0x800, g_66cdb0, (void**) &io_DirectInput, 0);
+#endif
 	if (hr < 0) {
 		if (hr == 0x80070481) {
 			io_FormatInputError(0, hr, g_67747c);

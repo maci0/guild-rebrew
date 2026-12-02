@@ -1,4 +1,4 @@
-/* fcn_0050b810 — sum one field over the query matches. */
+/* gm_SumQueryEntryValues — sum one field over the query matches. */
 
 void* __cdecl gm_QueryEntities(int, int, int, int);
 void* __cdecl gm_NextEntityQueryMatch(void);

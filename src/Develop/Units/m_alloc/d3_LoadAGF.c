@@ -11,8 +11,6 @@ char __cdecl d3_CheckVfsHeaderFlag(char*);
 void __cdecl d3_AddFLChunk(char*, char);
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 int __cdecl d3_LoadOrReuseTexture(char*, int, int, int);
-char* __cdecl fcn_0064d530(char*, const char*, unsigned int);
-void* __cdecl fcn_0064d740(void*, const void*, unsigned int);
 /* Texture record of the .BGF chunk block, native stride 0xe0. */
 typedef struct BGF_TEX {
 	char name_000[0x40];
@@ -194,7 +192,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	}
 	obj = m_alloc(0x2a4, (char*) 0x67afe0);
 	res = (int) obj;
-	fcn_0064d530(obj->name, objectName, 0x3f);
+	strncpy(obj->name, objectName, 0x3f);
 	obj->name[0x3f] = 0;
 	obj->flags = (obj->flags & 0xfd) | ((hdr.flags & 1) << 1);
 
@@ -220,7 +218,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 						}
 					}
 					hdr.anzahl_poi--;
-					fcn_0064d740((char*) hdr.poi + off2,
+					memcpy((char*) hdr.poi + off2,
 						(char*) hdr.poi + off2 + 0x18,
 						(hdr.anzahl_poi - j) * 0x18);
 				}
@@ -305,9 +303,9 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 					}
 				}
 				n--;
-				fcn_0064d740((char*) hdr.tex + off,
+				memcpy((char*) hdr.tex + off,
 					(char*) hdr.tex + off + 0xe0, (n - i) * 0xe0);
-				fcn_0064d740(list + i, list + i + 1, n - i);
+				memcpy(list + i, list + i + 1, n - i);
 			}
 			else {
 				i++;
@@ -488,7 +486,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	m_FreeTracked(list);
 
 	for (i = 0; i < hdr.anzahl_teil; i++) {
-		fcn_0064d530(obj->teile[i].name, hdr.teil[i].name, 0x3f);
+		strncpy(obj->teile[i].name, hdr.teil[i].name, 0x3f);
 		obj->teile[i].name[0x3f] = 0;
 		obj->teile[i].wert[0] = hdr.teil[i].wert[0];
 		obj->teile[i].wert[1] = hdr.teil[i].wert[1];

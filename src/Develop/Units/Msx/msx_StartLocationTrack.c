@@ -21,7 +21,6 @@ int __cdecl msx_FindActiveGroup(void);
 int __cdecl msx_FindGroupByKey(int);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned short __cdecl gm_RandomMod(int);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004c2100 */
 /* ADDRESS: GOLDDE 0x004afc20 */
@@ -85,7 +84,7 @@ void __cdecl msx_StartLocationTrack(void)
 		}
 		track = msx_StartTrack(name, 0);
 		tp_msx_CurrentTrack = g_772d20 = track;
-		fcn_0064d41a(g_772c10, s_68a14c, name);
+		sprintf(g_772c10, s_68a14c, name);
 		return;
 	}
 	if (g_6819b8[0].kind == 0) {
@@ -116,7 +115,7 @@ void __cdecl msx_StartLocationTrack(void)
 			}
 			track = msx_StartTrack(name, 0);
 			tp_msx_CurrentTrack = g_772d20 = track;
-			fcn_0064d41a(g_772c10, s_68a130, name);
+			sprintf(g_772c10, s_68a130, name);
 			return;
 		}
 	}

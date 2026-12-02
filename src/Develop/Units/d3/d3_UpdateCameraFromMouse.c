@@ -91,7 +91,7 @@ void __cdecl io_SetMouseCursorPos(int, int);
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_SetNodePosition(void*, void*);
 void __cdecl d3_SetObjectRotation(void*, void*);
-char* __cdecl fcn_00509570(void*);
+char* __cdecl gm_GetEntityTableEntry(void*);
 void __cdecl d3_SetCameraHeightFraction(float);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 float __cdecl d3_WrapYawDelta(float*, float*);
@@ -219,7 +219,7 @@ main:
 	    || CompareVector3WithinTolerance((float*) &cam->rot, (float*) &rot, 0.001f) == 0) {
 		d3_SetNodePosition((void*) d3_ActiveCamera, &pos);
 		d3_SetObjectRotation((void*) d3_ActiveCamera, &rot);
-		ent = fcn_00509570(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+		ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 		if (ent != 0) {
 			*(float*) (ent + 0x88) = g_774694;
 			*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
@@ -250,7 +250,7 @@ afterFirst:
 		d3_CameraHeightFraction = (float) 0.0;
 	}
 	d3_SetCameraHeightFraction(d3_CameraHeightFraction);
-	ent = fcn_00509570(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+	ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	if (ent != 0) {
 		*(float*) (ent + 0x88) = g_774694;
 		*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
@@ -318,7 +318,7 @@ predict:
 			}
 		}
 		d3_SetNodePosition((void*) d3_ActiveCamera, &v);
-		ent = fcn_00509570(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+		ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 		if (ent != 0) {
 			*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
 			*(int*) (ent + 0x90) = *(int*) &((View*) d3_ActiveCamera)->pos.y;

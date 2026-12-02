@@ -9,7 +9,7 @@ extern char g_6790c8[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 int __cdecl gm_FindBuildingOwner(void*);
 int __cdecl gm_CheckEntityType(void*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
+int __cdecl sprintf(char*, char*, ...);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
@@ -67,18 +67,18 @@ found:
 			v3 = zv[0];
 fmt:
 			v3++;
-			fcn_0064d41a(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
+			sprintf(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
 		}
 		else {
 			v3++;
-			fcn_0064d41a(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
+			sprintf(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
 		}
 	}
 	r = (int) vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &zv[1]);
 	if (!r) {
 		return;
 	}
-	fcn_0064d41a(v7, g_68b0d8, *(int*) (v8 + 4));
+	sprintf(v7, g_68b0d8, *(int*) (v8 + 4));
 	r = evt_LoadScript(path);
 	if (r) {
 		v3 = *(int*) (*(int*) (v8 + 0x184) + 0x28);

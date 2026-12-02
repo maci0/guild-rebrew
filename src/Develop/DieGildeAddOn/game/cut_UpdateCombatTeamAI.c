@@ -1,6 +1,6 @@
 extern char* g_772eb4; extern int g_772f2c; extern unsigned short* cut_CombatDefenderEntity; extern int d3_ActiveScene;
-char* __cdecl fcn_004cef30(int id);
-unsigned short __cdecl fcn_0042e410(int code);
+char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
+unsigned short __cdecl gm_RandomMod(int code);
 char* __cdecl gm_FindOrCreateEntitySlot(int a, char* s);
 int __cdecl cut_FindCombatTarget(char* s);
 char* __cdecl d3_FindNearestEscapeNode(char* s);
@@ -8,7 +8,7 @@ int __cdecl d3_TransformPoint(char* a, char* b, void* c);
 char __cdecl d3sm_3D2SuperMap(int a, void* b, void* c, void* d, void* e);
 int __cdecl cm_SendUpdateCutsceneEntitySlot(int a, void* b);
 float __cdecl gm_GetEntityHealthRatio(char* s);
-int __cdecl fcn_0064d228(float v);
+int __cdecl _ftol(float v);
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x004d7fa0 */
@@ -46,7 +46,7 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	for (i = 0; i < 0x10; i++) {
 		entityId = *(int*) (list + 0x80 + i * 4);
 		if (entityId != -1) {
-			s = fcn_004cef30(entityId);
+			s = gm_LookupEntityRecordIn32SlotTable(entityId);
 			if (s[8] != 0 && s[8] != 4) {
 				count80++;
 			}
@@ -56,7 +56,7 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	for (i = 0; i < 0x10; i++) {
 		entityId = *(int*) (list + 0xc0 + i * 4);
 		if (entityId != -1) {
-			s = fcn_004cef30(entityId);
+			s = gm_LookupEntityRecordIn32SlotTable(entityId);
 			if (s[8] != 0 && s[8] != 4) {
 				countC0++;
 			}
@@ -67,13 +67,13 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	} else {
 		ratio = (double) count80 / (double) countC0;
 	}
-	if (ratio <= 0.5 && fcn_0042e410(0x64) > 0x14) {
+	if (ratio <= 0.5 && gm_RandomMod(0x64) > 0x14) {
 		found = 0;
 		i = 0;
 		while (i < 0x10 && found == 0) {
 			entityId = *(int*) (base + i * 4);
 			if (entityId != -1) {
-				found = fcn_004cef30(entityId);
+				found = gm_LookupEntityRecordIn32SlotTable(entityId);
 			}
 			i++;
 		}
@@ -90,12 +90,12 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 		if (entityId == -1) {
 			continue;
 		}
-		s = fcn_004cef30(entityId);
+		s = gm_LookupEntityRecordIn32SlotTable(entityId);
 		slotPtr = (char*) gm_FindOrCreateEntitySlot(ctx, s);
 		memcpy(tmp, slotPtr, 0x2c);
 		val = gm_GetEntityHealthRatio(s) * 100.0;
 		status = (int) val;
-		if (status >= 0x14 || fcn_0042e410(0x64) <= 0x1e) {
+		if (status >= 0x14 || gm_RandomMod(0x64) <= 0x1e) {
 			status = cut_FindCombatTarget(s);
 			if (status == 0) {
 				continue;

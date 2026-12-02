@@ -5,7 +5,6 @@ int __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char __cdecl d3_GridPointToWorld(int, int, int, float*);
 int __cdecl gm_GetEntityControlMask(int, int);
 int* __cdecl gm_GetEquippedCombatGear(int);
-int __cdecl fcn_0064f170(char*, char*, int);
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004d06d0 */
@@ -88,12 +87,12 @@ void __cdecl cut_UpdateCombatHoverTarget(void)
 				*(int*) 0x772e90 = (int) *(int*) &d2_HoveredSceneObject;
 				return;
 			}
-			if (fcn_0064f170((char*) *(int*) &d2_HoveredSceneObject, (char*) 0x68b820, 10) == 0 && count != 0) {
+			if (strncmp((char*) *(int*) &d2_HoveredSceneObject, (char*) 0x68b820, 10) == 0 && count != 0) {
 				d2_CursorStateId = 0x1b;
 				*(int*) 0x772e90 = (int) *(int*) &d2_HoveredSceneObject;
 				return;
 			}
-			if (fcn_0064f170((char*) *(int*) &d2_HoveredSceneObject, (char*) 0x68b818, 4) == 0 && count != 0) {
+			if (strncmp((char*) *(int*) &d2_HoveredSceneObject, (char*) 0x68b818, 4) == 0 && count != 0) {
 				d2_CursorStateId = 0xe;
 				*(int*) 0x772e90 = (int) *(int*) &d2_HoveredSceneObject;
 				return;

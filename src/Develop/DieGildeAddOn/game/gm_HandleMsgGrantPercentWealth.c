@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.fcn_005b24b0.c. */
+/* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;
 
 #include <string.h>

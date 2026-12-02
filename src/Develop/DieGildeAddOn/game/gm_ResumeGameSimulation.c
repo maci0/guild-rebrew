@@ -1,5 +1,5 @@
 
-// fcn_004e4020 — fcn_0042ea10(0x5315f0, 0); for table: if(n && ([n+0x8c]&4)) fcn_00404c20(n, 0).
+// gm_ResumeGameSimulation — tb_SetCallbackPaused(0x5315f0, 0); for table: if(n && ([n+0x8c]&4)) ch_SetObjectAnimationPaused(n, 0).
 
 int __cdecl tb_SetCallbackPaused(int, int);
 int __cdecl ch_SetObjectAnimationPaused(void*, int);

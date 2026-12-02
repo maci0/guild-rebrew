@@ -1,5 +1,5 @@
 
-// fcn_0040b6f0 — calls fcn_00429e90(*arg).
+// ecmd_ExitScript — calls evt_RequestScriptExit(*arg).
 
 int __cdecl evt_RequestScriptExit(int);
 

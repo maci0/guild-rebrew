@@ -10,12 +10,9 @@ int __cdecl ch_DownsamplePath();
 int __cdecl ch_CopyMapBounds();
 int __cdecl ch_CollectCharacterOccupiedCells();
 int __cdecl d3_GetContextIndex();
-int __cdecl fcn_0041db70();
-int __cdecl fcn_0041ddd0();
 int __cdecl FindPath();
 int __cdecl d3_GridPointToWorld();
 char __cdecl d3sm_3D2SuperMap();
-int __cdecl fcn_0064d228();
 
 #if defined(REBREW_GOLD)
 /* Native Gold uses scene stride992 and its own grid/path-buffer views. */
@@ -24,8 +21,8 @@ int __cdecl d3_GetSceneContextIndex(char*);
 char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), (float*)(pos), (int*)(x), (int*)(y), (float*)(height))
-#define fcn_0041db70(size, tag) ((unsigned int)m_alloc(size, tag))
-#define fcn_0041ddd0(ptr) m_FreeTracked((void*)(ptr))
+#define m_alloc(size, tag) ((unsigned int)m_alloc(size, tag))
+#define m_FreeTracked(ptr) m_FreeTracked((void*)(ptr))
 #define g_6b5c5c (*(void**)0x63108c)
 #define d3_ActiveScene (*(int*)0x5fb5b0)
 #define d3_CurrentFloor (*(char**)0x633738)
@@ -380,10 +377,10 @@ label_40892d:
         return -1;
       }
       if (*(int *)(v28 + 0xf4)) {
-        fcn_0041ddd0(*(int *)(v28 + 0xf4));
+        m_FreeTracked(*(int *)(v28 + 0xf4));
         *(unsigned int *)(v28 + 0xf4) = 0;
       }
-      v34 = fcn_0041db70((v27 + v10) * 2,(char *)CH_PATH_ALLOCATION_NAME);
+      v34 = m_alloc((v27 + v10) * 2,(char *)CH_PATH_ALLOCATION_NAME);
       *(unsigned int *)(v28 + 0xf4) = v34;
       v16 = ch_DownsamplePath(a0,CH_PATH_RESULT,v34,v13);
       v27 = 0;

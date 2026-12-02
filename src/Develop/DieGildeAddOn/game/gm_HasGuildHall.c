@@ -1,6 +1,6 @@
 
 
-// fcn_005049c0 — boolean fcn_0050b010(arg).
+// gm_HasGuildHall — boolean gm_GetGuildHall(arg).
 
 int __cdecl gm_GetGuildHall(int);
 

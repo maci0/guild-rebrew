@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-/* Owned (both targets) by src/GOLDTL.fcn_004cef70.c. */
+/* Owned (both targets) by src/GOLDTL.gm_GetEntityControlMask.c. */
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 unsigned short __cdecl gm_RandomMod(int);

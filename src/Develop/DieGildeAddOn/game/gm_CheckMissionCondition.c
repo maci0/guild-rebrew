@@ -28,8 +28,8 @@ int __cdecl gm_HasSkillThreshold(char* t, Spec* s);
 int __cdecl gm_HasMissionOfficeWithinLimit(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasMatureCategory2Building(char* t, Spec* s);
 int __cdecl gm_HasThreeFullyEquippedBuildings(char* t, Spec* s);
-int __cdecl fcn_004b49a0(char* t, Spec* s);
-int __cdecl fcn_004b49e0(int id, char* thr);
+int __cdecl gm_CheckCombinedAmountThreshold(char* t, Spec* s);
+int __cdecl gm_CheckPrimaryAmountThreshold(int id, char* thr);
 int __cdecl gm_HasMinOwnedEntityPercent(char* t, Spec* s);
 int __cdecl gm_HasThreeType7Entities(char* t, Cmd* c, Spec* s);
 int __cdecl gm_HasBuildingGroupMonopoly(char* t, Spec* s);
@@ -102,12 +102,12 @@ int __cdecl gm_CheckMissionCondition(Cmd* c)
 	case 20:
 	case 25:
 	case 36:
-		return fcn_004b49a0(t, s);
+		return gm_CheckCombinedAmountThreshold(t, s);
 	case 26:
 	case 37:
-		return fcn_004b49e0(t, s);
+		return gm_CheckPrimaryAmountThreshold(t, s);
 	case 27:
-		return fcn_004b4a20(t, s);
+		return gm_CheckSecondaryAmountThreshold(t, s);
 	case 41:
 		return gm_HasMinOwnedEntityPercent(t, s);
 	case 39:

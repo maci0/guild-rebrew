@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl fcn_0065f220(int, int);
+int __cdecl strcmpi(int, int);
 
 /* ADDRESS: GOLD 0x00402a70 */
 /* ADDRESS: GOLDTL 0x004032b0 */
@@ -14,7 +14,7 @@ void* __cdecl ch_FindCharacterByName(int a1)
 	do {
 		e = ch_CharacterSlots[i];
 		if (e != 0) {
-			if (fcn_0065f220(*(int*) ((char*) e + 0x34), a1) == 0) {
+			if (strcmpi(*(int*) ((char*) e + 0x34), a1) == 0) {
 				break;
 			}
 		}

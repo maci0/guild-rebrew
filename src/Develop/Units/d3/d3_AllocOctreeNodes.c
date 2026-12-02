@@ -5,19 +5,19 @@
 
 extern COLOR_OCTREE_NODE* g_6b6f20[6];
 extern int g_6b6308;
-void* __cdecl fcn_0064de9d(int n, int size);
+void* __cdecl calloc(int n, int size);
 
 /* ADDRESS: GOLDDE 0x00419b10 */
 int __cdecl d3_AllocOctreeNodes(void)
 {
 	COLOR_OCTREE_NODE** p;
 
-	g_6b6f20[0] = fcn_0064de9d(0x18, 1);
-	g_6b6f20[1] = fcn_0064de9d(0x18, 8);
-	g_6b6f20[2] = fcn_0064de9d(0x18, 0x40);
-	g_6b6f20[3] = fcn_0064de9d(0x18, 0x200);
-	g_6b6f20[4] = fcn_0064de9d(0x18, 0x1000);
-	g_6b6f20[5] = fcn_0064de9d(0x18, 0x8000);
+	g_6b6f20[0] = calloc(0x18, 1);
+	g_6b6f20[1] = calloc(0x18, 8);
+	g_6b6f20[2] = calloc(0x18, 0x40);
+	g_6b6f20[3] = calloc(0x18, 0x200);
+	g_6b6f20[4] = calloc(0x18, 0x1000);
+	g_6b6f20[5] = calloc(0x18, 0x8000);
 	for (p = g_6b6f20; (int) p <= (int) &g_6b6f20[5]; p++) {
 		if (*p == 0) {
 			return 0;

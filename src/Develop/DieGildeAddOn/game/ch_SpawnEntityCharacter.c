@@ -7,7 +7,6 @@ int __cdecl d3_FindSceneObject(int, int, int, int*);
 void __cdecl d3_TransformPoint(char*, char*, int*);
 int __cdecl gm_SelectEntityHeadSet(int);
 char* __cdecl ch_CreateAtPosition(char*, float*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 void __cdecl d3_SetObjectRotation(char*, int*);
 void __cdecl d3_UpdateEntityTextureVariant(char*);
 void __cdecl ch_AssignHeadIcon(char*);
@@ -65,7 +64,7 @@ have:
 		v6 = (char*) (v5 + 4);
 		*(char**) (entity + 0x184) = ch_CreateAtPosition(v6, opt);
 		if (*(char**) (entity + 0x184) != 0) {
-			fcn_0064d41a(*(char**) (*(char**) (entity + 0x184) + 0x34), g_68b0d8, *(int*) (entity + 4));
+			sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), g_68b0d8, *(int*) (entity + 4));
 			*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x204) = entity;
 			*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
 			if (rotPtr != 0) {

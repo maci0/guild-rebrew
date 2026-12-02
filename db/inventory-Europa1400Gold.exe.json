@@ -31025,8 +31025,31 @@
   },
   {
     "va": 6030640,
-    "size": 624,
-    "name": "fcn.005c0530"
+    "size": 368,
+    "name": "fcn.005c0530",
+    "extent_history": [
+      {
+        "old_size": 624,
+        "new_size": 368,
+        "reason": "Gold inventory 0x5c0530 (624 bytes) held two functions: the first ends with ret at 0x5c069e plus one NOP, the second starts with push ebp at 0x5c06a0 and ends with ret at 0x5c0798, NOPs to the end of the old extent at 0x5c07a0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-02T01:02:35.863653+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6031008,
+    "size": 256,
+    "name": "fcn.005c06a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 256,
+        "reason": "Gold inventory 0x5c0530 (624 bytes) held two functions: the first ends with ret at 0x5c069e plus one NOP, the second starts with push ebp at 0x5c06a0 and ends with ret at 0x5c0798, NOPs to the end of the old extent at 0x5c07a0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-02T01:02:35.863653+00:00"
+      }
+    ]
   },
   {
     "va": 6031264,
@@ -31064,8 +31087,31 @@
   },
   {
     "va": 6034048,
-    "size": 2384,
-    "name": "fcn.005c1280"
+    "size": 976,
+    "name": "fcn.005c1280",
+    "extent_history": [
+      {
+        "old_size": 2384,
+        "new_size": 976,
+        "reason": "Gold inventory 0x5c1280 (2384 bytes) held two functions: the first (frame 0x50) has its main ret at 0x5c160f and a reachable switch tail ending jmp 0x5c15c3 at 0x5c164a, one NOP at 0x5c164f; the second starts sub esp,0x2ec at 0x5c1650 and ends with ret at 0x5c1bc1, NOPs to 0x5c1bd0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-02T01:10:14.199949+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6035024,
+    "size": 1408,
+    "name": "fcn.005c1650",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1408,
+        "reason": "Gold inventory 0x5c1280 (2384 bytes) held two functions: the first (frame 0x50) has its main ret at 0x5c160f and a reachable switch tail ending jmp 0x5c15c3 at 0x5c164a, one NOP at 0x5c164f; the second starts sub esp,0x2ec at 0x5c1650 and ends with ret at 0x5c1bc1, NOPs to 0x5c1bd0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-02T01:10:14.199949+00:00"
+      }
+    ]
   },
   {
     "va": 6036432,
@@ -31102,8 +31148,31 @@
   },
   {
     "va": 6037312,
-    "size": 878,
-    "name": "fcn.005c1f40"
+    "size": 32,
+    "name": "fcn.005c1f40",
+    "extent_history": [
+      {
+        "old_size": 878,
+        "new_size": 32,
+        "reason": "Gold inventory 0x5c1f40 (878 bytes) held a wrapper and its callback: the wrapper pushes callback 0x5c1f60, calls 0x5c1c90 and tail-jumps to d3_EndCameraAndUiMode 0x52d7d0 at 0x5c1f55, 6 NOPs follow; the callback starts sub esp,0xac at 0x5c1f60 and ends with ret at 0x5c22ad, 2 NOPs to the next function at 0x5c22b0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-02T01:31:48.143165+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6037344,
+    "size": 848,
+    "name": "fcn.005c1f60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 848,
+        "reason": "Gold inventory 0x5c1f40 (878 bytes) held a wrapper and its callback: the wrapper pushes callback 0x5c1f60, calls 0x5c1c90 and tail-jumps to d3_EndCameraAndUiMode 0x52d7d0 at 0x5c1f55, 6 NOPs follow; the callback starts sub esp,0xac at 0x5c1f60 and ends with ret at 0x5c22ad, 2 NOPs to the next function at 0x5c22b0 (rebrew binary asm show).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-02T01:31:48.143165+00:00"
+      }
+    ]
   },
   {
     "va": 6038192,

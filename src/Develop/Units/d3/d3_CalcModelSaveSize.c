@@ -1,4 +1,4 @@
-/* GOLD twin of GOLDTL fcn_0044fba0: the count field sits at 0x1e0, not 0x1e4. */
+/* GOLD twin of GOLDTL d3_CalcMeshBinarySize: the count field sits at 0x1e0, not 0x1e4. */
 
 
 

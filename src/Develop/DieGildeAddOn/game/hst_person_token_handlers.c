@@ -1,7 +1,7 @@
 
 
 
-/* Owned (both targets) by src/GOLDTL.fcn_005b24b0.c. */
+/* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;
 
 void* __cdecl gm_LookupEntityRecordById(int);
@@ -34,7 +34,7 @@ unsigned short __cdecl gm_RandomMod(int);
 
 
 /* The original translation unit held this callee in the same file as
- * fcn_004af2f0, and msvc6's same-TU callee analysis is what keeps `w` in edx
+ * hst_HandleGeld, and msvc6's same-TU callee analysis is what keeps `w` in edx
  * across the call site below; without the body in view the allocator spills
  * `w` to a callee-saved register (object 267 bytes instead of 264). */
 /* ADDRESS: GOLD 0x004adff0 */
@@ -984,8 +984,8 @@ extern char* gm_RichterEvangelisch;
 void __cdecl gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void __cdecl cm_EnqueueStagedPacket(Msg*);
 
-/* In this file for the same reason as fcn_004af2f0: with the bodies of
- * fcn_004ae130/1c0/210 in view, c2 keeps the zero in edx across the first
+/* In this file for the same reason as hst_HandleGeld: with the bodies of
+ * gm_IsSlotActivePerson/1c0/210 in view, c2 keeps the zero in edx across the first
  * call; declared from another file the object is 16 bytes longer. */
 /* ADDRESS: GOLDTL 0x004b0780 */
 /* ADDRESS: GOLDDE 0x0049eaa0 */

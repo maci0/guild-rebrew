@@ -1,6 +1,6 @@
 int __cdecl m_is_tracked(void *);
 void __cdecl d3_DestroyEffect(int);
-void __cdecl fcn_00425bf0(int, int, int);
+void __cdecl evt_LogScriptError(int, int, int);
 
 /* ADDRESS: GOLD 0x0040f0c0 */
 int __cdecl fcn_0040f0c0(int *p)
@@ -12,6 +12,6 @@ int __cdecl fcn_0040f0c0(int *p)
 		return 0;
 	}
 	g = *(int *)0x6332b8;
-	fcn_00425bf0(g, *(int *)(g + 0x118), 0x5f29a8);
+	evt_LogScriptError(g, *(int *)(g + 0x118), 0x5f29a8);
 	return 0;
 }

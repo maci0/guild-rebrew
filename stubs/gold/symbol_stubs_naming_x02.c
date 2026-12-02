@@ -72,7 +72,5 @@ void* __cdecl d3_GetDefaultParticleColor(void)
 
 
 
-void __cdecl io_PollMouseInput(void)
-{
-}
+
 

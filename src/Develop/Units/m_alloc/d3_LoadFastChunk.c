@@ -9,7 +9,7 @@ typedef struct {
 
 void* __cdecl m_alloc(int size, char* tag);
 void* __cdecl vfs_OpenFastChunk(unsigned int a0);
-char* __cdecl fcn_0064d530(char* dest, char* src, int count);
+char* __cdecl strncpy(char* dest, char* src, int count);
 void __cdecl fcn_004011f0(void* a0, void* a1);
 void __cdecl vfs_ReadCString(void* a0, char* a1);
 void __cdecl vfs_ReadByte(void* a0, void* a1);
@@ -55,7 +55,7 @@ int __cdecl d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, i
 	inputStream = vfs_OpenFastChunk(a0);
 	if (inputStream != 0) {
 		chunk = (unsigned char*)m_alloc(0x2a4, "d3_io_fl:LoadFastChunk(obj)");
-		fcn_0064d530((char*)chunk, (char*)a1, 0x3f);
+		strncpy((char*)chunk, (char*)a1, 0x3f);
 		fcn_004011f0(inputStream, chunk + 0x1e4);
 		fcn_004011f0(inputStream, chunk + 0x44);
 		fcn_004011f0(inputStream, chunk + 0x4c);

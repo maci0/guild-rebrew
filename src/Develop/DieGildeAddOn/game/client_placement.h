@@ -18,9 +18,9 @@ int __cdecl lc_GetBauplatzPrefix(int key, char* out);
 int __cdecl lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj);
 char __cdecl lc_MatchGebaeudeBauplatzNode(char* object, void* context);
 char __cdecl lc_CollectVegetationObjects(char* object, void* context);
-char __cdecl fcn_0058fa00(char* object, void* context);
+char __cdecl lc_CollectVegetationObjects(char* object, void* context);
 void __cdecl lc_SetVegetationVisible(char* node, int flag);
-int __cdecl fcn_004b4a20(int id, char* thr);
+int __cdecl gm_CheckSecondaryAmountThreshold(int id, char* thr);
 void __cdecl lc_UpdateBuildingVegetation(char* e);
 
 #endif

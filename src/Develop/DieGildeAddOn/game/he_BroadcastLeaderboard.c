@@ -1,6 +1,6 @@
 /* Build the trade/shop inventory page: a header record with the five column
  * captions, the player's name and the two total labels, then one detail record
- * per listed entity, each handed to the page builder fcn_00402340. */
+ * per listed entity, each handed to the page builder nt_SendBroadcast. */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
 #include "Develop/client_types.h"
@@ -14,7 +14,6 @@ extern pos14_7f4c00 gm_GameTime;
 void __cdecl gm_AddTime(char*, int, int, int);
 void __cdecl gm_RankPlayers(int*, char*);
 int __cdecl io_FormatTextBuffer(char*, char*, ...);
-char* __cdecl fcn_0064d530(char*, const char*, unsigned int);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 
 #pragma pack(push, 1)
@@ -51,7 +50,7 @@ void __cdecl he_BroadcastLeaderboard(char* o)
 		*(unsigned short*) (h + 4) = 0xcf;
 		for (i = 0; i < 5; i++) {
 			io_FormatTextBuffer(text, "%s", i + 0x16b7);
-			fcn_0064d530(h + 6 + i * 0x18, text, 0x18);
+			strncpy(h + 6 + i * 0x18, text, 0x18);
 			h[6 + i * 0x18 + 0x17] = 0;
 		}
 		strcpy(h + 0x7e, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
@@ -73,19 +72,19 @@ void __cdecl he_BroadcastLeaderboard(char* o)
 			else
 				g[0x13] = 2;
 			*(s5_559200*) (g + 0x14) = *(s5_559200*) (e + 0x80);
-			fcn_0064d530(g + 0x19, e + 0x30, 0x18);
+			strncpy(g + 0x19, e + 0x30, 0x18);
 			g[0x30] = 0;
 			io_FormatTextBuffer(text, "%s", (e[9] ? 0x18f : 0x130) + (unsigned char) e[0x164]);
-			fcn_0064d530(g + 0x31, text, 0x20);
+			strncpy(g + 0x31, text, 0x20);
 			g[0x50] = 0;
 			io_FormatTextBuffer(text, "%s", (e[9] ? 0x11e : 0x114) + (unsigned char) e[0xd]);
-			fcn_0064d530(g + 0x51, text, 0x20);
+			strncpy(g + 0x51, text, 0x20);
 			g[0x50] = 0;
 			io_FormatTextBuffer(text, "%s", (e[9] ? 0x27b : 0x253) + (unsigned char) e[0x166]);
-			fcn_0064d530(g + 0x71, text, 0x24);
+			strncpy(g + 0x71, text, 0x24);
 			g[0x94] = 0;
 			io_FormatTextBuffer(text, "%s", (e[9] ? 0x27b : 0x253) + (unsigned char) e[0x169]);
-			fcn_0064d530(g + 0x95, text, 0x24);
+			strncpy(g + 0x95, text, 0x24);
 			g[0xb8] = 0;
 			nt_SendBroadcast(g, *(unsigned short*) (g + 4));
 		}

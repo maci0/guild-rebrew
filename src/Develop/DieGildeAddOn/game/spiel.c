@@ -3896,7 +3896,6 @@ extern int gm_EntityCount;
 void __cdecl gm_CleanupPlayerActions(void*);
 void __cdecl he_NotifyStraftatExpired(void*, void*);
 void __cdecl ch_DestroyCharacter(int*);
-int __cdecl fcn_0064d41a(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
 /* ADDRESS: GOLDDE 0x004f1e30 */
@@ -4008,10 +4007,10 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 		if (removeMode != 1) {
 			return;
 		}
-		fcn_0064d41a(buf, "gm_KillSpieler: Killing Player <id = %i> permanently", v4);
+		sprintf(buf, "gm_KillSpieler: Killing Player <id = %i> permanently", v4);
 		return;
 	}
-	fcn_0064d41a(buf, "gm_KillSpieler: Killing Player <id = %i>, holding data", v4);
+	sprintf(buf, "gm_KillSpieler: Killing Player <id = %i>, holding data", v4);
 }
 #endif
 
@@ -6029,7 +6028,7 @@ float __cdecl gm_GetManufacturerRating(int item)
 	def = g_item_def_table + item * 0x41;
 	return sum * *(int*) (def + 0x22) / (int) *(unsigned short*) (def + 0x36);
 }
-#if defined(REBREW_SERVER) /* Gold 0x508820 is the GoldTL body (GOLD.fcn_00508820.c), not this one */
+#if defined(REBREW_SERVER) /* Gold 0x508820 is the GoldTL body (GOLD.eval_ObjektPreis2Credits.c), not this one */
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10017d80 */
 double __cdecl eval_ObjektPreis2Credits(int entity_index, int param2)

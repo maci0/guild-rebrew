@@ -2,7 +2,7 @@ int __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl he_fn_Handlung(void);
 int __cdecl he_StartHandlungSearch(int a, ...);
 void __cdecl d2_BuildPersonStatusDesc(int *out);
-int __cdecl gm_MatchesTargetFilter(unsigned short a, unsigned short b, int c, int d);
+int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cbe00 */
 /* ADDRESS: GOLDDE 0x005ad890 */

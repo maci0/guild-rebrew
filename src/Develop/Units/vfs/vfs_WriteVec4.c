@@ -1,7 +1,7 @@
 
 
 // Client twin of GOLD's fcn_00401320 (0x401320, 23 B): the client calls
-// fcn_00401260 on four consecutive ints; GOLD calls fcn_00430e30 once.
+// vfs_WriteInt32 on four consecutive ints; GOLD calls vfs_fwrite once.
 
 #ifdef REBREW_GOLD
 void __cdecl vfs_WriteDword(int, int);

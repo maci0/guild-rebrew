@@ -1,5 +1,4 @@
 #include <string.h>
-int __cdecl fcn_0064f170(void*, char*, int);
 void* __cdecl sb_PrepareVoice(int, char*);
 int __cdecl d3snd_AttachSoundSource(void*, void*, int, float);
 int __cdecl d3snd_PlaySource(int, int, int, int);
@@ -13,7 +12,7 @@ void __cdecl d3snd_PlayNamedSceneSound(char* p)
 	char* s;
 	char* d;
 
-	r = fcn_0064f170(p, (char*) 0x6a1f7c, 4);
+	r = strncmp(p, (char*) 0x6a1f7c, 4);
 	if (r != 0)
 		return;
 

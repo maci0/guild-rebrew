@@ -12,8 +12,8 @@ typedef struct Vert {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* __cdecl vfs_ReadConfigLine(void*);
-char* __cdecl fcn_0064f026(char*, char*);
-double __cdecl fcn_0064d62e(char*);
+char* __cdecl strtok(char*, char*);
+double __cdecl atof(char*);
 
 /* ADDRESS: GOLDDE 0x004433d0 */
 void __cdecl d3_ParseMeshVertices(void* r, char* o)
@@ -23,9 +23,9 @@ void __cdecl d3_ParseMeshVertices(void* r, char* o)
 
 	for (i = 0; i < *(int*) (o + 0x24); i++) {
 		line = vfs_ReadConfigLine(r);
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x = (float) fcn_0064d62e(fcn_0064f026(line, " "));
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y = (float) fcn_0064d62e(fcn_0064f026(0, " "));
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z = (float) fcn_0064d62e(fcn_0064f026(0, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x = (float) atof(strtok(line, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y = (float) atof(strtok(0, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z = (float) atof(strtok(0, " "));
 		(*(int*) (o + 0x28))++;
 	}
 	vfs_ReadConfigLine(r);

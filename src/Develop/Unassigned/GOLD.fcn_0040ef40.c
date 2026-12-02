@@ -1,4 +1,4 @@
-void __cdecl fcn_00425bf0(int, int, int);
+void __cdecl evt_LogScriptError(int, int, int);
 
 /* ADDRESS: GOLD 0x0040ef40 */
 int __cdecl fcn_0040ef40(int *slot, unsigned char *tag)
@@ -11,7 +11,7 @@ int __cdecl fcn_0040ef40(int *slot, unsigned char *tag)
 	obj = *slot;
 	if (obj == 0) {
 		g = *(int *)0x6332b8;
-		fcn_00425bf0(g, *(int *)(g + 0x118), 0x5f2988);
+		evt_LogScriptError(g, *(int *)(g + 0x118), 0x5f2988);
 		return 0;
 	}
 	cur = *(unsigned char *)(obj + 0x212);

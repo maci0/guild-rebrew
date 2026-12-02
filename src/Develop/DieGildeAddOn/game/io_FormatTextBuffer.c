@@ -74,17 +74,13 @@ extern char g_699a68[];
 extern char gm_ActiveTownIndex[];
 
 int __cdecl io_SelectDelimitedString(char*, int, int);
-int __cdecl fcn_0064d530(char*, const char*, unsigned int);
 int __cdecl atoi(char*);
-int __cdecl fcn_0064d41a(char*, const char*, ...);
-int __cdecl fcn_0064d740(char*, char*, int);
 int __cdecl io_CopyTrailingDigits(char*, int, char*);
 int __cdecl main_GetLanguage(void);
 void __cdecl gm_PackGameTime(void*, void*);
 int __cdecl gm_GetSeasonFromDate(char*, int);
 int __cdecl d2_FormatCurrencyString(int, int, char*);
 int __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
-int __cdecl fcn_00657a73(int, char*, int);
 int __cdecl ReportClientMessage(char*);
 int __cdecl gm_RandomMod(int);
 int __cdecl __isctype(int, int);
@@ -172,7 +168,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 		if (strlen(p) > 0x17c0) {
 			return;
 		}
-		fcn_0064d530(text.buf, p, 0x17c0);
+		strncpy(text.buf, p, 0x17c0);
 	} else {
 		strcpy(text.buf, (char*) format_selector);
 	}
@@ -232,7 +228,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = p;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + e;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
+				memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 				break;
 			}
@@ -305,7 +301,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + e;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
+			memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			grammar_state = 0;
 			flag = 0;
@@ -327,7 +323,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = text.tmp;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 2;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
+				memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			} else {
 				j = *(int*) (cursor - 4);
@@ -338,13 +334,13 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = text.tmp;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 1;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) + 1 - i);
+				memcpy(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) + 1 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			}
 			break;
 		case 'I':
 			if (r != -1) {
-				fcn_00657a73(r, fmt_scratch + 0x18, 10);
+				itoa(r, fmt_scratch + 0x18, 10);
 				strcpy(num, "%0");
 				strcat(num, fmt_scratch + 0x18);
 				strcat(num, "i");
@@ -372,7 +368,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = num;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 2;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
+				memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			} else {
 				cursor += 4;
@@ -409,7 +405,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = slot298;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 1;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) + 1 - i);
+				memcpy(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) + 1 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			}
 			break;
@@ -423,7 +419,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + i - 1;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
+			memcpy(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			break;
 		case 'w':
@@ -436,7 +432,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + i - 1;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
+			memcpy(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			break;
 		case 'f':
@@ -447,10 +443,10 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				j = 0;
 			}
 			if (r != -1) {
-				fcn_00657a73(r, fmt_scratch + 0x18, 10);
+				itoa(r, fmt_scratch + 0x18, 10);
 				strcpy(num, "%0");
 				strcat(num, fmt_scratch + 0x18);
-				fcn_00657a73(j, fmt_scratch + 0x18, 10);
+				itoa(j, fmt_scratch + 0x18, 10);
 				strcat(num, ".");
 				strcat(num, fmt_scratch + 0x18);
 				strcat(num, "f");
@@ -466,10 +462,10 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = text.tmp;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 4;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
+				memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			} else {
-				fcn_00657a73(j, fmt_scratch + 0x18, 10);
+				itoa(j, fmt_scratch + 0x18, 10);
 				strcpy(num, "%.");
 				strcat(num, fmt_scratch + 0x18);
 				strcat(num, "f");
@@ -485,7 +481,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = text.tmp;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 3;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
+				memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 1 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			}
 			break;
@@ -503,21 +499,21 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 		case 'u':
 			k = i - ((r != -1) ? 2 : 1);
 			grammar_state = 1;
-			fcn_0064d740(text.buf + k, text.buf + i + 1,
+			memcpy(text.buf + k, text.buf + i + 1,
 				(int) strlen(text.buf) - i);
 			i = k - 1;
 			break;
 		case 'U':
 			k = i - ((r != -1) ? 2 : 1);
 			grammar_state = 2;
-			fcn_0064d740(text.buf + k, text.buf + i + 1,
+			memcpy(text.buf + k, text.buf + i + 1,
 				(int) strlen(text.buf) - i);
 			i = k - 1;
 			break;
 		case 'b':
 			k = i - ((r != -1) ? 2 : 1);
 			grammar_state = 3;
-			fcn_0064d740(text.buf + k, text.buf + i + 1,
+			memcpy(text.buf + k, text.buf + i + 1,
 				(int) strlen(text.buf) - i);
 			i = k - 1;
 			break;
@@ -525,7 +521,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			k = i - ((r != -1) ? 2 : 1);
 			if (text.buf[k] == '%') {
 				grammar_state = 4;
-				fcn_0064d740(text.buf + k, text.buf + i + 1,
+				memcpy(text.buf + k, text.buf + i + 1,
 					(int) strlen(text.buf) - i);
 				i = k - 1;
 				break;
@@ -535,14 +531,14 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 		case 'e':
 			k = i - ((r != -1) ? 2 : 1);
 			grammar_state = 5;
-			fcn_0064d740(text.buf + k, text.buf + i + 1,
+			memcpy(text.buf + k, text.buf + i + 1,
 				(int) strlen(text.buf) - i);
 			i = k - 1;
 			break;
 		case 'E':
 			k = i - ((r != -1) ? 2 : 1);
 			grammar_state = 6;
-			fcn_0064d740(text.buf + k, text.buf + i + 1,
+			memcpy(text.buf + k, text.buf + i + 1,
 				(int) strlen(text.buf) - i);
 			i = k - 1;
 			break;
@@ -560,7 +556,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + i - 3;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
+			memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			break;
 		case 'a':
@@ -571,7 +567,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = text.tmp;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + i - 1;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
+				memcpy(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 				break;
 			}
@@ -579,7 +575,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + i - 1;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
+			memcpy(cp_dst + cp_n, text.buf + i + 1, (int) strlen(text.buf) - i + 1);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			break;
 		case 'D':
@@ -591,7 +587,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + i - 1;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
+			memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			break;
 		case 'G':
@@ -630,7 +626,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				cp_src = slot98;
 				cp_n = (int) strlen(cp_src);
 				cp_dst = text.buf + e;
-				fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
+				memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 				break;
 			}
@@ -691,7 +687,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = text.tmp;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + e;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
+			memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) + 2 - i);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			grammar_state = 0;
 			break;
@@ -711,7 +707,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				e++;
 			} while (j != 0);
-			fcn_0064d530((char*) tab78, text.buf + i + 3, e - i - 4);
+			strncpy((char*) tab78, text.buf + i + 3, e - i - 4);
 			j = atoi((char*) tab78);
 			r = format_selector;
 			while (r < txt_EntryCount) {
@@ -732,12 +728,12 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			cp_src = p;
 			cp_n = (int) strlen(cp_src);
 			cp_dst = text.buf + i - 1;
-			fcn_0064d740(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) - (i - e) + 5);
+			memcpy(cp_dst + cp_n, text.buf + i, (int) strlen(text.buf) - (i - e) + 5);
 			memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 			break;
 		case '%':
 			text.buf[i - 1] = 0x16;
-			fcn_0064d740(text.buf + i, text.buf + i + 1,
+			memcpy(text.buf + i, text.buf + i + 1,
 				(int) strlen(text.buf) - i + 1);
 			break;
 			default:

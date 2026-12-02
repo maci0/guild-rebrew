@@ -41,10 +41,13 @@ int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005b07a0 */
-void __cdecl d2_PopulateProdSettingBars(int dlg, Entry* list, int* bars, int* icons)
+void __cdecl d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 {
 	int i;
 	int h;
+	Entry* list;
+
+	list = (Entry*)rawList;
 
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) ((int) "$C"));
@@ -54,11 +57,21 @@ void __cdecl d2_PopulateProdSettingBars(int dlg, Entry* list, int* bars, int* ic
 	for (i = 0; i < 7; i++) {
 		if (list[i].id != 0) {
 			h = d2_AddElementToWindow(0xf, i * 0x30, list[i].id + 0xdf, d2_CurrentWindowId);
+#if defined(REBREW_GOLD)
+			g_00f8f080[h].flags = 3;
+			*(char**)((char*)&g_00f8f080[h] + 0x2e8) = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[list[i].id].kind;
+#else
 			((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0 = 3;
 			((D2_CONTROL_TL*) d2_Controls)[h].associated_object = (char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[list[i].id].kind;
+#endif
 			d2_SetElementEnabled(h, 1);
+#if defined(REBREW_GOLD)
+			g_00f8f080[h].f4c = 1;
+			g_00f8f080[h].f28 = list[i].b5 == 0;
+#else
 			((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[h].value_038 = list[i].b5 == 0;
+#endif
 			icons[i] = h;
 			bars[i] = d2_AddWindowValueGauge(0x64, i * 0x30 + 0xc, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
 			d2_SetElementValue(bars[i], 0, 0x64, list[i].b4);

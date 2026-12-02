@@ -1,5 +1,5 @@
 
-// fcn_0047ca00 — r=fcn_0041e670(a,b,c); [0xf8a638] = (r<<16)|r.
+// d2_SetSolidColor16 — r=d3_PackSurfaceRgb(a,b,c); [0xf8a638] = (r<<16)|r.
 
 int __cdecl d3_PackSurfaceRgb(int, int, int);
 

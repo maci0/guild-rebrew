@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_UnitAxisVectors[3];
-extern void *__cdecl sub_4cef30(int);
-extern void *__cdecl sub_4ce610(void *);
-extern int __cdecl sub_64d41a(char *, unsigned long, int, int);
-extern void *__cdecl sub_445600(int, int, int, char *);
-extern int __cdecl sub_455350(void *, void *, float *);
-extern char __cdecl sub_45b990(void *, float *, int *, int *, float *);
-extern int __cdecl sub_407e30(void *, float *, float *, int, int, int *, int *, int, int);
-extern int __cdecl sub_45b920(void *, int, int, float *);
-extern int __cdecl sub_402ab0(void *, float *, int);
-extern int __cdecl sub_455140(void *, float *, float *);
-extern float __cdecl sub_451380(float *, float *);
-extern void __cdecl sub_438cb0(void *, float *);
+extern void *__cdecl gm_LookupEntityRecordIn32SlotTable(int);
+extern void *__cdecl gm_GetEquippedCombatGear(void *);
+extern int __cdecl sprintf(char *, unsigned long, int, int);
+extern void *__cdecl d3_FindSceneObject(int, int, int, char *);
+extern int __cdecl d3_TransformPoint(void *, void *, float *);
+extern char __cdecl d3sm_3D2SuperMap(void *, float *, int *, int *, float *);
+extern int __cdecl ch_FindWalkableCell(void *, float *, float *, int, int, int *, int *, int, int);
+extern int __cdecl d3_GridPointToWorld(void *, int, int, float *);
+extern int __cdecl ch_SetPosition(void *, float *, int);
+extern int __cdecl d3_TransformDirection(void *, float *, float *);
+extern float __cdecl d3_SignedPlanarAngle(float *, float *);
+extern void __cdecl d3_SetObjectRotation(void *, float *);
 
 /* ADDRESS: GOLDTL 0x004d2c80 */
 /* ADDRESS: GOLDDE 0x004bff70 */
@@ -27,33 +27,33 @@ void __cdecl cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
         v = arr[j];
         if (v == -1)
             continue;
-        actor = sub_4cef30(v);
+        actor = gm_LookupEntityRecordIn32SlotTable(v);
         if (actor == 0)
             continue;
-        p = sub_4ce610(actor);
+        p = gm_GetEquippedCombatGear(actor);
         q = (unsigned long *)p;
         if (q != 0 && (*q == 0x174 || *q == 0x176 || *q == 0x15e || *q == 0x160)) {
 
-            sub_64d41a(buf, 0x68bcd8, teamTag, special++);
+            sprintf(buf, 0x68bcd8, teamTag, special++);
 
 
         } else {
-            sub_64d41a(buf, 0x68bcc4, teamTag, ordinary++);
+            sprintf(buf, 0x68bcc4, teamTag, ordinary++);
         }
-        dummy = sub_445600(0, 0x100, 0, buf);
+        dummy = d3_FindSceneObject(0, 0x100, 0, buf);
         if (dummy == 0)
             continue;
-        sub_455350(dummy, (char *)dummy + 0x4c, position);
-        ok = sub_45b990(floor, position, &col, &row, &height);
+        d3_TransformPoint(dummy, (char *)dummy + 0x4c, position);
+        ok = d3sm_3D2SuperMap(floor, position, &col, &row, &height);
         if (!ok)
             return;
         p = (char *)*(void **)((char *)*(void **)((char *)actor + 0x184) + 0x34) + 0x4c;
-        sub_407e30(floor, p, p, col, row, &x, &y, 2, 0);
-        sub_45b920(floor, x, y, position);
-        sub_402ab0(*(void **)((char *)actor + 0x184), position, 1);
-        rotation[0] = 0.0f; rotation[1] = 0.0f; rotation[2] = 0.0f; sub_455140(dummy, d3_UnitAxisVectors, direction);
-        rotation[1] = sub_451380(d3_UnitAxisVectors, direction);
-        sub_438cb0(*(void **)((char *)*(void **)((char *)actor + 0x184) + 0x34), rotation);
+        ch_FindWalkableCell(floor, p, p, col, row, &x, &y, 2, 0);
+        d3_GridPointToWorld(floor, x, y, position);
+        ch_SetPosition(*(void **)((char *)actor + 0x184), position, 1);
+        rotation[0] = 0.0f; rotation[1] = 0.0f; rotation[2] = 0.0f; d3_TransformDirection(dummy, d3_UnitAxisVectors, direction);
+        rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
+        d3_SetObjectRotation(*(void **)((char *)*(void **)((char *)actor + 0x184) + 0x34), rotation);
     }
     return;
 }

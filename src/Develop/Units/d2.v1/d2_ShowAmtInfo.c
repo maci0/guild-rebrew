@@ -34,3 +34,14 @@ void __cdecl d2_ShowAmtInfo(int k)
 	} while (main_RunFrameLoop(d2_ShowAmtInfo, 0x657c7) != 0);
 	d2_DestroyForm(h);
 }
+
+#if defined(REBREW_GOLD)
+void __cdecl d3_EndCameraAndUiMode(void);
+
+/* ADDRESS: GOLD 0x005c1c70 */
+void __cdecl d2_RunModalDialogAndRestoreCamera(void)
+{
+	((void (__cdecl *)(void*, int, int))0x005c1c90)((void*)0x005c1650, *(int*)0x0143a3f0, 1);
+	d3_EndCameraAndUiMode();
+}
+#endif

@@ -22,7 +22,7 @@ void __cdecl cm_RequestModifyHealth(int a1, int a2);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl nt_FormatPacketStats(void);
 void __cdecl nt_ResetPacketStats(void);
-int __cdecl fcn_0064d41a(char* out, char* fmt, ...);
+int __cdecl sprintf(char* out, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x0053fc80 */
 /* ADDRESS: GOLDDE 0x00526790 */
@@ -51,7 +51,7 @@ void __cdecl main_RundenBeginn(void)
 		bufA[i] = 0;
 	nt_FormatPacketStats();
 	nt_ResetPacketStats();
-	fcn_0064d41a(bufA, "main_RundenBeginn(): init round no %i", *(int*) &g_774950);
+	sprintf(bufA, "main_RundenBeginn(): init round no %i", *(int*) &g_774950);
 	slot2 = (char*) &gm_SlotTableKindView;
 	do {
 		if (*(unsigned short*) (slot2 - 2) == 0xffff)

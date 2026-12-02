@@ -1,12 +1,12 @@
 #if defined(REBREW_GOLD)
-#define fcn_00503fe0 gm_StartFilteredEntitySearch
-#define fcn_00502850 gm_NextEntityQueryMatch
-#define fcn_0042e410 gm_RandomMod
+#define gm_StartFilteredEntitySearch gm_StartFilteredEntitySearch
+#define gm_NextEntityQueryMatch gm_NextEntityQueryMatch
+#define gm_RandomMod gm_RandomMod
 #define fcn_00545e80 he_MessageBoxQuickjump
-#define fcn_00504b30 gm_SetupEntityQuery
+#define gm_SetupEntityQuery gm_SetupEntityQuery
 #endif
 #include "Develop/client_types.h"
-char* __cdecl fcn_00503fe0(int a, int b, int c);
+char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 char* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl cm_SendCancelCharacterActions(int id);
 void __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* label);
@@ -14,8 +14,8 @@ int __cdecl he_AssignActionSlot(int a, int b, int c, int d);
 int __cdecl gm_AddTime(char* sel, int a, int b, int c);
 int __cdecl gm_GetBuildingTechEffect(char* e, int a, int b);
 char* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-char* __cdecl fcn_00502850(void);
-int __cdecl fcn_0042e410(int code);
+char* __cdecl gm_NextEntityQueryMatch(void);
+int __cdecl gm_RandomMod(int code);
 int __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 int __cdecl fcn_00545e80(int a, int b, char* s, int c, int d, int e, int f,
     int g, int h);
@@ -24,7 +24,7 @@ void __cdecl cm_SendRemoveLinkedObject(int a, int b, int c);
 int __cdecl cm_GetCommandStatus(int h);
 int* __cdecl cm_GetCommandResult(int h);
 char* __cdecl cut_FindCutsceneById(int h);
-char* __cdecl fcn_00504b30(char* p);
+char* __cdecl gm_SetupEntityQuery(char* p);
 void __cdecl he_FreeAction(char* e);
 int __cdecl cut_GetBuildingCombatType(char* e);
 int __cdecl gm_TransferAndSellAssets(char* a, char* b, char* c, char* d);
@@ -72,8 +72,8 @@ void __cdecl he_RunAngriff(char* ent)
 	value = 1.0f;
 	switch (*(int*) (ent + 0x70)) {
 	case 0:
-		e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xac));
-		target = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xac));
+		target = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 		if (e2 != 0 && target != 0) {
 			ids = (int*) (ent + 0x8c);
 			count = 8;
@@ -130,7 +130,7 @@ void __cdecl he_RunAngriff(char* ent)
 		*(int*) (ent + 0x70) = 2;
 		return;
 	case 2:
-		e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 		if (e2 == 0) {
 			*(int*) (ent + 0x70) = -1;
 			return;
@@ -141,7 +141,7 @@ void __cdecl he_RunAngriff(char* ent)
 		    + *(unsigned short*) (ent + 8) * 0x21c);
 		slot = gm_GetBuildingTechEffect(e2, 5, 1);
 		prob = (float) ((double) slot * 0.01 + 1.0);
-		e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 		target = gm_QueryEntities(*(int*) (e2 + 0x5d), 1, 0, 0xca);
 		count = (int) target;
 		while (target != 0) {
@@ -150,13 +150,13 @@ void __cdecl he_RunAngriff(char* ent)
 				    (unsigned char) target[0x37] + 100.0) * 0.01;
 				break;
 			}
-			target = fcn_00502850();
+			target = gm_NextEntityQueryMatch();
 			count = (int) target;
 		}
 		if (*(int*) ANGRIFF_VA_774800 != 0) {
 			value = 10.0f;
 		}
-		rnd = fcn_0042e410(0x4b) & 0xffff;
+		rnd = gm_RandomMod(0x4b) & 0xffff;
 		if ((float) rnd + value * 100.0f > prob * 125.0f) {
 			memset(msg, 0, 0x114);
 			msg[8] = 3;
@@ -189,7 +189,7 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (msg + 0x100) = -1;
 			*(int*) (msg + 0x104) = -1;
 			*(int*) (msg + 0x108) = -1;
-			e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
+			e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 			*(int*) (msg + 0x10c) = *(int*) (e2 + 1);
 			slot = 0;
 			e2 = ent + 0x8c;
@@ -221,8 +221,8 @@ void __cdecl he_RunAngriff(char* ent)
 				*(int*) (ent + 0x70) = 3;
 				goto tail;
 			}
-			e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
-			target = fcn_00503fe0(1, 1, *(int*) (ent + 0xac));
+			e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+			target = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xac));
 			j = gm_TransferAndSellAssets(target, e2, (char*) (ANGRIFF_VA_7F4CA0
 			    + *(unsigned short*) (ent + 8) * 0x21c),
 			    (char*) (ANGRIFF_VA_7F4CA0
@@ -248,7 +248,7 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (ent + 0x70) = 5;
 tail:
 			if (count != 0) {
-				e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
+				e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 				if (e2 != 0) {
 					cm_SendRemoveLinkedObject(*(int*) (e2 + 1), -1,
 					    *(int*) ((char*) count + 2));
@@ -256,8 +256,8 @@ tail:
 			}
 			return;
 		}
-		e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
-		target = fcn_00503fe0(1, 1, *(int*) (ent + 0xac));
+		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+		target = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xac));
 		j = cut_GetBuildingCombatType(e2) + 0x1125;
 		io_FormatTextBuffer(text, 0x114b, j,
 		    (int) *(unsigned short*) (target + 0x27), target, j);
@@ -308,9 +308,9 @@ tail:
 	case -2:
 	case -1:
 	case 5:
-		e2 = fcn_00503fe0(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 		if (e2 != 0) {
-			slot = (int) fcn_00504b30(e2);
+			slot = (int) gm_SetupEntityQuery(e2);
 		}
 		ids = (int*) (ent + 0x8c);
 		count = 8;
@@ -354,9 +354,9 @@ tail:
 }
 
 #if defined(REBREW_GOLD)
-#undef fcn_00503fe0
-#undef fcn_00502850
-#undef fcn_0042e410
+#undef gm_StartFilteredEntitySearch
+#undef gm_NextEntityQueryMatch
+#undef gm_RandomMod
 #undef fcn_00545e80
-#undef fcn_00504b30
+#undef gm_SetupEntityQuery
 #endif

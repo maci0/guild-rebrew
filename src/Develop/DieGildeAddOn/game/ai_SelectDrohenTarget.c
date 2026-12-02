@@ -12,7 +12,7 @@ int __cdecl ai_SelectDrohenTarget(char* entity, char* res, char* out)
 {
 	int d[32];
 	int ids[32];
-	int vb[2]; /* holds the double result of fcn_0050f980; an aligned double local forces an EBP frame */
+	int vb[2]; /* holds the double result of gm_CalcEntityFavor; an aligned double local forces an EBP frame */
 	int remaining;
 	int i;
 	int count;
