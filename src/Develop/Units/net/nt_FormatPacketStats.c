@@ -14,17 +14,17 @@ void __cdecl nt_FormatPacketStats(void)
 	char buf[256];
 	unsigned int* p;
 
-	sprintf(buf, "Recv: %u Packets w/ %u bytes, Send: %u Packets w/ %u bytes", nt_ReceivedPacketCount, nt_ReceivedBytes, nt_SentPacketCount, nt_SentBytes);
+	sprintf(buf, "Recv: %u Packets w/ %u bytes, Send: %u Packets w/ %u bytes", nt_ReceivedPacketCount, (unsigned int) nt_ReceivedBytes, (unsigned int) nt_SentPacketCount, (unsigned int) nt_SentBytes);
 	p = (unsigned int*) &nt_PacketStats;
 	for (i = 0; i < 0x6a; i++, p += 4) {
 		sprintf(buf, "%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)", i,
 		        p[0],
 		        ((double) p[0] * 100.0) / nt_ReceivedPacketCount,
 		        p[1],
-		        ((double) p[1] * 100.0) / nt_ReceivedBytes,
+		        ((double) p[1] * 100.0) / (unsigned int) nt_ReceivedBytes,
 		        p[2],
-		        ((double) p[2] * 100.0) / nt_SentPacketCount,
+		        ((double) p[2] * 100.0) / (unsigned int) nt_SentPacketCount,
 		        p[3],
-		        ((double) p[3] * 100.0) / nt_SentBytes);
+		        ((double) p[3] * 100.0) / (unsigned int) nt_SentBytes);
 	}
 }
