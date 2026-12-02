@@ -1,4 +1,30 @@
 #include "d2_capacity.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#if defined(REBREW_GOLD)
+typedef D2_CONTROL_GOLD Slot;
+typedef GuiWin HitParent;
+#define HIT_FIELD(s, gold, tl) ((s)->gold)
+#define HIT_POS(v) ((short) (v))
+#define HIT_OWNER(s) ((char*) (s)->value_040)
+#define HIT_AUX(s) (*(int*) ((char*) (s) + 0x54))
+#define HIT_PARENT(s) ((HitParent*) (s)->parent)
+#define HIT_PARENT_ID(p) ((p)->id)
+#define HIT_PARENT_X(p) ((p)->x)
+#define HIT_PARENT_Y(p) ((p)->y)
+#define HIT_PARENT_W(p) ((p)->width)
+#define HIT_PARENT_H(p) ((p)->height)
+#define HIT_PARENT_RESULT(p) (*(int*) (p))
+#define HIT_STACK (*(Slot***) 0x006ed964)
+#define HIT_CAPACITY 0x300
+#define HIT_ITEMS ((Slot*) g_00f8f080)
+#define HIT_WINDOW_ENABLED(id) (*(int*) (0xf8f120 + (id) * 0x3c4 + 0x264))
+#define HIT_WINDOW (*(int*) 0x005fe730)
+#define HIT_CONTROL (*(int*) 0x005fe714)
+#define HIT_RESULT (*(int*) 0x005fe72c)
+#define HIT_INPUT_RESULT(s) (((s)->flags_1c0 & 0x10) >> 4)
+#else
+typedef int HitParent;
 typedef struct Slot {
 	int id;
 	int used;
@@ -48,8 +74,27 @@ extern void** d2_ZOrderStack;
 extern int g_67d38c;
 extern int g_67d388;
 extern int g_67d374;
+#define HIT_FIELD(s, gold, tl) ((s)->tl)
+#define HIT_POS(v) (v)
+#define HIT_OWNER(s) ((s)->owner)
+#define HIT_AUX(s) ((s)->f64)
+#define HIT_PARENT(s) ((s)->link)
+#define HIT_PARENT_ID(p) ((p)[0x27c / 4])
+#define HIT_PARENT_X(p) ((p)[1])
+#define HIT_PARENT_Y(p) ((p)[2])
+#define HIT_PARENT_W(p) ((p)[3])
+#define HIT_PARENT_H(p) ((p)[4])
+#define HIT_PARENT_RESULT(p) (*(p))
+#define HIT_STACK ((Slot**) d2_ZOrderStack)
+#define HIT_CAPACITY d2_ELEMENT_CAPACITY
+#define HIT_ITEMS ((Slot*) d2_Controls)
+#define HIT_WINDOW_ENABLED(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x238])
+#define HIT_WINDOW g_67d38c
+#define HIT_CONTROL g_67d374
+#define HIT_RESULT g_67d388
+#define HIT_INPUT_RESULT(s) (((s)->flags1d0 & 0x10) ? 1 : 2)
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 
 int __cdecl d2_HitTestRenderableForm(int x, int y);
 
@@ -61,7 +106,7 @@ int __cdecl d2_HitTestGui(int x, int y)
 	int hidden;
 	Slot* s;
 	Slot* w;
-	int* lk;
+	HitParent* lk;
 	int left;
 	int right;
 	int top;
@@ -69,63 +114,70 @@ int __cdecl d2_HitTestGui(int x, int y)
 	int r;
 
 	d2_HitTestWindow(x, y);
-	g_67d38c = -1;
-	g_67d374 = -1;
-	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
+	HIT_WINDOW = -1;
+	HIT_CONTROL = -1;
+	for (i = HIT_CAPACITY - 1; i >= 0; i--) {
 		hidden = 0;
-		s = ((Slot**)d2_ZOrderStack)[i];
+		s = HIT_STACK[i];
 		if (s) {
-			if (s->owner) {
-				hidden = *(int*) (s->owner + 0x198);
+			if (HIT_OWNER(s)) {
+				hidden = *(int*) (HIT_OWNER(s) + 0x198);
 			}
-			if (x >= s->x && x <= s->x + s->w && y >= s->y && y <= s->y + s->h && !hidden
-				&& y >= s->top && y <= s->bottom && !s->hidden4c && !s->hidden48 && ((Slot*)d2_Controls)[s->id].type == 0x40 && *(int*) &((D2_WIN*)d2_Windows)[s->result].pad3c[0x238]) {
-				g_67d38c = s->result;
+			if (HIT_POS(x) >= s->x && HIT_POS(x) <= s->x + HIT_FIELD(s, width, w) &&
+				HIT_POS(y) >= s->y && HIT_POS(y) <= s->y + HIT_FIELD(s, height, h) && !hidden &&
+				HIT_POS(y) >= HIT_FIELD(s, clip_top, top) && HIT_POS(y) <= HIT_FIELD(s, clip_bottom, bottom) &&
+				!HIT_FIELD(s, hidden, hidden4c) && !HIT_FIELD(s, value_038, hidden48) &&
+				HIT_FIELD(&HIT_ITEMS[HIT_FIELD(s, value_000, id)], kind, type) == 0x40 &&
+				HIT_WINDOW_ENABLED(HIT_FIELD(s, value_078, result))) {
+				HIT_WINDOW = HIT_FIELD(s, value_078, result);
 				break;
 			}
 		}
 	}
-	for (i = d2_ELEMENT_CAPACITY - 1; i >= 0; i--) {
+	for (i = HIT_CAPACITY - 1; i >= 0; i--) {
 		hidden = 0;
-		s = ((Slot**)d2_ZOrderStack)[i];
+		s = HIT_STACK[i];
 		if (s) {
-			if (s->owner) {
-				hidden = *(int*) (s->owner + 0x198);
+			if (HIT_OWNER(s)) {
+				hidden = *(int*) (HIT_OWNER(s) + 0x198);
 			}
-			if (x >= s->x && x <= s->x + s->w && y >= s->y && y <= s->y + s->h && !hidden) {
-				lk = s->link;
+			if (HIT_POS(x) >= s->x && HIT_POS(x) <= s->x + HIT_FIELD(s, width, w) &&
+				HIT_POS(y) >= s->y && HIT_POS(y) <= s->y + HIT_FIELD(s, height, h) && !hidden) {
+				lk = HIT_PARENT(s);
 				if (lk) {
-					w = &((Slot*)d2_Controls)[lk[0x27c / 4]];
-					left = lk[1] > w->left ? lk[1] : w->left;
-					right = lk[1] + lk[3] < w->right ? lk[1] + lk[3] : w->right;
-					top = lk[2] > w->top ? lk[2] : w->top;
-					bottom = lk[2] + lk[4] < w->bottom ? lk[2] + lk[4] : w->bottom;
+					w = &HIT_ITEMS[HIT_PARENT_ID(lk)];
+					left = HIT_PARENT_X(lk) > HIT_FIELD(w, clip_left, left) ? HIT_PARENT_X(lk) : HIT_FIELD(w, clip_left, left);
+					right = HIT_PARENT_X(lk) + HIT_PARENT_W(lk) < HIT_FIELD(w, clip_right, right) ? HIT_PARENT_X(lk) + HIT_PARENT_W(lk) : HIT_FIELD(w, clip_right, right);
+					top = HIT_PARENT_Y(lk) > HIT_FIELD(w, clip_top, top) ? HIT_PARENT_Y(lk) : HIT_FIELD(w, clip_top, top);
+					bottom = HIT_PARENT_Y(lk) + HIT_PARENT_H(lk) < HIT_FIELD(w, clip_bottom, bottom) ? HIT_PARENT_Y(lk) + HIT_PARENT_H(lk) : HIT_FIELD(w, clip_bottom, bottom);
 				} else {
-					left = s->left;
-					right = s->right;
-					top = s->top;
-					bottom = s->bottom;
+					left = HIT_FIELD(s, clip_left, left);
+					right = HIT_FIELD(s, clip_right, right);
+					top = HIT_FIELD(s, clip_top, top);
+					bottom = HIT_FIELD(s, clip_bottom, bottom);
 				}
-				if (y >= top && y <= bottom && x >= left && x <= right && !s->hidden48 && (s->f5c || s->f58 || s->type == 0x41 || s->f64)) {
-					if (!s->hidden4c) {
-						g_67d374 = d2_CurrentElementId = s->id;
-						if (s->link) {
-							g_67d388 = *s->link;
+				if (HIT_POS(y) >= top && HIT_POS(y) <= bottom && HIT_POS(x) >= left && HIT_POS(x) <= right &&
+					!HIT_FIELD(s, value_038, hidden48) && (HIT_FIELD(s, value_04c, f5c) ||
+				HIT_FIELD(s, value_048, f58) || HIT_FIELD(s, kind, type) == 0x41 || HIT_AUX(s))) {
+					if (!HIT_FIELD(s, hidden, hidden4c)) {
+						HIT_CONTROL = d2_CurrentElementId = HIT_FIELD(s, value_000, id);
+						if (HIT_PARENT(s)) {
+							HIT_RESULT = HIT_PARENT_RESULT(HIT_PARENT(s));
 						}
-						if (s->type == 9) {
-							return (s->flags1d0 & 0x10) ? 1 : 2;
+						if (HIT_FIELD(s, kind, type) == 9) {
+							return HIT_INPUT_RESULT(s);
 						}
-						return s->value;
+						return HIT_FIELD(s, resource_id, value);
 					}
-					if (g_67d374 == -1) {
-						g_67d374 = s->id;
+					if (HIT_CONTROL == -1) {
+						HIT_CONTROL = HIT_FIELD(s, value_000, id);
 					}
 					d2_CurrentElementId = -1;
 				}
 			}
 		}
 	}
-	r = d2_HitTestRenderableForm(x, y);
+	r = d2_HitTestRenderableForm(HIT_POS(x), HIT_POS(y));
 	if (r == -1) {
 		d2_CurrentElementId = -1;
 		r = -1;

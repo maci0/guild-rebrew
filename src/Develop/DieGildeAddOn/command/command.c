@@ -5985,7 +5985,7 @@ int __cdecl cm_ExSimCommand(void* cmd, char* result)
  * the float slots here resolve to the reference's own globals, g_color_scale
  * (252.0) and 0.0f (0.0), verified against the .obj relocations.
  * Prior full dead-end log in .scratch/a0_baseline2.c. */
-
+/* ADDRESS: SERVERDE 0x1000eec0 */
 int __cdecl cm_ExModifyStat(int* cmd)
 {
 	int stat_index;
@@ -6140,8 +6140,8 @@ int __cdecl cm_DispatchMoveSlot(void* cmd, char* result_buf)
 
 extern int nt_ClientSocket;
 extern int gm_NextEntityId;
-
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000f140 */
 int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
 {
 	int val;

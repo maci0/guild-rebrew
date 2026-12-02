@@ -85,9 +85,7 @@ void __cdecl d2_OpenTagesordnungDialog(void)
 {
 }
 
-void __cdecl d2_PositionFormWindows(int a, int b)
-{
-}
+
 
 void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 {

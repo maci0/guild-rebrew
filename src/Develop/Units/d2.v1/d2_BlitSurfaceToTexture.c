@@ -2,6 +2,17 @@
 
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+typedef struct Target Target;
+typedef struct BlitTargetVtable {
+	void* entries[5];
+	int (__stdcall *Blt)(Target* dst, int* dst_rect, Target* source, int* src_rect, unsigned long flags, void* effects);
+} BlitTargetVtable;
+
+struct Target {
+	BlitTargetVtable* vtable;
+};
+#else
 typedef struct Com Com;
 typedef struct ComVtbl {
 	char pad0[0x3c];
@@ -41,13 +52,21 @@ int __cdecl d2_BlitSurfaceCore(int x, int y, int w, int h, void* a, int sx, int 
 void __cdecl d2_ReleaseSurface(char* img);
 void __cdecl d2_LockSurface(Target* t);
 void __cdecl d2_UnlockSurface(Target* t);
+#endif
 
+/* ADDRESS: GOLD 0x00479600 */
 int __cdecl d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int sy, char* src)
 {
+#if defined(REBREW_GOLD)
+	int source[4];
+	int destination[4];
+	Target* surface;
+#else
 	Desc d;
 	int handle;
 	int locked;
 	char* img;
+#endif
 
 	if (y < 0) {
 		h += y;
@@ -67,6 +86,22 @@ int __cdecl d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int s
 		h += sy;
 		sy = 0;
 	}
+#if defined(REBREW_GOLD)
+	if (h == 0 || w == 0)
+		return 0;
+	if (t != 0) {
+		source[0] = x;
+		source[1] = y;
+		source[2] = x + w;
+		source[3] = y + h;
+		destination[0] = sx;
+		destination[1] = sy;
+		destination[2] = sx + w;
+		destination[3] = sy + h;
+		surface = *(Target**) (src + 0x20);
+		surface->vtable->Blt(surface, destination, t, source, 0x1000000UL, 0);
+	}
+#else
 	if (y + h > t->h) {
 		h = t->h - y;
 	}
@@ -100,5 +135,6 @@ int __cdecl d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int s
 	} else {
 		d2_UnlockSurface(t);
 	}
+#endif
 	return 1;
 }

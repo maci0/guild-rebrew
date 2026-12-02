@@ -1,21 +1,15 @@
 int __cdecl CountDisplayCounters(void);
-int __cdecl d2_MeasureTextWidth(char*, int);
-void __cdecl d2_DestroyElement(int);
-int __cdecl d2_CreateElement(int, int, int);
-void __cdecl d2_PositionControl(int, int, int);
 typedef struct List0474cf0 {
+#if defined(REBREW_GOLD)
+	char pad0[0x18];
+	int* ids;
+	short count;
+#else
 	char pad0[0x28];
 	int* ids;
 	int count;
+#endif
 } List0474cf0;
-typedef struct Slot0474cf0 {
-	char pad0[0xc];
-	struct Item0474cf0* item;
-	char pad10[0x2c];
-	int active;
-	List0474cf0* list;
-	char pad44[0x2b0];
-} Slot0474cf0;
 typedef struct Item0474cf0 {
 	int pad0;
 	int x;
@@ -33,6 +27,44 @@ typedef struct Item0474cf0 {
 	int font;
 } Item0474cf0;
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+typedef D2_CONTROL_GOLD Slot0474cf0;
+int __cdecl d2_CalcTextWidth(const char*, int);
+void __cdecl d2_DestroyGuiElement(int);
+int __cdecl d2_CreateElementAt(short, short, int);
+void __cdecl d2_MoveElement(short, short, int);
+
+#define SELECT_SLOTS ((Slot0474cf0*) g_00f8f080)
+#define SELECT_CURRENT (*(Item0474cf0**) 0x6ed9dc)
+#define SELECT_ITEM(s) ((Item0474cf0*) (s).data)
+#define SELECT_ACTIVE(s) ((s).value_02c)
+#define SELECT_LIST(s) ((List0474cf0*) (s).parent)
+#define SELECT_CHILD_INDEX (*(int*) 0xf8a658)
+#define SELECT_TEXT_X (*(int*) 0xf8aad4)
+#define SELECT_TEXT_Y (*(int*) 0xf8aad8)
+#define SELECT_CURSOR_SLOT (*(int*) 0x5febc8)
+#define SELECT_CURSOR_OFFSET (*(int*) 0x5febac)
+#define SELECT_CURSOR_IMAGE (*(int*) 0x5fe758)
+#define SELECT_MEASURE d2_CalcTextWidth
+#define SELECT_DESTROY d2_DestroyGuiElement
+#define SELECT_CREATE d2_CreateElementAt
+#define SELECT_MOVE d2_MoveElement
+#else
+int __cdecl d2_MeasureTextWidth(char*, int);
+void __cdecl d2_DestroyElement(int);
+int __cdecl d2_CreateElement(int, int, int);
+void __cdecl d2_PositionControl(int, int, int);
+typedef struct Slot0474cf0 {
+	char pad0[0xc];
+	Item0474cf0* item;
+	char pad10[0x2c];
+	int active;
+	List0474cf0* list;
+	char pad44[0x2b0];
+} Slot0474cf0;
+
 extern int d2_Controls;
 extern int tp_d2_SelectedControl;
 extern int g_100f1cc;
@@ -40,6 +72,23 @@ extern int g_100f898;
 extern int g_100f89c;
 extern int g_67d8ec;
 extern int g_67d3b0;
+
+#define SELECT_SLOTS (*(Slot0474cf0**) &d2_Controls)
+#define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
+#define SELECT_ITEM(s) ((s).item)
+#define SELECT_ACTIVE(s) ((s).active)
+#define SELECT_LIST(s) ((s).list)
+#define SELECT_CHILD_INDEX g_100f1cc
+#define SELECT_TEXT_X g_100f898
+#define SELECT_TEXT_Y g_100f89c
+#define SELECT_CURSOR_SLOT g_67d8ec
+#define SELECT_CURSOR_OFFSET 7
+#define SELECT_CURSOR_IMAGE (g_67d3b0 + 8)
+#define SELECT_MEASURE d2_MeasureTextWidth
+#define SELECT_DESTROY d2_DestroyElement
+#define SELECT_CREATE d2_CreateElement
+#define SELECT_MOVE d2_PositionControl
+#endif
 
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
@@ -53,23 +102,23 @@ void __cdecl d2_SelectControl(int slot)
 	int y;
 	Item0474cf0* selected;
 
-	slots = *(Slot0474cf0**) &d2_Controls;
-	it = slots[slot].item;
-	if (*(Item0474cf0**) &tp_d2_SelectedControl == it) {
+	slots = SELECT_SLOTS;
+	it = SELECT_ITEM(slots[slot]);
+	if (SELECT_CURRENT == it) {
 		return;
 	}
-	if (*(Item0474cf0**) &tp_d2_SelectedControl != 0) {
-		slots[(*(Item0474cf0**) &tp_d2_SelectedControl)->slot].active = 0;
-		slots = *(Slot0474cf0**) &d2_Controls;
+	if (SELECT_CURRENT != 0) {
+		SELECT_ACTIVE(slots[SELECT_CURRENT->slot]) = 0;
+		slots = SELECT_SLOTS;
 	}
-	*(Item0474cf0**) &tp_d2_SelectedControl = it;
-	slots[it->slot].active = 1;
-	selected = *(Item0474cf0**) &tp_d2_SelectedControl;
-	list = (*(Slot0474cf0**) &d2_Controls)[selected->slot].list;
+	SELECT_CURRENT = it;
+	SELECT_ACTIVE(slots[it->slot]) = 1;
+	selected = SELECT_CURRENT;
+	list = SELECT_LIST(SELECT_SLOTS[selected->slot]);
 	i = 0;
 	while (list != 0 && i < list->count) {
 		if (list->ids[i] == it->slot) {
-			g_100f1cc = i;
+			SELECT_CHILD_INDEX = i;
 		}
 		i++;
 	}
@@ -80,31 +129,27 @@ void __cdecl d2_SelectControl(int slot)
 	    CountDisplayCounters() == 0 &&
 	    it->x12c == 0) {
 		it->x12c = -1;
-		it = *(Item0474cf0**) &tp_d2_SelectedControl;
+		it = SELECT_CURRENT;
 	}
 	if ((it->flags & 2) &&
 	    it->x18 != 0) {
 		it->x12c = 1;
-		it = *(Item0474cf0**) &tp_d2_SelectedControl;
+		it = SELECT_CURRENT;
 	}
 	if ((it->flags & 1) != 0) {
-		g_100f898 =
-		    d2_MeasureTextWidth(it->text, it->font) +
-		    (*(Item0474cf0**) &tp_d2_SelectedControl)->x;
-		g_100f89c = (*(Item0474cf0**) &tp_d2_SelectedControl)->y;
-		y = g_100f89c - 7;
-		if (g_67d8ec == -1) {
-			g_67d8ec = d2_CreateElement(
-			    (short) g_100f898, (short) y,
-			    g_67d3b0 + 8);
+		SELECT_TEXT_X = SELECT_MEASURE(it->text, it->font) + SELECT_CURRENT->x;
+		SELECT_TEXT_Y = SELECT_CURRENT->y;
+		y = SELECT_TEXT_Y - SELECT_CURSOR_OFFSET;
+		if (SELECT_CURSOR_SLOT == -1) {
+			SELECT_CURSOR_SLOT = SELECT_CREATE((short) SELECT_TEXT_X, (short) y, SELECT_CURSOR_IMAGE);
 			return;
 		}
-		d2_PositionControl(g_100f898, y, g_67d8ec);
+		SELECT_MOVE(SELECT_TEXT_X, y, SELECT_CURSOR_SLOT);
 		return;
 	}
-	if (g_67d8ec != -1) {
-		d2_DestroyElement(g_67d8ec);
-		g_67d8ec = -1;
+	if (SELECT_CURSOR_SLOT != -1) {
+		SELECT_DESTROY(SELECT_CURSOR_SLOT);
+		SELECT_CURSOR_SLOT = -1;
 	}
 }
 

@@ -1,4 +1,56 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#if defined(REBREW_GOLD)
+void __cdecl d2_ResetSelectedControl(void);
+void __cdecl d2_DestroyGuiElement(int index);
+int __cdecl CountDisplayCounters(void);
+void __cdecl d2_MoveElement(short x, short y, int id);
+int __cdecl d2_CreateElementAt(short x, short y, int type);
+void __cdecl d2_HandleTextInput(void);
+void __cdecl d2_HandleSliderDrag(void);
+void __cdecl d2_SetFieldEntryText(int index, int text_index);
+void __cdecl d2_HandleSliderInput(void);
+void __cdecl d2_SetMouseTooltip(char* text);
+void __cdecl io_ClearInputAxes(unsigned char mask);
+int __cdecl d2_CalcTextWidth(const char* text, int font);
+
+#define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_02c)
+#define ACTIVE_CONTROL_KIND 0x18
+#define ACTIVE_TOOLTIP_FLAG 0x1c0
+#define ACTIVE_TOOLTIP_TEXT 0xbc
+#define ACTIVE_CHILD_COUNT(w) (*(short*) ((w) + 0x1c))
+#define ACTIVE_CHILDREN(w) (*(int**) ((w) + 0x18))
+#define ACTIVE_TOOLTIP_OFFSET (*(int*) 0x5febac)
+#define ACTIVE_TOOLTIP_IMAGE (*(int*) 0x5fe758)
+#define ACTIVE_RESET d2_ResetSelectedControl
+#define ACTIVE_DESTROY d2_DestroyGuiElement
+#define ACTIVE_MOVE d2_MoveElement
+#define ACTIVE_CREATE d2_CreateElementAt
+#define ACTIVE_SET_FIELD d2_SetFieldEntryText
+#define ACTIVE_CLEAR_BUTTON io_ClearInputAxes
+#define ACTIVE_MEASURE d2_CalcTextWidth
+#define ACTIVE_SELECTION (*(unsigned int**) 0x6ed9dc)
+#define ACTIVE_ID (*(int*) 0x5fe710)
+#define ACTIVE_DRAG (*(int*) 0x6ed9f4)
+#define ACTIVE_DRAG_LOCK (*(int*) 0x146739c)
+#define ACTIVE_BUTTON (*(int*) 0x1467390)
+#define ACTIVE_BOTTOM (*(int*) 0x5f323c)
+#define ACTIVE_TOP (*(int*) 0x6310b4)
+#define ACTIVE_SAVED_BOTTOM (*(int*) 0xf8a664)
+#define ACTIVE_SAVED_TOP (*(int*) 0xf8a66c)
+#define ACTIVE_MOUSE_Y (*(short*) 0x1467382)
+#define ACTIVE_BUTTON_LATCH (*(int*) 0x6ed9f0)
+#define ACTIVE_CURSOR_ID (*(int*) 0x5febc8)
+#define ACTIVE_VALUE (*(int*) 0xf8ab60)
+#define ACTIVE_IDLE (*(int*) 0xf8ab68)
+#define ACTIVE_RELATIVE_Y (*(int*) 0xf8a660)
+#define ACTIVE_CHILD_INDEX (*(int*) 0xf8a658)
+#define ACTIVE_TEXT_X (*(int*) 0xf8aad4)
+#define ACTIVE_TEXT_Y (*(int*) 0xf8aad8)
+#define ACTIVE_REPEAT (*(int*) 0x1467398)
+#define ACTIVE_RELEASE (*(int*) 0x14673a0)
+#else
 extern void __cdecl d2_ClearSelectedControl(void);
 extern void __cdecl d2_DestroyElement(int a);
 extern int __cdecl CountDisplayCounters(void);
@@ -26,6 +78,44 @@ extern int g_67d3b0;
 extern int g_67d8ec;
 extern int g_7725e4;
 extern int g_7725e8;
+#define ACTIVE_CONTROL(i) (((D2_CONTROL_TL*) *(int*) &d2_Controls)[i])
+#define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_03c)
+#define ACTIVE_CONTROL_KIND 0x20
+#define ACTIVE_TOOLTIP_FLAG 0x1d0
+#define ACTIVE_TOOLTIP_TEXT 0xcc
+#define ACTIVE_CHILD_COUNT(w) (*(int*) ((w) + 0x2c))
+#define ACTIVE_CHILDREN(w) (*(int**) ((w) + 0x28))
+#define ACTIVE_TOOLTIP_OFFSET 7
+#define ACTIVE_TOOLTIP_IMAGE (g_67d3b0 + 8)
+#define ACTIVE_RESET d2_ClearSelectedControl
+#define ACTIVE_DESTROY d2_DestroyElement
+#define ACTIVE_MOVE d2_PositionControl
+#define ACTIVE_CREATE d2_CreateElement
+#define ACTIVE_SET_FIELD d2_SetFieldTextId
+#define ACTIVE_CLEAR_BUTTON io_ClearInputButtonFlags
+#define ACTIVE_MEASURE d2_MeasureTextWidth
+#define ACTIVE_SELECTION (*(unsigned int **) &tp_d2_SelectedControl)
+#define ACTIVE_ID (d2_CurrentElementId)
+#define ACTIVE_DRAG (g_7725e8)
+#define ACTIVE_DRAG_LOCK (g_14ce8dc)
+#define ACTIVE_BUTTON (g_14ce8d0)
+#define ACTIVE_BOTTOM (d2_MouseBottomBoundary)
+#define ACTIVE_TOP (d2_MouseTopBoundary)
+#define ACTIVE_SAVED_BOTTOM (g_100f1d8)
+#define ACTIVE_SAVED_TOP (g_100f1e0)
+#define ACTIVE_MOUSE_Y ((short) *(short *) &io_ActiveCursorY)
+#define ACTIVE_BUTTON_LATCH (g_7725e4)
+#define ACTIVE_CURSOR_ID (g_67d8ec)
+#define ACTIVE_VALUE (g_100f940)
+#define ACTIVE_IDLE (g_100f950)
+#define ACTIVE_RELATIVE_Y (g_100f1d4)
+#define ACTIVE_CHILD_INDEX (g_100f1cc)
+#define ACTIVE_TEXT_X (g_100f898)
+#define ACTIVE_TEXT_Y (g_100f89c)
+#define ACTIVE_REPEAT (g_14ce8d8)
+#define ACTIVE_RELEASE (io_RightButtonReleased)
+#endif
+
 /* ADDRESS: GOLDTL 0x004748b0 */
 /* ADDRESS: GOLDDE 0x004675b0 */
 int __cdecl d2_UpdateSelectedControl(void)
@@ -35,151 +125,155 @@ int __cdecl d2_UpdateSelectedControl(void)
 	int v7;
 	int v8;
 	int i;
-	if (g_7725e8 && !g_14ce8dc) {
-		p = *(unsigned int **) &tp_d2_SelectedControl;
-		if (!g_14ce8d0 || p == 0
+	if (ACTIVE_DRAG && !ACTIVE_DRAG_LOCK) {
+		p = ACTIVE_SELECTION;
+		if (!ACTIVE_BUTTON || p == 0
 		    || !(*(unsigned char *) ((char *) p + 0x28) & 2)) {
-			g_7725e8 = 0;
-			d2_MouseBottomBoundary = g_100f1d8;
-			d2_MouseTopBoundary = g_100f1e0;
-			d2_ClearSelectedControl();
+			ACTIVE_DRAG = 0;
+			ACTIVE_BOTTOM = ACTIVE_SAVED_BOTTOM;
+			ACTIVE_TOP = ACTIVE_SAVED_TOP;
+			ACTIVE_RESET();
 		}
 	}
-	p = *(unsigned int **) &tp_d2_SelectedControl;
-	v7 = (short) *(short *) &io_ActiveCursorY;
-	if (!g_14ce8d0) {
-		g_7725e4 = 0;
+	p = ACTIVE_SELECTION;
+	v7 = ACTIVE_MOUSE_Y;
+	if (!ACTIVE_BUTTON) {
+		ACTIVE_BUTTON_LATCH = 0;
 	}
-	if (p == 0 && g_67d8ec != -1) {
-		d2_DestroyElement(g_67d8ec);
-		g_67d8ec = -1;
-		p = *(unsigned int **) &tp_d2_SelectedControl;
+	if (p == 0 && ACTIVE_CURSOR_ID != -1) {
+		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
+		ACTIVE_CURSOR_ID = -1;
+		p = ACTIVE_SELECTION;
 	}
-	if (d2_CurrentElementId != -1) {
-		v8 = (int)&((D2_CONTROL_TL*) *(int *)&d2_Controls)[d2_CurrentElementId];
-		if (*(int *) (v8 + 0x20) == 0x41) {
+	if (ACTIVE_ID != -1) {
+		v8 = (int)&ACTIVE_CONTROL(ACTIVE_ID);
+		if (*(int*) (v8 + ACTIVE_CONTROL_KIND) == 0x41) {
 			candidateControl = *(unsigned int **) (v8 + 0xc);
-			if (d2_CurrentElementId == (int) candidateControl[0x4d]) {
-				if (!g_14ce8d0) {
+			if (ACTIVE_ID == (int) candidateControl[0x4d]) {
+				if (!ACTIVE_BUTTON) {
 					goto label_474b14;
 				}
-				if (p == candidateControl || g_7725e4) {
+				if (p == candidateControl || ACTIVE_BUTTON_LATCH) {
 					goto label_474afe;
 				}
 				if (p != 0) {
-					((D2_CONTROL_TL*) *(int *)&d2_Controls)[p[0x4d]].value_03c = 0;
+					ACTIVE_CONTROL_MARK(p[0x4d]) = 0;
 				}
-				((D2_CONTROL_TL*) *(int *)&d2_Controls)[candidateControl[0x4d]].value_03c = 1;
-				v8 = *(int *)&((D2_CONTROL_TL*) *(int *)&d2_Controls)[candidateControl[0x4d]].parent;
-				g_100f940 = candidateControl[0x4b];
-				g_100f950 = 0;
-				g_100f1d4 = d2_MouseBottomBoundary - v7;
+				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = 1;
+				v8 = *(int *)&ACTIVE_CONTROL(candidateControl[0x4d]).parent;
+				ACTIVE_VALUE = candidateControl[0x4b];
+				ACTIVE_IDLE = 0;
+				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - v7;
 				i = 0;
 				if (v8 != 0) {
-					while (i < *(int *) (v8 + 0x2c)) {
-						if (*(int *) (*(int *) (v8 + 0x28) + i * 4) == (int) candidateControl[0x4d]) {
-							g_100f1cc = i;
+					while (i < ACTIVE_CHILD_COUNT(v8)) {
+						if (ACTIVE_CHILDREN(v8)[i] == (int) candidateControl[0x4d]) {
+							ACTIVE_CHILD_INDEX = i;
 						}
 						i++;
 					}
 				}
 				p = candidateControl;
-				*(unsigned int **) &tp_d2_SelectedControl = candidateControl;
+				ACTIVE_SELECTION = candidateControl;
 				if ((*(unsigned char *) ((char *) candidateControl + 0x28) & 0x40) && !candidateControl[6]
 				    && !candidateControl[7] && !CountDisplayCounters() && !candidateControl[0x4b]) {
 					candidateControl[0x4b] = 0xffffffff;
-					p = *(unsigned int **) &tp_d2_SelectedControl;
+					p = ACTIVE_SELECTION;
 				}
 				if (*(unsigned char *) ((char *) p + 0x28) & 1) {
-					g_100f898 = d2_MeasureTextWidth((char *) p + 0x2c, p[0x4e]);
-					g_100f898 += p[1];
-					g_100f89c = p[2];
-					if (g_67d8ec != -1) {
-						d2_PositionControl(g_100f898, g_100f89c - 7,
-						    g_67d8ec);
+					ACTIVE_TEXT_X = ACTIVE_MEASURE((char *) p + 0x2c, p[0x4e]);
+					ACTIVE_TEXT_X += p[1];
+					ACTIVE_TEXT_Y = p[2];
+					if (ACTIVE_CURSOR_ID != -1) {
+						ACTIVE_MOVE(ACTIVE_TEXT_X, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET,
+						    ACTIVE_CURSOR_ID);
 					} else {
-						g_67d8ec = d2_CreateElement(
-						    (short) g_100f898,
-						    (short) (g_100f89c - 7),
-						    g_67d3b0 + 8);
+						ACTIVE_CURSOR_ID = ACTIVE_CREATE(
+						    (short) ACTIVE_TEXT_X,
+						    (short) (ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET),
+						    ACTIVE_TOOLTIP_IMAGE);
 					}
-				} else if (g_67d8ec != -1) {
-					d2_DestroyElement(g_67d8ec);
-					g_67d8ec = -1;
+				} else if (ACTIVE_CURSOR_ID != -1) {
+					ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
+					ACTIVE_CURSOR_ID = -1;
 				}
-				p = *(unsigned int **) &tp_d2_SelectedControl;
+				p = ACTIVE_SELECTION;
 			}
 		}
 	}
 label_474afe:
-	if (g_14ce8d0) {
+	if (ACTIVE_BUTTON) {
 		if (p == 0) {
 			goto label_474b96;
 		}
-		g_7725e4 = 1;
+		ACTIVE_BUTTON_LATCH = 1;
 	}
 label_474b14:
-	if (p != 0 && d2_CurrentElementId == (int) p[0x4d]
+	if (p != 0 && ACTIVE_ID == (int) p[0x4d]
 	    && (*(unsigned char *) ((char *) p + 0x28) & 2)
-	    && g_14ce8d8) {
+	    && ACTIVE_REPEAT) {
 		if ((int) p[0x4b] < (int) p[6] && p[0x4b] != 0xffffffff
 		    && p[0x4f] != 0xffffffff) {
-			v7 = d2_GetValueStep(p);
+			v7 = d2_GetValueStep((char*) p);
 			p[0x4b] += v7;
-			p = *(unsigned int **) &tp_d2_SelectedControl;
+			p = ACTIVE_SELECTION;
 		}
 		if (!p[6] && !p[7] && !CountDisplayCounters() && !p[0x4b]
 		    && (*(unsigned char *) ((char *) p + 0x28) & 0x40)) {
 			p[0x4b] = 0xffffffff;
-			p = *(unsigned int **) &tp_d2_SelectedControl;
+			p = ACTIVE_SELECTION;
 		}
 	}
 label_474b96:
-	if (io_RightButtonReleased) {
+	if (ACTIVE_RELEASE) {
 		if (p == 0) {
 			goto label_474ca4;
 		}
 		if (*(unsigned char *) ((char *) p + 0x28) & 1) {
-			io_ClearInputButtonFlags(0x10);
-			p = *(unsigned int **) &tp_d2_SelectedControl;
+			ACTIVE_CLEAR_BUTTON(0x10);
+			p = ACTIVE_SELECTION;
 		}
-		((D2_CONTROL_TL*) *(int *)&d2_Controls)[p[0x4d]].value_03c = 0;
-		*(unsigned int **) &tp_d2_SelectedControl = 0;
-		g_7725e4 = 0;
-		if (g_67d8ec == -1) {
+		ACTIVE_CONTROL_MARK(p[0x4d]) = 0;
+		ACTIVE_SELECTION = 0;
+		ACTIVE_BUTTON_LATCH = 0;
+		if (ACTIVE_CURSOR_ID == -1) {
 			goto label_474ca4;
 		}
-		d2_DestroyElement(g_67d8ec);
-		g_67d8ec = -1;
-		p = *(unsigned int **) &tp_d2_SelectedControl;
+		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
+		ACTIVE_CURSOR_ID = -1;
+		p = ACTIVE_SELECTION;
 	}
 	if (p != 0) {
-		if (!g_14ce8d0) {
-			g_100f950 = 1;
-			g_14ce8d8 = 0;
+		if (!ACTIVE_BUTTON) {
+			ACTIVE_IDLE = 1;
+			ACTIVE_REPEAT = 0;
 		}
 		d2_HandleTextInput();
+#if defined(REBREW_GOLD)
+		d2_HandleSliderDrag();
+#else
 		if (d2_UpdateSelectedControlDrag()) {
 			return 1;
 		}
-		if (*(unsigned int **) &tp_d2_SelectedControl != 0
-		    && (*(unsigned char *) (*(int *) &tp_d2_SelectedControl + 0x28) & 0x10)
-		    && d2_CurrentElementId == (int) (*(unsigned int **) &tp_d2_SelectedControl)[0x4d]
-		    && g_14ce8d8) {
-			candidateControl = *(unsigned int **) &tp_d2_SelectedControl;
+#endif
+		if (ACTIVE_SELECTION != 0
+		    && (*(unsigned char *) ((char*) ACTIVE_SELECTION + 0x28) & 0x10)
+		    && ACTIVE_ID == (int) (ACTIVE_SELECTION)[0x4d]
+		    && ACTIVE_REPEAT) {
+			candidateControl = ACTIVE_SELECTION;
 			candidateControl[0x53] = candidateControl[0x53] + 1;
 			if ((int) (candidateControl[0x54] + 0xffffffff + candidateControl[0x52]) < (int) candidateControl[0x53]) {
 				candidateControl[0x53] = candidateControl[0x52];
 			}
-			d2_SetFieldTextId(candidateControl[0], candidateControl[0x53]);
+			ACTIVE_SET_FIELD(candidateControl[0], candidateControl[0x53]);
 		}
 	}
 label_474ca4:
 	d2_HandleSliderInput();
-	if (d2_CurrentElementId != -1) {
-		v7 = (int)&((D2_CONTROL_TL*) *(int *)&d2_Controls)[d2_CurrentElementId];
-		if (*(unsigned char *) (v7 + 0x1d0) & 0x40) {
-			d2_SetMouseTooltip((void *) (v7 + 0xcc));
+	if (ACTIVE_ID != -1) {
+		v7 = (int)&ACTIVE_CONTROL(ACTIVE_ID);
+		if (*(unsigned char *) (v7 + ACTIVE_TOOLTIP_FLAG) & 0x40) {
+			d2_SetMouseTooltip((char*) (v7 + ACTIVE_TOOLTIP_TEXT));
 		}
 	}
 	return 0;

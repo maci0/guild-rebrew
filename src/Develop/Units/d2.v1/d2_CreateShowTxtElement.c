@@ -5,6 +5,22 @@ typedef struct
 // SIZE 0x2f4
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/m_alloc/m_alloc.h"
+int __cdecl d2_AllocGuiElement(void);
+int __cdecl d2_CalcTextWidth(const char*, int);
+
+#define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define SHOWTXT_FIELD(i, member) (SHOWTXT_ENTRY(i).member)
+#define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_078)
+#define SHOWTXT_ALLOCATE d2_AllocGuiElement
+#define SHOWTXT_TAG ((const char*) 0x5fe95c)
+#define SHOWTXT_FONT (*(short*) 0x5fe73c)
+#define SHOWTXT_HEIGHT (*(short*) 0xf8f084)
+#define SHOWTXT_SCREEN_HEIGHT g_00fb9070
+#define SHOWTXT_SCREEN_WIDTH g_00fb9072
+#define SHOWTXT_MEASURE d2_CalcTextWidth
+#else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ScreenHeight;
 extern int g_1040494;
@@ -13,6 +29,18 @@ extern char g_67d5bc[];
 int __cdecl d2_AllocateElement(void);
 int __cdecl m_alloc(int, char*);
 int __cdecl d2_MeasureTextWidth(char*, int);
+
+#define SHOWTXT_ENTRY(i) (((D2_CONTROL_TL*) d2_Controls)[i])
+#define SHOWTXT_FIELD(i, member) (*(int*) &SHOWTXT_ENTRY(i).member)
+#define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_088)
+#define SHOWTXT_ALLOCATE d2_AllocateElement
+#define SHOWTXT_TAG g_67d5bc
+#define SHOWTXT_FONT d2_DefaultFont
+#define SHOWTXT_HEIGHT d2_FontHeight
+#define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight
+#define SHOWTXT_SCREEN_WIDTH g_1040494
+#define SHOWTXT_MEASURE d2_MeasureTextWidth
+#endif
 
 /* ADDRESS: GOLDTL 0x0046fcd0 */
 /* ADDRESS: GOLDDE 0x00463230 */
@@ -23,29 +51,29 @@ int __cdecl d2_CreateShowTxtElement(int xpos, int ypos, char* name)
 	char* s;
 	char* d;
 
-	idx = d2_AllocateElement();
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].value_088) = m_alloc(0x101, g_67d5bc);
-	if ((*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].value_088) == 0) {
+	idx = SHOWTXT_ALLOCATE();
+	SHOWTXT_TEXT(idx) = (int) m_alloc(0x101, SHOWTXT_TAG);
+	if (SHOWTXT_TEXT(idx) == 0) {
 		return -1;
 	}
 	s = name;
-	d = (char*) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].value_088);
+	d = (char*) SHOWTXT_TEXT(idx);
 	do {
 		c = *s;
 		s++;
 		*d = c;
 		d++;
 	} while (c != 0);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].font) = d2_DefaultFont;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].kind) = 0x43;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].x) = xpos;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].y) = ypos;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].width) = d2_MeasureTextWidth(name, (*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].font)) + 0x60;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].height) = d2_FontHeight;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].mode) = 2;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].clip_top) = 0;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].clip_bottom) = d2_ScreenHeight;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].clip_left) = 0;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[idx].clip_right) = g_1040494;
+	SHOWTXT_FIELD(idx, font) = SHOWTXT_FONT;
+	SHOWTXT_FIELD(idx, kind) = 0x43;
+	SHOWTXT_FIELD(idx, x) = xpos;
+	SHOWTXT_FIELD(idx, y) = ypos;
+	SHOWTXT_FIELD(idx, width) = SHOWTXT_MEASURE(name, SHOWTXT_FIELD(idx, font)) + 0x60;
+	SHOWTXT_FIELD(idx, height) = SHOWTXT_HEIGHT;
+	SHOWTXT_FIELD(idx, mode) = 2;
+	SHOWTXT_FIELD(idx, clip_top) = 0;
+	SHOWTXT_FIELD(idx, clip_bottom) = SHOWTXT_SCREEN_HEIGHT;
+	SHOWTXT_FIELD(idx, clip_left) = 0;
+	SHOWTXT_FIELD(idx, clip_right) = SHOWTXT_SCREEN_WIDTH;
 	return idx;
 }

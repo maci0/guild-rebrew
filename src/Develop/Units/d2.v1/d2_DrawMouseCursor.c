@@ -1,3 +1,16 @@
+#if defined(REBREW_GOLD)
+int __cdecl d2_FindResourceByName(const char* name);
+int __cdecl d2_GetResourceData(int idx);
+
+#define CURSOR_X (*(short*) 0xf8a674)
+#define CURSOR_Y (*(short*) 0xf8a676)
+#define CURSOR_BANK (*(char**) 0x6ed9cc)
+#define CURSOR_BANK_NAME ((const char*) 0x5fe988)
+#define CURSOR_MODE (*(int*) 0x1467390)
+#define CURSOR_SURFACE (*(int*) 0x6ed924)
+/* The native call passes two clip dimensions beyond the reconstructed prototype. */
+#define CURSOR_DRAW ((void (__cdecl *)(int, int, int, int, int)) 0x476ca0)
+#else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_7725c0;
 extern char s_67d5ec[];
@@ -5,6 +18,15 @@ extern char s_67d5ec[];
 int __cdecl d2_FindResourceByName(const char* name);
 char* __cdecl d2_GetResourceData(int idx);
 void __cdecl d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
+
+#define CURSOR_X d2_MouseX
+#define CURSOR_Y d2_MouseY
+#define CURSOR_BANK g_7725c0
+#define CURSOR_BANK_NAME s_67d5ec
+#define CURSOR_MODE g_14ce8d0
+#define CURSOR_SURFACE d2_ScreenSurface
+#define CURSOR_DRAW d2_DrawCursorAndCounters
+#endif
 
 /* ADDRESS: GOLDTL 0x00473a10 */
 /* ADDRESS: GOLDDE 0x00466710 */
@@ -15,19 +37,19 @@ int __cdecl d2_DrawMouseCursor(int x, int y)
 	int a;
 	int b;
 
-	px = d2_MouseX + x;
-	py = d2_MouseY + y;
+	px = CURSOR_X + x;
+	py = CURSOR_Y + y;
 	a = 6;
 	b = 6;
-	if (!g_7725c0) {
-		g_7725c0 = d2_GetResourceData(d2_FindResourceByName(s_67d5ec));
+	if (!CURSOR_BANK) {
+		CURSOR_BANK = (char*) d2_GetResourceData(d2_FindResourceByName(CURSOR_BANK_NAME));
 	}
-	if (g_14ce8d0) {
+	if (CURSOR_MODE) {
 		px--;
 		py++;
 		a = 7;
 		b = 5;
 	}
-	d2_DrawCursorAndCounters(d2_ScreenSurface, px, py, a, b);
+	CURSOR_DRAW(CURSOR_SURFACE, px, py, a, b);
 	return 1;
 }

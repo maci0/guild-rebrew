@@ -1,4 +1,23 @@
 #include "d2_capacity.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#if defined(REBREW_GOLD)
+typedef D2_CONTROL_GOLD HitObj;
+#define HIT_STACK (*(HitObj***) 0x006ed964)
+#define HIT_RESULT (*(int*) 0x005fe72c)
+#define HIT_CAPACITY 0x300
+#define HIT_COORD(v) ((short) (v))
+#define HIT_OWNER(o) ((char*) (o)->value_040)
+#define HIT_X(o) ((o)->x)
+#define HIT_Y(o) ((o)->y)
+#define HIT_WIDTH(o) ((o)->width)
+#define HIT_HEIGHT(o) ((o)->height)
+#define HIT_TOP(o) ((o)->clip_top)
+#define HIT_BOTTOM(o) ((o)->clip_bottom)
+#define HIT_HIDDEN(o) ((o)->hidden || (o)->value_038)
+#define HIT_KIND(o) (((HitObj*) g_00f8f080)[(o)->value_000].kind)
+#define HIT_VALUE(o) ((o)->value_078)
+#else
 typedef struct HitObj {
 	int f0;
 	char pad4[0xc];
@@ -20,7 +39,21 @@ typedef struct HitObj {
 
 extern int g_67d388;
 extern HitObj** d2_ZOrderStack;
-#include "Develop/Units/d2.v1/d2_gui.h"
+#define HIT_STACK d2_ZOrderStack
+#define HIT_RESULT g_67d388
+#define HIT_CAPACITY d2_ELEMENT_CAPACITY
+#define HIT_COORD(v) (v)
+#define HIT_OWNER(o) ((o)->f50)
+#define HIT_X(o) ((o)->f10)
+#define HIT_Y(o) ((o)->f14)
+#define HIT_WIDTH(o) ((o)->f18)
+#define HIT_HEIGHT(o) ((o)->f1c)
+#define HIT_TOP(o) ((o)->f30)
+#define HIT_BOTTOM(o) ((o)->f34)
+#define HIT_HIDDEN(o) ((o)->f4c != 0 || (o)->f48 != 0)
+#define HIT_KIND(o) (*(int*) (((char*)&((D2_CONTROL_TL*) d2_Controls)[(o)->f0].kind)))
+#define HIT_VALUE(o) ((o)->f88)
+#endif
 
 /* ADDRESS: GOLDTL 0x0046ac40 */
 /* ADDRESS: GOLDDE 0x0045e430 */
@@ -30,36 +63,36 @@ int __cdecl d2_HitTestWindow(int x, int y)
 	int n;
 	int hit;
 
-	g_67d388 = -1;
-	for (n = d2_ELEMENT_CAPACITY - 1; n >= 0; n--) {
+	HIT_RESULT = -1;
+	for (n = HIT_CAPACITY - 1; n >= 0; n--) {
 		hit = 0;
-		o = d2_ZOrderStack[n];
+		o = HIT_STACK[n];
 		if (o == 0) {
 			continue;
 		}
-		if (o->f50 != 0) {
-			hit = *(int*) (o->f50 + 0x198);
+		if (HIT_OWNER(o) != 0) {
+			hit = *(int*) (HIT_OWNER(o) + 0x198);
 		}
-		if (x < o->f10 || x > o->f10 + o->f18) {
+		if (HIT_COORD(x) < HIT_X(o) || HIT_COORD(x) > HIT_X(o) + HIT_WIDTH(o)) {
 			continue;
 		}
-		if (y < o->f14 || y > o->f14 + o->f1c) {
+		if (HIT_COORD(y) < HIT_Y(o) || HIT_COORD(y) > HIT_Y(o) + HIT_HEIGHT(o)) {
 			continue;
 		}
 		if (hit != 0) {
 			continue;
 		}
-		if (y < o->f30 || y > o->f34) {
+		if (HIT_COORD(y) < HIT_TOP(o) || HIT_COORD(y) > HIT_BOTTOM(o)) {
 			continue;
 		}
-		if (o->f4c != 0 || o->f48 != 0) {
+		if (HIT_HIDDEN(o)) {
 			continue;
 		}
-		if (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[o->f0].kind)) != 0x40) {
+		if (HIT_KIND(o) != 0x40) {
 			continue;
 		}
-		g_67d388 = o->f88;
+		HIT_RESULT = HIT_VALUE(o);
 		break;
 	}
-	return g_67d388;
+	return HIT_RESULT;
 }

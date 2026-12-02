@@ -59,9 +59,7 @@ void __cdecl d2_CenterForm(int a, int b)
 {
 }
 
-void __cdecl d2_CenterWindow(int a, int b)
-{
-}
+
 
 void __cdecl d2_ClearStatusTextSlots(void)
 {

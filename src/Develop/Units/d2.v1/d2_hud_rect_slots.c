@@ -5,19 +5,40 @@ extern int g_100f804;
 extern Slot100f200 g_100f200[];
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+typedef struct {
+	short a;
+	short b;
+	short c;
+	short d;
+	int e;
+	int used;
+} GoldHudRectSlot;
+#define HUD_RECT_SLOT GoldHudRectSlot
+#define HUD_RECT_TABLE ((GoldHudRectSlot*) 0xf8a680)
+#define HUD_RECT_COUNT (*(int*) 0xf8aa84)
+#define HUD_RECT_HOVERED (*(int*) 0x5febb4)
+#else
+#define HUD_RECT_SLOT Slot100f200
+#define HUD_RECT_TABLE g_100f200
+#define HUD_RECT_COUNT g_100f804
+#define HUD_RECT_HOVERED g_67d8d4
+#endif
+
+/* ADDRESS: GOLD 0x00478880 */
 /* ADDRESS: GOLDTL 0x00475290 */
 /* ADDRESS: GOLDDE 0x00467f40 */
 int __cdecl d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 {
 	int n;
-	Slot100f200* p;
+	HUD_RECT_SLOT* p;
 
-	n = g_100f804 + 1;
-	g_100f804 = n;
-	g_67d8d4 = n;
+	n = HUD_RECT_COUNT + 1;
+	HUD_RECT_COUNT = n;
+	HUD_RECT_HOVERED = n;
 	if (n > 0x40)
 		return 0;
-	p = &g_100f200[n];
+	p = &HUD_RECT_TABLE[n];
 	p->a = a;
 	p->b = b;
 	p->c = c;
@@ -27,12 +48,13 @@ int __cdecl d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 	return n;
 }
 
+/* ADDRESS: GOLD 0x004788e0 */
 /* ADDRESS: GOLDTL 0x004752e0 */
 /* ADDRESS: GOLDDE 0x00467f90 */
 void __cdecl d2_FreeHudRectSlot(int i)
 {
-	if (g_100f804 >= 1 && i >= 0) {
-		memset(&g_100f200[i], 0, sizeof(g_100f200[i]));
-		g_100f804--;
+	if (HUD_RECT_COUNT >= 1 && i >= 0) {
+		memset(&HUD_RECT_TABLE[i], 0, sizeof(HUD_RECT_TABLE[i]));
+		HUD_RECT_COUNT--;
 	}
 }

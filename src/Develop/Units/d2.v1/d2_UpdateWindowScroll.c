@@ -1,3 +1,30 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+
+typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
+typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
+
+int __cdecl d2_GetControlValue(int slot);
+void __cdecl d2_ApplyElementEnabled(int id, int flag);
+void __cdecl d2_MoveElement(short x, short y, int id);
+
+#define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) 0xf8f120)[win])
+#define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) g_00f8f080)
+#define SCROLL_X(w) ((w)->scroll)
+#define SCROLL_PREVIOUS_X(w) (*(int*) ((char*) (w) + 0x24c))
+#define SCROLL_VX(w) (*(int*) ((char*) (w) + 0x250))
+#define SCROLL_VY(w) (*(int*) ((char*) (w) + 0x254))
+#define SCROLL_Y(w) (*(int*) ((char*) (w) + 0x258))
+#define SCROLL_PREVIOUS_Y(w) (*(int*) ((char*) (w) + 0x25c))
+#define SCROLL_STEP(w) ((unsigned char) (w)->step)
+#define SCROLL_FLAGS(w) ((w)->unk_00c[0])
+#define SCROLL_SLOT(w, i) ((w)->list[i])
+#define SCROLL_MOVE d2_MoveElement
+#define SCROLL_KIND(e) ((e)->kind)
+#define SCROLL_ANIM(e) ((e)->value_078)
+#else
 typedef struct
 {
 	char pad0[0x14];
@@ -32,9 +59,24 @@ typedef struct
 #include "Develop/client_types.h"
 
 extern Win_1015f40 d2_Windows[0x60];
-#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl d2_PositionControl(int x, int y, int slot);
+
+#define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) d2_Windows)[win])
+#define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) d2_Controls)
+#define SCROLL_X(w) ((w)->x)
+#define SCROLL_PREVIOUS_X(w) ((w)->prevx)
+#define SCROLL_VX(w) ((w)->vx)
+#define SCROLL_VY(w) ((w)->vy)
+#define SCROLL_Y(w) ((w)->y)
+#define SCROLL_PREVIOUS_Y(w) ((w)->prevy)
+#define SCROLL_STEP(w) ((w)->step)
+#define SCROLL_FLAGS(w) ((w)->type)
+#define SCROLL_SLOT(w, i) ((w)->ids[i])
+#define SCROLL_MOVE d2_PositionControl
+#define SCROLL_KIND(e) ((e)->kind)
+#define SCROLL_ANIM(e) ((e)->anim)
+#endif
 
 /* ADDRESS: GOLDTL 0x0046c310 */
 /* ADDRESS: GOLDDE 0x0045f990 */
@@ -43,68 +85,87 @@ void __cdecl d2_UpdateWindowScroll(int win)
 	D2_SCROLL_STEP_WIN* w;
 	D2_SCROLL_STEP_ENT* ent;
 	int v;
+#if defined(REBREW_GOLD)
 	int pos;
+#endif
 	int slot;
 	int i;
 
-	w = &((D2_SCROLL_STEP_WIN*)d2_Windows)[win];
-	v = w->vx;
+	w = SCROLL_WINDOW(win);
+	v = SCROLL_VX(w);
 	if (v < 0) {
-		w->x -= w->step;
-		v = w->vx += w->step;
+		SCROLL_X(w) -= SCROLL_STEP(w);
+		v = SCROLL_VX(w) += SCROLL_STEP(w);
 		if (v > 0) {
-			w->vx = 0;
-			w->x = v + w->x;
+			SCROLL_VX(w) = 0;
+			SCROLL_X(w) = v + SCROLL_X(w);
 		}
-		if (w->x >= 0) {
+		if (SCROLL_X(w) >= 0) {
 			goto y_axis;
 		}
-		w->x = 0;
+		SCROLL_X(w) = 0;
 	} else {
 		if (v <= 0) {
 			goto y_axis;
 		}
-		w->x += w->step;
-		v = w->vx -= w->step;
+		SCROLL_X(w) += SCROLL_STEP(w);
+		v = SCROLL_VX(w) -= SCROLL_STEP(w);
 		if (v < 0) {
-			w->vx = 0;
-			w->x = v + w->x;
+			SCROLL_VX(w) = 0;
+			SCROLL_X(w) = v + SCROLL_X(w);
 		}
-		if (w->x <= w->limit) {
+		if (SCROLL_X(w) <= w->limit) {
 			goto y_axis;
 		}
-		w->x = w->limit;
+		SCROLL_X(w) = w->limit;
 	}
-	w->vx = 0;
+	SCROLL_VX(w) = 0;
 y_axis:
-	v = w->vy;
+	v = SCROLL_VY(w);
 	if (v < 0) {
-		w->y -= w->step;
-		v = w->vy += w->step;
+		SCROLL_Y(w) -= SCROLL_STEP(w);
+		v = SCROLL_VY(w) += SCROLL_STEP(w);
 		if (v > 0) {
-			w->vy = 0;
-			w->y = v + w->y;
+			SCROLL_VY(w) = 0;
+			SCROLL_Y(w) = v + SCROLL_Y(w);
 		}
 	} else if (v > 0) {
-		w->y = w->y + w->step;
-		w->vy = v - w->step;
+		SCROLL_Y(w) = SCROLL_Y(w) + SCROLL_STEP(w);
+		SCROLL_VY(w) = v - SCROLL_STEP(w);
 	}
-	if (w->x != w->prevx || w->y != w->prevy) {
-		i = (w->type >> 3) & 1;
-		if ((char)w->type & 0x20) {
+#if defined(REBREW_GOLD)
+	slot = w->control[0];
+	if (slot != -1) {
+		pos = d2_GetControlValue(slot);
+		if (*((unsigned char*) &SCROLL_ELEMENTS[slot] + 0x88) & 1) {
+			SCROLL_X(w) = (int) ((double) (w->limit - w->height) * (100 - pos) * *(const float*) 0x5eb7f0);
+		}
+		if (w->limit < w->height) {
+			d2_ApplyElementEnabled(slot, 0);
+		} else if (SCROLL_ELEMENTS[w->id].value_038 == 0) {
+			d2_ApplyElementEnabled(slot, 1);
+		}
+		if (SCROLL_X(w) < 0) {
+			SCROLL_X(w) = 0;
+		}
+	}
+#endif
+	if (SCROLL_X(w) != SCROLL_PREVIOUS_X(w) || SCROLL_Y(w) != SCROLL_PREVIOUS_Y(w)) {
+		i = (SCROLL_FLAGS(w) >> 3) & 1;
+		if ((char) SCROLL_FLAGS(w) & 0x20) {
 			i += 2;
 		}
 		while (i < w->count) {
-			slot = w->ids[i];
-			ent = (D2_SCROLL_STEP_ENT*)&((D2_CONTROL_TL*)d2_Controls)[slot];
-			d2_PositionControl(((*(int*)&((D2_CONTROL_TL*)ent)->x) - w->y) + w->prevy,
-				((*(int*)&((D2_CONTROL_TL*)ent)->y) - w->x) + w->prevx, slot);
-			if ((*(int*)&((D2_CONTROL_TL*)ent)->kind) == 0x11) {
-				(*(int*)&((D2_CONTROL_TL*)ent)->value_088) = 2;
+			slot = SCROLL_SLOT(w, i);
+			ent = &SCROLL_ELEMENTS[slot];
+			SCROLL_MOVE((ent->x - SCROLL_Y(w)) + SCROLL_PREVIOUS_Y(w),
+				(ent->y - SCROLL_X(w)) + SCROLL_PREVIOUS_X(w), slot);
+			if (SCROLL_KIND(ent) == 0x11) {
+				SCROLL_ANIM(ent) = 2;
 			}
 			i++;
 		}
 	}
-	w->prevx = w->x;
-	w->prevy = w->y;
+	SCROLL_PREVIOUS_X(w) = SCROLL_X(w);
+	SCROLL_PREVIOUS_Y(w) = SCROLL_Y(w);
 }

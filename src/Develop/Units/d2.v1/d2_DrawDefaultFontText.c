@@ -1,5 +1,27 @@
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+int __cdecl d2_FindResourceByName(const char* name);
+int __cdecl d2_GetResourceBankEntry(int obj, unsigned int idx);
+int __cdecl d2_DrawShapeFrame(int x, int y, int surf, void* font, int c);
+int __cdecl fcn_0047cad0(int x, int y, int surf, char* font, unsigned char c);
+
+#define D2_DRAW_DIMMED ((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)
+#define DEFAULT_FONT_BANK (*(char**) 0x6ed948)
+#define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName((const char*) 0x5fe800)))
+#define DEFAULT_FONT_HEIGHT (*(int*) 0xf8f084)
+#define DEFAULT_FONT_GLYPH(c) ((char*) d2_GetResourceBankEntry((int) DEFAULT_FONT_BANK, (c)))
+#define DEFAULT_FONT_HEIGHT_OFFSET 0x2e
+#define DEFAULT_FONT_BEARING_OFFSET 0x16
+#define DEFAULT_FONT_ADVANCE_OFFSET 0x1a
+#define DEFAULT_FONT_SPACING (*(int*) 0x5fe728)
+#define DEFAULT_FONT_SPACE (*(int*) 0x5fe724)
+#define DEFAULT_FONT_LIMIT g_00fb9072
+#define DEFAULT_TEXT_HEIGHT (*(int*) 0x6ed96c)
+#define DEFAULT_TEXT_WIDTH (*(int*) 0x6ed968)
+#define DEFAULT_TEXT_LENGTH(text) strlen(text)
+#else
 extern char* d2_CurrentFontBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_1040494;
@@ -15,26 +37,57 @@ void __cdecl d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
 void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 
+#define DEFAULT_FONT_BANK d2_CurrentFontBank
+#define DEFAULT_FONT_DATA d2_GetResourceData(d2_FindResourceByName(s_67d474))
+#define DEFAULT_FONT_HEIGHT d2_FontHeight
+#define DEFAULT_FONT_GLYPH(c) d2_GetBankEntry(d2_CurrentFontBank, (c))
+#define DEFAULT_FONT_HEIGHT_OFFSET 8
+#define DEFAULT_FONT_BEARING_OFFSET 0x11
+#define DEFAULT_FONT_ADVANCE_OFFSET 0x15
+#define DEFAULT_FONT_SPACING g_67d384
+#define DEFAULT_FONT_SPACE g_67d380
+#define DEFAULT_FONT_LIMIT g_1040494
+#define DEFAULT_TEXT_HEIGHT g_772548
+#define DEFAULT_TEXT_WIDTH g_772544
+#define DEFAULT_TEXT_LENGTH(text) ((int) strlen(text))
+#endif
+
 /* ADDRESS: GOLDTL 0x0046bbc0 */
 /* ADDRESS: GOLDDE 0x0045f240 */
 void __cdecl d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags)
 {
 	int x0;
+#if defined(REBREW_GOLD)
+	size_t i;
+#else
 	int i;
+#endif
 	unsigned char c;
 	char* g;
 
 	x0 = x;
-	if (d2_CurrentFontBank == 0) {
-		d2_CurrentFontBank = d2_GetResourceData(d2_FindResourceByName(s_67d474));
+	if (DEFAULT_FONT_BANK == 0) {
+		DEFAULT_FONT_BANK = DEFAULT_FONT_DATA;
 	}
-	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + 8);
-	for (i = 0; i < (int) strlen(text); i++) {
+	DEFAULT_FONT_HEIGHT = *(unsigned short*) (DEFAULT_FONT_BANK + DEFAULT_FONT_HEIGHT_OFFSET);
+	for (i = 0; i < DEFAULT_TEXT_LENGTH(text); i++) {
 		c = text[i];
-		g = d2_GetBankEntry(d2_CurrentFontBank, c);
-		x -= *(unsigned short*) (g + 0x11);
+		g = DEFAULT_FONT_GLYPH(c);
+		x -= *(unsigned short*) (g + DEFAULT_FONT_BEARING_OFFSET);
 		if (c != '~') {
 			if (c != ' ') {
+#if defined(REBREW_GOLD)
+				if (flags & 4) {
+					D2_DRAW_DIMMED(x + 6, y + 6, surf, DEFAULT_FONT_BANK, c);
+				}
+				d2_DrawShapeFrame(x, y, surf, DEFAULT_FONT_BANK, c);
+				if (flags & 2) {
+					fcn_0047cad0(x, y, surf, DEFAULT_FONT_BANK, c);
+				}
+				if (flags & 1) {
+					D2_DRAW_DIMMED(x, y, surf, DEFAULT_FONT_BANK, c);
+				}
+#else
 				if (flags & 2) {
 					d2_DrawHighlightSprite(x, y, surf, d2_CurrentFontBank, c);
 				} else if (flags & 1) {
@@ -42,15 +95,16 @@ void __cdecl d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned
 				} else {
 					d2_DrawSpriteFromSet(x, y, surf, d2_CurrentFontBank, c);
 				}
-				x += *(unsigned short*) (g + 0x15) + g_67d384;
+#endif
+				x += *(unsigned short*) (g + DEFAULT_FONT_ADVANCE_OFFSET) + DEFAULT_FONT_SPACING;
 			} else {
-				x += g_67d380;
+				x += DEFAULT_FONT_SPACE;
 			}
 		}
-		if (x >= g_1040494) {
+		if (x >= DEFAULT_FONT_LIMIT) {
 			break;
 		}
 	}
-	g_772548 = d2_FontHeight;
-	g_772544 = x - x0;
+	DEFAULT_TEXT_HEIGHT = DEFAULT_FONT_HEIGHT;
+	DEFAULT_TEXT_WIDTH = x - x0;
 }

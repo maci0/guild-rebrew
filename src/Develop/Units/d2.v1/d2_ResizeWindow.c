@@ -1,13 +1,20 @@
+#if defined(REBREW_GOLD)
+#include <string.h>
+#else
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
+#endif
 
-// SIZE 0x5c
 typedef struct
 {
 	int x0;
 	int w;
 	int h;
+#if defined(REBREW_GOLD)
+	char pc[0x34];
+#else
 	char pc[0x50];
+#endif
 } fcn_0046eda0_Desc;
 
 typedef struct
@@ -17,6 +24,44 @@ typedef struct
 	int h;
 } fcn_0046eda0_Surf;
 
+#if defined(REBREW_GOLD)
+typedef struct
+{
+	char pad0[4];
+	short x;
+	short y;
+	short w;
+	short h;
+	char padc[0x18 - 0xc];
+	int* children;
+	short count;
+	char pad1e[2];
+	void* buf30;
+	void* buf34;
+	fcn_0046eda0_Surf* surf;
+	char pad2c[0x26c - 0x2c];
+	int ent;
+	char pad270[0x280 - 0x270];
+	int used;
+	char pad284[0x3c4 - 0x284];
+} fcn_0046eda0_Win;
+
+#include "Develop/Units/d2.v1/d2_gui.h"
+typedef D2_CONTROL_GOLD ResizeControl;
+int __cdecl gfx_CreateSurface(int* descriptor, int flags);
+void __cdecl d2_DestroySurface(int surface);
+
+/* The Gold dirty-rectangle entry takes four arguments. */
+#define RESIZE_DIRTY ((void (__cdecl *)(int, int, int, int)) 0x468ea0)
+#define RESIZE_BLIT ((void (__cdecl *)(int, int, int, int, fcn_0046eda0_Surf*, int, int, fcn_0046eda0_Surf*)) 0x479470)
+#define RESIZE_CREATE(d) ((fcn_0046eda0_Surf*) gfx_CreateSurface((int*) (d), 0xb))
+#define RESIZE_RELEASE(surface) d2_DestroySurface((int) (surface))
+#define RESIZE_WINDOWS ((fcn_0046eda0_Win*) 0xf8f120)
+#define RESIZE_CONTROLS ((ResizeControl*) g_00f8f080)
+#define RESIZE_SIZE(v) ((short) (v))
+#define RESIZE_SCREEN_HEIGHT g_00fb9070
+#define RESIZE_SCREEN_WIDTH g_00fb9072
+#else
 // SIZE 0x2f4
 typedef struct
 {
@@ -78,38 +123,53 @@ extern char* d2_FileObjTable;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 
-void __cdecl m_FreeTracked(void* p);
 fcn_0046eda0_Surf* __cdecl d2_CreateSurface(fcn_0046eda0_Desc* d, int kind);
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
 void __cdecl d2_ReleaseSurface(fcn_0046eda0_Surf* s);
 #include "Develop/Units/d2.v1/d2_gui.h"
+typedef D2_CONTROL_TL ResizeControl;
+
+#define RESIZE_BLIT d2_BlitSurfaceToSurface
+#define RESIZE_CREATE(d) d2_CreateSurface((d), 0xb)
+#define RESIZE_RELEASE d2_ReleaseSurface
+#define RESIZE_WINDOWS ((fcn_0046eda0_Win*) d2_Windows)
+#define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
+#define RESIZE_SIZE(v) (v)
+#define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
+#define RESIZE_SCREEN_WIDTH g_1040494
+#endif
+
+void __cdecl m_FreeTracked(void* p);
+
 /* ADDRESS: GOLDTL 0x0046eda0 */
 /* ADDRESS: GOLDDE 0x004623d0 */
 void __cdecl d2_ResizeWindow(int w, int h, int win)
 {
 	fcn_0046eda0_Desc d;
 	fcn_0046eda0_Win* p;
-	fcn_0046eda0_Ent* e;
-	fcn_0046eda0_Grid* g;
+	ResizeControl* e;
 	fcn_0046eda0_Surf* s;
 	int dw;
 	int dh;
 	int i;
+#if !defined(REBREW_GOLD)
+	fcn_0046eda0_Grid* g;
 	int ox;
 	int oy;
 	int gx;
 	int gy;
+#endif
 
-	p = &((fcn_0046eda0_Win*)d2_Windows)[win];
+	p = &RESIZE_WINDOWS[win];
 	if (p->used == 0) {
 		return;
 	}
-	dw = w - p->w;
-	dh = h - p->h;
+	dw = RESIZE_SIZE(w) - p->w;
+	dh = RESIZE_SIZE(h) - p->h;
 	for (i = 0; i < p->count; i++) {
-		e = (fcn_0046eda0_Ent*) &((D2_CONTROL_TL*) d2_Controls)[p->children[i]];
-		if (p->y + p->h + dh < ((D2_CONTROL_TL*) e)->y + ((D2_CONTROL_TL*) e)->height) {
-			dh = ((D2_CONTROL_TL*) e)->y - p->y - p->h + ((D2_CONTROL_TL*) e)->height + 8;
+		e = &RESIZE_CONTROLS[p->children[i]];
+		if (p->y + p->h + dh < e->y + e->height) {
+			dh = e->y - p->y - p->h + e->height + 8;
 		}
 	}
 	if (p->buf30 != 0) {
@@ -122,15 +182,24 @@ void __cdecl d2_ResizeWindow(int w, int h, int win)
 	}
 	if (p->surf != 0) {
 		memset(&d, 0, sizeof(d));
+#if defined(REBREW_GOLD)
+		d.w = RESIZE_SIZE(h);
+		d.h = RESIZE_SIZE(w);
+#else
 		d.w = w;
 		d.h = h;
-		s = d2_CreateSurface(&d, 0xb);
-		d2_BlitSurfaceToSurface(0, 0, p->surf->w, p->surf->h, p->surf, 0, 0, s);
-		d2_ReleaseSurface(p->surf);
+#endif
+		s = RESIZE_CREATE(&d);
+		RESIZE_BLIT(0, 0, p->surf->w, p->surf->h, p->surf, 0, 0, s);
+		RESIZE_RELEASE(p->surf);
 		p->surf = s;
 	}
+#if defined(REBREW_GOLD)
+	RESIZE_DIRTY(p->x, p->y, p->w, p->h);
+#endif
 	p->w += dw;
 	p->h += dh;
+#if !defined(REBREW_GOLD)
 	if (p->flags & 4) {
 		g = (fcn_0046eda0_Grid*)&((fcn_0046eda0_Def*)d2_FileObjTable)[p->def];
 		ox = g->ox;
@@ -140,15 +209,17 @@ void __cdecl d2_ResizeWindow(int w, int h, int win)
 		p->w = (p->w - ox * 2) / gx * gx + ox * 2;
 		p->h = (p->h - oy * 2) / gy * gy + oy * 2;
 	}
-	e = (fcn_0046eda0_Ent*) &((D2_CONTROL_TL*) d2_Controls)[p->ent];
-	((D2_CONTROL_TL*) e)->clip_bottom = p->y + p->h;
-	((D2_CONTROL_TL*) e)->clip_right = p->w + p->x;
-	if (p->y + p->h > d2_ScreenHeight) {
-		p->h = d2_ScreenHeight - p->y;
+#endif
+	e = &RESIZE_CONTROLS[p->ent];
+	e->clip_bottom = p->y + p->h;
+	e->clip_right = p->w + p->x;
+	if (p->y + p->h > RESIZE_SCREEN_HEIGHT) {
+		p->h = RESIZE_SCREEN_HEIGHT - p->y;
 	}
-	if (p->x + p->w > g_1040494) {
-		p->w = g_1040494 - p->x;
+	if (p->x + p->w > RESIZE_SCREEN_WIDTH) {
+		p->w = RESIZE_SCREEN_WIDTH - p->x;
 	}
+#if !defined(REBREW_GOLD)
 	if (p->flags & 4) {
 		g = (fcn_0046eda0_Grid*)&((fcn_0046eda0_Def*)d2_FileObjTable)[p->def];
 		ox = g->ox;
@@ -158,12 +229,13 @@ void __cdecl d2_ResizeWindow(int w, int h, int win)
 		p->w = (p->w - ox * 2) / gx * gx + ox * 2;
 		p->h = (p->h - oy * 2) / gy * gy + oy * 2;
 	}
+#endif
 	for (i = 0; i < p->count; i++) {
-		e = (fcn_0046eda0_Ent*) &((D2_CONTROL_TL*) d2_Controls)[p->children[i]];
-		((D2_CONTROL_TL*) e)->clip_bottom = p->y + p->h;
-		((D2_CONTROL_TL*) e)->clip_right = p->w + p->x;
+		e = &RESIZE_CONTROLS[p->children[i]];
+		e->clip_bottom = p->y + p->h;
+		e->clip_right = p->w + p->x;
 	}
-	e = (fcn_0046eda0_Ent*) &((D2_CONTROL_TL*) d2_Controls)[p->ent];
-	((D2_CONTROL_TL*) e)->width = p->w;
-	((D2_CONTROL_TL*) e)->height = p->h;
+	e = &RESIZE_CONTROLS[p->ent];
+	e->width = p->w;
+	e->height = p->h;
 }

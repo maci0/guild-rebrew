@@ -1,5 +1,20 @@
 
 
+#if defined(REBREW_GOLD)
+typedef struct D2_SCROLL_WINDOW {
+	char pad0[0xa];
+	short height;
+	char padc[0x244 - 0xc];
+	int limit;
+	int base;
+	int pad24c;
+	int scroll;
+	int total;
+	char pad258[0x3c4 - 0x258];
+} D2_SCROLL_WINDOW;
+
+#define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) 0xf8f120)
+#else
 typedef struct D2_SCROLL_WINDOW {
 	char pad0[0x10];
 	int height;
@@ -16,6 +31,9 @@ typedef struct D2_SCROLL_WINDOW {
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 
+#define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) d2_Windows)
+#endif
+
 /* ADDRESS: GOLDDE 0x00462330 */
 void __cdecl d2_ScrollWindow(int delta, int step, int k)
 {
@@ -24,21 +42,21 @@ void __cdecl d2_ScrollWindow(int delta, int step, int k)
 	int sum;
 	int v;
 
-	scroll = *(int*)&((D2_SCROLL_WINDOW*)d2_Windows)[k].scroll;
-	base = ((D2_SCROLL_WINDOW*)d2_Windows)[k].base;
+	scroll = *(int*) &SCROLL_WINDOWS[k].scroll;
+	base = SCROLL_WINDOWS[k].base;
 	sum = base + scroll;
 	if (sum > 0 && step < 0) {
 		v = -sum;
 		if (step > v) {
 			v = step;
 		}
-		((D2_SCROLL_WINDOW*)d2_Windows)[k].scroll = v;
-	} else if (sum + ((D2_SCROLL_WINDOW*)d2_Windows)[k].height < ((D2_SCROLL_WINDOW*)d2_Windows)[k].limit && step > 0) {
-		v = ((D2_SCROLL_WINDOW*)d2_Windows)[k].limit - ((D2_SCROLL_WINDOW*)d2_Windows)[k].height - base - scroll;
+		SCROLL_WINDOWS[k].scroll = v;
+	} else if (sum + SCROLL_WINDOWS[k].height < SCROLL_WINDOWS[k].limit && step > 0) {
+		v = SCROLL_WINDOWS[k].limit - SCROLL_WINDOWS[k].height - base - scroll;
 		if (step < v) {
 			v = step;
 		}
-		((D2_SCROLL_WINDOW*)d2_Windows)[k].scroll += v;
+		SCROLL_WINDOWS[k].scroll += v;
 	}
-	((D2_SCROLL_WINDOW*)d2_Windows)[k].total += delta;
+	SCROLL_WINDOWS[k].total += delta;
 }

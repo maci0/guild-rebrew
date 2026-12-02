@@ -3,6 +3,42 @@
 extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
 char* __cdecl d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#define HIT_TEXTURE_NAME 0xf8ef00
+#define HIT_FORM_BEGIN 0xfb11b8
+#define HIT_FORM_END 0xfb91f8
+#define HIT_FORM_STRIDE 0x2ac
+#define HIT_NAME_OFFSET 0x14
+#define HIT_WINDOW_BASE 0xf8f120
+#define HIT_WINDOW_STRIDE 0x3c4
+#define HIT_WINDOW_COUNT(t) (*(short*) ((t) + 0x1c))
+#define HIT_WINDOW_LIST(t) (*(int**) ((t) + 0x18))
+#define HIT_ITEM(id) ((char*) &g_00f8f080[id])
+#define HIT_COORD(o, old_offset, gold_offset) (*(short*) ((o) + (gold_offset)))
+#define HIT_KIND_OFFSET 0x18
+#define HIT_RESULT_OFFSET 0x78
+#define HIT_LINK_OFFSET 0x30
+#define HIT_TEXTURE_SIZE_OFFSET 0x74
+#define HIT_PICK_Y(y) ((float) (y) + 5.0f)
+#define HIT_PX (*(int*) 0xfa5f08)
+#define HIT_PY (*(int*) 0xfa5f0c)
+#define HIT_RESULT (*(int*) 0x5fe72c)
+#else
+#define HIT_FORM_STRIDE 0x2bc
+#define HIT_NAME_OFFSET 0x1c
+#define HIT_WINDOW_STRIDE 0x3cc
+#define HIT_WINDOW_COUNT(t) (*(int*) ((t) + 0x2c))
+#define HIT_WINDOW_LIST(t) (*(int**) ((t) + 0x28))
+#define HIT_ITEM(id) ((char*) &((D2_CONTROL_TL*) d2_Controls)[id])
+#define HIT_COORD(o, old_offset, gold_offset) (*(int*) ((o) + (old_offset)))
+#define HIT_KIND_OFFSET 0x20
+#define HIT_RESULT_OFFSET 0x88
+#define HIT_LINK_OFFSET 0x40
+#define HIT_TEXTURE_SIZE_OFFSET 0x64
+#define HIT_PICK_Y(y) ((float) (y))
+#define HIT_PX g_102d028
+#define HIT_PY g_102d02c
+#define HIT_RESULT g_67d388
 #if defined(REBREW_GOLDDE)
 #define HIT_TEXTURE_NAME 0xfbb180
 #define HIT_FORM_BEGIN 0xfdd738
@@ -13,6 +49,7 @@ char* __cdecl d3_FindTextureByName(char*);
 #define HIT_FORM_BEGIN 0x10382d8
 #define HIT_FORM_END 0x1040618
 #define HIT_WINDOW_BASE 0x1015f40
+#endif
 #endif
 
 /* ADDRESS: GOLDTL 0x0046acf0 */
@@ -35,10 +72,10 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 	float f1;
 	float f2;
 
-	g_102d028 = 0;
-	g_102d02c = 0;
+	HIT_PX = 0;
+	HIT_PY = 0;
 	*(char*) HIT_TEXTURE_NAME = 0;
-	for (q = (char*) HIT_FORM_BEGIN; (int) q < HIT_FORM_END; q += 0x2bc) {
+	for (q = (char*) HIT_FORM_BEGIN; (int) q < HIT_FORM_END; q += HIT_FORM_STRIDE) {
 		if (!*(int*) (q - 8)) {
 			continue;
 		}
@@ -50,10 +87,10 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 		}
 		for (i = 0; i < 2; i++) {
 			if (i == 0) {
-				name = q + 0x1c;
+				name = q + HIT_NAME_OFFSET;
 			}
 			else if (i == 1) {
-				name = q + 0x5c;
+				name = q + HIT_NAME_OFFSET + 0x40;
 			}
 			else {
 				continue;
@@ -65,7 +102,7 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 			if (!obj) {
 				continue;
 			}
-			if (!d3_PickObjectSurfaceUV((float) screenX, (float) screenY, 0, obj, &f1, &f2)) {
+			if (!d3_PickObjectSurfaceUV((float) screenX, HIT_PICK_Y(screenY), 0, obj, &f1, &f2)) {
 				continue;
 			}
 			goto found;
@@ -73,13 +110,13 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 	}
 	return -1;
 found:
-	px = (int) (*(unsigned int*) (obj + 0x64) * f1);
-	screenY = (int) (*(unsigned int*) (obj + 0x64) * f2);
+	px = (int) (*(unsigned int*) (obj + HIT_TEXTURE_SIZE_OFFSET) * f1);
+	screenY = (int) (*(unsigned int*) (obj + HIT_TEXTURE_SIZE_OFFSET) * f2);
 	if (i == 1) {
 		screenY += 0x100;
 	}
-	g_102d028 = px;
-	g_102d02c = screenY;
+	HIT_PX = px;
+	HIT_PY = screenY;
 	strcpy((char*) HIT_TEXTURE_NAME, obj);
 
 
@@ -88,32 +125,32 @@ found:
 	if (screenX >= 0) {
 		p = q - 0x194 + screenX * 4;
 		do {
-			t = (char*) HIT_WINDOW_BASE + *(int*) p * 0x3cc;
-			cnt = *(int*) (t + 0x2c);
+			t = (char*) HIT_WINDOW_BASE + *(int*) p * HIT_WINDOW_STRIDE;
+			cnt = HIT_WINDOW_COUNT(t);
 			j = 0;
 			if (cnt > 0) {
-				list = *(int**) (t + 0x28);
+				list = HIT_WINDOW_LIST(t);
 				do {
-					obj = (char*) &((D2_CONTROL_TL*) d2_Controls)[*list];
-					if (px < *(int*) (obj + 0x10)) {
+					obj = HIT_ITEM(*list);
+					if (px < HIT_COORD(obj, 0x10, 0x10)) {
 						goto next_j;
 					}
-					if (px > *(int*) (obj + 0x10) + *(int*) (obj + 0x18)) {
+					if (px > HIT_COORD(obj, 0x10, 0x10) + HIT_COORD(obj, 0x18, 0x14)) {
 						goto next_j;
 					}
-					if (screenY < *(int*) (obj + 0x14)) {
+					if (screenY < HIT_COORD(obj, 0x14, 0x12)) {
 						goto next_j;
 					}
-					if (screenY > *(int*) (obj + 0x14) + *(int*) (obj + 0x1c)) {
+					if (screenY > HIT_COORD(obj, 0x14, 0x12) + HIT_COORD(obj, 0x1c, 0x16)) {
 						goto next_j;
 					}
-					if (*(int*) (obj + 0x20) == 0x40) {
-						g_67d388 = *(int*) (obj + 0x88);
+					if (*(int*) (obj + HIT_KIND_OFFSET) == 0x40) {
+						HIT_RESULT = *(int*) (obj + HIT_RESULT_OFFSET);
 						goto next_j;
 					}
-					d2_CurrentElementId = (*(int**) (t + 0x28))[j];
-					if (*(int*) (obj + 0x40)) {
-						g_67d388 = **(int**) (obj + 0x40);
+					d2_CurrentElementId = HIT_WINDOW_LIST(t)[j];
+					if (*(int*) (obj + HIT_LINK_OFFSET)) {
+						HIT_RESULT = **(int**) (obj + HIT_LINK_OFFSET);
 					}
 					return *(int*) (obj + 8);
 next_j:

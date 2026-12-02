@@ -1400,3 +1400,18 @@ impl = ""
 
 [specials.TakeObjectLeft]
 impl = ""
+
+[specials.d2_SelectControl]
+impl = ""
+
+[specials.d2_RenderMarkupText]
+impl = ""
+
+[specials.d2_UpdateWindowScroll]
+impl = ""
+
+[specials.d2_PositionFormWindows]
+impl = ""
+
+[specials.d2_CenterWindow]
+impl = ""

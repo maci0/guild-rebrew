@@ -1,3 +1,55 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/client_types.h"
+
+typedef struct {
+	short a;
+	short b;
+	short c;
+	short d;
+	int pad8;
+	int used;
+} MouseRect;
+
+int __cdecl d2_HitTestGui(int x, int y);
+int __cdecl d2_UpdateSelectedControl(void);
+void __cdecl d2_UpdateMouseHoverAndScroll(void);
+SOUND_VOICE* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
+
+#define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
+#define MOUSE_RADIO ((D2_RADIO_GROUP*) 0xfa5aa4)
+#define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) 0xf8f120)[i])
+#define MOUSE_CHILDREN(w) ((w).list)
+#define MOUSE_CONTROL_TOGGLE(s) ((s).value_028)
+#define MOUSE_CONTROL_STATE(s) ((s).value_02c)
+#define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (gold)))
+#define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
+#define MOUSE_SET_RADIO d2_SetElementValue
+#define MOUSE_SCROLL_CHANGED ((void (__cdecl *)(int)) 0x541cb0)
+#define MOUSE_X (*(short*) 0xf8a674)
+#define MOUSE_Y (*(short*) 0xf8a676)
+#define MOUSE_ACTION (*(int*) 0xf8aacc)
+#define MOUSE_HIT_WINDOW (*(int*) 0x5fe72c)
+#define MOUSE_WINDOW_ID (*(int*) 0xf8aad0)
+#define MOUSE_CHILD_INDEX (*(int*) 0xf8aa80)
+#define MOUSE_CONTROL_ID (*(int*) 0x5fe710)
+#define MOUSE_CLICK (*(int*) 0x1467398)
+#define MOUSE_DOWN (*(int*) 0x1467390)
+#define MOUSE_BUTTON (*(int*) 0xf8a668)
+#define MOUSE_HANDLED (*(int*) 0x6310bc)
+#define MOUSE_FORM_ID (*(int*) 0xf8aac4)
+#define MOUSE_SOUND_BANK (*(char**) 0x6ed990)
+#define MOUSE_CLICK_SOUND ((const char*) 0x5febe8)
+#define MOUSE_ALTERNATE_SOUND ((const char*) 0x5febd0)
+#define MOUSE_PREVIOUS_BUTTON (*(int*) 0xf8aa9c)
+#define MOUSE_PRESSED_CHILD (*(int*) 0xf8a65c)
+#define MOUSE_HOVERED_CONTROL (*(int*) 0xf8a670)
+#define MOUSE_PRESSED_RECT (*(int*) 0x5febb0)
+#define MOUSE_HOVERED_RECT (*(int*) 0x5febb4)
+#define MOUSE_FONT_HEIGHT (*(int*) 0xf8f084)
+#else
 #include "Develop/Units/d2.v1/g_100f200.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
@@ -26,6 +78,42 @@ void __cdecl sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, in
 void __cdecl d2_CreateGuiWindow(int object, int selected);
 void __cdecl d2_WindowScrollChangedNoop(int index);
 
+typedef Slot100f200 MouseRect;
+
+#define MOUSE_RECT_TABLE g_100f200
+#define MOUSE_RADIO g_102cbc4
+#define MOUSE_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
+#define MOUSE_WINDOW(i) (((D2_WIN*) d2_Windows)[i])
+#define MOUSE_CHILDREN(w) ((w).children)
+#define MOUSE_CONTROL_TOGGLE(s) ((s).value_038)
+#define MOUSE_CONTROL_STATE(s) ((s).value_03c)
+#define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (tl)))
+#define MOUSE_DIMENSION(v, gold, tl) (*(int*) ((v) + (tl)))
+#define MOUSE_SET_RADIO d2_CreateGuiWindow
+#define MOUSE_SCROLL_CHANGED d2_WindowScrollChangedNoop
+#define MOUSE_X (d2_MouseX)
+#define MOUSE_Y (d2_MouseY)
+#define MOUSE_ACTION (g_100f890)
+#define MOUSE_HIT_WINDOW (g_67d388)
+#define MOUSE_WINDOW_ID (d2_HoveredWindow)
+#define MOUSE_CHILD_INDEX (g_100f800)
+#define MOUSE_CONTROL_ID (d2_CurrentElementId)
+#define MOUSE_CLICK (g_14ce8d8)
+#define MOUSE_DOWN (g_14ce8d0)
+#define MOUSE_BUTTON (d2_DialogButtonAction)
+#define MOUSE_HANDLED (g_6b5c8c)
+#define MOUSE_FORM_ID (g_100f884)
+#define MOUSE_SOUND_BANK (g_772578)
+#define MOUSE_CLICK_SOUND (g_67d908)
+#define MOUSE_ALTERNATE_SOUND ((char*) 0x67d8f0)
+#define MOUSE_PREVIOUS_BUTTON (g_100f84c)
+#define MOUSE_PRESSED_CHILD (g_100f1d0)
+#define MOUSE_HOVERED_CONTROL (tp_d2_HoveredControl)
+#define MOUSE_PRESSED_RECT (g_67d8d0)
+#define MOUSE_HOVERED_RECT (g_67d8d4)
+#define MOUSE_FONT_HEIGHT (d2_FontHeight)
+#endif
+
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDE 0x00467b80 */
 void __cdecl d2_ProcessMouseInput(void)
@@ -38,24 +126,26 @@ void __cdecl d2_ProcessMouseInput(void)
 	int found;
 	unsigned int* v1;
 	int* v5;
-	Slot100f200* rect;
+	MouseRect* rect;
 
+#if !defined(REBREW_GOLD)
 	if (g_6772c4 != 0) {
-		d2_MouseX = *(short*) io_PolledCursorState;
-		d2_MouseY = io_PolledCursorY;
+		MOUSE_X = *(short*) io_PolledCursorState;
+		MOUSE_Y = io_PolledCursorY;
 	}
-	g_100f890 = d2_HitTestGui(d2_MouseX, d2_MouseY);
+#endif
+	MOUSE_ACTION = d2_HitTestGui(MOUSE_X, MOUSE_Y);
 	d2_UpdateSelectedControl();
-	if (g_67d388 != -1) {
-		d2_HoveredWindow = g_67d388;
-		g_100f800 = -1;
+	if (MOUSE_HIT_WINDOW != -1) {
+		MOUSE_WINDOW_ID = MOUSE_HIT_WINDOW;
+		MOUSE_CHILD_INDEX = -1;
 		v4 = 0;
-		v7 = ((D2_WIN*) d2_Windows)[g_67d388].count;
+		v7 = MOUSE_WINDOW(MOUSE_HIT_WINDOW).count;
 		if (v7 > 0) {
-			v5 = ((D2_WIN*) d2_Windows)[g_67d388].children;
+			v5 = MOUSE_CHILDREN(MOUSE_WINDOW(MOUSE_HIT_WINDOW));
 			do {
-				if (*v5 == d2_CurrentElementId) {
-					g_100f800 = v4;
+				if (*v5 == MOUSE_CONTROL_ID) {
+					MOUSE_CHILD_INDEX = v4;
 					break;
 				}
 				v4 += 1;
@@ -63,104 +153,104 @@ void __cdecl d2_ProcessMouseInput(void)
 			} while (v4 < v7);
 		}
 	} else {
-		d2_HoveredWindow = -1;
+		MOUSE_WINDOW_ID = -1;
 	}
 	d2_UpdateMouseHoverAndScroll();
-	if (g_14ce8d8 != 0) {
-		v7 = d2_CurrentElementId;
-		if (g_100f890 != -1) {
-			v4 = (int) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId];
-			if ((*(int*) (v4 + 0x58) != 0 || *(int*) (v4 + 0x5c) != 0) &&
-			    *(int*) (v4 + 0x20) != 0x45) {
-				d2_DialogButtonAction = g_100f890;
-				g_6b5c8c = 1;
-				v1 = *(unsigned int**) (v4 + 0x50);
+	if (MOUSE_CLICK != 0) {
+		v7 = MOUSE_CONTROL_ID;
+		if (MOUSE_ACTION != -1) {
+			v4 = (int) &MOUSE_CONTROL(MOUSE_CONTROL_ID);
+			if ((MOUSE_FIELD(v4, 0x48, 0x58) != 0 || MOUSE_FIELD(v4, 0x4c, 0x5c) != 0) &&
+			    MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
+				MOUSE_BUTTON = MOUSE_ACTION;
+				MOUSE_HANDLED = 1;
+				v1 = (unsigned int*) MOUSE_FIELD(v4, 0x40, 0x50);
 				if (v1 != 0) {
 					if (v1[0x67] != 0 && v1[0x66] == 0) {
-						g_100f884 = *v1;
+						MOUSE_FORM_ID = *v1;
 					}
 				} else {
-					g_100f884 = -1;
+					MOUSE_FORM_ID = -1;
 				}
-				if (*(int*) (v4 + 0x58) != 0) {
-					*(int*) (v4 + 0x38) = *(int*) (v4 + 0x38) ^ 1;
-					((D2_CONTROL_TL*) ((int) d2_Controls))[d2_CurrentElementId].value_03c =
-						((D2_CONTROL_TL*) ((int) d2_Controls))[d2_CurrentElementId].value_038;
-					sb_PlayVoice(g_772578, g_67d908, 1, 0x3f, 0x7f, 0, 0);
-				} else if (g_100f890 != 1) {
-					sb_PlayVoice(g_772578, g_67d908, 1, 0x3f, 0x7f, 0, 0);
+				if (MOUSE_FIELD(v4, 0x48, 0x58) != 0) {
+					MOUSE_FIELD(v4, 0x28, 0x38) = MOUSE_FIELD(v4, 0x28, 0x38) ^ 1;
+					MOUSE_CONTROL_STATE(MOUSE_CONTROL(MOUSE_CONTROL_ID)) =
+						MOUSE_CONTROL_TOGGLE(MOUSE_CONTROL(MOUSE_CONTROL_ID));
+					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
+				} else if (MOUSE_ACTION != 1) {
+					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
 				} else {
-					sb_PlayVoice(g_772578, (char*) 0x67d8f0, 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_ALTERNATE_SOUND, 1, 0x3f, 0x7f, 0, 0);
 				}
-				v7 = d2_CurrentElementId;
+				v7 = MOUSE_CONTROL_ID;
 				found = 0;
 				for (v4 = 0; found == 0 && v4 < 8; v4++) {
-					for (v6 = 0; v6 < g_102cbc4[v4].count; v6++) {
-						if (g_102cbc4[v4].ids[v6] == v7) {
-							for (v8 = 0; v8 < g_102cbc4[v4].count; v8++) {
-								v2 = g_102cbc4[v4].ids[v8];
+					for (v6 = 0; v6 < MOUSE_RADIO[v4].count; v6++) {
+						if (MOUSE_RADIO[v4].ids[v6] == v7) {
+							for (v8 = 0; v8 < MOUSE_RADIO[v4].count; v8++) {
+								v2 = MOUSE_RADIO[v4].ids[v8];
 								if (v2 != v7) {
-									d2_CreateGuiWindow(v2, 0);
+									MOUSE_SET_RADIO(v2, 0);
 								} else {
-									d2_CreateGuiWindow(v2, 1);
-									g_102cbc4[v4].sel = v8;
+									MOUSE_SET_RADIO(v2, 1);
+									MOUSE_RADIO[v4].sel = v8;
 								}
-								v7 = d2_CurrentElementId;
+								v7 = MOUSE_CONTROL_ID;
 							}
 							found = 1;
 						}
 					}
 				}
-				if (d2_DialogButtonAction != g_100f84c) {
-					g_100f84c = d2_DialogButtonAction;
+				if (MOUSE_BUTTON != MOUSE_PREVIOUS_BUTTON) {
+					MOUSE_PREVIOUS_BUTTON = MOUSE_BUTTON;
 				}
-				g_100f1d0 = g_100f800;
+				MOUSE_PRESSED_CHILD = MOUSE_CHILD_INDEX;
 			}
 		}
 		if (v7 != -1) {
-			tp_d2_HoveredControl = (int) &((D2_CONTROL_TL*) d2_Controls)[v7];
+			MOUSE_HOVERED_CONTROL = (int) &MOUSE_CONTROL(v7);
 		}
 	} else {
-		d2_DialogButtonAction = -1;
-		tp_d2_HoveredControl = 0;
-		g_100f1d0 = -1;
+		MOUSE_BUTTON = -1;
+		MOUSE_HOVERED_CONTROL = 0;
+		MOUSE_PRESSED_CHILD = -1;
 	}
-	g_67d8d0 = -1;
-	g_67d8d4 = -1;
+	MOUSE_PRESSED_RECT = -1;
+	MOUSE_HOVERED_RECT = -1;
 	v7 = 0;
-	rect = g_100f200;
+	rect = MOUSE_RECT_TABLE;
 	do {
-		if (d2_MouseX >= rect->a &&
-		    d2_MouseX <= rect->a + rect->c &&
-		    d2_MouseY >= rect->b &&
-		    d2_MouseY <= rect->b + rect->d &&
+		if (MOUSE_X >= rect->a &&
+		    MOUSE_X <= rect->a + rect->c &&
+		    MOUSE_Y >= rect->b &&
+		    MOUSE_Y <= rect->b + rect->d &&
 		    rect->used != 0) {
-			g_67d8d4 = v7;
-			if (g_14ce8d8 != 0) {
-				g_67d8d0 = v7;
+			MOUSE_HOVERED_RECT = v7;
+			if (MOUSE_CLICK != 0) {
+				MOUSE_PRESSED_RECT = v7;
 			}
 			break;
 		}
 		rect++;
 		v7 += 1;
-	} while (rect < g_100f200 + 32);
-	v8 = d2_HoveredWindow;
+	} while (rect < MOUSE_RECT_TABLE + 32);
+	v8 = MOUSE_WINDOW_ID;
 	if (v8 != -1) {
-		v4 = (int) &d2_Windows[v8];
-		if (g_14ce8d0 != 0 &&
-		    (*(unsigned char*) (v4 + 0x14) & 0x20) != 0 &&
-		    d2_MouseX > *(int*) (v4 + 0xc) + *(int*) (v4 + 4) - 0xc) {
-			v2 = *(int*) (v4 + 8);
-			if (d2_MouseY > v2 + 0xa) {
-				v6 = *(int*) (v4 + 0x10);
-				if (d2_MouseY < v6 + v2 - 0xa) {
+		v4 = (int) &MOUSE_WINDOW(v8);
+		if (MOUSE_DOWN != 0 &&
+		    (((unsigned char) MOUSE_FIELD(v4, 0xc, 0x14)) & 0x20) != 0 &&
+		    MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
+			v2 = MOUSE_DIMENSION(v4, 6, 8);
+			if (MOUSE_Y > v2 + 0xa) {
+				v6 = MOUSE_DIMENSION(v4, 0xa, 0x10);
+				if (MOUSE_Y < v6 + v2 - 0xa) {
 					v6 -= 0x18;
-					*(int*) (v4 + 0x258) = v7 = ((d2_MouseY - v2 - 0xc) * *(int*) (v4 + 0x254)) / v6 + 4;
-					v2 = v7 / d2_FontHeight;
-					*(int*) (v4 + 0x248) = v2;
-					*(int*) (v4 + 0x44) = *(int*) (v4 + 0x48 + v2 * 4);
-					if (v7 != *(int*) (v4 + 0x25c)) {
-						d2_WindowScrollChangedNoop(v8);
+					MOUSE_FIELD(v4, 0x248, 0x258) = v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6 + 4;
+					v2 = v7 / MOUSE_FONT_HEIGHT;
+					MOUSE_FIELD(v4, 0x238, 0x248) = v2;
+					MOUSE_FIELD(v4, 0x34, 0x44) = MOUSE_FIELD(v4, 0x38 + v2 * 4, 0x48 + v2 * 4);
+					if (v7 != MOUSE_FIELD(v4, 0x24c, 0x25c)) {
+						MOUSE_SCROLL_CHANGED(v8);
 					}
 				}
 			}

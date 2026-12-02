@@ -1,3 +1,46 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+
+typedef GOLD_GUI_WINDOW Win;
+void __cdecl io_ClearInputAxes(unsigned char mask);
+int __cdecl d2_SetCurrentFont(int idx);
+void __cdecl d2_ScrollWindow(int delta, int step, int k);
+
+#define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
+#define HOVER_CLEAR_BUTTON io_ClearInputAxes
+#define HOVER_SELECT_FONT d2_SetCurrentFont
+#define HOVER_WINDOW_STYLE(w) (*(int*) ((char*) (w) + 0xc))
+#define HOVER_WINDOW_TIP(w) ((w)->font)
+#define HOVER_WINDOW_ACTIVE(w) ((w)->active)
+#define HOVER_UP(w) ((w)->child[1])
+#define HOVER_DOWN(w) ((w)->child[0])
+#define HOVER_SCROLL(w) (*(int*) ((char*) (w) + 0x250))
+#define HOVER_SCROLL_LIMIT(w) (*((unsigned char*) (w) + 0x260))
+#define HOVER_CONTROL_WINDOW(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i].value_1e0)
+#define HOVER_BUTTON (*(int*) 0x14673a8)
+#define HOVER_CURRENT (*(int*) 0xf8aacc)
+#define HOVER_PREVIOUS (*(int*) 0xf8ab64)
+#define HOVER_MOUSE_X (*(short*) 0xf8a674)
+#define HOVER_MOUSE_Y (*(short*) 0xf8a676)
+#define HOVER_ANCHOR_X (*(int*) 0x5febbc)
+#define HOVER_ANCHOR_Y (*(int*) 0x5febc0)
+#define HOVER_MODE (*(int*) 0x1467390)
+#define HOVER_LATCHED (*(int*) 0xf8aac8)
+#define HOVER_TIME (*(int*) 0xf8a654)
+#define HOVER_TICK (*(int*) 0x6333d0)
+#define HOVER_PENDING (*(int*) 0x6ed9e4)
+#define HOVER_PREVIOUS_X (*(short*) 0xf8a650)
+#define HOVER_PREVIOUS_Y (*(short*) 0xf8a652)
+#define HOVER_FONT (*(int*) 0x5fe718)
+#define HOVER_ACTIVE_WINDOW (*(int*) 0xf8aad0)
+#define HOVER_SELECTION (*(int*) 0x6ed9dc)
+#define HOVER_ELEMENT (*(int*) 0x5fe710)
+#define HOVER_WHEEL_WINDOW (*(int*) 0x5fe730)
+#define HOVER_WHEEL_DOWN (*(int*) 0x14673c4)
+#define HOVER_WHEEL_UP (*(int*) 0x14673c0)
+#define HOVER_WINDOW_ID(w) (*(int*) (w))
+#else
 
 
 typedef struct Win {
@@ -50,78 +93,123 @@ void __cdecl io_ClearInputButtonFlags(unsigned char mask);
 char* __cdecl d2_SelectFont(int idx);
 void __cdecl d2_ScrollWindow(int delta, int step, int k);
 
+#define HOVER_WINDOW(i) (((Win*) d2_Windows)[i])
+#define HOVER_CLEAR_BUTTON io_ClearInputButtonFlags
+#define HOVER_SELECT_FONT d2_SelectFont
+#define HOVER_WINDOW_STYLE(w) ((w)->style)
+#define HOVER_WINDOW_TIP(w) ((w)->tip)
+#define HOVER_WINDOW_ACTIVE(w) ((w)->tip_on)
+#define HOVER_UP(w) ((w)->up_btn)
+#define HOVER_DOWN(w) ((w)->down_btn)
+#define HOVER_SCROLL(w) ((w)->scroll)
+#define HOVER_SCROLL_LIMIT(w) ((w)->scroll_max)
+#define HOVER_CONTROL_WINDOW(i) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[i].value_1f0)
+#define HOVER_BUTTON btn
+#define HOVER_CURRENT g_100f890
+#define HOVER_PREVIOUS g_100f944
+#define HOVER_MOUSE_X d2_MouseX
+#define HOVER_MOUSE_Y d2_MouseY
+#define HOVER_ANCHOR_X g_67d8e0
+#define HOVER_ANCHOR_Y g_67d8e4
+#define HOVER_MODE g_14ce8d0
+#define HOVER_LATCHED g_100f888
+#define HOVER_TIME g_100f1c8
+#define HOVER_TICK (*(int*)&g_6b7fb0)
+#define HOVER_PENDING g_7725d8
+#define HOVER_PREVIOUS_X g_100f1c0
+#define HOVER_PREVIOUS_Y g_100f1c4
+#define HOVER_FONT d2_CurrentFont
+#define HOVER_ACTIVE_WINDOW d2_HoveredWindow
+#define HOVER_SELECTION tp_d2_SelectedControl
+#define HOVER_ELEMENT d2_CurrentElementId
+#define HOVER_WHEEL_WINDOW g_67d38c
+#define HOVER_WHEEL_DOWN g_14ce904
+#define HOVER_WHEEL_UP g_14ce900
+#define HOVER_WINDOW_ID(w) ((w)->id)
+#endif
+
 /* ADDRESS: GOLDDE 0x00466810 */
 void __cdecl d2_UpdateMouseHoverAndScroll(void)
 {
 	int sel;
+#if !defined(REBREW_GOLD)
 	int btn;
+#endif
 	Win* w;
 	int d;
 	int i;
 
+#if !defined(REBREW_GOLD)
 	btn = g_14ce8e8;
+#endif
 	sel = -1;
-	if (g_100f890 != g_100f944 || d2_MouseX < g_67d8e0 - 5 || d2_MouseY < g_67d8e4 - 5 || d2_MouseX > g_67d8e0 + 5 || d2_MouseY > g_67d8e4 + 5 || g_14ce8d0 != 0) {
-		g_100f888 = -1;
-		g_100f1c8 = (*(int*)&g_6b7fb0);
-		g_67d8e0 = d2_MouseX;
-		g_67d8e4 = d2_MouseY;
-		g_7725d8 = 0;
+	if (HOVER_CURRENT != HOVER_PREVIOUS ||
+	    HOVER_MOUSE_X < HOVER_ANCHOR_X - 5 || HOVER_MOUSE_Y < HOVER_ANCHOR_Y - 5 ||
+	    HOVER_MOUSE_X > HOVER_ANCHOR_X + 5 || HOVER_MOUSE_Y > HOVER_ANCHOR_Y + 5 ||
+	    HOVER_MODE != 0) {
+		HOVER_LATCHED = -1;
+		HOVER_TIME = HOVER_TICK;
+		HOVER_ANCHOR_X = HOVER_MOUSE_X;
+		HOVER_ANCHOR_Y = HOVER_MOUSE_Y;
+		HOVER_PENDING = 0;
 	}
-	if (g_100f888 == -1) {
-		if (g_100f890 == -1 || btn == 0) {
+	if (HOVER_LATCHED == -1) {
+		if (HOVER_CURRENT == -1 || HOVER_BUTTON == 0) {
 			goto done;
 		}
-		g_100f888 = g_100f890;
-		g_67d8e0 = d2_MouseX;
-		g_67d8e4 = d2_MouseY;
-		g_7725d8 = 1;
-	} else if (g_7725d8 == 0) {
+		HOVER_LATCHED = HOVER_CURRENT;
+		HOVER_ANCHOR_X = HOVER_MOUSE_X;
+		HOVER_ANCHOR_Y = HOVER_MOUSE_Y;
+		HOVER_PENDING = 1;
+	} else if (HOVER_PENDING == 0) {
 		goto done;
 	}
-	if (btn == 0) {
-		g_100f888 = -1;
-		g_100f1c8 = (*(int*)&g_6b7fb0);
-		g_67d8e0 = d2_MouseX;
-		g_67d8e4 = d2_MouseY;
-		g_7725d8 = btn;
-		io_ClearInputButtonFlags(0x10);
+	if (HOVER_BUTTON == 0) {
+		HOVER_LATCHED = -1;
+		HOVER_TIME = HOVER_TICK;
+		HOVER_ANCHOR_X = HOVER_MOUSE_X;
+		HOVER_ANCHOR_Y = HOVER_MOUSE_Y;
+		HOVER_PENDING = 0;
+		HOVER_CLEAR_BUTTON(0x10);
 	}
 done:
-	g_100f1c0 = d2_MouseX;
-	g_100f944 = g_100f890;
-	g_100f1c4 = d2_MouseY;
-	if (d2_CurrentFont != -1) {
-		sel = d2_CurrentFont;
+	HOVER_PREVIOUS_X = HOVER_MOUSE_X;
+	HOVER_PREVIOUS = HOVER_CURRENT;
+	HOVER_PREVIOUS_Y = HOVER_MOUSE_Y;
+	if (HOVER_FONT != -1) {
+		sel = HOVER_FONT;
 	}
 	for (i = 0; i < 0x60; i++) {
-		if ((((Win*)d2_Windows)[i].style & 0x200) != 0 && ((Win*)d2_Windows)[i].tip_on == 1 && ((Win*)d2_Windows)[i].tip != 0) {
-			d2_SelectFont(((Win*)d2_Windows)[i].tip);
+		if ((HOVER_WINDOW_STYLE(&HOVER_WINDOW(i)) & 0x200) != 0 &&
+		    HOVER_WINDOW_ACTIVE(&HOVER_WINDOW(i)) == 1 && HOVER_WINDOW_TIP(&HOVER_WINDOW(i)) != 0) {
+			HOVER_SELECT_FONT(HOVER_WINDOW_TIP(&HOVER_WINDOW(i)));
 		}
 	}
-	if (d2_HoveredWindow != -1 && (w = &((Win*)d2_Windows)[d2_HoveredWindow]) != 0 && g_14ce8d0 != 0 && w->up_btn != -1 && w->down_btn != -1 && tp_d2_SelectedControl == 0) {
-		if (d2_CurrentElementId == w->up_btn) {
-			w = &((Win*)d2_Windows)[(*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->up_btn].value_1f0)];
-			if (w->scroll == w->scroll_max || w->scroll == 0) {
+	if (HOVER_ACTIVE_WINDOW != -1 && (w = &HOVER_WINDOW(HOVER_ACTIVE_WINDOW)) != 0 &&
+	    HOVER_MODE != 0 && HOVER_UP(w) != -1 && HOVER_DOWN(w) != -1 && HOVER_SELECTION == 0) {
+		if (HOVER_ELEMENT == HOVER_UP(w)) {
+			w = &HOVER_WINDOW(HOVER_CONTROL_WINDOW(HOVER_UP(w)));
+			if (HOVER_SCROLL(w) == HOVER_SCROLL_LIMIT(w) || HOVER_SCROLL(w) == 0) {
 				d = w->step;
-				d2_ScrollWindow(0, d, w->id);
+				d2_ScrollWindow(0, d, HOVER_WINDOW_ID(w));
 			}
-		} else if (d2_CurrentElementId == w->down_btn) {
-			w = &((Win*)d2_Windows)[(*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->down_btn].value_1f0)];
-			if (w->scroll == w->scroll_max || w->scroll == 0) {
+		} else if (HOVER_ELEMENT == HOVER_DOWN(w)) {
+			w = &HOVER_WINDOW(HOVER_CONTROL_WINDOW(HOVER_DOWN(w)));
+			if (HOVER_SCROLL(w) == HOVER_SCROLL_LIMIT(w) || HOVER_SCROLL(w) == 0) {
 				d = -w->step;
-				d2_ScrollWindow(0, d, w->id);
+				d2_ScrollWindow(0, d, HOVER_WINDOW_ID(w));
 			}
 		}
 	}
-	if (g_67d38c != -1 && (w = &((Win*)d2_Windows)[g_67d38c]) != 0 && g_14ce904 - g_14ce900 != 0 && (d = w->step) != 0 && tp_d2_SelectedControl == 0) {
-		if (g_14ce904 != 0) {
-			d2_ScrollWindow(0, -d, w->id);
-		} else if (g_14ce900 != 0) {
-			d2_ScrollWindow(0, d, w->id);
+	if (HOVER_WHEEL_WINDOW != -1 && (w = &HOVER_WINDOW(HOVER_WHEEL_WINDOW)) != 0 &&
+	    HOVER_WHEEL_DOWN - HOVER_WHEEL_UP != 0 && (d = w->step) != 0 && HOVER_SELECTION == 0) {
+		if (HOVER_WHEEL_DOWN != 0) {
+			d2_ScrollWindow(0, -d, HOVER_WINDOW_ID(w));
+		} else if (HOVER_WHEEL_UP != 0) {
+			d2_ScrollWindow(0, d, HOVER_WINDOW_ID(w));
 		}
 	}
 	if (sel != -1) {
-		d2_SelectFont(sel);
+		HOVER_SELECT_FONT(sel);
 	}
 }

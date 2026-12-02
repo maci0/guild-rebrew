@@ -104,9 +104,7 @@ void __cdecl d2_UpdateHudVisibility(int a)
 {
 }
 
-void __cdecl d2_UpdateWindowScroll(int a)
-{
-}
+
 
 int __cdecl d3_AcquireModel(char * a, char * b)
 {

@@ -162,9 +162,7 @@ int __cdecl fcn_00466330(int a, int b)
 	return 0;
 }
 
-void __cdecl d2_RenderMarkupText(int a, int b)
-{
-}
+
 
 int __cdecl d2_SetElementFont(int a, int b)
 {

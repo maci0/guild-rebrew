@@ -1,7 +1,11 @@
 
 
 typedef struct Glyph {
+#if defined(REBREW_GOLD)
+	short pad0[3];
+#else
 	short pad0;
+#endif
 	unsigned short w;
 	short pad4;
 	unsigned short h;
@@ -12,6 +16,29 @@ typedef struct Owner {
 	int captured;
 } Owner;
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+typedef D2_CONTROL_GOLD SliderControl;
+int __cdecl d2_GetResourceBankEntry(int bank, unsigned int index);
+
+#define SLIDER_CONTROL(i) (((SliderControl*) g_00f8f080)[i])
+#define SLIDER_VALUE(s, offset, member) (*(int*) ((char*) (s) + (offset)))
+#define SLIDER_OWNER(s) ((Owner*) (s)->value_040)
+#define SLIDER_DIRTY(s) (*(int*) ((char*) (s) + 0x64))
+#define SLIDER_UP(s) ((s)->direction_2e0)
+#define SLIDER_DOWN(s) ((s)->direction_2e1)
+#define SLIDER_ENTRY(font, i) ((Glyph*) d2_GetResourceBankEntry((int) (font), (i)))
+#define SLIDER_SELECTED (*(int*) 0x5fe710)
+#define SLIDER_CAPTURE_X (*(int*) 0xfa5f08)
+#define SLIDER_CAPTURE_Y (*(int*) 0xfa5f0c)
+#define SLIDER_MOUSE_X (*(short*) 0x1467380)
+#define SLIDER_MOUSE_Y (*(short*) 0x1467382)
+#define SLIDER_DRAG (*(int*) 0x1467390)
+#define SLIDER_STEP_ON (*(int*) 0x1467398)
+#define SLIDER_STEP_LARGE (*(int*) 0x1467394)
+#define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0)
+#else
 typedef struct Slot {
 	char pad0[0xc];
 	char* font;
@@ -47,6 +74,25 @@ extern short io_ActiveCursorY;
 
 Glyph* __cdecl d2_GetBankEntry(char* font, int c);
 
+typedef D2_CONTROL_TL SliderControl;
+#define SLIDER_CONTROL(i) (((SliderControl*) d2_Controls)[i])
+#define SLIDER_VALUE(s, offset, member) ((s)->payload.fields.member)
+#define SLIDER_OWNER(s) (*(Owner**) &(s)->value_050)
+#define SLIDER_DIRTY(s) ((s)->value_074)
+#define SLIDER_UP(s) (*(char*) &(s)->value_2ec)
+#define SLIDER_DOWN(s) (*(char*) &(s)->value_2ed)
+#define SLIDER_ENTRY d2_GetBankEntry
+#define SLIDER_SELECTED d2_CurrentElementId
+#define SLIDER_CAPTURE_X g_102d028
+#define SLIDER_CAPTURE_Y g_102d02c
+#define SLIDER_MOUSE_X io_ActiveCursorX
+#define SLIDER_MOUSE_Y io_ActiveCursorY
+#define SLIDER_DRAG g_14ce8d0
+#define SLIDER_STEP_ON g_14ce8d8
+#define SLIDER_STEP_LARGE g_14ce8d4
+#define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x)
+#endif
+
 /* ADDRESS: GOLDDE 0x00466d40 */
 void __cdecl d2_HandleSliderInput(void)
 {
@@ -58,45 +104,69 @@ void __cdecl d2_HandleSliderInput(void)
 	int min;
 	int limit;
 	int pos;
-	D2_CONTROL_TL* s;
+	SliderControl* s;
 	char* font;
 	Glyph* bar;
 	int mx;
 	int max;
 
-	if (d2_CurrentElementId == -1) {
-		return;
-	}
-	s = &((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId];
-	if (s->kind != 0x45 || (s->payload.fields.value_098 & 0x40) != 0) {
-		return;
-	}
-	if ((*(Owner**)&s->value_050) != 0 && (*(Owner**)&s->value_050)->captured != 0) {
-		mx = g_102d028;
-		my = g_102d02c;
+#if defined(REBREW_GOLD)
+	if (SLIDER_DRAG && *(int*) 0x5febcc != -1) {
+		SLIDER_SELECTED = *(int*) 0x5febcc;
 	} else {
-		mx = io_ActiveCursorX;
-		my = io_ActiveCursorY;
+		*(int*) 0x5febcc = -1;
 	}
-	if (g_14ce8d0 != 0) {
+#endif
+	if (SLIDER_SELECTED == -1) {
+		return;
+	}
+	s = &SLIDER_CONTROL(SLIDER_SELECTED);
+	if (s->kind != 0x45 || (SLIDER_VALUE(s, 0x88, value_098) & 0x40) != 0) {
+		return;
+	}
+	if (SLIDER_OWNER(s) != 0 && SLIDER_OWNER(s)->captured != 0) {
+		mx = SLIDER_CAPTURE_X;
+		my = SLIDER_CAPTURE_Y;
+	} else {
+		mx = SLIDER_MOUSE_X;
+		my = SLIDER_MOUSE_Y;
+	}
+#if defined(REBREW_GOLD)
+	flags = SLIDER_VALUE(s, 0x88, value_098);
+	limit = SLIDER_VALUE(s, 0x90, value_0a0);
+#endif
+	if (SLIDER_DRAG != 0) {
 		font = (*(char**)&s->data);
-		g = d2_GetBankEntry(font, 0);
-		d2_GetBankEntry(font, 1);
-		d2_GetBankEntry(font, 3);
-		bar = d2_GetBankEntry(font, 6);
-		s = &((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId];
-		flags = s->payload.fields.value_098;
-		max = s->payload.fields.value_094;
-		min = s->payload.fields.value_090;
-		page = s->payload.fields.value_09c;
-		limit = s->payload.fields.value_0a0;
+		g = SLIDER_ENTRY(font, 0);
+		SLIDER_ENTRY(font, 1);
+		SLIDER_ENTRY(font, 3);
+		bar = SLIDER_ENTRY(font, 6);
+		s = &SLIDER_CONTROL(SLIDER_SELECTED);
+		flags = SLIDER_VALUE(s, 0x88, value_098);
+		max = SLIDER_VALUE(s, 0x84, value_094);
+		min = SLIDER_VALUE(s, 0x80, value_090);
+		page = SLIDER_VALUE(s, 0x8c, value_09c);
+		limit = SLIDER_VALUE(s, 0x90, value_0a0);
 		range = max - min;
-		if ((flags & 0x48) == 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x) {
+#if defined(REBREW_GOLD)
+		*(int*) 0x5febcc = SLIDER_SELECTED;
+#endif
+		if (SLIDER_DRAG_ALLOWED) {
+#if defined(REBREW_GOLD)
+			if ((flags & 2) && mx > s->x + bar->w && mx < s->x + s->width - bar->w) {
+				pos = (int) ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
+			} else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
+				pos = (int) ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
+			} else {
+				goto keyboard;
+			}
+#else
 			if ((flags & 2) != 0) {
 				pos = (int)((mx - g->w - s->x) * ((float) range / page) + min + 0.5f);
 			} else if ((flags & 1) != 0) {
 				pos = (int)((s->height - g->h + s->y - my) * ((float) range / page) + min + 0.5f);
 			}
+#endif
 			if (pos < min) {
 				pos = min;
 			} else if ((flags & 0x10) != 0 && pos > limit) {
@@ -104,19 +174,31 @@ void __cdecl d2_HandleSliderInput(void)
 			} else if (pos > max) {
 				pos = max;
 			}
-			s->value_074 = 1;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId].payload.fields.value_08c) = pos;
+			SLIDER_DIRTY(s) = 1;
+			SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x7c, value_08c) = pos;
 		}
 	}
-	if (g_14ce8d8 != 0 || (g_14ce8d4 != 0 && (*(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId].payload.fields.value_094) >= 100)) {
-		s = &((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId];
-		pos = s->payload.fields.value_08c;
-		max = s->payload.fields.value_094;
-		min = s->payload.fields.value_090;
-		if ((*(char*)&s->value_2ec) != 0) {
+#if defined(REBREW_GOLD)
+keyboard: ;
+#endif
+	if (SLIDER_STEP_ON != 0 || (SLIDER_STEP_LARGE != 0 &&
+	    SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x84, value_094) >= 100)) {
+		s = &SLIDER_CONTROL(SLIDER_SELECTED);
+		pos = SLIDER_VALUE(s, 0x7c, value_08c);
+		max = SLIDER_VALUE(s, 0x84, value_094);
+		min = SLIDER_VALUE(s, 0x80, value_090);
+		if (SLIDER_UP(s) != 0) {
+#if defined(REBREW_GOLD)
+			pos += (flags & 2) ? -1 : 1;
+#else
 			pos--;
-		} else if ((*(char*)&s->value_2ed) != 0) {
+#endif
+		} else if (SLIDER_DOWN(s) != 0) {
+#if defined(REBREW_GOLD)
+			pos += (flags & 2) ? 1 : -1;
+#else
 			pos++;
+#endif
 		}
 		if (pos < min) {
 			pos = min;
@@ -125,7 +207,7 @@ void __cdecl d2_HandleSliderInput(void)
 		} else if (pos > max) {
 			pos = max;
 		}
-		s->value_074 = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId].payload.fields.value_08c) = pos;
+		SLIDER_DIRTY(s) = 1;
+		SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x7c, value_08c) = pos;
 	}
 }

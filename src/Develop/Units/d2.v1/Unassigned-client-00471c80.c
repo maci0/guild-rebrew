@@ -1,3 +1,22 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+
+typedef GOLD_GUI_WINDOW CenterWindow;
+void __cdecl d2_MoveElement(short x, short y, int slot);
+
+#define CENTER_WINDOW(idx) (&((CenterWindow*) 0xf8f120)[idx])
+#define CENTER_X(w) ((w)->x)
+#define CENTER_Y(w) ((w)->y)
+#define CENTER_W(w) ((w)->width)
+#define CENTER_H(w) ((w)->height)
+#define CENTER_ID(w) ((w)->id)
+#define CENTER_ORIGIN (*(int*) 0xf8f08c)
+#define CENTER_SCALE (*(float*) 0x5fe708)
+#define CENTER_SCREEN_WIDTH g_00fb9072
+#define CENTER_SCREEN_HEIGHT g_00fb9070
+#define CENTER_MOVE d2_MoveElement
+#else
 extern char g_1015eac[];
 extern char g_67d368[];
 extern int g_1040494;
@@ -36,40 +55,55 @@ typedef struct Slot {
 
 int __cdecl d2_GetControlValue(int id);
 
+typedef int CenterWindow;
+#define CENTER_WINDOW(idx) ((CenterWindow*) ((int) &d2_Windows + (idx) * 0x3cc))
+#define CENTER_X(w) ((w)[1])
+#define CENTER_Y(w) ((w)[2])
+#define CENTER_W(w) ((w)[3])
+#define CENTER_H(w) ((w)[4])
+#define CENTER_ID(w) (*(int*) ((char*) (w) + 0x27c))
+#define CENTER_ORIGIN (*(int*) &g_1015eac)
+#define CENTER_SCALE (*(float*) &g_67d368)
+#define CENTER_SCREEN_WIDTH (*(int*) &g_1040494)
+#define CENTER_SCREEN_HEIGHT (*(int*) &g_1040490)
+#define CENTER_MOVE d2_PositionControl
+#endif
+
 /* ADDRESS: GOLDTL 0x00471c80 */
 /* ADDRESS: GOLDDE 0x00465180 */
 void __cdecl d2_CenterWindow(int idx, unsigned char flags)
 {
-	int* p;
+	CenterWindow* p;
 	float value;
 	float bound;
 	int t;
 
-	p = (int*) ((int) &d2_Windows + idx * 0x3cc);
+	p = CENTER_WINDOW(idx);
 	if (flags & 1) {
-		t = p[3] / 2;
-		value = (float) (p[1] + t)
-			- (float) *(int*) &g_1015eac / *(float*) &g_67d368
-			+ (float) *(int*) &g_1015eac - (float) t;
+		t = CENTER_W(p) / 2;
+		value = (float) (CENTER_X(p) + t)
+			- (float) CENTER_ORIGIN / CENTER_SCALE
+			+ (float) CENTER_ORIGIN - (float) t;
 	} else {
-		value = (float) p[1];
+		value = (float) CENTER_X(p);
 	}
 	if (flags & 2) {
-		bound = (float) (p[2] + p[4] / 2) * *(float*) &g_67d368 - (float) (p[4] / 2);
+		bound = (float) (CENTER_Y(p) + CENTER_H(p) / 2) * CENTER_SCALE - (float) (CENTER_H(p) / 2);
 	} else {
-		bound = (float) p[2];
+		bound = (float) CENTER_Y(p);
 	}
-	t = *(int*) &g_1040494 - p[3];
+	t = CENTER_SCREEN_WIDTH - CENTER_W(p);
 	if ((float) t < value) {
 		value = (float) t;
 	}
-	t = *(int*) &g_1040490 - p[4];
+	t = CENTER_SCREEN_HEIGHT - CENTER_H(p);
 	if ((float) t < bound) {
 		bound = (float) t;
 	}
-	d2_PositionControl((int) value, (int) bound, *(int*) ((char*) p + 0x27c));
+	CENTER_MOVE((int) value, (int) bound, CENTER_ID(p));
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00471d80 */
 /* ADDRESS: GOLDDE 0x00465280 */
 void __cdecl d2_CenterForm(int k, int flags)
@@ -106,3 +140,4 @@ int __cdecl d2_GetFormControlValue(int j, int k)
 	}
 	return d2_GetControlValue((*(int**) (m + 0x28))[j]);
 }
+#endif

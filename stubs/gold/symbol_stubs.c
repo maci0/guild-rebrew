@@ -2563,10 +2563,7 @@ int __cdecl fcn_00473150(unsigned char* a)
 	return 0;
 }
 
-int __cdecl d2_SelectControl(int a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00475f80(void* o)
 {
