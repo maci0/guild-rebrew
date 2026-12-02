@@ -262,23 +262,15 @@ void __cdecl cm_InitCommandQueuePool(void)
 {
 }
 
-void __cdecl cut_AssignCombatUnitOrder(char* a, char* b)
-{
-}
 
 
 
-float* __cdecl cut_GetCombatActionWeights(char* a)
-{
-	return (void*) 0;
-}
 
 
 
-float __cdecl cut_ScoreCombatUnitMode(void* a, unsigned int b)
-{
-	return 0.0f;
-}
+
+
+
 
 void __cdecl d2_AddSlotDirtyRect(int a, int b, int c, int d)
 {
@@ -305,14 +297,9 @@ void __cdecl d2_ClearLastSpriteSize(int a, int b, int c, void* d)
 {
 }
 
-void __cdecl d2_DrawCombatParticipants(char* a, int b, int c)
-{
-}
 
-int __cdecl d2_DrawPartyStoreItems(int a, int b, int c)
-{
-	return 0;
-}
+
+
 
 
 
@@ -470,9 +457,7 @@ void __cdecl fcn_0055a030(void)
 
 
 
-void __cdecl gm_ApplyCannonImpact(int a, int b, int c, int* d)
-{
-}
+
 
 
 
@@ -823,10 +808,7 @@ void __cdecl hst_ParseCommandline_2nd_Pass(int a)
 {
 }
 
-int __cdecl hst_ParseText_Fake_1st_Pass(int a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl hst_ParseText_Fake_2nd_Pass(int a, int b)
 {

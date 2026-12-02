@@ -27,10 +27,10 @@ unsigned char cut_DuelDamageReductionA = 0;
 unsigned char cut_DuelDamageReductionB = 0;
 int cut_DuelFighterB = 0;
 int cut_HandleProzessEvent = 0;
-int cut_NotifyCombatCutscene = 0;
+
 int cut_NotifyHinrichtung = 0;
 int cut_PlayDeathCutscene = 0;
-int cut_RunOfficeSessions = 0;
+
 int cut_RunPleiteCutscene = 0;
 int cut_RunTobyCutscene = 0;
 int cut_SkipCombatCutscene = 0;
@@ -218,9 +218,7 @@ void __cdecl cut_HandleOfficeSessionEvent(void)
 {
 }
 
-void __cdecl cut_MainDuell(char* a)
-{
-}
+
 
 void __cdecl cut_NoopTobyCutsceneStep(void)
 {
@@ -243,9 +241,7 @@ void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
 {
 }
 
-void __cdecl cut_StartCombatAttack(int* a)
-{
-}
+
 
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, void* src, int a6, int a7, void* dst)
 {
@@ -294,14 +290,9 @@ int __cdecl d2_RunBlutracheDialog(void)
 	return 0;
 }
 
-int __cdecl d2_RunCouncilVoteDialog(char* a, char* p, char* q, int* out)
-{
-	return 0;
-}
 
-void __cdecl d2_RunDuellPromptDialog(void)
-{
-}
+
+
 
 void __cdecl d2_RunKerkerplanDialog(int a)
 {
@@ -419,9 +410,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(void)
 {
 }
 
-void __cdecl d3_UpdateConquerFlag(int* a)
-{
-}
+
 
 void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {

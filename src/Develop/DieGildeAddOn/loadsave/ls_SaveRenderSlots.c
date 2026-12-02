@@ -11,6 +11,21 @@ unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCou
 #define ADDR_9A9214 0x9512d4
 #define ADDR_9A9218 0x9512d8
 #define ADDR_9A921C 0x9512dc
+#define ADDR_7731F0 0x7731f0
+#define ADDR_773D70 0x773d70
+#elif defined(REBREW_GOLD)
+#define ADDR_772FE8 0x6f0e38
+#define ADDR_772FEC 0x6f0e3c
+#define ADDR_772FEE 0x6f0e3e
+#define ADDR_772FF2 0x6f0e42
+#define ADDR_9A9200 0x925100
+#define ADDR_9A9204 0x925104
+#define ADDR_9A9208 0x925108
+#define ADDR_9A9214 0x925114
+#define ADDR_9A9218 0x925118
+#define ADDR_9A921C 0x92511c
+#define ADDR_7731F0 0x6f1040
+#define ADDR_773D70 0x6f1bc0
 #else
 #define ADDR_772FE8 0x772fe8
 #define ADDR_772FEC 0x772fec
@@ -22,13 +37,18 @@ unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCou
 #define ADDR_9A9214 0x9a9214
 #define ADDR_9A9218 0x9a9218
 #define ADDR_9A921C 0x9a921c
+#define ADDR_7731F0 0x7731f0
+#define ADDR_773D70 0x773d70
 #endif
+/* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
 /* ADDRESS: GOLDDE 0x004db650 */
-int __cdecl ls_SaveRenderSlots(void* stream)
+int __cdecl ls_SaveRenderSlots(int f)
 {
+	char* stream;
 	int p;
 
+	stream = (char*) f;
 	if (vfs_fwrite((void*) ADDR_772FE8, 4, 1, stream) <= 0) {
 		return 0;
 	}
@@ -59,7 +79,7 @@ int __cdecl ls_SaveRenderSlots(void* stream)
 	if (vfs_fwrite((void*) ADDR_9A921C, 4, 1, stream) <= 0) {
 		return 0;
 	}
-	p = 0x7731f0;
+	p = ADDR_7731F0;
 	do {
 		if (vfs_fwrite((void*) (p - 0x38), 4, 1, stream) <= 0) {
 			return 0;
@@ -161,6 +181,6 @@ int __cdecl ls_SaveRenderSlots(void* stream)
 			return 0;
 		}
 		p += 0x170;
-	} while (p < 0x773d70);
+	} while (p < ADDR_773D70);
 	return 1;
 }

@@ -28,7 +28,7 @@ char am_MethodIniPath[1] = {0};
 int am_Methods[1] = {0};
 unsigned char ch_DefaultMirrorFlag = 0;
 char ch_MorphAnimFmt[1] = {0};
-int ch_PickupAnimName = 0;
+
 char ch_StepSampleName[1] = {0};
 char cm_AttributePacketData[1] = {0};
 int cm_CommandStatusQueue[32768] = {0};

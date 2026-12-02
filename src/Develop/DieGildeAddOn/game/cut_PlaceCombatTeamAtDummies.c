@@ -16,6 +16,9 @@ extern void __cdecl d3_SetObjectRotation(void *, float *);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bff70: addresses read from its body (D18) */
 #define ADDR_68BCD8 0x636310
 #define ADDR_68BCC4 0x6362fc
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d1c20: native pushes at 0x4d1cad/0x4d1cd1 */
+#define ADDR_68BCD8 0x60d060
+#define ADDR_68BCC4 0x60d04c
 #else
 #define ADDR_68BCD8 0x68bcd8
 #define ADDR_68BCC4 0x68bcc4

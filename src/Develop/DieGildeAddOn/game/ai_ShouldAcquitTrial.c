@@ -51,5 +51,8 @@ int __cdecl ai_ShouldAcquitTrial(unsigned short* assessor, char* trial)
 		favorAccused = favorAccused * 1.1f;
 		favorAccuser = favorAccuser * 0.9f;
 	}
-	return favorAccused + skillAccused > favorAccuser + accuserScore;
+	if (favorAccused + skillAccused > favorAccuser + accuserScore) {
+		return 1;
+	}
+	return 0;
 }

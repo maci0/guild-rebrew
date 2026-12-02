@@ -2998,10 +2998,7 @@ int __cdecl fcn_004e50a0(int a)
 	return 0;
 }
 
-int __cdecl cut_ExecuteCutscene(void* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_004e6360(void* a)
 {

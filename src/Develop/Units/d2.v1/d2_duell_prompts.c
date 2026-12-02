@@ -34,6 +34,14 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_PromptDuellAcceptDialog(void);
 void __cdecl d2_PromptDuellChoiceDialog(void);
 
+#if defined(REBREW_GOLD)
+#define DUELL_WIN_WIDTH() (*(short*) (d2_CurrentWindow + 8))
+#define DUELL_ACCEPT_ACTION 0
+#else
+#define DUELL_WIN_WIDTH() (*(int*) (d2_CurrentWindow + 0xc))
+#define DUELL_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x004e15c0 */
 /* ADDRESS: GOLDDE 0x004cdfe0 */
 void __cdecl d2_PromptDuellAcceptDialog(char* state)
@@ -47,12 +55,12 @@ void __cdecl d2_PromptDuellAcceptDialog(char* state)
 	io_AppendText((char*) (0x10de), *cut_ActivePlayerEntity);
 	state[0x94] = 0;
 	state[0x14] = (*(char*)str_empty);
-	w = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	w = d2_AddWindowValueGauge((DUELL_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, g_68bfbc * 75, 1);
 	while (main_RunFrameLoop(d2_PromptDuellAcceptDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0)
 			d2_DialogCloseRequested = 1;
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == DUELL_ACCEPT_ACTION) {
 			state[0x94] = 1;
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction == 1) {
@@ -92,7 +100,7 @@ void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
 	state[0x94] = 4;
 	state[0x14] = (*(char*)str_empty);
-	w = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	w = d2_AddWindowValueGauge((DUELL_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, g_68bfbc * 75, 1);
 	while (main_RunFrameLoop(d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {
 		d2_UpdateFloatingStatTexts();

@@ -11,20 +11,11 @@
 
 
 /* Function stubs */
-int __cdecl ahm_CalcWorkshopOutputScore(char* a)
-{
-	return 0;
-}
 
-int __cdecl ahm_LoadAlchemyData(void)
-{
-	return 0;
-}
 
-int __cdecl ahm_LoadAlchemyDataIni(void)
-{
-	return 0;
-}
+
+
+
 
 int __cdecl ai_LoadHistoricalDfn(int* a)
 {

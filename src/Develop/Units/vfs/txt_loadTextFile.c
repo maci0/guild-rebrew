@@ -15,6 +15,18 @@ extern int __cdecl ReportClientMessage(char* text);
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
  * into the slot. Native body ends at 0x42dabe (extent 0x240). */
+#if defined(REBREW_GOLDDE)
+#define TEXT_FILE_SLOTS 0x1442080
+#define TEXT_FILE_SLOTS_END 0x1445a80
+#define TEXT_RECORDS 0xff7f00
+#define TEXT_POINTERS 0x144a280
+#else
+#define TEXT_FILE_SLOTS 0x149d120
+#define TEXT_FILE_SLOTS_END 0x14a0b20
+#define TEXT_RECORDS 0x1053000
+#define TEXT_POINTERS 0x14a5320
+#endif
+
 /* ADDRESS: GOLDTL 0x0042d880 */
 /* ADDRESS: GOLDDE 0x00427820 */
 unsigned int __cdecl txt_loadTextFile(char* name)
@@ -34,13 +46,13 @@ unsigned int __cdecl txt_loadTextFile(char* name)
 	count = 0;
 	i = 0; a = 0;
 	b = 0;
-	rec = (char*) 0x149d120;
+	rec = (char*) TEXT_FILE_SLOTS;
 	do {
 		if (*rec == 0)
 			goto found;
 		rec += 0x74;
 		count++;
-	} while ((int) rec < 0x14a0b20);
+	} while ((int) rec < TEXT_FILE_SLOTS_END);
 	return 0;
 found:
 	if (count >= 0x80)
@@ -53,7 +65,7 @@ found:
 		return 0;
 	}
 	vfs_fseek(stream, 0, 0);
-	rec = (char*) (0x149d120 + count * 0x74);
+	rec = (char*) (TEXT_FILE_SLOTS + count * 0x74);
 	pc = (int*) (rec + 0x60);
 	q = name; do { ch = *q; rec[q - name] = ch; q++; } while (ch);
 	vfs_ReadData((char*) &a, 4, 1, stream);
@@ -63,7 +75,7 @@ found:
 	table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
 	vfs_ReadData(table, 4, a, stream);
 	for (i = 0; i < a; i++)
-		vfs_ReadData((char*) ((*(int*) (rec + 0x60) + i) * 0x50 + 0x1053000),
+		vfs_ReadData((char*) ((*(int*) (rec + 0x60) + i) * 0x50 + TEXT_RECORDS),
 		    0x50, 1, stream);
 	for (i = 0; i < a; i++)
 		vfs_ReadData((char*) &g_11bb000[*(int*) (rec + 0x60) + i],
@@ -71,7 +83,7 @@ found:
 	vfs_ReadData((char*) &b, 4, 1, stream);
 	*(int*) (rec + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");
 	vfs_ReadData((char*) *(int*) (rec + 0x68), b, 1, stream);
-	if (a >= 1) { dst = (int*) ((*pc) * 4 + 0x14a5320); base = *(int*) (rec + 0x68); for (i = 0; i < a; i++, dst++)
+	if (a >= 1) { dst = (int*) ((*pc) * 4 + TEXT_POINTERS); base = *(int*) (rec + 0x68); for (i = 0; i < a; i++, dst++)
 		*dst =
 		    ((int*) table)[i] + base; }
 	if (*pcount > txt_EntryCount + 1)

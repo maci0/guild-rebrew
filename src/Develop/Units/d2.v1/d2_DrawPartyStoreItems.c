@@ -44,6 +44,17 @@ extern unsigned char gm_ActiveTownIndex;
 Group* __cdecl gm_QueryEntities(int a, int b, int c, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x18];
+	int width;
+	char pad1c[0x50];
+	int value_06c;
+	char pad70[0x14];
+	int font;
+	char pad88[0x2f4 - 0x88];
+} D2_CONTROL_TL;
+#endif
 void __cdecl d2_SetLabelText(int, char*);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);

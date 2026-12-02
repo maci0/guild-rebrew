@@ -40,10 +40,7 @@ int g_7728b8 = 0;
 char * g_77481c = 0;
 
 /* Function stubs */
-float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count)
-{
-	return 0.0f;
-}
+
 
 int __cdecl gm_CanFireCannonShot(int a, int b, int c, int d, void* e, void* f)
 {

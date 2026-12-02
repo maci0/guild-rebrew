@@ -11,7 +11,9 @@ extern char str_empty[];
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#ifndef REBREW_GOLD
 int __cdecl d2_ShowTxt(int, int, char*, int);
+#endif
 int __cdecl gm_GetScaledEntitySkill(char*, int);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 float __cdecl gm_GetEntityHealthRatio(char*);
@@ -20,6 +22,17 @@ void __cdecl d2_SetLabelText(int, char*);
 int* __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d2_SetElementScale(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x18];
+	int width;
+	char pad1c[0x50];
+	int value_06c;
+	char pad70[0x14];
+	int font;
+	char pad88[0x2f4 - 0x88];
+} D2_CONTROL_TL;
+#endif
 /* ADDRESS: GOLDTL 0x004d5740 */
 /* ADDRESS: GOLDDE 0x004c2690 */
 void __cdecl d2_DrawCombatParticipants(char* ids, int originX, int originY)

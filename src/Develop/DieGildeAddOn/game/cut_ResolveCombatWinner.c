@@ -25,6 +25,12 @@ void* __cdecl gm_FindOrCreateEntitySlot(void* rec, char* entity);
 void __cdecl d3_TransformPoint(char* object, float* in, float* out);
 void __cdecl cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
 
+#ifdef REBREW_GOLD
+#define COMBAT_FLAG_OWNER_OFF 0x200
+#else
+#define COMBAT_FLAG_OWNER_OFF 0x204
+#endif
+
 /* ADDRESS: GOLDTL 0x004d4f30 */
 /* ADDRESS: GOLDDE 0x004c1e80 */
 char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
@@ -85,7 +91,7 @@ char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
                 d3_TransformPoint(d3_CombatFlagObjects[i],
                              (float*) (d3_CombatFlagObjects[i] + 0x4c), out);
                 countB++;
-                rec = *(char**) (d3_CombatFlagObjects[i] + 0x204);
+                rec = *(char**) (d3_CombatFlagObjects[i] + COMBAT_FLAG_OWNER_OFF);
                 if (rec != 0 &&
                     *(int*) (rec + 0x16c) == *(int*) &cut_CombatDefenderEntity) {
                     countC++;

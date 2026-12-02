@@ -69,9 +69,7 @@ char s_67ed14[1] = "";
 
 
 
-void __cdecl cut_PlaceCombatTeamAtDummies(int* a, int b)
-{
-}
+
 
 void __cdecl cut_RefreshCombatContextCharacters(void)
 {
@@ -97,9 +95,7 @@ void __cdecl d2_DestroyElement(int a)
 
 
 
-void __cdecl d2_ShowCombatEndCutscene(void* a)
-{
-}
+
 
 int* __cdecl d3_CreateSky(float a, float b, float c)
 {

@@ -29,11 +29,16 @@ typedef struct Slot {
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
 	char pad00[0x14];
-	char pad14[0x28 - 0x14];
-	char pad28[0x280 - 0x28];
-	char pad280[0x290 - 0x280];
-	char pad290[0x3cc - 0x290];
+	short val14;
+	char pad16[0x27c - 0x16];
+	short val27c;
+	char pad27e[0x3c4 - 0x27e];
 } D2_WIN;
+#define D2_WIN_F1(w) ((D2_WIN*)g_1015f40)[w].val14
+#define D2_WIN_F2(w) ((D2_WIN*)g_1015f40)[w].val27c
+#else
+#define D2_WIN_F1(w) (*(int*) &((D2_WIN*)d2_Windows)[w].pad14[0xc])
+#define D2_WIN_F2(w) (*(int*) &((D2_WIN*)d2_Windows)[w].pad280[12])
 #endif
 
 
@@ -55,7 +60,11 @@ extern int d2_CurrentWindowId;
 extern char str_empty[];
 extern char* d2_Controls;
 #include "Develop/client_types.h"
+#ifdef REBREW_GOLD
+extern Win_1015f40 g_1015f40[0x60];
+#else
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 
 int __cdecl gm_GetEntityControlMask(int a1, char* a2);
 int __cdecl d2_CreateElement(int x, int y, int a3);
@@ -66,15 +75,15 @@ void __cdecl d2_SetElementScale(int id, int a2);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
-	char pad00[0x18];
-	int width;
-	char pad1c[0x3c];
+	char pad00[0x14];
+	short width;
+	char pad16[0x48 - 0x16];
 	int value_058;
-	char pad5c[0x10];
+	char pad4c[0x5c - 0x4c];
 	int value_06c;
-	char pad70[0x14];
-	int font;
-	char pad88[0x2f4 - 0x88];
+	char pad60[0x74 - 0x60];
+	short font;
+	char pad76[0x2ec - 0x76];
 } D2_CONTROL_TL;
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -117,8 +126,8 @@ void __cdecl d2_InitCombatUnitCards(void)
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].value_06c = 1;
 			}
 			d2_CombatUnitCards[k].unit = unit;
-			*(int*) &((D2_WIN*)d2_Windows)[d2_CombatUnitCards[k].win].pad14[0xc] = 0;
-			*(int*) &((D2_WIN*)d2_Windows)[d2_CombatUnitCards[k].win].pad280[12] = 0x54;
+			D2_WIN_F1(d2_CombatUnitCards[k].win) = 0;
+			D2_WIN_F2(d2_CombatUnitCards[k].win) = 0x54;
 			d2_CombatUnitCards[k].icon = d2_AddElementToWindow(0x28, 0x11, *(int*) (unit + 0x18c), d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].icon].value_058 = 1;
 			d2_CombatUnitCards[k].text = d2_ShowTxt(0, 0, &(*(char*)str_empty), d2_CurrentWindowId);

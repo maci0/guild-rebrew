@@ -127,10 +127,7 @@ void __cdecl d3_InheritSceneNodeData(void)
 
 
 
-char __cdecl d3_MoveObjectToScene(void* a, void* b, void* c)
-{
-	return 0;
-}
+
 
 void __cdecl d3_UpdateRockDebrisParticles(void)
 {

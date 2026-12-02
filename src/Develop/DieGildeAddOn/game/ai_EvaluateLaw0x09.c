@@ -16,6 +16,12 @@ int __cdecl gm_RandomMod(int);
 #define ADDR_664180 0x617070
 #define ADDR_66417C 0x61706c
 #define ADDR_664178 0x617068
+#elif defined(REBREW_GOLD)
+#define ADDR_664188 0x5ecf00
+#define ADDR_664160 0x5eced8
+#define ADDR_664180 0x5ecef8
+#define ADDR_66417C 0x5ecef0
+#define ADDR_664178 0x5eceec
 #else
 #define ADDR_664188 0x664188
 #define ADDR_664160 0x664160

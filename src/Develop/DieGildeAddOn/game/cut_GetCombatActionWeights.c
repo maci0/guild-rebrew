@@ -6,6 +6,12 @@ extern int g_772f08;
 extern int d3_CombatFlagObjects[];
 extern int g_9b43e0[];
 
+#ifdef REBREW_GOLD
+#define COMBAT_FLAG_OWNER_OFF 0x200
+#else
+#define COMBAT_FLAG_OWNER_OFF 0x204
+#endif
+
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 float __cdecl gm_CalcCombatStrength(char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
@@ -66,7 +72,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 		if (strstr((char*) *(int*) ((char*) d3_CombatFlagObjects + i * 4), "sp_CONQUER")) {
 			ent = *(int*) ((char*) d3_CombatFlagObjects + i * 4);
 			d3_TransformPoint((char*) ent, (char*) (ent + 0x4c), pos);
-			ent = *(int*) (*(int*) ((char*) d3_CombatFlagObjects + i * 4) + 0x204);
+			ent = *(int*) (*(int*) ((char*) d3_CombatFlagObjects + i * 4) + COMBAT_FLAG_OWNER_OFF);
 			if (ent != 0 && *(int*) (ent + 0x16c) == cut_CombatDefenderEntity) {
 				cnt++;
 			}

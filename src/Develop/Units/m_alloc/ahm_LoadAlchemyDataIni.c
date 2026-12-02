@@ -39,7 +39,7 @@ int __cdecl ahm_FindObjektByObName(char* text);
 
 /* ADDRESS: GOLDTL 0x004ed240 */
 /* ADDRESS: GOLDDE 0x004d9690 */
-unsigned int __cdecl ahm_LoadAlchemyDataIni(void)
+int __cdecl ahm_LoadAlchemyDataIni(void)
 {
 	char path[0x104];
 	char app[0x100];

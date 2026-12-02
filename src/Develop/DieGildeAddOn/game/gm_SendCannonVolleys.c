@@ -3,11 +3,18 @@
 extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_FindSlot170Entry(int);
+#if defined(REBREW_GOLD)
+void __cdecl gm_SubmitCrimeReport(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_SubmitCrimeReport
+#else
 void __cdecl gm_TryRecordCrime(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_TryRecordCrime
+#endif
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl cm_SendAdjustResourceSlots(void*);
 
+/* ADDRESS: GOLD 0x004eeb70 */
 /* ADDRESS: GOLDTL 0x004f0a30 */
 /* ADDRESS: GOLDDE 0x004dcd40 */
 int __cdecl gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload,
@@ -36,7 +43,7 @@ int __cdecl gm_SendCannonVolleys(char* building, char* payer, unsigned int* firs
 		}
 		memset(pkt, 0, sizeof(pkt));
 		if (firstPayload != 0) {
-			gm_TryRecordCrime(8, 1, *(int*) (payer + 4), -1, -1);
+			GM_RECORD_CRIME(8, 1, *(int*) (payer + 4), -1, -1);
 			gm_ModifyHealth(*(int*) (payer + 4), -hpDelta);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), (char) gm_ActiveTownIndex, goldCost);
 			pkt[0] = *(unsigned int*) (building + 1);

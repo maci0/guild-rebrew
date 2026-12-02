@@ -39,20 +39,33 @@ typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_
 /* Season/outdoor-track pump: retires the playing track when the season or the
  * running channel changed, otherwise decides at random whether to interrupt
  * the current track and pick a new one. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b0380: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_68822A 0x6095c2
+#define ADDR_688128 0x6094c0
+#define ADDR_68A448 0x60b7e0
+#define ADDR_688228 0x6095c0
+#define ADDR_68A418 0x60b7b0
+#define ADDR_68A3F8 0x60b790
+#define ADDR_68A3CC 0x60b764
+#define ADDR_68A388 0x60b720
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b0380: addresses read from its body (D18) */
 #define ADDR_68822A 0x63287a
 #define ADDR_688128 0x632778
 #define ADDR_68A448 0x634a98
 #define ADDR_688228 0x632878
 #define ADDR_68A418 0x634a68
+#define ADDR_68A3F8 0x68a3f8
 #define ADDR_68A3CC 0x634a1c
+#define ADDR_68A388 0x68a388
 #else
 #define ADDR_68822A 0x68822a
 #define ADDR_688128 0x688128
 #define ADDR_68A448 0x68a448
 #define ADDR_688228 0x688228
 #define ADDR_68A418 0x68a418
+#define ADDR_68A3F8 0x68a3f8
 #define ADDR_68A3CC 0x68a3cc
+#define ADDR_68A388 0x68a388
 #endif
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDE 0x004b0380 */
@@ -90,14 +103,12 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 				*(char*) (ADDR_68822A + idx) = 0;
 				if (p != 0) {
 					msx_StopTrack((int) p, 1);
-					strcpy(g_772d58, (char*) tp_msx_CurrentTrack);
-					p = 0;
+					strcpy(g_772d58, (char*) p);
+					tp_msx_CurrentTrack = 0;
 					g_689d20 = 1;
-					tp_msx_CurrentTrack = p;
 				}
-			} else {
-				p = tp_msx_CurrentTrack;
 			}
+			p = tp_msx_CurrentTrack;
 			*(char*) (ADDR_688128 + idx) = 0;
 			if (p != 0) {
 				sprintf(g_772a10, (char*) ADDR_68A418, (char*) p);
@@ -107,20 +118,21 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 		g_772e64 = gm_GetSeason((int*) &gm_GameTime);
 		return;
 	}
-	if (tp_msx_CurrentTrack != 0) {
-		if (tp_msx_CurrentTrack->active != 0 || tp_msx_CurrentTrack->b105 != 0) {
+	p = tp_msx_CurrentTrack;
+	if (p != 0) {
+		if (p->active != 0 || p->b105 != 0) {
 			goto check;
 		}
 		slot = msx_FindActiveGroup();
 		if (slot >= 0) {
 			idx = slot * 0x114;
 			*(char*) (ADDR_68822A + idx) = 0;
-			if (tp_msx_CurrentTrack->f108 - tp_msx_CurrentTrack->f10c < 0x4e20) {
+			if (p->f108 - p->f10c < 0x4e20) {
 				*(char*) (ADDR_688128 + idx) = 0;
 			}
-			sprintf(g_772a10, (char*) 0x68a3f8, (char*) (ADDR_688128 + idx));
+			sprintf(g_772a10, (char*) ADDR_68A3F8, (char*) (ADDR_688128 + idx));
 		}
-		strcpy(g_772d58, (char*) tp_msx_CurrentTrack);
+		strcpy(g_772d58, (char*) p);
 		tp_msx_CurrentTrack = 0;
 		g_689d20 = now;
 		g_772e60 = (int) ((flt_1_0 - g_6819b0) * g_664ea4);
@@ -160,7 +172,7 @@ restart:
 			}
 		}
 		if (msx_LocationTrackGroups[slot].ids[j] == 0) {
-			sprintf(g_772a10, (char*) 0x68a388, msx_LocationTrackGroups[slot].name, thr);
+			sprintf(g_772a10, (char*) ADDR_68A388, msx_LocationTrackGroups[slot].name, thr);
 			g_772e68 = now;
 			goto play;
 		}

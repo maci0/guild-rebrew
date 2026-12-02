@@ -62,9 +62,11 @@ int __cdecl gm_CheckStatLevel(int, int);
 int __cdecl gm_RandomMod(unsigned short);
 void __cdecl gm_AdjustGebaeudeCondition(char*, int);
 
+typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
+
 /* ADDRESS: GOLDTL 0x004d6170 */
 /* ADDRESS: GOLDDE 0x004c30c0 */
-int __cdecl d2_ShowCombatEndCutscene(char* ctx)
+void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 {
 	int mode;
 	char* side;
@@ -99,7 +101,7 @@ int __cdecl d2_ShowCombatEndCutscene(char* ctx)
 	char looked_kind;
 	char* self;
 
-	self = ctx;
+	self = (char*) ctx;
 	mode = 0;
 	rec = 0;
 	d2_SetMouseTooltip(str_empty);
@@ -490,7 +492,7 @@ settle:
 	goto sync;
 done:
 	io_ClearInputButtonFlags(0x10);
-	return d2_DestroyForm(screen);
+	d2_DestroyForm(screen);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_772d14[392];

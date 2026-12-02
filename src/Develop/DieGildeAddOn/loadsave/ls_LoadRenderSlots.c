@@ -15,6 +15,22 @@ extern volatile int gm_GameTicks;
 #define ADDR_9A9218 0x9512d8
 #define ADDR_9A921C 0x9512dc
 #define ADDR_772FF8 0x71c318
+#define ADDR_7731B8 0x7731b8
+#define ADDR_4EF250 0x4ef250
+#elif defined(REBREW_GOLD)
+#define ADDR_772FE8 0x6f0e38
+#define ADDR_772FEC 0x6f0e3c
+#define ADDR_772FEE 0x6f0e3e
+#define ADDR_772FF2 0x6f0e42
+#define ADDR_9A9200 0x925100
+#define ADDR_9A9204 0x925104
+#define ADDR_9A9208 0x925108
+#define ADDR_9A9214 0x925114
+#define ADDR_9A9218 0x925118
+#define ADDR_9A921C 0x92511c
+#define ADDR_772FF8 0x6f0e48
+#define ADDR_7731B8 0x6f1008
+#define ADDR_4EF250 0x4ed3f0
 #else
 #define ADDR_772FE8 0x772fe8
 #define ADDR_772FEC 0x772fec
@@ -27,10 +43,13 @@ extern volatile int gm_GameTicks;
 #define ADDR_9A9218 0x9a9218
 #define ADDR_9A921C 0x9a921c
 #define ADDR_772FF8 0x772ff8
+#define ADDR_7731B8 0x7731b8
+#define ADDR_4EF250 0x4ef250
 #endif
+/* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDE 0x004dbae0 */
-unsigned int __cdecl ls_LoadRenderSlots(void* file, int version)
+int __cdecl ls_LoadRenderSlots(void* file, int version)
 {
     int i;
 
@@ -65,7 +84,7 @@ unsigned int __cdecl ls_LoadRenderSlots(void* file, int version)
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        char* p = (char*) 0x7731b8 + i * 0x170;
+        char* p = (char*) ADDR_7731B8 + i * 0x170;
         char* q = (char*) ADDR_772FF8 + i * 0x38;
 
         if (!ls_ReadVfsDataChecked((void*) p, 4, 1, file)) {
@@ -176,7 +195,7 @@ unsigned int __cdecl ls_LoadRenderSlots(void* file, int version)
             return 0;
         }
         *(int*) (p + 0x16c) = (int) q;
-        *(unsigned int*) (p + 0x168) = 0x4ef250;
+        *(unsigned int*) (p + 0x168) = ADDR_4EF250;
     }
     return 1;
 }

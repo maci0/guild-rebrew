@@ -130,14 +130,10 @@ char __cdecl d3_ExpandObjectBounds(void* obj, float* bounds)
 	mesh = ((int**) obj)[0x73];
 	if (mesh != 0 && ((((unsigned char*) obj)[0x212] & 0xc) == 0 || (((unsigned char*) obj)[0x212] & 0x10) != 0)) {
 		v = (float*) mesh[0];
-		for (i = 0; i < mesh[2]; i++, v += 0x14) {
+		for (i = 0; i < ((int**) obj)[0x73][2]; i++, v += 0x14) {
 			for (j = 0; j < 3; j++) {
-				if (v[j] <= bounds[j]) {
-					bounds[j] = v[j];
-				}
-				if (v[j] >= bounds[j + 4]) {
-					bounds[j + 4] = v[j];
-				}
+				bounds[j] = (double) v[j] > (double) bounds[j] ? bounds[j] : v[j];
+				bounds[j + 4] = (double) v[j] < (double) bounds[j + 4] ? bounds[j + 4] : v[j];
 			}
 		}
 	}

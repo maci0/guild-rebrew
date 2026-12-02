@@ -20,7 +20,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004dc230 */
 /* ADDRESS: GOLDDE 0x004c8d00 */
-int __cdecl d2_RunCouncilVoteDialog(unsigned short* a1, unsigned short* a2, unsigned short* a3, int* out)
+int __cdecl d2_RunCouncilVoteDialog(char* a1, char* a2, char* a3, int* out)
 {
 	int aux;
 	int h;
@@ -34,13 +34,13 @@ int __cdecl d2_RunCouncilVoteDialog(unsigned short* a1, unsigned short* a2, unsi
 	h = d2_LoadForm(0, 0, g_68c340);
 	d2_CenterForm(h, 1);
 	d2_SetForm(h, 0);
-	t = io_AppendText((char*) (0x12c6), *a2, *a1);
+	t = io_AppendText((char*) (0x12c6), *(unsigned short*) a2, *(unsigned short*) a1);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
 	w = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, 0x5dc, 1);
-	res = ai_CompareOfficeCandidates(a1, a2, a3, &aux);
+	res = ai_CompareOfficeCandidates((unsigned short*) a1, (unsigned short*) a2, (unsigned short*) a3, &aux);
 	d2_DialogButtonAction = -1;
 	while (main_RunFrameLoop(d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(w, 0, 0) == 0) {

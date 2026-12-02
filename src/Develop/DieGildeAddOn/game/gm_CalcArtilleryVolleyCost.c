@@ -1,10 +1,20 @@
+#if defined(REBREW_GOLD)
+#define ART_ZERO (*(float*) 0x5eb788)
+#define ART_ADD (*(float*) 0x5eb91c)
+#define ART_MUL (*(float*) 0x5eb9fc)
+#else
 extern float flt_0_0;
 extern float g_6628bc;
 extern float g_6628cc;
 extern float g_662da8;
 extern float g_662a3c;
 extern float g_662b28;
+#define ART_ZERO flt_0_0
+#define ART_ADD g_662a3c
+#define ART_MUL g_662b28
+#endif
 
+/* ADDRESS: GOLD 0x004eef50 */
 /* ADDRESS: GOLDTL 0x004f0eb0 */
 /* ADDRESS: GOLDDE 0x004dd120 */
 float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count)
@@ -42,8 +52,8 @@ float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 	else {
 		count = 3;
 	}
-	step = k * percent_term * g_662b28 + g_662a3c;
-	sum = flt_0_0;
+	step = k * percent_term * ART_MUL + ART_ADD;
+	sum = ART_ZERO;
 	while (count-- > 0) {
 		sum += step;
 		step *= 0.5f;

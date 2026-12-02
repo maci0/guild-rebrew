@@ -33,7 +33,13 @@ void __cdecl cm_SendCopyEntityData(char*);
 /* Offers a building slot to the local player: counts the records and work
  * slots already bound to the entity's owner, and either reports the pending
  * offer or asks for a new builder. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x475fb0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_7F4E05 0x770ce5
+#define ADDR_85A205 0x7d60e5
+#define ADDR_7F4E0C 0x770cec
+#define ADDR_85A20C 0x7d60ec
+#define ADDR_7F4CA0 0x770b80
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x475fb0: addresses read from its body (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5
 #define ADDR_7F4E0C 0x79ceac

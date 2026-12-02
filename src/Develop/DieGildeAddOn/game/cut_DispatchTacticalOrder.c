@@ -30,6 +30,12 @@ TACTICAL_SLOT_PKT* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
 int __cdecl cm_SendUpdateCutsceneEntitySlot(int, TACTICAL_SLOT_PKT*);
 void __cdecl d2_ShowStatusBanner(char*);
 
+#if defined(REBREW_GOLD)
+#define CLICKED_OBJ_ENTITY_OFF 0x200
+#else
+#define CLICKED_OBJ_ENTITY_OFF 0x204
+#endif
+
 /* ADDRESS: GOLDTL 0x004d15c0 */
 /* ADDRESS: GOLDDE 0x004be8b0 */
 char __cdecl cut_DispatchTacticalOrder(char* context, char* targetEntity)
@@ -45,7 +51,7 @@ char __cdecl cut_DispatchTacticalOrder(char* context, char* targetEntity)
 	if (g_14ce8cc) {
 		if (sv_ClickedObjekt) {
 			if (*(int*) ((char*) sv_ClickedObjekt + 0x220) == 2) {
-				obj = *(int*) ((char*) sv_ClickedObjekt + 0x204);
+				obj = *(int*) ((char*) sv_ClickedObjekt + CLICKED_OBJ_ENTITY_OFF);
 				if (gm_EntitiesDifferByOwnerPtr(targetEntity, obj) != 0 || io_RightShiftKeyDown != 0) {
 					if (cut_AssignTargetOrder(context, targetEntity, (char*) obj, 0, 0) != -1) {
 						r = 1;

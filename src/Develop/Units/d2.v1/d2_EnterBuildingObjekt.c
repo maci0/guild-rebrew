@@ -28,6 +28,12 @@ int __cdecl init_EnsureObjektSceneContext(void* p);
 void __cdecl init_LoadObjektScene(int id);
 void __cdecl main_ExitToFrameHandler(void* p);
 
+#if defined(REBREW_GOLDDE)
+#define ENTER_BUILDING_HUD ((void*)0x57f660)
+#else
+#define ENTER_BUILDING_HUD ((void*)0x59a340)
+#endif
+
 /* ADDRESS: GOLDTL 0x00526920 */
 /* ADDRESS: GOLDDE 0x0050fbe0 */
 void __cdecl d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
@@ -91,7 +97,7 @@ void __cdecl d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* en
 				d2_InsideBuildingActive = 1;
 				g_774670 = saved;
 			}
-			main_ExitToFrameHandler((void*) 0x59a340);
+			main_ExitToFrameHandler(ENTER_BUILDING_HUD);
 			return;
 		}
 		if (g_774650 > g_774658) {
@@ -105,6 +111,6 @@ void __cdecl d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* en
 		d2_InsideBuildingActive = 0;
 		return;
 	}
-	main_ExitToFrameHandler((void*) 0x59a340);
+	main_ExitToFrameHandler(ENTER_BUILDING_HUD);
 }
 unsigned char _dpad_7e2708[88];

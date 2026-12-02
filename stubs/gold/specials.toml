@@ -1655,3 +1655,84 @@ impl = ""
 
 [specials.str_dummy_TUER]
 impl = ""
+
+[specials.cut_ExecuteCutscene]
+impl = ""
+
+[specials.ls_SaveRenderSlots]
+impl = ""
+
+[specials.ls_LoadRenderSlots]
+impl = ""
+
+[specials.d3_MoveObjectToScene]
+impl = ""
+
+[specials.ahm_CalcWorkshopOutputScore]
+impl = ""
+
+[specials.ahm_LoadAlchemyData]
+impl = ""
+
+[specials.ahm_LoadAlchemyDataIni]
+impl = ""
+
+[specials.cut_AssignCombatUnitOrder]
+impl = ""
+
+[specials.cut_GetCombatActionWeights]
+impl = ""
+
+[specials.cut_ScoreCombatUnitMode]
+impl = ""
+
+[specials.d2_DrawCombatParticipants]
+impl = ""
+
+[specials.d2_DrawPartyStoreItems]
+impl = ""
+
+[specials.gm_ApplyCannonImpact]
+impl = ""
+
+[specials.hst_ParseText_Fake_1st_Pass]
+impl = ""
+
+[specials.cut_PlaceCombatTeamAtDummies]
+impl = ""
+
+[specials.d2_ShowCombatEndCutscene]
+impl = ""
+
+[specials.gm_CalcArtilleryVolleyCost]
+impl = ""
+
+[specials.cut_MainDuell]
+impl = ""
+
+[specials.cut_StartCombatAttack]
+impl = ""
+
+[specials.d2_RunCouncilVoteDialog]
+impl = ""
+
+[specials.d2_RunDuellPromptDialog]
+impl = ""
+
+[specials.d3_UpdateConquerFlag]
+impl = ""
+
+[specials.ch_PickupAnimName]
+impl = ""
+
+[specials.cut_NotifyCombatCutscene]
+impl = ""
+
+[specials.cut_RunOfficeSessions]
+impl = ""
+
+[specials.d2_SelectFont]
+impl = "char* __cdecl d2_SelectFont(int idx) { (void) idx; return 0; }"
+
+[specials.io_ClearInputButtonFlags]
+impl = "void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }"

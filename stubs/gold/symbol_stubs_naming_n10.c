@@ -118,10 +118,7 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 	return 0;
 }
 
-int __cdecl ls_SaveRenderSlots(int f)
-{
-	return 0;
-}
+
 
 void __cdecl main_RunGameLoop(int v)
 {

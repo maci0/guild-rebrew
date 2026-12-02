@@ -155,10 +155,7 @@ int __cdecl he_ArrangeEntityMarkers(char* entity)
 	return 0;
 }
 
-int __cdecl ls_LoadRenderSlots(void* stream, int version)
-{
-	return 0;
-}
+
 
 void __cdecl msx_EndSample(int a0)
 {

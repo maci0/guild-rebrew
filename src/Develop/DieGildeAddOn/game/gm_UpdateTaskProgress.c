@@ -74,9 +74,44 @@ static int ent34(char* e)
 }
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c59f0: addresses read from its body (D18) */
+#define ADDR_68B85C 0x68b85c
+#define ADDR_772E98 0x772e98
+#define ADDR_68B798 0x68b798
+#define ADDR_664F20 0x664f20
+#define ADDR_772EB4 0x772eb4
+#define ADDR_9B0E20 0x9b0e20
+#define ADDR_102D020 0x102d020
 #define ADDR_102D024 0x850fc0
+#define ADDR_772E9C 0x772e9c
+#define ADDR_68BF70 0x68bf70
+#define ADDR_68BF58 0x68bf58
+#define ADDR_9B0000 0x9b0000
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d76a0: native addresses from 0x4d7804..0x4d8864 */
+#define ADDR_68B85C 0x60cbe4
+#define ADDR_772E98 0x6f0ce8
+#define ADDR_68B798 0x60cb38
+#define ADDR_664F20 0x5edc78
+#define ADDR_772EB4 0x6f0d04
+#define ADDR_9B0E20 0x92cae0
+#define ADDR_102D020 0xfa5f00
+#define ADDR_102D024 0xfa5f04
+#define ADDR_772E9C 0x6f0cec
+#define ADDR_68BF70 0x60d2f8
+#define ADDR_68BF58 0x60d2e0
+#define ADDR_9B0000 0x92bec0
 #else
+#define ADDR_68B85C 0x68b85c
+#define ADDR_772E98 0x772e98
+#define ADDR_68B798 0x68b798
+#define ADDR_664F20 0x664f20
+#define ADDR_772EB4 0x772eb4
+#define ADDR_9B0E20 0x9b0e20
+#define ADDR_102D020 0x102d020
 #define ADDR_102D024 0x102d024
+#define ADDR_772E9C 0x772e9c
+#define ADDR_68BF70 0x68bf70
+#define ADDR_68BF58 0x68bf58
+#define ADDR_9B0000 0x9b0000
 #endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
 /* ADDRESS: GOLDDE 0x004c59f0 */
@@ -143,7 +178,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 			if (!p->c0c) {
 				if (!gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14))
 					break;
-				sprintf(be8, (char*)0x68b85c, *(int*)(obj + 4));
+				sprintf(be8, (char*)ADDR_68B85C, *(int*)(obj + 4));
 				p->c0c = 1;
 				cm_SendCutCommand55(obj, 6, msg.f);
 				p->timer = cm_RequestChTalkAction(be8, v10, v14, 0);
@@ -233,11 +268,11 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 				if (v24) {
 					if (*(int*)(ent + 0x58) != 2) {
 						n = gm_RandomMod(0xff) & 0xffff;
-						if (*(int*)(obj + 0x16c) == *(int*)0x772e98)
+						if (*(int*)(obj + 0x16c) == *(int*)ADDR_772E98)
 							v80 = (int)((double)(unsigned int)*((unsigned char*)ent + 4)
 							    * 0.01
 							    * (double)(unsigned int)*((unsigned char*)obj + 0x83)
-							    * *(float*)0x68b798);
+							    * *(float*)ADDR_68B798);
 						else
 							v80 = (int)((double)(unsigned int)*((unsigned char*)ent + 4)
 							    * 0.01
@@ -257,7 +292,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 							    * 0.01);
 						else
 							p->f24 = (int)((double)u
-							    * *(double*)0x664f20);
+							    * *(double*)ADDR_664F20);
 					} else {
 						p->f24 = 0;
 					}
@@ -267,12 +302,12 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 						p->f24 = (int)(p->f24 * g_664144);
 					if (*(int*)(cut_ActivePlayerEntity + 4) == g_68b79c
 					    && *(int*)(ent + 0x58) == 0 && tgt) {
-						n = *((unsigned char*)*(int*)0x772eb4 + 0x30);
+						n = *((unsigned char*)*(int*)ADDR_772EB4 + 0x30);
 						v80 = 0;
 						for (v84 = 0; v84 < n; v84++) {
-							if (*(int*)((char*)*(int*)0x772eb4 + 0x34 + v84 * 4) != -1
-							    && context != (char*)(0x9b0e20 + v84 * 0x35c)) {
-								v80 = 0x9b0e20 + v84 * 0x35c;
+							if (*(int*)((char*)*(int*)ADDR_772EB4 + 0x34 + v84 * 4) != -1
+							    && context != (char*)(ADDR_9B0E20 + v84 * 0x35c)) {
+								v80 = ADDR_9B0E20 + v84 * 0x35c;
 								break;
 							}
 						}
@@ -302,7 +337,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					break;
 				p->f14 = v10;
 				p->f18 = v14;
-				sprintf(b88, (char*)0x68b85c, *(int*)(obj + 4));
+				sprintf(b88, (char*)ADDR_68B85C, *(int*)(obj + 4));
 				p->timer = cm_RequestChTalkAction(b88, v10, v14, (char*)ent34(obj));
 				goto after2;
 			}
@@ -342,9 +377,9 @@ lvl3:
 			msg.f[0] = *(int*)(obj + 4);
 			msg.f[1] = 0;
 			if (!d3sm_3D2SuperMap(base, (float*)(ent34(obj) + 0x4c),
-				(int*)0x102d020, (int*)ADDR_102D024, &v28))
+				(int*)ADDR_102D020, (int*)ADDR_102D024, &v28))
 				break;
-			if (gm_FindBestBalancedTile(obj, *(int*)0x102d020, *(int*)ADDR_102D024, 0xc,
+			if (gm_FindBestBalancedTile(obj, *(int*)ADDR_102D020, *(int*)ADDR_102D024, 0xc,
 				(unsigned int*)&v10, (unsigned int*)&v14))
 				p->timer = cm_RequestChTalkAction((char*)ent34(obj), v10, v14, 0);
 			p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*)(context + 0x10), msg.f);
@@ -358,9 +393,9 @@ tail1_body:
 			if (!p->f20)
 				break;
 			if (!d3sm_3D2SuperMap(base, (float*)(ent34(obj) + 0x4c),
-				(int*)0x102d020, (int*)ADDR_102D024, &v28))
+				(int*)ADDR_102D020, (int*)ADDR_102D024, &v28))
 				break;
-			if (gm_FindBestBalancedTile(obj, *(int*)0x102d020, *(int*)ADDR_102D024, 0xc,
+			if (gm_FindBestBalancedTile(obj, *(int*)ADDR_102D020, *(int*)ADDR_102D024, 0xc,
 				(unsigned int*)&v10, (unsigned int*)&v14))
 				p->timer = cm_RequestChTalkAction((char*)ent34(obj), v10, v14, 0);
 			msg.f[0] = *(int*)(obj + 4);
@@ -375,7 +410,7 @@ tail1_body:
 				if (!CompareVector3WithinTolerance(vec,
 					(float*)(ent34(obj) + 0x4c), 50.0f)) {
 					if (gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
-						sprintf(bb8, (char*)0x68b85c, *(int*)(obj + 4));
+						sprintf(bb8, (char*)ADDR_68B85C, *(int*)(obj + 4));
 						p->c0c = 1;
 						p->timer = cm_SendCutCommand55(obj, 6, msg.f);
 						p->timer = cm_RequestChTalkAction(bb8, v10, v14, 0);
@@ -424,8 +459,8 @@ tail1_body:
 				if (*(int*)(*(int*)(obj + 0x184) + 0x128) != 0)
 					break;
 				n = (int)d3_FindSceneObject(0, 0x100, 0,
-				    (char*)(*(int*)(obj + 0x16c) == *(int*)0x772e9c
-					? 0x68bf70 : 0x68bf58));
+				    (char*)(*(int*)(obj + 0x16c) == *(int*)ADDR_772E9C
+					? ADDR_68BF70 : ADDR_68BF58));
 				d3_TransformPoint((char*)n, (float*)(n + 0x4c), vec);
 				if (!d3sm_3D2SuperMap(base, (float*)(n + 0x4c), &v10, &v14, &v28))
 					break;
@@ -518,7 +553,7 @@ case4b:
 			if (!p->c0c) {
 				if (!gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14))
 					break;
-				sprintf(b118, (char*)0x68b85c, *(int*)(obj + 4));
+				sprintf(b118, (char*)ADDR_68B85C, *(int*)(obj + 4));
 				p->c0c = 1;
 				cm_SendCutCommand55(obj, 6, msg.f);
 				p->timer = cm_RequestChTalkAction(b118, v10, v14, 0);
@@ -545,6 +580,6 @@ case4b:
 after2:
 			;
 		}
-		*(int*)0x9b0000 += 0x1f;
+		*(int*)ADDR_9B0000 += 0x1f;
 	}
 }

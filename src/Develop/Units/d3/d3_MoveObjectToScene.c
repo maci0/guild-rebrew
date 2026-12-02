@@ -1,6 +1,10 @@
 typedef struct D3_SCENE_OBJ
 {
+#if defined(REBREW_GOLD)
+	char pad000[0x1f0];
+#else
 	char pad000[0x1f4];
+#endif
 	struct D3_SCENE_OBJ* next;
 	struct D3_SCENE_OBJ* prev;
 	struct D3_SCENE_CTX* scene;
@@ -33,6 +37,24 @@ void __cdecl d3_VisitSceneObjects(D3_SCENE_CTX* s, D3_SCENE_OBJ* o, int mask, vo
 void __cdecl d3_TransferObjectSceneCallback(void);
 void __cdecl d3_InitSceneLevel(D3_SCENE_CTX* s);
 
+#if defined(REBREW_GOLD)
+char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+unsigned char __cdecl d3_RefreshObjectEffects(int, int*);
+char __cdecl d3_InitializeSceneLevel(char*);
+void __cdecl d3_InflateObject(char*);
+#define d3_ActiveScene (*(int*)0x5fb5b0)
+#define d3_ObjectListHead (*(int*)0xfc52f0)
+#define g_1042538 (*(int*)0xfc28f4)
+#define d3_SceneRenderListHead (*(int*)0xfb98f4)
+#define g_1040958 (*(int*)0xfb9598)
+#define d3_SceneObjectSentinel ((char*)0xfc2700)
+#define g_1043060 (*(char*)0xfc5100)
+#define d3_VisitSceneObjects(s, o, mask, fn, ctx) d3_VisitSceneObjectsUntilStopped((char*)(s), (char*)(o), (mask), (char (__cdecl*)(char*, void*))(fn), (ctx))
+#define d3_TransferObjectSceneCallback d3_RefreshObjectEffects
+#define d3_InitSceneLevel(ctx) d3_InitializeSceneLevel((char*)(ctx))
+#endif
+
+/* ADDRESS: GOLD 0x00447fd0 */
 /* ADDRESS: GOLDTL 0x00443900 */
 /* ADDRESS: GOLDDE 0x0043bd50 */
 char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
@@ -92,6 +114,9 @@ char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_
 	p->next = o;
 	o->prev = p;
 	to->tail = o;
+#if defined(REBREW_GOLD)
+	d3_InflateObject((char*)o);
+#endif
 	if (to == ((D3_SCENE_CTX*)d3_ActiveScene)) {
 		(*(D3_SCENE_OBJ**)&d3_ObjectListHead) = to->head;
 		(*(D3_SCENE_OBJ**)&g_1042538) = to->tail;
