@@ -1,6 +1,8 @@
 """Use header-declared globals directly instead of casts of their address (German twins).
 
-usage: uv run --frozen python scripts/use_declared_globals.py [--apply]
+usage: uv run --frozen python scripts/use_declared_globals.py [--apply] [--allow-exact]
+--allow-exact (D16 in docs/de/decisions.md) also rewrites definitions whose English or Gold row is EXACT, accepting
+EXACT -> RELOC there; an EXACT server row still blocks the definition.
 
 `*(T*) 0xVA` and `*(T*) &g_<va>` become `g_<va>` when a project header declares
 `extern [volatile] T g_<va>;` with the same type T (qualifiers aside): the declared type, including
@@ -43,7 +45,7 @@ def main():
         if m != "GOLDDE" or r.get("status") not in ("NEAR_MATCHING", "STUB"): continue
         o = by[(r["file"], r["name"])]
         if not any(x == "GOLDTL" and s in ("EXACT", "RELOC") for x, s in o): continue
-        if any(x in ("GOLDTL", "GOLD", "SERVER") and s == "EXACT" for x, s in o): continue
+        if any(x in (("SERVER",) if "--allow-exact" in sys.argv else ("GOLDTL", "GOLD", "SERVER")) and s == "EXACT" for x, s in o): continue
         work[r["file"]].add(r["name"])
     files = sites = 0
     for rel, names in sorted(work.items()):

@@ -1,6 +1,8 @@
 """Name bare English data addresses in non-matching German twins (integer literals, not casts).
 
-usage: uv run --frozen python scripts/symbolize_bare_addresses.py [--only FILES.txt] [--exclude PAIRS.json] [--apply]
+usage: uv run --frozen python scripts/symbolize_bare_addresses.py [--only FILES.txt] [--exclude PAIRS.json] [--apply] [--allow-exact]
+--allow-exact (D16 in docs/de/decisions.md) also rewrites definitions whose English or Gold row is EXACT, accepting
+EXACT -> RELOC there; an EXACT server row still blocks the definition.
 
 --only limits the run to the files listed (one path per line); --include-only PAIRS.json limits it to those [file, function] pairs; --no-rdata leaves English .rdata addresses alone; --span N widens the base+offset
 window (default 0x4000). --exclude skips the [file, function]
@@ -79,7 +81,7 @@ def main():
         if m != "GOLDDE" or r.get("status") not in ("NEAR_MATCHING", "STUB"): continue
         others = by_def[(r["file"], r["name"])]
         if not any(o == "GOLDTL" and x.get("status") in ("EXACT", "RELOC") for o, x in others): continue
-        if "--allow-exact" not in sys.argv and any(o in ("GOLDTL", "GOLD", "SERVER") and x.get("status") == "EXACT" for o, x in others): continue
+        if any(o in (("SERVER",) if "--allow-exact" in sys.argv else ("GOLDTL", "GOLD", "SERVER")) and x.get("status") == "EXACT" for o, x in others): continue
         if incl is not None and (r["file"], r["name"]) not in incl: continue
         if (only is None or r["file"] in only) and (r["file"], r["name"]) not in exclude:
             work[r["file"]].add(r["name"])

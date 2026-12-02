@@ -1,6 +1,8 @@
 """Replace raw English data addresses by globals the client links already define, for German twins.
 
-usage: uv run --frozen python scripts/symbolize_known_globals.py <cmake-sources dir> [--allow-new] [--apply]
+usage: uv run --frozen python scripts/symbolize_known_globals.py <cmake-sources dir> [--allow-new] [--apply] [--allow-exact]
+--allow-exact (D16 in docs/de/decisions.md) also rewrites definitions whose English or Gold row is EXACT, accepting
+EXACT -> RELOC there; an EXACT server row still blocks the definition.
 
 <cmake-sources dir> holds `rebrew build cmake-sources --target T -o DIR/src-T.cmake` for
 Europa1400Gold_TL.exe, Europa1400Gold.exe and server.dll (the link inputs this script checks).
@@ -125,7 +127,7 @@ def main() -> int:
         others = rows_by_def[(row["file"], row["name"])]
         if not any(m == "GOLDTL" and r.get("status") in ("EXACT", "RELOC") for m, r in others):
             continue
-        if "--allow-exact" not in sys.argv and any(m in ("GOLDTL", "GOLD", "SERVER") and r.get("status") == "EXACT" for m, r in others):
+        if any(m in (("SERVER",) if "--allow-exact" in sys.argv else ("GOLDTL", "GOLD", "SERVER")) and r.get("status") == "EXACT" for m, r in others):
             continue
         work[row["file"]].add(row["name"])
 

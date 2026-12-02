@@ -1,6 +1,8 @@
 """Express raw English interior/end addresses as offsets from a global the same function already uses.
 
-usage: uv run --frozen python scripts/symbolize_interior_addresses.py [--apply]
+usage: uv run --frozen python scripts/symbolize_interior_addresses.py [--apply] [--allow-exact]
+--allow-exact (D16 in docs/de/decisions.md) also rewrites definitions whose English or Gold row is EXACT, accepting
+EXACT -> RELOC there; an EXACT server row still blocks the definition.
 
 In German twins that do not match (GOLDDE NEAR_MATCHING/STUB, English twin EXACT/RELOC), a raw
 number X inside the English TL image, e.g. the loop bound in
@@ -61,7 +63,7 @@ def main() -> int:
         others = by_def[(row["file"], row["name"])]
         if not any(m == "GOLDTL" and r.get("status") in ("EXACT", "RELOC") for m, r in others):
             continue
-        if "--allow-exact" not in sys.argv and any(m in ("GOLDTL", "GOLD", "SERVER") and r.get("status") == "EXACT" for m, r in others):
+        if any(m in (("SERVER",) if "--allow-exact" in sys.argv else ("GOLDTL", "GOLD", "SERVER")) and r.get("status") == "EXACT" for m, r in others):
             continue
         work[row["file"]].add(row["name"])
 
