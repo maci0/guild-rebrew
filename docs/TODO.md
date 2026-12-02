@@ -19,12 +19,12 @@ attribution change.
 
 The existing server build matches the reference byte for byte. A read-only
 verification of that image also passed all 652 data comparisons and all
-whole-binary checks. The [1.23.0 release](releases/1.23.0.md#validation) records
+whole-binary checks. The [1.24.0 release](releases/1.24.0.md#validation) records
 the full gate, including compilation and Wine. Both client images still differ
 and use placeholders. Rebuild before reporting a new working-tree result. [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
-`uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.99.0, 2026-12-02) reported
-5,226 files passed per target and zero lint findings.
+`uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.100.0, 2026-12-02) reported
+5,235 files passed per target and zero lint findings.
 
 ## Open work
 
