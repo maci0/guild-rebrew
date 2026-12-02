@@ -31,9 +31,9 @@ int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
             (char*) &g_676b0c);
         return 0;
     }
-    scaledY = (float) *y * g_662a2c;
-    scaledZ = (float) *z * g_662a2c;
-    scaledX = (float) *x * g_662a2c;
+    scaledY = (float) *y * *(float*) &g_662a2c;
+    scaledZ = (float) *z * *(float*) &g_662a2c;
+    scaledX = (float) *x * *(float*) &g_662a2c;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET) = scaledX;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET + 4) = scaledY;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET + 8) = scaledZ;
