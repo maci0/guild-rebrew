@@ -41,7 +41,7 @@ char cm_SecondaryPacketDelta[1] = {0};
 int cut_ActivePlayerEntity = 0;
 int cut_CombatCancelledEntity = 0;
 int cut_CombatResolved = 0;
-int cut_NextCutsceneId = 0;
+
 char cut_ParticipantSlots[1] = {0};
 int cut_PlunderedAmount = 0;
 int cut_SkipMode = 0;
@@ -283,7 +283,7 @@ char str_SetEmitterRebirthFill_invalid_handle[1] = {0};
 char str_TriggerEmitter_invalid_handle[1] = {0};
 char str_ch_Create_Character[1] = {0};
 char str_dollar_C[1] = {0};
-char str_dummy_TUER[1] = {0};
+
 char str_ecmd_SetPos_Could_not_find[1] = {0};
 char str_empty[1] = {0};
 int sv_ClickedObjekt = 0;

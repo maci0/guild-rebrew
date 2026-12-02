@@ -22,6 +22,12 @@ int __cdecl he_NotifyFeudDeclared(void*, void*);
 void* __cdecl he_NotifyFeudEscalated(void*, void*);
 void __cdecl he_NotifyFeudEnded(void*, void*);
 
+#if defined(REBREW_GOLD)
+#define ENTITY_SCAN_END 0x7d5f82
+#else
+#define ENTITY_SCAN_END 0x85a0a2
+#endif
+
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 
 /* ADDRESS: GOLDTL 0x0047d2a0 */
@@ -48,7 +54,7 @@ AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		best = -1;
 		bestscore = 128.0f;
 		i = 0;
-		for (h = gm_EntitySlotTable + 2; (int) h < 0x85a0a2; h += (int)sizeof(ENTITY_RECORD), i++) {
+		for (h = gm_EntitySlotTable + 2; (int) h < ENTITY_SCAN_END; h += (int)sizeof(ENTITY_RECORD), i++) {
 			if (!((i != (int) *(unsigned short*) entity && h[0] == 6) || h[0] == 7)) {
 				if (gm_IsNpcEntityState(h - 2) == 0 || (h[0x164] == 0 && h[0x167] == 0)) {
 					continue;

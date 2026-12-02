@@ -1,15 +1,76 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+int __cdecl d2_SetCurrentFont(int font);
+int __cdecl d2_LockSurface(char* s);
+int __cdecl d3_UnlockSurfaceHandle(void* obj);
+int __cdecl d2_RenderWrappedText();
+#else
 extern char* d2_BlackTexture;
 
 void __cdecl d2_SelectFont(int font);
 void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
 void __cdecl d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
 void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+#endif
 
+/* ADDRESS: GOLD 0x0046d210 */
 /* ADDRESS: GOLDTL 0x00469fd0 */
 /* ADDRESS: GOLDDE 0x0045d7c0 */
 void __cdecl d2_DrawElementTooltip(char* e)
 {
+#if defined(REBREW_GOLD)
+	char* name;
+	int fl;
+	int x;
+	int y;
+	char* tex;
+
+	name = e + 0xbc;
+	if (*name != 0 && !(*(int*) (e + 0x1c0) & 0x40)) {
+		fl = 8;
+		if (*(int*) (e + 0x50) != 0) {
+			fl = 9;
+		}
+		if (*(int*) (e + 0x60) != 0) {
+			fl |= 0x10;
+		}
+		if (*(int*) (e + 0x44) != 0) {
+			fl |= 4;
+		}
+		if (*(int*) (e + 0x1c0) & 8) {
+			fl |= 0x20;
+		}
+		x = *(short*) (e + 0x10);
+		if (*(int*) (e + 0x1cc) != -1) {
+			x += *(int*) (e + 0x1cc);
+		}
+		y = *(short*) (e + 0x12);
+		if (*(int*) (e + 0x1d0) != -1) {
+			y += *(int*) (e + 0x1d0);
+		} else {
+			y -= 0x10;
+		}
+		d2_SetCurrentFont(*(int*) (e + 0x1bc) != 0 ? *(int*) (e + 0x1bc) : *(int*) 0x5fe73c + 1);
+		if (*(int*) (e + 0x1c0) & 0x20) {
+			d3_UnlockSurfaceHandle(*(void**) 0x6ed924);
+			tex = *(char**) 0x6ed960;
+			((void (__cdecl *)(char*, int, int, int, float, float, float)) 0x448270)(
+				tex,
+				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
+				*(short*) (e + 0x12) + *(int*) (e + 0x1c8) / 2,
+				0,
+				(float) *(int*) (e + 0x1c4) / (float) *(unsigned int*) (tex + 0x74),
+				(float) *(int*) (e + 0x1c8) / (float) *(unsigned int*) (tex + 0x74),
+				0.5f);
+			d2_LockSurface(*(char**) 0x6ed924);
+		}
+		if (*(int*) (e + 0x1c0) & 4) {
+			d2_RenderWrappedText(*(short*) (e + 0x10) - 0x30, *(short*) (e + 0x12) + *(short*) (e + 0x16), *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), *(int*) 0x6ed924, name, fl);
+		} else {
+			d2_RenderWrappedText(x - 0x30, y, *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), *(int*) 0x6ed924, name, fl);
+		}
+	}
+#else
 	char* name;
 	unsigned char fl;
 	int x;
@@ -51,4 +112,5 @@ void __cdecl d2_DrawElementTooltip(char* e)
 			d2_DrawWordWrappedText(x - 0x30, y, *(int*) (e + 0x1d4) + 0x60, *(int*) (e + 0x1c), d2_ScreenSurface, name, fl);
 		}
 	}
+#endif
 }

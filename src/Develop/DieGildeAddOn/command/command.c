@@ -4226,7 +4226,7 @@ int __cdecl cm_ExSetHE(int cmd, char* result)
 /* Execution handler: sets synchronization flags on a player slot.
  * Handles three flag types: 0x01 (sets flag 0x20), 0x0e (sets
  * flag 0x40), 0x12 (sets game speed from g_game_speed_table). */
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dee0 */
 int __cdecl cm_ExSysMessage(int cmd, char* result)
 {
@@ -4251,7 +4251,7 @@ int __cdecl cm_ExSysMessage(int cmd, char* result)
 	return 0;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* 14-byte packed time stamp used by the set-time message. */
 #pragma pack(2)
@@ -4290,6 +4290,7 @@ void __cdecl gm_ApplyGameSettings(void);
 #endif
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDE 0x004b6d30 */
+/* ADDRESS: GOLD 0x004c89b0 */
 int __cdecl cm_ExSysMessage(char* pkt, char* out)
 {
 #if defined(REBREW_GOLDDE)
@@ -4483,7 +4484,7 @@ int __cdecl cm_ExKillSpieler(int cmd)
  * at offset 0x10, then increments the global counter. */
 
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000df90 */
 int __cdecl cm_ExAddStraftat(int cmd, char* result)
 {
@@ -4494,7 +4495,7 @@ int __cdecl cm_ExAddStraftat(int cmd, char* result)
 	return 0;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -4529,6 +4530,7 @@ void __cdecl he_NotifyCrimeRecorded(char*, char*);
  * that belongs to the case. */
 /* ADDRESS: GOLDTL 0x004c9a10 */
 /* ADDRESS: GOLDDE 0x004b71f0 */
+/* ADDRESS: GOLD 0x004c8e70 */
 int __cdecl cm_ExAddStraftat(char* src, char* out)
 {
 	STRAFTAT_RECORD* rec;
@@ -4618,7 +4620,7 @@ int __cdecl cm_ExAddStraftat(char* src, char* out)
  * offset 0x10, records a timestamp at 0x14, then increments the
  * global ID counter. Used when creating new game entities. */
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dfb0 */
 int __cdecl cm_ExAllocCutscene(int cmd, char* result)
 {
@@ -4633,7 +4635,7 @@ int __cdecl cm_ExAllocCutscene(int cmd, char* result)
 	return 0;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 extern unsigned char cm_IncomingPacketData[];
 extern unsigned char gm_ClientModeFlags;
 extern char gm_EntityIdField[];
@@ -4643,6 +4645,7 @@ char* __cdecl cut_AllocCutscene(void* src);
 
 /* ADDRESS: GOLDTL 0x004c9e20 */
 /* ADDRESS: GOLDDE 0x004b7600 */
+/* ADDRESS: GOLD 0x004c9280 */
 int __cdecl cm_ExAllocCutscene(int* obj, char* result)
 {
     extern unsigned short gm_LocalPlayerSlot;
@@ -5480,7 +5483,7 @@ int __cdecl cm_ExCondWrite(void* obj, char* buf)
 }
 #endif
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e990 */
 int __cdecl cm_ExCreateGeb(int cmd, char* result)
 {
@@ -5515,7 +5518,7 @@ int __cdecl cm_ExCreateGeb(int cmd, char* result)
 	return 0;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 extern void* vfs_RootDir;
 int __cdecl vfs_ResolvePath(char* path, int a, int b, char* out);
 int __cdecl d3_LoadObjectFile(char* path, int a, int b);
@@ -5534,6 +5537,7 @@ void __cdecl rd_ConnectBuildingToSupermap(int a, int b);
 
 /* ADDRESS: GOLDTL 0x004cc820 */
 /* ADDRESS: GOLDDE 0x004ba000 */
+/* ADDRESS: GOLD 0x004cbca0 */
 int __cdecl cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDE)
@@ -6218,6 +6222,7 @@ int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
 }
 #else
 /* ADDRESS: GOLDDE 0x004bb270 */
+/* ADDRESS: GOLD 0x004ccf10 */
 int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
 {
 	int id;

@@ -212,9 +212,7 @@ int __cdecl ch_RunDeathFallAction(void)
 	return 0;
 }
 
-void __cdecl cut_ClearStatusOverlaySlots(void)
-{
-}
+
 
 void __cdecl cut_HandleOfficeSessionEvent(void)
 {

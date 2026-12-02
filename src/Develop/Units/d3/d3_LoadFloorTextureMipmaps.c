@@ -11,32 +11,33 @@ int __cdecl d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
 {
     char path[256];
     char *slot_name, *resolved;
-    char** mip;
+    int idx;
     int i;
     if (slot < 0) {
-        for (slot = 0; floor[0x1a64 + slot*64] != 0; ++slot) {
+        for (idx = 0; floor[0x1a64 + idx * 64] != 0; ++idx) {
         }
+    } else {
+        idx = slot;
     }
-    if (slot >= 8) return -1;
-    slot_name = floor + 0x1a64 + slot*64;
-    slot_name[0] = *(char*)0x631090;
-    mip = (char**)(floor + 0x30 + slot*4);
-    for (i = 0; i < 3; ++i) mip[i*8] = 0;
-    if (d3_ResolveTexturePath(name) == 0) {
-        sprintf(path, (char*)0x5fbb74, name);
-        return -1;
-    }
-    strncpy(slot_name, name, 64);
-    for (i = 0; i < 3; ++i) {
-        strcpy(path, name);
-        strcat(path, (char*)(0x5ebaa8 + i*11));
-        resolved = d3_ResolveTexturePath(path);
-        if (resolved != 0) {
-            mip[i*8] = (char*)m_alloc(0x4000, (char*)0x5fbbb0);
-            vfs_LoadBmpBuffer(resolved, mip[i*8], 0, 0x11);
-        } else {
-            strcat(path, (char*)0x5fbb94);
+    if (idx >= 8) return -1;
+    slot_name = floor + 0x1a64 + idx * 64;
+    strcpy(slot_name, "");
+    for (i = 0; i < 3; ++i) *(char**)(floor + 0x30 + idx * 4 + i * 32) = 0;
+    if (d3_ResolveTexturePath(name) != 0) {
+        strncpy(slot_name, name, 64);
+        for (i = 0; i < 3; ++i) {
+            strcpy(path, name);
+            strcat(path, (char*)(0x5ebaa8 + i * 11));
+            resolved = d3_ResolveTexturePath(path);
+            if (resolved != 0) {
+                *(char**)(floor + 0x30 + idx * 4 + i * 32) = (char*)m_alloc(0x4000, "d3_fl:fltx_SourceData");
+                vfs_LoadBmpBuffer(resolved, *(char**)(floor + 0x30 + idx * 4 + i * 32), 0, 0x11);
+            } else {
+                strcat(path, " not found (FloorTexture)!");
+            }
         }
+        return idx;
     }
-    return slot;
+    sprintf(path, "Floor-Texture \"%s\" not found!", name);
+    return -1;
 }

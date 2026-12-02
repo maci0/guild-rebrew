@@ -25,8 +25,10 @@ extern unsigned char gm_ActiveTownIndex;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a8590: addresses read from its body (D18) */
 #define ADDR_775320 0x71e440
+#define STAMPED_MESSAGE_TEXT ((char*)0x6562b4)
 #else
 #define ADDR_775320 0x775320
+#define STAMPED_MESSAGE_TEXT ((char*)0x6ac758)
 #endif
 /* ADDRESS: GOLDTL 0x005c6310 */
 /* ADDRESS: GOLDDE 0x005a8590 */
@@ -68,7 +70,7 @@ void __cdecl gm_TickStampedItems(void)
 								if (*(char*) (gm_EntitySlotTable + 2 + off) == 6) {
 									io_FormatTextBuffer(text, 0x1bc9, *item * 2 + 0x9a8);
 									he_PostEntityMessage(*(int*) (gm_EntitySlotTable + 4 + off),
-										-1, text, 0, 0x5ec, (char*) 0x6ac758);
+										-1, text, 0, 0x5ec, STAMPED_MESSAGE_TEXT);
 								}
 								if (*item == 0x178) {
 									obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (rec + 0x25));

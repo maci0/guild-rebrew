@@ -10,6 +10,14 @@ unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_RandomMod(int);
 void __cdecl ReportClientMessage(char*);
 
+#if defined(REBREW_GOLDDE)
+#define BUILDING_NAME_TABLE 0x144b4c0
+#define BUILDING_NAME_FORMAT ((char*)0x643dbc)
+#else
+#define BUILDING_NAME_TABLE 0x14a6560
+#define BUILDING_NAME_FORMAT ((char*)0x69983c)
+#endif
+
 /* ADDRESS: GOLDTL 0x00515010 */
 /* ADDRESS: GOLDDE 0x004ffa80 */
 void __cdecl init_AssignBuildingNames(void)
@@ -44,7 +52,7 @@ void __cdecl init_AssignBuildingNames(void)
 			e[5] = (unsigned char) str_empty[0];
 			p = tbl;
 			for (i = 0; i < 0xc; i++) {
-				src = (char*) *(int*) ((i + (int) *e * 0xe) * 4 + 0x14a6560);
+				src = (char*) *(int*) ((i + (int) *e * 0xe) * 4 + BUILDING_NAME_TABLE);
 				if (*src == 0) {
 					continue;
 				}
@@ -62,14 +70,14 @@ void __cdecl init_AssignBuildingNames(void)
 						p += 0x40;
 						strcpy(dest, line);
 					} else {
-						sprintf(msg, (char*) 0x69983c, line);
+						sprintf(msg, BUILDING_NAME_FORMAT, line);
 					}
 				}
 			}
 			if (cnt != 0) {
 				q = tbl + (gm_RandomMod((unsigned char) cnt) & 0xffff) * 0x40;
 				if (strlen(q) >= 0x20) {
-					sprintf(tmp, (char*) 0x69983c, q);
+					sprintf(tmp, BUILDING_NAME_FORMAT, q);
 					ReportClientMessage(tmp);
 				} else {
 					strcpy((char*) (e + 5), q);

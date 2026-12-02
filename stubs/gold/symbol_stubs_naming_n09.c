@@ -19,9 +19,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 {
 }
 
-void __cdecl cut_UpdateCombatHoverTarget(void)
-{
-}
+
 
 void __cdecl d2_RunBeweiseFaelschenDialog(int a)
 {

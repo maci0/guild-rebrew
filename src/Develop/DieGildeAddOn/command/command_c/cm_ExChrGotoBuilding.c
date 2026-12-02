@@ -51,6 +51,12 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* tp_ch_PathGrid[];
 
+#if defined(REBREW_GOLD)
+#define PATHGRID_STRIDE 248
+#else
+#define PATHGRID_STRIDE 247
+#endif
+
 /* ADDRESS: GOLDTL 0x004ca970 */
 /* ADDRESS: GOLDDE 0x004b8150 */
 int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
@@ -70,6 +76,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 	char* q;
 	char* r;
 	char* m;
+	char* name;
 	int k;
 
 	/* chunk 0: native ins 0-99 */
@@ -100,8 +107,8 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 		if (*(int*) (o + 0x30) != -1) {
 			q = gm_QueryEntities(*(int*) (C + 0x5d), 1, 1, *(int*) (o + 0x30));
 			if (q != 0 && *(unsigned short*) q != 0xfd) {
-				sprintf(buf, g_68b214,
-				    strupr((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) q] + 1));
+				name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) q];
+				sprintf(buf, g_68b214, strupr(name + 1));
 				q = gm_QueryEntities(*(int*) (C + 0x5d), 1, 0, 0xfd);
 				k = init_AllocateGebaeudeSceneSlot(C);
 				if (k >= 0 && q != 0) {
@@ -122,7 +129,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			d3_SelectSceneContext(k, 1);
 			u = d3_FindSceneObject(0, 0x100, 0, g_68b1e0);
 			if (u != 0) {
-				m = tp_ch_PathGrid[k * 247];
+				m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
 				d3_TransformPoint(u, u + 0x4c, pos);
 				if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
 					r = ch_CreateAction(o, 0x2d, col, row, k);
@@ -147,13 +154,15 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 				if (u == 0)
 					u = d3_FindSceneObjectByPtrOrName(*(int*) (B + 0x61), 0x100, 0,
 					    (char*) &str_dummy_TUER);
-				if (u == 0)
-					u = *(char**) (C + 0x61);
-				d3_TransformPoint(u, u + 0x4c, pos);
+				if (u != 0) {
+					d3_TransformPoint(u, u + 0x4c, pos);
+				} else {
+					d3_TransformPoint(*(char**) (C + 0x61), *(char**) (C + 0x61) + 0x4c, pos);
+				}
 				*(float*) (r + 0x180) = pos[0];
 				*(float*) (r + 0x184) = pos[1];
-				r[0x17c] = 1;
 				*(float*) (r + 0x188) = pos[2];
+				r[0x17c] = 1;
 			}
 		}
 	} else {
@@ -161,13 +170,13 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 		if (*(int*) (o + 0x2c) != *(int*) (A + 1)
 		    && *(int*) (o + 0x2c) != -1) {
 			k = d3_GetContextIndex(*(int*) (o + 0x88));
-			d3_SelectSceneContext(k, 1);
 			if (k < 0)
 				goto end;
+			d3_SelectSceneContext(k, 1);
 			ch_QueueStandUpAnimation(o, g_6756b8);
 			u = d3_FindSceneObject(0, 0x100, 0, g_675908);
 			if (u != 0) {
-				m = tp_ch_PathGrid[k * 247];
+				m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
 				d3_TransformPoint(u, u + 0x4c, pos);
 				if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
 					r = ch_CreateAction(o, 0x2d, col, row, k);
@@ -183,7 +192,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			if (r == 0)
 				goto after;
 			strcpy(r + 0x70, e + 0x3d);
-			*(TLBLK11*) (r + 0xf0) = str_dummy_TUER;
+			memcpy(r + 0xf0, &str_dummy_TUER, 11);
 			if (C == 0)
 				goto after;
 			u = d3_FindSceneObject(*(int*) (C + 0x61), 0x100, 0,
@@ -191,8 +200,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			if (u != 0) {
 				d3_TransformPoint(u, u + 0x4c, pos);
 			} else if (*(int*) (C + 0x61) != 0) {
-				u = *(char**) (C + 0x61);
-				d3_TransformPoint(u, u + 0x4c, pos);
+				d3_TransformPoint(*(char**) (C + 0x61), *(char**) (C + 0x61) + 0x4c, pos);
 			} else {
 				ReportClientMessage(g_68b1ac);
 			}
@@ -205,75 +213,23 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 
 after:
 	/* chunk 6: native ins 600-699 */
-	if (gm_CheckEntityType(B) != 0)
-		goto b3;
-	d3_SelectSceneContext(0, 1);
-	if (e[0x1d] != 0) {
-		u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
-	} else if (*(int*) (B + 0x61) != 0) {
-		if (*(int*) (o + 0x124) != 0) {
-			u = he_PickRandomTransporterDummy(*(char**) (B + 0x61));
-		} else {
-			u = d3_FindSceneObject(*(int*) (B + 0x61), 0x100, 0,
-			    (char*) &str_dummy_TUER);
-			if (u == 0) {
-				u = d3_FindSceneObjectByPtrOrName(*(int*) (B + 0x61), 0x100, 0,
+	if (gm_CheckEntityType(B) == 0) {
+		d3_SelectSceneContext(0, 1);
+		if (e[0x1d] != 0) {
+			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
+		} else if (*(int*) (B + 0x61) != 0) {
+			if (*(int*) (o + 0x124) != 0) {
+				u = he_PickRandomTransporterDummy(*(char**) (B + 0x61));
+			} else {
+				u = d3_FindSceneObject(*(int*) (B + 0x61), 0x100, 0,
 				    (char*) &str_dummy_TUER);
 				if (u == 0)
-					u = *(char**) (B + 0x61);
+					u = d3_FindSceneObjectByPtrOrName(*(int*) (B + 0x61), 0x100, 0,
+					    (char*) &str_dummy_TUER);
 			}
+			if (u == 0)
+				u = *(char**) (B + 0x61);
 		}
-	}
-	if (u != 0) {
-		m = tp_ch_PathGrid[0];
-		d3_TransformPoint(u, u + 0x4c, pos);
-		if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
-			r = ch_CreateAction(o, 0x2d, col, row, 0);
-			if (r != 0)
-				strcpy(r + 0x70, e + 0x3d);
-		}
-	}
-
-	/* chunk 7: native ins 700-799 */
-	if (e[0x1c] != 0)
-		goto saved_exit;
-	if (*(int*) (e + 0x18) != -1) {
-		k = init_EnsureObjektSceneContext(gm_QueryEntities(*(int*) (B + 0x5d), 1, 1,
-		    *(int*) (e + 0x18)));
-		if (k < 0) {
-			ReportClientMessage(g_68b108);
-			goto diag39;
-		}
-	} else {
-		k = 0;
-	}
-	if (*(int*) (e + 0x18) != -1) {
-		q = gm_QueryEntities(*(int*) (B + 0x5d), 1, 1, *(int*) (e + 0x18));
-		if (q == 0)
-			ReportClientMessage(g_68b13c);
-	} else {
-		ReportClientMessage(g_68b174);
-	}
-	ch_CreateAction(o, 0x38, 0);
-	r = ch_CreateAction(o, 0x33, k, *(int*) (B + 1), *(int*) (e + 0x18));
-	if (r != 0)
-		strcpy(r + 0x70, e + 0x3d);
-	ch_CreateAction(o, 0x38, 1);
-diag39:
-	r = ch_CreateAction(o, 0x39, k);
-	if (r != 0)
-		strcpy(r + 0x70, e + 0x3d);
-	goto saved_exit;
-
-b3:
-	/* chunk 8: native ins 800-899 */
-	if (*(int*) (B + 1) != *(int*) (o + 0x2c)) {
-		d3_SelectSceneContext(0, 1);
-		u = d3_FindSceneObject(*(int*) (B + 0x61), 0x100, 0,
-		    (char*) &str_dummy_TUER);
-		if (u == 0)
-			u = d3_FindSceneObjectByPtrOrName(*(int*) (B + 0x61), 0x100, 0,
-			    (char*) &str_dummy_TUER);
 		if (u != 0) {
 			m = tp_ch_PathGrid[0];
 			d3_TransformPoint(u, u + 0x4c, pos);
@@ -283,61 +239,107 @@ b3:
 					strcpy(r + 0x70, e + 0x3d);
 			}
 		}
-	}
-	if (e[0x1c] != 0)
-		goto saved_exit;
 
-	/* chunk 9: native ins 900-957 */
-	q = gm_QueryEntities(*(int*) (B + 0x5d), 1, 1, *(int*) (e + 0x18));
-	if (q == 0)
-		q = gm_QueryEntities(*(int*) (B + 0x5d), 1, 0, 0xfd);
-	if (q == 0) {
-		k = init_AllocateGebaeudeSceneSlot(B);
-		if (k < 0)
+		/* chunk 7: native ins 700-799 */
+		if (e[0x1c] != 0)
 			goto saved_exit;
-		ch_CreateAction(o, 0x38, 0);
-		r = ch_CreateAction(o, 0x33, k, *(int*) (B + 1), -1);
-		if (r != 0) {
-			strcpy(r + 0x70, e + 0x3d);
-			*(TLBLK18*) (r + 0xf0) = g_68b0f4;
+		if (*(int*) (e + 0x18) != -1) {
+			k = init_EnsureObjektSceneContext(gm_QueryEntities(*(int*) (B + 0x5d), 1, 1,
+			    *(int*) (e + 0x18)));
+		} else {
+			k = 0;
 		}
-		ch_CreateAction(o, 0x38, 1);
-	} else if (*(unsigned short*) q != 0xfd) {
-		k = init_EnsureObjektSceneContext(q);
-		sprintf(buf, g_68b214,
-		    strupr((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) q] + 1));
-		if (C != 0) {
-			r = ch_UseGate(o, buf, g_675908, k, *(int*) (C + 1),
-			    *(int*) (q + 2));
+		if (k >= 0) {
+			if (*(int*) (e + 0x18) == -1) {
+				ReportClientMessage(g_68b174);
+			} else if (gm_QueryEntities(*(int*) (B + 0x5d), 1, 1, *(int*) (e + 0x18)) == 0) {
+				ReportClientMessage(g_68b13c);
+			}
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, k, *(int*) (B + 1), *(int*) (e + 0x18));
 			if (r != 0)
 				strcpy(r + 0x70, e + 0x3d);
+			ch_CreateAction(o, 0x38, 1);
+		} else {
+			ReportClientMessage(g_68b108);
 		}
+		r = ch_CreateAction(o, 0x39, k);
+		if (r != 0)
+			strcpy(r + 0x70, e + 0x3d);
 	} else {
-		if (*(int*) (B + 1) == *(int*) (o + 0x2c))
-			goto saved_exit;
-		k = init_AllocateGebaeudeSceneSlot(B);
-		if (k < 0)
-			goto end;
-		ch_CreateAction(o, 0x38, 0);
-		r = ch_CreateAction(o, 0x33, k, *(int*) (B + 1), *(int*) (q + 2));
-		if (r != 0) {
-			strcpy(r + 0x70, e + 0x3d);
-			memcpy(r + 0xf0, g_68b1e0, 0x18);
+		/* chunk 8: native ins 800-899 */
+		if (*(int*) (B + 1) != *(int*) (o + 0x2c)) {
+			d3_SelectSceneContext(0, 1);
+			u = d3_FindSceneObject(*(int*) (B + 0x61), 0x100, 0,
+			    (char*) &str_dummy_TUER);
+			if (u == 0)
+				u = d3_FindSceneObjectByPtrOrName(*(int*) (B + 0x61), 0x100, 0,
+				    (char*) &str_dummy_TUER);
+			if (u != 0) {
+				m = tp_ch_PathGrid[0];
+				d3_TransformPoint(u, u + 0x4c, pos);
+				if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
+					r = ch_CreateAction(o, 0x2d, col, row, 0);
+					if (r != 0)
+						strcpy(r + 0x70, e + 0x3d);
+				}
+			}
 		}
-		ch_CreateAction(o, 0x38, 1);
-		d3_SelectSceneContext(k, 1);
-		if (*(int*) (o + 0x124) != 0)
-			u = d3_FindSceneObject(0, 0x100, 0, (char*) &g_68b0f4);
-		else
-			u = d3_FindSceneObject(0, 0x100, 0, g_675908);
-		if (u == 0)
+		if (e[0x1c] != 0)
 			goto saved_exit;
-		m = tp_ch_PathGrid[k * 247];
-		d3_TransformPoint(u, u + 0x4c, pos);
-		if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
-			r = ch_CreateAction(o, 0x2d, col, row, k);
-			if (r != 0)
+
+		/* chunk 9: native ins 900-957 */
+		q = gm_QueryEntities(*(int*) (B + 0x5d), 1, 1, *(int*) (e + 0x18));
+		if (q == 0)
+			q = gm_QueryEntities(*(int*) (B + 0x5d), 1, 0, 0xfd);
+		if (q == 0) {
+			k = init_AllocateGebaeudeSceneSlot(B);
+			if (k < 0)
+				goto saved_exit;
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, k, *(int*) (B + 1), -1);
+			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
+				memcpy(r + 0xf0, &g_68b0f4, 18);
+			}
+			ch_CreateAction(o, 0x38, 1);
+		} else if (*(unsigned short*) q == 0xfd) {
+			if (*(int*) (B + 1) == *(int*) (o + 0x2c))
+				goto saved_exit;
+			k = init_AllocateGebaeudeSceneSlot(B);
+			if (k < 0)
+				goto end;
+			ch_CreateAction(o, 0x38, 0);
+			r = ch_CreateAction(o, 0x33, k, *(int*) (B + 1), *(int*) (q + 2));
+			if (r != 0) {
+				strcpy(r + 0x70, e + 0x3d);
+				memcpy(r + 0xf0, g_68b1e0, 0x18);
+			}
+			ch_CreateAction(o, 0x38, 1);
+			d3_SelectSceneContext(k, 1);
+			if (*(int*) (o + 0x124) != 0)
+				u = d3_FindSceneObject(0, 0x100, 0, (char*) &g_68b0f4);
+			else
+				u = d3_FindSceneObject(0, 0x100, 0, g_675908);
+			if (u == 0)
+				goto saved_exit;
+			m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
+			d3_TransformPoint(u, u + 0x4c, pos);
+			if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
+				r = ch_CreateAction(o, 0x2d, col, row, k);
+				if (r != 0)
+					strcpy(r + 0x70, e + 0x3d);
+			}
+		} else {
+			k = init_EnsureObjektSceneContext(q);
+			name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) q];
+			sprintf(buf, g_68b214, strupr(name + 1));
+			if (C != 0) {
+				r = ch_UseGate(o, g_675908, buf, k, *(int*) (C + 1),
+				    *(int*) (q + 2));
+				if (r != 0)
+					strcpy(r + 0x70, e + 0x3d);
+			}
 		}
 	}
 

@@ -1,7 +1,20 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
 
+#if defined(REBREW_GOLD)
+#define SHP_KEY_RGB (*(RGB_COLOR*) 0x6f0454)
+#define SHP_MARKER_A_ADDR 0x5fed54
+#define SHP_MARKER_B_ADDR 0x5fed58
+#define SHP_TAG_OUT_ADDR 0x5fedb0
+#define SHP_TAG_TMP_ADDR 0x5fede0
+#else
 extern RGB_COLOR g_100f1a0;
+#define SHP_KEY_RGB g_100f1a0
+#define SHP_MARKER_A_ADDR 0x67d95c
+#define SHP_MARKER_B_ADDR 0x67d960
+#define SHP_TAG_OUT_ADDR 0x67d970
+#define SHP_TAG_TMP_ADDR 0x67d9a0
+#endif
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 void __cdecl m_FreeTracked(void*);
@@ -11,6 +24,7 @@ void __cdecl d2_WritePixelRgb(char*, char, char, char);
 /* Crop one 24-bit bitmap block: scan the cells against the hole colour for the
    used bounds, repaint both row markers, copy the bounding rows into the block
    header and return a right-sized copy. */
+/* ADDRESS: GOLD 0x0047a450 */
 /* ADDRESS: GOLDTL 0x00477ae0 */
 unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
                                    int height, char* pixels, char a5, int stride)
@@ -33,20 +47,20 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	xmin = (unsigned short) width;
 	ymax = 0;
 	ymin = (unsigned short) height;
-	v6 = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) 0x67d9a0);
+	v6 = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
 			v20 = &pixels[((y + row) * stride + x + col) * 3];
-			if (d2_CompareRgb(v20, (char*) &g_100f1a0) && col > (int) xmax) {
+			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col > (int) xmax) {
 				xmax = (unsigned short) col;
 			}
-			if (d2_CompareRgb(v20, (char*) &g_100f1a0) && col < (int) xmin) {
+			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col < (int) xmin) {
 				xmin = (unsigned short) col;
 			}
-			if (d2_CompareRgb(v20, (char*) &g_100f1a0) && row > (int) ymax) {
+			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && row > (int) ymax) {
 				ymax = (unsigned short) row;
 			}
-			if (d2_CompareRgb(v20, (char*) &g_100f1a0) && row < (int) ymin) {
+			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && row < (int) ymin) {
 				ymin = (unsigned short) row;
 			}
 		}
@@ -65,19 +79,19 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	*(unsigned short*) ((char*) v6 + 0x10) = ymin;
 	*(unsigned short*) ((char*) v6 + 0x12) = (unsigned short) (xmax + 1);
 	*(unsigned short*) ((char*) v6 + 0x14) = (unsigned short) (ymax + 1);
-	if (d2_CompareRgb((char*) 0x67d95c, black)) {
+	if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
 				v20 = &pixels[((y + row) * stride + x + col) * 3];
-				if (!d2_CompareRgb(v20, (char*) 0x67d960)) {
+				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_B_ADDR)) {
 					xmin = (unsigned short) col;
 					ymin = (unsigned short) row;
-					d2_WritePixelRgb(v20, g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
-				if (!d2_CompareRgb(v20, (char*) 0x67d95c)) {
+				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_A_ADDR)) {
 					xmax = (unsigned short) col;
 					ymax = (unsigned short) row;
-					d2_WritePixelRgb(v20, g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
 			}
 		}
@@ -97,7 +111,7 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	*(unsigned int*) ((char*) v6 + 0x2a) = 0;
 	*(char*) ((char*) v6 + 0xd) = a5;
 	*(unsigned int*) ((char*) v6 + 0x26) = 0xffffffff;
-	v8 = (unsigned int*) m_alloc(*v6, (char*) 0x67d970);
+	v8 = (unsigned int*) m_alloc(*v6, (char*) SHP_TAG_OUT_ADDR);
 	memcpy(v8, v6, *v6);
 	m_FreeTracked(v6);
 	return v8;

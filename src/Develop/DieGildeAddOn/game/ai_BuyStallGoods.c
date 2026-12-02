@@ -34,6 +34,12 @@ void __cdecl cm_SendCopyEntityData(void*);
  * The candidate list of the stall belongs to the entity table row of the
  * current shop; the first pass prefers a partner that the guild filter does
  * not already lock out, the fallback pass only accepts the first free one. */
+#if defined(REBREW_GOLD)
+#define ENTITY_TABLE_BASE 0x770b80
+#else
+#define ENTITY_TABLE_BASE 0x7f4ca0
+#endif
+
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */
 void __cdecl ai_BuyStallGoods(char* actor)
@@ -86,13 +92,13 @@ void __cdecl ai_BuyStallGoods(char* actor)
 			pkt1[4] = 0x1c;
 			*(int*) (pkt1 + 0xc) = -1;
 			pkt1[0x36] = 1;
-			*(int*) (pkt1 + 8) = ((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (p + 0x27)].entity_id;
+			*(int*) (pkt1 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - *(char*) (p + 0x5c);
 			cm_SendLogAction(g_67e330);
 			p = *(char**)(actor + 0x16c);
 			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (p + 0x27)].entity_id,
+						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
 						 (char) gm_ActiveTownIndex,
 						 (int) amountf);
 			cm_SendCopyEntityData(pkt1);
@@ -171,7 +177,7 @@ have:
 			memset(pkt2, 0, 0xf8);
 			building = *(char**)(actor + 0x16c);
 			pkt2[4] = 2;
-			*(int*) (pkt2 + 8) = ((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (building + 0x25)].entity_id;
+			*(int*) (pkt2 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (building + 0x25)].entity_id;
 			*(int*) (pkt2 + 0xc) = *(int*) (building + 1);
 			*(int*) (pkt2 + 0x28) = gm_GameTime;
 			*(int*) (pkt2 + 0x2c) = gm_GameTimeHour;
@@ -188,7 +194,7 @@ have:
 			cm_SendLogAction((char*) 0x67e31c);
 			building = *(char**)(actor + 0x16c);
 			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (building + 0x25)].entity_id,
+						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (building + 0x25)].entity_id,
 						 (char) gm_ActiveTownIndex,
 						 amount);
 			cm_SendCopyEntityData(pkt2);

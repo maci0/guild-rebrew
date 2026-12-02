@@ -67,10 +67,15 @@ int __cdecl d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int 
 #endif
 		}
 		memset(&c, 0, sizeof(c));
+#if defined(REBREW_GOLD)
+		c.a = 0x7f;
+#endif
 		c.c1 = 1;
 		t->id = id;
 		t->flag = flag;
+#if !defined(REBREW_GOLD)
 		c.a = 0x7f;
+#endif
 #if defined(REBREW_GOLD)
 		t->h = d3_CreateSceneTexture((char*) 0x5fcdec, (int) id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
 #else

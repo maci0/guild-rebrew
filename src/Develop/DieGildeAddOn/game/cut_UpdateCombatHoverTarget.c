@@ -1,5 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+extern int g_1040494;
+extern int d2_ScreenHeight;
+#endif
 int __cdecl d3_FindSceneObjectAtScreenPoint(float, float, int, int); int __cdecl d3_SetObjectVisible(int, int);
 int __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char __cdecl d3_GridPointToWorld(int, int, int, float*);

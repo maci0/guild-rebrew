@@ -14,6 +14,8 @@ extern unsigned char g_slot_table[2];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x483c40: addresses read from its body (D18) */
 #define ADDR_100AF9C 0xfb2adc
+#elif defined(REBREW_GOLD)
+#define ADDR_100AF9C 0xf8691c
 #else
 #define ADDR_100AF9C 0x100af9c
 #endif

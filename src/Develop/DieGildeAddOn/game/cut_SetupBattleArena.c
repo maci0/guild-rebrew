@@ -34,9 +34,16 @@ void __cdecl d3sm_Rebuild(int, int);
 int __cdecl gm_GetBuildingTechEffect(int, int, int);
 int __cdecl gm_CheckEntityType(void *);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifdef REBREW_GOLD
+extern char d3_ActiveBombs[];
+extern int g_68b79c;
+extern int cut_BombSampleBank;
+extern unsigned short *cut_CombatDefenderEntity;
+#endif
 extern double g_664ef8;
 extern int g_6b89c0; extern char g_6a2574[];
 typedef struct BuildingRow4d1ff0 { unsigned char kind; char fields[0x24c]; } BuildingRow4d1ff0;
+typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bf2e0: addresses read from its body (D18) */
 #define ADDR_9B8E40 0x961bc0
 #define ADDR_772F04 0x634f34
@@ -50,7 +57,7 @@ typedef struct BuildingRow4d1ff0 { unsigned char kind; char fields[0x24c]; } Bui
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */
-void __cdecl cut_SetupBattleArena(void *arg)
+void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 {
 	int first;
 	int cur;

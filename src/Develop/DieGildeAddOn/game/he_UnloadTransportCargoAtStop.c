@@ -11,7 +11,7 @@ extern float g_664174;
 int* __cdecl gm_GetChainNodeAtIndex(int, int);
 char* __cdecl gm_SearchTable67(int);
 int __cdecl gm_CollectBuildingStock(char*, Slots*, int);
-char* __cdecl fcn_0050d490(char*);
+short* __cdecl gm_ResolveParentEntity(short*);
 int __cdecl gm_CalcEntityInventoryStats(char*, Slots*);
 char* __cdecl gm_FindCityItemHolder(int);
 char* __cdecl gm_QueryEntities(int, int, int, ...);
@@ -50,7 +50,7 @@ void __cdecl he_UnloadTransportCargoAtStop(char* route, int difficulty)
 	if ((((char)(((BUILDING_PROTOTYPE*)t)->category)) != 0xa && ((char)(((BUILDING_PROTOTYPE*)t)->category)) != 0x1c) && gm_CollectBuildingStock(pkt, &buf, 0) == 0) {
 		return;
 	}
-	v4 = fcn_0050d490(route);
+	v4 = (char*) gm_ResolveParentEntity((short*) route);
 	if (gm_CalcEntityInventoryStats(route, &stats) == 0) {
 		return;
 	}

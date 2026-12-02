@@ -2,11 +2,24 @@
 
 int __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
+#if defined(REBREW_GOLD)
+unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+#define SHP_PACK_RGB d3_PackSurfaceRgb
+#define SHP_KEY_RGB_ADDR 0x6f0454
+#define SHP_TAG_TMP_ADDR 0x5fee00
+#define SHP_TAG_OUT_ADDR 0x5fedb0
+#else
 unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b);
+#define SHP_PACK_RGB d2_PackColorForPixelFormat
+#define SHP_KEY_RGB_ADDR 0x100f1a0
+#define SHP_TAG_TMP_ADDR 0x67d9c0
+#define SHP_TAG_OUT_ADDR 0x67d970
+#endif
 void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
 
 /* Block-encodes the colour-keyed sprite rectangle found inside the plane at
  * a5 (stride a7, origin a1) and returns the packed block buffer. */
+/* ADDRESS: GOLD 0x0047a7c0 */
 /* ADDRESS: GOLDTL 0x00477e70 */
 char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7)
 {
@@ -36,7 +49,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	maxx = 0;
 	maxy = 0;
 	runs = 0;
-	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, (char*) 0x67d9c0);
+	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	g = (char*) a5;
 	p = (char*) (a5 + (a1 + a2 * a7) * 2);
 	for (i = 0; i < height; i++) {
@@ -84,9 +97,9 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	*(unsigned short*) (b + 0x1a) = maxx;
 	*(unsigned short*) (b + 0x1c) = maxy;
 	*(int*) b = 0x32;
-	color = d2_PackColorForPixelFormat(*(unsigned char*) 0x100f1a0,
-	                                      *(unsigned short*) 0x100f1a1,
-	                                      *(unsigned char*) 0x100f1a2);
+	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR,
+	                     *(unsigned short*) (SHP_KEY_RGB_ADDR + 1),
+	                     *(unsigned char*) (SHP_KEY_RGB_ADDR + 2));
 	g = (char*) a5;
 	rowstride = a2 * a7;
 	if (*(unsigned short*) (b + 0xa) != 0) {
@@ -135,7 +148,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	shp_WriteFrameOffsets(&offs[0], b);
 	*(int*) (b + 0x26) = runs;
 	b[0xd] = a8;
-	out = (char*) m_alloc(*(int*) b, (char*) 0x67d970);
+	out = (char*) m_alloc(*(int*) b, (char*) SHP_TAG_OUT_ADDR);
 	q = out;
 	p = b;
 	memcpy(q, p, *(int*) b);

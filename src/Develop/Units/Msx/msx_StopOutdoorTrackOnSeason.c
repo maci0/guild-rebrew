@@ -8,6 +8,9 @@ extern volatile int gm_GameTicks;
 extern char gm_InWorldHud;
 extern float g_6819b0;
 extern float flt_0_0;
+#ifdef REBREW_GOLD
+extern float flt_1_0;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_664ea4;
 extern int g_772e64;

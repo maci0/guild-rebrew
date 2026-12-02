@@ -37,10 +37,16 @@ void __cdecl d2_ShowModalMessageBox(int a1, int a2);
 #define ADDR_6A96D8 0x65387c
 #define ADDR_7F4E28 0x79cec8
 #define ADDR_85A228 0x8022c8
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_14B556C 0x145a4cc
 #else
 #define ADDR_6A96D8 0x6a96d8
 #define ADDR_7F4E28 0x7f4e28
 #define ADDR_85A228 0x85a228
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_14B556C 0x14b556c
 #endif
 /* ADDRESS: GOLDTL 0x0058fbd0 */
 /* ADDRESS: GOLDDE 0x00575890 */
@@ -79,30 +85,28 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 
 				i = 0;
 				p = (char*) ADDR_7F4E28;
+				h = 0;
 				do {
 					if (*(char*) p != 0) {
-						goto found;
+						h = (char*) (ADDR_7F4CA0 + i * 0x21c);
+						break;
 					}
 					p += 0x21c;
 					i++;
 				} while ((int) p < ADDR_85A228);
-				goto nofree;
-found:
-				h = (char*) (0x7f4ca0 + i * 0x21c);
-				if (h != 0) {
+				if (h == 0) {
+					d2_ShowModalMessageBox(*(int*) ADDR_14B556C, 0);
+				} else {
 					memset(&m, 0, sizeof(m));
 					m.b4 = 0x8a;
 					m.b36 = 1;
-					m.f8 = *(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + 0x7f4ca4);
+					m.f8 = *(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + ADDR_7F4CA4);
 					m.fc = *(int*) (gebaeude + 1);
 					m.stamp = gm_GameTime;
 					m.f58 = *(int*) (h + 4);
 					m.f38 = *(int*) (h + 4);
 					cm_SendCopyEntityData(&m);
 					d2_DialogCloseRequested = 1;
-				} else {
-nofree:
-					d2_ShowModalMessageBox(*(int*) 0x14b556c, 0);
 				}
 			} else if (sel == id2) {
 				d2_DialogCloseRequested = one;

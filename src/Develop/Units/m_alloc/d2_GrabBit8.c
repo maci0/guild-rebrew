@@ -1,7 +1,22 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+#if defined(REBREW_GOLD)
+#define SHP_KEY_RGB (*(RGB_COLOR*) 0x6f0454)
+#define SHP_PALETTE ((char*) 0xf8a120)
+#define SHP_MARKER_A_ADDR 0x5fed54
+#define SHP_MARKER_B_ADDR 0x5fed58
+#define SHP_TAG_TMP_ADDR 0x5fee1c
+#define SHP_TAG_OUT_ADDR 0x5fedb0
+#else
 extern RGB_COLOR g_100f1a0;
 extern char g_100eb80[];
+#define SHP_KEY_RGB g_100f1a0
+#define SHP_PALETTE g_100eb80
+#define SHP_MARKER_A_ADDR 0x67d95c
+#define SHP_MARKER_B_ADDR 0x67d960
+#define SHP_TAG_TMP_ADDR 0x67d9dc
+#define SHP_TAG_OUT_ADDR 0x67d970
+#endif
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 void __cdecl m_FreeTracked(void*);
@@ -10,6 +25,7 @@ void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
 /* Lay out one text block: scan the 8-bit glyph rows for the used bounds,
    replace the two row markers with blanks, pack the glyph runs into the
    block and return a right-sized copy. */
+/* ADDRESS: GOLD 0x0047ad30 */
 /* ADDRESS: GOLDTL 0x00478400 */
 unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
                                    unsigned int height, int a4, char a5, int stride)
@@ -47,7 +63,7 @@ unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
     v24 = 0;
     v26 = height;
     v28 = 0;
-    v7 = (unsigned int*) m_alloc((width * 8 + 4) * height + 0x32, (char*) 0x67d9dc);
+    v7 = (unsigned int*) m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
     if ((int) v19 > 0) {
         v13 = a1 * stride + a0 + a4;
         do {
@@ -104,12 +120,12 @@ bounds_done:
             if ((int) width > 0) {
                 do {
                     v9 = (unsigned int) *(unsigned char*) (v13 + a4) * 4;
-                    if ((unsigned char) g_100eb80[v9 + 0] ==
-                            g_100f1a0.r &&
-                        (unsigned char) g_100eb80[v9 + 1] ==
-                            g_100f1a0.g &&
-                        (unsigned char) g_100eb80[v9 + 2] ==
-                            g_100f1a0.b) {
+                    if ((unsigned char) SHP_PALETTE[v9 + 0] ==
+                            SHP_KEY_RGB.r &&
+                        (unsigned char) SHP_PALETTE[v9 + 1] ==
+                            SHP_KEY_RGB.g &&
+                        (unsigned char) SHP_PALETTE[v9 + 2] ==
+                            SHP_KEY_RGB.b) {
                         *(char*) (v13 + a4) = 0;
                     }
                     v19 -= 1;
@@ -128,21 +144,21 @@ bounds_done:
             if ((int) width > 0) {
                 do {
                     v9 = (unsigned int) *(unsigned char*) (v13 + v18) * 4;
-                    if ((unsigned char) g_100eb80[v9 + 0] ==
-                            *(unsigned char*) 0x67d960) {
-                        key_gb = *(unsigned short*)0x67d961;
-                        if ((unsigned char)g_100eb80[v9 + 1] == (unsigned char)key_gb &&
-                            (unsigned char)g_100eb80[v9 + 2] == (unsigned char)(key_gb >> 8)) {
+                    if ((unsigned char) SHP_PALETTE[v9 + 0] ==
+                            *(unsigned char*) SHP_MARKER_B_ADDR) {
+                        key_gb = *(unsigned short*) (SHP_MARKER_B_ADDR + 1);
+                        if ((unsigned char)SHP_PALETTE[v9 + 1] == (unsigned char)key_gb &&
+                            (unsigned char)SHP_PALETTE[v9 + 2] == (unsigned char)(key_gb >> 8)) {
                             *(char*) (v13 + v18) = 0;
                             v16 = v18;
                             v26 = v19;
                         }
                     }
-                    if ((unsigned char) g_100eb80[v9 + 0] ==
-                            *(unsigned char*) 0x67d95c) {
-                        key_gb = *(unsigned short*)0x67d95d;
-                        if ((unsigned char)g_100eb80[v9 + 1] == (unsigned char)key_gb &&
-                            (unsigned char)g_100eb80[v9 + 2] == (unsigned char)(key_gb >> 8)) {
+                    if ((unsigned char) SHP_PALETTE[v9 + 0] ==
+                            *(unsigned char*) SHP_MARKER_A_ADDR) {
+                        key_gb = *(unsigned short*) (SHP_MARKER_A_ADDR + 1);
+                        if ((unsigned char)SHP_PALETTE[v9 + 1] == (unsigned char)key_gb &&
+                            (unsigned char)SHP_PALETTE[v9 + 2] == (unsigned char)(key_gb >> 8)) {
                             *(char*) (v13 + v18) = 0;
                             v24 = v19;
                             v25 = v18;
@@ -219,7 +235,7 @@ bounds_done:
     shp_WriteFrameOffsets(v17, (char*) v7);
     *(char*) ((char*) v7 + 0xd) = a5;
     *(int*) ((char*) v7 + 0x26) = v28;
-    v11 = (unsigned int*) m_alloc(*v7, (char*) 0x67d970);
+    v11 = (unsigned int*) m_alloc(*v7, (char*) SHP_TAG_OUT_ADDR);
     memcpy(v11, v7, *v7);
     m_FreeTracked(v7);
     return v11;

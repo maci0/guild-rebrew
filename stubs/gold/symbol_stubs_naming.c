@@ -13,9 +13,7 @@
 /* Function stubs */
 
 
-void __cdecl d2_OpenEntityStatusPopup(int a, void* b)
-{
-}
+
 
 void __cdecl d3_BindEntitySceneObject(void* a, void* b, int c)
 {

@@ -13,6 +13,24 @@ extern double dbl_4_0;
 
 int __cdecl d3_FindTextureVariant(int, int);
 
+#if defined(REBREW_GOLD)
+char* __cdecl d3_FindTextureFrame(int, char);
+#define d3_TextureBank (*(int*)0xfb9074)
+#define g_662ea8 ((unsigned int*)0x5ebc60)
+#define g_662cd0 (*(double*)0x5ebb08)
+#define g_662cc0 (*(double*)0x5ebaf8)
+#define g_662cb0 (*(double*)0x5ebae8)
+#define d3_FindTextureVariant(index, frame) ((int)d3_FindTextureFrame((index), (char)(frame)))
+#define FLOOR_TEXTURE_FRAME_COUNT 0x70
+#define FLOOR_TEXTURE_FRAME_RATE 0x72
+#define FLOOR_TEXTURE_RECORD_SIZE 0x80
+#else
+#define FLOOR_TEXTURE_FRAME_COUNT 0x5c
+#define FLOOR_TEXTURE_FRAME_RATE 0x5e
+#define FLOOR_TEXTURE_RECORD_SIZE 0x70
+#endif
+
+/* ADDRESS: GOLD 0x00442ed0 */
 /* ADDRESS: GOLDTL 0x00440670 */
 /* ADDRESS: GOLDDE 0x00439030 */
 void __cdecl d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char* matList)
@@ -32,10 +50,10 @@ void __cdecl d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int cou
 	do {
 		e = *(char**) matList;
 		if (e != 0) {
-			if (*(unsigned char*) (e + 0x5c) > 0 && (*(unsigned char*) (e + 0x5e) & 0xf) > 0) {
+			if (*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_COUNT) > 0 && (*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_RATE) & 0xf) > 0) {
 				*(int*) (matList + 4) = d3_FindTextureVariant(
-				    (int) (e - (char*) d3_TextureBank) / 0x70,
-				    (time / g_662ea8[*(unsigned char*) (e + 0x5e) & 0xf]) % *(unsigned char*) (e + 0x5c));
+				    (int) (e - (char*) d3_TextureBank) / FLOOR_TEXTURE_RECORD_SIZE,
+				    (time / g_662ea8[*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_RATE) & 0xf]) % *(unsigned char*) (e + FLOOR_TEXTURE_FRAME_COUNT));
 			}
 		}
 		elapsed = time - *(unsigned int*) (matList + 0x150);

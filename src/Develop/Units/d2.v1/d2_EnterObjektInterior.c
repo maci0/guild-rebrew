@@ -1,7 +1,15 @@
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define OBJEKT_SCENE_DIRTY_FLAGS (0xfd7f75)
+#elif defined(REBREW_GOLDDE)
 #define OBJEKT_SCENE_DIRTY_FLAGS (0xfe8595)
 #else
 #define OBJEKT_SCENE_DIRTY_FLAGS (0x1043695)
+#endif
+
+#if defined(REBREW_GOLD)
+#define OBJEKT_SCENE_STRIDE 0x3e0
+#else
+#define OBJEKT_SCENE_STRIDE 0x3dc
 #endif
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -61,7 +69,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	sv_ClearObjectSelection();
 	v1 = *(char*) (*(unsigned short*) message + (unsigned long)&init_SceneContextIndices);
 	if (v1 != (char) 0xfe) {
-		if (v1 == (char) 0xff || *(char*) ((int) v1 * 0x3dc + OBJEKT_SCENE_DIRTY_FLAGS) != 0) {
+		if (v1 == (char) 0xff || *(char*) ((int) v1 * OBJEKT_SCENE_STRIDE + OBJEKT_SCENE_DIRTY_FLAGS) != 0) {
 			d2_SuppressOverlay = 1;
 			init_LoadObjektScene(*(unsigned short*) message);
 			d2_SuppressOverlay = 0;

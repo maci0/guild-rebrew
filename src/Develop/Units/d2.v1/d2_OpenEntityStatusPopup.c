@@ -18,9 +18,15 @@ void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 float __cdecl gm_GetEntityHealthRatio(char*);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 
+typedef struct {
+	char pad[0x188];
+	char active;
+	char tail[0x93];
+} Ent21c;
+
 /* ADDRESS: GOLDTL 0x004cfab0 */
 /* ADDRESS: GOLDDE 0x004bcf90 */
-void __cdecl d2_OpenEntityStatusPopup(int owner, int targetEntity)
+void __cdecl d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
 {
 	int rect[4];
 	int w;
@@ -29,7 +35,7 @@ void __cdecl d2_OpenEntityStatusPopup(int owner, int targetEntity)
 	int y0;
 	int slot;
 
-	if (!d3_GetObjectScreenRect(*(int*) (*(int*) (targetEntity + 0x184) + 0x34), rect)) {
+	if (!d3_GetObjectScreenRect(*(int*) (*(int*) ((int) targetEntity + 0x184) + 0x34), rect)) {
 		return;
 	}
 	x0 = rect[0] - 0x10;
@@ -44,7 +50,7 @@ void __cdecl d2_OpenEntityStatusPopup(int owner, int targetEntity)
 			int scaledValue;
 			int rectValue;
 
-			gm_FindOrCreateEntitySlot(owner, targetEntity);
+			gm_FindOrCreateEntitySlot(owner, (int) targetEntity);
 			g_9ba2e0[slot] = d2_CreateWindow(x0, y0, w, h, 0x10);
 			d2_AddElementToWindow(0, 0, 0x7b0, d2_CurrentWindowId);
 			d2_AddElementToWindow(w - 0x18, 0, 0x7b1, d2_CurrentWindowId);

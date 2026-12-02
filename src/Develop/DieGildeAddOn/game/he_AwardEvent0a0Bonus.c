@@ -20,14 +20,13 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	int bonus;
 	float radius;
 	unsigned int level;
-	int base;
 	int kind;
 	int count;
 	int found;
+	int total;
 	unsigned short* ent;
 	char* p;
 
-	found = 0;
 	gm_ResolveEntityById(&handle, 0, 0, *(int*) (action + 0x10));
 	if (handle == 0) {
 		return;
@@ -38,50 +37,53 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	}
 	kind = gm_GetBuildingBonusTier(handle);
 	if (kind == 3) {
+		int base;
+		int bonusMod;
 		level = *(int*) (action + 0xac);
 		base = 0;
-		bonus = 0;
+		bonusMod = 0;
 		if (level < 4) {
 			base = 0x14;
-			bonus = -0xf;
+			bonusMod = -0xf;
 		}
 		else if (level < 7) {
 			base = 0xa;
-			bonus = -5;
+			bonusMod = -5;
 		}
-		bonus += 0x19;
+		bonus = bonusMod + 0x19;
 		radius = (float) base + 40.0f;
-		count = gm_RandomMod(0x18) + 0xf;
+		count = (gm_RandomMod(0x18) + 0xf) * 32;
 	}
 	else if (kind == 2) {
+		int base;
+		int bonusMod;
 		level = *(int*) (action + 0xac);
 		base = 0;
-		bonus = 0;
+		bonusMod = 0;
 		if (level < 4) {
 			base = 0xa;
-			bonus = -5;
+			bonusMod = -5;
 		}
-		bonus += 0xf;
 		radius = (float) base + 50.0f;
-		count = gm_RandomMod(0x10) + 0xc;
+		bonus = bonusMod + 0xf;
+		count = (gm_RandomMod(0x10) + 0xc) * 32;
 	}
 	else {
 		radius = 70.0f;
 		bonus = 0xa;
-		count = gm_RandomMod(8) + 0xa;
+		count = (gm_RandomMod(8) + 0xa) * 32;
 	}
-	count <<= 5;
+	found = 0;
 	for (p = gm_EntitySlotTable; (int) p < (int) (gm_EntitySlotTable + 0x65400); p += 0x21c) {
 		if (*(unsigned short*) p != 0xffff && p != (char*) ent
-			&& *(unsigned char*) (p + 2) < 0xa) {
-			if (radius < gm_CalcEntityFavor(*ent, *(unsigned short*) p, 1)) {
-				found++;
-			}
+			&& *(unsigned char*) (p + 2) < 0xa
+			&& radius < gm_CalcEntityFavor(*ent, *(unsigned short*) p, 1)) {
+			found++;
 		}
 	}
 	found += bonus;
-	bonus = found * count;
-	io_FormatTextBuffer(buf, 0x41fa, handle, found, bonus);
+	total = found * count;
+	io_FormatTextBuffer(buf, 0x41fa, handle, found, total);
 	he_PostEntityMessage(*(int*) (ent + 2), -1, buf, 1, 0x5fa, 0);
-	cm_RequestTransferCurrencyNoKill(*(int*) (ent + 2), -1, gm_ActiveTownIndex, bonus);
+	cm_RequestTransferCurrencyNoKill(*(int*) (ent + 2), -1, gm_ActiveTownIndex, total);
 }

@@ -6,10 +6,24 @@ void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
 int __cdecl d2_CompareRgb(char*, char*);
 void __cdecl d2_WritePixelRgb(char*, char, char, char);
 
-/* Lay out one wide-glyph text block: scan the three-byte glyph cells for the
+#if defined(REBREW_GOLD)
+#define SHP_KEY_RGB_ADDR 0x6f0454
+#define SHP_MARKER_A_ADDR 0x5fed54
+#define SHP_MARKER_B_ADDR 0x5fed58
+#define SHP_TAG_OUT_ADDR 0x5fedb0
+#define SHP_TAG_TMP_ADDR 0x5fedc4
+#else
+#define SHP_KEY_RGB_ADDR 0x100f1a0
+#define SHP_MARKER_A_ADDR 0x67d95c
+#define SHP_MARKER_B_ADDR 0x67d960
+#define SHP_TAG_OUT_ADDR 0x67d970
+#define SHP_TAG_TMP_ADDR 0x67d984
+#endif
+
 /* Lay out one wide-glyph text block: scan the three-byte glyph cells for the
    used bounds, blank the two row markers, pack each glyph run into the block
    and return a right-sized copy. */
+/* ADDRESS: GOLD 0x00479f30 */
 /* ADDRESS: GOLDTL 0x00477590 */
 unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width,
                                    unsigned int height, int pixels, char a5, int rowStride)
@@ -39,20 +53,20 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     maxy = 0;
     miny = height;
     total = 0;
-    buf = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) 0x67d984);
+    buf = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
     for (y = 0; y < (int) height; y++) {
         stride = pixels + ((originY + y) * rowStride + originX) * 3;
         for (x = 0; x < (int) width; x++, stride += 3) {
-            if (d2_CompareRgb((char*) stride, (char*) 0x100f1a0) && x > (int) (unsigned short) maxx) {
+            if (d2_CompareRgb((char*) stride, (char*) SHP_KEY_RGB_ADDR) && x > (int) (unsigned short) maxx) {
                 maxx = x;
             }
-            if (d2_CompareRgb((char*) stride, (char*) 0x100f1a0) && x < (int) (unsigned short) minx) {
+            if (d2_CompareRgb((char*) stride, (char*) SHP_KEY_RGB_ADDR) && x < (int) (unsigned short) minx) {
                 minx = x;
             }
-            if (d2_CompareRgb((char*) stride, (char*) 0x100f1a0) && y > (int) (unsigned short) maxy) {
+            if (d2_CompareRgb((char*) stride, (char*) SHP_KEY_RGB_ADDR) && y > (int) (unsigned short) maxy) {
                 maxy = y;
             }
-            if (d2_CompareRgb((char*) stride, (char*) 0x100f1a0) && y < (int) (unsigned short) miny) {
+            if (d2_CompareRgb((char*) stride, (char*) SHP_KEY_RGB_ADDR) && y < (int) (unsigned short) miny) {
                 miny = y;
             }
         }
@@ -71,17 +85,17 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     *(unsigned short*) ((char*) buf + 0x10) = (unsigned short) miny;
     *(unsigned short*) ((char*) buf + 0x12) = (unsigned short) (maxx + 1);
     *(unsigned short*) ((char*) buf + 0x14) = (unsigned short) (maxy + 1);
-    if (d2_CompareRgb((char*) 0x67d95c, ref)) {
+    if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, ref)) {
         for (y = 0; y < (int) height; y++) {
             for (x = 0; x < (int) width; x++) {
                 stride = pixels + (((originY + y) * rowStride + originX) + x) * 3;
-                if (d2_CompareRgb((char*) 0x67d960, ref) && !d2_CompareRgb((char*) stride, (char*) 0x67d960)) {
-                    d2_WritePixelRgb((char*) stride, *(char*) 0x100f1a0, *(char*) 0x100f1a1, *(char*) 0x100f1a2);
+                if (d2_CompareRgb((char*) SHP_MARKER_B_ADDR, ref) && !d2_CompareRgb((char*) stride, (char*) SHP_MARKER_B_ADDR)) {
+                    d2_WritePixelRgb((char*) stride, *(char*) SHP_KEY_RGB_ADDR, *(char*) (SHP_KEY_RGB_ADDR + 1), *(char*) (SHP_KEY_RGB_ADDR + 2));
                     minx = x;
                     miny = y;
                 }
-                if (!d2_CompareRgb((char*) stride, (char*) 0x67d95c)) {
-                    d2_WritePixelRgb((char*) stride, *(char*) 0x100f1a0, *(char*) 0x100f1a1, *(char*) 0x100f1a2);
+                if (!d2_CompareRgb((char*) stride, (char*) SHP_MARKER_A_ADDR)) {
+                    d2_WritePixelRgb((char*) stride, *(char*) SHP_KEY_RGB_ADDR, *(char*) (SHP_KEY_RGB_ADDR + 1), *(char*) (SHP_KEY_RGB_ADDR + 2));
                     maxx = x;
                     maxy = y;
                 }
@@ -103,14 +117,14 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
             run[0] = 0;
             run[1] = 0;
             for (; x < (int) *(unsigned short*) ((char*) buf + 6); x++) {
-                if (d2_CompareRgb((char*) (pixels + (x + (originY + r) * rowStride + originX) * 3), (char*) 0x100f1a0)) {
+                if (d2_CompareRgb((char*) (pixels + (x + (originY + r) * rowStride + originX) * 3), (char*) SHP_KEY_RGB_ADDR)) {
                     break;
                 }
                 run[0]++;
             }
             run[0] *= 3;
             for (; run[1] + x < *(unsigned short*) ((char*) buf + 6); run[1]++) {
-                if (!d2_CompareRgb((char*) (pixels + (run[1] + (originY + r) * rowStride + x + originX) * 3), (char*) 0x100f1a0)) {
+                if (!d2_CompareRgb((char*) (pixels + (run[1] + (originY + r) * rowStride + x + originX) * 3), (char*) SHP_KEY_RGB_ADDR)) {
                     break;
                 }
             }
@@ -128,7 +142,7 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     shp_WriteFrameOffsets(tbl, (char*) buf);
     *((char*) buf + 0xd) = a5;
     *(int*) ((char*) buf + 0x26) = total;
-    out = (unsigned int*) m_alloc(buf[0], (char*) 0x67d970);
+    out = (unsigned int*) m_alloc(buf[0], (char*) SHP_TAG_OUT_ADDR);
     memcpy(out, buf, buf[0]);
     m_FreeTracked(buf);
     return out;

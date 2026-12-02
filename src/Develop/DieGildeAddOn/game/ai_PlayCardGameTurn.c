@@ -31,9 +31,7 @@ void __cdecl ai_PlayCardGameTurn(void)
 	best_row2 = 0;
 	best_col = 0;
 	move = -1;
-	k = 1;
-	off = 0x34;
-	do {
+	for (k = 1; k < 3; k++) {
 		i = 0;
 		max_row = 0;
 		pairs = 0;
@@ -68,8 +66,8 @@ void __cdecl ai_PlayCardGameTurn(void)
 			}
 			cnt[j] = count;
 		}
-		seat = (char*) (off + (int) g_1007cd4 + 4);
-		switch (*(int*) (off + (int) g_1007cd4 + 0x30)) {
+		seat = g_1007cd4 + 4 + k * 0x34;
+		switch (*(int*) (seat + 0x2c)) {
 		case 0:
 			move = gm_RandomMod(3) & 0xffff;
 			break;
@@ -117,7 +115,5 @@ void __cdecl ai_PlayCardGameTurn(void)
 		if (move >= 0) {
 			gm_ReplaceCardSlot(seat, move);
 		}
-		off += 0x34;
-		k++;
-	} while (off < 0x9c);
+	}
 }

@@ -26,6 +26,15 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 #include "Develop/Units/d2.v1/d2_win.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x14];
+	char pad14[0x28 - 0x14];
+	char pad28[0x280 - 0x28];
+	char pad280[0x290 - 0x280];
+	char pad290[0x3cc - 0x290];
+} D2_WIN;
+#endif
 
 
 
@@ -55,6 +64,19 @@ char** __cdecl gm_GetEquippedCombatGear(char* x);
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
 void __cdecl d2_SetElementScale(int id, int a2);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x18];
+	int width;
+	char pad1c[0x3c];
+	int value_058;
+	char pad5c[0x10];
+	int value_06c;
+	char pad70[0x14];
+	int font;
+	char pad88[0x2f4 - 0x88];
+} D2_CONTROL_TL;
+#endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
 void __cdecl d2_UpdateCombatUnitHud(void);

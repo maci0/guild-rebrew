@@ -1,12 +1,24 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
 
-extern RGB_COLOR g_100f1a0;
-
 char* __cdecl m_alloc(unsigned int size, char* file);
+#if defined(REBREW_GOLD)
+unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+#define SHP_KEY_RGB (*(RGB_COLOR*) 0x6f0454)
+#define SHP_PACK_RGB d3_PackSurfaceRgb
+#define SHP_TAG_TMP_ADDR 0x5fee00
+#define SHP_TAG_OUT_ADDR 0x5fedb0
+#else
+extern RGB_COLOR g_100f1a0;
 short __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+#define SHP_KEY_RGB g_100f1a0
+#define SHP_PACK_RGB d2_PackColorForPixelFormat
+#define SHP_TAG_TMP_ADDR 0x67d9c0
+#define SHP_TAG_OUT_ADDR 0x67d970
+#endif
 void __cdecl m_FreeTracked(void* p);
 
+/* ADDRESS: GOLD 0x0047ab20 */
 /* ADDRESS: GOLDTL 0x004781e0 */
 unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
 {
@@ -30,7 +42,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 	y0 = 0;
 	y1 = (unsigned short) height;
 	x1 = (unsigned short) width;
-	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, (char*) 0x67d9c0);
+	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	i = 0;
 	if (height > 0) {
 		p = (unsigned short*) (srcBuf + (y * srcPitch + x) * 2);
@@ -80,7 +92,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 	*(unsigned short*) (shapeBuf + 0x1a) = x0;
 	*(unsigned short*) (shapeBuf + 0x1c) = y0;
 	*(unsigned int*) shapeBuf = 0x32;
-	d2_PackColorForPixelFormat(g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+	SHP_PACK_RGB(SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 	dst = shapeBuf + *(unsigned int*) shapeBuf;
 	i = 0;
 	if (*(unsigned short*) (shapeBuf + 0xa) > 0) {
@@ -100,7 +112,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 	*(unsigned int*) (shapeBuf + 0x2a) = 0;
 	*(char*) (shapeBuf + 0xd) = flags;
 	*(unsigned int*) (shapeBuf + 0x26) = 0xffffffff;
-	result = (unsigned int*) m_alloc(*(unsigned int*) shapeBuf, (char*) 0x67d970);
+	result = (unsigned int*) m_alloc(*(unsigned int*) shapeBuf, (char*) SHP_TAG_OUT_ADDR);
 	totalBytes = *(unsigned int*) shapeBuf;
 	memcpy(result, shapeBuf, totalBytes);
 	m_FreeTracked(shapeBuf);

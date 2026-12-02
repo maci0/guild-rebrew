@@ -9,6 +9,12 @@ typedef struct
 int __cdecl d2_FindLinkedRecordIndex(void* a, int b);
 void __cdecl fcn_00466330(int idx, int v);
 
+#if defined(REBREW_GOLD)
+#define D2_CTRL_STRIDE 187
+#else
+#define D2_CTRL_STRIDE 189
+#endif
+
 /* ADDRESS: GOLDTL 0x004bfbc0 */
 /* ADDRESS: GOLDDE 0x004ad740 */
 void __cdecl d2_UpdateRoutePointImage(F4bRec* r)
@@ -22,6 +28,6 @@ void __cdecl d2_UpdateRoutePointImage(F4bRec* r)
 	idx = r->f0;
 	v = v0 + 0x7bb;
 	tbl = (int*) *(int*) &d2_Controls;
-	if (tbl[idx * 189 + 2] != v)
+	if (tbl[idx * D2_CTRL_STRIDE + 2] != v)
 		fcn_00466330(idx, v);
 }

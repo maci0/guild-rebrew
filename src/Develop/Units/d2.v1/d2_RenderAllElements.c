@@ -13,6 +13,38 @@ typedef struct
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern short g_00fb9070;
+extern short g_00fb9072;
+extern int tp_d2_SelectedControl;
+extern int d2_CurrentElementId;
+
+void __cdecl d2_UpdateAnimations(void);
+void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
+void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
+int __cdecl d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
+int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
+int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
+int __cdecl d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
+void* __cdecl d2_GetResourceData(int idx);
+int __cdecl d2_GetResourceBankEntry(int obj, unsigned int idx);
+int __cdecl d2_FindResourceByName(const char* name);
+void __cdecl d2_DrawFieldSliderPopup(char* f, int surf);
+void __cdecl d2_DrawElementTooltip(char* e);
+int __cdecl d2_SetCurrentFont(int font);
+void __cdecl d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
+int __cdecl d2_RenderWrappedText();
+void __cdecl d2_AddDirtyRect();
+void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e);
+void __cdecl d2_DrawValueGauge(int a0, int a1);
+void __cdecl d2_DrawTextButton(int a0, int a1);
+void __cdecl d2_DrawField(int idx, int surf);
+void __cdecl d2_DrawWindow(int a0, int a1);
+void __cdecl d2_DrawBitmapElement(int idx, int surf);
+void __cdecl d2_DrawAnimSlotFrame(int slot, int dst);
+int __cdecl d2_QueryElementResourceSize(int id, int* out, int* out2);
+void __cdecl d2_StepFadeOverlay(void* s);
+#else
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern unsigned g_1052be4;
@@ -55,11 +87,304 @@ void __cdecl d2_DrawWindow(int a0, int a1);
 void __cdecl d2_DrawBitmapElement(int idx, int surf);
 void __cdecl d2_DrawAnimationSlot(int i, int tex);
 void __cdecl d2_GetElementResourceSize(int a, int* w, int* h);
+#endif
 
+/* ADDRESS: GOLD 0x0046d3c0 */
 /* ADDRESS: GOLDTL 0x0046a110 */
 /* ADDRESS: GOLDDE 0x0045d900 */
 void __cdecl d2_RenderAllElements(int clearAll)
 {
+#if defined(REBREW_GOLD)
+	char buf[40];
+	char* ent;
+	char* child;
+	char* e2;
+	char* font;
+	int i;
+	int dx;
+	int dy;
+	int left;
+	int right;
+	int top;
+	int bottom;
+	int bx;
+	int by;
+	int t;
+	int flags;
+	int v;
+	int y2;
+	int w2;
+	int h2;
+	int surf;
+	float f;
+	char* bank;
+	char* entry;
+
+	(void) clearAll;
+	i = 0;
+	*(int*) 0x6ed9b8 = 0;
+	*(int*) 0x6ed9bc = 0;
+	d2_UpdateAnimations();
+	if (!**(char***) 0x6ed964)
+		goto done_loop;
+	while (1) {
+		if (i >= 0x2fe)
+			goto done_loop;
+		ent = (*(char***) 0x6ed964)[i];
+		dx = *(short*) (ent + 0x10);
+		dy = *(short*) (ent + 0x12);
+		if ((!*(int*) (ent + 0x40) || !*(int*) (*(char**) (ent + 0x40) + 0x198))
+		    && *(int*) (ent + 4) && !*(int*) (ent + 0x38)) {
+			left = *(short*) (ent + 0x1e);
+			right = *(short*) (ent + 0x20);
+			top = *(short*) (ent + 0x22);
+			bottom = *(short*) (ent + 0x24);
+			child = *(char**) (ent + 0x30);
+			while (child) {
+				bx = 0;
+				by = 0;
+				if ((*(unsigned char*) (child + 0x0c) & 4) && !*(char*) (ent + 0x6e)) {
+					bank = (char*) d2_GetResourceData(*(int*) (child + 0x278));
+					entry = (char*) d2_GetResourceBankEntry((int) bank, 4);
+					by = *(unsigned short*) (entry + 0x0a);
+					entry = (char*) d2_GetResourceBankEntry((int) bank, 6);
+					bx = *(unsigned short*) (entry + 0x06);
+				}
+				e2 = (char*) g_00f8f080 + *(int*) (child + 0x26c) * 0x2ec;
+				if (left <= *(short*) (e2 + 0x1e) + bx)
+					left = *(short*) (e2 + 0x1e) + bx;
+				if (right >= *(short*) (e2 + 0x20) - bx)
+					right = *(short*) (e2 + 0x20) - bx;
+				if (top <= *(short*) (e2 + 0x22) + by)
+					top = *(short*) (e2 + 0x22) + by;
+				if (bottom >= *(short*) (e2 + 0x24) - by)
+					bottom = *(short*) (e2 + 0x24) - by;
+				child = *(char**) (e2 + 0x30);
+			}
+			if (*(int*) 0x6ed9bc && (*(int*) (ent + 0x30) != *(int*) 0x6ed9b8 || !*(int*) (*(char**) 0x6ed9bc + 0x30))) {
+				d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+				d2_DrawElementTooltip(*(char**) 0x6ed9bc);
+				*(int*) 0x6ed9b8 = *(int*) (ent + 0x30);
+				*(int*) 0x6ed9bc = 0;
+			}
+			d2_SetClipRect(left, top, right, bottom);
+			surf = *(int*) 0x6ed924;
+			switch (*(int*) (ent + 0x18)) {
+			case 1:
+				if (*(int*) (ent + 0x1d4) != -1) {
+					font = (char*) d2_GetResourceData(*(int*) (ent + 0x1d4));
+					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
+					                  surf, font, *(unsigned char*) 0x6ed98c);
+				}
+				if (*(int*) (ent + 0x1c0) & 2) {
+					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || !*(int*) (ent + 0x28)) {
+						if (!*(int*) (ent + 0x3c)) {
+							if (*(int*) (ent + 0x1c0) & 1)
+								*(int*) (ent + 0x2c) = 1;
+						}
+						else if (*(int*) (ent + 0x1c0) & 1)
+							*(int*) (ent + 0x2c) = 0;
+					}
+					else if (*(int*) (ent + 0x1c0) & 1)
+						*(int*) (ent + 0x2c) = 0;
+				}
+				v = *(int*) (ent + 0x70);
+				if (v != 0 && v != 1 && v != -1) {
+					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), 0, (char) v, *(int*) (ent + 0x2c) ? 1 : 0);
+				}
+				else {
+					if (!*(int*) (ent + 0x58))
+						d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), 0);
+					if (*(int*) (ent + 0x2c))
+						d2_DrawShapeFrameHighlighted(dx, dy, surf, *(char**) (ent + 0x0c), 0);
+					else if (*(int*) (ent + 0x58))
+						d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, *(void**) (ent + 0x0c), 0);
+					else if (*(int*) (ent + 0x50))
+						shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), 0);
+				}
+				break;
+			case 4:
+				d2_DrawAnimSlotFrame(*(int*) (ent + 0x78), surf);
+				break;
+			case 5:
+			case 8:
+				if (*(int*) (ent + 0x1d4) != -1) {
+					font = (char*) d2_GetResourceData(*(int*) (ent + 0x1d4));
+					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
+					                  surf, font, *(unsigned char*) 0x6ed98c);
+				}
+				if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec != ent && *(int*) (ent + 0x28)) {
+					if (*(int*) (ent + 0x1c0) & 1)
+						*(int*) (ent + 0x2c) = 0;
+				}
+				else if (*(int*) (ent + 0x1c0) & 1)
+					*(int*) (ent + 0x2c) = 1;
+				v = *(int*) (ent + 0x70);
+				if (v != 0 && v != 1 && v != -1) {
+					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78), (char) v, *(int*) (ent + 0x2c) ? 1 : 0);
+				}
+				else if (*(int*) (ent + 0x2c))
+					d2_DrawShapeFrameHighlighted(dx, dy, surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78));
+				else if (*(int*) (ent + 0x58))
+					d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
+				else if (*(int*) (ent + 0x50)) {
+					if (*(float*) (ent + 0x1e4) == 0.0f)
+						shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
+					else
+						d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78));
+				}
+				else
+					d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78));
+				if (*(float*) (ent + 0x1e4) != 0.0f) {
+					y2 = (int) ((1.0f - *(float*) (ent + 0x1e4)) * (float) *(short*) (ent + 0x16)) + dy;
+					if (bottom < y2)
+						y2 = bottom;
+					d2_SetClipRect(left, top, right, y2);
+					shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
+					d2_SetClipRect(left, top, right, bottom);
+					if (d2_CurrentElementId != *(int*) ent) {
+						f = *(float*) (ent + 0x1e4);
+						if (f > 0.99f)
+							f = 0.99f;
+						sprintf(buf, "%d%%", (int) (f * 100.0));
+						d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
+						d2_RenderWrappedText(dx, dy + *(short*) (ent + 0x16) - 0xf,
+						                     *(unsigned short*) (*(char**) (ent + 0x0c) + 6),
+						                     *(short*) (ent + 0x16), surf, buf, 0x28);
+					}
+				}
+				if (*(char*) (ent + 0x7c)) {
+					if (*(short*) (ent + 0x74))
+						d2_SetCurrentFont(*(short*) (ent + 0x74));
+					if (*(int*) (ent + 0x30))
+						d2_SetClipRect(left, top, right, bottom);
+					else
+						d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+					flags = 0;
+					if (*(int*) (ent + 0x2c))
+						flags = 2;
+					else if (*(int*) (ent + 0x50))
+						flags = 1;
+					if (*(int*) (ent + 0x5c))
+						flags |= 8;
+					if (*(int*) (ent + 0x60))
+						flags |= 0x10;
+					d2_QueryElementResourceSize(*(int*) ent, &w2, &h2);
+					if (*(int*) (ent + 0x1cc) != -1)
+						t = dx + *(int*) (ent + 0x1cc);
+					else
+						t = w2 + dx + 6;
+					if (*(int*) (ent + 0x1d0) != -1)
+						v = dy + *(int*) (ent + 0x1d0);
+					else
+						v = dy - 1;
+					d2_RenderWrappedText(t, v, *(short*) (ent + 0x14), *(short*) (ent + 0x16),
+					                     surf, ent + 0x7c, flags);
+				}
+				if (*(char*) (ent + 0xbc)) {
+					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl
+					    && !(*(int*) (ent + 0x1c0) & 0x40) && !*(int*) (ent + 0x3c)) {
+						*(int*) 0x6ed9bc = (int) ent;
+						*(int*) 0x6ed9b8 = *(int*) (ent + 0x30);
+					}
+				}
+				break;
+			case 9:
+				d2_DrawTextButton(*(int*) ent, surf);
+				break;
+			case 0x11:
+				if (*(short*) (ent + 0x1c) > 0) {
+					((void (__cdecl *)(int, int, int, int)) 0x541cb0)(dx, dy, surf, *(int*) (ent + 0x0c));
+				}
+				break;
+			case 0x40:
+				if (*(short*) (ent + 0x1c) <= 0)
+					break;
+				if (*(int*) (ent + 0x30)) {
+					child = *(char**) (ent + 0x30);
+					fcn_00479cc0(*(short*) (ent + 0x1e), *(short*) (ent + 0x22), *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
+				}
+				d2_DrawWindow(*(int*) (ent + 0x78), surf);
+				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
+				break;
+			case 0x41:
+				d2_DrawField(*(int*) (ent + 0x78), surf);
+				break;
+			case 0x43:
+				if (*(short*) (ent + 0x1c) <= 0 || *(int*) (ent + 0x68))
+					break;
+				if (*(int*) (ent + 0x1c0) & 2) {
+					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || *(int*) (ent + 0x28)) {
+						if (*(int*) (ent + 0x1c0) & 1)
+							*(int*) (ent + 0x2c) = 1;
+					}
+					else if (*(int*) (ent + 0x1c0) & 1)
+						*(int*) (ent + 0x2c) = 0;
+				}
+				if (*(short*) (ent + 0x1c) == 2)
+					*(short*) (ent + 0x1c) = 1;
+				d2_SetCurrentFont(*(short*) (ent + 0x74));
+				flags = 0;
+				if (*(int*) (ent + 0x2c))
+					flags = 2;
+				else if (*(int*) (ent + 0x50))
+					flags = 1;
+				if (*(int*) (ent + 0x5c))
+					flags |= 8;
+				if (*(int*) (ent + 0x60))
+					flags |= 0x10;
+				if (*(int*) (ent + 0x44))
+					flags |= 4;
+				if (*(int*) (ent + 0x1c0) & 0x80)
+					d2_SetTextColor(*(unsigned char*) (ent + 0x1e0), *(unsigned char*) (ent + 0x1e1), *(unsigned char*) (ent + 0x1e2));
+				d2_RenderWrappedText(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16),
+				                     surf, *(char**) (ent + 0x78), flags);
+				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				d2_SetCurrentFont(*(int*) 0x5fe73c);
+				break;
+			case 0x44:
+				d2_StepFadeOverlay(*(void**) (ent + 0x0c));
+				break;
+			case 0x45:
+				if (*(int*) (ent + 0x30)) {
+					child = *(char**) (ent + 0x30);
+					fcn_00479cc0(*(short*) (ent + 0x1e), *(short*) (ent + 0x22), *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
+				}
+				d2_DrawValueGauge(*(int*) ent, surf);
+				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
+				break;
+			case 0x47:
+				*(short*) (ent + 0x22) = (short) top;
+				*(short*) (ent + 0x24) = (short) bottom;
+				d2_DrawBitmapElement(*(int*) ent, surf);
+				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				break;
+			}
+		}
+		d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+		i++;
+		if (!(*(char***) 0x6ed964)[i])
+			break;
+	}
+done_loop:
+	if (*(int*) 0x6ed9bc) {
+		d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+		d2_DrawElementTooltip(*(char**) 0x6ed9bc);
+		*(int*) 0x6ed9b8 = 0;
+		*(int*) 0x6ed9bc = 0;
+	}
+	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0
+	    && *(int*) (tp_d2_SelectedControl + 0x12c) != -1
+	    && *(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18)
+	    && *(int*) 0x1467394)
+		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, *(int*) 0x6ed924);
+	d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName((char*) 0x5fe800));
+	*(int*) 0xf8f084 = 0x18;
+	(*(int*) 0x6ed940)++;
+#else
 	struct { D2_RENDER_CLIP_RECT screen; float uv[2]; } loc;
 	union { D2_RENDER_CLIP_RECT clip[2]; char buf[40]; } u;
 	char* ent;
@@ -366,4 +691,5 @@ label_46aadd:
 	d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName((char*) 0x67d474));
 	d2_FontHeight = 0x18;
 	g_77251c++;
+#endif
 }

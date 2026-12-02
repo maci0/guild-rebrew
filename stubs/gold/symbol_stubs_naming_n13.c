@@ -36,9 +36,7 @@ void __cdecl cut_UnloadSampleBank(int a)
 {
 }
 
-void __cdecl cut_UpdateCombatSelectionBox(char* a)
-{
-}
+
 
 
 
@@ -217,9 +215,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(int a, int b)
 	return 0;
 }
 
-void __cdecl d2_UpdateCombatUnitHud(void)
-{
-}
+
 
 
 

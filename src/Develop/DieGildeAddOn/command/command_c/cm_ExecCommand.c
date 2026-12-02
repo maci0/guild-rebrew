@@ -13,9 +13,15 @@ void __cdecl main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */
 #define ADDR_FB5760 0xf5d320
+#define CM_EXEC_EXIT_HANDLER 0x52a150
+#define CM_EXEC_LAST_REQUEST 0xa94edc
+#define CM_EXEC_DISPATCH_TABLE 0x635030
 #define ADDR_1005760 0xfad320
 #else
 #define ADDR_FB5760 0xfb5760
+#define CM_EXEC_EXIT_HANDLER 0x5438c0
+#define CM_EXEC_LAST_REQUEST 0xaed31c
+#define CM_EXEC_DISPATCH_TABLE 0x68a9e0
 #define ADDR_1005760 0x1005760
 #endif
 /* ADDRESS: GOLDTL 0x004c4b00 */
@@ -54,7 +60,7 @@ int __cdecl cm_ExecCommand(void)
 		} while ((int) p < ADDR_1005760);
 		if (!g_774954) {
 			g_774954 = 1;
-			main_ExitToFrameHandler(0x5438c0);
+			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);
 			node = cm_CommandQueueHead;
 		}
 	}
@@ -93,14 +99,14 @@ int __cdecl cm_ExecCommand(void)
 					if (*(int*) (node + 4) == -1) {
 						cell = 0;
 					} else {
-						lastreq = *(int*) 0xaed31c;
+						lastreq = *(int*) CM_EXEC_LAST_REQUEST;
 						cell = &cm_CommandStatusQueue[*(int*) (node + 4) & 0x7fff];
 						cell->f0 = 2;
 						cell->f1 = 0;
 						cell->f6 = 0;
 						seq = *(int*) (node + 8);
 						if (seq == lastreq + 1) {
-							*(int*) 0xaed31c = seq;
+							*(int*) CM_EXEC_LAST_REQUEST = seq;
 						} else if (seq == g_aecde0) {
 							sprintf(buf1,
 								"cm_ExecCommand(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
@@ -113,10 +119,10 @@ int __cdecl cm_ExecCommand(void)
 							sprintf(buf3,
 								"cm_ExecCommand(): Lost a Command, cmd->Count is %li, cm_LastRequCount is %li",
 								seq, lastreq);
-							*(int*) 0xaed31c = *(int*) (node + 8);
+							*(int*) CM_EXEC_LAST_REQUEST = *(int*) (node + 8);
 						}
 					}
-					(*(void (__cdecl**) (char*, char*)) ((int) (unsigned char) *node * 4 + 0x68a9e0))(node, (char*) cell);
+					(*(void (__cdecl**) (char*, char*)) ((int) (unsigned char) *node * 4 + CM_EXEC_DISPATCH_TABLE))(node, (char*) cell);
 				}
 			}
 			node = next;

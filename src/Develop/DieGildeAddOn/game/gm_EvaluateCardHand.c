@@ -1,42 +1,34 @@
+#include "Develop/client_types.h"
+
+extern Card_1007ce0 g_1007ce0[24];
+
 /* Pattern match of the 32-bit value against the static group tables. */
 /* ADDRESS: GOLDTL 0x004a8070 */
 /* ADDRESS: GOLDDE 0x004963c0 */
 int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int* out4)
 {
-	int next = 0;
-	int best = -1;
 	int groups2 = 0;
 	int groups1 = 0;
 	int max1 = 0;
 	int max2 = 0;
 	int best2 = 0;
+	int best = -1;
 	int second = -1;
 	int mode = 0;
+	int next = 0;
 	int counts2[4];
 	int counts1[6];
 	int first;
 	int i;
 	int n;
-	int* p;
-	int* q;
 
-	best = -1;
-	groups2 = 0;
-	groups1 = 0;
-	max1 = 0;
-	max2 = 0;
-	best2 = 0;
-	second = -1;
-	mode = 0;
-	p = (int*) 0x1007ce8;
-	for (first = 0; (int) p < 0x1007e68; first++) {
+	for (first = 0; first < 6; first++) {
 		n = 0;
 		for (i = 0; i < 4; i++) {
-			if (p[i * 4] == value) {
+			if (g_1007ce0[first * 4 + i].count == value) {
 				n++;
 			}
 		}
-		p += 0x10;
 		counts1[first] = n;
 		if (n > 1) {
 			groups2++;
@@ -50,16 +42,13 @@ int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int*
 		}
 	}
 	second = best;
-	best = 0;
-	p = (int*) 0x1007ce8;
-	for (first = 0; (int) p < 0x1007d28; first++) {
+	for (first = 0; first < 4; first++) {
 		n = 0;
 		for (i = 0; i < 6; i++) {
-			if (p[i * 0x10] == value) {
+			if (g_1007ce0[i * 4 + first].count == value) {
 				n++;
 			}
 		}
-		p += 4;
 		counts2[first] = n;
 		if (n > 1) {
 			groups1++;
@@ -70,69 +59,48 @@ int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int*
 		}
 	}
 	if (groups1 == 1 && max2 == 5) {
-		*out3 = best2;
 		mode = 6;
+		*out3 = best2;
 	}
 	if (groups2 == 0) {
 		if (counts1[0] != 0 && counts1[5] != 0) {
 			if (mode == 6) {
 				return mode;
 			}
-			return 0;
+		} else {
+			return (mode == 6) ? 8 : 4;
 		}
-		return (mode == 6) * 4 + 4;
-	}
-	if (groups2 == 1) {
-		if (max1 == 4) {
-			*out1 = next;
-			return 7;
-		}
-		if (max1 == 3) {
-			*out1 = next;
-			return 3;
-		}
-		if (max1 != 2) {
-			return 0;
-		}
+	} else if (groups2 == 1 && max1 == 4) {
 		*out1 = next;
-		i = 3;
-		p = (int*) (next * 0x40 + 0x1007d18);
-		do {
-			if (*p == value) {
+		return 7;
+	} else if (groups2 == 2 && max1 == 3) {
+		*out1 = next;
+		*out2 = second;
+		return 5;
+	} else if (groups2 == 1 && max1 == 3) {
+		*out1 = next;
+		return 3;
+	} else if (groups2 == 2 && max1 == 2) {
+		*out1 = next;
+		*out2 = second;
+		for (i = 3; i >= 0; i--) {
+			if (g_1007ce0[next * 4 + i].count == value) {
+				*out3 = i;
+			}
+			if (g_1007ce0[second * 4 + i].count == value) {
+				*out4 = i;
+			}
+		}
+		return 2;
+	} else if (groups2 == 1 && max1 == 2) {
+		*out1 = next;
+		for (i = 3; i >= 0; i--) {
+			if (g_1007ce0[next * 4 + i].count == value) {
 				*out3 = i;
 				return 1;
 			}
-			i--;
-			p -= 4;
-		} while (i >= 0);
+		}
 		return 1;
 	}
-	if (groups2 != 2) {
-		return 0;
-	}
-	if (max1 != 3) {
-		if (max1 != 2) {
-			return 0;
-		}
-		*out1 = next;
-		*out2 = second;
-		p = (int*) (second * 0x40 + 0x1007d18);
-		q = (int*) (next * 0x40 + 0x1007d18);
-		i = 3;
-		do {
-			if (*q == value) {
-				*out3 = i;
-			}
-			if (*p == value) {
-				*out4 = i;
-			}
-			i--;
-			p -= 4;
-			q -= 4;
-		} while (i >= 0);
-		return 2;
-	}
-	*out1 = next;
-	*out2 = second;
-	return 5;
+	return 0;
 }

@@ -15,6 +15,16 @@ typedef struct {
 extern GUI_ENTRY d2_CombatUnitCards[6];
 extern char d2_WindowElementIdView[];
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x08];
+	int value_008;
+	char pad0c[0x2c];
+	int value_038;
+	char pad3c[0x2f4 - 0x3c];
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+#endif
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern int d2_CurrentWindowId;

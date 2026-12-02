@@ -85,9 +85,7 @@ void __cdecl cut_SetRandSeed(int a)
 {
 }
 
-void __cdecl cut_SetupBattleArena(void* a)
-{
-}
+
 
 
 

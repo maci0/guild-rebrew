@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if !defined(REBREW_GOLD)
 extern double g_664088;
+#endif
 typedef struct Seg {
 	unsigned int offset;
 	unsigned int count;
@@ -24,10 +26,16 @@ typedef struct Surf16 {
 	unsigned short* bits;
 } Surf16;
 
+#if defined(REBREW_GOLD)
+void __cdecl d3_UnpackSurfaceRgb(int, unsigned char*, unsigned char*, unsigned char*);
+unsigned int __cdecl d3_PackSurfaceRgb(unsigned int, unsigned int, unsigned int);
+#else
 void __cdecl gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 short __cdecl d2_PackColorForPixelFormat(int, int, int);
+#endif
 
 
+/* ADDRESS: GOLD 0x0047b8f0 */
 /* ADDRESS: GOLDTL 0x00478d50 */
 void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 {
@@ -53,9 +61,15 @@ void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 			px = (unsigned short*) (seg + 1);
 			p += seg->offset >> 1;
 			for (k = 0; k < seg->count; k++) {
+#if defined(REBREW_GOLD)
+				d3_UnpackSurfaceRgb(*px, &cb, &cg, &cr);
+				v = (int) (((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f);
+				*p = (unsigned short) d3_PackSurfaceRgb(v, v, v);
+#else
 				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
 				v = (int) (((double) cr + (double) cb) * 0.2 + (double) cg * g_664088);
 				*p = d2_PackColorForPixelFormat(v, v, v);
+#endif
 				px++;
 				p++;
 			}

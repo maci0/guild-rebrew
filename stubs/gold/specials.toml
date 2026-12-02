@@ -1628,3 +1628,30 @@ impl = ""
 
 [specials.ai_RunWohnsitzKaufen]
 impl = ""
+
+[specials.d2_OpenEntityStatusPopup]
+impl = ""
+
+[specials.cut_UpdateCombatHoverTarget]
+impl = ""
+
+[specials.cut_UpdateCombatSelectionBox]
+impl = ""
+
+[specials.d2_UpdateCombatUnitHud]
+impl = ""
+
+[specials.cut_SetupBattleArena]
+impl = ""
+
+[specials.gm_EquipDuelist]
+impl = ""
+
+[specials.cut_ClearStatusOverlaySlots]
+impl = ""
+
+[specials.cut_NextCutsceneId]
+impl = ""
+
+[specials.str_dummy_TUER]
+impl = ""

@@ -46,7 +46,17 @@ void __cdecl amt_SendSpecialOfficeSlot(int a1);
 
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_85A0A0 0x7d5f80
+#define g_7728d0 (*(int*)0x6f0720)
+#define g_664e10 ((int*)0x5edb78)
+#define g_664e34 ((int*)0x5edb9c)
+#define gm_EntitySlotTable ((char*)0x770b80)
+#define gm_GameTime (*(int*)0x770ae0)
+#define gm_GameTimeHour (*(int*)0x770ae4)
+#define gm_GameTimeSliceDword (*(int*)0x770ae8)
+#define gm_GameTimeTailWord (*(short*)0x770aec)
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
 #define ADDR_85A0A0 0x802140
 #else
 #define ADDR_85A0A0 0x85a0a0
