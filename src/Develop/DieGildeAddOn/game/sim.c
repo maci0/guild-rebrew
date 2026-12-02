@@ -1001,6 +1001,7 @@ typedef struct {
 
 #if defined(REBREW_SERVER)
 #pragma optimize("a", on)
+/* ADDRESS: SERVERDE 0x10014020 */
 void __cdecl sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 {
 	unsigned short* p4 = &clock->x04;

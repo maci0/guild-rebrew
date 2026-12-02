@@ -890,6 +890,20 @@
     "name": "fcn.10008cb0"
   },
   {
+    "va": 268471488,
+    "size": 36,
+    "name": "fcn.10008cc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 36,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268471536,
     "size": 41,
     "name": "fcn.10008cf0",
@@ -905,7 +919,7 @@
   },
   {
     "va": 268471584,
-    "size": 2160,
+    "size": 2148,
     "name": "fcn.10008d20",
     "extent_history": [
       {
@@ -914,6 +928,27 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      },
+      {
+        "old_size": 2160,
+        "new_size": 2148,
+        "reason": "ServerMainThread ends with the epilogue jmp srv_CleanupSockets at 0x1000957f; 0x10009584..0x1000958f is 0x90 alignment padding before srv_Init at 0x10009590. The German variant of the shared definition compiles to 2148 bytes and measures RELOC at that extent.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:27:06.985235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268473744,
+    "size": 201,
+    "name": "fcn.10009590",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 201,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
       }
     ]
   },
@@ -998,6 +1033,20 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268475552,
+    "size": 720,
+    "name": "fcn.10009ca0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 720,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
       }
     ]
   },
@@ -1140,6 +1189,20 @@
     ]
   },
   {
+    "va": 268480080,
+    "size": 157,
+    "name": "fcn.1000ae50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 157,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268480240,
     "size": 313,
     "name": "fcn.1000aef0",
@@ -1255,6 +1318,20 @@
     ]
   },
   {
+    "va": 268483024,
+    "size": 752,
+    "name": "fcn.1000b9d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 752,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268483776,
     "size": 144,
     "name": "fcn.1000bcc0"
@@ -1310,6 +1387,20 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268484944,
+    "size": 133,
+    "name": "fcn.1000c150",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 133,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
       }
     ]
   },
@@ -1625,6 +1716,62 @@
     ]
   },
   {
+    "va": 268491280,
+    "size": 183,
+    "name": "fcn.1000da10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 183,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268491472,
+    "size": 110,
+    "name": "fcn.1000dad0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 110,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268491584,
+    "size": 896,
+    "name": "fcn.1000db40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 896,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268492480,
+    "size": 26,
+    "name": "fcn.1000dec0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 26,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268492512,
     "size": 122,
     "name": "fcn.1000dee0",
@@ -1703,6 +1850,90 @@
     "va": 268493456,
     "size": 160,
     "name": "fcn.1000e290"
+  },
+  {
+    "va": 268493616,
+    "size": 256,
+    "name": "fcn.1000e330",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 256,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268493872,
+    "size": 212,
+    "name": "fcn.1000e430",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 212,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268494096,
+    "size": 146,
+    "name": "fcn.1000e510",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 146,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268494256,
+    "size": 486,
+    "name": "fcn.1000e5b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 486,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268494752,
+    "size": 22,
+    "name": "fcn.1000e7a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 22,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268494784,
+    "size": 22,
+    "name": "fcn.1000e7c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 22,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
   },
   {
     "va": 268495216,
@@ -1997,6 +2228,20 @@
     "name": "fcn.1000fd50"
   },
   {
+    "va": 268500384,
+    "size": 496,
+    "name": "fcn.1000fda0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 496,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268500880,
     "size": 512,
     "name": "fcn.1000ff90"
@@ -2055,6 +2300,34 @@
         "reason": "German server.dll: the preceding function returns at 0x10010700 and nop padding runs to 0x10010710; this body returns at 0x100109ab, nop padding to the next start 0x100109b0 (fresh rebrew binary functions enumeration agrees: 0x10010710 size 668)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-29T00:38:34.120830+00:00"
+      },
+      {
+        "old_size": 668,
+        "new_size": 670,
+        "reason": "gv_MoveSlotEntry ends at 0x1001099e; the four bytes to gm_ExAllocGraveyardWorker's twin at 0x100109b0 that the extent held are 0x90 alignment padding (rebrew diff: the only differences are those trailing nops).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:29:46.368161+00:00"
+      },
+      {
+        "old_size": 670,
+        "new_size": 668,
+        "reason": "gv_MoveSlotEntry ends at 0x1001099c; the bytes to the next function at 0x100109b0 are 0x90 alignment padding (rebrew diff: only trailing nops differ at extent 670).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:30:20.765494+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268503472,
+    "size": 960,
+    "name": "fcn.100109b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 960,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
       }
     ]
   },
@@ -2328,9 +2601,37 @@
     ]
   },
   {
+    "va": 268517408,
+    "size": 160,
+    "name": "fcn.10014020",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 160,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268517568,
     "size": 41,
     "name": "fcn.100140c0"
+  },
+  {
+    "va": 268517616,
+    "size": 508,
+    "name": "fcn.100140f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 508,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
   },
   {
     "va": 268518128,
@@ -2682,6 +2983,20 @@
     "name": "fcn.100166c0"
   },
   {
+    "va": 268527584,
+    "size": 81,
+    "name": "fcn.100167e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 81,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      }
+    ]
+  },
+  {
     "va": 268527680,
     "size": 32,
     "name": "fcn.10016840",
@@ -2768,6 +3083,20 @@
         "reason": "German server extents checked against the bytes: each ends at its ret (vfs_OpenStream after its jump table at 0x10008c74) before alignment padding.",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-29T14:20:29.795614+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268529504,
+    "size": 3529,
+    "name": "fcn.10016f60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3529,
+        "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-02T02:31:25.241968+00:00"
       }
     ]
   },

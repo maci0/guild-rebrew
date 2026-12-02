@@ -204,6 +204,18 @@ void __cdecl sim_SetSyncParams(int target, unsigned char type_id, unsigned int f
  *     as a do/while the back-edge and exit branches swap. */
 
 
+/* The German server sleeps 15 ms per loop pass, and in the three transfer loops
+ * only on every 16th pass. */
+#if defined(REBREW_SERVERDE)
+#define SRV_LOOP_SLEEP_MS 0xf
+#define SRV_TRANSFER_SLEEP(count) \
+	if ((count)++ % 0x10 == 0) \
+		Sleep(SRV_LOOP_SLEEP_MS)
+#else
+#define SRV_LOOP_SLEEP_MS 0x1e
+#define SRV_TRANSFER_SLEEP(count) Sleep(SRV_LOOP_SLEEP_MS)
+#endif
+
 extern unsigned char g_connections[0x264264]; /* 0x101deb00: 8 slots of 0x264264 */
 
 extern int g_players_synced; /* 0x11764090: every player sent 0x20 */
@@ -213,6 +225,7 @@ extern void* srv_ThreadHandle;
 #include "../Units/Error/error.h"
 #include "../Units/m_alloc/m_alloc.h"
 
+#include <process.h>
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
@@ -269,10 +282,17 @@ int __stdcall DllMain(int a, int b, int c)
 
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x10008cc0 */
 int __cdecl Init(LPVOID param)
 {
+#if defined(REBREW_SERVERDE)
+	/* The German server starts the thread through the CRT, which fails with -1. */
+	srv_ThreadHandle = (void*) _beginthread(ServerMainThread, 0, param);
+	return srv_ThreadHandle != (void*) -1;
+#else
 	srv_ThreadHandle = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE) ServerMainThread, param, 0, (LPDWORD) &param);
 	return srv_ThreadHandle != 0;
+#endif
 }
 #endif
 
@@ -330,6 +350,12 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	unsigned char cmd_buffer_secondary[0x99];
 	unsigned int startup_cfg_words[27];
 	char log_buffer[64];
+#if defined(REBREW_SERVERDE)
+	int sleep_count;
+
+	last_announce_tick = 0;
+	sleep_count = 0;
+#endif
 
 	module_path = (char*) g_module_path;
 	GetModuleFileNameA(0, module_path, 0x104);
@@ -365,7 +391,9 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x131, log_buffer, 1);
 
 	srand(timeGetTime());
+#if !defined(REBREW_SERVERDE)
 	last_announce_tick = 0;
+#endif
 	phase_complete = 0;
 	while (phase_complete == 0) {
 		if (*(int*) &srv_ShutdownRequested != 0) {
@@ -424,7 +452,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 		} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
-		Sleep(0x1e);
+		Sleep(SRV_LOOP_SLEEP_MS);
 	}
 
 	player_slot = (unsigned int*) g_connections;
@@ -512,10 +540,13 @@ send_start_commands:
 			goto cleanup_and_exit;
 		}
 
-		Sleep(0x1e);
+		SRV_TRANSFER_SLEEP(sleep_count);
 	}
 
 	srv_RecvGame();
+#if defined(REBREW_SERVERDE)
+	sleep_count = 0;
+#endif
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1f9, "Initializing Client(s)\n", 1);
 	if ((*(unsigned char*) &g_host_flags & 4) == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ff, "Sending data...", 1);
@@ -577,7 +608,7 @@ send_start_commands:
 				goto cleanup_and_exit;
 			}
 
-			Sleep(0x1e);
+			SRV_TRANSFER_SLEEP(sleep_count);
 		}
 	}
 	else {
@@ -631,7 +662,7 @@ send_start_commands:
 				goto cleanup_and_exit;
 			}
 
-			Sleep(0x1e);
+			SRV_TRANSFER_SLEEP(sleep_count);
 		}
 	}
 
@@ -662,7 +693,7 @@ send_start_commands:
 #endif
 		}
 
-		Sleep(0x1e);
+		Sleep(SRV_LOOP_SLEEP_MS);
 		current_tick = GetTickCount();
 		phase_complete = 0;
 		player_slot = (unsigned int*) g_connections;
@@ -815,6 +846,7 @@ cleanup_and_exit:
 
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x10009590 */
 int __cdecl srv_Init(void)
 {
 	char path[0x104];
@@ -1250,6 +1282,7 @@ int __cdecl srv_SendPlayerData(unsigned int* conn)
  * Reads incoming packets, reassembles fragmented data, and
  * dispatches complete commands for processing. */
 
+/* ADDRESS: SERVERDE 0x10009ca0 */
 int __cdecl srv_LoadBuf(void)
 {
 	char logbuf_hi[256];

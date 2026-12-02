@@ -4081,6 +4081,7 @@ ret0:
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x1000ba30 */
+/* ADDRESS: SERVERDE 0x1000ae50 */
 void __cdecl amt_UpdateEntityLinks(char* entity, int arg2)
 {
 	OFFICE_SLOT* slot;

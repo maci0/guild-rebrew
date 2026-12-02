@@ -1352,6 +1352,7 @@ int* __cdecl ahm_QueryEntityBuildingType(int arg1)
  * test before reading `cmd_payload[0x14]` into `count` pins the byte in dl.
  * The reverse order scores 742/752, and hoisting `total_size = 0x15` above
  * both scores 508/752. */
+/* ADDRESS: SERVERDE 0x1000b9d0 */
 int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 
 {

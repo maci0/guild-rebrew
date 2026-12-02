@@ -1641,6 +1641,7 @@ int __cdecl cm_ChkChangeAttribute(int cmd, char* result)
 }
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000c150 */
 int __cdecl cm_ChkChangeBits(int cmd, char* result)
 {
 	void* ent_c;
@@ -3850,6 +3851,7 @@ int __cdecl cm_ExChangeDesire(char* x, char* out)
  * one instruction each and scored 126/208. */
 
 
+/* ADDRESS: SERVERDE 0x1000da10 */
 int __cdecl cm_ExChangeBits(int cmd, char* result)
 {
 	void* ent_a;
@@ -3908,6 +3910,7 @@ int __cdecl cm_ExChangeBits(int cmd, char* result)
  * to the field at the given offset. */
 
 
+/* ADDRESS: SERVERDE 0x1000dad0 */
 int __cdecl cm_ExChangeFloat(int cmd, char* result)
 {
 	void* ent_a;
@@ -3972,6 +3975,7 @@ int __cdecl cm_ExChangeFloat(int cmd, char* result)
  * byte-neutral there but moved the type-1 arm's src_slot scale from eax to
  * edx (3 linked bytes). */
 
+/* ADDRESS: SERVERDE 0x1000db40 */
 int __cdecl cm_ExCopyEntityData(char* cmd_ptr, char* response)
 {
 	int rel_value;
@@ -4199,6 +4203,7 @@ level_done:
 
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+/* ADDRESS: SERVERDE 0x1000dec0 */
 int __cdecl cm_ExSetHE(int cmd, char* result)
 {
 	(void) result;
@@ -4991,6 +4996,7 @@ int __cdecl cm_ExSetGebBesitzer(char* x, char* out)
 }
 #endif
 
+/* ADDRESS: SERVERDE 0x1000e330 */
 int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
 {
 	ushort* building;
@@ -5058,6 +5064,7 @@ int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
  * via gm_SetBuildingWorkerLimits, and adjusts building quality.
  * Returns 1 if already at max upgrade level. */
 
+/* ADDRESS: SERVERDE 0x1000e430 */
 int __cdecl cm_ExSetGebUpgrade(int cmd, char* result)
 {
 	ushort* building;
@@ -5124,6 +5131,7 @@ int __cdecl gm_FreeGebaeude(unsigned char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x004b9470 */
+/* ADDRESS: SERVERDE 0x1000e510 */
 int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 {
 #ifndef REBREW_SERVER
@@ -5210,6 +5218,7 @@ int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 	return 0;
 }
 
+/* ADDRESS: SERVERDE 0x1000e5b0 */
 int __cdecl cm_ExEmployWorker(int cmd, char* result)
 {
 	int random_seed;
@@ -5316,6 +5325,7 @@ int __cdecl cm_ExEmployWorker(int cmd, char* result)
 
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVERDE 0x1000e7a0 */
 int __cdecl cm_ExAssignOffice(void* obj)
 {
 	return amt_ValidateAndAssignOffice((unsigned int*) obj + 4) == 0;
@@ -5326,6 +5336,7 @@ int __cdecl cm_ExAssignOffice(void* obj)
  * to amt_SwapOfficeHolders with the payload at cmd+0x10.
  * Returns 1 if the swap failed, 0 on success. */
 
+/* ADDRESS: SERVERDE 0x1000e7c0 */
 int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
 {
 	int assignResult;

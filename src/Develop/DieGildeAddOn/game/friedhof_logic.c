@@ -924,6 +924,7 @@ struct slot_tail {
 };
 #pragma pack(pop)
 
+/* ADDRESS: SERVERDE 0x1000fda0 */
 int __cdecl AssignProductionSlot(void* req)
 {
 	void* building;
@@ -1904,6 +1905,7 @@ void __cdecl ch_AssignHeadIcon(struct Figure*);
 #endif
 
 /* ADDRESS: GOLDDE 0x004df3d0 */
+/* ADDRESS: SERVERDE 0x100109b0 */
 uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 {
 	void* entry;
