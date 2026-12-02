@@ -28,9 +28,14 @@ void __cdecl main_FormatGameVersion(char* out)
 			break;
 		}
 	}
+#if defined(REBREW_GOLDDE)
+	/* The German build has no language switch here. */
+	sprintf(out, "Die Gilde - Gold Edition - 2.06");
+#else
 	if (main_GetLanguage() == 1) {
 		sprintf(out, "Europa 1400 - Gold Edition - 2.06");
 	} else {
 		sprintf(out, "Die Gilde - Gold Edition - 2.06");
 	}
+#endif
 }
