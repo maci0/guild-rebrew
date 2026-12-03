@@ -407,7 +407,7 @@ if(REBREW_BUILD_SERVERDE)
       --first-va bss_head.c=0x10001000
       --first-va net.c=0x1000692f
       --first-va bss_head2.c=0x10008c81
-      --first-va spiel_data.c=0x100142ef
+      --first-va spiel_data.c=0x100140ef
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     OUTPUT_VARIABLE _SERVERDE_ORDERED
     OUTPUT_STRIP_TRAILING_WHITESPACE
