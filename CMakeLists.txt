@@ -357,6 +357,23 @@ if(REBREW_BUILD_SERVERDE)
   include(${CMAKE_BINARY_DIR}/rebrew-sources-serverde.cmake)
   set(SERVERDE_SOURCES ${REBREW_SOURCES})
   set(SERVERDE_EXTERNAL_LIBS ${REBREW_EXTERNAL_LIBS})
+  # The German server links the Platform SDK import libraries of Visual Studio .NET 2003
+  # (docs/de/decisions.md O16, docs/platform-sdk-inputs.md); without the local copies the
+  # link keeps VC6's.
+  set(_SERVERDE_PSDK "${PROJECT_SOURCE_DIR}/references/vs2003-psdk/lib")
+  if(EXISTS "${_SERVERDE_PSDK}/kernel32.lib")
+    set(_serverde_libs)
+    foreach(_lib IN LISTS SERVERDE_EXTERNAL_LIBS)
+      string(TOLOWER "${_lib}" _lib_lc)
+      if(EXISTS "${_SERVERDE_PSDK}/${_lib_lc}")
+        list(APPEND _serverde_libs "${_SERVERDE_PSDK}/${_lib_lc}")
+      else()
+        list(APPEND _serverde_libs "${_lib}")
+      endif()
+    endforeach()
+    set(SERVERDE_EXTERNAL_LIBS ${_serverde_libs})
+    message(STATUS "server_de.dll: Platform SDK import libraries from ${_SERVERDE_PSDK}")
+  endif()
   list(FILTER SERVERDE_SOURCES INCLUDE REGEX "\\.c$")
   list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/_[^/]*\\.c$")
   list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/crt_region/")
@@ -390,7 +407,7 @@ if(REBREW_BUILD_SERVERDE)
       --first-va bss_head.c=0x10001000
       --first-va net.c=0x1000692f
       --first-va bss_head2.c=0x10008c81
-      --first-va spiel_data.c=0x100142ef
+      --first-va spiel_data.c=0x100140ef
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     OUTPUT_VARIABLE _SERVERDE_ORDERED
     OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -1039,11 +1056,21 @@ if (MSVC_FOR_DECOMP)
       VERBATIM)
     set_source_files_properties("${_SERVERDE_EXP}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
     target_sources(server_de_dll PRIVATE "${_SERVERDE_EXP}")
+    set_property(TARGET server_de_dll APPEND PROPERTY LINK_DEPENDS
+      "${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp")
     set_property(TARGET server_de_dll PROPERTY RULE_LAUNCH_LINK
       "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_SERVERDE_LINK_EPOCH}")
     target_link_options(server_de_dll PRIVATE
       "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt"
       "/OPT:REF" "/NODEFAULTLIB:LIBCMTD"
+      # The reference folds LIBCMT's two identical static strncnt copies onto a_map.obj's, this
+      # link's folding keeps a_cmp.obj's; NOICF keeps a_map.obj exact and leaves a_cmp.obj
+      # 0x2b bytes long (docs/de/decisions.md O17).
+      "/OPT:NOICF"
+      # LIBCMT objects in the reference's order, one /INCLUDE per object.
+      "@${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp"
+      # selectany and literal COMDATs in the German binary's order (O18; .scratch/de/r5/cdo_de.py).
+      "/ORDER:@${PROJECT_SOURCE_DIR}/layout/server_de.dll/common-data-order.txt"
       "/MAP:${CMAKE_CURRENT_BINARY_DIR}/server.map")
   endif()
 endif()

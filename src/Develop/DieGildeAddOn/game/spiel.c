@@ -214,7 +214,12 @@ extern char g_relationship_matrix_secondary[];
 extern const float g_const_0_25; 
 
 extern unsigned char g_stat_table[780]; 
+/* German server: one more zero record precedes the second block (spiel_data.c). */
+#if defined(REBREW_SERVERDE)
+#define g_stat_table_30dda (g_stat_table + 96 * 6)
+#else
 #define g_stat_table_30dda (g_stat_table + 95 * 6)
+#endif
 
 extern int g_next_family_index; 
 extern int gm_CurrentHumanFamilyCount; 

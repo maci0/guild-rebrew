@@ -68,9 +68,15 @@ extern char s_WSAECONNRESET[];
 
 char s_This_is_Gilde_talking__can_you_h[] = "This is Gilde talking, can you hear me?";
 
-char g_game_path[0x104] = "\\project\\DieGilde\\game\\";
+/* The German server names the add-on directory (German .data 0x10027ad8, 0x10027be0). */
+#if defined(REBREW_SERVERDE)
+#define SERVER_GAME_PATH "\\project\\DieGildeAddon\\game\\"
+#else
+#define SERVER_GAME_PATH "\\project\\DieGilde\\game\\"
+#endif
+char g_game_path[0x104] = SERVER_GAME_PATH;
 
-char g_game_path_default[0x104] = "\\project\\DieGilde\\game\\";
+char g_game_path_default[0x104] = SERVER_GAME_PATH;
 
 int g_server_flag = 1;
 

@@ -20,6 +20,12 @@ void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int 
 
 #if defined(REBREW_SERVER)
 char s_Unknown_winsock_error_u[] = "Unknown winsock error %u!!!";
+#else
+#define s_Unknown_winsock_error_u "Unknown winsock error %u!!!"
+#endif
+
+/* The German server has none of the following texts: its log calls are compiled out (D14). */
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 
 char s_WSAECONNRESET[] =
 	"WSAECONNRESET: The virtual circuit was reset by the remote side executing a "
@@ -79,7 +85,6 @@ char s_Cant_set_SO_SNDBUF[] = "Can't set SO_SNDBUF on Socket";
 char s_Cant_set_SO_RCVBUF[] = "Can't set SO_RCVBUF on Socket";
 
 #else
-#define s_Unknown_winsock_error_u "Unknown winsock error %u!!!"
 #define s_WSAECONNRESET "WSAECONNRESET: The virtual circuit was reset by the remote side executing a " \
 "hard or abortive close. The application should close the socket as it is no " "longer usable. On a UPD-datagram socket this error would indicate that a " \
 "previous send operation resulted in an ICMP >Port Unreachable< message."

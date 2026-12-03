@@ -45,6 +45,12 @@ extern unsigned char* lpGebaeudePROT;
 #define AHM_BUILDING_PROTOTYPES ((char*)lpGebaeudePROT)
 #endif
 extern unsigned char g_alchemy_random_table[];
+/* Offset of the first avatar record: the German server's table has no leading zero dword. */
+#if defined(REBREW_SERVERDE)
+#define AVATAR_BASE 0
+#else
+#define AVATAR_BASE 4
+#endif
 extern unsigned char g_alchemy_entity_table[928];
 
 int* __cdecl ahm_LookupEntityInTable(int);
@@ -916,7 +922,7 @@ char* __cdecl ahm_InitRandomEntity(void)
 	idx = gm_RandomMod(0x20) & 0xffff;
 	counter = 0x20;
 	while (counter != 0) {
-		if (*(unsigned char*) ((unsigned int) g_alchemy_random_table + 0xf6 + idx * 244) == 0)
+		if (*(unsigned char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0xf2 + idx * 244) == 0)
 			goto found;
 		counter--;
 		idx = (idx + 1) & 0x1f;
@@ -924,7 +930,7 @@ char* __cdecl ahm_InitRandomEntity(void)
 	return 0;
 found:
 	off = idx * 244;
-	table_cursor = (float*) ((unsigned int) g_alchemy_random_table + 0x34 + off);
+	table_cursor = (float*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0x30 + off);
 	n = 0xe;
 	do {
 		/* volatile pins the store right after the multiply; without it
@@ -933,8 +939,8 @@ found:
 		table_cursor += 3;
 		n--;
 	} while (n != 0);
-	*(unsigned char*) ((unsigned int) g_alchemy_random_table + 0xf6 + off) = 1;
-	return (char*) ((unsigned int) g_alchemy_random_table + 4 + off);
+	*(unsigned char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0xf2 + off) = 1;
+	return (char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + off);
 }
 
 /* Client-only avatar-table helpers (discarded; see above).  The 32 0xf4-byte
