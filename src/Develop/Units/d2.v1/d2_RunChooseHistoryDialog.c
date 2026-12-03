@@ -17,7 +17,7 @@ extern int __cdecl cut_PlayEventScript(const char *name);
 extern void __cdecl cut_WaitForScript(int a);
 extern int __cdecl gm_FindHeadIconIndex(const char *name);
 extern int __cdecl d2_RunChoosePlayerDialog(int a, int b);
-extern int __cdecl d2_RunChooseCharacterIntroDialog(int a);
+extern int __cdecl d2_RunChooseCharacterIntroDialog();
 extern int __cdecl d2_ShowChooseProfessionDialog(int a);
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/character_stat_record.h"

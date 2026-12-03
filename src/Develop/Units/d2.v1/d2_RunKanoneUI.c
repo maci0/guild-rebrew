@@ -4,6 +4,18 @@ extern int d2_DialogButtonAction, g_1040480, g_1040484, g_1040488, g_104048c, d2
 		d2_InsideBuildingActive, main_LoopFlags;
 extern int g_9a9200[8]; extern char d2_KanoneHitTable[]; extern char* d3_CurrentFloor; extern char d2_HoverTextBuffer[];
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x18];
+	int kind;
+	char pad1c[0x38 - 0x1c];
+	int value_048;
+	char pad3c[0x40 - 0x3c];
+	int value_050;
+	char pad44[0x2ec - 0x44];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 void* __cdecl memset(void*, int, unsigned int);
 int __cdecl gm_LookupSlot170ByKey(int);
 int __cdecl cm_SendSlotAddNCta(char*);
@@ -41,8 +53,8 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_DestroyElement(int);
 char __cdecl d3_DestroyObject(int);
 void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
+void __cdecl d3_SetNodePosition(char*, float*);
+void __cdecl d3_SetObjectRotation(char*, float*);
 void __cdecl d3_UpdateSceneDetailLevel(int, int);
 void __cdecl d3_PrecacheAllSceneTextures(int);
 void __cdecl d2_RestoreHudPanels(void);
@@ -56,20 +68,19 @@ void __cdecl d2_RestoreHudPanels(void);
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDE 0x0056c8d0 */
-void __cdecl d2_RunKanoneUI(char* obj)
+void __cdecl d2_RunKanoneUI(int obj)
 {
     int flags;
     int tbl;
     int count;
-    int v[3];
+    float v[4];
     unsigned int elapsedTicks;
-    int p[3];
-    int s3;
     int s2;
-    int s1;
     int s0;
+    int s3;
+    int s1;
     int g28;
-    float anchor[3];
+    float p[4];
     int S[57];
     float f0[4];
     float f1[4];
@@ -78,7 +89,6 @@ void __cdecl d2_RunKanoneUI(char* obj)
     char* sp;
     int id;
     int i;
-    int j;
     int* g;
     float dt;
 
@@ -92,10 +102,13 @@ void __cdecl d2_RunKanoneUI(char* obj)
 
     res = (char*) gm_LookupSlot170ByKey(*(int*) (obj + 1));
     if (res == 0) {
-        id = cm_SendSlotAddNCta(obj);
+        id = cm_SendSlotAddNCta((char*) obj);
         if (id != -1) {
-            while ((i = cm_GetCommandStatus(id)) == 0)
-                main_RunFrameLoop(i, 0x20007);
+            do {
+                i = cm_GetCommandStatus(id);
+                if (i == 0)
+                    main_RunFrameLoop(i, 0x20007);
+            } while (i == 0);
         }
         res = (char*) gm_LookupSlot170ByKey(*(int*) (obj + 1));
         if (res == 0)
@@ -105,12 +118,12 @@ void __cdecl d2_RunKanoneUI(char* obj)
     gm_SetSlotCallback(*(int*) (obj + 1), (void*) 0x586bd0, (void*) 0x77de60);
     flags = (flags & 0xffffdef7) | 0x10000;
     g = (int*) d3_ActiveCamera;
-    p[0] = *(int*) ((char*) g + 0x4c);
-    p[1] = *(int*) ((char*) g + 0x50);
-    p[2] = *(int*) ((char*) g + 0x54);
-    v[0] = *(int*) ((char*) g + 0x84);
-    v[1] = *(int*) ((char*) g + 0x88);
-    v[2] = *(int*) ((char*) g + 0x8c);
+    p[0] = *(float*) ((char*) g + 0x4c);
+    p[1] = *(float*) ((char*) g + 0x50);
+    p[2] = *(float*) ((char*) g + 0x54);
+    v[0] = *(float*) ((char*) g + 0x84);
+    v[1] = *(float*) ((char*) g + 0x88);
+    v[2] = *(float*) ((char*) g + 0x8c);
     s2 = g_1040488;
     s0 = g_1040480;
     s1 = g_1040484;
@@ -127,24 +140,21 @@ void __cdecl d2_RunKanoneUI(char* obj)
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags | 0x100);
 
-    j = (int)d2_Controls;
     count = 0;
     for (tbl = 0x10382e0; tbl < 0x1040620; tbl += 0x2bc) {
         if (*(int*) (tbl - 0x10) == 0)
             continue;
         if (*(int*) tbl == 0)
             continue;
-        for (i = 0, id = 0; i < 0xbd000; i += sizeof(D2_CONTROL_TL), id++) {
-            if (*(int*) (j + i + 0x20) == 0)
+        for (id = 0; id < 1024; id++) {
+            if (((D2_CONTROL_TL*) d2_Controls)[id].kind == 0)
                 continue;
-            if (*(int*) (j + i + 0x50) != tbl - 0x1a0)
+            if (((D2_CONTROL_TL*) d2_Controls)[id].value_050 != tbl - 0x1a0)
                 continue;
-            if (*(int*) (j + i + 0x48) != 0)
+            if (((D2_CONTROL_TL*) d2_Controls)[id].value_048 != 0)
                 continue;
-            *(int*) (j + i + 0x48) = 1;
-            idx[count] = (short) id;
-            count++;
-            j = (int)d2_Controls;
+            ((D2_CONTROL_TL*) d2_Controls)[id].value_048 = 1;
+            idx[count++] = (unsigned short) id;
         }
     }
 
@@ -160,12 +170,12 @@ void __cdecl d2_RunKanoneUI(char* obj)
     g_104048c = d2_ScreenHeight - 0x4b;
     d2_UpdateHudVisibility(0);
     g = (int*) d3_ActiveCamera;
-    p[0] = *(int*) ((char*) g + 0x4c);
-    p[1] = *(int*) ((char*) g + 0x50);
-    p[2] = *(int*) ((char*) g + 0x54);
-    v[0] = *(int*) ((char*) g + 0x84);
-    v[1] = *(int*) ((char*) g + 0x88);
-    v[2] = *(int*) ((char*) g + 0x8c);
+    p[0] = *(float*) ((char*) g + 0x4c);
+    p[1] = *(float*) ((char*) g + 0x50);
+    p[2] = *(float*) ((char*) g + 0x54);
+    v[0] = *(float*) ((char*) g + 0x84);
+    v[1] = *(float*) ((char*) g + 0x88);
+    v[2] = *(float*) ((char*) g + 0x8c);
     d3_SelectSceneContext(0, 0);
     if (g_6b89c0 != 0)
         d3_ResetSkyDomeNormals((char*) g_6b89c0, 1);
@@ -176,9 +186,9 @@ void __cdecl d2_RunKanoneUI(char* obj)
         g_9a9200[5] = 0;
         g_9a9200[6] = 0;
         g_9a9200[7] = 0;
-        g_9a9200[2] = v[0];
-        g_9a9200[3] = v[1];
-        g_9a9200[4] = v[2];
+        g_9a9200[2] = *(int*) &v[0];
+        g_9a9200[3] = *(int*) &v[1];
+        g_9a9200[4] = *(int*) &v[2];
     }
 
     d3_TransformPoint((char*) *(int*) (obj + 0x61), (float*) (*(char**) (obj + 0x61) + 0x4c), (float*) S);
@@ -187,17 +197,20 @@ void __cdecl d2_RunKanoneUI(char* obj)
     *(int*) ((char*) S + 0x14) = g_9a9200[3];
     *(int*) ((char*) S + 0x18) = g_9a9200[4];
     *(float*) ((char*) S + 0x04) += dt;
-    anchor[1] = *(float*) ((char*) S + 0x14);
-    anchor[2] = *(float*) ((char*) S + 0x18);
-    anchor[0] = 0.0f;
-    *(char**) ((char*) S + 0x98) = d3_CreateSceneModelObject(0, (float*) 0x662d70, anchor, (char*) 0x6a946c);
+    {
+        float anchor[3];
+        anchor[1] = *(float*) ((char*) S + 0x14);
+        anchor[2] = *(float*) ((char*) S + 0x18);
+        anchor[0] = 0.0f;
+        *(char**) ((char*) S + 0x98) = d3_CreateSceneModelObject(0, (float*) 0x662d70, anchor, (char*) 0x6a946c);
+    }
     *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a945c);
     *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a9444);
     *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a942c);
-    d3_SetNodePosition(*(char**) ((char*) S + 0x98), (int*) S);
-    d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (int*) ((char*) S + 0x10));
     *(int*) ((char*) S + 0xa0) = g_9a9200[7];
-    *(int*) ((char*) S + 0x20) = 0;
+    *(float*) ((char*) S + 0x20) = 0.0f;
+    d3_SetNodePosition(*(char**) ((char*) S + 0x98), (float*) S);
+    d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (float*) ((char*) S + 0x10));
     *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x665f28, (float*) ADDR_662D80, (char*) 0x6a9418);
     d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) ADDR_6A93F8, 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (u8) (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
@@ -210,7 +223,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
 
     sp = (char*) d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 0xa);
     d2_CreateCannonControls((int) S, (int) res);
-    d2_UpdateKanoneDialog(obj, (char*) S, res);
+    d2_UpdateKanoneDialog((char*) obj, (char*) S, res);
     if (*(int*) ((char*) S + 0xa0) > *(int*) ((char*) S + 0xdc))
         *(int*) ((char*) S + 0xa0) = *(int*) ((char*) S + 0xdc);
     for (i = 0; i < 3; i++)
@@ -236,7 +249,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
         } else {
             d2_UpdateKanoneCamera((char*) S, dt);
             d3_UpdateCannonAimCamera((char*) S);
-            d2_UpdateKanoneDialog(obj, (char*) S, res);
+            d2_UpdateKanoneDialog((char*) obj, (char*) S, res);
             d2_UpdateDealSummaryLog((char*) S);
             if (*(int*) (res + 4) == 0) {
                 if (d2_DialogButtonAction != -1) {
@@ -248,7 +261,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
                         d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 2, 0x2656c7);
                 }
                 if (*(int*) (res + 4) == 0 && d2_CheckKanoneFireInput((char*) S)) {
-                    d2_FireKanone(S, obj);
+                    d2_FireKanone(S, (char*) obj);
                     *(int*)(d2_KanoneHitTable + 0x70) = -1;
                     *(int*)(d2_KanoneHitTable + 0x38) = -1;
                     *(int*)(d2_KanoneHitTable + 0x0) = -1;

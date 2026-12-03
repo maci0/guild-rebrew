@@ -41,7 +41,7 @@ double g_dbl_6653d8 = 0;
 double g_dbl_6653e0 = 0;
 double g_dbl_6653e8 = 0;
 unsigned int nt_LocalShardIndex = 0;
-char str_fmt_s[1] = {0};
+
 
 /* Special forwarding stubs */
 int __cdecl CheckGameDisc(void) { return 1; }

@@ -17,6 +17,11 @@ void __cdecl d2_OpenTutorialProgress(void)
 	d2_TutorialState[26] = d2_LoadForm(0, 0, g_6a8364);
 	d2_CenterForm(d2_TutorialState[26], 3);
 	d2_SetForm(d2_TutorialState[26], 0);
-	d2_TutorialState[27] = d2_AddWindowValueGauge(((int*)d2_WindowMetricsView)[d2_CurrentWindowId * 243] / 2 - 200, 5, 0x190, 0, 0x190, 0x75,
+#if defined(REBREW_GOLD)
+#define TUTORIAL_WIDTH() (*(short*) (0x00f8f128 + d2_CurrentWindowId * 964))
+#else
+#define TUTORIAL_WIDTH() (((int*)d2_WindowMetricsView)[d2_CurrentWindowId * 243])
+#endif
+	d2_TutorialState[27] = d2_AddWindowValueGauge(TUTORIAL_WIDTH() / 2 - 200, 5, 0x190, 0, 0x190, 0x75,
 	    0x42, d2_CurrentWindowId);
 }

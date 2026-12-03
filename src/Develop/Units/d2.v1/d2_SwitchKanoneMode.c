@@ -2,7 +2,7 @@
    and stores the new current slot. */
 
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_UpdateKanoneDialog(int, int, int);
+void __cdecl d2_UpdateKanoneDialog(char*, char*, char*);
 void __cdecl d3_NormalizeVector(float*);
 void __cdecl d3_SetNodePosition(char*, int*);
 char __cdecl d3_SetObjectVisible(char*, char);
@@ -36,7 +36,7 @@ void __cdecl d2_SwitchKanoneMode(int obj, int state, int res, int selectedIndex,
 		return;
 	}
 	while (main_RunFrameLoop((void*) d2_SwitchKanoneMode, loopMask) != 0) {
-		d2_UpdateKanoneDialog(obj, state, res);
+		d2_UpdateKanoneDialog((char*) obj, (char*) state, (char*) res);
 		if ((float) (*(unsigned int*) ADDR_6B7FAC - start) >
 		    *(float*) ADDR_665F3C) {
 			*(int*) ADDR_774654 = 1;
@@ -71,7 +71,7 @@ void __cdecl d2_SwitchKanoneMode(int obj, int state, int res, int selectedIndex,
 	*(int*) (state + 0xa0) = selectedIndex;
 	start = *(unsigned int*) ADDR_6B7FAC;
 	while (main_RunFrameLoop((void*) d2_SwitchKanoneMode, loopMask) != 0) {
-		d2_UpdateKanoneDialog(obj, state, res);
+		d2_UpdateKanoneDialog((char*) obj, (char*) state, (char*) res);
 		if ((float) (*(unsigned int*) ADDR_6B7FAC - start) >
 		    *(float*) ADDR_665F3C) {
 			*(int*) ADDR_774654 = 1;

@@ -62,6 +62,24 @@ void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x4c - 0x16];
+	int value_05c;
+	char pad50[0x5c - 0x50];
+	int value_06c;
+	char pad60[0x2e8 - 0x60];
+	void *associated_object;
+} D2_CONTROL_TL;
+typedef struct D2_WIN {
+	char pad00[0x08];
+	short width;
+	char pad0a[0x3c4 - 0x0a];
+} D2_WIN;
+#define d2_Controls g_00f8f080
+#endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56acf0: addresses read from its body (D18) */

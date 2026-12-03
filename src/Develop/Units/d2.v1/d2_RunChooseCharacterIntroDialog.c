@@ -17,6 +17,23 @@ void __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_DestroyForm d2_FreeWindowSlot
+#define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
+#define g_6a4120 ((char*)0x6251d4)
+#define gm_SelectedMissionIndex (*(signed char*)0x624588)
+#define io_LastKeyScancode (*(char*)0x1468410)
+#define io_RightButtonReleased (*(int*)0x14673a0)
+#define d2_DialogCloseRequested (*(int*)0x6f22a0)
+#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define CHARACTER_INTRO_ACCEPT_ACTION 0
+#else
+#define CHARACTER_INTRO_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDDE 0x005253c0 */
 int __cdecl d2_RunChooseCharacterIntroDialog(void)
 {
@@ -42,7 +59,7 @@ int __cdecl d2_RunChooseCharacterIntroDialog(void)
 			result = -1;
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2 || io_LastKeyScancode == 0x1c) {
+		if (d2_DialogButtonAction == CHARACTER_INTRO_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction == 1) {

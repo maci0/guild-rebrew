@@ -49,6 +49,36 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char*, int, unsigned int);
 unsigned int __cdecl d2_ChooseRoutingGood(char*, int, unsigned int);
 void __cdecl d2_ClearRoutePointSlot(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+int __cdecl d2_GetWindowChildByIndex(int, int);
+void __cdecl d2_SetFormVisible(int, int);
+void __cdecl d2_ClearRouteMarkerSlot(int);
+void __cdecl d2_ClearRouteMarkerGroup(void);
+#define POINT_FORM_WINDOW d2_GetWindowChildByIndex
+#define POINT_VISIBILITY d2_SetFormVisible
+#define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
+#define POINT_CLEAR_GROUP d2_ClearRouteMarkerGroup
+#define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
+#define s_681718 ((char*)0x602ab0)
+#define s_68170c ((char*)0x602aa4)
+#define g_14b5e9c (*(int*)0x144ad3c)
+#define g_14b5ea4 (*(int*)0x144ad44)
+#define g_14b5e88 (*(char**)0x144ad28)
+#define g_14b5e8c (*(char**)0x144ad2c)
+#define d2_ActiveRouteListHead (*(int*)0x6f0758)
+#define g_772900 (*(int*)0x6f0750)
+#define d2_RouteRadioGroupId (*(int*)0x602a70)
+#define d2_RadioSlots ((int*)0xf812a0)
+#define POINT_FIELD(index, field, offset) (*(int*)(*(char**)0xf8f080 + (index)*0x2ec + (offset)))
+#define POINT_WIDTH(index) (*(unsigned short*)(*(char**)0xf8f080 + (index)*0x2ec + 0x14))
+#else
+#define POINT_FORM_WINDOW d2_GetFormWindow
+#define POINT_VISIBILITY d2_SetGroupVisibility
+#define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
+#define POINT_CLEAR_GROUP d2_ResetRouteRadioGroup
+#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*)d2_Controls)[index].field)
+#define POINT_WIDTH(index) (((D2_CONTROL_TL*)d2_Controls)[index].width)
+#endif
 /* ADDRESS: GOLDTL 0x004bf1b0 */
 /* ADDRESS: GOLDDE 0x004acd30 */
 void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
@@ -82,12 +112,12 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	if (rec == 0 || tbl == 0) {
 		return;
 	}
-	d2_SetGroupVisibility(uiContext[0], 0);
+	POINT_VISIBILITY(uiContext[0], 0);
 	types = (char*)&((TradeProto*)lpGebaeudePROT)[*(unsigned char*)tbl];
 	h = d2_LoadForm(0, 0, s_681718);
 	d2_CenterDialogWindows(h);
-	first = d2_GetFormWindow(h, 2);
-	d2_GetFormWindow(h, 1);
+	first = POINT_FORM_WINDOW(h, 2);
+	POINT_FORM_WINDOW(h, 1);
 	d2_SetForm(h, 1);
 	io_AppendText(s_68170c, *(unsigned short*) (tbl + 0x27), tbl);
 	d2_SetForm(h, 3);
@@ -110,12 +140,12 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	}
 	d2_AddElementToWindow(0x6e, 0x1a, *(unsigned short*) rec + 0x4ae, first);
 	i = d2_ShowTxt(0x6e, 2, g_14b5e88, first);
-	((D2_CONTROL_TL*) (d2_Controls))[i].value_06c = 1;
-	((D2_CONTROL_TL*) (d2_Controls))[i].width = 0xcd;
+	POINT_FIELD(i, value_06c, 0x5c) = 1;
+	POINT_WIDTH(i) = 0xcd;
 	d2_AddElementToWindow(0x6e, 0x88, *(unsigned short*) rec + 0x4ae, first);
 	i = d2_ShowTxt(0x6e, 0x70, g_14b5e8c, first);
-	((D2_CONTROL_TL*) (d2_Controls))[i].value_06c = 1;
-	((D2_CONTROL_TL*) (d2_Controls))[i].width = 0xcd;
+	POINT_FIELD(i, value_06c, 0x5c) = 1;
+	POINT_WIDTH(i) = 0xcd;
 	if (n > 0) {
 		icons[3] = 0x51;
 		icons[4] = 0;
@@ -129,11 +159,11 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 		for (i = 0; i < n; i++) {
 			k = icons[3 + i + (*(unsigned short*) rec - 0x134) * 3] + 0x6e;
 			icons[i] = d2_AddElementToWindow(k, 0x22, 0x525, first);
-			((D2_CONTROL_TL*) (d2_Controls))[icons[i]].value_05c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[icons[i]].flags_1d0 = 3;
+			POINT_FIELD(icons[i], value_05c, 0x4c) = 1;
+			POINT_FIELD(icons[i], flags_1d0, 0x1c0) = 3;
 			labels[i] = d2_AddElementToWindow(k, 0x90, 0x525, first);
-			((D2_CONTROL_TL*) (d2_Controls))[labels[i]].value_05c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[labels[i]].flags_1d0 = 3;
+			POINT_FIELD(labels[i], value_05c, 0x4c) = 1;
+			POINT_FIELD(labels[i], flags_1d0, 0x1c0) = 3;
 		}
 	}
 	while (main_RunFrameLoop(d2_EditRoutePointDialog, 0x657c7) != 0) {
@@ -193,7 +223,7 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				}
 			}
 			if (cur != 0) {
-				d2_SetGroupVisibility(h, 0);
+				POINT_VISIBILITY(h, 0);
 				if (kind == 1) {
 					n = *cur;
 					if (*types == 0x0a) {
@@ -210,15 +240,15 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				else {
 					*cur = d2_RunChooseRoutingGoodDialog(rec, (int) d2_ActiveRouteListHead);
 				}
-				d2_SetGroupVisibility(h, 1);
+				POINT_VISIBILITY(h, 1);
 				cur = 0;
 			}
 			if (d2_CurrentElementId == selB) {
 				k = d2_FindRadioSlotByValue(route_point);
 				if (k != -1) {
-					d2_ClearRoutePointSlot(k);
+					POINT_CLEAR_SLOT(k);
 				}
-				d2_ResetRouteRadioGroup();
+				POINT_CLEAR_GROUP();
 				d2_BuildRadioGroupFromSlots();
 				if (route_point == (int*) d2_ActiveRouteListHead) {
 					d2_ActiveRouteListHead = route_point[0xf];
@@ -226,11 +256,11 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				m_UnlinkAndFreeNode((char*) route_point);
 				for (i = 0; i < 8; i++) {
 					if (d2_RadioSlots[i * 2] != -1) {
-						d2_ClearRoutePointSlot(i);
+						POINT_CLEAR_SLOT(i);
 					}
 				}
 				g_772900 = 0;
-				d2_ResetRouteRadioGroup();
+				POINT_CLEAR_GROUP();
 				route_point = (int*) d2_ActiveRouteListHead;
 				while (route_point != 0) {
 					d2_AddRoutePointMarker(uiContext, rec, d2_ActiveRouteListHead, (int) route_point);
@@ -254,6 +284,6 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 		}
 	}
 	d2_DestroyForm(h);
-	d2_SetGroupVisibility(uiContext[0], 1);
+	POINT_VISIBILITY(uiContext[0], 1);
 }
 unsigned char _dpad_772908[1032];

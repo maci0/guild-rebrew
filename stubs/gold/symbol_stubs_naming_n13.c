@@ -100,9 +100,7 @@ void __cdecl d2_RunAblassDialog(int a, int b)
 {
 }
 
-void __cdecl d2_RunAlchemistryWorkshopDialog(char* a)
-{
-}
+
 
 void __cdecl d2_RunAmtCandidatesMenu(void)
 {

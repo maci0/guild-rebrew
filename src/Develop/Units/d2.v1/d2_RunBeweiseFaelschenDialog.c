@@ -4,6 +4,16 @@ extern pos14_7f4c00 gm_GameTime;
 extern int d2_CurrentWindowId, d2_DialogButtonAction, io_RightButtonReleased, d2_DialogCloseRequested,
 	d2_CurrentElementId; extern char* d2_Controls; extern unsigned short gm_LocalPlayerSlot; extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x5c - 0x16];
+	int value_06c;
+	char pad60[0x2ec - 0x60];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct { int mask; int b; } FAVOR_MASK_FILTER;
 typedef struct { int f0; int f4; int pad8[2]; int f10; int pad14[2]; int f1c[8]; int pad3c[5]; } ENTITY_QUERY_PARAMS;

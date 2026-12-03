@@ -21,6 +21,16 @@ typedef struct ObjList {
 	int count;
 } ObjList;
 
+#if defined(REBREW_GOLD)
+#define BUILD_MESH_FLAG_OFFSET 0x213
+#define BUILD_MESH_FLAG_MASK 4
+#define BUILD_MESH_CLEAR_MASK 0xfb
+#else
+#define BUILD_MESH_FLAG_OFFSET 0x217
+#define BUILD_MESH_FLAG_MASK 1
+#define BUILD_MESH_CLEAR_MASK 0xfe
+#endif
+
 /* Collects the scene objects matching the "he_<id>" name, forces them into
  * state 5 and clears their pending flag, or selects the object whose
  * underscore-separated numeric range contains the requested value. */
@@ -31,8 +41,8 @@ void __cdecl d3_UpdateBuildStageMeshes(int action)
 	ObjList list;
 	char name[256];
 	char buf[128];
-	int range[4];
-	unsigned char digits[4];
+	int range[8];
+	unsigned char digits[16];
 	unsigned char leader;
 	int saved;
 	int obj;
@@ -49,23 +59,23 @@ void __cdecl d3_UpdateBuildStageMeshes(int action)
 	obj = d3_FindSceneObject(0, 0x1c0, 0, name);
 	cur = *(int*) (action + 0xc8);
 	if (cur == -1 && obj != 0) {
-		list.handle = obj;
 		list.count = 0;
+		list.handle = obj;
 		d3_VisitSceneObjects(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback,
 		             &list);
 		idx = 0;
 		while (idx < list.count) {
 			slot = (int) list.items[idx];
 			if (*(int*) (slot + 0x220) == 5
-			    && !(*(unsigned char*) (slot + 0x217) & 1))
+			    && !(*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK))
 				goto next_mark;
 			*(int*) (slot + 0x220) = 5;
 			slot = (int) list.items[idx];
-			if ((*(unsigned char*) (slot + 0x217) & 1)
+			if ((*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)
 			    && g_773dd8 != 0)
 				d3_RemoveSubTreeFromCellTree(slot, g_773dd8);
 			slot = (int) list.items[idx];
-			*(unsigned char*) (slot + 0x217) &= 0xfe;
+			*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) &= BUILD_MESH_CLEAR_MASK;
 next_mark:
 			idx++;
 		}
@@ -77,8 +87,8 @@ next_mark:
 			goto release;
 		goto done;
 	}
-	list.handle = obj;
 	list.count = 0;
+	list.handle = obj;
 	d3_VisitSceneObjects(d3_ActiveScene, obj, 0x2c0, (int) d3_CollectObjectCallback, &list);
 	idx = 0;
 	while (idx < list.count) {
@@ -86,14 +96,14 @@ next_mark:
 
 		item = (int) list.items[idx];
 		if (*(int*) (item + 0x220) != 5
-		    || (*(unsigned char*) (item + 0x217) & 1)) {
-			if ((*(unsigned char*) (item + 0x217) & 1)
+		    || (*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
+			if ((*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)
 			    && g_773dd8 != 0)
 				d3_RemoveSubTreeFromCellTree(item, g_773dd8);
 			item = (int) list.items[idx];
 			*(int*) (item + 0x220) = 5;
 			item = (int) list.items[idx];
-			*(unsigned char*) (item + 0x217) &= 0xfe;
+			*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) &= BUILD_MESH_CLEAR_MASK;
 		}
 		item = (int) list.items[idx];
 		num = 0;

@@ -5,6 +5,18 @@ extern int io_RightButtonReleased, d2_DialogButtonAction, d2_CurrentElementId;
 extern char io_LastKeyScancode;
 extern int g_6a81dc[5];
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x28];
+	int value_038;
+	char pad2c[0x48 - 0x2c];
+	int value_058;
+	char pad4c[0x1c0 - 0x4c];
+	int flags_1d0;
+	char pad1c4[0x2ec - 0x1c4];
+} D2_CONTROL_TL;
+#define d2_Controls ((char*)g_00f8f080)
+#endif
 char* __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(char*);
 void __cdecl d2_DestroyForm(char*);

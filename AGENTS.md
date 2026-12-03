@@ -50,6 +50,12 @@ For the task-to-command map and public API escape hatch, read
 - For composition the CLI does not expose, reuse public Rebrew APIs. Binary
   parsing uses the existing loaders/LIEF, C parsing the existing AST helpers,
   and managed-store edits the locked metadata writers.
+- Review cast deletions with `rebrew source drop-dead-casts FILE --dry-run`.
+  Apply the reviewed digest, then verify the affected targets with their configured
+  compilers. Use `rebrew data resolve ADDRESS --width N --json` to review declared
+  storage extents and `rebrew source symbolize` for relocation-backed naming.
+  Use `rebrew metadata split-functions --dry-run` to plan TOML drop-ins and
+  `rebrew library headers FILE --dry-run` to review generated library inventories.
 - A binary-specific experiment may live in ignored scratch with its inputs,
   command and result. Keep target VAs and acceptance criteria in the project;
   do not turn the experiment into another permanent CLI or generated store.
@@ -398,6 +404,9 @@ Run Rebrew through `uv run --frozen rebrew` from the checkout root. GoldTL is th
 default target. Select `server.dll` or `Europa1400Gold.exe` explicitly for those
 builds. The compiler backend is `unshare`. The GoldTL resource step invokes
 Docker directly. [Build guide](docs/build.md)
+
+Use `--image-headers` when reviewing dead casts from the pinned MSVC SDK.
+Verify the changed source in every edition that compiles it.
 
 This checkout reads metadata from SQLite first and writes to both SQLite and the
 tracked TOML replica. A clone reads TOML until its first write initializes the

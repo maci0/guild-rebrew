@@ -2030,3 +2030,24 @@ impl = ""
 
 [specials.gm_MaintainNpcPopulation]
 impl = ""
+
+[specials.d2_RunAlchemyDialog]
+impl = ""
+
+[specials.d2_RunSpyCabinetDialog]
+impl = ""
+
+[specials.d2_ShowCabinetSpyDialog]
+impl = ""
+
+[specials.d2_RunBeweiseFaelschenDialog]
+impl = ""
+
+[specials.d2_RunSchleichendeLaehmungDialog]
+impl = ""
+
+[specials.d2_RunAlchemistryWorkshopDialog]
+impl = ""
+
+[specials.str_fmt_s]
+impl = ""

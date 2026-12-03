@@ -9,6 +9,16 @@ struct house {
 	char pad8[0x214];
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x5c - 0x16];
+	int value_06c;
+	char pad60[0x2ec - 0x60];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 struct msg {
 	char pad0[4];
 	unsigned char kind;

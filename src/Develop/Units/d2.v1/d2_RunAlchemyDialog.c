@@ -4,6 +4,9 @@ extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+#define d2_Controls g_00f8f080
+#endif
 
 extern unsigned char gm_ActiveTownIndex;
 int __cdecl gm_FindOrAllocHeadSet(int, int);
@@ -38,7 +41,7 @@ void __cdecl d2_ShowGreenMessageBox(void *, char *, int);
 #endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDE 0x0056a570 */
-void __cdecl d2_RunAlchemyDialog(int a0)
+void __cdecl d2_RunAlchemyDialog(char* a0)
 {
 	char msg[992];
 	char buf[256];
@@ -167,7 +170,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 			if (*(unsigned int *)ADDR_67D370 == pt[0]) {
 				for (id = 0; id < 3; id++) {
 					if (exp == (unsigned int)id) {
-						if (d2_DispatchAlchemyOrder(a0, rec[id], val[id])) {
+						if (d2_DispatchAlchemyOrder((int)a0, rec[id], val[id])) {
 							d2_DialogCloseRequested = 1;
 						}
 					}

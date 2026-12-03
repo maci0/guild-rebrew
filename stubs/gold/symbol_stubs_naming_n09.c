@@ -21,13 +21,9 @@ void __cdecl cut_UpdateCombatEffects(void)
 
 
 
-void __cdecl d2_RunBeweiseFaelschenDialog(int a)
-{
-}
 
-void __cdecl d2_RunSchleichendeLaehmungDialog(int a)
-{
-}
+
+
 
 void __cdecl d2_RunSoeldnerbuchDialog(int a, char* b)
 {

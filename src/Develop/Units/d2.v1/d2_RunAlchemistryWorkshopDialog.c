@@ -34,6 +34,21 @@ extern char g_6a93c0[];
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x5c - 0x16];
+	int value_06c;
+	char pad60[0x2ec - 0x60];
+} D2_CONTROL_TL;
+typedef struct D2_WIN {
+	char pad00[0x08];
+	short width;
+	char pad0a[0x3c4 - 0x0a];
+} D2_WIN;
+#define d2_Controls g_00f8f080
+#endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 void* __cdecl memset(void*, int, unsigned int);

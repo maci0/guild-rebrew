@@ -6,6 +6,7 @@ extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern char* g_entity_type_table;
+extern char d3_Universes[];
 extern float g_696540[];
 extern float g_696550[];
 extern char s_6a2e68[];
@@ -57,11 +58,12 @@ typedef struct {
  * replaced by a4. */
 /* ADDRESS: GOLDTL 0x00529160 */
 /* ADDRESS: GOLDDE 0x00512370 */
-void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsigned int index, unsigned char* newShown)
+void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, int index, unsigned char* newShown)
 {
-	ACTION_SLOT_VIEW* slot;
-	ACTION_CONTEXT_REC* rec;
 	unsigned char* old;
+	ENTITY_RECORD_VIEW* slot;
+	ACTION_CONTEXT_REC* rec;
+	ACTION_CONTEXT_REC* owner;
 	char* r;
 	void* o;
 	int contextIdx;
@@ -71,16 +73,16 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 	unsigned char type;
 
 	type = 0;
-	if ((int) index >= 0x300) {
+	if (index >= 0x300) {
 		return;
 	}
-	slot = (ACTION_SLOT_VIEW*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[index]));
-	old = *(unsigned char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[index]) + 0x17c);
-	if (newShown == old) {
+	slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[index];
+	old = (unsigned char*) slot->ptr_17c;
+	if (old == newShown) {
 		return;
 	}
 	if (activeRec == 0) {
-		activeRec = (unsigned char*) slot->active;
+		activeRec = (unsigned char*) slot->ptr_16c;
 	}
 	if (sceneObj != 0) {
 		rec = (ACTION_CONTEXT_REC*) ((unsigned char*) g_entity_type_table + (unsigned int) *activeRec * 0x24d);
@@ -90,24 +92,16 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 			contextIdx = init_AllocateGebaeudeSceneSlot(activeRec);
 		}
 		cls = gm_GetSeason((int*) &gm_GameTime);
-		tick = gm_GameTimeHour & 0xffff;
+		tick = (*(int*) &gm_GameTimeHour) & 0xffff;
 		if ((((float) (int) tick < g_696550[cls] && g_696540[cls] <= (float) (int) tick)
 		     || rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d)
-		    && contextIdx >= 0 && slot->owner != 0
-		    && ((ACTION_CONTEXT_REC*) slot->owner)->field88 != contextIdx * 0x3dc + 0x10432c0) {
-			r = ch_CreateAction(slot->owner, 0x33, contextIdx, *(int*) (activeRec + 1), *(int*) (sceneObj + 2));
+		    && contextIdx >= 0 && (owner = (ACTION_CONTEXT_REC*) slot->ptr_184) != 0
+		    && (char*) (d3_Universes + contextIdx * 0x3dc) != (char*) owner->field88) {
+			r = ch_CreateAction((char*) owner, 0x33, contextIdx, *(int*) (activeRec + 1), *(int*) (sceneObj + 2));
 			strcpy(r + 0x70, "sv_ChangePlayerHE");
-
-
-
-
-			r = ch_CreateAction(slot->owner, 0x39, contextIdx);
+			r = ch_CreateAction((char*) slot->ptr_184, 0x39, contextIdx);
 			strcpy(r + 0x70, "sv_ChangePlayerHE");
-
-
-
-
-			obj = ((ACTION_CONTEXT_REC*) slot->owner)->object;
+			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 			if (obj != -1) {
 				o = evt_FindScriptById(obj);
 				if (o != 0) {
@@ -117,7 +111,7 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 		}
 	}
 	if (old != 0) {
-		he_RemoveActionActor(slot->id, (char*) old);
+		he_RemoveActionActor(slot->entity_index, (char*) old);
 		switch (*old) {
 		case 3:
 		case 4:
@@ -128,8 +122,9 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 		case 20:
 		case 21:
 		case 140:
-			if (slot->owner != 0) {
-				obj = ((ACTION_CONTEXT_REC*) slot->owner)->object;
+			owner = (ACTION_CONTEXT_REC*) slot->ptr_184;
+			if (owner != 0) {
+				obj = owner->object;
 				if (obj != -1) {
 					evt_RequestScriptExit((char*) evt_FindScriptById(obj));
 				}
@@ -162,15 +157,15 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 			he_FreeAction((char*) old);
 			break;
 		}
-	} else if (slot->owner != 0 && ((ACTION_CONTEXT_REC*) slot->owner)->object != -1) {
-		obj = ((ACTION_CONTEXT_REC*) slot->owner)->object;
+	} else if ((owner = (ACTION_CONTEXT_REC*) slot->ptr_184) != 0 && owner->object != -1) {
+		obj = owner->object;
 		o = evt_FindScriptById(obj);
 		if (o != 0 && (strstr((char*) o, s_6a2e70) != 0 || strstr((char*) o, s_6a2e68) != 0)) {
 			evt_RequestScriptExit((char*) o);
 		}
 	}
 	if (newShown != 0) {
-		he_AddActionActor(slot->id, (char*) newShown);
+		he_AddActionActor(slot->entity_index, (char*) newShown);
 		switch (*newShown) {
 		case 3:
 		case 4:
@@ -183,12 +178,14 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 			break;
 		}
 		type = *newShown;
+	} else {
+		type = 0;
 	}
-	if ((slot->shown == 0 || newShown != 0) && type == 0) {
+	if ((slot->ptr_17c == 0 || newShown != 0) && type == 0) {
 		return;
 	}
-	cm_BeginPacketFieldDelta((char*) slot, slot->handle);
+	cm_BeginPacketFieldDelta((char*) slot, slot->entity_id);
 	cm_AppendCommandSyncField(1, 1, 0x180, &type);
 	cm_SendSetAttribute();
-	slot->shown = (char*) newShown;
+	slot->ptr_17c = newShown;
 }

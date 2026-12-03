@@ -62,7 +62,7 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x0058a6b0 */
 /* ADDRESS: GOLDDE 0x00570370 */
-void __cdecl d2_RunSchleichendeLaehmungDialog(char *gebaeude)
+void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 {
     int tmp;
     int dlg;
@@ -76,6 +76,9 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(char *gebaeude)
     char *sel;
     char *rec;
     F8 f;
+    char *gebaeude;
+
+    gebaeude = (char *) gebaeudeArg;
 
     base = gm_CalcPersonWealth(gm_LocalPlayerSlot);
     memset(query, 0, sizeof(query));

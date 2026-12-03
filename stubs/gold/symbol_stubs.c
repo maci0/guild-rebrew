@@ -3564,25 +3564,16 @@ int __cdecl fcn_0057f2e0(void)
 
 
 
-int __cdecl d2_RunAlchemyDialog(char* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00585910(char* a)
 {
 	return 0;
 }
 
-int __cdecl d2_ShowCabinetSpyDialog(int a)
-{
-	return 0;
-}
 
-int __cdecl d2_RunSpyCabinetDialog(int a)
-{
-	return 0;
-}
+
+
 
 int __cdecl fcn_0058bfd0(int* a)
 {

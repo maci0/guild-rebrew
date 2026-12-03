@@ -18,6 +18,19 @@ void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl gm_CanFireCannonShot(char*, int, int, int, int*, int*);
 float __cdecl gm_GetNormalizedWeatherStrength(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x28 - 0x16];
+	int value_038;
+	int value_03c;
+	char pad30[0x5c - 0x30];
+	int value_06c;
+	char pad60[0x2ec - 0x60];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 float __cdecl d2_CalcKanoneProgress(float*);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
