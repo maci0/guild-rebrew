@@ -5,7 +5,17 @@ void __cdecl cm_BeginPacketFieldDelta(void*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_StepCommandQueue(void);
+#if defined(REBREW_GOLD)
+int __cdecl gm_SubmitCrimeReport(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_SubmitCrimeReport
+#define FAITH_SCAN_START 0x770b82
+#define FAITH_SCAN_END 0x7d5f82
+#else
 int __cdecl gm_TryRecordCrime(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_TryRecordCrime
+#define FAITH_SCAN_START 0x7f4ca2
+#define FAITH_SCAN_END 0x85a0a2
+#endif
 
 extern int gm_GameTime;
 extern int gm_QueuedCommandCount;
@@ -31,7 +41,7 @@ void __cdecl gm_ApplyFaithLaw(void)
 	gm_GetLawEntry(2, info);
 	mode = *(int*) (info + 0x18);
 	if (mode == 2) {
-		p = (char*) 0x7f4ca2;
+		p = (char*) FAITH_SCAN_START;
 		gm_QueuedCommandCount = 0;
 		do {
 			if (*(short*) (p - 2) != -1) {
@@ -55,12 +65,12 @@ void __cdecl gm_ApplyFaithLaw(void)
 				}
 			}
 			p += 0x21c;
-		} while ((int) p < 0x85a0a2);
+		} while ((int) p < FAITH_SCAN_END);
 		gm_QueuedCommandCount = 0;
 		return;
 	}
 	gm_QueuedCommandCount = 0;
-	p = (char*) 0x7f4ca2;
+	p = (char*) FAITH_SCAN_START;
 	do {
 		if (*(short*) (p - 2) != -1) {
 			kind = *(unsigned char*) p;
@@ -71,7 +81,7 @@ void __cdecl gm_ApplyFaithLaw(void)
 				if (*(int*) (p + 0x16e) != 0) {
 					arg = *(int*) (*(int*) (p + 0x16e) + 1);
 				}
-				if (gm_TryRecordCrime(2, mode == 0, *(int*) (p + 2), -1, arg) != -1) {
+				if (GM_RECORD_CRIME(2, mode == 0, *(int*) (p + 2), -1, arg) != -1) {
 					gm_QueuedCommandCount++;
 				}
 				if (*(float*) (p + 0x1ce) > 0.1f) {
@@ -85,6 +95,6 @@ void __cdecl gm_ApplyFaithLaw(void)
 			}
 		}
 		p += 0x21c;
-	} while ((int) p < 0x85a0a2);
+	} while ((int) p < FAITH_SCAN_END);
 	gm_QueuedCommandCount = 0;
 }

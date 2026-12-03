@@ -44,6 +44,12 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 
+#if defined(REBREW_GOLD)
+#define EXAM_ACCEPT_BUTTON 0
+#else
+#define EXAM_ACCEPT_BUTTON 2
+#endif
+
 /* ADDRESS: GOLDDE 0x00536db0 */
 void __cdecl he_RunMeisterpruefungExam(char* u)
 {
@@ -91,7 +97,7 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == EXAM_ACCEPT_BUTTON) {
 			memset(&m, 0, sizeof(m));
 			v = *(int*) (u + 0xb0);
 			cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD*)gm_CityEntity)->entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, gm_ActiveTownIndex, v);

@@ -20,6 +20,12 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 
+#ifdef REBREW_GOLD
+#define MEISTER_DLG_ACCEPT_ACTION 0
+#else
+#define MEISTER_DLG_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDDE 0x005406c0 */
 void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 {
@@ -54,7 +60,7 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 			if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == MEISTER_DLG_ACCEPT_ACTION) {
 				o = he_StartHandlungSearch(2, 2, *(unsigned short*) (u + 8), 1, *(int*) (u + 0xb0));
 				*(int*) (o + 0xb0) = 1;
 				d2_CloseActionPopup(u);

@@ -30,10 +30,12 @@ void __cdecl d2_FreeWindowSlot(int);
 #define COUNT_CENTER d2_CenterTopLevelWindows
 #define COUNT_DESTROY d2_FreeWindowSlot
 #define COUNT_ACCEPT_ACTION 0
+#define COUNT_INITIAL_VALUE (*(int*)&gm_PlayerCount & 0xff)
 #else
 #define COUNT_CENTER d2_CenterDialogWindows
 #define COUNT_DESTROY d2_DestroyForm
 #define COUNT_ACCEPT_ACTION 2
+#define COUNT_INITIAL_VALUE ((unsigned char) (*(int*)&gm_PlayerCount))
 #endif
 /* ADDRESS: GOLDDE 0x00520b80 */
 /* ADDRESS: GOLD 0x00532850 */
@@ -53,7 +55,7 @@ int __cdecl d2_ChoosePlayerCount(void)
 	if (mode >= 2) {
 		*(unsigned char*) &(*(int*)&gm_PlayerCount) = mode;
 	}
-	d2_SetElementValue(d, 2, 8, (unsigned char) (*(int*)&gm_PlayerCount));
+	d2_SetElementValue(d, 2, 8, COUNT_INITIAL_VALUE);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1ab5));
@@ -80,6 +82,7 @@ int __cdecl d2_ChoosePlayerCount(void)
 #undef COUNT_CENTER
 #undef COUNT_DESTROY
 #undef COUNT_ACCEPT_ACTION
+#undef COUNT_INITIAL_VALUE
 #if !defined(REBREW_GOLD)
 unsigned char _dpad_6a375c[4116] = {
     0x01,

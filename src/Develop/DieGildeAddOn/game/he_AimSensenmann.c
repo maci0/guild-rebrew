@@ -17,6 +17,12 @@ void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_TransformPoint(char*, char*, struct vec4*);
 float __cdecl d3_WrapYawDelta(struct vec4*, char*);
 
+#ifdef REBREW_GOLD
+#define SENSEN_MODEL_READY_OFF 0x10
+#else
+#define SENSEN_MODEL_READY_OFF 0x318
+#endif
+
 /* ADDRESS: GOLDDE 0x0053ed30 */
 int __cdecl he_AimSensenmann(char* u)
 {
@@ -30,12 +36,12 @@ int __cdecl he_AimSensenmann(char* u)
 	t = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	c = *(char**) (u + 0xc8);
-	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + 0x318) != 0) {
+	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
 		gm_ResolveEntityById((void**) (&x), 0, 0, *(int*) (u + 0xb4));
 		if (x != 0 && *(char**) (x + 0x61) != 0 && *(char**) (*(char**) (x + 0x61) + 0x1cc) != 0
-		    && *(char**) (*(char**) (*(char**) (x + 0x61) + 0x1cc) + 0x318) != 0) {
+		    && *(char**) (*(char**) (*(char**) (x + 0x61) + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
 			d3_TransformPoint(*(char**) (x + 0x61), *(char**) (x + 0x61) + 0x4c, &a);
-			a.y = (a.y + *(float*) (*(char**) (*(char**) (*(char**) (x + 0x61) + 0x1cc) + 0x318) + 0x1d4)) + g_665ea0;
+			a.y = (a.y + *(float*) (*(char**) (*(char**) (*(char**) (x + 0x61) + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) + g_665ea0;
 			d3_TransformPoint(*(char**) (u + 0xc8), *(char**) (u + 0xc8) + 0x4c, &b);
 			d.x = a.x - b.x;
 			d.y = a.y - b.y;

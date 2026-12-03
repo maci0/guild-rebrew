@@ -37,10 +37,22 @@ void __cdecl d2_ChooseNewLoan(char*);
 void __cdecl d2_AcceptLoanOffer(char*, char*);
 
 /* Inferred name and source home; the native registry selects this callback. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body (D18) */
-#define ADDR_102CBC8 0x6a02eb
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body */
+#define ADDR_102CBC8 0xfd2028
+#define ADDR_10162E8 0xfbb748
+#define ADDR_10162EC 0xfbb74c
+#define ADDR_10162F0 0xfbb750
+#define ADDR_10162F4 0xfbb754
+#define ADDR_10161CC 0xfbb62c
+#define ADDR_1015F58 0xfbb3b8
 #else
 #define ADDR_102CBC8 0x102cbc8
+#define ADDR_10162E8 0x10162e8
+#define ADDR_10162EC 0x10162ec
+#define ADDR_10162F0 0x10162f0
+#define ADDR_10162F4 0x10162f4
+#define ADDR_10161CC 0x10161cc
+#define ADDR_1015F58 0x1015f58
 #endif
 /* ADDRESS: GOLDTL 0x005a4490 */
 /* ADDRESS: GOLDDE 0x005891a0 */
@@ -59,13 +71,13 @@ void __cdecl d2_ShowLoanDialog(char* p)
 	int second;
 	int refresh;
 	int dialog;
-	int index;
-	int y;
 	int slot;
 	int arg;
+	int blocked;
 	char* line;
 
 	slot = -1;
+	first = -1;
 	second = -1;
 	count = 0;
 	refresh = 1;
@@ -79,10 +91,10 @@ void __cdecl d2_ShowLoanDialog(char* p)
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
 	arg = d2_CurrentWindowId * 0x3cc;
-	*(int*) (arg + 0x10162e8) = 0x18;
-	*(int*) (arg + 0x10162ec) = 0x18;
-	*(int*) (arg + 0x10162f0) = 0x18;
-	*(int*) (arg + 0x10162f4) = 0x18;
+	*(int*) (arg + ADDR_10162E8) = 0x18;
+	*(int*) (arg + ADDR_10162EC) = 0x18;
+	*(int*) (arg + ADDR_10162F0) = 0x18;
+	*(int*) (arg + ADDR_10162F4) = 0x18;
 	d2_SetForm(dialog, 1);
 	io_AppendText((char*) (0x18c9), *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 	d2_SetOverlayAnimation(0, 0);
@@ -103,21 +115,21 @@ void __cdecl d2_ShowLoanDialog(char* p)
 			io_AppendText(str_dollar_C);
 			if (count >= 9) {
 				io_AppendText((char*) (0x18cb));
-				refresh = 1;
+				blocked = 1;
 			} else if (count >= 3) {
 				io_AppendText((char*) (0x18cc));
-				refresh = 1;
+				blocked = 1;
 			} else {
 				if (count == 0) {
 					io_AppendText((char*) (0x18cd), *(unsigned short*) (p + 0x27), p);
 				} else {
 					io_AppendText((char*) (0x18ca), *(unsigned short*) (p + 0x27), p, count, n);
 				}
-				refresh = 0;
+				blocked = 0;
 			}
 			d2_SetForm(dialog, 3);
 			io_AppendText(str_dollar_C);
-			if (refresh == 0) {
+			if (blocked == 0) {
 				d2_CreateButtonRow(d2_CurrentWindowId, 0, sel, 2, g_14ab658, g_14ab65c);
 				first = sel[0];
 				second = sel[1];
@@ -126,58 +138,57 @@ void __cdecl d2_ShowLoanDialog(char* p)
 				first = -1;
 				second = sel[0];
 			}
-			index = 0;
 			h = *(short*) (d2_FileObjTable + 0x269da);
 			w = *(short*) (d2_FileObjTable + 0x269d8);
-			if (count > 0) {
-				y = 0;
-				for (i = 0; i < count; i++) {
-					d2_SetForm(dialog, 2);
-					rows[i].text = d2_AddElementToWindow((*(int*) (d2_CurrentWindow + 0xc) - w) >> 1, y, 0x75a, d2_CurrentWindowId);
-					rows[i].image = d2_CreateChildWindow((*(int*) (d2_CurrentWindow + 0xc) - w) >> 1, y, w, h, 0x10, d2_CurrentWindowId);
-					line = lines[index];
-					rows[i].line = line;
-					*(int*) (rows[i].image * 0x3cc + 0x10161cc) = 0x56;
-					*(int*) (rows[i].image * 0x3cc + 0x1015f58) = 0x10;
-					io_AppendText((char*) (0x18d6), *(unsigned int*) (line + 0xb4), *(unsigned int*) (line + 0xc0), line + 0xc4);
-					index++;
-					y += h + 8;
-				}
+			for (i = 0; i < count; i++) {
+				d2_SetForm(dialog, 2);
+				rows[i].text = d2_AddElementToWindow((*(int*) (d2_CurrentWindow + 0xc) - w) >> 1, i * (h + 8), 0x75a, d2_CurrentWindowId);
+				rows[i].image = d2_CreateChildWindow((*(int*) (d2_CurrentWindow + 0xc) - w) >> 1, i * (h + 8), w, h, 0x10, d2_CurrentWindowId);
+				line = lines[i];
+				rows[i].line = line;
+				*(int*) (rows[i].image * 0x3cc + ADDR_10161CC) = 0x56;
+				*(int*) (rows[i].image * 0x3cc + ADDR_1015F58) = 0x10;
+				io_AppendText((char*) (0x18d6), *(unsigned int*) (line + 0xb4), *(unsigned int*) (line + 0xc0), line + 0xc4);
 			}
 			if (prev != -1) {
 				d2_ClearRadioGroup(prev);
 				prev = -1;
 			}
-			if (count == 1) {
+			switch (count) {
+			case 1:
 				prev = d2_CreateRadioGroup(1, rows[0].text);
-			} else if (count == 2) {
+				break;
+			case 2:
 				prev = d2_CreateRadioGroup(2, rows[0].text, rows[1].text);
-			} else if (count == 3) {
+				break;
+			case 3:
 				prev = d2_CreateRadioGroup(3, rows[0].text, rows[1].text, rows[2].text);
+				break;
 			}
 			slot = prev;
+			refresh = 0;
 		}
-		refresh = 0;
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (second != -1) {
-			arg = count > 0 && *(int*) (slot * 0x8c + ADDR_102CBC8) != -1;
-			d2_SetElementEnabled(second, arg);
+			if (count > 0 && *(int*) (slot * 0x8c + ADDR_102CBC8) != -1) {
+				d2_SetElementEnabled(second, 1);
+			} else {
+				d2_SetElementEnabled(second, 0);
+			}
 		}
 		if (d2_DialogButtonAction != -1 && d2_DialogButtonAction == 2) {
-			if (d2_CurrentElementId != first || first == -1) {
-				if (d2_CurrentElementId == second && second != -1) {
-					d2_SetFormVisibility(dialog, 0);
-					d2_AcceptLoanOffer(p, rows[*(int*) (slot * 0x8c + ADDR_102CBC8)].line);
-					refresh = 1;
-					d2_SetFormVisibility(dialog, 1);
-				}
-			} else {
+			if (d2_CurrentElementId == first && first != -1) {
 				d2_SetFormVisibility(dialog, 0);
 				d2_ChooseNewLoan(p);
 				d2_SetFormVisibility(dialog, 1);
 				refresh = 1;
+			} else if (d2_CurrentElementId == second && second != -1) {
+				d2_SetFormVisibility(dialog, 0);
+				d2_AcceptLoanOffer(p, rows[*(int*) (slot * 0x8c + ADDR_102CBC8)].line);
+				refresh = 1;
+				d2_SetFormVisibility(dialog, 1);
 			}
 		}
 	}

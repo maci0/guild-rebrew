@@ -11,7 +11,5 @@
 
 
 /* Function stubs */
-void __cdecl gm_ApplyFaithLaw(void)
-{
-}
+
 

@@ -74,8 +74,8 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				*(char*) (m + 0x26) = 0x20;
 				*(int*) (m + 0x14) = -1;
 				*(char*) (m + 0x30) = 2;
-				*(int*) (m + 0x34) = ((EntityStruct*) gm_EntitySlotTable)[5].entity_id;
 				*(int*) (m + 0xc) = ((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				*(int*) (m + 0x34) = ((EntityStruct*) gm_EntitySlotTable)[5].entity_id;
 				*(int*) (m + 0x38) = ((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				*(char*) (m + 0x7c) = (char) gm_RandomMod(5);
 				i = 0;
@@ -186,12 +186,18 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 				*(char*) (msg + 0x36) = 2;
-				i = gm_RandomMod(3) & 0xffff;
+				*(int*) (msg + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
 				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-				*(int*) (msg + 0x58) = i * 3;
 				*(int*) (msg + 0x2c) = gm_GameTimeHour;
 				*(int*) (msg + 0x2e) = 0;
-				goto weather_send;
+				*(int*) (msg + 0x28) = gm_GameTime.a;
+				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
+				if ((unsigned short) gm_GameTimeHour >= 0x17) {
+					gm_AddTime(msg + 0x28, (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
+				} else {
+					gm_AddTime(msg + 0x28, gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
+				}
+				cm_SendCopyEntityData(msg);
 			} else if (k == item[1]) {
 				*(char*) (msg + 4) = 0x4e;
 				*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
@@ -219,7 +225,6 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				*(char*) (msg + 0x36) = 2;
 				*(int*) (msg + 0x58) = -1;
 				*(int*) (msg + 0x9c) = 0x3e8;
-weather_send:
 				*(int*) (msg + 0x28) = gm_GameTime.a;
 				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 				if ((unsigned short) gm_GameTimeHour >= 0x17) {

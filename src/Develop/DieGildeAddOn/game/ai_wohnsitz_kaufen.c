@@ -198,24 +198,17 @@ fraction:
 int __cdecl ai_RunWohnsitzKaufen(int a1, char* a2)
 {
 	unsigned char* t;
-	int id;
 
 	if (*(unsigned char*) a2 != 4) {
 		return 0;
 	}
 	t = (unsigned char*) he_StartHandlungSearch(1, 0, 0x1b);
-	if (t == 0) {
-		goto exhausted;
-	}
-	do {
-		if (*(int*) (t + 0xac) == *(int*) (a2 + 4)) {
-			goto found;
-		}
+	while (t != 0 && *(int*) (t + 0xac) != *(int*) (a2 + 4)) {
 		t = (unsigned char*) he_fn_Handlung();
-	} while (t != 0);
-exhausted:
-	return (int) t;
-found:
+	}
+	if (t == 0) {
+		return 0;
+	}
 	gm_BuyBuilding(*(int*) (a2 + 4), *(int*) (a1 + 4), *(int*) (t + 0xb0), (char*) t, 1);
 	return 0x10;
 }

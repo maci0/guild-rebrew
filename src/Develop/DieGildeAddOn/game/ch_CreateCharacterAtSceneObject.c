@@ -35,6 +35,13 @@ void __cdecl d3_InvalidateSubTreeFlags(Model*, int);
 void __cdecl ch_PreloadCharacterMotions(Figure*, int, char*);
 void __cdecl RegisterStatusText(Model*, int, int);
 
+#if defined(REBREW_GOLD)
+char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+#define d3_FindSceneObject d3_FindSceneObjectGold
+#define d3_UnitAxisVectors ((float*)0x5ebb74)
+#define g_14abee0 ((int*)0x1440d80)
+#endif
+
 /* ADDRESS: GOLDDE 0x00522890 */
 Figure* __cdecl ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 {
@@ -59,7 +66,12 @@ Figure* __cdecl ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		pos[1] = d3_SignedPlanarAngle(((char*)d3_UnitAxisVectors), at);
 		d3_SetObjectRotation(f->model, pos);
 		ch_PlaceOnGround(f, 0);
+#if defined(REBREW_GOLD)
+		/* Gold stores the owner four bytes before the later model layout. */
+		*(Figure**) ((char*) f->model + 0x200) = f;
+#else
 		f->model->owner = f;
+#endif
 		d3_InvalidateSubTreeFlags(f->model, 1);
 		ch_PreloadCharacterMotions(f, 1, "bewegung/gehen");
 		f->model->x48 = 0;

@@ -1,3 +1,9 @@
+#if defined(REBREW_GOLD)
+#define TRANSPORT_PATH_STRIDE 248
+#else
+#define TRANSPORT_PATH_STRIDE 247
+#endif
+
 void __cdecl d2_RunTradeInventoryPanel();
 extern char s_6a6310[];
 extern char s_6a6318[];
@@ -85,7 +91,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 		n7 = init_AllocateGebaeudeSceneSlot(v8);
 		d3_SelectSceneContext(n7, 1);
 		if (he_PickRandomTransporterDummy(0)) {
-			idx = tp_ch_PathGrid[n7 * 247];
+			idx = tp_ch_PathGrid[n7 * TRANSPORT_PATH_STRIDE];
 			if (idx != 0 && d3sm_3D2SuperMap(idx, position, (int*) &cellX, (int*) &cellY, (float*) v10)) {
 				cm_RequestWalkOnPath(*(int*) (e + 2), cellX, cellY, n7);
 			}

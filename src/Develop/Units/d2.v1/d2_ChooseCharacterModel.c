@@ -20,6 +20,39 @@ int __cdecl gm_FindHeadIconIndex(char* name);
 int __cdecl gm_MapEntityStatRange(int arg);
 int __cdecl main_RunFrameLoop(int task, int time);
 
+#if defined(REBREW_GOLD)
+int __cdecl d2_CreateElementAt(short, short, int);
+void __cdecl d2_DestroyGuiElement(int);
+char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+#define d3_FindSceneObject d3_FindSceneObjectGold
+#define d2_CreateElement d2_CreateElementAt
+#define d2_DestroyElement d2_DestroyGuiElement
+#define evt_CallScriptFunction ((void (__cdecl*)(void*, int, ...))0x429ab0)
+#define d2_Controls (*(char**)0xf8f080)
+#define d2_UiScale (*(float*)0x5fe708)
+#define io_RightButtonReleased (*(int*)0x14673a0)
+#define io_LastKeyScancode (*(char*)0x1468410)
+#define d2_CurrentElementId (*(int*)0x5fe710)
+#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define d2_DialogCloseRequested (*(int*)0x6f22a0)
+#define g_7e2468 (*(int*)0x75e628)
+#define g_7e23e8 (*(char*)0x75e5a8)
+#define str_empty ((char*)0x631090)
+#define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
+#define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
+#define MODEL_SELECTION_CALLBACK 0x534ba0
+#define MODEL_SELECTION_NAME ((char*)0x75e5f5)
+#define MODEL_SELECTION_FLAG_OFFSET 0x211
+#define MODEL_SELECTION_FLAG_MASK 0xfb
+#else
+#define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
+#define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
+#define MODEL_SELECTION_CALLBACK 0x53b6b0
+#define MODEL_SELECTION_NAME ((char*)0x7e2435)
+#define MODEL_SELECTION_FLAG_OFFSET 0x215
+#define MODEL_SELECTION_FLAG_MASK 0xfe
+#endif
+
 /* ADDRESS: GOLDTL 0x0053b6b0 */
 /* ADDRESS: GOLDDE 0x00522eb0 */
 unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
@@ -62,18 +95,18 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 
 	id1 = d2_CreateElement((int) (d2_UiScale * 150.0f + d2_UiScale * 330.0f),
 		(int) (d2_UiScale * 370.0f), 0x1a);
-	((D2_CONTROL_TL*) ((char*) d2_Controls))[id1].value_05c = 1;
-	((D2_CONTROL_TL*) ((char*) d2_Controls))[id1].flags_1d0 = 3;
+	MODEL_CONTROL_VALUE(id1) = 1;
+	MODEL_CONTROL_FLAGS(id1) = 3;
 
 	id2 = d2_CreateElement((int) (d2_UiScale * 330.0f),
 		(int) (d2_UiScale * 370.0f), 0x1b);
-	((D2_CONTROL_TL*) ((char*) d2_Controls))[id2].value_05c = 1;
-	((D2_CONTROL_TL*) ((char*) d2_Controls))[id2].flags_1d0 = 3;
+	MODEL_CONTROL_VALUE(id2) = 1;
+	MODEL_CONTROL_FLAGS(id2) = 3;
 
 	id3 = d2_CreateElement((int) (d2_UiScale * 70.0f + d2_UiScale * 330.0f),
 		(int) (d2_UiScale * 45.0f + d2_UiScale * 370.0f), 0x51b);
-	((D2_CONTROL_TL*) ((char*) d2_Controls))[id3].value_05c = 1;
-	((D2_CONTROL_TL*) ((char*) d2_Controls))[id3].flags_1d0 = 3;
+	MODEL_CONTROL_VALUE(id3) = 1;
+	MODEL_CONTROL_FLAGS(id3) = 3;
 
 	count = 0;
 	if (maenner[0][0] != 0) {
@@ -96,7 +129,7 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 
 
 
-	while (main_RunFrameLoop(0x53b6b0, 0x12d6)) {
+	while (main_RunFrameLoop(MODEL_SELECTION_CALLBACK, 0x12d6)) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 			selected = 0;
@@ -151,12 +184,12 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 				strcpy(name, frauen[idx]);
 			}
 			obj = 0;
-			strcpy((char*) 0x7e2435, name);
+			strcpy(MODEL_SELECTION_NAME, name);
 			g_7e2468 = gm_FindHeadIconIndex(name) + 0x639;
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
 			ch_SetVisible(obj, 0);
-			*(unsigned char*) (*(int*) ((char*) obj + 0x34) + 0x215) &= 0xfe;
+			*(unsigned char*) (*(int*) ((char*) obj + 0x34) + MODEL_SELECTION_FLAG_OFFSET) &= MODEL_SELECTION_FLAG_MASK;
 			*(unsigned char*) ((char*) obj + 0x8c) |= 8;
 			ch_CreateAction(obj, 0x38, 1);
 			prev = idx;

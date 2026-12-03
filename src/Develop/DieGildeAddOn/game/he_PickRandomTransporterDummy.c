@@ -14,6 +14,14 @@ void __cdecl d3_VisitSceneObjects(int, char*, int, void*, struct list_55d630*);
 char __cdecl he_CollectTransporterDummies(char*, struct list_55d630*);
 unsigned short __cdecl gm_RandomMod(int);
 
+#ifdef REBREW_GOLD
+#define TRANSP_FLAGS_OFF 0x210
+#define TRANSP_FILTER_OFF 0x1f0
+#else
+#define TRANSP_FLAGS_OFF 0x214
+#define TRANSP_FILTER_OFF 0x1f4
+#endif
+
 /* ADDRESS: GOLDDE 0x00543840 */
 char* __cdecl he_PickRandomTransporterDummy(char* o)
 {
@@ -22,11 +30,11 @@ char* __cdecl he_PickRandomTransporterDummy(char* o)
 
 	memset(&l, 0, sizeof(l));
 	l.n = 0;
-	if (o != 0 && (o[0x214] & 1) == 0) {
-		saved = *(int*) (o + 0x1f4);
-		*(int*) (o + 0x1f4) = 0;
+	if (o != 0 && (o[TRANSP_FLAGS_OFF] & 1) == 0) {
+		saved = *(int*) (o + TRANSP_FILTER_OFF);
+		*(int*) (o + TRANSP_FILTER_OFF) = 0;
 		d3_VisitSceneObjects(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
-		*(int*) (o + 0x1f4) = saved;
+		*(int*) (o + TRANSP_FILTER_OFF) = saved;
 	} else {
 		d3_VisitSceneObjects(d3_ActiveScene, o, 0x100, (void*) he_CollectTransporterDummies, &l);
 	}

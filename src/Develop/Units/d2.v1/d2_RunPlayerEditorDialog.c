@@ -50,6 +50,7 @@ int __cdecl cm_GetCommandStatus(int);
 int __cdecl lb_GetPlayerList(void);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
+int __cdecl d2_RunChoosePlayerDialog(int, int);
 char* __cdecl itoa(int, char*, int);
 
 
@@ -86,8 +87,8 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	char* s;
 	int sex1;
 	int sex0;
-	int faith1;
 	int faith0;
+	int faith1;
 	int* ent;
 
 	redraw = 1;
@@ -114,8 +115,8 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	d2_SetForm(h, 4);
 	io_AppendText((char*) (0x1ad7));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, g_14abe80, g_14abe84);
-	faith1 = out[1];
 	faith0 = out[0];
+	faith1 = out[1];
 	d2_SetForm(h, 5);
 	io_AppendText((char*) (0x1adb));
 	cols = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x20) / 0x30;
@@ -245,12 +246,12 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 		else if (sel == 3) {
 			d2_UpdateRadioGroup(w24);
 			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == faith0) {
+				if (d2_CurrentElementId == faith1) {
 					g_7e23e9 = 1;
 					sel = 4;
 					redraw = 1;
 				}
-				else if (d2_CurrentElementId == faith1) {
+				else if (d2_CurrentElementId == faith0) {
 					g_7e23e9 = 0;
 					sel = 4;
 					redraw = 1;
@@ -279,16 +280,14 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			(*(char *)&g_7e23e1) = 0;
 			(*(char *)&g_7e23e2) = 0x12;
 			g_7e23e4 = ((D2_CONTROL_TL*)d2_Controls)[g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]].value_008;
-			if (gm_SelectedMissionIndex == -1) {
+			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;
-			}
-			else {
-				(void) *(volatile int*) &param;
+			} else {
 				result = 1;
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int (__cdecl*)(void)) 0x53d490, msg) == 0) {
+		if (main_RunFrameLoop((int (__cdecl*)(void)) d2_RunChoosePlayerDialog, msg) == 0) {
 			d2_ClearRadioGroup(w8);
 			d2_ClearRadioGroup(w24);
 			d2_ClearRadioGroup(group);

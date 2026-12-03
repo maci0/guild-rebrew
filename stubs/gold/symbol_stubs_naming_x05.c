@@ -34,9 +34,7 @@ void __cdecl d2_DrawLawCandidateStatus(int* a)
 {
 }
 
-void __cdecl gm_HandleLoesegeld(void)
-{
-}
+
 
 
 
@@ -64,13 +62,9 @@ void __cdecl he_ResetActionEndTime(void)
 
 
 
-void __cdecl he_RunBefoerdern(void)
-{
-}
 
-void __cdecl he_RunBuildingExpansion(void)
-{
-}
+
+
 
 
 
@@ -82,19 +76,13 @@ void __cdecl he_RunCharacterDeath(void)
 {
 }
 
-void __cdecl he_RunDailyRoutine(void)
-{
-}
-
-void __cdecl he_RunEinbruch(void)
-{
-}
 
 
 
-void __cdecl he_RunEntfuehrungHostage(void)
-{
-}
+
+
+
+
 
 void __cdecl he_RunEntityFatigue(void)
 {
@@ -110,9 +98,7 @@ void __cdecl he_RunGebSpionage(void)
 {
 }
 
-void __cdecl he_RunGebaeudeKaufangebot(void)
-{
-}
+
 
 void __cdecl he_RunGebaeudeReparieren(void)
 {
@@ -130,59 +116,39 @@ void __cdecl he_RunHireWorkerJob(void)
 {
 }
 
-void __cdecl he_RunKraeuter(void)
-{
-}
 
 
 
-void __cdecl he_RunLagerErweitern(void)
-{
-}
 
-void __cdecl he_RunMarktSupervisor(void)
-{
-}
 
-void __cdecl he_RunMeisterpruefungNotice(void)
-{
-}
 
-void __cdecl he_RunMeisterpruefungPassed(void)
-{
-}
+
+
+
+
+
 
 void __cdecl he_RunObjektReparatur(void)
 {
 }
 
-void __cdecl he_RunPruegel(void)
-{
-}
 
-void __cdecl he_RunRaubzug(void)
-{
-}
 
-void __cdecl he_RunRouteSupervisor(char* h)
-{
-}
+
+
+
 
 void __cdecl he_RunSabotage(void)
 {
 }
 
-void __cdecl he_RunSellGebaeudeObjekt(void)
-{
-}
+
 
 void __cdecl he_RunSetGebUpgrade(void)
 {
 }
 
-void __cdecl he_RunTrainierenSkill(void)
-{
-}
+
 
 void __cdecl he_RunTransport(void)
 {
@@ -200,9 +166,7 @@ void __cdecl he_StartBuildingExpansion(void)
 {
 }
 
-void __cdecl he_StartCaptiveReleaseOffer(void)
-{
-}
+
 
 void __cdecl he_StartEinbruch(void)
 {
@@ -224,9 +188,7 @@ void __cdecl he_StartGebaeudeKaufangebot(void)
 {
 }
 
-void __cdecl he_StartGebaeudeReparieren(void)
-{
-}
+
 
 
 

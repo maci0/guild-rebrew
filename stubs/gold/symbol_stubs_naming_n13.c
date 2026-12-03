@@ -371,9 +371,7 @@ void __cdecl he_HandleDeathPactPrompt(void)
 {
 }
 
-void __cdecl he_RunNeueVorkommenSuchen(char* a)
-{
-}
+
 
 void __cdecl he_StartMeisterpruefung(void)
 {

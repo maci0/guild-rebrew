@@ -97,9 +97,7 @@ void __cdecl he_AssignActionSlot(int a, int b, int c, char* d)
 {
 }
 
-void __cdecl he_RunAbbau(char* a)
-{
-}
+
 
 void __cdecl he_RunAssassinAction(void)
 {
@@ -113,17 +111,13 @@ void __cdecl he_RunDeathPactCollection(void)
 {
 }
 
-void __cdecl he_RunHandelsrouteTrade(char* a)
-{
-}
+
 
 void __cdecl he_RunHeimsuchung(void)
 {
 }
 
-void __cdecl he_RunResourceSuchen(char* a)
-{
-}
+
 
 void __cdecl he_RunRohstoffsuchen(void)
 {
@@ -141,9 +135,7 @@ void __cdecl he_StartDeathPact(void)
 {
 }
 
-void __cdecl he_StartHandelsrouteTrade(char* a)
-{
-}
+
 
 void __cdecl lc_UpdateBuildingVegetation(int a)
 {

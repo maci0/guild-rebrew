@@ -1907,3 +1907,84 @@ impl = ""
 
 [specials.he_RunUpgradeDummy]
 impl = ""
+
+[specials.he_RunAbbau]
+impl = ""
+
+[specials.he_RunHandelsrouteTrade]
+impl = ""
+
+[specials.he_RunResourceSuchen]
+impl = ""
+
+[specials.he_StartHandelsrouteTrade]
+impl = ""
+
+[specials.he_RunNeueVorkommenSuchen]
+impl = ""
+
+[specials.gm_UpdateActiveEntities]
+impl = ""
+
+[specials.gm_HandleLoesegeld]
+impl = ""
+
+[specials.he_RunBefoerdern]
+impl = ""
+
+[specials.he_RunBuildingExpansion]
+impl = ""
+
+[specials.he_RunDailyRoutine]
+impl = ""
+
+[specials.he_RunEinbruch]
+impl = ""
+
+[specials.he_RunEntfuehrungHostage]
+impl = ""
+
+[specials.he_RunGebaeudeKaufangebot]
+impl = ""
+
+[specials.he_RunKraeuter]
+impl = ""
+
+[specials.he_RunLagerErweitern]
+impl = ""
+
+[specials.he_RunMarktSupervisor]
+impl = ""
+
+[specials.he_RunMeisterpruefungNotice]
+impl = ""
+
+[specials.he_RunMeisterpruefungPassed]
+impl = ""
+
+[specials.he_RunPruegel]
+impl = ""
+
+[specials.he_RunRaubzug]
+impl = ""
+
+[specials.he_RunSellGebaeudeObjekt]
+impl = ""
+
+[specials.he_RunTrainierenSkill]
+impl = ""
+
+[specials.he_StartCaptiveReleaseOffer]
+impl = ""
+
+[specials.he_StartGebaeudeReparieren]
+impl = ""
+
+[specials.he_PickRandomTransporterDummy]
+impl = ""
+
+[specials.gm_ApplyFaithLaw]
+impl = ""
+
+[specials.he_RunRouteSupervisor]
+impl = ""

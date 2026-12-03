@@ -24,6 +24,9 @@ void __cdecl he_FreeAction(int a0);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x548d70: addresses read from its body (D18) */
 #define ADDR_6A659C 0x65080c
 #define ADDR_6A6538 0x6507a8
+#elif defined(REBREW_GOLD)
+#define ADDR_6A659C 0x62754c
+#define ADDR_6A6538 0x6274e8
 #else
 #define ADDR_6A659C 0x6a659c
 #define ADDR_6A6538 0x6a6538

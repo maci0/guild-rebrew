@@ -1,7 +1,7 @@
 /*
  * Parent-profession chooser of the "ChooseProfession" dialog chain.
  *
- * Entries 4 and 5 of the 0x7e1fc0 table select the father and mother slot;
+ * Entries 4 and 5 of the PARENT_PROFESSION_SLOTS table select the father and mother slot;
  * each of the six 48-byte rows below holds the relation named by the
  * ch_CreateCharacterAtSceneObject profession figures ("dummy_VATER", "dummy_MUTTER", the four
  * grandparent relations).  The candidate figure comes from the dialog at
@@ -66,6 +66,11 @@ void __cdecl gv_Free3Fields(void *);
 void __cdecl d3_DestroySkyLayer(void);
 void __cdecl d2_ReleaseOverlaySprite(char *);
 
+#if defined(REBREW_GOLDDE)
+#define PARENT_PROFESSION_SLOTS 0x78a340
+#else
+#define PARENT_PROFESSION_SLOTS 0x7e1fc0
+#endif
 /* ADDRESS: GOLDTL 0x0053c560 */
 /* ADDRESS: GOLDDE 0x00523d60 */
 int __cdecl d2_RunParentProfessionSelection(void)
@@ -102,8 +107,8 @@ int __cdecl d2_RunParentProfessionSelection(void)
 	int sub;
 	VirtFn fn;
 
-	memset((void *) 0x7e1fc0, 0, 0x2c);
-	memset((void *) 0x7e1fc0, -1, 0x18);
+	memset((void *) PARENT_PROFESSION_SLOTS, 0, 0x2c);
+	memset((void *) PARENT_PROFESSION_SLOTS, -1, 0x18);
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	d3_SelectSceneContext(1, 0);
@@ -145,7 +150,7 @@ int __cdecl d2_RunParentProfessionSelection(void)
 		do {
 			if (flag) {
 				for (i = 4; i < 6; i++) {
-					if (((int *) 0x7e1fc0)[i] == -1)
+					if (((int *) PARENT_PROFESSION_SLOTS)[i] == -1)
 						break;
 				}
 				if (i < 6) {
@@ -194,7 +199,7 @@ int __cdecl d2_RunParentProfessionSelection(void)
 						    obj2 == kampfMann) {
 							i = 4;
 slot_found:
-							((int *) 0x7e1fc0)[i] = mode;
+							((int *) PARENT_PROFESSION_SLOTS)[i] = mode;
 							obj2->slot = i;
 							found = d3_FindSceneObject(0, 0x100, 0, buf[i]);
 							if (found != 0)

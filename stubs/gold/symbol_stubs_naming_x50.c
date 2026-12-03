@@ -72,10 +72,7 @@ void __cdecl gm_HandleAllianceCommand(int a, int b, int c, int d)
 {
 }
 
-char * __cdecl he_PickRandomTransporterDummy(char * a)
-{
-	return (void*) 0;
-}
+
 
 void __cdecl rd_ConnectBuildingToSupermap(int a, int b)
 {

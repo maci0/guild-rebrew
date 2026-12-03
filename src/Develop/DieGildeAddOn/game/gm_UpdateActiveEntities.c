@@ -22,6 +22,13 @@ void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
 int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_SendSwapEntityModel(int entity_id, char* model_name);
+#if defined(REBREW_GOLD)
+#define SWAP_MODEL_B7_ZERO 0x6177e4
+#define SWAP_MODEL_B7_NONZERO 0x6177d8
+#else
+#define SWAP_MODEL_B7_ZERO 0x696514
+#define SWAP_MODEL_B7_NONZERO 0x696508
+#endif
 void __cdecl gm_MaintainNpcPopulation(void);
 
 /* ADDRESS: GOLDTL 0x004ff0f0 */
@@ -64,10 +71,10 @@ void __cdecl gm_UpdateActiveEntities(void)
 			if ((float) v == p->pos - 1.0f
 			    && p->flag != 0) {
 				if (p->b7 == 0) {
-					cm_SendSwapEntityModel(p->id, (char*) 0x696514);
+					cm_SendSwapEntityModel(p->id, (char*) SWAP_MODEL_B7_ZERO);
 				}
 				else {
-					cm_SendSwapEntityModel(p->id, (char*) 0x696508);
+					cm_SendSwapEntityModel(p->id, (char*) SWAP_MODEL_B7_NONZERO);
 				}
 				++gm_QueuedCommandCount;
 			}

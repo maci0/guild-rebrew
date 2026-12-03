@@ -77,8 +77,14 @@ int __cdecl gm_eval_SlotVoll(char*, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54e0a0: addresses read from its body (D18) */
 #define ADDR_868354 0x80c381
+#define ADDR_868C30 0x868c30
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x55fd80: mov at 0x560576, cmp at 0x560a6a */
+#define ADDR_868354 0x7e4234
+#define ADDR_868C30 0x7e4b10
+#define flt_1_0 1.0f
 #else
 #define ADDR_868354 0x868354
+#define ADDR_868C30 0x868c30
 #endif
 /* ADDRESS: GOLDTL 0x00568060 */
 /* ADDRESS: GOLDDE 0x0054e0a0 */
@@ -424,7 +430,7 @@ next_lager:
 		i++;
 		bar += 0x2f4;
 		lager += 0x2a90;
-	} while (bar < (char*) 0x868c30);
+	} while (bar < (char*) ADDR_868C30);
 	if ((unsigned short) gm_GameTime.b >= 0x16) {
 		he_FreeAction(action);
 		return;

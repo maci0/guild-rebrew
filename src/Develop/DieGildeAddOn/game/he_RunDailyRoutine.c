@@ -38,9 +38,27 @@ int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54d5d0: addresses read from its body (D18) */
 #define ADDR_85A20C 0x8022ac
+#elif defined(REBREW_GOLD)
+#define ADDR_85A20C 0x7d60ec
 #else
 #define ADDR_85A20C 0x85a20c
 #endif
+#if defined(REBREW_GOLD)
+#define DAILY_7F4E0C 0x770cec
+#define DAILY_7F4E04 0x770ce4
+#define DAILY_7F4E24 0x770d04
+#define DAILY_85A204 0x7d60e4
+#define DAILY_85A224 0x7d6104
+#define DAILY_7F4CA2 0x770b82
+#else
+#define DAILY_7F4E0C 0x7f4e0c
+#define DAILY_7F4E04 0x7f4e04
+#define DAILY_7F4E24 0x7f4e24
+#define DAILY_85A204 0x85a204
+#define DAILY_85A224 0x85a224
+#define DAILY_7F4CA2 0x7f4ca2
+#endif
+
 /* ADDRESS: GOLDTL 0x00567590 */
 /* ADDRESS: GOLDDE 0x0054d5d0 */
 void __cdecl he_RunDailyRoutine(char* action)
@@ -71,7 +89,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 	switch (*(int*) (action + 0x70)) {
 	case 0:
 		idx = 0;
-		p = (char*) 0x7f4e0c;
+		p = (char*) DAILY_7F4E0C;
 		while ((int) p < ADDR_85A20C) {
 			if (1 <= found) {
 				break;
@@ -88,7 +106,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 						*(unsigned int*) (p + 0x5c) |= 0x1000;
 					}
 					else {
-						kind = *(unsigned char*) (0x7f4ca2
+						kind = *(unsigned char*) (DAILY_7F4CA2
 						       + *(unsigned short*) (*(int*) p + 0x27) * 0x21c);
 						if (kind != 6 && kind != 7 && (int) ch_CountCharacters(0, 0) < 0x20) {
 							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x18) + 0x2c));
@@ -134,8 +152,8 @@ next0:
 		if ((float) (gm_GameTimeHour & 0xffff) < g_696540[hour]) {
 			return;
 		}
-		p = (char*) 0x7f4e04;
-		while ((int) p < 0x85a204) {
+		p = (char*) DAILY_7F4E04;
+		while ((int) p < DAILY_85A204) {
 			if ((p[1] != 0 || p[0] != 0) && *(int*) (p + 8) != 0 && *(int*) (p + 0x20) != 0
 			    && (*(unsigned int*) (p + 0x64) & 0x1000) == 0
 			    && he_GetEntityReturnTarget(p - 0x164, &out2, &out1) != 0) {
@@ -181,8 +199,8 @@ next0:
 		}
 		found = 0;
 		idx = 0;
-		p = (char*) 0x7f4e24;
-		while ((int) p < 0x85a224) {
+		p = (char*) DAILY_7F4E24;
+		while ((int) p < DAILY_85A224) {
 			if ((p[-0x1f] != 0 || p[-0x20] != 0) && *(int*) (p - 0x18) != 0 && *(int*) p != 0
 			    && (kind = *(unsigned char*) (lpGebaeudePROT
 			                + (unsigned char) ** (char**) (p - 0x18) * 0x24d)) != 4
@@ -190,7 +208,7 @@ next0:
 			    && he_GetEntityHomeTarget(p - 0x184, &out1, &out2, 0) != 0
 			    && (out1 != *(int*) (*(int*) p + 0x2c) || out2 != *(int*) (*(int*) p + 0x30))) {
 				if ((*(unsigned int*) (p + 0x44) & 0x800) == 0) {
-					c2 = *(unsigned char*) (0x7f4ca2
+					c2 = *(unsigned char*) (DAILY_7F4CA2
 					     + *(unsigned short*) (*(int*) (p - 0x18) + 0x27) * 0x21c);
 					if (c2 == 6 || c2 == 7) {
 						cm_RequestCancelEntityEvent(*(int*) (p - 0x180));
@@ -223,7 +241,7 @@ after1:
 		}
 		moved = found;
 		idx = 0;
-		p = (char*) 0x7f4e0c;
+		p = (char*) DAILY_7F4E0C;
 		while ((int) p < ADDR_85A20C) {
 			if (1 <= moved) {
 				break;
@@ -268,8 +286,8 @@ after1:
 		if ((float) (gm_GameTimeHour & 0xffff) <= g_696550[hour] + 2.0f) {
 			return;
 		}
-		p = (char*) 0x7f4e04;
-		while ((int) p < 0x85a204) {
+		p = (char*) DAILY_7F4E04;
+		while ((int) p < DAILY_85A204) {
 			if ((p[1] != 0 || p[0] != 0) && *(int*) (p + 8) != 0
 			    && *(int*) (p + 0xc) != 0 && *(int*) (p + 0x20) != 0
 			    && (kind = *(unsigned char*) (lpGebaeudePROT

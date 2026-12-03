@@ -463,10 +463,7 @@ int __cdecl gm_SaveSceneSnapshot(void* stream)
 	return 0;
 }
 
-int __cdecl gm_UpdateActiveEntities(void)
-{
-	return 0;
-}
+
 
 
 

@@ -64,6 +64,17 @@ int __cdecl gm_GetMsgField(char*, char*);
 #define EINBRUCH_ITEM_NAMES (0x144c920)
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x1450a30)
 #define EINBRUCH_TIME_SLICE (*(int*)0x79cca8)
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
+#define EINBRUCH_TIME_HEAD (0x770ae0)
+#define EINBRUCH_TIME_NEXT (0x770ae4)
+#define EINBRUCH_TIME_TAIL (0x770aec)
+#define EINBRUCH_PLAYER_BASE (0x770b80)
+#define EINBRUCH_PLAYER_ID_BASE (0x770b84)
+#define EINBRUCH_AMOUNT_FORMAT (0x60d224)
+#define EINBRUCH_ITEM_NAMES (0x143c860)
+#define EINBRUCH_EMPTY_LOOT_TEXT (0x1440970)
+#define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
+#define flt_0_01 0.01f
 #else
 #define EINBRUCH_TIME_HEAD (0x7f4c00)
 #define EINBRUCH_TIME_NEXT (0x7f4c04)
