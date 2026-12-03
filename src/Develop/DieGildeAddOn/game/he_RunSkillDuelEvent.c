@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_6a59fc[];
 extern char g_7f4c00[];
+extern int g_100f884;
 extern int d2_DialogButtonAction;
 #include "Develop/client_types.h"
 
@@ -66,7 +67,7 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 			*(int*) (a + 0x70) = 2;
 			return;
 		}
-		if (*(int*) ((int) &d2_DialogButtonAction + 0x6a8) == *(int*) (*(int*) (a + 0x74) + 8) &&
+		if (g_100f884 == *(int*) (*(int*) (a + 0x74) + 8) &&
 		    *&d2_DialogButtonAction != -1) {
 			if (*&d2_DialogButtonAction == 2) {
 				io_FormatTextBuffer((int) buf, 0x1764, entityC->entity_index.u16,

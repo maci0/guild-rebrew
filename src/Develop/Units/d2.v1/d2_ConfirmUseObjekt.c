@@ -64,6 +64,12 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#ifdef REBREW_GOLD
+#define USEOBJ_CONFIRM_ACTION 0
+#else
+#define USEOBJ_CONFIRM_ACTION 2
+#endif
+
 /* ADDRESS: GOLDDE 0x005a87c0 */
 int __cdecl d2_ConfirmUseObjekt(unsigned short* item)
 {
@@ -96,7 +102,7 @@ int __cdecl d2_ConfirmUseObjekt(unsigned short* item)
 				buy = 0;
 			}
 			if (d2_DialogButtonAction != -1) {
-				if (d2_DialogButtonAction == 2) {
+				if (d2_DialogButtonAction == USEOBJ_CONFIRM_ACTION) {
 					buy = 1;
 					d2_DialogCloseRequested = 1;
 				} else if (d2_DialogButtonAction == 1 && ((*(char*)&gm_ClientModeFlags) & 0x80) == 0) {

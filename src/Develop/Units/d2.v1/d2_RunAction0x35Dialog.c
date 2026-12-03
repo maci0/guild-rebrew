@@ -94,7 +94,13 @@ int __cdecl d2_RunAction0x35Dialog(unsigned short* obj)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction ==
+#if defined(REBREW_GOLD)
+                0
+#else
+                2
+#endif
+            ) {
 				char ev[0xf8];
 
 				gm_StartFilteredEntitySearch(1, 5, 0xa);

@@ -3406,20 +3406,14 @@ void __cdecl fcn_00545780(char* a)
 {
 }
 
-int __cdecl d2_CreateEventBar(void)
-{
-	return 0;
-}
+
 
 char* __cdecl fcn_005462a0(void)
 {
 	return (void*) 0;
 }
 
-int __cdecl he_CreateEventGfxInfo(void* a)
-{
-	return 0;
-}
+
 
 
 
@@ -3639,10 +3633,7 @@ int __cdecl d2_RunTechTreeDialog(int a, int b)
 	return 0;
 }
 
-int __cdecl d2_ShowProductionDialog(int a)
-{
-	return 0;
-}
+
 
 int __cdecl d2_RunProductionTradeDialog(int a)
 {
@@ -3674,10 +3665,7 @@ int __cdecl fcn_005a02b0(char* a)
 	return 0;
 }
 
-int __cdecl d2_ShowWeinkellerDialog(char* a)
-{
-	return 0;
-}
+
 
 int __cdecl d2_RunStammtischDialog(char* a, char* b)
 {
@@ -3706,10 +3694,7 @@ int __cdecl fcn_005a6e90(void)
 
 
 
-int __cdecl d2_RunAmtsbewerbungDialog(void* a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005aa860(unsigned short* a)
 {

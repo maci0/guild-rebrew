@@ -25,15 +25,8 @@ void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
 #define g_6a4120 ((char*)0x6251d4)
 #define g_77670a (*(unsigned char*)0x6f366a)
-#define gm_DifficultyLevel (*(int*)0x6f23fc)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_CurrentElementId (*(int*)0x5fe710)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define INTRO_MENU_ACCEPT_ACTION 0
 #else
 #define INTRO_MENU_ACCEPT_ACTION 2

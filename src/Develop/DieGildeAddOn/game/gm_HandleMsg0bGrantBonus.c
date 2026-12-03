@@ -26,7 +26,7 @@ int __cdecl gm_HandleMsg0bGrantBonus(void* request)
 	v = gm_RandomMod(3);
 	d = (double) v + *&dbl_2_0;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) *
-	    *(double*) ((int) &dbl_2_0 + 0x2410));
+	    (1.0 / 120.0));
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf,

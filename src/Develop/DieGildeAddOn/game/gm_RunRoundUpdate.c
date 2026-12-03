@@ -67,6 +67,7 @@ int __cdecl d2_CreateScrollPerga();
 int __cdecl cm_StepCommandQueue();
 int __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -154,7 +155,7 @@ void __cdecl gm_RunRoundUpdate(void)
 #if defined(REBREW_GOLD)
 		gm_PackGameTime((int) &g_current_year, timeBuf);
 #else
-		gm_PackGameTime(((int) &d3_BuildingCategorySceneIndices + 0x1100), timeBuf);
+		gm_PackGameTime((int) &gm_GameTime, timeBuf);
 #endif
 		d2_SetForm(tmpVal, 0);
 		d2_DestroyForm(tmpVal);

@@ -47,9 +47,7 @@ int __cdecl d2_RunRaeuberlagerTargetDialog(int a0, char* a1)
 	return 0;
 }
 
-void __cdecl d2_RunWorldHudLoop(void)
-{
-}
+
 
 
 

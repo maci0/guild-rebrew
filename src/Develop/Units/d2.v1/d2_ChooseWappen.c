@@ -20,6 +20,11 @@ typedef struct {
 
 #define HOUSES 768
 #define DISTRICT0 0x59a
+#ifdef REBREW_GOLD
+#define WAPPEN_CONFIRM_ACTION 0
+#else
+#define WAPPEN_CONFIRM_ACTION 2
+#endif
 
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern char gm_EntitySlotTable[];
@@ -36,7 +41,11 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int n, ...);
+#ifdef REBREW_GOLD
+int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
+#else
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
+#endif
 void __cdecl d2_AddToRadioGroup(int g, int id);
 void __cdecl d2_SetElementEnabled(int i, int flag);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -108,7 +117,7 @@ void __cdecl d2_ChooseWappen(void)
 		else {
 			d2_SetElementEnabled(back, 0);
 		}
-		if (d2_DialogButtonAction == 2 && g_102cbc4[grp].sel != -1) {
+		if (d2_DialogButtonAction == WAPPEN_CONFIRM_ACTION && g_102cbc4[grp].sel != -1) {
 			me_h = &((House5c80*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
 			district = g_102cbc4[grp].sel + DISTRICT0;
 			found = 0;

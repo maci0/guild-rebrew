@@ -87,9 +87,7 @@ void __cdecl d2_RunOfficeDiscordDialog(int a)
 
 
 
-void __cdecl d2_ShowGeliebteDialog(char* a)
-{
-}
+
 
 
 

@@ -15,6 +15,12 @@ void* __cdecl he_fn_Handlung(void);
 void* __cdecl he_StartHandlungSearch(int, ...);
 void* __cdecl gm_SearchTable67(int);
 
+#ifdef REBREW_GOLD
+#define SALE_CONFIRM_ACTION 0
+#else
+#define SALE_CONFIRM_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x005c2910 */
 /* ADDRESS: GOLDDE 0x005a4d50 */
 void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
@@ -44,7 +50,7 @@ void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == SALE_CONFIRM_ACTION) {
 			if (d2_CurrentElementId == saved) {
 				cm_RequestChangeBits(*(int*) (e + 1), 0x5a, 2, 0, 2);
 				he_FreeAction(u);

@@ -33,6 +33,8 @@ extern int d2_RadioGroupItems[1];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59c180: addresses read from its body (D18) */
 #define ADDR_6AC354 0x655f24
+#elif defined(REBREW_GOLD)
+#define ADDR_6AC354 0x62cc6c
 #else
 #define ADDR_6AC354 0x6ac354
 #endif
@@ -83,7 +85,13 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
                     choiceIndex = i;
             }
         }
-        else if (d2_DialogButtonAction == 2)
+        else if (d2_DialogButtonAction ==
+#if defined(REBREW_GOLD)
+            0
+#else
+            2
+#endif
+        )
         {
             if (d2_CurrentElementId == confirmButton)
             {
@@ -123,7 +131,13 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
         }
         if (io_RightButtonReleased != 0)
             d2_DialogCloseRequested = 1;
-    } while (main_RunFrameLoop((void *)0x5b9980, 0x677c7) != 0);
+    } while (main_RunFrameLoop((void *)
+#if defined(REBREW_GOLD)
+        0x5ae390
+#else
+        0x5b9980
+#endif
+    , 0x677c7) != 0);
     d2_DestroyForm(h);
     d2_ClearRadioGroup(groupId);
 }

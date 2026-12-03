@@ -126,6 +126,7 @@ void __cdecl d2_CenterTopLevelWindows(int);
 #define ADDR_7F4E09 0x7f4e09
 #endif
 #endif
+/* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDE 0x00527eb0 */
 void __cdecl d2_RunRoundSummaryDialog(void)

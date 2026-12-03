@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_ActiveTownIndex[];
 extern char g_68d704[];
 extern char g_7e46ac[];
@@ -29,14 +30,14 @@ int __cdecl d2_RunBonusAmountDialog(void)
     void *edi, *esi;
 
     keep = x;
-    if (!gm_CheckEntityStock((int *) &gm_EntitySlotTable + *(unsigned short *)((int) &d2_DialogCloseRequested + 0x31c) * 135,
+    if (!gm_CheckEntityStock((int *) &gm_EntitySlotTable + gm_LocalPlayerSlot * 135,
                     0x140, *(unsigned char *) &gm_ActiveTownIndex))
         return 0;
 
     edi = d2_LoadForm(0, 0, (int) &g_68d704);
     v = io_AppendText(0x4141, *(unsigned char *) &gm_ActiveTownIndex);
     esi = d2_GetWindowListItem(edi, 0, v);
-    v = gm_AccumulateTyped2((int *) &gm_EntitySlotTable + *(unsigned short *)((int) &d2_DialogCloseRequested + 0x31c) * 135);
+    v = gm_AccumulateTyped2((int *) &gm_EntitySlotTable + gm_LocalPlayerSlot * 135);
     if (v >= 0x12c0)
         v = 0x12c0;
     v = v / 32;
@@ -49,7 +50,13 @@ int __cdecl d2_RunBonusAmountDialog(void)
     for (;;) {
         x = 1;
         v = *&d2_DialogButtonAction;
-        if (v != 2) {
+        if (v !=
+#if defined(REBREW_GOLD)
+            0
+#else
+            2
+#endif
+        ) {
             if (v == x)
                 goto c1;
             if (*(unsigned char *)((int) &io_RightButtonReleased + 0x1070) != x)

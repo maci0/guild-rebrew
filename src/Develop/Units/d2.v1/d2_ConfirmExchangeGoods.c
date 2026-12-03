@@ -1,9 +1,10 @@
 
 
 #include <string.h>
-#pragma intrinsic(memset)
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 
 
@@ -34,6 +35,19 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define CONFIRM_FORM ((char*)0x62bb9c)
+#define CONFIRM_FEE (*(double*)0x5eed08)
+#define CONFIRM_ACCEPT 0
+#define CONFIRM_OWNER_ID (((ENTITY_SLOT*)0x770b80)[((BUILDING_RECORD*)who)->slot_index.u16].entity_id.s32)
+#else
+#define CONFIRM_FORM g_6aacdc
+#define CONFIRM_FEE g_665fb0
+#define CONFIRM_ACCEPT 2
+#define CONFIRM_OWNER_ID (((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*)who)->slot_index.u16].entity_id)
+#endif
+
+/* ADDRESS: GOLD 0x0059d560 */
 /* ADDRESS: GOLDDE 0x0058b3c0 */
 int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 {
@@ -45,7 +59,7 @@ int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 	char msg[0xf8];
 
 	res = 0;
-	h = d2_LoadForm(0, 0, g_6aacdc);
+	h = d2_LoadForm(0, 0, CONFIRM_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1909), w, n * 2 + 0x9a8, &((D2_GOODS_PROTO_ROW*)gm_TownTable)[k], k);
@@ -54,21 +68,21 @@ int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == CONFIRM_ACCEPT) {
 				a = gm_TradeUnitsToAmount(w, n);
-				fa = (a * g_665fb0);
+				fa = (a * CONFIRM_FEE);
 				b = gm_TradeUnitsToAmount(1, n);
 				if (!((float) b < fa)) {
 					b = gm_TradeUnitsToAmount(1, n);
 					fa = b;
 				}
-				cm_SendSellObjekt(-1, *(int*) (who + 1), n, a, gm_ActiveTownIndex, 0);
+				cm_SendSellObjekt(-1, ((BUILDING_RECORD*)who)->entity_id.s32, n, a, gm_ActiveTownIndex, 0);
 				memset(msg, 0, sizeof(msg));
 				msg[4] = 0x27;
 				*(int*) (msg + 0xc) = -1;
 				msg[0x36] = 1;
-				*(int*) (msg + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (who + 0x27)].entity_id;
-				*(int*) (msg + 0x58) = *(int*) (who + 1);
+				*(int*) (msg + 8) = CONFIRM_OWNER_ID;
+				*(int*) (msg + 0x58) = ((BUILDING_RECORD*)who)->entity_id.s32;
 				msg[0x5c] = k;
 				*(int*) (msg + 0x60) = (a - fa);
 				cm_SendCopyEntityData(msg);

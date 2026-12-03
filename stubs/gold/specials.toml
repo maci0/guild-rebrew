@@ -2084,3 +2084,33 @@ impl = ""
 
 [specials.d2_OpenRentAGraveDialog]
 impl = ""
+
+[specials.d2_CreateEventBar]
+impl = ""
+
+[specials.d2_RunAmtsbewerbungDialog]
+impl = ""
+
+[specials.d2_ShowProductionDialog]
+impl = ""
+
+[specials.d2_ShowWeinkellerDialog]
+impl = ""
+
+[specials.he_CreateEventGfxInfo]
+impl = ""
+
+[specials.d2_RunWorldHudLoop]
+impl = ""
+
+[specials.d2_ShowGeliebteDialog]
+impl = ""
+
+[specials.d2_RunHandelSuchenDialog]
+impl = ""
+
+[specials.d2_RunMeisterpruefungDialog]
+impl = ""
+
+[specials.he_CreateAnimatedEntityMarker]
+impl = ""

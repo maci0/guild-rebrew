@@ -34,6 +34,7 @@ void __cdecl d2_MoveElement(short, short, int);
 #define EVENT_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270
 #endif
 
+/* ADDRESS: GOLD 0x0053db90 */
 /* ADDRESS: GOLDDE 0x0052bf60 */
 void __cdecl d2_CreateEventBar(void)
 {

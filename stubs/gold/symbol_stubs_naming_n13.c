@@ -135,9 +135,7 @@ void __cdecl d2_RunEquipmentDialog(int a)
 
 
 
-void __cdecl d2_RunHandelSuchenDialog(int a, int b)
-{
-}
+
 
 
 

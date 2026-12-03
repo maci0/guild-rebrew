@@ -58,7 +58,9 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl gm_GetBuildingTypeCategory(int);
 unsigned int __cdecl gm_CanBuildBuildingType(int, int);
+#ifndef REBREW_GOLD
 int __cdecl d2_ShowTxt(int, int, char*, int);
+#endif
 int __cdecl gm_CalcBuildingCost(unsigned char*, int);
 void __cdecl d2_FormatCurrencyString(int, unsigned char, char*);
 int __cdecl d2_SetElementFont(int, int);
@@ -77,6 +79,42 @@ int __cdecl cm_SendCopyEntityData(char*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+int __cdecl d2_GetWindowChildByIndex(int, int);
+void __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+unsigned int __cdecl gm_IsBuildingTypeAllowed(int, int);
+int __cdecl d2_AssignElementFont(int, int);
+void __cdecl d2_FreeWindowSlot(int);
+#define ADDR_6AA298 0x62b188
+#define ADDR_10162E8 0xf8f4b8
+#define ADDR_10162EC 0xf8f4bc
+#define ADDR_10162F0 0xf8f4c0
+#define ADDR_10162F4 0xf8f4c4
+#define ADDR_7F4E06 0x770ce6
+#define ADDR_7F4E04 0x770ce4
+#define BUILD_MENU_NAMES 0x143b3f8
+#define BUILD_MENU_NAMES_END 0x143c738
+#define D2_WIN_STRIDE 0x3c4
+#define D2_CENTER_DLG d2_CenterTopLevelWindows
+#define D2_GET_FORM_WIN d2_GetWindowChildByIndex
+#define D2_CREATE_SCROLLBAR d2_AddSpinControl
+#define GM_CAN_BUILD gm_IsBuildingTypeAllowed
+#define D2_SET_ELEM_FONT d2_AssignElementFont
+#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_028)
+#define D2_CTL_V03C(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_02c)
+#define D2_CTL_DISABLED(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].hidden)
+#define D2_CTL_V058(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_048)
+#define D2_CTL_V05C(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_04c)
+#define D2_CTL_V060(id) (*(int*)&((D2_CONTROL_GOLD*)g_00f8f080)[(id)].unk_050[0])
+#define D2_CTL_WIDTH(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].width)
+#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_05c)
+#define D2_CTL_NAME(id) ((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(id)] + 0x0bc)
+#define D2_CTL_V1CC(id) (*(int*)((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(id)] + 0x1bc))
+#define D2_CTL_FLAGS1D0(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].flags_1c0)
+#define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_1d0)
+#else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57eb00: addresses read from its body (D18) */
 #define ADDR_6AA298 0x654440
 #define ADDR_10162E8 0xfbb748
@@ -85,6 +123,8 @@ void __cdecl d2_DestroyForm(int);
 #define ADDR_10162F4 0xfbb754
 #define ADDR_7F4E06 0x79cea6
 #define ADDR_7F4E04 0x79cea4
+#define BUILD_MENU_NAMES 0x144b4b8
+#define BUILD_MENU_NAMES_END 0x144c7f8
 #else
 #define ADDR_6AA298 0x6aa298
 #define ADDR_10162E8 0x10162e8
@@ -93,13 +133,28 @@ void __cdecl d2_DestroyForm(int);
 #define ADDR_10162F4 0x10162f4
 #define ADDR_7F4E06 0x7f4e06
 #define ADDR_7F4E04 0x7f4e04
-#endif
-#if defined(REBREW_GOLDDE)
-#define BUILD_MENU_NAMES 0x144b4b8
-#define BUILD_MENU_NAMES_END 0x144c7f8
-#else
 #define BUILD_MENU_NAMES 0x14a6558
 #define BUILD_MENU_NAMES_END 0x14a7898
+#endif
+#define D2_WIN_STRIDE 0x3cc
+#define D2_CENTER_DLG d2_CenterDialogWindows
+#define D2_GET_FORM_WIN d2_GetFormWindow
+#define D2_CREATE_SCROLLBAR d2_CreateWindowScrollbar
+#define GM_CAN_BUILD gm_CanBuildBuildingType
+#define D2_SET_ELEM_FONT d2_SetElementFont
+#define D2_DESTROY_FORM d2_DestroyForm
+#define D2_CTL_V038(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_038)))
+#define D2_CTL_V03C(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_03c)))
+#define D2_CTL_DISABLED(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].disabled)))
+#define D2_CTL_V058(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_058)))
+#define D2_CTL_V05C(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_05c)))
+#define D2_CTL_V060(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_060)))
+#define D2_CTL_WIDTH(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].width)))
+#define D2_CTL_V06C(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)))
+#define D2_CTL_NAME(id) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)] + 0x0cc))
+#define D2_CTL_V1CC(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_1cc)))
+#define D2_CTL_FLAGS1D0(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].flags_1d0)))
+#define D2_CTL_V1E0(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_1e0)))
 #endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDE 0x0057eb00 */
@@ -136,14 +191,14 @@ void __cdecl d2_ShowBuildingMenu(void)
 	}
 	d2_DispatchTutorialInput(0xe, 0, 0, 0);
 	hwnd = d2_LoadForm(0, 0, (char*) ADDR_6AA298);
-	d2_CenterDialogWindows(hwnd);
+	D2_CENTER_DLG(hwnd);
 	d2_SetForm(hwnd, 0);
-	i = d2_CurrentWindowId * 0x3cc;
+	i = d2_CurrentWindowId * D2_WIN_STRIDE;
 	*(int*) (i + ADDR_10162E8) = 0x18;
 	*(int*) (i + ADDR_10162EC) = 0x18;
 	*(int*) (i + ADDR_10162F0) = 0x18;
 	*(int*) (i + ADDR_10162F4) = 0x18;
-	d2_CreateWindowScrollbar(0x20c, 0x168, d2_CurrentWindowId, d2_GetFormWindow(hwnd, 3), 0x5a, &ida, &idc, &idb);
+	D2_CREATE_SCROLLBAR(0x20c, 0x168, d2_CurrentWindowId, D2_GET_FORM_WIN(hwnd, 3), 0x5a, &ida, &idc, &idb);
 	d2_SetForm(hwnd, 1);
 	io_AppendText((char*) (0x17eb));
 	d2_SetForm(hwnd, 2);
@@ -169,25 +224,25 @@ void __cdecl d2_ShowBuildingMenu(void)
 		id = d2_AddElementToWindow((count % 2) * 0x46 + 0x30, (count / 2) * 0x5a + 0x0f, i + 0x6d4, d2_CurrentWindowId);
 		ids[i] = id;
 		if (flag == 0) {
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c)) = 1;
-			strcpy((((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), g_14a7898[i]);
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1e0)) = -1;
+			D2_CTL_V05C(id) = 1;
+			strcpy(D2_CTL_NAME(id), g_14a7898[i]);
+			D2_CTL_FLAGS1D0(id) = 3;
+			D2_CTL_V1CC(id) = 0x54;
+			D2_CTL_V1E0(id) = -1;
 		} else {
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].disabled)) = 1;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_060)) = 1;
+			D2_CTL_DISABLED(id) = 1;
+			D2_CTL_V060(id) = 1;
 		}
 		count++;
 		flag = 0;
 	}
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[ids[g_6aa0a8]].value_038)) = 1;
+	D2_CTL_V038(ids[g_6aa0a8]) = 1;
 	do {
 		if (d2_DialogButtonAction >= 0x6d4 && d2_DialogButtonAction < 0x6de) {
 			g_6aa0a8 = d2_DialogButtonAction - 0x6d4;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[ids[g_6aa0a8]].value_038)) = 1;
+			D2_CTL_V038(ids[g_6aa0a8]) = 1;
 			if (prev != -1) {
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[ids[prev]].value_038)) = 0;
+				D2_CTL_V038(ids[prev]) = 0;
 			}
 		}
 		if (g_6aa0a8 != prev) {
@@ -209,28 +264,28 @@ void __cdecl d2_ShowBuildingMenu(void)
 			do {
 				if (gm_GetBuildingTypeCategory(idx) == g_6aa0a8) {
 					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
-					avail = gm_CanBuildBuildingType(idx, gm_LocalPlayerSlot);
+					avail = GM_CAN_BUILD(idx, gm_LocalPlayerSlot);
 					if (avail == 1) {
 						if (p->category != 0x0f && p->category != 6) {
 							id = d2_AddElementToWindow((count % 3) * 0x46 + 0x30, (count / 3) * 0x5a + 0x0f, idx + 0x427, d2_CurrentWindowId);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_058)) = 1;
-							strcpy((((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), *(char**) rec);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
+							D2_CTL_V058(id) = 1;
+							strcpy(D2_CTL_NAME(id), *(char**) rec);
+							D2_CTL_FLAGS1D0(id) = 3;
+							D2_CTL_V1CC(id) = 0x54;
 							d2_FormatCurrencyString(gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), idx), gm_ActiveTownIndex, buf);
 							txt = d2_ShowTxt((count % 3) * 0x46 + 2, (count / 3) * 0x5a + 0x3f, str_empty, d2_CurrentWindowId);
-							d2_SetElementFont(txt, 0x54);
+							D2_SET_ELEM_FONT(txt, 0x54);
 							d2_SetLabelText(txt, buf);
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[txt].width)) = 0x8c;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[txt].value_06c)) = 1;
+							D2_CTL_WIDTH(txt) = 0x8c;
+							D2_CTL_V06C(txt) = 1;
 							count++;
 						}
 					} else {
 						if (avail == 2) {
 							id = d2_AddElementToWindow((count % 3) * 0x46 + 0x30, (count / 3) * 0x5a + 0x0f, 0x4fb, d2_CurrentWindowId);
-							*(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)) = str_empty[0];
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
-							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
+							*(D2_CTL_NAME(id)) = str_empty[0];
+							D2_CTL_FLAGS1D0(id) = 3;
+							D2_CTL_V1CC(id) = 0x54;
 							count++;
 						}
 					}
@@ -244,8 +299,8 @@ void __cdecl d2_ShowBuildingMenu(void)
 		if (d2_DialogButtonAction >= 0x427 && d2_DialogButtonAction <= 0x47f) {
 			i = d2_DialogButtonAction - 0x427;
 			if (prevIdx != -1) {
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[prevIdx].value_038)) = 0;
-				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[prevIdx].value_03c)) = 0;
+				D2_CTL_V038(prevIdx) = 0;
+				D2_CTL_V03C(prevIdx) = 0;
 			}
 			prevIdx = d2_CurrentElementId;
 			if (mode != 0) {
@@ -293,7 +348,7 @@ skip_place:
 		}
 	} while (main_RunFrameLoop(d2_ShowBuildingMenu, 0x657c7) != 0);
 	if (hwnd != -1) {
-		d2_DestroyForm(hwnd);
+		D2_DESTROY_FORM(hwnd);
 	}
 	g_7746f8 = 0;
 	d2_DispatchTutorialInput(0xe, 0, 1, 0);

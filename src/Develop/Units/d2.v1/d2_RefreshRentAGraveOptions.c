@@ -27,7 +27,11 @@ extern int d2_CurrentWindowId;
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 void __cdecl d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD

@@ -43,6 +43,13 @@ void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 int __cdecl cm_GetCommandStatus(int handle);
 int __cdecl main_RunFrameLoop(int func, int id);
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define RESIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
+#else
+#define RESIDENCE_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
+#endif
+
 /* ADDRESS: GOLDTL 0x0059fa80 */
 /* ADDRESS: GOLDDE 0x00584900 */
 void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
@@ -81,7 +88,7 @@ void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 	id_a = pair[0];
 	id_b = pair[1];
 	d2_SetForm(dialog, 2);
-	*(int*) (cmd + 0x10) = (*(int*) (d2_CurrentWindow + 0xc) - (int) *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
+	*(int*) (cmd + 0x10) = (RESIDENCE_WINDOW_WIDTH - (int) *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
 	*(int*) (cmd + 0x14) = 0x19;
 	*(unsigned int*) cmd = (unsigned int) v6;
 	*(unsigned int*) (cmd + 0x30) = 0;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char g_14a5320[];
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
@@ -23,7 +24,7 @@ void __cdecl d2_ShowWeinkellerDialog(void)
 	int n;
 	int mode;
 
-	slot = (char*) &gm_EntitySlotTable + (unsigned int) *(unsigned short*) ((int) &d2_DialogCloseRequested + 0x31c) * 0x21c;
+	slot = (char*) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c;
 	h = d2_LoadForm(0, 0, "locations\\wohnsitz\\weinkeller");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);

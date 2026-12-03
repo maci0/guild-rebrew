@@ -43,20 +43,19 @@ void __cdecl d2_RunContactMenu(void*);
 /* ADDRESS: GOLDDE 0x0058d3a0 */
 void __cdecl d2_EnterObjektInterior(void* objMessage)
 {
-	void* message;
 	int save10;
 	int save[7];
 	char v1;
-	char* saved688;
+	int saved688;
+	int saved68c;
 	void* t;
 	int sub;
 
-	message = objMessage;
 	sub = -1;
 	save10 = *&d3_CurrentContextIndex;
-	*(void**) &sv_SelectedBuilding = message;
-	*&evt_ActiveContextId = *(int*) ((char*) message + 2);
-	g_675310 = *(int*) ((char*) message + 2);
+	*(void**) &sv_SelectedBuilding = objMessage;
+	*&evt_ActiveContextId = *(int*) ((char*) objMessage + 2);
+	g_675310 = *(int*) ((char*) objMessage + 2);
 	g_774658 = g_774650 + 1;
 	save[0] = *(int*) &d3_SavedCameraPos;
 	save[1] = *(int*) &d3_SavedCameraPosY;
@@ -67,18 +66,18 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	save[6] = *(int*) &d3_CameraTargetRotZ;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
-	v1 = *(char*) (*(unsigned short*) message + (unsigned long)&init_SceneContextIndices);
+	v1 = *(char*) (*(unsigned short*) objMessage + (unsigned long)&init_SceneContextIndices);
 	if (v1 != (char) 0xfe) {
 		if (v1 == (char) 0xff || *(char*) ((int) v1 * OBJEKT_SCENE_STRIDE + OBJEKT_SCENE_DIRTY_FLAGS) != 0) {
 			d2_SuppressOverlay = 1;
-			init_LoadObjektScene(*(unsigned short*) message);
+			init_LoadObjektScene(*(unsigned short*) objMessage);
 			d2_SuppressOverlay = 0;
 		}
-		*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = *(unsigned short*)message;
-		d3_SelectSceneContext(*(char*) (*(unsigned short*)message + (unsigned long)&init_SceneContextIndices), 0);
+		*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = *(unsigned short*)objMessage;
+		d3_SelectSceneContext(*(char*) (*(unsigned short*)objMessage + (unsigned long)&init_SceneContextIndices), 0);
 		d3_InitUniverse(3);
-		d3_UpdateBuildingView(*(void**) &d2_InteriorBuilding, *(unsigned short*)message);
-		d3_SetupInteriorScene(*(void**) &d2_InteriorBuilding, message);
+		d3_UpdateBuildingView(*(void**) &d2_InteriorBuilding, *(unsigned short*)objMessage);
+		d3_SetupInteriorScene(*(void**) &d2_InteriorBuilding, objMessage);
 		if (*(void**) &d3_ActiveScene != 0) {
 			t = *(void**) ((char*) *(void**) &d3_ActiveScene + 0x3c8);
 			if (t != 0 && *(void**) ((char*) t + 0x210) != 0) {
@@ -89,24 +88,19 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 		sub = *&evt_LastGfxScriptId;
 		d3_SetNodePosition(*(void**) &d3_ActiveCamera, (char*) *(void**) &d3_ActiveCamera + 0x5c);
 		d3_SetObjectRotation(*(void**) &d3_ActiveCamera, (char*) *(void**) &d3_ActiveCamera + 0x90);
-		saved688 = (char*)d3_CameraHorizontalIndex;
+		saved688 = d3_CameraHorizontalIndex;
 		*(int*) &d3_SavedCameraPos = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x4c);
 		*(int*) &d3_SavedCameraPosY = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x50);
 		*(int*) &d3_SavedCameraPosZ = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x54);
 		*(int*) &d3_CameraTargetRotation = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x84);
 		*(int*) &d3_CameraTargetRotY = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x88);
 		*(int*) &d3_CameraTargetRotZ = *(int*) ((char*) *(void**) &d3_ActiveCamera + 0x8c);
-		objMessage = *(void**)&d3_CameraVerticalStep;
-		*(void**)&d3_CameraHorizontalIndex = 0;
-		*(void**)&d3_CameraVerticalStep = 0;
-	} else {
-		saved688 = objMessage;
+		saved68c = d3_CameraVerticalStep;
+		d3_CameraHorizontalIndex = 0;
+		d3_CameraVerticalStep = 0;
 	}
 	*(char*) &d3snd_AmbientEnabled = 0;
-	switch (*(unsigned short*)message) {
-	case 0x205:
-		d2_RunFriedhofKapelleMenu(*(void**) &d2_InteriorBuilding);
-		break;
+	switch (*(unsigned short*)objMessage) {
 	case 0x2c:
 	case 0x109:
 		d2_RunUpgradeTechTreeHud(*(void**) &d2_InteriorBuilding);
@@ -122,6 +116,9 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 		break;
 	case 0x107:
 		d2_RunGildeInfoHud(*(void**) &d2_InteriorBuilding);
+		break;
+	case 0x205:
+		d2_RunFriedhofKapelleMenu(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x211:
 		d2_RunFriedhofInteriorHud(*(void**) &d2_InteriorBuilding);
@@ -139,7 +136,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 		d2_RunFortuneTellerHud(*(void**) &d2_InteriorBuilding);
 		break;
 	default:
-		d2_RunDefaultBuildingInterior(message);
+		d2_RunDefaultBuildingInterior(objMessage);
 		break;
 	}
 	*(char*) &d3snd_AmbientEnabled = 1;
@@ -173,11 +170,11 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	save10 = *(int*) (*(int*) &d2_InteriorBuilding + 0x5d);
 	g_675310 = *(int*) ((char*) gm_QueryEntities(save10, 2, 6, 0, 0xfd) + 2);
 	g_774658 = g_774650;
-	*(void**)&d3_CameraVerticalStep = objMessage;
+	d3_CameraVerticalStep = saved68c;
 	*(int*) &d3_SavedCameraPos = save[0];
 	*(int*) &d3_SavedCameraPosY = save[1];
 	*(int*) &d3_SavedCameraPosZ = save[2];
-	*(void**)&d3_CameraHorizontalIndex = saved688;
+	d3_CameraHorizontalIndex = saved688;
 	*(int*) &d3_CameraTargetRotation = save[4];
 	*(int*) &d3_CameraTargetRotY = save[5];
 	*(int*) &d3_CameraTargetRotZ = save[6];

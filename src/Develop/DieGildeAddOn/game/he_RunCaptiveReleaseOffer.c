@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_7f4c00[];
 extern char g_6a5a10[];
+extern int g_100f884;
 extern int d2_DialogButtonAction;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, int);
@@ -50,7 +51,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
 		return;
 	case 1:
-		if (*(int*) ((int) &d2_DialogButtonAction + 0x6a8) != *(int*) (*(int*) (action + 0x74) + 8)) {
+		if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8)) {
 			return;
 		}
 		selection = *&d2_DialogButtonAction;

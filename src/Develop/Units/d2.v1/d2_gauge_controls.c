@@ -31,7 +31,11 @@ extern int g_772534;
 extern char* d2_Controls;
 extern char* txt_NoEntityName;
 
+#ifdef REBREW_GOLD
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -81,7 +85,11 @@ extern char g_68c1c8[];
 extern char str_fmt_s[];
 
 void __cdecl d2_SetForm(int, int);
+#ifdef REBREW_GOLD
+int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
+#else
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
+#endif
 void __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
 void __cdecl d2_SetLabelText(int, char*);
 int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);

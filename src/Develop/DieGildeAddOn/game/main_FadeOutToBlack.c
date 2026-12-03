@@ -19,11 +19,12 @@ void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_FreeWindowSlot(int);
+unsigned char* __cdecl d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
+void __cdecl d2_FreeOverlaySprite(unsigned char*);
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK)0x541cb0)
-#define d2_StartScreenFade ((unsigned char* (__cdecl*)(int,int,int,int,char*,int,int))0x4767c0)
+#define d2_StartScreenFade d2_CreateOverlaySprite
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_ClearBackdropResource ((void (__cdecl*)(void))0x541cb0)
-#define d2_ReleaseOverlaySprite ((void (__cdecl*)(unsigned char*))0x476850)
+#define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
 #define d2_ScreenHeight g_00fb9070
 #define g_1040494 g_00fb9072
 #define g_7e1d40 (*(int*)0x75df00)

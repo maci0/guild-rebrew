@@ -47,11 +47,14 @@ void __cdecl d2_LoadingScreenTimerCallback(void);
 #if defined(REBREW_GOLD)
 void __cdecl d2_MoveElement(short, short, int);
 void __cdecl d2_CenterWindowAxes(int, unsigned char);
-#define d2_ClearScreen ((void (__cdecl*)(void))0x46e980)
-#define d2_SetBackdropResource ((void (__cdecl*)(int))0x46cfc0)
-#define d3_SetViewport ((void (__cdecl*)(float,float,float,float,int,int,int,int,int))0x43b950)
-#define d2_AddWindowValueGauge ((int (__cdecl*)(int,int,int,int,int,int,int,int))0x46a950)
-#define d2_RenderAndPresentFrame ((void (__cdecl*)(void))0x46e140)
+void __cdecl d2_ResetDisplaySurface(void);
+#define d2_ClearScreen d2_ResetDisplaySurface
+void __cdecl d2_DrawSpritesWithSurfaceRestore(int);
+#define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
+int __cdecl d2_AddWindowSlider(int,int,int,int,int,int,int,int);
+#define d2_AddWindowValueGauge d2_AddWindowSlider
+void __cdecl d2_UpdateUiAndPresent(void);
+#define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK)0x541cb0)
 #define g_1040480 (*(int*)0xfb9060)
 #define g_1040488 (*(int*)0xfb9068)

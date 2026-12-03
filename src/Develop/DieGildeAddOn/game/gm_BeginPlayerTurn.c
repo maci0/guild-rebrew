@@ -234,6 +234,7 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define ADDR_10161B4 0x10161b4
 #endif
 #endif
+/* ADDRESS: GOLD 0x00538740 */
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDE 0x00526b30 */
 void __cdecl gm_BeginPlayerTurn(void)

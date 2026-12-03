@@ -29,6 +29,20 @@ void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl io_FormatTextBuffer(char*, int, int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl d3_EndCameraAndUiMode(void);
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+int __cdecl d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+#define MEISTER_WINDOW_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
+#define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->height)
+#define MEISTER_ADD_GAUGE d2_AddWindowSlider
+#define MEISTER_CONFIRM_ACTION 0
+#else
+#define MEISTER_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
+#define MEISTER_WINDOW_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
+#define MEISTER_ADD_GAUGE d2_AddWindowValueGauge
+#define MEISTER_CONFIRM_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x005a02b0 */
 /* ADDRESS: GOLDDE 0x00585130 */
 int __cdecl d2_RunMeisterpruefungDialog(void)
@@ -88,16 +102,16 @@ int __cdecl d2_RunMeisterpruefungDialog(void)
 		else {
 			d2_SetForm(h, 1); io_AppendText((char*) (0x15bb)); d2_SetForm(h, 2);
 			io_AppendText((char*) (0x15bc), *(unsigned short*) slot, info);
-			d = d2_AddWindowValueGauge(0x1c,
-			    *(int*) (d2_CurrentWindow + 0x10) - 0x3c,
-			    *(int*) (d2_CurrentWindow + 0xc) - 0x40, 0, 0x64, 0x83,
+			d = MEISTER_ADD_GAUGE(0x1c,
+			    MEISTER_WINDOW_HEIGHT - 0x3c,
+			    MEISTER_WINDOW_WIDTH - 0x40, 0, 0x64, 0x83,
 			    0x42, d2_CurrentWindowId);
 			d2_SetElementValue(d, 0, 0x64, (int) (grade * 100.0f));
 		}
 	}
 	while (main_RunFrameLoop((void*) d2_RunMeisterpruefungDialog, 0x677c7) != 0) {
 		if ((mode = d2_DialogButtonAction) != -1 && grade >= 1.0) {
-			if (mode == 2) {
+			if (mode == MEISTER_CONFIRM_ACTION) {
 				if (*(int*) (slot + 0x194) < 4) {
 					io_FormatTextBuffer(text, 0x74, 4);
 					d2_ShowModalMessageBox(text, 4);

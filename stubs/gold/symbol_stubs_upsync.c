@@ -764,10 +764,7 @@ int __cdecl gv_FindEntityGraveSlot(int a, unsigned char** b, void** c)
 	return 0;
 }
 
-char* __cdecl he_CreateAnimatedEntityMarker(char* a, char* b, char* c)
-{
-	return (void*) 0;
-}
+
 
 
 

@@ -1,5 +1,5 @@
 #include <string.h>
-#pragma intrinsic(memset)
+#include "Develop/DieGildeAddOn/game/building_record.h"
 
 typedef struct {
 	int sel;
@@ -56,6 +56,58 @@ void __cdecl d2_ScrollWindow(int, int, int);
 void __cdecl d2_RunWechselGebuehrenDialog(char*);
 void __cdecl d2_ShowMoneyExchangeDialog(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+void __cdecl d2_DrawWindowFrame(int, int, int);
+int __cdecl d2_ShowTxt(short, short, char*, int);
+void __cdecl d2_ApplyElementEnabled(int, int);
+void __cdecl d2_ResetSelectedControl(void);
+void __cdecl d2_SetElementValue(int, ...);
+int __cdecl gm_SumContainerGold(int);
+void __cdecl d2_BuildItemList(void*, int, int, int);
+void __cdecl d2_SetElementEnabledVisibility(int, int);
+#define gm_SumContainerCredits gm_SumContainerGold
+#define d2_PopulateGeldleiheRows d2_BuildItemList
+#define d2_SetElementEnabled d2_SetElementEnabledVisibility
+#define WECHSEL_FORM ((char*)0x62bb44)
+#define WECHSEL_EMPTY ((char*)0x631090)
+#define WECHSEL_BUTTON1 (*(int*)0x14405d8)
+#define WECHSEL_BUTTON2 (*(int*)0x144a118)
+#define WECHSEL_ACCEPT 0
+#define WECHSEL_FRAME d2_DrawWindowFrame
+#define WECHSEL_TEXT d2_ShowTxt
+#define WECHSEL_VISIBLE d2_ApplyElementEnabled
+#define WECHSEL_CLEAR d2_ResetSelectedControl
+#define WECHSEL_VALUE d2_SetElementValue
+#define WECHSEL_X(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].x)
+#define WECHSEL_Y(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].y)
+#define WECHSEL_HEIGHT(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].height)
+#define WECHSEL_FONT(id) ((*(D2_CONTROL_GOLD**)0xf8f080)[id].font)
+#define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->x)
+#define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
+#define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*)0xf8f120)[i].margin[n])
+#define WECHSEL_SELF ((void*)0x59d730)
+#else
+#define WECHSEL_FORM g_6aac84
+#define WECHSEL_EMPTY str_empty
+#define WECHSEL_BUTTON1 g_14ab738
+#define WECHSEL_BUTTON2 g_14b5278
+#define WECHSEL_ACCEPT 2
+#define WECHSEL_FRAME d2_DrawPanelFrame
+#define WECHSEL_TEXT d2_EqualizeWindowButtonWidths
+#define WECHSEL_VISIBLE d2_SetSlotVisibility
+#define WECHSEL_CLEAR d2_ClearSelectedControl
+#define WECHSEL_VALUE d2_CreateGuiWindow
+#define WECHSEL_X(id) (((D2_CONTROL_TL*)d2_Controls)[id].x)
+#define WECHSEL_Y(id) (((D2_CONTROL_TL*)d2_Controls)[id].y)
+#define WECHSEL_HEIGHT(id) (((D2_CONTROL_TL*)d2_Controls)[id].height)
+#define WECHSEL_FONT(id) (((D2_CONTROL_TL*)d2_Controls)[id].font)
+#define WECHSEL_WINDOW_X (*(int*)(d2_CurrentWindow + 4))
+#define WECHSEL_WINDOW_Y (*(int*)(d2_CurrentWindow + 8))
+#define WECHSEL_MARGIN(n) (*(int*)(0x10162e8 + i * 0x3cc + (n) * 4))
+#define WECHSEL_SELF ((void*)0x5a6880)
+#endif
+/* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
 /* ADDRESS: GOLDDE 0x0058b590 */
 void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
@@ -93,40 +145,40 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 			*(unsigned char*)&list1[i].idx = i;
 		}
 	}
-	h = d2_LoadForm(0, 0, g_6aac84);
+	h = d2_LoadForm(0, 0, WECHSEL_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
-	d2_DrawPanelFrame(d2_CurrentWindowId, 0x73b, 0x73f);
+	WECHSEL_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
 	w2 = d2_GetWindowListItem(h, 0, 2);
 	w3 = d2_GetWindowListItem(h, 0, 3);
 	w1 = d2_GetWindowListItem(h, 0, 1);
 	w0 = d2_GetWindowListItem(h, 0, 0);
 	w4 = d2_GetWindowListItem(h, 0, 4);
 	d2_SetForm(h, 0);
-	cx = ((D2_CONTROL_TL*) (d2_Controls))[w1].x - *(int*) (d2_CurrentWindow + 4) + 2;
-	cy = ((D2_CONTROL_TL*) (d2_Controls))[w1].height -
-	     *(int*) (d2_CurrentWindow + 8) + ((D2_CONTROL_TL*) (d2_Controls))[w1].y +
+	cx = WECHSEL_X(w1) - WECHSEL_WINDOW_X + 2;
+	cy = WECHSEL_HEIGHT(w1) -
+	     WECHSEL_WINDOW_Y + WECHSEL_Y(w1) +
 	     2;
-	cb = d2_EqualizeWindowButtonWidths(cx, cy, str_empty, d2_CurrentWindowId);
-	cx = ((D2_CONTROL_TL*) (d2_Controls))[w2].x - *(int*) (d2_CurrentWindow + 4) + 2;
-	cy = ((D2_CONTROL_TL*) (d2_Controls))[w2].height -
-	     *(int*) (d2_CurrentWindow + 8) + ((D2_CONTROL_TL*) (d2_Controls))[w2].y +
+	cb = WECHSEL_TEXT(cx, cy, WECHSEL_EMPTY, d2_CurrentWindowId);
+	cx = WECHSEL_X(w2) - WECHSEL_WINDOW_X + 2;
+	cy = WECHSEL_HEIGHT(w2) -
+	     WECHSEL_WINDOW_Y + WECHSEL_Y(w2) +
 	     2;
-	label2 = d2_EqualizeWindowButtonWidths(cx, cy, str_empty, d2_CurrentWindowId);
-	((D2_CONTROL_TL*) (d2_Controls))[cb].font = 0x54;
-	((D2_CONTROL_TL*) (d2_Controls))[label2].font = 0x54;
+	label2 = WECHSEL_TEXT(cx, cy, WECHSEL_EMPTY, d2_CurrentWindowId);
+	WECHSEL_FONT(cb) = 0x54;
+	WECHSEL_FONT(label2) = 0x54;
 	d2_SetForm(h, 0);
 	i = d2_CurrentWindowId;
-	*(int*) (0x10162e8 + i * 0x3cc) = 0xe;
-	*(int*) (0x10162ec + i * 0x3cc) = 0x18;
-	*(int*) (0x10162f0 + i * 0x3cc) = 0xe;
-	*(int*) (0x10162f4 + i * 0x3cc) = 0xe;
+	WECHSEL_MARGIN(0) = 0xe;
+	WECHSEL_MARGIN(1) = 0x18;
+	WECHSEL_MARGIN(2) = 0xe;
+	WECHSEL_MARGIN(3) = 0xe;
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1900));
 	d2_SetForm(h, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, g_14ab738, g_14b5278);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, WECHSEL_BUTTON1, WECHSEL_BUTTON2);
 
-	d270 = gm_SumContainerCredits(*(int*) (obj + 0x5d));
+	d270 = gm_SumContainerCredits(((BUILDING_RECORD*)obj)->f_5d.s32);
 	if (d270 <= 0) {
 		d2_SetForm(h, 5);
 		io_AppendText((char*) (0x190a), obj);
@@ -136,15 +188,15 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 		if (list1[i].sel != -1)
 			d2_SetElementEnabled(list1[i].sel, 0);
 	}
-	while (main_RunFrameLoop((void*) 0x5a6880, 0x677c7) != 0) {
+	while (main_RunFrameLoop(WECHSEL_SELF, 0x677c7) != 0) {
 		cur = he_StartHandlungSearch(1, 0, 0x27);
 		if (cur != 0) {
-			while (cur != 0 && *(int*) (cur + 0xac) != *(int*) (obj + 1))
+			while (cur != 0 && *(int*) (cur + 0xac) != ((BUILDING_RECORD*)obj)->entity_id.s32)
 				cur = he_fn_Handlung();
 		}
 		d2_SetForm(h, 2);
 		io_AppendText(str_dollar_C);
-		io_AppendText((char*) (0x1902), *(int*) (obj + 0x69));
+		io_AppendText((char*) (0x1902), ((BUILDING_RECORD*)obj)->f_69.s32);
 		if (cur == 0)
 			io_AppendText((char*) (0x1903));
 		else
@@ -153,17 +205,17 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 			d2_DialogCloseRequested = 1;
 		ResetDisplayCounters();
 		if (cur == 0) {
-			selected = d2_PopulateInventoryGrid(*(int*) (obj + 0x5d), list2, h, 5, 1);
+			selected = d2_PopulateInventoryGrid(((BUILDING_RECORD*)obj)->f_5d.s32, list2, h, 5, 1);
 		}
 		sel2 = d2_FindSelectedListRow(list1);
 		if (cur == 0 && sel2 != -1 && selected != -1) {
 			ResetDisplayCounters();
 			if (d2_ConfirmExchangeGoods(obj, list2[selected].id, list2[selected].idx,
 			             *(unsigned char*)&list1[sel2].idx)) {
-				d2_ClearSelectedControl();
+				WECHSEL_CLEAR();
 				for (i = 0; i < 16; i++) {
 					if (list2[i].sel != -1)
-						d2_CreateGuiWindow(list2[i].sel, 0, 0, 0);
+						WECHSEL_VALUE(list2[i].sel, 0, 0, 0);
 				}
 			}
 		}
@@ -175,24 +227,24 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 		sel1 = d2_CountActiveListRows(list2);
 		sel2 = d2_CountActiveListRows(list1);
 		if (sel1 <= 4) {
-			d2_SetSlotVisibility(w1, 0);
-			d2_SetSlotVisibility(w0, 0);
-			d2_SetSlotVisibility(cb, 0);
+			WECHSEL_VISIBLE(w1, 0);
+			WECHSEL_VISIBLE(w0, 0);
+			WECHSEL_VISIBLE(cb, 0);
 		} else {
-			d2_SetSlotVisibility(w1, 1);
-			d2_SetSlotVisibility(w0, 1);
-			d2_SetSlotVisibility(cb, 1);
+			WECHSEL_VISIBLE(w1, 1);
+			WECHSEL_VISIBLE(w0, 1);
+			WECHSEL_VISIBLE(cb, 1);
 			itoa(sel1, text, 0xa);
 			d2_SetLabelText(cb, text);
 		}
 		if (sel2 <= 4) {
-			d2_SetSlotVisibility(w2, 0);
-			d2_SetSlotVisibility(w3, 0);
-			d2_SetSlotVisibility(label2, 0);
+			WECHSEL_VISIBLE(w2, 0);
+			WECHSEL_VISIBLE(w3, 0);
+			WECHSEL_VISIBLE(label2, 0);
 		} else {
-			d2_SetSlotVisibility(w2, 1);
-			d2_SetSlotVisibility(w3, 1);
-			d2_SetSlotVisibility(label2, 1);
+			WECHSEL_VISIBLE(w2, 1);
+			WECHSEL_VISIBLE(w3, 1);
+			WECHSEL_VISIBLE(label2, 1);
 			itoa(sel2, text, 0xa);
 			d2_SetLabelText(label2, text);
 		}
@@ -212,7 +264,7 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 				d2_ScrollWindow(0, 0x4c, d2_CurrentWindowId);
 			}
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == WECHSEL_ACCEPT) {
 			cur = d2_CurrentElementId;
 			if (cur == buttons[0])
 				d2_RunWechselGebuehrenDialog(obj);

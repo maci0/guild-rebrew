@@ -91,9 +91,7 @@ void __cdecl d2_RunGelageDialog(char* a)
 {
 }
 
-void __cdecl d2_RunMeisterpruefungDialog(char* a)
-{
-}
+
 
 int __cdecl d2_RunOfficeDismissalDialog(unsigned short* a)
 {

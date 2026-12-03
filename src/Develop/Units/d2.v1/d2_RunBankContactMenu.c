@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char g_14ad1b0[];
 extern char d2_SelectedEntityUiFlags[];
 extern char g_14a7d28[];
@@ -45,7 +46,7 @@ void __cdecl d2_RunBankContactMenu(char* subject)
 				obj = *(char**) &sv_ClickedObjekt;
 			}
 			if (obj) {
-				if (*(unsigned short*) (subject + 0x27) == *(unsigned short*) ((int) &d2_SelectedEntityUiFlags + 0x298)) {
+				if (*(unsigned short*) (subject + 0x27) == gm_LocalPlayerSlot) {
 					if (obj == s1) {
 						d2_RunGeldleiheWechselDialog(subject);
 					} else if (obj == s2) {
