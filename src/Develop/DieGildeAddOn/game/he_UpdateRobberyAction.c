@@ -30,8 +30,8 @@ void __cdecl he_UpdateRobberyAction(char* action)
 {
 	char text[0x40];
 	char buf[0x200];
-	int n = 0;
-	int i = 0;
+	int i;
+	int n;
 	char* ent;
 	char* targetSlot;
 	char* actor;
@@ -55,6 +55,8 @@ void __cdecl he_UpdateRobberyAction(char* action)
 		he_FreeAction(action);
 		return;
 	}
+	n = 0;
+	i = 0;
 	memberPtr = action + 0xc4;
 	do {
 		if (gm_LookupEntityRecordById(*(int*) memberPtr) != 0) {

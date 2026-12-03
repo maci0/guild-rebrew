@@ -27,6 +27,11 @@ void __cdecl he_ResolveAccidentOutcome(char* a1, char* a2, char* a3, char* a4, i
 void __cdecl he_RunPlagueSpread(void* ev);
 void __cdecl he_NotifyPlagueInfection(char* a1, char* a2);
 typedef struct { unsigned char kind; char unknown[0x24c]; } BUILDING_PROT_5522;
+#if defined(REBREW_GOLDDE)
+#define PLAGUE_ENTITY_END 0x8022ac
+#else
+#define PLAGUE_ENTITY_END 0x85a20c
+#endif
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDE 0x00538680 */
 void __cdecl he_RunPlagueEvent(char* ev)
@@ -179,7 +184,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 				}
 				ent += 0x21c;
 				i++;
-			} while ((int) ent < 0x85a20c);
+			} while ((int) ent < PLAGUE_ENTITY_END);
 			if (nent == 0) {
 				goto after_scan;
 			}

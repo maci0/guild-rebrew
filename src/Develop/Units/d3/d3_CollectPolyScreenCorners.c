@@ -18,7 +18,7 @@ typedef struct {
 	CornerUv* uv;
 	int tex;
 	char pad18[0x0c];
-	signed char flags24;
+	unsigned char flags24;
 	char pad25;
 	unsigned char flags26;
 	char pad27;
@@ -72,9 +72,6 @@ char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 	texs = *(int**) (obj + 0x14);
 	count = *(int*) (mesh + 0x1e0);
 	target = out->target_tex;
-	if (count <= 0) {
-		return 1;
-	}
 	for (i = 0; i < count; i++) {
 		if (texs[i] == target) {
 			break;
@@ -89,38 +86,37 @@ char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 		return 1;
 	}
 	for (; n != 0; n--, poly++) {
-		if (poly->flags24 < 0 && (poly->flags26 & 2) == 0 && poly->tex == target) {
+		if ((poly->flags24 & 0x80) != 0 && (poly->flags26 & 2) == 0 && poly->tex == target) {
 			out->found = 1;
 			for (k = 0; k < 3; k++) {
-				CornerVert* v = poly->verts[k];
-				x = (int) v->sx;
-				y = (int) v->sy;
+				x = (int) poly->verts[k]->sx;
+				y = (int) poly->verts[k]->sy;
 				if (x + y < out->tl_x + out->tl_y) {
 					out->tl_x = x;
 					out->tl_y = y;
 					out->uv44[0] = poly->uv[k].u;
 					out->uv44[1] = poly->uv[k].v;
-					out->v04[0] = v->p0;
-					out->v04[1] = v->p1;
-					out->v04[2] = v->p2;
+					out->v04[0] = poly->verts[k]->p0;
+					out->v04[1] = poly->verts[k]->p1;
+					out->v04[2] = poly->verts[k]->p2;
 				}
-				if (*(int*) 0x1463598 - x + y - 1 < (out->tr_y - out->tr_x) + *(int*) 0x1463598 - 1) {
+				if ((*(int*) 0x1463598 - 1 - x) + y < (*(int*) 0x1463598 - 1 - out->tr_x) + out->tr_y) {
 					out->tr_x = x;
 					out->tr_y = y;
 					out->uv4c[0] = poly->uv[k].u;
 					out->uv4c[1] = poly->uv[k].v;
-					out->v14[0] = v->p0;
-					out->v14[1] = v->p1;
-					out->v14[2] = v->p2;
+					out->v14[0] = poly->verts[k]->p0;
+					out->v14[1] = poly->verts[k]->p1;
+					out->v14[2] = poly->verts[k]->p2;
 				}
-				if (*(int*) 0x1463594 - y + x - 1 < (out->bl_x - out->bl_y) + *(int*) 0x1463594 - 1) {
+				if (x - y + *(int*) 0x1463594 - 1 < out->bl_x - out->bl_y + *(int*) 0x1463594 - 1) {
 					out->bl_x = x;
 					out->bl_y = y;
 					out->uv54[0] = poly->uv[k].u;
 					out->uv54[1] = poly->uv[k].v;
-					out->v24[0] = v->p0;
-					out->v24[1] = v->p1;
-					out->v24[2] = v->p2;
+					out->v24[0] = poly->verts[k]->p0;
+					out->v24[1] = poly->verts[k]->p1;
+					out->v24[2] = poly->verts[k]->p2;
 				}
 				if (*(int*) 0x1463594 - y - x + *(int*) 0x1463598 - 2
 				    < *(int*) 0x1463594 - out->br_y - out->br_x + *(int*) 0x1463598 - 2) {
@@ -128,9 +124,9 @@ char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 					out->br_y = y;
 					out->uv5c[0] = poly->uv[k].u;
 					out->uv5c[1] = poly->uv[k].v;
-					out->v34[0] = v->p0;
-					out->v34[1] = v->p1;
-					out->v34[2] = v->p2;
+					out->v34[0] = poly->verts[k]->p0;
+					out->v34[1] = poly->verts[k]->p1;
+					out->v34[2] = poly->verts[k]->p2;
 				}
 			}
 		}

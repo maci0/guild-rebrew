@@ -450,17 +450,11 @@ int __cdecl fcn_005490d0(void)
 	return 0;
 }
 
-int __cdecl gm_AdvanceRoundCounters(void)
-{
-	return 0;
-}
 
 
 
-int __cdecl gm_RefreshEntityChainStats(void)
-{
-	return 0;
-}
+
+
 
 
 

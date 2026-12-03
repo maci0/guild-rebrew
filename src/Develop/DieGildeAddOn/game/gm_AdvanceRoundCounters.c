@@ -12,20 +12,24 @@ extern char* lpGebaeudeINST;
 
 int __cdecl gm_CalcEntityTaxSlots(unsigned short id, int* out, int c);
 void __cdecl cm_StepCommandQueue(void);
-int __cdecl gm_ApplyFaithLaw(void);
+void __cdecl gm_ApplyFaithLaw(void);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 void* __cdecl gm_FindNextFilteredEntity(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e8db0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_7F4E38 0x770d18
+#define ADDR_85A238 0x7d6118
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e8db0: addresses read from its body (D18) */
 #define ADDR_7F4E38 0x79ced8
 #define ADDR_85A238 0x8022d8
 #else
 #define ADDR_7F4E38 0x7f4e38
 #define ADDR_85A238 0x85a238
 #endif
+/* ADDRESS: GOLD 0x004fabe0 */
 /* ADDRESS: GOLDTL 0x004fd280 */
 /* ADDRESS: GOLDDE 0x004e8db0 */
-void __cdecl gm_AdvanceRoundCounters(int flag)
+int __cdecl gm_AdvanceRoundCounters(int flag)
 {
 	char* p;
 	char* ent;

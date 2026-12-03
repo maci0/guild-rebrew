@@ -11,17 +11,30 @@ void __cdecl d3_Shutdown(void);
 void __cdecl d3_ReleaseGraphicsInterfaces(void);
 void __cdecl io_ShutdownInput(void);
 
+#if defined(REBREW_GOLD)
+void __cdecl d3_FreeSlotBufferTables(void);
+#define SHUTDOWN_ACTIVE_FLAG (*(char*)0x6f258c)
+#define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
+#else
+#define SHUTDOWN_ACTIVE_FLAG g_774944
+#define SHUTDOWN_FREE_BUFFERS d3_FreeRenderVertexBuffers
+#endif
 /* ADDRESS: GOLDDE 0x0051fa30 */
+/* ADDRESS: GOLD 0x005316c0 */
 void __cdecl main_ShutdownSubsystems(void)
 {
-	g_774944 = 0;
+	SHUTDOWN_ACTIVE_FLAG = 0;
 	d2_SuppressOverlay = 1;
 	d2_ShutdownOverlayState();
 	io_SaveIniSettings();
 	vfs_ShutdownResources();
 	d3_SelectSceneContext(0, 1);
-	d3_FreeRenderVertexBuffers();
+	SHUTDOWN_FREE_BUFFERS();
 	d3_Shutdown();
+#if !defined(REBREW_GOLD)
 	d3_ReleaseGraphicsInterfaces();
+#endif
 	io_ShutdownInput();
 }
+#undef SHUTDOWN_ACTIVE_FLAG
+#undef SHUTDOWN_FREE_BUFFERS

@@ -1829,3 +1829,12 @@ impl = ""
 
 [specials.d3_ActiveCameraAnimation]
 impl = ""
+
+[specials.gm_AdvanceRoundCounters]
+impl = ""
+
+[specials.gm_RefreshEntityChainStats]
+impl = ""
+
+[specials.he_EnsureAhmAction0x98]
+impl = ""

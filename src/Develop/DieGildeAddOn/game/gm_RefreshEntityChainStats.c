@@ -8,7 +8,11 @@ extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#if defined(REBREW_GOLD)
+#define g_6640f0 (*(double*) 0x5ece68)
+#else
 extern double g_6640f0;
+#endif
 
 int __cdecl gm_CalcPersonWealth(unsigned short);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
@@ -19,6 +23,7 @@ void __cdecl cm_RequestChangeFloat(int, int, float);
 void __cdecl cm_BeginSecondaryPacketDelta(int*);
 void __cdecl cm_SendChangeDesire(void);
 
+/* ADDRESS: GOLD 0x004faa00 */
 /* ADDRESS: GOLDTL 0x004fd0a0 */
 /* ADDRESS: GOLDDE 0x004e8bd0 */
 void __cdecl gm_RefreshEntityChainStats(void)

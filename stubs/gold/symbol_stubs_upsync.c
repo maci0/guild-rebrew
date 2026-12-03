@@ -774,9 +774,7 @@ char* __cdecl he_CreateAnimatedEntityMarker(char* a, char* b, char* c)
 	return (void*) 0;
 }
 
-void __cdecl he_EnsureAhmAction0x98(void)
-{
-}
+
 
 void __cdecl he_HandleAccidentOutcome(char* s, void* p, void* q, void* h, float v, int f)
 {
