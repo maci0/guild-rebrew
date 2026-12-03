@@ -1050847,34 +1050847,39 @@ file = "src/Develop/Unassigned/CreateRain.c"
 name = "CreateRain"
 kind = "FUNCTION"
 symbol = "_CreateRain"
-size = 34
+size = 15
 updated_by = "test"
-updated_at = "2026-12-01T05:42:34+00:00"
-status = "SIZE_MISMATCH"
-similarity = 50.0
+updated_at = "2026-12-03T02:52:12+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDDE.0x0040e7a0".verification]
 source_hash = "8c0af377f3e679d0a03d68b6e0f47c6f8f384ae7c5daa0b3bc58c5448b502dc0"
-reference_hash = "8655fcbc918d45de59e51f1f3042da0c1a75dd6c5b2c886de2e44b5c2c7823d5"
-reference_size = "34"
+reference_hash = "b5139115b4afef77757021099740d3f3c7495ea35037a2e11ef5e5ed2452bf27"
+reference_size = "15"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+compiler_hash = "c4d5624db9514bc3b8313f4a782a9707a4fd32722587acf47008d9695963cd3a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x40e7a0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "fc445e2037c8cd8c5f2bdaa90ad52253ba7771e732bd2462b833e5cd8b24ccd2"
+input_hash = "5df0bcbe37f1bc2f07fedf571262e152d0718a14d65fac6cfd3669aca488c27d"
 aligned_pairs = 4
-target_instructions = 12
+target_instructions = 4
 candidate_instructions = 4
-hunks = 1
-similarity = 50.0
-status = "SIZE_MISMATCH"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-02T01:07:39+00:00"
+measured_at = "2026-12-03T02:52:12+00:00"
 
+[["GOLDDE.0x0040e7a0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-03T02:52:12.570907+00:00"
+updated_by = "test"
 ["GOLDDE.0x0044bbc0"]
 file = "src/Develop/Units/d3/d3_SetupLeftEdgeStep.c"
 name = "d3_SetupLeftEdgeStep"
@@ -1065845,3 +1065850,105 @@ name = "_mbschr"
 kind = "LIBRARY"
 updated_by = "match"
 updated_at = "2026-12-03T02:48:25+00:00"
+
+["GOLDDE.0x0040e7b0"]
+size = 18
+updated_by = "test"
+updated_at = "2026-12-03T02:51:51+00:00"
+file = "src/Develop/Unassigned/DeleteRain.c"
+name = "DeleteRain"
+kind = "FUNCTION"
+symbol = "_DeleteRain"
+status = "RELOC"
+similarity = 100.0
+
+["GOLDDE.0x0040e7b0".verification]
+source_hash = "6bfe6636e2368289a25ad77a71788c6f70ec0c295e56834d4b5b83a3e497f9d7"
+reference_hash = "16c2a1f42ce21d87a8567583508d3cbc216ea06f8e3f9e30665c4b16164528e8"
+reference_size = "18"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c4d5624db9514bc3b8313f4a782a9707a4fd32722587acf47008d9695963cd3a"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x40e7b0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "1d102de14f472a7a289a8194c81e822d92cac6fbb03cd2e86cda50c2b3db1f8c"
+aligned_pairs = 7
+target_instructions = 7
+candidate_instructions = 7
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-03T02:51:51+00:00"
+
+["GOLDDE.0x004bac40"]
+size = 61
+updated_by = "test"
+updated_at = "2026-12-03T02:53:48+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_ExDisasterCommand.c"
+name = "cm_ExDisasterCommand"
+kind = "FUNCTION"
+symbol = "_cm_ExDisasterCommand"
+status = "RELOC"
+similarity = 100.0
+
+["GOLDDE.0x004bac40".verification]
+source_hash = "372a8d1e6dd8c28a970ebfb153af229be6c12fb00475fd411e817bd78701df03"
+reference_hash = "91c1c57a5a019031123f649f3d58117febf42c4f36f0c0add8db9cf3cee279ac"
+reference_size = "61"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c4d5624db9514bc3b8313f4a782a9707a4fd32722587acf47008d9695963cd3a"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x4bac40"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "26888080180bf57ffa4d265f1f5af01de64b8559ff649014f572af2bc0599334"
+aligned_pairs = 23
+target_instructions = 23
+candidate_instructions = 23
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-03T02:53:48+00:00"
+["GOLDDE.0x004fb810"]
+size = 47
+updated_by = "test"
+updated_at = "2026-12-03T02:54:09+00:00"
+file = "src/Develop/Units/d3/d3_InheritSceneNodeData.c"
+name = "d3_InheritSceneNodeData"
+kind = "FUNCTION"
+symbol = "_d3_InheritSceneNodeData"
+status = "EXACT"
+similarity = 100.0
+
+["GOLDDE.0x004fb810".verification]
+source_hash = "ee5b337b947dd7fb2e281133ad6c05e8ef8876910a2fedb12a2b0717fbd444ab"
+reference_hash = "ee9704ffb4266613c8b9ba10d4ac540990a819e15997891c0bff94475eb9dc12"
+reference_size = "47"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "c4d5624db9514bc3b8313f4a782a9707a4fd32722587acf47008d9695963cd3a"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x4fb810"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "7b819234f6656ad2412b5f667e7a554fc877fe62ffc98b52901d3aa74a63883a"
+aligned_pairs = 13
+target_instructions = 13
+candidate_instructions = 13
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-03T02:54:09+00:00"
+["GOLDDE.0x00537fd0"]
+size = 304
+updated_by = "fix-sizes"
+updated_at = "2026-12-03T02:53:14+00:00"

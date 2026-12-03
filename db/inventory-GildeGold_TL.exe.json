@@ -1666,8 +1666,31 @@
   },
   {
     "va": 4253600,
-    "size": 34,
-    "name": "fcn.0040e7a0"
+    "size": 15,
+    "name": "fcn.0040e7a0",
+    "extent_history": [
+      {
+        "old_size": 34,
+        "new_size": 15,
+        "reason": "0x40e7a0 holds two functions: CreateRain (15 bytes, jmp tail call) and, after one NOP, DeleteRain at 0x40e7b0 (18 bytes, ends with ret), the German twins of GOLDTL 0x40f9a0 and 0x40f9b0",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:50:44.830014+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4253616,
+    "size": 18,
+    "name": "fcn.0040e7b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 18,
+        "reason": "0x40e7a0 holds two functions: CreateRain (15 bytes, jmp tail call) and, after one NOP, DeleteRain at 0x40e7b0 (18 bytes, ends with ret), the German twins of GOLDTL 0x40f9a0 and 0x40f9b0",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:50:44.830014+00:00"
+      }
+    ]
   },
   {
     "va": 4253648,
@@ -2361,8 +2384,31 @@
   },
   {
     "va": 4283904,
-    "size": 1440,
-    "name": "fcn.00415e00"
+    "size": 527,
+    "name": "fcn.00415e00",
+    "extent_history": [
+      {
+        "old_size": 1440,
+        "new_size": 527,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4284432,
+    "size": 904,
+    "name": "fcn.00416010",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 904,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 4285344,
@@ -8578,8 +8624,31 @@
   },
   {
     "va": 4713632,
-    "size": 864,
-    "name": "fcn.0047eca0"
+    "size": 160,
+    "name": "fcn.0047eca0",
+    "extent_history": [
+      {
+        "old_size": 864,
+        "new_size": 160,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4713792,
+    "size": 694,
+    "name": "fcn.0047ed40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 694,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 4714496,
@@ -9687,8 +9756,31 @@
   },
   {
     "va": 4776192,
-    "size": 1024,
-    "name": "fcn.0048e100"
+    "size": 944,
+    "name": "fcn.0048e100",
+    "extent_history": [
+      {
+        "old_size": 1024,
+        "new_size": 944,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4777136,
+    "size": 67,
+    "name": "fcn.0048e4b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 67,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 4777216,
@@ -13185,8 +13277,31 @@
   },
   {
     "va": 4958992,
-    "size": 368,
-    "name": "fcn.004bab10"
+    "size": 304,
+    "name": "fcn.004bab10",
+    "extent_history": [
+      {
+        "old_size": 368,
+        "new_size": 304,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4959296,
+    "size": 61,
+    "name": "fcn.004bac40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 61,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 4959360,
@@ -17827,8 +17942,31 @@
   },
   {
     "va": 5224128,
-    "size": 383,
-    "name": "fcn.004fb6c0"
+    "size": 336,
+    "name": "fcn.004fb6c0",
+    "extent_history": [
+      {
+        "old_size": 383,
+        "new_size": 336,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5224464,
+    "size": 47,
+    "name": "fcn.004fb810",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 47,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5224512,
@@ -18048,8 +18186,31 @@
   },
   {
     "va": 5244624,
-    "size": 656,
-    "name": "fcn.005006d0"
+    "size": 432,
+    "name": "fcn.005006d0",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 432,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5245056,
+    "size": 218,
+    "name": "fcn.00500880",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 218,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5245280,
@@ -20035,8 +20196,31 @@
   },
   {
     "va": 5447984,
-    "size": 2160,
-    "name": "fcn.00532130"
+    "size": 1456,
+    "name": "fcn.00532130",
+    "extent_history": [
+      {
+        "old_size": 2160,
+        "new_size": 1456,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5449440,
+    "size": 691,
+    "name": "fcn.005326e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 691,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5450144,
@@ -20307,8 +20491,31 @@
   },
   {
     "va": 5471696,
-    "size": 816,
-    "name": "fcn.00537dd0"
+    "size": 510,
+    "name": "fcn.00537dd0",
+    "extent_history": [
+      {
+        "old_size": 816,
+        "new_size": 510,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5472208,
+    "size": 304,
+    "name": "fcn.00537fd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 304,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5472512,
@@ -20475,8 +20682,31 @@
   },
   {
     "va": 5489952,
-    "size": 2499,
-    "name": "fcn.0053c520"
+    "size": 2224,
+    "name": "fcn.0053c520",
+    "extent_history": [
+      {
+        "old_size": 2499,
+        "new_size": 2224,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5492176,
+    "size": 275,
+    "name": "fcn.0053cdd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 275,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5492464,
@@ -21118,8 +21348,31 @@
   },
   {
     "va": 5555312,
-    "size": 921,
-    "name": "fcn.0054c470"
+    "size": 848,
+    "name": "fcn.0054c470",
+    "extent_history": [
+      {
+        "old_size": 921,
+        "new_size": 848,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5556160,
+    "size": 73,
+    "name": "fcn.0054c7c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 73,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5556240,
@@ -21143,8 +21396,31 @@
   },
   {
     "va": 5557568,
-    "size": 806,
-    "name": "fcn.0054cd40"
+    "size": 672,
+    "name": "fcn.0054cd40",
+    "extent_history": [
+      {
+        "old_size": 806,
+        "new_size": 672,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5558240,
+    "size": 134,
+    "name": "fcn.0054cfe0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 134,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5558384,
@@ -21225,8 +21501,31 @@
   },
   {
     "va": 5569232,
-    "size": 1368,
-    "name": "fcn.0054fad0"
+    "size": 1248,
+    "name": "fcn.0054fad0",
+    "extent_history": [
+      {
+        "old_size": 1368,
+        "new_size": 1248,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5570480,
+    "size": 120,
+    "name": "fcn.0054ffb0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 120,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5570608,
@@ -21361,8 +21660,31 @@
   },
   {
     "va": 5587904,
-    "size": 1458,
-    "name": "fcn.005543c0"
+    "size": 1312,
+    "name": "fcn.005543c0",
+    "extent_history": [
+      {
+        "old_size": 1458,
+        "new_size": 1312,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5589216,
+    "size": 146,
+    "name": "fcn.005548e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 146,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5589376,
@@ -21431,13 +21753,59 @@
   },
   {
     "va": 5596016,
-    "size": 485,
-    "name": "fcn.00556370"
+    "size": 416,
+    "name": "fcn.00556370",
+    "extent_history": [
+      {
+        "old_size": 485,
+        "new_size": 416,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5596432,
+    "size": 69,
+    "name": "fcn.00556510",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 69,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5596512,
-    "size": 960,
-    "name": "fcn.00556560"
+    "size": 718,
+    "name": "fcn.00556560",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 718,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5597232,
+    "size": 235,
+    "name": "fcn.00556830",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 235,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5597472,
@@ -22788,8 +23156,31 @@
   },
   {
     "va": 5678448,
-    "size": 1920,
-    "name": "fcn.0056a570"
+    "size": 1601,
+    "name": "fcn.0056a570",
+    "extent_history": [
+      {
+        "old_size": 1920,
+        "new_size": 1601,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5680064,
+    "size": 301,
+    "name": "fcn.0056abc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 301,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5680368,
@@ -22898,13 +23289,59 @@
   },
   {
     "va": 5699056,
-    "size": 2326,
-    "name": "fcn.0056f5f0"
+    "size": 974,
+    "name": "fcn.0056f5f0",
+    "extent_history": [
+      {
+        "old_size": 2326,
+        "new_size": 974,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5700032,
+    "size": 1350,
+    "name": "fcn.0056f9c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1350,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5701392,
-    "size": 2176,
-    "name": "fcn.0056ff10"
+    "size": 1110,
+    "name": "fcn.0056ff10",
+    "extent_history": [
+      {
+        "old_size": 2176,
+        "new_size": 1110,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5702512,
+    "size": 1047,
+    "name": "fcn.00570370",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1047,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5703568,
@@ -23821,7 +24258,7 @@
   },
   {
     "va": 5792432,
-    "size": 3138,
+    "size": 2567,
     "name": "fcn.005862b0",
     "extent_history": [
       {
@@ -23830,6 +24267,27 @@
         "reason": "Code after the alignment padding that follows a proven German function ending in ret/jmp, up to where the old row ended: a separate function (scripts/de_inventory_plan.py)",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-11-28T09:39:14.812789+00:00"
+      },
+      {
+        "old_size": 3138,
+        "new_size": 2567,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5795008,
+    "size": 562,
+    "name": "fcn.00586cc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 562,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
       }
     ]
   },
@@ -24024,8 +24482,31 @@
   },
   {
     "va": 5813648,
-    "size": 2320,
-    "name": "fcn.0058b590"
+    "size": 1546,
+    "name": "fcn.0058b590",
+    "extent_history": [
+      {
+        "old_size": 2320,
+        "new_size": 1546,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5815200,
+    "size": 768,
+    "name": "fcn.0058bba0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 768,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5815968,
@@ -24187,8 +24668,31 @@
   },
   {
     "va": 5832432,
-    "size": 2432,
-    "name": "fcn.0058fef0"
+    "size": 1063,
+    "name": "fcn.0058fef0",
+    "extent_history": [
+      {
+        "old_size": 2432,
+        "new_size": 1063,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5833504,
+    "size": 1360,
+    "name": "fcn.00590320",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1360,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5834864,
@@ -25575,8 +26079,31 @@
   },
   {
     "va": 5997744,
-    "size": 1136,
-    "name": "fcn.005b84b0"
+    "size": 590,
+    "name": "fcn.005b84b0",
+    "extent_history": [
+      {
+        "old_size": 1136,
+        "new_size": 590,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5998336,
+    "size": 539,
+    "name": "fcn.005b8700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 539,
+        "reason": "Each of these German inventory extents held two functions: the German twin of the English row (ends at the given size, then NOP fill to a 16-byte boundary) and the German twin of the next English function (same first bytes; the rest of the extent minus fill equals the English size exactly)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:53:12.611789+00:00"
+      }
+    ]
   },
   {
     "va": 5998880,
