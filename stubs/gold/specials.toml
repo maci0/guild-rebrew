@@ -2132,3 +2132,18 @@ impl = ""
 
 [specials.d2_RunTaufeDialog]
 impl = ""
+
+[specials.d2_RunDiebesgildeInfoDialog]
+impl = ""
+
+[specials.d2_RunChurchSermonDialog]
+impl = ""
+
+[specials.d2_RunKerkermeisterBribeDialog]
+impl = ""
+
+[specials.d2_RunKerkerplanDialog]
+impl = ""
+
+[specials.str_dollar_C]
+impl = ""

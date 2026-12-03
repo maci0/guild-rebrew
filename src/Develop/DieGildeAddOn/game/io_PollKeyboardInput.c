@@ -89,6 +89,21 @@ struct DevData {
 
 #include "Develop/DieGildeAddOn/game/client_input.h"
 
+#if defined(REBREW_GOLDDE)
+#define IO_SUSPENDED_ADDRESS 0x65efb0
+#define IO_KEY_DOWN_ADDRESS 0x1474600
+#define IO_KEY_UP_ADDRESS 0x1474860
+#define IO_REPEAT_KEY_ADDRESS 0x65efd0
+#define IO_REPEAT_STAMP_ADDRESS 0x65ef88
+#else
+#define IO_SUSPENDED_ADDRESS 0x6b5c90
+#define IO_KEY_DOWN_ADDRESS 0x14cf700
+#define IO_KEY_UP_ADDRESS 0x14cf960
+#define IO_REPEAT_KEY_ADDRESS 0x6b5cb0
+#define IO_REPEAT_STAMP_ADDRESS 0x6b5c68
+#endif
+
+
 /* Drain the keyboard device. The loop is a do/while on the HRESULT so
  * the failure path is a jl to the tail and GetDeviceData is emitted
  * once. */
@@ -119,36 +134,36 @@ void __cdecl io_PollKeyboardInput(void)
 			break;
 		}
 		if (ev.data & 0x80) {
-			if (*(int*) 0x6b5c90 == 0) {
+			if (*(int*) IO_SUSPENDED_ADDRESS == 0) {
 				ofs = ev.ofs;
 				io_LastKeyScancode = ofs;
-				((unsigned char*) 0x14cf700)[(unsigned char) ofs] = one;
+				((unsigned char*) IO_KEY_DOWN_ADDRESS)[(unsigned char) ofs] = one;
 			}
-		} else if (*(int*) 0x6b5c90 == 0) {
+		} else if (*(int*) IO_SUSPENDED_ADDRESS == 0) {
 			ofs = ev.ofs;
-			((unsigned char*) 0x14cf700)[ofs] = 0;
-			((unsigned char*) 0x14cf960)[ofs] = one;
+			((unsigned char*) IO_KEY_DOWN_ADDRESS)[ofs] = 0;
+			((unsigned char*) IO_KEY_UP_ADDRESS)[ofs] = one;
 		}
 	} while (hr >= 0);
 	cur = io_LastKeyScancode;
 	if (cur != 0) {
 		key = cur;
 		stamp = tb_TimerTicks;
-		*(unsigned char*) 0x6b5cb0 = key;
+		*(unsigned char*) IO_REPEAT_KEY_ADDRESS = key;
 		stamp = stamp + 9;
-		*(int*) 0x6b5c68 = stamp;
+		*(int*) IO_REPEAT_STAMP_ADDRESS = stamp;
 	} else {
-		stamp = *(int*) 0x6b5c68;
-		key = *(unsigned char*) 0x6b5cb0;
+		stamp = *(int*) IO_REPEAT_STAMP_ADDRESS;
+		key = *(unsigned char*) IO_REPEAT_KEY_ADDRESS;
 	}
 	if (key != 0) {
-		if (cur == 0 && ((unsigned char*) 0x14cf700)[*(int*) 0x6b5cb0 & 0xff] != 0 && (unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
+		if (cur == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[*(int*) IO_REPEAT_KEY_ADDRESS & 0xff] != 0 && (unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
 			io_LastKeyScancode = key;
-			*(int*) 0x6b5c68 = tb_TimerTicks;
+			*(int*) IO_REPEAT_STAMP_ADDRESS = tb_TimerTicks;
 		}
-		if (((unsigned char*) 0x14cf700)[*(int*) 0x6b5cb0 & 0xff] == 0) {
-			*(unsigned char*) 0x6b5cb0 = 0;
-			*(int*) 0x6b5c68 = 0x4e729fff;
+		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[*(int*) IO_REPEAT_KEY_ADDRESS & 0xff] == 0) {
+			*(unsigned char*) IO_REPEAT_KEY_ADDRESS = 0;
+			*(int*) IO_REPEAT_STAMP_ADDRESS = 0x4e729fff;
 		}
 	}
 }

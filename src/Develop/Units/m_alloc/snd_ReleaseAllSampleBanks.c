@@ -26,10 +26,6 @@ void __cdecl m_FreeTracked(int);
 char* __cdecl sb_FindVoiceBySample(int, int*);
 void __cdecl sb_StopVoice(void*, int);
 
-#if defined(REBREW_GOLD)
-/* Native Gold bank-memory counter. */
-#define MemUsed (*(int*) 0x00633194)
-#endif
 
 /* ADDRESS: GOLDTL 0x004232f0 */
 /* ADDRESS: GOLDDE 0x004200a0 */

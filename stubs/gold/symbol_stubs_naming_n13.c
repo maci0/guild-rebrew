@@ -111,9 +111,7 @@ int __cdecl d2_RunCardGameDialog(void)
 	return 0;
 }
 
-void __cdecl d2_RunChurchSermonDialog(char* a)
-{
-}
+
 
 void __cdecl d2_RunDeathPactDialog(int a)
 {

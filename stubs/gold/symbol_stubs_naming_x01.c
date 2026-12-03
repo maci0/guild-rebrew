@@ -310,9 +310,7 @@ int __cdecl d2_PopulateOwnerBuildingList(unsigned short* a, int b, int* c)
 	return 0;
 }
 
-void __cdecl d2_RunKerkermeisterBribeDialog(char* obj)
-{
-}
+
 
 void __cdecl d2_ShowTitleAward(void)
 {

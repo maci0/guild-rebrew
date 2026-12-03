@@ -13,10 +13,12 @@ int __cdecl sprintf(char* a0, const char* a1, ...);
 #define ADDR_868354 0x8103f4
 #define ADDR_868C30 0x810cd0
 #define ADDR_6A1BDC 0x64c15c
+#define BUILDING_SCENE_NAME_TABLE 0x144b4b8
 #else
 #define ADDR_868354 0x868354
 #define ADDR_868C30 0x868c30
 #define ADDR_6A1BDC 0x6a1bdc
+#define BUILDING_SCENE_NAME_TABLE 0x14a6558
 #endif
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDE 0x004fb6c0 */
@@ -56,7 +58,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 					v = gm_AllocGebaeude(id, 0xffff);
 				}
 				if (v != 0) {
-					sprintf(buf, (char*) ADDR_6A1BDC, *(int*) (0x14a6558 + id * 56));
+					sprintf(buf, (char*) ADDR_6A1BDC, *(int*) (BUILDING_SCENE_NAME_TABLE + id * 56));
 					*(int*) (v + 0x61) = sceneObject;
 					*(int*) (sceneObject + 0x204) = v;
 				}

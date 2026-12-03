@@ -29,9 +29,7 @@ void __cdecl d2_OpenLagerTradeMode2(int a)
 {
 }
 
-void __cdecl d2_RunDiebesgildeInfoDialog(int a)
-{
-}
+
 
 
 

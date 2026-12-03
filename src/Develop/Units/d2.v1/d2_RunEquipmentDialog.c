@@ -40,8 +40,8 @@ void __cdecl d2_ResetTrainingRows(int);
 int __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_ResetBuildingUiSlots(void);
 int __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
-int __cdecl d2_CreateWindowScrollbar(int, int, int, int);
+int __cdecl d2_GetFormWindow(int, int);
+int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int __cdecl d2_SyncWareProduktionSlotGrid(int, int);
 int __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl d2_SyncProduktionSlotGrid(int, int);
@@ -50,7 +50,7 @@ WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
 int* __cdecl gm_GetEquippedCombatGear(int);
 int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-int __cdecl d2_CreateGuiWindow(int, int, int, int, int);
+int __cdecl d2_CreateGuiWindow(int, int, int, ...);
 void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_EndCommandSync(void);
 int __cdecl cm_AreQueuedCommandsDone(void);
@@ -68,7 +68,7 @@ int __cdecl __itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c72f0 */
 /* ADDRESS: GOLDDE 0x005a9190 */
-int __cdecl d2_RunEquipmentDialog(int objectArg)
+void __cdecl d2_RunEquipmentDialog(int objectArg)
 {
 	int v7;
 	int v8;
@@ -98,9 +98,8 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 	v7 = objectArg;
 	v15 = 0;
 	v8 = -1;
-	v15 = d2_CheckOwnerBlocked(objectArg);
-	if (v15 != 0) {
-		return v15;
+	if (d2_CheckOwnerBlocked(objectArg) != 0) {
+		return;
 	}
 	v18 = (main_LoopFlags & 0x10000) != 0 ? 0x7d6c6 : 0x677c7;
 
@@ -112,8 +111,8 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 		p = gm_QueryEntities(*(int*) (v7 + 0x5d), 2, 0, 0x116, 6);
 	}
 	if (p == 0) {
-		v15 = d2_ShowModalMessageBox(g_14aba98, 0);
-		return v15;
+		d2_ShowModalMessageBox(g_14aba98, 0);
+		return;
 	}
 	win = d2_LoadForm(0, 0, s_6ac7b0);
 	d2_CenterDialogWindows(win);
@@ -125,7 +124,7 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 	d2_SetForm(win, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x72f, 0);
 	d2_CreateWindowScrollbar(0x270, 0x15c, d2_CurrentWindowId,
-			d2_GetFormWindow(win, 2, 0x78, v10, v9buf, &v8));
+			d2_GetFormWindow(win, 2), 0x78, v10, v9buf, &v8);
 	((D2_CONTROL_TL*) (d2_Controls))[v8].font = 0x54;
 	def = g_item_def_table + (unsigned int) p->type.u16 * 0x41;
 	v16 = win * 0xaf;
@@ -149,91 +148,63 @@ label_5c7466:
 				if (selected != 0) {
 					cm_BeginCommandSync();
 					d2_ClearSelectedControl();
-					v7 = 0; rec = (int*) ((char*) g_778da0 + 0x10);
-					goto label_5c752a;
+					for (v7 = 0; v7 < 16; v7++) {
+						if (g_778da0[v7].x10 != -1 && d2_GetControlValue(g_778da0[v7].x10) != 0) {
+							if (gm_LookupWeaponSpec(g_778da0[v7].x0) != 0) {
+								if (*gm_GetEquippedCombatGear(selected) != 0) {
+									d2_ShowModalMessageBox(g_14aba9c, 4);
+									continue;
+								}
+								v13 = g_778da0[v7].x0;
+								if (gm_CheckBuildingCategoryForItem((void*) selected, v13) != 0) {
+									cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32,
+											v13, 1, gm_ActiveTownIndex, 0);
+									d2_CreateGuiWindow(g_778da0[v7].x10, 0, g_778da0[v7].x30,
+											d2_GetControlValue(g_778da0[v7].x10) - 1, 0);
+									break;
+								}
+								d2_ShowModalMessageBox(g_14abaa0, 4);
+								break;
+							} else {
+								d2_ShowModalMessageBox(g_14aba94, 0);
+								break;
+							}
+						}
+					}
+					for (v7 = 0; v7 < 8; v7++) {
+						if (g_7796e0[v7].x10 != -1 && d2_GetControlValue(g_7796e0[v7].x10) != 0) {
+							if (gm_LookupWeaponSpec(g_7796e0[v7].x0) != 0) {
+								v13 = g_7796e0[v7].x0;
+								if (gm_CheckBuildingCategoryForItem((void*) selected, v13) != 0) {
+									cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32,
+											v13, 1, gm_ActiveTownIndex, 0);
+									d2_CreateGuiWindow(g_7796e0[v7].x10, 0, g_7796e0[v7].x30,
+											d2_GetControlValue(g_7796e0[v7].x10) - 1, 0);
+									break;
+								}
+								d2_ShowModalMessageBox(g_14abaa0, 0);
+								break;
+							} else {
+								d2_ShowModalMessageBox(g_14aba94, 0);
+								break;
+							}
+						}
+					}
+					cm_EndCommandSync();
+					while (cm_AreQueuedCommandsDone() == 0) {
+						cm_StepCommandQueue();
+					}
+					ch_UpdateHeldObjectAttachment(selected);
 				}
 				break;
 			}
 			p4 += 0x10;
 			v7 += 1;
-			if ((int) p4 >= 0x777ca8) {
+			if ((int) p4 >= (int) d2_TrainingRows + 0x808) {
 				break;
 			}
 		}
 	}
-	goto label_5c76eb;
-label_5c752a:
-	do {
-		int v5;
-		v5 = *rec;
-		if (v5 != -1 && d2_GetControlValue(v5) != 0) {
-			v5 = rec[-4];
-			if (gm_LookupWeaponSpec(v5) != 0) {
-				if (*gm_GetEquippedCombatGear(selected) != 0) {
-					d2_ShowModalMessageBox(g_14aba9c, 4);
-					goto label_5c7572;
-				}
-				v7 *= 0x38;
-				v13 = *(int*) (v7 + ((int) g_778da0 + 0x0));
-				v5 = gm_CheckBuildingCategoryForItem((void*) selected, v13);
-				if (v5 != 0) {
-					cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32, v13, 1,
-							gm_ActiveTownIndex, 0);
-					v5 = d2_GetControlValue(*(int*) (v7 + ((int) g_778da0 + 0x10)));
-					d2_CreateGuiWindow(*(int*) (v7 + ((int) g_778da0 + 0x10)), 0,
-							*(int*) (v7 + ((int) g_778da0 + 0x30)), v5 - 1, 0);
-					break;
-				}
-				v14 = 4;
-				v13 = g_14abaa0;
-			} else {
-				v14 = 0;
-				v13 = g_14aba94;
-			}
-			d2_ShowModalMessageBox(v13, v14);
-			break;
-		}
-label_5c7572:
-		rec += 0xe;
-		v7 += 1;
-	} while ((int) rec < ((int) g_778da0 + 0x390));
-	v7 = 0;
-	rec = (int*) ((int) g_7796e0 + 0x10);
-	do {
-		int v5;
-		v5 = *rec;
-		if (v5 != -1 && d2_GetControlValue(v5) != 0) {
-			v7 *= 0x38;
-			v13 = *(int*) (v7 + ((int) g_7796e0 + 0x0));
-			if (gm_LookupWeaponSpec(v13) != 0) {
-				v13 = *(int*) (v7 + ((int) g_7796e0 + 0x0));
-				v5 = gm_CheckBuildingCategoryForItem((void*) selected, v13);
-				if (v5 != 0) {
-					cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32, v13, 1,
-							gm_ActiveTownIndex, 0);
-					v5 = d2_GetControlValue(*(int*) (v7 + ((int) g_7796e0 + 0x10)));
-					d2_CreateGuiWindow(*(int*) (v7 + ((int) g_7796e0 + 0x10)), 0,
-							*(int*) (v7 + ((int) g_7796e0 + 0x30)), v5 - 1, 0);
-					break;
-				}
-				v13 = g_14abaa0;
-			} else {
-				v13 = g_14aba94;
-			}
-			d2_ShowModalMessageBox(v13, 0);
-			break;
-		}
-		rec += 0xe;
-		v7 += 1;
-	} while ((int) rec < ((int) g_7796e0 + 0x1d0));
-	cm_EndCommandSync();
-	v7 = cm_AreQueuedCommandsDone();
-	while (v7 == 0) {
-		cm_StepCommandQueue();
-		v7 = cm_AreQueuedCommandsDone();
-	}
-	ch_UpdateHeldObjectAttachment(selected);
-label_5c76eb:
 	v7 = d2_UpdateTrainingRows(win, 2);
 	if (d2_HoveredWindow == d2_Forms[win].wins[1] && v7 != 0 && g_14ce8cc != 0) {
 		cm_BeginCommandSync();
@@ -304,14 +275,14 @@ label_5c76eb:
 					q2 = p4;
 					do {
 						if (*q2 != -1) {
-							d2_CreateGuiWindow(*q2, 0, 0, 0, 0);
+							d2_CreateGuiWindow(*q2, 0, 0, 0);
 						}
 						q2 += 2;
 						v7 -= 1;
 					} while (v7 != 0);
 				}
 				p4 += 0x10;
-			} while ((int) p4 < 0x777cb0);
+			} while ((int) p4 < (int) d2_TrainingRows + 0x810);
 		}
 	}
 	v7 = main_RunFrameLoop((int) d2_RunEquipmentDialog, v18);

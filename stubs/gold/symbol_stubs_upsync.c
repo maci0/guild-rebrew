@@ -292,9 +292,7 @@ int __cdecl d2_RunBlutracheDialog(void)
 
 
 
-void __cdecl d2_RunKerkerplanDialog(int a)
-{
-}
+
 
 int __cdecl d2_RunMissionDialog(void)
 {

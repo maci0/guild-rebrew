@@ -14,6 +14,7 @@ void __cdecl d2_DestroyForm(void*);
 void __cdecl d2_SetForm(void*, int);
 int __cdecl d2_GetWindowListItem(void*, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
+void __cdecl d2_SetElementValue(int, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_SumSlotTreasury(int);
@@ -35,16 +36,30 @@ typedef struct Dlg005ad000 {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x591b10: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_6AB180 0x62c040
+#define ADDR_6AB168 0x62c028
+#define BRIBE_MESSAGE (*(int*) 0x1440894)
+#define BRIBE_ENTITY_ID(i) (((ENTITY_SLOT*) 0x770b80)[i].entity_id.s32)
+#define BRIBE_VALUE d2_SetElementValue
+#define BRIBE_CALLBACK 0x5a3ce0
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x591b10: addresses read from its body (D18) */
 #define ADDR_6AB180 0x6552f8
 #define ADDR_6AB168 0x982484
 #else
 #define ADDR_6AB180 0x6ab180
 #define ADDR_6AB168 0x6ab168
 #endif
+#if !defined(REBREW_GOLD)
+#define BRIBE_MESSAGE (*(int*) 0x14ab9f4)
+#define BRIBE_ENTITY_ID(i) (*(int*) ((unsigned long)&gm_EntityIdField + (i) * 0x21c))
+#define BRIBE_VALUE d2_CreateGuiWindow
+#define BRIBE_CALLBACK 0x5ad000
+#endif
 /* ADDRESS: GOLDTL 0x005ad000 */
 /* ADDRESS: GOLDDE 0x00591b10 */
-void __cdecl d2_RunKerkermeisterBribeDialog(void)
+/* ADDRESS: GOLD 0x005a3ce0 */
+void __cdecl d2_RunKerkermeisterBribeDialog(char* building)
 {
 	Dlg005ad000 msg;
 	ENTITY_SLOT* obj;
@@ -59,7 +74,7 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 	}
 	obj = gm_LookupEntityRecordById(*(int*) (msg.pkt + 4));
 	if (obj == 0) {
-		d2_ShowModalMessageBox(*(int*) 0x14ab9f4, 0);
+		d2_ShowModalMessageBox(BRIBE_MESSAGE, 0);
 		d3_EndCameraAndUiMode();
 		return;
 	}
@@ -78,7 +93,7 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 	ctl2 = d2_GetWindowListItem(dlg, 1, id + 1);
 	msg.ctl = ctl2;
 	h = gm_SumSlotTreasury(*&gm_LocalPlayerSlot);
-	d2_CreateGuiWindow(ctl1, 0x96,
+	BRIBE_VALUE(ctl1, 0x96,
 	             gm_AmountToUnits(h, *&gm_ActiveTownIndex), 0xfa);
 	d2_SetOverlayAnimation(0, 0);
 	do {
@@ -91,20 +106,19 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 			*(int*) (msg.pkt + 0x24) = -1;
 			*(msg.pkt + 0x4e) = 9;
 			*(int*) (msg.pkt + 0x74) = obj->entity_id.s32;
-			*(int*) (msg.pkt + 0x70) = *(int*) ((unsigned long)&gm_EntityIdField +
-			                                    *&gm_LocalPlayerSlot * 0x21c);
+			*(int*) (msg.pkt + 0x70) = BRIBE_ENTITY_ID(gm_LocalPlayerSlot);
 			h = *&gm_ActiveTownIndex;
 			*(int*) (msg.pkt + 0x78) = gm_ConvertUnitsToAmount(
 			    d2_GetControlValue(ctl1), h);
 			cm_SendLogAction((void*) ADDR_6AB168);
 			cm_RequestMoveCredits(obj->entity_id.s32,
-			             *(int*) ((unsigned long)&gm_EntityIdField + *&gm_LocalPlayerSlot * 0x21c),
+			             BRIBE_ENTITY_ID(gm_LocalPlayerSlot),
 			             *(char*) &gm_ActiveTownIndex, *(int*) (msg.pkt + 0x78));
 			cm_SendCopyEntityData(msg.pkt + 0x18);
 			cm_SendTraceEnd((void*) ADDR_6AB168);
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) 0x5ad000, 0x677c7) != 0);
+	} while (main_RunFrameLoop((void*) BRIBE_CALLBACK, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }

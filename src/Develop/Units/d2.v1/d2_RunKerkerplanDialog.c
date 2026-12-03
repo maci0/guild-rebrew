@@ -1,4 +1,6 @@
 extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -12,9 +14,19 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define KERKERPLAN_FORM ((char*)0x62bffc)
+#define KERKERPLAN_TABLE ((char*)0x770b80)
+#define KERKERPLAN_END 0x7d5f80
+#else
+#define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
+#define KERKERPLAN_TABLE gm_EntitySlotTable
+#define KERKERPLAN_END 0x85a0a0
+#endif
+/* ADDRESS: GOLD 0x005a3b90 */
 /* ADDRESS: GOLDTL 0x005aceb0 */
 /* ADDRESS: GOLDDE 0x005919c0 */
-void __cdecl d2_RunKerkerplanDialog(char* obj)
+void __cdecl d2_RunKerkerplanDialog(int obj)
 {
 	char* entry;
 	int h;
@@ -22,22 +34,22 @@ void __cdecl d2_RunKerkerplanDialog(char* obj)
 	int next;
 
 	count = 0;
-	if (gm_QueryEntities(*(int*) (obj + 0x5d), 1, 0, 0xba) == 0) {
+	if (gm_QueryEntities(((BUILDING_RECORD*)obj)->f_5d.s32, 1, 0, 0xba) == 0) {
 		return;
 	}
-	h = d2_LoadForm(0, 0, "locations\\kerker\\kerkerplan");
+	h = d2_LoadForm(0, 0, KERKERPLAN_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x19ad));
 	d2_SetForm(h, 1);
-	entry = gm_EntitySlotTable;
+	entry = KERKERPLAN_TABLE;
 	do {
 		if (gm_IsActiveWithoutThievesGuild(entry) != 0) {
-			io_AppendText((char*) (0x19ae), count + 1, *(unsigned short*) entry);
+			io_AppendText((char*) (0x19ae), count + 1, ((ENTITY_SLOT*)entry)->entity_index.u16);
 			count++;
 		}
 		entry += 0x21c;
-	} while ((int) entry < 0x85a0a0);
+	} while ((int) entry < KERKERPLAN_END);
 	if (count == 0) {
 		io_AppendText((char*) (0x19af));
 	}

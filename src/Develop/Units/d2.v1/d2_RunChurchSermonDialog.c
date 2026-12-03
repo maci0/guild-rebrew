@@ -4,6 +4,9 @@ extern int io_RightButtonReleased;
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 
 #pragma pack(push, 1)
 typedef struct tag7 {
@@ -91,6 +94,45 @@ char* __cdecl d2_OpenTargetPicker(void* m, char* text, int a2, int a3);
 int __cdecl gm_RandomMod(unsigned short range);
 void __cdecl d3_EndCameraAndUiMode(void);
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+void __cdecl d2_SetElementEnabledVisibility(int, int);
+#define SERMON_FORM ((char*)0x62bf4c)
+#define SERMON_BOUNDS d2_UpdateWindowSpriteBounds
+#define SERMON_ENABLED d2_SetElementEnabledVisibility
+#define SERMON_TIME (*(pos14_7f4c00*)0x770ae0)
+#define SERMON_CITY_ID ((*(ENTITY_SLOT**)0x6f1bf8)->entity_id.s32)
+#define SERMON_CLEAR ((char*)0x602548)
+/* Preserve the existing volatile clock contract at Gold's native address. */
+#define SERMON_TICKS (*(volatile int*)0x6333cc)
+#define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**)0x6ed980)->width)
+#define SERMON_FILES (*(char**)0x6ed918)
+#define SERMON_PLAYER ((char*)&((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot])
+#define SERMON_PLAYER_ID (((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot].entity_id.s32)
+#define SERMON_MASK (*(int*)0x5eed68)
+#define SERMON_FILTER (*(int*)0x5eed6c)
+#else
+#define SERMON_FORM "Locations\\Kirche\\Predigt"
+#define SERMON_BOUNDS d2_InitWindowBounds
+#define SERMON_ENABLED d2_SetElementEnabled
+#define SERMON_TIME gm_GameTime
+#define SERMON_CITY_ID (*(int*)(gm_CityEntity + 4))
+#define SERMON_CLEAR str_dollar_C
+#define SERMON_TICKS gm_GameTicks
+#define SERMON_WIDTH (*(int*)(d2_CurrentWindow + 0xc))
+#define SERMON_FILES d2_FileObjTable
+#define SERMON_PLAYER ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot])
+#define SERMON_PLAYER_ID (((ENTITY_RECORD*)(gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
+#define SERMON_MASK gm_TargetPersonTypeMask
+#define SERMON_FILTER g_66601c
+#endif
+#define SERMON_BUILDING_ID (((BUILDING_RECORD*)building)->entity_id.s32)
+#define SERMON_OWNER (((BUILDING_RECORD*)building)->slot_index.u16)
+#define SERMON_INVENTORY (((BUILDING_RECORD*)building)->f_5d.s32)
+#define SERMON_OBJECT_ID (((OBJECT_INSTANCE*)obj)->entity_id.s32)
+
+/* ADDRESS: GOLD 0x005a2fb0 */
 /* ADDRESS: GOLDTL 0x005ac2d0 */
 /* ADDRESS: GOLDDE 0x00590de0 */
 void __cdecl d2_RunChurchSermonDialog(char* building)
@@ -120,33 +162,33 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 	if (building == 0) {
 		return;
 	}
-	if (*(unsigned short*) (building + 0x27) == 0xffff) {
+	if (SERMON_OWNER == 0xffff) {
 		return;
 	}
-	if (*(unsigned short*) (building + 0x27) != gm_LocalPlayerSlot) {
+	if (SERMON_OWNER != gm_LocalPlayerSlot) {
 		return;
 	}
-	obj = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, 0x1b5);
+	obj = (char*) gm_QueryEntities(SERMON_INVENTORY, 1, 0, 0x1b5);
 	if (obj == 0) {
 		tag7 t;
 
 		t.a = -1;
 		t.b = -1;
 		t.id = -1;
-		obj = cm_GetCommandResult(cm_RequestAllocThemaPredigt(*(int*) (building + 1), t));
+		obj = cm_GetCommandResult(cm_RequestAllocThemaPredigt(SERMON_BUILDING_ID, t));
 		while (cm_AreQueuedCommandsDone() == 0) {
 			cm_FlushCommandQueue();
 			cm_PollCommandQueue();
 			cm_ExecCommand();
 		}
 	}
-	unit = he_StartHandlungSearch(2, 0, 0x2b, 3, *(int*) (building + 1));
+	unit = he_StartHandlungSearch(2, 0, 0x2b, 3, SERMON_BUILDING_ID);
 	if (unit == 0) {
 		pkt.b4 = 0x2b;
-		pkt.pos = gm_GameTime;
+		pkt.pos = SERMON_TIME;
 		pkt.b36 = 2;
-		pkt.f8 = *(int*) (gm_CityEntity + 4);
-		pkt.fc = *(int*) (building + 1);
+		pkt.f8 = SERMON_CITY_ID;
+		pkt.fc = SERMON_BUILDING_ID;
 		pkt.b5c = 0;
 		rc = cm_SendCopyEntityData(&pkt);
 		while (rc != -1 && cm_GetCommandStatus(rc) == 0) {
@@ -163,20 +205,20 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 	} else {
 		state = 1;
 	}
-	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Predigt");
+	dlg = d2_LoadForm(0, 0, SERMON_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	d2_InitWindowBounds(d2_CurrentWindowId);
+	SERMON_BOUNDS(d2_CurrentWindowId);
 	flag = 1;
 	d2_DialogButtonAction = -1;
-	prev = gm_GameTicks;
+	prev = SERMON_TICKS;
 	do {
-		if ((unsigned int) (gm_GameTicks - prev) > 0x64 && state != 3) {
+		if ((unsigned int) (SERMON_TICKS - prev) > 0x64 && state != 3) {
 			flag = 1;
-			prev = gm_GameTicks;
-			obj = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, 0x1b5);
-			if (obj == 0 || *(unsigned short*) (building + 0x27) != gm_LocalPlayerSlot) {
+			prev = SERMON_TICKS;
+			obj = (char*) gm_QueryEntities(SERMON_INVENTORY, 1, 0, 0x1b5);
+			if (obj == 0 || SERMON_OWNER != gm_LocalPlayerSlot) {
 				state = 3;
 				flag = 0;
 				goto post;
@@ -204,36 +246,36 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 		btnCancel = -1;
 		if (state == 0) {
 			d2_SetForm(dlg, 1);
-			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) SERMON_CLEAR));
 			io_AppendText((char*) (0x19a5), 1, unit + 0x52);
 			d2_SetForm(dlg, 2);
-			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) SERMON_CLEAR));
 			i = io_AppendText((char*) (0x19a6));
 			btnState0 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 		} else if (state == 1) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) SERMON_CLEAR));
 			io_AppendText((char*) (0x19a0), unit + 0x52);
 			d2_SetForm(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) SERMON_CLEAR));
 			i = io_AppendText((char*) (0x19a1));
 			btnState1 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
-				d2_SetElementEnabled(btnState1, 0);
+				SERMON_ENABLED(btnState1, 0);
 			} else {
-				d2_SetElementEnabled(btnState1, 1);
+				SERMON_ENABLED(btnState1, 1);
 			}
 		} else if (state == 2) {
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) SERMON_CLEAR));
 			io_AppendText((char*) (0x198e), unit + 0x52, obj[0x1c] + 0x1990,
 			    obj[0x1d] + 0x1998, *(unsigned short*) info);
-			sel.x = *(int*) (d2_CurrentWindow + 0xc) / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
+			sel.x = SERMON_WIDTH / 2 - *(short*) (SERMON_FILES + 0x1ebd8) / 2;
 			sel.y = 0xc3;
 			sel.f30 = 1;
 			sel.e = info;
@@ -241,14 +283,14 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 			d2_DrawPersonCard(sel.x, sel.y, d2_CurrentWindowId, 0x54, &sel, 1);
 			d2_SetForm(dlg, 2);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			io_AppendText((char*) ((int) str_dollar_C));
+			io_AppendText((char*) ((int) SERMON_CLEAR));
 			i = io_AppendText((char*) (0x198f));
 			btnState2 = d2_GetWindowListItem(dlg, 2, i);
 			btnCancel = d2_GetWindowListItem(dlg, 2, i + 1);
 			if (*(int*) (unit + 0x70) > 0) {
-				d2_SetElementEnabled(btnState2, 0);
+				SERMON_ENABLED(btnState2, 0);
 			} else {
-				d2_SetElementEnabled(btnState2, 1);
+				SERMON_ENABLED(btnState2, 1);
 			}
 		}
 		flag = 0;
@@ -257,12 +299,12 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btnState0) {
-				if (d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 1) != 0) {
+				if (d2_CheckActionBlocker(SERMON_PLAYER, 1) != 0) {
 					char v12;
 
 					v12 = 1;
-					gm_ModifyHealth(((ENTITY_RECORD*)(gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id, -1);
-					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+					gm_ModifyHealth(SERMON_PLAYER_ID, -1);
+					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 					cm_AppendPacketFieldDelta(1, 1, 0x22, &v12);
 					rc = cm_RequestChangeAttribute();
 					flag = 1;
@@ -275,24 +317,24 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 				memset(pkt2, 0, 0x50);
 				*(int*) (pkt2 + 4) = 0x400;
 				*(int*) (pkt2 + 0x10) = 6;
-				*(int*) (pkt2 + 8) = gm_TargetPersonTypeMask;
-				*(int*) (pkt2 + 0xc) = g_66601c;
+				*(int*) (pkt2 + 8) = SERMON_MASK;
+				*(int*) (pkt2 + 0xc) = SERMON_FILTER;
 				io_FormatTextBuffer(text, 0x19a2);
 				info = d2_OpenTargetPicker(pkt2, text, 0, 0);
-				obj = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, 0x1b5);
+				obj = (char*) gm_QueryEntities(SERMON_INVENTORY, 1, 0, 0x1b5);
 				if (info != 0 && *(int*) (info + 4) != -1 && obj != 0) {
 					char v15;
 					char v16;
 
 					v15 = gm_RandomMod(8);
 					v16 = gm_RandomMod(8);
-					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 					cm_AppendPacketFieldDelta(4, 1, 0x1e, info + 4);
 					cm_RequestChangeAttribute();
-					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 					cm_AppendPacketFieldDelta(1, 1, 0x1c, &v15);
 					cm_RequestChangeAttribute();
-					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+					cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 					cm_AppendPacketFieldDelta(1, 1, 0x1d, &v16);
 					rc = cm_RequestChangeAttribute();
 					state = 2;
@@ -309,13 +351,13 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 				c1 = -1;
 				c2 = -1;
 				id = -1;
-				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 				cm_AppendPacketFieldDelta(4, 1, 0x1e, (char*) &id);
 				cm_RequestChangeAttribute();
-				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 				cm_AppendPacketFieldDelta(1, 1, 0x1c, &c1);
 				cm_RequestChangeAttribute();
-				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
+				cm_BeginPacketFieldDelta(obj, SERMON_OBJECT_ID);
 				cm_AppendPacketFieldDelta(1, 1, 0x1d, &c2);
 				rc = cm_RequestChangeAttribute();
 				flag = 1;

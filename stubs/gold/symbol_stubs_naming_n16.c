@@ -282,7 +282,7 @@ char str_SetEmitterInitFill_invalid[1] = {0};
 char str_SetEmitterRebirthFill_invalid_handle[1] = {0};
 char str_TriggerEmitter_invalid_handle[1] = {0};
 char str_ch_Create_Character[1] = {0};
-char str_dollar_C[1] = {0};
+
 
 char str_ecmd_SetPos_Could_not_find[1] = {0};
 char str_empty[1] = {0};

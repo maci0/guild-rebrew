@@ -15,8 +15,10 @@ int __cdecl d2_CalcTextWidth(const char*, int);
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_078)
 #define SHOWTXT_ALLOCATE d2_AllocGuiElement
 #define SHOWTXT_TAG ((const char*) 0x5fe95c)
-#define SHOWTXT_FONT (*(short*) 0x5fe73c)
-#define SHOWTXT_HEIGHT (*(short*) 0xf8f084)
+extern int d2_DefaultFontId;
+#define SHOWTXT_FONT (*(short*)&d2_DefaultFontId)
+extern int d2_FontHeight;
+#define SHOWTXT_HEIGHT (*(short*)&d2_FontHeight)
 #define SHOWTXT_SCREEN_HEIGHT g_00fb9070
 #define SHOWTXT_SCREEN_WIDTH g_00fb9072
 #define SHOWTXT_MEASURE d2_CalcTextWidth

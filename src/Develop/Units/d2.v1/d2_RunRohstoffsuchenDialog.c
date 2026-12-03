@@ -70,12 +70,11 @@ typedef struct {
 void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 {
 	RAW_MAT_SEARCH_REQ req;
-	unsigned int ids[4];
-	int counts[4];
-	int handles[4];
-	char text[224];
+	unsigned int ids[3];
+	int counts[3];
+	int handles[3];
+	char text[256];
 	unsigned char* p;
-	D2_CONTROL_TL* vp;
 	char* ents;
 	int* q;
 	int h;
@@ -85,10 +84,10 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	int menu;
 	int sel;
 	int count;
-	int screen;
+	int storage;
 
 	ids[2] = 0x227;
-	handles[3] = gm_QueryEntities(*(unsigned int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
+	storage = gm_QueryEntities(*(unsigned int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
 	n = 2;
 	ents = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) *gebaeude];
 	if (((char)(((BUILDING_PROTOTYPE*)ents)->category)) == 0x1f) {
@@ -128,42 +127,39 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		} while (j < 0xc);
 		h = he_fn_Handlung();
 	}
-	menu = (int) d2_LoadForm(0, 0, "s_6a9750");
-	ids[3] = menu;
+	menu = (int) d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(menu, 3);
-	screen = (((char)(((BUILDING_PROTOTYPE*)ents)->category)) != 0x1f) ? 0x4128 : 0x421e;
-	io_AppendText((char*) (screen));
+	if (((char)(((BUILDING_PROTOTYPE*)ents)->category)) == 0x1f)
+		io_AppendText((char*) (0x421e));
+	else
+		io_AppendText((char*) (0x4128));
 	d2_InitPlayerBar((int) gebaeude, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 2);
-	if (n) {
-		i = *(int*) ((char*) d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) / 2 - 0x80;
-		j = 0x19;
-		for (count = 0; count < n; count++) {
-			h = d2_AddElementToWindow(i, j, (int) ids[count] + 0xdf, d2_CurrentWindowId);
-			vp = &((D2_CONTROL_TL*)d2_Controls)[h];
-			*&vp->value_05c = 1;
-			*&vp->flags_1d0 = 3;
-			*&vp->value_1dc = 100;
-			*&vp->value_1e0 = 0x10;
-			*&vp->font = 0x54;
-			d2_SetControlText(h, *(int*) ((char*) d2_ObjektNameTable + (int) ids[count] * 8));
-			handles[count] = h;
-			d2_SetElementEnabled(h, 1);
-			j += 0x50;
-		}
-		menu = ids[3];
+	i = *(int*) ((char*) d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) / 2 - 0xa8;
+	j = 0x19;
+	for (count = 0; count < n; count++) {
+		h = d2_AddElementToWindow(i + 0x28, j, (int) ids[count] + 0xdf, d2_CurrentWindowId);
+		((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
+		((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0 = 3;
+		((D2_CONTROL_TL*) d2_Controls)[h].value_1dc = 100;
+		((D2_CONTROL_TL*) d2_Controls)[h].value_1e0 = 0x10;
+		((D2_CONTROL_TL*) d2_Controls)[h].font = 0x54;
+		d2_SetControlText(h, *(int*) ((char*) d2_ObjektNameTable + (int) ids[count] * 8));
+		handles[count] = h;
+		d2_SetElementEnabled(h, 1);
+		j += 0x50;
 	}
 	d2_SetOverlayAnimation(0, 0);
-	d2_SyncWareProduktionSlotGrid((int) gebaeude, handles[3]);
+	d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 	d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
 	sel = main_RunFrameLoop((int) d2_RunRohstoffsuchenDialog, 0x677c7);
 	while (sel) {
-		d2_SyncWareProduktionSlotGrid((int) gebaeude, handles[3]);
+		d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 		d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
 		counts[0] = 0;
 		counts[1] = 0;
@@ -186,27 +182,26 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 			h = he_fn_Handlung();
 		}
 		d2_SetForm(menu, 2);
-		if (n) {
-			for (i = 0; i < n; i++) {
-				d2_SetElementEnabled(handles[i], 1);
-				if (((char)(((BUILDING_PROTOTYPE*)ents)->category)) != 0x1f) {
-					h = ids[i] * 2 + 0x9a8;
-					if (counts[i] == 1) {
-						io_FormatTextBuffer(text, 0x4129, 0x228, h);
-					} else if (counts[i] > 1) {
-						io_FormatTextBuffer(text, 0x412a, counts[i], 0x228, h);
-					} else {
-						io_FormatTextBuffer(text, (int) str_fmt_s, h);
-					}
-				} else if (counts[i] == 1) {
+		for (i = 0; i < n; i++) {
+			d2_SetElementEnabled(handles[i], 1);
+			if (((char)(((BUILDING_PROTOTYPE*)ents)->category)) == 0x1f) {
+				if (counts[i] == 1) {
 					io_FormatTextBuffer(text, 0x421f, 0x22d, ids[i] * 2 + 0x9a8);
-				} else if (counts[i] >= 2) {
+				} else if (counts[i] > 1) {
 					io_FormatTextBuffer(text, 0x4220, counts[i], 0x22d, ids[i] * 2 + 0x9a8);
 				} else {
 					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
 				}
-				d2_SetControlText(handles[i], text);
+			} else {
+				if (counts[i] == 1) {
+					io_FormatTextBuffer(text, 0x4129, 0x228, ids[i] * 2 + 0x9a8);
+				} else if (counts[i] > 1) {
+					io_FormatTextBuffer(text, 0x412a, counts[i], 0x228, ids[i] * 2 + 0x9a8);
+				} else {
+					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
+				}
 			}
+			d2_SetControlText(handles[i], text);
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (sel = 0; sel < n; sel++) {
@@ -227,21 +222,23 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 				j = 0;
 				p = (unsigned char*) gm_EntityIdField;
 				do {
-					if (j > 3)
+					if (j >= 4)
 						break;
 					if (p[0x184]) {
 						req.list[j] = *(unsigned int*) p;
 						j++;
 					}
 					p += 0x21c;
-				} while ((int) p < 0x85a0a4);
+				} while ((int) p < (int) gm_EntityIdField + 0x65400);
 				for (i = j; i < 4; i += 2) {
 					req.list[i] = 0xffffffff;
 				}
 				if (j) {
 					h = cm_SendCopyEntityData(&req);
 					if (h != -1) {
-						while (!cm_GetCommandStatus(h)) {
+						while (1) {
+							if (cm_GetCommandStatus(h))
+								break;
 							main_RunFrameLoop(0, 0x20007);
 						}
 					}
@@ -258,7 +255,6 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		}
 next:
 		sel = main_RunFrameLoop((int) d2_RunRohstoffsuchenDialog, 0x677c7);
-		menu = ids[3];
 	}
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();

@@ -1,9 +1,9 @@
 
 
 #include <string.h>
-#pragma intrinsic(memset)
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef D2_RADIO_GROUP Group;
 // SIZE 0x8c
 
@@ -30,6 +30,7 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetFormWindow(int k, int j);
+int __cdecl d2_GetWindowChildByIndex(int, int);
 void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void __cdecl d2_ClearRadioGroup(int i);
 unsigned char* __cdecl gm_QueryEntities(int, int, int, int);
@@ -47,7 +48,29 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define GUILD_FORM ((char*) 0x62c0a4)
+#define GUILD_CLEAR ((char*) 0x602548)
+#define GUILD_WINDOW (*(int*) 0x6ed938)
+#define GUILD_CHILD d2_GetWindowChildByIndex
+#define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)
+#define GUILD_SHOWN(i) GUILD_CONTROL(i).value_028
+#define GUILD_ACTIVE(i) GUILD_CONTROL(i).value_02c
+#define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) 0xfa5aa4)[i].sel)
+#else
+#define GUILD_FORM g_6ab1e4
+#define GUILD_CLEAR str_dollar_C
+#define GUILD_WINDOW d2_CurrentWindowId
+#define GUILD_CHILD d2_GetFormWindow
+#define GUILD_OBJECT(i) (*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[i].associated_object)
+#define GUILD_SHOWN(i) (((D2_CONTROL_TL*)d2_Controls)[i].value_038)
+#define GUILD_ACTIVE(i) (((D2_CONTROL_TL*)d2_Controls)[i].value_03c)
+#define GUILD_SELECTION(i) (g_102cbc4[i].sel)
+#endif
+
 /* ADDRESS: GOLDDE 0x00592540 */
+/* ADDRESS: GOLD 0x005a4710 */
 void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 {
 	int n;
@@ -68,7 +91,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 	refresh = 1;
 	n = 0;
 	grp = -1;
-	d = d2_LoadForm(0, 0, g_6ab1e4);
+	d = d2_LoadForm(0, 0, GUILD_FORM);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 1);
 	io_AppendText((char*) (0x19fb));
@@ -76,7 +99,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 	d2_ResetSelectionAndInput();
 	d2_SetForm(d, 3);
 	back = d2_GetWindowListItem(d, 3, io_AppendText((char*) (0x1ba6)));
-	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(d, 2), 0x767);
+	d2_AddWindowScrollButtons(-1, -1, GUILD_WINDOW, GUILD_CHILD(d, 2), 0x767);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -88,9 +111,9 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 				grp = -1;
 			}
 			d2_SetForm(d, 2);
-			io_AppendText(str_dollar_C);
+			io_AppendText(GUILD_CLEAR);
 			j = 0;
-			for (e = gm_QueryEntities(*(int*) (p + 0x5d), 1, 0, 0xca); e != 0 && j < 8; e = gm_NextEntityQueryMatch()) {
+			for (e = gm_QueryEntities(((BUILDING_RECORD*) p)->f_5d.s32, 1, 0, 0xca); e != 0 && j < 8; e = gm_NextEntityQueryMatch()) {
 				q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x2a));
 				if (q != 0 && *(unsigned short*) (q + 0x27) != 0xffff) {
 					carts[j] = e;
@@ -108,13 +131,13 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 						gm_EvalEntityInventoryValue(q, val);
 						b = d2_GetWindowListItem(d, 2, io_AppendText((char*) (0x19fc), *q + 0x427, *(unsigned short*) (q + 0x27), q, e + 0x1c, val[0], val[1], e[0x37], e[0x36]));
 						btns[n] = b;
-						(*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[b].associated_object) = q;
+						GUILD_OBJECT(b) = q;
 						if (grp == -1) {
 							grp = d2_CreateRadioGroup(1, b);
-							(*&((D2_CONTROL_TL*)d2_Controls)[b].value_038) = 1;
-							(*&((D2_CONTROL_TL*)d2_Controls)[b].value_03c) = 1;
-							(*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[b].associated_object) = q;
-							g_102cbc4[grp].sel = 0;
+							GUILD_SHOWN(b) = 1;
+							GUILD_ACTIVE(b) = 1;
+							GUILD_OBJECT(b) = q;
+							GUILD_SELECTION(grp) = 0;
 							n++;
 						}
 						else {
@@ -132,7 +155,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == back && grp != -1) {
 			i = d2_GetRadioGroupSelection(grp);
 			if (i >= 0) {
-				r = cm_SendRemoveLinkedObject(*(int*) (p + 1), -1, *(int*) (carts[i] + 2));
+				r = cm_SendRemoveLinkedObject(((BUILDING_RECORD*) p)->entity_id.s32, -1, *(int*) (carts[i] + 2));
 				while (cm_GetCommandStatus(r) == 0) {
 					cm_StepCommandQueue();
 				}

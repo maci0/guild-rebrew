@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_shape_bank.h"
 extern volatile int g_6b7fb0;
 extern int g_772600;
 
@@ -25,6 +26,7 @@ void __cdecl d2_UpdateAnimations(void)
 	char* p;
 	char* obj;
 	char* frames;
+	const unsigned short* frame_count;
 	signed char c;
 
 	flag = 1;
@@ -41,6 +43,7 @@ void __cdecl d2_UpdateAnimations(void)
 		}
 		p[1] += (char) delta;
 		frames = obj + *(int*) (obj + 0x3e);
+		frame_count = &((D2_SHAPE_BANK*)obj)->f_43;
 		if ((unsigned char) p[1] <= (unsigned char) frames[*(signed char*) p * 8 + 1]) {
 			continue;
 		}
@@ -51,14 +54,14 @@ void __cdecl d2_UpdateAnimations(void)
 			p[0]--;
 		}
 		p[1] = 0;
-		if (*(signed char*) p >= *(unsigned short*) (obj + 0x43) && p[8] == 0) {
+		if (*(signed char*) p >= *frame_count && p[8] == 0) {
 			if (obj[0x42] == 0) {
 				p[0] = 0;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
 			}
 			if (obj[0x42] == 1) {
 				p[0] = 0xff;
-				*(unsigned short*) (p + 2) = (unsigned char) frames[*(unsigned short*) (obj + 0x43) * 8 - 8];
+				*(unsigned short*) (p + 2) = (unsigned char) frames[*frame_count * 8 - 8];
 			}
 			if (obj[0x42] == 3) {
 				p[0] = 0;

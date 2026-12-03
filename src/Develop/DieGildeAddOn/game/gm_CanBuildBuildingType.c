@@ -27,6 +27,7 @@ unsigned int __cdecl gm_CanBuildBuildingType(int buildingType, int playerIndex)
 	unsigned char* rb;
 	int arr[8];
 	int type;
+	int slot;
 	int loc;
 	int n;
 	int j;
@@ -35,7 +36,8 @@ unsigned int __cdecl gm_CanBuildBuildingType(int buildingType, int playerIndex)
 
 	type = gm_GetBuildingTypeCategory(buildingType);
 	rec = &((Loc*) lpGebaeudePROT)[buildingType];
-	loc = gm_CheckStatLevel(playerIndex, gm_MapBuildingCatToGuildSlot(rec->kind));
+	slot = gm_MapBuildingCatToGuildSlot(rec->kind);
+	loc = gm_CheckStatLevel(playerIndex, slot);
 	if (playerIndex == 0xffff) {
 		return 0;
 	}
@@ -54,12 +56,12 @@ unsigned int __cdecl gm_CanBuildBuildingType(int buildingType, int playerIndex)
 		}
 		n = gm_FindBuildingPrototypesByCategory(rec->kind, arr);
 		for (j = 0; j < n; j++) {
-			rb = (unsigned char*) &((Loc*) lpGebaeudePROT)[arr[j]];
+			rec = &((Loc*) lpGebaeudePROT)[arr[j]];
 			for (i = 0; i < 6; i++) {
-				if (rb[0x223 + i] == 0) {
+				if (rec->list[i] == 0) {
 					break;
 				}
-				if (loc == rb[0x223 + i]) {
+				if (loc == rec->list[i]) {
 					return 2;
 				}
 			}
@@ -92,12 +94,12 @@ unsigned int __cdecl gm_CanBuildBuildingType(int buildingType, int playerIndex)
 			}
 			n = gm_FindBuildingPrototypesByCategory(0x13, arr);
 			for (j = 0; j < n; j++) {
-				rb = (unsigned char*) &((Loc*) lpGebaeudePROT)[arr[j]];
+				rec = &((Loc*) lpGebaeudePROT)[arr[j]];
 				for (i = 0; i < 6; i++) {
-					if (rb[0x223 + i] == 0) {
+					if (rec->list[i] == 0) {
 						break;
 					}
-					if (loc == rb[0x223 + i]) {
+					if (loc == rec->list[i]) {
 						return 2;
 					}
 				}
@@ -148,12 +150,12 @@ unsigned int __cdecl gm_CanBuildBuildingType(int buildingType, int playerIndex)
 		}
 		n = gm_FindBuildingPrototypesByCategory(rec->kind, arr);
 		for (j = 0; j < n; j++) {
-			rb = (unsigned char*) &((Loc*) lpGebaeudePROT)[arr[j]];
+			rec = &((Loc*) lpGebaeudePROT)[arr[j]];
 			for (i = 0; i < 6; i++) {
-				if (rb[0x223 + i] == 0) {
+				if (rec->list[i] == 0) {
 					break;
 				}
-				if (loc == rb[0x223 + i]) {
+				if (loc == rec->list[i]) {
 					return 2;
 				}
 			}

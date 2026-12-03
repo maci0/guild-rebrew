@@ -6,6 +6,8 @@ int __cdecl msx_GetSampleStatus(int a1);
 
 #if defined(REBREW_GOLD)
 #define SB_UNUSED_FALLBACK ((char*) 0x01460a60)
+#elif defined(REBREW_GOLDDE)
+#define SB_UNUSED_FALLBACK ((char*) 0x01470b20)
 #else
 #define SB_UNUSED_FALLBACK ((char*) 0x014cbc20)
 #endif

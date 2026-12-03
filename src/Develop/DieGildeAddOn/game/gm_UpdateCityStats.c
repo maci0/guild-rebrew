@@ -27,7 +27,6 @@ int __cdecl gm_UpdateCityStats(void)
 	float buf[10];
 	float v;
 	double d;
-	double rate;
 
 	v = gm_GetCityStatsSummary((char*) buf);
 	if (gm_CityPopulation == 0.0f) {
@@ -40,8 +39,7 @@ int __cdecl gm_UpdateCityStats(void)
 		d = ((double) v + 1.0) * g_773d54;
 		gm_TargetCityPopulation = ((d - gm_TargetCityPopulation) * g_6628cc + gm_TargetCityPopulation);
 	}
-	rate = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;
 	gm_LastCityPopTime = *(Blob14*) &gm_GameTime;
-	g_99ec14 = rate;
+	g_99ec14 = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;
 	return gm_TargetCityPopulation;
 }
