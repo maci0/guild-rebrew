@@ -94,6 +94,13 @@ void __cdecl d2_DestroyForm(int);
 #define ADDR_7F4E06 0x7f4e06
 #define ADDR_7F4E04 0x7f4e04
 #endif
+#if defined(REBREW_GOLDDE)
+#define BUILD_MENU_NAMES 0x144b4b8
+#define BUILD_MENU_NAMES_END 0x144c7f8
+#else
+#define BUILD_MENU_NAMES 0x14a6558
+#define BUILD_MENU_NAMES_END 0x14a7898
+#endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDE 0x0057eb00 */
 void __cdecl d2_ShowBuildingMenu(void)
@@ -198,7 +205,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 			count = 0;
 			off = 0;
 			idx = 0;
-			rec = (char*) 0x14a6558;
+			rec = (char*) BUILD_MENU_NAMES;
 			do {
 				if (gm_GetBuildingTypeCategory(idx) == g_6aa0a8) {
 					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
@@ -231,7 +238,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 				rec += 0x38;
 				off += 0x24d;
 				idx++;
-			} while ((int) rec < (int) 0x14a7898);
+			} while ((int) rec < (int) BUILD_MENU_NAMES_END);
 			prev = g_6aa0a8;
 		}
 		if (d2_DialogButtonAction >= 0x427 && d2_DialogButtonAction <= 0x47f) {

@@ -40,8 +40,8 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	void *obj;
 	int tab;
 	void *node;
-	unsigned b;
 	unsigned i;
+	unsigned tickStart;
 
 	d3snd_StopTrackedVoices();
 	obj = d2_LoadForm(0, 0, (const char *) ADDR_681130);
@@ -51,12 +51,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 2);
 	io_AppendText((char*) (ADDR_6811B0));
 	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
-	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) MISSION_VOICE, 0);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_CheckVoicePlaying(node)) {
 						sb_StopVoice(node, 1);
@@ -66,10 +65,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			} while (sb_CheckVoicePlaying(node));
 		}
 	} else {
-		i = gm_GameTicks + 0xfa;
+		tickStart = (unsigned) gm_GameTicks;
+		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -78,12 +78,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	}
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9c));
-	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) MISSION_VOICE, 1);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_CheckVoicePlaying(node)) {
 						sb_StopVoice(node, 1);
@@ -93,10 +92,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			} while (sb_CheckVoicePlaying(node));
 		}
 	} else {
-		i = gm_GameTicks + 0xfa;
+		tickStart = (unsigned) gm_GameTicks;
+		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -105,12 +105,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	}
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9d));
-	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) MISSION_VOICE, 2);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					if (sb_CheckVoicePlaying(node)) {
 						sb_StopVoice(node, 1);
@@ -120,10 +119,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			} while (sb_CheckVoicePlaying(node));
 		}
 	} else {
-		i = gm_GameTicks + 0xfa;
+		tickStart = (unsigned) gm_GameTicks;
+		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}
@@ -134,12 +134,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	io_AppendText((char*) (ADDR_6811B0));
 	io_AppendText((char*) (0x1b9e));
 	io_AppendText((char*) (*(int *) (mission + 8) + 2));
-	b = loopFlags | 0x80;
 	if (sbs_IsReady()) {
 		sprintf(buf, (const char *) ADDR_681180, *(unsigned *) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 		if (sb_CheckVoicePlaying(node)) {
-			while (main_RunFrameLoop(0, b), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
+			while (main_RunFrameLoop(0, loopFlags | 0x80), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {
 				if (!sb_CheckVoicePlaying(node)) {
 					d2_DestroyForm(obj);
 					return;
@@ -150,10 +149,11 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			}
 		}
 	} else {
-		i = gm_GameTicks + 0xfa;
+		tickStart = (unsigned) gm_GameTicks;
+		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
-				main_RunFrameLoop(0, b);
+				main_RunFrameLoop(0, loopFlags | 0x80);
 				if (d2_DialogButtonAction != -1 && d2_CurrentElementId == tab) {
 					break;
 				}

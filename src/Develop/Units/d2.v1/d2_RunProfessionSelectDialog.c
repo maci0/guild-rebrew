@@ -4,8 +4,7 @@
 #define PROFESSION_WINDOW_HEIGHT (0xfbb3b0)
 #define PROFESSION_STAT_FORMAT (0x1451764)
 #define PROFESSION_CALLBACK (0x5bb050)
-#define PROFESSION_PLAYER_GENDER (0x79cd49)
-#define PROFESSION_PLAYER_STAT (0x79cea4)
+#define PROFESSION_ENTITY_TABLE ((char*)0x79cd40)
 #define PROFESSION_ICON_TABLE ((unsigned int*)0x144aa3c)
 #else
 #define PROFESSION_FORM (0x6ace10)
@@ -13,8 +12,7 @@
 #define PROFESSION_WINDOW_HEIGHT (0x1015f50)
 #define PROFESSION_STAT_FORMAT (0x14ac804)
 #define PROFESSION_CALLBACK (0x5d97f0)
-#define PROFESSION_PLAYER_GENDER (0x7f4ca9)
-#define PROFESSION_PLAYER_STAT (0x7f4e04)
+#define PROFESSION_ENTITY_TABLE (gm_EntitySlotTable)
 #define PROFESSION_ICON_TABLE ((unsigned int*)g_14a5adc)
 #endif
 
@@ -33,7 +31,7 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckStatLevel(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
-int __cdecl gm_GetOppositeStatIndex(int, int);
+int __cdecl gm_GetOppositeStatIndex(int);
 void __cdecl d2_SetControlText(int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -82,8 +80,8 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
     rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + PROFESSION_WINDOW_HEIGHT) - 0x84) / 3;
     padOrProf = (colW - *(short*) ((int) d2_FileObjTable + 0x1d978)) / 2;
     io_AppendText((char*) (0x1d36));
-    iconPtr = PROFESSION_ICON_TABLE;
     textBase = *(char*) ((char*) ent + 9) ? 0x18f : 0x130;
+    iconPtr = PROFESSION_ICON_TABLE;
     idx = 0;
     do {
         nextIdx = idx + 1;
@@ -99,7 +97,7 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
         ((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1e0 = 0x44;
         if (profId) {
             sprintf(buf, (char*) *(unsigned int*) PROFESSION_STAT_FORMAT,
-                    gm_GetOppositeStatIndex(profId, (unsigned int) txt_TextEntries[profId + textBase]));
+                    gm_GetOppositeStatIndex(profId), txt_TextEntries[profId + textBase]);
         } else {
             buf[0] = 0;
         }
@@ -132,11 +130,15 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
         }
         if (g_14ce8d8 && d2_CurrentElementId != -1) {
             if (he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26)) {
-                int entOffset;
-                entOffset = (unsigned int) gm_LocalPlayerSlot * 0x21c;
+                int base;
+                if (*(char*) (PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 9)) {
+                    base = 0x18f;
+                } else {
+                    base = 0x130;
+                }
                 io_FormatTextBuffer(buf, 0x15bd, gm_LocalPlayerSlot,
-                             (*(char*) (entOffset + PROFESSION_PLAYER_GENDER) ? 0x18f : 0x130)
-                                 + *(unsigned char*) (entOffset + PROFESSION_PLAYER_STAT)
+                             *(unsigned char*) (PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 0x164)
+                                 + base
                                  - 1);
                 d2_ShowModalMessageBox((int) buf, 4);
             } else {
@@ -149,25 +151,24 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
                 if (idx <= 0xf) {
                     int apDelta;
                     profId = gm_CheckStatLevel(*actor, idx + 1);
-                    apDelta = (unsigned int) (profId != 0) * 4 + -8;
+                    apDelta = profId ? -4 : -8;
                     if (profId != *(unsigned char*) ((char*) actor + 0x164)
                         && d2_CheckActionBlocker((char*) actor, -apDelta)) {
                         for (idx = 0; idx <= 0xf; idx++) {
                             if (d2_DialogButtonAction == idx + 0x5a2) {
+                                int newProf;
+                                newProf = gm_CheckStatLevel(*actor, idx + 1);
+                                if (!newProf) {
+                                    newProf = gm_GetRangeStatId(idx + 1, 1);
+                                }
+                                io_FormatTextBuffer(promptBuf, 0x1d37, -apDelta, newProf + textBase);
+                                if (d2_ShowModalMessageBox((int) promptBuf, 1)) {
+                                    cm_RequestSetEntityLevel(*(int*) ((char*) actor + 4), newProf);
+                                    cm_RequestModifyHealth(*(int*) ((char*) actor + 4), apDelta);
+                                    d2_DialogCloseRequested = 1;
+                                    result = 0x10;
+                                }
                                 break;
-                            }
-                        }
-                        if (idx <= 0xf) {
-                            padOrProf = gm_CheckStatLevel(*actor, idx + 1);
-                            if (!padOrProf) {
-                                padOrProf = gm_GetRangeStatId(idx + 1, 1);
-                            }
-                            io_FormatTextBuffer(promptBuf, 0x1d37, -apDelta, padOrProf + textBase);
-                            if (d2_ShowModalMessageBox((int) promptBuf, 1)) {
-                                cm_RequestSetEntityLevel(*(int*) ((char*) actor + 4), padOrProf);
-                                cm_RequestModifyHealth(*(int*) ((char*) actor + 4), apDelta);
-                                d2_DialogCloseRequested = 1;
-                                result = 0x10;
                             }
                         }
                     }

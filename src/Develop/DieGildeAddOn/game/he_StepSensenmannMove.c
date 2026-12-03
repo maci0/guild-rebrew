@@ -15,6 +15,12 @@ void __cdecl d3_NormalizeVector(float*);
 void __cdecl d3_SetNodePosition(char*, float*);
 int __cdecl gm_GetGameSpeedSetting(void);
 
+#ifdef REBREW_GOLD
+#define SENSEN_MODEL_READY_OFF 0x10
+#else
+#define SENSEN_MODEL_READY_OFF 0x318
+#endif
+
 /* ADDRESS: GOLDTL 0x00558680 */
 /* ADDRESS: GOLDDE 0x0053e9e0 */
 int __cdecl he_StepSensenmannMove(char* action)
@@ -38,13 +44,13 @@ int __cdecl he_StepSensenmannMove(char* action)
 	block = *(int*) (action + 0xc8);
 	if (block != 0) {
 		rec = *(int*) (block + 0x1cc);
-		if (rec != 0 && *(int*) (rec + 0x318) != 0) {
+		if (rec != 0 && *(int*) (rec + SENSEN_MODEL_READY_OFF) != 0) {
 			gm_ResolveEntityById(&handle, 0, 0, *(int*) (action + 0xb4));
 			if (handle != 0) {
 				rec = *(int*) (handle + 0x61);
 				if (rec != 0) {
 					level = *(int*) (rec + 0x1cc);
-					if (level != 0 && *(int*) (level + 0x318) != 0) {
+					if (level != 0 && *(int*) (level + SENSEN_MODEL_READY_OFF) != 0) {
 						if (*(int*) (*(int*) (action + 0xc8) + 0x1d0) != 0) {
 							*(int*) (action + 0xec) = gm_GameTicks;
 							d3_SelectSceneContext(saved, 1);

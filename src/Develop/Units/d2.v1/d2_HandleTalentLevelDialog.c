@@ -32,6 +32,12 @@ void __cdecl d2_SetForm(int dlg, int a1);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d3snd_QueueSound(int a0, int a1, char* fmt, int a3, int a4);
 
+#ifdef REBREW_GOLD
+#define TALENT_DLG_CLOSE_ACTION 0
+#else
+#define TALENT_DLG_CLOSE_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x00555a80 */
 /* ADDRESS: GOLDDE 0x0053be30 */
 void __cdecl d2_HandleTalentLevelDialog(Panel* p)
@@ -72,7 +78,7 @@ void __cdecl d2_HandleTalentLevelDialog(Panel* p)
 	if ((g_100f884 != *(int*) (p->handle + 8) && g_7749e8 == 0) && d2_DialogButtonAction == -1) {
 		return;
 	}
-	if (d2_DialogButtonAction == 2) {
+	if (d2_DialogButtonAction == TALENT_DLG_CLOSE_ACTION) {
 		d2_CloseActionPopup(p);
 		he_FreeAction(p);
 		return;

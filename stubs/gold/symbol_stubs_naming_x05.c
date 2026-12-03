@@ -124,9 +124,7 @@ void __cdecl he_RunGetier(void)
 
 
 
-void __cdecl he_RunHireMasterJob(void)
-{
-}
+
 
 void __cdecl he_RunHireWorkerJob(void)
 {
@@ -192,9 +190,7 @@ void __cdecl he_RunTransport(void)
 
 
 
-void __cdecl he_RunUpgradeDummy(void)
-{
-}
+
 
 void __cdecl he_RunWorkerBonus(void)
 {

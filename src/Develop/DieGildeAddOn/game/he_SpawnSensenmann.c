@@ -17,9 +17,17 @@ typedef struct
     float w;
 } VEC;
 
+#if defined(REBREW_GOLD) /* Gold twin GOLD 0x5502c0: pushes at 0x5504ce and 0x550545 */
+#define ADDR_6A5FC4 0x626f74
+#define ADDR_6A5FB4 0x626f64
+#else
+#define ADDR_6A5FC4 0x6a5fc4
+#define ADDR_6A5FB4 0x6a5fb4
+#endif
+
 /* ADDRESS: GOLDTL 0x00558370 */
 /* ADDRESS: GOLDDE 0x0053e6d0 */
-int __cdecl he_SpawnSensenmann(int action)
+int __cdecl he_SpawnSensenmann(char* action)
 {
     int savedContext;
     int v3;
@@ -34,7 +42,7 @@ int __cdecl he_SpawnSensenmann(int action)
 
     savedContext = d3_CurrentContextIndex;
     d3_SelectSceneContext(0, 1);
-    v3 = action;
+    v3 = (int)action;
     gm_ResolveEntityById(&out, 0, 0, *(int *)(v3 + 0xb0));
     v5 = (int)out;
     if (v5 == 0)
@@ -87,7 +95,7 @@ int __cdecl he_SpawnSensenmann(int action)
             dir.y = pos.y - cur.y;
             dir.z = pos.z - cur.z;
         }
-        v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, (char *)0x6a5fc4);
+        v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, (char *)ADDR_6A5FC4);
         *(int *)(v3 + 0xc8) = v5;
         if (v5 == 0)
             goto fail;
@@ -101,7 +109,7 @@ int __cdecl he_SpawnSensenmann(int action)
         *(unsigned char *)(v5 + 0x214) = *(unsigned char *)(v5 + 0x214) & 0x7f;
         *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x216) = *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x216) | 3;
         *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x217) = *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x217) & 0xfe;
-        d3_ApplyObjectAnimation(*(int *)(v3 + 0xc8), (char *)0x6a5fb4, 1);
+        d3_ApplyObjectAnimation(*(int *)(v3 + 0xc8), (char *)ADDR_6A5FB4, 1);
         *(int *)(v3 + 0xec) = gm_GameTicks;
         d3_SelectSceneContext(savedContext, 1);
         return 1;

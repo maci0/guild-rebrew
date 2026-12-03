@@ -303,9 +303,7 @@ void __cdecl d2_ClearLastSpriteSize(int a, int b, int c, void* d)
 
 
 
-void __cdecl d2_HandleTalentLevelDialog(void)
-{
-}
+
 
 int __cdecl d2_PopulateOwnerBuildingList(unsigned short* a, int b, int* c)
 {
@@ -490,10 +488,7 @@ void __cdecl gv_SpawnIfPending(int p)
 {
 }
 
-int __cdecl he_AimSensenmann(char* e)
-{
-	return 0;
-}
+
 
 
 
@@ -551,9 +546,7 @@ void __cdecl he_RunAction0x5a(void)
 
 
 
-void __cdecl he_RunAction0x81(void)
-{
-}
+
 
 
 
@@ -619,9 +612,7 @@ void __cdecl he_RunInvitation(void)
 
 
 
-void __cdecl he_RunMeisterpruefungNoticePrompt(void)
-{
-}
+
 
 void __cdecl he_RunMeisterpruefungPrompt(void)
 {
@@ -687,10 +678,7 @@ void __cdecl he_RunUnkendunk(void)
 
 
 
-int __cdecl he_SpawnSensenmann(char* a)
-{
-	return 0;
-}
+
 
 
 
@@ -770,10 +758,7 @@ void __cdecl he_StepActionTimer(void)
 {
 }
 
-int __cdecl he_StepSensenmannMove(char* e)
-{
-	return 0;
-}
+
 
 void __cdecl he_UpdateRobberyAction(void)
 {

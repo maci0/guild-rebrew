@@ -1874,3 +1874,36 @@ impl = ""
 
 [specials.gm_FindRichestEntity]
 impl = ""
+
+[specials.d2_ShowServerBrowser]
+impl = ""
+
+[specials.gm_SimulatePoliticians]
+impl = ""
+
+[specials.ls_LoadNetworkSaveHeader]
+impl = ""
+
+[specials.d2_HandleTalentLevelDialog]
+impl = ""
+
+[specials.he_AimSensenmann]
+impl = ""
+
+[specials.he_RunAction0x81]
+impl = ""
+
+[specials.he_RunMeisterpruefungNoticePrompt]
+impl = ""
+
+[specials.he_SpawnSensenmann]
+impl = ""
+
+[specials.he_StepSensenmannMove]
+impl = ""
+
+[specials.he_RunHireMasterJob]
+impl = ""
+
+[specials.he_RunUpgradeDummy]
+impl = ""

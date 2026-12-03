@@ -62,16 +62,79 @@ int __cdecl d2_PromptNetworkHost(void);
 int __cdecl d2_SelectRadioGroup(int, int);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(char*, char*, char*, char*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521130: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+void __cdecl d2_SetElementEnabledVisibility(int, int);
+void __cdecl d2_FreeWindowSlot(int);
+int __cdecl ls_LoadSavegameHeader(void*, char*);
+void __cdecl d2_AssignElementFont(int, int);
+char* __cdecl _strupr(char*);
+#define d2_CenterForm ((void (__cdecl*)(int, int))0x475840)
+#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
+#define d2_SetElementEnabled d2_SetElementEnabledVisibility
+#define d2_DestroyForm d2_FreeWindowSlot
+#define d2_CreateRadioGroup ((int (__cdecl*)(int))0x46c480)
+#define d2_InitScreenControls(stream, header) ls_LoadSavegameHeader((void*)(stream), (header))
+#define d2_SetElementFont d2_AssignElementFont
+#define __strupr _strupr
+#define d2_Controls (*(char**)0xf8f080)
+#define io_LastKeyScancode (*(char*)0x1468410)
+#define vfs_RootDir (*(int*)0x6333fc)
+#define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
+#define g_14ac5e4 (*(int*)0x1441484)
+#define g_14ac614 (*(int*)0x14414b4)
+#define g_14ac618 (*(int*)0x14414b8)
+#define g_14ac61c (*(int*)0x14414bc)
+#define g_9badc0 (*(int*)0x9367c0)
+#define g_9badc4 (*(int*)0x9367c4)
+#define g_9badc8 (*(int*)0x9367c8)
+#define g_9badcc (*(int*)0x9367cc)
+#define g_7e22c0 ((char*)0x75e480)
+#define g_7e21a0 ((char*)0x75e360)
+#define g_7e1d00 ((char*)0x75dec0)
+#define s_6a1e4c ((char*)0x623110)
+#define s_6a2e24 ((char*)0x6240d4)
+#define s_6a2e38 ((char*)0x6240e8)
+#define s_6a3a4c ((char*)0x624b74)
+#define s_6a3a54 ((char*)0x624b7c)
+#define s_6a3a6c ((char*)0x624b94)
+#define BROWSER_CALLBACK 0x532e10
+#define BROWSER_READ_MODE 0x5f1084
+#define BROWSER_CONTROL_STRIDE 0x2ec
+#define BROWSER_CONTROL_FLAGS 0x4c
+#define BROWSER_CONTROL_KIND 0x1c0
+#define BROWSER_WINDOW_STRIDE 0x3c4
+#define BROWSER_WINDOW_FONT 0xf8f38c
+#define BROWSER_RADIO_SELECTION 0xfa5aa8
+#define BROWSER_HOST_BUFFER 0x75e1c0
+#define BROWSER_SESSION_BUFFER 0x936460
+#define BROWSER_SAVE_BUFFER 0x75e70a
+#define ADDR_9BADA0 0x9367a0
+#define ADDR_9BADB0 0x9367b0
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521130: addresses read from its body (D18) */
 #define ADDR_9BADA0 0xff2500
 #define ADDR_9BADB0 0xa32494
 #else
 #define ADDR_9BADA0 0x9bada0
 #define ADDR_9BADB0 0x9badb0
 #endif
+#if !defined(REBREW_GOLD)
+#define BROWSER_CALLBACK 0x539930
+#define BROWSER_READ_MODE 0x6750e8
+#define BROWSER_CONTROL_STRIDE 0x2f4
+#define BROWSER_CONTROL_FLAGS 0x5c
+#define BROWSER_CONTROL_KIND 0x1d0
+#define BROWSER_WINDOW_STRIDE 0x3cc
+#define BROWSER_WINDOW_FONT 0x10161bc
+#define BROWSER_RADIO_SELECTION 0x102cbc8
+#define BROWSER_HOST_BUFFER 0x7e2000
+#define BROWSER_SESSION_BUFFER 0x9baa60
+#define BROWSER_SAVE_BUFFER 0x7e254a
+#endif
 /* ADDRESS: GOLDTL 0x00539930 */
 /* ADDRESS: GOLDDE 0x00521130 */
-unsigned int __cdecl d2_ShowServerBrowser(int a0)
+/* ADDRESS: GOLD 0x00532e10 */
+int __cdecl d2_ShowServerBrowser(int a0)
 {
 	int v17[24];
 	char hosts[8][0x80];
@@ -131,7 +194,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 	d2_SetForm(dialog, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 3, g_14ac614, g_14ac618, g_14ac61c);
 	d2_SetElementEnabled(buttons[0], 0);
-	if (main_RunFrameLoop(0x539930, 0x24087) != 0) {
+	if (main_RunFrameLoop(BROWSER_CALLBACK, 0x24087) != 0) {
 		do {
 			if (gm_GameTicks > v36 + 0x5dc || v4 != 0) {
 				int v6;
@@ -171,7 +234,7 @@ unsigned int __cdecl d2_ShowServerBrowser(int a0)
 						} else {
 							v13 = (int*) ((int) ((int*) ((char*) hosts + 0x5a)) + v32);
 							sprintf(path, s_6a3a54, &((unsigned char*) hosts + 0x36)[v32 + 4]);
-							v32 = vfs_Tfopen(path, 0x6750e8, vfs_RootDir);
+							v32 = vfs_Tfopen(path, BROWSER_READ_MODE, vfs_RootDir);
 							if (v32 != 0) {
 								v4 = 1;
 								d2_InitScreenControls(v32, header1);
@@ -208,16 +271,16 @@ label_539ba4:
 							d2_SetForm(dialog, 2);
 							v32 = d2_AddElementToWindow(8, v34, v32, d2_CurrentWindowId);
 							*v31 = v32;
-							*(int*) (v32 * 0x2f4 + 0x5c + (int) d2_Controls) = 1;
+							*(int*) (v32 * BROWSER_CONTROL_STRIDE + BROWSER_CONTROL_FLAGS + (int) d2_Controls) = 1;
 							if (*(int*) ((int) ((int*) ((char*) hosts + 0x7c)) + v34) == 0x3f
 									&& ((unsigned char*) hosts + 0x36)[v34] <= ((unsigned char*) hosts + 0x36)[v34 + 1]) {
 								d2_SetElementEnabled(v32, 0);
 							}
-							*(int*) (v32 * 0x2f4 + 0x1d0 + (int) d2_Controls) = 3;
+							*(int*) (v32 * BROWSER_CONTROL_STRIDE + BROWSER_CONTROL_KIND + (int) d2_Controls) = 3;
 							d2_AddToRadioGroup(group, v32);
 							v32 = d2_CreateChildWindow(0x88, v35, 400, 0x78, 0x10, d2_CurrentWindowId);
 							v31[1] = v32;
-							d2_SetElementFont(*(int*) (d2_CurrentWindowId * 0x3cc + 0x10161bc), 0x53);
+							d2_SetElementFont(*(int*) (d2_CurrentWindowId * BROWSER_WINDOW_STRIDE + BROWSER_WINDOW_FONT), 0x53);
 							io_AppendText((char*) (0x1cbc), &((char*) hosts)[v34], v8, ((unsigned char*) hosts + 0x36)[v34]);
 							v12 = v37;
 							v32 = v34;
@@ -242,20 +305,20 @@ label_539d27:
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == buttons[0]) {
-					v32 = *(int*) (group * 0x8c + 0x102cbc8);
+					v32 = *(int*) (group * 0x8c + BROWSER_RADIO_SELECTION);
 					if (v32 != -1) {
 						v12 = v32 * 0x80;
 						v8 = &((char*) hosts)[v12];
 						v7 = v8;
 						do {
 							v2 = *v7;
-							v7[0x7e2000 - (int) v8] = v2;
+							v7[BROWSER_HOST_BUFFER - (int) v8] = v2;
 							v7 = &v7[1];
 						} while (v2 != 0);
-						WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, (char*) 0x7e2000, g_7e22c0);
+						WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, (char*) BROWSER_HOST_BUFFER, g_7e22c0);
 						d2_DialogCloseRequested = 1;
 						v38 = 1;
-						memcpy((void*) 0x9baa60, v8, 0x80);
+						memcpy((void*) BROWSER_SESSION_BUFFER, v8, 0x80);
 
 
 
@@ -289,7 +352,7 @@ label_539d27:
 							} while (v3 != 0);
 							do {
 								v3 = *v10;
-								v10[v32 + 0x7e254a] = v3;
+								v10[v32 + BROWSER_SAVE_BUFFER] = v3;
 								v10 = &v10[1];
 							} while (v3 != 0);
 							*(int*) &gm_ClientModeFlags |= 0x40;
@@ -302,7 +365,7 @@ label_539d27:
 
 
 
-							v32 = vfs_Tfopen(savePath, 0x6750e8, vfs_RootDir);
+							v32 = vfs_Tfopen(savePath, BROWSER_READ_MODE, vfs_RootDir);
 							if (v32 != 0) {
 								d2_InitScreenControls(v32, (char*) ((int*) header2));
 								CloseVfsStream(v32);
@@ -347,12 +410,12 @@ label_539d27:
 					d2_SetFormVisibility(dialog, 1);
 				}
 			}
-			if (*(int*) (group * 0x8c + 0x102cbc8) != -1) {
+			if (*(int*) (group * 0x8c + BROWSER_RADIO_SELECTION) != -1) {
 				d2_SetElementEnabled(buttons[0], 1);
 			} else {
 				d2_SetElementEnabled(buttons[0], 0);
 			}
-		} while (main_RunFrameLoop(0x539930, 0x24087) != 0);
+		} while (main_RunFrameLoop(BROWSER_CALLBACK, 0x24087) != 0);
 		if (group != -1) {
 			d2_ClearRadioGroup(group);
 		}

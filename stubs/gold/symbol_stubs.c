@@ -3375,10 +3375,7 @@ int __cdecl fcn_00539490(void)
 	return 0;
 }
 
-int __cdecl d2_ShowServerBrowser(int a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0053e450(int a)
 {
@@ -3424,10 +3421,7 @@ int __cdecl he_CreateEventGfxInfo(void* a)
 	return 0;
 }
 
-int __cdecl gm_SimulatePoliticians(void* a)
-{
-	return 0;
-}
+
 
 
 

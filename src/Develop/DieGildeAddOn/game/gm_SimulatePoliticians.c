@@ -6,6 +6,14 @@
 #define POLITICIAN_BUILDING_PROT ((*(unsigned char**) 0x8100f0))
 #define POLITICIAN_GAME_HOUR ((*(int*) 0x79cca4))
 #define POLITICIAN_MOVEMENT_TAG (0x6502a8)
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5519d0: pushes at 0x551d74 and 0x551d99 */
+#define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
+#define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
+#define POLITICIAN_CHANCE (g_6628cc)
+#define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
+#define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
+#define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
+#define POLITICIAN_MOVEMENT_TAG (0x626fe8)
 #else
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)

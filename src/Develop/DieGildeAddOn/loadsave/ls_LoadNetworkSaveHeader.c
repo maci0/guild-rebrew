@@ -1,4 +1,6 @@
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define NETWORK_SAVE_READ_MODE 0x5f1084
+#elif defined(REBREW_GOLDDE)
 #define NETWORK_SAVE_READ_MODE 0x620094
 #else
 #define NETWORK_SAVE_READ_MODE 0x6750e8
@@ -50,8 +52,27 @@ int __cdecl d2_RunLoadNetworkGameDialog(void);
 int __cdecl ls_LoadSavegameHeader(void* stream, char* dest);
 int __cdecl CloseVfsStream(void* stream);
 
+#if defined(REBREW_GOLD)
+#define nt_LocalSessionInfo (*(struct netinfo*)0x75e6e0)
+#define g_9baa70 (*(struct netslot*)0x936470)
+#define g_7e21a0 ((char*)0x75e360)
+#define g_7e2000 ((char*)0x75e1c0)
+#define g_6a1ea4 ((char*)0x623168)
+#define g_6a3a1c ((char*)0x624b44)
+#define g_9bada0 ((char*)0x9367a0)
+#define g_9badb0 ((char*)0x9367b0)
+#define vfs_RootDir (*(int*)0x6333fc)
+#define gm_ClientModeFlags (*(int*)0x6f23f8)
+#define gm_PlayerCount (*(unsigned char*)0x6248a4)
+#define nt_ServerPort (*(short*)0x75e6c4)
+#define g_9badc0 (*(int*)0x9367c0)
+#define g_9badc4 (*(int*)0x9367c4)
+#define g_9badc8 (*(int*)0x9367c8)
+#define g_9badcc (*(int*)0x9367cc)
+#endif
 /* ADDRESS: GOLDTL 0x00539600 */
 /* ADDRESS: GOLDDE 0x00520e00 */
+/* ADDRESS: GOLD 0x00532ae0 */
 int __cdecl ls_LoadNetworkSaveHeader(void)
 {
 	char hdr[0xfc];
@@ -113,4 +134,6 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 	}
 	return 0;
 }
+#if !defined(REBREW_GOLD)
 unsigned char _dpad_7e2520[480];
+#endif

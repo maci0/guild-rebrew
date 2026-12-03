@@ -50,6 +50,13 @@ typedef struct {
 	void* associated_object;
 } D2_CONTROL_TL;
 #endif
+#if defined(REBREW_GOLD)
+#define DUELL_ACCEPT_BUTTON 0
+#define DUELL_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
+#else
+#define DUELL_ACCEPT_BUTTON 2
+#define DUELL_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
+#endif
 /* ADDRESS: GOLDTL 0x0054f600 */
 /* ADDRESS: GOLDDE 0x00535aa0 */
 void __cdecl he_RunDuellIntro(char* o)
@@ -83,7 +90,7 @@ void __cdecl he_RunDuellIntro(char* o)
 			if (d2_DialogButtonAction == -1) {
 				return;
 			}
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == DUELL_ACCEPT_BUTTON) {
 				he_AcceptDuell(entity, v4, v6);
 			} else if (d2_DialogButtonAction == 1) {
 				he_DeclineDuell(entity, v4, (unsigned char*) v6);
@@ -102,7 +109,7 @@ void __cdecl he_RunDuellIntro(char* o)
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
 				s.e = v4;
 				if (d2_BuildPersonStatusDesc(&s) != 0) {
-					d2_DrawPersonTile(*(int*) (d2_CurrentWindow + 0xc) / 2 - 0x28, 0, d2_CurrentWindowId, &s);
+					d2_DrawPersonTile(DUELL_WINDOW_WIDTH / 2 - 0x28, 0, d2_CurrentWindowId, &s);
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].value_05c = 1;
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].flags_1d0 = 3;
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].associated_object = s.e;

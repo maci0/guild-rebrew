@@ -109,10 +109,7 @@ void __cdecl gm_RefreshLocalMarketStock(int a)
 
 
 
-int __cdecl ls_LoadNetworkSaveHeader(void)
-{
-	return 0;
-}
+
 
 
 

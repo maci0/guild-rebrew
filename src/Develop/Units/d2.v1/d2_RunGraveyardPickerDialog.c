@@ -57,6 +57,12 @@ typedef struct {
 	int value2;                     /* 0x10 */
 } PickResult;                           /* SIZE 0x14 */
 
+#if defined(REBREW_GOLDDE)
+#define GRAVEYARD_PICKER_CALLBACK 0x5717d0
+#else
+#define GRAVEYARD_PICKER_CALLBACK 0x58bb10
+#endif
+
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
@@ -220,7 +226,7 @@ void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, in
 			d2_PopulateHireCandidateRows((unsigned int) graveyard, (unsigned int*) &st, cur, mode);
 			selft = st.selected;
 		}
-		if (main_RunFrameLoop((void*) 0x58bb10, 0x677c7) == 0) {
+		if (main_RunFrameLoop((void*) GRAVEYARD_PICKER_CALLBACK, 0x677c7) == 0) {
 			d2_DestroyForm(st.handle);
 			return;
 		}

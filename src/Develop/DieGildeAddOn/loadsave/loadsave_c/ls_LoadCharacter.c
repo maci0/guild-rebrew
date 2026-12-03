@@ -43,6 +43,19 @@ extern int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
+#if defined(REBREW_GOLDDE)
+#define LS_CHARACTERS 0x1474f20
+#define LS_CHARACTERS_END 0x1475b20
+#define LS_ACTION_DESCRIPTORS 0x1475b40
+#define LS_ENTITY_BEGIN 0x79cd40
+#define LS_ENTITY_END 0x802140
+#else
+#define LS_CHARACTERS 0x14d0020
+#define LS_CHARACTERS_END 0x14d0c20
+#define LS_ACTION_DESCRIPTORS 0x14d0c40
+#define LS_ENTITY_BEGIN 0x7f4ca0
+#define LS_ENTITY_END 0x85a0a0
+#endif
 /* ADDRESS: GOLDTL 0x005238c0 */
 /* ADDRESS: GOLDDE 0x0050cb90 */
 int __cdecl ls_LoadCharacter(void* stream)
@@ -96,7 +109,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 			i++;
 		} while (i < count);
 	}
-	list = (unsigned int**) 0x14d0020;
+	list = (unsigned int**) LS_CHARACTERS;
 	do {
 		rec = (char*) *list;
 		if (rec != 0) {
@@ -153,7 +166,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 				u = *(unsigned int**) (rec + 0x12c);
 				if (u != 0) {
 					target = (char*) *(int*) (rec + 0x34);
-					if ((unsigned int) u >= 0x7f4ca0 && (unsigned int) u < 0x85a0a0) {
+					if ((unsigned int) u >= LS_ENTITY_BEGIN && (unsigned int) u < LS_ENTITY_END) {
 						d3_SetObjectRotation(target, rec + 0x48);
 						sprintf(target, s_68b0d8, u[1]);
 						*(unsigned int*) (target + 0x204) = (unsigned int) u;
@@ -205,7 +218,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 			}
 		}
 		list++;
-	} while ((int) list < 0x14d0c20);
+	} while ((int) list < LS_CHARACTERS_END);
 	d3_SelectSceneContext(total, 1);
 	{
 		*(unsigned int*) tp_ch_ActionQueue = 0;
@@ -261,7 +274,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 		if (type == 0) {
 			goto check_actions;
 		}
-		v = (int) *(unsigned int*) ((char*) 0x14d0020 + u[5] * 4);
+		v = (int) *(unsigned int*) ((char*) LS_CHARACTERS + u[5] * 4);
 		u[5] = v;
 		if (v == 0) {
 			goto clear_record;
@@ -270,7 +283,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 		u[9] = v;
 		u[10] = ch_GetQueueEntryByIndex((int) u[10]);
 		u[3] = 0;
-		*u = *(unsigned int*) ((char*) 0x14d0c40 + (unsigned int) type * 0x4c);
+		*u = *(unsigned int*) ((char*) LS_ACTION_DESCRIPTORS + (unsigned int) type * 0x4c);
 		if (v == 0) {
 			if (u[5] != 0) {
 				if (*(int*) ((char*) u[5] + 0x128) != 0) {
