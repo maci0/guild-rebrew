@@ -11,9 +11,12 @@ void __cdecl he_SetEntityScriptFlag(char* obj, unsigned int flag)
 	int id;
 	int h;
 
+#if !defined(REBREW_GOLDDE)
+	/* The German build has no owner check. */
 	if (*(int*) (obj + 0x16c) != 0 && obj == gm_FindBuildingOwner(*(int*) (obj + 0x16c))) {
 		return;
 	}
+#endif
 	id = *(int*) (*(char**) (obj + 0x184) + 0x28);
 	if (id != -1) {
 		h = evt_FindScriptById(id);
