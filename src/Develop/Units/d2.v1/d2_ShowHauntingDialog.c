@@ -28,7 +28,13 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
+#if defined(REBREW_GOLD)
+void __cdecl d2_SetElementValue(int, int, int, int);
+#define D2_SET_CONTROL_PROP d2_SetElementValue
+#else
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
+#define D2_SET_CONTROL_PROP d2_CreateGuiWindow
+#endif
 int __cdecl d2_GetControlValue(int);
 int __cdecl d2_CheckActionBlocker(char*, int);
 void __cdecl d2_ShowModalMessageBox(int, int);
@@ -90,7 +96,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 	n = io_AppendText((char*) (0x4099));
 	b2 = d2_GetWindowListItem(h, 2, n);
 	b3 = d2_GetWindowListItem(h, 2, n + 1);
-	d2_CreateGuiWindow(b1, 4, 0xc, 4);
+	D2_SET_CONTROL_PROP(b1, 4, 0xc, 4);
 	d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0) {

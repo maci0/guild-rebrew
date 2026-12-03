@@ -7,6 +7,7 @@ extern int gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
 extern float g_665ee8;
+extern void* g_7749f0;
 
 extern char* __cdecl gm_ResolveParentEntity(void* record);
 extern int __cdecl gm_RandomMod(int range);
@@ -111,7 +112,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, char* rec)
 		}
 		if (ch_IsEntityNearBuildingDoor(rec, entry) != 0
 			&& (gm_IsWarehouse(entry) == 0
-				|| *(int*) (rec + 6) == *(int*) ((char*) *(void**) 0x7749f0 + 1))) {
+				|| *(int*) (rec + 6) == *(int*) ((char*) g_7749f0 + 1))) {
 			int next_idx;
 			next = rt_CountRoutePoints(*(unsigned int*) (rec + 0x29));
 			next_idx = *(int*) (rec + 0x2d) + 1;

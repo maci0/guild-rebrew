@@ -101,13 +101,9 @@ void __cdecl he_RunAction0x93(void)
 {
 }
 
-void __cdecl he_RunSpecialOffices(void)
-{
-}
 
-void __cdecl he_TriggerAhmLabEvent(char* a, char* b, char* c, int d)
-{
-}
+
+
 
 void __cdecl he_UpdateEvent09e(void)
 {

@@ -436,9 +436,7 @@ int __cdecl cm_RunDummyBeruf(void)
 
 
 
-void __cdecl d2_UpdateTutorialArrow(int a)
-{
-}
+
 
 int __cdecl fcn_00496020(int cmd, int dummy, int result)
 {
@@ -478,9 +476,7 @@ int __cdecl gm_UpdateOwnerBuildings(void)
 	return 0;
 }
 
-void __cdecl he_AwardEvent0a1Yield(char* entity)
-{
-}
+
 
 void __cdecl he_NotifyFriedhofEvent08(char* a, void* b, void* c, int d, int e, int f)
 {

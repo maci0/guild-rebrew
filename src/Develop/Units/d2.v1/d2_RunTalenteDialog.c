@@ -92,8 +92,8 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	int x;
 
 	slot = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x60);
-	memset(big, 0, sizeof(big));
 	flag = 0;
+	memset(big, 0, sizeof(big));
 	ids[0] = 0x3a;
 	ids[1] = 0x1a;
 	ids[2] = 0x17;
@@ -119,7 +119,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 		color = 12;
 	}
 	color = color + miss;
-	h = d2_LoadForm(0, 0, (char*) 0x6ac484);
+	h = d2_LoadForm(0, 0, "Special\\Talente");
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_CenterDialogWindows(h);
@@ -129,9 +129,9 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	io_AppendText((char*) (broadcastSlot + 0x16c3));
 	d2_SetForm(h, 2);
 	x = ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x;
-	f = (float) *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) * 0.023809524f;
-	if (!(f < 5.0f)) {
-		f = 5.0f;
+	f = (float) *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) * g_664168;
+	if (!(f < g_662a98)) {
+		f = g_662a98;
 	}
 	found = d2_AddElementToWindow(x / 2 - 0x18, 4, (int) ((float) yoff[broadcastSlot] + f), d2_CurrentWindowId);
 	d2_DrawSegmentedBar(x / 2 - 0x23, 0x3c, *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot), 0x4df);
@@ -150,24 +150,23 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 				io_AppendText((char*) (0x16b1), color, broadcastSlot + 0x16b7);
 				break;
 			}
-			flag = 1;
 		} else {
 			switch (main_GetLanguage()) {
 			case 0:
 				io_AppendText((char*) (0x16b0),
-					     (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0 ? 0x28 : 0) + 0x253 +
+					     (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0 ? 0x27b : 0x253) +
 						     *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x169),
 					     color, broadcastSlot + 0x16b7);
 				break;
 			case 1:
 				io_AppendText((char*) (0x16b0),
-					     (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0 ? 0x28 : 0) + 0x253 +
+					     (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 9) != 0 ? 0x27b : 0x253) +
 						     *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x169),
 					     broadcastSlot + 0x16b7, color);
 				break;
 			}
-			flag = 1;
 		}
+		flag = 1;
 	} else {
 		io_AppendText((char*) (0x16b4), color, broadcastSlot + 0x16b7);
 	}

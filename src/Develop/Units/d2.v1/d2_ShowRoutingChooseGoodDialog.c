@@ -32,6 +32,21 @@ void __cdecl io_ClearInputState(void);
 #else
 #define ADDR_6816E8 0x6816e8
 #endif
+#if defined(REBREW_GOLD)
+#undef ADDR_6816E8
+#define ADDR_6816E8 0x602a80
+#define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
+#define g_7f3ee4 (*(unsigned short*)0x76fdc4)
+#define g_90d520 ((int*)0x889400)
+#define d2_ObjektNameTable ((int*)0x143c860)
+#define ROUTE_VALUE(t, field, offset) (*(unsigned int*)(*(char**)0xf8f080 + (t)*0x2ec + (offset)))
+#define ROUTE_NAME(t) (*(char**)0xf8f080 + (t)*0x2ec + 0xbc)
+#define ROUTE_CALLBACK 0x4bdcd0
+#else
+#define ROUTE_VALUE(t, field, offset) (*(unsigned int*)&((D2_CONTROL_TL*)d2_Controls)[t].field)
+#define ROUTE_NAME(t) ((char*)&((D2_CONTROL_TL*)d2_Controls)[t] + 0xcc)
+#define ROUTE_CALLBACK 0x4be560
+#endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDE 0x004ac0e0 */
 unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsigned int a2)
@@ -69,9 +84,9 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
 					*(unsigned short*) e + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 3;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
+				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
 				g_90d520[n] = *(unsigned short*) e;
 				n++;
 			}
@@ -92,9 +107,9 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
 					*(unsigned short*) e + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 3;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
+				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
 				g_90d520[n] = *(unsigned short*) e;
 				n++;
 			}
@@ -110,12 +125,12 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
 					g_90d520[n] + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 0x23;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1dc) = 4;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e0) = 0xf;
-				sprintf((char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[t] + 0xcc),
+				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 0x23;
+				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
+				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
+				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
+				sprintf(ROUTE_NAME(t),
 					"%s", d2_ObjektNameTable[g_90d520[n] * 2]);
 				n++;
 			}
@@ -126,9 +141,9 @@ tail:
 	g_90d520[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;
-	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
-	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 3;
-	while (main_RunFrameLoop(0x4be560, 0x657c7)) {
+	ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+	ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+	while (main_RunFrameLoop(ROUTE_CALLBACK, 0x657c7)) {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}

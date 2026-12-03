@@ -49,7 +49,9 @@ int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
 void __cdecl he_FreeAction(char*);
 int __cdecl sprintf(char*, const char*, ...);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define TRADE_FORMAT 0x628cb0
+#elif defined(REBREW_GOLDDE)
 #define TRADE_FORMAT 0x651f70
 #else
 #define TRADE_FORMAT 0x6a7d00

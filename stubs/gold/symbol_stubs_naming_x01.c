@@ -458,10 +458,7 @@ void __cdecl fcn_0055a030(void)
 
 
 
-int __cdecl gm_CollectItemSuppliers(int type)
-{
-	return 0;
-}
+
 
 
 
@@ -476,9 +473,7 @@ void __cdecl gm_SimulateWirtshaus(void)
 {
 }
 
-void __cdecl gm_UpdateEntityPregnancy(char* a)
-{
-}
+
 
 void __cdecl gv_IsGraveSlotFree(void)
 {

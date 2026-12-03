@@ -61,9 +61,7 @@ void __cdecl d2_InitWindowBounds(int a)
 {
 }
 
-void __cdecl d2_OpenFriedhofFogDialog(int a)
-{
-}
+
 
 void __cdecl d2_OpenTaschendiebstahlDialog(void)
 {

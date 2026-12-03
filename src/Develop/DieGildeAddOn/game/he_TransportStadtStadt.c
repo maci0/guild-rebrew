@@ -1,3 +1,21 @@
+#if defined(REBREW_GOLD)
+#define TRANSPORT_ADDR_7E35C0 0x75f780
+#define TRANSPORT_ADDR_5BA910 0x5af320
+#define TRANSPORT_ADDR_7746C4 0x6f2308
+#define TRANSPORT_ADDR_7746CC 0x6f2310
+#define TRANSPORT_ADDR_7F4CA4 0x770b84
+#define TRANSPORT_ADDR_6A6380 0x627330
+#define TRANSPORT_ADDR_14A6558 0x143b3f8
+#else
+#define TRANSPORT_ADDR_7E35C0 0x7e35c0
+#define TRANSPORT_ADDR_5BA910 0x5ba910
+#define TRANSPORT_ADDR_7746C4 0x7746c4
+#define TRANSPORT_ADDR_7746CC 0x7746cc
+#define TRANSPORT_ADDR_7F4CA4 0x7f4ca4
+#define TRANSPORT_ADDR_6A6380 0x6a6380
+#define TRANSPORT_ADDR_14A6558 0x14a6558
+#endif
+
 #include <stdio.h>
 extern int g_774650;
 
@@ -24,6 +42,8 @@ extern void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x544190: addresses read from its body (D18) */
 #define ADDR_6B8010 0x661330
+#elif defined(REBREW_GOLD)
+#define ADDR_6B8010 0x633444
 #else
 #define ADDR_6B8010 0x6b8010
 #endif
@@ -135,23 +155,23 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 		else
 			io_FormatTextBuffer(l_text, 0x1c44, v5);
 		v10 = g_774650;
-		if ((*(int *)(0x7e35c0 + v10 * 8) != 0x5ba910 ||
-		     (*(int *)0x7746c4 != (int)v5 &&
-		      (!gm_IsWarehouse((unsigned char *)v5) || !*(int *)0x7746cc ||
-		       (*(int *)0x7746c4 != (int)v5 &&
+		if ((*(int *)(TRANSPORT_ADDR_7E35C0 + v10 * 8) != TRANSPORT_ADDR_5BA910 ||
+		     (*(int *)TRANSPORT_ADDR_7746C4 != (int)v5 &&
+		      (!gm_IsWarehouse((unsigned char *)v5) || !*(int *)TRANSPORT_ADDR_7746CC ||
+		       (*(int *)TRANSPORT_ADDR_7746C4 != (int)v5 &&
 			(!gm_IsWarehouse((unsigned char *)v5) ||
-			 ((v1 = *(unsigned short *)*(int *)0x7746cc,
+			 ((v1 = *(unsigned short *)*(int *)TRANSPORT_ADDR_7746CC,
 			   (v1 < 0x92 || v1 > 0x97) && v1 != 0x2db))))))) &&
 		    !(*(unsigned char *)(v4 + 0x20) & 1) &&
 		    !*(char *)(transportEvent + 0xf2)) {
 			v8 = gm_FindBuildingPrimarySlot((unsigned char *)v5);
 			if (v8)
-				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +
+				he_MessageBoxQuickjump(*(int *)(TRANSPORT_ADDR_7F4CA4 +
 								*(unsigned short *)(transportEvent + 8) * 0x21c),
 						       *(int *)(v4 + 2), l_text, 0, 0x608,
 						       *(int *)(v5 + 1), *(int *)(v8 + 2), 0, 0);
 			else
-				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +
+				he_MessageBoxQuickjump(*(int *)(TRANSPORT_ADDR_7F4CA4 +
 								*(unsigned short *)(transportEvent + 8) * 0x21c),
 						       *(int *)(v4 + 2), l_text, 0, 0x608,
 						       *(int *)(v5 + 1), -1, 0, 0);
@@ -161,8 +181,8 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 		if (!*(int *)(v6 + 0x128) && *(int *)(transportEvent + 0xd4) > 6 &&
 		    !CompareVector3WithinTolerance((float *)(*(int *)(v6 + 0x34) + 0x4c),
 				  (float *)(transportEvent + 0xd8), 100.0f))
-			sprintf(l_msg, (char *)0x6a6380,
-				*(int *)(0x14a6558 + *(unsigned char *)v5 * 0x38));
+			sprintf(l_msg, (char *)TRANSPORT_ADDR_6A6380,
+				*(int *)(TRANSPORT_ADDR_14A6558 + *(unsigned char *)v5 * 0x38));
 	} else {
 		__asm { int 3 }
 		gm_QueryEntities(0, 2, 7, 1, *(int *)(transportEvent + 0xac));

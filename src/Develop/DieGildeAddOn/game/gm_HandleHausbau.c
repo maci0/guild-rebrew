@@ -61,12 +61,16 @@ double __cdecl sqrt(double);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55a440: addresses read from its body (D18) */
 #define ADDR_68149C 0x685500
+#elif defined(REBREW_GOLD)
+#define ADDR_68149C 0x68149c
+extern int gm_AllEntitiesControllable;
+extern unsigned char* lpGebaeudeINST;
 #else
 #define ADDR_68149C 0x68149c
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDE 0x0055a440 */
-void __cdecl gm_HandleHausbau(int a0)
+void __cdecl gm_HandleHausbau(char* a0)
 {
 	int buildAction;
 	int v8;
@@ -89,7 +93,7 @@ void __cdecl gm_HandleHausbau(int a0)
 	char v19[128];
 	char messageText[0x200];
 
-	buildAction = a0;
+	buildAction = (int) a0;
 	savedContext = d3_CurrentContextIndex;
 	v15 = 0;
 	if (*(int*) (buildAction + 0x84) != -1 && !cm_GetCommandStatus(*(int*) (buildAction + 0x84))) {

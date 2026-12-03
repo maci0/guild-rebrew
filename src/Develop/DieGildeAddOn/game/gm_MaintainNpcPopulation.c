@@ -19,8 +19,13 @@ int __cdecl gm_GetRangeStatId(int, int);
 int __cdecl gm_IsNpcEntityState(void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eb300: addresses read from its body (D18) */
+#define ADDR_85A0A0 0x85a0a0
 #define ADDR_85A0A2 0x6a006a
+#elif defined(REBREW_GOLD)
+#define ADDR_85A0A0 0x7d5f80
+#define ADDR_85A0A2 0x7d5f82
 #else
+#define ADDR_85A0A0 0x85a0a0
 #define ADDR_85A0A2 0x85a0a2
 #endif
 /* ADDRESS: GOLDTL 0x004ff8f0 */
@@ -44,7 +49,7 @@ void __cdecl gm_MaintainNpcPopulation(void)
 	active = 0;
 	count = 0;
 	top = 0;
-	for (s = g_slot_table; (int) s < 0x85a0a0; s += 0x21c) {
+	for (s = g_slot_table; (int) s < ADDR_85A0A0; s += 0x21c) {
 		if (*(short*) s != -1 && s[8])
 			active++;
 	}

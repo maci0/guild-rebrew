@@ -19,8 +19,17 @@ extern int __cdecl gm_FindHeadIconIndex(const char *name);
 extern int __cdecl d2_RunChoosePlayerDialog(int a, int b);
 extern int __cdecl d2_RunChooseCharacterIntroDialog(int a);
 extern int __cdecl d2_ShowChooseProfessionDialog(int a);
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/character_stat_record.h"
+CharacterStatRecord __cdecl gm_GetStatRecord(int);
+#else
 extern unsigned int *__cdecl gm_GetStatRecord(char *buf, unsigned char a);
+#endif
+#if defined(REBREW_GOLD)
+char __cdecl d3_SelectSceneContext(int, char);
+#else
 extern void __cdecl d3_SelectSceneContext(int a, int b);
+#endif
 extern int __cdecl d2_OpenMessageBox(int a, int b);
 extern int __cdecl d2_RunParentProfessionSelection(int a);
 extern char io_LastKeyScancode;
@@ -31,7 +40,58 @@ extern int g_7e242c;
 extern int g_7e2468;
 extern int main_LoopFlags;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x524ec0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+void __cdecl hst_SetHistoryScrollMode(unsigned char);
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_DestroyForm d2_FreeWindowSlot
+#define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
+#define main_GetLanguage ((int (__cdecl*)(void))0x5190d0)
+#define hst_SetHistoryScrollModeFlag hst_SetHistoryScrollMode
+#define d2_RunChooseMissionDialog ((int (__cdecl*)(void))0x4b4040)
+#define cut_PlayEventScript ((int (__cdecl*)(const char*))0x4e2bf0)
+#define d2_RunChooseCharacterIntroDialog ((int (__cdecl*)(int))0x536fe0)
+#define d2_RunParentProfessionSelection ((int (__cdecl*)(int))0x535a60)
+#define d2_DialogCloseRequested (*(int*)0x6f22a0)
+#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define d2_CurrentElementId (*(int*)0x5fe710)
+#define io_RightButtonReleased (*(int*)0x14673a0)
+#define io_LastKeyScancode (*(char*)0x1468410)
+#define d2_SuppressOverlay (*(int*)0x6ed9d4)
+#define g_7e242c (*(int*)0x75e5ec)
+#define g_7e2468 (*(int*)0x75e628)
+#define main_LoopFlags (*(int*)0x760638)
+#define HISTORY_MODE_ADDRESS 0x6f365c
+#define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*)0x6f0724)
+#define HISTORY_FLAGS_ADDRESS 0x6f23f8
+#define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
+#define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4
+#define HISTORY_PROFESSION_ADDRESS 0x75e5a3
+#define HISTORY_STATS_ADDRESS 0x75e5f0
+#define HISTORY_HEAD_NAME_ADDRESS 0x624edc
+#define HISTORY_ENTER_SCRIPT 0x62512c
+#define HISTORY_LEAVE_SCRIPT 0x625110
+#define HISTORY_CALLBACK 0x536be0
+#define HISTORY_ACCEPT_ACTION 0
+#else
+#define HISTORY_MODE_ADDRESS 0x7766fc
+#define HISTORY_SCROLL_MODE_VALUE (*(int*)0x7728d4)
+#define HISTORY_FLAGS_ADDRESS 0x7747b0
+#define HISTORY_PARENT_DIALOG_ADDRESS 0x6a37f8
+#define HISTORY_PARENT_TEXT_ADDRESS 0x14abf04
+#define HISTORY_PROFESSION_ADDRESS 0x7e23e3
+#define HISTORY_STATS_ADDRESS 0x7e2430
+#define HISTORY_HEAD_NAME_ADDRESS 0x6a3db4
+#define HISTORY_ENTER_SCRIPT 0x6a4040
+#define HISTORY_LEAVE_SCRIPT 0x6a4024
+#define HISTORY_CALLBACK 0x53dc20
+#define HISTORY_ACCEPT_ACTION 2
+#endif
+
+#if defined(REBREW_GOLD)
+#define ADDR_68116C 0x602504
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x524ec0: addresses read from its body (D18) */
 #define ADDR_68116C 0x62b7bc
 #else
 #define ADDR_68116C 0x68116c
@@ -40,7 +100,11 @@ extern int main_LoopFlags;
 /* ADDRESS: GOLDDE 0x00524ec0 */
 int __cdecl d2_RunChooseHistoryDialog(void)
 {
+#if defined(REBREW_GOLD)
+	CharacterStatRecord statRecord;
+#else
 	char buf[8];
+#endif
 	int retry;
 	int again;
 	int firstOption;
@@ -53,7 +117,9 @@ int __cdecl d2_RunChooseHistoryDialog(void)
 	int obj;
 	int v4;
 	int dlg;
+#if !defined(REBREW_GOLD)
 	unsigned int *p;
+#endif
 
 	retry = 0;
 	again = 0;
@@ -76,34 +142,34 @@ int __cdecl d2_RunChooseHistoryDialog(void)
 		lastOption = d2_GetWindowListItem(obj, 0, v4 + 2);
 		dlg = d2_CreateRadioGroup(4, firstOption, v12, lastOption, d2_GetWindowListItem(obj, 0, v4 + 3));
 	}
-	if (*(int *) 0x7766fc == 0) {
+	if (*(int *) HISTORY_MODE_ADDRESS == 0) {
 		mode = 2;
-	} else if (*(int *) 0x7766fc == 1) {
+	} else if (*(int *) HISTORY_MODE_ADDRESS == 1) {
 		mode = 0;
-	} else if (*(int *) 0x7766fc == 2) {
+	} else if (*(int *) HISTORY_MODE_ADDRESS == 2) {
 		mode = 1;
 	} else {
 		goto label_53dd68;
 	}
 	d2_SelectRadioGroup(dlg, mode);
 label_53dd68:
-	r = main_RunFrameLoop(0x53dc20, 0xc6);
+	r = main_RunFrameLoop(HISTORY_CALLBACK, 0xc6);
 	for (;;) {
 		if (!r) {
 			d2_ClearRadioGroup(dlg);
 			d2_DestroyForm(obj);
 			if (again) {
-				*(int *) 0x7747b0 |= 8;
+				*(int *) HISTORY_FLAGS_ADDRESS |= 8;
 				return again;
 			}
-			*(int *) 0x7747b0 = 0;
+			*(int *) HISTORY_FLAGS_ADDRESS = 0;
 			return 0;
 		}
 		d2_UpdateRadioGroup(dlg);
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2 || io_LastKeyScancode == 0x1c || retry) {
+		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || retry) {
 			if (v2) {
 				goto label_53de5c;
 			}
@@ -121,15 +187,15 @@ label_53dd68:
 label_53de0b:
 				hst_SetHistoryScrollModeFlag(mode);
 			}
-			*(int *) 0x7766fc = *(int *) 0x7728d4;
-			if (*(int *) 0x7766fc == 0) {
+			*(int *) HISTORY_MODE_ADDRESS = HISTORY_SCROLL_MODE_VALUE;
+			if (*(int *) HISTORY_MODE_ADDRESS == 0) {
 				mode = 2;
 label_53de37:
 				d2_SelectRadioGroup(dlg, mode);
-			} else if (*(int *) 0x7766fc == 1) {
+			} else if (*(int *) HISTORY_MODE_ADDRESS == 1) {
 				mode = 0;
 				goto label_53de37;
-			} else if (*(int *) 0x7766fc == 2) {
+			} else if (*(int *) HISTORY_MODE_ADDRESS == 2) {
 				mode = 1;
 				d2_SelectRadioGroup(dlg, mode);
 			}
@@ -143,19 +209,19 @@ label_53de5c:
 				g_7e242c = v13;
 				if (!v2) {
 					main_LoopFlags = 0x12d6;
-					cut_WaitForScript(cut_PlayEventScript((const char *) 0x6a4040));
+					cut_WaitForScript(cut_PlayEventScript((const char *) HISTORY_ENTER_SCRIPT));
 				}
 				v2 = 0;
 				again = d2_RunChoosePlayerDialog(0xc6, 0);
 				if (again == 0) {
 					main_LoopFlags = 0x12d6;
-					cut_WaitForScript(cut_PlayEventScript((const char *) 0x6a4024));
+					cut_WaitForScript(cut_PlayEventScript((const char *) HISTORY_LEAVE_SCRIPT));
 					retry = 1;
 				} else {
 					v4 = d2_RunChooseCharacterIntroDialog(0);
 					if (v4 == 1) {
 						d2_SuppressOverlay = v4;
-						*(int *) 0x6a37f8 = d2_OpenMessageBox(*(int *) 0x14abf04, 0);
+						*(int *) HISTORY_PARENT_DIALOG_ADDRESS = d2_OpenMessageBox(*(int *) HISTORY_PARENT_TEXT_ADDRESS, 0);
 						if (d2_RunParentProfessionSelection(0)) {
 label_53df85:
 							again = 1;
@@ -167,11 +233,17 @@ label_53df85:
 					} else {
 						if (v4 == 0) {
 							if (d2_ShowChooseProfessionDialog(0xc6)) {
-								p = gm_GetStatRecord(buf, *(unsigned char *) 0x7e23e3);
-								*(int *) 0x7e2430 = *p;
-								*(char *) 0x7e2434 = (char) *(unsigned short *) &p[1];
+#if defined(REBREW_GOLD)
+								statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
+								*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
+								*(char*) (HISTORY_STATS_ADDRESS + 4) = (char) statRecord.w[2];
+#else
+								p = gm_GetStatRecord(buf, *(unsigned char *) HISTORY_PROFESSION_ADDRESS);
+								*(int *) HISTORY_STATS_ADDRESS = *p;
+								*(char *) (HISTORY_STATS_ADDRESS + 4) = (char) *(unsigned short *) &p[1];
+#endif
 								g_7e2468 =
-								    gm_FindHeadIconIndex((const char *) 0x6a3db4) + 0x639;
+								    gm_FindHeadIconIndex((const char *) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
 								goto label_53df85;
 							}
 							d3_SelectSceneContext(0, 0);
@@ -196,6 +268,6 @@ label_53df85:
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		r = main_RunFrameLoop(0x53dc20, 0xc6);
+		r = main_RunFrameLoop(HISTORY_CALLBACK, 0xc6);
 	}
 }

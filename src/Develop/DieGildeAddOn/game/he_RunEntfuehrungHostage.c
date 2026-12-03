@@ -24,6 +24,8 @@ void __cdecl cm_SendCopyEntityData(int);
  * clears the entity's event flag and frees its track. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54f7a0: addresses read from its body (D18) */
 #define ADDR_6A69C8 0x650c38
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561480: 0x00561583 push 0x627978 */
+#define ADDR_6A69C8 0x627978
 #else
 #define ADDR_6A69C8 0x6a69c8
 #endif

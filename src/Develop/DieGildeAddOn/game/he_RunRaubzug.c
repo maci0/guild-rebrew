@@ -60,8 +60,16 @@ int __cdecl gm_GetMsgField(int, int*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x554e40: addresses read from its body (D18) */
 #define ADDR_6A6A4C 0x650cbc
+#define RAUBZUG_FMT_ADDR 0x68bea4
+#define RAUBZUG_ITEM_NAMES 0x14a79c0
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x566ad0: 0x5670d2, 0x5673e6, 0x5674fe */
+#define ADDR_6A6A4C 0x6279fc
+#define RAUBZUG_FMT_ADDR 0x60d22c
+#define RAUBZUG_ITEM_NAMES 0x143c860
 #else
 #define ADDR_6A6A4C 0x6a6a4c
+#define RAUBZUG_FMT_ADDR 0x68bea4
+#define RAUBZUG_ITEM_NAMES 0x14a79c0
 #endif
 /* ADDRESS: GOLDTL 0x0056ee80 */
 /* ADDRESS: GOLDDE 0x00554e40 */
@@ -291,7 +299,7 @@ label_1bc:
 		h = (int) gm_QueryEntities(*(int*) (rec1 + 0x5d), 2, 6, 0, 0x2a);
 		gm_EvalEntityInventoryValue((char*) rec1, req);
 		val = (int) (*(int*) req * 0.35);
-		io_FormatTextBuffer(str, 0x68bea4, val);
+		io_FormatTextBuffer(str, RAUBZUG_FMT_ADDR, val);
 		strcat(msg, str);
 		cm_RequestMoveCredits(*(int*) (ent + 4), *(int*) (row + 4), gm_ActiveTownIndex, val);
 		cm_BeginPacketFieldDelta(rec1, *(int*) (rec1 + 1));
@@ -307,7 +315,7 @@ label_1bc:
 						if (cnt <= 0) {
 							cnt = 1;
 						}
-						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + 0x14a79c0));
+						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + RAUBZUG_ITEM_NAMES));
 						strcat(msg, str);
 						cm_SendSellObjekt(*(int*) (i + 2), *(int*) (h + 2), *(unsigned short*) q, cnt, gm_ActiveTownIndex, 0);
 						val = (int) ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);

@@ -27,13 +27,42 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int);
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(int), int);
 void __cdecl d2_UpdateRadioGroup(int);
 unsigned char __cdecl gm_GetRangeStatId(int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
+
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_DestroyForm d2_FreeWindowSlot
+#define d2_CreateRadioGroup ((int (__cdecl*)(int))0x46c480)
+#define d2_CurrentWindowId (*(int*)0x6ed938)
+#define d2_Controls (*(char**)0xf8f080)
+#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define d2_DialogCloseRequested (*(int*)0x6f22a0)
+#define d2_CurrentElementId (*(int*)0x5fe710)
+#define g_14a5ad8 ((char**)0x143a978)
+#define g_6a3f8c ((char*)0x6250b4)
+#define g_7e23e3 (*(char*)0x75e5a3)
+#define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
+#define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
+#define PROFESSION_CONTROL_LABEL(id) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[id] + 0xbc)
+#define PROFESSION_CONTROL_COLOR(id) (*(int*)((char*)&((D2_CONTROL_GOLD*)d2_Controls)[id] + 0x1bc))
+#else
+#define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
+#define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
+#define PROFESSION_CONTROL_LABEL(id) ((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0xcc)
+#define PROFESSION_CONTROL_COLOR(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)
+#endif
 
 /* ADDRESS: GOLDDE 0x00524540 */
 int __cdecl d2_ShowChooseProfessionDialog(int flags)
@@ -68,10 +97,10 @@ int __cdecl d2_ShowChooseProfessionDialog(int flags)
 		t = types[i];
 		id = d2_AddElementToWindow((i % 3) * 0x60 + 0x64, (i / 3 * 5 + 5) * 0x10, t + 0x5a1, d2_CurrentWindowId);
 		ids[i] = id;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c) = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0) = 3;
-		strcpy(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0xcc), g_14a5ad8[t]);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc) = 0x56;
+		PROFESSION_CONTROL_VALUE(id) = 1;
+		PROFESSION_CONTROL_FLAGS(id) = 3;
+		strcpy(PROFESSION_CONTROL_LABEL(id), g_14a5ad8[t]);
+		PROFESSION_CONTROL_COLOR(id) = 0x56;
 		d2_AddToRadioGroup(list, id);
 	}
 	d2_DialogButtonAction = -1;

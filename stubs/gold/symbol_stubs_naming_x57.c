@@ -47,9 +47,7 @@ int __cdecl gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2)
 	return 0;
 }
 
-void __cdecl gm_MaintainNpcPopulation(void)
-{
-}
+
 
 char __cdecl he_CollectTransporterDummies(char* a, void* b)
 {

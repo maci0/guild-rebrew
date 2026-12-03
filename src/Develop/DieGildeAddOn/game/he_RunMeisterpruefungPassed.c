@@ -27,6 +27,12 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void __cdecl d2_CloseActionPopup(int);
 
+#if defined(REBREW_GOLD)
+#define PASSED_ACCEPT_ACTION 0
+#else
+#define PASSED_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x00565350 */
 /* ADDRESS: GOLDDE 0x0054b4a0 */
 void __cdecl he_RunMeisterpruefungPassed(int action)
@@ -153,7 +159,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		if ((int) tp_d2_ActiveHudSlot != (int) slot)
 			return;
 	} else {
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == PASSED_ACCEPT_ACTION) {
 			d2_CloseActionPopup(action);
 			he_FreeAction((char*) action);
 			return;

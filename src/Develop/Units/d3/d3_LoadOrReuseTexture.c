@@ -52,7 +52,7 @@ int __cdecl d3_ResolveTexturePath(char*);
 int __cdecl d3_AllocTextureSlot(unsigned int, int*);
 void __cdecl d3_AddRefTexture(Tex*, char);
 void __cdecl d3_LoadAnimatedTextureFrames(Tex*, unsigned int, unsigned int, unsigned int);
-int __cdecl vfs_ReadBmpInfo(int, unsigned int*, int*, unsigned int*);
+unsigned char __cdecl vfs_ReadBmpInfo(int, unsigned int*, int*, unsigned int*);
 
 /* ADDRESS: GOLDTL 0x0045c5b0 */
 /* ADDRESS: GOLDDE 0x00451560 */
@@ -66,13 +66,13 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 	unsigned char c21;
 	unsigned int width;
 	int height;
-	unsigned int index;
-	int fmt;
 	Tex* found;
+	int fmt;
+	unsigned int index;
 	int avail;
 	int fn;
-	Tex* p;
 	Tex* t;
+	Tex* p;
 	char buf1[0x40];
 	char buf2[0x40];
 
@@ -101,8 +101,7 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 				    && p->b3 == c23
 				    && p->field5e == c21) {
 					found = p;
-					d3_AddRefTexture(found, 1);
-					return found;
+					break;
 				}
 			}
 			index++;
@@ -161,12 +160,12 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 	}
 	avail = d3_ResolveTexturePath(name);
 	if (avail != 0) {
-		avail = vfs_ReadBmpInfo(avail, &width, &height, (unsigned int*) &fmt) & 0xff;
+		avail = (unsigned char) vfs_ReadBmpInfo(avail, &width, &height, (unsigned int*) &fmt);
 	} else {
 		avail = 1;
-		width = 0;
-		height = 0;
 		fmt = 0;
+		height = 0;
+		width = 0;
 	}
 	t = (Tex*) d3_AllocTextureSlot(*(unsigned int*) &c, 0);
 	strcpy(buf1, name);
@@ -193,8 +192,8 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 		}
 		strncpy(t->name, name, 0x3f);
 		t->field64 = (int) width;
-		t->field68 = height;
-		t->idx44 = (int) (width * height - 1) | (int) (width - 1);
+		t->field68 = (int) width;
+		t->idx44 = (t->field64 * t->field64 - 1) | (t->field64 - 1);
 		*(unsigned int*) &t->id = *(unsigned int*) &c;
 		t->pattern6c = ((unsigned int) (c.b) << 8 | c.b) << 8 | c.b;
 		t->b4 = c26;

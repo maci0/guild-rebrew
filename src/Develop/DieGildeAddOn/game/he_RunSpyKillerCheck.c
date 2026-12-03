@@ -14,6 +14,10 @@ void __cdecl he_PostEntityMessage();
 #define ADDR_7F4CA0 0x79cd40
 #define ADDR_6A7EA8 0x652118
 #define ADDR_6A7E3C 0x6520ac
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x56f9d0: lea at 0x56fabc, pushes at 0x56fb52/0x56fb83/0x56fbd7 */
+#define ADDR_7F4CA0 0x770b80
+#define ADDR_6A7EA8 0x628e58
+#define ADDR_6A7E3C 0x628dec
 #else
 #define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_6A7EA8 0x6a7ea8

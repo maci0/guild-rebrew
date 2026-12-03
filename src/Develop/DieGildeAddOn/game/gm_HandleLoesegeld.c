@@ -27,6 +27,12 @@ int __cdecl he_fn_Handlung(void);
 int __cdecl he_StartHandlungSearch(int, int, int);
 int __cdecl gm_RandomMod(int);
 
+#ifdef REBREW_GOLD
+#define LOESEGELD_PAY_ACTION 0
+#else
+#define LOESEGELD_PAY_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x00569a90 */
 /* ADDRESS: GOLDDE 0x0054fad0 */
 void __cdecl gm_HandleLoesegeld(char* action)
@@ -60,7 +66,7 @@ void __cdecl gm_HandleLoesegeld(char* action)
 				return;
 			if (d2_DialogButtonAction == -1)
 				return;
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == LOESEGELD_PAY_ACTION) {
 				v[2] = -1;
 				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
 				io_FormatTextBuffer(buf, 0x19d4, *(unsigned short*) v3,

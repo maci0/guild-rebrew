@@ -29,10 +29,10 @@ void __cdecl d3_SetNodePosition(char* p, int* v);
 #define ADDR_774750 0x6f2394
 #define ADDR_77474C 0x6f2390
 #define ADDR_774744 0x6f2388
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: addresses read from its body (D18) */
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: 0x514481, 0x514519, 0x514559 */
 #define ADDR_774750 0x71d86c
 #define ADDR_77474C 0x71d868
-#define ADDR_774744 0x6157c8
+#define ADDR_774744 0x71d860
 #else
 #define ADDR_774750 0x774750
 #define ADDR_77474C 0x77474c
@@ -45,6 +45,13 @@ void __cdecl d3_SetNodePosition(char* p, int* v);
 #define PAN_773E2C 0x6f1c7c
 #define PAN_774748 0x6f238c
 #define PAN_773DF4 0x6f1c44
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: 0x514aba, 0x514d40..0x514d69 */
+#define PAN_6A2570 0x64caa8
+#define PAN_773E24 0x71d144
+#define PAN_773E28 0x71d148
+#define PAN_773E2C 0x71d14c
+#define PAN_774748 0x71d864
+#define PAN_773DF4 0x71d114
 #else
 #define PAN_6A2570 0x6a2570
 #define PAN_773E24 0x773e24

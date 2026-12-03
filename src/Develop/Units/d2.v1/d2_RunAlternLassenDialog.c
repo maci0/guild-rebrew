@@ -56,6 +56,11 @@ struct hand_s {
 #define ADDR_7F4CA0 0x79cd40
 #define ADDR_85A228 0x8022c8
 #define ADDR_7F4CA4 0x79cd44
+#elif defined(REBREW_GOLD)
+#define ADDR_6A96D8 0x62a5bc
+#define ADDR_7F4CA0 0x770b80
+#define ADDR_85A228 0x7d6108
+#define ADDR_7F4CA4 0x770b84
 #else
 #define ADDR_6A96D8 0x6a96d8
 #define ADDR_7F4CA0 0x7f4ca0

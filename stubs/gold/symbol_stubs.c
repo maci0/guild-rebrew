@@ -3459,10 +3459,7 @@ int __cdecl fcn_00572da0(char* a)
 
 
 
-int __cdecl gm_HandleHausbau(char* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00575450(char* a)
 {
@@ -3559,10 +3556,7 @@ int __cdecl fcn_0057f2e0(void)
 	return 0;
 }
 
-int __cdecl d2_OpenTutorialProgress(void)
-{
-	return 0;
-}
+
 
 
 
@@ -3610,10 +3604,7 @@ int __cdecl d2_RunSeance(char* a, char* b)
 	return 0;
 }
 
-int __cdecl d2_ShowHauntingDialog(int a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_0058f6a0(int a)
 {

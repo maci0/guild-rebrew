@@ -20,6 +20,12 @@ void __cdecl evt_CallScriptFunction(char*, int, ...);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl he_FreeAction(char*);
 
+#if defined(REBREW_GOLD)
+#define PROMOTION_SCRIPT 0x62786c
+#else
+#define PROMOTION_SCRIPT 0x6a68bc
+#endif
+
 /* ADDRESS: GOLDTL 0x00566360 */
 /* ADDRESS: GOLDDE 0x0054c470 */
 void __cdecl he_RunBefoerdern(char* action)
@@ -125,7 +131,7 @@ void __cdecl he_RunBefoerdern(char* action)
 			if (name[0]) {
 				ch_SetBodyAttachment(*(int*) (ent + 0x184), 2, name);
 			}
-			p = evt_LoadGfxScript((char*) 0x6a68bc);
+			p = evt_LoadGfxScript((char*) PROMOTION_SCRIPT);
 			if (p != 0) {
 				evt_CallScriptFunction(p, 5, (int) pos[0], (int) pos[1], (int) pos[2], 0x28, 0xb4);
 				if (v30 != -1) {

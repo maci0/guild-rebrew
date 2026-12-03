@@ -80,9 +80,7 @@ void __cdecl d2_ReleaseOverlaySprite(unsigned char* a)
 {
 }
 
-void __cdecl d2_RunAlternLassenDialog(int a)
-{
-}
+
 
 char* __cdecl d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e)
 {

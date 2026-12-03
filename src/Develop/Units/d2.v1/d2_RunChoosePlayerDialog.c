@@ -37,21 +37,100 @@ void __cdecl d2_AddToRadioGroup(int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_SelectRadioGroup(int, int);
 void __cdecl d2_UpdateRadioGroup(int);
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
+#if defined(REBREW_GOLD)
+int __cdecl d2_GetControlValue(int);
+#else
 char* __cdecl d2_GetControlValue(int);
+#endif
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, ...);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl io_AppendText(char*, ...);
+#if defined(REBREW_GOLD)
+void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
+#else
 int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
+#endif
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+void __cdecl d2_ApplyElementEnabled(int, int);
+void __cdecl d2_SetBildArgument(int, int);
+void __cdecl d2_SelectControl(int);
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_DestroyForm d2_FreeWindowSlot
+#define d2_SetSlotVisibility d2_ApplyElementEnabled
+#define d2_CreateGuiWindow d2_SetElementValue
+#define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
+#define itoa ((char* (__cdecl*)(int, char*, int))0x5e5814)
+#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define d2_DialogCloseRequested (*(int*)0x6f22a0)
+#define d2_CurrentWindowId (*(int*)0x6ed938)
+#define d2_CurrentElementId (*(int*)0x5fe710)
+#define d2_Controls (*(char**)0xf8f080)
+#define tp_d2_HoveredControl (*(int*)0xf8a670)
+#define io_LastKeyScancode (*(char*)0x1468410)
+#define io_RightButtonReleased (*(int*)0x14673a0)
+#define g_14abe74 (*(int*)0x1440d14)
+#define g_14abe78 (*(int*)0x1440d18)
+#define g_14abe80 (*(int*)0x1440d20)
+#define g_14abe84 (*(int*)0x1440d24)
+#define g_7e22c0 ((char*)0x75e480)
+#define g_7e23ea ((char*)0x75e5aa)
+#define g_7e240a ((char*)0x75e5ca)
+#define g_7e23e4 (*(int*)0x75e5a4)
+#define g_7e23e8 (*(char*)0x75e5a8)
+#define g_7e23e9 (*(char*)0x75e5a9)
+#define g_7e23e0 ((char*)0x75e5a0)
+#define g_7e23e1 (*(unsigned char*)0x75e5a1)
+#define g_7e23e2 (*(unsigned char*)0x75e5a2)
+#define g_7e1d00 ((char*)0x75dec0)
+#define s_6a1e4c ((char*)0x623110)
+#define s_6a1e54 ((char*)0x623118)
+#define s_6a1e3c ((char*)0x623100)
+#define s_6a401c ((char*)0x625108)
+#define s_6a4010 ((char*)0x6250fc)
+#define s_6a4008 ((char*)0x6250f4)
+#define s_6a3ffc ((char*)0x6250e8)
+#define s_6a3ff4 ((char*)0x6250e0)
+#define s_6a3fe0 ((char*)0x6250cc)
+#define PLAYER_WINDOW_EXTENT (*(short*)(0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define PLAYER_CONTROL_ADDRESS(id) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[id])
+#define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_048)
+#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_028)
+#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_02c)
+#define PLAYER_CONTROL_DIRTY(id) (*(int*)(PLAYER_CONTROL_ADDRESS(id) + 0x50))
+#define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
+#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].resource_id)
+#define PLAYER_CONTROL_STRING(id) ((char*)d2_GetControlValue(id))
+#else
+#define PLAYER_WINDOW_EXTENT (*(int*)(d2_CurrentWindowId * 0x3cc + PLAYER_WINDOW_HEIGHT))
+#define PLAYER_CONTROL_ADDRESS(id) ((char*)&((D2_CONTROL_TL*)d2_Controls)[id])
+#define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_058)
+#define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_038)
+#define PLAYER_CONTROL_STATE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_03c)
+#define PLAYER_CONTROL_DIRTY(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_060)
+#define PLAYER_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
+#define PLAYER_CONTROL_RESOURCE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_008)
+#define PLAYER_CONTROL_STRING(id) d2_GetControlValue(id)
+#endif
+
+#if defined(REBREW_GOLD)
+#define PLAYER_RADIO_SELECTED 0xfa5aa8
+#define PLAYER_RADIO_IDS 0xfa5aac
+#elif defined(REBREW_GOLDDE)
 #define PLAYER_WINDOW_HEIGHT 0xfbb3ac
 #define PLAYER_RADIO_SELECTED 0xfd2028
 #define PLAYER_RADIO_IDS 0xfd202c
@@ -123,17 +202,17 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 	s2b = (char*) v11[1];
 	d2_SetForm(dlg, 5);
 	io_AppendText((char*) (0x1adb));
-	rows = (*(int*) (d2_CurrentWindowId * 0x3cc + PLAYER_WINDOW_HEIGHT) - 0x20) / 0x30;
+	rows = (PLAYER_WINDOW_EXTENT - 0x20) / 0x30;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
 		id = d2_AddElementToWindow((i % rows) * 0x30 + 0x50,
 		    (i / rows) * 0x30 + 0x20, i + 0x59a, d2_CurrentWindowId);
 		sel[i] = id;
-		((D2_CONTROL_TL*)d2_Controls)[id].value_058 = 1;
-		((D2_CONTROL_TL*)d2_Controls)[id].value_038 = 0;
-		((D2_CONTROL_TL*)d2_Controls)[id].value_03c = 0;
-		((D2_CONTROL_TL*)d2_Controls)[id].value_060 = 1;
-		((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0 = 3;
+		PLAYER_CONTROL_VISIBLE(id) = 1;
+		PLAYER_CONTROL_VALUE(id) = 0;
+		PLAYER_CONTROL_STATE(id) = 0;
+		PLAYER_CONTROL_DIRTY(id) = 1;
+		PLAYER_CONTROL_FLAGS(id) = 3;
 		d2_AddToRadioGroup(list, id);
 	}
 	d2_SetForm(dlg, 6);
@@ -141,7 +220,7 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 	d2_CreateGuiWindow(firstNameField, g_7e23ea);
 	d2_CreateGuiWindow(surnameField, g_7e240a);
 	for (j = 0; j < 8; j++) {
-		if (((D2_CONTROL_TL*)d2_Controls)[sel[j]].value_008 == g_7e23e4) {
+		if (PLAYER_CONTROL_RESOURCE(sel[j]) == g_7e23e4) {
 			d2_SelectRadioGroup(list, j);
 			break;
 		}
@@ -182,14 +261,14 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 	state_machine:
 		if (v9 == 0) {
 			if (io_LastKeyScancode == 0x1c) {
-				strcpy(g_7e23ea, d2_GetControlValue(firstNameField));
+				strcpy(g_7e23ea, PLAYER_CONTROL_STRING(firstNameField));
 				v9 = 1;
 				redraw = 1;
 				io_LastKeyScancode = 0;
 			}
 		} else if (v9 == 1) {
 			if (io_LastKeyScancode == 0x1c) {
-				strcpy(g_7e240a, d2_GetControlValue(surnameField));
+				strcpy(g_7e240a, PLAYER_CONTROL_STRING(surnameField));
 				v9 = 2;
 				redraw = 1;
 				io_LastKeyScancode = 0;
@@ -229,10 +308,10 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 			if (0x59a <= d2_DialogButtonAction && d2_DialogButtonAction <= 0x5a1) {
 				for (j = 0; j < 8; j++) {
 					n = sel[j];
-					if ((char*)&((D2_CONTROL_TL*)d2_Controls)[n] != (char*) tp_d2_HoveredControl) {
-						((D2_CONTROL_TL*)d2_Controls)[n].value_038 = 0;
-						((D2_CONTROL_TL*)d2_Controls)[n].value_03c = 0;
-						((D2_CONTROL_TL*)d2_Controls)[n].value_060 = 1;
+					if (PLAYER_CONTROL_ADDRESS(n) != (char*) tp_d2_HoveredControl) {
+						PLAYER_CONTROL_VALUE(n) = 0;
+						PLAYER_CONTROL_STATE(n) = 0;
+						PLAYER_CONTROL_DIRTY(n) = 1;
 					}
 				}
 				v9++;
@@ -241,12 +320,10 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 			g_7e23e0[0] = 0;
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
-			g_7e23e4 = ((D2_CONTROL_TL*)d2_Controls)[
-			     *(int*) (((list * 8 - list) * 5
-					   + *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4
-				       + PLAYER_RADIO_IDS)
-				]
-			    .value_008;
+			g_7e23e4 = PLAYER_CONTROL_RESOURCE(
+			    *(int*) (((list * 8 - list) * 5
+				+ *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4
+				+ PLAYER_RADIO_IDS));
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		}

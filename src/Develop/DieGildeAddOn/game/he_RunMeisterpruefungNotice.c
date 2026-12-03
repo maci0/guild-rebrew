@@ -19,6 +19,12 @@ int __cdecl io_AppendText(char*, ...);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 
+#if defined(REBREW_GOLD)
+#define NOTICE_ACCEPT_ACTION 0
+#else
+#define NOTICE_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDDE 0x0054b250 */
 void __cdecl he_RunMeisterpruefungNotice(char* u)
 {
@@ -67,7 +73,7 @@ void __cdecl he_RunMeisterpruefungNotice(char* u)
 		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			break;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == NOTICE_ACCEPT_ACTION) {
 			h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
 			if (*(char**) (h + 0x170) != 0) {
 				q = gm_QueryEntities(*(int*) (*(char**) (h + 0x170) + 0x5d), 2, 0, 0x13, 6);

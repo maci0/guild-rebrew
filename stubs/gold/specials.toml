@@ -1988,3 +1988,45 @@ impl = ""
 
 [specials.he_RunRouteSupervisor]
 impl = ""
+
+[specials.d2_OpenTutorialProgress]
+impl = ""
+
+[specials.d2_ShowHauntingDialog]
+impl = ""
+
+[specials.gm_HandleHausbau]
+impl = ""
+
+[specials.he_RunSpecialOffices]
+impl = ""
+
+[specials.he_TriggerAhmLabEvent]
+impl = ""
+
+[specials.d2_OpenFriedhofFogDialog]
+impl = ""
+
+[specials.d2_OpenFriedhofGehilfenDialog]
+impl = ""
+
+[specials.he_HandleDeathPactPrompt]
+impl = ""
+
+[specials.d2_RunAlternLassenDialog]
+impl = ""
+
+[specials.gm_CollectItemSuppliers]
+impl = ""
+
+[specials.gm_UpdateEntityPregnancy]
+impl = ""
+
+[specials.d2_UpdateTutorialArrow]
+impl = ""
+
+[specials.he_AwardEvent0a1Yield]
+impl = ""
+
+[specials.gm_MaintainNpcPopulation]
+impl = ""

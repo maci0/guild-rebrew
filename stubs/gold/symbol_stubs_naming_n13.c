@@ -75,9 +75,7 @@ int __cdecl d2_LayoutProduktionSlotGrid(int a, int b, int c, int d)
 	return 0;
 }
 
-void __cdecl d2_OpenFriedhofGehilfenDialog(int a)
-{
-}
+
 
 void __cdecl d2_OpenTagesordnungDialog(void)
 {
@@ -367,9 +365,7 @@ void __cdecl he_AllocDummyEvent(void)
 {
 }
 
-void __cdecl he_HandleDeathPactPrompt(void)
-{
-}
+
 
 
 
