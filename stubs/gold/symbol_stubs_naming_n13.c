@@ -139,9 +139,7 @@ void __cdecl d2_RunEquipmentDialog(int a)
 
 
 
-void __cdecl d2_RunOfficeFeudDialog(int a)
-{
-}
+
 
 unsigned short* __cdecl d2_RunOfficeListDialog(int a, void* b, char* c, char* d, int e)
 {

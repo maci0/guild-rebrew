@@ -311,9 +311,7 @@ void __cdecl d2_RunWeinkellerDialog(void)
 {
 }
 
-void __cdecl d2_RunZunftPreismanipulationDialog(int a)
-{
-}
+
 
 void __cdecl d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b)
 {

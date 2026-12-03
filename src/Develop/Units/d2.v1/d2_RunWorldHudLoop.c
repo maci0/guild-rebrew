@@ -46,6 +46,7 @@ void* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
 void* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_SnapCameraToEntity(int a0);
 void __cdecl snd_PlayMarketAmbient(void);
+void __cdecl gm_AdvanceGameClock(void);
 void __cdecl tb_SetCallbackPaused(int a1, int a2);
 int __cdecl main_RunFrameLoop(int a1, int a2);
 void __cdecl lc_PlayerInJail(void);
@@ -78,15 +79,12 @@ void __cdecl d2_RunWorldHudLoop(void)
 	int savedBottom;
 	int v5;
 	int v6;
-	int fx;
 	int v10;
 	int v11;
 	int v8;
 	int v9;
 	int state;
-	unsigned short v13;
-	char* p;
-	char* v12;
+	int i;
 	char c;
 
 	v7 = gm_GetSeason((char*) &gm_GameTime);
@@ -102,24 +100,21 @@ void __cdecl d2_RunWorldHudLoop(void)
 	v6 = d2_MouseTopBoundary;
 	d3snd_AmbientEnabled = 1;
 	gm_InWorldHud = 1;
-	v13 = gm_LocalPlayerSlot;
 	if (gm_ClientModeFlags & 4) {
-		v12 = gm_EntitySlotTable + 2;
-		do {
-			if (*(unsigned short*) (v12 - 2) != 0xffff
-				&& *(int*) (v12 + 0x52) == *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x54)
-				&& *(unsigned short*) (v12 - 2) != gm_LocalPlayerSlot
-				&& (c = *v12, c == 6 || c == 7 || c == 5)
-				&& *(unsigned int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x4) < *(unsigned int*) (v12 + 2)) {
+		for (i = 0; i < 768; i++) {
+			ENTITY_RECORD* rec = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
+			if (rec->entity_index != 0xffff
+				&& *(int*) ((char*) rec + 0x54) == *(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x54)
+				&& rec->entity_index != gm_LocalPlayerSlot
+				&& (c = rec->entity_state, c == 6 || c == 7 || c == 5)
+				&& (unsigned int) rec->entity_id > *(unsigned int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x4)) {
 				d2_ChooseWappen();
-				v13 = gm_LocalPlayerSlot;
 				break;
 			}
-			v12 += 0x21c;
-		} while ((int) v12 < (int) (gm_EntitySlotTable + 0x65402));
+		}
 	}
 	if ((gm_ClientModeFlags & 1) && g_774950 == 1) {
-		v8 = (int) gm_StartFilteredEntitySearch(1, 4, v13);
+		v8 = (int) gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
 		while (v8) {
 			if (v8 != *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
 				d3_SnapCameraToEntity(v8);
@@ -130,8 +125,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 	}
 	snd_PlayMarketAmbient();
 	state = 0;
-	tb_SetCallbackPaused(0x538060, 0);
-	v9 = main_RunFrameLoop(0x59a340, 0x67fff);
+	tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
+	v9 = main_RunFrameLoop((int) d2_RunWorldHudLoop, 0x67fff);
 	while (v9) {
 		g_774658 = g_774650;
 		if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_198[0x19]) > 0)
@@ -139,9 +134,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 		d3_UpdateCameraController();
 
 		if (state == 0) {
-			fx = gm_GameTimeHour & 0xffff;
-			if ((float) fx < *(float*) (v7 * 4 + (int) g_696540)
-				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) fx) {
+			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) g_696540)
+				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) (gm_GameTimeHour & 0xffff)) {
 				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (*(int*) (v8 + 0x95) != -1) {
@@ -155,9 +149,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 				state = 1;
 			}
 		} else if (state == 1) {
-			fx = gm_GameTimeHour & 0xffff;
-			if (*(float*) (v7 * 4 + (int) g_696540) <= (float) fx
-				&& (float) fx < *(float*) (v7 * 4 + (int) g_696550)) {
+			if ((float) (gm_GameTimeHour & 0xffff) >= *(float*) (v7 * 4 + (int) g_696540)
+				&& (float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) g_696550)) {
 				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (*(int*) (v8 + 0x95) == -1)
@@ -167,9 +160,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 				state = 2;
 			}
 		} else if (state == 2) {
-			fx = gm_GameTimeHour & 0xffff;
-			if ((float) fx < *(float*) (v7 * 4 + (int) g_696540)
-				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) fx) {
+			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) g_696540)
+				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) (gm_GameTimeHour & 0xffff)) {
 				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (*(int*) (v8 + 0x95) != -1) {
@@ -208,8 +200,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 		}
 		if (gm_MarketEntity)
 			d2_HandleMarketSquareObjects(gm_MarketEntity);
-		v9 = d2_EnteredBuildingEntity;
 		if (d2_InsideBuildingActive) {
+			v9 = d2_EnteredBuildingEntity;
 			if (d2_EnteredBuildingObjekt) {
 				*(unsigned short*) (v9 + 0x29) =
 					*(unsigned short*) d2_EnteredBuildingObjekt;
@@ -240,7 +232,7 @@ label_59a834:
 			d2_InsideBuildingActive = 0;
 		}
 label_59a83a:
-		v9 = main_RunFrameLoop(0x59a340, 0x67fff);
+		v9 = main_RunFrameLoop((int) d2_RunWorldHudLoop, 0x67fff);
 	}
 	d3snd_AmbientEnabled = 0;
 	gm_InWorldHud = 0;

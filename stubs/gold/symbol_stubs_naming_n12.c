@@ -81,9 +81,7 @@ void __cdecl d2_RunGraveyardPickerDialog(int a, int b, int c, int d, void* e)
 {
 }
 
-void __cdecl d2_RunOfficeDiscordDialog(int a)
-{
-}
+
 
 
 

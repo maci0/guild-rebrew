@@ -23,8 +23,8 @@ void __cdecl d3_SetSkyLayerFade(int owner, char* layer, char targetAlpha, float 
 	}
 	if (duration != 0.0f) {
 		layer[0x24] = layer[0x26];
-		*(int*) (layer + 0xc) = 0;
 		layer[0x25] = targetAlpha;
+		*(int*) (layer + 0xc) = 0;
 		*(float*) (layer + 0x10) = 1.0f / duration;
 		return;
 	}

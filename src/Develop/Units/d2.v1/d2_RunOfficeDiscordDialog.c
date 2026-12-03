@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 typedef struct
 {
@@ -26,6 +27,22 @@ void __cdecl amt_HandleOfficeAction(char*, Req*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+unsigned int __cdecl amt_ExecuteOfficeAction(char*, unsigned int*);
+#define DISCORD_FORM ((char*)0x62be50)
+#define DISCORD_ACCEPT 0
+#define DISCORD_ENTITIES ((ENTITY_SLOT*)0x770b80)
+#define DISCORD_BOUNDS d2_UpdateWindowSpriteBounds
+#define DISCORD_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*)(r))
+#else
+#define DISCORD_FORM s_6aaf90
+#define DISCORD_ACCEPT 2
+#define DISCORD_ENTITIES ((ENTITY_SLOT*)gm_EntitySlotTable)
+#define DISCORD_BOUNDS d2_InitWindowBounds
+#define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
+#endif
+/* ADDRESS: GOLD 0x005a1680 */
 /* ADDRESS: GOLDDE 0x0058f4b0 */
 void __cdecl d2_RunOfficeDiscordDialog(int officeKind)
 {
@@ -33,28 +50,28 @@ void __cdecl d2_RunOfficeDiscordDialog(int officeKind)
 	int dlg;
 	int titleId;
 
-	dlg = d2_LoadForm(0, 0, s_6aaf90);
+	dlg = d2_LoadForm(0, 0, DISCORD_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
-	d2_InitWindowBounds(d2_CurrentWindowId);
+	DISCORD_BOUNDS(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x166a));
 	d2_SetForm(dlg, 2);
-	if (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])[9] == 0) {
-		titleId = (unsigned char) ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])[0x169] + 0x253;
+	if (DISCORD_ENTITIES[gm_LocalPlayerSlot].gender.u8 == 0) {
+		titleId = DISCORD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x253;
 	} else {
-		titleId = (unsigned char) ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])[0x169] + 0x27b;
+		titleId = DISCORD_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x27b;
 	}
 	io_AppendText((char*) (0x166d), titleId, 8, officeKind + 0x1663);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == DISCORD_ACCEPT) {
 			s.x0 = 4;
 			s.x4 = officeKind;
-			amt_HandleOfficeAction(((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]), &s);
+			DISCORD_EXECUTE((char*)&DISCORD_ENTITIES[gm_LocalPlayerSlot], &s);
 			d2_DialogCloseRequested = 2;
 		} else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;

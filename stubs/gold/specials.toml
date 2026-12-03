@@ -2114,3 +2114,12 @@ impl = ""
 
 [specials.he_CreateAnimatedEntityMarker]
 impl = ""
+
+[specials.d2_RunOfficeDiscordDialog]
+impl = ""
+
+[specials.d2_RunOfficeFeudDialog]
+impl = ""
+
+[specials.d2_RunZunftPreismanipulationDialog]
+impl = ""

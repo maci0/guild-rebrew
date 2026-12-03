@@ -83,14 +83,12 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 								BUILDING_PROTOTYPE* row;
 								int best;
 								int second;
-								int count;
 								int i;
 
 								best = -1;
 								second = -1;
 								row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) g_7f3ee0];
-								count = row->component_count;
-								for (i = 0; i < count; i++) {
+								for (i = 0; i < row->component_count; i++) {
 									if ((row->components[i] & 0x7fff) != 0) {
 										if (itemId == (row->components[i] & 0x7fff))
 											best = i;
@@ -182,7 +180,7 @@ label_5aab:
 
 				if (d3_ComputeObjectBoundingSphere(record, d3_ActiveCamera, buf, &value)) {
 					scaled = (value * dbl_1_5);
-					handle = evt_LoadGfxScript((char*) 0x6a1f3c);
+					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
 					if (handle != 0)
 						evt_CallScriptFunction(handle, 6, (int) buf[0], (int) buf[1],
 							(int) buf[2], (int) value, scaled, record);
@@ -191,7 +189,7 @@ label_5aab:
 			*(unsigned char*) (slot + 0x13) &= 0x5f;
 		}
 	}
-	if (strncmp(record, (char*) 0x6a1f38, 3) == 0) {
+	if (strncmp(record, "no_", 3) == 0) {
 		idx = gm_FindObjektPrototypeByName(record + 6);
 		if (idx != -1) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind == 2) {
@@ -206,8 +204,8 @@ label_5aab:
 					d3_SetSubtreeVisible(record, 1);
 			}
 		}
-	} else if (strncmp(record, (char*) 0x68d6fc, 4) == 0
-			|| strncmp(record, (char*) 0x68d6f8, 3) == 0) {
+	} else if (strncmp(record, "pfl_", 4) == 0
+			|| strncmp(record, "vg_", 3) == 0) {
 		if (*(int*) (record + 0x1cc) != 0) {
 			SelectTextureSet(record, *(int*) (record + 0x1cc), d3_CurrentSeason, 1);
 			return;
