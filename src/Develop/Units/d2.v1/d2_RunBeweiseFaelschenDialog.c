@@ -70,10 +70,29 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f9c0: addresses read from its body (D18) */
 #define ADDR_6A9514 0x6536b8
 #define ADDR_6A9508 0x6536ac
+#elif defined(REBREW_GOLD)
+#define ADDR_6A9514 0x62a3f8
+#define ADDR_6A9508 0x62a3ec
 #else
 #define ADDR_6A9514 0x6a9514
 #define ADDR_6A9508 0x6a9508
 #endif
+#if defined(REBREW_GOLD)
+#define FORGE_PICKER_TEXT 0x144a1f4
+#define FORGE_CONTROL_TEXT 0x144a200
+#define FORGE_STEP_A 0x144a204
+#define FORGE_STEP_B 0x144a208
+#define FORGE_STEP_C 0x144a20c
+#define FORGE_CALLBACK 0x5816c0
+#else
+#define FORGE_PICKER_TEXT 0x14b5354
+#define FORGE_CONTROL_TEXT 0x14b5360
+#define FORGE_STEP_A 0x14b5364
+#define FORGE_STEP_B 0x14b5368
+#define FORGE_STEP_C 0x14b536c
+#define FORGE_CALLBACK 0x589d00
+#endif
+
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDE 0x0056f9c0 */
 void __cdecl d2_RunBeweiseFaelschenDialog(int building)
@@ -101,7 +120,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	q.f0 = 1;
 	q.f4 = 0x400;
 	q.f10 = 6;
-	selectedEntity = d2_OpenTargetPicker(&q, *(int*) 0x14b5354, 0, 0);
+	selectedEntity = d2_OpenTargetPicker(&q, *(int*) FORGE_PICKER_TEXT, 0, 0);
 	if (selectedEntity == 0)
 		return;
 	total += gm_CalcPersonWealth(*(unsigned short*) selectedEntity);
@@ -118,15 +137,20 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	elem = d2_EqualizeWindowButtonWidths(0, 3, *(int*) 0x14b5360, d2_CurrentWindowId);
+	elem = d2_EqualizeWindowButtonWidths(0, 3, *(int*) FORGE_CONTROL_TEXT, d2_CurrentWindowId);
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[elem].value_06c)) = 1;
+#if defined(REBREW_GOLD)
+	((D2_CONTROL_TL*)d2_Controls)[elem].width =
+	    *(short*) (d2_CurrentWindowId * 0x3c4 + (int) d2_WindowMetricsView);
+#else
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[elem].width)) =
 	    *(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView);
+#endif
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_CreateGuiWindow(elem, 0, 2, 0, 1);
-	d2_SetValueGaugeStepLabels(elem, 3, *(int*) 0x14b5364, *(int*) 0x14b5368,
-	             *(int*) 0x14b536c);
+	d2_SetValueGaugeStepLabels(elem, 3, *(int*) FORGE_STEP_A, *(int*) FORGE_STEP_B,
+	             *(int*) FORGE_STEP_C);
 	d2_SetForm(dlg, 3);
 	btn = io_AppendText((char*) (0x4014));
 	no = d2_GetWindowListItem(dlg, 3, btn);
@@ -218,7 +242,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) 0x589d00, 0x677c7) != 0);
+	} while (main_RunFrameLoop((void*) FORGE_CALLBACK, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }

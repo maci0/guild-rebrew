@@ -22,6 +22,10 @@ void __cdecl d2_InitNetLobbyButtons(void)
 	d2_SetForm(d2_NetLobbyForm, 8);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, g_6a9b98, 1, g_14b5d50);
 	if (g_9baadc == 0x7f) {
+#if defined(REBREW_GOLD)
+		((D2_CONTROL_GOLD*) g_00f8f080)[g_6a9b94].hidden = 1;
+#else
 		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[g_6a9b94].disabled)) = 1;
+#endif
 	}
 }

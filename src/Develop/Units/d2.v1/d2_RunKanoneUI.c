@@ -1,5 +1,9 @@
+#include "Develop/Units/d2.v1/d2_capacity.h"
 typedef unsigned char u8;
-extern int d2_DialogButtonAction, g_1040480, g_1040484, g_1040488, g_104048c, d2_ScreenHeight, g_1040494, io_RightButtonReleased,
+#if !defined(REBREW_GOLD)
+extern int d2_ScreenHeight, g_1040494;
+#endif
+extern int d2_DialogButtonAction, g_1040480, g_1040484, g_1040488, g_104048c, io_RightButtonReleased,
 	d2_CurrentElementId, g_6a3764, g_6a3768, g_6a376c, g_6a3770, gm_GameTicks, d3_CurrentContextIndex, d3_ActiveCamera, g_6b89c0, d2_ScreenSurface, d2_DialogCloseRequested,
 		d2_InsideBuildingActive, main_LoopFlags;
 extern int g_9a9200[8]; extern char d2_KanoneHitTable[]; extern char* d3_CurrentFloor; extern char d2_HoverTextBuffer[];
@@ -20,6 +24,8 @@ typedef struct D2_CONTROL_TL {
 	char pad44[0x2ec - 0x44];
 } D2_CONTROL_TL;
 #define d2_Controls g_00f8f080
+#define g_1040494 g_00fb9070
+#define d2_ScreenHeight g_00fb9072
 #endif
 void* __cdecl memset(void*, int, unsigned int);
 int __cdecl gm_LookupSlot170ByKey(int);
@@ -64,12 +70,54 @@ void __cdecl d3_UpdateSceneDetailLevel(int, int);
 void __cdecl d3_PrecacheAllSceneTextures(int);
 void __cdecl d2_RestoreHudPanels(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56c8d0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_662D80 0x5ebbb4
+#define ADDR_6A93F8 0x62a2dc
+#define KANONE_FLAG_BYTE 0x14681ef
+#define KANONE_CB_FN 0x57e4f0
+#define KANONE_CB_ARG 0x6fa020
+#define KANONE_FADE_TAG 0x5fea18
+#define KANONE_TBL_START 0xfb11c0
+#define KANONE_TBL_END 0xfb9200
+#define KANONE_TBL_STRIDE 0x2ac
+#define KANONE_STR_98 0x62a350
+#define KANONE_STR_8C 0x62a340
+#define KANONE_STR_90 0x62a328
+#define KANONE_STR_94 0x62a310
+#define KANONE_STR_9C 0x62a2fc
+#define KANONE_VEC_9C 0x5eec80
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56c8d0: addresses read from its body (D18) */
 #define ADDR_662D80 0x68ffec
 #define ADDR_6A93F8 0x618e00
+#define KANONE_FLAG_BYTE 0x14cf72f
+#define KANONE_CB_FN 0x586bd0
+#define KANONE_CB_ARG 0x77de60
+#define KANONE_FADE_TAG 0x67d67c
+#define KANONE_TBL_START 0x10382e0
+#define KANONE_TBL_END 0x1040620
+#define KANONE_TBL_STRIDE 0x2bc
+#define KANONE_STR_98 0x6a946c
+#define KANONE_STR_8C 0x6a945c
+#define KANONE_STR_90 0x6a9444
+#define KANONE_STR_94 0x6a942c
+#define KANONE_STR_9C 0x6a9418
+#define KANONE_VEC_9C 0x665f28
 #else
 #define ADDR_662D80 0x662d80
 #define ADDR_6A93F8 0x6a93f8
+#define KANONE_FLAG_BYTE 0x14cf72f
+#define KANONE_CB_FN 0x586bd0
+#define KANONE_CB_ARG 0x77de60
+#define KANONE_FADE_TAG 0x67d67c
+#define KANONE_TBL_START 0x10382e0
+#define KANONE_TBL_END 0x1040620
+#define KANONE_TBL_STRIDE 0x2bc
+#define KANONE_STR_98 0x6a946c
+#define KANONE_STR_8C 0x6a945c
+#define KANONE_STR_90 0x6a9444
+#define KANONE_STR_94 0x6a942c
+#define KANONE_STR_9C 0x6a9418
+#define KANONE_VEC_9C 0x665f28
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDE 0x0056c8d0 */
@@ -89,7 +137,7 @@ void __cdecl d2_RunKanoneUI(int obj)
     int S[57];
     float f0[4];
     float f1[4];
-    unsigned short idx[1024];
+    unsigned short idx[d2_ELEMENT_CAPACITY];
     char* res;
     char* sp;
     int id;
@@ -98,7 +146,7 @@ void __cdecl d2_RunKanoneUI(int obj)
     float dt;
 
     flags = main_LoopFlags;
-    *(u8*) 0x14cf72f = 0;
+    *(u8*) KANONE_FLAG_BYTE = 0;
     memset(S, 0, sizeof(S));
     flags |= 0x80;
     *(int*) ((char*) S + 0x68) = gm_GameTicks;
@@ -120,7 +168,7 @@ void __cdecl d2_RunKanoneUI(int obj)
             return;
     }
 
-    gm_SetSlotCallback(*(int*) (obj + 1), (void*) 0x586bd0, (void*) 0x77de60);
+    gm_SetSlotCallback(*(int*) (obj + 1), (void*) KANONE_CB_FN, (void*) KANONE_CB_ARG);
     flags = (flags & 0xffffdef7) | 0x10000;
     g = (int*) d3_ActiveCamera;
     p[0] = *(float*) ((char*) g + 0x4c);
@@ -141,17 +189,17 @@ void __cdecl d2_RunKanoneUI(int obj)
     d2_ResetUiInputAndBounds();
     d2_InsideBuildingActive = 0;
     d2_HoverTextBuffer[0] = 0;
-    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 1);
+    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags | 0x100);
 
     count = 0;
-    for (tbl = 0x10382e0; tbl < 0x1040620; tbl += 0x2bc) {
+    for (tbl = KANONE_TBL_START; tbl < KANONE_TBL_END; tbl += KANONE_TBL_STRIDE) {
         if (*(int*) (tbl - 0x10) == 0)
             continue;
         if (*(int*) tbl == 0)
             continue;
-        for (id = 0; id < 1024; id++) {
+        for (id = 0; id < d2_ELEMENT_CAPACITY; id++) {
             if (((D2_CONTROL_TL*) d2_Controls)[id].kind == 0)
                 continue;
             if (((D2_CONTROL_TL*) d2_Controls)[id].value_050 != tbl - 0x1a0)
@@ -207,16 +255,16 @@ void __cdecl d2_RunKanoneUI(int obj)
         anchor[1] = *(float*) ((char*) S + 0x14);
         anchor[2] = *(float*) ((char*) S + 0x18);
         anchor[0] = 0.0f;
-        *(char**) ((char*) S + 0x98) = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) 0x6a946c);
+        *(char**) ((char*) S + 0x98) = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) KANONE_STR_98);
     }
-    *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) 0x6a945c);
-    *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) 0x6a9444);
-    *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) 0x6a942c);
+    *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_8C);
+    *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_90);
+    *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_94);
     *(int*) ((char*) S + 0xa0) = g_9a9200[7];
     *(float*) ((char*) S + 0x20) = 0.0f;
     d3_SetNodePosition(*(char**) ((char*) S + 0x98), (float*) S);
     d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (float*) ((char*) S + 0x10));
-    *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x665f28, (float*) ADDR_662D80, (char*) 0x6a9418);
+    *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) KANONE_VEC_9C, (float*) ADDR_662D80, (char*) KANONE_STR_9C);
     d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) ADDR_6A93F8, 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) |= 0x10;
@@ -226,7 +274,7 @@ void __cdecl d2_RunKanoneUI(int obj)
     d2_ClearSurface((void*) d2_ScreenSurface);
     d2_ReleaseOverlaySprite(sp);
 
-    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 0xa);
+    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
     d2_CreateCannonControls((int) S, (int) res);
     d2_UpdateKanoneDialog((char*) obj, (char*) S, res);
     if (*(int*) ((char*) S + 0xa0) > *(int*) ((char*) S + 0xdc))
@@ -277,7 +325,7 @@ void __cdecl d2_RunKanoneUI(int obj)
     }
 
     d2_ShowStatusBanner(str_empty);
-    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 1);
+    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags);
     d2_DestroyForm(*(int*) ((char*) S + 0xa4));
@@ -318,6 +366,6 @@ void __cdecl d2_RunKanoneUI(int obj)
     d3_UpdateSceneDetailLevel(d3_CurrentFloor, 0);
     d3_PrecacheAllSceneTextures(1);
     d2_ReleaseOverlaySprite(sp);
-    d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 0xa);
+    d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
     gm_SetSlotCallback(*(int*) (obj + 1), 0, 0);
 }

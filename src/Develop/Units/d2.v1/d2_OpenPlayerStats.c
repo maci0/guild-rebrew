@@ -10,6 +10,9 @@
  */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#if defined(REBREW_GOLD)
+extern char d2_RadioGroups[];
+#endif
 extern int g_777ca0;
 extern int g_776c90;
 extern int g_775338;
@@ -128,7 +131,11 @@ void __cdecl d2_OpenPlayerStats(void)
 			for (i = 0; i < g_775338; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
 					d2_SetGroupVisibility(save, 0);
+#if defined(REBREW_GOLD)
+					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[d2_CurrentElementId].unknown_2e8));
+#else
 					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_TL*) (*(int*) &d2_Controls))[d2_CurrentElementId].associated_object));
+#endif
 					d2_SetGroupVisibility(save, 1);
 					break;
 				}

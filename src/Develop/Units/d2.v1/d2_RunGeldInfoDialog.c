@@ -32,6 +32,13 @@ extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x10];
+	char pad14[0x270 - 0x10];
+	char pad280[0x3c4 - 0x270];
+} D2_WIN;
+#endif
 extern Win_1015f40 d2_Windows[0x60];
 
 int __cdecl d2_LoadForm(int, int, char*);

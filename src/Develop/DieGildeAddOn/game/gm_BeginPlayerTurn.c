@@ -159,12 +159,80 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define ENTCLASS(t) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(t)].level)
 #define OBJBYTE (*(unsigned char *) obj)
 
+#if defined(REBREW_GOLD)
+#define gm_QuerySeason ((int (__cdecl*)(pos14_7f4c00*))0x5254c0)
+#define d2_StartScreenFade ((void* (__cdecl*)(int,int,int,int,int,int,int))0x4767c0)
+#define d2_SetBackdropResource ((void (__cdecl*)(int))0x46cfc0)
+#define d2_ClearBackdropResource ((void (__cdecl*)(void))0x541cb0)
+#define d2_ReleaseOverlaySprite ((void (__cdecl*)(void*))0x476850)
+#define d2_ToggleActionPopupBar ((void (__cdecl*)(int))0x53dc50)
+#define d2_GetFormWindow ((int (__cdecl*)(int,int))0x475fe0)
+#define d2_UpdateHudVisibility ((void (__cdecl*)(int))0x522140)
+#define d2_RestoreHudPanels ((void (__cdecl*)(void))0x524050)
+#define ai_IsEntityTurnActive ((int (__cdecl*)(void*))0x47dd80)
+#define gm_IsNpcEntityState ((int (__cdecl*)(void*))0x47e8a0)
+#define fcn_00503e80 ((void* (__cdecl*)(void))0x501030)
+#define gm_LocalPlayerSlot (*(int*)0x6f25b8)
+#define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
+#define g_774950 (*(int*)0x6f2598)
+#define g_774978 (*(int*)0x6f25c0)
+#define g_7747f0 (*(int*)0x6f2438)
+#define g_77670b (*(unsigned char*)0x6f366b)
+#define gm_SelectedMissionIndex (*(signed char*)0x624588)
+#define g_6a3420 (*(int*)0x624568)
+#define g_6a25b8 (*(int*)0x623868)
+#define d2_CurrentWindowId (*(int*)0x6ed938)
+#define gm_ActiveTownIndex (*(unsigned char*)0x6f1bc5)
+#define g_7e4314 (*(int*)0x760454)
+#define g_1007cd0 (*(int*)0xf83650)
+#define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
+#define gm_EntitySlotTable ((char*)0x770b80)
+#define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
+#define he_ApEvents ((HE_AP_EVENT*)0x758ca0)
+#define g_696540 ((float*)0x617810)
+#define g_696550 ((float*)0x617820)
+#define g_664138 (*(float*)0x5eceb0)
+#define g_662a6c (*(float*)0x5eb94c)
+#define g_1040480 (*(int*)0xfb9060)
+#define g_1040484 (*(int*)0xfb9064)
+#define g_1040488 (*(int*)0xfb9068)
+#define g_104048c (*(int*)0xfb906c)
+#define d2_ScreenHeight (*(short*)0xfb9070)
+#define g_1040494 (*(short*)0xfb9072)
+#define g_6a3764 (*(int*)0x6248ac)
+#define g_6a3768 (*(int*)0x6248b0)
+#define g_6a376c (*(int*)0x6248b4)
+#define g_6a3770 (*(int*)0x6248b8)
+#define g_6a42f8 (*(int*)0x6253ac)
+#define g_6a42fc (*(int*)0x6253b0)
+#define g_6a4300 (*(int*)0x6253b4)
+#define d2_DialogButtonAction (*(int*)0xf8a668)
+#define io_LastKeyScancode ((unsigned char*)0x1468410)
+#define TURN_ACCEPT_ACTION 0
+#define TURN_CALLBACK 0x538740
+#define TURN_PAUSED_CALLBACK 0x5315f0
+#define TURN_TRACE_NAME 0x5ff6c8
+#define TURN_WINDOW_STRIDE 0x3c4
+#define TURN_SUMMARY_BYTES 0x210
+#define ADDR_67D67C 0x5fea18
+#define imp_timeGetTime (*(int (__stdcall **)(void))0x5eb284)
+#define ADDR_10161B4 0xf8f384
+#define d2_DialogCloseRequested (*(int*)0x6f22a0)
+#define main_LoopFlags (*(int*)0x760638)
+#else
+#define TURN_ACCEPT_ACTION 2
+#define TURN_CALLBACK 0x540020
+#define TURN_PAUSED_CALLBACK 0x538060
+#define TURN_TRACE_NAME 0x67e330
+#define TURN_WINDOW_STRIDE 972
+#define TURN_SUMMARY_BYTES 0x220
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */
 #define ADDR_67D67C 0x627e84
 #define ADDR_10161B4 0xfbb614
 #else
 #define ADDR_67D67C 0x67d67c
 #define ADDR_10161B4 0x10161b4
+#endif
 #endif
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDE 0x00526b30 */
@@ -177,7 +245,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	Pos pos;
 	Ev evs[2];
 	Ev tm;
-	unsigned char arr[0x220];
+	unsigned char arr[TURN_SUMMARY_BYTES];
 	ENTITY_TABLE_ENTRY* v5;
 	int season;
 	void* hp;
@@ -232,7 +300,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	while (cm_GetCommandStatus(wait) == 0) {
 		cm_StepCommandQueue();
 	}
-	tb_SetCallbackPaused(0x538060, 1);
+	tb_SetCallbackPaused(TURN_PAUSED_CALLBACK, 1);
 
 	if ((gm_ClientModeFlags & 0x80) == 0) {
 		if (he_StartHandlungSearch(1, 0, 0x66) == 0) {
@@ -332,7 +400,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		d2_SetForm(w, 2);
 		io_AppendText(0x7d);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(w, 1), 0x767);
-		*(int*) (ADDR_10161B4 + d2_GetFormWindow(w, 1) * 972) = 0x18;
+		*(int*) (ADDR_10161B4 + d2_GetFormWindow(w, 1) * TURN_WINDOW_STRIDE) = 0x18;
 		d2_SetForm(w, 1);
 		io_AppendText(0x2051, &pos, (int) g_696540[season],
 			     (int) g_696550[season] % 12);
@@ -376,8 +444,8 @@ void __cdecl gm_BeginPlayerTurn(void)
 			io_AppendText(0x1efd, arr[4 + i * 5] + 0x253, *(int*) (arr + 5 + i * 5));
 		}
 		io_AppendText(0x1efa, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x194));
-		while (main_RunFrameLoop(0x540020, 0x24087) != 0) {
-			if (d2_DialogButtonAction == 2 || io_LastKeyScancode[0] == 0x1c) {
+		while (main_RunFrameLoop(TURN_CALLBACK, 0x24087) != 0) {
+			if (d2_DialogButtonAction == TURN_ACCEPT_ACTION || io_LastKeyScancode[0] == 0x1c) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
@@ -496,11 +564,11 @@ void __cdecl gm_BeginPlayerTurn(void)
 							evs[0].f5c = 0xa;
 							evs[0].ent = SLOT4(i);
 							evs[0].f58 = *(int*) ((char*) obj + 1);
-							cm_SendLogAction(0x67e330);
+							cm_SendLogAction(TURN_TRACE_NAME);
 							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex,
 								     (*(float*) &agebits));
 							cm_SendCopyEntityData(&evs[0]);
-							cm_SendTraceEnd(0x67e330);
+							cm_SendTraceEnd(TURN_TRACE_NAME);
 							ent = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (ent != 0) {
 								ent->f_44 =
@@ -585,7 +653,10 @@ next2:
 	cand = -1;
 	agebits = -1;
 	for (i = 0; i < 0x300; i++) {
-
+#if defined(REBREW_GOLD)
+		cand = -1;
+		agebits = -1;
+#endif
 		if (*(char**) (SLOTPTR(i) + 0x184) != 0
 		    && he_GetEntityHomeTarget(SLOTPTR(i), &cand, &agebits, &left) != 0
 		    && (cand != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x2c)

@@ -82,7 +82,7 @@ void __cdecl d2_DestroyElement(int id)
 		}
 		i--;
 		if (i != n) {
-			memcpy((char*) *(int*) (list + 0x28) + i * 4,
+			memmove((char*) *(int*) (list + 0x28) + i * 4,
 			    (char*) *(int*) (list + 0x28) + i * 4 + 4,
 			    (n - i) * 4);
 		}
@@ -97,7 +97,7 @@ void __cdecl d2_DestroyElement(int id)
 			if (i == d2_ELEMENT_CAPACITY - 1) {
 				d2_ZOrderStack[d2_ELEMENT_CAPACITY - 1] = 0;
 			} else {
-				memcpy(&d2_ZOrderStack[i], &d2_ZOrderStack[i + 1], (d2_ELEMENT_CAPACITY - 2 - i) * 4);
+				memmove(&d2_ZOrderStack[i], &d2_ZOrderStack[i + 1], (d2_ELEMENT_CAPACITY - 2 - i) * 4);
 			}
 			break;
 		}

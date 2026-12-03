@@ -56,6 +56,8 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLDDE)
 #define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x145a330
+#elif defined(REBREW_GOLD)
+#define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x144a270
 #else
 #define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x14b53d0
 #endif

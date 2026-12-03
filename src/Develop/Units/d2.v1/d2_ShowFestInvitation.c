@@ -1,3 +1,21 @@
+#if defined(REBREW_GOLD)
+#define FEST_FORM 0x62ce70
+#define FEST_LIST_LABEL 0x62ce64
+#define FEST_LAST_LABEL 0x62ce58
+#define FEST_GUEST_FORM 0x62ce40
+#define FEST_PICKER_LABEL 0x62ce2c
+#define FEST_CALLBACK 0x5b5fd0
+#define FEST_PLAYER_TABLE 0x770b80
+#else
+#define FEST_FORM 0x6ac5bc
+#define FEST_LIST_LABEL 0x6ac5b0
+#define FEST_LAST_LABEL 0x6ac5a4
+#define FEST_GUEST_FORM 0x6ac58c
+#define FEST_PICKER_LABEL 0x6ac578
+#define FEST_CALLBACK 0x5c18e0
+#define FEST_PLAYER_TABLE 0x7f4ca0
+#endif
+
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */
 
 #include <math.h>
@@ -140,8 +158,8 @@ label_5c221e:
     party.b = v30;
     party.a = v29;
     party.text = 0;
-    party.ent = (unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0;
-    v9 = d2_LoadForm(0,0,(char *)0x6ac5bc);
+    party.ent = (unsigned int)gm_LocalPlayerSlot * 0x21c + FEST_PLAYER_TABLE;
+    v9 = d2_LoadForm(0,0,(char *)FEST_FORM);
     v28 = v9;
     d2_SetForm(v9,0);
     d2_InitWindowBounds(d2_CurrentWindowId);
@@ -170,10 +188,10 @@ label_5c221e:
     do {
       if (io_RightButtonReleased)
         d2_DialogCloseRequested = 1;
-    } while (main_RunFrameLoop(0x5c18e0,0x677c7));
+    } while (main_RunFrameLoop(FEST_CALLBACK,0x677c7));
   }
   else {
-    v9 = d2_LoadForm(0,0,(char *)0x6ac5bc);
+    v9 = d2_LoadForm(0,0,(char *)FEST_FORM);
     v28 = v9;
     d2_SetForm(v9,0);
     d2_InitWindowBounds(d2_CurrentWindowId);
@@ -186,12 +204,12 @@ label_5c221e:
     v18 = 0;
     do {
       v13 = v18 & 0xff;
-      v12 = d2_GetWindowListItem(v9,1,io_AppendText((char *)0x6ac5b0,v13 + 0x1773));
+      v12 = d2_GetWindowListItem(v9,1,io_AppendText((char *)FEST_LIST_LABEL,v13 + 0x1773));
       v17[v18 & 0xff] = v12;
       v6 = (char)v18 + 1;
       v18 = ((v18 & 0xffffff00) | ((v6) & 0xff));
     } while (v6 < 5);
-    v10 = d2_GetWindowListItem(v9,1,io_AppendText((char *)0x6ac5a4,v6 + 0x1773));
+    v10 = d2_GetWindowListItem(v9,1,io_AppendText((char *)FEST_LAST_LABEL,v6 + 0x1773));
     v12 = a1;
     d2_DialogButtonAction = -1;
     v17[v18 & 0xff] = v10;
@@ -218,7 +236,7 @@ label_5c221e:
           v18 = ((v18 & 0xffffff00) | ((v6) & 0xff));
         } while (v6 < 6);
       }
-      v8 = main_RunFrameLoop(0x5c18e0,0x677c7);
+      v8 = main_RunFrameLoop(FEST_CALLBACK,0x677c7);
       v9 = v28;
     } while (v8);
     v27 = v10;
@@ -230,12 +248,12 @@ label_5c221e:
         v18 = 0;
         do {
           v13 = v18 & 0xff;
-          v12 = d2_GetWindowListItem(v9,1,io_AppendText((char *)0x6ac5b0,v13 + 0x177a));
+          v12 = d2_GetWindowListItem(v9,1,io_AppendText((char *)FEST_LIST_LABEL,v13 + 0x177a));
           v17[v18 & 0xff] = v12;
           v6 = (char)v18 + 1;
           v18 = ((v18 & 0xffffff00) | ((v6) & 0xff));
         } while (v6 < 5);
-        v12 = d2_GetWindowListItem(v9,1,io_AppendText((char *)0x6ac5a4,v6 + 0x177a));
+        v12 = d2_GetWindowListItem(v9,1,io_AppendText((char *)FEST_LAST_LABEL,v6 + 0x177a));
         v10 = a1;
         d2_DialogButtonAction = -1;
         v17[v18 & 0xff] = v12;
@@ -262,7 +280,7 @@ label_5c221e:
               v18 = ((v18 & 0xffffff00) | ((v6) & 0xff));
             } while (v6 < 6);
           }
-        } while (main_RunFrameLoop(0x5c18e0,0x677c7));
+        } while (main_RunFrameLoop(FEST_CALLBACK,0x677c7));
         v27 = v12;
       }
       else {
@@ -278,7 +296,7 @@ label_5c221e:
         v18 = 1;
         commit = -1;
         v38 = -1;
-        v9 = d2_LoadForm(0,0,(char *)0x6ac58c);
+        v9 = d2_LoadForm(0,0,(char *)FEST_GUEST_FORM);
         v28 = v9;
         d2_SetForm(v9,0);
         d2_InitWindowBounds(d2_CurrentWindowId);
@@ -297,7 +315,7 @@ label_5c221e:
             v10 = 0;
             party.count = 0;
             party.b = v30;
-            party.ent = (unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0;
+            party.ent = (unsigned int)gm_LocalPlayerSlot * 0x21c + FEST_PLAYER_TABLE;
             party.a = v29;
             do {
               v2 = *(unsigned short **)((int)v20 + v12);
@@ -411,7 +429,7 @@ label_5c221e:
                 }
                 v10 += 1;
               } while (v10 < 4);
-              v10 = d2_OpenTargetPicker(v15,(char *)0x6ac578,0,0);
+              v10 = d2_OpenTargetPicker(v15,(char *)FEST_PICKER_LABEL,0,0);
               if (v10) {
                 v8 = 0;
                 do {
@@ -425,7 +443,7 @@ label_5c221e:
               }
             }
           }
-        } while (main_RunFrameLoop(0x5c18e0,0x677c7));
+        } while (main_RunFrameLoop(FEST_CALLBACK,0x677c7));
         if (v27) {
           d2_DestroyForm(v9);
           goto label_5c221e;

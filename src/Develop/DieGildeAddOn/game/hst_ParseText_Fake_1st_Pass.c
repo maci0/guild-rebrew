@@ -80,8 +80,8 @@ int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
 				sprintf(msg, g_6808b0, id - hst_HistoryTextBase);
 				return 0;
 			}
-			memcpy(p, p + 1, strlen(p + 1) + 1);
-			memcpy(open, hash + 1, strlen(hash + 1) + 1);
+			memmove(p, p + 1, strlen(p + 1) + 1);
+			memmove(open, hash + 1, strlen(hash + 1) + 1);
 			p += (open - hash) - 1;
 			hash = 0;
 			open = 0;

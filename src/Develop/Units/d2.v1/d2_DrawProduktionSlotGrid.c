@@ -13,6 +13,23 @@ extern void __cdecl ResetDisplayCounters(void);
 extern int __cdecl d2_GetControlValue(int);
 extern void __cdecl d2_SetDisplayCounter(int, int);
 
+#if defined(REBREW_GOLD)
+extern void __cdecl d2_MoveElement(short, short, int);
+#define D2_FORM_PAGE_STRIDE 0xab
+#define D2_WIN_STRIDE 0x3c4
+#define D2_WIN_WIDTH(r) (((short *)(r))[4])
+#define D2_CTL_STRIDE 0x2ec
+#define D2_CTL_HIDE_OFF 0x38
+#define D2_MOVE_SLOT(r, p) d2_MoveElement((short)((p)[-4] + ((short *)(r))[2]), (short)(((short *)(r))[3] + (p)[-3]), *(p))
+#else
+#define D2_FORM_PAGE_STRIDE 0xaf
+#define D2_WIN_STRIDE 0x3cc
+#define D2_WIN_WIDTH(r) ((r)[3])
+#define D2_CTL_STRIDE 0x2f4
+#define D2_CTL_HIDE_OFF 0x48
+#define D2_MOVE_SLOT(r, p) d2_PositionControl((r)[1] + (p)[-4], (r)[2] + (p)[-3], *(p))
+#endif
+
 /* ADDRESS: GOLDTL 0x00597940 */
 /* ADDRESS: GOLDDE 0x0057d400 */
 void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr)
@@ -25,8 +42,8 @@ void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, i
     int col;
     int value;
 
-    r = (int *)(*(int *)((form + win * 0xaf) * 4 + (int) &d2_FormPageWindows) * 0x3cc + ((int) &d2_Controls + 0xa0));
-    width = r[3];
+    r = (int *)(*(int *)((form + win * D2_FORM_PAGE_STRIDE) * 4 + (int) &d2_FormPageWindows) * D2_WIN_STRIDE + ((int) &d2_Controls + 0xa0));
+    width = D2_WIN_WIDTH(r);
     d2_SetForm(win, form);
 
     p = (int *)((int) &g_778d40 + 0x10);
@@ -62,10 +79,10 @@ void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, i
     p = (int *)((int) &g_778d40 + 0x10);
     do {
         if (p[-2] >= 2) {
-            *(int *)(*(int *) &d2_Controls + p[0] * 0x2f4 + 0x48) = 0;
-            d2_PositionControl(r[1] + p[-4], r[2] + p[-3], *p);
+            *(int *)(*(int *) &d2_Controls + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 0;
+            D2_MOVE_SLOT(r, p);
         } else {
-            *(int *)(*(int *) &d2_Controls + p[0] * 0x2f4 + 0x48) = 1;
+            *(int *)(*(int *) &d2_Controls + p[0] * D2_CTL_STRIDE + D2_CTL_HIDE_OFF) = 1;
         }
         p += 5;
     } while ((int)p < ((int) &g_778da0));

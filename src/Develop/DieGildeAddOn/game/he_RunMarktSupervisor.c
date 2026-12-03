@@ -77,8 +77,8 @@ void __cdecl he_SetActionSubject(char*, int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54e0a0: addresses read from its body (D18) */
-#define ADDR_868354 0x80c381
-#define ADDR_868C30 0x868c30
+#define ADDR_868354 0x8103f4
+#define ADDR_868C30 0x810cd0
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x55fd80: mov at 0x560576, cmp at 0x560a6a */
 #define ADDR_868354 0x7e4234
 #define ADDR_868C30 0x7e4b10
@@ -91,7 +91,7 @@ int __cdecl gm_eval_SlotVoll(char*, int, int);
 /* ADDRESS: GOLDDE 0x0054e0a0 */
 void __cdecl he_RunMarktSupervisor(char* action)
 {
-	union { float f; int n; } uf;
+	float uf;
 	int i;
 	float g;
 	union { int n; char* p; } ub;
@@ -166,24 +166,24 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		}
 		gm_RandomMod(10);
 		d = (double) v * g_665dd0;
-		uf.f = (rec.f34 * 0.0714285746f * d);
+		uf = (rec.f34 * 0.0714285746f * d);
 		up.n = gm_RandomMod(100) & 0xffff;
-		uf.f = (up.n + 20.0f) * uf.f * 0.01f;
-		if (uf.f != flt_0_0) {
-			if (flt_1_0 > uf.f) {
-				uf.f = 1.0f;
+		uf = (up.n + 20.0f) * uf * 0.01f;
+		if (uf != flt_0_0) {
+			if (flt_1_0 > uf) {
+				uf = 1.0f;
 			}
 		}
 		if (ub.n < rec.f34 * g_662908) {
-			rec.f10 = (rec.f10 + uf.f);
+			rec.f10 = (rec.f10 + uf);
 			if (rec.f20 * g_662908 < rec.f24) {
 				cm_SendSellObjekt(*(int*) (ent + 2), -1,
-				    rec.id, uf.f, gm_ActiveTownIndex, 0);
+				    rec.id, uf, gm_ActiveTownIndex, 0);
 				rec.f24 = rec.f34 * 0.0714285746f * d * g_662948 + rec.f24;
 			}
 		} else if (ub.n > rec.f34 * dbl_0_75) {
-			uf.f = (rec.f34 * 0.0714285746f * d);
-			rec.f24 = rec.f24 - uf.f * flt_0_6;
+			uf = (rec.f34 * 0.0714285746f * d);
+			rec.f24 = rec.f24 - uf * flt_0_6;
 			if (rec.f20 * 0.25 > rec.f24) {
 				rec.f24 = rec.f20 * 0.25;
 			}
@@ -324,7 +324,6 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				continue;
 			}
 			ub.n = gm_GetMsgField(ent, q);
-			uf.n = ub.n;
 			g = (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
 			rec.f2c = rec.f2c + g;
 			if (rec.f2c < flt_1_0) {
@@ -390,19 +389,18 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			}
 			g = (((MarktSlot*) scratch)->f20 * 0.0714285746f
 			    * ((double) v * g_665dd0));
-			uf.n = gm_RandomMod(3) & 0xffff;
-			uf.f = (float) uf.n + g;
-			if (uf.f < flt_1_0) {
-				uf.f = 1.0f;
+			uf = (float) (gm_RandomMod(3) & 0xffff) + g;
+			if (uf < flt_1_0) {
+				uf = 1.0f;
 			}
 			ub.n = gm_eval_SlotVoll(ent,
-			    ((MarktSlot*) scratch)->id, uf.f);
-			uf.f = ub.n;
+			    ((MarktSlot*) scratch)->id, uf);
+			uf = ub.n;
 			ub.n = gm_GetMsgField(ent, q);
 			if (ub.n > ((MarktSlot*) scratch)->f20 * g_662908) {
 				cm_SendSellObjekt(*(int*) (ent + 2), -1,
 				    ((MarktSlot*) scratch)->id,
-				    uf.f, gm_ActiveTownIndex, 0);
+				    uf, gm_ActiveTownIndex, 0);
 				((MarktSlot*) scratch)->f24 = g * g_662908
 				    + ((MarktSlot*) scratch)->f24;
 				if (((MarktSlot*) scratch)->f20 * dbl_3_0

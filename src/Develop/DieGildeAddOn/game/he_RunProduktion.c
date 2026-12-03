@@ -35,8 +35,8 @@ float __cdecl gm_CalcAvgEntityFavor(int besitzer, int anzahl, int* ids);
 struct unit* __cdecl he_StartHandlungSearch(int anzahl, ...);
 void __cdecl he_FreeAction(struct unit* objekt);
 void __cdecl d3_FreeEventGfxSlot(int* objekt);
-int __cdecl cm_SendSellObjekt(int a, int b, short ware, int menge, char besitzer, int modus);
-int __cdecl cm_SendProdObjekt(int objekt, unsigned short ware, int menge);
+int __cdecl cm_SendSellObjekt(int a, int b, int ware, int menge, char besitzer, int modus);
+int __cdecl cm_SendProdObjekt(int objekt, int ware, int menge);
 int __cdecl he_MessageBoxQuickjump(int id, int arg, char* text, unsigned char flags,
     int typ, int x, int y, char* name, char* bild);
 void __cdecl cm_RequestUpdateBuildingSmoke(int id);
@@ -48,12 +48,12 @@ void __cdecl he_AssignActionSlot(char* objekt, int a, int besitzer, char* ereign
 void __cdecl he_RunProduktion(char* e)
 {
     BUILDING_RECORD* gebaeude;
+    int anzahl;
     OBJECT_INSTANCE* lager;
     char* haus;
     char* haushalt;
     char* arbeiter;
     unsigned char* typ;
-    unsigned short* rohstoff;
     unsigned short* eintrag;
     char* rezept;
     struct unit* nachricht;
@@ -65,7 +65,6 @@ void __cdecl he_RunProduktion(char* e)
     float leistung;
     float arbeitsleistung;
     float summe;
-    int anzahl;
     int i;
     int* arbeiter_id;
     int differenz;
@@ -242,11 +241,11 @@ warten:
             io_FormatTextBuffer(text, 0x1bb4, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
             strcpy(bild, "_NACHRICHTEN_HS_05");
         } else {
-            rohstoff = (unsigned short*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (e + 0xac)]) + 0x2e);
-            for (i = 0; i < 4; ++i, ++rohstoff) {
-                if (*rohstoff != 0) {
-                    eintrag = gm_QueryEntities(lager->children, 1, 0, *rohstoff);
-                    if (eintrag == 0 || gm_GetMsgField((char *) lager, (char*) eintrag) < rohstoff[-4]) {
+            rezept = (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (e + 0xac)];
+            for (i = 0; i < 4; ++i) {
+                if (*(unsigned short*) (rezept + 0x2e + i * 2) != 0) {
+                    eintrag = gm_QueryEntities(lager->children, 1, 0, *(unsigned short*) (rezept + 0x2e + i * 2));
+                    if (eintrag == 0 || gm_GetMsgField((char *) lager, (char*) eintrag) < *(unsigned short*) (rezept + 0x26 + i * 2)) {
                         io_FormatTextBuffer(text, 0x1bb2, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
                         if (*typ == 7) strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_01");
                         else if (*typ == 8) strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_03");
@@ -283,11 +282,11 @@ warten:
                 rezept = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (e + 0xac)]);
                 differenz = gm_CalcElapsedWorkMinutes(letzte_zeit, naechste_zeit, 0);
                 produziert = 0;
-                *(float*) (e + 0xb4) -= (*(int*) (e + 0x14) * 1.3f + *(int*) (e + 0x18)) * (float) differenz * leistung;
+                *(float*) (e + 0xb4) -= (float) differenz * (*(int*) (e + 0x14) * 1.3f + *(int*) (e + 0x18)) * leistung;
                 if (*(float*) (e + 0xb4) <= 0.0f) {
                     do {
                         ++produziert;
-                        *(float*) (e + 0xb4) += (double) ((OBJECT_PROTOTYPE *)rezept)->value_022;
+                        *(float*) (e + 0xb4) = (double) ((OBJECT_PROTOTYPE *)rezept)->value_022 + *(float*) (e + 0xb4);
                         *(float*) (e + 0xb8) = *(float*) (e + 0xb4);
                     } while (*(float*) (e + 0xb4) <= 0.0f);
                     if (produziert != 0) {

@@ -52,6 +52,24 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl gm_GetElapsedMinutes(char*, char*);
 void __cdecl d2_SetLabelText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x4c];
+	int value_05c;
+	char pad50[0x74 - 0x50];
+	short font;
+	char pad76[0x1c0 - 0x76];
+	int flags_1d0;
+	char pad1c4[0x1d4 - 0x1c4];
+	int value_1e4;
+	int value_1e8;
+	int value_1ec;
+	char pad1e0[0x1e4 - 0x1e0];
+	union { float real; int bits; } value_1f4;
+	char pad1e8[0x2ec - 0x1e8];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 /* ADDRESS: GOLDTL 0x005c2a40 */
 /* ADDRESS: GOLDDE 0x005a4e80 */
 void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)

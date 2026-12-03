@@ -27,6 +27,23 @@ void __cdecl cm_AppendPacketFieldDelta(int a, int b, int c, void* d);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl d2_DestroyForm(int a);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_SetElementValue(int element, ...);
+#define FREIGABE_FORM ((char*)0x62babc)
+#define FREIGABE_REGIONS 0x7e3f94
+#define FREIGABE_PENDING (*(int*)0x6f22dc)
+#define FREIGABE_ACCEPT 0
+#define FREIGABE_CONTROL d2_SetElementValue
+#define FREIGABE_ENTITIES 0x770b80
+#else
+#define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
+#define FREIGABE_REGIONS ((int)&g_8680b4)
+#define FREIGABE_PENDING g_774698
+#define FREIGABE_ACCEPT 2
+#define FREIGABE_CONTROL d2_CreateGuiWindow
+#define FREIGABE_ENTITIES ((int)&gm_EntitySlotTable)
+#endif
+
 /* ADDRESS: GOLDTL 0x005a4bb0 */
 /* ADDRESS: GOLDDE 0x005898c0 */
 void __cdecl d2_RunKreditFreigabeDialog(char* o)
@@ -41,33 +58,33 @@ void __cdecl d2_RunKreditFreigabeDialog(char* o)
     int v;
     int d;
 
-    dlg = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_KreditFreigabe");
+    dlg = d2_LoadForm(0, 0, FREIGABE_FORM);
     d2_CenterDialogWindows((int)dlg);
     d2_SetForm((int)dlg, 1);
     io_AppendText((void*)0x18e5);
     have = gm_QueryEntitySum(*(int*)(o + 0x5d), gm_ActiveTownIndex);
     d2_SetForm((int)dlg, 2);
-    txt = io_AppendText((void*)0x18e6, (void*)(2 * *(u16*)(gm_ActiveTownIndex * 0x2f4 + (int) &g_8680b4) + 0x9a8));
+    txt = io_AppendText((void*)0x18e6, (void*)(2 * *(u16*)(gm_ActiveTownIndex * 0x2f4 + FREIGABE_REGIONS) + 0x9a8));
     it1 = d2_GetWindowListItem((int)dlg, 2, txt);
     it2 = d2_GetWindowListItem((int)dlg, 2, txt + 1);
-    d2_CreateGuiWindow(it1, 5, 0x28, *(int*)(o + 0x65));
-    sval = gm_AccumulateTyped2(*(u16*)(o + 0x27) * 0x21c + (int) &gm_EntitySlotTable);
-    d2_CreateGuiWindow(it2, 0, gm_AmountToUnits(sval, gm_ActiveTownIndex), gm_AmountToUnits(have, gm_ActiveTownIndex));
+    FREIGABE_CONTROL(it1, 5, 0x28, *(int*)(o + 0x65));
+    sval = gm_AccumulateTyped2(*(u16*)(o + 0x27) * 0x21c + FREIGABE_ENTITIES);
+    FREIGABE_CONTROL(it2, 0, gm_AmountToUnits(sval, gm_ActiveTownIndex), gm_AmountToUnits(have, gm_ActiveTownIndex));
     d2_SetOverlayAnimation(0, 0);
     while (main_RunFrameLoop((void*)d2_RunKreditFreigabeDialog, 0x677c7) != 0) {
         if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1)
             d2_DialogCloseRequested = 1;
         v = gm_ConvertUnitsToAmount(d2_GetControlValue(it2), gm_ActiveTownIndex);
-        g_774698 = have - v;
-        if (d2_DialogButtonAction == 2) {
+        FREIGABE_PENDING = have - v;
+        if (d2_DialogButtonAction == FREIGABE_ACCEPT) {
             r = gm_ConvertUnitsToAmount(d2_GetControlValue(it2), gm_ActiveTownIndex);
             if (have < r) {
                 d = r - have;
                 cm_RequestMoveCredits(*(int*)(o + 1),
-                             *(int*)(((int) &gm_EntitySlotTable + 0x4) + *(u16*)(o + 0x27) * 0x21c), gm_ActiveTownIndex, d);
+                             *(int*)((FREIGABE_ENTITIES + 0x4) + *(u16*)(o + 0x27) * 0x21c), gm_ActiveTownIndex, d);
             } else {
                 d = have - r;
-                cm_RequestMoveCredits(*(int*)(((int) &gm_EntitySlotTable + 0x4) + *(u16*)(o + 0x27) * 0x21c),
+                cm_RequestMoveCredits(*(int*)((FREIGABE_ENTITIES + 0x4) + *(u16*)(o + 0x27) * 0x21c),
                              *(int*)(o + 1), gm_ActiveTownIndex, d);
             }
             r = d2_GetControlValue(it1);
@@ -78,5 +95,5 @@ void __cdecl d2_RunKreditFreigabeDialog(char* o)
         }
     }
     d2_DestroyForm((int)dlg);
-    g_774698 = 0;
+    FREIGABE_PENDING = 0;
 }

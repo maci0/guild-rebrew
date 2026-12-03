@@ -34,13 +34,13 @@ int __cdecl d2_DrawPersonCard(int, int, int, int, Rec38*, int);
 void __cdecl d2_CreateRightAlignedText(char*, int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_ShowBeweiseDetails(char*, int);
+void __cdecl d2_ShowBeweiseDetails(unsigned short*, unsigned short*);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005c0020 */
 /* ADDRESS: GOLDDE 0x005a2460 */
-void __cdecl d2_RunOwnBeweiseSichtenDialog(void)
+void __cdecl d2_RunOwnBeweiseSichtenDialog(char* unused)
 {
 	int ids[32];
 	int v11[32];
@@ -116,8 +116,8 @@ void __cdecl d2_RunOwnBeweiseSichtenDialog(void)
 				if (d2_CurrentElementId == recs[i].x4) { selected = i; break; }
 			}
 			if (selected > -1)
-				d2_ShowBeweiseDetails((char*) &gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c,
-				    recs[selected].x0);
+				d2_ShowBeweiseDetails((unsigned short*) ((char*) &gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+				    (unsigned short*) recs[selected].x0);
 		}
 	} while (main_RunFrameLoop((void*) d2_RunOwnBeweiseSichtenDialog, 0x657c7) != 0);
 	d2_DestroyForm(dlg);

@@ -32,6 +32,12 @@ void __cdecl d2_DestroyForm(int);
 #define FIRE_SUCCESS_SLOT 0x14ab2fc
 #endif
 
+#if defined(REBREW_GOLD)
+#define FIRE_CONFIRM_ACTION 0
+#else
+#define FIRE_CONFIRM_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x005c3cc0 */
 /* ADDRESS: GOLDDE 0x005a6100 */
 void __cdecl d2_RunFireExtinguishDialog(char* e)
@@ -68,7 +74,7 @@ void __cdecl d2_RunFireExtinguishDialog(char* e)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == FIRE_CONFIRM_ACTION) {
 			if (d2_CurrentElementId == h1) {
 				p = 0.2f;
 			} else if (d2_CurrentElementId == h2) {

@@ -31,7 +31,15 @@ void __cdecl fcn_00575460(char*);
 void __cdecl he_StartMissionCheck(char*);
 void __cdecl he_RunMissionCheck(char*);
 void __cdecl he_FreeActionHandlerThunk(char*);
-void __cdecl d2_RunGraveyardDialog(char*);
+
+/* 1-byte ret no-op handler (ICF-folded per edition) pushed at +0x1a8. */
+#if defined(REBREW_GOLD)
+#define HE_NOOP_RUN_HANDLER ((handler) 0x00541cb0)
+#elif defined(REBREW_GOLDDE)
+#define HE_NOOP_RUN_HANDLER ((handler) 0x00413700)
+#else
+#define HE_NOOP_RUN_HANDLER ((handler) 0x00575700)
+#endif
 
 /* ADDRESS: GOLDDE 0x0055b660 */
 int __cdecl he_RegisterCoreActionHandlers(void)
@@ -73,5 +81,5 @@ int __cdecl he_RegisterCoreActionHandlers(void)
 	if (he_RegisterHandler(0x4c, he_StartMissionCheck, he_RunMissionCheck) != 0) {
 		return 1;
 	}
-	return he_RegisterHandler(0x4d, he_FreeActionHandlerThunk, d2_RunGraveyardDialog) != 0;
+	return he_RegisterHandler(0x4d, he_FreeActionHandlerThunk, HE_NOOP_RUN_HANDLER) != 0;
 }

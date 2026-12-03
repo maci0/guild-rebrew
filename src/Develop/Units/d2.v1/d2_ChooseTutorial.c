@@ -68,8 +68,12 @@ int __cdecl d2_ChooseTutorial(void)
 			n = k = 0;
 			for (; k < 5; k++) {
 				index = ids[k];
+#if defined(REBREW_GOLD)
+				index *= 0x2ec;
+#else
 				index = index * 0x40 - index;
 				index = index * 0xc;
+#endif
 				if (*&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
 					d2_SetElementEnabled((char*) result, 1);
 					break;
@@ -90,8 +94,12 @@ int __cdecl d2_ChooseTutorial(void)
 					n = 0;
 					for (k = 0; k < 5; k++) {
 						index = ids[k];
+#if defined(REBREW_GOLD)
+						index *= 0x2ec;
+#else
 						index = index * 0x40 - index;
 						index = index * 0xc;
+#endif
 						if (*&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
 							n++;
 							g_6a81dc[k] = 1;

@@ -203,7 +203,7 @@ typedef struct {
 #define ADDR_7746C4 0x71da90
 #define ADDR_868050 0xe36800
 #define ADDR_774970 0xfbb61c
-#define ADDR_10161BC 0x942494
+#define ADDR_10161BC 0xfbb61c
 #else
 #define ADDR_772514 0x772514
 #define ADDR_772500 0x772500

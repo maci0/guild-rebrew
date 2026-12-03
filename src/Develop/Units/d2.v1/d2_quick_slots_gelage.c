@@ -29,6 +29,12 @@ typedef struct
 } Player;
 
 #include "Develop/Units/d2.v1/d2_win.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x3a0];
+	char pad3a8[0x3c4 - 0x3a0];
+} D2_WIN;
+#endif
 
 
 

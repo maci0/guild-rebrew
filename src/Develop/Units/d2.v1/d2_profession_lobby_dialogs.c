@@ -57,6 +57,24 @@ char* __cdecl d3_GetSceneEntry(int);
 int __cdecl sprintf(char*, const char*, ...);
 void __cdecl d2_UpdateWindowScroll(int);
 
+#if defined(REBREW_GOLD)
+#define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_04c)
+#define D2_PROF_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].flags_1c0)
+#define D2_PROF_CTL_NAME(h) ((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(h)] + 0xbc)
+#define D2_PROF_CTL_V1CC(h) (*(int*)((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(h)] + 0x1bc))
+#define D2_CHAT_WIN_LIMIT(id) (*(int*)((char*)&((GuiWin*)d2_Windows)[(id)] + 0x244))
+#define D2_CHAT_WIN_SCROLL(id) (*(int*)((char*)&((GuiWin*)d2_Windows)[(id)] + 0x248))
+#define D2_CHAT_WIN_HEIGHT(id) (((GuiWin*)d2_Windows)[(id)].height)
+#else
+#define D2_PROF_CTL_V05C(h) (*&((D2_CONTROL_TL*)d2_Controls)[(h)].value_05c)
+#define D2_PROF_CTL_FLAGS1D0(h) (*&((D2_CONTROL_TL*)d2_Controls)[(h)].flags_1d0)
+#define D2_PROF_CTL_NAME(h) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(h)] + 0xcc)
+#define D2_PROF_CTL_V1CC(h) (*&((D2_CONTROL_TL*)d2_Controls)[(h)].value_1cc)
+#define D2_CHAT_WIN_LIMIT(id) (*(int*) &((D2_WIN*)d2_Windows)[(id)].pad3c[0x218])
+#define D2_CHAT_WIN_SCROLL(id) (*(int*) &((D2_WIN*)d2_Windows)[(id)].pad3c[0x21c])
+#define D2_CHAT_WIN_HEIGHT(id) (((D2_WIN*)d2_Windows)[(id)].height)
+#endif
+
 /* ADDRESS: GOLDTL 0x00593ff0 */
 int __cdecl d2_ChooseProfession(int a1)
 {
@@ -93,15 +111,15 @@ int __cdecl d2_ChooseProfession(int a1)
 		t = types[i];
 		h = d2_AddElementToWindow(i % 3 * 96 + 100, (i / 3 + 1) * 80, t + 0x5a1, d2_CurrentWindowId);
 		btns[i] = h;
-		(*&((D2_CONTROL_TL*)d2_Controls)[h].value_05c) = 1;
-		(*&((D2_CONTROL_TL*)d2_Controls)[h].flags_1d0) = 3;
+		D2_PROF_CTL_V05C(h) = 1;
+		D2_PROF_CTL_FLAGS1D0(h) = 3;
 		s = g_14a5ad8[t];
-		d = ((char*)&((D2_CONTROL_TL*)d2_Controls)[h] + 0xcc);
+		d = D2_PROF_CTL_NAME(h);
 		do {
 			c = *s++;
 			*d++ = c;
 		} while (c != 0);
-		(*&((D2_CONTROL_TL*)d2_Controls)[h].value_1cc) = 0x56;
+		D2_PROF_CTL_V1CC(h) = 0x56;
 		d2_AddToRadioGroup(grp, h);
 	}
 	d2_DialogButtonAction = -1;
@@ -137,7 +155,7 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 	last = -1;
 	e = d2_GetCurrentTextLogRecord();
 	d2_SetForm(d2_NetLobbyForm, 5);
-	h = *(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x218];
+	h = D2_CHAT_WIN_LIMIT(d2_CurrentWindowId);
 	io_AppendText((char*) ((int) "$C"));
 	g_774a3c = 0;
 	while (e != 0) {
@@ -158,11 +176,11 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 		last = io_AppendText((char*) ((int) buf));
 		e = d2_NextTextLogRecord();
 	}
-	if (g_774a3c > g_774a38 && last >= 0 && h > ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].height) {
+	if (g_774a3c > g_774a38 && last >= 0 && h > D2_CHAT_WIN_HEIGHT(d2_CurrentWindowId)) {
 		g_774a38 = g_774a3c;
 		n = h + 0x18;
-		*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x218] = n;
-		*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = n - ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].height;
+		D2_CHAT_WIN_LIMIT(d2_CurrentWindowId) = n;
+		D2_CHAT_WIN_SCROLL(d2_CurrentWindowId) = n - D2_CHAT_WIN_HEIGHT(d2_CurrentWindowId);
 		d2_UpdateWindowScroll(d2_CurrentWindowId);
 	}
 }

@@ -39,10 +39,43 @@ extern char * d2_Controls; extern char d2_WindowElementIdView[]; extern float fl
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
 #define ADDR_9A9218 0xb48689
+#elif defined(REBREW_GOLD)
+#define ADDR_9A9214 0x925114
+#define ADDR_9A9218 0x925118
 #else
 #define ADDR_9A9214 0x9a9214
 #define ADDR_9A9218 0x9a9218
 #endif
+#if defined(REBREW_GOLD)
+#define CANNON_MAIN_FORM 0x62a3cc
+#define CANNON_WEATHER_FORM 0x62a3ac
+#define CANNON_AIM_FORM 0x62a38c
+#define CANNON_LABEL_14B5498 0x144a338
+#define CANNON_LABEL_14B549C 0x144a33c
+#define CANNON_LABEL_14B54A0 0x144a340
+#define CANNON_LABEL_14B54A4 0x144a344
+#define CANNON_LABEL_14B54A8 0x144a348
+#define CANNON_LABEL_14B54AC 0x144a34c
+#define CANNON_LABEL_14B54B0 0x144a350
+#define CANNON_LABEL_14B54B4 0x144a354
+#define CANNON_LABEL_14B54B8 0x144a358
+#define CANNON_LABEL_14B54BC 0x144a35c
+#else
+#define CANNON_MAIN_FORM 0x6a94e8
+#define CANNON_WEATHER_FORM 0x6a94c8
+#define CANNON_AIM_FORM 0x6a94a8
+#define CANNON_LABEL_14B5498 0x14b5498
+#define CANNON_LABEL_14B549C 0x14b549c
+#define CANNON_LABEL_14B54A0 0x14b54a0
+#define CANNON_LABEL_14B54A4 0x14b54a4
+#define CANNON_LABEL_14B54A8 0x14b54a8
+#define CANNON_LABEL_14B54AC 0x14b54ac
+#define CANNON_LABEL_14B54B0 0x14b54b0
+#define CANNON_LABEL_14B54B4 0x14b54b4
+#define CANNON_LABEL_14B54B8 0x14b54b8
+#define CANNON_LABEL_14B54BC 0x14b54bc
+#endif
+
 /* ADDRESS: GOLDTL 0x005893d0 */
 /* ADDRESS: GOLDDE 0x0056f090 */
 void __cdecl d2_CreateCannonControls(int w, int a1)
@@ -72,7 +105,7 @@ void __cdecl d2_CreateCannonControls(int w, int a1)
 	*(int*) (w + 0xd8) = d2_CreateElement(0,
 	    d2_ScreenHeight
 	    - (int) ((D2_BILD_GROESSE*)d2_FileObjTable)[id2].hoehe, id2);
-	*(int*) (w + 0xa4) = d2_LoadForm(0, 0, (char*) 0x6a94e8);
+	*(int*) (w + 0xa4) = d2_LoadForm(0, 0, (char*) CANNON_MAIN_FORM);
 	d2_CenterForm(*(int*) (w + 0xa4), 1);
 	d2_SetForm(*(int*) (w + 0xa4), 0);
 	d2_PositionControl(((D2_WIN*)d2_Windows)[d2_CurrentWindowId].left, v - 0x19,
@@ -88,14 +121,14 @@ void __cdecl d2_CreateCannonControls(int w, int a1)
 	*(int*) (w + 0xb0) = d2_AddWindowValueGauge(0x140, 0x14, 100, 0, 100, 0x7b, 0x82,
 	    *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(*(int*) (w + 0xb0), 0, 4, *(int*) ADDR_9A9214, 1);
-	d2_SetValueGaugeLabel(*(int*) (w + 0xb0), *(int*) 0x14b54a4);
-	d2_SetValueGaugeStepLabels(*(int*) (w + 0xb0), 5, *(int*) 0x14b54ac,
-	    *(int*) 0x14b54b0, *(int*) 0x14b54b4, *(int*) 0x14b54b8,
-	    *(int*) 0x14b54bc);
+	d2_SetValueGaugeLabel(*(int*) (w + 0xb0), *(int*) CANNON_LABEL_14B54A4);
+	d2_SetValueGaugeStepLabels(*(int*) (w + 0xb0), 5, *(int*) CANNON_LABEL_14B54AC,
+	    *(int*) CANNON_LABEL_14B54B0, *(int*) CANNON_LABEL_14B54B4, *(int*) CANNON_LABEL_14B54B8,
+	    *(int*) CANNON_LABEL_14B54BC);
 	*(int*) (w + 0xb4) = d2_AddWindowValueGauge(0x140, 0x32, 100, 0, 100, 0x7b, 0x82,
 	    *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(*(int*) (w + 0xb4), 0, 100, *(int*) ADDR_9A9218, 1);
-	d2_SetValueGaugeLabel(*(int*) (w + 0xb4), *(int*) 0x14b54a8);
+	d2_SetValueGaugeLabel(*(int*) (w + 0xb4), *(int*) CANNON_LABEL_14B54A8);
 	*(int*) (w + 0xc8) = d2_AddElementToWindow(0x14, 0x17, 0x7d3, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) (w + 0xc8)].value_05c) = 1;
 	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) (w + 0xc8)].flags_1d0) = 3;
@@ -105,7 +138,7 @@ void __cdecl d2_CreateCannonControls(int w, int a1)
 	*(int*) (w + 0xd0) = d2_AddElementToWindow(0x98, 0x17, 0x7d2, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) (w + 0xd0)].value_05c) = 1;
 	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) (w + 0xd0)].flags_1d0) = 3;
-	*(int*) (w + 0xc0) = d2_LoadForm(0, 0, (char*) 0x6a94c8);
+	*(int*) (w + 0xc0) = d2_LoadForm(0, 0, (char*) CANNON_WEATHER_FORM);
 	d2_CenterForm(*(int*) (w + 0xc0), 1);
 	d2_SetForm(*(int*) (w + 0xc0), 0);
 	d2_PositionControl(((D2_WIN*)d2_Windows)[d2_CurrentWindowId].left, half - 0x4b,
@@ -115,19 +148,19 @@ void __cdecl d2_CreateCannonControls(int w, int a1)
 	    *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(*(int*) (w + 0xa8), 0, 100,
 	    (gm_GetNormalizedWeatherStrength(1) * 100.0f));
-	d2_SetValueGaugeLabel(*(int*) (w + 0xa8), *(int*) 0x14b5498);
+	d2_SetValueGaugeLabel(*(int*) (w + 0xa8), *(int*) CANNON_LABEL_14B5498);
 	*(int*) (w + 0xac) = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2,
 	    *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(*(int*) (w + 0xac), 0, 100,
 	    (gm_GetNormalizedWeatherStrength(1) * 100.0f));
-	d2_SetValueGaugeLabel(*(int*) (w + 0xac), *(int*) 0x14b549c);
+	d2_SetValueGaugeLabel(*(int*) (w + 0xac), *(int*) CANNON_LABEL_14B549C);
 	*(int*) (w + 0xc4) = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2,
 	    *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(*(int*) (w + 0xc4), 0, 100,
 	    (*(float*) (a1 + *(int*) (w + 0xa0) * 4 + 8)
 		* 100.0f));
-	d2_SetValueGaugeLabel(*(int*) (w + 0xc4), *(int*) 0x14b54a0);
-	*(int*) (w + 0x74) = d2_LoadForm(0, 0, (char*) 0x6a94a8);
+	d2_SetValueGaugeLabel(*(int*) (w + 0xc4), *(int*) CANNON_LABEL_14B54A0);
+	*(int*) (w + 0x74) = d2_LoadForm(0, 0, (char*) CANNON_AIM_FORM);
 	d2_CenterForm(*(int*) (w + 0x74), 3);
 	d2_SetFormVisibility(*(int*) (w + 0x74), 0);
 	*(int*) (w + 0x70) = *&gm_GameTicks;

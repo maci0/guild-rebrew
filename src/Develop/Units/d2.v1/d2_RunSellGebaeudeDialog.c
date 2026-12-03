@@ -26,6 +26,17 @@ int __cdecl gm_CheckEntityStock(char*, int, char);
 void __cdecl cm_SendCopyEntityData(void*);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#define SELL_SET_VALUES d2_SetElementValue
+#define SELL_FORM 0x62ce8c
+#define SELL_REJECT_SLOT 0x144013c
+#else
+#define SELL_SET_VALUES d2_CreateGuiWindow
+#define SELL_FORM 0x6ac5d8
+#define SELL_REJECT_SLOT 0x14ab29c
+#endif
+
 /* ADDRESS: GOLDTL 0x005c35d0 */
 /* ADDRESS: GOLDDE 0x005a5a10 */
 void __cdecl d2_RunSellGebaeudeDialog(char* e)
@@ -38,10 +49,10 @@ void __cdecl d2_RunSellGebaeudeDialog(char* e)
 	void* dlg; int id;
 
 	id = *(int*) (e + 1); if (gm_CanBuildBuildingType(*(unsigned char*) e, gm_LocalPlayerSlot) != 1) {
-		d2_ShowModalMessageBox(*(int*) 0x14ab29c, 0);
+		d2_ShowModalMessageBox(*(int*) SELL_REJECT_SLOT, 0);
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, (char*) 0x6ac5d8);
+	dlg = d2_LoadForm(0, 0, (char*) SELL_FORM);
 	d2_CenterDialogWindows(dlg);
 	x = gm_CalculateGebaeudeValue(e, *(signed char*) (e + 0x5c));
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);
@@ -51,7 +62,7 @@ void __cdecl d2_RunSellGebaeudeDialog(char* e)
 	                                gm_ActiveTownIndex));
 	x = ((double) w * 10.0);
 	y = ((double) w * 0.5);
-	d2_CreateGuiWindow(ctl, y, x, w);
+	SELL_SET_VALUES(ctl, y, x, w);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {

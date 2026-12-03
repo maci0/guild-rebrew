@@ -13,6 +13,17 @@ char* __cdecl gm_EntityAccumulate(int entity);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl d2_EnterBuildingObjekt(char* text, int a2, int a3);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x4c];
+	int value_05c;
+	char pad50[0x1c0 - 0x50];
+	int flags_1d0;
+	char pad1c4[0x2e8 - 0x1c4];
+	void *associated_object;
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 extern char str_empty[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598930: addresses read from its body (D18) */
 #define ADDR_777CC0 0x720260
@@ -23,7 +34,7 @@ extern char str_empty[];
 #endif
 /* ADDRESS: GOLDTL 0x005b6130 */
 /* ADDRESS: GOLDDE 0x00598930 */
-void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, char* ownerName)
+void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
 {
     char label[512];
     int v1;
@@ -57,7 +68,7 @@ void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, char* ownerName)
             v3 = *(int*) (v4 * 4 + 0x777cdc);
             if (v3 != -1) {
                 d2_SetLabelText(v3, label);
-                if (ownerName != v2 &&
+                if ((char*) ownerName != v2 &&
                     *(int*) (v4 * 4 + ADDR_777CD0) == -1) {
                     v3 = d2_AddElementToWindow(0, v7, 5, d2_CurrentWindowId);
                     *(int*) (v4 * 4 + ADDR_777CD0) = v3;

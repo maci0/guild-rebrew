@@ -63,10 +63,10 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGauge(int, int, Row*);
 int __cdecl d2_ShowTxt(int, int, char*, int);
-int __cdecl d2_InitWorkerOverlaySlots(int, char*);
+void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateWorkerOverlaySlots(int, char*);
+void __cdecl d2_UpdateWorkerOverlaySlots(int, int);
 void __cdecl d2_TurnBookPagesForward(char*);
 void __cdecl d2_TurnBookPagesBack(char*);
 int __cdecl d2_RunBonusAmountDialog(void);
@@ -76,7 +76,7 @@ void __cdecl cm_SendLogAction(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_SendTraceEnd(int);
-void __cdecl d2_UpdateGauge(unsigned char*, Row*, int);
+void __cdecl d2_UpdateGauge(int, int, int);
 float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl gm_CollectBuildingObjectSlots(unsigned char*, int*);
@@ -122,7 +122,7 @@ void __cdecl d2_AddToRadioGroup(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x005b88b0 */
 /* ADDRESS: GOLDDE 0x0059b0b0 */
-void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
+void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
 {
 	int cnt;
 	int pg;
@@ -166,7 +166,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 	hC = -1;
 	hD = -1;
 
-	win = d2_OpenJournalBook(winCtx, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300, ADDR_6AC314,
+	win = d2_OpenJournalBook((unsigned int) winCtx, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300, ADDR_6AC314,
 	                          ADDR_6AC328);
 	d2_UpdatePagedPanel(win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, numA);
@@ -266,7 +266,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 	                 *(int*) 0x772514);
 	GUI(cnt).f6c = 1;
 	GUI(cnt).w = 0x64;
-	d2_InitWorkerOverlaySlots((int) win, building);
+	d2_InitWorkerOverlaySlots(win, building);
 	d2_SetOverlayAnimation(0, 0);
 
 	while (main_RunFrameLoop((void*) 0x5b88b0, 0x677c7)) {
@@ -275,7 +275,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 		}
 		d2_UpdatePagedPanel(win);
 		d2_HandleBookPageButton(win);
-		d2_UpdateWorkerOverlaySlots((int) win, building);
+		d2_UpdateWorkerOverlaySlots((int) win, (int) building);
 		if (*(unsigned char*) 0x14cf950 == 0xcd) {
 			d2_TurnBookPagesForward(win);
 		}
@@ -324,7 +324,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 					goto keep_gage;
 				}
 				gage.obj = (unsigned char*) p;
-				d2_UpdateGauge((unsigned char*) p, &gage, 0);
+				d2_UpdateGauge((int) p, (int) &gage, 0);
 				goto after_gage;
 			}
 		}

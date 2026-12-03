@@ -34,8 +34,9 @@ int __cdecl main_RunFrameLoop(void*, int);
  * the owning building or to the local player entity. */
 /* ADDRESS: GOLDTL 0x005c2580 */
 /* ADDRESS: GOLDDE 0x005a49c0 */
-void __cdecl d2_ShowRenovationDialog(char* e)
+void __cdecl d2_ShowRenovationDialog(unsigned char* eArg)
 {
+	char* e;
 	char msg[0xf8];
 	float x;
 	int p;
@@ -52,6 +53,8 @@ void __cdecl d2_ShowRenovationDialog(char* e)
 	int val;
 	int win;
 	int h;
+
+	e = (char*) eArg;
 
 	id = *(int*) (e + 1);
 	p = gm_CalculateGebaeudeValue(e, 100);

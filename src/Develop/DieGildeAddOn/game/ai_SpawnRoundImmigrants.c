@@ -64,6 +64,14 @@ int __cdecl gm_ReplenishPersonFunds();
         }                                                                    \
     }
 
+#if defined(REBREW_GOLDDE)
+#define IMM_WEIGHT_TBL 0x618d44
+#define IMM_SLOT_F0C   0x79cd4c
+#else
+#define IMM_WEIGHT_TBL 0x665e68
+#define IMM_SLOT_F0C   0x7f4cac
+#endif
+
 /* ADDRESS: GOLDTL 0x00547770 */
 /* ADDRESS: GOLDDE 0x0052dcd0 */
 void __cdecl ai_SpawnRoundImmigrants(void)
@@ -104,7 +112,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
     else if (wi <= 0)
         wi = 0;
     a = gm_GameTime / 4 + 1;
-    thr = (float)a / ((float)a + *(float *)(wi * 4 + 0x665e68));
+    thr = (float)a / ((float)a + *(float *)(wi * 4 + IMM_WEIGHT_TBL));
     gm_ReplenishPersonFunds();
     memset(cnt, 0, 0x84);
     memset(cnt2, 0, 0x84);
@@ -119,7 +127,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                 if ((w == 0xffff) || (w == *(u2*) gm_CityEntity)) {
                     cnt2[t]++;
                 } else if (t == 7) {
-                    if (*(u8 *)((u32)w * 0x21c + 0x7f4cac) == 0) {
+                    if (*(u8 *)((u32)w * 0x21c + IMM_SLOT_F0C) == 0) {
                         n7a++;
                     } else {
                         n7b++;

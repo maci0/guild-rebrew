@@ -22,7 +22,16 @@ int __cdecl d3_GetSceneEntry(int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#if defined(REBREW_GOLD)
+#define D2_CTRL_WIDTH(idx) (((D2_CONTROL_GOLD*) g_00f8f080)[(idx)].width)
+#define D2_CTRL_HEIGHT(idx) (((D2_CONTROL_GOLD*) g_00f8f080)[(idx)].height)
+#define D2_SHOW_TXT_CALL d2_ShowTxt
+#else
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
+#define D2_CTRL_WIDTH(idx) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[(idx)].width)
+#define D2_CTRL_HEIGHT(idx) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[(idx)].height)
+#define D2_SHOW_TXT_CALL d2_EqualizeWindowButtonWidths
+#endif
 int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x00593360 */
@@ -42,7 +51,7 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 		g_779c6c = *(int*) (rec + 0xc);
 	d2_SetForm(d2_NetLobbyForm, 3);
 	io_AppendText((char*) ((int) str_dollar_C));
-	i = *&((D2_CONTROL_TL*)d2_Controls)[d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)].width + 0xf;
+	i = D2_CTRL_WIDTH(d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)) + 0xf;
 	if (!g_779c70) {
 		v = txt_MaleTitleFirst;
 	} else {
@@ -50,16 +59,16 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 	}
 	sprintf(buf, "%s %s %s", v, g_779c72, g_779c82);
 	x = 10;
-	y = *&((D2_CONTROL_TL*)d2_Controls)[d2_EqualizeWindowButtonWidths(i, x, buf, d2_CurrentWindowId)].height + 2;
+	y = D2_CTRL_HEIGHT(D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId)) + 2;
 	x = x + y;
 	if (g_779c70 == 1)
 		v = g_14a595c[g_779c6b];
 	else
 		v = g_14a57e0[g_779c6b];
 	sprintf(buf, "%s: %s", g_14b5d40, v);
-	d2_EqualizeWindowButtonWidths(i, x, buf, d2_CurrentWindowId);
+	D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId);
 	v = g_14a6538[g_779c71];
 	sprintf(buf, "%s: %s", g_14b5d44, v);
 	y = x + y;
-	d2_EqualizeWindowButtonWidths(i, y, buf, d2_CurrentWindowId);
+	D2_SHOW_TXT_CALL(i, y, buf, d2_CurrentWindowId);
 }

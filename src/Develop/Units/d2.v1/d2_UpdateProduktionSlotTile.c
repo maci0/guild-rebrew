@@ -48,7 +48,9 @@ void __cdecl d2_SetElementFont(int, int);
 void __cdecl d2_DestroyElement(int);
 void __cdecl d2_CloseWindow(int);
 void __cdecl d2_SetLabelText(int, char*);
+#ifndef REBREW_GOLD
 int __cdecl d2_ShowTxt(int, int, char*, int);
+#endif
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 void __cdecl d2_FormatCurrencyString(int, unsigned char, char*);
 void* __cdecl he_StartHandlungSearch(int, int, int, int, int);
@@ -58,12 +60,59 @@ void __cdecl d2_SetElementValue(int, ...);
 void __cdecl d2_PositionControl(int, int, int);
 int __cdecl sprintf(char*, const char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+void __cdecl d2_AssignElementFont(int, int);
+void __cdecl d2_MoveElement(int, int, int);
+void __cdecl d2_DestroyGuiElement(int);
+#define D2_WIN_TYPE GuiWin
+#define D2_WIN_LEFT(w) ((w)->x)
+#define D2_WIN_TOP(w) ((w)->y)
+#define D2_FORM_PAGE_IDX(d, f) ((d) * 171 + (f))
+#define D2_WIN_SLOT_ID(obj) (*(int*) (d2_Windows + (obj) * 0x3c4 + 0x26c))
+#define D2_ADD_VALUE_GAUGE d2_AddWindowSlider
+#define D2_SET_ELEM_FONT d2_AssignElementFont
+#define D2_POS_CONTROL d2_MoveElement
+#define D2_DESTROY_ELEM d2_DestroyGuiElement
+#define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_04c)
+#define D2_CTL_WIDTH(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].width)
+#define D2_CTL_FONT(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].font)
+#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].unk_060[0])
+#define D2_CTL_V060(i) (*(int*) &((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].unk_050[0])
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1e4.real)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1e4.bits)
+#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].flags_1c0)
+#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1cc)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1d0)
+#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_GOLD*) g_00f8f080)[(i)] + 0xbc)
+#else
+#define D2_WIN_TYPE D2_WIN
+#define D2_WIN_LEFT(w) ((w)->left)
+#define D2_WIN_TOP(w) ((w)->top)
+#define D2_FORM_PAGE_IDX(d, f) ((d) * 175 + (f))
+#define D2_WIN_SLOT_ID(obj) (*(int*) (d2_Windows + (obj) * 0x3cc + 0x27c))
+#define D2_ADD_VALUE_GAUGE d2_AddWindowValueGauge
+#define D2_SET_ELEM_FONT d2_SetElementFont
+#define D2_POS_CONTROL d2_PositionControl
+#define D2_DESTROY_ELEM d2_DestroyElement
+#define D2_CTL_V05C(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_05c)
+#define D2_CTL_WIDTH(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].width)
+#define D2_CTL_FONT(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].font)
+#define D2_CTL_V070(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_070)
+#define D2_CTL_V060(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_060)
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.real)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1f4.bits)
+#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].flags_1d0)
+#define D2_CTL_V1DC(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1dc)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1e0)
+#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)] + 0xcc)
+#endif
 /* ADDRESS: GOLDTL 0x00596d70 */
 /* ADDRESS: GOLDDE 0x0057c830 */
 void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, int makeIcon,
                           unsigned int flags, unsigned char* p)
 {
-	D2_WIN* w;
+	D2_WIN_TYPE* w;
 	char text[0x20];
 	char* obj;
 	double f;
@@ -71,10 +120,10 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 	int n;
 
 	d2_SetForm(dialog, form);
-	w = &((D2_WIN*) d2_Windows)[d2_FormPageWindows[dialog * 175 + form]];
+	w = &((D2_WIN_TYPE*) d2_Windows)[d2_FormPageWindows[D2_FORM_PAGE_IDX(dialog, form)]];
 	if (r->id != 0) {
 		if (r->title == -1) {
-			r->title = d2_AddWindowValueGauge(r->x + 6, r->y, 0x30, 0, 100, 0x6a, 0x3d, d2_CurrentWindowId);
+			r->title = D2_ADD_VALUE_GAUGE(r->x + 6, r->y, 0x30, 0, 100, 0x6a, 0x3d, d2_CurrentWindowId);
 		}
 		if (r->icon == -1) {
 			if (makeIcon) {
@@ -83,10 +132,10 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 					v = 0xca;
 				}
 				r->icon = d2_AddWindowField(r->x + 0xf, r->y + 6, r->id + 0xdf, v, d2_CurrentWindowId);
-				d2_SetElementFont(r->icon, 0x54);
+				D2_SET_ELEM_FONT(r->icon, 0x54);
 			} else {
 				r->icon = d2_AddElementToWindow(r->x + 0xf, r->y + 6, r->id + 0xdf, d2_CurrentWindowId);
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_05c = 1;
+				D2_CTL_V05C(r->icon) = 1;
 			}
 		}
 		if (r->icon2 == -1) {
@@ -110,9 +159,9 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			} else {
 				d2_SetLabelText(r->text1, text);
 			}
-			((D2_CONTROL_TL*) (d2_Controls))[r->text1].width = 0x2d;
-			((D2_CONTROL_TL*) (d2_Controls))[r->text1].font = 0x54;
-			((D2_CONTROL_TL*) (d2_Controls))[r->text1].value_070 = 1;
+			D2_CTL_WIDTH(r->text1) = 0x2d;
+			D2_CTL_FONT(r->text1) = 0x54;
+			D2_CTL_V070(r->text1) = 1;
 		}
 		if (flags & 1) {
 			if (*p == 0x47) {
@@ -126,9 +175,9 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			} else {
 				d2_SetLabelText(r->text2, text);
 			}
-			((D2_CONTROL_TL*) (d2_Controls))[r->text2].width = 0x2d;
-			((D2_CONTROL_TL*) (d2_Controls))[r->text2].font = 0x54;
-			((D2_CONTROL_TL*) (d2_Controls))[r->text2].value_070 = 1;
+			D2_CTL_WIDTH(r->text2) = 0x2d;
+			D2_CTL_FONT(r->text2) = 0x54;
+			D2_CTL_V070(r->text2) = 1;
 		}
 		obj = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (p + 1));
 		while (obj != 0) {
@@ -148,14 +197,14 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 		}
 		if (obj != 0 && (*(int*) (obj + 0x14) != 0 || *(int*) (obj + 0x18) != 0)) {
 			if (*obj == 4) {
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_1f4.real =
+				D2_CTL_V1F4_REAL(r->icon) =
 					1.0 - *(float*) (obj + 0xb4) / *(float*) (obj + 0xb8);
 			} else if (*obj == 3) {
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_1f4.real =
+				D2_CTL_V1F4_REAL(r->icon) =
 					1.0 - *(int*) (obj + 0xb0) / *(float*) (obj + 0xb4);
 			}
 		} else if (r->icon != -1) {
-			((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_1f4.bits = 0;
+			D2_CTL_V1F4_BITS(r->icon) = 0;
 		}
 		if (makeIcon) {
 			v = d2_GetControlValue(r->icon);
@@ -169,9 +218,9 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			n = n < 0 ? 0 : n;
 			d2_SetElementValue(r->icon, 0, n, v);
 			if (r->f30) {
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_060 = 0;
+				D2_CTL_V060(r->icon) = 0;
 			} else {
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_060 = 1;
+				D2_CTL_V060(r->icon) = 1;
 			}
 			v = d2_GetControlValue(r->icon);
 			if (v < 0) {
@@ -180,56 +229,56 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			d2_SetElementValue(r->title, 0, r->f34, r->f30 - v, r->f2c);
 		} else {
 			if (r->f30) {
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_060 = 0;
+				D2_CTL_V060(r->icon) = 0;
 			} else {
-				((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_060 = 1;
+				D2_CTL_V060(r->icon) = 1;
 			}
 			d2_SetElementValue(r->title, 0, r->f34, r->f30, r->f2c);
 		}
-		((D2_CONTROL_TL*) (d2_Controls))[r->icon].flags_1d0 = 0x22;
-		((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_1dc = 4;
-		((D2_CONTROL_TL*) (d2_Controls))[r->icon].value_1e0 = 0;
-		sprintf((char*) &((D2_CONTROL_TL*) d2_Controls)[r->icon] + 0xcc, "%s~ %li %s",
+		D2_CTL_FLAGS1D0(r->icon) = 0x22;
+		D2_CTL_V1DC(r->icon) = 4;
+		D2_CTL_V1E0(r->icon) = 0;
+		sprintf(D2_CTL_NAME(r->icon), "%s~ %li %s",
 				((unsigned int*) d2_ObjektNameTable)[r->id * 2], r->f30, g_14b52c0);
 		if (r->icon >= 0) {
-			d2_PositionControl(w->left + r->x + 0xf, w->top + r->y + 6, r->icon);
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);
 		}
 		if (r->icon2 >= 0) {
-			d2_PositionControl(w->left + r->x + 0xf, w->top + r->y + 0x3a, r->icon2);
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 0x3a, r->icon2);
 		}
 		if (r->text1 >= 0) {
-			d2_PositionControl(w->left + r->x + 0x12, w->top + r->y + 0x3f, r->text1);
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x3f, r->text1);
 		}
 		if (r->text2 >= 0) {
-			d2_PositionControl(w->left + r->x + 0x12, w->top + r->y + 0x49, r->text2);
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0x12, D2_WIN_TOP(w) + r->y + 0x49, r->text2);
 		}
 		if (r->title >= 0) {
-			d2_PositionControl(w->left + r->x + 6, w->top + r->y, r->title);
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 6, D2_WIN_TOP(w) + r->y, r->title);
 		}
 		if (r->obj >= 0) {
-			d2_PositionControl(w->left + r->x + 0xf, w->top + r->y + 6,
-					*(int*) (d2_Windows + r->obj * 0x3cc + 0x27c));
+			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6,
+					D2_WIN_SLOT_ID(r->obj));
 		}
 		return;
 	}
 	if (r->icon != -1) {
-		d2_DestroyElement(r->icon);
+		D2_DESTROY_ELEM(r->icon);
 		r->icon = -1;
 	}
 	if (r->icon2 != -1) {
-		d2_DestroyElement(r->icon2);
+		D2_DESTROY_ELEM(r->icon2);
 		r->icon2 = -1;
 	}
 	if (r->text1 != -1) {
-		d2_DestroyElement(r->text1);
+		D2_DESTROY_ELEM(r->text1);
 		r->text1 = -1;
 	}
 	if (r->text2 != -1) {
-		d2_DestroyElement(r->text2);
+		D2_DESTROY_ELEM(r->text2);
 		r->text2 = -1;
 	}
 	if (r->title != -1) {
-		d2_DestroyElement(r->title);
+		D2_DESTROY_ELEM(r->title);
 		r->title = -1;
 	}
 	if (r->obj != -1) {

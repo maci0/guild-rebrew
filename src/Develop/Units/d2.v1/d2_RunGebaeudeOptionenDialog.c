@@ -106,14 +106,14 @@ void __cdecl cm_RequestSetWohnsitz(int a, int b);
 void __cdecl gm_BuyBuilding(int a, int b, int c, int d, int e);
 int __cdecl gm_AccumulateTyped2(char* a);
 void __cdecl d2_RunTechTreeDialog(int a, int b);
-void __cdecl d2_ShowSellGebaeudeDialog(int a);
-void __cdecl d2_ShowRenovationDialog(int a);
+void __cdecl d2_ShowSellGebaeudeDialog(char* a);
+void __cdecl d2_ShowRenovationDialog(unsigned char* a);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d2_RunRoomUpgradeDialog(int a);
-void __cdecl d2_RunBuildingUpgradeDialog(int a);
-void __cdecl d2_RunSellGebaeudeDialog(int a);
+void __cdecl d2_RunRoomUpgradeDialog(unsigned char* a);
+void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* a);
+void __cdecl d2_RunSellGebaeudeDialog(char* a);
 void __cdecl d2_ShowTechTreeEffects(int a);
-void __cdecl d2_RunFireExtinguishDialog(int a);
+void __cdecl d2_RunFireExtinguishDialog(char* a);
 int __cdecl main_RunFrameLoop(void* fn, int message);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a6350: addresses read from its body (D18) */
@@ -334,17 +334,17 @@ after_build:
 		}
 		if (d2_CurrentElementId == v.h1c && gm_ClientModeFlags >= 0) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_ShowSellGebaeudeDialog((int) ent);
+			d2_ShowSellGebaeudeDialog(ent);
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h3c && gm_ClientModeFlags >= 0) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_ShowRenovationDialog((int) ent);
+			d2_ShowRenovationDialog((unsigned char*) ent);
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h20 && gm_ClientModeFlags >= 0) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_RunSellGebaeudeDialog((int) ent);
+			d2_RunSellGebaeudeDialog(ent);
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h44 && gm_ClientModeFlags >= 0) {
@@ -354,7 +354,7 @@ after_build:
 		}
 		if (d2_CurrentElementId == v.h28 && gm_ClientModeFlags >= 0) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_RunRoomUpgradeDialog((int) ent);
+			d2_RunRoomUpgradeDialog((unsigned char*) ent);
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h4c) {
@@ -368,7 +368,7 @@ after_build:
 		}
 		if (d2_CurrentElementId == v.h18 && gm_ClientModeFlags >= 0) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_RunBuildingUpgradeDialog((int) ent);
+			d2_RunBuildingUpgradeDialog((unsigned char*) ent);
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h30 && gm_ClientModeFlags >= 0) {
@@ -456,7 +456,7 @@ after_build:
 		}
 		if (d2_CurrentElementId == v.h58) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_RunFireExtinguishDialog((int) ent);
+			d2_RunFireExtinguishDialog(ent);
 			goto tail_on;
 		}
 		goto loop_test;

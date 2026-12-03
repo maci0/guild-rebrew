@@ -47,6 +47,14 @@ Node* __cdecl he_StartHandlungSearch(int, int, int);
 extern unsigned char g_slot_table[2];
 
 
+#if defined(REBREW_GOLD)
+#define DYNASTY_TABLE 0x770b80
+#define DYNASTY_TABLE_END 0x7d5f80
+#else
+#define DYNASTY_TABLE g_slot_table
+#define DYNASTY_TABLE_END g_entity_base
+#endif
+
 /* ADDRESS: GOLDTL 0x005cb440 */
 /* ADDRESS: GOLDDE 0x005aced0 */
 int __cdecl d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filterKind)
@@ -59,7 +67,7 @@ int __cdecl d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, i
 
 	n = 0;
 	if (capacity == 0) {
-		for (e = (Ent*) g_slot_table; (int) e < (int) g_entity_base;
+		for (e = (Ent*) DYNASTY_TABLE; (int) e < (int) DYNASTY_TABLE_END;
 		     e = (Ent*) ((char*) e + 0x21c)) {
 			if (e == subject) {
 				continue;
@@ -95,8 +103,8 @@ matched1:
 	}
 	memset(rows, 0, capacity * 0x38);
 	o = rows;
-	e = (Ent*) g_slot_table;
-	while ((int) e < (int) g_entity_base && (unsigned int) n < (unsigned int) capacity) {
+	e = (Ent*) DYNASTY_TABLE;
+	while ((int) e < (int) DYNASTY_TABLE_END && (unsigned int) n < (unsigned int) capacity) {
 		if (e == subject) {
 			goto next;
 		}

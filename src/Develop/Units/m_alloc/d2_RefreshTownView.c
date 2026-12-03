@@ -69,7 +69,7 @@ void __cdecl d2_UpdateBuildingGroundplan(int);
 char* __cdecl d2_SelectFont(int);
 void __cdecl gm_PackGameTime(int*, char*);
 int __cdecl main_GetLanguage(void);
-int __cdecl gm_GetSeasonFromDate(char*, int);
+int __cdecl gm_GetSeasonFromDate(char*);
 void __cdecl d2_DrawDefaultFontText(int, int, int, char*, int);
 void* __cdecl d2_GetResourceData(int);
 int __cdecl d2_DrawSpriteFromSet(int, int, int, void*, int);
@@ -272,18 +272,14 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {
 		sprintf(fr.text, (char*) 0x6a2e5c,
-			*(int*) (0x14a5450
-				 + gm_GetSeasonFromDate((char*) &fr.pos,
-						*(short*) ((char*) &fr.pos + 2))
-					 * 4));
+			*(int*) (0x14a5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
+			*(short*) ((char*) &fr.pos + 2));
 		d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
 			     0x17, d2_ScreenSurface, fr.text, 0);
 	} else {
 		sprintf(fr.text, (char*) 0x6a2e5c,
-			*(int*) (0x14a5450
-				 + gm_GetSeasonFromDate((char*) &fr.pos,
-						*(short*) ((char*) &fr.pos + 2))
-					 * 4));
+			*(int*) (0x14a5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
+			*(short*) ((char*) &fr.pos + 2));
 		d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
 			     0x17, d2_ScreenSurface, fr.text, 0);
 	}
@@ -397,7 +393,7 @@ hidden:
 		if (val != 0) {
 			fr.tmp = gm_AmountToUnits(val, si);
 			io_FormatTextBuffer(fr.text, 0x6a2e48,
-				     (int) (double) fr.tmp, si);
+				     (int) (float) fr.tmp, si);
 			d2_SetLabelText(g_6a25a4, fr.text);
 		} else {
 			d2_SetLabelText(g_6a25a4,
@@ -427,8 +423,8 @@ hidden:
 		val = g_774720;
 	} else {
 		d2_SetSlotVisibility(g_6a25fc, 0);
-		g_774720 = 0;
 		val = 0;
+		g_774720 = val;
 	}
 	if (d2_DialogButtonAction != -1 && d2_CurrentElementId == g_6a25fc) {
 		val = (val == 0);

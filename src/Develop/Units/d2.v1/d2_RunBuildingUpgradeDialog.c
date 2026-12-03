@@ -41,6 +41,9 @@ extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifdef REBREW_GOLD
+extern int gm_AllEntitiesControllable;
+#endif
 extern pos14_7f4c00 gm_GameTime;
 
 extern double g_664e60;

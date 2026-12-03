@@ -48,11 +48,20 @@ void __cdecl ReportClientMessage(char* a);
 void __cdecl d2_ClearRadioGroup(int a);
 void __cdecl d2_DestroyForm(int a);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x28];
+	int value_038;
+	int value_03c;
+	char pad30[0x2ec - 0x30];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 extern int d2_RadioGroupItems[1];
 extern char gm_EntityIdField[];
 /* ADDRESS: GOLDTL 0x005c5310 */
 /* ADDRESS: GOLDDE 0x005a7590 */
-void __cdecl ob_HandleBepflanzung(int gebaeude)
+void __cdecl ob_HandleBepflanzung(char* gebaeude)
 {
 	int v1;
 

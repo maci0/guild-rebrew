@@ -67,6 +67,28 @@ struct Tile {
 };
 
 #pragma optimize("y", off)
+#if defined(REBREW_GOLDDE)
+#define MESH_STR_67A694 ((const char*) 0x625274)
+#define MESH_STR_67A680 ((const char*) 0x625260)
+#define MESH_STR_67A668 ((const char*) 0x625248)
+#define MESH_STR_67A654 ((const char*) 0x625234)
+#define MESH_STR_67A638 ((const char*) 0x625218)
+#define MESH_STR_67A624 ((const char*) 0x625204)
+#define MESH_STR_67A60C ((const char*) 0x6251ec)
+#define MESH_STR_67A5F8 ((const char*) 0x6251d8)
+#define MESH_STR_67A5E0 ((const char*) 0x6251c0)
+#else
+#define MESH_STR_67A694 ((const char*) 0x67a694)
+#define MESH_STR_67A680 ((const char*) 0x67a680)
+#define MESH_STR_67A668 ((const char*) 0x67a668)
+#define MESH_STR_67A654 ((const char*) 0x67a654)
+#define MESH_STR_67A638 ((const char*) 0x67a638)
+#define MESH_STR_67A624 ((const char*) 0x67a624)
+#define MESH_STR_67A60C ((const char*) 0x67a60c)
+#define MESH_STR_67A5F8 ((const char*) 0x67a5f8)
+#define MESH_STR_67A5E0 ((const char*) 0x67a5e0)
+#endif
+
 /* ADDRESS: GOLDTL 0x0043c640 */
 /* ADDRESS: GOLDDE 0x00435210 */
 void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
@@ -112,10 +134,10 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 		}
 	}
 
-	map = m_alloc(t->H * t->H, (const char*) 0x67a694);
-	cand = m_alloc(t->H * t->H, (const char*) 0x67a680);
-	bestmap = m_alloc(t->H * t->H, (const char*) 0x67a668);
-	idx = m_alloc((t->H + 1) * (t->H + 1) * 4, (const char*) 0x67a654);
+	map = m_alloc(t->H * t->H, MESH_STR_67A694);
+	cand = m_alloc(t->H * t->H, MESH_STR_67A680);
+	bestmap = m_alloc(t->H * t->H, MESH_STR_67A668);
+	idx = m_alloc((t->H + 1) * (t->H + 1) * 4, MESH_STR_67A654);
 
 	for (y = 0; y < MATERIALS; y++) {
 		y1 = y + 1;
@@ -378,9 +400,9 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 						}
 					}
 					r->n20 = n;
-					r->p04 = m_alloc(n * 4, (const char*) 0x67a638);
+					r->p04 = m_alloc(n * 4, MESH_STR_67A638);
 					r->n2c = count1 * 2;
-					r->p0c = m_alloc(r->n2c * 6, (const char*) 0x67a624);
+					r->p0c = m_alloc(r->n2c * 6, MESH_STR_67A624);
 					out = r->p0c;
 					limitX2 = x == 7 ? t->H - 4 : t->H;
 					limitY2 = y == 7 ? t->H - 4 : t->H;
@@ -541,10 +563,10 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 						}
 					}
 					r->n24 = nn;
-					r->p08 = m_alloc(nn * 4, (const char*) 0x67a60c);
+					r->p08 = m_alloc(nn * 4, MESH_STR_67A60C);
 					r->n30 = count2 * 2;
-					r->p10 = m_alloc(r->n30 * 6, (const char*) 0x67a5f8);
-					r->p00 = m_alloc(r->n30 * 4, (const char*) 0x67a5e0);
+					r->p10 = m_alloc(r->n30 * 6, MESH_STR_67A5F8);
+					r->p00 = m_alloc(r->n30 * 4, MESH_STR_67A5E0);
 					p00 = r->p00;
 					out = r->p10;
 					limitX2 = x == 7 ? t->H - 4 : t->H;

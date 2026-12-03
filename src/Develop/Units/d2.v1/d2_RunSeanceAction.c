@@ -48,6 +48,12 @@ void __cdecl d2_RunSeanceItemsDialog(char*, char*);
 void __cdecl d2_RunSeanceTreasureDialog(char*, char*);
 void __cdecl d2_ShowModalMessageBox(int, int);
 
+#if defined(REBREW_GOLD)
+#define SEANCE_SLOT_PREDICATE 0x4ef740
+#else
+#define SEANCE_SLOT_PREDICATE 0x4f1820
+#endif
+
 /* ADDRESS: GOLDTL 0x0058ee70 */
 /* ADDRESS: GOLDDE 0x00574b30 */
 void __cdecl d2_RunSeanceAction(char* e)
@@ -59,7 +65,7 @@ void __cdecl d2_RunSeanceAction(char* e)
 	int r;
 	unsigned char v;
 
-	rec = FindSlotEntryFiltered((int) (g_slot_table + gm_LocalPlayerSlot * 0x21c), e, 0, (void*) 0x4f1820, 0xff);
+	rec = FindSlotEntryFiltered((int) (g_slot_table + gm_LocalPlayerSlot * 0x21c), e, 0, (void*) SEANCE_SLOT_PREDICATE, 0xff);
 	if (rec != 0) {
 		dlg.rec_id = *(int*) rec;
 		dlg.rec = (char*) rec;

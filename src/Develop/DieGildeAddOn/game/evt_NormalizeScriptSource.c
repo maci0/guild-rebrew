@@ -51,7 +51,7 @@ int __cdecl evt_NormalizeScriptSource(char* src, char* dst, int* lines)
 				run++;
 			}
 			if (lines != 0 && run > 1) {
-				memcpy(dst + i + 1, dst + i + run, strlen(dst + i + run) + 1);
+				memmove(dst + i + 1, dst + i + run, strlen(dst + i + run) + 1);
 				for (j = 0; j < n; j++) {
 					k = lines[j];
 					if (k >= i) {

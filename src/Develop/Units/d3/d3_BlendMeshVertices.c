@@ -29,8 +29,13 @@
  * runs before the argument pop, so it is [esp+0x68] there); `first` holds it.
  */
 
+#if defined(REBREW_GOLDDE)
+#define F_STEP_BIAS (*(float*) 0x61599c)
+#define F_STEP_K    (*(float*) 0x615b78)
+#else
 #define F_STEP_BIAS (*(float*) 0x662a7c)
 #define F_STEP_K    (*(float*) 0x662c78)
+#endif
 
 #define LAYER_BASE   0x32c
 #define LAYER_STRIDE 0x7c

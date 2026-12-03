@@ -54,10 +54,43 @@ int __cdecl d2_RunChoosePlayerDialog(int, int);
 char* __cdecl itoa(int, char*, int);
 
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+int __cdecl d2_ApplyElementEnabled(int, int);
+void __cdecl d2_FreeWindowSlot(int);
+#define D2_CENTER_DIALOG_WINDOWS d2_CenterTopLevelWindows
+#define D2_SET_SLOT_VISIBILITY d2_ApplyElementEnabled
+#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_WIN_WIDTH_VIEW(id) (*(short*) ((id) * 0x3c4 + (int) d2_WindowMetricsView))
+#define D2_CTL_PTR(idx) ((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(idx)])
+#define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].resource_id)
+#define D2_CTL_V038(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].value_028)
+#define D2_CTL_V03C(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].value_02c)
+#define D2_CTL_DISABLED(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].hidden)
+#define D2_CTL_V058(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].value_048)
+#define D2_CTL_V060(idx) (*(int*)&((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].unk_050[0])
+#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].flags_1c0)
+#else
+#define D2_CENTER_DIALOG_WINDOWS d2_CenterDialogWindows
+#define D2_SET_SLOT_VISIBILITY d2_SetSlotVisibility
+#define D2_DESTROY_FORM d2_DestroyForm
+#define D2_WIN_WIDTH_VIEW(id) (*(int*) ((id) * 0x3cc + (int) d2_WindowMetricsView))
+#define D2_CTL_PTR(idx) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(idx)])
+#define D2_CTL_V008(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_008)
+#define D2_CTL_V038(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_038)
+#define D2_CTL_V03C(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_03c)
+#define D2_CTL_DISABLED(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].disabled)
+#define D2_CTL_V058(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_058)
+#define D2_CTL_V060(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].value_060)
+#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_TL*)d2_Controls)[(idx)].flags_1d0)
+#endif
+
 /* Player name editor: loads the stored name, religion, sex and crest, lays out
  * the eight crest buttons and runs the modal edit loop until the dialog
  * closes, then writes the selected name back to the ini file. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5793a0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_9BAA76 0x936476
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5793a0: addresses read from its body (D18) */
 #define ADDR_9BAA76 0x962636
 #else
 #define ADDR_9BAA76 0x9baa76
@@ -100,7 +133,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	g_7e23e8 = GetPrivateProfileIntA("Network", "Geschlecht", 0, g_7e22c0);
 	g_7e23e9 = GetPrivateProfileIntA("Network", "Glauben", 0, g_7e22c0);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
-	d2_CenterDialogWindows(h);
+	D2_CENTER_DIALOG_WINDOWS(h);
 	txt_GetCitySelectInfo((char*) ADDR_9BAA76, text);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1acf), text);
@@ -119,15 +152,15 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	faith1 = out[1];
 	d2_SetForm(h, 5);
 	io_AppendText((char*) (0x1adb));
-	cols = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x20) / 0x30;
+	cols = (D2_WIN_WIDTH_VIEW(d2_CurrentWindowId) - 0x20) / 0x30;
 	group = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
 		ids[i] = d2_AddElementToWindow((i % cols) * 0x30 + 0x50, (i / cols) * 0x30 + 0x20, i + 0x59a, d2_CurrentWindowId);
-		((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_058 = 1;
-		((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_038 = 0;
-		((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_03c = 0;
-		((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_060 = 1;
-		((D2_CONTROL_TL*)d2_Controls)[ids[i]].flags_1d0 = 3;
+		D2_CTL_V058(ids[i]) = 1;
+		D2_CTL_V038(ids[i]) = 0;
+		D2_CTL_V03C(ids[i]) = 0;
+		D2_CTL_V060(ids[i]) = 1;
+		D2_CTL_FLAGS1D0(ids[i]) = 3;
 		d2_AddToRadioGroup(group, ids[i]);
 	}
 	d2_SetForm(h, 6);
@@ -135,7 +168,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	d2_SetElementValue(first, g_7e23ea);
 	d2_SetElementValue(second, g_7e240a);
 	for (i = 0; i < 8; i++) {
-		if (((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_008 == g_7e23e4) {
+		if (D2_CTL_V008(ids[i]) == g_7e23e4) {
 			d2_SelectRadioGroup(group, i);
 			break;
 		}
@@ -149,17 +182,17 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
 	for (i = 0; i < 8; i++)
-		((D2_CONTROL_TL*)d2_Controls)[ids[i]].disabled = 0;
+		D2_CTL_DISABLED(ids[i]) = 0;
 	for (p = 1; p < 9; p++) {
 		ent = (int*) lb_LobbyPlayerList[p];
 		if (ent != 0) {
 			n = d3_GetSceneEntry((int) ent);
 			if (n != 0) {
 				if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
-					((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].disabled = 1;
-					if (((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].value_038 != 0) {
-						((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].value_038 = 0;
-						((D2_CONTROL_TL*)d2_Controls)[ids[d2_LobbyLocalPlayerEntry[3]]].value_038 = 1;
+					D2_CTL_DISABLED(ids[*(int*) (n + 0xc)]) = 1;
+					if (D2_CTL_V038(ids[*(int*) (n + 0xc)]) != 0) {
+						D2_CTL_V038(ids[*(int*) (n + 0xc)]) = 0;
+						D2_CTL_V038(ids[d2_LobbyLocalPlayerEntry[3]]) = 1;
 					}
 				}
 			}
@@ -174,15 +207,15 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			}
 			lb_LobbyPlayerList = (int*) lb_GetPlayerList();
 			for (i = 0; i < 8; i++)
-				((D2_CONTROL_TL*)d2_Controls)[ids[i]].disabled = 0;
+				D2_CTL_DISABLED(ids[i]) = 0;
 			for (p = 1; p < 9; p++) {
 				ent = (int*) lb_LobbyPlayerList[p];
 				if (ent != 0) {
 					n = d3_GetSceneEntry((int) ent);
 					if (n != 0) {
 						if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
-							((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].disabled = 1;
-							((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].value_038 = 0;
+							D2_CTL_DISABLED(ids[*(int*) (n + 0xc)]) = 1;
+							D2_CTL_V038(ids[*(int*) (n + 0xc)]) = 0;
 						}
 					}
 				}
@@ -200,9 +233,9 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			for (i = 0; i < 5; i++) {
 				int slot = d2_GetWindowListItem(h, 0, i);
 				if (i <= sel)
-					d2_SetSlotVisibility(slot, 1);
+					D2_SET_SLOT_VISIBILITY(slot, 1);
 				else
-					d2_SetSlotVisibility(slot, 0);
+					D2_SET_SLOT_VISIBILITY(slot, 0);
 			}
 			if (sel == 0)
 				d2_SelectControl(first);
@@ -266,10 +299,10 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			}
 			if (d2_DialogButtonAction >= 0x59a && d2_DialogButtonAction < 0x5a2) {
 				for (i = 0; i < 8; i++) {
-					if ((char*)&((D2_CONTROL_TL*)d2_Controls)[ids[i]] != tp_d2_HoveredControl) {
-						((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_038 = 0;
-						((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_03c = 0;
-						((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_060 = 1;
+					if (D2_CTL_PTR(ids[i]) != tp_d2_HoveredControl) {
+						D2_CTL_V038(ids[i]) = 0;
+						D2_CTL_V03C(ids[i]) = 0;
+						D2_CTL_V060(ids[i]) = 1;
 					}
 				}
 				sel = sel + 1;
@@ -279,7 +312,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			g_7e23e0[0] = 0;
 			(*(char *)&g_7e23e1) = 0;
 			(*(char *)&g_7e23e2) = 0x12;
-			g_7e23e4 = ((D2_CONTROL_TL*)d2_Controls)[g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]].value_008;
+			g_7e23e4 = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
 			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;
 			} else {
@@ -291,7 +324,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			d2_ClearRadioGroup(w8);
 			d2_ClearRadioGroup(w24);
 			d2_ClearRadioGroup(group);
-			d2_DestroyForm(h);
+			D2_DESTROY_FORM(h);
 			WritePrivateProfileStringA("Network", "Name", g_7e23ea, g_7e22c0);
 			WritePrivateProfileStringA("Network", "Familienname", g_7e240a, g_7e22c0);
 			itoa(g_7e23e4 - 0x59a, digit, 10);
