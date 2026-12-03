@@ -4294,9 +4294,11 @@ void __cdecl gm_ApplyGameSettings(void);
 int __cdecl cm_ExSysMessage(char* pkt, char* out)
 {
 #if defined(REBREW_GOLDDE)
-#define SYSMSG_ADDRESS(tl, de) de
+#define SYSMSG_ADDRESS(tl, de, gold) de
+#elif defined(REBREW_GOLD)
+#define SYSMSG_ADDRESS(tl, de, gold) gold
 #else
-#define SYSMSG_ADDRESS(tl, de) tl
+#define SYSMSG_ADDRESS(tl, de, gold) tl
 #endif
 	int status;
 	char buf[0x99];
@@ -4322,7 +4324,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		break;
 	}
 	case 2:
-		*(int*) SYSMSG_ADDRESS(0xfb5744, 0xf5d304) = 1;
+		*(int*) SYSMSG_ADDRESS(0xfb5744, 0xf5d304, 0xf31144) = 1;
 		if (*(int*) (buf + 0x11) != 0)
 			nt_NetSyncFlags = (nt_NetSyncFlags & 0xffffffef) | 8;
 		else
@@ -4332,11 +4334,11 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		v = tb_IsCallbackPaused((void*) gm_AdvanceGameClock);
 		if (v == 0)
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
-		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0) = *(int*) (buf + 0x11);
-		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4) = *(unsigned short*) (buf + 0x15);
-		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6) = *(int*) (buf + 0x17);
-		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA) = *(int*) (buf + 0x1b);
-		*(Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0) = *(Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0);
+		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0) = *(int*) (buf + 0x11);
+		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4, 0x770ae4) = *(unsigned short*) (buf + 0x15);
+		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6, 0x770ae6) = *(int*) (buf + 0x17);
+		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA, 0x770aea) = *(int*) (buf + 0x1b);
+		*(Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130) = *(Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0);
 		if (v == 0)
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		break;
@@ -4356,10 +4358,10 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		g_1007cd0 = 0;
 		break;
 	case 7:
-		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4) = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
 		break;
 	case 6:
-		*(char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c) = (char) (cmd >> 8);
+		*(char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = (char) (cmd >> 8);
 		break;
 	case 8:
 		if (g_6a3760 != -1)
@@ -4370,8 +4372,8 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		g_6a3760 = v;
 		break;
 	case 9:
-		*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810) = (char) (cmd >> 8);
-		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0) = *(unsigned int*) (buf + 0x15);
+		*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = (char) (cmd >> 8);
+		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
 		if (g_6a3760 != *(int*) (buf + 0x11))
@@ -4380,28 +4382,28 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		g_6a3760 = -1;
 		if (v == 1)
 			g_774954 = 1;
-		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810) == 5)
+		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) == 5)
 			gm_SetFirstMissionJob(
-			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) * 0x21c),
+			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44, 0x770b84) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) * 0x21c),
 			    *(int*) (buf + 0x31));
 		break;
 	case 12:
-		saved = *(int*) SYSMSG_ADDRESS(0x6b8010, 0x661330);
+		saved = *(int*) SYSMSG_ADDRESS(0x6b8010, 0x661330, 0x633444);
 		d3_SelectSceneContext(0, 1);
-		d3sm_Rebuild(*(int*) (*(int*) SYSMSG_ADDRESS(0x67a370, 0x624f50) + 0xb0), *(int*) SYSMSG_ADDRESS(0x6b8300, 0x661620));
+		d3sm_Rebuild(*(int*) (*(int*) SYSMSG_ADDRESS(0x67a370, 0x624f50, 0x5fb5b0) + 0xb0), *(int*) SYSMSG_ADDRESS(0x6b8300, 0x661620, 0x633738));
 		d3_SelectSceneContext(saved, 1);
-		*(char**) SYSMSG_ADDRESS(0x6b5c54, 0x65ef74) = 0;
+		*(char**) SYSMSG_ADDRESS(0x6b5c54, 0x65ef74, 0x631084) = 0;
 		break;
 	case 13:
 		d3_UpdateBuildingWimpelTextures(*(int*) (buf + 0x11));
 		break;
 	case 15:
-		*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0) = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0, 0x6f25c8) = *(int*) (buf + 0x11);
 		{
 			char* d;
 			char* s;
 
-			d = (char*) SYSMSG_ADDRESS(0x774988, 0x71daa8);
+			d = (char*) SYSMSG_ADDRESS(0x774988, 0x71daa8, 0x6f25d0);
 			s = buf + 0x15;
 			while ((*d++ = *s++) != 0)
 				;
@@ -4409,32 +4411,32 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		break;
 	case 16:
 		for (i = 0; i < 8; i++) {
-			if (*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0) + i * 8) == -1) {
-				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0) + i * 8) = *(int*) (buf + 0x11);
-				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0) + i * 8 + 4) = *(int*) (buf + 0x15);
+			if (*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20) + i * 8) == -1) {
+				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20) + i * 8) = *(int*) (buf + 0x11);
+				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20) + i * 8 + 4) = *(int*) (buf + 0x15);
 				break;
 			}
 		}
 		break;
 	case 17:
-		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) != 0xffff &&
-		    (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c) +
-		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90) * 0x21c) !=
+		if (*(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) != 0xffff &&
+		    (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c, 0x770d8c) +
+		              (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) * 0x21c) !=
 		         *(int*) (buf + 0x11) ||
 		     *(int*) (buf + 0x11) == -1))
-			*(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4) = *(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4) + 1;
+			(*(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4, 0x6f0cd4))++;
 		break;
 	case 18:
 		v = *(int*) (pkt + 0x11);
 		if (v >= 4)
 			v = 4;
-		*(int*) SYSMSG_ADDRESS(0x68a9cc, 0x63501c) = v;
-		*(int*) SYSMSG_ADDRESS(0x68a9c8, 0x635018) = *(int*) (SYSMSG_ADDRESS(0x664ea8, 0x617d98) + v * 4);
-		d2_ShowStatusBanner(*(void**) (SYSMSG_ADDRESS(0x14ac528, 0x1451488) + v * 4));
+		*(int*) SYSMSG_ADDRESS(0x68a9cc, 0x63501c, 0x60bd64) = v;
+		*(int*) SYSMSG_ADDRESS(0x68a9c8, 0x635018, 0x60bd60) = *(int*) (SYSMSG_ADDRESS(0x664ea8, 0x617d98, 0x5edc10) + v * 4);
+		d2_ShowStatusBanner(*(void**) (SYSMSG_ADDRESS(0x14ac528, 0x1451488, 0x14413c8) + v * 4));
 		gm_ApplyGameSettings();
 		break;
 	case 19:
-		*(int*) SYSMSG_ADDRESS(0x68a9dc, 0x63502c) = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(0x68a9dc, 0x63502c, 0x60bd74) = *(int*) (buf + 0x11);
 		break;
 	case 20:
 		amt_SetSpecialOfficeIndex(*(int*) (buf + 0x11));
@@ -5543,6 +5545,9 @@ int __cdecl cm_ExCreateGeb(char* request, char* out)
 #if defined(REBREW_GOLDDE)
 #define CREATE_GEB_ID_SLOT 0x635024
 #define CREATE_GEB_DATA_ROOT 0x789e60
+#elif defined(REBREW_GOLD)
+#define CREATE_GEB_ID_SLOT 0x60bd6c
+#define CREATE_GEB_DATA_ROOT 0x75dca0
 #else
 #define CREATE_GEB_ID_SLOT 0x68a9d4
 #define CREATE_GEB_DATA_ROOT 0x7e1ae0

@@ -20,8 +20,5 @@ void __cdecl d2_PopulateSaveSlotList(int a, int b, void* c, void* d, char* e, in
 {
 }
 
-int __cdecl gm_CalcWorkMinutesBetween(int* a, int* b)
-{
-	return 0;
-}
+
 

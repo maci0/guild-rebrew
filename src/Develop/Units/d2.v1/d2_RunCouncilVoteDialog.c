@@ -18,6 +18,12 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
 
+#if defined(REBREW_GOLD)
+#define VOTE_WIN_WIDTH() (*(short*) (d2_CurrentWindow + 8))
+#else
+#define VOTE_WIN_WIDTH() (*(int*) (d2_CurrentWindow + 0xc))
+#endif
+
 /* ADDRESS: GOLDTL 0x004dc230 */
 /* ADDRESS: GOLDDE 0x004c8d00 */
 int __cdecl d2_RunCouncilVoteDialog(char* a1, char* a2, char* a3, int* out)
@@ -38,7 +44,7 @@ int __cdecl d2_RunCouncilVoteDialog(char* a1, char* a2, char* a3, int* out)
 	b0 = d2_GetWindowListItem(h, 0, t);
 	d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
-	w = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	w = d2_AddWindowValueGauge((VOTE_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, 0x5dc, 1);
 	res = ai_CompareOfficeCandidates((unsigned short*) a1, (unsigned short*) a2, (unsigned short*) a3, &aux);
 	d2_DialogButtonAction = -1;

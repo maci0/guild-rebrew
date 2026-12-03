@@ -9,11 +9,15 @@ void __cdecl io_FormatTextBuffer(char* buf, int fmt, int arg);
 #if defined(REBREW_GOLDDE)
 #define COURTSHIP_PLAYER_BASE 0x79cd44
 #define COURTSHIP_FALLBACK_FORMAT 0x623dd8
+#elif defined(REBREW_GOLD)
+#define COURTSHIP_PLAYER_BASE 0x770b84
+#define COURTSHIP_FALLBACK_FORMAT 0x5f8318
 #else
 #define COURTSHIP_PLAYER_BASE 0x7f4ca4
 #define COURTSHIP_FALLBACK_FORMAT 0x679060
 #endif
 
+/* ADDRESS: GOLD 0x004f4e20 */
 /* ADDRESS: GOLDTL 0x004f7210 */
 /* ADDRESS: GOLDDE 0x004e2ff0 */
 int __cdecl gm_HandleCourtshipCommand(int entity, int* command)

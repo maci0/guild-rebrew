@@ -42,6 +42,8 @@ int __cdecl gm_HasActiveSpecialObject(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c56b0: addresses read from its body (D18) */
 #define ADDR_9B0E20 0x128888b
+#elif defined(REBREW_GOLD)
+#define ADDR_9B0E20 0x92cae0
 #else
 #define ADDR_9B0E20 0x9b0e20
 #endif

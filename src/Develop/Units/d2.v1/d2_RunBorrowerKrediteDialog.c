@@ -15,6 +15,14 @@ int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
 int __cdecl d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
 void __cdecl d2_DestroyForm(int a);
 void __cdecl d3_EndCameraAndUiMode(void);
+#if defined(REBREW_GOLDDE)
+#define BORROWER_WINDOW_STYLE 0xfbb3b8
+#define BORROWER_DIALOG_FRAME ((void*)0x589670)
+#else
+#define BORROWER_WINDOW_STYLE 0x1015f58
+#define BORROWER_DIALOG_FRAME ((void*)0x5a4960)
+#endif
+
 /* ADDRESS: GOLDTL 0x005a4960 */
 /* ADDRESS: GOLDDE 0x00589670 */
 void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
@@ -38,14 +46,14 @@ void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
     d2_CenterDialogWindows((int)dlg);
     d2_SetForm((int)dlg, 0);
     idx = 972 * d2_CurrentWindowId;
-    *(int*)(0x10162e8 + idx) = 0xe;
-    *(int*)(0x10162ec + idx) = 0x18;
-    *(int*)(0x10162f0 + idx) = 0x18;
-    *(int*)(0x10162f4 + idx) = 0xe;
+    *(int*)(BORROWER_WINDOW_STYLE + 0x390 + idx) = 0xe;
+    *(int*)(BORROWER_WINDOW_STYLE + 0x394 + idx) = 0x18;
+    *(int*)(BORROWER_WINDOW_STYLE + 0x398 + idx) = 0x18;
+    *(int*)(BORROWER_WINDOW_STYLE + 0x39c + idx) = 0xe;
     d2_SetForm((int)dlg, 1);
     io_AppendText((void*)0x18d9);
     d2_SetOverlayAnimation(0, 0);
-    while (main_RunFrameLoop((void*)0x5a4960, 0x677c7)) {
+    while (main_RunFrameLoop(BORROWER_DIALOG_FRAME, 0x677c7)) {
         if (esi != 0) {
             for (i = 0; i < 9; i++) {
                 if (slot[i][0] != -1) {
@@ -68,8 +76,8 @@ void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
                                            0x110, d2_CurrentWindowId);
                 slot[i][2] = (int) entries[i];
                 idx = 972 * slot[i][0];
-                *(int*)(0x10161cc + idx) = 0x56;
-                *(int*)(0x1015f58 + idx) = 0x10;
+                *(int*)(BORROWER_WINDOW_STYLE + 0x274 + idx) = 0x56;
+                *(int*)(BORROWER_WINDOW_STYLE + idx) = 0x10;
                 io_AppendText((void*)0x18e0,
                              (void*)*(int*)(slot[i][2] + 0xb4));
                 io_AppendText((void*)0x18e1,

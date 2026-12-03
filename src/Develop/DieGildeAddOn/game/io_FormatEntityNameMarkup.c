@@ -16,6 +16,9 @@ char* __cdecl io_SelectDelimitedString(char*, int, int);
 #if defined(REBREW_GOLDDE)
 #define NAME_ENTITY_SLOTS 0x79cd40
 #define NAME_TOWN_TABLE 0x810100
+#elif defined(REBREW_GOLD)
+#define NAME_ENTITY_SLOTS 0x770b80
+#define NAME_TOWN_TABLE 0x7e3f40
 #else
 #define NAME_ENTITY_SLOTS 0x7f4ca0
 #define NAME_TOWN_TABLE 0x868060

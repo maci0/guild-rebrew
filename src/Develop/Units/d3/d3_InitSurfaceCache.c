@@ -55,7 +55,7 @@ void __cdecl d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 	int* comObj;
 	unsigned char* t;
 
-	if (slot[2] != 0) {
+	if ((unsigned int)slot[2] > 0) {
 		comObj = (int*) slot[1];
 		if (comObj != 0) {
 			*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
@@ -81,7 +81,11 @@ void __cdecl d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 				d3d_LogResultError("D:\\develop\\Units\\d3\\ts_texture.c", 0x85,
 				    "sce->surf->lpVtbl->SetPalette(sce->surf, NULL)");
 			}
+			slot[1] = *(int*) (t + 0x64);
+			return;
 		}
+		slot[1] = *(int*) (t + 0x64);
+		return;
 	}
 	slot[1] = *(int*) (t + 0x64);
 }

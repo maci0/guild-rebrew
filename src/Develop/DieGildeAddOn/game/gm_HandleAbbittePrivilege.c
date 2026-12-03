@@ -2,6 +2,7 @@ extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void* buffer, int format, ...);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
+/* ADDRESS: GOLD 0x004f74f0 */
 /* ADDRESS: GOLDTL 0x004f98e0 */
 /* ADDRESS: GOLDDE 0x004e56c0 */
 int __cdecl gm_HandleAbbittePrivilege(char* rec, int* ctx)

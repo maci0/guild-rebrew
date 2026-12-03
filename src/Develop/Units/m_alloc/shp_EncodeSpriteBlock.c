@@ -1,19 +1,22 @@
 #include <string.h>
+#include "Develop/Units/d2.v1/rgb.h"
 
 int __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
+extern RGB_COLOR g_100f1a0;
 #if defined(REBREW_GOLD)
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
-#define SHP_KEY_RGB_ADDR 0x6f0454
 #define SHP_TAG_TMP_ADDR 0x5fee00
 #define SHP_TAG_OUT_ADDR 0x5fedb0
+#define SHP_PITCH(p) ((unsigned short) (p))
 #else
 unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
 #define SHP_KEY_RGB_ADDR 0x100f1a0
 #define SHP_TAG_TMP_ADDR 0x67d9c0
 #define SHP_TAG_OUT_ADDR 0x67d970
+#define SHP_PITCH(p) (p)
 #endif
 void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
 
@@ -51,7 +54,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	runs = 0;
 	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	g = (char*) a5;
-	p = (char*) (a5 + (a1 + a2 * a7) * 2);
+	p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
 	for (i = 0; i < height; i++) {
 			q = p;
 			for (j = 0; j < width; j++) {
@@ -71,7 +74,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 				}
 				q += 2;
 			}
-		p += a7 * 2;
+		p += SHP_PITCH(a7) * 2;
 	}
 	if (maxx < minx) {
 		minx = 0;
@@ -97,11 +100,15 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	*(unsigned short*) (b + 0x1a) = maxx;
 	*(unsigned short*) (b + 0x1c) = maxy;
 	*(int*) b = 0x32;
+#if defined(REBREW_GOLD)
+	color = SHP_PACK_RGB(g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+#else
 	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR,
 	                     *(unsigned short*) (SHP_KEY_RGB_ADDR + 1),
 	                     *(unsigned char*) (SHP_KEY_RGB_ADDR + 2));
+#endif
 	g = (char*) a5;
-	rowstride = a2 * a7;
+	rowstride = a2 * SHP_PITCH(a7);
 	if (*(unsigned short*) (b + 0xa) != 0) {
 		for (i = 0; i < *(unsigned short*) (b + 0xa); i++) {
 			bytes = *(int*) b;
@@ -139,7 +146,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 				}
 			}
 			*(int*) block = total;
-			rowstride = rowstride + a7;
+			rowstride = rowstride + SHP_PITCH(a7);
 		}
 	}
 	bytes = *(int*) b;

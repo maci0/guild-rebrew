@@ -81,10 +81,7 @@ int __cdecl gm_SelectEntityHeadSet(int a)
 	return 0;
 }
 
-int __cdecl gm_TransferDynastyEstate(int a, int b)
-{
-	return 0;
-}
+
 
 void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
 {

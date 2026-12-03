@@ -286,6 +286,7 @@ int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	return 0;
 }
 #else
+/* ADDRESS: GOLD 0x004f6f10 */
 /* ADDRESS: GOLDDE 0x004e50e0 */
 int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 {

@@ -3303,10 +3303,7 @@ int __cdecl fcn_0052a960(char* a)
 	return 0;
 }
 
-int __cdecl d3_UpdateCameraAtScreenEdges(void)
-{
-	return 0;
-}
+
 
 int __cdecl d3_AnimateCameraToStoredTransform(void)
 {
@@ -4075,10 +4072,7 @@ int __cdecl g_panic_callback(void)
 	return 0;
 }
 
-int __cdecl lb_ExLobbyServerCommand(unsigned int* a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl plt_TableLookup(unsigned int a, unsigned short* b)
 {

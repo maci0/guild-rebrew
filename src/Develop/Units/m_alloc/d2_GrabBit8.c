@@ -1,21 +1,22 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+extern RGB_COLOR g_100f1a0;
+#define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
-#define SHP_KEY_RGB (*(RGB_COLOR*) 0x6f0454)
 #define SHP_PALETTE ((char*) 0xf8a120)
 #define SHP_MARKER_A_ADDR 0x5fed54
 #define SHP_MARKER_B_ADDR 0x5fed58
 #define SHP_TAG_TMP_ADDR 0x5fee1c
 #define SHP_TAG_OUT_ADDR 0x5fedb0
+#define SHP_PITCH(p) ((unsigned short) (p))
 #else
-extern RGB_COLOR g_100f1a0;
 extern char g_100eb80[];
-#define SHP_KEY_RGB g_100f1a0
 #define SHP_PALETTE g_100eb80
 #define SHP_MARKER_A_ADDR 0x67d95c
 #define SHP_MARKER_B_ADDR 0x67d960
 #define SHP_TAG_TMP_ADDR 0x67d9dc
 #define SHP_TAG_OUT_ADDR 0x67d970
+#define SHP_PITCH(p) (p)
 #endif
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
@@ -65,7 +66,7 @@ unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
     v28 = 0;
     v7 = (unsigned int*) m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
     if ((int) v19 > 0) {
-        v13 = a1 * stride + a0 + a4;
+        v13 = a1 * SHP_PITCH(stride) + a0 + a4;
         do {
             v8 = 0;
             if ((int) width > 0) {
@@ -90,7 +91,7 @@ unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
                 v19 = height;
             }
             v18 += 1;
-            v13 += stride;
+            v13 += SHP_PITCH(stride);
         } while ((int) v18 < (int) v19);
     }
     if ((v16 & 0xffff) <= (v25 & 0xffff)) {
@@ -138,7 +139,7 @@ bounds_done:
     v15 = (unsigned short) v16;
     v19 = 0;
     if ((int) height > 0) {
-        v13 = a1 * stride + a0 + a4;
+        v13 = a1 * SHP_PITCH(stride) + a0 + a4;
         do {
             v18 = 0;
             if ((int) width > 0) {
@@ -169,7 +170,7 @@ bounds_done:
             }
             v15 = (unsigned short) v16;
             v19 += 1;
-            v13 += stride;
+            v13 += SHP_PITCH(stride);
         } while ((int) v19 < (int) height);
     }
     *(short*) ((char*) v7 + 0x1a) = (short) v25;
@@ -180,7 +181,7 @@ bounds_done:
     *v7 = 0x32;
     v26 = 0;
     if (*(short*) ((char*) v7 + 10)) {
-        v9 = a1 * stride;
+        v9 = a1 * SHP_PITCH(stride);
         v13 = v9 + a0 + a4;
         do {
             v27 = 0;
@@ -223,8 +224,8 @@ bounds_done:
                 } while (v10 < (int) (*(unsigned short*) ((char*) v7 + 6)));
                 v16 = v26;
             }
-            v9 += stride;
-            v13 += stride;
+            v9 += SHP_PITCH(stride);
+            v13 += SHP_PITCH(stride);
             *v1 = v27;
             v16 += 1;
             v26 = v16;

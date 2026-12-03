@@ -17,9 +17,10 @@ int __cdecl evt_LoadScript(char*);
 int __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(int);
 void __cdecl evt_CallScriptFunction(int, int, int, int);
+typedef struct Player Player;
 /* ADDRESS: GOLDTL 0x00515c60 */
 /* ADDRESS: GOLDDE 0x005006d0 */
-void __cdecl evt_StartShopIntroScript(unsigned char* building, unsigned char* visitor)
+void __cdecl evt_StartShopIntroScript(Player* building, void* visitor)
 {
 	int zv[2];
 	char v7[48];
@@ -54,11 +55,11 @@ found:
 	if (*(unsigned char*) (v9 + 8) <= 1) {
 		return;
 	}
-	if (visitor && *(int*) (*(int*) (v9 + 0x184) + 0x30) != *(int*) (visitor + 2)) {
+	if (visitor && *(int*) (*(int*) (v9 + 0x184) + 0x30) != *(int*) ((unsigned char*) visitor + 2)) {
 		return;
 	}
 	if (gm_CheckEntityType(building)) {
-		v3 = (int) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
+		v3 = (int) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) building];
 		goto fmt;
 	}
 	else {

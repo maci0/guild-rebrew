@@ -39,9 +39,7 @@ int g_9ba2e0[32] = {0};
 char g_aed438[1] = {0};
 
 /* Function stubs */
-void __cdecl d2_DrawSegmentedBar(int a, int b, int c, int d)
-{
-}
+
 
 int __cdecl d2_IsPrivilegeMessageEnabled(int a)
 {

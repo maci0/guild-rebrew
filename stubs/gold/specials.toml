@@ -1736,3 +1736,75 @@ impl = "char* __cdecl d2_SelectFont(int idx) { (void) idx; return 0; }"
 
 [specials.io_ClearInputButtonFlags]
 impl = "void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }"
+
+[specials.d3_UpdateCameraAtScreenEdges]
+impl = ""
+
+[specials.gm_TransferDynastyEstate]
+impl = ""
+
+[specials.evt_StartShopIntroScript]
+impl = ""
+
+[specials.gm_InitStartingEntitiesAndRelations]
+impl = ""
+
+[specials.gm_UpdateBuildingSmokeEffect]
+impl = ""
+
+[specials.d2_DrawSkillBar]
+impl = ""
+
+[specials.d3_UpdateTerrainSeasonTextures]
+impl = ""
+
+[specials.init_AssignBuildingNames]
+impl = ""
+
+[specials.d3_PlaceBuildingProxyBoxes]
+impl = ""
+
+[specials.ls_WriteSaveHeader]
+impl = ""
+
+[specials.d3_PanCameraFromInput]
+impl = ""
+
+[specials.d3_UpdateCameraFromMouse]
+impl = ""
+
+[specials.hst_ParseCommandline_2nd_Pass]
+impl = ""
+
+[specials.hst_ParseText_Fake_2nd_Pass]
+impl = ""
+
+[specials.ls_PrepareSavedSceneRefs]
+impl = ""
+
+[specials.ls_SaveNodePools]
+impl = ""
+
+[specials.gm_CalcWorkMinutesBetween]
+impl = ""
+
+[specials.gm_CalcPersonBirthDate]
+impl = ""
+
+[specials.d3_ResetWorldSceneState]
+impl = ""
+
+[specials.gm_ComputeCannonShotStats]
+impl = ""
+
+[specials.d2_DrawSegmentedBar]
+impl = ""
+
+[specials.gm_CalcGoodBaseValue]
+impl = ""
+
+[specials.gm_GetEntityOfficeRank]
+impl = ""
+
+[specials.lb_ExLobbyServerCommand]
+impl = ""

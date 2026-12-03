@@ -114,3 +114,160 @@ Slot* __cdecl hst_ParseCommandline_1st_Pass(int id)
 	}
 	return 0;
 }
+#if defined(REBREW_GOLD)
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef void (__cdecl *HST_NATIVE_COMMAND)(int, int, char*);
+
+/* Attested name in the native label and group diagnostics. */
+/* ADDRESS: GOLD 0x004b2530 */
+int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
+{
+    char label[0x17d0];
+    char token[0x100];
+    char *p, *write, *start, *name;
+    int group, slot, selector, index, in_token;
+    char c;
+
+    group = 0;
+    if (*(int*)0xfe7c20 == 0) return 0;
+    memset(label, 0, sizeof(label));
+    memset(token, 0, sizeof(token));
+    if (textRef < 0x4800) {
+        p = ((char**)0x143a1c0)[textRef];
+        if (p == 0) return 0;
+        if (strlen(p) > 0x17c0) {
+            sprintf(token, (char*)0x601e34, textRef);
+            return 0;
+        }
+        strncpy(label, p, 0x17c0);
+    } else strcpy(label, (char*)textRef);
+    if (*(int*)(label+1) == *(int*)0x601ae0 || *(int*)(label+1) == *(int*)0x601ae5) {
+        token[0] = label[6];
+        slot = atoi(token);
+        if (slot < 0 || slot >= 4) {
+            sprintf(token, (char*)0x601de8, textRef-*(int*)0x601038);
+            return 0;
+        }
+        group = 0xf83540 + slot*0x44;
+        if (*(int*)group == 0) return 0;
+        p = label+7;
+    } else p = label;
+    memset(token, 0, sizeof(token));
+    write = token;
+    in_token = 0;
+    for (;;) {
+        c = *p;
+        if (c == ' ' || c == 0) {
+            if (in_token) {
+                selector = 8;
+                if (*(int*)(token+1) == *(int*)0x601ae5) {
+                    selector = atoi(token);
+                    start = token+8;
+                } else start = token+2;
+                for (index = 0; index < 27; ++index) {
+                    name = (char*)0x601050 + index*0x40;
+                    if (memcmp(start, name, strlen(name)) == 0) break;
+                }
+                if (index < 27)
+                    ((HST_NATIVE_COMMAND*)0x601b30)[index](group, selector, start+strlen(name));
+                if (c == 0) return 1;
+                memset(token, 0, sizeof(token));
+                write = token;
+                in_token = 0;
+            } else if (c == 0) return 1;
+        } else {
+            *write++ = c;
+            in_token = 1;
+        }
+        ++p;
+    }
+}
+#endif
+#if defined(REBREW_GOLD)
+#include <ctype.h>
+
+int __cdecl hst_ParseContext(char*, int*, int*);
+
+/* Attested name in the native syntax diagnostic at 0x601e78. */
+/* ADDRESS: GOLD 0x004b28d0 */
+int __cdecl hst_ParseText_Fake_2nd_Pass(int outRef, int id)
+{
+    char buf[0x17d0], msg[0x400], label[0x100], expansion[0x100];
+    char *out, *s, *d, *p, *q;
+    Slot* slot;
+    int in_label, dashes;
+    char c;
+
+    out = (char*)outRef;
+    in_label = 0;
+    dashes = 0;
+    memset(buf, 0, sizeof(buf));
+    memcpy(buf, out, strlen(out));
+    slot = hst_ParseCommandline_1st_Pass(id);
+    s = buf;
+    d = out;
+    if (*s != 0) {
+        do {
+            if (in_label == 0) {
+                c = *s;
+                if (c == '_') {
+                    memset(label, 0, sizeof(label));
+                    p = label;
+                    *p++ = *s;
+                    in_label = 1;
+                    dashes = 0;
+                } else *d++ = c;
+                ++s;
+                continue;
+            }
+            c = *s;
+            if (c == ' ') goto syntax_error;
+            if (c == '-') {
+                ++dashes;
+                *p++ = c;
+                ++s;
+                if (dashes > 2) goto syntax_error;
+                continue;
+            }
+            if (dashes < 2) {
+                *p++ = c;
+                ++s;
+                continue;
+            }
+            if (dashes == 2) {
+                if (isdigit(c) == 0) goto syntax_error;
+                while (isdigit(*s) && *s != 0) *p++ = *s++;
+                memset(expansion, 0, sizeof(expansion));
+                *p = 0;
+                if (hst_ParseContext(label, (int*)expansion, (int*)slot) == 0) goto parse_fail;
+                q = expansion;
+                while (*q != 0) *d++ = *q++;
+                *d++ = *s;
+                in_label = 0;
+                dashes = 0;
+                ++s;
+            }
+        } while (*s != 0);
+    }
+    if (in_label != 0 && dashes < 2) {
+syntax_error:
+        sprintf(msg, (char*)0x601e78, id-*(int*)0x601038-1, label);
+        return 0;
+    }
+    if (in_label == 1 && dashes == 2) {
+        memset(expansion, 0, sizeof(expansion));
+        *p = 0;
+        if (hst_ParseContext(label, (int*)expansion, (int*)slot) == 0) goto parse_fail;
+        q = expansion;
+        while (*q != 0) *d++ = *q++;
+    }
+    *d = 0;
+    return 1;
+parse_fail:
+    if (slot != 0) slot->x0 = 0;
+    return 0;
+}
+#endif

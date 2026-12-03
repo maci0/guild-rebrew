@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl hst_ParseText_Fake_2nd_Pass(int, int);
-void __cdecl hst_ParseCommandline_2nd_Pass(int);
+int __cdecl hst_ParseCommandline_2nd_Pass(int);
 
 
 /* ADDRESS: GOLDTL 0x004b2dd0 */

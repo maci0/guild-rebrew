@@ -508,9 +508,7 @@ void __cdecl he_NotifyFriedhofEvent08(char* a, void* b, void* c, int d, int e, i
 
 
 
-void __cdecl ls_PrepareSavedSceneRefs(void)
-{
-}
+
 
 void __cdecl ls_RebindSavedSceneRefs(void)
 {
@@ -535,10 +533,7 @@ int __cdecl ls_SaveMissionJobs(void* stream)
 	return 0;
 }
 
-int __cdecl ls_SaveNodePools(void* stream)
-{
-	return 0;
-}
+
 
 
 

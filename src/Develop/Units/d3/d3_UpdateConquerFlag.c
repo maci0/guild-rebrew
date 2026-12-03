@@ -13,6 +13,20 @@ void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
 char __cdecl SelectTextureSet(void*, void*, unsigned char, char);
 int __cdecl sprintf(char*, char*, ...);
 
+#if defined(REBREW_GOLD)
+#define FLAG_OWNER_OFF 0x200
+#define FLAG_OBJ_OFF 0x204
+#define FLAG_BITS_OFF 0x212
+#define FLAG_BITS_MASK 0xf7
+#define FLAG_BITS_OR 0x44
+#else
+#define FLAG_OWNER_OFF 0x204
+#define FLAG_OBJ_OFF 0x208
+#define FLAG_BITS_OFF 0x216
+#define FLAG_BITS_MASK 0xfd
+#define FLAG_BITS_OR 0x11
+#endif
+
 /* ADDRESS: GOLDTL 0x004d87f0 */
 /* ADDRESS: GOLDDE 0x004c54e0 */
 void __cdecl d3_UpdateConquerFlag(int* orderRecord)
@@ -37,10 +51,10 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 		io_FormatTextBuffer(buf, 0x11b8, *(unsigned short*) ent);
 		d2_ShowStatusBanner(buf);
 	}
-	if (*(char**) (info + 0x204) != ent) {
-		if (*(int*) (info + 0x208) != 0) {
-			d3_DestroyObject(*(int*) (info + 0x208));
-			*(int*) (info + 0x208) = 0;
+	if (*(char**) (info + FLAG_OWNER_OFF) != ent) {
+		if (*(int*) (info + FLAG_OBJ_OFF) != 0) {
+			d3_DestroyObject(*(int*) (info + FLAG_OBJ_OFF));
+			*(int*) (info + FLAG_OBJ_OFF) = 0;
 		}
 		if (ent != 0) {
 			rotation[0] = 0.0f;
@@ -61,16 +75,16 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 				}
 			}
 			sprintf(obj, "CONQUER_FLAG");
-			*(int*) (obj + 0x204) = 0;
+			*(int*) (obj + FLAG_OWNER_OFF) = 0;
 			*(int*) (obj + 0x220) = 4;
 			*(int*) (obj + 0x224) = 1;
-			*(unsigned char*) (obj + 0x216) =
-				(*(unsigned char*) (obj + 0x216) & 0xfd) | 0x11;
-			*(int*) (info + 0x208) = (int) obj;
-			*(int*) (info + 0x204) = (int) ent;
+			*(unsigned char*) (obj + FLAG_BITS_OFF) =
+				(*(unsigned char*) (obj + FLAG_BITS_OFF) & FLAG_BITS_MASK) | FLAG_BITS_OR;
+			*(int*) (info + FLAG_OBJ_OFF) = (int) obj;
+			*(int*) (info + FLAG_OWNER_OFF) = (int) ent;
 			return;
 		}
-		*(int*) (info + 0x208) = 0;
+		*(int*) (info + FLAG_OBJ_OFF) = 0;
 	}
-	*(int*) (info + 0x204) = (int) ent;
+	*(int*) (info + FLAG_OWNER_OFF) = (int) ent;
 }

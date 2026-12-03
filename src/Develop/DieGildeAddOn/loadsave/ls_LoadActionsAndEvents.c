@@ -6,7 +6,7 @@ extern int ls_SaveVersion;
 
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDE 0x0050de20 */
-int __cdecl ls_LoadActionsAndEvents(unsigned char *S)
+int __cdecl ls_LoadActionsAndEvents(void *S)
 {
     unsigned char *rec, *p;
     int cnt, c2, i, j;

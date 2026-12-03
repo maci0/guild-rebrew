@@ -49,12 +49,13 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 	int v;
 	int id;
 	D2_CREATED_FIELD* f;
+	D2_FIELD_RES_DEF* resource;
 
 	i = 1;
 	if (((D2_CREATED_FIELD*) 0xfa6020)[1].used != 0) {
-		while (((D2_CREATED_FIELD*) 0xfa6020)[i].used != 0) {
+		do {
 			i++;
-		}
+		} while (((D2_CREATED_FIELD*) 0xfa6020)[i].used != 0);
 		if (i > 0x7f) {
 			ReportClientMessage((char*) 0x5fe808);
 			return -1;
@@ -65,8 +66,9 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 	f->y = y;
 	f->def = def;
 	f->idx = i;
-	f->w = ((D2_FIELD_RES_DEF*) d2_FileObjTable)[def].w;
-	f->h = ((D2_FIELD_RES_DEF*) d2_FileObjTable)[def].h;
+	resource = &((D2_FIELD_RES_DEF*) d2_FileObjTable)[def];
+	f->w = resource->w;
+	f->h = resource->h;
 	f->f1c = 0;
 	f->f12c = 0;
 	f->max = 999;

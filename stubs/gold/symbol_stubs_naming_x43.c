@@ -45,10 +45,7 @@ int __cdecl filbuf(void* a)
 	return 0;
 }
 
-int __cdecl gm_CalcPersonBirthDate(char * a, char * b)
-{
-	return 0;
-}
+
 
 void __cdecl init_LoadObjektScene(int id)
 {

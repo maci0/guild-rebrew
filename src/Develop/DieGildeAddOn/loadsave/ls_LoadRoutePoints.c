@@ -22,6 +22,8 @@ char* __cdecl rt_AllocRoutePoint(int head);
 
 #if defined(REBREW_GOLDDE)
 #define LS_ROUTE_ALLOC_TAG ((char*) 0x62bd98)
+#elif defined(REBREW_GOLD)
+#define LS_ROUTE_ALLOC_TAG ((char*) 0x602ae0)
 #else
 #define LS_ROUTE_ALLOC_TAG ((char*) 0x681748)
 #endif

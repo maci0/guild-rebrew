@@ -1,7 +1,15 @@
+#if defined(REBREW_GOLD)
+typedef struct {
+	char pad0[8];
+	short f_c;
+	char pada[6];
+} Screen;
+#else
 typedef struct {
 	char pad0[0xc];
 	int f_c;
 } Screen;
+#endif
 // SIZE 0x10
 
 extern char* d2_CurrentWindow;
@@ -24,13 +32,13 @@ void __cdecl d2_SetElementScale(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
-	char pad00[0x18];
-	int width;
-	char pad1c[0x50];
+	char pad00[0x14];
+	short width;
+	char pad16[0x46];
 	int value_06c;
-	char pad70[0x14];
-	int font;
-	char pad88[0x2f4 - 0x88];
+	char pad60[0x14];
+	short font;
+	char pad76[0x2ec - 0x76];
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDTL 0x004d5740 */

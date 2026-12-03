@@ -8,7 +8,11 @@ extern unsigned char* lpGebaeudePROT;
 void __cdecl cm_SendCopyEntityData(int a1);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x477ce0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_85A20C 0x7d60ec
+#define ADDR_7F4CA4 0x770b84
+#define ADDR_85A21C 0x7d60fc
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x477ce0: addresses read from its body (D18) */
 #define ADDR_85A20C 0x8022ac
 #define ADDR_7F4CA4 0x79cd44
 #define ADDR_85A21C 0x8022bc
@@ -62,7 +66,11 @@ void __cdecl ai_SendAction0x8f(char* e)
 
 	*(char*) (s + 0x36) = 1;
 	*(int*) (s + 0x60) = *(int*) (r + 2);
+	#if defined(REBREW_GOLD)
+	p = (char*) 0x770b80;
+	#else
 	p = (char*) 0x7f4ca0;
+	#endif
 	do {
 		if ((int) (p + 0x17c) >= ADDR_85A21C) {
 			break;

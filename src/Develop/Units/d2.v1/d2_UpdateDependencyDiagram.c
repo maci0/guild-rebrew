@@ -4,6 +4,19 @@
 extern int g_7f4c10;
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x5c];
+	int value_05c;
+	int value_060;
+	int value_064;
+	char pad68[0x1f4 - 0x68];
+	int value_1f4;
+	char pad1f8[0x2f4 - 0x1f8];
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+extern unsigned char* lpObjektePROT;
+#endif
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 

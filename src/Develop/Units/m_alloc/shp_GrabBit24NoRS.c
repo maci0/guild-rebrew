@@ -1,19 +1,20 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
 
+extern RGB_COLOR g_100f1a0;
+#define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
-#define SHP_KEY_RGB (*(RGB_COLOR*) 0x6f0454)
 #define SHP_MARKER_A_ADDR 0x5fed54
 #define SHP_MARKER_B_ADDR 0x5fed58
 #define SHP_TAG_OUT_ADDR 0x5fedb0
 #define SHP_TAG_TMP_ADDR 0x5fede0
+#define SHP_PITCH(p) ((unsigned short) (p))
 #else
-extern RGB_COLOR g_100f1a0;
-#define SHP_KEY_RGB g_100f1a0
 #define SHP_MARKER_A_ADDR 0x67d95c
 #define SHP_MARKER_B_ADDR 0x67d960
 #define SHP_TAG_OUT_ADDR 0x67d970
 #define SHP_TAG_TMP_ADDR 0x67d9a0
+#define SHP_PITCH(p) (p)
 #endif
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
@@ -50,7 +51,7 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	v6 = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
-			v20 = &pixels[((y + row) * stride + x + col) * 3];
+			v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
 			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col > (int) xmax) {
 				xmax = (unsigned short) col;
 			}
@@ -82,7 +83,7 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
-				v20 = &pixels[((y + row) * stride + x + col) * 3];
+				v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
 				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_B_ADDR)) {
 					xmin = (unsigned short) col;
 					ymin = (unsigned short) row;
@@ -103,7 +104,7 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	*(unsigned int*) v6 = 0x32;
 	v8 = (unsigned int*) ((char*) v6 + 0x32);
 	for (row = 0; row < (int) *(unsigned short*) ((char*) v6 + 0xa); row++) {
-		memcpy(v8, &pixels[((y + row) * stride + x) * 3], *(unsigned short*) ((char*) v6 + 6) * 3);
+		memcpy(v8, &pixels[((y + row) * SHP_PITCH(stride) + x) * 3], *(unsigned short*) ((char*) v6 + 6) * 3);
 		v8 = (unsigned int*) ((char*) v8 + *(unsigned short*) ((char*) v6 + 6) * 3);
 		*(unsigned int*) ((char*) v6 + 0x2e) += *(unsigned short*) ((char*) v6 + 6);
 		*(unsigned int*) v6 += *(unsigned short*) ((char*) v6 + 6) * 3;

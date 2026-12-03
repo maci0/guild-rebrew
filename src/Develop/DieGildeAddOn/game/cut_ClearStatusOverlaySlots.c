@@ -15,6 +15,14 @@ void __cdecl d2_CloseAllEntityStatusPopups(void);
 void __cdecl d2_DestroyHudForm(void);
 
 
+#if defined(REBREW_GOLD)
+#define OVERLAY_TINT_OFF 0x212
+#define OVERLAY_TINT_MASK 2
+#else
+#define OVERLAY_TINT_OFF 0x215
+#define OVERLAY_TINT_MASK 0x80
+#endif
+
 /* ADDRESS: GOLDTL 0x004d1910 */
 /* ADDRESS: GOLDDE 0x004bec00 */
 void __cdecl cut_ClearStatusOverlaySlots(void)
@@ -25,7 +33,7 @@ void __cdecl cut_ClearStatusOverlaySlots(void)
 		if (g_9b4bc0[i].flag != 0)
 			g_9b4bc0[i].flag = 0;
 		if (g_9b4bc0[i].obj != 0
-		    && (*(unsigned char*) (*(char**) (g_9b4bc0[i].obj + 0x34) + 0x215) & 0x80) == 0x80)
+		    && (*(unsigned char*) (*(char**) (g_9b4bc0[i].obj + 0x34) + OVERLAY_TINT_OFF) & OVERLAY_TINT_MASK) == OVERLAY_TINT_MASK)
 			d3_SetObjectColorRgb(*(char**) (g_9b4bc0[i].obj + 0x34), 0, 0, 0);
 	}
 	ResetDisplayCounters();

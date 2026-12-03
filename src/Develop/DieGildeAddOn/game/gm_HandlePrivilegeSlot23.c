@@ -3,6 +3,7 @@ extern char str_fmt_s[];
 extern void __cdecl io_FormatTextBuffer(char *buf, int id, ...);
 extern void __cdecl d2_ShowPrivilegMessage(char *buf, int a1, int a2);
 
+/* ADDRESS: GOLD 0x004f6270 */
 /* ADDRESS: GOLDTL 0x004f8660 */
 /* ADDRESS: GOLDDE 0x004e4440 */
 int __cdecl gm_HandlePrivilegeSlot23(char *obj, int *msg)

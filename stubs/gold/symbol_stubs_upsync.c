@@ -724,10 +724,7 @@ float __cdecl gm_CalcEntityFlatDistance(int a, unsigned int b)
 	return 0.0f;
 }
 
-float __cdecl gm_CalcGoodBaseValue(int id)
-{
-	return 0.0f;
-}
+
 
 int __cdecl gm_CalcTownSlotProductionSupply(int a, int b)
 {
@@ -749,10 +746,7 @@ int __cdecl gm_FindRichestEntity(void)
 	return 0;
 }
 
-int __cdecl gm_GetEntityOfficeRank(unsigned short a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl gm_GetJobTrainingAttributes(void)
 {

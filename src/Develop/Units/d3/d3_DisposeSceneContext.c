@@ -31,16 +31,6 @@ void __cdecl d3_ClearScene(void);
 void __cdecl d3_DestroyEffect(void*);
 void __cdecl d3_DestroyFloor(char*);
 void __cdecl d3_DestroySky(char*);
-#define d3_CurrentContextIndex (*(int*)0x633444)
-#define g_1043340 ((Slot*)0xfd7c20)
-#define d3_ObjectListHead (*(int*)0xfc52f0)
-#define d3_SceneObjectSentinel ((char*)0xfc2700)
-#define d3_SceneRenderListHead (*(int*)0xfb98f4)
-#define g_1040640 ((char*)0xfb9280)
-#define d3_CurrentFloor (*(int*)0x633738)
-#define g_6b89c0 (*(int*)0x633dd4)
-#define g_6b8058 (*(int*)0x63349c)
-#define g_6b8484 (*(int*)0x6338c4)
 #define d3_ClearSceneState d3_ClearScene
 #define d3_FreeMeshObject d3_DestroyEffect
 #define d3_ReleaseRenderDeviceContext(value) d3_DestroyFloor((char*)(value))

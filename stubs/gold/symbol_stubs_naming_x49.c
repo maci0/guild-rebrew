@@ -47,10 +47,7 @@ int __cdecl gm_CanFireCannonShot(int a, int b, int c, int d, void* e, void* f)
 	return 0;
 }
 
-int __cdecl gm_ComputeCannonShotStats(void)
-{
-	return 0;
-}
+
 
 int __cdecl gm_GetStraftatEvidenceOffer(unsigned int a, void* b, void* c, void* d, void* e)
 {

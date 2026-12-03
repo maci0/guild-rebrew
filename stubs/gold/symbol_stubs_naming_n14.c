@@ -169,9 +169,7 @@ void __cdecl d3_FreeSkyDome(int a)
 {
 }
 
-void __cdecl d3_PlaceBuildingProxyBoxes(char* a)
-{
-}
+
 
 void __cdecl d3_PrecacheAllSceneTextures(int a)
 {
@@ -254,10 +252,7 @@ void* __cdecl lb_GetPlayerList(void)
 	return (void*) 0;
 }
 
-int __cdecl ls_WriteSaveHeader(void* stream, int flags)
-{
-	return 0;
-}
+
 
 int __cdecl main_GetLanguage(void)
 {

@@ -25,7 +25,11 @@ int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
 float __cdecl d3_WrapYawDelta(int a, int b);
 void __cdecl d3_SetNodePosition(char* p, int* v);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_774750 0x6f2394
+#define ADDR_77474C 0x6f2390
+#define ADDR_774744 0x6f2388
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: addresses read from its body (D18) */
 #define ADDR_774750 0x71d86c
 #define ADDR_77474C 0x71d868
 #define ADDR_774744 0x6157c8
@@ -33,6 +37,21 @@ void __cdecl d3_SetNodePosition(char* p, int* v);
 #define ADDR_774750 0x774750
 #define ADDR_77474C 0x77474c
 #define ADDR_774744 0x774744
+#endif
+#if defined(REBREW_GOLD)
+#define PAN_6A2570 0x623820
+#define PAN_773E24 0x6f1c74
+#define PAN_773E28 0x6f1c78
+#define PAN_773E2C 0x6f1c7c
+#define PAN_774748 0x6f238c
+#define PAN_773DF4 0x6f1c44
+#else
+#define PAN_6A2570 0x6a2570
+#define PAN_773E24 0x773e24
+#define PAN_773E28 0x773e28
+#define PAN_773E2C 0x773e2c
+#define PAN_774748 0x774748
+#define PAN_773DF4 0x773df4
 #endif
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDE 0x00514440 */
@@ -224,7 +243,7 @@ done:
 	} else if (d2_VisitedBuilding != 0) {
 		f = f * 0.25;
 	}
-	step = (float) (*(float*) 0x6a2570 * f
+	step = (float) (*(float*) PAN_6A2570 * f
 	    * (d3_CameraHeightFraction * 1.5 + 0.6));
 	D3DXMatrixTranspose(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
 	d[0] = *(float*) ADDR_774744 * step * 1.1;
@@ -251,7 +270,7 @@ done:
 	v[0] = *(float*) (d3_ActiveCamera + 0x4c) + q[0];
 	v[1] = *(float*) (d3_ActiveCamera + 0x50);
 	v[2] = *(float*) (d3_ActiveCamera + 0x54) + q[2];
-	if (CompareVector3WithinTolerance((float*) 0x773e24, v, 0.1f) == 0) {
+	if (CompareVector3WithinTolerance((float*) PAN_773E24, v, 0.1f) == 0) {
 		char* obj;
 		float t;
 		int n;
@@ -283,11 +302,11 @@ done:
 		d3_SetNodePosition((char*) d3_ActiveCamera, (int*) v);
 		ret = 1;
 	}
-	*(float*) 0x773e24 = q[0];
-	*(float*) 0x773e28 = q[1];
-	*(float*) 0x773e2c = q[2];
+	*(float*) PAN_773E24 = q[0];
+	*(float*) PAN_773E28 = q[1];
+	*(float*) PAN_773E2C = q[2];
 end:
-	*(float*) 0x774748 = *(float*) ADDR_774744;
-	*(float*) 0x773df4 = *(float*) ADDR_77474C;
+	*(float*) PAN_774748 = *(float*) ADDR_774744;
+	*(float*) PAN_773DF4 = *(float*) ADDR_77474C;
 	return ret;
 }

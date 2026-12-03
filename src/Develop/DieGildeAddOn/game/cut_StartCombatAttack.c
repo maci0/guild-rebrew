@@ -19,6 +19,7 @@ int __cdecl d3snd_QueueSound(int, int, char*, int, int);
 int __cdecl gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
 int __cdecl cm_RequestChTalkAction(char*, int, int, char*);
 void __cdecl gm_ResolveDuelHit(void);
+void __cdecl cut_FinishBombThrow(void);
 void __cdecl cut_FinishPotThrow(void);
 int __cdecl gm_RandomMod(unsigned short);
 
@@ -127,7 +128,7 @@ block_174:
 		goto label_4d84fc;
 	}
 	task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184),
-	                    (void (__cdecl*)(int)) 0x4d4d80, 6, 0x2e, 1);
+	                    (void (__cdecl*)(int)) cut_FinishBombThrow, 6, 0x2e, 1);
 	*(int**) (task + 0x17c) = ent;
 	*(unsigned short**) (task + 0x180) = rec;
 	*(int*) (task + 0x184) = p[5];

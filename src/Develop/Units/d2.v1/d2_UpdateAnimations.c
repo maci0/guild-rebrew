@@ -1,7 +1,11 @@
 extern volatile int g_6b7fb0;
 extern int g_772600;
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_FreeAnimationSlot(int index);
+#else
 void __cdecl d2_ClearAnimationSlot(int index);
+#endif
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x469340: native 0x469386/0x469490 */
 #define ADDR_100E7A4 0xfb62e4
@@ -14,6 +18,77 @@ void __cdecl d2_ClearAnimationSlot(int index);
 /* ADDRESS: GOLDDE 0x00469340 */
 void __cdecl d2_UpdateAnimations(void)
 {
+#if defined(REBREW_GOLD)
+	int delta;
+	int flag;
+	int index;
+	char* p;
+	char* obj;
+	char* frames;
+	signed char c;
+
+	flag = 1;
+	if (g_6b7fb0 - g_772600 == 0) {
+		return;
+	}
+	delta = (unsigned int) (g_6b7fb0 - g_772600) < 1U ? 1 : g_6b7fb0 - g_772600;
+	g_772600 = g_6b7fb0;
+	index = 0;
+	for (p = (char*) 0xf8a524; (int) p < 0xf8a634; index++, p += 0x11) {
+		obj = *(char**) (p - 4);
+		if (obj == 0 || *(signed char*) p < 0) {
+			continue;
+		}
+		p[1] += (char) delta;
+		frames = obj + *(int*) (obj + 0x3e);
+		if ((unsigned char) p[1] <= (unsigned char) frames[*(signed char*) p * 8 + 1]) {
+			continue;
+		}
+		if (p[8] == 0) {
+			p[0]++;
+		}
+		if (p[8] == 1) {
+			p[0]--;
+		}
+		p[1] = 0;
+		if (*(signed char*) p >= *(unsigned short*) (obj + 0x43) && p[8] == 0) {
+			if (obj[0x42] == 0) {
+				p[0] = 0;
+				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
+			}
+			if (obj[0x42] == 1) {
+				p[0] = (char) 0xff;
+				*(unsigned short*) (p + 2) = (unsigned char) frames[*(unsigned short*) (obj + 0x43) * 8 - 8];
+			}
+			if (obj[0x42] == 3) {
+				p[0] = 0;
+				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
+				d2_FreeAnimationSlot(index);
+			}
+			flag = 0;
+		}
+		c = *(signed char*) p;
+		if (c < 0 && p[8] == 1) {
+			if (obj[0x42] == 0) {
+				c = (signed char) (obj[0x43] - 2);
+				p[0] = c;
+				*(unsigned short*) (p + 2) = (unsigned char) frames[c * 8];
+			}
+			if (obj[0x42] == 1) {
+				p[0] = (char) 0xff;
+				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
+			}
+			if (obj[0x42] == 3) {
+				p[0] = 0;
+				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
+				d2_FreeAnimationSlot(index);
+			}
+			flag = 0;
+		} else if (flag != 0) {
+			*(unsigned short*) (p + 2) = (unsigned char) frames[c * 8];
+		}
+	}
+#else
 	int delta;
 	int ebp;
 	int index;
@@ -93,4 +168,5 @@ void __cdecl d2_UpdateAnimations(void)
 			*(unsigned short*) (p + 2) = (unsigned short) (ax - 1);
 		}
 	}
+#endif
 }

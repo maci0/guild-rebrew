@@ -1,6 +1,17 @@
 extern char* d3_CurrentFloor;
 extern char gm_GameTime[];
 
+#if defined(REBREW_GOLD)
+#define FLOOR_TEX_OFF 0x1a64
+#else
+#define FLOOR_TEX_OFF 0x7e24
+#endif
+
+typedef struct FloorTex {
+	char pad[FLOOR_TEX_OFF];
+	char tex[8][0x40];
+} FloorTex;
+
 int __cdecl gm_GetSeason(char*);
 char* __cdecl strstr(char*, char*);
 int __cdecl sprintf(char*, char*, ...);
@@ -15,7 +26,6 @@ void __cdecl d3_UpdateTerrainSeasonTextures(void)
 	char name[0x80];
 	int mode;
 	int found;
-	int off;
 	int i;
 	char* p;
 	char* q;
@@ -29,17 +39,17 @@ void __cdecl d3_UpdateTerrainSeasonTextures(void)
 	}
 	if (mode == 3) {
 		found = 0;
-		for (off = 0; !found && off < 0x200; off += 0x40) {
-			if (d3_CurrentFloor[off + 0x7e24] != 0 &&
-			    strstr(&d3_CurrentFloor[off + 0x7e24], "_SNOW") != 0) {
+		for (i = 0; !found && i < 8; i++) {
+			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
+			    strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_SNOW") != 0) {
 				found = 1;
 			}
 		}
 		if (found) {
 			return;
 		}
-		for (off = 0, i = 0; off < 0x200; off += 0x40, i++) {
-			p = &d3_CurrentFloor[off + 0x7e24];
+		for (i = 0; i < 8; i++) {
+			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
 			if (*p == 0) {
 				continue;
 			}
@@ -71,17 +81,17 @@ void __cdecl d3_UpdateTerrainSeasonTextures(void)
 	}
 	if (mode == 2) {
 		found = 0;
-		for (off = 0; !found && off < 0x200; off += 0x40) {
-			if (d3_CurrentFloor[off + 0x7e24] != 0 &&
-			    strstr(&d3_CurrentFloor[off + 0x7e24], "_HERBST") != 0) {
+		for (i = 0; !found && i < 8; i++) {
+			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
+			    strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_HERBST") != 0) {
 				found = 1;
 			}
 		}
 		if (found) {
 			return;
 		}
-		for (off = 0, i = 0; off < 0x200; off += 0x40, i++) {
-			p = &d3_CurrentFloor[off + 0x7e24];
+		for (i = 0; i < 8; i++) {
+			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
 			if (*p == 0) {
 				continue;
 			}
@@ -113,17 +123,17 @@ void __cdecl d3_UpdateTerrainSeasonTextures(void)
 	}
 	if (mode == 0) {
 		found = 0;
-		for (off = 0; !found && off < 0x200; off += 0x40) {
-			if (d3_CurrentFloor[off + 0x7e24] != 0 &&
-			    strstr(&d3_CurrentFloor[off + 0x7e24], "_FRUEHLING") != 0) {
+		for (i = 0; !found && i < 8; i++) {
+			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
+			    strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_FRUEHLING") != 0) {
 				found = 1;
 			}
 		}
 		if (found) {
 			return;
 		}
-		for (off = 0, i = 0; off < 0x200; off += 0x40, i++) {
-			p = &d3_CurrentFloor[off + 0x7e24];
+		for (i = 0; i < 8; i++) {
+			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
 			if (*p == 0) {
 				continue;
 			}
@@ -155,19 +165,19 @@ void __cdecl d3_UpdateTerrainSeasonTextures(void)
 	}
 	if (mode == 1) {
 		found = 0;
-		for (off = 0; !found && off < 0x200; off += 0x40) {
-			if (d3_CurrentFloor[off + 0x7e24] != 0 &&
-			    (strstr(&d3_CurrentFloor[off + 0x7e24], "_FRUEHLING") != 0 ||
-			     strstr(&d3_CurrentFloor[off + 0x7e24], "_HERBST") != 0 ||
-			     strstr(&d3_CurrentFloor[off + 0x7e24], "_SNOW") != 0)) {
+		for (i = 0; !found && i < 8; i++) {
+			if (((FloorTex*) d3_CurrentFloor)->tex[i][0] != 0 &&
+			    (strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_FRUEHLING") != 0 ||
+			     strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_HERBST") != 0 ||
+			     strstr(((FloorTex*) d3_CurrentFloor)->tex[i], "_SNOW") != 0)) {
 				found = 1;
 			}
 		}
 		if (found == 0) {
 			return;
 		}
-		for (off = 0, i = 0; off < 0x200; off += 0x40, i++) {
-			p = &d3_CurrentFloor[off + 0x7e24];
+		for (i = 0; i < 8; i++) {
+			p = ((FloorTex*) d3_CurrentFloor)->tex[i];
 			if (*p == 0) {
 				continue;
 			}

@@ -12,6 +12,12 @@ int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
 void __cdecl d3_VisitSceneObjects(char*, int, int, char(__cdecl*)(char*), char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 
+#ifdef REBREW_GOLD
+#define CONQUER_NODE_OWNER_OFF 0x200
+#else
+#define CONQUER_NODE_OWNER_OFF 0x204
+#endif
+
 /* ADDRESS: GOLDTL 0x004d36e0 */
 /* ADDRESS: GOLDDE 0x004c09d0 */
 char* __cdecl d3_FindNearestConquerNode(char* e)
@@ -38,7 +44,7 @@ char* __cdecl d3_FindNearestConquerNode(char* e)
         dx = pos[0] - *(float*) (c + 0x4c);
         dy = pos[1] - *(float*) (c + 0x50);
         dz = pos[2] - *(float*) (c + 0x54);
-        parent = *(char**) (c + 0x204);
+        parent = *(char**) (c + CONQUER_NODE_OWNER_OFF);
         d = sqrt(dz * dz + dy * dy + dx * dx);
         if (parent != 0) {
             if (gm_EntitiesDifferByOwnerPtr(e, parent) != 0) {
@@ -58,7 +64,7 @@ char* __cdecl d3_FindNearestConquerNode(char* e)
             res = c;
         }
     }
-    if (*(char**) (res + 0x204) == e) {
+    if (*(char**) (res + CONQUER_NODE_OWNER_OFF) == e) {
         res = 0;
     }
     return res;

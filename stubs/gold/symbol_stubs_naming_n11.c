@@ -53,9 +53,7 @@ void __cdecl d2_CloseAllEntityStatusPopups(void)
 
 
 
-void __cdecl d2_DrawSkillBar(int a, int b, char* c, int d, int e)
-{
-}
+
 
 void __cdecl d2_DrawWindowBackground(int a, int b)
 {

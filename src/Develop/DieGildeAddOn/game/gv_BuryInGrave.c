@@ -17,9 +17,10 @@ typedef struct PoolEntry5 {
 } PoolEntry5;
 #pragma pack(pop)
 
+/* ADDRESS: GOLD 0x004f0240 */
 /* ADDRESS: GOLDTL 0x004f2350 */
 /* ADDRESS: GOLDDE 0x004de410 */
-int __cdecl gv_BuryInGrave(int e)
+int __cdecl gv_BuryInGrave(char* e)
 {
 	char* p;
 	char* q;

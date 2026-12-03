@@ -1,4 +1,12 @@
 #include <string.h>
+
+#if defined(REBREW_GOLD)
+#define SHP_ALLOC_TAG 0x5fee3c
+#define SHP_HALF_MASK 0xf8a11c
+#else
+#define SHP_ALLOC_TAG 0x67d9fc
+#define SHP_HALF_MASK 0x100eb6c
+#endif
 void* __cdecl m_alloc(unsigned int, char*);
 int __cdecl d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
 void __cdecl shp_WriteFrameOffsets(int*, int*);
@@ -22,7 +30,7 @@ int __cdecl shp_Convert24To16(char* raw)
 	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) != -1) {
 		size = *(int*) src - *(int*) ((char*) src + 0x2e);
-		res = m_alloc(size, (char*) 0x67d9fc);
+		res = m_alloc(size, (char*) SHP_ALLOC_TAG);
 		memcpy(res, src, 0x32);
 
 
@@ -52,7 +60,7 @@ int __cdecl shp_Convert24To16(char* raw)
 					}
 					if (*(unsigned char*) ((char*) src + 0xd) == 1) {
 						work[k] = (unsigned short) ((work[k] >> 1) &
-						    *(unsigned short*) 0x100eb6c);
+						    *(unsigned short*) SHP_HALF_MASK);
 					}
 				}
 				memcpy(out + 8, work, *(unsigned int*) (p + 4) * 2);
@@ -73,7 +81,7 @@ int __cdecl shp_Convert24To16(char* raw)
 		return (int) res;
 	}
 	size = *(int*) src - *(int*) ((char*) src + 0x2e);
-	res = m_alloc(size, (char*) 0x67d9fc);
+	res = m_alloc(size, (char*) SHP_ALLOC_TAG);
 	memcpy(res, src, 0x32);
 
 
@@ -95,7 +103,7 @@ int __cdecl shp_Convert24To16(char* raw)
 				    *((unsigned char*) s + 2));
 				if (*(unsigned char*) ((char*) src + 0xd) == 1) {
 					work[i] = (unsigned short) ((work[i] >> 1) &
-					    *(unsigned short*) 0x100eb6c);
+					    *(unsigned short*) SHP_HALF_MASK);
 				}
 				i++;
 			}

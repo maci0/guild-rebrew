@@ -17,32 +17,64 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearCombatHudSlots(void);
 void __cdecl d2_InitCombatUnitCards(void);
 
+#if defined(REBREW_GOLD)
+#define HUD_CTRL_STRIDE 0x2ec
+#define HUD_WIN_STRIDE 0x3c4
+#define HUD_WIN_CHILD_OFF 0x30c
+#define HUD_CTRL_FLAG_A 0x5c
+#define HUD_CTRL_GAUGE_OFF 0x74
+#define HUD_CTRL_GAUGE_TYPE unsigned short
+#define HUD_CTRL_FLAG_B 0x4c
+#define HUD_WIN_WIDTH(p) (*(short*) ((p) + 8))
+#define HUD_FORM_NAME_OFF 0x714
+#define HUD_DIALOG_SLOT_OFF 0x342c
+#define HUD_GAUGE_MAX_OFF 0x800
+#define HUD_SUBFORM_OFF 0x804
+#else
+#define HUD_CTRL_STRIDE 0x2f4
+#define HUD_WIN_STRIDE 0x3cc
+#define HUD_WIN_CHILD_OFF 0x31c
+#define HUD_CTRL_FLAG_A 0x6c
+#define HUD_CTRL_GAUGE_OFF 0x84
+#define HUD_CTRL_GAUGE_TYPE unsigned int
+#define HUD_CTRL_FLAG_B 0x5c
+#define HUD_WIN_WIDTH(p) (*(int*) ((p) + 0xc))
+#define HUD_FORM_NAME_OFF 0x72c
+#define HUD_DIALOG_SLOT_OFF 0xa00
+#define HUD_GAUGE_MAX_OFF 0x818
+#define HUD_SUBFORM_OFF 0x81c
+#endif
+
 /* ADDRESS: GOLDTL 0x004d7e50 */
 /* ADDRESS: GOLDDE 0x004c4da0 */
 void __cdecl d2_InitCombatHud(void)
 {
 	int dialog;
 
-	dialog = d2_LoadForm(0, 0, ((int) &g_68b7a4 + 0x72c));
-	*(unsigned int*) ((int) &g_772514 + 0xa00) = dialog;
+	dialog = d2_LoadForm(0, 0, ((int) &g_68b7a4 + HUD_FORM_NAME_OFF));
+	*(unsigned int*) ((int) &g_772514 + HUD_DIALOG_SLOT_OFF) = dialog;
 	d2_CenterForm(dialog, 3);
 	d2_SetForm(dialog, 0);
 	*(unsigned int*) ((int) &g_68b7a4 + 0x4) = d2_AddWindowTextButton(0x10, 0xc, 0xbf,
 	                                         *(unsigned int*) &g_14a9a14,
 	                                         *(unsigned int*) &g_772514);
 	*(unsigned int*) (*(unsigned int*) (int) &d2_Controls +
-	                  *(unsigned int*) ((int) &g_68b7a4 + 0x4) * 0x2f4 + 0x6c) = 1;
+	                  *(unsigned int*) ((int) &g_68b7a4 + 0x4) * HUD_CTRL_STRIDE +
+	                  HUD_CTRL_FLAG_A) = 1;
 	d2_CenterElement(*(unsigned int*) ((int) &g_68b7a4 + 0x4));
 	*(unsigned int*) &g_68b7a4 = d2_AddWindowValueGauge(
-	    (*(int*) (*(unsigned int*) ((int) &g_772514 + 0x48) + 0xc) - 0x190) / 2, 0x37, 0x190, 0,
-	    *(unsigned int*) ((int) &g_68b7a4 + 0x818), 0x83, 0x42, *(unsigned int*) &g_772514);
+	    (HUD_WIN_WIDTH(*(unsigned int*) ((int) &g_772514 + 0x48)) - 0x190) / 2, 0x37, 0x190, 0,
+	    *(unsigned int*) ((int) &g_68b7a4 + HUD_GAUGE_MAX_OFF), 0x83, 0x42,
+	    *(unsigned int*) &g_772514);
+	*(HUD_CTRL_GAUGE_TYPE*) (*(unsigned int*) (int) &d2_Controls +
+	                         *(unsigned int*) &g_68b7a4 * HUD_CTRL_STRIDE +
+	                         HUD_CTRL_GAUGE_OFF) = 0x54;
 	*(unsigned int*) (*(unsigned int*) (int) &d2_Controls +
-	                  *(unsigned int*) &g_68b7a4 * 0x2f4 + 0x84) = 0x54;
-	*(unsigned int*) (*(unsigned int*) (int) &d2_Controls +
-	                  *(int*) (*(unsigned int*) &g_772514 * 0x3cc + ((int) &d2_Controls + 0x31c)) *
-	                      0x2f4 +
-	                  0x5c) = 1;
-	d2_SetForm(*(unsigned int*) ((int) &g_68b7a4 + 0x81c), 0);
+	                  *(int*) (*(unsigned int*) &g_772514 * HUD_WIN_STRIDE +
+	                           ((int) &d2_Controls + HUD_WIN_CHILD_OFF)) *
+	                      HUD_CTRL_STRIDE +
+	                  HUD_CTRL_FLAG_B) = 1;
+	d2_SetForm(*(unsigned int*) ((int) &g_68b7a4 + HUD_SUBFORM_OFF), 0);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	d2_ClearCombatHudSlots();
 	d2_InitCombatUnitCards();

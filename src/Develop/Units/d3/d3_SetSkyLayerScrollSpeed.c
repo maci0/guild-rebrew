@@ -21,13 +21,14 @@ void __cdecl d3_SetSkyLayerFade(int owner, char* layer, char targetAlpha, float 
 	if (owner == 0 || layer == 0) {
 		return;
 	}
-	layer[0x24] = layer[0x26];
 	if (duration != 0.0f) {
+		layer[0x24] = layer[0x26];
 		*(int*) (layer + 0xc) = 0;
 		layer[0x25] = targetAlpha;
-		*(float*) (layer + 0x10) = (float) (1.0 / (double) duration);
+		*(float*) (layer + 0x10) = 1.0f / duration;
 		return;
 	}
+	layer[0x24] = layer[0x26];
 	*(float*) (layer + 0xc) = 1.0f;
 	*(int*) (layer + 0x10) = 0;
 	layer[0x25] = layer[0x26];

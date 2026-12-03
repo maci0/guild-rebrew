@@ -1,5 +1,20 @@
 
 
+#if defined(REBREW_GOLD)
+// SIZE 0x3c4
+typedef struct {
+	char pad0[8];
+	short width;
+	short height;
+	char padc[0x3c4 - 0xc];
+} Slot;
+
+// SIZE 0x2ac
+typedef struct {
+	int owner;
+	char pad4[0x2ac - 4];
+} Item;
+#else
 // SIZE 0x3cc
 typedef struct {
 	char pad0[0xc];
@@ -13,6 +28,7 @@ typedef struct {
 	int owner;
 	char pad4[0x2bc - 4];
 } Item;
+#endif
 
 // SIZE 0x34
 #include "Develop/Units/d2.v1/d2_dependency_node.h"

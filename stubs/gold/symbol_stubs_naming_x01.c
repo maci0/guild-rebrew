@@ -367,10 +367,7 @@ void __cdecl d3_LoadTextureSurfaceTl(void* resource)
 {
 }
 
-int __cdecl d3_PanCameraFromInput(void)
-{
-	return 0;
-}
+
 
 void __cdecl d3_RegisterSceneObjectTl(char* object)
 {
@@ -403,9 +400,7 @@ char __cdecl d3_ToggleObjectHighlightCallback(char* a, char on)
 	return 0;
 }
 
-void __cdecl d3_UpdateCameraFromMouse(void)
-{
-}
+
 
 int __cdecl d3_UpdateObjectAnimPose(char* a)
 {
@@ -804,16 +799,11 @@ void __cdecl he_UpdateRobberyAction(void)
 {
 }
 
-void __cdecl hst_ParseCommandline_2nd_Pass(int a)
-{
-}
 
 
 
-int __cdecl hst_ParseText_Fake_2nd_Pass(int a, int b)
-{
-	return 0;
-}
+
+
 
 
 

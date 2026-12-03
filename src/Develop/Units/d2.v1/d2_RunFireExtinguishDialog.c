@@ -26,6 +26,12 @@ char* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendSetHE(int, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLDDE)
+#define FIRE_SUCCESS_SLOT 0x145025c
+#else
+#define FIRE_SUCCESS_SLOT 0x14ab2fc
+#endif
+
 /* ADDRESS: GOLDTL 0x005c3cc0 */
 /* ADDRESS: GOLDDE 0x005a6100 */
 void __cdecl d2_RunFireExtinguishDialog(char* e)
@@ -83,7 +89,7 @@ void __cdecl d2_RunFireExtinguishDialog(char* e)
 						do {
 							if (*(int*) (ent + 0xac) == *(int*) (e + 1)) {
 								*(int*) (ent + 0x84) = cm_SendSetHE(-1, (int) ent);
-								d2_ShowModalMessageBox((*(int*) 0x14ab2fc), 4);
+								d2_ShowModalMessageBox((*(int*) FIRE_SUCCESS_SLOT), 4);
 								goto done;
 							}
 							ent = he_fn_Handlung();

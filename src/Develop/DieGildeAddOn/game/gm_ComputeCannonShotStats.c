@@ -1,3 +1,4 @@
+/* ADDRESS: GOLD 0x004ef000 */
 /* ADDRESS: GOLDTL 0x004f0f60 */
 /* ADDRESS: GOLDDE 0x004dd1d0 */
 void __cdecl gm_ComputeCannonShotStats(int value, int* out)

@@ -13,6 +13,16 @@ void __cdecl d3_RebuildSceneQuadtreeAndLighting(void);
 void __cdecl d3_ReleaseUnusedSceneObjects(void);
 void __cdecl d3sm_Rebuild(int, int);
 
+#if defined(REBREW_GOLD)
+#define WORLD_OBJ_FLAGS_OFF 0x212
+#define WORLD_OBJ_FLAGS_MASK 0xf7
+#define WORLD_OBJ_FLAGS_OR 4
+#else
+#define WORLD_OBJ_FLAGS_OFF 0x216
+#define WORLD_OBJ_FLAGS_MASK 0xfd
+#define WORLD_OBJ_FLAGS_OR 1
+#endif
+
 /* ADDRESS: GOLDDE 0x004ff980 */
 void __cdecl d3_RebuildWorldScene(void)
 {
@@ -22,7 +32,7 @@ void __cdecl d3_RebuildWorldScene(void)
 	for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
 		o = *(char**) (e + 0x61);
 		if (o != 0) {
-			o[0x216] = (o[0x216] & 0xfd) | 1;
+			o[WORLD_OBJ_FLAGS_OFF] = (o[WORLD_OBJ_FLAGS_OFF] & WORLD_OBJ_FLAGS_MASK) | WORLD_OBJ_FLAGS_OR;
 			gm_UpdateBuildingSmokeEffect(e);
 		}
 	}

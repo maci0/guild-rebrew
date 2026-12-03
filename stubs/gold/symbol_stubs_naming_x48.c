@@ -79,9 +79,7 @@ void __cdecl d2_RunWirtshausTableMenu(int a, void* b)
 {
 }
 
-void __cdecl d3_ResetWorldSceneState(void)
-{
-}
+
 
 char __cdecl fcn_0043b670(char* a, void* b)
 {

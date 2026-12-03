@@ -137,3 +137,105 @@ char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 	}
 	return 1;
 }
+
+#include <math.h>
+char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int,
+    char (__cdecl*)(char*, void*), void*);
+
+/* Inferred: recover a texture's coordinates at a screen point from its four corners. */
+/* ADDRESS: GOLD 0x00448e60 */
+char __cdecl d3_PickTextureCoordinates(float screenX, float screenY, char* node,
+    int texture, float* outU, float* outV)
+{
+    CornerBoundsOut corners;
+    float *point[4], *uv[4], *p, *q, *r;
+    float minimum[2], minSum, maxSum, maxDifference, x, y, sum, difference;
+    float ax, ay, az, bx, by, bz, nx, ny, nz, crossXY1, crossXY2;
+    float dx, dy, dz, denominator, distance, ix, iy, iz, cx, cy, cz;
+    float coefficientA, coefficientB;
+    int i, j, low, high, side, remaining, alternate;
+    if (!texture) return 0;
+    corners.target_tex = texture;
+    corners.tl_x = *(int*)0x1463598 - 1;
+    corners.tl_y = *(int*)0x1463594 - 1;
+    corners.tr_x = 0;
+    corners.tr_y = corners.tl_y;
+    corners.bl_x = corners.tl_x;
+    corners.bl_y = 0;
+    corners.br_x = 0;
+    corners.br_y = 0;
+    corners.found = 0;
+    d3_VisitSceneObjectsUntilStopped(*(char**)0x5fb5b0, node, 0x40,
+        (char (__cdecl*)(char*, void*))d3_CollectPolyScreenCorners, &corners);
+    if (!corners.found) return 0;
+    point[0] = (float*)corners.v04;
+    point[1] = (float*)corners.v14;
+    point[2] = (float*)corners.v24;
+    point[3] = (float*)corners.v34;
+    uv[0] = (float*)corners.uv44;
+    uv[1] = (float*)corners.uv4c;
+    uv[2] = (float*)corners.uv54;
+    uv[3] = (float*)corners.uv5c;
+    minimum[0] = 1.0e10f;
+    minimum[1] = *(float*)0x5ebaa4;
+    for (i = 0; i < 4; ++i) {
+        for (j = 0; j < 2; ++j) {
+            if (!(uv[i][j] > minimum[j])) minimum[j] = uv[i][j];
+        }
+    }
+    for (i = 0; i < 4; ++i) {
+        uv[i][0] -= minimum[0];
+        uv[i][1] -= minimum[1];
+        uv[i][1] = *(float*)0x5eb780 - uv[i][1];
+    }
+    minSum = 1.0e10f;
+    maxSum = maxDifference = -1.0e10f;
+    low = high = side = -1;
+    for (i = 0; i < 4; ++i) {
+        x = (float)fabs(uv[i][0]);
+        y = (float)fabs(uv[i][1]);
+        difference = y - x;
+        if (difference > maxDifference) { maxDifference = difference; side = i; }
+        sum = x + y;
+        if (sum > maxSum) { maxSum = sum; high = i; }
+        if (sum < minSum) { minSum = sum; low = i; }
+    }
+    if (side == -1 || high == -1 || low == -1 || side == high || side == low || high == low) return 0;
+    remaining = 0;
+    while (remaining == side || remaining == high || remaining == low) ++remaining;
+    dx = screenX - *(float*)0xfe75fc;
+    dy = -(screenY - *(float*)0xfe7604);
+    dz = *(float*)0xfc5348;
+    for (alternate = 0; alternate < 2; ++alternate) {
+        p = point[alternate ? remaining : side];
+        q = point[alternate ? low : high];
+        r = point[alternate ? high : low];
+        ax = p[0] - q[0]; ay = p[1] - q[1]; az = p[2] - q[2];
+        bx = p[0] - r[0]; by = p[1] - r[1]; bz = p[2] - r[2];
+        nx = ay * bz - by * az;
+        ny = bx * az - bz * ax;
+        crossXY1 = ax * by;
+        crossXY2 = bx * ay;
+        nz = crossXY1 - crossXY2;
+        denominator = (nz * dz + ny * dy) + nx * dx;
+        if (!(fabs(denominator) > *(double*)0x5ebb38)) return 0;
+        distance = (((nz * p[2] + ny * p[1]) + nx * p[0]) +
+            ((nz + ny) + nx) * *(float*)0x5eb788) / denominator;
+        ix = distance * dx; iy = distance * dy; iz = distance * dz;
+        cx = p[0] - ix; cy = p[1] - iy; cz = p[2] - iz;
+        coefficientB = (cx * ay - cy * ax) / (crossXY2 - crossXY1);
+        cx = bx * -coefficientB + cx;
+        cy = by * -coefficientB + cy;
+        cz = bz * -coefficientB + cz;
+        /* Native averages all three axis ratios, including zero-axis divisions. */
+        coefficientA = ((cz / az + cy / ay) + cx / ax) * *(float*)0x5eb948;
+        if (!alternate && coefficientA + coefficientB > *(double*)0x5eb8a8) continue;
+        break;
+    }
+    if (!(coefficientA >= 0 && coefficientA <= 1 && coefficientB >= 0 && coefficientB <= 1)) return 0;
+    *outU = (float)((fabs(uv[high][0]) - fabs(uv[side][0])) *
+        (alternate ? *(float*)0x5eb780 - coefficientA : coefficientA) + fabs(uv[side][0]));
+    *outV = (float)(*(double*)0x5eb8a8 - ((fabs(uv[low][1]) - fabs(uv[side][1])) *
+        (alternate ? *(float*)0x5eb780 - coefficientB : coefficientB) + fabs(uv[side][1])));
+    return 1;
+}

@@ -304,9 +304,7 @@ int __cdecl d3_UpdateMineExplosions(void)
 	return 0;
 }
 
-void __cdecl d3_UpdateTerrainSeasonTextures(void)
-{
-}
+
 
 int __cdecl ecmd_PrintFloat(void)
 {
@@ -387,9 +385,7 @@ void __cdecl he_StartVorkommenGefundenMsg(char* a)
 
 
 
-void __cdecl init_AssignBuildingNames(void)
-{
-}
+
 
 int __cdecl io_SelectDelimitedString(char* a, int b, int c)
 {

@@ -10,15 +10,24 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
  
-extern float g_662c30;
 extern float g_66417c;
-extern float g_6652e8[];
 extern int g_6652f8[];
+#if defined(REBREW_GOLD)
+extern void* __cdecl gv_FindSlotEntryFilteredGold(void* a, void* b, int c, void* d, int e);
+extern int __cdecl gv_GetEntryIndexByKind(char* a, void* e);
+#define FindSlotEntryFiltered gv_FindSlotEntryFilteredGold
+#define gm_GetEntitySlotIndex gv_GetEntryIndexByKind
+#define g_662c30 (*(float*) 0x5eba6c)
+#define g_6652e8 ((float*) 0x5ee044)
+#else
+extern float g_662c30;
+extern float g_6652e8[];
+extern void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
+extern int __cdecl gm_GetEntitySlotIndex(char* a, void* e);
+#endif
 
 extern unsigned short __cdecl gm_RandomMod(int a);
 extern float __cdecl gm_RandomFloat01(void);
-extern void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
-extern int __cdecl gm_GetEntitySlotIndex(char* a, void* e);
 extern int __cdecl gv_SendExtendProductionTime(int slot, int record, int item, int value, int a, int b);
 extern int __cdecl gv_SendSetGraveOwner(int a, int record, int item, int value);
 extern int __cdecl cm_CountOccupiedBuildingStats(char* record);
@@ -34,6 +43,7 @@ extern char gm_EntitySlotTable[];
 extern int __cdecl gm_IsSlotEntryValid();
 extern int __cdecl cm_SendCopyEntityData(void* msg);
 
+/* ADDRESS: GOLD 0x004f1de0 */
 /* ADDRESS: GOLDTL 0x004f3ef0 */
 /* ADDRESS: GOLDDE 0x004dffb0 */
 void __cdecl gv_UpdateGraveyardPlots(char* entity)

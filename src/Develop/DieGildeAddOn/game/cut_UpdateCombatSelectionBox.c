@@ -20,6 +20,14 @@ int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
 void __cdecl d3_SetObjectGreyTint(int, int);
 void __cdecl cut_ClearStatusOverlaySlots(void);
 
+#if defined(REBREW_GOLD)
+#define SELBOX_TINT_OFF 0x212
+#define SELBOX_TINT_MASK 2
+#else
+#define SELBOX_TINT_OFF 0x215
+#define SELBOX_TINT_MASK 0x80
+#endif
+
 /* ADDRESS: GOLDTL 0x004d1790 */
 /* ADDRESS: GOLDDE 0x004bea80 */
 void __cdecl cut_UpdateCombatSelectionBox(int a0)
@@ -27,6 +35,8 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 	char** q;
 	char* o;
 	char* p;
+	char sel;
+	unsigned char flags;
 
 	if (g_14ce8d4 == 0) {
 		if (d3_SelectionBoxActive != 0)
@@ -65,14 +75,16 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 		o = *q;
 		if (o == 0)
 			continue;
-		if (*(char*) (*(int*) (o + 0x184) + 0x8c) & 0x40)
+		if (*(int*) (*(int*) (o + 0x184) + 0x8c) & 0x40)
 			continue;
+		sel = *(char*) (o + 0x188);
 		p = (char*) *(int*) (*(int*) (o + 0x184) + 0x34);
-		if (*(char*) (o + 0x188)) {
-			if ((*(unsigned char*) (p + 0x215) & 0x80) == 0)
+		flags = *(unsigned char*) (p + SELBOX_TINT_OFF);
+		if (sel != 0) {
+			if ((SELBOX_TINT_MASK & flags) == 0)
 				d3_SetObjectGreyTint((int) p, 1);
 		} else {
-			if ((*(unsigned char*) (p + 0x215) & 0x80) == 0x80)
+			if ((flags & SELBOX_TINT_MASK) == SELBOX_TINT_MASK)
 				d3_SetObjectGreyTint((int) p, 0);
 		}
 	}

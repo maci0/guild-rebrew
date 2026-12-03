@@ -37,17 +37,19 @@ void __cdecl d2_CenterElement(int slot)
 #if defined(REBREW_GOLD)
 	char* s;
 	char* r;
+	int x, y;
 
 	s = (char*) &g_00f8f080[slot];
 	if (*(int*) (s + 0x5c) != 0) {
 		r = *(char**) (s + 0x30);
 		if (r != 0) {
-			d2_MoveElement(*(short*) (r + 8) / 2 - *(short*) (s + 0x14) / 2 + *(short*) (r + 4),
-			    *(short*) (s + 0x12), slot);
-			return;
+			x = *(short*)(r + 8) / 2 - *(short*)(s + 0x14) / 2 + *(short*)(r + 4);
+			y = *(short*)(s + 0x12);
+		} else {
+			x = g_00fb9072 / 2 - *(short*)(s + 0x14) / 2;
+			y = *(short*)(s + 0x12);
 		}
-		d2_MoveElement(g_00fb9072 / 2 - *(short*) (s + 0x14) / 2,
-		    *(short*) (s + 0x12), slot);
+		d2_MoveElement(x, y, slot);
 	}
 #else
 	D2_CENTER_ELEMENT_SLOT* s;

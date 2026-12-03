@@ -99,17 +99,13 @@ float __cdecl gm_CalcMarketSlotPrice(int a, int b)
 
 
 
-void __cdecl gm_InitStartingEntitiesAndRelations(void)
-{
-}
+
 
 void __cdecl gm_RefreshLocalMarketStock(int a)
 {
 }
 
-void __cdecl gm_UpdateBuildingSmokeEffect(char* a)
-{
-}
+
 
 
 

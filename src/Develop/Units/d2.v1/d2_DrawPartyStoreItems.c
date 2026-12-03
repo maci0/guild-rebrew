@@ -46,13 +46,13 @@ int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
-	char pad00[0x18];
-	int width;
-	char pad1c[0x50];
+	char pad00[0x14];
+	short width;
+	char pad16[0x46];
 	int value_06c;
-	char pad70[0x14];
-	int font;
-	char pad88[0x2f4 - 0x88];
+	char pad60[0x14];
+	short font;
+	char pad76[0x2ec - 0x76];
 } D2_CONTROL_TL;
 #endif
 void __cdecl d2_SetLabelText(int, char*);
@@ -92,16 +92,16 @@ int __cdecl d2_DrawPartyStoreItems(int x, int y, int mode)
 			d2_AddElementToWindow(px, py, e->id + 0xdf, d2_CurrentWindowId);
 			tx = px - 0x10;
 			lbl = d2_ShowTxt(tx, py - 0xf, &(*(char*)str_empty), d2_CurrentWindowId);
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[lbl].font) = 0x56;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[lbl].width) = 0x50;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[lbl].value_06c) = 1;
+			((D2_CONTROL_TL*)d2_Controls)[lbl].font = 0x56;
+			((D2_CONTROL_TL*)d2_Controls)[lbl].width = 0x50;
+			((D2_CONTROL_TL*)d2_Controls)[lbl].value_06c = 1;
 			sprintf(text, "%i ", e->count);
 			strcat(text, g_14b52c0);
 			d2_SetLabelText(lbl, text);
 			lbl = d2_ShowTxt(tx, py + 0x34, &(*(char*)str_empty), d2_CurrentWindowId);
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[lbl].font) = 0x56;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[lbl].width) = 0x50;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[lbl].value_06c) = 1;
+			((D2_CONTROL_TL*)d2_Controls)[lbl].font = 0x56;
+			((D2_CONTROL_TL*)d2_Controls)[lbl].width = 0x50;
+			((D2_CONTROL_TL*)d2_Controls)[lbl].value_06c = 1;
 			io_FormatTextBuffer(text, "%T", (int) gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count);
 			d2_SetLabelText(lbl, text);
 			total = (int)(gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count + total);

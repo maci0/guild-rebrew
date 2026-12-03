@@ -124,7 +124,9 @@ void __cdecl d3_ResetWorldSceneState(void)
 	}
 	d3_TraverseSceneObjects((*(Scene**)&d3_ActiveScene), 0, 0xe0, d3_ApplyVegetationTextureSet);
 	d3_TraverseSceneObjects((*(Scene**)&d3_ActiveScene), 0, 0xc0, d3_ApplySeasonTextureSet);
+#if !defined(REBREW_GOLD)
 	d3_SetExteriorLightingDefaults();
+#endif
 	if ((*(Scene**)&d3_ActiveScene) != 0 && (*(Scene**)&d3_ActiveScene)->hook != 0 && (*(Scene**)&d3_ActiveScene)->hook->notify != 0) {
 		(*(Scene**)&d3_ActiveScene)->hook->notify((*(Scene**)&d3_ActiveScene), 4, (*(Scene**)&d3_ActiveScene)->hook->arg, 0);
 	}
