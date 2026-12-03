@@ -1925,7 +1925,13 @@ int __cdecl gm_RemoveObjectByType(int a, int b)
 /* ADDRESS: SERVERDE 0x10014f00 */
 void __cdecl gm_ClearObjektResources(LinkedNode* node)
 {
-#ifndef REBREW_SERVER
+#if defined(REBREW_SERVERDE)
+    /* The German server keeps the client's test with the action compiled out: still a bare ret, but unlike an
+       empty body it does not let compiler 9044 drop the calls in gm_RemoveLinkedNodeById and
+       gm_FreeObjectListRecursive (SERVERDE 0x10014f10, 0x10014f90). g_item_def_table is the server's lpObjektePROT. */
+    if ((g_item_def_table + node->type * 64)[node->type] == 0x1d && *(int*) ((char*) node + 0x29) != 0) {
+    }
+#elif !defined(REBREW_SERVER)
     if ((lpObjektePROT + node->type * 64)[node->type] == 0x1d && *(int*) ((char*) node + 0x29) != 0) {
         rt_FreeRoutePoints(*(char**) ((char*) node + 0x29));
         *(int*) ((char*) node + 0x29) = 0;
