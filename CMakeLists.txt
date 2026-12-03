@@ -1060,6 +1060,8 @@ if (MSVC_FOR_DECOMP)
       "/OPT:NOICF"
       # LIBCMT objects in the reference's order, one /INCLUDE per object.
       "@${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp"
+      # selectany COMDAT order: the English list without its float literals, whose German order differs (O18).
+      "/ORDER:@${PROJECT_SOURCE_DIR}/layout/server_de.dll/common-data-order.txt"
       "/MAP:${CMAKE_CURRENT_BINARY_DIR}/server.map")
   endif()
 endif()
