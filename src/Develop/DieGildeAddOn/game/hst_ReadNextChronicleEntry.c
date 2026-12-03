@@ -6,10 +6,11 @@ int __cdecl hst_ParseDate(int, int, int*, int);
 int __cdecl hst_ParseTextPasses(char*, int, int);
 
 #if defined(REBREW_GOLD)
-#define g_67fca8 (*(int*)0x601040)
-#define g_67fca4 (*(int*)0x60103c)
-#define hst_HistoryTextActive (*(unsigned char*)0x6f0724)
-#define gm_GameTime (*(pos14_7f4c00*) &g_current_year)
+extern int hst_HistoryTextCursor;
+#define g_67fca8 hst_HistoryTextCursor
+extern int hst_HistoryTextSize;
+#define g_67fca4 hst_HistoryTextSize
+#define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
 #endif
 
 /* ADDRESS: GOLDTL 0x004b3720 */

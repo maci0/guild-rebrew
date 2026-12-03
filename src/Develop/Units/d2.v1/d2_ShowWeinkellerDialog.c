@@ -15,6 +15,12 @@ int __cdecl gm_CountChildren(char* e, int* out_count);
 int __cdecl d2_ShowModalMessageBox(char* text, int flags);
 int __cdecl d2_DestroyForm(int k);
 
+#if defined(REBREW_GOLD)
+#define WEINKELLER_OK_ACTION 0
+#else
+#define WEINKELLER_OK_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x005a06a0 */
 /* ADDRESS: GOLDDE 0x00585520 */
 void __cdecl d2_ShowWeinkellerDialog(void)
@@ -38,7 +44,7 @@ void __cdecl d2_ShowWeinkellerDialog(void)
 		else if (*(char*) ((int) &io_RightButtonReleased + 0xe21) != 0) {
 			*&d2_DialogCloseRequested = 1;
 		}
-		else if ((mode = *&d2_DialogButtonAction) == 2) {
+		else if ((mode = *&d2_DialogButtonAction) == WEINKELLER_OK_ACTION) {
 			n = 0;
 			if (gm_CountChildren(slot, &n) != 0) {
 				gm_ApplyEntityHealthDelta(*(unsigned short*) slot, -2000);

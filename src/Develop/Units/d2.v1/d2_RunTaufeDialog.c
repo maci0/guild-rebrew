@@ -1,4 +1,5 @@
 extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
 extern int d2_CurrentWindowId;
@@ -42,6 +43,21 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+#define TAUFE_FORM ((char*)0x62bef0)
+#define TAUFE_BOUNDS d2_UpdateWindowSpriteBounds
+#define TAUFE_TABLE ((char*)0x770b80)
+#define TAUFE_YEAR (*(int*)0x770ae0)
+#else
+#define TAUFE_FORM "Locations\\Kirche\\Taufe"
+#define TAUFE_BOUNDS d2_InitWindowBounds
+#define TAUFE_TABLE gm_EntitySlotTable
+#define TAUFE_YEAR gm_GameTime
+#endif
+#define TAUFE_OWNER (((BUILDING_RECORD*)e)->slot_index.u16)
+
+/* ADDRESS: GOLD 0x005a24f0 */
 /* ADDRESS: GOLDTL 0x005ab810 */
 /* ADDRESS: GOLDDE 0x00590320 */
 void __cdecl d2_RunTaufeDialog(char* e, int unused)
@@ -59,23 +75,23 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 	int secondButton;
 	int i;
 
-	p = &((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
+	p = &((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot];
 	t = (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.01f);
 	if (e == 0) {
 		return;
 	}
-	if (*(unsigned short*) (e + 0x27) == 0xffff) {
+	if (TAUFE_OWNER == 0xffff) {
 		return;
 	}
-	if (*(unsigned short*) (e + 0x27) == gm_LocalPlayerSlot) {
+	if (TAUFE_OWNER == gm_LocalPlayerSlot) {
 		d = t * 15;
-		dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Taufe");
+		dlg = d2_LoadForm(0, 0, TAUFE_FORM);
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
-		d2_InitWindowBounds(d2_CurrentWindowId);
+		TAUFE_BOUNDS(d2_CurrentWindowId);
 		d2_SetForm((int) dlg, 1);
-		io_AppendText((char*) (0x1976), p->id, d, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + 1 - p->state);
+		io_AppendText((char*) (0x1976), p->id, d, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + 1 - p->state);
 		d2_SetForm((int) dlg, 2);
 		s = io_AppendText((char*) (0x1977));
 		firstButton = d2_GetWindowListItem((int) dlg, 2, s);
@@ -87,14 +103,14 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (gm_CheckEntityStock(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], d, gm_ActiveTownIndex) != 0) {
+					if (gm_CheckEntityStock(&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot], d, gm_ActiveTownIndex) != 0) {
 						x = 1 - p->state;
 						cm_RequestTransferCurrencyNoKill(-1, p->handle, 0, d);
 						cm_BeginPacketFieldDelta((char*) p, p->handle);
 						cm_AppendPacketFieldDelta(1, 1, 0xc, &x);
 						cm_RequestChangeAttribute();
 						for (i = 3; i <= 7; i++) {
-							h = (char*) ((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot].ref_table[i];
+							h = (char*) ((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot].ref_table[i];
 							if (h != (char*) -1) {
 								h = (char*) gm_LookupEntityRecordById((int) h);
 								if (h != 0) {
@@ -104,13 +120,13 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 								}
 							}
 						}
-						io_FormatTextBuffer(buf, 0x1978, p->id, e, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + x);
-						for (i = (int) (gm_EntitySlotTable + 4); i < (int) (gm_EntitySlotTable + 0x65404); i += 0x21c) {
+						io_FormatTextBuffer(buf, 0x1978, p->id, e, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + x);
+						for (i = (int) (TAUFE_TABLE + 4); i < (int) (TAUFE_TABLE + 0x65404); i += 0x21c) {
 							if (*(int*) i != p->handle && (*(char*) (i - 2) == 6 || *(char*) (i - 2) == 7)) {
 								he_PostEntityMessage(*(int*) i, -1, buf, 0, 0x5fe, 0);
 							}
 						}
-						io_FormatTextBuffer(buf, 0x1979, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + x);
+						io_FormatTextBuffer(buf, 0x1979, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + x);
 						d2_ShowModalMessageBox(buf, 0);
 						d2_DialogCloseRequested = 1;
 					}
@@ -121,7 +137,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 		} while (main_RunFrameLoop((void*) d2_RunTaufeDialog, 0x677c7) != 0);
 		d2_DestroyForm((int) dlg);
 	} else {
-		q = &((struct house*) gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)];
+		q = &((struct house*) TAUFE_TABLE)[TAUFE_OWNER];
 		if (q == 0) {
 			return;
 		}
@@ -130,13 +146,13 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
-		dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Taufe");
+		dlg = d2_LoadForm(0, 0, TAUFE_FORM);
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows((int) dlg);
 		d2_SetForm((int) dlg, 0);
-		d2_InitWindowBounds(d2_CurrentWindowId);
+		TAUFE_BOUNDS(d2_CurrentWindowId);
 		d2_SetForm((int) dlg, 1);
-		io_AppendText((char*) (0x1971), p->id, t, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + q->state);
+		io_AppendText((char*) (0x1971), p->id, t, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + q->state);
 		d2_SetForm((int) dlg, 2);
 		s = io_AppendText((char*) (0x1972));
 		firstButton = d2_GetWindowListItem((int) dlg, 2, s);
@@ -148,7 +164,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (gm_CheckEntityStock(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], t, gm_ActiveTownIndex) != 0) {
+					if (gm_CheckEntityStock(&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot], t, gm_ActiveTownIndex) != 0) {
 						x = q->state;
 						cm_RequestTransferCurrencyNoKill(q->handle, p->handle, 0, t);
 						cm_BeginPacketFieldDelta((char*) p, p->handle);
@@ -158,7 +174,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 							io_FormatTextBuffer(buf, 0x1974, p->id, t);
 							he_PostEntityMessage(q->handle, -1, buf, 0, 0x5ff, 0);
 						}
-						io_FormatTextBuffer(buf, 0x1973, (gm_GameTime >= 0x75 ? 0x197c : 0x197a) + q->state);
+						io_FormatTextBuffer(buf, 0x1973, (TAUFE_YEAR >= 0x75 ? 0x197c : 0x197a) + q->state);
 						d2_ShowModalMessageBox(buf, 0);
 						d2_DialogCloseRequested = 1;
 					}

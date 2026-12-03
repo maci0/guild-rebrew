@@ -92,9 +92,7 @@ int __cdecl d2_RefreshWorkshopInventoryGrids(int a, int b, int c, int d)
 
 
 
-void __cdecl d2_RunAblassDialog(int a, int b)
-{
-}
+
 
 
 
@@ -158,9 +156,7 @@ void __cdecl d2_RunSchwarzesBrettDialog(void)
 {
 }
 
-void __cdecl d2_RunTaufeDialog(char* a, int b)
-{
-}
+
 
 void __cdecl d2_RunWorkerTrainingDialog(char* a)
 {

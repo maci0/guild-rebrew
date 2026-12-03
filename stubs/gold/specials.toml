@@ -2123,3 +2123,12 @@ impl = ""
 
 [specials.d2_RunZunftPreismanipulationDialog]
 impl = ""
+
+[specials.d2_RunKircheSpendenDialog]
+impl = ""
+
+[specials.d2_RunAblassDialog]
+impl = ""
+
+[specials.d2_RunTaufeDialog]
+impl = ""

@@ -13,12 +13,14 @@ int __cdecl gm_CheckPrivilege(int, void*, void*);
 #define ADDR_67FAF4 0x62a144
 #define ADDR_67FADC 0x62a12c
 #define ADDR_67FAC8 0x62a118
+#define ADDR_67FAB0 0x62a100
 #else
 #define ADDR_67FB1C 0x67fb1c
 #define ADDR_67FB04 0x67fb04
 #define ADDR_67FAF4 0x67faf4
 #define ADDR_67FADC 0x67fadc
 #define ADDR_67FAC8 0x67fac8
+#define ADDR_67FAB0 0x67fab0
 #endif
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDE 0x00498890 */
@@ -71,7 +73,7 @@ int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 	}
 	sprintf(text, format);
 	*(int*) (msg + 0x214) = *(int*) (a2 + 4);
-	sprintf(text2, (char*) 0x67fab0, a0 + 0x18, (int) *a0, text);
+	sprintf(text2, (char*) ADDR_67FAB0, a0 + 0x18, (int) *a0, text);
 	r = gm_CheckPrivilege(*(int*) (request + 4), a0, msg);
 	return (r & 0x60) == 0;
 }

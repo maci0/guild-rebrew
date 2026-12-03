@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int d2_DialogCloseRequested;
 extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
@@ -36,11 +37,26 @@ int __cdecl gm_GetKircheRank(int, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowKircheTop5(void);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+#define ABLASS_FORM ((char*)0x62bed4)
+#define ABLASS_ENTITY(n) (&((ENTITY_SLOT*)0x770b80)[n])
+#define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
+#define ABLASS_BOUNDS d2_UpdateWindowSpriteBounds
+#else
+#define ABLASS_FORM ((char*)0x6ab014)
+#define ABLASS_ENTITY(n) (&((ENTITY_RECORD*)gm_EntitySlotTable)[n])
+#define ABLASS_ID(n) (*(int*)((char*)ABLASS_ENTITY(n) + 4))
+#define ABLASS_BOUNDS d2_InitWindowBounds
+#endif
+#define ABLASS_OWNER (((BUILDING_RECORD*)churchBuilding)->slot_index.u16)
+
 /* Church indulgence ("Ablass") dialog: offers the indulgence for the current
  * player and, once bought, continues with the results screen. */
+/* ADDRESS: GOLD 0x005a20c0 */
 /* ADDRESS: GOLDTL 0x005ab3e0 */
 /* ADDRESS: GOLDDE 0x0058fef0 */
-void __cdecl d2_RunAblassDialog(char* churchBuilding)
+void __cdecl d2_RunAblassDialog(int churchBuilding, int message)
 {
 	char text[0x200];
 	ENTITY_SLOT* rec;
@@ -58,24 +74,24 @@ void __cdecl d2_RunAblassDialog(char* churchBuilding)
 
 	item = -1;
 	cost = 0;
-	count = gm_CountStraftatenForEntity(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 4));
-	kind = gm_SumStraftatSeverity(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 4));
+	count = gm_CountStraftatenForEntity(ABLASS_ID(gm_LocalPlayerSlot));
+	kind = gm_SumStraftatSeverity(ABLASS_ID(gm_LocalPlayerSlot));
 	if (kind != 0) {
 		scale = (float) gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.005f;
 		factor = 1.5f;
-		if (*(unsigned short*) (churchBuilding + 0x27) != gm_LocalPlayerSlot)
-			factor = (200.0f - gm_CalcEntityFavor(gm_LocalPlayerSlot, *(unsigned short*) (churchBuilding + 0x27), 1)) * 0.01f;
+		if (ABLASS_OWNER != gm_LocalPlayerSlot)
+			factor = (200.0f - gm_CalcEntityFavor(gm_LocalPlayerSlot, ABLASS_OWNER, 1)) * 0.01f;
 		cost = ((float) kind * factor * scale);
 		scaledPrice = (double) cost * 0.1;
 		cost = (320000.0 < (scaledPrice > 3200.0 ? scaledPrice : 3200.0) ? 320000.0 : (scaledPrice > 3200.0 ? scaledPrice : 3200.0));
-		if (gm_HasActiveSpecialObject((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 0x2c6) != 0)
+		if (gm_HasActiveSpecialObject((char*)ABLASS_ENTITY(gm_LocalPlayerSlot), 0x2c6) != 0)
 			cost = cost / 2;
 	}
-	dlg = d2_LoadForm(0, 0, (char*) 0x6ab014);
+	dlg = d2_LoadForm(0, 0, ABLASS_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	d2_InitWindowBounds(d2_CurrentWindowId);
+	ABLASS_BOUNDS(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1960));
 	if (cost > 0) {
@@ -91,19 +107,19 @@ void __cdecl d2_RunAblassDialog(char* churchBuilding)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1 && d2_CurrentElementId == item
-			&& gm_CheckEntityStock((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], cost, gm_ActiveTownIndex) != 0) {
-			rec = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
+			&& gm_CheckEntityStock((char*)ABLASS_ENTITY(gm_LocalPlayerSlot), cost, gm_ActiveTownIndex) != 0) {
+			rec = (ENTITY_SLOT*)ABLASS_ENTITY(gm_LocalPlayerSlot);
 			cm_BeginPacketFieldDelta((char *) rec, rec->entity_id.s32);
 			cm_AppendPacketFieldValue(4, 1, 0x1ac, &cost);
 			cm_RequestChangeAttribute();
 			gs_ClearTargetStraftaten(rec->entity_id.s32, count);
-			if (*(unsigned short*) (churchBuilding + 0x27) != 0xffff
-				&& *(unsigned short*) (churchBuilding + 0x27) != gm_LocalPlayerSlot) {
+			if (ABLASS_OWNER != 0xffff
+				&& ABLASS_OWNER != gm_LocalPlayerSlot) {
 				val = (cost / log10(cost));
 				cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
-				sel = cm_RequestMoveCredits(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(churchBuilding + 0x27)] + 4),
+				sel = cm_RequestMoveCredits(ABLASS_ID(ABLASS_OWNER),
 					-1, gm_ActiveTownIndex, val);
-				he_NotifyAblassPurchase((char *) rec, (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(churchBuilding + 0x27)], churchBuilding, val, cost);
+				he_NotifyAblassPurchase((char *) rec, (char*)ABLASS_ENTITY(ABLASS_OWNER), (char*)churchBuilding, val, cost);
 			} else {
 				sel = cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
 			}

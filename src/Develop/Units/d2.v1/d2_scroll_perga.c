@@ -165,8 +165,12 @@ int __cdecl d2_CreateScrollPerga(void)
 		return SCROLL_CREATE_FORM;
 	}
 	d2_SetForm(SCROLL_CREATE_FORM, 0);
-	SCROLL_CREATE_TOP = d2_AddElementToWindow(0, 0, 0x6e0, d2_CurrentWindowId);
-	SCROLL_CREATE_BOTTOM = d2_AddElementToWindow(0, 0x1d1, 0x6e0, d2_CurrentWindowId);
+	{
+		int top = d2_AddElementToWindow(0, 0, 0x6e0, d2_CurrentWindowId);
+		int window = d2_CurrentWindowId;
+		SCROLL_CREATE_TOP = top;
+		SCROLL_CREATE_BOTTOM = d2_AddElementToWindow(0, 0x1d1, 0x6e0, window);
+	}
 	return SCROLL_CREATE_FORM;
 }
 /* ADDRESS: GOLDTL 0x00535630 */

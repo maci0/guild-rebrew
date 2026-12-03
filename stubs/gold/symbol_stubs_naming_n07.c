@@ -35,9 +35,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(int a)
 
 
 
-void __cdecl d2_RunKircheSpendenDialog(char* a)
-{
-}
+
 
 int __cdecl d2_RunProfessionSelectDialog(void* a, void* b)
 {
