@@ -1047,11 +1047,19 @@ if (MSVC_FOR_DECOMP)
       VERBATIM)
     set_source_files_properties("${_SERVERDE_EXP}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
     target_sources(server_de_dll PRIVATE "${_SERVERDE_EXP}")
+    set_property(TARGET server_de_dll APPEND PROPERTY LINK_DEPENDS
+      "${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp")
     set_property(TARGET server_de_dll PROPERTY RULE_LAUNCH_LINK
       "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_SERVERDE_LINK_EPOCH}")
     target_link_options(server_de_dll PRIVATE
       "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt"
       "/OPT:REF" "/NODEFAULTLIB:LIBCMTD"
+      # The reference folds LIBCMT's two identical static strncnt copies onto a_map.obj's, this
+      # link's folding keeps a_cmp.obj's; NOICF keeps a_map.obj exact and leaves a_cmp.obj
+      # 0x2b bytes long (docs/de/decisions.md O17).
+      "/OPT:NOICF"
+      # LIBCMT objects in the reference's order, one /INCLUDE per object.
+      "@${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp"
       "/MAP:${CMAKE_CURRENT_BINARY_DIR}/server.map")
   endif()
 endif()
