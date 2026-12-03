@@ -1,4 +1,9 @@
+#if defined(REBREW_GOLD)
+#define SLOT_TABLE_END 0x7d60f0
+#else
 extern char g_85a210[];
+#define SLOT_TABLE_END ((int) &g_85a210)
+#endif
 extern char gm_EntitySlotTable[];
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -15,9 +20,10 @@ void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
 
+/* ADDRESS: GOLD 0x004fa580 */
 /* ADDRESS: GOLDTL 0x004fcc20 */
 /* ADDRESS: GOLDDE 0x004e8750 */
-void __cdecl gm_UpdateBuildingSubsidies(void)
+int __cdecl gm_UpdateBuildingSubsidies()
 {
 	int handle;
 	char buf[0x24];
@@ -68,6 +74,6 @@ void __cdecl gm_UpdateBuildingSubsidies(void)
 		}
 		q += sizeof(ENTITY_RECORD);
 		i++;
-	} while ((int) q < (int) &g_85a210);
+	} while ((int) q < SLOT_TABLE_END);
 	gm_QueuedCommandCount = 0;
 }

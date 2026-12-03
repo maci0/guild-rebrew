@@ -54,8 +54,8 @@ unsigned short __cdecl RunForwardPathSearch(PathGrid* grid, int x, int y, int go
 	unsigned short node;
 	float* costs;
 
-	g_678c0c = 0;
 	g_678c08 = grid->width - 1;
+	g_678c0c = 0;
 	for (t = grid->width >> 1; t != 0; t >>= 1) {
 		g_678c0c++;
 	}
@@ -68,10 +68,10 @@ unsigned short __cdecl RunForwardPathSearch(PathGrid* grid, int x, int y, int go
 	g_678c20[6] = (short) grid->width;
 	g_678c20[7] = (short) grid->width;
 	g_14cbc70 = 0;
-	node = (y << g_678c0c) + x;
-	g_14cbc76 = node;
+	g_14cbc76 = (y << g_678c0c) + x;
 	g_14cbc74 = (goal_y << g_678c0c) + goal_x;
 	g_14cbc72++;
+	node = g_14cbc76;
 	grid->nodes[node].mark = g_14cbc72;
 	grid->nodes[node].g = 0;
 	grid->nodes[node].h = 0;
@@ -93,8 +93,8 @@ unsigned short __cdecl RunForwardPathSearch(PathGrid* grid, int x, int y, int go
 	grid->nodes[goal].f18 = 0xffff;
 	grid->nodes[goal].parent = 0xffff;
 	g_14cbc6c = g_678db8[kind];
-	g_14cbc78 = g_678dd0[kind];
 	costs = g_678c50[kind];
+	g_14cbc78 = g_678dd0[kind];
 	g_14cbc64 = costs;
 	if (costs[grid->nodes[node].type] < 0.0 || costs[grid->nodes[goal].type] < 0.0) {
 		return 0xffff;

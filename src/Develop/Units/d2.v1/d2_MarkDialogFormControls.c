@@ -22,6 +22,18 @@ typedef struct {
 } Home;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x20];
+	int kind;
+	char pad24[0x24];
+	int value_048;
+	char pad4c[0x04];
+	void *value_050;
+	char pad54[0x2f4 - 0x54];
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+#endif
 extern int g_7747a8;
 extern unsigned short g_773e40[];
 #include "Develop/client_types.h"

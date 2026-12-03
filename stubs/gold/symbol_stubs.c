@@ -1073,7 +1073,7 @@ int g_6b5c80 = 0;
 int d2_MouseTopBoundary = 0;
 int g_6b5c94 = 0;
 int d3_CameraAnimating = 0;
-int d3_ActiveCameraAnimation = 0;
+
 int g_6b5cc4 = 0;
 char* tp_SoundSources = 0;
 float* g_6b5d0c = 0;

@@ -1,4 +1,22 @@
-/* Wirtshaus dialog routine (0x5a1430). Opens locations\wirtshaus\WSIntro and
+#if defined(REBREW_GOLDDE)
+#define WIRT_ENTITY_BASE 0x79cd40
+#define WIRT_ENTITY_ACTIVE 0x79cd48
+#define WIRT_INTRO_FORM 0x654a80
+#define WIRT_GAME_FORM 0x654a68
+#define WIRT_FRAME_CALLBACK 0x5862b0
+#define WIRT_CHOICE_ID 0x627b78
+#define WIRT_EMPTY_TEXT 0x62b800
+#else
+#define WIRT_ENTITY_BASE 0x7f4ca0
+#define WIRT_ENTITY_ACTIVE 0x7f4ca8
+#define WIRT_INTRO_FORM 0x6aa908
+#define WIRT_GAME_FORM 0x6aa8f0
+#define WIRT_FRAME_CALLBACK 0x5a1430
+#define WIRT_CHOICE_ID 0x67d370
+#define WIRT_EMPTY_TEXT 0x6811b0
+#endif
+
+/* Wirtshaus dialog routine (WIRT_FRAME_CALLBACK). Opens locations\wirtshaus\WSIntro and
  * builds the dialog from the player record at g_774970, then polls the modal
  * choice loop. Chosen action opens the guest/order subdialog, runs the Wirtshaus
  * action helpers (0x5a0cd0, 0x492d60, 0x493000) and formats the result lines.
@@ -98,7 +116,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
 	unsigned char frame[0x37c];
   playerSlot = (*(unsigned short *)&gm_LocalPlayerSlot);
   v14 = 0;
-  v3 = playerSlot * 0x21c + 0x7f4ca0;
+  v3 = playerSlot * 0x21c + WIRT_ENTITY_BASE;
   v11 = 0x15;
   v24 = v13;
   while (v11) {
@@ -112,7 +130,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
   v29 = -1;
   v11 = gm_AmountToUnits(gm_CalcPersonWealth((unsigned short)playerSlot),(*(unsigned char *)&gm_ActiveTownIndex));
   v7 = gm_GetEntityTableEntry(v3);
-  windowId = d2_LoadForm(0,0,(char *)0x6aa908);
+  windowId = d2_LoadForm(0,0,(char *)WIRT_INTRO_FORM);
   d2_SetForm(windowId,0);
   d2_InitWindowBounds((*(int *)&d2_CurrentWindowId));
   d2_CenterDialogWindows(windowId);
@@ -144,25 +162,25 @@ void __cdecl d2_ShowWirtshausDialog(void)
       v2 = 1;
     }
     else if ((*(int *)&d2_DialogButtonAction) != -1) {
-      if ((*(int *)0x67d370) == v30) {
+      if ((*(int *)WIRT_CHOICE_ID) == v30) {
         d2_DialogCloseRequested = 1;
         v2 = 1;
       }
-      else if ((*(int *)0x67d370) == v28) {
+      else if ((*(int *)WIRT_CHOICE_ID) == v28) {
         d2_DialogCloseRequested = 1;
         v2 = 0;
       }
-      else if ((*(int *)0x67d370) == v29) {
+      else if ((*(int *)WIRT_CHOICE_ID) == v29) {
         d2_SetFormVisibility(windowId,0);
         d2_ShowWirtshausRules();
         d2_SetFormVisibility(windowId,1);
       }
     }
-  } while (main_RunFrameLoop(0x5a1430,0x677c7));
+  } while (main_RunFrameLoop(WIRT_FRAME_CALLBACK,0x677c7));
   /* Phase 3: guest/order subdialog opened from the Wirtshaus menu. */
-  if ((!v2) && (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8))) {
+  if ((!v2) && (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE))) {
     d2_SetForm(windowId,3);
-    io_AppendText((char*) (0x6811b0));
+    io_AppendText((char*) (WIRT_EMPTY_TEXT));
     v11 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187a)));
     v7 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187b)));
     v8 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187c)));
@@ -170,21 +188,21 @@ void __cdecl d2_ShowWirtshausDialog(void)
     do {
       if ((*(int *)&d2_DialogButtonAction) != -1) {
         v9 = 1;
-        if ((*(int *)0x67d370) == v11) {
+        if ((*(int *)WIRT_CHOICE_ID) == v11) {
         }
-        else if ((*(int *)0x67d370) == v7) {
+        else if ((*(int *)WIRT_CHOICE_ID) == v7) {
           v9 = 2;
         }
-        else if ((*(int *)0x67d370) == v8) {
+        else if ((*(int *)WIRT_CHOICE_ID) == v8) {
           v9 = 4;
         }
         gm_ResolveWirtshausOffer(v3,&v14,v9);
         d2_DialogCloseRequested = 1;
       }
-    } while (main_RunFrameLoop(0x5a1430,0x777c7));
-    if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+    } while (main_RunFrameLoop(WIRT_FRAME_CALLBACK,0x777c7));
+    if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
       d2_SetForm(windowId,2);
-      io_AppendText((char*) (0x6811b0));
+      io_AppendText((char*) (WIRT_EMPTY_TEXT));
       if (v13[2] == v3) {
         io_AppendText((char*) (0x187e),v14);
       }
@@ -192,14 +210,14 @@ void __cdecl d2_ShowWirtshausDialog(void)
         io_AppendText((char*) (0x187d),v14);
       }
       d2_SetForm(windowId,3);
-      io_AppendText((char*) (0x6811b0));
+      io_AppendText((char*) (WIRT_EMPTY_TEXT));
       io_AppendText((char*) (0x187f));
       (*(int *)&d2_DialogButtonAction) = -1;
       do {
         if ((*(int *)&d2_DialogButtonAction) == 2)
           d2_DialogCloseRequested = 1;
-      } while (main_RunFrameLoop(0x5a1430,0x777c7));
-      if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+      } while (main_RunFrameLoop(WIRT_FRAME_CALLBACK,0x777c7));
+      if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
         d2_DestroyForm(windowId);
         v22[1] = 2;
         v22[0] = -1;
@@ -230,7 +248,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
           v12 = v21;
           v25 = 0;
         }
-        windowId = d2_LoadForm(0,0,(char *)0x6aa8f0);
+        windowId = d2_LoadForm(0,0,(char *)WIRT_GAME_FORM);
         d2_SetForm(windowId,0);
         d2_InitWindowBounds((*(int *)&d2_CurrentWindowId));
         d2_CenterDialogWindows(windowId);
@@ -245,7 +263,7 @@ void __cdecl d2_ShowWirtshausDialog(void)
         else {
           d2_ShowWirtshausDiceStep(&v14,v24,1,windowId,2,0x96,0);
         }
-        if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+        if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
           gm_ExecuteDiceStage(&v14,v13[2],1);
           gm_UpdateDiceGameState(&v14);
           if (v25) {
@@ -254,14 +272,14 @@ void __cdecl d2_ShowWirtshausDialog(void)
           else {
             d2_ShowWirtshausDiceStep(&v14,v24,1,windowId,2,0x14,1);
           }
-          if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+          if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
             if (v25) {
               d2_ShowWirtshausDiceStep(&v14,v24,1,windowId,2,0x96,0);
             }
             else {
               d2_ShowWirtshausDiceStep(&v14,v12,1,windowId,3,0x96,0);
             }
-            if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+            if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
               gm_ExecuteDiceStage(&v14,v21[0],1);
               gm_UpdateDiceGameState(&v14);
               if (v25) {
@@ -270,16 +288,16 @@ void __cdecl d2_ShowWirtshausDialog(void)
               else {
                 d2_ShowWirtshausDiceStep(&v14,v12,1,windowId,3,0x14,1);
               }
-              if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+              if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
                 if ((v13[1] != 5) && (v13[1] != 6)) {
                   if (!v25) {
                     v9 = ai_EvalBlackjackAction(&v14,*v24);
                     d2_ShowWirtshausDiceStep(&v14,v24,v9,windowId,2,0x96,0);
-                    if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+                    if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
                       gm_ExecuteDiceStage(&v14,*v24,v9);
                       gm_UpdateDiceGameState(&v14);
                       d2_ShowWirtshausDiceStep(&v14,v24,v9,windowId,2,0x14,1);
-                      if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) goto label_5a1b81;
+                      if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) goto label_5a1b81;
                     }
                     goto label_532ef0;
                   }
@@ -293,7 +311,7 @@ label_5a1b81:
                       v2 = 0;
                       d2_SetForm(windowId,4);
                       d2_ClearWindowChildren((*(int *)&d2_CurrentWindowId),1);
-                      io_AppendText((char*) (0x6811b0));
+                      io_AppendText((char*) (WIRT_EMPTY_TEXT));
                       v10 = v22;
                       v31 = 3;
                       do {
@@ -313,10 +331,10 @@ label_5a1b81:
                       v11 = 0;
                       v10 = v22;
                       do {
-                        if ((*(int *)0x67d370) == *v10) {
+                        if ((*(int *)WIRT_CHOICE_ID) == *v10) {
                           v2 = 1;
                           d2_SetForm(windowId,4);
-                          io_AppendText((char*) (0x6811b0));
+                          io_AppendText((char*) (WIRT_EMPTY_TEXT));
                           d2_ClearWindowChildren((*(int *)&d2_CurrentWindowId),1);
                           d2_ShowWirtshausDiceStep(&v14,v12,v22[v11 * 0x43 + 1],windowId,3,0x96,0);
                           gm_ExecuteDiceStage(&v14,v3,v22[v11 * 0x43 + 1]);
@@ -337,16 +355,16 @@ label_5a1b81:
                         v10 = &v10[0x43];
                       } while (v11 < 3);
                     }
-                  } while (main_RunFrameLoop(0x5a1430,0x777c7));
+                  } while (main_RunFrameLoop(WIRT_FRAME_CALLBACK,0x777c7));
                 }
-                if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + 0x7f4ca8)) {
+                if (*(char *)((unsigned int)(*(unsigned short *)&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
                   d2_ShowWirtshausRoundResult(&v14,windowId);
                   if (((v13[1] == 5 && v3 == v13[2]) || (v13[1] == 6 && v3 == v21[0])))
                     cm_RequestTransferCurrencyNoKill(*(unsigned int *)(v3 + 4),0xffffffff,0,v34);
                   do {
                     if (io_RightButtonReleased)
                       d2_DialogCloseRequested = 1;
-                  } while (main_RunFrameLoop(0x5a1430,0x777c7));
+                  } while (main_RunFrameLoop(WIRT_FRAME_CALLBACK,0x777c7));
                 }
               }
             }

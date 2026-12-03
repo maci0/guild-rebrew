@@ -56,6 +56,14 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x0c];
+	int width;
+	char pad10[0x3cc - 0x10];
+} D2_WIN;
+extern char* d2_Controls;
+#endif
 
 unsigned char __cdecl gm_GetEntityUiFlags(int, unsigned char*, int, int);
 int __cdecl d2_CreateWindowTextButton(int x, int y, int z);

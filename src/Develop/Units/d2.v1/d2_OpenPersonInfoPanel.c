@@ -41,6 +41,19 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x0c];
+	int width;
+	char pad10[0x3cc - 0x10];
+} D2_WIN;
+typedef struct D2_CONTROL_TL {
+	char pad00[0x5c];
+	int value_05c;
+	char pad60[0x2f0 - 0x60];
+	void *associated_object;
+} D2_CONTROL_TL;
+#endif
 void __cdecl d2_DrawSegmentedBar(int x, int y, int v, int kind);
 
 /* ADDRESS: GOLDDE 0x00517140 */

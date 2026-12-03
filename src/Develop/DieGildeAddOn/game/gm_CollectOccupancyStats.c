@@ -3,18 +3,41 @@
    per-kind totals from the kind table at 0x696178, and the weight sums from
    the cell table at 0x99ef90. */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int g_7f4e0c[];          /* record array base + 0x16c, stride 0x21c */
 #include "game_data.h"
 typedef struct StatsProto { unsigned char kind; char pad1[0x246]; unsigned char field247, field248; char tail[4]; } StatsProto;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+#define g_7f4e0c ((int*) 0x770cec)
+#define ADDR_85A20C 0x7d60ec
+#define lpGebaeudeINST (*(char**) 0x889f74)
+#define gm_BuildingSlotLimits ((unsigned short*) 0x617448)
+#define g_696180 (*(unsigned short*) 0x617450)
+#define g_99ef90 ((float*) 0x91ae70)
+#define g_99ef94 ((float*) 0x91ae74)
+#define g_6629c0 (*(float*) 0x5eb8a0)
+#define g_6629c8 (*(double*) 0x5eb8a8)
+#define g_664e60 (*(double*) 0x5edbc8)
+#define flt_1_0 1.0f
+#define g_6628bc (*(float*) 0x5eb79c)
+#define g_662a68 (*(float*) 0x5eb948)
+#define ADDR_99F590 0x91b470
+#else
+extern int g_7f4e0c[];          /* record array base + 0x16c, stride 0x21c */
 extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */
 extern unsigned short g_696180;
 extern float g_99ef90[];         /* cell table, 6 floats per entry */
 extern float g_99ef94[];
 extern float gm_LastCityPopTime[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_6629c0;
 extern double g_6629c8;
 extern double g_664e60;
+#define ADDR_85A20C 0x85a20c
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
+#define ADDR_99F590 0x6157c0
+#else
+#define ADDR_99F590 0x99f590
+#endif
+#endif
 
 void __cdecl gm_RebuildCrimeGrid(void);
 int __cdecl gm_PosToStatsGrid(char*, int*, int*);
@@ -22,11 +45,7 @@ float __cdecl gm_GetJusticeRating(void);
 float __cdecl gm_CalcWeightedLawFactor(int*);
 double __cdecl gm_CalcLaw00And01Factor(int*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
-#define ADDR_99F590 0x6157c0
-#else
-#define ADDR_99F590 0x99f590
-#endif
+/* ADDRESS: GOLD 0x004f8ae0 */
 /* ADDRESS: GOLDTL 0x004faed0 */
 /* ADDRESS: GOLDDE 0x004e6cb0 */
 void __cdecl gm_CollectOccupancyStats(float* out)
@@ -112,7 +131,7 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 				}
 			}
 		}
-	} while ((int) (rec += 0x21c) < 0x85a20c);
+	} while ((int) (rec += 0x21c) < ADDR_85A20C);
 	rec = (char*)lpGebaeudeINST;
 	for (n = 0x100; n != 0; n--) {
 		type = *(unsigned char*) rec;
@@ -172,6 +191,7 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 	out[9] = (cell + cell + (f + out[0] + (flt_1_0 - out[1])
 	    + (flt_1_0 - out[3])) * g_6628bc) * g_662a68;
 }
+#if !defined(REBREW_GOLD)
 unsigned short gm_BuildingSlotLimits[1] = { 0 };
 unsigned char _dpad_694b64[5444] = {
     0x00, 0x00, 0x00, 0x00,
@@ -647,4 +667,5 @@ unsigned char _dpad_6990ec[632] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
+#endif
 

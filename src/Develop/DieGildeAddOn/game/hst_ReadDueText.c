@@ -6,6 +6,13 @@ extern int gm_GameTime;
 int __cdecl hst_ParseDate(int pos, int n, int* out, int a1);
 void __cdecl hst_ParseText_Real(char* out, int pos);
 
+#if defined(REBREW_GOLD)
+#define g_67fca8 (*(int*)0x601040)
+#define g_67fca4 (*(int*)0x60103c)
+#define hst_HistoryTextActive (*(unsigned char*)0x6f0724)
+#define gm_GameTime (*(int*)0x770ae0)
+#endif
+
 /* ADDRESS: GOLDTL 0x004b33c0 */
 /* ADDRESS: GOLDDE 0x004a16e0 */
 int __cdecl hst_ReadDueText(int a0, char* textOut)

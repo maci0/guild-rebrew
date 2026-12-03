@@ -37,12 +37,10 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 	char text[2048];
 	F8 f;
 	void* p;
-	char* q;
 	int found;
 	int dialogId;
 	int v9;
 	int v10;
-	int slot;
 	int k;
 	int i;
 	int res;
@@ -57,15 +55,16 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	p = *(void**) ((char*) a0 + 0x170);
-	if (p == 0) {
+	if (*(void**) ((char*) a0 + 0x170) == 0) {
 		f.mask = 0x4080a0;
 		f.b = 0;
 		if (ai_FindEntityInFavorRange((char*) a0, 0, f, 0, 100.0f, &found) == 0)
 			return 0;
 		p = gm_StartFilteredEntitySearch(1, 1, found);
+	} else {
+		p = *(void**) ((char*) a0 + 0x170);
 	}
-	dialogId = d2_LoadForm(0, 0, (char*) 0x6ab2b0);
+	dialogId = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_entfuehrung");
 	d2_CenterDialogWindows(dialogId);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dialogId, 1);
@@ -78,25 +77,27 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 			d2_DialogCloseRequested = 1;
 		if (*(int*) &d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == v10) {
+				k = 0;
 				for (i = 0; i < 0x3e; i++)
 					((int*) msg)[i] = 0;
 				*(unsigned char*) (msg + 4) = 0x3c;
 				*(unsigned char*) (msg + 0x36) = 1;
-				slot = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id;
-				*(int*) (msg + 8) = slot;
+				*(int*) (msg + 8) = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id;
 				*(int*) (msg + 0x58) = *(int*) ((char*) a0 + 4);
 				*(int*) (msg + 0x5c) = *(int*) ((char*) p + 1);
 				*(int*) (msg + 0x60) = *(int*) (*(int*) &d2_VisitedBuilding + 1);
 				for (i = 0; i < 8; i++)
 					*(int*) (msg + 0x38 + i * 4) = -1;
-				k = 0;
-				for (q = (char*) &gm_EntityIdField; (int) q < (int) 0x85a0a4; q += sizeof(ENTITY_RECORD)) {
-					if (*(unsigned char*) (q + 0x184) != 0) {
-						*(int*) (msg + 0x38 + k * 4) = *(int*) q;
+				for (i = 0; i < 768; i++) {
+					if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_17c[0x0c] != 0) {
+						*(int*) (msg + 0x38 + k * 4) = ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_id;
 						k++;
 					}
 				}
-				if (k != 0) {
+				if (k == 0) {
+					d2_ShowModalMessageBox((void*) g_14abaac, 0);
+					*(int*) &d2_DialogButtonAction = -1;
+				} else {
 					cm_SendCopyEntityData(msg);
 					cm_RequestModifyHealth(((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id, -3);
 					gm_TryRecordCrime(0x1a, 1, ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id,
@@ -105,14 +106,11 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 					sv_ClearObjectSelection();
 					res = 1;
 					d2_DialogCloseRequested = 3;
-				} else {
-					d2_ShowModalMessageBox((void*) g_14abaac, 0);
-					*(int*) &d2_DialogButtonAction = -1;
 				}
 			} else if (d2_CurrentElementId == v9)
 				d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop((void*) 0x5ae6a0, 0x677c7) != 0);
+	} while (main_RunFrameLoop((void*) d2_RunEntfuehrungDialog, 0x677c7) != 0);
 	d2_DestroyForm(dialogId);
 	return res;
 	}

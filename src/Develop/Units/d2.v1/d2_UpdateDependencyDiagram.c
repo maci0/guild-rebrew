@@ -6,13 +6,13 @@ extern int g_7f4c10;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
-	char pad00[0x5c];
+	char pad00[0x4c];
 	int value_05c;
 	int value_060;
 	int value_064;
-	char pad68[0x1f4 - 0x68];
+	char pad58[0x1e4 - 0x58];
 	int value_1f4;
-	char pad1f8[0x2f4 - 0x1f8];
+	char pad1e8[0x2ec - 0x1e8];
 } D2_CONTROL_TL;
 extern char* d2_Controls;
 extern unsigned char* lpObjektePROT;
@@ -38,16 +38,37 @@ extern unsigned char* lpObjektePROT;
 int __cdecl gm_QueryEntities(int, int, ...);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
+#if defined(REBREW_GOLD)
+int __cdecl d2_CreateChildWindow(short, short, short, short, int, int);
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 int __cdecl d2_CloseWindow(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f9bc0: addresses read from its body (D18) */
 #define ADDR_1038150 0xfdd5b0
+#define ITEM_STRIDE 0x2bc
+#elif defined(REBREW_GOLD)
+#define ADDR_1038150 0xfb1030
+#define ITEM_STRIDE 0x2ac
 #else
 #define ADDR_1038150 0x1038150
+#define ITEM_STRIDE 0x2bc
+#endif
+#if defined(REBREW_GOLD)
+#define INIT_DEP_WIN(wid) \
+	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x27c) = 0x54; \
+	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x14) = 1; \
+	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x16) = 1
+#else
+#define INIT_DEP_WIN(wid) \
+	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x28c) = 0x54; \
+	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x20) = 1; \
+	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x24) = 1
 #endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
 /* ADDRESS: GOLDDE 0x004f9bc0 */
@@ -65,7 +86,7 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 	int k;
 
 	i = 0;
-	v1 = *(int*) (ADDR_1038150 + g_7f4c10 * 0x2bc);
+	v1 = *(int*) (ADDR_1038150 + g_7f4c10 * ITEM_STRIDE);
 	for (; i < g_85ab60; i++) {
 		st = 0;
 		if (((OBJECT_PROTOTYPE *)lpObjektePROT)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id].kind == 6) {
@@ -174,9 +195,7 @@ skip_st3:
 				d2_CurrentWindowId = h;
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 0x18, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y + 0x32, 0x60, 0x11, 0x4510, v1);
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_2c = windowId;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x28c) = 0x54;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x20) = 1;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x24) = 1;
+				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
 					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
@@ -194,9 +213,7 @@ skip_st3:
 				d2_CurrentWindowId = h;
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 0x18, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y + 0x32, 0x60, 0x11, 0x4510, v1);
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_2c = windowId;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x28c) = 0x54;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x20) = 1;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x24) = 1;
+				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
 					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
@@ -214,9 +231,7 @@ skip_st3:
 				d2_CurrentWindowId = h;
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 0x18, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y + 0x32, 0x60, 0x11, 0x4510, v1);
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_2c = windowId;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x28c) = 0x54;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x20) = 1;
-				*(int*) ((char*) d2_Windows + windowId * 0x3cc + 0x24) = 1;
+				INIT_DEP_WIN(windowId);
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
 					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}

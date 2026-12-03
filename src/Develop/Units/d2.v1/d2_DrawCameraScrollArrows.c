@@ -12,8 +12,17 @@ extern char *d3_ActiveCamera;
 extern int d2_ScreenSurface;
 extern int d2_CenterX;
 extern int d2_DialogCenterY;
+#ifdef REBREW_GOLD
+extern short g_00fb9070;
+extern short g_00fb9072;
+#define SCREEN_H g_00fb9070
+#define SCREEN_W g_00fb9072
+#else
 extern int d2_ScreenHeight;
 extern int g_1040494;
+#define SCREEN_H d2_ScreenHeight
+#define SCREEN_W g_1040494
+#endif
 
 extern int __cdecl gm_GetEntityUiFlags(int a0, int a1, int a2, int a3);
 extern int __cdecl d2_GetResourceData(int a0);
@@ -90,17 +99,17 @@ void __cdecl d2_DrawCameraScrollArrows(void)
     }
     d2_SetClipRect(0, 0, *(int *)(d2_ScreenSurface + 4), *(int *)(d2_ScreenSurface + 8));
     if (bottomState == 2)
-        d2_DrawSpriteFromSet(d2_CenterX - 0x10, d2_ScreenHeight - 0x20, d2_ScreenSurface, resource, 0);
+        d2_DrawSpriteFromSet(d2_CenterX - 0x10, SCREEN_H - 0x20, d2_ScreenSurface, resource, 0);
     else if (bottomState == 1)
-        d2_DrawSpriteFromSet(d2_CenterX - 0x10, d2_ScreenHeight - 0x20, d2_ScreenSurface, resource, bottomState);
+        d2_DrawSpriteFromSet(d2_CenterX - 0x10, SCREEN_H - 0x20, d2_ScreenSurface, resource, bottomState);
     if (leftState == 2)
         d2_DrawSpriteFromSet(4, d2_DialogCenterY, d2_ScreenSurface, resource, leftState);
     else if (leftState == 1)
         d2_DrawSpriteFromSet(4, d2_DialogCenterY, d2_ScreenSurface, resource, 3);
     if (rightState == 2)
-        d2_DrawSpriteFromSet(g_1040494 - 0x96, d2_DialogCenterY, d2_ScreenSurface, resource, 4);
+        d2_DrawSpriteFromSet(SCREEN_W - 0x96, d2_DialogCenterY, d2_ScreenSurface, resource, 4);
     else if (rightState == 1)
-        d2_DrawSpriteFromSet(g_1040494 - 0x96, d2_DialogCenterY, d2_ScreenSurface, resource, 5);
+        d2_DrawSpriteFromSet(SCREEN_W - 0x96, d2_DialogCenterY, d2_ScreenSurface, resource, 5);
     if (topState == 2)
         d2_DrawSpriteFromSet(d2_CenterX - 0x10, 0x38, d2_ScreenSurface, resource, 6);
     else if (topState == 1)

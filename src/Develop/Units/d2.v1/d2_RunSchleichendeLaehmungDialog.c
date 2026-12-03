@@ -54,6 +54,12 @@ int __cdecl d3snd_PlaySoundEffect(int, int, char *, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
+#if defined(REBREW_GOLDDE)
+#define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x145a330
+#else
+#define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x14b53d0
+#endif
+
 /* ADDRESS: GOLDTL 0x0058a6b0 */
 /* ADDRESS: GOLDDE 0x00570370 */
 void __cdecl d2_RunSchleichendeLaehmungDialog(char *gebaeude)
@@ -77,7 +83,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(char *gebaeude)
     query[0] = 1;
     query[1] = 0x400;
     query[4] = 6;
-    sel = d2_OpenTargetPicker(query, *(int *) 0x14b53d0, 0, 0);
+    sel = d2_OpenTargetPicker(query, *(int *) D2_LAEHMUNG_PICKER_TITLE_ADDR, 0, 0);
     if (he_HasNoActiveAction0x9b(sel) == 0) {
         io_FormatTextBuffer(text, 0x4030, *(unsigned short *) sel);
         d2_ShowModalMessageBox(text, 0);

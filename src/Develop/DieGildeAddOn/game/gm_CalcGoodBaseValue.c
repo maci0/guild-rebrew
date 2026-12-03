@@ -11,12 +11,13 @@ typedef struct Rec {
 #pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern char* lpObjektePROT;
+extern char* g_entity_type_table;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f6880: addresses read from its body (D18) */
-#define ADDR_868050 0x8100f0
 #define ADDR_99E0A0 0x946140
+#elif defined(REBREW_GOLD)
+#define ADDR_99E0A0 0x919f80
 #else
-#define ADDR_868050 0x868050
 #define ADDR_99E0A0 0x99e0a0
 #endif
 /* ADDRESS: GOLDTL 0x0050b840 */
@@ -28,8 +29,8 @@ float __cdecl gm_CalcGoodBaseValue(int goodId)
 	int i;
 	int buildingType;
 
-	base = *(unsigned char**) ADDR_868050;
 	buildingType = ((int*) ADDR_99E0A0)[goodId];
+	base = (unsigned char*) g_entity_type_table;
 	acc = 0.0f;
 	for (i = 0; i < 2; i++) {
 		acc += base[buildingType * 0x24d + 0x233 + i] * 896.0f * 0.0013888888888888887;

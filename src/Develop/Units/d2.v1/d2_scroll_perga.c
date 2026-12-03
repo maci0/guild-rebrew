@@ -12,6 +12,7 @@ extern char* d2_Controls;
 
 void __cdecl d2_SetForm(int, int);
 
+#if !defined(REBREW_GOLD)
 int d2_ScrollPergaForm = 0xffffffff;
 
 unsigned char _dpad_6a25b0[4] = {
@@ -134,38 +135,68 @@ unsigned char _dpad_6a2a88[224] = {
 unsigned char _dpad_6a2be8[4] = {
     0xff, 0xff, 0xff, 0xff
 };
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+#define SCROLL_CREATE_FORM (*(int*)0x623ea8)
+#define SCROLL_CREATE_TOP (*(int*)0x623eac)
+#define SCROLL_CREATE_BOTTOM (*(int*)0x623eb0)
+#define SCROLL_CREATE_NAME ((char*)0x62449c)
+#define SCROLL_CREATE_CENTER d2_CenterTopLevelWindows
+#else
+#define SCROLL_CREATE_FORM d2_ScrollPergaForm
+#define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
+#define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
+#define SCROLL_CREATE_NAME "misc\\scroll_perga"
+#define SCROLL_CREATE_CENTER d2_CenterDialogWindows
+#endif
 /* ADDRESS: GOLDTL 0x00535570 */
 /* ADDRESS: GOLDDE 0x0051ddd0 */
+/* ADDRESS: GOLD 0x0052fa40 */
 int __cdecl d2_CreateScrollPerga(void)
 {
-	if (d2_ScrollPergaForm != -1) {
+	if (SCROLL_CREATE_FORM != -1) {
 		return -1;
 	}
-	d2_ScrollPergaForm = d2_LoadForm(0, 0, "misc\\scroll_perga");
-	d2_CenterDialogWindows(d2_ScrollPergaForm);
-	if (d2_ScrollPergaForm == -1) {
-		return d2_ScrollPergaForm;
+	SCROLL_CREATE_FORM = d2_LoadForm(0, 0, SCROLL_CREATE_NAME);
+	SCROLL_CREATE_CENTER(SCROLL_CREATE_FORM);
+	if (SCROLL_CREATE_FORM == -1) {
+		return SCROLL_CREATE_FORM;
 	}
-	d2_SetForm(d2_ScrollPergaForm, 0);
-	d2_ScrollPergaTopElem = d2_AddElementToWindow(0, 0, 0x6e0, d2_CurrentWindowId);
-	d2_ScrollPergaBottomElem = d2_AddElementToWindow(0, 0x1d1, 0x6e0, d2_CurrentWindowId);
-	return d2_ScrollPergaForm;
+	d2_SetForm(SCROLL_CREATE_FORM, 0);
+	SCROLL_CREATE_TOP = d2_AddElementToWindow(0, 0, 0x6e0, d2_CurrentWindowId);
+	SCROLL_CREATE_BOTTOM = d2_AddElementToWindow(0, 0x1d1, 0x6e0, d2_CurrentWindowId);
+	return SCROLL_CREATE_FORM;
 }
-
 /* ADDRESS: GOLDTL 0x00535630 */
 /* ADDRESS: GOLDDE 0x0051de90 */
+/* ADDRESS: GOLD 0x0052fb00 */
 void __cdecl d2_UpdateScrollPerga(void)
 {
 	int v;
 
-	if (d2_ScrollPergaForm != -1) {
-		d2_SetForm(d2_ScrollPergaForm, 1);
+	if (SCROLL_CREATE_FORM != -1) {
+		d2_SetForm(SCROLL_CREATE_FORM, 1);
+#if defined(REBREW_GOLD)
+		v = *(int*)(*(char**)0x6ed980 + 0x248) / 6 % 12;
+#else
 		v = *(int*) (d2_CurrentWindow + 0x258) / 6 % 12;
+#endif
 		if (v < 0) {
 			v = 0;
 		}
-		((D2_CONTROL_TL*) (d2_Controls))[d2_ScrollPergaTopElem].value_088 = v;
-		((D2_CONTROL_TL*) (d2_Controls))[d2_ScrollPergaBottomElem].value_088 = v;
+#if defined(REBREW_GOLD)
+		((D2_CONTROL_GOLD*)g_00f8f080)[SCROLL_CREATE_TOP].value_078 = v;
+		((D2_CONTROL_GOLD*)g_00f8f080)[SCROLL_CREATE_BOTTOM].value_078 = v;
+#else
+		((D2_CONTROL_TL*) (d2_Controls))[SCROLL_CREATE_TOP].value_088 = v;
+		((D2_CONTROL_TL*) (d2_Controls))[SCROLL_CREATE_BOTTOM].value_088 = v;
+#endif
 	}
 }
+#undef SCROLL_CREATE_FORM
+#undef SCROLL_CREATE_TOP
+#undef SCROLL_CREATE_BOTTOM
+#undef SCROLL_CREATE_NAME
+#undef SCROLL_CREATE_CENTER

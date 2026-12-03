@@ -37,6 +37,12 @@ extern int g_7747c8;
 extern unsigned char** tp_d2_ActiveHudSlot;
 extern char g_7749e8;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	int value_000;
+	char pad04[0x2f4 - 0x04];
+} D2_CONTROL_TL;
+#endif
 void __cdecl io_ClearInputState(void);
 void __cdecl io_ClearMouseAndKeyState(void);
 void __cdecl io_ClearInputButtonFlags(unsigned char mask);

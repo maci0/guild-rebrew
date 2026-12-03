@@ -7,6 +7,7 @@ void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_EndCommandSync(void);
 int __cdecl cm_AreQueuedCommandsDone(void);
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char gm_EntitySlotTable[];
 void __cdecl cm_PollCommandQueue(void);
 void __cdecl fcn_004c4b00(void);
 char *__cdecl cm_GetCommandResult(int h);
@@ -98,8 +99,8 @@ int __cdecl amt_InitOfficeHolders(void)
 		v25[i] = v25[i] + gm_RandomMod(3);
 	}
 	n = 0;
-	p = (char *) 0x7f4ca0;
-	while ((int) p < 0x85a0a0) {
+	p = gm_EntitySlotTable;
+	while ((int) p < (int) (gm_EntitySlotTable + 0x65400)) {
 		if (n >= 0x1e) {
 			break;
 		}
@@ -181,7 +182,7 @@ int __cdecl amt_InitOfficeHolders(void)
 		v49 = gm_ConvertUnitsToAmount(v38 - (int) ((float) v38 *
 						 gm_RandomFloat01() *
 						 -0.5f),
-				   *(unsigned char *) 0x773d75);
+				   gm_ActiveTownIndex);
 		p = (char *) v26[i];
 		cm_RequestMoveCredits(*(int *) (p + 4), -1, gm_ActiveTownIndex,
 			     v49);

@@ -17,8 +17,16 @@ extern void __cdecl sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
 #define ADDR_6A3180 0x64d6b8
+#define ADDR_6A3168 0x64d6a0
+#define ADDR_6A314C 0x64d684
+#define ADDR_6A313C 0x64d674
+#define D2_BOOK_FORM_TABLE_BASE 0xfdd744
 #else
 #define ADDR_6A3180 0x6a3180
+#define ADDR_6A3168 0x6a3168
+#define ADDR_6A314C 0x6a314c
+#define ADDR_6A313C 0x6a313c
+#define D2_BOOK_FORM_TABLE_BASE 0x10382e4
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDE 0x0051d530 */
@@ -75,24 +83,24 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
         if (*v10 == 0)
             break;
         v4 = index + 1;
-        sprintf(v8, (char *)0x6a3168, v4);
-        sprintf(v9, (char *)0x6a314c, v4);
+        sprintf(v8, (char *)ADDR_6A3168, v4);
+        sprintf(v9, (char *)ADDR_6A314C, v4);
         d2_CaptureFormPageTextures(*v10, v8, v9);
         for (i = 0; i < *(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x318) + 0x1e4); i++)
         {
             if (strcmpi(*(char **)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4), v8) == 0)
             {
-                *(unsigned int *)(*v10 * 700 + 0x10383f4) =
+                *(unsigned int *)(*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
                     *(unsigned int *)(*(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
-                v7 = *(int *)(*v10 * 700 + 0x10382e4);
+                v7 = *(int *)(*v10 * 700 + D2_BOOK_FORM_TABLE_BASE);
             }
             else
             {
                 if (strcmpi(*(char **)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4), v9) != 0)
                     continue;
-                *(unsigned int *)(*v10 * 700 + 0x10383f8) =
+                *(unsigned int *)(*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
                     *(unsigned int *)(*(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
-                v7 = *(int *)(*v10 * 700 + 0x10382e8);
+                v7 = *(int *)(*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 4));
             }
             *(unsigned int *)(*(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50) =
                 *(unsigned int *)(v7 + 0x20);
@@ -113,6 +121,6 @@ finish:
         *(char *)((char *)v3 + 0x272) = (*(int *)&g_6b7ff9);
         d3_SetFogEnabled(0);
     }
-    sb_PlayVoice(g_7747c4, (char *)0x6a313c, 1, 0x3f, 0x7f, 0, 0);
+    sb_PlayVoice(g_7747c4, (char *)ADDR_6A313C, 1, 0x3f, 0x7f, 0, 0);
     return v3;
 }

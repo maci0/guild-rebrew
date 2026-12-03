@@ -1,6 +1,25 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x0c];
+	int width;
+	char pad10[0x3cc - 0x10];
+} D2_WIN;
+typedef struct D2_CONTROL_TL {
+	char pad00[0x18];
+	int width;
+	char pad1c[0x40];
+	int value_05c;
+	char pad60[0x0c];
+	int value_06c;
+	char pad70[0x1f4 - 0x70];
+	union { float real; int bits; } value_1f4;
+	char pad1f8[0x2f4 - 0x1f8];
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+#endif
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern int g_6a25b8;
 extern int g_6a25bc;

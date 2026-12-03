@@ -33,7 +33,7 @@ void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
 	float n0;
 	float mn[4];
 	float org[4];
-	double base_x;
+	float base_x;
 	float side_x;
 	float side_y;
 	float side_z;
@@ -94,9 +94,10 @@ void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
 		base_x = (float) minb * f[0x20] + f[0x14];
 		org[1] = (float) minb * f[0x21] + f[0x15];
 		org[2] = (float) minb * f[0x22] + f[0x16];
-		pts[0][0] = (float) base_x;
+		pts[0][0] = base_x;
 		pts[0][1] = org[1];
 		pts[0][2] = org[2];
+		range = (float) (maxb - minb);
 		n0 = (float) *(int*) t;
 		side_x = n0 * f[0x18];
 		pts[1][0] = side_x + base_x;
@@ -110,7 +111,6 @@ void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
 		pts[3][0] = (float) side_x + pts[2][0];
 		pts[3][1] = (float) side_y + pts[2][1];
 		pts[3][2] = (float) side_z + pts[2][2];
-		range = (float) (maxb - minb);
 		org[0] = range * f[0x20];
 		org[1] = range * f[0x21];
 		for (i = 0; i < 4; i++) {
@@ -135,7 +135,7 @@ void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
 				org[0] = pts[i][0];
 			if (!(pts[i][1] < org[1]))
 				org[1] = pts[i][1];
-			if (!(maxz > pts[i][2]))
+			if (!(pts[i][2] < maxz))
 				maxz = pts[i][2];
 		}
 		if (!(box.mn[1] < mn[1]))

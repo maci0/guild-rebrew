@@ -31,6 +31,16 @@ void __cdecl d3_RegisterSceneObjectTl(char* o);
 void __cdecl d3_SetNodePosition(char* o, float* pos);
 void __cdecl d3_SetObjectRotation(char* o, float* rot);
 void __cdecl fcn_004442be0(char* o);
+#if defined(REBREW_GOLD)
+void __cdecl d3_SetIdentityMatrix4x4(float* m);
+#define D3_OBJ_PARENT_OFF 0x1f8
+#define D3_OBJ_CHILD_OFF 0x1fc
+#define D3_OBJ_NEXT_OFF 0x1f0
+#else
+#define D3_OBJ_PARENT_OFF 0x1fc
+#define D3_OBJ_CHILD_OFF 0x200
+#define D3_OBJ_NEXT_OFF 0x1f4
+#endif
 
 /* ADDRESS: GOLDTL 0x00513d40 */
 /* ADDRESS: GOLDDE 0x004fe8e0 */
@@ -61,9 +71,14 @@ void __cdecl d3_PlaceBuildingProxyBoxes(char* name)
 			}
 		}
 		if (i >= g_10058e0) {
+#if defined(REBREW_GOLD)
+			d3_SetIdentityMatrix4x4(m);
+			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x10) + 0x1f4))(o, *(char**) (o + 0x1cc), m);
+#else
 			m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 			m[0] = m[5] = m[10] = m[15] = 1.0f;
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), m);
+#endif
 			g_10058e4 = realloc(g_10058e4, (g_10058e0 + 1) * sizeof(BoxRec));
 			strcpy(g_10058e4[g_10058e0].name, name);
 			g_10058e4[g_10058e0].lo[0] = v->p[0];
@@ -87,12 +102,12 @@ void __cdecl d3_PlaceBuildingProxyBoxes(char* name)
 		oo = q.list[j];
 		e = d3_SpawnObject(2, name);
 		d3_RegisterSceneObjectTl(e);
-		d3_ReparentObject(e, *(char**) (oo + 0x1fc));
+		d3_ReparentObject(e, *(char**) (oo + D3_OBJ_PARENT_OFF));
 		d3_SetNodePosition(e, (float*) (oo + 0x4c));
 		d3_SetObjectRotation(e, (float*) (oo + 0x84));
-		c = *(char**) (oo + 0x200);
+		c = *(char**) (oo + D3_OBJ_CHILD_OFF);
 		while (c != 0) {
-			next = *(char**) (c + 0x1f4);
+			next = *(char**) (c + D3_OBJ_NEXT_OFF);
 			d3_ReparentObject(c, e);
 			c = next;
 		}

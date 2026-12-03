@@ -10,7 +10,10 @@ unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_RandomMod(int);
 void __cdecl ReportClientMessage(char*);
 
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define BUILDING_NAME_TABLE 0x143b400
+#define BUILDING_NAME_FORMAT ((char*)0x61ab0c)
+#elif defined(REBREW_GOLDDE)
 #define BUILDING_NAME_TABLE 0x144b4c0
 #define BUILDING_NAME_FORMAT ((char*)0x643dbc)
 #else

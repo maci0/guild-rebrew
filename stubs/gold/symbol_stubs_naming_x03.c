@@ -434,10 +434,7 @@ int __cdecl cm_RunDummyBeruf(void)
 
 
 
-int __cdecl d2_CreateScrollPerga(void)
-{
-	return 0;
-}
+
 
 void __cdecl d2_UpdateTutorialArrow(int a)
 {
@@ -477,15 +474,9 @@ int __cdecl gm_UpdateActiveEntities(void)
 	return 0;
 }
 
-int __cdecl gm_UpdateBuildingSubsidies(void)
-{
-	return 0;
-}
 
-int __cdecl gm_UpdateDisasterState(void)
-{
-	return 0;
-}
+
+
 
 void __cdecl gm_UpdateEconomyStats(void)
 {

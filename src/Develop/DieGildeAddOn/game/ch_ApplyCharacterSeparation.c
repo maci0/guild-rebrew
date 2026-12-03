@@ -109,7 +109,7 @@ next:
 		if (e != 0 && d3sm_3D2SuperMap((float*) e, pt, &col, &row, &out) != 0) {
 			type = *(int*) (*(char**) (e + 0x24) + (*(int*) (e + 0x20) * row + col) * 0x1c);
 			if (type == 0 || type == 0xd) {
-				*(unsigned short*) (character + 0x8c) &= 0xfe;
+				*(unsigned short*) (character + 0x8c) &= ~1;
 			}
 		}
 	}

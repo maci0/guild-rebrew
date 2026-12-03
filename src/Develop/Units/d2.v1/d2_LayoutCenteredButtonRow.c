@@ -10,6 +10,18 @@ int __cdecl d2_MeasureTextWidth(char* s, int font);
 int __cdecl d2_AddWindowTextButton(int a1, int a2, int a3, int a4, int i);
 void __cdecl d2_SetElementWidth(int a1, int a2);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x0c];
+	int width;
+	char pad10[0x3cc - 0x10];
+} D2_WIN;
+typedef struct D2_CONTROL_TL {
+	char pad00[0x84];
+	int font;
+	char pad88[0x2f4 - 0x88];
+} D2_CONTROL_TL;
+#endif
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDE 0x0051c4a0 */
 void __cdecl d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, ...)

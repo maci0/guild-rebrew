@@ -130,11 +130,9 @@ read_failed: return 0;
 		return 0;
 	}
 	n = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
-	if (n > 0) {
-		for (r = (char*) cm_CommandStatusQueue; i < n; i++, r += 0xa) {
-			if (!ls_ReadVfsDataChecked(r, 0xa, 1, fp)) {
-				return 0;
-			}
+	for (r = (char*) cm_CommandStatusQueue; i < n; i++, r += 0xa) {
+		if (!ls_ReadVfsDataChecked(r, 0xa, 1, fp)) {
+			return 0;
 		}
 	}
 	if (!ls_ReadVfsDataChecked(&g_100581c, 4, 1, fp)) {

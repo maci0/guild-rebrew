@@ -68,7 +68,10 @@ void __cdecl d2_EnterBuildingObjekt(int a, int b, int c);
 int __cdecl sprintf(char*, const char*, ...);
 char* __cdecl strupr(char*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x510c00: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_6A24EC 0x62379c
+#define ADDR_6A2519 0x6237c9
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x510c00: addresses read from its body (D18) */
 #define ADDR_6A24EC 0x64ca24
 #define ADDR_6A2519 0x64ca51
 #else

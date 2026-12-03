@@ -34,12 +34,22 @@ char* __cdecl fcn_0050d490(char*);
 #define ADDR_1015F40 0xfbb3a0
 #define ADDR_7F4CA2 0x79cd42
 #define ADDR_7F4CF4 0x79cd94
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_14D0020 0x1474f20
+#define ADDR_10432C0 0xfe81c0
+#define ADDR_1038140 0xfdd5a0
+#define ADDR_14D0C20 0x1475b20
 #else
 #define ADDR_86834C 0x86834c
 #define ADDR_868350 0x868350
 #define ADDR_1015F40 0x1015f40
 #define ADDR_7F4CA2 0x7f4ca2
 #define ADDR_7F4CF4 0x7f4cf4
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_14D0020 0x14d0020
+#define ADDR_10432C0 0x10432c0
+#define ADDR_1038140 0x1038140
+#define ADDR_14D0C20 0x14d0c20
 #endif
 /* ADDRESS: GOLDTL 0x005b11f0 */
 /* ADDRESS: GOLDDE 0x00595bf0 */
@@ -91,7 +101,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 				w = *(unsigned short*) (*(int*) p + 0x27);
 				if (w != 0xffff
 				    && *(unsigned char*) (w * 0x21c + ADDR_7F4CA2) < 10) {
-					d2_RunPersonDialog((char*) (w * 0x21c + 0x7f4ca0));
+					d2_RunPersonDialog((char*) (w * 0x21c + ADDR_7F4CA0));
 					i = d2_CurrentElementId;
 				}
 			}
@@ -100,14 +110,14 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 		} while (n < state[0x9e9]);
 	}
 	d2_CurrentWindowId = state[2];
-	list = 0x14d0020;
+	list = ADDR_14D0020;
 	slot = state + 0x637;
 	for (;;) {
 		obj = *(int*) list;
 		if (obj == 0) {
 			goto next;
 		}
-		if (*(int*) (obj + 0x88) != 0x10432c0) {
+		if (*(int*) (obj + 0x88) != ADDR_10432C0) {
 			goto check;
 		}
 		e = *(char**) (obj + 0x34);
@@ -158,7 +168,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].clip_right)) = *(int*) (d2_CurrentWindow + 0xc) + *(int*) (d2_CurrentWindow + 4);
 					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].clip_top)) = *(int*) (d2_CurrentWindow + 8);
 					*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].clip_bottom)) = *(int*) (d2_CurrentWindow + 0x10) + *(int*) (d2_CurrentWindow + 8);
-					*(char**) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].value_050)) = (char*) (state[0] * 700 + 0x1038140);
+					*(char**) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].value_050)) = (char*) (state[0] * 700 + ADDR_1038140);
 					goto check;
 				}
 				goto check;
@@ -182,7 +192,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].clip_right)) = *(int*) (d2_CurrentWindow + 0xc) + *(int*) (d2_CurrentWindow + 4);
 				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].clip_top)) = *(int*) (d2_CurrentWindow + 8);
 				*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].clip_bottom)) = *(int*) (d2_CurrentWindow + 0x10) + *(int*) (d2_CurrentWindow + 8);
-				*(char**) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].value_050)) = (char*) (state[0] * 700 + 0x1038140);
+				*(char**) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*slot].value_050)) = (char*) (state[0] * 700 + ADDR_1038140);
 			}
 		} else {
 			e = *(char**) (obj + 0x34);
@@ -200,7 +210,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 check:
 		if (*slot != -1
 		    && (*(int*) (*(int*) (obj + 0x34) + 0x218) == 1
-		        || *(int*) (obj + 0x88) != 0x10432c0)
+		        || *(int*) (obj + 0x88) != ADDR_10432C0)
 		    && *(int*) (obj + 0x124) == 0) {
 			d2_DestroyElement(*slot);
 			*slot = -1;
@@ -208,7 +218,7 @@ check:
 next:
 		slot += 1;
 		list += 4;
-		if (list >= 0x14d0c20) {
+		if (list >= ADDR_14D0C20) {
 			break;
 		}
 	}

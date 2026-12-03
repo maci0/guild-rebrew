@@ -70,9 +70,7 @@ void __cdecl d2_InitTutCh2GildeStep(void)
 {
 }
 
-void __cdecl d2_MarkDialogFormControls(int a)
-{
-}
+
 
 void __cdecl d2_OpenEntityQuickSlots(int a, int b, int c, int d, int e)
 {
@@ -118,9 +116,7 @@ void __cdecl d2_ShowGreenMessageBox(char* a, char* b, int c)
 {
 }
 
-void __cdecl d2_ShowHistoryScrollDialog(int a)
-{
-}
+
 
 
 

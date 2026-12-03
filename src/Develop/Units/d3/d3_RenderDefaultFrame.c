@@ -24,12 +24,10 @@ void __cdecl d3_RenderDefaultFrame(void)
 #if defined(REBREW_GOLD)
 	if (*(unsigned char*)0x633450) {
 		d3_ClearViewport((void*)0xfc2930);
-		d3_RenderFrame(0x40, 1, 1);
-		return;
-	}
-	if (!*(unsigned char*)0x631222) {
+	} else if (!*(unsigned char*)0x631222) {
+		unsigned int c = *(unsigned int*)0x6334a0;
 		d3_ClearSoftwareViewport((void*)0xfc2930, *(unsigned char*)0x6334a2,
-		    *(unsigned char*)0x6334a1, *(unsigned char*)0x6334a0);
+		    (unsigned char)(((unsigned short)c) >> 8), (unsigned char)c);
 	}
 #endif
 	d3_RenderFrame(0x40, 1, 1);

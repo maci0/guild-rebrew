@@ -3,6 +3,10 @@ typedef unsigned char u8;
 #include "../../DieGildeAddOn/game/game_data.h"
 typedef struct SelectProto { unsigned char kind; unsigned char rest[0x24c]; } SelectProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifdef REBREW_GOLD
+extern char gm_InWorldHud;
+extern char* lpObjektePROT;
+#endif
 extern int g_6a25b4;
 extern int g_6a25e0;
 extern int g_6a25e4;

@@ -142,7 +142,7 @@ void __cdecl d3_InflateObject(char* object)
             face->field18 = 0;
             face->source = *(char**)(source + 0x48) + i * 0x38;
             for (j = 0; j < 3; j++) {
-                face->vertex[j] = &bank->vertices[((int*)(face->source + 0x18))[j]];
+                face->vertex[j] = bank->vertices + *(int*)(face->source + 0x18 + j * 4);
                 face->vertex[j]->flags |= 0x80;
             }
             face->field24 = 0;
@@ -152,8 +152,8 @@ void __cdecl d3_InflateObject(char* object)
                     material_index = (D3_MATERIAL*)bank->materials[next_material++] - (D3_MATERIAL*)g_fb9074;
                     mapping[*(int*)(face->source + 0x24)] = material_index;
                 }
-                material = (D3_MATERIAL*)g_fb9074 + material_index;
-                face->material = (char*)material;
+                face->material = (char*)((D3_MATERIAL*)g_fb9074 + material_index);
+                material = (D3_MATERIAL*)face->material;
                 if (material->alpha < 0xff || (material->flags & 3)) {
                     color.bgra.a = material->alpha;
                     if (material->flags & 1) {

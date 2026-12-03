@@ -43,6 +43,9 @@ void* __cdecl gm_QueryEntities(int, int, int, ...);
 void __cdecl d2_SelectFont(int);
 char __cdecl d3_GetObjectScreenRect(void*, int*);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+#ifdef REBREW_GOLD
+void __cdecl d2_AddDirtyRect(int, int, int, int);
+#endif
 Unit* __cdecl gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x0051b320 */
@@ -53,6 +56,10 @@ void __cdecl d2_DrawBuildingItemLabels(void)
 	Unit* u;
 	Estate* e;
 	OBJECT_PROTOTYPE* w;
+#ifdef REBREW_GOLD
+	int x;
+	int y;
+#endif
 
 	if (((Estate*)sv_SelectedBuilding) != 0) {
 		home = ((Estate*)sv_SelectedBuilding)->home;
@@ -72,8 +79,16 @@ void __cdecl d2_DrawBuildingItemLabels(void)
 		w = &((OBJECT_PROTOTYPE*)lpObjektePROT)[u->slot];
 		if (u->model != 0 && w->kind != 6 && w->kind != 2
 			&& d3_GetObjectScreenRect(u->model, r)) {
+#ifdef REBREW_GOLD
+			y = r[1];
+			x = (r[2] - r[0]) / 2 + r[0] - 0x50;
+			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface,
+				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+			d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+#else
 			d2_DrawWordWrappedText((r[2] - r[0]) / 2 + r[0] - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
 				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+#endif
 		}
 	}
 	if (((Estate*)sv_SelectedBuilding) != 0) {
@@ -85,8 +100,16 @@ void __cdecl d2_DrawBuildingItemLabels(void)
 		w = &((OBJECT_PROTOTYPE*)lpObjektePROT)[u->slot];
 		if (u->model != 0 && (w->kind == 6 || w->kind == 2)
 			&& d3_GetObjectScreenRect(u->model, r)) {
+#ifdef REBREW_GOLD
+			y = r[1];
+			x = (r[2] - r[0]) / 2 + r[0] - 0x50;
+			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface,
+				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+			d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+#else
 			d2_DrawWordWrappedText((r[2] - r[0]) / 2 + r[0] - 0x50, r[1], 0xa0, 0x60, d2_ScreenSurface,
 				((WareName*)d2_ObjektNameTable)[u->slot].name, 0x28);
+#endif
 		}
 	}
 }

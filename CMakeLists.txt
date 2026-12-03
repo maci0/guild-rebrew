@@ -645,6 +645,9 @@ if(REBREW_BUILD_GOLD)
   # Cross-import batch x52 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x52.c")
+  # Cross-import batch x53 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
+  rebrew_append_scaffold(GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x53.c")
   # Upstream-sync replay of swarm/wave-0 (2026-12-01): names the newly bound Gold bodies call
   # that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
@@ -895,7 +898,7 @@ if(REBREW_BUILD_GOLDTL)
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
         "${_GOLDTL_RES_DIR}"
-      COMMAND "${REBREW_DOCKER_BIN}" run --rm
+      COMMAND "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
         -v "${_GOLDTL_RES_DIR}:/work" -w /work
         --entrypoint wine "rebrew/msvc:6.0-sp5-pp-win32"
         /opt/msvc6.0-sp5-pp/Common/MSDev98/Bin/RC.EXE

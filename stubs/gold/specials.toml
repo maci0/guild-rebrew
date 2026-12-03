@@ -1808,3 +1808,24 @@ impl = ""
 
 [specials.lb_ExLobbyServerCommand]
 impl = ""
+
+[specials.d2_UpdateSelectionPanels]
+impl = ""
+
+[specials.d2_MarkDialogFormControls]
+impl = ""
+
+[specials.d2_ShowHistoryScrollDialog]
+impl = ""
+
+[specials.d2_CreateScrollPerga]
+impl = ""
+
+[specials.gm_UpdateBuildingSubsidies]
+impl = ""
+
+[specials.gm_UpdateDisasterState]
+impl = ""
+
+[specials.d3_ActiveCameraAnimation]
+impl = ""

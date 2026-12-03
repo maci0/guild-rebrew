@@ -90,10 +90,10 @@ void __cdecl main_Menue(void)
 {
 	char v7[260];
 	char v8[260];
-	char profileValueA[96];
+	char profileValueB[96];
 	char v10[260];
 	char v11[260];
-	char profileValueB[96];
+	char profileValueA[96];
 	DWORD (WINAPI *read_profile)(LPCSTR, LPCSTR, LPCSTR, LPSTR, DWORD, LPCSTR);
 	char *v4;
 	char *v14;
@@ -119,12 +119,11 @@ void __cdecl main_Menue(void)
 	d2_SuppressOverlay = 1;
 	d3_SelectSceneContext(0, 0);
 	d3_ClearSceneState();
-	if (main_GetLanguage() != 0) {
-		v14 = "scenes/*ChooseCity_Europa.ed3";
+	if (main_GetLanguage() == 0) {
+		d3_LoadScene("scenes/*ChooseCity.ed3", 0, 0);
 	} else {
-		v14 = "scenes/*ChooseCity.ed3";
+		d3_LoadScene("scenes/*ChooseCity_Europa.ed3", 0, 0);
 	}
-	d3_LoadScene(v14, 0, 0);
 	main_PumpWindowMessages();
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
@@ -221,9 +220,7 @@ void __cdecl main_Menue(void)
 				if (d2_ChooseTutorial()) {
 					d2_InitDefaultMenueProfile();
 					*(unsigned char*) &gm_PlayerCount = 1;
-					*(int*) g_7e1d00 = *(int *)0x6a3ad0;
-					*(int *)0x7e1d04 = *(int *)0x6a3ad4;
-					*(char *)0x7e1d08 = *(char *)0x6a3ad8;
+					strcpy(g_7e1d00, "Tutorial");
 					*(int*) &gm_ClientModeFlags = 0x89;
 					d2_DialogCloseRequested = 1;
 				} else {
@@ -309,8 +306,9 @@ label_53a8e3:
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
 	msx_SetFadeDuration(1000);
-	if (*(int *)ADDR_7747D0 != 0) {
-		msx_StopTrack(*(int *)ADDR_7747D0, 1);
+	v15 = *(int *)ADDR_7747D0;
+	if (v15 != 0) {
+		msx_StopTrack(v15, 1);
 		d2_SuppressOverlay = 1;
 		while (*(char *)(*(int *)ADDR_7747D0 + 0x104)) {
 			main_RunFrameLoop(0, main_LoopFlags);

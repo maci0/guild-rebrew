@@ -184,39 +184,55 @@ fail_1:
 /* ADDRESS: GOLD 0x00446750 */
 int __cdecl d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius, float* out)
 {
-    int a, b, lod, width, height, count, i, row, col, packed;
+    float radiusSquared;
+    float best;
+    int packed;
+    int b;
+    int a;
+    int lod;
+    int dim;
+    int width;
+    int height;
+    int count;
+    int i;
     char* vertex;
-    float radiusSquared, best, dx, dy, distanceSquared, score;
+    float dx;
+    float dy;
+    float distanceSquared;
+    float score;
     if (!floor) return -1;
     radiusSquared = radius * radius;
-    best = *(float*)0x5eb780;
+    best = 1.0f;
     packed = -1;
-    for (b = 0; b < 8; ++b) {
-        for (a = 0; a < 8; ++a) {
+    for (b = 0; b < 8; b++) {
+        for (a = 0; a < 8; a++) {
             lod = *(unsigned char*)(floor + (a + b * 8) * 100 + 0x13e);
-            if (lod <= 0) continue;
-            width = *(int*)(floor + 4) / lod + 1;
-            height = width;
-            if (a == 7) width -= 4 / lod;
-            if (b == 7) height -= 4 / lod;
-            count = width * height;
-            vertex = *(char**)(floor + (a + b * 8) * 100 + 0xf8);
-            for (i = 0; i < count; ++i, vertex += 0x50) {
-                if (!((unsigned char)vertex[0x4c] & 0x80)) continue;
-                dx = (float)mouseX - *(float*)(vertex + 0x10);
-                dy = (float)mouseY - *(float*)(vertex + 0x14);
-                distanceSquared = dy * dy + dx * dx;
-                if (!(distanceSquared < radiusSquared)) continue;
-                score = (float)(sqrt(distanceSquared) / radius * (*(float*)(vertex + 8) / *(float*)0xfc5338));
-                if (!(score < best)) continue;
-                row = *(int*)(floor + 4) * b + (i / width) * lod;
-                col = *(int*)(floor + 4) * a + (i % width) * lod;
-                if (row >= *(int*)floor || col >= *(int*)floor) continue;
-                packed = (row << 16) | col;
-                out[0] = *(float*)vertex;
-                out[1] = *(float*)(vertex + 4);
-                out[2] = *(float*)(vertex + 8);
-                best = score;
+            if (lod > 0) {
+                dim = *(int*)(floor + 4) / lod + 1;
+                width = (a == 7) ? (dim - 4 / lod) : dim;
+                height = (b == 7) ? (dim - 4 / lod) : dim;
+                count = height * width;
+                vertex = *(char**)(floor + (a + b * 8) * 100 + 0xf8);
+                for (i = 0; i < count; i++, vertex += 0x50) {
+                    if (*(unsigned char*)(vertex + 0x4c) & 0x80) {
+                        dx = (float)mouseX - *(float*)(vertex + 0x10);
+                        dy = (float)mouseY - *(float*)(vertex + 0x14);
+                        distanceSquared = dy * dy + dx * dx;
+                        if (distanceSquared < radiusSquared) {
+                            score = (float)sqrt(distanceSquared) / radius * (*(float*)(vertex + 8) / *(float*)0xfc5338);
+                            if (score < best &&
+                                (*(int*)(floor + 4) * b + (i / width) * lod) < *(int*)floor &&
+                                (*(int*)(floor + 4) * a + (i % width) * lod) < *(int*)floor) {
+                                best = score;
+                                packed = ((*(int*)(floor + 4) * b + (i / width) * lod) << 16) |
+                                         (*(int*)(floor + 4) * a + (i % width) * lod);
+                                out[0] = *(float*)vertex;
+                                out[1] = *(float*)(vertex + 4);
+                                out[2] = *(float*)(vertex + 8);
+                            }
+                        }
+                    }
+                }
             }
         }
     }

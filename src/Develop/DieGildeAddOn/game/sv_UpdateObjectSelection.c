@@ -74,6 +74,11 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
 void __cdecl d3_BeginSelectionBox(void);
 void __cdecl d3_ClearSelectionBox(void);
 
+#if defined(REBREW_GOLD)
+#define SELECTION_OBJECT_FORMAT 0x6027d4
+#else
+#define SELECTION_OBJECT_FORMAT 0x68143c
+#endif
 /* ADDRESS: GOLDTL 0x00531620 */
 /* ADDRESS: GOLDDE 0x00519fa0 */
 void __cdecl sv_UpdateObjectSelection(void)
@@ -227,7 +232,7 @@ L192f:
 	if (map == 0 || g_14ce8cc == 0 || d2_HoveredWindow != -1) {
 		goto La50;
 	}
-	sprintf(u.buf, (char*) 0x68143c, (char*) sv_ClickedObjekt + 8);
+	sprintf(u.buf, (char*) SELECTION_OBJECT_FORMAT, (char*) sv_ClickedObjekt + 8);
 	if (d3_FindSceneObject((char*) sv_ClickedObjekt, 0x100, 0, u.buf) == 0) {
 		strcpy(u.buf, (char*) sv_ClickedObjekt);
 	}

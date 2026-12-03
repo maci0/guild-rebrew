@@ -25,6 +25,13 @@ void __cdecl ch_StartMovement(int, int, int, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
 void __cdecl cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 
+#if defined(REBREW_GOLD)
+#define STREIFE_SELECTION_BEGIN 0x770cec
+#define STREIFE_SELECTION_END 0x7d60ec
+#else
+#define STREIFE_SELECTION_BEGIN 0x7f4e0c
+#define STREIFE_SELECTION_END 0x85a20c
+#endif
 /* ADDRESS: GOLDTL 0x00531320 */
 /* ADDRESS: GOLDDE 0x00519ca0 */
 void __cdecl he_RedirectStreifeSelection(void)
@@ -50,7 +57,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 	hit = 0;
 	first = 0;
 	msg.kind = 0;
-	for (row = (char*) 0x7f4e0c; (int) row < 0x85a20c; row += 0x21c) {
+	for (row = (char*) STREIFE_SELECTION_BEGIN; (int) row < STREIFE_SELECTION_END; row += 0x21c) {
 		if (done != 0) {
 			break;
 		}

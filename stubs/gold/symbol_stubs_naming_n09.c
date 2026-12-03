@@ -33,9 +33,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(int a, char* b)
 {
 }
 
-void __cdecl d2_UpdateSelectionPanels(void)
-{
-}
+
 
 void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 {

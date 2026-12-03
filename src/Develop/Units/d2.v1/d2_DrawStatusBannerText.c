@@ -9,6 +9,9 @@ extern volatile int gm_GameTicks;
 
 void __cdecl d2_SelectFont(int);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+#ifdef REBREW_GOLD
+void __cdecl d2_AddDirtyRect(int, int, int, int);
+#endif
 
 /* ADDRESS: GOLDDE 0x0051c0e0 */
 void __cdecl d2_DrawStatusBannerText(void)
@@ -26,6 +29,9 @@ void __cdecl d2_DrawStatusBannerText(void)
 			y = (int) (d2_UiScale * 575.0f);
 		}
 		d2_DrawWordWrappedText(x, y, 0x258, 0x18, d2_ScreenSurface, g_7e5fc0, 0x28);
+#ifdef REBREW_GOLD
+		d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+#endif
 		if ((*(unsigned int*)&gm_GameTicks) >= (unsigned int)(g_6a251c + 0x15e)) {
 			g_7e5fc0[0] = 0;
 		}

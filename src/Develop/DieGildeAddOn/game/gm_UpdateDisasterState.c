@@ -30,14 +30,19 @@ extern short gm_GameTimeTailWord;
 #define ADDR_99F5BC 0x94765c
 #define ADDR_99F5A0 0x947640
 #define ADDR_7F4C00 0x79cca0
+#elif defined(REBREW_GOLD)
+#define ADDR_99F5BC 0x91b49c
+#define ADDR_99F5A0 0x91b480
+#define ADDR_7F4C00 0x770ae0
 #else
 #define ADDR_99F5BC 0x99f5bc
 #define ADDR_99F5A0 0x99f5a0
 #define ADDR_7F4C00 0x7f4c00
 #endif
+/* ADDRESS: GOLD 0x004f9220 */
 /* ADDRESS: GOLDTL 0x004fb7a0 */
 /* ADDRESS: GOLDDE 0x004e73f0 */
-void __cdecl gm_UpdateDisasterState(void)
+int __cdecl gm_UpdateDisasterState()
 {
 	int st[9];
 	int sel[16];

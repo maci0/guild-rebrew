@@ -18,7 +18,11 @@ extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#ifdef REBREW_GOLD
+int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
+#else
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
+#endif
 
 /* ADDRESS: GOLDDE 0x0051cb00 */
 void __cdecl d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar)

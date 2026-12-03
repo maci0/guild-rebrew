@@ -5,6 +5,14 @@ extern unsigned short d2_CursorStateId;
 extern int g_6a2bf0;
 extern int g_6a2bf4;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x1d0];
+	int flags_1d0;
+	char pad1d4[0x2f4 - 0x1d4];
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+#endif
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern int d2_ObjektNameTable[];

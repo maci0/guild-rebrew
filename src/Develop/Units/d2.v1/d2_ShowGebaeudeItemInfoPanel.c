@@ -26,6 +26,19 @@ extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_WIN {
+	char pad00[0x0c];
+	int width;
+	char pad10[0x3cc - 0x10];
+} D2_WIN;
+typedef struct D2_CONTROL_TL {
+	char pad00[0x5c];
+	int value_05c;
+	char pad60[0x2f4 - 0x60];
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+#endif
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

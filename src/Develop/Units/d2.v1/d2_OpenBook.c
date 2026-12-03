@@ -79,3 +79,35 @@ char* __cdecl d2_OpenBook(int model, char* parent, signed char count, ...)
     sb_PlayVoice(*(char**)0x6f240c, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
     return book;
 }
+
+#include "Develop/Units/d3/d3_object.h"
+int __cdecl d3_RemoveObjectAnim(char*);
+void __cdecl d2_RestoreFormPageTextures(int);
+void __cdecl d2_FreeWindowSlot(int);
+void __cdecl d2_DestroyGuiElement(int);
+
+/* Inferred: close a book and release its temporary object and page resources. */
+/* ADDRESS: GOLD 0x0052f560 */
+void __cdecl d2_CloseBook(char* book)
+{
+    int i;
+    if (book != 0) {
+        d3_RemoveObjectAnim(*(char**)book);
+        if (*(char**)(book + 4) != 0) {
+            d3_SetObjectVisible(*(char**)(book + 4), 1);
+            d3_DestroyObject(*(D3_OBJECT**)book);
+            *(char**)book = *(char**)(book + 4);
+        }
+        for (i = 0; i < *(signed char*)(book + 0x271); ++i) {
+            d2_RestoreFormPageTextures(((int*)(book + 0x228))[i]);
+            d2_FreeWindowSlot(((int*)(book + 0x228))[i]);
+        }
+        if (*(int*)(book + 0x268) != -1)
+            d2_DestroyGuiElement(*(int*)(book + 0x268));
+        if (*(int*)(book + 0x26c) != -1)
+            d2_DestroyGuiElement(*(int*)(book + 0x26c));
+        if (book[0x272] != 0) d3_SetZEnable(1);
+        m_FreeTracked(book);
+        sb_PlayVoice(*(char**)0x6f240c, (char*)0x624444, 1, 0x3f, 0x7f, 0, 0);
+    }
+}

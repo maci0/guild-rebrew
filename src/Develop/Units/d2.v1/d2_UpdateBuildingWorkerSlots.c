@@ -1,6 +1,24 @@
 #include <stdio.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x08];
+	int value_008;
+	char pad0c[0x0c];
+	int width;
+	char pad1c[0x1c];
+	int value_038;
+	int value_03c;
+	char pad40[0x18];
+	int value_058;
+	char pad5c[0x10];
+	int value_06c;
+	char pad70[0x2f0 - 0x70];
+	void *associated_object;
+} D2_CONTROL_TL;
+extern char* d2_Controls;
+#endif
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_CurrentWindowId;
@@ -12,7 +30,9 @@ void d2_CloseWindow(int id);
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int d2_AddWindowImage(int x, int y, int id, int win, int a5);
 void d2_SetLabelText(int id, char* text);
+#ifndef REBREW_GOLD
 int d2_ShowTxt(int x, int y, char* text, int win);
+#endif
 void d2_SetElementValue(int id, ...);
 void d2_SetElementEnabled(int id, int flag);
 void d2_SetForm(int screen, int flag);

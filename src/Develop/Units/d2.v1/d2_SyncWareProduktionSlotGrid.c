@@ -16,10 +16,12 @@ void __cdecl cm_SendSetAttribute(void);
 int __cdecl d2_GetControlValue(int);
 int __cdecl CountDisplayCounters(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57b8e0: addresses read from its body (D18) */
-#define ADDR_778DA0 0xf4e9ec
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57b8e0: BSS table delta -0x57c80 */
+#define SYNC_BSS(addr) ((addr) - 0x57c80)
+#define ADDR_67D370 0x627b78
 #else
-#define ADDR_778DA0 0x778da0
+#define SYNC_BSS(addr) (addr)
+#define ADDR_67D370 0x67d370
 #endif
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDE 0x0057b8e0 */
@@ -92,12 +94,12 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	cat = gm_GetBuildingTypeCategory(*(unsigned char*) building);
 
 	i = 0;
-	for (p = (unsigned int*) 0x778d4c; (int) p < 0x778d9c; p += 5) {
+	for (p = (unsigned int*) SYNC_BSS(0x778d4c); (int) p < SYNC_BSS(0x778d9c); p += 5) {
 		*p = tbl1[*(unsigned char*) (a1 + 0x1c) * 4 + i];
 		i++;
 	}
 	i = 0;
-	for (p = (unsigned int*) 0x77912c; (int) p < 0x779154; p += 5) {
+	for (p = (unsigned int*) SYNC_BSS(0x77912c); (int) p < SYNC_BSS(0x779154); p += 5) {
 		*p = tbl2[*(unsigned char*) (a1 + 0x1d) * 2 + i];
 		i++;
 	}
@@ -113,80 +115,80 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 				goto add16;
 		}
 
-		for (i = 0, p = (unsigned int*) 0x7796e0; (int) p < 0x7798a0; p += 0xe) {
+		for (i = 0, p = (unsigned int*) SYNC_BSS(0x7796e0); (int) p < SYNC_BSS(0x7798a0); p += 0xe) {
 			if (*p == *ent)
 				break;
 			i++;
 		}
 		if (i < 8) {
-			*(int*) (i * 0x38 + 0x77970c) =
+			*(int*) (i * 0x38 + SYNC_BSS(0x77970c)) =
 			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
-			*(int*) (i * 0x38 + 0x779710) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + 0x779714) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x779710)) = gm_GetMsgField(a1, ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x779714)) = gm_GetStorageSlotCapacity(a1, *ent);
 			goto next;
 		}
-		for (i = 0, p = (unsigned int*) 0x7796e0; (int) p < 0x7798a0; p += 0xe) {
+		for (i = 0, p = (unsigned int*) SYNC_BSS(0x7796e0); (int) p < SYNC_BSS(0x7798a0); p += 0xe) {
 			if (*p == 0)
 				break;
 			i++;
 		}
 		if (i < 8) {
-			*(int*) (i * 0x38 + 0x7796e0) = *ent;
-			*(int*) (i * 0x38 + 0x77970c) =
+			*(int*) (i * 0x38 + SYNC_BSS(0x7796e0)) = *ent;
+			*(int*) (i * 0x38 + SYNC_BSS(0x77970c)) =
 			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
-			*(int*) (i * 0x38 + 0x779710) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + 0x779714) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x779710)) = gm_GetMsgField(a1, ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x779714)) = gm_GetStorageSlotCapacity(a1, *ent);
 		}
 		goto next;
 
 	add16:
-		for (i = 0, p = (unsigned int*) ADDR_778DA0; (int) p < 0x779120; p += 0xe) {
+		for (i = 0, p = (unsigned int*) SYNC_BSS(0x778da0); (int) p < SYNC_BSS(0x779120); p += 0xe) {
 			if (*p == *ent)
 				break;
 			i++;
 		}
 		if (i < 16) {
-			*(int*) (i * 0x38 + 0x778dcc) =
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dcc)) =
 			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
-			*(int*) (i * 0x38 + 0x778dd0) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + 0x778dd4) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dd0)) = gm_GetMsgField(a1, ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dd4)) = gm_GetStorageSlotCapacity(a1, *ent);
 			goto next;
 		}
-		for (i = 0, p = (unsigned int*) ADDR_778DA0; (int) p < 0x779120; p += 0xe) {
+		for (i = 0, p = (unsigned int*) SYNC_BSS(0x778da0); (int) p < SYNC_BSS(0x779120); p += 0xe) {
 			if (*p == 0)
 				break;
 			i++;
 		}
 		if (i < 16) {
-			*(int*) (i * 0x38 + ADDR_778DA0) = *ent;
-			*(int*) (i * 0x38 + 0x778dcc) =
+			*(int*) (i * 0x38 + SYNC_BSS(0x778da0)) = *ent;
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dcc)) =
 			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
-			*(int*) (i * 0x38 + 0x778dd0) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + 0x778dd4) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dd0)) = gm_GetMsgField(a1, ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dd4)) = gm_GetStorageSlotCapacity(a1, *ent);
 		}
 
 	next:
 		ent = (unsigned short*) gm_NextEntityQueryMatch();
 	}
 
-	for (p = (unsigned int*) ADDR_778DA0; (int) p < 0x779120; p += 0xe) {
+	for (p = (unsigned int*) SYNC_BSS(0x778da0); (int) p < SYNC_BSS(0x779120); p += 0xe) {
 		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, *p))
 			*p = 0;
 	}
-	for (p = (unsigned int*) 0x7796e0; (int) p < 0x7798a0; p += 0xe) {
+	for (p = (unsigned int*) SYNC_BSS(0x7796e0); (int) p < SYNC_BSS(0x7798a0); p += 0xe) {
 		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, *p))
 			*p = 0;
 	}
 
 	found = 0;
-	for (p = (unsigned int*) 0x778db0; !found && (int) p < 0x779130; p += 0xe) {
+	for (p = (unsigned int*) SYNC_BSS(0x778db0); !found && (int) p < SYNC_BSS(0x779130); p += 0xe) {
 		if (*p != (unsigned int) -1
 		    && *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*p].kind)) == 0x41
 		    && d2_GetControlValue(*p))
 			found = 1;
 	}
 	if (!found) {
-		for (p = (unsigned int*) 0x7796f0; !found && (int) p < 0x7798b0; p += 0xe) {
+		for (p = (unsigned int*) SYNC_BSS(0x7796f0); !found && (int) p < SYNC_BSS(0x7798b0); p += 0xe) {
 			if (*p != (unsigned int) -1
 			    && *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[*p].kind)) == 0x41
 			    && d2_GetControlValue(*p))
@@ -195,8 +197,8 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	}
 
 	if ((d2_SelectedEntityUiFlags & 0x200) != 0 && g_14ce8d8 != 0 && !CountDisplayCounters()) {
-		for (p = (unsigned int*) 0x778dc0; (int) p < 0x779140; p += 0xe) {
-			if (*p == (unsigned int) -1 || *p != *(unsigned int*) 0x67d370)
+		for (p = (unsigned int*) SYNC_BSS(0x778dc0); (int) p < SYNC_BSS(0x779140); p += 0xe) {
+			if (*p == (unsigned int) -1 || *p != *(unsigned int*) ADDR_67D370)
 				continue;
 			ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
 			if (ent == 0)
@@ -210,8 +212,8 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			cm_SendSetAttribute();
 			*(int*) (ent + 0xe) = cat;
 		}
-		for (p = (unsigned int*) 0x779700; (int) p < 0x7798c0; p += 0xe) {
-			if (*p == (unsigned int) -1 || *p != *(unsigned int*) 0x67d370)
+		for (p = (unsigned int*) SYNC_BSS(0x779700); (int) p < SYNC_BSS(0x7798c0); p += 0xe) {
+			if (*p == (unsigned int) -1 || *p != *(unsigned int*) ADDR_67D370)
 				continue;
 			ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
 			if (ent == 0)
