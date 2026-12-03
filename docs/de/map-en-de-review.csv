@@ -25,3 +25,6 @@ en_va,de_va,method,evidence
 0040fb80,0040e980,review,same instruction and register shape; split from the 760-byte inventory row 0x40e7d0 at the ret 0x40e97d; 100-particle bound 0x20d0
 004b6fe0,004a5190,review,"both message dispatch tables select it for message index 9 (DE table 0x62b808 / TL 0x6811b8); same body: modulus 3 plus 2.0, multiplier 0.01, text base 0x12e7"
 005a3820,005885a0,review,both menus probe ob_KARTENTISCH_germ/ob_KARTENTISCH and dispatch the same dialogs; German has no name buffer and pushes literal ob_KARTENTISCH (0x5886b4); matches RELOC with the REBREW_GOLDDE branches
+0040f9b0,0040e7b0,review,follows CreateRain (GOLDDE 0x40e7a0) after one NOP as DeleteRain follows CreateRain in the English layout; same body (push [arg]; call d3_DestroyRain twin; xor eax eax; ret)
+004cd460,004bac40,review,follows the German twin at 0x4bab10 after NOP fill as cm_ExDisasterCommand follows it in the English layout; same first bytes and exactly the English size (61) up to the next fill
+00510b40,004fb810,review,follows the German twin at 0x4fb6c0 after NOP fill as d3_InheritSceneNodeData follows it in the English layout; same first bytes and exactly the English size (47) up to the next fill

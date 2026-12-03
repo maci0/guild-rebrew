@@ -1,6 +1,7 @@
 int __cdecl gm_DispatchDisasterCommand(void *);
 
 /* ADDRESS: GOLDTL 0x004cd460 */
+/* ADDRESS: GOLDDE 0x004bac40 */
 int __cdecl cm_ExDisasterCommand(void *a1, char *result)
 {
 	if (result != 0) {

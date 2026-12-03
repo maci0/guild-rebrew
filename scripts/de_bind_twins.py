@@ -87,7 +87,7 @@ def main() -> int:
         if row.get("status") not in BINDABLE:
             skipped[f"{en_mod} {row.get('status')}"] += 1
             continue
-        if (de_mod, de) in meta:
+        if meta.get((de_mod, de), {}).get("file"):  # a row with only a SIZE (from repair-extents --sync-rows) is not a binding
             skipped[f"{de_mod} already bound"] += 1
             continue
         by_file[row["file"]].append((en, de, row))
