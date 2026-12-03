@@ -38,6 +38,12 @@ void __cdecl d2_DestroyAllHudPanels(void)
 		d2_ReleaseSurface(tp_d2_GroundplanSurface);
 		tp_d2_GroundplanSurface = 0;
 	}
+#if defined(REBREW_GOLD)
+	if (g_774674 != 0) {
+		m_FreeTracked((void*) g_774674);
+		g_774674 = 0;
+	}
+#else
 	if (g_774674 != 0) {
 		d2_ReleaseSurfaceGroup(g_774674, 0);
 		g_774674 = 0;
@@ -50,6 +56,7 @@ void __cdecl d2_DestroyAllHudPanels(void)
 		d2_ReleaseSurfaceGroup(g_77467c, 0);
 		g_77467c = 0;
 	}
+#endif
 	if (g_6a25fc != -1) {
 		d2_DestroyElement(g_6a25fc);
 		g_6a25fc = -1;

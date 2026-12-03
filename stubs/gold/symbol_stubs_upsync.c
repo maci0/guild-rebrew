@@ -741,10 +741,7 @@ int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id)
 	return 0;
 }
 
-int __cdecl gm_FindRichestEntity(void)
-{
-	return 0;
-}
+
 
 
 

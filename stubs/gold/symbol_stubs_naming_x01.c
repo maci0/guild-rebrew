@@ -555,9 +555,7 @@ void __cdecl he_RunAction0x81(void)
 {
 }
 
-void __cdecl he_RunApTraitAction(void)
-{
-}
+
 
 void __cdecl he_RunBardeEvent(void)
 {
@@ -587,25 +585,19 @@ void __cdecl he_RunDailyCouncilEvent(void)
 {
 }
 
-void __cdecl he_RunDuellChallenge(void)
-{
-}
+
 
 void __cdecl he_RunDuellCutscene(void)
 {
 }
 
-void __cdecl he_RunDuellIntro(void)
-{
-}
+
 
 void __cdecl he_RunDunkleEcke(void)
 {
 }
 
-void __cdecl he_RunElectionCampaign(void)
-{
-}
+
 
 void __cdecl he_RunEvent053(void)
 {
@@ -625,9 +617,7 @@ void __cdecl he_RunInvitation(void)
 
 
 
-void __cdecl he_RunMeisterpruefungExam(void)
-{
-}
+
 
 void __cdecl he_RunMeisterpruefungNoticePrompt(void)
 {
@@ -661,9 +651,7 @@ void __cdecl he_RunPredigt(void)
 {
 }
 
-void __cdecl he_RunRazzia(void)
-{
-}
+
 
 void __cdecl he_RunSchutzgeld(void)
 {
@@ -697,9 +685,7 @@ void __cdecl he_RunUnkendunk(void)
 {
 }
 
-void __cdecl he_ScheduleDelayedAction(void)
-{
-}
+
 
 int __cdecl he_SpawnSensenmann(char* a)
 {
@@ -718,9 +704,7 @@ void __cdecl he_StartCourtAction(void)
 {
 }
 
-void __cdecl he_StartCourtTrial(void)
-{
-}
+
 
 void __cdecl he_StartCourtship(void)
 {
@@ -728,9 +712,7 @@ void __cdecl he_StartCourtship(void)
 
 
 
-void __cdecl he_StartDuellCutscene(void)
-{
-}
+
 
 
 
@@ -758,9 +740,7 @@ void __cdecl he_StartPeriodicApDrain(void)
 {
 }
 
-void __cdecl he_StartPeriodicStipend(void)
-{
-}
+
 
 void __cdecl he_StartRaubritter(void)
 {

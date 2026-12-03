@@ -3368,10 +3368,7 @@ int __cdecl fcn_00538700(void)
 	return 0;
 }
 
-int __cdecl d2_ChoosePlayerCount(void)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_00539490(void)
 {

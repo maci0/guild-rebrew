@@ -7,12 +7,24 @@ void* __cdecl gm_QueryEntities(int, int, ...);
 char __cdecl d3_GetObjectScreenRect(void*, int*);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51b0d0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_6A1F84 0x623248
+#define ADDR_68B3F8 0x60c798
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51b0d0: addresses read from its body (D18) */
 #define ADDR_6A1F84 0x64c4d0
 #define ADDR_68B3F8 0x635a48
 #else
 #define ADDR_6A1F84 0x6a1f84
 #define ADDR_68B3F8 0x68b3f8
+#endif
+#if defined(REBREW_GOLD)
+#define UPGRADE_99EC10 0x91aaf0
+#define UPGRADE_14A5530 0x143a3d0
+#define UPGRADE_14A552C 0x143a3cc
+#else
+#define UPGRADE_99EC10 0x99ec10
+#define UPGRADE_14A5530 0x14a5530
+#define UPGRADE_14A552C 0x14a552c
 #endif
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDE 0x0051b0d0 */
@@ -44,7 +56,7 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	}
 	while (item != 0) {
 		if (strcmpi(key,
-		        (char*) (*(int*) 0x99ec10 + (int) *item * 0x40 + (int) *item + 1)) == 0) {
+		        (char*) (*(int*) UPGRADE_99EC10 + (int) *item * 0x40 + (int) *item + 1)) == 0) {
 			hit = item;
 			goto found;
 		}
@@ -62,15 +74,15 @@ found:
 		if ((int) sv_SelectedBuilding != 0) {
 			sprintf(value, (char*) ADDR_68B3F8,
 				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + 0x14a79c0),
-				*(char**) 0x14a5530);
+				*(char**) UPGRADE_14A5530);
 		} else {
 			sprintf(value, (char*) ADDR_68B3F8,
 				*(char**) ((int) *(unsigned char*) ownerRec * 0x38 + 0x14a6558),
-				*(char**) 0x14a5530);
+				*(char**) UPGRADE_14A5530);
 		}
 	} else {
 		sprintf(value, (char*) ADDR_68B3F8,
-			*(char**) ((int) *hit * 8 + 0x14a79c0), *(char**) 0x14a552c);
+			*(char**) ((int) *hit * 8 + 0x14a79c0), *(char**) UPGRADE_14A552C);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
 		d2_DrawWordWrappedText((rc[2] - rc[0]) / 2 + rc[0] - 0x50, rc[1], 0xa0, 0x60,

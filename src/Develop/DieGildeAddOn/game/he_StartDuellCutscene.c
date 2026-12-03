@@ -19,6 +19,8 @@ int __cdecl cm_SendCopyEntityData(void* p);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x535db0: addresses read from its body (D18) */
 #define ADDR_6A5B08 0x64fd78
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5479a0: push at 0x547b57 */
+#define ADDR_6A5B08 0x626ab8
 #else
 #define ADDR_6A5B08 0x6a5b08
 #endif

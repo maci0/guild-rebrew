@@ -49,6 +49,12 @@ int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
 void __cdecl he_FreeAction(char*);
 int __cdecl sprintf(char*, const char*, ...);
 
+#if defined(REBREW_GOLDDE)
+#define TRADE_FORMAT 0x651f70
+#else
+#define TRADE_FORMAT 0x6a7d00
+#endif
+
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDE 0x00558f70 */
 void __cdecl he_RunHandelsrouteTrade(char* a)
@@ -293,7 +299,7 @@ i1next:
 			    *(int*) (e2 + 2), *(unsigned short*) r2, m, gm_ActiveTownIndex, amt);
 		}
 		if (itm != 0 && *(int*) (itm + 0x16c) != 0) {
-			sprintf(buf, (char*) 0x6a7d00, itm + 0x30,
+			sprintf(buf, (char*) TRADE_FORMAT, itm + 0x30,
 			    *(int*) (itm + 0x16c) + 5, amt * m, left, m,
 			    (int) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) r2]) + 1));
 		}

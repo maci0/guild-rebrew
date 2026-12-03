@@ -36,6 +36,11 @@ void __cdecl he_FreeAction(char*);
 #define ADDR_6A5AD8 0x64fd48
 #define ADDR_7F4E0C 0x79ceac
 #define ADDR_85A20C 0x8022ac
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x546410: pushes at 0x5464fd/0x546636/0x546e1b, mov 0x54691b, cmp 0x54694b */
+#define ADDR_6A5AD8 0x626a88
+#define ADDR_7F4E0C 0x770cec
+#define ADDR_85A20C 0x7d60ec
+extern int gm_AllEntitiesControllable;
 #else
 #define ADDR_6A5AD8 0x6a5ad8
 #define ADDR_7F4E0C 0x7f4e0c

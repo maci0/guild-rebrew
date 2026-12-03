@@ -40,6 +40,16 @@ void __cdecl gm_AddTime(char*, int, int, int);
 int __cdecl d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
 void __cdecl cm_SendSetHE(int, void*);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD) /* Gold twin GOLD 0x547680: D2_CONTROL stride 0x2ec, offsets 0x4c/0x1c0/0x2e8 at 0x54784e..0x547898 */
+typedef struct {
+	unsigned char pad_000[0x4c];
+	int value_05c;
+	unsigned char pad_050[0x1c0 - 0x50];
+	int flags_1d0;
+	unsigned char pad_1c4[0x2e8 - 0x1c4];
+	void* associated_object;
+} D2_CONTROL_TL;
+#endif
 /* ADDRESS: GOLDTL 0x0054f600 */
 /* ADDRESS: GOLDDE 0x00535aa0 */
 void __cdecl he_RunDuellIntro(char* o)

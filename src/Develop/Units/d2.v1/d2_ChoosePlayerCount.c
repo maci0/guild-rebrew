@@ -1,6 +1,8 @@
 
 
+#if !defined(REBREW_GOLD)
 unsigned char gm_PlayerCount = 1;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction;
@@ -19,7 +21,22 @@ unsigned char __cdecl d2_GetControlValue(int);
 void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+#define gm_PlayerCount (*(unsigned char*)0x6248a4)
+#define g_6a3a04 ((char*)0x624b2c)
+#define g_6a2300 ((char*)0x6235c4)
+#define COUNT_CENTER d2_CenterTopLevelWindows
+#define COUNT_DESTROY d2_FreeWindowSlot
+#define COUNT_ACCEPT_ACTION 0
+#else
+#define COUNT_CENTER d2_CenterDialogWindows
+#define COUNT_DESTROY d2_DestroyForm
+#define COUNT_ACCEPT_ACTION 2
+#endif
 /* ADDRESS: GOLDDE 0x00520b80 */
+/* ADDRESS: GOLD 0x00532850 */
 int __cdecl d2_ChoosePlayerCount(void)
 {
 	int result;
@@ -29,7 +46,7 @@ int __cdecl d2_ChoosePlayerCount(void)
 
 	result = 0;
 	h = d2_LoadForm(0, 0, g_6a3a04);
-	d2_CenterDialogWindows(h);
+	COUNT_CENTER(h);
 	d = d2_GetWindowListItem(h, 0, 0);
 	mode = *(unsigned char*) &(*(int*)&gm_PlayerCount);
 	*(unsigned char*) &(*(int*)&gm_PlayerCount) = 2;
@@ -48,7 +65,7 @@ int __cdecl d2_ChoosePlayerCount(void)
 		}
 		if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction == 2) {
+		} else if (d2_DialogButtonAction == COUNT_ACCEPT_ACTION) {
 			*(unsigned char*) &(*(int*)&gm_PlayerCount) = d2_GetControlValue(d);
 			d2_SetFormVisibility(h, 0);
 			result = 1;
@@ -56,10 +73,14 @@ int __cdecl d2_ChoosePlayerCount(void)
 		}
 	}
 	if (h != -1) {
-		d2_DestroyForm(h);
+		COUNT_DESTROY(h);
 	}
 	return result;
 }
+#undef COUNT_CENTER
+#undef COUNT_DESTROY
+#undef COUNT_ACCEPT_ACTION
+#if !defined(REBREW_GOLD)
 unsigned char _dpad_6a375c[4116] = {
     0x01,
     0x00,
@@ -21792,3 +21813,5 @@ unsigned char _dpad_6a56d0[17612] = {
     0xff,
     0xff,
 };
+
+#endif

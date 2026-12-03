@@ -3,6 +3,10 @@ extern int g_772570;
 extern int g_772574;
 
 
+#if defined(REBREW_GOLD)
+int __cdecl d2_DrawMouseCursor(int, int);
+#endif
+
 /* ADDRESS: GOLDTL 0x00526b70 */
 /* ADDRESS: GOLDDE 0x0050fe20 */
 void __cdecl d2_UpdateMouseCursorOffset(void)
@@ -24,6 +28,10 @@ void __cdecl d2_UpdateMouseCursorOffset(void)
 	} else if (d2_CursorStateId == 7) {
 		b = -0x30;
 	}
+#if defined(REBREW_GOLD)
+	d2_DrawMouseCursor(a, b);
+#else
 	g_772570 = a;
 	g_772574 = b;
+#endif
 }

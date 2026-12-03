@@ -1838,3 +1838,39 @@ impl = ""
 
 [specials.he_EnsureAhmAction0x98]
 impl = ""
+
+[specials.d2_ChoosePlayerCount]
+impl = ""
+
+[specials.he_RunApTraitAction]
+impl = ""
+
+[specials.he_RunDuellChallenge]
+impl = ""
+
+[specials.he_RunDuellIntro]
+impl = ""
+
+[specials.he_RunElectionCampaign]
+impl = ""
+
+[specials.he_RunMeisterpruefungExam]
+impl = ""
+
+[specials.he_RunRazzia]
+impl = ""
+
+[specials.he_ScheduleDelayedAction]
+impl = ""
+
+[specials.he_StartCourtTrial]
+impl = ""
+
+[specials.he_StartDuellCutscene]
+impl = ""
+
+[specials.he_StartPeriodicStipend]
+impl = ""
+
+[specials.gm_FindRichestEntity]
+impl = ""

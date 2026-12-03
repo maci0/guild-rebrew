@@ -32,6 +32,15 @@ int __cdecl d2_ShowMissionBriefingDialog(int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define MISSION_FORM ((char*)0x6024e4)
+#define MISSION_TEXT ((char*)0x6024d8)
+#define MISSION_OBJECT(k) (*(int**)(*(char**)0xf8f080 + (k)*0x2ec + 0x2e8))
+#else
+#define MISSION_FORM g_68114c
+#define MISSION_TEXT g_681140
+#define MISSION_OBJECT(k) (*(int**)&((D2_CONTROL_TL*)d2_Controls)[k].associated_object)
+#endif
 
 /* ADDRESS: GOLDTL 0x004b3fe0 */
 /* ADDRESS: GOLDDE 0x004a22d0 */
@@ -46,7 +55,7 @@ int __cdecl d2_ChooseMission(int missionKey)
 	int* e;
 
 	result = 0xff;
-	h = d2_LoadForm(0, 0, g_68114c);
+	h = d2_LoadForm(0, 0, MISSION_FORM);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1ace));
@@ -57,8 +66,8 @@ int __cdecl d2_ChooseMission(int missionKey)
 	d2_SetForm(h, 2);
 	lst = d2_CreateRadioGroup(0);
 	for (it = gm_FindNextMissionSpec(missionKey, 0); it != 0; it = gm_FindNextMissionSpec(missionKey, it)) {
-		k = d2_GetWindowListItem(h, 2, io_AppendText((char*) ((int) g_681140), it[2]));
-		*(int**) (((char*)&((D2_CONTROL_TL*)d2_Controls)[k].associated_object)) = it;
+		k = d2_GetWindowListItem(h, 2, io_AppendText((char*) ((int) MISSION_TEXT), it[2]));
+		MISSION_OBJECT(k) = it;
 		d2_AddToRadioGroup(lst, k);
 	}
 	while (main_RunFrameLoop(d2_ChooseMission, 0x1c6) != 0) {
@@ -67,7 +76,7 @@ int __cdecl d2_ChooseMission(int missionKey)
 			d2_DialogCloseRequested = 1;
 		if (d2_DialogButtonAction != -1 && ((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel != -1
 		    && d2_CurrentElementId == ((struct list_4b3fe0*)d2_RadioGroupItems)[lst].items[((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel]) {
-			e = *(int**) (&((D2_CONTROL_TL*)d2_Controls)[((struct list_4b3fe0*)d2_RadioGroupItems)[lst].items[((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel]].associated_object);
+			e = MISSION_OBJECT(((struct list_4b3fe0*)d2_RadioGroupItems)[lst].items[((struct list_4b3fe0*)d2_RadioGroupItems)[lst].sel]);
 			if (d2_ShowMissionBriefingDialog(*e, main_LoopFlags) != 0) {
 				result = *e;
 				d2_DialogCloseRequested = 1;

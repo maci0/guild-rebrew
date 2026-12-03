@@ -13,7 +13,19 @@ extern int g_6acf84;
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 void __cdecl main_FormatGameVersion(char*);
 
+#if defined(REBREW_GOLD)
+#define g_7e25a0 ((char*)0x75e760)
+#define g_774940 (*(HWND*)0x6f2588)
+#define g_6acf80 (*(int*)0x62d7d0)
+#define g_6acf84 (*(int*)0x62d7d4)
+#define CREATE_WINDOW_PROC ((WNDPROC)0x5317b0)
+#define WINDOW_FULLSCREEN_MODE 3
+#else
+#define CREATE_WINDOW_PROC main_WindowProc
+#define WINDOW_FULLSCREEN_MODE 0
+#endif
 /* ADDRESS: GOLDDE 0x00520890 */
+/* ADDRESS: GOLD 0x00532560 */
 int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 {
 	RECT work;
@@ -29,7 +41,7 @@ int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 
 	memset(&wc, 0, sizeof(wc));
 	wc.style = 0;
-	wc.lpfnWndProc = main_WindowProc;
+	wc.lpfnWndProc = CREATE_WINDOW_PROC;
 	wc.cbClsExtra = 0;
 	wc.cbWndExtra = 0;
 	wc.hInstance = inst;
@@ -46,7 +58,7 @@ int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 	SystemParametersInfoA(SPI_GETWORKAREA, 0, &work, 0);
 	w = work.right - work.left;
 	h = work.bottom - work.top;
-	if (windowed == 0) {
+	if (windowed == WINDOW_FULLSCREEN_MODE) {
 		style = WS_POPUP | WS_VISIBLE | WS_CLIPCHILDREN;
 		ex_style = WS_EX_TOPMOST;
 		work.top = 0;
@@ -64,7 +76,7 @@ int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 	ShowWindow(g_774940, SW_SHOW);
 	UpdateWindow(g_774940);
 	SetFocus(g_774940);
-	if (windowed != 0) {
+	if (windowed != WINDOW_FULLSCREEN_MODE) {
 		GetClientRect(g_774940, &client);
 		nw = g_6acf80 - client.right + w;
 		nh = g_6acf84 - client.bottom + h;
