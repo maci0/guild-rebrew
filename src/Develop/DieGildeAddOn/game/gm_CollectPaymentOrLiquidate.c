@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Rec {
 	char type;
 	char rest[0x40];
@@ -10,11 +12,11 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_AccumulateTyped2(void*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_GetBuildingTypeCategory(int);
-char* __cdecl gm_NextEntityQueryMatch(void);
-void* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 int __cdecl gm_GetMsgField(void*, void*);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
@@ -27,9 +29,9 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog)
 {
 	char buf[0x100];
-	char* ent;
-	void* obj;
-	unsigned short* sub;
+	BUILDING_RECORD* ent;
+	OBJECT_INSTANCE* obj;
+	OBJECT_INSTANCE* sub;
 	int cat;
 	int amount;
 	int remaining;
@@ -60,19 +62,19 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 			if (remaining <= 0) {
 				break;
 			}
-			cat = *(unsigned char*) ent;
+			cat = ent->type.u8;
 			cat = gm_GetBuildingTypeCategory(cat);
 			if (cat == 1 || cat == 2 || cat == 8) {
-				obj = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
+				obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x2a);
 				if (obj == 0) {
-					obj = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
+					obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x116);
 				}
 				if (obj != 0) {
-					sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) obj + 0x14), 1, 5);
+					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
-						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) != 0x17
-							&& (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) != 0x25) {
-							div = (int) (gm_GetSeasonPrice(*sub, gm_ActiveTownIndex) * 0.5);
+						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x17
+							&& (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x25) {
+							div = (gm_GetSeasonPrice(sub->type.u16, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
 								if (amount <= 1) {
@@ -81,7 +83,7 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 								if (gm_GetMsgField(obj, sub) <= amount) {
 									amount = gm_GetMsgField(obj, sub);
 								}
-								cm_SendSellObjekt(-1, *(int*) ((char*) obj + 2), *sub, amount, gm_ActiveTownIndex, 0);
+								cm_SendSellObjekt(-1, obj->entity_id.s32, sub->type.u16, amount, gm_ActiveTownIndex, 0);
 								div *= amount;
 								total += div;
 								remaining -= div;
@@ -91,7 +93,7 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 								}
 							}
 						}
-						sub = (unsigned short*) gm_NextEntityQueryMatch();
+						sub = gm_NextEntityQueryMatch();
 					}
 				}
 			}
@@ -112,16 +114,16 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 			if (remaining <= 0) {
 				break;
 			}
-			cat = *(unsigned char*) ent;
+			cat = ent->type.u8;
 			cat = gm_GetBuildingTypeCategory(cat);
 			if (cat == 1 || cat == 2 || cat == 8) {
-				obj = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
+				obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x2a);
 				if (obj != 0) {
-					sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) obj + 0x14), 1, 5);
+					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
-						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) == 0x17
-							|| (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) == 0x25) {
-							div = (int) (gm_GetSeasonPrice(*sub, gm_ActiveTownIndex) * 0.5);
+						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x17
+							|| (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x25) {
+							div = (gm_GetSeasonPrice(sub->type.u16, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
 								if (amount <= 1) {
@@ -130,7 +132,7 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 								if (gm_GetMsgField(obj, sub) <= amount) {
 									amount = gm_GetMsgField(obj, sub);
 								}
-								cm_SendSellObjekt(-1, *(int*) ((char*) obj + 2), *sub, amount, gm_ActiveTownIndex, 0);
+								cm_SendSellObjekt(-1, obj->entity_id.s32, sub->type.u16, amount, gm_ActiveTownIndex, 0);
 								div *= amount;
 								total += div;
 								remaining -= div;
@@ -140,7 +142,7 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 								}
 							}
 						}
-						sub = (unsigned short*) gm_NextEntityQueryMatch();
+						sub = gm_NextEntityQueryMatch();
 					}
 				}
 			}

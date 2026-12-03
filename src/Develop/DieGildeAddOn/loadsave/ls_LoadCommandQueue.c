@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+extern int cm_LastEntityId;
 
 #pragma pack(push, 1)
 typedef struct CMD_QUEUE_NODE_99 {
@@ -26,29 +27,23 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
 #if defined(REBREW_GOLD)
 #define g_9bade0 ((char*) 0x9367e0)
 #define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa69140)
-#define cm_CommandStatusQueue ((COMMAND_STATUS_SLOT*) 0xf31160)
-#define cm_CommandQueueHead (*(char**) 0xa68d24)
 #define g_aed200 (*(char**) 0xa68c00)
 #define ls_SaveVersion (*(int*) 0x623658)
 #define g_1005760 (*(int*) 0xf81160)
 #define g_1005768 (*(int*) 0xf81168)
 #define g_100581c (*(unsigned int*) 0xf8121c)
 #define g_aed204 (*(unsigned int*) 0xa68c04)
-#define LS_COMMAND_TRAILER 0x60bd68
 #elif defined(REBREW_GOLDDE)
 #define g_9bade0 ((char*) 0x9629a0)
 #define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa95300)
 #define cm_CommandStatusQueue ((COMMAND_STATUS_SLOT*) 0xf5d320)
-#define cm_CommandQueueHead (*(char**) 0xa94ee4)
 #define g_aed200 (*(char**) 0xa94dc0)
 #define ls_SaveVersion (*(int*) 0x64c8e0)
 #define g_1005760 (*(int*) 0xfad320)
 #define g_1005768 (*(int*) 0xfad328)
 #define g_100581c (*(unsigned int*) 0xfad3dc)
 #define g_aed204 (*(unsigned int*) 0xa94dc4)
-#define LS_COMMAND_TRAILER 0x635020
 #else
-#define LS_COMMAND_TRAILER 0x68a9d0
 #endif
 
 /* Loads the 0x99-byte node pool at 0x9bade0 and the parallel cell table at
@@ -98,7 +93,7 @@ read_failed: return 0;
 	for (r = (char*) cm_CommandStatusQueue + 2; (int) r < (int) cm_CommandStatusQueue + 0x50002; r += 0xa) {
 		*(int*) (r + 4) = 0;
 		*(int*) r = -1;
-		*(char*) (r - 2) = 1;
+		*(r - 2) = 1;
 	}
 	if (n > 0) {
 		for (; i < n; i++) {
@@ -141,12 +136,12 @@ read_failed: return 0;
 	if (!ls_ReadVfsDataChecked(&g_aed204, 4, 1, fp)) {
 		return 0;
 	}
-	*(int*) LS_COMMAND_TRAILER = 0;
-	if (!ls_ReadVfsDataChecked((void*) LS_COMMAND_TRAILER, 4, 1, fp)) {
+	cm_LastEntityId = 0;
+	if (!ls_ReadVfsDataChecked(&cm_LastEntityId, 4, 1, fp)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked((void*) (LS_COMMAND_TRAILER + 4), 4, 1, fp)) {
+	if (!ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 4), 4, 1, fp)) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked((void*) (LS_COMMAND_TRAILER + 8), 4, 1, fp) != 0;
+	return ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 8), 4, 1, fp) != 0;
 }

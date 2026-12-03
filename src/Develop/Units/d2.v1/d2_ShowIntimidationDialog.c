@@ -68,17 +68,17 @@ int __cdecl d2_ShowIntimidationDialog(unsigned short* target)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_DialogButtonAction == 2) {
 				if (d2_CheckActionBlocker(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 2) != 0) {
-					cm_RequestModifyHealth(*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -2);
+					cm_RequestModifyHealth(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -2);
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 0x4b;
-					pkt.x8 = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					pkt.x8 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					pkt.xc = pkt.x8;
-					pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 2;
 					pkt.x5c = *(int*) (target + 2);
 					pkt.x58 = pkt.x8;
 					cm_SendCopyEntityData(&pkt);
-					nm = (*(pos14_7f4c00*)&gm_GameTime);
+					nm = (*&gm_GameTime);
 					gm_AddTime(&nm, 0x18, 0, 0);
 					io_FormatTextBuffer(buf, 0x1d63, &nm, *target);
 					d2_ShowModalMessageBox(buf, 0);

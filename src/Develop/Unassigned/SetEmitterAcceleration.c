@@ -24,7 +24,7 @@ int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
     char* p;
     float scaledY, scaledZ, scaledX;
 
-    p = (char*) *emitter;
+    p = *emitter;
     if (!m_is_tracked(p)) {
         evt_LogScriptError(*(void**) &g_6b7e98,
             *(int*) ((char*) *(void**) &g_6b7e98 + 0x118),

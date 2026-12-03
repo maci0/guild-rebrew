@@ -6,11 +6,13 @@
  * count), bidder ids at +0x34, +0x7c and +0x80 the auctioneer data. */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building4e33a0;
 extern unsigned short gm_LocalPlayerSlot;
+extern char str_fmt_s[];
 
 void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 int __cdecl sprintf(char* buf, char* fmt, ...);
@@ -101,11 +103,11 @@ void __cdecl cut_RunAuction(int* arg)
 		return;
 	proto = &((Building4e33a0*) lpGebaeudePROT)[*(unsigned char*) npc];
 	if (proto->kind == 0x0b) {
-		sprintf(name, (char*) 0x679060, "WALDSTUECK");
+		sprintf(name, str_fmt_s, "WALDSTUECK");
 	} else if (proto->kind == 0x0d) {
-		sprintf(name, (char*) 0x679060, "MINE");
+		sprintf(name, str_fmt_s, "MINE");
 	} else if (proto->kind == 0x0c) {
-		sprintf(name, (char*) 0x679060, "STEINBRUCH");
+		sprintf(name, str_fmt_s, "STEINBRUCH");
 	} else {
 		return;
 	}
@@ -140,17 +142,17 @@ void __cdecl cut_RunAuction(int* arg)
 		SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), i, 1);
 	}
 	if (result == 0) {
-		sprintf(line, (char*) 0x679060, "buerger3_DICKER");
+		sprintf(line, str_fmt_s, "buerger3_DICKER");
 		result = -5;
-		sprintf(label, (char*) 0x679060, "M1");
+		sprintf(label, str_fmt_s, "M1");
 	} else if (result == 1) {
-		sprintf(line, (char*) 0x679060, "wirt2_DICKER");
+		sprintf(line, str_fmt_s, "wirt2_DICKER");
 		result = -4;
-		sprintf(label, (char*) 0x679060, "M2");
+		sprintf(label, str_fmt_s, "M2");
 	} else {
-		sprintf(line, (char*) 0x679060, "buergerin2_FRAU");
+		sprintf(line, str_fmt_s, "buergerin2_FRAU");
 		result = -2;
-		sprintf(label, (char*) 0x679060, "W1");
+		sprintf(label, str_fmt_s, "W1");
 	}
 	auctioneer = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
 	if (auctioneer != 0)
@@ -168,7 +170,7 @@ void __cdecl cut_RunAuction(int* arg)
 			d3_TransformPoint((int) npc2, (int) npc2 + 0x4c, bid);
 		foundName = bidders[i] != 0 ? gm_SelectEntityHeadSet(*(unsigned short*) (char*) bidders[i]) : 0;
 		if (bidders[i] != 0 && foundName != 0) {
-			sprintf(temp, (char*) 0x679060,
+			sprintf(temp, str_fmt_s,
 			    (char*) (foundName + 4));
 		} else {
 			switch (cut_RandMod(3)) {
@@ -191,9 +193,9 @@ void __cdecl cut_RunAuction(int* arg)
 		}
 	}
 	escBehavior = (int) evt_StartGfxScript(
-	    "cutscenes\\auktion\\behavior_auktionator.esc", 0x6b5c60);
+	    "cutscenes\\auktion\\behavior_auktionator.esc", (int) str_empty);
 	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc",
-	    0x6b5c60);
+	    (int) str_empty);
 	sprintf(temp, (char*) 0x68d3b8, label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
 	sprintf(temp, (char*) 0x68d3a0, name);
@@ -238,7 +240,7 @@ void __cdecl cut_RunAuction(int* arg)
 		if (bidCount < 2) {
 			done = 1;
 		} else if (start > 6) {
-			n = (int) ((unsigned) n >> 1);
+			n = ((unsigned) n >> 1);
 			if (bidCount < n) {
 				d3snd_QueueSoundIfAllowed(result, bank_bids,
 				    "_VERSTEIGERUNG_GEBOTE",
@@ -263,7 +265,7 @@ void __cdecl cut_RunAuction(int* arg)
 		    200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa5, (void*) building);
-		if (arg[3] == *(int*) (&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short)gm_LocalPlayerSlot]
+		if (arg[3] == *(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]
 		    .entity_id)) {
 			cm_SendSetGebBesitzer(*(int*) ((char*) building + 1),
 			    *(int*) (gm_CityEntity + 4),
@@ -276,7 +278,7 @@ void __cdecl cut_RunAuction(int* arg)
 		io_AppendText((void*) 0x1aa4,
 		    (void*) (*(unsigned short*) (char*) bidders[besti]),
 		    (void*) price);
-		if (arg[3] == *(int*) (&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short)gm_LocalPlayerSlot]
+		if (arg[3] == *(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]
 		    .entity_id)) {
 						found = 0;
 			for (j = 0; j < 0x300; j++) {
@@ -285,7 +287,7 @@ void __cdecl cut_RunAuction(int* arg)
 					break;
 				}
 			}
-			cur = *(int*) 0x7f4c00;
+			cur = gm_GameTime;
 			cm_BeginPacketFieldDelta((char*) building, *(int*) ((char*) building + 1));
 			cm_AppendPacketFieldDelta(4, 1, 0x69, &done);
 			cm_AppendPacketFieldDelta(4, 1, 0x6d, &cur);
@@ -293,21 +295,21 @@ void __cdecl cut_RunAuction(int* arg)
 			cm_SendSetGebBesitzer(*(int*) ((char*) building + 1),
 			    *(int*) (gm_CityEntity + 4),
 			    *(int*) ((char*) bidders[besti] + 4));
-			other = (int) gm_GetGuildHall(1);
+			other = gm_GetGuildHall(1);
 			other = gm_QueryEntities(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
 			if (found == bidders[besti]) {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (int) (states[besti]
+				    (states[besti]
 				    * *(float*) 0x664090));
 			} else if (found != 0) {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (int) (states[besti]
+				    (states[besti]
 				    * *(float*) 0x664090));
 				cm_RequestTransferCurrencyNoKill(*(int*) (found + 4),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (int) (states[besti]
+				    (states[besti]
 				    * *(float*) 0x662a3c));
 			} else {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
@@ -318,7 +320,7 @@ void __cdecl cut_RunAuction(int* arg)
 	}
 	d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 8, 500);
 	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Auktion_Outro.esc",
-	    0x6b5c60);
+	    (int) str_empty);
 	cut_WaitForScript(cand);
 	d2_DestroyForm(dlg);
 	cut_FadeToBlack();

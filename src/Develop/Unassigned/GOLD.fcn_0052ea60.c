@@ -1,3 +1,4 @@
+extern char * d2_FileObjTable;
 /* ADDRESS: GOLD 0x0052ea60 */
 void __cdecl d2_UpdateWindowSpriteBounds(int index)
 {
@@ -7,7 +8,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int index)
     offset = index * 0x3c4;
     id = *(int*) (offset + 0xf8f4a8);
     if (id != -1) {
-        item = (char*) (*(int*) 0x6ed918 + id * 0x54);
+        item = (char*) (*(int*) &d2_FileObjTable + id * 0x54);
         *(short*) (offset + 0xf8f128) = *(short*) (item + 0x50);
         *(short*) (offset + 0xf8f12a) = *(short*) (item + 0x52);
         *(int*) (offset + 0xf8f4b8) = 0x18;

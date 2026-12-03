@@ -49,6 +49,10 @@ extern int __cdecl d3_FlushLoadAndPreloadQueue(void);
 extern int __cdecl d2_RunPlayerEditorDialog(int, int);
 extern int __cdecl d2_ChooseProfession(int);
 extern int __cdecl d2_RefreshNetLobbyChatLog(void);
+extern int d2_CurrentElementId;
+extern char io_LastKeyScancode;
+extern char str_empty[];
+extern int tp_d2_SelectedControl;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5783a0: addresses read from its body (D18) */
 #define ADDR_779C60 0x721fe0
@@ -130,14 +134,14 @@ int __cdecl d2_RunNetLobbySetup(void)
 	}
 	lb_LobbyPlayerList = (unsigned*)0;
 	g_779c40 = -1;
-	tp_d3_SceneState = (int*)d3_GetSceneState();
+	tp_d3_SceneState = d3_GetSceneState();
 	if (tp_d3_SceneState == 0) {
-		h = (void*)d2_LoadForm(0, 0, (char*)ADDR_68D714);
+		h = d2_LoadForm(0, 0, (char*)ADDR_68D714);
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
 		(*(int*)ADDR_100F1DC) = -1;
 		do {
-			if (io_RightButtonReleased != 0 || *(char*)0x14cf950 == 1) {
+			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
 				d2_DestroyForm(h);
 				return 0;
@@ -150,11 +154,11 @@ int __cdecl d2_RunNetLobbySetup(void)
 	GetPrivateProfileStringA((char*)ADDR_6A1E4C, (char*)ADDR_6A1E54, (char*)0x6a401c, (char*)0x779c72, 0x20, (char*)ADDR_7E22C0);
 	GetPrivateProfileStringA((char*)ADDR_6A1E4C, (char*)0x6a1e3c, (char*)0x6a4010, (char*)0x779c82, 0x20, (char*)ADDR_7E22C0);
 	*(int*)0x779c6c = GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)0x6a4008, 0, (char*)ADDR_7E22C0);
-	*(unsigned char*)0x779c70 = (unsigned char)GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)0x6a3ffc, 0, (char*)ADDR_7E22C0);
-	*(unsigned char*)0x779c71 = (unsigned char)GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)ADDR_6A3FF4, 0, (char*)ADDR_7E22C0);
-	*(unsigned char*)ADDR_779C6B = (unsigned char)GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)0x6a9bb0, 0, (char*)ADDR_7E22C0);
+	*(unsigned char*)0x779c70 = GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)0x6a3ffc, 0, (char*)ADDR_7E22C0);
+	*(unsigned char*)0x779c71 = GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)ADDR_6A3FF4, 0, (char*)ADDR_7E22C0);
+	*(unsigned char*)ADDR_779C6B = GetPrivateProfileIntA((char*)ADDR_6A1E4C, (char*)0x6a9bb0, 0, (char*)ADDR_7E22C0);
 	d = gm_MapEntityStatRange(*(unsigned char*)ADDR_779C6B);
-	*(unsigned char*)ADDR_779C6B = (unsigned char)gm_GetRangeStatId(d, 1);
+	*(unsigned char*)ADDR_779C6B = gm_GetRangeStatId(d, 1);
 
 	*(unsigned char*)0x7e23e2 = 0x10;
 	*(unsigned char*)0x779c6a = 0x10;
@@ -191,12 +195,12 @@ int __cdecl d2_RunNetLobbySetup(void)
 	d2_SetBackdropResource(0x7d6);
 	d2_LobbyLocalPlayerEntry = (char*)d3_GetLocalSceneEntry();
 	if (d2_LobbyLocalPlayerEntry == 0) {
-		h = (void*)d2_LoadForm(0, 0, (char*)ADDR_68D714);
+		h = d2_LoadForm(0, 0, (char*)ADDR_68D714);
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
 		(*(int*)ADDR_100F1DC) = -1;
 		do {
-			if (io_RightButtonReleased != 0 || *(char*)0x14cf950 == 1) {
+			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
 				d2_DestroyForm(h);
 				return 0;
@@ -206,7 +210,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 		return 0;
 	}
 
-	d2_NetLobbyForm = (void*)d2_LoadForm(0x3c, 0, (char*)0x6a9ba0);
+	d2_NetLobbyForm = d2_LoadForm(0x3c, 0, (char*)0x6a9ba0);
 	d2_CenterDialogWindows(d2_NetLobbyForm);
 	d2_InitNetLobbyScrollbar();
 	d2_InitNetLobbyButtons();
@@ -218,7 +222,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 	h = (void*)d2_GetWindowListItem(d2_NetLobbyForm, 0, 0);
 	d2_SetBildArgument(h, 0x40);
 	flag = 0;
-	d2_CreateGuiWindow(h, (char*)0x6b5c60);
+	d2_CreateGuiWindow(h, str_empty);
 	*(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x18) = 0x26c;
 	*(int*)((char*)ADDR_102D168 + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) |= 0x200;
 	*(int*)((char*)0x102d150 + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) = 0x26c;
@@ -227,17 +231,17 @@ int __cdecl d2_RunNetLobbySetup(void)
 
 	do {
 		if (flag == 0) {
-			if (*(int*)0x7725d0 != 0) {
+			if (tp_d2_SelectedControl != 0) {
 				flag = 1;
-			} else if (*(char*)0x14cf950 == 0x1c) {
+			} else if (io_LastKeyScancode == 0x1c) {
 				d2_SelectControl(h);
 				flag = 1;
 			}
 		} else {
-			if (*(int*)0x7725d0 == 0 || *(char*)0x14cf950 == 0x1c) {
+			if (tp_d2_SelectedControl == 0 || io_LastKeyScancode == 0x1c) {
 				flag = 0;
 				strcpy(inputText, (char*)d2_GetControlValue(h));
-				d2_CreateGuiWindow(h, (char*)0x6b5c60);
+				d2_CreateGuiWindow(h, str_empty);
 				if (strlen(inputText) != 0) {
 					if (g_779c40 != -1)
 						cm_SendChatMessage(g_779c40, inputText);
@@ -257,7 +261,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 			goto next;
 		}
 		if ((*(int*)ADDR_100F1DC) != -1) {
-			int key = *(int*)0x67d370;
+			int key = d2_CurrentElementId;
 			if (key == *(int*)0x6a9b98) {
 				d = lb_RequestLeaveLobby();
 				while (cm_GetCommandStatus(d) == 0)
@@ -329,7 +333,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 				d = cm_RequestClearSceneEntries();
 				while (cm_GetCommandStatus(d) == 0)
 					cm_StepCommandQueue();
-				lb_LobbyPlayerList = (unsigned*)lb_GetPlayerList();
+				lb_LobbyPlayerList = lb_GetPlayerList();
 				d2_DrawNetLobbyPlayerInfo();
 				d2_PopulateNetLobbyPlayerList();
 				d2_RefreshNetLobbyChatLog();
@@ -346,8 +350,8 @@ int __cdecl d2_RunNetLobbySetup(void)
 	*(unsigned char*)0x7e23e8 = *(unsigned char*)(d2_LobbyLocalPlayerEntry + 0x10);
 	*(unsigned char*)0x7e23e9 = *(unsigned char*)(d2_LobbyLocalPlayerEntry + 0x11);
 	*(int*)0x7e23e4 = *(int*)(d2_LobbyLocalPlayerEntry + 0xc);
-	strcpy((char*)ADDR_7E240A, (char*)(d2_LobbyLocalPlayerEntry + 0x22));
-	strcpy((char*)ADDR_7E23EA, (char*)(d2_LobbyLocalPlayerEntry + 0x12));
+	strcpy((char*)ADDR_7E240A, (d2_LobbyLocalPlayerEntry + 0x22));
+	strcpy((char*)ADDR_7E23EA, (d2_LobbyLocalPlayerEntry + 0x12));
 	WritePrivateProfileStringA((char*)ADDR_6A1E4C, (char*)ADDR_6A1E54, (char*)ADDR_7E23EA, (char*)ADDR_7E22C0);
 	WritePrivateProfileStringA((char*)ADDR_6A1E4C, (char*)0x6a1e3c, (char*)ADDR_7E240A, (char*)ADDR_7E22C0);
 	sprintf(profileText, (char*)ADDR_6A81D8, *(int*)0x7e23e4);

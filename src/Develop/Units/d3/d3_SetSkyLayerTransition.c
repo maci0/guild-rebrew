@@ -9,7 +9,7 @@ void __cdecl d3_SetSkyLayerTransition(void *skyCtx, void *layer, char value, flo
 	if ((int)skyCtx == zero || (int)layer == zero) {
 		return;
 	}
-	p = (unsigned char *)layer;
+	p = layer;
 	if (scale != flt_0_0) {
 		p[0x28] = p[0x2a];
 		p[0x29] = value;

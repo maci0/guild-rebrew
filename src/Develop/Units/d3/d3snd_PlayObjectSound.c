@@ -19,7 +19,7 @@ int __cdecl d3snd_PlayObjectSound(char* voice, void* object, int volume, float r
 	*(int*) (voice + 0xc) = 1;
 	*(int*) (voice + 0x14) = 0;
 	req.volume = volume;
-	req.range = (float)scaled;
+	req.range = scaled;
 	d3_UpdateSoundSourcePan(&req);
 	d3_UpdateSoundSourceVolume(&req);
 	if (*(int*) (voice + 0x24) == 0) {

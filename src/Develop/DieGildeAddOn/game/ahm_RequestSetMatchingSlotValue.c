@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 
 	int tag;
@@ -19,7 +20,7 @@ int __cdecl cm_RequestAhmCommand(void* m);
 
 /* ADDRESS: GOLDTL 0x004eea30 */
 /* ADDRESS: GOLDDE 0x004dae00 */
-int __cdecl ahm_RequestSetMatchingSlotValue(void* obj, int id, float fraction)
+int __cdecl ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
 {
 	Msg18F m;
 
@@ -31,7 +32,7 @@ int __cdecl ahm_RequestSetMatchingSlotValue(void* obj, int id, float fraction)
 	}
 	memset(&m, 0, sizeof(m));
 	m.tag = 0x61535263;
-	m.obj = *(int*) ((char*) obj + 4);
+	m.obj = obj->entity_id.s32;
 	m.id = id;
 	if (fraction > 0.0f) {
 		if (fraction < 1.0f) {

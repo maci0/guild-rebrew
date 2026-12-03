@@ -107,7 +107,7 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 	int mini;
 	int best;
 
-	mesh = (D3SM_MESH_DESC*) o->mesh;
+	mesh = o->mesh;
 	if (mesh == 0) {
 		return 1;
 	}
@@ -118,9 +118,9 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 		return 1;
 	}
 
-	pts = (D3SM_XFORM_POINT*) m_alloc(mesh->count * 0x50, "d3sm:Points");
+	pts = m_alloc(mesh->count * 0x50, "d3sm:Points");
 	/* pack the draw flags for the renderer */
-	flagbyte = (unsigned char) ((2 * (((c->flags & (o->flags & 3)) == 0) |
+	flagbyte = ((2 * (((c->flags & (o->flags & 3)) == 0) |
 	    (((o->flags & 8) == 8) * 2))) | ((o->flags & 4) == 4));
 	steps = (int) (50.0f / c->ext[0] + 0.5f) / 4;
 	if (steps > 4) {
@@ -156,7 +156,7 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 		pts[i].v = (pts[i].z - c->z0) * scale[2] + 0.875f;
 		depth = (pts[i].y - c->y0) * scale[1];
 		depth = D3_MIN(D3_MAX(depth, 1.0f), 254.0f);
-		pts[i].depth = (unsigned char) (int) depth;
+		pts[i].depth = (int) depth;
 	}
 
 	/* walk the triangles; reject and clip against near plane and viewport */
@@ -175,7 +175,7 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 			area = p2->u * p1->v - p1->u * p2->v +
 			    p1->u * p0->v - p0->u * p1->v +
 			    p0->u * p2->v - p2->u * p0->v;
-			visible = (unsigned char) (area < 0.0f);
+			visible = (area < 0.0f);
 			ext = 0;
 			if (!visible) {
 				continue;
@@ -205,7 +205,7 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 			 * the plane offset over the two remaining vertices */
 			dmax = -1.0e10f;
 			dmin = 1.0e10f;
-			arrays = (D3SM_MESH_ARRAYS*) mesh->arrays;
+			arrays = mesh->arrays;
 			for (k = 0; k < 3; k++) {
 				p = &pts[arrays->index[i * 3 + k]];
 				uvs[k * 2] = p->u;
@@ -243,7 +243,7 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 				depths[k] = pts[arrays->index[i * 3 + k]].depth;
 			}
 		} else {
-			arrays = (D3SM_MESH_ARRAYS*) mesh->arrays;
+			arrays = mesh->arrays;
 			for (k = 0; k < 3; k++) {
 				fp = &pts[arrays->index[i * 3 + k]].u;
 				uvs[k * 2] = D3_MAX(D3_MIN(*fp, (float) (c->width - 1)), 0.0f);

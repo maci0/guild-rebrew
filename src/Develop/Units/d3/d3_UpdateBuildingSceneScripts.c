@@ -115,7 +115,7 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 				}
 				else {
 					if (type_row->category == 8 && *(unsigned short*) sv_SelectedBuilding == 0xdd
-					    && *(char*) (ent + 0x180) == 0x15) {
+					    && ent[0x180] == 0x15) {
 						mode = 1;
 					}
 					else {
@@ -139,12 +139,12 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 					strcpy(job, "bewohner");
 					mode = 1;
 				}
-				else if (*(char*) (ent + 0x180) == 0 && *(char**) (ent + 0x16c) == (char*) building
+				else if (ent[0x180] == 0 && *(char**) (ent + 0x16c) == (char*) building
 				         && *(int*) (*(char**) (ent + 0x184) + 0x28) == -1) {
-					if (*(char*) (ent + 0x164)) {
+					if (ent[0x164]) {
 						strcpy(job, "meister");
 					}
-					else if (*(char*) (ent + 0x165) == 0x1c
+					else if (ent[0x165] == 0x1c
 					         && (*(unsigned char*) (ent + 0x1b4) & 1)) {
 						strcpy(job, "faulenzen");
 					}
@@ -154,7 +154,7 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 					mode = 1;
 				}
 			}
-			if (*(char*) (ent + 0x165) == 0x1c && (*(unsigned char*) (ent + 0x1b4) & 1)
+			if (ent[0x165] == 0x1c && (*(unsigned char*) (ent + 0x1b4) & 1)
 			    && *(int*) (*(char**) (ent + 0x184) + 0x28) == -1) {
 				strcpy(job, "faulenzen");
 				mode = 1;
@@ -191,11 +191,11 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 						}
 						k += 1;
 					}
-					if (*(char*) (ent + 0x180) == 0x16) {
+					if (ent[0x180] == 0x16) {
 						strcpy(name, "Training_Allgemein");
 					} else {
 						if (itemdef == 0) {
-							init_GetGebaeudeSceneName((int) *building, name);
+							init_GetGebaeudeSceneName(*building, name);
 						} else {
 							strcpy(name, itemdef + 1);
 						}
@@ -222,7 +222,7 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 				if (*(char**) (ent + 0x16c) == (char*) building
 				    && (info = *(char**) (ent + 0x184)) != 0
 				    && (id = *(int*) (info + 0x28)) != -1) {
-					if (*(char*) (ent + 0x180) == 0
+					if (ent[0x180] == 0
 					    || (float) (gm_GameTime.b & 0xffff) > g_696550[hour]) {
 						stop = 1;
 					}

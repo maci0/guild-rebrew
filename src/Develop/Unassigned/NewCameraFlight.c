@@ -13,10 +13,6 @@ void __cdecl d3_StartCameraFlight(int, int, int, int, int, int, int, int);
 /* ADDRESS: GOLD 0x0040e810 */
 int __cdecl NewCameraFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7)
 {
-#if defined(REBREW_GOLD)
-#define d3_CameraAnimating (*(int*) 0x6310e4)
-#define d3_ActiveCameraAnimation (*(int*) 0x6310e8)
-#endif
 	if (evt_WaitingScriptTask != 0 && *(int (__cdecl**)()) (evt_WaitingScriptTask + 0x44) == (int (__cdecl*)()) NewCameraFlight) {
 		if (d3_CameraAnimating == 0 && d3_ActiveCameraAnimation == 0) {
 			return 0;

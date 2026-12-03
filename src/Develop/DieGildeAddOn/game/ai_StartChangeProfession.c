@@ -20,11 +20,6 @@ int __cdecl gm_GetTypeProductValue(int);
 /* ADDRESS: GOLDDE 0x0048da30 */
 unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
 {
-#if defined(REBREW_GOLDDE)
-#define gm_ActiveTownIndex (*(char*) 0x71d095)
-#define lpGebaeudeINST (*(unsigned char**) 0x8b6134)
-#define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
-#endif
 	int v8;
 	int v15[6];
 	int v14[6];
@@ -69,13 +64,13 @@ unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3,
 	} while (i < 0x3c);
 	i = 0;
 	do {
-		if (*(unsigned char*) (i + lpGebaeudeINST) != 0) {
+		if (*(i + lpGebaeudeINST) != 0) {
 			p = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[lpGebaeudeINST[i]];
 			v12[gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*)p)->category)]++;
 		}
 		i += 0xa9;
 	} while (i < 0xa900);
-	limit = (int) (unsigned short) gm_RandomMod(4) + 1;
+	limit = (int) gm_RandomMod(4) + 1;
 	v10 = gm_RandomMod(0x10) & 0xffff;
 	v7 = 0x10;
 	do {

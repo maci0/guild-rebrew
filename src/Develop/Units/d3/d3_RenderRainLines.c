@@ -120,19 +120,19 @@ void __cdecl d3_RenderRainLines(Lines *l)
 		}
 	}
 	dt = ((unsigned int) gm_GameTicks - l->last) * 0.1f;
-	l->last = (unsigned int) gm_GameTicks;
+	l->last = gm_GameTicks;
 	if (l->count == 0) {
 		return;
 	}
 	d3_UpdateRain(l, dt);
 	d3_BeginScenePass(0, 0, 0);
 	d3_SetRenderMaterialState(0x80, 0, 0, 0, 0);
-	((Device*)g_6b5de0)->vtbl->SetVertexShader(((Device*)g_6b5de0), 0x44);
-	((Device*)g_6b5de0)->vtbl->SetStreamSource(((Device*)g_6b5de0), 0, g_6b5cb4, 0x14);
+	((Device*)g_6b5de0)->vtbl->SetVertexShader((g_6b5de0), 0x44);
+	((Device*)g_6b5de0)->vtbl->SetStreamSource((g_6b5de0), 0, g_6b5cb4, 0x14);
 	n = l->count;
 	fade = 1.0f - n * 0.0005f;
-	c1 = (int) (128.0f * fade);
-	c2 = (int) (fade * 96.0f);
+	c1 = (128.0f * fade);
+	c2 = (fade * 96.0f);
 	color = 0x80000000 | ((c2 & 0xff) << 16) | ((c1 & 0xff) << 8) | (c1 & 0xff);
 	k = 0;
 	s = l->segs;
@@ -155,13 +155,13 @@ void __cdecl d3_RenderRainLines(Lines *l)
 		k++;
 		if (k >= 0x80) {
 			g_6b5cb4->vtbl->Unlock(g_6b5cb4);
-			((Device*)g_6b5de0)->vtbl->DrawPrimitive(((Device*)g_6b5de0), 2, 0, k / 2);
+			((Device*)g_6b5de0)->vtbl->DrawPrimitive((g_6b5de0), 2, 0, k / 2);
 			k = 0;
 		}
 	}
 	if (k != 0) {
 		g_6b5cb4->vtbl->Unlock(g_6b5cb4);
-		((Device*)g_6b5de0)->vtbl->DrawPrimitive(((Device*)g_6b5de0), 2, 0, k / 2);
+		((Device*)g_6b5de0)->vtbl->DrawPrimitive((g_6b5de0), 2, 0, k / 2);
 	}
 	d3_EndScenePass();
 }

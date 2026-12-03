@@ -19,8 +19,8 @@ char* __cdecl sim_CreateCitizenFromFlags(unsigned char flags, int a2, int a3, in
 	if (flags & 1) {
 		i = sim_FindAndMatchParents(a3) & 0xffff;
 		if (i != 0xffff && (flags & 2)) {
-			*(char*)&((ENTITY_RECORD_VIEW*)g_slot_table)[i].active = (char) a5;
-			*(char*)&((ENTITY_RECORD_VIEW*)g_slot_table)[i].stat_category = (char) a4;
+			*(char*)&((ENTITY_RECORD_VIEW*)g_slot_table)[i].active = a5;
+			*(char*)&((ENTITY_RECORD_VIEW*)g_slot_table)[i].stat_category = a4;
 		}
 	} else {
 		i = gm_CreateCharacterEntity(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2) & 0xffff;

@@ -20,6 +20,7 @@ void __cdecl d2_FreeTutorialNodes(int*);
 int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 
 #pragma optimize("y", off)
+extern int d2_TutorialSampleBanks[6];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x567b90: addresses read from its body (D18) */
 #define ADDR_6A89DC 0x652c4c
@@ -70,7 +71,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	int* p;
 
 	first = 0;
-	p = (int*) m_alloc(0x74, (char*) ADDR_6A89DC);
+	p = m_alloc(0x74, (char*) ADDR_6A89DC);
 	if (p == 0) {
 		goto fail;
 	}
@@ -978,6 +979,6 @@ fail:
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0x0;
-	*(int*) 0x774a04 = sb_LoadLocalizedSampleBank((char*) 0x6a8a00, 0x0);
+	*(int*) ((char*) d2_TutorialSampleBanks + 0xc) = sb_LoadLocalizedSampleBank((char*) 0x6a8a00, 0x0);
 	return (TaskNode*) first;
 }

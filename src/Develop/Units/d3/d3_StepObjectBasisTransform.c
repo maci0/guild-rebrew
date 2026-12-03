@@ -45,14 +45,14 @@ int __cdecl d3_StepObjectBasisTransform(unsigned char* self, float* dir, float* 
 	v[3] = 0.0f;
 	r1 = CompareVector3WithinTolerance(dir, v, 0.001f);
 	written = 0;
-	same = (unsigned char) (r1 == 0);
+	same = (r1 == 0);
 	r2 = CompareVector3WithinTolerance(pos, v, 0.001f);
 	valid = 0;
-	valid = (unsigned char) (r2 == 0 && *(int*) (self + 0x218) != 0);
+	valid = (r2 == 0 && *(int*) (self + 0x218) != 0);
 	flag = 0;
 	if (*(int*) (self + 0x1fc) != 0) {
 		d3_ComposeObserverMatrix(*(void**) (self + 0x1fc),
-		             ((*(unsigned char*) (self + 0x214) & 0x20) ? 0 : view), 1, p);
+		             ((self[0x214] & 0x20) ? 0 : view), 1, p);
 		src = p;
 	} else {
 		src = (unsigned char*) view + 0x18c;
@@ -71,9 +71,9 @@ int __cdecl d3_StepObjectBasisTransform(unsigned char* self, float* dir, float* 
 				    + m[8] * d3_UnitAxisVectors[2];
 				t[2] = m[2] * d3_UnitAxisVectors[0] + m[6] * d3_UnitAxisVectors[1]
 				    + m[10] * d3_UnitAxisVectors[2];
-				t[1] = 0.0f; len = (float) sqrt(t[0] * t[0] + t[2] * t[2]);
+				t[1] = 0.0f; len = sqrt(t[0] * t[0] + t[2] * t[2]);
 				if (!(len < 0.1f)) {
-					ang = -(float) d3_WrapYawDelta((float*) 0x662d40, t);
+					ang = -d3_WrapYawDelta((float*) 0x662d40, t);
 					t[0] = dir[0]; t[2] = dir[1];
 					x = (float) cos(ang) * t[0] + (float) sin(ang) * t[2];
 					z = (float) cos(ang) * t[2] - (float) sin(ang) * t[0];
@@ -107,10 +107,10 @@ int __cdecl d3_StepObjectBasisTransform(unsigned char* self, float* dir, float* 
 		}
 		if (valid) {
 			d3_ComposeObserverMatrix(self,
-			             ((*(unsigned char*) (self + 0x214) & 0x20) ? 0 : view), 1, p);
+			             ((self[0x214] & 0x20) ? 0 : view), 1, p);
 			d3_BuildEulerRotationMatrix(pos, r);
 			fcn_005eb970(q, p, r);
-			if (*(unsigned char*) (self + 0x214) & 0x20) {
+			if (self[0x214] & 0x20) {
 				d3_MatrixToEulerAngles(q, outB);
 			} else {
 				fcn_005eb970(p, q, m);

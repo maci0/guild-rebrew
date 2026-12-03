@@ -90,7 +90,7 @@ void __cdecl wr_object(int stream, Node* n)
 	int i;
 	Node* p2;
 
-	fcn_004011f0(stream, ((unsigned char) n->b211 >> 1) & 1);
+	fcn_004011f0(stream, (n->b211 >> 1) & 1);
 	if ((n->b211 & 2) == 0)
 		goto tail;
 	kind = n->type;
@@ -110,13 +110,13 @@ void __cdecl wr_object(int stream, Node* n)
 	switch (kind) {
 	case 1:
 	case 4:
-		fcn_004011f0(stream, (unsigned char) n->flags >> 7);
-		fcn_004011f0(stream, ((unsigned char) n->flags >> 5) & 1);
-		fcn_004011f0(stream, ((unsigned char) n->b211 >> 2) & 1);
-		fcn_004011f0(stream, ((unsigned char) n->b212 >> 2) & 3);
-		fcn_004011f0(stream, ((unsigned char) n->b212 >> 4) & 1);
-		fcn_004011f0(stream, ((unsigned char) n->b212 >> 5) & 1);
-		fcn_004011f0(stream, ((unsigned char) n->b212 >> 6) & 1);
+		fcn_004011f0(stream, n->flags >> 7);
+		fcn_004011f0(stream, (n->flags >> 5) & 1);
+		fcn_004011f0(stream, (n->b211 >> 2) & 1);
+		fcn_004011f0(stream, (n->b212 >> 2) & 3);
+		fcn_004011f0(stream, (n->b212 >> 4) & 1);
+		fcn_004011f0(stream, (n->b212 >> 5) & 1);
+		fcn_004011f0(stream, (n->b212 >> 6) & 1);
 		vfs_WriteDword(stream, n->i214);
 		if (n->model != 0) {
 			vfs_WriteDword(stream, n->model->count);
@@ -134,7 +134,7 @@ void __cdecl wr_object(int stream, Node* n)
 	case 3:
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v84.x);
-		fcn_004011f0(stream, (unsigned char) n->b211 & 1);
+		fcn_004011f0(stream, n->b211 & 1);
 		if (n->b211 & 1) {
 			vfs_WriteVec3(stream, &n->v5c.x);
 			vfs_WriteVec3(stream, &n->v90.x);
@@ -145,7 +145,7 @@ void __cdecl wr_object(int stream, Node* n)
 		}
 		break;
 	case 0:
-		fcn_004011f0(stream, (unsigned char) n->b211 & 1);
+		fcn_004011f0(stream, n->b211 & 1);
 		vfs_WriteDword(stream, n->i68);
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v5c.x);
@@ -155,8 +155,8 @@ void __cdecl wr_object(int stream, Node* n)
 	case 6:
 	case 7:
 	case 8:
-		fcn_004011f0(stream, ((unsigned char) n->flags >> 5) & 1);
-		fcn_004011f0(stream, ((unsigned char) n->b211 >> 4) & 1);
+		fcn_004011f0(stream, (n->flags >> 5) & 1);
+		fcn_004011f0(stream, (n->b211 >> 4) & 1);
 		vfs_WriteDword(stream, *(int*) &n->v90.x);
 		vfs_WriteDword(stream, *(int*) &n->v90.y);
 		vfs_WriteDword(stream, *(int*) &n->v90.z);

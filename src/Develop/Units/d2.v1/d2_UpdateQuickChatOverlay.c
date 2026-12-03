@@ -7,6 +7,7 @@ typedef struct Handler {
 extern Handler main_FrameHandlerStack[];
 extern int g_774650;
 extern volatile unsigned int gm_GameTicks;
+extern char g_6811b0[];
 #if !defined(REBREW_GOLD)
 int d2_QuickChatLastTick = 0xffffffff;
 #endif
@@ -29,7 +30,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #define QUICK_NAME ((char*)0x6244dc)
 #define QUICK_CENTER ((void (__cdecl*)(int, int))0x475840)
 #define QUICK_DESTROY d2_FreeWindowSlot
-#define QUICK_PREFIX ((char*)0x602548)
+#define QUICK_PREFIX g_6811b0
 #define QUICK_BUFFER ((char*)0x75fba0)
 #else
 #define QUICK_IN_CONSOLE (main_FrameHandlerStack[g_774650].fn == d2_RunChatConsole)

@@ -9,7 +9,7 @@ void __cdecl ls_FreeListNodes(void*);
 void __cdecl ls_FreeList774a78(void)
 {
 	if (hp_ProdEntryList != 0) {
-		ls_FreeListNodes((void*) hp_ProdEntryList);
+		ls_FreeListNodes(hp_ProdEntryList);
 	}
 	hp_ProdEntryList = 0;
 }

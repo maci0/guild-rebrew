@@ -14,7 +14,7 @@ void __cdecl d3_BlitWeightedFloorRows16(char* output, unsigned char* weights,
             columns = *(unsigned int*)0xfbb870;
             do {
                 pixel = *(unsigned int*)a;
-                *destination++ = (unsigned short)(
+                *destination++ = (
                     ((unsigned int*)0xfbac60)[pixel & 255] +
                     ((unsigned int*)0xfbb060)[(pixel >> 8) & 255] +
                     ((unsigned int*)0xfbb460)[pixel >> 16]);
@@ -41,7 +41,7 @@ void __cdecl d3_BlitWeightedFloorRows16(char* output, unsigned char* weights,
                 (unsigned int)((short)(*(unsigned int*)c >> 16)*w[2]) +
                 (unsigned int)((short)(*(unsigned int*)d >> 16)*w[3]);
             red >>= 8;
-            *destination++ = (unsigned short)(((unsigned int*)0xfbac60)[blue] +
+            *destination++ = (((unsigned int*)0xfbac60)[blue] +
                 ((unsigned int*)0xfbb060)[green] + ((unsigned int*)0xfbb460)[red]);
             pixel += *(int*)0xfc0d40;
             w += *(int*)0xfc0d40;

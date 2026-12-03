@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern int gm_GameTime;
@@ -50,7 +51,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 {
 	int n;
 	int result;
-	char* home;
+	ENTITY_SLOT* home;
 	int value;
 	int hits;
 	int count;
@@ -58,7 +59,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 	char* list;
 	int out;
 	unsigned int block[0x3e];
-	char* slot;
+	ENTITY_SLOT* slot;
 	int* entry;
 	int handle;
 	int k;
@@ -73,7 +74,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 	handle = -1;
 	if (*(unsigned short*) (entity + 0x27) != 0xffff
 	    && *(unsigned short*) (entity + 0x27) != *(unsigned short*) gm_CityEntity) {
-		home = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (entity + 0x27)]);
+		home = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (entity + 0x27)]);
 	}
 	entry = (int*) FindSlotEntryFiltered(0, entity, 0, (void*) gm_IsSlotEntryValid, 0xff);
 	if (entry != 0) {
@@ -89,7 +90,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 				n = 0;
 				handle = -1;
 			}
-			slot = (char*) gm_LookupEntityRecordById(entry[1]);
+			slot = gm_LookupEntityRecordById(entry[1]);
 			if (slot == 0) {
 				result = entry[0];
 				k = g_6652f8[result];
@@ -97,7 +98,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 				for (i = 0; i < k; i++) {
 					if (((int*) entry[4])[i * 0x11] != -1) {
 						a = (gm_RandomFloat01() + 1.0f) * 0.5f;
-						value = (int) ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
+						value = ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
 							* g_6652e8[entry[0]] * a);
 						if (value > 0
 						    && ((gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry) ^ gm_GameTime) & 1) == 0) {
@@ -115,7 +116,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 			}
 			a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 			result = entry[0];
-			value = (int) ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
+			value = ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
 				* g_6652e8[result] * a);
 			if (value > 0) {
 				list = (char*) *(int*) (entity + 0x65);
@@ -126,9 +127,9 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 			}
 			if (home == 0)
 				continue;
-			if (slot != home && gm_GameTime % 4 == *(unsigned int*) (slot + 4) % 4
+			if (slot != home && gm_GameTime % 4 == slot->entity_id.u32 % 4
 			    && *(unsigned char*) ((char*) entry + 0xc) * g_662c30 < 0.66f) {
-				handle = cm_RequestCopyEntityData(*(unsigned int*) (home + 4), *(unsigned int*) (slot + 4),
+				handle = cm_RequestCopyEntityData(home->entity_id.u32, slot->entity_id.u32,
 					-5 - gm_RandomMod(0x10), 1);
 				n++;
 				hits++;
@@ -139,8 +140,8 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 			if (slot == home) {
 				handle = gv_SendExtendProductionTime((int) slot, (int) entity, entry[0],
 					gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry), 10, 0);
-			} else if (*(char*) (slot + 2) != 6 && *(char*) (slot + 2) != 7) {
-				value = gm_GetSeasonTreasury(slot, (char) gm_ActiveTownIndex);
+			} else if (slot->entity_state.c != 6 && slot->entity_state.c != 7) {
+				value = gm_GetSeasonTreasury((char *) slot, gm_ActiveTownIndex);
 				if ((int) (value * g_66417c) > result) {
 					handle = gv_SendExtendProductionTime((int) slot, (int) entity, entry[0],
 						gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry), 10, result);
@@ -153,17 +154,17 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 					gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry));
 			} else {
 				memset(block, 0, sizeof(block));
-				*(int*) ((char*) block + 8) = *(int*) (slot + 4);
+				*(int*) ((char*) block + 8) = slot->entity_id.s32;
 				*(int*) ((char*) block + 0x28) = gm_GameTime;
 				*(int*) ((char*) block + 0x30) = gm_GameTimeSliceDword;
 				*(int*) ((char*) block + 0xc) = *(int*) (entity + 1);
 				*(int*) ((char*) block + 0x2c) = gm_GameTimeHour;
 				*(int*) ((char*) block + 0x58) = *(int*) (entity + 1);
 				*(unsigned char*) ((char*) block + 4) = 0x92;
-				*(unsigned short*) ((char*) block + 0x34) = (unsigned short) gm_GameTimeTailWord;
+				*(unsigned short*) ((char*) block + 0x34) = gm_GameTimeTailWord;
 				*(unsigned char*) ((char*) block + 0x36) = 9;
 				*(int*) ((char*) block + 0x5c) = entry[0];
-				*(char*) ((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
+				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
 				*(int*) ((char*) block + 0x64) = result;
 				*(int*) ((char*) block + 0x68) = 10;
 				handle = cm_SendCopyEntityData(block);
@@ -175,7 +176,7 @@ next_entry:
 	}
 	if (cm_CountOccupiedBuildingStats(entity) < 4)
 		gv_SendSpawnEntities(entity, gm_RandomMod(2) + 1);
-	if (home != 0 && (*(char*) (home + 2) == 6 || *(char*) (home + 2) == 7)) {
+	if (home != 0 && (home->entity_state.c == 6 || home->entity_state.c == 7)) {
 		if (count > 0)
 			he_NotifyContractBatch((int) home, (int) entity, count, total);
 		if (hits != 0)

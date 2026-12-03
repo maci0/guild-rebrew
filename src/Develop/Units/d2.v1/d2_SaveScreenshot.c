@@ -7,6 +7,8 @@ extern char g_6a3448[];
 extern char g_6a9b68[];
 extern int d2_ScreenSurface;
 extern char* g_14b5f14;
+extern short g_00fb9070;
+extern short g_00fb9072;
 
 void __cdecl d2_ShowStatusBanner(char*);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -31,13 +33,13 @@ void __cdecl d2_SaveScreenshot(void)
 	void* p;
 
 	d2_ShowStatusBanner(str_empty);
-	main_RunFrameLoop(0, *(int*) 0x760638);
+	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", (*(int*) 0x6f2674)++);
-	p = m_alloc((*(short*) 0xfb9070) * (*(short*) 0xfb9072) * 3, "f3_sv_t:d");
+	p = m_alloc((g_00fb9070) * (g_00fb9072) * 3, "f3_sv_t:d");
 	fcn_0041dec0();
-	d2_CopySurface16ToRgb24(0, 0, *(short*) 0xfb9072, *(short*) 0xfb9070, *(int*) 0x1463590, 0, 0, p);
+	d2_CopySurface16ToRgb24(0, 0, g_00fb9072, g_00fb9070, *(int*) 0x1463590, 0, 0, p);
 	fcn_0041e050();
-	nt_InitBroadcastSocket(buf, *(short*) 0xfb9072, *(short*) 0xfb9070, p);
+	nt_InitBroadcastSocket(buf, g_00fb9072, g_00fb9070, p);
 	m_FreeTracked(p);
 	d2_ShowStatusBanner(*(char**) 0x144adb4);
 #else

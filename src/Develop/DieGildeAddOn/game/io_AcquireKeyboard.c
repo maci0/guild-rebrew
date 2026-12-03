@@ -2,17 +2,18 @@
 
 typedef int (__stdcall* INPUT_ACQUIRE_FN)(int*);
 
+extern int io_MouseDevice;
 /* ADDRESS: GOLDDE 0x00410420 */
 int __cdecl io_AcquireKeyboard(int acquire)
 {
 	int* obj;
 
 #ifdef REBREW_GOLD
-	obj = *(int**) 0x1467360;
+	obj = *(int**) &io_MouseDevice;
 #elif defined(REBREW_GOLDDE)
-	obj = *(int**) 0x14737a0;
+	obj = *(int**) &io_MouseDevice;
 #else
-	obj = *(int**) 0x14ce8a0;
+	obj = *(int**) &io_MouseDevice;
 #endif
 	if (obj == 0) {
 		return 0;

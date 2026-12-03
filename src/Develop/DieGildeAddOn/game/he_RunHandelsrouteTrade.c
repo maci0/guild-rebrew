@@ -3,6 +3,9 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct { unsigned char kind; unsigned char rest[0x24c]; } BuildingProto572ff0;
 typedef struct {
 	char pad0[4];
@@ -64,13 +67,13 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 	Msg572ff0 msg;
 	char buf[0x70];
 	char* pktA = 0;
-	char* pktB = 0;
-	char* itm = 0;
+	BUILDING_RECORD* pktB = 0;
+	ENTITY_SLOT* itm = 0;
 	char* ent;
-	char* q;
+	OBJECT_INSTANCE* q;
 	char* e2;
 	char* r;
-	char* r2;
+	OBJECT_INSTANCE* r2;
 	char* tmp;
 	unsigned short* ps;
 	int* pi;
@@ -124,13 +127,13 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 		}
 		ent = he_fn_Handlung();
 	}
-	if (*(char*) (a + 0xf1) == 0 && gm_CanTradeWithObject(pktB, pktA) == 0) {
-		gm_CanTradeWithObject(pktB, pktA);
+	if (a[0xf1] == 0 && gm_CanTradeWithObject((char *) pktB, pktA) == 0) {
+		gm_CanTradeWithObject((char *) pktB, pktA);
 		he_FreeAction(a);
 		return;
 	}
-	q = gm_QueryEntities(*(int*) (pktA + 0x14), 1, 0, 0x1dd);
-	n = *(unsigned char*) (q + 0x1c);
+	q = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (pktA + 0x14), 1, 0, 0x1dd);
+	n = q->f_1c.u8[0];
 	if (n >= 3) {
 		n = 3;
 	}
@@ -148,22 +151,22 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 		}
 	}
 	if (!found) {
-		e2 = gm_QueryEntities(*(int*) (pktB + 0x5d), 2, 6, 0, 0x2a);
+		e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x2a);
 		if (e2 != 0) {
-			r = gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
+			r = gm_QueryEntities(q->children, 1, 5);
 			while (r != 0) {
 				*(int*) (a + 0xe8) = cm_SendSellObjekt(*(int*) (e2 + 2),
-				    *(int*) (q + 2), *(unsigned short*) r, *(int*) (r + 0xe),
+				    q->entity_id.s32, *(unsigned short*) r, *(int*) (r + 0xe),
 				    gm_ActiveTownIndex, 0);
 				r = gm_NextEntityQueryMatch();
 			}
 		} else {
-			e2 = gm_QueryEntities(*(int*) (pktB + 0x5d), 2, 6, 0, 0x116);
+			e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x116);
 			if (e2 != 0) {
-				r = gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
+				r = gm_QueryEntities(q->children, 1, 5);
 				while (r != 0) {
 					*(int*) (a + 0xe8) = cm_SendSellObjekt(*(int*) (e2 + 2),
-					    *(int*) (q + 2), *(unsigned short*) r, *(int*) (r + 0xe),
+					    q->entity_id.s32, *(unsigned short*) r, *(int*) (r + 0xe),
 					    gm_ActiveTownIndex, 0);
 					r = gm_NextEntityQueryMatch();
 				}
@@ -197,42 +200,42 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 		ps = (unsigned short*) (a + 0xd0);
 		cnt = n;
 		do {
-			if (ps[0] == 0 || pi[0] != *(int*) (pktB + 1)) {
+			if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
 				goto i1next;
 			}
-			r2 = gm_QueryEntities(*(int*) (q + 0x14), 1, 0, ps[0]);
+			r2 = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 0, ps[0]);
 			if (r2 == 0) {
 				goto i1next;
 			}
-			if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) pktB].category == '\n') {
+			if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[pktB->type.u8].category == '\n') {
 				e2 = gm_FindCityItemHolder(ps[0]);
 			} else {
-				e2 = gm_QueryEntities(*(int*) (pktB + 0x5d), 2, 6, 0, 0x2a);
+				e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x2a);
 				if (e2 == 0) {
-					e2 = gm_QueryEntities(*(int*) (pktB + 0x5d), 2, 6,
+					e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6,
 					    0, 0x116);
 				}
 			}
 			if (e2 == 0) {
 				goto i1next;
 			}
-			t = gm_GetMsgField(q, r2);
-			m = gm_eval_SlotVoll(e2, *(unsigned short*) r2, t);
-			d = (int) (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
+			t = gm_GetMsgField((char *) q, (char *) r2);
+			m = gm_eval_SlotVoll(e2, r2->type.u16, t);
+			d = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex)
 			    * 0.9);
 			if (t < m) {
 				m = t;
 			}
 			cm_SendSellObjekt(*(int*) (e2 + 2),
-			    *(int*) (q + 2), *(unsigned short*) r2, m, gm_ActiveTownIndex, d);
+			    q->entity_id.s32, r2->type.u16, m, gm_ActiveTownIndex, d);
 			if (itm != 0) {
-				*(int*) (itm + 0x1b8) = *(int*) (itm + 0x1b8) + d * m;
+				itm->f_1b8 = itm->f_1b8 + d * m;
 			}
 			if ((t -= m) != 0) {
-				d = (int) (gm_GetSeasonPrice(*(unsigned short*) r2,
+				d = (gm_GetSeasonPrice(r2->type.u16,
 				    gm_ActiveTownIndex) * 0.8);
 				*(int*) (a + 0xe8) = cm_SendSellObjekt(-1,
-				    *(int*) (q + 2), *(unsigned short*) r2, t,
+				    q->entity_id.s32, r2->type.u16, t,
 				    gm_ActiveTownIndex, d);
 			}
 i1next:
@@ -243,12 +246,12 @@ i1next:
 		} while (--cnt != 0);
 		goto done;
 	}
-	if (itm != 0 && *(int*) (itm + 0x16c) != 0) {
+	if (itm != 0 && itm->home_building.s32 != 0) {
 		left = gm_GetSeasonTreasury(gm_EntitySlotTable
-		    + *(unsigned short*) (*(int*) (itm + 0x16c) + 0x27) * 0x21c,
+		    + *(unsigned short*) (itm->home_building.s32 + 0x27) * 0x21c,
 		    gm_ActiveTownIndex);
-		if (left >= *(int*) (itm + 0x1b8)) {
-			left = *(int*) (itm + 0x1b8);
+		if (left >= itm->f_1b8) {
+			left = itm->f_1b8;
 		}
 	}
 	if (n <= 0) {
@@ -258,59 +261,59 @@ i1next:
 	ps = (unsigned short*) (a + 0xd6);
 	cnt = n;
 	do {
-		if (ps[0] == 0 || pi[0] != *(int*) (pktB + 1)) {
+		if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
 			goto i2advance;
 		}
-		if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) pktB].category == '\n') {
+		if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[pktB->type.u8].category == '\n') {
 			e2 = gm_FindCityItemHolder(ps[0]);
 		} else {
-			e2 = gm_QueryEntities(*(int*) (pktB + 0x5d), 2, 6, 0, 0x2a);
+			e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6, 0, 0x2a);
 			if (e2 == 0) {
-				e2 = gm_QueryEntities(*(int*) (pktB + 0x5d), 2, 6,
+				e2 = gm_QueryEntities(pktB->f_5d.s32, 2, 6,
 				    0, 0x116);
 			}
 		}
 		if (e2 == 0) {
 			goto i2next;
 		}
-		r2 = gm_QueryEntities(*(int*) (e2 + 0x14), 1, 0, ps[0]);
+		r2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (e2 + 0x14), 1, 0, ps[0]);
 		if (r2 == 0) {
 			goto i2advance;
 		}
-		if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) pktB].category != '\n') {
-			amt = (int) (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
-			    * *(float*) (pktB + 0x49));
+		if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[pktB->type.u8].category != '\n') {
+			amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex)
+			    * pktB->f_49.f32);
 		} else {
-			amt = (int) (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
+			amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex)
 			    * 1.1);
 		}
 		lim = pi[6];
-		t = gm_GetStorageSlotCapacity(e2, *(unsigned short*) r2);
-		cand = (unsigned int) (t * *(int*) (r2 + 0x1c)) >> 2;
-		cand = gm_GetMsgField(e2, r2) - cand;
+		t = gm_GetStorageSlotCapacity(e2, r2->type.u16);
+		cand = (unsigned int) (t * r2->f_1c.s32) >> 2;
+		cand = gm_GetMsgField(e2, (char *) r2) - cand;
 		if ((unsigned int) lim >= (unsigned int) cand) {
-			t = gm_GetStorageSlotCapacity(e2, *(unsigned short*) r2);
-			cand = (unsigned int) (t * *(int*) (r2 + 0x1c)) >> 2;
-			lim = gm_GetMsgField(e2, r2) - cand;
+			t = gm_GetStorageSlotCapacity(e2, r2->type.u16);
+			cand = (unsigned int) (t * r2->f_1c.s32) >> 2;
+			lim = gm_GetMsgField(e2, (char *) r2) - cand;
 		}
 		t = left / amt;
 		m = lim < t ? lim : t;
 		m = m < 0 ? 0 : m;
 		if (m != 0) {
-			*(int*) (a + 0xe8) = cm_SendSellObjekt(*(int*) (q + 2),
-			    *(int*) (e2 + 2), *(unsigned short*) r2, m, gm_ActiveTownIndex, amt);
+			*(int*) (a + 0xe8) = cm_SendSellObjekt(q->entity_id.s32,
+			    *(int*) (e2 + 2), r2->type.u16, m, gm_ActiveTownIndex, amt);
 		}
-		if (itm != 0 && *(int*) (itm + 0x16c) != 0) {
-			sprintf(buf, (char*) TRADE_FORMAT, itm + 0x30,
-			    *(int*) (itm + 0x16c) + 5, amt * m, left, m,
-			    (int) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) r2]) + 1));
+		if (itm != 0 && itm->home_building.s32 != 0) {
+			sprintf(buf, (char*) TRADE_FORMAT, ((char *) itm) + 0x30,
+			    itm->home_building.s32 + 5, amt * m, left, m,
+			    (int) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[r2->type.u16]) + 1));
 		}
 		left -= amt * m;
 		if (itm != 0) {
-			*(int*) (itm + 0x1b8) = *(int*) (itm + 0x1b8) - amt * m;
+			itm->f_1b8 = itm->f_1b8 - amt * m;
 		}
 i2next:
-		if (m != 0 || *(char*) (a + 0xf0) == 0) {
+		if (m != 0 || a[0xf0] == 0) {
 			ps[0] = 0;
 			pi[0] = -1;
 		} else {
@@ -321,14 +324,14 @@ i2advance:
 		pi++;
 	} while (--cnt != 0);
 done:
-	if (*(char*) (a + 0xf0) != 0 && flag != 0) {
+	if (a[0xf0] != 0 && flag != 0) {
 		if ((unsigned short) gm_GameTime.b >= 0x14) {
 			gm_AddTime(a + 0x52, 0, 5, 0);
-			*(char*) (a + 0xf0) = 0;
+			a[0xf0] = 0;
 			return;
 		}
 		gm_AddTime(a + 0x52, 0, 0x1e, 0);
-		*(char*) (a + 0xf0) = (char) (*(char*) (a + 0xf0) - 1);
+		a[0xf0] = (a[0xf0] - 1);
 		return;
 	}
 	*(int*) (a + 0xb0) = -1;
@@ -367,7 +370,7 @@ done:
 			*(int*) (a + 0xb0) = *(int*) (tmp + 1);
 		}
 	}
-	if (*(char*) (a + 0xf1) != 0) {
+	if (a[0xf1] != 0) {
 		gm_AddTime(a + 0x52, 1, 0x1e, 0);
 		return;
 	}
@@ -378,7 +381,7 @@ done:
 	msg.code = 2;
 	msg.owner = *(int*) (gm_EntitySlotTable + 4 + *(unsigned short*) (a + 8) * 0x21c);
 	msg.f58 = *(int*) (pktA + 2);
-	msg.f5c = *(int*) (pktB + 1);
+	msg.f5c = pktB->entity_id.s32;
 	msg.f60 = *(int*) (a + 0xb0);
 	msg.fa0 = *(int*) (a + 4);
 	if (msg.f5c == msg.f60) {

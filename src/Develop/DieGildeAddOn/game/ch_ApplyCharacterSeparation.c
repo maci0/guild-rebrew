@@ -35,10 +35,10 @@ void __cdecl ch_ApplyCharacterSeparation(char* character)
 	if (*(int*) (character + 0x124) != 0) {
 		return;
 	}
-	if (*(char**) (character + 0x128) != 0 && *(char*) (*(char**) (character + 0x128) + 9) == '-') {
+	if (*(char**) (character + 0x128) != 0 && *(*(char**) (character + 0x128) + 9) == '-') {
 		return;
 	}
-	if (*(char**) (character + 0x128) != 0 && *(char*) (*(char**) (character + 0x128) + 9) == '-') {
+	if (*(char**) (character + 0x128) != 0 && *(*(char**) (character + 0x128) + 9) == '-') {
 		limit = 100.0f;
 	}
 	p = ch_CharacterSlots;
@@ -69,7 +69,7 @@ void __cdecl ch_ApplyCharacterSeparation(char* character)
 		}
 next:
 		p++;
-	} while ((int) p < 0x14d0c20);
+	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
 	list[i] = 0;
 	for (i = 0; list[i] != 0; i++) {
 		if (i >= 0xf) {
@@ -80,12 +80,12 @@ next:
 		direction[0] = *(float*) (*(char**) (e + 0x34) + 0x4c) - *(float*) (s + 0x4c);
 		direction[1] = *(float*) (*(char**) (e + 0x34) + 0x50) - *(float*) (s + 0x50);
 		direction[2] = *(float*) (*(char**) (e + 0x34) + 0x54) - *(float*) (s + 0x54);
-		dist = (float) sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
+		dist = sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
 		if (dist == flt_0_0) {
-			direction[0] = (float) (rand() % 2 - 1);
-			direction[1] = (float) (rand() % 2 - 1);
-			direction[2] = (float) (rand() % 2 - 1);
-			dist = (float) sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
+			direction[0] = (rand() % 2 - 1);
+			direction[1] = (rand() % 2 - 1);
+			direction[2] = (rand() % 2 - 1);
+			dist = sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
 		}
 		t = (limit - (dist + dist)) / limit;
 		if (flt_0_0 > t) {

@@ -55,7 +55,7 @@ int __cdecl d2_RunMeisterpruefungDialog(void)
 	grade = gm_CalcActionCompletionTime(gm_LocalPlayerSlot, info);
 	r = (int) he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26);
 	if (r == 0 && grade >= 1.0 && n <= 6) {
-		base = *(char*) (slot + 9) != 0 ? 0x18f : 0x130;
+		base = slot[9] != 0 ? 0x18f : 0x130;
 		gm_MapEntityStatRange(*(unsigned char*) (slot + 0x164));
 		d2_SetForm(h, 1);
 		io_AppendText((char*) (0x15bb));
@@ -72,7 +72,7 @@ int __cdecl d2_RunMeisterpruefungDialog(void)
 		d2_SetForm(h, 1);
 		io_AppendText((char*) (0x15bb));
 		d2_SetForm(h, 2);
-		if (*(char*) (slot + 9) != 0) {
+		if (slot[9] != 0) {
 			base = 0x18f;
 		} else {
 			base = 0x130;

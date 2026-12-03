@@ -60,18 +60,18 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 		return -1.0f;
 	if (e->kind != 0x14) {
 		res = (e->age <= e->span ? (e->hi - e->lo) / e->span * e->age + e->lo : e->hi) + ((float) e->bonus + delta);
-		res = (float)(res > 0.0 ? res : 0.0);
+		res = (res > 0.0 ? res : 0.0);
 		if (res <= 0.0) {
 			dead = 0;
 			cm_BeginPacketFieldDelta((char*) e, e->h);
-			cm_AppendCommandSyncField(1, 1, (short) ((char*) e - cm_PacketDeltaBase + 8), &dead);
+			cm_AppendCommandSyncField(1, 1, ((char*) e - cm_PacketDeltaBase + 8), &dead);
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
 			*(int*) (msg + 8) = e->h;
 			*(int*) (msg + 0xc) = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
@@ -84,20 +84,20 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 	{
 		float d;
 
-		d = (float) delta;
+		d = delta;
 		res = e->hi;
 		res += d;
 		if (res <= 0.0) {
 			dead = 0;
 			cm_BeginPacketFieldDelta((char*) e, e->h);
-			cm_AppendCommandSyncField(1, 1, (short) ((char*) e - cm_PacketDeltaBase + 8), &dead);
+			cm_AppendCommandSyncField(1, 1, ((char*) e - cm_PacketDeltaBase + 8), &dead);
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
 			*(int*) (msg + 8) = e->h;
 			*(int*) (msg + 0xc) = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;

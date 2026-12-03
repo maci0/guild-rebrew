@@ -32,7 +32,7 @@ int __cdecl amt_CalcTotalOfficeSalaries(void)
 	int i;
 
 	gm_GetLawEntry(0xf, buf);
-	mult = (int) g_665264[buf[6]];
+	mult = g_665264[buf[6]];
 	total = 0;
 	for (i = 0; i < 42; i++) {
 		if (g_9a9224[i].id != -1) {

@@ -1,6 +1,9 @@
 #include "Develop/Units/d3/client_lighting.h"
 
 extern volatile int gm_GameTicks;
+extern int d3_SceneAmbientColor;
+extern float d3_SceneAmbientColorB;
+extern float d3_SceneAmbientColorG;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
 	char* ref;
@@ -53,9 +56,9 @@ char __cdecl d3_UpdateObjectLighting(char* o)
 	*(int*) 0x633b18 = 0;
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
-		*(int*) (p + 0x30) = *(int*) 0x5fcc78;
-		*(int*) (p + 0x34) = *(int*) 0x5fcc7c;
-		*(int*) (p + 0x38) = *(int*) 0x5fcc80;
+		*(int*) (p + 0x30) = d3_SceneAmbientColor;
+		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColorG;
+		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColorB;
 	}
 	q.count = 0;
 	q.list = 0;
@@ -63,7 +66,7 @@ char __cdecl d3_UpdateObjectLighting(char* o)
 	q.flag = ((unsigned char) o[0x210] >> 5) & 1;
 	d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (__cdecl*)(char*, void*)) d3_CollectAffectingLights, &q);
 	if (q.count > 0) {
-		q.list = (char**) m_alloc(q.count * 4, "d3_light:cache");
+		q.list = m_alloc(q.count * 4, "d3_light:cache");
 		q.count = 0;
 		d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (__cdecl*)(char*, void*)) d3_CollectAffectingLights, &q);
 		d3_AccumulateObjectLights(o, &q);
@@ -89,12 +92,12 @@ char __cdecl d3_UpdateObjectLighting(char* o)
 				v[1] = v[1] * s;
 				v[2] = v[2] * s;
 			}
-			tmp = (int) v[0];
-			p[0x46] = (char) tmp;
-			tmp = (int) v[1];
-			p[0x45] = (char) tmp;
-			tmp = (int) v[2];
-			p[0x44] = (char) tmp;
+			tmp = v[0];
+			p[0x46] = tmp;
+			tmp = v[1];
+			p[0x45] = tmp;
+			tmp = v[2];
+			p[0x44] = tmp;
 			*(int*) (p + 0x40) = *(int*) (p + 0x44);
 		}
 	} else {
@@ -103,11 +106,11 @@ char __cdecl d3_UpdateObjectLighting(char* o)
 			v[1] = *(float*) (p + 0x34);
 			v[2] = *(float*) (p + 0x38);
 			lum = v[0] * 0.3f + v[1] * 0.59f + v[2] * 0.11f;
-			tmp = (int) lum;
+			tmp = lum;
 			if ((unsigned int) tmp >= 0xff) {
 				tmp = 0xff;
 			}
-			p[0x46] = (char) tmp;
+			p[0x46] = tmp;
 			*(int*) (p + 0x40) = *(int*) (p + 0x44);
 		}
 	}

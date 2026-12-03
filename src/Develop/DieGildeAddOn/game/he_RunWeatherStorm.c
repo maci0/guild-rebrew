@@ -26,7 +26,7 @@ void __cdecl he_RunWeatherStorm(char* p)
 			gm_HourlyWeatherSlots.a[i] = 1000;
 			gm_HourlyWeatherSlots.b[i] = 3;
 		}
-		*(short*) (p + 0x56) = (short) ((*(int*)&gm_GameTimeHour) + 2);
+		*(short*) (p + 0x56) = ((*(int*)&gm_GameTimeHour) + 2);
 		*(int*) (p + 0x58) = 0;
 		*(int*) (p + 0x70) += 1;
 		return;

@@ -2,6 +2,10 @@
 extern char g_14cb3b0[];
 extern char g_14cb3c0[];
 extern void *__cdecl m_alloc(unsigned int size, const char *tag);
+extern int evt_GlobalVariableCount;
+extern void * evt_GlobalVariables;
+extern void * evt_ScriptErrorLog;
+extern char * evt_ScriptSlots;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x424340: addresses read from its body (D18) */
 #define ADDR_6797D0 0x6244d8
@@ -12,7 +16,6 @@ extern void *__cdecl m_alloc(unsigned int size, const char *tag);
 #define ADDR_6797A4 0x6244ac
 #define ADDR_6B7EA4 0x6611c4
 #define ADDR_679798 0x6244a0
-#define ADDR_6B7E94 0x6611b4
 #define ADDR_677C94 0x622b84
 #define ADDR_14CB8C2 0x623de8
 #define ADDR_679794 0x624498
@@ -40,7 +43,6 @@ extern void *__cdecl m_alloc(unsigned int size, const char *tag);
 #define ADDR_6797A4 0x6797a4
 #define ADDR_6B7EA4 0x6b7ea4
 #define ADDR_679798 0x679798
-#define ADDR_6B7E94 0x6b7e94
 #define ADDR_677C94 0x677c94
 #define ADDR_14CB8C2 0x14cb8c2
 #define ADDR_679794 0x679794
@@ -73,12 +75,12 @@ int __cdecl evt_AllocScriptEngineBuffers(void)
 	*(void **)ADDR_6B7E9C = m_alloc(0x4c00, (const char *)ADDR_6797D0);
 	*(void **)ADDR_6B7EA0 = m_alloc(0x20, (const char *)ADDR_6797C0);
 	*(void **)ADDR_6B7EA4 = m_alloc(0x400, (const char *)ADDR_6797B4);
-	*(void **)0x14cb8f0 = m_alloc(0x1080, (const char *)ADDR_6797A4);
-	*(void **)ADDR_6B7E94 = m_alloc(0x64c00, (const char *)ADDR_679798);
-	p = *(unsigned long **)ADDR_6B7E94;
+	evt_ScriptErrorLog = m_alloc(0x1080, (const char *)ADDR_6797A4);
+	*(void **) &evt_ScriptSlots = m_alloc(0x64c00, (const char *)ADDR_679798);
+	p = *(unsigned long **) &evt_ScriptSlots;
 	n = 0x19300;
 	memset(p, 0, n * 4);
-	p = (unsigned long *) *(void **)ADDR_6B7E94;
+	p = *(void **) &evt_ScriptSlots;
 	for (i = 0; i < 0x64c00; i = i + 0xc98)
 		*(unsigned long *)(i + 0x100 + (long)p) = 0xffffffff;
 	*(unsigned long *)*(void **)ADDR_6B7E9C = 0;
@@ -142,10 +144,10 @@ int __cdecl evt_AllocScriptEngineBuffers(void)
     *(unsigned long *)0x14cb424 = *(unsigned long *)0x6796ec;
     *(unsigned long *)0x14cb408 = single_tail;
     *(unsigned long *)0x14cb410 = *(unsigned long *)0x6796f4;
-    *(unsigned long *)0x14cb8e0 = 0;
+    *(unsigned long *) &evt_GlobalVariables = 0;
     *(unsigned long *)0x14cb418 = *(unsigned long *)0x6796fc;
     *(unsigned long *)0x14cb420 = *(unsigned long *)0x6796e8;
-    *(unsigned long *)0x14cb8e4 = 0;
+    *(unsigned long *) &evt_GlobalVariableCount = 0;
     *(unsigned long *)0x14cb8e8 = 0;
     *(unsigned short *)0x14cb428 = *(unsigned short *)0x6796f0;
     *(unsigned char *)0x14cb42a = *(unsigned char *)0x6796f2;

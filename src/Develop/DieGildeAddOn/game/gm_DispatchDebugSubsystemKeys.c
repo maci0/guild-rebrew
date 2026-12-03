@@ -5,6 +5,10 @@ unsigned short * __cdecl gm_QueryEntities(int, int, ...);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl cm_RequestSysMessage(char, char *);
 
+extern int * d2_SelectedItem;
+extern unsigned char gm_ClientModeFlags;
+extern unsigned short gm_LocalPlayerSlot;
+extern char io_LastKeyScancode;
 /* ADDRESS: GOLDTL 0x00535bd0 */
 void __cdecl gm_DispatchDebugSubsystemKeys(void)
 {
@@ -12,9 +16,9 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
     int i;
     char dialog_buf[124];
 
-    switch ((unsigned char)*(unsigned char *)0x14cf950) {
+    switch (*(unsigned char *) &io_LastKeyScancode) {
     case 37:
-        object_entry = *(void **)0x7e2a9c;
+        object_entry = *(void **) &d2_SelectedItem;
         if (object_entry)
             d2_BroadcastCutscene0xa2(object_entry);
         break;
@@ -25,7 +29,7 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
             d2_ShowStatusBanner((char *)0x6a3320);
         break;
     case 19:
-        object_entry = *(void **)0x7e2a9c;
+        object_entry = *(void **) &d2_SelectedItem;
         if (object_entry)
             d2_RunTradeRouteEditor(object_entry);
         else
@@ -56,10 +60,10 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
             d2_ShowStatusBanner((char *)0x6a327c);
         break;
     case 20:
-        gm_ApplyEntityHealthDelta(*(unsigned short *)0x774970, -1000);
+        gm_ApplyEntityHealthDelta(gm_LocalPlayerSlot, -1000);
         break;
     case 21:
-        if (*(unsigned char *)0x7747b0 & 4) {
+        if (gm_ClientModeFlags & 4) {
             for (i = 0; i < 31; i++)
                 ((int *)dialog_buf)[i] = 0;
             *(int *)dialog_buf = -1;

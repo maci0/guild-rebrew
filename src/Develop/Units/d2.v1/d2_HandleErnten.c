@@ -61,7 +61,7 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 					char msg[0xf8];
 
 					memset(msg, 0, sizeof(msg));
-					*(int*) (msg + 8) = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+					*(int*) (msg + 8) = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 					msg[4] = 0x28;
 					*(int*) (msg + 0x10) = 1;
 					*(int*) (msg + 0x14) = 0;
@@ -69,7 +69,7 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 					*(int*) (msg + 0xc) = *(int*) (building + 1);
 					*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 					*(int*) (msg + 0x64) = *(int*) entry;
-					*(int*) (msg + 0x5c) = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
+					*(int*) (msg + 0x5c) = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
 					*(int*) (msg + 0x58) = *(int*) (building + 1);
 					cm_SendCopyEntityData(msg);
 					d3snd_PlayWorkerOrderVoice();

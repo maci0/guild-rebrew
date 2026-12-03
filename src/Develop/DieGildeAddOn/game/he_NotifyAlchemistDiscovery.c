@@ -11,7 +11,7 @@ void __cdecl he_NotifyAlchemistDiscovery(void* entity, void* actor, void* buildi
 {
 	char kind;
 
-	kind = *(char*) ((char*) entity + 2);
+	kind = *((char*) entity + 2);
 	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x407c, (char*) actor + 0x30, (char*) actor + 0x40, building,
 		    2 * *(unsigned short*) record + 0x9a8);

@@ -27,7 +27,7 @@ void __cdecl d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 		if (p != 0) {
 			if (low) {
 				*(unsigned char*) (vert + 0x26) =
-					(unsigned char) ((((*(unsigned char*) (p + 0x68) >> 2)
+					((((*(unsigned char*) (p + 0x68) >> 2)
 						^ *(unsigned char*) (vert + 0x26)) & 4)
 						^ *(unsigned char*) (vert + 0x26));
 			}
@@ -39,8 +39,8 @@ void __cdecl d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 			if (col[2] & 1) {
 				int c;
 
-				bias = (float) col[1];
-				scale = (float) col[0];
+				bias = col[1];
+				scale = col[0];
 				for (c = 0; c < 3; c++) {
 					char* dst;
 
@@ -52,7 +52,7 @@ void __cdecl d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 					if (255.0f < v) {
 						v = 255.0f;
 					}
-					out[0] = (unsigned char) (int) v;
+					out[0] = (int) v;
 					out[1] = out[0];
 					out[2] = out[0];
 					out[3] = out[0];

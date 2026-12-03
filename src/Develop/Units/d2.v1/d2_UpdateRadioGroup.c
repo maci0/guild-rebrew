@@ -90,8 +90,8 @@ scan:
 			id = grp[groupIndex].ids[sel];
 			el = &((RadioCtrlGold*) g_00f8f080)[id];
 			io_SetMouseCursorPos(
-				(int) (el->width * 0.5f + el->x),
-				(int) (el->height * 0.5f + el->y));
+				(el->width * 0.5f + el->x),
+				(el->height * 0.5f + el->y));
 		}
 	}
 	else if (key == (char) 0xd0 || (*(int*) 0x14673c0 && *(int*) 0x5fe730 == -1)) {
@@ -107,8 +107,8 @@ scan:
 			id = grp[groupIndex].ids[sel];
 			el = &((RadioCtrlGold*) g_00f8f080)[id];
 			io_SetMouseCursorPos(
-				(int) (el->width * 0.5f + el->x),
-				(int) (el->height * 0.5f + el->y));
+				(el->width * 0.5f + el->x),
+				(el->height * 0.5f + el->y));
 		}
 	}
 	if (sel != -1) {
@@ -195,9 +195,9 @@ scan:
 		id = g_102cbc4[groupIndex].ids[sel];
 		alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
 		io_SetMouseCursorPos(
-			(int) (((D2_CONTROL_TL*) alt)->width * 0.5
+			(((D2_CONTROL_TL*) alt)->width * 0.5
 				+ ((D2_CONTROL_TL*) alt)->x),
-			(int) (((D2_CONTROL_TL*) alt)->height * 0.5
+			(((D2_CONTROL_TL*) alt)->height * 0.5
 				+ ((D2_CONTROL_TL*) alt)->y));
 	}
 skip:

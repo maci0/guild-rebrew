@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
@@ -21,7 +22,7 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 {
 	char* ents[8];
 	char buf[0x200];
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	unsigned char* it;
 	char* chosen;
 	char* sel;
@@ -35,12 +36,12 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 
 	n = 0;
 	sel = 0;
-	e = gm_LookupEntityRecordById(request[0]);
+	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(request[0]);
 	if (e == 0)
 		return 1;
 	if (gm_HasActiveSpecialObject(e, 0x290) != 0)
 		return 0x400;
-	for (it = gm_StartFilteredEntitySearch(1, 3, *e); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
+	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
 		k = gm_GetBuildingTypeCategory(it[0]);
 		if (k == 1 || k == 2)
 			ents[n++] = (char*) it;
@@ -53,7 +54,7 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 		if (m >= 6)
 			break;
 		rec = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i]);
-		if (*(unsigned char*)&((ENTITY_RECORD_VIEW*)rec)->entity_type != 0xffff && *(char**) (rec + 0x16c) == chosen
+		if (*&((ENTITY_RECORD_VIEW*)rec)->entity_type != 0xffff && *(char**) (rec + 0x16c) == chosen
 		    && (*(char*)&((ENTITY_RECORD_VIEW*)rec)->active) != 0)
 			ents[m++] = rec;
 	}
@@ -70,8 +71,8 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, chosen,
 		    (sel[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (sel + 0x165),
 		    *(unsigned short*) sel, *(unsigned short*) sel);
-		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) sel, (int) -(*(float*) (sel + 0x1c) + 1.0f));
+		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
+		gm_ApplyEntityHealthDelta(*(unsigned short*) sel, -(*(float*) (sel + 0x1c) + 1.0f));
 	}
 	return 0;
 }

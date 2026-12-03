@@ -173,7 +173,7 @@ int __cdecl amt_InitOfficeHolders(void)
 		v36 = 2;
 		amt_FindOfficeSlotByKey(shuffledIds[i], v34);
 		amt_GetRoleTemplate(v34[2] & 0xff, v35);
-		v37 = (char) (int) ((float) gm_RandomMod(0x2a) +
+		v37 = (int) ((float) gm_RandomMod(0x2a) +
 				    (float) ((v35[2] & 0xff) / 3 + 1) *
 				    21.0f);
 		v36 = (gm_RandomMod(2) & 0xffff) + v25[(v35[2] & 0xff) + 30];
@@ -193,7 +193,7 @@ int __cdecl amt_InitOfficeHolders(void)
 			if ((gm_RandomMod(2) & 0xffff) != 0) {
 				v50 = gm_RandomFloat01() + 1.0f;
 				v42 = (gm_RandomMod(8) & 0xffff) + 1;
-				v38 = (int) ((float) v42 * v50 *
+				v38 = ((float) v42 * v50 *
 					     (float) v49 *
 					     0.01f);
 				cm_AppendPacketFieldDelta(4, 1, 0x1ac, &v38);

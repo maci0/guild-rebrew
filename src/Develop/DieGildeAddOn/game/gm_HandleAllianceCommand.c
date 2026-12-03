@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char *__cdecl gm_LookupEntityRecordById(int); void __cdecl io_FormatTextBuffer(char *, int, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, char *);
@@ -16,7 +17,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 	char text2[0x100];
 	char text3[0x100];
 	char *found[4];
-	char *slot;
+	ENTITY_SLOT* slot;
 	int n;
 	int i;
 	int j;
@@ -26,7 +27,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 	float fy;
 
 	n = 0;
-	slot = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short *) (obj + 0x27)]);
+	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short *) (obj + 0x27)]);
 	for (i = 0; i < 4; i++) {
 		char *e;
 
@@ -49,7 +50,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 							*(int *) (obj + 1), -1, 0, str_empty);
 					}
 				}
-				if (slot[2] == 6 || slot[2] == 7) {
+				if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
 					if (n == 3) {
 						io_FormatTextBuffer(text2, 0x1894, obj, *(unsigned short *) e);
 						io_FormatTextBuffer(text3, 0x1896);
@@ -57,7 +58,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 					} else {
 						io_FormatTextBuffer(text1, 0x1894, obj, *(unsigned short *) e);
 					}
-					he_MessageBoxQuickjump(*(int *) (slot + 4), -1, text1, 0, 0x5ec,
+					he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec,
 						*(int *) (obj + 1), -1, 0, str_empty);
 					return;
 				}
@@ -78,25 +79,25 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 
 			fh = gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex);
 			fy = gm_GetSeasonPrice(0x179, gm_ActiveTownIndex);
-			step = (int) (fh + fy);
+			step = (fh + fy);
 			total = 0;
 			io_FormatTextBuffer(text1, 0x189a, obj, step);
 			if (n > 0) {
 				total = step * n;
 				for (i = 0; i < n; i++) {
 					e = found[i];
-					cm_RequestTransferCurrencyNoKill(*(int *) (slot + 4), *(int *) (e + 4), gm_ActiveTownIndex, step);
+					cm_RequestTransferCurrencyNoKill(slot->entity_id.s32, *(int *) (e + 4), gm_ActiveTownIndex, step);
 					if (e[2] == 6 || e[2] == 7) {
 						he_MessageBoxQuickjump(*(int *) (e + 4), -1, text1, 0, 0x5ec,
 							*(int *) (obj + 1), -1, 0, str_empty);
 					}
-					cm_RequestCopyEntityData(*(int *) (slot + 4), *(int *) (e + 4), 3, 1);
-					cm_RequestCopyEntityData(*(int *) (e + 4), *(int *) (slot + 4), 3, 1);
+					cm_RequestCopyEntityData(slot->entity_id.s32, *(int *) (e + 4), 3, 1);
+					cm_RequestCopyEntityData(*(int *) (e + 4), slot->entity_id.s32, 3, 1);
 				}
 			}
-			if (slot[2] == 6 || slot[2] == 7) {
+			if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
 				io_FormatTextBuffer(text1, 0x1893, obj, total);
-				he_MessageBoxQuickjump(*(int *) (slot + 4), -1, text1, 0, 0x5ec,
+				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec,
 					*(int *) (obj + 1), -1, 0, str_empty);
 			}
 			if (n > 0) {
@@ -124,7 +125,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 						*(int *) (obj + 1), -1, 0, str_empty);
 				}
 			}
-			if (slot[2] == 6 || slot[2] == 7) {
+			if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
 				if (n == 1) {
 					io_FormatTextBuffer(text3, 0x1895, obj, *(unsigned short *) e);
 					io_FormatTextBuffer(text2, 0x1897);
@@ -132,7 +133,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 				} else {
 					io_FormatTextBuffer(text1, 0x1895, obj, *(unsigned short *) e);
 				}
-				he_MessageBoxQuickjump(*(int *) (slot + 4), -1, text1, 0, 0x5ec,
+				he_MessageBoxQuickjump(slot->entity_id.s32, -1, text1, 0, 0x5ec,
 					*(int *) (obj + 1), -1, 0, str_empty);
 			}
 			if (n == 4) {
@@ -142,7 +143,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 				p = (int *) &gm_EntityIdField;
 				do {
 					if ((*(char *) ((int) p - 2) == 6 || *(char *) ((int) p - 2) == 7) &&
-					    *p != *(int *) (slot + 4)) {
+					    *p != slot->entity_id.s32) {
 						for (i = 0; i < 4; i++) {
 							if (*p == *(int *) (found[i] + 4)) {
 								if (i < 4) {
@@ -165,7 +166,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 		p = (int *) &gm_EntityIdField;
 		do {
 			if ((*(char *) ((int) p - 2) == 6 || *(char *) ((int) p - 2) == 7) &&
-			    *p != *(int *) (slot + 4)) {
+			    *p != slot->entity_id.s32) {
 				he_MessageBoxQuickjump(*p, -1, text1, 0, 0x5ec, *(int *) (obj + 1), -1, 0, str_empty);
 			}
 			p = (int *) ((int) p + 0x87 * 4);

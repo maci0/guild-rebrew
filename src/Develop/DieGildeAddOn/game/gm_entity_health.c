@@ -38,7 +38,7 @@ float __cdecl gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
 		v = p->f1c;
 	}
 	v += p->x24;
-	return (float)(v > 0.0 ? v : 0.0);
+	return (v > 0.0 ? v : 0.0);
 }
 
 
@@ -113,7 +113,7 @@ float __cdecl gm_CalcEntityHealthScore(unsigned short id)
 		return flt_0_0;
 	}
 	v = gm_GetEntityMaxHealth(p);
-	a = (float)(gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) p) / v * 0.8);
-	b = (float)(v * 0.001f * 0.2);
+	a = (gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) p) / v * 0.8);
+	b = (v * 0.001f * 0.2);
 	return a + b;
 }

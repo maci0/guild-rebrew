@@ -63,8 +63,8 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
     sum = format[4] + format[5] + format[6];
     if (((unsigned char*)selection)[0x4e] == 0 &&
         (selection[5] == 0 ||
-        (selection[0] <= bits && abs((int)(bits - selection[0])) <
-            abs((int)(selection[5] - selection[0]))) ||
+        (selection[0] <= bits && abs((bits - selection[0])) <
+            abs((selection[5] - selection[0]))) ||
         (bits == selection[5] && selection[6] + selection[7] + selection[8] < sum))) {
         memcpy(selection + 2, format, 32);
     }
@@ -87,8 +87,8 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
         mask >>= 1;
     }
     if (selection[14] == 0 ||
-        (selection[10] <= bits && abs((int)(bits - selection[10])) <
-            abs((int)(selection[14] - selection[10]))) ||
+        (selection[10] <= bits && abs((bits - selection[10])) <
+            abs((selection[14] - selection[10]))) ||
         (bits == selection[14] && selection[15] + selection[16] + selection[17] < sum &&
             *(unsigned char*)0xfe7a0c == 0)) {
         if (redBits == *(unsigned char*)0x1463570 &&

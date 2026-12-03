@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct { int values[3]; } LOAN_OFFER;
 
 extern unsigned char gm_ActiveTownIndex;
@@ -22,7 +23,7 @@ extern char g_7f4ca2[];
 
 /* ADDRESS: GOLDTL 0x0050d6d0 */
 /* ADDRESS: GOLDDE 0x004f8420 */
-unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, unsigned int maxOffers,
+unsigned int __cdecl gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrower, unsigned int maxOffers,
                                   int* outOffers)
 {
 	char v15[36];
@@ -45,26 +46,26 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 	float have;
 
 	flag = 0;
-	if (borrower && bank && *(unsigned short*) (bank + 0x27) != 0xffff && maxOffers) {
-		v21 = gm_QueryEntitySum(*(int*) (bank + 0x5d), gm_ActiveTownIndex);
+	if (borrower && bank && bank->slot_index.u16 != 0xffff && maxOffers) {
+		v21 = gm_QueryEntitySum(bank->f_5d.s32, gm_ActiveTownIndex);
 		if ((char) borrower[1] == 6) {
 			if (gm_GameTime.a < 6) {
-				v6 = (int) *(unsigned short*) (bank + 0x27);
-				v2 = *(char*) ((unsigned int) v6 * 0x21c + g_7f4ca2);
+				v6 = bank->slot_index.u16;
+				v2 = *((unsigned int) v6 * 0x21c + g_7f4ca2);
 				if (v2 != 6 && v2 != 7) {
 					offer = gm_CalcPersonWealth(*borrower) * 0.2;
-					have = (float) v21;
+					have = v21;
 					if (have < offer) {
 						if (!(offer < 64000.0f))
 							offer = 64000.0f;
-						v21 = (int) (have + offer);
+						v21 = (have + offer);
 						v8 = (int) offer;
-						cm_RequestMoveCredits(*(int*) (bank + 1), 0xffffffff,
+						cm_RequestMoveCredits(bank->entity_id.s32, 0xffffffff,
 						             gm_ActiveTownIndex, v8);
 					}
 				}
 			}
-			v12 = (int*) (bank + 0x71);
+			v12 = (int*) (((int) bank) + 0x71);
 			v9 = outOffers;
 			for (v18 = 0; v18 < 3; v18++, v12 += 3, v9 += 3) {
 				v4 = *v12;
@@ -87,7 +88,7 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 				return 3;
 			}
 		}
-		if (he_GetActiveKrediteByLender(*(unsigned short*) (bank + 0x27), 0, 0xffff, v15) < 9) {
+		if (he_GetActiveKrediteByLender(bank->slot_index.u16, 0, 0xffff, v15) < 9) {
 			memset(outOffers, 0, maxOffers * 12);
 			total = gm_CalcPersonWealth(*borrower);
 			memset(v16, 0, 0x220);
@@ -101,27 +102,27 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 			}
 			ratio = (float) total * ratio;
 			cap = (double) v21 * g_662908;
-			total = (int) (ratio < cap ? ratio : cap);
+			total = (ratio < cap ? ratio : cap);
 			for (loopIndex = 0; loopIndex < maxOffers; loopIndex++) {
 				price = -gm_RandomMod(0x1e);
-				price = (int) (((double) price * 0.01 + g_6629c8) * (float) total);
+				price = (((double) price * 0.01 + g_6629c8) * (float) total);
 				if (loopIndex == 0) {
-					price = (int) ((double) price * 0.25);
+					price = ((double) price * 0.25);
 				} else if (loopIndex == 1) {
-					price = (int) ((double) price * g_662908);
+					price = ((double) price * g_662908);
 				}
 				v6 = gm_RandomMod(6) + 2;
-				cap = *(int*) (bank + 0x65) * g_6653f8;
-				v18 = (int) (cap + (*(int*) (bank + 0x65) * dbl_1_5 - cap)
+				cap = bank->f_65.s32 * g_6653f8;
+				v18 = (cap + (bank->f_65.s32 * dbl_1_5 - cap)
 				              * ((float) v6 * 0.16666667f));
-				v2 = *(char*) ((unsigned int) *(unsigned short*) (bank + 0x27) *
+				v2 = *((unsigned int) bank->slot_index.u16 *
 				                   0x21c +
 				               g_7f4ca2);
 				if (v2 != 6 && v2 != 7 &&
 				    ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
-					offer = (float) v18;
-					v18 = (int) (offer -
-					    (float) (((double) (gm_CalcEntityFavor(*borrower, *(unsigned short*) (bank + 0x27), 1) - g_662914)
+					offer = v18;
+					v18 = (offer -
+					    (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - g_662914)
 					    * 0.01) * g_662a98));
 				}
 				outOffers[loopIndex * 3 + 2] = v18;
@@ -133,7 +134,7 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 				LOAN_OFFER* dst;
 				v18 = 3;
 				src = (LOAN_OFFER*) outOffers;
-				dst = (LOAN_OFFER*) (bank + 0x71);
+				dst = (LOAN_OFFER*) (((int) bank) + 0x71);
 				do {
 					*dst++ = *src++;
 				} while (--v18);

@@ -93,15 +93,15 @@ int __cdecl d2_ChooseProfession(int a1)
 		t = types[i];
 		h = d2_AddElementToWindow(i % 3 * 96 + 100, (i / 3 + 1) * 80, t + 0x5a1, d2_CurrentWindowId);
 		btns[i] = h;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[h].value_05c) = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[h].flags_1d0) = 3;
+		(*&((D2_CONTROL_TL*)d2_Controls)[h].value_05c) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[h].flags_1d0) = 3;
 		s = g_14a5ad8[t];
 		d = ((char*)&((D2_CONTROL_TL*)d2_Controls)[h] + 0xcc);
 		do {
 			c = *s++;
 			*d++ = c;
 		} while (c != 0);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[h].value_1cc) = 0x56;
+		(*&((D2_CONTROL_TL*)d2_Controls)[h].value_1cc) = 0x56;
 		d2_AddToRadioGroup(grp, h);
 	}
 	d2_DialogButtonAction = -1;

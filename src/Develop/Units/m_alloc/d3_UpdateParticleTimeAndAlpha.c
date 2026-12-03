@@ -16,6 +16,6 @@ int __cdecl d3_UpdateParticleTimeAndAlpha(char** a, int* x, int* y, int* z, int*
 	*(int*) (e + 0xbc) = *x;
 	*(int*) (e + 0xc0) = *y;
 	*(int*) (e + 0xc4) = *z;
-	*(float*) (e + 0xb8) = (float) *w;
+	*(float*) (e + 0xb8) = *w;
 	return 0;
 }

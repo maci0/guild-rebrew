@@ -17,7 +17,7 @@ int __cdecl io_BuildKeyTranslateTable(void)
 			if ((k & 0xff00) == 0x600) {
 				k = (k & 0xff) | 0x400;
 			}
-			g_14cf300[i] = (unsigned short) (((MapVirtualKeyA(k & 0xff, 0) ^ k) & 0xff) ^ k);
+			g_14cf300[i] = (((MapVirtualKeyA(k & 0xff, 0) ^ k) & 0xff) ^ k);
 		} else {
 			g_14cf300[i] = 0xffff;
 		}

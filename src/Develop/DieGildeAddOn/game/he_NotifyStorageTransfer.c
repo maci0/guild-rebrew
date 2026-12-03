@@ -14,7 +14,7 @@ void __cdecl he_NotifyStorageTransfer(void* entity, void* otherEntity, int count
 {
 	char t;
 
-	t = *(char*) ((char*) entity + 2);
+	t = *((char*) entity + 2);
 	if (t == 6 || t == 7) {
 		switch (main_GetLanguage()) {
 		case 0:

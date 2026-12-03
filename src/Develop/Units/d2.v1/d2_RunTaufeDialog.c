@@ -60,7 +60,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 	int i;
 
 	p = &((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
-	t = (int) (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.01f);
+	t = (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.01f);
 	if (e == 0) {
 		return;
 	}
@@ -87,7 +87,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (gm_CheckEntityStock(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], d, (char) gm_ActiveTownIndex) != 0) {
+					if (gm_CheckEntityStock(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], d, gm_ActiveTownIndex) != 0) {
 						x = 1 - p->state;
 						cm_RequestTransferCurrencyNoKill(-1, p->handle, 0, d);
 						cm_BeginPacketFieldDelta((char*) p, p->handle);
@@ -148,7 +148,7 @@ void __cdecl d2_RunTaufeDialog(char* e, int unused)
 			}
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
-					if (gm_CheckEntityStock(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], t, (char) gm_ActiveTownIndex) != 0) {
+					if (gm_CheckEntityStock(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], t, gm_ActiveTownIndex) != 0) {
 						x = q->state;
 						cm_RequestTransferCurrencyNoKill(q->handle, p->handle, 0, t);
 						cm_BeginPacketFieldDelta((char*) p, p->handle);

@@ -28,7 +28,7 @@ int __cdecl d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int*
 		n = cellH;
 	}
 	if (shapeCount > 1) {
-		cols = (int) (sqrt((double) shapeCount) + 1.0);
+		cols = (sqrt(shapeCount) + 1.0);
 	}
 	else {
 		cols = shapeCount;
@@ -56,9 +56,9 @@ int __cdecl d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int*
 		size >>= 1;
 	}
 	cols = size / cellW;
-	cols = (int) (1.0f > (float) cols + 0.5f ? 1.0f : (float) cols + 0.5f);
+	cols = (1.0f > (float) cols + 0.5f ? 1.0f : (float) cols + 0.5f);
 	rows = size / cellH;
-	rows = (int) (1.0f > (float) rows + 0.5f ? 1.0f : (float) rows + 0.5f);
+	rows = (1.0f > (float) rows + 0.5f ? 1.0f : (float) rows + 0.5f);
 	prod = cols * rows;
 	sheetCount = shapeCount / prod < 1 ? 1 : shapeCount / prod;
 	for (k = 0; k < sheetCount; k++) {

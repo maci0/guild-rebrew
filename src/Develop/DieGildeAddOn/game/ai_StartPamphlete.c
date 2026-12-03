@@ -68,7 +68,7 @@ int __cdecl ai_StartPamphlete(int a1, char* e, int busy, Msg* out1, Msg* out2)
 			} goto fallback;
 		}
 	}
-	if (*(char*) (e + 0x1e8) & 4) {
+	if (e[0x1e8] & 4) {
 fallback: memset(&c, 0, sizeof(c));
 		memset(&d, 0, sizeof(d));
 		if (ai_SelectPamphletTarget(e, (char*) &c, (char*) &d) == 0) {

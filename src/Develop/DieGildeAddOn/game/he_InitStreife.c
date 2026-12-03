@@ -5,11 +5,12 @@
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_StartFilteredEntitySearch();
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch();
 char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl gm_GenerateShuffledIndices(int, int*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
@@ -20,8 +21,8 @@ void __cdecl he_InitStreife(char* e)
 	int cand[8];
 	int order[8];
 	char buf[0x100];
-	char* me;
-	char* o;
+	BUILDING_RECORD* me;
+	BUILDING_RECORD* o;
 	char* a;
 	char* b;
 	float dx;
@@ -41,14 +42,14 @@ void __cdecl he_InitStreife(char* e)
 		if (n >= 8) {
 			break;
 		}
-		a = *(char**) (o + 0x61);
-		if (a != 0 && *(int*) (o + 1) != *(int*) (me + 1) && *(int*) (o + 1) != *(int*) (e + 0xb0) && *o != 0x47) {
-			b = *(char**) (me + 0x61);
+		a = o->f_61.p;
+		if (a != 0 && o->entity_id.s32 != me->entity_id.s32 && o->entity_id.s32 != *(int*) (e + 0xb0) && o->type.c != 0x47) {
+			b = me->f_61.p;
 			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
 			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
 			dz = *(float*) (a + 0x54) - *(float*) (b + 0x54);
 			if ((float) sqrt(dz * dz + dy * dy + dx * dx) <= 950.0f) {
-				cand[n++] = *(int*) (o + 1);
+				cand[n++] = o->entity_id.s32;
 			}
 		}
 	}

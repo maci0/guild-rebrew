@@ -8,7 +8,7 @@ void __cdecl he_InitSpecialOffices(void *self)
 {
     char *rec;
 
-    rec = (char *)self;
+    rec = self;
     if ((*(unsigned char *)(rec + 0x78) & 4) == 0 && *(unsigned short *)&gm_GameTimeHour > 0xa) {
         gm_AddTime(rec + 0x52, 0x18, 0, 0);
         *(unsigned short *)(rec + 0x56) = 0xa;

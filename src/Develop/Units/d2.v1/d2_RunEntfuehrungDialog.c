@@ -47,7 +47,7 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 
 	res = 0;
 	if (a0 != 0 &&
-	    d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)&gm_LocalPlayerSlot], 3) != 0 &&
+	    d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*&gm_LocalPlayerSlot], 3) != 0 &&
 	    (*(int*) ((char*) a0 + 0x16c) == 0 ||
 	     *(unsigned short*) (*(int*) ((char*) a0 + 0x16c) + 0x27) != *(unsigned short*) a0)) {
 	if (*(unsigned char*) ((char*) a0 + 0x1b1) != 0) {
@@ -58,7 +58,7 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 	if (*(void**) ((char*) a0 + 0x170) == 0) {
 		f.mask = 0x4080a0;
 		f.b = 0;
-		if (ai_FindEntityInFavorRange((char*) a0, 0, f, 0, 100.0f, &found) == 0)
+		if (ai_FindEntityInFavorRange(a0, 0, f, 0, 100.0f, &found) == 0)
 			return 0;
 		p = gm_StartFilteredEntitySearch(1, 1, found);
 	} else {
@@ -71,18 +71,18 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 	v9 = io_AppendText((char*) (0x19b9), *(unsigned short*) a0, 3, *(unsigned short*) a0);
 	v10 = d2_GetWindowListItem(dialogId, 1, v9);
 	v9 = d2_GetWindowListItem(dialogId, 1, v9 + 1);
-	*(int*) &d2_DialogButtonAction = -1;
+	*&d2_DialogButtonAction = -1;
 	do {
 		if (io_RightButtonReleased != 0)
 			d2_DialogCloseRequested = 1;
-		if (*(int*) &d2_DialogButtonAction != -1) {
+		if (*&d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == v10) {
 				k = 0;
 				for (i = 0; i < 0x3e; i++)
 					((int*) msg)[i] = 0;
 				*(unsigned char*) (msg + 4) = 0x3c;
 				*(unsigned char*) (msg + 0x36) = 1;
-				*(int*) (msg + 8) = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id;
+				*(int*) (msg + 8) = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id;
 				*(int*) (msg + 0x58) = *(int*) ((char*) a0 + 4);
 				*(int*) (msg + 0x5c) = *(int*) ((char*) p + 1);
 				*(int*) (msg + 0x60) = *(int*) (*(int*) &d2_VisitedBuilding + 1);
@@ -96,11 +96,11 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 				}
 				if (k == 0) {
 					d2_ShowModalMessageBox((void*) g_14abaac, 0);
-					*(int*) &d2_DialogButtonAction = -1;
+					*&d2_DialogButtonAction = -1;
 				} else {
 					cm_SendCopyEntityData(msg);
-					cm_RequestModifyHealth(((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id, -3);
-					gm_TryRecordCrime(0x1a, 1, ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id,
+					cm_RequestModifyHealth(((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id, -3);
+					gm_TryRecordCrime(0x1a, 1, ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id,
 						*(int*) ((char*) a0 + 4), -1);
 					d3snd_PlayWorkerOrderVoice();
 					sv_ClearObjectSelection();

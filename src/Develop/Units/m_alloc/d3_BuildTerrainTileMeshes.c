@@ -112,10 +112,10 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 		}
 	}
 
-	map = (unsigned char*) m_alloc(t->H * t->H, (const char*) 0x67a694);
-	cand = (unsigned char*) m_alloc(t->H * t->H, (const char*) 0x67a680);
-	bestmap = (unsigned char*) m_alloc(t->H * t->H, (const char*) 0x67a668);
-	idx = (int*) m_alloc((t->H + 1) * (t->H + 1) * 4, (const char*) 0x67a654);
+	map = m_alloc(t->H * t->H, (const char*) 0x67a694);
+	cand = m_alloc(t->H * t->H, (const char*) 0x67a680);
+	bestmap = m_alloc(t->H * t->H, (const char*) 0x67a668);
+	idx = m_alloc((t->H + 1) * (t->H + 1) * 4, (const char*) 0x67a654);
 
 	for (y = 0; y < MATERIALS; y++) {
 		y1 = y + 1;
@@ -378,9 +378,9 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 						}
 					}
 					r->n20 = n;
-					r->p04 = (int*) m_alloc(n * 4, (const char*) 0x67a638);
+					r->p04 = m_alloc(n * 4, (const char*) 0x67a638);
 					r->n2c = count1 * 2;
-					r->p0c = (unsigned short*) m_alloc(r->n2c * 6, (const char*) 0x67a624);
+					r->p0c = m_alloc(r->n2c * 6, (const char*) 0x67a624);
 					out = r->p0c;
 					limitX2 = x == 7 ? t->H - 4 : t->H;
 					limitY2 = y == 7 ? t->H - 4 : t->H;
@@ -471,19 +471,19 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 							}
 							if ((signed char) t->flags[t->W * (row + t->H * y) +
 										   t->H * x + col] < 0) {
-								out[0] = (unsigned short) idx[v0];
-								out[1] = (unsigned short) idx[v0 + 1];
-								out[2] = (unsigned short) idx[nextRowVertex];
-								out[3] = (unsigned short) idx[nextRowVertex];
-								out[4] = (unsigned short) idx[v0 + 1];
-								out[5] = (unsigned short) idx[nextRowVertex + 1];
+								out[0] = idx[v0];
+								out[1] = idx[v0 + 1];
+								out[2] = idx[nextRowVertex];
+								out[3] = idx[nextRowVertex];
+								out[4] = idx[v0 + 1];
+								out[5] = idx[nextRowVertex + 1];
 							} else {
-								out[0] = (unsigned short) idx[nextRowVertex];
-								out[1] = (unsigned short) idx[v0];
-								out[2] = (unsigned short) idx[nextRowVertex + 1];
-								out[3] = (unsigned short) idx[nextRowVertex + 1];
-								out[4] = (unsigned short) idx[v0];
-								out[5] = (unsigned short) idx[v0 + 1];
+								out[0] = idx[nextRowVertex];
+								out[1] = idx[v0];
+								out[2] = idx[nextRowVertex + 1];
+								out[3] = idx[nextRowVertex + 1];
+								out[4] = idx[v0];
+								out[5] = idx[v0 + 1];
 							}
 							out += 6;
 							r->n2c += 2;
@@ -541,11 +541,11 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 						}
 					}
 					r->n24 = nn;
-					r->p08 = (int*) m_alloc(nn * 4, (const char*) 0x67a60c);
+					r->p08 = m_alloc(nn * 4, (const char*) 0x67a60c);
 					r->n30 = count2 * 2;
-					r->p10 = (unsigned short*) m_alloc(r->n30 * 6, (const char*) 0x67a5f8);
+					r->p10 = m_alloc(r->n30 * 6, (const char*) 0x67a5f8);
 					r->p00 = m_alloc(r->n30 * 4, (const char*) 0x67a5e0);
-					p00 = (int*) r->p00;
+					p00 = r->p00;
 					out = r->p10;
 					limitX2 = x == 7 ? t->H - 4 : t->H;
 					limitY2 = y == 7 ? t->H - 4 : t->H;
@@ -654,19 +654,19 @@ void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
 							p00 += 2;
 							if ((signed char) t->flags[t->W * (row + t->H * y) +
 										   t->H * x + col] < 0) {
-								out[0] = (unsigned short) idx[v0];
-								out[1] = (unsigned short) idx[v0 + 1];
-								out[2] = (unsigned short) idx[nextRowVertex];
-								out[3] = (unsigned short) idx[nextRowVertex];
-								out[4] = (unsigned short) idx[v0 + 1];
-								out[5] = (unsigned short) idx[nextRowVertex + 1];
+								out[0] = idx[v0];
+								out[1] = idx[v0 + 1];
+								out[2] = idx[nextRowVertex];
+								out[3] = idx[nextRowVertex];
+								out[4] = idx[v0 + 1];
+								out[5] = idx[nextRowVertex + 1];
 							} else {
-								out[0] = (unsigned short) idx[nextRowVertex];
-								out[1] = (unsigned short) idx[v0];
-								out[2] = (unsigned short) idx[nextRowVertex + 1];
-								out[3] = (unsigned short) idx[nextRowVertex + 1];
-								out[4] = (unsigned short) idx[v0];
-								out[5] = (unsigned short) idx[v0 + 1];
+								out[0] = idx[nextRowVertex];
+								out[1] = idx[v0];
+								out[2] = idx[nextRowVertex + 1];
+								out[3] = idx[nextRowVertex + 1];
+								out[4] = idx[v0];
+								out[5] = idx[v0 + 1];
 							}
 							out += 6;
 							r->n30 += 2;

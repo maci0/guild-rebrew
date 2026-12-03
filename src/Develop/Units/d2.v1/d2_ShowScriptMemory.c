@@ -45,20 +45,20 @@ void __cdecl d2_ShowScriptMemory(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_CurrentWindowId = h;
-		io_AppendText((char*) "$C");
-		io_AppendText((char*) s_6ab6b8, evt_CountActiveScripts());
-		io_AppendText((char*) s_6ab67c);
-		io_AppendText((char*) s_6ab63c);
+		io_AppendText("$C");
+		io_AppendText(s_6ab6b8, evt_CountActiveScripts());
+		io_AppendText(s_6ab67c);
+		io_AppendText(s_6ab63c);
 		total = 0;
 		for (i = 0; i < 128; i++) {
 			e = evt_ScriptSlots + i * 0xc98;
 			if ((e[0] != 0 && *(int*) (e + 0x100) != -1) || (e[0x124] & 1)) {
 				sprintf(buf, s_6ab624, *(int*) (e + 0x100), e, *(int*) (e + 0x110), *(int*) (e + 0x114), evt_CalcScriptMemSize(e));
-				io_AppendText((char*) buf);
+				io_AppendText(buf);
 				total += evt_CalcScriptMemSize(e);
 			}
 		}
-		io_AppendText((char*) s_6ab610, total);
+		io_AppendText(s_6ab610, total);
 		d2_UpdateWindowDrag((char*)w);
 	}
 	d2_CloseWindow(h);

@@ -102,7 +102,7 @@ void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, in
 	int flags;
 	int found;
 
-	deadline = (unsigned int)gm_GameTicks;
+	deadline = gm_GameTicks;
 	if (result != 0) {
 		result->item = 0;
 		result->item2 = 0;
@@ -174,14 +174,14 @@ void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, in
 						if (result != 0) {
 							result->item = st.entries[selft].item;
 							result->value = *(int*) result->item;
-							result->kind = (unsigned char) gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
+							result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
 							result->item2 = (char*) st.rows[i][1];
 							result->value2 = *(int*) result->item2;
 						}
 						if (callback != 0) {
 							rec.item = st.entries[selft].item;
 							rec.value = *(int*) rec.item;
-							rec.kind = (unsigned char) gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec.item);
+							rec.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec.item);
 							rec.item2 = (char*) st.rows[i][1];
 							rec.value2 = *(int*) rec.item2;
 							d2_SetFormVisibility(st.handle, 0);
@@ -196,14 +196,14 @@ void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, in
 				if (result != 0) {
 					result->item = st.entries[selft].item;
 					result->value = *(int*) result->item;
-					result->kind = (unsigned char) gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
+					result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
 					result->item2 = 0;
 					result->value2 = -1;
 				}
 				if (callback != 0) {
 					rec1.item = st.entries[selft].item;
 					rec1.value = *(int*) rec1.item;
-					rec1.kind = (unsigned char) gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec1.item);
+					rec1.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec1.item);
 					rec1.item2 = 0;
 					rec1.value2 = -1;
 					d2_SetFormVisibility(st.handle, 0);

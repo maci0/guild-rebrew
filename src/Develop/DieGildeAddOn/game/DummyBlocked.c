@@ -29,12 +29,12 @@ char* __cdecl DummyBlocked(char** a, int* range)
 	for (; i < 0x300; i++) {
 		e = ((char**)ch_CharacterSlots)[i];
 		if (e != 0 && *(char**) (e + 0x88) == ((char*)d3_ActiveScene) && *(int*) (e + 0x2c) == evt_ActiveContextId) {
-			if (CompareVector3WithinTolerance((float*) (*(char**) (e + 0x34) + 0x4c), pos, (float) *range)) {
+			if (CompareVector3WithinTolerance((float*) (*(char**) (e + 0x34) + 0x4c), pos, *range)) {
 				result = ((char**)ch_CharacterSlots)[i];
 				break;
 			}
 			t = *(char**) (((char**)ch_CharacterSlots)[i] + 0x128);
-			if (t != 0 && t[9] == 0x2d && CompareVector3WithinTolerance((float*) (t + 0x134), pos, (float) *range)) {
+			if (t != 0 && t[9] == 0x2d && CompareVector3WithinTolerance((float*) (t + 0x134), pos, *range)) {
 				result = ((char**)ch_CharacterSlots)[i];
 				break;
 			}

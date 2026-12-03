@@ -42,7 +42,7 @@ int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1,
 	if (mode != 0) {
 		return 0;
 	}
-	if (*(int*) (actorEntity + 0x170) == 0 && *(char*) (actorEntity + 2) != 3) {
+	if (*(int*) (actorEntity + 0x170) == 0 && actorEntity[2] != 3) {
 		action.msg.mode = 0;
 		action.msg.f1 = 0;
 		action.msg.f2 = 0;
@@ -60,7 +60,7 @@ int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1,
 	if (he_StartHandlungSearch(2, 2, *(unsigned short*) actorEntity, 0, 0x60) != 0) {
 		return 0;
 	}
-	if (*(char*) out1 == 0x0e) {
+	if (*out1 == 0x0e) {
 		int slot;
 		float f;
 
@@ -85,7 +85,7 @@ int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1,
 			slot = 12;
 		}
 		/* native: fild; fadd; call _ftol (0x64d228) */
-		slot = (int) ((float) slot + f);
+		slot = ((float) slot + f);
 		if (slot < *(int*) (actorEntity + 0x194)) {
 			return 0;
 		}
@@ -123,7 +123,7 @@ int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1,
 			weight[i] = 12;
 		}
 		/* native: fild qword; fadd; call _ftol (0x64d228) */
-		weight[i] = (unsigned int) ((float) weight[i] + f);
+		weight[i] = ((float) weight[i] + f);
 		if (weight[i] > *(unsigned int*) (actorEntity + 0x194)) {
 			used[i] = 0;
 			left--;
@@ -137,11 +137,11 @@ int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1,
 	if (left == 0) {
 		return 0;
 	}
-	i = (unsigned short) gm_RandomMod(5);
+	i = gm_RandomMod(5);
 	while (used[i] == 0) {
 		i = (i + 1) % 5;
 	}
-	if (*(char*) (actorEntity + 2) == 3) {
+	if (actorEntity[2] == 3) {
 		if (i == 4) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 4) == 0) {
 				return 0;
@@ -184,6 +184,6 @@ int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1,
 fill:
 	*(unsigned char*) out1 = 0x0e;
 	*(int*) (out1 + 4) = i;
-	*(int*) (out1 + 0x10) = (int) weight[i];
+	*(int*) (out1 + 0x10) = weight[i];
 	return 4;
 }

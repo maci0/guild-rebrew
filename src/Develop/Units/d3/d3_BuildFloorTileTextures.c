@@ -7,6 +7,7 @@ void __cdecl d3_UnlockSurface(void*);
 void __cdecl d3_BuildTextureMipMaps(void*, int);
 void __cdecl d3_PrecacheTexture(void*);
 
+extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00446180 */
 int __cdecl d3_BuildFloorTileTextures(char* object)
 {
@@ -30,7 +31,7 @@ int __cdecl d3_BuildFloorTileTextures(char* object)
     void* buffer;
 
     created = 0;
-    if (*(unsigned char*)0x633450 == 0 || *(int*)0xfc2dec == 0) {
+    if (*(unsigned char*)0x633450 == 0 || *(int*) &d3_ActiveCamera == 0) {
         return 0;
     }
     size = *(unsigned int*)(object + 4);

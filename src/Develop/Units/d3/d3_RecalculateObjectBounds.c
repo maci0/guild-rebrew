@@ -46,7 +46,7 @@ void __cdecl d3_RecalculateObjectBounds(char* object)
 	if (n > 0) {
 		p = *(float**) (object + 0x40);
 		for (i = n; i > 0; i--, p += 6) {
-			length = (float) sqrt(p[2] * p[2] + p[0] * p[0] + p[1] * p[1]);
+			length = sqrt(p[2] * p[2] + p[0] * p[0] + p[1] * p[1]);
 			if (length > radius)
 				radius = length;
 		}
@@ -101,7 +101,7 @@ void __cdecl d3_RecalculateObjectBounds(char* object)
 	dy = mx[1] - mn[1];
 	dz = mx[2] - mn[2];
 	dx = mx[0] - mn[0];
-	*(float*) (object + 0x1d8) = (float) sqrt(dz * dz + dy * dy + dx * dx);
+	*(float*) (object + 0x1d8) = sqrt(dz * dz + dy * dy + dx * dx);
 	sx = sy = sz = 0.0f;
 	for (i = 8, p = corners; i > 0; i--, p += 6) {
 		sx += p[0];
@@ -142,8 +142,8 @@ void __cdecl d3_RecalculateObjectBounds(MeshBox* m)
 	m->center_x = 0.0f;
 	m->center_y = 0.0f;
 	m->center_z = 0.0f;
-	m->diagonal = (float) sqrt(d); /* Native reloads the last squared distance. */
-	m->radius = (float) sqrt(d);
+	m->diagonal = sqrt(d); /* Native reloads the last squared distance. */
+	m->radius = sqrt(d);
 	if (n > 0) {
 		max_v[2] = -1e10f;
 		max_v[0] = -1e10f;
@@ -194,7 +194,7 @@ void __cdecl d3_RecalculateObjectBounds(MeshBox* m)
 		max_v[0] -= min_v[0];
 		max_v[1] -= min_v[1];
 		max_v[2] -= min_v[2];
-		m->diagonal = (float) sqrt(max_v[0] * max_v[0] + max_v[1] * max_v[1] + max_v[2] * max_v[2]);
+		m->diagonal = sqrt(max_v[0] * max_v[0] + max_v[1] * max_v[1] + max_v[2] * max_v[2]);
 		cx = 0.0f;
 		cy = 0.0f;
 		cz = 0.0f;
@@ -223,6 +223,6 @@ void __cdecl d3_RecalculateObjectBounds(MeshBox* m)
 			v++;
 		}
 	}
-	m->spread = (float) sqrt(r);
+	m->spread = sqrt(r);
 }
 #endif

@@ -116,7 +116,7 @@ int __cdecl nt_ConnectTcp(char* host, int port)
 			}
 			addr.sin_addr = **(unsigned long**) h->h_addr_list;
 		}
-		addr.sin_port = htons((unsigned short) port);
+		addr.sin_port = htons(port);
 		if (connect(s, &addr, 16) != 0 && WSAGetLastError() != 0x2733) {
 			nt_LogWinsockError(WSAGetLastError());
 			goto fail;

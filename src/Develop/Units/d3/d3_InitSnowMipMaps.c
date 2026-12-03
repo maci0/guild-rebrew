@@ -205,12 +205,12 @@ source_ready:
 		m_FreeTracked((void*) descriptor[9]);
 		descriptor[9] = 0;
 	}
-	temporary = (float*) m_alloc(262144, "d3t:SnowDitherTemp");
+	temporary = m_alloc(262144, "d3t:SnowDitherTemp");
 	if (temporary == 0) { return; }
 	for (level = 0, mip = (unsigned int*) 0x1466640; (int) mip < 0x1466a9c; level++, mip += 31) {
 		size = 1 << level;
 		area = size * size;
-		for (i = 0; i < area; i++) { temporary[i] = (float) (rand() & 255); }
+		for (i = 0; i < area; i++) { temporary[i] = (rand() & 255); }
 		for (pass = 4; pass != 0; pass--) {
 			current = temporary;
 			above = temporary - size;
@@ -223,7 +223,7 @@ source_ready:
 					if (column < size - 1) { sum += current[1]; samples++; }
 					if (row > 0) { sum += *above; samples++; }
 					if (row < size - 1) { sum += *below; samples++; }
-					*current++ = (float) (sum / samples);
+					*current++ = (sum / samples);
 					above++;
 					below++;
 				}
@@ -252,7 +252,7 @@ source_ready:
 		mip[4] = size;
 		mip[9] = (unsigned int) m_alloc(size * size, "d3t:SnowDither");
 		if (mip[9] == 0) { return; }
-		for (i = 0; i < area; i++) { ((unsigned char*) mip[9])[i] = (unsigned char) temporary[i]; }
+		for (i = 0; i < area; i++) { ((unsigned char*) mip[9])[i] = temporary[i]; }
 	}
 	m_FreeTracked(temporary);
 }

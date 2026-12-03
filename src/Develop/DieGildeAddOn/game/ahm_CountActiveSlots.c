@@ -1,10 +1,11 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl ahm_CheckFlag(void*);
 
 /* ADDRESS: GOLDDE 0x004d8c60 */
-int __cdecl ahm_CountActiveSlots(char* entity)
+int __cdecl ahm_CountActiveSlots(ENTITY_SLOT* entity)
 {
 	char* q;
 	int i;
@@ -14,7 +15,7 @@ int __cdecl ahm_CountActiveSlots(char* entity)
 		return 0;
 	}
 	count = 0;
-	q = *(char**) (*(char**) (entity + 0x16c) + 0x65);
+	q = *(char**) (entity->home_building.p + 0x65);
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (q + 0xc + i * 8) != 0) {
 			count++;

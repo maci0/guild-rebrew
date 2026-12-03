@@ -26,7 +26,7 @@ void __cdecl d3_SetObjectRotation(char* o, int* v)
 		d3_TraverseSceneObjects(d3_ActiveScene, o, 0xc0, d3_ClearAuxSlotState);
 		return;
 	}
-	if (o == ((char*)d3_ActiveCamera)) {
+	if (o == (d3_ActiveCamera)) {
 		d3_InvalidateSceneRenderCache(0);
 	}
 	n[0] = -p[0];

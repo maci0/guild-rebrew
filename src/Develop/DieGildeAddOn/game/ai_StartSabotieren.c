@@ -114,7 +114,7 @@ int __cdecl ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* 
 					if (he_HasNoActiveAction0x88(gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c, entity) != 0) {
 						memset(buf, 0, 0x220);
 						buf[0] = 1;
-						v4 = (int)((float)gm_CalculateGebaeudeValue((int*)targetRec, 100) * 0.05f + (float)gm_CalcPersonWealth(*(unsigned short*)entity) * 0.02f);
+						v4 = ((float)gm_CalculateGebaeudeValue((int*)targetRec, 100) * 0.05f + (float)gm_CalcPersonWealth(*(unsigned short*)entity) * 0.02f);
 						owner = gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c;
 						if ((gm_CheckPrivilege(0x1b, entity, buf) & 2) != 0) {
 							v4 = v4 / 2;
@@ -143,7 +143,7 @@ int __cdecl ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* 
 											out1->a = *(int*)(targetRec + 1);
 											out1->d = v4;
 											out1->b = 1;
-											out1->f = (float)(st.v[6] * 2 + 1);
+											out1->f = (st.v[6] * 2 + 1);
 											return 0x17;
 										}
 									}

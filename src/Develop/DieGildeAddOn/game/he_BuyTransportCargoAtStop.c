@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Slots {
 	int v[0x2d];
 	char* obj;
@@ -27,10 +29,10 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 /* ADDRESS: GOLD 0x004bfc60 */
 /* ADDRESS: GOLDTL 0x004c0460 */
 /* ADDRESS: GOLDDE 0x004adfe0 */
-void __cdecl he_BuyTransportCargoAtStop(char* e, char who)
+void __cdecl he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 {
 	int* p;
-	char* q;
+	BUILDING_RECORD* q;
 	char* par;
 	int k;
 	BUILDING_PROTOTYPE *t;
@@ -45,22 +47,22 @@ void __cdecl he_BuyTransportCargoAtStop(char* e, char who)
 	int val;
 	int* d;
 
-	if (*(int*) (e + 0x29) == 0) {
+	if (e->f_29.s32 == 0) {
 		return;
 	}
-	d = gm_GetChainNodeAtIndex(*(int*) (e + 0x29), *(int*) (e + 0x2d));
-	par = gm_ResolveParentEntity(e);
-	q = gm_SearchTable67(d[1]);
+	d = gm_GetChainNodeAtIndex(e->f_29.s32, e->f_2d.s32);
+	par = gm_ResolveParentEntity((char *) e);
+	q = (BUILDING_RECORD*) gm_SearchTable67(d[1]);
 	if (q == 0) {
 		return;
 	}
-	t = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) q];
+	t = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[q->type.u8];
 	if (t->category != 10 && t->category != 0x1c) {
-		if (gm_CollectBuildingStock(q, &a, 0) == 0) {
+		if (gm_CollectBuildingStock((char *) q, &a, 0) == 0) {
 			return;
 		}
 	}
-	if (gm_CalcEntityInventoryStats(e, &b) == 0) {
+	if (gm_CalcEntityInventoryStats((char *) e, &b) == 0) {
 		return;
 	}
 	for (k = 3, p = d + 2; k != 0; k--, p += 2) {
@@ -71,7 +73,7 @@ void __cdecl he_BuyTransportCargoAtStop(char* e, char who)
 		if (t->category == 10) {
 			src = gm_FindCityItemHolder(p[0]);
 		} else if (t->category == 0x1c) {
-			src = gm_QueryEntities(*(int*) (q + 0x5d), 2, 0, 0x1dc, 6);
+			src = gm_QueryEntities(q->f_5d.s32, 2, 0, 0x1dc, 6);
 		} else {
 			src = a.obj;
 		}
@@ -84,13 +86,13 @@ void __cdecl he_BuyTransportCargoAtStop(char* e, char who)
 			n = gm_GetMsgField(src, o);
 		}
 		m = gm_eval_SlotVoll(b.obj, p[0], n);
-		if (*(short*) (q + 0x27) != *(short*) par) {
+		if (q->slot_index.s16 != *(short*) par) {
 			if (t->category == 10) {
-				val = (int) (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * 1.1f);
+				val = (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * 1.1f);
 			} else if (t->category == 0x1c) {
-				val = (int) (gm_GetSeasonPrice(*(unsigned short*) o, q[0x65]) * 1.1f);
+				val = (gm_GetSeasonPrice(*(unsigned short*) o, q->f_65.c) * 1.1f);
 			} else {
-				val = (int) (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * *(float*) (q + 0x49));
+				val = (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * q->f_49.f32);
 			}
 		}
 		if (m > 0) {

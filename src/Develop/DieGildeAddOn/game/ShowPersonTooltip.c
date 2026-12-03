@@ -3,6 +3,8 @@
 #include <string.h>
 
 // SIZE 0x38
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct sel {
 	char* who;
 	char pad4[0x34];
@@ -19,9 +21,9 @@ int __cdecl d2_BuildPersonStatusDesc(struct sel*);
 float __cdecl gm_GetEntityAge(unsigned short);
 int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_DrawSkillBar(int, int, char*, int, int);
@@ -34,8 +36,8 @@ void __cdecl ShowPersonTooltip(char* w)
 	int h;
 	struct sel info;
 	char buf[0x100];
-	char* q;
-	char* e;
+	ENTITY_SLOT* q;
+	HE_ACTION_RECORD* e;
 	int any;
 	int i;
 
@@ -73,16 +75,16 @@ void __cdecl ShowPersonTooltip(char* w)
 	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(*(unsigned short*) w));
 	io_AppendText((char*) (0x2f));
 	q = gm_LookupEntityRecordById(*(int*) (w + 0x5c));
-	if (q != 0 && *(unsigned char*) (q + 8) > 0) {
-		io_AppendText((char*) (0x30), *(unsigned short*) q);
+	if (q != 0 && q->health.u8 > 0) {
+		io_AppendText((char*) (0x30), q->entity_index.u16);
 	} else {
 		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
-			if (*(int*) (e + 0xac) == *(int*) (w + 4)) {
+			if (e->f_ac.s32 == *(int*) (w + 4)) {
 				break;
 			}
 		}
-		if (e != 0 && (q = gm_LookupEntityRecordById(*(int*) (e + 0xb0))) != 0) {
-			io_AppendText((char*) (0x31), *(unsigned short*) q);
+		if (e != 0 && (q = gm_LookupEntityRecordById(e->f_b0)) != 0) {
+			io_AppendText((char*) (0x31), q->entity_index.u16);
 		} else {
 			io_AppendText((char*) (0x32));
 		}
@@ -93,7 +95,7 @@ void __cdecl ShowPersonTooltip(char* w)
 	for (i = 0; i < 5; i++) {
 		q = gm_LookupEntityRecordById(((int*) (w + 0x68))[i]);
 		if (q != 0) {
-			io_AppendText("$3>%1N1$A", *(unsigned short*) q);
+			io_AppendText("$3>%1N1$A", q->entity_index.u16);
 			any = 1;
 		}
 	}

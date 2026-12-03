@@ -46,7 +46,7 @@ int __cdecl d2_CreateChildWindow(short x, short y, short width, short height, un
 	g_00f8f080[g_00f8f120[idx].id].f20 = p->x + x + width;
 	g_00f8f080[g_00f8f120[idx].id].f40 = g_00f8f080[*(int*) ((char*) p + 0x26c)].f40;
 	p->count++;
-	d2_GetWindowBorderSize(p, (int*) &parent, (int*) &flags);
+	d2_GetWindowBorderSize(p, &parent, (int*) &flags);
 	if (g_00f8f120[idx].height + y > *(int*) ((char*) p + 0x244)) {
 		*(int*) ((char*) p + 0x244) = g_00f8f120[idx].height + parent * 2 + y;
 	}
@@ -67,11 +67,11 @@ int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int wi
 	id = d2_CreateWindow(w->i[0x4 / 4] - w->i[0x268 / 4] + x, w->i[0x8 / 4] - w->i[0x258 / 4] + y, cx, cy, flags);
 	((int*) w->i[0x28 / 4])[w->i[0x2c / 4]] = ((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4];
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].parent) = (int) w;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_top) = w->i[0x8 / 4] + y;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_bottom) = w->i[0x8 / 4] + y + cy;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_left) = w->i[0x4 / 4] + x;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_right) = w->i[0x4 / 4] + x + cx;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].value_050) = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->i[0x27c / 4]].value_050);
+	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_top) = w->i[0x8 / 4] + y;
+	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_bottom) = w->i[0x8 / 4] + y + cy;
+	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_left) = w->i[0x4 / 4] + x;
+	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].clip_right) = w->i[0x4 / 4] + x + cx;
+	(*&((D2_CONTROL_TL*)d2_Controls)[((D2_CHILD_WIN*)d2_Windows)[id].i[0x27c / 4]].value_050) = (*&((D2_CONTROL_TL*)d2_Controls)[w->i[0x27c / 4]].value_050);
 	w->i[0x2c / 4]++;
 	if (y + ((D2_CHILD_WIN*)d2_Windows)[id].i[0x10 / 4] > w->i[0x254 / 4]) {
 		w->i[0x254 / 4] = y + ((D2_CHILD_WIN*)d2_Windows)[id].i[0x10 / 4];

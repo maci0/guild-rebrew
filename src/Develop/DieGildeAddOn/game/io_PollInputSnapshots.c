@@ -13,7 +13,7 @@ typedef struct GOLD_INPUT_SNAPSHOT {
 /* ADDRESS: GOLD 0x00411440 */
 void __cdecl io_PollInputSnapshots(void)
 {
-    GOLD_INPUT_SNAPSHOT* current = (GOLD_INPUT_SNAPSHOT*) 0x1467380;
+    GOLD_INPUT_SNAPSHOT* current = (GOLD_INPUT_SNAPSHOT*) &io_CursorXGold;
     GOLD_INPUT_SNAPSHOT* snapshots = (GOLD_INPUT_SNAPSHOT*) 0x1467440;
     int i;
     if (CursorOsBypass) {

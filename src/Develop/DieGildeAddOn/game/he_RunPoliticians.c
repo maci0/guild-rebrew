@@ -45,7 +45,7 @@ void __cdecl he_RunPoliticians(char* u)
 				}
 			}
 			if (n == 0) {
-				*(unsigned short*) (u + 0x56) = (unsigned short) n;
+				*(unsigned short*) (u + 0x56) = n;
 				(*(int*) (u + 0x52))++;
 			}
 			cm_SendSetHE(0, u);

@@ -9,6 +9,7 @@ typedef struct {
 } Vtx47ba20;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_QueuedQuads;
 
 void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
 int __cdecl d2_BuildQuadVertices(int x, int y, int w, int h, Vtx47ba20* v);
@@ -48,30 +49,30 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 				return 0;
 		}
 		base = d2_QueuedQuadCount * 0xac;
-		rec = (char*) (base + 0x1552020);
+		rec = (base + (char*) &d2_QueuedQuads);
 		if ((float) w * scale + (float) x < (float) d2_ClipLeft ||
 		    x > d2_ClipRight ||
 		    (float) h * scale + (float) y < (float) g_7725fc ||
 		    y > d2_ClipBottom)
 			return 0;
 		if (x < d2_ClipLeft) {
-			ox = (float) (d2_ClipLeft - x);
+			ox = (d2_ClipLeft - x);
 			x = d2_ClipLeft;
-			w = (int) ((float) *(unsigned short*) (image + 2) - ox);
+			w = ((float) *(unsigned short*) (image + 2) - ox);
 		}
 		if (y < g_7725fc) {
-			oy = (float) (g_7725fc - y);
+			oy = (g_7725fc - y);
 			y = g_7725fc;
-			h = (int) ((float) *(unsigned short*) (image + 6) - oy);
+			h = ((float) *(unsigned short*) (image + 6) - oy);
 		}
 		if ((float) w * scale + (float) x > (float) d2_ClipRight)
 			w = d2_ClipRight - x;
 		if ((float) h * scale + (float) y > (float) d2_ClipBottom)
-			h = (int) ((float) (d2_ClipBottom - y) / scale);
+			h = ((float) (d2_ClipBottom - y) / scale);
 		if (w <= 0 || h <= 0)
 			return 0;
-		if (!d2_BuildQuadVertices(x, y, (int) ((float) w * scale + 0.5f),
-		                  (int) ((float) h * scale + 0.5f), (Vtx47ba20*) rec))
+		if (!d2_BuildQuadVertices(x, y, ((float) w * scale + 0.5f),
+		                  ((float) h * scale + 0.5f), (Vtx47ba20*) rec))
 			return 0;
 		q = *(int**) (image + 0x28);
 		q = (int*) *q;

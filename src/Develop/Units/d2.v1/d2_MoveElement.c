@@ -63,8 +63,8 @@ void __cdecl d2_MoveElement(short x, short y, int id)
 		for (i = 0; i < win->count; i++) {
 			child = win->list[i];
 			d2_MoveElement(
-				(short) (g_00f8f080[child].x - old_x + win->x),
-				(short) (g_00f8f080[child].y - old_y + win->y),
+				(g_00f8f080[child].x - old_x + win->x),
+				(g_00f8f080[child].y - old_y + win->y),
 				child);
 		}
 		return;

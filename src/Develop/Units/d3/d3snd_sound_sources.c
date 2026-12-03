@@ -26,7 +26,7 @@ SOUND_SOURCE* __cdecl d3snd_AttachSoundSource(char* voice, char* objekt, int vol
             *(SOUND_SOURCE**)(objekt + sound_objekt_link_offset) = source;
             source->voice = voice;
             source->volume = volume;
-            source->range = (float)scaled;
+            source->range = scaled;
             source->keepVoice = 1;
             d3_UpdateSoundSourceVolume(source);
             d3_UpdateSoundSourcePan(source);
@@ -46,7 +46,7 @@ SOUND_SOURCE* __cdecl d3snd_FindFreeSource(void)
 	SOUND_SOURCE* t;
 	int n;
 
-	t = ((SOUND_SOURCE*)tp_SoundSources);
+	t = (tp_SoundSources);
 	if (t != 0) {
 		n = d3snd_SourceCount;
 		for (; i < n; i++) {

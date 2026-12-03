@@ -26,7 +26,7 @@ void* __cdecl d2_ConvertShapeBankTo16(char* bank, int mode, int keepOriginal)
 		sum += *(int*) (bank + ((int*) (bank + 0x45))[total] + 0x2e);
 	}
 	if (*(unsigned char*) (bank + 0x34) == 2 && mode == 1) {
-		n = (char*) m_alloc(size - sum, s_67da58);
+		n = m_alloc(size - sum, s_67da58);
 		memcpy(n, bank, 0x845);
 		*(int*) (n + 0x30) = 0;
 		*(unsigned char*) (n + 0x34) = 1;
@@ -48,7 +48,7 @@ void* __cdecl d2_ConvertShapeBankTo16(char* bank, int mode, int keepOriginal)
 	}
 	if (*(unsigned char*) (bank + 0x34) != 0 || mode != 1)
 		return bank;
-	n = (char*) m_alloc(size + sum, s_67da58);
+	n = m_alloc(size + sum, s_67da58);
 	memcpy(n, bank, 0x845);
 	*(int*) (n + 0x30) = 0;
 	*(unsigned char*) (n + 0x34) = 1;

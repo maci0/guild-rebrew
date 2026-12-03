@@ -18,13 +18,13 @@ int __cdecl gm_HandlePrivilege52(void* entity, void* request)
 	if ((*(unsigned int*) ((char*) entity + 0x1cc) & 0x800) == 0) {
 		return 1;
 	}
-	if (*(int*) request == 3 && *(char*) ((char*) entity + 2) == 6) {
+	if (*(int*) request == 3 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer(buf, 0x1e14,
-		    0x278 + (*(char*) ((char*) entity + 9) != 0 ? 0x28 : 0), 0x16b9);
+		    0x278 + (*((char*) entity + 9) != 0 ? 0x28 : 0), 0x16b9);
 		d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 		return 2;
 	}
-	if (*(int*) request == 1 && *(char*) ((char*) entity + 2) == 6) {
+	if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e13);
 	}
 	return 2;

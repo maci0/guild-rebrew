@@ -25,7 +25,7 @@ void __cdecl cut_HandleOfficeSessionEvent(char* obj, int* request)
 	if (entity == 0) {
 		return;
 	}
-	if (*(char*) (entity + 0x166) == 0) {
+	if (entity[0x166] == 0) {
 		return;
 	}
 	if (*(unsigned char*) (entity + 0x1b1) > 0) {

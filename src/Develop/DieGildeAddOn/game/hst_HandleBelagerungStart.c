@@ -22,7 +22,7 @@ int __cdecl hst_HandleBelagerungStart(void)
 
 	memset(m, 0, sizeof(m));
 	m[4] = 0x7f;
-	*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 	*(int*) (m + 0xc) = -1;
 	*(short*) (m + 0x2c) = 8;
 	*(int*) (m + 0x2e) = 0;

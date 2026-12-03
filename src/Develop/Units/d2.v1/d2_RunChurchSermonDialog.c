@@ -155,9 +155,9 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 		unit = cm_GetCommandResult(rc);
 	}
 	info = 0;
-	if (*(char*) (obj + 0x22) == 0) {
+	if (obj[0x22] == 0) {
 		state = 0;
-	} else if (*(char*) (obj + 0x1c) != -1 && *(char*) (obj + 0x1d) != -1
+	} else if (obj[0x1c] != -1 && obj[0x1d] != -1
 	    && (info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e))) != 0) {
 		state = 2;
 	} else {
@@ -181,9 +181,9 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 				flag = 0;
 				goto post;
 			}
-			if (*(char*) (obj + 0x22) == 0) {
+			if (obj[0x22] == 0) {
 				state = 0;
-			} else if (*(char*) (obj + 0x1c) != -1 && *(char*) (obj + 0x1d) != -1
+			} else if (obj[0x1c] != -1 && obj[0x1d] != -1
 			    && *(int*) (obj + 0x1e) != -1) {
 				info = gm_LookupEntityRecordById(*(int*) (obj + 0x1e));
 				if (info != 0) {
@@ -231,8 +231,8 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) ((int) str_dollar_C));
-			io_AppendText((char*) (0x198e), unit + 0x52, *(char*) (obj + 0x1c) + 0x1990,
-			    *(char*) (obj + 0x1d) + 0x1998, *(unsigned short*) info);
+			io_AppendText((char*) (0x198e), unit + 0x52, obj[0x1c] + 0x1990,
+			    obj[0x1d] + 0x1998, *(unsigned short*) info);
 			sel.x = *(int*) (d2_CurrentWindow + 0xc) / 2 - *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
 			sel.y = 0xc3;
 			sel.f30 = 1;
@@ -284,8 +284,8 @@ void __cdecl d2_RunChurchSermonDialog(char* building)
 					char v15;
 					char v16;
 
-					v15 = (char) gm_RandomMod(8);
-					v16 = (char) gm_RandomMod(8);
+					v15 = gm_RandomMod(8);
+					v16 = gm_RandomMod(8);
 					cm_BeginPacketFieldDelta(obj, *(int*) (obj + 2));
 					cm_AppendPacketFieldDelta(4, 1, 0x1e, info + 4);
 					cm_RequestChangeAttribute();

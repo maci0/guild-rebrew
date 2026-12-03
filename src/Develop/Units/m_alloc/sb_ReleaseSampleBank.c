@@ -11,9 +11,7 @@ void __cdecl m_FreeTracked(void*);
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
-#define sb_WaveDriver (*(int*)0x0066109c)
 #define MemUsed (*(int*)0x00661094)
-#define sb_BankListHead (*(char**)0x00661098)
 #define g_14cbae0 ((char*)0x014709e0)
 #define g_678f70 ((char*)0x00623d88)
 #define g_678f28 ((char*)0x00623d40)
@@ -77,7 +75,7 @@ found:
 					(*(int*) &a0)++;
 					s = sb_FindVoiceBySample(*(char**) (bank + 0x138) + i * 0x40, (int*) &a0);
 				}
-				if (*(char*) (*(char**) (bank + 0x138) + i * 0x40 + 0x36) == 1) {
+				if (*(*(char**) (bank + 0x138) + i * 0x40 + 0x36) == 1) {
 					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
 				} else {
 					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);

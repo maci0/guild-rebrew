@@ -4,6 +4,8 @@ int __cdecl gm_IsSlotLivingPerson(int);
 int __cdecl cm_SendCopyEntityData(void *);
 
 #include "Develop/client_types.h"
+extern unsigned char g_entity_base[];
+extern char gm_EntityIdField[];
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -16,19 +18,15 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 #pragma pack()
+extern int gm_GameTimeHour;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
 // SIZE 0xe
 
 /* ADDRESS: GOLDTL 0x004b1740 */
 /* ADDRESS: GOLDDE 0x0049fa60 */
 int __cdecl he_ScheduleSellObjektForPersons(void)
 {
-#if defined(REBREW_GOLDDE)
-#define HE_SELL_PERSON_START 0x79cd44
-#define HE_SELL_PERSON_END 0x802144
-#else
-#define HE_SELL_PERSON_START 0x7f4ca4
-#define HE_SELL_PERSON_END 0x85a0a4
-#endif
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;
 	char* rec;
@@ -36,17 +34,17 @@ int __cdecl he_ScheduleSellObjektForPersons(void)
 	int id;
 
 #if defined(REBREW_GOLDDE)
-	*(int*) &stamp = *(int*) 0x79cca0;
-	*((int*) &stamp + 1) = *(int*) 0x79cca4;
-	*((int*) &stamp + 2) = *(int*) 0x79cca8;
-	*((short*) &stamp + 6) = *(short*) 0x79ccac;
+	*(int*) &stamp = *(int*) &gm_GameTime;
+	*((int*) &stamp + 1) = gm_GameTimeHour;
+	*((int*) &stamp + 2) = gm_GameTimeSliceDword;
+	*((short*) &stamp + 6) = gm_GameTimeTailWord;
 #else
 	stamp = *(GAME_TIMESTAMP*) &gm_GameTime;
 #endif
 	memset(msg, 0, sizeof(msg));
 	stamp.minute = 0;
 	i = 0;
-	rec = (char*) HE_SELL_PERSON_START;
+	rec = gm_EntityIdField;
 	do {
 		if (gm_IsSlotLivingPerson(i) != 0) {
 			memset(msg, 0, sizeof(msg));
@@ -61,8 +59,6 @@ int __cdecl he_ScheduleSellObjektForPersons(void)
 		}
 		rec += 0x21c;
 		i++;
-	} while ((int) rec < HE_SELL_PERSON_END);
+	} while ((int) rec < ((int) g_entity_base + 0x4));
 	return 1;
-#undef HE_SELL_PERSON_START
-#undef HE_SELL_PERSON_END
 }

@@ -1,6 +1,8 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 extern GuiEnt* g_00f8f080;
 extern char* d2_FileObjTable; extern int d2_ResourceOffset;
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
 int __cdecl d2_AllocGuiElement(void);
 void __cdecl d2_ResolveResourceData(int, void**, int*);
 void __cdecl d2_AddRefcount(int);
@@ -27,10 +29,10 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	s->data = data;
 	s->f08 = type;
 	s->kind = *(int*) (d2_FileObjTable + type * 0x54 + 0x3c);
-	s->x = (short) x;
-	s->y = (short) y;
-	s->f1e = *(short*) 0x6f0458;
-	s->f20 = *(short*) 0x5fed5c;
+	s->x = x;
+	s->y = y;
+	s->f1e = *(short*) &d2_ClipLeft;
+	s->f20 = *(short*) &d2_ClipRight;
 	s->f22 = *(short*) 0x6f045c;
 	s->f24 = *(short*) 0x5fed60;
 	s->f1c = 2;
@@ -63,7 +65,7 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	case 8:
 		s->bild_offset = d2_ResourceOffset;
 		resource = g_00f8f080[id].data;
-		shape = d2_GetResourceBankEntry(resource, (unsigned short) g_00f8f080[id].bild_offset);
+		shape = d2_GetResourceBankEntry(resource, g_00f8f080[id].bild_offset);
 		s->w = *(short*) (shape + 6);
 		s->f16 = *(short*) (shape + 10);
 		*(int*) ((char*) s + 0x1cc) = -1;

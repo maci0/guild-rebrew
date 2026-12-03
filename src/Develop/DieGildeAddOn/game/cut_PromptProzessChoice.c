@@ -2,7 +2,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
-char* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
@@ -41,8 +42,8 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
     unsigned char rates[7] = {8, 10, 12, 15, 18, 21, 24};
     int available[3];
     int order[7];
-    char* own;
-    char* other;
+    ENTITY_SLOT* own;
+    ENTITY_SLOT* other;
     int dialog;
     int timer;
     int value;
@@ -58,11 +59,11 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
     switch (action[0]) {
     case 0:
         if (*(int*) (participant + 0x10) != action[6]) return;
-        *(float*) (participant + 0x98) = *(int*) (other + 0x24) + *(float*) (other + 0x1c);
+        *(float*) (participant + 0x98) = other->f_24 + other->scale.f32;
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x14bc), *(unsigned short*) own);
+        io_AppendText((char*) (0x14bc), own->entity_index.u16);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -87,7 +88,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x14cb), *(unsigned short*) own, *(unsigned short*) other);
+        io_AppendText((char*) (0x14cb), own->entity_index.u16, other->entity_index.u16);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -110,12 +111,12 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
     case 2:
         if (*(int*) (participant + 0x10) != action[5]) return;
         gm_GenerateShuffledIndices(7, order);
-        value = (gm_CalcPersonWealth(*(unsigned short*) own)
-            + gm_CalcPersonWealth(*(unsigned short*) other)) / 2000;
+        value = (gm_CalcPersonWealth(own->entity_index.u16)
+            + gm_CalcPersonWealth(other->entity_index.u16)) / 2000;
         dialog = d2_LoadForm(0, 0, "cutscenes\\folterwahl");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x14db), *(unsigned short*) own);
+        io_AppendText((char*) (0x14db), own->entity_index.u16);
         for (i = 0; i < 3; i++) {
             choice = order[i];
             buttons[i] = d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x14dc),
@@ -146,7 +147,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\folterwahl");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x14e3), *(unsigned short*) own, *(unsigned short*) other, *(unsigned short*) other);
+        io_AppendText((char*) (0x14e3), own->entity_index.u16, other->entity_index.u16, other->entity_index.u16);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -161,7 +162,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
                     *(int*) (participant + 0x94) = 0;
                 } else if (d2_DialogButtonAction == cut_SECOND_CHOICE) {
                     *(int*) (participant + 0x94) = 1;
-                    cm_RequestCopyEntityData(*(int*) (own + 4), *(int*) (other + 4), 0x23, 1);
+                    cm_RequestCopyEntityData(own->entity_id.s32, other->entity_id.s32, 0x23, 1);
                 }
             }
         }
@@ -172,7 +173,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x1512), *(unsigned short*) own);
+        io_AppendText((char*) (0x1512), own->entity_index.u16);
         d2_DialogButtonAction = -1;
         *(int*) (participant + 0x94) = 0;
         timer = d2_AddWindowValueGauge((cut_WINDOW_WIDTH - 300) / 2 - 8,
@@ -198,7 +199,7 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x1529), *(unsigned short*) own);
+        io_AppendText((char*) (0x1529), own->entity_index.u16);
         io_AppendText((char*) (0x152a));
         io_AppendText((char*) (0x152b));
         d2_DialogButtonAction = -1;
@@ -229,13 +230,13 @@ void __cdecl cut_PromptProzessChoice(char* participant, int* action)
         dialog = d2_LoadForm(0, 0, "cutscenes\\prozess");
         d2_CenterForm(dialog, 3);
         d2_SetForm(dialog, 0);
-        io_AppendText((char*) (0x1532), *(unsigned short*) own);
+        io_AppendText((char*) (0x1532), own->entity_index.u16);
         i = 0;
         text_id = base * 3 + 0x1534;
         do {
             choice = d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x1533), text_id));
             available[i] = choice;
-            if (gm_ValidateProzessCharge(other, i + base)) d2_SetElementEnabled(choice, 0);
+            if (gm_ValidateProzessCharge((char *) other, i + base)) d2_SetElementEnabled(choice, 0);
             i++;
             text_id += 3;
         } while (i < 3);

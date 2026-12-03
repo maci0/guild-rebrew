@@ -37,7 +37,7 @@ unsigned char* __cdecl gm_FindNearestEligibleEntity(unsigned char* self, int kin
 		dx = a[0x13] - b[0x13];
 		dy = a[0x14] - b[0x14];
 		dz = a[0x15] - b[0x15];
-		d = (float) sqrt(dz * dz + dy * dy + dx * dx);
+		d = sqrt(dz * dz + dy * dy + dx * dx);
 		if (d < best) {
 			best = d;
 			r = e;

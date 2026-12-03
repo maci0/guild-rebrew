@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[] = "_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00";
 extern char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[];
 char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[] = "_PA_WERBUNG_EVENT_ZUSAGE_M1_00";
@@ -9,7 +10,7 @@ extern char gm_EntityIdField[];
 
 
 
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_SendCmdMessage(void*, void*, char*, char*);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -19,37 +20,37 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl gm_NotifyHochzeit(char* event)
 {
 	char buf[0x200];
-	void* e1;
-	void* e2;
+	ENTITY_SLOT* e1;
+	ENTITY_SLOT* e2;
 	char* p;
 
-	e1 = gm_LookupEntityRecordById(*(int*) ((char*) event + 0x34));
-	e2 = gm_LookupEntityRecordById(*(int*) ((char*) event + 0x38));
+	e1 = gm_LookupEntityRecordById(*(int*) (event + 0x34));
+	e2 = gm_LookupEntityRecordById(*(int*) (event + 0x38));
 	if (e1 != 0) {
-		if (e2 != 0 && *(char*) ((char*) e1 + 9) != *(char*) ((char*) e2 + 9)) {
-			if (*(char*) ((char*) e1 + 2) == 6 || *(char*) ((char*) e1 + 2) == 7) {
-				io_FormatTextBuffer(buf, 0x11c3, *(unsigned short*) e2);
+		if (e2 != 0 && e1->gender.c != e2->gender.c) {
+			if (e1->entity_state.c == 6 || e1->entity_state.c == 7) {
+				io_FormatTextBuffer(buf, 0x11c3, e2->entity_index.u16);
 				he_SendCmdMessage(e1, event, buf, str_PA_WERBUNG_EVENT_ZUSAGE_M1_00);
 			}
-			if (*(char*) ((char*) e1 + 2) == 6 || *(char*) ((char*) e1 + 2) == 7 ||
-			    *(char*) ((char*) e1 + 2) == 5) {
-				io_FormatTextBuffer(buf, 0x11c4, *(unsigned short*) e1, *(unsigned short*) e2);
+			if (e1->entity_state.c == 6 || e1->entity_state.c == 7 ||
+			    e1->entity_state.c == 5) {
+				io_FormatTextBuffer(buf, 0x11c4, e1->entity_index.u16, e2->entity_index.u16);
 				for (p = gm_EntityIdField; (int) p < (int) (gm_EntityIdField + 0x65400); p += 0x21c) {
-					if ((*(char*) (p - 2) == 6 || *(char*) (p - 2) == 7) &&
-					    *(int*) p != *(int*) ((char*) e1 + 4) &&
-					    *(int*) p != *(int*) ((char*) e2 + 4)) {
+					if ((*(p - 2) == 6 || *(p - 2) == 7) &&
+					    *(int*) p != e1->entity_id.s32 &&
+					    *(int*) p != e2->entity_id.s32) {
 						he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00);
 					}
 				}
 			}
-			if (*(char*) ((char*) e1 + 2) == 6 || *(char*) ((char*) e1 + 2) == 7) {
+			if (e1->entity_state.c == 6 || e1->entity_state.c == 7) {
 				return 1;
 			}
 		}
-		cm_RequestChangeBits(*(int*) ((char*) e1 + 4), 0x1c8, 4, 0, 0x40000);
+		cm_RequestChangeBits(e1->entity_id.s32, 0x1c8, 4, 0, 0x40000);
 	}
 	if (e2 != 0) {
-		cm_RequestChangeBits(*(int*) ((char*) e2 + 4), 0x1c8, 4, 0, 0x40000);
+		cm_RequestChangeBits(e2->entity_id.s32, 0x1c8, 4, 0, 0x40000);
 	}
 	return 0;
 }

@@ -81,7 +81,7 @@ void __cdecl d2_UpdateSelectionPanels(void)
                 g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)d2_VisitedBuilding, 0, 0);
             } else if (d2_InteriorBuilding != 0) {
                 if (sv_SelectedBuilding != 0) {
-                    item = (unsigned short*)gm_QueryEntities(*(int*)(d2_InteriorBuilding + 0x5d),
+                    item = gm_QueryEntities(*(int*)(d2_InteriorBuilding + 0x5d),
                         1, 0, *(unsigned short*)(d2_InteriorBuilding + 0x29));
                     g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, item, 0);
                 } else {

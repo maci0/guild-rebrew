@@ -14,6 +14,8 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 void __cdecl gm_ResolveEntityById(void*, void*, int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, int);
 void __cdecl he_FreeAction(char*);
@@ -21,7 +23,7 @@ int __cdecl gm_GetBuildingTechEffect(char*, int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 double __cdecl gm_CalcAvgEntityFavor(int, int, char*);
 int __cdecl gm_CalcElapsedWorkMinutes(char*, char*, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 int __cdecl gm_CompareGameTime(char*, char*);
@@ -46,10 +48,10 @@ void __cdecl he_RunAbbau(char* self)
 	char* o1;
 	char* o2;
 	char buf[0x100];
-	char* map;
+	ENTITY_SLOT* map;
 	char* entry;
 	char* row;
-	char* q;
+	OBJECT_INSTANCE* q;
 	int i;
 	int n;
 
@@ -86,10 +88,10 @@ void __cdecl he_RunAbbau(char* self)
 				if (((int*) (self + 0x8c))[i] != -1) {
 					n = *(int*) (node + 0x41);
 					if (n != 2)
-						cm_RequestCopyEntityData(*(int*) (map + 4), ((int*) (self + 0x8c))[i], 2 - n, 0);
+						cm_RequestCopyEntityData(map->entity_id.s32, ((int*) (self + 0x8c))[i], 2 - n, 0);
 				}
 			}
-			*(float*) (self + 0xc4) = (float) ((gm_CalcAvgEntityFavor(*(unsigned short*) map, 8, self + 0x8c)
+			*(float*) (self + 0xc4) = ((gm_CalcAvgEntityFavor(map->entity_index.u16, 8, self + 0x8c)
 				- g_662908) * 0.25);
 skip_map:
 			*(unsigned char*) (self + 0xc8) = 0;
@@ -102,10 +104,10 @@ skip_map:
 			return;
 		do {
 			entry = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (self + 0xac)]);
-			prev = (float) *(int*) (self + 0xb0);
+			prev = *(int*) (self + 0xb0);
 			n = gm_CalcElapsedWorkMinutes(self + 0x60, self + 0x52, 0)
 				* (*(int*) (self + 0x18) + *(int*) (self + 0x14) * 2);
-			*(int*) (self + 0xb0) = (int) (prev - n * total);
+			*(int*) (self + 0xb0) = (prev - n * total);
 			while (*(int*) (self + 0xb0) <= 0) {
 				gm_ResolveEntityById(0, &o1, 0, *(int*) (self + 0xbc));
 				q = gm_QueryEntities(*(int*) (o1 + 0x14), 1, 0, *(unsigned short*) (self + 0xac));
@@ -122,12 +124,12 @@ skip_map:
 					return;
 				}
 				n = ((OBJECT_PROTOTYPE *)entry)->value_036;
-				if (n >= *(int*) (q + 0xe))
-					n = *(int*) (q + 0xe);
+				if (n >= q->f_e)
+					n = q->f_e;
 				cm_SendSellObjekt(*(int*) (self + 0xc0), *(int*) (self + 0xbc), *(unsigned short*) (self + 0xac),
 					n, gm_ActiveTownIndex, 0);
 				*(int*) (self + 0xb0) += *(int *)&((OBJECT_PROTOTYPE *)entry)->value_022;
-				*(float*) (self + 0xb4) = (float) *(int*) (self + 0xb0);
+				*(float*) (self + 0xb4) = *(int*) (self + 0xb0);
 			}
 			*(pos14_7f4c00*) (self + 0x60) = *(pos14_7f4c00*) (self + 0x52);
 			gm_AddTime(self + 0x52, 0, 0, 5);

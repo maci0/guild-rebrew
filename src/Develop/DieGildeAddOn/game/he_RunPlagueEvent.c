@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char s_6a5b84[];
 extern char s_6a5b8c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -7,6 +8,7 @@ extern char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
 extern unsigned char g_slot_table[2];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern unsigned char g_entity_base[];
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 unsigned short __cdecl gm_RandomMod(int n);
 float __cdecl gm_RandomFloat01Squared(void);
@@ -27,11 +29,6 @@ void __cdecl he_ResolveAccidentOutcome(char* a1, char* a2, char* a3, char* a4, i
 void __cdecl he_RunPlagueSpread(void* ev);
 void __cdecl he_NotifyPlagueInfection(char* a1, char* a2);
 typedef struct { unsigned char kind; char unknown[0x24c]; } BUILDING_PROT_5522;
-#if defined(REBREW_GOLDDE)
-#define PLAGUE_ENTITY_END 0x8022ac
-#else
-#define PLAGUE_ENTITY_END 0x85a20c
-#endif
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDE 0x00538680 */
 void __cdecl he_RunPlagueEvent(char* ev)
@@ -41,8 +38,8 @@ void __cdecl he_RunPlagueEvent(char* ev)
 	float scores[16];
 	char* ent;
 	char* slot;
-	char* listp;
-	void* rec;
+	BUILDING_RECORD* listp;
+	BUILDING_RECORD* rec;
 	void* found;
 	void* p;
 	int nent;
@@ -102,9 +99,9 @@ void __cdecl he_RunPlagueEvent(char* ev)
 		n = 0x100;
 		do {
 			bit_hi = 0;
-			listp = lpGebaeudeINST + slot_no * 0xa9;
+			listp = (BUILDING_RECORD*) (lpGebaeudeINST + slot_no * 0xa9);
 			rec = listp;
-			sel = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) listp].category;
+			sel = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[listp->type.u8].category;
 			bit_lo = 0;
 			if (sel > 0x1f) {
 				bit_hi = 1 << ((sel - 0x20) & 0x1f);
@@ -112,7 +109,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			else {
 				bit_lo = 1 << (sel & 0x1f);
 			}
-			if (*(unsigned short*) (listp + 0x27) != 0xffff
+			if (listp->slot_index.u16 != 0xffff
 				&& ((bit_lo & 0x807c4110) || (bit_hi & 1))) {
 				break;
 			}
@@ -134,12 +131,12 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			if (p) {
 				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
 				ch_StartMovement(*(unsigned int*) ((char*) p + 4),
-					*(unsigned int*) ((char*) rec + 1), -1, 0, 1, s_6a5b84);
+					rec->entity_id.u32, -1, 0, 1, s_6a5b84);
 				count++;
 			}
 		}
 		gm_AddTime(ev + 0x52, 0, count > 0 ? 5 : 0x14, 0);
-		*(unsigned int*) (ev + 0xcc) = *(unsigned int*) ((char*) rec + 1);
+		*(unsigned int*) (ev + 0xcc) = rec->entity_id.u32;
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 		return;
 	case 2:
@@ -151,16 +148,16 @@ void __cdecl he_RunPlagueEvent(char* ev)
 		}
 		for (i = 0; i < 4; i++) {
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
-			if (p && !gm_IsEntityAtBuilding((char*) p, (char*) rec)) {
+			if (p && !gm_IsEntityAtBuilding(p, (char*) rec)) {
 				*(unsigned int*) (ev + 0x70) = 2;
 				gm_AddTime(ev + 0x52, 0, 5, 0);
 				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 				return;
 			}
 		}
-		if (*(unsigned short*) ((char*) rec + 0x27) != 0xffff) {
+		if (rec->slot_index.u16 != 0xffff) {
 			slot = (char*) g_slot_table
-				+ *(unsigned short*) ((char*) rec + 0x27) * 0x21c;
+				+ rec->slot_index.u16 * 0x21c;
 			found = 0;
 			i = 0;
 			nent = 0;
@@ -184,7 +181,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 				}
 				ent += 0x21c;
 				i++;
-			} while ((int) ent < PLAGUE_ENTITY_END);
+			} while ((int) ent < ((int) g_entity_base + 0x16c));
 			if (nent == 0) {
 				goto after_scan;
 			}
@@ -196,14 +193,14 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			if (!(f > 1.0f)) {
 				f = 1.0f;
 			}
-			count = (int) f;
+			count = f;
 			for (n = 0; n < count; n++) {
 				left = 1;
 				scores[n] = gm_ApplyPlagueInfection((char*) g_slot_table + picks[n] * 0x21c);
 			}
 			p = found;
 			if (found && !gm_RandomMod(8)) {
-				best = gm_ApplyPlagueInfection((char*) found);
+				best = gm_ApplyPlagueInfection(found);
 				left = 1;
 			}
 			if (!gm_RandomMod(0x100)) {
@@ -219,7 +216,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 				}
 			}
 			if (best < g_6640b4) {
-				he_ResolveAccidentOutcome(ev, (char*) found, slot, (char*) rec, 1, best);
+				he_ResolveAccidentOutcome(ev, found, slot, (char*) rec, 1, best);
 			}
 		}
 after_scan:
@@ -239,7 +236,7 @@ after_scan:
 			if (p) {
 				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
 				ch_StartMovement(*(unsigned int*) ((char*) p + 4),
-					*(unsigned int*) ((char*) rec + 1), -1, 0, 1, s_6a5b84);
+					rec->entity_id.u32, -1, 0, 1, s_6a5b84);
 				count++;
 			}
 		}
@@ -254,7 +251,7 @@ after_scan:
 		}
 		for (i = 0; i < 4; i++) {
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
-			if (p && !gm_IsEntityAtBuilding((char*) p, (char*) rec)) {
+			if (p && !gm_IsEntityAtBuilding(p, (char*) rec)) {
 				*(unsigned int*) (ev + 0x70) = 3;
 				gm_AddTime(ev + 0x52, 0, 5, 0);
 				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);

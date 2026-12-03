@@ -108,8 +108,8 @@ void __cdecl d3_UpdateRain(Rain415710* self, float dt)
 	u[0] = (m[8] + m[0]) * 0.0f - m[4] * 0.75f;
 	u[1] = (m[9] + m[1]) * 0.0f - m[5] * 0.75f;
 	u[2] = (m[10] + m[2]) * 0.0f - m[6] * 0.75f;
-	hw = (float) ((d3_ViewportRight - g_1042570) >> 1);
-	hh = (float) ((d3_ViewportBottom - g_1042574) >> 1);
+	hw = ((d3_ViewportRight - g_1042570) >> 1);
+	hh = ((d3_ViewportBottom - g_1042574) >> 1);
 	half = (hw > hh) ? hw : hh;
 	cx = (float) g_1042570 + hw;
 	cy = (float) g_1042574 + hh;

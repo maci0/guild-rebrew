@@ -29,6 +29,7 @@ extern int d2_DialogButtonAction;
 extern unsigned char gm_ActiveTownIndex;
 extern int d2_CurrentElementId;
 extern double dbl_0_01;
+extern char gm_EntityIdField[];
 
 void __cdecl ResetDisplayCounters(void);
 int __cdecl CountDisplayCounters(void);
@@ -217,25 +218,25 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 				v3 = ownRows[v30].val;
 				if (v2 != v3) {
 					v4 = ownRows[v30].x14;
-					factor = (float) (*(int*)(a0 + 0x6d) * 0.01);
-					value = (float) gm_TradeUnitsToAmount(v4, v3);
+					factor = (*(int*)(a0 + 0x6d) * 0.01);
+					value = gm_TradeUnitsToAmount(v4, v3);
 					if (gm_LocalPlayerSlot != *(unsigned short*)(a0 + 0x27)) {
 						fee = value * factor;
 						v17 = gm_TradeUnitsToAmount(1, v3);
-						if (!((float) v17 < fee)) fee = (float) gm_TradeUnitsToAmount(1, v3);
+						if (!((float) v17 < fee)) fee = gm_TradeUnitsToAmount(1, v3);
 					} else fee = 0.0f;
 					v17 = gm_TradeUnitsToAmount(globRows[v16].x18, v2);
 					if ((float) v17 < value) {
 						io_FormatTextBuffer(buf, 0x18fd, v2 * 2 + 0x9a8);
 						d2_SetMouseTooltip(buf);
 					} else {
-						v28 = (int) value;
+						v28 = value;
 						v17 = gm_TradeUnitsToAmount(v4, v3);
 						cm_SendLogAction(g_6aac7c);
-						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), v2, v28, gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), -1, v3, (int) (v17 - fee), gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), v2, v28, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), -1, v3, (v17 - fee), gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(-1, *(int*)(a0 + 1), v3, v17, gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v2, (int) (v17 + fee), gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v2, (v17 + fee), gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(g_6aac7c);
 						while (!cm_GetCommandStatus(v5)) main_RunFrameLoop(0, 0x677c7);
 						d2_PopulateInventoryGrid(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4e18), globRows, dialogId, 4, 1);
@@ -257,20 +258,20 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 				if (v3 != v2) {
 					v4 = globRows[v30].x14;
 					v1 = ownRows[v16].x18 < v4 ? ownRows[v16].x18 : v4;
-					value = (float) gm_TradeUnitsToAmount(v1, v2);
+					value = gm_TradeUnitsToAmount(v1, v2);
 					if (gm_LocalPlayerSlot != *(unsigned short*)(a0 + 0x27)) {
-						fee = (float) (*(int*)(a0 + 0x6d) * 0.01 * value);
+						fee = (*(int*)(a0 + 0x6d) * 0.01 * value);
 						v17 = gm_TradeUnitsToAmount(1, v3);
-						if (!((float) v17 < fee)) fee = (float) gm_TradeUnitsToAmount(1, v3);
+						if (!((float) v17 < fee)) fee = gm_TradeUnitsToAmount(1, v3);
 					} else fee = 0.0f;
 					v17 = gm_TradeUnitsToAmount(globRows[v30].x18, v3);
 					if (!((float) v17 < value)) {
 						gm_TradeUnitsToAmount(v1, v3);
 						cm_SendLogAction(g_6aac7c);
-						v28 = (int) value;
-						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), v3, v28, gm_ActiveTownIndex, 0);
-						v17 = (int) (value - fee);
-						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), -1, v2, v17, gm_ActiveTownIndex, 0);
+						v28 = value;
+						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), v3, v28, gm_ActiveTownIndex, 0);
+						v17 = (value - fee);
+						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), -1, v2, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(-1, *(int*)(a0 + 1), v2, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v3, v28, gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(g_6aac7c);

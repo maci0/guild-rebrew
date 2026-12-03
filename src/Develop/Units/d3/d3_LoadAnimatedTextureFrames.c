@@ -43,7 +43,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style,
 		if (n == 0 || (style & 0x40000) != 0) {
 			outStyle = style | 0x40000;
 			t->id = *(int*) 0xfb91a0;
-			t->byte71 = (unsigned char) n;
+			t->byte71 = n;
 			buf1[i + 1] = 0;
 			p = (char*) d3_ResolveTexturePath(buf0);
 			if (p != 0) {
@@ -54,13 +54,13 @@ void __cdecl d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style,
 				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
 				if (vfs_FileExists((int) name) != 0) {
 					sprintf(name, "%s%i", buf1, n + 1);
-					d3_LoadTexture(name, outStyle, (unsigned char) flags, (unsigned char) flags2);
+					d3_LoadTexture(name, outStyle, flags, flags2);
 				} else {
 					e = d3_TextureBank;
 					for (k = 0; k < d3_TextureBankCount; k++, e++) {
 						if (e->level > 0 && e->id == *(int*) 0xfb91a0) {
 							if (strstr(e->name, buf1) != 0) {
-								e->byte70 = (unsigned char) (n + 1);
+								e->byte70 = (n + 1);
 							}
 						}
 					}
@@ -156,7 +156,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, uns
 			out = c;
 			out.fl |= 4;
 			t->color48 = g_10405c0;
-			t->field5d = (unsigned char) n;
+			t->field5d = n;
 			buf1[i + 1] = 0;
 			p = (char*) d3_ResolveTexturePath(buf0);
 			if (p != 0) {
@@ -175,7 +175,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, uns
 						if (e->refs > 0
 						    && e->color48 == g_10405c0) {
 							if (strstr((char*) e, buf1) != 0) {
-								e->field5c = (unsigned char) (n + 1);
+								e->field5c = (n + 1);
 							}
 						}
 						k++;

@@ -99,7 +99,7 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 			if (*(char*) (ADDR_68822A + idx) != 0) {
 				sprintf(g_772a10, (char*) ADDR_68A448, (char*) (ADDR_688128 + idx));
 				p = tp_msx_CurrentTrack;
-				*(short*) (ADDR_688228 + idx) = (short) (*(short*) (ADDR_688228 + idx) - 0x1e);
+				*(short*) (ADDR_688228 + idx) = (*(short*) (ADDR_688228 + idx) - 0x1e);
 				*(char*) (ADDR_68822A + idx) = 0;
 				if (p != 0) {
 					msx_StopTrack((int) p, 1);
@@ -137,7 +137,7 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 		strcpy(g_772d58, (char*) p);
 		tp_msx_CurrentTrack = 0;
 		g_689d20 = now;
-		g_772e60 = (int) ((flt_1_0 - g_6819b0) * g_664ea4);
+		g_772e60 = ((flt_1_0 - g_6819b0) * g_664ea4);
 		sprintf(g_772a10, (char*) ADDR_68A3CC, now, g_772e60);
 		return;
 	}

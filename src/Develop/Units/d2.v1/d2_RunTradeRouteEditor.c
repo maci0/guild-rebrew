@@ -60,7 +60,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	*(int *) (town + 0x10) = 0x400;
 	*(int *) (town + 0x1c) = 0;
 	*(int *) (town + 0x18) = 0x40000001;
-	*(int *) (town + 0x14) = (int) 0xb07d7fb0;
+	*(int *) (town + 0x14) = 0xb07d7fb0;
 	*(int *) (town + 0x4) = 0x10;
 	*(int *) (town + 0x58) = 0x723;
 	strcpy(town + 0x5c, *(char **) 0x14b5e84);
@@ -74,7 +74,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	head = d2_ActiveRouteListHead;
 	if (head == 0) {
 		changed = 1; cm_BeginPacketFieldDelta(obj, *(int *) (obj + 2));
-		cm_AppendCommandSyncField(1, 1, (int) (obj - cm_PacketDeltaBase) + 0x33, &changed);
+		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 		head = (int) rt_AllocRoutePoint(0);
 		d2_ActiveRouteListHead = head;
@@ -92,7 +92,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	d2_LayoutCenteredButtonRow(d2_CurrentWindowId, 5, forms, 3,
 		*(int *) 0x14b5e90, *(int *) 0x14b5e94, *(int *) 0x14b5e98);
 	form0 = forms[0]; form1 = forms[1]; form2 = forms[2];
-	while (main_RunFrameLoop((void *) 0x4bfe00, 0x657c7) != 0) {
+	while (main_RunFrameLoop((void *) d2_RunTradeRouteEditor, 0x657c7) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -108,7 +108,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 					}
 				}
 			} else if (d2_CurrentElementId == form1 && g_772904 != 0) {
-				p = (char *) rt_AllocRoutePoint((void *) d2_ActiveRouteListHead);
+				p = rt_AllocRoutePoint((void *) d2_ActiveRouteListHead);
 				*(int *) (p + 4) = *(int *) (g_772904 + 1);
 				*(int *) p = *(int *) (obj + 2);
 				d2_AddRoutePointMarker(town, obj, (void *) d2_ActiveRouteListHead, p);
@@ -153,7 +153,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	} else {
 		changed = 0; cm_SendClearObjektResources((int) obj);
 		cm_BeginPacketFieldDelta(obj, *(int *) (obj + 2));
-		cm_AppendCommandSyncField(1, 1, (int) (obj - cm_PacketDeltaBase) + 0x33, &changed);
+		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 	}
 	d2_DestroyMapDialog(town);

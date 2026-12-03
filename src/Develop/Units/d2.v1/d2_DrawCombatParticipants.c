@@ -72,8 +72,8 @@ void __cdecl d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		y = originY + (i / 6) * 100;
 		d2_AddElementToWindow(x - 0x10, y, 0x5da, d2_CurrentWindowId);
 		d2_AddElementToWindow(x - 4, y, *(int*) (rec + 0x18c), d2_CurrentWindowId);
-		f = (float) gm_GetScaledEntitySkill(rec, 3);
-		d2_DrawSegmentedBar(x, y + 0x3c, (int) f, 0x4eb);
+		f = gm_GetScaledEntitySkill(rec, 3);
+		d2_DrawSegmentedBar(x, y + 0x3c, f, 0x4eb);
 		h = d2_ShowTxt(x - 0x24, y - 0x11, str_empty, d2_CurrentWindowId);
 		((D2_CONTROL_TL*) (d2_Controls))[h].width = 0x78;
 		((D2_CONTROL_TL*) (d2_Controls))[h].value_06c = 1;
@@ -86,8 +86,8 @@ void __cdecl d2_DrawCombatParticipants(char* ids, int originX, int originY)
 			v = d2_AddElementToWindow(x + 0x28, y + 0xf, *p + 0xdf, d2_CurrentWindowId);
 			d2_SetElementScale(v, -2);
 		}
-		if (*(char*) (rec + 8) == 0) {
-			v = (int) -(*(float*) (rec + 0x1c));
+		if (rec[8] == 0) {
+			v = -(*(float*) (rec + 0x1c));
 			if (*(int*) (rec + 0x24) == (float) v - 20.0) {
 				d2_AddElementToWindow(x, y + 6, 0x3b, d2_CurrentWindowId);
 			} else {

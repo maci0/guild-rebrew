@@ -96,7 +96,7 @@ void __cdecl d2_OpenBlutracheDialog(char* e)
 				}
 				if (n != 0) {
 					memset(&m, 0, sizeof(m));
-					m.b4 = (char) 0xa1;
+					m.b4 = 0xa1;
 					m.b36 = 1;
 					m.f8 = ((House*)gm_EntitySlotTable)[gm_LocalPlayerSlot].f4;
 					m.fc = *(int*) (e + 1);

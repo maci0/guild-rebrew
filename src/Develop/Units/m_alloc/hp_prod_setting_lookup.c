@@ -62,7 +62,7 @@ int __cdecl hp_PickWeightedProdItem(char* p)
 	if (o == 0) {
 		return 0;
 	}
-	thr = (int) (gm_NextLCGFloat(o) * flt_100_0);
+	thr = (gm_NextLCGFloat(o) * flt_100_0);
 	k = 0;
 	res = 0;
 	sum = 0;

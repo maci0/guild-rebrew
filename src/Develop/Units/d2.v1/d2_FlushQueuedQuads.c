@@ -76,7 +76,7 @@ int __cdecl d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 	Sample s;
 
 	start = idx;
-	if (((Device*) tp_d2_QuadVertexBuffer)->vtbl->Lock((Device*) tp_d2_QuadVertexBuffer, 0, d2_QueuedQuadCount * 0x18 - idx * 0x18, &idx, 0x2000) < 0) {
+	if ((tp_d2_QuadVertexBuffer)->vtbl->Lock(tp_d2_QuadVertexBuffer, 0, d2_QueuedQuadCount * 0x18 - idx * 0x18, &idx, 0x2000) < 0) {
 		return 0;
 	}
 	data = (BankData*) idx;
@@ -87,7 +87,7 @@ int __cdecl d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 		rec++;
 		data++;
 	}
-	((Device*) tp_d2_QuadVertexBuffer)->vtbl->Unlock((Device*) tp_d2_QuadVertexBuffer);
+	(tp_d2_QuadVertexBuffer)->vtbl->Unlock(tp_d2_QuadVertexBuffer);
 	d2_BindQuadVertexBuffer();
 	g_6b5de0->vtbl->SetRenderState(g_6b5de0, 7, 0);
 	g_6b5de0->vtbl->SetRenderState(g_6b5de0, 0x88, 0);

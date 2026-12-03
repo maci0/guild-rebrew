@@ -24,10 +24,8 @@ extern pos14_7f4c00 gm_GameTime;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x53a520: addresses read from its body (D18) */
 #define ADDR_6A5C7C 0x64feec
-#define ADDR_7F4C00 0x79cca0
 #else
 #define ADDR_6A5C7C 0x6a5c7c
-#define ADDR_7F4C00 0x7f4c00
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDE 0x0053a520 */
@@ -97,7 +95,7 @@ void __cdecl he_RunUmlandPatrol(char* obj)
 	case 2:
 		stamp = *(pos14_7f4c00*) (obj + 0x44);
 		gm_AddTime(&stamp, 0x18, 0, 0);
-		if (gm_CompareGameTime((pos14_7f4c00*) ADDR_7F4C00, &stamp) > 0) {
+		if (gm_CompareGameTime(&gm_GameTime, &stamp) > 0) {
 			gm_AddTime(time, 0, 2, 0);
 			*(int*) (obj + 0x84) = cm_SendSetHE(5, obj);
 			return;

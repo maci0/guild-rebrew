@@ -94,7 +94,7 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 			*v6 = width;
 			dst = m_alloc(width * width, (char*) FLOOR_PATCH_VALUE(0x67a940, 0x625520));
 			v6[4] = (int) dst;
-			vfs_LoadBmpBuffer(path, (unsigned char*) dst, 0, 5);
+			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		} else {
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
 		}
@@ -114,7 +114,7 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 				dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a764, 0x625344));
 				v6[6] = (int) dst;
-				vfs_LoadBmpBuffer(path, (unsigned char*) dst, 0, 5);
+				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			} else {
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
 			}
@@ -135,7 +135,7 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 			dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a87c, 0x62545c));
 			v6[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, (unsigned char*) dst, 0, 5);
+			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		} else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
 		}

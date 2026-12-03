@@ -3,10 +3,11 @@
 
 int __cdecl m_FreeTracked(int);
 
+extern int g_100ef80;
 void __cdecl d2_FreeSpriteRemapLut(void)
 {
 	int h;
-	if (*(int*) 0xf8a630 != 0) {
+	if (g_100ef80 != 0) {
 		return;
 	}
 	h = *(int*) 0x6f0460;

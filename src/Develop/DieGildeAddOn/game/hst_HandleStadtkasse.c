@@ -85,7 +85,7 @@ int __cdecl hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* to
 		hst_SplitFormatPrefix(token_text, buf, &n, &p);
 		n = atoi(token_text + n);
 		io_FormatTextBuffer((void*) text_out, (int) buf,
-		    gm_AmountToUnits((int) (((float) n * 0.01f) * (float) v),
+		    gm_AmountToUnits((((float) n * 0.01f) * (float) v),
 		    gm_ActiveTownIndex),
 		    gm_ActiveTownIndex);
 	}

@@ -116,10 +116,10 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     rec[5] = 0;
     if (g_1040600 != 0) {
         if (map != 0 && *(unsigned char*) &rec[0x26] == 0) {
-            rec[0x18] = (int) ((minx - *(float*) (map + 0x50)) / *(float*) (map + 0x60));
-            rec[0x19] = (int) ((maxx - *(float*) (map + 0x50)) / *(float*) (map + 0x60) + 1.0);
-            rec[0x1a] = (int) ((maxz - *(float*) (map + 0x58)) / *(float*) (map + 0x78));
-            rec[0x1b] = (int) ((minz - *(float*) (map + 0x58)) / *(float*) (map + 0x78) + 1.0);
+            rec[0x18] = ((minx - *(float*) (map + 0x50)) / *(float*) (map + 0x60));
+            rec[0x19] = ((maxx - *(float*) (map + 0x50)) / *(float*) (map + 0x60) + 1.0);
+            rec[0x1a] = ((maxz - *(float*) (map + 0x58)) / *(float*) (map + 0x78));
+            rec[0x1b] = ((minz - *(float*) (map + 0x58)) / *(float*) (map + 0x78) + 1.0);
             w = *(int*) map;
             if (rec[0x18] < w && rec[0x19] > 0 && rec[0x1a] < w && rec[0x1b] > 0) {
                 top = 0;
@@ -160,10 +160,10 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
                 maxz = (float) rec[0x1b] * *(float*) (map + 0x78) + *(float*) (map + 0x58);
             }
         } else if (d3_InteriorSupermap != 0 && *(unsigned char*) &rec[0x26] == 0) {
-            rec[0x18] = (int) ((minx - d3_InteriorSupermap[0]) / d3_InteriorSupermap[4]);
-            rec[0x19] = (int) ((maxx - d3_InteriorSupermap[0]) / d3_InteriorSupermap[4] + 1.0);
-            rec[0x1a] = (int) ((maxz - d3_InteriorSupermap[2]) / d3_InteriorSupermap[6]);
-            rec[0x1b] = (int) ((minz - d3_InteriorSupermap[2]) / d3_InteriorSupermap[6] + 1.0);
+            rec[0x18] = ((minx - d3_InteriorSupermap[0]) / d3_InteriorSupermap[4]);
+            rec[0x19] = ((maxx - d3_InteriorSupermap[0]) / d3_InteriorSupermap[4] + 1.0);
+            rec[0x1a] = ((maxz - d3_InteriorSupermap[2]) / d3_InteriorSupermap[6]);
+            rec[0x1b] = ((minz - d3_InteriorSupermap[2]) / d3_InteriorSupermap[6] + 1.0);
             if (rec[0x18] < *(int*) &d3_InteriorSupermap[8] && rec[0x19] > 0
                 && rec[0x1a] < *(int*) &d3_InteriorSupermap[8] && rec[0x1b] > 0) {
                 rec[4] = *(int*) &d3_InteriorSupermap[10];
@@ -188,7 +188,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     *(float*) &rec[0x16] = maxz;
     if (*(unsigned char*) &rec[0x26] != 0)
         return;
-    size = (float) *(unsigned int*) (tex + 0x64);
+    size = *(unsigned int*) (tex + 0x64);
     point[0] = 0.0f;
     point[1] = height;
     point[2] = 0.0f;
@@ -213,7 +213,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     fcn_005eb970(m, m, t);
     fcn_005ec4b3(t, -1.5707964f);
     fcn_005eb970(m, m, t);
-    vp[2] = (int) size;
+    vp[2] = size;
     vp[3] = vp[2];
     *(float*) &vp[4] = 0.0f;
     *(float*) &vp[5] = 1.0f;

@@ -1,8 +1,7 @@
+extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLDDE)
-#define LAW_TARGET_SLOT_END (0x802140)
 #define LAW_TARGET_NAME_FORMAT (0x653824)
 #else
-#define LAW_TARGET_SLOT_END (0x85a0a0)
 #define LAW_TARGET_NAME_FORMAT (0x6a9680)
 #endif
 
@@ -146,7 +145,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 		slots[n].id = u2;
 		n++;
 	}
-	ent = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[*(unsigned char*) rec];
+	ent = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[*rec];
 	type = ent->category;
 	if (type == 1 || type == 2) {
 		h = (D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable;
@@ -159,7 +158,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 				n++;
 			}
 			h++;
-		} while ((int) h < LAW_TARGET_SLOT_END);
+		} while ((int) h < (int) g_entity_base);
 	}
 	if ((type > 3 && type < 10) || (type > 10 && type < 15) || type == 16
 	    || (type > 17 && type < 23)) {
@@ -173,7 +172,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 				n++;
 			}
 			h++;
-		} while ((int) h < LAW_TARGET_SLOT_END);
+		} while ((int) h < (int) g_entity_base);
 	}
 	dlg = (int) d2_LoadForm(0, 0, "Gesetze\\Auswahl2");
 	d2_SetOverlayAnimation(0, 0);
@@ -201,7 +200,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 					s = &slots[i];
 					shown = 1;
 					if (a2 != 0 && *(int*) (a2 + 4) != 0) {
-						shown = gm_MatchesTargetFilter(gm_LocalPlayerSlot, (unsigned short) s->id,
+						shown = gm_MatchesTargetFilter(gm_LocalPlayerSlot, s->id,
 						                     a2, (int) rec);
 						if ((*(int*) a2 | shown) == 0) {
 							continue;
@@ -216,7 +215,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 							d2_AddToRadioGroup(holder, btn);
 						}
 					}
-					progress = (int) gm_CalcEntityFavor(gm_LocalPlayerSlot,
+					progress = gm_CalcEntityFavor(gm_LocalPlayerSlot,
 					                              (unsigned short) s->id, 1);
 					s->label = d2_AddElementToWindow(0x98, y + 1,
 					                        ((D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable)[s->id].f18c,

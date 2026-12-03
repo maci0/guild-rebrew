@@ -36,8 +36,8 @@ int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 		entity = gm_AllocClientSpieler(kind,
 			*(int*) (c + 0x14), *(int*) (c + 0x18),
 			*(unsigned short*) (c + 0x1c), 0,
-			(unsigned char) *(char*) (c + 0x1e), 0,
-			(unsigned char) *(char*) (c + 0x23));
+			(unsigned char) c[0x1e], 0,
+			(unsigned char) c[0x23]);
 	}
 	entity = entity & 0xffff;
 	if (entity == 0xffff)
@@ -45,7 +45,7 @@ int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 	off = entity * 0x21c;
 	cm_LastEntityId = *(int*) (gm_EntitySlotTable + off + 4);
 	strncpy(gm_EntitySlotTable + off + 0x30, (char*) cmd + 0x25, 0x10);
-	entry = gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + off));
+	entry = gm_GetEntityTableEntry((gm_EntitySlotTable + off));
 	if (entry != 0) {
 		*(unsigned short*) entry = *(unsigned short*) (gm_EntitySlotTable + off + 0x50);
 		strncpy((char*) entry + 2, (char*) cmd + 0x35, 0x10);

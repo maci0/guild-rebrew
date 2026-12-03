@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <string.h>
+extern char vfs_ItemPool[4];
+extern void* vfs_RootDir;
 
 typedef struct VFS_FILE {
 	char* name;
@@ -38,8 +40,8 @@ void* __cdecl m_alloc(unsigned int, const char*);
 void __cdecl m_FreeTracked(void*);
 int __cdecl vfs_CompareNames(const char*, const char*);
 /* Native Gold directory-tree, pool and helper entry views. */
-#define g_vfs_root (*(VFS_DIR **)0x6333fc)
-#define g_vfs_item_pool ((char *)0x633400)
+#define g_vfs_root (*(VFS_DIR **) &vfs_RootDir)
+#define g_vfs_item_pool vfs_ItemPool
 #define g_file_extension_names ((const char *)0x5eba40)
 #define vfs_FindFile ((VFS_FILE *(__cdecl *)(const char *, VFS_DIR *, VFS_DIR **, char))0x42ee60)
 #define vfs_GetDirPath ((char *(__cdecl *)(VFS_DIR *, VFS_DIR *, char *))0x42fbf0)
@@ -89,7 +91,7 @@ void __cdecl vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, 
 				for (i = 0; i < dir->count; i++) {
 					len += strlen(dir->files[i].name) + 1;
 				}
-				mem = (VFS_FILE*) m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
+				mem = m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
 				dst = (char*) mem;
 				names = (char*) (mem + dir->count + 1);
 				for (i = 0; i < dir->count; i++) {
@@ -109,7 +111,7 @@ void __cdecl vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, 
 				f = (VFS_FILE*) ((char*) mem + off);
 			} else {
 				dir->count = 0;
-				dir->files = (VFS_FILE*) m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
+				dir->files = m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
 				names = (char*) (dir->files + 1);
 				f = dir->files;
 			}

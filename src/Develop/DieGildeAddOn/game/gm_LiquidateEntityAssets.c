@@ -1,4 +1,6 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 char* __cdecl strcat(char*, const char*);
@@ -44,7 +46,7 @@ unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 unsigned char* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_CalculateGebaeudeValue(int, int);
 int __cdecl gm_SumTreasury(unsigned short*);
-int __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -63,7 +65,7 @@ float __cdecl gm_RandomQuadratic(void);
 
 /* ADDRESS: GOLDTL 0x00509fc0 */
 /* ADDRESS: GOLDDE 0x004f5040 */
-void __cdecl gm_LiquidateEntityAssets(unsigned short* subjectRecord, char* reportText, int resetAttributes)
+void __cdecl gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
 {
 	char buf[0x800];
 	Packet pkt;
@@ -86,13 +88,13 @@ void __cdecl gm_LiquidateEntityAssets(unsigned short* subjectRecord, char* repor
 	char* sp;
 	char* q;
 
-	stop = *(unsigned char**) (subjectRecord + 0xb8);
+	stop = subjectRecord->current_building.up;
 	prev = 0;
 	n = 0;
 	count = 0;
 	best = 0;
 	sp = gm_CityEntity;
-	p = gm_StartFilteredEntitySearch(1, 3, *subjectRecord);
+	p = gm_StartFilteredEntitySearch(1, 3, subjectRecord->entity_index.u16);
 	while (p != 0) {
 		mask = 0;
 		bit = 0;
@@ -106,7 +108,7 @@ void __cdecl gm_LiquidateEntityAssets(unsigned short* subjectRecord, char* repor
 		send = 0;
 		cur = 0;
 		if ((g_666028 & mask) != 0 || (g_66602c & bit) != 0) {
-			score = gm_CalculateGebaeudeValue((int) p, (int) (char) p[0x5c]);
+			score = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
 			if (score > best) {
 				if (prev != 0) {
 					list[n] = prev;
@@ -133,16 +135,16 @@ void __cdecl gm_LiquidateEntityAssets(unsigned short* subjectRecord, char* repor
 			pkt.x8 = *(int*) (sp + 4);
 			pkt.xc = -1;
 			pkt.x36 = 2;
-			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (int) (char) cur[0x5c]);
+			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
 			cm_SendCopyEntityData(&pkt);
-			q = (char*) gm_EntityIdField;
+			q = gm_EntityIdField;
 			do {
-				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (subjectRecord + 2)) {
+				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != subjectRecord->entity_id.s32) {
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 0x31;
 					pkt.x8 = *(int*) (sp + 4);
 					pkt.xc = *(int*) (cur + 1);
-					pkt.name = *(pos14_7f4c00*) &gm_GameTime;
+					pkt.name = *&gm_GameTime;
 					pkt.x36 = 1;
 					pkt.x58 = *(int*) q;
 					cm_SendCopyEntityData(&pkt);
@@ -153,14 +155,14 @@ void __cdecl gm_LiquidateEntityAssets(unsigned short* subjectRecord, char* repor
 		}
 		p = gm_FindNextFilteredEntity();
 	}
-	r = gm_SumTreasury(subjectRecord);
+	r = gm_SumTreasury((unsigned short *) subjectRecord);
 	cm_RequestMoveCredits(*(int*) (sp + 4), -1, gm_ActiveTownIndex, r);
-	p = (unsigned char*) gm_QueryEntities(*(int*) (subjectRecord + 0xbc), 1, 5);
+	p = (unsigned char*) gm_QueryEntities(subjectRecord->linked_list_head, 1, 5);
 	while (p != 0) {
-		cm_SendRemoveLinkedObject(*(int*) (subjectRecord + 2), -1, *(int*) (p + 2));
+		cm_SendRemoveLinkedObject(subjectRecord->entity_id.s32, -1, *(int*) (p + 2));
 		p = gm_NextEntityQueryMatch();
 	}
-	cm_RequestMoveCredits(*(int*) (subjectRecord + 2), -1, gm_ActiveTownIndex, gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex));
+	cm_RequestMoveCredits(subjectRecord->entity_id.s32, -1, gm_ActiveTownIndex, gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex));
 	if (resetAttributes != 0) {
 		i = 100;
 		ui_f08 = 0x10;
@@ -175,43 +177,43 @@ void __cdecl gm_LiquidateEntityAssets(unsigned short* subjectRecord, char* repor
 		ui_f0c = -1;
 		ui_f30 = 0;
 		ui_f30 = 0;
-		ui_pos = (unsigned char) i;
-		cm_BeginPacketFieldDelta((char*) subjectRecord, *(int*) (subjectRecord + 2));
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) ((int) subjectRecord + (8 - cm_PacketDeltaBase)), (char*) &ui_pos);
-		cm_AppendPacketFieldDelta(2, 1, (unsigned short) ((int) subjectRecord + (10 - cm_PacketDeltaBase)), (char*) &ui_f08);
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x194 - cm_PacketDeltaBase)), (char*) &ui_f14);
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x198 - cm_PacketDeltaBase)), (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x19c - cm_PacketDeltaBase)), (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x1a0 - cm_PacketDeltaBase)), (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x1a4 - cm_PacketDeltaBase)), (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x1a8 - cm_PacketDeltaBase)), (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) ((int) subjectRecord + (0x1b0 - cm_PacketDeltaBase)), (char*) &ui_b0b);
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) ((int) subjectRecord + (0x1b1 - cm_PacketDeltaBase)), (char*) &ui_b0a);
-		cm_RequestChangeBits(*(int*) (subjectRecord + 2), 0x1c8, 4, 0x800000, 0);
+		ui_pos = i;
+		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (8 - cm_PacketDeltaBase)), (char*) &ui_pos);
+		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (10 - cm_PacketDeltaBase)), (char*) &ui_f08);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x194 - cm_PacketDeltaBase)), (char*) &ui_f14);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x198 - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x19c - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a0 - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a4 - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a8 - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b0 - cm_PacketDeltaBase)), (char*) &ui_b0b);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b1 - cm_PacketDeltaBase)), (char*) &ui_b0a);
+		cm_RequestChangeBits(subjectRecord->entity_id.s32, 0x1c8, 4, 0x800000, 0);
 		cm_RequestChangeAttribute();
-		cm_BeginPacketFieldDelta((char*) subjectRecord, *(int*) (subjectRecord + 2));
+		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
 		for (i = 0; i < 8; i++) {
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((i * 4 + 0x5c - cm_PacketDeltaBase) + (int) subjectRecord), (char*) &ui_f0c);
+			cm_AppendPacketFieldDelta(4, 1, ((i * 4 + 0x5c - cm_PacketDeltaBase) + (int) subjectRecord), (char*) &ui_f0c);
 		}
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x24 - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x24 - cm_PacketDeltaBase)), (char*) &ui_f30);
 		ui_f0c = 0;
-		cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) subjectRecord + (0x2c - cm_PacketDeltaBase)), (char*) &ui_f0c);
-		cm_AppendPacketFieldDelta(2, 1, (unsigned short) ((int) subjectRecord + (0x28 - cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x2c - cm_PacketDeltaBase)), (char*) &ui_f0c);
+		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (0x28 - cm_PacketDeltaBase)), (char*) &ui_f30);
 		cm_RequestChangeAttribute();
-		cm_RequestChangeFloat(*(int*) (subjectRecord + 2), 0x7c, -*(float*) (subjectRecord + 0x3e));
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x7c, -subjectRecord->f_7c.f32);
 		h = gm_RandomQuadratic();
-		cm_RequestChangeFloat(*(int*) (subjectRecord + 2), 0x14, (float) h * 7.0f + 30.0f - *(float*) (subjectRecord + 10));
-		cm_RequestChangeFloat(*(int*) (subjectRecord + 2), 0x1c, 1000.0f - *(float*) (subjectRecord + 0xe));
-		cm_RequestChangeFloat(*(int*) (subjectRecord + 2), 0x18, 1000.0f - *(float*) (subjectRecord + 0xc));
-		cm_RequestChangeFloat(*(int*) (subjectRecord + 2), 0x20, 12.0f - *(float*) (subjectRecord + 0x10));
-		cm_BeginPacketFieldDelta((char*) subjectRecord, *(int*) (subjectRecord + 2));
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x14, h * 7.0f + 30.0f - subjectRecord->pos_y);
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x1c, 1000.0f - subjectRecord->scale.f32);
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x18, 1000.0f - subjectRecord->pos_z.f32);
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x20, 12.0f - subjectRecord->rotation.f32);
+		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
 		for (i = 0; i < 5; i++) {
 			ui_b34 = 0;
 			cm_AppendCommandSyncField(1, 1, (i - cm_PacketDeltaBase) + 0x80 + (int) subjectRecord, (char*) &ui_b34);
 		}
 		r = cm_SendSetAttribute();
 	}
-	io_FormatTextBuffer(reportText, 0x1c4f, *subjectRecord, gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex));
+	io_FormatTextBuffer(reportText, 0x1c4f, subjectRecord->entity_index.u16, gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex));
 	if (prev != 0) {
 		io_FormatTextBuffer(buf, s_6999a8, prev);
 		strcat(reportText, buf);

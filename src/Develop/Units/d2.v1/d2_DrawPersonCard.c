@@ -64,7 +64,7 @@ int __cdecl d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
 			                  0x40, 0, 100, 0x75, 0x442, d2_CurrentWindowId);
 			row[2] = v6;
 			if (*(unsigned char*) (row[0] + 2) != 7) {
-				d2_SetElementValue(row[2], 0, 100, (int)gm_CalcEntityFavor(*(unsigned short*) &gm_LocalPlayerSlot,
+				d2_SetElementValue(row[2], 0, 100, (int)gm_CalcEntityFavor(*&gm_LocalPlayerSlot,
 				             *(unsigned short*) row[0], 1));
 			} else {
 				d2_SetElementValue(v6, 0, 100, 0, 1);

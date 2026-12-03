@@ -16,7 +16,7 @@ float __cdecl cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 	case 0:
 		{
 			float f;
-			if (*(char*) ((char*) obj + 0x1c4) == 0) {
+			if (*((char*) obj + 0x1c4) == 0) {
 				f = 1.0f;
 			} else {
 				f = 0.5f;
@@ -30,9 +30,9 @@ float __cdecl cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 	case 1:
 		{
 			float f;
-			if (*(char*) ((char*) obj + 0x1c4) == 1) {
+			if (*((char*) obj + 0x1c4) == 1) {
 				f = 1.0f;
-			} else if (*(char*) ((char*) obj + 0x1c4) == 0) {
+			} else if (*((char*) obj + 0x1c4) == 0) {
 				f = 0.4f;
 			} else {
 				f = 0.5f;
@@ -44,13 +44,13 @@ float __cdecl cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 			return f / gm_CalcCombatStrength(obj);
 		}
 	case 2:
-		if (*(char*) ((char*) obj + 0x1c4) != 2) {
+		if (*((char*) obj + 0x1c4) != 2) {
 			return 0.5f;
 		}
 		r = 1.0f; break;
 	case 4:
 	case 5:
-		if (*(char*) ((char*) obj + 0x1c4) == 2) {
+		if (*((char*) obj + 0x1c4) == 2) {
 			return 0.2f;
 		}
 		return 1.0f / gm_GetEntityHealthRatio(obj);

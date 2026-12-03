@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void *__cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_ModifyHealth(int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl _ftol(void);
@@ -11,7 +12,7 @@ void __cdecl he_ShowZigeunerGroupMessage(void *, int, int *);
 int __cdecl ai_ExecuteBlutrache(int actor, char *a2, char *a3)
 {
 	int h;
-	void *entity;
+	ENTITY_SLOT* entity;
 	int participants[4];
 	int count;
 	int i;
@@ -40,7 +41,7 @@ int __cdecl ai_ExecuteBlutrache(int actor, char *a2, char *a3)
 	cm_RequestChangeBits(*(int *) (actor + 4), 0x1cc, 4, 8, 0);
 	for (i = 0; i < count; i++) {
 		t = 0x32 - (int) (gm_CalcSkillDuelScore((char *) actor, (char *) participants[i], 4) * -50.0f);
-		cm_RequestCopyEntityData(*(unsigned short *) entity, *(unsigned short *) participants[i], -t, 1);
+		cm_RequestCopyEntityData(entity->entity_index.u16, *(unsigned short *) participants[i], -t, 1);
 	}
 	he_ShowZigeunerGroupMessage(entity, count, participants);
 	return 0x44;

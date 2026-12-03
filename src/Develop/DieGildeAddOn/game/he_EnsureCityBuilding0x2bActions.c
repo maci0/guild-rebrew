@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* gm_CityEntity;
 
 #include "Develop/client_types.h"
@@ -25,26 +27,26 @@ struct msg {
 
 #include <string.h>
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDE 0x0052d7b0 */
 void __cdecl he_EnsureCityBuilding0x2bActions(void)
 {
 	struct msg m;
-	char* e;
-	char* p;
+	BUILDING_RECORD* e;
+	HE_ACTION_RECORD* p;
 	int found;
 
 	found = 0;
 	memset(&m, 0, sizeof(m));
 	for (e = gm_StartFilteredEntitySearch(1, 5, 7); e != 0; e = gm_FindNextFilteredEntity()) {
 		for (p = he_StartHandlungSearch(1, 0, 0x2b); p != 0; p = he_fn_Handlung()) {
-			if (*(int*) (p + 0x10) == *(int*) (e + 1)) {
+			if (p->f_10 == e->entity_id.s32) {
 				found = 1;
 				break;
 			}
@@ -54,7 +56,7 @@ void __cdecl he_EnsureCityBuilding0x2bActions(void)
 			m.pos = gm_GameTime;
 			m.b36 = 2;
 			m.f8 = *(int*) (gm_CityEntity + 4);
-			m.fc = *(int*) (e + 1);
+			m.fc = e->entity_id.s32;
 			m.b5c = 0;
 			cm_SendCopyEntityData(&m);
 		}

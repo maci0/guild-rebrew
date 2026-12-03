@@ -15,7 +15,7 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_InitAction0x6d(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		*(int*) (e + 0xac) = 0;
 		*(int*) (e + 0xb0) = 0;
 		*(int*) (e + 0x84) = cm_SendSetHE(0, e);

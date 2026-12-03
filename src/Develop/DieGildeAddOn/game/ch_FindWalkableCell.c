@@ -47,7 +47,7 @@ char __cdecl ch_FindWalkableCell(char* map, float* from, float* to, int x, int y
 
 	world = flags & 0x10;
 	if (world) {
-		type = ((int*) *(int**) (map + 0x24))[(*(int*) (map + 0x20) * y + x) * 7];
+		type = (*(int**) (map + 0x24))[(*(int*) (map + 0x20) * y + x) * 7];
 		if (type != 0 && type != 0x0d) {
 			*outX = x;
 			*outY = y;
@@ -73,13 +73,13 @@ char __cdecl ch_FindWalkableCell(char* map, float* from, float* to, int x, int y
 				colEnd = (*(int*) (map + 0x20) - 1 < x + span) ? *(int*) (map + 0x20) - 1 : x + span;
 				for (col = (x - span < 0) ? 0 : x - span; col <= colEnd; col++) {
 					if (row >= 0 && row < *(int*) (map + 0x20) && col >= 0 && col < *(int*) (map + 0x20)) {
-						type = ((int*) *(int**) (map + 0x24))[(*(int*) (map + 0x20) * row + col) * 7];
+						type = (*(int**) (map + 0x24))[(*(int*) (map + 0x20) * row + col) * 7];
 						if (type != 0 && type != 0x0d) {
 							if (d3_GridPointToWorld(map, col, row, p)) {
 								dx = pa[0] - p[0];
 								ey = pa[1] - p[1];
 								ez = pa[2] - p[2];
-								d = (float) sqrt(ez * ez + ey * ey + dx * dx);
+								d = sqrt(ez * ez + ey * ey + dx * dx);
 								dx = pb[0] - p[0];
 								ey = pb[1] - p[1];
 								ez = pb[2] - p[2];
@@ -103,7 +103,7 @@ char __cdecl ch_FindWalkableCell(char* map, float* from, float* to, int x, int y
 				colEnd = (*(int*) (map + 0x20) - 1 < x + span) ? *(int*) (map + 0x20) - 1 : x + span;
 				for (col = (x - span < 0) ? 0 : x - span; col <= colEnd; col++) {
 					if (row >= 0 && row < *(int*) (map + 0x20) && col >= 0 && col < *(int*) (map + 0x20)) {
-						type = ((int*) *(int**) (map + 0x24))[(*(int*) (map + 0x20) * row + col) * 7];
+						type = (*(int**) (map + 0x24))[(*(int*) (map + 0x20) * row + col) * 7];
 						if (type != 0 && type != 0x0d) {
 							*outX = col;
 							*outY = row;

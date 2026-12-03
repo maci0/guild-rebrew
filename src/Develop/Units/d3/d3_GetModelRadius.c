@@ -1,4 +1,5 @@
 
+extern float flt_0_0;
 /* ADDRESS: GOLDTL 0x0044c0c0 */
 /* ADDRESS: GOLDDE 0x00442560 */
 float __cdecl d3_GetModelRadius(int unused, char* node)
@@ -9,8 +10,8 @@ float __cdecl d3_GetModelRadius(int unused, char* node)
 		}
 	}
 #if defined(REBREW_GOLDDE)
-	return *(float*) 0x6157c8;
+	return flt_0_0;
 #else
-	return *(float*) 0x6628a8;
+	return flt_0_0;
 #endif
 }

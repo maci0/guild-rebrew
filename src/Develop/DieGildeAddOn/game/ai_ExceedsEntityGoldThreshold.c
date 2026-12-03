@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern unsigned char gm_ActiveTownIndex;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -8,10 +9,10 @@ int __cdecl gm_AmountToUnits(int, char);
 /* ADDRESS: GOLDDE 0x004a29b0 */
 int __cdecl ai_ExceedsEntityGoldThreshold(int id, char* thr)
 {
-	char* p;
+	ENTITY_TABLE_ENTRY* p;
 
-	p = (char*) gm_GetEntityTableEntry((char*) (id));
+	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (id));
 	if (p == 0)
 		return 0;
-	return gm_AmountToUnits(*(int*) (p + 0x38), (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_38, (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }

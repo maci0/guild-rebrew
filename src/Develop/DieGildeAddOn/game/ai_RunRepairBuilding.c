@@ -1,9 +1,10 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern unsigned char gm_ActiveTownIndex;
 extern char g_67e330[];
 
-short* __cdecl gm_GetEntityTableEntry(char* entity);
+ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char* entity);
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
 void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
@@ -14,7 +15,7 @@ void __cdecl cm_SendCopyEntityData(char* msg);
 int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq)
 {
     char msg[0xf8];
-    char* entry;
+    ENTITY_TABLE_ENTRY* entry;
 
     memset(msg, 0, sizeof(msg));
     msg[4] = 0x1c;
@@ -24,13 +25,13 @@ int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryRe
     *(int*) (msg + 0x58) = *(int*) (repairReq + 4);
     *(int*) (msg + 0x5c) = *(int*) (repairReq + 0x10);
     cm_SendLogAction(g_67e330);
-    cm_RequestMoveCredits(-1, *(int*) (treasuryReq + 4), (char) gm_ActiveTownIndex,
-        (int) (*(float*) (repairReq + 0x14)));
+    cm_RequestMoveCredits(-1, *(int*) (treasuryReq + 4), gm_ActiveTownIndex,
+        (*(float*) (repairReq + 0x14)));
     cm_SendCopyEntityData(msg);
     cm_SendTraceEnd(g_67e330);
-    entry = (char*) gm_GetEntityTableEntry(entity);
+    entry = gm_GetEntityTableEntry(entity);
     if (entry != 0) {
-        *(int*) (entry + 0x44) = *(int*) (entry + 0x44) + *(float*) (repairReq + 0x14);
+        entry->f_44 = entry->f_44 + *(float*) (repairReq + 0x14);
     }
     return 0xf;
 }

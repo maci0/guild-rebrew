@@ -39,7 +39,7 @@ void __cdecl he_StartTaschendieb(char* p)
 		((int*) (p + 0xac))[i] = -1;
 	}
 	p[0xd2] = 0;
-	*(pos14_7f4c00*) (p + 0xc4) = (*(pos14_7f4c00*)&gm_GameTime);
-	*(pos14_7f4c00*) (p + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (p + 0xc4) = (*&gm_GameTime);
+	*(pos14_7f4c00*) (p + 0x52) = (*&gm_GameTime);
 	gm_AddTime((pos14_7f4c00*) (p + 0x52), 0, 2, 0);
 }

@@ -48,10 +48,10 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 		x = g_fc5348 * v[0] * inv + *(float*) 0xfe75fc;
 		y = g_fc2944 * v[1] * inv + *(float*) 0xfe7604;
 		r = g_fc5348 * *(float*) (e + 0x68) * inv * 0.5f;
-		rect[0] = (int) (x - r);
-		rect[2] = (int) (r + x);
-		rect[1] = (int) (y - r);
-		rect[3] = (int) (r + y);
+		rect[0] = (x - r);
+		rect[2] = (r + x);
+		rect[1] = (y - r);
+		rect[3] = (r + y);
 		return 1;
 	}
 	d = *(char**) (e + 0x1ec);
@@ -73,12 +73,12 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 	n = 8;
 	do {
 		inv = 1.0f / p[1];
-		px = (int) (g_fc5348 * p[-1] * inv + *(float*) 0xfe75fc);
+		px = (g_fc5348 * p[-1] * inv + *(float*) 0xfe75fc);
 		x0 = rect[0] < px ? rect[0] : px;
 		rect[0] = x0;
 		x1 = rect[2] > px ? rect[2] : px;
 		rect[2] = x1;
-		py = (int) (g_fc2944 * p[0] * inv + *(float*) 0xfe7604);
+		py = (g_fc2944 * p[0] * inv + *(float*) 0xfe7604);
 		y0 = rect[1] < py ? rect[1] : py;
 		rect[1] = y0;
 		y1 = rect[3] > py ? rect[3] : py;
@@ -132,10 +132,10 @@ char __cdecl d3_GetObjectScreenRect(char* obj, int* rc)
 		sx = p[0] * d3_ProjectionDist * t + d3_ViewportCenterX;
 		sy = p[1] * d3_ProjectionScaleY * t + g_1052bc8;
 		d = *(float*) (obj + 0x68) * d3_ProjectionDist * 0.5f * t;
-		rc[0] = (int) (sx - d);
-		rc[2] = (int) (sx + d);
-		rc[1] = (int) (sy - d);
-		rc[3] = (int) (sy + d);
+		rc[0] = (sx - d);
+		rc[2] = (sx + d);
+		rc[1] = (sy - d);
+		rc[3] = (sy + d);
 		return 1;
 	}
 	if (*(int*) (obj + 0x1ec) == 0) {
@@ -163,10 +163,10 @@ char __cdecl d3_GetObjectScreenRect(char* obj, int* rc)
 	i = 8;
 	do {
 		t = 1.0f / rec[1];
-		ix = (int) (d3_ProjectionDist * rec[-1] * t + d3_ViewportCenterX);
+		ix = (d3_ProjectionDist * rec[-1] * t + d3_ViewportCenterX);
 		rc[0] = rc[0] < ix ? rc[0] : ix;
 		rc[2] = rc[2] > ix ? rc[2] : ix;
-		iy = (int) (d3_ProjectionScaleY * rec[0] * t + g_1052bc8);
+		iy = (d3_ProjectionScaleY * rec[0] * t + g_1052bc8);
 		rc[1] = rc[1] < iy ? rc[1] : iy;
 		rc[3] = rc[3] > iy ? rc[3] : iy;
 		rec += 0x14;

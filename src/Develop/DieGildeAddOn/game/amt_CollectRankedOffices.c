@@ -79,7 +79,7 @@ int __cdecl amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* 
 				picks[k].score = picks[k - 1].score;
 				picks[k].type = picks[k - 1].type;
 			}
-			picks[j].rank = (unsigned char)g_office_role_templates[((OFFICE_SLOT*)amt_OfficeSlots)[i].mamt].f8;
+			picks[j].rank = g_office_role_templates[((OFFICE_SLOT*)amt_OfficeSlots)[i].mamt].f8;
 			picks[j].score = score;
 			picks[j].type = ((OFFICE_SLOT*)amt_OfficeSlots)[i].mamt;
 		}

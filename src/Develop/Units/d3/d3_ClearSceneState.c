@@ -62,11 +62,11 @@ void __cdecl d3_ClearSceneState(void)
 	char* d;
 	int n;
 
-	while ((*(void**)&d3_ObjectListHead) != &(*(char*)d3_SceneObjectSentinel)) {
+	while ((*(void**)&d3_ObjectListHead) != &(*d3_SceneObjectSentinel)) {
 		d3_DisposeObject((*(void**)&d3_ObjectListHead));
 	}
-	while (((void*)d3_SceneRenderListHead) != &(*(char*)g_1040640)) {
-		d3_FreeMeshObject(((void*)d3_SceneRenderListHead));
+	while (((void*)d3_SceneRenderListHead) != &(*g_1040640)) {
+		d3_FreeMeshObject((d3_SceneRenderListHead));
 	}
 	if (d3_CurrentFloor != 0) {
 		d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
@@ -80,7 +80,7 @@ void __cdecl d3_ClearSceneState(void)
 		m_FreeTracked(((Cfg*)d3_ActiveScene)->x3c8);
 		((Cfg*)d3_ActiveScene)->x3c8 = 0;
 	}
-	(*(void**)&d3_ObjectListHead) = &(*(char*)d3_SceneObjectSentinel);
+	(*(void**)&d3_ObjectListHead) = &(*d3_SceneObjectSentinel);
 	(*(void**)&g_1042538) = &g_1043060;
 	d3_SceneLightingVec.x = 0.0f;
 	d3_SceneLightingVec.y = 0.0f;

@@ -10,6 +10,7 @@ void __cdecl d2_CloseWindow(int);
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char gm_TownTable[];
 
 typedef struct
 {
@@ -50,9 +51,9 @@ void __cdecl d2_ShowLagerInventoryDebug(void)
 				d2_DialogCloseRequested = 1;
 			}
 			d2_CurrentWindowId = idx;
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText(str_dollar_C);
 			save = (char*) 0x85abac;
-			base = (char*) 0x868060;
+			base = gm_TownTable;
 			do {
 				if (*base == 0) {
 					break;

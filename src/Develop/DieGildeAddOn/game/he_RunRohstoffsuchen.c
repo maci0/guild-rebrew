@@ -3,6 +3,9 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern float g_665ef8;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
@@ -31,6 +34,8 @@ extern void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 extern void __cdecl he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
 	int f, int g, int h, char* i);
 extern void __cdecl he_AssignActionSlot(int a, int b, int c, int d);
+extern char gm_EntityIdField[];
+extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005797a0 */
 /* ADDRESS: GOLDDE 0x0055f600 */
@@ -40,10 +45,10 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	char name[152];
 	char line[512];
 	unsigned int* p8c;
-	char* entity;
-	unsigned char* search;
+	ENTITY_SLOT* entity;
+	BUILDING_RECORD* search;
 	char* row;
-	char* param;
+	OBJECT_INSTANCE* param;
 	int count;
 	int valid;
 	int value;
@@ -61,7 +66,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	param = 0;
 	mode = 0;
 	valid = 0;
-	value = (int) (gm_GameTimeHour & 0xffff);
+	value = (gm_GameTimeHour & 0xffff);
 	if ((*(float*) (handle * 4 + (int) g_696550) <= (float) value
 			|| (float) value < *(float*) (handle * 4 + (int) g_696540))
 		&& *(int*) (event + 0x70) != -1 && *(int*) (event + 0x70) != -2) {
@@ -75,22 +80,22 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	count = 0;
 	p8c = (unsigned int*) (event + 0x8c);
 	for (i = 0; i < 4; i++) {
-		entity = (char*) gm_LookupEntityRecordById(*p8c);
+		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0) {
 			count++;
 			valid++;
-			if ((*(char*) (entity + 0x165) == 0x1b || *(char*) (entity + 0x165) == 0x1c)
-				&& (*(unsigned char*) (entity + 0x1b4) & 1) != 0)
+			if ((entity->active.c == 0x1b || entity->active.c == 0x1c)
+				&& (entity->f_1b4.u8 & 1) != 0)
 				valid--;
 		}
 		p8c++;
 	}
 	if (count == 0)
 		*(unsigned int*) (event + 0x70) = 0xffffffff;
-	search = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
+	search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
 	if (search != 0) {
-		row = (char*) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*search];
-		param = (char*) gm_QueryEntities(*(unsigned int*) (&search[0x5d]), 2, 6, 0, 0x2a);
+		row = (char*) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[search->type.u8];
+		param = gm_QueryEntities(search->f_5d.u32, 2, 6, 0, 0x2a);
 		if (param == 0)
 			*(unsigned int*) (event + 0x70) = 0xffffffff;
 	} else {
@@ -102,7 +107,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 			fvalue = (float) gm_GetBuildingTechEffect(search, 0x12, 1) * 0.01f;
 		} else {
 			fvalue = (float) gm_GetBuildingTechEffect(search, 0x1e, 1) * 0.01f;
-			if (handle == 3 && (search[0x5b] & 0x20) == 0)
+			if (handle == 3 && (search->f_5a.u8[1] & 0x20) == 0)
 				fvalue = fvalue - 0.5f;
 		}
 		increment = (fvalue + 1.0f) * (float) value * g_665ef8;
@@ -129,7 +134,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	count = *(int*) (event + 0x70);
 	if (count != -2 && count != -1)
 		return;
-	valid = (int) *(float*) (event + 0xb0);
+	valid = *(float*) (event + 0xb0);
 	if (valid <= 1)
 		valid = 1;
 	if (count == -1 && he_CountActionActors(event) <= 0)
@@ -138,8 +143,8 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 		count = gm_FindBuildingOwner(search);
 		valid = gm_eval_SlotVoll((int) param, *(unsigned short*) (event + 0xac), valid);
 		if (valid != 0) {
-			cm_SendSellObjekt(*(int*) (param + 2), -1, *(unsigned short*) (event + 0xac),
-				valid, (char) gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(param->entity_id.s32, -1, *(unsigned short*) (event + 0xac),
+				valid, gm_ActiveTownIndex, 0);
 			if (((char)((BUILDING_PROTOTYPE*)row)->category) != 0x1f) {
 				io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
 				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
@@ -168,16 +173,16 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 			}
 		}
 		i = *(unsigned short*) (event + 8) * 0x21c;
-		if ((*(char*) (i + 0x7f4ca2) == 6 || *(char*) (i + 0x7f4ca2) == 7)
+		if ((*(i + (char*) gm_SlotTableKindView) == 6 || *(i + (char*) gm_SlotTableKindView) == 7)
 			&& (count == 0 || (*(unsigned char*) (count + 0x1b4) & 1) == 0))
-			he_MessageBoxQuickjump(*(int*) (i + 0x7f4ca4), -1, text, 0, 0x5ec,
-				*(int*) (search + 1), -1, 0, name);
+			he_MessageBoxQuickjump(*(int*) (i + gm_EntityIdField), -1, text, 0, 0x5ec,
+				search->entity_id.s32, -1, 0, name);
 	}
 	p8c = (unsigned int*) (event + 0x8c);
 	for (i = 0; i < 4; i++) {
-		entity = (char*) gm_LookupEntityRecordById(*p8c);
+		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0)
-			he_AssignActionSlot(0, 0, *(unsigned short*) entity, 0);
+			he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
 		p8c++;
 	}
 	he_FreeAction(event);

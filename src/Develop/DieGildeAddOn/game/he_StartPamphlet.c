@@ -37,7 +37,7 @@ void __cdecl he_StartPamphlet(u8* action)
     if (target == 0) {
         clockPtr = action + 0x52;
         *(pos14_7f4c00*) clockPtr = gm_GameTime;
-        *((u32*)(action + 0x84)) = (u32)cm_SendSetHE(-1, action);
+        *((u32*)(action + 0x84)) = cm_SendSetHE(-1, action);
         return;
     }
 
@@ -48,7 +48,7 @@ void __cdecl he_StartPamphlet(u8* action)
         if (cnt > 4) {
             clockPtr = action + 0x52;
             *(pos14_7f4c00*) clockPtr = gm_GameTime;
-            *((u32*)(action + 0x84)) = (u32)cm_SendSetHE(-1, action);
+            *((u32*)(action + 0x84)) = cm_SendSetHE(-1, action);
             return he_NotifyObjektMessage(
                 (void*)((int) &gm_EntitySlotTable + 540 * (u32)*(u16*)(action + 8)));
         }
@@ -76,7 +76,7 @@ void __cdecl he_StartPamphlet(u8* action)
                      *((u32*)(action + 0xbc)), ownerId);
     }
 
-    *((u32*)(action + 0xc4)) = (u32)(gm_RandomMod(0x300) & 0xffff);
+    *((u32*)(action + 0xc4)) = (gm_RandomMod(0x300) & 0xffff);
     *((u32*)(action + 0xc8)) = *((u32*)((int) &g_664398 +
                               4 * (u32)(gm_RandomMod(0x10) & 0xffff)));
     *((float*)(action + 0xd0)) = gm_GetEntitySkill(
@@ -85,12 +85,12 @@ void __cdecl he_StartPamphlet(u8* action)
 
     if (gm_HasActiveSpecialObject(target, 0x15c) != 0) {
         *(pos14_7f4c00*) clockPtr = gm_GameTime;
-        *((u32*)(action + 0x84)) = (u32)cm_SendSetHE(-1, action);
+        *((u32*)(action + 0x84)) = cm_SendSetHE(-1, action);
         he_NotifyAction0x35Blocked(target,
             (void*)((int) &gm_EntitySlotTable + 540 * (u32)*(u16*)(action + 8)));
         return;
     }
 
     he_NotifyAction0x35Success(target);
-    *((u32*)(action + 0x84)) = (u32)cm_SendSetHE(0, action);
+    *((u32*)(action + 0x84)) = cm_SendSetHE(0, action);
 }

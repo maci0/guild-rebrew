@@ -41,7 +41,7 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 	f = fopen(path, (char*) 0x6750e8);
 	fseek(f, 0, 2);
 	size = ftell(f);
-	buf = (char*) malloc(size);
+	buf = malloc(size);
 	fseek(f, 0, 0);
 	fread(buf, size, 1, f);
 	save = index = g_772504;

@@ -74,7 +74,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 	float d;
 
 	m = o;
-	if (m == 0 || c == 0 || *(char*) (c + 0x1ee) == 0 || *(char*) (c + 0x1bc) == 0
+	if (m == 0 || c == 0 || c[0x1ee] == 0 || c[0x1bc] == 0
 	    || *(int*) (c + 0x1a0) == 0 || *(int*) (c + 0x1a4) == 0) {
 		return;
 	}
@@ -87,7 +87,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 	bmp = *(char**) (m + 0x18);
 	mask = *(int*) (m + 0xc);
 	stride = *(int*) m;
-	((IDev*) *(void**) (c + 0x1a4))->v->Lock((IDev*) *(void**) (c + 0x1a4), 0, 0, (void**) &o, 0x2000);
+	((IDev*) *(void**) (c + 0x1a4))->v->Lock(*(void**) (c + 0x1a4), 0, 0, (void**) &o, 0x2000);
 	map = *(char**) (c + 0x1b8);
 	t = (int*) (map + 0xc);
 	e = (int*) (map + 4);
@@ -96,8 +96,8 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 			a = t[-2];
 			row = *((unsigned char*) t + 4);
 			rowbase = (a & mask) * stride;
-			fa = (float) a;
-			fb = (float) t[-1];
+			fa = a;
+			fb = t[-1];
 			px = fa * *(float*) (m + 0x70) + fb * *(float*) (m + 0x60);
 			py = fa * *(float*) (m + 0x74) + fb * *(float*) (m + 0x64);
 			pz = fa * *(float*) (m + 0x78) + fb * *(float*) (m + 0x68);
@@ -107,7 +107,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 			if ((*((unsigned char*) r + 0xa) & 1) != 0) {
 				for (j = t[-1]; j <= *t; j++) {
 					idx = (j & mask) + rowbase;
-					hh = (float) *((unsigned char*) bmp + idx);
+					hh = *((unsigned char*) bmp + idx);
 					*(float*) o = px + *(float*) (r + 0x38 + ((j & 3) + (a & 3) * 4) * 0x10);
 					*(float*) (o + 4) = hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + (a & 3) * 4) * 0x10) + py;
 					*(float*) (o + 8) = pz + *(float*) (r + 0x40 + ((j & 3) + (a & 3) * 4) * 0x10);
@@ -117,7 +117,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 					} else if (0.0f > f) {
 						f = 0.0f;
 					}
-					col = (unsigned int) (int) f;
+					col = (int) f;
 					*(unsigned int*) (o + 0xc) = ((col | 0xffffff00) << 8 | (col & 0xff)) << 8 | (col & 0xff);
 					*(float*) (o + 0x10) = (float) j + *(float*) (r + 0x148);
 					*(float*) (o + 0x14) = (float) a + *(float*) (r + 0x14c);
@@ -127,7 +127,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 			} else {
 				for (j = t[-1]; j <= *t; j++) {
 					idx = (j & mask) + rowbase;
-					hh = (float) *((unsigned char*) bmp + idx);
+					hh = *((unsigned char*) bmp + idx);
 					*(float*) o = px + *(float*) (r + 0x38 + ((j & 3) + (a & 3) * 4) * 0x10);
 					*(float*) (o + 4) = hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + (a & 3) * 4) * 0x10) + py;
 					*(float*) (o + 8) = pz + *(float*) (r + 0x40 + ((j & 3) + (a & 3) * 4) * 0x10);
@@ -137,13 +137,13 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 					} else if (0.0f > f) {
 						f = 0.0f;
 					}
-					col = (unsigned int) (int) f;
+					col = (int) f;
 					sb = *((unsigned char*) *(char**) (m + 0x1c) + idx);
 					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x90) + *(float*) 0x67bbdc;
 					if ((sb & 0x80) != 0) {
 						f = f + *(float*) 0x6b86c4;
 					}
-					c0 = (unsigned int) (int) f;
+					c0 = (int) f;
 					if (c0 > 0xff) {
 						c0 = 0xff;
 					}
@@ -151,7 +151,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 					if ((sb & 0x80) != 0) {
 						f = f + *(float*) ADDR_6B86C8;
 					}
-					c1 = (unsigned int) (int) f;
+					c1 = (int) f;
 					if (c1 > 0xff) {
 						c1 = 0xff;
 					}
@@ -159,7 +159,7 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 					if ((sb & 0x80) != 0) {
 						f = f + *(float*) 0x6b86cc;
 					}
-					c2 = (unsigned int) (int) f;
+					c2 = (int) f;
 					if (c2 > 0xff) {
 						c2 = 0xff;
 					}
@@ -177,23 +177,23 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 			}
 		} while (1);
 	}
-	((IDev*) *(void**) (c + 0x1a4))->v->Unlock((IDev*) *(void**) (c + 0x1a4));
+	((IDev*) *(void**) (c + 0x1a4))->v->Unlock(*(void**) (c + 0x1a4));
 	*(int*) 0x10432a8 = *(int*) 0x10432a8 + *(int*) (c + 0x1b0);
 	*(int*) 0x1042a08 = *(int*) 0x1042a08 + *(int*) (c + 0x1b0);
 	*(int*) 0x1042a04 = *(int*) 0x1042a04 + *(int*) (c + 0x1ac);
 	*(int*) 0x1052bac = *(int*) 0x1052bac + *(int*) (c + 0x1ac);
-	((IDev*) *(void**) 0x6b5de0)->v->f_130((IDev*) *(void**) 0x6b5de0, 0x142);
-	((IDev*) *(void**) 0x6b5de0)->v->f_14c((IDev*) *(void**) 0x6b5de0, 0, *(void**) (c + 0x1a4), 0x18);
-	((IDev*) *(void**) 0x6b5de0)->v->f_154((IDev*) *(void**) 0x6b5de0, *(void**) (c + 0x1a0), 0);
+	((IDev*) *(void**) 0x6b5de0)->v->f_130(*(void**) 0x6b5de0, 0x142);
+	((IDev*) *(void**) 0x6b5de0)->v->f_14c(*(void**) 0x6b5de0, 0, *(void**) (c + 0x1a4), 0x18);
+	((IDev*) *(void**) 0x6b5de0)->v->f_154(*(void**) 0x6b5de0, *(void**) (c + 0x1a0), 0);
 	for (i = 0; i < *(int*) (c + 0x1a8); i++) {
 		ent = *(char**) (*(char**) (c + 0x1b4) + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
 		d3_SetRenderMaterialState(*((unsigned char*) ent + 8), *((unsigned char*) ent + 0xa) & 1, 0,
 		             (*((unsigned char*) ent + 0xa) >> 1) & 1, 0);
-		((IDev*) *(void**) 0x6b5de0)->v->f_c8((IDev*) *(void**) 0x6b5de0, 0x2f, 0);
-		((IDev*) *(void**) 0x6b5de0)->v->f_f4((IDev*) *(void**) 0x6b5de0, 0, *(int*) (obj + 0x50));
+		((IDev*) *(void**) 0x6b5de0)->v->f_c8(*(void**) 0x6b5de0, 0x2f, 0);
+		((IDev*) *(void**) 0x6b5de0)->v->f_f4(*(void**) 0x6b5de0, 0, *(int*) (obj + 0x50));
 		((IDev*) *(void**) 0x6b5de0)->v->f_11c(
-		    (IDev*) *(void**) 0x6b5de0, 4, *(int*) (*(char**) (c + 0x1b4) + i * 0x14),
+		    *(void**) 0x6b5de0, 4, *(int*) (*(char**) (c + 0x1b4) + i * 0x14),
 		    *(int*) (*(char**) (c + 0x1b4) + i * 0x14 + 4), *(int*) (*(char**) (c + 0x1b4) + i * 0x14 + 8),
 		    *(int*) (*(char**) (c + 0x1b4) + i * 0x14 + 0xc));
 	}

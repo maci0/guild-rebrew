@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int lpGebaeudePROT;
@@ -18,7 +19,7 @@ int __cdecl evt_CallScriptFunction(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0052db70 */
 /* ADDRESS: GOLDDE 0x00516500 */
-void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
+void __cdecl gm_UpdateBuildingSmokeEffect(BUILDING_RECORD* buildingRecord)
 {
 	float v[4];
 	char* ent;
@@ -32,8 +33,8 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 
 	sel = gm_GetSeason(&gm_GameTime);
 
-	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char) *buildingRecord].category == 7 ||
-	    *(int*) (buildingRecord + 0x61) == 0) {
+	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char) buildingRecord->type.c].category == 7 ||
+	    buildingRecord->f_61.s32 == 0) {
 		return;
 	}
 	idx = 0;
@@ -46,10 +47,10 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 			if (found != 0 && *(int*) ((char*) found + 0xc8) != 0) {
 				break;
 			}
-			if (*(int*) (buildingRecord + 0x95) != -1) {
+			if (buildingRecord->f_95 != -1) {
 				return;
 			}
-			ft = (float) (gm_GameTimeHour & 0xffff);
+			ft = (gm_GameTimeHour & 0xffff);
 			if (!(ft >= g_696540[sel])) {
 				return;
 			}
@@ -57,7 +58,7 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 				return;
 			}
 			h = d3_CurrentContextIndex; d3_SelectSceneContext(0, 1);
-			obj = d3_FindSceneObject(*(int*) (buildingRecord + 0x61), 0x100, 0, "dummy_RAUCH_0");
+			obj = d3_FindSceneObject(buildingRecord->f_61.s32, 0x100, 0, "dummy_RAUCH_0");
 			if (obj == 0) {
 				goto unlock;
 			}
@@ -66,8 +67,8 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 				goto unlock;
 			}
 			d3_TransformPoint(obj, (float*) (obj + 0x4c), v);
-			if (evt_CallScriptFunction((int) found, 3, (int) v[0], (int) v[1], (int) v[2]) != 0) {
-				*(int*) (buildingRecord + 0x95) = *(int*) ((char*) found + 0x100);
+			if (evt_CallScriptFunction((int) found, 3, v[0], v[1], v[2]) != 0) {
+				buildingRecord->f_95 = *(int*) ((char*) found + 0x100);
 			}
 			*(int*) ((char*) found + 0x104) = 0;
 		unlock:
@@ -77,11 +78,11 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 		ent += 0x21c;
 		idx++;
 	} while ((int) ent < (int) g_slot_table + 0x65400);
-	if (*(int*) (buildingRecord + 0x95) != -1) {
-		p = evt_FindScriptById(*(int*) (buildingRecord + 0x95));
+	if (buildingRecord->f_95 != -1) {
+		p = evt_FindScriptById(buildingRecord->f_95);
 		if (p != 0) {
 			evt_RequestScriptExit((char*) p);
 		}
-		*(int*) (buildingRecord + 0x95) = -1;
+		buildingRecord->f_95 = -1;
 	}
 }

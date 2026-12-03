@@ -46,7 +46,7 @@ char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1)
 		*(int*) &options = 0;
 		options.queue = 1;
 		options.layer = *(int*) (motion + 0xc0) == 1 ? 0x10 : 0;
-		options.mode = (unsigned char) *(int*) (motion + 0xc0);
+		options.mode = *(int*) (motion + 0xc0);
 		options.reverse = 0;
 		options.loop = 1;
 		anim = d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options);

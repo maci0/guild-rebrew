@@ -25,12 +25,12 @@ void __cdecl d3_ResetSkyDomeVertices(char* o, char flag)
 	h = *(int*) 0xfc293c - *(int*) 0xfc2934;
 	normZ = (float*) (o + 0x60c);
 	vtx = (float*) (o + 8);
-	y = (float) *(int*) 0xfc2934;
+	y = *(int*) 0xfc2934;
 	for (i = 0; i < 6; i++) {
 		t = (float) i * 0.2f;
 		d3_LerpVec3((float*) 0xfc2990, (float*) 0xfc2970, t, v0);
 		d3_LerpVec3((float*) 0xfc2980, (float*) 0xfc2960, t, v1);
-		x = (float) *(int*) 0xfc2930;
+		x = *(int*) 0xfc2930;
 		for (j = 0; j < 8; j++) {
 			d3_LerpVec3(v0, v1, (float) j * 0.1428571492433548f, vc);
 			d3_NormalizeVector(vc);
@@ -38,7 +38,7 @@ void __cdecl d3_ResetSkyDomeVertices(char* o, char flag)
 			vtx[-1] = y;
 			vtx[0] = 1.0f;
 			vtx[1] = 1.0f;
-			*normZ = (float) atan2(vc[0], vc[2]);
+			*normZ = atan2(vc[0], vc[2]);
 			normZ += 4;
 			vtx += 8;
 			x += (float) w * 0.1428571492433548f;

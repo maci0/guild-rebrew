@@ -12,7 +12,7 @@ void __cdecl he_NotifyDomizil01(void* recipient, void* subject, void* targetObj,
 {
 	char t;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x4077, (char*) subject + 0x30, (char*) subject + 0x40,
 		    2 * recipeId + 0x9a8);

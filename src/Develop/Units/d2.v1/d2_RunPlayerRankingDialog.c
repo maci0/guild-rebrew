@@ -96,11 +96,11 @@ void __cdecl d2_RunPlayerRankingDialog(void)
 	io_AppendText((char*) (0x1f35));
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < count; i++) {
-		fl = (int) (list[i].f1c * 100.0f);
+		fl = (list[i].f1c * 100.0f);
 		h = d2_AddElementToWindow(0x28, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
 			((House*)gm_EntitySlotTable)[list[i].id].f54, d2_CurrentWindowId);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[h].value_05c) = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[h].flags_1d0) = 3;
+		(*&((D2_CONTROL_TL*)d2_Controls)[h].value_05c) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[h].flags_1d0) = 3;
 		(*(House**)&((D2_CONTROL_TL*)d2_Controls)[h].associated_object) = &((House*)gm_EntitySlotTable)[list[i].id];
 		sprintf(text, s_6a9680, list[i].id);
 		d2_ShowCenteredText(text, 0x36, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 0x22, 0x12c, 0x56);

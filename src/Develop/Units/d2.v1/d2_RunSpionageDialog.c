@@ -8,6 +8,7 @@ extern char gm_EntitySlotTable[];
 extern int d2_CurrentWindowId;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_dollar_C[];
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern int g_14b5e04;
@@ -44,11 +45,6 @@ void __cdecl cm_SendLogAction(char*);
 void __cdecl cm_SendTraceEnd(char*);
 void __cdecl cm_SendCopyEntityData(void*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a19c0: addresses read from its body (D18) */
-#define ADDR_6811B0 0x62b800
-#else
-#define ADDR_6811B0 0x6811b0
-#endif
 /* ADDRESS: GOLDTL 0x005bf580 */
 /* ADDRESS: GOLDDE 0x005a19c0 */
 int __cdecl d2_RunSpionageDialog(char* rec)
@@ -118,16 +114,16 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 			w1 = gm_CalcPersonWealth(*(unsigned short*) (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
 			f2 = (float) w1 * 0.005f;
 			w2 = gm_CalcPersonWealth(*(unsigned short*) rec);
-			n = (int) ((float) w2 * 0.005f + f2);
-			n = (int) ((float) n * f);
+			n = ((float) w2 * 0.005f + f2);
+			n = ((float) n * f);
 			d2_SetForm((int) h, 1);
-			io_AppendText((char*) ((int) ADDR_6811B0));
+			io_AppendText(str_dollar_C);
 			io_AppendText((char*) (0x42b8), n, *(unsigned short*) rec);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == sel[0]
 					&& gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n, gm_ActiveTownIndex) != 0) {
 					pkt[4] = 0x18;
-					*(int*) (pkt + 8) = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					*(int*) (pkt + 8) = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					*(int*) (pkt + 0xc) = -1;
 					pkt[0x36] = 2;
 					*(int*) (pkt + 0x70) = *(int*) (rec + 4);

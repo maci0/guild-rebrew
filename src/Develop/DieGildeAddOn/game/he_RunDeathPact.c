@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* __cdecl gm_LookupEntityRecordById(int);
 extern void __cdecl he_AssignActionSlot(int, int, int, int);
 extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -58,7 +59,7 @@ void __cdecl he_RunDeathPact(char* event)
 {
 	Msg578 msg;
 	Req578 req;
-	char* ent;
+	ENTITY_SLOT* ent;
 	char* e;
 	unsigned int found;
 	int state;
@@ -66,17 +67,17 @@ void __cdecl he_RunDeathPact(char* event)
 	int ref;
 	int idx;
 
-	ent = gm_LookupEntityRecordById(*(int*) (event + 0xac));
+	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (event + 0xac));
 	state = *(int*) (event + 0x70);
 	if (state != -1 && state != -2) {
 		if (ent == 0) {
 			he_FreeAction(event);
 			return;
 		}
-		if (*(unsigned char*) (ent + 8) != 0) {
+		if (ent->health.u8 != 0) {
 			switch (state) {
 			case 0:
-				he_AssignActionSlot(0, 0, *(unsigned short*) ent, (int) event);
+				he_AssignActionSlot(0, 0, ent->entity_index.u16, (int) event);
 				*(int*) (event + 0x84) = -1;
 				*(int*) (event + 0x70) += 1;
 				return;
@@ -112,7 +113,7 @@ void __cdecl he_RunDeathPact(char* event)
 found_one:
 				ref = gm_CalcScaledWealthValue((char*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_EntitySlotTable));
 				k = gm_AmountToUnits(gm_CalcPersonWealth(found), gm_ActiveTownIndex);
-				*(unsigned short*) (event + 0xc8 + *(int*) (event + 0xb0) * 2) = (unsigned short) found;
+				*(unsigned short*) (event + 0xc8 + *(int*) (event + 0xb0) * 2) = found;
 				if (k > ref &&
 				    (*(unsigned char*) ((found & 0xffff) * 0x21c + ADDR_7F4E6C) & 1) == 0) {
 					if (*(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_SlotTableKindView) == 6 ||
@@ -179,6 +180,6 @@ found_one:
 		}
 	}
 	if (ent != 0)
-		he_AssignActionSlot(0, 0, *(unsigned short*) ent, 0);
+		he_AssignActionSlot(0, 0, ent->entity_index.u16, 0);
 	he_FreeAction(event);
 }

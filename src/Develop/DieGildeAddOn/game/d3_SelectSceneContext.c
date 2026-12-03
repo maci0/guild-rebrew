@@ -235,7 +235,7 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 					d3sm_Rebuild(*(int*) &d3_InteriorSupermap, 0);
 				}
 				else {
-					*(int*) &d3_InteriorSupermap = d3sm_CreateMap(0, -*(int*) &g_6b89b0, 1);
+					*(int*) &d3_InteriorSupermap = d3sm_CreateMap(0, -*&g_6b89b0, 1);
 					d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_ClearAuxSlotState);
 				}
 			}

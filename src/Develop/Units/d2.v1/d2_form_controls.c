@@ -94,11 +94,11 @@ void __cdecl d2_CenterWindow(int idx, unsigned char flags)
 	}
 	t = CENTER_SCREEN_WIDTH - CENTER_W(p);
 	if ((float) t < value) {
-		value = (float) t;
+		value = t;
 	}
 	t = CENTER_SCREEN_HEIGHT - CENTER_H(p);
 	if ((float) t < bound) {
-		bound = (float) t;
+		bound = t;
 	}
 	CENTER_MOVE((int) value, (int) bound, CENTER_ID(p));
 }
@@ -114,7 +114,7 @@ void __cdecl d2_CenterForm(int k, int flags)
 /* ADDRESS: GOLDTL 0x00471ee0 */
 void __cdecl d2_SetControlValue(int i, int v)
 {
-	*(int*) (&((D2_CONTROL_TL*)d2_Controls)[(*(int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 0x194) + i)].value_038) = v;
+	*(&((D2_CONTROL_TL*)d2_Controls)[(*(int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 0x194) + i)].value_038) = v;
 }
 
 /* ADDRESS: GOLDTL 0x00471f20 */

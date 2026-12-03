@@ -1,8 +1,9 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_RandomMod(unsigned short n);
 void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 void __cdecl gm_ModifyHealth(int a, int b);
@@ -14,7 +15,7 @@ void __cdecl he_FreeAction(char* a);
 /* ADDRESS: GOLDDE 0x00563810 */
 void __cdecl he_UpdateEvent0a3(char* a)
 {
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	int v;
 	char buf[0x400];
 
@@ -25,15 +26,15 @@ void __cdecl he_UpdateEvent0a3(char* a)
 	}
 	*(int*) (a + 0x70) = *(int*) (a + 0x70) + 1;
 	gm_AddTime(a + 0x52, (gm_RandomMod(3) & 0xffff) + 3, 0, 0);
-	v = *(int*) ((char*) e + 0x194);
+	v = e->f_194.s32;
 	if (v < 1)
 		return;
-	if ((int) ((gm_RandomMod(2) & 0xffff) + 1) < v)
-		v = (int) ((gm_RandomMod(2) & 0xffff) + 1);
-	gm_ModifyHealth(*(int*) ((char*) e + 4), -v);
-	if (*(char*) ((char*) e + 2) == 6 || *(char*) ((char*) e + 2) == 7) {
+	if (((gm_RandomMod(2) & 0xffff) + 1) < v)
+		v = ((gm_RandomMod(2) & 0xffff) + 1);
+	gm_ModifyHealth(e->entity_id.s32, -v);
+	if (e->entity_state.c == 6 || e->entity_state.c == 7) {
 		io_FormatTextBuffer((int) buf, 0x1008, v);
-		he_PostEntityMessage(*(int*) ((char*) e + 4), -1, buf, 0, 0x5fb, 0);
+		he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, 0);
 	}
 	if (*(int*) (a + 0x70) <= 3)
 		return;

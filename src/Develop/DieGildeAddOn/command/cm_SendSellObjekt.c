@@ -12,7 +12,7 @@ int __cdecl cm_SendSellObjekt(int targetId, int buildingId, short itemId, int am
 	*(int*) (buf + 0x10) = targetId;
 	*(int*) (buf + 0x14) = buildingId;
 	*(short*) (buf + 0x18) = itemId;
-	*(char*) (buf + 0x1e) = marketId;
+	buf[0x1e] = marketId;
 	*(int*) (buf + 0x1f) = amount;
 	*(int*) (buf + 0x23) = flags;
 	return cm_EnqueueClientPacket((struct pkt99*) buf);

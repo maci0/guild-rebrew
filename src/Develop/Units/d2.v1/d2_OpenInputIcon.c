@@ -99,7 +99,7 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			}
 			v /= 10;
 		}
-		f->digits = (unsigned char) n;
+		f->digits = n;
 		sprintf(buf, (char*) 0x5fe7f8, f->digits);
 		sprintf(buf + 8, buf, f->f12c * f->f140);
 		f->w = d2_CalcTextWidth(buf + 8, f->font);
@@ -111,17 +111,17 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		*(int*) ((char*) &g_00f8f080[id] + 0x68) = 1;
 	}
 	*(int*) ((char*) &g_00f8f080[id] + 0x18) = 0x41;
-	*(short*) ((char*) &g_00f8f080[id] + 0x10) = (short) f->x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x12) = (short) f->y;
-	*(short*) ((char*) &g_00f8f080[id] + 0x14) = (short) f->w;
-	*(short*) ((char*) &g_00f8f080[id] + 0x16) = (short) f->h;
+	*(short*) ((char*) &g_00f8f080[id] + 0x10) = f->x;
+	*(short*) ((char*) &g_00f8f080[id] + 0x12) = f->y;
+	*(short*) ((char*) &g_00f8f080[id] + 0x14) = f->w;
+	*(short*) ((char*) &g_00f8f080[id] + 0x16) = f->h;
 	*(int*) ((char*) &g_00f8f080[id] + 0x08) = 0;
 	*(int*) ((char*) &g_00f8f080[id] + 0x78) = f->idx;
 	*(short*) ((char*) &g_00f8f080[id] + 0x1c) = 2;
-	*(short*) ((char*) &g_00f8f080[id] + 0x22) = (short) f->y;
-	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = (short) f->x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x20) = (short) (f->x + f->w);
-	*(short*) ((char*) &g_00f8f080[id] + 0x24) = (short) (f->y + f->h);
+	*(short*) ((char*) &g_00f8f080[id] + 0x22) = f->y;
+	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = f->x;
+	*(short*) ((char*) &g_00f8f080[id] + 0x20) = (f->x + f->w);
+	*(short*) ((char*) &g_00f8f080[id] + 0x24) = (f->y + f->h);
 	*(int*) ((char*) &g_00f8f080[id] + 0x0c) = (int) f;
 	f->ent = id;
 	return id;
@@ -178,20 +178,20 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		f->max = 0x20;
 	}
 	if (flags & 0x30) {
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_078) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_078) = 1;
 	}
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].kind) = 0x41;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].x) = f->x;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].y) = f->y;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].width) = f->w;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) = f->h;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_008) = 0;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_088) = f->idx;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].mode) = 2;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = f->y;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = f->x;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = f->x + f->w;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = f->y + f->h;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].kind) = 0x41;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].x) = f->x;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].y) = f->y;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = f->w;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = f->h;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_008) = 0;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_088) = f->idx;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].mode) = 2;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = f->y;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = f->x;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = f->x + f->w;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = f->y + f->h;
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].data) = (int) f;
 	f->ent = id;
 	return id;

@@ -10,6 +10,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern float g_664158;
 extern int gm_QueuedCommandCount;
 extern float g_696444[];
@@ -32,10 +33,10 @@ void __cdecl cm_EnqueueStagedPacket(void*);
 /* ADDRESS: GOLDDE 0x004eaea0 */
 void __cdecl gm_UpdateEntityPregnancy(char* entity)
 {
-	char* ent;
+	ENTITY_SLOT* ent;
 	char* other;
 	char* p;
-	char* e;
+	ENTITY_SLOT* e;
 	int id;
 	int handle;
 	int count;
@@ -62,7 +63,7 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		return;
 	}
 
-	ent = gm_LookupEntityRecordById(*(unsigned int*) (entity + 0x5c));
+	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (entity + 0x5c));
 	if (*(float*) (entity + 0x7c) > 1.0f) {
 		cm_RequestChangeFloat(*(unsigned int*) (entity + 4), 0x7c, gm_RandomFloat01() * -0.5f - *(float*) (entity + 0x7c));
 		gm_QueuedCommandCount++;
@@ -83,9 +84,9 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		} else {
 			id = -1;
 		}
-		if (*(char*) (ent + 2) == 6 || *(char*) (ent + 2) == 7) {
+		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
 			count = 0;
-			p = ent + 0x68;
+			p = ((char *) ent) + 0x68;
 			for (i = 0; i < 4; i++) {
 				if (*(int*) p != -1) {
 					count++;
@@ -93,17 +94,17 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 				p += 4;
 			}
 			if (count == 0) {
-				extra = (unsigned char) ent[9];
+				extra = (unsigned char) ent->gender.c;
 			}
-			if (*(int*) (ent + 0x170) != 0) {
-				id = *(int*) (*(int*) (ent + 0x170) + 1);
+			if (ent->current_building.s32 != 0) {
+				id = *(int*) (ent->current_building.s32 + 1);
 			} else if (handle != 0) {
 				id = *(int*) (handle + 1);
 			} else {
 				id = -1;
 			}
 			other = ent;
-		} else if (*(char*) (entity + 2) == 6 || *(char*) (entity + 2) == 7) {
+		} else if (entity[2] == 6 || entity[2] == 7) {
 			count = 0;
 			p = entity + 0x68;
 			for (i = 0; i < 4; i++) {
@@ -117,15 +118,15 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 			}
 			if (handle != 0) {
 				id = *(int*) (handle + 1);
-			} else if (*(int*) (ent + 0x170) != 0) {
-				id = *(int*) (*(int*) (ent + 0x170) + 1);
+			} else if (ent->current_building.s32 != 0) {
+				id = *(int*) (ent->current_building.s32 + 1);
 			} else {
 				id = -1;
 			}
 			other = entity;
 		}
 
-		id = cm_RequestAllocSpieler(8, *(int*) (ent + 4), *(int*) (entity + 4), 0, id, 0, 0, extra);
+		id = cm_RequestAllocSpieler(8, ent->entity_id.s32, *(int*) (entity + 4), 0, id, 0, 0, extra);
 		while (cm_GetCommandStatus(id) == 0) {
 			cm_StepCommandQueue();
 		}
@@ -160,15 +161,15 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		}
 	}
 
-	if (ent != 0 && ent[8] != 0 && *(unsigned short*) (entity + 0xa) <= 0x26) {
+	if (ent != 0 && ent->health.c != 0 && *(unsigned short*) (entity + 0xa) <= 0x26) {
 		count = 0;
 		for (i = 3, p = entity + 0x68; i < 8; i++, p += 4) {
 			if (*(int*) p != -1) {
-				e = gm_LookupEntityRecordById(*(int*) p);
-				if (*(char*) (e + 2) == 6 || *(char*) (e + 2) == 7 || *(char*) (e + 2) == 5) {
+				e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) p);
+				if (e->entity_state.c == 6 || e->entity_state.c == 7 || e->entity_state.c == 5) {
 					return;
 				}
-				if (*(char*) (e + 2) != 0xf) {
+				if (e->entity_state.c != 0xf) {
 					count++;
 				}
 			}
@@ -176,15 +177,15 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		if (count == 4) {
 			return;
 		}
-		if (*(char*) (ent + 2) == 6 || *(char*) (ent + 2) == 7) {
+		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
 			extra = 0;
-			for (i = 3, p = ent + 0x68; i < 8; i++, p += 4) {
+			for (i = 3, p = ((char *) ent) + 0x68; i < 8; i++, p += 4) {
 				if (*(int*) p != -1) {
-					e = gm_LookupEntityRecordById(*(int*) p);
-					if (*(char*) (e + 2) == 6 || *(char*) (e + 2) == 7 || *(char*) (e + 2) == 5) {
+					e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) p);
+					if (e->entity_state.c == 6 || e->entity_state.c == 7 || e->entity_state.c == 5) {
 						return;
 					}
-					if (*(char*) (e + 2) != 0xf) {
+					if (e->entity_state.c != 0xf) {
 						extra++;
 					}
 				}

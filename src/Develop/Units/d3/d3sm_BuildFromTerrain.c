@@ -75,7 +75,7 @@ void __cdecl d3sm_BuildFromTerrain(int* text, int* fmt)
 						    - *(float*) (fmt + 1)) * ratio);
 					}
 				}
-				((unsigned char*) fmt[10])[outrow + r] = (unsigned char) (sum / div);
+				((unsigned char*) fmt[10])[outrow + r] = (sum / div);
 				/* Reviewed native histogram fill at 0x45a4de-0x45a4fe. */
 				__asm {
 					mov edi, fill
@@ -122,7 +122,7 @@ void __cdecl d3sm_BuildFromTerrain(int* text, int* fmt)
 	for (y = 0; y < width; y++) {
 		for (x = 0; x < width; x++) {
 			dst = outrow + x * lines;
-			((unsigned char*) fmt[10])[dst] = (unsigned char) (int)
+			((unsigned char*) fmt[10])[dst] = (int)
 			    (((float) ((unsigned char*) text[4])[srcrow + x]
 			    * *(float*) ((char*) text + 0x84)
 			    + *(float*) ((char*) text + 0x54)
@@ -148,12 +148,12 @@ void __cdecl d3sm_BuildFromTerrain(int* text, int* fmt)
 				c = ((unsigned char*) fmt[10])[row_b + x0];
 				d = ((unsigned char*) fmt[10])[row_b + right];
 				avg = (int) (a + b + c + d) / 4;
-				((unsigned char*) fmt[10])[src + half] = (unsigned char) ((avg + 2U * (a + b)) / 5U);
+				((unsigned char*) fmt[10])[src + half] = ((avg + 2U * (a + b)) / 5U);
 				dst = (y0 + half) * count + x0;
-				((unsigned char*) fmt[10])[dst] = (unsigned char) ((avg + 2U *
+				((unsigned char*) fmt[10])[dst] = ((avg + 2U *
 				    ((unsigned int) ((unsigned char*) fmt[10])[row_b + x0]
 				    + (unsigned int) ((unsigned char*) fmt[10])[src])) / 5U);
-				((unsigned char*) fmt[10])[dst + half] = (unsigned char) avg;
+				((unsigned char*) fmt[10])[dst + half] = avg;
 				*(int*) ((char*) fmt[9] + (src + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
 				*(int*) ((char*) fmt[9] + dst * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
 				*(int*) ((char*) fmt[9] + (dst + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);

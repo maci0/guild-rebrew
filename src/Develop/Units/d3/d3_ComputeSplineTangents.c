@@ -27,7 +27,7 @@ void __cdecl d3_ComputeSplineTangents(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* cu
 	e[0] = next->f[0] - current->f[0];
 	e[1] = next->f[1] - current->f[1];
 	e[2] = next->f[2] - current->f[2];
-	n1 = (float) current->i;
+	n1 = current->i;
 	s = K_6628A0 / n1;
 	e[0] *= s;
 	e[1] *= s;
@@ -41,7 +41,7 @@ void __cdecl d3_ComputeSplineTangents(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* cu
 	current->f[7] = n1 * d[0];
 	current->f[8] = n1 * d[1];
 	current->f[9] = n1 * d[2];
-	n0 = (float) previous->i;
+	n0 = previous->i;
 	previous->f[11] = n0 * d[0];
 	previous->f[12] = n0 * d[1];
 	previous->f[13] = n0 * d[2];
@@ -55,7 +55,7 @@ void __cdecl d3_ComputeSplineTangents(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* cu
 	e[0] = next->f[4] - current->f[4];
 	e[1] = next->f[5] - current->f[5];
 	e[2] = next->f[6] - current->f[6];
-	n1 = (float) current->i;
+	n1 = current->i;
 	s = K_6628A0 / n1;
 	e[0] *= s;
 	e[1] *= s;
@@ -69,7 +69,7 @@ void __cdecl d3_ComputeSplineTangents(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* cu
 	current->f[15] = n1 * d[0];
 	current->f[16] = n1 * d[1];
 	current->f[17] = n1 * d[2];
-	n0 = (float) previous->i;
+	n0 = previous->i;
 	previous->f[18] = n0 * d[0];
 	previous->f[19] = n0 * d[1];
 	previous->f[20] = n0 * d[2];

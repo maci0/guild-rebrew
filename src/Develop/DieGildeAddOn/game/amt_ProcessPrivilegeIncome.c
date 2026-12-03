@@ -50,7 +50,7 @@ void __cdecl cm_RequestModifyHealth(int, int);
 /* ADDRESS: GOLDDE 0x004e88d0 */
 int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 {
-	PRIVILEGE_INCOME_INFO* out = (PRIVILEGE_INCOME_INFO*) out_ptr;
+	PRIVILEGE_INCOME_INFO* out = out_ptr;
 	Rec18 q;
 	int info[9];
 	float mult;
@@ -84,11 +84,11 @@ int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr
 		gm_GetLawEntry(0xf, info);
 		mult = g_665264[info[6]];
 		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].grade), &q);
-		out->vb = (int) ((q.xc << 5) * mult);
+		out->vb = ((q.xc << 5) * mult);
 		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].class_166), &q);
-		out->va = (int) ((q.xc << 5) * mult);
+		out->va = ((q.xc << 5) * mult);
 		amt_GetRoleTemplate(out->c, &q);
-		out->vc = (int) ((q.xc << 5) * mult);
+		out->vc = ((q.xc << 5) * mult);
 		r = 1;
 		if (pay != 0) {
 			w = gm_GetGuildHall(1);
@@ -111,7 +111,7 @@ int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr
 				gm_QueuedCommandCount++;
 			}
 			if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_type) == 3) {
-				amount = (gm_RandomMod((unsigned short) (q.x8 + 2)) + q.x8) * 6400;
+				amount = (gm_RandomMod((q.x8 + 2)) + q.x8) * 6400;
 				cm_RequestTransferCurrencyNoKill((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), -1, 0, amount);
 				cm_RequestModifyHealth((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), q.x8);
 				gm_QueuedCommandCount += 2;

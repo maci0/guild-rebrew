@@ -56,11 +56,11 @@ unsigned int __cdecl hmt_CreateBinaryFile(void)
 	if (hist.n0 <= 0) {
 		return 0xffffffff;
 	}
-	hist.r1 = (HistRec*) m_alloc((unsigned int) hist.n1 * sizeof(HistRec), "hmt_CreateBinaryFile");
+	hist.r1 = m_alloc((unsigned int) hist.n1 * sizeof(HistRec), "hmt_CreateBinaryFile");
 	if (hist.r1 == 0) {
 		goto err;
 	}
-	hist.r0 = (HistRec*) m_alloc((unsigned int) hist.n0 * sizeof(HistRec), "hmt_CreateBinaryFile");
+	hist.r0 = m_alloc((unsigned int) hist.n0 * sizeof(HistRec), "hmt_CreateBinaryFile");
 	if (hist.r0 == 0) {
 		goto err;
 	}

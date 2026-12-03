@@ -95,8 +95,8 @@ char __cdecl d3_CollectFloorLightCallback(char* node, LightIter* it)
 	w = sc->width;
 	offset = w * centerY + centerX;
 	if (scale > g_6629c8) {
-		r = (int) scale;
-		r2 = (int) (scale * scale + g_6628cc);
+		r = scale;
+		r2 = (scale * scale + g_6628cc);
 		y0 = centerY - r;
 		if (y0 < 0) {
 			y0 = 0;

@@ -62,8 +62,8 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	memset(slots, 0, sizeof(slots));
 	idx = *(unsigned short*) ((int) &gm_LocalPlayerSlot);
 	slots[0] = 1;
-	value = (int) ((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *(float*) &g_6628ac
-		+ (float) gm_CalculateGebaeudeValue(record, 100) * *(float*) &g_662b10);
+	value = ((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *&g_6628ac
+		+ (float) gm_CalculateGebaeudeValue(record, 100) * *&g_662b10);
 	if (gm_CheckPrivilege(0x1b, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c), slots) & 2) {
 		value = value / 2;
 	}
@@ -85,7 +85,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		return 0;
 	}
 	if (he_HasNoActiveAction0x2e(obj, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)) == 0) {
-		io_FormatTextBuffer(text, 0x1704, *(unsigned short*) obj);
+		io_FormatTextBuffer(text, 0x1704, *obj);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
@@ -95,7 +95,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		return 0;
 	}
 	if (he_HasNoActiveAction0x88(obj, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c)) == 0) {
-		io_FormatTextBuffer(text, 0x409f, *(unsigned short*) obj);
+		io_FormatTextBuffer(text, 0x409f, *obj);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
@@ -106,7 +106,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	d2_SetForm(dlg, 1);
 	evid = d2_GetWindowListItem(dlg, 1,
 		io_AppendText((char*) (0x1700), 0x1711, value, *(unsigned short*) (record + 0x27),
-			*(unsigned char*) record * 0xe + 0x48e));
+			*record * 0xe + 0x48e));
 	/* The native 0x1705 text and later packet share ev. */
 	memset(ids, 0xff, 6 * sizeof(unsigned int));
 	ids[0] = dlg;
@@ -131,7 +131,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 			cm_SendCopyEntityData(ev);
 			cm_SendTraceEnd((char*) &g_67eac4);
 			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25),
-				*(unsigned char*) record * 0xe + 0x48e);
+				*record * 0xe + 0x48e);
 			d2_ShowModalMessageBox(text2, 0);
 			d2_DialogCloseRequested = 1;
 			count = 1;

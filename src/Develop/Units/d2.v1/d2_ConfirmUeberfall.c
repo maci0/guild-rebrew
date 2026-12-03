@@ -100,9 +100,9 @@ int __cdecl d2_ConfirmUeberfall(char* name)
 				}
 				if (p == 0) {
 					pkt.type = 0x48;
-					pkt.x8 = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (((char*)d2_InteriorBuilding) + 0x27)].entity_id);
+					pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (((char*)d2_InteriorBuilding) + 0x27)].entity_id);
 					pkt.xc = *(int*) (((char*)d2_InteriorBuilding) + 1);
-					pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 2;
 					strcpy(pkt.str, name);
 					for (i = 0; i < 8; i++) {

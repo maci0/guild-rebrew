@@ -35,7 +35,7 @@ char* __cdecl d3_FindNearestEscapeNode(char* e)
 		dx = pos[0] - *(float*) (c + 0x4c);
 		dy = pos[1] - *(float*) (c + 0x50);
 		dz = pos[2] - *(float*) (c + 0x54);
-		d = (float) sqrt(dz * dz + dy * dy + dx * dx);
+		d = sqrt(dz * dz + dy * dy + dx * dx);
 		if (d < best) {
 			best = d;
 			res = c;

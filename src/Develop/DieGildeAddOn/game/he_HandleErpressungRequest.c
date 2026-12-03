@@ -21,7 +21,7 @@ int __cdecl he_HandleErpressungRequest(void* entity, void* request)
 		d2_RunErpressungDialog(entity, request);
 		return 2;
 	}
-	if (mode == 1 && *(char*) ((char*) entity + 2) == 6) {
+	if (mode == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d54);
 	}
 	return 2;

@@ -31,8 +31,6 @@ int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
 {
 #if defined(REBREW_GOLD)
 #define GESETZ_CONFIRM_BUTTON 0
-#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
-#define io_RightButtonReleased (*(int*) 0x14673a0)
 #else
 #define GESETZ_CONFIRM_BUTTON 2
 #endif

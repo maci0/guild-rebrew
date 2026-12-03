@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
@@ -34,11 +35,9 @@ void __cdecl d2_FormatCandidateRolePair(char* o, char* buf);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x571c90: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8
 #define ADDR_1015F50 0xfbb3b0
-#define ADDR_1015F4C 0xfbb3ac
 #else
 #define ADDR_1016198 0x1016198
 #define ADDR_1015F50 0x1015f50
-#define ADDR_1015F4C 0x1015f4c
 #endif
 /* ADDRESS: GOLDTL 0x0058bfd0 */
 /* ADDRESS: GOLDDE 0x00571c90 */
@@ -101,7 +100,7 @@ void __cdecl d2_RenderCandidateStatCards(int* ctx)
 	if (n > 0) {
 		r = ctx + 0xb;
 		do {
-			h = *(int*) (ctx[2] * 0x3cc + ADDR_1015F4C);
+			h = *(int*) (ctx[2] * 0x3cc + (int) d2_WindowMetricsView);
 			y = (h - *(short*) (d2_FileObjTable + 0x2399c)) / 2;
 			r[-1] = d2_AddElementToWindow(y,
 			                     *(int*) (ctx[2] * 0x3cc + ADDR_1015F50) * i + 2,
@@ -118,13 +117,13 @@ void __cdecl d2_RenderCandidateStatCards(int* ctx)
 			h = d2_EqualizeWindowButtonWidths(0, y, buf, ctx[2]);
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_06c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].width)) =
-			    *(int*) (ctx[2] * 0x3cc + ADDR_1015F4C);
+			    *(int*) (ctx[2] * 0x3cc + (int) d2_WindowMetricsView);
 			d2_SetElementFont(h, 0x54);
 			y += 0xd;
 			h = d2_EqualizeWindowButtonWidths(0, y, buf2, ctx[2]);
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].value_06c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h].width)) =
-			    *(int*) (ctx[2] * 0x3cc + ADDR_1015F4C);
+			    *(int*) (ctx[2] * 0x3cc + (int) d2_WindowMetricsView);
 			d2_SetElementFont(h, 0x54);
 			y += 0x12;
 			j = 0;

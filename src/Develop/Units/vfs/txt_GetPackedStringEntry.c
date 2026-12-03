@@ -10,7 +10,7 @@ char* __cdecl txt_GetPackedStringEntry(char* entries, int index, int mode)
 	int len;
 	char mode_c;
 
-	mode_c = (char) mode;
+	mode_c = mode;
 	p = entries;
 	i = 0;
 	alt = (char*) mode;

@@ -20,17 +20,17 @@ int __cdecl ai_CompareOfficeCandidates(unsigned short* subjectEntity, unsigned s
 		return 0;
 	if (subjectEntity == candidateA)
 		return 1;
-	d2 = (float)(gm_CalcEntityFavor(*candidateA, *subjectEntity, 1));
+	d2 = (gm_CalcEntityFavor(*candidateA, *subjectEntity, 1));
 	q2 = gm_GetEntitySkill((char*) candidateA, 4);
-	d3 = (float)(gm_CalcEntityFavor(*candidateB, *subjectEntity, 1));
+	d3 = (gm_CalcEntityFavor(*candidateB, *subjectEntity, 1));
 	q3 = gm_GetEntitySkill((char*) candidateB, 4);
-	s2 = (float)(q2 * 0.34 + d2 * 0.66);
-	s3 = (float)(q3 * 0.34 + d3 * 0.66);
+	s2 = (q2 * 0.34 + d2 * 0.66);
+	s3 = (q3 * 0.34 + d3 * 0.66);
 	if (gm_HasActiveSpecialObject(candidateA, 0x2be) != 0)
 		d2 += 0.2f;
 	if (gm_HasActiveSpecialObject(candidateB, 0x2be) != 0)
 		d3 += 0.2f;
-	if (abs((int) (d2 - d3)) * 0.66 > abs((int) (q2 - q3)) * 0.33)
+	if (abs((d2 - d3)) * 0.66 > abs((q2 - q3)) * 0.33)
 		*comparisonOut = 1;
 	else
 		*comparisonOut = 2;

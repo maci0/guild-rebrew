@@ -125,7 +125,7 @@ int __cdecl d2_RunParentProfessionSelection(void)
 	if (d3_CurrentFloor != 0) {
 		base = d3_CurrentFloor;
 		*(unsigned char *) (base + 0x8036) =
-		    (unsigned char) ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
+		    ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
 	}
 	nnMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3ecc, (char *) 0x6a3ee8, 0);
 	nnFrau = ch_CreateCharacterAtSceneObject((char *) 0x6a3eb0, (char *) 0x6a3c34, 8);
@@ -155,7 +155,7 @@ int __cdecl d2_RunParentProfessionSelection(void)
 				}
 				if (i < 6) {
 					d2_SetForm(obj, 0);
-					io_AppendText((char*) (0x6811b0));
+					io_AppendText(str_dollar_C);
 					io_AppendText((char*) (0x1ae6), i + 0x1aea);
 					if (i % 2) {
 						parentA = *(Vec3 *) (d3_ActiveCamera + 0xfc);
@@ -211,7 +211,7 @@ slot_found:
 			}
 			if (i >= 6) {
 				d2_SetForm(obj, 0);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 				d2_SetFormVisibility(obj, 0);
 				d3_FreeObjectAnimation(d3_ActiveCamera);
 				d3_CameraAnimating = 0;

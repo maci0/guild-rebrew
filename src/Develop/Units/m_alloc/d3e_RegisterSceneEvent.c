@@ -26,7 +26,7 @@ char __cdecl d3e_RegisterSceneEvent(char* o, int idx, int id, char* name)
 	if (idx != 0) {
 		if (id != 0) {
 			if (*(Event**) (o + 0x3c8) == 0) {
-				*(Event**) (o + 0x3c8) = (Event*) m_alloc(0x39c, g_67a5bc);
+				*(Event**) (o + 0x3c8) = m_alloc(0x39c, g_67a5bc);
 			}
 			(*(Event**) (o + 0x3c8))[idx].name[0x7f] = 0;
 			strncpy((*(Event**) (o + 0x3c8))[idx].name, name, 0x7f);

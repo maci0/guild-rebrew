@@ -100,6 +100,7 @@ typedef struct EMITTER_TEXTURE_INFO {
 
 #pragma data_seg(".text")
 #include <stdlib.h>
+extern float d3_TwoPi;
 
 #define STRIDE_453470 0x54
 #define RAND_UNIT_453470 (*(float*) 0x662a18)
@@ -114,10 +115,8 @@ void __cdecl d3_NormalizeVector(float* v);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510: addresses read from its body (D18) */
 #define ADDR_662A18 0x615938
-#define ADDR_6628C8 0x6157e8
 #else
 #define ADDR_662A18 0x662a18
-#define ADDR_6628C8 0x6628c8
 #endif
 /* ADDRESS: GOLDTL 0x00452c60 */
 /* ADDRESS: GOLDDE 0x00448510 */
@@ -140,7 +139,7 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 	den = 1;
 	if (e->f24 == t)
 		return 1;
-	w = (float) sqrt(e->f74 * e->f74 + e->f78 * e->f78 + e->f7c * e->f7c);
+	w = sqrt(e->f74 * e->f74 + e->f78 * e->f78 + e->f7c * e->f7c);
 	len = w;
 	if (e->f68 > e->f6c)
 		len = -len;
@@ -159,15 +158,15 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 			if ((e->d4 & 0x80) && !(e->d5 & 2))
 				continue;
 			cnt++;
-			p->f10 = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
-			p->f14 = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
-			p->f18 = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
-			p->f1c = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
-			p->f0c = (float) rand() * *(float*) ADDR_662A18 * *(float*) ADDR_6628C8;
-			p->f50 = (char) (i % den);
-			p->f4e = (char) ((rand() & e->d3) + e->d2);
-			p->f4d = (char) ((rand() & e->d3) + e->d1);
-			p->f4c = (char) ((rand() & e->d3) + e->d0);
+			p->f10 = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
+			p->f14 = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
+			p->f18 = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
+			p->f1c = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
+			p->f0c = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
+			p->f50 = (i % den);
+			p->f4e = ((rand() & e->d3) + e->d2);
+			p->f4d = ((rand() & e->d3) + e->d1);
+			p->f4c = ((rand() & e->d3) + e->d0);
 			p->f4f = 0;
 			p->f30 = t;
 			v[0] = (float) rand() * *(float*) ADDR_662A18 - 0.5f;
@@ -201,10 +200,10 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 			p->f00 += v[0];
 			p->f04 += v[1];
 			p->f08 += v[2];
-			v[0] = (float) sin(p->f10);
-			v[1] = (float) sin(p->f14);
-			v[2] = (float) sin(p->f18);
-			v[3] = (float) sin(p->f1c);
+			v[0] = sin(p->f10);
+			v[1] = sin(p->f14);
+			v[2] = sin(p->f18);
+			v[3] = sin(p->f1c);
 			p->f38 = v[0] * e->f48 + p->f20;
 			p->f3c = v[1] * e->f4c + p->f24;
 			p->f40 = v[2] * e->f50 + p->f28;
@@ -214,24 +213,24 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 			unsigned int d;
 
 			d = t - p->f30;
-			dt = (float) d;
+			dt = d;
 			if (dt > 150.0f) {
 				p->f34 += t - p->f30;
 				dt = 0.0f;
 			}
-			age = (int) (t - p->f34);
+			age = (t - p->f34);
 			p->f30 = t;
 			if (e->d4 & 0x1f)
-				p->f50 = (char) ((age / (e->d4 & 0x1f)) % den);
+				p->f50 = ((age / (e->d4 & 0x1f)) % den);
 			p->f10 += dt * e->f58;
 			p->f14 += dt * e->f5c;
 			p->f18 += dt * e->f60;
 			p->f1c += dt * e->f64;
-			p->f10 = (float) fmod(p->f10, 6.283185307179586);
-			p->f14 = (float) fmod(p->f14, 6.283185307179586);
-			p->f18 = (float) fmod(p->f18, 6.283185307179586);
-			p->f1c = (float) fmod(p->f1c, 6.283185307179586);
-			p->f0c = (float) fmod(p->f0c + dt * e->fbc, 6.283185307179586);
+			p->f10 = fmod(p->f10, 6.283185307179586);
+			p->f14 = fmod(p->f14, 6.283185307179586);
+			p->f18 = fmod(p->f18, 6.283185307179586);
+			p->f1c = fmod(p->f1c, 6.283185307179586);
+			p->f0c = fmod(p->f0c + dt * e->fbc, 6.283185307179586);
 			p->f00 += dt * e->f98;
 			p->f04 += dt * e->f9c;
 			p->f08 += dt * e->fa0;
@@ -241,10 +240,10 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
 			p->f20 += dt * v[0];
 			p->f24 += dt * v[1];
 			p->f28 += dt * v[2];
-			v[0] = (float) sin(p->f10);
-			v[1] = (float) sin(p->f14);
-			v[2] = (float) sin(p->f18);
-			v[3] = (float) sin(p->f1c);
+			v[0] = sin(p->f10);
+			v[1] = sin(p->f14);
+			v[2] = sin(p->f18);
+			v[3] = sin(p->f1c);
 			p->f38 = v[0] * e->f48 + p->f20;
 			p->f3c = v[1] * e->f4c + p->f24;
 			p->f40 = v[2] * e->f50 + p->f28;
@@ -301,7 +300,7 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 	float t;
 	float v[4];
 
-	e = (char*) a1;
+	e = a1;
 	cnt = 1;
 	if (*(int*) (e + 0x24) == tick) {
 		return 1;
@@ -309,9 +308,9 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 	t = sqrt(*(float*) (e + 0x74) * *(float*) (e + 0x74) +
 		*(float*) (e + 0x78) * *(float*) (e + 0x78) +
 		*(float*) (e + 0x7c) * *(float*) (e + 0x7c));
-	len = (float) t;
+	len = t;
 	if (*(unsigned char*) (e + 0xd4) & 0x80) {
-		wanted = (int) ((float) *(int*) (e + 0xd8) * *(float*) (e + 0xb4));
+		wanted = ((float) *(int*) (e + 0xd8) * *(float*) (e + 0xb4));
 	} else {
 		wanted = *(int*) (e + 0xd8);
 	}
@@ -346,7 +345,7 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				TWO_PI_F_453470;
 			*(float*) (p + 0x0c) = (float) rand() * RAND_UNIT_453470 *
 				TWO_PI_F_453470;
-			*(unsigned char*) (p + 0x50) = (unsigned char) (i % cnt);
+			*(unsigned char*) (p + 0x50) = (i % cnt);
 			*(unsigned char*) (p + 0x4e) = (unsigned char) (rand() &
 				*(unsigned char*) (e + 0xd3)) +
 				*(unsigned char*) (e + 0xd2);
@@ -408,7 +407,7 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				v[2] -= *(float*) (p + 0x28);
 				d3_NormalizeVector(v);
 				r = (float) rand() * RAND_UNIT_453470;
-				*(int*) (p + 0x34) = (int) ((double) tick -
+				*(int*) (p + 0x34) = ((double) tick -
 					(float) *(int*) (e + 0xcc) * r);
 				r = r * *(float*) (e + 0x70);
 				*(float*) (p + 0x20) += v[0] * r;
@@ -427,10 +426,10 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			*(float*) (p) += v[0];
 			*(float*) (p + 4) += v[1];
 			*(float*) (p + 8) += v[2];
-			v[0] = (float) sin(*(float*) (p + 0x10));
-			v[1] = (float) sin(*(float*) (p + 0x14));
-			v[2] = (float) sin(*(float*) (p + 0x18));
-			v[3] = (float) sin(*(float*) (p + 0x1c));
+			v[0] = sin(*(float*) (p + 0x10));
+			v[1] = sin(*(float*) (p + 0x14));
+			v[2] = sin(*(float*) (p + 0x18));
+			v[3] = sin(*(float*) (p + 0x1c));
 			*(float*) (p + 0x38) = v[0] * *(float*) (e + 0x48) +
 				*(float*) (p + 0x20);
 			*(float*) (p + 0x3c) = v[1] * *(float*) (e + 0x4c) +
@@ -444,16 +443,16 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			unsigned int d;
 
 			d = tick - *(unsigned int*) (p + 0x30);
-			dt = (float) d;
+			dt = d;
 			if (dt > 150.0f) {
 				*(unsigned int*) (p + 0x34) +=
 					tick - *(unsigned int*) (p + 0x30);
 				dt = 0.0f;
 			}
-			age = (int) (tick - *(unsigned int*) (p + 0x34));
+			age = (tick - *(unsigned int*) (p + 0x34));
 			*(unsigned int*) (p + 0x30) = tick;
 			if (*(unsigned char*) (e + 0xd4) & 0x1f) {
-				*(unsigned char*) (p + 0x50) = (unsigned char) (
+				*(unsigned char*) (p + 0x50) = (
 					(age / (*(unsigned char*) (e + 0xd4) & 0x1f)) %
 					cnt);
 			}
@@ -461,15 +460,15 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			*(float*) (p + 0x14) += dt * *(float*) (e + 0x5c);
 			*(float*) (p + 0x18) += dt * *(float*) (e + 0x60);
 			*(float*) (p + 0x1c) += dt * *(float*) (e + 0x64);
-			*(float*) (p + 0x10) = (float) fmod(*(float*) (p + 0x10),
+			*(float*) (p + 0x10) = fmod(*(float*) (p + 0x10),
 				6.2831854820251465);
-			*(float*) (p + 0x14) = (float) fmod(*(float*) (p + 0x14),
+			*(float*) (p + 0x14) = fmod(*(float*) (p + 0x14),
 				6.2831854820251465);
-			*(float*) (p + 0x18) = (float) fmod(*(float*) (p + 0x18),
+			*(float*) (p + 0x18) = fmod(*(float*) (p + 0x18),
 				6.2831854820251465);
-			*(float*) (p + 0x1c) = (float) fmod(*(float*) (p + 0x1c),
+			*(float*) (p + 0x1c) = fmod(*(float*) (p + 0x1c),
 				6.2831854820251465);
-			*(float*) (p + 0x0c) = (float) fmod(
+			*(float*) (p + 0x0c) = fmod(
 				*(float*) (p + 0x0c) + dt * *(float*) (e + 0xbc),
 				6.2831854820251465);
 			*(float*) (p) += dt * *(float*) (e + 0x98);
@@ -481,10 +480,10 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 			*(float*) (p + 0x20) += dt * v[0];
 			*(float*) (p + 0x24) += dt * v[1];
 			*(float*) (p + 0x28) += dt * v[2];
-			v[0] = (float) sin(*(float*) (p + 0x10));
-			v[1] = (float) sin(*(float*) (p + 0x14));
-			v[2] = (float) sin(*(float*) (p + 0x18));
-			v[3] = (float) sin(*(float*) (p + 0x1c));
+			v[0] = sin(*(float*) (p + 0x10));
+			v[1] = sin(*(float*) (p + 0x14));
+			v[2] = sin(*(float*) (p + 0x18));
+			v[3] = sin(*(float*) (p + 0x1c));
 			*(float*) (p + 0x38) = v[0] * *(float*) (e + 0x48) +
 				*(float*) (p + 0x20);
 			*(float*) (p + 0x3c) = v[1] * *(float*) (e + 0x4c) +
@@ -506,14 +505,14 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				*(float*) (p + 8) *= *(float*) (e + 0xac);
 			}
 			if (age < *(int*) (e + 0xc4)) {
-				*(char*) (p + 0x4f) = (char) MAX(0.0f, MIN(255.0f,
+				p[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					(1.0f - (float) (*(int*) (e + 0xc4) - age) *
 					*(float*) (e + 0x38)) * *(float*) (p + 0x44)));
 			} else if (age < *(int*) (e + 0xc8)) {
-				*(char*) (p + 0x4f) = (char) MAX(0.0f, MIN(255.0f,
+				p[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					*(float*) (p + 0x44)));
 			} else if (age < *(int*) (e + 0xcc)) {
-				*(char*) (p + 0x4f) = (char) MAX(0.0f, MIN(255.0f,
+				p[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					(float) (*(int*) (e + 0xcc) - age) *
 					*(float*) (p + 0x44) * *(float*) (e + 0x3c)));
 			} else {

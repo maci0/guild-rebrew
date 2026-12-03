@@ -43,7 +43,7 @@ int __cdecl d2_AddWindowImage(int x, int y, int image, int window_id, int contex
         ReportClientMessage("Too many objects on window!");
         return -1;
     }
-    window->list[window->count] = d2_CreateElementAt((short)(window->x + x), (short)(window->y - (short) window->scroll + y), image);
+    window->list[window->count] = d2_CreateElementAt((window->x + x), (window->y - (short) window->scroll + y), image);
     element = window->list[window->count];
     if (element != -1) {
         d2_ReorderControlInWindow(element, (void*) window);
@@ -84,16 +84,16 @@ int __cdecl d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleTy
 	if (id != -1) {
 		d2_InsertControlAfterWindow(id, w);
 		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].parent) = (int) w;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_050) = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_050);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_048) = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_048);
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_050) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_050);
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_048) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_048);
 		d2_SetElementScale(id, scaleType);
 		w->count++;
-		if ((*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) + y > (*(int*) &w->pad3c[0x218])) {
-			(*(int*) &w->pad3c[0x218]) = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) + y;
+		if ((*&((D2_CONTROL_TL*)d2_Controls)[id].height) + y > (*(int*) &w->pad3c[0x218])) {
+			(*(int*) &w->pad3c[0x218]) = (*&((D2_CONTROL_TL*)d2_Controls)[id].height) + y;
 		}
 	}
 	return id;

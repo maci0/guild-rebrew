@@ -51,7 +51,7 @@ void __cdecl SaveGroup(void* name, int count, ITEM_448a00** list)
 	}
 	for (i = 0; i < count; i++) {
 		d3_UnlinkObject(list[i]);
-		d3_AttachSceneNode((ITEM_448a00*) kinder, list[i]);
+		d3_AttachSceneNode(kinder, list[i]);
 	}
 	cont = vfs_Tfopen(name, s_6790b0, vfs_RootDir);
 	vfs_WriteInt((int) cont, 0x3a6c00bb);

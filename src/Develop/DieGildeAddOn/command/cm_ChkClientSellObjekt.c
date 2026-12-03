@@ -69,7 +69,7 @@ int __cdecl cm_ChkClientSellObjekt(char* request)
 			obj = v12;
 		}
 		if (*(int*) (request + 0x23) != 0 && obj != 0) {
-			if (gm_QueryEntitySum(*(int*) (obj + 0x178), *(char*) (request + 0x1e)) <
+			if (gm_QueryEntitySum(*(int*) (obj + 0x178), request[0x1e]) <
 			    *(int*) (request + 0x1f) * *(int*) (request + 0x23)) {
 				return 1;
 			}

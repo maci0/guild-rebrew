@@ -124,10 +124,10 @@ int __cdecl d3_UpdateCameraFromMouse(void)
 	s902 = io_PolledCursorY;
 	if (g_14ce8e8 != 0) {
 		if (g_774774 == 0) {
-			g_774754 = (int) io_ActiveCursorX;
-			g_774758 = (int) io_ActiveCursorY;
-			g_773e38 = (int) io_ActiveCursorX;
-			g_773df8 = (int) io_ActiveCursorY;
+			g_774754 = io_ActiveCursorX;
+			g_774758 = io_ActiveCursorY;
+			g_773e38 = io_ActiveCursorX;
+			g_773df8 = io_ActiveCursorY;
 			g_774774 = 1;
 			g_6772c4 = 0;
 			g_773e00 = d2_MouseRightBoundary;
@@ -145,8 +145,8 @@ int __cdecl d3_UpdateCameraFromMouse(void)
 		if (g_77475c == 0) {
 			g_77475c = 1;
 			g_774764 = d3_CameraHeightFraction;
-			g_774644 = (int) io_PolledCursorState;
-			g_773e3c = (int) s902;
+			g_774644 = io_PolledCursorState;
+			g_773e3c = s902;
 			g_774768 = g_774694;
 			g_774770 = cam->pos.y - ((g_6a2560 - g_6a2558) * g_774764 + g_6a255c);
 			d2_MouseBottomBoundary = g_773e3c - (int) ((1.0 - g_774768) * g_665e10);
@@ -161,12 +161,12 @@ L2:
 L4:
 	if (g_77475c != 0) {
 		g_77475c = 0;
-		g_773df8 = (int) s902;
+		g_773df8 = s902;
 		n = g_773df8 - g_773e3c;
 		d2_MouseRightBoundary = 0x7d00;
 		d2_MouseBottomBoundary = 0x7d00;
 		g_774764 = g_774764 + n * 0.004;
-		g_773e38 = (int) io_PolledCursorState;
+		g_773e38 = io_PolledCursorState;
 		g_6b5c80 = -0x7d00;
 		d2_MouseTopBoundary = -0x7d00;
 	}
@@ -244,10 +244,10 @@ afterFirst:
 	}
 	d3_CameraHeightFraction = d3_CameraHeightFraction + (float) dt * 0.1f;
 	if (d3_CameraHeightFraction > 1.0) {
-		d3_CameraHeightFraction = (float) 1.0;
+		d3_CameraHeightFraction = 1.0;
 	}
 	if (d3_CameraHeightFraction < 0.0) {
-		d3_CameraHeightFraction = (float) 0.0;
+		d3_CameraHeightFraction = 0.0;
 	}
 	d3_SetCameraHeightFraction(d3_CameraHeightFraction);
 	ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
@@ -278,7 +278,7 @@ predict:
 	d.y = -((float) ((int) io_PolledCursorY - g_773df8)) * t;
 	q.x = mat[8] * d3_UnitAxisVectors[2] + mat[4] * d3_UnitAxisVectors[1] + mat[0] * d3_UnitAxisVectors[0];
 	q.z = mat[10] * d3_UnitAxisVectors[2] + mat[6] * d3_UnitAxisVectors[1] + mat[2] * d3_UnitAxisVectors[0];
-	if ((float) sqrt((double) (q.x * q.x + q.z * q.z)) < 0.1f) {
+	if ((float) sqrt((q.x * q.x + q.z * q.z)) < 0.1f) {
 		v.y = d.y;
 		v.z = 0.0f;
 		q.x = mat[0] * d.x + mat[4] * d.y + mat[8] * 0.0f;
@@ -331,8 +331,8 @@ predict:
 	g_773e14 = v.x;
 	g_773e18 = v.y;
 	g_773e1c = v.z;
-	g_773e38 = (int) io_PolledCursorState;
-	g_773df8 = (int) io_PolledCursorY;
+	g_773e38 = io_PolledCursorState;
+	g_773df8 = io_PolledCursorY;
 	g_774760 = 1;
 tail:
 	ret = g_774760 - g_14ce900 + g_14ce904 + g_77475c;

@@ -13,9 +13,9 @@ char __cdecl d3_CollectConquerNode(int node)
 	int index;
 
 	if (strncmp(node, (int) &g_68b820, 0xa) == 0) {
-		index = *(int*) &g_772f10;
+		index = *&g_772f10;
 		*(int*) ((int) &g_9b46c0 + index * 4) = node;
-		*(int*) &g_772f10 = index + 1;
+		*&g_772f10 = index + 1;
 	}
 	return 1;
 }

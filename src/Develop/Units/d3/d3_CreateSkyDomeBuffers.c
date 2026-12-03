@@ -39,12 +39,12 @@ void __cdecl d3_CreateSkyDomeBuffers(IUnk** o)
 		d3_LastReleaseRefCount = o[0]->v->Release(o[0]);
 		o[0] = 0;
 	}
-	((D3_CREATE_VB_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[23])(((D3D_DEVICE_VIEW*)g_6b5de0), 0x600, 0x228, 0x1c4, 0, o);
+	((D3_CREATE_VB_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[23])((g_6b5de0), 0x600, 0x228, 0x1c4, 0, o);
 	ib = &o[1];
 	if (*ib != 0) {
 		d3_LastReleaseRefCount = (*ib)->v->Release(*ib);
 		*ib = 0;
 	}
-	((D3_CREATE_IB_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[24])(((D3D_DEVICE_VIEW*)g_6b5de0), 0x1a4, 0x228, 0x65, 0, ib);
+	((D3_CREATE_IB_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[24])((g_6b5de0), 0x1a4, 0x228, 0x65, 0, ib);
 	((int*) o)[3] = -1;
 }

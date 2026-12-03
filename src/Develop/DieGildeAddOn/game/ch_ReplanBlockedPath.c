@@ -1,8 +1,10 @@
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+extern char d3_Universes[];
 extern void* g_6b5c5c; extern int d3_ActiveScene; extern char* d3_CurrentFloor;
 extern double g_662908; extern float g_662914;  extern float g_6628cc; extern const float flt_1_0;
+extern float flt_1;
 int __cdecl d3sm_GetObjectSuperMap();
 int __cdecl ch_RestoreGridRegion();
 int __cdecl ch_MarkGridDiamond();
@@ -24,13 +26,10 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define m_alloc(size, tag) ((unsigned int)m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*)(ptr))
 #define g_6b5c5c (*(void**)0x63108c)
-#define d3_ActiveScene (*(int*)0x5fb5b0)
-#define d3_CurrentFloor (*(char**)0x633738)
 #define g_662914 (*(float*)0x5eb7f4)
 #define g_6628cc (*(float*)0x5eb7ac)
-#define flt_1_0 (*(float*)0x5eb780)
+#define flt_1_0 flt_1
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
-#define CH_PATH_CONTEXT 0xfd7ba0
 #define CH_PATH_RESULT 0x14696e0
 #define CH_PATH_STORAGE 0x14686e0
 #define CH_PATH_ALLOCATION_NAME 0x5f1a50
@@ -40,12 +39,9 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #elif defined(REBREW_GOLDDE)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define g_6b5c5c (*(void**)0x0065ef7c)
-#define d3_ActiveScene (*(int*)0x00624f50)
-#define d3_CurrentFloor (*(char**)0x00661620)
 #define g_662914 (*(float*)0x00615834)
 #define g_6628cc (*(float*)0x006157ec)
 #define flt_1_0 (*(float*)0x006157c0)
-#define CH_PATH_CONTEXT 0x00fe81c0
 #define CH_PATH_RESULT 0x01475b20
 #define CH_PATH_STORAGE 0x01474b20
 #define CH_PATH_ALLOCATION_NAME 0x00620a40
@@ -54,7 +50,6 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define CH_PATH_OFFSET_Z 0x0065ef60
 #else
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
-#define CH_PATH_CONTEXT 0x010432c0
 #define CH_PATH_RESULT 0x014d0c20
 #define CH_PATH_STORAGE 0x014cfc20
 #define CH_PATH_ALLOCATION_NAME 0x00675ac8
@@ -112,7 +107,7 @@ int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2)
     return -1;
   v35 = d3sm_GetObjectSuperMap(v27);
   ch_CopyMapBounds(((int)g_6b5c5c),v35);
-  v36 = (int)(0.5 + (g_662914 / *(float *)(v35 + 0x10)));
+  v36 = (0.5 + (g_662914 / *(float *)(v35 + 0x10)));
   if (v36 > 10)
     v36 = 10;
   v10 = *(int *)(v28 + 0xf8);
@@ -274,7 +269,7 @@ label_40892d:
       v10 = v6 + 2;
       for (; (v6 < v10 && (v6 < *(int *)(v28 + 0xf0))); v6 = v6 + 1) {
         v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + v6 * 2);
-        v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v6 * 2);
+        v22 = *(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v6 * 2);
         ch_MarkGridDiamond(v23,v22,v37,(v6 == *(int *)(v28 + 0xf0) - 1) ? 0xd : 1,v27);
       }
     }
@@ -339,8 +334,8 @@ label_40892d:
         } while (v6 < *(int *)(v28 + 0xf0));
       }
       v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + v27 * 2);
-      v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v27 * 2);
-      if ((*(int *)(a0 + 0x88) == CH_PATH_CONTEXT) || (v27 = 2, d3_CurrentFloor))
+      v22 = *(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v27 * 2);
+      if ((*(int *)(a0 + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor))
         v27 = 5;
       v4 = ch_FindWalkableCell(v35,*(int *)(a0 + 0x34) + 0x4c,v28 + 0x144,v23,v22,&v14,&v26,v36 * v27,*(unsigned int *)(v28 + 0x160) | 1);
       v13 = v35;
@@ -353,7 +348,7 @@ label_40892d:
       (*(int *)(CH_PATH_RESULT + 8)) = CH_PATH_STORAGE;
       (*(int *)(CH_PATH_RESULT + 4)) = 0x200;
       if (*(int *)(*(int *)(v35 + 0x24) + (int)(*(int *)(v35 + 0x20) * v15 + (int)v24) * 0x1c) == 0xd) { 
-        if ((*(int *)(a0 + 0x88) == CH_PATH_CONTEXT) || (v27 = 2, d3_CurrentFloor))
+        if ((*(int *)(a0 + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor))
           v27 = 5;
         v4 = ch_FindWalkableCell(v35,*(int *)(a0 + 0x34) + 0x4c,v28 + 0x144,v24,v15,&v14,&v26,v36 * v27,*(unsigned int *)(v28 + 0x160) | 1);
         if (v4) { 
@@ -399,7 +394,7 @@ label_40892d:
       *(unsigned int *)(v28 + 0xfc) = 0xffffffff;
       v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + -2 + (v16 + v10) * 2);
       v1 = (float *)(v28 + 0x124);
-      v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + -1 + *(int *)(v28 + 0xf0) * 2);
+      v22 = *(unsigned char *)(*(int *)(v28 + 0xf4) + -1 + *(int *)(v28 + 0xf0) * 2);
       v18 = v13;
       d3_GridPointToWorld(v13,v23,v22,v1);
       v27 = *(int *)(v28 + 0xf0);

@@ -21,7 +21,7 @@ int __cdecl cm_SendRawEntityPacket(char* rec, int size, char* src)
 	tmp[0] = 0x1c;
 	if (gm_LookupEntityRecordById(*(int*) (rec + 8)) == 0)
 		return -1;
-	p = (char*) m_alloc(size + 0xf8, RAW_PACKET_ALLOC_TAG);
+	p = m_alloc(size + 0xf8, RAW_PACKET_ALLOC_TAG);
 	memcpy(p, rec, 0xf8);
 	memcpy(p + 0xf8, src, size);
 	cm_StageRawPacketPayload(size + 0xf8, p);

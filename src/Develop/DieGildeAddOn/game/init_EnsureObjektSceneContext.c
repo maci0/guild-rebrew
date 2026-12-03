@@ -35,7 +35,7 @@ int __cdecl init_EnsureObjektSceneContext(char* object)
             if (index == -1) {
                 return index;
             }
-            ((signed char*) init_SceneContextIndices)[*(unsigned short*) object] = (signed char) index;
+            ((signed char*) init_SceneContextIndices)[*(unsigned short*) object] = index;
             ((D3_UNIVERSE_VIEW*) d3_Universes)[index].verwendet = 1;
             strcpy((char*) &((D3_UNIVERSE_VIEW*) d3_Universes)[index],
                 g_item_def_table + *(unsigned short*) object * 0x41 + 1);

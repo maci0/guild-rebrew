@@ -18,7 +18,7 @@ void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t)
 	int i;
 
 	w = *(short*) (d2_FileObjTable + t * 0x54 + 0x50) + 2;
-	n = (int) (len * 0.04761905f);
+	n = (len * 0.04761905f);
 	rem = n % 2;
 	n /= 2;
 	for (i = 0; i < n; i++) {

@@ -3,6 +3,8 @@ void __cdecl he_FreeAllActions(void);
 int __cdecl ls_ReadVfsDataChecked(void *, int, int, void *);
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int ls_SaveVersion;
+extern int he_ActionSlots;
+extern int he_EventDeals;
 
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDE 0x0050de20 */
@@ -22,7 +24,7 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
     i = 0;
     if (cnt > 0) {
         do {
-            rec = (unsigned char *)0x77e980 + i * 0x14c;
+            rec = (unsigned char *) &he_ActionSlots + i * 0x14c;
             if (!ls_ReadVfsDataChecked(rec + 0x00, 1, 1, S))
                 return 0;
             if (!ls_ReadVfsDataChecked(rec + 0x04, 4, 1, S))
@@ -55,27 +57,27 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
             if (!ls_ReadVfsDataChecked(rec + 0x80, 4, 1, S))
                 return 0;
             if (*(int *)(rec + 0x80) != 0) {
-                p = (unsigned char *)m_alloc(0x400, (char*)0x68af74);
+                p = m_alloc(0x400, (char*)0x68af74);
                 *(unsigned char **)(rec + 0x7c) = p;
                 if (!ls_ReadVfsDataChecked(p, *(int *)(rec + 0x80), 1, S))
                     return 0;
             }
-            if (*(unsigned char *)(rec + 0x00) == 0x0c) {
+            if (rec[0x00] == 0x0c) {
                 if (!ls_ReadVfsDataChecked(rec + 0xac, c2, 1, S))
                     return 0;
                 *(unsigned char **)(rec + 0xbc) =
-                    (unsigned char *)m_alloc(0x58, (char*)0x6a24b4);
-            } else if (*(unsigned char *)(rec + 0x00) == 0x0d) {
+                    m_alloc(0x58, (char*)0x6a24b4);
+            } else if (rec[0x00] == 0x0d) {
                 if (!ls_ReadVfsDataChecked(rec + 0xac, c2, 1, S))
                     return 0;
                 *(int *)(rec + 0xbc) = -1;
                 if (*(int *)(rec + 0x70) == 6)
-                    *(unsigned char *)(rec + 0xd0) = 0;
+                    rec[0xd0] = 0;
             } else {
                 if (!ls_ReadVfsDataChecked(rec + 0xac, c2, 1, S))
                     return 0;
             }
-            if (*(unsigned char *)(rec + 0x78) & 8) {
+            if (rec[0x78] & 8) {
                 *(unsigned char **)(0x7d1980 + 4 * g_7749d8) = rec;
                 g_7749d8 += 1;
             }
@@ -88,7 +90,7 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
         return 0;
     if (cnt > 0) {
         for (i = 0; i < cnt; i++) {
-            rec = (unsigned char *)0x7d2020 + i * 0xa4;
+            rec = (unsigned char *) &he_EventDeals + i * 0xa4;
             *(int *)rec = 0;
             if (!ls_ReadVfsDataChecked(rec + 0x00, 4, 1, S))
                 return 0;

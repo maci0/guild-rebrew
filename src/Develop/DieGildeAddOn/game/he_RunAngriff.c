@@ -6,6 +6,10 @@
 #define gm_SetupEntityQuery gm_SetupEntityQuery
 #endif
 #include "Develop/client_types.h"
+extern unsigned char g_entity_base[];
+extern int gm_AllEntitiesControllable;
+extern char gm_EntityIdField[];
+extern unsigned short gm_LocalPlayerSlot;
 char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 char* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl cm_SendCancelCharacterActions(int id);
@@ -37,23 +41,15 @@ void __cdecl he_RunAngriff(char* ent)
 {
 #if defined(REBREW_GOLD)
 #define ANGRIFF_VA_6A6AAC 0x627a5c
-#define ANGRIFF_VA_774800 0x6f2448
-#define ANGRIFF_VA_774970 0x6f25b8
 #define ANGRIFF_VA_7F4CA0 0x770b80
 #define ANGRIFF_VA_7F4CA2 0x770b82
-#define ANGRIFF_VA_7F4CA4 0x770b84
 #define ANGRIFF_VA_7F4E0C 0x770cec
-#define ANGRIFF_VA_85A20C 0x7d60ec
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
 #else
 #define ANGRIFF_VA_6A6AAC 0x6a6aac
-#define ANGRIFF_VA_774800 0x774800
-#define ANGRIFF_VA_774970 0x774970
 #define ANGRIFF_VA_7F4CA0 0x7f4ca0
 #define ANGRIFF_VA_7F4CA2 0x7f4ca2
-#define ANGRIFF_VA_7F4CA4 0x7f4ca4
 #define ANGRIFF_VA_7F4E0C 0x7f4e0c
-#define ANGRIFF_VA_85A20C 0x85a20c
 #endif
 	int count;
 	int* ids;
@@ -135,12 +131,12 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (ent + 0x70) = -1;
 			return;
 		}
-		j = (int) (ANGRIFF_VA_7F4CA0
+		j = (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (e2 + 0x27) * 0x21c);
-		i = (int) (ANGRIFF_VA_7F4CA0
+		i = (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (ent + 8) * 0x21c);
 		slot = gm_GetBuildingTechEffect(e2, 5, 1);
-		prob = (float) ((double) slot * 0.01 + 1.0);
+		prob = ((double) slot * 0.01 + 1.0);
 		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 		target = gm_QueryEntities(*(int*) (e2 + 0x5d), 1, 0, 0xca);
 		count = (int) target;
@@ -153,7 +149,7 @@ void __cdecl he_RunAngriff(char* ent)
 			target = gm_NextEntityQueryMatch();
 			count = (int) target;
 		}
-		if (*(int*) ANGRIFF_VA_774800 != 0) {
+		if (gm_AllEntitiesControllable != 0) {
 			value = 10.0f;
 		}
 		rnd = gm_RandomMod(0x4b) & 0xffff;
@@ -164,8 +160,8 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (msg + 0x14) = *(int*) (e2 + 1);
 			msg[0x30] = 2;
 			msg[0x7c] = 2;
-			*(int*) (msg + 0xc) = *(int*) (ANGRIFF_VA_7F4CA4
-			    + *(unsigned short*) ANGRIFF_VA_774970 * 0x21c);
+			*(int*) (msg + 0xc) = *(int*) (gm_EntityIdField
+			    + gm_LocalPlayerSlot * 0x21c);
 			*(int*) (msg + 0x34) = *(int*) ((char*) i + 4);
 			*(int*) (msg + 0x38) = *(int*) ((char*) j + 4);
 			for (i = 0; i < 0x10; i++) {
@@ -185,7 +181,7 @@ void __cdecl he_RunAngriff(char* ent)
 					n++;
 				}
 				i += 0x21c;
-			} while (i < ANGRIFF_VA_85A20C);
+			} while (i < ((int) g_entity_base + 0x16c));
 			*(int*) (msg + 0x100) = -1;
 			*(int*) (msg + 0x104) = -1;
 			*(int*) (msg + 0x108) = -1;
@@ -231,13 +227,13 @@ void __cdecl he_RunAngriff(char* ent)
 				*(int*) (e2 + 0x4d) += j;
 			}
 			io_FormatTextBuffer(text, 0x1c54, target, j);
-			fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
+			fcn_00545e80(*(int*) (gm_EntityIdField
 			    + *(unsigned short*) (e2 + 0x27) * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			io_FormatTextBuffer(text, 0x1c55,
 			    (int) *(unsigned short*) (target + 0x27),
 			    target, j);
-			fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
+			fcn_00545e80(*(int*) (gm_EntityIdField
 			    + *(unsigned short*) (ent + 8) * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
@@ -261,7 +257,7 @@ tail:
 		j = cut_GetBuildingCombatType(e2) + 0x1125;
 		io_FormatTextBuffer(text, 0x114b, j,
 		    (int) *(unsigned short*) (target + 0x27), target, j);
-		fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
+		fcn_00545e80(*(int*) (gm_EntityIdField
 		    + *(unsigned short*) (ent + 8) * 0x21c),
 		    -1, text, 0, 0x5f0, *(int*) (target + 1), -1, 0, 0);
 		if (*(unsigned char*) (ANGRIFF_VA_7F4CA2
@@ -269,7 +265,7 @@ tail:
 		    || *(unsigned char*) (ANGRIFF_VA_7F4CA2
 		    + *(unsigned short*) (target + 0x27) * 0x21c) == 7) {
 			io_FormatTextBuffer(text, 0x1c56, target);
-			fcn_00545e80(*(int*) (ANGRIFF_VA_7F4CA4
+			fcn_00545e80(*(int*) (gm_EntityIdField
 			    + *(unsigned short*) (target + 0x27) * 0x21c),
 			    -1, text, 0, 0x5f0,
 			    *(int*) (target + 1), -1, 0, 0);
@@ -341,13 +337,9 @@ tail:
 	(void) rnd;
 	(void) i;
 #undef ANGRIFF_VA_6A6AAC
-#undef ANGRIFF_VA_774800
-#undef ANGRIFF_VA_774970
 #undef ANGRIFF_VA_7F4CA0
 #undef ANGRIFF_VA_7F4CA2
-#undef ANGRIFF_VA_7F4CA4
 #undef ANGRIFF_VA_7F4E0C
-#undef ANGRIFF_VA_85A20C
 #if defined(REBREW_GOLD)
 #undef gm_GameTime
 #endif

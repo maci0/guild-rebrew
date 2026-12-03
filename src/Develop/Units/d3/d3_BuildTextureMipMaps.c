@@ -159,7 +159,7 @@ void __cdecl d3d_LoadTextureResources(char *a0,int *a1,int *a2,int *a3,unsigned 
   mainDesc[26] = 0x1000;
   memcpy(mainDesc + 18, a1, 32);
   mainDesc[1] = 0x1007;
-  v4 = (int *)((unsigned int)a5 >> ((unsigned char)(*(unsigned char *)0x63342c) & 0x1f));
+  v4 = (int *)((unsigned int)a5 >> ((*(unsigned char *)0x63342c) & 0x1f));
   if (v4 <= (*(unsigned int *)0xfe7998)) {
     mainDesc[3] = (*(unsigned int *)0xfe7990);
     if ((*(unsigned int *)0xfe7990) <= v4)
@@ -168,7 +168,7 @@ void __cdecl d3d_LoadTextureResources(char *a0,int *a1,int *a2,int *a3,unsigned 
   else {
     mainDesc[3] = (*(unsigned int *)0xfe7998);
   }
-  v4 = (int *)((unsigned int)a6 >> ((unsigned char)(*(unsigned char *)0x63342c) & 0x1f));
+  v4 = (int *)((unsigned int)a6 >> ((*(unsigned char *)0x63342c) & 0x1f));
   if (v4 <= (*(unsigned int *)0xfe799c)) {
     mainDesc[2] = (*(unsigned int *)0xfe7994);
     if ((*(unsigned int *)0xfe7994) <= v4)
@@ -563,7 +563,7 @@ void __cdecl d3d_CreateSquareTexture(unsigned int size, unsigned int* format, vo
     if ((int)(dimension >> (levels & 31)) > 0) {
         ++levels;
     } else {
-        remaining = (int)(desc[2] > desc[3] ? desc[2] : desc[3]);
+        remaining = (desc[2] > desc[3] ? desc[2] : desc[3]);
         levels = 0;
         while (remaining > 0) {
             remaining >>= 1;

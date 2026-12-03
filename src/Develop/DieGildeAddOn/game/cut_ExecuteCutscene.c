@@ -241,9 +241,9 @@ fill_tail:
         rep stosb
     }
     *(int*) CUT_SCENE_VA_772F3C = 0;
-    e[0x26] = (unsigned char) (e[0x26] | 4);
+    e[0x26] = (e[0x26] | 4);
     if (*(int*) CUT_SCENE_VA_7E46AC & 0x200000)
-        e[0x26] = (unsigned char) (e[0x26] | 0x40);
+        e[0x26] = (e[0x26] | 0x40);
     *(int*) CUT_SCENE_VA_68BFB8 = 0x717c6;
     if (e[0x26] & 0x40)
         *(int*) CUT_SCENE_VA_68BFB8 = 0x716c6;
@@ -316,7 +316,7 @@ fill_tail:
     for (i = 0; i < CUT_SCENE_CONTROL_COUNT; i++) {
         if (*(int*) ((char*) unit + i * 0x2f4 + 0x20) != 0
             && *(int*) ((char*) unit + i * 0x2f4 + 0x48) == 0) {
-            *(unsigned short*) (CUT_SCENE_VA_9B0020 + count * 2) = (unsigned short) i;
+            *(unsigned short*) (CUT_SCENE_VA_9B0020 + count * 2) = i;
             *(int*) ((char*) unit + i * 0x2f4 + 0x48) = 1;
             unit = (int*) *(int*) CUT_SCENE_VA_1015EA0;
             count++;
@@ -329,14 +329,14 @@ fill_tail:
         w = *(int*) CUT_SCENE_VA_1040494;
         *(int*) CUT_SCENE_VA_68BFB8 &= 0xfffffeff;
         t = *(float*) CUT_SCENE_VA_67D368 * *(float*) CUT_SCENE_VA_66291C;
-        d3_SetViewport((float) w,
+        d3_SetViewport(w,
             (float) q - *(float*) CUT_SCENE_VA_67D368 * *(float*) CUT_SCENE_VA_662D98, 0.0f, t,
             *(int*) CUT_SCENE_VA_10529C8, *(int*) CUT_SCENE_VA_10421A0, *(int*) CUT_SCENE_VA_10432A4, w, q);
         t = *(float*) CUT_SCENE_VA_67D368 * *(float*) CUT_SCENE_VA_66291C;
         *(int*) CUT_SCENE_VA_1040488 = 0;
         *(int*) CUT_SCENE_VA_1040480 = *(int*) CUT_SCENE_VA_1040494;
-        *(int*) CUT_SCENE_VA_1040484 = (int) t;
-        *(int*) CUT_SCENE_VA_104048C = (int) ((float) *(int*) CUT_SCENE_VA_1040490 - t);
+        *(int*) CUT_SCENE_VA_1040484 = t;
+        *(int*) CUT_SCENE_VA_104048C = ((float) *(int*) CUT_SCENE_VA_1040490 - t);
         if (*(int*) CUT_SCENE_VA_6A2BE0 != 0) {
             d2_UpdateHudVisibility(0);
             ready = 1;
@@ -385,8 +385,8 @@ display:
     }
     if (e[0x26] & 0x20) {
         if (!(e[0x26] & 0x40) || (e[0x26] & 1)) {
-            d3_SetViewport((float) (*(int*) CUT_SCENE_VA_6A376C - *(int*) CUT_SCENE_VA_6A3764),
-                (float) (*(int*) CUT_SCENE_VA_6A3770 - *(int*) CUT_SCENE_VA_6A3768),
+            d3_SetViewport((*(int*) CUT_SCENE_VA_6A376C - *(int*) CUT_SCENE_VA_6A3764),
+                (*(int*) CUT_SCENE_VA_6A3770 - *(int*) CUT_SCENE_VA_6A3768),
                 (float) *(int*) CUT_SCENE_VA_6A3764, (float) *(int*) CUT_SCENE_VA_6A3768,
                 *(int*) CUT_SCENE_VA_10529C8, *(int*) CUT_SCENE_VA_10421A0, *(int*) CUT_SCENE_VA_10432A4,
                 *(int*) CUT_SCENE_VA_1040494, *(int*) CUT_SCENE_VA_1040490);
@@ -412,9 +412,9 @@ tail:
     *(int*) CUT_SCENE_VA_7E3A58 = s3a58;
     d3_InterpolateSceneFog(0, 1, 0);
     if (*(int*) CUT_SCENE_VA_7746C4 == 0 && *(int*) CUT_SCENE_VA_7746C8 == 0)
-        *(float*) CUT_SCENE_VA_67A964 = (float) (dbl_6629c8
+        *(float*) CUT_SCENE_VA_67A964 = (dbl_6629c8
             - (double) (*(int*) CUT_SCENE_VA_77666C & 0xff) * dbl_6640e8);
-    *(unsigned char*) CUT_SCENE_VA_6B8061 = (unsigned char) saved_6b8061;
+    *(unsigned char*) CUT_SCENE_VA_6B8061 = saved_6b8061;
     *(int*) CUT_SCENE_VA_675308 = saved_675308;
     d3_UpdateSceneDetailLevel(*(int*) CUT_SCENE_VA_6B8300, 0);
     d3_PrecacheAllSceneTextures(1);

@@ -65,7 +65,7 @@ int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 			struct msg m;
 
 			m.f8 = *(int*) (e + 4);
-			m.b4 = (char) 0x82;
+			m.b4 = 0x82;
 			m.fc = -1;
 			m.b36 = 2;
 			m.b58 = 3;
@@ -87,7 +87,7 @@ int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 		if (e != 0) {
 			struct msg m;
 
-			m.b4 = (char) 0x82;
+			m.b4 = 0x82;
 			m.f8 = *(int*) (e + 4);
 			m.fc = -1;
 			m.b36 = 2;

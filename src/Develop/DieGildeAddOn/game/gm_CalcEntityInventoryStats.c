@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct
 {
 	int x0;
@@ -26,24 +27,24 @@ float __cdecl eval_ObjektPreis2Credits(int id, int n);
 int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s)
 {
 	char* q;
-	char* r;
+	OBJECT_INSTANCE* r;
 
 	memset(s, 0, sizeof(Stats));
 	q = gm_QueryEntities(*(int*) (e + 0x14), 1, 0, 0x1dd);
 	if (q == 0) {
 		return 0;
 	}
-	r = gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
+	r = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
 	s->x0 = *(unsigned char*) (q + 0x1c);
 	while (r != 0) {
-		s->x68[s->n] = *(int*) (r + 0xe);
-		s->x8[s->n] = gm_GetStorageSlotCapacity(q, *(unsigned short*) r);
+		s->x68[s->n] = r->f_e;
+		s->x8[s->n] = gm_GetStorageSlotCapacity(q, r->type.u16);
 		s->xa8 += s->x8[s->n];
-		s->xac += *(int*) (r + 0xe);
-		s->x48[s->n] = *(unsigned short*) r;
+		s->xac += r->f_e;
+		s->x48[s->n] = r->type.u16;
 		s->n++;
-		s->xb0 = (int) (eval_ObjektPreis2Credits(*(unsigned short*) r, 100) * *(int*) (r + 0xe) + s->xb0);
-		r = gm_NextEntityQueryMatch();
+		s->xb0 = (eval_ObjektPreis2Credits(r->type.u16, 100) * r->f_e + s->xb0);
+		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
 	s->xb4 = q;
 	return 1;

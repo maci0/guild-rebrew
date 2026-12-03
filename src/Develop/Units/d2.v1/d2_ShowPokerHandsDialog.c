@@ -1,5 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+extern int d2_CurrentElementId;
+extern int d2_DialogCloseRequested;
+extern int io_RightButtonReleased;
 extern s_1015f4c d2_WindowMetricsView[];
 
 extern int d2_CurrentWindowId, d2_DialogButtonAction;
@@ -19,11 +22,7 @@ void __cdecl d2_DestroyForm(int);
 #if defined(REBREW_GOLDDE)
 #define POKER_FORM 0x65710c
 #define POKER_BUTTON_TEXT 0x145aba4
-#define POKER_WINDOW_METRIC 0xfbb3ac
 #define POKER_WINDOW_EXTENT 0xfbb5f4
-#define POKER_QUIT_FLAG 0x14737e0
-#define POKER_WINDOW_CLOSE 0x71d770
-#define POKER_CLICK_ID 0x627b78
 #define POKER_TEXT_0 0x145ab7c
 #define POKER_TEXT_1 0x145ab80
 #define POKER_TEXT_2 0x145ab84
@@ -35,11 +34,7 @@ void __cdecl d2_DestroyForm(int);
 #else
 #define POKER_FORM 0x6ad604
 #define POKER_BUTTON_TEXT 0x14b5c44
-#define POKER_WINDOW_METRIC 0x1015f4c
 #define POKER_WINDOW_EXTENT 0x1016194
-#define POKER_QUIT_FLAG 0x14ce8e0
-#define POKER_WINDOW_CLOSE 0x774654
-#define POKER_CLICK_ID 0x67d370
 #define POKER_TEXT_0 0x14b5c1c
 #define POKER_TEXT_1 0x14b5c20
 #define POKER_TEXT_2 0x14b5c24
@@ -65,7 +60,7 @@ void __cdecl d2_ShowPokerHandsDialog(void)
   d2_SetForm(v2,3);
   d2_CreateButtonRow((d2_CurrentWindowId),0,&v4,1,(*(char **)POKER_BUTTON_TEXT));
   d2_SetForm(v2,2);
-  v8 = *(int *)((d2_CurrentWindowId) * 0x3cc + POKER_WINDOW_METRIC) - 0xd2;
+  v8 = *(int *)((d2_CurrentWindowId) * 0x3cc + (int) d2_WindowMetricsView) - 0xd2;
   v3 = (d2_CurrentWindowId);
   d2_SetForm(v2,4);
   d2_CreateWindowScrollbar(0,0,(d2_CurrentWindowId),v3,0x35,&v7,&v6,&v5);
@@ -179,10 +174,10 @@ void __cdecl d2_ShowPokerHandsDialog(void)
   d2_DialogButtonAction = 1;
   *(int *)((char*) &d2_WindowMetricsView[d2_CurrentWindowId] + 0x248) += 8;
   do {
-    if ((*(int *)POKER_QUIT_FLAG))
-      (*(int *)POKER_WINDOW_CLOSE) = 1;
-    if ((d2_DialogButtonAction != -1) && ((*(int *)POKER_CLICK_ID) == v4))
-      (*(int *)POKER_WINDOW_CLOSE) = 1;
+    if ((io_RightButtonReleased))
+      (d2_DialogCloseRequested) = 1;
+    if ((d2_DialogButtonAction != -1) && ((d2_CurrentElementId) == v4))
+      (d2_DialogCloseRequested) = 1;
   } while (main_RunFrameLoop((void *)d2_ShowPokerHandsDialog,0x777c7));
   d2_DestroyForm(v2);
 }

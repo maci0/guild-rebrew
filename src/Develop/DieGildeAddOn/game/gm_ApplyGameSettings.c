@@ -16,10 +16,10 @@ void __cdecl gm_ApplyGameSettings(void)
 {
 	g_6b5c94 = 0;
 	if (gm_ClientModeFlags & 4) {
-		g_675308 = (float) (((*(unsigned int*)g_68a9cc) * 0.25 + 0.5) * 0.8);
+		g_675308 = (((*(unsigned int*)g_68a9cc) * 0.25 + 0.5) * 0.8);
 	}
 	else {
-		g_675308 = (float) (g_7766a8 * 0.00625f + 0.25);
+		g_675308 = (g_7766a8 * 0.00625f + 0.25);
 	}
 	io_SetMouseSensitivity(g_7766b0 - 0x40);
 	g_6a256c = 100 - (g_7766ac & 0xff);

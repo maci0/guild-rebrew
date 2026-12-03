@@ -37,7 +37,7 @@ int __cdecl ls_SendGame(char* path)
 		return 0;
 	}
 	vfs_fseek(h, 0, 2);
-	size = fcn_00430c50((char*) h);
+	size = fcn_00430c50(h);
 	total = (size / 128 + 1) * 128;
 	vfs_fseek(h, 0, 0);
 	buf = m_alloc(total, "ls_SendGame");

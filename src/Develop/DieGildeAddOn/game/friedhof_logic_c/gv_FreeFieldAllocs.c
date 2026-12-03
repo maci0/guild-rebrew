@@ -22,5 +22,5 @@ void __cdecl gv_FreeFieldAllocs(int* slot)
 		m_FreeTracked((void*) slot[8]);
 		slot[8] = 0;
 	}
-	m_FreeTracked((void*) slot);
+	m_FreeTracked(slot);
 }

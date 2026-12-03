@@ -1,6 +1,7 @@
 
 
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 struct house {
 	char pad0[0x1cc];
 	unsigned char flags;
@@ -17,7 +18,7 @@ extern char g_6a5a10[];
 extern char str_dollar_C[];
 extern char g_6a7f1c[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
@@ -38,7 +39,7 @@ void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 /* ADDRESS: GOLDDE 0x0055f2c0 */
 void __cdecl he_HandleDeathPactPrompt(char* u)
 {
-	char* h;
+	ENTITY_SLOT* h;
 	char* p;
 
 	p = u + 0xac;
@@ -65,7 +66,7 @@ void __cdecl he_HandleDeathPactPrompt(char* u)
 		d2_CenterDialogWindows(*(int*) (*(char**) (u + 0x74) + 8));
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 		io_AppendText((char*) ((int) str_dollar_C));
-		io_AppendText((char*) (0x40fd), *(unsigned short*) h, *(int*) (u + 0xb8));
+		io_AppendText((char*) (0x40fd), h->entity_index.u16, *(int*) (u + 0xb8));
 		d3snd_QueueSound(-7, 0, g_6a7f1c, -1, 0);
 		*(int*) (u + 0x70) = 1;
 		break;

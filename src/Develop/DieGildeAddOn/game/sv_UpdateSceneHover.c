@@ -82,8 +82,8 @@ void __cdecl sv_UpdateSceneHover(void)
 	g_6a2bf0 = io_ActiveCursorX;
 	g_6a2bf4 = io_ActiveCursorY;
 	if (g_6a2bf0 <= g_6a3764 || g_6a376c <= g_6a2bf0 || g_6a2bf4 <= g_6a3768 || (g_6a3770 <= g_6a2bf4 || d2_HoveredWindow != -1) || g_67d8d4 != -1
-	    || ((d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint((float) g_6a2bf0,
-	    (float) g_6a2bf4, 0x20, 1)) == 0 && (d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint((float) io_ActiveCursorX, (float) io_ActiveCursorY, 0x40, 1)) == 0)) {
+	    || ((d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(g_6a2bf0,
+	    g_6a2bf4, 0x20, 1)) == 0 && (d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(io_ActiveCursorX, io_ActiveCursorY, 0x40, 1)) == 0)) {
 		if (d2_CurrentElementId == -1 || !(*(unsigned char*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId].flags_1d0)) & 0x40)) {
 			d2_HoverTextBuffer[0] = 0;
 		}
@@ -133,9 +133,9 @@ void __cdecl sv_UpdateSceneHover(void)
 		} else {
 			target = 0;
 		}
-		g_7746dc = gm_GetEntityUiFlags((int) gm_LocalPlayerSlot, target, (unsigned short*) sv_HoveredObjekt, 0);
+		g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, (unsigned short*) sv_HoveredObjekt, 0);
 		if (sv_HoveredObjekt) {
-			v = (unsigned int) *(unsigned short*) sv_HoveredObjekt;
+			v = *(unsigned short*) sv_HoveredObjekt;
 			c = g_item_def_table[v * 0x41];
 			if (!((c != 6 && c != 2) || !(g_7746dc & 0x4000))) {
 				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) ADDR_14A552C);
@@ -149,7 +149,7 @@ void __cdecl sv_UpdateSceneHover(void)
 		target = sv_HoveredBuilding;
 	} else if (c == 2) {
 		sv_HoveredBuilding = *(char**) (cur + 0x204);
-		g_7746dc = gm_GetEntityUiFlags((int) gm_LocalPlayerSlot, sv_HoveredBuilding, 0, 0);
+		g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, sv_HoveredBuilding, 0, 0);
 		if (sv_HoveredBuilding && !(sv_HoveredBuilding[0x5a] & 1)) {
 			if (sv_HoveredBuilding[5]) {
 				sprintf(d2_HoverTextBuffer, s_6a2308, *(unsigned int*) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) g_14a6558), sv_HoveredBuilding + 5);
@@ -167,7 +167,7 @@ void __cdecl sv_UpdateSceneHover(void)
 		}
 	} else if (c == 3) {
 		sv_HoveredCharacter = *(char**) (cur + 0x204);
-		g_7746dc = gm_GetEntityUiFlags((int) gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter);
+		g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter);
 		if (sv_HoveredCharacter && (gm_FormatEntityTitleAndName(*(unsigned short*) sv_HoveredCharacter, 1, 4, d2_HoverTextBuffer),
 		    *(char*) ((int) sv_HoveredCharacter + 0x165) == 0x1c) && ((*(unsigned char*) (sv_HoveredCharacter + 0x1b4) & 1) && ((g_7746dc & 0x800) &&
 		    d3_CurrentContextIndex))) {
@@ -197,7 +197,7 @@ void __cdecl sv_UpdateSceneHover(void)
 			}
 			rec = (unsigned short*) gm_QueryEntities(v, 1, 4, n);
 			while (rec) {
-				name = g_item_def_table + *(unsigned short*) rec * 0x41;
+				name = g_item_def_table + *rec * 0x41;
 				if (!strcmpi(key, name + 1)) {
 					sv_HoveredInteriorItem = rec;
 					break;
@@ -213,7 +213,7 @@ void __cdecl sv_UpdateSceneHover(void)
 				}
 			}
 			if (rec) {
-				g_7746dc = gm_GetEntityUiFlags((int) gm_LocalPlayerSlot, target, rec, 0);
+				g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, rec, 0);
 				if (g_7746dc & 1) {
 					d2_CursorStateId = 0xb;
 					if (*sv_HoveredInteriorItem == 0xfd) {

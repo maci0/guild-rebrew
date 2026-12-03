@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_slot_table[2];
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
@@ -5,7 +6,7 @@ extern int cm_PacketDeltaBase;
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_IsEntityOrphaned(unsigned char*);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckEntityAgeLimit(int);
 void __cdecl cm_BeginPacketFieldDelta(void*, int);
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
@@ -34,8 +35,8 @@ void __cdecl gm_MaintainNpcPopulation(void)
 {
 	unsigned char* s;
 	unsigned char* e;
-	unsigned char* p;
-	unsigned char* q;
+	ENTITY_SLOT* p;
+	ENTITY_SLOT* q;
 	int active;
 	int count;
 	int top;
@@ -60,7 +61,7 @@ void __cdecl gm_MaintainNpcPopulation(void)
 		if ((((gm_RandomMod(4) & 0xffff) + 0x2c <= *(unsigned short*) (s + 8)) || 652.8f <= (float) active)
 		    && !s[0x164] && !s[0x166] && !s[0x167]) {
 			if (gm_IsEntityOrphaned(e)) {
-				val = (int) (-(*(float*) (s + 0x1a) + 1.0f));
+				val = (-(*(float*) (s + 0x1a) + 1.0f));
 				gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
 				active--;
 			}
@@ -72,11 +73,11 @@ void __cdecl gm_MaintainNpcPopulation(void)
 			continue;
 		if ((float) active > 652.8f) {
 			if (s[0] == 8) {
-				p = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x60));
-				q = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x64));
-				if ((!p || p[2] == 0x0f) && (!q || q[2] == 0x0f)) {
+				p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
+				q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
+				if ((!p || p->entity_state.u8 == 0x0f) && (!q || q->entity_state.u8 == 0x0f)) {
 					if (gm_IsEntityOrphaned(e)) {
-						val = (int) (-(*(float*) (s + 0x1a) + 1.0f));
+						val = (-(*(float*) (s + 0x1a) + 1.0f));
 						gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
 						active--;
 					}
@@ -85,16 +86,16 @@ void __cdecl gm_MaintainNpcPopulation(void)
 			}
 		}
 		if (s[0] == 8 && !gm_CheckEntityAgeLimit(*(unsigned short*) e)) {
-			p = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x60));
-			q = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((p && p[2] != 0x0f) || (q && q[2] != 0x0f))
+			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
+			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
+			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f))
 				continue;
 			syncVal = 3;
 			initFlag = 2;
 			cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
-			cm_AppendCommandSyncField(1, 1, (short) ((int) s - cm_PacketDeltaBase), &syncVal);
+			cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase), &syncVal);
 			if (s[0xb] < 2)
-				cm_AppendCommandSyncField(1, 1, (short) ((int) s - cm_PacketDeltaBase + 0xb), &initFlag);
+				cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase + 0xb), &initFlag);
 			cm_SendSetAttribute();
 			cm_RequestTransferCurrencyNoKill(*(int*) (e + 4), -1, gm_ActiveTownIndex,
 				((gm_RandomMod(0x800) & 0xffff) + 0x800) * initFlag * 0x20);
@@ -116,7 +117,7 @@ void __cdecl gm_MaintainNpcPopulation(void)
 		}
 		if (cm_GetCommandStatus(handle) == 1) {
 			count++;
-			handle = (int) cm_GetCommandResult(handle);
+			handle = cm_GetCommandResult(handle);
 			val = ((gm_RandomMod(0x2000) & 0xffff) + 10000) * 0x40;
 			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
 		}
@@ -140,12 +141,12 @@ void __cdecl gm_MaintainNpcPopulation(void)
 			}
 			if (cm_GetCommandStatus(handle) == 1) {
 				syncVal = (gm_RandomMod(0xc) & 0xffff) + 10;
-				handle = (int) cm_GetCommandResult(handle);
+				handle = cm_GetCommandResult(handle);
 				passes = gm_RandomMod(0x400);
 				cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex,
 					((passes & 0xffff) + 0x400) * 0x40);
 				cm_BeginPacketFieldDelta(handle, *(int*) (handle + 4));
-				cm_AppendCommandSyncField(1, 1, (short) (handle - cm_PacketDeltaBase + 0x167), &syncVal);
+				cm_AppendCommandSyncField(1, 1, (handle - cm_PacketDeltaBase + 0x167), &syncVal);
 				cm_SendSetAttribute();
 			}
 			val--;

@@ -87,7 +87,6 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 #define g_1052de0 (*(int*) 0xff7ce0)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define txt_TextEntries ((char**) 0x144a280)
-#define gm_ActiveTownIndex (*(unsigned char*) 0x71d095)
 #define gm_CityDisplayNames ((char*) 0x810120)
 #define HST_DATE_DIAGNOSTIC 0x62b1d4
 #define HST_DATE_FORMAT_YEAR 0x62b1cc
@@ -139,11 +138,11 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 			break;
 		}
 		copy0((char*) tmp, buf, 2);
-		a = (char) atoi(tmp);
+		a = atoi(tmp);
 		copy0((char*) tmp, buf + 3, 2);
-		b = (char) atoi(tmp);
+		b = atoi(tmp);
 		copy0((char*) tmp, buf + 6, 4);
-		c = (short) atoi(tmp);
+		c = atoi(tmp);
 		val = atoi(tmp);
 		if (a == 0) {
 			a = 1;

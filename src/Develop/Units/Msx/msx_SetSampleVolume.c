@@ -10,7 +10,7 @@ int __cdecl msx_SetSampleVolume(int sampleHandle, int volume)
 {
 	int result = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_volume(sampleHandle, volume);
 		} else {

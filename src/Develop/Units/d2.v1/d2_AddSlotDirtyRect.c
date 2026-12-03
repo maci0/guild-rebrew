@@ -1,3 +1,5 @@
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
 /* ADDRESS: GOLD 0x00468ea0 */
 void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {
@@ -15,8 +17,8 @@ void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 	if (n >= 0x300) {
 		return;
 	}
-	if (x > *(int*) 0x5fed5c) {
-		x = *(int*) 0x5fed5c;
+	if (x > d2_ClipRight) {
+		x = d2_ClipRight;
 	}
 	if (x & 1) {
 		x--;
@@ -31,14 +33,14 @@ void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 	} else {
 		hh = h;
 	}
-	if (right > *(int*) 0x5fed5c) {
-		ww = *(int*) 0x5fed5c - x;
+	if (right > d2_ClipRight) {
+		ww = d2_ClipRight - x;
 	}
 	if (y < *(int*) 0x6f045c) {
 		y = *(int*) 0x6f045c;
 	}
-	if (x < *(int*) 0x6f0458) {
-		x = *(int*) 0x6f0458;
+	if (x < d2_ClipLeft) {
+		x = d2_ClipLeft;
 	}
 	if (ww <= 0 || hh <= 0) {
 		return;

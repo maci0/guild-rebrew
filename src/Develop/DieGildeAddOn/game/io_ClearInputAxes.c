@@ -1,3 +1,4 @@
+extern int io_RightButtonReleased;
 /* ADDRESS: GOLD 0x004115b0 */
 void __cdecl io_ClearInputAxes(unsigned char flags)
 {
@@ -7,7 +8,7 @@ void __cdecl io_ClearInputAxes(unsigned char flags)
             *(int*) 0x14683ec = 0;
         }
         if (flags & 2) {
-            *(int*) 0x14673a0 = 0;
+            io_RightButtonReleased = 0;
             *(int*) 0x14683e0 = 0;
         }
         if (flags & 4) {
@@ -44,7 +45,7 @@ void __cdecl io_ClearInputAxes(unsigned char flags)
             *(int*) 0x14683ec = 0;
         }
         if (flags & 16) {
-            *(int*) 0x14673a0 = 0;
+            io_RightButtonReleased = 0;
             *(int*) 0x14683e0 = 0;
         }
         if (flags & 32) {

@@ -34,7 +34,7 @@ int __cdecl nt_ReceivePacketFragments(void)
 		if (n == -1) {
 			goto got_error;
 		}
-		(*(int *)&nt_ReceivedBytes) += n;
+		(*&nt_ReceivedBytes) += n;
 		(*(unsigned short*) 0x01460aec) = (*(unsigned short*) 0x01460aec) + n;
 		if ((*(unsigned short*) 0x01460aec) < 3) {
 			return 0;
@@ -57,7 +57,7 @@ fail:
 		nt_CloseClientConnection();
 		return 1;
 	}
-	(*(int *)&nt_ReceivedBytes) += n;
+	(*&nt_ReceivedBytes) += n;
 	(*(unsigned short*) 0x01460aec) = (*(unsigned short*) 0x01460aec) + n;
 	if ((*(unsigned short*) 0x01460aec) != *(unsigned short*) ((*(char**) 0x01460ae4) + 1)) {
 		return 0;

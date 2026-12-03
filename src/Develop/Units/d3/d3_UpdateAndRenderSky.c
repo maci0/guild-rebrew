@@ -72,8 +72,8 @@ char __cdecl d3_UpdateAndRenderSky(D3_SKY_DOME_STATE* e)
 	if (e->f_c == -1) {
 		d3_RebuildSkyDomeMesh(e);
 	}
-	e->dt = (float) ((unsigned long) gm_GameTicks - e->last);
-	e->last = (unsigned long) gm_GameTicks;
+	e->dt = ((unsigned long) gm_GameTicks - e->last);
+	e->last = gm_GameTicks;
 	n = e->node;
 	if (n) {
 	do {
@@ -85,12 +85,12 @@ char __cdecl d3_UpdateAndRenderSky(D3_SKY_DOME_STATE* e)
 		}
 		from = n->from28;
 		to = n->to29;
-		c = (int) ((double) from + ((double) to - (double) from) * n->fc);
+		c = ((double) from + ((double) to - (double) from) * n->fc);
 		if (c > 0xff) {
 			c = 0xff;
 		}
-		n->cur2a = (unsigned char) c;
-		n->f4 = (float) fmod(n->f4 + n->f8 * e->dt, 1.0);
+		n->cur2a = c;
+		n->f4 = fmod(n->f4 + n->f8 * e->dt, 1.0);
 		n = n->next;
 	} while (n);
 	found = e->node;

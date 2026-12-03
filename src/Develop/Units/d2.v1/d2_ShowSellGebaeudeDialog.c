@@ -61,11 +61,11 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 	id = *(int*) (e + 1);
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
 	d2_CenterDialogWindows(win);
-	p = gm_CalculateGebaeudeValue(e, *(char*) (e + 0x5c));
+	p = gm_CalculateGebaeudeValue(e, e[0x5c]);
 	v = gm_AmountToUnits(p, gm_ActiveTownIndex);
 	d2_SetForm(win, 2);
 	h = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8));
-	d2_CreateGuiWindow(h, (int) (v * 0.5), (int) (v * 1.5), v);
+	d2_CreateGuiWindow(h, (v * 0.5), (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {

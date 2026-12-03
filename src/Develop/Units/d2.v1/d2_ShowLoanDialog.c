@@ -8,6 +8,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern int d2_DialogButtonAction;
 extern int g_14ab658;
 extern int g_14ab65c;
+extern int d2_RadioGroupItems[1];
 
 struct loan_offer {
 	int image;
@@ -38,7 +39,6 @@ void __cdecl d2_AcceptLoanOffer(char*, char*);
 
 /* Inferred name and source home; the native registry selects this callback. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body */
-#define ADDR_102CBC8 0xfd2028
 #define ADDR_10162E8 0xfbb748
 #define ADDR_10162EC 0xfbb74c
 #define ADDR_10162F0 0xfbb750
@@ -46,7 +46,6 @@ void __cdecl d2_AcceptLoanOffer(char*, char*);
 #define ADDR_10161CC 0xfbb62c
 #define ADDR_1015F58 0xfbb3b8
 #else
-#define ADDR_102CBC8 0x102cbc8
 #define ADDR_10162E8 0x10162e8
 #define ADDR_10162EC 0x10162ec
 #define ADDR_10162F0 0x10162f0
@@ -172,7 +171,7 @@ void __cdecl d2_ShowLoanDialog(char* p)
 			d2_DialogCloseRequested = 1;
 		}
 		if (second != -1) {
-			if (count > 0 && *(int*) (slot * 0x8c + ADDR_102CBC8) != -1) {
+			if (count > 0 && *(int*) (slot * 0x8c + (int) d2_RadioGroupItems) != -1) {
 				d2_SetElementEnabled(second, 1);
 			} else {
 				d2_SetElementEnabled(second, 0);
@@ -186,7 +185,7 @@ void __cdecl d2_ShowLoanDialog(char* p)
 				refresh = 1;
 			} else if (d2_CurrentElementId == second && second != -1) {
 				d2_SetFormVisibility(dialog, 0);
-				d2_AcceptLoanOffer(p, rows[*(int*) (slot * 0x8c + ADDR_102CBC8)].line);
+				d2_AcceptLoanOffer(p, rows[*(int*) (slot * 0x8c + (int) d2_RadioGroupItems)].line);
 				refresh = 1;
 				d2_SetFormVisibility(dialog, 1);
 			}

@@ -17,11 +17,11 @@ int __cdecl gm_CalcEscortCost(int v, int mode)
 		}
 	}
 	if (mode == 1) {
-		r = (int) (v * 0.05f);
+		r = (v * 0.05f);
 	} else if (mode == 2) {
-		r = (int) (v * 0.1f);
+		r = (v * 0.1f);
 	} else if (mode == 3) {
-		r = (int) (v * 0.15f);
+		r = (v * 0.15f);
 	}
-	return (int) (r + 0.5);
+	return (r + 0.5);
 }

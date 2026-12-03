@@ -31,11 +31,11 @@ char __cdecl d3_CreatePennantAtFlagDummy(char* e, char* o)
 	d3_ApplyWorldTransformToObject(obj, name, m);
 	if (*(unsigned short*) (o + 0x27) != 0xffff) {
 		SelectTextureSet(obj, *(int*) ((char*) obj + 0x1cc),
-		    (unsigned char) (*(char*) (*(unsigned short*) (o + 0x27) * 0x21c + (int) &g_7f4cf4) + 0x66), 1);
+		    (*(char*) (*(unsigned short*) (o + 0x27) * 0x21c + (int) &g_7f4cf4) + 0x66), 1);
 		*(int*) ((char*) obj + 0x220) = 4;
 	}
 	d3_ApplyObjectAnimation(obj, "sonstiges\\sp_WIMPEL.baf", 1);
-	*((unsigned char*) obj + 0x216) = (unsigned char) ((*((unsigned char*) obj + 0x216) & 0xfd) | 0x11);
+	*((unsigned char*) obj + 0x216) = ((*((unsigned char*) obj + 0x216) & 0xfd) | 0x11);
 	*((unsigned char*) obj + 0x214) &= 0x7f;
 	return 1;
 }

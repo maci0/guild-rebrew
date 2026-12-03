@@ -35,7 +35,7 @@ extern int io_RightButtonReleased, d2_CurrentElementId, d2_DialogCloseRequested;
 /* ADDRESS: GOLDDE 0x005b3cd0 */
 int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 {
-	unsigned short* arg3 = (unsigned short*) target;
+	unsigned short* arg3 = target;
 	int v14 = -1;
 	float v4;
 	float selected;
@@ -51,18 +51,18 @@ int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 	int uv;
 	int slider;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-	v14 = (int) ((float) gm_CalcPersonWealth(SHP_ID) * 0.005f);
+	v14 = ((float) gm_CalcPersonWealth(SHP_ID) * 0.005f);
 	if (v14 < 0x640) {
 		v14 = 0x640;
 	} else {
-		v14 = (int) ((float) gm_CalcPersonWealth(SHP_ID) * 0.005f);
+		v14 = ((float) gm_CalcPersonWealth(SHP_ID) * 0.005f);
 	}
 	v4 = (float) gm_CalcPersonWealth(SHP_ID) * 0.05f;
 	v8 = gm_AccumulateTyped2(SHP_REC);
 	if ((float) v8 > v4) {
 		selected = (float) gm_CalcPersonWealth(SHP_ID) * 0.05f;
 	} else {
-		selected = (float) gm_AccumulateTyped2(SHP_REC);
+		selected = gm_AccumulateTyped2(SHP_REC);
 	}
 	if ((int) selected <= 0xc7f) {
 		ebp = 0xc80;
@@ -70,11 +70,11 @@ int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 		v4 = (float) gm_CalcPersonWealth(SHP_ID) * 0.05f;
 		v8 = gm_AccumulateTyped2(SHP_REC);
 		if (!((float) v8 > v4)) {
-			selected = (float) gm_AccumulateTyped2(SHP_REC);
+			selected = gm_AccumulateTyped2(SHP_REC);
 		} else {
 			selected = (float) gm_CalcPersonWealth(SHP_ID) * 0.05f;
 		}
-		ebp = (int) selected;
+		ebp = selected;
 		if (ebp <= 0) return 0;
 	}
 	flag = (*(unsigned int*) ((char*) arg2 + 0x1c8) >> 5) & 1;
@@ -87,35 +87,35 @@ int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 		io_AppendText((char*) (0x1f4f));
 	} else {
 		slider = d2_GetWindowListItem(dlg, 1,
-		    io_AppendText((char*) (0x1f4d), *arg3, *(unsigned char*) &gm_ActiveTownIndex));
+		    io_AppendText((char*) (0x1f4d), *arg3, *&gm_ActiveTownIndex));
 		hv = io_AppendText((char*) (0x1f4e));
 		confirm = d2_GetWindowListItem(dlg, 1, hv);
 		vc = d2_GetWindowListItem(dlg, 1, hv + 1);
 		d2_CreateGuiWindow(slider,
-		    gm_AmountToUnits(v14, *(unsigned char*) &gm_ActiveTownIndex),
-		    gm_AmountToUnits(ebp, *(unsigned char*) &gm_ActiveTownIndex),
-		    gm_AmountToUnits(v14, *(unsigned char*) &gm_ActiveTownIndex));
+		    gm_AmountToUnits(v14, *&gm_ActiveTownIndex),
+		    gm_AmountToUnits(ebp, *&gm_ActiveTownIndex),
+		    gm_AmountToUnits(v14, *&gm_ActiveTownIndex));
 	}
-	*(int*) &d2_DialogButtonAction = -1;
+	*&d2_DialogButtonAction = -1;
 	r = 0;
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (*(int*) &d2_DialogButtonAction == -1 || flag != 0) {
+		if (*&d2_DialogButtonAction == -1 || flag != 0) {
 			continue;
 		}
 		if (d2_CurrentElementId == confirm) {
 			hv = d2_GetControlValue(slider);
-			uv = gm_ConvertUnitsToAmount(hv, *(unsigned char*) &gm_ActiveTownIndex);
+			uv = gm_ConvertUnitsToAmount(hv, *&gm_ActiveTownIndex);
 			if (gm_CheckEntityStock((void*) ((unsigned long)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
-*(unsigned short*) &gm_LocalPlayerSlot])), uv,
-				*(unsigned char*) &gm_ActiveTownIndex) != 0) {
+*&gm_LocalPlayerSlot])), uv,
+				*&gm_ActiveTownIndex) != 0) {
 				flags = *(unsigned int*) ((char*) arg2 + 0x1c8) | 0x20;
 				cm_SendLogAction((char*) GIFT_TRACE);
 				cm_RequestMoveCredits(*(int*) ((char*) arg3 + 4),
 				    *(int*) ((char*) arg2 + 4),
-				    *(unsigned char*) &gm_ActiveTownIndex, uv);
+				    *&gm_ActiveTownIndex, uv);
 				cm_BeginPacketFieldDelta(arg2, *(int*) ((char*) arg2 + 4));
 				cm_AppendPacketFieldDelta(4, 1, 0x1c8, (char*) &flags);
 				cm_RequestChangeAttribute();

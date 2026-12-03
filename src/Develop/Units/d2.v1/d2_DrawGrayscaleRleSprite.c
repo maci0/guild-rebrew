@@ -63,11 +63,11 @@ void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 			for (k = 0; k < seg->count; k++) {
 #if defined(REBREW_GOLD)
 				d3_UnpackSurfaceRgb(*px, &cb, &cg, &cr);
-				v = (int) (((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f);
-				*p = (unsigned short) d3_PackSurfaceRgb(v, v, v);
+				v = (((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f);
+				*p = d3_PackSurfaceRgb(v, v, v);
 #else
 				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
-				v = (int) (((double) cr + (double) cb) * 0.2 + (double) cg * g_664088);
+				v = (((double) cr + (double) cb) * 0.2 + (double) cg * g_664088);
 				*p = d2_PackColorForPixelFormat(v, v, v);
 #endif
 				px++;

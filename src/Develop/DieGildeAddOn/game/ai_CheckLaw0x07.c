@@ -13,8 +13,8 @@ int __cdecl ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
     int v;
     int t;
 
-    gm_MapEntityStatRange((unsigned char) entity->f164);
-    v = (int) ((entity->fac - 2.0f) * 5.0f);
+    gm_MapEntityStatRange(entity->f164);
+    v = ((entity->fac - 2.0f) * 5.0f);
     t = v < 4 ? v : 4;
     t = t < 1 ? 1 : t;
     gm_GetLawEntry(7, &buf);

@@ -20,7 +20,7 @@ void __cdecl d3_RasterizeHeightSpanAndMarkGrid(int fixed, int unused, int kind, 
 	if (n <= 0) {
 		return;
 	}
-	h = (unsigned char)(fixed >> 16);
+	h = (fixed >> 16);
 	i = n;
 	do {
 		if (h >= *heights) {

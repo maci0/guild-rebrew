@@ -31,7 +31,7 @@ void __cdecl d3_PrecacheObjectTextures(char* object)
     int count;
     int i;
 
-    context = (char*) ((D3_OBJECT*) object)->kontext;
+    context = ((D3_OBJECT*) object)->kontext;
     if (context != 0) {
         owner = *(char**) (context + d3_OWNER_OFFSET);
         if (owner != 0) {

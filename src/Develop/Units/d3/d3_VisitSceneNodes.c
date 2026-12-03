@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_fc52f0, d3_SceneRootSentinelTail, g_fb98f4, g_fb9598;
+extern float d3_ProjectionDist;
+extern char d3_SceneRootSentinel[];
+extern float flt_1;
 char __cdecl d3_MatchObjectTypeMask(int, unsigned int);
 
 /* ADDRESS: GOLD 0x00438e60 */
@@ -32,7 +35,7 @@ char __cdecl d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, voi
             *(int*) (scene + 0xa8) = g_fb9598;
         }
         p = *(char**) (scene + 0x80);
-        while (p != 0 && p != (char*) 0xfc2700) {
+        while (p != 0 && p != d3_SceneRootSentinel) {
             d3_VisitSceneNodes(scene, p, flags, callback);
             p = *(char**) (p + 0x1f0);
         }
@@ -67,8 +70,8 @@ void __cdecl d3_ProjectObjectVertices(char* object)
             vertex = *(char**)mesh;
             for (i = count; i != 0; --i, vertex += 0x50) {
                 if (*(signed char*)(vertex + 0x4c) < 0) {
-                    inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
-                    *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
+                    inverse = flt_1 / *(float*)(vertex + 8);
+                    *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + *(float*)0xfe75fc;
                     *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
                     *(int*)(vertex + 0x40) = *(int*)(vertex + 0x44);
                     *(float*)(vertex + 0x1c) = inverse;
@@ -82,15 +85,15 @@ void __cdecl d3_ProjectObjectVertices(char* object)
                     } else {
                         fog = *(double*)0x5eb978;
                     }
-                    *(unsigned char*)(vertex + 0x4f) = (unsigned char)(int)fog;
+                    *(unsigned char*)(vertex + 0x4f) = (int)fog;
                 }
             }
         } else {
             vertex = *(char**)mesh;
             for (i = count; i != 0; --i, vertex += 0x50) {
                 if (*(signed char*)(vertex + 0x4c) < 0) {
-                    inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
-                    *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
+                    inverse = flt_1 / *(float*)(vertex + 8);
+                    *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + *(float*)0xfe75fc;
                     *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
                     *(int*)(vertex + 0x40) = *(int*)(vertex + 0x44);
                     *(float*)(vertex + 0x1c) = inverse;
@@ -112,9 +115,9 @@ void __cdecl d3_ProjectObjectVertices(char* object)
         vertex = *(char**)mesh;
         for (i = count; i != 0; --i, vertex += 0x50) {
             if (*(signed char*)(vertex + 0x4c) < 0) {
-                inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
+                inverse = flt_1 / *(float*)(vertex + 8);
                 vertex[0x42] = (unsigned char)vertex[0x46] >> 2;
-                *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
+                *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + *(float*)0xfe75fc;
                 *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
                 *(float*)(vertex + 0x1c) = inverse;
             }
@@ -123,7 +126,7 @@ void __cdecl d3_ProjectObjectVertices(char* object)
     mesh = *(char**)(object + 0x1cc);
     face = *(char**)(mesh + 4);
     for (i = *(unsigned int*)(mesh + 0xc); i != 0; --i, face += 0x28) {
-        flags = (unsigned char)face[0x24];
+        flags = face[0x24];
         if ((signed char)flags < 0) {
             a = *(char**)face;
             b = *(char**)(face + 4);

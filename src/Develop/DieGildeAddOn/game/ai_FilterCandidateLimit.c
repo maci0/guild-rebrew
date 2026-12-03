@@ -30,8 +30,8 @@ int __cdecl ai_FilterCandidateLimit(holder* p, int flag, int limit)
 	if (flag != 0) {
 		if (p->st.unit_0 == 0 && p->st.hour == 0 && p->st.minute == 0 && p->st.second == 0) {
 			p->st.unit_0 = (*(GAME_TIMESTAMP*)&gm_GameTime).unit_0;
-			sim_SetSyncParams(&p->st, (unsigned char) (*(GAME_TIMESTAMP*)&gm_GameTime).hour, (unsigned char) (*(GAME_TIMESTAMP*)&gm_GameTime).minute,
-			    (unsigned char) (*(GAME_TIMESTAMP*)&gm_GameTime).second);
+			sim_SetSyncParams(&p->st, (*(GAME_TIMESTAMP*)&gm_GameTime).hour, (*(GAME_TIMESTAMP*)&gm_GameTime).minute,
+			    (*(GAME_TIMESTAMP*)&gm_GameTime).second);
 		}
 		return gm_GetElapsedMinutes(&p->st, &(*(GAME_TIMESTAMP*)&gm_GameTime)) >= limit;
 	}

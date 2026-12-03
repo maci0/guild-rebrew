@@ -76,13 +76,13 @@ int __cdecl d2_AddWindowChild(int id, int win)
 	}
 	d2_InsertControlAfterWindow(id, w);
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].parent) = (int) w;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_050) = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_050);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = w->top;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = w->height + w->top;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = w->left;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = w->width + w->left;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_048) = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_048);
-	bottom = (*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) + (*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].y) - w->top;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_050) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_050);
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = w->top;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = w->height + w->top;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = w->left;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = w->width + w->left;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_048) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_048);
+	bottom = (*&((D2_CONTROL_TL*)d2_Controls)[id].height) + (*&((D2_CONTROL_TL*)d2_Controls)[id].y) - w->top;
 	if (bottom > (*(int*) &w->pad3c[0x218])) {
 		(*(int*) &w->pad3c[0x218]) = bottom + 4;
 	}

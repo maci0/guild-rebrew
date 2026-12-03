@@ -1,3 +1,4 @@
+extern int g_77250c;
 #if defined(REBREW_GOLD)
 int __cdecl d2_FindResourceByName(const char* name);
 int __cdecl d2_GetResourceData(int idx);
@@ -8,7 +9,7 @@ void __cdecl d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 #define CURSOR_BANK (*(char**) 0x6ed9cc)
 #define CURSOR_BANK_NAME ((const char*) 0x5fe988)
 #define CURSOR_MODE (*(int*) 0x1467390)
-#define CURSOR_SURFACE (*(int*) 0x6ed924)
+#define CURSOR_SURFACE g_77250c
 #define CURSOR_DRAW d2_DrawSpriteGridSlot
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -2,6 +2,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+extern char str_fmt_s[];
 
 extern unsigned short gm_LocalPlayerSlot;
 extern unsigned char gm_InWorldHud;
@@ -52,11 +53,6 @@ void __cdecl he_StartEventMessagebox(char* e)
 }
 
 /* One stage of the event message-box tick; state lives at +0x70. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5457d0: addresses read from its body (D18) */
-#define ADDR_679060 0x623dd8
-#else
-#define ADDR_679060 0x679060
-#endif
 /* ADDRESS: GOLDTL 0x0055f5c0 */
 /* ADDRESS: GOLDDE 0x005457d0 */
 void __cdecl he_RunEventMessagebox(char* e)
@@ -125,7 +121,7 @@ done:
         }
         d2_CenterDialogWindows(*(int*) (*(int*) (e + 0x74) + 8));
         d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 0);
-        io_AppendText(ADDR_679060, *(int*) (e + 0x7c));
+        io_AppendText((int) str_fmt_s, *(int*) (e + 0x7c));
         if (gm_InWorldHud != 2)
             sb_PlayVoice((int) g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
         if (*(unsigned char*) (e + 0xf0) & 8)
@@ -161,7 +157,7 @@ done:
                 *(int*) (e + 0x70) = state;
                 goto tail;
             }
-            if (gm_CompareGameTime((void*) &gm_GameTime, rec + 0x18) <= 0)
+            if (gm_CompareGameTime(&gm_GameTime, rec + 0x18) <= 0)
                 goto tail;
             if (*(unsigned char*) (rec + 0x26) & 0x80) {
                 if (!((*(unsigned char*) (e + 0xf0) & 2)
@@ -177,7 +173,7 @@ done:
             }
             *(int*) (e + 0x70) = state;
             goto tail;
-        } else if (gm_CompareGameTime((void*) &gm_GameTime, e + 0x52) > 0) {
+        } else if (gm_CompareGameTime(&gm_GameTime, e + 0x52) > 0) {
             goto exit_clear;
         }
 tail:
@@ -225,7 +221,7 @@ body1:
                     *(int*) (e + 0xec) = 0;
                 }
                 if (flags & 0x40) {
-                    if (!(*(unsigned char*) &gm_ClientModeFlags & 4))
+                    if (!(*&gm_ClientModeFlags & 4))
                         *(int*) &tb_TimerPaused = 0;
                 }
             }
@@ -257,7 +253,7 @@ exit_a:
                 *(int*) (e + 0xec) = 0;
             }
             if (*(unsigned char*) (e + 0xf0) & 0x40) {
-                if (!(*(unsigned char*) &gm_ClientModeFlags & 4))
+                if (!(*&gm_ClientModeFlags & 4))
                     *(int*) &tb_TimerPaused = 0;
             }
             if (g_14ce8d8 != 0) {
@@ -268,7 +264,7 @@ exit_a:
         }
 exit_clear:
         if (*(unsigned char*) (e + 0xf0) & 0x40) {
-            if (!(*(unsigned char*) &gm_ClientModeFlags & 4))
+            if (!(*&gm_ClientModeFlags & 4))
                 *(int*) &tb_TimerPaused = 0;
         }
 exit_b:

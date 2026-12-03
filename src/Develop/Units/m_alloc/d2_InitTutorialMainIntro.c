@@ -59,7 +59,7 @@ int* __cdecl d2_InitTutorialMainIntro(void)
 	intro[0x1a] = 0;
 	intro[0x1b] = 0;
 	intro[0x1c] = 0;
-	(*(int*)d2_TutorialSampleBanks) = sb_LoadLocalizedSampleBank("TUTORIAL_INTRO_OUTRO.sbf", 0);
+	(*d2_TutorialSampleBanks) = sb_LoadLocalizedSampleBank("TUTORIAL_INTRO_OUTRO.sbf", 0);
 	return intro;
 }
 #pragma optimize("", on)

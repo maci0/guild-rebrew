@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
 {
     int type;
@@ -41,7 +42,7 @@ unsigned int __cdecl ai_SelectPrivTarget(int unused0, int entity, int unused2, c
     int n2;
     int id;
     int sel;
-    char *q;
+    HE_ACTION_RECORD* q;
     int pick;
     int r;
 
@@ -50,15 +51,15 @@ unsigned int __cdecl ai_SelectPrivTarget(int unused0, int entity, int unused2, c
     rec.ptr = 0;
     if (*(int *)(entity + 0x1c8) & 0x100)
     {
-        q = (char *)he_StartHandlungSearch(1, 0, 0x45);
+        q = he_StartHandlungSearch(1, 0, 0x45);
         while (q)
         {
-            if (*(int *)(q + 0xac) == *(int *)(entity + 4))
+            if (q->f_ac.s32 == *(int *)(entity + 4))
             {
-                rec.ptr = (int *)gm_LookupEntityRecordById(*(int *)(q + 0xb0));
+                rec.ptr = gm_LookupEntityRecordById(q->f_b0);
                 break;
             }
-            q = (char *)he_fn_Handlung();
+            q = he_fn_Handlung();
         }
     }
     if (*request == 0)
@@ -167,5 +168,5 @@ unsigned int __cdecl ai_SelectPrivTarget(int unused0, int entity, int unused2, c
         r = ai_PreparePrivWerbung(unused0, entity, &rec, request, extraOut);
         break;
     }
-    return (unsigned int)r;
+    return r;
 }

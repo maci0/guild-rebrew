@@ -3,6 +3,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -26,7 +27,7 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_InitDunkleEcke(char* u)
 {
 	char* e;
-	char* o;
+	BUILDING_RECORD* o;
 	char* q;
 
 	if (u[0x78] & 4) {
@@ -49,7 +50,7 @@ void __cdecl he_InitDunkleEcke(char* u)
 	if (e == 0) {
 		gm_ResolveEntityById((void**) (&o), 0, 0, *(int*) (u + 0xb0));
 		if (o != 0) {
-			q = gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x12c);
+			q = gm_QueryEntities(o->f_5d.s32, 2, 6, 0, 0x12c);
 			if (q != 0) {
 				int t = gm_GameTime.a;
 
@@ -57,7 +58,7 @@ void __cdecl he_InitDunkleEcke(char* u)
 				cm_AppendPacketFieldDelta(4, 1, q - cm_PacketDeltaBase + 0x28, &t);
 				cm_RequestChangeAttribute();
 				cm_SendLogAction(g_67ec2c);
-				*(int*) (u + 0xac) = cm_SendAllocCharacter(0xe, *(int*) (o + 1), -1, 0, 0, 0, "DunkleEcke");
+				*(int*) (u + 0xac) = cm_SendAllocCharacter(0xe, o->entity_id.s32, -1, 0, 0, 0, "DunkleEcke");
 				*(int*) (u + 0x84) = cm_SendSetHE(0, u);
 				cm_SendTraceEnd(g_67ec2c);
 				return;

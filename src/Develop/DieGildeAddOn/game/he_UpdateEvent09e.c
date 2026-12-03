@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Node {
 	char pad0[0x52];
 	char f52[0x1e];
@@ -8,7 +9,7 @@ typedef struct Node {
 } Node;
 /* SIZE 0xb4 */
 
-void* __cdecl gm_LookupEntityRecordById(int a);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a);
 void __cdecl gm_ModifyHealth(int a, int b);
 void __cdecl gm_AddTime(char* p, int a, int b, int c);
 void __cdecl he_FreeAction(Node* n);
@@ -18,8 +19,8 @@ void __cdecl he_FreeAction(Node* n);
 void __cdecl he_UpdateEvent09e(Node* o)
 {
 	int n;
-	void* a;
-	void* b;
+	ENTITY_SLOT* a;
+	ENTITY_SLOT* b;
 	int h;
 	int m;
 
@@ -37,15 +38,15 @@ void __cdecl he_UpdateEvent09e(Node* o)
 
 
 	}
-	h = *(int*) ((char*) a + 0x194);
+	h = a->f_194.s32;
 	if (h != 0) {
-		gm_ModifyHealth(*(int*) ((char*) a + 4), -h);
+		gm_ModifyHealth(a->entity_id.s32, -h);
 		m = h / 2;
 		if (m <= 2) {
 			m = 2;
 		}
 		if (b != 0) {
-			gm_ModifyHealth(*(int*) ((char*) b + 4), m);
+			gm_ModifyHealth(b->entity_id.s32, m);
 		}
 	}
 	if (o->f70 < 2) {

@@ -1,4 +1,5 @@
 #include <string.h>
+extern unsigned short gm_GameTimeHour;
 
 typedef struct Msg {
 	unsigned char type;
@@ -16,11 +17,6 @@ extern int __cdecl ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Ms
 extern int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
 extern unsigned short __cdecl gm_RandomMod(unsigned short n);
 
-#if defined(REBREW_GOLDDE)
-#define AMTSBEWERBUNG_DAY_VA 0x79cca4
-#else
-#define AMTSBEWERBUNG_DAY_VA 0x7f4c04
-#endif
 
 #pragma optimize("y", off)
 
@@ -70,7 +66,7 @@ int __cdecl ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out
 		}
 		return r;
 	}
-	if (*(unsigned short*) AMTSBEWERBUNG_DAY_VA < 0xd) {
+	if (gm_GameTimeHour < 0xd) {
 		return 0;
 	}
 	if (*(unsigned char*) (actor + 0x168)) {

@@ -10,7 +10,7 @@ int __cdecl msx_StartSamplePlayback(int a1)
 {
 	int r = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleIndex(a1) >= 0) {
 			AIL_start_sample(a1);
 		} else {

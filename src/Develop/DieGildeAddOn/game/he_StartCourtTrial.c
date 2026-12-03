@@ -1,8 +1,9 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl he_fn_Handlung(void);
@@ -15,9 +16,9 @@ int __cdecl cm_SendSetHE(int, char*);
 /* ADDRESS: GOLDDE 0x00530f50 */
 void __cdecl he_StartCourtTrial(char* action)
 {
-	char* accused;
+	ENTITY_SLOT* accused;
 	char buf[0x100];
-	char* accuser;
+	ENTITY_SLOT* accuser;
 	char* existing;
 	pos14_7f4c00* stamp;
 
@@ -36,12 +37,12 @@ void __cdecl he_StartCourtTrial(char* action)
 		if (*(int*) (existing + 4) == *(int*) (action + 4)) {
 			continue;
 		}
-		if (*(char*) (existing + 0xc4) != *(char*) (action + 0xc4)) {
+		if (existing[0xc4] != action[0xc4]) {
 			continue;
 		}
 		if (*(int*) (existing + 0xac) == *(int*) (action + 0xac)) {
-			io_FormatTextBuffer(buf, 0x1bbe, *(unsigned short*) accuser, *(unsigned short*) accused);
-			he_PostEntityMessage(*(int*) (accuser + 4), *(int*) (accuser + 4), buf, 0, 0x5f5, 0);
+			io_FormatTextBuffer(buf, 0x1bbe, accuser->entity_index.u16, accused->entity_index.u16);
+			he_PostEntityMessage(accuser->entity_id.s32, accuser->entity_id.s32, buf, 0, 0x5f5, 0);
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
 			return;

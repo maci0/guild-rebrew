@@ -17,7 +17,7 @@ void __cdecl d3_UpdateTextureScrollOffsets(unsigned int now)
 	if (now - (*(unsigned int*)&g_10405c8) == 0) {
 		return;
 	}
-	dt = (float) (now - (*(unsigned int*)&g_10405c8));
+	dt = (now - (*(unsigned int*)&g_10405c8));
 	(*(unsigned int*)&g_10405c8) = now;
 	for (i = 0; i < 15; i++) {
 		d = dt * g_662e70[i];

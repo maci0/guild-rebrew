@@ -119,9 +119,9 @@ void __cdecl d2_RunSceneChecker(void)
 		m = *(Map5b4f**) (((char*)d3_ActiveScene) + 0xb0);
 		if (m != 0 && frame % 128 == 0) {
 			for (i = 0; i < 256; i++) {
-				pal[i].r = (unsigned char) i;
-				pal[i].g = (unsigned char) i;
-				pal[i].b = (unsigned char) i;
+				pal[i].r = i;
+				pal[i].g = i;
+				pal[i].b = i;
 			}
 			for (y = 0; y < m->n; y++) {
 				for (x = 0; x < m->n; x++) {

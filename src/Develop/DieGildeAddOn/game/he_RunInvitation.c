@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern void __cdecl gm_ResolveEntityById(char**, int, int, int); extern char* __cdecl gm_QueryEntities(int, ...);
 extern void __cdecl he_FreeAction(char*);
 extern char* __cdecl he_StartHandlungSearch(int, int, int, ...);
@@ -29,8 +30,8 @@ void __cdecl he_RunInvitation(char* action)
 	int v16;
 	int idx;
 	unsigned short v6;
-	unsigned short* v3;
-	unsigned short* v7;
+	ENTITY_SLOT* v3;
+	ENTITY_SLOT* v7;
 	char v4;
 
 	v10 = 0;
@@ -63,7 +64,7 @@ void __cdecl he_RunInvitation(char* action)
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (unsigned short*) ((unsigned int) *(unsigned short*) (v10 + 0x27) * 0x21c + (unsigned long) &gm_EntitySlotTable);
+		v7 = (ENTITY_SLOT*) ((unsigned int) *(unsigned short*) (v10 + 0x27) * 0x21c + (unsigned long) &gm_EntitySlotTable);
 		if (v7 == 0) {
 			if (*(int*) (action + 0x74))
 				d2_CloseActionPopup(action);
@@ -78,7 +79,7 @@ void __cdecl he_RunInvitation(char* action)
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (unsigned short*) ((unsigned int) *(unsigned short*) (v15 + 8) * 0x21c + (unsigned long) &gm_EntitySlotTable);
+		v7 = (ENTITY_SLOT*) ((unsigned int) *(unsigned short*) (v15 + 8) * 0x21c + (unsigned long) &gm_EntitySlotTable);
 		if (v7 == 0) {
 			if (*(int*) (action + 0x74))
 				d2_CloseActionPopup(action);
@@ -89,14 +90,14 @@ void __cdecl he_RunInvitation(char* action)
 		he_FreeAction(action);
 		return;
 	}
-	v3 = (unsigned short*) ((unsigned int) *(unsigned short*) (action + 8) * 0x21c + (unsigned long) &gm_EntitySlotTable);
+	v3 = (ENTITY_SLOT*) ((unsigned int) *(unsigned short*) (action + 8) * 0x21c + (unsigned long) &gm_EntitySlotTable);
 	v4 = *(char*) ((unsigned int) *(unsigned short*) (action + 8) * 0x21c + (unsigned long) &gm_SlotTableKindView);
 	if (v4 != 6 && v4 != 7)
 		*(int*) (action + 0x70) = 2;
 	switch (*(int*) (action + 0x70)) {
 	case 2:
-		if (ai_CheckFavorRankAcceptance(v7, v3) == 1) {
-			v16 = *(int*) (v3 + 2);
+		if (ai_CheckFavorRankAcceptance((unsigned short *) v7, (unsigned short *) v3) == 1) {
+			v16 = v3->entity_id.s32;
 			if (*(int*) (action + 0xbc) == 0) {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
@@ -112,10 +113,10 @@ void __cdecl he_RunInvitation(char* action)
 				he_FreeAction(action);
 				return;
 			}
-			io_FormatTextBuffer(text, 0x1785, *v3);
+			io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
 		} else {
 			v11 = -1;
-			v16 = *(int*) (v3 + 2);
+			v16 = v3->entity_id.s32;
 			if (*(int*) (action + 0xbc) == 0) {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
@@ -140,9 +141,9 @@ void __cdecl he_RunInvitation(char* action)
 				he_FreeAction(action);
 				return;
 			}
-			io_FormatTextBuffer(text, 0x1786, *v3);
+			io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
 		}
-		he_PostEntityMessage(*(int*) (v7 + 2), -1, text, 0, 0x5ec, 0);
+		he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 		he_FreeAction(action);
 		return;
 	case 1:
@@ -154,10 +155,10 @@ void __cdecl he_RunInvitation(char* action)
 		if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8))
 			return;
 		v11 = -1;
-		if (*(int*) &d2_DialogButtonAction == -1)
+		if (*&d2_DialogButtonAction == -1)
 			return;
-		if (*(int*) &d2_DialogButtonAction == 2) {
-			v16 = *(int*) (v3 + 2);
+		if (*&d2_DialogButtonAction == 2) {
+			v16 = v3->entity_id.s32;
 			if (*(int*) (action + 0xbc) == 0) {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
@@ -170,11 +171,11 @@ void __cdecl he_RunInvitation(char* action)
 				}
 			}
 			if (idx < 4) {
-				io_FormatTextBuffer(text, 0x1785, *v3);
-				he_PostEntityMessage(*(int*) (v7 + 2), -1, text, 0, 0x5ec, 0);
+				io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
+				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
-		} else if (*(int*) &d2_DialogButtonAction == 1) {
-			v16 = *(int*) (v3 + 2);
+		} else if (*&d2_DialogButtonAction == 1) {
+			v16 = v3->entity_id.s32;
 			if (*(int*) (action + 0xbc) == 0) {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
@@ -196,8 +197,8 @@ void __cdecl he_RunInvitation(char* action)
 				}
 			}
 			if (idx < 4) {
-				io_FormatTextBuffer(text, 0x1786, *v3);
-				he_PostEntityMessage(*(int*) (v7 + 2), -1, text, 0, 0x5ec, 0);
+				io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
+				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 		}
 		d2_CloseActionPopup(action);
@@ -210,11 +211,11 @@ void __cdecl he_RunInvitation(char* action)
 			return;
 		}
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
-		v6 = *v7;
+		v6 = v7->entity_index.u16;
 		if (*(int*) (action + 0xbc) == 0)
-			io_AppendText((char*) (0x1770), *(unsigned short*) (v10 + 0x27), *v3, action + 0xac, v10, v6, *v3);
+			io_AppendText((char*) (0x1770), *(unsigned short*) (v10 + 0x27), v3->entity_index.u16, action + 0xac, v10, v6, v3->entity_index.u16);
 		else
-			io_AppendText((char*) (0x1771), *(unsigned short*) (v10 + 0x27), *v3, action + 0xac, v6, *v3);
+			io_AppendText((char*) (0x1771), *(unsigned short*) (v10 + 0x27), v3->entity_index.u16, action + 0xac, v6, v3->entity_index.u16);
 		*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0x18, 0, 0);

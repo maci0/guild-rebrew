@@ -94,7 +94,7 @@ void __cdecl init_LoadObjektScene(int objectTypeIndex)
 			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (__cdecl*)(void)) d3_ResolveSceneObjectProtoId);
 			d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (__cdecl*)(void)) d3_InitBuildingSceneAnimRates);
-			init_SceneContextIndices[objectTypeIndex] = (char) type;
+			init_SceneContextIndices[objectTypeIndex] = type;
 			d3_SelectSceneContext(saved, 0);
 		}
 	} else {
@@ -114,7 +114,7 @@ void __cdecl init_LoadObjektScene(int objectTypeIndex)
 				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (__cdecl*)(void)) d3_InitBuildingSceneAnimRates);
 				p = ch_CharacterSlots;
 				do {
-					obj = (char*) *p;
+					obj = *p;
 					if (obj != 0
 					    && *(int*) (obj + 0x88) == (int) (d3_Universes + slot * 4)) {
 						if (CompareVector3WithinTolerance((float*) (obj + 0x38), d3_ZeroVec4, 0.5f) != 0) {

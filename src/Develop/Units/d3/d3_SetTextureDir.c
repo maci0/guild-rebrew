@@ -3,7 +3,8 @@
 
 int __cdecl vfs_FindPathNode(int, int);
 
+extern void* vfs_RootDir;
 void __cdecl d3_SetTextureDir(int a)
 {
-	*(void**) 0xfb91b8 = (void*) vfs_FindPathNode(a, *(int*) 0x6333fc);
+	*(void**) 0xfb91b8 = (void*) vfs_FindPathNode(a, *(int*) &vfs_RootDir);
 }

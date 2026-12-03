@@ -1,4 +1,5 @@
 #include <stdio.h>
+extern int g_1015f40[96];
 
 void __cdecl d3_ReleaseSceneResource(void* resource);
 void* __cdecl d3_CreateSceneResource(const char* name, int flag);
@@ -14,7 +15,7 @@ void __cdecl d2_LoadBackgroundTexture(char* name, int index)
 	int scaled;
 
 	scaled = index * 0x3c4;
-	win = (char*) 0xf8f120 + scaled;
+	win = (char*) g_1015f40 + scaled;
 	old = *(void**) (win + 0x390);
 	if (old != 0) {
 		d3_ReleaseSceneResource(old);

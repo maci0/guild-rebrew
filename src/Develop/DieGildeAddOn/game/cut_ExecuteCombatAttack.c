@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -31,7 +32,7 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl cm_RequestChTalkAction(int, int, int, int);
 int __cdecl cm_SendCutCommand55(int, int, Ev_4d89c0*);
-int __cdecl gm_GetEquippedCombatGear(int);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(int);
 int __cdecl gm_FindEntityActiveItem(int);
 int __cdecl gm_FindOrCreateEntitySlot(int, int);
 int __cdecl gm_FindNearestWalkableTile(int, int, int*, int*);
@@ -55,7 +56,7 @@ unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int
 	unsigned int v7;
 	unsigned int roll;
 	int actor;
-	int* p;
+	WEAPON_SPEC* p;
 	int v8;
 	int v9;
 	int w;
@@ -72,16 +73,16 @@ unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int
 	ev.target = *(unsigned int*) (targetEnt + 4);
 	if (v2 == 1 || v2 == 2 || v2 == 3)
 		ev.busy = 1;
-	p = (int*) gm_GetEquippedCombatGear(actorArg);
-	if ((p[0x16] == 1 || p[0x16] == 2)
+	p = gm_GetEquippedCombatGear(actorArg);
+	if ((p->f_58 == 1 || p->f_58 == 2)
 	    && (w = gm_FindEntityActiveItem(actor)) != 0
 	    && *(int*) (w + 0x20) <= 0)
 		goto fail;
-	v8 = p[0];
+	v8 = p->f_0;
 	if (v8 == 0x154 || v8 == 0x156 || v8 == 0x158 || v8 == 0x16e
 	    || v8 == 0x172 || v8 == 0 || v8 == 0x176) {
 		v9 = *(int*) (targetEnt + 0x184);
-		if (*(float*) (p + 3) < gm_CalcEntityFlatDistance(actor, *(unsigned int*) (v9 + 0x34))) {
+		if (p->f_c < gm_CalcEntityFlatDistance(actor, *(unsigned int*) (v9 + 0x34))) {
 			if (*(int*) (*(int*) (actor + 0x184) + 0x128) != 0)
 				goto fail;
 			if (ev.busy)
@@ -98,20 +99,20 @@ unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int
 	roll = (unsigned short) gm_RandomMod(0xff);
 	actorArg = *(unsigned char*) (actor + 0x83);
 	v9 = *(int*) (actor + 0x16c);
-	v8 = (int) (*((unsigned char*) p + 4) * 0.01 * (int) actorArg);
+	v8 = (*((unsigned char*) p + 4) * 0.01 * (int) actorArg);
 	if ((int) roll <= 0xff - v8) {
 		hit = 0;
 		ev.amount = 0;
 	} else {
 		hit = 1;
-		ev.amount = (int) ((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5))
+		ev.amount = ((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5))
 		    + *((unsigned char*) p + 5)) * *(float*) (targetEnt + 0x1c) * 0.01);
 	}
 	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9))
-		ev.amount = (int) (ev.amount * g_664144);
+		ev.amount = (ev.amount * g_664144);
 	ev.done = 1;
 	ev.hit = hit;
-	if (*(int*) (cut_ActivePlayerEntity + 4) == g_68b79c && p[0x16] == 0) {
+	if (*(int*) (cut_ActivePlayerEntity + 4) == g_68b79c && p->f_58 == 0) {
 		v9 = 0;
 		for (i = 0; i < *(unsigned char*) (g_772eb4 + 0x30); i++) {
 			if (*(int*) (g_772eb4 + 0x34 + i * 4) != -1 && ctx != ADDR_9B0E20 + i * 0x35c) {

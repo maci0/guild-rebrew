@@ -106,7 +106,7 @@ int __cdecl d2_ConfirmPatrol(int unused, char* str)
 				pkt.type = 0x65;
 				pkt.x8 = ((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
 				pkt.xc = *(int*) (d2_VisitedBuilding + 1);
-				pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+				pkt.name = (*&gm_GameTime);
 				pkt.x36 = 2;
 				strcpy(pkt.str, str);
 				for (i = 0; i < 6; i++) {

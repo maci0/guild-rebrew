@@ -23,7 +23,6 @@ float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 #define ADDR_868C50 0x7e4b30
 #define ADDR_868C54 0x7e4b34
 #define ADDR_868C58 0x7e4b38
-#define ADDR_773D75 0x6f1bc5
 #else
 #define ADDR_868C40 0x868c40
 #define ADDR_868C44 0x868c44
@@ -32,7 +31,6 @@ float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 #define ADDR_868C50 0x868c50
 #define ADDR_868C54 0x868c54
 #define ADDR_868C58 0x868c58
-#define ADDR_773D75 0x773d75
 #endif
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDE 0x004eedf0 */
@@ -83,7 +81,7 @@ add:
 						t = *(int*) (v7 + 0x1c);
 						v9 = v9 - ((unsigned int) (v8 * t) >> 2);
 						*(int*) (*(int*) ADDR_86805C * 0x18 + ADDR_868C4C) = v9;
-						if ((int) v9 < 0) {
+						if (v9 < 0) {
 							v9 = 0;
 						}
 						*(int*) (*(int*) ADDR_86805C * 0x18 + ADDR_868C4C) = v9;
@@ -128,7 +126,7 @@ add:
 	if (*(int*) ADDR_86805C > 0) {
 		p = (char*) ADDR_868C50;
 		do {
-			f = gm_GetSeasonPrice(itemId, *(unsigned char*) ADDR_773D75);
+			f = gm_GetSeasonPrice(itemId, gm_ActiveTownIndex);
 			v6++;
 			*(float*) p = f * *(float*) (*(int*) (p - 0x10) + 0x49);
 			p += 0x18;

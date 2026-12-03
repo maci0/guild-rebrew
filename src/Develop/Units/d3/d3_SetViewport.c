@@ -48,10 +48,10 @@ void __cdecl d3_SetViewport(float w, float h, float x, float y, float znear, flo
 	g_1042a18 = sh * 4.0f / (sw * 3.0f);
 	d3_ProjectionDist = dist;
 	d3_ProjectionScaleY = g_1042a18 * dist * -1.0f;
-	left = (int) (x + 0.5f);
-	top = (int) (y + 0.5f);
-	right = (int) (w + x);
-	bottom = (int) (h + y);
+	left = (x + 0.5f);
+	top = (y + 0.5f);
+	right = (w + x);
+	bottom = (h + y);
 	if (left != g_1042570 || right != d3_ViewportRight || top != g_1042574 || bottom != d3_ViewportBottom) {
 		g_1042570 = left;
 		g_1042574 = top;

@@ -2,11 +2,12 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_6997e8[];
 
 
-void* __cdecl gm_QueryEntities(int list, int a, int b, int c);
-char* __cdecl gm_AllocObjekt(int a, int b, int c);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int a, int b, int c);
+OBJECT_INSTANCE* __cdecl gm_AllocObjekt(int a, int b, int c);
 int __cdecl gm_RemoveObjectByType(char* list, int b);
 int __cdecl sprintf(char* buf, const char* fmt, ...);
 
@@ -16,9 +17,9 @@ int __cdecl gm_RemoveObjectQuantity(int a, int b, int c)
 	char* list_head;
 	void* exi;
 	void* sta;
-	char* r;
+	OBJECT_INSTANCE* r;
 
-	if (!gm_ResolveEntityById((void**) &a, (void**) (&exi), (void**) (&sta), a)) {
+	if (!gm_ResolveEntityById((void**) &a, (&exi), (&sta), a)) {
 		return 0;
 	}
 	if (a != 0) {
@@ -34,11 +35,11 @@ int __cdecl gm_RemoveObjectQuantity(int a, int b, int c)
 	if (r == 0) {
 		return 0;
 	}
-	if (*(int*) (r + 0xe) < c) {
+	if (r->f_e < c) {
 		return 0;
 	}
-	*(int*) (r + 0xe) -= c;
-	if (*(int*) (r + 0xe) <= 0) {
+	r->f_e -= c;
+	if (r->f_e <= 0) {
 		gm_RemoveObjectByType(list_head, b);
 	}
 	return 1;

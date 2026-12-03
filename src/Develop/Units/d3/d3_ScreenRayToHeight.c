@@ -14,7 +14,7 @@ void __cdecl d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* o
 	float dy;
 	float t;
 
-	D3DXMatrixTranspose(m, (float*) (((char*)d3_ActiveCamera) + 0x18c));
+	D3DXMatrixTranspose(m, (float*) ((d3_ActiveCamera) + 0x18c));
 	v[0] = x - d3_ViewportCenterX;
 	v[1] = -(y - g_1052bc8);
 	v[2] = d3_ProjectionDist;

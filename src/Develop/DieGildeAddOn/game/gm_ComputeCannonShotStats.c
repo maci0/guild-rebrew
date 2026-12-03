@@ -23,7 +23,7 @@ body:
 	out[1] = v + 2;
 
 	for (i = 1; i <= 3; i++) { p = (float) v * 0.25f + 1.0f;
-		out[i + 1] = (int) ((500.0f * ((float) i * p)) * 32.0f);
-		out[i + 4] = (int) ((700.0f * ((float) i * p)) * 32.0f);
+		out[i + 1] = ((500.0f * ((float) i * p)) * 32.0f);
+		out[i + 4] = ((700.0f * ((float) i * p)) * 32.0f);
 	}
 }

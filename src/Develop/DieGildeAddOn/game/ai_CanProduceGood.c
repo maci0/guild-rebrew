@@ -99,8 +99,8 @@ int __cdecl ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 										t = n;
 									}
 									ratio = (float) *(int*) (bld + 0x1b8) / seg->price;
-									fl = (float) t;
-									n = (int) (ratio < fl ? ratio : fl);
+									fl = t;
+									n = (ratio < fl ? ratio : fl);
 									if (n > lim) {
 										n = lim;
 									}

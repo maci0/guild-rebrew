@@ -1,7 +1,8 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_7f4c00[];
 extern char g_6a5a10[];
 extern int d2_DialogButtonAction;
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, int);
 void __cdecl d2_CreateActionPopupSlot(int, int, int, int, int);
 void __cdecl d2_SetForm(int, int);
@@ -19,21 +20,21 @@ void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl he_RunCaptiveReleaseOffer(int action)
 {
 	char buf[256];
-	unsigned short* a;
-	unsigned short* b;
+	ENTITY_SLOT* a;
+	ENTITY_SLOT* b;
 	int entityId;
 
 
 	int state;
 	int selection;
 
-	a = (unsigned short*) gm_LookupEntityRecordById(*(int*) (action + 0xac));
-	b = (unsigned short*) gm_LookupEntityRecordById(*(int*) (action + 0xb0));
+	a = gm_LookupEntityRecordById(*(int*) (action + 0xac));
+	b = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
 	if (!a || !b) {
 		he_FreeAction(action);
 		return;
 	}
-	if (*(char*) ((char*) b + 2) != 6 && *(char*) ((char*) b + 2) != 7) {
+	if (b->entity_state.c != 6 && b->entity_state.c != 7) {
 		if (gm_CompareGameTime((char*) action + 0x52, (int) &g_7f4c00) > 0) {
 			return;
 		}
@@ -44,7 +45,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 	case 0:
 		d2_CreateActionPopupSlot(action, 0, 0, (int) &g_6a5a10, 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
-		entityId = *a;
+		entityId = a->entity_index.u16;
 		io_AppendText((char*) (0x19b2), entityId, *(int*) (action + 0xb4), entityId, entityId);
 		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
 		return;
@@ -52,17 +53,17 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		if (*(int*) ((int) &d2_DialogButtonAction + 0x6a8) != *(int*) (*(int*) (action + 0x74) + 8)) {
 			return;
 		}
-		selection = *(int*) &d2_DialogButtonAction;
+		selection = *&d2_DialogButtonAction;
 		if (selection == -1) {
 			return;
 		}
 		if (selection == 2) {
-			io_FormatTextBuffer(buf, 0x19b3, *b);
-			he_PostEntityMessage(*(int*) (a + 2), *(int*) (a + 2), buf, 0, 0x5fa, 0);
-			cm_SendBlockCharacter(*(int*) (a + 2), -(unsigned int) *(unsigned char*) ((char*) a + 0x1b1), 0);
+			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
+			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
 		} else if (selection == 1) {
-			io_FormatTextBuffer(buf, 0x19b4, *b, *(int*) (action + 0xb4));
-			he_PostEntityMessage(*(int*) (a + 2), *(int*) (a + 2), buf, 0, 0x5fa, 0);
+			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, *(int*) (action + 0xb4));
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 		}
 		d2_CloseActionPopup(action);
 		he_FreeAction(action);
@@ -76,14 +77,14 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 
 
 
-		if (gm_RollFavorRatioCheck(*a, *b, *(int*) (action + 0xb4), *(unsigned char*) ((char*) a + 0x1b1) * 16000)) {
-			io_FormatTextBuffer(buf, 0x19b3, *b);
-			he_PostEntityMessage(*(int*) (a + 2), *(int*) (a + 2), buf, 0, 0x5fa, 0);
-			cm_SendBlockCharacter(*(int*) (a + 2), -(unsigned int) *(unsigned char*) ((char*) a + 0x1b1), 0);
+		if (gm_RollFavorRatioCheck(a->entity_index.u16, b->entity_index.u16, *(int*) (action + 0xb4), a->f_1b1.u8 * 16000)) {
+			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
+			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
 		} else {
-			io_FormatTextBuffer(buf, 0x19b4, *b, *(int*) (action + 0xb4));
-			he_PostEntityMessage(*(int*) (a + 2), *(int*) (a + 2), buf, 0, 0x5fa, 0);
-			cm_RequestCopyEntityData(*(int*) (a + 2), *(int*) (b + 2), 10, 1);
+			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, *(int*) (action + 0xb4));
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
+			cm_RequestCopyEntityData(a->entity_id.s32, b->entity_id.s32, 10, 1);
 		}
 		he_FreeAction(action);
 		return;

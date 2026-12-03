@@ -140,22 +140,22 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 							*(unsigned char*) (msg + 4) = 2;
 							*(int*) (msg + 8) = *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x25)] + 4);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
-							*(short*) (msg + 0x58) = (short) sel;
+							*(short*) (msg + 0x58) = sel;
 							*(int*) (msg + 0x5c) = *(int*) ((char*) q + 2);
 						}
 						req = *(unsigned char*) (node + 0x40);
 						if (req == 0) {
 							ok = 0;
-							f = (float) (gm_DifficultyLevel * 0.25 + 0.5);
-							n = (int) eval_ObjektPreis2Credits(sel, 100);
-							amount = (int) (n * f);
+							f = (gm_DifficultyLevel * 0.25 + 0.5);
+							n = eval_ObjektPreis2Credits(sel, 100);
+							amount = (n * f);
 							if (*(unsigned short*) (a0 + 0x27) != *(unsigned short*) gm_CityEntity) {
-								if (gm_CheckEntityStock((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot], amount, (char) gm_ActiveTownIndex))
+								if (gm_CheckEntityStock((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot], amount, gm_ActiveTownIndex))
 									ok = 1;
 								io_FormatTextBuffer(buf, 0x1a, amount, a0, sel * 2 + 0x9a8);
 							} else {
 								p = gm_FindBuildingTreasury(a0);
-								if (d2_CheckFundsAndNotify(p, *(int*) (p + 0x14), amount, (char) gm_ActiveTownIndex))
+								if (d2_CheckFundsAndNotify(p, *(int*) (p + 0x14), amount, gm_ActiveTownIndex))
 									ok = 1;
 								io_FormatTextBuffer(buf, 0x1c, amount, a0, sel * 2 + 0x9a8);
 							}
@@ -165,14 +165,14 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 								d2_DispatchTutorialInput(0x2b, (int) a0, 0, sel);
 								cm_SendLogAction(s_6aa328);
 								if (*(unsigned short*) (a0 + 0x27) != *(unsigned short*) gm_CityEntity) {
-									cm_RequestMoveCredits(-1, *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x27)] + 4), (char) gm_ActiveTownIndex, amount);
+									cm_RequestMoveCredits(-1, *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x27)] + 4), gm_ActiveTownIndex, amount);
 									p = gm_GetEntityTableEntry((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot]);
 									if (p)
 										*(int*) (p + 0x40) += amount;
 								} else {
 									p = gm_FindBuildingTreasury(a0);
 									if (p)
-										cm_RequestTransferCurrencyNoKill(-1, *(int*) (p + 2), (char) gm_ActiveTownIndex, amount);
+										cm_RequestTransferCurrencyNoKill(-1, *(int*) (p + 2), gm_ActiveTownIndex, amount);
 								}
 								s = cm_SendCopyEntityData(msg);
 								cm_SendTraceEnd(s_6aa328);

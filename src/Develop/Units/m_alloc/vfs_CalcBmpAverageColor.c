@@ -72,9 +72,9 @@ char __cdecl vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 				sum[k] += (float) pal[i * 3 + k] * (float) hist[i] * inv;
 			}
 		}
-		out[2] = (unsigned char) sum[0];
-		out[1] = (unsigned char) sum[1];
-		out[0] = (unsigned char) sum[2];
+		out[2] = sum[0];
+		out[1] = sum[1];
+		out[0] = sum[2];
 		r = 1;
 	}
 	m_FreeTracked(pix);

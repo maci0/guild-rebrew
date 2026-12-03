@@ -59,7 +59,7 @@ void __cdecl d2_CenterElement(int slot)
 
 	s = (D2_CENTER_ELEMENT_SLOT*) &((D2_CONTROL_TL*) d2_Controls)[slot];
 	if (((D2_CONTROL_TL*) s)->value_06c != 0) {
-		r = (D2_CENTER_PARENT_RECT*) ((D2_CONTROL_TL*) s)->parent;
+		r = ((D2_CONTROL_TL*) s)->parent;
 		if (r != 0) {
 			x = r->width / 2 - ((D2_CONTROL_TL*) s)->width / 2 + r->left;
 			y = ((D2_CONTROL_TL*) s)->y;

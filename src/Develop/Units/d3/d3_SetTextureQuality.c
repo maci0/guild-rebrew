@@ -1,4 +1,6 @@
 #include "Develop/Units/d3/client_scene_loader.h"
+void __cdecl d3_ClearObjectOverlayCoords(char*);
+extern int d3_ActiveScene;
 
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
 void __cdecl d3_SetFloorTextureMode(unsigned char);
@@ -14,9 +16,9 @@ void __cdecl d3_SetTextureQuality(int floorMode, unsigned int resolution, unsign
     flags = *(unsigned char*)0xfe7671;
     if ((flags & 7) != filtering || *(unsigned char*)0x63342c != detail) {
         *(unsigned char*)0xfe7671 = flags ^ ((flags ^ filtering) & 7);
-        d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0xc0, (void (__cdecl*)(char*))0x45cdf0);
+        d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0xc0, (void (__cdecl*)(char*))d3_ClearObjectOverlayCoords);
     }
-    d3_SetFloorTextureMode((unsigned char)floorMode);
+    d3_SetFloorTextureMode(floorMode);
     d3_SetFloorTextureResolution(resolution & 255);
     if (*(unsigned char*)0x63342c != detail) {
         d3_ResetFloorTileCache();

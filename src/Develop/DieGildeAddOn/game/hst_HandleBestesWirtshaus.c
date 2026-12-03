@@ -5,8 +5,9 @@
 /* Callees of this translation unit; see src/GOLDTL.hst_HandleGeld.c, the
  * sibling in the same address family. */
 
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void* __cdecl gm_FindNextFilteredEntity(void);
+#include "Develop/DieGildeAddOn/game/building_record.h"
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_CalculateGebaeudeValue(void*, int);
 void __cdecl hst_SplitFormatPrefix(char*, char*, int*, int*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
@@ -19,9 +20,9 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_text, int text_out)
 {
 	char buf[0x200];
-	int entity = 0;
+	BUILDING_RECORD* entity = 0;
 	int bestScore = -1;
-	void* e;
+	BUILDING_RECORD* e;
 
 	if (mode == 2)
 		return 0;
@@ -34,9 +35,9 @@ int __cdecl hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_te
 
 		e = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		while (e != 0) {
-			score = gm_CalculateGebaeudeValue(e, *(signed char*) ((char*) e + 0x5c));
+			score = gm_CalculateGebaeudeValue(e, e->f_5c.s8);
 			if (score > bestScore) {
-				entity = (int) e;
+				entity = e;
 				bestScore = score;
 			}
 			e = gm_FindNextFilteredEntity();
@@ -44,7 +45,7 @@ int __cdecl hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_te
 		if (entity == 0)
 			return 0;
 		if (mode == 0)
-			*(int*) ((char*) tbl + idx * 8 + 4) = *(int*) ((char*) entity + 1);
+			*(int*) ((char*) tbl + idx * 8 + 4) = entity->entity_id.s32;
 	}
 	/* The original keeps the scratch buffer pointer and its length in the
 	 * dead a2/a3 argument homes ([ebp+0xc], [ebp+0x10]) and passes their

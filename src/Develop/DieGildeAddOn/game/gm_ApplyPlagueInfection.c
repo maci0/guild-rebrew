@@ -33,7 +33,7 @@ float __cdecl gm_ApplyPlagueInfection(char* p)
 	if (!gm_GetKindRecord(1, &s)) {
 		return flt_0_0;
 	}
-	r = gm_RandomMod((unsigned short) s.c);
+	r = gm_RandomMod(s.c);
 	if (r == 0) {
 		return flt_0_0;
 	}

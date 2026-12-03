@@ -2,6 +2,8 @@
  * profession, then tries an upgrade order, a repair/expand order or a sale
  * order, writing the two 0x18-byte order records on success. */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -25,8 +27,8 @@ extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int, unsigned char);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
@@ -50,8 +52,8 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 	int flag;
 	int price;
 	int r;
-	char* w;
-	char* item;
+	BUILDING_RECORD* w;
+	OBJECT_INSTANCE* item;
 	BUILDING_PROTOTYPE* row;
 	unsigned char k;
 	char lvl;
@@ -75,11 +77,11 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 	if (w == 0) {
 		return 0;
 	}
-	item = gm_QueryEntities(*(int*) (w + 0x5d), 2, 6, 0, 0x142);
-	price = gm_SumQueryEntryValues(*(int*) (item + 0x14), gm_ActiveTownIndex);
-	lvl = w[0x5c];
-	if (lvl < gm_RandomMod(0x10) + 0x32 && !(w[0x5a] & 4)) {
-		a.a = *(int*) (w + 1);
+	item = gm_QueryEntities(w->f_5d.s32, 2, 6, 0, 0x142);
+	price = gm_SumQueryEntryValues(item->children, gm_ActiveTownIndex);
+	lvl = w->f_5c.c;
+	if (lvl < gm_RandomMod(0x10) + 0x32 && !(w->f_5a.c[0] & 4)) {
+		a.a = w->entity_id.s32;
 		a.kind = 4;
 		a.b = 1;
 		if (lvl < 0x21) {
@@ -88,7 +90,7 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 			need = (lvl < 0x42) ? 0x1e : 10;
 		}
 		b.d = 1;
-		b.a = *(int*) (item + 2);
+		b.a = item->entity_id.s32;
 		a.d = need;
 		b.kind = 1;
 		b.b = price;
@@ -98,18 +100,18 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 			*o2 = b;
 			return r;
 		}
-		val = gm_CalcBuildingRepairCost(w, need);
+		val = gm_CalcBuildingRepairCost((char *) w, need);
 		if (price < val) {
 			flag = 1;
 			goto sell;
 		}
 	}
-	if (ai_FindMissingBuildingUpgrade(&a2, &a0, w, 0)) {
+	if (ai_FindMissingBuildingUpgrade(&a2, &a0, (char *) w, 0)) {
 		flag = 1;
 		c.kind = 2;
 		c.a = a2;
 		c.b = flag;
-		c.c = *(int*) (item + 2);
+		c.c = item->entity_id.s32;
 		c.d = 0x39;
 		d.d = price;
 		if (a0 != -1) {
@@ -117,11 +119,11 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 			d.a = a0;
 		} else {
 			d.kind = 4;
-			d.a = *(int*) (w + 1);
+			d.a = w->entity_id.s32;
 		}
 		d.b = flag;
 		d.e = 0;
-		val = (int) gm_GetSeasonPrice(a2, gm_ActiveTownIndex);
+		val = gm_GetSeasonPrice(a2, gm_ActiveTownIndex);
 		if (val < price) {
 			goto sell;
 		}
@@ -133,22 +135,22 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 		*o1 = c;
 		return r;
 	}
-	row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) w];
-	if (w[0x5a] & 0x45) {
+	row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[w->type.u8];
+	if (w->f_5a.c[0] & 0x45) {
 		return 0;
 	}
 	if (row->level >= row->level_limit) {
 		return 0;
 	}
-	flag = *(unsigned char*) w + 1;
-	t = (int) (gm_GetTypeProductValue(flag) * 0.4f);
+	flag = w->type.u8 + 1;
+	t = (gm_GetTypeProductValue(flag) * 0.4f);
 	if (t < price) {
 		o1->kind = 4;
 		o1->a = flag;
 		o1->b = 1;
-		o1->c = *(int*) (w + 1);
+		o1->c = w->entity_id.s32;
 		o2->kind = 1;
-		o2->a = *(int*) (item + 2);
+		o2->a = item->entity_id.s32;
 		o2->b = 1;
 		return 0x39;
 	}
@@ -161,7 +163,7 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 		return 0;
 	}
 	o1->kind = 1;
-	o1->a = *(int*) (item + 2);
+	o1->a = item->entity_id.s32;
 	o1->d = 1;
 	o2->b = t + 0x20;
 	o2->kind = 0x12;
@@ -177,7 +179,7 @@ sell:
 		return 0;
 	}
 	o1->kind = 1;
-	o1->a = *(int*) (item + 2);
+	o1->a = item->entity_id.s32;
 	o1->d = flag;
 	o2->b = val;
 	o2->kind = 0x12;

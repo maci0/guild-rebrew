@@ -1,5 +1,7 @@
 int __cdecl sprintf(char* buf, const char* fmt, ...);
 
+extern int g_100ef80;
+extern int g_67d96c;
 int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
 	int savedPitch;
@@ -7,7 +9,7 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 	char kind;
 	char buf[128];
 
-	savedPitch = *(int*) 0x5fed64;
+	savedPitch = g_67d96c;
 	if (bank == 0) {
 		return 0;
 	}
@@ -16,10 +18,10 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 		return 0;
 	}
 	entry = *(int*) ((char*) bank + (frameIdx & 0xff) * 4 + 0x45) + (int) bank;
-	if (*(int*) 0xf8a630 != 0) {
+	if (g_100ef80 != 0) {
 		return 1;
 	}
-	*(int*) 0x5fed64 = ((int*) surf)[4];
+	g_67d96c = ((int*) surf)[4];
 	kind = *(char*) (entry + 0xc);
 	if (kind == 0) {
 		return 0;
@@ -31,6 +33,6 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 	if (kind == 2) {
 		return 1;
 	}
-	*(int*) 0x5fed64 = savedPitch;
+	g_67d96c = savedPitch;
 	return 1;
 }

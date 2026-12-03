@@ -33,13 +33,30 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 void __cdecl d2_SetLabelText(int, char*);
 void __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	short height;
+	char pad18[0x5c - 0x18];
+	int value_06c;
+	char pad60[0x2e8 - 0x60];
+	void *associated_object;
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 /* ADDRESS: GOLDDE 0x005984e0 */
-void __cdecl d2_PopulateBookActionGauge(char* e, Gauge* g, int a3, int a4)
+void __cdecl d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)
 {
 	char buf[0x100];
 	char* p;
 	char* src;
 	char* dst;
+	char* e;
+	Gauge* g;
+
+	e = (char*) eArg;
+	g = (Gauge*) gArg;
 
 	p = he_StartHandlungSearch(2, 0, a3, 3, *(int*) (e + 1));
 	if (p != 0 && *(int*) (p + a4 * 4 + 0xb0) != 0) {

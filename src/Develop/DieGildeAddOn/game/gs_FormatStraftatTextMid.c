@@ -6,24 +6,25 @@
 
 /* The caller (0x4f56b0) copies 0x2d bytes onto the stack: 11 dwords + 1 byte. */
 // SIZE 0x2d
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct tag_req_2d {
 	char raw[0x2d];
 } STRAFTAT_TEXT_REQ;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e13a0 */
 int __cdecl gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 {
 	unsigned short w;
-	unsigned char* p;
+	ENTITY_SLOT* p;
 	int r = 1;
 	int v = (b <= r);
 
 	p = gm_LookupEntityRecordById(*(int*) ((char*) &s + 0x12));
 	if (p != 0) {
-		w = *(unsigned short*) p;
+		w = p->entity_index.u16;
 	} else {
 		w = 0xfffe;
 	}

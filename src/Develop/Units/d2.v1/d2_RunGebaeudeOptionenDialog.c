@@ -225,11 +225,11 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			    == gm_LocalPlayerSlot) {
 				goto build_other;
 			}
-			n2 = (int) ((double) v.len * g_662a3c
+			n2 = ((double) v.len * g_662a3c
 			    - g_665c0c + 0.5);
 			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17fb : 0x17a0,
-			    (unsigned short) *(unsigned short*) (ent + 0x25),
+			    *(unsigned short*) (ent + 0x25),
 			    (int) ent, n2 + 0x17b1, n2 + 0x17bb, v.ptr);
 			if (v.rec[0] == 1)
 				io_AppendText(0x17a2,
@@ -246,7 +246,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			}
 			goto after_build;
 build_other:
-			n2 = (int) ((double) v.len * g_662a3c
+			n2 = ((double) v.len * g_662a3c
 			    - g_665c0c + 0.5);
 			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17f9 : 0x179e,
@@ -403,7 +403,7 @@ after_build:
 )
 			    > *(int*) (v.other + 0xb0)) {
 				io_FormatTextBuffer(text2, 0x17db,
-				    (unsigned short) *(unsigned short*)
+				    *(unsigned short*)
 					(ent + 0x25), (int) ent,
 				    *(int*) (v.other + 0xb0));
 				if (d2_ShowModalMessageBox(text2, 1) != 0) {
@@ -435,7 +435,7 @@ after_build:
 			v.len = *(int*) (ent + 0x69)
 			    + *(int*) (ent + 0x65);
 			d2_SetFormVisibility(dlg, 0);
-			v.len = (int) ((double) v.len * 0.5);
+			v.len = ((double) v.len * 0.5);
 			io_FormatTextBuffer(text3, 0x17e3, (int) ent,
 			    (int) ent, v.len);
 			if (d2_ShowModalMessageBox(text3, 1) != 0) {
@@ -466,7 +466,7 @@ tail_changed:
 		changed = 1;
 loop_test:
 		;
-	} while (main_RunFrameLoop((void*) 0x5c3f10, 0x657c7) != 0);
+	} while (main_RunFrameLoop((void*) d2_RunGebaeudeOptionenDialog, 0x657c7) != 0);
 
 	if (v.h38 != -1) {
 		s = (char*) d2_GetControlValue(v.h38);

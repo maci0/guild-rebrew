@@ -16,7 +16,7 @@ int __cdecl ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p)
 	char msg[0xf8];
 
 	memset(msg, 0, sizeof(msg));
-	msg[4] = (char) 0x89;
+	msg[4] = 0x89;
 	msg[0x36] = 1;
 	*(int*) (msg + 8) = *(int*) (a1 + 4);
 	*(int*) (msg + 0xc) = *(int*) (a2 + 1);

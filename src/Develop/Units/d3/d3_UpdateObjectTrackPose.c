@@ -67,7 +67,7 @@ void __cdecl d3_UpdateObjectTrackPose(int obj)
 		return;
 	}
 	count = 0;
-	if (*(char*) ((char*) plan + 0x288) != 0) {
+	if (*((char*) plan + 0x288) != 0) {
 		fd = (char*) rec;
 		fn = sizeof(rec);
 		/* The native fill clears all four temporary pose records. */

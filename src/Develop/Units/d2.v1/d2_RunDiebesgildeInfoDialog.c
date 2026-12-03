@@ -111,8 +111,8 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 						(*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[b].associated_object) = q;
 						if (grp == -1) {
 							grp = d2_CreateRadioGroup(1, b);
-							(*(int*)&((D2_CONTROL_TL*)d2_Controls)[b].value_038) = 1;
-							(*(int*)&((D2_CONTROL_TL*)d2_Controls)[b].value_03c) = 1;
+							(*&((D2_CONTROL_TL*)d2_Controls)[b].value_038) = 1;
+							(*&((D2_CONTROL_TL*)d2_Controls)[b].value_03c) = 1;
 							(*(unsigned char**)&((D2_CONTROL_TL*)d2_Controls)[b].associated_object) = q;
 							g_102cbc4[grp].sel = 0;
 							n++;

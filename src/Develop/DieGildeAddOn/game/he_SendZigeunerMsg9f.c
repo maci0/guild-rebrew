@@ -39,7 +39,7 @@ void __cdecl he_SendZigeunerMsg9f(char* a, char* b)
 	int id;
 
 	memset(&m, 0, sizeof(m));
-	m.b4 = (char) 0x9f;
+	m.b4 = 0x9f;
 	m.f8 = *(int*) (b + 4);
 	m.fc = -1;
 	m.pos = gm_GameTime;

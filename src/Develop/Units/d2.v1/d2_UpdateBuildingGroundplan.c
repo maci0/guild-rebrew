@@ -172,7 +172,7 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 										break;
 									v9++;
 								}
-								v8 = (unsigned short*) gm_NextEntityQueryMatch();
+								v8 = gm_NextEntityQueryMatch();
 							}
 						} else {
 							for (v7 = 0; v7 < 0x40; v7++) {
@@ -197,16 +197,16 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 								goto label_527db2;
 							if (*v8 != *(unsigned short*) sv_SelectedBuilding
 								&& d2_DispatchTutorialEvent(0x19, (int) d2_VisitedBuilding, 0,
-									(int) *v8) == 1
+									*v8) == 1
 								&& gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
 								if (gm_GetEntityUiFlags(gm_LocalPlayerSlot,
 									(int) d2_VisitedBuilding, v8, 0) & 0x4000)
-									gm_ChangeBuildingRoom(-1, (int) *v8);
+									gm_ChangeBuildingRoom(-1, *v8);
 								goto label_527db2;
 							}
 						}
 						if (v8)
-							d2_SetMouseTooltip(d2_ObjektNameTable[(unsigned short) *v8 * 2]);
+							d2_SetMouseTooltip(d2_ObjektNameTable[*v8 * 2]);
 					}
 label_527db2:
 					if (d2_InteriorBuilding) {
@@ -234,7 +234,7 @@ label_527db2:
 								goto done;
 							if ((!sv_SelectedBuilding || (*v8 != *(unsigned short*) sv_SelectedBuilding
 								&& d2_DispatchTutorialEvent(0x19, (int) d2_InteriorBuilding, 0,
-									(int) *v8) == 1))
+									*v8) == 1))
 								&& gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
 								if (!(gm_GetEntityUiFlags(gm_LocalPlayerSlot,
 									(int) d2_InteriorBuilding, v8, 0) & 0x4000))
@@ -245,7 +245,7 @@ label_527db2:
 							}
 						}
 						if (v8)
-							d2_SetMouseTooltip(d2_ObjektNameTable[(unsigned short) *v8 * 2]);
+							d2_SetMouseTooltip(d2_ObjektNameTable[*v8 * 2]);
 					}
 				}
 			}

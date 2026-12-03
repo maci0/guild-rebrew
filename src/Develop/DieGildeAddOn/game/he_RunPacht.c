@@ -130,7 +130,7 @@ put:
 			msg[8] = 0xa;
 			msg[0x26] = 0x22;
 			*(int*) (msg + 0x14) = -1;
-			msg[0x30] = (char) L.n;
+			msg[0x30] = L.n;
 			*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
 			*(int*) (msg + 0x7c) = *(int*) (e + 0xac);
 			*(int*) (msg + 0x80) = *(int*) (e + 0xb0);

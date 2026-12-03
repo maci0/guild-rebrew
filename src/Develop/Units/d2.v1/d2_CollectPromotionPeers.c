@@ -16,7 +16,7 @@ int __cdecl d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* 
 	int count;
 
 	count = 0;
-	if (*(char*) (entity + 0x166) == 0) {
+	if (entity[0x166] == 0) {
 		return 0;
 	}
 	n = amt_ListPromotionOffices((unsigned char*) entity, 4, ids);

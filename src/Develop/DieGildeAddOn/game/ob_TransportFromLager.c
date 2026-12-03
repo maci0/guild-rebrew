@@ -83,23 +83,23 @@ int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 			if (count > 0) {
 				if (a3) {
 					if (*type == '\n') {
-						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *(double*) &g_664ef8;
+						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *&g_664ef8;
 					} else {
 						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *(float*)(a2 + 0x49);
 					}
 					if (a7 == 2 || a7 == 4) {
-						unitPrice = gm_GetSeasonPrice(*stockSlot, *(char*)(a2 + 0x65));
+						unitPrice = gm_GetSeasonPrice(*stockSlot, a2[0x65]);
 					}
 				} else {
 					unitPrice = 0.0f;
 				}
-				countf = (float)count;
+				countf = count;
 				prod = countf * unitPrice;
 				scale = flt_1 / a5;
 				if (gm_CheckEntityStock(g_slot_table + gm_LocalPlayerSlot * 0x21c,
-				                 (int)(scale * prod), a6) && stockSlot[0xc] >= 0) {
+				                 (scale * prod), a6) && stockSlot[0xc] >= 0) {
 					n = gm_ConvertUnitsToAmount(1, a6);
-					if (abs((int)(scale * countf * unitPrice - prod)) < n) {
+					if (abs((scale * countf * unitPrice - prod)) < n) {
 						a5 = 1.0f;
 					}
 					if (a7 & 8) {
@@ -128,9 +128,9 @@ int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 						}
 					}
 					cm_SendSellObjekt(a0, *(int*)(a1 + 2), *stockSlot, count, a6,
-					             (int)(unitPrice / a5));
+					             (unitPrice / a5));
 					if (unitPrice != flt_0_0 && a5 != dbl_1_0) {
-						io_FormatTextBuffer(buf, 0xec, (int)(prod * a5 - prod));
+						io_FormatTextBuffer(buf, 0xec, (prod * a5 - prod));
 						d2_ShowStatusBanner(buf);
 						sb_PlayVoice(0, (char*) &g_68aed0, 1, 0x3f, 0x7f, 0, 0);
 					}
@@ -157,13 +157,13 @@ next:
 				} else {
 					unitPrice = 0.0f;
 				}
-				countf = (float)count;
+				countf = count;
 				prod = countf * unitPrice;
 				scale = flt_1 / a5;
 				if (gm_CheckEntityStock(g_slot_table + gm_LocalPlayerSlot * 0x21c,
-				                 (int)(scale * prod), a6) && stockSlot[0xc] >= 0) {
+				                 (scale * prod), a6) && stockSlot[0xc] >= 0) {
 					n = gm_ConvertUnitsToAmount(1, a6);
-					if (abs((int)(scale * countf * unitPrice - prod)) < n) {
+					if (abs((scale * countf * unitPrice - prod)) < n) {
 						a5 = 1.0f;
 					}
 					if (a7 & 8) {
@@ -192,9 +192,9 @@ next:
 						}
 					}
 					cm_SendSellObjekt(a0, *(int*)(a1 + 2), *stockSlot, count, a6,
-					             (int)(unitPrice / a5));
+					             (unitPrice / a5));
 					if (unitPrice != flt_0_0 && a5 != dbl_1_0) {
-						io_FormatTextBuffer(buf, 0xec, (int)(prod * a5 - prod));
+						io_FormatTextBuffer(buf, 0xec, (prod * a5 - prod));
 						d2_ShowStatusBanner(buf);
 						sb_PlayVoice(0, (char*) &g_68aed0, 1, 0x3f, 0x7f, 0, 0);
 					}

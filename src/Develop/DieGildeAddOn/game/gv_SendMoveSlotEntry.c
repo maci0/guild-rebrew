@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(push, 1)
 
 typedef struct
@@ -20,12 +21,12 @@ typedef struct
 void __cdecl cm_RequestMoveSlot(void*);
 
 /* ADDRESS: GOLDDE 0x004df050 */
-void __cdecl gv_SendMoveSlotEntry(int payer, int dstWorktype, int building, int srcWorktype, char srcSlotIndex, int cost)
+void __cdecl gv_SendMoveSlotEntry(int payer, int dstWorktype, BUILDING_RECORD* building, int srcWorktype, char srcSlotIndex, int cost)
 {
 	GV_MOVE_SLOT_MSG message;
 
 	message.f0 = *(int*) ((char*) payer + 4);
-	message.f4 = *(int*) ((char*) building + 1);
+	message.f4 = building->entity_id.s32;
 	message.f8 = srcWorktype;
 	message.fc = srcSlotIndex;
 	message.fd = dstWorktype;

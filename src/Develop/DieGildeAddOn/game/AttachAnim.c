@@ -51,7 +51,7 @@ int __cdecl AttachAnim(char** character, char** animation, int* kind)
 		}
 		memset(&options, 0, sizeof(options));
 		*(int*) &options = 0;
-		options.layer = (unsigned char) ((*kind == 0) ? 0x08 : 0);
+		options.layer = ((*kind == 0) ? 0x08 : 0);
 		options.queue = 1;
 		options.layer |= 0x10;
 		options.mode = 0;

@@ -60,7 +60,7 @@ char __cdecl d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 					d3_NormalizeVector(vec);
 					dot = vec[0] * vert[8] + vec[1] * vert[9] + vec[2] * vert[10];
 					if (dot < 0.0) {
-						idx = (int) (dot * -1023.0f);
+						idx = (dot * -1023.0f);
 						att = (1.0f / (distSq * falloff)) * intensity * ((float*) 0xfb9940)[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
@@ -124,7 +124,7 @@ char __cdecl d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				d3_NormalizeVector(delta);
 				dot = delta[0] * lt[0] + delta[1] * lt[1] + delta[2] * lt[2];
 				if (dot < 0.0) {
-					idx = (int) (dot * -1023.0f);
+					idx = (dot * -1023.0f);
 					att = intensity * ((float*) 0xfb9940)[idx];
 					vert[0] += att * *(float*) (light + 0x5c);
 					vert[1] += att * *(float*) (light + 0x60);
@@ -146,7 +146,7 @@ char __cdecl d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 					intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;
 					dot = triNorm[0] * *(float*) (ltBase + 0x188) + triNorm[1] * *(float*) (ltBase + 0x18c) + triNorm[2] * *(float*) (ltBase + 0x190);
 					if (dot < 0.0f) {
-						idx = (int) (dot * -1023.0f);
+						idx = (dot * -1023.0f);
 						att = intensity * ((float*) 0xfb9940)[idx];
 						accum[0] += att * *(float*) (light + 0x5c);
 						accum[1] += att * *(float*) (light + 0x60);

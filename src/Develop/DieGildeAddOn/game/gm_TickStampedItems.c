@@ -1,9 +1,10 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 int __cdecl gm_GetElapsedMinutes(void*, void*);
-unsigned short* __cdecl gm_QueryEntities(int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
 int __cdecl gm_LookupSpecialObject(int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl gm_IsLocalSimEntity(char*);
@@ -35,7 +36,7 @@ extern unsigned char gm_ActiveTownIndex;
 void __cdecl gm_TickStampedItems(void)
 {
 	char text[0x400];
-	unsigned short* item;
+	OBJECT_INSTANCE* item;
 	char* rec;
 	int off;
 	int n;
@@ -56,7 +57,7 @@ void __cdecl gm_TickStampedItems(void)
 		if (*(unsigned short*) (gm_EntitySlotTable + off) != 0xffff) {
 			item = gm_QueryEntities(*(int*) (gm_EntitySlotTable + 376 + off), 1, 5);
 			while (item != 0) {
-				obj = gm_LookupSpecialObject(*item);
+				obj = gm_LookupSpecialObject(item->type.u16);
 				if (obj != 0) {
 					if (*(int*) (obj + 4) > 0) {
 						rec = (char*) item;
@@ -67,26 +68,26 @@ void __cdecl gm_TickStampedItems(void)
 							*(pos14_7f4c00*) (rec + 0x2d) = gm_GameTime;
 							if (left < 0) {
 								*(int*) (rec + 0x21) = 0;
-								if (*(char*) (gm_EntitySlotTable + 2 + off) == 6) {
-									io_FormatTextBuffer(text, 0x1bc9, *item * 2 + 0x9a8);
+								if (*(gm_EntitySlotTable + 2 + off) == 6) {
+									io_FormatTextBuffer(text, 0x1bc9, item->type.u16 * 2 + 0x9a8);
 									he_PostEntityMessage(*(int*) (gm_EntitySlotTable + 4 + off),
 										-1, text, 0, 0x5ec, STAMPED_MESSAGE_TEXT);
 								}
-								if (*item == 0x178) {
+								if (item->type.u16 == 0x178) {
 									obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (rec + 0x25));
 									if (obj != 0) {
 										cm_RequestChangeBits(*(int*) (obj + 1), 0x5a, 2, 0, 0x20);
 									}
 								}
 								obj = gm_IsLocalSimEntity(gm_EntitySlotTable + off);
-								if (obj != 0 && *(char*) (gm_EntitySlotTable + 2 + off) != 7) {
-									cm_SendSellObjekt(-1, *(int*) (rec + 6), *item, 1,
+								if (obj != 0 && *(gm_EntitySlotTable + 2 + off) != 7) {
+									cm_SendSellObjekt(-1, *(int*) (rec + 6), item->type.u16, 1,
 										gm_ActiveTownIndex, 0);
 								}
 							}
 						}
-					} else if (*(int*) ((char*) item + 0x21) != 0) {
-						*(int*) ((char*) item + 0x21) = 0;
+					} else if (item->f_21.s32 != 0) {
+						item->f_21.s32 = 0;
 					}
 				}
 				item = gm_NextEntityQueryMatch();

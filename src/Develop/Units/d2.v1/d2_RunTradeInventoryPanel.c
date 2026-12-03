@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern char gm_EntitySlotTable[];
+extern char str_dollar_C[];
 extern unsigned char gm_ActiveTownIndex;
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -559,15 +561,15 @@ l_sel:
 	/* 0x5bb287: hand the selected packet to the matching dialog module */
 	if (*(char*) f.v74 == 0xa) {
 		if (f.v18 != 0) {
-			f.v38 = (int) d2_BuildProduktionSlotGrid(f.v18, f.v44);
+			f.v38 = d2_BuildProduktionSlotGrid(f.v18, f.v44);
 			d2_LayoutProduktionSlotGrid(f.v2c, 1, 1, f.v14);
 		}
 	} else if (f.v18 != 0) {
 		if (*(char*) f.v94 == 5) {
-			f.v38 = (int) d2_SyncWareProduktionSlotGrid(f.v14, f.v18);
+			f.v38 = d2_SyncWareProduktionSlotGrid(f.v14, f.v18);
 			d2_RefreshWorkshopInventoryGrids(f.v2c, 1, 1, f.v14);
 		} else if (*(char*) f.v94 == 0x11) {
-			f.v38 = (int) d2_SyncProduktionSlotGrid(f.v14, f.v18);
+			f.v38 = d2_SyncProduktionSlotGrid(f.v14, f.v18);
 			d2_DrawProduktionSlotGrid(f.v2c, 1, 1, f.v14, f.v18);
 		}
 	}
@@ -652,7 +654,7 @@ l_next:
 		if (i >= 16) {
 			goto l_fill_next;
 		}
-		if (he_StartHandlungSearch(3, 0, 0xf, 2, (int) (*(unsigned short*) ADDR_774970), 3,
+		if (he_StartHandlungSearch(3, 0, 0xf, 2, (*(unsigned short*) ADDR_774970), 3,
 		                 *(int*) (f.v20 + 2)) != 0) {
 			goto l_fill_next;
 		}
@@ -701,7 +703,7 @@ l_next:
 			i = he_fn_Handlung();
 		}
 l_fill_next:
-		f.v20 = (int) gm_NextEntityQueryMatch();
+		f.v20 = gm_NextEntityQueryMatch();
 		if (++f.v30 >= 0x10) {
 			break;
 		}
@@ -711,7 +713,7 @@ l_fill_next:
 	for (e = f.v6D8; e < f.v6D8 + 16; e++) {
 		e->f04 = 0;
 	}
-	i = he_StartHandlungSearch(2, 0, 0xf, 2, (int) (*(unsigned short*) ADDR_774970));
+	i = he_StartHandlungSearch(2, 0, 0xf, 2, (*(unsigned short*) ADDR_774970));
 	if (i != 0) {
 		do {
 			for (j = 0; j < 16; j++) {
@@ -734,13 +736,13 @@ l_slot:
 	e = (Ent5ba910*) ((char*) f.v6D8 + f.v28);
 	if (e->f10 != -1) {
 		*(int*) ADDR_772514 = e->f10;
-		io_AppendText((char*) (0x6811b0));
+		io_AppendText(str_dollar_C);
 	}
 	idx = e->f00;
 	if (idx == 0) {
 		goto l_da9;
 	}
-	gm_CalcEntityInventoryStats(idx, (int*) &f.v158);
+	gm_CalcEntityInventoryStats(idx, &f.v158);
 	if (f.v158 > 0) {
 		j = 0;
 		do {
@@ -766,7 +768,7 @@ l_slot:
 		fcn_00466330(e->f18, i);
 	}
 	j = gm_CalcEscortCost(*(int*) (f.v15C + 0xac),
-	                 (int) (*(signed char*) (idx + 0x28)));
+	                 (*(signed char*) (idx + 0x28)));
 	io_FormatTextBuffer(*(int*) ADDR_1015EA0 + e->f18 * 0x2f4 + 0xcc,
 	             (int) (*(signed char*) (idx + 0x28)) + 0xe4, j);
 	if (*(int*) 0x100f1dc == -1) {
@@ -779,10 +781,10 @@ l_slot:
 		d2_ShowStatusBanner(*(int*) 0x14a56e0);
 	} else {
 		*(signed char*) (idx + 0x28) =
-		    (signed char) (((int) (*(signed char*) (idx + 0x28)) + 1) % 3);
+		    (((int) (*(signed char*) (idx + 0x28)) + 1) % 3);
 		((char*) &f.v5c)[3] = *(signed char*) (idx + 0x28);
 		cm_BeginPacketFieldDelta((char*) idx, *(int*) (idx + 2));
-		cm_AppendCommandSyncField(1, 1, 0x28, (void*) (((char*) &f.v5c) + 3));
+		cm_AppendCommandSyncField(1, 1, 0x28, (((char*) &f.v5c) + 3));
 		cm_SendSetAttribute();
 	}
 l_slot_handles:
@@ -804,7 +806,7 @@ l_slot_handles:
 		*(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x60) = 0;
 	}
 	*(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x3c) = (e->f08 != 0) ? 1 : 0;
-	gm_CalcEntityInventoryStats(idx, (int*) &f.v158);
+	gm_CalcEntityInventoryStats(idx, &f.v158);
 	d2_SetForm(f.v2c, 2);
 	for (f.v20 = 0; f.v20 < f.v158; f.v20++) {
 		for (j = 0; j < *(int*) &f.v15C; j++) {
@@ -859,7 +861,7 @@ l_slot_handles:
 					*(int*) (*(int*) ADDR_1015EA0 + k + 0x1e0) = 0;
 					*(int*) (*(int*) ADDR_1015EA0 + k + 0x6c) = 1;
 				}
-				sprintf((int) (*(int*) ADDR_1015EA0 + i * 0x2f4 + 0xcc), 0x6aa1a8,
+				sprintf((*(int*) ADDR_1015EA0 + i * 0x2f4 + 0xcc), 0x6aa1a8,
 				             *(int*) (0x14a79c0
 				                      + (int) (*(unsigned short*) (f.v15C + 0x44 + f.v24 * 2)) * 8),
 				             j,
@@ -871,8 +873,8 @@ l_slot_handles:
 			for (i = 0; i < f.v158; i++) {
 				if (*(int*) ((char*) e + 0xd8 + i * 4) == -1) {
 					f.v30 = gm_GetStorageSlotCapacity(*(int*) (f.v15C + 0xb0),
-					                     (int) (*(unsigned short*) (f.v15C + 0x44 + f.v24 * 2)));
-					j = ((int*) &f.v10C[0])[3 * ((int) (*(short*) e->f00) - 0x134) + i];
+					                     (*(unsigned short*) (f.v15C + 0x44 + f.v24 * 2)));
+					j = (&f.v10C[0])[3 * ((int) (*(short*) e->f00) - 0x134) + i];
 					j -= *(int*) (0x1015f44 + *(int*) ADDR_772514 * 0x3cc);
 					j += *(int*) (*(int*) ADDR_1015EA0 + e->f0c * 0x2f4 + 0x10);
 					f.v1c = ((int) (*(short*) (*(int*) ADDR_772500 + 0x1ee7a)) + 0x16) * f.v30 + 0x1e;
@@ -1082,9 +1084,9 @@ l_5bc1d7:
 	if (f.v40 == 0 && f.v4c == 0) {
 		goto l_5bcacf;
 	}
-	*(float*) &f.v64 = 1.0f;
+	*&f.v64 = 1.0f;
 	if (gm_RandomFloat01() < 0.25f) {
-		*(float*) &f.v64 = f.v50;
+		*&f.v64 = f.v50;
 	}
 
 	/* 0x5bc240: lay out every filled slot from its three owned rows */
@@ -1114,7 +1116,7 @@ l_5bc295:
 	if (f.v68 == 0) {
 		goto l_5bc887;
 	}
-	i = (int) (gm_GetSeasonPrice(slot_value, f.v34) * 0.9);
+	i = (gm_GetSeasonPrice(slot_value, f.v34) * 0.9);
 	goto l_5bc89d;
 
 l_5bc2f8:
@@ -1122,7 +1124,7 @@ l_5bc2f8:
 		d2_ShowStatusBanner(*(int*) 0x14a56e0);
 		goto l_5bc1d3;
 	}
-	idx = (int) e->f00;
+	idx = e->f00;
 	e->f08 = 1;
 	if (idx == 0) {
 		goto l_5bc1d3;
@@ -1178,18 +1180,18 @@ l_5bc453:
 			if (*(int*) (i + 4) == 0) {
 				continue;
 			}
-			slot = (int) (*(unsigned short*) *(int*) (i + 4));
+			slot = (*(unsigned short*) *(int*) (i + 4));
 			j = d2_GetControlValue(*(int*) i);
 			if (j == 0) {
 				continue;
 			}
 			if (f.v40 == 0) {
-				*(float*) &f.v8c = 0.0f;
+				*&f.v8c = 0.0f;
 			} else if (f.v68 == 0) {
-				*(float*) &f.v8c =
+				*&f.v8c =
 				    gm_GetSeasonPrice(slot, f.v34) * *(float*) (f.v14 + 0x49);
 			} else {
-				*(float*) &f.v8c = gm_GetSeasonPrice(slot, f.v34) * 0.9;
+				*&f.v8c = gm_GetSeasonPrice(slot, f.v34) * 0.9;
 			}
 			idx = 1;
 			if (f.v44 != 0
@@ -1202,7 +1204,7 @@ l_5bc453:
 			}
 			cm_SendSellObjekt(*(int*) (f.v18 + 2),
 			             *(int*) (*(int*) 0x775318 + 4), slot, j, f.v34,
-			             (int) (*(float*) &f.v8c));
+			             (*&f.v8c));
 			d2_CreateGuiWindow(*(int*) i, 0, 0x64, 0);
 		}
 		goto l_5bc1d3;
@@ -1228,12 +1230,12 @@ l_5bc632:
 	d2_ClearSelectedControl();
 	if (gm_RandomFloat01() < 0.25f) {
 		ob_TransportFromLager(*(int*) (*(int*) 0x775318 + 4), f.v18, f.v14, f.v3c,
-		                      0x7f4ca0
+		                      (int) gm_EntitySlotTable
 		                          + (int) (*(unsigned short*) ADDR_774970) * 0x21c,
 		                      f.v50, f.v34, modeFlags);
 	} else {
 		ob_TransportFromLager(*(int*) (*(int*) 0x775318 + 4), f.v18, f.v14, f.v3c,
-		                      0x7f4ca0
+		                      (int) gm_EntitySlotTable
 		                          + (int) (*(unsigned short*) ADDR_774970) * 0x21c,
 		                      1.0f, f.v34, modeFlags);
 	}
@@ -1259,7 +1261,7 @@ l_5bc700:
 				d2_ShowStatusBanner(*(int*) 0x14a56e0);
 			} else {
 				f.v6D8[i].f08 = 1;
-				f.v20 = (int) f.v6D8[i].f00;
+				f.v20 = f.v6D8[i].f00;
 			}
 			break;
 		}
@@ -1274,18 +1276,18 @@ l_5bc700:
 		if (*(int*) (idx + 4) == 0) {
 			continue;
 		}
-		slot = (int) (*(unsigned short*) *(int*) (idx + 4));
+		slot = (*(unsigned short*) *(int*) (idx + 4));
 		j = d2_GetControlValue(*(int*) idx);
 		if (j == 0) {
 			continue;
 		}
 		if (f.v40 == 0) {
-			*(float*) &f.v84 = 0.0f;
+			*&f.v84 = 0.0f;
 		} else if (f.v68 == 0) {
-			*(float*) &f.v84 =
+			*&f.v84 =
 			    gm_GetSeasonPrice(slot, f.v34) * *(float*) (f.v14 + 0x49);
 		} else {
-			*(float*) &f.v84 = gm_GetSeasonPrice(slot, f.v34) * 0.9;
+			*&f.v84 = gm_GetSeasonPrice(slot, f.v34) * 0.9;
 		}
 		j = gm_eval_SlotVoll(h, slot, j);
 		if (j == 0) {
@@ -1293,17 +1295,17 @@ l_5bc700:
 		}
 		cm_SendSellObjekt(*(int*) (h + 2),
 		             *(int*) (*(int*) 0x775318 + 4), slot, j, f.v34,
-		             (int) (*(float*) &f.v84));
+		             (*&f.v84));
 		d2_CreateGuiWindow(*(int*) idx, 0, 0x64, 0);
 	}
 	goto l_5bc1d7;
 
 l_5bc887:
-	i = (int) (gm_GetSeasonPrice(slot_value, f.v34) * *(float*) (f.v14 + 0x49));
+	i = (gm_GetSeasonPrice(slot_value, f.v34) * *(float*) (f.v14 + 0x49));
 l_5bc89d:
 	f.v10 = i;
 	if (modeFlags == 2 || modeFlags == 4) {
-		i = (int) gm_GetSeasonPrice(slot_value, (int) (*(unsigned char*) (f.v14 + 0x65)));
+		i = gm_GetSeasonPrice(slot_value, (*(unsigned char*) (f.v14 + 0x65)));
 		goto l_5bc8cc;
 	}
 	goto l_5bc8d0;
@@ -1325,11 +1327,11 @@ l_5bc8d0:
 	}
 	idx = gm_eval_SlotVoll(f.v18, slot_value, j);
 	f.v28 = idx * i;
-	f.vA4 = (int) gm_ConvertUnitsToAmount(1, (int) (gm_ActiveTownIndex));
-	*(float*) &f.v28 = (float) f.v28;
-	if ((int) (*(float*) &f.v28 * *(float*) &f.v64 - *(float*) &f.v28)
+	f.vA4 = gm_ConvertUnitsToAmount(1, (gm_ActiveTownIndex));
+	*(float*) &f.v28 = f.v28;
+	if ((int) (*(float*) &f.v28 * *&f.v64 - *(float*) &f.v28)
 	    < f.vA4) {
-		*(float*) &f.v64 = 1.0f;
+		*&f.v64 = 1.0f;
 	}
 	if (f.v80 != 0) {
 		if (d2_DispatchTutorialEvent(0x28, f.v14, 0, slot_value) == 0) {
@@ -1344,11 +1346,11 @@ l_5bc8d0:
 	}
 	if (idx > 0) {
 		cm_SendSellObjekt(*(int*) (f.v18 + 2), *(int*) (f.v98 + 2), slot_value, idx,
-		             f.v34, (int) ((float) f.v10 * *(float*) &f.v64));
+		             f.v34, ((float) f.v10 * *&f.v64));
 	}
-	if (*(float*) &f.v64 != 1.0 && idx > 0) {
+	if (*&f.v64 != 1.0 && idx > 0) {
 		io_FormatTextBuffer((int) (f.v210 + 0x238), 0xed,
-		             (int) (*(float*) &f.v28 * *(float*) &f.v64
+		             (int) (*(float*) &f.v28 * *&f.v64
 		                    - *(float*) &f.v28));
 		d2_ShowStatusBanner((int) (f.v210 + 0x238));
 		sb_PlayVoice(0, 0x68aed0, 1, 0x3f, 0x7f, 0, 0);
@@ -1520,7 +1522,7 @@ l_5bcd9a:
 			j = d2_GetControlValue(*(int*) idx);
 			if (j > 0) {
 				cm_SendSellObjekt(-1, *(int*) (f.v18 + 2), *(int*) (idx - 0x10), j,
-				             (int) (gm_ActiveTownIndex), 0);
+				             (gm_ActiveTownIndex), 0);
 				d2_CreateGuiWindow(*(int*) idx, 0, *(int*) (idx + 0x20), 0);
 			} else if (j < 0) {
 				cm_RequestClearLagerslot(*(int*) (f.v18 + 2), *(int*) (idx - 0x10));
@@ -1533,7 +1535,7 @@ l_5bcd9a:
 			j = d2_GetControlValue(*(int*) idx);
 			if (j > 0) {
 				cm_SendSellObjekt(-1, *(int*) (f.v18 + 2), *(int*) (idx - 0x10), j,
-				             (int) (gm_ActiveTownIndex), 0);
+				             (gm_ActiveTownIndex), 0);
 				d2_CreateGuiWindow(*(int*) idx, 0, *(int*) (idx + 0x20), 0);
 			} else if (j < 0) {
 				cm_RequestClearLagerslot(*(int*) (f.v18 + 2), *(int*) (idx - 0x10));
@@ -1564,7 +1566,7 @@ l_5bcd9a:
 					continue;
 				}
 				cm_SendSellObjekt(-1, *(int*) (h + 2), slot_value, i,
-				             (int) (gm_ActiveTownIndex), 0);
+				             (gm_ActiveTownIndex), 0);
 				d2_CreateGuiWindow(j, 0,
 				             ((int*) (f.v15C + 0x64))[f.v24], 0);
 			}
@@ -1584,13 +1586,13 @@ l_5bcf9f:
 		*(int*) (f.v210 + 4) = 0x400;
 		*(int*) (f.v210 + 0x10) = 0;
 		*(int*) (f.v210 + 0xc) = 0x40000001;
-		*(int*) (f.v210 + 8) = (int) 0xf07d7fb0;
+		*(int*) (f.v210 + 8) = 0xf07d7fb0;
 		d2_SetFormVisibility(f.v2c, 0);
 		j = 0;
 		e = f.v6D8;
 		for (i = 0x10; i != 0; i--, e++) {
 			if (e->f00 != 0 && e->f08 != 0) {
-				((int*) f.v17D8)[j] = (int) e->f00;
+				((int*) f.v17D8)[j] = e->f00;
 				j++;
 			}
 		}
@@ -1618,7 +1620,7 @@ l_5bcf9f:
 				continue;
 			}
 			if (*(int*) ADDR_7746C4 != 0 || *(int*) 0x7746c8 != 0) {
-				i = (int) (*(unsigned char*) (*(int*) ADDR_7746C4 != 0
+				i = (*(unsigned char*) (*(int*) ADDR_7746C4 != 0
 				                              ? *(int*) ADDR_7746C4
 				                              : *(int*) 0x7746c8));
 				if (*(char*) (ADDR_868050 + i * 0x24d) == 0x1e
@@ -1628,9 +1630,9 @@ l_5bcf9f:
 			}
 			d3snd_PlayWorkerOrderVoice();
 		l_5bd135:
-			cm_CompleteAction0x0f((int) e->f00);
-			f.v10 += cm_DispatchCartTransfer((int) (*(unsigned short*) ADDR_774970),
-			                      (int) e->f00, modeFlags, idx);
+			cm_CompleteAction0x0f(e->f00);
+			f.v10 += cm_DispatchCartTransfer((*(unsigned short*) ADDR_774970),
+			                      e->f00, modeFlags, idx);
 		}
 		goto l_5bd240;
 
@@ -1647,7 +1649,7 @@ l_5bd177:
 				continue;
 			}
 			if (*(int*) ADDR_7746C4 != 0 || *(int*) 0x7746c8 != 0) {
-				i = (int) (*(unsigned char*) (*(int*) ADDR_7746C4 != 0
+				i = (*(unsigned char*) (*(int*) ADDR_7746C4 != 0
 				                              ? *(int*) ADDR_7746C4
 				                              : *(int*) 0x7746c8));
 				if (*(char*) (ADDR_868050 + i * 0x24d) == 0x1e
@@ -1657,9 +1659,9 @@ l_5bd177:
 			}
 			d3snd_PlayWorkerOrderVoice();
 		l_5bd207:
-			cm_CompleteAction0x0f((int) e->f00);
-			f.v10 += cm_DispatchCartTransfer((int) (*(unsigned short*) ADDR_774970),
-			                      (int) e->f00, modeFlags, idx);
+			cm_CompleteAction0x0f(e->f00);
+			f.v10 += cm_DispatchCartTransfer((*(unsigned short*) ADDR_774970),
+			                      e->f00, modeFlags, idx);
 		}
 
 l_5bd240:
@@ -1685,9 +1687,9 @@ l_5bd26b:
 				if (f.v98 > f.vCC) {
 					f.vCC = f.v98;
 				}
-				f.v20 = (int) ((float) f.v98
+				f.v20 = ((float) f.v98
 				               * (eval_ObjektPreis2Credits(
-				                      (int) *(unsigned short*) (e->f00),
+				                      *(unsigned short*) (e->f00),
 				                      0x64)
 				                  * *(float*) 0x665ee8)
 				               + (float) f.v20);
@@ -1712,15 +1714,15 @@ l_5bd26b:
 		if (d2_ShowModalMessageBox((int) (f.v210 + 0x348), 0x101) == 0) {
 			goto l_5bd632;
 		}
-		if (gm_CheckEntityStock((int) (0x7f4ca0
+		if (gm_CheckEntityStock(((int) gm_EntitySlotTable
 		                       + *(unsigned short*) 0x774970 * 0x21c),
-		                f.v20, (int) gm_ActiveTownIndex) == 0) {
+		                f.v20, gm_ActiveTownIndex) == 0) {
 			goto l_5bd632;
 		}
 		cm_RequestMoveCredits(-1,
 		             *(int*) (0x7f4ca4
 		                      + *(unsigned short*) 0x774970 * 0x21c),
-		             (char) f.v34, f.v20);
+		             f.v34, f.v20);
 		/* 0x5bd440: one 0x500bb0 row box per filled slot */
 		e = f.v6D8;
 		f.v1c = 0x10;
@@ -1813,7 +1815,7 @@ l_5bd632:
 	} else {
 		*(int*) 0x774698 = 0;
 	}
-	if (main_RunFrameLoop(0x5ba910, 0x657c7) != 0) {
+	if (main_RunFrameLoop((int) d2_RunTradeInventoryPanel, 0x657c7) != 0) {
 		goto l_5bb193;
 	}
 	d2_CloseInventoryPanel();

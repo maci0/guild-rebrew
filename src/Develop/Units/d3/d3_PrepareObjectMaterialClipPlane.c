@@ -1,4 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char* d3_ActiveCamera;
 typedef struct Vec3 Vec3;
 void __cdecl d3_TransformDirectionToView(char*, char*, Vec3*, Vec3*);
 
@@ -48,7 +49,7 @@ void __cdecl d3_PrepareObjectMaterialClipPlane(char* object, char* context)
             *(void**)(context + 8) = 0;
         }
         if (context[0x28] & 1) {
-            d3_TransformDirectionToView(object, *(char**)0xfc2dec,
+            d3_TransformDirectionToView(object, d3_ActiveCamera,
                 (Vec3*)(*(char**)(*(char**)(context + 0x10) + 0x10) + 0x2c),
                 (Vec3*)(context + 0x18));
             point = **(char***)(context + 0x10);

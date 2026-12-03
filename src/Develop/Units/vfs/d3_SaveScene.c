@@ -82,11 +82,11 @@ void __cdecl d3_SaveScene(const char* name, void* stream)
 		}
 	}
 	n = 0;
-	for (p = ((void*)d3_ObjectListHead); p != &(*(char*)d3_SceneObjectSentinel); p = d3_NextVisibleSceneNode(p)) {
+	for (p = (d3_ObjectListHead); p != &(*d3_SceneObjectSentinel); p = d3_NextVisibleSceneNode(p)) {
 		n++;
 	}
 	vfs_WriteInt(s, n);
-	for (p = ((void*)d3_ObjectListHead); p != &(*(char*)d3_SceneObjectSentinel); p = d3_NextVisibleSceneNode(p)) {
+	for (p = (d3_ObjectListHead); p != &(*d3_SceneObjectSentinel); p = d3_NextVisibleSceneNode(p)) {
 		d3_WriteSceneNodeTree(s, p);
 	}
 	vfs_WriteByte(s, d3_CurrentFloor != 0);

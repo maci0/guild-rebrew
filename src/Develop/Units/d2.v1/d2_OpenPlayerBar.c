@@ -73,9 +73,9 @@ void __cdecl d2_OpenPlayerBar(int unused, char arg)
 	if (g_623864 == -1) {
 		g_6f2368 = arg;
 		if (g_6f2f94 == 0) {
-			g_623864 = d2_LoadForm((short) (g_fb9072 - 0x68), 0x106, g_624158);
+			g_623864 = d2_LoadForm((g_fb9072 - 0x68), 0x106, g_624158);
 		} else {
-			g_623864 = d2_LoadForm((short) (g_fb9072 - 0x68), 0x106, g_624144);
+			g_623864 = d2_LoadForm((g_fb9072 - 0x68), 0x106, g_624144);
 		}
 		d2_SetForm(g_623864, 1);
 		owner = g_6ed938;

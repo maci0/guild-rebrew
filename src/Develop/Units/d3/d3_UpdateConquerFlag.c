@@ -66,8 +66,8 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = *(int**) (ent + 0x16c);
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0) {
-				if (*(char*) ((char*) mode + 2) == 5 || *(char*) ((char*) mode + 2) == 6 ||
-				    *(char*) ((char*) mode + 2) == 7) {
+				if (*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 ||
+				    *((char*) mode + 2) == 7) {
 					lod = *(unsigned char*) ((char*) mode + 0x54) + 0x67;
 					if (lod != 0) {
 						SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);

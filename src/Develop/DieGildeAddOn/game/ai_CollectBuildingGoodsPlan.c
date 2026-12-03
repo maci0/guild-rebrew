@@ -6,6 +6,8 @@
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 /* g_100d0c0: 0x58-byte object records. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(push, 1)
 #include "production_goods.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -70,7 +72,7 @@ void __cdecl ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD*);
 
 /* ADDRESS: GOLDTL 0x004849b0 */
 /* ADDRESS: GOLDDE 0x00473960 */
-void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
+void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft)
 {
 	Stats st;
 	PRODUCTION_GOODS_RECORD tmp;
@@ -85,7 +87,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 	unsigned char kind;
 
 	ai_ProductionGoodsCount = 0;
-	goodsSlot = gm_QueryEntities(*(int*) (prod + 0x14), 1, 5);
+	goodsSlot = gm_QueryEntities(prod->children, 1, 5);
 	while (goodsSlot != 0) {
 		if (*(int*) (goodsSlot + 0xe)  > 1 && ai_ProductionGoodsCount < 0x20) {
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].goods_id = *(unsigned short*) goodsSlot;
@@ -138,7 +140,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) *(char**) (entity + 0x16c)].category;
+	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0xe || kind == 8 || kind == 0x20) {
 		for (i = 0; i < ai_ResourceCount; i++) {
 			if (ai_ResourceRequests[i].goods_id == 0x1c7 || ai_ResourceRequests[i].goods_id == 0x1c4 ||
@@ -197,7 +199,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) *(char**) (entity + 0x16c)].category;
+	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0x1d || kind == 0x1f) {
 		for (i = 0; i < ai_ResourceCount; i++) {
 			if (ai_ResourceRequests[i].goods_id == 0x225 || ai_ResourceRequests[i].goods_id == 0x226 || ai_ResourceRequests[i].goods_id == 0x227 ||
@@ -264,7 +266,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 	}
 
 	for (action = he_StartHandlungSearch(2, 0, 0xb, 3,
-	                     *(int*) (*(char**) (entity + 0x16c) + 1));
+	                     *(int*) (entity->home_building.p + 1));
 	     action != 0;
 	     action = he_fn_Handlung()) {
 		actor = gm_FindRecordById(*(int*) (action + 0xac));
@@ -313,10 +315,10 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) *(char**) (entity + 0x16c)].category;
+	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 8 || kind == 0xe) {
 		for (action = he_StartHandlungSearch(2, 0, 0x14, 3,
-		                     *(int*) (*(char**) (entity + 0x16c) + 1));
+		                     *(int*) (entity->home_building.p + 1));
 		     action != 0;
 		     action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
@@ -325,17 +327,17 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (int) (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
+				    (((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) *
 				               g_664124 +
 				           (float) ai_ResourceRequests[i].allocated);
 			}
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) *(char**) (entity + 0x16c)].category;
+	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 8) {
 		for (action = he_StartHandlungSearch(2, 0, 0x15, 3,
-		                     *(int*) (*(char**) (entity + 0x16c) + 1));
+		                     *(int*) (entity->home_building.p + 1));
 		     action != 0;
 		     action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
@@ -344,17 +346,17 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (int) (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
+				    (((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) *
 				               g_664124 +
 				           (float) ai_ResourceRequests[i].allocated);
 			}
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) *(char**) (entity + 0x16c)].category;
+	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0x1d || kind == 0x1f) {
 		for (action = he_StartHandlungSearch(2, 0, 0x8c, 3,
-		                     *(int*) (*(char**) (entity + 0x16c) + 1));
+		                     *(int*) (entity->home_building.p + 1));
 		     action != 0;
 		     action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
@@ -363,7 +365,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (int) (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
+				    (((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) *
 				               g_664124 +
 				           (float) ai_ResourceRequests[i].allocated);
 			}

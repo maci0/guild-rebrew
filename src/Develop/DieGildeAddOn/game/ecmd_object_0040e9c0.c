@@ -33,7 +33,7 @@ int __cdecl ecmd_SetAngle(char** a, float* x, float* y, float* z)
 int __cdecl ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w)
 {
 	if (*a != 0) {
-		d3_AnimateObjectToTransform(*a, (float) *x, (float) *y, (float) *z, *(float*) (*a + 0x84),
+		d3_AnimateObjectToTransform(*a, *x, *y, *z, *(float*) (*a + 0x84),
 			     *(float*) (*a + 0x88), *(float*) (*a + 0x8c), *w, 0);
 		return 0;
 	}

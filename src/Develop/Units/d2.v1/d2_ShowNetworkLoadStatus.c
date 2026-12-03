@@ -9,7 +9,7 @@ void __cdecl d2_RenderAndPresentFrame(void);
 /* ADDRESS: GOLDDE 0x004ff010 */
 void __cdecl d2_ShowNetworkLoadStatus(unsigned int message)
 {
-	d2_SetForm(*(int*) &g_7e1d40, 2);
+	d2_SetForm(*&g_7e1d40, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	io_AppendText((char*) (message));
 	d2_RenderAndPresentFrame();

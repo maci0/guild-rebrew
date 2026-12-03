@@ -53,9 +53,9 @@ int __cdecl gm_PickWirtshausGuest(int kind)
 		}
 		threshold++; } while (i < 5);
 	if (row == 1) {
-		cs = (unsigned short) gm_RandomMod(3);
+		cs = gm_RandomMod(3);
 	} else {
-		v = (unsigned short) gm_RandomMod(2);
+		v = gm_RandomMod(2);
 		cs = row == 0 ? v : row - v;
 	}
 	r = gm_RandomFloat01();
@@ -67,7 +67,7 @@ int __cdecl gm_PickWirtshausGuest(int kind)
 		}
 	}
 	memset(((char *)g_772628), 0, 0x21c);
-	sex = (unsigned char) gm_RandomMod(2);
+	sex = gm_RandomMod(2);
 	g_772628[9] = sex;
 	if (sex == 0) {
 		src = g_14a5dbc[gm_RandomMod(0xbf) & 0xffff];
@@ -102,7 +102,7 @@ int __cdecl gm_PickWirtshausGuest(int kind)
 		break;
 	}
 	for (i = 0; i < 5; i++) {
-		((char *)g_772628)[0x80 + i] = (char) (gm_RandomMod(sel) + bl + 1);
+		((char *)g_772628)[0x80 + i] = (gm_RandomMod(sel) + bl + 1);
 	}
 	((char *)g_772628)[2] = 10;
 	return resultBits | kind;

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
@@ -10,7 +12,7 @@ extern unsigned char* lpGebaeudeINST;
 extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_CheckStatLevel(int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_GetBuildingSlotCapacity(unsigned char*);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);
@@ -31,7 +33,7 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	int money;
 	unsigned char* e;
 	unsigned char* best;
-	char* p;
+	ENTITY_SLOT* p;
 
 	lvl = gm_CheckStatLevel(*entity, 0xe);
 	best_v = 0;
@@ -65,8 +67,8 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	lim = 0xf00500;
 	if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, gm_RandomMod(0x20) + 25.0f, &id) == 0)
 		return 0;
-	p = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
-	money = (int) (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), (*(char*)&gm_ActiveTownIndex)) * 0.25f);
+	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
+	money = (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), (*(char*)&gm_ActiveTownIndex)) * 0.25f);
 	gm_CalcPersonWealth(*entity);
 	for (n = best_v - 1; n > 0; n--) {
 		if (money > (n > 1 ? n : 1) * 32000)
@@ -75,7 +77,7 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	if (n == 0)
 		return 0;
 	n = gm_RandomMod(n + 1);
-	*(int*) (out + 4) = *(int*) (p + 4);
+	*(int*) (out + 4) = p->entity_id.s32;
 	*(int*) (out + 0x10) = (n > 1 ? n : 1) * 32;
 	*(int*) (out + 0xc) = n;
 	out[0] = 7;

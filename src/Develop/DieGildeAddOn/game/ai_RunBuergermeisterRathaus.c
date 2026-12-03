@@ -49,7 +49,7 @@ int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, 
 	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = *(int*) (out + 4);
 	cm_SendLogAction((char*) &g_67eb10);
-	cm_RequestMoveCredits(-1, *(int*) (dialog + 2), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (obj + 4)) * 0.3f));
+	cm_RequestMoveCredits(-1, *(int*) (dialog + 2), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (obj + 4)) * 0.3f));
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd((char*) &g_67eb10);
 	return 0x31;

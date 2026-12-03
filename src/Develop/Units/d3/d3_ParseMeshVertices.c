@@ -23,9 +23,9 @@ void __cdecl d3_ParseMeshVertices(void* r, char* o)
 
 	for (i = 0; i < *(int*) (o + 0x24); i++) {
 		line = vfs_ReadConfigLine(r);
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x = (float) atof(strtok(line, " "));
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y = (float) atof(strtok(0, " "));
-		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z = (float) atof(strtok(0, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].x = atof(strtok(line, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].y = atof(strtok(0, " "));
+		(*(Vert**) (o + 0x30))[*(int*) (o + 0x28)].z = atof(strtok(0, " "));
 		(*(int*) (o + 0x28))++;
 	}
 	vfs_ReadConfigLine(r);

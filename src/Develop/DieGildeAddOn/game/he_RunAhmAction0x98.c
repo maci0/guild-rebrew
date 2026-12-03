@@ -44,7 +44,7 @@ void __cdecl he_RunAhmAction0x98(char* e)
 	sp = *(char**) (*(char**) (o + 0x16c) + 0x65);
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	((pos14_7f4c00*) (e + 0x52))->a++;
-	*(short*) (e + 0x56) = gm_RandomMod((int) (g_696550[k] - g_696540[k])) + (int) g_696540[k];
+	*(short*) (e + 0x56) = gm_RandomMod((g_696550[k] - g_696540[k])) + (int) g_696540[k];
 	*(int*) (e + 0x58) = gm_RandomMod(4) * 15;
 	if (*(int*) (e + 0xac) != 0) {
 		ahm_SendSetFloatValue(o, (gm_RandomFloat01() + 1.0f) * 0.25f);

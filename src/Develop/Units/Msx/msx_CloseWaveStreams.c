@@ -13,7 +13,7 @@ int __cdecl msx_CloseWaveStreams(int *o)
 
 	if (msx_Initialized != 0 && (idx = msx_FindWaveDriverIndex(o)) >= 0) {
 		for (i = 0; i < o[6]; i++) {
-			v = ((int *) msx_StreamHandles[idx])[i];
+			v = (msx_StreamHandles[idx])[i];
 			if (v != 0 && msx_CloseStream(v) != 0) {
 				r = -1;
 			}

@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
     unsigned char count;
     char pad[3];
@@ -9,8 +10,8 @@ typedef struct {
 
 extern CellStat g_99ef84[8][8];
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_PosToStatsGrid(char* pos, int* x, int* y);
 int __cdecl gm_CalculateGebaeudeValue(void* e, int k);
 
@@ -19,7 +20,7 @@ int __cdecl gm_CalculateGebaeudeValue(void* e, int k);
 void __cdecl gm_UpdateBuildingGridStats(void)
 {
     float values[64];
-    char* e;
+    BUILDING_RECORD* e;
     int x;
     int y;
     int i;
@@ -39,11 +40,11 @@ void __cdecl gm_UpdateBuildingGridStats(void)
     } while ((int) row < (int) g_99ef84 + 0x600);
     e = gm_StartFilteredEntitySearch(1, 6);
     while (e != 0) {
-        if (*(char**) (e + 0x61) != 0
-            && gm_PosToStatsGrid(*(char**) (e + 0x61) + 0x4c, &x, &y) != 0) {
-            index = x * 8 + y; t = gm_CalculateGebaeudeValue(e, *(signed char*) (e + 0x5c));
+        if (e->f_61.p != 0
+            && gm_PosToStatsGrid(e->f_61.p + 0x4c, &x, &y) != 0) {
+            index = x * 8 + y; t = gm_CalculateGebaeudeValue(e, e->f_5c.s8);
             ((CellStat*)g_99ef84)[index].count++;
-            values[index] = (float) t;
+            values[index] = t;
         }
         e = gm_FindNextFilteredEntity();
     }
@@ -51,7 +52,7 @@ void __cdecl gm_UpdateBuildingGridStats(void)
         for (j = 0; j < 8; j++) {
             if (g_99ef84[i][j].count != 0) {
                 g_99ef84[i][j].value =
-                    (int) (values[i * 8 + j] / g_99ef84[i][j].count);
+                    (values[i * 8 + j] / g_99ef84[i][j].count);
             } else {
                 g_99ef84[i][j].value = 0;
             }

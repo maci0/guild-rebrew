@@ -14,8 +14,8 @@ int __cdecl evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4)
 		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
-	*(float*) (allocation + 0x68) = (float) *a2;
-	*(float*) (allocation + 0x6c) = (float) *a3;
-	*(float*) (allocation + 0x70) = (float) *a4;
+	*(float*) (allocation + 0x68) = *a2;
+	*(float*) (allocation + 0x6c) = *a3;
+	*(float*) (allocation + 0x70) = *a4;
 	return 0;
 }

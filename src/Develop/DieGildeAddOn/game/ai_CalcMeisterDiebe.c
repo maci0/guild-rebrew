@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct GOLDTL_Msg481 {
 	int f0;                         /* 0x00 */
 	unsigned char f4;               /* 0x04 */
@@ -79,7 +81,7 @@ typedef struct Master47de Master47de;
 /* ADDRESS: GOLDDE 0x00470360 */
 void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 {
-	unsigned char* rec;
+	ENTITY_SLOT* rec;
 	GOLDTL_Msg481 msg;
 	char text[0x400];
 	float factor;
@@ -101,16 +103,16 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 	unsigned char* best;
 	unsigned char* handle;
 
-	rec = (unsigned char*) master;
+	rec = (ENTITY_SLOT*) master;
 	handle = 0;
 	saved = (int) handle;
-	found = gm_QueryEntities(*(int*) (*(int*) (rec + 0x16c) + 0x5d), 2, 6, 0, 0x116);
+	found = gm_QueryEntities(*(int*) (rec->home_building.s32 + 0x5d), 2, 6, 0, 0x116);
 	for (;;) {
 		if (found == 0) {
 			break;
 		}
 		if (gm_ResolveEntityById(0, (int*) &ent, 0, *(int*) (found + 6)) != 0
-		    && *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) (unsigned short) *(unsigned short*) ent])) == 2) {
+		    && *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) *(unsigned short*) ent])) == 2) {
 			handle = (unsigned char*) found;
 		}
 		found = gm_NextEntityQueryMatch();
@@ -126,9 +128,9 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 	ai_ProductionGoodsCount = 0;
 	ai_ResourceCount = 0;
 	ai_CollectGoodsResources((int) rec, (int) handle);
-	ai_PlanMeisterSupplies((int) rec, (int) handle, *(int*) (*(int*) (rec + 0x16c) + 0x39));
+	ai_PlanMeisterSupplies((int) rec, (int) handle, *(int*) (rec->home_building.s32 + 0x39));
 	ai_ArmMeisterWorkers((int) rec, (int) handle);
-	if (ai_MeisterDebugState == *(int*) (rec + 0x16c) && g_100dc38 < 4) {
+	if (ai_MeisterDebugState == rec->home_building.s32 && g_100dc38 < 4) {
 		j = 0;
 		n = ai_ResourceCount;
 		e = (unsigned char*) ai_ResourceRequests;
@@ -136,7 +138,7 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 			if (j >= n) {
 				break;
 			}
-			memcpy((void*) (ai_TrackedGoodPlanEntries + g_100dc38 * 0x40), e, 0x40);
+			memcpy((ai_TrackedGoodPlanEntries + g_100dc38 * 0x40), e, 0x40);
 			e = e + 0x40;
 			g_100dc38 = g_100dc38 + 1;
 			j = j + 1;
@@ -149,24 +151,24 @@ common:
 	gm_TryAutoUpgradeBuildingSlots(saved, (int) rec, 10);
 	ai_RequestAusbauUpgrade(saved, (int) rec, 10);
 	ai_BuyStallGoods((int) rec);
-	if (gm_QueryEntities(*(int*) (*(int*) (rec + 0x16c) + 0x5d), 2, 6, 0, 0x60) != 0) {
+	if (gm_QueryEntities(*(int*) (rec->home_building.s32 + 0x5d), 2, 6, 0, 0x60) != 0) {
 		ai_FlagIdleWorkersForRecovery((int) rec);
 	}
 	ai_DispatchWorkerRecovery((int) rec);
 	if (gm_GameTimeHour <= 6
-	    || (*(int*) (rec + 4) + ((unsigned int) gm_GameTimeHour & 0xffff)) % 3 != 0) {
-		*(unsigned int*) (rec + 0x1b4) = *(unsigned int*) (rec + 0x1b4) & 0xffffffdf;
+	    || (rec->entity_id.s32 + ((unsigned int) gm_GameTimeHour & 0xffff)) % 3 != 0) {
+		rec->f_1b4.u32 = rec->f_1b4.u32 & 0xffffffdf;
 		return;
 	}
-	if ((*(unsigned int*) (rec + 0x1b4) & 0x20) != 0) {
+	if ((rec->f_1b4.u32 & 0x20) != 0) {
 		return;
 	}
 	match = 0;
 	total = 0;
-	*(unsigned int*) (rec + 0x1b4) = *(unsigned int*) (rec + 0x1b4) | 0x20;
+	rec->f_1b4.u32 = rec->f_1b4.u32 | 0x20;
 	for (e = (unsigned char*) gm_EntitySlotTable; (int) e < 0x85a0a0; e = e + sizeof(ENTITY_RECORD)) {
 		if (e[8] > 0 && *(unsigned short*) e != 0xffff && e[2] != 0x0a
-		    && *(int*) (e + 0x16c) == *(int*) (rec + 0x16c)
+		    && *(int*) (e + 0x16c) == rec->home_building.s32
 		    && e[0x165] != 0
 		    && (ent = *(unsigned char**) (e + 0x184)) != 0
 		    && *(int*) (ent + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
@@ -176,10 +178,10 @@ common:
 			}
 		}
 	}
-	if (ai_MeisterDebugState == *(int*) (rec + 0x16c)) {
+	if (ai_MeisterDebugState == rec->home_building.s32) {
 		g_100dc34 = match;
-		if (*(int*) (rec + 0x1c0) != -1) {
-			g_100dc24 = gm_SearchTable67(*(int*) (rec + 0x1c0));
+		if (rec->f_1c0 != -1) {
+			g_100dc24 = gm_SearchTable67(rec->f_1c0);
 		}
 	}
 	j = total >> 1;
@@ -187,15 +189,15 @@ common:
 		j = total - j;
 	}
 	if (match < j) {
-		owner = (char*) (rec + 0x30);
+		owner = (char*) (((unsigned char *) rec) + 0x30);
 		sprintf(text, "ai_CalcMeisterDiebe(): Meister %s hat gerade keine Leute...", owner);
 		return;
 	}
 	{
-		unsigned char type = *(unsigned char*) ((unsigned int) (*(unsigned short*) (*(int*) (rec + 0x16c) + 0x27)) * 0x21c + 0x7f4ca2);
+		unsigned char type = *(unsigned char*) ((unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c + 0x7f4ca2);
 		if (type == 6 || type == 7) {
 			sel = gm_RandomMod(2) & 0xffff;
-			if (sel != 0 && *(int*) (rec + 0x1c0) != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
+			if (sel != 0 && rec->f_1c0 != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
 				goto L176c;
 			}
 		} else {
@@ -209,12 +211,12 @@ common:
 		if (gm_RandomFloat01() < 0.95) {
 			goto L2267;
 		}
-		owner = (char*) (rec + 0x30);
+		owner = (char*) (((unsigned char *) rec) + 0x30);
 		sprintf(text, "ai_CalcMeisterDiebe(): Meister %s m\366chte entf\374hren", owner);
 		maxfactor = 0;
 		cy = 8;
 		cx = 8;
-		e = (unsigned char*) gm_CrimeGrid + 2;
+		e = gm_CrimeGrid + 2;
 L1723:
 		best = e;
 		j = 8;
@@ -232,17 +234,17 @@ L1727:
 	}
 
 L176c:
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s m\366chte einbrechen", owner);
-	if (*(int*) (rec + 0x1c0) != -1) {
-		best = e = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0x1c0));
+	if (rec->f_1c0 != -1) {
+		best = e = (unsigned char*) gm_SearchTable67(rec->f_1c0);
 		if (e == 0) {
-			*(int*) (rec + 0x1c0) = -1;
-		} else if (*(unsigned short*) (e + 0x27) == *(unsigned short*) (*(int*) (rec + 0x16c) + 0x27)) {
-			*(int*) (rec + 0x1c0) = -1;
+			rec->f_1c0 = -1;
+		} else if (*(unsigned short*) (e + 0x27) == *(unsigned short*) (rec->home_building.s32 + 0x27)) {
+			rec->f_1c0 = -1;
 		}
 	}
-	if (*(int*) (rec + 0x1c0) == -1) {
+	if (rec->f_1c0 == -1) {
 		maxfactor = 0;
 		cx = 8;
 		cy = 8;
@@ -250,7 +252,7 @@ L176c:
 			unsigned char* p;
 			unsigned char* q;
 			int b;
-			for (p = (unsigned char*) gm_CrimeGrid + 2; (int) p < (int) (gm_CrimeGrid + 0xc2); p = p + 0x18) {
+			for (p = gm_CrimeGrid + 2; (int) p < (int) (gm_CrimeGrid + 0xc2); p = p + 0x18) {
 				q = p;
 				for (b = 8; b != 0; b--) {
 					float f = (float) *(unsigned short*) (q - 2) * 0.125f + (float) *(unsigned short*) q;
@@ -271,7 +273,7 @@ L176c:
 			if (*e != 0) {
 				unsigned char* bld = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int)*e];
 				unsigned short hid = *(unsigned short*) (e + 0x27);
-				unsigned short hsel = *(unsigned short*) (*(int*) (rec + 0x16c) + 0x27);
+				unsigned short hsel = *(unsigned short*) (rec->home_building.s32 + 0x27);
 				if (hid != hsel && hid != 0xffff && (e[0x5a] & 1) == 0
 				    && hid != *gm_CityEntity
 				    && gm_CheckEntityType(e) == 0
@@ -309,15 +311,15 @@ L1a0c2:
 			}
 		}
 		if (best == 0) {
-			*(int*) (rec + 0x1c0) = -1;
+			rec->f_1c0 = -1;
 			goto L2267;
 		}
-		*(int*) (rec + 0x1c0) = *(int*) (best + 1);
+		rec->f_1c0 = *(int*) (best + 1);
 	}
 	if (best == 0) {
 		goto L2267;
 	}
-	found = gm_QueryEntities(*(int*) (*(int*) (rec + 0x16c) + 0x5d), 1, 0, 0xca);
+	found = gm_QueryEntities(*(int*) (rec->home_building.s32 + 0x5d), 1, 0, 0xca);
 	for (;;) {
 		if (found == 0) {
 			goto Lcae;
@@ -335,7 +337,7 @@ L1a0c2:
 		}
 		found = gm_NextEntityQueryMatch();
 	}
-	found = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (*(int*) (rec + 0x16c) + 1));
+	found = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (rec->home_building.s32 + 1));
 	for (;;) {
 		if (found == 0) {
 			break;
@@ -345,7 +347,7 @@ L1a0c2:
 		}
 		found = he_fn_Handlung();
 	}
-	found = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (*(int*) (rec + 0x16c) + 1));
+	found = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (rec->home_building.s32 + 1));
 	for (;;) {
 		if (found == 0) {
 			break;
@@ -355,21 +357,21 @@ L1a0c2:
 		}
 		found = he_fn_Handlung();
 	}
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s bricht bei '%s' ein", owner, (char*) (best + 5));
 	memset(&msg, 0, sizeof msg);
 	{
-		int h = *(int*) (rec + 0x16c);
+		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.f4 = 0x3f;
-		msg.f8 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
-		msg.fc = *(int*) (h + 1);
+		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + 0x7f4ca4);
+		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
 		msg.f34 = *(unsigned short*) 0x7f4c0c;
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
-		msg.f5c = *(int*) (h + 1);
+		msg.f5c = h->entity_id.s32;
 	}
 	n = match;
 	if (n > 7) {
@@ -383,7 +385,7 @@ L1a0c2:
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
-			    && *(int*) (p + 7) == *(int*) (rec + 0x16c)
+			    && *(int*) (p + 7) == rec->home_building.s32
 			    && *p != 0
 			    && *(int*) (p + 0x17) == 0
 			    && *(int*) (p + 0x1f) != 0
@@ -405,16 +407,16 @@ L1a0c2:
 	if (msg.f38[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
-	*(int*) (rec + 0x1c0) = -1;
+	rec->f_1c0 = -1;
 	return;
 
 Lc7e:
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s hat aber noch eine Spionage bei '%s' nicht beendet", owner, (char*) (best + 5));
 	return;
 
 Lcae:
-	found = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (*(int*) (rec + 0x16c) + 1));
+	found = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (rec->home_building.s32 + 1));
 	for (;;) {
 		if (found == 0) {
 			break;
@@ -424,7 +426,7 @@ Lcae:
 		}
 		found = he_fn_Handlung();
 	}
-	found = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (*(int*) (rec + 0x16c) + 1));
+	found = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (rec->home_building.s32 + 1));
 	for (;;) {
 		if (found == 0) {
 			break;
@@ -434,21 +436,21 @@ Lcae:
 		}
 		found = he_fn_Handlung();
 	}
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s spioniert bei '%s'", owner, (char*) (best + 5));
 	memset(&msg, 0, sizeof msg);
 	{
-		int h = *(int*) (rec + 0x16c);
+		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.f4 = 0x40;
-		msg.f8 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
-		msg.fc = *(int*) (h + 1);
+		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + 0x7f4ca4);
+		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
 		msg.f34 = *(unsigned short*) 0x7f4c0c;
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
-		msg.f5c = *(int*) (h + 1);
+		msg.f5c = h->entity_id.s32;
 	}
 	n = match;
 	if (n > 7) {
@@ -462,7 +464,7 @@ Lcae:
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
-			    && *(int*) (p + 7) == *(int*) (rec + 0x16c)
+			    && *(int*) (p + 7) == rec->home_building.s32
 			    && *p != 0
 			    && *(int*) (p + 0x17) == 0
 			    && *(int*) (p + 0x1f) != 0
@@ -485,7 +487,7 @@ Lcae:
 	return;
 
 Le3e:
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s hat schon eine Spionage bei '%s' laufen", owner, (char*) (best + 5));
 	return;
 
@@ -516,12 +518,12 @@ L1e81:
 		if (*e != 0) {
 			int cat = gm_GetBuildingTypeCategory(*e);
 			unsigned short hid = *(unsigned short*) (e + 0x27);
-			unsigned short hsel = *(unsigned short*) (*(int*) (rec + 0x16c) + 0x27);
+			unsigned short hsel = *(unsigned short*) (rec->home_building.s32 + 0x27);
 			if (hid != hsel && hid != 0xffff && (e[0x5a] & 1) == 0
 			    && cat != 3 && cat != 5 && cat != 0) {
 				ENTITY_RECORD* candidate = &((ENTITY_RECORD*) gm_EntitySlotTable)[hid];
-				int q = (int) candidate->unk_16c;
-				if ((q == 0 || *(unsigned short*) (q + 0x27) != hsel)
+				BUILDING_RECORD* q = (BUILDING_RECORD*) candidate->unk_16c;
+				if ((q == 0 || q->slot_index.u16 != hsel)
 				    && candidate->entity_state < 8) {
 					int node = *(int*) (e + 0x61);
 					if (node == 0 || gm_PosToStatsGrid(node + 0x4c, &cx, &cy) == 0) {
@@ -537,7 +539,7 @@ L1e81:
 					if (best != 0) {
 						int a2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) hid * 0x21c + 0x7f4ca0));
 						float fa = (float) a2 * factor;
-						int b2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) (unsigned short) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca0));
+						int b2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca0));
 						if (!(fa > (float) b2 * best_score)) {
 							goto L1a0c;
 						}
@@ -553,31 +555,31 @@ L1a0c:
 			break;
 		}
 	}
-	if (gm_QueryEntities(*(int*) (*(int*) (rec + 0x16c) + 0x5d), 1, 0, 0x65) == 0
+	if (gm_QueryEntities(*(int*) (rec->home_building.s32 + 0x5d), 1, 0, 0x65) == 0
 	    || best == 0
-	    || *(int*) (*(int*) (rec + 0x16c) + 0x65) != -1) {
+	    || *(int*) (rec->home_building.s32 + 0x65) != -1) {
 		goto L2267;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x3c, 3, *(int*) (*(int*) (rec + 0x16c) + 1)) != 0) {
+	if (he_StartHandlungSearch(2, 0, 0x3c, 3, *(int*) (rec->home_building.s32 + 1)) != 0) {
 		return;
 	}
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s entf\374hrt %s aus '%s'", owner,
-	          (char*) (best + 5), (char*) ((unsigned int) (unsigned short) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4cd0));
+	          (char*) (best + 5), (char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4cd0));
 	memset(&msg, 0, sizeof msg);
 	{
-		int h = *(int*) (rec + 0x16c);
+		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.f4 = 0x3c;
-		msg.f8 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
-		msg.fc = *(int*) (h + 1);
+		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + 0x7f4ca4);
+		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
 		msg.f34 = *(unsigned short*) 0x7f4c0c;
 		msg.f36 = 1;
-		msg.f58 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca4);
+		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca4);
 		msg.f5c = *(int*) (best + 1);
-		msg.f60 = *(int*) (h + 1);
+		msg.f60 = h->entity_id.s32;
 	}
 	n = MIN(match, gm_RandomMod(3) + 1);
 	i = 0;
@@ -588,7 +590,7 @@ L1a0c:
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
-			    && *(int*) (p + 7) == *(int*) (rec + 0x16c)
+			    && *(int*) (p + 7) == rec->home_building.s32
 			    && *p != 0
 			    && *(int*) (p + 0x17) == 0
 			    && *(int*) (p + 0x1f) != 0
@@ -610,7 +612,7 @@ L1a0c:
 	if (msg.f38[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
-	*(int*) (rec + 0x1c0) = -1;
+	rec->f_1c0 = -1;
 	return;
 
 L225e:
@@ -618,15 +620,15 @@ L225e:
 		return;
 	}
 L2267:
-	owner = (char*) (rec + 0x30);
+	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s m\366chte Taschen dieben", owner);
 	memset(&msg, 0, sizeof msg);
 	{
-		int h = *(int*) (rec + 0x16c);
-		unsigned int id = (unsigned int) (unsigned short) *(unsigned short*) (h + 0x27);
+		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
+		unsigned int id = h->slot_index.u16;
 		msg.f4 = 0x61;
 		msg.f8 = *(int*) (id * 0x21c + 0x7f4ca4);
-		msg.fc = *(int*) (h + 1);
+		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
@@ -646,7 +648,7 @@ L2267:
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
-			    && *(int*) (p + 7) == *(int*) (rec + 0x16c)
+			    && *(int*) (p + 7) == rec->home_building.s32
 			    && *p != 0
 			    && *(int*) (p + 0x17) == 0
 			    && *(int*) (p + 0x1f) != 0

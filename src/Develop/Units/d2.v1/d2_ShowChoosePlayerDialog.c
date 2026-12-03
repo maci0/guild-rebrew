@@ -111,8 +111,8 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
 			g_7e23e4 = ((D2_CONTROL_TL*) d2_Controls)[sel].value_008;
-			g_7e23e8 = (char) (d2_GetControlValue(r3) + 'w');
-			g_7e23e9 = (char) (d2_GetControlValue(r4) + 'z');
+			g_7e23e8 = (d2_GetControlValue(r3) + 'w');
+			g_7e23e9 = (d2_GetControlValue(r4) + 'z');
 			src = (char*) d2_GetControlValue(w3);
 			dst = g_7e23ea;
 			do {

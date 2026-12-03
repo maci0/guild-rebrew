@@ -142,9 +142,9 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	int i;
 
 	*(int*) 0xf8eee0 = 0;
-	OPEN_Z_ORDER = (void**) m_alloc(0xc00, (const char*) 0x5feabc);
-	g_00f8f080 = (GuiEnt*) m_alloc(0x8c400, (const char*) 0x5feab4);
-	OPEN_RESOURCES = (char*) m_alloc(0x2a000, (const char*) 0x5feaa8);
+	OPEN_Z_ORDER = m_alloc(0xc00, (const char*) 0x5feabc);
+	g_00f8f080 = m_alloc(0x8c400, (const char*) 0x5feab4);
+	OPEN_RESOURCES = m_alloc(0x2a000, (const char*) 0x5feaa8);
 	*(void**) 0x6ed994 = m_alloc(0x3000, (const char*) 0x5fea94);
 	*(void**) 0x6ed998 = m_alloc(0x3000, (const char*) 0x5fea80);
 	*(void**) 0x6ed99c = m_alloc(0x3000, (const char*) 0x5fea6c);
@@ -208,8 +208,8 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		*(unsigned char*) 0x6ed934 = 2;
 	}
 	*(int*) 0xf8eee0 = a0;
-	g_00fb9070 = (short) screenHeight;
-	g_00fb9072 = (short) a1;
+	g_00fb9070 = screenHeight;
+	g_00fb9072 = a1;
 	d2_SetClipRect(0, 0, a1, screenHeight);
 
 	*(int*) 0xf8f08c = OPEN_SCREEN_HEIGHT / 2;
@@ -283,12 +283,12 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 
 	g_1015ce0 = 0;
 	d2_ZOrderStack = (void**) m_alloc(d2_ELEMENT_CAPACITY * 4, s_67d768);
-	d2_Controls = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x2f4, s_67d760);
-	d2_FileObjTable = (char*) m_alloc(0x2a000, s_67d754);
-	d2_DirtyRectBuffers = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d740);
-	d2_RedrawInfo1 = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d72c);
-	d2_RedrawInfo2 = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d718);
-	d2_DirtyRects = (char*) m_alloc(d2_ELEMENT_CAPACITY * 0x14, s_67d700);
+	d2_Controls = m_alloc(d2_ELEMENT_CAPACITY * 0x2f4, s_67d760);
+	d2_FileObjTable = m_alloc(0x2a000, s_67d754);
+	d2_DirtyRectBuffers = m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d740);
+	d2_RedrawInfo1 = m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d72c);
+	d2_RedrawInfo2 = m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d718);
+	d2_DirtyRects = m_alloc(d2_ELEMENT_CAPACITY * 0x14, s_67d700);
 	g_67dac0 = g_14ce798;
 	if (!(g_14ce798 < g_14ce79c)) {
 		g_67dac0 = g_14ce79c;

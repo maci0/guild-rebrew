@@ -1,6 +1,9 @@
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern signed char d3_BuildingCategorySceneIndices[];
+extern char d3_Universes[];
+extern const float d3_ZeroVec4[4];
 extern int d3_CurrentContextIndex;
 extern unsigned char gm_ClientModeFlags;
 extern unsigned char* lpGebaeudePROT;
@@ -41,15 +44,9 @@ typedef struct {
 } GebProt_5110d0;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fbda0: addresses read from its body (D18) */
-#define ADDR_7F3B00 0x79bc20
 #define ADDR_1043695 0xfe8595
-#define ADDR_10432C0 0xfe81c0
-#define ADDR_662D70 0x615c70
 #else
-#define ADDR_7F3B00 0x7f3b00
 #define ADDR_1043695 0x1043695
-#define ADDR_10432C0 0x10432c0
-#define ADDR_662D70 0x662d70
 #endif
 /* ADDRESS: GOLDTL 0x005110d0 */
 /* ADDRESS: GOLDDE 0x004fbda0 */
@@ -75,7 +72,7 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 		tb_SetCallbackPaused((void*) 0x538060, 1);
 		restore = 1;
 	}
-	p = (char*) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[prototypeIndex].category + ADDR_7F3B00);
+	p = (char*) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[prototypeIndex].category + d3_BuildingCategorySceneIndices);
 	if (*p == (char) 0xff) {
 		if (gm_InWorldHud != 0 && (g_774670 <= 0 || d2_InsideBuildingActive != 0)) {
 			flags = (main_LoopFlags & 0xfffffff7) | 0x80;
@@ -106,7 +103,7 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) 0x5105a0);
 		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) 0x510bd0);
-		*p = (char) v;
+		*p = v;
 		d3_SelectSceneContext(saved, 0);
 		goto done;
 	}
@@ -144,8 +141,8 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	for (v = 0x14d0020; v < 0x14d0c20; v += 4) {
 		char* e = *(char**) v;
 
-		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3dc + ADDR_10432C0) {
-			if (CompareVector3WithinTolerance((float*) (e + 0x38), (float*) ADDR_662D70, 0.5f)) {
+		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3dc + (int) d3_Universes) {
+			if (CompareVector3WithinTolerance((float*) (e + 0x38), (float*) d3_ZeroVec4, 0.5f)) {
 				char* d;
 
 				if ((*(int*) (e + 0x124) == 0 || (d = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) == 0)

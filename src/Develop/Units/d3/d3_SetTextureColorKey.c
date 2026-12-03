@@ -19,7 +19,7 @@ unsigned char __cdecl d3_SetTextureColorKey(SCENE_RESOURCE* resource, unsigned c
 		return 0;
 	}
 	if (*(unsigned char*) (tex + 0x68) & 2) {
-		tex = *(char**) 0x00fb9074 + (*(int*) (tex + 0x4c) << 7);
+		tex = *(char**) &d3_TextureBank + (*(int*) (tex + 0x4c) << 7);
 	}
 	if (*(int*) 0x00fe79d8 == *(int*) 0x00fe79fc &&
 	    *(int*) 0x00fe79dc == *(int*) 0x00fe7a00 &&

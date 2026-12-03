@@ -7,6 +7,7 @@ void __cdecl d3_FreeObjectLightNodes(void* light, void* obj);
 void __cdecl d3_TransformPointToView(void* light, void* cam, void* in_pos, void* out_pos);
 void __cdecl d3_CollectObjectPointLighting(void* obj, D3_LIGHT_CTX* ctx);
 
+extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00452d80 */
 char __cdecl d3_UpdateChildObjectLightCallback(char* light, char* obj)
 {
@@ -16,7 +17,7 @@ char __cdecl d3_UpdateChildObjectLightCallback(char* light, char* obj)
 	ctx.flag = (*(unsigned char*) (obj + 0x210) >> 5) & 1;
 	d3_FreeObjectLightNodes(light, obj);
 	if (*(float*) (light + 0x94) != 0.0) {
-		d3_TransformPointToView(light, *(void**) 0x00fc2dec, light + 0x4c, light + 0x1d8);
+		d3_TransformPointToView(light, *(void**) &d3_ActiveCamera, light + 0x4c, light + 0x1d8);
 		*(float*) (light + 0x1e4) = *(float*) (light + 0x90) * *(float*) (light + 0x90);
 		d3_CollectObjectPointLighting(obj, &ctx);
 	}

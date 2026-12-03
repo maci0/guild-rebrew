@@ -68,7 +68,7 @@ void __cdecl d3_UpdateObjectAnimPose(int obj)
 		return;
 	}
 	count = 0;
-	if (*(char*) ((char*) plan + 0x594) != 0) {
+	if (*((char*) plan + 0x594) != 0) {
 		fd = (char*) rec;
 		fn = sizeof(rec);
 		/* Reviewed original operand-homed fill (inline fill/copy block). */

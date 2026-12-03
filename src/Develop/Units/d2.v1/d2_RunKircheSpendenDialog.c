@@ -79,7 +79,7 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 	m = gm_CalcPersonWealth(gm_LocalPlayerSlot) > 1 ? gm_CalcPersonWealth(gm_LocalPlayerSlot) : 1;
 	n = gm_CalcPersonWealth(*(unsigned short*) (gebaeude + 0x27)) > 1
 		? gm_CalcPersonWealth(*(unsigned short*) (gebaeude + 0x27)) : 1;
-	cnt = (int) ((total = (float) (m + n)) * 0.01f);
+	cnt = ((total = (m + n)) * 0.01f);
 	v = gm_AccumulateTyped2((char*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable));
 	if (v >= cnt) {
 		ok = 1;
@@ -93,10 +93,10 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 	io_AppendText((char*) (0x1986));
 	if (!ok) {
 		io_AppendText((char*) (0x1987), gm_LocalPlayerSlot,
-			*(unsigned short*) (g_8680b4 + (unsigned char) gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+			*(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 	} else {
 		c = io_AppendText((char*) (0x1988), gm_LocalPlayerSlot, *(unsigned short*) (gebaeude + 0x27), 0x48c,
-			*(unsigned short*) (g_8680b4 + (unsigned char) gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+			*(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 		d2_ClampAmountToRange(cnt, v, 0x20, &b);
 		c = d2_GetWindowListItem(dlg, 1, c);
 		d2_CreateGuiWindow(c, gm_AmountToUnits(cnt, gm_ActiveTownIndex), gm_AmountToUnits(b, gm_ActiveTownIndex),
@@ -121,7 +121,7 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 						gm_ActiveTownIndex, d);
 					frac = (float) (d * 255) / total;
 					cm_RequestCopyEntityData(*(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField),
-						*(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + (int) gm_EntityIdField), (int) frac, 1);
+						*(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + (int) gm_EntityIdField), frac, 1);
 					scale = frac * 0.2f;
 					for (i = 0; i < 0x300; i++) {
 						Entry5aa* ent;
@@ -140,7 +140,7 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 						if (*(unsigned char*) (gm_EntityIdField + off + 8) != ent[i].f8) {
 							continue;
 						}
-						cm_RequestCopyEntityData(*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c), d, (int) scale, 1);
+						cm_RequestCopyEntityData(*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c), d, scale, 1);
 					}
 					io_FormatTextBuffer(buf, g_67728c, 0x1986, 0x198a);
 					d2_ShowModalMessageBox(buf, 0);

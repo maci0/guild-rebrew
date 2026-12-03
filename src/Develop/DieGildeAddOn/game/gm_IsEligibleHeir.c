@@ -1,10 +1,11 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_CheckEntityAgeLimit(unsigned short id);
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 
 /* ADDRESS: GOLDTL 0x00509480 */
 int __cdecl gm_IsEligibleHeir(char* a, char* b)
 {
-	char* other; int* refs; int* p;
+	ENTITY_SLOT* other; int* refs; int* p;
 	int age_diff;
 	int i;
 	int first;
@@ -41,14 +42,14 @@ int __cdecl gm_IsEligibleHeir(char* a, char* b)
 		if (*p == -1) {
 			continue;
 		}
-		other = (char*) gm_LookupEntityRecordById(*p);
-		if (other != 0 && gm_CheckEntityAgeLimit(*(unsigned short*) other) == 0 && (unsigned char) other[8] > 0) {
+		other = gm_LookupEntityRecordById(*p);
+		if (other != 0 && gm_CheckEntityAgeLimit(other->entity_index.u16) == 0 && (unsigned char) other->health.c > 0) {
 			break;
 		}
 	}
 	if (i < 8) return 0; if (first > 2) {
-		other = (char*) gm_LookupEntityRecordById(*refs);
-		if (other != 0 && (unsigned char) other[8] > 0) {
+		other = gm_LookupEntityRecordById(*refs);
+		if (other != 0 && (unsigned char) other->health.c > 0) {
 			return 0;
 		}
 	}

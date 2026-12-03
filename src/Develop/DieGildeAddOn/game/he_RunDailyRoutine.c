@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -22,7 +23,7 @@ void __cdecl gm_AddTime(void*, int, int, int);
 void __cdecl sim_SetSyncParams(int*, int, int, int);
 int __cdecl he_GetEntityReturnTarget(char*, int*, int*);
 int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_SearchTable67(int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl ch_CountCharacters(int, int);
@@ -32,8 +33,8 @@ void __cdecl cm_RequestChrWalkToDummy(int, int, int, char*);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl gm_RandomMod(int);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54d5d0: addresses read from its body (D18) */
@@ -64,9 +65,9 @@ int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 void __cdecl he_RunDailyRoutine(char* action)
 {
 	char* p;
-	char* q;
+	BUILDING_RECORD* q;
 	char* ent;
-	char* other;
+	BUILDING_RECORD* other;
 	int hour;
 	int found;
 	int moved;
@@ -108,17 +109,17 @@ void __cdecl he_RunDailyRoutine(char* action)
 					else {
 						kind = *(unsigned char*) (DAILY_7F4CA2
 						       + *(unsigned short*) (*(int*) p + 0x27) * 0x21c);
-						if (kind != 6 && kind != 7 && (int) ch_CountCharacters(0, 0) < 0x20) {
+						if (kind != 6 && kind != 7 && ch_CountCharacters(0, 0) < 0x20) {
 							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x18) + 0x2c));
-							if (other != 0 && *(int*) (other + 0x61) != 0) {
+							if (other != 0 && other->f_61.s32 != 0) {
 								char* src;
 								char* dst;
 
 								src = *(char**) (*(int*) p + 0x61);
-								dst = *(char**) (other + 0x61);
+								dst = other->f_61.p;
 								d3_TransformPoint(src, src + 0x4c, v10);
 								d3_TransformPoint(dst, dst + 0x4c, v11);
-								dist = (float) sqrt(
+								dist = sqrt(
 								    (v10[0] - v11[0]) * (v10[0] - v11[0])
 								    + (v10[1] - v11[1]) * (v10[1] - v11[1])
 								    + (v10[2] - v11[2]) * (v10[2] - v11[2]));
@@ -170,7 +171,7 @@ next0:
 		*(int*) (action + 0x56) = gm_GameTimeHour;
 		*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
 		*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
-		sim_SetSyncParams((int*) (action + 0x52), (int) g_696550[hour], 0, 0);
+		sim_SetSyncParams((int*) (action + 0x52), g_696550[hour], 0, 0);
 		*(int*) (action + 0x70) = 1;
 		*(int*) (action + 0xac) = 0;
 		return;
@@ -183,18 +184,18 @@ next0:
 			he_FreeAction(action);
 			return;
 		}
-		q = (char*) gm_StartFilteredEntitySearch(1, 5, 0x16);
+		q = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		count = 0;
 		if (q != 0) {
 			do {
 				if (count >= 0x20) {
 					break;
 				}
-				if (*(unsigned short*) (q + 0x27) != 0xffff && *(int*) (q + 0x61) != 0) {
-					list[count] = q;
+				if (q->slot_index.u16 != 0xffff && q->f_61.s32 != 0) {
+					list[count] = (char *) q;
 					count += 1;
 				}
-				q = (char*) gm_FindNextFilteredEntity();
+				q = gm_FindNextFilteredEntity();
 			} while (q != 0);
 		}
 		found = 0;

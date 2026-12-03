@@ -1,5 +1,6 @@
 
 
+extern int g_1015f40[96];
 #if defined(REBREW_GOLD)
 typedef struct D2_SCROLL_WINDOW {
 	char pad0[0xa];
@@ -13,7 +14,7 @@ typedef struct D2_SCROLL_WINDOW {
 	char pad258[0x3c4 - 0x258];
 } D2_SCROLL_WINDOW;
 
-#define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) 0xf8f120)
+#define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) g_1015f40)
 #else
 typedef struct D2_SCROLL_WINDOW {
 	char pad0[0x10];
@@ -42,7 +43,7 @@ void __cdecl d2_ScrollWindow(int delta, int step, int k)
 	int sum;
 	int v;
 
-	scroll = *(int*) &SCROLL_WINDOWS[k].scroll;
+	scroll = *&SCROLL_WINDOWS[k].scroll;
 	base = SCROLL_WINDOWS[k].base;
 	sum = base + scroll;
 	if (sum > 0 && step < 0) {

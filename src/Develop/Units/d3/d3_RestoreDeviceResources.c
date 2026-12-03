@@ -43,6 +43,6 @@ int __cdecl d3_RestoreDeviceResources(void)
 	if ((*(Font**)&g_6b5de4) != 0) {
 		(*(Font**)&g_6b5de4)->vtbl->OnResetDevice((*(Font**)&g_6b5de4));
 	}
-	((Device*)g_6b5de0)->vtbl->CreateVertexBuffer(((Device*)g_6b5de0), 0x500, 0x208, 0x44, 0, &g_6b5df4);
+	((Device*)g_6b5de0)->vtbl->CreateVertexBuffer((g_6b5de0), 0x500, 0x208, 0x44, 0, &g_6b5df4);
 	return d3_ApplyGammaRamp();
 }

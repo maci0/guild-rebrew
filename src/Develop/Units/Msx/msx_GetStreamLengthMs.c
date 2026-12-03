@@ -10,7 +10,7 @@ int __cdecl msx_GetStreamLengthMs(int streamHandle, int outLengthMs)
 {
 	int result = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_stream_ms_position(streamHandle, outLengthMs, 0);
 		} else {

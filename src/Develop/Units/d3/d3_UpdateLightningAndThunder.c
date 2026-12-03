@@ -37,7 +37,7 @@ void __cdecl d3_UpdateLightningAndThunder(void)
 		if (gm_RandomMod(300) == 0 || (g_7e4408[(unsigned short) (*(int*)&gm_GameTimeHour)] == 3 && gm_RandomMod(100) == 0)) {
 			g_7e4468 = gm_GameTicks;
 			g_7e446c = gm_RandomMod(8) + 8;
-			sb_PlayVoice(g_7747c0, g_6a33a4, 1, 0x3f, (int) (g_664e80 * g_699b0c), 0, 0);
+			sb_PlayVoice(g_7747c0, g_6a33a4, 1, 0x3f, (g_664e80 * g_699b0c), 0, 0);
 		}
 	}
 	if (d3_CurrentContextIndex == 0) {

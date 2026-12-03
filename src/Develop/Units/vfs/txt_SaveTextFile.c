@@ -21,7 +21,7 @@ int __cdecl txt_SaveTextFile(int a)
     int *first, *last;
 
 
-    sprintf(buf, 0x679de4, (unsigned long) g_1052f00, (unsigned long) g_679888, (void*) txt_TextBanks[a]);
+    sprintf(buf, 0x679de4, (unsigned long) g_1052f00, (unsigned long) g_679888, txt_TextBanks[a]);
     f = _wfopen(buf, (unsigned long) g_6790b0);
     if (f == 0) {
         MessageBoxA(0, "Could not write ResourceFile!", "txt_SaveTextFile", 0x30);

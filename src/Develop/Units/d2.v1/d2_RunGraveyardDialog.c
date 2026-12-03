@@ -40,13 +40,13 @@ void __cdecl d2_RunGraveyardDialog(unsigned char* input)
 	void* obj;
 
 	obj = FindSlotEntryFiltered(
-		(int) ((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), input, 0,
+		((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), input, 0,
 		(void*) gm_SameEntityId, 0xff);
 	if (obj != 0) {
 		view.x20 = *(int*) obj;
 		view.x1c = (int) obj;
-		view.x24 = (unsigned char) gm_GetEntitySlotIndex((char*) *(int*) (input + 0x65),
-			(Elem*) obj);
+		view.x24 = gm_GetEntitySlotIndex((char*) *(int*) (input + 0x65),
+			obj);
 		io_FormatTextBuffer(text, 0x4107, ((char**) &he_GraveSlotTextIds)[*(int*) obj]);
 		if (d2_CreateRentAGraveDialog(&view, (char*) text) != 0) {
 			d2_RunRentAGraveMenu(input, &view);
@@ -56,7 +56,7 @@ void __cdecl d2_RunGraveyardDialog(unsigned char* input)
 		}
 		return;
 	}
-	if (gv_FindEntityGraveSlot((int) ((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c),
+	if (gv_FindEntityGraveSlot(((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c),
 			&rec, &obj) == 0) {
 		d2_OpenRentAGraveDialog(input);
 		d3_EndCameraAndUiMode();

@@ -71,7 +71,7 @@ Snow* __cdecl d3_CreateSnowEffect(int count)
 	LoadFlags flags;
 	LoadFlags* fill;
 
-	s = (Snow*) m_alloc(0x94, g_677618);
+	s = m_alloc(0x94, g_677618);
 	i = 0;
 	if (s == 0) {
 		return 0;
@@ -103,18 +103,18 @@ Snow* __cdecl d3_CreateSnowEffect(int count)
 	s->tint[2] = gm_GameTicks;
 	s->tint[3] = gm_GameTicks;
 	s->tint[4] = gm_GameTicks;
-	if (((char*)d3_ActiveCamera) != 0) {
-		s->cam70 = *(int*) (((char*)d3_ActiveCamera) + 0x84);
-		s->cam74 = *(int*) (((char*)d3_ActiveCamera) + 0x88);
-		s->cam78 = *(int*) (((char*)d3_ActiveCamera) + 0x8c);
-		s->cam80 = *(int*) (((char*)d3_ActiveCamera) + 0x4c);
-		s->cam84 = *(int*) (((char*)d3_ActiveCamera) + 0x50);
-		s->cam88 = *(int*) (((char*)d3_ActiveCamera) + 0x54);
+	if ((d3_ActiveCamera) != 0) {
+		s->cam70 = *(int*) ((d3_ActiveCamera) + 0x84);
+		s->cam74 = *(int*) ((d3_ActiveCamera) + 0x88);
+		s->cam78 = *(int*) ((d3_ActiveCamera) + 0x8c);
+		s->cam80 = *(int*) ((d3_ActiveCamera) + 0x4c);
+		s->cam84 = *(int*) ((d3_ActiveCamera) + 0x50);
+		s->cam88 = *(int*) ((d3_ActiveCamera) + 0x54);
 	}
 	if (count < 1) {
 		count = 1;
 	}
-	s->flakes = (Flake*) m_alloc(count * sizeof(Flake), g_677604);
+	s->flakes = m_alloc(count * sizeof(Flake), g_677604);
 	if (s->flakes == 0) {
 		m_FreeTracked(s);
 		return 0;

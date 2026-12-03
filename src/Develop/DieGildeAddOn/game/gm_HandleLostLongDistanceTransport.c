@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(push, 2)
 
 
@@ -30,7 +31,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDDE 0x004a7c80 */
 int __cdecl gm_HandleLostLongDistanceTransport(int* a1)
 {
-	char* x1;
+	BUILDING_RECORD* x1;
 	char* x2;
 	char* y;
 	pos14_7f4c00 d;
@@ -53,8 +54,8 @@ int __cdecl gm_HandleLostLongDistanceTransport(int* a1)
 		if (y != 0 && *(int*) (y + 0xa) == *e) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
-			if ((x1 != 0 && gm_CheckEntityType(x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
-				if ((x1 != 0 && x2 != 0 && *x2 == 'G') || *x1 == 'G') {
+			if ((x1 != 0 && gm_CheckEntityType((char *) x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
+				if ((x1 != 0 && x2 != 0 && *x2 == 'G') || x1->type.c == 'G') {
 					ss[count] = s;
 					ys[count] = y;
 					count++;
@@ -64,7 +65,7 @@ int __cdecl gm_HandleLostLongDistanceTransport(int* a1)
 	}
 	if (count == 0)
 		return 0x400;
-	d = (*(pos14_7f4c00*)&gm_GameTime);
+	d = (*&gm_GameTime);
 	d.a++;
 	index = gm_RandomMod(count);
 	s = ss[index];
@@ -75,7 +76,7 @@ int __cdecl gm_HandleLostLongDistanceTransport(int* a1)
 		if (*x2 == 'G')
 			io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_TownTable + *(int*) (x2 + 0x65) * 756, gm_TownTable, &d, gm_TownTable);
 		else
-			io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_TownTable, gm_TownTable + *(int*) (x1 + 0x65) * 756, &d, gm_TownTable + *(int*) (x1 + 0x65) * 756);
+			io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_TownTable, gm_TownTable + x1->f_65.s32 * 756, &d, gm_TownTable + x1->f_65.s32 * 756);
 		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x5ef, 0);
 	}
 	return 0;

@@ -38,7 +38,6 @@ void __cdecl RegisterStatusText(Model*, int, int);
 #if defined(REBREW_GOLD)
 char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d3_FindSceneObject d3_FindSceneObjectGold
-#define d3_UnitAxisVectors ((float*)0x5ebb74)
 #define g_14abee0 ((int*)0x1440d80)
 #endif
 

@@ -126,7 +126,7 @@ void __cdecl ai_StartMeisterProduction(Master47de* master)
 			    ai_CanProduceGood(bld, rec, 1)) {
 				rec->flags = rec->flags | 8;
 				ai_PlanGoodIngredients(bld, rec);
-				bld->id = (unsigned short) rec->goods_id;
+				bld->id = rec->goods_id;
 				hit = 1;
 			}
 			break;
@@ -145,7 +145,7 @@ void __cdecl ai_StartMeisterProduction(Master47de* master)
 				    ai_CanProduceGood(bld, rec, 1)) {
 					rec->flags = rec->flags | 8;
 					ai_PlanGoodIngredients(bld, rec);
-					bld->id = (unsigned short) rec->goods_id;
+					bld->id = rec->goods_id;
 					goto done;
 				}
 				break;
@@ -159,7 +159,7 @@ void __cdecl ai_StartMeisterProduction(Master47de* master)
 	if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)].entity_state) == 6) {
 		n = hp_PickWeightedProdItem(bld->x16c);
 		if (n != 0) {
-			for (rec = (PRODUCTION_GOODS_RECORD*) ai_ProductionGoodsPlans; (char*) rec < (char*) ai_ProductionGoodsPlans + 0xb00; rec = (PRODUCTION_GOODS_RECORD*) ((char*) rec + 0x58)) {
+			for (rec = ai_ProductionGoodsPlans; (char*) rec < (char*) ai_ProductionGoodsPlans + 0xb00; rec = (PRODUCTION_GOODS_RECORD*) ((char*) rec + 0x58)) {
 				if (rec->goods_id != n)
 					continue;
 				if ((int) ((Craft*) craft)->x1c < rec->min_1)
@@ -171,17 +171,17 @@ void __cdecl ai_StartMeisterProduction(Master47de* master)
 				val = gm_FindCityItemHolder(rec->goods_id);
 				if (val == 0)
 					break;
-				if ((int) ((unsigned short) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) <= gm_eval_SlotVoll(val, rec->goods_id, 1000000)) {
+				if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) <= gm_eval_SlotVoll(val, rec->goods_id, 1000000)) {
 					if (ai_CanProduceGood(bld, rec, 1)) {
 						rec->flags = rec->flags | 8;
 						ai_PlanGoodIngredients(bld, rec);
-						bld->id = (unsigned short) rec->goods_id;
+						bld->id = rec->goods_id;
 						sprintf(name, "Produktion von %s starten, da Humanplayer es so will.", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
 						goto done;
 					}
 					if (ai_CanProduceGood(bld, rec, 0)) {
 						ai_PlanGoodIngredients(bld, rec);
-						bld->id = (unsigned short) rec->goods_id;
+						bld->id = rec->goods_id;
 						sprintf(name, "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
 						goto done;
 					}
@@ -213,13 +213,13 @@ void __cdecl ai_StartMeisterProduction(Master47de* master)
 		n = gm_FindCityItemHolder(rec->goods_id);
 		if (n == 0)
 			continue;
-		if ((int) ((unsigned short) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
+		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
 			continue;
 		if (!ai_CanProduceGood(bld, rec, 1))
 			continue;
 		rec->flags = rec->flags | 8;
 		ai_PlanGoodIngredients(bld, rec);
-		bld->id = (unsigned short) rec->goods_id;
+		bld->id = rec->goods_id;
 		sprintf(name, "Produktion von %s starten", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
 		goto done;
 	}
@@ -238,12 +238,12 @@ void __cdecl ai_StartMeisterProduction(Master47de* master)
 		n = gm_FindCityItemHolder(rec->goods_id);
 		if (n == 0)
 			continue;
-		if ((int) ((unsigned short) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
+		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
 			continue;
 		if (!ai_CanProduceGood(bld, rec, 0))
 			continue;
 		ai_PlanGoodIngredients(bld, rec);
-		bld->id = (unsigned short) rec->goods_id;
+		bld->id = rec->goods_id;
 		sprintf(name, "Produktion von %s starten obwohl Rohstoffe fehlen", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
 		goto done;
 	}
@@ -319,7 +319,7 @@ done:
 			if (*(unsigned char*) (*(int*) (n + 0x17a)) == 0x15)
 				continue;
 		}
-		he_AssignActionSlot(bld->x16c, 0, (int) *(unsigned short*) (n - 2), 0);
+		he_AssignActionSlot(bld->x16c, 0, *(unsigned short*) (n - 2), 0);
 		put.count = put.count + 1;
 	}
 	if (ai_MeisterDebugState == bld->x16c)

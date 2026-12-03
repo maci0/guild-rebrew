@@ -29,13 +29,13 @@ int __cdecl ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 	char info[0x24];
 
 	(void) unused;
-	gm_MapEntityStatRange((int) (unsigned char) entity[0x164]);
-	score = ((float) gm_GetEntitySkill(entity, 3)
+	gm_MapEntityStatRange((unsigned char) entity[0x164]);
+	score = (gm_GetEntitySkill(entity, 3)
 		- ((float) (gm_GetCitySkillAverage(3) & 0xff) + 1.0f) * 0.00396825420f)
 		* 0.0238095243f;
-	fA = (float) ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
-	fC = (float) ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
-	fB = (float) ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
+	fA = ((*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc));
+	fC = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
+	fB = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	score = score * 1.1f;
 	gm_GetLawEntry(4, info);
 	curVal = *(int*) (info + 0x18);

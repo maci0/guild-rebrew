@@ -18,11 +18,7 @@ void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 
 /* Handles the two result kinds of a diebesgilde spionage dialog: report the
  * outcome packet and tear the slot down. Native body: 869 bytes. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5bd810: addresses read from its body (D18) */
-#define ADDR_7F4CA0 0x79cd40
-#else
-#define ADDR_7F4CA0 0x7f4ca0
-#endif
+extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x005dc270 */
 /* ADDRESS: GOLDDE 0x005bd810 */
 /* ADDRESS: GOLD 0x005cfd50 */
@@ -66,12 +62,12 @@ int __cdecl gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		h = *(short*) action;
 		cm_AppendPacketFieldDelta(4, 1, h - cm_PacketDeltaBase + 0x25, esi + 1);
 		cm_RequestChangeAttribute();
-		slot = (char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c);
+		slot = (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c);
 		gm_ApplyRandomDisease(slot, 0, 0);
-		if (((char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 6
-		    || ((char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 7) {
+		if (((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 6
+		    || ((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 7) {
 			io_FormatTextBuffer(line, 0xff1);
-		slot = (char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c);
+		slot = (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c);
 			he_PostEntityMessage(*(int*) (slot + 4), -1, line, 0, 0x5fb, 0);
 		}
 		return 1;
@@ -95,15 +91,15 @@ int __cdecl gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	h = *(short*) action;
 	cm_AppendPacketFieldDelta(4, 1, h - cm_PacketDeltaBase + 0x25, esi + 1);
 	cm_RequestChangeAttribute();
-	slot = (char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c);
+	slot = (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c);
 	if (gm_HasActiveSpecialObject(slot, 0x2c4) == 0 || 0.75f < gm_RandomFloat01()) {
-		slot = (char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c);
+		slot = (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c);
 		gm_ApplyRandomDisease(slot, 0, 0);
 	}
-	if (((char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 6
-	    || ((char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 7) {
+	if (((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 6
+	    || ((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c))[2] == 7) {
 		io_FormatTextBuffer(line, 0xff1);
-		slot = (char*) (ADDR_7F4CA0 + *(unsigned short*) (esi + 0x27) * 0x21c);
+		slot = (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c);
 		he_PostEntityMessage(*(int*) (slot + 4), -1, line, 0, 0x5fb, 0);
 	}
 	return 1;

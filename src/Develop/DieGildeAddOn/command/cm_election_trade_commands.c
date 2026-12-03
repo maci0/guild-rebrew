@@ -166,7 +166,7 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 		if (*(unsigned short*) (h + 0x27) != 0xffff) {
 			e = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)]);
 			if (e != 0 && e != gm_CityEntity &&
-			    *(char*) (e + 8) != 0 &&
+			    e[8] != 0 &&
 			    *(unsigned char*) (e + 2) != 0xf) {
 				return 1;
 			}

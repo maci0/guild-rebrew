@@ -27,6 +27,7 @@ typedef struct Item0474cf0 {
 	int font;
 } Item0474cf0;
 
+extern int tp_d2_SelectedControl;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -37,7 +38,7 @@ int __cdecl d2_CreateElementAt(short, short, int);
 void __cdecl d2_MoveElement(short, short, int);
 
 #define SELECT_SLOTS ((Slot0474cf0*) g_00f8f080)
-#define SELECT_CURRENT (*(Item0474cf0**) 0x6ed9dc)
+#define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
 #define SELECT_ITEM(s) ((Item0474cf0*) (s).data)
 #define SELECT_ACTIVE(s) ((s).value_02c)
 #define SELECT_LIST(s) ((List0474cf0*) (s).parent)

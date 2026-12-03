@@ -35,7 +35,7 @@ void __cdecl he_EnsureCityAction0x86And0xa2(void)
 
 	if (he_StartHandlungSearch(1, 0, 0x86) == 0) {
 		memset(&m, 0, sizeof(m));
-		m.b4 = (char) 0x86;
+		m.b4 = 0x86;
 		m.f8 = *(int*) (gm_CityEntity + 4);
 		m.fc = -1;
 		m.b36 = 2;
@@ -44,7 +44,7 @@ void __cdecl he_EnsureCityAction0x86And0xa2(void)
 	}
 	if (he_StartHandlungSearch(1, 0, 0xa2) == 0) {
 		memset(&m, 0, sizeof(m));
-		m.b4 = (char) 0xa2;
+		m.b4 = 0xa2;
 		m.f8 = *(int*) (gm_CityEntity + 4);
 		m.fc = -1;
 		m.b36 = 2;

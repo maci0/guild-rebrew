@@ -37,10 +37,10 @@ void __cdecl d3_RenderWaterFloorCells(char* o, char flag)
 	int a;
 	int b;
 
-	fcn_005ec410(m, *(float*) (o + 0x50) - *(float*) (((char*)d3_ActiveCamera) + 0x4c), *(float*) (o + 0x54) - *(float*) (((char*)d3_ActiveCamera) + 0x50),
-	             *(float*) (o + 0x58) - *(float*) (((char*)d3_ActiveCamera) + 0x54));
-	fcn_005eb970(m, m, (float*) (((char*)d3_ActiveCamera) + 0x18c));
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetTransform(((D3D_DEVICE_VIEW*)g_6b5de0), 0x100, m);
+	fcn_005ec410(m, *(float*) (o + 0x50) - *(float*) ((d3_ActiveCamera) + 0x4c), *(float*) (o + 0x54) - *(float*) ((d3_ActiveCamera) + 0x50),
+	             *(float*) (o + 0x58) - *(float*) ((d3_ActiveCamera) + 0x54));
+	fcn_005eb970(m, m, (float*) ((d3_ActiveCamera) + 0x18c));
+	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetTransform((g_6b5de0), 0x100, m);
 	if (flag != 0) {
 		d3_UpdateAnimatedFloorMaterials(gm_GameTicks, *(unsigned char*) (o + 0x8035), *(int*) (o + 0x7da0));
 	}
@@ -52,5 +52,5 @@ void __cdecl d3_RenderWaterFloorCells(char* o, char flag)
 			}
 		}
 	}
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*)g_6b5de0), 0x2f, 0x10);
+	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x2f, 0x10);
 }

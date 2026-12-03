@@ -80,7 +80,7 @@ void __cdecl ch_WalkOnPath58(char* obj)
 		*(int*) (inst + 0x70) = 0;
 		*(unsigned char*) (*(int*) (obj + 0x14) + 0x8c) &= 0xf7;
 		*(int*) (obj + 0xf4) = 0;
-		memset((void*) (inst + 0x90), 0, 0x80);
+		memset((inst + 0x90), 0, 0x80);
 		i = *(int*) (obj + 0x30);
 		j = *(int*) (obj + 0x34);
 		r = d3_GetContextIndex(*(int*) (inst + 0x88));
@@ -267,13 +267,13 @@ next:
 			return;
 		}
 		o = *(char**) (obj + 0x14);
-		q = (char*) (obj + 0x124);
+		q = (obj + 0x124);
 		d3_GridPointToWorld((char*) v, *(unsigned char*) (table + i * 2),
 		             *(unsigned char*) (table + i * 2 + 1), (float*) q);
 		d = d3_ComputeYawToTarget(*(char**) (o + 0x34), (float*) q);
 		*(float*) (obj + 0x108) = d;
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		a = (float) sqrt(
+		a = sqrt(
 		    (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) *
 		        (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
 		    (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) *
@@ -335,7 +335,7 @@ next:
 				f *= 0.04f;
 			}
 			a = *(float*) (o + 0x88) - f;
-			a = (float) fmod(a, 6.2831855f);
+			a = fmod(a, 6.2831855f);
 			if (a < 0.0) {
 				a += 6.2831855f;
 			}
@@ -370,7 +370,7 @@ next:
 			} else {
 				a = f * 0.04f + *(float*) (o + 0x88);
 			}
-			a = (float) fmod(a, 6.2831855f);
+			a = fmod(a, 6.2831855f);
 			if (a < 0.0) {
 				a += 6.2831855f;
 			}
@@ -384,7 +384,7 @@ next:
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
 	} else {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		a = (float) sqrt(
+		a = sqrt(
 		    (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) *
 		        (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
 		    (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) *

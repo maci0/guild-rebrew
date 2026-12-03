@@ -1,14 +1,16 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
 extern float g_664188, g_664160, g_66417c, g_664178;
 extern double g_664180;
 
 int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl gm_GetLawEntry(int, int*);
 float __cdecl gm_GetBuildingLevelRatio(void);
 int __cdecl gm_GetGuildHall(int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int, char);
 int __cdecl amt_CalcTotalOfficeSalaries(void);
 int __cdecl gm_RandomMod(int n);
@@ -23,7 +25,7 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 	int cnt;
 	int r;
 	int cur;
-	int p;
+	OBJECT_INSTANCE* p;
 	float f;
 	int d;
 	int owner;
@@ -46,18 +48,18 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			f = gm_GetBuildingLevelRatio();
 			d = lawInfo[2] - lawInfo[1];
 			if (f < g_664188) {
-				r = (int) ((float) d * g_664160 + lawInfo[1]);
+				r = ((float) d * g_664160 + lawInfo[1]);
 			} else if (f < g_664180) {
-				r = (int) ((float) d * g_66417c + lawInfo[1]);
+				r = ((float) d * g_66417c + lawInfo[1]);
 			} else {
-				r = (int) ((float) d * g_664178 + lawInfo[1]);
+				r = ((float) d * g_664178 + lawInfo[1]);
 			}
 			if (mode == 1 || mode == 2 || mode == 3 || mode == 5) {
 				r--;
 			}
 			owner = gm_GetGuildHall(1);
 			p = gm_QueryEntities(*(int*) ((char*) owner + 0x5d), 2, 6, 0, 0x115);
-			cur = gm_SumQueryEntryValues(*(int*) ((char*) p + 0x14), gm_ActiveTownIndex);
+			cur = gm_SumQueryEntryValues(p->children, gm_ActiveTownIndex);
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}

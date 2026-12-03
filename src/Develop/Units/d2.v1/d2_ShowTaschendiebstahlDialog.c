@@ -59,21 +59,21 @@ int __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
 					char* p;
 
 					p = *(char**) e;
-					if (p != 0 && *(char*) (p + 0x188) != 0) {
+					if (p != 0 && p[0x188] != 0) {
 						ids[n] = *(int*) (p + 4);
 						n++;
 					}
 				}
 				if (n != 0) {
 					idx = *(unsigned short*) (obj + 0x27);
-					*(char*) (packet + 4) = 0x61;
+					packet[4] = 0x61;
 					*(int*) (packet + 8) = *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[idx]) + 4);
 					*(int*) (packet + 0xc) = *(int*) (obj + 1);
 					*(int*) (packet + 0x28) = gm_GameTime.a;
 					*(int*) (packet + 0x2c) = gm_GameTime.b;
 					*(int*) (packet + 0x30) = gm_GameTime.c;
 					*(unsigned short*) (packet + 0x34) = gm_GameTime.d;
-					*(char*) (packet + 0x36) = 1;
+					packet[0x36] = 1;
 					*(int*) (packet + 0x80) = *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[idx]) + 4);
 					cm_SendCopyEntityData((int) packet);
 					d3snd_PlayWorkerOrderVoice();

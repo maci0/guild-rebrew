@@ -1,10 +1,11 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_SlotTableKindView[];
 #include <string.h>
 
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl amt_GetOfficeGroup(int);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, void*);
 int __cdecl gm_RandomMod(int);
@@ -19,10 +20,10 @@ int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
 {
 	unsigned char msg[0x90];
 	char buf[0x100];
-	unsigned short* ent;
+	ENTITY_SLOT* ent;
 	unsigned char* rec;
 	unsigned char* s;
-	unsigned short* hit;
+	ENTITY_SLOT* hit;
 	int i;
 	int j;
 	int n;
@@ -31,14 +32,14 @@ int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
 	int v;
 	double d;
 
-	ent = (unsigned short*) gm_LookupEntityRecordById(*request);
+	ent = gm_LookupEntityRecordById(*request);
 	if (ent == 0) {
 		return 1;
 	}
-	if (*(unsigned char*) ((char*) ent + 0x166) == 0) {
+	if (ent->f_166.u8 == 0) {
 		return 0x400;
 	}
-	r = amt_GetOfficeGroup(*(unsigned char*) ((char*) ent + 0x166));
+	r = amt_GetOfficeGroup(ent->f_166.u8);
 	if (r == 0 || r >= 7) {
 		return 0x400;
 	}
@@ -61,7 +62,7 @@ int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
 			if (*s != 3 && *s != 4) {
 				continue;
 			}
-			hit = (unsigned short*) (gm_EntitySlotTable + j * 0x21c);
+			hit = (ENTITY_SLOT*) (gm_EntitySlotTable + j * 0x21c);
 			break;
 		}
 		if (hit != 0) {
@@ -72,12 +73,12 @@ int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
 found:
 	v = gm_RandomMod(4) & 0xffff;
 	d = (double) v + 2.0;
-	w = gm_CalcPersonWealth(*(short*) hit);
-	v = (int) (((double) w * d) * 0.01);
+	w = gm_CalcPersonWealth(hit->entity_index.s16);
+	v = (((double) w * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
-	    *(unsigned short*) hit, *(unsigned short*) ent,
-	    *(unsigned char*) (msg + 8 + i * 0x18) + 0x253, v);
-	cm_RequestTransferCurrencyNoKill(*request, *(int*) ((char*) hit + 4), gm_ActiveTownIndex, v);
+	    hit->entity_index.u16, ent->entity_index.u16,
+	    *(msg + 8 + i * 0x18) + 0x253, v);
+	cm_RequestTransferCurrencyNoKill(*request, hit->entity_id.s32, gm_ActiveTownIndex, v);
 	he_PostEntityMessage(*((int*) ent + 1), *((int*) ent + 1), buf,
 	    0x100 < strlen(buf), 0x603, 0);
 	return 0;

@@ -48,29 +48,29 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     int r;
     int runs;
 
-    minx = (unsigned short) width;
+    minx = width;
     ref[0] = 0;
     ref[1] = 0;
     ref[2] = 0;
     maxx = 0;
     maxy = 0;
-    miny = (unsigned short) height;
+    miny = height;
     total = 0;
-    buf = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
+    buf = m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
     for (y = 0; y < (int) height; y++) {
         for (x = 0; x < (int) width; x++) {
             stride = pixels + ((originY + y) * SHP_PITCH(rowStride) + originX + x) * 3;
             if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_RGB) && x > (int) maxx) {
-                maxx = (unsigned short) x;
+                maxx = x;
             }
             if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_RGB) && x < (int) minx) {
-                minx = (unsigned short) x;
+                minx = x;
             }
             if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_RGB) && y > (int) maxy) {
-                maxy = (unsigned short) y;
+                maxy = y;
             }
             if (d2_CompareRgb((char*) stride, (char*) &SHP_KEY_RGB) && y < (int) miny) {
-                miny = (unsigned short) y;
+                miny = y;
             }
         }
     }
@@ -82,33 +82,33 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     }
     *(unsigned short*) ((char*) buf + 4) = minx;
     *(unsigned short*) ((char*) buf + 0xe) = minx;
-    *(unsigned short*) ((char*) buf + 6) = (unsigned short) (maxx + 1);
+    *(unsigned short*) ((char*) buf + 6) = (maxx + 1);
     *(unsigned short*) ((char*) buf + 8) = miny;
-    *(unsigned short*) ((char*) buf + 0xa) = (unsigned short) (maxy + 1);
+    *(unsigned short*) ((char*) buf + 0xa) = (maxy + 1);
     *(unsigned short*) ((char*) buf + 0x10) = miny;
-    *(unsigned short*) ((char*) buf + 0x12) = (unsigned short) (maxx + 1);
-    *(unsigned short*) ((char*) buf + 0x14) = (unsigned short) (maxy + 1);
+    *(unsigned short*) ((char*) buf + 0x12) = (maxx + 1);
+    *(unsigned short*) ((char*) buf + 0x14) = (maxy + 1);
     if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, ref)) {
         for (y = 0; y < (int) height; y++) {
             for (x = 0; x < (int) width; x++) {
                 stride = pixels + ((originY + y) * SHP_PITCH(rowStride) + originX + x) * 3;
                 if (d2_CompareRgb((char*) SHP_MARKER_B_ADDR, ref) && !d2_CompareRgb((char*) stride, (char*) SHP_MARKER_B_ADDR)) {
                     d2_WritePixelRgb((char*) stride, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
-                    minx = (unsigned short) x;
-                    miny = (unsigned short) y;
+                    minx = x;
+                    miny = y;
                 }
                 if (!d2_CompareRgb((char*) stride, (char*) SHP_MARKER_A_ADDR)) {
                     d2_WritePixelRgb((char*) stride, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
-                    maxx = (unsigned short) x;
-                    maxy = (unsigned short) y;
+                    maxx = x;
+                    maxy = y;
                 }
             }
         }
     }
-    *(unsigned short*) ((char*) buf + 0x16) = (unsigned short) minx;
-    *(unsigned short*) ((char*) buf + 0x18) = (unsigned short) miny;
-    *(unsigned short*) ((char*) buf + 0x1a) = (unsigned short) maxx;
-    *(unsigned short*) ((char*) buf + 0x1c) = (unsigned short) maxy;
+    *(unsigned short*) ((char*) buf + 0x16) = minx;
+    *(unsigned short*) ((char*) buf + 0x18) = miny;
+    *(unsigned short*) ((char*) buf + 0x1a) = maxx;
+    *(unsigned short*) ((char*) buf + 0x1c) = maxy;
     buf[0] = 0x32;
     for (r = 0; r < (int) *(unsigned short*) ((char*) buf + 0xa); r++) {
         rowhdr = (unsigned int*) ((char*) buf + buf[0]);
@@ -145,7 +145,7 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     shp_WriteFrameOffsets(tbl, (char*) buf);
     *((char*) buf + 0xd) = a5;
     *(int*) ((char*) buf + 0x26) = total;
-    out = (unsigned int*) m_alloc(buf[0], (char*) SHP_TAG_OUT_ADDR);
+    out = m_alloc(buf[0], (char*) SHP_TAG_OUT_ADDR);
     memcpy(out, buf, buf[0]);
     m_FreeTracked(buf);
     return out;

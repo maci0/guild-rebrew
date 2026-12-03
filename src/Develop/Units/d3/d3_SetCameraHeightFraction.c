@@ -61,10 +61,10 @@ void __cdecl d3_SetCameraHeightFraction(float t)
 		r.z = ((View*)d3_ActiveCamera)->rot.z;
 		r.x = (g_6a2564 - g_6a255c) * g_774694 + g_6a255c;
 		d3_SetObjectRotation(((View*)d3_ActiveCamera), &r);
-		(*(float*)d3_CameraTargetRotation) = ((View*)d3_ActiveCamera)->rot.x;
+		(*d3_CameraTargetRotation) = ((View*)d3_ActiveCamera)->rot.x;
 		d3_CameraTargetRotY = ((View*)d3_ActiveCamera)->rot.y;
 		d3_CameraTargetRotZ = ((View*)d3_ActiveCamera)->rot.z;
-		(*(float*)d3_SavedCameraPos) = ((View*)d3_ActiveCamera)->pos.x;
+		(*d3_SavedCameraPos) = ((View*)d3_ActiveCamera)->pos.x;
 		d3_SavedCameraPosY = ((View*)d3_ActiveCamera)->pos.y;
 		d3_SavedCameraPosZ = ((View*)d3_ActiveCamera)->pos.z;
 	}

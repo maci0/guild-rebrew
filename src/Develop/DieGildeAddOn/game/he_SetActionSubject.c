@@ -6,7 +6,7 @@ extern char gm_EntityIdField[];
 /* ADDRESS: GOLDDE 0x0052f870 */
 void __cdecl he_SetActionSubject(char* p, int slotId)
 {
-	*(unsigned short*) (p + 8) = (unsigned short) slotId;
+	*(unsigned short*) (p + 8) = slotId;
 	if (slotId != 0xffff) {
 		*(int*) (p + 0xc) = *(int*) (gm_EntityIdField + slotId * 540);
 		return;

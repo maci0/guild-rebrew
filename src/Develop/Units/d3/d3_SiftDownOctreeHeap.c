@@ -33,5 +33,5 @@ void __cdecl d3_SiftDownOctreeHeap(unsigned int half, int unused)
 		i = j;
 	}
 	g_6b6f40[i].lvl = lvl;
-	g_6b6f40[i].idx = (unsigned short) idx;
+	g_6b6f40[i].idx = idx;
 }

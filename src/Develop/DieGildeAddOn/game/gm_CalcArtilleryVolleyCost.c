@@ -1,5 +1,6 @@
+extern float flt_0_0;
 #if defined(REBREW_GOLD)
-#define ART_ZERO (*(float*) 0x5eb788)
+#define ART_ZERO flt_0_0
 #define ART_ADD (*(float*) 0x5eb91c)
 #define ART_MUL (*(float*) 0x5eb9fc)
 #else

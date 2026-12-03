@@ -16,7 +16,7 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_StartAction0x82SkillModifier(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		gm_AddTime(e + 0x52, *(int*) (e + 0xb8), 0, 0);
 		*(int*) (e + 0x84) = cm_SendSetHE(0, e);
 	}

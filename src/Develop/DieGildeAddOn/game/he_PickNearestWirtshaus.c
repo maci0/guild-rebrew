@@ -3,7 +3,8 @@
 
 #include <math.h>
 
-char* __cdecl gm_QueryEntities(int, int, ...);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_GetBuildingTechEffect(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0054d450 */
@@ -18,7 +19,7 @@ int __cdecl he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int*
 	float dz;
 	char* a;
 	char* b;
-	char* q;
+	OBJECT_INSTANCE* q;
 	int i;
 	int bi;
 	int r;
@@ -32,7 +33,7 @@ int __cdecl he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int*
 			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
 			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
 			dz = *(float*) (a + 0x54) - *(float*) (b + 0x54);
-			dist[i] = (float) sqrt(dz * dz + dy * dy + dx * dx);
+			dist[i] = sqrt(dz * dz + dy * dy + dx * dx);
 			if (dist[i] > hi) {
 				hi = dist[i];
 			}
@@ -41,7 +42,7 @@ int __cdecl he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int*
 	for (i = 0; i < n; i++) {
 		inv = 1.0f / hi;
 		r = gm_GetBuildingTechEffect(list[i], 9, 1);
-		dist[i] = (float)(r * 0.0125 + (1.0f - inv * dist[i]));
+		dist[i] = (r * 0.0125 + (1.0f - inv * dist[i]));
 		if (best < dist[i]) {
 			best = dist[i];
 			bi = i;
@@ -49,6 +50,6 @@ int __cdecl he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int*
 	}
 	q = gm_QueryEntities(*(int*) (list[bi] + 0x5d), 1, 0, 0x120);
 	*out1 = *(int*) (list[bi] + 1);
-	*out2 = *(int*) (q + 2);
+	*out2 = q->entity_id.s32;
 	return *(int*) (list[bi] + 0x61) != 0;
 }

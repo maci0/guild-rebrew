@@ -73,7 +73,7 @@ int __cdecl d2_RunWerbungSelectDialog(char* a0)
 		items[i].e = gm_LookupEntityRecordById(ids[i]);
 		items[i].flag = 1;
 		d2_BuildPersonStatusDesc(&items[i]);
-		items[i].val = gm_CalcWerbungSteps(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, *(int*) (items[i].e + 4));
+		items[i].val = gm_CalcWerbungSteps((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, *(int*) (items[i].e + 4));
 		io_FormatTextBuffer(buf, 0x1ce4, items[i].val);
 		d2_DrawPersonCard(items[i].x, items[i].y, d2_CurrentWindowId, 0x56, &items[i], 1);
 		d2_ShowCenteredText((int) buf, items[i].x + *(short*) (d2_FileObjTable + 0x1ebd8) / 2,

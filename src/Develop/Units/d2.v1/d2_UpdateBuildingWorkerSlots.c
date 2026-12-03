@@ -74,7 +74,7 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 	char v9[120];
 
 	if (g_6a25b4 != -1) {
-		v12 = (char*) (g_entity_type_table + (unsigned int) (unsigned char) *building * 0x24d);
+		v12 = (g_entity_type_table + (unsigned int) (unsigned char) *building * 0x24d);
 		d2_SetForm(g_6a25b4, 1);
 		ResetDisplayCounters();
 		v13 = (int*) 0x7e30cc;
@@ -245,7 +245,7 @@ label_529d30:
 				}
 				d2_SetForm(g_6a25b4, 1);
 				if (v13[3] != -1) {
-					v16 = (unsigned int) (gm_GetEntityHealthRatio(
+					v16 = (gm_GetEntityHealthRatio(
 						(char*) (v13[2] * 0x21c + 0x7f4ca0))
 						* *(double*) 0x662c38);
 					sprintf(v9, "%s %i%%",
@@ -275,7 +275,7 @@ label_529d30:
 							}
 						}
 						else {
-							if (v6 == *(int*) (&((D2_CONTROL_TL*)d2_Controls)
+							if (v6 == *(&((D2_CONTROL_TL*)d2_Controls)
 								[v5].value_008)) {
 								goto label_529f4c;
 							}
@@ -296,7 +296,7 @@ label_529f4c:
 					if (v15 != -1) {
 						v6 = v13[1];
 						if (v6 != -1) {
-							if (v15 == *(int*) (&((D2_CONTROL_TL*)d2_Controls)
+							if (v15 == *(&((D2_CONTROL_TL*)d2_Controls)
 								[v6].value_008)) {
 								goto label_529fe5;
 							}
@@ -332,7 +332,7 @@ label_529fe5:
 		v13 = (int*) ADDR_7E30D0;
 		do {
 			if (*v13 != 0xffff) {
-				v7 = (unsigned int) (*(char*) (*v13 * 0x21c
+				v7 = (*(char*) (*v13 * 0x21c
 					+ 0x7f4e28) != '\0');
 				v13[4] = v7;
 				*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v13[-4]].value_038)) = v7;

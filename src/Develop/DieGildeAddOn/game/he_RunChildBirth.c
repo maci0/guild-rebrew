@@ -1,12 +1,13 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int gm_GameTime;
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 
 
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_RandomMod(int);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl gm_AddTime(char*, int, int, int);
@@ -19,8 +20,8 @@ void __cdecl he_FreeAction(char*);
 void __cdecl he_RunChildBirth(char* action)
 {
 	char msg[0x114];
-	char* entry;
-	char* rec;
+	ENTITY_SLOT* entry;
+	ENTITY_SLOT* rec;
 	int* ids;
 	int v20;
 	int count;
@@ -30,9 +31,9 @@ void __cdecl he_RunChildBirth(char* action)
 	float threshold; int rec_id;
 
 	v20 = -1;
-	entry = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)]);
-	rec = gm_LookupEntityRecordById(*(int*) (entry + 0x5c));
-	if (rec == 0 || rec[8] == 0 || entry[8] == 0)
+	entry = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)]);
+	rec = gm_LookupEntityRecordById(entry->f_5c);
+	if (rec == 0 || rec->health.c == 0 || entry->health.c == 0)
 		goto tail;
 	state = *(int*) (action + 0x70);
 	if (state == -2)
@@ -41,10 +42,10 @@ void __cdecl he_RunChildBirth(char* action)
 		if (state != 1)
 			return;
 		if (*(float*) (action + 0xac) >= 3.0) {
-			if (entry[2] == 6) {
-				rec_id = *(int*) (rec + 4); memset(msg, 0, sizeof(msg));
-				*(int*) (msg + 0xc) = *(int*) (entry + 4);
-				*(int*) (msg + 0x34) = *(int*) (entry + 4);
+			if (entry->entity_state.c == 6) {
+				rec_id = rec->entity_id.s32; memset(msg, 0, sizeof(msg));
+				*(int*) (msg + 0xc) = entry->entity_id.s32;
+				*(int*) (msg + 0x34) = entry->entity_id.s32;
 				*(int*) (msg + 0x18) = gm_GameTime;
 				*(int*) (msg + 0x1c) = gm_GameTimeHour;
 				*(int*) (msg + 0x38) = rec_id;
@@ -58,12 +59,12 @@ void __cdecl he_RunChildBirth(char* action)
 				cm_EnqueueStagedPacket(msg);
 			}
 			*(float*) (action + 0xac) = 0;
-			if (*(int*) (entry + 0x170) != 0)
-				v20 = *(int*) (*(int*) (entry + 0x170) + 1);
-			if (entry[9] == 0) {
-				cm_RequestAllocSpieler(8, *(int*) (entry + 4), *(int*) (rec + 4), 0, v20, 0, 0, 2);
+			if (entry->current_building.s32 != 0)
+				v20 = *(int*) (entry->current_building.s32 + 1);
+			if (entry->gender.c == 0) {
+				cm_RequestAllocSpieler(8, entry->entity_id.s32, rec->entity_id.s32, 0, v20, 0, 0, 2);
 			} else {
-				cm_RequestAllocSpieler(8, *(int*) (rec + 4), *(int*) (entry + 4), 0, v20, 0, 0, 2);
+				cm_RequestAllocSpieler(8, rec->entity_id.s32, entry->entity_id.s32, 0, v20, 0, 0, 2);
 			}
 			*(int*) (action + 0x70) = 0;
 			*(int*) (action + 0x52) += (gm_RandomMod(8) & 0xffff) + 1;
@@ -74,15 +75,15 @@ void __cdecl he_RunChildBirth(char* action)
 		return;
 	}
 	count = 0;
-	ids = (int*) (entry + 0x68);
+	ids = (int*) (((char *) entry) + 0x68);
 	for (i = 5; i > 0; i--, ids++) {
 		if (*ids != -1 && gm_LookupEntityRecordById(*ids) != 0)
 			count++;
 	}
 	if (count != 5) {
 		factor = (5.0f - (float) count) * 0.2f;
-		f = (float) (factor * factor);
-		threshold = (float) (f * *(float*) (action + 0xac));
+		f = (factor * factor);
+		threshold = (f * *(float*) (action + 0xac));
 		if ((1.0f - f) + gm_RandomFloat01() < threshold) {
 			*(int*) (action + 0x70) = 1;
 			*(int*) (action + 0x52) += 1;

@@ -2,6 +2,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -14,13 +15,13 @@ void __cdecl he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x00546f00 */
 void __cdecl he_InitTrainieren(char* u)
 {
-	char* h;
+	ENTITY_SLOT* h;
 	char* e;
 	char* q;
 
 	q = 0;
-	h = gm_LookupEntityRecordById(*(int*) (u + 0xb0));
-	if (h != 0 && (*(char**) (h + 0x17c) == 0 || **(char**) (h + 0x17c) != 0x16)) {
+	h = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (u + 0xb0));
+	if (h != 0 && (h->f_17c.p == 0 || *h->f_17c.p != 0x16)) {
 		e = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0x10));
 		if (e != 0) {
 			if (*(int*) (u + 0xb4) != -1) {
@@ -29,9 +30,9 @@ void __cdecl he_InitTrainieren(char* u)
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			*(pos14_7f4c00*) (u + 0x44) = gm_GameTime;
 			if (q != 0) {
-				he_AssignActionSlot(e, q, *(unsigned short*) h, u);
+				he_AssignActionSlot(e, q, h->entity_index.u16, u);
 			} else {
-				he_AssignActionSlot(e, 0, *(unsigned short*) h, u);
+				he_AssignActionSlot(e, 0, h->entity_index.u16, u);
 			}
 			*(pos14_7f4c00*) (u + 0x60) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0x1e, 0);

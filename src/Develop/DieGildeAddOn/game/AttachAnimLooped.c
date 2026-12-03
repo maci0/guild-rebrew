@@ -64,7 +64,7 @@ int __cdecl AttachAnimLooped(char** character, char** animation, int* kind)
         *(int*) &options = 0;
         options.queue = 1;
         options.layer = *kind == 1 ? 0x10 : 0;
-        options.mode = (unsigned char) *kind;
+        options.mode = *kind;
         options.reverse = 0;
         options.loop = 1;
         if (d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options) == 0) {

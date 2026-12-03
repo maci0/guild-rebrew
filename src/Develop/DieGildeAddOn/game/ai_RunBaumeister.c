@@ -46,7 +46,7 @@ int __cdecl ai_RunBaumeister(char* entity, char* a2, char* a3)
 		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
 		cm_SendLogAction(g_67eb38);
-		cm_RequestMoveCredits(-1, *(int*) (b + 2), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+		cm_RequestMoveCredits(-1, *(int*) (b + 2), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(g_67eb38);
 		if (*(int*) (a2 + 0x10) > 0 && *(int*) (a2 + 0x10) < 4) {

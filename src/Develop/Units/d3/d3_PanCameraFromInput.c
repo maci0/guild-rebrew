@@ -93,7 +93,7 @@ int __cdecl d3_PanCameraFromInput(void)
 	if (!(f < 4.0)) {
 		f = 4.0;
 	}
-	step = (float) (f * 5.0);
+	step = (f * 5.0);
 	pos = io_ActiveCursorX;
 	*(int*) ADDR_774750 = gm_GameTicks;
 	typ = io_ActiveCursorY;
@@ -250,7 +250,7 @@ done:
 	} else if (d2_VisitedBuilding != 0) {
 		f = f * 0.25;
 	}
-	step = (float) (*(float*) PAN_6A2570 * f
+	step = (*(float*) PAN_6A2570 * f
 	    * (d3_CameraHeightFraction * 1.5 + 0.6));
 	D3DXMatrixTranspose(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
 	d[0] = *(float*) ADDR_774744 * step * 1.1;
@@ -261,7 +261,7 @@ done:
 	q[2] = mat[10] * d3_UnitAxisVectors[2]
 	    + mat[6] * d3_UnitAxisVectors[1]
 	    + mat[2] * d3_UnitAxisVectors[0];
-	if (sqrt((double) (q[0] * q[0] + q[2] * q[2])) < 0.1f) {
+	if (sqrt((q[0] * q[0] + q[2] * q[2])) < 0.1f) {
 		v[1] = d[1];
 		v[2] = 0.0f;
 		q[0] = mat[0] * d[0] + mat[4] * v[1] + mat[8] * v[2];

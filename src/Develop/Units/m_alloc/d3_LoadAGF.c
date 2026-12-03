@@ -240,10 +240,10 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	/* Build the transformed point array, three floats per point. */
 	obj->anzahl_punkte = hdr.anzahl_poi;
 	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, (char*) 0x67afcc);
-	sb = (float) sin(*(double*) 0x662d08);
-	cb = (float) cos(*(double*) 0x662d08);
-	sa = (float) sin(*(double*) 0x662cc8);
-	ca = (float) cos(*(double*) 0x662cc8);
+	sb = sin(*(double*) 0x662d08);
+	cb = cos(*(double*) 0x662d08);
+	sa = sin(*(double*) 0x662cc8);
+	ca = cos(*(double*) 0x662cc8);
 	for (i = 0; i < obj->anzahl_punkte; i++) {
 		off = i * 0x18;
 		ay = *(float*) ((char*) hdr.poi + off + 4);

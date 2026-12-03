@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short __cdecl gm_RandomMod(int n);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl gm_GetKindRecord(int type, int* out);
@@ -8,7 +9,7 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int v);
 
 /* ADDRESS: GOLDTL 0x0057a890 */
 /* ADDRESS: GOLDDE 0x005606f0 */
-int __cdecl he_InflictAffliction(char* off, float chance, int kind, float* out)
+int __cdecl he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 {
 	int type;
 	int other;
@@ -22,7 +23,7 @@ int __cdecl he_InflictAffliction(char* off, float chance, int kind, float* out)
 	type = 0;
 	other = 0;
 	if (!(gm_RandomFloat01() >= chance)) {
-		flags = *(int*) (off + 0x2c);
+		flags = off->f_2c.s32;
 		if (kind == 2) {
 			if ((flags & 0xf0) == 0) {
 				type = 2;
@@ -64,7 +65,7 @@ int __cdecl he_InflictAffliction(char* off, float chance, int kind, float* out)
 		}
 		roll = gm_RandomMod(tmp[0]);
 		x = roll & 0xffff;
-		d = (int) ((float) x * *(float*) &tmp[1]);
+		d = ((float) x * *(float*) &tmp[1]);
 		if (x == 0) {
 			return type;
 		}
@@ -85,10 +86,10 @@ int __cdecl he_InflictAffliction(char* off, float chance, int kind, float* out)
 		} else if (type == 9) {
 			flags ^= ((x << 25) ^ flags) & 0x1e000000;
 		}
-		cm_BeginPacketFieldDelta(off, *(int*) (off + 4));
+		cm_BeginPacketFieldDelta((char *) off, off->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
 		cm_RequestChangeAttribute();
-		f = gm_ApplyEntityHealthDelta(*(unsigned short*) off, -d);
+		f = gm_ApplyEntityHealthDelta(off->entity_index.u16, -d);
 		if (out != 0) {
 			*out = f;
 		}

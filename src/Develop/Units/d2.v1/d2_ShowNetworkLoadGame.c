@@ -94,7 +94,6 @@ void __cdecl d2_DestroyForm(int);
 #define NETWORK_SAVE_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
 #define NETWORK_SAVE_CONTROL_X(id) (g_00f8f080[id].x)
 #define NETWORK_SAVE_CONTROL_Y(id) (g_00f8f080[id].y)
-#define main_LoopFlags (*(int*) 0x760638)
 #define d2_HoveredWindow (*(int*) 0xf8aad0)
 #define g_14ce8d8 (*(int*) 0x1467398)
 #define s_6acfdc ((char*) 0x62d82c)

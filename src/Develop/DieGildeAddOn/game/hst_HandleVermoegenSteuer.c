@@ -1,11 +1,12 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_EntityIdField[];
 
 
 void* __cdecl gm_GetGuildHall(int);
-void* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl atoi(char*);
 int __cdecl gm_IsSlotActivePerson(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -15,7 +16,7 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
 int __cdecl hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 {
 	void* city;
-	char* obj;
+	OBJECT_INSTANCE* obj;
 	float scale;
 	int i;
 
@@ -30,8 +31,8 @@ int __cdecl hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 	scale = (float) atoi(arg + 1) * 0.01f;
 	for (i = 0; i < 0x300; i++) {
 		if (gm_IsSlotActivePerson(i) != 0) {
-			cm_RequestTransferCurrencyNoKill(*(int*) (obj + 2), *(int*) (gm_EntityIdField + i * 0x21c), 0,
-			    (int) ((float) gm_CalcPersonWealth(*(unsigned short*) (gm_EntityIdField + i * 0x21c - 4)) * scale));
+			cm_RequestTransferCurrencyNoKill(obj->entity_id.s32, *(int*) (gm_EntityIdField + i * 0x21c), 0,
+			    ((float) gm_CalcPersonWealth(*(unsigned short*) (gm_EntityIdField + i * 0x21c - 4)) * scale));
 		}
 	}
 	return 1;

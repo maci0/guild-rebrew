@@ -50,6 +50,7 @@ typedef struct D2_WIN {
 #define d2_Controls g_00f8f080
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern char str_dollar_C[];
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -78,11 +79,6 @@ int __cdecl d2_RunDomizilSkillDialog(char*, int*);
 int __cdecl d2_ConfirmFireAlchemist(char*, int*);
 void __cdecl d3_EndCameraAndUiMode(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56b5d0: addresses read from its body (D18) */
-#define ADDR_6811B0 0x62b800
-#else
-#define ADDR_6811B0 0x6811b0
-#endif
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDE 0x0056b5d0 */
 void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
@@ -135,17 +131,17 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	io_FormatTextBuffer(buf, g_68b3f8, data + 0x30, data + 0x40);
 	item = d2_ShowTxt(0, 0, buf, ids[1]);
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = ((D2_WIN*)d2_Windows)[ids[1]].width;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
+	(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
 	d2_SetElementFont(item, 0x53);
 	io_FormatTextBuffer(buf, (char*) 0x403f, *(unsigned short*) (data + 0xa));
 	item = d2_ShowTxt(0x12c, 0x64, buf, ids[1]);
 	d2_SetElementFont(item, 0x53);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
+	(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
 	io_FormatTextBuffer(buf, (char*) 0x4040, ahm_CalcWorkshopOutputScore(e));
 	item = d2_ShowTxt(0x12c, 0x82, buf, ids[1]);
 	d2_SetElementFont(item, 0x53);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
+	(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
 	io_FormatTextBuffer(buf, "%s", g_14b58e8);
 	ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, g_14b5f04, ids[1]);
@@ -176,7 +172,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm(ids[0], 4);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText(str_dollar_C);
 		if (sel != 0) {
 			ids[9] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
@@ -201,7 +197,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 				return;
 			}
 			d2_SetForm(ids[0], 2);
-			io_AppendText((char*) (ADDR_6811B0));
+			io_AppendText(str_dollar_C);
 			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
 			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
 			ids[2] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
@@ -209,17 +205,17 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 			io_FormatTextBuffer(buf, g_68b3f8, data + 0x30, data + 0x40);
 			ids[9] = d2_ShowTxt(0, 0, buf, ids[1]);
 			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[ids[9]].width) = ((D2_WIN*)d2_Windows)[ids[1]].width;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[ids[9]].value_06c) = 1;
+			(*&((D2_CONTROL_TL*)d2_Controls)[ids[9]].value_06c) = 1;
 			d2_SetElementFont(ids[9], 0x53);
 			io_FormatTextBuffer(buf, (char*) 0x403f, *(unsigned short*) (data + 0xa));
 			item = d2_ShowTxt(0x12c, 0x64, buf, ids[1]);
 			d2_SetElementFont(item, 0x53);
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
+			(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
 			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
 			io_FormatTextBuffer(buf, (char*) 0x4040, ahm_CalcWorkshopOutputScore(e));
 			item = d2_ShowTxt(0x12c, 0x82, buf, ids[1]);
 			d2_SetElementFont(item, 0x53);
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
+			(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
 			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
 			io_FormatTextBuffer(buf, "%s", g_14b58e8);
 			ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, g_14b5f04, ids[1]);

@@ -55,5 +55,5 @@ found:
 		cur = (cur + 1) % 7;
 	}
 	*(unsigned char*) (p + 0x10 + idx * 8) = requestedShare;
-	*(unsigned char*) (p + 8) = (unsigned char) cur;
+	*(unsigned char*) (p + 8) = cur;
 }

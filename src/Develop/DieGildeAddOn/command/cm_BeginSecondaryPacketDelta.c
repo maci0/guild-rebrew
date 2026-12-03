@@ -13,7 +13,7 @@ void __cdecl cm_BeginSecondaryPacketDelta(int* p)
 	int v;
 
 	v = p[1];
-	*(char*) (cm_SecondaryPacketDelta + 4) = 0;
+	cm_SecondaryPacketDelta[4] = 0;
 	*(int*) cm_SecondaryPacketDelta = v;
 	memset(cm_SecondaryPacketDelta + 5, 0, 119);
 	*(int*) (cm_SecondaryPacketDelta + 0x80) = 0;

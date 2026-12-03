@@ -50,9 +50,9 @@ int __cdecl d3_UpdateSmokeParticles(struct track_417f00* tr, unsigned int t)
 			k->out[1] = f * k->dir[1];
 			k->out[2] = f * k->dir[2];
 			if (f < k->peak) {
-				k->level = (unsigned char) (k->gain * tr->scale * f);
+				k->level = (k->gain * tr->scale * f);
 			} else {
-				k->level = (unsigned char) ((1.0 - (f - k->peak) * k->decay) * tr->scale);
+				k->level = ((1.0 - (f - k->peak) * k->decay) * tr->scale);
 			}
 			k->active = 1;
 		} else {

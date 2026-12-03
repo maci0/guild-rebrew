@@ -60,14 +60,14 @@ void __cdecl cut_ResolveDuelShot(char* task)
 			n = cut_RandMod(0x1e) + 0xf;
 		}
 		if (gm_HasActiveSpecialObject(foe, 0x2b5) != 0) {
-			n = (int) ((float) n * g_662a6c);
+			n = ((float) n * g_662a6c);
 		}
 		if (foe == cut_DuelFighterB) {
 			g_772f58 = g_772f58 + n;
 		} else {
 			g_772f59 = g_772f59 + n;
 		}
-		d3_ScheduleActionTimer(foe, (int) (*(float*) (foe + 0x1c) * 0.01 * n), 0);
+		d3_ScheduleActionTimer(foe, (*(float*) (foe + 0x1c) * 0.01 * n), 0);
 	} else {
 		hit = 0;
 		n = 0;
@@ -91,8 +91,8 @@ void __cdecl cut_ResolveDuelShot(char* task)
 
 				y = *(float*) (foe + 0x1c) * 0.01 * n;
 				x = (float) *(int*) (foe + 0x24) - y;
-				*(int*) (foe + 0x24) = (int) x;
-				gm_ApplyEntityHealthDelta(*(unsigned short*) foe, (int) -y);
+				*(int*) (foe + 0x24) = x;
+				gm_ApplyEntityHealthDelta(*(unsigned short*) foe, -y);
 			}
 		} else {
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {

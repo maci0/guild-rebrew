@@ -13,7 +13,7 @@ int __cdecl cm_ExAllocObjektCmd(char* packet, char* response)
 	char* p;
 	int parentId;
 
-	if (*(int*) &nt_ClientSocket != -1) {
+	if (*&nt_ClientSocket != -1) {
 		*(int*) &g_699364 = *(int*) (packet + 0x35);
 	}
 	parentId = cm_ResolveSpecialEntityId(packet, *(int*) (packet + 0x10));

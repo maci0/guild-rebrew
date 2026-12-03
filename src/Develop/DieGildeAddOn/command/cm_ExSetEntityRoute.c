@@ -21,7 +21,7 @@ int __cdecl cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned
 		response[1] = 0;
 		*(int*) (response + 6) = 0;
 	}
-	p = (void*) gm_FindRecordById(*(int*) (command + 0x10));
+	p = gm_FindRecordById(*(int*) (command + 0x10));
 	if (p == 0)
 		return -1;
 	if (*(int*) ((char*) p + 0x29) != 0) {

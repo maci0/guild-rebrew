@@ -27,7 +27,7 @@ MISSION_RECORD* __cdecl gm_ResetMissionEntry(int a)
 
 	p = gm_FindMissionByEntityId(a);
 	if (p != 0) {
-		p->when = (*(pos14_7f4c00*)&gm_GameTime);
+		p->when = (*&gm_GameTime);
 		p->f18 = 0;
 		p->f1c = 0;
 		p->f20 = 0;

@@ -138,7 +138,7 @@ void __cdecl d2_RunTransportDialog(char* b)
 		if (!(d < 0.25)) {
 			d = 0.25;
 		}
-		slot->alpha = (float) d;
+		slot->alpha = d;
 		d2_SyncProduktionSlotGrid(b, grp);
 		d2_DrawProduktionSlotGrid(h, 1, 0, b, grp);
 		if (d2_DialogButtonAction == 2) {

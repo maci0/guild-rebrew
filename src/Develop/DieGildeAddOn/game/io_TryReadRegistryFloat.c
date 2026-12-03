@@ -11,7 +11,7 @@ int __cdecl io_TryReadRegistryFloat(void* key, const char* name, float* out)
 	char buf[0x80];
 
 	if (io_ReadRegistryString(key, name, buf)) {
-		f = (float) atof(buf);
+		f = atof(buf);
 		if (f != 0.0f || errno == 0) {
 			*out = f;
 			return 1;

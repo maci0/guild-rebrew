@@ -10,7 +10,7 @@ int __cdecl gm_BoostEntitySkill3(void *actor, void *request)
     char buf[0x100];
     int r;
 
-    if (*(char *)((char *)actor + 2) == 6) {
+    if (*((char *)actor + 2) == 6) {
         io_FormatTextBuffer(buf, 0x9d);
     } else {
         r = gm_LookupEntityRecordById(*(int *)((char *)request + 4));

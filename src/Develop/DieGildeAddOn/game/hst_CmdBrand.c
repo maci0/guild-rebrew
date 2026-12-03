@@ -26,7 +26,7 @@ int __cdecl hst_CmdBrand(void)
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 1;
 	*(int*) (m + 0x9c) = 1000;
-	*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 	*(short*) (m + 0x2c) = 7;
 	cm_SendCopyEntityData(m);
 	return 1;

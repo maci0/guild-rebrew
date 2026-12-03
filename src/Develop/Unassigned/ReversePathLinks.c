@@ -25,11 +25,11 @@ void __cdecl ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 	}
 	grid->table[startIndex].prev = 0xffff;
 	v = startIndex;
-	tail = (int) startIndex;
+	tail = startIndex;
 	while (v != 0xffff) {
 		n = grid->table[v].next;
 		if (n != 0xffff) {
-			tail = (int) n;
+			tail = n;
 			grid->table[n].prev = v;
 			n = grid->table[v].next;
 		}
@@ -37,6 +37,6 @@ void __cdecl ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 	}
 	while (tail != 0xffff) {
 		grid->table[tail].next = grid->table[tail].prev;
-		tail = (int) grid->table[tail].prev;
+		tail = grid->table[tail].prev;
 	}
 }

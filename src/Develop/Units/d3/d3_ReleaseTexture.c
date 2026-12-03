@@ -20,7 +20,7 @@ void __cdecl d3_ReleaseTexture(int obj)
 	if (o == 0 || *(int*) (o + 0x40) <= 0) {
 		return;
 	}
-	if (*(int*) (o + 0x5c) > 0 && *(char*) (o + 0x5d) == 0) {
+	if (*(int*) (o + 0x5c) > 0 && o[0x5d] == 0) {
 		p = d3_TextureBank;
 		for (i = 0; i < d3_TextureBankCount; i++, p += 0x70) {
 			if (*(int*) (p + 0x40) > 0 && *(int*) (p + 0x48) == *(int*) (o + 0x48) &&
@@ -33,19 +33,19 @@ void __cdecl d3_ReleaseTexture(int obj)
 	if (*(int*) (o + 0x40) > 0) {
 		return;
 	}
-	if (*(char*) (o + 0x54) & 2) {
+	if (o[0x54] & 2) {
 		*(int*) (o + 0x50) = 0;
 	} else {
-		idx = (int) (o - d3_TextureBank) / 0x70;
+		idx = (o - d3_TextureBank) / 0x70;
 		p = d3_TextureBank;
 		for (i = 0; i < d3_TextureBankCount; i++, p += 0x70) {
-			if (*(int*) (p + 0x40) > 0 && (*(char*) (p + 0x54) & 2) &&
+			if (*(int*) (p + 0x40) > 0 && (p[0x54] & 2) &&
 			    *(int*) (p + 0x44) == idx) {
-				*(char*) (p + 0x54) = *(char*) (p + 0x54) & 0xfd;
+				p[0x54] = p[0x54] & 0xfd;
 				*(int*) (p + 0x44) = *(int*) (o + 0x44);
-				nidx = (int) (p - d3_TextureBank) / 0x70;
+				nidx = (p - d3_TextureBank) / 0x70;
 				for (j = i + 1, p += 0x70; j < d3_TextureBankCount; j++, p += 0x70) {
-					if (*(int*) (p + 0x40) > 0 && (*(char*) (p + 0x54) & 2) &&
+					if (*(int*) (p + 0x40) > 0 && (p[0x54] & 2) &&
 					    *(int*) (p + 0x44) == idx) {
 						*(int*) (p + 0x44) = nidx;
 					}

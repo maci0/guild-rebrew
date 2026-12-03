@@ -1,18 +1,22 @@
 int __cdecl d2_CreateOverlaySprite(int, int, int, int, int, int, int);
 void __cdecl main_RunFrameLoop(int, int);
 
+extern int cut_EventLoopFlags;
+extern int cut_SkipMode;
+extern short g_00fb9070;
+extern short g_00fb9072;
 /* ADDRESS: GOLD 0x004e3060 */
 void __cdecl fcn_004e3060(void)
 {
 	int r;
 
-	if (*(int *)0x6f0d8c != 0)
+	if (cut_SkipMode != 0)
 		return;
-	r = d2_CreateOverlaySprite(0, 0, *(short *)0xfb9072, *(short *)0xfb9070, 0x5fea18, 0x5a, 1);
+	r = d2_CreateOverlaySprite(0, 0, g_00fb9072, g_00fb9070, 0x5fea18, 0x5a, 1);
 	*(int *)0x6f0da0 = r;
 	if ((*(unsigned char *)r & 4) == 0) {
 		do {
-			main_RunFrameLoop(0, *(int *)0x60d340 | 0x80);
+			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
 		} while ((*(unsigned char *)*(int *)0x6f0da0 & 4) == 0);
 	}
 }

@@ -11,7 +11,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDDE 0x0053ab20 */
 void __cdecl he_StartSimUnfall(char* e)
 {
-	*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 	*(short*) (e + 0x56) = 10;
 	*(int*) (e + 0x58) = 0;
 	*(int*) (e + 0x5c) = 0;

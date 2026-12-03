@@ -51,11 +51,11 @@ do_apply:
 	effectDelta = ((gm_HasActiveSpecialObject(actorRec, 0x2c5) != 0) + 1) * -0x28;
 	cm_RequestCopyEntityData(*(unsigned int*) ((char*) firstTarget + 4), *(unsigned int*) ((char*) secondTarget + 4), effectDelta, 1);
 	cm_RequestCopyEntityData(*(unsigned int*) ((char*) secondTarget + 4), *(unsigned int*) ((char*) firstTarget + 4), effectDelta, 1);
-	if (*(char*) ((char*) firstTarget + 2) == 6 || *(char*) ((char*) firstTarget + 2) == 7) {
+	if (*((char*) firstTarget + 2) == 6 || *((char*) firstTarget + 2) == 7) {
 		io_FormatTextBuffer(name, 0xfea, *secondTarget);
 		he_PostEntityMessage(*(unsigned int*) ((char*) firstTarget + 4), -1, name, 1, 0x5fb, 0);
 	}
-	if (*(char*) ((char*) secondTarget + 2) == 6 || *(char*) ((char*) secondTarget + 2) == 7) {
+	if (*((char*) secondTarget + 2) == 6 || *((char*) secondTarget + 2) == 7) {
 		io_FormatTextBuffer(name, 0xfeb, *firstTarget, *firstTarget);
 		he_PostEntityMessage(*(unsigned int*) ((char*) secondTarget + 4), -1, name, 1, 0x5fb, 0);
 	}

@@ -47,25 +47,22 @@ int __cdecl d2_GetControlValue(int id);
 int __cdecl main_RunFrameLoop(void* fn, int id);
 void __cdecl d2_DestroyForm(char* dlg);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern double g_6629c8;
+extern char gm_CityDisplayNames[];
+extern int gm_GameTime;
 #if defined(REBREW_GOLD)
-#define ADDR_7F4C00 0x770ae0
-#define ADDR_868080 0x7e3f60
 #define STATS_FORM ((char*) 0x62d440)
 #define STATS_VALUE_05C (*(int*) (d2_Controls + n * 0x2ec + 0x4c))
 #define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))
 #define STATS_WINDOW_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define STATS_POSITIVE_VALUE gfx.f[1]
-#define dbl_1_0 (*(double*) 0x5eb8a8)
+#define dbl_1_0 g_6629c8
 #define g_662cc0 (*(double*) 0x5ebaf8)
 #define g_662c38 (*(double*) 0x5eba38)
 #define d2_EqualizeWindowButtonWidths ((void (__cdecl *)(int, int, char*, int)) 0x473640)
 #define d2_CreateGuiWindow ((int (__cdecl *)(int, int)) 0x475ca0)
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
-#define ADDR_7F4C00 0x79cca0
-#define ADDR_868080 0x810120
 #else
-#define ADDR_7F4C00 0x7f4c00
-#define ADDR_868080 0x868080
 #endif
 #if !defined(REBREW_GOLD)
 #define STATS_FORM "panel\\statistik_stadt"
@@ -119,25 +116,25 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + ADDR_868080, ADDR_7F4C00);
+	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + (int) gm_CityDisplayNames, (int) &gm_GameTime);
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);
-	n = (int) ((gfx.f[9] + dbl_1_0) * g_662cc0);
+	n = ((gfx.f[9] + dbl_1_0) * g_662cc0);
 	if (n > 4) {
 		n = 4;
 	}
 	io_AppendText((char*) (0x1f15), n + 0x1f16);
-	n = (int) (gfx.f[2] * 5.0f);
+	n = (gfx.f[2] * 5.0f);
 	if (n > 4) {
 		n = 4;
 	}
 	io_AppendText((char*) (0x1f1b), n + 0x1f1c);
 	io_AppendText((char*) (0x1f21), (int) (gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
-	n = (int) ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * g_662c38);
+	n = ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * g_662c38);
 	io_AppendText((char*) (0x1f22), n);
 	d2_SetForm(dlg, 3);
-	d2_DrawCityHistoryCharts((unsigned short) g_775340, gfx, d2_CurrentWindowId);
+	d2_DrawCityHistoryCharts(g_775340, gfx, d2_CurrentWindowId);
 	d2_SetForm(dlg, 4);
 	cp = (char*) &colors[1];
 	row = 0;

@@ -195,16 +195,16 @@ label_5be43c:
     io_AppendText((char*) (0x103),*(int *)&v4[7] + 0x107,0x3200);
     if ((*(int *)0x100f1dc) != -1) {
       if (!((*(int *)0x67d370) != v29)) {
-        v15 = (unsigned int)*(unsigned char *)&v4[0xe];
+        v15 = *(unsigned char *)&v4[0xe];
         if (v3)
           v15 += *(int *)(v3 + 0xb0);
-        v8 = (unsigned int)*(unsigned char *)((int)v4 + 0x1d);
+        v8 = *(unsigned char *)((int)v4 + 0x1d);
         if (v6)
           v8 += *(int *)(v6 + 0xb4);
         v9 = d2_RunRoomSlotDialog(v4,v2,v15,v8);
         gm_SumQueryEntryValues(*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4e18),gm_ActiveTownIndex);
         if (v9 != 1) { // branch-flip
-          if ((v9 == 2) && (v11 = gm_ActiveTownIndex, v15 = (unsigned int)gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,8000,v11))) {
+          if ((v9 == 2) && (v11 = gm_ActiveTownIndex, v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,8000,v11))) {
             v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,8000);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
@@ -288,7 +288,7 @@ label_5be970:
         }
       } else { // branch-flip
         if ((((*(int *)0x67d370) == v28) && (0 <= (*(signed char *)0x7747b0))) && (v11 = gm_ActiveTownIndex,
-             v15 = (unsigned int)gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,0x3200,v11))) {
+             v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,0x3200,v11))) {
           io_FormatTextBuffer(v26,0x113,0x3200);
           v13 = d2_ShowModalMessageBox(v26,0x101);
           if (v13) {
@@ -331,10 +331,10 @@ label_5be970:
       }
     }
     if (*v4 != 0x116) { // branch-flip
-      v8 = (unsigned int)*(unsigned char *)(v18 + 0x240);
+      v8 = *(unsigned char *)(v18 + 0x240);
       if (v3)
         v8 -= *(int *)(v3 + 0xb0);
-      v15 = (unsigned int)*(unsigned char *)(v18 + 0x241);
+      v15 = *(unsigned char *)(v18 + 0x241);
       if (v6)
         v15 -= *(int *)(v6 + 0xb4);
       if (((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe]) && ((int)v15 <= (int)(unsigned int)*(unsigned char *)((int)v4 + 0x1d))) {
@@ -347,7 +347,7 @@ label_5bea02:
     }
     else {
       v15 = 0;
-      v8 = (unsigned int)*(unsigned char *)(v18 + 0x242);
+      v8 = *(unsigned char *)(v18 + 0x242);
       if (v3)
         v8 -= *(int *)(v3 + 0xb0);
       if ((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe]) goto label_5bea02;

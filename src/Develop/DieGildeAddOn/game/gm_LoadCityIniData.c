@@ -34,7 +34,7 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 	p = (unsigned char*) (((int) &gm_TownTable) + idx * 0x2f4);
 	sprintf(datei, "%s%s/%s.ini", "\\project\\gfx\\", "gamedata/cities", name);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Stadtname", "Unknown", buf, 0x100, datei);
-	strcpy((char*) p, buf);
+	strcpy(p, buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "KartenPosition", "", buf, 0x100, datei);
 	io_ParseCsvIntList(buf, (int*) (p + 0x40), 2);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Glaube", "0", buf, 0x100, datei);
@@ -44,7 +44,7 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 	GetPrivateProfileStringA("A - ALLGEMEIN", "HistorieEnde", "1400", buf, 0x100, datei);
 	*(int*) (p + 0x50) = atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Waehrung", "ob_GOLDGULDEN", buf, 0x100, datei);
-	*(unsigned short*) (p + 0x54) = (unsigned short) gm_FindObjektPrototypeByName((char*) (buf + 3));
+	*(unsigned short*) (p + 0x54) = gm_FindObjektPrototypeByName((buf + 3));
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Land", "0", buf, 0x100, datei);
 	p[0x60] = (unsigned char) atoi(buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Sprache", "0", buf, 0x100, datei);
@@ -111,11 +111,11 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 				tok++;
 			}
 			if (k == 0) {
-				q[-1] = (unsigned char) gm_FindGebaeudePrototypeByName((char*) (tok + 3));
+				q[-1] = (unsigned char) gm_FindGebaeudePrototypeByName((tok + 3));
 			} else if (k == 1) {
 				q[0] = (unsigned char) atoi(tok);
 			} else {
-				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = (unsigned short) gm_FindObjektPrototypeByName((char*) (tok + 3));
+				*(unsigned short*) (p + 0x142 + i * 0x12 + k * 2) = gm_FindObjektPrototypeByName((tok + 3));
 			}
 			tok = strtok(0, ",");
 			k++;
@@ -143,11 +143,11 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 			if (k >= 0x10) {
 				break;
 			}
-			while (*(int*) &g_6b25b0 > 1 ? _isctype(*tok, 8)
-			    : (*(unsigned char*) (*(unsigned char**) (int) &g_6b23a4 + *tok * 2) & 8)) {
+			while (*&g_6b25b0 > 1 ? _isctype(*tok, 8)
+			    : (*(*(unsigned char**) (int) &g_6b23a4 + *tok * 2) & 8)) {
 				tok++;
 			}
-			((unsigned short*) (p + 0x2ac))[k] = (unsigned short) gm_FindObjektPrototypeByName((char*) (tok + 3));
+			((unsigned short*) (p + 0x2ac))[k] = gm_FindObjektPrototypeByName((tok + 3));
 			tok = strtok(0, sep);
 			k++;
 		}
@@ -162,11 +162,11 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 			if (k >= 0x10) {
 				break;
 			}
-			while (*(int*) &g_6b25b0 > 1 ? _isctype(*tok, 8)
-			    : (*(unsigned char*) (*(unsigned char**) (int) &g_6b23a4 + *tok * 2) & 8)) {
+			while (*&g_6b25b0 > 1 ? _isctype(*tok, 8)
+			    : (*(*(unsigned char**) (int) &g_6b23a4 + *tok * 2) & 8)) {
 				tok++;
 			}
-			((unsigned short*) (p + 0x2cc))[k] = (unsigned short) gm_FindObjektPrototypeByName((char*) (tok + 3));
+			((unsigned short*) (p + 0x2cc))[k] = gm_FindObjektPrototypeByName((tok + 3));
 			tok = strtok(0, sep);
 			k++;
 		}

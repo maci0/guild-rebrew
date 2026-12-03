@@ -56,8 +56,8 @@ int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *o
 	AM_METHOD *pl;
 	int r;
 
-	out1 = (Pos *)out1_p;
-	out2 = (Pos *)out2_p;
+	out1 = out1_p;
+	out2 = out2_p;
 
 	best1 = -1e30f;
 	best2 = -1e30f;

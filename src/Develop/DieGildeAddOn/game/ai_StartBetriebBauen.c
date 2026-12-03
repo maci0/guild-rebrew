@@ -1,5 +1,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma optimize("y", off)
 
 extern float g_66414c;
@@ -13,10 +15,10 @@ int __cdecl gm_MapEntityStatRange(int);
 int __cdecl gm_MapZunftToBuildingCategory(int);
 int __cdecl gm_CalculateGebaeudeValue(unsigned char *, int);
 int __cdecl gm_CalcBuildingCost(short *, int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl he_fn_Handlung(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x00498670 */
 /* ADDRESS: GOLDDE 0x004870e0 */
@@ -47,8 +49,8 @@ int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *o
 	ones = 0;
 	slot = 0;
 	idx = 0;
-	cap = (*(char *) ((char *) ent + 2) == 5) + 2;
-	if (*(char *) ((char *) ent + 2) == 3) {
+	cap = (*((char *) ent + 2) == 5) + 2;
+	if (*((char *) ent + 2) == 3) {
 		return 0;
 	}
 	if (target_action != 0) {
@@ -62,7 +64,7 @@ int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *o
 		return 0;
 	}
 	v = gm_GetSeasonTreasury(ent, gm_ActiveTownIndex);
-	ratio = (int) ((float) v * 0.660000026f);
+	ratio = ((float) v * 0.660000026f);
 	o1.kind = 0;
 	o1.f1 = 0;
 	o1.f2 = 0;
@@ -162,7 +164,7 @@ int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *o
 					t = t / 2 + t % 2;
 					if (type < t && v != 7) {
 						tmp = gm_GetTypeProductValue(*p + 1);
-						tmp = (int) ((float) tmp * 0.3f);
+						tmp = ((float) tmp * 0.3f);
 						if (tmp <= ratio) {
 							out1->kind = 5;
 							out1->f1 = *p + 1;
@@ -238,7 +240,7 @@ use_slot:
 	{
 		int limit;
 		int type2;
-		int e;
+		HE_ACTION_RECORD* e;
 
 		v = gm_MapEntityStatRange(*(unsigned char *) ((char *) ent + 0x164));
 		t = gm_MapZunftToBuildingCategory(v);
@@ -254,8 +256,8 @@ use_slot:
 			if ((int) ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(int) *p].level <= limit && (p[0x5a] & 2) != 0) {
 				e = he_StartHandlungSearch(1, 0, 0x1b);
 				while (e != 0) {
-					if (*(int *) (e + 0xac) == *(int *) (p + 1)) {
-						type = *(int *) (e + 0xb0);
+					if (e->f_ac.s32 == *(int *) (p + 1)) {
+						type = e->f_b0;
 						cap = type;
 						if (ratio < type) {
 							v = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
@@ -272,7 +274,7 @@ use_slot:
 						c1.f1 = *(int *) (p + 1);
 						c1.f2 = 1;
 						c2.kind = 8;
-						c2.f1 = *(int *) (e + 4);
+						c2.f1 = e->serial;
 						break;
 					}
 					e = he_fn_Handlung();

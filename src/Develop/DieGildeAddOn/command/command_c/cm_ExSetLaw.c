@@ -16,7 +16,7 @@ int __cdecl cm_ExSetLaw(int cmd, char* result)
 	found = gm_ApplyLawChange((char*) cmd + 0x10);
 	if (result != (char*) 0x0) {
 		result[1] = '\0';
-		*result = (char) ((found == 0) + 1);
+		*result = ((found == 0) + 1);
 		*(int*) (result + 6) = 0;
 	}
 	return 0;

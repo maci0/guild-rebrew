@@ -141,7 +141,7 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 					if (version >= 0x3a6c00ad) {
 						bio_rd_array_quick(stream, desc.listA, &desc.listD);
 					}
-					desc.recs = (FLOOR_WATER_REC*) m_alloc(desc.count * 0x158, "d3_int_io:FloorWaterRegions");
+					desc.recs = m_alloc(desc.count * 0x158, "d3_int_io:FloorWaterRegions");
 					saved = 0;
 
 					while (saved < desc.count) {
@@ -155,7 +155,7 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 						if (recName[0] != 0) {
 							memset(&bits, 0, sizeof(bits));
 							bits.a = 0x7f;
-							last = d3_LoadOrReuseTexture(recName, bits, (unsigned char) (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
+							last = d3_LoadOrReuseTexture(recName, bits, (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
 							if (last != 0) {
 								d3_LoadTextureSurfaceTl(last);
 							}

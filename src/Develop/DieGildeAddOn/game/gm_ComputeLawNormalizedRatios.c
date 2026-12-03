@@ -10,7 +10,7 @@ void __cdecl gm_ComputeLawNormalizedRatios(float* out)
 
 	for (i = 9; i <= 15; i++) {
 		gm_GetLawEntry(i, buf);
-		lo = (float) buf[1];
+		lo = buf[1];
 		out[i] = (buf[6] - lo) / (buf[2] - lo);
 	}
 }

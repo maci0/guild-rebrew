@@ -51,11 +51,11 @@ char __cdecl d3_DisposeSceneContext(int idx)
 			if (((Slot*)g_1043340)[idx].used != 0) {
 				prev = d3_CurrentContextIndex;
 				d3_SelectSceneContext(idx, 1);
-				while (((void*)d3_ObjectListHead) != &(*(char*)d3_SceneObjectSentinel)) {
-					d3_DisposeObject(((void*)d3_ObjectListHead));
+				while (((void*)d3_ObjectListHead) != &(*d3_SceneObjectSentinel)) {
+					d3_DisposeObject((d3_ObjectListHead));
 				}
-				while (((void*)d3_SceneRenderListHead) != &(*(char*)g_1040640)) {
-					d3_FreeMeshObject(((void*)d3_SceneRenderListHead));
+				while (((void*)d3_SceneRenderListHead) != &(*g_1040640)) {
+					d3_FreeMeshObject((d3_SceneRenderListHead));
 				}
 				if (d3_CurrentFloor != 0) {
 					d3_ReleaseRenderDeviceContext(d3_CurrentFloor);

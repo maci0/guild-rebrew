@@ -28,11 +28,11 @@ unsigned int __cdecl ls_LoadStatsAndCrimeGrid(unsigned int stream)
 	value = 0;
 	if (!ls_ReadVfsDataChecked((void*) &gm_CityStatsBuffer, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &g_99f5e4, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&g_99f5e4, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &g_99f5e8, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&g_99f5e8, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &g_99f5ec, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&g_99f5ec, 4, 1, (void*) stream))
 		return 0;
 	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0x4), 4, 1, (void*) stream))
 		return 0;
@@ -44,9 +44,9 @@ unsigned int __cdecl ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		return 0;
 	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0x14), 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &g_99f604, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&g_99f604, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &g_99ec14, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&g_99ec14, 4, 1, (void*) stream))
 		return 0;
 	if (!ls_ReadVfsDataChecked((void*) &gm_LastCityPopTime, 4, 1, (void*) stream))
 		return 0;
@@ -56,11 +56,11 @@ unsigned int __cdecl ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		return 0;
 	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_LastCityPopTime + 0xa), 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &gm_CityPopulation, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&gm_CityPopulation, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &gm_TargetCityPopulation, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&gm_TargetCityPopulation, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) &gm_DisasterState, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&gm_DisasterState, 4, 1, (void*) stream))
 		return 0;
 	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_DisasterState + 0x4), 4, 1, (void*) stream))
 		return 0;

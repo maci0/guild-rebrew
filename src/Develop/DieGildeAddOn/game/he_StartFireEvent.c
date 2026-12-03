@@ -47,7 +47,7 @@ void __cdecl he_StartFireEvent(char* u)
 		e = list[i];
 		d3_TransformPoint(*(char**) (e + 0x61), *(char**) (e + 0x61) + 0x4c, sourcePos);
 		d3_TransformPoint(*(char**) (pick + 0x61), *(char**) (pick + 0x61) + 0x4c, targetPos);
-		if (e != pick && CompareVector3WithinTolerance(sourcePos, targetPos, (float) *(int*) (u + 0xf0)) != 0) {
+		if (e != pick && CompareVector3WithinTolerance(sourcePos, targetPos, *(int*) (u + 0xf0)) != 0) {
 			((int*) (u + 0xac))[m++] = *(int*) (e + 1);
 		}
 	}

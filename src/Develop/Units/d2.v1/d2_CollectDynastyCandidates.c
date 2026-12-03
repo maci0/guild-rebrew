@@ -1,4 +1,5 @@
 #include <string.h>
+extern unsigned char g_entity_base[];
 
 /* One 0x21c-byte record of the 0x7f4ca0 entity table. Only the fields this
  * body reads are named; the rest stays padding. */
@@ -45,11 +46,6 @@ Node* __cdecl he_StartHandlungSearch(int, int, int);
 
 extern unsigned char g_slot_table[2];
 
-#if defined(REBREW_GOLDDE)
-#define DYNASTY_ENTITY_END 0x802140
-#else
-#define DYNASTY_ENTITY_END 0x85a0a0
-#endif
 
 /* ADDRESS: GOLDTL 0x005cb440 */
 /* ADDRESS: GOLDDE 0x005aced0 */
@@ -63,7 +59,7 @@ int __cdecl d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, i
 
 	n = 0;
 	if (capacity == 0) {
-		for (e = (Ent*) g_slot_table; (int) e < DYNASTY_ENTITY_END;
+		for (e = (Ent*) g_slot_table; (int) e < (int) g_entity_base;
 		     e = (Ent*) ((char*) e + 0x21c)) {
 			if (e == subject) {
 				continue;
@@ -100,7 +96,7 @@ matched1:
 	memset(rows, 0, capacity * 0x38);
 	o = rows;
 	e = (Ent*) g_slot_table;
-	while ((int) e < DYNASTY_ENTITY_END && (unsigned int) n < (unsigned int) capacity) {
+	while ((int) e < (int) g_entity_base && (unsigned int) n < (unsigned int) capacity) {
 		if (e == subject) {
 			goto next;
 		}

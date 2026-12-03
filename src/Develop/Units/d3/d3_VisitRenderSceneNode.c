@@ -98,7 +98,7 @@ char __cdecl d3_VisitRenderSceneNode(char* e, void* parent)
 			for (i = 0; i < *(int*) (detail + 0x1e4); detail = *(char**) (o + 0x318), i++) {
 				mat = (*(unsigned char***) (o + 0x31c))[*(int*) (detail + 0x1e4) + i];
 				if (mesh != *(D3MeshObject**) (detail + 0x268) && (mat[0x58] < 0xff || (mat[0x5a] & 1))) {
-					node = (AlphaRenderNode*) m_PoolAlloc(&g_6b8064, 0x2c, 0x10);
+					node = m_PoolAlloc(&g_6b8064, 0x2c, 0x10);
 					node->e = e;
 					node->world = *(char**) (e + 0x1ec) + 0x15fc;
 					node->mesh = mesh;
@@ -114,15 +114,15 @@ char __cdecl d3_VisitRenderSceneNode(char* e, void* parent)
 						prev = node;
 					} else {
 						node->next = (AlphaRenderNode*) g_6b8068;
-						g_6b8068 = (void*) node;
+						g_6b8068 = node;
 					}
 				} else {
 					if (!set) {
 						d3_SelectActiveObjectLights(f, g, o + 0x280, (SceneMatrix*) g_1040cc0, (SceneMatrix*) g_1040c80);
-						((SetTransformFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetTransform)((D3D_DEVICE_VIEW*)g_6b5de0, 0x100, *(char**) (e + 0x1ec) + 0x15fc);
+						((SetTransformFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetTransform)(g_6b5de0, 0x100, *(char**) (e + 0x1ec) + 0x15fc);
 						set = 1;
 					}
-					((SetTextureFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_cc[10])((D3D_DEVICE_VIEW*)g_6b5de0, 0, *(int*) (mat + 0x50));
+					((SetTextureFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_cc[10])(g_6b5de0, 0, *(int*) (mat + 0x50));
 					d3_SetRenderMaterialState(mat[0x58], ((mat[0x54] & 1) << 1) | (mat[0x5a] & 1), *(int*) (mat + 0x6c), (mat[0x5a] >> 1) & 1, (mat[0x54] >> 3) & 1);
 					mesh->vtbl->DrawSubset(mesh, i);
 				}

@@ -13,7 +13,7 @@ int __cdecl hst_HandleKillPlayer(char* record, int index)
 	if (record != 0 && index < 8) {
 		p = gm_LookupEntityRecordById(*(int*) (record + index * 8 + 4));
 		if (p != 0) {
-			gm_ApplyEntityHealthDelta(*(short*) p, (int) -(gm_GetEntityHealth(p) + 1.0f));
+			gm_ApplyEntityHealthDelta(*(short*) p, -(gm_GetEntityHealth(p) + 1.0f));
 			return 1;
 		}
 	}

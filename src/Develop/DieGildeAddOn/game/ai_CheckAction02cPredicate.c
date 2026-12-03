@@ -1,6 +1,7 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x004a9080 */
 /* ADDRESS: GOLDTL 0x004a91a0 */
@@ -13,7 +14,7 @@ int __cdecl ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int un
 	int i;
 	int count;
 	int threshold;
-	char* p;
+	ENTITY_SLOT* p;
 
 	threshold = gm_RandomMod(4) + 2;
 	if (e[0x166] == 0xd) {
@@ -28,9 +29,9 @@ int __cdecl ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int un
 	do {
 		if (d[i] >= threshold) {
 			p = gm_LookupEntityRecordById(ids[i]);
-			if (p && p[2] != 0xf && p[8] && p[0x166] != 0xd && p[0x166] != 0x1b && p[0x166] != 0xf && p[0x166] != 0x15) {
+			if (p && p->entity_state.c != 0xf && p->health.c && p->f_166.c != 0xd && p->f_166.c != 0x1b && p->f_166.c != 0xf && p->f_166.c != 0x15) {
 				out[0] = 7;
-				*(int*) (out + 4) = *(int*) (p + 4);
+				*(int*) (out + 4) = p->entity_id.s32;
 				return 1;
 			}
 		}

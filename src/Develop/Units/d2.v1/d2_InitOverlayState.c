@@ -26,12 +26,13 @@ typedef struct Tag {
 // SIZE 0xc
 
 #include "Develop/client_types.h"
+extern short d2_CursorStateId;
 
 #if defined(REBREW_GOLD)
 int __cdecl gfx_CreateSurface(int* descriptor, int flags);
 
 #define OVERLAY_BANK (*(void**) 0x6ed9cc)
-#define OVERLAY_CURSOR_STATE (*(short*) 0x6ed9d0)
+#define OVERLAY_CURSOR_STATE d2_CursorStateId
 #define OVERLAY_CURSOR_SURFACE (*(void**) 0xf8aadc)
 #define OVERLAY_SLOTS ((TexSlot*) 0xf8aaa0)
 #define OVERLAY_LARGE_SLOT (*(TexSlot*) 0xf8aa90)

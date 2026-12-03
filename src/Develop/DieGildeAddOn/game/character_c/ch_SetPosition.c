@@ -80,7 +80,7 @@ void __cdecl ch_SetPosition(char* obj, float* pos, int flag)
 	}
 #endif
 	ch_PlaceOnGround(obj, 0);
-	if (*(int*) ((char*) obj + 0x124) != 0) {
+	if (*(int*) (obj + 0x124) != 0) {
 		ch_UpdateAttachedModelPosition(obj, 0);
 #ifdef REBREW_GOLD
 		if (flag != 0) {
@@ -88,7 +88,7 @@ void __cdecl ch_SetPosition(char* obj, float* pos, int flag)
 		}
 #endif
 	}
-	if (*(int*) ((char*) obj + 0x22c) != 0) {
+	if (*(int*) (obj + 0x22c) != 0) {
 		ch_Updatelowpoly(obj);
 	}
 }

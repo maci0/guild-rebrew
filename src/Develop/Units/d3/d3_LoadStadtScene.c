@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include "Develop/Units/d3/client_scene_loader.h"
+void __cdecl d3_InitBuildingSceneAnimRates(char* o);
+extern int d3_ActiveScene;
 void __cdecl d3_VisitSceneNodes(int obj, int a, int b, int cb);
 
 /* ADDRESS: GOLD 0x0050d6d0 */
@@ -10,6 +12,6 @@ char __cdecl d3_LoadStadtScene(int name)
 	sprintf(buf, (char *)0x622ed4, name);
 	if (d3_LoadSceneStream(buf, 0, 0) == 0)
 		return 0;
-	d3_VisitSceneNodes(*(int *)0x5fb5b0, 0, 6, 0x50d730);
+	d3_VisitSceneNodes(d3_ActiveScene, 0, 6, (int) d3_InitBuildingSceneAnimRates);
 	return 1;
 }

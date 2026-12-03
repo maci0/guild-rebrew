@@ -127,7 +127,7 @@ match:
 			hit = 1;
 		}
 		if (*(char*) g_699396 != -1) {
-			if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) p])) != *(char*) g_699396) {
+			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) p])) != *(char*) g_699396) {
 				goto fail;
 			}
 			hit = 1;

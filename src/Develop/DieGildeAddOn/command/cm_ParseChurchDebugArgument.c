@@ -102,20 +102,20 @@ int __cdecl cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 			cnt++;
 		}
 	}
-	k = (int) ((float) cnt * per * 0.01f);
+	k = ((float) cnt * per * 0.01f);
 	if (k == 0) {
 		return 1;
 	}
 	num = MAX(MIN(num, k / 3), 1);
 	memset(m, 0, sizeof(m));
-	m[4] = (char) 0x81;
+	m[4] = 0x81;
 	*(int*) (m + 8) = *(int*) (gm_CityEntity + 4);
 	*(int*) (m + 0x60) = faith;
 	*(int*) (m + 0xc) = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = k;
 	*(int*) (m + 0x5c) = num;
-	*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 	*(short*) (m + 0x2c) = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);

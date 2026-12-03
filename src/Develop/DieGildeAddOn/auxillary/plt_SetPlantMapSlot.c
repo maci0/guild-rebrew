@@ -28,7 +28,7 @@ char* __cdecl plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, i
 	int i;
 
 	info = plt_FindPlantInfo(id);
-	table = (PLANT_SLOT*) tab;
+	table = tab;
 	if (table == 0) {
 		return 0;
 	}
@@ -58,27 +58,27 @@ available:
 	}
 selected:
 	slot = &table[i];
-	slot->id = (unsigned short) id;
+	slot->id = id;
 	if (mode == 0) {
 		slot->owner = -1;
 		if (id != 0) {
 			slot->state = 1;
 		} else {
-			slot->state = (char) 0xff;
+			slot->state = 0xff;
 			if (slot->object != 0) {
-				d3_DestroyObject((D3_OBJECT*) slot->object);
+				d3_DestroyObject(slot->object);
 				slot->object = 0;
 			}
 		}
 	} else {
 		if (slot->object != 0) {
-			d3_DestroyObject((D3_OBJECT*) slot->object);
+			d3_DestroyObject(slot->object);
 			slot->object = 0;
 		}
-		init_SetPflanzenMap(slot, (int) mode);
+		init_SetPflanzenMap(slot, mode);
 	}
-	slot->a = (unsigned char) a2;
-	slot->b = (unsigned char) a3;
+	slot->a = a2;
+	slot->b = a3;
 	if (info != 0) {
 		slot->d = *(unsigned char*) (info + 0x42);
 	} else {

@@ -28,8 +28,8 @@ int __cdecl evt_ParseScript(char* g)
 	int depth;
 
 	depth = 0;
-	a = (int*) m_alloc(0x5300, g_6795b4);
-	b = (int*) m_alloc(0x1800, g_6795a8);
+	a = m_alloc(0x5300, g_6795b4);
+	b = m_alloc(0x1800, g_6795a8);
 	*a = 0;
 	*b = 0;
 	*(void**) (g + 0x108) = m_alloc(0x1800, g_6795a8);

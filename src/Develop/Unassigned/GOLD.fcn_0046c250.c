@@ -9,6 +9,6 @@ void __cdecl fcn_0046c1c0(int element);
 /* ADDRESS: GOLD 0x0046c250 */
 void __cdecl fcn_0046c250(int element, int breite)
 {
-    g_00f8f080[element].w = (short)breite;
+    g_00f8f080[element].w = breite;
     fcn_0046c1c0(element);
 }

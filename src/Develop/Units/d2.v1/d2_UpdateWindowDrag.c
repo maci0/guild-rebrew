@@ -66,8 +66,8 @@ int __cdecl d2_UpdateWindowDrag(char* w)
 		}
 		px = io_PolledCursorState - x;
 		py = io_PolledCursorY - y;
-		px = (int) (float) px;
-		py = (int) (float) py;
+		px = (float) px;
+		py = (float) py;
 		if (*(int*) (w + 0x268) != bx + px || *(int*) (w + 0x258) != bp + py) {
 			r = 1;
 		}

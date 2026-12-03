@@ -11,7 +11,7 @@ void __cdecl d3_InitializeFloorGrid(char* floor)
     unsigned int n;
     char* chunk;
     int i, j;
-    floor[0x1c6c] = (char)255;
+    floor[0x1c6c] = 255;
     n = *(unsigned int*)floor;
     *(void**)(floor + 0x24) = m_alloc(n*n, (char*)0x5fbb64);
     n = *(unsigned int*)floor;
@@ -29,7 +29,7 @@ void __cdecl d3_InitializeFloorGrid(char* floor)
         for (j = 0; j < 8; ++j, chunk += 0x64) {
             memset(chunk, 0, 0x64);
             d3_InitFloorChunkGeometry(chunk, *(unsigned int*)(floor + 4),
-                (unsigned char)(floor[0x1c71] & 15));
+                (floor[0x1c71] & 15));
         }
     }
     d3_BuildFloorGeometry((int*)floor);

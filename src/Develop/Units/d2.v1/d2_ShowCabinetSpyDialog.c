@@ -78,16 +78,13 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_DialogCloseRequested;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f5f0: addresses read from its body (D18) */
 #define ADDR_6A9514 0x6536b8
-#define ADDR_6811B0 0x62b800
 #define ADDR_6A9508 0x6536ac
-#define ADDR_774654 0x71d770
 #else
 #define ADDR_6A9514 0x6a9514
-#define ADDR_6811B0 0x6811b0
 #define ADDR_6A9508 0x6a9508
-#define ADDR_774654 0x774654
 #endif
 /* ADDRESS: GOLDTL 0x00589930 */
 /* ADDRESS: GOLDDE 0x0056f5f0 */
@@ -105,24 +102,24 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	int target;
 	float f;
 
-	act.count = gm_CalcPersonWealth(*(unsigned short*) &gm_LocalPlayerSlot);
-	f = (float) act.count;
-	act.amt[0] = (int) (f * 0.01f);
-	act.amt[1] = (int) (f * 0.015f);
-	act.amt[2] = (int) (f * 0.0199999996f);
+	act.count = gm_CalcPersonWealth(*&gm_LocalPlayerSlot);
+	f = act.count;
+	act.amt[0] = (f * 0.01f);
+	act.amt[1] = (f * 0.015f);
+	act.amt[2] = (f * 0.0199999996f);
 	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A9514);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
+	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	i = d2_EqualizeWindowButtonWidths(0, 3, *(int*) 0x14b53a0, *(int*) &d2_CurrentWindowId);
+	i = d2_EqualizeWindowButtonWidths(0, 3, *(int*) 0x14b53a0, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*)d2_Controls)[i].value_06c = 1;
 	((D2_CONTROL_TL*)d2_Controls)[i].width =
-	    *(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView);
+	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView);
 	d2_SetElementFont(i, 0x54);
 	lst = d2_AddWindowValueGauge(0x57, 0x14, 200, 0, 100, 0x7b, 2,
-	                   *(int*) &d2_CurrentWindowId);
+	                   *&d2_CurrentWindowId);
 	act.item = lst;
 	d2_CreateGuiWindow(lst, 0, 2, 0, 1);
 	d2_SetValueGaugeStepLabels(lst, 3, *(int*) 0x14b53a4, *(int*) 0x14b53a8,
@@ -131,26 +128,26 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	btn = io_AppendText((char*) (0x4024));
 	act.no = d2_GetWindowListItem(dlg, 3, btn);
 	act.yes = d2_GetWindowListItem(dlg, 3, btn + 1);
-	*(int*) &d2_DialogButtonAction = -1;
+	*&d2_DialogButtonAction = -1;
 	do {
 		j = d2_GetControlValue(lst);
 		d2_SetForm(dlg, 1);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x401e), 0x401c);
 		amt = act.amt[j];
 		io_AppendText((char*) (0x401f), amt);
-		if (*(int*) 0x14ce8e0) {
-			*(int*) ADDR_774654 = 1;
-		} else if (*(int*) &d2_DialogButtonAction != -1) {
+		if (io_RightButtonReleased) {
+			d2_DialogCloseRequested = 1;
+		} else if (*&d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == act.no) {
 				if (gm_CheckEntityStock(
-				        (char*) (unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)&gm_LocalPlayerSlot]
+				        (char*) (unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
 ,
 				        amt, *(char*) &gm_ActiveTownIndex) &&
 				    he_HasNoActiveAssassinAction(building)) {
 					p = gm_GetEntityTableEntry(
-					    (char*) (unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)&gm_LocalPlayerSlot]
+					    (char*) (unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
 
 );
@@ -158,7 +155,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 						*(int*) (p + 0x28) += amt;
 					cm_RequestTransferCurrencyNoKill(
 					    -1,
-					    ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*(unsigned short*)&gm_LocalPlayerSlot].entity_id
+					    ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id
 
 
 ,
@@ -177,7 +174,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 					m.target = target;
 					m.f5c = target;
 					ai_FindEntityInFavorRange(
-					    (unsigned short*) (unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)&gm_LocalPlayerSlot]
+					    (unsigned short*) (unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
 
 ,
@@ -189,10 +186,10 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 					}
 					d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6A9508, 0);
 					lst = act.item;
-					*(int*) ADDR_774654 = 1;
+					d2_DialogCloseRequested = 1;
 				}
 			} else if (d2_CurrentElementId == act.yes) {
-				*(int*) ADDR_774654 = 1;
+				d2_DialogCloseRequested = 1;
 			}
 		}
 	} while (main_RunFrameLoop((void*) 0x589930, 0x677c7));

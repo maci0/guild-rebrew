@@ -36,7 +36,7 @@ int __cdecl ai_RunSculpture(char* a1, char* a2, char* a3)
 		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
 		cm_SendLogAction(g_67e968);
-		cm_RequestMoveCredits(-1, *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+		cm_RequestMoveCredits(-1, *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(g_67e968);
 		return 0x43;

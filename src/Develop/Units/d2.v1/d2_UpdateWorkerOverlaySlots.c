@@ -13,6 +13,7 @@ char* __cdecl gm_EntityAccumulate(int entity);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl d2_EnterBuildingObjekt(char* text, int a2, int a3);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_empty[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598930: addresses read from its body (D18) */
 #define ADDR_777CC0 0x720260
 #define ADDR_777CD0 0x720260
@@ -85,7 +86,7 @@ void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, char* ownerName)
             if (v4 != -1 && d2_CurrentElementId == v4) {
                 d2_EnterBuildingObjekt(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[
                                         v4].associated_object),
-                             -1, 0x6b5c60);
+                             -1, (int) str_empty);
             }
             v6 += 1;
         } while ((int) v6 < 0x777cdc);

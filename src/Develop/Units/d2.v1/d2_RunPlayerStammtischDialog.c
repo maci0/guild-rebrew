@@ -5,6 +5,7 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+void __cdecl d2_RunStammtischDialog(void);
 extern char str_empty[];
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -30,11 +31,6 @@ int __cdecl io_FormatTextBuffer(char*, int, int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x586f00: addresses read from its body (D18) */
-#define ADDR_7F4CA4 0x79cd44
-#else
-#define ADDR_7F4CA4 0x7f4ca4
-#endif
 /* ADDRESS: GOLDTL 0x005a2080 */
 /* ADDRESS: GOLDDE 0x00586f00 */
 void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
@@ -84,7 +80,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 				p[0] = (int) ent;
 				n++;
 				p += 0xe;
-				if (*(int*) (ent + 2) == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+				if (*(int*) (ent + 2) == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
 					state = 1;
 				}
 			}
@@ -104,7 +100,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 						i = 0;
 						p = (int*) (next + 0x1c);
 						do {
-							if (*p == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+							if (*p == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
 								state = 4;
 								break;
 							}
@@ -159,7 +155,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 			if (d2_DialogButtonAction == 2) {
 				join[0] = 0x6a6f696e;
 				join[2] = *(int*) (building + 1);
-				join[1] = *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4);
+				join[1] = *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
 				cm_SendLogAction("stammtisch join H-Plr");
 				next = cm_RequestJoinLeaveElection(join);
 				cm_SendTraceEnd("stammtisch join H-Plr");
@@ -178,7 +174,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 				d2_ShowModalMessageBox(buf, 0);
 			}
 		}
-		if (!main_RunFrameLoop((void*) 0x5a1e40, 0x677c7)) {
+		if (!main_RunFrameLoop((void*) d2_RunStammtischDialog, 0x677c7)) {
 			d2_DestroyForm(win);
 			return;
 		}

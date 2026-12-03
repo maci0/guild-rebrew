@@ -1,6 +1,7 @@
 extern char g_6b7e98[];
 extern char g_676b38[];
 extern float flt_0_01;
+extern float g_662910;
 int __cdecl m_is_tracked(void*);
 void __cdecl evt_LogScriptError(void*, int, char*);
 
@@ -9,7 +10,7 @@ void __cdecl evt_LogScriptError(void*, int, char*);
 extern char* evt_CurrentScript;
 #define g_6b7e98 evt_CurrentScript
 #define g_676b38 (*(char*) 0x5f2ab8)
-#define flt_0_01 (*(float*) 0x5eb7f0)
+#define flt_0_01 g_662910
 #define m_is_tracked m_is_tracked
 #define EMITTER_RANDOM_VELOCITY 0x84
 #else
@@ -25,7 +26,7 @@ int __cdecl SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 	float y;
 	float z;
 
-	p = (char*) *emitter;
+	p = *emitter;
 	if (!m_is_tracked(p)) {
 		evt_LogScriptError(*(void**) &g_6b7e98,
 			*(int*) ((char*) *(void**) &g_6b7e98 + 0x118),

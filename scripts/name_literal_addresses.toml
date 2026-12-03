@@ -1,0 +1,90 @@
+# Configuration for scripts/name_literal_addresses.py.
+# Committed data file (no scattered rule constants in Python code).
+
+[settings]
+# Maximum offset from a known array/table data base for a loop end-bound when
+# rebrew-data.toml does not record an explicit byte size for the base global.
+table_bound_max_span = 0x4000
+
+# Maximum offset when the base and end bound appear on the same for(...) line.
+same_line_bound_max_span = 0x20000
+
+# Macros that dereference an address as *(T*)(addr); replacing the literal inside
+# them would yield *(T*)&sym rather than a plain typed global access.
+deref_macros = [
+    "I32", "U32", "I16", "U16", "I8", "U8", "S8", "S16", "S32", "F32", "F64",
+    "READ_U8", "READ_U16", "READ_U32", "READ_I32", "MEM32", "MEM16", "MEM8",
+]
+
+# Substrings identifying edition-selector address macros (owned by lane 193).
+edition_macro_tokens = [
+    "ADDR", "ADDRESS", "VA_", "_VA", "SELECT_ADDR",
+]
+
+# Non-address integer constants that coincide with section virtual addresses
+# (e.g. DirectDraw DDSCAPS_MIPMAP|DDSCAPS_TEXTURE = 0x401000, +DDSCAPS_COMPLEX = 0x401008).
+non_address_constants = [
+    0x401000,
+    0x401008,
+]
+
+# Built-in C89 type keywords safe to emit in a synthesized top-of-file extern declaration
+# without requiring additional typedef headers.
+builtin_c_keywords = [
+    "void", "char", "short", "int", "long", "float", "double",
+    "signed", "unsigned", "const", "volatile",
+]
+
+# Files excluded from rewriting (populated only from measured gate failures where
+# rewriting changes object bytes/size on a target).
+skip_files = [
+    "src/Develop/DieGildeAddOn/command/cm_ExUpgradeBuilding.c",  # GOLD:cm_ExUpgradeBuilding obj_size 1226->1219 match 149->152
+    "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",  # GOLDTL:cut_RunProzess match_count 1826->1834 obj 8838 reloc 268->268
+    "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",  # GOLDDE:gm_BeginPlayerTurn match_count 3274->3282 obj 4391 reloc 251->254
+    "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c",  # GOLD:gm_FormatEntityName match_count 370->371 obj 2756 reloc 69->69
+    "src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c",  # GOLDTL:gm_HandleHausbau match_count 1163->1165 obj 3972 reloc 61->61; GOLDDE:gm_HandleHaus
+    "src/Develop/DieGildeAddOn/game/gm_LiquidateEntityEstate.c",  # GOLD:gm_LiquidateEntityEstate obj_size 1854->1847 match 112->122
+    "src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c",  # GOLDDE:init_LoadGebaeudeScene match_count 1111->1133 obj 1180 reloc 80->88
+    "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",  # GOLDTL:main_RunGameLoop match_count 705->704 obj 3707 reloc 116->116
+    "src/Develop/Unassigned/GOLD.fcn_00436510.c",  # GOLD:d3d_SetViewportProjection match_count 57->59 obj 612 reloc 4->4
+    "src/Develop/Unassigned/GOLD.fcn_00533860.c",  # GOLD:main_Menue match_count 115->116 obj 2108 reloc 5->5
+    "src/Develop/Units/d2.v1/cut_ShowSessionDialog.c",  # GOLDDE:cut_ShowSessionDialog match_count 394->395 obj 586 reloc 19->19
+    "src/Develop/Units/d2.v1/d2_DrawElementTooltip.c",  # GOLD:d2_DrawElementTooltip obj_size 431->418 match 44->40
+    "src/Develop/Units/d2.v1/d2_DrawField.c",  # GOLD:d2_DrawField obj_size 1854->1849 match 150->151
+    "src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c",  # GOLD:d2_DrawShapeFrameDispatch obj_size 208->206 match 25->23
+    "src/Develop/Units/d2.v1/d2_Open.c",  # GOLD:d2_Open match_count 97->118 obj 1429 reloc 7->7
+    "src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c",  # GOLDDE:d2_OpenFriedhofFogDialog match_count 894->897 obj 975 reloc 55->56
+    "src/Develop/Units/d2.v1/d2_RunAlchemyDialog.c",  # GOLDTL:d2_RunAlchemyDialog match_count 137->140 obj 1592 reloc 14->14; GOLDDE:d2_RunAlchem
+    "src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c",  # GOLDDE:d2_RunBeweiseFaelschenDialog match_count 1177->1180 obj 1350 reloc 72->73
+    "src/Develop/Units/d2.v1/d2_RunGeldleiheWechselDialog.c",  # GOLDTL:d2_RunGeldleiheWechselDialog match_count 355->357 obj 1528 reloc 28->28; GOLDDE:d2_
+    "src/Develop/Units/d2.v1/d2_RunHandelSuchenDialog.c",  # GOLDTL:d2_RunHandelSuchenDialog match_count 351->353 obj 1226 reloc 20->20; GOLDDE:d2_RunH
+    "src/Develop/Units/d2.v1/d2_RunKanoneUI.c",  # GOLDDE:d2_RunKanoneUI match_count 537->538 obj 2463 reloc 84->84
+    "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c",  # GOLDTL:d2_RunKerkerZelleMenu match_count 40->42 obj 418 reloc 1->1
+    "src/Develop/Units/d2.v1/d2_RunKerkermeisterBribeDialog.c",  # GOLDDE:d2_RunKerkermeisterBribeDialog match_count 401->400 obj 604 reloc 33->33
+    "src/Develop/Units/d2.v1/d2_RunMetalProduktionDialog.c",  # GOLDDE:d2_RunMetalProduktionDialog match_count 291->292 obj 1882 reloc 33->33
+    "src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c",  # GOLDDE:d2_RunPauseOptionsMenu match_count 1019->1025 obj 1061 reloc 71->73
+    "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",  # GOLDTL:d2_RunPersonalbuchDialog match_count 305->307 obj 4303 reloc 7->7; GOLDDE:d2_RunPer
+    "src/Develop/Units/d2.v1/d2_RunSeanceAction.c",  # GOLDDE:d2_RunSeanceAction match_count 404->407 obj 419 reloc 25->26
+    "src/Develop/Units/d2.v1/d2_RunTheatreCutscenePicker.c",  # GOLDTL:d2_RunTheatreCutscenePicker status NEAR_MATCHING->SIZE_MISMATCH obj 2293->2303 matc
+    "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",  # GOLDTL:d2_RunWorldHudLoop match_count 263->265 obj 1459 reloc 31->31; GOLDDE:d2_RunWorldHu
+    "src/Develop/Units/d2.v1/d2_ShowCabinetSpyDialog.c",  # GOLDDE:d2_ShowCabinetSpyDialog match_count 755->758 obj 974 reloc 62->63
+    "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c",  # GOLDTL:d2_ShowFestInvitation match_count 228->229 obj 2826 reloc 16->16; GOLDDE:d2_ShowFes
+    "src/Develop/Units/d2.v1/d2_ShowLagerInventoryDebug.c",  # GOLDTL:d2_ShowLagerInventoryDebug match_count 217->219 obj 405 reloc 14->17
+    "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c",  # GOLDDE:d2_ShowNewCartDialog match_count 798->800 obj 809 reloc 47->48
+    "src/Develop/Units/d2.v1/main_Menue.c",  # GOLDDE:main_Menue match_count 1879->1881 obj 2014 reloc 155->156
+    "src/Develop/Units/d3/d3_BuildTextureMipMaps.c",  # GOLD:d3_BuildTextureMipMaps match_count 31->32 obj 434 reloc 0->0; GOLD:d3d_LoadTextureRes
+    "src/Develop/Units/d3/d3_CreateObjectKeyframeAnimation.c",  # GOLD:d3_CreateObjectKeyframeAnimation obj_size 425->424 match 15->17
+    "src/Develop/Units/d3/d3_CreateSceneTexture.c",  # GOLD:d3_CreateSceneTexture obj_size 378->374 match 13->13
+    "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c",  # GOLD:d3_RenderObjectShadowMap obj_size 2084->2076 match 184->187
+    "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c",  # GOLD:d3_LoadSceneAndTerrain obj_size 243->241 match 42->77
+    "src/Develop/Units/d3/d3_SelectBaseMorphSlot.c",  # GOLD:d3d_SelectRenderDevice match_count 11->14 obj 557 reloc 0->0
+    "src/Develop/Units/d3/d3_SelectSceneContext.c",  # GOLD:d3_SelectSceneContext match_count 75->77 obj 1338 reloc 5->5
+    "src/Develop/Units/d3/d3_Shutdown.c",  # GOLD:d3_Shutdown obj_size 714->710 match 60->60
+    "src/Develop/Units/d3/d3d_CreateRenderDevice.c",  # GOLD:d3d_CreateRenderDevice match_count 71->74 obj 849 reloc 0->0
+    "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c",  # GOLDTL:d2_CreateTutorialChapter3 match_count 5369->5278 obj 5386 reloc 29->42; GOLDDE:d2_C
+    "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",  # GOLDDE:main_CreateGameWindowAndDevice match_count 1126->1128 obj 1190 reloc 66->67
+    "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c",  # GOLDTL:main_ShutdownClientSubsystems COMPILE_ERROR; GOLD:main_ShutdownClientSubsystems COM
+]
+
+# Specific (file, hex_va) pairs excluded from rewriting due to measured codegen drift.
+skip_sites = []

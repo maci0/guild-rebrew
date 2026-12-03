@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLDDE)
 #define POLITICIAN_RAIN_EFFECT ((*(int*) 0x78c7d8))
 #define POLITICIAN_SNOW_EFFECT ((*(int*) 0x78c7dc))
@@ -66,7 +67,7 @@ extern void __cdecl ch_PlayRandomGesture(char* entity);
 /* ADDRESS: GOLDDE 0x0053fe00 */
 void __cdecl gm_SimulatePoliticians(struct job* job)
 {
-	char* entity;
+	ENTITY_SLOT* entity;
 	char* record;
 	char* candidate;
 	char* list[32];
@@ -79,7 +80,7 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 	unsigned int bit_hi;
 
 	record = 0;
-	entity = (char*) gm_LookupEntityRecordById(job->house);
+	entity = gm_LookupEntityRecordById(job->house);
 	if (entity == 0) {
 		job->house = -1;
 		job->item = -1;
@@ -87,7 +88,7 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 		job->flags = 0;
 		job->pada[0] = 0;
 		job->pada[1] = 0;
-		job->pada[2] = (char) 0xff;
+		job->pada[2] = 0xff;
 		return;
 	}
 	gm_ResolveEntityById((void**) &record, 0, 0, job->item);
@@ -97,22 +98,22 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 			+ (POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0);
 		if (gm_IsEntityAtBuilding(entity, record) == 0)
 			return;
-		candidate = *(char**) (entity + 0x184);
+		candidate = entity->f_184.p;
 		if (candidate != 0 && *(int*) (candidate + 0x2c) != -1
 			&& *(int*) (candidate + 0x30) != -1) {
 			found = 1;
 			job->flags |= 0x40;
 			if (job->pada[2] == 0xff) { /* never true (signed char vs 0xff), as in the original; do not "fix" */
 				job->pada[2] = (char) POLITICIAN_GAME_HOUR;
-				cm_RequestChangeBits(*(unsigned int*) (entity + 4), 0x1c8, 4, 0, 0x1000);
+				cm_RequestChangeBits(entity->entity_id.u32, 0x1c8, 4, 0, 0x1000);
 				return;
 			}
 			if ((POLITICIAN_GAME_HOUR & 0xffff) <= (signed char) job->pada[2] + 1)
 				return;
 			job->flags &= 0xbf;
-			cm_RequestChangeBits(*(unsigned int*) (entity + 4), 0x1c8, 4, 0x1000, 0);
-			cm_RequestCancelEntityEvent(*(unsigned int*) (entity + 4));
-			job->pada[2] = (char) 0xff;
+			cm_RequestChangeBits(entity->entity_id.u32, 0x1c8, 4, 0x1000, 0);
+			cm_RequestCancelEntityEvent(entity->entity_id.u32);
+			job->pada[2] = 0xff;
 		}
 		type = job->f8;
 		if (10 - (int) type < divisor) {
@@ -121,16 +122,16 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 		}
 		if ((job->flags & 0x10) == 0) {
 			divisor = divisor / 2 + 1;
-			if ((int) (type + 2) % divisor == 0 && found == 0) {
-				job->f8 = (unsigned char) (type + 1);
-				ch_PlayRandomGesture(entity);
+			if ((type + 2) % divisor == 0 && found == 0) {
+				job->f8 = (type + 1);
+				ch_PlayRandomGesture((char *) entity);
 				job->flags |= 0x10;
 				return;
 			}
 		}
 	}
 	job->flags &= 0xef;
-	cm_SendCancelCharacterActions(*(unsigned int*) (entity + 4));
+	cm_SendCancelCharacterActions(entity->entity_id.u32);
 	if (!(gm_RandomFloat01() > POLITICIAN_CHANCE)) {
 		divisor = (unsigned char) job->pada[0];
 		found = 0x100;
@@ -158,7 +159,7 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 			value = (divisor + value) % 0x100;
 		} while (found != 0);
 	} else {
-		candidate = (char*) gm_StartFilteredEntitySearch(1, 5, 0x16);
+		candidate = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		count = 0;
 		if (candidate != 0) {
 			do {
@@ -169,10 +170,10 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 					list[count] = candidate;
 					count++;
 				}
-				candidate = (char*) gm_FindNextFilteredEntity();
+				candidate = gm_FindNextFilteredEntity();
 			} while (candidate != 0);
 			if (count != 0
-				&& he_PickNearestWirtshaus(entity, count, (void**) list, &divisor, &found) != 0)
+				&& he_PickNearestWirtshaus((char *) entity, count, (void**) list, &divisor, &found) != 0)
 				gm_SearchTable67(divisor);
 		}
 	}
@@ -180,9 +181,9 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 		job->flags |= 4;
 		return;
 	}
-	job->pada[1] = (char) value;
+	job->pada[1] = value;
 	job->item = *(int*) (record + 1);
-	job->f8 = (unsigned char) (job->f8 + 1);
+	job->f8 = (job->f8 + 1);
 	type = ((GebProt_559aa0*) POLITICIAN_BUILDING_PROT)[(unsigned char) *record].type;
 	if (type != 0x16 && type != 7 && type != 0x0f)
 		ch_StartMovement(job->house, job->item, -1, 0, 1, (char*) POLITICIAN_MOVEMENT_TAG);

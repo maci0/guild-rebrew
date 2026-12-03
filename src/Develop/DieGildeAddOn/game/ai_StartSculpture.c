@@ -32,17 +32,17 @@ int __cdecl ai_StartSculpture(int action, char* ent, char* opt, char* out1, char
 		if (opt == 0 && (action == 0x43 || action == 0)) {
 			if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
 				if (ent != 0) {
-					c = (int) *(unsigned char*) ent;
+					c = *(unsigned char*) ent;
 					if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[c].level < 3
 						&& (*(unsigned char*) (ent + 0x5a) & 0x41) == 0) {
-						*(int*) (rec2.v + 1) = c + 1;
-						*(int*) (rec2.v + 2) = 1;
+						*(rec2.v + 1) = c + 1;
+						*(rec2.v + 2) = 1;
 						*(unsigned char*) rec1.v = 4;
-						*(int*) (rec1.v + 1) = *(int*) (ent + 1);
-						*(int*) (rec1.v + 2) = 1;
-						need = (int) ((float) gm_GetTypeProductValue(c + 1) * 0.3f);
+						*(rec1.v + 1) = *(int*) (ent + 1);
+						*(rec1.v + 2) = 1;
+						need = ((float) gm_GetTypeProductValue(c + 1) * 0.3f);
 						if (ai_PrepareBuildSite(action, e, 0, (char*) rec2.v, (char*) rec1.v, 0) != 0) {
-							have = (int) ((float) gm_SumQueryEntryValues(*(int*) (e + 0x178), (char) gm_ActiveTownIndex) * 0.5f);
+							have = ((float) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex) * 0.5f);
 							if (have < need) {
 								d = need - have;
 								if ((float) d / (float) need < 0.25f) {
@@ -59,11 +59,11 @@ int __cdecl ai_StartSculpture(int action, char* ent, char* opt, char* out1, char
 					}
 				} else {
 					*(unsigned char*) rec1.v = 5;
-					*(int*) (rec1.v + 1) = 0x54;
-					*(int*) (rec1.v + 2) = 1;
+					*(rec1.v + 1) = 0x54;
+					*(rec1.v + 2) = 1;
 					if (ai_PrepareBuildSite(action, e, 0, (char*) rec1.v, (char*) rec2.v, 1) != 0) {
-						need = gm_CalcBuildingCost(e, *(int*) (rec1.v + 1));
-						have = (int) ((float) gm_SumQueryEntryValues(*(int*) (e + 0x178), (char) gm_ActiveTownIndex) * 0.5f);
+						need = gm_CalcBuildingCost(e, *(rec1.v + 1));
+						have = ((float) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex) * 0.5f);
 						if (have < need) {
 							d = need - have;
 							if ((float) d / (float) need < 0.25f) {

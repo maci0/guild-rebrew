@@ -112,7 +112,7 @@ void __cdecl d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
 			break;
 		}
 	}
-	m->texmat = (StockMaterial**) m_alloc(m->ntex * 4, "d3io:StockObjectTextures");
+	m->texmat = m_alloc(m->ntex * 4, "d3io:StockObjectTextures");
 	for (i = 0; i < m->ntex; i++) {
 		for (j = 0; j < m->nfaces; j++) {
 			if (m->faces[j].tex == i && m->faces[j].mat >= 0) {
@@ -121,8 +121,8 @@ void __cdecl d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
 			}
 		}
 	}
-	m->facemat = (int*) m_alloc(m->nfaces * 4, "d3io:StockObjectMaterials");
-	m->uvs = (StockUv*) m_alloc(m->nfaces * 24, "d3io:StockObjectUVs");
+	m->facemat = m_alloc(m->nfaces * 4, "d3io:StockObjectMaterials");
+	m->uvs = m_alloc(m->nfaces * 24, "d3io:StockObjectUVs");
 	for (i = 0; i < m->nfaces; i++) {
 		m->facemat[i] = m->faces[i].tex;
 		for (k = 0; k < 6; k++) {

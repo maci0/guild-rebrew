@@ -112,7 +112,7 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 
 	st = *(GAME_TIMESTAMP*) &gm_GameTime;
 	gm_AddTime(&st, 0x18, 0, 0);
-	st.hour = (unsigned short) (gm_RandomMod(stage) + 0x15);
+	st.hour = (gm_RandomMod(stage) + 0x15);
 	*(int*) ((char*) &st + 6) = 0;
 
 	dlg = d2_LoadForm(0, 0, s_6ad434);
@@ -149,7 +149,7 @@ void __cdecl d2_ShowBlutracheDialog(char* participant)
 			else {
 				st = *(GAME_TIMESTAMP*) &gm_GameTime;
 				gm_AddTime(&st, 0x18, 0, 0);
-				st.hour = (unsigned short) (gm_RandomMod(2) + 0x15);
+				st.hour = (gm_RandomMod(2) + 0x15);
 				*(int*) ((char*) &st + 6) = 0;
 				d2_SetElementValue(timer1, 0, 100, 0);
 			}

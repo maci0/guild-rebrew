@@ -33,17 +33,17 @@ void __cdecl d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h)
 	float sample;
 
 	step = (w - 0x69) / 16;
-	scale = (float) (h - 0x1e);
-	base = (float) (h - 0x16);
+	scale = (h - 0x1e);
+	base = (h - 0x16);
 	x = 0x2d;
 	for (i = 1; i < 16; i++) {
-		previous = (float)(CLAMP0(g_99ec20[i - 1].a));
-		sample = (float)(CLAMP0(g_99ec20[i].a));
+		previous = (CLAMP0(g_99ec20[i - 1].a));
+		sample = (CLAMP0(g_99ec20[i].a));
 		nx = x + step;
-		d2_DrawLine(x, (int) (base - previous * scale), nx, (int) (base - sample * scale), 0xee, 0xee, 0x10);
+		d2_DrawLine(x, (base - previous * scale), nx, (base - sample * scale), 0xee, 0xee, 0x10);
 		x = nx;
 	}
-	previous = (float)(CLAMP0(g_99ec20[15].a));
-	sample = (float)(CLAMP0(cur.a));
-	d2_DrawLine(step * 15 + 0x2d, (int) (base - previous * scale), step * 16 + 0x2d, (int) (base - sample * scale), 0xee, 0xee, 0x10);
+	previous = (CLAMP0(g_99ec20[15].a));
+	sample = (CLAMP0(cur.a));
+	d2_DrawLine(step * 15 + 0x2d, (base - previous * scale), step * 16 + 0x2d, (base - sample * scale), 0xee, 0xee, 0x10);
 }

@@ -1,5 +1,6 @@
 int __cdecl m_is_tracked(int);
 
+extern char * tp_ch_ActionQueue;
 /* ADDRESS: GOLDTL 0x004e7340 */
 void __cdecl ch_ValidateQueueSlotPointers(void)
 {
@@ -8,7 +9,7 @@ void __cdecl ch_ValidateQueueSlotPointers(void)
 	int* p;
 
 	for (row = 0; row < 0x7d0; row++) {
-		base = *(char**) 0x6b5c20;
+		base = tp_ch_ActionQueue;
 		if (base[row * 0x194 + 9] == 0) {
 			continue;
 		}

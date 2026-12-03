@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_DialogCloseRequested;
+extern int gm_GameTimeSliceDword;
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 /* Personnel/mercenary book controller. Native extent 0x005b6300..0x005b787b
@@ -270,8 +272,8 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		d2_CreateGauge(&f.sel.a08, 0x20, *(int*) (0x77255c + 0xc) / 2 - 0x18);
 		el = d2_ShowTxt((short) (f.sel.a10 - 0x38), (short) (f.sel.a0c - 0x20),
 			(char*) *(int*) 0x14abbd4, d2_CurrentWindowId);
-		G(G(0x1015ea0) + el * 756 + 0x6c) = 1;
-		G(G(0x1015ea0) + el * 756 + 0x18) = 0xa0;
+		G(G((int) &d2_Controls) + el * 756 + 0x6c) = 1;
+		G(G((int) &d2_Controls) + el * 756 + 0x18) = 0xa0;
 	}
 	for (i = 0; i < 4; i++) {
 		d2_SetForm(G(book + 0x228 + i * 4), 1);
@@ -305,7 +307,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	k = 0;
 	p = f.book + 0x22c;
 	for (f.v10 = 0; f.v10 < 0xc; f.v10++) {
-		if (f.v10 >= (int) ((unsigned char) f.row[0x231] + (unsigned char) f.row[0x232]))
+		if (f.v10 >= ((unsigned char) f.row[0x231] + (unsigned char) f.row[0x232]))
 			break;
 		y = k / 2;
 		if (y >= 2) {
@@ -338,8 +340,8 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	d2_SetOverlayAnimation(0, 0);
 
 	while (main_RunFrameLoop((int) d2_ShowPersonalbuch, 0x677c7)) {
-		if (G(0x14ce8e0) != 0 && d2_CanCloseWindowDuringTutorial() == 1)
-			G(0x774654) = 1;
+		if (G((int) &io_RightButtonReleased) != 0 && d2_CanCloseWindowDuringTutorial() == 1)
+			G((int) &d2_DialogCloseRequested) = 1;
 		d2_UpdateWorkerOverlaySlots((int) f.book, (int) a1);
 		d2_UpdatePagedPanel((int) f.book);
 		d2_HandleBookPageButton((int) f.book);
@@ -347,7 +349,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			d2_TurnBookPagesForward((int) f.book);
 		if (*(unsigned char*) 0x14cf950 == 0xcb)
 			d2_TurnBookPagesBack((int) f.book);
-		if (*(char*) (f.book + 0x270) != 0)
+		if (*(f.book + 0x270) != 0)
 			goto L6fa2;
 		if (f.v50 != -1) {
 			f.v3c = d2_GetControlValue(f.v50);
@@ -391,7 +393,7 @@ L69b6:
 		if (G(ADDR_67D370) == f.sel.a0c && f.sel.a0c != -1) {
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 			}
 			f.v28 = -1;
 			f.v1c = -1;
@@ -408,7 +410,7 @@ L69b6:
 					io_AppendText((char*) (0x1a22), (int) e, f.row[0x223] + 0x130));
 			} else if (t == 1) {
 				d2_SetForm(f.sel.a58, 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 				f.v34 = d2_GetWindowListItem(f.sel.a58, 2,
 					io_AppendText((char*) (0x1a21), *(unsigned short*) f.sel.a08));
 			}
@@ -424,7 +426,7 @@ L69b6:
 			x = y % 3;
 			trec = *(unsigned short*) ADDR_774970 * 0x21c;
 			t = gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75);
-			if (gm_CheckEntityStock((int) (trec + 0x7f4ca0), t) == 0)
+			if (gm_CheckEntityStock((trec + 0x7f4ca0), t) == 0)
 				goto L6cb7;
 			if (f.v30 > 0) {
 				f.v38 = f.v30;
@@ -460,7 +462,7 @@ L6cb7:
 		if (c == f.v48 && f.v48 != -1
 			&& *(signed char*) 0x7747b0 >= 0) {
 			e = (char*) f.v2c;
-			if (e != 0 && *(char*) (e + 8) != 0)
+			if (e != 0 && e[8] != 0)
 				goto L6fa2;
 			t = he_StartHandlungSearch(2, 0, 7, 3, G(a1 + 1));
 			if (t != 0) {
@@ -477,13 +479,13 @@ L6cb7:
 			f.msg.f0c = *(int*) (a1 + 1);
 			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 			f.msg.f28 = G(ADDR_7F4C00);
-			f.msg.f2c = G(0x7f4c04);
-			f.msg.f30 = G(0x7f4c08);
+			f.msg.f2c = G((int) &gm_GameTimeHour);
+			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 			f.msg.w34 = *(short*) 0x7f4c0c;
 			if (gm_CheckEntityType((int) a1) != 0)
 				f.msg.f5c[1] = -1;
 			else
-				f.msg.f5c[1] = G(G(0x7746cc) + 8);
+				f.msg.f5c[1] = G(G((int) &sv_SelectedBuilding) + 8);
 			*(char*) &f.msg.f58 = 0;
 			cm_SendCopyEntityData(&f.msg);
 			io_FormatTextBuffer(f.txt800, 0x1939, f.row[0x223] + 0x130);
@@ -491,7 +493,7 @@ L6cb7:
 L6e44:
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 			}
 			f.sel.a20 = 2;
 			goto L6f92;
@@ -502,7 +504,7 @@ L6e44:
 			goto L6fa2;
 		for (i = 0; i < 3; i++) {
 			d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText(str_dollar_C);
 		}
 		memset(&f.msg, 0, 0xf8);
 		f.msg.type = 0x31;
@@ -510,14 +512,14 @@ L6e44:
 		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 		f.msg.f0c = *(int*) (a1 + 1);
 		f.msg.f28 = G(ADDR_7F4C00);
-		f.msg.f2c = G(0x7f4c04);
-		f.msg.f30 = G(0x7f4c08);
+		f.msg.f2c = G((int) &gm_GameTimeHour);
+		f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 		f.msg.w34 = *(short*) 0x7f4c0c;
 		f.msg.f58 = G(f.sel.a08 + 4);
 		cm_SendCopyEntityData(&f.msg);
 		for (i = 0; i < 3; i++) {
 			d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText(str_dollar_C);
 		}
 		f.v18 = -1;
 L6f92:
@@ -584,7 +586,7 @@ L6fa2:
 			f.v34 = -1;
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 			}
 		}
 		if (d2_DialogButtonAction == -1)
@@ -594,7 +596,7 @@ L6fa2:
 				continue;
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 			}
 			f.v28 = -1;
 			f.v1c = -1;
@@ -611,7 +613,7 @@ L6fa2:
 					io_AppendText((char*) (0x1a22), (int) e, (unsigned char) f.row[0x230] + 0x20d));
 			} else if (f.rows[k].a20 == 1) {
 				d2_SetForm(f.rows[k].a58, 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 				f.v1c = d2_GetWindowListItem(f.rows[k].a58, 2,
 					io_AppendText((char*) (0x1a21), *(unsigned short*) f.rows[k].a08));
 				if (*(unsigned char*) (f.rows[k].a08 + 0x165) == f.row[0x230])
@@ -632,14 +634,14 @@ L6fa2:
 				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 				f.msg.f0c = *(int*) (a1 + 1);
 				f.msg.f28 = G(ADDR_7F4C00);
-				f.msg.f2c = G(0x7f4c04);
-				f.msg.f30 = G(0x7f4c08);
+				f.msg.f2c = G((int) &gm_GameTimeHour);
+				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 				f.msg.w34 = *(short*) 0x7f4c0c;
 				f.msg.f5c[f.v18] = 1;
 				if (gm_CheckEntityType((int) a1) != 0)
 					f.msg.f8c = -1;
 				else
-					f.msg.f8c = G(G(0x7746cc) + 8);
+					f.msg.f8c = G(G((int) &sv_SelectedBuilding) + 8);
 				*((char*) &f.msg.f58 + 1) = 1;
 				*(char*) &f.msg.f58 = f.row[0x230];
 				cm_SendCopyEntityData(&f.msg);
@@ -647,7 +649,7 @@ L6fa2:
 			f.v18 = -1;
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 			}
 			d2_DispatchTutorialInput(0x22, 0, 0, 0);
 		} else if (c == f.v1c && f.v18 != -1
@@ -656,7 +658,7 @@ L6fa2:
 				goto L77c4;
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(G(f.book + 0x228 + i * 4), 2);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 			}
 			memset(&f.msg, 0, 0xf8);
 			f.msg.type = 0x31;
@@ -664,8 +666,8 @@ L6fa2:
 			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 			f.msg.f0c = *(int*) (a1 + 1);
 			f.msg.f28 = G(ADDR_7F4C00);
-			f.msg.f2c = G(0x7f4c04);
-			f.msg.f30 = G(0x7f4c08);
+			f.msg.f2c = G((int) &gm_GameTimeHour);
+			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 			f.msg.w34 = *(short*) 0x7f4c0c;
 			f.msg.f58 = G(f.rows[f.v18].a08 + 4);
 			cm_SendCopyEntityData(&f.msg);
@@ -675,16 +677,16 @@ L6fa2:
 			if (G(e + 0x184) != 0 && G(e + 0x184) + 0x2c != G(a1 + 1)) {
 				io_FormatTextBuffer(f.txt124c, 0x42c4, *(unsigned short*) e);
 				d2_ShowModalMessageBox(f.txt124c, 4);
-			} else if (G(0x774800) == 0 && G(e + 0x174) < 4) {
+			} else if (G((int) &gm_AllEntitiesControllable) == 0 && G(e + 0x174) < 4) {
 				io_FormatTextBuffer(f.txt164c, 0x1a27, 4);
 				d2_ShowModalMessageBox(f.txt164c, 4);
 			} else {
-				t = (int) (gm_GetTypeWageBase(
+				t = (gm_GetTypeWageBase(
 					(unsigned char*) (*(unsigned short*) (a1 + 0x27) * 0x21c + 0x7f4ca0),
 					*a1, -1, 1) * ((double) *(int*) (a1 + 0x3d) * 0.01));
-				x = (int) (gm_GetTypeWageBase((unsigned char*) e, *a1, -1, 0) *
+				x = (gm_GetTypeWageBase((unsigned char*) e, *a1, -1, 0) *
 					((double) *(int*) (a1 + 0x3d) * 0.01));
-				if (*(char*) (e + 9)) {
+				if (e[9]) {
 					io_FormatTextBuffer(f.txt9fc, 0x1a29,
 						*(unsigned short*) e,
 						(unsigned char) f.row[0x22f] + 0x230);
@@ -701,15 +703,15 @@ L6fa2:
 				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 				f.msg.f0c = *(int*) (a1 + 1);
 				f.msg.f28 = G(ADDR_7F4C00);
-				f.msg.f2c = G(0x7f4c04);
-				f.msg.f30 = G(0x7f4c08);
+				f.msg.f2c = G((int) &gm_GameTimeHour);
+				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
 				f.msg.w34 = *(short*) 0x7f4c0c;
 				f.msg.f58 = G(e + 4);
 				cm_SendCopyEntityData(&f.msg);
 				p = f.book + 0x228;
 				for (i = 0; i < 3; i++) {
 					d2_SetForm(G(p), 2);
-					io_AppendText((char*) (0x6811b0));
+					io_AppendText(str_dollar_C);
 					p += 4;
 				}
 				f.v18 = -1;

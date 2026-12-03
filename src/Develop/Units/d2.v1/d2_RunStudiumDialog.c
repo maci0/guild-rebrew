@@ -123,8 +123,8 @@ int __cdecl d2_RunStudiumDialog(int unused, unsigned short* p)
 						m.f8 = *(int*) (p + 2);
 						m.fc = -1;
 						m.f58 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-						m.b64 = (char) shares[i].kind;
-						m.b65 = (char) shares[i].goal;
+						m.b64 = shares[i].kind;
+						m.b65 = shares[i].goal;
 						m.f60 = shares[i].amount;
 						cm_SendCopyEntityData(&m);
 						cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x10000, 0);

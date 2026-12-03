@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
 // SIZE 0x2d
@@ -20,13 +21,13 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-void* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl FindStraftatIndexById(int b);
 
 /* ADDRESS: GOLDDE 0x004e21b0 */
 int __cdecl gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, unsigned short holderSlot)
 {
-	char* holder;
+	ENTITY_SLOT* holder;
 	int count;
 	int i;
 	int idx;
@@ -35,13 +36,13 @@ int __cdecl gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, un
 	if (gm_LookupEntityRecordById(targetId) == 0) {
 		return 0;
 	}
-	holder = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[holderSlot]);
+	holder = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[holderSlot]);
 	if (holder == 0) {
 		return 0;
 	}
 	memset(outIndices, 0xff, 0x20 * 4);
 	for (i = 0; i < 0x800; i++) {
-		if (((Pair*)cm_CrimeEvidenceLinks)[i].a == *(int*) (holder + 4)) {
+		if (((Pair*)cm_CrimeEvidenceLinks)[i].a == holder->entity_id.s32) {
 			idx = FindStraftatIndexById(((Pair*)cm_CrimeEvidenceLinks)[i].b);
 			if (idx != -1 && cm_CrimeRecords[idx].x16 == targetId) {
 				outIndices[count] = idx;

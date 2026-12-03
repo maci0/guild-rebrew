@@ -56,16 +56,16 @@ int __cdecl cm_ExAllocCharacter(unsigned char* request, char* response)
 	if (id == 0xffff)
 		return 1;
 	if (*(int*) (request + 0x1b) != -1 && (r = gm_FindRecordById(*(int*) (request + 0x1b))) != 0)
-		init_SpawnBuildingCharacter((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), *(int*) (e + 1), *(int*) (r + 2), 0, 0);
+		init_SpawnBuildingCharacter((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), *(int*) (e + 1), *(int*) (r + 2), 0, 0);
 	else
-		init_SpawnBuildingCharacter((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), *(int*) (e + 1), -1, 0, 0);
+		init_SpawnBuildingCharacter((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), *(int*) (e + 1), -1, 0, 0);
 	(*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].ptr_16c) = 0;
 	(*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_type) = 0xd;
 	if (request[0x21] != 0) {
-		gm_AllocObjekt((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), request[0x21], 1);
+		gm_AllocObjekt((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), request[0x21], 1);
 		ch_UpdateHeldObjectAttachment(((struct ALLOC_CHAR_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]));
 	}
-	cm_LastEntityId = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id);
+	cm_LastEntityId = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id);
 	if (response != 0) {
 		response[0] = 1;
 		response[1] = 1;

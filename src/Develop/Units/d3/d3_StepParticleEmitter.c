@@ -38,13 +38,13 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 	float y;
 	float z;
 
-	emitter = (char*) emitterArg;
+	emitter = emitterArg;
 	cnt = 1;
 	if (*(int*) (emitter + 0x24) == tick) {
 		return 1;
 	}
 	if (*(unsigned char*) (emitter + 0xd4) & 0x80) {
-		wanted = (int) ((float) *(int*) (emitter + 0xd8) * *(float*) (emitter + 0xb4));
+		wanted = ((float) *(int*) (emitter + 0xd8) * *(float*) (emitter + 0xb4));
 	} else {
 		wanted = *(int*) (emitter + 0xd8);
 	}
@@ -74,7 +74,7 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 					((float) rand() * RAND_UNIT_453D80);
 				*(float*) (particle + 0x0c) = TWO_PI_F_453D80 *
 					((float) rand() * RAND_UNIT_453D80);
-				*(unsigned char*) (particle + 0x50) = (unsigned char) (i % cnt);
+				*(unsigned char*) (particle + 0x50) = (i % cnt);
 				*(unsigned char*) (particle + 0x4e) = (unsigned char) (rand() &
 					*(unsigned char*) (emitter + 0xd3)) +
 					*(unsigned char*) (emitter + 0xd2);
@@ -94,8 +94,8 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 				*(float*) (particle + 0x28) = s[2] * *(float*) (emitter + 0x70);
 				if (*(unsigned char*) (emitter + 0xd4) & 0x40) {
 					r = (float) rand() * RAND_UNIT_453D80;
-					*(int*) (particle + 0x34) = (int) (
-						(float) (unsigned int) tick -
+					*(int*) (particle + 0x34) = (
+						(float) tick -
 						r * (float) *(int*) (emitter + 0xcc));
 				} else {
 					*(unsigned int*) (particle + 0x34) = tick;
@@ -109,7 +109,7 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 				*(unsigned char*) (particle + 0x51) |= 1;
 			}
 		} else {
-			dt = (float) (unsigned int) (tick - *(unsigned int*) (particle + 0x30));
+			dt = (tick - *(unsigned int*) (particle + 0x30));
 			if (dt > 150.0f) {
 				*(unsigned int*) (particle + 0x34) +=
 					tick - *(unsigned int*) (particle + 0x30);
@@ -117,7 +117,7 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 			}
 			*(unsigned int*) (particle + 0x30) = tick;
 			if (*(unsigned char*) (emitter + 0xd4) & 0x1f) {
-				*(unsigned char*) (particle + 0x50) = (unsigned char) (
+				*(unsigned char*) (particle + 0x50) = (
 					(int) (tick - *(unsigned int*) (particle + 0x34)) /
 					(*(unsigned char*) (emitter + 0xd4) & 0x1f) % cnt);
 			}
@@ -125,15 +125,15 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 			*(float*) (particle + 0x14) += dt * *(float*) (emitter + 0x5c);
 			*(float*) (particle + 0x18) += dt * *(float*) (emitter + 0x60);
 			*(float*) (particle + 0x1c) += dt * *(float*) (emitter + 0x64);
-			t = *(float*) (particle + 0x10) = (float) fmod(*(float*) (particle + 0x10),
+			t = *(float*) (particle + 0x10) = fmod(*(float*) (particle + 0x10),
 				TWO_PI_D_453D80);
-			u = *(float*) (particle + 0x14) = (float) fmod(*(float*) (particle + 0x14),
+			u = *(float*) (particle + 0x14) = fmod(*(float*) (particle + 0x14),
 				TWO_PI_D_453D80);
-			v = *(float*) (particle + 0x18) = (float) fmod(*(float*) (particle + 0x18),
+			v = *(float*) (particle + 0x18) = fmod(*(float*) (particle + 0x18),
 				TWO_PI_D_453D80);
-			w = *(float*) (particle + 0x1c) = (float) fmod(*(float*) (particle + 0x1c),
+			w = *(float*) (particle + 0x1c) = fmod(*(float*) (particle + 0x1c),
 				TWO_PI_D_453D80);
-			*(float*) (particle + 0x0c) = (float) fmod(
+			*(float*) (particle + 0x0c) = fmod(
 				*(float*) (particle + 0x0c) + dt * *(float*) (emitter + 0xbc),
 				TWO_PI_D_453D80);
 			*(float*) (particle) += dt * *(float*) (emitter + 0x98);
@@ -145,10 +145,10 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 			*(float*) (particle + 0x20) += dt * s[0];
 			*(float*) (particle + 0x24) += dt * s[1];
 			*(float*) (particle + 0x28) += dt * s[2];
-			s[0] = (float) sin(t);
-			s[1] = (float) sin(u);
-			s[2] = (float) sin(v);
-			s[3] = (float) sin(w);
+			s[0] = sin(t);
+			s[1] = sin(u);
+			s[2] = sin(v);
+			s[3] = sin(w);
 			*(float*) (particle + 0x38) = *(float*) (emitter + 0x48) * s[0] +
 				*(float*) (particle + 0x20);
 			*(float*) (particle + 0x3c) = *(float*) (emitter + 0x4c) * s[1] +
@@ -168,19 +168,19 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 				*(float*) (particle + 4) *= *(float*) (emitter + 0xa8);
 				*(float*) (particle + 8) *= *(float*) (emitter + 0xac);
 			}
-			age = (int) (tick - *(unsigned int*) (particle + 0x34));
+			age = (tick - *(unsigned int*) (particle + 0x34));
 			if (age < *(int*) (emitter + 0xc4)) {
 				fade = 1.0f - (float) (*(int*) (emitter + 0xc4) - age) *
 					*(float*) (emitter + 0x38);
-				*(char*) (particle + 0x4f) = (char) MAX(0.0f, MIN(255.0f,
+				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					fade * *(float*) (particle + 0x44)));
 			} else if (age < *(int*) (emitter + 0xc8)) {
-				*(char*) (particle + 0x4f) = (char) MAX(0.0f, MIN(255.0f,
+				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					*(float*) (particle + 0x44)));
 			} else if (age < *(int*) (emitter + 0xcc)) {
 				fade = (float) (*(int*) (emitter + 0xcc) - age) *
 					*(float*) (emitter + 0x3c);
-				*(char*) (particle + 0x4f) = (char) MAX(0.0f, MIN(255.0f,
+				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					fade * *(float*) (particle + 0x44)));
 			} else {
 				*(unsigned char*) (particle + 0x51) &= 0xfe;

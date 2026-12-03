@@ -1,3 +1,4 @@
+extern int LightingUpdateCount;
 /* ADDRESS: GOLD 0x00453980 */
 int __cdecl d3_ResetGeometryScratchState(void)
 {
@@ -6,6 +7,6 @@ int __cdecl d3_ResetGeometryScratchState(void)
     *(int*)0x5fcc70 = zero;
     *(int*)0x633b0c = zero;
     *(int*)0x633b08 = zero;
-    *(int*)0x633b10 = zero;
+    LightingUpdateCount = zero;
     return zero;
 }

@@ -101,7 +101,7 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 	d2_SetForm(h, 2);
 	win = d2_CurrentWindowId;
 	d2_SetForm(h, 1);
-	io_AppendText((char*) (name));
+	io_AppendText((name));
 	d2_SetForm(h, 4);
 #if defined(REBREW_GOLD)
 	rem = ((GuiWin*)d2_Windows)[d2_CurrentWindowId].height - 0x107;

@@ -91,20 +91,20 @@ int __cdecl d2_DrawPartyStoreItems(int x, int y, int mode)
 			d2_AddElementToWindow(px, py, 0x525, d2_CurrentWindowId);
 			d2_AddElementToWindow(px, py, e->id + 0xdf, d2_CurrentWindowId);
 			tx = px - 0x10;
-			lbl = d2_ShowTxt(tx, py - 0xf, &(*(char*)str_empty), d2_CurrentWindowId);
+			lbl = d2_ShowTxt(tx, py - 0xf, &(*str_empty), d2_CurrentWindowId);
 			((D2_CONTROL_TL*)d2_Controls)[lbl].font = 0x56;
 			((D2_CONTROL_TL*)d2_Controls)[lbl].width = 0x50;
 			((D2_CONTROL_TL*)d2_Controls)[lbl].value_06c = 1;
 			sprintf(text, "%i ", e->count);
 			strcat(text, g_14b52c0);
 			d2_SetLabelText(lbl, text);
-			lbl = d2_ShowTxt(tx, py + 0x34, &(*(char*)str_empty), d2_CurrentWindowId);
+			lbl = d2_ShowTxt(tx, py + 0x34, &(*str_empty), d2_CurrentWindowId);
 			((D2_CONTROL_TL*)d2_Controls)[lbl].font = 0x56;
 			((D2_CONTROL_TL*)d2_Controls)[lbl].width = 0x50;
 			((D2_CONTROL_TL*)d2_Controls)[lbl].value_06c = 1;
 			io_FormatTextBuffer(text, "%T", (int) gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count);
 			d2_SetLabelText(lbl, text);
-			total = (int)(gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count + total);
+			total = (gm_GetSeasonPrice(e->id, gm_ActiveTownIndex) * e->count + total);
 			n++;
 		}
 	}

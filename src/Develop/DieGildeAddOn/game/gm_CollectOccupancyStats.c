@@ -6,9 +6,9 @@
 #include "game_data.h"
 typedef struct StatsProto { unsigned char kind; char pad1[0x246]; unsigned char field247, field248; char tail[4]; } StatsProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define g_7f4e0c ((int*) 0x770cec)
-#define ADDR_85A20C 0x7d60ec
 #define lpGebaeudeINST (*(char**) 0x889f74)
 #define gm_BuildingSlotLimits ((unsigned short*) 0x617448)
 #define g_696180 (*(unsigned short*) 0x617450)
@@ -31,7 +31,6 @@ extern float gm_LastCityPopTime[];
 extern float g_6629c0;
 extern double g_6629c8;
 extern double g_664e60;
-#define ADDR_85A20C 0x85a20c
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
 #define ADDR_99F590 0x6157c0
 #else
@@ -131,21 +130,21 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 				}
 			}
 		}
-	} while ((int) (rec += 0x21c) < ADDR_85A20C);
+	} while ((int) (rec += 0x21c) < ((int) g_entity_base + 0x16c));
 	rec = (char*)lpGebaeudeINST;
 	for (n = 0x100; n != 0; n--) {
 		type = *(unsigned char*) rec;
 		if (type > 0 && type < 0x44 && *(short*) (rec + 0x27) != -1) {
-			proto = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type]; weight_a = weight_a + *(unsigned short*) (gm_BuildingSlotLimits + type * 4);
-			weight_b = weight_b + *(unsigned short*) (gm_BuildingSlotLimits + type * 4 + 2);
-			sum_c = sum_c + *(unsigned short*) (gm_BuildingSlotLimits + type * 4 + 1);
-			if (*(unsigned short*) (gm_BuildingSlotLimits + type * 4 + 1) != 0) {
+			proto = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type]; weight_a = weight_a + *(gm_BuildingSlotLimits + type * 4);
+			weight_b = weight_b + *(gm_BuildingSlotLimits + type * 4 + 2);
+			sum_c = sum_c + *(gm_BuildingSlotLimits + type * 4 + 1);
+			if (*(gm_BuildingSlotLimits + type * 4 + 1) != 0) {
 				sum_a = sum_a
 				    + proto->level;
 				sum_b = sum_b
 				    + proto->level_limit;
 			}
-			if (*(unsigned short*) (gm_BuildingSlotLimits + type * 4 + 3) != 0) {
+			if (*(gm_BuildingSlotLimits + type * 4 + 3) != 0) {
 				sum_d = sum_d
 				    + proto->level;
 				slot0_e = slot0_e
@@ -158,11 +157,11 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 	if (weight_a <= limit) {
 		weight_a = limit;
 	}
-	f = (float)total;
+	f = total;
 	oi[7] = weight_b;
 	oi[4] = total;
 	oi[8] = weight_a;
-	out[5] = (float) ((((double) sum_a / (double) sum_b)
+	out[5] = ((((double) sum_a / (double) sum_b)
 	    * ((double) sum_d / (double) slot0_e) + g_662908)
 	    * ((double) f / (double) weight_a) * (double) sum_c);
 	out[0] = gm_GetJusticeRating();
@@ -184,7 +183,7 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 	}
 	lit = gm_CalcWeightedLawFactor(buf_a);
 	w = gm_CalcLaw00And01Factor(buf_a);
-	out[2] = (float) ((g_6629c8 - ((double) lit * (double) g_6629c0
+	out[2] = ((g_6629c8 - ((double) lit * (double) g_6629c0
 	    + w * g_664e60)) * (double) accum);
 	f = flt_1_0 - out[2];
 	cell = f * out[0] * (flt_1_0 - out[1]) * (flt_1_0 - out[3]);

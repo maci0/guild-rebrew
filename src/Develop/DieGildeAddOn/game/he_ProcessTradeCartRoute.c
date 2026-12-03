@@ -87,25 +87,25 @@ void __cdecl he_ProcessTradeCartRoute(int action, char* rec)
 		job.f84 = 0;
 		job.f5c = 100 - (unsigned char) rec[0x12];
 		price = eval_ObjektPreis2Credits(*(unsigned short*) rec, 100) * g_665ee8;
-		value = (int) (price * (float) (100 - (unsigned char) rec[0x12]));
-		cm_RequestMoveCredits(-1, *(unsigned int*) (entity + 4), (char) gm_ActiveTownIndex, value);
+		value = (price * (float) (100 - (unsigned char) rec[0x12]));
+		cm_RequestMoveCredits(-1, *(unsigned int*) (entity + 4), gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((int) &job);
 		return;
 	}
-	entry = (char*) gm_GetChainNodeAtIndex(*(unsigned int*) (rec + 0x29),
+	entry = gm_GetChainNodeAtIndex(*(unsigned int*) (rec + 0x29),
 		*(unsigned int*) (rec + 0x2d));
 	if (entry != 0)
-		entry = (char*) gm_SearchTable67(*(unsigned int*) (entry + 4));
+		entry = gm_SearchTable67(*(unsigned int*) (entry + 4));
 	if (entry != 0) {
 		if (*(int*) (rec + 0x2d) == 0) {
-			previous = (unsigned char) rec[0x32];
+			previous = rec[0x32];
 			steps[0] = 0x0c;
 			steps[1] = 8;
 			steps[2] = 4;
 			steps[3] = 2;
 			steps[4] = 0;
 			next = steps[(unsigned char) rec[0x31]];
-			rec[0x32] = (char) (previous + 1);
+			rec[0x32] = (previous + 1);
 			if ((int) (unsigned char) (previous + 1) < next)
 				return;
 			rec[0x32] = 0;
@@ -123,7 +123,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, char* rec)
 			*(unsigned int*) (action + 0x84) = cm_SendSetAttribute();
 			return;
 		}
-		found = (char*) gm_EntityAccumulate(rec);
+		found = gm_EntityAccumulate(rec);
 		if (found != 0) {
 			memset(&job, 0, sizeof(job));
 			job.f9e = 1;

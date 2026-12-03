@@ -27,10 +27,10 @@ int __cdecl d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int
 	}
 	divisor = factor & 0xff;
 	width = *(unsigned short*) (sprite + 6);
-	if (width / divisor + x > *(int*) 0x5fed5c) {
+	if (width / divisor + x > d2_ClipRight) {
 		return 0;
 	}
-	if (width + x < *(int*) 0x6f0458) {
+	if (width + x < d2_ClipLeft) {
 		return 0;
 	}
 	if (height / divisor + y > *(int*) 0x5fed60) {
@@ -120,13 +120,13 @@ unsigned int __cdecl d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsi
 		return 0;
 	}
 	h = *(unsigned short*) ((char*) spr + 6);
-	if ((int) x + (int) h / (int) zoom > d2_ClipRight) {
+	if (x + (int) h / (int) zoom > d2_ClipRight) {
 		return 0;
 	}
-	if ((int) x + (int) h < d2_ClipLeft) {
+	if (x + (int) h < d2_ClipLeft) {
 		return 0;
 	}
-	if (d2_ClipBottom < (int) ((int) height / (int) zoom + (int) y)) {
+	if (d2_ClipBottom < ((int) height / (int) zoom + (int) y)) {
 		height = (d2_ClipBottom - (int) y) * zoom;
 	}
 	off = 0;
@@ -186,7 +186,7 @@ unsigned int __cdecl d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsi
 					n = (q[1] + off) / zoom;
 					if (n > 0) {
 						do {
-							if (g_7725fc <= (int) (row / (int) zoom + (int) y)) {
+							if (g_7725fc <= (row / (int) zoom + (int) y)) {
 								*d = *(unsigned short*) src;
 							}
 							src = (unsigned int*) ((char*) src + zoom * 2);

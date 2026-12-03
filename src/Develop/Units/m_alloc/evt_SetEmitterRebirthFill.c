@@ -18,7 +18,7 @@ int __cdecl evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
 
 	p = *objectRef;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) ((char*) evt_CurrentScript + 0x118), str_SetEmitterRebirthFill_invalid_handle);
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_SetEmitterRebirthFill_invalid_handle);
 		return 0;
 	}
 	p->b6 = *flag;

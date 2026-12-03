@@ -15,7 +15,7 @@ void __cdecl d3_NormalizeVector(float* v)
 	z = v[2];
 	y = v[1];
 	x = v[0];
-	len = (float) sqrt(x * x + y * y + z * z);
+	len = sqrt(x * x + y * y + z * z);
 	if (len != flt_0_0) {
 		len = flt_1_0 / len;
 		v[0] *= len;

@@ -35,6 +35,9 @@ extern char __cdecl SelectTextureSet(void*, void*, unsigned char, char);
 extern int __cdecl ch_AttachTransport(void*, void*);
 extern void __cdecl ch_SetVisible(void*, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+extern void* ch_CharacterSlots[];
+extern unsigned char g_entity_base[];
+extern char gm_EntitySlotTable[];
 extern int __cdecl d3_SelectSceneContext(int, int);
 extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 extern int __cdecl init_EnsureObjektSceneContext(char*);
@@ -44,17 +47,11 @@ extern int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
 #if defined(REBREW_GOLDDE)
-#define LS_CHARACTERS 0x1474f20
 #define LS_CHARACTERS_END 0x1475b20
 #define LS_ACTION_DESCRIPTORS 0x1475b40
-#define LS_ENTITY_BEGIN 0x79cd40
-#define LS_ENTITY_END 0x802140
 #else
-#define LS_CHARACTERS 0x14d0020
 #define LS_CHARACTERS_END 0x14d0c20
 #define LS_ACTION_DESCRIPTORS 0x14d0c40
-#define LS_ENTITY_BEGIN 0x7f4ca0
-#define LS_ENTITY_END 0x85a0a0
 #endif
 /* ADDRESS: GOLDTL 0x005238c0 */
 /* ADDRESS: GOLDDE 0x0050cb90 */
@@ -86,37 +83,37 @@ int __cdecl ls_LoadCharacter(void* stream)
 	alloc = 0;
 	count = 0;
 	total = d3_CurrentContextIndex;
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, (void*) stream)) {
+	if (!ls_ReadVfsDataChecked(&count, 4, 1, stream)) {
 		return 0;
 	}
 	i = 0;
 	if (count > 0) {
 		do {
-			e = ls_ReadCharacterRecord((void*) stream);
+			e = ls_ReadCharacterRecord(stream);
 			*(char**) (e + 0x12c) = gm_LookupEntityRecordById((int) *(char**) (e + 0x12c));
 			i++;
 		} while (i < count);
 	}
-	if (!ls_ReadVfsDataChecked(&count, 4, 1, (void*) stream)) {
+	if (!ls_ReadVfsDataChecked(&count, 4, 1, stream)) {
 		return 0;
 	}
 	i = 0;
 	if (count > 0) {
 		do {
-			e = ls_ReadCharacterRecord((void*) stream);
+			e = ls_ReadCharacterRecord(stream);
 			*(unsigned short**) (e + 0x12c) =
 				gm_QueryEntities(0, 2, 7, 1, *(unsigned int*) (e + 0x12c));
 			i++;
 		} while (i < count);
 	}
-	list = (unsigned int**) LS_CHARACTERS;
+	list = (unsigned int**) ch_CharacterSlots;
 	do {
 		rec = (char*) *list;
 		if (rec != 0) {
 			alloc = 0;
 			found = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (rec + 0x2c));
 			if (found != 0) {
-				alloc = gm_QueryEntities((int) *(unsigned int*) ((char*) found + 0x5d),
+				alloc = gm_QueryEntities(*(unsigned int*) ((char*) found + 0x5d),
 						     2, 6, 1, *(unsigned int*) (rec + 0x30));
 				if (alloc != 0 && *(short*) alloc != 0xfd) {
 					v = init_EnsureObjektSceneContext((char*) alloc);
@@ -153,10 +150,10 @@ int __cdecl ls_LoadCharacter(void* stream)
 				*(unsigned int*) (rec + 0x30) = *(unsigned int*) ((char*) alloc + 2);
 			}
 			if (*(int*) (rec + 0x34) != 0) {
-				if (*(char*) (rec + 0x1a8) != 0) {
+				if (rec[0x1a8] != 0) {
 					ch_SetBodyAttachment(rec, 2, rec + 0x1a8);
 				}
-				if (*(char*) (rec + 0x1e8) != 0) {
+				if (rec[0x1e8] != 0) {
 					p = strchr(rec + 0x1e8, '_');
 					if (p != 0) {
 						*p = 0;
@@ -166,14 +163,14 @@ int __cdecl ls_LoadCharacter(void* stream)
 				u = *(unsigned int**) (rec + 0x12c);
 				if (u != 0) {
 					target = (char*) *(int*) (rec + 0x34);
-					if ((unsigned int) u >= LS_ENTITY_BEGIN && (unsigned int) u < LS_ENTITY_END) {
+					if ((unsigned int) u >= (int) gm_EntitySlotTable && (unsigned int) u < (int) g_entity_base) {
 						d3_SetObjectRotation(target, rec + 0x48);
 						sprintf(target, s_68b0d8, u[1]);
 						*(unsigned int*) (target + 0x204) = (unsigned int) u;
 						*(unsigned int*) (target + 0x48) = (unsigned int) *(unsigned short*) u | 0x3000000;
 						*(unsigned int*) ((char*) u + 0x184) = (unsigned int) rec;
 						if (*(char**) ((char*) u + 0x17c) != 0) {
-							*(char*) ((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
+							*((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
 						}
 						ch_UpdateHeldObjectAttachment(u);
 					} else {
@@ -205,7 +202,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 								*(unsigned char*) &tex = 0;
 							}
 							SelectTextureSet(found, *(void**) ((char*) found + 0x1cc),
-									 (unsigned char) tex, 1);
+									 tex, 1);
 							ch_AttachTransport(rec, found);
 							*(unsigned int*) ((char*) found + 0x224) = 1;
 							d3_BindEntitySceneObject(found, u, 1);
@@ -234,32 +231,32 @@ int __cdecl ls_LoadCharacter(void* stream)
 		do {
 			u = (unsigned int*) (tp_ch_ActionQueue + i);
 			memset(u, 0, 0x194);
-			if (!ls_ReadVfsDataChecked(&t, 1, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked(&t, 1, 1, stream)) {
 				return 0;
 			}
-			*(char*) ((char*) u + 9) = t;
-			if (!ls_ReadVfsDataChecked((char*) u + 0xc, 4, 1, (void*) stream)) {
+			*((char*) u + 9) = t;
+			if (!ls_ReadVfsDataChecked((char*) u + 0xc, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x14, 4, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0x14, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x30, 0x20, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0x30, 0x20, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x50, 0x20, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0x50, 0x20, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0xf0, 0xa0, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0xf0, 0xa0, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x190, 1, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0x190, 1, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x24, 4, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0x24, 4, 1, stream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((char*) u + 0x28, 4, 1, (void*) stream)) {
+			if (!ls_ReadVfsDataChecked((char*) u + 0x28, 4, 1, stream)) {
 				return 0;
 			}
 			n++;
@@ -268,20 +265,20 @@ int __cdecl ls_LoadCharacter(void* stream)
 	}
 	i = 0;
 	do {
-		rec = (char*) ((char*) tp_ch_ActionQueue + i);
+		rec = (tp_ch_ActionQueue + i);
 		u = (unsigned int*) rec;
 		type = *(unsigned char*) (rec + 9);
 		if (type == 0) {
 			goto check_actions;
 		}
-		v = (int) *(unsigned int*) ((char*) LS_CHARACTERS + u[5] * 4);
+		v = *(unsigned int*) ((char*) ch_CharacterSlots + u[5] * 4);
 		u[5] = v;
 		if (v == 0) {
 			goto clear_record;
 		}
-		v = ch_GetQueueEntryByIndex((int) u[9]);
+		v = ch_GetQueueEntryByIndex(u[9]);
 		u[9] = v;
-		u[10] = ch_GetQueueEntryByIndex((int) u[10]);
+		u[10] = ch_GetQueueEntryByIndex(u[10]);
 		u[3] = 0;
 		*u = *(unsigned int*) ((char*) LS_ACTION_DESCRIPTORS + (unsigned int) type * 0x4c);
 		if (v == 0) {
@@ -292,13 +289,13 @@ int __cdecl ls_LoadCharacter(void* stream)
 				*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
 			} else {
 				sprintf(path, s_6a2430, type);
-				*(char*) (rec + 9) = 0;
+				rec[9] = 0;
 			}
 		}
-		if (*(char*) (rec + 9) == 0x33) {
+		if (rec[9] == 0x33) {
 			e = (char*) gm_StartFilteredEntitySearch(1, 1, u[0xd]);
 			if (e != 0) {
-				alloc = gm_QueryEntities((int) *(unsigned int*) (e + 0x5d),
+				alloc = gm_QueryEntities(*(unsigned int*) (e + 0x5d),
 						     2, 6, 1, u[0xe]);
 				if (alloc != 0 && *(short*) alloc != 0xfd) {
 					v = init_EnsureObjektSceneContext((char*) alloc);
@@ -311,7 +308,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 				u[0xc] = 0;
 				u[0x5c] = 0;
 			}
-		} else if (*(char*) (rec + 9) == 0x2d) {
+		} else if (rec[9] == 0x2d) {
 			u[0x55] = 0xffffffff;
 			u[0x3d] = 0;
 		}

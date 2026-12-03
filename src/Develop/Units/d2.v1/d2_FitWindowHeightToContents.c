@@ -24,7 +24,7 @@ void __cdecl d2_FitWindowHeightToContents(int win)
 	}
 	n = p->count;
 	if (n > 0) {
-		e = (char*) d2_Controls + 0x14;
+		e = d2_Controls + 0x14;
 		y = p->top;
 		while (n > 0) {
 			if (*(int*) (e + 8) + *(int*) e > y + v) {

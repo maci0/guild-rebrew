@@ -2,6 +2,7 @@ extern int g_67fca8;
 extern int g_67fca4;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
+extern int g_current_year;
 
 int __cdecl hst_ParseDate(int pos, int n, int* out, int a1);
 void __cdecl hst_ParseText_Real(char* out, int pos);
@@ -10,7 +11,7 @@ void __cdecl hst_ParseText_Real(char* out, int pos);
 #define g_67fca8 (*(int*)0x601040)
 #define g_67fca4 (*(int*)0x60103c)
 #define hst_HistoryTextActive (*(unsigned char*)0x6f0724)
-#define gm_GameTime (*(int*)0x770ae0)
+#define gm_GameTime g_current_year
 #endif
 
 /* ADDRESS: GOLDTL 0x004b33c0 */

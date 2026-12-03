@@ -15,7 +15,7 @@ char* __cdecl d3sm_CreateMap(int a1, int n, int a3)
 	char* g = 0;
 
 	if (n != 0) {
-		g = (char*) m_alloc(0x34, g_67bd1c);
+		g = m_alloc(0x34, g_67bd1c);
 		*(int*) (g + 0x30) = a3;
 		*(int*) (g + 0x20) = abs(n);
 		*(void**) (g + 0x28) = m_alloc(abs(n) * abs(n), g_67bd08);

@@ -15,8 +15,8 @@ int __cdecl gm_CalcProzessBasePenalty(char* action)
 	int v;
 	int k;
 
-	p = (char*) action;
-	n = (int) (*(float*) (p + 4) - 1.0f);
+	p = action;
+	n = (*(float*) (p + 4) - 1.0f);
 	f = *(float*) (p + 4);
 	frac = f - floor(f);
 	v = gm_LookupEntityRecordById(*(int*) (p + 0x18));

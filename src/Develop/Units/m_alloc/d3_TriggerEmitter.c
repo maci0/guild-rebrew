@@ -11,7 +11,7 @@ int __cdecl d3_TriggerEmitter(char** objectRef)
 
 	p = *objectRef;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) ((char*) evt_CurrentScript + 0x118), str_TriggerEmitter_invalid_handle);
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_TriggerEmitter_invalid_handle);
 		return 0;
 	}
 	p[0xcd] |= 2;

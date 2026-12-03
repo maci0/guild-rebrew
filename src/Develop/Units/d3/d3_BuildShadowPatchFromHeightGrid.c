@@ -109,7 +109,7 @@ int __cdecl d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int
 	ops = *(GOLDTL_BufferVtbl**) vb;
 	ops->Unlock(vb);
 	verts = 0;
-	th = (int) (25.0f / scale[1]);
+	th = (25.0f / scale[1]);
 
 	i = 0;
 	while (i < h) {
@@ -121,18 +121,18 @@ int __cdecl d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int
 				h2 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j);
 				if (abs(h0 - h1) <= th && abs(h0 - h2) <= th
 					&& abs(h1 - h2) <= th) {
-					((unsigned short*) idxs)[0] = (unsigned short) (i * (w + 1) + j);
-					((unsigned short*) idxs)[1] = (unsigned short) (i * (w + 1) + j + 1);
-					((unsigned short*) idxs)[2] = (unsigned short) ((i + 1) * (w + 1) + j);
+					((unsigned short*) idxs)[0] = (i * (w + 1) + j);
+					((unsigned short*) idxs)[1] = (i * (w + 1) + j + 1);
+					((unsigned short*) idxs)[2] = ((i + 1) * (w + 1) + j);
 					idxs = (char*) idxs + 6;
 					count++;
 				}
 				h3 = *(unsigned char*)(base + (rect[2] + i + 1) * stride + rect[0] + j + 1);
 				if (abs(h3 - h1) <= th && abs(h3 - h2) <= th
 					&& abs(h1 - h2) <= th) {
-					((unsigned short*) idxs)[0] = (unsigned short) (i * (w + 1) + j + 1);
-					((unsigned short*) idxs)[1] = (unsigned short) ((i + 1) * (w + 1) + j + 1);
-					((unsigned short*) idxs)[2] = (unsigned short) ((i + 1) * (w + 1) + j);
+					((unsigned short*) idxs)[0] = (i * (w + 1) + j + 1);
+					((unsigned short*) idxs)[1] = ((i + 1) * (w + 1) + j + 1);
+					((unsigned short*) idxs)[2] = ((i + 1) * (w + 1) + j);
 					idxs = (char*) idxs + 6;
 					count++;
 				}

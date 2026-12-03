@@ -32,6 +32,8 @@ typedef struct
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_1043060;
+extern char d3_SceneRootSentinel[];
+extern char* d3_SceneRootSentinelTail;
 
 void __cdecl d3_VisitSceneObjects(D3_SCENE_CTX* s, D3_SCENE_OBJ* o, int mask, void* fn, void* ctx);
 void __cdecl d3_TransferObjectSceneCallback(void);
@@ -42,12 +44,11 @@ char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (
 unsigned char __cdecl d3_RefreshObjectEffects(int, int*);
 char __cdecl d3_InitializeSceneLevel(char*);
 void __cdecl d3_InflateObject(char*);
-#define d3_ActiveScene (*(int*)0x5fb5b0)
 #define d3_ObjectListHead (*(int*)0xfc52f0)
-#define g_1042538 (*(int*)0xfc28f4)
+#define g_1042538 (*(int*) &d3_SceneRootSentinelTail)
 #define d3_SceneRenderListHead (*(int*)0xfb98f4)
 #define g_1040958 (*(int*)0xfb9598)
-#define d3_SceneObjectSentinel ((char*)0xfc2700)
+#define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define g_1043060 (*(char*)0xfc5100)
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx) d3_VisitSceneObjectsUntilStopped((char*)(s), (char*)(o), (mask), (char (__cdecl*)(char*, void*))(fn), (ctx))
 #define d3_TransferObjectSceneCallback d3_RefreshObjectEffects

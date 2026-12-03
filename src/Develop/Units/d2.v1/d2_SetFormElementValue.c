@@ -33,7 +33,7 @@ void __cdecl d2_SetFormElementValue(int idx, int slot, int value1, int value2, i
 		return;
 	}
 	e = &((D2_CONTROL_TL*)d2_Controls)[((int*) w->i[0x28 / 4])[idx]];
-	if ((*(int*)&e->kind) == 0x41) {
+	if ((*&e->kind) == 0x41) {
 		sub = (char*) (*(int*)&e->data);
 		if (*(int*) (sub + 0x28) & 1) {
 			if (strlen((char*) value1) > 0xfe) {
@@ -49,14 +49,14 @@ void __cdecl d2_SetFormElementValue(int idx, int slot, int value1, int value2, i
 			return;
 		}
 	}
-	if ((*(int*)&e->kind) == 0x45) {
-		(*(int*)&e->payload.fields.value_090) = value1;
-		(*(int*)&e->payload.fields.value_094) = value2;
-		(*(int*)&e->payload.fields.value_08c) = value3;
+	if ((*&e->kind) == 0x45) {
+		(*&e->payload.fields.value_090) = value1;
+		(*&e->payload.fields.value_094) = value2;
+		(*&e->payload.fields.value_08c) = value3;
 		if (*((unsigned char*)&e->payload.fields.value_098) & 0x10) {
-			(*(int*)&e->payload.fields.value_0a0) = value4;
+			(*&e->payload.fields.value_0a0) = value4;
 		}
-	} else if ((*(int*)&e->value_058) != 0 || (*(int*)&e->value_05c) != 0) {
-		(*(int*)&e->value_03c) = (*(int*)&e->value_038) = (unsigned char) value1;
+	} else if ((*&e->value_058) != 0 || (*&e->value_05c) != 0) {
+		(*&e->value_03c) = (*&e->value_038) = (unsigned char) value1;
 	}
 }

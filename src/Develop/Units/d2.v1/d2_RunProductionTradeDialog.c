@@ -151,9 +151,9 @@ int __cdecl d2_RunProductionTradeDialog(char* building)
 							do {
 								if (*p == 0xffff)
 									break;
-								row = *(char**) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].ptr_17c;
+								row = *(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].ptr_17c;
 								if (row && (*row == 3) && (*(int*) (row + 0x10) == *(int*) (building + 1)) && (*(unsigned short*) (row + 0xac) == *(unsigned int*) (d2_ProductionPanels + k * 0x58)))
-									*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 1;
+									*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 1;
 								p += 10;
 							} while ((int) p < 0x7e35d0);
 						} else {
@@ -169,7 +169,7 @@ int __cdecl d2_RunProductionTradeDialog(char* building)
 							req.f16 = 0;
 							req.f20 = 0;
 							req.flag36 = 1;
-							req.f8 = *(unsigned int*) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)].entity_id;
+							req.f8 = *(unsigned int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)].entity_id;
 							req.f12 = *(unsigned int*) (building + 1);
 							req.c28 = gm_GameTime;
 							req.c2c = gm_GameTimeHour;
@@ -190,7 +190,7 @@ located:
 									break;
 								if (p[4]) {
 									he_AssignActionSlot(building, sv_SelectedBuilding, *p, found);
-									*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 0;
+									*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 0;
 								}
 								p += 10;
 							} while ((int) p < 0x7e35d0);
@@ -218,7 +218,7 @@ located:
 				do {
 					if (*p == 0xffff)
 						break;
-					*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 0;
+					*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 0;
 					p += 10;
 				} while ((int) p < 0x7e35d0);
 			} else {
@@ -228,12 +228,12 @@ located:
 		}
 		m = gm_QueryEntities(*(unsigned int*) (t + 0x14), 1, 4, 0x17);
 		if (m) {
-			acc = (int*) (0x779160 + count * 0x58);
+			acc = (int*) (d2_ProductionPanels + count * 0x58);
 			do {
 				if (*(int*) (m + 0xe) > 1) {
 					found = 1;
 					for (i = 0; (i < count) && found; i++) {
-						if (*(unsigned int*) (0x779160 + i * 0x58) == *(unsigned short*) m)
+						if (*(unsigned int*) (d2_ProductionPanels + i * 0x58) == *(unsigned short*) m)
 							found = 0;
 					}
 					if (found) {
@@ -248,7 +248,7 @@ located:
 			} while (m);
 		}
 		if (count > 0) {
-			acc = (int*) 0x779160;
+			acc = (int*) d2_ProductionPanels;
 			for (i = count; i > 0; i--) {
 				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, *acc);
 				if (m)

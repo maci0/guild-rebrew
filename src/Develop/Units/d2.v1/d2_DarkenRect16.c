@@ -1,3 +1,4 @@
+extern int g_67d96c;
 void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 {
 	unsigned int cnt;
@@ -7,7 +8,7 @@ void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 	do {
 		cnt = *(unsigned int*) 0xf8a634;
 		if (cnt & 1) {
-			*(unsigned short*) dst = (unsigned short) (*(unsigned short*) dst >> 1 & 0x3def);
+			*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & 0x3def);
 			dst = (unsigned int*) ((char*) dst + 2);
 		}
 		cnt >>= 1;
@@ -16,7 +17,7 @@ void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 			dst++;
 			cnt--;
 		}
-		pitch = *(unsigned int*) 0x5fed64;
+		pitch = *(unsigned int*) &g_67d96c;
 		dst = (unsigned int*) ((char*) dst + (pitch - *(unsigned int*) 0xf8a634) * 2);
 		height--;
 	} while (height != 0);

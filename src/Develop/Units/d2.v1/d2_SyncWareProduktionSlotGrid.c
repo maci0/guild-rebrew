@@ -18,10 +18,8 @@ int __cdecl CountDisplayCounters(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57b8e0: BSS table delta -0x57c80 */
 #define SYNC_BSS(addr) ((addr) - 0x57c80)
-#define ADDR_67D370 0x627b78
 #else
 #define SYNC_BSS(addr) (addr)
-#define ADDR_67D370 0x67d370
 #endif
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDE 0x0057b8e0 */
@@ -111,7 +109,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			if (*q == 0x17 || *q == 0x25)
 				goto add16;
 		} else {
-			if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*ent])) == 0x17)
+			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*ent])) == 0x17)
 				goto add16;
 		}
 
@@ -198,7 +196,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 
 	if ((d2_SelectedEntityUiFlags & 0x200) != 0 && g_14ce8d8 != 0 && !CountDisplayCounters()) {
 		for (p = (unsigned int*) SYNC_BSS(0x778dc0); (int) p < SYNC_BSS(0x779140); p += 0xe) {
-			if (*p == (unsigned int) -1 || *p != *(unsigned int*) ADDR_67D370)
+			if (*p == (unsigned int) -1 || *p != *(unsigned int*) &d2_CurrentElementId)
 				continue;
 			ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
 			if (ent == 0)
@@ -208,12 +206,12 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else
 				cat = *(unsigned int*) (ent + 0xe) + 1;
 			cm_BeginPacketFieldDelta((int) ent, *(int*) (ent + 1));
-			cm_AppendCommandSyncField(4, 1, (int) ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
+			cm_AppendCommandSyncField(4, 1, ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			*(int*) (ent + 0xe) = cat;
 		}
 		for (p = (unsigned int*) SYNC_BSS(0x779700); (int) p < SYNC_BSS(0x7798c0); p += 0xe) {
-			if (*p == (unsigned int) -1 || *p != *(unsigned int*) ADDR_67D370)
+			if (*p == (unsigned int) -1 || *p != *(unsigned int*) &d2_CurrentElementId)
 				continue;
 			ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
 			if (ent == 0)
@@ -223,7 +221,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else
 				cat = *(unsigned int*) (ent + 0xe) + 1;
 			cm_BeginPacketFieldDelta((int) ent, *(int*) (ent + 1));
-			cm_AppendCommandSyncField(4, 1, (int) ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
+			cm_AppendCommandSyncField(4, 1, ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			*(int*) (ent + 0xe) = cat;
 		}

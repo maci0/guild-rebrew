@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/client_types.h"
+extern unsigned char g_entity_base[];
 
 typedef struct Hit4ad6a0 {
 	char* p;
@@ -35,6 +36,8 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
+extern int g_current_year;
+extern unsigned char g_slot_table[414720];
 
 int __cdecl amt_FindOfficeSlotByType(int id, int* out);
 char* __cdecl amt_GetOfficeOverlord(int kind);
@@ -47,19 +50,13 @@ void __cdecl amt_SendSpecialOfficeSlot(int a1);
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */
 #if defined(REBREW_GOLD)
-#define ADDR_85A0A0 0x7d5f80
 #define g_7728d0 (*(int*)0x6f0720)
 #define g_664e10 ((int*)0x5edb78)
 #define g_664e34 ((int*)0x5edb9c)
-#define gm_EntitySlotTable ((char*)0x770b80)
-#define gm_GameTime (*(int*)0x770ae0)
-#define gm_GameTimeHour (*(int*)0x770ae4)
-#define gm_GameTimeSliceDword (*(int*)0x770ae8)
-#define gm_GameTimeTailWord (*(short*)0x770aec)
+#define gm_EntitySlotTable ((char*) g_slot_table)
+#define gm_GameTime g_current_year
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
-#define ADDR_85A0A0 0x802140
 #else
-#define ADDR_85A0A0 0x85a0a0
 #endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
 /* ADDRESS: GOLDDE 0x0049b9e0 */
@@ -98,7 +95,7 @@ void __cdecl amt_AssignSpecialOffices(void)
 			count++;
 		}
 		rec += 0x21c;
-	} while ((int) rec < ADDR_85A0A0);
+	} while ((int) rec < (int) g_entity_base);
 	obj = amt_GetOfficeOverlord(id);
 	if (obj == 0) {
 		for (i = 0; i < count; i++) {
@@ -123,7 +120,7 @@ void __cdecl amt_AssignSpecialOffices(void)
 		}
 	}
 	if (best != 0) {
-		amt_SendOfficeCommand((unsigned char) info[0], best, 0, 1, 0xff);
+		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
 			msg.timestamp.a = gm_GameTime;
 			msg.timestamp.b = gm_GameTimeHour;

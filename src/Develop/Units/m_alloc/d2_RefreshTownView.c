@@ -105,12 +105,11 @@ struct town_frame {
 	char buf[0x100];	/* 0x220 */
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int gm_GameTime;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x511170: addresses read from its body (D18) */
 #define ADDR_6A24D8 0x64ca10
-#define ADDR_7F4C00 0x79cca0
 #else
 #define ADDR_6A24D8 0x6a24d8
-#define ADDR_7F4C00 0x7f4c00
 #endif
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDE 0x00511170 */
@@ -270,7 +269,7 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 
 	d2_UpdateBuildingGroundplan(a1);
 	d2_SelectFont(0x55);
-	gm_PackGameTime((int*) ADDR_7F4C00, (char*) &fr.pos);
+	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {
 		sprintf(fr.text, (char*) 0x6a2e5c,
 			*(int*) (0x14a5450
@@ -292,7 +291,7 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 	fr.tmp = *(int*) 0x7f4c06 % 0x3c;
 	d2_DrawSpriteFromSet(g_1040494 - 0x50, 0x11, d2_ScreenSurface,
 		     d2_GetResourceData(0x581),
-		     (int) (fr.tmp * *(double*) 0x664108));
+		     (fr.tmp * *(double*) 0x664108));
 
 	fr.tmp = (*(int*) 0x7f4c04 & 0xffff) * 0x3c + *(int*) 0x7f4c06;
 	d2_DrawSpriteFromSet(g_1040494 - 0x50, 0x11, d2_ScreenSurface,
@@ -314,7 +313,7 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 			d2_SetSlotVisibility(g_6a2590, 0);
 			d2_SetSlotVisibility(g_6a2594, 1);
 			((D2_CONTROL_TL*) d2_Controls)[g_6a2594].value_088 =
-				(int) (fmod((double) *(float*) (d3_ActiveCamera + 0x88),
+				(int) (fmod(*(float*) (d3_ActiveCamera + 0x88),
 					    *(double*) 0x662958)
 				       * *(float*) 0x665dc8
 				       * *(double*) 0x665dc0
@@ -397,7 +396,7 @@ hidden:
 	if (g_6a25a4 != -1) {
 		if (val != 0) {
 			fr.tmp = gm_AmountToUnits(val, si);
-			io_FormatTextBuffer(fr.text, (int) 0x6a2e48,
+			io_FormatTextBuffer(fr.text, 0x6a2e48,
 				     (int) (double) fr.tmp, si);
 			d2_SetLabelText(g_6a25a4, fr.text);
 		} else {

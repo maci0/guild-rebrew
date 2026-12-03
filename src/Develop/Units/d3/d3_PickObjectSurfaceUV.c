@@ -100,8 +100,8 @@ unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int inde
 	fr.w2 = -1.0e10f;
 	fr.t1 = -1.0e10f;
 	for (i = 0; i < 4; i++) {
-		float fx = (float) fabs(fr.ctx.uv[i][0]);
-		float fy = (float) fabs(fr.ctx.uv[i][1]);
+		float fx = fabs(fr.ctx.uv[i][0]);
+		float fy = fabs(fr.ctx.uv[i][1]);
 
 		if (fy - fx > fr.t1) {
 			fr.t1 = fy - fx;

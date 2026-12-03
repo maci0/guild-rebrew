@@ -23,10 +23,10 @@ int __cdecl ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut)
 
 	t = gm_CalcPersonWealth(e->id);
 	m = gm_SumQueryEntryValues(e->stock, gm_ActiveTownIndex);
-	v = (int) (m * 0.25f);
-	thr[0] = (int) (t * 0.01f);
-	thr[1] = (int) (t * 0.015f);
-	thr[2] = (int) (t * 0.02f);
+	v = (m * 0.25f);
+	thr[0] = (t * 0.01f);
+	thr[1] = (t * 0.015f);
+	thr[2] = (t * 0.02f);
 	if (v > thr[2]) {
 		i = 2;
 	} else if (v > thr[1]) {

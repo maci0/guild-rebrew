@@ -31,6 +31,7 @@ extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 extern int gm_TargetPersonTypeMask, g_66601c;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern int d2_CurrentElementId;
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
 char* __cdecl d2_OpenTargetPicker(int*, int, int, void*);
@@ -58,12 +59,10 @@ void __cdecl d2_DestroyForm(int);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c6d10: addresses read from its body (D18) */
 #define ADDR_6AD46C 0x656f74
 #define ADDR_6AD434 0x656f3c
-#define ADDR_67D370 0x627b78
 #define ADDR_6AD454 0x656f5c
 #else
 #define ADDR_6AD46C 0x6ad46c
 #define ADDR_6AD434 0x6ad434
-#define ADDR_67D370 0x67d370
 #define ADDR_6AD454 0x6ad454
 #endif
 /* ADDRESS: GOLDTL 0x005e5a50 */
@@ -128,7 +127,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {
-			int clicked = *(int*) ADDR_67D370;
+			int clicked = d2_CurrentElementId;
 			if (clicked == ids[0]) {
 				if (gm_CheckEntityStock((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], val, gm_ActiveTownIndex) != 0) {
 					cm_RequestChangeBits(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, 0x1cc, 4, 0x10, 0);

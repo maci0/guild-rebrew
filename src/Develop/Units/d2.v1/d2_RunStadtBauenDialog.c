@@ -107,7 +107,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 			ofs = 0;
 		}
 		cost = gm_CalcBuildingCost((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[
-		    (unsigned short)gm_LocalPlayerSlot], cat);
+		    gm_LocalPlayerSlot], cat);
 		last = rec->kind;
 		raw = d2_AddElementToWindow(ofs + 0x30, row - 0x30, cat + 0x427,
 		    d2_CurrentWindowId);
@@ -115,14 +115,14 @@ void __cdecl d2_RunStadtBauenDialog(void)
 		((D2_CONTROL_TL*)d2_Controls)[raw].value_05c = 1;
 		((D2_CONTROL_TL*)d2_Controls)[raw].flags_1d0 = 3;
 		src = *(char**) (cat * 0x38 + 0x14a6558);
-		dst = (char*) ((char*) &((D2_CONTROL_TL*)d2_Controls)[raw] + 0xcc);
+		dst = ((char*) &((D2_CONTROL_TL*)d2_Controls)[raw] + 0xcc);
 		do {
 			c = *src++;
 			*dst++ = c;
 		} while (c != 0);
 		((D2_CONTROL_TL*)d2_Controls)[raw].value_1cc = 0x54;
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
-		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, 0x6b5c60, d2_CurrentWindowId);
+		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, (int) &str_empty, d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
 		d2_SetLabelText(ent, key);
 		ofs += 0x60;
@@ -179,7 +179,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 		}
 		if (io_RightButtonReleased != 0)
 			d2_DialogCloseRequested = 1;
-		if (main_RunFrameLoop(0x599b00, 0x657c7) == 0) {
+		if (main_RunFrameLoop((int) d2_RunStadtBauenDialog, 0x657c7) == 0) {
 			if (dlg != -1)
 				d2_DestroyForm(dlg);
 			g_7746f8 = 0;

@@ -1,6 +1,10 @@
+extern char d2_FormPageWindows[];
 int __cdecl d2_SelectFont(int);
 int __cdecl d2_DrawWordWrappedText(int, int, int, int, int, int, int);
 
+extern char * d2_Controls;
+extern int d2_ScreenSurface;
+extern char d2_WindowElementIdView[];
 /* ADDRESS: GOLDTL 0x00532b40 */
 void __cdecl d2_DrawActiveFormLabels(void)
 {
@@ -10,17 +14,17 @@ void __cdecl d2_DrawActiveFormLabels(void)
 	int* tbl;
 
 	d2_SelectFont(0x54);
-	for (rec = 0x1038144; rec < 0x1040484; rec += 0x2bc) {
+	for (rec = (int) d2_FormPageWindows; rec < ((int) d2_FormPageWindows + 0x8340); rec += 0x2bc) {
 		if (*(int*) (rec + 0x18c) != 1) {
 			continue;
 		}
 		idx = *(int*) rec * 972;
-		v = *(int*) (0x10161bc + idx);
-		tbl = (int*) *(int*) 0x1015ea0;
+		v = *(int*) (d2_WindowElementIdView + idx);
+		tbl = (int*) *(int*) &d2_Controls;
 		if (tbl[v * 189 + 18] != 0) {
 			continue;
 		}
 		d2_DrawWordWrappedText(*(int*) (0x1015f44 + idx), *(int*) (0x1015f48 + idx) - 0x14,
-			0xa0, 0x60, *(int*) 0x77250c, rec + 0x230, 0x20);
+			0xa0, 0x60, d2_ScreenSurface, rec + 0x230, 0x20);
 	}
 }

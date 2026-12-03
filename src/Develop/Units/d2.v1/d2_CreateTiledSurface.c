@@ -78,12 +78,12 @@ Tiles* __cdecl d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int s
 	if (tile >= g_67dac0) {
 		tile = g_67dac0;
 	}
-	cols = (int) (w / (float) tile + 0.99f);
-	rows = (int) (h / (float) tile + 0.99f);
+	cols = (w / (float) tile + 0.99f);
+	rows = (h / (float) tile + 0.99f);
 	cells = cols * rows;
 	res = d2_AllocShapeBuffer(cells, cells);
-	res->w = (short) w;
-	res->h = (short) h;
+	res->w = w;
+	res->h = h;
 	res->x = 0;
 	res->y = 0;
 	res->hdr[0] = 0;

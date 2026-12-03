@@ -63,7 +63,7 @@ void __cdecl d2_UpdateProgressOverlay(int phase, int cur, int max)
 		x = *(float*) 0xfe73c8 * 0.5f + *(float*) 0xfe73a8 - 205.0f;
 		d2_SuppressOverlay = 1;
 		g_774710 = 0;
-		g_6a2bdc = d2_CreateValueGauge((int) x, g_00fb9070 - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
+		g_6a2bdc = d2_CreateValueGauge(x, g_00fb9070 - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
 		d2_SetElementValue(g_6a2bdc, 0, 0x190, 0);
 		back = *(D2_PROGRESS_SURF**) 0x6ed92c;
 		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (void*) d2_ScreenSurface, 0, 0, back);
@@ -110,7 +110,7 @@ void __cdecl d2_UpdateProgressOverlay(int phase, int cur, int max)
 		d2_SuppressOverlay = 1;
 		d2_UpdateHudVisibility(0);
 		d2_MarkDialogFormControls(1);
-		((ClearFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[36])(((D3D_DEVICE_VIEW*)g_6b5de0), 0, 0, 1, 0, 1.0f, 0);
+		((ClearFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[36])((g_6b5de0), 0, 0, 1, 0, 1.0f, 0);
 		g_774710 = 0;
 		g_6a2bdc = d2_CreateValueGauge(g_1040494 / 2 - 0xcd, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
 		d2_SetElementValue(g_6a2bdc, 0, 0x190, 0);

@@ -22,7 +22,7 @@ void __cdecl he_StartElectionCampaign(char* p)
 	*(pos14_7f4c00*) (p + 0xb0) = gm_GameTime;
 	gm_AddTime(p + 0xb0, 0x18, 0, 0);
 	*(int*) (p + 0xb6) = 0;
-	*(short*) (p + 0xb4) = (short) (gm_RandomMod(4) + 0x13);
+	*(short*) (p + 0xb4) = (gm_RandomMod(4) + 0x13);
 	*(int*) (p + 0xc0) = 1;
 	*(int*) (p + 0x84) = cm_SendSetHE(0, (unsigned char*) p);
 }

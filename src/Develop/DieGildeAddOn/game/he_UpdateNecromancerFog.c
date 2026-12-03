@@ -2,12 +2,14 @@
 
 
 /* 'sPgf': tag the effect object with its owner id */
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #define FX_MAGIC 0x66675073
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl evt_FindScriptById(int);
 char* __cdecl evt_LoadGfxScript(const char* name);
 void __cdecl d3_SelectSceneContext(int, int);
@@ -20,14 +22,14 @@ void __cdecl he_FreeAction(char*);
 void __cdecl he_UpdateNecromancerFog(char* u)
 {
 	float pos[4];
-	char* q;
-	char* e;
+	HE_ACTION_RECORD* q;
+	BUILDING_RECORD* e;
 	char* o;
 	int saved;
 
 	q = he_StartHandlungSearch(1, 1, *(int*) (u + 0xac));
 	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0x10));
-	if (e == 0 || *(char**) (e + 0x61) == 0 || q == 0 || *(int*) (q + 0x70) == -2 || *(int*) (q + 0x70) == -1) {
+	if (e == 0 || e->f_61.p == 0 || q == 0 || q->f_70 == -2 || q->f_70 == -1) {
 		o = evt_FindScriptById(*(int*) (u + 0xb0));
 		if (o != 0 && *(int*) o == FX_MAGIC && *(int*) (o + 4) == *(int*) (u + 0x10)) {
 			saved = d3_CurrentContextIndex;
@@ -61,7 +63,7 @@ void __cdecl he_UpdateNecromancerFog(char* u)
 	*(int*) (o + 4) = *(int*) (u + 0x10);
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	d3_TransformPoint(*(char**) (e + 0x61), *(char**) (e + 0x61) + 0x4c, pos);
+	d3_TransformPoint(e->f_61.p, e->f_61.p + 0x4c, pos);
 	pos[1] += 500.0f;
 	evt_CallScriptFunction(o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
 	*(int*) (o + 0x104) = 0;

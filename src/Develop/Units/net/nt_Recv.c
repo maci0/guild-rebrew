@@ -8,6 +8,7 @@ extern int g_14cbc84;
 
 extern int (__stdcall* g_662384)(unsigned int s, char* buf, int len, int flags);
 extern int (__stdcall* g_662364)(void);
+extern int cm_LastSyncCount;
 
 void __cdecl nt_CloseClientConnection(void);
 void __cdecl nt_LogWinsockError(int err);
@@ -20,7 +21,7 @@ void __cdecl nt_RecordPacketStats(char* buf, int len, int flag);
 #define NT_RECV_FORMAT_TYPE_0E ((char*)0x623978)
 #define NT_RECV_FORMAT_SEQUENCE ((char*)0x623930)
 #else
-#define NT_RECV_SYNC_COUNT (*(int*)0xaecde0)
+#define NT_RECV_SYNC_COUNT cm_LastSyncCount
 #define NT_RECV_FORMAT_SYNC ((char*)0x678ba0)
 #define NT_RECV_FORMAT_TYPE_0E ((char*)0x678b60)
 #define NT_RECV_FORMAT_SEQUENCE ((char*)0x678b18)

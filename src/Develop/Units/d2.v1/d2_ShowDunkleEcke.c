@@ -83,13 +83,13 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 	do {
 		for (j = 0; j < 3; j++) {
 			q = (int*) (a1 + 0x1c + j * 4);
-			if (gm_GetStraftatEvidenceOffer(*q, (char*) ((*(unsigned short*) (building + 0x27)) * 0x21c + 0x7f4ca0),
+			if (gm_GetStraftatEvidenceOffer(*q, ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntitySlotTable),
 				&out1, out2, &idx[j])) {
 				if (seen[j] != *q)
 					changed = 1;
 				seen[j] = *q;
 				vals[j] = out1;
-				sel[j].who = (char*) ((out2[0] & 0xffff) * 0x21c + 0x7f4ca0);
+				sel[j].who = ((out2[0] & 0xffff) * 0x21c + gm_EntitySlotTable);
 			} else if (seen[j] != -1) {
 				changed = 1;
 				sel[j].who = 0;
@@ -127,20 +127,20 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 			if (3 > j) {
 				for (i = 0; i < 3; i++) {
 					if (*(int*) (a1 + 0x1c + i * 4) == seen[j]) {
-						if (gm_CheckEntityStock((char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0),
-							vals[j], (char) gm_ActiveTownIndex)) {
+						if (gm_CheckEntityStock((gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable),
+							vals[j], gm_ActiveTownIndex)) {
 							out2[1] = 0x62757920;
-							out2[2] = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
+							out2[2] = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
 							out2[3] = *(unsigned int*) (building + 1);
 							out2[4] = seen[j];
 							out2[5] = vals[j];
 							cm_SendLogAction("buy dunkle ecke");
 							cm_RequestElectionOrTrade(&out2[1]);
 							cm_RequestLinkEvidence(seen[j],
-								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4));
+								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField));
 							cm_RequestTransferCurrencyNoKill(
-								*(unsigned int*) ((*(unsigned short*) (building + 0x27)) * 0x21c + 0x7f4ca4),
-								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), 0, vals[j]);
+								*(unsigned int*) ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntityIdField),
+								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), 0, vals[j]);
 							cm_SendTraceEnd("buy dunkle ecke");
 						}
 						break;

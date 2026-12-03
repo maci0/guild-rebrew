@@ -11,7 +11,7 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int destId, int srcId, char slotKi
 	buf[0] = 0x10;
 	*(int*) (buf + 0x10) = destId;
 	*(int*) (buf + 0x14) = srcId;
-	*(char*) (buf + 0x1c) = slotKind;
+	buf[0x1c] = slotKind;
 	*(int*) (buf + 0x1d) = amount;
 	cm_EnqueueClientPacket(buf);
 }

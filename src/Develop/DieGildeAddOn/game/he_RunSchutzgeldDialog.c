@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char gm_EntityIdField[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
@@ -21,7 +22,7 @@ extern int d2_DialogButtonAction;
 extern int nt_ClientSocket;
 
 int __cdecl he_StartHandlungSearch(int, ...);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl d2_CloseActionPopup(int a);
 void __cdecl he_FreeAction(int a);
 int __cdecl gm_CompareGameTime(void* sel, int* out);
@@ -36,7 +37,7 @@ void __cdecl d3snd_QueueSound(int a, int b, char* name, int c, int d);
 /* ADDRESS: GOLDDE 0x005394c0 */
 void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 {
-	int msg;
+	BUILDING_RECORD* msg;
 	int actor;
 	int n;
 
@@ -81,15 +82,15 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 			*(Pos14*) (actor + 0x52) = t;
 			*(int*) (actor + 0xb8) = 1;
 			cm_SendSetHE(3, actor);
-			cm_RequestChangeBits(*(int*) (msg + 1), 0x5a, 2, 0x100, 0);
+			cm_RequestChangeBits(msg->entity_id.s32, 0x5a, 2, 0x100, 0);
 			cm_RequestTransferCurrencyNoKill(
 			    *(int*) (*(unsigned short*) (actor + 8) * 0x21c
 			    + (int) &gm_EntityIdField),
-			    *(int*) (*(unsigned short*) (msg + 0x27) * 0x21c
+			    *(int*) (msg->slot_index.u16 * 0x21c
 			    + (int) &gm_EntityIdField), 0, *(int*) (actor + 0xb4));
 			if (*(int*) (actor + 0xbc) != -1) {
 				msg = gm_StartFilteredEntitySearch(1, 1, *(int*) (actor + 0xbc));
-				*(int*) (msg + 0x4d) = *(int*) (msg + 0x4d)
+				msg->f_4d = msg->f_4d
 				    + *(int*) (actor + 0xb4);
 			}
 		} else if (d2_DialogButtonAction == 1) {

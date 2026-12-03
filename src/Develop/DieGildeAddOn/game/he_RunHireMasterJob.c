@@ -67,7 +67,7 @@ void __cdecl he_RunHireMasterJob(char* self)
 			return;
 		}
 		row = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[packet->slot];
-		t = (int)gm_GetHireWage(row, packet->idx0, *(unsigned char*)(self + 0xac), -1);
+		t = gm_GetHireWage(row, packet->idx0, *(unsigned char*)(self + 0xac), -1);
 		proto = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[packet->idx0];
 		src = gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[packet->slot]);
 		if (t > src) {
@@ -124,14 +124,14 @@ void __cdecl he_RunHireMasterJob(char* self)
 				continue;
 			}
 			row = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[packet->slot];
-			t = (int)gm_GetHireWage(row, packet->idx0, *(unsigned char*)(self + 0xac), -1);
+			t = gm_GetHireWage(row, packet->idx0, *(unsigned char*)(self + 0xac), -1);
 			((int*) (self + 0xb0))[count] = ((int*) (self + 0xb0))[count] - 1;
 			if (*(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (*(unsigned short*) (self + 8)) * 0x21c) == 6 ||
 			    *(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (*(unsigned short*) (self + 8)) * 0x21c) == 7) {
 				io_FormatTextBuffer(buf, 0x1bb1, t, (unsigned int)answer[0], (char*) packet);
 				he_MessageBoxQuickjump(*(int*)((unsigned long)&gm_EntityIdField+(*(unsigned short*)(self+8)) * 0x21c), packet->handle, buf, 0, 0x5f2, packet->handle, *(int*)(self+0xb4), 0, (int) &g_6a6278);
 			}
-			cm_RequestTransferCurrencyNoKill(*(int*) (answer + 2), *(int*) ((unsigned long)&gm_EntityIdField + (*(unsigned short*) (self + 8)) * 0x21c), *(unsigned char*) &gm_ActiveTownIndex, t);
+			cm_RequestTransferCurrencyNoKill(*(int*) (answer + 2), *(int*) ((unsigned long)&gm_EntityIdField + (*(unsigned short*) (self + 8)) * 0x21c), *&gm_ActiveTownIndex, t);
 			break;
 		}
 		t = *(int*) (self + 0xb4);

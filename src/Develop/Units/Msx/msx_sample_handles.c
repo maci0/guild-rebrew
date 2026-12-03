@@ -17,7 +17,7 @@ int __cdecl msx_GetSampleHandleLimit(int* out)
 {
 	int r = 0;
 
-	if (*(int*) 0x6b7f90 != 0) {
+	if (msx_Initialized != 0) {
 		if (msx_CountActiveWaveDrivers() != 0 || msx_SampleHandleLimit != 0) {
 			*out = msx_SampleHandleLimit;
 		} else {

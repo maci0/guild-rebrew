@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* gm_MarketEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
@@ -6,10 +8,10 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 void* __cdecl gm_AddObjekt(void);
-void* __cdecl gm_FindNextFilteredEntity(void);
-void* __cdecl gm_NextEntityQueryMatch(void);
-unsigned short* __cdecl gm_QueryEntities(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl gm_AllocObjekt(int, int, int);
 /* ADDRESS: GOLDTL 0x00501d20 */
 /* ADDRESS: GOLDDE 0x004ed360 */
@@ -17,10 +19,10 @@ void __cdecl gm_RefreshLocalMarketStock(int season)
 {
 	unsigned int ids[8];
 	char* slots;
-	void* entity;
-	void* query;
-	unsigned short* result;
-	unsigned short* r2;
+	BUILDING_RECORD* entity;
+	OBJECT_INSTANCE* query;
+	OBJECT_INSTANCE* result;
+	OBJECT_INSTANCE* r2;
 	char* def;
 	int i;
 	int j;
@@ -51,11 +53,11 @@ void __cdecl gm_RefreshLocalMarketStock(int season)
 
 	entity = gm_StartFilteredEntitySearch(1, 6);
 	while (entity != 0) {
-		if (((char) ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity].category) != '\n') {
-			query = gm_QueryEntities(*(int*) ((char*) entity + 0x5d), 1, 0, 0xff);
+		if (((char) ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[entity->type.u8].category) != '\n') {
+			query = gm_QueryEntities(entity->f_5d.s32, 1, 0, 0xff);
 			for (i = 0; query != 0 && i < 0x55; i++) {
 				if (((MARKET_STOCK_SLOT*)slots)[i].objekt_id != 0 &&
-				    gm_QueryEntities(*(int*) ((char*) query + 0x14), 1, 0, ((MARKET_STOCK_SLOT*)slots)[i].objekt_id) != 0) {
+				    gm_QueryEntities(query->children, 1, 0, ((MARKET_STOCK_SLOT*)slots)[i].objekt_id) != 0) {
 					((MARKET_STOCK_SLOT*)slots)[i].active = 1;
 					def = (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((MARKET_STOCK_SLOT*)slots)[i].objekt_id];
 					for (j = 0; j < 0x55; j++) {
@@ -74,10 +76,10 @@ void __cdecl gm_RefreshLocalMarketStock(int season)
 	for (i = 0; i < 0x55; i++) {
 		result = gm_QueryEntities(*(int*) ((char*) (*(int*)&gm_MarketEntity) + 0x5d), 1, 0, ((MARKET_STOCK_SLOT*)slots)[i].target_id);
 		if (result != 0) {
-			result = gm_QueryEntities(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
+			result = gm_QueryEntities(result->children, 1, 0, 0xff);
 			if (((MARKET_STOCK_SLOT*)slots)[i].active != 0) {
-				if (gm_QueryEntities(*(int*) ((char*) result + 0x14), 1, 0, ((MARKET_STOCK_SLOT*)slots)[i].objekt_id) == 0) {
-					gm_AllocObjekt(*(int*) ((char*) result + 2), ((MARKET_STOCK_SLOT*)slots)[i].objekt_id, 1);
+				if (gm_QueryEntities(result->children, 1, 0, ((MARKET_STOCK_SLOT*)slots)[i].objekt_id) == 0) {
+					gm_AllocObjekt(result->entity_id.s32, ((MARKET_STOCK_SLOT*)slots)[i].objekt_id, 1);
 				}
 			}
 		}
@@ -87,16 +89,16 @@ void __cdecl gm_RefreshLocalMarketStock(int season)
 		count = 0;
 		result = gm_QueryEntities(*(int*) ((char*) (*(int*)&gm_MarketEntity) + 0x5d), 1, 0, ids[i]);
 		if (result != 0) {
-			r2 = gm_QueryEntities(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
+			r2 = gm_QueryEntities(result->children, 1, 0, 0xff);
 			if (r2 != 0) {
-				r2 = gm_QueryEntities(*(int*) ((char*) r2 + 0x14), 1, 5);
+				r2 = gm_QueryEntities(r2->children, 1, 5);
 				while (r2 != 0) {
 					count++;
 					r2 = gm_NextEntityQueryMatch();
 				}
-				result = gm_QueryEntities(*(int*) ((char*) result + 0x14), 1, 4, 0x11);
-				if (result != 0 && *(unsigned char*) ((char*) result + 0x1c) != count)
-					*(unsigned char*) ((char*) result + 0x1c) = (unsigned char) count;
+				result = gm_QueryEntities(result->children, 1, 4, 0x11);
+				if (result != 0 && result->f_1c.u8[0] != count)
+					result->f_1c.u8[0] = count;
 			}
 		}
 	}

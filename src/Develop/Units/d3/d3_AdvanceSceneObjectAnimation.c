@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/Units/d3/d3_animation.h"
+extern float d3_ZeroVec4[4];
 
 int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
@@ -55,7 +56,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	prev = SI(o + 0x40);
 	now = (unsigned int) ctx & 0x7fffffff;
 	delta = (int) now - prev;
-	SI(o + 0x40) = (int) now;
+	SI(o + 0x40) = now;
 	if (delta == 0) {
 		return 1;
 	}
@@ -96,7 +97,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					hi = SI(owner + 0x154);
 				}
 				max = SI(owner + 0x148);
-				SB(slot + 0x6d) = (unsigned char) (flags & ~0x20);
+				SB(slot + 0x6d) = (flags & ~0x20);
 				SI(owner + 0x158) = (*(int*) 0x63343c);
 				d3_InvalidateSubTreeFlags(o, 1);
 
@@ -156,13 +157,12 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 						SI(slot + 8) = -SI(slot + 8);
 						SI(slot) = lo;
 						flags &= ~2;
-						SB(slot + 0x6d) = (unsigned char) flags;
+						SB(slot + 0x6d) = flags;
 						SI(slot + 4) = d3_StepAnimFrame(
 							*(D3_ANIMATION_OPTIONS*) (slot + 0x6c),
 							lo, lo, hi, max);
 						if ((unsigned char) SB(slot + 0x6c) > 0) {
-							SB(slot + 0x6c) = (unsigned char)
-								(SB(slot + 0x6c) - 1);
+							SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
 							if (SB(slot + 0x6c) == 1) {
 								SB(slot + 0x6d) |= 0x10;
 							}
@@ -170,8 +170,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 						goto geom;
 					}
 					if ((unsigned char) SB(slot + 0x6c) > 0) {
-						SB(slot + 0x6c) = (unsigned char)
-							(SB(slot + 0x6c) - 1);
+						SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
 						if (SB(slot + 0x6c) == 1) {
 							SB(slot + 0x6d) |= 0x10;
 						}
@@ -197,13 +196,12 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					saved = hi;
 					completed = 1;
 				} else if (flags & 1) {
-					SB(slot + 0x6d) = (unsigned char) (flags | 2);
+					SB(slot + 0x6d) = (flags | 2);
 					SI(slot) = SI(slot + 4);
 					SI(slot + 8) = QI(BF(cur), 4) -
 						((SB(slot + 0x74) >> 1) & 1) - 1;
 					if ((unsigned char) SB(slot + 0x6c) > 0) {
-						SB(slot + 0x6c) = (unsigned char)
-							(SB(slot + 0x6c) - 1);
+						SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
 						if (SB(slot + 0x6c) == 1) {
 							SB(slot + 0x6d) |= 0x10;
 						}
@@ -211,8 +209,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				} else {
 					SB(slot + 0x74) &= ~0x10;
 					if ((unsigned char) SB(slot + 0x6c) > 0) {
-						SB(slot + 0x6c) = (unsigned char)
-							(SB(slot + 0x6c) - 1);
+						SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
 						if (SB(slot + 0x6c) == 1) {
 							SB(slot + 0x6d) |= 0x10;
 						}
@@ -363,7 +360,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	cnt = SI(st);
 	sfr = SP(st + 0x40);
 	flags = SB(st + 0x2d);
-	SB(st + 0x2d) = (unsigned char) (flags & ~0x20);
+	SB(st + 0x2d) = (flags & ~0x20);
 	bit = ((flags & ~0x20) >> 1) & 1;
 	if (!(bit)) {
 		cur = SI(st + 4);
@@ -461,7 +458,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 			SF(sfr + cur * 0x58 + 8) * fractionCurrent;
 		vector[2] = SF(WR(prev) + 0xc) * fractionNext +
 			SF(WR(cur) + 0xc) * fractionCurrent;
-		if (CompareVector3WithinTolerance(vector, (float*) 0x5ebba4, 0.0f) == 0) {
+		if (CompareVector3WithinTolerance(vector, d3_ZeroVec4, 0.0f) == 0) {
 			vector[0] += SF(st + 0x14);
 			vector[1] += SF(st + 0x18);
 			vector[2] += SF(st + 0x1c);
@@ -539,7 +536,7 @@ adv2:
 		if (flags & 1) {
 			SI(st + 0xc) = -SI(st + 0xc);
 			SB(st + 0x34) &= ~0x10;
-			SB(st + 0x2d) = (unsigned char) (flags & ~2);
+			SB(st + 0x2d) = (flags & ~2);
 			SI(st + 4) = 0;
 			goto dec2c;
 		}
@@ -562,7 +559,7 @@ adv2:
 		goto cl2;
 	dec2c:
 		if ((unsigned char) SB(st + 0x2c) > 0) {
-			SB(st + 0x2c) = (unsigned char) (SB(st + 0x2c) - 1);
+			SB(st + 0x2c) = (SB(st + 0x2c) - 1);
 			if (SB(st + 0x2c) == 1) {
 				SB(st + 0x2d) |= 0x10;
 			}
@@ -586,7 +583,7 @@ adv2:
 	if (!(flags & 1)) {
 		goto fwd2;
 	}
-	SB(st + 0x2d) = (unsigned char) (flags | 2);
+	SB(st + 0x2d) = (flags | 2);
 	SI(st + 4) = SI(st + 8);
 	SI(st + 0xc) = QI(WR(cur), 0) -
 		((SB(st + 0x34) >> 1) & 1) - 1;
@@ -614,7 +611,7 @@ fwd2:
 reset:
 	if (flags & 0x10) {
 		if (flags & 1) {
-			SB(st + 0x2d) = (unsigned char) (flags | 2);
+			SB(st + 0x2d) = (flags | 2);
 			SI(st + 4) = SI(st + 8);
 			SI(st + 0xc) = QI(WR(cur), 0) -
 				((SB(st + 0x34) >> 1) & 1) - 1;
@@ -627,7 +624,7 @@ reset:
 		goto cl2b;
 	}
 	if (flags & 1) {
-		SB(st + 0x2d) = (unsigned char) (flags | 2);
+		SB(st + 0x2d) = (flags | 2);
 		SI(st + 4) = SI(st + 8);
 		SI(st + 0xc) = QI(WR(cur), 0) -
 			((SB(st + 0x34) >> 1) & 1) - 1;
@@ -636,7 +633,7 @@ reset:
 	SI(st + 0xc) = off - QI(WR(cur), 0);
 	SI(st + 4) = 0;
 	if ((unsigned char) SB(st + 0x2c) > 0) {
-		SB(st + 0x2c) = (unsigned char) (SB(st + 0x2c) - 1);
+		SB(st + 0x2c) = (SB(st + 0x2c) - 1);
 		if (SB(st + 0x2c) == 1) {
 			SB(st + 0x2d) |= 0x10;
 		}

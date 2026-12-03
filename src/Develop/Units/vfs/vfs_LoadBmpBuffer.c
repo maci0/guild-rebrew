@@ -120,7 +120,7 @@ alloc_pixels:
 		pixels = buf;
 		goto have_pixels;
 	}
-	pixels = (char*) m_alloc(abs(bih.biHeight) * bpr, "!bmp:LoadBMPBuffer");
+	pixels = m_alloc(abs(bih.biHeight) * bpr, "!bmp:LoadBMPBuffer");
 	if (bpp24) {
 		goto have_pixels;
 	}
@@ -131,7 +131,7 @@ have_pixels:
 	pal2 = (noflip != 0 || palbuf == 0)
 	    ? (char*) m_alloc(0x300, "!bmp:tLoadBMP4bPal")
 	    : palbuf;
-	tmp = (char*) m_alloc(0x400, "!bmp:tLoadBMPPal");
+	tmp = m_alloc(0x400, "!bmp:tLoadBMPPal");
 	vfs_fseek(f, 0x36, 0);
 	vfs_ReadData(tmp, 4, bih.biClrUsed, f);
 	for (i = 0; i < (int) bih.biClrUsed; i++) {
@@ -188,7 +188,7 @@ read_pixels:
         }
     }
 	if (bih.biHeight > 0) {
-		tmp = (char*) m_alloc(bpr, "!bmp:tGetBMPFlip");
+		tmp = m_alloc(bpr, "!bmp:tGetBMPFlip");
 		n = abs(bih.biHeight) / 2;
 		rowA = pixels;
 		rowB = pixels + (abs(bih.biHeight) - 1) * bpr;

@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern char g_675908[];
@@ -24,7 +25,7 @@ void __cdecl ch_SetVisible(char* v, int a);
 char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 {
 	int old;
-	char* o;
+	ENTITY_SLOT* o;
 	char* b;
 	char* q;
 	char* m;
@@ -32,8 +33,8 @@ char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int 
 
 	q = 0;
 	old = d3_CurrentContextIndex;
-	o = gm_LookupEntityRecordById(id);
-	if (o == 0 || *(char**) (o + 0x184) != 0) {
+	o = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
+	if (o == 0 || o->f_184.p != 0) {
 		return 0;
 	}
 	b = gm_StartFilteredEntitySearch(1, 1, type);
@@ -60,24 +61,24 @@ char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int 
 	if (q != 0) {
 		m = ch_SelectRandomDummy();
 		if (m != 0) {
-			ch_SpawnEntityCharacter(o, h, x, y, 0, m);
+			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, m);
 		} else {
-			ch_SpawnEntityCharacter(o, h, x, y, 0, g_675908);
+			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, g_675908);
 		}
 	} else {
-		ch_SpawnEntityCharacter(o, h, 0, 0, *(int*) (b + 0x61), str_dummy_TUER);
+		ch_SpawnEntityCharacter((char *) o, h, 0, 0, *(int*) (b + 0x61), str_dummy_TUER);
 	}
-	if (*(char**) (o + 0x184) != 0) {
-		ch_PreloadCharacterMotions(*(char**) (o + 0x184), 1, g_6753fc);
+	if (o->f_184.p != 0) {
+		ch_PreloadCharacterMotions(o->f_184.p, 1, g_6753fc);
 	}
 	d3_SelectSceneContext(old, 1);
-	if (*(char**) (o + 0x184) == 0) {
+	if (o->f_184.p == 0) {
 		return 0;
 	}
-	*(int*) (*(char**) (o + 0x184) + 0x2c) = type;
-	*(int*) (*(char**) (o + 0x184) + 0x30) = sub;
+	*(int*) (o->f_184.p + 0x2c) = type;
+	*(int*) (o->f_184.p + 0x30) = sub;
 	if ((d2_VisitedBuilding != 0 && d2_VisitedBuilding != b) || ((*(char**)&d2_InteriorBuilding) != 0 && (*(char**)&d2_InteriorBuilding) != b)) {
-		ch_SetVisible(*(char**) (o + 0x184), 0);
+		ch_SetVisible(o->f_184.p, 0);
 	}
-	return *(char**) (o + 0x184);
+	return o->f_184.p;
 }

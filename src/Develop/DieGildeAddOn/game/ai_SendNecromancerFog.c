@@ -16,7 +16,7 @@ int __cdecl ai_SendNecromancerFog(char* actor, char* home, int req, char* plan)
 	char msg[0xf8];
 
 	memset(msg, 0, sizeof(msg));
-	msg[4] = (char) 0x90;
+	msg[4] = 0x90;
 	msg[0x36] = 2;
 	*(int*) (msg + 8) = *(int*) (actor + 4);
 	*(int*) (msg + 0xc) = *(int*) (home + 1);

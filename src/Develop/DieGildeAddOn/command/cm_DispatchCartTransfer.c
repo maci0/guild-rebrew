@@ -43,7 +43,7 @@ int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, cha
 
 	res = 0;
 	for (e = he_StartHandlungSearch(2, 3, *(int*) (cart + 2), 0, 0x11); e != 0; e = he_fn_Handlung()) {
-		*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		*(int*) (e + 0x70) = -1;
 	}
 	if (d2_DispatchTutorialEvent(0x24, dest, 0, 0) == 1) {
@@ -52,13 +52,13 @@ int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, cha
 		*(int*) (msg + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id;
 		*(int*) (msg + 0xc) = -1;
 		msg[0x36] = 2;
-		*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (msg + 0x28), 0, 0, 1);
 		*(int*) (msg + 0x58) = *(int*) (cart + 2);
 		*(int*) (msg + 0x5c) = *(int*) (origin + 1);
 		*(int*) (msg + 0x60) = *(int*) (dest + 1);
 		*(int*) (msg + 0x78) = cart[0x28];
-		g_77531c = (char) *(int*) (msg + 0x78);
+		g_77531c = *(int*) (msg + 0x78);
 		cm_SendCopyEntityData(msg);
 		if (cart[0x28] != 0) {
 			gm_CalcEntityInventoryStats(cart, info);

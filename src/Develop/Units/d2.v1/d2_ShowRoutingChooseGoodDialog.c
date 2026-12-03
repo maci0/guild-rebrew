@@ -24,6 +24,7 @@ int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl io_ClearInputState(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* g_entity_type_table;
 /* Route one enhanced-building selection through the query engine: build the
  * window, walk the candidate query, spawn one icon record per hit, then keep
  * dispatching until the master loop closes the dialog. */
@@ -35,7 +36,7 @@ void __cdecl io_ClearInputState(void);
 #if defined(REBREW_GOLD)
 #undef ADDR_6816E8
 #define ADDR_6816E8 0x602a80
-#define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
+#define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
 #define g_7f3ee4 (*(unsigned short*)0x76fdc4)
 #define g_90d520 ((int*)0x889400)
 #define d2_ObjektNameTable ((int*)0x143c860)
@@ -137,7 +138,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 		}
 	}
 tail:
-	g_7f3ee4 = (unsigned short) n;
+	g_7f3ee4 = n;
 	g_90d520[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;

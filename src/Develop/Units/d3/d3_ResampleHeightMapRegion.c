@@ -66,11 +66,11 @@ void __cdecl d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int 
 				out = base + (yy + 1) * w + xx;
 				idx = (yy & mask) * w + xx;
 				y2 = (yy + step) & mask;
-				f1 = (float) base[idx];
-				f2 = (float) base[y2 * w + xx];
-				f3 = (float) (base[(((yy & mask) + step) & mask) * w + xx] -
+				f1 = base[idx];
+				f2 = base[y2 * w + xx];
+				f3 = (base[(((yy & mask) + step) & mask) * w + xx] -
 					      base[((yy - step) & mask) * w + xx]);
-				f4 = (float) (base[((y2 + step) & mask) * w + xx] -
+				f4 = (base[((y2 + step) & mask) * w + xx] -
 					      base[((y2 - step) & mask) * w + xx]);
 				t = inv;
 				j = yy + 1;
@@ -80,7 +80,7 @@ void __cdecl d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int 
 					}
 					if (j >= 0) {
 						v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-						*out = (unsigned char) (int) v;
+						*out = (int) v;
 					}
 					t += inv;
 					out += w;
@@ -102,11 +102,11 @@ void __cdecl d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int 
 		while (xx < x1) {
 			y2 = (xx + step) & mask;
 			idx = xx & mask;
-			f1 = (float) base[rowbase + idx];
-			f2 = (float) base[rowbase + y2];
-			f3 = (float) (base[rowbase + ((idx + step) & mask)] -
+			f1 = base[rowbase + idx];
+			f2 = base[rowbase + y2];
+			f3 = (base[rowbase + ((idx + step) & mask)] -
 				      base[rowbase + ((idx - step) & mask)]);
-			f4 = (float) (base[rowbase + ((y2 + step) & mask)] -
+			f4 = (base[rowbase + ((y2 + step) & mask)] -
 				      base[rowbase + ((y2 - step) & mask)]);
 			t = inv;
 			for (i = 1; i < step; i++) {
@@ -115,7 +115,7 @@ void __cdecl d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int 
 				}
 				if (xx + i >= 0) {
 					v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-					base[rowbase + xx + i] = (unsigned char) (int) v;
+					base[rowbase + xx + i] = (int) v;
 				}
 				t += inv;
 			}

@@ -40,15 +40,15 @@ void* __cdecl d3_AddSkyLayer(char* owner, int prepend, const char* texName, unsi
 	if (owner == 0 || texName == 0) {
 		return 0;
 	}
-	node = (unsigned int*) m_alloc(0x2c, 0x5fcf7c);
+	node = m_alloc(0x2c, 0x5fcf7c);
 	if (node != 0) {
 		node[0] = u0;
 		node[5] = u14;
 		node[1] = u4;
 		node[2] = 0;
 		node[6] = u18;
-		((unsigned char*) node)[0x24] = (unsigned char) style;
-		((unsigned char*) node)[0x25] = (unsigned char) style;
+		((unsigned char*) node)[0x24] = style;
+		((unsigned char*) node)[0x25] = style;
 		node[3] = 0x3f800000;
 		node[4] = 0;
 		node[8] = style;

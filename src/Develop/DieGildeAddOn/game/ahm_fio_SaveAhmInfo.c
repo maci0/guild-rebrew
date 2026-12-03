@@ -5,16 +5,17 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 unsigned int __cdecl vfs_fwrite(void* p, int size, int n, int file);
 
 /* ADDRESS: GOLDDE 0x004db0e0 */
-int __cdecl ahm_fio_SaveAhmInfo(int file, char* obj)
+int __cdecl ahm_fio_SaveAhmInfo(int file, BUILDING_RECORD* obj)
 {
 	char buf[0x3c];
 	char* data;
 	int i;
 
-	data = *(char**) (obj + 0x65);
+	data = obj->f_65.p;
 	memset(buf, 0, 0x3c);
 	*(int*) buf = -1;
 	if (data == 0) {

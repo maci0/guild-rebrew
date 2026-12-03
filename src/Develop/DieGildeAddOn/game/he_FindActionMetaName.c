@@ -37,7 +37,7 @@ int __cdecl he_FindActionMetaName(char* ent, int owner, char* out)
 				break;
 			}
 			if (((Job*)g_7e2ac0)[i].timed != 0) {
-				t = (float) ((*(int*)&gm_GameTimeHour) & 0xffff);
+				t = ((*(int*)&gm_GameTimeHour) & 0xffff);
 				if (!(t < g_696550[hour])) {
 					break;
 				}

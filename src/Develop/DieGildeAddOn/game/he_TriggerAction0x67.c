@@ -82,7 +82,7 @@ void __cdecl he_TriggerLeaseOffer(void)
 	idx = gm_RandomMod(n);
 	gm_GetLawEntry(7, &info);
 	pick = cand[idx];
-	amount = (int) ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.level) * 0.1f + g_6629c0) * g_6628cc));
+	amount = ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.level) * 0.1f + g_6629c0) * g_6628cc));
 	m.kind = 0x67;
 	m.when = gm_GameTime;
 	m.player = *(int*) (gm_CityEntity + 4);
@@ -91,7 +91,7 @@ void __cdecl he_TriggerLeaseOffer(void)
 	m.amount = *(int*) (pick + 0x69) + amount;
 	if (m.amount <= 0) {
 		n = gm_CalculateGebaeudeValue(pick, 0x64);
-		m.amount = (int) ((gm_RandomFloat01() + 1.0f) * n);
+		m.amount = ((gm_RandomFloat01() + 1.0f) * n);
 	}
 	m.mode = 2;
 	cm_SendCopyEntityData(&m);

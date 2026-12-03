@@ -3,7 +3,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_GetEquippedCombatGear(char*);
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 int __cdecl d3sm_GetObjectSuperMap(char*);
 float __cdecl gm_CalcEntityFlatDistance(char*, unsigned int);
 unsigned short* __cdecl gm_FindEntityActiveItem(char*);
@@ -57,8 +58,8 @@ void __cdecl gm_ResolveDuelHit(int ctx)
 {
     char* v3;
     unsigned short* v4;
-    int* v7;
-    char* v9;
+    WEAPON_SPEC* v7;
+    WEAPON_SPEC* v9;
     int v5;
     int v22;
     char animations[2][0x20] = { "kampf/arm_greifen", "kampf/bauch_greifen" };
@@ -71,17 +72,17 @@ void __cdecl gm_ResolveDuelHit(int ctx)
     v22 = *(int*) (ctx + 0x184);
     v5 = 1;
     v9 = gm_GetEquippedCombatGear((char*) v4);
-    v7 = (int*) gm_GetEquippedCombatGear(v3);
+    v7 = gm_GetEquippedCombatGear(v3);
     d3sm_GetObjectSuperMap((char*) *(int*) ((char*) v4 + 0x184));
     if (!v7 ||
-        *(float*) ((char*) v7 + 0xc) <
+        v7->f_c <
             gm_CalcEntityFlatDistance(v3,
                          *(unsigned int*) (*(int*) ((char*) v4 + 0x184) + 0x34))) {
         v22 = 0;
         v5 = 0;
     }
     if (*(int*)((char*)cut_ActivePlayerEntity + 4) == g_68b79c &&
-        (v7[0x16] == 1 || v7[0x16] == 2)) {
+        (v7->f_58 == 1 || v7->f_58 == 2)) {
         v8 = (int) gm_FindEntityActiveItem(v3);
         if (v8) {
             int v11;
@@ -108,33 +109,33 @@ void __cdecl gm_ResolveDuelHit(int ctx)
             sb_PlayVoice((char*) 0, (char*) ADDR_68BDE4, 1, 0x3f, 0x7f, 0, 0);
         }
     }
-    if (!*(char*) ((char*) v4 + 8)) {
+    if (!*((char*) v4 + 8)) {
         return;
     }
-    if (!*(char*) (v3 + 8)) {
+    if (!v3[8]) {
         return;
     }
     if (!v5) {
         return;
     }
-    if (*v7 == 0x156 || *v7 == 0x158) {
+    if (v7->f_0 == 0x156 || v7->f_0 == 0x158) {
         if (v22) {
             sb_PlayVoice(0, (char*) ADDR_68BE40, 1, 0x3f, 0x7f, 0, 0);
         } else {
             sb_PlayVoice(*(char**) ADDR_772ED0, (char*) ADDR_68BE34, 1, 0x3f, 0x7f, 0, 0);
         }
-    } else if (*v7 == 0x154 || *v7 == 0x16e || *v7 == 0x172) {
+    } else if (v7->f_0 == 0x154 || v7->f_0 == 0x16e || v7->f_0 == 0x172) {
         if (v22) {
             sb_PlayVoice(0, (char*) ADDR_68BE40, 1, 0x3f, 0x7f, 0, 0);
         } else {
             sb_PlayVoice(*(char**) ADDR_772EC8, (char*) ADDR_68BE34, 1, 0x3f, 0x7f, 0, 0);
         }
-    } else if (*v7 == 0x15e) {
+    } else if (v7->f_0 == 0x15e) {
         sb_PlayVoice(*(char**) ADDR_772ECC, (char*) ADDR_68BE48, 1, 0x3f, 0x7f, 0, 0);
     } else {
-        if (*v7 == 0x160) {
+        if (v7->f_0 == 0x160) {
             if (!v22) goto draw;
-        } else if (*v7) {
+        } else if (v7->f_0) {
             goto draw;
         }
         sb_PlayVoice(0, (char*) ADDR_68BE40, 1, 0x3f, 0x7f, 0, 0);
@@ -152,9 +153,9 @@ draw:
             ch_NewAnimationAction(*(unsigned int*) ((char*) v4 + 0x184),
                          animations[cut_RandMod(2)], 1, 1.4f);
         }
-        if (*v7 == 0x16e) {
-            *(char*) ((char*) v4 + 8) = 4;
-            io_FormatTextBuffer(message, 0x1188, *(unsigned int*) (v9 + 0x54), *v4);
+        if (v7->f_0 == 0x16e) {
+            *((char*) v4 + 8) = 4;
+            io_FormatTextBuffer(message, 0x1188, v9->f_54, *v4);
             d2_ShowStatusBanner(message);
             return;
         }
@@ -162,7 +163,7 @@ draw:
         v8 = *(int*) (*(int*)((char*)v4 + 0x184) + 0x128);
         if (!v8 || *(char*) (v8 + 9) == ';') {
             ch_CancelActionQueue((char*) *(int*) ((char*) v4 + 0x184));
-            if (*v7 != 0x15e && *v7 != 0x160) {
+            if (v7->f_0 != 0x15e && v7->f_0 != 0x160) {
                 ch_NewAnimationAction(*(unsigned int*) ((char*) v4 + 0x184),
                              (char*) ADDR_68BE20, 1, 1.4f);
                 return;

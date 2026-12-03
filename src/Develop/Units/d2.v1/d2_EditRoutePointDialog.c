@@ -107,7 +107,7 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 
 	cur = 0;
 	node = 0;
-	tbl = (char*) gm_SearchTable67(route_point[1]);
+	tbl = gm_SearchTable67(route_point[1]);
 	rec = gm_FindRecordById(route_point[0]);
 	if (rec == 0 || tbl == 0) {
 		return;
@@ -227,10 +227,10 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				if (kind == 1) {
 					n = *cur;
 					if (*types == 0x0a) {
-						k = (int) d2_ChooseRoutingGood(tbl, 1, n);
+						k = d2_ChooseRoutingGood(tbl, 1, n);
 					}
 					else {
-						k = (int) d2_ShowRoutingChooseGoodDialog(tbl, 1, n);
+						k = d2_ShowRoutingChooseGoodDialog(tbl, 1, n);
 					}
 					*cur = k;
 					if (n != k) {

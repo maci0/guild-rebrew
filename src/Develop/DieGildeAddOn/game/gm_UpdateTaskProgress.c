@@ -16,6 +16,7 @@
  * case-4 p->c0c == 1 CompareVector argument and the two case-2 sites below),
  * so the compiler cannot share those tails either.
  */
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern int cut_CombatCancelledEntity;		/* 0x00772ea4 */
 extern int d3_ActiveScene, g_68b79c, cut_ActivePlayerEntity; extern double dbl_0_01, g_664128; extern float g_664144;
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -131,7 +132,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 	int v24;
 	char* tgt;
 	char* base;
-	char* ent;
+	WEAPON_SPEC* ent;
 	int v14;
 	int v10;
 	char* obj;
@@ -153,7 +154,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 		obj = (p->state == 5)
 		    ? gm_LookupEntityRecordById(p->type)
 		    : gm_LookupEntityRecordIn32SlotTable(p->type);
-		ent = gm_GetEquippedCombatGear(obj);
+		ent = (WEAPON_SPEC*) gm_GetEquippedCombatGear(obj);
 		if (!obj || *((unsigned char*)obj + 8) == 0) {
 			if (ent) {
 				p->type = -1;
@@ -211,7 +212,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					break;
 				}
 			}
-			if (*(int*)(ent + 0x58) == 1 || *(int*)(ent + 0x58) == 2) {
+			if (ent->f_58 == 1 || ent->f_58 == 2) {
 				n = (int)gm_FindEntityActiveItem(obj);
 				if (n && *(int*)(n + 0x20) < 1) {
 					msg.f[0] = *(int*)(obj + 4);
@@ -222,7 +223,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 				}
 			}
 			v24 = 1;
-			if (*(int*)ent == 0x174) {
+			if (ent->f_0 == 0x174) {
 				v24 = 0;
 				if (!p->c1d && !p->c0c) {
 					if (gm_FindNearestWalkableTile(p->f14, p->f18, &v10, &v14)) {
@@ -237,44 +238,44 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					v24 = CompareVector3WithinTolerance(vec,
 					    (float*)((*(int*)(*(int*)(obj + 0x184) + 0x34)) + 0x4c), 120.0f) != 0;
 				}
-			} else if (*(int*)ent == 0x176) {
+			} else if (ent->f_0 == 0x176) {
 				if (tgt) {
-					if (gm_CalcEntityFlatDistance(obj, ent34(tgt)) > *(float*)(ent + 0xc))
+					if (gm_CalcEntityFlatDistance(obj, ent34(tgt)) > ent->f_c)
 						v24 = 0;
 					if (!p->c0c) {
-						if (gm_CalcEntityFlatDistance(obj, ent34(tgt)) > *(float*)(ent + 0xc) * 0.1)
+						if (gm_CalcEntityFlatDistance(obj, ent34(tgt)) > ent->f_c * 0.1)
 							v24 = 0;
 					}
 				} else {
-					if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > *(float*)(ent + 0xc))
+					if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c)
 						v24 = 0;
 					if (!p->c0c) {
-						if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > *(float*)(ent + 0xc) * 0.1)
+						if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c * 0.1)
 							v24 = 0;
 					}
 				}
 			} else {
 				if (tgt) {
-					if (gm_CalcEntityFlatDistance(obj, ent34(tgt)) > *(float*)(ent + 0xc))
+					if (gm_CalcEntityFlatDistance(obj, ent34(tgt)) > ent->f_c)
 						v24 = 0;
 				} else {
-					if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > *(float*)(ent + 0xc))
+					if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c)
 						v24 = 0;
 				}
 			}
 			if (*((unsigned char*)p + 0x1d) != v24
 			    || *(int*)(*(int*)(obj + 0x184) + 0x128) == 0) {
-				*((unsigned char*)p + 0x1d) = (unsigned char)v24;
+				*((unsigned char*)p + 0x1d) = v24;
 				if (v24) {
-					if (*(int*)(ent + 0x58) != 2) {
+					if (ent->f_58 != 2) {
 						n = gm_RandomMod(0xff) & 0xffff;
 						if (*(int*)(obj + 0x16c) == *(int*)ADDR_772E98)
-							v80 = (int)((double)(unsigned int)*((unsigned char*)ent + 4)
+							v80 = ((double)(unsigned int)*((unsigned char*)ent + 4)
 							    * 0.01
 							    * (double)(unsigned int)*((unsigned char*)obj + 0x83)
 							    * *(float*)ADDR_68B798);
 						else
-							v80 = (int)((double)(unsigned int)*((unsigned char*)ent + 4)
+							v80 = ((double)(unsigned int)*((unsigned char*)ent + 4)
 							    * 0.01
 							    * (double)(unsigned int)*((unsigned char*)obj + 0x83));
 						if (n <= 0xff - v80)
@@ -287,11 +288,11 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 						    - *((unsigned char*)ent + 5));
 						u += *((unsigned char*)ent + 5);
 						if (tgt)
-							p->f24 = (int)((double)u
+							p->f24 = ((double)u
 							    * *(float*)(tgt + 0x1c)
 							    * 0.01);
 						else
-							p->f24 = (int)((double)u
+							p->f24 = ((double)u
 							    * *(double*)ADDR_664F20);
 					} else {
 						p->f24 = 0;
@@ -299,9 +300,9 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					p->f20 = v24;
 					if (v24 && *(int*)(obj + 0x16c)
 					    && gm_HasActiveSpecialObject((void*)*(int*)(obj + 0x16c), 0x2b9))
-						p->f24 = (int)(p->f24 * g_664144);
+						p->f24 = (p->f24 * g_664144);
 					if (*(int*)(cut_ActivePlayerEntity + 4) == g_68b79c
-					    && *(int*)(ent + 0x58) == 0 && tgt) {
+					    && ent->f_58 == 0 && tgt) {
 						n = *((unsigned char*)*(int*)ADDR_772EB4 + 0x30);
 						v80 = 0;
 						for (v84 = 0; v84 < n; v84++) {
@@ -325,7 +326,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					}
 				}
 			}
-			if (*(int*)(ent + 0x58) == 0) {
+			if (ent->f_58 == 0) {
 				if (p->c1d)
 					goto lvl3;
 				if (*(int*)(*(int*)(obj + 0x184) + 0x128) != 0)
@@ -341,7 +342,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 				p->timer = cm_RequestChTalkAction(b88, v10, v14, (char*)ent34(obj));
 				goto after2;
 			}
-			if (*(int*)(ent + 0x58) == 1 || *(int*)ent == 0x176) {
+			if (ent->f_58 == 1 || ent->f_0 == 0x176) {
 				if (p->c1d)
 					goto lvl3;
 				if (*(int*)(*(int*)(obj + 0x184) + 0x128) != 0)
@@ -358,7 +359,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 						break;
 				}
 				if (gm_FindBestBalancedTile(obj, p->f14, p->f18,
-					(int)(*(float*)(ent + 0xc)
+					(ent->f_c
 					/ *(float*)(base + 0x10)
 					* g_664128), &v10, &v14))
 					p->timer = cm_RequestChTalkAction((char*)ent34(obj),
@@ -370,7 +371,7 @@ tail1:
 lvl3:
 			if (*(int*)(*(int*)(obj + 0x184) + 0x128) != 0)
 				goto tail1_body;
-			if (*(int*)(ent + 0x58) != 2 || !p->f20)
+			if (ent->f_58 != 2 || !p->f20)
 				goto tail2;
 			cm_RequestChangeBits(*(int*)(obj + 4), 0x1c8, 4, 0x20000000, 0);
 			cm_SendCutCommand55(obj, 2, p);
@@ -388,7 +389,7 @@ tail2:
 			cm_RequestChangeBits(*(int*)(obj + 4), 0x1c8, 4, 0x20000000, 0);
 			p->timer = cm_SendCutCommand55(obj, 2, p);
 tail1_body:
-			if (*(int*)ent != 0x16e && *(int*)ent != 0x172)
+			if (ent->f_0 != 0x16e && ent->f_0 != 0x172)
 				break;
 			if (!p->f20)
 				break;
@@ -466,8 +467,8 @@ tail1_body:
 					break;
 				if (!gm_FindNearestWalkableTile(v10, v14, &v10, &v14))
 					break;
-				*((unsigned char*)msg.f + 0x20) = (unsigned char)v10;
-				*((unsigned char*)msg.f + 0x21) = (unsigned char)v14;
+				*((unsigned char*)msg.f + 0x20) = v10;
+				*((unsigned char*)msg.f + 0x21) = v14;
 				*((unsigned char*)msg.f + 0x22) = 2;
 				cm_SendCutCommand51(*(int*)(context + 0x10), msg.f);
 				n = (*(int*)(*(int*)(obj + 0x184) + 0x34));

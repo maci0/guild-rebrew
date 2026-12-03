@@ -11,10 +11,10 @@ int __cdecl gm_HandleWunderPrivilege(char* rec, int* ctx)
 
 	action = *ctx;
 	if (action == 3 || action == 1) {
-		if (*(char*) (rec + 2) == 6) {
+		if (rec[2] == 6) {
 			io_FormatTextBuffer(&ctx[5], (int) &str_fmt_s, 0x1df5);
 		}
-		if (*(char*) (rec + 0x166) != 0x1a) {
+		if (rec[0x166] != 0x1a) {
 			return 1;
 		}
 		if (*(unsigned int*) (rec + 0x1c8) & 0x200) {
@@ -29,14 +29,14 @@ int __cdecl gm_HandleWunderPrivilege(char* rec, int* ctx)
 		if (!(*(unsigned int*) (rec + 0x1c8) & 0x100) || !ctx[0x87]) {
 			return 1;
 		}
-		if (*(char*) (*(int*) (ctx + 0x87) + 0x166) != 0x1a) {
+		if (*(char*) (ctx[0x87] + 0x166) != 0x1a) {
 			return 1;
 		}
 		if (action == 4) {
 			gm_HandleWunder(rec, ctx);
 			return 10;
 		}
-		if (*(char*) (rec + 2) == 6) {
+		if (rec[2] == 6) {
 			io_FormatTextBuffer(&ctx[5], (int) &str_fmt_s, 0x1df5);
 		}
 		return 10;

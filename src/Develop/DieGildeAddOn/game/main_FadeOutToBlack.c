@@ -6,6 +6,9 @@ extern int g_7e1d40;
 
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
+extern short g_00fb9070;
+extern short g_00fb9072;
+extern int g_77250c;
 void __cdecl d2_LoadingScreenTimerCallback(void);
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -21,12 +24,10 @@ void __cdecl d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ClearBackdropResource ((void (__cdecl*)(void))0x541cb0)
 #define d2_ReleaseOverlaySprite ((void (__cdecl*)(unsigned char*))0x476850)
-#define nt_ClientSocket (*(int*)0x1460ae0)
-#define d2_ScreenHeight (*(short*)0xfb9070)
-#define g_1040494 (*(short*)0xfb9072)
+#define d2_ScreenHeight g_00fb9070
+#define g_1040494 g_00fb9072
 #define g_7e1d40 (*(int*)0x75df00)
-#define d2_ScreenSurface (*(int*)0x6ed924)
-#define d2_SuppressOverlay (*(int*)0x6ed9d4)
+#define d2_ScreenSurface g_77250c
 #define FADE_BLACK_NAME ((char*)0x5fea18)
 #else
 #define FADE_BLACK_NAME "BLACK"

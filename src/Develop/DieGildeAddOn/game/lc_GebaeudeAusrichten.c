@@ -3,6 +3,7 @@
 #include <math.h>
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(sqrt)
 
 /* Key4 view: d3_ChangeObjectTransparency takes the 4-byte colour key by value. */
@@ -83,8 +84,8 @@ extern int g_6a2594;
 extern char str_empty;
 
 int __cdecl gm_RandomMod(int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 char* __cdecl _strupr(char*);
@@ -133,7 +134,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	char* pAktuell;
 	char* pNaechster;
 	char* pTemp;
-	unsigned char* pSuch;
+	BUILDING_RECORD* pSuch;
 	int i;
 
 	f.iFlag48 = 1;
@@ -146,16 +147,16 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	f.fAbstand = 1.0e9f;
 	f.iTypOffset = gebaeudetyp * 0x24d;
 	if (lpGebaeudePROT[f.iTypOffset] == 2) {
-		pSuch = (unsigned char*) gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
+		pSuch = gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
 		while (pSuch != 0) {
-			if (*pSuch == gebaeudetyp) {
+			if (pSuch->type.u8 == gebaeudetyp) {
 				io_FormatTextBuffer((char*) f.pObjekte, 0x17f2, gebaeudetyp * 14 + 0x48e);
 				if (d2_ShowModalMessageBox((char*) f.pObjekte, 1) == 0) {
 					return 0;
 				}
 				break;
 			}
-			pSuch = (unsigned char*) gm_FindNextFilteredEntity();
+			pSuch = gm_FindNextFilteredEntity();
 		}
 	}
 	memset(f.pListe, 0, sizeof(f.pListe));
@@ -210,7 +211,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
 		sprintf(f.cBafPfad, (char*) 0x6aa228, (char*) 0x7e1ae0);
-		pTemp = (char*) d3_LoadObjectFile(f.cBafPfad, 0, 0);
+		pTemp = d3_LoadObjectFile(f.cBafPfad, 0, 0);
 		f.pObjekte[i] = pTemp;
 		d3_ObjectNoopStub(pTemp);
 		d3_SetNodePosition(pTemp, f.fPos);
@@ -223,7 +224,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
 		dy = f.fPos[1] - *(float*) (d3_ActiveCamera + 0x50);
 		dz = f.fPos[2] - *(float*) (d3_ActiveCamera + 0x54);
-		fDistanz = (float) sqrt(dx * dx + dy * dy + dz * dz);
+		fDistanz = sqrt(dx * dx + dy * dy + dz * dz);
 		if (fDistanz < f.fAbstand) {
 			f.fAbstand = fDistanz;
 			f.pPrev = pTemp;
@@ -252,14 +253,14 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 			f.iKennung2 = (unsigned short) gm_RandomMod(f.iAnzahl);
 			strcpy(f.cPfad, f.cGruppen[f.iKennung2]);
-			pAktuell = (char*) d3_LoadObjectFile(f.cPfad, 0, 0);
+			pAktuell = d3_LoadObjectFile(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}
 			*(unsigned char*) (pAktuell + 0x214) &= 0x7f;
 			d3_SetNodePosition(pAktuell, f.fPos);
 			d3_AlignObjectToTerrain(pAktuell, f.iRot, 0);
-			pNaechster = (char*) d3_FindNearestSceneObject(f.fPos, (void**) f.pListe);
+			pNaechster = d3_FindNearestSceneObject(f.fPos, (void**) f.pListe);
 			f.pPrev = pNaechster;
 			if (pNaechster != 0) {
 				d3_ComputeObjectYawToTarget(f.fObjektPos, pNaechster);
@@ -301,7 +302,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				goto platzieren;
 			}
 		}
-		pTemp = (char*) d2_RunCityScrollMapDialog(8, 0, g_14ab2d0, 0, 0);
+		pTemp = d2_RunCityScrollMapDialog(8, 0, g_14ab2d0, 0, 0);
 		if (pTemp != 0) {
 			d3_AnimateCameraToObject(pTemp);
 			d3_TransformPoint(pTemp, (float*) (pTemp + 0x4c), f.fPos);
@@ -314,7 +315,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		f.iFlag44 = 0;
 platzieren:
-		pNaechster = (char*) d3_FindNearestSceneObject((float*) (pAktuell + 0x4c), (void**) f.pListe);
+		pNaechster = d3_FindNearestSceneObject((float*) (pAktuell + 0x4c), (void**) f.pListe);
 		if (pNaechster == 0) {
 			f.pPrev = 0;
 			d2_ShowStatusBanner((char*) g_14ab2e4);
@@ -386,7 +387,7 @@ platzieren:
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int) 0x5988b0, 0x657c7) == 0) {
+		if (main_RunFrameLoop((int) lc_GebaeudeAusrichten, 0x657c7) == 0) {
 			break;
 		}
 		pNaechster = 0;

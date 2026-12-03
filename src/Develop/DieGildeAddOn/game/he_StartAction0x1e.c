@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(1)
 // SIZE 0x24d
 struct good {
@@ -14,7 +15,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 extern int gm_AllEntitiesControllable;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl he_FreeAction(char*);
@@ -22,7 +23,7 @@ void __cdecl he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x00549d60 */
 void __cdecl he_StartAction0x1e(char* e)
 {
-	unsigned char* t;
+	BUILDING_RECORD* t;
 	char* g;
 	int d;
 
@@ -34,7 +35,7 @@ void __cdecl he_StartAction0x1e(char* e)
 		return;
 	}
 	if (gm_AllEntitiesControllable == 0) {
-		g = (char*) &((struct good*)lpGebaeudePROT)[*t];
+		g = (char*) &((struct good*)lpGebaeudePROT)[t->type.u8];
 		d = (*(int*) (g + 0x490) - *(int*) (g + 0x243)) * 24;
 		if (d <= 0) {
 			d = 24;
@@ -43,11 +44,11 @@ void __cdecl he_StartAction0x1e(char* e)
 	} else {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0x1e, 0);
 	}
-	*(int*) (e + 0x10) = *(int*) (t + 1);
-	if ((*(unsigned short*) (t + 0x5a) & 0x40) != 0) {
+	*(int*) (e + 0x10) = t->entity_id.s32;
+	if ((t->f_5a.u16 & 0x40) != 0) {
 		he_FreeAction(e);
 		return;
 	}
-	*(unsigned short*) (t + 0x5a) |= 0x40;
-	cm_RequestChangeBits(*(int*) (t + 1), 0x5a, 2, 0x40, 0);
+	t->f_5a.u16 |= 0x40;
+	cm_RequestChangeBits(t->entity_id.s32, 0x5a, 2, 0x40, 0);
 }

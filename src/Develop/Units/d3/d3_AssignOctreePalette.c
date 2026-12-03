@@ -25,13 +25,13 @@ void __cdecl d3_AssignOctreePalette(int node_idx, int level)
 	}
 	node = &g_6b6f20[level][node_idx];
 	if (node->count != 0) {
-		node->idx = (unsigned char) g_6b6308;
+		node->idx = g_6b6308;
 		cnt = g_6b6f20[level][node_idx].count;
 		gg = g_6b6f20[level][node_idx].g;
 		bb = g_6b6f20[level][node_idx].b;
-		d3_OctreePalette[0][g_6b6308] = (unsigned char) ((g_6b6f20[level][node_idx].r + cnt / 2) / cnt);
-		d3_OctreePalette[1][g_6b6308] = (unsigned char) ((cnt / 2 + gg) / cnt);
-		d3_OctreePalette[2][g_6b6308++] = (unsigned char) ((cnt / 2 + bb) / cnt);
+		d3_OctreePalette[0][g_6b6308] = ((g_6b6f20[level][node_idx].r + cnt / 2) / cnt);
+		d3_OctreePalette[1][g_6b6308] = ((cnt / 2 + gg) / cnt);
+		d3_OctreePalette[2][g_6b6308++] = ((cnt / 2 + bb) / cnt);
 	}
 }
 unsigned char _dpad_6b5df8[520] = {

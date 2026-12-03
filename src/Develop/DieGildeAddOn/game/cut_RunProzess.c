@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int cut_SkipMode;
 extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -80,11 +81,11 @@ int __cdecl cut_RunProzess(int a0)
 	int cnt;
 	float f;
 	float fsum;
-	char* p34;
-	char* p38;
-	char* p3c;
-	char* p40;
-	char* p44;
+	ENTITY_SLOT* p34;
+	ENTITY_SLOT* p38;
+	ENTITY_SLOT* p3c;
+	ENTITY_SLOT* p40;
+	ENTITY_SLOT* p44;
 	char* p48;
 	int h;
 	int h2;
@@ -170,23 +171,23 @@ int __cdecl cut_RunProzess(int a0)
 	msg.id[5] = *(int*) (a0 + 0x48);
 	n = gs_CollectStraftatenByState(*(int*) (a0 + 0x7c), list);
 	msg.text[1] = (char) n;
-	p34 = gm_LookupEntityRecordById(*(int*) (a0 + 0x34));
+	p34 = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a0 + 0x34));
 	if (p34 == 0) {
 		return;
 	}
-	p38 = gm_LookupEntityRecordById(*(int*) (a0 + 0x38));
+	p38 = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a0 + 0x38));
 	if (p38 == 0) {
 		return;
 	}
-	p3c = gm_LookupEntityRecordById(*(int*) (a0 + 0x3c));
+	p3c = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a0 + 0x3c));
 	if (p3c == 0) {
 		return;
 	}
-	p40 = gm_LookupEntityRecordById(*(int*) (a0 + 0x40));
+	p40 = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a0 + 0x40));
 	if (p40 == 0) {
 		return;
 	}
-	p44 = gm_LookupEntityRecordById(*(int*) (a0 + 0x44));
+	p44 = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a0 + 0x44));
 	if (p44 == 0) {
 		return;
 	}
@@ -206,15 +207,15 @@ int __cdecl cut_RunProzess(int a0)
 	}
 	h2 = sb_LoadLocalizedSampleBankIfAllowed("ADDON\\PROZESS_NEU.sbf", 0);
 	msg.pad[0] = gm_CalcTrialCourtFee((unsigned short*) p34, (unsigned short*) p38);
-	sprintf(str, "%s ", (char*) gm_SelectEntityHeadSet(*(unsigned short*) p3c) + 4);
+	sprintf(str, "%s ", (char*) gm_SelectEntityHeadSet(p3c->entity_index.u16) + 4);
 	end = str + strlen(str);
-	sprintf(end, "%s ", (char*) gm_SelectEntityHeadSet(*(unsigned short*) p34) + 4);
+	sprintf(end, "%s ", (char*) gm_SelectEntityHeadSet(p34->entity_index.u16) + 4);
 	end = str + strlen(str);
-	sprintf(end, "%s ", (char*) gm_SelectEntityHeadSet(*(unsigned short*) p38) + 4);
+	sprintf(end, "%s ", (char*) gm_SelectEntityHeadSet(p38->entity_index.u16) + 4);
 	end = str + strlen(str);
-	sprintf(end, "%s ", (char*) gm_SelectEntityHeadSet(*(unsigned short*) p40) + 4);
+	sprintf(end, "%s ", (char*) gm_SelectEntityHeadSet(p40->entity_index.u16) + 4);
 	end = str + strlen(str);
-	sprintf(end, "%s", (char*) gm_SelectEntityHeadSet(*(unsigned short*) p44) + 4);
+	sprintf(end, "%s", (char*) gm_SelectEntityHeadSet(p44->entity_index.u16) + 4);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-create2.esc", (int) str);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter.esc", (int) "2");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "2");
@@ -224,22 +225,22 @@ int __cdecl cut_RunProzess(int a0)
 	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 	d2_SetForm(g_68bfc0, 0);
 	io_AppendText((char*) (0x1491));
-	hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p3c, h2, "_PROZESS_NEU", 5);
+	hWait = d3snd_PlaySoundEffectIfAllowed(p3c->entity_index.u16, h2, "_PROZESS_NEU", 5);
 	while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
 	d2_SetForm(g_68bfc0, 0);
 	io_AppendText((char*) (0x6811b0));
-	io_AppendText((char*) (0x1492), *(unsigned short*) p34, *(unsigned short*) p38,
-		*(unsigned short*) p34);
+	io_AppendText((char*) (0x1492), p34->entity_index.u16, p38->entity_index.u16,
+		p34->entity_index.u16);
 	cut_WaitTicks(4);
 	h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 	d2_SetForm(g_68bfc0, 0);
 	io_AppendText((char*) (0x6811b0));
-	io_AppendText((char*) (0x1499), *(unsigned short*) p38);
-	hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p34, h2, "_PROZESS_NEU",
-		*(char*) (p38 + 9) == 1);
+	io_AppendText((char*) (0x1499), p38->entity_index.u16);
+	hWait = d3snd_PlaySoundEffectIfAllowed(p34->entity_index.u16, h2, "_PROZESS_NEU",
+		p38->gender.c == 1);
 	while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 		cut_WaitTicks(1);
 	}
@@ -289,7 +290,7 @@ int __cdecl cut_RunProzess(int a0)
 				d2_SetForm(g_68bfc0, 0);
 				io_AppendText((char*) (0x68c998));
 				io_AppendText((char*) ((int) work));
-				hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p34, h2, "_PROZESS_GESETZ",
+				hWait = d3snd_PlaySoundEffectIfAllowed(p34->entity_index.u16, h2, "_PROZESS_GESETZ",
 					tbl.c[0x1e] & 0xff);
 				while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 					cut_WaitTicks(1);
@@ -303,12 +304,12 @@ int __cdecl cut_RunProzess(int a0)
 	}
 	msg.f04 = fsum;
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
-	io_AppendText((char*) (0x14ba), *(unsigned short*) p38, n);
+	io_AppendText((char*) (0x14ba), p38->entity_index.u16, n);
 	{
 		char ch;
 
-		ch = *(char*) (p38 + 9);
-		hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p34, h2, "_PROZESS_NEU", (ch != 0) + 2);
+		ch = p38->gender.c;
+		hWait = d3snd_PlaySoundEffectIfAllowed(p34->entity_index.u16, h2, "_PROZESS_NEU", (ch != 0) + 2);
 	}
 	while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 		cut_WaitTicks(1);
@@ -326,7 +327,7 @@ int __cdecl cut_RunProzess(int a0)
 		id = *(int*) (a0 + 0xc);
 		idx = gm_LocalPlayerSlot;
 		if (id == *(int*) (0x7f4ca4 + idx * 540)) {
-			gs_ClearStraftatenByIds(*(int*) (p38 + 4), cnt, sel);
+			gs_ClearStraftatenByIds(p38->entity_id.s32, cnt, sel);
 		}
 	}
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-angeklagter.esc", (int) "1");
@@ -356,19 +357,19 @@ int __cdecl cut_RunProzess(int a0)
 		if (v1 == 1) {
 			float fm;
 
-			fm = (float) gm_CalcEntityFavor(*(unsigned short*) p38, *(unsigned short*) p34, 1);
+			fm = gm_CalcEntityFavor(p38->entity_index.u16, p34->entity_index.u16, 1);
 			msg.i08 = v1;
 			fm *= fsum;
 			fm *= g_662b28;
 			msg.f04 = fsum - fm;
 			h = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_3_SCHULDIG.sbf", 0);
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, h, "_PROZESS_3_SCHULDIG", 0, 0);
-			io_AppendText((char*) (0x14bd), *(unsigned short*) p38, 0x14be);
+			d3snd_QueueSoundIfAllowed(p38->entity_index.u16, h, "_PROZESS_3_SCHULDIG", 0, 0);
+			io_AppendText((char*) (0x14bd), p38->entity_index.u16, 0x14be);
 		} else {
 			h = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_3_NICHT_SCHULDIG.sbf", 0);
 			msg.i08 = 0;
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, h, "_PROZESS_3_NICHT_SCHULDIG", 0, 0);
-			io_AppendText((char*) (0x14bd), *(unsigned short*) p38, 0x14c4);
+			d3snd_QueueSoundIfAllowed(p38->entity_index.u16, h, "_PROZESS_3_NICHT_SCHULDIG", 0, 0);
+			io_AppendText((char*) (0x14bd), p38->entity_index.u16, 0x14c4);
 			if (p48 != 0 && n > 2) {
 				msg.state = 1;
 			}
@@ -385,7 +386,7 @@ int __cdecl cut_RunProzess(int a0)
 		msg.pad[1] = gm_CalcTrialTortureFee((int) p34, (int) p38);
 		d2_SetForm(g_68bfc0, 0);
 		io_AppendText((char*) (0x6811b0));
-		io_AppendText((char*) (0x14ca), *(unsigned short*) p34, *(unsigned short*) p38, msg.pad[1]);
+		io_AppendText((char*) (0x14ca), p34->entity_index.u16, p38->entity_index.u16, msg.pad[1]);
 		cut_WaitTicks(4);
 		h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-1.esc", (int) "");
 		d2_SetForm(g_68bfc0, 0);
@@ -414,8 +415,8 @@ int __cdecl cut_RunProzess(int a0)
 			votes = cut_RandMod(6);
 			msg.hnd[2] = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_4_FOLTER_1.sbf", 0);
 			msg.hnd[5] = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_4_FOLTER_2.sbf", 0);
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, msg.hnd[2], "_PROZESS_4_FOLTER_1", rnd, 0x32);
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, msg.hnd[5], "_PROZESS_4_FOLTER_2", votes, 0x12c);
+			d3snd_QueueSoundIfAllowed(p34->entity_index.u16, msg.hnd[2], "_PROZESS_4_FOLTER_1", rnd, 0x32);
+			d3snd_QueueSoundIfAllowed(p34->entity_index.u16, msg.hnd[5], "_PROZESS_4_FOLTER_2", votes, 0x12c);
 			io_AppendText((char*) (0x14d9));
 			cut_WaitTicks(1);
 			io_AppendText((char*) (0x6811b0));
@@ -451,11 +452,11 @@ int __cdecl cut_RunProzess(int a0)
 			eIdx = gm_LocalPlayerSlot;
 			if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 				div3 = msg.pad[1] / 3;
-				cm_RequestTransferCurrencyNoKill(*(int*) (p3c + 4), *(int*) (p34 + 4),
+				cm_RequestTransferCurrencyNoKill(p3c->entity_id.s32, p34->entity_id.s32,
 					*(signed char*) 0x773d75, div3);
-				cm_RequestTransferCurrencyNoKill(*(int*) (p40 + 4), *(int*) (p34 + 4),
+				cm_RequestTransferCurrencyNoKill(p40->entity_id.s32, p34->entity_id.s32,
 					*(signed char*) 0x773d75, div3);
-				cm_RequestTransferCurrencyNoKill(*(int*) (p44 + 4), *(int*) (p34 + 4),
+				cm_RequestTransferCurrencyNoKill(p44->entity_id.s32, p34->entity_id.s32,
 					*(signed char*) 0x773d75, div3);
 			}
 
@@ -504,7 +505,7 @@ int __cdecl cut_RunProzess(int a0)
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 			d2_SetForm(g_68bfc0, 0);
 			io_AppendText((char*) (0x6811b0));
-			io_AppendText((char*) (0x14dd), *(unsigned short*) p34, msg.pad[3] * 2 + 0xb20);
+			io_AppendText((char*) (0x14dd), p34->entity_index.u16, msg.pad[3] * 2 + 0xb20);
 			cut_WaitTicks(4);
 			d2_SetForm(g_68bfc0, 0);
 			io_AppendText((char*) (0x6811b0));
@@ -541,7 +542,7 @@ int __cdecl cut_RunProzess(int a0)
 			d2_SetForm(g_68bfc0, 0);
 			io_AppendText((char*) (0x6811b0));
 			io_AppendText((char*) (0x14e4));
-			hWait = d3snd_PlaySoundEffectIfAllowed(*(unsigned short*) p3c, h2, "_PROZESS_NEU", 4);
+			hWait = d3snd_PlaySoundEffectIfAllowed(p3c->entity_index.u16, h2, "_PROZESS_NEU", 4);
 			while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 				cut_WaitTicks(1);
 			}
@@ -558,7 +559,7 @@ int __cdecl cut_RunProzess(int a0)
 			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 			d2_SetForm(g_68bfc0, 0);
 			rnd = cut_RandMod(5);
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, msg.hnd[3], buf, rnd, 0x320);
+			d3snd_QueueSoundIfAllowed(p34->entity_index.u16, msg.hnd[3], buf, rnd, 0x320);
 			io_AppendText((char*) (0x6811b0));
 			io_AppendText((char*) (0x14ec), tbl.i[msg.pad[3]] + rnd);
 			cut_WaitTicks(5);
@@ -569,8 +570,8 @@ int __cdecl cut_RunProzess(int a0)
 			d2_SetForm(g_68bfc0, 0);
 			if (msg.pad[7] != 0) {
 				rnd = cut_RandMod(0xa);
-				d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, msg.hnd[4], "_PROZESS_5_FOLTER2_GESTEHEN", rnd, 0);
-				d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, msg.hnd[1], "_PROZESS_5_FOLTER2_WEITER", 0, 0x1f4);
+				d3snd_QueueSoundIfAllowed(p38->entity_index.u16, msg.hnd[4], "_PROZESS_5_FOLTER2_GESTEHEN", rnd, 0);
+				d3snd_QueueSoundIfAllowed(p38->entity_index.u16, msg.hnd[1], "_PROZESS_5_FOLTER2_WEITER", 0, 0x1f4);
 				d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 				d2_SetForm(g_68bfc0, 0);
 				io_AppendText((char*) (0x6811b0));
@@ -586,7 +587,7 @@ int __cdecl cut_RunProzess(int a0)
 				d2_SetForm(g_68bfc0, 0);
 				io_AppendText((char*) (0x6811b0));
 				io_AppendText((char*) (rnd + 0x14e6));
-				d3snd_QueueSoundIfAllowed(*(unsigned short*) p38, msg.hnd[0], "_PROZESS_5_FOLTER2_UNSCHULDSBETEUERUNG", rnd, 0x1f4);
+				d3snd_QueueSoundIfAllowed(p38->entity_index.u16, msg.hnd[0], "_PROZESS_5_FOLTER2_UNSCHULDSBETEUERUNG", rnd, 0x1f4);
 				cut_WaitTicks(5);
 			}
 		}
@@ -600,10 +601,10 @@ int __cdecl cut_RunProzess(int a0)
 		d2_SetForm(g_68bfc0, 0);
 		io_AppendText((char*) (0x6811b0));
 		if (msg.pad[7] != 0) {
-			io_AppendText((char*) (0x151e), *(unsigned short*) p38, *(unsigned short*) p34);
+			io_AppendText((char*) (0x151e), p38->entity_index.u16, p34->entity_index.u16);
 			msg.f04 = msg.f04 * 1.1f;
 		} else {
-			io_AppendText((char*) (0x151f), *(unsigned short*) p38, *(unsigned short*) p34);
+			io_AppendText((char*) (0x151f), p38->entity_index.u16, p34->entity_index.u16);
 			msg.f04 = msg.f04 * 0.8f;
 		}
 		cut_WaitTicks(4);
@@ -626,17 +627,17 @@ int __cdecl cut_RunProzess(int a0)
 		h0 = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_FOLTERERGEBNIS.sbf", 0);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
 		if (didFolter != 0) {
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, h0, "_PROZESS_6_FOLTERERGEBNIS", 0, 0x64);
-			io_AppendText((char*) (0x1520), *(unsigned short*) p38, 0x1521);
+			d3snd_QueueSoundIfAllowed(p34->entity_index.u16, h0, "_PROZESS_6_FOLTERERGEBNIS", 0, 0x64);
+			io_AppendText((char*) (0x1520), p38->entity_index.u16, 0x1521);
 		} else {
-			d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, h0, "_PROZESS_6_FOLTERERGEBNIS", 1, 0x64);
-			io_AppendText((char*) (0x1520), *(unsigned short*) p38, 0x1522);
+			d3snd_QueueSoundIfAllowed(p34->entity_index.u16, h0, "_PROZESS_6_FOLTERERGEBNIS", 1, 0x64);
+			io_AppendText((char*) (0x1520), p38->entity_index.u16, 0x1522);
 		}
 		cut_WaitTicks(4);
 	}
 	/* 0x4de7c9 */
 	hAnk = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_ANKUENDIGUNG.sbf", 0);
-	d3snd_QueueSoundIfAllowed(*(unsigned short*) p34, hAnk, "_PROZESS_6_ANKUENDIGUNG", 0, 0);
+	d3snd_QueueSoundIfAllowed(p34->entity_index.u16, hAnk, "_PROZESS_6_ANKUENDIGUNG", 0, 0);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
 	d2_SetForm(g_68bfc0, 0);
 	io_AppendText((char*) (0x6811b0));
@@ -665,11 +666,11 @@ int __cdecl cut_RunProzess(int a0)
 	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 	d2_SetForm(g_68bfc0, 0);
 	io_AppendText((char*) (0x6811b0));
-	io_AppendText((char*) (0x1528), *(unsigned short*) p3c);
+	io_AppendText((char*) (0x1528), p3c->entity_index.u16);
 	cut_WaitTicks(2);
 	acc = *(int*) (cut_TrialVerdicts + i * 0x35c);
 	votes = cut_RandMod(3) + *(int*) (cut_TrialVerdicts + i * 0x35c) * 3;
-	d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
+	d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 	io_AppendText((char*) (acc + 0x152c));
 	cut_WaitTicks(2);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter.esc", (int) "1");
@@ -685,7 +686,7 @@ int __cdecl cut_RunProzess(int a0)
 		cut_WaitTicks(2);
 		io_AppendText((char*) (x74 + 0x152c));
 		votes = cut_RandMod(3) + *(int*) (g_9b1210 + i * 0x35c) * 3;
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 		cut_WaitTicks(2);
 		acc += *(int*) (g_9b1210 + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "2");
@@ -700,7 +701,7 @@ int __cdecl cut_RunProzess(int a0)
 		cut_WaitTicks(2);
 		io_AppendText((char*) (x74 + 0x152c));
 		votes = cut_RandMod(3) + *(int*) (g_9b156c + i * 0x35c) * 3;
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 		cut_WaitTicks(2);
 		acc += *(int*) (g_9b156c + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "2");
@@ -730,24 +731,24 @@ int __cdecl cut_RunProzess(int a0)
 			} while (i < cnt);
 		}
 		st = *(int*) (cut_TrialVerdicts + i * 0x35c);
-		if ((unsigned int) st >= 4 && *(char*) (p34 + 2) == 6 && *(char*) (p38 + 0x166) != 0) {
+		if ((unsigned int) st >= 4 && p34->entity_state.c == 6 && p38->f_166.c != 0) {
 			gm_IncrementMissionActionCount((int) p34, 0x13);
 		}
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
 		io_AppendText((char*) (0x6811b0));
-		io_AppendText((char*) (0x152f), *(unsigned short*) p38);
+		io_AppendText((char*) (0x152f), p38->entity_index.u16);
 		io_AppendText((char*) (0x1530));
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_7_SCHULDIG",
-			((*(char*) (p38 + 9) == 1) & 1), 0x64);
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_7_SCHULDIG", 2, 0xfa);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_7_SCHULDIG",
+			((p38->gender.c == 1) & 1), 0x64);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_7_SCHULDIG", 2, 0xfa);
 		cut_WaitTicks(3);
 		gm_ValidateProzessCharge((int) p38, st);
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
 		cut_FormatProzessPunishment((int) p38, st, buf);
 		io_AppendText((char*) ((int) buf));
-		if (*(char*) (p38 + 0x166) != 0) {
+		if (p38->f_166.c != 0) {
 			if (st == 4 || st == 6 || st == 8) {
 				int* p;
 
@@ -757,9 +758,9 @@ int __cdecl cut_RunProzess(int a0)
 				}
 			}
 		}
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, h0, "_PROZESS_7_STRAFEN", st, 0x64);
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, h14, "_PROZESS_8",
-			((*(char*) (p38 + 9) == 1) & 1), 0xc8);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, h0, "_PROZESS_7_STRAFEN", st, 0x64);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, h14, "_PROZESS_8",
+			((p38->gender.c == 1) & 1), 0xc8);
 		eIdx = gm_LocalPlayerSlot;
 		if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 			cut_ExecuteProzessPunishment((int) p38, st, (int) p3c, (int) p40, (int) p44);
@@ -768,41 +769,41 @@ int __cdecl cut_RunProzess(int a0)
 		eIdx = gm_LocalPlayerSlot;
 		if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 			div3 = msg.pad[0] / 3;
-			cm_RequestTransferCurrencyNoKill(*(int*) (p3c + 4), *(int*) (p38 + 4),
+			cm_RequestTransferCurrencyNoKill(p3c->entity_id.s32, p38->entity_id.s32,
 				*(signed char*) 0x773d75, div3);
-			cm_RequestTransferCurrencyNoKill(*(int*) (p40 + 4), *(int*) (p38 + 4),
+			cm_RequestTransferCurrencyNoKill(p40->entity_id.s32, p38->entity_id.s32,
 				*(signed char*) 0x773d75, div3);
-			cm_RequestTransferCurrencyNoKill(*(int*) (p44 + 4), *(int*) (p38 + 4),
+			cm_RequestTransferCurrencyNoKill(p44->entity_id.s32, p38->entity_id.s32,
 				*(signed char*) 0x773d75, div3);
 		}
 		cut_WaitTicks(6);
 		io_AppendText((char*) (0x6811b0));
-		io_AppendText((char*) (0x1557), msg.pad[0], *(unsigned short*) p38);
+		io_AppendText((char*) (0x1557), msg.pad[0], p38->entity_index.u16);
 		cut_WaitTicks(4);
 	} else {
 		/* 0x4dee4f: not guilty verdict */
 		hStrafe = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_7_NICHT_SCHULDIG.sbf", 0);
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, hStrafe, "_PROZESS_7_NICHT_SCHULDIG",
-			((*(char*) (p38 + 9) == 1) & 1), 0x64);
-		d3snd_QueueSoundIfAllowed(*(unsigned short*) p3c, h14, "_PROZESS_8",
-			2 + ((*(char*) (p34 + 9) == 1) & 1), 0xc8);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_7_NICHT_SCHULDIG",
+			((p38->gender.c == 1) & 1), 0x64);
+		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, h14, "_PROZESS_8",
+			2 + ((p34->gender.c == 1) & 1), 0xc8);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-3.esc", (int) "");
 		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
 		d2_SetForm(g_68bfc0, 0);
 		io_AppendText((char*) (0x6811b0));
-		io_AppendText((char*) (0x152e), *(unsigned short*) p38);
+		io_AppendText((char*) (0x152e), p38->entity_index.u16);
 		cut_WaitTicks(4);
 		io_AppendText((char*) (0x6811b0));
-		io_AppendText((char*) (0x1557), msg.pad[0], *(unsigned short*) p34);
+		io_AppendText((char*) (0x1557), msg.pad[0], p34->entity_index.u16);
 		cut_WaitTicks(4);
 		eIdx = gm_LocalPlayerSlot;
 		if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 			div3 = msg.pad[0] / 3;
-			cm_RequestTransferCurrencyNoKill(*(int*) (p3c + 4), *(int*) (p34 + 4),
+			cm_RequestTransferCurrencyNoKill(p3c->entity_id.s32, p34->entity_id.s32,
 				*(signed char*) 0x773d75, div3);
-			cm_RequestTransferCurrencyNoKill(*(int*) (p40 + 4), *(int*) (p34 + 4),
+			cm_RequestTransferCurrencyNoKill(p40->entity_id.s32, p34->entity_id.s32,
 				*(signed char*) 0x773d75, div3);
-			cm_RequestTransferCurrencyNoKill(*(int*) (p44 + 4), *(int*) (p34 + 4),
+			cm_RequestTransferCurrencyNoKill(p44->entity_id.s32, p34->entity_id.s32,
 				*(signed char*) 0x773d75, div3);
 		}
 	}
@@ -810,15 +811,15 @@ int __cdecl cut_RunProzess(int a0)
 	eIdx = gm_LocalPlayerSlot;
 	if (*(int*) (a0 + 0xc) == *(int*) (0x7f4ca4 + eIdx * 540)) {
 		if (msg.pad[6] != 0 && *(float*) &msg.pad[8] < 0.0f) {
-			gm_ApplyEntityHealthDelta(*(unsigned short*) p38, (int) *(float*) &msg.pad[8]);
+			gm_ApplyEntityHealthDelta(p38->entity_index.u16, *(float*) &msg.pad[8]);
 		}
 		if (gm_HasActiveSpecialObject((int) p38, 0x22e) != 0) {
-			cm_RequestCopyEntityData(*(int*) (p38 + 4), *(int*) (p3c + 4), -0x1a, 1);
-			cm_RequestCopyEntityData(*(int*) (p34 + 4), *(int*) (p3c + 4), 0x1a, 1);
-			cm_RequestCopyEntityData(*(int*) (p38 + 4), *(int*) (p40 + 4), -0x1a, 1);
-			cm_RequestCopyEntityData(*(int*) (p34 + 4), *(int*) (p40 + 4), 0x1a, 1);
-			cm_RequestCopyEntityData(*(int*) (p38 + 4), *(int*) (p44 + 4), -0x1a, 1);
-			cm_RequestCopyEntityData(*(int*) (p34 + 4), *(int*) (p44 + 4), 0x1a, 1);
+			cm_RequestCopyEntityData(p38->entity_id.s32, p3c->entity_id.s32, -0x1a, 1);
+			cm_RequestCopyEntityData(p34->entity_id.s32, p3c->entity_id.s32, 0x1a, 1);
+			cm_RequestCopyEntityData(p38->entity_id.s32, p40->entity_id.s32, -0x1a, 1);
+			cm_RequestCopyEntityData(p34->entity_id.s32, p40->entity_id.s32, 0x1a, 1);
+			cm_RequestCopyEntityData(p38->entity_id.s32, p44->entity_id.s32, -0x1a, 1);
+			cm_RequestCopyEntityData(p34->entity_id.s32, p44->entity_id.s32, 0x1a, 1);
 		}
 	}
 	/* 0x4df09b cleanup ladder */

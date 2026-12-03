@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_AddObjekt(void);
@@ -20,7 +21,7 @@ int __cdecl gm_HandleMsg2cPostWorkerNews(int* input)
 {
 	char* ents[8];
 	char buf[0x200];
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	unsigned char* it;
 	char* chosen;
 	char* sel;
@@ -33,10 +34,10 @@ int __cdecl gm_HandleMsg2cPostWorkerNews(int* input)
 
 	n = 0;
 	sel = 0;
-	e = gm_LookupEntityRecordById(input[0]);
+	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(input[0]);
 	if (e == 0)
 		return 1;
-	for (it = gm_StartFilteredEntitySearch(1, 3, *e); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
+	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
 		k = gm_GetBuildingTypeCategory(it[0]);
 		if (k == 1 || k == 2)
 			ents[n++] = (char*) it;
@@ -59,6 +60,6 @@ int __cdecl gm_HandleMsg2cPostWorkerNews(int* input)
 	x = (sel[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (sel + 0x165);
 	io_FormatTextBuffer(buf, *(unsigned short*) (input + 1) + 0x12e7, x,
 	    *(unsigned short*) sel, *(unsigned short*) sel, x);
-	he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

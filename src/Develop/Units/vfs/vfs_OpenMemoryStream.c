@@ -61,7 +61,7 @@ void* __cdecl vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* 
 		}
 	}
 	stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
-	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
+	*(unsigned char*) (stream + 0x13c) = ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
 			if (size <= 10) {
@@ -86,7 +86,7 @@ void* __cdecl vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* 
 		*(int*) (stream + 0x110) = 0;
 		*(int*) (stream + 0x120) = 0;
 		*(int*) (stream + 0x124) = 0;
-		if (inflateInit2_((void*) (stream + 0x100), -0xf, "1.1.3", 0x38) == 0) {
+		if (inflateInit2_((stream + 0x100), -0xf, "1.1.3", 0x38) == 0) {
 			goto finalize;
 		}
 		goto cleanup;
@@ -112,7 +112,7 @@ void* __cdecl vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* 
 		*(int*) (stream + 0x120) = 0;
 		*(int*) (stream + 0x124) = 0;
 		*(int*) (stream + 0x138) = crc32(0, 0, 0);
-		if (deflateInit2_((void*) (stream + 0x100), -1, 8, -0xf, 8, 0, "1.1.3", 0x38) != 0) {
+		if (deflateInit2_((stream + 0x100), -1, 8, -0xf, 8, 0, "1.1.3", 0x38) != 0) {
 			goto cleanup;
 		}
 		*(int*) (stream + 0x114) = 0xa;

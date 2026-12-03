@@ -47,8 +47,6 @@ void __cdecl d2_DestroyForm(int);
 #define s_68d714 ((char*) 0x60ea58)
 #define s_68d704 ((char*) 0x60ea48)
 #define g_77534d (*(char*) 0x6f2f95)
-#define gm_GameTicks (*(volatile int*) 0x6333cc)
-#define main_LoopFlags (*(int*) 0x760638)
 #define CONFIRM_COUNT (*(short*) (d2_CurrentWindow + 0x1c))
 #define CONFIRM_IDS (*(int**) (d2_CurrentWindow + 0x18))
 #define CONFIRM_KIND (*(int*) ((char*) g_00f8f080 + id * 0x2ec + 0x18))

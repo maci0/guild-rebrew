@@ -19,7 +19,7 @@ void __cdecl d3_ResetMorphExt(char* a, int v)
 	Ent7c* e;
 
 	*(int*) (a + 0x49c) = 0;
-	a[0x49c] = (char) 0xff;
+	a[0x49c] = 0xff;
 	*(int*) (a + 0x324) = 0;
 	*(int*) (a + 0x310) = 0;
 	*(int*) (a + 0x314) = 0;

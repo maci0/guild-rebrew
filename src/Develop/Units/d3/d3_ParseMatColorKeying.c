@@ -10,6 +10,6 @@ void __cdecl d3_ParseMatColorKeying(int unused, char* ctx)
 {
 	char v;
 
-	v = (char) atoi(strtok(0, (void*) &str_space));
+	v = atoi(strtok(0, (void*) &str_space));
 	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc2) = v;
 }

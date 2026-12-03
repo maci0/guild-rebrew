@@ -61,11 +61,11 @@ void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
 	int stride;
 	unsigned short* ip;
 
-	counts = (int*) m_alloc(m->nverts * 4, (char*) ADDR_67AE90);
-	m->indices = (unsigned short*) m_alloc(m->nfaces * 6, (char*) ADDR_67AE78);
+	counts = m_alloc(m->nverts * 4, (char*) ADDR_67AE90);
+	m->indices = m_alloc(m->nfaces * 6, (char*) ADDR_67AE78);
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
-			m->indices[f * 3 + k] = (unsigned short) m->faces[f].idx[k];
+			m->indices[f * 3 + k] = m->faces[f].idx[k];
 		}
 	}
 	for (f = 0; f < m->nfaces; f++) {
@@ -79,7 +79,7 @@ void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
 	}
 	max = max + 1;
 	m_FreeTracked(counts);
-	repeat = (int*) m_alloc(m->nverts * max * 4, (char*) ADDR_67AE90);
+	repeat = m_alloc(m->nverts * max * 4, (char*) ADDR_67AE90);
 	corner = 0;
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
@@ -122,8 +122,8 @@ void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
 	if (total <= m->nverts) {
 		total = m->nverts;
 	}
-	m->uvs = (UvPair*) m_alloc(total * 8, (char*) 0x67ae64);
-	m->vrepeat = (int*) m_alloc(m->nverts * 4, (char*) 0x67ae44);
+	m->uvs = m_alloc(total * 8, (char*) 0x67ae64);
+	m->vrepeat = m_alloc(m->nverts * 4, (char*) 0x67ae44);
 	uv_index = 0;
 	list = repeat;
 	stride = max * 4;
@@ -150,7 +150,7 @@ void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
 						         m->uvs[uv_index].u) <= 9.99999975e-05f
 						    && (float) fabs(m->faces[k / 3].uv[k % 3].v -
 						         m->uvs[uv_index].v) <= 9.99999975e-05f) {
-							*ip = (unsigned short) uv_index;
+							*ip = uv_index;
 						}
 					}
 				}

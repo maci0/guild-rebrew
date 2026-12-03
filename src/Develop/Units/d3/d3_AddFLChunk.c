@@ -170,7 +170,7 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 		CloseVfsStream(stream);
 		return;
 	}
-	obj = (FL_OBJ*) m_alloc(0x2a4, "d3_io_fl:AddFLChunk(obj)");
+	obj = m_alloc(0x2a4, "d3_io_fl:AddFLChunk(obj)");
 	if (info.f01 == 0 && flag != 0) {
 		for (i = 0; i < info.anzahl_poi; i++) {
 			for (j = 0; j < info.anzahl_poi; j++) {
@@ -198,11 +198,11 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 		}
 	}
 	obj->anzahl_poi = info.anzahl_poi;
-	obj->poi = (FL_POI*) m_alloc((info.anzahl_poi * 3 + 0x18) * 8, "d3_io_fs:AddFLChunk(poi)");
-	sina = (float) sin(-1.5707963705062866);
-	cosa = (float) cos(-1.5707963705062866);
-	sinb = (float) sin(3.1415927410125732);
-	cosb = (float) cos(3.1415927410125732);
+	obj->poi = m_alloc((info.anzahl_poi * 3 + 0x18) * 8, "d3_io_fs:AddFLChunk(poi)");
+	sina = sin(-1.5707963705062866);
+	cosa = cos(-1.5707963705062866);
+	sinb = sin(3.1415927410125732);
+	cosb = cos(3.1415927410125732);
 	for (i = 0; i < obj->anzahl_poi; i++) {
 		vx = info.poi[i].pos[0];
 		vy = cosa * info.poi[i].pos[1] - sina * info.poi[i].pos[2];
@@ -214,7 +214,7 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 		obj->poi[i].pos[2] = z1 * cosb - x1 * sinb;
 	}
 	if (info.anzahl_mat > 0) {
-		marker = (unsigned char*) m_alloc(info.anzahl_mat, "d3_io_fs:RemoveDoubleMaterials");
+		marker = m_alloc(info.anzahl_mat, "d3_io_fs:RemoveDoubleMaterials");
 		for (j = 1; j < info.anzahl_mat; j++) {
 			if (marker[j - 1] != 0) {
 				continue;
@@ -275,7 +275,7 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 		m_FreeTracked(marker);
 	}
 	obj->anzahl_pol = info.anzahl_pol;
-	obj->pol = (FL_POL*) m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
+	obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
 	block_dst = obj->pol;
 	block_src = info.pol;
 	block_count = info.anzahl_pol * sizeof(FL_POL);
@@ -296,8 +296,8 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
         add ecx, ebx
         rep movsb
     }
-	marker = (unsigned char*) m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
-	tmpmat = (FL_MAT*) m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
+	marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
+	tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
 	block_dst = tmpmat;
 	block_src = info.mat;
 	block_count = info.anzahl_mat * sizeof(FL_MAT);
@@ -379,7 +379,7 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 	d3_CalculateMeshNormals((char*) obj);
 	len = vfs_ftell(stream);
 	vfs_fseek(stream, 0, 0);
-	buf = (char*) m_alloc(len, "d3_io_fl:NotMyChunkBufferStart");
+	buf = m_alloc(len, "d3_io_fl:NotMyChunkBufferStart");
 	vfs_ReadData(buf, len, 1, stream);
 	CloseVfsStream(stream);
 	stream = vfs_Tfopen(pfad, "wb", vfs_RootDir);
@@ -414,9 +414,9 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 			vfs_WriteInt(stream, pol->material);
 		} else {
 			if (pol->material == -1) {
-				vfs_WriteByte(stream, (char) 0xff);
+				vfs_WriteByte(stream, 0xff);
 			} else {
-				vfs_WriteByte(stream, (char) pol->material);
+				vfs_WriteByte(stream, pol->material);
 			}
 		}
 	}
@@ -425,12 +425,12 @@ void __cdecl d3_AddFLChunk(char* name, char flag)
 		vfs_WriteCString(stream, mat->str00);
 		vfs_WriteCString(stream, mat->str80);
 		vfs_WriteCString(stream, mat->str40);
-		vfs_WriteByte(stream, (char) mat->b_c0);
-		vfs_WriteByte(stream, (char) mat->b_c1);
-		vfs_WriteByte(stream, (char) (((((mat->b_c3 << 4) | mat->b_c6) << 1) | mat->b_c5) << 1 | mat->b_c2));
-		vfs_WriteByte(stream, (char) ((mat->b_c7 & 0xfe) | mat->b_c4));
-		vfs_WriteByte(stream, (char) mat->b_c8);
-		vfs_WriteByte(stream, (char) mat->b_c9);
+		vfs_WriteByte(stream, mat->b_c0);
+		vfs_WriteByte(stream, mat->b_c1);
+		vfs_WriteByte(stream, (((((mat->b_c3 << 4) | mat->b_c6) << 1) | mat->b_c5) << 1 | mat->b_c2));
+		vfs_WriteByte(stream, ((mat->b_c7 & 0xfe) | mat->b_c4));
+		vfs_WriteByte(stream, mat->b_c8);
+		vfs_WriteByte(stream, mat->b_c9);
 	}
 	vfs_WriteInt(stream, info.anzahl_bone);
 	for (i = 0; i < info.anzahl_bone; i++) {

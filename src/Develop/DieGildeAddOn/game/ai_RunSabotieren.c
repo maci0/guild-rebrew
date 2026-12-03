@@ -3,10 +3,11 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern float g_10092c0[16];
 extern char g_67eac4[];
 
-char* __cdecl gm_SearchTable67(int id);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
 void __cdecl cm_SendCopyEntityData(char* msg);
@@ -15,7 +16,7 @@ void __cdecl cm_SendCopyEntityData(char* msg);
 int __cdecl ai_RunSabotieren(char* actor, char* cmd)
 {
 	char msg[0xf8];
-	char* t;
+	BUILDING_RECORD* t;
 	char* o;
 
 	if (*cmd != 4) {
@@ -35,7 +36,7 @@ int __cdecl ai_RunSabotieren(char* actor, char* cmd)
 		*(int*) (msg + 0xc) = -1;
 	}
 	msg[0x36] = 1;
-	*(int*) (msg + 0x58) = *(int*) (t + 1);
+	*(int*) (msg + 0x58) = t->entity_id.s32;
 	*(int*) (msg + 0x7c) = *(int*) (cmd + 0x10);
 	cm_SendLogAction(g_67eac4);
 	cm_SendCopyEntityData(msg);

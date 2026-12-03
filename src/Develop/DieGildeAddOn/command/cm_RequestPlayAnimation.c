@@ -12,7 +12,7 @@ void __cdecl cm_RequestPlayAnimation(int entity_id, int anim_name, char count)
 
 	*(int*) (buf + 0x10) = entity_id;
 	buf[0] = 0x37;
-	*(char*) (buf + 0x44) = count;
+	buf[0x44] = count;
 	strncpy(buf + 0x14, anim_name, 0x2f);
 	cm_EnqueueClientPacket(buf);
 }

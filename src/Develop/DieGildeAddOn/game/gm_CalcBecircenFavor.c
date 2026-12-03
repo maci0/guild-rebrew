@@ -10,5 +10,5 @@ int __cdecl gm_CalcBecircenFavor(unsigned short* a, unsigned short* b, int k)
 
 	d = amt_GetEffectiveRoleLevel(*a, 0);
 	d = (d - amt_GetEffectiveRoleLevel(*b, 0) + 10) * k * 3;
-	return (int) (d * 0.33333334f);
+	return (d * 0.33333334f);
 }

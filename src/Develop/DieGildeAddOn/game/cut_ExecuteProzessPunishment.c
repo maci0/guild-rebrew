@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_85a0a2[];
 extern char gm_SlotTableKindView[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
@@ -30,7 +31,7 @@ int __cdecl amt_SendOfficeCommand(unsigned char, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004f6850 */
 /* ADDRESS: GOLDDE 0x004e2630 */
-void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
+void __cdecl cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 {
 	char level;
 	int n;
@@ -41,7 +42,7 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 	char* pkt;
 	int* list;
 
-	n = gm_CalcPersonWealth((unsigned short) entity[0]);
+	n = gm_CalcPersonWealth(entity->entity_index.u16);
 
 	switch (action) {
 	case 0:
@@ -52,7 +53,7 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 		*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		*(int*) (msg + 8) = *(int*) (entity + 2);
+		*(int*) (msg + 8) = entity->entity_id.s32;
 		*(int*) (msg + 0xc) = -1;
 		*(int*) (msg + 0x58) = 3;
 		*(int*) (msg + 0x5c) = 1;
@@ -66,9 +67,9 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 		*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		*(int*) (msg + 8) = *(int*) (entity + 2);
+		*(int*) (msg + 8) = entity->entity_id.s32;
 		*(int*) (msg + 0xc) = -1;
-		*(int*) (msg + 0x58) = (int) ((float) n * g_6652c8);
+		*(int*) (msg + 0x58) = ((float) n * g_6652c8);
 		*(int*) (msg + 0x5c) = 1;
 		cm_SendCopyEntityData(msg);
 		return;
@@ -80,7 +81,7 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 		*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		*(int*) (msg + 8) = *(int*) (entity + 2);
+		*(int*) (msg + 8) = entity->entity_id.s32;
 		*(int*) (msg + 0xc) = -1;
 		*(int*) (msg + 0x58) = 3;
 		*(int*) (msg + 0x5c) = 3;
@@ -94,35 +95,35 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 		*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
-		*(int*) (msg + 8) = *(int*) (entity + 2);
+		*(int*) (msg + 8) = entity->entity_id.s32;
 		*(int*) (msg + 0xc) = -1;
-		*(int*) (msg + 0x58) = (int) ((float) n * g_6652c8);
+		*(int*) (msg + 0x58) = ((float) n * g_6652c8);
 		*(int*) (msg + 0x5c) = 4;
 		cm_SendCopyEntityData(msg);
 		return;
 	case 4:
-		cm_SendBlockCharacter(*(int*) (entity + 2), 1, 0);
+		cm_SendBlockCharacter(entity->entity_id.s32, 1, 0);
 		return;
 	case 5:
 		amt_SendOfficeCommand(((char*) entity)[0x166], 0, 0, 4, 0xff);
 		return;
 	case 6:
-		cm_SendBlockCharacter(*(int*) (entity + 2), 2, 0);
+		cm_SendBlockCharacter(entity->entity_id.s32, 2, 0);
 		return;
 	case 7:
-		level = (char) (((unsigned char*) entity)[0xd] > 2 ? 2 : 1);
-		cm_BeginPacketFieldDelta(entity, *(int*) (entity + 2));
+		level = (((unsigned char*) entity)[0xd] > 2 ? 2 : 1);
+		cm_BeginPacketFieldDelta(entity, entity->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &level);
 		cm_RequestChangeAttribute();
 		return;
 	case 8:
-		cm_SendBlockCharacter(*(int*) (entity + 2), 3, 0);
+		cm_SendBlockCharacter(entity->entity_id.s32, 3, 0);
 		return;
 	case 9:
-		cm_SendBlockCharacter(*(int*) (entity + 2), 0xff, 1);
+		cm_SendBlockCharacter(entity->entity_id.s32, 0xff, 1);
 		pkt = b9 + 0x18;
 		list = (int*) (pkt + 0x34);
-		id = *(int*) (entity + 2);
+		id = entity->entity_id.s32;
 		list[0] = id;
 		list[1] = *(int*) (gm_RichterKatholisch + 4);
 		list[2] = *(int*) (gm_RichterEvangelisch + 4);
@@ -134,7 +135,7 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 				n++;
 			}
 		}
-		*(char*) (pkt + 0x30) = (char) n;
+		pkt[0x30] = n;
 		*(int*) (pkt + 0x0c) = *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 		*(int*) (pkt + 0x14) = -1;
 		*(int*) (pkt + 0x18) = gm_GameTime.a;
@@ -145,12 +146,12 @@ void __cdecl cut_ExecuteProzessPunishment(unsigned short* entity, int action)
 		/* packed packet fields: 2-byte hour override, then 4 zeroed bytes */
 		*(unsigned short*) (pkt + 0x1c) = 10;
 		*(int*) (pkt + 0x1e) = 0;
-		*(char*) (pkt + 0x08) = 5;
-		*(char*) (pkt + 0x7c) = (char) gm_RandomMod(5);
-		*(char*) (pkt + 0x7d) = 0;
-		*(char*) (pkt + 0x26) = 0x22;
+		pkt[0x08] = 5;
+		pkt[0x7c] = gm_RandomMod(5);
+		pkt[0x7d] = 0;
+		pkt[0x26] = 0x22;
 		if (((char*) entity)[2] == 6 || ((char*) entity)[2] == 7) {
-			*(char*) (pkt + 0x26) = 0xa2;
+			pkt[0x26] = 0xa2;
 		}
 		cm_EnqueueStagedPacket(pkt);
 		if (srv_GetEntityOfficeSlot((unsigned char*) entity, b9 + 0x12c, b9) == 0) {

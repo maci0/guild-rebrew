@@ -27,10 +27,10 @@ int __cdecl gm_IncreaseEntitySkill(unsigned char* e, int idx)
 		t2 = t1;
 		t2 *= 0.6f;
 		t2 += g_6629d0;
-		add = (unsigned char) ((gm_RandomFloat01() * t2 + (1.0f - t2)) * g_665368 * t1 + 1.0f);
+		add = ((gm_RandomFloat01() * t2 + (1.0f - t2)) * g_665368 * t1 + 1.0f);
 		cur = e[idx + 0x80];
 		if (add + cur > g_66413c) {
-			add = (unsigned char) (g_66413c - cur);
+			add = (g_66413c - cur);
 		}
 		if (add != 0) {
 			cm_RequestModifyEntityLevel(*(int*) (e + 4), idx, add);

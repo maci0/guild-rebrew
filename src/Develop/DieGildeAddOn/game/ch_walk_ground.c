@@ -73,7 +73,7 @@ int __cdecl ch_DownsamplePath(char* flags, PairRun* src, char* dst, char* scale)
 	if (flags != 0 && (flags[4] & 0x10) != 0) {
 		step = 2;
 	} else {
-		step = (int) (12.0f / *(float*) (scale + 0x10) + 0.5f);
+		step = (12.0f / *(float*) (scale + 0x10) + 0.5f);
 		if (step < i) {
 			step = i;
 		}
@@ -83,7 +83,7 @@ int __cdecl ch_DownsamplePath(char* flags, PairRun* src, char* dst, char* scale)
 		hi = bytes[i * 2 + 1];
 		n = n + 1;
 		dst[n * 2 - 2] = bytes[i * 2];
-		dst[n * 2 - 1] = (char) hi;
+		dst[n * 2 - 1] = hi;
 		i = i + step;
 	}
 	last = src->count - 1;
@@ -92,7 +92,7 @@ int __cdecl ch_DownsamplePath(char* flags, PairRun* src, char* dst, char* scale)
 
 		n = n + 1;
 		dst[n * 2 - 2] = bytes[last * 2];
-		dst[n * 2 - 1] = (char) src->bytes[src->count * 2 - 1];
+		dst[n * 2 - 1] = src->bytes[src->count * 2 - 1];
 	}
 	return n;
 }

@@ -63,15 +63,15 @@ void __cdecl he_RunAction0x7f(char* u)
 			m.kind = 0x7e;
 			m.owner = *(int*) (u + 0xac);
 			m.target = -1;
-			m.at = (*(pos14_7f4c00*)&gm_GameTime);
+			m.at = (*&gm_GameTime);
 			m.code = 9;
 			m.owner2 = *(int*) (u + 0xac);
 			m.other = *(int*) (u + 4);
-			m.due = (*(pos14_7f4c00*)&gm_GameTime);
+			m.due = (*&gm_GameTime);
 			gm_AddTime(&m.due, 2, 0, 0);
 			cm_SendCopyEntityData(&m);
 			*(int*) (u + 0x70) = 1;
-			*(pos14_7f4c00*) (u + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (u + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 8, 0, 0);
 			return;
 		}
@@ -83,7 +83,7 @@ void __cdecl he_RunAction0x7f(char* u)
 			f = gm_GetEntitySkill(h, 3) > 0.1f ? gm_GetEntitySkill(h, 3) : 0.1f;
 			a = gm_CalcPersonWealth(*(unsigned short*) h);
 			gm_ApplyEntityHealthDelta(*(unsigned short*) h, -(int) ((int) gm_GetEntityHealth(h) * ((1.0f - f) * 0.5f)));
-			d = (int) (a * f * 0.06f);
+			d = (a * f * 0.06f);
 			cm_RequestTransferCurrencyNoKill(*(int*) (u + 0xac), -1, gm_ActiveTownIndex, d);
 			io_FormatTextBuffer(buf, 0x10ba, d);
 			he_PostEntityMessage(*(int*) (u + 0xac), -1, buf, 0x20, 0x5fd, str_empty);

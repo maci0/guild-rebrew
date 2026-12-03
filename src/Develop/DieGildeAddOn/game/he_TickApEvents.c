@@ -1,10 +1,4 @@
-#if defined(REBREW_GOLDDE)
-#define AP_EVENT_TABLE_VA 0x784e60
-#elif defined(REBREW_GOLD)
-#define AP_EVENT_TABLE_VA 0x758ca0
-#else
-#define AP_EVENT_TABLE_VA 0x7dcae0
-#endif
+extern char he_ApEvents[];
 
 
 /* ADDRESS: GOLD 0x0053f1b0 */
@@ -15,9 +9,9 @@ void __cdecl he_TickApEvents(void)
 	int a;
 	signed char* p;
 
-	for (a = AP_EVENT_TABLE_VA; a < AP_EVENT_TABLE_VA + 0x5000; a += 0x50) {
+	for (a = (int) he_ApEvents; a < (int) he_ApEvents + 0x5000; a += 0x50) {
 		p = (signed char*) a;
-		*p = (signed char) (*p - 1);
+		*p = (*p - 1);
 		if (*p <= 0) {
 			*(int*) (a + 8) = 0;
 			*(int*) (a + 0xc) = 0;

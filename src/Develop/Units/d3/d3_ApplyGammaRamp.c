@@ -28,24 +28,24 @@ int __cdecl d3_ApplyGammaRamp(void)
 
 
 
-        table[2][i] = (unsigned short)(st * 65535.0);
+        table[2][i] = (st * 65535.0);
 
         st = __min(1.0, __max(0.0,
             pow(d3_GammaContrast[1] * m, mid) + d3_GammaBrightness[1]));
 
 
 
-        table[1][i] = (unsigned short)(st * 65535.0);
+        table[1][i] = (st * 65535.0);
 
         st = __min(1.0, __max(0.0,
             pow(d3_GammaContrast[2] * m, lo) + d3_GammaBrightness[2]));
 
 
 
-        table[0][i] = (unsigned short)(st * 65535.0);
+        table[0][i] = (st * 65535.0);
     }
 
-    obj = (D3D_DEVICE_VIEW*)g_6b5de0;
+    obj = g_6b5de0;
     return ((int (__stdcall *)(void *, int, void *))
         obj->vtbl->unk_00[0x12])(obj, 0, table);
 }

@@ -49,22 +49,22 @@ int __cdecl d2_BlitSurfaceCore(int left, int top, int width, int height, char* s
 		locked = *(int*) (src + 0x20);
 		target = (void*) locked;
 		if ((*(int (__stdcall**) (int, int, int, int*, int))
-			 (*(char**) *(void**) &tp_d2_QuadVertexBuffer + 0x2c))(*(int*) &tp_d2_QuadVertexBuffer, 0, 0x18,
+			 (*(char**) *(void**) &tp_d2_QuadVertexBuffer + 0x2c))(*&tp_d2_QuadVertexBuffer, 0, 0x18,
 													&locked, 0x2000) < 0) {
 			return 0;
 		}
 		target = (void*) locked;
 		memcpy(target, frame, 0xa8);
 		(*(int (__stdcall**) (int)) (*(char**) *(void**) &tp_d2_QuadVertexBuffer + 0x30))
-			(*(int*) &tp_d2_QuadVertexBuffer);
+			(*&tp_d2_QuadVertexBuffer);
 		(*(int (__stdcall**) (int, int, int, int))
-		 (*(char**) *(void**) &g_6b5de0 + 0x14c))(*(int*) &g_6b5de0, 0,
-												*(int*) &tp_d2_QuadVertexBuffer, 0x1c);
+		 (*(char**) *&g_6b5de0 + 0x14c))(*(int*) &g_6b5de0, 0,
+												*&tp_d2_QuadVertexBuffer, 0x1c);
 		(*(int (__stdcall**) (int, int))
-		 (*(char**) *(void**) &g_6b5de0 + 0x130))(*(int*) &g_6b5de0, 0x144);
+		 (*(char**) *&g_6b5de0 + 0x130))(*(int*) &g_6b5de0, 0x144);
 		d3_SetRenderMaterialState(0xfe, 0, 0, 1, 1);
 		(*(int (__stdcall**) (int, int, int))
-		 (*(char**) *(void**) &g_6b5de0 + 0xc8))(*(int*) &g_6b5de0, 7, 0);
+		 (*(char**) *&g_6b5de0 + 0xc8))(*(int*) &g_6b5de0, 7, 0);
 		area[0] = 0;
 		area[1] = 0;
 		area[2] = *(int*) (dest + 0x54);
@@ -72,23 +72,23 @@ int __cdecl d2_BlitSurfaceCore(int left, int top, int width, int height, char* s
 		area[4] = 0;
 		area[5] = 0x3f800000;
 		if ((*(int (__stdcall**) (int, int, void*))
-			 (*(char**) *(void**) &g_7725ec + 0x14))(*(int*) &g_7725ec,
+			 (*(char**) *(void**) &g_7725ec + 0x14))(*&g_7725ec,
 													*(int*) (dest + 0x24), area) >= 0) {
 			(*(int (__stdcall**) (int, int, int))
-			 (*(char**) *(void**) &g_6b5de0 + 0xc8))(*(int*) &g_6b5de0, 7, 0);
+			 (*(char**) *&g_6b5de0 + 0xc8))(*(int*) &g_6b5de0, 7, 0);
 			(*(int (__stdcall**) (int, int, int, int, int, int, int))
-			 (*(char**) *(void**) &g_6b5de0 + 0x90))(*(int*) &g_6b5de0, 0, 0, 1, 0xff,
+			 (*(char**) *&g_6b5de0 + 0x90))(*(int*) &g_6b5de0, 0, 0, 1, 0xff,
 												   0x3f800000, 0);
 			(*(int (__stdcall**) (int, int, int))
-			 (*(char**) *(void**) &g_6b5de0 + 0xf4))(*(int*) &g_6b5de0, 0,
+			 (*(char**) *&g_6b5de0 + 0xf4))(*(int*) &g_6b5de0, 0,
 													*(int*) (src + 0x20));
 			(*(int (__stdcall**) (int, int, int, int))
-			 (*(char**) *(void**) &g_6b5de0 + 0x118))(*(int*) &g_6b5de0, 4, 0, 2);
+			 (*(char**) *&g_6b5de0 + 0x118))(*(int*) &g_6b5de0, 4, 0, 2);
 			(*(int (__stdcall**) (int))
-			 (*(char**) *(void**) &g_7725ec + 0x18))(*(int*) &g_7725ec);
+			 (*(char**) *(void**) &g_7725ec + 0x18))(*&g_7725ec);
 		}
 		(*(int (__stdcall**) (int, int, int))
-		 (*(char**) *(void**) &g_6b5de0 + 0xc8))(*(int*) &g_6b5de0, 7, 1);
+		 (*(char**) *&g_6b5de0 + 0xc8))(*(int*) &g_6b5de0, 7, 1);
 		return 1;
 	}
 
@@ -119,7 +119,7 @@ int __cdecl d2_BlitSurfaceCore(int left, int top, int width, int height, char* s
 		surface_src = *(int*) (src + 0x24);
 	}
 	(*(int (__stdcall**) (int, int, int*, int, int, int*))
-	 (*(char**) *(void**) &g_6b5de0 + 0x70))(*(int*) &g_6b5de0, surface_src,
+	 (*(char**) *&g_6b5de0 + 0x70))(*(int*) &g_6b5de0, surface_src,
 											area, 1, surface_dest, params);
 	return 1;
 }

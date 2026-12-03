@@ -1,15 +1,13 @@
+extern int d2_WindowMetricsView[1];
+extern int g_1015f50[1];
 #if defined(REBREW_GOLDDE)
 #define PROFESSION_FORM (0x656918)
-#define PROFESSION_WINDOW_WIDTH (0xfbb3ac)
-#define PROFESSION_WINDOW_HEIGHT (0xfbb3b0)
 #define PROFESSION_STAT_FORMAT (0x1451764)
 #define PROFESSION_CALLBACK (0x5bb050)
-#define PROFESSION_ENTITY_TABLE ((char*)0x79cd40)
+#define PROFESSION_ENTITY_TABLE gm_EntitySlotTable
 #define PROFESSION_ICON_TABLE ((unsigned int*)0x144aa3c)
 #else
 #define PROFESSION_FORM (0x6ace10)
-#define PROFESSION_WINDOW_WIDTH (0x1015f4c)
-#define PROFESSION_WINDOW_HEIGHT (0x1015f50)
 #define PROFESSION_STAT_FORMAT (0x14ac804)
 #define PROFESSION_CALLBACK (0x5d97f0)
 #define PROFESSION_ENTITY_TABLE (gm_EntitySlotTable)
@@ -76,11 +74,11 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
     dialog = d2_LoadForm(0, 0, (char*) PROFESSION_FORM);
     d2_CenterDialogWindows(dialog);
     d2_SetForm(dialog, 0);
-    colW = (*(int*) (d2_CurrentWindowId * 0x3cc + PROFESSION_WINDOW_WIDTH) - 0x40) / 5;
-    rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + PROFESSION_WINDOW_HEIGHT) - 0x84) / 3;
+    colW = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x40) / 5;
+    rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) g_1015f50) - 0x84) / 3;
     padOrProf = (colW - *(short*) ((int) d2_FileObjTable + 0x1d978)) / 2;
     io_AppendText((char*) (0x1d36));
-    textBase = *(char*) ((char*) ent + 9) ? 0x18f : 0x130;
+    textBase = *((char*) ent + 9) ? 0x18f : 0x130;
     iconPtr = PROFESSION_ICON_TABLE;
     idx = 0;
     do {
@@ -109,7 +107,7 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
             ((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1cc = 0x56;
             ((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1d4 = 0xa4;
             srcIcon = (char*) *iconPtr;
-            dstIcon = (char*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[ctrlId] + 0xcc);
+            dstIcon = ((char*) &((D2_CONTROL_TL*) d2_Controls)[ctrlId] + 0xcc);
             do {
                 ch = *srcIcon;
                 srcIcon = &srcIcon[1];
@@ -131,7 +129,7 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
         if (g_14ce8d8 && d2_CurrentElementId != -1) {
             if (he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26)) {
                 int base;
-                if (*(char*) (PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 9)) {
+                if (*(PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 9)) {
                     base = 0x18f;
                 } else {
                     base = 0x130;

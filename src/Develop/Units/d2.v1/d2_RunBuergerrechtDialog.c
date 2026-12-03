@@ -118,7 +118,7 @@ void __cdecl d2_RunBuergerrechtDialog(char* p)
 				msg[4] = 0x69;
 				*(int*) (msg + 0xc) = -1;
 				msg[0x36] = 9;
-				*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+				*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 				if (d2_IsTutorialInactive() == 0) {
 					gm_AddTime((pos14_7f4c00*) (msg + 0x28), 0, 5, 0);
 				} else {

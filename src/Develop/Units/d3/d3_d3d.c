@@ -1,4 +1,5 @@
 #include "d3_d3d.h"
+extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 #ifdef REBREW_GOLD
 typedef struct Vec4Words {
@@ -39,9 +40,9 @@ void __cdecl d3_ClearViewport(void)
 		v.d = *(int*) 0xfc293c;
 		obj = *(void**) 0x63341c;
 		r = ((ObjFn) *(void**) (*(int*) obj + 0x50))(obj, 1, &v, mask, *(int*) 0x6334a0, 1.0f, 0);
-		*(int*) 0x14661a4 = r;
+		d3d_LastResult = r;
 		if (r != 0) {
-			d3d_LogResultError((char*) 0x5f944c, 0x145, (char*) 0x5f9570);
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x145, (char*) 0x5f9570);
 		}
 	}
 	*(unsigned char*) 0x631222 = 1;
@@ -65,7 +66,7 @@ void __cdecl d3d_PrecacheTexture(void* t)
     }
     device = d3d_Device;
     result = ((int (__stdcall*)(void*, int, int, void*, int, int)) (*(void***) device)[28])(
-        device, 4, 0x1c4, (void*) d3d_PrecacheBuffer, 3, 0);
+        device, 4, 0x1c4, d3d_PrecacheBuffer, 3, 0);
     d3d_LastResult = result;
     if (result != 0) {
         d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x168,
@@ -79,11 +80,11 @@ void __cdecl d3_PrecacheTexture(void* texture)
 	if (texture != 0) {
 		d3d_LastResult = ((int (__stdcall*)(void*, int, void*)) (*(int**) d3d_Device)[0x98 / 4])(d3d_Device, 0, texture);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError((char*) 0x5f944c, 0x167, (char*) 0x5f9640);
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x167, (char*) 0x5f9640);
 		}
 		d3d_LastResult = ((int (__stdcall*)(void*, int, int, void*, int, int)) (*(int**) d3d_Device)[0x70 / 4])(d3d_Device, 4, 0x1c4, d3d_PrecacheBuffer, 3, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError((char*) 0x5f944c, 0x168, (char*) 0x5f95c8);
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x168, (char*) 0x5f95c8);
 		}
 	}
 }
@@ -120,7 +121,7 @@ void __cdecl d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int t
     unsigned char key;
     int enabled;
 
-    key = (unsigned char)test;
+    key = test;
     if (blend || additive) {
         if (*(unsigned char*)0x63342e == 0) {
             SET_BLEND_STATE(0x2f, 0x10, 0x505, 0x5fb360);

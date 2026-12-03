@@ -32,15 +32,12 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLD)
 #define ADDR_6A9780 0x62a664
 #define ADDR_6A9768 0x62a64c
-#define ADDR_6811B0 0x602548
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5738a0: addresses read from its body (D18) */
 #define ADDR_6A9780 0x653924
 #define ADDR_6A9768 0x65390c
-#define ADDR_6811B0 0x62b800
 #else
 #define ADDR_6A9780 0x6a9780
 #define ADDR_6A9768 0x6a9768
-#define ADDR_6811B0 0x6811b0
 #endif
 #if defined(REBREW_GOLD)
 #define FOG_14B55F8 0x144a498
@@ -115,7 +112,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	}
 	query[0] = 1;
 	query[1] = -1;
-	query[2] = (int) 0xa07c43b4;
+	query[2] = 0xa07c43b4;
 	query[3] = 1;
 	query[4] = 6;
 	query[0x13] = 0x727;
@@ -128,18 +125,18 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialogId);
 	d2_SetForm(dialogId, 0);
-	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
+	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(dialogId, 1);
 	io_AppendText((char*) (0x40b7), 0x40b6, *(unsigned short*) (rec + 0x27), rec);
 	firstControl = d2_AddWindowValueGauge(100, 0xa0, 200, 0, 2, 0x7b, 0x82,
-	                  *(int*) &d2_CurrentWindowId);
+	                  *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(firstControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(firstControl, 0x82);
 	d2_SetValueGaugeLabel(firstControl, *(int*) FOG_14B561C);
 	d2_SetValueGaugeStepLabels(firstControl, 3, *(int*) FOG_14B5620, *(int*) FOG_14B5624,
 	             *(int*) FOG_14B5628);
 	secondControl = d2_AddWindowValueGauge(100, 0xbe, 200, 0, 2, 0x7b, 0x82,
-	                  *(int*) &d2_CurrentWindowId);
+	                  *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(secondControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(secondControl, 0x82);
 	d2_SetValueGaugeLabel(secondControl, *(int*) FOG_14B562C);
@@ -152,7 +149,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_DialogButtonAction = -1;
 	do {
 		d2_SetForm(dialogId, 3);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText((char*) ((int) str_dollar_C));
 		v6 = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
 		io_AppendText((char*) (0x40b9));
 		io_AppendText((char*) (0x40ba), v6);
@@ -166,8 +163,8 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 					for (v9 = 0; v9 < 0x3e; v9++) {
 						req[v9] = 0;
 					}
-					((char*) req)[4] = (char) 0x90;
-					((char*) req)[0x36] = (char) 2;
+					((char*) req)[4] = 0x90;
+					((char*) req)[0x36] = 2;
 					*(int*) ((char*) req + 8) = *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
 					*(int*) ((char*) req + 0xc) = *(int*) (building + 1);
 					*(pos14_7f4c00*) ((char*) req + 0x28) = gm_GameTime;

@@ -53,7 +53,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 		if (ent != -1) {
 			e = gm_LookupEntityRecordIn32SlotTable(ent);
 			if (e[8] != 0 && e[8] != 4) {
-				sum_lo = (float) (gm_CalcCombatStrength(e) + sum_lo);
+				sum_lo = (gm_CalcCombatStrength(e) + sum_lo);
 			}
 		}
 	}
@@ -63,7 +63,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 		if (ent != -1) {
 			e = gm_LookupEntityRecordIn32SlotTable(ent);
 			if (e[8] != 0 && e[8] != 4) {
-				sum_hi = (float) (gm_CalcCombatStrength(e) + sum_hi);
+				sum_hi = (gm_CalcCombatStrength(e) + sum_hi);
 			}
 		}
 	}

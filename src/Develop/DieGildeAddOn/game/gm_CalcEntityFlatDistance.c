@@ -16,5 +16,5 @@ float __cdecl gm_CalcEntityFlatDistance(char* source, char* target)
 	b.x = *(float*) (p + 0x4c);
 	b.z = *(float*) (p + 0x54);
 	a[0] -= b.x;
-	return (float) sqrt((a[1] - b.z) * (a[1] - b.z) + a[0] * a[0]);
+	return sqrt((a[1] - b.z) * (a[1] - b.z) + a[0] * a[0]);
 }

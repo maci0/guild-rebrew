@@ -22,9 +22,9 @@ void __cdecl d2_FocusBookmarkSlot(void)
 	int x;
 	char* r;
 
-	if (io_LastKeyScancode != 0 && (*(char*)io_ShiftKeyDown) == 0) {
+	if (io_LastKeyScancode != 0 && (*io_ShiftKeyDown) == 0) {
 		for (i = 0; i < 11; i++) {
-			if ((char) main_CameraBookmarks[i].a == io_LastKeyScancode && (*(char*)io_ShiftKeyDown) == 0) {
+			if ((char) main_CameraBookmarks[i].a == io_LastKeyScancode && (*io_ShiftKeyDown) == 0) {
 				d2_PruneBookmarkSlots();
 				if (main_CameraBookmarks[i].b != -1) {
 					x = gm_SearchTable67(main_CameraBookmarks[i].b);

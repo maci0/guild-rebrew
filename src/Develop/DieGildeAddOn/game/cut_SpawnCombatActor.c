@@ -2,12 +2,14 @@
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern int g_9b4a40[];
 
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
 void __cdecl ch_UpdateHeldObjectAttachment(char*);
-char* __cdecl gm_GetEquippedCombatGear(char*);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 char* __cdecl gm_FindEntityActiveItem(char*);
 
 /* ADDRESS: GOLD 0x004d0920 */
@@ -18,7 +20,7 @@ void* __cdecl cut_SpawnCombatActor(int entityId, int dummyName)
 	char* src;
 	char* rec;
 	char* obj;
-	char* gear;
+	WEAPON_SPEC* gear;
 	char* activeItem;
 	int i;
 	int nameBuf;
@@ -46,16 +48,16 @@ found:
 	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
 	*(unsigned char*) (obj + 0x8d) |= 0x80;
 	ch_UpdateHeldObjectAttachment(rec);
-	gear = (char*) gm_GetEquippedCombatGear(src);
+	gear = gm_GetEquippedCombatGear(src);
 	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
 	*(float*) (obj + 0x1a0) =
-	    (float) ((double) *(unsigned char*) (gear + 9) * (2.0 / 7.0));
+	    ((double) gear->f_9 * (2.0 / 7.0));
 	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
 	nameBuf = *(int*) (obj + 0x34);
 	sprintf((char*) nameBuf, "cmb_%i", *(int*) ((char*) g_9b4a40 + i * 0x21c + 4));
-	activeItem = (char*) gm_FindEntityActiveItem(src);
+	activeItem = gm_FindEntityActiveItem(src);
 	if (activeItem != 0) {
-		if (*(int*) (gear + 0x58) == 2) {
+		if (gear->f_58 == 2) {
 			*(int*) (activeItem + 0x20) = 6;
 		} else {
 			*(int*) (activeItem + 0x20) = 0x0f;

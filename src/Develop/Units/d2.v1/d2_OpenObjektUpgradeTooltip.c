@@ -70,7 +70,7 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int id)
 	if (rec[0x40] != 0) {
 		io_AppendText((char*) (0x21), (unsigned char) rec[0x40]);
 	} else {
-		f = (float)(gm_DifficultyLevel * 0.25 + 0.5);
+		f = (gm_DifficultyLevel * 0.25 + 0.5);
 		io_AppendText((char*) (0x23), (int) (eval_ObjektPreis2Credits(id, 100) * f));
 	}
 	io_AppendText((char*) (0x20), *(int*) (rec + 0x22));
@@ -85,8 +85,8 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int id)
 		r = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*sel];
 		for (k = 0; k < 64; k++) {
 			if ((((BUILDING_PROTOTYPE*)r)->components[k] & 0x7fff) == id) {
-				a = (unsigned char) ((BUILDING_PROTOTYPE*)r)->component_kind[k];
-				b = (unsigned char) ((BUILDING_PROTOTYPE*)r)->component_value[k];
+				a = ((BUILDING_PROTOTYPE*)r)->component_kind[k];
+				b = ((BUILDING_PROTOTYPE*)r)->component_value[k];
 				if (a != 0 && a != -1 && a != 0xff) {
 					io_AppendText((char*) (0x24));
 					if (a == 3) {

@@ -29,13 +29,13 @@ int __cdecl shp_Convert24To16(char* raw)
 
 	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) != -1) {
-		size = *(int*) src - *(int*) ((char*) src + 0x2e);
+		size = *src - *(int*) ((char*) src + 0x2e);
 		res = m_alloc(size, (char*) SHP_ALLOC_TAG);
 		memcpy(res, src, 0x32);
 
 
 
-		*(int*) res = 0x32;
+		*res = 0x32;
 		*(unsigned char*) ((char*) res + 0xc) = 1;
 		*(int*) ((char*) res + 0x26) = 0;
 		*(int*) ((char*) res + 0x2e) = 0;
@@ -44,29 +44,29 @@ int __cdecl shp_Convert24To16(char* raw)
 		in = (char*) src + 0x32;
 		s = (char*) res + 0x32;
 		for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
-			*(int*) s = *(int*) in;
-			*(int*) res += 4;
-			offs[j] = (int) (s - (char*) res);
+			*(int*) s = *in;
+			*res += 4;
+			offs[j] = (s - (char*) res);
 			for (i = 0; i < *(unsigned int*) in; i++) {
-				*(int*) out = (int) (((unsigned int) *(int*) p * 2) / 3);
+				*(int*) out = (((unsigned int) *(int*) p * 2) / 3);
 				*(int*) (out + 4) = *(int*) (p + 4);
 				for (k = 0; k < *(unsigned int*) (p + 4); k++) {
-					work[k] = (unsigned short) d2_PackColorForPixelFormat(
+					work[k] = d2_PackColorForPixelFormat(
 					    *(unsigned char*) (p + 8 + k * 3),
 					    *(unsigned char*) (p + 9 + k * 3),
 					    *(unsigned char*) (p + 10 + k * 3));
 					if (work[k] == 0) {
-						work[k] = (unsigned short) d2_PackColorForPixelFormat(5, 5, 5);
+						work[k] = d2_PackColorForPixelFormat(5, 5, 5);
 					}
 					if (*(unsigned char*) ((char*) src + 0xd) == 1) {
-						work[k] = (unsigned short) ((work[k] >> 1) &
+						work[k] = ((work[k] >> 1) &
 						    *(unsigned short*) SHP_HALF_MASK);
 					}
 				}
 				memcpy(out + 8, work, *(unsigned int*) (p + 4) * 2);
 				*(int*) ((char*) res + 0x26) += 1;
 				*(int*) ((char*) res + 0x2e) += *(int*) (p + 4);
-				*(int*) res += *(int*) (p + 4) * 2 + 8;
+				*res += *(int*) (p + 4) * 2 + 8;
 				p += *(int*) (p + 4) * 3 + 8;
 				out += *(int*) (out + 4) * 2 + 8;
 			}
@@ -75,19 +75,19 @@ int __cdecl shp_Convert24To16(char* raw)
 			p += 4;
 			out += 4;
 		}
-		*(int*) ((char*) res + 0x2a) = *(int*) res;
-		*(int*) res += *(unsigned short*) ((char*) res + 0xa) * 4;
+		*(int*) ((char*) res + 0x2a) = *res;
+		*res += *(unsigned short*) ((char*) res + 0xa) * 4;
 		shp_WriteFrameOffsets(offs, res);
 		return (int) res;
 	}
-	size = *(int*) src - *(int*) ((char*) src + 0x2e);
+	size = *src - *(int*) ((char*) src + 0x2e);
 	res = m_alloc(size, (char*) SHP_ALLOC_TAG);
 	memcpy(res, src, 0x32);
 
 
 
 	*(int*) ((char*) res + 0x26) = -1;
-	*(int*) res = 0x32;
+	*res = 0x32;
 	*(unsigned char*) ((char*) res + 0xc) = 1;
 	*(int*) ((char*) res + 0x2e) = 0;
 	out = (char*) res + 0x32;
@@ -98,11 +98,11 @@ int __cdecl shp_Convert24To16(char* raw)
 			while (i < *(unsigned short*) ((char*) src + 6)) {
 				s = (char*) src + 0x32 +
 				    (*(unsigned short*) ((char*) src + 6) * j + i) * 3;
-				work[i] = (unsigned short) d2_PackColorForPixelFormat(
+				work[i] = d2_PackColorForPixelFormat(
 				    *(unsigned char*) s, *((unsigned char*) s + 1),
 				    *((unsigned char*) s + 2));
 				if (*(unsigned char*) ((char*) src + 0xd) == 1) {
-					work[i] = (unsigned short) ((work[i] >> 1) &
+					work[i] = ((work[i] >> 1) &
 					    *(unsigned short*) SHP_HALF_MASK);
 				}
 				i++;
@@ -111,7 +111,7 @@ int __cdecl shp_Convert24To16(char* raw)
 
 
 			size = *(unsigned short*) ((char*) src + 6) * 2;
-			*(int*) res += size; out += size;
+			*res += size; out += size;
 			j++;
 		} while (j < *(unsigned short*) ((char*) src + 0xa));
 	}

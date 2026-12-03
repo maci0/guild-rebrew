@@ -8,6 +8,9 @@ typedef struct D3_ANIM_KEYFRAME {
 	char unknown_020[0x58 - 0x20];
 } D3_ANIM_KEYFRAME;
 extern int d3_ActiveCamera;
+extern int d3_ActiveCameraAnimation;
+extern int d3_CameraAnimating;
+extern float d3_CameraTargetPos[3];
 int* __cdecl d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int count, void* frames);
 void __cdecl d3_WrapEulerAnglesPi(void* a0, void* a1, void* a2, void* a3);
 void __cdecl d3_SetObjectRotation(void* a0, void* a1);
@@ -53,7 +56,7 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 	void* fill_dst;
 	int fill_size;
 
-	if (*(int*) D3_ANIMATION_ADDRESS(0x6b5cbc, 0x65efdc, 0x6310e4) != 0 && (char*) d3_ActiveCamera == object) {
+	if (d3_CameraAnimating != 0 && (char*) d3_ActiveCamera == object) {
 		return 0;
 	}
 	fill_dst = &z;
@@ -96,7 +99,7 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 		*(float*) D3_ANIMATION_ADDRESS(0x14ce890, 0x1473790, 0x1466630) = rotation[0];
 		*(float*) D3_ANIMATION_ADDRESS(0x14ce894, 0x1473794, 0x1466634) = rotation[1];
 		*(float*) D3_ANIMATION_ADDRESS(0x14ce898, 0x1473798, 0x1466638) = rotation[2];
-		*(float*) D3_ANIMATION_ADDRESS(0x14ce880, 0x1473780, 0x1466620) = targetX;
+		d3_CameraTargetPos[0] = targetX;
 		*(float*) D3_ANIMATION_ADDRESS(0x14ce884, 0x1473784, 0x1466624) = targetY;
 		*(float*) D3_ANIMATION_ADDRESS(0x14ce888, 0x1473788, 0x1466628) = targetZ;
 	}
@@ -117,8 +120,8 @@ unsigned int __cdecl d3_AnimateObjectToTransform(
 	if (object != (char*) d3_ActiveCamera) {
 		return 1;
 	}
-	*(int*) D3_ANIMATION_ADDRESS(0x6b5cbc, 0x65efdc, 0x6310e4) = 1;
-	*(int**) D3_ANIMATION_ADDRESS(0x6b5cc0, 0x65efe0, 0x6310e8) = v3;
+	d3_CameraAnimating = 1;
+	*(int**) &d3_ActiveCameraAnimation = v3;
 	*(unsigned char*) ((char*) v3 + 0x2d) |= 8;
 	return 1;
 }

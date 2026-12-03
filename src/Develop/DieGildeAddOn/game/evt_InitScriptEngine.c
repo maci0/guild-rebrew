@@ -1,6 +1,9 @@
 #include <string.h>
 
 extern char* evt_ScriptSlots;
+extern void * evt_ScriptErrorLog;
+extern void * g_14cb8e0;
+extern int g_14cb8e4;
 void* __cdecl m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLD 0x0042b050 */
@@ -10,8 +13,8 @@ int __cdecl evt_InitScriptEngine(void)
 	*(void**) 0x6332bc = m_alloc(0x4c00, "evt:command_entry");
 	*(void**) 0x6332c0 = m_alloc(0x20, "evt:commandLine");
 	*(void**) 0x6332c4 = m_alloc(0x400, "evt:console");
-	*(void**) 0x14607b0 = m_alloc(0x1080, "evt:errorline");
-	evt_ScriptSlots = (char*) m_alloc(0x64c00, "evt:script");
+	evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
+	evt_ScriptSlots = m_alloc(0x64c00, "evt:script");
 	memset(evt_ScriptSlots, 0, 0x64c00);
 	for (offset = 0; offset < 0x64c00; offset += 0xc98) {
 		*(unsigned int*) (evt_ScriptSlots + offset + 0x100) = 0xffffffff;
@@ -55,8 +58,8 @@ int __cdecl evt_InitScriptEngine(void)
 	strcpy((char*) 0x14602c0, "#singlestep");
 	strcpy((char*) 0x14602d0, "#normalstep");
 	strcpy((char*) 0x14602e0, "#multistep");
-	*(int*) 0x14607a0 = 0;
-	*(int*) 0x14607a4 = 0;
+	*(int*) &g_14cb8e0 = 0;
+	g_14cb8e4 = 0;
 	*(int*) 0x14607a8 = 0;
 	return 1;
 }

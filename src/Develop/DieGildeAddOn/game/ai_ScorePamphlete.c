@@ -9,8 +9,8 @@ int __cdecl ai_ScorePamphlete(int* firstScore, int* secondScore, int a3, int a4,
 	char local[0x24];
 
 	if (a5 != 0) {
-		*firstScore = (int) 0xf149f2ca;
-		*secondScore = (int) 0xf149f2ca;
+		*firstScore = 0xf149f2ca;
+		*secondScore = 0xf149f2ca;
 		return 0;
 	}
 	*firstScore = 0;

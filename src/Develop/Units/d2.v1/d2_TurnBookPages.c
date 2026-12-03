@@ -105,7 +105,7 @@ int __cdecl d2_TurnBookPages(Book* book, signed char dir)
 			d2_UpdateFormPageTextures(book->widgets[i], top, bottom);
 			d2_SetFormVisible(book->widgets[i], 1);
 		} else {
-			d2_UpdateFormPageTextures(book->widgets[i], &(*(char*)g_631090), &(*(char*)g_631090));
+			d2_UpdateFormPageTextures(book->widgets[i], &(*g_631090), &(*g_631090));
 			d2_SetFormVisible(book->widgets[i], 0);
 		}
 	}
@@ -172,7 +172,7 @@ int __cdecl d2_TurnBookPages(Book* b, signed char dir)
 			d2_SetFormTextures(b->widgets[i], top, bottom);
 			d2_SetGroupVisibility(b->widgets[i], 1);
 		} else {
-			d2_SetFormTextures(b->widgets[i], &(*(char*)str_empty), &(*(char*)str_empty));
+			d2_SetFormTextures(b->widgets[i], &(*str_empty), &(*str_empty));
 			d2_SetGroupVisibility(b->widgets[i], 0);
 		}
 	}

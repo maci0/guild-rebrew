@@ -77,7 +77,7 @@ void __cdecl d2_OpenPersonInfoPanel(char* e)
 		if (*(unsigned char*) (e + 0x165) != 0) {
 			kind = gm_MapEntityToCategorySlot(*(unsigned char*) (e + 0x165));
 		}
-		pct = (int) (gm_GetEntityHealthRatio(e) * 100.0);
+		pct = (gm_GetEntityHealthRatio(e) * 100.0);
 		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
 		io_AppendText(g_6a2e8c, buf, pct);
 		d2_SetForm(g_6a25b8, 0);
@@ -104,7 +104,7 @@ void __cdecl d2_OpenPersonInfoPanel(char* e)
 	if (e != 0) {
 		g_6a25d8 = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
 		(*(char**)&((D2_CONTROL_TL*)d2_Controls)[g_6a25d8].associated_object) = e;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_6a25d8].value_05c) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[g_6a25d8].value_05c) = 1;
 	}
 	else {
 		d2_AddElementToWindow(x, 0x38, 0x521, d2_CurrentWindowId);

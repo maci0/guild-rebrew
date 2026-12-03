@@ -45,10 +45,10 @@ void __cdecl d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	unsigned int hist[15];
 	unsigned int bestCnt, bestType, sum, sx, sy, s;
 
-	dstW = (unsigned int) dstMap[8];
+	dstW = dstMap[8];
 	srcW = srcMap[0];
 	scale = dstW / srcW;
-	invScaleY = (float) (1.0 / (double) ((float*) dstMap)[5]);
+	invScaleY = (1.0 / (double) ((float*) dstMap)[5]);
 	srcH = (unsigned char*) srcMap[4];
 	dstH = (unsigned char*) dstMap[10];
 	dstTypes = (int*) dstMap[9];
@@ -56,11 +56,11 @@ void __cdecl d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 		for (y = 0; y < srcW; y++) {
 			for (x = 0; x < srcW; x++) {
 				unsigned char hv = srcH[y * srcW + x];
-				dstH[(y * scale) * dstW + x * scale] = (unsigned char) (int) (
+				dstH[(y * scale) * dstW + x * scale] = (int) (
 				    (((double) hv * (double) ((float*) srcMap)[0x31]
 				    + (double) ((float*) srcMap)[0x25])
 				    - (double) ((float*) dstMap)[1]) * (double) invScaleY);
-				*(int*) ((char*) dstTypes + ((y * scale) * dstW + x * scale) * 0x1c) = d3_GetTerrainSurfaceType((int) x, (int) y, (int*) srcMap);
+				*(int*) ((char*) dstTypes + ((y * scale) * dstW + x * scale) * 0x1c) = d3_GetTerrainSurfaceType(x, y, (int*) srcMap);
 			}
 		}
 		while (scale >= 2) {
@@ -78,9 +78,9 @@ void __cdecl d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					unsigned int h11 = dstH[y1 * dstW + x1];
 					unsigned int mid = (h00 + h10 + h01 + h11) >> 2;
 					int t00 = *(int*) ((char*) dstTypes + (y0 * dstW + x0) * 0x1c);
-					dstH[y0 * dstW + x0 + half] = (unsigned char) ((mid + (h00 + h10) * 2) / 5);
-					dstH[(y0 + half) * dstW + x0] = (unsigned char) ((mid + (h00 + h01) * 2) / 5);
-					dstH[(y0 + half) * dstW + x0 + half] = (unsigned char) mid;
+					dstH[y0 * dstW + x0 + half] = ((mid + (h00 + h10) * 2) / 5);
+					dstH[(y0 + half) * dstW + x0] = ((mid + (h00 + h01) * 2) / 5);
+					dstH[(y0 + half) * dstW + x0 + half] = mid;
 					*(int*) ((char*) dstTypes + (y0 * dstW + x0 + half) * 0x1c) = t00;
 					*(int*) ((char*) dstTypes + ((y0 + half) * dstW + x0) * 0x1c) = t00;
 					*(int*) ((char*) dstTypes + ((y0 + half) * dstW + x0 + half) * 0x1c) = t00;
@@ -100,11 +100,11 @@ void __cdecl d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					sum += (unsigned int) (int) ((((double) hv * (double) ((float*) srcMap)[0x31] + (double) ((float*) srcMap)[0x25]) - (double) ((float*) dstMap)[1]) * (double) invScaleY);
 				}
 			}
-			dstH[y * dstW + x] = (unsigned char) (sum / (s * s));
+			dstH[y * dstW + x] = (sum / (s * s));
 			memset(hist, 0, sizeof(hist));
 			for (sy = y * s; sy < (y + 1) * s; sy++) {
 				for (sx = x * s; sx < (x + 1) * s; sx++) {
-					int st = d3_GetTerrainSurfaceType((int) sx, (int) sy, (int*) srcMap);
+					int st = d3_GetTerrainSurfaceType(sx, sy, (int*) srcMap);
 					hist[st]++;
 				}
 			}
@@ -162,28 +162,28 @@ char __cdecl d3_ProjectObjectToSupermap(void* obj, void* smap)
 		flags = ((unsigned char*) obj)[0x212];
 		if (((((unsigned char*) smap)[0x30] & ((flags & 0xc) >> 2)) == 0) || (flags & 0x10)) {
 			for (i = 0; i < 3; i++) {
-				invScale[i] = (float) (1.0 / (double) ((float*) smap)[4 + i]);
+				invScale[i] = (1.0 / (double) ((float*) smap)[4 + i]);
 			}
 			v = (float*) mesh[0];
 			for (i = 0; i < mesh[2]; i++, v += 0x14) {
-				v[4] = (float) (((double) v[0] - (double) ((float*) smap)[0]) * (double) invScale[0] + 0.875);
-				v[5] = (float) (((double) v[2] - (double) ((float*) smap)[2]) * (double) invScale[2] + 0.875);
+				v[4] = (((double) v[0] - (double) ((float*) smap)[0]) * (double) invScale[0] + 0.875);
+				v[5] = (((double) v[2] - (double) ((float*) smap)[2]) * (double) invScale[2] + 0.875);
 				h = ((double) v[1] - (double) ((float*) smap)[1]) * (double) invScale[1];
 				if (h >= 1.0 && h > 254.0) {
 					h = 254.0;
 				} else if (h < 1.0) {
 					h = 1.0;
 				}
-				((unsigned char*) v)[0x42] = (unsigned char) (int) h;
+				((unsigned char*) v)[0x42] = (int) h;
 				flags = ((unsigned char*) obj)[0x212];
-				((unsigned char*) v)[0x41] = (unsigned char) ((((((unsigned char*) smap)[0x30] & ((flags & 0xc) >> 2)) == 0) | (((flags & 0x20) == 0x20) << 1)) << 1 | ((flags & 0x10) == 0x10));
+				((unsigned char*) v)[0x41] = ((((((unsigned char*) smap)[0x30] & ((flags & 0xc) >> 2)) == 0) | (((flags & 0x20) == 0x20) << 1)) << 1 | ((flags & 0x10) == 0x10));
 			}
 			count = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
 			if (mesh[3] < count) {
 				count = mesh[3];
 			}
 			face = (int*) mesh[1];
-			limit = (float) ((int*) smap)[8];
+			limit = ((int*) smap)[8];
 			for (; count > 0; count--, face += 10) {
 				v0 = face[0];
 				v1 = face[1];
@@ -192,16 +192,16 @@ char __cdecl d3_ProjectObjectToSupermap(void* obj, void* smap)
 				ny = invScale[1];
 				if (ny < 0.0f) ny = -ny;
 				if ((double) ny < 0.05 && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
-					fbyte = (unsigned char) (((unsigned char*) face)[0x24] | 0xc0);
+					fbyte = (((unsigned char*) face)[0x24] | 0xc0);
 				} else {
-					cflag = (unsigned char) ((((unsigned char*) face)[0x26] & 4) != 0 ||
+					cflag = ((((unsigned char*) face)[0x26] & 4) != 0 ||
 						(((double) *(float*) (v2 + 0x14) * (double) *(float*) (v0 + 0x10)
 						+ ((double) *(float*) (v1 + 0x10) * (double) *(float*) (v0 + 0x14)
 						+ ((double) *(float*) (v1 + 0x14) * (double) *(float*) (v2 + 0x10)
 						- (double) *(float*) (v1 + 0x10) * (double) *(float*) (v2 + 0x14)))
 						- (double) *(float*) (v1 + 0x14) * (double) *(float*) (v0 + 0x10))
 						- (double) *(float*) (v2 + 0x10) * (double) *(float*) (v0 + 0x14) < 0.0));
-					fbyte = (unsigned char) ((cflag << 7) ^ (((unsigned char*) face)[0x24] & 0x3f));
+					fbyte = ((cflag << 7) ^ (((unsigned char*) face)[0x24] & 0x3f));
 				}
 				((unsigned char*) face)[0x24] = fbyte;
 				if (((signed char) fbyte <= -1 || (signed char) fbyte >= 0) &&
@@ -218,7 +218,7 @@ char __cdecl d3_ProjectObjectToSupermap(void* obj, void* smap)
 					maxH = *(unsigned char*) (v0 + 0x42);
 					if (maxH <= *(unsigned char*) (v1 + 0x42)) maxH = *(unsigned char*) (v1 + 0x42);
 					if (maxH <= *(unsigned char*) (v2 + 0x42)) maxH = *(unsigned char*) (v2 + 0x42);
-					entry[0] = (int) ((unsigned int) maxH * 0x300);
+					entry[0] = ((unsigned int) maxH * 0x300);
 					*(int**) 0xfc2dc8 = entry + 2;
 				}
 			}

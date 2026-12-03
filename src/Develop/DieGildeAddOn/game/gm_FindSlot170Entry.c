@@ -13,7 +13,7 @@ int __cdecl gm_FindSlot170Entry(int value)
 	i = 0;
 	for (cursor = (int) gm_CannonTowers; cursor < (int) gm_CannonTowers + 0xb80; cursor += 0x170, i++) {
 		if (*(int*) cursor == value) {
-			return (int) ((int) gm_CannonTowers + i * 368);
+			return ((int) gm_CannonTowers + i * 368);
 		}
 	}
 	return 0;

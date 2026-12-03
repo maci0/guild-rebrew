@@ -136,8 +136,8 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 				p->c[3] = d2_AddElementToWindow(0xd, 5, 0x4fd, p->c[1]);
 			}
 			span = *(int*) ((char*) row + 0x18) + *(int*) ((char*) row + 0x14);
-			t1 = gm_GetElapsedMinutes((void*) ((char*) row + 0x44), (void*) ((char*) row + 0x52));
-			t2 = gm_GetElapsedMinutes((void*) ((char*) row + 0x44), (void*) gm_GameTime);
+			t1 = gm_GetElapsedMinutes(((char*) row + 0x44), ((char*) row + 0x52));
+			t2 = gm_GetElapsedMinutes(((char*) row + 0x44), gm_GameTime);
 			((D2_CONTROL_TL*) (d2_Controls))[p->c[2]].value_1f4.real = (float) t2 / (float) t1;
 		} else {
 			if (p->c[3] != -1) {

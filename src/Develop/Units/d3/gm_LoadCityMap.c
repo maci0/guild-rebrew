@@ -96,7 +96,7 @@ int __cdecl gm_LoadCityMap(char* map)
 		folder = d3_FindSceneObject(0, 0x100, 0, "ordner_CITIES_INT");
 	}
 	if (folder != 0) {
-		d3_DestroyObject((D3_OBJECT*) (folder));
+		d3_DestroyObject((folder));
 	}
 #endif
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x140, gm_BindBuildingSceneObjects);
@@ -140,7 +140,7 @@ int __cdecl gm_LoadCityMap(char* map)
 	cm_EndCommandSync();
 	for (i = 1; i < 4; i++) {
 		if (((Variant*)gm_TownTable)[i].used != 0) {
-			cm_RequestMoveCredits((*(Figure**)&gm_CityEntity)->id, -1, (char) i, 200000000);
+			cm_RequestMoveCredits((*(Figure**)&gm_CityEntity)->id, -1, i, 200000000);
 		}
 	}
 	gm_InitChurchAndGuildStocks();

@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 extern char gm_EntityIdField[];
@@ -12,7 +13,7 @@ void __cdecl he_FreeAction(char*);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 int __cdecl cm_AppendPacketFieldValue(unsigned char, unsigned char, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 int __cdecl gm_FindBuildingOwner(int);
 int __cdecl gm_FindBuildingPrimarySlot(void*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -25,7 +26,7 @@ void __cdecl he_RunLagerErweitern(char* action)
 	char* q;
 	char buf[1024];
 	int v5[2];
-	int ent;
+	BUILDING_RECORD* ent;
 	char* info;
 	int cat;
 	int msg;
@@ -57,20 +58,20 @@ void __cdecl he_RunLagerErweitern(char* action)
 		cm_RequestChangeAttribute();
 		if (--*(int*) (action + 0xb0) <= 0) {
 		msg = 0x606;
-		ent = (int) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 		if (ent) {
-			info = (char*) gm_FindBuildingOwner(ent);
+			info = (char*) gm_FindBuildingOwner((int) ent);
 			if (info != 0 && (*(unsigned char*) (info + 0x1b4) & 1))
 				msg = 0x60b;
-			cat = gm_FindBuildingPrimarySlot((void*) ent);
+			cat = gm_FindBuildingPrimarySlot(ent);
 			io_FormatTextBuffer(buf, 0x1bbb, ent);
 
 
 			if (cat) {
-				categoryId = *(int*) ((char*) cat + 2); entityId = *(int*) ((char*) ent + 1);
+				categoryId = *(int*) ((char*) cat + 2); entityId = ent->entity_id.s32;
 				px = *(int*) (gm_EntityIdField + (*(unsigned short*) (action + 8)) * 0x21c);
 				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, categoryId, 0, 0);
-			} else { entityId = *(int*) ((char*) ent + 1);
+			} else { entityId = ent->entity_id.s32;
 				px = *(int*) (gm_EntityIdField + (*(unsigned short*) (action + 8)) * 0x21c);
 				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, -1, 0, 0);
 			}

@@ -89,8 +89,8 @@ char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 		if ((poly->flags24 & 0x80) != 0 && (poly->flags26 & 2) == 0 && poly->tex == target) {
 			out->found = 1;
 			for (k = 0; k < 3; k++) {
-				x = (int) poly->verts[k]->sx;
-				y = (int) poly->verts[k]->sy;
+				x = poly->verts[k]->sx;
+				y = poly->verts[k]->sy;
 				if (x + y < out->tl_x + out->tl_y) {
 					out->tl_x = x;
 					out->tl_y = y;
@@ -188,8 +188,8 @@ char __cdecl d3_PickTextureCoordinates(float screenX, float screenY, char* node,
     maxSum = maxDifference = -1.0e10f;
     low = high = side = -1;
     for (i = 0; i < 4; ++i) {
-        x = (float)fabs(uv[i][0]);
-        y = (float)fabs(uv[i][1]);
+        x = fabs(uv[i][0]);
+        y = fabs(uv[i][1]);
         difference = y - x;
         if (difference > maxDifference) { maxDifference = difference; side = i; }
         sum = x + y;
@@ -229,9 +229,9 @@ char __cdecl d3_PickTextureCoordinates(float screenX, float screenY, char* node,
         break;
     }
     if (!(coefficientA >= 0 && coefficientA <= 1 && coefficientB >= 0 && coefficientB <= 1)) return 0;
-    *outU = (float)((fabs(uv[high][0]) - fabs(uv[side][0])) *
+    *outU = ((fabs(uv[high][0]) - fabs(uv[side][0])) *
         (alternate ? *(float*)0x5eb780 - coefficientA : coefficientA) + fabs(uv[side][0]));
-    *outV = (float)(*(double*)0x5eb8a8 - ((fabs(uv[low][1]) - fabs(uv[side][1])) *
+    *outV = (*(double*)0x5eb8a8 - ((fabs(uv[low][1]) - fabs(uv[side][1])) *
         (alternate ? *(float*)0x5eb780 - coefficientB : coefficientB) + fabs(uv[side][1])));
     return 1;
 }

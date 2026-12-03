@@ -48,7 +48,7 @@ void __cdecl d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar
 	d = cur - max;
 	if (fabs(d) / m > 0.01f) {
 		if (cur < max) {
-			n = (int) (max * 0.0476190485f);
+			n = (max * 0.0476190485f);
 			r = n % 2;
 			half = n / 2;
 			for (i = 0; i < half; i++) {
@@ -57,7 +57,7 @@ void __cdecl d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar
 			if (r) {
 				d2_AddElementToWindow(x + i * w, y, bar + 3, d2_CurrentWindowId);
 			}
-			n = (int) (cur * 0.0476190485f);
+			n = (cur * 0.0476190485f);
 			r = n % 2;
 			half = n / 2;
 			for (i = 0; i < half; i++) {
@@ -67,7 +67,7 @@ void __cdecl d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar
 				d2_AddElementToWindow(x + i * w, y, bar + 1, d2_CurrentWindowId);
 			}
 		} else if (cur > max) {
-			n = (int) (cur * 0.0476190485f);
+			n = (cur * 0.0476190485f);
 			r = n % 2;
 			half = n / 2;
 			for (i = 0; i < half; i++) {
@@ -76,7 +76,7 @@ void __cdecl d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar
 			if (r) {
 				d2_AddElementToWindow(x + i * w, y, bar + 5, d2_CurrentWindowId);
 			}
-			n = (int) (max * 0.0476190485f);
+			n = (max * 0.0476190485f);
 			r = n % 2;
 			half = n / 2;
 			for (i = 0; i < half; i++) {
@@ -87,7 +87,7 @@ void __cdecl d2_DrawSkillBar(int x, int y, char* entity, int skillIndex, int bar
 			}
 		}
 	} else {
-		n = (int) (max * 0.0476190485f);
+		n = (max * 0.0476190485f);
 		r = n % 2;
 		half = n / 2;
 		for (i = 0; i < half; i++) {

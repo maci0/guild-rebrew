@@ -12,7 +12,7 @@ void __cdecl d3_SetFloorTextureResolution(unsigned int n)
     *(unsigned char *)0x633751 = 2;
     *(unsigned int *)0x633748 = 1 << shift;
     *(unsigned char *)0x633750 = 6 - shift;
-    level = (unsigned char)(n >> 7);
+    level = (n >> 7);
     if (level <= 2) *(unsigned char *)0x633751 = level;
     fcn_0043f300((void *)0xfc0d60);
     d3_ResetFloorTileCache();

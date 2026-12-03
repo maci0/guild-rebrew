@@ -11,6 +11,8 @@
 
 
 // SIZE 0xf8
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	char pad0[4];
 	unsigned char kind;
@@ -41,8 +43,8 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_PlayerCount;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
@@ -59,8 +61,8 @@ int __cdecl ai_RunBuergerrecht(char* entity)
 	CITIZENSHIP_MSG m;
 	GAME_TIMESTAMP st;
 	int ret;
-	char* s;
-	char* r;
+	BUILDING_RECORD* s;
+	OBJECT_INSTANCE* r;
 	int i;
 	int slotIdx;
 
@@ -69,11 +71,11 @@ int __cdecl ai_RunBuergerrecht(char* entity)
 	if (s == 0) {
 		return 0;
 	}
-	r = gm_QueryEntities(*(int*) (s + 0x5d), 2, 6, 0, 0x115);
+	r = gm_QueryEntities(s->f_5d.s32, 2, 6, 0, 0x115);
 	if (r == 0) {
 		return 0;
 	}
-	cm_RequestTransferCurrencyNoKill(*(int*) (r + 2), *(int*) (entity + 4), 0, 0x3e80);
+	cm_RequestTransferCurrencyNoKill(r->entity_id.s32, *(int*) (entity + 4), 0, 0x3e80);
 	cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
 	cm_AppendPacketFieldDelta(1, 1, 0xd, &ret);
 	cm_RequestChangeAttribute();
@@ -86,7 +88,7 @@ int __cdecl ai_RunBuergerrecht(char* entity)
 			if (i >= gm_PlayerCount) {
 				break;
 			}
-			if ((*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 6 || (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 7) {
+			if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 6 || (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 7) {
 				{
 					int dst;
 					int n;
@@ -111,7 +113,7 @@ int __cdecl ai_RunBuergerrecht(char* entity)
 					rep stosb
 					}
 				}
-				m.owner = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_id);
+				m.owner = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_id);
 				m.kind = 0x69;
 				m.target = -1;
 				m.code = 9;

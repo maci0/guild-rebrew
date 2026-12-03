@@ -57,7 +57,7 @@ int __cdecl ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, 
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	vb = (int) ((float) gm_CalcPersonWealth(*(unsigned short*) e) * g_66433c);
+	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * g_66433c);
 	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
@@ -118,7 +118,7 @@ main:
 			(unsigned short*) &idx) == 0) {
 		goto fail;
 	}
-	entry = (char*) 0x7f4ca0 + (idx & 0xffff) * 0x21c;
+	entry = gm_EntitySlotTable + (idx & 0xffff) * 0x21c;
 	if (*(int*) (entry + 0x194) < 2) {
 		goto fail;
 	}
@@ -147,7 +147,7 @@ main:
 	out1->a = *(int*) (entry + 4);
 	out1->b = 1;
 	out1->pad3 = vb;
-	out1->value = (float) (*(int*) (rec + 0x18) * 2 + 1);
+	out1->value = (*(int*) (rec + 0x18) * 2 + 1);
 	return 0x18;
 copy_out:
 	*out1 = msg0;

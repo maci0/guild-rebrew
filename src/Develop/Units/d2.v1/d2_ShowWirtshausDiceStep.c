@@ -23,7 +23,7 @@ void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int 
 			last = gm_GameTicks;
 			while (start + duration > gm_GameTicks) {
 				main_RunFrameLoop(0, 0x777c7);
-				if (!*(char*) ((char*) &gm_EntityIdField + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c + 4)) {
+				if (!*((char*) &gm_EntityIdField + (*&gm_LocalPlayerSlot) * 0x21c + 4)) {
 					break;
 				}
 				if (last + step < gm_GameTicks) {
@@ -40,7 +40,7 @@ void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int 
 			last = gm_GameTicks;
 			while (start + duration > gm_GameTicks) {
 				main_RunFrameLoop(0, 0x777c7);
-				if (!*(char*) ((char*) &gm_EntityIdField + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c + 4)) {
+				if (!*((char*) &gm_EntityIdField + (*&gm_LocalPlayerSlot) * 0x21c + 4)) {
 					break;
 				}
 				if (last + step < gm_GameTicks) {
@@ -58,7 +58,7 @@ void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int 
 			d2_SetForm(windowId, formId);
 			d2_RenderPlayerDiceIcons((int) buf, a1);
 			while (start + duration > gm_GameTicks) {
-				if (!*(char*) ((char*) &gm_EntityIdField + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c + 4)) {
+				if (!*((char*) &gm_EntityIdField + (*&gm_LocalPlayerSlot) * 0x21c + 4)) {
 					break;
 				}
 				main_RunFrameLoop(0, 0x777c7);
@@ -71,7 +71,7 @@ void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int 
 			d2_SetForm(windowId, formId);
 			d2_RenderPlayerDiceIcons((int) buf, a1);
 			while (start + duration > gm_GameTicks) {
-				if (!*(char*) ((char*) &gm_EntityIdField + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c + 4)) {
+				if (!*((char*) &gm_EntityIdField + (*&gm_LocalPlayerSlot) * 0x21c + 4)) {
 					break;
 				}
 				main_RunFrameLoop(0, 0x777c7);
@@ -99,7 +99,7 @@ void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int 
 		d2_SetForm(windowId, formId);
 		d2_RenderPlayerDiceIcons((int) buf, a1);
 		while (start + duration > gm_GameTicks) {
-			if (!(*(char*) ((char*) &gm_EntityIdField + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c + 4))) {
+			if (!(*((char*) &gm_EntityIdField + (*&gm_LocalPlayerSlot) * 0x21c + 4))) {
 				break;
 			}
 			main_RunFrameLoop(0, 0x777c7);

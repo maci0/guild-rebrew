@@ -61,19 +61,19 @@ int __cdecl d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minH
 	}
 	while (ADAPTERCOUNT > 0)
 		d3_RemoveDisplayAdapter(0);
-	ADAPTERCOUNT = (unsigned int) ((ADAPTERCOUNTFN) VTBL(0x10))((void*) D3D);
-	g_6b5dd0 = (DISPLAY_ADAPTER_INFO*)m_alloc(ADAPTERCOUNT * 0x508, "dd:AdapterInfo");
+	ADAPTERCOUNT = ((ADAPTERCOUNTFN) VTBL(0x10))((void*) D3D);
+	g_6b5dd0 = m_alloc(ADAPTERCOUNT * 0x508, "dd:AdapterInfo");
 	i = 0;
 	if (i < ADAPTERCOUNT) {
 	offset = 0;
 	do {
 		((ADAPTERIDENTFN) VTBL(0x14))((void*) D3D, i, 2,
-			(void*) (ADAPTERS + offset));
+			(ADAPTERS + offset));
 		((GETCAPSFN) VTBL(0x34))((void*) D3D, i, 1,
-			(void*) (ADAPTERS + offset + 0x42c));
+			(ADAPTERS + offset + 0x42c));
 		((DISPLAYMODEFN) VTBL(0x20))((void*) D3D, i, &cur);
-		reliable = (unsigned char) (~(*(unsigned int*) (ADAPTERS + offset + 0x450) >> 15) & 1);
-		MODECOUNT = (unsigned int) ((MODECOUNTFN) VTBL(0x18))((void*) D3D, i);
+		reliable = (~(*(unsigned int*) (ADAPTERS + offset + 0x450) >> 15) & 1);
+		MODECOUNT = ((MODECOUNTFN) VTBL(0x18))((void*) D3D, i);
 		*(int*) (ADAPTERS + offset + 0x504) = (int) m_alloc(MODECOUNT * 0x10, "dd:ModeInfo");
 		m = 0;
 		while (m < MODECOUNT) {

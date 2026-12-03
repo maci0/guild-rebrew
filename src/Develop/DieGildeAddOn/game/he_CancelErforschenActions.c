@@ -21,7 +21,7 @@ void __cdecl he_CancelErforschenActions(char* object)
 
 	for (p = he_StartHandlungSearch(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
 		if (*p >= 0x95 && *p <= 0x97) {
-			*(pos14_7f4c00*) (p + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (p + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-2, p);
 		}
 	}

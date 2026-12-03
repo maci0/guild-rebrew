@@ -107,7 +107,7 @@ void __cdecl ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 	dx = position[0] - *(float*) (*(char**) (obj + 0x124) + 4);
 	dy = position[1] - *(float*) (*(char**) (obj + 0x124) + 8);
 	dz = position[2] - *(float*) (*(char**) (obj + 0x124) + 12);
-	distance = (float) sqrt(dz * dz + dy * dy + dx * dx);
+	distance = sqrt(dz * dz + dy * dy + dx * dx);
 	position[0] = (*(float*) (attachment + 0x19c) + *(float*) (attachment + 0x18c))
 	            * flt_0_0 + distance * *(float*) (attachment + 0x1ac);
 	position[1] = (*(float*) (attachment + 0x1a0) + *(float*) (attachment + 0x190))

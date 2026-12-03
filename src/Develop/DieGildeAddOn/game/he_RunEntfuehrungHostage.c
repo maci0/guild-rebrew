@@ -1,11 +1,13 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 extern int g_14b5280;
 extern int cm_PacketDeltaBase;
 extern float flt_665ecc;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int __cdecl ch_StartMovement(int, int, int, int, int, int);
@@ -34,10 +36,10 @@ void __cdecl cm_SendCopyEntityData(int);
 void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 {
 	float f;
-	char* p;
+	ENTITY_SLOT* p;
 	int n;
-	char* e;
-	char* rec;
+	ENTITY_SLOT* e;
+	BUILDING_RECORD* rec;
 	char* pl;
 	int eid;
 	int award;
@@ -60,25 +62,25 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 			*(int*) (eventTrack + 0x70) = -1;
 			return;
 		}
-		p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)];
-		if (*(int*) (rec + 0x65) == -1) {
-			*(int*) (rec + 0x65) = *(int*) (e + 4);
+		p = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16];
+		if (rec->f_65.s32 == -1) {
+			rec->f_65.s32 = e->entity_id.s32;
 		}
-		if (*(unsigned char*) (e + 0x1b1) <= 0) {
+		if (e->f_1b1.u8 <= 0) {
 			int idx;
 			idx = -1;
 			if ((*(unsigned char*) (eventTrack + 0x78) & 2) != 0) {
 				io_FormatTextBuffer(b.text, (char*) 0x19da);
-				he_PostEntityMessage(*(int*) (e + 4), *(int*) (e + 4), b.text, 0, 0x5fb, 0);
-				if (*(int*) (e + 0x184) != 0) {
+				he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5fb, 0);
+				if (e->f_184.s32 != 0) {
 					int x;
 					int y;
-					if (he_GetEntityHomeTarget(e, &x, &y, 0) != 0) {
-						ch_StartMovement(*(int*) (e + 4), x, y, 0, 0, (int) ADDR_6A69C8);
+					if (he_GetEntityHomeTarget((char *) e, &x, &y, 0) != 0) {
+						ch_StartMovement(e->entity_id.s32, x, y, 0, 0, (int) ADDR_6A69C8);
 					}
 				}
-				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));
-				cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) rec - cm_PacketDeltaBase + 0x65),
+				cm_BeginPacketFieldDelta((char *) rec, rec->entity_id.s32);
+				cm_AppendPacketFieldDelta(4, 1, ((int) rec - cm_PacketDeltaBase + 0x65),
 				             (char*) &idx);
 				cm_RequestChangeAttribute();
 			}
@@ -90,28 +92,28 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		if ((*(unsigned char*) (eventTrack + 0x78) & 2) == 0) {
 			return;
 		}
-		he_RegisterApEvent(*(unsigned short*) p, (char*) g_14b5280, -2, 0);
+		he_RegisterApEvent(p->entity_index.u16, (char*) g_14b5280, -2, 0);
 		io_FormatTextBuffer(b.text, (char*) 0x19c2, eventTrack + 0xb4);
-		he_PostEntityMessage(*(int*) (e + 4), *(int*) (e + 4), b.text, 0, 0x5f0, 0);
+		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5f0, 0);
 		if (pl == 0) {
 			return;
 		}
 		if ((pl[0x1b4] & 1) == 0) {
 			return;
 		}
-		if (*(unsigned char*) (e + 0x1b1) >= 4) {
+		if (e->f_1b1.u8 >= 4) {
 			f = 0.1f;
-		} else if (*(unsigned char*) (e + 0x1b1) == 3) {
+		} else if (e->f_1b1.u8 == 3) {
 			f = 0.06f;
-		} else if (*(unsigned char*) (e + 0x1b1) == 2) {
+		} else if (e->f_1b1.u8 == 2) {
 			f = 0.04f;
-		} else if (*(unsigned char*) (e + 0x1b1) == 1) {
+		} else if (e->f_1b1.u8 == 1) {
 			f = 0.02f;
 		}
-		n = gm_CalcPersonWealth(*(unsigned short*) e);
-		award = (int) ((flt_665ecc < (float) n ? flt_665ecc : (float) n) * f);
-		eid = *(int*) (e + 4);
-		*(int*) (b.msg + 0xc) = *(int*) (rec + 1);
+		n = gm_CalcPersonWealth(e->entity_index.u16);
+		award = ((flt_665ecc < (float) n ? flt_665ecc : (float) n) * f);
+		eid = e->entity_id.s32;
+		*(int*) (b.msg + 0xc) = rec->entity_id.s32;
 		*(unsigned char*) (b.msg + 4) = 0x3e;
 		*(int*) (b.msg + 8) = eid;
 		*(unsigned char*) (b.msg + 0x36) = 9;
@@ -123,7 +125,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 	} else {
 		e = gm_LookupEntityRecordById(*(int*) (eventTrack + 0xac));
 		if (e != 0) {
-			e[0x1b1] = 0;
+			e->f_1b1.c = 0;
 		}
 		he_FreeAction(eventTrack);
 	}

@@ -20,7 +20,7 @@ void __cdecl d3_ReduceOctreeColors(unsigned int limit)
 	}
 	do {
 		lvl = g_6b6f40[1].lvl;
-		lvl1 = (unsigned char)(lvl - 1);
+		lvl1 = (lvl - 1);
 		idx = g_6b6f40[1].idx;
 		i8 = idx >> 3;
 		if (g_6b6f20[lvl1][i8].count != 0) {
@@ -28,7 +28,7 @@ void __cdecl d3_ReduceOctreeColors(unsigned int limit)
 			g_6b6f38--;
 		} else {
 			g_6b6f40[1].lvl = lvl1;
-			g_6b6f40[1].idx = (unsigned short)(idx >> 3);
+			g_6b6f40[1].idx = (idx >> 3);
 		}
 		g_6b6f20[lvl1][i8].count += g_6b6f20[lvl][idx].count;
 		g_6b6f20[lvl1][i8].r += g_6b6f20[lvl][idx].r;

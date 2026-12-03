@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(2)
 // SIZE 0xe
 struct pos14 {
@@ -65,12 +66,12 @@ extern int he_LastEventSlot;
 extern int g_7749d8;
 extern int g_7dc424;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x0052c660 */
 HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
 {
-	char* e;
+	ENTITY_SLOT* e;
 	int i;
 	int j;
 	int k;
@@ -87,14 +88,14 @@ HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
 		}
 	}
 	for (i = 0; i < 1024; i++) {
-		if (((HE_ACTION*)he_ActionSlots)[i].kind == 0) {
+		if ((he_ActionSlots)[i].kind == 0) {
 			break;
 		}
 	}
 	if (i == 1024) {
 		return 0;
 	}
-	u = &((HE_ACTION*)he_ActionSlots)[i];
+	u = &(he_ActionSlots)[i];
 	if (i > he_LastEventSlot) {
 		he_LastEventSlot = i;
 	}
@@ -102,8 +103,8 @@ HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
 		u->owner = -1;
 		u->house = 0xffff;
 	} else {
-		u->owner = *(int*) (e + 4);
-		u->house = *(unsigned short*) e;
+		u->owner = e->entity_id.s32;
+		u->house = e->entity_index.u16;
 	}
 	if (t->flags & 8) {
 		for (j = 0; j < 256; j++) {

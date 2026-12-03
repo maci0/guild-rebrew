@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef Rec2d_9a3800 Rec2d;
 typedef Pair_99f800 Pair;
 
@@ -25,7 +26,7 @@ int __cdecl FindStraftatIndexById(int b);
 int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 {
 	int list[0x200];
-	char* e;
+	ENTITY_SLOT* e;
 	char* p;
 
 	int n;
@@ -44,10 +45,10 @@ int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 		d[i] = 0;
 	}
 	memset(list, 0xff, 0x200 * 4);
-	e = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[k]);
+	e = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[k]);
 
 	for (i = 0; i < 0x800; i++) {
-		if (cm_CrimeEvidenceLinks[i].owner == *(int*) (e + 4)) {
+		if (cm_CrimeEvidenceLinks[i].owner == e->entity_id.s32) {
 			s = FindStraftatIndexById(cm_CrimeEvidenceLinks[i].key);
 			if (s != -1 && cm_CrimeRecords[s].x25 == 1) {
 				list[m] = cm_CrimeRecords[s].x16;

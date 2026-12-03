@@ -12,7 +12,7 @@ int __cdecl d3_CreateSceneTexture(char* name, int texSize, char mipFlag, int col
 	char bpp;
 	char buf[256];
 
-	p = (int*) d3_AllocTextureSlot(colorKey, &outIdx);
+	p = d3_AllocTextureSlot(colorKey, &outIdx);
 	if (p == 0) {
 		return 0;
 	}
@@ -25,19 +25,19 @@ int __cdecl d3_CreateSceneTexture(char* name, int texSize, char mipFlag, int col
 	p[0x11] = 0;
 	p[0x18] = 0;
 	p[0x19] = 0;
-	b = (unsigned char) ((((unsigned char*) p)[0x68] & 0xfc) ^ (flagBit0 & 1));
+	b = ((((unsigned char*) p)[0x68] & 0xfc) ^ (flagBit0 & 1));
 	p[0x17] = 0;
 	p[0x16] = 0;
 	p[0x15] = 0;
-	((unsigned char*) p)[0x6a] = (unsigned char) (((((unsigned char*) p)[0x6a] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x6a]);
+	((unsigned char*) p)[0x6a] = (((((unsigned char*) p)[0x6a] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x6a]);
 	((unsigned char*) p)[0x68] = b;
-	mipBit = (unsigned char) (!(mipFlag != 0 && *(unsigned char*) 0xfe79c4 == 0));
-	b = (unsigned char) ((((mipBit << 2) ^ b) & 4) ^ b);
-	b = (unsigned char) (((((noMipmaps == 0) << 3) ^ b) & 8) ^ b);
+	mipBit = (!(mipFlag != 0 && *(unsigned char*) 0xfe79c4 == 0));
+	b = ((((mipBit << 2) ^ b) & 4) ^ b);
+	b = (((((noMipmaps == 0) << 3) ^ b) & 8) ^ b);
 	((unsigned char*) p)[0x68] = b;
-	bpp = (char) *(unsigned char*) 0xfe79e8;
+	bpp = *(unsigned char*) 0xfe79e8;
 	if ((b & 4) == 0) {
-		bpp = (char) *(unsigned char*) 0xfe79c0;
+		bpp = *(unsigned char*) 0xfe79c0;
 	}
 	p[0x10] = 1;
 	((char*) p)[0x7c] = bpp;

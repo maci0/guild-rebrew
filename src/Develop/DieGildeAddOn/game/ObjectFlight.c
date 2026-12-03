@@ -1,5 +1,6 @@
 extern char g_6b5cbc[];
 extern char g_676958[];
+extern int d3_CameraAnimating;
 int __cdecl evt_LogScriptError(void*, int, char*);
 int __cdecl d3_FindSceneObject(int, int, int, int);
 void __cdecl d3_CreateFlightAnimation(int, int, int, int*);
@@ -7,7 +8,7 @@ int __cdecl ObjectFlight(int*, int*, int*, int*, int*, int*, int*);
 
 #if defined(REBREW_GOLD)
 char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
-#define g_6b5cbc ((char*) 0x6310e4)
+#define g_6b5cbc ((char*) &d3_CameraAnimating)
 #define g_676958 ((char*) 0x5f28d8)
 #define OBJECT_FLIGHT_TASK 0x21f8
 #define OBJECT_FLIGHT_SCRIPT 0x21d4
@@ -42,7 +43,7 @@ int __cdecl ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, i
 		o = *(int**) ((int) g_6b5cbc + OBJECT_FLIGHT_SCRIPT);
 	}
 	if (*a1 == 0) {
-		evt_LogScriptError((void*) o, *(int*) ((int) o + 0x118), (char*) g_676958);
+		evt_LogScriptError(o, *(int*) ((int) o + 0x118), (char*) g_676958);
 		return 0;
 	}
 	values[0] = d3_FindSceneObject(0, 0x140, 0, *a3);

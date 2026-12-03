@@ -64,16 +64,16 @@ void __cdecl he_RunUpgraden(char* e)
 			if (q == 0) {
 				break;
 			}
-			skill = (float) gm_GetBuildingTechEffect(q, 0xc, 1);
+			skill = gm_GetBuildingTechEffect(q, 0xc, 1);
 			months = gm_CalcElapsedWorkMinutes((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q) * (1.0 / 30.0);
-			add = (unsigned char) ((months * 8.0) * (skill * 0.01 + 1.0));
+			add = ((months * 8.0) * (skill * 0.01 + 1.0));
 			p = (unsigned char*) &who[*(int*) (e + 0xb0) + 0x80];
-			add = (unsigned char) (add / (*p * (1.0f / 252.0f) + 1.0));
+			add = (add / (*p * (1.0f / 252.0f) + 1.0));
 			if (add + *p > 252.0f) {
-				add = (unsigned char) (252.0f - *p);
+				add = (252.0f - *p);
 			}
 			cm_BeginPacketFieldDelta(who, *(int*) (who + 4));
-			cm_AppendPacketFieldValue(1, 1, (short) (who - cm_PacketDeltaBase + *(int*) (e + 0xb0) + 0x80), &add);
+			cm_AppendPacketFieldValue(1, 1, (who - cm_PacketDeltaBase + *(int*) (e + 0xb0) + 0x80), &add);
 			cm_RequestChangeAttribute();
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			*(pos14_7f4c00*) (e + 0x60) = gm_GameTime;

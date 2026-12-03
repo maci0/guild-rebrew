@@ -18,5 +18,5 @@ void __cdecl dd_BeginLines(void)
 		ReportClientMessage("Missing dd_EndLines!");
 	}
 	g_6777ac = 0;
-	((DD_LINE_VB*)g_6b5df4)->vt[0x2c / 4](((DD_LINE_VB*)g_6b5df4), 0, 0, g_6b5df0, 0x2000);
+	((DD_LINE_VB*)g_6b5df4)->vt[0x2c / 4]((g_6b5df4), 0, 0, g_6b5df0, 0x2000);
 }

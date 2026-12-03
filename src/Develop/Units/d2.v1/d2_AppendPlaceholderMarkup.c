@@ -206,7 +206,7 @@ body:
 					sprintf(tmp, g_6a22d8, res, b3, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 2) {
-					tmp[0] = (char) toupper(tmp[0]);
+					tmp[0] = toupper(tmp[0]);
 				}
 			}
 			if (state == 3 || state == 4) {
@@ -222,7 +222,7 @@ body:
 					sprintf(tmp, g_68b3f8, res, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 4) {
-					tmp[0] = (char) toupper(tmp[0]);
+					tmp[0] = toupper(tmp[0]);
 				}
 			}
 			if (state == 5 || state == 6) {
@@ -238,7 +238,7 @@ body:
 					sprintf(tmp, g_68b3f8, res, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 6) {
-					tmp[0] = (char) toupper(tmp[0]);
+					tmp[0] = toupper(tmp[0]);
 				}
 			}
 			if (strlen(tmp) + i > 0x17cb) {
@@ -326,7 +326,7 @@ body:
 				break;
 			}
 			if (r != -1) {
-				_ltoa((long) r, numbuf, 10);
+				_ltoa(r, numbuf, 10);
 				strcpy(num, "%0");
 				strcat(num, numbuf);
 				strcat(num, "i");
@@ -604,21 +604,21 @@ body:
 					io_SelectDelimitedString(g_14a540c[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 2) {
-					tmp[0] = (char) toupper((unsigned char) tmp[0]);
+					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			} else if (state == 3 || state == 4) {
 				sprintf(tmp, g_68b3f8,
 					io_SelectDelimitedString(g_14a5400[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 4) {
-					tmp[0] = (char) toupper((unsigned char) tmp[0]);
+					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			} else {
 				sprintf(tmp, g_68b3f8,
 					io_SelectDelimitedString(g_14a5418[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 6) {
-					tmp[0] = (char) toupper((unsigned char) tmp[0]);
+					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			}
 			if (strlen(tmp) + i > 0x17cb) {

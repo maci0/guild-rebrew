@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -14,18 +15,18 @@ extern unsigned char gm_PlayerCount;
 
 /* ADDRESS: GOLDTL 0x0047dd60 */
 /* ADDRESS: GOLDDE 0x0046cd20 */
-int __cdecl gm_CanEvaluateMaster(char* e)
+int __cdecl gm_CanEvaluateMaster(ENTITY_SLOT* e)
 {
 	char* p;
 	unsigned short idx;
 
-	if (e[2] != 1 && e[2] != 2) {
+	if (e->entity_state.c != 1 && e->entity_state.c != 2) {
 		return 0;
 	}
-	if (!e[0x164]) {
+	if (!e->age.c) {
 		return 0;
 	}
-	p = *(char**) (e + 0x16c);
+	p = e->home_building.p;
 	if (!p) {
 		return 0;
 	}

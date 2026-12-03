@@ -2,9 +2,10 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl he_FreeAction(char*);
 void __cdecl gm_GenerateShuffledIndices(int, int*);
 
@@ -13,7 +14,7 @@ void __cdecl he_InitEvent0a1(char* u)
 {
 	short kinds[4];
 	int pick[4];
-	char* h;
+	ENTITY_SLOT* h;
 	int i;
 
 	kinds[0] = 7;
@@ -22,7 +23,7 @@ void __cdecl he_InitEvent0a1(char* u)
 	kinds[3] = 0xa;
 	for (i = 0; i < 4; i++) {
 		h = gm_LookupEntityRecordById(*(int*) (u + 0x8c + i * 4));
-		if (h != 0 && *(char**) (h + 0x16c) != 0 && *(int*) (*(char**) (h + 0x16c) + 1) == *(int*) (u + 0x10)) {
+		if (h != 0 && h->home_building.p != 0 && *(int*) (h->home_building.p + 1) == *(int*) (u + 0x10)) {
 			*(pos14_7f4c00*) (u + 0x44) = gm_GameTime;
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_GenerateShuffledIndices(4, pick);

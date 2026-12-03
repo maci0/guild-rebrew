@@ -64,11 +64,11 @@ int __cdecl ai_LoadHistoricalDfn(Table* t)
 		m_FreeTracked(t->first);
 		t->first = 0;
 	}
-	t->second = (Rec*) m_alloc(t->n_second * sizeof(Rec), g_67fbe8);
+	t->second = m_alloc(t->n_second * sizeof(Rec), g_67fbe8);
 	if (t->second == 0) {
 		goto fail_close;
 	}
-	t->first = (Rec*) m_alloc(t->n_first * sizeof(Rec), g_67fbe8);
+	t->first = m_alloc(t->n_first * sizeof(Rec), g_67fbe8);
 	if (t->first == 0) {
 		goto fail_close;
 	}

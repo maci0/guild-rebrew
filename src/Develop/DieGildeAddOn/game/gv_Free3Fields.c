@@ -21,5 +21,5 @@ void __cdecl gv_Free3Fields(int* slot)
 		m_FreeTracked((void*) slot[0xa]);
 		slot[0xa] = 0;
 	}
-	m_FreeTracked((void*) slot);
+	m_FreeTracked(slot);
 }

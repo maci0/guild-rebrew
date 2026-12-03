@@ -295,7 +295,7 @@ void __cdecl d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag,
 								}
 								if (MARKUP_DRAW_HIGHLIGHT(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c)) {
 #if defined(REBREW_GOLD)
-									d2_DrawShapeFrameHighlighted(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c);
+									d2_DrawShapeFrameHighlighted(x, y, surf, MARKUP_FONT_BANK, c);
 #endif
 									x += glyph->adv + MARKUP_SPACING;
 								}

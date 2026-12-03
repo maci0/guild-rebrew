@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
 typedef struct D3_ANIMATION_OPTIONS {
@@ -58,7 +59,7 @@ void __cdecl ch_Updatelowpoly(char* character)
             }
             return;
         }
-        if (I32(character + 0x88) == 0xfd7ba0) {
+        if (I32(character + 0x88) == (int) d3_Universes) {
             if (I32(0x631064) != 1 || !I32(0xfc2dec)) {
                 goto lowpoly_model;
             }
@@ -66,7 +67,7 @@ void __cdecl ch_Updatelowpoly(char* character)
             dx = F32(I32(0xfc2dec) + 0x4c) - F32(high + 0x4c);
             dy = F32(I32(0xfc2dec) + 0x50) - F32(high + 0x50);
             dz = F32(I32(0xfc2dec) + 0x54) - F32(high + 0x54);
-            dz = (float)sqrt(dz * dz + dy * dy + dx * dx);
+            dz = sqrt(dz * dz + dy * dy + dx * dx);
             if (dz < 1500.0f)
                 goto highpoly_model;
             lowpoly_model:
@@ -258,7 +259,7 @@ void __cdecl ch_Updatelowpoly(char* obj)
 			dx = *(float*) (d3_ActiveCamera + 0x4c) - *(float*) (*(char**) (obj + 0x34) + 0x4c);
 			dy = *(float*) (d3_ActiveCamera + 0x50) - *(float*) (*(char**) (obj + 0x34) + 0x50);
 			dz = *(float*) (d3_ActiveCamera + 0x54) - *(float*) (*(char**) (obj + 0x34) + 0x54);
-			dz = (float) sqrt(dz * dz + dy * dy + dx * dx);
+			dz = sqrt(dz * dz + dy * dy + dx * dx);
 			if (!(dz < 1500.0f)) {
 			lowpoly_model:
 				if (*(int*) (*(char**) (obj + 0x34) + 0x218) != 1) {

@@ -167,7 +167,7 @@ label_5c752a:
 		if (v5 != -1 && d2_GetControlValue(v5) != 0) {
 			v5 = rec[-4];
 			if (gm_LookupWeaponSpec(v5) != 0) {
-				if (*(int*) gm_GetEquippedCombatGear(selected) != 0) {
+				if (*gm_GetEquippedCombatGear(selected) != 0) {
 					d2_ShowModalMessageBox(g_14aba9c, 4);
 					goto label_5c7572;
 				}
@@ -312,7 +312,7 @@ label_5c76eb:
 			} while ((int) p4 < 0x777cb0);
 		}
 	}
-	v7 = main_RunFrameLoop(0x5c72f0, v18);
+	v7 = main_RunFrameLoop((int) d2_RunEquipmentDialog, v18);
 	if (v7 != 0) {
 		goto label_5c7466;
 	}

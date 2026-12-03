@@ -50,7 +50,7 @@ void __cdecl d2_SetGroupVisibility(int k, int flag)
 		for (i = 0; i < o->count; i++) {
 			w = &((D2_WIN*)d2_Windows)[o->wins[i]];
 			for (j = 0; j < w->count; j++) {
-				(*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->children[j]].disabled) = (flag == 0);
+				(*&((D2_CONTROL_TL*)d2_Controls)[w->children[j]].disabled) = (flag == 0);
 			}
 		}
 		o->shown = flag;

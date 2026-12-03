@@ -30,7 +30,7 @@ void __cdecl d2_ResetBookmarkSlots(void)
 
 	memset(((Ent591c*)main_CameraBookmarks), 0, sizeof(Ent591c[11]));
 	for (i = 0; i < 11; i++) {
-		((Ent591c*)main_CameraBookmarks)[i].c = (char) (i + 0x3b);
+		((Ent591c*)main_CameraBookmarks)[i].c = (i + 0x3b);
 		if (i == 10) {
 			((Ent591c*)main_CameraBookmarks)[10].c = 0x57;
 		}

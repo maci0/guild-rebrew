@@ -26,7 +26,7 @@ int __cdecl d2_MeasureTextWidth(char* inputText, int fontId)
 	for (i = 0; i < len; i++) {
 		c = inputText[i];
 		if (c != '~') {
-			entry = d2_GetBankEntry((char*) tbl, (unsigned char) c);
+			entry = d2_GetBankEntry(tbl, (unsigned char) c);
 			if (i != 0 && inputText[i - 1] != ' ')
 				total -= *(unsigned short*) (entry + 0x11);
 			if (c != ' ')

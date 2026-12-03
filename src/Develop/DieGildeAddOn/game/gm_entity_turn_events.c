@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int who;
 	unsigned short op;
@@ -9,7 +10,7 @@ typedef int(__cdecl* fcn_004bbbd0_handler)(fcn_004bbbd0_msg*);
 extern pos14_7f4c00 gm_GameTime;
 extern fcn_004bbbd0_handler g_6811b8[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -26,14 +27,14 @@ void __cdecl cm_SendCopyEntityData(void*);
 /* ADDRESS: GOLDDE 0x004a9b20 */
 int __cdecl gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
 {
-	char* entity;
+	ENTITY_SLOT* entity;
 
 	if ((*(int*)&gm_GameTime) < 8)
 		return 0;
 	if (msg == 0)
 		return -1;
 	entity = gm_LookupEntityRecordById(msg->who);
-	if (entity == 0 || *(unsigned char*) (entity + 0x1b1) > 0)
+	if (entity == 0 || entity->f_1b1.u8 > 0)
 		return 0x400;
 	if (msg->op < 0x45)
 		return g_6811b8[msg->op](msg);
@@ -55,7 +56,7 @@ int __cdecl gm_SendRandomTurnEvents(int maxExtra, int entityId)
 	packet[4] = 0x42;
 	*(int*) (packet + 8) = entityId;
 	*(int*) (packet + 0xc) = -1;
-	*(pos14_7f4c00*) (packet + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (packet + 0x28) = (*&gm_GameTime);
 	packet[0x36] = 1;
 	for (i = 0; i < count; i++) {
 		*(short*) (packet + 0x5c) = gm_NextRandMod(0x45);

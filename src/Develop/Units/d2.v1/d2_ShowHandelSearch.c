@@ -39,6 +39,7 @@ void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
 void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern char gm_EntityIdField[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5835c0: addresses read from its body (D18) */
 #define ADDR_679060 0x13c248c
 #else
@@ -70,7 +71,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 	ids[1] = 0x1c5;
 	ids[2] = 0x1c6;
 	ids[6] = gm_QueryEntities(*(int*) (targetBuilding + 0x5d), 2, 6, 0, 0x2a);
-	type = *(unsigned char*) targetBuilding;
+	type = *targetBuilding;
 	rec = (char*)&((BUILDING_PROTOTYPE*)g_entity_type_table)[type];
 	kind = *(unsigned char*) rec;
 	if (kind == 0x20) {
@@ -168,16 +169,16 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 					memset(pkt, 0, sizeof(pkt));
 					pkt[4] = 0x14;
 					pkt[0x36] = 1;
-					*(int*) (pkt + 8) = *(int*)&((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
+					*(int*) (pkt + 8) = *&((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
 					*(int*) (pkt + 0x28) = gm_GameTime;
 					*(int*) (pkt + 0xc) = *(int*) (targetBuilding + 1);
 					*(int*) (pkt + 0x30) = gm_GameTimeSliceDword;
 					*(int*) (pkt + 0x2c) = gm_GameTimeHour;
-					*(unsigned short*) (pkt + 0x5a) = (unsigned short) ids[i];
+					*(unsigned short*) (pkt + 0x5a) = ids[i];
 					*(short*) (pkt + 0x34) = gm_GameTimeTailWord;
 					*(int*) (pkt + 0x5c) = *(int*) (a1 + 2);
 					j = 0;
-					p = 0x7f4ca4;
+					p = (int) gm_EntityIdField;
 					do {
 						if (j >= 6) {
 							break;
@@ -193,7 +194,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 							*(int*) (pkt + 0x38 + k * 4) = -1;
 						}
 					}
-					pkt[0x58] = (char) j;
+					pkt[0x58] = j;
 					if (j != 0) {
 						d3snd_PlayWorkerOrderVoice();
 						sv_ClearObjectSelection();

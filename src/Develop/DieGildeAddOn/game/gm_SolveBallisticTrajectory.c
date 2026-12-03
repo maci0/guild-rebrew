@@ -1,16 +1,18 @@
 #include <math.h>
+extern float d3_UnitAxisVectors[3];
+extern float d3_BasisUpX;
+extern float d3_BasisUpY;
+extern float d3_BasisUpZ;
 void __cdecl d3_NormalizeVector(float *);
 float __cdecl d3_WrapYawDelta(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5caff0: addresses read from its body (D18) */
 #define ADDR_6660E8 0x618f78
-#define ADDR_662D40 0x615c40
 #define ADDR_6660E4 0x618f74
 #define ADDR_6629B0 0x6158d0
 #define ADDR_666108 0x618f98
 #else
 #define ADDR_6660E8 0x6660e8
-#define ADDR_662D40 0x662d40
 #define ADDR_6660E4 0x6660e4
 #define ADDR_6629B0 0x6629b0
 #define ADDR_666108 0x666108
@@ -23,9 +25,9 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     float vector[4], horizontal[4], distance, height, gravity, dt, da;
     float current_speed, current_angle, sn, cs, apex, time, delta;
     int sign, count;
-    origin = (float *)a; target = (float *)b; bounds = (float *)c;
-    angle = (float *)d; bearing = (float *)e; speed = (float *)f;
-    velocity = (float *)g; direction = (float *)h; normal = (float *)i;
+    origin = a; target = b; bounds = c;
+    angle = d; bearing = e; speed = f;
+    velocity = g; direction = h; normal = i;
     dt = (bounds[1] - bounds[0]) * 0.5f;
     gravity = *(float *)ADDR_6660E8;
     sign = 0;
@@ -34,18 +36,18 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     vector[1] = target[1] - origin[1];
     vector[2] = target[2] - origin[2];
     horizontal[0] = vector[0]; horizontal[1] = 0.0f; horizontal[2] = vector[2];
-    distance = (float)sqrt(vector[2] * vector[2] + vector[0] * vector[0]);
+    distance = sqrt(vector[2] * vector[2] + vector[0] * vector[0]);
     d3_NormalizeVector(vector);
     d3_NormalizeVector(horizontal);
-    *bearing = d3_WrapYawDelta(ADDR_662D40, (int)vector);
+    *bearing = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int)vector);
     height = (float)fabs(target[1] - origin[1]) * *(float *)ADDR_6660E4;
     distance *= *(float *)ADDR_6660E4;
     if (origin[1] > target[1]) sign = 1;
     else if (origin[1] < target[1]) sign = -1;
     current_angle = bounds[3]; current_speed = bounds[0];
     for (count = 0; count < 16; count++) {
-        sn = (float)sin(current_angle);
-        cs = (float)cos(current_angle);
+        sn = sin(current_angle);
+        cs = cos(current_angle);
         apex = sn * sn * current_speed * current_speed / (gravity + gravity);
         time = (1.0f / gravity) * sn * current_speed;
         if (sign == 1) time += (float)sqrt((apex + height) * (1.0f / gravity) * 2.0f);
@@ -72,9 +74,9 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
             velocity[0] = horizontal[0];
             velocity[1] = cs * horizontal[1] - sn * horizontal[2];
             velocity[2] = cs * horizontal[2] + sn * horizontal[1];
-            direction[0] = *(float *)0x662d60;
-            direction[1] = *(float *)0x662d64 * cs - *(float *)0x662d68 * sn;
-            direction[2] = *(float *)0x662d68 * cs + *(float *)0x662d64 * sn;
+            direction[0] = d3_BasisUpX;
+            direction[1] = d3_BasisUpY * cs - d3_BasisUpZ * sn;
+            direction[2] = d3_BasisUpZ * cs + d3_BasisUpY * sn;
             normal[0] = direction[2] * velocity[1] - velocity[2] * direction[1];
             normal[1] = velocity[2] * direction[0] - direction[2] * velocity[0];
             normal[2] = velocity[0] * direction[1] - velocity[1] * direction[0];

@@ -17,13 +17,13 @@ void __cdecl gm_SetEntityAge(char* o, int v)
 	int n;
 
 	if (o != 0) {
-		f = (float) (v & 0xffff);
+		f = (v & 0xffff);
 		if (f <= *(float*) (o + 0x20)) {
 			cm_RequestChangeFloat(*(int*) (o + 4), 0x1c, *(float*) (o + 0x18) - *(float*) (o + 0x1c));
 		} else {
 			x = *(float*) (o + 0x18);
 			s = *(float*) (o + 0x14);
-			for (n = (int) (f - *(float*) (o + 0x20)); n > 0; n--) {
+			for (n = (f - *(float*) (o + 0x20)); n > 0; n--) {
 				t = s / x;
 				x = x - s + t;
 			}

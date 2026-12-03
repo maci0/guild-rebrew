@@ -1,4 +1,5 @@
 #include <stdio.h>
+extern char txt_TextBanks[][0x74];
 
 extern void* __cdecl m_alloc(unsigned int size, const char* tag);
 extern void __cdecl m_FreeTracked(void* ptr);
@@ -31,13 +32,13 @@ unsigned int __cdecl txt_LoadTextPointerTable(char* name)
 	count = 0;
 	a = 0;
 	b = 0;
-	rec = (char*) 0x1431fc0;
+	rec = (char*) txt_TextBanks;
 	do {
 		if (*rec == 0)
 			goto found;
 		rec += 0x74;
 		count++;
-	} while ((int) rec < 0x14359c0);
+	} while ((int) rec < ((int) txt_TextBanks + 0x3a00));
 	return 0;
 found:
 	if (count >= 0x80)

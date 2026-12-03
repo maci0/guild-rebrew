@@ -13,7 +13,7 @@ int __cdecl ecmd_KillObject(void* objectRef)
 
 	p = *(void**) objectRef;
 	if (p != 0) {
-		d3_DestroyObject((D3_OBJECT*) (p));
+		d3_DestroyObject((p));
 		return 1;
 	}
 	evt_LogScriptError(((int*)evt_CurrentScript), *(int*) ((char*) ((int*)evt_CurrentScript) + 0x118), str_ecmd_KillObject_not_found);

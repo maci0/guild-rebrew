@@ -78,7 +78,7 @@ char __cdecl d3_SetupD3DLight(int index, char* e, float scale, float* m4, float*
 		if (m7 != 0) {
 			fcn_005eb250(&light.Direction, &light.Direction, m7);
 		}
-		light.Range = (float) sqrt(g_662d38);
+		light.Range = sqrt(g_662d38);
 		power = g_67bc1c * *(float*) (e + 0x94) * scale;
 		if (index & 0x80000000) {
 			light.Ambient.r = (power * *(float*) (e + 0x5c)) * flt_0_6;
@@ -109,6 +109,6 @@ char __cdecl d3_SetupD3DLight(int index, char* e, float scale, float* m4, float*
 	light.Diffuse.g = power * *(float*) (e + 0x60);
 	light.Diffuse.b = power * *(float*) (e + 0x64);
 	light.Diffuse.a = 1.0f;
-	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[6])(((D3D_DEVICE_VIEW*)g_6b5de0), index & 0x7fffffff, &light);
+	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[6])((g_6b5de0), index & 0x7fffffff, &light);
 	return 1;
 }

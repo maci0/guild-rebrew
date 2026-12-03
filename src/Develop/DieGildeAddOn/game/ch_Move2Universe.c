@@ -50,7 +50,7 @@ void __cdecl ch_Move2Universe(char* a0)
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	v5 = (int) ch_MoveCharacter2Universe(character, d3_Universes + contextIndex * 0x3dc);
+	v5 = ch_MoveCharacter2Universe(character, d3_Universes + contextIndex * 0x3dc);
 	if (v5 == 0) {
 		ReportClientMessage((char*) 0x675918);
 		ch_RemoveQueueEntry(action);
@@ -72,10 +72,10 @@ void __cdecl ch_Move2Universe(char* a0)
 					*(unsigned char*) (character + 0x23a), 1);
 		}
 		ch_ClearSitting((unsigned char*) character);
-		if (*(char*) (action + 0x17c)) {
+		if (action[0x17c]) {
 			ch_SetPosition(character, (float*) (action + 0x180), 0);
 		} else {
-			if (*(char*) (action + 0xf0)) {
+			if (action[0xf0]) {
 				strcpy(name, action + 0xf0);
 			} else {
 				memcpy(name, (void*) 0x675908, 14);

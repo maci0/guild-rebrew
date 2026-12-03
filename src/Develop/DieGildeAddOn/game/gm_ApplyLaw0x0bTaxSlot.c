@@ -33,7 +33,7 @@ int __cdecl gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned
 	if (!(v > flt_0_0)) {
 		v = flt_0_0;
 	}
-	amt = (int) v;
+	amt = v;
 	if (n > 0) {
 		s[i] = 5;
 		*(int*) (s + 8 + i * 4) = amt;

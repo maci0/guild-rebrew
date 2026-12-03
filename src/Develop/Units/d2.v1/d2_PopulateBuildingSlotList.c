@@ -66,7 +66,7 @@ void __cdecl d2_PopulateBuildingSlotList(char* building, DialogState* st, unsign
 		d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &id2, &id1, (int*) &type);
 	}
 
-	item = (SlotItem*) FindSlotEntryFiltered(0, building, 0, 0, st->type);
+	item = FindSlotEntryFiltered(0, building, 0, 0, st->type);
 	if (item != 0) {
 		register int y = 2;
 		de = st->entries;
@@ -80,7 +80,7 @@ void __cdecl d2_PopulateBuildingSlotList(char* building, DialogState* st, unsign
 			}
 			*(int*) ((char*) d2_Controls + 0x5c + de->btn * 0x2f4) = 1;
 			*(int*) ((char*) d2_Controls + 0x1d0 + de->btn * 0x2f4) = 3;
-			item = (SlotItem*) FindSlotEntryFiltered(0, building, item, 0, st->type);
+			item = FindSlotEntryFiltered(0, building, item, 0, st->type);
 			count++;
 			y += 0x35;
 			de++;

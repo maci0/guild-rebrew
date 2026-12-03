@@ -94,7 +94,7 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 		}
 		bsum = gm_CalcPersonWealth(secondEntity->id);
 		bsum = bsum + gm_CalcPersonWealth(firstEntity->id);
-		bv = (int) (bsum * g_6628ac);
+		bv = (bsum * g_6628ac);
 		if (gm_AccumulateTyped2(actor) < bv) {
 			return 0x20;
 		}
@@ -133,7 +133,7 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 	}
 	sum = gm_CalcPersonWealth(secondEntity->id);
 	sum = sum + gm_CalcPersonWealth(firstEntity->id);
-	v = (int) (sum * g_6628ac);
+	v = (sum * g_6628ac);
 	dialog = d2_LoadForm(0, 0, "privillegien\\hass_erzeugen");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);

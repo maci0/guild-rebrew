@@ -104,7 +104,7 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			} else {
 				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * *(float*) (p + 0x49);
 			}
-			d2_FormatCurrencyString((int) f, gm_ActiveTownIndex, text);
+			d2_FormatCurrencyString(f, gm_ActiveTownIndex, text);
 			if (r->text1 == -1) {
 				r->text1 = d2_ShowTxt(r->x + 0x10, r->y + 0x40, text, d2_CurrentWindowId);
 			} else {
@@ -120,7 +120,7 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			} else {
 				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * 0.9;
 			}
-			d2_FormatCurrencyString((int) f, gm_ActiveTownIndex, text);
+			d2_FormatCurrencyString(f, gm_ActiveTownIndex, text);
 			if (r->text2 == -1) {
 				r->text2 = d2_ShowTxt(r->x + 0x10, r->y + 0x49, text, d2_CurrentWindowId);
 			} else {
@@ -130,20 +130,20 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 			((D2_CONTROL_TL*) (d2_Controls))[r->text2].font = 0x54;
 			((D2_CONTROL_TL*) (d2_Controls))[r->text2].value_070 = 1;
 		}
-		obj = (char*) he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (p + 1));
+		obj = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (p + 1));
 		while (obj != 0) {
 			if (*(unsigned short*) (obj + 0xac) == r->id) {
 				break;
 			}
-			obj = (char*) he_fn_Handlung();
+			obj = he_fn_Handlung();
 		}
 		if (obj == 0) {
-			obj = (char*) he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (p + 1));
+			obj = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (p + 1));
 			while (obj != 0) {
 				if (*(unsigned short*) (obj + 0xac) == r->id) {
 					break;
 				}
-				obj = (char*) he_fn_Handlung();
+				obj = he_fn_Handlung();
 			}
 		}
 		if (obj != 0 && (*(int*) (obj + 0x14) != 0 || *(int*) (obj + 0x18) != 0)) {

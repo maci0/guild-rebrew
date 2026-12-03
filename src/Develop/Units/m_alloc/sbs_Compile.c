@@ -79,7 +79,7 @@ int __cdecl sbs_Compile(char* name)
 					i = 0;
 					if (result == 0) {
 						do {
-							*(char*) (*(char**) (sb_BankListHead + 0x138) + i + 0x36) = 1;
+							*(*(char**) (sb_BankListHead + 0x138) + i + 0x36) = 1;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + i) = offset;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + i + 0x38) = 0;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + i + 0x3c) = 0;
@@ -88,8 +88,8 @@ int __cdecl sbs_Compile(char* name)
 							    *(char**) (sb_BankListHead + 0x138) + i + 4, 0x32);
 							if (result == 0) {
 								*(int*) (p + 4) = *(int*) (node + 0x100);
-								*(char*) p = (char) sbs_GetAudioFormat(node);
-								if (*(char*) p != 0) {
+								*p = sbs_GetAudioFormat(node);
+								if (*p != 0) {
 									*(char**) (p + 8) = (char*) (root + offset + 0xc);
 									strcpy(buf, node);
 									if ((m = strstr(buf, g_679010)) != 0) {
@@ -120,7 +120,7 @@ int __cdecl sbs_Compile(char* name)
 						if (result != 0) {
 							break;
 						}
-						*(char*) (*(char**) (sb_BankListHead + 0x138) + n2 + 0x36) = 2;
+						*(*(char**) (sb_BankListHead + 0x138) + n2 + 0x36) = 2;
 						*(int*) (*(char**) (sb_BankListHead + 0x138) + n2) = offset;
 						*(int*) (*(char**) (sb_BankListHead + 0x138) + n2 + 0x38) = 0;
 						*(int*) (*(char**) (sb_BankListHead + 0x138) + n2 + 0x3c) = 0;
@@ -137,7 +137,7 @@ int __cdecl sbs_Compile(char* name)
 								i = 0;
 								if (result == 0) {
 									do {
-										*(char*) (*(int*) (p + 4) + i) = (char) sbs_GetAudioFormat(child);
+										*(char*) (*(int*) (p + 4) + i) = sbs_GetAudioFormat(child);
 										if (*(char*) (*(int*) (p + 4) + i) != 0) {
 											*(int*) (*(int*) (p + 4) + i + 4) = *(int*) (child + 0x100);
 											*(int*) (*(int*) (p + 4) + i + 8) = root + *(int*) p * 12 + sum + offset;

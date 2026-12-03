@@ -17,7 +17,7 @@ int __cdecl ai_EvaluateLaw0x11(char* entity, int unused, int* out)
 	int job;
 
 	job = gm_MapEntityStatRange(*(unsigned char*) (entity + 0x164));
-	w = (float) (*(float*) (entity + 0x100) - 2.0);
+	w = (*(float*) (entity + 0x100) - 2.0);
 	y = (*(float*) (entity + 0xf4) - 2.0) * *(float*) (entity + 0xfc);
 	z = (*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114);
 	if (job == 5 || job == 6) {

@@ -64,7 +64,7 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
         }
     }
     *(char**) (obj + 0x70) = anim;
-    *(char*) (obj + 0x85) = -1;
+    obj[0x85] = -1;
     return anim;
 }
 #pragma auto_inline(on)

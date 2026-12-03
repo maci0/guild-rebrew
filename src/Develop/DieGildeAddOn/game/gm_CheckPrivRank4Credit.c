@@ -21,13 +21,13 @@ int __cdecl gm_CheckPrivRank4Credit(void* entity, void* params)
 	if (*(unsigned char*) ((char*) entity + 0xd) < 4) {
 		return 1;
 	}
-	if (*(int*) params == 3 && *(char*) ((char*) entity + 2) == 6) {
-		n = (*(char*) ((char*) entity + 9) ? 0x11e : 0x114) +
+	if (*(int*) params == 3 && *((char*) entity + 2) == 6) {
+		n = (*((char*) entity + 9) ? 0x11e : 0x114) +
 		    (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
 		io_FormatTextBuffer(buf, 0x1d89, n);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
-	} else if (*(int*) params == 1 && *(char*) ((char*) entity + 2) == 6) {
+	} else if (*(int*) params == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) params + 0x14, (int) "%s", 0x1d88);
 	}
 	return 2;

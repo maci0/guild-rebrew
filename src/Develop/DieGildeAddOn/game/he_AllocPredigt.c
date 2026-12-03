@@ -2,6 +2,8 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(1)
 // SIZE 0x7
 struct target7 {
@@ -18,13 +20,13 @@ extern pos14_7f4c00 gm_GameTime;
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 
 void __cdecl cm_SendSetHE(int, char*);
-int __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl cm_RequestAllocThemaPredigt(int, struct target7);
 
 /* ADDRESS: GOLDDE 0x00530a80 */
 void __cdecl he_AllocPredigt(char* u)
 {
-	char* found;
+	BUILDING_RECORD* found;
 	struct target7 t;
 
 	found = 0;
@@ -40,11 +42,11 @@ void __cdecl he_AllocPredigt(char* u)
 		cm_SendSetHE(-1, u);
 		return;
 	}
-	if (gm_QueryEntities(*(int*) (found + 0x5d), 1, 0, 0x1b5) == 0) {
+	if (gm_QueryEntities(found->f_5d.s32, 1, 0, 0x1b5) == 0) {
 		t.a = -1;
 		t.b = -1;
 		t.id = -1;
-		cm_RequestAllocThemaPredigt(*(int*) (found + 1), t);
+		cm_RequestAllocThemaPredigt(found->entity_id.s32, t);
 	}
 	*(int*) (u + 0x84) = -1;
 	cm_SendSetHE(0, u);

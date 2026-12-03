@@ -36,6 +36,7 @@ typedef struct ScrollSlot {
 #define g_cur_building d2_CurrentWindow
 #define g_entity_type(t) ((unsigned char*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(t)]))
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char gm_TownTable[];
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDE 0x00594c30 */
 void __cdecl d2_BuildCityScrollMap(char* town)
@@ -142,17 +143,17 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				g_cur_dir = g_town_dir(town);
 				g_cur_building = (char*) &d2_Windows[g_cur_dir];
 				if (*obj == 'G') {
-					bld_x = (int) ((float) *(int*) (tex + 0x20)
+					bld_x = ((float) *(int*) (tex + 0x20)
 					               * (float) offs[2 * (unsigned char) obj[0x34]] * g_6ab3e0 * 0.48f
 					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
-					bld_y = (int) ((float) *(int*) (tex + 0x20)
+					bld_y = ((float) *(int*) (tex + 0x20)
 					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * g_6ab3e0 * 0.48f
 					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
 				} else {
-					bld_x = (int) ((float) *(int*) (tex + 0x20)
+					bld_x = ((float) *(int*) (tex + 0x20)
 					               * (float) offs[2 * (unsigned char) obj[0x34]] * g_6ab3e0 * 0.435f
 					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
-					bld_y = (int) ((float) *(int*) (tex + 0x20)
+					bld_y = ((float) *(int*) (tex + 0x20)
 					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * g_6ab3e0 * 0.435f
 					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
 				}
@@ -165,7 +166,7 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				d2_PositionControl(*(int*) (g_cur_building + 4) + bld_x,
 				             *(int*) (g_cur_building + 8) + bld_y, slot->handle);
 				if (*obj == 'G') {
-					p = (char*) (*(int*) (obj + 0x65) * 0x2f4 + 0x868060);
+					p = (*(int*) (obj + 0x65) * 0x2f4 + gm_TownTable);
 					next = (unsigned char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[slot->handle] + 0xcc);
 					do {
 						copied = *p++;
@@ -216,8 +217,8 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 		slot = (ScrollSlot*) (town + 0xdc);
 		do {
 			if (slot->handle == -1) {
-				bld_x = (int) slot->fx;
-				bld_y = (int) slot->fy;
+				bld_x = slot->fx;
+				bld_y = slot->fy;
 				slot->handle = d2_AddElementToWindow(bld_x, bld_y,
 				                      (unsigned char) *slot->ent + 0x47f, g_cur_dir);
 				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_05c = 1;
@@ -226,7 +227,7 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].flags_1d0 = 0x43;
 				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_1cc = 0x56;
 				if (*slot->ent == 'G') {
-					p = (char*) (*(int*) (slot->ent + 0x65) * 0x2f4 + 0x868060);
+					p = (*(int*) (slot->ent + 0x65) * 0x2f4 + gm_TownTable);
 					next = (unsigned char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[slot->handle] + 0xcc);
 					do {
 						copied = *p++;
@@ -285,8 +286,8 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				tmp.x = bld_x;
 				tmp.y = bld_y;
 				d2_ProjectMapCoordToScreen((char*) &tmp, base_x, base_y);
-				bld_x = (int) tmp.fx;
-				bld_y = (int) tmp.fy;
+				bld_x = tmp.fx;
+				bld_y = tmp.fy;
 				handle = d2_AddElementToWindow(bld_x, bld_y, 0x550, g_cur_dir);
 				((D2_CONTROL_TL*) (d2_Controls))[handle].value_05c = 1;
 				((D2_CONTROL_TL*) (d2_Controls))[handle].flags_1d0 = 0x43;
@@ -312,8 +313,8 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				tmp.x = bld_x;
 				tmp.y = bld_y;
 				d2_ProjectMapCoordToScreen((char*) &tmp, base_x, base_y);
-				bld_x = (int) tmp.fx;
-				bld_y = (int) tmp.fy;
+				bld_x = tmp.fx;
+				bld_y = tmp.fy;
 				*tab = d2_AddElementToWindow(bld_x, bld_y, 0x54f, g_cur_dir);
 				((D2_CONTROL_TL*) (d2_Controls))[*tab].value_05c = 1;
 				((D2_CONTROL_TL*) (d2_Controls))[*tab].flags_1d0 = 0x43;

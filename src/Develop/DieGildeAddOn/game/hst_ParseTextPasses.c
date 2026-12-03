@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern int d2_CurrentWindowId;
+extern int d2_DialogButtonAction;
+extern int d2_DialogCloseRequested;
 int __cdecl hst_ParseText_Fake_2nd_Pass(int, int);
 int __cdecl hst_ParseCommandline_2nd_Pass(int);
 
@@ -42,26 +45,26 @@ void __cdecl d2_ShowHistoryScrollDialog(int arg)
     h = d2_CreateScrollPerga();
     d2_SetOverlayAnimation(0, 0);
     d2_SetForm(h, 1);
-    w = *(int*)0x6ed938;
+    w = d2_CurrentWindowId;
     d2_SetForm(h, 2);
     io_AppendText((char*)0x10b0);
-    d2_AddWindowScrollButtons(-1, -1, *(int*)0x6ed938, w, 0x767);
+    d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
     *(int*)(0xf8f384+w*0x3c4) = 0x18;
     d2_SetForm(h, 1);
     io_AppendText((char*)0x601f5c, text);
     d2_SetForm(h, 3);
     io_AppendText((char*)0x601f50, name);
-    *(int*)0xf8a668 = -1;
+    d2_DialogButtonAction = -1;
     do {
         d2_UpdateScrollPerga();
-        if (*(int*)0xf8a668 == 0) {
+        if (d2_DialogButtonAction == 0) {
             memset(text, 0, sizeof(text));
             memset(name, 0, sizeof(name));
-            if (hst_ReadNextChronicleEntry((int)name, text, arg) != 1) *(int*)0x6f22a0 = 1;
+            if (hst_ReadNextChronicleEntry((int)name, text, arg) != 1) d2_DialogCloseRequested = 1;
             else {
                 d2_SetForm(h, 2);
                 io_AppendText((char*)0x10b0);
-                d2_AddWindowScrollButtons(-1, -1, *(int*)0x6ed938, w, 0x767);
+                d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
                 *(int*)(0xf8f384+w*0x3c4) = 0x18;
                 d2_SetForm(h, 1);
                 io_AppendText((char*)0x601f5c, text);

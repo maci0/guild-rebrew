@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -25,7 +26,7 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int __cdecl ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 {
 	char* r;
-	char* home;
+	OBJECT_INSTANCE* home;
 	int id;
 	int n;
 
@@ -56,15 +57,15 @@ int __cdecl ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 		return 0;
 	}
 	if (m->d == 0x39) {
-		n = (int) gm_GetSeasonPrice(m->a, gm_ActiveTownIndex);
+		n = gm_GetSeasonPrice(m->a, gm_ActiveTownIndex);
 		gm_ResolveEntityById(0, (void**) (&home), 0, m->c);
 		if (home == 0) {
 			return 0;
 		}
-		cm_RequestMoveCredits(-1, *(int*) (home + 2), gm_ActiveTownIndex, n);
+		cm_RequestMoveCredits(-1, home->entity_id.s32, gm_ActiveTownIndex, n);
 		cm_SendSellObjekt(id, -1, m->a, m->b, gm_ActiveTownIndex, 0);
 		return 0x39;
 	}
-	cm_SendSellObjekt(id, -1, m->a, m->b, gm_ActiveTownIndex, (int) gm_GetSeasonPrice(m->a, gm_ActiveTownIndex));
+	cm_SendSellObjekt(id, -1, m->a, m->b, gm_ActiveTownIndex, gm_GetSeasonPrice(m->a, gm_ActiveTownIndex));
 	return 0xb;
 }

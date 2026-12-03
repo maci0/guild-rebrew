@@ -73,13 +73,13 @@ int* __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, in
             *(float*) (rec + 0x14) += v[1];
             *(float*) (rec + 0x18) += v[2];
             v[3] = (*(float*) (rec + 0x14) - *(float*) (s + 1)) / *(float*) (rec + 0x14);
-            *(unsigned char*) (rec + 0x4f) = 0;
+            rec[0x4f] = 0;
             *(float*) (rec + 0x1c) = v[3];
             *(float*) rec = 1.0f / v[3];
             *(float*) (rec + 4) = 1.0f / (1.0f - *(float*) (rec + 0x1c));
-            *(unsigned char*) (rec + 0x4e) = (unsigned char) ((rand() & mask) + color.c);
-            *(unsigned char*) (rec + 0x4d) = (unsigned char) ((rand() & mask) + color.b);
-            *(unsigned char*) (rec + 0x4c) = (unsigned char) ((rand() & mask) + color.a);
+            rec[0x4e] = ((rand() & mask) + color.c);
+            rec[0x4d] = ((rand() & mask) + color.b);
+            rec[0x4c] = ((rand() & mask) + color.a);
             *(int*) (rec + 0x30) = (rand() & 7) + sum + k;
             sum += timeStep;
             rec += 0x54;

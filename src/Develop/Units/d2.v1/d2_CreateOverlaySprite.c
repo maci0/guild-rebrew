@@ -35,7 +35,7 @@ Sprite* __cdecl d2_CreateOverlaySprite(int x, int y, int w, int h, int textureNa
 	if (i >= 0x20) {
 		return 0;
 	}
-	p = (Sprite*) m_alloc(100, s_67d8b0);
+	p = m_alloc(100, s_67d8b0);
 	p->a1 = x;
 	p->a2 = y;
 	p->a3 = w;

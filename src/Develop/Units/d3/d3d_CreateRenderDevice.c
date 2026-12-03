@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern void * d3d_VertexBuffer;
 
 int __stdcall d3d_SelectDepthPixelFormat(unsigned int*, unsigned int*);
 char __cdecl dd_SetSurfaceStringTag(void*, char*, unsigned char);
@@ -67,7 +68,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     object = *(void**)0x633414;
     d3d_LastResult = ((int (__stdcall*)(void*, void*, void*, void**, void*))
         (*(void***)object)[8])(object, (void*)0xfe7680, *(void**)0x631208,
-            (void**)0x633418, 0);
+            &d3d_Device, 0);
     if (d3d_LastResult != 0) {
         d3d_LogResultError((char*)0x5f944c, 0x19d, (char*)0x5f9748);
         if (d3d_LastResult != 0)
@@ -81,7 +82,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
         if (d3d_LastResult != 0)
             return 0;
     }
-    object = *(void**)0x633418;
+    object = d3d_Device;
     d3d_LastResult = ((int (__stdcall*)(void*, void*))
         (*(void***)object)[5])(object, *(void**)0x63341c);
     if (d3d_LastResult != 0) {
@@ -89,7 +90,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
         if (d3d_LastResult != 0)
             return 0;
     }
-    object = *(void**)0x633418;
+    object = d3d_Device;
     d3d_LastResult = ((int (__stdcall*)(void*, void*))
         (*(void***)object)[12])(object, *(void**)0x63341c);
     if (d3d_LastResult != 0) {
@@ -97,18 +98,18 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
         if (d3d_LastResult != 0)
             return 0;
     }
-    vertex = (float*)0xfe7a20;
+    vertex = (float*) d3d_PrecacheBuffer;
     for (i = 0; i < 3; ++i) {
-        vertex[0] = (float)i;
-        vertex[1] = (float)i;
+        vertex[0] = i;
+        vertex[1] = i;
         vertex[2] = 0.0f;
         vertex[3] = 1.0f;
         ((unsigned int*)vertex)[4] = 0xffffffff;
-        vertex[6] = (float)i;
-        vertex[7] = (float)i;
+        vertex[6] = i;
+        vertex[7] = i;
         vertex += 8;
     }
-    *(void**)0x633410 = m_alloc(0x10000, (char*)0x5f9674);
+    d3d_VertexBuffer = m_alloc(0x10000, (char*)0x5f9674);
     *(unsigned char*)0x633433 = 0;
     d3d_ChooseTextureFormats(bits, fourCC, secondaryBits);
     return 1;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char d3_UnitAxisVectors[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_665ea0;
@@ -28,7 +29,7 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	float delta[4];
 	float angle;
 	int saved;
-	char* ent;
+	BUILDING_RECORD* ent;
 	char* view;
 
 	saved = d3_CurrentContextIndex;
@@ -51,7 +52,7 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	if (ent == 0) {
 		goto fail;
 	}
-	view = *(char**) (ent + 0x61);
+	view = ent->f_61.p;
 	if (view == 0) {
 		goto fail;
 	}
@@ -62,10 +63,10 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
 		goto fail;
 	}
-	view = *(char**) (ent + 0x61);
+	view = ent->f_61.p;
 	d3_TransformPoint(view, view + 0x4c, from);
 
-	from[1] = from[1] + *(float*) (*(char**) (*(char**) (*(char**) (ent + 0x61) + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
+	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->f_61.p + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
 	from[1] = from[1] + g_665ea0;
 
 	d3_TransformPoint(*(char**) (eventRecord + 0xc8), *(char**) (eventRecord + 0xc8) + 0x4c, to);

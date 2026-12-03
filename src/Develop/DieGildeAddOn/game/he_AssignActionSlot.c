@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
@@ -58,7 +59,7 @@ typedef struct {
  * replaced by a4. */
 /* ADDRESS: GOLDTL 0x00529160 */
 /* ADDRESS: GOLDDE 0x00512370 */
-void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, int index, unsigned char* newShown)
+void __cdecl he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown)
 {
 	unsigned char* old;
 	ENTITY_RECORD_VIEW* slot;
@@ -77,35 +78,35 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, int i
 		return;
 	}
 	slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[index];
-	old = (unsigned char*) slot->ptr_17c;
+	old = slot->ptr_17c;
 	if (old == newShown) {
 		return;
 	}
 	if (activeRec == 0) {
-		activeRec = (unsigned char*) slot->ptr_16c;
+		activeRec = slot->ptr_16c;
 	}
 	if (sceneObj != 0) {
-		rec = (ACTION_CONTEXT_REC*) ((unsigned char*) g_entity_type_table + (unsigned int) *activeRec * 0x24d);
+		rec = (ACTION_CONTEXT_REC*) ((unsigned char*) g_entity_type_table + (unsigned int) activeRec->type.u8 * 0x24d);
 		if (*(short*) sceneObj != 0xfd) {
 			contextIdx = init_EnsureObjektSceneContext(sceneObj);
 		} else {
-			contextIdx = init_AllocateGebaeudeSceneSlot(activeRec);
+			contextIdx = init_AllocateGebaeudeSceneSlot((unsigned char *) activeRec);
 		}
 		cls = gm_GetSeason((int*) &gm_GameTime);
 		tick = (*(int*) &gm_GameTimeHour) & 0xffff;
 		if ((((float) (int) tick < g_696550[cls] && g_696540[cls] <= (float) (int) tick)
 		     || rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d)
-		    && contextIdx >= 0 && (owner = (ACTION_CONTEXT_REC*) slot->ptr_184) != 0
-		    && (char*) (d3_Universes + contextIdx * 0x3dc) != (char*) owner->field88) {
-			r = ch_CreateAction((char*) owner, 0x33, contextIdx, *(int*) (activeRec + 1), *(int*) (sceneObj + 2));
+		    && contextIdx >= 0 && (owner = slot->ptr_184) != 0
+		    && (d3_Universes + contextIdx * 0x3dc) != (char*) owner->field88) {
+			r = ch_CreateAction((char*) owner, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
 			strcpy(r + 0x70, "sv_ChangePlayerHE");
-			r = ch_CreateAction((char*) slot->ptr_184, 0x39, contextIdx);
+			r = ch_CreateAction(slot->ptr_184, 0x39, contextIdx);
 			strcpy(r + 0x70, "sv_ChangePlayerHE");
 			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 			if (obj != -1) {
 				o = evt_FindScriptById(obj);
 				if (o != 0) {
-					evt_RequestScriptExit((char*) o);
+					evt_RequestScriptExit(o);
 				}
 			}
 		}
@@ -122,11 +123,11 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, int i
 		case 20:
 		case 21:
 		case 140:
-			owner = (ACTION_CONTEXT_REC*) slot->ptr_184;
+			owner = slot->ptr_184;
 			if (owner != 0) {
 				obj = owner->object;
 				if (obj != -1) {
-					evt_RequestScriptExit((char*) evt_FindScriptById(obj));
+					evt_RequestScriptExit(evt_FindScriptById(obj));
 				}
 			}
 			if (*(int*) (old + 0x70) < 3) {
@@ -157,11 +158,11 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, int i
 			he_FreeAction((char*) old);
 			break;
 		}
-	} else if ((owner = (ACTION_CONTEXT_REC*) slot->ptr_184) != 0 && owner->object != -1) {
+	} else if ((owner = slot->ptr_184) != 0 && owner->object != -1) {
 		obj = owner->object;
 		o = evt_FindScriptById(obj);
 		if (o != 0 && (strstr((char*) o, s_6a2e70) != 0 || strstr((char*) o, s_6a2e68) != 0)) {
-			evt_RequestScriptExit((char*) o);
+			evt_RequestScriptExit(o);
 		}
 	}
 	if (newShown != 0) {

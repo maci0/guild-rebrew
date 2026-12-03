@@ -141,13 +141,13 @@ occupied:
 		found = -1;
 		if (ai_FeudTargetEntity == 0 ||
 			(ai_FindEntityInFavorRange(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found), found == -1)) {
-			if (ai_FindEntityInFavorRange(e, 6, f, 0, (float) (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
+			if (ai_FindEntityInFavorRange(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
 				return 0;
 			}
 		}
 	} else {
 		if (ai_SelectRankedCandidates(e, ncolors, colors, 0,
-			(float) (gm_RandomMod(0x40) & 0xffff), ids) == 0) {
+			(gm_RandomMod(0x40) & 0xffff), ids) == 0) {
 			return 0;
 		}
 	}

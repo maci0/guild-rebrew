@@ -2,6 +2,7 @@
 #include <string.h>
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char str_empty[];
 
 int __cdecl txt_LoadTextPointerTable(const char*);
 
@@ -24,7 +25,7 @@ int __cdecl txt_LoadTextDefinitionList(const char* path)
         memcpy((void*) 0xfe7d40, path, slash - path + 1);
         ((char*) 0xfe7d40)[slash - path + 1] = 0;
     } else {
-        *(char*) 0xfe7d40 = *(char*) 0x631090;
+        *(char*) 0xfe7d40 = str_empty[0];
     }
     stream = fopen(path, (char*) 0x5f831c);
     if (stream == 0) {

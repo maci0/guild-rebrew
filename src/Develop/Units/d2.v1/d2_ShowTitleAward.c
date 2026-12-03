@@ -4,6 +4,7 @@
 extern char gm_EntitySlotTable[];
 extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern int gm_GameTime;
 extern int d2_DialogButtonAction;
 extern int g_100f884;
 extern char g_7749e8;
@@ -19,11 +20,6 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CompareGameTime(void*, void*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5412d0: addresses read from its body (D18) */
-#define ADDR_7F4C00 0x79cca0
-#else
-#define ADDR_7F4C00 0x7f4c00
-#endif
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDE 0x005412d0 */
 void __cdecl d2_ShowTitleAward(char* o)
@@ -43,7 +39,7 @@ void __cdecl d2_ShowTitleAward(char* o)
 		return;
 	if (gm_InWorldHud == 0)
 		return;
-	if (gm_CompareGameTime(o + 0x52, (void*) ADDR_7F4C00) == 1)
+	if (gm_CompareGameTime(o + 0x52, &gm_GameTime) == 1)
 		return;
 	g = gm_LookupEntityRecordById(*(int*) (o + 0xbc));
 	state = *(int*) (o + 0x70);
@@ -91,51 +87,51 @@ void __cdecl d2_ShowTitleAward(char* o)
 	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
 	if (g == (char*) slot) {
 		kind = 0;
-		if (*(char*) (g + 0xd) == 9) {
+		if (g[0xd] == 9) {
 			code = 0x42a9;
-			if (*(char*) (g + 9) == 1)
+			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_02");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_02");
-		} else if (*(char*) (g + 0xd) == 8) {
+		} else if (g[0xd] == 8) {
 			code = 0x42a7;
-			if (*(char*) (g + 9) == 1)
+			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_01");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_01");
 		} else {
 			code = 0x42a5;
-			if (*(char*) (g + 9) == 1)
+			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_00");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_00");
 		}
-		if (*(char*) (g + 9) == 1)
+		if (g[9] == 1)
 			code += 1;
 		d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftLang", 0, 100);
 		d3snd_QueueSound(-7, 0, buf, 0, 100);
 		if (*(int*) (o + 0xc0) == 0x25) {
 			kind = 0x42ab;
-			if (*(char*) (g + 9) == 1)
+			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_00");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_00");
 		} else if (*(int*) (o + 0xc0) == 0x24) {
 			kind = 0x42af;
-			if (*(char*) (g + 9) == 1)
+			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_02");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_02");
 		} else if (*(int*) (o + 0xc0) == 0x23) {
 			kind = 0x42ad;
-			if (*(char*) (g + 9) == 1)
+			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_01");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_01");
 		}
 		d3snd_QueueSound(-7, 0, buf, 0, 100);
 		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
-		if (*(char*) (g + 9) == 0)
+		if (g[9] == 0)
 			end = 0x253;
 		else
 			end = *(int*) (o + 0xc0) + 0x27b;
@@ -149,7 +145,7 @@ void __cdecl d2_ShowTitleAward(char* o)
 			kind = 0x42b0;
 		else if (st == 0x23)
 			kind = 0x42ae;
-		if (*(char*) (g + 9) == 0)
+		if (g[9] == 0)
 			end = 0x253;
 		else
 			end = st + 0x27b;

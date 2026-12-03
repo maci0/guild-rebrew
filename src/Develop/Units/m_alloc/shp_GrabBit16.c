@@ -41,8 +41,8 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 
 	x0 = 0;
 	y0 = 0;
-	y1 = (unsigned short) height;
-	x1 = (unsigned short) width;
+	y1 = height;
+	x1 = width;
 	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	i = 0;
 	if (height > 0) {
@@ -54,16 +54,16 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 				do {
 					if (*q != 0) {
 						if (j > x0) {
-							x0 = (unsigned short) j;
+							x0 = j;
 						}
 						if (j < x1) {
-							x1 = (unsigned short) j;
+							x1 = j;
 						}
 						if (i > y0) {
-							y0 = (unsigned short) i;
+							y0 = i;
 						}
 						if (i < y1) {
-							y1 = (unsigned short) i;
+							y1 = i;
 						}
 					}
 					j++;
@@ -81,16 +81,16 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 				do {
 					if (*q != 0) {
 						if (j > x0) {
-							x0 = (unsigned short) j;
+							x0 = j;
 						}
 						if (j < x1) {
-							x1 = (unsigned short) j;
+							x1 = j;
 						}
 						if (i > y0) {
-							y0 = (unsigned short) i;
+							y0 = i;
 						}
 						if (i < y1) {
-							y1 = (unsigned short) i;
+							y1 = i;
 						}
 					}
 					j++;
@@ -154,7 +154,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 #endif
 	}
 	*(unsigned int*) (shapeBuf + 0x2a) = 0;
-	*(char*) (shapeBuf + 0xd) = flags;
+	shapeBuf[0xd] = flags;
 	*(unsigned int*) (shapeBuf + 0x26) = 0xffffffff;
 	result = (unsigned int*) m_alloc(*(unsigned int*) shapeBuf, (char*) SHP_TAG_OUT_ADDR);
 	totalBytes = *(unsigned int*) shapeBuf;

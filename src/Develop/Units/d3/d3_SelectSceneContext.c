@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
+extern char d3_Universes[];
 void __cdecl m_FreeTracked(void*);
 void __cdecl d3_InitSceneContext(char*);
 void __cdecl d3_SetNodePosition(char*, float*);
@@ -37,7 +38,7 @@ char __cdecl d3_SelectSceneContext(int index, char force)
             I32(0xfb9900) = 0;
             I32(0xfb9904) = 0;
         }
-        old = (char*)0xfd7ba0 + I32(0x633444) * 0x3e0;
+        old = d3_Universes + I32(0x633444) * 0x3e0;
         I32(old + 0x80) = I32(0xfc52f0);
         I32(old + 0x84) = I32(0xfc28f4);
         if (I32(old + 0x80) == 0xfc2700 && I32(old + 0x84) == 0xfc2700) {
@@ -111,7 +112,7 @@ char __cdecl d3_SelectSceneContext(int index, char force)
             memcpy(old + 0x8c, camera + 0x4c, 12);
             memcpy(old + 0x98, camera + 0x84, 12);
         }
-        next = (char*)0xfd7ba0 + index * 0x3e0;
+        next = d3_Universes + index * 0x3e0;
         if (I32(next + 0x80) == 0) {
             d3_InitSceneContext(next);
         }

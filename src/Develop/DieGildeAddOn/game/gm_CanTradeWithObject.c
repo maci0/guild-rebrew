@@ -2,31 +2,33 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 void __cdecl d3_TransformPoint(int, int, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 
 /* ADDRESS: GOLDDE 0x0059c820 */
-int __cdecl gm_CanTradeWithObject(char* building, char* target)
+int __cdecl gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 {
 	char* s;
 	int id;
 	char* owner;
-	char* next;
+	OBJECT_INSTANCE* next;
 	int last;
 	float pos[4];
 
-	s = *(char**) (target + 0x3b);
+	s = target->f_3b;
 	if (s == 0) {
 		return 0;
 	}
-	if (*(int*) (building + 0x61) != 0) {
-		d3_TransformPoint(*(int*) (building + 0x61), *(int*) (building + 0x61) + 0x4c, pos);
+	if (building->f_61.s32 != 0) {
+		d3_TransformPoint(building->f_61.s32, building->f_61.s32 + 0x4c, pos);
 		if (CompareVector3WithinTolerance((float*) (*(char**) (s + 0x34) + 0x4c), pos, 1350.0f) != 0 && *(int*) (s + 0x128) == 0) {
 			return 1;
 		}
 	}
-	id = *(int*) (target + 6);
+	id = target->f_6.s32;
 	while (id != -1) {
 		if (gm_ResolveEntityById((void**) (&owner), (void**) (&next), (void**) (&last), id) == 0) {
 			return 0;
@@ -35,7 +37,7 @@ int __cdecl gm_CanTradeWithObject(char* building, char* target)
 			return owner == building;
 		}
 		if (next != 0) {
-			id = *(int*) (next + 6);
+			id = next->f_6.s32;
 		}
 		if (last != 0) {
 			return 0;

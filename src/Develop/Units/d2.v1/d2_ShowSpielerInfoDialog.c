@@ -97,7 +97,7 @@ void __cdecl d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	char *r;
 	unsigned short* person;
 
-	person = (unsigned short*)raw_person;
+	person = raw_person;
 	r1 = -1;
 	r5 = -1;
 	r3 = -1;
@@ -287,9 +287,9 @@ void __cdecl d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 		d2_SetForm(h, 4);
 		r5 = d2_GetWindowListItem(h, 4, io_AppendText((char*) (0x1f50), *person));
 	} else {
-		if ((*((char *)gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 9) == 0 &&
+		if ((*(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 9) == 0 &&
 		     *(int *)((char *)person + 0x60) == *(int *)(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 4)) ||
-		    (*((char *)gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 9) == 1 &&
+		    (*(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 9) == 1 &&
 		     *(int *)((char *)person + 0x64) == *(int *)(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot + 4))) {
 			if (!(*((char *)person + 0x164) != 0)) {
 				if (he_StartHandlungSearch(2, 2, *person, 0, 0x5e) == 0) {

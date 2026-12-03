@@ -28,7 +28,7 @@ float __cdecl ahm_CalcResearchStep(char* actor, unsigned int* recipe, int* maxDu
 	if (requested <= 0) {
 		return 0.0f;
 	}
-	adjusted = (int) ((float) ahm_CalcResearchDuration(actor, (char*) recipe) * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
+	adjusted = ((float) ahm_CalcResearchDuration(actor, (char*) recipe) * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
 	if (adjusted <= 0) {
 		return 0.0f;
 	}

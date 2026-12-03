@@ -107,7 +107,7 @@ void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, 
 		}
 		cur = 0;
 		if (((*(unsigned int*) 0x5eed78) & mask) != 0 || ((*(unsigned int*) 0x5eed7c) & bit) != 0) {
-			score = gm_CalculateGebaeudeValue((int) p, (int) (char) p[0x5c]);
+			score = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
 			if (score > best) {
 				if (prev != 0) {
 					list[count++] = prev;
@@ -131,7 +131,7 @@ void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, 
 			pkt.xc = -1;
 			pkt.x36 = 2;
 			pkt.x58 = *(int*) (cur + 1);
-			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (int) (char) cur[0x5c]);
+			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
 			cm_SendCopyEntityData(&pkt);
 			q = (char*) 0x770b84;
 			do {
@@ -172,7 +172,7 @@ void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, 
 		ui_f0c = -1;
 		ui_f30 = 0;
 		ui_f30 = 0;
-		ui_pos = (unsigned char) i;
+		ui_pos = i;
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
 		cm_AppendPacketFieldDelta(1, 1, ((int) entity - *(int*) 0xa68d2c) + 8, (char*) &ui_pos);
 		cm_AppendPacketFieldDelta(2, 1, ((int) entity - *(int*) 0xa68d2c) + 10, (char*) &ui_f08);
@@ -197,7 +197,7 @@ void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, 
 		cm_RequestChangeAttribute();
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x7c, -*(float*) (entity + 0x3e));
 		h = gm_RandomQuadratic();
-		cm_RequestChangeFloat(*(int*) (entity + 2), 0x14, (float) h * 7.0f + 30.0f - *(float*) (entity + 10));
+		cm_RequestChangeFloat(*(int*) (entity + 2), 0x14, h * 7.0f + 30.0f - *(float*) (entity + 10));
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x1c, 1000.0f - *(float*) (entity + 0xe));
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x18, 1000.0f - *(float*) (entity + 0xc));
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x20, 12.0f - *(float*) (entity + 0x10));

@@ -45,7 +45,7 @@ int __cdecl gm_HandleMsg11GrantBonus(int* request)
 	if (gm_ResolveEntityById((void**) &y, 0, 0, x) == 0)
 		return 0x400;
 	d = (double) (gm_RandomMod(3) & 0xffff) + 1.0;
-	r = (int) ((double) gm_CalcPersonWealth(*(unsigned short*) h) * d * 0.01);
+	r = ((double) gm_CalcPersonWealth(*(unsigned short*) h) * d * 0.01);
 	w = *(unsigned short*) ((char*) request + 4);
 	io_FormatTextBuffer(buf, w + 0x12e7, y, r);
 	cm_RequestTransferCurrencyNoKill(-1, *request, gm_ActiveTownIndex, r);

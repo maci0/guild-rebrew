@@ -14,6 +14,7 @@ extern int msx_SetTrackVolume(int handle, int value);
 extern int msx_StartAmbientTrack(char *name, int value);
 extern void msx_StopAmbientTrack(int handle);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern int gm_GameTime;
 extern char *d3_CurrentFloor;
 extern unsigned char d3snd_AmbientEnabled;
 extern volatile int gm_GameTicks;
@@ -69,7 +70,6 @@ extern char s_68a124[];
 #define AMBIENT_681874 0x62bec4
 #define AMBIENT_68187C 0x62becc
 #define AMBIENT_681880 0x62bed0
-#define AMBIENT_TIME 0x79cca0
 #else
 #define AMBIENT_68184C 0x68184c
 #define AMBIENT_681850 0x681850
@@ -82,7 +82,6 @@ extern char s_68a124[];
 #define AMBIENT_681874 0x681874
 #define AMBIENT_68187C 0x68187c
 #define AMBIENT_681880 0x681880
-#define AMBIENT_TIME 0x7f4c00
 #endif
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
@@ -103,8 +102,8 @@ int __cdecl gm_UpdateAmbientAudio(void)
 		metric = 0;
 		tickOrOffset = (gm_GameTicks + gm_GameTicks * 2) * 4
 		    + gm_GameTicks;
-		if (g_772d4c != gm_GetSeason((int *) AMBIENT_TIME)) {
-			g_772d4c = gm_GetSeason((int *) AMBIENT_TIME);
+		if (g_772d4c != gm_GetSeason(&gm_GameTime)) {
+			g_772d4c = gm_GetSeason(&gm_GameTime);
 			if (g_772d48 != 0) {
 				sb_StopVoice(g_772d48, 0);
 				*(int *) ((char *) g_772d48 + 0x18) = 0;
@@ -132,14 +131,14 @@ int __cdecl gm_UpdateAmbientAudio(void)
 					sb_PlayVoice(0, s_68a124,
 					    rand() % *(int *) (g_772d4c * 100 + 0x681828) + 1,
 					    0x3f,
-					    (int) ((float) (*(float *) (offset + 0x681824)) * 127.0f),
+					    ((*(float *) (offset + 0x681824)) * 127.0f),
 					    0, 0);
 				}
 				if (rand() % 10 > 6) {
 					sb_PlayVoice(0, s_68a124,
 					    rand() % *(int *) (g_772d4c * 100 + 0x681828) + 1,
 					    0x3f,
-					    (int) (*(float *) (g_772d4c * 100 + 0x681824) * 127.0f),
+					    (*(float *) (g_772d4c * 100 + 0x681824) * 127.0f),
 					    0, 0);
 				}
 			}
@@ -192,7 +191,7 @@ int __cdecl gm_UpdateAmbientAudio(void)
 				g_772d48 = sb_PlayVoice(0, s_68a0c4,
 				    rand() % *(int *) (g_772d4c * 100 + 0x68183c) + 2,
 				    0x3f,
-				    (int) (f * *(float *) (g_772d4c * 100 + 0x681838)
+				    (f * *(float *) (g_772d4c * 100 + 0x681838)
 					* 127.0f),
 				    0, 0);
 				sprintf(&g_772b10, s_68a09c, g_772d48);
@@ -227,7 +226,7 @@ join:
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (offset + 0x681820)) {
 				sb_PlayVoice(0, s_689ee0, 1, 0x3f,
-				    (int) (f * *(float *) (offset + AMBIENT_681874) * 127.0f),
+				    (f * *(float *) (offset + AMBIENT_681874) * 127.0f),
 				    0, 0);
 			}
 		}
@@ -242,7 +241,7 @@ join:
 					p = s_689ec8;
 				}
 				sb_PlayVoice(0, p, 1, 0x3f,
-				    (int) (f * *(float *) (g_772d4c * 100 + AMBIENT_681860)
+				    (f * *(float *) (g_772d4c * 100 + AMBIENT_681860)
 					* 127.0f), 0, 0);
 			}
 		}
@@ -256,7 +255,7 @@ join:
 				sb_PlayVoice(0, s_689ebc,
 				    rand() % *(int *) (g_772d4c * 100 + AMBIENT_681850) + 1,
 				    0x3f,
-				    (int) (f * *(float *) (offset + AMBIENT_68184C)
+				    (f * *(float *) (offset + AMBIENT_68184C)
 					* 127.0f), 0, 0);
 			}
 		}
@@ -273,8 +272,8 @@ join:
 	else {
 		metric = (gm_GameTicks + gm_GameTicks * 2) * 4
 		    + gm_GameTicks;
-		if (g_772d4c != gm_GetSeason((int *) AMBIENT_TIME)) {
-			g_772d4c = gm_GetSeason((int *) AMBIENT_TIME);
+		if (g_772d4c != gm_GetSeason(&gm_GameTime)) {
+			g_772d4c = gm_GetSeason(&gm_GameTime);
 		}
 		if (g_772d44 != 0) {
 			sprintf(&g_772b10, s_689e68, g_772d44);
@@ -305,7 +304,7 @@ join:
 			}
 			i = ch_CountCharacters(d3_CurrentContextIndex, 0) * 9;
 			fv = flt_64 < (float) i ? flt_64 : (float) i;
-			return msx_SetTrackVolume(g_772d50, (int) fv);
+			return msx_SetTrackVolume(g_772d50, fv);
 		}
 		if (c != 0x12 && c != 0x14 && c != 8 && c != 0x15 && c != 0x0e) {
 			if (c != 7 || sv_SelectedBuilding == 0 || *sv_SelectedBuilding != 0xf7) {
@@ -318,7 +317,7 @@ join:
 				g_772d50 = i;
 				return i;
 			}
-			return msx_SetTrackVolume(g_772d50, (int) fv);
+			return msx_SetTrackVolume(g_772d50, fv);
 		}
 		i = ch_CountCharacters(d3_CurrentContextIndex, 0) * 6;
 		fv = flt_64 < (float) i ? flt_64 : (float) i;
@@ -326,7 +325,7 @@ join:
 			if (*(int *) ((char *) d2_VisitedBuilding + 0x95) == -1) {
 				return 0;
 			}
-			i = msx_StartAmbientTrack(s_689dc0, (int) fv);
+			i = msx_StartAmbientTrack(s_689dc0, fv);
 			g_772d50 = i;
 			return i;
 		}
@@ -335,7 +334,7 @@ join:
 			g_772d50 = 0;
 			return 0;
 		}
-		return msx_SetTrackVolume(g_772d50, (int) fv);
+		return msx_SetTrackVolume(g_772d50, fv);
 	}
 label:
 	if (g_772d50 == 0) {

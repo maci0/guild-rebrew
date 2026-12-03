@@ -18,9 +18,9 @@ void __cdecl d2_DestroyHudForm(void)
 /* ADDRESS: GOLDDE 0x004bd340 */
 void __cdecl d2_DestroyHudForm(void)
 {
-	if (*(int*) &g_68b7a0 != -1) {
-		d2_DestroyForm(*(int*) &g_68b7a0);
-		*(int*) &g_68b7a0 = -1;
+	if (*&g_68b7a0 != -1) {
+		d2_DestroyForm(*&g_68b7a0);
+		*&g_68b7a0 = -1;
 	}
 }
 #endif

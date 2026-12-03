@@ -15,5 +15,5 @@ void __cdecl sb_SetVoiceLoopCount(int* p, int value)
 		return;
 	}
 	*(int*) ((char*) p + 0xc) = value;
-	msx_SetSampleLoopCount(*(int*) p, value);
+	msx_SetSampleLoopCount(*p, value);
 }

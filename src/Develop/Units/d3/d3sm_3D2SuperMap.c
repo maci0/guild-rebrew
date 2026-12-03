@@ -17,8 +17,8 @@ char __cdecl d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float
 	if (tex == 0) {
 		return 0;
 	}
-	x = (int) ((pt[0] - tex[0]) / tex[4]);
-	y = (int) ((pt[2] - tex[2]) / tex[6]);
+	x = ((pt[0] - tex[0]) / tex[4]);
+	y = ((pt[2] - tex[2]) / tex[6]);
 	if (x < 0 || x >= *(int*) (tex + 8) || y < 0 || y >= *(int*) (tex + 8) || outx == 0 || outy == 0) {
 		return 0;
 	}

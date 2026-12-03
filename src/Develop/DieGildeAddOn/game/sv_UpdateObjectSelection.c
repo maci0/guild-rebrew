@@ -194,8 +194,8 @@ L6d3:
 		cell = 0;
 		dimension = map->n;
 		for (;;) {
-			ix = (int) (u.offs[k][0] * (50.0 / map->sx) + b);
-			iy = (int) (u.offs[k][1] * (50.0 / map->sz) + a);
+			ix = (u.offs[k][0] * (50.0 / map->sx) + b);
+			iy = (u.offs[k][1] * (50.0 / map->sz) + a);
 			if (ix < dimension && iy < dimension) {
 				cell = ((SELECTION_MAP_CELL*) map->cells)[dimension * iy + ix].id;
 			}
@@ -217,7 +217,7 @@ L6d3:
 		f = s->owner;
 		w = *(int*) (f + 0x28);
 		if (w != -1) {
-			f = (char*) evt_FindScriptById(w);
+			f = evt_FindScriptById(w);
 			if (f != 0) {
 				evt_RequestScriptExit(f);
 			}

@@ -27,22 +27,19 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 		e = *(unsigned char**) (obj + 0xdc);
 		mask = ((unsigned char*) &color)[3];
 		if (e != 0 && e[0x5c] > 0) {
-			n = (unsigned char) e[0x5c];
+			n = e[0x5c];
 		}
 		p = *(char**) (obj + 0x28);
 		for (i = 0; i < *(int*) (obj + 0xd8); i++, p += 0x54) {
 			if ((*(unsigned char*) (p + 0x51) & 1) == 0) {
 				r = rand();
-				*(unsigned char*) (p + 0x4e) = (unsigned char)
-				    ((r & mask) + ((unsigned char*) &color)[2]);
+				*(unsigned char*) (p + 0x4e) = ((r & mask) + ((unsigned char*) &color)[2]);
 				r = rand();
-				*(unsigned char*) (p + 0x4d) = (unsigned char)
-				    ((r & mask) + ((unsigned char*) &color)[1]);
+				*(unsigned char*) (p + 0x4d) = ((r & mask) + ((unsigned char*) &color)[1]);
 				r = rand();
-				*(unsigned char*) (p + 0x4c) = (unsigned char)
-				    ((r & mask) + ((unsigned char*) &color)[0]);
+				*(unsigned char*) (p + 0x4c) = ((r & mask) + ((unsigned char*) &color)[0]);
 				*(unsigned char*) (p + 0x50) =
-				    (unsigned char) (i % n);
+				    (i % n);
 				r = rand();
 				*(float*) (p + 0x38) = (float) (((float) r
 				    * 3.0518509e-05f) * 4.0) - 2.0f;
@@ -64,8 +61,7 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 				*(float*) (p + 8) = ((float) r * 3.0518509e-05f)
 				    * (*(float*) (obj + 0x10) * 2.0f)
 				    - *(float*) (obj + 0x10);
-				len = (float) sqrt((double)
-				    (*(float*) p * *(float*) p
+				len = sqrt((*(float*) p * *(float*) p
 				    + *(float*) (p + 8) * *(float*) (p + 8)));
 				if (len > *(float*) (obj + 0x10)
 				    || len < *(float*) (obj + 0x10) * 0.4) {
@@ -82,7 +78,7 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 				}
 				r = rand();
 				*(float*) (p + 0x10) =
-				    (float) ((r & 0x3f) + 0xc0);
+				    ((r & 0x3f) + 0xc0);
 				r = rand();
 				{
 					unsigned char fb;
@@ -96,7 +92,7 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 					    - *(float*) obj
 					    + *(float*) (obj + 0xe4);
 					*(int*) (p + 0x30) = nnow;
-					*(unsigned char*) (p + 0x51) = (unsigned char) (fb | 1);
+					*(unsigned char*) (p + 0x51) = (fb | 1);
 					*(float*) (p + 0x48) = fv;
 				}
 			}
@@ -121,7 +117,7 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 				    * -0.34f;
 				*(float*) (p + 8) = *(float*) (p + 8)
 				    - *(float*) (p + 8) * 0.31f;
-				len = (float) fabs((double) *(float*) (p + 4));
+				len = fabs(*(float*) (p + 4));
 				if (len < 0.2) {
 					*(float*) p = 0.0f;
 					*(float*) (p + 4) = 0.0f;
@@ -137,7 +133,7 @@ int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
 			*(float*) (p + 0x10) = *(float*) (p + 0x10) - f;
 			if (*(float*) (p + 0x10) > 0.0) {
 				*(unsigned char*) (p + 0x4f) =
-				    (unsigned char) (int)
+				    (int)
 				    *(float*) (p + 0x10);
 			} else {
 				*(unsigned char*) (p + 0x51) &=

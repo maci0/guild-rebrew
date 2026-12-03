@@ -90,7 +90,7 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 	for (i = 0; i < 4; i++) {
 		if (gm_TownTable[i * 0x2f4] != 0) {
 			list1[i].id = *(unsigned short*) (gm_TownTable + i * 0x2f4 + 0x54);
-			*(unsigned char*)&list1[i].idx = (unsigned char)i;
+			*(unsigned char*)&list1[i].idx = i;
 		}
 	}
 	h = d2_LoadForm(0, 0, g_6aac84);
@@ -143,7 +143,7 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 				cur = he_fn_Handlung();
 		}
 		d2_SetForm(h, 2);
-		io_AppendText((char*) (0x6811b0));
+		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x1902), *(int*) (obj + 0x69));
 		if (cur == 0)
 			io_AppendText((char*) (0x1903));

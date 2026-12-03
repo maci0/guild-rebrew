@@ -1,6 +1,7 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl cut_FindCutsceneById(int id);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
-void* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
 /* Releases the record behind the command's 0x10 field: clears the back-pointer
  * 0x20c of every entity named in the 0x34 count table, then tears the record
@@ -11,10 +12,10 @@ int __cdecl cut_RemoveCutsceneCommand(int* cmd, unsigned char* result)
 {
 	unsigned char* rec;
 	int h;
-	void* p;
+	ENTITY_SLOT* p;
 	int i;
 
-	rec = (unsigned char*) cut_FindCutsceneById(*(int*) ((char*) cmd + 0x10));
+	rec = cut_FindCutsceneById(*(int*) ((char*) cmd + 0x10));
 	if (rec == 0) {
 		return 1;
 	}
@@ -22,8 +23,8 @@ int __cdecl cut_RemoveCutsceneCommand(int* cmd, unsigned char* result)
 		h = *(int*) (rec + 0x34 + i * 4);
 		if (h != -1) {
 			p = gm_LookupEntityRecordById(h);
-			if (p != 0 && *(int*) ((char*) p + 0x20c) == *(int*) rec) {
-				*(int*) ((char*) p + 0x20c) = -1;
+			if (p != 0 && p->cutscene_id == *(int*) rec) {
+				p->cutscene_id = -1;
 			}
 		}
 	}

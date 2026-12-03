@@ -139,7 +139,7 @@ int __cdecl d3_StartCameraFlight(int duration, int count, ...)
 		va_end(ap);
 	}
 	quot = duration / n;
-	camera = (float*) d3_ActiveCamera;
+	camera = d3_ActiveCamera;
 	{
 		Ent4cf450* ents;
 		int e;

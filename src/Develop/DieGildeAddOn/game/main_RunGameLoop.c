@@ -408,9 +408,9 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		d2_InitDefaultBookmarks();
 	}
 	gm_ApplyGameSettings();
-	d3_SetViewport((float) (g_6a376c - g_6a3764),
-	    (float) (g_6a3770 - g_6a3768), (float) g_6a3764,
-	    (float) g_6a3768, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
+	d3_SetViewport((g_6a376c - g_6a3764),
+	    (g_6a3770 - g_6a3768), g_6a3764,
+	    g_6a3768, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
 	    g_1040494, d2_ScreenHeight);
 	if (gm_ClientModeFlags & 2) {
 		gm_UpdateWeatherAndSky(gm_GameTime, 0);
@@ -529,7 +529,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			ls_SaveSlotIndex = 0;
 			if (!(gm_ClientModeFlags & 4)) {
 				sprintf(name, g_6a44c8, g_6a3448);
-				fp = (void*) _wfopen(name, g_6750e8);
+				fp = _wfopen(name, g_6750e8);
 				if (fp != 0) {
 					sprintf(path, g_6a44a8, g_6a3448);
 					fseek(fp, 0, 2);
@@ -636,7 +636,7 @@ l_gate:
 						c++;
 					}
 				}
-				msg[0x30] = (unsigned char) c;
+				msg[0x30] = c;
 				*(int*) (msg + 0x18) = *(int*) 0x7f4c00;
 				*(int*) (msg + 0x1c) = *(int*) 0x7f4c04;
 				*(int*) (msg + 0x20) = *(int*) 0x7f4c08;

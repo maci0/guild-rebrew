@@ -4,24 +4,25 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 void __cdecl ch_ExecPlayAnimation(void);
 
 /* ADDRESS: GOLDDE 0x00405550 */
 char* __cdecl ch_NewAnimationAction(int a1, char* s, int a3, float a4)
 {
-	char* e;
+	CH_ACTION_RECORD* e;
 
-	e = ch_NewAction(a1);
+	e = (CH_ACTION_RECORD*) ch_NewAction(a1);
 	if (e == 0) {
-		return e;
+		return (char *) e;
 	}
-	*(int*) (e + 0x30) = a3;
-	*(void**) e = (void*) ch_ExecPlayAnimation;
-	e[9] = 0x2e;
-	*(float*) (e + 0x178) = 1.0f;
-	*(int*) (e + 0x28) = 0;
-	e[0x10] = 0;
-	strcpy(e + 0xf0, s);
-	*(float*) (e + 0x178) = a4;
-	return e;
+	e->parameter = a3;
+	e->ausfuehren.vp = (void*) ch_ExecPlayAnimation;
+	e->art.c = 0x2e;
+	e->unbekannt_178 = 1.0f;
+	e->naechste.s32 = 0;
+	e->merkmale.c = 0;
+	strcpy(((char *) e) + 0xf0, s);
+	e->unbekannt_178 = a4;
+	return (char *) e;
 }

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -27,13 +28,13 @@ void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
 void __cdecl he_StartAction0x2e(char* entity)
 {
 	char buf[0x200];
-	char* firstEntity;
-	char* secondEntity;
+	ENTITY_SLOT* firstEntity;
+	ENTITY_SLOT* secondEntity;
 	char* p;
 	int v4;
 
-	firstEntity = gm_LookupEntityRecordById(*(int*) (entity + 0xac));
-	secondEntity = gm_LookupEntityRecordById(*(int*) (entity + 0xb0));
+	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (entity + 0xac));
+	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (entity + 0xb0));
 	*(int*) (entity + 0x84) = -1;
 	if ((entity[0x78] & 2) == 0) {
 		return;
@@ -45,18 +46,18 @@ void __cdecl he_StartAction0x2e(char* entity)
 	*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 	gm_AddTime((SIM_CLOCK*) (entity + 0x52), 0x30, 0, 0);
 	cm_SendSetHE(0, (unsigned char*) entity);
-	cm_RequestCopyEntityData(*(int*) (secondEntity + 4), *(int*) (firstEntity + 4), -0x14, 1);
-	if (firstEntity[2] == 6 || firstEntity[2] == 7) {
-		io_FormatTextBuffer(buf, 0x175a, *(unsigned short*) secondEntity, *(unsigned short*) secondEntity);
-		he_PostEntityMessage(*(int*) (firstEntity + 4), -1, buf, 0, 0x5fb, (char*) &str_empty);
+	cm_RequestCopyEntityData(secondEntity->entity_id.s32, firstEntity->entity_id.s32, -0x14, 1);
+	if (firstEntity->entity_state.c == 6 || firstEntity->entity_state.c == 7) {
+		io_FormatTextBuffer(buf, 0x175a, secondEntity->entity_index.u16, secondEntity->entity_index.u16);
+		he_PostEntityMessage(firstEntity->entity_id.s32, -1, buf, 0, 0x5fb, (char*) &str_empty);
 	}
 	v4 = -1;
-	p = *(char**) (secondEntity + 0x170);
+	p = secondEntity->current_building.p;
 	if (p != 0) {
 		v4 = *(int*) (p + 1);
 	}
 	else {
-		p = *(char**) (firstEntity + 0x170);
+		p = firstEntity->current_building.p;
 		if (p != 0) {
 			v4 = *(int*) (p + 1);
 		}

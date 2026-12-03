@@ -31,7 +31,7 @@ void __cdecl gm_EquipDuelist(char* obj, unsigned char mode)
 		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
 		v = 0xa8;
 		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
 		*(int*) (obj + 0x80 + i * 4) = *(int*) (g_773db4[i] + 4);
@@ -40,7 +40,7 @@ void __cdecl gm_EquipDuelist(char* obj, unsigned char mode)
 		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
 		v = 0xa8;
 		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 	}
 	else if (mode == 2 || mode == 3) {
@@ -51,7 +51,7 @@ void __cdecl gm_EquipDuelist(char* obj, unsigned char mode)
 		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
 		v = 0xd2;
 		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
 		*(int*) (obj + 0x80 + i * 4) = *(int*) (g_773db4[i] + 4);
@@ -60,7 +60,7 @@ void __cdecl gm_EquipDuelist(char* obj, unsigned char mode)
 		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
 		v = 0xd2;
 		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (unsigned short) (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 	}
 }

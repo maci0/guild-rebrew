@@ -60,7 +60,7 @@ char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
     for (i = 0; i < 0x10; i++) {
         if (world->listA[i] != -1) {
             rec = (char*) gm_LookupEntityRecordIn32SlotTable(world->listA[i]);
-            if (*(char*) (rec + 8) != 0 && *(char*) (rec + 8) != 4 &&
+            if (rec[8] != 0 && rec[8] != 4 &&
                 *(int*) (*(int*) (*(int*) (rec + 0x184) + 0x34) + 0x218) != 1) {
                 countA++;
             }
@@ -71,7 +71,7 @@ char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
     for (i = 0; i < 0x10; i++) {
         if (world->listB[i] != -1) {
             rec = (char*) gm_LookupEntityRecordIn32SlotTable(world->listB[i]);
-            if (*(char*) (rec + 8) != 0 && *(char*) (rec + 8) != 4 &&
+            if (rec[8] != 0 && rec[8] != 4 &&
                 *(int*) (*(int*) (*(int*) (rec + 0x184) + 0x34) + 0x218) != 1) {
                 nB++;
             }
@@ -118,7 +118,7 @@ char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
                 p++;
             } while (i < n);
         }
-        src = (CUTSCENE_ENTITY_SLOT*) gm_FindOrCreateEntitySlot(cut_ParticipantSlots + i * 0x35c,
+        src = gm_FindOrCreateEntitySlot(cut_ParticipantSlots + i * 0x35c,
                                                 result);
         slot = *src;
         slot.id = *(int*) (result + 4);

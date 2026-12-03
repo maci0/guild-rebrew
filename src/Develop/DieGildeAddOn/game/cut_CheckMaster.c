@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-char* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl sprintf(char*, char*, ...);
 int __cdecl cm_RequestSetCutsceneMaster(int*, char*);
 int __cdecl cm_GetCommandStatus(int);
@@ -12,7 +13,7 @@ int __cdecl cut_CheckMaster(int* event)
 {
 	int flag;
 	char buf[0x80];
-	char* e;
+	ENTITY_SLOT* e;
 	int i;
 	int r;
 
@@ -25,13 +26,13 @@ int __cdecl cut_CheckMaster(int* event)
 				break;
 			if (event[i + 13] != -1) {
 				e = gm_LookupEntityRecordById(event[i + 13]);
-				if (e != 0 && (e[2] == 6 || e[2] == 7))
+				if (e != 0 && (e->entity_state.c == 6 || e->entity_state.c == 7))
 					flag = 0;
 			}
 		}
-		if (e != 0 && *(int*) (e + 4) != event[3]) {
-			sprintf(buf, "cut_CheckMaster(): new master for id %i => %i", event[0], *(int*) (e + 4));
-			r = cm_RequestSetCutsceneMaster(event, e);
+		if (e != 0 && e->entity_id.s32 != event[3]) {
+			sprintf(buf, "cut_CheckMaster(): new master for id %i => %i", event[0], e->entity_id.s32);
+			r = cm_RequestSetCutsceneMaster(event, (char *) e);
 			while (cm_GetCommandStatus(r) == 0)
 				cm_StepCommandQueue();
 			return 0;

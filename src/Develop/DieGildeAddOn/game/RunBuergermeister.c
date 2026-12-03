@@ -32,15 +32,15 @@ int __cdecl RunBuergermeister(char* objekt, char* ziel, char* aktion)
         *(short*) (paket + 0x34) = gm_GameTimeTailWord;
         *(int*) (paket + 0x58) = *(int*) (aktion + 4);
         cm_SendLogAction("upgr_arbeiter_unterk");
-        cm_RequestMoveCredits(-1, *(int*) (spieler + 2), (char) gm_ActiveTownIndex,
-            (int) (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
+        cm_RequestMoveCredits(-1, *(int*) (spieler + 2), gm_ActiveTownIndex,
+            (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
         cm_SendCopyEntityData(paket);
         cm_SendTraceEnd("upgr_arbeiter_unterk");
         return 0x2e;
     } else {
         cm_SendLogAction("bau_arbeiter_unterk");
         if (amt_ExecGebaeudeBauen(gm_CityEntity, ziel, aktion)) {
-            cm_RequestMoveCredits(-1, *(int*) (spieler + 2), (char) gm_ActiveTownIndex,
+            cm_RequestMoveCredits(-1, *(int*) (spieler + 2), gm_ActiveTownIndex,
                 gm_GetTypeProductValue(*(int*) (ziel + 4)));
             cm_SendTraceEnd("bau_arbeiter_unterk");
             return 0x2e;

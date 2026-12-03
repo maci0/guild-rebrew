@@ -118,7 +118,7 @@ void __cdecl he_UpdateFest(Order* o)
 	if (pl != 0) {
 		g = gm_QueryEntities(pl->home, 1, 0, 0x17);
 		if (g == 0) {
-			o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+			o->stamp = (*&gm_GameTime);
 			cm_SendSetHE(-1, o);
 			return;
 		}
@@ -174,7 +174,7 @@ void __cdecl he_UpdateFest(Order* o)
 				}
 			}
 		}
-		party.count = (unsigned char) n;
+		party.count = n;
 		if (gm_ResolveDinnerParty(&party, 1) == 0 && (party.ent->type == 6 || party.ent->type == 7)) {
 			io_FormatTextBuffer(msg, 0x1787, party.text);
 			for (i = 0; i < party.count; i++) {
@@ -184,11 +184,11 @@ void __cdecl he_UpdateFest(Order* o)
 			}
 			he_PostEntityMessage(party.ent->id, -1, msg, 0x20, 0x5fd, str_empty);
 		}
-		o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+		o->stamp = (*&gm_GameTime);
 		cm_SendSetHE(-1, o);
 		return;
 	case 1:
-		o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+		o->stamp = (*&gm_GameTime);
 		cm_SendSetHE(-1, o);
 		return;
 	}

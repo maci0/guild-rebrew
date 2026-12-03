@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct F8 {
 	int mask;
 	int b;
@@ -13,7 +14,7 @@ int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, i
 
 /* ADDRESS: GOLDTL 0x0048f710 */
 /* ADDRESS: GOLDDE 0x0047e5e0 */
-int __cdecl ai_PlanGraveyardAction0x90(char* actor, char* building, char* req, char* out)
+int __cdecl ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req, char* out)
 {
 	int w;
 	int h;
@@ -23,14 +24,14 @@ int __cdecl ai_PlanGraveyardAction0x90(char* actor, char* building, char* req, c
 	w = gm_RandomMod(3);
 	h = gm_RandomMod(3);
 	*(int*) (req + 0x10) = 1;
-	*(int*) (req + 0xc) = *(int*) (building + 1);
+	*(int*) (req + 0xc) = building->entity_id.s32;
 	if ((unsigned int) ((h + 2) * (w + 2)) > *(unsigned int*) (actor + 0x194)) {
 		return 0;
 	}
-	if (!gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x211, 6)) {
+	if (!gm_QueryEntities(building->f_5d.s32, 2, 0, 0x211, 6)) {
 		return 0;
 	}
-	if (he_StartHandlungSearch(2, 0, 0x90, 3, *(int*) (building + 1))) {
+	if (he_StartHandlungSearch(2, 0, 0x90, 3, building->entity_id.s32)) {
 		return 0;
 	}
 	found = -1;

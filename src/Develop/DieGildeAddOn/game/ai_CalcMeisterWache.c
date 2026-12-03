@@ -2,6 +2,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int ai_MeisterDebugState;
 extern int g_100dc24;
 extern int gm_DifficultyLevel;
@@ -28,7 +30,7 @@ void *__cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_PosToStatsGrid(int, int *, int *);
 int __cdecl gm_GetEntityRelation(unsigned short, unsigned short);
 char *__cdecl gm_SetupEntityQuery(char *);
-void *__cdecl gm_SearchTable67(int);
+BUILDING_RECORD*__cdecl gm_SearchTable67(int);
 
 #if defined(REBREW_GOLD)
 #define ENTITY_TABLE_BASE 0x770b80
@@ -44,10 +46,10 @@ typedef struct Master47de Master47de;
 /* ADDRESS: GOLDDE 0x0046f2e0 */
 void __cdecl ai_CalcMeisterWache(Master47de* master)
 {
-	char *meister;
+	ENTITY_SLOT* meister;
 	char msg[0xf8];
 	char buf[0x400];
-	char *bld;
+	BUILDING_RECORD* bld;
 	char *p;
 	char *res;
 	char *cand;
@@ -64,32 +66,32 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 	int seen;
 	int n;
 
-	meister = (char *) master;
-	res = gm_QueryEntities(*(int *) (*(int *) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x2a);
+	meister = (ENTITY_SLOT*) master;
+	res = gm_QueryEntities(*(int *) (meister->home_building.s32 + 0x5d), 2, 6, 0, 0x2a);
 	if (res != 0) {
 		ai_ProductionGoodsCount = 0;
 		ai_ResourceCount = 0;
-		ai_CollectGoodsResources(meister, res);
-		ai_PlanMeisterSupplies(meister, res, *(int *) (*(int *) (meister + 0x16c) + 0x39));
-		ai_ArmMeisterWorkers(meister, res);
-		ai_MeisterCollectTrans(meister);
-		ai_MeisterTrade(meister, res);
+		ai_CollectGoodsResources((char *) meister, res);
+		ai_PlanMeisterSupplies((char *) meister, res, *(int *) (meister->home_building.s32 + 0x39));
+		ai_ArmMeisterWorkers((char *) meister, res);
+		ai_MeisterCollectTrans((char *) meister);
+		ai_MeisterTrade((char *) meister, res);
 	}
-	ai_ManageMeisterWorkers(meister);
-	gm_TryAutoUpgradeBuildingSlots(res, meister, 10);
-	ai_RequestAusbauUpgrade(res, meister, 10);
-	ai_BuyStallGoods(meister);
-	ai_FlagIdleWorkersForRecovery(meister);
-	ai_DispatchWorkerRecovery(meister);
+	ai_ManageMeisterWorkers((char *) meister);
+	gm_TryAutoUpgradeBuildingSlots(res, (char *) meister, 10);
+	ai_RequestAusbauUpgrade(res, (char *) meister, 10);
+	ai_BuyStallGoods((char *) meister);
+	ai_FlagIdleWorkersForRecovery((char *) meister);
+	ai_DispatchWorkerRecovery((char *) meister);
 	if (((unsigned short) gm_GameTime.b <= 6)
-		|| ((*(int *) (meister + 4) + (unsigned int) (unsigned short) gm_GameTime.b) % 3 != 0)) {
-		*(unsigned int *) (meister + 0x1b4) &= 0xffffffdf;
+		|| ((meister->entity_id.s32 + (unsigned int) (unsigned short) gm_GameTime.b) % 3 != 0)) {
+		meister->f_1b4.u32 &= 0xffffffdf;
 		return;
 	}
-	if (*(unsigned int *) (meister + 0x1b4) & 0x20) {
+	if (meister->f_1b4.u32 & 0x20) {
 		return;
 	}
-	*(unsigned int *) (meister + 0x1b4) |= 0x20;
+	meister->f_1b4.u32 |= 0x20;
 	seen = 0;
 	count = 0;
 	for (p = (char *) ENTITY_TABLE_BASE; (int) p < ENTITY_TABLE_END; p += 0x21c) {
@@ -102,7 +104,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 		if (*(unsigned char *) (p + 2) == 0x0a) {
 			continue;
 		}
-		if (*(int *) (p + 0x16c) != *(int *) (meister + 0x16c)) {
+		if (*(int *) (p + 0x16c) != meister->home_building.s32) {
 			continue;
 		}
 		if (*(unsigned char *) (p + 0x165) == 0) {
@@ -111,7 +113,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 		if (*(int *) (p + 0x184) == 0) {
 			continue;
 		}
-		if (*(int *) (*(int *) (p + 0x184) + 0x2c) != *(int *) (*(int *) (meister + 0x16c) + 1)) {
+		if (*(int *) (*(int *) (p + 0x184) + 0x2c) != *(int *) (meister->home_building.s32 + 1)) {
 			continue;
 		}
 		seen++;
@@ -119,10 +121,10 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 			count++;
 		}
 	}
-	if (ai_MeisterDebugState == *(int *) (meister + 0x16c)) {
+	if (ai_MeisterDebugState == meister->home_building.s32) {
 		g_100dc34 = count;
-		if (*(int *) (meister + 0x1c0) != -1) {
-			g_100dc24 = (int) gm_SearchTable67(*(int *) (meister + 0x1c0));
+		if (meister->f_1c0 != -1) {
+			g_100dc24 = (int) gm_SearchTable67(meister->f_1c0);
 		}
 	}
 	i = seen >> 1;
@@ -130,20 +132,20 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 		i = seen - i;
 	}
 	if (count < i) {
-		sprintf(buf, "ai_CalcMeisterWache(): Meister %s hat gerade keine Leute...", meister + 0x30);
+		sprintf(buf, "ai_CalcMeisterWache(): Meister %s hat gerade keine Leute...", ((char *) meister) + 0x30);
 		return;
 	}
-	bld = *(char **) (meister + 0x16c);
-	kind = *(unsigned char *) (*(unsigned short *) (bld + 0x27) * 0x21c + (ENTITY_TABLE_BASE + 2));
+	bld = (BUILDING_RECORD*) meister->home_building.p;
+	kind = *(unsigned char *) (bld->slot_index.u16 * 0x21c + (ENTITY_TABLE_BASE + 2));
 	if (kind == 6 || kind == 7) {
 		action = gm_RandomMod(3);
-		if (action != 0 && *(int *) (meister + 0x1c0) != -1 && gm_RandomMod(2) != 0) {
+		if (action != 0 && meister->f_1c0 != -1 && gm_RandomMod(2) != 0) {
 			goto city;
 		}
 	} else {
 		if (gm_RandomFloat01() > 0.85) {
 			if (count >= 3 && gm_GameTime.a >= 7 - gm_DifficultyLevel) {
-				cand = ai_CalcAngriff(meister, count);
+				cand = ai_CalcAngriff((char *) meister, count);
 				if (cand != 0) {
 					goto umland;
 				}
@@ -153,7 +155,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 		action = gm_RandomMod(3);
 	}
 	if (action == 4) {
-		cand = ai_CalcAngriff(meister, count);
+		cand = ai_CalcAngriff((char *) meister, count);
 		if (cand != 0) {
 			goto umland;
 		}
@@ -164,7 +166,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 	}
 city:
 
-	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte in der Stadt patroullieren", meister + 0x30);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte in der Stadt patroullieren", ((char *) meister) + 0x30);
 	cand = (char *) 0x99ef80;
 	idx1 = idx2 = 8;
 	for (p = cand; (int) p < 0x99f040; p += 0x18) {
@@ -192,8 +194,8 @@ city:
 			} else {
 				i = *(short *) (it + 0x27);
 				if (i != -1) {
-					dist = gm_GetEntityRelation(*(unsigned short *) meister, *(unsigned short *) (res + 0x27));
-					j = gm_GetEntityRelation(*(unsigned short *) meister, (unsigned short) i);
+					dist = gm_GetEntityRelation(meister->entity_index.u16, *(unsigned short *) (res + 0x27));
+					j = gm_GetEntityRelation(meister->entity_index.u16, i);
 					if (j > dist) {
 						res = it;
 					}
@@ -205,20 +207,20 @@ city:
 	if (res == 0) {
 		goto umland;
 	}
-	sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert bei '%s'", meister + 0x30, res + 5);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert bei '%s'", ((char *) meister) + 0x30, res + 5);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x43;
-	bld = *(char **) (meister + 0x16c);
-	i = *(unsigned short *) (bld + 0x27);
+	bld = (BUILDING_RECORD*) meister->home_building.p;
+	i = bld->slot_index.u16;
 	*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
-	*(int *) (msg + 0xc) = *(int *) (bld + 1);
+	*(int *) (msg + 0xc) = bld->entity_id.s32;
 	*(int *) (msg + 0x28) = gm_GameTime.a;
 	*(int *) (msg + 0x2c) = gm_GameTime.b;
 	*(int *) (msg + 0x30) = gm_GameTime.c;
-	*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
+	*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
 	msg[0x36] = 2;
 	*(int *) (msg + 0x58) = *(int *) (res + 1);
-	*(int *) (msg + 0x5c) = *(int *) (bld + 1);
+	*(int *) (msg + 0x5c) = bld->entity_id.s32;
 	msg[0x89] = (unsigned char) (gm_RandomMod(4) + 2);
 	i = count;
 	if (i >= 4) {
@@ -231,7 +233,7 @@ city:
 			if ((int) p >= 0x85a205) {
 				break;
 			}
-			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == *(int *) (meister + 0x16c))
+			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == meister->home_building.s32)
 				&& (*(unsigned char *) p != 0) && (*(int *) (p + 0x17) == 0)
 				&& (*(int *) (p + 0x1f) != 0)
 				&& (*(int *) (*(int *) (p + 0x1f) + 0x2c) == *(int *) (*(int *) (p + 7) + 1))) {
@@ -259,7 +261,7 @@ check:
 		goto umland;
 	}
 	/* pruefen */
-	name = meister + 0x30;
+	name = ((char *) meister) + 0x30;
 	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte Betrieb pr\xfc" "fen", name);
 	cand = (char *) 0x99ef80;
 	idx1 = idx2 = 8;
@@ -288,9 +290,9 @@ check:
 			} else {
 				i = *(short *) (it + 0x27);
 				if ((i != -1) && ((*(unsigned char *) (it + 0x5a) & 1) == 0)) {
-					dist = gm_GetEntityRelation(*(unsigned short *) meister,
+					dist = gm_GetEntityRelation(meister->entity_index.u16,
 										*(unsigned short *) (res + 0x27));
-					j = gm_GetEntityRelation(*(unsigned short *) meister, (unsigned short) i);
+					j = gm_GetEntityRelation(meister->entity_index.u16, i);
 					if (j < dist) {
 						res = it;
 					}
@@ -303,18 +305,18 @@ check:
 		sprintf(buf, "ai_CalcMeisterWache(): Meister %s \xfc" "berpr\xfc" "ft '%s'", name, res + 5);
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x64;
-		bld = *(char **) (meister + 0x16c);
-		i = *(unsigned short *) (bld + 0x27);
+		bld = (BUILDING_RECORD*) meister->home_building.p;
+		i = bld->slot_index.u16;
 		*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
-		*(int *) (msg + 0xc) = *(int *) (bld + 1);
+		*(int *) (msg + 0xc) = bld->entity_id.s32;
 		*(int *) (msg + 0x28) = gm_GameTime.a;
 		*(int *) (msg + 0x2c) = gm_GameTime.b;
 		*(int *) (msg + 0x30) = gm_GameTime.c;
-		*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
+		*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
 		msg[0x36] = 1;
 		*(int *) (msg + 0x5c) = *(int *) (res + 1);
-		*(int *) (msg + 0x60) = *(int *) (bld + 1);
-		it = gm_SetupEntityQuery(bld);
+		*(int *) (msg + 0x60) = bld->entity_id.s32;
+		it = gm_SetupEntityQuery((char *) bld);
 		if (it == 0) {
 			goto failed;
 		}
@@ -329,7 +331,7 @@ check:
 			if ((int) p >= 0x85a205) {
 				break;
 			}
-			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == *(int *) (meister + 0x16c))
+			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == meister->home_building.s32)
 				&& (*(unsigned char *) p != 0) && (*(int *) (p + 0x17) == 0)
 				&& (*(int *) (p + 0x1f) != 0)
 				&& (*(int *) (*(int *) (p + 0x1f) + 0x2c)
@@ -348,22 +350,22 @@ check:
 	goto umland;
 	return;
 umland:
-	sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert im Umland", meister + 0x30);
+	sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert im Umland", ((char *) meister) + 0x30);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x65;
-	bld = *(char **) (meister + 0x16c);
-	i = *(unsigned short *) (bld + 0x27);
+	bld = (BUILDING_RECORD*) meister->home_building.p;
+	i = bld->slot_index.u16;
 	*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
-	*(int *) (msg + 0xc) = *(int *) (bld + 1);
+	*(int *) (msg + 0xc) = bld->entity_id.s32;
 	*(int *) (msg + 0x28) = gm_GameTime.a;
 	*(int *) (msg + 0x2c) = gm_GameTime.b;
 	*(int *) (msg + 0x30) = gm_GameTime.c;
-	*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
+	*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
 	msg[0x36] = 2;
 	action = gm_RandomMod(8);
 	strcpy(msg + 0x58, g_AmbushLocationNames[action & 0xffff]);
-	*(int *) (msg + 0x78) = *(int *) (bld + 1);
-	it = gm_SetupEntityQuery(bld);
+	*(int *) (msg + 0x78) = bld->entity_id.s32;
+	it = gm_SetupEntityQuery((char *) bld);
 	if (it == 0) {
 failed:
 		sprintf(buf, "ai_CalcMeisterWache() : gm_GetGebaeudeHauptraum() failed !!!");
@@ -382,7 +384,7 @@ failed:
 			if ((int) p >= 0x85a205) {
 				break;
 			}
-			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == *(int *) (meister + 0x16c))
+			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == meister->home_building.s32)
 				&& (*(unsigned char *) p != 0) && (*(int *) (p + 0x17) == 0)
 				&& (*(int *) (p + 0x1f) != 0)
 				&& (*(int *) (*(int *) (p + 0x1f) + 0x2c) == *(int *) (*(int *) (p + 7) + 1))) {

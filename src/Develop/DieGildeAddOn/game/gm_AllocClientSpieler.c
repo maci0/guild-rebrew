@@ -107,8 +107,8 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         D((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0x5c + n * 4) = -1;
     }
     (gm_EntityCount)++;
-    W((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0) = (unsigned short) idx;
-    B(slot, 2) = (unsigned char) type;
+    W((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0) = idx;
+    B(slot, 2) = type;
     D(slot, 0x170) = 0;
     D(slot, 0x16c) = 0;
     D(slot, 0x1f0) = 0;
@@ -120,13 +120,13 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
     sprintf(work, (char*) GM_ALLOC_VA_6999FC, gm_NextEntityId, type);
     D(slot, 4) = gm_NextEntityId;
     (gm_NextEntityId)++;
-    B(slot, 0x165) = (unsigned char) arg7;
+    B(slot, 0x165) = arg7;
     D(slot, 0x18c) = -1;
     D(slot, 0x20c) = -1;
-    B(slot, 0x164) = (unsigned char) arg6;
+    B(slot, 0x164) = arg6;
     D(slot, 0x1e4) = 0x3f800000;
     B(slot, 8) = 0x64;
-    W(slot, 0xa) = (unsigned short) arg4;
+    W(slot, 0xa) = arg4;
     B(slot, 0x166) = 0;
     D(slot, 0x190) = 4;
     B(slot, 0xd) = 1;
@@ -162,8 +162,8 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             (g_773d68)++;
             D(slot, 0x20) = 0x41400000;
             F(slot, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
-            F(slot, 0x10) = (float) ((double) (F(slot, 0x1c) * 0.33f) +
-                                     (double) (unsigned short) gm_RandomMod((int) (F(slot, 0x1c) * 0.2)) -
+            F(slot, 0x10) = ((double) (F(slot, 0x1c) * 0.33f) +
+                                     (double) gm_RandomMod((F(slot, 0x1c) * 0.2)) -
                                      (double) (F(slot, 0x1c) * 0.1f));
             if (rnd >= 2) {
                 if (rnd < 4) {
@@ -178,7 +178,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
 
                 acc = F(slot, 0x1c);
                 if ((float) W(slot, 0xa) - F(slot, 0x20) > 0.0f) {
-                    for (n = (int) ((float) W(slot, 0xa) - F(slot, 0x20)); n > 0; n--) {
+                    for (n = ((float) W(slot, 0xa) - F(slot, 0x20)); n > 0; n--) {
                         acc = acc - F(slot, 0x14) + F(slot, 0x14) / acc;
                     }
                 }
@@ -240,9 +240,9 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
     if (mother == 0 || father == 0) {
         char* dst;
 
-        B(slot, 0x164) = (unsigned char) arg6;
+        B(slot, 0x164) = arg6;
         B(slot, 0x166) = 0;
-        B(slot, 0x165) = (unsigned char) arg7;
+        B(slot, 0x165) = arg7;
         n = gm_MapEntityStatRange(arg6 & 0xff);
         rnd = gm_RandomMod(8) & 0xffff;
         if (B(slot, 2) != 3) {
@@ -273,14 +273,14 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         dst = slot + 0x88;
         p = (char*) GM_ALLOC_VA_665408 + n * 0x70;
         for (n = 0xe; n != 0; n--) {
-            F(dst, 0) = (float) (gm_RandomFloat01() * (double) (F(p, 4) - F(p, 0)) + F(p, 0));
-            F(dst, 8) = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
-            F(dst, 4) = (float) ((double) F(dst, 0) * 0.001);
+            F(dst, 0) = (gm_RandomFloat01() * (double) (F(p, 4) - F(p, 0)) + F(p, 0));
+            F(dst, 8) = ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
+            F(dst, 4) = ((double) F(dst, 0) * 0.001);
             p += 8;
             dst += 0xc;
         }
-        F(slot, 0x124) = (float) ((gm_RandomFloat01() + 2.0) * 8.0);
-        F(slot, 0x128) = (float) ((double) F(slot, 0x124) * 0.001);
+        F(slot, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
+        F(slot, 0x128) = ((double) F(slot, 0x124) * 0.001);
         for (n = 0; n < 0x300; n++) {
             B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
             B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
@@ -291,12 +291,12 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
         if (arg7 != 0 && arg6 == 0) {
             for (n = 0; n < 5; n++) {
-                B(slot, 0x80 + n) = (char) gm_RandomStatModifier(
+                B(slot, 0x80 + n) = gm_RandomStatModifier(
                     B((char*) g_6995d8 + B(slot, 0x165) * 6, n));
             }
         } else {
             for (n = 0; n < 5; n++) {
-                B(slot, 0x80 + n) = (char) gm_RandomStatModifier(
+                B(slot, 0x80 + n) = gm_RandomStatModifier(
                     B((char*) g_699398 + B(slot, 0x164) * 6, n));
             }
         }
@@ -321,7 +321,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             count = gm_CurrentHumanFamilyCount;
             if (count >= 0x10)
                 return -1;
-            W(slot, 0x50) = (unsigned short) (count | 0x8000);
+            W(slot, 0x50) = (count | 0x8000);
             p = (char*) gm_GetEntityTableEntry(slot);
             if (p != 0) {
                 D(p, 0x88) = 0xbf800000;
@@ -353,9 +353,9 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         F(slot, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
         D(slot, 0x1c) = 0x447a0000;
         D(slot, 0x20) = 0x41400000;
-        F(slot, 0x10) = (float) ((double) (F(slot, 0x1c) * 0.33f) -
+        F(slot, 0x10) = ((double) (F(slot, 0x1c) * 0.33f) -
                                  (double) (F(slot, 0x1c) * 0.1f) +
-                                 (double) (unsigned short) gm_RandomMod((int) (F(slot, 0x1c) * 0.2)));
+                                 (double) gm_RandomMod((F(slot, 0x1c) * 0.2)));
         strncpy(slot + 0x40, *(char**) ((char*) GM_ALLOC_VA_14A62D8 + (gm_RandomMod(0x95) & 0xffff) * 4), 0xf);
         D(slot, 0x18) = D(slot, 0x1c);
     } else {
@@ -384,14 +384,14 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             double r;
 
             r = gm_RandomFloat01();
-            F(dst, 0) = (float) ((1.0 - r) * F(father, 0x88 + n * 0xc) +
+            F(dst, 0) = ((1.0 - r) * F(father, 0x88 + n * 0xc) +
                                  r * F(mother, 0x88 + n * 0xc));
-            F(dst, 8) = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
-            F(dst, 4) = (float) ((double) F(dst, 0) * 0.001);
+            F(dst, 8) = ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
+            F(dst, 4) = ((double) F(dst, 0) * 0.001);
             dst += 0xc;
         }
-        F(slot, 0x124) = (float) ((gm_RandomFloat01() + 2.0) * 8.0);
-        F(slot, 0x128) = (float) ((double) F(slot, 0x124) * 0.001);
+        F(slot, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
+        F(slot, 0x128) = ((double) F(slot, 0x124) * 0.001);
         best_mother = 0;
         best_father = 0;
         for (n = 1; n < 5; n++) {
@@ -403,7 +403,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             }
         }
         for (n = 0; n < 5; n++) {
-            weight = (float) gm_RandomFloat01();
+            weight = gm_RandomFloat01();
             if (n == best_father) {
                 B(slot, 0x80 + n) = (char) (B(father, 0x80 + n) * 0.5f);
             } else if (n == best_mother) {
@@ -456,12 +456,12 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             D(slot, 0x54) = D(mother, 0x54);
         }
         D(slot, 0x1c) = 0x447a0000;
-        F(slot, 0x14) = (float) ((gm_RandomQuadratic() * 7.0f + 30.0f) * 0.6f +
+        F(slot, 0x14) = ((gm_RandomQuadratic() * 7.0f + 30.0f) * 0.6f +
                                  (F(father, 0x14) + F(mother, 0x14)) * 0.2);
         D(slot, 0x20) = 0x41400000;
         D(slot, 0x18) = D(slot, 0x1c);
-        F(slot, 0x10) = (float) ((double) (F(slot, 0x1c) * 0.33f) +
-                                 (double) (unsigned short) gm_RandomMod((int) (F(slot, 0x1c) * 0.2)) -
+        F(slot, 0x10) = ((double) (F(slot, 0x1c) * 0.33f) +
+                                 (double) gm_RandomMod((F(slot, 0x1c) * 0.2)) -
                                  (double) (F(slot, 0x1c) * 0.1f));
         for (n = 0; n < 0x300; n++) {
             B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
@@ -496,7 +496,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
 
         acc = F(slot, 0x14);
         decay = F(slot, 0x1c);
-        for (n = (int) ((float) W(slot, 0xa) - F(slot, 0x20)); n > 0; n--) {
+        for (n = ((float) W(slot, 0xa) - F(slot, 0x20)); n > 0; n--) {
             decay = decay - acc + acc / decay;
         }
         if (!(decay > 1.0f)) {
@@ -512,7 +512,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         B(slot, 0x82 + rnd) = (char) (B(slot, 0x82 + rnd) + 0x2a);
     }
     sprintf(work, (char*) GM_ALLOC_VA_6999D8, gm_NextEntityId, slot + 0x30);
-    return (short) idx;
+    return idx;
 #undef GM_ALLOC_VA_665408
 #undef GM_ALLOC_VA_69939D
 #undef GM_ALLOC_VA_6999D8

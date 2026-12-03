@@ -42,23 +42,23 @@ int __cdecl d3_LoadSceneAndTerrain(void* stream)
     d3_LoadSceneStream(0, stream, (SCENE_PROGRESS)0x537dc0);
     d3_SelectSceneContext(1, 0);
     d3_SelectSceneContext(0, 0);
-    floor = *(char**)0x633738;
+    floor = *(char**) &d3_CurrentFloor;
     if (*(int*)floor != 0x80 && *(int*)floor == 0x40)
         size = 0x80;
     else
         size = 0x100;
-    *(struct D3SM**)0xfd7c50 = d3sm_Create((int)floor, size, 2);
-    save = *(int*)0x633444;
+    *(struct D3SM**) tp_ch_PathGrid = d3sm_Create((int)floor, size, 2);
+    save = d3_CurrentContextIndex;
     d3_SelectSceneContext(0, 0);
-    floor = *(char**)0x633738;
+    floor = *(char**) &d3_CurrentFloor;
     if (floor != 0) {
         floor[0x1c70] = (floor[0x1c70] & ~0x1c) |
             ((*(unsigned char*)0x61add8 << 2) & 0x1c);
         d3_SetFloorTextureResolution(0x80);
     }
-    d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0x1c0,
+    d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0x1c0,
         (void (__cdecl*)(char*))0x51d520);
-    d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0xc0,
+    d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0xc0,
         (void (__cdecl*)(char*))0x51d560);
     d3_SelectSceneContext(save, 0);
     return 1;

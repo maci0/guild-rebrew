@@ -9,6 +9,6 @@ void __cdecl d2_UpdateBuildingInterior0xd6(void)
 
 	d2_ClearInteractionSlots();
 	do {
-		r = main_RunFrameLoop((void *)0x596140, 0x67fff);
+		r = main_RunFrameLoop((void *)d2_UpdateBuildingInterior0xd6, 0x67fff);
 	} while (r != 0);
 }

@@ -1,3 +1,5 @@
+extern char* d3_ActiveCamera;
+extern float d3_ProjectionDist;
 /* ADDRESS: GOLD 0x0045f160 */
 char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 {
@@ -12,8 +14,8 @@ char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, flo
 	if (tex == 0) {
 		return 0;
 	}
-	x = (int) ((pt[0] - tex[0]) / tex[4]);
-	y = (int) ((pt[2] - tex[2]) / tex[6]);
+	x = ((pt[0] - tex[0]) / tex[4]);
+	y = ((pt[2] - tex[2]) / tex[6]);
 	if (x < 0 || x >= *(int*) (tex + 8) || y < 0 || y >= *(int*) (tex + 8) || outx == 0 || outy == 0) {
 		return 0;
 	}
@@ -47,11 +49,11 @@ char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* ou
 	if (smap == 0) {
 		return 0;
 	}
-	cam = *(char**) 0xfc2dec;
+	cam = d3_ActiveCamera;
 	px = (*(float*) (cam + 0x4c) - smap[0]) / smap[4];
 	py = (*(float*) (cam + 0x50) - smap[1]) / smap[5];
 	pz = (*(float*) (cam + 0x54) - smap[2]) / smap[6];
-	nx = ((float) sx - *(float*) 0xfe75fc) / *(float*) 0xfc5348;
+	nx = ((float) sx - *(float*) 0xfe75fc) / d3_ProjectionDist;
 	ny = ((float) sy - *(float*) 0xfe7604) / *(float*) 0xfc2944;
 	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
@@ -63,21 +65,21 @@ char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* ou
 	adz = dz < 0.0f ? -dz : dz;
 	if ((double) adx < 0.0001 && (double) adz < 0.0001) {
 		if (dy <= 0.0 || (double) hmap[mapSize * (int) pz + (int) px] >= (double) py) {
-			*outX = (int) px;
-			*outY = (int) pz;
+			*outX = px;
+			*outY = pz;
 			return 1;
 		}
 		return 0;
 	}
 	maxStep = (adx >= adz) ? (double) adx : (double) adz;
-	invMax = (float) (1.0 / maxStep);
+	invMax = (1.0 / maxStep);
 	minBound = (float) (-mapSize) * 0.75f;
 	maxBound = (float) mapSize * 1.75f;
-	mapSizeF = (float) mapSize;
+	mapSizeF = mapSize;
 	while (px >= minBound && px < maxBound && pz > -maxBound && pz < maxBound) {
 		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
-			int ix = (int) ((double) px + 0.5);
-			int iz = (int) ((double) pz + 0.5);
+			int ix = ((double) px + 0.5);
+			int iz = ((double) pz + 0.5);
 			if ((double) py <= (double) hmap[iz * mapSize + ix]) {
 				*outX = ix;
 				*outY = iz;

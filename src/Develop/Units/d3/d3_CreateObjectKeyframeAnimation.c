@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern int gm_GameTicks;
 
 void __cdecl d3_FreeObjectAnimation(void* object);
 int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
@@ -20,7 +21,7 @@ int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
         d3_FreeObjectAnimation(object);
     if (*(int*)(object + 0x218) == 4 || *(int*)(object + 0x218) == 3 ||
         *(int*)(object + 0x21c) == 4) {
-        animation = (int*)m_alloc(0x44, (char*)0x5f929c);
+        animation = m_alloc(0x44, (char*)0x5f929c);
         animation[0] = count;
         *(D3_ANIMATION_OPTIONS*)(animation + 11) = options;
         animation[4] = 100;
@@ -29,7 +30,7 @@ int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
         ((unsigned char*)animation)[0x2d] &= 0xdf;
         ((unsigned char*)animation)[0x34] =
             (((unsigned char*)animation)[0x34] & 0xdf) | 0x10;
-        keys = (char*)m_alloc(count * 0x58, (char*)0x5f9280);
+        keys = m_alloc(count * 0x58, (char*)0x5f9280);
         animation[16] = (int)keys;
         memcpy(keys, frames, animation[0] * 0x58);
         *(int*)(keys + animation[0] * 0x58 - 0x58) =
@@ -61,6 +62,6 @@ int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
         ((void (__cdecl*)(void*))0x00433b50)(animation);
     }
     *(int**)(object + 0x1d0) = animation;
-    *(int*)(object + 0x40) = *(int*)0x6333cc;
+    *(int*)(object + 0x40) = gm_GameTicks;
     return animation;
 }

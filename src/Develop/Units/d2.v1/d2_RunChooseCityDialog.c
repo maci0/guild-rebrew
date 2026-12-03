@@ -220,7 +220,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 			RegisterStatusText(data.namebuf, data.langName, 0);
 		}
 	}
-	city = (char*) data.cities[4];
+	city = data.cities[4];
 	sel = city;
 	if (city != 0) {
 		pos[0] = *(float*) (city + 0x4c);
@@ -232,12 +232,12 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		dir[2] = 0.0f;
 		obj = d3_CreateSceneModelObject(0, pos, dir, (char*) CITY_HIGHLIGHT_MODEL);
 #if defined(REBREW_GOLD)
-		*(char*) (obj + 0x211) |= 4;
-		*(char*) (obj + 0x212) = (*(char*) (obj + 0x212) & 0xf7) | 4;
+		obj[0x211] |= 4;
+		obj[0x212] = (obj[0x212] & 0xf7) | 4;
 		((void (__cdecl*)(char*))0x453270)(obj);
 #else
-		*(char*) (obj + 0x215) = *(char*) (obj + 0x215) | 1;
-		*(char*) (obj + 0x216) = (*(char*) (obj + 0x216) & 0xfd) | 1;
+		obj[0x215] = obj[0x215] | 1;
+		obj[0x216] = (obj[0x216] & 0xfd) | 1;
 #endif
 		d3_ApplyObjectAnimation(obj, (char*) CITY_HIGHLIGHT_ANIMATION, 1);
 	}

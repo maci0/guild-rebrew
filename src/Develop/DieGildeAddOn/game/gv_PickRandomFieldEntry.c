@@ -27,7 +27,7 @@ Rec44* __cdecl gv_PickRandomFieldEntry(unsigned char* e)
 	d = *(char**) (e + 0x65);
 	if (ent->category == 0x1d && ent->level >= 1 && ent->level <= 3) {
 		n = cm_GetBuildingStatCount(e);
-		idx = gm_RandomMod((unsigned short) n);
+		idx = gm_RandomMod(n);
 		k = n;
 		if (k != 0) {
 			recs = *(Rec44**) (d + 0x20);

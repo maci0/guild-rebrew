@@ -10,7 +10,7 @@ void* __cdecl PlaySample(int* sampleId, int* playbackControl)
 {
 	void* h;
 
-	if (*(int*) ((char*) *(void**) &g_6b7e98 + 0x104) != *(int*) &evt_ActiveContextId)
+	if (*(int*) ((char*) *(void**) &g_6b7e98 + 0x104) != *&evt_ActiveContextId)
 		return 0;
 	h = sb_PrepareVoice(0, *sampleId);
 	if (h != 0) {

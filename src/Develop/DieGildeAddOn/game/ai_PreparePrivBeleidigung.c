@@ -9,11 +9,13 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-char* __cdecl he_StartHandlungSearch(int a, int b, int c);
-char* __cdecl he_fn_Handlung(void);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 unsigned short __cdecl gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x004a91a0 */
@@ -22,13 +24,13 @@ unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl ai_PreparePrivBeleidigung(int unused1, char* actor, int ctx, int unused4, char* out)
 {
 	unsigned short ids[12];
-	char* p;
+	HE_ACTION_RECORD* p;
 	int n;
 	int kind;
 
 	if ((*(int*)&gm_GameTime) % 4 == (*(int*) (actor + 4) & 3) && !gm_LookupEntityRecordById(*(int*) (actor + 0x5c))) {
 		for (p = he_StartHandlungSearch(1, 0, 0x41); p; p = he_fn_Handlung()) {
-			if (*(int*) (p + 0xb0) == *(int*) (actor + 4) || *(int*) (p + 0xac) == *(int*) (actor + 4)) {
+			if (p->f_b0 == *(int*) (actor + 4) || p->f_ac.s32 == *(int*) (actor + 4)) {
 				return 0;
 			}
 		}

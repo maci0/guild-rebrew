@@ -101,7 +101,7 @@ void __cdecl gm_ReplenishOfficeCandidates(void)
 	}
 	gm_RandomizeIntArray(15, ids);
 	for (j = 0, k = 0; j < 3; j++) {
-		for (cnt = (int) score[j]; cnt < 2; cnt++) {
+		for (cnt = score[j]; cnt < 2; cnt++) {
 			x = gm_GetRangeStatId(ids[k++], (unsigned short) gm_RandomMod(3) + 4);
 			h = cm_RequestAllocSpieler(3, -1, -1, gm_RandomMod(8) + 0x19, -1, x, 0, gm_IsInRange(x));
 			if (h != -1) {
@@ -116,7 +116,7 @@ void __cdecl gm_ReplenishOfficeCandidates(void)
 				return;
 			}
 			seven = 7;
-			v = (int) (g_6653bc * ((gm_RandomFloat01() + 1.0f) * 0.5f));
+			v = (g_6653bc * ((gm_RandomFloat01() + 1.0f) * 0.5f));
 			kind = kinds[j];
 			candidate = cm_GetCommandResult(h);
 			cm_RequestMoveCredits(*(int *) (candidate + 4), -1, gm_ActiveTownIndex, v);

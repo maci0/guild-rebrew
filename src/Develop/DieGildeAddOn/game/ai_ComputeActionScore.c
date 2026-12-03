@@ -23,7 +23,7 @@ int __cdecl ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, int* p
 	if (p4 == 0) {
 		base = 1.0f;
 	} else {
-		base = (float) *(int*) ((char*) p4 + 0xc);
+		base = *(int*) ((char*) p4 + 0xc);
 	}
 	{
 		int bonus = gm_SumStraftatSeverity(*(int*) (s + 4));
@@ -44,7 +44,7 @@ int __cdecl ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, int* p
 	}
 	t = (char*) &method->effects[0].value;
 	for (i = 0; !found && i < 4; i++) {
-		if (*(char*) (t - 4) == *(char*) (s + 0x130)
+		if (*(t - 4) == s[0x130]
 			&& *(float*) t > 0.0f) {
 			found = 1;
 		}
@@ -52,7 +52,7 @@ int __cdecl ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, int* p
 	}
 	t = (char*) &method->other_effects[0].value;
 	for (i = 0; !found && i < 4; i++) {
-		if (*(char*) (t - 4) == *(char*) (s + 0x130)
+		if (*(t - 4) == s[0x130]
 			&& *(float*) t > 0.0f) {
 			found = 1;
 		}

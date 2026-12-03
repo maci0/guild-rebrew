@@ -39,13 +39,13 @@ int __cdecl msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	rec = m_alloc(0x1c, (char*) ADDR_679874);
 	msx_WaveDrivers[index] = (int*) rec;
 	*(short*) ((char*) msx_WaveDrivers[index] + 4) = 1;
-	*(short*) ((char*) msx_WaveDrivers[index] + 6) = (short) channels;
+	*(short*) ((char*) msx_WaveDrivers[index] + 6) = channels;
 	*(int*) ((char*) msx_WaveDrivers[index] + 8) = rate;
 	block = (unsigned int) bits >> 3;
 	loaded = block * channels;
 	*(int*) ((char*) msx_WaveDrivers[index] + 0xc) = block * channels * rate;
-	*(short*) ((char*) msx_WaveDrivers[index] + 0x10) = (short) loaded;
-	*(short*) ((char*) msx_WaveDrivers[index] + 0x12) = (short) bits;
+	*(short*) ((char*) msx_WaveDrivers[index] + 0x10) = loaded;
+	*(short*) ((char*) msx_WaveDrivers[index] + 0x12) = bits;
 	if (AIL_waveOutOpen(msx_WaveDrivers[index], 0, 0, (char*) msx_WaveDrivers[index] + 4) != 0) {
 		m_FreeTracked(msx_WaveDrivers[index]);
 		msx_WaveDrivers[index] = 0;

@@ -1,0 +1,232 @@
+# Configuration for scripts/replace_addr_macros.py
+#
+# declarations: canonical extern declarations (and optional owning header) for
+# globals that have no project header declaration or conflicting header declarations.
+#
+# Per-edition addresses are NEVER stored here: rebrew-data.toml (and rebrew-data.d/*.toml)
+# is the sole authority for verifying and deleting edition #define blocks.
+
+[declarations.ai_ActiveMethodCount]
+decl = "extern int ai_ActiveMethodCount;"
+
+[declarations.ai_ActiveMethodStack]
+decl = "extern int ai_ActiveMethodStack[];"
+
+[declarations.ai_ArmorGoodsIds]
+decl = "extern int ai_ArmorGoodsIds[];"
+
+[declarations.ai_ProductionGoodsCount]
+decl = "extern int ai_ProductionGoodsCount;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.ai_ProductionGoodsPlans]
+decl = "extern char ai_ProductionGoodsPlans[];"
+header = "Develop/DieGildeAddOn/game/goods_plan.h"
+header_decl = "extern PRODUCTION_GOODS_RECORD ai_ProductionGoodsPlans[];"
+
+[declarations.ai_ResourceRequests]
+decl = "extern char ai_ResourceRequests[];"
+header = "Develop/DieGildeAddOn/game/goods_plan.h"
+
+[declarations.ai_TrackedGoodPlanCounts]
+decl = "extern char ai_TrackedGoodPlanCounts[];"
+
+[declarations.ai_WeaponGoodsIds]
+decl = "extern int ai_WeaponGoodsIds[];"
+
+[declarations.cm_CrimeRecords]
+decl = "extern char cm_CrimeRecords[];"
+header = "Develop/DieGildeAddOn/game/client_straftat.h"
+header_decl = "extern STRAFTAT_RECORD cm_CrimeRecords[512];"
+
+[declarations.cm_LastRequCount]
+decl = "extern int cm_LastRequCount;"
+
+[declarations.cut_TrialVerdicts]
+decl = "extern char cut_TrialVerdicts[];"
+
+[declarations.cut_TrialVoteRecords]
+decl = "extern char cut_TrialVoteRecords[];"
+
+[declarations.d2_Controls]
+decl = "extern char* d2_Controls;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.d2_DirtyRects]
+decl = "extern char* d2_DirtyRects;"
+
+[declarations.d2_FileObjTable]
+decl = "extern char* d2_FileObjTable;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.d2_FormPageWindows]
+decl = "extern char d2_FormPageWindows[];"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern Page_1038144 d2_FormPageWindows[];"
+
+[declarations.d2_Forms]
+decl = "extern char d2_Forms[];"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern D2_FORM_RECORD d2_Forms[];"
+
+[declarations.d2_GroundplanMaskSurface]
+decl = "extern char* d2_GroundplanMaskSurface;"
+
+[declarations.d2_HoverTextBuffer]
+decl = "extern char d2_HoverTextBuffer[];"
+
+[declarations.d2_ProductionPanels]
+decl = "extern char d2_ProductionPanels[];"
+
+[declarations.d2_RadioGroupItems]
+decl = "extern char d2_RadioGroupItems[];"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern List8c_102cbc8 d2_RadioGroupItems[];"
+
+[declarations.d2_TutorialState]
+decl = "extern int* d2_TutorialState;"
+
+[declarations.d2_WindowMetricsView]
+decl = "extern char d2_WindowMetricsView[];"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern s_1015f4c d2_WindowMetricsView[];"
+
+[declarations.d2_Windows]
+decl = "extern char d2_Windows[];"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern Win_1015f40 d2_Windows[0x60];"
+
+[declarations.d3_ActiveCamera]
+decl = "extern char* d3_ActiveCamera;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.d3_CurrentFloor]
+decl = "extern int d3_CurrentFloor;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.d3_FocusedEntityObject]
+decl = "extern char* d3_FocusedEntityObject;"
+
+[declarations.d3_LastReleaseRefCount]
+decl = "extern unsigned long d3_LastReleaseRefCount;"
+
+[declarations.d3_ProjectionDist]
+decl = "extern float d3_ProjectionDist;"
+
+[declarations.d3_TwoPi]
+decl = "extern float d3_TwoPi;"
+
+[declarations.d3_UnitAxisVectors]
+decl = "extern float d3_UnitAxisVectors[3];"
+
+[declarations.d3_Universes]
+decl = "extern char d3_Universes[];"
+
+[declarations.d3_ViewportZFar]
+decl = "extern float d3_ViewportZFar;"
+
+[declarations.d3_ViewportZNear]
+decl = "extern float d3_ViewportZNear;"
+
+[declarations.d3_ZeroVec4]
+decl = "extern const float d3_ZeroVec4[4];"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.flt_0_0]
+decl = "extern float flt_0_0;"
+
+[declarations.flt_100_0]
+decl = "extern float flt_100_0;"
+
+[declarations.gm_ActiveTownIndex]
+decl = "extern unsigned char gm_ActiveTownIndex;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.gm_CannonTowers]
+decl = "extern char gm_CannonTowers[];"
+
+[declarations.gm_CityDisplayNames]
+decl = "extern char gm_CityDisplayNames[];"
+
+[declarations.gm_CityStatsBuffer]
+decl = "extern char gm_CityStatsBuffer[];"
+
+[declarations.gm_DisasterState]
+decl = "extern char gm_DisasterState[];"
+
+[declarations.gm_EntitySlotTable]
+decl = "extern char gm_EntitySlotTable[];"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.gm_GameTime]
+decl = "extern int gm_GameTime;"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern pos14_7f4c00 gm_GameTime;"
+
+[declarations.gm_GameTimeHour]
+decl = "extern unsigned short gm_GameTimeHour;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.gm_GameTimeSliceDword]
+decl = "extern int gm_GameTimeSliceDword;"
+header = "Develop/DieGildeAddOn/game/client_actions.h"
+
+[declarations.gm_LastCityPopTime]
+decl = "extern char gm_LastCityPopTime[];"
+
+[declarations.gm_LocalPlayerSlot]
+decl = "extern unsigned short gm_LocalPlayerSlot;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.gm_MissionJobs]
+decl = "extern char gm_MissionJobs[];"
+
+[declarations.gm_SlotTableKindView]
+decl = "extern char gm_SlotTableKindView[];"
+header = "Develop/DieGildeAddOn/game/client_data.h"
+header_decl = "extern Slot7f4ca2 gm_SlotTableKindView[768];"
+
+[declarations.gm_TownTable]
+decl = "extern char gm_TownTable[];"
+
+[declarations.he_ApEvents]
+decl = "extern char he_ApEvents[];"
+header = "Develop/DieGildeAddOn/game/he_ap_event.h"
+header_decl = "extern HE_AP_EVENT he_ApEvents[256];"
+
+[declarations.hst_HistoryTextActive]
+decl = "extern char hst_HistoryTextActive;"
+
+[declarations.imp_timeGetTime]
+decl = "extern int (__stdcall *imp_timeGetTime)(void);"
+
+[declarations.lpGebaeudePROT]
+decl = "extern unsigned char* lpGebaeudePROT;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.lpObjektePROT]
+decl = "extern char* lpObjektePROT;"
+header = "Develop/DieGildeAddOn/game/game_data.h"
+
+[declarations.msx_LocationTrackGroups]
+decl = "extern char msx_LocationTrackGroups[];"
+header = "Develop/DieGildeAddOn/game/msx_track_groups.h"
+header_decl = "extern IdGroup msx_LocationTrackGroups[26];"
+
+[declarations.nt_ServerPort]
+decl = "extern short nt_ServerPort;"
+
+[declarations.str_dummy_TUER]
+decl = "extern char str_dummy_TUER[];"
+
+[declarations.str_empty]
+decl = "extern char str_empty[];"
+
+[declarations.tb_TimerPaused]
+decl = "extern volatile int tb_TimerPaused;"
+
+[declarations.tp_d2_GroundplanSurface]
+decl = "extern int tp_d2_GroundplanSurface;"
+
+[declarations.tp_d2_QuadVertexBuffer]
+decl = "extern int tp_d2_QuadVertexBuffer;"

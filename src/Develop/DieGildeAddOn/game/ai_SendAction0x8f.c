@@ -2,25 +2,15 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+extern unsigned char g_entity_base[];
+extern char gm_EntityIdField[];
 
 extern unsigned char* lpGebaeudePROT;
 
 void __cdecl cm_SendCopyEntityData(int a1);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 
-#if defined(REBREW_GOLD)
-#define ADDR_85A20C 0x7d60ec
-#define ADDR_7F4CA4 0x770b84
-#define ADDR_85A21C 0x7d60fc
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x477ce0: addresses read from its body (D18) */
-#define ADDR_85A20C 0x8022ac
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_85A21C 0x8022bc
-#else
-#define ADDR_85A20C 0x85a20c
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_85A21C 0x85a21c
-#endif
 /* ADDRESS: GOLDTL 0x00488e10 */
 /* ADDRESS: GOLDDE 0x00477ce0 */
 void __cdecl ai_SendAction0x8f(char* e)
@@ -28,7 +18,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 	char s[0xf8];
 	char* p;
 	char* q;
-	char* r;
+	OBJECT_INSTANCE* r;
 	char* o; ENTITY_RECORD* rec;
 	unsigned int f;
 	int cnt;
@@ -44,7 +34,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 			cnt--;
 		}
 		rec++;
-	} while ((int) &rec->unk_16c < ADDR_85A20C);
+	} while ((int) &rec->unk_16c < ((int) g_entity_base + 0x16c));
 	if (cnt <= 0) {
 		return;
 	}
@@ -57,22 +47,22 @@ void __cdecl ai_SendAction0x8f(char* e)
 		return;
 	}
 	memset(s, 0, 0xf8);
-	q = *(char**) (e + 0x16c); *(char*) (s + 4) = 0x8f;
-	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + ADDR_7F4CA4);
+	q = *(char**) (e + 0x16c); s[4] = 0x8f;
+	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + gm_EntityIdField);
 	*(int*) (s + 0xc) = *(int*) (q + 1);
 	*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
 
 
 
-	*(char*) (s + 0x36) = 1;
-	*(int*) (s + 0x60) = *(int*) (r + 2);
+	s[0x36] = 1;
+	*(int*) (s + 0x60) = r->entity_id.s32;
 	#if defined(REBREW_GOLD)
 	p = (char*) 0x770b80;
 	#else
 	p = (char*) 0x7f4ca0;
 	#endif
 	do {
-		if ((int) (p + 0x17c) >= ADDR_85A21C) {
+		if ((int) (p + 0x17c) >= ((int) g_entity_base + 0x17c)) {
 			break;
 		}
 		if (*(unsigned short*) p == 0xffff) {
@@ -81,7 +71,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 		if (*(int*) (p + 0x16c) != *(int*) (e + 0x16c)) {
 			goto next;
 		}
-		if (*(char*) (p + 0x165) == 0) {
+		if (p[0x165] == 0) {
 			goto next;
 		}
 		f = *(unsigned int*) (p + 0x1b4);

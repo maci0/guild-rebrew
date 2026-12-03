@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_EntitySlotTable[];
 extern char g_6a5e88[];
 extern char gm_ActiveTownIndex;
@@ -7,9 +9,9 @@ extern char* cm_PacketDeltaBase;
 extern float g_665e9c;
 extern double dbl_1_5;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_QueryEntities(int, ...);
-char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl he_FreeAction(char*);
 int __cdecl gm_FindMatchingSimEntry(short*, int*, int*);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
@@ -45,7 +47,7 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 	int i;
 	int k;
 	char* p;
-	char* q;
+	OBJECT_INSTANCE* q;
 
 	if (*(int*) (action + 0x70) == -2) {
 		he_FreeAction(action);
@@ -80,8 +82,8 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 			}
 			q = gm_QueryEntities(*(int*) (*(char**) p + 0x5d), 2, 0, 0x2a, 6);
 			if (q != 0) {
-				*(int*) (p + 4) = (int) gm_QueryEntities(*(int*) (q + 0x14), 1, 0, 0x179);
-				*(int*) (p + 8) = (int) gm_QueryEntities(*(int*) (q + 0x14), 1, 0, 0x17a);
+				*(int*) (p + 4) = (int) gm_QueryEntities(q->children, 1, 0, 0x179);
+				*(int*) (p + 8) = (int) gm_QueryEntities(q->children, 1, 0, 0x17a);
 			}
 			i++;
 			p += 0xc;
@@ -94,8 +96,8 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 	end = i + 0x180;
 	for (; i < end; i++) {
 		if (gm_FindMatchingSimEntry((short*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]), (int*) ent, &idx) != 0) {
-			x1 = (int) (gm_GetSeasonPrice(0x179, gm_ActiveTownIndex) * dbl_1_5);
-			y1 = (int) (gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex) * dbl_1_5);
+			x1 = (gm_GetSeasonPrice(0x179, gm_ActiveTownIndex) * dbl_1_5);
+			y1 = (gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex) * dbl_1_5);
 			v = gm_RandomMod(4) + 3;
 			w = gm_AccumulateTyped2((int) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]));
 			mx = (x1 > y1) ? x1 : y1;
@@ -104,60 +106,60 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 				if ((unsigned short) gm_RandomMod(2) != 0) {
 					cm_SendLogAction((unsigned int) g_6a5e88);
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, gm_ActiveTownIndex, 0);
-					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, (int) ((float) x1 * g_665e9c));
+					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) x1 * g_665e9c));
 					cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, x1);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(4, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
 					cm_SendTraceEnd((unsigned int) g_6a5e88);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				} else {
 					cm_SendLogAction((unsigned int) g_6a5e88);
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, gm_ActiveTownIndex, 0);
-					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, (int) ((float) y1 * g_665e9c));
+					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) y1 * g_665e9c));
 					cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, y1);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(4, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
 					cm_SendTraceEnd((unsigned int) g_6a5e88);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				}
 			} else if (w > x1 && ent[k].p4 != 0) {
 				cm_SendLogAction((unsigned int) g_6a5e88);
 				cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, gm_ActiveTownIndex, 0);
-				cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, (int) ((float) x1 * g_665e9c));
+				cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) x1 * g_665e9c));
 				cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, x1);
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-				cm_AppendPacketFieldValue(4, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
-				cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+				cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
+				cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 				cm_RequestChangeAttribute();
 				cm_SendTraceEnd((unsigned int) g_6a5e88);
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-				cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+				cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 				cm_RequestChangeAttribute();
 			} else if (w > y1) {
 				if (ent[k].p8 != 0) {
 					cm_SendLogAction((unsigned int) g_6a5e88);
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, gm_ActiveTownIndex, 0);
-					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, (int) ((float) y1 * g_665e9c));
+					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) y1 * g_665e9c));
 					cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, y1);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(4, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
+					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
 					cm_SendTraceEnd((unsigned int) g_6a5e88);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				} else if (w > x1) {
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
-					cm_AppendPacketFieldValue(2, 1, (short) (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
+					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				}
 			}

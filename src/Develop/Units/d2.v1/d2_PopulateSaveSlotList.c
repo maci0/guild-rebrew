@@ -56,7 +56,7 @@ void __cdecl d2_PopulateSaveSlotList(int a, int b, void *items, void *records, c
     }
     count = vfs_ListFilesByExtension(path, (char *)SAVE_LIST_EXTENSION, records);
     if (count > 16) count = 16;
-    rec = (char *)records;
+    rec = records;
     for (i = 0; i < count; i++, rec += 0x210) {
         file = vfs_Tfopen(rec + 0x109, (char *)SAVE_LIST_OPEN_MODE, vfs_RootDir);
         if (!file) continue;

@@ -33,6 +33,21 @@ extern char* txt_NoEntityName;
 
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x3c - 0x16];
+	int disabled;
+	char pad40[0x4c - 0x40];
+	int value_05c;
+	char pad50[0x5c - 0x50];
+	int value_06c;
+	char pad60[0x2e8 - 0x60];
+	void *associated_object;
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 typedef struct
 {
 	char pad0[0x18];
@@ -103,10 +118,15 @@ void __cdecl d2_CreateGauge(int x, int y, Gauge* s)
 
 /* ADDRESS: GOLDTL 0x005b59c0 */
 /* ADDRESS: GOLDDE 0x005981c0 */
-void __cdecl d2_UpdateGauge(unsigned char* e, fcn_005b59c0_Gauge* g, int full)
+void __cdecl d2_UpdateGauge(int eArg, int gArg, int full)
 {
 	char buf[0x80];
 	BUILDING_PROTOTYPE *rec;
+	unsigned char* e;
+	fcn_005b59c0_Gauge* g;
+
+	e = (unsigned char*) eArg;
+	g = (fcn_005b59c0_Gauge*) gArg;
 
 	rec = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[**(unsigned char**) (e + 0x16c)];
 	d2_SetForm(g->win, 3);

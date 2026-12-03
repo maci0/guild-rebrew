@@ -45,7 +45,6 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 #define d2_SetValueGaugeLabel ((void (__cdecl*)(int,char*))0x46bc60)
 #define d2_SetValueGaugeStepLabels ((void (__cdecl*)(int,int,int,int,int,int,int))0x46bc90)
 #define g_6a4144 ((char*)0x6251f8)
-#define d2_CurrentWindowId (*(int*)0x6ed938)
 #define d2_CurrentWindow (*(char**)0x6ed980)
 #define g_14b5e38 (*(char**)0x144acd8)
 #define g_14b5e3c (*(int*)0x144acdc)
@@ -56,11 +55,6 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 #define g_7e1fa0 ((int*)0x75e160)
 #define g_6640cc (*(float*)0x5ebb68)
 #define g_66292c (*(float*)0x5eb80c)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_CurrentElementId (*(int*)0x5fe710)
 #define OPPONENTS_WINDOW_HEIGHT (*(short*)(d2_CurrentWindow + 0xa))
 #define OPPONENTS_NAME_FORMAT ((char*)0x6251f0)
 #define OPPONENTS_ACCEPT_ACTION 0
@@ -88,7 +82,7 @@ void __cdecl d2_RunChooseOpponentsDialog(int n)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x42c5));
 	d2_SetForm(h, 3);
-	w = (int) (g_6640cc / n * g_66292c);
+	w = (g_6640cc / n * g_66292c);
 	x = (OPPONENTS_WINDOW_HEIGHT - w * n) / 2 + 0xe;
 	for (i = 0; i < n; i++) {
 		sprintf(buf, OPPONENTS_NAME_FORMAT, g_14b5e38, i + 0x41);

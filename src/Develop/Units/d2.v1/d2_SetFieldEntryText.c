@@ -24,7 +24,7 @@ void __cdecl d2_SetFieldEntryText(int index, int text_index)
         memmove(cursor, cursor + *(int*)(record + 0x158),
             strlen(*(char**)(window + 0x2c)) - (cursor - *(char**)(window + 0x2c)) + 1);
     }
-    length = (int)strlen(((char**)0x143a1c0)[text_index]);
+    length = strlen(((char**)0x143a1c0)[text_index]);
     *(int*)(record + 0x158) = length;
     memmove(*(char**)(record + 0x154) + length, *(char**)(record + 0x154),
         strlen(*(char**)(window + 0x2c)) - (*(char**)(record + 0x154) - *(char**)(window + 0x2c)) + 1);

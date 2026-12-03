@@ -1,4 +1,6 @@
 #include "Develop/Units/d3/d3_d3d.h"
+extern char str_D_develop_Units_d3_d3_d3d_c[];
+extern void * d3d_VertexBuffer;
 
 /* ADDRESS: GOLD 0x00437060 */
 void __cdecl d3_SetZEnable(unsigned char mode)
@@ -9,7 +11,7 @@ void __cdecl d3_SetZEnable(unsigned char mode)
 		*(int*) 0xfe79a0 = value;
 		d3d_LastResult = ((int (__stdcall*)(void*, int, int)) (*(int**) obj)[0x58 / 4])(obj, 7, value);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError((char*) 0x5f944c, 0x2bb, (char*) 0x5fa1b8);
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2bb, (char*) 0x5fa1b8);
 		}
 		*(unsigned char*) 0x63342d = mode;
 	}
@@ -24,16 +26,16 @@ void __cdecl d3d_ReleaseRenderDevice(void)
 {
     void* object;
 
-    m_FreeTracked(*(void**)0x633410);
+    m_FreeTracked(d3d_VertexBuffer);
     object = *(void**)0x633420;
-    *(void**)0x633410 = 0;
+    d3d_VertexBuffer = 0;
     if (object != 0) {
         if (*(void**)0x631208 != 0) {
             void* surf = *(void**)0x631208;
             d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
                 (*(void***)surf)[8])(surf, 0, object);
             if (d3d_LastResult != 0)
-                d3d_LogResultError((char*)0x5f944c, 0x2e1, (char*)0x5fa388);
+                d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2e1, (char*)0x5fa388);
             object = *(void**)0x633420;
         }
         dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
@@ -44,7 +46,7 @@ void __cdecl d3d_ReleaseRenderDevice(void)
         d3d_LastResult = ((int (__stdcall*)(void*, void*))
             (*(void***)object)[6])(object, *(void**)0x63341c);
         if (d3d_LastResult != 0)
-            d3d_LogResultError((char*)0x5f944c, 0x2e6, (char*)0x5fa348);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2e6, (char*)0x5fa348);
         object = *(void**)0x63341c;
         dd_ComResult = ((int (__stdcall*)(void*))(*(void***)object)[2])(object);
         *(void**)0x63341c = 0;

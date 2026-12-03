@@ -17,11 +17,11 @@ int* __cdecl d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a
 	int n;
 	int v;
 
-	obj = (int*) m_alloc(0x8038, (char*) 0x67a950);
+	obj = m_alloc(0x8038, (char*) 0x67a950);
 	obj[0] = gridSize;
 	obj[3] = gridSize - 1;
 	obj[2] = (gridSize * gridSize - 1) | (gridSize - 1);
-	p = (char*) m_alloc(gridSize * gridSize, (char*) 0x67a940);
+	p = m_alloc(gridSize * gridSize, (char*) 0x67a940);
 	obj[4] = (int) p;
 	n = obj[0] * obj[0];
 	v = 0x20;

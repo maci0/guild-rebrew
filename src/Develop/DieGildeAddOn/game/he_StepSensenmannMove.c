@@ -62,7 +62,7 @@ int __cdecl he_StepSensenmannMove(char* action)
 						dir[0] = pos1[0] - pos2[0];
 						dir[1] = 0.0f;
 						dir[2] = pos1[2] - pos2[2];
-						len = (float) sqrt((double) (dir[0] * dir[0] + dir[2] * dir[2]));
+						len = sqrt((dir[0] * dir[0] + dir[2] * dir[2]));
 						d3sm_3D2SuperMap(tp_ch_PathGrid, pos1, keys, (int*) flag, &scale);
 						pos1[1] = scale + 80.0f;
 						dir[0] = pos1[0] - pos2[0];

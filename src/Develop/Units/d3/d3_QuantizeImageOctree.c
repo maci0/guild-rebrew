@@ -22,7 +22,7 @@ int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode,
 		d3_FreeOctreeNodes();
 		return 0;
 	}
-	if (!d3_BuildOctreeHistogram((unsigned char*) dst, (unsigned int) (w * h))) {
+	if (!d3_BuildOctreeHistogram(dst, (w * h))) {
 		d3_FreeOctreeNodes();
 		return 0;
 	}

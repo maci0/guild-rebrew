@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Req {
 	unsigned short* s;
 	int id;
@@ -24,7 +25,7 @@ void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
 int __cdecl ai_RunAlchemistryItems(char* e, char* p, char* q)
 {
 	float* d;
-	char* s;
+	OBJECT_INSTANCE* s;
 	char* t;
 	Req request;
 
@@ -41,25 +42,25 @@ int __cdecl ai_RunAlchemistryItems(char* e, char* p, char* q)
 		if (t == 0) {
 			return 0;
 		}
-		s = gm_QueryEntities(*(int*) (t + 0x5d), 2, 6, 0, 0x2a);
+		s = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (t + 0x5d), 2, 6, 0, 0x2a);
 		if (s == 0) {
 			return 0;
 		}
-		t = gm_QueryEntities(*(int*) (s + 0x14), 2, 6, 0, *(int*) (p + 4));
+		t = gm_QueryEntities(s->children, 2, 6, 0, *(int*) (p + 4));
 		if (t == 0 || *(int*) (t + 0xe) <= 1) {
 			return 0;
 		}
-		cm_SendSellObjekt(*(int*) (e + 4), *(int*) (s + 2), *(int*) (p + 4), 1, gm_ActiveTownIndex, 0);
+		cm_SendSellObjekt(*(int*) (e + 4), s->entity_id.s32, *(int*) (p + 4), 1, gm_ActiveTownIndex, 0);
 		return 0x48;
 	}
 	if (*p != 1) {
 		return 0;
 	}
-	s = gm_QueryEntities(*(int*) (e + 0x178), 1, 1, *(int*) (p + 4));
+	s = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (e + 0x178), 1, 1, *(int*) (p + 4));
 	if (!s) {
 		return 0;
 	}
-	d = gm_LookupSpecialObject(*(unsigned short*) s);
+	d = gm_LookupSpecialObject(s->type.u16);
 	if (d) {
 		request.s = (unsigned short*) s;
 		request.id = *(int*) (q + 4);

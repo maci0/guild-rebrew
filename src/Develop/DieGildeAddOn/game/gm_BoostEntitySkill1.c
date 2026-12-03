@@ -10,7 +10,7 @@ int __cdecl gm_BoostEntitySkill1(void *entity, void *request)
     char buf[0x100];
     int r;
 
-    if (*(char *)((char *)entity + 2) == 6) {
+    if (*((char *)entity + 2) == 6) {
         io_FormatTextBuffer(buf, 0x9d);
         r = d2_OpenEntityPicker(entity, buf);
         if (r) {

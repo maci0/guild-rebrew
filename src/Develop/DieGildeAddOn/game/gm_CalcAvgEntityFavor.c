@@ -26,7 +26,7 @@ float __cdecl gm_CalcAvgEntityFavor(int entityIdx, int count, int* ids)
 		}
 	}
 	if (cnt != 0) {
-		return (float)(sum * 0.01 / cnt);
+		return (sum * 0.01 / cnt);
 	}
 	return g_6628cc;
 }

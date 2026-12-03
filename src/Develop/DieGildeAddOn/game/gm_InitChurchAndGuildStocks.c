@@ -2,12 +2,14 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_AllocObjekt(int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_AllocObjekt(int, int, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 unsigned short __cdecl gm_RandomMod(int);
 
@@ -18,9 +20,9 @@ void __cdecl gm_InitChurchAndGuildStocks(void)
 	int ids[8];
 	int* p;
 	int kind;
-	unsigned char* s;
-	char* a;
-	char* b;
+	BUILDING_RECORD* s;
+	OBJECT_INSTANCE* a;
+	OBJECT_INSTANCE* b;
 	int v;
 	int i;
 
@@ -31,14 +33,14 @@ void __cdecl gm_InitChurchAndGuildStocks(void)
 	kinds[3] = 0;
 	p = kinds;
 	do {
-		for (s = gm_StartFilteredEntitySearch(1, 0, kind); s != 0; s = gm_FindNextFilteredEntity()) {
-			a = gm_QueryEntities(*(int*) (s + 0x5d), 1, 0, 0xff);
-			b = gm_QueryEntities(*(int*) (s + 0x5d), 1, 0, 0xfe);
+		for (s = gm_StartFilteredEntitySearch(1, 0, kind); s != 0; s = (BUILDING_RECORD*) gm_FindNextFilteredEntity()) {
+			a = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xff);
+			b = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xfe);
 			if (a == 0) {
-				a = gm_AllocObjekt(*(int*) (s + 1), 0xff, 1);
+				a = gm_AllocObjekt(s->entity_id.s32, 0xff, 1);
 			}
 			if (b == 0) {
-				b = gm_AllocObjekt(*(int*) (s + 1), 0xfe, 1);
+				b = gm_AllocObjekt(s->entity_id.s32, 0xfe, 1);
 			}
 			memset(ids, 0, sizeof(ids));
 			switch (kind) {
@@ -63,12 +65,12 @@ void __cdecl gm_InitChurchAndGuildStocks(void)
 				if (ids[i] == 0) {
 					continue;
 				}
-				if (*s == 0x1e) {
-					cm_SendSellObjekt(*(int*) (a + 2), -1, ids[i], 2, (*(char*)&gm_ActiveTownIndex), 0);
+				if (s->type.u8 == 0x1e) {
+					cm_SendSellObjekt(a->entity_id.s32, -1, ids[i], 2, (*(char*)&gm_ActiveTownIndex), 0);
 				} else {
-					cm_SendSellObjekt(*(int*) (a + 2), -1, ids[i], 2 - (i != 0), (*(char*)&gm_ActiveTownIndex), 0);
+					cm_SendSellObjekt(a->entity_id.s32, -1, ids[i], 2 - (i != 0), (*(char*)&gm_ActiveTownIndex), 0);
 					if (i == 0) {
-						cm_SendSellObjekt(*(int*) (b + 2), -1, ids[0], gm_RandomMod(0x14) + 0x14, (*(char*)&gm_ActiveTownIndex), 0);
+						cm_SendSellObjekt(b->entity_id.s32, -1, ids[0], gm_RandomMod(0x14) + 0x14, (*(char*)&gm_ActiveTownIndex), 0);
 					}
 				}
 				switch (ids[i]) {
@@ -102,7 +104,7 @@ void __cdecl gm_InitChurchAndGuildStocks(void)
 				default:
 					continue;
 				}
-				cm_SendSellObjekt(*(int*) (a + 2), -1, v, 2 - (i != 0), (*(char*)&gm_ActiveTownIndex), 0);
+				cm_SendSellObjekt(a->entity_id.s32, -1, v, 2 - (i != 0), (*(char*)&gm_ActiveTownIndex), 0);
 			}
 		}
 	} while ((kind = *++p) != 0);

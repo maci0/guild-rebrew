@@ -2,6 +2,8 @@
 
 /* Message object handed to cm_SendCopyEntityData: 0xf8 bytes, the stores pin
  * +0x04/+0x08/+0x0c/+0x36/+0x58/+0x5c/+0x60. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct AI_LEVEL_TRAINING_MSG {
 	int f0;                     /* 0x00 */
 	unsigned char f4;           /* 0x04 */
@@ -25,8 +27,8 @@ typedef struct AI_LEVEL_TRAINING_MSG {
 extern float g_664150;
 extern char gm_SlotTableKindView[1];
 
-void* __cdecl gm_LookupEntityRecordById(unsigned int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(unsigned int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl gm_MapEntityStatRange(unsigned char);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 unsigned char __cdecl gm_GetRangeStatId(int, int);
@@ -40,7 +42,7 @@ void __cdecl ai_ScheduleLevelTraining(void)
 	AI_LEVEL_TRAINING_MSG msg;
 	unsigned char* cand[5];
 	int candidateCount;
-	unsigned char* e0;
+	ENTITY_SLOT* e0;
 	int i;
 	int v28;
 	int v29;
@@ -83,8 +85,8 @@ void __cdecl ai_ScheduleLevelTraining(void)
 		if (!*slot) {
 			if (*(unsigned short*) (rec - 2) != 0xffff && rec[6]
 			 && rec[0] < 10 && rec[0] != 6 && rec[0] != 7) {
-				e0 = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
-				v29 = (e0[2] == 6 || e0[2] == 7);
+				e0 = gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
+				v29 = (e0->entity_state.u8 == 6 || e0->entity_state.u8 == 7);
 				candidateCount = 0;
 				ap = (int*) (rec + 0x66);
 				for (i = 5; i != 0; i--, ap++) {
@@ -110,28 +112,28 @@ void __cdecl ai_ScheduleLevelTraining(void)
 					rec -= 2;
 					v6 = gm_MapEntityStatRange(rec[0x164]);
 					v28 = gm_CalcPersonWealth(*(unsigned short*) rec);
-					v29 = (int) ((float) v28 * g_664150);
-					v8 = gm_MapEntityStatRange(e0[0x164]);
-					v28 = gm_CalcPersonWealth(*(unsigned short*) e0);
-					v7 = (int) ((float) v28 * g_664150);
+					v29 = ((float) v28 * g_664150);
+					v8 = gm_MapEntityStatRange(e0->age.u8);
+					v28 = gm_CalcPersonWealth(e0->entity_index.u16);
+					v7 = ((float) v28 * g_664150);
 					if (v6 && !v8) {
 						chosen = rec;
 						stat = v29;
 						arg = v6;
 					} else if (!v6 && v8) {
-						chosen = e0;
+						chosen = (unsigned char *) e0;
 						stat = v7;
 						arg = v8;
 					} else if (rec[2] == 5) {
 						chosen = rec;
 						stat = v29;
 						arg = v6;
-					} else if (e0[2] != 5 && !rec[9]) {
+					} else if (e0->entity_state.u8 != 5 && !rec[9]) {
 						chosen = rec;
 						stat = v29;
 						arg = v6;
 					} else {
-						chosen = e0;
+						chosen = (unsigned char *) e0;
 						stat = v7;
 						arg = v8;
 					}
@@ -161,7 +163,7 @@ void __cdecl ai_ScheduleLevelTraining(void)
 					cm_SendCopyEntityData(&msg);
 					rec += 2;
 				}
-				flags[*(unsigned short*) e0] = 1;
+				flags[e0->entity_index.u16] = 1;
 				flags[*(unsigned short*) (rec - 2)] = 1;
 			} else {
 				*slot = 1;

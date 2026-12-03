@@ -214,7 +214,7 @@ void __cdecl d2_RunGelageDialog(char* a)
 					pkt.type = 0x38;
 					pkt.x8 = ((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
 					pkt.xc = *(int*) (a + 1);
-					pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 1;
 					pkt.x58 = v;
 					cm_SendLogAction(s_6ac730);

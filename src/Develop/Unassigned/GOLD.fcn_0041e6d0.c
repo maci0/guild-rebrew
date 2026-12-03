@@ -8,17 +8,17 @@ void __cdecl d3_UnpackSurfaceRgb(int wert, unsigned char *ziel_0, unsigned char 
     unsigned char n;
     unsigned char out;
 
-    logisch = (unsigned int)wert;
+    logisch = wert;
     n = *(unsigned char *)0x1463579;
-    out = (unsigned char)(logisch >> n);
+    out = (logisch >> n);
     n = *(unsigned char *)0x14650e4;
-    *ziel_0 = (unsigned char)(out << n);
+    *ziel_0 = (out << n);
     n = *(unsigned char *)0x1463578;
-    out = (unsigned char)(logisch >> n);
+    out = (logisch >> n);
     n = *(unsigned char *)0x1463581;
-    *ziel_1 = (unsigned char)(out << n);
+    *ziel_1 = (out << n);
     n = *(unsigned char *)0x1464fbc;
-    out = (unsigned char)(logisch >> n);
+    out = (logisch >> n);
     n = *(unsigned char *)0x1464fc4;
-    *ziel_2 = (unsigned char)(out << n);
+    *ziel_2 = (out << n);
 }

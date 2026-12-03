@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma intrinsic(memcpy)
 
 /* Entity record handed to the production planner (fields used here only). */
@@ -78,7 +79,7 @@ int __cdecl wsprintfA(char*, char*, ...);
 #define slot_at(id) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(id)])
 
 /* Runs the start preconditions and returns ai_CanProduceGood's answer. */
-static __inline int can_start(AI_MASTER_ENTITY* e, void* rec, PRODUCTION_GOODS_RECORD* p, int human)
+static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCTION_GOODS_RECORD* p, int human)
 {
 	char* type;
 	void* obj;
@@ -91,10 +92,10 @@ static __inline int can_start(AI_MASTER_ENTITY* e, void* rec, PRODUCTION_GOODS_R
 	if ((*type == 0x17 || *type == 0x25) && p->unk_3c >= 5) {
 		return 0;
 	}
-	if (*(unsigned char*) ((char*) rec + 0x1c) < p->min_1) {
+	if (rec->f_1c.u8[0] < p->min_1) {
 		return 0;
 	}
-	if (*(unsigned char*) ((char*) rec + 0x1d) < p->min_2) {
+	if (rec->f_1c.u8[1] < p->min_2) {
 		return 0;
 	}
 	if (((OBJECT_PROTOTYPE *)type)->value_036 > p->unk_40) {
@@ -115,7 +116,7 @@ static __inline void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECO
 {
 	p->flags |= 8;
 	ai_PlanGoodIngredients(e, p);
-	e->item = (unsigned short) p->goods_id;
+	e->item = p->goods_id;
 	if (fmt != 0) {
 		wsprintfA(msg, fmt, type_entry(p->goods_id) + 1);
 	}
@@ -200,7 +201,7 @@ void __cdecl ai_RunWorkshopMaster(Master47de* master)
 	}
 
 	slot = slot_at(*(unsigned short*) ((char*) e->root + 0x27));
-	if (*(char*) (slot + 2) == 6 &&
+	if (slot[2] == 6 &&
 	    (id = hp_PickWeightedProdItem(e->root)) != 0) {
 		for (scan = ai_ProductionGoodsPlans, i = 0; (char*) scan < (char*) 0x100dbc0; scan = (PRODUCTION_GOODS_RECORD*) ((char*) scan + 0x58), i++) {
 			if (scan->goods_id == id) {
@@ -307,13 +308,13 @@ after_start:
 		if (*(unsigned short*) slot == 0xffff) {
 			continue;
 		}
-		if (*(char*) (slot + 2) == 0x0a) {
+		if (slot[2] == 0x0a) {
 			continue;
 		}
 		if (*(int*) (slot + 0x16c) != e->root) {
 			continue;
 		}
-		if (*(char*) (slot + 0x165) == 0) {
+		if (slot[0x165] == 0) {
 			continue;
 		}
 		if (*(int*) (slot + 0x184) == 0) {

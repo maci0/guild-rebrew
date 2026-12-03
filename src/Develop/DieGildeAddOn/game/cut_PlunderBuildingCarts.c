@@ -46,7 +46,7 @@ int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacke
 				if (1.0f > v) {
 					v = 1.0f;
 				}
-				soldQty = (int) v;
+				soldQty = v;
 				if (rec != 0) {
 					cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (ent + 6),
 					    *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
@@ -54,12 +54,12 @@ int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacke
 					cm_SendSellObjekt(-1, *(int*) (ent + 6),
 					    *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
 				}
-				total = (int) (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex)
+				total = (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex)
 				    * (float) soldQty + (float) total);
 				ent = gm_NextEntityQueryMatch();
 			}
 			if (rec == 0) {
-				total = (int) ((double) total * 0.5);
+				total = ((double) total * 0.5);
 				cm_RequestMoveCredits(attacker[1], -1, gm_ActiveTownIndex, total);
 			}
 			ent = gm_GetEntityTableEntry(cut_CombatDefenderEntity);

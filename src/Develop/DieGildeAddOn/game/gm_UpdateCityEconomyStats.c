@@ -77,8 +77,8 @@ void __cdecl gm_UpdateCityEconomyStats(char* a)
 		}
 	}
 	for (j = 0; j < 5; j++) {
-		*(unsigned char*) (ECO_AVG_BASE + j) = (unsigned char) ((double) acc[j] / (double) count);
+		*(unsigned char*) (ECO_AVG_BASE + j) = ((double) acc[j] / (double) count);
 	}
-	*(unsigned char*) ECO_AVG_5 = (unsigned char) ((double) sum / (double) count);
+	*(unsigned char*) ECO_AVG_5 = ((double) sum / (double) count);
 	gm_PostPeriodicCityReport();
 }

@@ -19,7 +19,7 @@ int __cdecl ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 	if (j < 0 || i < 0) {
 		map = *(char**) (obj + 4);
 		n = *(int*) (map + 0x20);
-		best = (float) (n * n * 2);
+		best = (n * n * 2);
 		i = -1;
 		j = -1;
 		if (n <= 0)
@@ -33,7 +33,7 @@ int __cdecl ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 				if (*cell == 6 || *cell == 0xb) {
 					d = dy * dy + dx * dx;
 					if ((float) d < best) {
-						best = (float) d;
+						best = d;
 						i = col;
 						j = row;
 					}

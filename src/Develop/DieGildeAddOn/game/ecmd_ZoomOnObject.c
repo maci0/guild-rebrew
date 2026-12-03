@@ -1,10 +1,11 @@
 extern char g_6b5cbc[];
+extern int d3_CameraAnimating;
 int __cdecl d3_FindSceneObject(int, int, int, int);
 void __cdecl d3_AnimateCameraToNode(int, int);
 
 #if defined(REBREW_GOLD)
 char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
-#define g_6b5cbc ((char*) 0x6310e4)
+#define g_6b5cbc ((char*) &d3_CameraAnimating)
 #define ZOOM_TASK 0x21f8
 #define ZOOM_SCRIPT 0x21d4
 #define d3_FindSceneObject(a, b, c, d) ((int) d3_FindSceneObjectGold((char*) (a), (b), (char*) (c), (char*) (d)))

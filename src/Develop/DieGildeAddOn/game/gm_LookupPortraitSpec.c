@@ -4,6 +4,11 @@ extern char g_770b80[];
 extern unsigned char g_entity_type_bytes[];
 extern char gm_EntityAgeField[];
 extern char gm_EntityAgeLimitField[];
+extern char g_690648[];
+extern char g_690f98[];
+extern char g_SpyHeadSets[];
+extern char gm_FemaleHeadSets[];
+extern char gm_MaleHeadSets[];
 int __cdecl gm_RandomMod(unsigned short);
 void __cdecl gm_ResolveHeadIconSlots(void*);
 
@@ -47,12 +52,12 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
         return result;
     }
     if (g_770b80[off + 2] == 0x11)
-        return (CHARACTER_PORTRAIT_SPEC*) 0x617378 + (unsigned short) gm_RandomMod(3);
+        return (CHARACTER_PORTRAIT_SPEC*) g_SpyHeadSets + (unsigned short) gm_RandomMod(3);
     if (kind) {
         if (g_770b80[off + 9] == 0)
-            table = (CHARACTER_PORTRAIT_SPEC*) 0x612bb8;
+            table = (CHARACTER_PORTRAIT_SPEC*) gm_MaleHeadSets;
         else if (g_770b80[off + 9] == 1)
-            table = (CHARACTER_PORTRAIT_SPEC*) 0x6144f8;
+            table = (CHARACTER_PORTRAIT_SPEC*) gm_FemaleHeadSets;
         current = table;
         do {
             if (!current->id)
@@ -70,9 +75,9 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
     kind = *(unsigned char*) (g_770b80 + off + 0x165);
     if (kind) {
         if (g_770b80[off + 9] == 0)
-            table = (CHARACTER_PORTRAIT_SPEC*) 0x611918;
+            table = (CHARACTER_PORTRAIT_SPEC*) g_690648;
         else if (g_770b80[off + 9] == 1)
-            table = (CHARACTER_PORTRAIT_SPEC*) 0x612268;
+            table = (CHARACTER_PORTRAIT_SPEC*) g_690f98;
         current = table;
         do {
             if (!current->id) {
@@ -90,8 +95,8 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
         } while (i < 0x23);
     }
     if (g_770b80[off + 9] == 0)
-        table = (CHARACTER_PORTRAIT_SPEC*) 0x611918;
+        table = (CHARACTER_PORTRAIT_SPEC*) g_690648;
     else if (g_770b80[off + 9] == 1)
-        table = (CHARACTER_PORTRAIT_SPEC*) 0x612268;
+        table = (CHARACTER_PORTRAIT_SPEC*) g_690f98;
     return table;
 }

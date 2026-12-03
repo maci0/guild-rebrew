@@ -236,11 +236,11 @@ label_53df85:
 #if defined(REBREW_GOLD)
 								statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
 								*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
-								*(char*) (HISTORY_STATS_ADDRESS + 4) = (char) statRecord.w[2];
+								*(char*) (HISTORY_STATS_ADDRESS + 4) = statRecord.w[2];
 #else
 								p = gm_GetStatRecord(buf, *(unsigned char *) HISTORY_PROFESSION_ADDRESS);
 								*(int *) HISTORY_STATS_ADDRESS = *p;
-								*(char *) (HISTORY_STATS_ADDRESS + 4) = (char) *(unsigned short *) &p[1];
+								*(char *) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short *) &p[1];
 #endif
 								g_7e2468 =
 								    gm_FindHeadIconIndex((const char *) HISTORY_HEAD_NAME_ADDRESS) + 0x639;

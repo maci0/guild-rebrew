@@ -1,6 +1,9 @@
 #include <string.h>
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -20,11 +23,11 @@ int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
 void __cdecl cm_SendBlockCharacter(int, int, int);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_SetupEntityQuery(char*);
-char* __cdecl gm_SearchTable67(int);
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_SetupEntityQuery(char*);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_AssignActionSlot(unsigned char*, char*, unsigned int, unsigned char*);
@@ -95,7 +98,7 @@ void __cdecl he_RunEntfuehren(char* action)
 	char buf[0x200];
 	char* obj;
 	char* ent;
-	char* hs;
+	ENTITY_SLOT* hs;
 	char* ent2;
 	char* p;
 	char* r;
@@ -124,8 +127,8 @@ void __cdecl he_RunEntfuehren(char* action)
 		p = action + 0x8c;
 		do {
 			if (*(int*) p != -1) {
-				hs = (char*) gm_LookupEntityRecordById(*(int*) p);
-				he_AssignActionSlot(0, 0, *(unsigned short*) hs, (unsigned char*) action);
+				hs = gm_LookupEntityRecordById(*(int*) p);
+				he_AssignActionSlot(0, 0, hs->entity_index.u16, (unsigned char*) action);
 				cm_SendCancelCharacterActions(*(int*) p);
 				ch_StartMovement(*(int*) p, *(int*) (obj + 1), *(int*) (ent + 2), 0, 1,
 				             (char*) ENTFUEHREN_MOVE_TAG);
@@ -146,11 +149,11 @@ void __cdecl he_RunEntfuehren(char* action)
 			if (*(int*) p == -1) {
 				continue;
 			}
-			hs = (char*) gm_LookupEntityRecordById(*(int*) p);
-			if (*(int*) (hs + 0x184) == 0) {
+			hs = gm_LookupEntityRecordById(*(int*) p);
+			if (hs->f_184.s32 == 0) {
 				continue;
 			}
-			if (gm_IsEntityAtBuilding(hs, ent2) == 0) {
+			if (gm_IsEntityAtBuilding((char *) hs, ent2) == 0) {
 				goto used;
 			}
 		}
@@ -164,8 +167,8 @@ void __cdecl he_RunEntfuehren(char* action)
 		return;
 	case 2:
 		obj = (char*) gm_LookupEntityRecordById(*(int*) (action + 0xac));
-		hs = (char*) gm_LookupEntityRecordById(
-		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + (unsigned short) *(unsigned short*) (action + 8) * 0x21c));
+		hs = gm_LookupEntityRecordById(
+		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + *(unsigned short*) (action + 8) * 0x21c));
 		ent = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
 		if (ent == 0 || obj == 0 || hs == 0) {
 			*(int*) (action + 0x70) = -1;
@@ -190,7 +193,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			}
 			p += 4;
 		} while (--n != 0);
-		countf = (float) cnt;
+		countf = cnt;
 		t = gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1);
 		if ((float) ((((float) t * 0.01f + g_6629c8) *
 		              (countf * 0.1f + flt_1_0) *
@@ -200,9 +203,9 @@ void __cdecl he_RunEntfuehren(char* action)
 			sel = 1;
 		}
 		if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {
-			if (*(unsigned char*) (hs + 2) == 6 || *(unsigned char*) (hs + 2) == 7) {
+			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
 				io_FormatTextBuffer(buf, 0xff4);
-				he_PostEntityMessage(*(int*) (hs + 4), -1, buf, 0, 0x5fa, 0);
+				he_PostEntityMessage(hs->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 			}
 			*(int*) (action + 0x70) = -1;
 			return;
@@ -218,10 +221,10 @@ void __cdecl he_RunEntfuehren(char* action)
 				cm_RequestChrMoveToUniverse(*(int*) (obj + 4), *(int*) (ent + 1), *(int*) (r + 2),
 				             (char*) ENTFUEHREN_CAPTURE_TAG);
 			}
-			if (*(unsigned char*) (hs + 2) == 6 || *(unsigned char*) (hs + 2) == 7) {
+			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
 				io_FormatTextBuffer(buf, 0x19bc, 0x19c1, *(unsigned short*) obj,
 				             *(unsigned short*) obj, ent);
-				he_MessageBoxQuickjump(*(int*) (hs + 4), *(int*) (hs + 4), buf, 0, 0x5fa,
+				he_MessageBoxQuickjump(hs->entity_id.s32, hs->entity_id.s32, buf, 0, 0x5fa,
 				             *(int*) (ent + 1), *(int*) (r + 2), 0, (char*) ENTFUEHREN_SUCCESS_TAG);
 			}
 			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
@@ -236,7 +239,7 @@ void __cdecl he_RunEntfuehren(char* action)
 						continue;
 					}
 					if (*(int*) n == *(int*) (obj + 4) ||
-					    *(int*) n == *(int*) (hs + 4)) {
+					    *(int*) n == hs->entity_id.s32) {
 						continue;
 					}
 					io_FormatTextBuffer(buf, 0x19c0, *(unsigned short*) obj);
@@ -244,7 +247,7 @@ void __cdecl he_RunEntfuehren(char* action)
 				}
 			}
 			cm_BeginPacketFieldDelta(ent, *(int*) (ent + 1));
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) (ent - cm_PacketDeltaBase + 0x65), obj + 4);
+			cm_AppendPacketFieldDelta(4, 1, (ent - cm_PacketDeltaBase + 0x65), obj + 4);
 			cm_RequestChangeAttribute();
 			cm_SendBlockCharacter(*(int*) (obj + 4), 5, 0);
 			{
@@ -252,7 +255,7 @@ void __cdecl he_RunEntfuehren(char* action)
 
 				memset(&msg, 0, sizeof(msg));
 				msg.kind = 0x3d;
-				msg.who = *(int*) (hs + 4);
+				msg.who = hs->entity_id.s32;
 				msg.target = *(int*) (ent + 1);
 				msg.when = gm_GameTime;
 				msg.flag = 0x12;
@@ -261,13 +264,13 @@ void __cdecl he_RunEntfuehren(char* action)
 				cm_SendCopyEntityData((int) &msg);
 			}
 		} else {
-			if (*(unsigned char*) (hs + 2) == 6 || *(unsigned char*) (hs + 2) == 7) {
+			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
 				io_FormatTextBuffer(buf, 0x19bd, *(unsigned short*) obj, 0x19c1);
-				he_PostEntityMessage(*(int*) (hs + 4), *(int*) (hs + 4), buf, 1, 0x5f0,
+				he_PostEntityMessage(hs->entity_id.s32, hs->entity_id.s32, buf, 1, 0x5f0,
 				             (char*) ENTFUEHREN_FAILURE_TAG);
 			}
 			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
-				io_FormatTextBuffer(buf, 0x19bf, *(unsigned short*) hs);
+				io_FormatTextBuffer(buf, 0x19bf, hs->entity_index.u16);
 				he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 1, 0x5fa, 0);
 			}
 			i = 8;
@@ -277,7 +280,7 @@ void __cdecl he_RunEntfuehren(char* action)
 					r = (char*) gm_LookupEntityRecordById(*(int*) p);
 					upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
 					gm_ApplyEntityHealthDelta(*(unsigned short*) r,
-					             (int) -((double) upto * g_6653f8 +
+					             -((double) upto * g_6653f8 +
 					                     (double) *(float*) (r + 0x1c) * 0.5));
 				}
 				p += 4;
@@ -305,7 +308,7 @@ void __cdecl he_RunEntfuehren(char* action)
 		n = 8;
 		do {
 			if (*(int*) p != -1) {
-				hs = (char*) gm_LookupEntityRecordById(*(int*) p);
+				hs = gm_LookupEntityRecordById(*(int*) p);
 				if (hs != 0) {
 					cm_SendCancelCharacterActions(*(int*) p);
 					if (obj != 0) {
@@ -313,7 +316,7 @@ void __cdecl he_RunEntfuehren(char* action)
 							ch_StartMovement(*(int*) p, *(int*) (obj + 1),
 							             *(int*) (i + 2), 0, 0, (char*) ENTFUEHREN_MOVE_TAG);
 						}
-						he_AssignActionSlot((unsigned char*) obj, 0, *(unsigned short*) hs, 0);
+						he_AssignActionSlot((unsigned char*) obj, 0, hs->entity_index.u16, 0);
 					}
 				}
 			}

@@ -106,7 +106,7 @@ char __cdecl d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_V
 						r = d;
 					}
 				}
-				r = (float)sqrt(r);
+				r = sqrt(r);
 			done:
 				ok = 1;
 				if (radius != 0) {
@@ -174,7 +174,7 @@ char __cdecl d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE
 						r = d;
 					}
 				}
-				r = (float)sqrt(r);
+				r = sqrt(r);
 			done:
 				ok = 1;
 				if (radius != 0) {

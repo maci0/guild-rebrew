@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_9b8f44[];
 extern char g_1043378[];
 extern char g_772ea0[];
@@ -32,7 +33,7 @@ void __cdecl cut_FadeToBlack(void);
 void __cdecl d3_DestroyObject(int);
 void __cdecl sb_ReleaseSampleBank(int);
 void __cdecl gv_SpawnIfPending(int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl ch_DestroyCharacter(int);
 void __cdecl cut_CleanupCutscene(void);
@@ -45,7 +46,7 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 {
 	int i;
 	int v;
-	char* p;
+	ENTITY_SLOT* p;
 	int* q;
 
 	cut_FadeToBlack();
@@ -56,19 +57,19 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 	}
 	sb_ReleaseSampleBank(*(int*) &g_772ebc);
 	sb_ReleaseSampleBank(*(int*) &g_772ec0);
-	sb_ReleaseSampleBank(*(int*) &cut_BombSampleBank);
+	sb_ReleaseSampleBank(*&cut_BombSampleBank);
 	sb_ReleaseSampleBank(*(int*) &g_772ec8);
 	sb_ReleaseSampleBank(*(int*) &g_772ecc);
 	sb_ReleaseSampleBank(*(int*) &g_772ed0);
-	sb_ReleaseSampleBank(*(int*) &g_772ed4);
-	sb_ReleaseSampleBank(*(int*) &g_772edc);
-	sb_ReleaseSampleBank(*(int*) &g_772ee4);
+	sb_ReleaseSampleBank(*&g_772ed4);
+	sb_ReleaseSampleBank(*&g_772edc);
+	sb_ReleaseSampleBank(*&g_772ee4);
 	sb_ReleaseSampleBank(*(int*) &g_772eec);
 	sb_ReleaseSampleBank(*(int*) &g_772ef4);
 	if (*(int*) &g_772f00 != *(int*) &g_772f04) {
-		sb_ReleaseSampleBank(*(int*) &g_772ed8);
-		sb_ReleaseSampleBank(*(int*) &g_772ee0);
-		sb_ReleaseSampleBank(*(int*) &g_772ee8);
+		sb_ReleaseSampleBank(*&g_772ed8);
+		sb_ReleaseSampleBank(*&g_772ee0);
+		sb_ReleaseSampleBank(*&g_772ee8);
 		sb_ReleaseSampleBank(*(int*) &g_772ef0);
 		sb_ReleaseSampleBank(*(int*) &g_772ef8);
 	}
@@ -85,15 +86,15 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 		if (*(unsigned short*) ((char*) q - 0x184) != 0xffff && *q) {
 			v = *(int*) (dlg + 0xc);
 			if (v ==
-			        *(int*) ((unsigned short) gm_LocalPlayerSlot *
+			        *(int*) (gm_LocalPlayerSlot *
 			                     0x21c +
 			                 (int) &gm_EntityIdField) ||
 			    nt_ClientSocket == -1) {
 				p = gm_LookupEntityRecordById(*(int*) ((char*) q - 0x180));
-				if (p[2] != 11) {
-					gm_ApplyEntityHealthDelta(*(unsigned short*) p,
+				if (p->entity_state.c != 11) {
+					gm_ApplyEntityHealthDelta(p->entity_index.u16,
 					             *(int*) ((char*) q - 0x160) -
-					                 *(int*) (p + 0x24));
+					                 p->f_24);
 				}
 			}
 			ch_DestroyCharacter(*q);

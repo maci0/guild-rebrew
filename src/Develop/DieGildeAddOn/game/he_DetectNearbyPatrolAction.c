@@ -4,6 +4,7 @@
 #include <math.h>
 
 // SIZE 0x10
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 struct search {
 	char* who;
 	float range;
@@ -28,7 +29,7 @@ int __cdecl cm_SendSetHE(int, char*);
 int __cdecl he_DetectNearbyPatrolAction(struct search* query)
 {
 	char* found;
-	char* guard;
+	ENTITY_SLOT* guard;
 	char* patrol;
 	char* who_pos;
 	char* guard_pos;
@@ -50,9 +51,9 @@ int __cdecl he_DetectNearbyPatrolAction(struct search* query)
 			continue;
 		}
 		for (j = 0; j < 4; j++) {
-			if (((int*) (patrol + 0xc4))[j] != -1 && (guard = gm_LookupEntityRecordById(((int*) (patrol + 0xc4))[j])) != 0) {
+			if (((int*) (patrol + 0xc4))[j] != -1 && (guard = (ENTITY_SLOT*) gm_LookupEntityRecordById(((int*) (patrol + 0xc4))[j])) != 0) {
 				who_pos = *(char**) (query->who + 0x61);
-				guard_pos = *(char**) (*(char**) (guard + 0x184) + 0x34);
+				guard_pos = *(char**) (guard->f_184.p + 0x34);
 				dx = *(float*) (who_pos + 0x4c) - *(float*) (guard_pos + 0x4c);
 				dy = *(float*) (who_pos + 0x50) - *(float*) (guard_pos + 0x50);
 				dz = *(float*) (who_pos + 0x54) - *(float*) (guard_pos + 0x54);
@@ -70,7 +71,7 @@ int __cdecl he_DetectNearbyPatrolAction(struct search* query)
 	for (j = 0; j < 4; j++) {
 		if (((int*) (found + 0xc4))[j] != -1 && gm_LookupEntityRecordById(((int*) (found + 0xc4))[j]) != 0) {
 			cm_SendCancelCharacterActions(((int*) (found + 0xc4))[j]);
-			if (*(int*) (guard + 4) == ((int*) (found + 0xc4))[j]) {
+			if (guard->entity_id.s32 == ((int*) (found + 0xc4))[j]) {
 				cm_RequestPlayAnimation(((int*) (found + 0xc4))[j], "gestik/herranwinken", 2);
 			}
 			ch_StartMovement(((int*) (found + 0xc4))[j], *(int*) (query->who + 1), -1, 0, 1, "Detected");

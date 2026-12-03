@@ -144,7 +144,7 @@ alloc:
 			rec->f14 = 0;
 			rec->f18 = 0;
 			rec->f70 = -1;
-			rec->f98 = (unsigned char) ((node->f215 >> 1) & 1);
+			rec->f98 = ((node->f215 >> 1) & 1);
 			rec->f1c = 0;
 			rec->f20 = 0;
 			rec->f24 = 0;
@@ -179,8 +179,8 @@ alloc:
 						off += 4;
 						lim += lim;
 					} while (off < 8);
-					if (lim >= *(unsigned int*) &g_10405fc) {
-						lim = *(unsigned int*) &g_10405fc;
+					if (lim >= *&g_10405fc) {
+						lim = *&g_10405fc;
 					}
 				}
 				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(rec,
@@ -198,7 +198,7 @@ alloc:
 			goto end;
 		}
 		if (rec->fc != 0) {
-			*(int*) (rec->fc + 8) = *(int*) &g_6b8008;
+			*(int*) (rec->fc + 8) = *&g_6b8008;
 		}
 		m = node->p1ec;
 		p1 = (char*) node->p1cc;

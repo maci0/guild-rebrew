@@ -7,5 +7,5 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
 
 int __cdecl fcn_004011f0(void* a, void* x)
 {
-	return vfs_ReadData((char*) x, 4, 1, (char*) a);
+	return vfs_ReadData(x, 4, 1, a);
 }

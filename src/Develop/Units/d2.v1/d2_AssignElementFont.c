@@ -11,10 +11,10 @@ void __cdecl d2_AssignElementFont(int id, int value)
 	GuiEnt* s;
 
 	s = &g_00f8f080[id];
-	s->font = (short) value;
+	s->font = value;
 	switch (s->kind) {
 	case 0x40:
-		g_00f8f120[s->bild_offset].font = (short) value;
+		g_00f8f120[s->bild_offset].font = value;
 		break;
 	case 0x41:
 		g_fa6158[s->bild_offset * 0x58] = value;

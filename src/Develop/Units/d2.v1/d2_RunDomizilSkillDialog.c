@@ -92,7 +92,7 @@ int __cdecl d2_RunDomizilSkillDialog(char* e, int* unused)
 					ahm_SendSetFloatValue(p, (float) c / n * f * 0.75f);
 					r = 1;
 					d2_DialogCloseRequested = 1;
-					cm_RequestMoveCredits(*(int*) (p + 4), ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, gm_ActiveTownIndex, c);
+					cm_RequestMoveCredits(*(int*) (p + 4), (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, gm_ActiveTownIndex, c);
 				}
 			} else if (d2_CurrentElementId == cancel) {
 				d2_DialogCloseRequested = 1;

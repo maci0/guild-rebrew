@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct
 {
 	char type;
@@ -13,12 +14,12 @@ extern unsigned char* lpGebaeudePROT;
 void* __cdecl gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x004d8c20 */
-void* __cdecl ahm_GetWorkshopOwner(unsigned char* building)
+void* __cdecl ahm_GetWorkshopOwner(BUILDING_RECORD* building)
 {
 	int* idPtr;
 
-	if (((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[building[0]].category)) == 0x1e) {
-		idPtr = *(int**) (building + 0x65);
+	if (((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[building->type.u8].category)) == 0x1e) {
+		idPtr = building->f_65.ip;
 		if (idPtr != 0) {
 			return gm_LookupEntityRecordById(*idPtr);
 		}

@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int lpGebaeudeINST;
 extern int lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
@@ -30,6 +31,9 @@ typedef struct {
 	short d;
 } UIPos;
 #pragma pack(pop)
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
+extern int gm_SlotTableKindView[768];
 
 #define COPY_UI(q) \
 	*(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
@@ -42,7 +46,7 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 	int limits[2];
 	int v34;
 	int v38;
-	char* ent;
+	BUILDING_RECORD* ent;
 	char* obj;
 	int found;
 	int n;
@@ -82,8 +86,8 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 			return;
 		}
 		if (0.3 < ts[3]) {
-			*(float*) (p + 0xb0) = (float) fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
-			*(float*) (p + 0xb4) = (float) fabs(*(float*) (p + 0xb4));
+			*(float*) (p + 0xb0) = fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
+			*(float*) (p + 0xb4) = fabs(*(float*) (p + 0xb4));
 			*(int*) (p + 0x84) = cm_SendSetHE(6, p);
 			return;
 		}
@@ -91,7 +95,7 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 		*(short*) (p + 0x56) = 0xf;
 		goto anim7;
 	case 2:
-		if (*(unsigned short*) ((char*) gm_GameTime + 4) >= 0x14) {
+		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
 inc_anim7:
 			*(int*) (p + 0x58) += 1;
@@ -140,11 +144,11 @@ anim7:
 		n = 0x100;
 		v = (unsigned short) gm_RandomMod(0x100);
 		while (n != 0) {
-			ent = (char*) (lpGebaeudeINST + v * 0xa9);
-			type = *(unsigned char*) ent;
+			ent = (BUILDING_RECORD*) (lpGebaeudeINST + v * 0xa9);
+			type = ent->type.u8;
 			if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category == 1 &&
 			    gm_GetBuildingSlotLimits(type, limits) != 0 &&
-			    *(unsigned char*) (ent + 0x65) < (unsigned short) limits[0]) {
+			    ent->f_65.u8 < (unsigned short) limits[0]) {
 				found = 1;
 			}
 			n--;
@@ -154,7 +158,7 @@ anim7:
 			}
 		}
 		if (found)
-			cm_RequestSetWohnsitz(*(int*) (obj + 4), *(int*) (ent + 1));
+			cm_RequestSetWohnsitz(*(int*) (obj + 4), ent->entity_id.s32);
 		i = gm_RandomMod(0x32);
 		cm_RequestTransferCurrencyNoKill(*(int*) (obj + 4), -1, gm_ActiveTownIndex, ((i & 0xffff) + 0x33) * 0x20);
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 4));
@@ -167,7 +171,7 @@ anim7:
 		*(int*) (p + 0x84) = cm_SendSetHE(1, p);
 		return;
 	case 6:
-		if (*(unsigned short*) ((char*) gm_GameTime + 4) >= 0x14) {
+		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
 			goto inc_anim7;
 		}
@@ -177,9 +181,9 @@ anim7:
 			n = 0x300;
 			do {
 				key = v * 0x21c;
-				if (*(unsigned short*) (key + 0x7f4ca0) != 0xffff &&
+				if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
 				    *(char*) (key + 0x7f4ca8) != 0 &&
-				    *(char*) (key + 0x7f4ca2) == 0 &&
+				    *(key + (char*) gm_SlotTableKindView) == 0 &&
 				    *(int*) (key + 0x7f4e0c) == 0) {
 					gm_ApplyEntityHealthDelta(v, -2000);
 					*(int*) (p + 0xac) += 1;
@@ -204,21 +208,21 @@ anim7:
 		n = 0x300;
 		do {
 			key = v * 0x21c;
-			if (*(unsigned short*) (key + 0x7f4ca0) != 0xffff &&
+			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
 			    *(char*) (key + 0x7f4ca8) != 0 &&
-			    ((*(char*) (key + 0x7f4ca2) == 0 &&
+			    ((*(key + (char*) gm_SlotTableKindView) == 0 &&
 			      *(int*) (key + 0x7f4e10) == 0) ||
-			     (*(char*) (key + 0x7f4ca2) == 1 &&
+			     (*(key + (char*) gm_SlotTableKindView) == 1 &&
 			      *(int*) (key + 0x7f4e10) == 0))) {
 				found = 0;
 				i = 0x100;
 				idx = (unsigned short) gm_RandomMod(0x100);
 				while (i != 0) {
-					ent = (char*) (lpGebaeudeINST + idx * 0xa9);
-					type = *(unsigned char*) ent;
+					ent = (BUILDING_RECORD*) (lpGebaeudeINST + idx * 0xa9);
+					type = ent->type.u8;
 					if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category == 1 &&
 					    gm_GetBuildingSlotLimits(type, limits) != 0 &&
-					    *(unsigned char*) (ent + 0x65) < (unsigned short) limits[0]) {
+					    ent->f_65.u8 < (unsigned short) limits[0]) {
 						found = 1;
 					}
 					i--;
@@ -228,7 +232,7 @@ anim7:
 					}
 				}
 				if (found != 0) {
-					cm_RequestSetWohnsitz(*(int*) (key + 0x7f4ca4), *(int*) (ent + 1));
+					cm_RequestSetWohnsitz(*(int*) (key + gm_EntityIdField), ent->entity_id.s32);
 				}
 				break;
 			}

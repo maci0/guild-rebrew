@@ -64,9 +64,9 @@ void __cdecl d2_RunAblassDialog(char* churchBuilding)
 		factor = 1.5f;
 		if (*(unsigned short*) (churchBuilding + 0x27) != gm_LocalPlayerSlot)
 			factor = (200.0f - gm_CalcEntityFavor(gm_LocalPlayerSlot, *(unsigned short*) (churchBuilding + 0x27), 1)) * 0.01f;
-		cost = (int) ((float) kind * factor * scale);
+		cost = ((float) kind * factor * scale);
 		scaledPrice = (double) cost * 0.1;
-		cost = (int) (320000.0 < (scaledPrice > 3200.0 ? scaledPrice : 3200.0) ? 320000.0 : (scaledPrice > 3200.0 ? scaledPrice : 3200.0));
+		cost = (320000.0 < (scaledPrice > 3200.0 ? scaledPrice : 3200.0) ? 320000.0 : (scaledPrice > 3200.0 ? scaledPrice : 3200.0));
 		if (gm_HasActiveSpecialObject((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 0x2c6) != 0)
 			cost = cost / 2;
 	}
@@ -98,7 +98,7 @@ void __cdecl d2_RunAblassDialog(char* churchBuilding)
 			gs_ClearTargetStraftaten(*(int*) (rec + 4), count);
 			if (*(unsigned short*) (churchBuilding + 0x27) != 0xffff
 				&& *(unsigned short*) (churchBuilding + 0x27) != gm_LocalPlayerSlot) {
-				val = (int) (cost / log10((double) cost));
+				val = (cost / log10(cost));
 				cm_RequestMoveCredits(-1, *(int*) (rec + 4), gm_ActiveTownIndex, cost);
 				sel = cm_RequestMoveCredits(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(churchBuilding + 0x27)] + 4),
 					-1, gm_ActiveTownIndex, val);

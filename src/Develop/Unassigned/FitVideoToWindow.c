@@ -52,7 +52,7 @@ int __cdecl FitVideoToWindow(int id)
 					return 0;
 				}
 				w = (rc.right - rc.left) * w;
-				nh = (long) ((float) w / x);
+				nh = ((float) w / x);
 				rc.top = ((rc.bottom - rc.top) >> 1) - (nh >> 1);
 				rc.bottom = nh + rc.top;
 			}

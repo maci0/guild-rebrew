@@ -8,11 +8,11 @@ int __cdecl io_AcquireMouse(int enable)
 	INPUT_DEVICE* obj;
 
 #ifdef REBREW_GOLD
-	obj = *(INPUT_DEVICE**) 0x14673cc;
+	obj = io_KeyboardDevice;
 #elif defined(REBREW_GOLDDE)
-	obj = *(INPUT_DEVICE**) 0x147380c;
+	obj = io_KeyboardDevice;
 #else
-	obj = *(INPUT_DEVICE**) 0x14ce90c;
+	obj = io_KeyboardDevice;
 #endif
 	if (obj == 0) {
 		return 0;

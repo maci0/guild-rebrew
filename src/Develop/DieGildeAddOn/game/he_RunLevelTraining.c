@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(push, 1)
 
 
@@ -33,7 +34,7 @@ int __cdecl gm_RandomMod(int n);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_RequestSetEntityLevel(int, int);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl cm_SendSetHE(int a1, char* e);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
@@ -49,7 +50,7 @@ void __cdecl he_RunLevelTraining(char* t)
 	int b;
 	char buf[0x100];
 	ENTITY_RECORD* e;
-	char* p;
+	ENTITY_SLOT* p;
 	int h;
 
 	if (*(int*) (t + 0x70) == -2 || *(int*) (t + 0x70) == -1) {
@@ -74,21 +75,21 @@ void __cdecl he_RunLevelTraining(char* t)
 		cm_RequestSetEntityLevel(e->entity_id, *(unsigned char*) (t + 0xb0));
 		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 		if (p == 0) {
-			*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x1a9c, e->entity_index, (e->gender ? 0x18f : 0x130) + *(unsigned char*) (t + 0xb0));
-		h = *(int*) (p + 4);
+		h = p->entity_id.s32;
 		he_PostEntityMessage(h, h, buf, 0, 0x5f4, 0);
-		*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 		cm_SendSetHE(-1, t);
 		return;
 	case 0:
 		e = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
 		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 		if (p == 0) {
-			*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
 			return;
 		}
@@ -96,7 +97,7 @@ void __cdecl he_RunLevelTraining(char* t)
 		t[0xb8]++;
 		*(short*) (t + 0x56) += 0x18;
 		cm_SendSetHE((unsigned char) t[0xb8] >= 3, t);
-		he_RegisterApEvent(*(unsigned short*) p, buf, 0, -*(int*) (t + 0xb4));
+		he_RegisterApEvent(p->entity_index.u16, buf, 0, -*(int*) (t + 0xb4));
 		return;
 	}
 }

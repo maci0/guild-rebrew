@@ -20,7 +20,7 @@ void __cdecl d2_RestoreFormPageTextures(int slot)
 			continue;
 		}
 		if (*name != 0) {
-			tex = (char*) d3_FindTextureByName(name);
+			tex = d3_FindTextureByName(name);
 			if (tex != 0) {
 				size = *(int*) (tex + 0x74);
 				if (i == 0) {

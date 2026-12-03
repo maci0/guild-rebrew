@@ -1,13 +1,14 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short __cdecl gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
 void __cdecl cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004f3ba0 */
-int __cdecl gm_ConsumeRandomEntitySlotBit(char* o)
+int __cdecl gm_ConsumeRandomEntitySlotBit(ENTITY_SLOT* o)
 {
 	int has[4];
 	unsigned int flags;
@@ -22,16 +23,16 @@ int __cdecl gm_ConsumeRandomEntitySlotBit(char* o)
 	has[1] = 0;
 	has[2] = 0;
 	has[3] = 0;
-	if ((*(unsigned int*) (o + 0x2c) & 0xf0) > 0) {
+	if ((o->f_2c.u32 & 0xf0) > 0) {
 		has[0] = 1;
 	}
-	if ((*(unsigned int*) (o + 0x2c) & 0xf00) > 0) {
+	if ((o->f_2c.u32 & 0xf00) > 0) {
 		has[1] = 1;
 	}
-	if ((*(unsigned int*) (o + 0x2c) & 0x3000) > 0) {
+	if ((o->f_2c.u32 & 0x3000) > 0) {
 		has[2] = 1;
 	}
-	if ((*(unsigned int*) (o + 0x2c) & 0x1c000) > 0) {
+	if ((o->f_2c.u32 & 0x1c000) > 0) {
 		has[3] = 1;
 	}
 	i = gm_RandomMod(4);
@@ -47,7 +48,7 @@ int __cdecl gm_ConsumeRandomEntitySlotBit(char* o)
 	if (idx == -1) {
 		return 0;
 	}
-	f = *(unsigned int*) (o + 0x2c);
+	f = o->f_2c.u32;
 	if (idx == 0) {
 		f &= ~0xf0;
 		result = 2;
@@ -62,7 +63,7 @@ int __cdecl gm_ConsumeRandomEntitySlotBit(char* o)
 		result = 5;
 	}
 	flags = f;
-	cm_BeginPacketFieldDelta(o, *(int*) (o + 4));
+	cm_BeginPacketFieldDelta((char *) o, o->entity_id.s32);
 	cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
 	cm_RequestChangeAttribute();
 	return result;

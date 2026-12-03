@@ -117,7 +117,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			}
 			if (v >= dbl_0_75) {
 				t = gm_GetScaledEntitySkill((char*) g_772e98, 3);
-				t = (int) ((float) t * 0.023809524f);
+				t = ((float) t * 0.023809524f);
 				if (t > 4) {
 					t = 4;
 				}
@@ -198,7 +198,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			}
 		}
 		t = gm_GetScaledEntitySkill((char*) g_772e98, 3);
-		t = (int) ((float) t * 0.023809524f);
+		t = ((float) t * 0.023809524f);
 		if (t > 4) {
 			t = 4;
 		}
@@ -218,7 +218,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 					sel = 0;
 					if (0 < items.count_b) {
 						do {
-							total = (int) (gm_GetSeasonPrice(items.ids[sel], gm_ActiveTownIndex) * (float) items.weights[sel] + (float) total);
+							total = (gm_GetSeasonPrice(items.ids[sel], gm_ActiveTownIndex) * (float) items.weights[sel] + (float) total);
 							sel++;
 						} while (sel < items.count_b);
 					}
@@ -297,7 +297,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			p++;
 			i--;
 		} while (i);
-		if (!clicked || (int) (gm_RandomMod(5) & 0xffff) > *(int*) (dialogState + 0x110)) {
+		if (!clicked || (gm_RandomMod(5) & 0xffff) > *(int*) (dialogState + 0x110)) {
 			count = 0;
 			t = gm_RandomMod(4) & 0xffff;
 			if (t == 0) {

@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 char* __cdecl d3sm_GetObjectSuperMap(char*);
 int __cdecl d3_GetContextIndex(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -20,7 +21,7 @@ void __cdecl ch_RunWalkToRandomDummy(char* ev)
 {
 	char* map;
 	char* door;
-	char* walk;
+	CH_ACTION_RECORD* walk;
 	int saved;
 	int room;
 	int col;
@@ -43,12 +44,12 @@ void __cdecl ch_RunWalkToRandomDummy(char* ev)
 	if (door != 0 && map != 0) {
 		d3_TransformPoint(door, door + 0x4c, pos);
 		if (d3sm_3D2SuperMap(map, pos, &col, &row, &height)) {
-			walk = ch_InsertAction(*(char**) (ev + 0x14), ev, 0x2d, col, row, room);
-			*(int*) (walk + 0x160) |= 0x10;
-			*(float*) (walk + 0x144) = pos[0];
-			*(float*) (walk + 0x148) = pos[1];
-			*(float*) (walk + 0x14c) = pos[2];
-			strcpy(walk + 0x70, "Walk2RndDummy");
+			walk = (CH_ACTION_RECORD*) ch_InsertAction(*(char**) (ev + 0x14), ev, 0x2d, col, row, room);
+			walk->f_160 |= 0x10;
+			walk->f_144 = pos[0];
+			walk->f_148 = pos[1];
+			walk->f_14c = pos[2];
+			strcpy(((char *) walk) + 0x70, "Walk2RndDummy");
 		}
 	}
 	ch_RemoveQueueEntry(ev);

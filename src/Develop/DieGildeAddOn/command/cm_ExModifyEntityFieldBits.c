@@ -20,8 +20,8 @@ int __cdecl cm_ExModifyEntityFieldBits(char* x, char* out)
 	p += *(int*) (x + 0x14);
 	switch (*(int*) (x + 0x18)) {
 	case 1:
-		*p &= ~*(char*) (x + 0x20);
-		*p |= *(char*) (x + 0x1c);
+		*p &= ~x[0x20];
+		*p |= x[0x1c];
 		break;
 	case 2:
 		*(short*) p &= ~*(short*) (x + 0x20);

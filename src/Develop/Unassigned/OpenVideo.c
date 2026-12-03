@@ -95,7 +95,7 @@ int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int fl
 	com = *(Com**) (v + 0x13c);
 	desc[0] = 0x7c;
 	desc[1] = 1;
-	*(int*) (&desc[0x68 / 4]) = 0x184200;
+	*(&desc[0x68 / 4]) = 0x184200;
 	if ((*(long (__stdcall**) (Com*, int*, void**, void*)) (com->vt + 0x18 / 4))(com, desc, (void**) (v + 0x144), 0) < 0) {
 		goto fail;
 	}
@@ -165,7 +165,7 @@ int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int fl
 				goto fail;
 			}
 			num = (rc.right - rc.left) * vid_h;
-			scaled = (int) ((double) num / (double) vid_w);
+			scaled = ((double) num / (double) vid_w);
 			rc.top = ((rc.bottom - rc.top) >> 1) - (scaled >> 1);
 			rc.bottom = scaled + rc.top;
 		}
@@ -186,7 +186,7 @@ int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int fl
 				goto fail;
 			}
 			num = w * vid_h;
-			scaled = (int) ((double) num / (double) vid_w);
+			scaled = ((double) num / (double) vid_w);
 			if (flags & 1) {
 				GetClientRect(hwnd, &client);
 				rc.left = ((client.right - client.left) >> 1) - (w >> 1);

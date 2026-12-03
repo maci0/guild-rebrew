@@ -36,7 +36,7 @@ void __cdecl d2_ShowGebaeudeList(void)
 	int n;
 	int j;
 
-	table = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) gm_LocalPlayerSlot];
+	table = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
 	obj = d2_LoadForm(0, 0, (char*) 0x6ac94c);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);

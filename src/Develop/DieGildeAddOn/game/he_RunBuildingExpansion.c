@@ -12,6 +12,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern unsigned char* lpGebaeudePROT;
@@ -33,7 +34,7 @@ void __cdecl he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x00545ee0 */
 void __cdecl he_RunBuildingExpansion(char* u)
 {
-	char* h;
+	OBJECT_INSTANCE* h;
 	int v;
 	char text[0x400];
 	unsigned char* p;
@@ -63,7 +64,7 @@ void __cdecl he_RunBuildingExpansion(char* u)
 			goto kill;
 		}
 		t = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p];
-		if (*(short*) h != 0x116) {
+		if (h->type.s16 != 0x116) {
 			a = t->dimension_240;
 			b = t->dimension_241;
 		} else {
@@ -71,17 +72,17 @@ void __cdecl he_RunBuildingExpansion(char* u)
 		}
 		if (*(int*) (u + 0xb0) > 0) {
 			*(int*) (u + 0xb0) -= 1;
-			if (*(unsigned char*) (h + 0x1c) < a) {
-				cm_BeginPacketFieldDelta(h, *(int*) (h + 2));
-				off = h - cm_PacketDeltaBase + 0x1c;
+			if (h->f_1c.u8[0] < a) {
+				cm_BeginPacketFieldDelta((char *) h, h->entity_id.s32);
+				off = ((char *) h) - cm_PacketDeltaBase + 0x1c;
 				cm_AppendPacketFieldValue(1, 1, off, &v);
 				cm_RequestChangeAttribute();
 			}
 		} else if (*(int*) (u + 0xb4) > 0) {
 			*(int*) (u + 0xb4) -= 1;
-			if (*(unsigned char*) (h + 0x1d) < b) {
-				cm_BeginPacketFieldDelta(h, *(int*) (h + 2));
-				off = h - cm_PacketDeltaBase + 0x1d;
+			if (h->f_1c.u8[1] < b) {
+				cm_BeginPacketFieldDelta((char *) h, h->entity_id.s32);
+				off = ((char *) h) - cm_PacketDeltaBase + 0x1d;
 				cm_AppendPacketFieldValue(1, 1, off, &v);
 				cm_RequestChangeAttribute();
 			}

@@ -93,9 +93,9 @@ int __cdecl d3_HandleDebugObjectInput(void)
 	f14 = 0.0f;
 	if (g_14ce8d0 != 0) {
 		if (g_6b85b8 == 0) {
-			g_6b85b0 = (int) mx;
+			g_6b85b0 = mx;
 			g_6b85b8 = 1;
-			g_6b85b4 = (int) my;
+			g_6b85b4 = my;
 		}
 		else if (*(int*) (h + 0x218) != 0 && h != d3_TopViewCamera
 			&& h != d3_FrontViewCamera && h != d3_SideViewCamera) {
@@ -111,8 +111,8 @@ int __cdecl d3_HandleDebugObjectInput(void)
 			}
 			else
 				dy = 0;
-			g_6b85b0 = (int) mx;
-			g_6b85b4 = (int) my;
+			g_6b85b0 = mx;
+			g_6b85b4 = my;
 			ang = (float) dx / (float) w * g_6628fc;
 			f14 = (float) dy / (float) ht * g_6628fc;
 			h = g_1041d0c;
@@ -121,8 +121,8 @@ int __cdecl d3_HandleDebugObjectInput(void)
 	if (g_14ce8e4 != 0) {
 		if (g_6b85bc == 0) {
 			g_6b85bc = 1;
-			g_6b85b0 = (int) mx;
-			g_6b85b4 = (int) my;
+			g_6b85b0 = mx;
+			g_6b85b4 = my;
 			goto check;
 		}
 		if (g_67ab48 != 0) {
@@ -138,9 +138,9 @@ int __cdecl d3_HandleDebugObjectInput(void)
 		else
 			dy = 0;
 		f04 = dx / (double) w;
-		g_6b85b4 = (int) my;
-		g_6b85b0 = (int) mx;
-		f10 = (float) ht;
+		g_6b85b4 = my;
+		g_6b85b0 = mx;
+		f10 = ht;
 		a18[0] = (double) dy / f10;
 		r = ((float) fabs((float) dx) + 1.0f) * 30.0f / (double) w;
 		if (3.0f < r)
@@ -184,9 +184,9 @@ both:
 	p34[0] = f10;
 	p34[1] = f04;
 call:
-	ok = (u8) d3_StepObjectBasisTransform(h, p34, p28, handle, p44, a18);
-	dirty = (char) (ok & 1);
-	changed = (char) (ok >> 1);
+	ok = d3_StepObjectBasisTransform(h, p34, p28, handle, p44, a18);
+	dirty = (ok & 1);
+	changed = (ok >> 1);
 	if (dirty != 0)
 		d3_SetNodePosition(g_1041d0c, p44);
 	if (changed != 0 && g_1041d0c != d3_TopViewCamera
@@ -203,7 +203,7 @@ out:
 		UpdateSceneLighting(1);
 		dirty = 1;
 	}
-	ok = (u8) d3_HandleDebugCameraHotkeys();
+	ok = d3_HandleDebugCameraHotkeys();
 	if ((ok | dirty) == 0 && changed == 0)
 		return 0;
 	return 1;

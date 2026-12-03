@@ -19,10 +19,10 @@ void __cdecl ch_SetAnimationPaused(unsigned char* object, int paused)
             node = *(unsigned char**) (*(unsigned char**) (object + 0x34) + 0x1ec);
             if (paused) {
                 d3_DeactivateObjectAnimation((char*) (node + 0xf4), (const char*) motion);
-                *(unsigned char*) (object + 0x8c) |= 4;
+                object[0x8c] |= 4;
             } else {
                 d3_SetObjectAnimationActive((char*) (node + 0xf4), (char*) motion, 1);
-                *(unsigned char*) (object + 0x8c) &= 0xfb;
+                object[0x8c] &= 0xfb;
             }
         }
     }
@@ -72,7 +72,7 @@ void __cdecl ch_GetCameraView(char* obj, int view, float* pos, float* rot)
 		break;
 	}
 	if (obj[0x8c] & 0x10) {
-		pos[1] = (float) (pos[1] - 15.0);
+		pos[1] = (pos[1] - 15.0);
 	}
 	d3_TransformToObjectSpace(*(char**) (obj + 0x34), pos, pos);
 	rot[0] = *(float*) (*(char**) (obj + 0x34) + 0x84) + rot[0];

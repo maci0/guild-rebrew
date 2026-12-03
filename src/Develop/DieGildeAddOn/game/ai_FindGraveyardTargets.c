@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -29,7 +30,7 @@ int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, i
 /* ADDRESS: GOLD 0x0048ff40 */
 /* ADDRESS: GOLDTL 0x0048f4f0 */
 /* ADDRESS: GOLDDE 0x0047e3c0 */
-int __cdecl ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2)
+int __cdecl ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 {
 	char* p;
 	int* h;
@@ -39,15 +40,15 @@ int __cdecl ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2)
 
 	t = 0;
 	b1->d = 0;
-	b1->c = *(int*) (q + 1);
+	b1->c = q->entity_id.s32;
 	if (*(int*) (e + 0x194) < 4)
 		return 0;
-	if (gm_QueryEntities(*(int*) (q + 0x5d), 2, 0, 0x1fc, 6) == 0)
+	if (gm_QueryEntities(q->f_5d.s32, 2, 0, 0x1fc, 6) == 0)
 		return 0;
-	h = ai_PickIdleGraveyardWorker(q);
+	h = ai_PickIdleGraveyardWorker((char *) q);
 	if (h == 0)
 		return 0;
-	if (he_StartHandlungSearch(2, 0, 0x88, 3, *(int*) (q + 1)) != 0)
+	if (he_StartHandlungSearch(2, 0, 0x88, 3, q->entity_id.s32) != 0)
 		return 0;
 	t = 0xf00500;
 	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0)
@@ -72,7 +73,7 @@ int __cdecl ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2)
 			b2->b = found;
 		}
 	}
-	b2->c = *(int*)&((ENTITY_RECORD_VIEW*)p)->entity_id;
+	b2->c = *&((ENTITY_RECORD_VIEW*)p)->entity_id;
 	b2->a = h[1];
 	b2->d = 4;
 	return 1;

@@ -23,5 +23,5 @@ int __cdecl gm_CalcTrialTortureFee(unsigned short* accuser, unsigned short* accu
 		v = 10000.0;
 	}
 	v = v / (log10(v) + 1.0) * 0.05f;
-	return (int) (v * 32);
+	return (v * 32);
 }

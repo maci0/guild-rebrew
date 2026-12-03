@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_dollar_C[];
 
 struct netinfo {
 	short a;
@@ -31,11 +32,9 @@ int __cdecl d2_FindResourceByName(char* name);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x578eb0: native addresses 0x578ec6, 0x578fbc, 0x578fc7 */
-#define ADDR_6811B0 0x62b800
 #define ADDR_14B5D34 0x145ac94
 #define ADDR_6A9BB8 0x653d5c
 #else
-#define ADDR_6811B0 0x6811b0
 #define ADDR_14B5D34 0x14b5d34
 #define ADDR_6A9BB8 0x6a9bb8
 #endif
@@ -52,7 +51,7 @@ void __cdecl d2_DrawCityCoatOfArms(void)
 	int x;
 
 	d2_SetForm(d2_NetLobbyForm, 2);
-	io_AppendText((char*) ((int) ADDR_6811B0));
+	io_AppendText(str_dollar_C);
 	if (g_9baa70.x == 0x3f) {
 		strcpy(s1, g_9baa70.info.name);
 		strcpy(s2, g_9baa70.info.name);

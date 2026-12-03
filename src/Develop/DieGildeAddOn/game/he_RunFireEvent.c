@@ -1,4 +1,5 @@
 /* Native Gold fire-event sound operands at 0x005647b9/0x00564a6d. */
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #if defined(REBREW_GOLD)
 #define FIRE_EVENT_START_SOUND (0x627a70)
 #define FIRE_EVENT_STOP_SOUND (0x627a64)
@@ -39,7 +40,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl he_RunFireEvent(char* a0)
 {
 	float best;
-	char* found;
+	BUILDING_RECORD* found;
 	int i;
 	int n;
 	float p1[4];
@@ -47,7 +48,7 @@ void __cdecl he_RunFireEvent(char* a0)
 	float d;
 	char m[0xf8];
 	char* rec;
-	char* cand;
+	BUILDING_RECORD* cand;
 	char* e;
 
 	found = 0;
@@ -69,13 +70,13 @@ void __cdecl he_RunFireEvent(char* a0)
 			if (*(int*) e == *(int*) (rec + 1)) {
 				continue;
 			}
-			cand = gm_StartFilteredEntitySearch(1, 1, *(int*) e);
+			cand = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) e);
 			if (cand == 0) {
 				continue;
 			}
 			d3_TransformPoint((char*) *(int*) (rec + 0x61), (char*) (*(int*) (rec + 0x61) + 0x4c), p1);
-			d3_TransformPoint((char*) *(int*) (cand + 0x61), (char*) (*(int*) (cand + 0x61) + 0x4c), p2);
-			d = (float) sqrt((p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1])
+			d3_TransformPoint((char*) cand->f_61.s32, (char*) (cand->f_61.s32 + 0x4c), p2);
+			d = sqrt((p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1])
 			                 + (p1[0] - p2[0]) * (p1[0] - p2[0]));
 			if (d < best) {
 				best = d;
@@ -83,7 +84,7 @@ void __cdecl he_RunFireEvent(char* a0)
 			}
 		}
 		if (found != 0) {
-			*(int*) (a0 + 0xec) = *(int*) (found + 1);
+			*(int*) (a0 + 0xec) = found->entity_id.s32;
 		} else {
 			*(int*) (a0 + 0xec) = -1;
 		}

@@ -19,7 +19,7 @@ void __cdecl d3_SetupRightEdgeStep(int topIdx, int botIdx)
 	if (dy < 0x10000) {
 		slope = (g_1043030[botIdx] - x0 * (0x40000000 / dy)) >> 14;
 	} else {
-		slope = (int) (((__int64) g_1043030[botIdx] - x0) * 0x10000 / dy);
+		slope = (((__int64) g_1043030[botIdx] - x0) * 0x10000 / dy);
 	}
 	g_1042a2c = slope;
 	g_1043298 = ((((y0 + 0xffff) & ~0xffff) - y0) * slope >> 16) + x0;

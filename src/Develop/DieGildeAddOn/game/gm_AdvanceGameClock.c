@@ -19,7 +19,7 @@ void __cdecl gm_AdvanceGameClock(void)
 	int m;
 
 	if ((g_7e1f74 < 0x17 && gm_GameTimeHour < 0x17) || (gm_ClientModeFlags & 0x80) != 0) {
-		t = (int) ((g_7766a8 * 0.00625f + 0.5) * g_6a3774);
+		t = ((g_7766a8 * 0.00625f + 0.5) * g_6a3774);
 		h = t / 3600;
 		m = (t - h * 3600) / 60;
 		gm_AddTime((char*)&gm_SyncGameTime, h, m, t - (h * 60 + m) * 60);

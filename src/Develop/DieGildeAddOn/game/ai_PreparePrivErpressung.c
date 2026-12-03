@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Info {
 	int pad0[2];
 	unsigned char level;
@@ -6,7 +7,7 @@ typedef struct Info {
 // SIZE 0x18
 
 int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl amt_GetRoleTemplate(int job, Info* info);
 
 /* ADDRESS: GOLD 0x004a9350 */
@@ -20,7 +21,7 @@ int __cdecl ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int 
 	int n;
 	int i;
 	int k;
-	char* target;
+	ENTITY_SLOT* target;
 
 	if (*(int*) (actor + 0x194) < 2 || (*(int*) (actor + 0x1c8) & 0x100)) {
 		return 0;
@@ -34,9 +35,9 @@ int __cdecl ai_PreparePrivErpressung(int unused1, char* actor, int unused3, int 
 	do {
 		if (d[i] >= 4) {
 			target = gm_LookupEntityRecordById(ids[i]);
-			if (target && !(*(int*) (target + 0x1c8) & 0x200) && amt_GetRoleTemplate(*(unsigned char*) (target + 0x166), &info) && info.level >= 4) {
+			if (target && !(target->f_1c8.s32 & 0x200) && amt_GetRoleTemplate(target->f_166.u8, &info) && info.level >= 4) {
 				out[0] = 7;
-				*(int*) (out + 4) = *(int*) (target + 4);
+				*(int*) (out + 4) = target->entity_id.s32;
 				return 1;
 			}
 		}

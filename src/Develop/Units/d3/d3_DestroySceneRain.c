@@ -7,8 +7,8 @@ void __cdecl d3_DestroyRain(int);
 /* ADDRESS: GOLDDE 0x004d15e0 */
 void __cdecl d3_DestroySceneRain(void)
 {
-	if (*(int*) &cut_SkipMode == 0) {
-		d3_DestroyRain(*(int*) &g_772f6c);
-		*(int*) &g_772f6c = 0;
+	if (*&cut_SkipMode == 0) {
+		d3_DestroyRain(*&g_772f6c);
+		*&g_772f6c = 0;
 	}
 }

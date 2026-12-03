@@ -33,7 +33,7 @@ void __cdecl init_SetPflanzenMap(char* a0, int a1)
 	int iv;
 	int n;
 
-	info = (char*) plt_FindPlantInfo(*(unsigned short*) (a0 + 0xa));
+	info = plt_FindPlantInfo(*(unsigned short*) (a0 + 0xa));
 	if (a1 == 0) {
 		n = *(signed char*) (a0 + 0xd) / (unsigned char) info[0x43];
 		if (n < 1)
@@ -45,7 +45,7 @@ void __cdecl init_SetPflanzenMap(char* a0, int a1)
 			n = 1;
 		sprintf(b1, s_681608, s_7e1ae0, info + 2, n);
 	}
-	obj = (char*) d3_LoadObjectFile(b1, 0, 0);
+	obj = d3_LoadObjectFile(b1, 0, 0);
 	if (obj == NULL) {
 		sprintf(b2, s_6815c8, b1);
 		ReportClientMessage(b2);

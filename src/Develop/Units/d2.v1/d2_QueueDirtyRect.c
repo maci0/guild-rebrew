@@ -1,3 +1,5 @@
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
 /* ADDRESS: GOLD 0x00468fa0 */
 void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 {
@@ -12,7 +14,7 @@ void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 	if (*(int*) (obj + 0x190) == 0 || *(int*) (obj + 0x1a8) == 0) {
 		return;
 	}
-	lim = *(int*) 0x5fed5c;
+	lim = d2_ClipRight;
 	if (x > lim) {
 		x = lim;
 	}
@@ -32,8 +34,8 @@ void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 	if (y < *(int*) 0x6f045c) {
 		y = *(int*) 0x6f045c;
 	}
-	if (x < *(int*) 0x6f0458) {
-		x = *(int*) 0x6f0458;
+	if (x < d2_ClipLeft) {
+		x = d2_ClipLeft;
 	}
 	if (w < 0) {
 		w = 1;

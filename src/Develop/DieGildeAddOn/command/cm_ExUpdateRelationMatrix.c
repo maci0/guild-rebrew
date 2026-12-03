@@ -85,7 +85,7 @@ int __cdecl cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 			p = &gm_RelationDeltaMatrix[0][idx4];
 			for (i = 0; i < 0x300; i++) {
 				if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id != e) {
-					*p = (char) (int) ((float) *p * *(float*) (t + 8));
+					*p = (int) ((float) *p * *(float*) (t + 8));
 				}
 				p += 0x300;
 			}

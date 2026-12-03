@@ -36,7 +36,7 @@ int __cdecl gv_SendSetGraveOwner(int* a, char* b, int c, int d)
 	m.b = *(int*) (b + 1);
 	m.type = 3;
 	m.c = c;
-	m.d = (char) d;
+	m.d = d;
 	m.e = 0;
 	m.f = 0;
 	return gv_EnqueueSlotCommand(&m);

@@ -98,7 +98,6 @@ void __cdecl d2_DestroyForm(int);
 #define SAVE_MENU_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
 #define SAVE_MENU_CONTROL_X(id) (g_00f8f080[id].x)
 #define SAVE_MENU_CONTROL_Y(id) (g_00f8f080[id].y)
-#define main_LoopFlags (*(int*) 0x760638)
 #define d2_HoveredWindow (*(int*) 0xf8aad0)
 #define g_14ce8d8 (*(int*) 0x1467398)
 #define s_6acfdc ((char*) 0x62d82c)
@@ -108,7 +107,6 @@ void __cdecl d2_DestroyForm(int);
 #define g_14ac648 (*(char**) 0x14414e8)
 #define g_14ac64c (*(char**) 0x14414ec)
 #define ls_SavePreviewPixels ((unsigned short*) 0x766320)
-#define ls_SaveSlotIndex (*(char*) 0x6f1c38)
 void __cdecl d2_FreeWindowSlot(int);
 void __cdecl d2_ApplyElementEnabled(int, int);
 int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
@@ -184,7 +182,7 @@ int __cdecl d2_RunSaveGameDialog(Blob* src)
 				if (!flag || d2_ConfirmTextIdMessageBox(g_14ac64c, 0x101)) {
 					sprintf(buf, s_6ad004, i);
 					SAVE_MENU_COPY_PREVIEW(src);
-					ls_SaveSlotIndex = (char) i;
+					ls_SaveSlotIndex = i;
 					h = d2_OpenMessageBox(g_14ac648, 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);

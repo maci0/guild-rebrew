@@ -3,6 +3,17 @@ extern char* gm_MarketEntity;  /* 0x773d78 */
 extern int g_14abc14;
 extern int d2_CurrentWindowId;    /* 0x772514 */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x4c];
+	int value_05c;
+	char pad50[0x1c0 - 0x50];
+	int flags_1d0;
+	char pad1c4[0x2e8 - 0x1c4];
+	void *associated_object;
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 int __cdecl gm_FindHeadIconIndex(char* name);
 int __cdecl d2_SetForm(int k, int i);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
@@ -29,7 +40,7 @@ void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 #endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
 /* ADDRESS: GOLDDE 0x005986b0 */
-void __cdecl d2_InitWorkerOverlaySlots(int windowContext, char* entityName)
+void __cdecl d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
 {
     int workerIcons[4];
     char buf[512];

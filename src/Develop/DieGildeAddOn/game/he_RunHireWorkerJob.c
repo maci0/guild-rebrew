@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 extern int gm_EntityIdField;
 extern unsigned char gm_ActiveTownIndex;
@@ -14,7 +16,7 @@ extern char s_6a5b54[];
 
 int __cdecl gm_CompareGameTime(void*, void*);
 void __cdecl gm_AddTime(void*, int, int, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl gm_GetSeasonTreasury(char*, int);
@@ -28,7 +30,7 @@ int __cdecl cm_RequestAssignWorker(unsigned char*, int, int, int);
 void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 char* __cdecl gm_FindBuildingPrimarySlot(char*);
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_FindBuildingOwner(char*);
 char* __cdecl gm_GetEntityTableEntry(char*);
 int __cdecl gm_RandomMod(int);
@@ -38,10 +40,10 @@ int __cdecl gm_RandomMod(int);
 void __cdecl he_RunHireWorkerJob(char* ctx)
 {
 	char text[0x400];
-	char* rec;
+	BUILDING_RECORD* rec;
 	char* ent;
 	char* h;
-	unsigned short* obj;
+	ENTITY_SLOT* obj;
 	unsigned short bank;
 	unsigned char kind;
 	int state;
@@ -61,13 +63,13 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 		if (rec == 0) {
 			break;
 		}
-		ver = *(unsigned char*) rec;
-		ver = (int) gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]),
+		ver = rec->type.u8;
+		ver = gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16]),
 		    ver, -1, 1);
-		if (ver > gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)])) {
+		if (ver > gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16])) {
 			io_FormatTextBuffer(text, 0x1a40, rec);
-			he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)].entity_id,
-			    *(int*) (ctx + 0x10), text, 0, 0x5f2, *(int*) (rec + 1),
+			he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16].entity_id,
+			    *(int*) (ctx + 0x10), text, 0, 0x5f2, rec->entity_id.s32,
 			    *(int*) (ctx + 0xe0), 0, 0);
 			he_FreeAction(ctx);
 			return;
@@ -108,7 +110,7 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 			break;
 		}
 		if (*(int*) (ctx + 0xe0) == -1) {
-			h = gm_FindBuildingPrimarySlot(rec);
+			h = gm_FindBuildingPrimarySlot((char *) rec);
 			if (h != 0) {
 				*(int*) (ctx + 0xe0) = *(int*) (h + 2);
 			}
@@ -127,32 +129,32 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 		if (rec == 0) {
 			break;
 		}
-		obj = (unsigned short*) gm_LookupEntityRecordById(*(int*) (ctx + 0xe8));
+		obj = gm_LookupEntityRecordById(*(int*) (ctx + 0xe8));
 		for (i = 0; i < 0xc; i++) {
 			if (obj == 0 || *(int*) (ctx + 0xb0 + i * 4) <= 0) {
 				continue;
 			}
-			ver = (int) gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)
-			    [*(unsigned short*) (rec + 0x27)]), *(unsigned char*) rec, -1, 1);
+			ver = gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)
+			    [rec->slot_index.u16]), rec->type.u8, -1, 1);
 			*(int*) (ctx + 0xb0 + i * 4) = *(int*) (ctx + 0xb0 + i * 4) - 1;
 			bank = *(unsigned short*) (ctx + 8);
 			kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[bank].entity_state;
 			if (kind == 6 || kind == 7) {
-				h = gm_FindBuildingOwner(rec);
-				io_FormatTextBuffer(text, 0x1bab, ver, *obj, rec);
+				h = gm_FindBuildingOwner((char *) rec);
+				io_FormatTextBuffer(text, 0x1bab, ver, obj->entity_index.u16, rec);
 				if (h != 0 && (*(unsigned char*) (h + 0x1b4) & 1)) {
 					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id,
-					    *(int*) (rec + 1), text, 0, 0x60c, *(int*) (rec + 1),
+					    rec->entity_id.s32, text, 0, 0x60c, rec->entity_id.s32,
 					    *(int*) (ctx + 0xe0), 0, s_6a5b54);
 				} else {
 					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id,
-					    *(int*) (rec + 1), text, 0, 0x5f2, *(int*) (rec + 1),
+					    rec->entity_id.s32, text, 0, 0x5f2, rec->entity_id.s32,
 					    *(int*) (ctx + 0xe0), 0, s_6a5b54);
 				}
 			}
-			cm_RequestTransferCurrencyNoKill(*(int*) (obj + 2),
+			cm_RequestTransferCurrencyNoKill(obj->entity_id.s32,
 			    ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id, gm_ActiveTownIndex, ver);
-			h = gm_GetEntityTableEntry((char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)]));
+			h = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)]));
 			if (h != 0) {
 				*(int*) (h + 0x4c) = *(int*) (h + 0x4c) + ver;
 			}

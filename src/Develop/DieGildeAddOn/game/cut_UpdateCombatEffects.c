@@ -1,6 +1,7 @@
 #include <math.h>
 
 /* SIZE 0x4 */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -51,7 +52,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 	char* o;
 	char* e34;
 	char* g34;
-	char* g;
+	ENTITY_SLOT* g;
 	char* s;
 	unsigned int num;
 	float v;
@@ -77,9 +78,9 @@ void __cdecl cut_UpdateCombatEffects(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				num = cut_RandMod((unsigned int) ((unsigned char) d[6] - (unsigned char) d[5]));
+				num = cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5]));
 				num += (unsigned char) d[5];
-				cm_RequestReduceLifespan(*(int*) (e + 4), (int) ((double) num * *(float*) (e + 0x1c) * 0.01), (int) *(unsigned char*) (e + 8));
+				cm_RequestReduceLifespan(*(int*) (e + 4), ((double) num * *(float*) (e + 0x1c) * 0.01), *(unsigned char*) (e + 8));
 			}
 		}
 	}
@@ -93,7 +94,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 		if (s != 0 && *(int*) s == 0x172) {
 			t = 0;
 			if (cut_ActivePlayerEntity != 0) {
-				t = gm_GetEntityControlMask((int) *(unsigned short*) cut_ActivePlayerEntity, e);
+				t = gm_GetEntityControlMask(*(unsigned short*) cut_ActivePlayerEntity, e);
 			}
 			o = *(char**) (e + 0x184);
 			if (t & 0x800) {
@@ -111,17 +112,17 @@ void __cdecl cut_UpdateCombatEffects(void)
 			} else {
 				best = 999999.0f;
 				for (q = ch_ContextCharacters; (int) q < (int) &ch_ContextCharacters[32]; q++) {
-					g = *q;
+					g = (ENTITY_SLOT*) *q;
 					if (g == 0) {
 						continue;
 					}
-					if (gm_EntitiesDifferByOwnerPtr(e, g) == 0) {
+					if (gm_EntitiesDifferByOwnerPtr(e, (char *) g) == 0) {
 						continue;
 					}
-					if (*(char*) (g + 8) == 0) {
+					if (g->health.c == 0) {
 						continue;
 					}
-					v = gm_CalcEntityFlatDistance(e, *(char**) (*(char**) (g + 0x184) + 0x34));
+					v = gm_CalcEntityFlatDistance(e, *(char**) (g->f_184.p + 0x34));
 					if (v < 100.0f) {
 						found = 1;
 						if (v < best) {
@@ -130,10 +131,10 @@ void __cdecl cut_UpdateCombatEffects(void)
 					}
 				}
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				d3_SetSubtreeVisible((int) e34, (unsigned char) found);
+				d3_SetSubtreeVisible((int) e34, found);
 				if (found) {
-					t = (int) (255.0f - best * 0.01f * 255.0f);
-					c.r = (unsigned char) t;
+					t = (255.0f - best * 0.01f * 255.0f);
+					c.r = t;
 					c.g = 0;
 					c.f0 = 0;
 					c.f1 = 0;
@@ -151,20 +152,20 @@ void __cdecl cut_UpdateCombatEffects(void)
 		}
 	other_effect:
 		s = gm_FindEntitySlot(e);
-		if (s != 0 && *(int*) (s + 4) == 2 && *(char*) (s + 0x1d) != 0) {
-			g = gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
+		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
+			g = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
 			if (g != 0) {
 				o = *(char**) (e + 0x184);
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				g34 = *(char**) (*(char**) (g + 0x184) + 0x34);
+				g34 = *(char**) (g->f_184.p + 0x34);
 				if (CompareVector3WithinTolerance((float*) (e34 + 0x4c), (float*) (g34 + 0x4c), 10.0f) == 0) {
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-					g34 = *(char**) (*(char**) (g + 0x184) + 0x34);
+					g34 = *(char**) (g->f_184.p + 0x34);
 					v = d3_ComputeYawToTarget(e34, (float*) (g34 + 0x4c));
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);
-					if (s == 0 || (*(char*) (s + 9) != 0x2d && *(char*) (s + 9) != 0x3a)) {
-						if (g_664ee8 < (double) fabs(v)) {
+					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
+						if (g_664ee8 < fabs(v)) {
 							e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 							d3_SetObjectEulerRotation(e34, *(int*) (e34 + 0x84), *(float*) (e34 + 0x88) + v * 0.25, *(int*) (e34 + 0x8c));
 						}

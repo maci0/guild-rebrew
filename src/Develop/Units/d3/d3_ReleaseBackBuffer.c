@@ -12,5 +12,5 @@ short __cdecl d3_ReleaseBackBuffer(void)
 	r = ((int (__stdcall*) (int)) *(int*) (*(int*) obj + 8))(obj);
 	d3_LastReleaseRefCount = r;
 	*(int*) (d2_ScreenSurface + 0x24) = 0;
-	return (short) r;
+	return r;
 }

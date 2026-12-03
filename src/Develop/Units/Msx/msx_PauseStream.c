@@ -10,7 +10,7 @@ int __cdecl msx_PauseStream(int streamHandle, int paused)
 {
 	int r = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_pause_stream(streamHandle, paused);
 		} else {

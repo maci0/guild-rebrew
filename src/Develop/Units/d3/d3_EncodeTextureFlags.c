@@ -1,3 +1,5 @@
+extern char * d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00460a90 */
 void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned char *q)
 {
@@ -6,14 +8,14 @@ void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned 
 
 	if (s != 0 && p != 0 && q != 0) {
 		a = s[0x68];
-		c = (unsigned char)(s[0x72] & 0x0f);
-		c = (unsigned char)(c + c);
-		c = (unsigned char)(c | (a & 0x20));
-		c = (unsigned char)(c + c);
-		c = (unsigned char)(c | ((a >> 3) & 2));
-		c = (unsigned char)(c | (a & 1));
+		c = (s[0x72] & 0x0f);
+		c = (c + c);
+		c = (c | (a & 0x20));
+		c = (c + c);
+		c = (c | ((a >> 3) & 2));
+		c = (c | (a & 1));
 		*p = c;
-		*q = (unsigned char)((s[0x6a] & 0x1f) | (unsigned char)(s[0x69] << 4));
+		*q = ((s[0x6a] & 0x1f) | (unsigned char)(s[0x69] << 4));
 	}
 }
 
@@ -25,12 +27,12 @@ char* __cdecl d3_FindTextureFrame(int index, char frame)
 	char* end;
 	char* cur;
 
-	bank = *(char**) 0xfb9074;
+	bank = d3_TextureBank;
 	base = bank + index * 0x80;
 	if (frame == 0) {
 		return base;
 	}
-	count = *(unsigned int*) 0xfb9084;
+	count = d3_TextureBankCount;
 	if (base[0x6c] == (char) 0xff && (((unsigned char) base[0x6e]) & 1) == 0) {
 		end = bank + (count - 1) * 0x80;
 		for (cur = bank; cur <= end; cur += 0x80) {

@@ -20,7 +20,7 @@ char* __cdecl d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 	Link* l;
 	char* d;
 
-	ctx = (char*) m_PoolAlloc(g_6b89a0, 0x48, 0x40);
+	ctx = m_PoolAlloc(g_6b89a0, 0x48, 0x40);
 	for (l = *(Link**) (src + 0x3c); l != 0; l = l->next) {
 		d = *(char**) (l->e + 0x1ec);
 		if (*(float*) (d + 0x90) <= hi[0] && *(float*) (d + 0xa0) >= lo[0] && *(float*) (d + 0x98) <= hi[2] && *(float*) (d + 0xa8) >= lo[2]) {

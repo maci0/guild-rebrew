@@ -166,7 +166,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 	hC = -1;
 	hD = -1;
 
-	win = (char*) d2_OpenJournalBook(winCtx, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300, ADDR_6AC314,
+	win = d2_OpenJournalBook(winCtx, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300, ADDR_6AC314,
 	                          ADDR_6AC328);
 	d2_UpdatePagedPanel(win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, numA);
@@ -209,7 +209,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 	pg = 1;
 	i = 0;
 	while (1) {
-		if ((int) ((((BUILDING_PROTOTYPE*)ent)->capacity_232) + (((BUILDING_PROTOTYPE*)ent)->capacity_231)) <= i) {
+		if (((((BUILDING_PROTOTYPE*)ent)->capacity_232) + (((BUILDING_PROTOTYPE*)ent)->capacity_231)) <= i) {
 			break;
 		}
 		if (cnt / 2 >= 2) {
@@ -282,7 +282,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, int winCtx)
 		if (*(unsigned char*) 0x14cf950 == 0xcb) {
 			d2_TurnBookPagesBack(win);
 		}
-		if (*(char*) (win + 0x270)) {
+		if (win[0x270]) {
 			goto packet2;
 		}
 		if (*(int*) ADDR_100F1DC != -1 && *(int*) 0x67d370 == hE && nSlots != 0
@@ -370,13 +370,13 @@ after_gage:
 		if (*(int*) 0x67d370 != hD || gage.obj != 0) {
 			goto packet2;
 		}
-		p = (char*) he_StartHandlungSearch(2, 0, 7, 3, *(int*) (building + 1));
+		p = he_StartHandlungSearch(2, 0, 7, 3, *(int*) (building + 1));
 		if (p != 0) {
 			if (p[0xac] == 0) {
 				goto packet2;
 			}
 			for (;;) {
-				p = (char*) he_fn_Handlung();
+				p = he_fn_Handlung();
 				if (p == 0) {
 					break;
 				}
@@ -490,7 +490,7 @@ after2:
 				}
 			}
 		}
-		p = (char*) he_StartHandlungSearch(2, 0, 6, 3, *(int*) (building + 1));
+		p = he_StartHandlungSearch(2, 0, 6, 3, *(int*) (building + 1));
 		pIt = (int*) (p + 0xb0);
 		hC = tv2;
 		i = 0;

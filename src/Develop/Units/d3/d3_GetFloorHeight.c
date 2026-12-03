@@ -28,11 +28,11 @@ char __cdecl d3_GetFloorHeight(char* terrain, float* position, char coarse, int*
     z = position[2];
     z -= F32(terrain + 0x98);
     if (F32(terrain + 0xa0) != 0.0f)
-        x = (float) ((double) x / F32(terrain + 0xa0));
+        x = ((double) x / F32(terrain + 0xa0));
     if (F32(terrain + 0xb8) != 0.0f)
-        z = (float) ((double) z / F32(terrain + 0xb8));
-    *outX = (int)(x + 0.5f);
-    *outY = (int)(z + 0.5f);
+        z = ((double) z / F32(terrain + 0xb8));
+    *outX = (x + 0.5f);
+    *outY = (z + 0.5f);
     size = I32(terrain);
     if (*outX < 0 || *outX >= size || *outY < 0 || *outY >= size)
         return 0;
@@ -117,9 +117,9 @@ unsigned char __cdecl d3_GetFloorHeight(int* floor, float* worldPos, unsigned in
 	if (*(float*) ((char*) floor + 0x78) != 0.0f) {
 		pp[2] = pp[2] / *(float*) ((char*) floor + 0x78);
 	}
-	v4 = (int) (pp[0] + 0.5f);
+	v4 = (pp[0] + 0.5f);
 	*gridX = v4;
-	v3 = (int) (pp[2] + 0.5f);
+	v3 = (pp[2] + 0.5f);
 	*gridZ = v3;
 	if (v4 < 0 || v4 >= floor[0] || v3 < 0 || v3 >= floor[0]) {
 		return 0;
@@ -142,30 +142,30 @@ unsigned char __cdecl d3_GetFloorHeight(int* floor, float* worldPos, unsigned in
 	v3 = v3 & ~(s - 1);
 	hx = (pp[0] - (float) v4) / (float) s;
 	hz = (pp[2] - (float) v3) / (float) s;
-	if (data != 0 && (*(unsigned char*) (data + (unsigned int) v4 / s + ((unsigned int) v3 / s * (int) width) / s) & 0x80) != 0) {
+	if (data != 0 && (*(data + (unsigned int) v4 / s + ((unsigned int) v3 / s * (int) width) / s) & 0x80) != 0) {
 		if (hz + hx > 1.0f) {
 			v6 = ((v3 + s) & mask) * width;
 			v9 = (v4 + s) & mask;
-			v13 = (float) ((unsigned char*) floor[4])[v9 + v6];
+			v13 = ((unsigned char*) floor[4])[v9 + v6];
 			v11 = (float) ((unsigned char*) floor[4])[v6 + v4] - v13;
 			v12 = (float) ((unsigned char*) floor[4])[v3 * width + v9] - v13;
 			hx = 1.0f - hx;
 			hz = 1.0f - hz;
 		} else {
-			v13 = (float) ((unsigned char*) floor[4])[width * v3 + v4];
+			v13 = ((unsigned char*) floor[4])[width * v3 + v4];
 			v11 = (float) ((unsigned char*) floor[4])[((v4 + s) & mask) + width * v3] - v13;
 			v12 = (float) ((unsigned char*) floor[4])[((v3 + s) & mask) * width + v4] - v13;
 		}
 	} else {
 		if (1.0f - hz + hx > 1.0f) {
 			v9 = (v4 + s) & mask;
-			v13 = (float) ((unsigned char*) floor[4])[width * v3 + v9];
+			v13 = ((unsigned char*) floor[4])[width * v3 + v9];
 			v11 = (float) ((unsigned char*) floor[4])[width * v3 + v4] - v13;
 			v12 = (float) ((unsigned char*) floor[4])[((v3 + s) & mask) * width + v9] - v13;
 			hx = 1.0f - hx;
 		} else {
 			v7 = ((v3 + s) & mask) * width;
-			v13 = (float) ((unsigned char*) floor[4])[v7 + v4];
+			v13 = ((unsigned char*) floor[4])[v7 + v4];
 			v11 = (float) ((unsigned char*) floor[4])[((v4 + s) & mask) + v7] - v13;
 			hz = 1.0f - hz;
 			v12 = (float) ((unsigned char*) floor[4])[width * v3 + v4] - v13;

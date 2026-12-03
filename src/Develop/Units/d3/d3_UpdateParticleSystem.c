@@ -40,9 +40,9 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
 
     for (i = 0; i < *(int *)(P + D3_PARTICLE_COUNT_OFFSET); i++, E += 0x54) {
         if ((*(unsigned *)(P + 0x20) & 1u) == 0 &&
-            ((*(unsigned char *)(E + 0x51) & 1u) != 0 ||
+            ((E[0x51] & 1u) != 0 ||
              (unsigned)spawned >= *(unsigned *)(P + 0x24))) {
-            if ((*(unsigned char *)(E + 0x51) & 1u) == 0)
+            if ((E[0x51] & 1u) == 0)
                 continue;
 
             d = (unsigned int)pos - *(unsigned int *)(E + 0x30);
@@ -54,7 +54,7 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
             *(float *)(E + 0x3c) = vy;
             vz = f * *(float *)(E + 8) + *(float *)(E + 0x40);
             *(float *)(E + 0x40) = vz;
-            nlen = (float)sqrt(*(float *)E * *(float *)E +
+            nlen = sqrt(*(float *)E * *(float *)E +
                                *(float *)(E + 4) * *(float *)(E + 4) +
                                *(float *)(E + 8) * *(float *)(E + 8));
             if (!((float)sqrt(vz * vz + vy * vy + vx * vx) <=
@@ -68,7 +68,7 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
                 normal[2] = vz;
                 d3_NormalizeVector(normal);
                 if (normal[1] < 0.0f)
-                    *(unsigned char *)(E + 0x51) &= ~1u;
+                    E[0x51] &= ~1u;
                 else {
                     *(float *)(E + 0x38) = *(float *)(P + 0xc) * normal[0];
                     *(float *)(E + 0x3c) = *(float *)(P + 0xc) * normal[1];
@@ -95,9 +95,9 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
                 255.0f;
             *(float *)(E + 0x10) = f;
             if (f > 0.0 && *(float *)(E + 0x3c) > 0.0f)
-                *(unsigned char *)(E + 0x4f) = (unsigned char)f;
+                E[0x4f] = f;
             else
-                *(unsigned char *)(E + 0x51) &= ~1u;
+                E[0x51] &= ~1u;
             killed++;
             continue;
         }
@@ -112,10 +112,10 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
         *(float *)(E + 0x3c) = *(float *)(P + 4) + *(float *)(E + 0x3c);
         *(float *)(E + 0x40) += *(float *)(P + 8);
         *(float *)(E + 4) = -(*(float *)(P + 4) - *(float *)(P + 0xc));
-        *(float *)E = (float)(rand() * 3.0518509e-05f) *
+        *(float *)E = (rand() * 3.0518509e-05f) *
                           ((2.0f * *(float *)(P + 0xc)) + (2.0f * *(float *)(P + 0xc))) -
                       (2.0f * *(float *)(P + 0xc));
-        *(float *)(E + 8) = (float)(rand() * 3.0518509e-05f) *
+        *(float *)(E + 8) = (rand() * 3.0518509e-05f) *
                                 ((2.0f * *(float *)(P + 0xc)) + (2.0f * *(float *)(P + 0xc))) -
                             (2.0f * *(float *)(P + 0xc));
         *(float *)E *= ratio;
@@ -125,7 +125,7 @@ char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
         *(int *)(E + 0x4c) = *(int *)(P + D3_PARTICLE_COLOR_OFFSET);
         *(int *)(E + 0x48) = *(int *)(P + 0xe4);
         *(int *)(E + 0x30) = pos;
-        *(unsigned char *)(E + 0x51) |= 1u;
+        E[0x51] |= 1u;
         spawned++;
     }
 

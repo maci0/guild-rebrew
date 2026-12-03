@@ -1,12 +1,15 @@
 #include <string.h>
 
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl he_FreeAction(char*);
 void __cdecl gm_AddTime(char*, int, int, int);
-void* __cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 int __cdecl cm_SendCopyEntityData(char*);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
 #if defined(REBREW_GOLD)
 #define TRADE_OWNER_TABLE 0x770b80
@@ -19,15 +22,15 @@ char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl he_StartHandelsrouteTrade(char* c)
 {
 	char buf[0xf8];
-	char* x;
+	HE_ACTION_RECORD* x;
 	char* p44;
 	char* p52;
 
 	x = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (c + 0x10));
 	if (x != 0) {
 		do {
-			if (*(int*) (x + 0xac) == *(int*) (c + 0xac) &&
-			    *(int*) (x + 4) != *(int*) (c + 4)) {
+			if (x->f_ac.s32 == *(int*) (c + 0xac) &&
+			    x->serial != *(int*) (c + 4)) {
 				he_FreeAction(c);
 				return;
 			}
@@ -55,7 +58,7 @@ void __cdecl he_StartHandelsrouteTrade(char* c)
 	*(int*) (buf + 0x58) = *(int*) (c + 0xac);
 	*(int*) (buf + 0xa0) = *(int*) (c + 4);
 	if (gm_FindRecordById(*(int*) (c + 0xac))) {
-		if (*(char*) (c + 0xf1)) {
+		if (c[0xf1]) {
 			gm_AddTime(p52, 1, 0x1e, 0);
 		} else {
 			*(int*) (c + 0xec) = cm_SendCopyEntityData(buf);
@@ -63,8 +66,8 @@ void __cdecl he_StartHandelsrouteTrade(char* c)
 	} else {
 		he_FreeAction(c);
 	}
-	*(char*) (c + 0xf0) = 0;
+	c[0xf0] = 0;
 	if (gm_LookupEntityRecordById(*(int*) (c + 0xb4))) {
-		*(char*) (c + 0xf0) = 4;
+		c[0xf0] = 4;
 	}
 }

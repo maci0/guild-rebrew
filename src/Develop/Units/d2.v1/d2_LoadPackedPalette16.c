@@ -18,7 +18,7 @@ int __cdecl d2_LoadPackedPalette16(unsigned char* src)
 	end = (unsigned short*) 0x100f1a0;
 	p = src + 1;
 	do {
-		*out = (unsigned short) d2_PackColorForPixelFormat((char) p[-1], (char) p[0], (char) p[1]);
+		*out = d2_PackColorForPixelFormat(p[-1], p[0], p[1]);
 		out++;
 		p += 4;
 	} while ((int) out < (int) end);

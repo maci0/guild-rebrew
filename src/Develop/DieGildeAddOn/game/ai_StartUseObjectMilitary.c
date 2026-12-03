@@ -1,4 +1,5 @@
 #include <string.h>
+extern unsigned char g_entity_base[];
 typedef struct {
 	unsigned char valid;
 	char pad1[3];
@@ -35,11 +36,6 @@ void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt)
 int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Pos* b, Pos* a);
 int __cdecl gm_RandomMod(unsigned short n);
 
-#if defined(REBREW_GOLDDE)
-#define MILITARY_ENTITY_END 0x802305
-#else
-#define MILITARY_ENTITY_END 0x85a265
-#endif
 
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDE 0x00488800 */
@@ -76,7 +72,7 @@ int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos*
 						sum += *(unsigned char*) q;
 					}
 					q += 0x21c;
-				} while ((int) q < MILITARY_ENTITY_END);
+				} while ((int) q < ((int) g_entity_base + 0x1c5));
 				roll = (unsigned short) gm_RandomMod(4);
 				if (!((float) roll + (float) sum / (float) count < 6.0f)) {
 					memset(&slot, 0, sizeof(slot));

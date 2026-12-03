@@ -30,7 +30,7 @@ int __cdecl d3_FindNearestSceneObject(float* pos, int* list)
 			dx = v[0] - p[0];
 			dy = v[1] - p[1];
 			dz = v[2] - p[2];
-			d = (float) sqrt(dx * dx + dy * dy + dz * dz);
+			d = sqrt(dx * dx + dy * dy + dz * dz);
 			if (d < best && d < 100.0) {
 				best = d;
 				res = list[i];

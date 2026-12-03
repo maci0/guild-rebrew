@@ -1,4 +1,6 @@
 /* Float block used by the reward calculation. */
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Gfx {
 	float f[10];
 } Gfx;
@@ -11,16 +13,19 @@ extern int g_100f884;
 extern int gm_GameTime;
 extern double dbl_1_5;
 extern float flt_0_01;
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
+extern int gm_SlotTableKindView[768];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-char* __cdecl gm_SearchTable67(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
 void __cdecl he_FreeAction(char* e);
 void __cdecl d2_CreateActionPopupSlot(char* e, int a, int b, char* tag, int c);
 void __cdecl d2_SetForm(int dlg, int page);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CompareGameTime(int* pos, int base);
 int __cdecl gm_CalculateGebaeudeValue(char* e, int n);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
 int __cdecl gm_FindNextFilteredEntity(void);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
@@ -36,9 +41,9 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 	float f;
 	int n;
 	char buf[1024];
-	unsigned char* p;
+	BUILDING_RECORD* p;
 	unsigned char* rec;
-	unsigned short* q;
+	ENTITY_SLOT* q;
 	unsigned char type;
 	int ptype;
 	int k;
@@ -46,17 +51,17 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 
 	switch (*(int*) (e + 0x70)) {
 	case 0:
-		q = (unsigned short*) gm_LookupEntityRecordById(*(int*) (e + 0xb4));
-		p = (unsigned char*) gm_SearchTable67(*(int*) (e + 0xac));
+		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
+		p = gm_SearchTable67(*(int*) (e + 0xac));
 		if (q == 0 || p == 0) {
 			he_FreeAction(e);
 			return;
 		}
-		type = *(unsigned char*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca2);
+		type = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
 		if (type == 6 || type == 7) {
 			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
-			io_AppendText((char*) (0x17e8), *q, p, *(int*) (e + 0xb0));
+			io_AppendText((char*) (0x17e8), q->entity_index.u16, p, *(int*) (e + 0xb0));
 			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 			return;
 		}
@@ -64,30 +69,30 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 			return;
 		}
 		f = 15.0f;
-		q = (unsigned short*) gm_LookupEntityRecordById(*(int*) (e + 0xb4));
-		p = (unsigned char*) gm_SearchTable67(*(int*) (e + 0xac));
-		rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p];
-		n = gm_CalculateGebaeudeValue(p, (int) (char) p[0x5c]);
+		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
+		p = gm_SearchTable67(*(int*) (e + 0xac));
+		rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8];
+		n = gm_CalculateGebaeudeValue((unsigned char *) p, (char) p->f_5c.u8);
 		if ((((BUILDING_PROTOTYPE*)rec)->category) == 2) {
 			unsigned char* v4;
 
-			v4 = *(unsigned char**) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4e10);
-			if (v4 != 0 && v4 == p) {
+			v4 = *(unsigned char**) (p->filter_25.u16 * 0x21c + 0x7f4e10);
+			if (v4 != 0 && v4 == ((unsigned char *) p)) {
 				f = 5.0f;
-			} else if (v4 != 0 && *v4 < *p) {
+			} else if (v4 != 0 && *v4 < p->type.u8) {
 				f = 1.2f;
 			}
 		} else {
 			k = 0;
-			ptype = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p].category;
-			c = *(unsigned short*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca0);
+			ptype = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8].category;
+			c = *(unsigned short*) (p->filter_25.u16 * 0x21c + gm_EntitySlotTable);
 			if (gm_StartFilteredEntitySearch(2, 4, c, 5, ptype) != 0) {
 				do {
 					k++;
 				} while (gm_FindNextFilteredEntity());
 			}
 			if (k <= 1) {
-				ptype = *(unsigned char*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca2);
+				ptype = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
 				if (ptype == 6 || ptype == 7 || ptype == 5) {
 					f = 8.0f;
 				} else {
@@ -97,24 +102,24 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 				f = 1.6f;
 			}
 		}
-		if ((double)n * ((double)f * (dbl_1_5 - (double)gm_CalcEntityFavor(*q, *(unsigned short*) (p + 0x25), 1) * flt_0_01)) < (double) *(int*) (e + 0xb0)) {
-			io_FormatTextBuffer(buf, 0x17e9, *(unsigned short*) (p + 0x27), p);
-			he_MessageBoxQuickjump(*(int*) (q + 2), -1, buf, 0, 0x5ec, *(int*) (p + 1), -1, 0, 0);
-			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 2, 0x200);
-			cm_RequestTransferCurrencyNoKill(*(int*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca4),
-				*(int*) (q + 2), gm_ActiveTownIndex, *(int*) (e + 0xb0));
-			if (*(short*) (p + 0x27) == *(short*) (p + 0x25)) {
-				cm_SendSetGebBesitzer(*(int*) (p + 1), *(int*) (q + 2), *(int*) (q + 2));
+		if ((double)n * ((double)f * (dbl_1_5 - (double)gm_CalcEntityFavor(q->entity_index.u16, p->filter_25.u16, 1) * flt_0_01)) < (double) *(int*) (e + 0xb0)) {
+			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
+			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
+			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
+			cm_RequestTransferCurrencyNoKill(*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
+				q->entity_id.s32, gm_ActiveTownIndex, *(int*) (e + 0xb0));
+			if (p->slot_index.s16 == p->filter_25.s16) {
+				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
 			} else {
-				cm_SendSetGebBesitzer(*(int*) (p + 1), *(int*) (q + 2), -1);
+				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, -1);
 			}
-			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 2);
+			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);
 			he_FreeAction(e);
 			return;
 		}
-		io_FormatTextBuffer(buf, 0x17ea, *(unsigned short*) (p + 0x27), p);
-		he_MessageBoxQuickjump(*(int*) (q + 2), -1, buf, 0, 0x5ec, *(int*) (p + 1), -1, 0, 0);
-		cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 0x200);
+		io_FormatTextBuffer(buf, 0x17ea, p->slot_index.u16, p);
+		he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
+		cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
 		d2_CloseActionPopup(e);
 		he_FreeAction(e);
 		he_FreeAction(e);
@@ -126,20 +131,20 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		if (d2_DialogButtonAction == -1) {
 			return;
 		}
-		q = (unsigned short*) gm_LookupEntityRecordById(*(int*) (e + 0xb4));
-		p = (unsigned char*) gm_SearchTable67(*(int*) (e + 0xac));
+		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
+		p = gm_SearchTable67(*(int*) (e + 0xac));
 		if (d2_DialogButtonAction == 2) {
-			io_FormatTextBuffer(buf, 0x17e9, *(unsigned short*) (p + 0x27), p);
-			he_MessageBoxQuickjump(*(int*) (q + 2), -1, buf, 0, 0x5ec, *(int*) (p + 1), -1, 0, 0);
-			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 2, 0x200);
-			cm_RequestTransferCurrencyNoKill(*(int*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca4),
-				*(int*) (q + 2), gm_ActiveTownIndex, *(int*) (e + 0xb0));
-			if (*(short*) (p + 0x27) == *(short*) (p + 0x25)) {
-				cm_SendSetGebBesitzer(*(int*) (p + 1), *(int*) (q + 2), *(int*) (q + 2));
+			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
+			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
+			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
+			cm_RequestTransferCurrencyNoKill(*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
+				q->entity_id.s32, gm_ActiveTownIndex, *(int*) (e + 0xb0));
+			if (p->slot_index.s16 == p->filter_25.s16) {
+				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
 			} else {
-				cm_SendSetGebBesitzer(*(int*) (p + 1), *(int*) (q + 2), -1);
+				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, -1);
 			}
-			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 2);
+			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);
 			d2_CloseActionPopup(e);
 			he_FreeAction(e);
 			return;
@@ -147,15 +152,15 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		if (d2_DialogButtonAction != 1) {
 			return;
 		}
-		io_FormatTextBuffer(buf, 0x17ea, *(unsigned short*) (p + 0x27), p);
-		he_MessageBoxQuickjump(*(int*) (q + 2), -1, buf, 0, 0x5ec, *(int*) (p + 1), -1, 0, 0);
-		cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 0x200);
+		io_FormatTextBuffer(buf, 0x17ea, p->slot_index.u16, p);
+		he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
+		cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
 		break;
 	case -2:
 	case -1:
-		p = (unsigned char*) gm_SearchTable67(*(int*) (e + 0xac));
+		p = gm_SearchTable67(*(int*) (e + 0xac));
 		if (p != 0) {
-			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 0x200);
+			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
 		}
 		break;
 	default:

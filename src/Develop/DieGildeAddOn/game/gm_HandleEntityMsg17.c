@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int  __cdecl gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
@@ -15,8 +16,8 @@ int __cdecl gm_HandleEntityMsg17(void* request)
 	char buf[0x400];
 	int d2;
 	unsigned short w1;
-	void* p;
-	void* e;
+	ENTITY_SLOT* p;
+	ENTITY_SLOT* e;
 	int n;
 
 	p = gm_LookupEntityRecordById(*(int*) request);
@@ -29,10 +30,10 @@ int __cdecl gm_HandleEntityMsg17(void* request)
 	}
 	e = (void*) ((int) ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[w1]));
 	n = 2 * gm_RandomMod(7) + 6;
-	cm_RequestCopyEntityData(*(int*) ((char*) p + 4), *(int*) ((char*) e + 4), n, 1);
+	cm_RequestCopyEntityData(p->entity_id.s32, e->entity_id.s32, n, 1);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
-	    *(unsigned short*) e, *(unsigned short*) e);
-	he_PostEntityMessage(*(int*) ((char*) p + 4), *(int*) ((char*) p + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    e->entity_index.u16, e->entity_index.u16);
+	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf,
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

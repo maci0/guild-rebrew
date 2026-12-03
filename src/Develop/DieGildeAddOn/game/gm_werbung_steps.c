@@ -1,4 +1,5 @@
 #include <string.h>
+extern char gm_EntityAgeField[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityAge(int);
@@ -15,11 +16,11 @@ int __cdecl gm_CheckPrivilege(int, char*, int);
 float __cdecl gm_GetEntityAge(int a)
 {
 #ifdef REBREW_GOLD
-	return (float) (unsigned short) *(unsigned short*) (0x770b8a + (a & 0xffff) * 540);
+	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
 #elif defined(REBREW_GOLDDE)
-	return (float) (unsigned short) *(unsigned short*) (0x79cd4a + (a & 0xffff) * 540);
+	return *(unsigned short*) (0x79cd4a + (a & 0xffff) * 540);
 #else
-	return (float) (unsigned short) *(unsigned short*) (0x7f4caa + (a & 0xffff) * 540);
+	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
 #endif
 }
 
@@ -51,20 +52,20 @@ int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
 	}
 	t = gm_LookupEntityRecordById(*(int*) (q + 0x60));
 	if (t != 0) {
-		f10 = (float) (gm_CalcPersonWealth(*(unsigned short*) t) / 2);
+		f10 = (gm_CalcPersonWealth(*(unsigned short*) t) / 2);
 	}
 	t = gm_LookupEntityRecordById(*(int*) (q + 0x64));
 	if (t != 0) {
-		f8 = (float) (gm_CalcPersonWealth(*(unsigned short*) t) / 2);
+		f8 = (gm_CalcPersonWealth(*(unsigned short*) t) / 2);
 	}
 	if ((float) gm_CalcPersonWealth(*(unsigned short*) q) > 0.0f) {
-		fc = (float) gm_CalcPersonWealth(*(unsigned short*) q);
+		fc = gm_CalcPersonWealth(*(unsigned short*) q);
 	}
 	else {
 		fc = 0.0f;
 	}
 	fc = MAX(fc, MAX(f10, f8));
-	f8 = (float) gm_CalcPersonWealth(*(unsigned short*) p);
+	f8 = gm_CalcPersonWealth(*(unsigned short*) p);
 	if (f8 > fc) {
 		f8 = 1.0f;
 	}

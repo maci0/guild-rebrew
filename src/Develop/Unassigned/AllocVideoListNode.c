@@ -20,7 +20,7 @@ Node* __cdecl AllocVideoListNode(void)
 	Node* node;
 	Node* cursor;
 
-	node = (Node*) malloc(0x148);
+	node = malloc(0x148);
 	if (node != 0) {
 		memset(node, 0, 0x148);
 		if (tp_VideoListHead != 0) {

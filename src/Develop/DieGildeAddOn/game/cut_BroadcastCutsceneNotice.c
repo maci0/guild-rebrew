@@ -1,8 +1,9 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl gm_SearchTable67(int id);
 void __cdecl io_FormatTextBuffer(char* buf, int id, void* a3, int a4);
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 void __cdecl he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
 
 extern unsigned char gm_ClientModeFlags;
@@ -16,7 +17,7 @@ int __cdecl cut_BroadcastCutsceneNotice(char* cutscene)
 {
 	char buf[0x200];
 	void* info;
-	char* player;
+	ENTITY_SLOT* player;
 	int i;
 
 	info = gm_SearchTable67(*(int*) (cutscene + 0x7c));
@@ -31,7 +32,7 @@ int __cdecl cut_BroadcastCutsceneNotice(char* cutscene)
     }
 	for (i = 0; i < *(unsigned char*) (cutscene + 0x30); i++) {
 		player = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + i * 4));
-		if (player != 0 && (*(unsigned char*) (player + 2) == 6 || *(unsigned char*) (player + 2) == 7)) {
+		if (player != 0 && (player->entity_state.u8 == 6 || player->entity_state.u8 == 7)) {
 			he_SendCmdMessage((int*) player, cutscene, buf, str_empty);
 		}
 	}

@@ -33,7 +33,7 @@ int __cdecl cm_ReassembleQueuedCommand(char* obj)
 	*(int*) (obj + 0xc) = 0;
 	*(int*) ADDR_1005764 = *(unsigned short*) (e + 0x10);
 	memcpy(cm_IncomingPacketData, e + 0x12, 0x7e);
-	*(char*) e = 0;
+	*e = 0;
 	i = 0x7e;
 	prev = e;
 	while (i < *(int*) ADDR_1005764) {
@@ -50,7 +50,7 @@ int __cdecl cm_ReassembleQueuedCommand(char* obj)
 		}
 		*(int*) (prev + 0xc) = 0;
 		memcpy(cm_IncomingPacketData + i, e + 0x10, 0x80);
-		*(char*) e = 0;
+		*e = 0;
 		i += 0x80;
 		prev = e;
 	}

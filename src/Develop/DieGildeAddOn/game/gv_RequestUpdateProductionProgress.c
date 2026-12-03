@@ -32,7 +32,7 @@ int __cdecl gv_RequestUpdateProductionProgress(int building, int slot_type, int 
 	msg.f4 = -1;
 	msg.f8 = *(int*) ((char*) building + 1);
 	msg.fc = slot_type;
-	msg.f10 = (char) slot_index;
+	msg.f10 = slot_index;
 	msg.f11 = 0;
 	msg.f13 = delta;
 	return gv_EnqueueSlotCommand(&msg);

@@ -34,7 +34,7 @@ void __cdecl d2_UpdateFloatingStatTexts(void)
 			continue;
 		}
 		owner = g_9b4900[i].owner;
-		if (!d3_GetObjectScreenRect((void*) *(int*) (*(char**) ((char*) owner + 0x184) + 0x34), r)) {
+		if (!d3_GetObjectScreenRect((void*) *(int*) (*(char**) (owner + 0x184) + 0x34), r)) {
 			if (g_9b4900[i].handle != -1) {
 				d2_SetSlotVisibility(g_9b4900[i].handle, 0);
 			}
@@ -50,9 +50,9 @@ void __cdecl d2_UpdateFloatingStatTexts(void)
 			} else {
 				sprintf(buf, "%i", g_9b4900[i].ticks);
 			}
-			g_9b4900[i].handle = d2_CreateShowTxtElement(px, (int) ((float) py + g_9b4900[i].speed), buf);
+			g_9b4900[i].handle = d2_CreateShowTxtElement(px, ((float) py + g_9b4900[i].speed), buf);
 		} else {
-			d2_PositionControl(px, (int) ((float) py + g_9b4900[i].speed), g_9b4900[i].handle);
+			d2_PositionControl(px, ((float) py + g_9b4900[i].speed), g_9b4900[i].handle);
 		}
 		if (g_9b4900[i].handle != -1) {
 			d2_SetSlotVisibility(g_9b4900[i].handle, 1);

@@ -1,4 +1,5 @@
 #include <string.h>
+extern char str_empty[];
 int __cdecl io_OpenRegistryKey(int, int);
 void __cdecl io_WriteRegistryDword(int, char*, int);
 void __cdecl io_WriteRegistryString(int, char*, char*);
@@ -41,7 +42,7 @@ void __cdecl d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, in
 		strcpy(lodText, "d3io_LOD_HIGH");
 		break;
 	default:
-		lodText[0] = *(char*) 0x6b5c60;
+		lodText[0] = str_empty[0];
 		break;
 	}
 	io_WriteRegistryString(sectionId, (char*) 0x67b11c, lodText);

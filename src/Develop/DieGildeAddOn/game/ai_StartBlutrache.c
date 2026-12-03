@@ -136,7 +136,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     candidate = (char*) 0xf00500;
     if (!ai_SelectRankedCandidates((int*) actor, 1, (int*) &candidate, 0,
             (float) (gm_RandomMod(0x20) & 0xffff) + 25.0f, &target_id)) return 0;
-    target = (char*) gm_EntitySlotTable + target_id * 0x21c;
+    target = gm_EntitySlotTable + target_id * 0x21c;
     total = amt_GetRoleLevel((unsigned char) target[0x166]) / 3 + 2;
     if (total + 2 > *(int*) (actor + 0x194)) return 0;
     count = ai_CollectEligibleEntities((int*) actor, 4, (int) candidate, 25.0f, 75.0f, best_score, ids);
@@ -144,9 +144,9 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     i = 0;
     chosen = 0;
     for (; i < count; i++) {
-        level = amt_GetRoleLevel((unsigned char) ((char*) gm_EntitySlotTable)[ids[i] * 0x21c + 0x166]) / 3 + 2;
+        level = amt_GetRoleLevel((unsigned char) (gm_EntitySlotTable)[ids[i] * 0x21c + 0x166]) / 3 + 2;
         if (level + total >= *(int*) (actor + 0x194)) {
-            selected[chosen++] = (char*) gm_EntitySlotTable + ids[i] * 0x21c;
+            selected[chosen++] = gm_EntitySlotTable + ids[i] * 0x21c;
             total += level;
         }
     }

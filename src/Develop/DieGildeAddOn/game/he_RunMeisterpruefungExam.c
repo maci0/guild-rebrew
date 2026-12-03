@@ -70,7 +70,7 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 	switch (*(int*) (u + 0x70)) {
 	case 0:
 		t = gm_CalcPersonWealth(*(unsigned short*) (u + 8));
-		v = (int) (t * 0.05f);
+		v = (t * 0.05f);
 		*(int*) (u + 0xb0) = v;
 		if (*(char**) (u + 0x74) == 0) {
 			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruef", 0x5ec);

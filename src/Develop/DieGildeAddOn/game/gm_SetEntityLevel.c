@@ -24,9 +24,9 @@ void __cdecl gm_SetEntityLevel(int id, int nk)
 		o[a + 0x74] = ((unsigned char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id])[0x164];
 		b = gm_MapEntityStatRange(nk);
 		if (nk < o[b + 0x74] || o[b + 0x74] == 0) {
-			o[b + 0x74] = (unsigned char) nk;
+			o[b + 0x74] = nk;
 		}
 		g_7746d4 = 1;
 	}
-	((unsigned char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id])[0x164] = (unsigned char) nk;
+	((unsigned char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id])[0x164] = nk;
 }

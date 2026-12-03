@@ -29,7 +29,7 @@ int __cdecl hst_HandleFest(int sel, int id, char* arg)
 		*(int*) (m + 0xc) = -1;
 		m[0x36] = 1;
 		m[0x58] = 0;
-		*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 		*(short*) (m + 0x2c) = 0xc;
 		*(int*) (m + 0x2e) = 0;
 		cm_SendCopyEntityData(m);

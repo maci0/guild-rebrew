@@ -96,7 +96,7 @@ void __cdecl RunSimUnfall(char* s)
 			x = r * 0.0125f;
 			if (25.0f - 20.0f * x > f) {
 				y = MINV(MAXV(2.0f - x, 0.0f), 2.0f);
-				f = gm_ApplyEntityHealthDelta(idx, -50 - gm_RandomMod((int) (y * 255.0f + 1.0f)));
+				f = gm_ApplyEntityHealthDelta(idx, -50 - gm_RandomMod((y * 255.0f + 1.0f)));
 				he_HandleAccidentOutcome(s, p, &((Player*) gm_EntitySlotTable)[((Player*) gm_EntitySlotTable)[idx].home->x27], ((Player*) gm_EntitySlotTable)[idx].home, f, 0);
 			}
 		}

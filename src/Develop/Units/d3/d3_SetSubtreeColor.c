@@ -17,7 +17,6 @@ void __cdecl d3_VisitSceneObjects(int a, char* e, int mask, void (__cdecl* cb)(v
 #define SUBTREE_COLOR_LINK 0x1f0
 char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
 #define d3_VisitSceneObjects(scene, node, mask, callback, context) d3_VisitSceneObjectsUntilStopped((char*)(scene), node, mask, (char (__cdecl*)(char*, void*))(callback), context)
-#define d3_ActiveScene (*(int*)0x5fb5b0)
 #else
 #define SUBTREE_COLOR_FLAGS 0x214
 #define SUBTREE_COLOR_LINK 0x1f4

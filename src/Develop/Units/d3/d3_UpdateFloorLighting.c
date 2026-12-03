@@ -109,7 +109,7 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 		if (it.item != 0) {
 			char* e;
 
-			e = (char*) it.item;
+			e = it.item;
 			f27 = *(float*) (e + 0x94) * 0.5f;
 			*(float*) (self + 0x90) = *(float*) (e + 0x5c) * 0.003921569f;
 			*(float*) (self + 0x94) = *(float*) (e + 0x60) * 0.003921569f;
@@ -131,8 +131,8 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 					curRow = (char*) ((y & (w - 1)) * w) + (int) lum;
 					x = 0;
 					do {
-						c1 = (int) (unsigned char) lum[rowOff + ((x - 1) & (w - 1))];
-						c2 = (int) (unsigned char) lum[rowOff + ((x + 1) & (w - 1))];
+						c1 = (unsigned char) lum[rowOff + ((x - 1) & (w - 1))];
+						c2 = (unsigned char) lum[rowOff + ((x + 1) & (w - 1))];
 						d1 = c2 - c1;
 						d2 = (int) (unsigned char) curRow[x] - (int) (unsigned char) prevRow[x];
 						s1 = (float) d1 * grad;
@@ -140,9 +140,9 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 						nrm = flt_1_0 / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
 						tot = u[0] * (nrm * s1) + u[1] * (ka * nrm) + u[2] * (nrm * s2);
 						if (tot < flt_0_0) {
-							idx = (int) (tot * g_662ca0);
+							idx = (tot * g_662ca0);
 							chan = f27 * g_1040d00[idx];
-							val = (unsigned int) (int) chan;
+							val = (int) chan;
 							if (val > 0x7f) {
 								val = 0x7f;
 							}
@@ -175,39 +175,39 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 						if (n > 0) {
 							do {
 								texel = *(unsigned int*) (*(int*) (cellp - 0x1c) + (int) t * 4) & 0xffffff;
-								*(float*) dst = (float) (unsigned int) (texel % *(unsigned int*) self) *
+								*(float*) dst = (float) (texel % *(unsigned int*) self) *
 								                *(float*) (self + 0x60);
 								*(float*) (dst + 4) = (float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
-								*(float*) (dst + 8) = (float) (unsigned int) (texel / *(unsigned int*) self) *
+								*(float*) (dst + 8) = (float) (texel / *(unsigned int*) self) *
 								                *(float*) (self + 0x78);
-								b0 = (unsigned char) (*(char**) (self + 0x1c))[texel];
-								shade = (float) (int) (b0 & 0x7f);
+								b0 = (*(char**) (self + 0x1c))[texel];
+								shade = (b0 & 0x7f);
 								shade += shade;
 								if (b0 & 0x80) {
-									red = (int) (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor + d3_SceneLightingVec);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor + d3_SceneLightingVec);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
-									grn = (int) (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG + g_6b86c8);
+									grn = (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG + g_6b86c8);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
 									}
-									blu = (int) (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB + g_6b86cc);
+									blu = (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB + g_6b86cc);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}
 								} else {
-									red = (int) (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
 									red = red & 0xff;
-									grn = (int) (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG);
+									grn = (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
 									}
 									grn = grn & 0xff;
-									blu = (int) (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB);
+									blu = (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}
@@ -231,39 +231,39 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 						if (n > 0) {
 							do {
 								texel = *(unsigned int*) (*(int*) (cellp - 0x18) + (int) t * 4) & 0xffffff;
-								*(float*) dst = (float) (unsigned int) (texel % *(unsigned int*) self) *
+								*(float*) dst = (float) (texel % *(unsigned int*) self) *
 								                *(float*) (self + 0x60);
 								*(float*) (dst + 4) = (float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
-								*(float*) (dst + 8) = (float) (unsigned int) (texel / *(unsigned int*) self) *
+								*(float*) (dst + 8) = (float) (texel / *(unsigned int*) self) *
 								                *(float*) (self + 0x78);
-								b0 = (unsigned char) (*(char**) (self + 0x1c))[texel];
-								shade = (float) (int) (b0 & 0x7f);
+								b0 = (*(char**) (self + 0x1c))[texel];
+								shade = (b0 & 0x7f);
 								shade += shade;
 								if (b0 & 0x80) {
-									red = (int) (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor + d3_SceneLightingVec);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor + d3_SceneLightingVec);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
-									grn = (int) (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG + g_6b86c8);
+									grn = (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG + g_6b86c8);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
 									}
-									blu = (int) (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB + g_6b86cc);
+									blu = (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB + g_6b86cc);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}
 								} else {
-									red = (int) (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
 									red = red & 0xff;
-									grn = (int) (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG);
+									grn = (shade * *(float*) (self + 0x94) + d3_SceneAmbientColorG);
 									if ((unsigned int) grn > 0xff) {
 										grn = 0xff;
 									}
 									grn = grn & 0xff;
-									blu = (int) (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB);
+									blu = (shade * *(float*) (self + 0x98) + d3_SceneAmbientColorB);
 									if ((unsigned int) blu > 0xff) {
 										blu = 0xff;
 									}

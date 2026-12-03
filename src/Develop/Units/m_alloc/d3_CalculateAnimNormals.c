@@ -26,8 +26,8 @@ void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
 	int j;
 	int k;
 
-	points = (float*) m_alloc(*(int*) (mesh + 0x44) << 4, s_67a260);
-	normals = (float*) m_alloc(*(int*) (mesh + 0x4c) << 4, s_67a238);
+	points = m_alloc(*(int*) (mesh + 0x44) << 4, s_67a260);
+	normals = m_alloc(*(int*) (mesh + 0x4c) << 4, s_67a238);
 	for (i = 0; i < *(int*) (anim + 0x148); i++) {
 		frame = *(char**) (anim + 0x15c) + i * 0xc0;
 		*(int*) (frame + 0xb8) = (int) m_alloc(*(int*) (mesh + 0x44) * 3, s_67a218);
@@ -104,9 +104,9 @@ void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
 			sum[0] = sum[0] + flt_1_0;
 			sum[1] = sum[1] + flt_1_0;
 			sum[2] = sum[2] + flt_1_0;
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (char) (sum[0] * g_662c70);
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (char) (sum[1] * g_662c70);
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (char) (sum[2] * g_662c70);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (sum[0] * g_662c70);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (sum[1] * g_662c70);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (sum[2] * g_662c70);
 		}
 		*(float*) (frame + 0x3c) = pmin[0];
 		*(float*) (frame + 0x40) = pmin[1];
@@ -117,7 +117,7 @@ void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
 	}
 	m_FreeTracked(normals);
 	m_FreeTracked(points);
-	bbox = (float*) m_alloc(*(int*) (anim + 0x148) << 5, s_67a1ec);
+	bbox = m_alloc(*(int*) (anim + 0x148) << 5, s_67a1ec);
 	for (i = 0; i < *(int*) (anim + 0x148); i++) {
 		bbox[i * 8 + 0] = *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x3c);
 		bbox[i * 8 + 1] = *(float*) (*(char**) (anim + 0x15c) + i * 0xc0 + 0x40);

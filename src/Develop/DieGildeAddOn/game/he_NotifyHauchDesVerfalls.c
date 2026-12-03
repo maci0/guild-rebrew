@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char io_MessageFormatBuf[];
 extern char g_774e80[];
 char str_NACHRICHTEN_FRIEDHOF_00[] = "_NACHRICHTEN_FRIEDHOF_00";
@@ -11,14 +12,14 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x00597a00 */
-void __cdecl he_NotifyHauchDesVerfalls(char* recipient, unsigned char* entity, unsigned short* id, int includeDetails)
+void __cdecl he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsigned short* id, int includeDetails)
 {
-	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ad, 0x40a3, *(unsigned short*) entity, *(int*) (entity + 0x16c), *id);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ad, 0x40a3, entity->entity_index.u16, entity->home_building.s32, *id);
 	if (includeDetails != 0) {
-		io_FormatTextBuffer(g_774e80, 0x40ae, (entity[9] != 0 ? 0x230 : 0x20d) + entity[0x165]);
+		io_FormatTextBuffer(g_774e80, 0x40ae, (entity->gender.u8 != 0 ? 0x230 : 0x20d) + entity->active.u8);
 		strcat(io_MessageFormatBuf, g_774e80);
 	}
-	he_PostEntityMessage(*(int*) (recipient + 4), -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
+	he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_FRIEDHOF_00);
 }
 unsigned char _dpad_6ab52c[20] = {
     0x48, 0x52, 0x49, 0x43, 0x48, 0x54, 0x45, 0x4e, 0x5f, 0x44, 0x4f, 0x4d, 0x49, 0x5a, 0x49, 0x4c,

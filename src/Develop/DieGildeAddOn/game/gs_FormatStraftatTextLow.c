@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
 
 
@@ -11,20 +12,20 @@ typedef struct tag_req_2d_b {
 	char raw[0x2d];
 } GS_STRAFTAT_REC;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e1270 */
 int __cdecl gs_FormatStraftatTextLow(void* dst, GS_STRAFTAT_REC rec, int count)
 {
 	unsigned short targetId;
-	unsigned char* entity;
+	ENTITY_SLOT* entity;
 	int result = 1;
 	int fmtOffset = (count <= result);
 
 	entity = gm_LookupEntityRecordById(*(int*) ((char*) &rec + 0x12));
 	if (entity != 0) {
-		targetId = *(unsigned short*) entity;
+		targetId = entity->entity_index.u16;
 	} else {
 		targetId = 0xfffe;
 	}

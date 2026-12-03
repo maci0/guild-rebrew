@@ -10,7 +10,7 @@ int __cdecl msx_SetStreamMsPosition(int streamHandle, int msPos)
 {
 	int r = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_ms_position(streamHandle, msPos);
 		} else {

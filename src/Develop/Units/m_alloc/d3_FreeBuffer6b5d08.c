@@ -1,4 +1,5 @@
 extern char g_6b5d08[];
+extern char * tp_SoundSources;
 void __cdecl m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)
@@ -6,11 +7,11 @@ void __cdecl m_FreeTracked(void*);
 void __cdecl d3_FreeBuffer6b5d08(void)
 {
 	int h;
-	h = *(int*) 0x631130;
+	h = *(int*) &tp_SoundSources;
 	if (h != 0) {
 		m_FreeTracked((void*) h);
 	}
-	*(int*) 0x631130 = 0;
+	*(int*) &tp_SoundSources = 0;
 }
 #else
 /* ADDRESS: GOLDTL 0x00418c60 */

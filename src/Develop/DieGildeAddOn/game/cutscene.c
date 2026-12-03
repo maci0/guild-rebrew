@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/cutscene.h"
+extern char cut_Cutscenes[];
 
 char* __cdecl cut_FindCutsceneById(int);
 
@@ -23,7 +24,7 @@ void __cdecl cut_FreeAllCutscenes(void)
 {
 	int a;
 
-	for (a = 0x9a9660; a < 0x9afde0; a += 0x114) {
+	for (a = (int) cut_Cutscenes; a < ((int) cut_Cutscenes + 0x6780); a += 0x114) {
 		if (*(int*) a != -1) {
 			cut_FreeCutscene(*(int*) a);
 		}

@@ -58,7 +58,7 @@ int __cdecl gm_CollectCityTaxOffers(unsigned short id, Slots* s, unsigned char f
 	if (!(f > 0.0f)) {
 		f = 0.0f;
 	}
-	v = (int) f;
+	v = f;
 	if (n > 0) {
 		s->used[i] = 1;
 		s->value[i] = v;

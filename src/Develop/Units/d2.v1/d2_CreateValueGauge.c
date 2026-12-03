@@ -55,8 +55,8 @@ int __cdecl d2_CreateValueGauge(int x, int y, int barLength, int value, int maxV
 		if (surfW <= f1) {
 			surfW = f1;
 		}
-		*(short*) ((char*) &g_00f8f080[id] + 0x14) = (short) surfW;
-		*(short*) ((char*) &g_00f8f080[id] + 0x16) = (short) (barLength + *(short*) (p0 + 0x52) * 2);
+		*(short*) ((char*) &g_00f8f080[id] + 0x14) = surfW;
+		*(short*) ((char*) &g_00f8f080[id] + 0x16) = (barLength + *(short*) (p0 + 0x52) * 2);
 	} else if (flags & 2) {
 		segs = barLength / *(short*) (p1 + 0x50);
 		if (barLength % *(short*) (p1 + 0x50) != 0) {
@@ -70,13 +70,13 @@ int __cdecl d2_CreateValueGauge(int x, int y, int barLength, int value, int maxV
 		if (surfH <= f1) {
 			surfH = f1;
 		}
-		*(short*) ((char*) &g_00f8f080[id] + 0x14) = (short) (barLength + *(short*) (p0 + 0x50) * 2);
-		*(short*) ((char*) &g_00f8f080[id] + 0x16) = (short) surfH;
+		*(short*) ((char*) &g_00f8f080[id] + 0x14) = (barLength + *(short*) (p0 + 0x50) * 2);
+		*(short*) ((char*) &g_00f8f080[id] + 0x16) = surfH;
 	}
 	*(int*) ((char*) &g_00f8f080[id] + 0x18) = 0x45;
 	*(int*) ((char*) &g_00f8f080[id] + 0x4c) = 1;
-	*(short*) ((char*) &g_00f8f080[id] + 0x10) = (short) x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x12) = (short) y;
+	*(short*) ((char*) &g_00f8f080[id] + 0x10) = x;
+	*(short*) ((char*) &g_00f8f080[id] + 0x12) = y;
 	*(int*) ((char*) &g_00f8f080[id] + 0x08) = 0;
 	*(int*) ((char*) &g_00f8f080[id] + 0x7c) = value;
 	*(int*) ((char*) &g_00f8f080[id] + 0x84) = maxValue;

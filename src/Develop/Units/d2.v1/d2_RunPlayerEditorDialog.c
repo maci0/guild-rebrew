@@ -97,8 +97,8 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	GetPrivateProfileStringA("Network", "Name", "Vorname", g_7e23ea, 0x20, g_7e22c0);
 	GetPrivateProfileStringA("Network", "Familienname", "Nachname", g_7e240a, 0x20, g_7e22c0);
 	g_7e23e4 = GetPrivateProfileIntA("Network", "Wappen", 0, g_7e22c0) + 0x59a;
-	g_7e23e8 = (char) GetPrivateProfileIntA("Network", "Geschlecht", 0, g_7e22c0);
-	g_7e23e9 = (char) GetPrivateProfileIntA("Network", "Glauben", 0, g_7e22c0);
+	g_7e23e8 = GetPrivateProfileIntA("Network", "Geschlecht", 0, g_7e22c0);
+	g_7e23e9 = GetPrivateProfileIntA("Network", "Glauben", 0, g_7e22c0);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	d2_CenterDialogWindows(h);
 	txt_GetCitySelectInfo((char*) ADDR_9BAA76, text);

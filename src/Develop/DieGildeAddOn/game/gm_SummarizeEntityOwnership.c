@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	int a;
 	int n;
@@ -8,13 +9,13 @@ typedef struct {
 } stat12;
 // SIZE 0xc
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDE 0x004a3650 */
 void __cdecl gm_SummarizeEntityOwnership(unsigned short* key, int kind, stat12* out)
 {
-	unsigned char* e;
+	BUILDING_RECORD* e;
 	int match;
 	int total;
 
@@ -25,7 +26,7 @@ void __cdecl gm_SummarizeEntityOwnership(unsigned short* key, int kind, stat12* 
 		e = gm_StartFilteredEntitySearch(1, 6);
 	total = 0;
 	while (e != 0) {
-		if (*(unsigned short*) (e + 0x27) == *key)
+		if (e->slot_index.u16 == *key)
 			match++;
 		e = gm_FindNextFilteredEntity();
 		total++;

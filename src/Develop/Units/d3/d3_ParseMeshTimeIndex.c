@@ -8,6 +8,6 @@ void __cdecl d3_ParseMeshTimeIndex(int unused, char* out)
 {
 	void* p;
 
-	p = strtok(0, (void*) " ");
+	p = strtok(0, " ");
 	*(int*) (out + 4) = atoi(p);
 }

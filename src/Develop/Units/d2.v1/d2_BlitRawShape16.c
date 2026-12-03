@@ -1,3 +1,5 @@
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
 void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 {
 	int clipLeft;
@@ -20,9 +22,9 @@ void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	unsigned int col;
 	int row;
 
-	clipLeft = *(int*) 0x6f0458;
+	clipLeft = d2_ClipLeft;
 	clipTop = *(int*) 0x6f045c;
-	clipRight = *(int*) 0x5fed5c;
+	clipRight = d2_ClipRight;
 	clipBottom = *(int*) 0x5fed60;
 	srcWidth = ((unsigned short*) shape)[3];
 	drawHeight = ((unsigned short*) shape)[5];
@@ -92,7 +94,7 @@ void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 				src += skipLeft;
 				for (col = drawWidth; (int) col > 0; col--) {
 					if (*src != 0) {
-						*dst = (unsigned short) ((*dst >> 1) & halfMask);
+						*dst = ((*dst >> 1) & halfMask);
 					}
 					dst++;
 					src++;
@@ -132,7 +134,7 @@ void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 			for (row = drawHeight; row > 0; row--) {
 				for (col = drawWidth; (int) col > 0; col--) {
 					if (*src != 0) {
-						*dst = (unsigned short) ((*dst >> 1) & halfMask);
+						*dst = ((*dst >> 1) & halfMask);
 					}
 					dst++;
 					src++;

@@ -1,6 +1,9 @@
 #include <math.h>
 #include <float.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char* d3_ActiveCamera;
+extern double dbl_0_0;
+extern float flt_1;
 void __cdecl d3_TransformPointToView(char*, char*, float*, float*);
 void __cdecl d3_NormalizeVector(float*);
 
@@ -17,7 +20,7 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
     int i, count, index, normals;
     mesh = *(char**)(object + 0x1cc);
     if (mesh == 0) return 1;
-    d3_TransformPointToView(object, *(char**)0xfc2dec,
+    d3_TransformPointToView(object, d3_ActiveCamera,
         (float*)(object + 0x4c), (float*)(object + 0x1d8));
     radius = *(float*)0x633b18 + *(float*)(*(char**)(mesh + 0x10) + 0x1d4);
     *(float*)(object + 0x1e4) = radius * radius;
@@ -44,25 +47,25 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
             d3_NormalizeVector(delta);
             dot = delta[2] * *(float*)(vertex + 0x28) +
                 delta[1] * *(float*)(vertex + 0x24) + delta[0] * *(float*)(vertex + 0x20);
-            if (!(dot < *(double*)0x5eb830)) continue;
+            if (!(dot < dbl_0_0)) continue;
             scaled = dot * *(float*)0x5ebb64;
             vertex[0x4c] |= 0x80;
             /* Native fistp uses the current rounding mode, unlike a C cast. */
             rounding = _controlfp(0, 0) & _MCW_RC;
-            if (rounding == _RC_DOWN) index = (int)floor(scaled);
-            else if (rounding == _RC_UP) index = (int)ceil(scaled);
-            else if (rounding == _RC_CHOP) index = (int)scaled;
+            if (rounding == _RC_DOWN) index = floor(scaled);
+            else if (rounding == _RC_UP) index = ceil(scaled);
+            else if (rounding == _RC_CHOP) index = scaled;
             else {
                 rounded = floor(scaled);
-                index = (int)rounded;
+                index = rounded;
                 fraction = (double)scaled - rounded;
                 if (fraction > 0.5 || (fraction == 0.5 && (index & 1))) ++index;
             }
-            factor = *(float*)0x5eb780 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
+            factor = flt_1 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
             factor *= ((float*)0xfb9940)[index];
         } else {
             vertex[0x4c] |= 0x80;
-            factor = *(float*)0x5eb780 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
+            factor = flt_1 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
         }
         ++count;
         *(float*)(vertex + 0x30) = factor * *(float*)(light + 0x5c);
@@ -97,11 +100,11 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
             red *= factor; green *= factor; blue *= factor;
         }
         if (*(unsigned char*)0x633450) {
-            entry[6] = (char)(int)red;
-            entry[5] = (char)(int)green;
-            entry[4] = (char)(int)blue;
+            entry[6] = (int)red;
+            entry[5] = (int)green;
+            entry[4] = (int)blue;
         } else {
-            entry[6] = (char)(int)(blue * *(float*)0x5ebb34 +
+            entry[6] = (int)(blue * *(float*)0x5ebb34 +
                 green * *(float*)0x5eb99c + red * *(float*)0x5ebb30);
         }
         entry += 8;

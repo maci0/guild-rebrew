@@ -7,7 +7,7 @@ void* __cdecl m_alloc(int, void*);
 int __cdecl ch_AllocMap(int a)
 {
 	char* e;
-	e = (char*) m_alloc(0x14, (void*) 0x5f1a48);
+	e = m_alloc(0x14, (void*) 0x5f1a48);
 	*(int*) (e + 0x10) = a;
 	return (int) e;
 }

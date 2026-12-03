@@ -15,7 +15,7 @@ int __cdecl vfs_fseek(void*, int, int);
 int __cdecl vfs_ReadDword(void*, void*);
 #define fcn_004011f0 vfs_ReadDword
 #define FAST_CHUNK_MODE ((char*) 0x5f1084)
-#define FAST_CHUNK_ROOT (*(struct VFS_DIR**) 0x6333fc)
+#define FAST_CHUNK_ROOT vfs_RootDir
 #else
 #define FAST_CHUNK_MODE g_6750e8
 #define FAST_CHUNK_ROOT vfs_RootDir

@@ -1,6 +1,7 @@
 #include <string.h>
 
-char* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl atoi(char*);
 int __cdecl gm_AccumulateTyped2(char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
@@ -13,7 +14,7 @@ int __cdecl hst_HandleVermoegen(int* entries, int index, char* text)
 {
 	int sign[2] = { -1, 1 };
 	char names[2][6] = { "MINUS", "PLUS" };
-	char* e;
+	ENTITY_SLOT* e;
 	float f;
 	int amount;
 	int i;
@@ -37,10 +38,10 @@ int __cdecl hst_HandleVermoegen(int* entries, int index, char* text)
 		return 0;
 	text++;
 	f = atoi(text) * 0.01f;
-	amount = (int) (gm_AccumulateTyped2(e) * f);
+	amount = (gm_AccumulateTyped2((char *) e) * f);
 	if (sign[i] == -1)
-		cm_RequestTransferCurrencyNoKill(-1, *(int*) (e + 4), 0, amount);
+		cm_RequestTransferCurrencyNoKill(-1, e->entity_id.s32, 0, amount);
 	else
-		cm_RequestTransferCurrencyNoKill(*(int*) (e + 4), -1, 0, amount);
+		cm_RequestTransferCurrencyNoKill(e->entity_id.s32, -1, 0, amount);
 	return 1;
 }

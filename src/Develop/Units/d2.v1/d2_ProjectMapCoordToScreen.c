@@ -16,8 +16,8 @@ void __cdecl d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 	float w;
 
 	t = (double) *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5;
-	a = (float) ((*(int*) (obj + 8) - t) * g_6ab3e0);
-	b = (float) ((*(int*) (obj + 0xc) - t) * g_6ab3e0);
+	a = ((*(int*) (obj + 8) - t) * g_6ab3e0);
+	b = ((*(int*) (obj + 0xc) - t) * g_6ab3e0);
 	v = fabs(a) / ((float) g_778d24 * 0.5f);
 	w = (float) fabs(b) / ((float) g_778d20 * 0.5f);
 	if (a < 0.0f) {

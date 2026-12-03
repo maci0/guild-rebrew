@@ -1,5 +1,6 @@
 extern int SonnenstrahlenAktiv;
 extern int g_633444;
+extern int d3_ActiveScene;
 
 int __cdecl d3_GetSceneContextIndex(char*);
 char __cdecl d3_SelectSceneContext(int, char);
@@ -15,7 +16,7 @@ void __cdecl d3_DestroySonnenstrahlen(void* obj)
 	sun = g_633444;
 	found = -1;
 	handle = *(int*) ((char*) obj + 0x208);
-	if (handle != *(int*) 0x5fb5b0) {
+	if (handle != d3_ActiveScene) {
 		handle = d3_GetSceneContextIndex((char*) handle);
 		d3_SelectSceneContext(handle, 1);
 		found = handle;

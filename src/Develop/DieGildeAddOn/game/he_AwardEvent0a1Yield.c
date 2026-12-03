@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int id;
 	int a;
@@ -15,7 +16,7 @@ typedef struct {
 
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 int __cdecl gm_ResolveEntityById(void** out, void** a2, void** a3, int a4);
 void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot57ceb0* slots, Counts57ceb0* cnt);
 int __cdecl io_FormatTextBuffer(char* dst, int id, ...);
@@ -34,7 +35,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 	Counts57ceb0 counts;
 	int handles[4];
 	unsigned short* p;
-	char* ownerRec;
+	ENTITY_SLOT* ownerRec;
 	char* item;
 	int id;
 	int n;
@@ -61,7 +62,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 		p++;
 	}
 	if (n != 0) {
-		gm_CheckEntityObjectSlots(ownerRec, n, slots, &counts);
+		gm_CheckEntityObjectSlots((char *) ownerRec, n, slots, &counts);
 		queued = 0;
 		p = (unsigned short*) (entity + 0xc8);
 		for (i = 0; i < n; i++) {
@@ -71,7 +72,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 				if (item != 0) {
 					if (*(int*) (item + 0xe) < 3) {
 						handles[queued++] = id;
-						cm_SendSellObjekt(*(int*) (ownerRec + 4), -1, (short) id, 1, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(ownerRec->entity_id.s32, -1, id, 1, gm_ActiveTownIndex, 0);
 						goto next;
 					}
 					*(int*) (entity + 0xac) += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
@@ -80,7 +81,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 				if (counts.total < 6) {
 					counts.total++;
 					handles[queued++] = id;
-					cm_SendSellObjekt(*(int*) (ownerRec + 4), -1, (short) id, 1, gm_ActiveTownIndex, 0);
+					cm_SendSellObjekt(ownerRec->entity_id.s32, -1, id, 1, gm_ActiveTownIndex, 0);
 					goto next;
 				}
 				*(int*) (entity + 0xac) += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
@@ -98,7 +99,7 @@ next:
 	else {
 		io_FormatTextBuffer(msg, 0x41f1, *(unsigned int*) (entity + 0xac));
 	}
-	cm_RequestTransferCurrencyNoKill(*(int*) (ownerRec + 4), -1, gm_ActiveTownIndex, *(unsigned int*) (entity + 0xac));
+	cm_RequestTransferCurrencyNoKill(ownerRec->entity_id.s32, -1, gm_ActiveTownIndex, *(unsigned int*) (entity + 0xac));
 	io_FormatTextBuffer(buf, 0x41f0, resolvedTarget, msg);
-	he_PostEntityMessage(*(int*) (ownerRec + 4), -1, buf, 0, 0x5ff, 0);
+	he_PostEntityMessage(ownerRec->entity_id.s32, -1, buf, 0, 0x5ff, 0);
 }

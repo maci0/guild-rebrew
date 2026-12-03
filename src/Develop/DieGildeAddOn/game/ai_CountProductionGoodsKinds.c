@@ -44,11 +44,11 @@ void __cdecl ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_REC
 			}
 			s->flags |= 1;
 			if (s->parent_index != -1) {
-				((PRODUCTION_GOODS_RECORD*)ai_ProductionGoodsPlans)[s->parent_index].flags |= 1;
+				(ai_ProductionGoodsPlans)[s->parent_index].flags |= 1;
 			}
 		}
 		if (s->parent_index != -1) {
-			ai_CountProductionGoodsKinds(ca, cb, &((PRODUCTION_GOODS_RECORD*)ai_ProductionGoodsPlans)[s->parent_index]);
+			ai_CountProductionGoodsKinds(ca, cb, &(ai_ProductionGoodsPlans)[s->parent_index]);
 		}
 	}
 }

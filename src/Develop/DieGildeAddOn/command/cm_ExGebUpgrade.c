@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+extern int gm_GameTime;
 
 extern int nt_ClientSocket;
 extern int gm_NextEntityId;
@@ -57,13 +58,11 @@ void __cdecl gm_RefreshLocalMarketStock(int);
 #if defined(REBREW_GOLDDE)
 #define UPG_FMT_VARIANT 0x629710
 #define UPG_GFX_SCRIPT 0x635878
-#define UPG_GAME_TIME 0x79cca0
 #define UPG_SEASON_VISIT 0x4ff7f0
 #define UPG_SCENE_VISIT 0x43dab0
 #else
 #define UPG_FMT_VARIANT 0x67f0c0
 #define UPG_GFX_SCRIPT 0x68b228
-#define UPG_GAME_TIME 0x7f4c00
 #define UPG_SEASON_VISIT 0x514d80
 #define UPG_SCENE_VISIT 0x445d20
 #endif
@@ -98,8 +97,8 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
-	upgradeBuilding[0] = (unsigned char) (upgradeBuilding[0] + 1);
-	upgradeBuilding[0x5c] = (unsigned char) ((100 - (int) (signed char) upgradeBuilding[0x5c]) / 2 + (signed char) upgradeBuilding[0x5c]);
+	upgradeBuilding[0] = (upgradeBuilding[0] + 1);
+	upgradeBuilding[0x5c] = ((100 - (int) (signed char) upgradeBuilding[0x5c]) / 2 + (signed char) upgradeBuilding[0x5c]);
 	gm_SetBuildingWorkerLimits(upgradeBuilding);
 	gm_InitBuildingStartingGoods(upgradeBuilding);
 	if (rec->kind == 0x1d) {
@@ -111,7 +110,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
-			if (*(char*) (g_7f4ca9 + (*(unsigned short*) (upgradeBuilding + 0x27)) * 0x21c) == 1) {
+			if (*(g_7f4ca9 + (*(unsigned short*) (upgradeBuilding + 0x27)) * 0x21c) == 1) {
 				sprintf(path, "%sgebaeude/*%s_A.ogr", g_7e1ae0, name);
 			} else {
 				sprintf(path, "%sgebaeude/*%s_B.ogr", g_7e1ae0, name);
@@ -154,7 +153,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		}
 		d3_DestroyObject(*(int*)(upgradeBuilding + 0x61));
 		if (*(int*) (obj + 0x1ec) != 0 && d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
-			res = (int)(radius * 1.8);
+			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript(UPG_GFX_SCRIPT);
 			if (h != 0) {
 				evt_CallScriptFunction((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
@@ -168,11 +167,11 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		if (h != 0) {
 			float f;
 
-			res = gm_GetSeason((char*) UPG_GAME_TIME);
-			if (res == 1) d3_CurrentSeason = (unsigned char)res;
-			else if (res == 0) d3_CurrentSeason = (unsigned char)res;
-			else if (res == 2) d3_CurrentSeason = (unsigned char)res;
-			else if (res == 3) d3_CurrentSeason = (unsigned char)res;
+			res = gm_GetSeason((char*) &gm_GameTime);
+			if (res == 1) d3_CurrentSeason = res;
+			else if (res == 0) d3_CurrentSeason = res;
+			else if (res == 2) d3_CurrentSeason = res;
+			else if (res == 3) d3_CurrentSeason = res;
 			d3_ApplySeasonTextureSet(*(int*)(upgradeBuilding + 0x61));
 			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) *(int*)(upgradeBuilding + 0x61), 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
 			f = (float) g_774728 + g_6a2bec;

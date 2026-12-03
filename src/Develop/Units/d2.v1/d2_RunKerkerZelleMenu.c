@@ -9,6 +9,8 @@ extern void __cdecl d2_RunLoesegeldDialog(long);
 extern void __cdecl d2_AttemptThiefRescue(long);
 extern void __cdecl ch_DestroyCharacter(void *);
 extern int d3_CurrentContextIndex, sv_ClickedObjekt, d2_SelectedEntityUiFlags;
+extern char gm_EntityIdField[];
+extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005af140 */
 void __cdecl d2_RunKerkerZelleMenu(void *a0, void *a1)
 {
@@ -27,8 +29,8 @@ void __cdecl d2_RunKerkerZelleMenu(void *a0, void *a1)
         esi = gm_LookupEntityRecordById(v);
         if (esi != 0) {
             if (*(void **)((char *)esi + 0x184) == 0) {
-                if ((unsigned char)*(char *)((char *)esi + 2) != 6 &&
-                    (unsigned char)*(char *)((char *)esi + 2) != 7) {
+                if ((unsigned char)*((char *)esi + 2) != 6 &&
+                    (unsigned char)*((char *)esi + 2) != 7) {
                     made = (long)ch_SpawnEntityCharacter(esi, (void*)d3_CurrentContextIndex,
                                              0, 0, 0, 0x6a69a8);
                 }
@@ -51,10 +53,10 @@ void __cdecl d2_RunKerkerZelleMenu(void *a0, void *a1)
             ebx = RegisterStatusText(0x6ab320, *(long *)0x14aba2c, 0x16);
         }
         if (esi != 0) {
-            if (*(int *)(0x7f4ca4 +
-                         (unsigned long)(*(unsigned short *)0x774970) * 540) ==
+            if (*(int *)(gm_EntityIdField +
+                         (unsigned long)(gm_LocalPlayerSlot) * 540) ==
                 *(int *)((char *)esi + 4)) {
-                if ((unsigned char)*(char *)((char *)esi + 0x1b1) > 0) {
+                if ((unsigned char)*((char *)esi + 0x1b1) > 0) {
                     ebp = RegisterStatusText(0x6ab30c, *(long *)0x14b52dc, 0x16);
                 }
             }

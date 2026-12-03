@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntitySlotTable[][0x21c];
 
@@ -8,8 +9,8 @@ typedef struct {
 } OWNER_HEADER_STUB;
 
 int __cdecl gm_AccumulateTyped2(void*);
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 
 /* ADDRESS: GOLD 0x00509cb0 */
@@ -18,7 +19,7 @@ float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 int __cdecl gm_CalcOwnerAndStockValue(char* bld, int flag)
 {
 	char* unused;
-	char* slot;
+	OBJECT_INSTANCE* slot;
 	unsigned int i;
 	int val;
 
@@ -30,15 +31,15 @@ int __cdecl gm_CalcOwnerAndStockValue(char* bld, int flag)
 		}
 	}
 	if (flag != 0) {
-		slot = (char*) gm_QueryEntities(*(int*) (bld + 0x5d), 2, 6, 0, 0x2a);
+		slot = gm_QueryEntities(*(int*) (bld + 0x5d), 2, 6, 0, 0x2a);
 		if (slot != 0) {
-			slot = (char*) gm_QueryEntities(*(int*) (slot + 0x14), 1, 5);
+			slot = gm_QueryEntities(slot->children, 1, 5);
 			if (slot != 0) {
 				do {
-					val = (int) (gm_GetSeasonPrice(*(unsigned short*) slot,
+					val = (gm_GetSeasonPrice(slot->type.u16,
 					                          gm_ActiveTownIndex)
 					             + (float) val);
-					slot = (char*) gm_NextEntityQueryMatch();
+					slot = gm_NextEntityQueryMatch();
 				} while (slot != 0);
 			}
 		}

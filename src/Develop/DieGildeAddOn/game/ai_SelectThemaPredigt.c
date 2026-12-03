@@ -81,9 +81,9 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		cm_BeginPacketFieldDelta(sermonObj, *(int*) (sermonObj + 2));
 		cm_AppendPacketFieldDelta(4, 1, 0x1e, pick + 4);
 		cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
-		b = (char) gm_RandomMod(8);
+		b = gm_RandomMod(8);
 		cm_AppendPacketFieldDelta(1, 1, 0x1c, &b);
-		b = (char) gm_RandomMod(8);
+		b = gm_RandomMod(8);
 		cm_AppendPacketFieldDelta(1, 1, 0x1d, &b);
 		cm_RequestChangeAttribute();
 		return 1;

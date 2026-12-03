@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(push, 1)
 
 typedef struct
@@ -21,7 +22,7 @@ typedef struct
 int __cdecl gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004de8d0 */
-int __cdecl gv_SendExtendProductionTime(int slot, int building, int worktype, int slotIndex, short duration, int cost)
+int __cdecl gv_SendExtendProductionTime(ENTITY_SLOT* slot, int building, int worktype, int slotIndex, short duration, int cost)
 {
 	GV_EXTEND_SLOT_MSG msg;
 
@@ -29,10 +30,10 @@ int __cdecl gv_SendExtendProductionTime(int slot, int building, int worktype, in
 		return -1;
 	}
 	msg.f0 = 2;
-	msg.f4 = *(int*) ((char*) slot + 4);
+	msg.f4 = slot->entity_id.s32;
 	msg.f8 = *(int*) ((char*) building + 1);
 	msg.fc = worktype;
-	msg.f10 = (char) slotIndex;
+	msg.f10 = slotIndex;
 	msg.f11 = duration;
 	msg.f13 = cost;
 	return gv_EnqueueSlotCommand(&msg);

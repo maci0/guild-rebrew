@@ -21,6 +21,6 @@ int __cdecl ch_CountActiveCharacters(int context, int includeHidden)
 			}
 		}
 		p++;
-	} while ((int) p < 0x14d0c20);
+	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
 	return count;
 }

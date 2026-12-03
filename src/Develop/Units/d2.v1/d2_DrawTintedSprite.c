@@ -68,7 +68,7 @@ int __cdecl d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
 		whole = sprite->size;
 		if (whole >= *(int *) ((char *) *sprite->lists + 4)) {
 			tile = *(int *) ((char *) *sprite->lists + 4);
-			n = (int) ((float) sprite->tile / (float) tile + 0.99f);
+			n = ((float) sprite->tile / (float) tile + 0.99f);
 			i = 0;
 			if (count > 0) {
 				do {
@@ -84,7 +84,7 @@ int __cdecl d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
 			}
 			goto ret_y;
 		} else {
-			n = (int) ((float) sprite->tile / (float) whole + 0.99f);
+			n = ((float) sprite->tile / (float) whole + 0.99f);
 			i = 0;
 			if (sprite->count2 > 0) {
 				off = 0;

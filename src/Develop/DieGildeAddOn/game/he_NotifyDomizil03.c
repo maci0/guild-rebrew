@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char io_MessageFormatBuf[];
 extern char g_6ab528[];
 
@@ -8,16 +10,16 @@ void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, vo
 /* ADDRESS: GOLD 0x5a9d10 */
 /* ADDRESS: GOLDDE 0x00597b90 */
 /* ADDRESS: GOLD 0x005a9d10 */
-void __cdecl he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId)
+void __cdecl he_NotifyDomizil03(ENTITY_SLOT* recipient, ENTITY_SLOT* subject, OBJECT_INSTANCE* targetObj, int recipeId)
 {
 	char t;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x4075, (char*) subject + 0x30, (char*) subject + 0x40,
 		    2 * recipeId + 0x9a8);
-		he_MessageBoxQuickjump(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 0, 0x5ec,
-		    *(int*) ((char*) *(int*) ((char*) subject + 0x16c) + 1),
-		    *(int*) ((char*) targetObj + 2), 0, g_6ab528);
+		he_MessageBoxQuickjump(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ec,
+		    *(int*) ((char*) subject->home_building.s32 + 1),
+		    targetObj->entity_id.s32, 0, g_6ab528);
 	}
 }

@@ -1,3 +1,4 @@
+void __cdecl d3_RasterizeHeightSpanAndMarkGrid(void);
 typedef void (__cdecl* CALLBACK)(int, int, int, int, int, int, int, int, int, int);
 void __cdecl d3_FillDiamondAreaIfHeight(int, int, int, int, unsigned char*, int, int, int, int, int);
 void __cdecl d3_RasterizeFlatHeightSpan(int, int, int, int, unsigned char*);
@@ -32,7 +33,7 @@ void __cdecl d3_RasterizeTriangleSpans(int count, int stride, unsigned char flag
 			mode = 0xb;
 		}
 		if (flags & 2) {
-			cb = (CALLBACK) 0x455e60;
+			cb = (CALLBACK) d3_RasterizeHeightSpanAndMarkGrid;
 		}
 		else {
 			cb = (CALLBACK) d3_FillDiamondAreaIfHeight;

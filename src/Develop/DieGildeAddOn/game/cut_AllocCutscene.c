@@ -20,8 +20,8 @@ char* __cdecl cut_AllocCutscene(void* src)
 	if (p != 0) {
 		memcpy(p, src, 0x114);
 		*(int*) p = cut_NextCutsceneId;
-		if (*(char*) (p + 0x31) == 0) {
-			*(char*) (p + 0x31) = 8;
+		if (p[0x31] == 0) {
+			p[0x31] = 8;
 		}
 	}
 	return p;

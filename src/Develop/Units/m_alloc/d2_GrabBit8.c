@@ -64,7 +64,7 @@ unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
     v24 = 0;
     v26 = height;
     v28 = 0;
-    v7 = (unsigned int*) m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
+    v7 = m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
     if ((int) v19 > 0) {
         v13 = a1 * SHP_PITCH(stride) + a0 + a4;
         do {
@@ -106,13 +106,13 @@ unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
     v24 = 0;
     v26 = 0;
 bounds_done:
-    *(short*) ((char*) v7 + 4) = (short) v16;
+    *(short*) ((char*) v7 + 4) = v16;
     *(short*) ((char*) v7 + 10) = (short) v24 + 1;
     *(short*) ((char*) v7 + 0x14) = (short) v24 + 1;
     v13 = 0;
     *(short*) ((char*) v7 + 6) = (short) v25 + 1;
     *(short*) ((char*) v7 + 8) = (unsigned short) v26;
-    *(short*) ((char*) v7 + 0xe) = (short) v16;
+    *(short*) ((char*) v7 + 0xe) = v16;
     *(short*) ((char*) v7 + 0x10) = (unsigned short) v26;
     *(short*) ((char*) v7 + 0x12) = (short) v25 + 1;
     if ((int) v19 > 0) {
@@ -136,7 +136,7 @@ bounds_done:
             v13 += 1;
         } while (v13 < (int) height);
     }
-    v15 = (unsigned short) v16;
+    v15 = v16;
     v19 = 0;
     if ((int) height > 0) {
         v13 = a1 * SHP_PITCH(stride) + a0 + a4;
@@ -168,16 +168,16 @@ bounds_done:
                     v18 += 1;
                 } while ((int) v18 < (int) width);
             }
-            v15 = (unsigned short) v16;
+            v15 = v16;
             v19 += 1;
             v13 += SHP_PITCH(stride);
         } while ((int) v19 < (int) height);
     }
-    *(short*) ((char*) v7 + 0x1a) = (short) v25;
+    *(short*) ((char*) v7 + 0x1a) = v25;
     v16 = 0;
     *(short*) ((char*) v7 + 0x16) = v15;
     *(short*) ((char*) v7 + 0x18) = (unsigned short) v26;
-    *(short*) ((char*) v7 + 0x1c) = (short) v24;
+    *(short*) ((char*) v7 + 0x1c) = v24;
     *v7 = 0x32;
     v26 = 0;
     if (*(short*) ((char*) v7 + 10)) {
@@ -234,9 +234,9 @@ bounds_done:
     *(unsigned int*) ((char*) v7 + 0x2a) = *v7;
     *v7 = *v7 + (unsigned int) *(unsigned short*) ((char*) v7 + 10) * 4;
     shp_WriteFrameOffsets(v17, (char*) v7);
-    *(char*) ((char*) v7 + 0xd) = a5;
+    *((char*) v7 + 0xd) = a5;
     *(int*) ((char*) v7 + 0x26) = v28;
-    v11 = (unsigned int*) m_alloc(*v7, (char*) SHP_TAG_OUT_ADDR);
+    v11 = m_alloc(*v7, (char*) SHP_TAG_OUT_ADDR);
     memcpy(v11, v7, *v7);
     m_FreeTracked(v7);
     return v11;

@@ -81,14 +81,14 @@ void __cdecl io_PollMouseInput(void)
 		}
 		switch (ev.dwOfs) {
 		case 0:
-			v = (int) ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
+			v = ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
 			*(short*) io_ActiveInputState += (short) v;
-			((short*) io_ActiveInputState)[3] = (short) v;
+			((short*) io_ActiveInputState)[3] = v;
 			break;
 		case 4:
-			v = (int) ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
+			v = ((*(int*) IO_MOUSE_SCALE / 256.0f) * ev.dwData);
 			io_MouseY += (short) v;
-			((short*) io_ActiveInputState)[4] = (short) v;
+			((short*) io_ActiveInputState)[4] = v;
 			break;
 		case 8:
 			v = *(int*) IO_MOUSE_SCALE * ev.dwData;
@@ -99,7 +99,7 @@ void __cdecl io_PollMouseInput(void)
 				io_ActiveInputState[16] = 1;
 			}
 			g_14ce924 += (short) v;
-			((short*) io_ActiveInputState)[5] = (short) v;
+			((short*) io_ActiveInputState)[5] = v;
 			io_UpdateMouseClickState();
 			break;
 		case 12:

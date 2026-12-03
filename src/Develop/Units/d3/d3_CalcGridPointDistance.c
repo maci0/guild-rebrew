@@ -21,5 +21,5 @@ float __cdecl d3_CalcGridPointDistance(int a, int b, int c, int d)
 	dx = pointA[0] - pointB[0];
 	dy = pointA[1] - pointB[1];
 	dz = pointA[2] - pointB[2];
-	return (float) sqrt(dz * dz + dy * dy + dx * dx);
+	return sqrt(dz * dz + dy * dy + dx * dx);
 }

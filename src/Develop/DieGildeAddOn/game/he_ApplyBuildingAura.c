@@ -68,7 +68,7 @@ static __inline float v3len(Vec57aa* v)
 {
 	float l;
 
-	l = (float) sqrt(v->x * v->x + v->y * v->y + v->z * v->z);
+	l = sqrt(v->x * v->x + v->y * v->y + v->z * v->z);
 	return l;
 }
 

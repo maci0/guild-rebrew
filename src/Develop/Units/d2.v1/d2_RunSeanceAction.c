@@ -63,7 +63,7 @@ void __cdecl d2_RunSeanceAction(char* e)
 	if (rec != 0) {
 		dlg.rec_id = *(int*) rec;
 		dlg.rec = (char*) rec;
-		v = (unsigned char) gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
+		v = gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
 		dlg.rec_state = v;
 		io_FormatTextBuffer(text, 0x4107, he_GraveSlotTextIds[*(int*) rec]);
 		if (!d2_CreateRentAGraveDialog((int*) &dlg, g_14b5650)) {

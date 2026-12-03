@@ -38,7 +38,7 @@ int __cdecl cm_ExSetHE(char* cmd, char* result)
 	*(Hdr14*) (p + 0x44) = *(Hdr14*) (cmd + 0x14);
 	*(Hdr14*) (p + 0x52) = *(Hdr14*) (cmd + 0x22);
 	*(Hdr14*) (p + 0x60) = *(Hdr14*) (cmd + 0x30);
-	*(int*) (p + 0x70) = (int) *(signed char*) (cmd + 0x3e);
+	*(int*) (p + 0x70) = *(signed char*) (cmd + 0x3e);
 	memcpy(p + 0xac, (void*) &cm_IncomingPacketData, 0xa0);
 	if (result != 0) {
 		result[0] = 1;

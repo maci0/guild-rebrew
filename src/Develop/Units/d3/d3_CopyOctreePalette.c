@@ -13,9 +13,9 @@ void __cdecl d3_CopyOctreePalette(char* out_palette)
 	int i;
 
 	for (i = 0; i < 0x100; i++) {
-		out_palette[i] = *(char*) ((char*) d3_OctreePalette + i);
-		out_palette[i + 0x100] = *(char*) (d3_OctreePaletteGreen + i);
-		out_palette[i + 0x200] = *(char*) (d3_OctreePaletteBlue + i);
+		out_palette[i] = *((char*) d3_OctreePalette + i);
+		out_palette[i + 0x100] = *(d3_OctreePaletteGreen + i);
+		out_palette[i + 0x200] = *(d3_OctreePaletteBlue + i);
 	}
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

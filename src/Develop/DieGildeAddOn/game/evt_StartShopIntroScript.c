@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_6a1f54[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "game_data.h"
@@ -20,7 +21,7 @@ void __cdecl evt_CallScriptFunction(int, int, int, int);
 typedef struct Player Player;
 /* ADDRESS: GOLDTL 0x00515c60 */
 /* ADDRESS: GOLDDE 0x005006d0 */
-void __cdecl evt_StartShopIntroScript(Player* building, void* visitor)
+void __cdecl evt_StartShopIntroScript(Player* building, OBJECT_INSTANCE* visitor)
 {
 	int zv[2];
 	char v7[48];
@@ -55,7 +56,7 @@ found:
 	if (*(unsigned char*) (v9 + 8) <= 1) {
 		return;
 	}
-	if (visitor && *(int*) (*(int*) (v9 + 0x184) + 0x30) != *(int*) ((unsigned char*) visitor + 2)) {
+	if (visitor && *(int*) (*(int*) (v9 + 0x184) + 0x30) != visitor->entity_id.s32) {
 		return;
 	}
 	if (gm_CheckEntityType(building)) {
@@ -63,7 +64,7 @@ found:
 		goto fmt;
 	}
 	else {
-		v3 = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) visitor]);
+		v3 = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[visitor->type.u16]);
 		if (!v3) {
 			v3 = zv[0];
 fmt:
@@ -75,7 +76,7 @@ fmt:
 			sprintf(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
 		}
 	}
-	r = (int) vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &zv[1]);
+	r = (int) vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &zv[1]);
 	if (!r) {
 		return;
 	}

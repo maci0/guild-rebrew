@@ -24,47 +24,47 @@ int __cdecl ahm_fio_SaveAlchemyData(void)
 	if (f == 0) {
 		goto no_file;
 	}
-	if (vfs_fwrite((char*) &magic, 4, 1, (char*) f) <= 0) {
+	if (vfs_fwrite((char*) &magic, 4, 1, f) <= 0) {
 		goto fail;
 	}
-	if (vfs_fwrite(&ahm_PlayerPrototypeCount, 4, 1, (char*) f) <= 0) {
+	if (vfs_fwrite(&ahm_PlayerPrototypeCount, 4, 1, f) <= 0) {
 		goto fail;
 	}
 	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
 
 
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].b, 1, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].b, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].c, 1, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].c, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].d, 1, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].d, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].e, 1, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].e, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].k, 1, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].k, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].f, 4, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].f, 4, 1, f) <= 0) {
 			goto fail;
 		}
 	}
-	if (vfs_fwrite(&g_772fe0, 4, 1, (char*) f) <= 0) {
+	if (vfs_fwrite(&g_772fe0, 4, 1, f) <= 0) {
 		goto fail;
 	}
 	for (i = 0; i < g_772fe0; i++) {
 
 
-		if (vfs_fwrite(&ahm_RecipePrototypes[i].key, 4, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].key, 4, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_RecipePrototypes[i].a, 4, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].a, 4, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_RecipePrototypes[i].b, 4, 1, (char*) f) <= 0) {
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].b, 4, 1, f) <= 0) {
 			goto fail;
 		}
 	}

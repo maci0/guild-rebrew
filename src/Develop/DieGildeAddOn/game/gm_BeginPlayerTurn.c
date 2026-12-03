@@ -23,6 +23,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 #include "he_tables.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern HE_AP_EVENT he_ApEvents[256];	/* 0x007dcae0 */
 
 #pragma pack(2)
@@ -98,6 +100,9 @@ int __cdecl gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern int d2_DialogCloseRequested;
+extern int (__stdcall *imp_timeGetTime)(void);
+extern int main_LoopFlags;
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetBackdropResource(int);
@@ -110,7 +115,7 @@ void* __cdecl cm_RequestSysMessage(int, void*);
 int __cdecl cm_GetCommandStatus(void*);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl tb_SetCallbackPaused(int, int);
-int __cdecl he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 void __cdecl cm_SendCopyEntityData(void*);
 void __cdecl cm_SendLogAction(int);
 void __cdecl cm_SendTraceEnd(int);
@@ -156,16 +161,10 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */
 #define ADDR_67D67C 0x627e84
-#define ADDR_662318 0x6152b0
 #define ADDR_10161B4 0xfbb614
-#define ADDR_774654 0x71d770
-#define ADDR_7E46AC 0x78c7f8
 #else
 #define ADDR_67D67C 0x67d67c
-#define ADDR_662318 0x662318
 #define ADDR_10161B4 0x10161b4
-#define ADDR_774654 0x774654
-#define ADDR_7E46AC 0x7e46ac
 #endif
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDE 0x00526b30 */
@@ -179,7 +178,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	Ev evs[2];
 	Ev tm;
 	unsigned char arr[0x220];
-	unsigned char* v5;
+	ENTITY_TABLE_ENTRY* v5;
 	int season;
 	void* hp;
 	void* wait;
@@ -187,7 +186,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	int n;
 	int w;
 
-	v5 = (unsigned char*) gm_GetEntityTableEntry(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
+	v5 = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
 	hp = 0;
 	gm_GetSeason((int*) &gm_GameTime);
 	pos.clock.a = gm_GameTime.a;
@@ -199,9 +198,9 @@ void __cdecl gm_BeginPlayerTurn(void)
 	}
 	season = gm_QuerySeason((pos14_7f4c00*) &pos);
 	ahm_DealPlayerPrototypes();
-	*(float*) (v5 + 0x58) = 0.5f;
-	*(float*) (v5 + 0x5c) = 1.0f;
-	*(float*) (v5 + 0x60) = 1.0f;
+	v5->f_58 = 0.5f;
+	v5->f_5c = 1.0f;
+	v5->f_60 = 1.0f;
 
 	if (g_6a3420 != 0) {
 		g_1040488 = 0;
@@ -228,7 +227,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	gm_FindRichestEntity(&pos.out, &i);
 	i = 0;
 	tm.stamp = pos.clock.a;
-	tm.now = (*(int (__stdcall **) (void)) ADDR_662318) ();
+	tm.now = (*(int (__stdcall **) (void)) &imp_timeGetTime) ();
 	wait = cm_RequestSysMessage(0, &tm);
 	while (cm_GetCommandStatus(wait) == 0) {
 		cm_StepCommandQueue();
@@ -379,12 +378,12 @@ void __cdecl gm_BeginPlayerTurn(void)
 		io_AppendText(0x1efa, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x194));
 		while (main_RunFrameLoop(0x540020, 0x24087) != 0) {
 			if (d2_DialogButtonAction == 2 || io_LastKeyScancode[0] == 0x1c) {
-				*(int*) ADDR_774654 = 1;
+				d2_DialogCloseRequested = 1;
 			}
 		}
 		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x1e, 1);
 		while (!(*(unsigned char*) hp & 4)) {
-			main_RunFrameLoop(0, *(int*) ADDR_7E46AC | 0x80);
+			main_RunFrameLoop(0, main_LoopFlags | 0x80);
 		}
 		d2_DestroyScrollPerga();
 		d2_ClearBackdropResource();
@@ -432,7 +431,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	if (gm_ClientModeFlags & 8) {
 		char* p;
 
-		p = (char*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+		p = gm_StartFilteredEntitySearch(1, 0, 0x44);
 		obj = gm_QueryEntities(*(int*) (p + 0x5d), 1, 4, 0x1d);
 		if (obj != 0) {
 			char* s;
@@ -482,14 +481,14 @@ void __cdecl gm_BeginPlayerTurn(void)
 				}
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
 					if (gm_GetEntityMood(obj) < gm_RandomMod(0x5a)) {
-						int ent;
+						ENTITY_TABLE_ENTRY* ent;
 
 						cand = gm_CalculateGebaeudeValue(obj, 0x64);
 						*(float*) &agebits = (float) cand * g_664138;
 						if (32.0f > *(float*) &agebits) {
 							*(float*) &agebits = 32.0f;
 						}
-						if ((*(float*) &cand = (float) left) * g_662a6c > *(float*) &agebits) {
+						if ((*(float*) &cand = left) * g_662a6c > *(float*) &agebits) {
 							memset(evs, 0, sizeof(evs));
 							evs[0].id = 0x1c;
 							evs[0].kind = -1;
@@ -499,16 +498,16 @@ void __cdecl gm_BeginPlayerTurn(void)
 							evs[0].f58 = *(int*) ((char*) obj + 1);
 							cm_SendLogAction(0x67e330);
 							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex,
-								     (int) (*(float*) &agebits));
+								     (*(float*) &agebits));
 							cm_SendCopyEntityData(&evs[0]);
 							cm_SendTraceEnd(0x67e330);
-							ent = (int) gm_GetEntityTableEntry(SLOTPTR(i));
+							ent = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (ent != 0) {
-								*(int*) (ent + 0x44) =
-									(int) ((float) *(int*) (ent + 0x44)
+								ent->f_44 =
+									((float) ent->f_44
 									       + *(float*) &agebits);
 							}
-							leftw = (int) (*(float*) &cand - *(float*) &agebits);
+							leftw = (*(float*) &cand - *(float*) &agebits);
 							left = leftw;
 						}
 					}

@@ -72,7 +72,7 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	}
 	v3 = *(unsigned int*) (a2 + 4);
 	*(int*) buildingName = g_6798d4;
-	strcat(buildingName, (char*) ((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
+	strcat(buildingName, ((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
 	_strupr(buildingName + 2);
 	v4 = 0;
 	for (;;) {
@@ -89,12 +89,12 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 		}
 		if (v4) {
 			sprintf(buildingName, (char*) 0x67f074,
-				(char*) ((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
+				((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
 			return 0;
 		}
 		v4 = 1;
 	}
-	sprintf(event + 0x9c, (char*) 0x679060, path);
+	sprintf(event + 0x9c, str_fmt_s, path);
 	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
 	v6 = *(unsigned int*) (a0 + 4);
 

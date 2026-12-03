@@ -101,7 +101,7 @@ int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	bounds[3] = 0.7853982f;
 	if (gm_SolveBallisticTrajectory(origin, target, bounds, &angle, &other, &trajectory,
 		velocity, direction, normal) != 0) return 0;
-	state = (int) ((trajectory - bounds[0]) * 100.0f / (bounds[1] - bounds[0]));
+	state = ((trajectory - bounds[0]) * 100.0f / (bounds[1] - bounds[0]));
 	spread = gm_CalcArtilleryVolleyCost(col, state, row + 1);
 	if (spread > *(float*) (p + 2 + row)) return 0;
 	if (gm_CanFireCannonShot((int) actor, col, state, row + 1, &res.amount, &res.cost) == 0) return 0;

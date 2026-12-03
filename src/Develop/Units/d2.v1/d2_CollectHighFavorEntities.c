@@ -42,16 +42,16 @@ int __cdecl d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results
 			if (d >= g_66291c && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
 				if ((float) *(int*) (results + n * 0x38 - 0xc) < d) {
 					*(int*) (results + n * 0x38 - 0x38) = (int) h;
-					*(int*) (results + n * 0x38 - 0xc) = (int) d;
+					*(int*) (results + n * 0x38 - 0xc) = d;
 					count++;
 					for (i = n - 1; i != 0; i--) {
 						if (*(int*) (results + (i - 1) * 0x38 + 0x2c) < *(int*) (results + i * 0x38 + 0x2c)) {
-							d = (float) *(int*) (results + (i - 1) * 0x38 + 0x2c);
+							d = *(int*) (results + (i - 1) * 0x38 + 0x2c);
 							t = *(int*) (results + (i - 1) * 0x38);
 							*(int*) (results + (i - 1) * 0x38) = *(int*) (results + i * 0x38);
 							*(int*) (results + (i - 1) * 0x38 + 0x2c) = *(int*) (results + i * 0x38 + 0x2c);
 							*(int*) (results + i * 0x38) = t;
-							*(int*) (results + i * 0x38 + 0x2c) = (int) d;
+							*(int*) (results + i * 0x38 + 0x2c) = d;
 						}
 					}
 				}

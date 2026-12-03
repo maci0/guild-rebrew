@@ -77,7 +77,7 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->win * 0x3cc), 0);
 				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->frame * 0x3cc), 0);
 			} else {
-				if (*(char*) (v + 0x188) != 0) {
+				if (v[0x188] != 0) {
 					d2_AddDisplayCounter(*(int*) (v + 0x18c), 1);
 					d2_SetElementValue(q->icon, 1);
 					*(int*) 0x772eb8 += 1;
@@ -103,7 +103,7 @@ relabel:
 							*r + 0xdf, d2_CurrentWindowId), 0xfffffffe);
 					}
 					if (q->label != -1) {
-						if (*(int*) (r + 0x16) == 1 || *(int*) (r + 0x16) == 2) {
+						if (r[0x16] == 1 || r[0x16] == 2) {
 							v = gm_FindEntityActiveItem(q->unit);
 							if (v != 0) {
 								sprintf(buf, "%i", *(int*) (v + 0x20));

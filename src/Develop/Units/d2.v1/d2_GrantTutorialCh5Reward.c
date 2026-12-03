@@ -14,7 +14,7 @@ void __cdecl d2_GrantTutorialCh5Reward(int a)
 
 	p = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (a == 0) {
-		cm_RequestChangeBits(*(int*)&((ENTITY_RECORD_VIEW*)p)->entity_id, 0x1c8, 4, 0x4000, 0);
-		cm_RequestTransferCurrencyNoKill(*(int*)&((ENTITY_RECORD_VIEW*)p)->entity_id, -1, 0, 0x3e80);
+		cm_RequestChangeBits(*&((ENTITY_RECORD_VIEW*)p)->entity_id, 0x1c8, 4, 0x4000, 0);
+		cm_RequestTransferCurrencyNoKill(*&((ENTITY_RECORD_VIEW*)p)->entity_id, -1, 0, 0x3e80);
 	}
 }

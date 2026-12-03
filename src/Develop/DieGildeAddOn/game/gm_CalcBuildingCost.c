@@ -17,5 +17,5 @@ int __cdecl gm_CalcBuildingCost(unsigned char* p, int k)
 		m = 1.0f;
 	}
 	gm_GetLawEntry(6, info);
-	return (int) (((4 - info[6]) * 0.1f + 0.8f) * total * m);
+	return (((4 - info[6]) * 0.1f + 0.8f) * total * m);
 }

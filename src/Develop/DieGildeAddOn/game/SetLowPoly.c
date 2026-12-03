@@ -13,7 +13,7 @@ int __cdecl SetLowPoly(char** pp, int* on)
 
 	if (*pp == 0) {
 		g = *(void**) ((char*)&evt_CurrentScript);
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), (void*) g_676330);
+		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), g_676330);
 		return 1;
 	}
 	if (*on != 0) {

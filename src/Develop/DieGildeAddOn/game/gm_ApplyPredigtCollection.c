@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 // SIZE 0x21c
@@ -46,7 +47,7 @@ void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x004fd4f0 */
 /* ADDRESS: GOLDDE 0x004e9020 */
-int __cdecl gm_ApplyPredigtCollection(char* building, PREDIGT_RESULT* out)
+int __cdecl gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 {
 	float mult;
 	int count;
@@ -66,12 +67,12 @@ int __cdecl gm_ApplyPredigtCollection(char* building, PREDIGT_RESULT* out)
 	total = 0;
 	count = 0;
 	gm_FindRichestEntity((int*) &mult, &base);
-	if (*(unsigned short*) (building + 0x27) == 0xffff)
+	if (building->slot_index.u16 == 0xffff)
 		return 0;
-	me = &gm_EntitySlotTable[*(unsigned short*) (building + 0x27)];
+	me = &gm_EntitySlotTable[building->slot_index.u16];
 	gm_GetEntitySkill(me, 4);
 	gm_GetLawEntry(2, &st);
-	mult = gm_GetBuildingTechEffect(building, 9, 1) * 0.0125f + 1.0f;
+	mult = gm_GetBuildingTechEffect((char *) building, 9, 1) * 0.0125f + 1.0f;
 	for (i = 0; i < 768; i++) {
 		ent = &gm_EntitySlotTable[i];
 		if (ent->id == 0xffff || ent->kind == 6 || ent->kind == 7 || ent->kind == 8 || ent->kind >= 10)
@@ -93,15 +94,15 @@ int __cdecl gm_ApplyPredigtCollection(char* building, PREDIGT_RESULT* out)
 		}
 		if (!(gm_RandomFloat01() * 2.0f <= v))
 			continue;
-		fb = (float) base;
-		amt = (int) ((MAX(gm_CalcPersonWealth(ent->id) / fb * 160.0f, 0.0f) + 160.0f) * v);
+		fb = base;
+		amt = ((MAX(gm_CalcPersonWealth(ent->id) / fb * 160.0f, 0.0f) + 160.0f) * v);
 		total += amt;
 		cm_RequestTransferCurrencyNoKill(-1, ent->h, gm_ActiveTownIndex, amt);
 		count++;
 		if (ent->mood < 0.95f && ent->mood > 0.05f)
 			cm_RequestChangeFloat(ent->h, 0x1d0, sign);
 		if (out->who != 0) {
-			n = (int) (gm_CalcSkillDuelScore(me, ent, 4) * 10.0f + 1.0f);
+			n = (gm_CalcSkillDuelScore(me, ent, 4) * 10.0f + 1.0f);
 			cm_RequestCopyEntityData(*(int*) (out->who + 4), ent->h, n, 1);
 		}
 	}

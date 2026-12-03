@@ -1,13 +1,14 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	char text[0x21c];
 	int found;
 } sel_ctx;
 
 unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckPrivilege(int, char*, int);
 int __cdecl ai_CheckAction012Predicate(char*, char*, int, char*, int);
@@ -54,7 +55,7 @@ int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unuse
 	int n2 = 0;
 	int id;
 	int sel;
-	char* e;
+	HE_ACTION_RECORD* e;
 	int r;
 
 	memset(&c, 0, sizeof(c));
@@ -62,8 +63,8 @@ int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unuse
 	if (*(int*) (actorEntity + 0x1c8) & 0x100) {
 		e = he_StartHandlungSearch(1, 0, 0x45);
 		while (e != 0) {
-			if (*(int*) (e + 0xac) == *(int*) (actorEntity + 4)) {
-				c.found = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
+			if (e->f_ac.s32 == *(int*) (actorEntity + 4)) {
+				c.found = gm_LookupEntityRecordById(e->f_b0);
 				break;
 			}
 			e = he_fn_Handlung();

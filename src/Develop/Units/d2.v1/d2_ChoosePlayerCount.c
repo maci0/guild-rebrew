@@ -1,5 +1,6 @@
 
 
+extern unsigned char g_6a375c;
 #if !defined(REBREW_GOLD)
 unsigned char gm_PlayerCount = 1;
 #endif
@@ -24,7 +25,7 @@ void __cdecl d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_FreeWindowSlot(int);
-#define gm_PlayerCount (*(unsigned char*)0x6248a4)
+#define gm_PlayerCount g_6a375c
 #define g_6a3a04 ((char*)0x624b2c)
 #define g_6a2300 ((char*)0x6235c4)
 #define COUNT_CENTER d2_CenterTopLevelWindows

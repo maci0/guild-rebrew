@@ -236,13 +236,13 @@ char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, c
 			invz = 1.0f / rz;
 			for (i = 0; i < *(int*) (p + 0x140); i++) {
 				*(unsigned char*) (*(int*) (*(int*) (p + 0x15c) + 0x174) + i * 3) =
-				    (unsigned char) ((*(float*) (r + i * 0x10) - minx) *
+				    ((*(float*) (r + i * 0x10) - minx) *
 					255.0f * invx);
 				*(unsigned char*) (*(int*) (*(int*) (p + 0x15c) + 0x174) + i * 3 + 1) =
-				    (unsigned char) ((*(float*) (r + i * 0x10 + 4) - miny) *
+				    ((*(float*) (r + i * 0x10 + 4) - miny) *
 					255.0f * invy);
 				*(unsigned char*) (*(int*) (*(int*) (p + 0x15c) + 0x174) + i * 3 + 2) =
-				    (unsigned char) ((*(float*) (r + i * 0x10 + 8) - minz) *
+				    ((*(float*) (r + i * 0x10 + 8) - minz) *
 					255.0f * invz);
 			}
 			m_FreeTracked(r);

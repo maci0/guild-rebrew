@@ -92,7 +92,7 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 		if (v16 != m->f268
 		    && (*(unsigned char*) ((char*) rec + 0x58) < 0xff
 			|| (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
-			p = (Particle4385e0*) m_PoolAlloc((void*) ADDR_6B8064, 0x2c, 0x10);
+			p = m_PoolAlloc((void*) ADDR_6B8064, 0x2c, 0x10);
 			p->f00 = a0;
 			p->f08 = v16;
 			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;

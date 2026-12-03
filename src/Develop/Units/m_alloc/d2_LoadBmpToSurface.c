@@ -64,7 +64,7 @@ int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
 			h = bi.height;
 			rev = h >= 0;
 			bi.height = abs(h);
-			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3,
+			buf = m_alloc(abs(bi.height) * bi.width * 3,
 			    (char*) ADDR_67D940);
 			i = 0;
 			if (bi.height > 0) {

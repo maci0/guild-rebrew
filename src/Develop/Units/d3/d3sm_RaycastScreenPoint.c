@@ -46,8 +46,8 @@ char __cdecl d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	py = py / *(float*) (e + 0x14);
 	pz = pz / *(float*) (e + 0x18);
 	if (fabs(px) < g_662e68 && fabs(pz) < g_662e68) {
-		ix = (int) o[0];
-		iz = (int) o[2];
+		ix = o[0];
+		iz = o[2];
 		if (py > flt_0_0) {
 			if ((float) *(unsigned char*) (*(int*) (e + 0x28) + *(int*) (e + 0x20) * iz + ix) < o[1]) {
 				return 0;
@@ -65,7 +65,7 @@ char __cdecl d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 		return 0;
 	}
 	iw = *(int*) (e + 0x20);
-	lim = (float) iw;
+	lim = iw;
 	do {
 		if (!(o[0] < lim)) {
 			return 0;
@@ -77,8 +77,8 @@ char __cdecl d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 			return 0;
 		}
 		if ((float) *(unsigned char*) (*(int*) (e + 0x28) + (int) o[2] * iw + (int) o[0]) >= o[1]) {
-			*ox = (int) o[0];
-			*oy = (int) o[2];
+			*ox = o[0];
+			*oy = o[2];
 			return 1;
 		}
 		o[0] = o[0] + px;
