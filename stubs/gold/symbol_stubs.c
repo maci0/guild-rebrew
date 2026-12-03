@@ -3682,10 +3682,7 @@ int __cdecl fcn_005a2580(char* a, char* b, char* c)
 	return 0;
 }
 
-int __cdecl d2_ShowDunkleEcke(char* a, char* b)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005a6e90(void)
 {

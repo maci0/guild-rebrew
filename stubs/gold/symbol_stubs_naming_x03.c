@@ -478,9 +478,7 @@ int __cdecl gm_UpdateOwnerBuildings(void)
 
 
 
-void __cdecl he_NotifyFriedhofEvent08(char* a, void* b, void* c, int d, int e, int f)
-{
-}
+
 
 
 

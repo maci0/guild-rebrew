@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct { unsigned char r, g; unsigned char f0 : 1; unsigned char f1 : 7; unsigned char x; } D3_TRANSPARENCY;
@@ -14,10 +15,10 @@ void __cdecl d3_FreeObjectInflatedBanks(char* object)
     char* bank;
     unsigned char changed;
     D3_TRANSPARENCY transparency;
-    if (object == 0 || *(int*)(object + 0x1ec) == 0) return;
+    if (object == 0 || ((D3_OBJECT*)object)->zeichendaten == 0) return;
     changed = 0;
     for (i = 0; i <= 3; i++) {
-        bank = *(char**)(object + 0x1ec) + i * 0x198;
+        bank = (char*)((D3_OBJECT*)object)->zeichendaten + i * 0x198;
         if (*(int*)(bank + 0xfc) > 0) {
             changed = 1;
             if (*(unsigned char*)(bank + 0x284) < 255 || (bank[0x286] & 1)) {
@@ -26,19 +27,19 @@ void __cdecl d3_FreeObjectInflatedBanks(char* object)
                 transparency.r = 255;
                 d3_ChangeObjectTransparency(object, bank + 0xf4, transparency);
             }
-            (*(int*)(i * 0x198 + *(char**)(object + 0x1ec) + 0x100)) = 0;
-            (*(int*)(i * 0x198 + *(char**)(object + 0x1ec) + 0xfc)) = 0;
-            if (*(void**)(i * 0x198 + *(char**)(object + 0x1ec) + 0xf4)) {
-                m_FreeTracked(*(void**)(i * 0x198 + *(char**)(object + 0x1ec) + 0xf4));
-                (*(int*)(i * 0x198 + *(char**)(object + 0x1ec) + 0xf4)) = 0;
+            (*(int*)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0x100)) = 0;
+            (*(int*)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xfc)) = 0;
+            if (*(void**)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xf4)) {
+                m_FreeTracked(*(void**)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xf4));
+                (*(int*)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xf4)) = 0;
             }
-            if (*(void**)(i * 0x198 + *(char**)(object + 0x1ec) + 0xf8)) {
-                m_FreeTracked(*(void**)(i * 0x198 + *(char**)(object + 0x1ec) + 0xf8));
-                (*(int*)(i * 0x198 + *(char**)(object + 0x1ec) + 0xf8)) = 0;
+            if (*(void**)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xf8)) {
+                m_FreeTracked(*(void**)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xf8));
+                (*(int*)(i * 0x198 + (unsigned int)((D3_OBJECT*)object)->zeichendaten + 0xf8)) = 0;
             }
         }
     }
-    *(int*)(object + 0x1cc) = 0;
+    ((D3_OBJECT*)object)->kontext = 0;
     if (changed)
         d3_VisitSceneObjectsUntilStopped((char*)d3_ActiveScene, 0, 0x86, d3_FreeObjectLightNodes, object);
 }

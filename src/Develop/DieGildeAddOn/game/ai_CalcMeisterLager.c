@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#define MEISTER_ID(master) (((ENTITY_SLOT*) (master))->entity_id.u32)
+#define MEISTER_FLAGS(master) (((ENTITY_SLOT*) (master))->f_1b4.s32)
+#else
+#define MEISTER_ID(master) (*(unsigned int*) ((master) + 4))
+#define MEISTER_FLAGS(master) (*(int*) ((master) + 0x1b4))
+#endif
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 // 0x100dc20 is one 0xb00-byte block (owner, light count at +0x18, lights at
 // +0x300); declaring it as one struct makes the light copy reload the count
@@ -65,8 +73,8 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 	int i;
 	unsigned char lvl;
 
-	if ((*(unsigned int *) (meister + 4) + (unsigned short) gm_GameTime.b) % 3 == 0) {
-		if (*(int *) (meister + 0x1b4) & 0x20) {
+	if ((MEISTER_ID(meister) + (unsigned short) gm_GameTime.b) % 3 == 0) {
+		if (MEISTER_FLAGS(meister) & 0x20) {
 			return;
 		}
 		warehouse = gm_QueryEntities(*(int *) (*(char **) (meister + 0x16c) + 0x5d), 2, 6, 0, 0x116);
@@ -103,7 +111,7 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 			ai_MeisterCollectTrans(meister);
 			return;
 		}
-		*(int *) (meister + 0x1b4) |= 0x20;
+		MEISTER_FLAGS(meister) |= 0x20;
 		ai_CollectThiefGoodsResources(meister, warehouse, flag);
 		bld = *(char **) (meister + 0x16c);
 		lvl = ((Level*) lpGebaeudePROT)[*(unsigned char *) bld].level;
@@ -135,6 +143,6 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 			}
 		}
 	} else {
-		*(int *) (meister + 0x1b4) &= ~0x20;
+		MEISTER_FLAGS(meister) &= ~0x20;
 	}
 }

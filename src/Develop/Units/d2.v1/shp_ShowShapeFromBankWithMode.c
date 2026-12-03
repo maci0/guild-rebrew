@@ -23,12 +23,19 @@ int __cdecl shp_ShowShapeFromBankWithMode(void* a1, void* a2, int a3, char* reco
 		return 0;
 	}
 #if defined(REBREW_GOLD)
-	entryIndex &= 0xff;
-#endif
+	{
+		int* slot = (int*) (record + (entryIndex & 0xff) * 4 + 0x45);
+		entry = record + *slot;
+		saved = entry[0xd];
+		entry[0xd] = 5;
+		d2_BlitShape((int) a1, (int) a2, a3, record + *slot);
+	}
+#else
 	entry = record + *(int*) (record + entryIndex * 4 + 0x45);
 	saved = entry[0xd];
 	entry[0xd] = 5;
 	d2_BlitShape((int) a1, (int) a2, a3, record + *(int*) (record + entryIndex * 4 + 0x45));
+#endif
 	entry[0xd] = saved;
 	return 1;
 }

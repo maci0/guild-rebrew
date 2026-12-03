@@ -2147,3 +2147,15 @@ impl = ""
 
 [specials.str_dollar_C]
 impl = ""
+
+[specials.d2_ShowDunkleEcke]
+impl = ""
+
+[specials.d3_SpawnCityMarkerObject]
+impl = ""
+
+[specials.he_NotifyFriedhofEvent0x414f]
+impl = ""
+
+[specials.he_NotifyFriedhofEvent08]
+impl = ""

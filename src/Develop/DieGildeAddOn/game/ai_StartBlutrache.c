@@ -30,7 +30,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     int level;
     int score;
     int best_score;
-    int total;
+    struct { int total; int cost; } budget;
     int count;
     int chosen;
     int i;
@@ -61,17 +61,17 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     if (!ai_SelectRankedCandidates(actor, 1, &candidate, 0,
             (float) (gm_RandomMod(0x20) & 0xffff) + 25.0f, &target_id)) return 0;
     target = (char*) g_slot_table + target_id * 0x21c;
-    total = amt_GetRoleLevel((unsigned char) target[0x166]) / 3 + 2;
-    if (total + 2 > *(int*) (actor + 0x194)) return 0;
+    budget.total = amt_GetRoleLevel((unsigned char) target[0x166]) / 3 + 2;
+    if (budget.total + 2 > *(int*) (actor + 0x194)) return 0;
     count = ai_GatherEligibleEntities(actor, 4, candidate, 25.0f, 75.0f, best_score, ids);
     if (!count) return 0;
     i = 0;
     chosen = 0;
     for (; i < count; i++) {
-        level = amt_GetRoleLevel((unsigned char) ((char*) g_slot_table)[ids[i] * 0x21c + 0x166]) / 3 + 2;
-        if (level + total >= *(int*) (actor + 0x194)) {
+        budget.cost = amt_GetRoleLevel((unsigned char) ((char*) g_slot_table)[ids[i] * 0x21c + 0x166]) / 3 + 2;
+        if (budget.cost + budget.total >= *(int*) (actor + 0x194)) {
             selected[chosen++] = (char*) g_slot_table + ids[i] * 0x21c;
-            total += level;
+            budget.total += budget.cost;
         }
     }
     if (!chosen) return 0;
@@ -80,7 +80,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     if (chosen > 1) *(int*) (first + 8) = *(int*) (selected[1] + 4);
     if (chosen > 2) *(int*) (second + 0xc) = *(int*) (selected[2] + 4);
     if (chosen > 3) *(int*) (second + 8) = *(int*) (selected[3] + 4);
-    *(int*) (first + 0x10) = total;
+    *(int*) (first + 0x10) = budget.total;
     *first = 7;
     return 0x44;
 }
@@ -106,7 +106,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     int level;
     int score;
     int best_score;
-    int total;
+    struct { int total; int cost; } budget;
     int count;
     int chosen;
     int i;
@@ -137,17 +137,17 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     if (!ai_SelectRankedCandidates((int*) actor, 1, (int*) &candidate, 0,
             (float) (gm_RandomMod(0x20) & 0xffff) + 25.0f, &target_id)) return 0;
     target = gm_EntitySlotTable + target_id * 0x21c;
-    total = amt_GetRoleLevel((unsigned char) target[0x166]) / 3 + 2;
-    if (total + 2 > *(int*) (actor + 0x194)) return 0;
+    budget.total = amt_GetRoleLevel((unsigned char) target[0x166]) / 3 + 2;
+    if (budget.total + 2 > *(int*) (actor + 0x194)) return 0;
     count = ai_CollectEligibleEntities((int*) actor, 4, (int) candidate, 25.0f, 75.0f, best_score, ids);
     if (!count) return 0;
     i = 0;
     chosen = 0;
     for (; i < count; i++) {
-        level = amt_GetRoleLevel((unsigned char) (gm_EntitySlotTable)[ids[i] * 0x21c + 0x166]) / 3 + 2;
-        if (level + total >= *(int*) (actor + 0x194)) {
+        budget.cost = amt_GetRoleLevel((unsigned char) (gm_EntitySlotTable)[ids[i] * 0x21c + 0x166]) / 3 + 2;
+        if (budget.cost + budget.total >= *(int*) (actor + 0x194)) {
             selected[chosen++] = gm_EntitySlotTable + ids[i] * 0x21c;
-            total += level;
+            budget.total += budget.cost;
         }
     }
     if (!chosen) return 0;
@@ -156,7 +156,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
     if (chosen > 1) *(int*) (first + 8) = *(int*) (selected[1] + 4);
     if (chosen > 2) *(int*) (second + 0xc) = *(int*) (selected[2] + 4);
     if (chosen > 3) *(int*) (second + 8) = *(int*) (selected[3] + 4);
-    *(int*) (first + 0x10) = total;
+    *(int*) (first + 0x10) = budget.total;
     *first = 7;
     return 0x44;
 }

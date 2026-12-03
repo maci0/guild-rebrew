@@ -50,6 +50,17 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #define FOG_14B5634 0x144a4d4
 #define FOG_14B5638 0x144a4d8
 #define FOG_58DBE0 0x585640
+#elif defined(REBREW_GOLDDE)
+#define FOG_14B55F8 0x145a558
+#define FOG_14B561C 0x145a57c
+#define FOG_14B5620 0x145a580
+#define FOG_14B5624 0x145a584
+#define FOG_14B5628 0x145a588
+#define FOG_14B562C 0x145a58c
+#define FOG_14B5630 0x145a590
+#define FOG_14B5634 0x145a594
+#define FOG_14B5638 0x145a598
+#define FOG_58DBE0 0x5738a0
 #else
 #define FOG_14B55F8 0x14b55f8
 #define FOG_14B561C 0x14b561c

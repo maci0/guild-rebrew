@@ -84,9 +84,7 @@ int __cdecl gm_SumContainerCredits(int a)
 
 
 
-void __cdecl he_NotifyFriedhofEvent0x414f(void* a, char* b, unsigned char* c, int d, int e, int f)
-{
-}
+
 
 void __cdecl he_RunAction0x93(void)
 {

@@ -1,3 +1,6 @@
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/entity.h"
+#endif
 
 
 #include <string.h>
@@ -37,9 +40,9 @@ void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define CONFIRM_FORM ((char*)0x62bb9c)
-#define CONFIRM_FEE (*(double*)0x5eed08)
+#define CONFIRM_FEE 0.03
 #define CONFIRM_ACCEPT 0
-#define CONFIRM_OWNER_ID (((ENTITY_SLOT*)0x770b80)[((BUILDING_RECORD*)who)->slot_index.u16].entity_id.s32)
+#define CONFIRM_OWNER_ID (((ENTITY_SLOT*)g_slot_table)[((BUILDING_RECORD*)who)->slot_index.u16].entity_id.s32)
 #else
 #define CONFIRM_FORM g_6aacdc
 #define CONFIRM_FEE g_665fb0

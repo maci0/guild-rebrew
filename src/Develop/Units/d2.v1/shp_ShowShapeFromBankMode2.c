@@ -47,12 +47,19 @@ int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank* bank, in
 		return 0;
 	}
 #if defined(REBREW_GOLD)
-	idx &= 0xff;
-#endif
+	{
+		unsigned int* slot = (unsigned int*) ((char*) bank + 0x45 + (idx & 0xff) * 4);
+		sh = (char*) bank + *slot;
+		saved_mode = sh[0xd];
+		sh[0xd] = 2;
+		d2_BlitShape(x, y, surface, (char*) bank + *slot);
+	}
+#else
 	sh = (char*) bank + *(unsigned int*) ((char*) bank + 0x45 + idx * 4);
 	saved_mode = sh[0xd];
 	sh[0xd] = 2;
 	d2_BlitShape(x, y, surface, (char*) bank + *(unsigned int*) ((char*) bank + 0x45 + idx * 4));
+#endif
 	sh[0xd] = saved_mode;
 	return 1;
 }

@@ -29,7 +29,24 @@ int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define SOELDNER_FORM ((char*) 0x60ea48)
+#define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) 0x770b80)[gm_LocalPlayerSlot])
+#define SOELDNER_LOOP (*(int*) 0x760638)
+#define SOELDNER_MESSAGE (*(int*) 0x1440a94)
+#define SOELDNER_KEY (*(char*) 0x1468410)
+#define SOELDNER_ACCEPT 0
+#else
+#define SOELDNER_FORM s_68d704
+#define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])
+#define SOELDNER_LOOP main_LoopFlags
+#define SOELDNER_MESSAGE g_14abbf4
+#define SOELDNER_KEY io_LastKeyScancode
+#define SOELDNER_ACCEPT 2
+#endif
+
 /* ADDRESS: GOLDDE 0x00597f50 */
+/* ADDRESS: GOLD 0x005aa0d0 */
 int __cdecl d2_PromptSoeldnerAmountDialog(void)
 {
 	int timer;
@@ -39,13 +56,13 @@ int __cdecl d2_PromptSoeldnerAmountDialog(void)
 	int v;
 
 	r = 0;
-	timer = main_LoopFlags;
-	if (gm_CheckEntityStock(((Player *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0x140, (*(char*)&gm_ActiveTownIndex)) == 0) {
+	timer = SOELDNER_LOOP;
+	if (gm_CheckEntityStock(SOELDNER_PLAYER, 0x140, (*(char*)&gm_ActiveTownIndex)) == 0) {
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, s_68d704);
+	dlg = d2_LoadForm(0, 0, SOELDNER_FORM);
 	ctl = d2_GetWindowListItem(dlg, 0, io_AppendText((char*) (0x1a34), (unsigned char) (*(char*)&gm_ActiveTownIndex)));
-	v = gm_AccumulateTyped2(((Player *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+	v = gm_AccumulateTyped2(SOELDNER_PLAYER);
 	if (v >= 0x12c0) {
 		v = 0x12c0;
 	}
@@ -53,14 +70,14 @@ int __cdecl d2_PromptSoeldnerAmountDialog(void)
 	d2_CenterDialogWindows(dlg);
 	if (main_RunFrameLoop((void*) d2_PromptSoeldnerAmountDialog, timer) != 0) {
 		do {
-			if (d2_DialogButtonAction != 2) {
-				if (d2_DialogButtonAction == 1 || io_LastKeyScancode == 1) {
+			if (d2_DialogButtonAction != SOELDNER_ACCEPT) {
+				if (d2_DialogButtonAction == 1 || SOELDNER_KEY == 1) {
 					d2_DialogCloseRequested = 1;
 					r = 0;
 				}
 			}
 			else {
-				d2_ShowModalMessageBox(g_14abbf4, 4);
+				d2_ShowModalMessageBox(SOELDNER_MESSAGE, 4);
 				d2_DialogCloseRequested = 1;
 				r = d2_GetControlValue(ctl);
 			}

@@ -62,7 +62,7 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	int ok;
 	float value;
 #if defined(REBREW_GOLD)
-	int savedCameraPosition[3];
+	int savedCameraPosition[4];
 	int savedCameraRotation[3];
 #endif
 
@@ -74,7 +74,10 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 		link = 0;
 	}
 	if (*(int*) (self + 0x1cc) == 0) {
-		goto fail;
+		if (link != 0) {
+			d3_ReparentObject(self, link);
+		}
+		return 1;
 	}
 	box.obj = self;
 #if defined(REBREW_GOLD)
@@ -89,18 +92,24 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 #endif
 	if (d3_GetObjectVerticalBounds(self, &box.lo, &box.hi) != 0) {
 #if defined(REBREW_GOLD)
-		goto restore_camera_fail;
-#else
-		goto fail;
+		d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
+		d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 #endif
+		if (link != 0) {
+			d3_ReparentObject(self, link);
+		}
+		return 1;
 	}
 	box.level = (box.hi - box.lo) * 0.1f + box.lo;
 	if (d3_ComputeObjectFootprintCorners(self, box.level, box.pt[0], box.pt[1], box.pt[2], box.pt[3]) != 0) {
 #if defined(REBREW_GOLD)
-		goto restore_camera_fail;
-#else
-		goto fail;
+		d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
+		d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 #endif
+		if (link != 0) {
+			d3_ReparentObject(self, link);
+		}
+		return 1;
 	}
 #if defined(REBREW_GOLD)
 	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
@@ -108,14 +117,30 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 #endif
 	if (d3_CurrentFloor != 0) {
 		if (d3_ComputeQuadHeightRange((char*) d3_CurrentFloor, &box.loAligned, &box.hiAligned, box.pt[0], box.pt[1], box.pt[2], box.pt[3]) != 0) {
-			goto fail;
+			if (link != 0) {
+				d3_ReparentObject(self, link);
+			}
+			return 1;
 		}
 		if (arg1 != 0) {
-			goto pick;
+			if (arg2 != 0) {
+				value = box.hiAligned;
+			} else {
+				value = box.loAligned;
+			}
+			*(unsigned char*) (self + D3_ALIGN_FLAGS) |= 4;
+			*(float*) (self + 0x50) = value - box.lo + *(float*) (self + 0x50);
+			if (link != 0) {
+				d3_ReparentObject(self, link);
+			}
+			return 0;
 		}
 	} else {
 		if (arg1 != 0) {
-			goto fail;
+			if (link != 0) {
+				d3_ReparentObject(self, link);
+			}
+			return 1;
 		}
 		box.loAligned = 1e35f;
 		box.hiAligned = -1e35f;
@@ -126,7 +151,6 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	box.max[0] = MAX(MAX(MAX(box.pt[0][0], box.pt[1][0]), box.pt[2][0]), box.pt[3][0]);
 	box.max[1] = box.hi;
 	box.max[2] = MAX(MAX(MAX(box.pt[0][2], box.pt[1][2]), box.pt[2][2]), box.pt[3][2]);
-	ok = 1;
 #if defined(REBREW_GOLD)
 	savedCameraPosition[0] = *(int*) (d3_ActiveCamera + 0x4c);
 	savedCameraPosition[1] = *(int*) (d3_ActiveCamera + 0x50);
@@ -137,12 +161,13 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
 	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
 #endif
+	ok = 1;
 	node = self;
 	while (*(char**) (node + D3_ALIGN_PREVIOUS) != 0) {
 		node = *(char**) (node + D3_ALIGN_PREVIOUS);
 	}
 	do {
-		if (self != node) {
+		if (node != self) {
 			ok &= d3_AccumulateMeshHeightRange(&box, node);
 		}
 		node = *(char**) (node + D3_ALIGN_NEXT);
@@ -152,9 +177,11 @@ int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
 #endif
 	if (ok != 0 && d3_CurrentFloor == 0) {
-		goto fail;
+		if (link != 0) {
+			d3_ReparentObject(self, link);
+		}
+		return 1;
 	}
-pick:
 	if (arg2 != 0) {
 		value = box.hiAligned;
 	} else {
@@ -166,14 +193,4 @@ pick:
 		d3_ReparentObject(self, link);
 	}
 	return 0;
-#if defined(REBREW_GOLD)
-restore_camera_fail:
-	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
-#endif
-fail:
-	if (link != 0) {
-		d3_ReparentObject(self, link);
-	}
-	return 1;
 }

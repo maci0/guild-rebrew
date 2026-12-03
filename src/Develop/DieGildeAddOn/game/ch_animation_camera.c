@@ -9,22 +9,24 @@ void __cdecl d3_SetObjectAnimationActive(char*, char*, char);
 void __cdecl ch_SetAnimationPaused(unsigned char* object, int paused)
 {
     unsigned char* animation;
-    unsigned char* motion;
-    unsigned char* node;
 
-    if (*(void**) (object + 0x128) != 0) {
-        animation = *(unsigned char**) (object + 0x70);
-        if (animation != 0) {
-            motion = *(unsigned char**) (animation + 0x68);
-            node = *(unsigned char**) (*(unsigned char**) (object + 0x34) + 0x1ec);
-            if (paused) {
-                d3_DeactivateObjectAnimation((char*) (node + 0xf4), (const char*) motion);
-                object[0x8c] |= 4;
-            } else {
-                d3_SetObjectAnimationActive((char*) (node + 0xf4), (char*) motion, 1);
-                object[0x8c] &= 0xfb;
-            }
-        }
+    if (*(void**) (object + 0x128) == 0) {
+        return;
+    }
+    animation = *(unsigned char**) (object + 0x70);
+    if (animation == 0) {
+        return;
+    }
+    if (paused) {
+        d3_DeactivateObjectAnimation(
+            *(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
+            *(const char**) (animation + 0x68));
+        *(unsigned short*) (object + 0x8c) |= 4;
+    } else {
+        d3_SetObjectAnimationActive(
+            *(char**) (*(char**) (object + 0x34) + 0x1ec) + 0xf4,
+            *(char**) (animation + 0x68), 1);
+        *(unsigned short*) (object + 0x8c) &= ~4;
     }
 }
 

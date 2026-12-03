@@ -44,6 +44,28 @@ int __cdecl main_RunFrameLoop(void* fn, int id);
 void __cdecl d2_DestroyForm(int handle);
 void __cdecl d2_RunDunkleEckeOwnerDialog(char* a, char* b, char* c);
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+#define gm_EntitySlotTable ((char*) 0x770b80)
+#define gm_EntityIdField ((char*) 0x770b84)
+#define d2_FileObjTable (*(char**) 0x6ed918)
+#define d2_CurrentWindow (*(char**) 0x6ed980)
+#define EVIDENCE_FORM ((char*) 0x62b81c)
+#define EVIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
+#define EVIDENCE_LOG ((char*) 0x600f00)
+#define EVIDENCE_GONE_MESSAGE ((char*) 0x62b83c)
+#define EVIDENCE_CALLBACK ((void*) 0x5993a0)
+#define EVIDENCE_BOUNDS d2_UpdateWindowSpriteBounds
+#else
+#define EVIDENCE_FORM "locations\\Wirtshaus\\DUNKLEECKE"
+#define EVIDENCE_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
+#define EVIDENCE_LOG "buy dunkle ecke"
+#define EVIDENCE_GONE_MESSAGE "$Z$NDiese Information steht nicht mehr zum verkauf!"
+#define EVIDENCE_CALLBACK d2_RunDunkleEckeOwnerDialog
+#define EVIDENCE_BOUNDS d2_InitWindowBounds
+#endif
+/* ADDRESS: GOLD 0x00599790 */
 /* ADDRESS: GOLDTL 0x005a2970 */
 /* ADDRESS: GOLDDE 0x005877f0 */
 void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
@@ -73,10 +95,10 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 	seen[1] = -1;
 	seen[2] = -1;
 	memset(sel, 0, sizeof(sel));
-	handle = d2_LoadForm(0, 0, "locations\\Wirtshaus\\DUNKLEECKE");
+	handle = d2_LoadForm(0, 0, EVIDENCE_FORM);
 	d2_CenterDialogWindows(handle);
 	d2_SetForm(handle, 0);
-	d2_InitWindowBounds(d2_CurrentWindowId);
+	EVIDENCE_BOUNDS(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	memset(sel, 0, sizeof(sel));
 	changed = 1;
@@ -102,7 +124,7 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
 			line = 0x46;
-			x = *(int*) (d2_CurrentWindow + 0xc) / 2;
+			x = EVIDENCE_WINDOW_WIDTH / 2;
 			height = *(short*) (d2_FileObjTable + 0x1ebd8);
 			for (j = 0; j < 3; j++) {
 				sel[j].x14 = line - 0x1e;
@@ -134,24 +156,24 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 							out2[3] = *(unsigned int*) (building + 1);
 							out2[4] = seen[j];
 							out2[5] = vals[j];
-							cm_SendLogAction("buy dunkle ecke");
+							cm_SendLogAction(EVIDENCE_LOG);
 							cm_RequestElectionOrTrade(&out2[1]);
 							cm_RequestLinkEvidence(seen[j],
 								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField));
 							cm_RequestTransferCurrencyNoKill(
 								*(unsigned int*) ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntityIdField),
 								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), 0, vals[j]);
-							cm_SendTraceEnd("buy dunkle ecke");
+							cm_SendTraceEnd(EVIDENCE_LOG);
 						}
 						break;
 					}
 				}
 				if (j == 3)
-					d2_ShowModalMessageBox("$Z$NDiese Information steht nicht mehr zum verkauf!", 0);
+					d2_ShowModalMessageBox(EVIDENCE_GONE_MESSAGE, 0);
 			}
 		} else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_RunDunkleEckeOwnerDialog, 0x677c7) != 0);
+	} while (main_RunFrameLoop(EVIDENCE_CALLBACK, 0x677c7) != 0);
 	d2_DestroyForm(handle);
 }

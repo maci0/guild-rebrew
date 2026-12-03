@@ -97,25 +97,42 @@ void __cdecl io_FormatTextBuffer(char*, char*, ...);
 void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
 int __cdecl gm_GetEntityRelation(int a1, int a2);
 
+#if defined(REBREW_GOLD)
+#define GAUGE_LABEL (*(char**) 0x1440ac8)
+#define GAUGE_EMPTY ((char*) 0x631090)
+#define GAUGE_SAVED_WINDOW (*(int*) 0x6ed958)
+#define GAUGE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_04c
+#define GAUGE_TEXT_FLAG(i) GAUGE_CONTROL(i).value_05c
+#else
+#define GAUGE_LABEL txt_NoEntityName
+#define GAUGE_EMPTY ""
+#define GAUGE_SAVED_WINDOW g_772534
+#define GAUGE_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
+#define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_05c
+#define GAUGE_TEXT_FLAG(i) GAUGE_CONTROL(i).value_06c
+#endif
+
 /* ADDRESS: GOLDTL 0x005b58a0 */
 /* ADDRESS: GOLDDE 0x005980a0 */
+/* ADDRESS: GOLD 0x005aa220 */
 void __cdecl d2_CreateGauge(int x, int y, Gauge* s)
 {
 	int i;
 
 	s->icon = d2_AddElementToWindow(x, y, 0x5db, d2_CurrentWindowId);
-	((D2_CONTROL_TL*) d2_Controls)[s->icon].value_05c = 1;
-	s->label = d2_ShowTxt(x - 0x36, y - 0x11, txt_NoEntityName, d2_CurrentWindowId);
-	((D2_CONTROL_TL*) d2_Controls)[s->label].width = 0xa0;
-	((D2_CONTROL_TL*) d2_Controls)[s->label].value_06c = 1;
-	s->value = d2_ShowTxt(x - 0x36, y + 0x44, "", d2_CurrentWindowId);
-	((D2_CONTROL_TL*) d2_Controls)[s->value].width = 0xa0;
-	((D2_CONTROL_TL*) d2_Controls)[s->value].value_06c = 1;
+	GAUGE_VISIBLE(s->icon) = 1;
+	s->label = d2_ShowTxt(x - 0x36, y - 0x11, GAUGE_LABEL, d2_CurrentWindowId);
+	GAUGE_CONTROL(s->label).width = 0xa0;
+	GAUGE_TEXT_FLAG(s->label) = 1;
+	s->value = d2_ShowTxt(x - 0x36, y + 0x44, GAUGE_EMPTY, d2_CurrentWindowId);
+	GAUGE_CONTROL(s->value).width = 0xa0;
+	GAUGE_TEXT_FLAG(s->value) = 1;
 	s->x1c = -1;
 	s->x10 = -1;
 	s->x8 = 0;
 	s->x24 = 0;
-	s->x58 = g_772534;
+	s->x58 = GAUGE_SAVED_WINDOW;
 	s->y = y;
 	s->x = x;
 	for (i = 0; i < 6; i++) {

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -60,7 +61,7 @@ int __cdecl d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned 
 	if (*subject == 0xffff) {
 		return 0;
 	}
-	n = gs_CollectEvidenceIndicesForTarget(*(int*) (subject + 2), list, *viewer);
+	n = gs_CollectEvidenceIndicesForTarget(((ENTITY_SLOT*)subject)->entity_id.s32, list, *viewer);
 	if (n < 1) {
 		return 0;
 	}

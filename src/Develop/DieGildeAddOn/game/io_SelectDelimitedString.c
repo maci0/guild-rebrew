@@ -1,22 +1,21 @@
 /* ADDRESS: GOLDTL 0x0042b2f0 */
 /* ADDRESS: GOLDDE 0x004256a0 */
-char* __cdecl io_SelectDelimitedString(char* base, int count, int mode)
+char* __cdecl io_SelectDelimitedString(char* base, int count, char mode)
 {
-	char c;
-	char* sel;
 	char* p;
 	int n;
 	int i;
+	char* sel;
+	int limit;
 
-	c = mode;
 	p = base;
 	n = 0;
-	sel = (char*) mode;
-	if (c == 8) {
+	if (mode == 8) {
 		count += 4;
 		sel = base;
 	}
-	while (n < count - 1) {
+	limit = count - 1;
+	while (n < limit) {
 		i = 0;
 		while (p[i++] != 0) {
 
@@ -27,14 +26,16 @@ char* __cdecl io_SelectDelimitedString(char* base, int count, int mode)
 		}
 		p++;
 		n++;
-		if (n == 4 || (n == 6 && *p != 0)) {
+		if (n == 4) {
+			sel = p;
+		} else if (n == 6 && *p != 0) {
 			sel = p;
 		}
 	}
 	if (*p == 0) {
-		if (c == 4) {
+		if (mode == 4) {
 			p = base;
-		} else if (c == 8) {
+		} else if (mode == 8) {
 			p = sel;
 		}
 	}

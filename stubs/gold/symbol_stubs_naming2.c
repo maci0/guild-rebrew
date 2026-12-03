@@ -56,10 +56,7 @@ int __cdecl d2_SyncProduktionSlotGrid(int a, int b)
 	return 0;
 }
 
-char* __cdecl d3_SpawnCityMarkerObject(char* a)
-{
-	return (void*) 0;
-}
+
 
 
 

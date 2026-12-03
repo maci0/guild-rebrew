@@ -1,3 +1,8 @@
+#if defined(REBREW_GOLDDE)
+#define EHRE_TEXT_BASE 0x145aa9c
+#else
+#define EHRE_TEXT_BASE 0x14b5b3c
+#endif
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -49,7 +54,7 @@ void __cdecl d2_RunEhrerbietungDialog(char* entity)
         return;
     }
     if (*(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x20) {
-        d2_ShowGreenMessageBox(*(int*) 0x14b5b3c, *(int*) 0x14b5b40, 0);
+        d2_ShowGreenMessageBox(*(int*) (EHRE_TEXT_BASE + 0), *(int*) (EHRE_TEXT_BASE + 4), 0);
         return;
     }
     memset(query, 0, sizeof(query));
@@ -58,7 +63,7 @@ void __cdecl d2_RunEhrerbietungDialog(char* entity)
     query[1] = 0x400;
     query[4] = 6;
     query[2] = gm_TargetPersonTypeMask; query[3] = g_66601c;
-    target = (char*) d2_OpenTargetPicker((char*) query, *(int*) 0x14b5b44, 0, 0);
+    target = (char*) d2_OpenTargetPicker((char*) query, *(int*) (EHRE_TEXT_BASE + 8), 0, 0);
     if (target == 0) {
         d3_EndCameraAndUiMode();
         return;
@@ -72,7 +77,7 @@ void __cdecl d2_RunEhrerbietungDialog(char* entity)
     control = d2_AddWindowValueGauge(0x57, 7, 200, 0, 100, 0x7b, 2, d2_CurrentWindowId);
     d2_SetElementValue(control, 2, 8, 2, 1);
     d2_SetForm(dialog, 3);
-    d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, *(int*) 0x14b5b50, *(int*) 0x14b5b54);
+    d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, *(int*) (EHRE_TEXT_BASE + 20), *(int*) (EHRE_TEXT_BASE + 24));
     do {
         amount = d2_GetControlValue(control);
         d2_SetForm(dialog, 1);

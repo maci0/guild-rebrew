@@ -16,9 +16,9 @@ typedef struct Pair {
 
 /* SIZE 0x38; per-item record inside the model data block. */
 typedef struct ModelItem {
-	Vec3 a;
-	Vec3 b;
-	Vec3 c;
+	float a[3];
+	float b[3];
+	float c[3];
 	int i24;
 	int i28;
 	int i2c;
@@ -93,7 +93,7 @@ void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
 	Node* p2;
 
 	vfs_WriteByte(stream, n->flags >> 7);
-	if ((n->flags >> 7) == 0)
+	if ((n->flags & 0x80) == 0)
 		goto tail;
 	kind = n->type;
 	if (kind == 1) {
@@ -160,7 +160,7 @@ void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
 	case 8:
 		vfs_WriteByte(stream, 1);
 		vfs_WriteByte(stream, (n->b215 >> 2) & 1);
-		vfs_WriteInt32(stream, *(int*) &n->v90);
+		vfs_WriteInt32(stream, *(int*) &n->v90.x);
 		vfs_WriteInt32(stream, *(int*) &n->v90.y);
 		vfs_WriteInt32(stream, *(int*) &n->v90.z);
 		vfs_WriteVec3(stream, &n->v5c.x);
@@ -168,15 +168,15 @@ void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
 		vfs_WriteVec3(stream, &n->v84.x);
 		vfs_WriteInt32(stream, n->data->i198);
 		vfs_WriteInt(stream, n->data->i19c);
-		for (i = 0; i < 0x188; i += 0x38) {
-			vfs_WriteInt32(stream, *(int*) ((char*) n->data + i + 0x28));
-			vfs_WriteInt32(stream, *(int*) ((char*) n->data + i + 0x24));
-			vfs_WriteInt32(stream, *(int*) ((char*) n->data + i + 0x2c));
-			vfs_WriteVec3(stream, (float*) ((char*) n->data + i + 0x18));
-			vfs_WriteVec3(stream, (float*) ((char*) n->data + i));
-			vfs_WriteVec3(stream, (float*) ((char*) n->data + i + 0xc));
-			vfs_WriteInt32(stream, *(int*) ((char*) n->data + i + 0x30));
-			vfs_WriteInt(stream, *(int*) ((char*) n->data + i + 0x34));
+		for (i = 0; i < 7; i++) {
+			vfs_WriteInt32(stream, n->data->items[i].i28);
+			vfs_WriteInt32(stream, n->data->items[i].i24);
+			vfs_WriteInt32(stream, n->data->items[i].i2c);
+			vfs_WriteVec3(stream, n->data->items[i].c);
+			vfs_WriteVec3(stream, n->data->items[i].a);
+			vfs_WriteVec3(stream, n->data->items[i].b);
+			vfs_WriteInt32(stream, n->data->items[i].i30);
+			vfs_WriteInt(stream, n->data->items[i].i34);
 		}
 		break;
 	default:
@@ -184,7 +184,7 @@ void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
 		break;
 	}
 tail:
-	for (p2 = n->child; p2 != 0 && (p2->flags >> 7) == 0; p2 = p2->next)
+	for (p2 = n->child; p2 != 0 && (p2->flags & 0x80) == 0; p2 = p2->next)
 		;
 	vfs_WriteByte(stream, p2 != 0);
 	if (p2 != 0)
@@ -192,7 +192,7 @@ tail:
 	for (p2 = n->next; p2 != 0; p2 = p2->next) {
 		if ((p2->flags & 1) == 1)
 			continue;
-		if ((p2->flags >> 7) != 0)
+		if ((p2->flags & 0x80) != 0)
 			break;
 	}
 	vfs_WriteByte(stream, p2 != 0);

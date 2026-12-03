@@ -45,8 +45,20 @@ typedef struct {
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fbda0: addresses read from its body (D18) */
 #define ADDR_1043695 0xfe8595
+#define ADDR_538060 0x51f960
+#define ADDR_526BF0 0x50fea0
+#define ADDR_5105A0 0x4fb270
+#define ADDR_510BD0 0x4fb8a0
+#define ADDR_14D0020 0x1474f20
+#define ADDR_14D0C20 0x1475b20
 #else
 #define ADDR_1043695 0x1043695
+#define ADDR_538060 0x538060
+#define ADDR_526BF0 0x526bf0
+#define ADDR_5105A0 0x5105a0
+#define ADDR_510BD0 0x510bd0
+#define ADDR_14D0020 0x14d0020
+#define ADDR_14D0C20 0x14d0c20
 #endif
 /* ADDRESS: GOLDTL 0x005110d0 */
 /* ADDRESS: GOLDDE 0x004fbda0 */
@@ -68,8 +80,8 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	saved = d3_CurrentContextIndex;
 	progress = 0;
 	restore = 0;
-	if ((gm_ClientModeFlags & 8) != 0 && !tb_IsCallbackPaused((void*) 0x538060)) {
-		tb_SetCallbackPaused((void*) 0x538060, 1);
+	if ((gm_ClientModeFlags & 8) != 0 && !tb_IsCallbackPaused((void*) ADDR_538060)) {
+		tb_SetCallbackPaused((void*) ADDR_538060, 1);
 		restore = 1;
 	}
 	p = (char*) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[prototypeIndex].category + d3_BuildingCategorySceneIndices);
@@ -81,7 +93,7 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 				main_RunFrameLoop(0, flags);
 			}
 			d2_ReleaseOverlaySprite(mode);
-			progress = 0x526bf0;
+			progress = ADDR_526BF0;
 		}
 		v = d3_FindFreeSceneContext();
 		if (v == -1) {
@@ -101,8 +113,8 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 			d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
 		}
 		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) 0x5105a0);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) 0x510bd0);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) ADDR_5105A0);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) ADDR_510BD0);
 		*p = v;
 		d3_SelectSceneContext(saved, 0);
 		goto done;
@@ -117,7 +129,7 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 			main_RunFrameLoop(0, flags);
 		}
 		d2_ReleaseOverlaySprite(mode);
-		progress = 0x526bf0;
+		progress = ADDR_526BF0;
 	}
 	obj = *p;
 	d3_SelectSceneContext(obj, 0);
@@ -136,9 +148,9 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
 	d3sm_Rebuild(*(int*) (d3_ActiveScene + 0xb0), (int) d3_CurrentFloor);
-	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) 0x5105a0);
-	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) 0x510bd0);
-	for (v = 0x14d0020; v < 0x14d0c20; v += 4) {
+	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) ADDR_5105A0);
+	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) ADDR_510BD0);
+	for (v = ADDR_14D0020; v < ADDR_14D0C20; v += 4) {
 		char* e = *(char**) v;
 
 		if (e != 0 && *(int*) (e + 0x88) == obj * 0x3dc + (int) d3_Universes) {
@@ -161,6 +173,6 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	d3_SelectSceneContext(saved, 0);
 done:
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
-		tb_SetCallbackPaused((void*) 0x538060, 0);
+		tb_SetCallbackPaused((void*) ADDR_538060, 0);
 	}
 }
