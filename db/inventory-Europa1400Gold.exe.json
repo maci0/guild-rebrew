@@ -20325,8 +20325,73 @@
   },
   {
     "va": 5202544,
-    "size": 1088,
-    "name": "fcn.004f6270"
+    "size": 208,
+    "name": "fcn.004f6270",
+    "extent_history": [
+      {
+        "old_size": 1088,
+        "new_size": 208,
+        "reason": "Gold inventory 0x4f6270 (1088 bytes) held five functions, each ending pop esi; add esp,0x200 (0x400 for the last); ret: at 0x4f633f, 0x4f640f, 0x4f64df, 0x4f65bf and 0x4f66a6, the next starting sub esp,0x200 on the following byte; the last is followed by NOPs to 0x4f66b0 (rebrew binary asm show; lane 184 log).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-03T02:18:58.887735+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5202752,
+    "size": 208,
+    "name": "fcn.004f6340",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 208,
+        "reason": "Gold inventory 0x4f6270 (1088 bytes) held five functions, each ending pop esi; add esp,0x200 (0x400 for the last); ret: at 0x4f633f, 0x4f640f, 0x4f64df, 0x4f65bf and 0x4f66a6, the next starting sub esp,0x200 on the following byte; the last is followed by NOPs to 0x4f66b0 (rebrew binary asm show; lane 184 log).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-03T02:18:58.887735+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5202960,
+    "size": 208,
+    "name": "fcn.004f6410",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 208,
+        "reason": "Gold inventory 0x4f6270 (1088 bytes) held five functions, each ending pop esi; add esp,0x200 (0x400 for the last); ret: at 0x4f633f, 0x4f640f, 0x4f64df, 0x4f65bf and 0x4f66a6, the next starting sub esp,0x200 on the following byte; the last is followed by NOPs to 0x4f66b0 (rebrew binary asm show; lane 184 log).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-03T02:18:58.887735+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5203168,
+    "size": 224,
+    "name": "fcn.004f64e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 224,
+        "reason": "Gold inventory 0x4f6270 (1088 bytes) held five functions, each ending pop esi; add esp,0x200 (0x400 for the last); ret: at 0x4f633f, 0x4f640f, 0x4f64df, 0x4f65bf and 0x4f66a6, the next starting sub esp,0x200 on the following byte; the last is followed by NOPs to 0x4f66b0 (rebrew binary asm show; lane 184 log).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-03T02:18:58.887735+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5203392,
+    "size": 240,
+    "name": "fcn.004f65c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 240,
+        "reason": "Gold inventory 0x4f6270 (1088 bytes) held five functions, each ending pop esi; add esp,0x200 (0x400 for the last); ret: at 0x4f633f, 0x4f640f, 0x4f64df, 0x4f65bf and 0x4f66a6, the next starting sub esp,0x200 on the following byte; the last is followed by NOPs to 0x4f66b0 (rebrew binary asm show; lane 184 log).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-03T02:18:58.887735+00:00"
+      }
+    ]
   },
   {
     "va": 5203632,

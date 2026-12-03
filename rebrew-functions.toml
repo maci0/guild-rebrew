@@ -809370,9 +809370,9 @@ name = "cm_ExSysMessage"
 symbol = "_cm_ExSysMessage"
 kind = "FUNCTION"
 ["GOLD.0x004f6270"]
-size = 1088
-updated_by = "verify"
-updated_at = "2026-12-03T00:20:33+00:00"
+size = 208
+updated_by = "fix-sizes"
+updated_at = "2026-12-03T02:18:59+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
 name = "gm_HandlePrivilegeSlot23"
 symbol = "_gm_HandlePrivilegeSlot23"
@@ -1059431,3 +1059431,23 @@ similarity = 96.15384615384616
 status = "RELOC"
 writer = "test"
 measured_at = "2026-12-03T00:08:08+00:00"
+
+["GOLD.0x004f6340"]
+size = 208
+updated_by = "fix-sizes"
+updated_at = "2026-12-03T02:18:59+00:00"
+
+["GOLD.0x004f6410"]
+size = 208
+updated_by = "fix-sizes"
+updated_at = "2026-12-03T02:18:59+00:00"
+
+["GOLD.0x004f64e0"]
+size = 224
+updated_by = "fix-sizes"
+updated_at = "2026-12-03T02:18:59+00:00"
+
+["GOLD.0x004f65c0"]
+size = 231
+updated_by = "fix-sizes"
+updated_at = "2026-12-03T02:19:02+00:00"
