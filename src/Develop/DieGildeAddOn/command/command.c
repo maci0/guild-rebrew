@@ -214,8 +214,13 @@ typedef int(__cdecl* dispatch_fn)(unsigned char*);
  * five stat bytes and three zero bytes,
  * 14 triples of little-endian floats, three attributes, a 25-byte
  * appearance name, and four final bytes (state at +0xf2). */
+#if defined(REBREW_SERVERDE)
+/* The German server's table starts with the first profile (German .data 0x10028308). */
+unsigned char g_alchemy_random_table[0x1e80] =
+#else
 unsigned char g_alchemy_random_table[0x1e84] =
 	AVATAR_ZERO_4
+#endif
 
 	/* mVen */
 	"neVm"
