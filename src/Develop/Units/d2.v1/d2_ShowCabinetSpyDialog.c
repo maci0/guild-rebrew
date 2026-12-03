@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -69,7 +70,7 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl gm_CheckEntityStock(char*, int, char);
 int __cdecl he_HasNoActiveAssassinAction(void*);
-char* __cdecl gm_GetEntityTableEntry(char*);
+ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float,
                         int*);
@@ -92,7 +93,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 {
 	struct act act;
 	struct msg m;
-	char* p;
+	ENTITY_TABLE_ENTRY* p;
 	int dlg;
 	int lst;
 	int btn;
@@ -152,7 +153,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 
 );
 					if (p)
-						*(int*) (p + 0x28) += amt;
+						p->f_28 += amt;
 					cm_RequestTransferCurrencyNoKill(
 					    -1,
 					    ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id

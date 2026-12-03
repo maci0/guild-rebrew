@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -24,7 +25,7 @@ void __cdecl gm_HandleAllianceCommand(int a, int b, int c, int d);
 int __cdecl cm_ClientExElectionOrTrade(int cmd, char* result)
 {
 	void* entity;
-	void* site;
+	BUILDING_RECORD* site;
 	char* rec;
 	int target;
 	int i;
@@ -60,11 +61,11 @@ int __cdecl cm_ClientExElectionOrTrade(int cmd, char* result)
 			return 1;
 		}
 
-		site = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
-		if (site == (void*) 0x0) {
+		site = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
+		if (site == 0) {
 			return 1;
 		}
-		entity = gm_ff_Objekt(*(int*) ((char*) site + 0x5d), 2, 6, 0, 0x12c);
+		entity = gm_ff_Objekt(site->f_5d.s32, 2, 6, 0, 0x12c);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
@@ -79,7 +80,7 @@ int __cdecl cm_ClientExElectionOrTrade(int cmd, char* result)
 			return 1;
 		}
 		*(int*) ((char*) entity + 0x1c + i * 4) = -1;
-		if (gm_LocalPlayerSlot == *(unsigned short*) ((char*) site + 0x27))
+		if (gm_LocalPlayerSlot == site->slot_index.u16)
 			he_NotifyPlotSlotPurchase(rec, ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), site, *(int*) (cmd + 0x20));
 	}
 

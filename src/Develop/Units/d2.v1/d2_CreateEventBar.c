@@ -11,6 +11,8 @@ extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 // SIZE 0x3cc
 
 extern s_1015f4c d2_WindowMetricsView[];
+extern short g_00fb9070;
+extern short g_00fb9072;
 
 
 
@@ -23,9 +25,8 @@ void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_MoveElement(short, short, int);
 #define g_77e8a0 (*(int*)0x6faa60)
 #define g_77e8c0 ((D2_ACTION_POPUP_SLOT*)0x6faa80)
-#define d2_CurrentWindowId (*(int*)0x6ed938)
-#define d2_ScreenHeight (*(short*)0xfb9070)
-#define g_1040494 (*(short*)0xfb9072)
+#define d2_ScreenHeight g_00fb9070
+#define g_1040494 g_00fb9072
 #define EVENT_BAR_FORM ((char*)0x6266ec)
 #define EVENT_BAR_WINDOW_HANDLE (*(int*)(0xf8f38c + d2_CurrentWindowId * 0x3c4))
 #define d2_PositionControl d2_MoveElement

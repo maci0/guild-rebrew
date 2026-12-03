@@ -1,6 +1,7 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl cm_ChkCutsceneReady(void* p);
 void* __cdecl cut_FindCutsceneById(int id);
-void* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
 /* Attach counterpart of 0x004cd500: rejects an already attached command, marks
  * the result as failure, then links the fresh record into up to 16 entities and
@@ -11,7 +12,7 @@ void* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl cm_ExCutsceneReady(int* a, unsigned char* result)
 {
 	void* rec;
-	void* e;
+	ENTITY_SLOT* e;
 	int i;
 
 	if (cm_ChkCutsceneReady(a) != 0) {
@@ -30,7 +31,7 @@ int __cdecl cm_ExCutsceneReady(int* a, unsigned char* result)
 	for (i = 0; i < 16; i++) {
 		e = gm_LookupEntityRecordById(*(int*) ((char*) a + 0x14 + i * 4));
 		if (e != 0) {
-			*(int*) ((char*) e + 0x20c) = *(int*) ((char*) a + 0x10);
+			e->cutscene_id = *(int*) ((char*) a + 0x10);
 		}
 	}
 	if (result != 0) {

@@ -3,6 +3,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int g_14ab694;
 int __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -17,7 +18,7 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_CloseWindow(int);
 void __cdecl d2_DestroyElement(int);
 int __cdecl he_GetActiveKrediteByLender(int, char*, unsigned int, char**);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_SortEntitiesByName(int, int*, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_RunKreditFreigabeDialog(char*);
@@ -70,7 +71,7 @@ void __cdecl d2_RunKreditGeberDialog(char* building)
 	int sum;
 	int v;
 	int first;
-	char* p;
+	ENTITY_SLOT* p;
 
 	count = 0;
 	first = 1;
@@ -127,7 +128,7 @@ void __cdecl d2_RunKreditGeberDialog(char* building)
 					if (ids[i] == -1) {
 						p = gm_LookupEntityRecordById(*(int*) (out[j] + 0xb0));
 						if (p != 0) {
-							ids[i] = *(unsigned short*) p;
+							ids[i] = p->entity_index.u16;
 							count++;
 						}
 						break;

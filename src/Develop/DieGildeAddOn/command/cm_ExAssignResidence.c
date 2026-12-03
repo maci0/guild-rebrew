@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
@@ -30,12 +31,12 @@ int __cdecl cm_ExAssignResidence(char* a1, char* out)
 	struct BUILDING_SLOT_LIMITS info;
 	unsigned char* e;
 	unsigned char* old;
-	char* p;
+	ENTITY_SLOT* p;
 
 	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (a1 + 0x10));
 	if (e == 0)
 		return 1;
-	p = gm_LookupEntityRecordById(*(int*) (a1 + 0x14));
+	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a1 + 0x14));
 	if (p == 0 && *(int*) (a1 + 0x14) != -1)
 		return 1;
 	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[e[0]].category == 1) {
@@ -44,10 +45,10 @@ int __cdecl cm_ExAssignResidence(char* a1, char* out)
 			return 1;
 		e[0x65]++;
 	}
-	old = *(unsigned char**) (p + 0x170);
+	old = p->current_building.up;
 	if (old != 0 && ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[old[0]].category == 1 && old[0x65] > 0)
 		old[0x65]--;
-	*(unsigned char**) (p + 0x170) = e;
+	p->current_building.up = e;
 	if (out != 0) {
 		out[0] = 1;
 		out[1] = 0;

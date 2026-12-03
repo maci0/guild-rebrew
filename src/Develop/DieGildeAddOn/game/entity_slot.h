@@ -17,6 +17,7 @@ typedef struct ENTITY_SLOT {
     union { /* +0x004 */
         int s32;
         unsigned int u32;
+        void *vp;
     } entity_id;
     union { /* +0x008 */
         char c;
@@ -117,6 +118,7 @@ typedef struct ENTITY_SLOT {
     } grade;
     unsigned char pad_16a[0x2]; /* +0x16a */
     union { /* +0x16c */
+        int *ip;
         char *p;
         int s32;
         unsigned short *u16p;
@@ -145,14 +147,19 @@ typedef struct ENTITY_SLOT {
         unsigned int u32;
         void *vp;
     } f_184;
-    unsigned char pad_188[0x4]; /* +0x188 */
+    char selected; /* +0x188 */
+    unsigned char pad_189[0x3]; /* +0x189 */
     int target_id; /* +0x18c */
     int ai_state; /* +0x190 */
     union { /* +0x194 */
         int s32;
         unsigned int u32;
     } f_194;
-    unsigned char pad_198[0x14]; /* +0x198 */
+    int f_198; /* +0x198 */
+    int f_19c; /* +0x19c */
+    int f_1a0; /* +0x1a0 */
+    int f_1a4; /* +0x1a4 */
+    unsigned char pad_1a8[0x4]; /* +0x1a8 */
     int f_1ac; /* +0x1ac */
     unsigned char f_1b0; /* +0x1b0 */
     union { /* +0x1b1 */
@@ -181,6 +188,7 @@ typedef struct ENTITY_SLOT {
     union { /* +0x1cc */
         int s32;
         unsigned int u32;
+        char c;
     } entity_flags;
     union { /* +0x1d0 */
         float f32;

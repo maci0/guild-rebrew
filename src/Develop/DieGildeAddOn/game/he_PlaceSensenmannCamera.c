@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char d3_UnitAxisVectors[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_665ea0;
@@ -21,7 +22,7 @@ void __cdecl d3_AnimateObjectTransform(void*, float*, float*, int, int);
  * is rotated by the view direction and sent as a placement message. */
 /* ADDRESS: GOLDTL 0x00558b70 */
 /* ADDRESS: GOLDDE 0x0053eed0 */
-unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
+unsigned int __cdecl he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 {
 	float from[4];
 	float to[4];
@@ -35,7 +36,7 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 
-	view = *(char**) (eventRecord + 0xc8);
+	view = eventRecord->f_c8.p;
 	if (view == 0) {
 		goto fail;
 	}
@@ -46,7 +47,7 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	if (*(int*) (view + he_VIEW_RENDER_OFFSET) == 0) {
 		goto fail;
 	}
-	gm_ResolveEntityById((int*) &ent, 0, 0, *(int*) (eventRecord + 0xb4));
+	gm_ResolveEntityById((int*) &ent, 0, 0, eventRecord->f_b4.s32);
 
 
 	if (ent == 0) {
@@ -69,13 +70,13 @@ unsigned int __cdecl he_PlaceSensenmannCamera(char* eventRecord)
 	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->f_61.p + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
 	from[1] = from[1] + g_665ea0;
 
-	d3_TransformPoint(*(char**) (eventRecord + 0xc8), *(char**) (eventRecord + 0xc8) + 0x4c, to);
+	d3_TransformPoint(eventRecord->f_c8.p, eventRecord->f_c8.p + 0x4c, to);
 	delta[0] = from[0] - to[0];
 	delta[1] = from[1] - to[1];
 	delta[2] = from[2] - to[2];
-	d3_TransformDirection(*(char**) (eventRecord + 0xc8), (char*) &d3_UnitAxisVectors, aim);
+	d3_TransformDirection(eventRecord->f_c8.p, (char*) &d3_UnitAxisVectors, aim);
 	angle = d3_WrapYawDelta(aim, delta);
-	view = *(char**) (eventRecord + 0xc8);
+	view = eventRecord->f_c8.p;
 	if (view == 0) {
 		goto fail;
 	}

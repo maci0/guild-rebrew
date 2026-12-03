@@ -5,7 +5,8 @@
 #pragma pack(push, 1)
 /* SIZE 0x18 */
 typedef struct PLANT_RECORD {
-    unsigned char pad_0[0x8]; /* +0x000 */
+    int f_0; /* +0x000 */
+    unsigned char pad_4[0x4]; /* +0x004 */
     union { /* +0x008 */
         char c;
         unsigned char u8;

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 extern int d2_CurrentWindowId;
@@ -10,7 +11,7 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl amt_GetSpecialOfficeId(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_OpenTagesordnungDialog(void);
@@ -21,9 +22,9 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 {
 	char rec[0x90];
-	char* s;
+	ENTITY_SLOT* s;
 	char* v5;
-	char* otherEntity;
+	ENTITY_SLOT* otherEntity;
 	unsigned short* h;
 	unsigned short* pick[4];
 	int dialog;
@@ -57,16 +58,16 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 	found = 0;
 	for (i = 0; i < n; i++) {
 		if (rec[i * 0x18 + 0x10] == 2) {
-			s = (char*) gm_LookupEntityRecordById(*(int*) (rec + i * 0x18 + 4));
-			otherEntity = (char*) gm_LookupEntityRecordById(*(int*) (rec + i * 0x18 + 0x14));
+			s = gm_LookupEntityRecordById(*(int*) (rec + i * 0x18 + 4));
+			otherEntity = gm_LookupEntityRecordById(*(int*) (rec + i * 0x18 + 0x14));
 			if (s != 0 && otherEntity != 0) {
 				found |= 1;
-				if (s[9] == 0) {
+				if (s->gender.c == 0) {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x253;
 				} else {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x27b;
 				}
-				io_AppendText((char*) (0x139f), *(unsigned short*) otherEntity, *(unsigned short*) s, v9);
+				io_AppendText((char*) (0x139f), otherEntity->entity_index.u16, s->entity_index.u16, v9);
 			}
 		}
 	}

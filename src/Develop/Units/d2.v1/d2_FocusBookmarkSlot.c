@@ -3,6 +3,7 @@
 
 // SIZE 0xc
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef Slot_779d00 Slot;
 
 extern Slot_779d00 main_CameraBookmarks[];
@@ -12,7 +13,7 @@ extern char str_empty[];
 
 void __cdecl d2_PruneBookmarkSlots(void);
 int __cdecl gm_SearchTable67(int);
-char* __cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 void __cdecl d2_EnterBuildingObjekt(int, int, char*);
 
 /* ADDRESS: GOLDDE 0x005779b0 */
@@ -20,7 +21,7 @@ void __cdecl d2_FocusBookmarkSlot(void)
 {
 	int i;
 	int x;
-	char* r;
+	OBJECT_INSTANCE* r;
 
 	if (io_LastKeyScancode != 0 && (*io_ShiftKeyDown) == 0) {
 		for (i = 0; i < 11; i++) {
@@ -30,7 +31,7 @@ void __cdecl d2_FocusBookmarkSlot(void)
 					x = gm_SearchTable67(main_CameraBookmarks[i].b);
 					r = gm_FindRecordById(main_CameraBookmarks[i].c);
 					if (r != 0) {
-						d2_EnterBuildingObjekt(x, *(int*) (r + 2), str_empty);
+						d2_EnterBuildingObjekt(x, r->entity_id.s32, str_empty);
 						return;
 					}
 					d2_EnterBuildingObjekt(x, -1, str_empty);

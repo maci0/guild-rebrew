@@ -23,7 +23,7 @@ void __cdecl d2_ShowWrappedText(int text, int x, int y, int d, int e)
 	idx = d2_ShowTxt(x, y, (char*) text, *(int*) &g_772514);
 #if defined(REBREW_GOLD)
 	*(int*) ((D2_CONTROL_GOLD*)g_00f8f080)[idx].unk_060 = 0;
-	((D2_CONTROL_GOLD*)g_00f8f080)[idx].width = (short) d;
+	((D2_CONTROL_GOLD*)g_00f8f080)[idx].width = d;
 #else
 	((D2_CONTROL_TL*)d2_Controls)[idx].value_070 = 0;
 	((D2_CONTROL_TL*)d2_Controls)[idx].width = d;

@@ -9,6 +9,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -34,7 +35,7 @@ void __cdecl cut_ExecuteCutscene(void*);
 void __cdecl gm_AddTime(void*, int, int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_RandomMod(unsigned short);
 
 void __cdecl d2_RunTheatreCutscenePicker(void)
@@ -46,7 +47,7 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 	int i;
 	int k;
 	int p;
-	char* r;
+	BUILDING_RECORD* r;
 
 	memset(msg, 0, sizeof(msg));
 	item[7] = d2_LoadForm(0, 0, "misc\\theatre");
@@ -115,7 +116,7 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				r = gm_StartFilteredEntitySearch(1, 5, 7);
 				m[8] = 6;
 				m[0x26] = 0x20;
-				*(int*) (m + 0x14) = *(int*) (r + 1);
+				*(int*) (m + 0x14) = r->entity_id.s32;
 				m[0x30] = 2;
 				*(int*) (m + 0xc) = ((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				*(int*) (m + 0x34) = ((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
@@ -171,7 +172,7 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 					m[0x30] = i;
 					*(int*) (m + 0x80) = 0x3e80;
 					*(int*) (m + 0xc) = ((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-					*(int*) (m + 0x7c) = *(int*) (r + 1);
+					*(int*) (m + 0x7c) = r->entity_id.s32;
 					*(pos14_7f4c00*) &m[0x18] = *&gm_GameTime;
 					gm_AddTime(m + 0x18, 0, 0x1e, 0);
 					cm_EnqueueStagedPacket(m);

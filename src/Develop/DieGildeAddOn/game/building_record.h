@@ -9,9 +9,10 @@ typedef struct BUILDING_RECORD {
         char c;
         unsigned char u8;
     } type;
-    union { /* +0x001 */
+    union { /* +0x001..+0x004 */
         int s32;
         unsigned int u32;
+        char c[4];
     } entity_id;
     union { /* +0x005 */
         char c;
@@ -40,7 +41,8 @@ typedef struct BUILDING_RECORD {
         int s32;
     } f_49;
     int f_4d; /* +0x04d */
-    unsigned char pad_51[0x4]; /* +0x051 */
+    unsigned char pad_51[0x3]; /* +0x051 */
+    unsigned char f_54; /* +0x054 */
     int f_55; /* +0x055 */
     unsigned char pad_59[0x1]; /* +0x059 */
     union { /* +0x05a..+0x05b */
@@ -61,6 +63,7 @@ typedef struct BUILDING_RECORD {
         float *fp;
         char *p;
         int s32;
+        void *vp;
     } f_61;
     union { /* +0x065 */
         int *ip;
@@ -80,6 +83,7 @@ typedef struct BUILDING_RECORD {
         char *p;
         int s32;
         unsigned int u32;
+        void *vp;
     } f_71;
     unsigned char pad_75[0x20]; /* +0x075 */
     int f_95; /* +0x095 */

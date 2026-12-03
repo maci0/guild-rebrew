@@ -9,7 +9,12 @@ typedef struct EVT_SCRIPT_RECORD {
     unsigned char pad_4[0xfc]; /* +0x004 */
     int f_100; /* +0x100 */
     int f_104; /* +0x104 */
-    unsigned char pad_108[0xb84]; /* +0x108 */
+    unsigned char pad_108[0x8]; /* +0x108 */
+    int f_110; /* +0x110 */
+    int f_114; /* +0x114 */
+    unsigned char pad_118[0xc]; /* +0x118 */
+    char f_124; /* +0x124 */
+    unsigned char pad_125[0xb67]; /* +0x125 */
     int f_c8c; /* +0xc8c */
     int f_c90; /* +0xc90 */
     int f_c94; /* +0xc94 */

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdio.h>
 
+#include "Develop/Units/d2.v1/d2_shape_entry.h"
 typedef struct { int left, top, right, bottom; } SHAPE_PACK_RECT;
 typedef struct { int word[6]; } SHAPE_PACK_HDR;
 
@@ -24,7 +25,7 @@ char* __cdecl d2_GetShapeListEntry(char*, int);
 int __cdecl d2_ComputeShapeSheetSizes(int, int, int, int*, int*, int);
 int __cdecl d2_DrawShapeToArgbSurface(int, int, char*, char*);
 int __cdecl d2_BlitRgb24ShapeToSurface(int, int, char*, char*);
-char* __cdecl d2_AllocShapeBuffer(int, int);
+D2_SHAPE_ENTRY* __cdecl d2_AllocShapeBuffer(int, int);
 void __cdecl d2_AppendShapeNode(char*, char*);
 char* __cdecl d2_CreateSurface(int*, int);
 int __cdecl d2_LockSurface(char*);
@@ -32,7 +33,7 @@ void __cdecl d2_UnlockSurface(char*);
 void __cdecl d2_UpdateTextureBytes(char*);
 void __cdecl d2_ReleaseSurface(char*);
 int __cdecl d2_NextPowerOfTwo(int);
-char* __cdecl d2_GetBankEntry(char*, int);
+D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char*, int);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
 
 
@@ -45,7 +46,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 	char path[0x100];
 	char* bank;
 	char* shape;
-	char* node;
+	D2_SHAPE_ENTRY* node;
 	char* surf;
 	char* base;
 	char* uv;
@@ -140,13 +141,13 @@ char* __cdecl d2_BuildShapeBank(char* list)
 				}
 			}
 			node = d2_AllocShapeBuffer(cells, split);
-			*(unsigned short*) (node + 2) = *(unsigned short*) (shape + 6);
-			*(unsigned short*) (node + 6) = *(unsigned short*) (shape + 0xa);
-			*(unsigned short*) (node + 0) = 0;
-			*(unsigned short*) (node + 4) = 0;
-			**(int**) (node + 0x30) = 0;
-			*(int*) (*(int*) (node + 0x30) + 4) = 0;
-			*(unsigned int*) (node + 0x34) = sz;
+			node->f_2.u16 = *(unsigned short*) (shape + 6);
+			node->f_6.u16 = *(unsigned short*) (shape + 0xa);
+			node->f_0.u16 = 0;
+			node->f_4.u16 = 0;
+			*node->f_30.ip = 0;
+			*(int*) (node->f_30.s32 + 4) = 0;
+			node->f_34.u32 = sz;
 			memset(hdr, 0, 0x17 * 4);
 			hdr[1] = sz;
 			if (sz <= (int) *(unsigned short*) (shape + 6))
@@ -191,9 +192,9 @@ char* __cdecl d2_BuildShapeBank(char* list)
 								srcRect.left = (y % sourceCols) * sz;
 								srcRect.right = srcRect.left + sz;
 								D3DXLoadSurfaceFromSurface(*(int*) (surf + 0x24), 0, (int*) &dstRect, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
-								*(float*) (*(int*) (node + 0x30) + y * 0xc) = (float) dstRect.left / (float) *(int*) (surf + 0x54);
-								*(float*) (*(int*) (node + 0x30) + y * 0xc + 4) = (float) dstRect.top / (float) *(int*) (surf + 0x58);
-								*(int*) (*(int*) (node + 0x30) + y * 0xc + 8) = (int) surf;
+								*(float*) (node->f_30.s32 + y * 0xc) = (float) dstRect.left / (float) *(int*) (surf + 0x54);
+								*(float*) (node->f_30.s32 + y * 0xc + 4) = (float) dstRect.top / (float) *(int*) (surf + 0x58);
+								*(int*) (node->f_30.s32 + y * 0xc + 8) = (int) surf;
 								rows++;
 								y++;
 								if (cells <= rows)
@@ -203,27 +204,27 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					}
 					else {
 						D3DXLoadSurfaceFromSurface(*(int*) (surf + 0x24), 0, 0, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
-						*(int*) (*(int*) (node + 0x30) + j * 0xc) = 0;
-						*(int*) (*(int*) (node + 0x30) + j * 0xc + 4) = 0;
-						*(int*) (*(int*) (node + 0x30) + j * 0xc + 8) = (int) surf;
+						*(int*) (node->f_30.s32 + j * 0xc) = 0;
+						*(int*) (node->f_30.s32 + j * 0xc + 4) = 0;
+						*(int*) (node->f_30.s32 + j * 0xc + 8) = (int) surf;
 					}
-					*(int*) (*(int*) (node + 0x28) + j * 4) = (int) surf;
+					*(int*) (node->f_28.s32 + j * 4) = (int) surf;
 					d2_UpdateTextureBytes(surf);
 					g_772610 = g_772610 + *(int*) (surf + 0x4c);
 					g_77260c = g_77260c + 1;
 					j++;
 				} while (j < sheets);
 			}
-			d2_AppendShapeNode(node, bank);
+			d2_AppendShapeNode((char *) node, bank);
 			n = 0;
-			if (*(int*) (node + 0x2c) >= 1) {
+			if (node->f_2c >= 1) {
 				do {
-					if (*(int*) (*(int*) (node + 0x30) + 8 + n * 0xc) == 0) {
+					if (*(int*) (node->f_30.s32 + 8 + n * 0xc) == 0) {
 						__asm { int 3 }
 						return 0;
 					}
 					n++;
-				} while (n < *(int*) (node + 0x2c));
+				} while (n < node->f_2c);
 			}
 			d2_ReleaseSurface(base);
 		}
@@ -270,18 +271,18 @@ char* __cdecl d2_BuildShapeBank(char* list)
 							d2_DrawShapeToArgbSurface(y, n, shape, surf);
 						}
 						node = d2_AllocShapeBuffer(1, 1);
-						*(unsigned short*) (node + 0) = *(unsigned short*) (shape + 4);
-						*(unsigned short*) (node + 2) = *(unsigned short*) (shape + 6);
-						*(unsigned short*) (node + 4) = *(unsigned short*) (shape + 8);
-						*(unsigned short*) (node + 6) = *(unsigned short*) (shape + 0xa);
-						*(SHAPE_PACK_HDR*) (node + 9) = *(SHAPE_PACK_HDR*) (shape + 0xe);
-						*(int*) (*(int*) (node + 0x28)) = (int) surf;
-						uv = *(char**) (node + 0x30);
+						node->f_0.u16 = *(unsigned short*) (shape + 4);
+						node->f_2.u16 = *(unsigned short*) (shape + 6);
+						node->f_4.u16 = *(unsigned short*) (shape + 8);
+						node->f_6.u16 = *(unsigned short*) (shape + 0xa);
+						*(SHAPE_PACK_HDR*) (((char *) node) + 9) = *(SHAPE_PACK_HDR*) (shape + 0xe);
+						*(int*) (node->f_28.s32) = (int) surf;
+						uv = node->f_30.p;
 						*(float*) uv = (float) y / (float) sz;
 						*(float*) (uv + 4) = (float) n / (float) sz;
 						*(int*) (uv + 8) = (int) surf;
-						*(unsigned int*) (node + 0x34) = *(unsigned short*) (shape + 6);
-						d2_AppendShapeNode(node, bank);
+						node->f_34.u32 = *(unsigned short*) (shape + 6);
+						d2_AppendShapeNode((char *) node, bank);
 						x = x + 1;
 						j++;
 						if (cells <= j)
@@ -298,11 +299,11 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					base = d2_CreateSurface(hdr, 0);
 					D3DXLoadSurfaceFromSurface(*(unsigned int*) (base + 0x24), 0, 0, *(unsigned int*) (surf + 0x24), 0, 0, -1, 0xff000000);
 					for (k = firstShape; k < x; k++) {
-						char* sn;
+						D2_SHAPE_ENTRY* sn;
 
 						sn = d2_GetBankEntry(bank, k);
-						*(int*) (*(int*) (sn + 0x28)) = (int) base;
-						*(int*) (*(int*) (sn + 0x28) + 0x48) = *(int*) (*(int*) (sn + 0x28) + 0x48) + 1;
+						*(int*) (sn->f_28.s32) = (int) base;
+						*(int*) (sn->f_28.s32 + 0x48) = *(int*) (sn->f_28.s32 + 0x48) + 1;
 					}
 					d2_ReleaseSurface(surf);
 					d2_UpdateTextureBytes(base);

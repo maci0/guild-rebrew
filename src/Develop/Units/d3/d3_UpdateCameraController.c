@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 // SIZE 0x90
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 typedef struct {
 	char pad0[0x4c];
 	int x;
@@ -49,7 +50,7 @@ void __cdecl io_SetMouseCursorPos(int a, int b);
 /* ADDRESS: GOLDDE 0x005156d0 */
 int __cdecl d3_UpdateCameraController(void)
 {
-	char* p;
+	ENTITY_TABLE_ENTRY* p;
 
 	if (((View*)d3_ActiveCamera) != 0 && tb_TimerPaused == 0) {
 		if (d3_SelectionBoxActive == 0 && g_6a99e8 == -1) {
@@ -63,15 +64,15 @@ int __cdecl d3_UpdateCameraController(void)
 				d3_AdjustCameraHeight();
 			}
 			if (g_774668 != 0 && g_774650 == g_774658 && (*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
-				p = (char*) gm_GetEntityTableEntry((char*) (((Rec *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
+				p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (((Rec *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
 				if (p != 0) {
-					*(int*) (p + 0x8c) = ((View*)d3_ActiveCamera)->x;
-					*(int*) (p + 0x90) = ((View*)d3_ActiveCamera)->y;
-					*(int*) (p + 0x94) = ((View*)d3_ActiveCamera)->z;
-					*(int*) (p + 0x9c) = ((View*)d3_ActiveCamera)->rx;
-					*(int*) (p + 0xa0) = ((View*)d3_ActiveCamera)->ry;
-					*(int*) (p + 0xa4) = ((View*)d3_ActiveCamera)->rz;
-					*(int*) (p + 0x88) = (*(int*)&g_774694);
+					p->f_8c.s32 = ((View*)d3_ActiveCamera)->x;
+					p->f_90 = ((View*)d3_ActiveCamera)->y;
+					p->f_94.s32 = ((View*)d3_ActiveCamera)->z;
+					p->f_9c = ((View*)d3_ActiveCamera)->rx;
+					p->f_a0 = ((View*)d3_ActiveCamera)->ry;
+					p->f_a4 = ((View*)d3_ActiveCamera)->rz;
+					p->f_88.s32 = (*(int*)&g_774694);
 				}
 			}
 			(*(int*)d3_CameraTargetRotation) = ((View*)d3_ActiveCamera)->rx;

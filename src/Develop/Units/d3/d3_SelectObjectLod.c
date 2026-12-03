@@ -5,12 +5,14 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern float flt_0_0;
 extern float g_1042a10;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043a000 */
-char* __cdecl d3_SelectObjectLod(char* object)
+char* __cdecl d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 {
     char* model;
     char* page;
@@ -20,14 +22,14 @@ char* __cdecl d3_SelectObjectLod(char* object)
     VECTOR3 delta;
     float level;
 
-    model = *(char**) (object + 0x1ec);
+    model = object->f_1ec.p;
     if (!model)
         return 0;
     if (*(unsigned char*) (model + 0x96c) <= 0)
         return 0;
 
-    if ((*(unsigned char*) (object + 0x213) & 0x30) == 0 && d3_ActiveCamera) {
-        delta = *(VECTOR3*) (object + 0x4c);
+    if ((object->f_213.u8 & 0x30) == 0 && d3_ActiveCamera) {
+        delta = *(VECTOR3*) (((char *) object) + 0x4c);
         delta.x -= *(float*) (d3_ActiveCamera + 0x4c);
         delta.y -= *(float*) (d3_ActiveCamera + 0x50);
         delta.z -= *(float*) (d3_ActiveCamera + 0x54);
@@ -40,20 +42,20 @@ char* __cdecl d3_SelectObjectLod(char* object)
         index = level;
         page = model + 0xf4 + index * 0x198;
     } else {
-        selected = (*(unsigned char*) (object + 0x213) & 0x30) >> 4;
+        selected = (object->f_213.u8 & 0x30) >> 4;
         index = __max(0, __min(*(unsigned char*) (model + 0x96c) - 1, selected - 1));
         page = model + 0xf4 + index * 0x198;
     }
     if (*(int*) (page + 8) == 0 || *(int*) (page + 0xc) == 0)
         return 0;
-    if (page != *(char**) (object + 0x1cc) || d3_LightingUpdatePending)
-        object[0x210] |= 0x40;
+    if (page != object->f_1cc.p || d3_LightingUpdatePending)
+        object->f_210.c |= 0x40;
     return page;
 }
 #else
 /* ADDRESS: GOLDTL 0x004382e0 */
 /* ADDRESS: GOLDDE 0x00431530 */
-int __cdecl d3_SelectObjectLod(char* obj)
+int __cdecl d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 {
 	float dx;
 	float dy;
@@ -67,7 +69,7 @@ int __cdecl d3_SelectObjectLod(char* obj)
 	unsigned char n;
 
 	res = 0;
-	ext = *(char**) (obj + 0x1ec);
+	ext = obj->zeichendaten.p;
 	if (ext == 0) {
 		return res;
 	}
@@ -78,17 +80,17 @@ int __cdecl d3_SelectObjectLod(char* obj)
 	if (n == 1) {
 		entry = ext + 0xf4;
 	}
-	else if ((*(unsigned char*) (obj + 0x217) & 0xc) != 0 || d3_ActiveCamera == 0) {
-		max_idx = (((*(unsigned char*) (obj + 0x217)) >> 2) & 3) - 1;
+	else if ((obj->rest2.u8 & 0xc) != 0 || d3_ActiveCamera == 0) {
+		max_idx = (((obj->rest2.u8) >> 2) & 3) - 1;
 		idx = __max(0, __min(n - 1, max_idx));
 		entry = ext + 0xf4 + idx * 0x4a4;
 	}
 	else {
 		float dist;
 
-		dx = *(float*) (obj + 0x4c) - *(float*) (d3_ActiveCamera + 0x4c);
-		dy = *(float*) (obj + 0x50) - *(float*) (d3_ActiveCamera + 0x50);
-		dz = *(float*) (obj + 0x54) - *(float*) (d3_ActiveCamera + 0x54);
+		dx = obj->f_4c.f32 - *(float*) (d3_ActiveCamera + 0x4c);
+		dy = obj->f_50.f32 - *(float*) (d3_ActiveCamera + 0x50);
+		dz = obj->f_54.f32 - *(float*) (d3_ActiveCamera + 0x54);
 		fn = *(unsigned char*) (ext + 0x163c);
 		dist = sqrt(dz * dz + dy * dy + dx * dx);
 		dist = dist * fn * g_1042a10;
@@ -105,10 +107,10 @@ int __cdecl d3_SelectObjectLod(char* obj)
 	if (*(int*) (entry + 0x310) == 0 || *(int*) (entry + 0x314) == 0) {
 		return res;
 	}
-	if (entry == *(char**) (obj + 0x1cc)) {
+	if (entry == obj->kontext.p) {
 		return (int) entry;
 	}
-	*(unsigned char*) (obj + 0x214) |= 0x10;
+	obj->flags0.u8 |= 0x10;
 	return (int) entry;
 }
 #endif

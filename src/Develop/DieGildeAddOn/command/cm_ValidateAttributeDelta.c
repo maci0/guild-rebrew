@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -13,7 +14,7 @@ int __cdecl cm_ValidateAttributeDelta(unsigned char* packet)
 	char* dyn;
 	char* exist;
 	char* base;
-	char* e;
+	ENTITY_SLOT* e;
 	unsigned char* p;
 	char* addr;
 	int size;
@@ -41,10 +42,10 @@ int __cdecl cm_ValidateAttributeDelta(unsigned char* packet)
 			if (addr == stat + 0x5c) {
 				addr = (char*) *(int*) p;
 				addr += *(int*) (stat + 0x5c);
-				e = gm_LookupEntityRecordById((int) addr);
+				e = (ENTITY_SLOT*) gm_LookupEntityRecordById((int) addr);
 				if (e == 0)
 					return 1;
-				if (*(int*) (e + 0x5c) != -1 && *(int*) (e + 0x5c) != *(int*) (stat + 4))
+				if (e->f_5c != -1 && e->f_5c != *(int*) (stat + 4))
 					return 1;
 			}
 		}

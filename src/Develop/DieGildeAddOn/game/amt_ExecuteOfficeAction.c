@@ -15,7 +15,7 @@ int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
 /* Inferred name; native Gold office-action and notification handler. */
 /* ADDRESS: GOLD 0x004e9ce0 */
-unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
+unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 {
 	float f;
 	int sign;
@@ -36,7 +36,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 	f = gm_RandomFloat01();
 	sign = (f > 0.3f) ? 1 : -1;
 
-	if (e[0x169] == 0x1e) {
+	if (e->grade.c == 0x1e) {
 		if (target[0] != 1)
 			return 0;
 		h = gm_LookupEntityRecordById(target[1]);
@@ -44,14 +44,14 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			return 0;
 		if (h->f_166.c == 0)
 			return 0;
-		if (((char *) h) == e)
+		if (((char *) h) == ((char *) e))
 			return 0;
 		if (srv_GetEntityOfficeSlot((unsigned char*)h, role, slot) == 0)
 			return 0;
 		if (f > 0.3f)
 			amt_SendOfficeCommand(slot[0], 0, 0, 4, 0xff);
-		gm_ModifyHealth(*(int*) (e + 4), -8);
-		cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x10000000, 0);
+		gm_ModifyHealth(e->entity_id.s32, -8);
+		cm_RequestChangeBits(e->entity_id.s32, 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
 			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
 				io_FormatTextBuffer(buf, 0x1684);
@@ -60,11 +60,11 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			io_FormatTextBuffer(buf, 0x1682, h->entity_index.u16, h->entity_index.u16);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != e->entity_id.s32)
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
-			if (e[2] == 6) {
+			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}
@@ -76,11 +76,11 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			io_FormatTextBuffer(buf, 0x1683, h->entity_index.u16, h->entity_index.u16);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != e->entity_id.s32)
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
-			if (e[2] == 6) {
+			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}
@@ -88,8 +88,8 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 		return sign;
 	}
 
-	if (e[0x169] != 0x1f && e[0x169] != 0x21) {
-		if (e[0x169] != 0x20)
+	if (e->grade.c != 0x1f && e->grade.c != 0x21) {
+		if (e->grade.c != 0x20)
 			return 0;
 		if (target[0] != 4)
 			return 0;
@@ -98,25 +98,25 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 		if (f > 0.3f) {
 			float g;
 			n = amt_FindOfficeSlotsByKind(target[1], 6, arr);
-			g = gm_GetEntitySkill(e, 4);
+			g = gm_GetEntitySkill((char *) e, 4);
 			value = (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
 			for (k = 0; k < n; k++) {
 				id1 = arr[k].mplayerid;
-				if (id1 != *(int*) (e + 4) && id1 != -1)
-					cm_RequestCopyEntityData(*(int*) (e + 4), id1, value, 1);
+				if (id1 != e->entity_id.s32 && id1 != -1)
+					cm_RequestCopyEntityData(e->entity_id.s32, id1, value, 1);
 			}
 		}
-		gm_ModifyHealth(*(int*) (e + 4), -8);
-		cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x10000000, 0);
+		gm_ModifyHealth(e->entity_id.s32, -8);
+		cm_RequestChangeBits(e->entity_id.s32, 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
 			io_FormatTextBuffer(buf, 0x167a, target[1] + 0x1663);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32)
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fd, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
-			if (e[2] == 6) {
+			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1678, target[1] + 0x1663);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}
@@ -124,11 +124,11 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			io_FormatTextBuffer(buf, 0x167b, target[1] + 0x1663);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32)
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
-			if (e[2] == 6) {
+			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1679, target[1] + 0x1663);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}
@@ -141,15 +141,15 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 		if (f > 0.3f) {
 			float g;
 			n = amt_FindOfficeSlotsByKind(target[1], 6, arr);
-			g = gm_GetEntitySkill(e, 4);
+			g = gm_GetEntitySkill((char *) e, 4);
 			value = (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
 			for (i = 0; i < n - 1; i++) {
 				id1 = arr[i].mplayerid;
-				if (id1 == *(int*) (e + 4) || id1 == -1)
+				if (id1 == e->entity_id.s32 || id1 == -1)
 					continue;
 				for (k = i + 1; k < n; k++) {
 					id2 = arr[k].mplayerid;
-					if (id2 == *(int*) (e + 4) || id2 == -1)
+					if (id2 == e->entity_id.s32 || id2 == -1)
 						continue;
 					cm_RequestCopyEntityData(id2, id1, -value, 1);
 					cm_RequestCopyEntityData(id1, id2, -value, 1);
@@ -158,14 +158,14 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 		} else {
 			n = amt_FindOfficeSlotsByKind(target[1], 6, arr);
 		}
-		gm_ModifyHealth(*(int*) (e + 4), -8);
-		cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x10000000, 0);
+		gm_ModifyHealth(e->entity_id.s32, -8);
+		cm_RequestChangeBits(e->entity_id.s32, 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
 			io_FormatTextBuffer(buf, 0x1672, target[1] + 0x1663);
 			io_FormatTextBuffer(buf2, 0x1670, target[1] + 0x1663);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (e + 4)) {
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32) {
 					for (k = 0; k < n; k++) {
 						if (arr[k].mplayerid == *(int*) p) {
 							he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fb, str_empty);
@@ -177,7 +177,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			next_p1:
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
-			if (e[2] == 6) {
+			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166e, target[1] + 0x1663);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 				return sign;
@@ -187,7 +187,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			io_FormatTextBuffer(buf2, 0x1671, target[1] + 0x1663);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (e + 4)) {
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != e->entity_id.s32) {
 					for (k = 0; k < n; k++) {
 						if (arr[k].mplayerid == *(int*) p) {
 							he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fb, str_empty);
@@ -199,7 +199,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			next_p2:
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
-			if (e[2] == 6) {
+			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166f, target[1] + 0x1663);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}

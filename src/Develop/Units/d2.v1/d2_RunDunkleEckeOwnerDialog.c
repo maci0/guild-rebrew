@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 extern char str_dollar_C[];
 
@@ -61,8 +62,8 @@ int __cdecl d2_BuildPersonStatusDesc(struct sel* s);
 void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
-char* __cdecl he_StartHandlungSearch(int a, int b, int c);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_GetWindowListItem(int h, int a, int b);
 void __cdecl cm_SendCopyEntityData(Rec* r);
 int __cdecl main_RunFrameLoop(void* fn, int id);
@@ -89,7 +90,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 	int found;
 	int j;
 	char* p;
-	char* e;
+	HE_ACTION_RECORD* e;
 
 	vals[0] = 0;
 	vals[1] = 0;
@@ -150,7 +151,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 			found = 0;
 			y = -1;
 			for (e = he_StartHandlungSearch(1, 0, 0x74); e != 0; e = he_fn_Handlung()) {
-				if (*(int*) (e + 0xb0) == *(int*) (building + 1)) {
+				if (e->f_b0 == *(int*) (building + 1)) {
 					found = 1;
 					break;
 				}

@@ -50,7 +50,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 	int right;
 	int h;
 	char* surf;
-	char* obj;
+	D2_CONTROL_TL* obj;
 	int sx;
 	int sy;
 	int top, left;
@@ -84,116 +84,116 @@ void __cdecl d2_RenderFormToTextures(int k)
 			win->left = oh1;
 			win->top = oh2;
 			for (col = 0; col < win->count; col++) {
-				obj = (char*) &((D2_CONTROL_TL*) d2_Controls)[win->children[col]];
-				sx = (*(D2_CONTROL_TL*) obj).x - *(int*) (base + 0x188);
-				sy = ybase - *(int*) (base + 0x18c) + (*(D2_CONTROL_TL*) obj).y;
-				if ((*(D2_CONTROL_TL*) obj).value_004 != 0) {
-					v = (*(D2_CONTROL_TL*) obj).clip_bottom + ybase;
+				obj = &((D2_CONTROL_TL*) d2_Controls)[win->children[col]];
+				sx = (*obj).x - *(int*) (base + 0x188);
+				sy = ybase - *(int*) (base + 0x18c) + (*obj).y;
+				if ((*obj).value_004 != 0) {
+					v = (*obj).clip_bottom + ybase;
 					if (v >= 0x100) {
 						v = 0x100;
 					}
-					right = (*(D2_CONTROL_TL*) obj).clip_right;
+					right = (*obj).clip_right;
 					if (right >= 0x100) {
 						right = 0x100;
 					}
-					top = (*(D2_CONTROL_TL*) obj).clip_top + ybase;
-					left = (*(D2_CONTROL_TL*) obj).clip_left;
+					top = (*obj).clip_top + ybase;
+					left = (*obj).clip_left;
 					d2_SetClipRect(left & ((left < 0) - 1), top & ((top <= 0) - 1), right, v);
-					switch ((*(D2_CONTROL_TL*) obj).kind) {
+					switch ((*obj).kind) {
 					case 1:
-						if ((*(D2_CONTROL_TL*) obj).value_03c) {
-							d2_DrawHighlightSprite(sx, sy, (int) surf, *(char**) (&(*(D2_CONTROL_TL*) obj).data), 0);
+						if ((*obj).value_03c) {
+							d2_DrawHighlightSprite(sx, sy, (int) surf, *(char**) (&(*obj).data), 0);
 						} else {
-							d2_DrawSpriteFromSet(sx, sy, (int) surf, *(char**) (&(*(D2_CONTROL_TL*) obj).data), 0);
+							d2_DrawSpriteFromSet(sx, sy, (int) surf, *(char**) (&(*obj).data), 0);
 						}
 						break;
 					case 4:
-						d2_DrawAnimationSlot((*(D2_CONTROL_TL*) obj).value_088, (int) surf);
+						d2_DrawAnimationSlot((*obj).value_088, (int) surf);
 						break;
 					case 5:
 					case 8:
-						if ((*(D2_CONTROL_TL*) obj).flags_1d0 & 2) {
-							if ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] == obj || (*(D2_CONTROL_TL*) obj).value_038 != 0) {
-								if ((*(D2_CONTROL_TL*) obj).flags_1d0 & 1) {
-									(*(D2_CONTROL_TL*) obj).value_03c = 1;
+						if ((*obj).flags_1d0 & 2) {
+							if ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] == ((char *) obj) || (*obj).value_038 != 0) {
+								if ((*obj).flags_1d0 & 1) {
+									(*obj).value_03c = 1;
 								}
 							} else {
-								if ((*(D2_CONTROL_TL*) obj).flags_1d0 & 1) {
-									(*(D2_CONTROL_TL*) obj).value_03c = 0;
+								if ((*obj).flags_1d0 & 1) {
+									(*obj).value_03c = 0;
 								}
 							}
 						}
-						if ((*(D2_CONTROL_TL*) obj).value_03c) {
-							d2_DrawHighlightSprite(sx, sy, (int) surf, *(char**) (&(*(D2_CONTROL_TL*) obj).data), (*(D2_CONTROL_TL*) obj).value_088);
+						if ((*obj).value_03c) {
+							d2_DrawHighlightSprite(sx, sy, (int) surf, *(char**) (&(*obj).data), (*obj).value_088);
 						} else {
-							d2_DrawSpriteFromSet(sx, sy, (int) surf, *(char**) (&(*(D2_CONTROL_TL*) obj).data), (*(D2_CONTROL_TL*) obj).value_088);
+							d2_DrawSpriteFromSet(sx, sy, (int) surf, *(char**) (&(*obj).data), (*obj).value_088);
 						}
-						if (*(unsigned char*) (&(*(D2_CONTROL_TL*) obj).payload.fields.value_08c) == 0) {
+						if (*(unsigned char*) (&(*obj).payload.fields.value_08c) == 0) {
 							break;
 						}
-						if ((*(D2_CONTROL_TL*) obj).font != 0) {
-							d2_SelectFont((*(D2_CONTROL_TL*) obj).font);
+						if ((*obj).font != 0) {
+							d2_SelectFont((*obj).font);
 						}
 						flags = 0;
-						if ((*(D2_CONTROL_TL*) obj).value_03c) {
+						if ((*obj).value_03c) {
 							flags = 2;
-						} else if ((*(D2_CONTROL_TL*) obj).value_060) {
+						} else if ((*obj).value_060) {
 							flags = 1;
 						}
-						if ((*(D2_CONTROL_TL*) obj).value_06c) {
+						if ((*obj).value_06c) {
 							flags |= 8;
 						}
-						if ((*(D2_CONTROL_TL*) obj).value_070) {
+						if ((*obj).value_070) {
 							flags |= 0x10;
 						}
-						d2_GetElementResourceSize(*(int*) obj, &w, &h);
-						if ((*(D2_CONTROL_TL*) obj).value_1dc != -1) {
-							sx = (*(D2_CONTROL_TL*) obj).value_1dc - *(int*) (base + 0x188);
-							top = (*(D2_CONTROL_TL*) obj).width;
+						d2_GetElementResourceSize(obj->value_000, &w, &h);
+						if ((*obj).value_1dc != -1) {
+							sx = (*obj).value_1dc - *(int*) (base + 0x188);
+							top = (*obj).width;
 						} else {
-							sx = w - *(int*) (base + 0x188) + (*(D2_CONTROL_TL*) obj).x + 6;
-							top = w * 3 + (*(D2_CONTROL_TL*) obj).width;
+							sx = w - *(int*) (base + 0x188) + (*obj).x + 6;
+							top = w * 3 + (*obj).width;
 						}
-						if ((*(D2_CONTROL_TL*) obj).value_1e0 != -1) {
-							sy = ybase - *(int*) (base + 0x18c) + (*(D2_CONTROL_TL*) obj).value_1e0;
+						if ((*obj).value_1e0 != -1) {
+							sy = ybase - *(int*) (base + 0x18c) + (*obj).value_1e0;
 						} else {
-							sy = ybase - *(int*) (base + 0x18c) + (*(D2_CONTROL_TL*) obj).y - 1;
+							sy = ybase - *(int*) (base + 0x18c) + (*obj).y - 1;
 						}
-						d2_DrawWordWrappedText(sx, sy, top, (*(D2_CONTROL_TL*) obj).height, surf,
-						             obj + 0x8c, flags);
+						d2_DrawWordWrappedText(sx, sy, top, (*obj).height, surf,
+						             ((char *) obj) + 0x8c, flags);
 						break;
 					case 0x41:
-						d2_DrawField((*(D2_CONTROL_TL*) obj).value_088, (int) surf);
+						d2_DrawField((*obj).value_088, (int) surf);
 						break;
 					case 0x43:
-						if ((*(D2_CONTROL_TL*) obj).mode > 0) {
+						if ((*obj).mode > 0) {
 							d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
-							d2_SelectFont((*(D2_CONTROL_TL*) obj).font);
+							d2_SelectFont((*obj).font);
 							flags = 0;
-							if ((*(D2_CONTROL_TL*) obj).value_03c) {
+							if ((*obj).value_03c) {
 								flags = 2;
-							} else if ((*(D2_CONTROL_TL*) obj).value_060) {
+							} else if ((*obj).value_060) {
 								flags = 1;
 							}
-							if ((*(D2_CONTROL_TL*) obj).value_06c) {
+							if ((*obj).value_06c) {
 								flags |= 8;
 							}
-							if ((*(D2_CONTROL_TL*) obj).value_070) {
+							if ((*obj).value_070) {
 								flags |= 0x10;
 							}
-							d2_DrawWordWrappedText(sx, sy, (*(D2_CONTROL_TL*) obj).width, (*(D2_CONTROL_TL*) obj).height,
-							             surf, *(char**) (&(*(D2_CONTROL_TL*) obj).value_088), flags);
+							d2_DrawWordWrappedText(sx, sy, (*obj).width, (*obj).height,
+							             surf, *(char**) (&(*obj).value_088), flags);
 							d2_SelectFont(d2_CurrentFont);
 						}
 						break;
 					case 0x45:
-						sx = (*(D2_CONTROL_TL*) obj).x;
-						sy = (*(D2_CONTROL_TL*) obj).y;
-						(*(D2_CONTROL_TL*) obj).x = sx - *(int*) (base + 0x188);
-						(*(D2_CONTROL_TL*) obj).y = ybase - *(int*) (base + 0x18c) + sy;
-						d2_DrawValueGauge(*(int*) obj, (int) surf);
-						(*(D2_CONTROL_TL*) obj).x = sx;
-						(*(D2_CONTROL_TL*) obj).y = sy;
+						sx = (*obj).x;
+						sy = (*obj).y;
+						(*obj).x = sx - *(int*) (base + 0x188);
+						(*obj).y = ybase - *(int*) (base + 0x18c) + sy;
+						d2_DrawValueGauge(obj->value_000, (int) surf);
+						(*obj).x = sx;
+						(*obj).y = sy;
 						break;
 					}
 				}

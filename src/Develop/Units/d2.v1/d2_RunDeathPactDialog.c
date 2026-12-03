@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_entity_base[];
 struct D2_DEATH_PACT_MSG {
 	char pad0[4];
@@ -76,14 +77,14 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 			sel = d2_CurrentElementId;
 			if (sel == id1) {
 				char* p;
-				char* h;
+				ENTITY_SLOT* h;
 
 				i = 0;
 				p = (char*) ADDR_7F4E28;
 				h = 0;
 				do {
 					if (*p != 0) {
-						h = (gm_EntitySlotTable + i * 0x21c);
+						h = ((ENTITY_SLOT*) (gm_EntitySlotTable + i * 0x21c));
 						break;
 					}
 					p += 0x21c;
@@ -98,8 +99,8 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 					m.f8 = *(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + gm_EntityIdField);
 					m.fc = *(int*) (gebaeude + 1);
 					m.stamp = gm_GameTime;
-					m.f58 = *(int*) (h + 4);
-					m.f38 = *(int*) (h + 4);
+					m.f58 = h->entity_id.s32;
+					m.f38 = h->entity_id.s32;
 					cm_SendCopyEntityData(&m);
 					d2_DialogCloseRequested = 1;
 				}

@@ -3,6 +3,7 @@
 
 
 // SIZE 0x24
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	char pad0[0xc];
 	int amount;
@@ -24,7 +25,7 @@ void __cdecl gm_PosToStatsGrid(char* pos, int* x, int* y);
 void __cdecl cm_SubtractCrimeGrid(int key, unsigned char kind)
 {
 	int x;
-	char* entity;
+	BUILDING_RECORD* entity;
 	Offer offer;
 	int y;
 	int xmax;
@@ -36,8 +37,8 @@ void __cdecl cm_SubtractCrimeGrid(int key, unsigned char kind)
 	gm_ResolveEntityById((void**) (&entity), 0, 0, key);
 	x = gm_RandomMod(8);
 	y = gm_RandomMod(8);
-	if (entity != 0 && *(char**) (entity + 0x61) != 0) {
-		gm_PosToStatsGrid(*(char**) (entity + 0x61) + 0x4c, &x, &y);
+	if (entity != 0 && entity->f_61.p != 0) {
+		gm_PosToStatsGrid(entity->f_61.p + 0x4c, &x, &y);
 		gm_CrimeGrid[x][y].supply -= offer.amount;
 		if (x + 1 > 8) {
 			xmax = 8;

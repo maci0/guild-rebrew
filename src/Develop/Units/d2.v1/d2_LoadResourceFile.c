@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Develop/Units/d2.v1/d2_shape_entry.h"
 typedef struct VfsEntry {
 	char name[0x30];
 	int offset;
@@ -23,7 +24,7 @@ extern int g_772504;
 extern int g_67d8c8;
 
 int __cdecl d2_GetResourceKind(char* p);
-int __cdecl d2_GetBankEntry(char* p, int i);
+D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
 int __cdecl d2_Show(int idx, char* path);
 
 /* Loads one entry from the named resource file into the shared entry table,
@@ -48,10 +49,10 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 	((VfsEntry*) d2_FileObjTable)[index].kind = d2_GetResourceKind(buf) & 0xff;
 	i = ((VfsEntry*) d2_FileObjTable)[index].kind;
 	if (i == 1 || i == 5 || i == 4 || i == 8) {
-		char* p;
-		p = (char*) d2_GetBankEntry(buf, 0);
-		((VfsEntry*) d2_FileObjTable)[index].w50 = *(short*) (p + 2);
-		((VfsEntry*) d2_FileObjTable)[index].w52 = *(short*) (p + 6);
+		D2_SHAPE_ENTRY* p;
+		p = d2_GetBankEntry(buf, 0);
+		((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
+		((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
 		((VfsEntry*) d2_FileObjTable)[index].parent = index;
 	}
 	if (i == 0x11) {
@@ -65,14 +66,14 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 	i = ((VfsEntry*) d2_FileObjTable)[index].kind;
 	if (i == 5 || i == 8) {
 		for (i = 0; i < (int) *(unsigned short*) (buf + 4) - 1; ) {
-			char* p;
+			D2_SHAPE_ENTRY* p;
 			index++;
 			i++;
 			((VfsEntry*) d2_FileObjTable)[index].offset = 0;
 			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = g_67d8c8;
-			p = (char*) d2_GetBankEntry(buf, i);
-			((VfsEntry*) d2_FileObjTable)[index].w50 = *(short*) (p + 2);
-			((VfsEntry*) d2_FileObjTable)[index].w52 = *(short*) (p + 6);
+			p = d2_GetBankEntry(buf, i);
+			((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
+			((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
 			((VfsEntry*) d2_FileObjTable)[index].kind = ((VfsEntry*) d2_FileObjTable)[save].kind;
 			((VfsEntry*) d2_FileObjTable)[index].parent = save;
 		}

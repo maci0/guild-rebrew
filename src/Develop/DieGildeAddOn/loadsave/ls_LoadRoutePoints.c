@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Rec24 {
 	int v[6];
 } Rec24;
@@ -17,7 +18,7 @@ typedef struct Rec64 {
 int __cdecl ls_ReadVfsDataChecked(void* dst, int size, int count, int handle);
 void* __cdecl m_alloc(int size, char* file);
 void __cdecl m_FreeTracked(void* p);
-int __cdecl gm_FindRecordById(int id);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int id);
 char* __cdecl rt_AllocRoutePoint(int head);
 
 #if defined(REBREW_GOLDDE)
@@ -35,7 +36,7 @@ int __cdecl ls_LoadRoutePoints(int n)
 {
 	Rec64* rec;
 	Rec64* buf;
-	char* x;
+	OBJECT_INSTANCE* x;
 	char* dst;
 	int handle;
 	int i;
@@ -57,12 +58,12 @@ int __cdecl ls_LoadRoutePoints(int n)
 	i = 0;
 	while (i < n) {
 		rec = &buf[i];
-		x = (char*) gm_FindRecordById(rec->id);
-		*(int*) (x + 0x29) = 0;
+		x = gm_FindRecordById(rec->id);
+		x->f_29.s32 = 0;
 		do {
-			dst = rt_AllocRoutePoint(*(int*) (x + 0x29));
-			if (*(int*) (x + 0x29) == 0)
-				*(int*) (x + 0x29) = (int) dst;
+			dst = rt_AllocRoutePoint(x->f_29.s32);
+			if (x->f_29.s32 == 0)
+				x->f_29.s32 = (int) dst;
 			*(int*) (dst + 4) = rec->kind;
 			*(int*) dst = rec->id;
 			*(Rec24*) (dst + 8) = rec->a;
@@ -72,7 +73,7 @@ int __cdecl ls_LoadRoutePoints(int n)
 				rec = &buf[i];
 			else
 				rec = 0;
-		} while (rec != 0 && *(int*) (x + 2) == rec->id);
+		} while (rec != 0 && x->entity_id.s32 == rec->id);
 	}
 	m_FreeTracked(buf);
 	return 1;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char d2_WindowMetricsView[];
 extern char g_14ac864[];
 #include <string.h>
@@ -88,7 +89,7 @@ int __cdecl d2_RunErpressungDialog(void* entity, void* request)
 	int b[0x20];
 	int cnt;
 	int dlg;
-	char* e;
+	ENTITY_SLOT* e;
 	char* obj;
 	int n;
 	int i;
@@ -99,11 +100,11 @@ int __cdecl d2_RunErpressungDialog(void* entity, void* request)
 	D2_ERPRESSUNG_CRIME_REC* r;
 
 	if (p[2] != 6 && p[2] != 7) {
-		e = gm_LookupEntityRecordById(q[0x85]);
+		e = (ENTITY_SLOT*) gm_LookupEntityRecordById(q[0x85]);
 		if (e == 0) {
 			return 0x60;
 		}
-		b[0] = gs_CollectEvidenceForTarget(*(int*) (e + 4), ids, *(unsigned short*) p);
+		b[0] = gs_CollectEvidenceForTarget(e->entity_id.s32, ids, *(unsigned short*) p);
 		if (b[0] >= gm_RandomMod(8)) {
 			D2_ERPRESSUNG_MSG m;
 			pos14_7f4c00 pos;
@@ -121,11 +122,11 @@ int __cdecl d2_RunErpressungDialog(void* entity, void* request)
 			m.b4 = 0x45;
 			m.b36 = 2;
 			m.pos.d = gm_GameTime.d;
-			m.f5c = *(int*) (e + 4);
+			m.f5c = e->entity_id.s32;
 			cm_SendCopyEntityData(&m);
 			return 0x10;
 		} else {
-			cm_RequestCopyEntityData(*(int*) (p + 4), *(int*) (e + 4), -0x1a, 1);
+			cm_RequestCopyEntityData(*(int*) (p + 4), e->entity_id.s32, -0x1a, 1);
 			return 0x10;
 		}
 	}

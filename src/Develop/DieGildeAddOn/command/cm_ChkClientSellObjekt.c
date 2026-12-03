@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
 extern char gm_EntitySlotTable[];
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
 int __cdecl gm_ResolveEntityById(int*, char**, int*, int);
@@ -9,7 +10,7 @@ int __cdecl gm_QueryEntitySum(int, char);
 
 /* ADDRESS: GOLDTL 0x004c6f70 */
 /* ADDRESS: GOLDDE 0x004b4760 */
-int __cdecl cm_ChkClientSellObjekt(char* request)
+int __cdecl cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 {
 	int v12;
 	int v13;
@@ -20,9 +21,9 @@ int __cdecl cm_ChkClientSellObjekt(char* request)
 	unsigned short type;
 	char* record;
 
-	if (*(int*) (request + 0x14) != -1) {
-		id = cm_ResolveSpecialEntityId(request, *(int*) (request + 0x14));
-		*(int*) (request + 0x14) = id;
+	if (request->f_14 != -1) {
+		id = cm_ResolveSpecialEntityId((char *) request, request->f_14);
+		request->f_14 = id;
 		if (gm_ResolveEntityById(&v13, &record, &v12, id) == 0) {
 			return 1;
 		}
@@ -33,17 +34,17 @@ int __cdecl cm_ChkClientSellObjekt(char* request)
 		} else {
 			p = (char*) v12 + 0x178;
 		}
-		obj = gm_QueryEntities(*(int*) p, 1, 0, *(unsigned short*) (request + 0x18));
+		obj = gm_QueryEntities(*(int*) p, 1, 0, request->f_18);
 		if (obj == 0) {
 			return 1;
 		}
-		if (*(int*) (obj + 0xe) < *(int*) (request + 0x1f)) {
+		if (*(int*) (obj + 0xe) < request->f_1f) {
 			return 1;
 		}
 	}
-	if (*(int*) (request + 0x10) != -1) {
-		id = cm_ResolveSpecialEntityId(request, *(int*) (request + 0x10));
-		*(int*) (request + 0x10) = id;
+	if (request->f_10 != -1) {
+		id = cm_ResolveSpecialEntityId((char *) request, request->f_10);
+		request->f_10 = id;
 		if (gm_ResolveEntityById(&v14, &record, &v12, id) == 0) {
 			return 1;
 		}
@@ -56,21 +57,21 @@ int __cdecl cm_ChkClientSellObjekt(char* request)
 		} else if (record != 0) {
 			type = *(unsigned short*) record;
 			if ((type == 0x2a || type == 0x116 || type == 0x1dd) &&
-			    gm_eval_SlotVoll(record, *(unsigned short*) (request + 0x18), *(int*) (request + 0x1f)) <
-				    *(int*) (request + 0x1f)) {
+			    gm_eval_SlotVoll(record, request->f_18, request->f_1f) <
+				    request->f_1f) {
 				return 1;
 			}
 			obj = (int) gm_ResolveParentEntity((short*)record);
 		} else {
-			if (gm_CheckInventoryCapacity(v12, *(unsigned short*) (request + 0x18), *(int*) (request + 0x1f)) <
-			    *(int*) (request + 0x1f)) {
+			if (gm_CheckInventoryCapacity(v12, request->f_18, request->f_1f) <
+			    request->f_1f) {
 				return 1;
 			}
 			obj = v12;
 		}
-		if (*(int*) (request + 0x23) != 0 && obj != 0) {
-			if (gm_QueryEntitySum(*(int*) (obj + 0x178), request[0x1e]) <
-			    *(int*) (request + 0x1f) * *(int*) (request + 0x23)) {
+		if (request->f_23 != 0 && obj != 0) {
+			if (gm_QueryEntitySum(*(int*) (obj + 0x178), request->f_1e.c) <
+			    request->f_1f * request->f_23) {
 				return 1;
 			}
 		}

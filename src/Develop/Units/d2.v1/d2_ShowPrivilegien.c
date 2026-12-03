@@ -1,4 +1,6 @@
 /* Handler control block handed to the privilege callbacks. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Query {
 	int kind;              /* 0x000 */
 	char pad4[0x10];       /* 0x004 */
@@ -54,9 +56,9 @@ void __cdecl d2_ShowPrivilegMessage(char*, int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, ...);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6811b0[];
@@ -87,7 +89,7 @@ extern char g_6811b0[];
 /* ADDRESS: GOLDDE 0x005b6280 */
 void __cdecl d2_ShowPrivilegien(void)
 {
-	char* ptr;
+	ENTITY_SLOT* ptr;
 	int changed;
 	int sel;
 	unsigned now;
@@ -96,7 +98,7 @@ void __cdecl d2_ShowPrivilegien(void)
 	int state[0x3a];
 	int keys[0x3a];
 	char* dlg;
-	char* e;
+	HE_ACTION_RECORD* e;
 	int i;
 	int count;
 	char* prev;
@@ -137,8 +139,8 @@ void __cdecl d2_ShowPrivilegien(void)
 			if (((((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f1c8) & 0x100) != 0 || ptr != 0) {
 				e = he_StartHandlungSearch(1, 0, 0x45);
 				while (e != 0) {
-					if (*(int*) (e + 0xac) == ((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4) {
-						ptr = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
+					if (e->f_ac.s32 == ((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot].f4) {
+						ptr = gm_LookupEntityRecordById(e->f_b0);
 						goto have;
 					}
 					e = he_fn_Handlung();
@@ -146,7 +148,7 @@ void __cdecl d2_ShowPrivilegien(void)
 				ptr = 0;
 			}
 		have:
-			q.p = ptr;
+			q.p = (char *) ptr;
 			if (ptr != prev || (ptr == 0 && (q.kind == 2 || sel != -1))) {
 				changed = 1;
 				mode = 2;
@@ -176,7 +178,7 @@ void __cdecl d2_ShowPrivilegien(void)
 					if (ptr != 0) {
 						d2_SetForm((int) dlg, 3);
 						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText((char*) (0x1cdc), *(unsigned short*) ptr));
+							io_AppendText((char*) (0x1cdc), ptr->entity_index.u16));
 					}
 				} else if (mode == 10) {
 					if (ptr != 0) {
@@ -184,7 +186,7 @@ void __cdecl d2_ShowPrivilegien(void)
 						io_AppendText((char*) (0x1cde));
 						d2_SetForm((int) dlg, 3);
 						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText((char*) (0x1cdb), *(unsigned short*) ptr));
+							io_AppendText((char*) (0x1cdb), ptr->entity_index.u16));
 					} else {
 						d2_SetForm((int) dlg, 1);
 						io_AppendText((char*) (0x1cdd));

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern volatile unsigned int gm_GameTicks;    /* 0x6b7fac */
 extern char* cut_BombSampleBank;           /* 0x772ec4 */
 extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
@@ -6,7 +7,7 @@ extern float g_664ed0;           /* 1/170 */
 extern float g_664ed4;           /* 170.0 */
 extern double g_6629c8;          /* 1.0 */
 
-int __cdecl gm_LookupWeaponSpec(int a1);
+WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int a1);
 int* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan,
                           int vol, int a, int b);
 int __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
@@ -28,7 +29,7 @@ double __cdecl sqrt(double x);
 /* ADDRESS: GOLDDE 0x004bc660 */
 int __cdecl cut_UpdateActiveBombs(void)
 {
-    char* r;
+    WEAPON_SPEC* r;
     int count;
     int* p;
     int* q;
@@ -42,7 +43,7 @@ int __cdecl cut_UpdateActiveBombs(void)
     unsigned char color[4];
 
     count = 0;
-    r = (char*) gm_LookupWeaponSpec(0x174);
+    r = gm_LookupWeaponSpec(0x174);
     p = (int*) 0x9ba1c0;
     do {
         if (*p != 0) {
@@ -87,9 +88,9 @@ int __cdecl cut_UpdateActiveBombs(void)
                             dist = sqrt(v[2] * v[2] + v[1] * v[1] +
                                                 v[0] * v[0]);
                             if (dist < 170.0f) {
-                                d = ((double) (cut_RandMod((unsigned char) r[6] -
-                                                                 (unsigned char) r[5]) +
-                                                     (unsigned char) r[5]) *
+                                d = ((double) (cut_RandMod((unsigned char) r->f_6.c -
+                                                                 (unsigned char) r->f_5.c) +
+                                                     (unsigned char) r->f_5.c) *
                                            (*(float*) (e + 0x1c) *
                                             0.01));
                                 t = ((double) d *

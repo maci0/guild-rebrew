@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if !defined(REBREW_GOLD)
 extern char g_699364[];
 #endif
@@ -9,10 +11,10 @@ extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 extern char cm_LastObjectId[];
 
-char* __cdecl gm_SearchTable67(int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl gm_AllocObjekt(int, int, int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_AllocObjekt(int, int, int);
 
 #if !defined(REBREW_GOLD)
 int __cdecl gv_BuryInGrave(char*);
@@ -30,9 +32,9 @@ int __cdecl rand(void);
 /* ADDRESS: GOLDDE 0x004bb040 */
 int __cdecl cm_ExUpdateWarEvent(char* input, char* response)
 {
-	char* e1;
-	char* e2;
-	char* q;
+	BUILDING_RECORD* e1;
+	BUILDING_RECORD* e2;
+	OBJECT_INSTANCE* q;
 
 	if (nt_ClientSocket != -1)
 		gm_NextEntityId = *(int*) (input + 0x10);
@@ -47,21 +49,21 @@ int __cdecl cm_ExUpdateWarEvent(char* input, char* response)
 	e2 = gm_SearchTable67(*(int*) (input + 0x14));
 	if (e2 == 0)
 		return 1;
-	for (q = gm_QueryEntities(*(int*) (e2 + 0x5d), 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
-		if (*(int*) (q + 0x2a) == *(int*) (e1 + 1))
+	for (q = gm_QueryEntities(e2->f_5d.s32, 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
+		if (*(int*) (((char *) q) + 0x2a) == e1->entity_id.s32)
 			goto found;
 	}
-	q = gm_AllocObjekt(*(int*) (e2 + 1), 0xca, 1);
+	q = gm_AllocObjekt(e2->entity_id.s32, 0xca, 1);
 	if (q == 0)
 		return 1;
-	(*(int*)cm_LastObjectId) = *(int*) (q + 2);
+	(*(int*)cm_LastObjectId) = q->entity_id.s32;
 found:
-	*(stamp14*) (q + 0x1c) = *(stamp14*) (input + 0x18);
-	*(int*) (q + 0x2a) = *(int*) (input + 0x26);
-	*(int*) (q + 0x32) = *(int*) (input + 0x2e);
-	q[0x36] = input[0x32];
-	*(unsigned char*) (q + 0x37) += input[0x33];
-	*(unsigned char*) (q + 0x37) = *(unsigned char*) (q + 0x37) > 100 ? 100 : *(unsigned char*) (q + 0x37);
+	*(stamp14*) (((char *) q) + 0x1c) = *(stamp14*) (input + 0x18);
+	*(int*) (((char *) q) + 0x2a) = *(int*) (input + 0x26);
+	*(int*) (((char *) q) + 0x32) = *(int*) (input + 0x2e);
+	q->f_36.c = input[0x32];
+	q->f_37 += input[0x33];
+	q->f_37 = q->f_37 > 100 ? 100 : q->f_37;
 	if (response != 0)
 		response[0] = 1;
 	return 0;

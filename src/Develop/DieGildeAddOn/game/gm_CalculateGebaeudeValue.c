@@ -11,7 +11,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 {
 	unsigned char* row;
 	unsigned short* words;
-	unsigned short* ent;
+	OBJECT_INSTANCE* ent;
 	unsigned short* rec;
 	unsigned char* kind;
 	int acc;
@@ -35,11 +35,11 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 			if (*kind != 2 && *kind != 6) {
 				continue;
 			}
-			ent = gm_QueryEntities(*(int*) (a0 + 0x5d), 1, 0, id);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a0 + 0x5d), 1, 0, id);
 			if (ent == 0) {
 				continue;
 			}
-			acc = (eval_ObjektPreis2Credits(ent[0], *((unsigned char*) ent + 0x12)) + acc);
+			acc = (eval_ObjektPreis2Credits(ent->type.u16, *((unsigned char*) ent + 0x12)) + acc);
 			if (i >= 0x3f) {
 				continue;
 			}
@@ -48,7 +48,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 				seen = 1;
 			}
 		} else if (ent != 0) {
-			rec = gm_QueryEntities(*(int*) ((unsigned char*) ent + 0x14), 1, 0, id);
+			rec = gm_QueryEntities(ent->children, 1, 0, id);
 			if (rec != 0) {
 				acc = (eval_ObjektPreis2Credits(rec[0], *((unsigned char*) rec + 0x12)) + acc);
 			}

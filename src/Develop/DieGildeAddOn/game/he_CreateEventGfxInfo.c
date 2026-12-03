@@ -16,6 +16,7 @@ extern char g_6a5804[];
 extern char g_6a57f8[];
 extern char g_6a57ec[];
 extern char g_6a57d8[];
+extern unsigned char g_slot_table[414720];
 
 char* __cdecl gm_SearchTable67(int id);
 unsigned short* __cdecl gm_LookupEntityRecordById(int id);
@@ -24,7 +25,7 @@ void __cdecl he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 
 #if defined(REBREW_GOLD)
 #define g_7766bb (*(unsigned char*)0x006f361b)
-#define g_7f4e68 ((int*)0x00770d48)
+#define g_7f4e68 ((int*) (g_slot_table + 0x1c8))
 #define g_6a585c ((char*)0x0062680c)
 #define g_6a584c ((char*)0x006267fc)
 #define g_6a5834 ((char*)0x006267e4)

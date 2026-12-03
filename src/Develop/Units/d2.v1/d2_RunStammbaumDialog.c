@@ -18,6 +18,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* d2_FileObjTable;			/* 0x00772500 */
 extern int d2_CurrentWindowId;			/* 0x00772514 */
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -108,7 +109,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 	int rows2;
 	int nc;
 	int w;
-	int ent;
+	ENTITY_SLOT* ent;
 	int h;
 	int n3;
 	int nb;
@@ -119,7 +120,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 		return;
 	}
 	d2_DispatchTutorialInput(6, 0, 0, 0);
-	ent = gm_LookupEntityRecordById(a0);
+	ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(a0);
 	if (!ent) {
 		return;
 	}
@@ -149,35 +150,35 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 			nb = 0;
 			flag = 0;
 			{
-				char* er;
-				char* rec;
+				ENTITY_SLOT* er;
+				ENTITY_SLOT* rec;
 				int slot;
 				int id;
 				int k;
 				char* p;
 
 				slot = 0;
-				er = (char*) ent;
-				tabB[2].id = *(short*) er;
-				rec = (char*) gm_LookupEntityRecordById(
-				    *(int*) (er + 0x5c));
+				er = ent;
+				tabB[2].id = er->entity_index.s16;
+				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(
+				    er->f_5c);
 				if (rec) {
-					if (!(*(int*) (er + 0x1c8) & 0x40000) &&
-					    !(*(int*) (rec + 0x1c8) & 0x40000)) {
+					if (!(er->f_1c8.s32 & 0x40000) &&
+					    !(rec->f_1c8.s32 & 0x40000)) {
 						flag = 1;
-						tabB[3].id = *(short*) rec;
+						tabB[3].id = rec->entity_index.s16;
 					}
 				}
-				rec = (char*) gm_LookupEntityRecordById(
-				    *(int*) (er + 0x64));
+				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(
+				    er->f_64);
 				if (rec) {
-					tabA[1].id = *(short*) rec;
+					tabA[1].id = rec->entity_index.s16;
 				}
-				rec = (char*) gm_LookupEntityRecordById(
-				    *(int*) (er + 0x60));
+				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(
+				    er->f_60);
 				if (rec) {
-					tabA[0].id = *(short*) rec;
-					p = rec + 0x68;
+					tabA[0].id = rec->entity_index.s16;
+					p = ((char *) rec) + 0x68;
 					k = 3;
 					for (;;) {
 						if (slot >= 6) {
@@ -185,10 +186,10 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						}
 						id = *(int*) p;
 						if (id != -1) {
-							if (id != *(int*) (er + 4)) {
-								rec = (char*) gm_LookupEntityRecordById(id);
+							if (id != er->entity_id.s32) {
+								rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 								if (rec) {
-									tabB[slot].id = *(short*) rec;
+									tabB[slot].id = rec->entity_index.s16;
 									nb++;
 									slot++;
 									if (slot == 2) {
@@ -209,12 +210,12 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					if (nc >= 5) {
 						break;
 					}
-					id = *(int*) (er + 0x68 + (k - 3) * 4);
+					id = *(int*) (((char *) er) + 0x68 + (k - 3) * 4);
 					if (id != -1) {
-						rec = (char*) gm_LookupEntityRecordById(id);
+						rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 						if (rec) {
-							if (*(unsigned char*) (rec + 2) < 0xa) {
-								*(short*) p = *(short*) rec;
+							if (rec->entity_state.u8 < 0xa) {
+								*(short*) p = rec->entity_index.s16;
 								nc++;
 								p += 0x10;
 							}
@@ -559,10 +560,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 						t0 = *(unsigned short*) (p + 0xa);
 						d2_ShowCenteredText(buf + 0x100, nb, t0 + rows2 + 3,
 						    0x50, 0x56);
-						if (*(short*) p == *(short*) ent) {
+						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa,
 							    t0 - 0xa,
-							    *(int*) (ent + 0x54),
+							    ent->f_54,
 							    d2_CurrentWindowId);
 						}
 						p += 0x10;
@@ -580,10 +581,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 						t0 = *(unsigned short*) (p + 0xa);
 						d2_ShowCenteredText(buf, nb, t0 + rows2 + 3,
 						    0x50, 0x56);
-						if (*(short*) p == *(short*) ent) {
+						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa,
 							    t0 - 0xa,
-							    *(int*) (ent + 0x54),
+							    ent->f_54,
 							    d2_CurrentWindowId);
 						}
 						p += 0x10;
@@ -605,10 +606,10 @@ id]) + 0x18c), d2_CurrentWindowId);
 						t0 = *(unsigned short*) (p + 0xa);
 						d2_ShowCenteredText(buf + 0x200, nb, t0 + rows2 + 3,
 						    0x50, 0x56);
-						if (*(short*) p == *(short*) ent) {
+						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa,
 							    t0 - 0xa,
-							    *(int*) (ent + 0x54),
+							    ent->f_54,
 							    d2_CurrentWindowId);
 						}
 						p += 0x10;

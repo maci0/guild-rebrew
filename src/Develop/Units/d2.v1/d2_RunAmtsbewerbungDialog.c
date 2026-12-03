@@ -34,6 +34,7 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_CurrentElementId;
 extern char g_6aae98[];
+extern unsigned char g_slot_table[414720];
 
 int __cdecl amt_FindOfficeSlotByType(int, void*);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -63,7 +64,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 int __cdecl amt_SubmitOfficeApplication(char*, int);
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define amt_ApplyForOffice amt_SubmitOfficeApplication
-#define AMT_ENTITIES ((ENTITY_RECORD*)0x770b80)
+#define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define AMT_FORM ((char*)0x62bd58)
 #define AMT_BUTTON1 (*(int*)0x14409e0)
 #define AMT_BUTTON2 (*(int*)0x14409e4)

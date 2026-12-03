@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 struct ALLOC_CHAR_RECORD {
 	char pad0[2];
 	char kind;
@@ -17,9 +19,9 @@ extern int(__stdcall* imp_timeGetTime)(void);
 
 void __cdecl srv_SeedRandom(int);
 int __cdecl cm_ResolveSpecialEntityId(unsigned char*, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned short __cdecl gm_AllocClientSpieler(int, int, int, int, int, int, int, int);
-char* __cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 void __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
 char* __cdecl gm_AllocObjekt(int, int, int);
 void __cdecl ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
@@ -30,8 +32,8 @@ void __cdecl ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
 /* ADDRESS: GOLDDE 0x004b9d70 */
 int __cdecl cm_ExAllocCharacter(unsigned char* request, char* response)
 {
-	char* e;
-	char* r;
+	BUILDING_RECORD* e;
+	OBJECT_INSTANCE* r;
 	int id;
 
 	if (nt_ClientSocket != -1)
@@ -56,9 +58,9 @@ int __cdecl cm_ExAllocCharacter(unsigned char* request, char* response)
 	if (id == 0xffff)
 		return 1;
 	if (*(int*) (request + 0x1b) != -1 && (r = gm_FindRecordById(*(int*) (request + 0x1b))) != 0)
-		init_SpawnBuildingCharacter((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), *(int*) (e + 1), *(int*) (r + 2), 0, 0);
+		init_SpawnBuildingCharacter((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), e->entity_id.s32, r->entity_id.s32, 0, 0);
 	else
-		init_SpawnBuildingCharacter((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), *(int*) (e + 1), -1, 0, 0);
+		init_SpawnBuildingCharacter((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_id), e->entity_id.s32, -1, 0, 0);
 	(*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].ptr_16c) = 0;
 	(*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].entity_type) = 0xd;
 	if (request[0x21] != 0) {

@@ -1,6 +1,7 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int d2_DialogCloseRequested;
 extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
@@ -42,7 +43,7 @@ void __cdecl d2_ShowKircheTop5(void);
 void __cdecl d2_RunAblassDialog(char* churchBuilding)
 {
 	char text[0x200];
-	char* rec;
+	ENTITY_SLOT* rec;
 	int count;
 	int kind;
 	int cost;
@@ -91,24 +92,24 @@ void __cdecl d2_RunAblassDialog(char* churchBuilding)
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1 && d2_CurrentElementId == item
 			&& gm_CheckEntityStock((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], cost, gm_ActiveTownIndex) != 0) {
-			rec = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
-			cm_BeginPacketFieldDelta(rec, *(int*) (rec + 4));
+			rec = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot];
+			cm_BeginPacketFieldDelta((char *) rec, rec->entity_id.s32);
 			cm_AppendPacketFieldValue(4, 1, 0x1ac, &cost);
 			cm_RequestChangeAttribute();
-			gs_ClearTargetStraftaten(*(int*) (rec + 4), count);
+			gs_ClearTargetStraftaten(rec->entity_id.s32, count);
 			if (*(unsigned short*) (churchBuilding + 0x27) != 0xffff
 				&& *(unsigned short*) (churchBuilding + 0x27) != gm_LocalPlayerSlot) {
 				val = (cost / log10(cost));
-				cm_RequestMoveCredits(-1, *(int*) (rec + 4), gm_ActiveTownIndex, cost);
+				cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
 				sel = cm_RequestMoveCredits(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(churchBuilding + 0x27)] + 4),
 					-1, gm_ActiveTownIndex, val);
-				he_NotifyAblassPurchase(rec, (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(churchBuilding + 0x27)], churchBuilding, val, cost);
+				he_NotifyAblassPurchase((char *) rec, (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(churchBuilding + 0x27)], churchBuilding, val, cost);
 			} else {
-				sel = cm_RequestMoveCredits(-1, *(int*) (rec + 4), gm_ActiveTownIndex, cost);
+				sel = cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
 			}
 			while (sel != -1 && cm_GetCommandStatus(sel) == 0)
 				cm_StepCommandQueue();
-			io_FormatTextBuffer(text, 0x1964, *(int*) (rec + 0x1ac), gm_GetKircheRank(gm_LocalPlayerSlot, 0));
+			io_FormatTextBuffer(text, 0x1964, rec->f_1ac, gm_GetKircheRank(gm_LocalPlayerSlot, 0));
 			d2_ShowModalMessageBox(text, 0x100);
 			changed = 1;
 			d2_DialogCloseRequested = 1;

@@ -1995,6 +1995,8 @@ def plan_edits_for_single_ast(
                 proto_ok = True
                 for pr in protos:
                     pr_params = [c for c in pr.get("inner", []) or [] if c.get("kind") == "ParmVarDecl"]
+                    if not pr_params and "()" in node_qual_type(pr):
+                        continue  # K&R empty-paren forward decl is compatible with any param types
                     if pidx >= len(pr_params) or node_byte_span(pr_params[pidx]) is None:
                         proto_ok = False
                         break
@@ -2047,6 +2049,8 @@ def plan_edits_for_single_ast(
                 pidx = param_index_by_id[vid]
                 for pr in local_protos.get(fn_name, []):
                     pr_params = [c for c in pr.get("inner", []) or [] if c.get("kind") == "ParmVarDecl"]
+                    if not pr_params and "()" in node_qual_type(pr):
+                        continue
                     pspan = node_byte_span(pr_params[pidx])
                     assert pspan is not None
                     pr_name = str(pr_params[pidx].get("name") or "")
@@ -2224,8 +2228,17 @@ def plan_edits_for_single_ast(
                             casts_removed += deref_inner_casts
                             derefs_rewritten += 1
                         continue
-                    # Local struct deref at offset 0 `*(Snap*) v` stays valid on ENTITY_SLOT*!
+                    # Local struct deref at offset 0 `*(Snap*) v` stays valid on STRUCT*!
                     if deref_offset == 0 and deref_inner_casts >= 1:
+                        continue
+                    # Explicit inner cast `*(T*)((char*) v + K)` stays valid on STRUCT*!
+                    if deref_inner_casts >= 2:
+                        continue
+                    # Unmapped or conflicted offset deref (e.g. local struct pointer `*(Vert**)(v + K)`
+                    # or overlapping byte view `v[K]`): fall back to `((orig_t) v)` at this site only.
+                    if pk in ("BinaryOperator", "ArraySubscriptExpr", "UnaryOperator"):
+                        edits.append(ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1")))
+                        casts_added += 1
                         continue
                     aborted = True
                     break
@@ -2659,24 +2672,40 @@ def rewrite_one_file(
     rel = str(path.relative_to(root))
     orig_bytes = path.read_bytes()
     abs_str = str(path)
-    targets = list(needed_target_configs(orig_bytes))
+    raw_targets = list(needed_target_configs(orig_bytes))
     has_target_restricted = any(layouts[rid].spec.targets for rid in layouts)
-    if has_target_restricted and bound_targets:
-        for bt in sorted(bound_targets):
-            if bt in TARGET_DEFINES and bt not in targets:
-                targets.append(bt)
+    if bound_targets:
+        bound_valid = [
+            t
+            for t in ("GOLDTL", "GOLD", "GOLDDE", "SERVER", "SERVERDE")
+            if t in bound_targets and t in TARGET_DEFINES
+        ]
+        if bound_valid:
+            targets = [t for t in raw_targets if t in bound_targets]
+            if has_target_restricted:
+                for bt in bound_valid:
+                    if bt not in targets:
+                        targets.append(bt)
+            if not targets:
+                targets = [bound_valid[0]]
+        else:
+            targets = raw_targets
+    else:
+        targets = raw_targets
 
     # Parse all relevant target configs for this file
     asts_per_target: list[tuple[str, dict[str, Any]]] = []
     all_decl_spans_per_target: list[set[tuple[int, int]]] = []
     casts_before = 0
+    have_casts_before = False
 
     for tname in targets:
         ast = parse_clang_ast(path, root, defines=TARGET_DEFINES[tname])
         if ast is None:
             return FileRewriteResult(path, rel, False, orig_bytes, orig_bytes, 0, 0, 0, 0, 0, 0)
-        if tname == "GOLDTL":
+        if tname == "GOLDTL" or not have_casts_before:
             casts_before = count_casts_in_ast(ast, abs_str)
+            have_casts_before = True
         asts_per_target.append((tname, ast))
 
         seen_decls: set[tuple[int, int]] = set()

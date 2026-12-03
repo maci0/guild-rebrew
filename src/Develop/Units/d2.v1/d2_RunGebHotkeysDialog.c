@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct DialogItem {
 	char pad0[0x18];
 	int f18;
@@ -88,7 +89,7 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 	int y;
 	int i;
 	int slot;
-	unsigned char* ent;
+	BUILDING_RECORD* ent;
 	unsigned short* res;
 	int* row;
 	int b1;
@@ -142,8 +143,8 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 				if (row[0] != -1)
 					res = gm_FindRecordById(row[0]);
 				if (ent != 0) {
-					d2_AddElementToWindow(0x60, y - 9, *ent + 0x427, *&d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, ADDR_6A9B48, *(unsigned short*) &ent[0x27], ent);
+					d2_AddElementToWindow(0x60, y - 9, ent->type.u8 + 0x427, *&d2_CurrentWindowId);
+					io_FormatTextBuffer(buf, ADDR_6A9B48, ent->slot_index.u16, ent);
 					v3 = d2_ShowTxt(0x9c, y, buf, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[v3].width = 0x80;
 					D2_CTRL_ARR[v3].font = 0x54;

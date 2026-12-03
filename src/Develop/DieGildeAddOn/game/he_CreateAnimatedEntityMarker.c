@@ -42,7 +42,6 @@ int __cdecl d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME5465
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/he_tables.h"
-#define d3_ZeroVec4 ((float*)0x5ebba4)
 #define d3_CreateSceneModelObject ((char* (__cdecl*)(int,float*,float*,char*))0x446e10)
 #define d3_SetObjectColorRgb ((void (__cdecl*)(char*,unsigned char,unsigned char,unsigned char))0x413550)
 #define d3_CreateObjectAnimation ((int (__cdecl*)(char*,FLAGS546590,int,FRAME546590*))0x433d70)

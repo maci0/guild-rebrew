@@ -1,5 +1,6 @@
 /* Gold and GoldTL bodies differ; each edition compiles its own. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern double dbl_0_01;
 extern float flt_0_01;
 extern double g_6629c8;
@@ -53,7 +54,7 @@ typedef struct Span14 {
 /* ADDRESS: GOLD 0x00554f00 */
 void __cdecl he_AllocTransport(char* action)
 {
-	char* query;
+	OBJECT_INSTANCE* query;
 	BUILDING_RECORD* second;
 	BUILDING_RECORD* best;
 	BUILDING_RECORD* p;
@@ -101,7 +102,7 @@ void __cdecl he_AllocTransport(char* action)
 
 	idx = second->type.u8;
 	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[idx].category == 10 && query != 0 &&
-	    (*(unsigned char*) (query + 0x20) & 1) != 0) {
+	    (query->f_20.u8 & 1) != 0) {
 		best = second;
 		fbest = 1e8f;
 		d3_TransformPoint((char*) first->f_61.s32,
@@ -176,15 +177,15 @@ void __cdecl he_AllocTransport(char* action)
 	gm_AddTime((int*) (action + 0x52), 0, 0, 1);
 
 	if (query != 0) {
-		rec = gm_SearchTable67(*(int*) (query + 0x1c));
-		idx = *(unsigned char*) (query + 0x12);
-		node = *(char**) (query + 0x3b);
+		rec = gm_SearchTable67(query->f_1c.s32);
+		idx = query->f_12.u8;
+		node = query->f_3b;
 		f = ((float) idx * 0.01f * 0.5 +
 		             0.9);
 		*(float*) (node + 0x1a0) = f;
-		if (*(short*) query == 0x136) {
+		if (query->type.s16 == 0x136) {
 			*(float*) (node + 0x1a0) = (f - 0.4);
-		} else if (*(short*) query == 0x135) {
+		} else if (query->type.s16 == 0x135) {
 			*(float*) (node + 0x1a0) = (f + 0.3);
 		}
 		if (rec != 0) {
@@ -194,15 +195,15 @@ void __cdecl he_AllocTransport(char* action)
 			*(float*) (node + 0x1a0) = f;
 			*(float*) (action + 0xc0) = f;
 		}
-		*(unsigned char*) (query + 0x13) = *(unsigned char*) (query + 0x13) | 0x40;
+		query->f_13.u8 = query->f_13.u8 | 0x40;
 		if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
-			cm_RequestChangeBits(*(int*) (query + 2), 0x13, 1, 0x40, 0);
+			cm_RequestChangeBits(query->entity_id.s32, 0x13, 1, 0x40, 0);
 		}
-		*(int*) (query + 0x24) = (int) action;
-		*(int*) (action + 0x10) = *(int*) (query + 2);
+		*(int*) (((char *) query) + 0x24) = (int) action;
+		*(int*) (action + 0x10) = query->entity_id.s32;
 
-		if ((*(unsigned char*) (query + 0x20) & 1) != 0) {
-			gm_CalcEntityInventoryStats(query, &stats);
+		if ((query->f_20.u8 & 1) != 0) {
+			gm_CalcEntityInventoryStats((char *) query, &stats);
 			if (stats.total > 0) {
 				*(int*) (action + 0xcc) = stats.total / 16000 + gm_RandomMod(2);
 			} else {
@@ -211,15 +212,15 @@ void __cdecl he_AllocTransport(char* action)
 			*(int*) (action + 0xcc) = *(int*) (action + 0xcc) > 2 ? 2 : *(int*) (action + 0xcc);
 			if (*(int*) (action + 0xcc) != 0) {
 				sprintf(nbuf, "he_AllocTransport(): master choose eskorte type %i", *(int*) (action + 0xcc));
-				query[0x28] = action[0xcc];
-				v = gm_CalcEscortCost(stats.total, query[0x28]);
+				query->f_25.c[3] = action[0xcc];
+				v = gm_CalcEscortCost(stats.total, query->f_25.c[3]);
 				if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
 					cm_RequestTransferCurrencyNoKill(-1, *(int*) ((g_770b80 + 4) +
 					              *(unsigned short*) (action + 8) * 0x21c),
 					             gm_ActiveTownIndex, v);
 				}
 			} else {
-				query[0x28] = 0;
+				query->f_25.c[3] = 0;
 			}
 		}
 
@@ -276,7 +277,7 @@ typedef struct Span14 {
 /* ADDRESS: GOLDDE 0x005432e0 */
 void __cdecl he_AllocTransport(char* action)
 {
-	char* query;
+	OBJECT_INSTANCE* query;
 	BUILDING_RECORD* second;
 	BUILDING_RECORD* best;
 	BUILDING_RECORD* p;
@@ -321,7 +322,7 @@ void __cdecl he_AllocTransport(char* action)
 
 	idx = second->type.u8;
 	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[idx].category == 10 && query != 0 &&
-	    (*(unsigned char*) (query + 0x20) & 1) != 0) {
+	    (query->f_20.u8 & 1) != 0) {
 		best = second;
 		fbest = 1e8f;
 		d3_TransformPoint((char*) first->f_61.s32,
@@ -398,16 +399,16 @@ void __cdecl he_AllocTransport(char* action)
 	if (query == 0) {
 		goto done;
 	}
-	rec = gm_SearchTable67(*(int*) (query + 0x1c));
-	idx = *(unsigned char*) (query + 0x12);
-	node = *(char**) (query + 0x3b);
+	rec = gm_SearchTable67(query->f_1c.s32);
+	idx = query->f_12.u8;
+	node = query->f_3b;
 	base_speed = (double) idx * flt_0_01 * *(double*) 0x662908 +
 	             *(double*) 0x664128;
 	f = base_speed;
 	*(float*) (node + 0x1a0) = f;
-	if (*(short*) query == 0x136) {
+	if (query->type.s16 == 0x136) {
 		*(float*) (node + 0x1a0) = (base_speed - *(double*) 0x662b20);
-	} else if (*(short*) query == 0x135) {
+	} else if (query->type.s16 == 0x135) {
 		*(float*) (node + 0x1a0) = (base_speed + *(double*) 0x664e60);
 	}
 	if (rec != 0) {
@@ -417,15 +418,15 @@ void __cdecl he_AllocTransport(char* action)
 		*(float*) (node + 0x1a0) = f;
 		*(float*) (action + 0xc0) = f;
 	}
-	*(unsigned char*) (query + 0x13) = *(unsigned char*) (query + 0x13) | 0x40;
+	query->f_13.u8 = query->f_13.u8 | 0x40;
 	if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
-		cm_RequestChangeBits(*(int*) (query + 2), 0x13, 1, 0x40, 0);
+		cm_RequestChangeBits(query->entity_id.s32, 0x13, 1, 0x40, 0);
 	}
-	*(int*) (query + 0x24) = (int) action;
-	*(int*) (action + 0x10) = *(int*) (query + 2);
+	*(int*) (((char *) query) + 0x24) = (int) action;
+	*(int*) (action + 0x10) = query->entity_id.s32;
 
-	if ((*(unsigned char*) (query + 0x20) & 1) != 0) {
-		gm_CalcEntityInventoryStats(query, &stats);
+	if ((query->f_20.u8 & 1) != 0) {
+		gm_CalcEntityInventoryStats((char *) query, &stats);
 		if (stats.total > 0) {
 			*(int*) (action + 0xcc) = stats.total / 16000 + gm_RandomMod(2);
 		} else {
@@ -436,8 +437,8 @@ void __cdecl he_AllocTransport(char* action)
 		}
 		if (*(int*) (action + 0xcc) != 0) {
 			sprintf(nbuf, (char*) 0x6a62a8, *(int*) (action + 0xcc));
-			query[0x28] = action[0xcc];
-			v = gm_CalcEscortCost(stats.total, query[0x28]);
+			query->f_25.c[3] = action[0xcc];
+			v = gm_CalcEscortCost(stats.total, query->f_25.c[3]);
 			if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
 				cm_RequestTransferCurrencyNoKill(-1, *(int*) (gm_EntityIdField +
 				              *(unsigned short*) (action + 8) * 0x21c),
@@ -447,7 +448,7 @@ void __cdecl he_AllocTransport(char* action)
 				return;
 			}
 		} else {
-			query[0x28] = 0;
+			query->f_25.c[3] = 0;
 		}
 	}
 

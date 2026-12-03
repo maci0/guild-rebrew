@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* d3_ActiveCamera;
 extern char* g_7f3b24;
 extern char* g_7f3ee0;
@@ -29,7 +30,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 	char* list;
 	unsigned char* entry;
 	unsigned char* proto;
-	char* slot;
+	OBJECT_INSTANCE* slot;
 	unsigned short* item;
 	char* table;
 	unsigned int id;
@@ -57,7 +58,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 		slot = gm_QueryEntities((int) list, 1, 0, id);
 		if (slot == 0)
 			goto label_59eb;
-		*(unsigned int*) (slot + 0x18) = 0;
+		slot->f_18.u32 = 0;
 		table = *(char**) (record + 0x1fc);
 		if (table != 0) {
 			id2 = *(unsigned int*) (table + 0x48) & 0xffffff;
@@ -68,17 +69,17 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 				other = gm_QueryEntities((int) list, 1, 0, id2);
 				if (other != 0) {
 					d3_SetSubtreeVisible(record, 1);
-					*(char**) (record + 0x204) = slot;
+					*(char**) (record + 0x204) = (char *) slot;
 					*(unsigned int*) (record + 0x224) = 0;
-					*(char**) (slot + 0x18) = record;
-					if (gm_IsRawItem(*(unsigned short*) slot) != 0) {
+					slot->f_18.p = record;
+					if (gm_IsRawItem(slot->type.u16) != 0) {
 						item = gm_QueryEntities((int) list, 1, 4, *entry);
 						while (item != 0) {
 							unsigned short itemId;
 							unsigned short slotId;
 
 							itemId = *item;
-							slotId = *(unsigned short*) slot;
+							slotId = slot->type.u16;
 							if (itemId != slotId) {
 								BUILDING_PROTOTYPE* row;
 								int best;
@@ -103,7 +104,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 						}
 					}
 					proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*other];
-					if (gm_IsRawItem(*(unsigned short*) slot) != 0) {
+					if (gm_IsRawItem(slot->type.u16) != 0) {
 						item = gm_QueryEntities((int) list, 1, 4, *proto);
 						while (item != 0) {
 							if (*item > *other)
@@ -117,13 +118,13 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 				}
 			} else {
 				d3_SetSubtreeVisible(record, 1);
-				*(char**) (record + 0x204) = slot;
+				*(char**) (record + 0x204) = (char *) slot;
 				*(unsigned int*) (record + 0x224) = 0;
-				*(char**) (slot + 0x18) = record;
-				if (gm_IsRawItem(*(unsigned short*) slot) != 0) {
+				slot->f_18.p = record;
+				if (gm_IsRawItem(slot->type.u16) != 0) {
 					item = gm_QueryEntities((int) list, 1, 4, *entry);
 					while (item != 0) {
-						if (*item > *(unsigned short*) slot)
+						if (*item > slot->type.u16)
 							d3_SetSubtreeVisible(record, 0);
 						item = gm_NextEntityQueryMatch();
 					}
@@ -132,14 +133,14 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 		} else {
 			proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
 			d3_SetSubtreeVisible(record, 1);
-			*(char**) (record + 0x204) = slot;
+			*(char**) (record + 0x204) = (char *) slot;
 			if (*proto != 0x1d)
 				*(unsigned int*) (record + 0x224) = 0;
-			*(char**) (slot + 0x18) = record;
-			if (gm_IsRawItem(*(unsigned short*) slot) != 0) {
+			slot->f_18.p = record;
+			if (gm_IsRawItem(slot->type.u16) != 0) {
 				item = gm_QueryEntities((int) list, 1, 4, *proto);
 				while (item != 0) {
-					if (*item > *(unsigned short*) slot)
+					if (*item > slot->type.u16)
 						d3_SetSubtreeVisible(record, 0);
 					item = gm_NextEntityQueryMatch();
 				}
@@ -151,17 +152,17 @@ label_59eb:
 			slot = gm_QueryEntities((int) *(void**) (g_7f3ee0 + 0x5d), 2, 6, 0, id);
 			if (slot != 0) {
 				d3_SetSubtreeVisible(record, 1);
-				*(char**) (record + 0x204) = slot;
+				*(char**) (record + 0x204) = (char *) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
 					if (gm_GetEntityUiFlags(gm_LocalPlayerSlot, g_7f3ee0, slot, 0) & 0x4000) {
 						*(unsigned int*) (record + 0x224) = 1;
-						*(char**) (slot + 0x18) = record;
+						slot->f_18.p = record;
 						goto label_5aab;
 					}
 				} else {
 					*(unsigned int*) (record + 0x224) = 0;
 				}
-				*(char**) (slot + 0x18) = record;
+				slot->f_18.p = record;
 				goto label_5aab;
 			}
 		}
@@ -172,7 +173,7 @@ label_5a7a:
 				d3_SetSubtreeVisible(record, 0);
 		}
 label_5aab:
-		if (slot != 0 && (*(unsigned char*) (slot + 0x13) & 0xa0) != 0) {
+		if (slot != 0 && (slot->f_13.u8 & 0xa0) != 0) {
 			if (*(int*) (record + 0x1ec) != 0) {
 				float value;
 				int scaled;
@@ -186,7 +187,7 @@ label_5aab:
 							(int) buf[2], (int) value, scaled, record);
 				}
 			}
-			*(unsigned char*) (slot + 0x13) &= 0x5f;
+			slot->f_13.u8 &= 0x5f;
 		}
 	}
 	if (strncmp(record, "no_", 3) == 0) {

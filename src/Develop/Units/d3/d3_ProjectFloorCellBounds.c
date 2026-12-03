@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
 extern float g_1042150;
 extern float g_1042154;
 extern float g_1042158;
@@ -38,7 +39,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00440260 */
 /* ADDRESS: GOLDDE 0x00438c20 */
-unsigned int __cdecl d3_ProjectFloorCellBounds(int floor, int cell, int gridX, int gridY)
+unsigned int __cdecl d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, int cell, int gridX, int gridY)
 {
     PROJECTED_VECTOR q;
     PROJECTED_VECTOR t;
@@ -48,16 +49,16 @@ unsigned int __cdecl d3_ProjectFloorCellBounds(int floor, int cell, int gridX, i
     float y1;
     float z;
 
-    x0 = (*(int*) (floor + 4) * gridX);
-    x1 = ((gridX + 1) * *(int*) (floor + 4));
-    y0 = (*(int*) (floor + 4) * gridY);
-    y1 = ((gridY + 1) * *(int*) (floor + 4));
+    x0 = (floor->f_4 * gridX);
+    x1 = ((gridX + 1) * floor->f_4);
+    y0 = (floor->f_4 * gridY);
+    y1 = ((gridY + 1) * floor->f_4);
     z = *(unsigned char*) (cell + 0x1ec);
     PROJECT_CORNER(g_6b8080[0], x0, y0);
     PROJECT_CORNER(g_6b8080[1], x1, y0);
     PROJECT_CORNER(g_6b8080[2], x1, y1);
     PROJECT_CORNER(g_6b8080[3], x0, y1);
-    z = *(unsigned char*) (floor + 0x28d + (gridX + gridY * 8) * 500);
+    z = *(unsigned char*) (((int) floor) + 0x28d + (gridX + gridY * 8) * 500);
     PROJECT_CORNER(g_6b8080[4], x0, y0);
     PROJECT_CORNER(g_6b8080[5], x1, y0);
     PROJECT_CORNER(g_6b8080[6], x1, y1);

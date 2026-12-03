@@ -1,7 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
-void* __cdecl gm_FindRecordById(int);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 void __cdecl rt_FreeRoutePoints(void*);
 void* __cdecl rt_CloneRoutePoints(void*);
 
@@ -10,7 +11,7 @@ void* __cdecl rt_CloneRoutePoints(void*);
 int __cdecl cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* unused)
 {
 	char buf[0x240];
-	void* p;
+	OBJECT_INSTANCE* p;
 	char* prev = 0;
 	char* node;
 	int n;
@@ -24,9 +25,9 @@ int __cdecl cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned
 	p = gm_FindRecordById(*(int*) (command + 0x10));
 	if (p == 0)
 		return -1;
-	if (*(int*) ((char*) p + 0x29) != 0) {
-		rt_FreeRoutePoints(*(void**) ((char*) p + 0x29));
-		*(int*) ((char*) p + 0x29) = 0;
+	if (p->f_29.s32 != 0) {
+		rt_FreeRoutePoints(p->f_29.vp);
+		p->f_29.s32 = 0;
 	}
 	n = *(int*) (command + 0x14);
 	memcpy(buf, cm_IncomingPacketData, n * 64);
@@ -39,7 +40,7 @@ int __cdecl cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned
 		node += 0x40;
 	}
 	*(int*) (buf + i * 0x40 - 4) = 0;
-	*(void**) ((char*) p + 0x29) = rt_CloneRoutePoints(buf);
+	p->f_29.vp = rt_CloneRoutePoints(buf);
 	if (response != 0)
 		response[0] = 1;
 	return 0;

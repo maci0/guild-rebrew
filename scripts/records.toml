@@ -26,6 +26,29 @@ default_records = [
     "plant_record",
     "evt_script",
     "entity_table_entry",
+    "d2_control",
+    "d2_win",
+    "d2_shape_entry",
+    "d2_file_obj",
+    "d2_cannon_state",
+    "d3_object_tl",
+    "d3_object_gold",
+    "d3_projectile_entry",
+    "d3_particle_emitter",
+    "video_list_node",
+    "d3_floor_tl",
+    "d3_floor_gold",
+    "d3_floor_chunk_gold",
+    "d3_floor_cell",
+    "d3_floor_spec",
+    "d3_mesh",
+    "d3_anim",
+    "d3_anim_frame",
+    "d3_universe_gold",
+    "d2_shape_bank",
+    "cm_sell_objekt_cmd",
+    "cm_employ_worker_cmd",
+    "cm_alloc_spieler_cmd",
 ]
 
 [records.entity_slot]
@@ -348,8 +371,10 @@ seed_params = [
     "ai_PlanHauchDesVerfalls:1",
     "cm_RequestAllocWarEvent:0",
     "d2_ChooseRoutingGood:0",
+    "d2_RunBuildingUpgradeDialog:0",
     "d2_RunGebaeudeOptionenDialog:0",
     "d2_RunKanoneUI:0",
+    "d2_ShowLagerOptions:0",
     "d2_ShowMoneyExchangeDialog:0",
     "d2_ShowRoutingChooseGoodDialog:0",
     "gm_AllocBuildingDefaults:0",
@@ -458,6 +483,7 @@ seed_params = [
 ]
 skip_files = [
     "src/Develop/DieGildeAddOn/game/spiel.c",
+    "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
     "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
 ]
 
@@ -682,23 +708,6 @@ seed_params = [
 
 [records.d2_shape_entry.field_records]
 
-[records.d2_shape_list_entry]
-struct_name = "D2_SHAPE_LIST_ENTRY"
-header = "src/Develop/Units/d2.v1/d2_shape_list_entry.h"
-include = "Develop/Units/d2.v1/d2_shape_list_entry.h"
-stride = 0x12
-tables = []
-table_addrs = []
-table_struct_types = []
-producer_functions = [
-    "d2_GetShapeListEntry",
-]
-seed_params = [
-    "d2_BlitRgb24ShapeToSurface:2",
-]
-
-[records.d2_shape_list_entry.field_records]
-
 [records.d2_file_obj]
 struct_name = "D2_FILE_OBJ"
 header = "src/Develop/Units/d2.v1/d2_file_obj.h"
@@ -739,20 +748,6 @@ seed_params = [
 
 [records.d2_cannon_state.field_records]
 
-[records.d2_journal_book]
-struct_name = "D2_JOURNAL_BOOK"
-header = "src/Develop/Units/m_alloc/d2_journal_book.h"
-include = "Develop/Units/m_alloc/d2_journal_book.h"
-stride = 0x274
-tables = []
-table_addrs = []
-table_struct_types = []
-producer_functions = [
-    "d2_OpenJournalBook",
-]
-
-[records.d2_journal_book.field_records]
-
 [records.d3_object_tl]
 struct_name = "D3_OBJECT_VIEW_TL"
 header = "src/Develop/Units/d3/d3_object_view_tl.h"
@@ -774,9 +769,29 @@ producer_functions = [
     "d3_GetSceneEntry",
 ]
 seed_params = [
+    "d3_AccumulateAnimDelta:0",
+    "d3_AddObjectDrawData:0",
+    "d3_BuildViewMatrix:0",
+    "d3_CalculateObjectMemorySize:0",
+    "d3_CleanupObjectResources:0",
     "d3_ClearSlotAnimation:0",
+    "d3_DisposeObject:0",
+    "d3_InitBuildingSceneAnimRates:0",
+    "d3_InitSceneObject:0",
     "d3_ReadObjectEvents:1",
+    "d3_SaveObjectKeyframe:0",
+    "d3_SelectObjectLod:0",
     "d3_SetObjectEvent:0",
+    "d3_SetupD3DLight:1",
+    "d3_StepObjectBasisTransform:0",
+    "d3_TransformPoint:0",
+    "d3_TransformToObjectSpace:0",
+    "d3_TransformWorldPointToRef:1",
+    "d3_UpdateBuildingSlotVisibility:0",
+    "d3_UpdateObjectLighting:0",
+    "d3_UpdateObjectLodAndLighting:0",
+    "d3_UpdateObjectLodMesh:0",
+    "d3_UpdateSceneObjectLodAndBounds:0",
     "d3_VisitObjectAttachments:0",
 ]
 
@@ -808,9 +823,20 @@ producer_functions = [
     "d3_CreateSceneModelObject",
 ]
 seed_params = [
+    "d3_AccumulateAnimDelta:0",
+    "d3_AddObjectDrawData:0",
+    "d3_BuildViewMatrix:0",
+    "d3_CleanupObjectResources:0",
     "d3_ClearSlotAnimation:0",
+    "d3_ComposeNodeMatrix:0",
+    "d3_DisposeObject:0",
+    "d3_InitSceneObject:0",
     "d3_ReadObjectEvents:1",
+    "d3_ResetObjectAnimationContext:1",
+    "d3_SelectObjectLod:0",
     "d3_SetObjectEvent:0",
+    "d3_TransformPoint:0",
+    "d3_TransformPointToView:1",
     "d3_VisitObjectAttachments:0",
 ]
 
@@ -851,29 +877,12 @@ producer_functions = []
 seed_params = [
     "d3_StepParticleEmitter:0",
     "d3_UpdateBloodSprayParticles:0",
+    "d3_UpdateParticleEmitter:0",
     "d3_UpdateParticleSystem:0",
+    "d3_UpdateRockDebrisParticles:0",
 ]
 
 [records.d3_particle_emitter.field_records]
-
-[records.d3_quadtree_node]
-struct_name = "D3_QUADTREE_NODE"
-header = "src/Develop/Units/m_alloc/d3_quadtree_node.h"
-include = "Develop/Units/m_alloc/d3_quadtree_node.h"
-stride = 0x40
-tables = []
-table_addrs = []
-table_struct_types = []
-producer_functions = [
-    "d3_CollectObjectsInBounds",
-]
-seed_params = [
-    "d3_CollectObjectsInBounds:0",
-    "d3_FreeQuadtreeNode:0",
-    "d3_SplitQuadtreeNode:0",
-]
-
-[records.d3_quadtree_node.field_records]
 
 [records.video_list_node]
 struct_name = "VIDEO_LIST_NODE"
@@ -895,3 +904,241 @@ seed_params = [
 [records.video_list_node.field_records]
 "0x0" = "video_list_node"
 "0x4" = "video_list_node"
+
+[records.d3_floor_tl]
+struct_name = "D3_FLOOR_TL"
+header = "src/Develop/Units/d3/d3_floor_tl.h"
+include = "Develop/Units/d3/d3_floor_tl.h"
+stride = 0x8038
+targets = ["GOLDTL", "GOLDDE"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "PrepareFloorWater:0",
+    "d3_PickFloorPoint:0",
+    "d3_ProjectFloorCellBounds:0",
+    "d3_ReleaseRenderDeviceContext:0",
+    "d3_RenderProjectedShadow:3",
+    "d3_SaveFloor:1",
+    "d3_UpdateFloorVisibility:0",
+]
+
+[records.d3_floor_tl.field_records]
+
+[records.d3_floor_gold]
+struct_name = "D3_FLOOR_GOLD"
+header = "src/Develop/Units/d3/d3_floor_gold.h"
+include = "Develop/Units/d3/d3_floor_gold.h"
+stride = 0x1c78
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "PrepareFloorWater:0",
+    "d3_InitFloorGeometryBuffers:0",
+    "d3_InitializeFloorGrid:0",
+    "d3_RebuildFloorLightMask:0",
+    "d3_RebuildFloorTextureLayer:0",
+    "d3_ReloadFloorTextureMipmaps:0",
+    "d3_SaveFloor:1",
+    "fcn_00442080:0",
+]
+
+[records.d3_floor_gold.field_records]
+
+[records.d3_floor_chunk_gold]
+struct_name = "D3_FLOOR_CHUNK_GOLD"
+header = "src/Develop/Units/d3/d3_floor_chunk_gold.h"
+include = "Develop/Units/d3/d3_floor_chunk_gold.h"
+stride = 0x64
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_InitFloorChunkGeometry:0",
+]
+
+[records.d3_floor_chunk_gold.field_records]
+
+[records.d3_floor_cell]
+struct_name = "D3_FLOOR_CELL"
+header = "src/Develop/Units/d3/d3_floor_cell.h"
+include = "Develop/Units/d3/d3_floor_cell.h"
+stride = 0x1f4
+targets = ["GOLDTL", "GOLDDE"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_RenderFloorCellWater:1",
+]
+
+[records.d3_floor_cell.field_records]
+
+[records.d3_floor_spec]
+struct_name = "D3_FLOOR_SPEC"
+header = "src/Develop/Units/m_alloc/d3_floor_spec.h"
+include = "Develop/Units/m_alloc/d3_floor_spec.h"
+stride = 0xa4
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_LoadFloorPatch:0",
+    "d3_LoadFloorPatchFromSpec:0",
+]
+
+[records.d3_floor_spec.field_records]
+
+[records.d3_mesh]
+struct_name = "D3_MESH"
+header = "src/Develop/Units/d3/d3_mesh.h"
+include = "Develop/Units/d3/d3_mesh.h"
+stride = 0x2a4
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_BuildMorphFrameNormals:1",
+    "d3_BuildStockObjectMesh:0",
+    "d3_CalculateAnimNormals:1",
+    "d3_ComputeBoundsAndBox:0",
+    "d3_RecalculateObjectBounds:0",
+    "d3_ReleaseAGFMesh:0",
+]
+
+[records.d3_mesh.field_records]
+
+[records.d3_anim]
+struct_name = "D3_ANIM"
+header = "src/Develop/Units/d3/d3_anim.h"
+include = "Develop/Units/d3/d3_anim.h"
+stride = 0x16c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "d3_CreateMorphAnimation",
+    "d3_FindAnimByName",
+]
+seed_params = [
+    "d3_BuildMorphFrameNormals:0",
+    "d3_CalculateAnimNormals:0",
+    "d3_ReleaseAnim:0",
+]
+
+[records.d3_anim.field_records]
+"0x15c" = "d3_anim_frame"
+"0x160" = "d3_anim"
+
+[records.d3_anim_frame]
+struct_name = "D3_ANIM_FRAME"
+header = "src/Develop/Units/d3/d3_anim_frame.h"
+include = "Develop/Units/d3/d3_anim_frame.h"
+stride = 0xc0
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_CreateMorphAnimation:2",
+    "d3_CreateMorphTransition:2",
+]
+skip_files = [
+    "src/Develop/Units/d3/d3_CreateMorphAnimation.c",
+]
+
+[records.d3_anim_frame.field_records]
+
+[records.d3_universe_gold]
+struct_name = "D3_UNIVERSE_VIEW_GOLD"
+header = "src/Develop/Units/d3/d3_universe_view_gold.h"
+include = "Develop/Units/d3/d3_universe_view_gold.h"
+stride = 0x3e0
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_InitializeSceneLevel:0",
+]
+
+[records.d3_universe_gold.field_records]
+
+[records.d2_shape_bank]
+struct_name = "D2_SHAPE_BANK"
+header = "src/Develop/Units/d2.v1/d2_shape_bank.h"
+include = "Develop/Units/d2.v1/d2_shape_bank.h"
+stride = 0x845
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d2_BuildShapeBank:0",
+    "d2_ConvertShapeBankTo16:0",
+    "d2_GetShapeListEntry:0",
+]
+skip_files = [
+    "src/Develop/Units/m_alloc/d2_BuildShapeBank.c",
+]
+
+[records.d2_shape_bank.field_records]
+
+[records.cm_sell_objekt_cmd]
+struct_name = "CM_SELL_OBJEKT_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+stride = 0x27
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "cm_ChkClientSellObjekt:0",
+    "cm_ChkSellObjekt:0",
+    "cm_ExSellObjekt:0",
+]
+
+[records.cm_sell_objekt_cmd.field_records]
+
+[records.cm_employ_worker_cmd]
+struct_name = "CM_EMPLOY_WORKER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+stride = 0x27
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "cm_ClientExEmployWorker:0",
+    "cm_ExEmployWorker:0",
+]
+
+[records.cm_employ_worker_cmd.field_records]
+
+[records.cm_alloc_spieler_cmd]
+struct_name = "CM_ALLOC_SPIELER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+stride = 0x2a
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "cm_ExAllocSpieler:0",
+]
+
+[records.cm_alloc_spieler_cmd.field_records]

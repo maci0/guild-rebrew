@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_14abaac;
 /* Kidnapping message handler: validates the request against the current
  * location slot, builds and posts the stealing-guild packet, and pumps the
@@ -12,7 +13,7 @@ typedef struct F8 {
 
 int __cdecl d2_CheckActionBlocker(char* a1, int a2);
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-void* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int __cdecl d2_LoadForm(int a1, int a2, char* text);
 void __cdecl d2_CenterDialogWindows(int a1);
 void __cdecl d2_SetOverlayAnimation(int a1, int a2);
@@ -36,7 +37,7 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 	char msg[0xf8];
 	char text[2048];
 	F8 f;
-	void* p;
+	BUILDING_RECORD* p;
 	int found;
 	int dialogId;
 	int v9;
@@ -84,7 +85,7 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 				*(unsigned char*) (msg + 0x36) = 1;
 				*(int*) (msg + 8) = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id;
 				*(int*) (msg + 0x58) = *(int*) ((char*) a0 + 4);
-				*(int*) (msg + 0x5c) = *(int*) ((char*) p + 1);
+				*(int*) (msg + 0x5c) = p->entity_id.s32;
 				*(int*) (msg + 0x60) = *(int*) (*(int*) &d2_VisitedBuilding + 1);
 				for (i = 0; i < 8; i++)
 					*(int*) (msg + 0x38 + i * 4) = -1;

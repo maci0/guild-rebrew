@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
 {
 	char* e;
@@ -27,8 +28,8 @@ extern float flt_100_0;
 extern float g_664e88;
 extern float g_6660d4;
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl CountMatchingStraftatEntries(int, unsigned short);
 float __cdecl gm_GetEntityHealth(char*);
 
@@ -36,7 +37,7 @@ float __cdecl gm_GetEntityHealth(char*);
 int __cdecl d2_BuildPersonStatusDesc(Sel* s)
 {
 	char* e;
-	char* p;
+	HE_ACTION_RECORD* p;
 	float v;
 
 	e = s->e;
@@ -47,8 +48,8 @@ int __cdecl d2_BuildPersonStatusDesc(Sel* s)
 	s->x20 = 0;
 	if (SND_TABLE[SND_INDEX * 540 + 9] != e[9] && (*(int*) (e + 0x1c8) & 0x800000)) {
 		for (p = he_StartHandlungSearch(1, 0, 0x6f); p != 0; p = he_fn_Handlung()) {
-			if (*(int*) (p + 0xac) == *(int*) (SND_TABLE + SND_INDEX * 540 + 4)
-			    && *(int*) (s->e + 4) == *(int*) (p + 0xb0)) {
+			if (p->f_ac.s32 == *(int*) (SND_TABLE + SND_INDEX * 540 + 4)
+			    && *(int*) (s->e + 4) == p->f_b0) {
 				s->x20 = 0x6cc;
 				break;
 			}
@@ -59,7 +60,7 @@ int __cdecl d2_BuildPersonStatusDesc(Sel* s)
 		s->x24 = 0x6cd;
 	} else {
 		for (p = he_StartHandlungSearch(1, 0, 0x18); p != 0; p = he_fn_Handlung()) {
-			if (*(unsigned short*) (p + 8) == SND_INDEX && *(int*) (s->e + 4) == *(int*) (p + 0xc4)) {
+			if (p->house == SND_INDEX && *(int*) (s->e + 4) == p->f_c4.s32) {
 				s->x24 = 0x6ce;
 				break;
 			}
@@ -67,8 +68,8 @@ int __cdecl d2_BuildPersonStatusDesc(Sel* s)
 	}
 	s->x28 = 0;
 	for (p = he_StartHandlungSearch(1, 0, 0x45); p != 0; p = he_fn_Handlung()) {
-		if (*(int*) (p + 0xac) == *(int*) (SND_TABLE + SND_INDEX * 540 + 4)
-		    && *(int*) (s->e + 4) == *(int*) (p + 0xb0)) {
+		if (p->f_ac.s32 == *(int*) (SND_TABLE + SND_INDEX * 540 + 4)
+		    && *(int*) (s->e + 4) == p->f_b0) {
 			s->x28 = 0x6cb;
 			break;
 		}

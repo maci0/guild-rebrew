@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int d2_CurrentWindowId;
 extern unsigned int d2_SelectedEntityUiFlags;
 extern unsigned char gm_ActiveTownIndex;
@@ -53,8 +54,8 @@ int __cdecl d2_ShowTxt(int, int, char*, int);
 #endif
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 void __cdecl d2_FormatCurrencyString(int, unsigned char, char*);
-void* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-void* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_GetControlValue(int);
 void __cdecl d2_SetElementValue(int, ...);
 void __cdecl d2_PositionControl(int, int, int);
@@ -114,7 +115,7 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 {
 	D2_WIN_TYPE* w;
 	char text[0x20];
-	char* obj;
+	HE_ACTION_RECORD* obj;
 	double f;
 	int v;
 	int n;
@@ -181,7 +182,7 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 		}
 		obj = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (p + 1));
 		while (obj != 0) {
-			if (*(unsigned short*) (obj + 0xac) == r->id) {
+			if (obj->f_ac.u16 == r->id) {
 				break;
 			}
 			obj = he_fn_Handlung();
@@ -189,19 +190,19 @@ void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_R
 		if (obj == 0) {
 			obj = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (p + 1));
 			while (obj != 0) {
-				if (*(unsigned short*) (obj + 0xac) == r->id) {
+				if (obj->f_ac.u16 == r->id) {
 					break;
 				}
 				obj = he_fn_Handlung();
 			}
 		}
-		if (obj != 0 && (*(int*) (obj + 0x14) != 0 || *(int*) (obj + 0x18) != 0)) {
-			if (*obj == 4) {
+		if (obj != 0 && (obj->f_14 != 0 || obj->f_18 != 0)) {
+			if (obj->kind.c == 4) {
 				D2_CTL_V1F4_REAL(r->icon) =
-					1.0 - *(float*) (obj + 0xb4) / *(float*) (obj + 0xb8);
-			} else if (*obj == 3) {
+					1.0 - obj->f_b4.f32 / *(float*) (((char *) obj) + 0xb8);
+			} else if (obj->kind.c == 3) {
 				D2_CTL_V1F4_REAL(r->icon) =
-					1.0 - *(int*) (obj + 0xb0) / *(float*) (obj + 0xb4);
+					1.0 - obj->f_b0 / obj->f_b4.f32;
 			}
 		} else if (r->icon != -1) {
 			D2_CTL_V1F4_BITS(r->icon) = 0;

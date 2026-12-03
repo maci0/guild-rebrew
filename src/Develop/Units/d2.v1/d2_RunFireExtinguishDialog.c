@@ -3,6 +3,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int d2_DialogCloseRequested;
 
 
@@ -21,8 +23,8 @@ void __cdecl gm_ModifyHealth(int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 double __cdecl gm_RandomFloat01(void);
 int __cdecl d2_ShowModalMessageBox(int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendSetHE(int, int);
 void __cdecl d2_DestroyForm(int);
 
@@ -40,9 +42,9 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005c3cc0 */
 /* ADDRESS: GOLDDE 0x005a6100 */
-void __cdecl d2_RunFireExtinguishDialog(char* e)
+void __cdecl d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 {
-	char* ent;
+	HE_ACTION_RECORD* ent;
 	int id;
 	int win;
 	int base;
@@ -53,7 +55,7 @@ void __cdecl d2_RunFireExtinguishDialog(char* e)
 	int n;
 	float p;
 
-	id = *(int*) (e + 1);
+	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Brand_loeschen");
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 1);
@@ -67,7 +69,7 @@ void __cdecl d2_RunFireExtinguishDialog(char* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		cur = gm_SearchTable67(id);
-		if ((*(unsigned char*) (e + 0x5b) & 4) != 0 || cur == 0) {
+		if ((e->f_5a.u8[1] & 4) != 0 || cur == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		n = 1;
@@ -93,8 +95,8 @@ void __cdecl d2_RunFireExtinguishDialog(char* e)
 					ent = he_StartHandlungSearch(1, 0, 0x4f);
 					if (ent != 0) {
 						do {
-							if (*(int*) (ent + 0xac) == *(int*) (e + 1)) {
-								*(int*) (ent + 0x84) = cm_SendSetHE(-1, (int) ent);
+							if (ent->f_ac.s32 == e->entity_id.s32) {
+								ent->f_84 = cm_SendSetHE(-1, (int) ent);
 								d2_ShowModalMessageBox((*(int*) FIRE_SUCCESS_SLOT), 4);
 								goto done;
 							}

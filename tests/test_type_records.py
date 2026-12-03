@@ -494,3 +494,64 @@ def test_existing_header_cast_arrow_and_target_scoping(tmp_path: Path) -> None:
     assert "*(int*) &slot->data = v;" in rewritten
     assert "return slot->x;" in rewritten
     _clang_check(root, src)
+
+
+def test_kr_forward_decl_unmapped_fallback_and_gold_bound_file(tmp_path: Path) -> None:
+    """Verify K&R empty-paren forward decls, unmapped local-struct fallback, and GOLD-only bound files."""
+    root = tmp_path / "proj"
+    (root / "src/Develop/Units/d3").mkdir(parents=True)
+    (root / "rebrew-project.toml").write_text('[project]\nname = "mini"\n', encoding="utf-8")
+    # Bind gold_only.c strictly to GOLD in rebrew-functions.toml
+    (root / "rebrew-functions.toml").write_text(
+        '["GOLD.0x00401000"]\n'
+        'file = "src/Develop/Units/d3/gold_only.c"\n'
+        'name = "handle_gold"\n',
+        encoding="utf-8",
+    )
+    cfg = root / "records.toml"
+    cfg.write_text(
+        '[settings]\n'
+        'default_records = ["gold_rec"]\n\n'
+        '[records.gold_rec]\n'
+        'struct_name = "GOLD_REC"\n'
+        'header = "src/Develop/Units/d3/gold_rec.h"\n'
+        'include = "Develop/Units/d3/gold_rec.h"\n'
+        'stride = 0x20\n'
+        'targets = ["GOLD"]\n'
+        'tables = []\n'
+        'table_addrs = []\n'
+        'table_struct_types = []\n'
+        'producer_functions = []\n'
+        'seed_params = ["handle_gold:0"]\n'
+        '[records.gold_rec.field_records]\n',
+        encoding="utf-8",
+    )
+    src = root / "src/Develop/Units/d3/gold_only.c"
+    src.write_text(
+        "typedef struct LocalV { float x; } LocalV;\n"
+        "int __cdecl handle_gold();\n"
+        "int __cdecl handle_gold(char* obj)\n"
+        "{\n"
+        "    LocalV* v = *(LocalV**) (obj + 0x0c);\n"
+        "    int a = *(int*) (obj + 0x04);\n"
+        "    int b = *(int*) (obj + 0x08);\n"
+        "    return a + b + (v != 0);\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    res = _run_tool(["--apply", "--config", str(cfg), "--jobs", "1", str(src)])
+    assert res.returncode == 0, res.stderr
+    rewritten = src.read_text(encoding="utf-8")
+    assert "int __cdecl handle_gold();" in rewritten
+    assert "int __cdecl handle_gold(GOLD_REC* obj)" in rewritten
+    assert "*(LocalV**) (((char *) obj) + 0x0c)" in rewritten
+    assert "obj->f_4" in rewritten
+    assert "obj->f_8" in rewritten
+    # Compile-check under -DREBREW_GOLD
+    chk = subprocess.run(
+        ["clang", "-fsyntax-only", "-std=c89", "-DREBREW_GOLD", "-I", str(root / "src"), str(src)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert chk.returncode == 0, chk.stderr

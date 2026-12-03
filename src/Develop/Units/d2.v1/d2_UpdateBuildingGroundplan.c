@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(push, 1)
 typedef struct {
     unsigned char kind, unknown001[0x22];
@@ -58,8 +59,8 @@ int __cdecl d2_LockSurface(void* s);
 void __cdecl d2_ReadSurfacePixel(int x, int y, void* s, unsigned char* dst);
 int __cdecl d2_CompareRgb(char* a1, char* a2);
 int __cdecl d2_UnlockSurface(void* o);
-unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-void* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_DispatchTutorialEvent(int a, int b, int c, int d);
 int __cdecl gm_GetEntityUiFlags(int a, int b, void* c, int d);
 void __cdecl gm_ChangeBuildingRoom(int n, int v);
@@ -92,7 +93,7 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 	Rect47bf r;
 	char name[128];
 	char path[128];
-	unsigned short* v8;
+	OBJECT_INSTANCE* v8;
 	short* e;
 	char* p;
 	char* q;
@@ -167,7 +168,7 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 							v8 = gm_QueryEntities(*(int*) (d2_VisitedBuilding + 0x5d),
 								1, 4, 2);
 							while (v8) {
-								if (*v8 != 0xfd) {
+								if (v8->type.u16 != 0xfd) {
 									if (v9 == v6)
 										break;
 									v9++;
@@ -195,18 +196,18 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 						if (g_14ce8d8) {
 							if (!v8)
 								goto label_527db2;
-							if (*v8 != *(unsigned short*) sv_SelectedBuilding
+							if (v8->type.u16 != *(unsigned short*) sv_SelectedBuilding
 								&& d2_DispatchTutorialEvent(0x19, (int) d2_VisitedBuilding, 0,
-									*v8) == 1
+									v8->type.u16) == 1
 								&& gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
 								if (gm_GetEntityUiFlags(gm_LocalPlayerSlot,
 									(int) d2_VisitedBuilding, v8, 0) & 0x4000)
-									gm_ChangeBuildingRoom(-1, *v8);
+									gm_ChangeBuildingRoom(-1, v8->type.u16);
 								goto label_527db2;
 							}
 						}
 						if (v8)
-							d2_SetMouseTooltip(d2_ObjektNameTable[*v8 * 2]);
+							d2_SetMouseTooltip(d2_ObjektNameTable[v8->type.u16 * 2]);
 					}
 label_527db2:
 					if (d2_InteriorBuilding) {
@@ -232,20 +233,20 @@ label_527db2:
 						if (g_14ce8d8) {
 							if (!v8)
 								goto done;
-							if ((!sv_SelectedBuilding || (*v8 != *(unsigned short*) sv_SelectedBuilding
+							if ((!sv_SelectedBuilding || (v8->type.u16 != *(unsigned short*) sv_SelectedBuilding
 								&& d2_DispatchTutorialEvent(0x19, (int) d2_InteriorBuilding, 0,
-									*v8) == 1))
+									v8->type.u16) == 1))
 								&& gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
 								if (!(gm_GetEntityUiFlags(gm_LocalPlayerSlot,
 									(int) d2_InteriorBuilding, v8, 0) & 0x4000))
 									goto done;
 								d2_EnterBuildingObjekt((int) d2_InteriorBuilding,
-									*(int*) ((char*) v8 + 2), (int) str_empty);
+									v8->entity_id.s32, (int) str_empty);
 								goto done;
 							}
 						}
 						if (v8)
-							d2_SetMouseTooltip(d2_ObjektNameTable[*v8 * 2]);
+							d2_SetMouseTooltip(d2_ObjektNameTable[v8->type.u16 * 2]);
 					}
 				}
 			}

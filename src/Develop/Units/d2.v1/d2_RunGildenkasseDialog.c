@@ -13,6 +13,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char* lpGebaeudePROT;
 extern char gm_TownTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -23,7 +24,7 @@ extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 extern char g_6aae08[];
 
-unsigned char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int a, char b);
 int __cdecl gm_AccumulateTyped2(ENTITY_RECORD* entity);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -49,7 +50,7 @@ void __cdecl d2_RunGildenkasseDialog(unsigned char* p)
 	int h2;
 	int n;
 	int h1;
-	unsigned char* obj;
+	OBJECT_INSTANCE* obj;
 	unsigned char* tbl;
 	int acc;
 	int ok;
@@ -62,7 +63,7 @@ void __cdecl d2_RunGildenkasseDialog(unsigned char* p)
 	b = 0;
 	tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p[0]];
 	obj = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x142);
-	n = gm_SumQueryEntryValues(*(int*) (obj + 0x14), gm_ActiveTownIndex);
+	n = gm_SumQueryEntryValues(obj->children, gm_ActiveTownIndex);
 	acc = gm_AccumulateTyped2(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	if ((((BUILDING_PROTOTYPE*)tbl)->category) == 0x17 && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade == 0x1e) {
 		ok = 1;
@@ -103,7 +104,7 @@ void __cdecl d2_RunGildenkasseDialog(unsigned char* p)
 				v = d2_GetControlValue(d2_GetWindowListItem(d, 1, b));
 				v = gm_ConvertUnitsToAmount(v, gm_ActiveTownIndex);
 				if (gm_CheckEntityStock(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), v, gm_ActiveTownIndex) != 0) {
-					cm_RequestMoveCredits(*(int*) (obj + 2), ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, gm_ActiveTownIndex, v);
+					cm_RequestMoveCredits(obj->entity_id.s32, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, gm_ActiveTownIndex, v);
 					d2_DialogCloseRequested = 1;
 				}
 			}

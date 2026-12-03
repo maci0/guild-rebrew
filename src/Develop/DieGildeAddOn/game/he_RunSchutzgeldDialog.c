@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntityIdField[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
@@ -21,7 +22,7 @@ extern int g_100f884;
 extern int d2_DialogButtonAction;
 extern int nt_ClientSocket;
 
-int __cdecl he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl d2_CloseActionPopup(int a);
 void __cdecl he_FreeAction(int a);
@@ -38,13 +39,13 @@ void __cdecl d3snd_QueueSound(int a, int b, char* name, int c, int d);
 void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 {
 	BUILDING_RECORD* msg;
-	int actor;
+	HE_ACTION_RECORD* actor;
 	int n;
 
 	msg = 0;
 	actor = he_StartHandlungSearch(1, 1, *(int*) (dlg + 0xac));
 	if (actor != 0)
-		msg = gm_StartFilteredEntitySearch(1, 1, *(int*) (actor + 0xb0));
+		msg = gm_StartFilteredEntitySearch(1, 1, actor->f_b0);
 	if (*(int*) (dlg + 0x70) == -2 || *(int*) (dlg + 0x70) == -1
 	    || actor == 0 || msg == 0) {
 		if (*(int*) (dlg + 0x74) != 0)
@@ -79,25 +80,25 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 		}
 		if (d2_DialogButtonAction == 2) {
 			*(int*) (dlg + 0x70) = 3;
-			*(Pos14*) (actor + 0x52) = t;
-			*(int*) (actor + 0xb8) = 1;
-			cm_SendSetHE(3, actor);
+			*(Pos14*) (((int) actor) + 0x52) = t;
+			actor->f_b8 = 1;
+			cm_SendSetHE(3, (int) actor);
 			cm_RequestChangeBits(msg->entity_id.s32, 0x5a, 2, 0x100, 0);
 			cm_RequestTransferCurrencyNoKill(
-			    *(int*) (*(unsigned short*) (actor + 8) * 0x21c
+			    *(int*) (actor->house * 0x21c
 			    + (int) &gm_EntityIdField),
 			    *(int*) (msg->slot_index.u16 * 0x21c
-			    + (int) &gm_EntityIdField), 0, *(int*) (actor + 0xb4));
-			if (*(int*) (actor + 0xbc) != -1) {
-				msg = gm_StartFilteredEntitySearch(1, 1, *(int*) (actor + 0xbc));
+			    + (int) &gm_EntityIdField), 0, actor->f_b4.s32);
+			if (actor->f_bc != -1) {
+				msg = gm_StartFilteredEntitySearch(1, 1, actor->f_bc);
 				msg->f_4d = msg->f_4d
-				    + *(int*) (actor + 0xb4);
+				    + actor->f_b4.s32;
 			}
 		} else if (d2_DialogButtonAction == 1) {
 			*(int*) (dlg + 0x70) = 3;
-			*(Pos14*) (actor + 0x52) = t;
-			*(int*) (actor + 0xb8) = 0;
-			cm_SendSetHE(3, actor);
+			*(Pos14*) (((int) actor) + 0x52) = t;
+			actor->f_b8 = 0;
+			cm_SendSetHE(3, (int) actor);
 		}
 		d2_CloseActionPopup(dlg);
 		he_FreeAction(dlg);
@@ -113,13 +114,13 @@ open:
 	switch (main_GetLanguage()) {
 	case 0:
 		io_AppendText((void*) 0x1a8c,
-		    (void*) (unsigned int) *(unsigned short*) (actor + 8),
-		    (void*) *(int*) (actor + 0xb4), (void*) msg);
+		    (void*) (unsigned int) actor->house,
+		    (void*) actor->f_b4.s32, (void*) msg);
 		break;
 	case 1:
 		io_AppendText((void*) 0x1a8c,
-		    (void*) (unsigned int) *(unsigned short*) (actor + 8),
-		    (void*) msg, (void*) *(int*) (actor + 0xb4));
+		    (void*) (unsigned int) actor->house,
+		    (void*) msg, (void*) actor->f_b4.s32);
 		break;
 	}
 	*(Pos14*) (dlg + 0x44) = *(Pos14*) &gm_GameTime;

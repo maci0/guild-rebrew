@@ -16,6 +16,7 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction;
 extern char s_6aaf90[];
+extern unsigned char g_slot_table[414720];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -32,7 +33,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 unsigned int __cdecl amt_ExecuteOfficeAction(char*, unsigned int*);
 #define DISCORD_FORM ((char*)0x62be50)
 #define DISCORD_ACCEPT 0
-#define DISCORD_ENTITIES ((ENTITY_SLOT*)0x770b80)
+#define DISCORD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define DISCORD_BOUNDS d2_UpdateWindowSpriteBounds
 #define DISCORD_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*)(r))
 #else

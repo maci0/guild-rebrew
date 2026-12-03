@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_103814c[];
 extern int g_6a256c;
 extern volatile int gm_GameTicks;
@@ -31,7 +32,7 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 {
 	char name[260];
 	int win;
-	int win2;
+	OBJECT_INSTANCE* win2;
 	unsigned short* it;
 	char* slot;
 	int p;
@@ -85,7 +86,7 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 				if (slot == 0) {
 					return;
 				}
-				win2 = (int) gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x1dc, 6);
+				win2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x1dc, 6);
 				if (win2 == 0) {
 					return;
 				}
@@ -104,7 +105,7 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 				n = 0;
 				d2_SetForm(idx, 4);
 				io_AppendText((char*) 0x1a13);
-				it = (unsigned short*) gm_QueryEntities(*(int*) (win2 + 0x14), 1, 5);
+				it = (unsigned short*) gm_QueryEntities(win2->children, 1, 5);
 				while (it != 0) {
 					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
 					if (p != 0 && *(int*) (p + 4) != 0) {

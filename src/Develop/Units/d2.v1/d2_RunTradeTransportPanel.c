@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* sv_SelectedBuilding;
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -24,7 +26,7 @@ extern int g_774698;
 extern int d2_ObjektNameTable[];
 extern char * g_773d78;
 
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl d2_CreateWindowTextButton(int, int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -33,7 +35,7 @@ int __cdecl d2_SetForm(int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_SetSlotVisibility(int, int);
 float __cdecl gm_CalcLevelProductionBonus(int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
 void __cdecl d2_DrawPanelFrame(int, int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
@@ -221,7 +223,7 @@ int __cdecl d2_RunTradeTransportPanel(int entity, int flags)
 	int idx;
 	int i;
 	int j;
-	int h;
+	OBJECT_INSTANCE* h;
 	int slot_value;
 	Ent5af320* e;
 
@@ -1384,7 +1386,7 @@ l_5bcb82:
 	if ((*(char*) (idx + 0x20) & 1) != 0) {
 		goto l_5bcc9f;
 	}
-	h = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+	h = gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 	f.v30 = f.v10 + 0xd8;
 	for (f.v1c = 3; f.v1c != 0; f.v1c--, f.v30 += 4) {
 		j = *(int*) f.v30;
@@ -1408,7 +1410,7 @@ l_5bcb82:
 		}
 		cm_SendSellObjekt(*(int*) (gm_EntityIdField
 		                      + gm_LocalPlayerSlot * 0x21c),
-		             slot_value, *(int*) (h + 2), f.v38, f.v24, 0);
+		             slot_value, h->entity_id.s32, f.v38, f.v24, 0);
 		d2_CreateGuiWindow(j, 0, 0x64, 0);
 	}
 l_5bcc9f:

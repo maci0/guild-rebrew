@@ -1,6 +1,7 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
@@ -24,7 +25,7 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 void* __cdecl gm_FindNextFilteredEntity(void);
 char* __cdecl gm_ResolveParentEntity(char*);
 void __cdecl gm_EquipDuelist(char*, char);
@@ -34,7 +35,7 @@ int __cdecl cm_EnqueueStagedPacket(void* data);
 void __cdecl d2_BroadcastCutscene0xa2(char* p)
 {
 	char msg[0x114];
-	char* e;
+	BUILDING_RECORD* e;
 	char* par;
 	int i;
 	int n;
@@ -44,7 +45,7 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 		return;
 	}
 	do {
-		if (*(short*) (e + 0x27) != *(short*) gm_CityEntity) {
+		if (e->slot_index.s16 != *(short*) gm_CityEntity) {
 			break;
 		}
 		gm_FindNextFilteredEntity();
@@ -56,7 +57,7 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 	*(int*) (msg + 0x14) = -1;
 	msg[0x30] = 2;
 	*(int*) (msg + 0xc) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-	*(int*) (msg + 0x34) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id;
+	*(int*) (msg + 0x34) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id;
 	*(int*) (msg + 0x38) = *(int*) (par + 4);
 	msg[0x7c] = 9;
 	for (i = 0; i < 16; i++) {
@@ -78,13 +79,13 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 	else {
 		gm_EquipDuelist(msg, p[0x28]);
 	}
-	*(int*) (msg + 0x10c) = *(int*) (e + 1);
+	*(int*) (msg + 0x10c) = e->entity_id.s32;
 	n = 0;
 	for (i = 0; i < HOUSES; i++) {
 		if (n >= 4) {
 			break;
 		}
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == e) {
+		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == ((char *) e)) {
 			((int*) (msg + 0xc0))[n] = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
 			n++;
 		}

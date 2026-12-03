@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_7728f8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudePROT;
@@ -8,7 +9,7 @@ extern signed char d3_BuildingCategorySceneIndices[];
 int __cdecl plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
 char* __cdecl plt_FindRecord(void*, unsigned int, unsigned int);
 char* __cdecl plt_SetPlantMapSlot(void*, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 void __cdecl d3_SelectSceneContext(int, int);
 
 void __cdecl init_SetPflanzenMap(char*, int);
@@ -25,7 +26,7 @@ void __cdecl init_SetPflanzenMap(char*, int);
 int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 {
 	char status;
-	void* entity;
+	BUILDING_RECORD* entity;
 	char* rec;
 	char* found;
 	int needs_create;
@@ -39,12 +40,12 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 	if (nt_ClientSocket != -1)
 		g_7728f8 = *(int*) (cmd + 0x10);
 	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
-	if (entity != (void*) 0x0) {
+	if (entity != 0) {
 		rec = plt_FindPlantInfo(*(unsigned short*) (cmd + 0x1a));
 
 		if ((rec == (char*) 0x0) || (*(unsigned char*) (cmd + 0x1c) != 0) ||
 			(plt_CheckZoneAvailability(
-				 *(void**) ((char*) entity + 0x71),
+				 entity->f_71.vp,
 				 *(unsigned char*) (cmd + 0x18),
 				 *(unsigned char*) (cmd + 0x19),
 				 (unsigned char) rec[0x42]
@@ -54,7 +55,7 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 
 		if (*(unsigned char*) (cmd + 0x1c) != 0) {
 			found = plt_FindRecord(
-				*(void**) ((char*) entity + 0x71),
+				entity->f_71.vp,
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
 			);
@@ -64,12 +65,12 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 		}
 		else if (*(int*) (cmd + 0x1d) != -1) {
 			found = plt_FindRecord(
-				*(void**) ((char*) entity + 0x71),
+				entity->f_71.vp,
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
 			);
 			if (found != (char*) 0x0 && *(int*) (found + 0x10) == *(int*) (cmd + 0x1d)) {
-				d3_SelectSceneContext(d3_BuildingCategorySceneIndices[lpGebaeudePROT[*(unsigned char*) entity + *(unsigned char*) entity * 0x24c]], 1);
+				d3_SelectSceneContext(d3_BuildingCategorySceneIndices[lpGebaeudePROT[entity->type.u8 + entity->type.u8 * 0x24c]], 1);
 				d3_DestroyObject((*(void**) (found + 0x14)));
 				*(void**) (found + 0x14) = 0;
 				init_SetPflanzenMap(found, 0);
@@ -86,9 +87,9 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 		}
 
 		if (needs_create != 0) {
-			d3_SelectSceneContext(d3_BuildingCategorySceneIndices[lpGebaeudePROT[*(unsigned char*) entity + *(unsigned char*) entity * 0x24c]], 1);
+			d3_SelectSceneContext(d3_BuildingCategorySceneIndices[lpGebaeudePROT[entity->type.u8 + entity->type.u8 * 0x24c]], 1);
 			found = plt_SetPlantMapSlot(
-				*(void**) ((char*) entity + 0x71),
+				entity->f_71.vp,
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19),
 				*(unsigned short*) (cmd + 0x1a),
@@ -99,7 +100,7 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 
 		if (found != (char*) 0x0) {
 			status = '\x01';
-			*(int*) (found + 4) = *(int*) ((char*) entity + 1);
+			*(int*) (found + 4) = entity->entity_id.s32;
 			if (*(unsigned char*) (cmd + 0x1c) != 0) {
 				*(int*) (found + 0x10) = *(int*) (cmd + 0x1d);
 			}

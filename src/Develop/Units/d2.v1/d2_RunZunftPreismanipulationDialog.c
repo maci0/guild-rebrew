@@ -6,6 +6,7 @@ extern char g_67d370[];
 extern int g_14aad38;
 extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
+extern unsigned char g_slot_table[414720];
 #if defined(REBREW_GOLD)
 int __cdecl d2_AddElementToWindow(short, short, int, int);
 #else
@@ -32,7 +33,7 @@ extern int d2_DialogButtonAction; extern char * d2_Controls; extern int d2_Curre
 #if defined(REBREW_GOLD)
 void __cdecl d2_UpdateWindowSpriteBounds(int);
 extern int d2_CurrentElementId;
-#define ZUNFT_ENTITIES ((ENTITY_RECORD*)0x770b80)
+#define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define ZUNFT_FORM ((char*)0x62be34)
 #define ZUNFT_ERROR (*(int*)0x143fbd8)
 #define ZUNFT_BUTTON1 (*(char**)0x143fad4)

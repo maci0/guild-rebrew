@@ -3,6 +3,8 @@
    0x3d, fills the payment packet and runs the modal button loop until the
    player answers. */
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* cm_PacketDeltaBase;
 extern int g_14aba40;
 extern int g_14aba48;
@@ -14,10 +16,10 @@ extern double g_665fc0;
 extern char g_6ab2e0[];
 
 int __cdecl d2_CheckOwnerBlocked(char*);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 double __cdecl gm_RandomFloat01(void);
@@ -44,8 +46,8 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	char line[0x200];
 	char note[0x200];
 	char pkt[0xf8];
-	char* ent;
-	char* act;
+	ENTITY_SLOT* ent;
+	HE_ACTION_RECORD* act;
 	char* ctx;
 	unsigned char cls;
 	int v;
@@ -68,8 +70,8 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	}
 	act = he_StartHandlungSearch(1, 0, 0x3e);
 	while (act != 0) {
-		if (*(int*) (act + 0xac) == *(int*) (ent + 4)) {
-			io_FormatTextBuffer(text, 0x19c9, *(unsigned short*) ent);
+		if (act->f_ac.s32 == ent->entity_id.s32) {
+			io_FormatTextBuffer(text, 0x19c9, ent->entity_index.u16);
 			d2_ShowModalMessageBox(text, 0);
 			return;
 		}
@@ -77,7 +79,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	}
 	act = he_StartHandlungSearch(1, 0, 0x3d);
 	while (act != 0) {
-		if (*(int*) (act + 0xac) == *(int*) (ent + 4)) {
+		if (act->f_ac.s32 == ent->entity_id.s32) {
 			break;
 		}
 		act = he_fn_Handlung();
@@ -86,7 +88,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 		d2_ShowModalMessageBox((char*) g_14aba48, 0);
 		return;
 	}
-	cls = *(unsigned char*) (ent + 0x1b1);
+	cls = ent->f_1b1.u8;
 	if (cls >= 4) {
 		weight = 0.1f;
 	} else if (cls == 3) {
@@ -96,7 +98,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	} else if (cls == 1) {
 		weight = 0.02f;
 	}
-	v = gm_CalcPersonWealth(*(unsigned short*) ent);
+	v = gm_CalcPersonWealth(ent->entity_index.u16);
 	prob = (int) (float) v;
 	if ((gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0
 	    < prob) {
@@ -109,8 +111,8 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	d2_CenterDialogWindows((int) ctx);
 	d2_SetForm((int) ctx, 1);
 
-	v = io_AppendText((char*) (0x19c4), *(unsigned short*) ent, (int) (act + 0xb4),
-	    2, cnt, *(unsigned short*) ent, *(unsigned short*) ent);
+	v = io_AppendText((char*) (0x19c4), ent->entity_index.u16, (int) (((char *) act) + 0xb4),
+	    2, cnt, ent->entity_index.u16, ent->entity_index.u16);
 	b1 = d2_GetWindowListItem((int) ctx, 1, v);
 	b2 = d2_GetWindowListItem((int) ctx, 1, v + 1);
 	b3 = d2_GetWindowListItem((int) ctx, 1, v + 2);
@@ -121,7 +123,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 		}
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b1) {
-				int entityId = *(int*) (ent + 4);
+				int entityId = ent->entity_id.s32;
 				*(unsigned char*) (pkt + 4) = 0x3e;
 				*(int*) (pkt + 8) = entityId;
 				*(int*) (pkt + 0xc) = *(int*) (rec + 1);
@@ -130,7 +132,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 				*(int*) (pkt + 0x60) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				*(int*) (pkt + 0x64) = cnt;
 				cm_SendCopyEntityData(pkt);
-				io_FormatTextBuffer(note, 0x19c5, cnt, *(unsigned short*) ent);
+				io_FormatTextBuffer(note, 0x19c5, cnt, ent->entity_index.u16);
 				d2_ShowModalMessageBox(note, 0);
 				d2_DialogCloseRequested = 1;
 			} else if (d2_CurrentElementId == b2) {
@@ -139,13 +141,13 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 				cm_AppendPacketFieldDelta(4, 1, (rec - cm_PacketDeltaBase) + 0x65,
 				    &flags);
 				cm_RequestChangeAttribute();
-				cm_SendBlockCharacter(*(int*) (ent + 4),
-				    -(int) *(unsigned char*) (ent + 0x1b1), 0);
-				io_FormatTextBuffer(line, 0x19c6, *(unsigned short*) ent);
+				cm_SendBlockCharacter(ent->entity_id.s32,
+				    -(int) ent->f_1b1.u8, 0);
+				io_FormatTextBuffer(line, 0x19c6, ent->entity_index.u16);
 				d2_ShowModalMessageBox(line, 0);
 				d2_DialogCloseRequested = 1;
 			} else if (d2_CurrentElementId == b3) {
-				io_FormatTextBuffer(text, 0x19c7, *(unsigned short*) ent);
+				io_FormatTextBuffer(text, 0x19c7, ent->entity_index.u16);
 				d2_ShowModalMessageBox(text, 0);
 				d2_DialogCloseRequested = 1;
 			}

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_68c340[];
 extern char* d2_CurrentWindow;
 extern int d2_CurrentWindowId;
@@ -26,7 +27,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004dc230 */
 /* ADDRESS: GOLDDE 0x004c8d00 */
-int __cdecl d2_RunCouncilVoteDialog(char* a1, char* a2, char* a3, int* out)
+int __cdecl d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out)
 {
 	int aux;
 	int h;
@@ -40,7 +41,7 @@ int __cdecl d2_RunCouncilVoteDialog(char* a1, char* a2, char* a3, int* out)
 	h = d2_LoadForm(0, 0, g_68c340);
 	d2_CenterForm(h, 1);
 	d2_SetForm(h, 0);
-	t = io_AppendText((char*) (0x12c6), *(unsigned short*) a2, *(unsigned short*) a1);
+	t = io_AppendText((char*) (0x12c6), a2->entity_index.u16, a1->entity_index.u16);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);

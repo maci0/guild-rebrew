@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* lpGebaeudePROT;
 extern char* gm_CityEntity;
 extern int g_6652f8[];
@@ -25,7 +26,7 @@ typedef struct PoolEntry5 {
 int __cdecl gv_BuryInGrave(char* e)
 {
 	BUILDING_RECORD* p;
-	char* q;
+	ENTITY_SLOT* q;
 	char* ent;
 	GV_SLOT_ENTRY* slot;
 	int* base;
@@ -58,7 +59,7 @@ int __cdecl gv_BuryInGrave(char* e)
 	}
 	slot_index = *(int*) (e + 0xc);
 	slot = gv_GetSlotEntry((int) ent, slot_index, e[0x10]);
-	if (slot == 0 || slot->f_8.s16 != *(short*) (q + 0x50)) {
+	if (slot == 0 || slot->f_8.s16 != q->max_hp.s16) {
 		return -7;
 	}
 	base = slot->f_10.ip;
@@ -78,15 +79,15 @@ int __cdecl gv_BuryInGrave(char* e)
 		}
 
 	}
-	*best = *(int*) (q + 4);
-	strcpy((char*) best + 4, q + 0x30);
-	strcpy((char*) best + 0x14, q + 0x40);
-	*(PoolEntry5*) ((char*) best + 0x24) = *(PoolEntry5*) (q + 0x80);
-	*(int*) ((char*) best + 0x2c) = *(unsigned char*) (q + 0x167);
-	*(int*) ((char*) best + 0x30) = *(unsigned char*) (q + 0xd);
-	*(int*) ((char*) best + 0x34) = *(unsigned char*) (q + 0x164);
-	*(int*) ((char*) best + 0x38) = *(unsigned char*) (q + 9);
+	*best = q->entity_id.s32;
+	strcpy((char*) best + 4, ((char *) q) + 0x30);
+	strcpy((char*) best + 0x14, ((char *) q) + 0x40);
+	*(PoolEntry5*) ((char*) best + 0x24) = *(PoolEntry5*) (((char *) q) + 0x80);
+	*(int*) ((char*) best + 0x2c) = q->f_167.u8;
+	*(int*) ((char*) best + 0x30) = q->is_active.u8;
+	*(int*) ((char*) best + 0x34) = q->age.u8;
+	*(int*) ((char*) best + 0x38) = q->gender.u8;
 	*(int*) ((char*) best + 0x40) = gm_GameTime;
-	*(int*) ((char*) best + 0x3c) = *(int*) (q + 0x18c);
+	*(int*) ((char*) best + 0x3c) = q->target_id;
 	return 0;
 }

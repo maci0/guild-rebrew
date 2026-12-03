@@ -8,6 +8,7 @@
  * shadow-map grid, then the object is rendered with a planar shadow matrix
  * into the render-to-surface target that matches the texture size. */
 
+#include "Develop/Units/d3/d3_floor_tl.h"
 extern unsigned char g_1040600;
 extern float* d3_InteriorSupermap;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -28,7 +29,7 @@ void __stdcall fcn_005ed39b(float* out, float l, float r, float b, float t,
 
 /* ADDRESS: GOLDTL 0x004582d0 */
 /* ADDRESS: GOLDDE 0x0044da90 */
-void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderObj, char* map, float* va,
+void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderObj, D3_FLOOR_TL* map, float* va,
                           float* vb, char* node, int* rec, float height)
 {
     float minx;
@@ -116,24 +117,24 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     rec[5] = 0;
     if (g_1040600 != 0) {
         if (map != 0 && *(unsigned char*) &rec[0x26] == 0) {
-            rec[0x18] = ((minx - *(float*) (map + 0x50)) / *(float*) (map + 0x60));
-            rec[0x19] = ((maxx - *(float*) (map + 0x50)) / *(float*) (map + 0x60) + 1.0);
-            rec[0x1a] = ((maxz - *(float*) (map + 0x58)) / *(float*) (map + 0x78));
-            rec[0x1b] = ((minz - *(float*) (map + 0x58)) / *(float*) (map + 0x78) + 1.0);
-            w = *(int*) map;
+            rec[0x18] = ((minx - map->f_50.f32) / map->f_60.f32);
+            rec[0x19] = ((maxx - map->f_50.f32) / map->f_60.f32 + 1.0);
+            rec[0x1a] = ((maxz - map->f_58.f32) / map->f_78.f32);
+            rec[0x1b] = ((minz - map->f_58.f32) / map->f_78.f32 + 1.0);
+            w = map->f_0;
             if (rec[0x18] < w && rec[0x19] > 0 && rec[0x1a] < w && rec[0x1b] > 0) {
                 top = 0;
                 x0 = rec[0x18] < 0 ? 0 : rec[0x18];
                 x1 = w - 1 < rec[0x19] ? w - 1 : rec[0x19];
                 z1 = w - 1 < rec[0x1b] ? w - 1 : rec[0x1b];
-                rec[0x1d] = x0 / *(int*) (map + 4);
-                rec[0x1f] = x1 / *(int*) (map + 4);
-                rec[0x1c] = (rec[0x1a] < 0 ? 0 : rec[0x1a]) / *(int*) (map + 4);
-                rec[0x1e] = z1 / *(int*) (map + 4);
+                rec[0x1d] = x0 / map->f_4;
+                rec[0x1f] = x1 / map->f_4;
+                rec[0x1c] = (rec[0x1a] < 0 ? 0 : rec[0x1a]) / map->f_4;
+                rec[0x1e] = z1 / map->f_4;
                 for (z = rec[0x1c]; z <= rec[0x1e]; z++) {
                     for (x = rec[0x1d]; x <= rec[0x1f]; x++) {
-                        if (top <= *(unsigned char*) (map + (x + z * 8) * 500 + 0x28e))
-                            top = *(unsigned char*) (map + (x + z * 8) * 500 + 0x28e);
+                        if (top <= *(unsigned char*) (((char *) map) + (x + z * 8) * 500 + 0x28e))
+                            top = *(unsigned char*) (((char *) map) + (x + z * 8) * 500 + 0x28e);
                     }
                 }
                 rec[6] = top;
@@ -146,18 +147,18 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
                     if (rec[0x1b] & (top - 1))
                         rec[0x1b] = (rec[0x1b] + top) & mask;
                 }
-                rec[4] = *(int*) (map + 0x10);
-                rec[5] = *(int*) map - 1;
-                rec[0xb] = *(int*) (map + 0x60);
-                rec[0xc] = *(int*) (map + 0x84);
-                rec[0xd] = *(int*) (map + 0x78);
-                rec[0xf] = *(int*) (map + 0x50);
-                rec[0x10] = *(int*) (map + 0x54);
-                rec[0x11] = *(int*) (map + 0x58);
-                minx = (float) rec[0x18] * *(float*) (map + 0x60) + *(float*) (map + 0x50);
-                maxx = (float) rec[0x19] * *(float*) (map + 0x60) + *(float*) (map + 0x50);
-                minz = (float) rec[0x1a] * *(float*) (map + 0x78) + *(float*) (map + 0x58);
-                maxz = (float) rec[0x1b] * *(float*) (map + 0x78) + *(float*) (map + 0x58);
+                rec[4] = map->f_10.s32;
+                rec[5] = map->f_0 - 1;
+                rec[0xb] = map->f_60.s32;
+                rec[0xc] = map->f_84.s32;
+                rec[0xd] = map->f_78.s32;
+                rec[0xf] = map->f_50.s32;
+                rec[0x10] = map->f_54.s32;
+                rec[0x11] = map->f_58.s32;
+                minx = (float) rec[0x18] * map->f_60.f32 + map->f_50.f32;
+                maxx = (float) rec[0x19] * map->f_60.f32 + map->f_50.f32;
+                minz = (float) rec[0x1a] * map->f_78.f32 + map->f_58.f32;
+                maxz = (float) rec[0x1b] * map->f_78.f32 + map->f_58.f32;
             }
         } else if (d3_InteriorSupermap != 0 && *(unsigned char*) &rec[0x26] == 0) {
             rec[0x18] = ((minx - d3_InteriorSupermap[0]) / d3_InteriorSupermap[4]);

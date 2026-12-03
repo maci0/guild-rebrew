@@ -70,7 +70,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 #define d2_PopulateGeldleiheRows d2_BuildItemList
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define WECHSEL_FORM ((char*)0x62bb44)
-#define WECHSEL_EMPTY ((char*)0x631090)
+#define WECHSEL_EMPTY str_empty
 #define WECHSEL_BUTTON1 (*(int*)0x14405d8)
 #define WECHSEL_BUTTON2 (*(int*)0x144a118)
 #define WECHSEL_ACCEPT 0

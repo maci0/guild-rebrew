@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -18,8 +19,8 @@ extern int g_14b5e10;
 extern int g_14b5e14;
 extern int g_14b5e18;
 
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl cm_SendSetHE(char, unsigned char*);
@@ -49,7 +50,7 @@ void __cdecl cm_SendCopyEntityData(void*);
 /* ADDRESS: GOLDDE 0x005a19c0 */
 int __cdecl d2_RunSpionageDialog(char* rec)
 {
-	char* q;
+	HE_ACTION_RECORD* q;
 	char* h;
 	int tries;
 	int sel[2];
@@ -70,11 +71,11 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 	q = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x18);
 	if (q != 0) {
 		for (;;) {
-			if (*(int*) (q + 0xc4) == *(int*) (rec + 4)) {
+			if (q->f_c4.s32 == *(int*) (rec + 4)) {
 				io_FormatTextBuffer(buf, 0x42c1, *(unsigned short*) rec);
 				if (d2_ShowModalMessageBox(buf, 0x101) != 0) {
-					*(pos14_7f4c00*) (q + 0x52) = gm_GameTime;
-					*(int*) (q + 0x84) = cm_SendSetHE(-1, (unsigned char*) q);
+					*(pos14_7f4c00*) (((char *) q) + 0x52) = gm_GameTime;
+					q->f_84 = cm_SendSetHE(-1, (unsigned char*) q);
 				}
 				return 0;
 			}

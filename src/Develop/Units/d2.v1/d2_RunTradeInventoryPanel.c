@@ -1,10 +1,12 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_EntitySlotTable[];
 extern char str_dollar_C[];
 extern unsigned char gm_ActiveTownIndex;
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl d2_CreateWindowTextButton(int, int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -13,7 +15,7 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_SetSlotVisibility(int, int);
 float __cdecl gm_CalcLevelProductionBonus(int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
 void __cdecl d2_DrawPanelFrame(int, int, int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
@@ -224,7 +226,7 @@ int __cdecl d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 	int idx;
 	int i;
 	int j;
-	int h;
+	OBJECT_INSTANCE* h;
 	int slot_value;
 	Ent5ba910* e;
 
@@ -1272,7 +1274,7 @@ l_5bc700:
 	for (idx = 0x776c60; idx < 0x776c90; idx += 8) {
 		int slot;
 
-		h = (int) gm_QueryEntities(*(int*) (f.v20 + 0x14), 1, 0, 0x1dd);
+		h = gm_QueryEntities(*(int*) (f.v20 + 0x14), 1, 0, 0x1dd);
 		if (*(int*) (idx + 4) == 0) {
 			continue;
 		}
@@ -1289,11 +1291,11 @@ l_5bc700:
 		} else {
 			*&f.v84 = gm_GetSeasonPrice(slot, f.v34) * 0.9;
 		}
-		j = gm_eval_SlotVoll(h, slot, j);
+		j = gm_eval_SlotVoll((int) h, slot, j);
 		if (j == 0) {
 			continue;
 		}
-		cm_SendSellObjekt(*(int*) (h + 2),
+		cm_SendSellObjekt(h->entity_id.s32,
 		             *(int*) (*(int*) 0x775318 + 4), slot, j, f.v34,
 		             (*&f.v84));
 		d2_CreateGuiWindow(*(int*) idx, 0, 0x64, 0);
@@ -1419,7 +1421,7 @@ l_5bcb82:
 	if ((*(char*) (idx + 0x20) & 1) != 0) {
 		goto l_5bcc9f;
 	}
-	h = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+	h = gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 	f.v30 = f.v10 + 0xd8;
 	for (f.v1c = 3; f.v1c != 0; f.v1c--, f.v30 += 4) {
 		j = *(int*) f.v30;
@@ -1444,7 +1446,7 @@ l_5bcb82:
 		}
 		cm_SendSellObjekt(*(int*) (0x7f4ca4
 		                      + *(unsigned short*) ADDR_774970 * 0x21c),
-		             slot_value, *(int*) (h + 2), i, f.v34, 0);
+		             slot_value, h->entity_id.s32, i, f.v34, 0);
 		d2_CreateGuiWindow(j, 0, 0x64, 0);
 	}
 l_5bcc9f:
@@ -1553,7 +1555,7 @@ l_5bcd9a:
 	l_5bced7:
 		idx = *(int*) f.v10;
 		if (idx != 0) {
-			h = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+			h = gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 			f.v30 = f.v10 + 0xd8;
 			for (f.v1c = 3; f.v1c != 0; f.v1c--, f.v30 += 4) {
 				j = *(int*) f.v30;
@@ -1565,7 +1567,7 @@ l_5bcd9a:
 				if (i <= 0) {
 					continue;
 				}
-				cm_SendSellObjekt(-1, *(int*) (h + 2), slot_value, i,
+				cm_SendSellObjekt(-1, h->entity_id.s32, slot_value, i,
 				             (gm_ActiveTownIndex), 0);
 				d2_CreateGuiWindow(j, 0,
 				             ((int*) (f.v15C + 0x64))[f.v24], 0);

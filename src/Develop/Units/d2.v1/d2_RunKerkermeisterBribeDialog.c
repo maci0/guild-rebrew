@@ -1,10 +1,12 @@
 /* Master-dialog message loop: reads the 0x11 request packet, resolves the
    object, shows the 0x6ab180 dialog and forwards the 0x39 reply while
    main_RunFrameLoop keeps the loop alive. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl amt_FindOfficeSlotByType(int, void*);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
 void* __cdecl d2_LoadForm(int, int, void*);
 void __cdecl d2_CenterDialogWindows(void*);
@@ -45,7 +47,7 @@ extern int d2_CurrentElementId;
 void __cdecl d2_RunKerkermeisterBribeDialog(void)
 {
 	Dlg005ad000 msg;
-	char* obj;
+	ENTITY_SLOT* obj;
 	void* dlg;
 	int ctl1;
 	int ctl2;
@@ -62,7 +64,7 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 		return;
 	}
 	if (he_StartHandlungSearch(2, 0, 0x39, 2, *&gm_LocalPlayerSlot) != 0) {
-		io_FormatTextBuffer(msg.pkt + 0x110, 0x19b6, *(unsigned short*) obj);
+		io_FormatTextBuffer(msg.pkt + 0x110, 0x19b6, obj->entity_index.u16);
 		d2_ShowModalMessageBox((int) (msg.pkt + 0x110), 0);
 		d3_EndCameraAndUiMode();
 		return;
@@ -71,7 +73,7 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	h = *&gm_ActiveTownIndex;
-	id = io_AppendText((char*) (0x19b1), h, h, *(unsigned short*) obj);
+	id = io_AppendText((char*) (0x19b1), h, h, obj->entity_index.u16);
 	ctl1 = d2_GetWindowListItem(dlg, 1, id);
 	ctl2 = d2_GetWindowListItem(dlg, 1, id + 1);
 	msg.ctl = ctl2;
@@ -84,18 +86,18 @@ void __cdecl d2_RunKerkermeisterBribeDialog(void)
 			d2_DialogCloseRequested = 1;
 		}
 		if (*&d2_DialogButtonAction != -1 && msg.ctl == d2_CurrentElementId) {
-			*(int*) (msg.pkt + 0x20) = *(int*) (obj + 4);
+			*(int*) (msg.pkt + 0x20) = obj->entity_id.s32;
 			*(msg.pkt + 0x1c) = 0x39;
 			*(int*) (msg.pkt + 0x24) = -1;
 			*(msg.pkt + 0x4e) = 9;
-			*(int*) (msg.pkt + 0x74) = *(int*) (obj + 4);
+			*(int*) (msg.pkt + 0x74) = obj->entity_id.s32;
 			*(int*) (msg.pkt + 0x70) = *(int*) ((unsigned long)&gm_EntityIdField +
 			                                    *&gm_LocalPlayerSlot * 0x21c);
 			h = *&gm_ActiveTownIndex;
 			*(int*) (msg.pkt + 0x78) = gm_ConvertUnitsToAmount(
 			    d2_GetControlValue(ctl1), h);
 			cm_SendLogAction((void*) ADDR_6AB168);
-			cm_RequestMoveCredits(*(int*) (obj + 4),
+			cm_RequestMoveCredits(obj->entity_id.s32,
 			             *(int*) ((unsigned long)&gm_EntityIdField + *&gm_LocalPlayerSlot * 0x21c),
 			             *(char*) &gm_ActiveTownIndex, *(int*) (msg.pkt + 0x78));
 			cm_SendCopyEntityData(msg.pkt + 0x18);

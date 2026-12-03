@@ -81,7 +81,7 @@ int __cdecl d2_RunChooseIntroMenu(void)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	g_77670a = (unsigned char) gm_DifficultyLevel;
+	g_77670a = gm_DifficultyLevel;
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(h);
 	return result;

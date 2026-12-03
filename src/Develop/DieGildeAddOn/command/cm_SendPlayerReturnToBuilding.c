@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_675908[];
 extern char str_empty[];
 
@@ -14,7 +15,7 @@ void __cdecl cm_SendPlayerReturnToBuilding(int unused)
 {
 	char* cursor;
 	int idx;
-	char* slot;
+	ENTITY_SLOT* slot;
 	int posX;
 	int posY;
 
@@ -34,12 +35,12 @@ void __cdecl cm_SendPlayerReturnToBuilding(int unused)
 			return;
 		}
 	}
-	slot = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[idx];
+	slot = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[idx];
 	if (slot == 0) {
 		return;
 	}
-	if (he_GetEntityReturnTarget(slot, &posX, &posY)) {
-		cm_RequestChrMoveToUniverse(*(int*) (slot + 4), posX, posY, g_675908);
-		cm_RequestChrWalkToDummy(*(int*) (slot + 4), posX, posY, str_empty);
+	if (he_GetEntityReturnTarget((char *) slot, &posX, &posY)) {
+		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, g_675908);
+		cm_RequestChrWalkToDummy(slot->entity_id.s32, posX, posY, str_empty);
 	}
 }

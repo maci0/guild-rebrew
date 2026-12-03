@@ -10,6 +10,7 @@
 
 // SIZE 0xe
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct
 {
 	int x0;
@@ -35,7 +36,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl cm_SendCopyEntityData(Packet*);
 
 /* ADDRESS: GOLDDE 0x00575c20 */
@@ -43,7 +44,7 @@ int __cdecl d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* work
 {
 	Packet pkt;
 	char buf[0x400];
-	char* entry;
+	OBJECT_INSTANCE* entry;
 
 	io_FormatTextBuffer(buf, 0x413a, *worker);
 	if (d2_ShowModalMessageBox(buf, 1) != 0) {
@@ -55,7 +56,7 @@ int __cdecl d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* work
 		pkt.xc = *(int*) (building + 1);
 		pkt.name = (*&gm_GameTime);
 		if (entry != 0) {
-			pkt.x60 = *(int*) (entry + 2);
+			pkt.x60 = entry->entity_id.s32;
 		} else {
 			pkt.x60 = -1;
 		}

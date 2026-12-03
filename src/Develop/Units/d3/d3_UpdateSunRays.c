@@ -1,6 +1,8 @@
 #include <math.h>
 #include <string.h>
 /* Scene camera; inferred owner in d3_camera.h. */
+#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_ActiveCamera;
 /* Sun-ray state shared with sonnenstrahlen.c. */
 extern char* SonnenstrahlenObjekt;
@@ -23,7 +25,7 @@ void __cdecl d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 /* Gold and TL name the scene lookup, the sun-ray teardown and the state flag differently. */
 #if defined(REBREW_GOLD)
 extern int SonnenstrahlenAktiv;
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+D3_OBJECT_VIEW_GOLD* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 void __cdecl d3_DestroySonnenstrahlen(char*);
 
 /* ADDRESS: GOLD 0x004172e0 */
@@ -47,12 +49,12 @@ void __cdecl d3_UpdateSunRays(char* object)
 		d3_SetNodePosition(object, position);
 	}
 	{
-		char* light;
+		D3_OBJECT_VIEW_GOLD* light;
 		float rotation[3];
 
 		light = d3_FindSceneObjectGold(0, 8, 0, "pLicht");
 		if (light != 0) {
-			a = *(float*) (light + 0x88) - *(float*) (object + 0x88);
+			a = light->f_88.f32 - *(float*) (object + 0x88);
 			if (fabs(a) >= 0.009999999776482582) {
 				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (object + 0x88);
 				rotation[0] = 0.0f;
@@ -113,7 +115,7 @@ extern float g_662b28;
 extern double g_662958;
 extern double g_662b38;
 extern double dbl_1_0;
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
+D3_OBJECT_VIEW_TL* __cdecl d3_FindSceneObject(char*, int, char*, char*);
 void __cdecl d3_DestroySunRayObject(char*);
 
 /* ADDRESS: GOLDTL 0x00418860 */
@@ -138,12 +140,12 @@ void __cdecl d3_UpdateSunRays(char* obj)
 		d3_SetNodePosition(obj, vec);
 	}
 	{
-		char* light;
+		D3_OBJECT_VIEW_TL* light;
 		float pos[3];
 
 		light = d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
-			a = *(float*) (light + 0x88) - *(float*) (obj + 0x88);
+			a = light->f_88.f32 - *(float*) (obj + 0x88);
 			if (fabs(a) >= 0.01) {
 				pos[1] = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
 				pos[0] = 0.0f;

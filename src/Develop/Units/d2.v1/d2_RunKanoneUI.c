@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef unsigned char u8;
 #if !defined(REBREW_GOLD)
 extern int d2_ScreenHeight, g_1040494;
@@ -121,7 +122,7 @@ void __cdecl d2_RestoreHudPanels(void);
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDE 0x0056c8d0 */
-void __cdecl d2_RunKanoneUI(int obj)
+void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
 {
     int flags;
     int tbl;
@@ -150,10 +151,10 @@ void __cdecl d2_RunKanoneUI(int obj)
     memset(S, 0, sizeof(S));
     flags |= 0x80;
     *(int*) ((char*) S + 0x68) = gm_GameTicks;
-    if (*(int*) (obj + 0x61) == 0)
+    if (obj->f_61.s32 == 0)
         return;
 
-    res = (char*) gm_LookupSlot170ByKey(*(int*) (obj + 1));
+    res = (char*) gm_LookupSlot170ByKey(obj->entity_id.s32);
     if (res == 0) {
         id = cm_SendSlotAddNCta((char*) obj);
         if (id != -1) {
@@ -163,12 +164,12 @@ void __cdecl d2_RunKanoneUI(int obj)
                     main_RunFrameLoop(i, 0x20007);
             } while (i == 0);
         }
-        res = (char*) gm_LookupSlot170ByKey(*(int*) (obj + 1));
+        res = (char*) gm_LookupSlot170ByKey(obj->entity_id.s32);
         if (res == 0)
             return;
     }
 
-    gm_SetSlotCallback(*(int*) (obj + 1), (void*) KANONE_CB_FN, (void*) KANONE_CB_ARG);
+    gm_SetSlotCallback(obj->entity_id.s32, (void*) KANONE_CB_FN, (void*) KANONE_CB_ARG);
     flags = (flags & 0xffffdef7) | 0x10000;
     g = (int*) d3_ActiveCamera;
     p[0] = *(float*) ((char*) g + 0x4c);
@@ -233,9 +234,9 @@ void __cdecl d2_RunKanoneUI(int obj)
     if (g_6b89c0 != 0)
         d3_ResetSkyDomeNormals((char*) g_6b89c0, 1);
 
-    d3_ComputeObjectWorldBounds(f0, f1, (char*) *(int*) (obj + 0x61));
-    if (g_9a9200[0] != *(int*) (obj + 1)) {
-        g_9a9200[0] = *(int*) (obj + 1);
+    d3_ComputeObjectWorldBounds(f0, f1, (char*) obj->f_61.s32);
+    if (g_9a9200[0] != obj->entity_id.s32) {
+        g_9a9200[0] = obj->entity_id.s32;
         g_9a9200[5] = 0;
         g_9a9200[6] = 0;
         g_9a9200[7] = 0;
@@ -244,7 +245,7 @@ void __cdecl d2_RunKanoneUI(int obj)
         g_9a9200[4] = *(int*) &v[2];
     }
 
-    d3_TransformPoint((char*) *(int*) (obj + 0x61), (float*) (*(char**) (obj + 0x61) + 0x4c), (float*) S);
+    d3_TransformPoint((char*) obj->f_61.s32, (float*) (obj->f_61.p + 0x4c), (float*) S);
     dt = (f1[1] - f0[1]) * 0.800000012f;
     *(int*) ((char*) S + 0x10) = g_9a9200[2];
     *(int*) ((char*) S + 0x14) = g_9a9200[3];
@@ -282,8 +283,8 @@ void __cdecl d2_RunKanoneUI(int obj)
     for (i = 0; i < 3; i++)
         d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + i * 4), 0);
     d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + *(int*) ((char*) S + 0xa0) * 4), 1);
-    d3_SetSubtreeVisible(*(int*) (obj + 0x61), 0);
-    he_SetGfxInfoEnabledByKey(*(int*) (obj + 0x61), 0);
+    d3_SetSubtreeVisible(obj->f_61.s32, 0);
+    he_SetGfxInfoEnabledByKey(obj->f_61.s32, 0);
     d2_DialogButtonAction = -1;
     d3_UpdateCannonAimMatrices((char*) S);
     *(int*)(d2_KanoneHitTable + 0x70) = -1;
@@ -307,11 +308,11 @@ void __cdecl d2_RunKanoneUI(int obj)
             if (*(int*) (res + 4) == 0) {
                 if (d2_DialogButtonAction != -1) {
                     if (d2_CurrentElementId == *(int*) ((char*) S + 0xc8))
-                        d2_SwitchKanoneMode(obj, (int) S, (int) res, 0, 0x2656c7);
+                        d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 0, 0x2656c7);
                     else if (d2_CurrentElementId == *(int*) ((char*) S + 0xcc))
-                        d2_SwitchKanoneMode(obj, (int) S, (int) res, 1, 0x2656c7);
+                        d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 1, 0x2656c7);
                     else if (d2_CurrentElementId == *(int*) ((char*) S + 0xd0))
-                        d2_SwitchKanoneMode(obj, (int) S, (int) res, 2, 0x2656c7);
+                        d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 2, 0x2656c7);
                 }
                 if (*(int*) (res + 4) == 0 && d2_CheckKanoneFireInput((char*) S)) {
                     d2_FireKanone(S, (char*) obj);
@@ -343,8 +344,8 @@ void __cdecl d2_RunKanoneUI(int obj)
         d3_DestroyObject(*(int*) ((char*) S + 0x9c));
     if (*(int*) ((char*) S + 0x98) != 0)
         d3_DestroyObject(*(int*) ((char*) S + 0x98));
-    d3_SetSubtreeVisible(*(int*) (obj + 0x61), 1);
-    he_SetGfxInfoEnabledByKey(*(int*) (obj + 0x61), 1);
+    d3_SetSubtreeVisible(obj->f_61.s32, 1);
+    he_SetGfxInfoEnabledByKey(obj->f_61.s32, 1);
     for (i = 0; i < count; i++)
         ((D2_CONTROL_TL*)d2_Controls)[idx[i]].value_048 = 0;
     d3_SetViewport((g_6a376c - g_6a3764),
@@ -367,5 +368,5 @@ void __cdecl d2_RunKanoneUI(int obj)
     d3_PrecacheAllSceneTextures(1);
     d2_ReleaseOverlaySprite(sp);
     d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
-    gm_SetSlotCallback(*(int*) (obj + 1), 0, 0);
+    gm_SetSlotCallback(obj->entity_id.s32, 0, 0);
 }

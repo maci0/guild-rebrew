@@ -17,7 +17,7 @@ typedef struct OBJECT_INSTANCE {
         int s32;
         unsigned int u32;
     } f_6;
-    unsigned char pad_a[0x4]; /* +0x00a */
+    int f_a; /* +0x00a */
     int f_e; /* +0x00e */
     union { /* +0x012 */
         char c;
@@ -28,9 +28,14 @@ typedef struct OBJECT_INSTANCE {
         unsigned char u8;
     } f_13;
     int children; /* +0x014 */
-    unsigned char pad_18[0x4]; /* +0x018 */
+    union { /* +0x018 */
+        char *p;
+        unsigned int u32;
+    } f_18;
     union { /* +0x01c..+0x01f */
         int s32;
+        unsigned int u32;
+        short s16;
         char c[4];
         unsigned char u8[4];
     } f_1c;
@@ -47,8 +52,10 @@ typedef struct OBJECT_INSTANCE {
         char c[4];
     } f_25;
     union { /* +0x029 */
+        char *p;
         int s32;
         unsigned int u32;
+        void *vp;
     } f_29;
     union { /* +0x02d */
         int s32;
@@ -57,11 +64,15 @@ typedef struct OBJECT_INSTANCE {
     char f_31; /* +0x031 */
     char f_32; /* +0x032 */
     char f_33; /* +0x033 */
-    unsigned char pad_34[0x3]; /* +0x034 */
+    unsigned char pad_34[0x2]; /* +0x034 */
+    union { /* +0x036 */
+        char c;
+        unsigned char u8;
+    } f_36;
     unsigned char f_37; /* +0x037 */
     unsigned char pad_38[0x3]; /* +0x038 */
     char *f_3b; /* +0x03b */
-    unsigned char pad_3f[0x4]; /* +0x03f */
+    char *next; /* +0x03f */
 } OBJECT_INSTANCE;
 #pragma pack(pop)
 

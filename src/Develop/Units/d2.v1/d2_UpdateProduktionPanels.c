@@ -3,6 +3,7 @@
 /* Panel table entry. The 0x58 entry stride comes from the entry addressing in
  * this body (index * 0x58). The named fields are the offsets this body reads
  * or writes; bytes that no access reaches stay padding. */
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
 {
 	int x0;
@@ -31,8 +32,8 @@ int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
 int __cdecl d2_AddWindowImage(int x, int y, int a3, int win, int a5);
 void __cdecl d2_DestroyElement(int id);
 int __cdecl gm_GetElapsedMinutes(void* a, void* b);
-void* __cdecl he_StartHandlungSearch(int n, ...);
-void* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int n, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
@@ -60,7 +61,7 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 	Panel* p;
 	int stock[0xb8 / 4];
 	unsigned char* obj;
-	void* row;
+	HE_ACTION_RECORD* row;
 	int i;
 	int k;
 	int y;
@@ -145,15 +146,15 @@ void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelC
 			row = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (obj + 1));
 		} else {
 			row = he_StartHandlungSearch(2, 0, 8, 3, *(int*) (obj + 1));
-			while (row != 0 && (int) *(unsigned short*) ((char*) row + 0xac) != p->x0) {
+			while (row != 0 && (int) row->f_ac.u16 != p->x0) {
 				row = he_fn_Handlung();
 			}
 		}
-		if (row != 0 && (*(int*) ((char*) row + 0x14) != 0 || *(int*) ((char*) row + 0x18) != 0)) {
+		if (row != 0 && (row->f_14 != 0 || row->f_18 != 0)) {
 			if (p->c[3] < 0) {
 				p->c[3] = d2_AddElementToWindow(0xd, 5, 0x4fd, p->c[1]);
 			}
-			span = *(int*) ((char*) row + 0x18) + *(int*) ((char*) row + 0x14);
+			span = row->f_18 + row->f_14;
 			t1 = gm_GetElapsedMinutes(((char*) row + 0x44), ((char*) row + 0x52));
 			t2 = gm_GetElapsedMinutes(((char*) row + 0x44), gm_GameTime);
 			D2_CTL_V1F4(p->c[2]) = (float) t2 / (float) t1;

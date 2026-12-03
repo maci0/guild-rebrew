@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_d3d.h"
 extern float flt_1;
+extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 /* ADDRESS: GOLD 0x00436510 */
 void __cdecl d3d_DrawTriangleList(int a, int b, unsigned int c)
@@ -14,7 +15,7 @@ void __cdecl d3d_DrawTriangleList(int a, int b, unsigned int c)
 			obj, 4, 0x1c4, b, c, 0x1c);
 		d3d_LastResult = result;
 		if (result)
-			d3d_LogResultError((char*)0x5f944c, 0x1f0, (char*)0x5f98c8);
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1f0, (char*)0x5f98c8);
 	}
 }
 
@@ -110,7 +111,7 @@ void __cdecl d3d_ApplyRenderOptions(unsigned char* options)
     }
     d3d_LastResult = ((D3D_OPTION_STATE)(*(void***)d3d_Device)[24])(d3d_Device, 4, 0);
     if (d3d_LastResult != 0)
-        d3d_LogResultError((char*)0x5f944c, 0x25d, (char*)0x5f9a20);
+        d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x25d, (char*)0x5f9a20);
     OPTION_STATE(0x23, 0, 0x25e, 0x5f99c0);
     if ((*options & 1) && (*(unsigned char*)0xfe798c & 0x40))
         OPTION_STATE(2, 2, 0x261, 0x5f9e78);
@@ -154,7 +155,7 @@ void __cdecl d3d_SetViewportProjection(float width, float height, float x, float
         d3d_LastResult = ((int (__stdcall*)(void*, void*))
             (*(void***)object)[17])(object, viewport);
         if (d3d_LastResult != 0)
-            d3d_LogResultError((char*)0x5f944c, 0x294, (char*)0x5fa30c);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x294, (char*)0x5fa30c);
         *(float*)0x5f9430 = width;
         *(float*)0x5f9434 = height;
         *(float*)0x5f9438 = x;
@@ -173,12 +174,12 @@ void __cdecl d3d_SetViewportProjection(float width, float height, float x, float
         d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
             (*(void***)object)[25])(object, 1, matrix);
         if (d3d_LastResult != 0)
-            d3d_LogResultError((char*)0x5f944c, 0x2a1, (char*)0x5fa2c0);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2a1, (char*)0x5fa2c0);
         object = d3d_Device;
         d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
             (*(void***)object)[25])(object, 2, matrix);
         if (d3d_LastResult != 0)
-            d3d_LogResultError((char*)0x5f944c, 0x2a2, (char*)0x5fa270);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2a2, (char*)0x5fa270);
         matrix[15] = nearClip;
         matrix[11] = 1.0f;
         matrix[10] = nearClip / (farClip - nearClip) + flt_1;
@@ -186,7 +187,7 @@ void __cdecl d3d_SetViewportProjection(float width, float height, float x, float
         d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
             (*(void***)object)[25])(object, 3, matrix);
         if (d3d_LastResult != 0)
-            d3d_LogResultError((char*)0x5f944c, 0x2a6, (char*)0x5fa218);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2a6, (char*)0x5fa218);
         *(float*)0x5f9440 = nearClip;
         *(float*)0x5f9444 = farClip;
     }

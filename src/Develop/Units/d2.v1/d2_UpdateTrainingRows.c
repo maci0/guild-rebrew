@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLDDE)
 #define TRAINING_ENTITY_LIST 0x78c560
 #define TRAINING_ENTITY_LIST_END 0x78c5e0
@@ -28,13 +29,13 @@ extern int g_775334;
 
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_DestroyElement(int);
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl d2_AddWindowField(int, int, int, int, int);
 int __cdecl d2_GetControlValue(int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
@@ -46,7 +47,7 @@ float __cdecl gm_GetEntityHealthRatio(char*);
 /* ADDRESS: GOLDDE 0x005a8c90 */
 unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 {
-	unsigned short* item;
+	OBJECT_INSTANCE* item;
 	int* list;
 	int i;
 	int j;
@@ -104,9 +105,9 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 		d2_DrawSegmentedBar(0x50, 0x25, *(unsigned char*) (d2_TrainingRows[i].entity + 0x82), 0x4f1);
 		item = gm_QueryEntities(*(int*) (d2_TrainingRows[i].entity + 0x178), 1, 5);
 		while (item) {
-			if ((char)((OBJECT_PROTOTYPE*)lpObjektePROT)[*item].kind != '\t') {
+			if ((char)((OBJECT_PROTOTYPE*)lpObjektePROT)[item->type.u16].kind != '\t') {
 				for (j = 0; j < 6; j++) {
-					if (d2_TrainingRows[i].item[j].objekt_id == *item)
+					if (d2_TrainingRows[i].item[j].objekt_id == item->type.u16)
 						goto present;
 				}
 				d2_SetForm(dialog, form);
@@ -117,11 +118,11 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 				goto present;
 			found_item_slot:
 				d2_TrainingRows[i].item[j].button = d2_AddWindowField(j * 0x36 + 0x50, i * 0x78 + 0x28,
-					*item + 0xdf, 10, d2_CurrentWindowId);
-				d2_TrainingRows[i].item[j].objekt_id = *item;
+					item->type.u16 + 0xdf, 10, d2_CurrentWindowId);
+				d2_TrainingRows[i].item[j].objekt_id = item->type.u16;
 			present:
 				v = d2_GetControlValue(d2_TrainingRows[i].item[j].button);
-				d2_CreateGuiWindow(d2_TrainingRows[i].item[j].button, 0, *(int*) ((char*) item + 0xe), v);
+				d2_CreateGuiWindow(d2_TrainingRows[i].item[j].button, 0, item->f_e, v);
 			}
 			item = gm_NextEntityQueryMatch();
 		}

@@ -1,4 +1,7 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -86,10 +89,10 @@ int __cdecl CountDisplayCounters(void);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
 int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
@@ -122,8 +125,8 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 	int hwnd;
 	BUILDING_PROTOTYPE* t;
 	int j;
-	char* p;
-	unsigned char* e;
+	HE_ACTION_RECORD* p;
+	ENTITY_SLOT* e;
 
 	btnB = 0;
 	btnA = 0;
@@ -192,10 +195,10 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 		p = he_StartHandlungSearch(2, 0, 0x16, 3, *(int*) (obj + 1));
 		if (p != 0) {
 			while (p != 0) {
-				if (p[0xac] == 2) {
+				if (p->f_ac.c == 2) {
 					cnt2++;
 				}
-				else if (p[0xac] == 3) {
+				else if (p->f_ac.c == 3) {
 					cnt3++;
 				}
 				p = he_fn_Handlung();
@@ -293,19 +296,19 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 					if (i != 2) {
 						int target = (i != 0) + 2;
 						for (p = he_StartHandlungSearch(2, 0, 0x16, 3, *(int*) (obj + 1)); p != 0; p = he_fn_Handlung()) {
-							if (*(unsigned char*) (p + 0xac) == target) {
-								e = gm_LookupEntityRecordById(*(int*) (p + 0xb0));
+							if (p->f_ac.u8[0] == target) {
+								e = gm_LookupEntityRecordById(p->f_b0);
 								if (e != 0) {
-									*(char*) (e + 0x188) = 1;
+									e->selected = 1;
 								}
 							}
 						}
 					}
 					else {
 						for (p = he_StartHandlungSearch(2, 0, 0x6c, 3, *(int*) (obj + 1)); p != 0; p = he_fn_Handlung()) {
-							e = gm_LookupEntityRecordById(*(int*) (p + 0xac));
+							e = gm_LookupEntityRecordById(p->f_ac.s32);
 							if (e != 0) {
-								*(char*) (e + 0x188) = 1;
+								e->selected = 1;
 							}
 						}
 					}

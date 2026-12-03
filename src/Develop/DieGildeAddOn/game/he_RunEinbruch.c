@@ -95,7 +95,7 @@ void __cdecl he_RunEinbruch(char* e)
 {
 	int flag;
 	char* px;
-	char* cnt2;
+	OBJECT_INSTANCE* cnt2;
 	int num;
 	BUILDING_RECORD* pa;
 	int hits;
@@ -323,10 +323,10 @@ void __cdecl he_RunEinbruch(char* e)
 					p++;
 				} while (--n);
 			}
-			cnt2 = (char*) gm_QueryEntities(*(int*) (pb + 0x5d), 1, 0, 0xca);
+			cnt2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (pb + 0x5d), 1, 0, 0xca);
 			if (cnt2 != 0) {
-				while (*(int*) (cnt2 + 0x2a) != pa->entity_id.s32) {
-					cnt2 = (char*) gm_NextEntityQueryMatch();
+				while (*(int*) (((char *) cnt2) + 0x2a) != pa->entity_id.s32) {
+					cnt2 = gm_NextEntityQueryMatch();
 					if (cnt2 == 0) {
 						break;
 					}
@@ -335,7 +335,7 @@ void __cdecl he_RunEinbruch(char* e)
 			if (cnt2 == 0) {
 				fv = 0.001f;
 			} else {
-				num = *(unsigned char*) (cnt2 + 0x37);
+				num = cnt2->f_37;
 				fv = (float) num * 0.01;
 				if (0.001f > fv) {
 					fv = 0.001f;
@@ -396,35 +396,35 @@ void __cdecl he_RunEinbruch(char* e)
 		}
 		if (cnt2 != 0) {
 			if (num != 0) {
-				cnt2 = (char*) gm_QueryEntities(*(int*) (cnt2 + 0x14), 1, 5);
+				cnt2 = (OBJECT_INSTANCE*) gm_QueryEntities(cnt2->children, 1, 5);
 				while (cnt2 != 0) {
 					unsigned short r;
 
 					r = gm_RandomMod(0x64) & 0xffff;
-					if (r > 0x32 && *(unsigned short*) cnt2 != 0x1c7
-					        && *(unsigned short*) cnt2 != 0x1c4
-					        && *(unsigned short*) cnt2 != 0x1c5
-					        && *(unsigned short*) cnt2 != 0x1c6
-					        && *(unsigned short*) cnt2 != 0x2af
-					        && *(unsigned short*) cnt2 != 0x2b0
-					        && *(unsigned short*) cnt2 != 0x1c1
-					        && *(unsigned short*) cnt2 != 0x1c2
-					        && *(unsigned short*) cnt2 != 0x1c3) {
-						num = ((float) gm_GetMsgField((char *) pa, cnt2)
+					if (r > 0x32 && cnt2->type.u16 != 0x1c7
+					        && cnt2->type.u16 != 0x1c4
+					        && cnt2->type.u16 != 0x1c5
+					        && cnt2->type.u16 != 0x1c6
+					        && cnt2->type.u16 != 0x2af
+					        && cnt2->type.u16 != 0x2b0
+					        && cnt2->type.u16 != 0x1c1
+					        && cnt2->type.u16 != 0x1c2
+					        && cnt2->type.u16 != 0x1c3) {
+						num = ((float) gm_GetMsgField((char *) pa, (char *) cnt2)
 						        * ((float) hits * 0.1));
 						if (num < 1) {
 							num = 1;
 						}
 						sprintf(b100, "%i %s$A", num,
-						        *(char**) (*(unsigned short*) cnt2 * 8 + (int) d2_ObjektNameTable));
+						        *(char**) (cnt2->type.u16 * 8 + (int) d2_ObjektNameTable));
 						strcat(b400, b100);
 						cm_SendSellObjekt(*(int*) (pb + 2), *(int*) (q + 2),
-						        *(unsigned short*) cnt2, *(int*) (cnt2 + 2),
+						        cnt2->type.u16, cnt2->entity_id.s32,
 						        (char) gm_ActiveTownIndex);
-						flag = (gm_GetSeasonPrice(*(unsigned short*) cnt2,
+						flag = (gm_GetSeasonPrice(cnt2->type.u16,
 						        (char) gm_ActiveTownIndex) * (float) num + (float) flag);
 					}
-					cnt2 = (char*) gm_NextEntityQueryMatch();
+					cnt2 = gm_NextEntityQueryMatch();
 				}
 			} else {
 				strcpy(b400, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
@@ -450,7 +450,7 @@ void __cdecl he_RunEinbruch(char* e)
 		if (cnt2 != 0) {
 			q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 			if (q != 0) {
-				cm_SendRemoveLinkedObject(*(int*) (q + 1), -1, *(int*) (cnt2 + 2));
+				cm_SendRemoveLinkedObject(*(int*) (q + 1), -1, cnt2->entity_id.s32);
 				he_FreeAction(e);
 				return;
 			}

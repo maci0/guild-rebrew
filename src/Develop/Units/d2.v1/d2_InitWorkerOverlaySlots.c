@@ -3,6 +3,7 @@ extern char* gm_MarketEntity;  /* 0x773d78 */
 extern int g_14abc14;
 extern int d2_CurrentWindowId;    /* 0x772514 */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_dollar_C[];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
@@ -29,13 +30,11 @@ void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 #define ADDR_777CDC 0x72027c
 #define ADDR_777CC0 0x720260
 #define ADDR_777CE8 0x720288
-#define ADDR_6811B0 0x62b800
 #define ADDR_777CC4 0x720264
 #else
 #define ADDR_777CDC 0x777cdc
 #define ADDR_777CC0 0x777cc0
 #define ADDR_777CE8 0x777ce8
-#define ADDR_6811B0 0x6811b0
 #define ADDR_777CC4 0x777cc4
 #endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
@@ -59,7 +58,7 @@ void __cdecl d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
         p++;
     } while ((int) p < ADDR_777CE8);
     d2_SetForm(*(int*) (windowContext + 0x234), 1);
-    io_AppendText((char*) (ADDR_6811B0));
+    io_AppendText(str_dollar_C);
     io_AppendText((char*) (0x1a1f));
     d2_SetForm(*(int*) (windowContext + 0x234), 3);
     v = gm_CollectEntityCarts(entityName, (void**) ADDR_777CC4);

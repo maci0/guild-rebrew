@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char str_empty[];
 extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
@@ -70,7 +71,7 @@ void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 {
 	int mode;
 	char* side;
-	char* rec;
+	OBJECT_INSTANCE* rec;
 	int pay;
 	int screen;
 	int qlo;
@@ -108,9 +109,9 @@ void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	d2_ShowStatusBanner(str_empty);
 	if (*(int*) (self + 0x10c) != -1) {
 		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10c));
-		rec = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
+		rec = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
 		if (rec == 0) {
-			rec = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
+			rec = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
 		}
 	}
 	if (g_68b79c == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
@@ -264,7 +265,7 @@ void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				if (*(int*) (cur + 0xa) == *(unsigned short*) cut_CombatDefenderEntity && rec != 0) {
 					if (g_68b79c == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
 						fcn_0050d490(cur);
-						cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (cur + 6), *(unsigned short*) cur,
+						cm_SendSellObjekt(rec->entity_id.s32, *(int*) (cur + 6), *(unsigned short*) cur,
 							*(int*) (cur + 0xe), gm_ActiveTownIndex, 0);
 					}
 					gm_GetSeasonPrice(*(unsigned short*) cur, gm_ActiveTownIndex);
@@ -338,7 +339,7 @@ sync:
 					sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) ent * 2]);
 					strcat(buf, small);
 					if (g_68b79c == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
-						cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (cur + 2), *(unsigned short*) ent, n, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(rec->entity_id.s32, *(int*) (cur + 2), *(unsigned short*) ent, n, gm_ActiveTownIndex, 0);
 					}
 					sum = (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (double) n + (double) sum);
 					ent = gm_NextEntityQueryMatch();
@@ -449,7 +450,7 @@ reduce:
 							sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) p * 2]);
 							strcat(buf, small);
 							if (g_68b79c == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
-								cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (cur + 2), *(unsigned short*) p, n, gm_ActiveTownIndex, 0);
+								cm_SendSellObjekt(rec->entity_id.s32, *(int*) (cur + 2), *(unsigned short*) p, n, gm_ActiveTownIndex, 0);
 							}
 							sum = (gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n + (double) sum);
 							p = gm_NextEntityQueryMatch();

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_view_tl.h"
 void __cdecl d3_SetIdentityMatrix4x4(float*);
 void __cdecl d3_ComposeNodeMatrix(int, int, float*, float*);
 void __cdecl d3_MultiplyAffineMatrices(float*, float*, float*);
@@ -27,29 +28,29 @@ void __cdecl d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 #else
 /* ADDRESS: GOLDTL 0x00455700 */
 /* ADDRESS: GOLDDE 0x0044aec0 */
-void __cdecl d3_BuildViewMatrix(char* node, char flag, float* mat, float* out)
+void __cdecl d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
 {
 	float tmp[16];
 	char* parent;
 
-	parent = *(char**) (node + 0x1fc);
+	parent = node->eltern.p;
 	if (flag != 0) {
-		*(float*) (node + 0x1bc) = 0.0f;
-		*(float*) (node + 0x1c0) = 0.0f;
-		*(float*) (node + 0x1c4) = 0.0f;
+		node->f_1bc = 0.0f;
+		node->f_1c0 = 0.0f;
+		node->f_1c4 = 0.0f;
 	} else {
-		mat[12] += *(float*) (node + 0x6c);
-		mat[13] += *(float*) (node + 0x70);
-		mat[14] += *(float*) (node + 0x74);
-		*(float*) (node + 0x1bc) = *(float*) (node + 0x4c) - *(float*) (node + 0x6c) + *(float*) (node + 0x78);
-		*(float*) (node + 0x1c0) = *(float*) (node + 0x50) - *(float*) (node + 0x70) + *(float*) (node + 0x7c);
-		*(float*) (node + 0x1c4) = *(float*) (node + 0x54) - *(float*) (node + 0x74) + *(float*) (node + 0x80);
+		mat[12] += node->f_6c.f32;
+		mat[13] += node->f_70.f32;
+		mat[14] += node->f_74.f32;
+		node->f_1bc = node->f_4c.f32 - node->f_6c.f32 + node->f_78.f32;
+		node->f_1c0 = node->f_50.f32 - node->f_70.f32 + node->f_7c.f32;
+		node->f_1c4 = node->f_54.f32 - node->f_74.f32 + node->f_80.f32;
 	}
 	if (parent != 0) {
-		fcn_005eb970(tmp, mat, (float*) (node + 0x18c));
+		fcn_005eb970(tmp, mat, (float*) (((char *) node) + 0x18c));
 		d3_BuildViewMatrix(parent, flag, tmp, out);
 	} else {
-		fcn_005eb970(out, mat, (float*) (node + 0x18c));
+		fcn_005eb970(out, mat, (float*) (((char *) node) + 0x18c));
 	}
 }
 #endif

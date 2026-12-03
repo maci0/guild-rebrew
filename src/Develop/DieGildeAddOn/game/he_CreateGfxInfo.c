@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char g_7766bb;
 #include <stdio.h>
 #include "he_tables.h"
@@ -12,7 +13,7 @@ char* __cdecl he_CreateAnimatedEntityMarker(char*, char*, char*);
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */
 /* ADDRESS: GOLDDE 0x0052cda0 */
-void __cdecl he_CreateGfxInfo(unsigned char* p, char* name, char* entity)
+void __cdecl he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 {
 	char buf[0x200];
 	Rec7dc6e0* slot;
@@ -37,9 +38,9 @@ void __cdecl he_CreateGfxInfo(unsigned char* p, char* name, char* entity)
 		d3_SelectSceneContext(saved, 1);
 	} else {
 		slot->b = (char*) p;
-		slot->a = *(int*) (p + 4);
+		slot->a = p->serial;
 		slot->c = 0;
-		*(unsigned char**) (p + 0x88) = (unsigned char*) slot;
+		p->f_88.up = (unsigned char*) slot;
 		he_CreateAnimatedEntityMarker((char*) slot, name, entity);
 		d3_SelectSceneContext(saved, 1);
 	}

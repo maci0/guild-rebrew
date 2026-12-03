@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 typedef struct {
 	int v[9];
 } blk24;
@@ -12,7 +13,7 @@ blk24 ch_PickupAnimName = { { 0x7a657073, 0x2f6c6169, 0x686e6965, 0x646e6561, 0x
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(int), int, int, int);
+CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(int), int, int, int);
 char* __cdecl ch_CreateAction(char*, int, ...);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);
 void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
@@ -46,7 +47,7 @@ void __cdecl cut_StartCombatAttack(int* p)
 	WEAPON_SPEC* r;
 	char* q;
 	char* c;
-	char* task;
+	CH_ACTION_RECORD* task;
 	ENTITY_SLOT* rec;
 	ENTITY_SLOT* ent;
 	int save;
@@ -108,12 +109,12 @@ make_task:
 			else task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
 		} else if (i != 0) task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 6, 0x2e, 1);
 		else task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
-		*(float*) (task + 0x178) = 1.4f;
-		*(int**) (task + 0x17c) = (int *) ent;
-		*(unsigned short**) (task + 0x180) = (unsigned short *) rec;
-		*(int*) (task + 0x184) = ext;
-		*(int*) (task + 0x188) = *(int*) (save + 4);
-		strcpy(task + 0xf0, ((char *) r) + 0x11);
+		task->unbekannt_178 = 1.4f;
+		task->f_17c.ip = (int *) ent;
+		task->f_180.u16p = (unsigned short *) rec;
+		task->f_184 = ext;
+		task->f_188 = *(int*) (save + 4);
+		strcpy(((char *) task) + 0xf0, ((char *) r) + 0x11);
 		if ((r->f_0 == 0x16e || r->f_0 == 0x172) && i != 0) {
 			p[0] = -1;
 			p[1] = 0;
@@ -131,11 +132,11 @@ block_174:
 	}
 	task = ch_CreateQueuedAction(rec->f_184.p,
 	                    (void (__cdecl*)(int)) cut_FinishBombThrow, 6, 0x2e, 1);
-	*(int**) (task + 0x17c) = (int *) ent;
-	*(unsigned short**) (task + 0x180) = (unsigned short *) rec;
-	*(int*) (task + 0x184) = p[5];
-	*(int*) (task + 0x188) = p[6];
-	*(blk24*) (task + 0xf0) = ch_PickupAnimName;
+	task->f_17c.ip = (int *) ent;
+	task->f_180.u16p = (unsigned short *) rec;
+	task->f_184 = p[5];
+	task->f_188 = p[6];
+	*(blk24*) (((char *) task) + 0xf0) = ch_PickupAnimName;
 	if (*(int*) (((char*) cut_ActivePlayerEntity) + 4) == g_68b79c) {
 		unsigned int tileX;
 		q = rec->f_184.p;
@@ -158,11 +159,11 @@ label_4d84fc:
 	}
 	task = ch_CreateQueuedAction(rec->f_184.p,
 	                    (void (__cdecl*)(int)) cut_FinishPotThrow, 5, 0x2e, 1);
-	*(unsigned short**) (task + 0x17c) = (unsigned short *) rec;
-	*(int*) (task + 0x180) = p[5];
-	*(int*) (task + 0x184) = p[6];
-	*(int*) (task + 0x188) = *(int*) (save + 4);
-	strcpy(task + 0xf0, ((char *) r) + 0x11);
+	task->f_17c.u16p = (unsigned short *) rec;
+	task->f_180.s32 = p[5];
+	task->f_184 = p[6];
+	task->f_188 = *(int*) (save + 4);
+	strcpy(((char *) task) + 0xf0, ((char *) r) + 0x11);
 	ch_CreateAction(rec->f_184.p, 0x3b,
 	             cut_RandMod(0x1e) + 0x8c);
 	sb_PlayVoice((char*) cut_BombSampleBank, "topfwerfen_s", 1, 0x3f, 0x7f, 0, 0);

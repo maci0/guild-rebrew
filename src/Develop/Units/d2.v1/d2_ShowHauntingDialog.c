@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_6a96d8[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -68,7 +69,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 	int id;
 	int h;
 	char* v;
-	char* hh;
+	ENTITY_SLOT* hh;
 
 	for (i = 0; i < 20; i++) {
 		q[i] = 0;
@@ -112,7 +113,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 				hh = 0;
 				for (i = 0; i < 768; i++) {
 					if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_17c[0xc]) != 0) {
-						hh = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]);
+						hh = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[i]);
 						break;
 					}
 				}
@@ -132,8 +133,8 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 					*(int*) (req + 0x30) = gm_GameTimeSliceDword;
 					*(short*) (req + 0x34) = gm_GameTimeTailWord;
 					*(int*) (req + 0x5c) = *(int*) (v + 4);
-					*(int*) (req + 0x60) = *(int*) (hh + 4);
-					*(int*) (req + 0x38) = *(int*) (hh + 4);
+					*(int*) (req + 0x60) = hh->entity_id.s32;
+					*(int*) (req + 0x38) = hh->entity_id.s32;
 					if (*(int*) (v + 0x170) != 0) {
 						*(int*) (req + 0x58) = *(int*) (*(int*) (v + 0x170) + 1);
 					} else if (*(int*) (v + 0x16c) != 0) {

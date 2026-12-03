@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_85a224[];
 #include "Develop/client_types.h"
 typedef struct { unsigned char kind, unknown01[0x24c]; } BuildingProto5167c0;
@@ -54,16 +55,16 @@ void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
 	int count;
 	int i;
 	BUILDING_PROTOTYPE* rec;
-	unsigned char* entity;
+	OBJECT_INSTANCE* entity;
 	unsigned char* obj;
 	unsigned char** p;
 
 	mode = gm_GetSeason(&(*(char*) &gm_GameTime));
 	gm_GetBuildingTypeCategory(*building);
 	rec = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
-	entity = (unsigned char*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, queryId);
-	if (entity != 0 && *(unsigned short*) entity != 0xfd) {
-		type = ((signed char*) init_SceneContextIndices)[*(unsigned short*) entity];
+	entity = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, queryId);
+	if (entity != 0 && entity->type.u16 != 0xfd) {
+		type = ((signed char*) init_SceneContextIndices)[entity->type.u16];
 		g_7f3b24 = (char*) entity;
 		d3_SetInteriorLightingDefaults();
 	} else {
@@ -125,7 +126,7 @@ void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
 		obj = *p;
 		if (obj != 0 && d3_GetContextIndex(*(int*) (obj + 0x88)) == type) {
 			if (*(int*) (obj + 0x2c) != *(int*) (building + 1)
-			    && *(int*) (obj + 0x30) != *(int*) (entity + 2)) {
+			    && *(int*) (obj + 0x30) != entity->entity_id.s32) {
 				ch_SetVisible((char*) obj, 0);
 			} else {
 				ch_SetVisible((char*) obj, 1);
@@ -140,7 +141,7 @@ void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
 		if (obj != 0 && d3_GetContextIndex(*(int*) (obj + 0x88)) == type) {
 			obj = *p;
 			if ((*(int*) (obj + 0x2c) == *(int*) (building + 1)
-			     || *(int*) (obj + 0x30) == *(int*) (entity + 2))
+			     || *(int*) (obj + 0x30) == entity->entity_id.s32)
 			    && i < count) {
 				ch_SetVisible((char*) obj, 1);
 				ch_PlaceOnGround((char*) *p, 0);

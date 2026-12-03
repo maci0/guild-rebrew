@@ -100,7 +100,7 @@ void __cdecl d2_DrawTextButton(int slotIndex, int surface)
 	    ((leftGlyph->h >> 1) - *(int*) 0xf8f084 / 2) + 1 + *(short*) (slot + 0x12),
 	    *(short*) (slot + 0x14), *(short*) (slot + 0x16), surface, slot + 0x7c, color);
 #else
-	char* slot;
+	D2_CONTROL_TL* slot;
 	char* font;
 	Glyph* leftGlyph;
 	Glyph* rightGlyph;
@@ -111,50 +111,50 @@ void __cdecl d2_DrawTextButton(int slotIndex, int surface)
 	unsigned char color;
 	int i;
 
-	glyphBase = 0; color = 8; slot = (char*)&((D2_CONTROL_TL*)d2_Controls)[slotIndex];
-	flags = *&((D2_CONTROL_TL*)slot)->flags_1d0;
+	glyphBase = 0; color = 8; slot = &((D2_CONTROL_TL*)d2_Controls)[slotIndex];
+	flags = *&slot->flags_1d0;
 	if ((flags & 2) && tp_d2_SelectedControl == 0) {
-		if (!(((char*)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId] != slot) && *&((D2_CONTROL_TL*)slot)->value_038 == 0)
-		    && *&((D2_CONTROL_TL*)slot)->disabled == 0) {
+		if (!(((char*)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId] != ((char *) slot)) && *&slot->value_038 == 0)
+		    && *&slot->disabled == 0) {
 			if (flags & 1) {
-				*&((D2_CONTROL_TL*)slot)->value_03c = 1;
+				*&slot->value_03c = 1;
 			}
 		} else if (flags & 1) {
-			*&((D2_CONTROL_TL*)slot)->value_03c = 0;
+			*&slot->value_03c = 0;
 		}
 	}
-	if (!(flags & 2) && *&((D2_CONTROL_TL*)slot)->value_058 != 0 && *&((D2_CONTROL_TL*)slot)->disabled == 0) {
-		*&((D2_CONTROL_TL*)slot)->value_03c = *&((D2_CONTROL_TL*)slot)->value_038;
+	if (!(flags & 2) && *&slot->value_058 != 0 && *&slot->disabled == 0) {
+		*&slot->value_03c = *&slot->value_038;
 	}
-	if (*&((D2_CONTROL_TL*)slot)->value_03c != 0) {
+	if (*&slot->value_03c != 0) {
 		color = 10;
-	} else if (*&((D2_CONTROL_TL*)slot)->value_060 != 0) {
+	} else if (*&slot->value_060 != 0) {
 		color = 9;
 	}
-	d2_SelectFont(*&((D2_CONTROL_TL*)slot)->font);
-	font = *(char**) &((D2_CONTROL_TL*)slot)->data;
+	d2_SelectFont(*&slot->font);
+	font = *(char**) &slot->data;
 	leftGlyph = d2_GetBankEntry(font, 0);
 	rightGlyph = d2_GetBankEntry(font, 1);
 	middleGlyph = d2_GetBankEntry(font, 2);
-	innerWidth = (*&((D2_CONTROL_TL*)slot)->width - rightGlyph->w) - leftGlyph->w;
-	if (*&((D2_CONTROL_TL*)slot)->value_03c != 0) {
+	innerWidth = (*&slot->width - rightGlyph->w) - leftGlyph->w;
+	if (*&slot->value_03c != 0) {
 		glyphBase = 3;
 	}
-	d2_DrawSpriteFromSet(*&((D2_CONTROL_TL*)slot)->x, *&((D2_CONTROL_TL*)slot)->y, surface, font, glyphBase);
-	d2_DrawSpriteFromSet((*&((D2_CONTROL_TL*)slot)->width - rightGlyph->w) + *&((D2_CONTROL_TL*)slot)->x,
-	    *&((D2_CONTROL_TL*)slot)->y, surface, font, glyphBase + 1);
+	d2_DrawSpriteFromSet(*&slot->x, *&slot->y, surface, font, glyphBase);
+	d2_DrawSpriteFromSet((*&slot->width - rightGlyph->w) + *&slot->x,
+	    *&slot->y, surface, font, glyphBase + 1);
 
-	d2_SetClipRect(*&((D2_CONTROL_TL*)slot)->x + leftGlyph->w - 1, g_7725fc, *&((D2_CONTROL_TL*)slot)->x + leftGlyph->w + innerWidth, d2_ClipBottom);
+	d2_SetClipRect(*&slot->x + leftGlyph->w - 1, g_7725fc, *&slot->x + leftGlyph->w + innerWidth, d2_ClipBottom);
 	i = 0;
 	if (0.0 < (double) (innerWidth / middleGlyph->w) + 0.5) {
 		do {
-			d2_DrawSpriteFromSet(middleGlyph->w * i + leftGlyph->w + *&((D2_CONTROL_TL*)slot)->x,
-			    *&((D2_CONTROL_TL*)slot)->y, surface, font, glyphBase + 2);
+			d2_DrawSpriteFromSet(middleGlyph->w * i + leftGlyph->w + *&slot->x,
+			    *&slot->y, surface, font, glyphBase + 2);
 			i++;
 		} while ((double) i < (double) (innerWidth / middleGlyph->w) + 0.5);
 	}
-	d2_DrawWordWrappedText(*&((D2_CONTROL_TL*)slot)->x,
-	    ((leftGlyph->h >> 1) - d2_FontHeight / 2) + 1 + *&((D2_CONTROL_TL*)slot)->y,
-	    *&((D2_CONTROL_TL*)slot)->width, *&((D2_CONTROL_TL*)slot)->height, surface, slot + 0x8c, color);
+	d2_DrawWordWrappedText(*&slot->x,
+	    ((leftGlyph->h >> 1) - d2_FontHeight / 2) + 1 + *&slot->y,
+	    *&slot->width, *&slot->height, surface, ((char *) slot) + 0x8c, color);
 #endif
 }

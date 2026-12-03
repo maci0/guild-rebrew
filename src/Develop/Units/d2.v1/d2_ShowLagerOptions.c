@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned short gm_LocalPlayerSlot;
 extern unsigned char gm_ActiveTownIndex;
 /* Reconstructed from native disassembly; stack slots bound to the native frame offsets. */
@@ -112,7 +113,7 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
 	unsigned int v20;
 	unsigned int v21;
 	unsigned int v22;
-	short *  v4;
+	OBJECT_INSTANCE* v4;
 	unsigned int v8;
 	int v9;
 	int kind;
@@ -136,8 +137,8 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
       v3 = *(int *)&v2[0x5d];
     }
   }
-  v4 = (short *)gm_QueryEntities(v3,2,0,0x2a,6);
-  if (((!v4) && (v4 = (short *)gm_QueryEntities(v3,2,0,0x116,6), !v4)) && (v4 = (short *)gm_QueryEntities(*(unsigned int *)&v2[0x5d],2,0,0x2a,6), !v4))
+  v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3,2,0,0x2a,6);
+  if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3,2,0,0x116,6), !v4)) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int *)&v2[0x5d],2,0,0x2a,6), !v4))
     return;
   d2_DispatchTutorialInput(0x1d,v2,0,0);
   dialogId = d2_LoadForm(0,0,(char *)0x6ac468);
@@ -165,15 +166,15 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
     }
     v7 = he_StartHandlungSearch(2,0,0x13,3,*(unsigned int *)&v2[1]);
     d2_SetForm(dialogId,2);
-    if (*v4 != 0x116) { // branch-flip
-      io_AppendText((char*) (0xfe),(unsigned char)v4[0xe],*(unsigned char *)(v18 + 0x240));
+    if (v4->type.s16 != 0x116) { // branch-flip
+      io_AppendText((char*) (0xfe),(unsigned char)v4->f_1c.s16,*(unsigned char *)(v18 + 0x240));
       io_AppendText((char*) (0xff),8000);
       if (v3) // branch-flip
         io_AppendText((char*) (0x100),*(unsigned int *)(v3 + 0xb0));
       else {
         io_AppendText((char*) (0x101));
       }
-      io_AppendText((char*) (0x102),*(unsigned char *)((int)v4 + 0x1d),*(unsigned char *)(v18 + 0x241));
+      io_AppendText((char*) (0x102),v4->f_1c.u8[1],*(unsigned char *)(v18 + 0x241));
       io_AppendText((char*) (0xff),8000);
       if (v6) // branch-flip
         io_AppendText((char*) (0x100),*(unsigned int *)(v6 + 0xb4));
@@ -184,7 +185,7 @@ label_5be43c:
       }
     }
     else {
-      io_AppendText((char*) (0x104),(unsigned char)v4[0xe],*(unsigned char *)(v18 + 0x242));
+      io_AppendText((char*) (0x104),(unsigned char)v4->f_1c.s16,*(unsigned char *)(v18 + 0x242));
       io_AppendText((char*) (0x105),8000);
       if (!v3) {
         v11 = 0x107;
@@ -192,16 +193,16 @@ label_5be43c:
       }
       io_AppendText((char*) (0x106),*(unsigned int *)(v3 + 0xb0));
     }
-    io_AppendText((char*) (0x103),*(int *)&v4[7] + 0x107,0x3200);
+    io_AppendText((char*) (0x103),v4->f_e + 0x107,0x3200);
     if ((*(int *)0x100f1dc) != -1) {
       if (!((*(int *)0x67d370) != v29)) {
-        v15 = *(unsigned char *)&v4[0xe];
+        v15 = v4->f_1c.u8[0];
         if (v3)
           v15 += *(int *)(v3 + 0xb0);
-        v8 = *(unsigned char *)((int)v4 + 0x1d);
+        v8 = v4->f_1c.u8[1];
         if (v6)
           v8 += *(int *)(v6 + 0xb4);
-        v9 = d2_RunRoomSlotDialog(v4,v2,v15,v8);
+        v9 = d2_RunRoomSlotDialog((short *) v4,v2,v15,v8);
         gm_SumQueryEntryValues(*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4e18),gm_ActiveTownIndex);
         if (v9 != 1) { // branch-flip
           if ((v9 == 2) && (v11 = gm_ActiveTownIndex, v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,8000,v11))) {
@@ -234,7 +235,7 @@ label_5be43c:
                 v43 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
                 v45 = (*(int *)0x7f4c00);
                 v46 = (*(int *)0x7f4c04);
-                v50 = *(unsigned int *)&v4[1];
+                v50 = v4->entity_id.u32;
                 v48 = (*(int *)0x7f4c0c);
                 v44 = v11;
                 goto label_5be970;
@@ -275,7 +276,7 @@ label_5be43c:
                 v32 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
                 v34 = (*(int *)0x7f4c00);
                 v35 = (*(int *)0x7f4c04);
-                v39 = *(unsigned int *)&v4[1];
+                v39 = v4->entity_id.u32;
                 v36 = (*(int *)ADDR_7F4C08);
                 v37 = (*(int *)0x7f4c0c);
                 v14 = (unsigned int *)(frame + 0x3c);
@@ -318,7 +319,7 @@ label_5be970:
                 v54 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
                 v56 = (*(int *)0x7f4c00);
                 v57 = (*(int *)0x7f4c04);
-                v61 = *(unsigned int *)&v4[1];
+                v61 = v4->entity_id.u32;
                 v58 = (*(int *)ADDR_7F4C08);
                 v59 = (*(int *)0x7f4c0c);
                 v14 = (unsigned int *)(frame + 0x22c);
@@ -330,14 +331,14 @@ label_5be970:
         }
       }
     }
-    if (*v4 != 0x116) { // branch-flip
+    if (v4->type.s16 != 0x116) { // branch-flip
       v8 = *(unsigned char *)(v18 + 0x240);
       if (v3)
         v8 -= *(int *)(v3 + 0xb0);
       v15 = *(unsigned char *)(v18 + 0x241);
       if (v6)
         v15 -= *(int *)(v6 + 0xb4);
-      if (((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe]) && ((int)v15 <= (int)(unsigned int)*(unsigned char *)((int)v4 + 0x1d))) {
+      if (((int)v8 <= (int)(unsigned int)v4->f_1c.u8[0]) && ((int)v15 <= (int)(unsigned int)v4->f_1c.u8[1])) {
 label_5bea02:
         if (v29 != -1) {
           *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
@@ -350,9 +351,9 @@ label_5bea02:
       v8 = *(unsigned char *)(v18 + 0x242);
       if (v3)
         v8 -= *(int *)(v3 + 0xb0);
-      if ((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe]) goto label_5bea02;
+      if ((int)v8 <= (int)(unsigned int)v4->f_1c.u8[0]) goto label_5bea02;
     }
-    if ((3 <= *(int *)&v4[7]) || (v7)) {
+    if ((3 <= v4->f_e) || (v7)) {
       if (v28 != -1) {
         *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
         *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
@@ -368,7 +369,7 @@ label_5bea6c:
       v11 = (*(int *)0x14a5710);
       d2_SetControlText(v28,v11);
     }
-    if (((3 <= *(int *)&v4[7]) && ((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe])) && ((int)v15 <= (int)(unsigned int)*(unsigned char *)((int)v4 + 0x1d))) {
+    if (((3 <= v4->f_e) && ((int)v8 <= (int)(unsigned int)v4->f_1c.u8[0])) && ((int)v15 <= (int)(unsigned int)v4->f_1c.u8[1])) {
       if (v28 != -1)
         d2_SetSlotVisibility(v28,0);
       d2_SetForm(dialogId,4);
@@ -376,11 +377,11 @@ label_5bea6c:
       v28 = -1;
       v29 = -1;
     }
-    if (*v4 == 0x116) {
-      d2_SyncProduktionSlotGrid(v2,v4);
-      d2_DrawProduktionSlotGrid(dialogId,1,1,v2,v4);
+    if (v4->type.s16 == 0x116) {
+      d2_SyncProduktionSlotGrid(v2,(short *) v4);
+      d2_DrawProduktionSlotGrid(dialogId,1,1,v2,(short *) v4);
     } else { // branch-flip
-      d2_SyncWareProduktionSlotGrid(v2,v4);
+      d2_SyncWareProduktionSlotGrid(v2,(short *) v4);
       d2_RefreshWorkshopInventoryGrids(dialogId,1,0,v2);
     }
     if (((*(int *)0x14ce8e0)) && (d2_CanCloseWindowDuringTutorial() == 1))

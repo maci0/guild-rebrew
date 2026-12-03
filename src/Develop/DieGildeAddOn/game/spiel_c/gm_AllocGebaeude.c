@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma optimize("y", off)
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -20,7 +21,7 @@ extern char s_69983c[];
 extern char s_69982c[];
 extern char s_699820[];
 
-char* __cdecl gm_SearchStruct(void);
+BUILDING_RECORD* __cdecl gm_SearchStruct(void);
 char* __cdecl gm_AllocObjekt(int, int, int);
 char* __cdecl gm_AllocRaum(char*, int);
 char* __cdecl gm_SetupEntityQuery(char*);
@@ -74,7 +75,7 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	char names[12][0x40];
 	unsigned int type;
 	BuildingProto5043d0* rec; BuildingProto5043d0* prototypes;
-	char* geb;
+	BUILDING_RECORD* geb;
 	unsigned short comp;
 	char* obj;
 	OBJECT_PROTOTYPE* proto;
@@ -94,42 +95,42 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		return 0;
 	}
 	type = geb_type;
-	*geb = geb_type;
+	geb->type.c = geb_type;
 	rec = &prototypes[type];
 	{
 	char buf[0x100];
 	char msg[0x200];
 	sprintf(buf, s_699858, gm_NextEntityId, (int) type);
-	*(int*) (geb + 1) = gm_NextEntityId;
+	geb->entity_id.s32 = gm_NextEntityId;
 	gm_NextEntityId = gm_NextEntityId + 1;
-	*(unsigned short*) (geb + 0x25) = owner;
-	*(unsigned short*) (geb + 0x27) = owner;
-	*(unsigned short*) (geb + 0x29) = 0;
-	*(int*) (geb + 0x2b) = 0;
-	geb[0x2f] = 0;
-	*(int*) (geb + 0x5d) = 0;
-	*(int*) (geb + 0x61) = 0;
-	*(int*) (geb + 0x30) = 0;
-	*(int*) (geb + 0x39) = 0x7d00;
-	*(int*) (geb + 0x3d) = 0x64;
-	*(int*) (geb + 0x41) = 2;
-	*(int*) (geb + 0x45) = 0x64;
-	*(int*) (geb + 0x49) = 0x3f800000;
-	geb[0x5c] = 0x64;
-	*(int*) (geb + 0x95) = -1;
+	geb->filter_25.u16 = owner;
+	geb->slot_index.u16 = owner;
+	geb->f_29 = 0;
+	geb->f_2b = 0;
+	geb->f_2f = 0;
+	geb->f_5d.s32 = 0;
+	geb->f_61.s32 = 0;
+	geb->f_30 = 0;
+	geb->f_39 = 0x7d00;
+	geb->f_3d = 0x64;
+	geb->f_41 = 2;
+	geb->f_45 = 0x64;
+	geb->f_49.s32 = 0x3f800000;
+	geb->f_5c.c = 0x64;
+	geb->f_95 = -1;
 	if (owner != 0xffff) {
 		if (((ENTITY_RECORD*) gm_EntitySlotTable)[owner].entity_state == 6) {
-			hp_AddProdSetting(geb);
+			hp_AddProdSetting((char *) geb);
 		}
 	}
-	memset(geb + 0x99, 0, 0x10);
-	*(int*) (geb + 0xa5) = -1;
-	*(int*) (geb + 0x99) |= 1;
+	memset(((char *) geb) + 0x99, 0, 0x10);
+	geb->f_a5 = -1;
+	geb->f_99 |= 1;
 	{
 	char* fillStart;
 	int fillBytes;
 
-	fillBytes = 0x30; fillStart = geb + 0x65;
+	fillBytes = 0x30; fillStart = ((char *) geb) + 0x65;
 	__asm {
 		mov edi, fillStart
 		mov ebx, fillBytes
@@ -151,10 +152,10 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	n = 0;
 	alias = ((BuildingNames5043d0*) g_14a6558)[type].alias;
 	if (**alias != 0) {
-		strcpy(geb + 5, ((BuildingNames5043d0*) g_14a6558)[type].name);
+		strcpy(((char *) geb) + 5, ((BuildingNames5043d0*) g_14a6558)[type].name);
 		i = 0;
 	} else {
-		geb[5] = str_empty;
+		geb->f_5.c = str_empty;
 		i = 0;
 	}
 	for (; i < 12; i++, alias++) {
@@ -180,7 +181,7 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	}
 	}
 	if (n != 0) {
-		strcpy(geb + 5, names[gm_RandomMod(n) & 0xffff]);
+		strcpy(((char *) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
 	}
 	for (i = 0; i < 0x40; i++) {
 		comp = rec->components[i];
@@ -196,44 +197,44 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			if ((comp & 0x8000) != 0) {
 				if (comp_type == 2 || comp_type == 6) {
 					room_mode = 1;
-					gm_AllocRaum(geb, comp & 0x7fff);
+					gm_AllocRaum((char *) geb, comp & 0x7fff);
 				} else if (room_mode == 0) {
-					gm_AllocObjekt(*(int*) (geb + 1), comp & 0x7fff, 1);
+					gm_AllocObjekt(geb->entity_id.s32, comp & 0x7fff, 1);
 				}
 			}
 		}
 	}
-	q = gm_QueryEntities(*(int*) (geb + 0x5d), 1, 4, 2);
+	q = gm_QueryEntities(geb->f_5d.s32, 1, 4, 2);
 	while (q != 0) {
 		if (*(unsigned short*) q != 0xfd) {
-			*(unsigned short*) (geb + 0x29) = *(unsigned short*) q;
+			geb->f_29 = *(unsigned short*) q;
 			break;
 		}
 		q = gm_NextEntityQueryMatch();
 	}
-	q = gm_SetupEntityQuery(geb);
+	q = gm_SetupEntityQuery((char *) geb);
 	if (q != 0) {
-		*(unsigned short*) (geb + 0x29) = *(unsigned short*) q;
+		geb->f_29 = *(unsigned short*) q;
 	}
-	if (gm_CheckEntityType(geb) != 0) {
-		*(int*) (geb + 0x30) = 0x1388;
+	if (gm_CheckEntityType((char *) geb) != 0) {
+		geb->f_30 = 0x1388;
 	}
 	switch (type) {
 	case 4:
 	case 5:
 	case 6:
 	case 7:
-		*(pos14_7f4c00*) (geb + 0x69) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) geb) + 0x69) = gm_GameTime;
 		if (owner != 0xffff) {
-			*(int*) (geb + 0x65) = ((ENTITY_RECORD*) gm_EntitySlotTable)[owner].entity_id;
+			geb->f_65.s32 = ((ENTITY_RECORD*) gm_EntitySlotTable)[owner].entity_id;
 		} else {
-			*(int*) (geb + 0x65) = -1;
+			geb->f_65.s32 = -1;
 		}
 		break;
 	case 0x14:
 	case 0x15:
 	case 0x16:
-		obj = gm_AllocObjekt(*(int*) (geb + 1), 0x1b5, 1);
+		obj = gm_AllocObjekt(geb->entity_id.s32, 0x1b5, 1);
 		if (obj != 0) {
 			obj[0x22] = 0;
 			obj[0x1c] = -1;
@@ -242,60 +243,60 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		}
 		break;
 	case 0x47:
-		*(int*) (geb + 0x30) = 0x13880;
+		geb->f_30 = 0x13880;
 		break;
 	case 0x1e:
-		*(int*) (geb + 0x71) = (int) m_alloc(0x600, s_69982c);
+		geb->f_71.s32 = (int) m_alloc(0x600, s_69982c);
 		for (i = 0; i < 0x40; i++) {
-			(*(PlotRecord5043d0**) (geb + 0x71))[i].owner = 0xff;
-			(*(PlotRecord5043d0**) (geb + 0x71))[i].value = 0;
+			(*(PlotRecord5043d0**) (((char *) geb) + 0x71))[i].owner = 0xff;
+			(*(PlotRecord5043d0**) (((char *) geb) + 0x71))[i].value = 0;
 		}
 	case 0x1f:
 	case 0x20:
-		*(int*) (geb + 0x30) = 0x64;
-		*(int*) (geb + 0x49) = 0x3f4ccccd;
+		geb->f_30 = 0x64;
+		geb->f_49.s32 = 0x3f4ccccd;
 		break;
 	case 0x35:
 	case 0x36:
 	case 0x37:
-		*(int*) (geb + 0x65) = 0;
-		*(unsigned short*) (geb + 0x69) = 0;
-		*(unsigned short*) (geb + 0x6b) = 0;
-		*(int*) (geb + 0x6d) = 0;
+		geb->f_65.s32 = 0;
+		geb->f_69.u16 = 0;
+		*(unsigned short*) (((char *) geb) + 0x6b) = 0;
+		geb->f_6d = 0;
 		break;
 	case 0xb:
 	case 0xc:
 	case 0xd:
-		*(int*) (geb + 0x65) = -1;
+		geb->f_65.s32 = -1;
 		break;
 	case 0xe:
 	case 0xf:
 	case 0x10:
-		*(int*) (geb + 0x65) = 0xa;
-		*(int*) (geb + 0x69) = 3;
-		*(int*) (geb + 0x6d) = 5;
+		geb->f_65.s32 = 0xa;
+		geb->f_69.s32 = 3;
+		geb->f_6d = 5;
 		break;
 	case 0x48:
 	case 0x49:
 	case 0x4a:
-		*(int*) (geb + 0x65) = (int) gv_AllocGraveyardField(geb);
-		gm_AssignBuildingResidents(geb, 3);
+		geb->f_65.s32 = (int) gv_AllocGraveyardField((char *) geb);
+		gm_AssignBuildingResidents((char *) geb, 3);
 		break;
 	case 0x4b:
 	case 0x4c:
 	case 0x4d:
 		obj = m_alloc(0x3c, s_699820);
-		*(int*) (geb + 0x65) = (int) obj;
+		geb->f_65.s32 = (int) obj;
 		*(int*) obj = -1;
 		break;
 	default:
 		break;
 	}
-	if (*geb == 0x26) {
-		*(unsigned short*) (geb + 0x29) = 0x10e;
+	if (geb->type.c == 0x26) {
+		geb->f_29 = 0x10e;
 	}
-	gm_SetBuildingWorkerLimits(geb);
-	gm_GetBuildingTypeCategory((unsigned char) *geb);
-	gm_InitBuildingStartingGoods(geb);
-	return geb;
+	gm_SetBuildingWorkerLimits((char *) geb);
+	gm_GetBuildingTypeCategory((unsigned char) geb->type.c);
+	gm_InitBuildingStartingGoods((char *) geb);
+	return (char *) geb;
 }

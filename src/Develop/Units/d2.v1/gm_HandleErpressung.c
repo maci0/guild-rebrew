@@ -4,6 +4,7 @@
 
 // SIZE 0xf8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 struct msg {
 	int f0;
 	char b4;
@@ -52,7 +53,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005b6ed0 */
-int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
+int __cdecl gm_HandleErpressung(unsigned char* e, ENTITY_SLOT* o)
 {
 	int chance;
 	int dlg;
@@ -70,13 +71,13 @@ int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
 	if (e[2] != 6 && e[2] != 7) {
 		return 0;
 	}
-	chance = gs_CollectEvidenceForTarget(*(int*) (o + 4), buf, *(unsigned short*) e);
+	chance = gs_CollectEvidenceForTarget(o->entity_id.s32, buf, *(unsigned short*) e);
 	dlg = d2_LoadForm(0, 0, s_6acc74);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1d57), *(unsigned short*) o, *(unsigned short*) o, *(unsigned short*) o,
-		*(unsigned short*) o, 2);
+	io_AppendText((char*) (0x1d57), o->entity_index.u16, o->entity_index.u16, o->entity_index.u16,
+		o->entity_index.u16, 2);
 	io_AppendText((char*) (0x1d58));
 	d2_DialogButtonAction = -1;
 	result = 0;
@@ -93,7 +94,7 @@ int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
 					m.pos = gm_GameTime;
 					m.fc = *(int*) (e + 4);
 					m.f58 = *(int*) (e + 4);
-					m.f5c = *(int*) (o + 4);
+					m.f5c = o->entity_id.s32;
 					h = cm_SendCopyEntityData(&m);
 					while (h != -1 && cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
@@ -103,15 +104,15 @@ int __cdecl gm_HandleErpressung(unsigned char* e, unsigned char* o)
 						cm_StepCommandQueue();
 					}
 					if (*(int*) (e + 0x1c8) & 0x100) {
-						io_FormatTextBuffer(text, 0x1d5a, *(unsigned short*) o, &pos);
+						io_FormatTextBuffer(text, 0x1d5a, o->entity_index.u16, &pos);
 						d2_ShowModalMessageBox(text, 0);
 					}
 					result = 1;
 					d2_DialogCloseRequested = 1;
 				} else {
-					cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (o + 4), -0x1a, 1);
+					cm_RequestCopyEntityData(*(int*) (e + 4), o->entity_id.s32, -0x1a, 1);
 					cm_RequestModifyHealth(*(int*) (e + 4), -2);
-					io_FormatTextBuffer(text, 0x1d59, *(unsigned short*) o);
+					io_FormatTextBuffer(text, 0x1d59, o->entity_index.u16);
 					d2_ShowModalMessageBox(text, 0);
 					result = 0;
 					d2_DialogCloseRequested = 1;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern float g_6628ac;
 extern float g_662b10;
 extern char g_6ac494[];
@@ -19,8 +20,8 @@ int __cdecl gm_CalcPersonWealth(unsigned short id);
 int __cdecl gm_CalculateGebaeudeValue(void* obj, int n);
 int __cdecl gm_CheckEntityStock(void* slot, int value, unsigned char flag);
 int __cdecl gm_CheckPrivilege(int cmd, void* slot, unsigned int* list);
-void* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-void* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl he_HasNoActiveEvent04b(void* a, void* b);
 int __cdecl he_HasNoActiveAction0x2e(void* a, void* b);
 int __cdecl he_HasNoActiveAction0x62(void* a);
@@ -53,7 +54,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	int value;
 	int evid;
 	int dlg;
-	void* entity;
+	HE_ACTION_RECORD* entity;
 
 	count = 0;
 	if (record == 0 || *(unsigned short*) (record + 0x27) == 0xffff) {
@@ -72,7 +73,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	}
 	entity = he_StartHandlungSearch(2, 2, *(unsigned short*) ((int) &gm_LocalPlayerSlot), 0, 0x19);
 	while (entity != 0) {
-		if (*(int*) ((char*) entity + 0xac) == *(int*) (record + 1)) {
+		if (entity->f_ac.s32 == *(int*) (record + 1)) {
 			io_FormatTextBuffer(text, 0x1702, *(unsigned short*) (record + 0x27), record);
 			d2_ShowModalMessageBox(text, 0);
 			return 0;

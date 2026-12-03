@@ -3,6 +3,8 @@
 #include <string.h>
 #include "Develop/client_types.h"
 /* SIZE 0x21c */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	unsigned short f0;
 	int f2;
@@ -33,7 +35,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-void* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_OpenDependencyDiagram(char*, char*, void*);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -69,8 +71,8 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 	char buf[0x100];
 	char name[0x80];
 	char text[0x80];
-	char* house;
-	void* q;
+	ENTITY_SLOT* house;
+	OBJECT_INSTANCE* q;
 	int h;
 	char* node;
 	int i;
@@ -89,7 +91,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 			return;
 		d2_DispatchTutorialInput(0x11, (int) a0, 0, a1);
 	}
-	house = (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot];
+	house = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot];
 	q = gm_QueryEntities(*(int*) (a0 + 0x5d), 1, 0, a1);
 	if (!q) {
 		q = gm_QueryEntities(*(int*) (a0 + 0x5d), 1, 4, 2);
@@ -122,7 +124,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 				if (!d2_DispatchTutorialEvent(0x2b, (int) a0, 0, sel)) continue; {
 					node = (char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[sel];
 					if (q)
-						item = (int) gm_QueryEntities(*(int*) ((char*) q + 0x14), 1, 0, sel);
+						item = (int) gm_QueryEntities(q->children, 1, 0, sel);
 					else
 						item = (int) gm_QueryEntities(*(int*) (a0 + 0x5d), 2, 6, 0, sel);
 					if (!item) {
@@ -141,7 +143,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 							*(int*) (msg + 8) = *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x25)] + 4);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							*(short*) (msg + 0x58) = sel;
-							*(int*) (msg + 0x5c) = *(int*) ((char*) q + 2);
+							*(int*) (msg + 0x5c) = q->entity_id.s32;
 						}
 						req = *(unsigned char*) (node + 0x40);
 						if (req == 0) {
@@ -181,12 +183,12 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 						} else {
 							io_FormatTextBuffer(buf, 0x1b, req, a0, sel * 2 + 0x9a8);
 							if (d2_ShowModalMessageBox(buf, 1)) {
-								if (req > *(int*) (house + 0x194)) {
+								if (req > house->f_194.s32) {
 									io_FormatTextBuffer(buf, 0x74, req);
 									d2_ShowModalMessageBox(buf, 0);
 								} else {
 									cm_SendLogAction(s_6aa328);
-									cm_RequestModifyHealth(*(int*) (house + 4), -req);
+									cm_RequestModifyHealth(house->entity_id.s32, -req);
 									s = cm_SendCopyEntityData(msg);
 									cm_SendTraceEnd(s_6aa328);
 									goto wait;
@@ -194,7 +196,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 							}
 						}
 					} else {
-						if (q && (((*(unsigned short*) q == 0) == 0xfd) || d2_InteriorBuilding)) {
+						if (q && (((q->type.u16 == 0) == 0xfd) || d2_InteriorBuilding)) {
 							p = node + 1;
 							{
 								char* d = name;
@@ -203,7 +205,7 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 							}
 							_strupr(name);
 							sprintf(text, s_68b7ac, name);
-							d2_EnterBuildingObjekt(a0, *(int*) ((char*) q + 2), text);
+							d2_EnterBuildingObjekt(a0, q->entity_id.s32, text);
 						}
 					}
 				}
@@ -219,7 +221,7 @@ wait_loop:
 			}
 		}
 tail:
-		d2_UpdateDependencyDiagram(a0, q);
+		d2_UpdateDependencyDiagram(a0, (void *) q);
 	}
 	d2_CloseDependencyDiagram();
 	g_7746f8 = 0;

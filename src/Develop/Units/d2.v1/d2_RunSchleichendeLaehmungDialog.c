@@ -7,6 +7,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 /* SIZE 0x21c */
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 typedef struct {
     char p0[4];
     int f4;
@@ -43,7 +44,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl gm_CheckEntityStock(KABINETT_ENTITY_SLOT *, int, unsigned char);
 int __cdecl d2_CheckActionBlocker(KABINETT_ENTITY_SLOT *, int);
 int __cdecl he_HasNoActiveAssassinAction(char *);
-char *__cdecl gm_GetEntityTableEntry(KABINETT_ENTITY_SLOT *);
+ENTITY_TABLE_ENTRY*__cdecl gm_GetEntityTableEntry(KABINETT_ENTITY_SLOT *);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl ai_FindEntityInFavorRange(KABINETT_ENTITY_SLOT *p, int kind, F8 f, int c, float r, int *out);
@@ -76,7 +77,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
     int base;
     int price;
     char *sel;
-    char *rec;
+    ENTITY_TABLE_ENTRY* rec;
     F8 f;
     char *gebaeude;
 
@@ -121,7 +122,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
                     && he_HasNoActiveAssassinAction(gebaeude) != 0) {
                     rec = gm_GetEntityTableEntry(&gm_EntitySlotTable[gm_LocalPlayerSlot]);
                     if (rec != 0)
-                        *(int *) (rec + 0x28) += price;
+                        rec->f_28 += price;
                     cm_RequestTransferCurrencyNoKill(-1, gm_EntitySlotTable[gm_LocalPlayerSlot].f4, gm_ActiveTownIndex, price);
                     gm_ModifyHealth(gm_EntitySlotTable[gm_LocalPlayerSlot].f4, -0x10);
                     memset(msg, 0, sizeof(msg));

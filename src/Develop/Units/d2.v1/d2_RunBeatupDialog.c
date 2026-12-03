@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_6ac494[];
 int __cdecl gm_CalcPersonWealth(unsigned short id);
 int __cdecl gm_CheckPrivilege(int, int, void*);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl gm_CheckEntityStock(int, int, char);
@@ -39,7 +40,7 @@ int __cdecl d2_RunBeatupDialog(unsigned short* entity)
 	int i;
 	int timeout;
 	int hwnd;
-	int query;
+	HE_ACTION_RECORD* query;
 	int r;
 
 	for (i = 0; i < 136; i++) {
@@ -56,7 +57,7 @@ int __cdecl d2_RunBeatupDialog(unsigned short* entity)
 	}
 	query = he_StartHandlungSearch(2, 2, *&gm_LocalPlayerSlot, 0, 0x1a);
 	while (query) {
-		if (*(int*) (query + 0xb4) == *(int*) (entity + 2)) {
+		if (query->f_b4.s32 == *(int*) (entity + 2)) {
 			io_FormatTextBuffer(text, 0x170a, *entity);
 			d2_ShowModalMessageBox(text, 4);
 			return 0;

@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_file_obj.h"
 extern char* d2_FileObjTable;
 extern char g_67d4e0[];
 
@@ -7,12 +8,12 @@ extern char g_67d4e0[];
 /* ADDRESS: GOLDDE 0x0045d280 */
 void __cdecl d2_SubRefcount(int i)
 {
-	char* e;
+	D2_FILE_OBJ* e;
 	int* p;
 
-	e = d2_FileObjTable + i * 0x54;
-	if ((*(int*) (e + 0x3c) == 5 || *(int*) (e + 0x3c) == 8) && *(int*) (e + 0x30) == 0) {
-		i = *(int*) (e + 0x4c);
+	e = (D2_FILE_OBJ*) (d2_FileObjTable + i * 0x54);
+	if ((e->f_3c == 5 || e->f_3c == 8) && e->f_30 == 0) {
+		i = e->f_4c;
 	}
 	p = (int*) (d2_FileObjTable + i * 0x54 + 0x40);
 	if (*p > 0) {

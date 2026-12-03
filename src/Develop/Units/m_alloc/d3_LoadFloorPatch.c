@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/Units/m_alloc/d3_floor_spec.h"
 extern char str_empty[];
 extern int g_1041d08;
 extern float g_6628cc;
@@ -47,7 +48,7 @@ static __inline void copy_43fa10(void* dst, const void* src, int size)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0043fa10 */
 /* ADDRESS: GOLDDE 0x00438580 */
-int* __cdecl d3_LoadFloorPatch(char* floorSpec)
+int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 {
 #if defined(REBREW_GOLDDE)
 #define FLOOR_PATCH_VALUE(tl, de) (de)
@@ -75,20 +76,20 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 
 	v6 = (int*) m_alloc(0x8038, (char*) FLOOR_PATCH_VALUE(0x67a950, 0x625530));
 	raw = (char*) v6;
-	strcpy(raw + 0x7da4, floorSpec);
-	strcpy(raw + 0x7de4, floorSpec + 0x48);
+	strcpy(raw + 0x7da4, (char *) floorSpec);
+	strcpy(raw + 0x7de4, ((char *) floorSpec) + 0x48);
 	*(unsigned char*) (raw + 0x8037) = (*(unsigned char*) (raw + 0x8037) ^ *(unsigned char*) FLOOR_PATCH_VALUE(0x6b8305, 0x661625)) & 0xf ^ *(unsigned char*) (raw + 0x8037);
-	if (*(int*) (floorSpec + 0x40) && *(int*) (floorSpec + 0x9c) > 0) {
-		n = *(int*) (floorSpec + 0x9c);
+	if (floorSpec->f_40.s32 && floorSpec->f_9c > 0) {
+		n = floorSpec->f_9c;
 		*v6 = n;
 		dst = m_alloc(n * n, (char*) FLOOR_PATCH_VALUE(0x67a940, 0x625520));
 		v6[4] = (int) dst;
-		copy_43fa10(dst, *(void**) (floorSpec + 0x40), *v6 * *v6);
+		copy_43fa10(dst, floorSpec->f_40.vp, *v6 * *v6);
 	} else {
 		vfs_BuildDirPath(FLOOR_PATCH_VALUE(g_1041d08, *(int*) 0xfe7148), FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc), path);
 		strcat(path, "boden/");
 		{ int j = 0; do { prefix[j] = path[j]; } while (path[j++]); }
-		strcat(path, floorSpec);
+		strcat(path, (char *) floorSpec);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*v6 = width;
@@ -102,14 +103,14 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 	n = *v6;
 	v6[2] = (n * n - 1) | (n - 1);
 	v6[3] = n - 1;
-	if (*(int*) (floorSpec + 0x98) > 0 && *(int*) (floorSpec + 0xa0)) {
-		if (*(int*) (floorSpec + 0x44) && *(int*) (floorSpec + 0x9c) > 0) {
+	if (floorSpec->f_98.s32 > 0 && floorSpec->f_a0.s32) {
+		if (floorSpec->f_44.s32 && floorSpec->f_9c > 0) {
 			dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a764, 0x625344));
 			v6[6] = (int) dst;
-			copy_43fa10(dst, *(void**) (floorSpec + 0x44), *v6 * *v6);
+			copy_43fa10(dst, floorSpec->f_44.vp, *v6 * *v6);
 		} else {
 			{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
-			strcat(path, floorSpec);
+			strcat(path, (char *) floorSpec);
 			strcat(path, "_w.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 				dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a764, 0x625344));
@@ -119,18 +120,18 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
 			}
 		}
-		*(unsigned char*) (raw + 0x8035) = *(unsigned char*) (floorSpec + 0x98);
+		*(unsigned char*) (raw + 0x8035) = floorSpec->f_98.u8;
 		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158, (char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c));
 		v6[0x1f68] = (int) dst;
-		copy_43fa10(dst, *(void**) (floorSpec + 0xa0), (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
+		copy_43fa10(dst, floorSpec->f_a0.vp, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
 	}
-	if (*(int*) (floorSpec + 0x88) && *(int*) (floorSpec + 0x9c) > 0) {
+	if (floorSpec->f_88.s32 && floorSpec->f_9c > 0) {
 		dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a87c, 0x62545c));
 		v6[5] = (int) dst;
-		copy_43fa10(dst, *(void**) (floorSpec + 0x88), *v6 * *v6);
+		copy_43fa10(dst, floorSpec->f_88.vp, *v6 * *v6);
 	} else {
 		{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
-		strcat(path, floorSpec + 0x48);
+		strcat(path, ((char *) floorSpec) + 0x48);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 			dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a87c, 0x62545c));
@@ -144,24 +145,24 @@ int* __cdecl d3_LoadFloorPatch(char* floorSpec)
 		d3_ReleaseRenderDeviceContext(v6);
 		return 0;
 	}
-	*(float*) (raw + 0x50) = (float) (-*v6) * *(float*) (floorSpec + 0x90) * FLOOR_PATCH_VALUE(g_6628cc, *(float*) 0x6157ec);
-	*(float*) (raw + 0x54) = *(float*) (floorSpec + 0x94) * -64.0f;
-	*(float*) (raw + 0x58) = (float) *v6 * *(float*) (floorSpec + 0x90) * FLOOR_PATCH_VALUE(g_6628cc, *(float*) 0x6157ec);
-	*(float*) (raw + 0x60) = *(float*) (floorSpec + 0x90);
+	*(float*) (raw + 0x50) = (float) (-*v6) * floorSpec->f_90 * FLOOR_PATCH_VALUE(g_6628cc, *(float*) 0x6157ec);
+	*(float*) (raw + 0x54) = floorSpec->f_94 * -64.0f;
+	*(float*) (raw + 0x58) = (float) *v6 * floorSpec->f_90 * FLOOR_PATCH_VALUE(g_6628cc, *(float*) 0x6157ec);
+	*(float*) (raw + 0x60) = floorSpec->f_90;
 	*(int*) (raw + 0x64) = 0;
 	*(int*) (raw + 0x68) = 0;
 	*(int*) (raw + 0x70) = 0;
 	*(int*) (raw + 0x74) = 0;
-	*(float*) (raw + 0x78) = -*(float*) (floorSpec + 0x90);
+	*(float*) (raw + 0x78) = -floorSpec->f_90;
 	*(int*) (raw + 0x80) = 0;
 	v6[1] = *v6 / 8;
 	*(int*) (raw + 0x88) = 0;
-	*(float*) (raw + 0x84) = *(float*) (floorSpec + 0x94);
+	*(float*) (raw + 0x84) = floorSpec->f_94;
 	*(float*) (raw + 0x8024) = 20.0f;
 	*(float*) (raw + 0x8028) = 40.0f;
 	*(unsigned char*) (raw + 0x8036) = *(unsigned char*) (raw + 0x8036) & 0xe1;
 	slot = raw + 0x7e24;
-	name = floorSpec + 0xa4;
+	name = ((char *) floorSpec) + 0xa4;
 	i = 8;
 	do {
 		*slot = FLOOR_PATCH_VALUE(str_empty[0], *(char*) 0x65ef80);

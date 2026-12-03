@@ -4,6 +4,7 @@ extern pos14_7f4c00 gm_GameTime; extern char gm_EntityIdField[];
 extern int d2_DialogButtonAction, d2_CurrentElementId, io_RightButtonReleased, d2_DialogCloseRequested;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern unsigned char g_entity_base[];
 extern int d2_CurrentWindowId;
 extern s_1015f4c d2_WindowMetricsView[];
 extern int d2_ObjektNameTable[];
@@ -68,7 +69,6 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 void __cdecl d2_FreeWindowSlot(int);
 #define ADDR_6A9750 0x62a634
 #define ADDR_679060 0x5f8318
-#define ADDR_85A0A4 0x7d5f84
 #define ADDR_14AB324 0x14401c4
 #define ADDR_59ECC0 0x595ae0
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
@@ -89,7 +89,6 @@ void __cdecl d2_FreeWindowSlot(int);
 #define ADDR_6A9750 0x6a9750
 #endif
 #define ADDR_679060 0x679060
-#define ADDR_85A0A4 0x85a0a4
 #define ADDR_14AB324 0x14ab324
 #define ADDR_59ECC0 0x59ecc0
 #define D2_CENTER_DLG d2_CenterDialogWindows
@@ -229,7 +228,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 						cnt++;
 					}
 					p += 0x21c;
-				} while ((int) p < ADDR_85A0A4);
+				} while ((int) p < ((int) g_entity_base + 0x4));
 				for (i = cnt; i < 6; i++) {
 					req.list[i] = -1;
 				}

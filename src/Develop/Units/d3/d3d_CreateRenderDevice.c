@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern void * d3d_VertexBuffer;
+extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 int __stdcall d3d_SelectDepthPixelFormat(unsigned int*, unsigned int*);
 char __cdecl dd_SetSurfaceStringTag(void*, char*, unsigned char);
@@ -39,7 +40,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
             (*(void***)object)[10])(object, (void*)0xfe7680,
                 (void*)d3d_SelectDepthPixelFormat, (void*)0xfe7620);
         if (d3d_LastResult != 0)
-            d3d_LogResultError((char*)0x5f944c, 0x18d, (char*)0x5f9840);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x18d, (char*)0x5f9840);
         memset(desc, 0, 124);
         desc[0] = 124;
         desc[1] = 0x1007;
@@ -51,7 +52,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
         d3d_LastResult = ((int (__stdcall*)(void*, void*, void**, void*))
             (*(void***)object)[6])(object, desc, (void**)0x633420, 0);
         if (d3d_LastResult != 0) {
-            d3d_LogResultError((char*)0x5f944c, 0x195, (char*)0x5f97fc);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x195, (char*)0x5f97fc);
             if (d3d_LastResult != 0)
                 return 0;
         }
@@ -60,7 +61,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
         d3d_LastResult = ((int (__stdcall*)(void*, void*))
             (*(void***)object)[3])(object, *(void**)0x633420);
         if (d3d_LastResult != 0) {
-            d3d_LogResultError((char*)0x5f944c, 0x199, (char*)0x5f97a8);
+            d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x199, (char*)0x5f97a8);
             if (d3d_LastResult != 0)
                 return 0;
         }
@@ -70,7 +71,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
         (*(void***)object)[8])(object, (void*)0xfe7680, *(void**)0x631208,
             &d3d_Device, 0);
     if (d3d_LastResult != 0) {
-        d3d_LogResultError((char*)0x5f944c, 0x19d, (char*)0x5f9748);
+        d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x19d, (char*)0x5f9748);
         if (d3d_LastResult != 0)
             return 0;
     }
@@ -78,7 +79,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     d3d_LastResult = ((int (__stdcall*)(void*, void**, void*))
         (*(void***)object)[6])(object, (void**)0x63341c, 0);
     if (d3d_LastResult != 0) {
-        d3d_LogResultError((char*)0x5f944c, 0x1a1, (char*)0x5f9708);
+        d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1a1, (char*)0x5f9708);
         if (d3d_LastResult != 0)
             return 0;
     }
@@ -86,7 +87,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     d3d_LastResult = ((int (__stdcall*)(void*, void*))
         (*(void***)object)[5])(object, *(void**)0x63341c);
     if (d3d_LastResult != 0) {
-        d3d_LogResultError((char*)0x5f944c, 0x1a4, (char*)0x5f96cc);
+        d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1a4, (char*)0x5f96cc);
         if (d3d_LastResult != 0)
             return 0;
     }
@@ -94,7 +95,7 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     d3d_LastResult = ((int (__stdcall*)(void*, void*))
         (*(void***)object)[12])(object, *(void**)0x63341c);
     if (d3d_LastResult != 0) {
-        d3d_LogResultError((char*)0x5f944c, 0x1a7, (char*)0x5f9688);
+        d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1a7, (char*)0x5f9688);
         if (d3d_LastResult != 0)
             return 0;
     }

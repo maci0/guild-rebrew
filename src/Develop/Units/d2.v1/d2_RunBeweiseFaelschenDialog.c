@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int d2_CurrentWindowId, d2_DialogButtonAction, io_RightButtonReleased, d2_DialogCloseRequested,
 	d2_CurrentElementId; extern char* d2_Controls; extern unsigned short gm_LocalPlayerSlot; extern unsigned char gm_ActiveTownIndex;
@@ -58,7 +59,7 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl gm_CheckEntityStock(char*, int, char);
 int __cdecl d2_CheckActionBlocker(char*, int);
 int __cdecl he_HasNoActiveAssassinAction(void*);
-char* __cdecl gm_GetEntityTableEntry(char*);
+ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*);
@@ -167,7 +168,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 		} else if (d2_DialogButtonAction != -1) {
 			pick = d2_CurrentElementId;
 			if (pick == no) {
-				char* p;
+				ENTITY_TABLE_ENTRY* p;
 
 				if (gm_CheckEntityStock(
 				        (gm_EntitySlotTable +
@@ -185,7 +186,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 					             (unsigned int) gm_LocalPlayerSlot *
 					                 0x21c));
 					if (p != 0)
-						*(int*) (p + 0x28) += ids[sel];
+						p->f_28 += ids[sel];
 					cm_RequestTransferCurrencyNoKill(
 					    -1,
 					    *(int*) (gm_EntityIdField +

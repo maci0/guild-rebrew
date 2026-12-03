@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 extern int d3_CurrentContextIndex;
@@ -13,7 +15,7 @@ typedef struct {
  unsigned char level, max_level; char unknown249[4];
 } BUILDING_UPGRADE_PROTO;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl ReportClientMessage(const char*);
 void __cdecl gm_SetBuildingWorkerLimits(unsigned char*);
 void __cdecl gm_InitBuildingStartingGoods(unsigned char*);
@@ -29,7 +31,7 @@ void __cdecl d3_SetObjectGroundPosition(int, void*);
 void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
 void __cdecl d3_DestroyObject(int);
 char __cdecl d3_CalcObjectBoundingSphere(char*, char*, float*, float*);
-char* __cdecl evt_LoadGfxScript(int);
+EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);
 int __cdecl gm_GetSeason(char*);
 void __cdecl d3_ApplySeasonTextureSet(int);
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
@@ -51,7 +53,7 @@ void __cdecl d3_UpdateObjectHierarchyLighting(char*);
 /* ADDRESS: GOLD 0x004cac40 */
 int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 {
-	unsigned char* upgradeBuilding;
+	BUILDING_RECORD* upgradeBuilding;
 	BUILDING_UPGRADE_PROTO* rec;
 	char name[0x80];
 	char path[0x104];
@@ -72,25 +74,25 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	if (upgradeBuilding == 0) {
 		return 1;
 	}
-	rec = &((BUILDING_UPGRADE_PROTO*)(*(char**)0x7e3f30))[upgradeBuilding[0]];
+	rec = &((BUILDING_UPGRADE_PROTO*)(*(char**)0x7e3f30))[upgradeBuilding->type.u8];
 	if (rec->level >= rec->max_level) {
 		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
-	upgradeBuilding[0] = (upgradeBuilding[0] + 1);
-	upgradeBuilding[0x5c] = ((100 - (int) (signed char) upgradeBuilding[0x5c]) / 2 + (signed char) upgradeBuilding[0x5c]);
-	gm_SetBuildingWorkerLimits(upgradeBuilding);
-	gm_InitBuildingStartingGoods(upgradeBuilding);
+	upgradeBuilding->type.u8 = (upgradeBuilding->type.u8 + 1);
+	upgradeBuilding->f_5c.u8 = ((100 - (int) (signed char) upgradeBuilding->f_5c.u8) / 2 + (signed char) upgradeBuilding->f_5c.u8);
+	gm_SetBuildingWorkerLimits((unsigned char *) upgradeBuilding);
+	gm_InitBuildingStartingGoods((unsigned char *) upgradeBuilding);
 	if (rec->kind == 0x1d) {
-		gv_UpgradeField(upgradeBuilding);
+		gv_UpgradeField((unsigned char *) upgradeBuilding);
 	}
 	*(int*)name = (*(int*)0x5f8b10);
-	strcat(name, &((BUILDING_UPGRADE_PROTO*)(*(char**)0x7e3f30))[upgradeBuilding[0]].name);
+	strcat(name, &((BUILDING_UPGRADE_PROTO*)(*(char**)0x7e3f30))[upgradeBuilding->type.u8].name);
 	_strupr(name + 2);
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
-			if (*(((char*)0x770b89) + (*(unsigned short*) (upgradeBuilding + 0x27)) * 0x21c) == 1) {
+			if (*(((char*)0x770b89) + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
 				sprintf(path, "%sgebaeude/*%s_A.ogr", ((char*)0x75dca0), name);
 			} else {
 				sprintf(path, "%sgebaeude/*%s_B.ogr", ((char*)0x75dca0), name);
@@ -110,7 +112,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	h = *(int*) (upgradeBuilding + 0x61);
+	h = upgradeBuilding->f_61.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (int*) vec);
 	obj = (*(int (__cdecl*)(char*, int, int))0x44c3f0)(path, 0, 0);
 	if (obj == 0) {
@@ -120,7 +122,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	} else {
 		float radius;
 
-		d3_TransformDirection((char*) *(int*)(upgradeBuilding + 0x61), d3_UnitAxisVectors, direction);
+		d3_TransformDirection((char*) upgradeBuilding->f_61.s32, d3_UnitAxisVectors, direction);
 		angles[0] = 0;
 		angles[1] = 0;
 		angles[2] = 0;
@@ -129,9 +131,9 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		d3_SetObjectRotation((char*) obj, (int*) angles);
 		d3_SetObjectGroundPosition(obj, vec);
 		if ((*(int*)0x6f1c28) != 0) {
-			d3_RemoveSubTreeFromCellTree(*(int*)(upgradeBuilding + 0x61), (*(int*)0x6f1c28));
+			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, (*(int*)0x6f1c28));
 		}
-		d3_DestroyObject(*(int*)(upgradeBuilding + 0x61));
+		d3_DestroyObject(upgradeBuilding->f_61.s32);
 		if (*(int*)(obj + 0x1cc) == 0) {
 			d3_InflateObject((char*)obj);
 		}
@@ -146,7 +148,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		}
 		(*(void (__cdecl*)(int, void*, int))0x50d380)(obj, upgradeBuilding, 2);
 		(*(void (__cdecl*)(void*))0x528330)(upgradeBuilding);
-		h = *(int*) (upgradeBuilding + 0x61);
+		h = upgradeBuilding->f_61.s32;
 		if (h != 0) {
 			float f;
 
@@ -155,17 +157,17 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			else if (res == 0) *(unsigned char*)0x6f1c24 = res;
 			else if (res == 2) *(unsigned char*)0x6f1c24 = res;
 			else if (res == 3) *(unsigned char*)0x6f1c24 = res;
-			d3_ApplySeasonTextureSet(*(int*)(upgradeBuilding + 0x61));
-			d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) *(int*)(upgradeBuilding + 0x61), 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
+			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
+			d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
 			f = (float) (*(int*)0x6f236c) + (*(float*)0x623e9c);
-			d3_VisitSceneObjectsUntilStopped((char*)d3_ActiveScene, *(char**)(upgradeBuilding + 0x61), 0x21e, (char (__cdecl*)(char*, void*))UPG_SCENE_VISIT, &f);
-			d3_UpdateObjectHierarchyLighting((char*)*(int*)(upgradeBuilding + 0x61));
-			if (*(int*) (upgradeBuilding + 0x95) != -1) {
-				obj = (int) evt_FindScriptById(*(int*) (upgradeBuilding + 0x95));
+			d3_VisitSceneObjectsUntilStopped((char*)d3_ActiveScene, upgradeBuilding->f_61.p, 0x21e, (char (__cdecl*)(char*, void*))UPG_SCENE_VISIT, &f);
+			d3_UpdateObjectHierarchyLighting((char*)upgradeBuilding->f_61.s32);
+			if (upgradeBuilding->f_95 != -1) {
+				obj = (int) evt_FindScriptById(upgradeBuilding->f_95);
 				if (obj != 0) {
 					evt_RequestScriptExit(obj);
 				}
-				*(int*) (upgradeBuilding + 0x95) = -1;
+				upgradeBuilding->f_95 = -1;
 				(*(void (__cdecl*)(char*))0x5284d0)((char*) upgradeBuilding);
 			}
 		}

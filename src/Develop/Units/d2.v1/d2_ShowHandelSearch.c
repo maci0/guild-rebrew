@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* g_entity_type_table;
 extern char* d2_Controls;
 extern int d2_CurrentWindowId;
@@ -13,8 +14,8 @@ extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int __cdecl gm_QueryEntities(int a, int b, ...);
 int __cdecl d2_CheckOwnerBlocked(void* obj);
-void* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-void* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int dlg);
 void __cdecl d2_SetForm(int dlg, int flag);
@@ -65,7 +66,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 	unsigned char kind;
 	char* rec;
 	int p;
-	void* entity;
+	HE_ACTION_RECORD* entity;
 
 	ids[0] = 0x1c4;
 	ids[1] = 0x1c5;
@@ -100,7 +101,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 	while (entity != 0) {
 		for (i = 0; i < 3; i++) {
 			if (*(unsigned short*) ((char*) entity + 0xae) == ids[i]) {
-				ids[i + 3] += *(unsigned char*) ((char*) entity + 0xac);
+				ids[i + 3] += entity->f_ac.u8[0];
 				break;
 			}
 		}
@@ -143,7 +144,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 		while (entity != 0) {
 			for (i = 0; i < 3; i++) {
 				if (*(unsigned short*) ((char*) entity + 0xae) == ids[i]) {
-					ids[i + 3] += *(unsigned char*) ((char*) entity + 0xac);
+					ids[i + 3] += entity->f_ac.u8[0];
 					break;
 				}
 			}

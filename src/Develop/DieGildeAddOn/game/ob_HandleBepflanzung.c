@@ -113,7 +113,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 	char v15[256];
 
 
-	v40 = *(unsigned int*) ((char*) gebaeude + 0x71);
+	v40 = *(unsigned int*) (gebaeude + 0x71);
 	v33 = -1;
 	v24 = -1;
 	v17 = 0;
@@ -141,7 +141,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 		v17 += 0x40;
 		v18 += 1;
 	} while (v17 < 0x200);
-	v17 = gm_QueryEntities(*(unsigned int*) ((char*) gebaeude + 0x5d), 1, 0, 0xff);
+	v17 = gm_QueryEntities(*(unsigned int*) (gebaeude + 0x5d), 1, 0, 0xff);
 	if (!v17) {
 		return;
 	}
@@ -221,7 +221,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 		}
 		v4 = v26;
 		if (g_14ce8cc && v18 != 0xffffffff && v1) {
-			v20 = cm_SendChainRecordLookup(*(unsigned int*) ((char*) gebaeude + 1),
+			v20 = cm_SendChainRecordLookup(*(unsigned int*) (gebaeude + 1),
 				v34, v37, *v26, 0, 0xffffffff);
 			v17 = cm_GetCommandStatus(v20);
 			while (!v17) {

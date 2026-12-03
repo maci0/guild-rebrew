@@ -5,7 +5,14 @@
 #pragma pack(push, 1)
 /* SIZE 0xac */
 typedef struct ENTITY_TABLE_ENTRY {
-    unsigned char pad_0[0x28]; /* +0x000 */
+    unsigned short f_0; /* +0x000 */
+    int f_2; /* +0x002 */
+    unsigned char pad_6[0xe]; /* +0x006 */
+    int f_14; /* +0x014 */
+    int f_18; /* +0x018 */
+    int f_1c; /* +0x01c */
+    int f_20; /* +0x020 */
+    int f_24; /* +0x024 */
     int f_28; /* +0x028 */
     int f_2c; /* +0x02c */
     int f_30; /* +0x030 */
@@ -14,12 +21,33 @@ typedef struct ENTITY_TABLE_ENTRY {
     int f_3c; /* +0x03c */
     int f_40; /* +0x040 */
     int f_44; /* +0x044 */
-    unsigned char pad_48[0x10]; /* +0x048 */
+    int f_48; /* +0x048 */
+    int f_4c; /* +0x04c */
+    int f_50; /* +0x050 */
+    int f_54; /* +0x054 */
     float f_58; /* +0x058 */
     float f_5c; /* +0x05c */
     float f_60; /* +0x060 */
     int f_64; /* +0x064 */
-    unsigned char pad_68[0x44]; /* +0x068 */
+    unsigned char pad_68[0x20]; /* +0x068 */
+    union { /* +0x088 */
+        float f32;
+        int s32;
+    } f_88;
+    union { /* +0x08c */
+        float f32;
+        int s32;
+    } f_8c;
+    int f_90; /* +0x090 */
+    union { /* +0x094 */
+        float f32;
+        int s32;
+    } f_94;
+    unsigned char pad_98[0x4]; /* +0x098 */
+    int f_9c; /* +0x09c */
+    int f_a0; /* +0x0a0 */
+    int f_a4; /* +0x0a4 */
+    unsigned char pad_a8[0x4]; /* +0x0a8 */
 } ENTITY_TABLE_ENTRY;
 #pragma pack(pop)
 

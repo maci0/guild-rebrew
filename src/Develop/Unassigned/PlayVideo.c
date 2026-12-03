@@ -1,3 +1,4 @@
+#include "Develop/Unassigned/video_list_node.h"
 struct VIDEO_CTRL_OBJ;
 
 // SIZE 0x20
@@ -33,7 +34,7 @@ __declspec(dllimport) long __stdcall DispatchMessageA(const struct VIDEO_PUMP_MS
 __declspec(dllimport) int __stdcall IsWindow(void*);
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-char* __cdecl FindVideoById(int);
+VIDEO_LIST_NODE* __cdecl FindVideoById(int);
 
 
 /* Shows a video window topmost and starts playback; a modal video pumps
@@ -43,21 +44,21 @@ char* __cdecl FindVideoById(int);
 /* ADDRESS: GOLDDE 0x0041c680 */
 int __cdecl PlayVideo(int id)
 {
-	char* v;
+	VIDEO_LIST_NODE* v;
 	long hr;
 	struct VIDEO_PUMP_MSG msg;
 
 	v = FindVideoById(id);
 	if (v != 0) {
-		ShowWindow(*(void**) (v + 0x114), 5);
-		BringWindowToTop(*(void**) (v + 0x114));
-		SetWindowPos(*(void**) (v + 0x114), (void*) -1, 0, 0, 0, 0, 3);
-		UpdateWindow(*(void**) (v + 0x114));
-		hr = (*(struct VIDEO_CTRL_OBJ**) (v + 0x120))->vtbl->Run(*(struct VIDEO_CTRL_OBJ**) (v + 0x120));
-		if (*(int*) (v + 0xc) & 0x100) {
+		ShowWindow(v->f_114.vp, 5);
+		BringWindowToTop(v->f_114.vp);
+		SetWindowPos(v->f_114.vp, (void*) -1, 0, 0, 0, 0, 3);
+		UpdateWindow(v->f_114.vp);
+		hr = (*(struct VIDEO_CTRL_OBJ**) (((char *) v) + 0x120))->vtbl->Run(*(struct VIDEO_CTRL_OBJ**) (((char *) v) + 0x120));
+		if (v->f_c & 0x100) {
 			for (;;) {
-				if (PeekMessageA(&msg, *(void**) (v + 0x114), 0, 0, 0)) {
-					if (!GetMessageA(&msg, *(void**) (v + 0x114), 0, 0)) {
+				if (PeekMessageA(&msg, v->f_114.vp, 0, 0, 0)) {
+					if (!GetMessageA(&msg, v->f_114.vp, 0, 0)) {
 						break;
 					}
 					TranslateMessage(&msg);
@@ -66,7 +67,7 @@ int __cdecl PlayVideo(int id)
 						break;
 					}
 				} else {
-					if (!IsWindow(*(void**) (v + 0x114))) {
+					if (!IsWindow(v->f_114.vp)) {
 						break;
 					}
 					Sleep(100);

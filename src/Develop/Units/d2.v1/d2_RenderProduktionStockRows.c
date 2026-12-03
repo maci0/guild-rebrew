@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* lpObjektePROT;
 extern int g_7798a0;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -7,8 +8,8 @@ extern int g_7798a0;
 int __cdecl gm_GetBuildingTypeCategory(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl gm_CollectBuildingStock(char*, void*, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_AddWindowImage(int, int, int, int, int);
@@ -91,7 +92,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 	char* slot;
 	char* row;
 	char* ent;
-	char* found;
+	HE_ACTION_RECORD* found;
 	Stock stock;
 	int state;
 	int status;
@@ -211,7 +212,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 
 		found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (ent + 1));
 		while (found != 0) {
-			if ((unsigned int) *(unsigned short*) (found + 0xac) == (unsigned int) g_row_type(g_row(i))) {
+			if ((unsigned int) found->f_ac.u16 == (unsigned int) g_row_type(g_row(i))) {
 				break;
 			}
 			found = he_fn_Handlung();
@@ -219,30 +220,30 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 		if (found == 0) {
 			found = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (ent + 1));
 			while (found != 0) {
-				if ((unsigned int) *(unsigned short*) (found + 0xac) == (unsigned int) g_row_type(g_row(i))) {
+				if ((unsigned int) found->f_ac.u16 == (unsigned int) g_row_type(g_row(i))) {
 					break;
 				}
 				found = he_fn_Handlung();
 			}
 		}
 
-		if (found != 0 && (*(int*) (found + 0x14) || *(int*) (found + 0x18))) {
+		if (found != 0 && (found->f_14 || found->f_18)) {
 			state = 0;
 			idx = gm_GetSeason(&gm_GameTime);
 			key = *(int*) &gm_GameTimeHour & 0xffff;
 			if ((float) key >= *(float*) (idx * 4 + (int) g_696540)
 			    && (float) key < *(float*) (idx * 4 + (int) g_696550)) {
-				if (*found == 4 && *(int*) (found + 0xc8) == 0) {
+				if (found->kind.c == 4 && found->f_c8.s32 == 0) {
 					state = 0x4fc;
-				} else if (*found == 4) {
+				} else if (found->kind.c == 4) {
 					state = 0x50b;
-				} else if (*found == 3) {
+				} else if (found->kind.c == 3) {
 					state = 0x50c;
 				}
 			} else {
-				if (*found == 4) {
+				if (found->kind.c == 4) {
 					state = 0x50b;
-				} else if (*found == 3) {
+				} else if (found->kind.c == 3) {
 					state = 0x50c;
 				}
 			}
@@ -254,13 +255,13 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			if (g_row_extra(g_row(i)) <= -1) {
 				g_row_extra(g_row(i)) = d2_AddElementToWindow(0xd, 5, state, g_row_handle(g_row(i)));
 			}
-			delta = *(int*) (found + 0x18) + *(int*) (found + 0x14);
-			if (*found == 4) {
+			delta = found->f_18 + found->f_14;
+			if (found->kind.c == 4) {
 				D2_CTL_V1F4(g_row_sub(g_row(i))) =
-					g_6629c8 - *(float*) (found + 0xb4) / *(float*) (found + 0xb8);
-			} else if (*found == 3) {
+					g_6629c8 - found->f_b4.f32 / *(float*) (((char *) found) + 0xb8);
+			} else if (found->kind.c == 3) {
 				D2_CTL_V1F4(g_row_sub(g_row(i))) =
-					g_6629c8 - (float) *(int*) (found + 0xb0) / *(float*) (found + 0xb4);
+					g_6629c8 - (float) found->f_b0 / found->f_b4.f32;
 			}
 		} else {
 			if (g_row_extra(g_row(i)) != -1) {

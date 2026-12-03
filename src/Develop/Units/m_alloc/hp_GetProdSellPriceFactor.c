@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char flt_1_0[];
 
 
@@ -6,10 +7,10 @@ extern char flt_1_0[];
 int __cdecl hp_FindProdSetting(int);
 
 /* ADDRESS: GOLDDE 0x005968b0 */
-float __cdecl hp_GetProdSellPriceFactor(char* a)
+float __cdecl hp_GetProdSellPriceFactor(BUILDING_RECORD* a)
 {
 	int p;
-	p = hp_FindProdSetting(*(int*) (a + 1));
+	p = hp_FindProdSetting(a->entity_id.s32);
 	if (p != 0) {
 		return *(float*) (p + 0x38);
 	}

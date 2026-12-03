@@ -97,7 +97,7 @@ void __cdecl he_RunEntfuehren(char* action)
 {
 	char buf[0x200];
 	char* obj;
-	char* ent;
+	BUILDING_RECORD* ent;
 	ENTITY_SLOT* hs;
 	char* ent2;
 	char* p;
@@ -118,7 +118,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			*(int*) (action + 0x70) = -1;
 			return;
 		}
-		ent = (char*) gm_SetupEntityQuery(obj);
+		ent = gm_SetupEntityQuery(obj);
 		if (ent == 0) {
 			*(int*) (action + 0x70) = -1;
 			return;
@@ -130,7 +130,7 @@ void __cdecl he_RunEntfuehren(char* action)
 				hs = gm_LookupEntityRecordById(*(int*) p);
 				he_AssignActionSlot(0, 0, hs->entity_index.u16, (unsigned char*) action);
 				cm_SendCancelCharacterActions(*(int*) p);
-				ch_StartMovement(*(int*) p, *(int*) (obj + 1), *(int*) (ent + 2), 0, 1,
+				ch_StartMovement(*(int*) p, *(int*) (obj + 1), *(int*) (((char *) ent) + 2), 0, 1,
 				             (char*) ENTFUEHREN_MOVE_TAG);
 			}
 			p += 4;
@@ -169,7 +169,7 @@ void __cdecl he_RunEntfuehren(char* action)
 		obj = (char*) gm_LookupEntityRecordById(*(int*) (action + 0xac));
 		hs = gm_LookupEntityRecordById(
 		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + *(unsigned short*) (action + 8) * 0x21c));
-		ent = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
+		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
 		if (ent == 0 || obj == 0 || hs == 0) {
 			*(int*) (action + 0x70) = -1;
 			return;
@@ -178,14 +178,14 @@ void __cdecl he_RunEntfuehren(char* action)
 			*(int*) (action + 0x70) = -1;
 			return;
 		}
-		ent2 = (char*) gm_SetupEntityQuery(ent);
+		ent2 = (char*) gm_SetupEntityQuery((char *) ent);
 		total = 0;
 		n = 8;
 		p = action + 0x8c;
 		do {
 			if (*(int*) p != -1) {
 				cm_SendCancelCharacterActions(*(int*) p);
-				ch_StartMovement(*(int*) p, *(int*) (ent + 1), *(int*) (ent2 + 2), 0, 0,
+				ch_StartMovement(*(int*) p, ent->entity_id.s32, *(int*) (ent2 + 2), 0, 0,
 				             (char*) ENTFUEHREN_MOVE_TAG);
 				cnt++;
 				r = (char*) gm_LookupEntityRecordById(*(int*) p);
@@ -211,21 +211,21 @@ void __cdecl he_RunEntfuehren(char* action)
 			return;
 		}
 		if (sel != 0) {
-			if (*(int*) (ent + 0x65) != -1) {
+			if (ent->f_65.s32 != -1) {
 				*(int*) (action + 0x70) = -1;
 				return;
 			}
-			r = (char*) gm_QueryEntities(*(int*) (ent + 0x5d), 1, 0, 0x65);
+			r = (char*) gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x65);
 			if (*(int*) (obj + 0x184) != 0) {
 				cm_SendCancelCharacterActions(*(int*) (obj + 4));
-				cm_RequestChrMoveToUniverse(*(int*) (obj + 4), *(int*) (ent + 1), *(int*) (r + 2),
+				cm_RequestChrMoveToUniverse(*(int*) (obj + 4), ent->entity_id.s32, *(int*) (r + 2),
 				             (char*) ENTFUEHREN_CAPTURE_TAG);
 			}
 			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
 				io_FormatTextBuffer(buf, 0x19bc, 0x19c1, *(unsigned short*) obj,
 				             *(unsigned short*) obj, ent);
 				he_MessageBoxQuickjump(hs->entity_id.s32, hs->entity_id.s32, buf, 0, 0x5fa,
-				             *(int*) (ent + 1), *(int*) (r + 2), 0, (char*) ENTFUEHREN_SUCCESS_TAG);
+				             ent->entity_id.s32, *(int*) (r + 2), 0, (char*) ENTFUEHREN_SUCCESS_TAG);
 			}
 			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x19be);
@@ -246,8 +246,8 @@ void __cdecl he_RunEntfuehren(char* action)
 					he_PostEntityMessage(*(int*) n, -1, buf, 0, 0x5ec, (char*) ENTFUEHREN_WITNESS_TAG);
 				}
 			}
-			cm_BeginPacketFieldDelta(ent, *(int*) (ent + 1));
-			cm_AppendPacketFieldDelta(4, 1, (ent - cm_PacketDeltaBase + 0x65), obj + 4);
+			cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
+			cm_AppendPacketFieldDelta(4, 1, (((char *) ent) - cm_PacketDeltaBase + 0x65), obj + 4);
 			cm_RequestChangeAttribute();
 			cm_SendBlockCharacter(*(int*) (obj + 4), 5, 0);
 			{
@@ -256,11 +256,11 @@ void __cdecl he_RunEntfuehren(char* action)
 				memset(&msg, 0, sizeof(msg));
 				msg.kind = 0x3d;
 				msg.who = hs->entity_id.s32;
-				msg.target = *(int*) (ent + 1);
+				msg.target = ent->entity_id.s32;
 				msg.when = gm_GameTime;
 				msg.flag = 0x12;
 				msg.ent = *(int*) (obj + 4);
-				msg.house = *(int*) (ent + 1);
+				msg.house = ent->entity_id.s32;
 				cm_SendCopyEntityData((int) &msg);
 			}
 		} else {

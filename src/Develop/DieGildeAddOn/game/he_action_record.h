@@ -15,7 +15,9 @@ typedef struct HE_ACTION_RECORD {
     unsigned char pad_a[0x2]; /* +0x00a */
     int owner; /* +0x00c */
     int f_10; /* +0x010 */
-    unsigned char pad_14[0x5c]; /* +0x014 */
+    int f_14; /* +0x014 */
+    int f_18; /* +0x018 */
+    unsigned char pad_1c[0x54]; /* +0x01c */
     int f_70; /* +0x070 */
     void *slot; /* +0x074 */
     union { /* +0x078 */
@@ -26,14 +28,20 @@ typedef struct HE_ACTION_RECORD {
     void *data; /* +0x07c */
     unsigned char pad_80[0x4]; /* +0x080 */
     int f_84; /* +0x084 */
-    unsigned char pad_88[0x24]; /* +0x088 */
-    union { /* +0x0ac */
+    union { /* +0x088 */
+        int s32;
+        unsigned char *up;
+    } f_88;
+    unsigned char pad_8c[0x20]; /* +0x08c */
+    union { /* +0x0ac..+0x0af */
         int s32;
         unsigned short u16;
         char c;
+        unsigned char u8[4];
     } f_ac;
     int f_b0; /* +0x0b0 */
     union { /* +0x0b4 */
+        float f32;
         int s32;
         unsigned short u16;
         unsigned char u8;
@@ -45,10 +53,23 @@ typedef struct HE_ACTION_RECORD {
         int s32;
         char c;
     } f_c4;
-    unsigned char pad_c8[0xc]; /* +0x0c8 */
+    union { /* +0x0c8 */
+        char *p;
+        int s32;
+    } f_c8;
+    unsigned char pad_cc[0x4]; /* +0x0cc */
+    union { /* +0x0d0 */
+        float f32;
+        int s32;
+    } f_d0;
     int f_d4; /* +0x0d4 */
     int f_d8; /* +0x0d8 */
-    unsigned char pad_dc[0x15]; /* +0x0dc */
+    unsigned char pad_dc[0x4]; /* +0x0dc */
+    int f_e0; /* +0x0e0 */
+    int f_e4; /* +0x0e4 */
+    int f_e8; /* +0x0e8 */
+    int f_ec; /* +0x0ec */
+    unsigned char pad_f0[0x1]; /* +0x0f0 */
     char f_f1; /* +0x0f1 */
     unsigned char pad_f2[0x5a]; /* +0x0f2 */
 } HE_ACTION_RECORD;

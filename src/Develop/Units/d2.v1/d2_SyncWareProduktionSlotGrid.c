@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_SelectedEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -5,8 +6,8 @@ extern int d2_SelectedEntityUiFlags;
 extern char* lpObjektePROT;
 extern char* cm_PacketDeltaBase;
 
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl gm_GetStorageSlotCapacity(char*, int);
 int __cdecl gm_GetMsgField(char*, void*);
@@ -31,7 +32,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 	register int found;
 	int i;
 	unsigned int* p;
-	unsigned short* ent;
+	OBJECT_INSTANCE* ent;
 	char* q;
 
 	tbl1[2] = 0;
@@ -102,27 +103,27 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		i++;
 	}
 
-	ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
+	ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
 	while (ent != 0) {
 		if (cat != 2) {
-			q = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*ent]);
+			q = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[ent->type.u16]);
 			if (*q == 0x17 || *q == 0x25)
 				goto add16;
 		} else {
-			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*ent])) == 0x17)
+			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[ent->type.u16])) == 0x17)
 				goto add16;
 		}
 
 		for (i = 0, p = (unsigned int*) SYNC_BSS(0x7796e0); (int) p < SYNC_BSS(0x7798a0); p += 0xe) {
-			if (*p == *ent)
+			if (*p == ent->type.u16)
 				break;
 			i++;
 		}
 		if (i < 8) {
 			*(int*) (i * 0x38 + SYNC_BSS(0x77970c)) =
-			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
+			    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
 			*(int*) (i * 0x38 + SYNC_BSS(0x779710)) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + SYNC_BSS(0x779714)) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x779714)) = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 			goto next;
 		}
 		for (i = 0, p = (unsigned int*) SYNC_BSS(0x7796e0); (int) p < SYNC_BSS(0x7798a0); p += 0xe) {
@@ -131,25 +132,25 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			i++;
 		}
 		if (i < 8) {
-			*(int*) (i * 0x38 + SYNC_BSS(0x7796e0)) = *ent;
+			*(int*) (i * 0x38 + SYNC_BSS(0x7796e0)) = ent->type.u16;
 			*(int*) (i * 0x38 + SYNC_BSS(0x77970c)) =
-			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
+			    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
 			*(int*) (i * 0x38 + SYNC_BSS(0x779710)) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + SYNC_BSS(0x779714)) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x779714)) = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 		}
 		goto next;
 
 	add16:
 		for (i = 0, p = (unsigned int*) SYNC_BSS(0x778da0); (int) p < SYNC_BSS(0x779120); p += 0xe) {
-			if (*p == *ent)
+			if (*p == ent->type.u16)
 				break;
 			i++;
 		}
 		if (i < 16) {
 			*(int*) (i * 0x38 + SYNC_BSS(0x778dcc)) =
-			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
+			    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
 			*(int*) (i * 0x38 + SYNC_BSS(0x778dd0)) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + SYNC_BSS(0x778dd4)) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dd4)) = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 			goto next;
 		}
 		for (i = 0, p = (unsigned int*) SYNC_BSS(0x778da0); (int) p < SYNC_BSS(0x779120); p += 0xe) {
@@ -158,15 +159,15 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			i++;
 		}
 		if (i < 16) {
-			*(int*) (i * 0x38 + SYNC_BSS(0x778da0)) = *ent;
+			*(int*) (i * 0x38 + SYNC_BSS(0x778da0)) = ent->type.u16;
 			*(int*) (i * 0x38 + SYNC_BSS(0x778dcc)) =
-			    (unsigned int) (gm_GetStorageSlotCapacity(a1, *ent) * *(int*) (ent + 0xe)) >> 2;
+			    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
 			*(int*) (i * 0x38 + SYNC_BSS(0x778dd0)) = gm_GetMsgField(a1, ent);
-			*(int*) (i * 0x38 + SYNC_BSS(0x778dd4)) = gm_GetStorageSlotCapacity(a1, *ent);
+			*(int*) (i * 0x38 + SYNC_BSS(0x778dd4)) = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 		}
 
 	next:
-		ent = (unsigned short*) gm_NextEntityQueryMatch();
+		ent = gm_NextEntityQueryMatch();
 	}
 
 	for (p = (unsigned int*) SYNC_BSS(0x778da0); (int) p < SYNC_BSS(0x779120); p += 0xe) {
@@ -198,32 +199,32 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		for (p = (unsigned int*) SYNC_BSS(0x778dc0); (int) p < SYNC_BSS(0x779140); p += 0xe) {
 			if (*p == (unsigned int) -1 || *p != *(unsigned int*) &d2_CurrentElementId)
 				continue;
-			ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
+			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
 			if (ent == 0)
 				break;
-			if (*(unsigned int*) (ent + 0xe) >= 4)
+			if (ent->f_1c.u32 >= 4)
 				cat = 0;
 			else
-				cat = *(unsigned int*) (ent + 0xe) + 1;
-			cm_BeginPacketFieldDelta((int) ent, *(int*) (ent + 1));
+				cat = ent->f_1c.u32 + 1;
+			cm_BeginPacketFieldDelta((int) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
-			*(int*) (ent + 0xe) = cat;
+			ent->f_1c.s32 = cat;
 		}
 		for (p = (unsigned int*) SYNC_BSS(0x779700); (int) p < SYNC_BSS(0x7798c0); p += 0xe) {
 			if (*p == (unsigned int) -1 || *p != *(unsigned int*) &d2_CurrentElementId)
 				continue;
-			ent = (unsigned short*) gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
+			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, p[-8]);
 			if (ent == 0)
 				break;
-			if (*(unsigned int*) (ent + 0xe) >= 4)
+			if (ent->f_1c.u32 >= 4)
 				cat = 0;
 			else
-				cat = *(unsigned int*) (ent + 0xe) + 1;
-			cm_BeginPacketFieldDelta((int) ent, *(int*) (ent + 1));
+				cat = ent->f_1c.u32 + 1;
+			cm_BeginPacketFieldDelta((int) ent, ent->entity_id.s32);
 			cm_AppendCommandSyncField(4, 1, ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
-			*(int*) (ent + 0xe) = cat;
+			ent->f_1c.s32 = cat;
 		}
 	}
 	return found;
