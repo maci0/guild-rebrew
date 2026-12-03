@@ -14225,8 +14225,31 @@
   },
   {
     "va": 5018272,
-    "size": 10718,
-    "name": "fcn.004c92a0"
+    "size": 1920,
+    "name": "fcn.004c92a0",
+    "extent_history": [
+      {
+        "old_size": 10718,
+        "new_size": 1920,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5020192,
+    "size": 8798,
+    "name": "fcn.004c9a20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 8798,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
   },
   {
     "va": 5028992,
@@ -24396,8 +24419,45 @@
   },
   {
     "va": 5804448,
-    "size": 2412,
-    "name": "fcn.005891a0"
+    "size": 1225,
+    "name": "fcn.005891a0",
+    "extent_history": [
+      {
+        "old_size": 2412,
+        "new_size": 1225,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5805680,
+    "size": 585,
+    "name": "fcn.00589670",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 585,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5806272,
+    "size": 588,
+    "name": "fcn.005898c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 588,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
   },
   {
     "va": 5806864,
@@ -24849,8 +24909,31 @@
   },
   {
     "va": 5847184,
-    "size": 1106,
-    "name": "fcn.00593890"
+    "size": 686,
+    "name": "fcn.00593890",
+    "extent_history": [
+      {
+        "old_size": 1106,
+        "new_size": 686,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5847872,
+    "size": 418,
+    "name": "fcn.00593b40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 418,
+        "reason": "Extents that held two or three functions: each further function starts after NOP fill at a 16-byte boundary with the first bytes of the next English function in layout order and spans exactly its English size; the last one ends at the fill before the next inventory start",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-03T02:56:03.387255+00:00"
+      }
+    ]
   },
   {
     "va": 5848304,
