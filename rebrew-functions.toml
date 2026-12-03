@@ -1052771,10 +1052771,12 @@ name = "he_RunSchutzgeld"
 kind = "FUNCTION"
 symbol = "_he_RunSchutzgeld"
 status = "STUB"
-updated_by = "test"
-updated_at = "2026-12-02T23:08:20+00:00"
+updated_by = "diff"
+updated_at = "2026-12-03T02:22:31+00:00"
 size = 1992
 similarity = 87.57497857754927
+blocker = "instruction folding (lea vs mov), jump condition swap, zero-extend pattern (xor vs mov)"
+blocker_delta = 1767
 
 [["GOLDDE.0x00539840".status_history]]
 old_status = "MISSING_SIZE"
@@ -1053955,10 +1053957,12 @@ name = "he_RunUeberfall"
 kind = "FUNCTION"
 symbol = "_he_RunUeberfall"
 status = "STUB"
-updated_by = "test"
-updated_at = "2026-12-02T23:08:53+00:00"
+updated_by = "diff"
+updated_at = "2026-12-03T02:22:43+00:00"
 size = 2188
 similarity = 73.8644825018615
+blocker = "comparison direction swap, instruction folding (lea vs mov), jump condition swap, loop rotation / branch layout, zero-extend pattern (xor vs mov)"
+blocker_delta = 1495
 
 [["GOLDDE.0x00551700".status_history]]
 old_status = "MISSING_SIZE"
@@ -1054117,10 +1054121,12 @@ name = "d2_EnterObjektInterior"
 kind = "FUNCTION"
 symbol = "_d2_EnterObjektInterior"
 status = "STUB"
-updated_by = "test"
-updated_at = "2026-12-02T23:09:04+00:00"
+updated_by = "diff"
+updated_at = "2026-12-03T02:22:55+00:00"
 size = 1418
 similarity = 81.94070080862534
+blocker = "instruction folding (lea vs mov), jump condition swap, zero-extend pattern (xor vs mov)"
+blocker_delta = 905
 
 [["GOLDDE.0x0058d3a0".status_history]]
 old_status = "MISSING_SIZE"
