@@ -1053378,32 +1053378,33 @@ kind = "FUNCTION"
 symbol = "_gm_FreeObjectListRecursive"
 size = 66
 blocker = "Matches RELOC with plain msvc-6.0-sp5 (--toolchain --no-promote) but not with the target's Processor Pack code generator, while the other German rows of spiel.c match only with Processor Pack: the German original likely compiled this function in another translation unit. Source organization open (docs/de/decisions.md O10)."
-status = "SIZE_MISMATCH"
-similarity = 50.90909090909091
+status = "RELOC"
+similarity = 100.0
 updated_by = "test"
-updated_at = "2026-12-01T02:29:45+00:00"
+updated_at = "2026-12-03T08:34:49+00:00"
+toolchain = "msvc-6.0-sp5-pp"
 
 ["SERVERDE.0x10014f90".verification]
-source_hash = "7387befc7482c76e8c6a242b756cb810cb6e56c786a0ee88ab4ca1fe80c9a5fb"
+source_hash = "ea706715d4cb301626742680b1138aeecb8cb053658f0e55d1006e2f074a848e"
 reference_hash = "d17d44e9e038bef11fc5b4b4c1f30e21c922a24e5e1416eee1615d8cefeb7e72"
 reference_size = "66"
 headers_hash = "d58774567af2d1bcf4864539741158469dad57e6605598355e5195cfe45a7bb9"
-compiler_hash = "6d5fe5a40b9dd0061d98e95fcc9580e8b3ced960f0bd181a380c241f1f1e2587"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
+compiler_hash = "d2fcedda3af2111be24674650875f48f46059d7949af1f6c962147e09a0436a9"
+toolchain = "msvc-6.0-sp5-pp"
+cflags = "/D /D /D /D /O2 /Gd"
 module = "SERVERDE"
 va = "0x10014f90"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "cf135b6bd5a8fce7e0e9b8be50738f8d294f3ecc7a4ec9710552f673d4100d60"
-aligned_pairs = 14
+input_hash = "fc26096d22ffd2ee537ea17b9b7c7a5f7c75f13e81984928be46493f3cf18d72"
+aligned_pairs = 31
 target_instructions = 31
-candidate_instructions = 24
-hunks = 6
-similarity = 50.90909090909091
-status = "SIZE_MISMATCH"
+candidate_instructions = 31
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-02T05:08:49+00:00"
+measured_at = "2026-12-03T08:34:55+00:00"
 
 [["SERVERDE.0x10014f90".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1053415,6 +1053416,12 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-01T02:25:23.832475+00:00"
+updated_by = "test"
+
+[["SERVERDE.0x10014f90".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-03T07:33:25.753272+00:00"
 updated_by = "test"
 ["SERVERDE.0x10015990"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
@@ -1054500,22 +1054507,23 @@ symbol = "_gm_ClearObjektResources"
 size = 1
 status = "EXACT"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:32+00:00"
+updated_by = "test"
+updated_at = "2026-12-03T08:34:22+00:00"
+toolchain = "msvc-6.0-sp5-pp"
 
 ["SERVERDE.0x10014f00".verification]
-source_hash = "7387befc7482c76e8c6a242b756cb810cb6e56c786a0ee88ab4ca1fe80c9a5fb"
+source_hash = "ea706715d4cb301626742680b1138aeecb8cb053658f0e55d1006e2f074a848e"
 reference_hash = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
 reference_size = "1"
 headers_hash = "d58774567af2d1bcf4864539741158469dad57e6605598355e5195cfe45a7bb9"
-compiler_hash = "6d5fe5a40b9dd0061d98e95fcc9580e8b3ced960f0bd181a380c241f1f1e2587"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
+compiler_hash = "d2fcedda3af2111be24674650875f48f46059d7949af1f6c962147e09a0436a9"
+toolchain = "msvc-6.0-sp5-pp"
+cflags = "/D /D /D /D /O2 /Gd"
 module = "SERVERDE"
 va = "0x10014f00"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "1da4e92936e84b5411f745d3c1492ed13c2c8f13c957c1da889b5fcfacb393ca"
+input_hash = "36431a0b93c43fd8b041f67377319fb92e07f1c0c41cf154f49579ac3f6b6f29"
 aligned_pairs = 1
 target_instructions = 1
 candidate_instructions = 1
@@ -1054523,7 +1054531,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-02T05:08:49+00:00"
+measured_at = "2026-12-03T08:34:28+00:00"
 ["SERVERDE.0x10014fe0"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AllocObjekt"
@@ -1054786,33 +1054794,33 @@ name = "gm_RemoveLinkedNodeById"
 kind = "FUNCTION"
 symbol = "_gm_RemoveLinkedNodeById"
 size = 125
-status = "SIZE_MISMATCH"
-similarity = 86.48648648648648
+status = "RELOC"
+similarity = 100.0
 updated_by = "test"
-updated_at = "2026-12-01T02:29:45+00:00"
+updated_at = "2026-12-03T07:33:04+00:00"
 toolchain = "msvc-6.0-sp5-pp"
 
 ["SERVERDE.0x10014f10".verification]
-source_hash = "7387befc7482c76e8c6a242b756cb810cb6e56c786a0ee88ab4ca1fe80c9a5fb"
+source_hash = "ea706715d4cb301626742680b1138aeecb8cb053658f0e55d1006e2f074a848e"
 reference_hash = "d438ea57b5ac71c4d45aa6bb62bdc96c3e4c4d2149c0a714d7e576794c2e9634"
 reference_size = "125"
 headers_hash = "d58774567af2d1bcf4864539741158469dad57e6605598355e5195cfe45a7bb9"
-compiler_hash = "6d5fe5a40b9dd0061d98e95fcc9580e8b3ced960f0bd181a380c241f1f1e2587"
+compiler_hash = "d2fcedda3af2111be24674650875f48f46059d7949af1f6c962147e09a0436a9"
 toolchain = "msvc-6.0-sp5-pp"
-cflags = "/O2 /Gd"
+cflags = "/D /D /D /D /O2 /Gd"
 module = "SERVERDE"
 va = "0x10014f10"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "625b110f08dad436eb4e04bbcaf6279c3221783f1c611160ffd4f19067478ddb"
-aligned_pairs = 48
+input_hash = "f89fb9d57e3f975158c8bac245ebf472d3e401c6002accf5114e6743af8c7bbf"
+aligned_pairs = 57
 target_instructions = 57
-candidate_instructions = 54
-hunks = 7
-similarity = 86.48648648648648
-status = "SIZE_MISMATCH"
+candidate_instructions = 57
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-02T05:08:49+00:00"
+measured_at = "2026-12-03T07:33:04+00:00"
 
 [["SERVERDE.0x10014f10".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1054824,6 +1054832,12 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-01T02:29:45.174097+00:00"
+updated_by = "test"
+
+[["SERVERDE.0x10014f10".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-03T07:33:04.972164+00:00"
 updated_by = "test"
 ["SERVERDE.0x10008640"]
 file = "src/Develop/DieGildeAddOn/game/zufall.c"
