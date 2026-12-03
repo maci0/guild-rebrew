@@ -4,6 +4,10 @@
  * Columns: module, address, size in bytes, native symbol. */
 
 // GOLDDE 0x00605618 39 __ftol
+// GOLDDE 0x00605737 47 __lock_file
+// GOLDDE 0x00605766 35 __lock_file2
+// GOLDDE 0x00605789 47 __unlock_file
+// GOLDDE 0x006057b8 35 __lock_file2
 // GOLDDE 0x006057db 13 _srand
 // GOLDDE 0x006057e8 34 _rand
 // GOLDDE 0x0060580a 82 _sprintf
@@ -12,6 +16,8 @@
 // GOLDDE 0x00605a75 115 __dosmaperr
 // GOLDDE 0x00605ae8 9 __errno
 // GOLDDE 0x00605af1 9 ___doserrno
+// GOLDDE 0x00605b00 47 __alloca_probe
+// GOLDDE 0x00605b30 821 _memcpy
 // GOLDDE 0x00605e65 340 _qsort
 // GOLDDE 0x00605fb9 78 _shortsort
 // GOLDDE 0x00606007 44 _swap
@@ -21,10 +27,13 @@
 // GOLDDE 0x006065ed 49 _fclose
 // GOLDDE 0x0060661e 76 __fclose_lk
 // GOLDDE 0x0060666a 78 _fputs
+// GOLDDE 0x006066b8 49 __fsopen
+// GOLDDE 0x006066e9 19 __wfopen
 // GOLDDE 0x006066fc 34 _ftell
 // GOLDDE 0x0060671e 353 __ftell_lk
 // GOLDDE 0x0060687f 44 _fseek
 // GOLDDE 0x006068ab 141 __fseek_lk
+// GOLDDE 0x00606938 25 __wctime
 // GOLDDE 0x00606951 220 _time
 // GOLDDE 0x00606a5a 17 _exit
 // GOLDDE 0x00606a7c 165 _doexit
@@ -33,6 +42,7 @@
 // GOLDDE 0x00606b33 26 __initterm
 // GOLDDE 0x00606c20 170 __alldiv
 // GOLDDE 0x00606cca 746 __assert
+// GOLDDE 0x00606fb4 47 _fread
 // GOLDDE 0x00606fe3 232 __fread_lk
 // GOLDDE 0x006070fa 266 __fwrite_lk
 // GOLDDE 0x00607204 139 _atol
@@ -154,6 +164,7 @@
 // GOLDDE 0x0060d91c 43 __freebuf
 // GOLDDE 0x0060d947 368 __openfile
 // GOLDDE 0x0060dab7 200 __getstream
+// GOLDDE 0x0060db7f 101 __lseek
 // GOLDDE 0x0060dbe4 115 __lseek_lk
 // GOLDDE 0x0060dc57 202 _asctime
 // GOLDDE 0x0060dd21 40 _store_dt
@@ -164,7 +175,9 @@
 // GOLDDE 0x0060e279 45 __itoa
 // GOLDDE 0x0060e2a6 92 _xtoa
 // GOLDDE 0x0060e400 220 __filbuf
+// GOLDDE 0x0060e4dc 101 __read
 // GOLDDE 0x0060e541 473 __read_lk
+// GOLDDE 0x0060ea55 101 __write
 // GOLDDE 0x0060eaba 395 __write_lk
 // GOLDDE 0x0060ec45 329 ___crtGetStringTypeA
 // GOLDDE 0x0060ed8e 548 ___crtLCMapStringA
@@ -203,6 +216,7 @@
 // GOLDDE 0x00610751 170 ?FindHandlerForForeignException@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@HH1@Z
 // GOLDDE 0x006107fb 93 ?TypeMatch@@YAHPBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_ThrowInfo@@@Z
 // GOLDDE 0x00610858 158 ___FrameUnwindToState
+// GOLDDE 0x006108f6 22 ?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
 // GOLDDE 0x0061090c 123 ?CatchIt@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@PBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_TryBlockMapEntry@@H1E@Z
 // GOLDDE 0x00610aa2 42 ?ExFilterRethrow@@YAHPAU_EXCEPTION_POINTERS@@@Z
 // GOLDDE 0x00610acc 452 ?BuildCatchObject@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PBU_s_HandlerType@@PBU_s_CatchableType@@@Z
@@ -251,6 +265,7 @@
 // GOLDDE 0x00613475 544 ___ld12mul
 // GOLDDE 0x00613836 125 __getenv_lk
 // GOLDDE 0x006138b3 97 __setmode_lk
+// GOLDDE 0x00613914 63 __mbsnbicoll
 // GOLDDE 0x00613953 110 ___wtomb_environ
 // GOLDDE 0x006139c1 637 ___crtCompareStringA
 // GOLDDE 0x00613c3e 43 _strncnt
@@ -1115,8 +1130,11 @@
 // SERVERDE 0x1001cbf4 292 ___old_sbh_alloc_block_from_page
 // SERVERDE 0x1001cd18 169 ___old_sbh_resize_block
 // SERVERDE 0x1001cdc4 32 __global_unwind2
+// SERVERDE 0x1001cf94 101 __write
 // SERVERDE 0x1001cff9 395 __write_lk
+// SERVERDE 0x1001d190 821 _memcpy
 // SERVERDE 0x1001d4c5 220 __filbuf
+// SERVERDE 0x1001d5a1 101 __read
 // SERVERDE 0x1001d606 473 __read_lk
 // SERVERDE 0x1001d7df 147 __commit
 // SERVERDE 0x1001d872 18 __setdefaultprecision
@@ -1191,7 +1209,9 @@
 // SERVERDE 0x10020cea 45 ___shr_12
 // SERVERDE 0x10020d17 199 ___mtold12
 // SERVERDE 0x10020dde 1233 ___strgtold12
+// SERVERDE 0x10021550 208 __stricmp
 // SERVERDE 0x10021620 257 __strnicmp
+// SERVERDE 0x100217c4 63 __mbsnbicoll
 // SERVERDE 0x10021803 110 ___wtomb_environ
 // SERVERDE 0x10021871 544 ___ld12mul
 // SERVERDE 0x10021a91 124 ___multtenpow12
@@ -1199,3 +1219,4 @@
 // SERVERDE 0x10021d8a 391 ___crtsetenv
 // SERVERDE 0x10021f11 88 _findenv
 // SERVERDE 0x10021f69 103 _copy_environ
+// SERVERDE 0x10021fd0 151 __mbschr

@@ -1065656,3 +1065656,192 @@ name = "_validdrive"
 kind = "LIBRARY"
 updated_by = "match"
 updated_at = "2026-12-03T02:23:54+00:00"
+
+["GOLDDE.0x00605737"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "__lock_file"
+name = "_lock_file"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:43:47+00:00"
+
+["GOLDDE.0x00605766"]
+size = 35
+file = "src/library_libcmt.h"
+symbol = "__lock_file2"
+name = "_lock_file2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:44:02+00:00"
+
+["GOLDDE.0x00605789"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "__unlock_file"
+name = "_unlock_file"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:44:16+00:00"
+
+["GOLDDE.0x006057b8"]
+size = 35
+file = "src/library_libcmt.h"
+symbol = "__lock_file2"
+name = "_lock_file2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:44:31+00:00"
+
+["GOLDDE.0x00605b00"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "__alloca_probe"
+name = "_alloca_probe"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:44:46+00:00"
+
+["GOLDDE.0x00605b30"]
+size = 821
+file = "src/library_libcmt.h"
+symbol = "_memcpy"
+name = "memcpy"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:45:00+00:00"
+
+["GOLDDE.0x006066b8"]
+size = 49
+file = "src/library_libcmt.h"
+symbol = "__fsopen"
+name = "_fsopen"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:45:15+00:00"
+
+["GOLDDE.0x006066e9"]
+size = 19
+file = "src/library_libcmt.h"
+symbol = "__wfopen"
+name = "_wfopen"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:45:30+00:00"
+
+["GOLDDE.0x00606938"]
+size = 25
+file = "src/library_libcmt.h"
+symbol = "__wctime"
+name = "_wctime"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:45:45+00:00"
+
+["GOLDDE.0x00606fb4"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "_fread"
+name = "fread"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:46:01+00:00"
+
+["GOLDDE.0x0060db7f"]
+size = 101
+file = "src/library_libcmt.h"
+symbol = "__lseek"
+name = "_lseek"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:46:16+00:00"
+
+["GOLDDE.0x0060e4dc"]
+size = 101
+file = "src/library_libcmt.h"
+symbol = "__read"
+name = "_read"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:46:32+00:00"
+
+["GOLDDE.0x0060ea55"]
+size = 101
+file = "src/library_libcmt.h"
+symbol = "__write"
+name = "_write"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:46:48+00:00"
+
+["GOLDDE.0x006108f6"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z"
+name = "FrameUnwindFilter_YAHPAU_EXCEPTION_POINTERS_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:47:03+00:00"
+
+["GOLDDE.0x00613914"]
+size = 63
+file = "src/library_libcmt.h"
+symbol = "__mbsnbicoll"
+name = "_mbsnbicoll"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:47:19+00:00"
+
+["SERVERDE.0x1001cf94"]
+size = 101
+file = "src/library_libcmt.h"
+symbol = "__write"
+name = "_write"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:47:41+00:00"
+
+["SERVERDE.0x1001d190"]
+size = 821
+file = "src/library_libcmt.h"
+symbol = "_memcpy"
+name = "memcpy"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:47:50+00:00"
+
+["SERVERDE.0x1001d5a1"]
+size = 101
+file = "src/library_libcmt.h"
+symbol = "__read"
+name = "_read"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:47:59+00:00"
+
+["SERVERDE.0x10021550"]
+size = 208
+file = "src/library_libcmt.h"
+symbol = "__stricmp"
+name = "_stricmp"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:48:08+00:00"
+
+["SERVERDE.0x100217c4"]
+size = 63
+file = "src/library_libcmt.h"
+symbol = "__mbsnbicoll"
+name = "_mbsnbicoll"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:48:17+00:00"
+
+["SERVERDE.0x10021fd0"]
+size = 151
+file = "src/library_libcmt.h"
+symbol = "__mbschr"
+name = "_mbschr"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-03T02:48:25+00:00"
