@@ -1,3 +1,5 @@
+#include <string.h>
+
 typedef struct
 {
 	int i[0x2f4 / 4];
@@ -15,10 +17,11 @@ int __cdecl d2_CalcTextWidth(const char*, int);
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_078)
 #define SHOWTXT_ALLOCATE d2_AllocGuiElement
 #define SHOWTXT_TAG ((const char*) 0x5fe95c)
+/* These four-byte globals supply the low-word views stored in Gold controls. */
 extern int d2_DefaultFontId;
-#define SHOWTXT_FONT (*(short*)&d2_DefaultFontId)
+#define SHOWTXT_FONT d2_DefaultFontId
 extern int d2_FontHeight;
-#define SHOWTXT_HEIGHT (*(short*)&d2_FontHeight)
+#define SHOWTXT_HEIGHT d2_FontHeight
 #define SHOWTXT_SCREEN_HEIGHT g_00fb9070
 #define SHOWTXT_SCREEN_WIDTH g_00fb9072
 #define SHOWTXT_MEASURE d2_CalcTextWidth
@@ -66,12 +69,12 @@ int __cdecl d2_CreateShowTxtElement(int xpos, int ypos, char* name)
 		*d = c;
 		d++;
 	} while (c != 0);
-	SHOWTXT_FIELD(idx, font) = SHOWTXT_FONT;
+	memcpy(&SHOWTXT_FIELD(idx, font), &SHOWTXT_FONT, sizeof(SHOWTXT_FIELD(idx, font)));
 	SHOWTXT_FIELD(idx, kind) = 0x43;
 	SHOWTXT_FIELD(idx, x) = xpos;
 	SHOWTXT_FIELD(idx, y) = ypos;
 	SHOWTXT_FIELD(idx, width) = SHOWTXT_MEASURE(name, SHOWTXT_FIELD(idx, font)) + 0x60;
-	SHOWTXT_FIELD(idx, height) = SHOWTXT_HEIGHT;
+	memcpy(&SHOWTXT_FIELD(idx, height), &SHOWTXT_HEIGHT, sizeof(SHOWTXT_FIELD(idx, height)));
 	SHOWTXT_FIELD(idx, mode) = 2;
 	SHOWTXT_FIELD(idx, clip_top) = 0;
 	SHOWTXT_FIELD(idx, clip_bottom) = SHOWTXT_SCREEN_HEIGHT;

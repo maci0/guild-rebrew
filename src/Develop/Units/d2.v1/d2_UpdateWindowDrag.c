@@ -24,8 +24,41 @@ extern int d2_MouseY;
 
 void __cdecl io_SetMouseCursorPos(int x, int y);
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define g_14ce8e8 (*(int*) 0x14673a8)
+#define io_ActiveCursorX (*(short*) 0x1467380)
+#define io_ActiveCursorY (*(short*) 0x1467382)
+#define io_PolledCursorState (*(short*) 0x14683c0)
+#define io_PolledCursorY (*(short*) 0x14683c2)
+#define g_774a74 (*(int*) 0x6f26bc)
+#define g_774a6c (*(int*) 0x6f26b4)
+#define g_774a70 (*(int*) 0x6f26b8)
+#define g_774a5c (*(int*) 0x6f26a4)
+#define g_774a60 (*(int*) 0x6f26a8)
+#define g_774a50 (*(int*) 0x6f2698)
+#define g_774a44 (*(int*) 0x6f268c)
+#define g_774a54 (*(int*) 0x6f269c)
+#define g_774a48 (*(int*) 0x6f2690)
+#define g_6772c4 (*(int*) 0x5f3240)
+#define d2_MouseRightBoundary (*(int*) 0x5f3238)
+#define d2_MouseBottomBoundary (*(int*) 0x5f323c)
+#define g_6b5c80 (*(int*) 0x6310b0)
+#define d2_MouseTopBoundary (*(int*) 0x6310b4)
+#define g_778d24 (*(int*) 0x6f4ee8)
+#define g_778d20 (*(int*) 0x6f4ee4)
+#define d2_MouseX (*(short*) 0xf8a674)
+#define d2_MouseY (*(short*) 0xf8a676)
+#define DRAG_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*)w)->unk_24c[0x0c])
+#define DRAG_SCROLL_Y (((GOLD_GUI_WINDOW*)w)->scroll)
+#else
+#define DRAG_SCROLL_X (*(int*) (w + 0x268))
+#define DRAG_SCROLL_Y (*(int*) (w + 0x258))
+#endif
+
 /* ADDRESS: GOLDTL 0x005b0f00 */
 /* ADDRESS: GOLDDE 0x00595900 */
+/* ADDRESS: GOLD 0x005a7b30 */
 int __cdecl d2_UpdateWindowDrag(char* w)
 {
 	int r;
@@ -46,9 +79,9 @@ int __cdecl d2_UpdateWindowDrag(char* w)
 			g_774a74 = 1;
 			g_774a6c = x;
 			g_774a70 = y;
-			bx = *(int*) (w + 0x268);
+			bx = DRAG_SCROLL_X;
 			g_774a5c = bx;
-			bp = *(int*) (w + 0x258);
+			bp = DRAG_SCROLL_Y;
 			g_774a50 = d2_MouseRightBoundary;
 			g_774a44 = d2_MouseBottomBoundary;
 			g_774a54 = g_6b5c80;
@@ -68,11 +101,11 @@ int __cdecl d2_UpdateWindowDrag(char* w)
 		py = io_PolledCursorY - y;
 		px = (float) px;
 		py = (float) py;
-		if (*(int*) (w + 0x268) != bx + px || *(int*) (w + 0x258) != bp + py) {
+		if (DRAG_SCROLL_X != bx + px || DRAG_SCROLL_Y != bp + py) {
 			r = 1;
 		}
-		*(int*) (w + 0x268) = bx + px;
-		*(int*) (w + 0x258) = g_774a60 + py;
+		DRAG_SCROLL_X = bx + px;
+		DRAG_SCROLL_Y = g_774a60 + py;
 	} else if (g_774a74) {
 		d2_MouseBottomBoundary = g_774a44;
 		g_6b5c80 = g_774a54;

@@ -67,6 +67,7 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 	int j;
 	int cnt;
 	int px;
+	int windowIndex;
 	float f1;
 	float f2;
 
@@ -119,9 +120,9 @@ found:
 
 
 
-	screenX = *(int*) (q - 0x14) - 1;
-	if (screenX >= 0) {
-		p = q - 0x194 + screenX * 4;
+	windowIndex = *(int*) (q - 0x14) - 1;
+	if (windowIndex >= 0) {
+		p = q - 0x194 + windowIndex * 4;
 		do {
 			t = (char*) d2_Windows + *(int*) p * HIT_WINDOW_STRIDE;
 			cnt = HIT_WINDOW_COUNT(t);
@@ -156,9 +157,9 @@ next_j:
 					list++;
 				} while (j < cnt);
 			}
-			screenX--;
+			windowIndex--;
 			p -= 4;
-		} while (screenX >= 0);
+		} while (windowIndex >= 0);
 	}
 	d2_CurrentElementId = -1;
 	return -1;

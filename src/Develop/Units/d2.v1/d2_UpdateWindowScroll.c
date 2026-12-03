@@ -19,7 +19,8 @@ void __cdecl d2_MoveElement(short x, short y, int id);
 #define SCROLL_VY(w) (*(int*) ((char*) (w) + 0x254))
 #define SCROLL_Y(w) (*(int*) ((char*) (w) + 0x258))
 #define SCROLL_PREVIOUS_Y(w) (*(int*) ((char*) (w) + 0x25c))
-#define SCROLL_STEP(w) ((unsigned char) (w)->step)
+/* Native Gold reads the step byte at +0x260, before the header's +0x264 field. */
+#define SCROLL_STEP(w) ((unsigned char) (w)->unk_24c[0x14])
 #define SCROLL_FLAGS(w) ((w)->unk_00c[0])
 #define SCROLL_SLOT(w, i) ((w)->list[i])
 #define SCROLL_MOVE d2_MoveElement

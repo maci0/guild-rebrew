@@ -957,6 +957,11 @@ void __cdecl gm_CollectPopulationStats(void)
 	char* p;
 	int i;
 	int idx;
+#if defined(REBREW_GOLDDE)
+	const int entityTableEnd = 0x802140;
+#else
+	const int entityTableEnd = 0x85a0a0;
+#endif
 
 	p = gm_EntitySlotTable;
 	memset(g_99f620, 0, 0x68);
@@ -975,7 +980,7 @@ void __cdecl gm_CollectPopulationStats(void)
 		}
 		p += 0x21c;
 		i++;
-	} while ((int) p < 0x85a0a0);
+	} while ((int) p < entityTableEnd);
 	for (p = g_99f620 + 0x48; (int) p < (int) (g_99f620 + 0x68); p += 4) {
 		*(float*) (p - 0x20) = (*(float*) (p - 0x20) / *(float*) p) * flt_100_0;
 		*(float*) p = *(float*) p / (float) *(int*) (p - 0x44);

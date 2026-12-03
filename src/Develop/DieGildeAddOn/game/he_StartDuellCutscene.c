@@ -66,12 +66,10 @@ void __cdecl he_StartDuellCutscene(char* action)
 		}
 	}
 	level = -1;
-	home = challenger->current_building.s32;
-	if (home == 0) {
-		home = target->current_building.s32;
-	}
-	if (home != 0) {
-		level = *(int*) (home + 1);
+	if (challenger->current_building.s32 != 0) {
+		level = *(int*) (challenger->current_building.s32 + 1);
+	} else if (target->current_building.s32 != 0) {
+		level = *(int*) (target->current_building.s32 + 1);
 	}
 	gm_TryRecordCrime(4, 1, challenger->entity_id.s32,
 	    target->entity_id.s32, level);
@@ -110,9 +108,14 @@ void __cdecl he_StartDuellCutscene(char* action)
 	if (challenger->entity_state.u8 == 6
 	    || challenger->entity_state.u8 == 7) {
 		char text[0x100];
+		int label;
+		if (target->gender.u8 != 0) {
+			label = 0x1d69;
+		} else {
+			label = 0x1d68;
+		}
 		io_FormatTextBuffer(text, 0x1d81,
-		    target->entity_index.u16, target->entity_index.u16,
-		    (target->gender.u8 != 0) + 0x1d68);
+		    target->entity_index.u16, target->entity_index.u16, label);
 		he_PostEntityMessage(challenger->entity_id.s32,
 		    challenger->entity_id.s32,
 		    text, 0, 0x5fa, 0);

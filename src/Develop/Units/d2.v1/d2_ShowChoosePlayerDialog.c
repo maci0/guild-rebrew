@@ -74,9 +74,9 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 	}
 	for (i = 0; i < 8; i++) {
 		if (((D2_CONTROL_TL*) d2_Controls)[items[i]].disabled == 0) {
+			((D2_CONTROL_TL*) d2_Controls)[items[i]].value_038 = 1;
+			((D2_CONTROL_TL*) d2_Controls)[items[i]].value_03c = 1;
 			sel = items[i];
-			((D2_CONTROL_TL*) d2_Controls)[sel].value_038 = 1;
-			((D2_CONTROL_TL*) d2_Controls)[sel].value_03c = 1;
 			break;
 		}
 	}
@@ -93,9 +93,9 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 		d2_CreateGuiWindow(w4, g_7e240a);
 		for (i = 0; i < 8; i++) {
 			if (((D2_CONTROL_TL*) d2_Controls)[items[i]].value_008 == g_7e23e4) {
+				((D2_CONTROL_TL*) d2_Controls)[items[i]].value_038 = 1;
+				((D2_CONTROL_TL*) d2_Controls)[items[i]].value_03c = 1;
 				sel = items[i];
-				((D2_CONTROL_TL*) d2_Controls)[sel].value_038 = 1;
-				((D2_CONTROL_TL*) d2_Controls)[sel].value_03c = 1;
 				break;
 			}
 		}
@@ -108,11 +108,11 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 		}
 		if (d2_DialogButtonAction == 2) {
 			g_7e23e0[0] = 0;
-			g_7e23e1 = 0;
-			g_7e23e2 = 0x12;
-			g_7e23e4 = ((D2_CONTROL_TL*) d2_Controls)[sel].value_008;
-			g_7e23e8 = (d2_GetControlValue(r3) + 'w');
-			g_7e23e9 = (d2_GetControlValue(r4) + 'z');
+			g_7e23e0[1] = 0;
+			g_7e23e0[2] = 0x12;
+			*(int*) (g_7e23e0 + 4) = ((D2_CONTROL_TL*) d2_Controls)[sel].value_008;
+			g_7e23e0[8] = (d2_GetControlValue(r3) + 'w');
+			g_7e23e0[9] = (d2_GetControlValue(r4) + 'z');
 			src = (char*) d2_GetControlValue(w3);
 			dst = g_7e23ea;
 			do {

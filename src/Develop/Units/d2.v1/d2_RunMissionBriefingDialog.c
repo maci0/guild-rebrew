@@ -19,15 +19,14 @@ extern void __cdecl d2_DestroyForm(void *obj);
 #define ADDR_681130 0x6024c8
 #define ADDR_681180 0x602518
 #define MISSION_VOICE 0x602534
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4a38c0: pushes at 0x4a393c/a1d/afd/bd5 */
+#define ADDR_681130 0x62b780
+#define ADDR_681180 0x62b7d0
+#define MISSION_VOICE 0x62b7ec
 #else
 #define MISSION_VOICE 0x68119c
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4a38c0: addresses read from its body (D18) */
-#define ADDR_681130 0x62b780
-#define ADDR_681180 0x62b800
-#else
 #define ADDR_681130 0x681130
 #define ADDR_681180 0x681180
-#endif
 #endif
 /* ADDRESS: GOLDTL 0x004b5630 */
 /* ADDRESS: GOLDDE 0x004a38c0 */

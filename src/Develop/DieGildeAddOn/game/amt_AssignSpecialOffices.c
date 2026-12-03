@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <string.h>
 #include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
@@ -122,9 +123,19 @@ void __cdecl amt_AssignSpecialOffices(void)
 	if (best != 0) {
 		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
+#if !defined(REBREW_GOLD)
+			struct { int year, hour, owner; } selected;
+			selected.year = gm_GameTime;
+			selected.hour = gm_GameTimeHour;
+			selected.owner = ((ENTITY_SLOT*) best)->entity_id.s32;
+			msg.timestamp.a = selected.year;
+			msg.timestamp.b = selected.hour;
+			selectedOwnerId = selected.owner;
+#else
 			msg.timestamp.a = gm_GameTime;
 			msg.timestamp.b = gm_GameTimeHour;
 			selectedOwnerId = *(int*) (best + 4);
+#endif
 			msg.timestamp.c = gm_GameTimeSliceDword;
 			msg.timestamp.d = gm_GameTimeTailWord;
 			msg.type = 0xa5;

@@ -59,6 +59,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 extern int d2_RadioGroupItems[1];
 extern char gm_EntityIdField[];
+extern char d3_GroupsPath[];
 /* ADDRESS: GOLDTL 0x005c5310 */
 /* ADDRESS: GOLDDE 0x005a7590 */
 void __cdecl ob_HandleBepflanzung(char* gebaeude)
@@ -91,12 +92,13 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 	unsigned short* v4;
 	unsigned int v40;
 
-	unsigned int v7[9];
+	unsigned int v7[8];
 	int v8[8];
-	float pick[3];
+	float world[4];
+	float pick[4];
 	float matrix[16];
-	float world[3];
-	float place[3];
+	float place[4];
+	unsigned char color[4];
 
 
 
@@ -122,6 +124,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 	pick[0] = 0.0f;
 	pick[1] = 0.0f;
 	pick[2] = 0.0f;
+	pick[3] = 0.0f;
 	v1 = 1;
 	v34 = 0;
 	v37 = 0;
@@ -135,7 +138,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 	v18 = 0;
 	do {
 		v3 = v17 + 0x7e24 + (int) d3_CurrentFloor;
-		if (strstr((char*) v3, (char*) 0x67dd10)) {
+		if (strstr((char*) v3, "PFLANZBAR")) {
 			v36 = v18;
 		}
 		v17 += 0x40;
@@ -148,25 +151,24 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 	v4 = gm_QueryEntities(*(unsigned int*) ((char*) v17 + 0x14), 1, 4, 0x17);
 	if (v4) {
 		do {
-			v16 += 1;
 			v7[v16] = *v4;
+			v16 += 1;
 			v4 = gm_NextEntityQueryMatch();
 		} while (v4);
 		v25 = v16;
 	}
-	v17 = d2_LoadForm(g_1040494 - 0x5f, 0x10a, (char*) 0x6ac720);
-	if (v17 == -1) {
+	v38 = d2_LoadForm(g_1040494 - 0x5f, 0x10a, "Misc\\PlantBar");
+	if (v38 == -1) {
 		return;
 	}
-	v38 = v17;
 	if (g_6a25b8 != -1) {
 		d2_SetFormVisibility(g_6a25b8, 0);
 	}
-	d2_SetForm(v17, 1);
+	d2_SetForm(v38, 1);
 	v17 = 0;
-	if (1 <= v16) {
+	if (v16 > 0) {
 		do {
-			v16 = d2_AddElementToWindow(0x1a, v17 * 0x32, v7[v17 + 1] + 0xdf,
+			v16 = d2_AddElementToWindow(0x1a, v17 * 0x32, v7[v17] + 0xdf,
 				d2_CurrentWindowId);
 			v8[v17] = v16;
 			if (v24 == -1) {
@@ -190,7 +192,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 			v37 = v16;
 			v34 = v19;
 			D3DXMatrixTranspose(matrix, (float*) (d3_ActiveCamera + 0x18c));
-			world[0] = matrix[8] * pick[2] + matrix[4] * pick[1] + matrix[0] * pick[0];
+			world[0] = matrix[0] * pick[0] + (matrix[4] * pick[1] + matrix[8] * pick[2]);
 			world[1] = matrix[9] * pick[2] + matrix[5] * pick[1] + matrix[1] * pick[0];
 			world[2] = matrix[10] * pick[2] + matrix[6] * pick[1] + matrix[2] * pick[0];
 			world[0] += *(float*) (d3_ActiveCamera + 0x4c);
@@ -254,7 +256,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 		}
 		if (g_14ce8cc) {
 			v17 = 0;
-			if (1 <= v16) {
+			if (v16 > 0) {
 				do {
 					if (d2_CurrentElementId == v8[v17]) {
 						v23 = *(int*) (v35 * 4 + (char*) d2_RadioGroupItems);
@@ -273,28 +275,30 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 		}
 		else if (io_LastKeyScancode == 'J') {
 			v23 -= 1;
-			if (v23 <= -1) {
+			if (v23 < 0) {
 				v23 = v16 - 1;
 			}
 			d2_SelectRadioGroup(v24, v23);
 		}
 		v23 = *(int*) (v35 * 4 + (char*) d2_RadioGroupItems);
 		if (v23 != v33) {
-			v4 = (unsigned short*) plt_FindPlantInfo(v7[v23 + 1]);
+			v4 = (unsigned short*) plt_FindPlantInfo(v7[v23]);
 			v26 = v4;
 			if (v6) {
 				d3_DestroyObject(v6);
 			}
-			sprintf(v14, (char*) 0x6ac704, (char*) 0x7e1ae0,
+			sprintf(v14, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath,
 				&v4[1]);
 			v6 = d3_LoadObjectFile(v14, 0, 0);
 			if (!v6) {
-				sprintf(v15, (char*) 0x6ac6c4, v14);
+				sprintf(v15,
+					"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...",
+					v14);
 				ReportClientMessage(v15);
 				d2_DialogCloseRequested = 1;
 			}
 			else {
-				unsigned char color[4] = { 0 };
+				memset(color, 0, 4);
 				color[2] = 1;
 				color[0] = 0xdc;
 				*(unsigned char*) ((char*) v6 + 0x215) =

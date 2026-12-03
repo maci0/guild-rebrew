@@ -60,10 +60,32 @@ void __cdecl d2_DestroyForm(int);
 #define ADDR_6AD46C 0x656f74
 #define ADDR_6AD434 0x656f3c
 #define ADDR_6AD454 0x656f5c
+#define ADDR_14B5A24 0x145a984
+#define ADDR_14B5A28 0x145a988
+#define ADDR_14B5A2C 0x145a98c
+#define ADDR_14B5A48 0x145a9a8
+#define ADDR_14B5A4C 0x145a9ac
+#define ADDR_14B5A50 0x145a9b0
+#define ADDR_14B5A54 0x145a9b4
+#define ADDR_14B5A58 0x145a9b8
+#define ADDR_14B5A5C 0x145a9bc
+#define ADDR_14B5A80 0x145a9e0
+#define ADDR_14B5A84 0x145a9e4
 #else
 #define ADDR_6AD46C 0x6ad46c
 #define ADDR_6AD434 0x6ad434
 #define ADDR_6AD454 0x6ad454
+#define ADDR_14B5A24 0x14b5a24
+#define ADDR_14B5A28 0x14b5a28
+#define ADDR_14B5A2C 0x14b5a2c
+#define ADDR_14B5A48 0x14b5a48
+#define ADDR_14B5A4C 0x14b5a4c
+#define ADDR_14B5A50 0x14b5a50
+#define ADDR_14B5A54 0x14b5a54
+#define ADDR_14B5A58 0x14b5a58
+#define ADDR_14B5A5C 0x14b5a5c
+#define ADDR_14B5A80 0x14b5a80
+#define ADDR_14B5A84 0x14b5a84
 #endif
 /* ADDRESS: GOLDTL 0x005e5a50 */
 /* ADDRESS: GOLDDE 0x005c6d10 */
@@ -82,7 +104,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 
 	if (*(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) {
 		d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6AD46C, -1);
-		d2_ShowGreenMessageBox(*(int*) 0x14b5a24, *(int*) 0x14b5a28, 0);
+		d2_ShowGreenMessageBox(*(int*) ADDR_14B5A24, *(int*) ADDR_14B5A28, 0);
 		return;
 	}
 	memset(query, 0, sizeof(query));
@@ -92,7 +114,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 	query[0] = 1;
 	query[1] = 0x400;
 	query[4] = 6;
-	target = d2_OpenTargetPicker(query, *(int*) 0x14b5a2c, 0, 0);
+	target = d2_OpenTargetPicker(query, *(int*) ADDR_14B5A2C, 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -105,11 +127,11 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 	d2_SetForm(dialog, 2);
 	control = d2_AddWindowValueGauge(0x57, 7, 200, 0, 100, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(control, 0, 5, 0, 1);
-	d2_SetValueGaugeStepLabels(control, 6, *(int*) 0x14b5a48, *(int*) 0x14b5a4c,
-	             *(int*) 0x14b5a50, *(int*) 0x14b5a54,
-	             *(int*) 0x14b5a58, *(int*) 0x14b5a5c);
+	d2_SetValueGaugeStepLabels(control, 6, *(int*) ADDR_14B5A48, *(int*) ADDR_14B5A4C,
+	             *(int*) ADDR_14B5A50, *(int*) ADDR_14B5A54,
+	             *(int*) ADDR_14B5A58, *(int*) ADDR_14B5A5C);
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, *(int*) 0x14b5a80, *(int*) 0x14b5a84);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, *(int*) ADDR_14B5A80, *(int*) ADDR_14B5A84);
 	do {
 		max_val = gm_GetBuildingSlotCapacity(entity) - 1;
 		val = d2_GetControlValue(control);

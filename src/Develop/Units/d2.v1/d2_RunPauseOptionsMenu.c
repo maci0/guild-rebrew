@@ -10,6 +10,12 @@ extern int d2_CurrentWindowId;
 extern char g_774966;
 extern char io_LastKeyScancode;
 extern int io_RightButtonReleased;
+extern int g_14ac498;
+extern int g_14ac49c;
+extern int g_14ac4a0;
+extern int g_14ce8d8;
+
+void __cdecl main_RunGameLoop(int);
 
 void __cdecl ls_CaptureSavePreview(void);
 void __cdecl d2_EnterMenuScreen(void);
@@ -51,12 +57,20 @@ void __cdecl d2_ResumeTutorialUpdates(void);
 #define ADDR_774958 0x71da78
 #define ADDR_774954 0x71da74
 #define ADDR_7766A1 0x71f7c1
+#define ADDR_14AC490 0x14513f0
+#define ADDR_14AC494 0x14513f4
+#define ADDR_14AC4A4 0x1451404
+#define ADDR_14AC4A8 0x1451408
 #else
 #define ADDR_7EA3C0 0x7ea3c0
 #define ADDR_6AD384 0x6ad384
 #define ADDR_774958 0x774958
 #define ADDR_774954 0x774954
 #define ADDR_7766A1 0x7766a1
+#define ADDR_14AC490 0x14ac490
+#define ADDR_14AC494 0x14ac494
+#define ADDR_14AC4A4 0x14ac4a4
+#define ADDR_14AC4A8 0x14ac4a8
 #endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDE 0x005c5800 */
@@ -77,8 +91,8 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     d2_InitWindowBounds(d2_CurrentWindowId);
     d2_ResetUiInputAndBounds();
     d2_SetForm(0, 0);
-    a = d2_AddMenuOptionButton(0, *(int *)0x14ac490, d2_CurrentWindowId);
-    b = d2_AddMenuOptionButton(1, *(int *)0x14ac494, d2_CurrentWindowId);
+    a = d2_AddMenuOptionButton(0, *(int *)ADDR_14AC490, d2_CurrentWindowId);
+    b = d2_AddMenuOptionButton(1, *(int *)ADDR_14AC494, d2_CurrentWindowId);
     if (gm_ClientModeFlags & 4) {
         d2_SetElementEnabled(a, 0);
         if (!(gm_ClientModeFlags & 0x10)) d2_SetElementEnabled(b, 0);
@@ -89,12 +103,12 @@ void __cdecl d2_RunPauseOptionsMenu(void)
         d2_SetElementEnabled(b, 0);
     }
     g_774966 = 1;
-    c = d2_AddMenuOptionButton(2, *(int *)0x14ac498, d2_CurrentWindowId);
-    d = d2_AddMenuOptionButton(3, *(int *)0x14ac49c, d2_CurrentWindowId);
-    e = d2_AddMenuOptionButton(4, *(int *)0x14ac4a0, d2_CurrentWindowId);
-    f = d2_AddMenuOptionButton(5, *(int *)0x14ac4a4, d2_CurrentWindowId);
+    c = d2_AddMenuOptionButton(2, g_14ac498, d2_CurrentWindowId);
+    d = d2_AddMenuOptionButton(3, g_14ac49c, d2_CurrentWindowId);
+    e = d2_AddMenuOptionButton(4, g_14ac4a0, d2_CurrentWindowId);
+    f = d2_AddMenuOptionButton(5, *(int *)ADDR_14AC4A4, d2_CurrentWindowId);
     if (!(gm_ClientModeFlags & 4)) tb_TimerPaused = 1;
-    g = d2_AddMenuOptionButton(7, *(int *)0x14ac4a8, d2_CurrentWindowId);
+    g = d2_AddMenuOptionButton(7, *(int *)ADDR_14AC4A8, d2_CurrentWindowId);
     group = d2_CreateRadioGroup(7, a, b, c, d, e, f, g);
     msx_SetAmbientVolume(0);
     saved = d3snd_AmbientEnabled;
@@ -103,7 +117,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     while (main_RunFrameLoop((void *)d2_RunPauseOptionsMenu, 0x24087)) {
         d2_UpdateRadioGroup(group);
         if (io_RightButtonReleased || *(unsigned char *) &io_LastKeyScancode == 1) d2_DialogCloseRequested = 1;
-        if (*(int *)0x14ce8d8) {
+        if (g_14ce8d8) {
             current = d2_CurrentElementId;
             if (current != -1) {
                 if (current == a) {
@@ -111,7 +125,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
                     if (d2_ShowLoadGameMenu()) {
                         *(int *)ADDR_774958 = 1;
                         *(int *)ADDR_774954 = 1;
-                        main_ExitToFrameHandler(0x5438c0);
+                        main_ExitToFrameHandler((int)main_RunGameLoop);
                     } else d2_SetFormVisibility(dialog, 1);
                 } else if (current == b) {
                     d2_SetFormVisibility(dialog, 0);
@@ -130,7 +144,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
                             cm_StepCommandQueue();
                         }
                         *(int *)ADDR_774954 = 1;
-                        main_ExitToFrameHandler(0x5438c0);
+                        main_ExitToFrameHandler((int)main_RunGameLoop);
                     } else d2_SetFormVisibility(dialog, 1);
                 } else if (current == c) {
                     d2_SetFormVisibility(dialog, 0); d2_ShowGameOptions(); d2_SetFormVisibility(dialog, 1);
