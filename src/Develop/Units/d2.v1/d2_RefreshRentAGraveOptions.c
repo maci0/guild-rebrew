@@ -30,6 +30,20 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x28];
+	int value_038;
+	int value_03c;
+	char pad30[0x4c - 0x30];
+	int value_05c;
+	char pad50[0x1c0 - 0x50];
+	int flags_1d0;
+	char pad1c4[0x2e8 - 0x1c4];
+	void *associated_object;
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 /* ADDRESS: GOLDDE 0x005721b0 */
 void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 {

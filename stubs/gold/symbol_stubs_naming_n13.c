@@ -83,18 +83,14 @@ void __cdecl d2_OpenTagesordnungDialog(void)
 
 
 
-void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
-{
-}
+
 
 int __cdecl d2_RefreshWorkshopInventoryGrids(int a, int b, int c, int d)
 {
 	return 0;
 }
 
-void __cdecl d2_RenderCandidateStatCards(int* a)
-{
-}
+
 
 void __cdecl d2_RunAblassDialog(int a, int b)
 {
@@ -135,9 +131,7 @@ void __cdecl d2_RunEquipmentDialog(int a)
 
 
 
-void __cdecl d2_RunGebHotkeysDialog(void)
-{
-}
+
 
 
 

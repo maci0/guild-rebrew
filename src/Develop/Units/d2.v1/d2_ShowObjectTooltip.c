@@ -1,12 +1,34 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#if defined(REBREW_GOLD)
+typedef struct D2_WIN {
+	char pad00[4];
+	short left;
+	short top;
+	short width;
+	short height;
+	char pad0c[0x26c - 0x0c];
+	int slot;
+	char pad270[0x3c4 - 0x270];
+} D2_WIN;
+extern short g_1040494;
+#define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * 0x2ac))
+#define ADDR_7F4CA0 0x770b80
+#define ADDR_699058 0x61a328
+#define ADDR_699059 0x61a329
+#else
+extern int g_1040494;          /* 0x01040494 */
+#define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_699058 0x699058
+#define ADDR_699059 0x699059
+#endif
 /*
  * Rebuild the trade-goods tooltip list for object a0: item name, weight,
  * quality bar and the "contains" product rows, then place the window.
  */
 
 extern char* g_item_def_table; /* 0x0099ec10 */
-extern int g_1040494;          /* 0x01040494 */
 extern int d2_CurrentWindowId;           /* 0x00772514 */
 extern unsigned char gm_ActiveTownIndex; /* 0x00773d75 */
 extern int d2_VisitedBuilding;           /* 0x007746c4 */
@@ -60,7 +82,7 @@ int __cdecl d2_ShowObjectTooltip(int itemId)
 		win = d2_LoadForm(0, 0, s_6a9a38);
 	}
 	d2_CenterDialogWindows(win);
-	n = d2_FormPageWindows[win].i[0];
+	n = D2_FORM_WIN0(win);
 	val = ((D2_WIN*) d2_Windows)[n].width;
 	if (((D2_WIN*) d2_Windows)[n].left + val > g_1040494 - 0x10) {
 		d2_PositionControl(g_1040494 - 0x10 - val,
@@ -93,7 +115,7 @@ int __cdecl d2_ShowObjectTooltip(int itemId)
 		gm_GetBuildingTechEffect((int) ent, 1, 1);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		slot = 0;
-		count = 0x7f4ca0;
+		count = ADDR_7F4CA0;
 		for (i = 0x300; i != 0; i--) {
 			if (*(int*) (count + 0x16c) == (int) ent && count != (int) p) {
 				arr[slot] = *(int*) (count + 4);
@@ -104,7 +126,7 @@ int __cdecl d2_ShowObjectTooltip(int itemId)
 		quality = gm_CalcBuildingProductivity((int) ent, slot, arr);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		if (p == 0) {
-			p = (char*) (0x7f4ca0 + *(unsigned short*) ((char*) ent + 0x27) * 0x21c);
+			p = (char*) (ADDR_7F4CA0 + *(unsigned short*) ((char*) ent + 0x27) * 0x21c);
 		}
 		io_AppendText((char*) (0x22), (int) ((double) *(unsigned int*) (def + 0x22)
 				/ ((double) *(unsigned char*) (p + 0x81)
@@ -128,15 +150,15 @@ int __cdecl d2_ShowObjectTooltip(int itemId)
 	io_AppendText((char*) (0x26));
 	slot = 0;
 	for (i = 0; i < 0x309; i += 0x15) {
-		p = (char*) (0x699059 + i);
+		p = (char*) (ADDR_699059 + i);
 		val = slot * 0x16 + 0x28;
 		for (n = 10; n != 0; n--) {
 			if (*(unsigned short*) p == itemId && itemId != 0x1cd) {
 				d2_AddWindowImage(6, val,
-						*(unsigned char*) (0x699058 + i) + 0x427,
+						*(unsigned char*) (ADDR_699058 + i) + 0x427,
 						d2_CurrentWindowId, -2);
 				io_AppendText((char*) ((int) s_6a9a28),
-						*(unsigned char*) (0x699058 + i) * 0xe + 0x48e);
+						*(unsigned char*) (ADDR_699058 + i) * 0xe + 0x48e);
 				slot++;
 				val += 0x16;
 			}

@@ -64,6 +64,21 @@ extern int __cdecl d2_RefreshNetLobbyChatLog(void);
 #define ADDR_7E23EA 0x64c388
 #define ADDR_6A1E54 0x64c398
 #define ADDR_6A81D8 0x64e394
+#elif defined(REBREW_GOLD)
+#define d2_Controls ((char*) g_00f8f080)
+#define ADDR_779C60 0x6f5e20
+#define ADDR_6A3FF4 0x6250e0
+#define ADDR_6A1E4C 0x623110
+#define ADDR_779C6B 0x6f5e2b
+#define ADDR_68D714 0x68d714
+#define ADDR_102D168 0x102d168
+#define ADDR_14CBCA0 0x14cbca0
+#define ADDR_7E240A 0x75e5ca
+#define ADDR_100F1DC 0x100f1dc
+#define ADDR_7E22C0 0x75e480
+#define ADDR_7E23EA 0x75e5aa
+#define ADDR_6A1E54 0x623118
+#define ADDR_6A81D8 0x6a81d8
 #else
 #define ADDR_779C60 0x779c60
 #define ADDR_6A3FF4 0x6a3ff4

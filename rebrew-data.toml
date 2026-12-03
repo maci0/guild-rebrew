@@ -28200,3 +28200,3413 @@ file = "src/Develop/DieGildeAddOn/game/offer_tables.c"
 note = "Native row count includes the zero-ID terminator."
 updated_by = "data"
 updated_at = "2026-11-30T06:30:54+00:00"
+
+["GOLD.0x006333fc"]
+kind = "GLOBAL"
+name = "vfs_RootDir"
+size = 4
+type = "void*"
+section = ".data"
+
+["GOLDTL.0x01552000"]
+kind = "GLOBAL"
+name = "nt_BroadcastAddr"
+type = "struct sin_402220"
+section = ".data"
+
+["GOLDTL.0x00662360"]
+kind = "GLOBAL"
+name = "imp_WSACleanup"
+type = "void (__stdcall *)(void)"
+section = ".rdata"
+
+["GOLDTL.0x006b5c20"]
+kind = "GLOBAL"
+name = "tp_ch_ActionQueue"
+section = ".data"
+
+["GOLD.0x006310e4"]
+kind = "GLOBAL"
+name = "d3_CameraAnimating"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLD.0x006310e8"]
+kind = "GLOBAL"
+name = "d3_ActiveCameraAnimation"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLD.0x00fd7c50"]
+kind = "GLOBAL"
+name = "tp_ch_PathGrid"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x006752a8"]
+kind = "GLOBAL"
+name = "ch_StepSampleName"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x00675bbc"]
+kind = "GLOBAL"
+name = "str_CallUserFunction_Invalid_userfunction"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x00675be8"]
+kind = "GLOBAL"
+name = "str_CallUserFunctionExtended_Invalid_userfunction"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x00675f80"]
+kind = "GLOBAL"
+name = "str_GetCharacterHandle_not_found"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x005f2148"]
+kind = "GLOBAL"
+name = "evt_StopCharacterErrStr"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x0067617c"]
+kind = "GLOBAL"
+name = "str_PreloadAnimation_Invalid_character"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x006761ec"]
+kind = "GLOBAL"
+name = "str_DeleteCharacterAnimations_Invalid"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x00676694"]
+kind = "GLOBAL"
+name = "str_GetObjectHandle_not_found"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x005f2670"]
+kind = "GLOBAL"
+name = "str_ecmd_KillObject_not_found"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x00676724"]
+kind = "GLOBAL"
+name = "str_ecmd_SetPos_Could_not_find"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x0067bbe0"]
+kind = "GLOBAL"
+name = "d3_SceneAmbientColorG"
+size = 4
+type = "float"
+section = ".data"
+
+["GOLDTL.0x0067bbe4"]
+kind = "GLOBAL"
+name = "d3_SceneAmbientColorB"
+size = 4
+type = "float"
+section = ".data"
+
+["GOLDTL.0x00676924"]
+kind = "GLOBAL"
+name = "evt_CameraFlightErrStr"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x005ebb94"]
+kind = "GLOBAL"
+name = "d3_BasisUpX"
+type = "float"
+section = ".rdata"
+
+["GOLD.0x005ebb98"]
+kind = "GLOBAL"
+name = "d3_BasisUpY"
+type = "float"
+section = ".rdata"
+
+["GOLD.0x005ebb9c"]
+kind = "GLOBAL"
+name = "d3_BasisUpZ"
+type = "float"
+section = ".rdata"
+
+["GOLDTL.0x014ce8e0"]
+kind = "GLOBAL"
+name = "io_RightButtonReleased"
+section = ".data"
+
+["GOLDTL.0x006772c8"]
+kind = "GLOBAL"
+name = "str_Error_hex"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x014ce90c"]
+kind = "GLOBAL"
+name = "io_KeyboardDevice"
+type = "INPUT_DEVICE *"
+section = ".data"
+
+["GOLDTL.0x014cf954"]
+kind = "GLOBAL"
+name = "io_DirectInput"
+type = "INPUT_SYSTEM *"
+section = ".data"
+
+["GOLDTL.0x014cf94c"]
+kind = "GLOBAL"
+name = "io_MouseEventHandle"
+type = "HANDLE"
+section = ".data"
+
+["GOLDTL.0x006b5cc4"]
+kind = "GLOBAL"
+name = "d3_FoundSceneObject"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b5d08"]
+kind = "GLOBAL"
+name = "tp_SoundSources"
+type = "SOUND_SOURCE *"
+section = ".data"
+
+["GOLDTL.0x00677680"]
+kind = "GLOBAL"
+name = "d3snd_SourceCount"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x00662b40"]
+kind = "GLOBAL"
+name = "dbl_0_0254"
+type = "const double"
+section = ".rdata"
+
+["GOLD.0x005f6d48"]
+kind = "DATA"
+name = "g_log_level_table"
+type = "int[12]"
+section = ".data"
+
+["GOLD.0x005f6d78"]
+kind = "DATA"
+name = "g_log_format_table"
+type = "char[384]"
+section = ".data"
+
+["GOLDTL.0x006b6f84"]
+kind = "GLOBAL"
+name = "tp_VideoListHead"
+section = ".data"
+
+["GOLDTL.0x00662074"]
+kind = "GLOBAL"
+name = "__imp__EnterCriticalSection@4"
+size = 4
+type = "void *"
+section = ".rdata"
+
+["GOLDTL.0x00662070"]
+kind = "GLOBAL"
+name = "__imp__LeaveCriticalSection@4"
+size = 4
+type = "void *"
+section = ".rdata"
+
+["GOLDTL.0x006b71a4"]
+kind = "GLOBAL"
+name = "msx_TrackDriver"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b71a8"]
+kind = "GLOBAL"
+name = "msx_AmbientDriver"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDTL.0x014cc460"]
+kind = "GLOBAL"
+name = "msx_NullTrack"
+size = 296
+type = "Chan_14cc460"
+section = ".data"
+
+["GOLDTL.0x014cc360"]
+kind = "GLOBAL"
+name = "msx_TrackPath"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x014cbcc0"]
+kind = "GLOBAL"
+name = "nt_PacketStats"
+type = "int[0x6a][4]"
+section = ".data"
+
+["GOLDTL.0x006b7d58"]
+kind = "GLOBAL"
+name = "nt_ReceivedPacketCount"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b7d54"]
+kind = "GLOBAL"
+name = "nt_ReceivedBytes"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b7d60"]
+kind = "GLOBAL"
+name = "nt_SentPacketCount"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b7d5c"]
+kind = "GLOBAL"
+name = "nt_SentBytes"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x00662374"]
+kind = "GLOBAL"
+name = "imp_shutdown"
+type = "void (__stdcall *)(int, int)"
+section = ".rdata"
+
+["GOLDTL.0x014cbcb0"]
+kind = "GLOBAL"
+name = "nt_ConnectionClosed"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b7d40"]
+kind = "GLOBAL"
+name = "nt_WsaInitialized"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x006b7e8c"]
+kind = "GLOBAL"
+name = "sb_VoiceCount"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x014cbbe0"]
+kind = "GLOBAL"
+name = "sb_DummyVoice"
+type = "SOUND_VOICE"
+section = ".data"
+
+["GOLDTL.0x014cb980"]
+kind = "GLOBAL"
+name = "sb_NullSampleBank"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x014607b0"]
+kind = "GLOBAL"
+name = "evt_ScriptErrorLog"
+type = "void *"
+section = ".data"
+
+["GOLDTL.0x006b7fe8"]
+kind = "GLOBAL"
+name = "vfs_CaseSensitive"
+type = "char"
+section = ".data"
+
+["GOLDTL.0x006b7fe0"]
+kind = "GLOBAL"
+name = "vfs_ItemPool"
+size = 4
+type = "char[4]"
+section = ".data"
+
+["GOLDTL.0x006b7fe4"]
+kind = "GLOBAL"
+name = "vfs_StreamPool"
+size = 4
+type = "char[4]"
+section = ".data"
+
+["GOLD.0x00fc2564"]
+kind = "GLOBAL"
+name = "d3_ViewportZFar"
+type = "float"
+section = ".data"
+
+["GOLD.0x00fc5348"]
+kind = "GLOBAL"
+name = "d3_ProjectionDist"
+type = "float"
+section = ".data"
+
+["GOLD.0x00fe73b4"]
+kind = "GLOBAL"
+name = "d3_ViewportZNear"
+type = "float"
+section = ".data"
+
+["GOLDTL.0x0067beb8"]
+kind = "DATA"
+name = "fixed_bl"
+size = 4
+type = "uInt"
+section = ".data"
+
+["GOLDTL.0x0067bebc"]
+kind = "DATA"
+name = "fixed_bd"
+size = 4
+type = "uInt"
+section = ".data"
+
+["GOLDTL.0x0067bec0"]
+kind = "DATA"
+name = "fixed_tl"
+size = 4096
+type = "inflate_huft[512]"
+section = ".data"
+
+["GOLDTL.0x0067cec0"]
+kind = "DATA"
+name = "fixed_td"
+size = 256
+type = "inflate_huft[32]"
+section = ".data"
+
+["GOLDTL.0x01011980"]
+kind = "GLOBAL"
+name = "d2_DisplayCounters"
+type = "DISPLAY_COUNTER[6]"
+section = ".data"
+
+["GOLD.0x006ed9d0"]
+kind = "GLOBAL"
+name = "d2_CursorStateId"
+type = "short"
+section = ".data"
+
+["GOLD.0x005eb8a8"]
+kind = "GLOBAL"
+name = "g_6629c8"
+size = 8
+type = "double"
+section = ".rdata"
+
+["GOLDTL.0x0085a0a0"]
+kind = "GLOBAL"
+name = "g_entity_base"
+size = 2752
+type = "unsigned char[2752]"
+section = ".data"
+
+["GOLD.0x00760638"]
+kind = "GLOBAL"
+name = "main_LoopFlags"
+type = "int"
+section = ".data"
+
+["GOLD.0x00624588"]
+kind = "GLOBAL"
+name = "gm_SelectedMissionIndex"
+type = "signed char"
+section = ".data"
+
+["GOLD.0x00602834"]
+kind = "GLOBAL"
+name = "str_dummy_TUER"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x00aed324"]
+kind = "GLOBAL"
+name = "cm_CommandQueueHead"
+size = 4
+type = "char *"
+section = ".data"
+
+["GOLDTL.0x0068a9cc"]
+kind = "GLOBAL"
+name = "g_68a9cc"
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x0068a9d0"]
+kind = "GLOBAL"
+name = "cm_LastEntityId"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x0068a9d4"]
+kind = "GLOBAL"
+name = "cm_LastBuildingId"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x005feee8"]
+kind = "GLOBAL"
+name = "ai_DifficultyRate"
+type = "float"
+section = ".data"
+
+["GOLD.0x005feee4"]
+kind = "GLOBAL"
+name = "ai_DifficultyFactor"
+type = "float"
+section = ".data"
+
+["GOLD.0x0060c200"]
+kind = "GLOBAL"
+name = "str_cm_RequestChrMoveToUniverse_dummyname"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x006f0d90"]
+kind = "GLOBAL"
+name = "cut_ActiveCutscene"
+type = "int *"
+section = ".data"
+
+["GOLD.0x00f31140"]
+kind = "GLOBAL"
+name = "cm_LoadBuf"
+type = "char *"
+section = ".data"
+
+["GOLD.0x00f81220"]
+kind = "GLOBAL"
+name = "cm_LoadBufOffset"
+type = "unsigned int"
+section = ".data"
+
+["GOLD.0x0060c260"]
+kind = "GLOBAL"
+name = "str_cm_LoadBuf"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x00a68d28"]
+kind = "GLOBAL"
+name = "cm_LoadBufSize"
+type = "unsigned int"
+section = ".data"
+
+["GOLD.0x005eb830"]
+kind = "GLOBAL"
+name = "dbl_0_0"
+type = "double"
+section = ".rdata"
+
+["GOLDTL.0x00aed340"]
+kind = "GLOBAL"
+name = "cm_IncomingPacketData"
+type = "unsigned char[]"
+section = ".data"
+
+["GOLD.0x0075ec60"]
+kind = "GLOBAL"
+name = "d2_SelectedBuilding"
+type = "char *"
+section = ".data"
+
+["GOLD.0x009367d0"]
+kind = "GLOBAL"
+name = "lb_LocalClientId"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x00772efc"]
+kind = "GLOBAL"
+name = "tp_cut_CombatAmbientTrack"
+size = 4
+type = "Chan_14cc460 *"
+section = ".data"
+
+["GOLD.0x006f0d74"]
+kind = "GLOBAL"
+name = "cut_ActivePlayerEntity"
+type = "unsigned short *"
+section = ".data"
+
+["GOLD.0x006f0cec"]
+kind = "GLOBAL"
+name = "cut_CombatDefenderEntity"
+type = "unsigned short *"
+section = ".data"
+
+["GOLDTL.0x00772f34"]
+kind = "DATA"
+name = "cut_ClockDeadline"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x00772f30"]
+kind = "DATA"
+name = "cut_CurrentTick"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x00772f38"]
+kind = "DATA"
+name = "cut_ClockExpired"
+type = "int"
+section = ".data"
+
+["GOLD.0x006f0cf4"]
+kind = "GLOBAL"
+name = "cut_CombatCancelledEntity"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x0067d370"]
+kind = "GLOBAL"
+name = "d2_CurrentElementId"
+section = ".data"
+
+["GOLDTL.0x00774654"]
+kind = "GLOBAL"
+name = "d2_DialogCloseRequested"
+type = "int"
+section = ".data"
+
+["GOLD.0x0060d27c"]
+kind = "GLOBAL"
+name = "ch_PickupAnimName"
+type = "blk24"
+section = ".data"
+
+["GOLD.0x0060ec2c"]
+kind = "STRING"
+name = "str_i_tab_i_tab_i_tab_i_tab_i_tab"
+size = 16
+type = "const char[16]"
+section = ".data"
+
+["GOLD.0x006f0e2c"]
+kind = "GLOBAL"
+name = "ahm_PlayerPrototypes"
+type = "ALCHEMY_PLAYER_PROTOTYPE *"
+section = ".data"
+
+["GOLD.0x006f0e34"]
+kind = "GLOBAL"
+name = "ahm_RecipePrototypes"
+type = "ALCHEMY_RECIPE_PROTOTYPE *"
+section = ".data"
+
+["GOLD.0x0091f700"]
+kind = "GLOBAL"
+name = "cm_CrimeRecords"
+type = "Rec2d_9a3800[512]"
+section = ".data"
+
+["GOLD.0x005ece70"]
+kind = "GLOBAL"
+name = "dbl_0_75"
+type = "double"
+section = ".rdata"
+
+["GOLD.0x006f1b98"]
+kind = "GLOBAL"
+name = "gm_QueuedCommandCount"
+type = "int"
+section = ".data"
+
+["GOLD.0x006f2308"]
+kind = "GLOBAL"
+name = "d2_VisitedBuilding"
+type = "char *"
+section = ".data"
+
+["GOLD.0x006f230c"]
+kind = "GLOBAL"
+name = "d2_InteriorBuilding"
+type = "unsigned char *"
+section = ".data"
+
+["GOLDTL.0x00773d8c"]
+kind = "GLOBAL"
+name = "g_query_limit"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLD.0x006f1c24"]
+kind = "GLOBAL"
+name = "d3_CurrentSeason"
+type = "char"
+section = ".data"
+
+["GOLD.0x00889f80"]
+kind = "GLOBAL"
+name = "gm_RelationDeltaMatrix"
+type = "char[0x300][0x300]"
+section = ".data"
+
+["GOLD.0x0075fb90"]
+kind = "GLOBAL"
+name = "d3_CameraTargetRotation"
+type = "float[3]"
+section = ".data"
+
+["GOLD.0x0075fb94"]
+kind = "GLOBAL"
+name = "d3_CameraTargetRotY"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_CameraTargetRotation"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:34+00:00"
+
+["GOLD.0x0075fb98"]
+kind = "GLOBAL"
+name = "d3_CameraTargetRotZ"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_CameraTargetRotation"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:35+00:00"
+
+["GOLD.0x0075fb80"]
+kind = "GLOBAL"
+name = "d3_SavedCameraPos"
+type = "float[3]"
+section = ".data"
+
+["GOLD.0x0075fb84"]
+kind = "GLOBAL"
+name = "d3_SavedCameraPosY"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_SavedCameraPos"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:31+00:00"
+
+["GOLD.0x0075fb88"]
+kind = "GLOBAL"
+name = "d3_SavedCameraPosZ"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_SavedCameraPos"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:32+00:00"
+
+["GOLD.0x007662c0"]
+kind = "GLOBAL"
+name = "d2_SelectedPerson"
+type = "int"
+section = ".data"
+
+["GOLD.0x006f2304"]
+kind = "GLOBAL"
+name = "d3_FocusedEntityObject"
+type = "char *"
+section = ".data"
+
+["GOLD.0x01466620"]
+kind = "GLOBAL"
+name = "d3_CameraTargetPos"
+type = "float[3]"
+section = ".data"
+
+["GOLD.0x0075ec5c"]
+kind = "GLOBAL"
+name = "d2_SelectedItem"
+type = "int *"
+section = ".data"
+
+["GOLD.0x00623ea8"]
+kind = "GLOBAL"
+name = "d2_ScrollPergaForm"
+type = "int"
+section = ".data"
+
+["GOLD.0x00623eac"]
+kind = "GLOBAL"
+name = "d2_ScrollPergaTopElem"
+type = "int"
+section = ".data"
+
+["GOLD.0x00623eb0"]
+kind = "GLOBAL"
+name = "d2_ScrollPergaBottomElem"
+type = "int"
+section = ".data"
+
+["GOLD.0x0075e130"]
+kind = "GLOBAL"
+name = "gm_SyncGameTime"
+type = "pos14_7f4c00"
+section = ".data"
+
+["GOLD.0x006fab40"]
+kind = "GLOBAL"
+name = "he_ActionSlots"
+type = "unit_77e980[1024]"
+section = ".data"
+
+["GOLD.0x006f262c"]
+kind = "GLOBAL"
+name = "tp_d2_ActiveHudSlot"
+type = "int"
+section = ".data"
+
+["GOLD.0x00758ca0"]
+kind = "GLOBAL"
+name = "he_ApEvents"
+type = "ApEvent[256]"
+section = ".data"
+
+["GOLD.0x0076061c"]
+kind = "GLOBAL"
+name = "d3_SnowEffect"
+type = "int"
+section = ".data"
+
+["GOLD.0x00760618"]
+kind = "GLOBAL"
+name = "d3_RainEffect"
+type = "int"
+section = ".data"
+
+["GOLDTL.0x007749f8"]
+kind = "GLOBAL"
+name = "d2_TutorialSampleBanks"
+size = 24
+type = "int[6]"
+section = ".data"
+
+["GOLDTL.0x006a8428"]
+kind = "GLOBAL"
+name = "str_FTInitMainIntro"
+size = 16
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x006a840c"]
+kind = "GLOBAL"
+name = "str_TUTORIAL_INTRO_OUTRO_sbf"
+size = 25
+type = "char[]"
+section = ".data"
+
+["GOLDTL.0x006a83f8"]
+kind = "GLOBAL"
+name = "str_TUTORIAL_MAIN_INTRO"
+size = 20
+type = "char[]"
+section = ".data"
+
+["GOLD.0x0144a19c"]
+kind = "GLOBAL"
+name = "g_14b52fc"
+type = "int"
+section = ".data"
+
+["GOLD.0x006f267c"]
+kind = "GLOBAL"
+name = "lb_LobbyPlayerList"
+type = "int *"
+section = ".data"
+
+["GOLD.0x0062c2ac"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_HS_46"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x0062c39c"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_FRIEDHOF_00"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x0062c3e8"]
+kind = "GLOBAL"
+name = "he_DomizilNotifyKey"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x0062c400"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_DOMIZIL_12"
+type = "char[]"
+section = ".data"
+
+["GOLD.0x005eed68"]
+kind = "GLOBAL"
+name = "gm_TargetPersonTypeMask"
+type = "__int64"
+section = ".rdata"
+
+["GOLD.0x0143a42c"]
+kind = "GLOBAL"
+name = "txt_TargetBuildingPrompt"
+type = "char *"
+section = ".data"
+
+["GOLD.0x006f3600"]
+kind = "GLOBAL"
+name = "msx_AudioVolumeSettings"
+type = "unsigned char[4]"
+section = ".data"
+
+["GOLD.0x006f1c38"]
+kind = "GLOBAL"
+name = "ls_SaveSlotIndex"
+type = "char"
+section = ".data"
+
+["GOLD.0x006f35c4"]
+kind = "GLOBAL"
+name = "d3_GfxDetails"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006612fc"]
+kind = "GLOBAL"
+name = "vfs_RootDir"
+size = 4
+type = "void*"
+section = ".data"
+
+["GOLDDE.0x006200e8"]
+kind = "GLOBAL"
+name = "nt_BroadcastSocket"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x014f6f20"]
+kind = "GLOBAL"
+name = "nt_BroadcastAddr"
+type = "struct sin_402220"
+section = ".data"
+
+["GOLDDE.0x006152e4"]
+kind = "GLOBAL"
+name = "imp_closesocket"
+type = "void (__stdcall *)(int)"
+section = ".rdata"
+
+["GOLDDE.0x006152b0"]
+kind = "GLOBAL"
+name = "imp_timeGetTime"
+type = "g_662318_f"
+section = ".rdata"
+
+["GOLDDE.0x006152f8"]
+kind = "GLOBAL"
+name = "imp_WSACleanup"
+type = "void (__stdcall *)(void)"
+section = ".rdata"
+
+["GOLDDE.0x00661330"]
+kind = "GLOBAL"
+name = "d3_CurrentContextIndex"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00624f50"]
+kind = "GLOBAL"
+name = "d3_ActiveScene"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661620"]
+kind = "GLOBAL"
+name = "d3_CurrentFloor"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fe81c0"]
+kind = "GLOBAL"
+name = "d3_Universes"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0065ef44"]
+kind = "GLOBAL"
+name = "ch_UpdateTime"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006157c0"]
+kind = "GLOBAL"
+name = "flt_1_0"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x006157c8"]
+kind = "GLOBAL"
+name = "flt_0_0"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00615c40"]
+kind = "GLOBAL"
+name = "d3_UnitAxisVectors"
+type = "float[3]"
+section = ".rdata"
+
+["GOLDDE.0x01474f20"]
+kind = "GLOBAL"
+name = "ch_CharacterSlots"
+type = "void *[]"
+section = ".data"
+
+["GOLDDE.0x00661334"]
+kind = "GLOBAL"
+name = "d3_ActiveCamera"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0065ef80"]
+kind = "GLOBAL"
+name = "str_empty"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00615c70"]
+kind = "GLOBAL"
+name = "d3_ZeroVec4"
+type = "float[4]"
+section = ".rdata"
+
+["GOLDDE.0x006157e8"]
+kind = "GLOBAL"
+name = "d3_TwoPi"
+type = "char[]"
+section = ".rdata"
+
+["GOLDDE.0x006204b4"]
+kind = "GLOBAL"
+name = "ch_MorphAnimFmt"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0065efdc"]
+kind = "GLOBAL"
+name = "d3_CameraAnimating"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0065efe0"]
+kind = "GLOBAL"
+name = "d3_ActiveCameraAnimation"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fe8270"]
+kind = "GLOBAL"
+name = "tp_ch_PathGrid"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006612cc"]
+kind = "GLOBAL"
+name = "gm_GameTicks"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00620214"]
+kind = "GLOBAL"
+name = "ch_LastUpdateTime"
+size = 4
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x0065ef48"]
+kind = "GLOBAL"
+name = "ch_SceneDebugSwitch"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x00620220"]
+kind = "GLOBAL"
+name = "ch_StepSampleName"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00615850"]
+kind = "GLOBAL"
+name = "dbl_3_0"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x00615870"]
+kind = "GLOBAL"
+name = "dbl_0_0"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x006158e8"]
+kind = "GLOBAL"
+name = "g_6629c8"
+size = 8
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x00615830"]
+kind = "GLOBAL"
+name = "flt_0_01"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x0065ef40"]
+kind = "GLOBAL"
+name = "tp_ch_ActionQueue"
+section = ".data"
+
+["GOLDDE.0x00ff7b50"]
+kind = "GLOBAL"
+name = "tb_TimerDelay"
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x006611b8"]
+kind = "GLOBAL"
+name = "evt_CurrentScript"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00620b2c"]
+kind = "GLOBAL"
+name = "str_CallUserFunction_Invalid_userfunction"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006611b4"]
+kind = "GLOBAL"
+name = "evt_ScriptSlots"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00620b58"]
+kind = "GLOBAL"
+name = "str_CallUserFunctionExtended_Invalid_userfunction"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00620ef0"]
+kind = "GLOBAL"
+name = "str_GetCharacterHandle_not_found"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006210ec"]
+kind = "GLOBAL"
+name = "str_PreloadAnimation_Invalid_character"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00621114"]
+kind = "GLOBAL"
+name = "str_CharacterIdle_Invalid_character"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00621138"]
+kind = "GLOBAL"
+name = "evt_StopCharacterErrStr"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0062115c"]
+kind = "GLOBAL"
+name = "str_DeleteCharacterAnimations_Invalid"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00621604"]
+kind = "GLOBAL"
+name = "str_GetObjectHandle_not_found"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00621694"]
+kind = "GLOBAL"
+name = "str_ecmd_SetPos_Could_not_find"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00621660"]
+kind = "GLOBAL"
+name = "str_ecmd_KillObject_not_found"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00626494"]
+kind = "GLOBAL"
+name = "d3_SceneAmbientColor"
+type = "VECTOR3"
+section = ".data"
+
+["GOLDDE.0x00626498"]
+kind = "GLOBAL"
+name = "d3_SceneAmbientColorG"
+size = 4
+type = "float"
+section = ".data"
+
+["GOLDDE.0x0062649c"]
+kind = "GLOBAL"
+name = "d3_SceneAmbientColorB"
+size = 4
+type = "float"
+section = ".data"
+
+["GOLDDE.0x00621894"]
+kind = "GLOBAL"
+name = "evt_CameraFlightErrStr"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00615928"]
+kind = "GLOBAL"
+name = "dbl_1_5"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x00615c60"]
+kind = "GLOBAL"
+name = "d3_BasisUpX"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00615c64"]
+kind = "GLOBAL"
+name = "d3_BasisUpY"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00615c68"]
+kind = "GLOBAL"
+name = "d3_BasisUpZ"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00623ef0"]
+kind = "GLOBAL"
+name = "evt_ActiveContextId"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00615008"]
+kind = "GLOBAL"
+name = "imp_RegSetValueExA"
+type = "int (__stdcall *)(int, int, int, int, int*, int)"
+section = ".rdata"
+
+["GOLDDE.0x014737a0"]
+kind = "GLOBAL"
+name = "io_MouseDevice"
+type = "Com *"
+section = ".data"
+
+["GOLDDE.0x01474854"]
+kind = "GLOBAL"
+name = "io_DirectInput"
+type = "INPUT_SYSTEM *"
+section = ".data"
+
+["GOLDDE.0x0147379c"]
+kind = "GLOBAL"
+name = "io_InputHwnd"
+type = "HWND"
+section = ".data"
+
+["GOLDDE.0x01473820"]
+kind = "GLOBAL"
+name = "io_ActiveInputState"
+type = "int[]"
+section = ".data"
+
+["GOLDDE.0x01473822"]
+kind = "GLOBAL"
+name = "io_MouseY"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x0147380c"]
+kind = "GLOBAL"
+name = "io_KeyboardDevice"
+type = "INPUT_DEVICE *"
+section = ".data"
+
+["GOLDDE.0x0147484c"]
+kind = "GLOBAL"
+name = "io_MouseEventHandle"
+type = "HANDLE"
+section = ".data"
+
+["GOLDDE.0x01474800"]
+kind = "GLOBAL"
+name = "io_PolledCursorState"
+type = "int[]"
+section = ".data"
+
+["GOLDDE.0x01474802"]
+kind = "GLOBAL"
+name = "io_PolledCursorY"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x014737c0"]
+kind = "GLOBAL"
+name = "io_ActiveCursorX"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x014737c2"]
+kind = "GLOBAL"
+name = "io_ActiveCursorY"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x0065f018"]
+kind = "GLOBAL"
+name = "SonnenstrahlenObjekt"
+type = "char*"
+section = ".data"
+
+["GOLDDE.0x0065f100"]
+kind = "GLOBAL"
+name = "g_6b5de0"
+type = "void *"
+section = ".data"
+
+["GOLDDE.0x01473628"]
+kind = "GLOBAL"
+name = "d3_LastReleaseRefCount"
+type = "unsigned long"
+section = ".data"
+
+["GOLDDE.0x0065f01c"]
+kind = "GLOBAL"
+name = "SonnenstrahlenAktiv"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0062244c"]
+kind = "GLOBAL"
+name = "SonnenstrahlenStartZeit"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0065f020"]
+kind = "GLOBAL"
+name = "SonnenstrahlenPhase"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00622564"]
+kind = "STRING"
+name = "str_pLicht"
+size = 7
+type = "char[7]"
+section = ".data"
+
+["GOLDDE.0x00622554"]
+kind = "STRING"
+name = "str_sonnenstrahlen"
+size = 15
+type = "char[15]"
+section = ".data"
+
+["GOLDDE.0x0065f028"]
+kind = "GLOBAL"
+name = "tp_SoundSources"
+type = "SOUND_SOURCE *"
+section = ".data"
+
+["GOLDDE.0x00622570"]
+kind = "GLOBAL"
+name = "d3snd_SourceCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00615a40"]
+kind = "GLOBAL"
+name = "dbl_0_0254"
+type = "const double"
+section = ".rdata"
+
+["GOLDDE.0x0065f030"]
+kind = "GLOBAL"
+name = "d3sndw_SlotWaterIds"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0065f034"]
+kind = "GLOBAL"
+name = "d3sndw_SlotStates"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x01473720"]
+kind = "GLOBAL"
+name = "d3d_PresentParams"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006226ac"]
+kind = "GLOBAL"
+name = "d3_GammaExponent"
+size = 12
+type = "float[3]"
+section = ".data"
+
+["GOLDDE.0x006226a0"]
+kind = "GLOBAL"
+name = "d3_GammaContrast"
+size = 12
+type = "float[3]"
+section = ".data"
+
+["GOLDDE.0x0065f118"]
+kind = "GLOBAL"
+name = "d3_GammaBrightness"
+size = 12
+type = "float[3]"
+section = ".data"
+
+["GOLDDE.0x0065f328"]
+kind = "GLOBAL"
+name = "d3_OctreePalette"
+type = "unsigned char[3][0x100]"
+section = ".data"
+
+["GOLDDE.0x0065f428"]
+kind = "GLOBAL"
+name = "d3_OctreePaletteGreen"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0065f528"]
+kind = "GLOBAL"
+name = "d3_OctreePaletteBlue"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00622808"]
+kind = "DATA"
+name = "g_log_level_table"
+type = "int[12]"
+section = ".data"
+
+["GOLDDE.0x00622838"]
+kind = "DATA"
+name = "g_log_format_table"
+type = "char[384]"
+section = ".data"
+
+["GOLDDE.0x00660284"]
+kind = "GLOBAL"
+name = "m_TrackedSlotCapacity"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006602a0"]
+kind = "GLOBAL"
+name = "m_TrackedSlotArray"
+size = 4
+type = "TRACKED_MEMORY_BLOCK*"
+section = ".data"
+
+["GOLDDE.0x014714a0"]
+kind = "GLOBAL"
+name = "msx_TrackLock"
+type = "CRITICAL_SECTION"
+section = ".data"
+
+["GOLDDE.0x0061506c"]
+kind = "GLOBAL"
+name = "__imp__EnterCriticalSection@4"
+size = 4
+type = "void *"
+section = ".rdata"
+
+["GOLDDE.0x00615068"]
+kind = "GLOBAL"
+name = "__imp__LeaveCriticalSection@4"
+size = 4
+type = "void *"
+section = ".rdata"
+
+["GOLDDE.0x006604c4"]
+kind = "GLOBAL"
+name = "msx_TrackDriver"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006604c8"]
+kind = "GLOBAL"
+name = "msx_AmbientDriver"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x01471360"]
+kind = "GLOBAL"
+name = "msx_NullTrack"
+size = 296
+type = "Chan_14cc460"
+section = ".data"
+
+["GOLDDE.0x00623018"]
+kind = "GLOBAL"
+name = "str_D_develop_units_Msx_msx_c"
+size = 27
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00623004"]
+kind = "GLOBAL"
+name = "str_hTrack_bAmbient"
+size = 17
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x01470ba0"]
+kind = "GLOBAL"
+name = "nt_ClientSocket"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00615308"]
+kind = "GLOBAL"
+name = "imp_shutdown"
+type = "void (__stdcall *)(int, int)"
+section = ".rdata"
+
+["GOLDDE.0x01470bb0"]
+kind = "GLOBAL"
+name = "nt_ConnectionClosed"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661060"]
+kind = "GLOBAL"
+name = "nt_WsaInitialized"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0066107c"]
+kind = "GLOBAL"
+name = "nt_SentBytes"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0066109c"]
+kind = "GLOBAL"
+name = "sb_WaveDriver"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006611ac"]
+kind = "GLOBAL"
+name = "sb_VoiceCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006611a8"]
+kind = "GLOBAL"
+name = "sb_Voices"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x01470ae0"]
+kind = "GLOBAL"
+name = "sb_DummyVoice"
+type = "SOUND_VOICE"
+section = ".data"
+
+["GOLDDE.0x00661098"]
+kind = "GLOBAL"
+name = "sb_BankListHead"
+type = "int *"
+section = ".data"
+
+["GOLDDE.0x01470880"]
+kind = "GLOBAL"
+name = "sb_NullSampleBank"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00623dd8"]
+kind = "GLOBAL"
+name = "str_fmt_s"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x01470870"]
+kind = "GLOBAL"
+name = "evt_ScriptErrorLog"
+type = "void *"
+section = ".data"
+
+["GOLDDE.0x01470864"]
+kind = "GLOBAL"
+name = "evt_GlobalVariableCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x01470860"]
+kind = "GLOBAL"
+name = "evt_GlobalVariables"
+type = "void *"
+section = ".data"
+
+["GOLDDE.0x006611d8"]
+kind = "GLOBAL"
+name = "evt_MemberScopeScript"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x006611e0"]
+kind = "GLOBAL"
+name = "evt_ReturnValue"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00623ef8"]
+kind = "GLOBAL"
+name = "evt_LastGfxScriptId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006612b0"]
+kind = "GLOBAL"
+name = "msx_Initialized"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0061533c"]
+kind = "GLOBAL"
+name = "imp_AIL_set_digital_master_volume"
+type = "g_6623b0_f"
+section = ".rdata"
+
+["GOLDDE.0x006611f0"]
+kind = "GLOBAL"
+name = "msx_WaveDrivers"
+type = "int *[16]"
+section = ".data"
+
+["GOLDDE.0x00661230"]
+kind = "GLOBAL"
+name = "msx_SampleHandles"
+type = "int *[16]"
+section = ".data"
+
+["GOLDDE.0x00615398"]
+kind = "GLOBAL"
+name = "imp_AIL_digital_handle_release"
+type = "g_662454_f"
+section = ".rdata"
+
+["GOLDDE.0x006612b4"]
+kind = "GLOBAL"
+name = "msx_SampleHandleLimit"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00615390"]
+kind = "GLOBAL"
+name = "imp_AIL_set_preference"
+type = "g_66244c_f"
+section = ".rdata"
+
+["GOLDDE.0x0061532c"]
+kind = "GLOBAL"
+name = "msx_SetNamedSampleFileFn"
+type = "g_662398_f"
+section = ".rdata"
+
+["GOLDDE.0x00615394"]
+kind = "GLOBAL"
+name = "imp_AIL_sample_status"
+type = "g_662450_f"
+section = ".rdata"
+
+["GOLDDE.0x00615380"]
+kind = "GLOBAL"
+name = "imp_AIL_stream_status"
+type = "g_662428_f"
+section = ".rdata"
+
+["GOLDDE.0x014420e8"]
+kind = "GLOBAL"
+name = "txt_TextBankBuffers"
+type = "int[]"
+section = ".data"
+
+["GOLDDE.0x006612c8"]
+kind = "GLOBAL"
+name = "tb_TimerId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00ff7b48"]
+kind = "GLOBAL"
+name = "tb_TimeCaps"
+type = "unsigned int[2]"
+section = ".data"
+
+["GOLDDE.0x00661308"]
+kind = "GLOBAL"
+name = "vfs_CaseSensitive"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x00661300"]
+kind = "GLOBAL"
+name = "vfs_ItemPool"
+size = 4
+type = "char[4]"
+section = ".data"
+
+["GOLDDE.0x00661304"]
+kind = "GLOBAL"
+name = "vfs_StreamPool"
+size = 4
+type = "char[4]"
+section = ".data"
+
+["GOLDDE.0x0066131a"]
+kind = "GLOBAL"
+name = "d3_RenderAmbientOnly"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x00ff7ad0"]
+kind = "GLOBAL"
+name = "d3_RenderQualityFlags"
+type = "Flags"
+section = ".data"
+
+["GOLDDE.0x00624f10"]
+kind = "GLOBAL"
+name = "d3_LightingEnabled"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x00fe74a0"]
+kind = "GLOBAL"
+name = "d3_ViewportZFar"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x00fe81a4"]
+kind = "GLOBAL"
+name = "d3_ProjectionDist"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x00ff78c8"]
+kind = "GLOBAL"
+name = "d3_ViewportZNear"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x006159cc"]
+kind = "GLOBAL"
+name = "flt_4"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00fe7908"]
+kind = "GLOBAL"
+name = "d3_RenderedFaceCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006617a4"]
+kind = "GLOBAL"
+name = "g_6b8484"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661d04"]
+kind = "GLOBAL"
+name = "d3_InteriorSupermap"
+type = "int *"
+section = ".data"
+
+["GOLDDE.0x00fe81a8"]
+kind = "GLOBAL"
+name = "d3_FrameFaceCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fe7904"]
+kind = "GLOBAL"
+name = "d3_FrameVertexCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00ff7aac"]
+kind = "GLOBAL"
+name = "d3_RenderedVertexCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661798"]
+kind = "GLOBAL"
+name = "d3_TopViewCamera"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0066179c"]
+kind = "GLOBAL"
+name = "d3_FrontViewCamera"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x006617a0"]
+kind = "GLOBAL"
+name = "d3_SideViewCamera"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x006619e4"]
+kind = "GLOBAL"
+name = "d3_SceneLightingVec"
+type = "VECTOR3"
+section = ".data"
+
+["GOLDDE.0x00fe58f8"]
+kind = "GLOBAL"
+name = "d3_TextureBank"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00615c18"]
+kind = "GLOBAL"
+name = "str_space"
+type = "char[]"
+section = ".rdata"
+
+["GOLDDE.0x00625ec0"]
+kind = "GLOBAL"
+name = "str_d3_io_a_AGIMaterialBuffer"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00625edc"]
+kind = "GLOBAL"
+name = "str_d3_io_a_AGIPointBuffer"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00625ef4"]
+kind = "GLOBAL"
+name = "d3_AgiPolyBufferTag"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006619e0"]
+kind = "GLOBAL"
+name = "d3_BinaryChunkDepth"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661a08"]
+kind = "GLOBAL"
+name = "d3_SceneLightListHead"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00661a28"]
+kind = "GLOBAL"
+name = "d3_LightSortCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661a24"]
+kind = "GLOBAL"
+name = "d3_MaxLightListCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fe7144"]
+kind = "GLOBAL"
+name = "d3_LightSortList"
+type = "void *"
+section = ".data"
+
+["GOLDDE.0x00661a2c"]
+kind = "GLOBAL"
+name = "d3_ActiveLights"
+type = "void *"
+section = ".data"
+
+["GOLDDE.0x00661a20"]
+kind = "GLOBAL"
+name = "g_6b8700"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661a1c"]
+kind = "GLOBAL"
+name = "d3_MaxActiveLights"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00661a04"]
+kind = "GLOBAL"
+name = "d3_DirectionalLightList"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00615c34"]
+kind = "GLOBAL"
+name = "flt_0_6"
+size = 4
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00615818"]
+kind = "GLOBAL"
+name = "d3_NegPi"
+type = "char[]"
+section = ".rdata"
+
+["GOLDDE.0x00fe5a20"]
+kind = "GLOBAL"
+name = "d3_SceneLightingColors"
+type = "int[]"
+section = ".data"
+
+["GOLDDE.0x0071b820"]
+kind = "GLOBAL"
+name = "d2_FileObjTable"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071b8cc"]
+kind = "GLOBAL"
+name = "d2_ExcludedShapeNames"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00fbb300"]
+kind = "GLOBAL"
+name = "d2_Controls"
+size = 4
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071b8f0"]
+kind = "GLOBAL"
+name = "tp_d2_SelectedControl"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00627b78"]
+kind = "GLOBAL"
+name = "d2_CurrentElementId"
+section = ".data"
+
+["GOLDDE.0x0071b85c"]
+kind = "GLOBAL"
+name = "d2_BlackTexture"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071b82c"]
+kind = "GLOBAL"
+name = "d2_ScreenSurface"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071b844"]
+kind = "GLOBAL"
+name = "d2_CurrentFontBank"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071b88c"]
+kind = "GLOBAL"
+name = "d2_WhiteSurface"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071b918"]
+kind = "GLOBAL"
+name = "d2_ClipLeft"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006280fc"]
+kind = "GLOBAL"
+name = "d2_ClipRight"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fbb320"]
+kind = "GLOBAL"
+name = "d2_OverlaySprites"
+type = "char *[]"
+section = ".data"
+
+["GOLDDE.0x00fbb3a0"]
+kind = "GLOBAL"
+name = "d2_Windows"
+type = "Win_1015f40[0x60]"
+section = ".data"
+
+["GOLDDE.0x00fb66d4"]
+kind = "GLOBAL"
+name = "d2_DialogButtonAction"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x01474850"]
+kind = "GLOBAL"
+name = "io_LastKeyScancode"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x0071b8e4"]
+kind = "GLOBAL"
+name = "d2_CursorStateId"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x00fb6d60"]
+kind = "GLOBAL"
+name = "d2_HoverTextBuffer"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00fb66b4"]
+kind = "GLOBAL"
+name = "shp_ShapeBlendMode"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fb66a4"]
+kind = "GLOBAL"
+name = "shp_SuppressDraw"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00628130"]
+kind = "GLOBAL"
+name = "d2_ShapeTag"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00628124"]
+kind = "GLOBAL"
+name = "d2_ShapeSurfTag"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00628114"]
+kind = "GLOBAL"
+name = "d2_ShapeUCoordsTag"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071b934"]
+kind = "GLOBAL"
+name = "tp_d2_QuadVertexBuffer"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fb5744"]
+kind = "GLOBAL"
+name = "ai_LastTurnTimestamp"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fb5754"]
+kind = "GLOBAL"
+name = "ai_TurnCarryAccumulator"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x00fb62a0"]
+kind = "GLOBAL"
+name = "ai_WeaponGoodsIds"
+type = "int[]"
+section = ".data"
+
+["GOLDDE.0x00fb6260"]
+kind = "GLOBAL"
+name = "ai_ArmorGoodsIds"
+type = "int[]"
+section = ".data"
+
+["GOLDDE.0x0079cd40"]
+kind = "GLOBAL"
+name = "gm_EntitySlotTable"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00802140"]
+kind = "GLOBAL"
+name = "g_entity_base"
+size = 2752
+type = "unsigned char[2752]"
+section = ".data"
+
+["GOLDDE.0x0071d070"]
+kind = "GLOBAL"
+name = "gm_TargetCityPopulation"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x00616fb0"]
+kind = "GLOBAL"
+name = "dbl_0_006"
+type = "char[]"
+section = ".rdata"
+
+["GOLDDE.0x0064db2c"]
+kind = "GLOBAL"
+name = "gm_PlayerCount"
+type = "unsigned char"
+section = ".data"
+
+["GOLDDE.0x0071b940"]
+kind = "GLOBAL"
+name = "ai_DispatchedTradeCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x01470bb4"]
+kind = "GLOBAL"
+name = "nt_LocalShardIndex"
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x0071d095"]
+kind = "GLOBAL"
+name = "gm_ActiveTownIndex"
+type = "unsigned char"
+section = ".data"
+
+["GOLDDE.0x0071d098"]
+kind = "GLOBAL"
+name = "gm_MarketEntity"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00fb2bec"]
+kind = "GLOBAL"
+name = "ai_ProductionGoodsCount"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0079cca4"]
+kind = "GLOBAL"
+name = "gm_GameTimeHour"
+type = "unsigned short"
+section = ".data"
+
+["GOLDDE.0x0079cd42"]
+kind = "GLOBAL"
+name = "gm_SlotTableKindView"
+type = "Slot7f4ca2[768]"
+section = ".data"
+
+["GOLDDE.0x00fb2c00"]
+kind = "GLOBAL"
+name = "ai_ResourceRequests"
+type = "Seg[]"
+section = ".data"
+
+["GOLDDE.0x00946cb0"]
+kind = "GLOBAL"
+name = "lpObjektePROT"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0079cca0"]
+kind = "GLOBAL"
+name = "gm_GameTime"
+type = "pos14_7f4c00"
+section = ".data"
+
+["GOLDDE.0x0079cca8"]
+kind = "GLOBAL"
+name = "gm_GameTimeSliceDword"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0079ccac"]
+kind = "GLOBAL"
+name = "gm_GameTimeTailWord"
+size = 2
+type = "short"
+section = ".data"
+
+["GOLDDE.0x0061703c"]
+kind = "GLOBAL"
+name = "flt_0_3"
+size = 4
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x0071b93c"]
+kind = "GLOBAL"
+name = "ai_FeudTargetEntity"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00615968"]
+kind = "GLOBAL"
+name = "dbl_2_0"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x00617054"]
+kind = "GLOBAL"
+name = "flt_6"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x00617094"]
+kind = "GLOBAL"
+name = "gm_ValidDiceStages"
+type = "char[]"
+section = ".rdata"
+
+["GOLDDE.0x008b6134"]
+kind = "GLOBAL"
+name = "lpGebaeudeINST"
+type = "unsigned char *"
+section = ".data"
+
+["GOLDDE.0x00616fe8"]
+kind = "GLOBAL"
+name = "dbl_0_75"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x00617150"]
+kind = "GLOBAL"
+name = "gm_TortureMultipliers"
+size = 112
+type = "Mult664260[7]"
+section = ".rdata"
+
+["GOLDDE.0x00fb0064"]
+kind = "GLOBAL"
+name = "ai_ActiveMethodCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0079cd44"]
+kind = "GLOBAL"
+name = "gm_EntityIdField"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00629100"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_HS_22"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x008100f0"]
+kind = "GLOBAL"
+name = "lpGebaeudePROT"
+type = "unsigned char *"
+section = ".data"
+
+["GOLDDE.0x00629128"]
+kind = "GLOBAL"
+name = "s_67ead8"
+size = 9
+type = "char[9]"
+section = ".data"
+
+["GOLDDE.0x00616fd8"]
+kind = "GLOBAL"
+name = "dbl_0_01"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x00629148"]
+kind = "GLOBAL"
+name = "str_upgr_arbeiter_unterk"
+size = 21
+type = "char[21]"
+section = ".data"
+
+["GOLDDE.0x00629134"]
+kind = "GLOBAL"
+name = "str_bau_arbeiter_unterk"
+size = 20
+type = "char[20]"
+section = ".data"
+
+["GOLDDE.0x0071d0c8"]
+kind = "GLOBAL"
+name = "gm_CityEntity"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071bbdc"]
+kind = "GLOBAL"
+name = "gm_EntityCandidateCount"
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x0062a190"]
+kind = "GLOBAL"
+name = "s_67fb40"
+size = 15
+type = "char[15]"
+section = ".data"
+
+["GOLDDE.0x00faf700"]
+kind = "GLOBAL"
+name = "hst_HistoryGroups"
+size = 272
+type = "char[272]"
+section = ".data"
+
+["GOLDDE.0x0071bbf4"]
+kind = "GLOBAL"
+name = "hst_HistoryTextActive"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x0062aef4"]
+kind = "GLOBAL"
+name = "str_historie_prefix"
+size = 10
+type = "char[10]"
+section = ".data"
+
+["GOLDDE.0x00fae4e0"]
+kind = "GLOBAL"
+name = "gm_MissionJobs"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071da6c"]
+kind = "GLOBAL"
+name = "nt_NetSyncFlags"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00615bf8"]
+kind = "GLOBAL"
+name = "flt_100_0"
+type = "float"
+section = ".rdata"
+
+["GOLDDE.0x0078c7f8"]
+kind = "GLOBAL"
+name = "main_LoopFlags"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0064d810"]
+kind = "GLOBAL"
+name = "gm_SelectedMissionIndex"
+type = "signed char"
+section = ".data"
+
+["GOLDDE.0x00617d68"]
+kind = "GLOBAL"
+name = "dbl_5_0"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x0062baec"]
+kind = "GLOBAL"
+name = "str_dummy_TUER"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00fad4a0"]
+kind = "GLOBAL"
+name = "g_aux_entity_count"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fad4a4"]
+kind = "GLOBAL"
+name = "g_aux_entity_buffer"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0062bd28"]
+kind = "GLOBAL"
+name = "d2_RouteRadioGroupId"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00fad460"]
+kind = "GLOBAL"
+name = "d2_RadioSlots"
+type = "D2_RADIO_SLOT[8]"
+section = ".data"
+
+["GOLDDE.0x0071bc28"]
+kind = "GLOBAL"
+name = "d2_ActiveRouteListHead"
+type = "ROUTING_NODE *"
+section = ".data"
+
+["GOLDDE.0x0071c030"]
+kind = "GLOBAL"
+name = "d3snd_AmbientEnabled"
+type = "unsigned char"
+section = ".data"
+
+["GOLDDE.0x0071c034"]
+kind = "GLOBAL"
+name = "msx_SavedTrackState"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071da50"]
+kind = "GLOBAL"
+name = "msx_MusicEnabled"
+section = ".data"
+
+["GOLDDE.0x0071c03c"]
+kind = "GLOBAL"
+name = "tp_msx_CurrentTrack"
+size = 4
+type = "Chan_14cc460*"
+section = ".data"
+
+["GOLDDE.0x0071da54"]
+kind = "GLOBAL"
+name = "d3snd_SoundEnabled"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00a94e60"]
+kind = "GLOBAL"
+name = "cm_SecondaryPacketDelta"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00a94de0"]
+kind = "GLOBAL"
+name = "cm_AttributePacketData"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00a94eec"]
+kind = "GLOBAL"
+name = "cm_PacketDeltaBase"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00a94ee4"]
+kind = "GLOBAL"
+name = "cm_CommandQueueHead"
+size = 4
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00635020"]
+kind = "GLOBAL"
+name = "cm_LastEntityId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00635024"]
+kind = "GLOBAL"
+name = "cm_LastBuildingId"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00635028"]
+kind = "GLOBAL"
+name = "cm_LastObjectId"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006281a4"]
+kind = "GLOBAL"
+name = "ai_DifficultyRate"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x006281a0"]
+kind = "GLOBAL"
+name = "ai_DifficultyFactor"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x0071d058"]
+kind = "GLOBAL"
+name = "cm_LastCrimeId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006354b4"]
+kind = "GLOBAL"
+name = "str_cm_RequestChrMoveToUniverse_dummyname"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071c260"]
+kind = "GLOBAL"
+name = "cut_ActiveCutscene"
+type = "int *"
+section = ".data"
+
+["GOLDDE.0x00f5d300"]
+kind = "GLOBAL"
+name = "cm_LoadBuf"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x00fad3e0"]
+kind = "GLOBAL"
+name = "cm_LoadBufOffset"
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x00635514"]
+kind = "GLOBAL"
+name = "str_cm_LoadBuf"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00a94ee8"]
+kind = "GLOBAL"
+name = "cm_LoadBufSize"
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x006438e4"]
+kind = "GLOBAL"
+name = "gm_NextEntityId"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00a94f00"]
+kind = "GLOBAL"
+name = "cm_IncomingPacketData"
+type = "unsigned char[]"
+section = ".data"
+
+["GOLDDE.0x00fb5760"]
+kind = "GLOBAL"
+name = "ai_MeisterDebugState"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d8d0"]
+kind = "GLOBAL"
+name = "gm_ClientModeFlags"
+type = "unsigned char"
+section = ".data"
+
+["GOLDDE.0x0078ae20"]
+kind = "GLOBAL"
+name = "d2_SelectedBuilding"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x009626a0"]
+kind = "GLOBAL"
+name = "d3_SceneEntries"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00962990"]
+kind = "GLOBAL"
+name = "lb_LocalClientId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00958ca0"]
+kind = "GLOBAL"
+name = "cut_ParticipantSlots"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071c25c"]
+kind = "GLOBAL"
+name = "cut_SkipMode"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x014737e0"]
+kind = "GLOBAL"
+name = "io_RightButtonReleased"
+section = ".data"
+
+["GOLDDE.0x009592ec"]
+kind = "GLOBAL"
+name = "g_9b156c"
+size = 34268
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071c244"]
+kind = "GLOBAL"
+name = "cut_ActivePlayerEntity"
+type = "unsigned short *"
+section = ".data"
+
+["GOLDDE.0x0071d7bc"]
+kind = "GLOBAL"
+name = "sv_ClickedObjekt"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0078c560"]
+kind = "GLOBAL"
+name = "ch_ContextCharacters"
+type = "char *[32]"
+section = ".data"
+
+["GOLDDE.0x0071d7c0"]
+kind = "GLOBAL"
+name = "d2_HoveredSceneObject"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x01474636"]
+kind = "GLOBAL"
+name = "io_RightShiftKeyDown"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x0071c1bc"]
+kind = "GLOBAL"
+name = "cut_CombatDefenderEntity"
+type = "unsigned short *"
+section = ".data"
+
+["GOLDDE.0x0071b8e8"]
+kind = "GLOBAL"
+name = "d2_SuppressOverlay"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c21c"]
+kind = "GLOBAL"
+name = "tp_cut_CombatAmbientTrack"
+size = 4
+type = "Chan_14cc460 *"
+section = ".data"
+
+["GOLDDE.0x0071c1e4"]
+kind = "GLOBAL"
+name = "cut_BombSampleBank"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071da90"]
+kind = "GLOBAL"
+name = "gm_LocalPlayerSlot"
+type = "unsigned short"
+section = ".data"
+
+["GOLDDE.0x0071b834"]
+kind = "GLOBAL"
+name = "d2_CurrentWindowId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c1c4"]
+kind = "GLOBAL"
+name = "cut_CombatCancelledEntity"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c1c8"]
+kind = "GLOBAL"
+name = "cut_CombatResolved"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c1cc"]
+kind = "GLOBAL"
+name = "cut_PlunderedAmount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071b87c"]
+kind = "GLOBAL"
+name = "d2_CurrentWindow"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071c254"]
+kind = "DATA"
+name = "cut_ClockDeadline"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c250"]
+kind = "DATA"
+name = "cut_CurrentTick"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c258"]
+kind = "DATA"
+name = "cut_ClockExpired"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d770"]
+kind = "GLOBAL"
+name = "d2_DialogCloseRequested"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0063652c"]
+kind = "GLOBAL"
+name = "ch_PickupAnimName"
+type = "blk24"
+section = ".data"
+
+["GOLDDE.0x0071c274"]
+kind = "GLOBAL"
+name = "cut_StartTick"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c23c"]
+kind = "GLOBAL"
+name = "d2_VoteRow0Count"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c238"]
+kind = "GLOBAL"
+name = "d2_VoteRow1Count"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071c240"]
+kind = "GLOBAL"
+name = "d2_VoteRow2Count"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0063761c"]
+kind = "GLOBAL"
+name = "str_PA_WERBUNG_EVENT_ZUSAGE_M1_00"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006375f0"]
+kind = "GLOBAL"
+name = "str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006365f0"]
+kind = "GLOBAL"
+name = "cut_EventLoopFlags"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d910"]
+kind = "GLOBAL"
+name = "g_7747f0"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x009516e0"]
+kind = "GLOBAL"
+name = "cut_Cutscenes"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006438e8"]
+kind = "GLOBAL"
+name = "cut_NextCutsceneId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x009586a0"]
+kind = "GLOBAL"
+name = "cut_RandomSeed"
+type = "unsigned int"
+section = ".data"
+
+["GOLDDE.0x00637cb0"]
+kind = "GLOBAL"
+name = "str_cut_getrandseed_i"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00637cd0"]
+kind = "GLOBAL"
+name = "str_cut_rndfloat_f"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x009512e0"]
+kind = "GLOBAL"
+name = "amt_OfficeSlots"
+type = "Rec18_68da68[42]"
+section = ".data"
+
+["GOLDDE.0x00637edc"]
+kind = "STRING"
+name = "str_i_tab_i_tab_i_tab_i_tab_i_tab"
+size = 16
+type = "const char[16]"
+section = ".data"
+
+["GOLDDE.0x00638438"]
+kind = "GLOBAL"
+name = "str_fmt_s_dollar_A"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071c2b0"]
+kind = "GLOBAL"
+name = "ahm_DrawSlots"
+type = "ALCHEMY_DRAW_SLOT[3]"
+section = ".data"
+
+["GOLDDE.0x0071c2fc"]
+kind = "GLOBAL"
+name = "ahm_PlayerPrototypes"
+type = "ALCHEMY_PLAYER_PROTOTYPE *"
+section = ".data"
+
+["GOLDDE.0x0071c304"]
+kind = "GLOBAL"
+name = "ahm_RecipePrototypes"
+type = "ALCHEMY_RECIPE_PROTOTYPE *"
+section = ".data"
+
+["GOLDDE.0x0071c4d8"]
+kind = "GLOBAL"
+name = "gm_CannonTowers"
+type = "Slot170_7731b8[8]"
+section = ".data"
+
+["GOLDDE.0x0094b8c0"]
+kind = "GLOBAL"
+name = "cm_CrimeRecords"
+type = "Rec2d_9a3800[512]"
+section = ".data"
+
+["GOLDDE.0x0063a8fc"]
+kind = "GLOBAL"
+name = "str_Hm_das_ist_doch_nicht_verboten"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00947640"]
+kind = "GLOBAL"
+name = "gm_DisasterState"
+type = "Rec24_99f5a0"
+section = ".data"
+
+["GOLDDE.0x00947020"]
+kind = "GLOBAL"
+name = "gm_CrimeGrid"
+type = "CRIME_GRID_CELL[9][8]"
+section = ".data"
+
+["GOLDDE.0x00947680"]
+kind = "GLOBAL"
+name = "gm_CityStatsBuffer"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071d06c"]
+kind = "GLOBAL"
+name = "gm_CityPopulation"
+type = "float"
+section = ".data"
+
+["GOLDDE.0x00947630"]
+kind = "GLOBAL"
+name = "gm_LastCityPopTime"
+type = "Blob14"
+section = ".data"
+
+["GOLDDE.0x0071d068"]
+kind = "GLOBAL"
+name = "gm_QueuedCommandCount"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d7e0"]
+kind = "GLOBAL"
+name = "d2_VisitedBuilding"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071d7e4"]
+kind = "GLOBAL"
+name = "d2_InteriorBuilding"
+type = "unsigned char *"
+section = ".data"
+
+["GOLDDE.0x008100f4"]
+kind = "GLOBAL"
+name = "lpObjekteINST"
+type = "unsigned short *"
+section = ".data"
+
+["GOLDDE.0x0071d0ac"]
+kind = "GLOBAL"
+name = "g_query_limit"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00810100"]
+kind = "GLOBAL"
+name = "gm_TownTable"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00802c30"]
+kind = "GLOBAL"
+name = "gm_MarketStockTable"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00618a70"]
+kind = "GLOBAL"
+name = "dbl_2_9081633"
+type = "char[]"
+section = ".rdata"
+
+["GOLDDE.0x0071d0a8"]
+kind = "GLOBAL"
+name = "g_dynasty_scan_count"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d0a5"]
+kind = "GLOBAL"
+name = "g_dynasty_scan_flag"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x0071d0c0"]
+kind = "GLOBAL"
+name = "g_query_filter_base"
+type = "unsigned char *"
+section = ".data"
+
+["GOLDDE.0x00643908"]
+kind = "GLOBAL"
+name = "g_query_filter_extra4"
+type = "unsigned char"
+section = ".data"
+
+["GOLDDE.0x00643904"]
+kind = "GLOBAL"
+name = "g_query_filter_extra2"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x00643900"]
+kind = "GLOBAL"
+name = "g_query_filter_extra1"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d0a4"]
+kind = "GLOBAL"
+name = "g_dynasty_name_ready"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x006438fc"]
+kind = "GLOBAL"
+name = "g_filter_extra5"
+type = "unsigned char"
+section = ".data"
+
+["GOLDDE.0x00643906"]
+kind = "GLOBAL"
+name = "g_query_filter_extra3"
+type = "short"
+section = ".data"
+
+["GOLDDE.0x0071d8d4"]
+kind = "GLOBAL"
+name = "gm_DifficultyLevel"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0079bc60"]
+kind = "GLOBAL"
+name = "init_SceneContextIndices"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0079bc20"]
+kind = "GLOBAL"
+name = "d3_BuildingCategorySceneIndices"
+type = "signed char[]"
+section = ".data"
+
+["GOLDDE.0x0071d0cc"]
+kind = "GLOBAL"
+name = "gm_RichterKatholisch"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071d0d0"]
+kind = "GLOBAL"
+name = "gm_RichterEvangelisch"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0062b800"]
+kind = "GLOBAL"
+name = "str_dollar_C"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071d0f4"]
+kind = "GLOBAL"
+name = "d3_CurrentSeason"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x00811520"]
+kind = "GLOBAL"
+name = "gm_EntityRelationMatrix"
+type = "char[0x300][0x300]"
+section = ".data"
+
+["GOLDDE.0x008b6140"]
+kind = "GLOBAL"
+name = "gm_RelationDeltaMatrix"
+type = "char[0x300][0x300]"
+section = ".data"
+
+["GOLDDE.0x0064ca20"]
+kind = "GLOBAL"
+name = "main_FrameCounter"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0064ca1c"]
+kind = "GLOBAL"
+name = "main_FrameRate"
+size = 4
+type = "float"
+section = ".data"
+
+["GOLDDE.0x0078a2f0"]
+kind = "GLOBAL"
+name = "gm_SyncGameTime"
+type = "pos14_7f4c00"
+section = ".data"
+
+["GOLDDE.0x0071d79c"]
+kind = "GLOBAL"
+name = "d2_GroundplanMaskSurface"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071d7a0"]
+kind = "GLOBAL"
+name = "tp_d2_GroundplanSurface"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0064cad0"]
+kind = "GLOBAL"
+name = "d2_HudTopBarWindowId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0078bd50"]
+kind = "GLOBAL"
+name = "d3_CameraTargetRotation"
+type = "float[3]"
+section = ".data"
+
+["GOLDDE.0x0078bd54"]
+kind = "GLOBAL"
+name = "d3_CameraTargetRotY"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_CameraTargetRotation"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:38+00:00"
+
+["GOLDDE.0x0078bd58"]
+kind = "GLOBAL"
+name = "d3_CameraTargetRotZ"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_CameraTargetRotation"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:39+00:00"
+
+["GOLDDE.0x0078bd40"]
+kind = "GLOBAL"
+name = "d3_SavedCameraPos"
+type = "float[3]"
+section = ".data"
+
+["GOLDDE.0x0078bd44"]
+kind = "GLOBAL"
+name = "d3_SavedCameraPosY"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_SavedCameraPos"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:36+00:00"
+
+["GOLDDE.0x0078bd48"]
+kind = "GLOBAL"
+name = "d3_SavedCameraPosZ"
+type = "float"
+section = ".data"
+storage_kind = "alias"
+backing = "d3_SavedCameraPos"
+updated_by = "data"
+updated_at = "2026-12-03T09:17:37+00:00"
+
+["GOLDDE.0x00792480"]
+kind = "GLOBAL"
+name = "d2_SelectedPerson"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d7dc"]
+kind = "GLOBAL"
+name = "d3_FocusedEntityObject"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0078ae1c"]
+kind = "GLOBAL"
+name = "d2_SelectedItem"
+type = "int *"
+section = ".data"
+
+["GOLDDE.0x0071d7e8"]
+kind = "GLOBAL"
+name = "sv_SelectedBuilding"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071d7f4"]
+kind = "GLOBAL"
+name = "d2_SelectedEntityUiFlags"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x01473780"]
+kind = "GLOBAL"
+name = "d3_CameraTargetPos"
+type = "float[3]"
+section = ".data"
+
+["GOLDDE.0x0064d130"]
+kind = "GLOBAL"
+name = "d2_ScrollPergaForm"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0064d134"]
+kind = "GLOBAL"
+name = "d2_ScrollPergaTopElem"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0064d138"]
+kind = "GLOBAL"
+name = "d2_ScrollPergaBottomElem"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0064df7c"]
+kind = "GLOBAL"
+name = "str_Home_Sweet_Home"
+size = 16
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00726d00"]
+kind = "GLOBAL"
+name = "he_ActionSlots"
+type = "unit_77e980[1024]"
+section = ".data"
+
+["GOLDDE.0x0071db04"]
+kind = "GLOBAL"
+name = "tp_d2_ActiveHudSlot"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x006612e0"]
+kind = "GLOBAL"
+name = "tb_TimerPaused"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00784e60"]
+kind = "GLOBAL"
+name = "he_ApEvents"
+type = "ApEvent[256]"
+section = ".data"
+
+["GOLDDE.0x0071da84"]
+kind = "GLOBAL"
+name = "gm_InWorldHud"
+type = "char"
+section = ".data"
+
+["GOLDDE.0x0071db0c"]
+kind = "GLOBAL"
+name = "he_SensenmannMusicActive"
+size = 4
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071d920"]
+kind = "GLOBAL"
+name = "gm_AllEntitiesControllable"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0078c7dc"]
+kind = "GLOBAL"
+name = "d3_SnowEffect"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0078c7d8"]
+kind = "GLOBAL"
+name = "d3_RainEffect"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00615a20"]
+kind = "GLOBAL"
+name = "dbl_0_4"
+type = "double"
+section = ".rdata"
+
+["GOLDDE.0x0071db34"]
+kind = "GLOBAL"
+name = "d2_TutorialActive"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00618de0"]
+kind = "GLOBAL"
+name = "d2_TutorialState"
+type = "int *"
+section = ".rdata"
+
+["GOLDDE.0x0071db18"]
+kind = "GLOBAL"
+name = "d2_TutorialSampleBanks"
+size = 24
+type = "int[6]"
+section = ".data"
+
+["GOLDDE.0x0145a25c"]
+kind = "GLOBAL"
+name = "g_14b52fc"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00653838"]
+kind = "GLOBAL"
+name = "str_CZ_s"
+size = 7
+type = "char[7]"
+section = ".data"
+
+["GOLDDE.0x0078aa80"]
+kind = "GLOBAL"
+name = "d2_InsideBuildingActive"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00722080"]
+kind = "GLOBAL"
+name = "main_CameraBookmarks"
+type = "Slot_779d00[]"
+section = ".data"
+
+["GOLDDE.0x0147462a"]
+kind = "GLOBAL"
+name = "io_ShiftKeyDown"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00653d40"]
+kind = "GLOBAL"
+name = "d2_NetLobbyForm"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071db54"]
+kind = "GLOBAL"
+name = "lb_LobbyPlayerList"
+type = "int *"
+section = ".data"
+
+["GOLDDE.0x0078aa88"]
+kind = "GLOBAL"
+name = "d2_EnteredBuildingObjekt"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0078aa84"]
+kind = "GLOBAL"
+name = "d2_EnteredBuildingEntity"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071db98"]
+kind = "GLOBAL"
+name = "hp_ProdEntryList"
+type = "struct Node *"
+section = ".data"
+
+["GOLDDE.0x0071dba0"]
+kind = "GLOBAL"
+name = "io_MessageFormatBuf"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00655564"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_HS_46"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00655638"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_FRIEDHOF_13"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0065561c"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_FRIEDHOF_12"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x00655654"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_FRIEDHOF_00"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006556a0"]
+kind = "GLOBAL"
+name = "he_DomizilNotifyKey"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x006556b8"]
+kind = "GLOBAL"
+name = "str_NACHRICHTEN_DOMIZIL_12"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x01450b88"]
+kind = "GLOBAL"
+name = "txt_NoEntityName"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x006556d0"]
+kind = "GLOBAL"
+name = "d2_InventoryPanelWindowId"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x00618ee8"]
+kind = "GLOBAL"
+name = "gm_TargetPersonTypeMask"
+type = "__int64"
+section = ".rdata"
+
+["GOLDDE.0x0144a4ec"]
+kind = "GLOBAL"
+name = "txt_TargetBuildingPrompt"
+type = "char *"
+section = ".data"
+
+["GOLDDE.0x0071f784"]
+kind = "GLOBAL"
+name = "d3_GfxDetails"
+type = "int"
+section = ".data"
+
+["GOLDDE.0x0071f7c0"]
+kind = "GLOBAL"
+name = "msx_AudioVolumeSettings"
+type = "unsigned char[4]"
+section = ".data"
+
+["GOLDDE.0x0063501c"]
+kind = "GLOBAL"
+name = "g_68a9cc"
+type = "char[]"
+section = ".data"
+
+["GOLDDE.0x0071d108"]
+kind = "GLOBAL"
+name = "ls_SaveSlotIndex"
+type = "char"
+section = ".data"

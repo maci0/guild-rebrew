@@ -109,6 +109,8 @@ int sprintf(char*, const char*, ...);
 #define g_699a68 ((char*)0x643fe8)
 #define gm_ActiveTownIndex ((char*)0x71d095)
 #define IO_FORMAT_ENTITY_BASE 0x810154
+#elif defined(REBREW_GOLD)
+#define IO_FORMAT_ENTITY_BASE 0x7e3f94
 #else
 #define IO_FORMAT_ENTITY_BASE 0x8680b4
 #endif

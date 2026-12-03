@@ -64,8 +64,12 @@ char* __cdecl he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned
 	}
 	d3_SetNodePosition(h, pos);
 	d3_SetObjectRotation(h, rot);
+#if defined(REBREW_GOLD)
+	h[0x211] = (h[0x211] & 0xfb) | 2;
+#else
 	h[0x215] &= 0xfe;
 	h[0x214] |= 0x80;
+#endif
 	sprintf(h, "he_%i", *(int*) (u + 4));
 	h = d3_LoadObjectFile(model, 0, 0);
 	if (h == 0) {

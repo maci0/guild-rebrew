@@ -58,10 +58,10 @@ void __cdecl he_FreeAction(char*);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 int __cdecl gm_GetMsgField(int, int*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x554e40: addresses read from its body (D18) */
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x554e40: 0x555442, 0x555756, 0x55586e */
 #define ADDR_6A6A4C 0x650cbc
-#define RAUBZUG_FMT_ADDR 0x68bea4
-#define RAUBZUG_ITEM_NAMES 0x14a79c0
+#define RAUBZUG_FMT_ADDR 0x6364dc
+#define RAUBZUG_ITEM_NAMES 0x144c920
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x566ad0: 0x5670d2, 0x5673e6, 0x5674fe */
 #define ADDR_6A6A4C 0x6279fc
 #define RAUBZUG_FMT_ADDR 0x60d22c

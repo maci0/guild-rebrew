@@ -377,10 +377,7 @@ void __cdecl d2_ShowPersonalbuch(int a, char* b)
 {
 }
 
-int __cdecl d2_ShowNewCartDialog(int a)
-{
-	return 0;
-}
+
 
 
 

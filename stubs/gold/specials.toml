@@ -2051,3 +2051,36 @@ impl = ""
 
 [specials.str_fmt_s]
 impl = ""
+
+[specials.d2_ConfirmUseObjekt]
+impl = ""
+
+[specials.d2_RunSeance]
+impl = ""
+
+[specials.d2_ShowFestInvitation]
+impl = ""
+
+[specials.d2_ShowNewCartDialog]
+impl = ""
+
+[specials.d2_UpdateRentGraveOptions]
+impl = ""
+
+[specials.gm_TickStampedItems]
+impl = ""
+
+[specials.d2_RunChooseCityDialog]
+impl = ""
+
+[specials.d2_RefreshRentAGraveOptions]
+impl = ""
+
+[specials.d2_RenderCandidateStatCards]
+impl = ""
+
+[specials.d2_RunGebHotkeysDialog]
+impl = ""
+
+[specials.d2_OpenRentAGraveDialog]
+impl = ""

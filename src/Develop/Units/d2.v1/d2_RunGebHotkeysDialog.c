@@ -29,7 +29,9 @@ void __cdecl d2_AddToRadioGroup(int, int);
 void* __cdecl gm_SearchTable67(int);
 void* __cdecl gm_FindRecordById(int);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
+#if !defined(REBREW_GOLD)
 int __cdecl d2_ShowTxt(int, int, char*, int);
+#endif
 void __cdecl d2_SelectRadioGroup(int, int);
 void __cdecl d2_ClearBookmarkSlot(char*);
 void __cdecl d2_SaveBookmarkSlot(int);
@@ -41,8 +43,35 @@ int __cdecl main_RunFrameLoop(int, int); void __cdecl d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x577b50: addresses read from its body (D18) */
 #define ADDR_779D04 0x6a1c24
+#elif defined(REBREW_GOLD)
+#define ADDR_779D04 0x6f5ec4
 #else
 #define ADDR_779D04 0x779d04
+#endif
+#if defined(REBREW_GOLD)
+extern char io_LastKeyScancode;
+extern char d2_RadioGroups[];
+#define D2_CTRL_ARR ((D2_CONTROL_GOLD*) g_00f8f080)
+#define ADDR_6A9B54 0x62aa38
+#define ADDR_6A9B48 0x62aa2c
+#define ADDR_6A9B44 0x62aa28
+#define ADDR_14AD4CC 0x144236c
+#define ADDR_14AD4C8 0x1442368
+#define ADDR_14AD494 0x1442334
+#define ADDR_779D08 0x6f5ec8
+#define ADDR_779D8C 0x6f5f4c
+#define ADDR_67D370 0x5fe710
+#else
+#define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
+#define ADDR_6A9B54 0x6a9b54
+#define ADDR_6A9B48 0x6a9b48
+#define ADDR_6A9B44 0x6a9b44
+#define ADDR_14AD4CC 0x14ad4cc
+#define ADDR_14AD4C8 0x14ad4c8
+#define ADDR_14AD494 0x14ad494
+#define ADDR_779D08 0x779d08
+#define ADDR_779D8C 0x779d8c
+#define ADDR_67D370 0x67d370
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDE 0x00577b50 */
@@ -71,7 +100,7 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 	old_sel = -1;
 	last_win = -1;
 	d2_PruneBookmarkSlots();
-	win = d2_LoadForm(0, 0, (char*) 0x6a9b54);
+	win = d2_LoadForm(0, 0, (char*) ADDR_6A9B54);
 	item = win;
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 0);
@@ -85,7 +114,7 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 		0x38, &b1, &b2, &b3);
 	d2_SetForm(win, 3);
 	d2_CreateButtonRow(*(int*) &d2_CurrentWindowId, 0, clicks, 2,
-		*(int*) 0x14ad4cc, *(int*) 0x14ad4c8);
+		*(int*) ADDR_14AD4CC, *(int*) ADDR_14AD4C8);
 	d2_ResetSelectionAndInput();
 	redraw = 1;
 	y = -0x8c;
@@ -100,7 +129,7 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 			last_win = d2_CreateRadioGroup(0);
 			i = 0;
 			y = 9;
-			row = (int*) 0x779d08;
+			row = (int*) ADDR_779D08;
 			slot = last_win * 0x8c;
 			*(int*) (slot + (unsigned long)&d2_RadioGroups) = 1;
 			do {
@@ -114,25 +143,25 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 					res = (unsigned short*) gm_FindRecordById(row[0]);
 				if (ent != 0) {
 					d2_AddElementToWindow(0x60, y - 9, *ent + 0x427, *(int*) &d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, 0x6a9b48, *(unsigned short*) &ent[0x27], ent);
+					io_FormatTextBuffer(buf, ADDR_6A9B48, *(unsigned short*) &ent[0x27], ent);
 					v3 = d2_ShowTxt(0x9c, y, buf, *(int*) &d2_CurrentWindowId);
-					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].width = 0x80;
-					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].font = 0x54;
+					D2_CTRL_ARR[v3].width = 0x80;
+					D2_CTRL_ARR[v3].font = 0x54;
 				} else {
-					v3 = d2_ShowTxt(0x60, y, *(char**) 0x14ad494, *(int*) &d2_CurrentWindowId);
-					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].font = 0x53;
+					v3 = d2_ShowTxt(0x60, y, *(char**) ADDR_14AD494, *(int*) &d2_CurrentWindowId);
+					D2_CTRL_ARR[v3].font = 0x53;
 				}
 				if (res != 0 && *res != 0xfd) {
 					d2_AddElementToWindow(0x128, y - 9, *res + 0xdf, *(int*) &d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, 0x6a9b44, (int) *res * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, ADDR_6A9B44, (int) *res * 2 + 0x9a8);
 					v3 = d2_ShowTxt(0x164, y + 9, buf, *(int*) &d2_CurrentWindowId);
-					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].width = 0x80;
-					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].font = 0x54;
+					D2_CTRL_ARR[v3].width = 0x80;
+					D2_CTRL_ARR[v3].font = 0x54;
 				}
 				row += 3;
 				i++;
 				y += 0x38;
-			} while ((int) row < 0x779d8c);
+			} while ((int) row < ADDR_779D8C);
 			d2_SelectRadioGroup(last_win, old_sel);
 			redraw = 0;
 			item = old_sel;
@@ -141,8 +170,8 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 		if (io_RightButtonReleased != 0 || *(char*) &io_LastKeyScancode == 'X' || *(char*) &io_LastKeyScancode == 1)
 			d2_DialogCloseRequested = 1;
 		if (*(int*) &d2_DialogButtonAction != -1) {
-			sel = *(int*) 0x67d370;
-			if (*(int*) 0x67d370 == clicks[1] && *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1) {
+			sel = *(int*) ADDR_67D370;
+			if (*(int*) ADDR_67D370 == clicks[1] && *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1) {
 				d2_ClearBookmarkSlot((char*) (*(int*) (y + (unsigned long)&d2_RadioGroupItems) * 0xc + (unsigned long)&main_CameraBookmarks));
 				redraw = 1;
 			}

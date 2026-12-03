@@ -3590,10 +3590,7 @@ int __cdecl fcn_0058d5f0(int a)
 	return 0;
 }
 
-int __cdecl d2_RunSeance(char* a, char* b)
-{
-	return 0;
-}
+
 
 
 
@@ -3792,10 +3789,7 @@ int __cdecl fcn_005c1110(void)
 
 
 
-int __cdecl d2_ShowFestInvitation(int a, int b)
-{
-	return 0;
-}
+
 
 int __cdecl d2_ShowRenovationDialog(unsigned char* a)
 {
@@ -3812,10 +3806,7 @@ int __cdecl fcn_005c5da0(int a, int b, int c, unsigned short d, int e)
 	return 0;
 }
 
-int __cdecl d2_ConfirmUseObjekt(char* a)
-{
-	return 0;
-}
+
 
 int __cdecl fcn_005c72f0(int a)
 {

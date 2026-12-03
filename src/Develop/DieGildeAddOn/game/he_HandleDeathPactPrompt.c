@@ -29,6 +29,12 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 
+#if defined(REBREW_GOLD)
+#define DEATH_PACT_ACCEPT 0
+#else
+#define DEATH_PACT_ACCEPT 2
+#endif
+
 /* ADDRESS: GOLDDE 0x0055f2c0 */
 void __cdecl he_HandleDeathPactPrompt(char* u)
 {
@@ -77,7 +83,7 @@ void __cdecl he_HandleDeathPactPrompt(char* u)
 		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == DEATH_PACT_ACCEPT) {
 			he_AcceptDeathPactPayment(p, &((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 			d2_CloseActionPopup(u);
 			he_FreeAction(u);

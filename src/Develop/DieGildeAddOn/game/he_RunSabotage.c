@@ -50,7 +50,7 @@ void __cdecl cm_SendCopyEntityData(void *);
 void __cdecl d3_CreateSmokeEmitter(int, float *, int, float, float, float, float, float, float, float *, int, int, int);
 void __cdecl d3_SpawnRockDebrisEffect(int, float *, int, float, float, float, float, float, float, float, float, int);
 void __cdecl d3_CreateExplosionEmitter(int, float *, int, float, float, float, float, int);
-int __cdecl gm_RandomMod(unsigned short);
+unsigned short __cdecl gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #pragma pack(push, 1)
 typedef struct {
@@ -285,7 +285,8 @@ void __cdecl he_RunSabotage(void *action)
 				*(int *)(p + 0x70) = -1;
 				return;
 			}
-			goto label_561d51;
+			*(int *)(p + 0x70) = -1;
+			return;
 		}
 	case 5:
 		{
@@ -303,19 +304,21 @@ void __cdecl he_RunSabotage(void *action)
 			unsigned char color[4];
 			int n;
 
+			v10 = d3_CurrentContextIndex;
 			pos[0] = -243.0f;
 			pos[1] = -90.0f;
 			pos[2] = 190.0f;
-			*(int *)(pos + 3) = 0;
+			pos[3] = 0.0f;
 			pos[4] = -50.0f;
 			*(int *)(pos + 5) = 0;
 			pos[6] = 38.0f;
 			*(int *)(pos + 7) = 0;
 			v24 = 1.0f;
-			v10 = d3_CurrentContextIndex;
 			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
-			if (r == 0)
-				goto label_561d51;
+			if (r == 0) {
+				*(int *)(p + 0x70) = -1;
+				return;
+			}
 			if (*(unsigned char *)(p + 0xc2) == 0 && d3_CurrentContextIndex == 0) {
 				n = sb_PrepareVoice(0, g_677640);
 				if (n != 0)
@@ -326,14 +329,8 @@ void __cdecl he_RunSabotage(void *action)
 			model = (unsigned char *)*(int *)(r + 0x61);
 			if (model == 0)
 				goto label_562049;
-			if (!(*(unsigned char *)(p + 0xc2) == 0)) {
-				n = gm_RandomMod(3) & 0xffff;
-				model = (unsigned char *)d3_FindSceneObject((void *)*(int *)(r + 0x61), 0x100, 0, &names[n][0]);
-				if (model != 0)
-					d3_TransformPoint((char *)model, (char *)model + 0x4c, pos);
-				else
-					model = (unsigned char *)d3_FindSceneObject((void *)*(int *)(r + 0x61), 0x100, 0, "dummy_TUER");
-			} else {
+			if (*(unsigned char *)(p + 0xc2) == 0) {
+				query = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*)r];
 				*(unsigned char *)(msg + 4) = 0x4f;
 				*(int *)(msg + 8) = *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4);
 				*(int *)(msg + 0xc) = -1;
@@ -344,9 +341,15 @@ void __cdecl he_RunSabotage(void *action)
 				*(unsigned char *)(msg + 0x36) = 2;
 				*(int *)(msg + 0x58) = *(int *)(r + 1);
 				*(unsigned char *)(msg + 0xb0) = 0;
-				query = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*)r];
 				*(int *)(msg + 0x5c) = (gm_RandomMod(0x10) & 0xffff) - *(unsigned char *)(query + 0x247) * 3 + 0x14;
 				cm_SendCopyEntityData(msg);
+			} else {
+				n = gm_RandomMod(3) & 0xffff;
+				model = (unsigned char *)d3_FindSceneObject((void *)*(int *)(r + 0x61), 0x100, 0, &names[n][0]);
+				if (model != 0)
+					d3_TransformPoint((char *)model, (char *)model + 0x4c, pos);
+				else
+					model = (unsigned char *)d3_FindSceneObject((void *)*(int *)(r + 0x61), 0x100, 0, "dummy_TUER");
 			}
 			if (model == 0 || v10 != 0)
 				goto label_562049;
@@ -385,9 +388,9 @@ void __cdecl he_RunSabotage(void *action)
 				*(MSGCOLOR *)(p + 0x52) = *(MSGCOLOR *)&gm_GameTime;
 				gm_AddTime((void *)(p + 0x52), 0, 4, 0);
 				goto label_56211d;
-			} else {
-				goto label_56148f;
 			}
+			*(int *)(p + 0x70) = -1;
+			return;
 		}
 	case -2:
 	case -1:
@@ -398,9 +401,6 @@ void __cdecl he_RunSabotage(void *action)
 	default:
 		return;
 	}
-label_561d51:
-	*(int *)(p + 0x70) = -1;
-	return;
 label_56211d:
 	*(int *)(p + 0x70) = 6;
 	return;

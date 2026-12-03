@@ -7,7 +7,13 @@ void __cdecl d3_NormalizeVector(float*);
 void __cdecl d3_SetNodePosition(char*, int*);
 char __cdecl d3_SetObjectVisible(char*, char);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56e3d0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_6B7FAC 0x6333cc
+#define ADDR_665F3C 0x5eec94
+#define ADDR_774654 0x6f22a0
+#define ADDR_665F40 0x5eec98
+#define ADDR_662D40 0x5ebb74
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56e3d0: addresses read from its body (D18) */
 #define ADDR_6B7FAC 0x6612cc
 #define ADDR_665F3C 0x618e14
 #define ADDR_774654 0x71d770
@@ -19,6 +25,19 @@ char __cdecl d3_SetObjectVisible(char*, char);
 #define ADDR_774654 0x774654
 #define ADDR_665F40 0x665f40
 #define ADDR_662D40 0x662d40
+#endif
+#if defined(REBREW_GOLD)
+#define ADDR_662D44 0x5ebb78
+#define ADDR_662D48 0x5ebb7c
+#define ADDR_665F28 0x5eec80
+#define ADDR_665F2C 0x5eec84
+#define ADDR_665F30 0x5eec88
+#else
+#define ADDR_662D44 0x662d44
+#define ADDR_662D48 0x662d48
+#define ADDR_665F28 0x665f28
+#define ADDR_665F2C 0x665f2c
+#define ADDR_665F30 0x665f30
 #endif
 /* ADDRESS: GOLDTL 0x00588710 */
 /* ADDRESS: GOLDDE 0x0056e3d0 */
@@ -54,13 +73,13 @@ void __cdecl d2_SwitchKanoneMode(int obj, int state, int res, int selectedIndex,
 			vec[1] = *(float*) (state + 4) - vec[1];
 			vec[2] = *(float*) (state + 8) - vec[2];
 			d3_SetNodePosition((char*) *(int*) (state + 0x98), (int*) vec);
-			t0 = *(float*) ADDR_662D40; t1 = *(float*) 0x662d44; pos[2] = *(float*) 0x662d48;
+			t0 = *(float*) ADDR_662D40; t1 = *(float*) ADDR_662D44; pos[2] = *(float*) ADDR_662D48;
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
 			pos[0] = factor * t0; t1 *= factor; pos[2] *= factor;
-			pos[0] = *(float*) 0x665f28 + pos[0];
-			pos[1] = *(float*) 0x665f2c + t1;
-			pos[2] = *(float*) 0x665f30 + pos[2];
+			pos[0] = *(float*) ADDR_665F28 + pos[0];
+			pos[1] = *(float*) ADDR_665F2C + t1;
+			pos[2] = *(float*) ADDR_665F30 + pos[2];
 			d3_SetNodePosition((char*) *(int*) (state + 0x9c), (int*) pos);
 		}
 	}
@@ -90,13 +109,13 @@ void __cdecl d2_SwitchKanoneMode(int obj, int state, int res, int selectedIndex,
 			vec[1] = *(float*) (state + 4) - vec[1];
 			vec[2] = *(float*) (state + 8) - vec[2];
 			d3_SetNodePosition((char*) *(int*) (state + 0x98), (int*) vec);
-			t0 = *(float*) ADDR_662D40; t1 = *(float*) 0x662d44; pos[2] = *(float*) 0x662d48;
+			t0 = *(float*) ADDR_662D40; t1 = *(float*) ADDR_662D44; pos[2] = *(float*) ADDR_662D48;
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
 			pos[0] = factor * t0; t1 *= factor; pos[2] *= factor;
-			pos[0] = *(float*) 0x665f28 + pos[0];
-			pos[1] = *(float*) 0x665f2c + t1;
-			pos[2] = *(float*) 0x665f30 + pos[2];
+			pos[0] = *(float*) ADDR_665F28 + pos[0];
+			pos[1] = *(float*) ADDR_665F2C + t1;
+			pos[2] = *(float*) ADDR_665F30 + pos[2];
 			d3_SetNodePosition((char*) *(int*) (state + 0x9c), (int*) pos);
 		}
 	}

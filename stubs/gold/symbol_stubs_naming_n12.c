@@ -75,10 +75,7 @@ void __cdecl d2_ResetUiInputAndBounds(void)
 {
 }
 
-int __cdecl d2_RunChooseCityDialog(int a, int b)
-{
-	return 0;
-}
+
 
 void __cdecl d2_RunGraveyardPickerDialog(int a, int b, int c, int d, void* e)
 {

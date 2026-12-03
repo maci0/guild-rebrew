@@ -38,7 +38,7 @@ typedef struct { char pad[0x48]; int x48; int x4c; } S58;
 
 /* ADDRESS: GOLDTL 0x0058e220 */
 /* ADDRESS: GOLDDE 0x00573ee0 */
-int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
+char* __cdecl d2_RunSeance(char* a1, char* scriptSubjectArg)
 {
 	int h;
 	unsigned int wait[9];
@@ -62,7 +62,7 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 	d2_SetForm(w, 0);
 	h = evt_LoadGfxScript(g_6a97d4);
 	if (h != 0) {
-		subjectFields = &scriptSubject->x48;
+		subjectFields = &((S58*) scriptSubjectArg)->x48;
 		p = gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, gm_EntitySlotTable[gm_LocalPlayerSlot].b164);
 		if (p == 0)
 			gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, 0);
@@ -114,5 +114,5 @@ int __cdecl d2_RunSeance(int a1, S58* scriptSubject)
 		} while (main_RunFrameLoop(d2_RunSeance, 0x743c7) != 0);
 	}
 	d2_DestroyForm(w);
-	return h;
+	return (char*) h;
 }

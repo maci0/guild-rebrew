@@ -18,14 +18,17 @@ void __cdecl d2_SetFormVisibility(int, int);
 
 /* ADDRESS: GOLDTL 0x0058d020 */
 /* ADDRESS: GOLDDE 0x00572ce0 */
-void __cdecl d2_OpenRentAGraveDialog(char* a0)
+void __cdecl d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 {
+	char* a0;
 	int sel;
 	int selected;
 	int ids[4];
 	int dlg;
 	int task;
 	int i;
+
+	a0 = (char*) a0Arg;
 
 	sel = 0;
 	dlg = d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave");

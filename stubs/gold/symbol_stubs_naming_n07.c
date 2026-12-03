@@ -54,10 +54,7 @@ int __cdecl d2_UpdateActiveItemSlots(void)
 	return 0;
 }
 
-int __cdecl d2_UpdateRentGraveOptions(char* a1, int a2, int a3, int* a4, int* a5)
-{
-	return 0;
-}
+
 
 
 
@@ -85,9 +82,7 @@ int __cdecl gm_SumContainerCredits(int a)
 	return 0;
 }
 
-void __cdecl gm_TickStampedItems(void)
-{
-}
+
 
 
 

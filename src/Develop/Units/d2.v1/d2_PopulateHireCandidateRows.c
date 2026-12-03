@@ -13,6 +13,20 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer(void*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+typedef struct D2_CONTROL_TL {
+	char pad00[0x14];
+	short width;
+	char pad16[0x4c - 0x16];
+	int value_05c;
+	char pad50[0x5c - 0x50];
+	int value_06c;
+	char pad60[0x1c0 - 0x60];
+	int flags_1d0;
+	char pad1c4[0x2ec - 0x1c4];
+} D2_CONTROL_TL;
+#define d2_Controls g_00f8f080
+#endif
 extern int d2_CurrentWindowId;
 /* Fill and draw the eight trade-goods rows of the market window: compact the
    non-empty entries from the supplier record, build one icon plus five price

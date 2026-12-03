@@ -8,6 +8,12 @@ void* __cdecl gm_FindRecordById(int);
 int __cdecl cm_SendCopyEntityData(char*);
 char* __cdecl gm_LookupEntityRecordById(int);
 
+#if defined(REBREW_GOLD)
+#define TRADE_OWNER_TABLE 0x770b80
+#else
+#define TRADE_OWNER_TABLE 0x7f4ca0
+#endif
+
 /* ADDRESS: GOLDTL 0x00572e40 */
 /* ADDRESS: GOLDDE 0x00558dc0 */
 void __cdecl he_StartHandelsrouteTrade(char* c)
@@ -37,7 +43,7 @@ void __cdecl he_StartHandelsrouteTrade(char* c)
 	gm_AddTime(p52, 0, 1, 0);
 	memset(buf, 0, 0xf8);
 	buf[4] = 0xf;
-	*(int*) (buf + 8) = *(int*) ((char*) 0x7f4ca0 + *(unsigned short*) (c + 8) * 0x21c + 4);
+	*(int*) (buf + 8) = *(int*) ((char*) TRADE_OWNER_TABLE + *(unsigned short*) (c + 8) * 0x21c + 4);
 	memcpy(buf + 0x28, p44, 0xe);
 
 	*(int*) (buf + 0xc) = -1;

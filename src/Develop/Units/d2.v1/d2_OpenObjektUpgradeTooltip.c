@@ -4,9 +4,25 @@
 extern char* lpObjektePROT;
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#if defined(REBREW_GOLD)
+typedef struct D2_WIN {
+	char pad00[4];
+	short left;
+	short top;
+	short width;
+	short height;
+	char pad0c[0x26c - 0x0c];
+	int slot;
+	char pad270[0x3c4 - 0x270];
+} D2_WIN;
+extern short g_1040494;
+#define D2_FORM_STRIDE 684
+#else
+extern int g_1040494;
+#define D2_FORM_STRIDE 700
+#endif
 extern D2_FORM_RECORD d2_Forms[];
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_1040494;
 extern int d2_CurrentWindowId;
 extern int gm_DifficultyLevel;
 extern char* d2_VisitedBuilding;
@@ -40,7 +56,7 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int id)
 	}
 	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Upgrades");
 	d2_CenterDialogWindows(dlg);
-	p = &((D2_WIN*)d2_Windows)[*(int*) (((char*)d2_Forms) + dlg * 700 + 4)];
+	p = &((D2_WIN*)d2_Windows)[*(int*) (((char*)d2_Forms) + dlg * D2_FORM_STRIDE + 4)];
 	if (p->left + p->width > g_1040494 - 16) {
 		d2_PositionControl(g_1040494 - p->width - 16, p->top, p->slot);
 	}

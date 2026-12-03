@@ -265,9 +265,7 @@ void __cdecl d2_LoadBmpToSurface(const char* name, void* t)
 {
 }
 
-void __cdecl d2_OpenRentAGraveDialog(unsigned char* a1)
-{
-}
+
 
 int __cdecl d2_ReleaseSurface(void* o)
 {

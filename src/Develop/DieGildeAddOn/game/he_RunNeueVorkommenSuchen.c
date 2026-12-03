@@ -9,6 +9,12 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 
+#if defined(REBREW_GOLD)
+#define NEW_RESOURCE_DISMISS 0
+#else
+#define NEW_RESOURCE_DISMISS 2
+#endif
+
 /* ADDRESS: GOLDDE 0x00558d20 */
 void __cdecl he_RunNeueVorkommenSuchen(char* e)
 {
@@ -23,7 +29,7 @@ void __cdecl he_RunNeueVorkommenSuchen(char* e)
 		*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 		return;
 	case 1:
-		if (g_100f884 != *(int*) (*(char**) (e + 0x74) + 8) || d2_DialogButtonAction == -1 || d2_DialogButtonAction != 2) {
+		if (g_100f884 != *(int*) (*(char**) (e + 0x74) + 8) || d2_DialogButtonAction == -1 || d2_DialogButtonAction != NEW_RESOURCE_DISMISS) {
 			return;
 		}
 		/* fall through */

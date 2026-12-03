@@ -6,13 +6,42 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int);
 int __cdecl d2_ShowObjectTooltip(int);
 int __cdecl d2_CreateGebaeudeTooltip(int);
 int __cdecl d2_ShowContactTooltip(int);
+#if defined(REBREW_GOLD)
+extern char * sv_HoveredObjekt;
+extern unsigned char * lpGebaeudeINST;
+extern unsigned short * lpObjekteINST;
+extern char * lpObjektePROT;
+int __cdecl d2_CreatePersonTooltip(int*);
+#define D2_SHOW_PERSON_TOOLTIP d2_CreatePersonTooltip
+#define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**) ((char*) g_00f8f080 + (idx) * 0x2ec + 0x2e8))
+#define D2_FORM_STRIDE 684
+#else
 int __cdecl d2_ShowPersonTooltip(int*);
+#define D2_SHOW_PERSON_TOOLTIP d2_ShowPersonTooltip
+#define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**)&((D2_CONTROL_TL*)d2_Controls)[(idx)].associated_object)
+#define D2_FORM_STRIDE 700
+#endif
 void __cdecl d2_BringFormToFront(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x576320: addresses read from its body (D18) */
 #define ADDR_774A24 0x653b94
+#elif defined(REBREW_GOLD)
+#define ADDR_774A24 0x6f266c
 #else
 #define ADDR_774A24 0x774a24
+#endif
+#if defined(REBREW_GOLD)
+#define ADDR_774A28 0x6f2670
+#define ADDR_6A99EC 0x62a8d0
+#define ADDR_6A99F0 0x62a8d4
+#define ADDR_7F4CA0 0x770b80
+#define ADDR_85A09F 0x7d5f7f
+#else
+#define ADDR_774A28 0x774a28
+#define ADDR_6A99EC 0x6a99ec
+#define ADDR_6A99F0 0x6a99f0
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_85A09F 0x85a09f
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDE 0x00576320 */
@@ -31,12 +60,12 @@ void __cdecl d2_UpdateSceneTooltip(void)
 	p = 0;
 	v3 = g_100f888;
 	tooltipWindow = g_6a99e8;
-	if ((v3 == -1 && *(int*) 0x6a99ec != -1)
+	if ((v3 == -1 && *(int*) ADDR_6A99EC != -1)
 		|| (*(int*) ADDR_774A24 != 0 && g_14ce8e8 == 0 && tooltipWindow != -1)) {
 		d2_DestroyForm(g_6a99e8);
 		g_6a99e8 = -1;
-		*(int*) 0x6a99f0 = -1;
-		*(int*) 0x6a99ec = -1;
+		*(int*) ADDR_6A99F0 = -1;
+		*(int*) ADDR_6A99EC = -1;
 		*(int*) ADDR_774A24 = 0;
 		g_6772c4 = 1;
 		io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
@@ -57,13 +86,12 @@ void __cdecl d2_UpdateSceneTooltip(void)
 			}
 		}
 		*(int*) ADDR_774A24 = *(int*) &d2_HoveredSceneObject;
-		*(int*) 0x6a99ec = -1;
+		*(int*) ADDR_6A99EC = -1;
 	}
-	if (v3 != -1 && v3 != *(int*) 0x6a99ec) {
-		q = *(unsigned short**)&((D2_CONTROL_TL*)d2_Controls)[d2_CurrentElementId]
-			.associated_object;
+	if (v3 != -1 && v3 != *(int*) ADDR_6A99EC) {
+		q = D2_CTRL_ASSOC_OBJ(d2_CurrentElementId);
 		if (q != 0) {
-			if ((unsigned int) q >= 0x7f4ca0 && (unsigned int) q <= 0x85a09f) {
+			if ((unsigned int) q >= ADDR_7F4CA0 && (unsigned int) q <= ADDR_85A09F) {
 				p = q;
 				if (*q == 0xffff) {
 					p = 0;
@@ -110,7 +138,7 @@ void __cdecl d2_UpdateSceneTooltip(void)
 			d2_DestroyForm(tooltipWindow);
 			tooltipWindow = -1;
 			g_6a99e8 = -1;
-			*(int*) 0x6a99f0 = -1;
+			*(int*) ADDR_6A99F0 = -1;
 			v3 = g_100f888;
 		}
 		if (v4 != 0) {
@@ -135,17 +163,17 @@ void __cdecl d2_UpdateSceneTooltip(void)
 			g_6a99e8 = tooltipWindow;
 		}
 		else if (p != 0) {
-			tooltipWindow = d2_ShowPersonTooltip((int*) p);
+			tooltipWindow = D2_SHOW_PERSON_TOOLTIP((int*) p);
 			v3 = g_100f888;
 			g_6a99e8 = tooltipWindow;
 		}
 		if (tooltipWindow == -1) {
-			*(int*) 0x6a99ec = -1;
+			*(int*) ADDR_6A99EC = -1;
 			*(int*) ADDR_774A24 = 0;
 		}
 		else {
-			*(int*) 0x6a99ec = v3;
-			*(int*) 0x6a99f0 = *(int*) (tooltipWindow * 700 + (unsigned long)&d2_FormPageWindows);
+			*(int*) ADDR_6A99EC = v3;
+			*(int*) ADDR_6A99F0 = *(int*) (tooltipWindow * D2_FORM_STRIDE + (unsigned long)&d2_FormPageWindows);
 			if (g_14ce8e8 != 0) {
 				g_6772c4 = 0;
 			}
@@ -153,13 +181,13 @@ void __cdecl d2_UpdateSceneTooltip(void)
 	}
 	if (tooltipWindow != -1) {
 		d2_SuppressOverlay = 1;
-		*(int*) 0x774a28 = 1;
+		*(int*) ADDR_774A28 = 1;
 		d2_BringFormToFront(tooltipWindow);
 		return;
 	}
-	if (*(int*) 0x774a28 == 0) {
+	if (*(int*) ADDR_774A28 == 0) {
 		return;
 	}
 	d2_SuppressOverlay = 0;
-	*(int*) 0x774a28 = 0;
+	*(int*) ADDR_774A28 = 0;
 }

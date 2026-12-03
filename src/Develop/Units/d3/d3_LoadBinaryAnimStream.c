@@ -15,6 +15,28 @@ void __cdecl ReportClientMessage(const char*);
 void __cdecl CloseVfsStream(void*);
 
 
+#if defined(REBREW_GOLDDE)
+#define ANIM_STR_RB     ((char*) 0x620094)
+#define ANIM_STR_ALLOC1 ((char*) 0x626320)
+#define ANIM_STR_ALLOC2 ((char*) 0x6262e4)
+#define ANIM_STR_MSG1   ((char*) 0x6262a4)
+#define ANIM_STR_ALLOC3 ((char*) 0x626260)
+#define ANIM_STR_MSG2   ((char*) 0x626220)
+#define ANIM_STR_MSG3   ((char*) 0x6261e4)
+#define ANIM_STR_MSG4   ((char*) 0x6261a0)
+#define ANIM_STR_ALLOC4 ((char*) 0x626158)
+#else
+#define ANIM_STR_RB     ((char*) 0x6750e8)
+#define ANIM_STR_ALLOC1 ((char*) 0x67ba68)
+#define ANIM_STR_ALLOC2 ((char*) 0x67ba2c)
+#define ANIM_STR_MSG1   ((char*) 0x67b9ec)
+#define ANIM_STR_ALLOC3 ((char*) 0x67b9a8)
+#define ANIM_STR_MSG2   ((char*) 0x67b968)
+#define ANIM_STR_MSG3   ((char*) 0x67b92c)
+#define ANIM_STR_MSG4   ((char*) 0x67b8e8)
+#define ANIM_STR_ALLOC4 ((char*) 0x67b8a0)
+#endif
+
 /* Chunked binary animation-stream loader.  The returned record is 0x16c
  * bytes; its frame table is v12 entries of 0xc0 bytes. */
 /* ADDRESS: GOLDTL 0x0044e1e0 */
@@ -64,7 +86,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 	v14 = 0;
 	v13 = 1;
 	animation = 0;
-	stream = (char*) vfs_Tfopen(path, (char*) 0x6750e8, vfs_RootDir);
+	stream = (char*) vfs_Tfopen(path, ANIM_STR_RB, vfs_RootDir);
 	v31 = (int) stream;
 	if (stream != 0) {
 		vfs_ReadData(v10, 4, 1, stream);
@@ -81,7 +103,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 			if (v3 == 0x23) {
 				fcn_004011f0(stream, &frameCount);
 				if (frameCount > 0) {
-					animation = (char*) m_alloc(0x16c, (char*) 0x67ba68);
+					animation = (char*) m_alloc(0x16c, ANIM_STR_ALLOC1);
 					strncpy(animation, name, 0x3f);
 					*(int*) (animation + 0x148) = frameCount;
 					*(int*) (animation + 0x150) = 0;
@@ -89,7 +111,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					*(int*) (animation + 0x154) = frameCount - 1;
 					*(char*) (animation + 0x169) = a2;
 					*(int*) (animation + 0x15c) = (int) m_alloc(frameCount * 0xc0,
-						(char*) 0x67ba2c);
+						ANIM_STR_ALLOC2);
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
@@ -158,7 +180,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 							if (*(int*) (animation + 0x140) != 0) {
 								if (v17 == -1
 									&& *(int*) (animation + 0x140) != v22) {
-									ReportClientMessage((char*) 0x67b9ec);
+									ReportClientMessage(ANIM_STR_MSG1);
 								}
 							}
 							else if (v17 >= 0) {
@@ -174,13 +196,13 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						if (animation != 0 && v29 == 0) {
 							if (v17 > 0) {
 								v4 = (int) m_alloc(v17 * 0xc,
-									(char*) 0x67b9a8);
+									ANIM_STR_ALLOC3);
 								*(int*) (v11 * 0xc0 + 0xbc
 									+ *(int*) (animation + 0x15c)) = v4;
 							}
 							else {
 								v4 = (int) m_alloc(v22 * 0xc,
-									(char*) 0x67b9a8);
+									ANIM_STR_ALLOC3);
 								*(int*) (v11 * 0xc0 + 0xbc
 									+ *(int*) (animation + 0x15c)) = v4;
 							}
@@ -215,7 +237,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						v29 += v22;
 						v3 = vfs_ReadStreamToken(stream);
 						if (v3 != 0x28) {
-							ReportClientMessage((char*) 0x67b968);
+							ReportClientMessage(ANIM_STR_MSG2);
 						}
 						else {
 							v3 = vfs_ReadStreamToken(stream);
@@ -236,7 +258,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 							v3 = vfs_ReadStreamToken(stream);
 						}
 						if (v3 != 0x28) {
-							ReportClientMessage((char*) 0x67b92c);
+							ReportClientMessage(ANIM_STR_MSG3);
 						}
 						else {
 							v3 = vfs_ReadStreamToken(stream);
@@ -285,7 +307,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 != 0x2f) {
-				ReportClientMessage((char*) 0x67b8e8);
+				ReportClientMessage(ANIM_STR_MSG4);
 			}
 			if (animation != 0) {
 				if (v17 >= 0) {
@@ -437,7 +459,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						= v23[2] * 0.00392156886f;
 					v4 = v11 * 0xc0 + 4 + *(int*) (animation + 0x15c);
 					*(int*) v4 = *(int*) v4 * 3;
-					v4 = (int) m_alloc(v22 * 3, (char*) 0x67b8a0);
+					v4 = (int) m_alloc(v22 * 3, ANIM_STR_ALLOC4);
 					v30 = 0;
 					*(int*) (v11 * 0xc0 + 0xb4 + *(int*) (animation + 0x15c)) = v4;
 					if (v22 > 0) {

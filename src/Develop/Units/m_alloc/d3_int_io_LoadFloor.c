@@ -51,6 +51,19 @@ typedef struct FLOOR_DESC {
 	char strings[8][0x40];
 } FLOOR_DESC;
 
+typedef struct FLOOR_VEC3 {
+	int x;
+	int y;
+	int z;
+} FLOOR_VEC3;
+
+typedef struct FLOOR_OBJ {
+	char pad[0x50];
+	int x;
+	int y;
+	int z;
+} FLOOR_OBJ;
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl ReportClientMessage(char*);
 char* __cdecl vfs_ReadCString(char*, char*);
@@ -62,62 +75,55 @@ int __cdecl vfs_ReadVec3(char*, void*);
 int __cdecl bio_rd_array_quick(char*, int, int*);
 void* __cdecl m_alloc(int, char*);
 void __cdecl m_FreeTracked(void*);
-int __cdecl d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned int, unsigned int);
+int __cdecl d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
 int __cdecl d3_LoadTextureSurfaceTl(int);
 char* __cdecl d3_LoadFloorPatch(char*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x43f5b0: addresses read from its body (D18) */
-#define ADDR_67AC08 0x6256c0
-#else
-#define ADDR_67AC08 0x67ac08
-#endif
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDE 0x0043f5b0 */
 int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 {
 	FLOOR_DESC desc;
-	char recName[0x40];
 	char skip[0x100];
 	char flag;
 	int i;
 	int saved;
 	int last;
-	int tri[3];
+	FLOOR_VEC3 tri;
 	int handle;
-	int mask;
 
-	char* obj;
+	FLOOR_OBJ* obj;
 	char kind;
 
-	char b1;
-	char b2;
+	unsigned char b1;
+	unsigned char b2;
 	FLOOR_COLOR_BITS bits;
-	void* fill_dst;
-	int fill_size;
-
 
 	last = 0;
-	mask = 0;
 	obj = 0;
 	if (version >= 0x3a6c0009) {
-		fill_dst = &desc;
-		fill_size = sizeof(desc);
-		__asm {
-			mov edi, fill_dst
-			mov ebx, fill_size
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L447e30fill
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L447e30fill:
-			add ecx, ebx
-			rep stosb
+		{
+			void* fill_dst;
+			int fill_size;
+			fill_dst = &desc;
+			fill_size = sizeof(desc);
+			__asm {
+				mov edi, fill_dst
+				mov ebx, fill_size
+				xor eax, eax
+				lea ecx, [edi+edi*2]
+				and ecx, 3
+				sub ebx, ecx
+				jle short L447e30fill
+				rep stosb
+				mov ecx, ebx
+				and ebx, 3
+				shr ecx, 2
+				rep stosd
+			L447e30fill:
+				add ecx, ebx
+				rep stosb
+			}
 		}
 		vfs_ReadCString(stream, desc.name);
 		if (desc.name[0] != 0 && version >= 0x3a6c00ad) {
@@ -135,19 +141,21 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 					if (version >= 0x3a6c00ad) {
 						bio_rd_array_quick(stream, desc.listA, &desc.listD);
 					}
-					desc.recs = (FLOOR_WATER_REC*) m_alloc(desc.count * 0x158, (char*) ADDR_67AC08);
+					desc.recs = (FLOOR_WATER_REC*) m_alloc(desc.count * 0x158, "d3_int_io:FloorWaterRegions");
 					saved = 0;
 
 					while (saved < desc.count) {
+						char recName[0x40];
 						last = 0;
 
 						vfs_ReadCString(stream, recName);
 						vfs_ReadByte(stream, &kind);
-						vfs_ReadByte(stream, &b1);
-						vfs_ReadByte(stream, &b2);
+						vfs_ReadByte(stream, (char*) &b1);
+						vfs_ReadByte(stream, (char*) &b2);
 						if (recName[0] != 0) {
-							mask = ((b1 & 0x0f) << 2) | (b2 & 1);
-							memset(&bits, 0, sizeof(bits)); bits.a = 0x7f; last = d3_LoadOrReuseTexture(recName, bits, mask, 0);
+							memset(&bits, 0, sizeof(bits));
+							bits.a = 0x7f;
+							last = d3_LoadOrReuseTexture(recName, bits, (unsigned char) (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
 							if (last != 0) {
 								d3_LoadTextureSurfaceTl(last);
 							}
@@ -200,12 +208,13 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 			}
 		}
 		if (version >= 0x3a6c00b0) {
-			i = 8;
+			for (i = 0; i < 8; i++) {
+				vfs_ReadCString(stream, desc.strings[i]);
+			}
 		} else {
-			i = 6;
-		}
-		for (saved = 0; saved < i; saved++) {
-			vfs_ReadCString(stream, desc.strings[saved]);
+			for (i = 0; i < 6; i++) {
+				vfs_ReadCString(stream, desc.strings[i]);
+			}
 		}
 		vfs_ReadDword(stream, &desc.scale);
 		vfs_ReadDword(stream, &desc.height);
@@ -214,13 +223,13 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 				vfs_ReadCString(stream, skip);
 			}
 		}
-		obj = d3_LoadFloorPatch((char*) &desc);
+		obj = (FLOOR_OBJ*) d3_LoadFloorPatch((char*) &desc);
 		if (version >= 0x3a6c000e) {
-			vfs_ReadVec3(stream, tri);
+			vfs_ReadVec3(stream, &tri);
 			if (obj != 0) {
-				*(int*) (obj + 0x50) = tri[0];
-				*(int*) (obj + 0x54) = tri[1];
-				*(int*) (obj + 0x58) = tri[2];
+				obj->x = tri.x;
+				obj->y = tri.y;
+				obj->z = tri.z;
 			}
 		}
 		if (desc.recs != 0) {
@@ -242,9 +251,10 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 		if (desc.listC != 0) {
 			m_FreeTracked((void*) desc.listC);
 			desc.listC = 0;
+			return (int) obj;
 		}
 	} else {
-		ReportClientMessage((char*) 0x67abe0);
+		ReportClientMessage("Incompatible Floor-Versions... Sorry!");
 	}
 	return (int) obj;
 }

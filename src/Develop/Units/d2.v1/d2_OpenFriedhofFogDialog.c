@@ -29,7 +29,11 @@ void __cdecl d3_EndCameraAndUiMode(void);
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
 #pragma optimize("y", off)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5738a0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_6A9780 0x62a664
+#define ADDR_6A9768 0x62a64c
+#define ADDR_6811B0 0x602548
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5738a0: addresses read from its body (D18) */
 #define ADDR_6A9780 0x653924
 #define ADDR_6A9768 0x65390c
 #define ADDR_6811B0 0x62b800
@@ -37,6 +41,29 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #define ADDR_6A9780 0x6a9780
 #define ADDR_6A9768 0x6a9768
 #define ADDR_6811B0 0x6811b0
+#endif
+#if defined(REBREW_GOLD)
+#define FOG_14B55F8 0x144a498
+#define FOG_14B561C 0x144a4bc
+#define FOG_14B5620 0x144a4c0
+#define FOG_14B5624 0x144a4c4
+#define FOG_14B5628 0x144a4c8
+#define FOG_14B562C 0x144a4cc
+#define FOG_14B5630 0x144a4d0
+#define FOG_14B5634 0x144a4d4
+#define FOG_14B5638 0x144a4d8
+#define FOG_58DBE0 0x585640
+#else
+#define FOG_14B55F8 0x14b55f8
+#define FOG_14B561C 0x14b561c
+#define FOG_14B5620 0x14b5620
+#define FOG_14B5624 0x14b5624
+#define FOG_14B5628 0x14b5628
+#define FOG_14B562C 0x14b562c
+#define FOG_14B5630 0x14b5630
+#define FOG_14B5634 0x14b5634
+#define FOG_14B5638 0x14b5638
+#define FOG_58DBE0 0x58dbe0
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDE 0x005738a0 */
@@ -92,7 +119,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	query[3] = 1;
 	query[4] = 6;
 	query[0x13] = 0x727;
-	rec = d2_RunCityScrollMapDialog(1, query, *(int*) 0x14b55f8, 0, 0);
+	rec = d2_RunCityScrollMapDialog(1, query, *(int*) FOG_14B55F8, 0, 0);
 	if (!rec) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -108,16 +135,16 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	                  *(int*) &d2_CurrentWindowId);
 	d2_CreateGuiWindow(firstControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(firstControl, 0x82);
-	d2_SetValueGaugeLabel(firstControl, *(int*) 0x14b561c);
-	d2_SetValueGaugeStepLabels(firstControl, 3, *(int*) 0x14b5620, *(int*) 0x14b5624,
-	             *(int*) 0x14b5628);
+	d2_SetValueGaugeLabel(firstControl, *(int*) FOG_14B561C);
+	d2_SetValueGaugeStepLabels(firstControl, 3, *(int*) FOG_14B5620, *(int*) FOG_14B5624,
+	             *(int*) FOG_14B5628);
 	secondControl = d2_AddWindowValueGauge(100, 0xbe, 200, 0, 2, 0x7b, 0x82,
 	                  *(int*) &d2_CurrentWindowId);
 	d2_CreateGuiWindow(secondControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(secondControl, 0x82);
-	d2_SetValueGaugeLabel(secondControl, *(int*) 0x14b562c);
-	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) 0x14b5630, *(int*) 0x14b5634,
-	             *(int*) 0x14b5638);
+	d2_SetValueGaugeLabel(secondControl, *(int*) FOG_14B562C);
+	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) FOG_14B5630, *(int*) FOG_14B5634,
+	             *(int*) FOG_14B5638);
 	d2_SetForm(dialogId, 2);
 	v30 = io_AppendText((char*) (0x40be));
 	v27 = d2_GetWindowListItem(dialogId, 2, v30);
@@ -155,7 +182,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 				goto label_58df76;
 			}
 		}
-	} while (main_RunFrameLoop(0x58dbe0, 0x677c7));
+	} while (main_RunFrameLoop(FOG_58DBE0, 0x677c7));
 	d2_DestroyForm(dialogId);
 	d3_EndCameraAndUiMode();
 }

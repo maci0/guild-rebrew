@@ -37,6 +37,12 @@ long __cdecl atoi(char*);
 #define IO_APPEND_ADDRESS(tl, de) (tl)
 #endif
 
+#if defined(REBREW_GOLD)
+#define IO_APPEND_ENTITY_BASE 0x7e3f94
+#else
+#define IO_APPEND_ENTITY_BASE IO_APPEND_ADDRESS(0x8680b4, 0x810154)
+#endif
+
 /* ADDRESS: GOLDTL 0x00519190 */
 int __cdecl io_AppendText(char* format_selector, ...)
 {
@@ -288,7 +294,7 @@ fmt:
 	case 'w':
 		v28 = *(int*)ap;
 		ap += 4;
-		v08 = *(short*)(v28 * 189 * 4 + IO_APPEND_ADDRESS(0x8680b4, 0x810154));
+		v08 = *(short*)(v28 * 189 * 4 + IO_APPEND_ENTITY_BASE);
 		v18 = io_SelectDelimitedString((char*)*(int*)(v08 * 8 + IO_APPEND_ADDRESS(0x14a79c0, 0x144c920)), 1, 8);
 		strcpy(S.work, (char*)v18);
 		v08 = (int)strlen(S.text) - text_index + 1;
