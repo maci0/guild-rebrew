@@ -93,10 +93,7 @@ void __cdecl d2_RunGelageDialog(char* a)
 
 
 
-int __cdecl d2_RunOfficeDismissalDialog(unsigned short* a)
-{
-	return 0;
-}
+
 
 void __cdecl d2_RunStadtwacheDispatchDialog(void)
 {

@@ -14,13 +14,19 @@ extern char g_6b89bd;
 #define SET_MODE(f) \
 	(*(int (__stdcall **)(int, int, int, int, int, int, int)) \
 	    (*(int*) g_6b5ddc + 0x28))( \
-	    (int) g_6b5ddc, *(int*) 0x14ce744, *(int*) 0x14ce72c, \
+	    (int) g_6b5ddc, *(int*) SHADOW_MODE_WIDTH, *(int*) SHADOW_MODE_HEIGHT, \
 	    g_14ce86c, 1, 3, (f))
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44bf10: addresses read from its body (D18) */
 #define ADDR_10405F8 0xfe5a38
+#define SHADOW_FORMAT_FLAG 0xfe5a41
+#define SHADOW_MODE_WIDTH 0x1473644
+#define SHADOW_MODE_HEIGHT 0x147362c
 #else
 #define ADDR_10405F8 0x10405f8
+#define SHADOW_FORMAT_FLAG 0x1040601
+#define SHADOW_MODE_WIDTH 0x14ce744
+#define SHADOW_MODE_HEIGHT 0x14ce72c
 #endif
 /* ADDRESS: GOLDTL 0x00456750 */
 /* ADDRESS: GOLDDE 0x0044bf10 */
@@ -41,7 +47,7 @@ void __cdecl d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int max
 	}
 	g_6b89b0 = shadowDepth;
 	g_1040600 = 1;
-	*(char*) 0x1040601 = formatFlag;
+	*(char*) SHADOW_FORMAT_FLAG = formatFlag;
 	*(char*) ADDR_10405F8 = 1;
 	d3s_AllocCache(unused2, unused3);
 	r = 0;

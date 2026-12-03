@@ -21,10 +21,20 @@ void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #define UPGRADE_99EC10 0x91aaf0
 #define UPGRADE_14A5530 0x143a3d0
 #define UPGRADE_14A552C 0x143a3cc
+#define UPGRADE_TYPE_NAMES 0x143c860
+#define UPGRADE_BUILDING_NAMES 0x14a6558
+#elif defined(REBREW_GOLDDE)
+#define UPGRADE_99EC10 0x946cb0
+#define UPGRADE_14A5530 0x144a490
+#define UPGRADE_14A552C 0x144a48c
+#define UPGRADE_TYPE_NAMES 0x144c920
+#define UPGRADE_BUILDING_NAMES 0x144b4b8
 #else
 #define UPGRADE_99EC10 0x99ec10
 #define UPGRADE_14A5530 0x14a5530
 #define UPGRADE_14A552C 0x14a552c
+#define UPGRADE_TYPE_NAMES 0x14a79c0
+#define UPGRADE_BUILDING_NAMES 0x14a6558
 #endif
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDE 0x0051b0d0 */
@@ -73,16 +83,16 @@ found:
 	if (*hit == 0xfd) {
 		if ((int) sv_SelectedBuilding != 0) {
 			sprintf(value, (char*) ADDR_68B3F8,
-				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + 0x14a79c0),
+				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + UPGRADE_TYPE_NAMES),
 				*(char**) UPGRADE_14A5530);
 		} else {
 			sprintf(value, (char*) ADDR_68B3F8,
-				*(char**) ((int) *(unsigned char*) ownerRec * 0x38 + 0x14a6558),
+				*(char**) ((int) *(unsigned char*) ownerRec * 0x38 + UPGRADE_BUILDING_NAMES),
 				*(char**) UPGRADE_14A5530);
 		}
 	} else {
 		sprintf(value, (char*) ADDR_68B3F8,
-			*(char**) ((int) *hit * 8 + 0x14a79c0), *(char**) UPGRADE_14A552C);
+			*(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), *(char**) UPGRADE_14A552C);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
 		d2_DrawWordWrappedText((rc[2] - rc[0]) / 2 + rc[0] - 0x50, rc[1], 0xa0, 0x60,

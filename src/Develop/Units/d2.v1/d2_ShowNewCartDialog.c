@@ -135,6 +135,8 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
     } while (main_RunFrameLoop((void *)
 #if defined(REBREW_GOLD)
         0x5ae390
+#elif defined(REBREW_GOLDDE)
+        0x59c180
 #else
         0x5b9980
 #endif

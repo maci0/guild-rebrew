@@ -1298,19 +1298,19 @@ void* __cdecl m_pool_next(int* it)
 				it[2] = ((struct M_POOL_BLOCK*) it[0])->count;
 			}
 			slot = (char*) it[0] + 0x10 + idx * stride;
-			if (it[2] > 0) {
-				while (*(int*) slot == 0) {
-					idx++;
-					slot += stride;
+			while (it[2] > 0) {
+				if (*(int*) slot != 0) {
+					if (--it[2] <= 0) {
+						it[0] = (int) ((struct M_POOL_BLOCK*) it[0])->next;
+						it[1] = 0;
+						it[2] = 0;
+					} else {
+						it[1] = idx + 1;
+					}
+					return slot + 4;
 				}
-				if (--it[2] <= 0) {
-					it[1] = 0;
-					it[0] = (int) ((struct M_POOL_BLOCK*) it[0])->next;
-					it[2] = 0;
-				} else {
-					it[1] = idx + 1;
-				}
-				return slot + 4;
+				idx++;
+				slot += stride;
 			}
 			it[0] = (int) ((struct M_POOL_BLOCK*) it[0])->next;
 		} while (it[0] != 0);

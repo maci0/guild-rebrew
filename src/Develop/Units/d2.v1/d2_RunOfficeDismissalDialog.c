@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct
 {
 	int x0;
@@ -26,6 +25,26 @@ void __cdecl amt_HandleOfficeAction(char*, Req*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+void __cdecl d2_UpdateWindowSpriteBounds(int);
+unsigned int __cdecl amt_ExecuteOfficeAction(char*, unsigned int*);
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_DestroyForm d2_FreeWindowSlot
+#define DISMISS_FORM ((char*)0x62be50)
+#define DISMISS_ACCEPT 0
+#define DISMISS_ENTITIES ((ENTITY_SLOT*)0x770b80)
+#define DISMISS_BOUNDS d2_UpdateWindowSpriteBounds
+#define DISMISS_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*)(r))
+#else
+#define DISMISS_FORM s_6aaf90
+#define DISMISS_ACCEPT 2
+#define DISMISS_ENTITIES ((ENTITY_SLOT*)gm_EntitySlotTable)
+#define DISMISS_BOUNDS d2_InitWindowBounds
+#define DISMISS_EXECUTE(e, r) amt_HandleOfficeAction(e, r)
+#endif
+/* ADDRESS: GOLD 0x005a1540 */
 /* ADDRESS: GOLDDE 0x0058f370 */
 int __cdecl d2_RunOfficeDismissalDialog(unsigned short* target)
 {
@@ -35,28 +54,28 @@ int __cdecl d2_RunOfficeDismissalDialog(unsigned short* target)
 	int v;
 
 	r = 0;
-	dlg = d2_LoadForm(0, 0, s_6aaf90);
+	dlg = d2_LoadForm(0, 0, DISMISS_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 0);
-	d2_InitWindowBounds(d2_CurrentWindowId);
+	DISMISS_BOUNDS(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x167c));
 	d2_SetForm(dlg, 2);
-	if (gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 9] == 0) {
-		v = (unsigned char) gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 0x169] + 0x253;
+	if (DISMISS_ENTITIES[gm_LocalPlayerSlot].gender.u8 == 0) {
+		v = DISMISS_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x253;
 	} else {
-		v = (unsigned char) gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 0x169] + 0x27b;
+		v = DISMISS_ENTITIES[gm_LocalPlayerSlot].grade.u8 + 0x27b;
 	}
 	io_AppendText((char*) (0x167f), v, 8, *target);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == DISMISS_ACCEPT) {
 			s.x4 = *(int*) (target + 2);
 			s.x0 = 1;
-			amt_HandleOfficeAction(gm_EntitySlotTable + gm_LocalPlayerSlot * 540, &s);
+			DISMISS_EXECUTE((char*)&DISMISS_ENTITIES[gm_LocalPlayerSlot], &s);
 			d2_DialogCloseRequested = 3;
 			r = 1;
 		} else if (d2_DialogButtonAction == 1) {

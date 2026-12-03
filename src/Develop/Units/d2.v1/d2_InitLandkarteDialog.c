@@ -31,10 +31,10 @@ int __cdecl io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define LANDKARTE_FORM ((char*) 0x62c274)
-#define LANDKARTE_WINDOW (*(int*) 0x6ed938)
+#define LANDKARTE_WINDOW d2_CurrentWindowId
 #define LANDKARTE_CONTEXT (*(int*) 0x6ed930)
 #define LANDKARTE_MAP_CONTEXT (*(int*) 0x6f26ac)
-#define LANDKARTE_WINDOW_MODE (*(int*) &((GOLD_GUI_WINDOW*) *(char**) 0x6ed980)->unk_284[0x108])
+#define LANDKARTE_WINDOW_MODE (*(int*) &((GOLD_GUI_WINDOW*) d2_CurrentWindow)->unk_284[0x108])
 #else
 #define LANDKARTE_FORM s_6ab3e4
 #define LANDKARTE_WINDOW d2_CurrentWindowId

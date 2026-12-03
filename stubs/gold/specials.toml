@@ -2159,3 +2159,9 @@ impl = ""
 
 [specials.he_NotifyFriedhofEvent08]
 impl = ""
+
+[specials.d2_RunOfficeDismissalDialog]
+impl = ""
+
+[specials.d2_RunWechselGebuehrenDialog]
+impl = ""

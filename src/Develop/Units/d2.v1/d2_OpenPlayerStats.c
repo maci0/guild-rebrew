@@ -48,6 +48,7 @@ void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
 #define ADDR_6AC890 0x6563ec
+#define PLAYER_STATS_BUTTON_TEXT 0x145a1f4
 #define ADDR_77533C 0x71e45c
 #define ADDR_776AA0 0x71f840
 #define ADDR_7F4E18 0x79ceb8
@@ -56,6 +57,7 @@ void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
 #define ADDR_778914 0x720eb4
 #else
 #define ADDR_6AC890 0x6ac890
+#define PLAYER_STATS_BUTTON_TEXT 0x14b5294
 #define ADDR_77533C 0x77533c
 #define ADDR_776AA0 0x776aa0
 #define ADDR_7F4E18 0x7f4e18
@@ -94,7 +96,8 @@ void __cdecl d2_OpenPlayerStats(void)
 	d2_SetForm(save, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(save, 3);
-	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, out, 3, *(int*) 0x14b5294, *(int*) 0x14b5298, *(int*) 0x14b529c);
+	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, out, 3, *(int*) PLAYER_STATS_BUTTON_TEXT,
+	    *(int*) (PLAYER_STATS_BUTTON_TEXT + 4), *(int*) (PLAYER_STATS_BUTTON_TEXT + 8));
 	firstWindow = d2_RunGeldInfoDialog();
 	v3 = d2_CreateGebaeudeListPanel();
 	v4 = d2_RunMeisterListeDialog();

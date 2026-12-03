@@ -61,7 +61,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	float d;
 
 	v[0] = g_6643d8[gm_RandomMod(0x10)];
-	if (ent[2] == 3)
+	if (((char*)target)[2] == 3)
 		return 0;
 	if (code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11)
 		return 0;
@@ -76,9 +76,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	if (code == 0x33) {
 		t = (gm_GameTimeHour & 0xffff) - 8;
 		if (t <= 0 || t < 10) {
-			if (t <= 0) {
-				t = 0;
-			}
+			t = t > 0 ? t : 0;
 		} else
 			t = 10;
 		d = (10 - t) * 0.1f;

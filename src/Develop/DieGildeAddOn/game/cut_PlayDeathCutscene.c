@@ -157,7 +157,9 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 			f10 = 100.0f;
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &f10);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &alo);
+#if !defined(REBREW_GOLDDE)
 			obj->health.c = 100;
+#endif
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
 		}
@@ -174,7 +176,9 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &f10);
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
+#if !defined(REBREW_GOLDDE)
 			obj->health.c = 100;
+#endif
 		} else if ((gm_ClientModeFlags & 8) != 0) {
 			obj->health.c = 0;
 			idxval = yslot;

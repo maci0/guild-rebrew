@@ -46,6 +46,12 @@ void __cdecl d2_UpdateProgressOverlay(int, int, int);
 void __cdecl gm_AdvanceGameClock(void);
 char* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 
+#if defined(REBREW_GOLDDE)
+#define OBJ_SCENE_CHARACTER_END 0x1475b20
+#else
+#define OBJ_SCENE_CHARACTER_END 0x14d0c20
+#endif
+
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDE 0x004fb960 */
 void __cdecl init_LoadObjektScene(int objectTypeIndex)
@@ -132,7 +138,7 @@ void __cdecl init_LoadObjektScene(int objectTypeIndex)
 						}
 					}
 					p++;
-				} while ((int) p < 0x14d0c20);
+				} while ((int) p < OBJ_SCENE_CHARACTER_END);
 				d3_Universes[(signed char) init_SceneContextIndices[objectTypeIndex] * 0x3dc + 0x3d5] = 0;
 				d3_SelectSceneContext(saved, 0);
 			}

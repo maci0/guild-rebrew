@@ -27,9 +27,7 @@ void __cdecl d2_PopulateInventoryGrid(int a, char* b, int c, int d, int e)
 {
 }
 
-void __cdecl d2_RunWechselGebuehrenDialog(char* a)
-{
-}
+
 
 void __cdecl d2_UpdateProduktionPanels(int a, int b, int c, char* d)
 {

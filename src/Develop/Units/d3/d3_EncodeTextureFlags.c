@@ -19,32 +19,47 @@ void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned 
 	}
 }
 
+typedef struct TexColGold {
+	unsigned char a;
+	unsigned char b;
+	unsigned char c0 : 1;
+	unsigned char c1 : 1;
+	unsigned char c2 : 6;
+	unsigned char d;
+} TexColGold;
+
+typedef struct TexGold {
+	char name[0x40];
+	int refs;
+	int pad44[3];
+	int id;
+	char pad54[0x18];
+	TexColGold col;
+	char pad70;
+	char kind;
+	char pad72[0xe];
+} TexGold;
+
 char* __cdecl d3_FindTextureFrame(int index, char frame)
 {
-	char* bank;
-	unsigned int count;
-	char* base;
-	char* end;
-	char* cur;
+	TexGold* p;
+	int id;
 
-	bank = d3_TextureBank;
-	base = bank + index * 0x80;
 	if (frame == 0) {
-		return base;
+		return (char*) &((TexGold*) d3_TextureBank)[index];
 	}
-	count = d3_TextureBankCount;
-	if (base[0x6c] == (char) 0xff && (((unsigned char) base[0x6e]) & 1) == 0) {
-		end = bank + (count - 1) * 0x80;
-		for (cur = bank; cur <= end; cur += 0x80) {
-			if (*(int*) (cur + 0x40) > 0 && *(int*) (cur + 0x50) == *(int*) (base + 0x50) && cur[0x71] == frame) {
-				return cur;
+	id = ((TexGold*) d3_TextureBank)[index].id;
+	if (((TexGold*) d3_TextureBank)[index].col.a >= 0xff && !((TexGold*) d3_TextureBank)[index].col.c0) {
+		for (p = (TexGold*) d3_TextureBank; p <= &((TexGold*) d3_TextureBank)[d3_TextureBankCount - 1]; p++) {
+			if (p->refs > 0 && p->id == id && p->kind == frame) {
+				return (char*) p;
 			}
 		}
 		return 0;
 	}
-	for (cur = bank + count * 0x80 - 0x80; cur >= bank; cur -= 0x80) {
-		if (*(int*) (cur + 0x40) > 0 && *(int*) (cur + 0x50) == *(int*) (base + 0x50) && cur[0x71] == frame) {
-			return cur;
+	for (p = &((TexGold*) d3_TextureBank)[d3_TextureBankCount - 1]; p >= (TexGold*) d3_TextureBank; p--) {
+		if (p->refs > 0 && p->id == id && p->kind == frame) {
+			return (char*) p;
 		}
 	}
 	return 0;

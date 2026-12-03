@@ -129,8 +129,8 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 				*(int*) (pkt + 0xc) = *(int*) (rec + 1);
 				*(unsigned char*) (pkt + 0x36) = 9;
 				*(int*) (pkt + 0x58) = entityId;
-				*(int*) (pkt + 0x60) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-				*(int*) (pkt + 0x64) = cnt;
+				*(int*) (pkt + 0x5c) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+				*(int*) (pkt + 0x60) = cnt;
 				cm_SendCopyEntityData(pkt);
 				io_FormatTextBuffer(note, 0x19c5, cnt, ent->entity_index.u16);
 				d2_ShowModalMessageBox(note, 0);

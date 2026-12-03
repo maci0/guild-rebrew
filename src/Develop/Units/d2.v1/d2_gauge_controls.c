@@ -133,8 +133,13 @@ void __cdecl d2_CreateGauge(int x, int y, Gauge* s)
 	s->x8 = 0;
 	s->x24 = 0;
 	s->x58 = GAUGE_SAVED_WINDOW;
+#ifdef REBREW_GOLD
+	s->x = x;
+	s->y = y;
+#else
 	s->y = y;
 	s->x = x;
+#endif
 	for (i = 0; i < 6; i++) {
 		s->a[i] = -1;
 		s->b[i] = -1;

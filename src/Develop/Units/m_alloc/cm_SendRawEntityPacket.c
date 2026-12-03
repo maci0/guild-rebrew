@@ -8,7 +8,7 @@
 int __cdecl gm_LookupEntityRecordById(int value);
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 void __cdecl m_FreeTracked(void* p);
-void __cdecl cm_StageRawPacketPayload(int size, void* p);
+void __cdecl cm_StageRawPacketPayload(unsigned short size, void* p);
 int __cdecl cm_EnqueueClientPacket(void* rec);
 
 /* ADDRESS: GOLDTL 0x004c5580 */

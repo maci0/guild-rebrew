@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdlib.h>
+#include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 extern void __cdecl io_LoadIniSettings(void);
 extern void __cdecl main_PumpWindowMessages(void);
@@ -28,6 +29,11 @@ extern int g_1040494;
 extern int g_6acf80;
 extern int g_6acf84;
 extern HWND g_774940;
+extern int main_IniTextureDivider;
+extern int __cdecl d3_SelectDisplayMode(int, char*);
+extern char g_67ac98[];
+extern char d3_GroupsPath[];
+extern char g_6790c8[];
 
 typedef struct D3_WINDOW_GFX_CONFIG {
 	int w2;
@@ -61,18 +67,9 @@ typedef struct D3_WINDOW_GFX_CONFIG {
 #define ADDR_7E246C 0x78a7ec
 #define ADDR_774974 0x71da94
 #define ADDR_6A38F8 0x64dc94
-#define ADDR_6A38EC 0x64dc88
-#define ADDR_6A38E0 0x64dc8c
-#define ADDR_67AC98 0x64dc90
-#define ADDR_6A38F0 0x64dc7c
-#define ADDR_6A38F4 0x62570c
-#define ADDR_67ACA0 0x625710
-#define ADDR_6A38D8 0x64dc74
-#define ADDR_6A38C4 0x64dc78
-#define ADDR_7E1AE0 0x64dc68
-#define ADDR_6790C8 0x64dc70
-#define ADDR_67D268 0x623df4
-#define ADDR_6790D0 0x623df8
+#define ADDR_6A38E0 0x64dc7c
+#define ADDR_6A38C4 0x64dc60
+#define ADDR_67D268 0x627a70
 #define ADDR_679888 0x624590
 #define ADDR_6A38B0 0x64dc4c
 #define ADDR_6A3550 0x64d920
@@ -81,18 +78,9 @@ typedef struct D3_WINDOW_GFX_CONFIG {
 #define ADDR_7E246C 0x7e246c
 #define ADDR_774974 0x774974
 #define ADDR_6A38F8 0x6a38f8
-#define ADDR_6A38EC 0x6a38ec
 #define ADDR_6A38E0 0x6a38e0
-#define ADDR_67AC98 0x67ac98
-#define ADDR_6A38F0 0x6a38f0
-#define ADDR_6A38F4 0x6a38f4
-#define ADDR_67ACA0 0x67aca0
-#define ADDR_6A38D8 0x6a38d8
 #define ADDR_6A38C4 0x6a38c4
-#define ADDR_7E1AE0 0x7e1ae0
-#define ADDR_6790C8 0x6790c8
 #define ADDR_67D268 0x67d268
-#define ADDR_6790D0 0x6790d0
 #define ADDR_679888 0x679888
 #define ADDR_6A38B0 0x6a38b0
 #define ADDR_6A3550 0x6a3550
@@ -165,9 +153,9 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	g.x = g_6acf80;
 	g.y = g_6acf84;
 	g.w2 = g_6acf80;
-	g.h2 = g_6acf84;
 	g.ms = (topmost == 1);
-	g.a5c = *(int*) 0x7747e4;
+	g.h2 = g_6acf84;
+	g.a5c = main_IniTextureDivider;
 	g.fmt = 0x10;
 	g.count = 0;
 	g.a6c = 0.0f;
@@ -186,7 +174,7 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	d3_LODMode = 2;
 	g.f7c = (512.0 / (640.0 / (double) (unsigned int) g_6acf80));
 	d3_EnumerateDisplayAdapters(g_6acf80, g_6acf84, topmost == 1);
-	if (!d3_CreateGraphicsDevice((HWND) g_774940, (void*) 0x5387c0, topmost == 1, 1)) {
+	if (!d3_CreateGraphicsDevice((HWND) g_774940, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
 		ReportClientMessage((char*) ADDR_6A3904);
 		d3_ClearDisplayAdapterList();
 		m_ShutdownAllocator();
@@ -212,15 +200,10 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	}
 	gm_ApplyGameSettings();
 	d3_SetTextureRootPath((char*) ADDR_6A38F8);
-	*(int*) ADDR_67AC98 = *(int*) ADDR_6A38EC;
-	*(int*) 0x67ac9c = *(int*) ADDR_6A38F0;
-	*(int*) ADDR_67ACA0 = *(int*) ADDR_6A38F4;
+	strcpy(g_67ac98, "animations/");
 	d3_SetObjectBasePath((char*) ADDR_6A38E0);
-	*(int*) ADDR_7E1AE0 = *(int*) ADDR_6A38D8;
-	*(int*) 0x7e1ae4 = *(int*) 0x6a38dc;
-	*(int*) ADDR_6790C8 = *(int*) 0x6a38cc;
-	*(int*) 0x6790cc = *(int*) 0x6a38d0;
-	*(unsigned char*) ADDR_6790D0 = *(unsigned char*) 0x6a38d4;
+	strcpy(d3_GroupsPath, "groups/");
+	strcpy(g_6790c8, "scripts/");
 	sprintf((char*) ADDR_67D268, (char*) ADDR_6A38C4);
 	d3_ApplyGraphicsOptions();
 	sprintf(text, (char*) ADDR_6A38B0, (char*) ADDR_679888);

@@ -9,7 +9,11 @@ void __cdecl d2_SetElementWidth(int, int);
 void __cdecl d2_UpdateWindowScroll(int);
 void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void __cdecl d2_SetElementFont(int, int);
+#ifdef REBREW_GOLD
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl io_FormatTextBuffer(void*, ...);
@@ -18,12 +22,29 @@ extern int d2_WindowMetricsView[1];
 extern int he_GraveSlotTextIds[];
 extern char str_dollar_C[];
 extern int g_6652f8[];
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define HIRE_BTN_TEXT_ADDR 0x144ad84
+#elif defined(REBREW_GOLDDE)
 #define HIRE_BTN_TEXT_ADDR 0x145ae44
 #else
 #define HIRE_BTN_TEXT_ADDR 0x14b5ee4
 #endif
 #ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+int __cdecl d2_ShowTxt(short, short, char*, int);
+int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+int __cdecl fcn_0046bf00(int, int, int, int, int);
+void __cdecl fcn_0046c250(int, int);
+#define d2_EqualizeWindowButtonWidths d2_ShowTxt
+#define d2_CreateWindowScrollbar d2_AddSpinControl
+#define d2_AddWindowTextButton fcn_0046bf00
+#define d2_SetElementWidth fcn_0046c250
+#define HIRE_WIDTH(n) (g_f8f120[(n)].width)
+#define HIRE_HEIGHT(n) (g_f8f120[(n)].height)
+#define HIRE_SCROLL(n) (g_f8f120[(n)].scroll)
+#define g_6652f8 ((int*)0x5ee054)
+#define he_GraveSlotTextIds ((int*)0x5eecd0)
+#define str_dollar_C ((char*)0x602548)
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
 	short width;
@@ -35,12 +56,19 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
+#define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*)d2_Controls)[(n)].width)
 #define d2_Controls g_00f8f080
 #endif
 extern int d2_CurrentWindowId;
 /* Fill and draw the eight trade-goods rows of the market window: compact the
    non-empty entries from the supplier record, build one icon plus five price
    gauges per row, then draw the detail text for the selected entry. */
+#ifndef REBREW_GOLD
+#define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*)d2_Controls)[(n)].width)
+#define HIRE_WIDTH(n) (*(int*)((n)*0x3cc+(char*)d2_WindowMetricsView))
+#define HIRE_HEIGHT(n) (*(int*)((n)*0x3cc+(char*)d2_WindowMetricsView+4))
+#define HIRE_SCROLL(n) (*(unsigned int*)((n)*0x3cc+(char*)d2_WindowMetricsView+0x24c))
+#endif
 /* ADDRESS: GOLDTL 0x0058b440 */
 /* ADDRESS: GOLDDE 0x00571100 */
 void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
@@ -90,7 +118,7 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
     }
     a1[0x4e] = 0xffffffff;
     if (a2 == (int) a1[0x4d]) {
-        v19 = *(unsigned int*) (a1[3] * 0x3cc + (char*) d2_WindowMetricsView + 0x24c);
+        v19 = HIRE_SCROLL(a1[3]);
     }
     d2_SetForm(*a1, 3);
     io_AppendText(str_dollar_C);
@@ -99,7 +127,7 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
     d2_SetForm(*v2, 7);
     io_AppendText(str_dollar_C);
     d2_CreateWindowScrollbar(0, 0, v2[6], v2[3],
-                 *(unsigned int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView + 4), (int*) v11,
+                 HIRE_HEIGHT(v2[3]), (int*) v11,
                  (int*) v10, (int*) v9);
     d2_SetForm(*v2, 3);
     rowIndex = 0;
@@ -108,35 +136,35 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
         v15 = (int*) &v2[0x50];
         do {
             v14 = v2[3];
-            v8 = (*(int*) (v14 * 0x3cc + (char*) d2_WindowMetricsView) -
+            v8 = (HIRE_WIDTH(v14) -
                   (int) *(short*) ((int) d2_FileObjTable + 0x2399c)) / 2;
-            v15[-1] = d2_AddElementToWindow(v8, *(int*) (v14 * 0x3cc + (char*) d2_WindowMetricsView + 4) * rowIndex + 2, 0x6c7, v14);
+            v15[-1] = d2_AddElementToWindow(v8, HIRE_HEIGHT(v14) * rowIndex + 2, 0x6c7, v14);
             v14 = d2_AddElementToWindow(v8 + 2,
-                               *(int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView + 4) * rowIndex + 4,
+                               HIRE_HEIGHT(v2[3]) * rowIndex + 4,
                                *(unsigned int*) (*v15 + 0x3c), v2[3]);
             v15[-1] = v14;
             *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].value_05c) = v17;
             *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-1]].flags_1d0) = 3;
             d2_FormatWorkerFullName((void*) *v15, v12);
             d2_FormatCandidateRolePair((char*) *v15, v13);
-            v7 = *(int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView + 4) * rowIndex + 0x38;
+            v7 = HIRE_HEIGHT(v2[3]) * rowIndex + 0x38;
             v14 = d2_EqualizeWindowButtonWidths(0, v7, v12, v2[3]);
             *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].value_06c) = 1;
-            *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].width) =
-                *(unsigned int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView);
+            HIRE_CONTROL_WIDTH(v14) =
+                HIRE_WIDTH(v2[3]);
             d2_SetElementFont(v14, 0x54);
             v7 += 0xd;
             v14 = d2_EqualizeWindowButtonWidths(0, v7, v13, v2[3]);
             *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].value_06c) = 1;
-            *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v14].width) =
-                *(unsigned int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView);
+            HIRE_CONTROL_WIDTH(v14) =
+                HIRE_WIDTH(v2[3]);
             d2_SetElementFont(v14, 0x54);
             v7 += 0x12;
             v14 = 0;
             do {
                 io_FormatTextBuffer(v12, "%s:", v14 + 0x16b7);
-                v8 = d2_EqualizeWindowButtonWidths((void*) 0x28, v7, v12, v2[3]);
-                *(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v8].width) = 300;
+                v8 = d2_EqualizeWindowButtonWidths(0x28, v7, v12, v2[3]);
+                HIRE_CONTROL_WIDTH(v8) = 300;
                 d2_SetElementFont(v8, 0x54);
                 d2_DrawSegmentedBar(0xa0, v7, *(unsigned char*) (*v15 + 0x24 + v14), 0x4df);
                 v14 += 1;
@@ -146,7 +174,7 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
             v15 = &v15[3];
         } while (rowIndex < rowCount);
     }
-    *(unsigned int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView + 0x24c) = v19;
+    HIRE_SCROLL(v2[3]) = v19;
     d2_SetForm(*v2, 7);
     io_AppendText(str_dollar_C);
     if (v1[1] == -1) {
@@ -183,14 +211,14 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
         if (a3 == 1) {
             v14 = d2_CurrentWindowId;
             v6 = d2_AddWindowTextButton(
-                (*(int*) (v14 * 0x3cc + (char*) d2_WindowMetricsView) - 0xb4) / 2,
-                *(int*) (v14 * 0x3cc + (char*) d2_WindowMetricsView + 4) - 0x21, 0xbf,
+                (HIRE_WIDTH(v14) - 0xb4) / 2,
+                HIRE_HEIGHT(v14) - 0x21, 0xbf,
                 *(int*) HIRE_BTN_TEXT_ADDR, v14);
             v2[0x4e] = v6;
             d2_SetElementWidth(v6, 0xb4);
         }
     }
-    *(unsigned int*) (v2[3] * 0x3cc + (char*) d2_WindowMetricsView + 0x24c) = v19;
+    HIRE_SCROLL(v2[3]) = v19;
     d2_UpdateWindowScroll(v2[3]);
     return;
 }

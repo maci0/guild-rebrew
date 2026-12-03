@@ -52,47 +52,50 @@ int __cdecl ch_AdjustHeightToGround(char* ev)
 
 /* Pair list walked by ch_DownsamplePath. count at +0, bytes at +8. */
 // SIZE 0xc
+typedef struct PathPt {
+	unsigned char x;
+	unsigned char y;
+} PathPt;
+
 typedef struct PairRun {
 	int count;
 	int pad4;
-	unsigned char* bytes;
+	PathPt* pts;
 } PairRun;
 
 
 /* ADDRESS: GOLDTL 0x00407760 */
 /* ADDRESS: GOLDDE 0x00406900 */
-int __cdecl ch_DownsamplePath(char* flags, PairRun* src, char* dst, char* scale)
+int __cdecl ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 {
-	int hi;
 	int n;
 	int i;
-	unsigned char* bytes;
-	int step; int last;
+	int step;
+	PathPt* p;
+	int y;
+
 	n = 0;
 	i = 1;
 	if (flags != 0 && (flags[4] & 0x10) != 0) {
 		step = 2;
 	} else {
-		step = (12.0f / *(float*) (scale + 0x10) + 0.5f);
+		step = (int) (12.0f / *(float*) (scale + 0x10) + 0.5f);
 		if (step < i) {
 			step = i;
 		}
 	}
 	while (i < src->count) {
-		bytes = src->bytes;
-		hi = bytes[i * 2 + 1];
-		n = n + 1;
-		dst[n * 2 - 2] = bytes[i * 2];
-		dst[n * 2 - 1] = hi;
-		i = i + step;
+		p = &src->pts[i];
+		y = p->y;
+		dst[n].x = p->x;
+		dst[n].y = (unsigned char) y;
+		n++;
+		i += step;
 	}
-	last = src->count - 1;
-	if (i != last) {
-		bytes = src->bytes;
-
-		n = n + 1;
-		dst[n * 2 - 2] = bytes[last * 2];
-		dst[n * 2 - 1] = src->bytes[src->count * 2 - 1];
+	if (i != src->count - 1) {
+		n++;
+		dst[n - 1].x = src->pts[src->count - 1].x;
+		dst[n - 1].y = src->pts[src->count - 1].y;
 	}
 	return n;
 }

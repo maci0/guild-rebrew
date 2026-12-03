@@ -101,7 +101,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 #define SERMON_FORM ((char*)0x62bf4c)
 #define SERMON_BOUNDS d2_UpdateWindowSpriteBounds
 #define SERMON_ENABLED d2_SetElementEnabledVisibility
-#define SERMON_TIME (*(pos14_7f4c00*)0x770ae0)
+#define SERMON_TIME gm_GameTime
 #define SERMON_CITY_ID ((*(ENTITY_SLOT**)0x6f1bf8)->entity_id.s32)
 #define SERMON_CLEAR ((char*)0x602548)
 /* Preserve the existing volatile clock contract at Gold's native address. */

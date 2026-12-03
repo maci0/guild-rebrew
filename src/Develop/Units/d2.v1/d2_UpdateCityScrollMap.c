@@ -65,6 +65,7 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #define g_778d24 (*(int*) 0x6f4ee8)
 #define MAP_WINDOW_STRIDE 0x3c4
 #define MAP_FORM_STRIDE 684
+#define MAP_RELATED_OFFSET 0x200
 #define MAP_SCROLL d2_ScrollMinimapViewport
 #define MAP_PERSON ShowPersonTooltip
 #define MAP_CREATE d2_CreateElementAt
@@ -108,6 +109,7 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #if !defined(REBREW_GOLD)
 #define MAP_WINDOW_STRIDE 0x3cc
 #define MAP_FORM_STRIDE 700
+#define MAP_RELATED_OFFSET 0x204
 #define MAP_SCROLL d2_ScrollMapViewport
 #define MAP_PERSON d2_RunPersonDialog
 #define MAP_CREATE d2_CreateElement
@@ -223,7 +225,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 			if (*(int*) (e + 0x218) == 1 && *(int*) (obj + 0x124) == 0) {
 				goto check;
 			}
-			id = *(int*) (e + 0x204);
+			id = *(int*) (e + MAP_RELATED_OFFSET);
 			if (id != 0 && *(int*) (obj + 0x124) == 0) {
 				if (*(int*) (id + 0x16c) == 0) {
 					goto check;

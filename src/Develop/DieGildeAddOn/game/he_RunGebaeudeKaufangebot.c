@@ -35,6 +35,13 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int
 void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
 void __cdecl d2_CloseActionPopup(char* e);
 
+#ifdef REBREW_GOLD
+#define OFFER_TIME 0x770ae0
+#define OFFER_ACCEPT_ACTION 0
+#else
+#define OFFER_TIME 0x7f4c00
+#define OFFER_ACCEPT_ACTION 2
+#endif
 /* ADDRESS: GOLDTL 0x00564460 */
 void __cdecl he_RunGebaeudeKaufangebot(char* e)
 {
@@ -65,7 +72,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 			return;
 		}
-		if (gm_CompareGameTime((int*) (e + 0x52), 0x7f4c00) >= 0) {
+		if (gm_CompareGameTime((int*) (e + 0x52), OFFER_TIME) >= 0) {
 			return;
 		}
 		f = 15.0f;
@@ -133,7 +140,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		}
 		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
 		p = gm_SearchTable67(*(int*) (e + 0xac));
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == OFFER_ACCEPT_ACTION) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);

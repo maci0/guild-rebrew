@@ -244,7 +244,11 @@ label_59a83a:
 	d2_CursorStateId = 0;
 	d2_SuppressOverlay = 0;
 	g_6772c4 = 1;
+	#ifdef REBREW_GOLD
+	io_SetMouseCursorPos((short)d2_MouseX, (short)d2_MouseY);
+#else
 	io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
+#endif
 	d2_MouseRightBoundary = savedRight;
 	d2_MouseBottomBoundary = savedBottom;
 	g_6b5c80 = v5;

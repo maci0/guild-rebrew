@@ -83,9 +83,13 @@ extern int d2_DialogCloseRequested;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f5f0: addresses read from its body (D18) */
 #define ADDR_6A9514 0x6536b8
 #define ADDR_6A9508 0x6536ac
+#define CABINET_TEXT_TABLE 0x145a300
+#define CABINET_CALLBACK 0x56f5f0
 #else
 #define ADDR_6A9514 0x6a9514
 #define ADDR_6A9508 0x6a9508
+#define CABINET_TEXT_TABLE 0x14b53a0
+#define CABINET_CALLBACK 0x589930
 #endif
 /* ADDRESS: GOLDTL 0x00589930 */
 /* ADDRESS: GOLDDE 0x0056f5f0 */
@@ -114,7 +118,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	i = d2_EqualizeWindowButtonWidths(0, 3, *(int*) 0x14b53a0, *&d2_CurrentWindowId);
+	i = d2_EqualizeWindowButtonWidths(0, 3, *(int*) CABINET_TEXT_TABLE, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*)d2_Controls)[i].value_06c = 1;
 	((D2_CONTROL_TL*)d2_Controls)[i].width =
 	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView);
@@ -123,8 +127,8 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	                   *&d2_CurrentWindowId);
 	act.item = lst;
 	d2_CreateGuiWindow(lst, 0, 2, 0, 1);
-	d2_SetValueGaugeStepLabels(lst, 3, *(int*) 0x14b53a4, *(int*) 0x14b53a8,
-	             *(int*) 0x14b53ac);
+	d2_SetValueGaugeStepLabels(lst, 3, *(int*) (CABINET_TEXT_TABLE + 4), *(int*) (CABINET_TEXT_TABLE + 8),
+	             *(int*) (CABINET_TEXT_TABLE + 12));
 	d2_SetForm(dlg, 3);
 	btn = io_AppendText((char*) (0x4024));
 	act.no = d2_GetWindowListItem(dlg, 3, btn);
@@ -193,7 +197,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) 0x589930, 0x677c7));
+	} while (main_RunFrameLoop((void*) CABINET_CALLBACK, 0x677c7));
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }

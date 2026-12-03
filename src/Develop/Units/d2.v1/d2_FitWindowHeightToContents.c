@@ -11,7 +11,6 @@ void __cdecl d2_FitWindowHeightToContents(int win)
 	int v;
 	int n;
 	int y;
-	
 
 	p = &((D2_WIN*)d2_Windows)[win];
 	if (p->active == 0) {
@@ -19,8 +18,6 @@ void __cdecl d2_FitWindowHeightToContents(int win)
 	}
 	if (*(unsigned char*) &p->pad14[0] & 0x10) {
 		v = *(int*) &p->pad3c[0x218];
-	} else {
-		v = win;
 	}
 	n = p->count;
 	if (n > 0) {

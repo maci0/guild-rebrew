@@ -24,36 +24,33 @@ float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 	float sum;
 	int k;
 	int pc;
-	double percent_term;
+	float percent_term;
 
-	if (level < 4) {
-		if (level <= 0) {
-			level = 0;
-		}
-	}
-	else {
+	if (level < 4 && level > 0) {
+		/* in range */
+	} else if (level >= 4) {
 		level = 4;
+	} else {
+		level = 0;
 	}
 	k = level + 1;
-	if (percent < 100) {
+	if (percent < 100 && percent > 0) {
 		pc = percent;
-		if (percent <= 0) {
-			pc = 0;
-		}
-	}
-	else {
+	} else if (percent >= 100) {
 		pc = 100;
+	} else {
+		pc = 0;
 	}
 	percent_term = pc * 0.25f + 25.0f;
-	if (count < 3) {
-		if (count <= 1) {
-			count = 1;
-		}
-	}
-	else {
+	if (count < 3 && count > 1) {
+		/* in range */
+	} else if (count >= 3) {
 		count = 3;
+	} else {
+		count = 1;
 	}
-	step = k * percent_term * ART_MUL + ART_ADD;
+	step = k * percent_term;
+	step = step * ART_MUL + ART_ADD;
 	sum = ART_ZERO;
 	while (count-- > 0) {
 		sum += step;
