@@ -222,9 +222,15 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define main_LoopFlags (*(int*)0x760638)
 #else
 #define TURN_ACCEPT_ACTION 2
+#if defined(REBREW_GOLDDE)
+#define TURN_CALLBACK 0x526b30
+#define TURN_PAUSED_CALLBACK 0x51f960
+#define TURN_TRACE_NAME 0x628980
+#else
 #define TURN_CALLBACK 0x540020
 #define TURN_PAUSED_CALLBACK 0x538060
 #define TURN_TRACE_NAME 0x67e330
+#endif
 #define TURN_WINDOW_STRIDE 972
 #define TURN_SUMMARY_BYTES 0x220
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */

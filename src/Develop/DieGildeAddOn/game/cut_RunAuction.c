@@ -45,6 +45,12 @@ void __cdecl cut_DestroyActiveCharacter(int a);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl cut_UnloadSampleBank(int a);
 
+#if defined(REBREW_GOLD)
+#define AUCTION_ADDR(tl, gold, de) (gold)
+#else
+#define AUCTION_ADDR(tl, gold, de) (tl)
+#endif
+
 /* ADDRESS: GOLDTL 0x004e33a0 */
 /* ADDRESS: GOLDDE 0x004cfdb0 */
 void __cdecl cut_RunAuction(int* arg)
@@ -163,7 +169,7 @@ void __cdecl cut_RunAuction(int* arg)
 		strcpy(*(char**) ((char*) auctioneer + 0x34), "Auktionator");
 	}
 	for (i = 0; i < n; i++) {
-		sprintf(temp, (char*) 0x68d428, i);
+		sprintf(temp, (char*) AUCTION_ADDR(0x68d428, 0x60e7a8, 0x637a58), i);
 		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
 		if (npc2 != 0)
 			d3_TransformPoint((int) npc2, (int) npc2 + 0x4c, bid);
@@ -195,9 +201,9 @@ void __cdecl cut_RunAuction(int* arg)
 	    "cutscenes\\auktion\\behavior_auktionator.esc", (int) str_empty);
 	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc",
 	    (int) str_empty);
-	sprintf(temp, (char*) 0x68d3b8, label);
+	sprintf(temp, (char*) AUCTION_ADDR(0x68d3b8, 0x60e738, 0x6379e8), label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
-	sprintf(temp, (char*) 0x68d3a0, name);
+	sprintf(temp, (char*) AUCTION_ADDR(0x68d3a0, 0x60e720, 0x6379d0), name);
 	d3snd_QueueSoundIfAllowed(result, bank_intro, temp, cut_RandMod(3), 500);
 	dlg = (int) d2_LoadForm(0, 0, "cutscenes\\pacht_main");
 	if (cut_SkipMode != 0)
@@ -221,7 +227,7 @@ void __cdecl cut_RunAuction(int* arg)
 			    cut_RandMod(6), cut_RandMod(0x200) + 0x32);
 		bidCount = 0;
 		n = *(unsigned char*) (((char*) arg) + 0x30);
-		table = (int*) 0x9b0eb4;
+		table = (int*) AUCTION_ADDR(0x9b0eb4, 0x92cb74, 0x958d34);
 		for (i = 0; i < n; i++) {
 			if (table[1] != 0 && bidders[i] != 0) {
 				states[i] = table[0];
@@ -300,12 +306,12 @@ void __cdecl cut_RunAuction(int* arg)
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
-				    * *(float*) 0x664090));
+				    * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84)));
 			} else if (found != 0) {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
-				    * *(float*) 0x664090));
+				    * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84)));
 				cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) found)->entity_id.s32,
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]

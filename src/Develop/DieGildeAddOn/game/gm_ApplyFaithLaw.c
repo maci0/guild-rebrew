@@ -13,7 +13,11 @@ int __cdecl gm_SubmitCrimeReport(int, int, int, int, int);
 #else
 int __cdecl gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
+#if defined(REBREW_GOLDDE)
+#define FAITH_SCAN_START 0x79cd42
+#else
 #define FAITH_SCAN_START 0x7f4ca2
+#endif
 #endif
 
 extern int gm_GameTime;

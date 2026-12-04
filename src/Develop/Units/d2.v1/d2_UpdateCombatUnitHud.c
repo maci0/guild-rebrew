@@ -18,16 +18,7 @@ typedef struct {
 extern GUI_ENTRY d2_CombatUnitCards[6];
 extern char d2_WindowElementIdView[];
 #include "Develop/Units/d2.v1/d2_gui.h"
-#ifdef REBREW_GOLD
-typedef struct D2_CONTROL_TL {
-	char pad00[0x08];
-	int value_008;
-	char pad0c[0x2c];
-	int value_038;
-	char pad3c[0x2f4 - 0x3c];
-} D2_CONTROL_TL;
-extern char* d2_Controls;
-#endif
+
 extern char str_empty[];
 
 void __cdecl d2_AddDisplayCounter(int, int);
@@ -36,6 +27,28 @@ void __cdecl d2_SetLabelText(int, char*);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 char* __cdecl gm_FindEntityActiveItem(char*);
 void __cdecl d2_SetSlotVisibility(int, int);
+
+#if defined(REBREW_GOLD)
+#define HUD_CARD_END 0x9304c0
+#define HUD_COUNTER (*(int*)0x6f0d08)
+#define HUD_WINDOW_STRIDE 0x3c4
+#elif defined(REBREW_GOLDDE)
+#define HUD_CARD_END 0x95c680
+#define HUD_COUNTER (*(int*)0x71c1d8)
+#define HUD_WINDOW_STRIDE 0x3cc
+#else
+#define HUD_CARD_END 0x9b4900
+#define HUD_COUNTER (*(int*)0x772eb8)
+#define HUD_WINDOW_STRIDE 0x3cc
+#endif
+
+#ifdef REBREW_GOLD
+#define HUD_CONTROL_SELECTION(id) (g_00f8f080[id].f28)
+#define HUD_CONTROL_VALUE(id) (g_00f8f080[id].f08)
+#else
+#define HUD_CONTROL_SELECTION(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_038)
+#define HUD_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_008)
+#endif
 
 /* ADDRESS: GOLDTL 0x004d0a20 */
 /* ADDRESS: GOLDDE 0x004bdd10 */
@@ -50,29 +63,29 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 		q = d2_CombatUnitCards;
 		do {
 			if (q->win != -1 && d2_CurrentElementId == q->icon) {
-				if (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[q->icon].value_038)) != 0) {
+				if (HUD_CONTROL_SELECTION(q->icon) != 0) {
 					*(char*) ((int) q->unit + 0x188) = 1;
 				} else {
 					*(char*) ((int) q->unit + 0x188) = 0;
 				}
 			}
 			q++;
-		} while ((int) q < 0x9b4900);
+		} while ((int) q < HUD_CARD_END);
 	}
 	ResetDisplayCounters();
-	*(int*) 0x772eb8 = 0;
+	HUD_COUNTER = 0;
 	q = d2_CombatUnitCards;
 	do {
 		if (q->win != -1) {
 			v = q->unit;
 			if (*(int*) (*(int*) (*(int*) (v + 0x184) + 0x34) + 0x218) == 1) {
-				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->win * 0x3cc), 0);
-				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->frame * 0x3cc), 0);
+				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->win * HUD_WINDOW_STRIDE), 0);
+				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->frame * HUD_WINDOW_STRIDE), 0);
 			} else {
 				if (v[0x188] != 0) {
 					d2_AddDisplayCounter(*(int*) (v + 0x18c), 1);
 					d2_SetElementValue(q->icon, 1);
-					*(int*) 0x772eb8 += 1;
+					HUD_COUNTER += 1;
 				} else {
 					d2_SetElementValue(q->icon, 0);
 				}
@@ -82,7 +95,7 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 				r = (int*) gm_GetUnitWeaponSpec(q->unit);
 				if (r != 0 && *r != 0) {
 					if (q->name != -1) {
-						if (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[q->name].value_008)) != *r + 0xdf) {
+						if (HUD_CONTROL_VALUE(q->name) != *r + 0xdf) {
 							if (q->name != -1) {
 								d2_DestroyElement(q->name);
 							}
@@ -112,5 +125,5 @@ relabel:
 		}
 next:
 		q++;
-	} while ((int) q < 0x9b4900);
+	} while ((int) q < HUD_CARD_END);
 }

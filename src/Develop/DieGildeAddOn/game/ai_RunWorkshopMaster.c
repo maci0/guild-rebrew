@@ -78,6 +78,38 @@ int __cdecl wsprintfA(char*, char*, ...);
 #define type_entry(id) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(id)]))
 #define slot_at(id) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(id)])
 
+#if defined(REBREW_GOLD)
+#define WORKSHOP_GOODS_END 0xf89540
+#define WORKSHOP_FMT_PRIMARY 0x5ff01c
+#define WORKSHOP_FMT_FALLBACK 0x5ff058
+#define WORKSHOP_FMT_RANDOM_PRIMARY 0x5ff000
+#define WORKSHOP_FMT_RANDOM_FALLBACK 0x5fefcc
+#define WORKSHOP_GOODS_SNAPSHOT 0xf895e0
+#define WORKSHOP_RESOURCE_SNAPSHOT 0xf898a0
+#define WORKSHOP_RESOURCE_BASE 0xf86a40
+#define WORKSHOP_DISPATCH_SNAPSHOT 0xf89740
+#elif defined(REBREW_GOLDDE)
+#define WORKSHOP_GOODS_END 0xfb5700
+#define WORKSHOP_FMT_PRIMARY 0x6282d8
+#define WORKSHOP_FMT_FALLBACK 0x628310
+#define WORKSHOP_FMT_RANDOM_PRIMARY 0x6282bc
+#define WORKSHOP_FMT_RANDOM_FALLBACK 0x628288
+#define WORKSHOP_GOODS_SNAPSHOT 0xfb57a0
+#define WORKSHOP_RESOURCE_SNAPSHOT 0xfb5a60
+#define WORKSHOP_RESOURCE_BASE 0xfb2c00
+#define WORKSHOP_DISPATCH_SNAPSHOT 0xfb5900
+#else
+#define WORKSHOP_GOODS_END 0x100dbc0
+#define WORKSHOP_FMT_PRIMARY 0x67dcc0
+#define WORKSHOP_FMT_FALLBACK 0x67dc88
+#define WORKSHOP_FMT_RANDOM_PRIMARY 0x67dc6c
+#define WORKSHOP_FMT_RANDOM_FALLBACK 0x67dc38
+#define WORKSHOP_GOODS_SNAPSHOT 0x100dc60
+#define WORKSHOP_RESOURCE_SNAPSHOT 0x100df20
+#define WORKSHOP_RESOURCE_BASE 0x100b0c0
+#define WORKSHOP_DISPATCH_SNAPSHOT 0x100ddc0
+#endif
+
 /* Runs the start preconditions and returns ai_CanProduceGood's answer. */
 static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCTION_GOODS_RECORD* p, int human)
 {
@@ -203,14 +235,14 @@ void __cdecl ai_RunWorkshopMaster(Master47de* master)
 	slot = slot_at(*(unsigned short*) ((char*) e->root + 0x27));
 	if (slot[2] == 6 &&
 	    (id = hp_PickWeightedProdItem(e->root)) != 0) {
-		for (scan = ai_ProductionGoodsPlans, i = 0; (char*) scan < (char*) 0x100dbc0; scan = (PRODUCTION_GOODS_RECORD*) ((char*) scan + 0x58), i++) {
+		for (scan = ai_ProductionGoodsPlans, i = 0; (char*) scan < (char*) WORKSHOP_GOODS_END; scan = (PRODUCTION_GOODS_RECORD*) ((char*) scan + 0x58), i++) {
 			if (scan->goods_id == id) {
 				if (can_start(e, stk, scan, 1)) {
-					start_production(e, scan, (char*) 0x67dcc0, msg);
+					start_production(e, scan, (char*) WORKSHOP_FMT_PRIMARY, msg);
 					goto after_start;
 				}
 				if (ai_CanProduceGood(e, scan, 0) != 0) {
-					start_production(e, scan, (char*) 0x67dc88, msg);
+					start_production(e, scan, (char*) WORKSHOP_FMT_FALLBACK, msg);
 					goto after_start;
 				}
 				break;
@@ -232,7 +264,7 @@ void __cdecl ai_RunWorkshopMaster(Master47de* master)
 		do {
 			prod = &ai_ProductionGoodsPlans[order[i]];
 			if ((prod->flags & 0x400) == 0 && can_start(e, stk, prod, 1)) {
-				start_production(e, prod, (char*) 0x67dc6c, msg);
+				start_production(e, prod, (char*) WORKSHOP_FMT_RANDOM_PRIMARY, msg);
 				goto after_start;
 			}
 			i++;
@@ -243,7 +275,7 @@ void __cdecl ai_RunWorkshopMaster(Master47de* master)
 		do {
 			prod = &ai_ProductionGoodsPlans[order[i]];
 			if ((prod->flags & 0x400) == 0 && can_start(e, stk, prod, 0)) {
-				start_production(e, prod, (char*) 0x67dc38, msg);
+				start_production(e, prod, (char*) WORKSHOP_FMT_RANDOM_FALLBACK, msg);
 				goto after_start;
 			}
 			i++;
@@ -283,13 +315,13 @@ after_start:
 			if (ai_ProductionGoodsCount <= i) {
 				break;
 			}
-			memcpy((char*) 0x100dc60 + g_100dc38 * 0x58, &ai_ProductionGoodsPlans[i], 0x58);
+			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + g_100dc38 * 0x58, &ai_ProductionGoodsPlans[i], 0x58);
 			for (k = 0; k < 4; k++) {
 				id = *(int*) ((char*) &ai_ProductionGoodsPlans[i] + 4 + k * 4);
 				if (id >= 0) {
-					memcpy((char*) 0x100df20 +
+					memcpy((char*) WORKSHOP_RESOURCE_SNAPSHOT +
 						   (ai_TrackedGoodPlanCounts[g_100dc38] + g_100dc38 * 4) * 0x40,
-					       (char*) 0x100b0c0 + id * 0x40, 0x40);
+					       (char*) WORKSHOP_RESOURCE_BASE + id * 0x40, 0x40);
 					ai_TrackedGoodPlanCounts[g_100dc38]++;
 				}
 			}
@@ -368,7 +400,7 @@ after_start:
 			continue;
 		}
 		if (ai_MeisterDebugState == e->root && g_100dc3c < 4) {
-			memcpy((char*) 0x100ddc0 + g_100dc3c * 0x58, prod, 0x58);
+			memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + g_100dc3c * 0x58, prod, 0x58);
 			g_100dc3c++;
 		}
 	}

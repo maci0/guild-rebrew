@@ -96,6 +96,34 @@ int __cdecl msx_RestoreMusicIfAllowed(void);
 #define ADDR_68BD14 0x68bd14
 #define ADDR_68CC9C 0x68cc9c
 #endif
+#if defined(REBREW_GOLDDE)
+#define DUEL_SPAWN_B 0x637400
+#define DUEL_SPAWN_A 0x6373e8
+#define DUEL_INTRO 0x637348
+#define DUEL_BETRUG 0x637314
+#define DUEL_QUEUED 0x4cc970
+#define DUEL_SNAPSHOT 0x637264
+#define DUEL_BOTH 0x6372dc
+#define DUEL_SCAN_END 0x802142
+#elif defined(REBREW_GOLD)
+#define DUEL_SPAWN_B 0x60e150
+#define DUEL_SPAWN_A 0x60e138
+#define DUEL_INTRO 0x60e098
+#define DUEL_BETRUG 0x60e064
+#define DUEL_QUEUED 0x4de640
+#define DUEL_SNAPSHOT 0x60dfb4
+#define DUEL_BOTH 0x60e02c
+#define DUEL_SCAN_END 0x7d5f82
+#else
+#define DUEL_SPAWN_B 0x68cdd0
+#define DUEL_SPAWN_A 0x68cdb8
+#define DUEL_INTRO 0x68cd18
+#define DUEL_BETRUG 0x68cce4
+#define DUEL_QUEUED 0x4dff50
+#define DUEL_SNAPSHOT 0x68cc34
+#define DUEL_BOTH 0x68ccac
+#define DUEL_SCAN_END 0x85a0a2
+#endif
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDE 0x004cd040 */
 void __cdecl cut_MainDuell(char* a0)
@@ -175,8 +203,8 @@ void __cdecl cut_MainDuell(char* a0)
     g_9afde0 = (int) &sA;
     g_772f58 = 0;
     g_772f59 = 0;
-    ch_SpawnEntityCharacter((char*) &sB, d3_CurrentContextIndex, 0, 0, 0, (int*) 0x68cdd0);
-    ch_SpawnEntityCharacter((char*) &sA, d3_CurrentContextIndex, 0, 0, 0, (int*) 0x68cdb8);
+    ch_SpawnEntityCharacter((char*) &sB, d3_CurrentContextIndex, 0, 0, 0, (int*) DUEL_SPAWN_B);
+    ch_SpawnEntityCharacter((char*) &sA, d3_CurrentContextIndex, 0, 0, 0, (int*) DUEL_SPAWN_A);
     if (sB.entity != 0 && sA.entity != 0) {
     ch_SetBodyAttachment((char*) sB.entity, 2, str_ob_PISTOLE);
     *(unsigned char*) (sB.entity + 0x240) = 4;
@@ -208,7 +236,7 @@ void __cdecl cut_MainDuell(char* a0)
     io_AppendText((char*) (0x10dd));
     cut_WaitTicks(4);
     io_AppendText(str_dollar_C);
-    d3snd_PlaySoundEffect(-7, 0, 0x68cd18, -1);
+    d3snd_PlaySoundEffect(-7, 0, DUEL_INTRO, -1);
 
     cut_RunTurnRound((unsigned int*) a0, 0);
     e = (char*) gm_FindPlayerById(sB.idx);
@@ -223,11 +251,11 @@ void __cdecl cut_MainDuell(char* a0)
         d2_SetForm(g_68bfc0, 0);
         io_AppendText((char*) (t + 0x10df));
         io_AppendText(str_dollar_A);
-        d3snd_PlaySoundEffect(sel0, bank, 0x68cce4, t);
-        p = ch_CreateQueuedAction((char*) sB.entity, 0x4dff50, 6, 0x2e, 1);
+        d3snd_PlaySoundEffect(sel0, bank, DUEL_BETRUG, t);
+        p = ch_CreateQueuedAction((char*) sB.entity, DUEL_QUEUED, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sB;
         *(int*) (p + 0x17c) = (int) &sA;
-        *(Chunk24*) (p + 0xf0) = *(Chunk24*) 0x68cc34;
+        *(Chunk24*) (p + 0xf0) = *(Chunk24*) DUEL_SNAPSHOT;
         keepA = 1;
     }
 
@@ -242,11 +270,11 @@ void __cdecl cut_MainDuell(char* a0)
         t = gm_NextCyclicShuffledIndex(6);
         d2_SetForm(g_68bfc0, 0);
         io_AppendText((char*) (t + 0x10df));
-        d3snd_PlaySoundEffect(sel0, bank, 0x68cce4, t);
-        p = ch_CreateQueuedAction((char*) sA.entity, 0x4dff50, 6, 0x2e, 1);
+        d3snd_PlaySoundEffect(sel0, bank, DUEL_BETRUG, t);
+        p = ch_CreateQueuedAction((char*) sA.entity, DUEL_QUEUED, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sA;
         *(int*) (p + 0x17c) = (int) &sB;
-        *(Chunk24*) (p + 0xf0) = *(Chunk24*) 0x68cc34;
+        *(Chunk24*) (p + 0xf0) = *(Chunk24*) DUEL_SNAPSHOT;
         keepB = 1;
     }
 
@@ -273,7 +301,7 @@ void __cdecl cut_MainDuell(char* a0)
             t = cut_RandMod(9);
             d2_SetForm(g_68bfc0, 0);
             io_AppendText((char*) (t + 0x1113));
-            d3snd_PlaySoundEffect(-5, 0, 0x68ccac, t);
+            d3snd_PlaySoundEffect(-5, 0, DUEL_BOTH, t);
             cut_WaitTicks(5);
         }
         d2_SetForm(g_68bfc0, 0);
@@ -352,7 +380,7 @@ void __cdecl cut_MainDuell(char* a0)
                                 str_empty);
                         }
                         q += 0x21c;
-                    } while ((int) q < 0x85a0a2);
+                    } while ((int) q < DUEL_SCAN_END);
                 }
             }
         }

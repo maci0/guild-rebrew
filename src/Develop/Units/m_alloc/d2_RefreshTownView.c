@@ -114,6 +114,59 @@ extern int gm_GameTime;
 #else
 #define ADDR_6A24D8 0x6a24d8
 #endif
+#if defined(REBREW_GOLDDE)
+#define REFRESH_ADDR_14AD034 0x1451f94
+#define REFRESH_ADDR_14AD040 0x1451fa0
+#define REFRESH_ADDR_14AD030 0x1451f90
+#define REFRESH_ADDR_14AD02C 0x1451f8c
+#define REFRESH_ADDR_14AD028 0x1451f88
+#define REFRESH_ADDR_14AD038 0x1451f98
+#define REFRESH_ADDR_14A5450 0x144a3b0
+#define REFRESH_ADDR_1015F44 0xfbb3a4
+#define REFRESH_ADDR_7F4C06 0x79cca6
+#define REFRESH_ADDR_664108 0x616ff8
+#define REFRESH_ADDR_7F4C04 0x79cca4
+#define REFRESH_ADDR_662AD0 0x6159d8
+#define REFRESH_ADDR_665DD0 0x618cb8
+#define REFRESH_ADDR_662958 0x615878
+#define REFRESH_ADDR_665DC8 0x618cb0
+#define REFRESH_ADDR_665DC0 0x618ca8
+#define REFRESH_ADDR_665DB8 0x618ca0
+#define REFRESH_ADDR_7F4E34 0x79ced4
+#define REFRESH_ADDR_868060 0x810100
+#define REFRESH_ADDR_14AD03C 0x1451f9c
+#define REFRESH_ADDR_868080 0x810120
+#define REFRESH_ADDR_7F4E18 0x79ceb8
+#define REFRESH_ADDR_6A2E48 0x64d380
+#define REFRESH_ADDR_14ACF20 0x1451e80
+#define REFRESH_ADDR_10161BC 0xfbb61c
+#else
+#define REFRESH_ADDR_14AD034 0x14ad034
+#define REFRESH_ADDR_14AD040 0x14ad040
+#define REFRESH_ADDR_14AD030 0x14ad030
+#define REFRESH_ADDR_14AD02C 0x14ad02c
+#define REFRESH_ADDR_14AD028 0x14ad028
+#define REFRESH_ADDR_14AD038 0x14ad038
+#define REFRESH_ADDR_14A5450 0x14a5450
+#define REFRESH_ADDR_1015F44 0x1015f44
+#define REFRESH_ADDR_7F4C06 0x7f4c06
+#define REFRESH_ADDR_664108 0x664108
+#define REFRESH_ADDR_7F4C04 0x7f4c04
+#define REFRESH_ADDR_662AD0 0x662ad0
+#define REFRESH_ADDR_665DD0 0x665dd0
+#define REFRESH_ADDR_662958 0x662958
+#define REFRESH_ADDR_665DC8 0x665dc8
+#define REFRESH_ADDR_665DC0 0x665dc0
+#define REFRESH_ADDR_665DB8 0x665db8
+#define REFRESH_ADDR_7F4E34 0x7f4e34
+#define REFRESH_ADDR_868060 0x868060
+#define REFRESH_ADDR_14AD03C 0x14ad03c
+#define REFRESH_ADDR_868080 0x868080
+#define REFRESH_ADDR_7F4E18 0x7f4e18
+#define REFRESH_ADDR_6A2E48 0x6a2e48
+#define REFRESH_ADDR_14ACF20 0x14acf20
+#define REFRESH_ADDR_10161BC 0x10161bc
+#endif
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDE 0x00511170 */
 void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
@@ -232,22 +285,22 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 		((D2_CONTROL_TL*) d2_Controls)[g_6a25a4].height = 0x20;
 	} else if (g_77670c) {
 		if (g_6a2578 != -1) {
-			strcpy(ELEM(g_6a2578) + 0xcc, *(char**) 0x14ad034);
+			strcpy(ELEM(g_6a2578) + 0xcc, *(char**) REFRESH_ADDR_14AD034);
 		}
 		if (g_6a257c != -1) {
-			strcpy(ELEM(g_6a257c) + 0xcc, *(char**) 0x14ad040);
+			strcpy(ELEM(g_6a257c) + 0xcc, *(char**) REFRESH_ADDR_14AD040);
 		}
 		if (g_6a25a0 != -1) {
-			strcpy(ELEM(g_6a25a0) + 0xcc, *(char**) 0x14ad030);
+			strcpy(ELEM(g_6a25a0) + 0xcc, *(char**) REFRESH_ADDR_14AD030);
 		}
 		if (g_6a2588 != -1) {
-			strcpy(ELEM(g_6a2588) + 0xcc, *(char**) 0x14ad02c);
+			strcpy(ELEM(g_6a2588) + 0xcc, *(char**) REFRESH_ADDR_14AD02C);
 		}
 		if (g_6a2584 != -1) {
-			strcpy(ELEM(g_6a2584) + 0xcc, *(char**) 0x14ad028);
+			strcpy(ELEM(g_6a2584) + 0xcc, *(char**) REFRESH_ADDR_14AD028);
 		}
 		if (g_6a2594 != -1) {
-			strcpy(ELEM(g_6a2594) + 0xcc, *(char**) 0x14ad038);
+			strcpy(ELEM(g_6a2594) + 0xcc, *(char**) REFRESH_ADDR_14AD038);
 		}
 	} else {
 		if (g_6a2578 != -1) {
@@ -275,32 +328,32 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {
 		sprintf(fr.text, str_s_A_D_i,
-			*(int*) (0x14a5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
+			*(int*) (REFRESH_ADDR_14A5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
 			*(short*) ((char*) &fr.pos + 2));
-		d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
+		d2_DrawDefaultFontText(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
 			     0x17, d2_ScreenSurface, fr.text, 0);
 	} else {
 		sprintf(fr.text, str_s_A_D_i,
-			*(int*) (0x14a5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
+			*(int*) (REFRESH_ADDR_14A5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
 			*(short*) ((char*) &fr.pos + 2));
-		d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
+		d2_DrawDefaultFontText(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
 			     0x17, d2_ScreenSurface, fr.text, 0);
 	}
 
-	fr.tmp = *(int*) 0x7f4c06 % 0x3c;
+	fr.tmp = *(int*) REFRESH_ADDR_7F4C06 % 0x3c;
 	d2_DrawSpriteFromSet(g_1040494 - 0x50, 0x11, d2_ScreenSurface,
 		     d2_GetResourceData(0x581),
-		     (fr.tmp * *(double*) 0x664108));
+		     (fr.tmp * *(double*) REFRESH_ADDR_664108));
 
-	fr.tmp = (*(int*) 0x7f4c04 & 0xffff) * 0x3c + *(int*) 0x7f4c06;
+	fr.tmp = (*(int*) REFRESH_ADDR_7F4C04 & 0xffff) * 0x3c + *(int*) REFRESH_ADDR_7F4C06;
 	d2_DrawSpriteFromSet(g_1040494 - 0x50, 0x11, d2_ScreenSurface,
 		     d2_GetResourceData(0x582),
-		     (int) (fr.tmp * *(double*) 0x662ad0
-			    * *(double*) 0x665dd0) % 0x30);
+		     (int) (fr.tmp * *(double*) REFRESH_ADDR_662AD0
+			    * *(double*) REFRESH_ADDR_665DD0) % 0x30);
 
 	if (g_67d8d4 == g_6a25a8) {
-		sprintf(fr.text, str_02i_02i, *(int*) 0x7f4c04 & 0xffff,
-			*(int*) 0x7f4c06);
+		sprintf(fr.text, str_02i_02i, *(int*) REFRESH_ADDR_7F4C04 & 0xffff,
+			*(int*) REFRESH_ADDR_7F4C06);
 		d2_SelectFont(0x54);
 		d2_DrawWordWrappedText(g_1040494 - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface,
 			     fr.text, 0x28);
@@ -313,10 +366,10 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 			d2_SetSlotVisibility(g_6a2594, 1);
 			((D2_CONTROL_TL*) d2_Controls)[g_6a2594].value_088 =
 				(int) (fmod(*(float*) (d3_ActiveCamera + 0x88),
-					    *(double*) 0x662958)
-				       * *(float*) 0x665dc8
-				       * *(double*) 0x665dc0
-				       + *(double*) 0x665db8) % 0x30;
+					    *(double*) REFRESH_ADDR_662958)
+				       * *(float*) REFRESH_ADDR_665DC8
+				       * *(double*) REFRESH_ADDR_665DC0
+				       + *(double*) REFRESH_ADDR_665DB8) % 0x30;
 			goto hidden;
 		}
 	} else if (g_6a2590 != -1) {
@@ -334,11 +387,11 @@ hidden:
 		d2_SetLabelText(g_6a25a0, fr.text);
 	}
 	sprintf(fr.text, str_fmt_i,
-		*(int*) (0x7f4e34 + gm_LocalPlayerSlot * 0x21c));
-	d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x23a, 0x17,
+		*(int*) (REFRESH_ADDR_7F4E34 + gm_LocalPlayerSlot * 0x21c));
+	d2_DrawDefaultFontText(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x23a, 0x17,
 		     d2_ScreenSurface, fr.text, 0);
 	if (g_6a257c != -1) {
-		d2_PositionControl(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc)
+		d2_PositionControl(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc)
 			     + g_772544 + 0x23d, 0x18, g_6a257c);
 	}
 
@@ -349,7 +402,7 @@ hidden:
 		}
 	} else {
 		if (g_6a2580 == -1) {
-			strcpy(fr.name, (char*) (0x868060 + gm_ActiveTownIndex * 0x2f4));
+			strcpy(fr.name, (char*) (REFRESH_ADDR_868060 + gm_ActiveTownIndex * 0x2f4));
 			strupr(fr.name);
 			sprintf(fr.buf, str_STADTWAPPEN_s, fr.name);
 			id = d2_FindResourceByName(fr.buf);
@@ -366,13 +419,13 @@ hidden:
 		if (g_77670c) {
 			if (g_6a2580 != -1) {
 				strcpy(ELEM(g_6a2580) + 0xcc,
-				       *(char**) 0x14ad03c);
+				       *(char**) REFRESH_ADDR_14AD03C);
 			}
 		} else if (g_6a2580 != -1) {
 			*(ELEM(g_6a2580) + 0xcc) = *str_empty;
 		}
 		d2_SelectFont(0x56);
-		strcpy(fr.name, (char*) (0x868080 + gm_ActiveTownIndex * 0x2f4));
+		strcpy(fr.name, (char*) (REFRESH_ADDR_868080 + gm_ActiveTownIndex * 0x2f4));
 		d2_DrawWordWrappedText(g_1040494 - 0x70, 0x5d, 0x68, 0x14, d2_ScreenSurface,
 			     fr.name, 8);
 	}
@@ -385,7 +438,7 @@ hidden:
 			si = gm_ActiveTownIndex;
 		}
 		val = gm_QueryEntitySum(
-			      *(int*) (0x7f4e18 + gm_LocalPlayerSlot * 0x21c), si)
+			      *(int*) (REFRESH_ADDR_7F4E18 + gm_LocalPlayerSlot * 0x21c), si)
 			+ g_774698;
 	} else {
 		val = gm_SumContainerCredits(*(int*) (gm_FindPublicTreasury(g_7746f8) + 0x14))
@@ -395,12 +448,12 @@ hidden:
 	if (g_6a25a4 != -1) {
 		if (val != 0) {
 			fr.tmp = gm_AmountToUnits(val, si);
-			io_FormatTextBuffer(fr.text, 0x6a2e48,
+			io_FormatTextBuffer(fr.text, REFRESH_ADDR_6A2E48,
 				     (int) (float) fr.tmp, si);
 			d2_SetLabelText(g_6a25a4, fr.text);
 		} else {
 			d2_SetLabelText(g_6a25a4,
-				     (char*) *(int*) 0x14acf20);
+				     (char*) *(int*) REFRESH_ADDR_14ACF20);
 		}
 	}
 
@@ -441,14 +494,14 @@ hidden:
 		d2_SetForm(g_77e8a0, 0);
 		d2_PositionControl(g_1040494 - g_6a4768 * 0x20 - 0x1d,
 			     *(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
-			     *(int*) (0x10161bc + d2_CurrentWindowId * 0x3cc));
+			     *(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc));
 		d2_PositionControl(g_1040494 - g_6a4768 * 0x20 - 0x4d,
 			     d2_ScreenHeight - 0x21, g_6a25fc);
 	} else {
 		d2_SetForm(g_77e8a0, 0);
 		d2_PositionControl(g_1040494 - 0x7d,
 			     *(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
-			     *(int*) (0x10161bc + d2_CurrentWindowId * 0x3cc));
+			     *(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc));
 		d2_PositionControl(g_1040494 - 0xad, d2_ScreenHeight - 0x21, g_6a25fc);
 	}
 stored:

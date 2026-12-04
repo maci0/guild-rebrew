@@ -32,7 +32,13 @@ typedef struct Stock {
 	char* store;		/* 0xb4 */
 } Stock;
 
-/* 16 building rows at 0x779160 (GOLD: 0x6f5320), stride 0x58. */
+#if defined(REBREW_GOLDDE)
+#define STOCK_ADDR(tl, de) (de)
+#else
+#define STOCK_ADDR(tl, de) (tl)
+#endif
+
+/* 16 building rows at STOCK_ADDR(0x779160, 0x7214e0) (GOLD: 0x6f5320), stride 0x58. */
 #if defined(REBREW_GOLD)
 extern int gm_GameTimeHour;
 void __cdecl d2_DestroyGuiElement(int);
@@ -52,8 +58,8 @@ void __cdecl d2_DestroyGuiElement(int);
 #define ADDR_6AA17C 0x62b06c
 #define ADDR_6AA194 0x62b084
 #else
-#define g_row(i) ((char*) (0x779160 + (i) * 0x58))
-#define D2_WIN_FONT(idx) (*(int*) ((idx) * 0x3cc + 0x10161cc))
+#define g_row(i) ((char*) (STOCK_ADDR(0x779160, 0x7214e0) + (i) * 0x58))
+#define D2_WIN_FONT(idx) (*(int*) ((idx) * 0x3cc + STOCK_ADDR(0x10161cc, 0xfbb62c)))
 #define D2_CTL_V008(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_008)
 #define D2_CTL_V03C(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_03c)
 #define D2_CTL_V05C(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_05c)
@@ -64,9 +70,9 @@ void __cdecl d2_DestroyGuiElement(int);
 #define D2_CTL_V1EC(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_1ec)
 #define D2_CTL_V1F4(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_1f4.real)
 #define D2_DESTROY_ELEM d2_DestroyElement
-#define ADDR_6AA164 0x6aa164
-#define ADDR_6AA17C 0x6aa17c
-#define ADDR_6AA194 0x6aa194
+#define ADDR_6AA164 STOCK_ADDR(0x6aa164, 0x65430c)
+#define ADDR_6AA17C STOCK_ADDR(0x6aa17c, 0x654324)
+#define ADDR_6AA194 STOCK_ADDR(0x6aa194, 0x65433c)
 #endif
 #define g_row_type(r) (*(int*) ((r) + 0x00))
 #define g_row_cat(r, k) (*(int*) ((r) + 0x04 + (k) * 4))

@@ -325,7 +325,7 @@ int __cdecl amt_InitOfficeHolders(void)
 		cm_RequestChangeAttribute();
 		k = gm_GetRangeStatId((gm_RandomMod(2) & 0xffff) + 1,
 				 (gm_RandomMod(0xc) & 0xffff) + 1);
-		k = cm_RequestAllocSpieler(3, -1, -1, gm_RandomMod(4) + 0xe, -1, k, 0, 0);
+		k = cm_RequestAllocSpieler(3, -1, -1, gm_RandomMod(4) + 0xe, -1, k, 0, 1);
 		if (k != -1) {
 			while (cm_GetCommandStatus(k) == 0) {
 				cm_StepCommandQueue();

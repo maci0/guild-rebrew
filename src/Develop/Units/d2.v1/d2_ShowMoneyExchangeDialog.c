@@ -61,8 +61,10 @@ char* __cdecl itoa(int, char*, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58a6e0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x8c8d00
+#define ADDR_7F4E18 0x79ceb8
 #else
 #define ADDR_8680B4 0x8680b4
+#define ADDR_7F4E18 0x7f4e18
 #endif
 #if defined(REBREW_GOLD)
 void __cdecl d2_DrawWindowFrame(int, int, int);
@@ -103,7 +105,7 @@ void __cdecl d2_ResetSelectedControl(void);
 #define EXCH_LOG g_6aac7c
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
-#define EXCH_PLAYER_LIST (*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4e18))
+#define EXCH_PLAYER_LIST (*(int*)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
 #define EXCH_HOVER d2_HoverTextBuffer
 #define EXCH_X(id) (((D2_CONTROL_TL*)d2_Controls)[id].x)
 #define EXCH_Y(id) (((D2_CONTROL_TL*)d2_Controls)[id].y)

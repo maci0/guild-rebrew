@@ -30,6 +30,12 @@ float __cdecl gm_RandomFloat01(void);
 int __cdecl gm_RandomMod(int n);
 void __cdecl cm_RequestLinkEvidence(int a, int b);
 
+#if defined(REBREW_GOLDDE)
+#define DUNKLE_TEXT_SINK 0x6501ec
+#else
+#define DUNKLE_TEXT_SINK 0x6a5f7c
+#endif
+
 /* ADDRESS: GOLDTL 0x00557460 */
 /* ADDRESS: GOLDDE 0x0053d7c0 */
 void __cdecl he_RunDunkleEcke(char* dlg)
@@ -110,7 +116,7 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
 			return;
 		}
-		io_FormatTextBuffer(text, 0x6a5f7c, (void*) hit);
+		io_FormatTextBuffer(text, DUNKLE_TEXT_SINK, (void*) hit);
 		e = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) dlg)->f_ac.s32);
 		if (e != 0) {
 			cm_SendCancelCharacterActions(e->entity_id.s32);

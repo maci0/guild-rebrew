@@ -62,11 +62,42 @@ double __cdecl sqrt(double);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55a440: addresses read from its body (D18) */
 #define ADDR_68149C 0x685500
 #elif defined(REBREW_GOLD)
-#define ADDR_68149C 0x68149c
+#define ADDR_68149C 0x602834
 extern int gm_AllEntitiesControllable;
 extern unsigned char* lpGebaeudeINST;
 #else
 #define ADDR_68149C 0x68149c
+#endif
+#if defined(REBREW_GOLDDE)
+#define HAUSBAU_VISITOR 0x57da80
+#define HAUSBAU_SCRIPT_A 0x6a7dd4
+#define HAUSBAU_CALLBACK 0x559d10
+#define HAUSBAU_FORMAT 0x6a7d60
+#define HAUSBAU_SCRIPT_B 0x6a7db8
+#define HAUSBAU_SCRIPT_C 0x6a7da0
+#define HAUSBAU_MESSAGE 0x6a7d8c
+#define HAUSBAU_VOICE 0x6a7d7c
+#define HAUSBAU_FINAL 0x6a7d68
+#elif defined(REBREW_GOLD)
+#define HAUSBAU_VISITOR 0x58fa00
+#define HAUSBAU_SCRIPT_A 0x628d84
+#define HAUSBAU_CALLBACK 0x56b9a0
+#define HAUSBAU_FORMAT 0x628d10
+#define HAUSBAU_SCRIPT_B 0x628d68
+#define HAUSBAU_SCRIPT_C 0x628d50
+#define HAUSBAU_MESSAGE 0x628d3c
+#define HAUSBAU_VOICE 0x628d2c
+#define HAUSBAU_FINAL 0x628d18
+#else
+#define HAUSBAU_VISITOR 0x5982d0
+#define HAUSBAU_SCRIPT_A 0x6a7dd4
+#define HAUSBAU_CALLBACK 0x573d90
+#define HAUSBAU_FORMAT 0x6a7d60
+#define HAUSBAU_SCRIPT_B 0x6a7db8
+#define HAUSBAU_SCRIPT_C 0x6a7da0
+#define HAUSBAU_MESSAGE 0x6a7d8c
+#define HAUSBAU_VOICE 0x6a7d7c
+#define HAUSBAU_FINAL 0x6a7d68
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDE 0x0055a440 */
@@ -246,7 +277,7 @@ LfailB:
 		for (v11 = 0; v11 < 33; v11++) {
 			v18[v11] = 0;
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, 0x5982d0, v18);
+		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
 		((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = 0;
 		v21 = 0.0f;
 		if (v18[32] > 0) {
@@ -255,9 +286,9 @@ LfailB:
 				v8 = v18[v11];
 				v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
 				if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
-					v24 = evt_LoadGfxScript((char*) 0x6a7dd4);
+					v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
 					if (v24) {
-						evt_CallScriptFunction(v24, 4, v14, v8, 0x573d90, buildAction);
+						evt_CallScriptFunction(v24, 4, v14, v8, HAUSBAU_CALLBACK, buildAction);
 						*(int*) (v24 + 0x104) = 0;
 						*(int*) (v24 + 0xc8c) = 1;
 						evt_RunGfxScript(v24);
@@ -289,7 +320,7 @@ LfailB:
 		for (v11 = 0; v11 < 33; v11++) {
 			v18[v11] = 0;
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, 0x5982d0, v18);
+		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
 		for (v11 = 0; v11 < v18[32]; v11++) {
 			if (g_773dd8) {
 				d3_RemoveSubTreeFromCellTree(v18[v11], g_773dd8);
@@ -326,7 +357,7 @@ LfailB:
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc == -1 && ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 >= 2) {
 			d3_SelectSceneContext(0, 1);
-			sprintf(v19, (char*) 0x6a7d60, ((HE_ACTION_RECORD*) buildAction)->serial);
+			sprintf(v19, (char*) HAUSBAU_FORMAT, ((HE_ACTION_RECORD*) buildAction)->serial);
 			v8 = d3_FindSceneObject(0, 0x1c0, 0, v19);
 			d3_TransformPoint((char*) v8, (char*) (v8 + 0x4c), (float*) v20);
 			v21 = 1e+35f;
@@ -349,7 +380,7 @@ LfailB:
 				}
 				v11 += 0xa9;
 			} while (v11 < 0xa900);
-			if (v13 && v8 && (v24 = evt_LoadGfxScript((char*) 0x6a7db8)) != 0) {
+			if (v13 && v8 && (v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_B)) != 0) {
 				evt_CallScriptFunction(v24, 3, v8, v13, 2);
 				*(int*) (v24 + 0xc8c) = 1;
 				*(int*) (v24 + 0x104) = 0;
@@ -418,7 +449,7 @@ LfailB:
 			if (*(int*) (((BUILDING_RECORD*) v15)->f_61.s32 + 0x1ec)) {
 				if (d3_ComputeObjectBoundingSphere(((BUILDING_RECORD*) v15)->f_61.s32, (int) d3_ActiveCamera, v17, &v21)) {
 					v31 = (v21 * 1.8);
-					v8 = evt_LoadGfxScript((char*) 0x6a7da0);
+					v8 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_C);
 					if (v8) {
 						evt_CallScriptFunction(v8, 6, (int) v17[0], (int) v17[1], (int) v17[2],
 							(int) v21, v31, ((BUILDING_RECORD*) v15)->f_61.s32);
@@ -443,15 +474,15 @@ LfailB:
 						io_FormatTextBuffer(messageText, 0x1c2f, v15);
 						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
 							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 1, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
-							(char*) 0x6a7d8c);
+							(char*) HAUSBAU_MESSAGE);
 					}
 					else {
 						io_FormatTextBuffer(messageText, 0x1c27, v15);
 						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
 							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 0, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
-							(char*) 0x6a7d8c);
+							(char*) HAUSBAU_MESSAGE);
 					}
-					sb_PlayVoice((int) g_7747b8, 0x6a7d7c, 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayVoice((int) g_7747b8, HAUSBAU_VOICE, 1, 0x3f, 0x7f, 0, 0);
 				}
 				v9 = gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind;
 				if (v9 == 6 || v9 == 5) {
@@ -462,7 +493,7 @@ LfailB:
 							io_FormatTextBuffer(messageText, 0x1c30, ((BUILDING_RECORD*) v15)->slot_index.u16,
 								(void*) (*v15 * 0xe + 0x48e));
 							fcn_00545e80(*(int*) v27, -1, messageText, 0, 0x607, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
-								(char*) 0x6a7d68);
+								(char*) HAUSBAU_FINAL);
 						}
 						v27 += sizeof(ENTITY_RECORD);
 					} while (v27 < (int) (gm_EntitySlotTable + 0x65404));

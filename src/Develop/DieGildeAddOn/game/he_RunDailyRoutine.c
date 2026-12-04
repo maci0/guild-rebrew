@@ -43,7 +43,14 @@ int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 #else
 #define ADDR_85A20C 0x85a20c
 #endif
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDE)
+#define DAILY_7F4E0C 0x79ceac
+#define DAILY_7F4E04 0x79cea4
+#define DAILY_7F4E24 0x79cec4
+#define DAILY_85A204 0x8022a4
+#define DAILY_85A224 0x8022c4
+#define DAILY_7F4CA2 0x79cd42
+#elif defined(REBREW_GOLD)
 #define DAILY_7F4E0C 0x770cec
 #define DAILY_7F4E04 0x770ce4
 #define DAILY_7F4E24 0x770d04

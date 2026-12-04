@@ -104,6 +104,18 @@ typedef struct BGF_OBJ {
 
 BGF_OBJ* __cdecl d3_LoadFastChunk(char*, char*, char*, int, int);
 
+#if defined(REBREW_GOLDDE)
+#define AGF_STREAM 0x6612fc
+#define AGF_ANGLE_B 0x615c08
+#define AGF_ANGLE_A 0x615bc8
+#define AGF_TEXTURES 0xfe58f8
+#else
+#define AGF_STREAM 0x6b7fdc
+#define AGF_ANGLE_B 0x662d08
+#define AGF_ANGLE_A 0x662cc8
+#define AGF_TEXTURES 0x104049c
+#endif
+
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044b480 */
 /* ADDRESS: GOLDDE 0x00441920 */
@@ -190,7 +202,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	    add ecx, ebx
 	    rep stosb
 	}
-	stream = vfs_Tfopen(buf, str_rb, *(void**) 0x6b7fdc);
+	stream = vfs_Tfopen(buf, str_rb, *(void**) AGF_STREAM);
 	if (stream == 0) {
 		goto done;
 	}
@@ -244,10 +256,10 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	/* Build the transformed point array, three floats per point. */
 	obj->anzahl_punkte = hdr.anzahl_poi;
 	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, str_d3_io_LoadAGF_poi);
-	sb = sin(*(double*) 0x662d08);
-	cb = cos(*(double*) 0x662d08);
-	sa = sin(*(double*) 0x662cc8);
-	ca = cos(*(double*) 0x662cc8);
+	sb = sin(*(double*) AGF_ANGLE_B);
+	cb = cos(*(double*) AGF_ANGLE_B);
+	sa = sin(*(double*) AGF_ANGLE_A);
+	ca = cos(*(double*) AGF_ANGLE_A);
 	for (i = 0; i < obj->anzahl_punkte; i++) {
 		off = i * 0x18;
 		ay = *(float*) ((char*) hdr.poi + off + 4);
@@ -480,7 +492,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 		}
 		r = (void*) d3_LoadOrReuseTexture(obj->texnamen + i * 0x40, info, c1, c2);
 		if (r != 0) {
-			idx = ((int) r - *(int*) 0x104049c) / 0x70;
+			idx = ((int) r - *(int*) AGF_TEXTURES) / 0x70;
 		}
 		else {
 			idx = -1;

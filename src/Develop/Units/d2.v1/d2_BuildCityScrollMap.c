@@ -86,8 +86,13 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_FIND d3_FindSceneObjectGold
 #else
 #define CITY_GRID tp_ch_PathGrid
+#if defined(REBREW_GOLDDE)
+#define CITY_BASE_X 0x8103ec
+#define CITY_BASE_Y 0x8103f0
+#else
 #define CITY_BASE_X 0x86834c
 #define CITY_BASE_Y 0x868350
+#endif
 #define CITY_SCALE g_6ab3e0
 #define CITY_TOWNS gm_TownTable
 #define CITY_ENTITY(i) (&((ENTITY_RECORD*)gm_EntitySlotTable)[i])

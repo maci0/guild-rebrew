@@ -23,7 +23,9 @@ extern char str_NACHRICHTEN_HS_37[19];
  * each stamped object counts down, and expired ones are released with their
  * effect and sound. */
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a8590: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define STAMPED_MESSAGE_TEXT ((char*)0x62cffc)
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a8590: addresses read from its body (D18) */
 #define STAMPED_MESSAGE_TEXT str_NACHRICHTEN_HS_37
 #else
 #define STAMPED_MESSAGE_TEXT ((char*)0x6ac758)

@@ -49,6 +49,14 @@ extern unsigned short gm_GameTimeHour;
 #endif
 typedef struct Master47de Master47de;
 
+#if defined(REBREW_GOLD)
+#define PLAN_ADDR(tl, gold, de) (gold)
+#elif defined(REBREW_GOLDDE)
+#define PLAN_ADDR(tl, gold, de) (de)
+#else
+#define PLAN_ADDR(tl, gold, de) (tl)
+#endif
+
 /* ADDRESS: GOLDTL 0x00483480 */
 /* ADDRESS: GOLDDE 0x00472430 */
 void __cdecl ai_PlanMasterProduction(Master47de* master)
@@ -144,7 +152,7 @@ void __cdecl ai_PlanMasterProduction(Master47de* master)
 		}
 	}
 type6:
-	if (*(char *) ((int) *(unsigned short *) (((ENTITY_SLOT*) entityRecord)->home_building.s32 + 0x27) * 0x21c + 0x7f4ca2) == 6) {
+	if (*(char *) ((int) *(unsigned short *) (((ENTITY_SLOT*) entityRecord)->home_building.s32 + 0x27) * 0x21c + PLAN_ADDR(0x7f4ca2, 0x770b82, 0x79cd42)) == 6) {
 		gate = hp_PickWeightedProdItem(((ENTITY_SLOT*) entityRecord)->home_building.s32);
 		if (gate != 0) {
 			for (i = 0; i < 0x20; i++) {
@@ -286,7 +294,7 @@ tail:
 				src = (int *) ((char *) fl - 0x50);
 				pt = (unsigned short *) (fl[-0x15] * 0x41 + 0x26 + *(int *) ADDR_99EC10);
 				for (k = 0; k < 4; k++) {
-					if (*(int *) (*src * 0x40 + 0x100b0e8) < (int) (unsigned int) *pt) {
+					if (*(int *) (*src * 0x40 + PLAN_ADDR(0x100b0e8, 0xf86a68, 0xfb2c28)) < (int) (unsigned int) *pt) {
 						*fl &= 0xfffffff7u;
 					}
 					pt++;
@@ -308,7 +316,7 @@ tail:
 		int *pp;
 		int n;
 
-		pp = (int *) 0x100b0c4;
+		pp = (int *) PLAN_ADDR(0x100b0c4, 0xf86a44, 0xfb2c04);
 		for (n = ai_ResourceCount; n > 0; n--) {
 			if ((pp[0xe] & 0x400) != 0 && (pp[0xe] & 0x10) != 0 && *pp >= 0) {
 				unsigned int *fl;
@@ -329,7 +337,7 @@ tail:
 			int j;
 
 			src = pp - 1;
-			dst = g_100dc38 * 0x58 + 0x100dc60;
+			dst = g_100dc38 * 0x58 + PLAN_ADDR(0x100dc60, 0xf895e0, 0xfb57a0);
 			*(PRODUCTION_GOODS_RECORD *) dst = *(PRODUCTION_GOODS_RECORD *) src;
 			for (j = 0; j < 4; j++) {
 				int id;
@@ -341,7 +349,7 @@ tail:
 
 					s2 = (int *) ((char *) ai_ResourceRequests + id * 0x40);
 					d2 = (int *) ((*(int *) (g_100dc38 * 4 + ADDR_100DC40) +
-						       g_100dc38 * 4) * 0x40 + 0x100df20);
+						       g_100dc38 * 4) * 0x40 + PLAN_ADDR(0x100df20, 0xf898a0, 0xfb5a60));
 					*(MEISTER_COPY_BLK64 *) d2 = *(MEISTER_COPY_BLK64 *) s2;
 					*(int *) (g_100dc38 * 4 + ADDR_100DC40) += 1;
 				}
@@ -352,8 +360,8 @@ tail:
 	}
 	ai_CancelBlockedActions(entityRecord, 4);
 	arg.cur = 0;
-	sp = (void *) 0x7f4ca2;
-	while ((int) sp < 0x85a0a2) {
+	sp = (void *) PLAN_ADDR(0x7f4ca2, 0x770b82, 0x79cd42);
+	while ((int) sp < PLAN_ADDR(0x85a0a2, 0x7d5f82, 0x802142)) {
 		if (*((char *) sp + 6) != 0 && *(short *) ((char *) sp - 2) != -1 &&
 		    *(char *) sp != 0xa) {
 			if (*(int *) ((char *) sp + 0x16a) == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
@@ -417,7 +425,7 @@ tail:
 				if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && g_100dc3c < 4) {
 					int dst;
 
-					dst = g_100dc3c * 0x58 + 0x100ddc0;
+					dst = g_100dc3c * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
 					*(PRODUCTION_GOODS_RECORD *) dst = *(PRODUCTION_GOODS_RECORD *) arg.entry;
 					g_100dc3c += 1;
 				}
@@ -429,7 +437,7 @@ tail:
 			if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && g_100dc3c < 4) {
 				int dst;
 
-				dst = g_100dc3c * 0x58 + 0x100ddc0;
+				dst = g_100dc3c * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
 				*(PRODUCTION_GOODS_RECORD *) dst = *(PRODUCTION_GOODS_RECORD *) arg.entry;
 				g_100dc3c += 1;
 			}

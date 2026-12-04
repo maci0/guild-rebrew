@@ -23,6 +23,12 @@ int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLDDE)
+#define SESSION_FRAME_CALLBACK ((void*)0x4c8d00)
+#else
+#define SESSION_FRAME_CALLBACK ((void*)0x4dc230)
+#endif
+
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDE 0x004c8e70 */
 int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int* a3)
@@ -82,7 +88,7 @@ int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int
 	    0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(n, 0x5dc, 1);
 	d2_DialogButtonAction = -1;
-	while (main_RunFrameLoop((void*) 0x4dc230, cut_EventLoopFlags) != 0) {
+	while (main_RunFrameLoop(SESSION_FRAME_CALLBACK, cut_EventLoopFlags) != 0) {
 		if (d2_UpdateProgressBar(n, 0, 0) != 0) {
 			if (d2_DialogButtonAction != -1) {
 				for (i = 0; i < found; i++) {

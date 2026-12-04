@@ -68,6 +68,15 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 extern int d3_ViewportRect[4];
+#if defined(REBREW_GOLDDE)
+#define SKY_VIEW_TOP 0xfe7874
+#define SKY_VIEW_RIGHT 0xfe7878
+#define SKY_VIEW_BOTTOM 0xfe787c
+#else
+#define SKY_VIEW_TOP 0x1042574
+#define SKY_VIEW_RIGHT 0x1042578
+#define SKY_VIEW_BOTTOM 0x104257c
+#endif
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDE 0x0044e5c0 */
 char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
@@ -108,12 +117,12 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 				(((((unsigned char*) layer)[0x2a] << 8) | ((unsigned char*) dome)[0xa]) << 8
 				| ((unsigned char*) dome)[9]) << 8 | ((unsigned char*) dome)[8];
 		}
-		xstep = (float) (*(int*) 0x1042578 - d3_ViewportRect[0]) * 0.1428571492433548f;
-		ystep = (float) (*(int*) 0x104257c - *(int*) 0x1042574) * 0.2f;
+		xstep = (float) (*(int*) SKY_VIEW_RIGHT - d3_ViewportRect[0]) * 0.1428571492433548f;
+		ystep = (float) (*(int*) SKY_VIEW_BOTTOM - *(int*) SKY_VIEW_TOP) * 0.2f;
 		obj = *(void**) dome;
 		(*(void (__stdcall**) (void*, int, int, void**, int)) (*(int*) obj + 0x2c))(obj, 0,
 			*(int*) (dome + 0xc) << 5, &buf, 0x2000);
-		y = *(int*) 0x1042574; uv = (float*) (dome + 0x94);
+		y = *(int*) SKY_VIEW_TOP; uv = (float*) (dome + 0x94);
 		row = 0; do {
 			x = d3_ViewportRect[0];
 			for (col_idx = 8; col_idx != 0; col_idx--, row++) {

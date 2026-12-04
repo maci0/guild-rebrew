@@ -31,6 +31,10 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 #define SELL_SET_VALUES d2_SetElementValue
 #define SELL_FORM 0x62ce8c
 #define SELL_REJECT_SLOT 0x144013c
+#elif defined(REBREW_GOLDDE)
+#define SELL_SET_VALUES d2_CreateGuiWindow
+#define SELL_FORM 0x656144
+#define SELL_REJECT_SLOT 0x14501fc
 #else
 #define SELL_SET_VALUES d2_CreateGuiWindow
 #define SELL_FORM 0x6ac5d8
