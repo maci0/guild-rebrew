@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 // SIZE 0x3dc
 struct SCENE_CONTEXT_SLOT {
@@ -9,10 +10,8 @@ struct SCENE_CONTEXT_SLOT {
 extern char tp_ch_PathGrid[];
 
 
-
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_FreeQuadtreeNode(int);
-void __cdecl d3_ClearSceneState(void);
 void __cdecl gv_Free3Fields(int);
 
 /* ADDRESS: GOLDDE 0x004fb600 */

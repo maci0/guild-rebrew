@@ -1,13 +1,11 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[] = "_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00";
 extern char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[];
 char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[] = "_PA_WERBUNG_EVENT_ZUSAGE_M1_00";
 extern char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[];
 /* Owned (both targets) by src/GOLDTL.he_SetActionSubject.c. */
-extern char gm_EntityIdField[];
-
-
 
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);

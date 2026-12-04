@@ -1,5 +1,4 @@
-extern unsigned char* lpGebaeudePROT;
-extern char* lpObjektePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d3/client_scene_loader.h"

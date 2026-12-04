@@ -1,7 +1,6 @@
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/net/net.h"
 
 #pragma pack(push, 1)
 typedef struct node99 {
@@ -25,9 +24,6 @@ extern char* g_14cbca4;
 extern volatile int gm_GameTicks;
 extern unsigned int g_aecde4;
 
-void __cdecl cm_SendCommandQueueInit(void);
-int __cdecl cm_RecvSceneInitPacket(void);
-void __cdecl nt_CloseClientConnection(void);
 
 /* ADDRESS: GOLDDE 0x004b1800 */
 void __cdecl cm_ResetCommandQueue(void)

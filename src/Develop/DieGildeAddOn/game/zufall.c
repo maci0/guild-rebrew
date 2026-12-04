@@ -5,12 +5,12 @@
  * /OPT:REF discards them. The file name is not attested; it sorts after
  * spiel.c, where the object links. */
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_const_1_over_32767;
 
 extern int __cdecl rand(void);
 extern void __cdecl srand(unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-extern const float g_const_0_0;
 extern float g_const_neg_1_0;
 
 /* Returns a random integer in [0, n), or 0 for n == 0. */

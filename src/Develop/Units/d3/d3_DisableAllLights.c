@@ -2,7 +2,7 @@ typedef int(__stdcall* Fn3)(void* self, int a, int b);
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern void* d3_ActiveLights;
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00450c70 */
 void __cdecl d3_DisableAllLights(void)

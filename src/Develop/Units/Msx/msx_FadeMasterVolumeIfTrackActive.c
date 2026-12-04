@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/client_sound.h"
+#include "Develop/Units/Msx/msx.h"
 
-void __cdecl FadeMasterVolume(float volume, int duration);
 
 /* ADDRESS: GOLD 0x004c24c0 */
 /* ADDRESS: GOLDDE 0x004b0840 */

@@ -1,3 +1,6 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -7,15 +10,9 @@ extern char str_Aufklappen_s[13];
 extern char str_Buch_Seite_i_oben_ns_nm[24];
 extern char str_Buch_Seite_i_unten_ns_nm[25];
 extern char str_f3_sv_OpenBook_b[17];
-extern void *__cdecl m_alloc(unsigned int size, const char *tag);
-extern void __cdecl m_FreeTracked(void *p);
-extern int __cdecl d3_FindSceneObjectByName(int a0, int a1);
 extern void __cdecl d3_SetObjectVisible(int a0, int a1);
 extern int __cdecl d3_CreateSceneModelObject(int a0, int a1, int a2, int a3);
 extern int __cdecl d2_CreateRenderableForm(int a0, int a1, int a2);
-extern void __cdecl d2_CaptureFormPageTextures(int a0, char *a1, char *a2);
-extern void __cdecl d2_RenderFormToTextures(int a0);
-extern void __cdecl d2_SetGroupVisibility(int a0, int a1);
 extern void __cdecl d3_SetFogEnabled(int a0);
 extern void __cdecl sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a6);
 

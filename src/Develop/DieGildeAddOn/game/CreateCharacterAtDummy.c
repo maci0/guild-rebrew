@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern char* evt_CurrentScript;
@@ -8,7 +9,6 @@ void __cdecl evt_LogScriptError(char*, int, const char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
 void __cdecl d3_SetObjectRotation(void*, float*);
 void __cdecl d3_SetNodePosition(void*, float*);
 

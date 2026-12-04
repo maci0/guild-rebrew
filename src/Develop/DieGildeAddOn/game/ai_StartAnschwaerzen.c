@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Blk24 {
@@ -13,7 +14,6 @@ typedef struct Blk24 {
 
 unsigned short __cdecl gm_RandomMod(int n);
 unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-int __cdecl ai_SelectAnschwaerzenTargets(short* a1, int a2, char* a3);
 int __cdecl ai_SelectBestMethod(int kind, unsigned short id, int n, Blk24* b1, Blk24* b2);
 
 /* ADDRESS: GOLDTL 0x0049cd00 */
@@ -29,8 +29,6 @@ int __cdecl ai_StartAnschwaerzen(int a1, char* ent, int a3, Blk24* o1, Blk24* o2
 		return 0;
 	}
 	if (*(char**) (ent + 0x170) == 0 && *(unsigned char*) (ent + 2) != 3) {
-
-
 
 
 		b1.kind = 5;

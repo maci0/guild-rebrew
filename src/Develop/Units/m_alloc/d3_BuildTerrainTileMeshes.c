@@ -11,11 +11,10 @@
  * step, +0x8030 vertex step.
  */
 
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdlib.h>
 #include <string.h>
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

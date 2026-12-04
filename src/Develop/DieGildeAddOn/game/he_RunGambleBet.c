@@ -1,6 +1,4 @@
-extern char gm_EntitySlotTable[];
-extern char gm_EntityIdField[];
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl io_FormatTextBuffer(char* dst, int id, ...);

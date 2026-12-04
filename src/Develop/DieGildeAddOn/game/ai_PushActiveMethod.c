@@ -1,4 +1,4 @@
-extern int ai_ActiveMethodCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 #define VA_100AF80 0xf86900
 #else

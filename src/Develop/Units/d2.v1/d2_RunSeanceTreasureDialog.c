@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -13,27 +12,16 @@ struct house {
 	char pad8[0x214];
 };
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern char g_6a96d8[];
 extern char g_6a9828[];
 extern char g_6a9814[];
-extern float g_6628d8;
 extern float flt_1_0;
-extern float g_6628bc;
 
-char* __cdecl d2_RunSeance(char*, char*);
-float __cdecl gv_CalcSeanceBonus(char*);
 float __cdecl gm_RandomFloat01(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_object.h"

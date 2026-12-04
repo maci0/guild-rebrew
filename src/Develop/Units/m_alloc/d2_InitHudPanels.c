@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 // SIZE 0x5c
@@ -52,9 +50,7 @@ extern int tp_d2_GroundplanSurface;
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 void __cdecl d2_SetClipRect(int, int, int, int);
-int __cdecl d2_AllocHudRectSlot(int, int, int, int, int);
 int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_CenterWindow(int, unsigned char);
 Surface* __cdecl d2_CreateSurface(SurfaceDesc*, int);
 int __cdecl d2_LockSurface(Surface*);
 void __cdecl d2_DrawShapeToArgbSurface(int, int, char*, Surface*);

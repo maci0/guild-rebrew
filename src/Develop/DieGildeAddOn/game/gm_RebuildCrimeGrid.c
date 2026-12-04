@@ -5,7 +5,6 @@ BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int __cdecl gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 void __cdecl gm_GetLawEntry(unsigned char a1, char* a2);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char gm_CitySkillAverages[16];
 extern char cm_CrimeRecords[];
 #if defined(REBREW_GOLD)
 #define CRIME_GRID_START 0x91ae6c
@@ -33,9 +32,6 @@ void __cdecl gm_RebuildCrimeGrid(void)
 	int v9;
 	int v10;
 	int v11;
-
-
-
 
 
 	int stats[9];

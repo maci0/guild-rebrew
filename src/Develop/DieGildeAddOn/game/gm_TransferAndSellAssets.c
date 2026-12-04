@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern double g_662a20;
 extern double g_664f18;
-extern double dbl_0_01;
 
 char* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl gm_AccumulateTyped2(char* entity);

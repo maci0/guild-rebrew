@@ -2,11 +2,11 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
+#include "Develop/Units/net/net.h"
 extern char str_Effekte_geb_upgrade_esc[24];
 extern char str_sgebaeude_s_c_ogr[22];
 extern int gm_GameTime;
 
-extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 extern char* lpGebaeudePROT;
 extern char g_7f4ca9[];

@@ -19,7 +19,6 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ProjectMapCoordToScreen(char*, int, int);
 void __cdecl d2_FormatPriceText(int, int);
 void __cdecl d2_PositionControl(int, int, int);
-int __cdecl gm_IsActionAllowedForEntity(unsigned short*, int*, unsigned char*);
 char* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d2_UpdateWindowScroll(int);
@@ -38,7 +37,6 @@ typedef struct ScrollSlot {
 #define g_town_count(t) (*(int*) ((t) + 0x27a4))
 #define g_entity_type(t) ((unsigned char*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(t)]))
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char gm_TownTable[];
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

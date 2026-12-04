@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int gm_AllEntitiesControllable;
@@ -17,15 +15,9 @@ extern int g_14b56f0;
 extern int g_14ad100;
 extern int g_14b5734;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl he_DispatchEntityInteractReturn(int);
-void __cdecl d2_StartGrabpflege(int);
-void __cdecl d2_RunLiegeplanDialog(int);
 void __cdecl d2_OpenTransportPanel(int);
-void __cdecl d2_OpenFriedhofFogDialog(int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
 
 /* ADDRESS: GOLDDE 0x00574d60 */
 void __cdecl d2_RunFriedhofActions(int arg)

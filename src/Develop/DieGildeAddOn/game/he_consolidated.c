@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 #ifdef REBREW_GOLD
@@ -13,16 +15,12 @@ struct CUTSCENE_EVENT_SLOT {
 	char rest[0x110];
 };
 
-extern char cut_Cutscenes[];
 
 void __cdecl cut_HandleOfficeSessionStep(void);
 void __cdecl cut_HandleOfficeSessionEvent(void);
 void __cdecl cut_SelectDuellResponse(void);
-void __cdecl d2_RunDuellPromptDialog(void);
-void __cdecl cut_NoopTobyCutsceneStep(void);
 void __cdecl cut_RunAuctionBidDialog(void);
 void __cdecl cut_HandleAuctionEvent(void);
-void __cdecl cut_MainDuell(char*);
 
 /* ADDRESS: GOLD 0x004e5730 */
 /* ADDRESS: GOLDTL 0x004e7160 */

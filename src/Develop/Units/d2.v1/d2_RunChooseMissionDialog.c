@@ -1,12 +1,10 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_68116c[];
 extern char g_681164[];
 extern unsigned char gm_PlayerCount;
 signed char gm_SelectedMissionIndex = 254;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char io_LastKeyScancode;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int main_LoopFlags;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -14,12 +12,8 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_ChooseMission(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 

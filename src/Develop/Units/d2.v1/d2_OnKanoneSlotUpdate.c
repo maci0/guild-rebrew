@@ -1,10 +1,10 @@
 /* Inferred private view: only the index and 56-byte copy extent are known. */
+#include "Develop/Units/d2.v1/d2_gui.h"
 struct DATENSATZ_KOPIE {
 	int index;
 	unsigned char unbekannt_04[52];
 };
 
-extern char d2_KanoneHitTable[];
 extern int g_774a1c;
 
 /* ADDRESS: GOLDTL 0x00586bd0 */

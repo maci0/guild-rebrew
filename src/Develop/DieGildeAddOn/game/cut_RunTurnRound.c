@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
 
@@ -64,7 +65,6 @@ int __cdecl cm_RequestSendCutInfo(int, int);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl cut_AreAllPlayersDone(unsigned char*);
-void __cdecl d2_AppendPendingPlayerNames(unsigned char*);
 int __cdecl main_RunFrameLoop(int, int);
 int __cdecl cut_FindPrevActiveSlot(unsigned char*, int);
 void __cdecl cut_SetRandSeed(int);

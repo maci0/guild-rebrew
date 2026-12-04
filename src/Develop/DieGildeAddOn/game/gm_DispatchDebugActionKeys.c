@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_SelectedBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char io_LastKeyScancode;
 
 typedef struct {
 	unsigned char kind;
@@ -16,16 +16,12 @@ typedef struct {
 // SIZE 0x18
 
 char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 int __cdecl ai_StartGraveyardOwner(int, char*, int, Blk24*, Blk24*);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_ComputeCannonShot(char*, char*, int);
-int __cdecl ai_FireCannonVolley(char*, char*);
 void __cdecl d2_OpenBlutracheDialog(char*);
 void __cdecl d2_ShowBlutracheDialog(int);
 void __cdecl d2_RunEhrerbietungDialog(int);
 void __cdecl d2_RunKanoneUI(int);
-int __cdecl d2_RunCardGameDialog(void);
 
 /* ADDRESS: GOLDTL 0x005359c0 */
 int __cdecl gm_DispatchDebugActionKeys(void)

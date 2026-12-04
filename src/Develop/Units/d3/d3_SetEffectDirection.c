@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m);
-void __cdecl d3_MatrixToEulerAngles(float* m, float* v);
 void __cdecl d3_SetObjectRotation(char* p, float* v);
 
 /* ADDRESS: GOLD 0x00455a30 */

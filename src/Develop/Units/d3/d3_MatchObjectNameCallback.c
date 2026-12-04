@@ -1,4 +1,4 @@
-extern int d3_FoundSceneObject;
+#include "Develop/Units/d3/d3_object.h"
 
 
 int __cdecl strcmpi(int, int);

@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	unsigned char id;
 	char pad[0x23];
@@ -6,7 +7,6 @@ typedef struct {
 
 int __cdecl gm_FindLawByKindAndSub(char*, int, Rec24*);
 int __cdecl gm_FormatLawName(void*, int);
-int __cdecl d2_ShowGesetzDialog(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f5f00 */

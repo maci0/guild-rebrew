@@ -1,36 +1,20 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
-
-
-
 
 
 // SIZE 0xe
 
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6a3438;
 extern int g_6a3434;
 extern int g_6a3430;
-extern int ai_DispatchedTradeCount;
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int __cdecl gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
-void __cdecl he_RunDueActions(void);
-void __cdecl gm_StepCityPopulation(void);
-void __cdecl gm_CollectPopulationStats(void);
-void __cdecl ai_UpdateAllEntityDrives(void);
-void __cdecl ai_EvaluateMeister(char*);
-void __cdecl ai_StepEntityTurns(void);
-void __cdecl gm_TickStampedItems(void);
-void __cdecl gm_UpdateGraveyardFlags(void);
 
 /* ADDRESS: GOLDDE 0x004b6c20 */
 int __cdecl cm_ExAdvanceGameTick(char* x, char* out)

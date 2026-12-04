@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-
-extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3240 */

@@ -33,9 +33,6 @@ extern char s_6a3ff4[]; /* "Glauben" */
 extern char s_6a3fe0[]; /* "Menu\\CHOOSEPLAYER" */
 
 int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_SelectRadioGroup(int, int);
 void __cdecl d2_UpdateRadioGroup(int);
 #if defined(REBREW_GOLD)
 int __cdecl d2_AddElementToWindow(short, short, int, int);
@@ -54,7 +51,6 @@ void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGuiWindow(int, ...);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);

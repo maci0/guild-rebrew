@@ -1,4 +1,4 @@
-int __cdecl d3_ComputeTriangleHeightRange(void* o, void* a, void* b, void* c, void* d, void* e);
+#include "Develop/Units/d3/d3_object.h"
 
 /* The helper writes two floats through its first pointer pair and reads one
  * 3-float point from each of its three value slots. Two probes run over the

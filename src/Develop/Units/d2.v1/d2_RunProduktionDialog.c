@@ -48,12 +48,13 @@
 #define PROD_WINDOW_LIMIT 0x10161b4
 #endif
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* Runs the town trade/settlement dialog: opens the window, collects the shop
    list, draws the goods rows and processes input until the player closes it. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_ROW;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_Handel_Handel_PRODUKTION[25];
@@ -76,14 +77,11 @@ int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
 int __cdecl d2_DispatchTutorialEvent(int, void*, int, unsigned int);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl cm_GetCommandResult(int);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl he_AssignActionSlot(void*, int, int, int);
 void __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_CanCloseWindowDuringTutorial(void);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetMsgField(int, int);
 void __cdecl itoa(int, int*, int);

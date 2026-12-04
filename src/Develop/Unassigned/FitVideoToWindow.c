@@ -1,3 +1,4 @@
+#include "Develop/Unassigned/unassigned.h"
 struct VIDEO_WIN_OBJ;
 
 // SIZE 0xa4
@@ -23,8 +24,6 @@ struct VIDEO_FIT_RECT {
 };
 
 __declspec(dllimport) int __stdcall GetClientRect(void*, struct VIDEO_FIT_RECT*);
-
-char* __cdecl FindVideoById(int);
 
 
 /* Fits a video into its window: stretched to the window width keeping the

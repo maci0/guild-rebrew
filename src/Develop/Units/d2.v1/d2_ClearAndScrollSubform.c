@@ -1,11 +1,11 @@
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearWindowChildren(int, int);
-void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 
-extern int d2_CurrentWindowId;
 
 #if defined(REBREW_GOLD)
 /* Selects form stage `stage` and clears its window. With a text stage other than -1, fills it,

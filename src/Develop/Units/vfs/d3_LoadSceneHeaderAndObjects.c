@@ -17,7 +17,6 @@ typedef struct {
 } Slot;
 
 extern struct VFS_DIR* vfs_RootDir;
-extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 extern char g_1041d80[];
 
@@ -27,7 +26,6 @@ int __cdecl vfs_ReadDword(void* stream, void* dst);
 void __cdecl vfs_ReadVec3(void* stream, void* dst);
 int __cdecl vfs_ReadByte(void* stream, void* dst);
 int __cdecl d3_GetSceneVersionSlotCount(int);
-void __cdecl d3_SetFog(float, float, int);
 void __cdecl rd_object(void*, int, int, int);
 #include "Develop/Units/vfs/vfs.h"
 

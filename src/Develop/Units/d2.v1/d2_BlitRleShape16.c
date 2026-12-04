@@ -1,6 +1,6 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 extern int g_67d96c;
-extern unsigned short shp_HalfPixelMask16;
 
 void __cdecl d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 {

@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 char* __cdecl d3_SelectObjectLod(char* object);
-void __cdecl d3_UpdateObjectLodMesh(void* obj);
 void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 
-extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00452ee0 */
 void __cdecl d3_UpdateObjectLodAndLighting(char* o)
 {

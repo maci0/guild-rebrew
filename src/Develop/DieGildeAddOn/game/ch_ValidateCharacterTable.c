@@ -1,6 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void* ch_CharacterSlots[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl ch_ValidateCharacterTable(void)

@@ -12,6 +12,7 @@ typedef struct {
 // SIZE 0x21c
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -19,7 +20,6 @@ unsigned char* __cdecl gm_AddObjekt(void);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 
 unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl cm_RequestModifyEntityLevel(int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 

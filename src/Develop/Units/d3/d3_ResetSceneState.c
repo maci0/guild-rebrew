@@ -1,10 +1,8 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #pragma intrinsic(memcpy, memset)
-extern char d3_SceneEntries[];
-extern int lb_LocalClientId;
 
 void __cdecl d3_ResetSceneState(void)
 {

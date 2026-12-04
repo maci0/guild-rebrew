@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -25,12 +27,8 @@ typedef struct {
 } SaveFileRec;
 
 extern int vfs_RootDir;
-extern int d2_CurrentWindowId;
-extern char *d2_Controls, *d2_CurrentWindow;
-extern int ls_SaveVersion;
-extern unsigned short ls_SavePreviewPixels[];
+extern char *d2_CurrentWindow;
 extern SaveListWindowSlot d2_WindowMetricsView[];
-extern char *txt_TextEntries[];
 int __cdecl vfs_ListFilesByExtension(char *, char *, void *);
 int __cdecl vfs_Tfopen(char *, char *, int);
 int __cdecl ls_LoadSavegameHeader(int, char *);
@@ -38,7 +36,6 @@ int __cdecl CloseVfsStream(int);
 int __cdecl ls_AssignSavegameSlot(int, void *, int, void *);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-int __cdecl d2_ShowTxt(int, int, char *, int);
 int __cdecl d2_SetElementFont(int, int);
 int __cdecl d2_AddWindowBitmapElement(int, int, int, int, void *, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);

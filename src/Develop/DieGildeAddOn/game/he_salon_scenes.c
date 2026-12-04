@@ -1,12 +1,14 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl msx_StartMusicIfAllowed(char*);
 int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 void __cdecl cut_SwitchEntityScene(void*, int);
-void __cdecl cut_StartSceneCutscene(char*);
 void __cdecl cut_WaitTicks(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cut_FadeToBlack(void);
 void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
@@ -19,14 +21,10 @@ void __cdecl msx_RestoreMusicIfAllowed(void);
 extern int cut_SkipMode;
 extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
-extern int* cut_ActiveCutscene;
-extern int d2_ScreenSurface;
 extern unsigned char* g_772f50;
 extern unsigned char* lpGebaeudePROT;
 extern int g_6b8058;
 extern int g_772f48;
-extern char init_SceneContextIndices[];
-extern signed char d3_BuildingCategorySceneIndices[];
 extern char g_1043695[];
 extern int d2_ScreenHeight;
 extern int g_1040494;
@@ -40,7 +38,6 @@ int __cdecl gm_CheckEntityType(unsigned char*);
 void __cdecl init_LoadGebaeudeScene(int);
 void __cdecl init_LoadObjektScene(int);
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
 void __cdecl d3_InitUniverse(char);
 
 /* ADDRESS: GOLD 0x004e2860 */

@@ -1,5 +1,4 @@
-extern int* msx_SampleHandles[16];
-extern int* msx_WaveDrivers[16];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* ADDRESS: GOLD 0x0042c380 */

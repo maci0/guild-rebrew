@@ -5,11 +5,8 @@
 
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/id_group.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
-extern unsigned char* lpGebaeudePROT;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char g_772c10[];
@@ -17,8 +14,6 @@ extern char s_68a14c[];
 extern char s_68a130[];
 
 int __cdecl gm_GetSeason(int*);
-int __cdecl msx_FindActiveGroup(void);
-int __cdecl msx_FindGroupByKey(int);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned short __cdecl gm_RandomMod(int);
 

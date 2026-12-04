@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Ent {
 	char pad0[2];
 	unsigned char kind;
@@ -20,7 +18,6 @@ typedef struct Cmd {
 
 void __cdecl cm_RequestChangeFloat(int, int, float);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bd790 */
 int __cdecl gm_ObjBoostEntityHealth(Ent* ent, Cmd* cmd)

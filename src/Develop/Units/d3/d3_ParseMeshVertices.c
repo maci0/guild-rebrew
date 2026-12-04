@@ -1,6 +1,3 @@
-
-
-
 // SIZE 0x18
 typedef struct Vert {
 	float x;
@@ -10,8 +7,8 @@ typedef struct Vert {
 } Vert;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl vfs_ReadConfigLine(void*);
 char* __cdecl strtok(char*, char*);
 double __cdecl atof(char*);
 

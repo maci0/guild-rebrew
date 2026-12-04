@@ -1,17 +1,12 @@
-
-
-
 // SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	int handle;
 	int key;
 	char pad[0x1c];
 } Entry24;
 
-extern int main_LoopFlags;
-extern char gm_MissionJobs[];
-
-void __cdecl d2_ShowMissionSpecDialog(int handle, int flags);
 
 /* ADDRESS: GOLDDE 0x004a3770 */
 void __cdecl d2_ShowMissionForEntity(int key)

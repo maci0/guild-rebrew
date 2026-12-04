@@ -1,25 +1,22 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char gm_LastStampedItemTime[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gm_GetElapsedMinutes(void*, void*);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
 int __cdecl gm_LookupSpecialObject(int);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl gm_IsLocalSimEntity(char*);
 void __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 
-extern char gm_EntitySlotTable[];
 extern int g_775320;
 extern int g_775324;
 extern int g_775328;
 extern unsigned short g_77532c;
 extern int g_775330;
-extern unsigned char gm_ActiveTownIndex;
 extern char str_NACHRICHTEN_HS_37[19];
 
 /* Ages the transient scene objects of one 32-slot block of the object table:

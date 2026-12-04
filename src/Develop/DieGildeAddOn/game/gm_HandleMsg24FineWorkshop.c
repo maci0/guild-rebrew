@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Cmd {
@@ -25,8 +24,6 @@ typedef struct Player {
 } Player;
 // SIZE 0x2f4
 
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
 
 Ent* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(Ent*, int);

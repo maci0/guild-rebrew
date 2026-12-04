@@ -1,11 +1,11 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void* out1, void* out2);
 int __cdecl ai_SelectDrohenTarget(char* e, void* a, void* b);
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int c);
 float __cdecl gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x0049c880 */

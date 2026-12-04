@@ -5,12 +5,6 @@ extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-extern char gm_EntitySlotTable[];
 #include "game_data.h"
 extern char str_HAUCH_DES_VERFALLS[19];
 typedef struct CrimeProto { char pad0[0x247]; unsigned char field247; char tail[5]; } CrimeProto;
@@ -20,13 +14,11 @@ int __cdecl he_FreeAction(char*);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl ch_StartMovement(int, unsigned int, int, int, int, int);
 int __cdecl gm_AddTime(int*, int, int, int);
-float __cdecl gm_CalcSkillDuelScore(char*, char*, int);
 double __cdecl gm_RandomFloat01(void);
 int __cdecl gm_RandomMod(unsigned short);
 void __cdecl gm_IncreaseEntityStat(char*, int, int);
 void __cdecl he_NotifyFriedhof12(char*);
 void __cdecl he_NotifyFriedhof13(char*);
-float __cdecl gm_GetEntitySkill(char*, int);
 void __cdecl he_NotifyHauchDesVerfalls(char*, char*, char*, int);
 void __cdecl he_ShowFriedhofMessage(char*, char*, char*);
 

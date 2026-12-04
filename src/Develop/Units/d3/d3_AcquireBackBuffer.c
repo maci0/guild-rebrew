@@ -1,9 +1,7 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef void (__stdcall* f)(void*, int, int, int);
 
-extern int d2_ScreenSurface;
-extern void * d3_Direct3DDevice8;
 
 /* ADDRESS: GOLDDE 0x004663a0 */
 void __cdecl d3_AcquireBackBuffer(void)

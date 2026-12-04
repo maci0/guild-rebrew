@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Slot {
 	int id;
 	int used;
@@ -21,7 +22,6 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern char* d2_Controls;
 
 char* __cdecl d2_GetResourceData(int idx);
 

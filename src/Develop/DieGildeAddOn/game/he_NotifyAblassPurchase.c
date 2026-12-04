@@ -1,9 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char io_MessageFormatBuf[];
 extern char str_empty[];
-
 
 
 void __cdecl io_FormatTextBuffer(void*, int, int, int, int, int, int);

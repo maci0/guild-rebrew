@@ -5,7 +5,6 @@ extern float flt_0_0;
 
 char* __cdecl gm_LookupEntityRecordById(int id);
 float __cdecl gm_CalcEntityFavor(int a, int b, int c);
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int c);
 int __cdecl gm_HasActiveSpecialObject(char* a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00493a30 */
@@ -37,10 +36,6 @@ int __cdecl ai_ShouldAcquitTrial(unsigned short* assessor, char* trial)
 	}
 	favorAccused = MIN(MAX(0.0f, favorAccused), 1.0f);
 	favorAccuser = MIN(MAX(0.0f, favorAccuser), 1.0f);
-
-
-
-
 
 
 	skillAccused = gm_CalcSkillDuelScore(accused, (char*) assessor, 4);

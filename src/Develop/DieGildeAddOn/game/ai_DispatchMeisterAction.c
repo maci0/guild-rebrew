@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/auxillary/plant.h"
 extern unsigned char g_entity_base[];
 
 extern pos14_7f4c00 gm_GameTime;
@@ -11,7 +12,6 @@ extern char gm_EntityIdField[];
 
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
-char* __cdecl plt_FindRecordById(char*, int);
 char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
 char* __cdecl gm_QueryEntities(int, int, int, ...);
 void __cdecl he_AssignActionSlot(int, int, unsigned int, int);

@@ -1,9 +1,9 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern char g_6812d0[][32];
 
-char* __cdecl d3_PickRandomSceneObjectByName(char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 char* __cdecl ch_CreateAction(char*, int, int);

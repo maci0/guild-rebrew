@@ -3,8 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern char g_770b80[];
 #define TRANSPORT_ENTITY_ID_BASE (g_770b80 + 4)
@@ -37,7 +36,6 @@ char* __cdecl he_StartHandlungSearch(int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
-int __cdecl gm_CalcEscortCost(int, int);
 int __cdecl gm_CalcEntityInventoryStats(char*, void*);
 void __cdecl ReportClientMessage(const char*);
 

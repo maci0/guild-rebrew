@@ -1,5 +1,4 @@
-extern char gm_EntityIdField[];
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x005414b0 */
 /* ADDRESS: GOLDTL 0x00549330 */

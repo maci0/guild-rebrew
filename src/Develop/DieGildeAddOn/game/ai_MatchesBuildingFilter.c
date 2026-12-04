@@ -1,4 +1,4 @@
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x005cfb00 */

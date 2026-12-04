@@ -1,15 +1,12 @@
-
-
-void __cdecl tb_ShutdownTimer(void);
-void __cdecl vfs_exit(char);
-void __cdecl tr_FreeStartupBuffer(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/Error/error.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
 void __cdecl m_ShutdownAllocator(void);
-void __cdecl ShutdownClientLogAndErrorHandler(void);
-void __cdecl ShutdownVideo(void);
 
 extern short g_00fb9070;
 extern short g_00fb9072;
-extern unsigned char main_ResolutionIndex;
 /* ADDRESS: GOLDDE 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
 void __cdecl main_ShutdownClientSubsystems(void)

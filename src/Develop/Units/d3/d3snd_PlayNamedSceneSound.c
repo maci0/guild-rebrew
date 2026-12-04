@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 extern char str_l[3];
 extern char str_r[3];
@@ -5,7 +6,6 @@ extern char str_sfx[5];
 void* __cdecl sb_PrepareVoice(int, char*);
 int __cdecl d3snd_AttachSoundSource(void*, void*, int, float);
 int __cdecl d3snd_PlaySource(int, int, int, int);
-extern int d3snd_SoundEnabled;
 /* ADDRESS: GOLDTL 0x00515e10 */
 /* ADDRESS: GOLDDE 0x00500880 */
 void __cdecl d3snd_PlayNamedSceneSound(char* p)

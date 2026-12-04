@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 typedef struct
@@ -13,12 +12,10 @@ typedef struct
 } Query;
 // SIZE 0x50
 
-extern __int64 gm_TargetPersonTypeMask;
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_OpenTargetPicker(Query*, char*, int, void*);
 void __cdecl d2_ShowWealthOverviewDialog(void);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x0058bea0 */
 void __cdecl d2_SelectWealthOverviewTarget(void)

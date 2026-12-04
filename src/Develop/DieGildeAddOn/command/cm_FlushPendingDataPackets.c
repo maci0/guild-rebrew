@@ -4,20 +4,6 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct pkt99_payload {
 	unsigned char b[0x80];
 } pkt99_payload;
@@ -26,10 +12,9 @@ typedef struct pkt99_payload {
 typedef COMMAND_STATUS_SLOT cell10;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int g_aed330;
-extern CLIENT_QUEUED_PACKET g_aed740[0x8000];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
-extern unsigned char cm_RawPacketPayloadBuf[1024];
 
 int __cdecl ahm_GetCommandPayloadSize(unsigned char*);
 

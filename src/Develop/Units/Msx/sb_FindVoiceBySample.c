@@ -1,4 +1,4 @@
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 
 // SIZE 0x30
 typedef struct {
@@ -8,7 +8,6 @@ typedef struct {
 } VOICE_ENTRY;
 
 #include "Develop/client_types.h"
-extern SOUND_VOICE sb_DummyVoice;
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

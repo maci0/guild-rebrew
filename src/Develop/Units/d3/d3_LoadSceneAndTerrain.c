@@ -9,11 +9,8 @@ struct D3_FLOOR_HEADER {
 	unsigned char mode : 3;
 };
 
-extern int d3_CurrentFloor;
 extern char tp_ch_PathGrid[];
 extern char g_699b08;
-extern int d3_ActiveScene;
-
 
 
 void __cdecl d3_SelectSceneContext(int, int);

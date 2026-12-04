@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char* lpGebaeudePROT;
@@ -14,7 +16,6 @@ struct unit;
 BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
 int __cdecl gm_GetMsgField(char* objekt, char* eintrag);
 void __cdecl io_FormatTextBuffer(char* text, int format, ...);
-int __cdecl cm_GetCommandStatus(int id);
 unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 char* __cdecl gm_FindBuildingPrimarySlot(char* objekt);
 char* __cdecl gm_FindBuildingOwner(int objekt);
@@ -34,12 +35,10 @@ void __cdecl gm_CountBuildingWorkers(char* objekt);
 float __cdecl gm_CalcAvgEntityFavor(int besitzer, int anzahl, int* ids);
 struct unit* __cdecl he_StartHandlungSearch(int anzahl, ...);
 void __cdecl he_FreeAction(struct unit* objekt);
-void __cdecl d3_FreeEventGfxSlot(int* objekt);
 int __cdecl cm_SendSellObjekt(int a, int b, int ware, int menge, char besitzer, int modus);
 int __cdecl cm_SendProdObjekt(int objekt, int ware, int menge);
 int __cdecl he_MessageBoxQuickjump(int id, int arg, char* text, unsigned char flags,
     int typ, int x, int y, char* name, char* bild);
-void __cdecl cm_RequestUpdateBuildingSmoke(int id);
 void __cdecl he_AssignActionSlot(char* objekt, int a, int besitzer, char* ereignis);
 
 /* Field offsets and names below are inferred from the complete native body.

@@ -3,7 +3,6 @@ extern char g_7f4c00[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern int cm_PacketDeltaBase;
-extern unsigned char gm_ActiveTownIndex;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, void*);

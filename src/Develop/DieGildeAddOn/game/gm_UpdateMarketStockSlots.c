@@ -4,10 +4,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char* gm_MarketEntity;
-extern unsigned char gm_ActiveTownIndex;
-extern unsigned char* lpGebaeudePROT;
-extern char* lpObjektePROT;
 /* SIZE 0x80 */
 typedef struct {
 	unsigned short id;
@@ -25,15 +23,10 @@ void* __cdecl gm_FindNextFilteredEntity(void);
 void* __cdecl gm_FindKind47ByOwner(int);
 char* __cdecl gm_QueryEntities(int, int, ...);
 void* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-void __cdecl cm_SendUpdateSlot80(char*, char);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 void __cdecl cm_StepCommandQueue(void);
 

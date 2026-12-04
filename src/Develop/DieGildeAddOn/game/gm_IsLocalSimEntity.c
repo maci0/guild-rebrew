@@ -1,6 +1,6 @@
+#include "Develop/Units/net/net.h"
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int nt_LocalShardIndex;
 
 
 /* ADDRESS: GOLDTL 0x0047dca0 */

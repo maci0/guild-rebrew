@@ -10,7 +10,6 @@ typedef struct {
 	int f184;
 	char pad188[0x21c - 0x188];
 } Ent525670;
-extern char gm_EntitySlotTable[];
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern int __cdecl gm_LookupEntityRecordById(int);
@@ -21,11 +20,9 @@ extern int __cdecl he_StartHandlungSearch(int, int, int);
 extern int __cdecl gm_SearchTable67(int);
 extern int __cdecl cut_FindCutsceneById(int);
 extern void __cdecl d3_SelectSceneContext(int, int);
-extern void __cdecl gm_CountBuildingWorkers(char*);
 extern void __cdecl d3_UpdateBuildStageMeshes(char*);
-extern void __cdecl gm_ResetWarehouseStock(void);
 extern char *gm_CityEntity, *gm_MarketEntity;
-extern int ls_SaveVersion, g_773d8c;
+extern int g_773d8c;
 /* Reload the whole world state after a new game starts.  Every master record
  * of the type table is released and reallocated, the entity list is relinked
  * from the owner chains of the loaded objects, every live game object runs its

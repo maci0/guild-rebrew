@@ -1,16 +1,11 @@
-
-
-
 #include <string.h>
-
-
 
 
 // SIZE 0xe
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntityIdField[];
 
 void __cdecl cm_SendCopyEntityData(void*);
 

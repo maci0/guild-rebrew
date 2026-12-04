@@ -1,6 +1,3 @@
-
-
-
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,7 +12,6 @@ struct list {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-extern int d3_ActiveScene;
 
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3_FindSceneObject(int, int, int, char*);

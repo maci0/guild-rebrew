@@ -1,9 +1,5 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 extern int* sb_BankListHead;
-extern int sb_WaveDriver;
-extern char sb_NullSampleBank[];
 
 /* ADDRESS: GOLDDE 0x0041f740 */
 char* __cdecl sb_FindSampleBank(char* key)

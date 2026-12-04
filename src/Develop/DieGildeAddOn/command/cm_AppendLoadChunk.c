@@ -1,10 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 
-extern char* cm_LoadBuf;
-extern unsigned int cm_LoadBufOffset;
 
 /* ADDRESS: GOLDDE 0x004b4e50 */
 int __cdecl cm_AppendLoadChunk(char* src, char* out)

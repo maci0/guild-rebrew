@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14ad118;
@@ -26,20 +24,14 @@ extern char s_6a9580[];
 extern char s_6aa3d0[];
 extern char s_6aa508[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
 void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_RunGelageDialog(char*);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_RunEquipmentDialog(char*);
 void __cdecl d2_RunWorkerTrainingDialog(char*);
-void __cdecl d2_OpenUeberfallDialog(char*);
 void __cdecl d2_SelectPickpocketTarget(char*);
-void __cdecl d2_SelectSchutzgeldTarget(char*);
-void __cdecl d2_StartRaubzugTargetSelect(char*);
 
 /* ADDRESS: GOLDDE 0x00582f90 */
 void __cdecl d2_RunRaeuberInteriorHud(char* e)

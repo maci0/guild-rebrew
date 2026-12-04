@@ -3,17 +3,13 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 2)
-
-
-
-
 
 
 #pragma pack(pop)
 // SIZE 0xe
 
-extern char gm_TownTable[];
 
 extern pos14_7f4c00 gm_GameTime;
 

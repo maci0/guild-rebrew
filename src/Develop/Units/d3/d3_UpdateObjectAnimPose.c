@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
-
 
 
 typedef struct PathRec {
@@ -20,9 +20,6 @@ typedef struct Edge {
 	float k;
 } Edge;
 
-void __cdecl d3_LerpVec3(float* a, float* b, float t, float* out);
-void __cdecl d3_BuildEulerRotationMatrix(float* a, float* out);
-void __cdecl d3_MatrixToEulerAngles(float* a, float* b);
 void __cdecl d3_SetNodePosition(int obj, float* v);
 void __cdecl d3_SetObjectRotation(int obj, float* v);
 int __cdecl strcmp(const char* a, const char* b);

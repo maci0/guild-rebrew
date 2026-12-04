@@ -1,15 +1,8 @@
-
-
 #include <string.h>
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
 
 
 // SIZE 0xc
@@ -30,17 +23,13 @@ struct line {
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 extern int g_14ab670;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern char g_6aaba0[];
 
 void __cdecl gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
@@ -53,8 +42,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int __cdecl cm_SendCopyEntityData(char* msg);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl d2_SetGroupVisibility(int k, int flag);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_DestroyForm(int);
 

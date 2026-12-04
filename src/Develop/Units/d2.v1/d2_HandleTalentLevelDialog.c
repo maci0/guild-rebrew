@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7f4c00[];
 /* panel/slot record edited by this handler */
 typedef struct {
@@ -18,10 +19,8 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern int g_100f884;
 extern char g_7749e8;
 extern int tp_d2_ActiveHudSlot;
-extern int d2_DialogButtonAction;
 
 int __cdecl gm_CompareGameTime(char* name, char* list);
 void __cdecl d2_CloseActionPopup(Panel* p);

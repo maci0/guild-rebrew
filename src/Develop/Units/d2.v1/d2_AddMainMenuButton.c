@@ -1,4 +1,4 @@
-extern char* d2_Controls;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int __cdecl d2_AddWindowTextButton(int, int, int, int, int);

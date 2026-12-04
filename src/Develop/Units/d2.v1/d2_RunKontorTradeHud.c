@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 extern int sv_ClickedObjekt;
@@ -8,10 +9,8 @@ extern int g_14ad1a8;
 extern char g_6aa5f0[];
 extern char g_6aa5e8[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
 
 /* ADDRESS: GOLDDE 0x00583220 */
 void __cdecl d2_RunKontorTradeHud(int a)

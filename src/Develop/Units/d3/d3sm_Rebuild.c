@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-extern char* d3_ActiveCamera;
-extern int d3_ActiveScene;
 
 typedef struct {
 	float mn[4];
@@ -11,7 +11,6 @@ typedef struct {
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
 void __cdecl d3sm_AccumulateObjectBounds(void);
 void __cdecl d3sm_DrawMeshTriangles(void);
-void __cdecl d3sm_BuildFromTerrain(int*, int*);
 void __cdecl d3_RelabelMatchingCells(int*, int, int);
 
 /* ADDRESS: GOLDTL 0x0045b290 */

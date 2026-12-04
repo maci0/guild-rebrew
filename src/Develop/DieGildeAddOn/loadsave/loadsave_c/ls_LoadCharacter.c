@@ -3,10 +3,10 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Unassigned/unassigned.h"
 extern char* ch_ActionQueuePool;
 extern int d3_CurrentContextIndex;
 extern int vfs_RootDir;
-extern int ls_SaveVersion;
 extern char s_675504[];
 extern char s_6a24a8[];
 extern char s_6a2498[];
@@ -36,7 +36,6 @@ extern char __cdecl SelectTextureSet(void*, void*, unsigned char, char);
 extern int __cdecl ch_AttachTransport(void*, void*);
 extern void __cdecl ch_SetVisible(void*, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-extern void* ch_CharacterSlots[];
 extern unsigned char g_entity_base[];
 extern char gm_EntitySlotTable[];
 extern int __cdecl d3_SelectSceneContext(int, int);

@@ -1,7 +1,6 @@
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_camera.h"
 
-extern char* d3_ActiveCamera;
 
 void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, char force);
 

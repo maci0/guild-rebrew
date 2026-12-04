@@ -1,6 +1,3 @@
-
-
-
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern char* sv_SelectedBuilding;
@@ -17,12 +14,10 @@ extern char s_6aa544[];
 extern char s_6ab3b0[];
 extern char s_6a956c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_ShowLagerOptions(int, int);
 void __cdecl d2_RunEquipmentDialog(int);
-void __cdecl d2_OpenRazziaDialog(int);
 void __cdecl d2_OpenTransportPanel(int);
 
 /* ADDRESS: GOLDDE 0x005948a0 */

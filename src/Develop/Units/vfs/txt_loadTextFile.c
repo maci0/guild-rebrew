@@ -1,16 +1,13 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 
 struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char txt_TextRecords[];
 
-extern int __cdecl CloseVfsStream(void* stream);
 extern int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
 extern int __cdecl vfs_fseek(char* stream, int offset, int origin);
-extern void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
 extern int __cdecl ReportClientMessage(char* text);
 
 /* Loader of one text table set: finds the next free name slot, opens the

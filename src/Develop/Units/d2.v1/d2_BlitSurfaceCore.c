@@ -1,3 +1,4 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <string.h>
 extern void * d3_Direct3DDevice8; extern int tp_d2_QuadVertexBuffer; extern int g_7725ec;
 int __cdecl d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);

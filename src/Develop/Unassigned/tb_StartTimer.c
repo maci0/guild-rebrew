@@ -1,15 +1,10 @@
+#include "Develop/Unassigned/unassigned.h"
 typedef unsigned int (__stdcall* g_662324_f)(void*, unsigned int);
 typedef unsigned int (__stdcall* g_662320_f)(unsigned int);
 typedef int (__stdcall* g_66231c_f)(unsigned int, unsigned int, void*, unsigned long, unsigned int);
 typedef unsigned int (__stdcall* g_662318_f)(void);
 extern unsigned int tb_TimeCaps[2];
 extern unsigned int tb_TimeCaps[2];
-extern unsigned int tb_TimerDelay;
-extern unsigned int tb_TimerDelay;
-extern volatile int tb_TimerOneshot;
-extern volatile int tb_TimerOneshot;
-extern int tb_TimerId;
-extern int tb_TimerId;
 extern g_662324_f imp_timeGetDevCaps;
 extern g_662324_f imp_timeGetDevCaps;
 extern g_662320_f imp_timeBeginPeriod;
@@ -20,8 +15,6 @@ extern g_662318_f imp_timeGetTime;
 extern g_662318_f imp_timeGetTime;
 
 
-
-void __stdcall tb_TimerCallback(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
 void __cdecl srand(unsigned int);
 
 /* ADDRESS: GOLDDE 0x00427bb0 */

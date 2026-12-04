@@ -1,22 +1,13 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_699874[];
 extern char g_6a6b70[];
 
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 void __cdecl cm_SendSetGebBesitzer(int, int, int);
@@ -24,7 +15,6 @@ int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-int __cdecl he_GetEntityReturnTarget(char*, int*, int*);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl he_FreeAction(char*);
 

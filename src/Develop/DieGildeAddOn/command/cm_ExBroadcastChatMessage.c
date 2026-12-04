@@ -1,14 +1,11 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 extern char g_7e3a60[];
 extern char g_68b300[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntityIdField[];
 extern volatile int gm_GameTicks;
-extern int d2_QuickChatLastTick;
 
 /* ADDRESS: GOLDDE 0x004b9f30 */
 int __cdecl cm_ExBroadcastChatMessage(char* cmd, char* result)

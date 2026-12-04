@@ -1,9 +1,9 @@
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern volatile int gm_GameTicks;
 /* Load the eight 0x170-byte render-object records from a save stream.  Older
    versions (before 0x10055) carry no rotation block, so the two rotation
    floats are forced to 1.0f. */
-extern char gm_CannonLastUpdateTime[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4dbae0: addresses read from its body (D18) */
 #define ADDR_9A9200 0x9512c0
 #define ADDR_9A9204 0x9512c4

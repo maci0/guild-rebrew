@@ -1,9 +1,6 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* sv_SelectedBuilding;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl he_fn_Handlung(void);

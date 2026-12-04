@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 
 typedef struct
@@ -13,9 +15,7 @@ typedef struct
 extern Timer14 g_9b4900[16];
 
 char __cdecl d3_GetObjectScreenRect(void*, int*);
-int __cdecl d2_CreateShowTxtElement(int x, int y, char* name);
 void __cdecl d2_PositionControl(int x, int y, int slot);
-void __cdecl d2_DestroyElement(int slot);
 void __cdecl d2_SetSlotVisibility(int slot, int flag);
 
 /* ADDRESS: GOLDTL 0x004cfca0 */

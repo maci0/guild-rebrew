@@ -1,7 +1,6 @@
 #include "Develop/client_types.h"
-extern char* cm_CommandQueueHead;
-extern char* g_aed200;
-extern int g_1005760;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #pragma pack(push, 1)
 typedef struct node99_save {
@@ -11,9 +10,6 @@ typedef struct node99_save {
 	unsigned int next;
 } node99_save;
 #pragma pack(pop)
-extern char cm_LastBuildingId[];
-extern int cm_LastEntityId;
-extern char cm_LastObjectId[];
 /* SIZE 0x99 */
 
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);

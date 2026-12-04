@@ -3,7 +3,6 @@ extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-void __cdecl ch_ReleaseMorphAnimation(char*);
 int __cdecl d3_GetContextIndex(int);
 void __cdecl d3_SelectSceneContext(int, int);
 

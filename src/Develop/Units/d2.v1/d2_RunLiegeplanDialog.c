@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d2_RunGraveyardPickerDialog(int, int, int, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLD 0x00587480 */
 /* ADDRESS: GOLDTL 0x0058fa20 */

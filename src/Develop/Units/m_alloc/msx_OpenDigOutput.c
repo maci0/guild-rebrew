@@ -1,9 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 extern char str_sfx_OpenDigOutput[18];
-extern int msx_Initialized, msx_SampleHandleLimit;
-extern int* msx_WaveDrivers[16];
-extern int* msx_SampleHandles[16];
-extern int* msx_StreamHandles[16];
+extern int msx_SampleHandleLimit;
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 void __cdecl m_FreeTracked(void* ptr);

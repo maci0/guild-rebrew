@@ -1,6 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_BuildViewMatrix(char*, char*, int, float*);
-char* __cdecl d3_SelectBaseMorphSlot(char*);
-void __cdecl d3_NormalizeVector(float*);
 
 /* Inferred name: environment UVs from static or active morph normals. */
 /* ADDRESS: GOLD 0x00458e60 */

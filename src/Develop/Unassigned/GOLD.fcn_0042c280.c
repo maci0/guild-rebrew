@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* g_6b7ed0[16];
-extern int* msx_SampleHandles[16];
 /* ADDRESS: GOLD 0x0042c280 */
 
 int __cdecl msx_FindSampleIndex(int key)

@@ -1,9 +1,7 @@
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-
-
 
 
 void __cdecl he_FreeAction(char*);

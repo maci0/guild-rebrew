@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char g_6a96d8[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -16,7 +17,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 
 void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
@@ -46,7 +46,6 @@ typedef struct F8 {
 /* SIZE 0x8 */
 int __cdecl ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_RestoreHudAfterDialog(void);

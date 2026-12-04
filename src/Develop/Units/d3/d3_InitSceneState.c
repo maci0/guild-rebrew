@@ -1,14 +1,11 @@
-
-
-
 #include <string.h>
 
 #include "Develop/Units/d3/g_9baa20.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern int g_9baa00;
 extern int g_9baa08;
 extern Rec9baa20 g_9baa20;
-extern char d3_SceneEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_9badd4;
 

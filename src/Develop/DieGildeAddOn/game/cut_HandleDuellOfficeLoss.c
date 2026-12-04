@@ -1,12 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_GetEntitySkill(char* entity, int idx);
 int __cdecl srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out);
 int __cdecl amt_SendOfficeCommand(unsigned char id, unsigned char* ea, unsigned char* eb, int x1, int x2);
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);
 int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
-extern char gm_EntityIdField[];
 extern char g_7f4ca2[];
 extern char str_empty[];
 

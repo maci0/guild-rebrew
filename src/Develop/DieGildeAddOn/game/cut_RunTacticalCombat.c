@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -32,7 +31,6 @@ typedef struct Game {
 	int player;
 } Game;
 
-extern volatile int tb_TimerTicks;
 #include "Develop/Units/Msx/client_sound.h"
 extern int g_772e94;
 extern int cut_CombatCancelledEntity;
@@ -45,10 +43,8 @@ extern int d3_ActiveScene;
 extern char str_empty[];
 extern char* g_14a97d4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned short* cut_ActivePlayerEntity;
 
 unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl cut_RefreshCombatContextCharacters(void);
 void __cdecl d2_InitCombatHud(int);
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
@@ -58,7 +54,6 @@ void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl d2_UpdateCombatFrame(int);
 Ent* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_UpdateTaskProgress(Slot*);
-void __cdecl d2_DestroyCombatHud(void);
 
 /* ADDRESS: GOLDDE 0x004c6c10 */
 void __cdecl cut_RunTacticalCombat(int arg)

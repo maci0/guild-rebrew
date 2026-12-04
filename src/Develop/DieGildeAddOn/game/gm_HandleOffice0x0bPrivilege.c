@@ -1,12 +1,9 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
-extern char str_fmt_s[];
 
 void __cdecl io_FormatTextBuffer(void* p, ...);
-void __cdecl d2_ShowPrivilegMessage(char* text, int a, int b);
 
 /* ADDRESS: GOLDDE 0x004e4280 */
 int __cdecl gm_HandleOffice0x0bPrivilege(char* entity, int* command)

@@ -1,6 +1,3 @@
-
-
-
 #include <stdio.h>
 #include <string.h>
 
@@ -12,11 +9,8 @@ typedef struct {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x7c
@@ -26,14 +20,11 @@ typedef struct {
 	char pad[0x74];
 } Hello;
 
-extern int main_LoopFlags;
 extern Peer g_7f3ac0[8];
-extern unsigned char gm_ClientModeFlags;
 extern char* g_14ac60c;
 extern unsigned char gm_PlayerCount;
 
 extern char g_7e2480[];
-extern int cm_SaveRequestSlot;
 extern char ls_SaveSlotIndex;
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
@@ -46,10 +37,8 @@ void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* roo
 int __cdecl ls_WriteSaveHeader(void* stream, int flags);
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-unsigned int __cdecl vfs_CalcCrc32(unsigned char*, unsigned int);
 int __cdecl cm_RequestSysMessage(int, void*);
 void __cdecl cm_StepCommandQueue(void);
-int __cdecl ls_SaveGame(char* name, char* slot, int flags);
 void __cdecl d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDE 0x005c55c0 */

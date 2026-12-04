@@ -18,31 +18,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct {
 	char day;
 	char month;
@@ -54,17 +29,12 @@ typedef struct {
 } Stamp;
 
 extern CurveRow g_8680c0[];
-extern SEASON_TABLE g_85ab80[];
 extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl gm_PackGameTime(char*, Stamp*);
-void __cdecl gm_UpdateMarketStockSlots(int);
 void __cdecl cm_SendRandomMarktSlotDelta(int);
-int __cdecl gm_CalcTownSlotTargetStock(int, int);
-int __cdecl gm_CalcTownSlotProductionSupply(int, int);
-float __cdecl gm_CalcMarketSlotPrice(int, int);
 
 /* ADDRESS: GOLDTL 0x005020e0 */
 /* ADDRESS: GOLDDE 0x004ed720 */

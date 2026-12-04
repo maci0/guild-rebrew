@@ -1,5 +1,5 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef struct Device Device;
 typedef struct VBuf VBuf;
 
@@ -70,9 +70,7 @@ typedef struct {
 	unsigned int u1;
 } Lines;
 
-extern void* d3_Direct3DDevice8;
 extern VBuf *g_6b5cb4;
-extern volatile int gm_GameTicks;
 
 void __cdecl d3_UpdateRain(Lines *, float);
 void __cdecl d3_BeginScenePass(int, int, int);

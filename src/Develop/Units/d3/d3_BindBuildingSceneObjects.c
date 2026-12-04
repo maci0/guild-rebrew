@@ -1,4 +1,4 @@
-extern unsigned char* lpGebaeudeINST;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl d3_BindEntitySceneObject(char*, char*, int);

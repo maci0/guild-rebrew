@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLD)
 #include <math.h>
 
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
 /* ADDRESS: GOLD 0x004391d0 */
 void __cdecl d3_UpdateViewFrustum(void)
@@ -175,7 +175,6 @@ extern float flt_0_0;
 extern float g_1042fc8[24];
 extern float g_10425a0[19];
 
-void __cdecl d3_BuildEulerRotationMatrix(float* a, float* m);
 typedef struct {
 	unsigned char b0 : 1;
 	unsigned char b1 : 1;

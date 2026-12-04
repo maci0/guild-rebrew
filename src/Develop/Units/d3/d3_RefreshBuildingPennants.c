@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d3/d3_object.h"
 // SIZE 0x21c
 struct s_7f4ca0 {
 	char pad[2];
@@ -7,17 +8,13 @@ struct s_7f4ca0 {
 	char pad2[0x219];
 };
 
-extern char gm_EntitySlotTable[];
 extern char* gm_CityEntity;
-
-
 
 
 void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int);
 char* __cdecl gm_AddObjekt(void);
 char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d3_DestroyEntityWimpelNodes(char*);
 void __cdecl d3_CreateEntityFlagPennant(char*);
 
 /* ADDRESS: GOLDDE 0x005167e0 */

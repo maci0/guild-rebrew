@@ -1,21 +1,15 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 
 extern char* g_entity_type_table;
-extern int d2_CurrentWindowId;
 extern GuiWin g_1015f40[];
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern char gm_EntityIdField[];
-extern int gm_CurrentYear;
 extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern int main_LoopFlags;
-extern int txt_NoWorkerSelectedMsg;
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
 extern char g_679060[];
 
 int __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -23,27 +17,19 @@ int __cdecl d2_CheckOwnerBlocked(int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
 int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawWindowFrame(int, int, int);
 int __cdecl io_AppendText(int, ...);
 void __cdecl d2_OpenPlayerBar(int, int);
 void __cdecl d2_ResetBuildingUiSlots(void);
 int __cdecl d2_AddElementToWindow(short, short, int, int);
 void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SyncWareProduktionSlotGrid(int, int);
 void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl sv_ClearObjectSelection(void);
 void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* SIZE 0xf8 */
 typedef struct {

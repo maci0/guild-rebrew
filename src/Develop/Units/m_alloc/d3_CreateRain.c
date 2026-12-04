@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 
 extern volatile int gm_GameTicks;
-extern char* d3_ActiveCamera;
 
 void* __cdecl m_alloc(int size, const char* tag);
 void __cdecl m_FreeTracked(void* p);

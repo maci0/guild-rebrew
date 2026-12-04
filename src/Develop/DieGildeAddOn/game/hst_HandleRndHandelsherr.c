@@ -1,6 +1,5 @@
-
-
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	unsigned short id;
 	char pad0[2];
@@ -16,17 +15,13 @@ typedef struct {
 	char pad3[0xb2];
 } Rec21c;
 
-extern char gm_EntitySlotTable[];
 
 Rec21c* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl hst_SplitFormatPrefix(char*, char*, int*, int*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl atoi(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl hst_IsCandidateUnlisted(int);
 unsigned short __cdecl gm_RandomMod(int);
 
-int __cdecl gm_IsSlotActivePerson(unsigned short entityId);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049de80 */

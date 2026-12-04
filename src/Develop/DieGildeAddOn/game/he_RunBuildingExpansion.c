@@ -5,17 +5,11 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);

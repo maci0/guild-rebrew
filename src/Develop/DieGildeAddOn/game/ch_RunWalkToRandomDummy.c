@@ -7,10 +7,8 @@ char* __cdecl d3sm_GetObjectSuperMap(char*);
 int __cdecl d3_GetContextIndex(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl ch_SelectRandomDummy(void);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-
 
 
 /* Steps a walk-to-exit event: queues a walk to the room's exit cell. */

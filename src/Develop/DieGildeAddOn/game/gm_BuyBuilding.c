@@ -6,10 +6,6 @@
 // SIZE 0xe
 
 
-
-
-
-
 #pragma pack(pop)
 
 #pragma pack(push, 1)
@@ -37,9 +33,7 @@ typedef struct {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x88
@@ -50,9 +44,6 @@ typedef struct {
 	int event;
 } Order;
 
-extern unsigned char* lpGebaeudePROT;
-
-extern unsigned char gm_ActiveTownIndex;
 
 extern pos14_7f4c00 gm_GameTime;
 

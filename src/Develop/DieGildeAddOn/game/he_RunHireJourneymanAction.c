@@ -1,14 +1,13 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 
 void __cdecl he_FreeAction(char*);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl io_FormatTextBuffer(char*, int, ...);

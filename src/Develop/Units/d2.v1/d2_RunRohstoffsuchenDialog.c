@@ -1,16 +1,14 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_CurrentWindowId;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern int d2_DialogButtonAction;
 extern int g_14b556c;
-extern int d2_DialogCloseRequested;
 extern int main_LoopFlags;
-extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_fmt_s[];
@@ -38,12 +36,9 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl sv_ClearObjectSelection(void);
 void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* SIZE 0xf8 */
 typedef struct {

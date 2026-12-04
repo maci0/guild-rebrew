@@ -2,9 +2,6 @@
 void __cdecl gm_PackGameTime(int*, char*);
 void __cdecl gm_UpdateCityMarketStock(int);
 void __cdecl cm_SendRandomMarktSlotDelta(int);
-int __cdecl gm_CalcMarketPopulationDemand(int, int);
-int __cdecl gm_CalcMarketEntityDemand(int, int);
-float __cdecl gm_CalcMarketPriceFactor(int, int);
 /* DATA TODO: native .data virtual-tail city table0x7e3fa0 stride0x2f4,
  * city outputs0x7d6a60 stride0x2a90, item records through0x2a90;
  * 0x6f1bc5 current city byte, 0x1460ae0 state int. */

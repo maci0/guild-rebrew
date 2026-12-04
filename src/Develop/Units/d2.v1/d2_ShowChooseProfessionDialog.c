@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 // SIZE 0x2f4
@@ -32,11 +30,9 @@ int __cdecl d2_AddElementToWindow(short, short, int, int);
 #else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 #endif
-void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(int), int);
 void __cdecl d2_UpdateRadioGroup(int);
 unsigned char __cdecl gm_GetRangeStatId(int, int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

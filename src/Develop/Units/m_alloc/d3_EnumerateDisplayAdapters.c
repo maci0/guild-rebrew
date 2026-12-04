@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Develop/Units/d3/display_adapter_info.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern DISPLAY_ADAPTER_INFO* g_6b5dd0;
 extern void* g_6b5ddc;
 extern unsigned int g_6b5de8;
@@ -27,8 +28,6 @@ typedef int (__stdcall* CHECKDSMATCHFN)(void*, unsigned int, unsigned int,
 typedef int (__stdcall* GETCAPSFN)(void*, unsigned int, unsigned int, void*);
 
 extern void* __stdcall Direct3DCreate8(unsigned int version);
-extern void __cdecl d3_RemoveDisplayAdapter(int index);
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
 extern int __cdecl d3_CompareDisplayModes(const void* a, const void* b);
 
 #define D3D g_6b5ddc

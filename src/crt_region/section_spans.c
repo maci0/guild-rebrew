@@ -5,6 +5,7 @@
  */
 
 /* .data */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_before_g_broadcast_ff[0x30];
 
 extern unsigned char g_text_before_Sending_Broadcast[0x3];
@@ -220,11 +221,6 @@ extern unsigned char g_before_g_const_2[0x4];
 
 extern float g_const_neg_1_0f;
 
-extern float g_const_1_over_252;
-
-extern float g_const_0_2f;
-
-extern float g_const_2f;
 
 extern unsigned char g_before_g_const_half[0x4];
 

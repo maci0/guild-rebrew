@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a2);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 float __cdecl gm_RandomFloat01(void);
 

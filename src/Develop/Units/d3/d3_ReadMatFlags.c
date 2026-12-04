@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/vfs/vfs.h"
 typedef struct
 {
 	int pad0;
@@ -11,7 +9,6 @@ typedef struct
 } F4dRec;
 // SIZE 0x14
 
-int __cdecl vfs_ReadByte(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443880 */
 void __cdecl d3_ReadMatFlags(void* stream, F4dRec* record)

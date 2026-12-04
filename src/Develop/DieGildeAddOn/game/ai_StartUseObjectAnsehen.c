@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Slot {
@@ -40,7 +41,6 @@ typedef struct Rec18 {
 	char pad9[0xf];
 } Rec18;
 
-extern char gm_EntitySlotTable[];
 
 int __cdecl gm_RandomMod(unsigned short n);
 void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);

@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 typedef struct {
@@ -32,7 +30,6 @@ extern struct VFS_DIR* vfs_RootDir;
 extern int g_14cb430;
 extern int g_14c93a0[0x800];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int evt_ActiveContextId;
 extern int g_6791cc;
 extern char g_6790c8[];
 
@@ -41,7 +38,6 @@ void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* roo
 #include "Develop/Units/vfs/vfs.h"
 char *__cdecl m_alloc(int, char *);
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-int __cdecl evt_NormalizeScriptSource(char *, char *, int *);
 void __cdecl m_FreeTracked(void *);
 
 /* ADDRESS: GOLDDE 0x00421820 */

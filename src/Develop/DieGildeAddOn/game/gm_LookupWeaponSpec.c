@@ -1,4 +1,4 @@
-extern char gm_WeaponSpecs[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x004cd9d0 */
 /* ADDRESS: GOLDTL 0x004ce590 */

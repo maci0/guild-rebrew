@@ -1,26 +1,14 @@
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern char* sv_SelectedBuilding;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aa830[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
-int __cdecl gm_SumContainerCredits(int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
@@ -34,7 +22,6 @@ int __cdecl gm_ConvertUnitsToAmount(int, char);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x00588b20 */
 void __cdecl d2_RunWeinkellerDialog(void)

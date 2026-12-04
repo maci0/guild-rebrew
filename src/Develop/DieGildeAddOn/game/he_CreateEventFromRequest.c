@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(2)
 // SIZE 0xe
@@ -20,25 +17,7 @@ struct blob160 {
 // SIZE 0x14c
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0xf8
@@ -62,7 +41,6 @@ extern char he_EventDispatchHandlers[];
 
 extern unsigned char* g_7d1980[];
 extern int g_7749d0;
-extern int he_LastEventSlot;
 extern int g_7749d8;
 extern int g_7dc424;
 

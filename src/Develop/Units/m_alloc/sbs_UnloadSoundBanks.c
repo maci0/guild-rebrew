@@ -1,8 +1,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x004245b0 */
 int __cdecl sbs_UnloadSoundBanks(char* name)

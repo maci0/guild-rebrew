@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7f4c00[];
 extern char g_6a5a10[];
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, int);
 void __cdecl d2_CreateActionPopupSlot(int, int, int, int, int);
@@ -12,8 +12,6 @@ void __cdecl d2_CloseActionPopup(int);
 void __cdecl he_FreeAction(int);
 void __cdecl io_FormatTextBuffer(char*, int, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl cm_SendBlockCharacter(int, int, int);
-int __cdecl gm_RollFavorRatioCheck(int, int, int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00566d00 */
@@ -75,7 +73,6 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		he_FreeAction(action);
 		return;
 	case 2:
-
 
 
 		if (gm_RollFavorRatioCheck(a->entity_index.u16, b->entity_index.u16, *(int*) (action + 0xb4), a->f_1b1.u8 * 16000)) {

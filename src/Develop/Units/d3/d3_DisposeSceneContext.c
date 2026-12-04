@@ -14,7 +14,6 @@ typedef struct {
 
 #include "Develop/client_types.h"
 extern Slot_1043340 g_1043340[64];
-extern int d3_CurrentFloor;
 extern int d3_MegaCamera;
 
 void __cdecl d3_ClearSceneState(void);

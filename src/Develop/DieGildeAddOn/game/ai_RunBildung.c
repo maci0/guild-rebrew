@@ -1,4 +1,4 @@
-extern void __cdecl cm_RequestModifyHealth(int, int);
+#include "Develop/DieGildeAddOn/command/command.h"
 extern void __cdecl cm_SendCopyEntityData(void *);
 
 typedef struct tagS495F80 {

@@ -6,7 +6,6 @@ typedef struct F8 {
 } F8;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_HasActiveSpecialObject(char* h, int n);

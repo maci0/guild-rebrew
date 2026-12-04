@@ -1,9 +1,7 @@
-
-
-int __cdecl msx_FindSampleHandleIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 typedef void (__stdcall* f)(int, int, int);
 
-extern int msx_Initialized;
 int __cdecl msx_SetSampleType(int sampleHandle, int format, int flags)
 {
 	int r = 0;

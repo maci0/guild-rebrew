@@ -1,11 +1,7 @@
-
-
-
-
-
 // SIZE 0x8
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 typedef Pair_99f800 Pair;
 
 // SIZE 0x21c
@@ -22,7 +18,6 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 int __cdecl FindStraftatIndexById(int key);
 char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_SubtractCrimeGrid(int arg, unsigned char kind);
 void __cdecl he_NotifyStraftatExpired(Obj* o, char* p);
 
 /* ADDRESS: GOLDDE 0x004e19b0 */

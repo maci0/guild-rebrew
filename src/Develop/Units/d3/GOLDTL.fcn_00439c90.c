@@ -1,6 +1,6 @@
-
-
 // SIZE 0x4
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Col {
 	unsigned char a;
 	unsigned char b;
@@ -17,8 +17,6 @@ typedef struct Slot {
 typedef void (__cdecl* D3_MODEL_RELEASE_FN)(char*);
 
 void __cdecl d3_ChangeObjectTransparency(int, char*, Col);
-void __cdecl d3_ReleaseTexture(int);
-void __cdecl m_FreeTracked(void*);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00432ba0 */

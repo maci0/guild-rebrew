@@ -4,7 +4,6 @@ extern volatile int gm_GameTicks;
 #include "Develop/Units/Msx/msx.h"
 int __cdecl sb_LoadEntry(int a0, int* a1);
 int __cdecl rand(void);
-int __cdecl msx_SetSampleData(int a0, int a1, int a2, int a3);
 void __cdecl msx_SetSampleVolume(int a0, int a1);
 void __cdecl msx_SetSamplePan(int a0, int a1);
 void __cdecl msx_SetSampleLoopCount(int a0, int a1);

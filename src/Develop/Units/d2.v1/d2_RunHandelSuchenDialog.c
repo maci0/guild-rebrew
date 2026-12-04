@@ -1,11 +1,13 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime; extern char gm_EntityIdField[];
-extern int d2_DialogButtonAction, d2_CurrentElementId, io_RightButtonReleased, d2_DialogCloseRequested;
+extern int d2_DialogCloseRequested;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char g_entity_base[];
-extern int d2_CurrentWindowId;
 extern s_1015f4c d2_WindowMetricsView[];
 extern int d2_ObjektNameTable[];
 
@@ -51,15 +53,10 @@ void __cdecl d2_SyncWareProduktionSlotGrid(int, int);
 void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl sv_ClearObjectSelection(void);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_CenterTopLevelWindows(int);

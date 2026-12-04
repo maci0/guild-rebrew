@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern __int64 gm_TargetPersonTypeMask;
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);
 void* __cdecl gm_LookupEntityRecordById(int id);
 void* __cdecl d2_OpenTargetPicker(void* desc, void* buf, int a, int b);
 void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl d2_ShowUseObjDialog(char* text);
 
 /* ADDRESS: GOLDTL 0x005de9a0 */
 /* ADDRESS: GOLDDE 0x005bff40 */

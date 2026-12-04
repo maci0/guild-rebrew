@@ -6,9 +6,9 @@ typedef struct Gfx {
 } Gfx;
 // SIZE 0x28
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
-extern int d2_DialogButtonAction;
 extern int g_100f884;
 extern int gm_GameTime;
 extern double dbl_1_5;
@@ -33,7 +33,6 @@ void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int 
 void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
 void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int n);
 void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
-void __cdecl d2_CloseActionPopup(char* e);
 
 #ifdef REBREW_GOLD
 #define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*)0x770b80)[(i)].current_building.up)

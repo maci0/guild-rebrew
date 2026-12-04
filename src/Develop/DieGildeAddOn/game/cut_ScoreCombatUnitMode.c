@@ -1,8 +1,7 @@
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char* __cdecl gm_GetEquippedCombatGear(void* obj);
 char* __cdecl gm_FindEntityActiveItem(void* obj);
 float __cdecl gm_CalcCombatStrength(void* obj);
-float __cdecl gm_GetEntityHealthRatio(char* obj);
 
 /* ADDRESS: GOLDTL 0x004d3e90 */
 /* ADDRESS: GOLDDE 0x004c1180 */

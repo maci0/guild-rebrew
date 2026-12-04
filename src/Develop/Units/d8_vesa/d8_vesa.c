@@ -1,3 +1,4 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern int g_6777ac;
 
 struct vertex_41b5f0 {
@@ -42,7 +43,6 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* d3_Direct3DDevice8;
 extern void* g_6b5df4;
 
 /* dd_Line: queues a screen-space line as two vertices. */

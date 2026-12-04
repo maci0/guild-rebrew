@@ -25,7 +25,6 @@ typedef struct {
 	char pad1a0[0x21c - 0x1a0];
 } Obj;
 
-extern char gm_EntitySlotTable[];
 extern int gm_QueuedCommandCount;
 extern int g_99f6e0;
 

@@ -1,15 +1,14 @@
 #include <string.h>
 
 #include "Develop/Units/d3/display_adapter_info.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern DISPLAY_ADAPTER_INFO* g_6b5dd0;
 extern unsigned int g_6b5de8;
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
 int __cdecl io_ReadRegistryString(int, const char*, char*);
 char __cdecl d3_ParseGuid(char*, unsigned long*);
-char __cdecl d3_ParseDisplayMode(char*, int*);
-void __cdecl io_CloseRegistryKey(int);
 
 
 /* Reads the saved display adapter and mode from the registry; returns 1

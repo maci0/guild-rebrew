@@ -1,8 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 
 extern char tp_ch_PathGrid[];
-extern int g_778d20;
-extern int g_778d24;
 extern float g_6ab3e0;
 
 /* ADDRESS: GOLDTL 0x005b00f0 */

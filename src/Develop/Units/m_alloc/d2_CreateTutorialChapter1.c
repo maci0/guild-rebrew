@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 extern char g_6a8438[];
 extern char g_6a8460[];
 extern char g_6a8474[];
@@ -45,7 +43,6 @@ extern char g_6a8760[];
 
 extern char g_6a8448[];
 extern int g_7749fc;
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int*);
 void __cdecl d2_IsTutorialStepAllowed(void);

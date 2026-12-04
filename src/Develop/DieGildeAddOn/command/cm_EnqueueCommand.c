@@ -1,8 +1,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/net.h"
 
-void __cdecl nt_CloseClientConnection(void);
 unsigned short __cdecl ahm_GetCommandPayloadSize(char* n);
 
 /* ADDRESS: GOLDTL 0x004c49f0 */

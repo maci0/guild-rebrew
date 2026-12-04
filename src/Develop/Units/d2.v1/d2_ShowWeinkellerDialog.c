@@ -1,16 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_14a5320[];
-extern char gm_EntitySlotTable[];
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
-extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int k);
 int __cdecl d2_SetForm(int k, int i);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void* p, int a);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 int __cdecl gm_CountChildren(char* e, int* out_count);
 int __cdecl d2_ShowModalMessageBox(char* text, int flags);
 int __cdecl d2_DestroyForm(int k);

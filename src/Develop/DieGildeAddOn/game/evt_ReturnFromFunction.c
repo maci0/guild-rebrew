@@ -3,9 +3,6 @@ extern int evt_ReturnValue;
 extern int evt_ReturnValue;
 
 
-
-extern char* evt_CurrentScript;
-
 int __cdecl evt_EvaluateExpression(int);
 void __cdecl evt_RequestScriptExit(int);
 

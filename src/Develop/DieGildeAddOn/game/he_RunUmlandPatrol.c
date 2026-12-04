@@ -17,7 +17,6 @@ extern char* __cdecl cm_GetCommandResult(int);
 extern int __cdecl cut_FindCutsceneById(int);
 extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
 extern void __cdecl d3_TransformPoint(char*, char*, float*);
-extern void __cdecl he_CharacterBehavior(char*, int);
 extern void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 extern int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 extern pos14_7f4c00 gm_GameTime;

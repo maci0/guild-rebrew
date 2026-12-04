@@ -1,6 +1,4 @@
-
-
-extern int* msx_SampleHandles[16];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl msx_FindWaveDriverIndex(char*);
 
 /* ADDRESS: GOLD 0x0042c200 */

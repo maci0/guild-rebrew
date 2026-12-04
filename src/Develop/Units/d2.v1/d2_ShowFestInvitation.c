@@ -29,6 +29,7 @@
 #include <math.h>
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef struct {
   unsigned int ent;
@@ -40,7 +41,6 @@ typedef struct {
 } Party5c18e0;
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
-extern char str_dollar_C[];
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId; extern int gm_TargetPersonTypeMask, g_66601c, d2_CurrentWindowId,
 	d2_DialogCloseRequested; extern unsigned short gm_LocalPlayerSlot;
 int __cdecl d3_FreeObjectAnimation();
@@ -109,7 +109,6 @@ void __cdecl d2_ShowFestInvitation(int a0,int a1)
   int v38; 
  
   int v4;
- 
  
  
   unsigned int v5;

@@ -4,10 +4,6 @@
 #pragma pack(push, 2)
 
 
-
-
-
-
 // SIZE 0xe
 #pragma pack(pop)
 
@@ -29,7 +25,7 @@ typedef struct {
 // SIZE 0xbc
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl he_FreeAction(Ent *);
 int __cdecl cm_GetCommandStatus(int);
@@ -37,7 +33,6 @@ int __cdecl cm_GetCommandResult(int);
 void __cdecl amt_PurchaseOfficeApplication(int, int);
 void __cdecl gm_AddTime(GAME_TIMESTAMP *, int, int, int);
 int __cdecl cm_SendSetHE(int, Ent *);
-int __cdecl amt_FindOfficeWantingApplicants(int);
 int __cdecl amt_SpawnOfficeCandidate(int);
 short __cdecl gm_RandomMod(int);
 

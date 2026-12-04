@@ -4,11 +4,9 @@ typedef struct Kind {
 } Kind;
 // SIZE 0x24d
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
-extern char gm_EntitySlotTable[];
 
-int __cdecl gm_CheckStatLevel(int, int);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);

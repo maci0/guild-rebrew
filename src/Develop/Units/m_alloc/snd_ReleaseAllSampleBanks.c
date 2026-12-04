@@ -1,6 +1,6 @@
-extern int MemUsed;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 extern int* sb_BankListHead;
-extern int sb_WaveDriver;
 
 // SIZE 0x40
 typedef struct Sample {

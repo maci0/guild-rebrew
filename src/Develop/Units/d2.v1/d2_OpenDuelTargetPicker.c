@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_5c0d90[];
@@ -6,7 +7,6 @@ extern char g_5c0d90[];
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_OpenTargetPicker(void*, void*, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 
 /* ADDRESS: GOLDTL 0x005c1090 */

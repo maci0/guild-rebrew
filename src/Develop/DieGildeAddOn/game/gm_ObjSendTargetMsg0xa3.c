@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -20,15 +18,11 @@ extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_SendCopyEntityData(char*);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005c0c50 */
 int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)

@@ -1,7 +1,4 @@
-
-
-
-int __cdecl gm_GetTypeProductValue(int k);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gm_GetLawEntry(int k, int* info);
 
 /* ADDRESS: GOLDDE 0x004f7f90 */

@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
-extern char gm_TownTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x00520310 */

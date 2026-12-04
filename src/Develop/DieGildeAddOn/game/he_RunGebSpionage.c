@@ -4,6 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #pragma pack(1)
 /* message record handed to cm_RequestAllocWarEvent */
 typedef struct {
@@ -18,17 +19,14 @@ typedef struct {
 #pragma pack()
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
 
 extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 extern char* __cdecl gm_LookupEntityRecordById(int id);
-extern void __cdecl cm_SendCancelCharacterActions(int a1);
 extern void __cdecl ch_StartMovement(int, int, int, char*, int, char*);
 extern void __cdecl he_AssignActionSlot(char*, char*, unsigned int, char*);
 extern void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 extern int __cdecl gm_IsEntityAtBuilding(char*, char*);
 extern int __cdecl gm_GetScaledEntitySkill(char*, int);
-extern int __cdecl gm_GetBuildingProtLevel(unsigned char*);
 extern void __cdecl he_FreeAction(char*);
 extern unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 extern int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);

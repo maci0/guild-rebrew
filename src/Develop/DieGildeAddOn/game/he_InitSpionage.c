@@ -20,8 +20,6 @@ typedef struct Query {
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern __int64 gm_TargetPersonTypeMask;
-extern char gm_EntitySlotTable[];
 extern char g_67ed14[];
 extern char g_6a656c[];
 

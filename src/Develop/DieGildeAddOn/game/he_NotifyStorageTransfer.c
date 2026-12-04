@@ -1,11 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int he_GraveSlotTextIds[];
 extern int he_GraveSlotTextIds[];
-extern char io_MessageFormatBuf[];
 extern char str_empty[];
 
 
-
-int  __cdecl main_GetLanguage(void);
 void __cdecl io_FormatTextBuffer(void*, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 

@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 double __cdecl atan2(double, double);
 #pragma intrinsic(atan2)
 
@@ -50,20 +51,13 @@ extern char g_6b8018;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern float g_1052bbc;
-extern float d3_ProjectionDist;
 extern float g_1052bc4;
 extern float g_1052bb4;
 extern float g_1052bb8;
 extern char d3_Universes[];
 
-void __cdecl d3_InitSceneObject(char* o);
-void __cdecl d3_InitLightBuffers(int nlist, int nactive);
-void __cdecl d3_InitTextures(unsigned int n, int a2);
 void __cdecl d3_SetFogEnabled(char on);
-void __cdecl d3_SetFloorRenderFlags(char a, char b);
-void __cdecl InitColorTable(void);
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
-void __cdecl d3_InitRenderVertexBuffer(void);
 
 /* ADDRESS: GOLDTL 0x00439020 */
 /* ADDRESS: GOLDDE 0x00432100 */

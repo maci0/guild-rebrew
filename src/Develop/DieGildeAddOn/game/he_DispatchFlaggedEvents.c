@@ -1,7 +1,4 @@
-
-
-
-extern int he_LastEventSlot;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern void (__cdecl* he_EventDispatchHandlers[])(unsigned char*);

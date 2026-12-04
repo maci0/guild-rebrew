@@ -1,6 +1,4 @@
-
-
-extern int d2_CurrentWindowId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_f8f080;
 
 int __cdecl d2_AddElementToWindow(int, int, int, int);

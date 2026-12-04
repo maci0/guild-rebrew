@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,15 +31,11 @@ typedef struct {
 
 extern char s_6acf98[];
 extern char s_6acf90[];
-extern int d2_CurrentWindowId;
 extern char* g_14ac654;
 extern char* d2_Controls;
 extern char* d2_CurrentWindow;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 extern int g_14ce8d8;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

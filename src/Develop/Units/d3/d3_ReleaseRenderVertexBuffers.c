@@ -1,6 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned long d3_LastReleaseRefCount;
-extern void * d3_RainVertexBuffer;
-extern void * d3_SnowVertexBuffer;
 
 
 typedef struct {

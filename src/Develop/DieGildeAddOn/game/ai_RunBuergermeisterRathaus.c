@@ -12,7 +12,6 @@ extern unsigned char gm_ActiveTownIndex;
 char* __cdecl gm_FindPublicTreasury(int k);
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
-int __cdecl gm_GetTypeProductValue(int k);
 void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
 void __cdecl cm_SendCopyEntityData(char* msg);
 

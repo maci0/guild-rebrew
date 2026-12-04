@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct Blk24 {
@@ -19,7 +20,6 @@ typedef struct F8 {
 // SIZE 0x8
 
 unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_CheckStatLevel(int, int);
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
 int __cdecl ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2);

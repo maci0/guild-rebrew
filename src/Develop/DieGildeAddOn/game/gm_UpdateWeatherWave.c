@@ -1,14 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 // SIZE 0xe
-
-
-
-
-
-
 
 
 // SIZE 0x1f0
@@ -25,7 +16,6 @@ typedef struct {
 } Weather;
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 extern int g_7763a0;
 extern int g_6ad62c;
 extern float g_6ad628;

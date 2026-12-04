@@ -1,10 +1,10 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 void __cdecl gm_AddTime(void*, int, int, int);
 
 typedef struct CUTSCENE_LOAD_SLOT {

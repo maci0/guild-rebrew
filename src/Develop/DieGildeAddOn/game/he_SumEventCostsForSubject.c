@@ -1,9 +1,5 @@
-
-
-
 #include "he_tables.h"
 
-extern HE_AP_EVENT he_ApEvents[256];
 
 /* ADDRESS: GOLDDE 0x0052d5d0 */
 int __cdecl he_SumEventCostsForSubject(int k)

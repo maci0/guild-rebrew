@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <stdlib.h>
 extern char d3_TwoPi[];
 extern float flt_1;
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
 /* Inferred: one inset base record followed by 63 randomized coordinate records. */
 /* ADDRESS: GOLD 0x0043f300 */

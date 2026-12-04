@@ -24,13 +24,14 @@ typedef char request_size_check[sizeof(REQUEST) == 0x50 ? 1 : -1];
 typedef char request_excluded_check[offsetof(REQUEST, excluded) == 0x1c ? 1 : -1];
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_CurrentWindowId, g_14b59e8, g_14b59ec;
 extern int g_14b59fc, g_14b5a00, io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, g_66601c;
 extern volatile unsigned int gm_GameTicks;
 extern char *d2_FileObjTable, *d2_Controls;
-extern char gm_EntitySlotTable[], d2_WindowMetricsView[], str_dollar_C[];
+extern char d2_WindowMetricsView[], str_dollar_C[];
 extern char *g_14b59f0[2];
 
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
@@ -57,7 +58,6 @@ void __cdecl d2_ShowModalMessageBox(char *, int);
 char *__cdecl d2_OpenTargetPicker(REQUEST *, char *, int, int);
 int __cdecl main_RunFrameLoop(void (__cdecl *)(void *), int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005e53b0 */
 /* ADDRESS: GOLDDE 0x005c6670 */

@@ -1,4 +1,4 @@
-void* __cdecl m_alloc(unsigned int size, const char* source);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void* __cdecl d3_LoadOrReuseTexture(int a0, unsigned int a1, int a2, int a3);
 void __cdecl d3_LoadTextureSurfaceTl(void* a0);
 

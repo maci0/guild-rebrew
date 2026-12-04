@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);

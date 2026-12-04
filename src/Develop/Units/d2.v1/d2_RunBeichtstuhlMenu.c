@@ -1,13 +1,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
-
 extern int sv_ClickedObjekt;
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ab918;
 extern char g_6ab07c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 

@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern volatile int gm_GameTicks;
 extern int d3_SceneAmbientColor;
-extern float d3_SceneAmbientColorB;
-extern float d3_SceneAmbientColorG;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
 	char* ref;
@@ -18,15 +18,12 @@ typedef union D3_LIGHT_COLOR {
 } D3_LIGHT_COLOR;
 
 char* __cdecl d3_SelectObjectLod(char* object);
-void __cdecl d3_UpdateObjectLodAndLighting(char* o);
 void __cdecl d3_AccumulateObjectLights(char* o, D3_OBJECT_LIGHT_QUERY* q);
 void __cdecl d3_ApplyMaterialVertexColors(char* o, char* mesh, int zero, unsigned int color);
 char __cdecl d3_CollectAffectingLights(char* o, void* q);
 char __cdecl d3_UpdateChildObjectLightCallback(char* o, void* ctx);
 char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
 	char (__cdecl* callback)(char*, void*), void* context);
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x00453270 */
 char __cdecl d3_UpdateObjectLighting(char* o)

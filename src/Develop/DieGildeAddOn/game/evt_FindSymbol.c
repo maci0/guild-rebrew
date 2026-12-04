@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x30
@@ -6,9 +7,6 @@ struct sym_4260f0 {
 	char name[0x2c];
 };
 
-extern char* evt_MemberScopeScript;
-extern void* evt_GlobalVariables;
-extern int evt_GlobalVariableCount;
 
 /* ADDRESS: GOLDTL 0x004260f0 */
 /* ADDRESS: GOLDDE 0x00420bc0 */

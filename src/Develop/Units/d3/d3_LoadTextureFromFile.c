@@ -1,3 +1,4 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <stdio.h>
 
 struct unk_436ff0;
@@ -17,7 +18,6 @@ struct unk_436ff0 {
 extern unsigned long d3_LastReleaseRefCount;
 extern struct VFS_DIR* vfs_RootDir;
 extern unsigned char g_6b7ff8;
-extern void* d3_Direct3DDevice8;
 
 char* __cdecl m_alloc(int size, const char* tag);
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);

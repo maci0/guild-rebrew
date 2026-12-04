@@ -13,13 +13,13 @@ typedef struct
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef Page_1038144 D2_FORM_PAGE_VIEW;
 // SIZE 0x2bc
 
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Page_1038144 d2_FormPageWindows[];
-extern int g_772534;
 
 /* ADDRESS: GOLDTL 0x00472510 */
 void __cdecl d2_SetFormElementValue(int idx, int slot, int value1, int value2, int value3, int value4)

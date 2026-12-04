@@ -17,6 +17,7 @@
  * so the compiler cannot share those tails either.
  */
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int cut_CombatCancelledEntity;		/* 0x00772ea4 */
 extern int d3_ActiveScene, g_68b79c, cut_ActivePlayerEntity; extern double dbl_0_01, g_664128; extern float g_664144;
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -25,7 +26,6 @@ int __cdecl cm_SendCutCommand55(void*, int, void*);
 int __cdecl cm_SendUpdateCutsceneEntitySlot(int, void*);
 int __cdecl gm_FindNearestWalkableTile(int, int, int*, int*);
 void __cdecl d3_GridPointToWorld(int, int, int, float*);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 char* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 char* __cdecl gm_GetEquippedCombatGear(char*);

@@ -1,8 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #pragma intrinsic(memset)
 
-extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -14,9 +14,7 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 #include "d2_gui.h"
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl gm_GetLawEntry(int, void*);
 int __cdecl gm_SetLawValue(char*, unsigned char, int);
 int __cdecl io_AppendText(char*, ...);

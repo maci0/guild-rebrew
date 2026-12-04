@@ -1,10 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
 extern int g_14ce860;
 extern int g_14ce864;
-extern float d3_ProjectionDist;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
 
 extern void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
 extern int __cdecl d3_CollectObjectScreenCorners(int, int*);

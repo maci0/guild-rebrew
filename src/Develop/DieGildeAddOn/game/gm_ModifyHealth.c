@@ -1,4 +1,4 @@
-void __cdecl cm_RequestModifyHealth(int, int);
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDTL 0x005100f0 */
 /* ADDRESS: GOLDDE 0x004fadc0 */

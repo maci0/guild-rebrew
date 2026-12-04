@@ -1,7 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_14a5508;
-extern int main_LoopFlags;
-
-
 
 
 #include <string.h>

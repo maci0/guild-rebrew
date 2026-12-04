@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct CH_DUMMY_PICKS {
@@ -6,11 +7,9 @@ typedef struct CH_DUMMY_PICKS {
 } CH_DUMMY_PICKS;
 /* Inferred 32-pointer result view; native stack allocation is 0x84 bytes. */
 
-extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(char*, int, int, void*, CH_DUMMY_PICKS*);
 int __cdecl ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
-int __cdecl ch_RandomIndex(unsigned short);
 
 /* Original source-unit home is unproved; retained beside its selection caller. */
 /* ADDRESS: GOLD 0x00406340 */

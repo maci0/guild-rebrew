@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct COMBAT_WORLD {
@@ -15,15 +17,11 @@ typedef struct CUTSCENE_ENTITY_SLOT {
 extern int cut_CombatCancelledEntity;               /* 0x772ea4 */
 extern unsigned short* g_772e98;   /* 0x772e98, entity pointer */
 extern unsigned short* cut_CombatDefenderEntity;   /* 0x772e9c, entity pointer */
-extern char* g_772eb4;             /* 0x772eb4, player table */
-extern int g_772f08;               /* 0x772f08, object count */
 extern char* d3_CombatFlagObjects[];           /* 0x9b9e40, object pointer table */
-extern char cut_ParticipantSlots[];            /* 0x9b0e20, 0x35c-byte player records */
 
 int __cdecl gm_LookupEntityRecordIn32SlotTable(int search_id);
 void* __cdecl gm_FindOrCreateEntitySlot(void* rec, char* entity);
 void __cdecl d3_TransformPoint(char* object, float* in, float* out);
-void __cdecl cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
 
 #ifdef REBREW_GOLD
 #define COMBAT_FLAG_OWNER_OFF 0x200

@@ -1,13 +1,8 @@
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0xe
@@ -28,7 +23,6 @@ typedef struct {
 } Msg;
 // SIZE 0xf8
 
-extern char gm_EntityIdField[];
 
 void __cdecl io_FormatTextBuffer(char *, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, int);

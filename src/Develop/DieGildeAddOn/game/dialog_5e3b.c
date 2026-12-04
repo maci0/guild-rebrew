@@ -1,3 +1,7 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/vfs.h"
 extern int main_LoopFlags;
 extern int d2_ScreenHeight;
 extern int g_1040494;
@@ -5,11 +9,8 @@ extern int g_1040494;
 
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_MarkDialogFormControls(int);
-void __cdecl d2_ClearScreen(void);
 void __cdecl d2_SetBackdropResource(int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl d2_UpdateHudVisibility(int);
 #include <string.h>
 
 typedef struct {
@@ -17,20 +18,16 @@ typedef struct {
 	char name[0x78];
 } SaveReq;
 
-extern unsigned char gm_ClientModeFlags;
 extern char* g_14ac604;
 extern int g_14ac608;
 extern char ls_SaveSlotIndex;
 extern char str_empty[];
 
 void __cdecl d2_ShowStatusBanner(char*);
-int __cdecl ls_CanSaveGame(void);
 int __cdecl cm_RequestSysMessage(int, void*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl ls_CaptureSavePreview(void);
-int __cdecl ls_SaveGame(char* name, char* slot, int flags);
 
 /* ADDRESS: GOLDTL 0x005e3b70 */
 /* ADDRESS: GOLDDE 0x005c50c0 */

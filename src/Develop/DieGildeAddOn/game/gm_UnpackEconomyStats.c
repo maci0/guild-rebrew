@@ -1,8 +1,5 @@
-extern unsigned char gm_CitySkillAverages[16];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_slot_table[];
-void __cdecl gm_PostPeriodicCityReport(void);
-extern float gm_CityPopulation, gm_TargetCityPopulation;
-extern char gm_CityStatsBuffer[];
 extern float gm_LastCityPopTime[1];
 /* ADDRESS: GOLD 0x004f9020 */
 int __cdecl gm_UnpackEconomyStats(char* src)

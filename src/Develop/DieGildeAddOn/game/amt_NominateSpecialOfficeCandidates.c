@@ -1,17 +1,14 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
-extern int gm_CurrentYear;
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;
 	float f;
 } OfficeCandidateHit;
 
-void __cdecl amt_SendSpecialOfficeSlot(int a1);
-char* __cdecl amt_GetOfficeOverlord(int kind);
-float __cdecl amt_ScoreOfficeCandidate(unsigned char* a1, unsigned short* a2, int a3, int a4);
 void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
 int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
 int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);

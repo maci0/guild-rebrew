@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 // SIZE 0x69
 typedef struct {
@@ -25,9 +23,7 @@ typedef struct {
 	char pad2ec[8];
 } Variant;
 
-extern char gm_TownTable[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern unsigned char gm_ActiveTownIndex;
 
 Estate* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 Shop* __cdecl gm_QueryEntities(int, int, int, int, int);

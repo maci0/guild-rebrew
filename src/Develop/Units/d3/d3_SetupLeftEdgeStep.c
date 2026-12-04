@@ -1,5 +1,4 @@
-extern int d3_RasterLeftX;
-extern int d3_RasterLeftZ;
+#include "Develop/Units/d3/d3_object.h"
 #ifdef REBREW_GOLD
 #define ARR_X ((int*) 0xfc50d0)
 #define ARR_Y ((int*) 0xfc50e0)

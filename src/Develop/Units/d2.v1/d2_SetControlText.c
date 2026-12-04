@@ -1,7 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
-extern int d2_DefaultFontId;
 #if defined(REBREW_GOLD)
 int __cdecl d2_GetResourceBankEntry(int, unsigned int);
 int __cdecl d2_CalcTextWidth(const char*, int);

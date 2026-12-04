@@ -29,7 +29,6 @@ typedef struct Slot {
 
 extern GuiObj g_00fb1020[];
 extern GuiEnt* g_00f8f080;
-void __cdecl d2_ApplyElementEnabled(int index, int value);
 
 extern D2_FORM_RECORD d2_Forms[];
 extern char* d2_Controls;

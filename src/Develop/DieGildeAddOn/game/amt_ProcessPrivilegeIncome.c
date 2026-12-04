@@ -35,6 +35,7 @@ typedef struct PRIVILEGE_INCOME_INFO {
 // SIZE 0x10
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern float g_665264[];
 extern int gm_QueuedCommandCount;
 
@@ -44,7 +45,6 @@ char* __cdecl gm_GetGuildHall(int n);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl cm_RequestModifyHealth(int, int);
 
 /* ADDRESS: GOLDTL 0x004fcda0 */
 /* ADDRESS: GOLDDE 0x004e88d0 */

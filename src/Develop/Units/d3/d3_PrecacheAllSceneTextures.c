@@ -1,6 +1,6 @@
-
-
 // SIZE 0x70
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Item {
 	char pad[0x54];
 	unsigned char flags;
@@ -8,8 +8,6 @@ typedef struct Item {
 } Item;
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
-extern int d3_ActiveScene;
 
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
 #include "Develop/Units/d3/d3_d3d.h"

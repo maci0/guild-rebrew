@@ -1,6 +1,3 @@
-
-
-
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ab954;
 extern int g_14ab8f4;
@@ -12,13 +9,9 @@ extern int sv_ClickedObjekt;
 extern char io_LastKeyScancode;
 extern int gm_AllEntitiesControllable;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d2_RunChurchSermonDialog(char*);
-void __cdecl d2_RunTaufeDialog(char*, int);
-void __cdecl d2_RunKircheSpendenDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00591790 */
 void __cdecl d2_RunKircheMenu(char* e, int msg)

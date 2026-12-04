@@ -17,6 +17,7 @@
  * (0, entity, table pointer, selector, callback) and each ends with a jump to
  * 0x532ef0. */
 
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	int btn;                        /* 0x00 focus widget handle */
 	char* item;                     /* 0x04 */
@@ -63,10 +64,7 @@ typedef struct {
 #define GRAVEYARD_PICKER_CALLBACK 0x58bb10
 #endif
 
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern volatile int gm_GameTicks;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6a969c[];
 
@@ -78,7 +76,6 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_InitGraveyardSelectionList(char*, SelDlg*);
 void __cdecl d2_PopulateBuildingSlotList(char*, DialogState*, unsigned int);
-void __cdecl d2_PopulateHireCandidateRows(unsigned int, unsigned int*, int, int);
 char __cdecl gm_GetEntitySlotIndex(int, void*);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);

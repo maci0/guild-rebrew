@@ -10,6 +10,8 @@ typedef struct {
 	int x2f0;
 } Ctl;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 // SIZE 0x3cc
 typedef struct {
 	char pad0[0xc];
@@ -18,17 +20,12 @@ typedef struct {
 } Screen;
 
 extern volatile int gm_GameTicks;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b546c;
 extern int g_14b5470;
 extern int g_14b59e0;
 extern char* lpObjektePROT;
-extern float flt_100_0;
 extern float g_66413c;
 
 #include "Develop/client_types.h"
@@ -55,14 +52,10 @@ void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
-int __cdecl he_SendEvent096(char*, int*, int);
 int __cdecl d2_SendAlchemyResearch(char*, int*);
 void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_fmt_s[];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
@@ -82,7 +75,6 @@ typedef struct D2_WIN {
 #define d2_Controls g_00f8f080
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern char str_dollar_C[];
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDE 0x0056acf0 */

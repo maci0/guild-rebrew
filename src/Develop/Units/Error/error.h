@@ -13,4 +13,9 @@ extern void __cdecl ReportMessage(char* msg, ...);
 extern int __cdecl InitializeLogAndErrorHandler(void);
 extern void __cdecl ShutdownLogAndErrorHandler(void);
 
+
+#ifndef REBREW_SERVER
+void __cdecl ShutdownClientLogAndErrorHandler(void);
+#endif
+
 #endif /* ERROR_H */

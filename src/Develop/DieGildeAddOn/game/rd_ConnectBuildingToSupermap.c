@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #include <math.h>
 
@@ -20,17 +21,11 @@ extern char s_68149c[];
 
 char* __cdecl d3sm_CreateMap(int* a1, int n, int a3);
 void __cdecl gv_Free3Fields(char* p);
-void __cdecl rd_AddUnusedBauplatzToSupermap(int a);
 int __cdecl lc_GetBauplatzPrefix(int a1, char* out);
-void __cdecl d3_TransformToObjectSpace(char* object, float* position, float* result);
 int __cdecl d3_TransformPoint(char* object, char* pos, float* result);
 char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (__cdecl* cb)(char*, char*), char* ctx);
-char* __cdecl rd_GetBKSize(char* name);
-void __cdecl rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** context);
-int __cdecl ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j);
 char* __cdecl d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
-char __cdecl d3_MatchObjectByNameAndPos(char* e, char* obj);
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDE 0x004ab060 */
 int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
@@ -130,12 +125,6 @@ int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
         return 0;
     }
 	memcpy((char*) g_1006114, (char*) g_1005910, 0x800);
-
-
-
-
-
-
 
 
 	g_1006110 = g_1006914;

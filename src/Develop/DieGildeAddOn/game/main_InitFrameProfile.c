@@ -1,6 +1,4 @@
-void __cdecl main_SampleFrameCounter(void);
-extern char sv_EntityGreyTintFlags[];
-extern char d3_ActiveBombs[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Home_Sweet_Home[];
 /* SIZE 0x10: record copied from g_6a3bb4 */
 typedef struct {

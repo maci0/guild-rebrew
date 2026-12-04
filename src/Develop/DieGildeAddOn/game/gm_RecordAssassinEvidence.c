@@ -1,8 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gm_FindMatchingLawEntry(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float __cdecl gm_RandomFloat01(void);
 void __cdecl gm_TryRecordCrime(int, int, int, int, int);

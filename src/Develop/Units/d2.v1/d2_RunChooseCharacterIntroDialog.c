@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6a4120[];
 extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -14,7 +13,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

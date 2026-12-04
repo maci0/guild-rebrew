@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/Msx/msx.h"
 extern char g_9b8f44[];
 extern char g_1043378[];
 extern char g_772ea0[];
@@ -25,19 +26,13 @@ extern char g_6a2570[];
 extern char g_6a2574[];
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_CurrentFloor;
-extern unsigned short gm_LocalPlayerSlot;
 /* Release the client path/mode tables and reset the scene clock state. */
 
-void __cdecl cut_FadeToBlack(void);
 void __cdecl d3_DestroyObject(int);
 void __cdecl sb_ReleaseSampleBank(int);
 void __cdecl gv_SpawnIfPending(int);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl ch_DestroyCharacter(int);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicVolume(void);
 void __cdecl d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDTL 0x004d2a60 */

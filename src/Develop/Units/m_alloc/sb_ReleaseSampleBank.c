@@ -1,4 +1,5 @@
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int MemUsed;
 extern char* sb_BankListHead;
 extern char g_14cbae0[];
@@ -7,7 +8,6 @@ extern char g_678f28[]; /* Finished unloading Samplebank %s ... MemUsed after un
 
 char* __cdecl sb_FindVoiceBySample(int, int*);
 void __cdecl sb_StopVoice(char*, int);
-void __cdecl m_FreeTracked(void*);
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>

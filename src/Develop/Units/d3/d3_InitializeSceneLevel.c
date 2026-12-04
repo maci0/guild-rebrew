@@ -1,8 +1,8 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_universe_view_gold.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_MegaCam[8];
-extern char d3_SceneRootSentinel[];
-char* __cdecl fcn_0043c570(int, char*);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 

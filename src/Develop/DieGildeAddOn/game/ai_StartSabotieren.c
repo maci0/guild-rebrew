@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Stat {
@@ -22,9 +23,7 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-extern unsigned char gm_ActiveTownIndex;
 extern char* ai_FeudTargetEntity;
-extern char gm_EntitySlotTable[];
 
 int __cdecl gm_GetSeasonTreasury(char* e, unsigned char flag);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
@@ -37,7 +36,6 @@ int __cdecl he_HasNoActiveAction0x88(char* obj, char* e);
 int __cdecl gm_CalculateGebaeudeValue(int* p, int n);
 int __cdecl gm_CalcPersonWealth(unsigned short id);
 int __cdecl gm_CheckPrivilege(int a, char* e, void* buf);
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int i);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl he_HasNoActiveEvent04b(char* obj, char* e);
 int __cdecl he_HasNoActiveAction0x2e(char* obj, char* e);

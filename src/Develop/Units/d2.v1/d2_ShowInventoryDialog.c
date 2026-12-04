@@ -1,16 +1,9 @@
-
-
 #include "Develop/client_types.h"
 typedef D2_ITEM_BUTTON Btn;
 // SIZE 0x8
 
 #include "Develop/Units/d2.v1/d2_win.h"
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x3cc
@@ -19,13 +12,9 @@ extern int d2_InventoryPanelWindowId;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern Win_1015f40 d2_Windows[0x60];
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern D2_ITEM_BUTTON g_776c60[6];
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern int g_14a92bc;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac77c[];
 
@@ -44,7 +33,6 @@ void __cdecl d2_SetFormVisibility(int, int);
 
 int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_GetControlValue(int);
-void __cdecl d2_CloseInventoryPanel(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a8a50 */

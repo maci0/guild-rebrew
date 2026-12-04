@@ -1,12 +1,10 @@
 #include "Develop/client_types.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
-
-
-
 
 
 // SIZE 0xe
@@ -41,19 +39,12 @@ typedef struct
 // SIZE 0x21c
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* ch_ContextCharacters[32];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int g_14abc98;
 extern int g_14b5290;
 extern int g_14abcf0;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char* d2_VisitedBuilding;
-extern char* sv_SelectedBuilding;
 extern char s_6ab348[];
 
 int __cdecl d2_ShowModalMessageBox(int, int);
@@ -64,7 +55,6 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 

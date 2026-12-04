@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
@@ -7,10 +9,8 @@ extern int g_66601c;
 int __cdecl gm_LookupEntityRecordById(unsigned int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl io_FormatTextBuffer(char*, int);
 int __cdecl d2_OpenTargetPicker(void*, char*, int, void*);
-int __cdecl d2_ShowDuelChallengeDialog(unsigned char*);
 /* Two dialog outcomes: the shop path builds a 0xf8-byte request record from
  * the owner id and four random-range globals; the quest path fills a
  * five-dword descriptor and looks up the record for id 0x1d66. */

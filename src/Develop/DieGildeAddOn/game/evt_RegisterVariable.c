@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x30
@@ -9,8 +10,6 @@ struct var_425d90 {
 	void* ptr;
 };
 
-extern void* evt_GlobalVariables;
-extern int evt_GlobalVariableCount;
 extern unsigned int g_14cb8e8;
 
 void* __cdecl m_alloc(int size, const char* tag);

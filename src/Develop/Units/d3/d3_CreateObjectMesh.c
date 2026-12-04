@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef struct Mesh435410 Mesh435410;
 
 // SIZE 0x60
@@ -14,7 +13,6 @@ struct Mesh435410 {
 typedef long(__stdcall* Lock435410)(Mesh435410* m, int flags, void** out);
 typedef long(__stdcall* Unlock435410)(Mesh435410* m);
 
-extern void* d3_Direct3DDevice8;
 long __stdcall D3DXCreateMeshFVF(int nfaces, int nverts, int opts, int fvf, void* dev, Mesh435410** out);
 
 /* ADDRESS: GOLDDE 0x0042e9d0 */

@@ -24,9 +24,6 @@ void __cdecl cm_SendLogAction(char*);
 void __cdecl cm_SendTraceEnd(char*);
 void __cdecl cm_SendCopyEntityData(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
-extern int d2_DialogCloseRequested;
 /* ADDRESS: GOLDTL 0x005bf9e0 */
 /* ADDRESS: GOLDDE 0x005a1e20 */
 int __cdecl d2_RunBeatupDialog(unsigned short* entity)

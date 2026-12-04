@@ -1,6 +1,3 @@
-
-
-
 // SIZE 0xc
 typedef struct {
 	float x;
@@ -26,17 +23,11 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float g_774694;
 extern float g_6a255c;
 extern float g_6a2564;
-extern float d3_SavedCameraPos[3];
-extern float d3_SavedCameraPosY;
-extern float d3_SavedCameraPosZ;
-extern float d3_CameraTargetRotation[3];
-extern float d3_CameraTargetRotY;
-extern float d3_CameraTargetRotZ;
 
-float __cdecl d3_SampleAverageTerrainHeight(float* pos);
 void __cdecl d3_SetNodePosition(View* v, Vec4* p);
 void __cdecl d3_SetObjectRotation(View* v, Vec3* r);
 

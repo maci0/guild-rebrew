@@ -1,38 +1,21 @@
-extern int d2_TutorialActive;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int *d2_TutorialState;
 extern int tp_d2_ActiveHudSlot;
-extern int d3_CameraAnimating;
-extern int d3_ActiveCameraAnimation;
-extern int d2_InsideBuildingActive;
 extern int g_774a18;
-extern volatile int gm_GameTicks;
-extern volatile int tb_TimerPaused;
-extern int g_774650;
-extern int g_774658;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_empty[];
-extern char * txt_TextEntries[];
 
 int __cdecl sb_CheckVoicePlaying(int);
 int __cdecl sb_StopVoice(int, int);
-void __cdecl d2_BringFormToFront(int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowStatusBanner(int);
 void __cdecl d2_HighlightSelectedControl(int);
 int __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl d2_ShowTutorialPage(void);
-int __cdecl d2_PollTutorialVoiceDone(void);
-void __cdecl d2_ShowTutorialInlineForm(void);
-void __cdecl d2_HideTutorialHint(void);
-void __cdecl d2_ShowTutorialStepMessage(void);
-void __cdecl d2_HideTutorialPrompt(void);
-void __cdecl d2_UpdateTutorialProgress(void);
 void __cdecl d2_ShowTutorialStep(void);
-int __cdecl d2_CheckTutorialCueClicked(void);
-void __cdecl d2_UpdateTutorialArrow(int);
 
 /* ADDRESS: GOLDTL 0x0057e0a0 */
 /* ADDRESS: GOLDDE 0x00563e90 */

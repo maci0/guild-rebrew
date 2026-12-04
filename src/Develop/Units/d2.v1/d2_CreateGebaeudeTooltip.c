@@ -1,8 +1,6 @@
-
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char* lpGebaeudePROT;
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char s_6a99f4[];

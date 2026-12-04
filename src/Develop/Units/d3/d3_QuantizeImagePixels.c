@@ -1,14 +1,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include "octree.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern COLOR_OCTREE_NODE* g_6b6f20[6];
-extern unsigned char d3_OctreePalette[3][0x100];
 extern unsigned short g_6b5e08[256];
 extern unsigned short g_6b6b18[256];
 extern unsigned short g_6b6d20[256];
 
-int __cdecl d3_FindNearestPaletteColor(int r, int g, int b);
 
 /* ADDRESS: GOLDTL 0x0041c470 */
 /* ADDRESS: GOLDDE 0x0041a110 */

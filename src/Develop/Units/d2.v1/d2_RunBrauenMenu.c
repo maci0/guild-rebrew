@@ -1,15 +1,11 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ad290;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenContactEinkaufPanel(char*);
 void __cdecl d2_RunProduktionDialog(char*);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_ShowPersonalbuch(char*, char*);

@@ -5,6 +5,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef struct
 {
@@ -19,7 +20,6 @@ extern GuiEnt** g_006ed964;
 extern Win_1015f40 d2_Windows[0x60];
 extern void** d2_ZOrderStack;
 
-void __cdecl d2_ReorderControlStack(int id);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472fc0 */

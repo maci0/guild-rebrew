@@ -16,8 +16,6 @@ typedef struct Loc {
 
 int __cdecl gm_GetBuildingTypeCategory(int id);
 int __cdecl gm_MapBuildingCatToGuildSlot(int kind);
-int __cdecl gm_CheckStatLevel(int id, int kind);
-int __cdecl gm_FindBuildingPrototypesByCategory(int kind, int* out);
 
 /* ADDRESS: GOLDTL 0x00504f30 */
 /* ADDRESS: GOLDDE 0x004f02b0 */

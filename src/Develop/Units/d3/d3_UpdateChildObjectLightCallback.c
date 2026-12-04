@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct D3_LIGHT_CTX {
 	void* light;
 	unsigned char flag;
@@ -7,7 +8,6 @@ void __cdecl d3_FreeObjectLightNodes(void* light, void* obj);
 void __cdecl d3_TransformPointToView(void* light, void* cam, void* in_pos, void* out_pos);
 void __cdecl d3_CollectObjectPointLighting(void* obj, D3_LIGHT_CTX* ctx);
 
-extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00452d80 */
 char __cdecl d3_UpdateChildObjectLightCallback(char* light, char* obj)
 {

@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 #include <math.h>
 extern char str_rb[3];
@@ -12,15 +14,11 @@ extern char str_d3_io_LoadAGF_texset[22];
 extern char str_d3_io_LoadAGF_texref[22];
 extern char str_BGF[5];
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 void __cdecl CloseVfsStream(void*);
 void __cdecl d3_FinalizeStockObjectMesh(void*, int);
 void __cdecl d3_LoadFlInfoChunks(void*, void*);
 char __cdecl d3_CheckVfsHeaderFlag(char*);
-void __cdecl d3_AddFLChunk(char*, char);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 int __cdecl d3_LoadOrReuseTexture(char*, int, int, int);
 /* Texture record of the .BGF chunk block, native stride 0xe0. */
 typedef struct BGF_TEX {

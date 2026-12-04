@@ -1,17 +1,14 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_14ad1b0[];
 extern char d2_SelectedEntityUiFlags[];
 extern char g_14a7d28[];
 extern char sv_ClickedObjekt[];
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void* p, int n);
 char* __cdecl RegisterStatusText(char* name, int id, int len);
 void __cdecl d2_OpenMeisterbriefDialog(char* obj);
 void __cdecl d2_ShowMoneyExchangeDialog(char* obj);
-void __cdecl d2_ShowLoanDialog(char* obj);
-void __cdecl d2_RunGeldleiheWechselDialog(char* obj);
-void __cdecl d2_RunKreditGeberDialog(char* obj);
 
 /* ADDRESS: GOLDTL 0x005a7200 */
 /* ADDRESS: GOLDDE 0x0058bf10 */

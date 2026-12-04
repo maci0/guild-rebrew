@@ -1,11 +1,8 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 
 #pragma intrinsic(memcpy, memset)
 
-extern char cm_AttributePacketData[];
 void __cdecl cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b2d60 */

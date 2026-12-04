@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct
 {
 	void* pad[2];
@@ -10,7 +11,6 @@ extern unsigned int g_10405fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d3_InteriorSupermap;
 
-void __cdecl d3s_FreeCache(void);
 void __cdecl gv_Free3Fields(int* slot);
 
 /* ADDRESS: GOLDTL 0x00456cf0 */

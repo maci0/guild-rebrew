@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x10
@@ -40,7 +39,6 @@ typedef struct {
 	int map;
 } Game4cf450;
 
-extern int d3_ActiveScene;
 extern Slot4cf450 g_9b9ec0[32];
 
 char* __cdecl d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);

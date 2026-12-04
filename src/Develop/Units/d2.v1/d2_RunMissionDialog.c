@@ -3,11 +3,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 typedef struct Job {
 	int op;
 	int id;
@@ -32,9 +27,9 @@ typedef struct Req {
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_MissionJobs[];
-extern int d2_CurrentElementId;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern signed char gm_SelectedMissionIndex;
@@ -48,11 +43,9 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl cm_RequestSysMessage(int, Req*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl d2_DestroyForm(int);
 int* __cdecl gm_AllocRandomMissionJob(int a, int b, int c);
-void __cdecl d2_ShowMissionSpecDialog(int a1, int flags);
 
 /* ADDRESS: GOLDTL 0x004b5df0 */
 /* ADDRESS: GOLDDE 0x004a4080 */

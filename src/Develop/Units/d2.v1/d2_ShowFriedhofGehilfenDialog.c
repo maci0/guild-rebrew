@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	int* x0;
@@ -11,10 +10,6 @@ typedef struct
 } Req;
 // SIZE 0x14
 
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char s_6a9748[];
@@ -31,7 +26,6 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl evt_LoadGfxScript(char*);

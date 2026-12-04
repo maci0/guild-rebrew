@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 
@@ -39,7 +40,6 @@ typedef struct {
 	char p90[0x264];
 } Tile;
 
-extern char* d2_Controls;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 

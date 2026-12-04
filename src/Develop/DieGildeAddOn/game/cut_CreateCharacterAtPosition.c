@@ -1,4 +1,4 @@
-extern int cut_SkipMode;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"

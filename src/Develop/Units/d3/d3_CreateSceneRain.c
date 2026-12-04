@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_772f6c;
-extern int cut_SkipMode;
 
 int __cdecl d3_CreateRain(int);
 

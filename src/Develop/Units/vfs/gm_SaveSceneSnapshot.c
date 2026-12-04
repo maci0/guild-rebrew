@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* lpGebaeudeINST;
-
 
 
 void __cdecl d3_SelectSceneContext(int, int);

@@ -10,6 +10,8 @@
  * copies, including a separate default-frame copy. Keep these
  * operations explicit while comparing their generated code. */
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct {
 	unsigned char unbekannt_000;
 	unsigned char bit_1_0 : 1;
@@ -38,14 +40,11 @@ typedef struct {
 } VEC4_4079f0;
 
 extern float d3_UnitAxisVectors[3];
-extern double g_6628f0;
 
 void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 void __cdecl d3_FreeObjectAnimation(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_queue.h"

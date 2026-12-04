@@ -1,7 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-void __cdecl d3_NormalizeVector(float*);
 
 void __cdecl d3_ResetSkyDomeVertices(char* o, char flag)
 {

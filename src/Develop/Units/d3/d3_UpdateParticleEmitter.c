@@ -1,9 +1,5 @@
 #include "Develop/Units/d3/d3_particle_emitter.h"
-extern float g_662a18;
-extern float g_662a68;
-extern float g_662918;
-extern double g_662908;
-extern double g_662ad8;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern double g_662ae0;
 extern double g_662ae8;
 

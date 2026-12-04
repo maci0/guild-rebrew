@@ -1,6 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 typedef struct
@@ -13,15 +13,12 @@ typedef struct
 } Query;
 // SIZE 0x50
 
-extern __int64 gm_TargetPersonTypeMask;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CalcBecircenFavor(char*, char*, int);
-void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl d2_OpenTargetPicker(Query*, char*, int, void*);
-int __cdecl d2_ShowBecircenDialog(unsigned short*);
 
 /* ADDRESS: GOLDDE 0x005b8920 */
 int __cdecl gm_HandleBecircen(char* e, char* o)

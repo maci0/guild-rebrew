@@ -15,7 +15,6 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, void*);
 void __cdecl gm_AddTime(char*, int, int, int);
 int __cdecl gm_PickRandomGedicht(short);
-unsigned short __cdecl gm_PickRandomGedichtVariant(int);
 char* __cdecl gm_GetBardEventEntry(short);
 char* __cdecl evt_FindScriptById(int);
 EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(char*);

@@ -1,11 +1,11 @@
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_664398[];
 typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
 
 void* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 void* __cdecl he_StartHandlungSearch(int n, ...);
 void* __cdecl he_fn_Handlung(void);
 void __cdecl he_NotifyObjektMessage(void* a1);
@@ -13,7 +13,6 @@ void __cdecl gm_AddTime(void* clock, int a2, int a3, int a4);
 void __cdecl gm_ModifyHealth(int id, int amount);
 int __cdecl gm_TryRecordCrime(int idx, int id, int a3, int a4, int a5);
 int __cdecl gm_RandomMod(int);
-float __cdecl gm_GetEntitySkill(char* entity, int idx);
 int __cdecl gm_HasActiveSpecialObject(char* a1, int a2);
 void __cdecl he_NotifyAction0x35Blocked(void* a1, void* a2);
 void __cdecl he_NotifyAction0x35Success(void* a1);

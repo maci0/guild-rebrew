@@ -1,11 +1,9 @@
-extern int d2_ScreenSurface;
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0xc8
 
 #include "Develop/client_types.h"
 extern s_7e46c0 g_7e46c0[32];
-
 
 
 void __cdecl d2_SelectFont(int);

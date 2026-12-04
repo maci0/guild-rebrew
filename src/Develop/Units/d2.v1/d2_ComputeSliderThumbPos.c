@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl d2_GetBankEntry(int, int);
 
-extern char* d2_Controls;
 
 typedef struct
 {

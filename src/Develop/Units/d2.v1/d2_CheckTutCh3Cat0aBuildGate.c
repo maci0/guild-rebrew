@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 extern int* d2_TutorialState;
-extern unsigned char* lpGebaeudePROT;
 
-int __cdecl d2_CheckTutMsg1aNotCat12Node74(int* m);
 
 /* ADDRESS: GOLDDE 0x005657e0 */
 int __cdecl d2_CheckTutCh3Cat0aBuildGate(int* m)

@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern char gm_EntitySlotTable[];
-extern unsigned char* lpGebaeudePROT;
 extern char* gm_MarketEntity;
 
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);

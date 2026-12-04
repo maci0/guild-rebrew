@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char io_MessageFormatBuf[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
-
 
 
 void __cdecl io_FormatTextBuffer(void*, int, int, int, int);

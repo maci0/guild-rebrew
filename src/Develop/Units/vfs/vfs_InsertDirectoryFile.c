@@ -1,3 +1,5 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
 #include <stdio.h>
 #include <string.h>
 extern char vfs_ItemPool[4];
@@ -36,9 +38,6 @@ typedef struct VFS_DIR {
 } VFS_DIR;
 
 
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
-int __cdecl vfs_CompareNames(const char*, const char*);
 /* Native Gold directory-tree, pool and helper entry views. */
 #define g_vfs_root (*(VFS_DIR **) &vfs_RootDir)
 #define g_vfs_item_pool vfs_ItemPool

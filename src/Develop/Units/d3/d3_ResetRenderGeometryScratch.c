@@ -1,5 +1,5 @@
 /* Inferred from the scratch-buffer pointers, counters and UV triplets. */
-extern char * d3_SceneRenderListHead;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x00455620 */
 void __cdecl d3_ResetRenderGeometryScratch(void)
 {

@@ -1,5 +1,4 @@
-extern char gm_PrivilegeHandlers[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef int (__cdecl* fcn_004fa5b0_fn)(char*, int);

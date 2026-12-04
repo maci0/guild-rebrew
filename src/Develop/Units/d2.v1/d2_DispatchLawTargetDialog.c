@@ -1,4 +1,4 @@
-int __cdecl gm_GetBuildingCategorySlot(int k, int* out);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl d2_ReturnEmptyLawTargetSelection(char* s);
 int __cdecl d2_RunLawTargetSelectDialog(char* s, int a2, int a3, int a4);
 #if defined(REBREW_GOLD)

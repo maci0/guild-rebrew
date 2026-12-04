@@ -24,7 +24,6 @@ typedef struct {
 } D3_OBJ_ANIM_FRAME;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveCameraAnimation;
 #include "Develop/Units/d3/d3_camera.h"
 int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 

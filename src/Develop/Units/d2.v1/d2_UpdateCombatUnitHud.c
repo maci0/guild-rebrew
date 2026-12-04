@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 extern char str_1N1_i[9];
 
@@ -26,24 +28,13 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 extern char* d2_Controls;
 #endif
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int d2_CurrentWindowId;
 extern char str_empty[];
-extern double g_662c38;
-extern char g_67d444[];
 
-void __cdecl ResetDisplayCounters(void);
 void __cdecl d2_AddDisplayCounter(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-float __cdecl gm_GetEntityHealthRatio(char*);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 void __cdecl d2_SetLabelText(int, char*);
-int __cdecl gm_GetUnitWeaponSpec(char*);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetElementScale(int, int);
 char* __cdecl gm_FindEntityActiveItem(char*);
-void __cdecl d2_DestroyElement(int);
 void __cdecl d2_SetSlotVisibility(int, int);
 
 /* ADDRESS: GOLDTL 0x004d0a20 */

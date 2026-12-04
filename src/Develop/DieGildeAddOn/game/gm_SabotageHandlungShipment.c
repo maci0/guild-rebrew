@@ -5,11 +5,11 @@
 // SIZE 0x2f4
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	char name[0x2f4];
 } Dyn;
 
-extern char gm_TownTable[];
 extern pos14_7f4c00 gm_GameTime;
 
 char *__cdecl gm_LookupEntityRecordById(int);

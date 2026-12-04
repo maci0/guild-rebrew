@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
 extern int d3_TextureBank;
@@ -9,7 +10,6 @@ extern double g_662cc8;
 extern double g_662cc0;
 extern double g_662cb8;
 extern double g_662cb0;
-extern double dbl_4_0;
 
 int __cdecl d3_FindTextureVariant(int, int);
 

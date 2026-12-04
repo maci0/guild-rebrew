@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
+#include "Develop/Units/d3/d3_object.h"
 
 
 int __cdecl ch_CancelActionQueueWithMotion(char* e)

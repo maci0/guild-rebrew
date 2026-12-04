@@ -1,5 +1,3 @@
-
-
 #if defined(REBREW_GOLD)
 // SIZE 0x3c4
 typedef struct {
@@ -32,13 +30,8 @@ typedef struct {
 
 // SIZE 0x34
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 extern int g_7f4c10;
@@ -48,17 +41,14 @@ extern Item g_1038150[];
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern char g_699a9c[];
-extern int g_85ab60;
 
 
 int __cdecl d2_LoadForm(int a, int b, int c);
 void __cdecl d2_CenterDialogWindows(int h);
 void __cdecl d2_SetForm(int h, int mode);
 int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_BuildDependencyDiagram(unsigned char* a, unsigned short* b, int w, int h);
 void __cdecl d2_DestroyForm(int h);
 void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b);
-void __cdecl d2_DrawDependencyLine(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004fa4c0 */
 int __cdecl d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)

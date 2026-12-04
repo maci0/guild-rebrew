@@ -1,4 +1,4 @@
-extern unsigned char gm_CitySkillAverages[16];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x004f97a0 */
 /* ADDRESS: GOLDTL 0x004fbd20 */

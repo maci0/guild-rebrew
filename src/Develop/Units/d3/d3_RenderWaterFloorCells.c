@@ -1,16 +1,4 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-
-
-
-
-
-
-
-
-
-
 
 
 // SIZE 0x1f4
@@ -21,8 +9,8 @@ typedef struct Cell {
 } Cell;
 
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern volatile int gm_GameTicks;
 
 float* __stdcall fcn_005ec410(float*, float, float, float);
 float* __stdcall fcn_005eb970(float*, float*, float*);

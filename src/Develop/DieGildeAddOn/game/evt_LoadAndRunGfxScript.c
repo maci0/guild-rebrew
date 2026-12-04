@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-extern int evt_LastGfxScriptId;
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);

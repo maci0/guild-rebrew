@@ -1,4 +1,4 @@
-extern float __cdecl gm_GetEntitySkill(char* e, int stat);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short __cdecl gm_RandomMod(int);
 extern float __cdecl gm_RandomFloat01(void);
 

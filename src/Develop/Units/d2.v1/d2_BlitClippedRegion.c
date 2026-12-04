@@ -1,5 +1,4 @@
-extern int g_7725fc;
-extern int d2_ClipBottom;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_005fed64;
 void __cdecl sub_47d950(int, int, int);
 

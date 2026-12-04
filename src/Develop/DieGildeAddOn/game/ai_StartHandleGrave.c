@@ -1,17 +1,15 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl gv_IsGraveSlotFree();
 extern char g_7f4c00[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_IsNpcEntityState(char* p);
 GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(char* a1, char* a2, int a3, int a4, int a5);
-int __cdecl gv_CalcGraveUpgradePrice(int a, int b, int c, int* out);
 int __cdecl gm_GetSeasonTreasury(int a, char b);
 int __cdecl gm_GetEntitySlotIndex(int a, int* b);
 int __cdecl gm_RandomMod(int a);
-extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST; extern unsigned char gm_ActiveTownIndex; extern float g_664160;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDE 0x0047ed40 */

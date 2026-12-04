@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x194
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int a;
 	int b;
@@ -12,7 +10,6 @@ typedef struct {
 	char pad3[0x17c];
 } T40c300;
 
-extern char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDDE 0x0040b200 */
 void __cdecl ch_ClearSceneActionFinishCallbacks(int key)

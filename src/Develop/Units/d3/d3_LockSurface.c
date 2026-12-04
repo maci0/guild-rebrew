@@ -1,4 +1,5 @@
 /* Surface vtable slots: Lock at +0x64, Restore at +0x6c. */
+#include "Develop/Units/dd_vesa/dd_vesa.h"
 typedef int (__stdcall* SurfLock)(void*, void*, unsigned int*, unsigned int, void*);
 typedef int (__stdcall* SurfRestore)(void*);
 
@@ -33,7 +34,6 @@ locked:
 	return (void*) desc[0x24 / 4];
 }
 
-void* __cdecl dd_LockPrimarySurface(void* surface);
 
 /* Inferred name: select software storage or lock the DirectDraw surface. */
 /* ADDRESS: GOLD 0x0041dec0 */

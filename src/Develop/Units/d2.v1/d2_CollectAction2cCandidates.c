@@ -6,10 +6,6 @@
 // SIZE 0xe
 
 
-
-
-
-
 #pragma pack(pop)
 
 // SIZE 0x38
@@ -22,7 +18,6 @@ typedef struct {
 } Action2cCandidate;
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);

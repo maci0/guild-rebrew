@@ -1,7 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
-extern int* d3_CachedTerrainMap;
-extern int d3_TerrainLayerSurfaceTypes[8];
-extern char d3_TerrainSurfaceNames[15][9];
 
 
 /* ADDRESS: GOLDDE 0x0044f3a0 */

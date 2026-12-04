@@ -1,14 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-
 extern int g_6b6f3c;
-void __cdecl d3_InitOctreeTables(void);
-int __cdecl d3_AllocOctreeNodes(void);
-void __cdecl d3_FreeOctreeNodes(void);
-int __cdecl d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count);
-void __cdecl d3_ReduceOctreeColors(unsigned int limit);
-void __cdecl d3_AssignOctreePalette(int a, int b);
 int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
 
 /* ADDRESS: GOLDDE 0x00419970 */

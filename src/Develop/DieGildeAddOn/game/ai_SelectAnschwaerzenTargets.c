@@ -1,5 +1,5 @@
 /* Owned (both targets) by src/GOLDTL.gm_GetEntityControlMask.c. */
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 unsigned short __cdecl gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/spiel.h"

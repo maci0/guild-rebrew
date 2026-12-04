@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/Msx/msx.h"
 
 
 extern char g_6a9010[];
@@ -35,7 +36,6 @@ extern char g_6a9260[];
 extern char g_6a9024[];
 extern int g_774a0c;
 extern int g_1040494;
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int*);
 void __cdecl d2_GrantTutorialLumber(void);

@@ -14,9 +14,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int g_675310, g_67530c, g_774658, g_774650, d2_SuppressOverlay, d3_CameraHorizontalIndex, d3_CameraVerticalStep;
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned int g_6a2520;
-void __cdecl sv_ResetSelectionState(void); void __cdecl sv_ClearObjectSelection(void);
 void __cdecl init_LoadObjektScene(int);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_InitUniverse(int);
@@ -24,10 +23,8 @@ void __cdecl d3_UpdateBuildingView(void*, int);
 void __cdecl d3_SetupInteriorScene(void*, void*);
 void __cdecl d3_SetNodePosition(void*, void*);
 void __cdecl d3_SetObjectRotation(void*, void*);
-void __cdecl d2_ClearStatusTextSlots(void);
 void* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
-void __cdecl evt_WaitForScriptExit(int);
 char __cdecl d3_DeinitUniverse(int);
 void* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_RunDefaultBuildingInterior(void*);
@@ -35,7 +32,6 @@ void __cdecl d2_RunFriedhofKapelleMenu(void*);
 void __cdecl d2_RunWorkshopBookHud(void*);
 void __cdecl d2_RunWacheInteriorHud(void*);
 void __cdecl d2_RunFriedhofSeanceMenu(void*);
-void __cdecl d2_RunContactMenu(void*);
 #if defined(REBREW_GOLD)
 void __cdecl d2_RunCurseContactDialog(char*);
 #endif

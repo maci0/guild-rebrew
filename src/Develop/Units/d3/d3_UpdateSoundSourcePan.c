@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_UnitAxisVectors[3];
 
 #if defined(REBREW_GOLD)
@@ -9,7 +10,6 @@ void __cdecl d3_TransposeMatrix4x4(int*, int*);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
 void __cdecl d3_TransformPoint(char*, char*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
 void __cdecl sb_SetVoicePan(void*, int);
 
 

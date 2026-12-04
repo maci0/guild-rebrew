@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_d3d.h"
-extern char str_D_develop_Units_d3_d3_d3d_c[];
-extern void * d3d_VertexBuffer;
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLD 0x00437060 */
 void __cdecl d3_SetZEnable(unsigned char mode)
@@ -18,7 +17,6 @@ void __cdecl d3_SetZEnable(unsigned char mode)
 }
 
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int dd_ComResult;
 
 /* Inferred name: releases Gold's depth surface, viewport and rendering device. */
 /* ADDRESS: GOLD 0x004370e0 */

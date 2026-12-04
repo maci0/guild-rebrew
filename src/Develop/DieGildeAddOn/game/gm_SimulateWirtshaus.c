@@ -2,7 +2,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char gm_EntitySlotTable[];
 extern char g_6a5e88[];
 extern char gm_ActiveTownIndex;
 extern char* cm_PacketDeltaBase;

@@ -1,5 +1,3 @@
-
-
 typedef struct Player {
 	char name[0x2f4];
 } Player;
@@ -40,24 +38,15 @@ struct msg {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-
-
-
-extern char gm_TownTable[];
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* g_f8f080;
 extern char s_6ace6c[];
 extern char s_679060[];
 extern char s_68be7c[];
-extern int d2_CurrentWindowId;
-extern int main_LoopFlags;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 
 void __cdecl gm_CalcStudiumOffers(ENTITY_RECORD*, Share*);
 int __cdecl d2_LoadForm(int, int, char*);

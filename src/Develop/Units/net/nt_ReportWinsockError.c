@@ -1,8 +1,8 @@
+#include "Develop/Units/Error/error.h"
 #include <windows.h>
 #include <winsock.h>
 #include <stdio.h>
 
-void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
 
 /* Gold twin of nt_LogWinsockError (GOLDTL 0x4208a0, net.c). */
 /* ADDRESS: GOLD 0x00424510 */

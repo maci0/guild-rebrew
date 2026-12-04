@@ -1,6 +1,4 @@
-
-
-int __cdecl gm_FindMatchingLawEntry(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_HasMatchingLawEntry(int a)
 {

@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char pad0[0x38];
@@ -13,7 +12,6 @@ typedef struct
 extern char* d2_Controls;
 
 void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl gv_CheckSlotActive(void* slot, int type);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -31,7 +29,6 @@ int __cdecl d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unu
 	int r;
 	int sel;
 	int i;
-
 
 
 	r = 0;

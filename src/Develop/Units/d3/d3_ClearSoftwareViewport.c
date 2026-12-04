@@ -1,3 +1,6 @@
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/dd_vesa/dd_vesa.h"
 #include <windows.h>
 #include <string.h>
 
@@ -8,9 +11,6 @@ int __cdecl d3_ClearSoftwareViewport(void)
 	return 0;
 }
 
-void* __cdecl dd_LockPrimarySurface(void*);
-int __cdecl d3_UnlockSurface(void*);
-unsigned char __cdecl dd_RestoreAllSurfacesIfActive(void);
 typedef int (__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
 typedef int (__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 

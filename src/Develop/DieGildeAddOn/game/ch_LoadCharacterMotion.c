@@ -1,6 +1,6 @@
+#include "Develop/Units/vfs/vfs.h"
 #include <stdio.h>
 
-void __cdecl vfs_ToSlashes(char*);
 #include "Develop/Units/d3/d3_animation.h"
 
 

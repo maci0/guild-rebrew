@@ -1,4 +1,4 @@
-char __cdecl d3_SetObjectColorCallback(char* a, int* v);
+#include "Develop/Units/d3/d3_object.h"
 extern char d3_ActiveScene[];
 
 int __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);

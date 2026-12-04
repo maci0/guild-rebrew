@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 
-
-void* __cdecl ch_Create(void);
 void __cdecl ch_DestroyCharacter(void*);
 
 /* ADDRESS: GOLDDE 0x004030c0 */

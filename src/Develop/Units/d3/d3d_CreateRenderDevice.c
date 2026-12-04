@@ -1,11 +1,9 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void * d3d_VertexBuffer;
-extern char str_D_develop_Units_d3_d3_d3d_c[];
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 
-int __stdcall d3d_SelectDepthPixelFormat(unsigned int*, unsigned int*);
-char __cdecl dd_SetSurfaceStringTag(void*, char*, unsigned char);
 void __cdecl d3d_ChooseTextureFormats(unsigned int, unsigned int, unsigned int);
 
 /* Inferred name: creates Gold's depth surface, device and current viewport. */

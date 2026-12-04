@@ -1,7 +1,5 @@
-void __cdecl dd_BuildPixelChannelTables(unsigned int, unsigned int, unsigned int, unsigned int*);
-void __cdecl d3_InitFloorTileCache(unsigned int);
-void __cdecl d3_SetFloorTextureResolution(unsigned int);
-void __cdecl d3_BuildFloorTileAtlasCoordinates(float*);
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* Inferred from the channel-table/cache/resolution/UV initialization sequence. */
 /* ADDRESS: GOLD 0x0043fe00 */

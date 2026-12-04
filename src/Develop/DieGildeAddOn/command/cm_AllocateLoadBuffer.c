@@ -1,8 +1,6 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 char str_cm_LoadBuf[] = "cm_LoadBuf";
 extern unsigned int g_aed328;
-extern char* cm_LoadBuf;
-extern unsigned int cm_LoadBufOffset;
-
 
 
 int __cdecl m_alloc(int, char*);

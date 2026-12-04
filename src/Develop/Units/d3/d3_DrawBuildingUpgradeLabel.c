@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 extern char str_gate[5];
 extern char str_s_s[6];
-extern char* txt_HoverEnterBuildingHint;
 
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
 void* __cdecl gm_QueryEntities(int, int, ...);

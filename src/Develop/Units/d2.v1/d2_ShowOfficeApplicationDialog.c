@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	int x0;
@@ -12,31 +9,18 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14abb2c;
 extern int g_14abb28;
 extern int g_14abb38;
 extern int g_14abb54;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aaebc[];
 
 int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_RunAmtsbewerbungDialog(ENTITY_RECORD*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl amt_RankAvailableOffices(ENTITY_RECORD*, int, Ent*, int*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

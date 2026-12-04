@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern D2_RADIO_SLOT d2_RadioSlots[8];
-void __cdecl d2_PollRadioSlotControl(int *id);
 
 /* ADDRESS: GOLD 0x004bdca0 */
 /* ADDRESS: GOLDTL 0x004be530 */

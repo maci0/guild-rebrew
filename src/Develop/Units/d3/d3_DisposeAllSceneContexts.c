@@ -1,7 +1,5 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ClearSceneState(void);
 
 void __cdecl d3_DisposeAllSceneContexts(void)
 {

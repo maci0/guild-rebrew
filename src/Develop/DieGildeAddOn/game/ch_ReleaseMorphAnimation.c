@@ -1,9 +1,8 @@
-extern char ch_MorphAnimFmt[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 int __cdecl sprintf(char*, char*, ...);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00403a90 */

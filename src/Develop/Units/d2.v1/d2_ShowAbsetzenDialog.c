@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x50
@@ -24,7 +22,6 @@ typedef struct {
 	char pad11[7];
 } Info;
 
-extern __int64 gm_TargetPersonTypeMask;
 extern char s_6accdc[];
 
 int __cdecl amt_GetRoleTemplate(int, Info*);

@@ -1,5 +1,6 @@
 /* Project a walk order to screen cells and build the path buffer. */
 
+#include "Develop/Unassigned/unassigned.h"
 struct path_421350 {
 	int n;
 	int max;
@@ -13,7 +14,6 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-unsigned short __cdecl FindPath(struct path_421350*, char*, int, int, int, int, int);
 void __cdecl m_FreeTracked(int);
 int __cdecl m_alloc(int, char*);
 int __cdecl ch_DownsamplePath(char*, void*, char*, void*);

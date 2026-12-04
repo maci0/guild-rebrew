@@ -1,12 +1,8 @@
-
-
 #include <stdio.h>
 
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x2f4
@@ -17,14 +13,10 @@ typedef struct {
 	char* owner;
 } Ctl;
 
-extern int g_6a25b8;
-extern int d2_CurrentValueBar;
 extern int g_6a25d8;
 extern int g_1040494;
-extern int g_7746f0;
 extern int g_14b5f10;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 
 extern char* d2_Controls;
@@ -35,7 +27,6 @@ int __cdecl d2_LoadForm(int a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
 int __cdecl gm_GetEntityRelation(int a, int b);
 int __cdecl gm_MapEntityToCategorySlot(int k);
-float __cdecl gm_GetEntityHealthRatio(char* e);
 void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
@@ -54,7 +45,6 @@ typedef struct D2_CONTROL_TL {
 	void *associated_object;
 } D2_CONTROL_TL;
 #endif
-void __cdecl d2_DrawSegmentedBar(int x, int y, int v, int kind);
 
 /* ADDRESS: GOLDDE 0x00517140 */
 void __cdecl d2_OpenPersonInfoPanel(char* e)

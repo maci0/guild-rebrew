@@ -1,4 +1,4 @@
-extern int d2_MouseRightBoundary, d2_MouseBottomBoundary, g_6b5c80, d2_MouseTopBoundary;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x004127a0 */
 void __cdecl d2_ToggleMouseClipBounds(int save)
 {

@@ -1,6 +1,4 @@
-
-
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x00403320 */
 void __cdecl ch_FreeAuxData(char* p)

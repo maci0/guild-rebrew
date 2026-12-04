@@ -1,8 +1,6 @@
-
-
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
 #include "Develop/Units/d3/client_lighting.h"

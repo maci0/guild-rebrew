@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* lpGebaeudeINST;
 
 #pragma pack(1)
 // SIZE 0xa
@@ -12,7 +11,6 @@ struct ref_fb5761 {
 #pragma pack()
 
 extern struct ref_fb5761 g_fb5761[0x8000];
-
 
 
 void __cdecl d3_SelectSceneContext(int, int);

@@ -1,58 +1,34 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int main_ExitGameLoopFlag;
-extern int main_QuitAppFlag;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/sound/sound.h"
 extern char str_menu_options[13];
-extern int d2_CurrentElementId;
-extern int d2_DialogCloseRequested;
-extern unsigned char d3snd_AmbientEnabled;
-extern unsigned char gm_ClientModeFlags;
-extern volatile int tb_TimerPaused;
 
-extern int d2_CurrentWindowId;
 extern char g_774966;
-extern char io_LastKeyScancode;
-extern int io_RightButtonReleased;
 extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
-extern int g_14ce8d8;
 
 void __cdecl main_RunGameLoop(int);
 
-void __cdecl ls_CaptureSavePreview(void);
-void __cdecl d2_EnterMenuScreen(void);
 int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_ResetUiInputAndBounds(void);
-int __cdecl d2_AddMenuOptionButton(int, int, int);
 int __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_PauseTutorialUpdates(void);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl msx_SetAmbientVolume(void *);
-void __cdecl snd_StopMarketAmbient(void);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_ShowLoadGameMenu(void);
 int __cdecl d2_RunSaveGameDialog(void *);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
 int __cdecl cm_SendQuitGameCommand(void);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl main_ExitToFrameHandler(int);
-void __cdecl d2_ShowGameOptions(void);
-void __cdecl d2_ShowGraphicsOptions(void);
-void __cdecl d2_ShowSoundOptions(void);
-void __cdecl d2_RestoreHudAfterPause(void);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl snd_PlayMarketAmbient(void);
-void __cdecl d2_ResumeTutorialUpdates(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0

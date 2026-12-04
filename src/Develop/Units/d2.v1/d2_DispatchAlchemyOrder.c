@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 int __cdecl ahm_GetWorkshopOwner(int a1);
 int __cdecl gm_CheckEntityStock(void* tbl, int a2, char a3);
 int __cdecl d2_ShowModalMessageBox(void* buf, int a2);
 void __cdecl io_FormatTextBuffer(void* buf, int id, ...);
 int __cdecl ahm_DispatchAlchemistCommand(int a1, int a2);
-int __cdecl cm_GetCommandStatus(int a1);
 int __cdecl main_RunFrameLoop(int a1, int a2);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 

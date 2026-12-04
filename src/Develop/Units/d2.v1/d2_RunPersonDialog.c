@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 // SIZE 0x38
@@ -19,16 +17,13 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(struct sel*);
 float __cdecl gm_GetEntityAge(unsigned short);
-int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_DrawSkillBar(int, int, char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ResetUiInputAndBounds(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005775a0 */

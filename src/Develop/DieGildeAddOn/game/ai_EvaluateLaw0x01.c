@@ -1,9 +1,5 @@
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
-int __cdecl gm_SumStraftatSeverity(int a);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gm_GetLawEntry(int idx, void* dst);
-char* __cdecl amt_FindOfficeHolderByType(int a);
-int __cdecl gm_MapEntityStatRange(int a);
-float __cdecl gm_GetEntitySkill(char* entity, int index);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x00490580 */

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdarg.h>
 
 typedef struct {
@@ -7,7 +8,6 @@ typedef struct {
 } ENTITY_KIND_SLOT_VIEW;
 // SIZE 0x21c
 
-extern char gm_EntitySlotTable[];
 
 /* ADDRESS: GOLDTL 0x00506ee0 */
 int __cdecl gm_EntityKindMatchesAny(unsigned short id, int n, ...)

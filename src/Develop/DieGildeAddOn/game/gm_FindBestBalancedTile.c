@@ -1,6 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
-extern int d3_ActiveScene;
-float __cdecl gm_ScorePositionBalance(char* self, int x, int z, float range);
 
 /* ADDRESS: GOLDTL 0x004d31d0 */
 /* ADDRESS: GOLDDE 0x004c04c0 */

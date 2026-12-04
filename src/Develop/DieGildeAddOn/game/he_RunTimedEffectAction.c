@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-
 #include "Develop/client_types.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -12,7 +12,6 @@ char* __cdecl he_SpawnTimedRauchEffect(char*);
 char* __cdecl he_SpawnTimedPunkteEffect(char*);
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl d3_FreeMeshObject(char*);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0053e340 */

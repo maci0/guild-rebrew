@@ -13,21 +13,18 @@ typedef struct {
 } D2_TRIAL_CRIME_KIND;
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 #include "Develop/Units/d2.v1/crime_description.h"
 extern char g_6ac4c8[];
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 
 int __cdecl gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
 void __cdecl d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ShowWrappedText(int, int, int, int, int);

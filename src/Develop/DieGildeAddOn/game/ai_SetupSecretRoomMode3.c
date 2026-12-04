@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Ent {
 	unsigned short id;
 	char pad2[0x178 - 2];
@@ -5,7 +6,6 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x17c
 
-extern unsigned char gm_ActiveTownIndex;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);

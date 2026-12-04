@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef Rec2d_9a3800 Rec2d;
 typedef Pair_99f800 Pair;
 
@@ -17,9 +18,7 @@ typedef struct {
 
 extern Rec2d cm_CrimeRecords[512];
 extern Pair cm_CrimeEvidenceLinks[0x800];
-extern char gm_EntitySlotTable[];
 
-int __cdecl FindStraftatIndexById(int b);
 
 /* ADDRESS: GOLDTL 0x004f6040 */
 /* ADDRESS: GOLDDE 0x004e1e20 */

@@ -33,28 +33,20 @@ typedef struct {
 } D3_LIGHT_PROBE_VEC;
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef int (__stdcall* D3D8_ENABLE_LIGHT_FN)(D3D_DEVICE_VIEW*, int, int);
-
-
-
-
-
-
 
 
 extern float g_67bc1c;
 extern float g_67bc20;
 extern char g_67bc24;
-extern void* d3_LightSortList;
 
 extern void* d3_DirectionalLightList;
 extern void* d3_SceneLightListHead;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-extern int d3_MaxLightListCount;
-extern int d3_LightSortCount;
 
-int __cdecl d3_CompareLightWeightDesc(float*, float*);
 
 /* ADDRESS: GOLDTL 0x00450e90 */
 /* ADDRESS: GOLDDE 0x00446a70 */

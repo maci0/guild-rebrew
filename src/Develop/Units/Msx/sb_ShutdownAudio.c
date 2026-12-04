@@ -1,11 +1,8 @@
-
-
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern void* g_6b7d80;
 extern void* g_6b7d84;
 void __cdecl sbs_DestroySB(void);
 void __cdecl msx_ReleaseSampleHandle(void* p);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d3snd_Shutdown(void);
 
 void __cdecl sb_ShutdownAudio(void)
 {

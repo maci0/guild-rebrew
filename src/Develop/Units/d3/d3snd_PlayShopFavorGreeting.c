@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_772e7c;
-extern unsigned short gm_LocalPlayerSlot;
 
 unsigned short __cdecl gm_RandomMod(int);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);

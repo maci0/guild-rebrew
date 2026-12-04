@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 int __cdecl d3_CollectUnusedSceneObjects(int, int*);
-void __cdecl rd_AllBauplatzToSupermap(char**, char*);
 
 
 /* ADDRESS: GOLDTL 0x004bdd40 */

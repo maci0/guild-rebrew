@@ -1,7 +1,4 @@
-
-
 #include "Develop/Units/Msx/msx.h"
-extern int sb_WaveDriver;
 
 void __cdecl sb_ResetVoice(int* voice)
 {

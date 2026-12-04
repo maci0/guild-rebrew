@@ -18,12 +18,6 @@ extern int g_6b6f68;
 #pragma intrinsic(memset, strcmp, strcpy)
 
 extern int g_alloc_root_name; /* 0x117640a0 */
-extern int g_alloc_root_name_4; /* 0x117640a4 */
-extern int g_alloc_root_size_total; /* 0x117640b0 */
-extern int g_alloc_root_count; /* 0x117640b4 */
-extern int g_alloc_root_size_max; /* 0x117640b8 */
-extern int g_alloc_root_count_max; /* 0x117640bc */
-extern int g_alloc_root_spare; /* 0x117640c0 */
 void __cdecl ReportFatalError(char*, unsigned int, char*); 
 void __cdecl ReportMessage(char* msg); 
 
@@ -173,12 +167,6 @@ extern int m_AllocationBalance;          /* 0x10034638 */
  * last one regresses to 90-92, the two levers are mutually exclusive).
  * A /G3-/G6 x /Gd /Oy /Oy- /Op flag sweep reports every combination equal and
  * "flags unlikely to help". */
-
-
-
-
-
-
 
 
 #include <stdio.h>
@@ -1102,8 +1090,6 @@ cleanup:
 /* Allocates a block from the packet pool free list. Falls back
  * to HeapAlloc if the pool is exhausted. Thread-safe via
  * critical section. */
-
-
 
 
 // SIZE 0x10

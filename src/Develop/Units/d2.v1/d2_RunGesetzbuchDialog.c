@@ -1,5 +1,5 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct {
 	char f0;
 	unsigned char kind;
@@ -16,7 +16,6 @@ typedef struct {
 } Book;
 // SIZE 0x230
 
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -26,11 +25,9 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl gm_FormatLawName(char *, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl gm_GetLawEntry(int, Law *);
-void __cdecl d2_RunGesetzbuchInfoDialog(int, int);
 void __cdecl d2_UpdatePagedPanel(Book *);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d3_CloseBookPagerDialog(Book *);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005afef0 */
 void __cdecl d2_RunGesetzbuchDialog(int cmd)

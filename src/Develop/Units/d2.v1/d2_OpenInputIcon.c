@@ -46,7 +46,6 @@ extern char s_67d46c[];
 
 #include "Develop/Units/Error/error_message.h"
 int __cdecl d2_FindResourceByName(char* name);
-int __cdecl d2_AllocateElement(void);
 int __cdecl d2_MeasureTextWidth(char* s, int font);
 #if defined(REBREW_GOLD)
 int __cdecl d2_AllocGuiElement(void);

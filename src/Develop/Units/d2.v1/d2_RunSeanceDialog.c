@@ -1,32 +1,22 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
 
-char* __cdecl d2_RunSeance(char*, char*);
 unsigned short* __cdecl gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
-float __cdecl gv_CalcSeanceBonus(char*);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
-void __cdecl cm_RequestLinkEvidence(int, int);
 void __cdecl gm_IncreaseEntityStat(ENTITY_RECORD*, int);
 int __cdecl io_AppendText(char*, ...);
 unsigned short __cdecl gm_RandomMod(int);

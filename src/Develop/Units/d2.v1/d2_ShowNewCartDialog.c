@@ -4,7 +4,6 @@ extern int d2_CurrentWindowId;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 
 extern int __cdecl gm_CollectEntityCarts(int a0, int a1);
 extern int __cdecl io_FormatTextBuffer(char *a0, char *a1, ...);
@@ -23,7 +22,6 @@ extern void __cdecl d2_DestroyForm(int a0);
 extern int __cdecl d2_ClearRadioGroup(int a0);
 extern float __cdecl eval_ObjektPreis2Credits(int a0, int a1);
 extern int __cdecl gm_CheckEntityStock(char *a0, int a1, unsigned char a2);
-extern int __cdecl main_GetLanguage(void);
 extern int __cdecl d2_ShowModalMessageBox(char *a0, int a1);
 extern void __cdecl d2_SetControlText(int a0, char *a1);
 extern void __cdecl d2_CenterElement(int a0);

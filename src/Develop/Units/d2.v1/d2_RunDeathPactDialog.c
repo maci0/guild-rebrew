@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 struct D2_DEATH_PACT_MSG {
@@ -20,7 +21,6 @@ struct D2_DEATH_PACT_MSG {
 	int f58;
 	char pad5c[0x9c];
 };
-extern int io_RightButtonReleased, d2_CurrentElementId;
 void __cdecl d2_InitPlayerBar(void* a1, int a2);
 int __cdecl d2_LoadForm(int a1, int a2, char* path);
 void __cdecl d2_SetOverlayAnimation(int a1, int a2);
@@ -32,8 +32,6 @@ int __cdecl d2_GetWindowListItem(int a1, int a2, int a3);
 int __cdecl main_RunFrameLoop(void* a1, int a2);
 void __cdecl cm_SendCopyEntityData(struct D2_DEATH_PACT_MSG* m);
 void __cdecl d2_DestroyForm(int a1);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
 int __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowModalMessageBox(int a1, int a2);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575890: addresses read from its body (D18) */

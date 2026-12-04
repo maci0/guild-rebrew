@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #pragma intrinsic(memcpy)
 extern int g_772848;
@@ -26,8 +27,6 @@ extern unsigned char gm_ActiveTownIndex;
 int __cdecl gm_LookupSlot170ByKey(int);
 void __cdecl gm_GetArtilleryLimits(char*, int*, int*);
 float __cdecl gm_GetCannonPowerScale(char*);
-int __cdecl d3_CalcParticleSphereMass(float, float, float*);
-void __cdecl d3_CalcSpeedRangeFromMass(float, float, char*, float*);
 int __cdecl gm_SolveBallisticTrajectory(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 int __cdecl _ftol(void);
 float __cdecl gm_CalcArtilleryVolleyCost(int, int, int);

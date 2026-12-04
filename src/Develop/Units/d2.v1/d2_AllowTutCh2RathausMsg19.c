@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-extern unsigned char* lpGebaeudePROT;
 
 /* ADDRESS: GOLDDE 0x00564c30 */
 int __cdecl d2_AllowTutCh2RathausMsg19(int* msg)

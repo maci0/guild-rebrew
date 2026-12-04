@@ -1,8 +1,8 @@
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 void __cdecl m_FreeTracked(void*);
 int __cdecl fcn_00442080(char *p, int a, int b);
-void __cdecl d3_ResetFloorTileCache(void);
-void __cdecl d3_InvalidateFloorChunks(char* obj);
 /* ADDRESS: GOLD 0x00442210 */
 int __cdecl d3_RebuildFloorTextureLayer(char *p, int a, int b)
 {
@@ -24,7 +24,6 @@ int __cdecl d3_RebuildFloorTextureLayer(char *p, int a, int b)
 }
 #include <string.h>
 char* __cdecl d3_ResolveTexturePath(char* name);
-char __cdecl vfs_LoadBmpBuffer(const char* name, char* pixels, char* palette, int flags);
 
 /* Inferred: reload existing Gold floor bitmap planes without allocating storage. */
 /* ADDRESS: GOLD 0x00442280 */
@@ -52,10 +51,6 @@ void __cdecl d3_ReloadFloorTextureMipmaps(char* floor)
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 char* __cdecl vfs_BuildDirPath(void* directory, void* root, char* path);
-char __cdecl vfs_ReadBmpInfo(const char* path, int* width, int* height, int* bpp);
-char __cdecl vfs_LoadBmpBuffer(const char* path, char* pixels, char* palette, int flags);
-void __cdecl d3_DestroyFloor(char* floor);
-int __cdecl d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot);
 void __cdecl d3_InitializeFloorGrid(char* floor);
 
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
@@ -249,8 +244,6 @@ float* __cdecl d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int
 
 #include <math.h>
 #include <float.h>
-void __cdecl d3_NormalizeVector(float*);
-void __cdecl d3_ClassifyMeshClipFlags(unsigned char, char*, int, char*, int);
 
 /* Native water lighting converts a stored float with the current FISTP mode. */
 static int d3_RoundWaterChannel(float value)

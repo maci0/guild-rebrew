@@ -1,20 +1,11 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern float g_6628ac;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_662b10;
 extern char g_6ac494[];
 extern char g_67eac4[];
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentElementId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
-extern char* d2_VisitedBuilding;
-extern unsigned short gm_LocalPlayerSlot;
-extern char gm_EntitySlotTable[];
-extern char gm_EntityIdField[];
 
 int __cdecl gm_CalcPersonWealth(unsigned short id);
 int __cdecl gm_CalculateGebaeudeValue(void* obj, int n);

@@ -66,9 +66,8 @@ typedef struct {
 } D3SM_VIEWPORT_CTX;
 
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* p);
 int __cdecl d3_CalculateTriangleNormal(D3SM_XFORM_POINT* a, D3SM_XFORM_POINT* b, D3SM_XFORM_POINT* c,
 	float* plane);
 int __cdecl d3_RasterizeHeightTriangle(float* uvs, unsigned char* depths, int arg2,

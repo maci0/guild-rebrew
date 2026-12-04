@@ -1,6 +1,4 @@
-extern char io_MessageFormatBuf[];
-extern char he_DomizilNotifyKey[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl io_FormatTextBuffer(void*, int, void*, void*, void*, int);

@@ -1,5 +1,5 @@
+#include "Develop/Unassigned/unassigned.h"
 unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
-void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 
 /* ADDRESS: GOLD 0x00478bc0 */
 void __cdecl d2_CopyRgb24ToSurface16(int unused1, int unused2, unsigned int width,

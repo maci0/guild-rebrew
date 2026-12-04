@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl gm_SameEntityId();
 extern char gm_EntitySlotTable[];
 extern char gm_LocalPlayerSlot[];
@@ -27,7 +28,6 @@ void __cdecl d2_RunRentAGraveMenu(unsigned char* a1, View* view);
 void __cdecl d2_DestroyForm(int a);
 void __cdecl d2_OpenRentAGraveDialog(unsigned char* a1);
 int __cdecl d2_ShowModalMessageBox(int a, int b);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLD 0x005874a0 */
 /* ADDRESS: GOLDTL 0x0058fa40 */

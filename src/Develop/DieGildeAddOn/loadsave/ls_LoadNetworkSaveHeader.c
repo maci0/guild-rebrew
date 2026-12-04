@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_rb[3];
 
 /* Loads the network savegame header and publishes the net slot record. */
@@ -42,8 +44,6 @@ extern int g_9badc8;
 extern int g_9badcc;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl d2_RunLoadNetworkGameDialog(void);
-int __cdecl ls_LoadSavegameHeader(void* stream, char* dest);
 int __cdecl CloseVfsStream(void* stream);
 
 #if defined(REBREW_GOLD)

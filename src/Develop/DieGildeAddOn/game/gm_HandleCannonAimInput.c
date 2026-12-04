@@ -1,10 +1,5 @@
 extern char io_RightShiftKeyDown;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern short d2_CursorStateId;
-extern char* sv_HoveredCharacter;
-extern int d2_SelectedPerson;
-extern int d3_ActiveScene;
-
 
 
 void __cdecl cut_UpdateActiveBombs(void);

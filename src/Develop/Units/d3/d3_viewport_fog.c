@@ -1,3 +1,4 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 struct D3D_DEV_CTX;
 
 struct D3D_DEV_CTX_VTBL {
@@ -20,7 +21,6 @@ struct D3D_VIEWPORT8 {
 	float max_z;
 };
 
-extern void* d3_Direct3DDevice8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_1052c00[16];
 extern float g_67a28c;

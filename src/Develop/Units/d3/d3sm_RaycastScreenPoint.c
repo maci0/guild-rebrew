@@ -1,8 +1,8 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
 extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_ProjectionDist;
 extern float flt_0_0;
 extern double g_662e68;
 

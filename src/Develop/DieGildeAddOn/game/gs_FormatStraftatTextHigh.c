@@ -4,6 +4,7 @@
 /* Same by-value request struct as gs_FormatStraftatTextMid: caller 0x4f56b0 copies 0x2d bytes. */
 // SIZE 0x2d
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct tag_GS_STRAFTAT_REC_HIGH {
 	char raw[0x2d];
 } S2d;
@@ -11,7 +12,6 @@ typedef struct tag_GS_STRAFTAT_REC_HIGH {
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
-int __cdecl main_GetLanguage(void);
 
 /* ADDRESS: GOLDDE 0x004e1440 */
 int __cdecl gs_FormatStraftatTextHigh(int output, S2d request, int count)

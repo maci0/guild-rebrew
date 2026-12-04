@@ -1,9 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 extern char g_7e246c[];
 extern char g_774974[];
-void __cdecl main_ShutdownGameModules(void);
-void __cdecl main_ShutdownSubsystems(void);
-void __cdecl main_ShutdownClientSubsystems(void);
-void __cdecl main_DestroyGameWindow(void);
 void __cdecl main_SetScreensaverActive(int v);
 
 /* ADDRESS: GOLDTL 0x00538220 */

@@ -1,10 +1,10 @@
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Nibbles {
 	unsigned char lo : 4;
 	unsigned char hi : 4;
 } Nibbles;
 // SIZE 0x1
 
-void __cdecl d3_UpdateFloorLighting(char* a);
 
 /* ADDRESS: GOLDTL 0x004428d0 */
 /* ADDRESS: GOLDDE 0x0043ad20 */

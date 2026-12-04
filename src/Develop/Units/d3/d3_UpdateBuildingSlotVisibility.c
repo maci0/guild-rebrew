@@ -2,23 +2,18 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char* d3_ActiveCamera;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* g_7f3b24;
 extern char* g_7f3ee0;
-extern char* lpObjektePROT;
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char* d2_InteriorBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char d3_CurrentSeason;
 
 extern void* __cdecl gm_QueryEntities(int list, int a, int b, ...);
 extern void* __cdecl gm_NextEntityQueryMatch(void);
-extern int __cdecl gm_IsRawItem(int handle);
 extern int __cdecl gm_GetEntityUiFlags(int a, void* table, void* record, int mode);
 extern void __cdecl d3_SetSubtreeVisible(char* record, int mode);
-extern char __cdecl d3_ComputeObjectBoundingSphere(char* record, char* scene, float* out, float* value);
-extern double dbl_1_5;
 extern void* __cdecl evt_LoadGfxScript(char* name);
 extern int __cdecl evt_CallScriptFunction(char* handle, int a, ...);
 extern void __cdecl SelectTextureSet(char* record, int target, char mode, int flag);

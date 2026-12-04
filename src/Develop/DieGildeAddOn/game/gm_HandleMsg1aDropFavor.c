@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct {

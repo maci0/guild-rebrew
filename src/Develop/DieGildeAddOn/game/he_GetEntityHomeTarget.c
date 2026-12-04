@@ -1,7 +1,6 @@
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_FindFallbackPublicBuilding(char*, int*, int*);
 char* __cdecl gm_FindRecordById(int);
 int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 int __cdecl init_EnsureObjektSceneContext(char*);

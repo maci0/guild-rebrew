@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6a476c;
-extern int g_77e8a0;
 
 
 void __cdecl d2_SetFormVisibility(int, int);

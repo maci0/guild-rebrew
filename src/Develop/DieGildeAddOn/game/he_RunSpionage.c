@@ -13,7 +13,6 @@ extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudeINST;
 #endif
 typedef struct SpyProto { unsigned char kind; unsigned char rest[0x24c]; } SpyProto;
-extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
 extern char s_6a6578[];
 extern char s_67ed14[];

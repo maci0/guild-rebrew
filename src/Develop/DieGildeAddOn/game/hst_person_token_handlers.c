@@ -1,13 +1,9 @@
-
-
-
 /* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void* __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl hst_SplitFormatPrefix(char*, char*, int*, int*);
 int __cdecl atoi(char*);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
@@ -28,9 +24,7 @@ typedef struct {
 	char pad3[0xb2];
 } Rec21c;
 
-extern char gm_EntitySlotTable[];
 
-int __cdecl hst_IsCandidateUnlisted(int);
 unsigned short __cdecl gm_RandomMod(int);
 
 
@@ -101,8 +95,6 @@ int __cdecl gm_IsSlotPlayerPerson(int slot)
 }
 
 
-
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049c5c0 */
 int __cdecl hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* out)
@@ -161,8 +153,6 @@ int __cdecl hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, 
 #pragma optimize("", on)
 
 
-
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049c6e0 */
 int __cdecl hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
@@ -219,8 +209,6 @@ int __cdecl hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* o
 	return 1;
 }
 #pragma optimize("", on)
-
-
 
 
 #pragma optimize("y", off)
@@ -324,8 +312,6 @@ send:
 	return 1;
 }
 #pragma optimize("", on)
-
-
 
 
 #pragma optimize("y", off)
@@ -443,8 +429,6 @@ send:
 	return 1;
 }
 #pragma optimize("", on)
-
-
 
 
 #pragma optimize("y", off)
@@ -566,8 +550,6 @@ send:
 #pragma optimize("", on)
 
 
-
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049d060 */
 int __cdecl hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out)
@@ -687,8 +669,6 @@ send:
 #pragma optimize("", on)
 
 
-
-
 /* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x200) and
  * addresses the 0x200 scratch buffer off ebp; section 13 of
  * docs/msvc6-c-shapes.md. */
@@ -746,8 +726,6 @@ int __cdecl hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 	    gm_ActiveTownIndex);
 	return 1;
 }
-
-
 
 
 #pragma optimize("y", off)
@@ -863,8 +841,6 @@ send:
 #pragma optimize("", on)
 
 
-
-
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049e090 */
 int __cdecl hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
@@ -947,12 +923,6 @@ send:
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
-
-
 // SIZE 0xe
 
 typedef struct Msg {
@@ -977,7 +947,6 @@ typedef struct Msg {
 // SIZE 0x114
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;

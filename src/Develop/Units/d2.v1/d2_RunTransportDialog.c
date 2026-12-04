@@ -1,10 +1,4 @@
-
-
 #include "Develop/Units/d2.v1/d2_win.h"
-
-
-
-
 
 
 // SIZE 0x3cc
@@ -34,18 +28,13 @@ typedef struct {
 // SIZE 0x20
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentWindowId;
 extern int g_14a566c;
-extern volatile int gm_GameTicks;
 extern Win_1015f40 d2_Windows[0x60];
 extern D2_FORM_RECORD d2_Forms[];
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char gm_TownTable[];
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);

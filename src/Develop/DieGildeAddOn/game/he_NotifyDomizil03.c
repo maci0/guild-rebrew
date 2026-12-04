@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char io_MessageFormatBuf[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6ab528[];
 
 

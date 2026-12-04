@@ -1,4 +1,4 @@
-int __cdecl vfs_ReadDword(void* a, void* b);
+#include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLD 0x0044f620 */
 void __cdecl d3_ReadBgiHeaderValue(void* a, char* b)

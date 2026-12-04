@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct
 {
@@ -29,7 +30,6 @@ typedef struct
 } Rec65;
 // SIZE 0x41
 
-extern int d2_CurrentWindowId;
 extern char* d2_Controls;
 extern char* lpObjektePROT;
 

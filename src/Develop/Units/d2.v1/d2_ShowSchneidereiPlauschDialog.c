@@ -1,25 +1,14 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ad3c4[];
 extern char s_681140[];
 extern char s_6ad3bc[];
 extern char s_6ad3a8[];
-extern char* d2_VisitedBuilding;
-extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -28,14 +17,11 @@ int __cdecl gm_GetBuildingTechEffect(int, int, int);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_ClearStatusTextSlots(void);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_RequestLinkEvidence(int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);

@@ -1,13 +1,10 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
-extern unsigned char gm_ActiveTownIndex;
 extern unsigned char g_slot_table[414720];
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
@@ -43,7 +40,6 @@ void __cdecl cm_RequestLinkEvidence(int a, unsigned int b);
 void __cdecl cm_RequestTransferCurrencyNoKill(unsigned int a, unsigned int b, int c, unsigned int d);
 int __cdecl main_RunFrameLoop(void* fn, int id);
 void __cdecl d2_DestroyForm(int handle);
-void __cdecl d2_RunDunkleEckeOwnerDialog(char* a, char* b, char* c);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"

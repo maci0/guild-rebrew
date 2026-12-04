@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 typedef struct Col {
@@ -29,11 +27,9 @@ typedef struct {
 // SIZE 0x54
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
 
 void __cdecl ch_SetVisible(char*, int);
 void __cdecl d3_ChangeObjectTransparency(char*, int, Col);
-int __cdecl ch_FindNearbyCharacters(char* self, char** out, float range);
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 

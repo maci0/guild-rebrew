@@ -1,4 +1,4 @@
-int __cdecl d3_UnlockSurface(void* surface);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLD 0x004790d0 */
 int __cdecl d3_UnlockSurfaceHandle(void* obj)

@@ -5,9 +5,9 @@
 #define MEASURE_TRACKING (*(int*) 0x67d384)
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
-void* __cdecl d2_GetResourceData(int idx);
 D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
 
 /* ADDRESS: GOLDTL 0x0046b520 */

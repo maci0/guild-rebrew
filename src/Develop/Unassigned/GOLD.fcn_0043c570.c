@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char s_5fb698[];
 extern char s_5fb67c[];
-extern char g_633438;
-extern char* g_5fb5b0;
 
 char* __cdecl m_alloc(int size, char* tag);
 void __cdecl fcn_0043ce60(char* o);

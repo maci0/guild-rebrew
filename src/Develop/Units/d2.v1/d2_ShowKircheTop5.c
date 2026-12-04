@@ -1,5 +1,5 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 typedef struct
@@ -20,13 +20,8 @@ typedef struct
 } Player;
 // SIZE 0x21c
 
-extern char gm_EntitySlotTable[];
 extern char* d2_CurrentWindow;
-extern char* d2_FileObjTable;
 extern char* g_14a6554;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab048[];
@@ -36,14 +31,12 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl gm_GetKircheTop5(int*, int*);
 void __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_BuildPersonStatusDesc(Item*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowWrappedText(char*, int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00590870 */

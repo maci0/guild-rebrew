@@ -8,10 +8,7 @@ typedef struct
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x2f4
@@ -41,7 +38,6 @@ typedef struct
 } D2_PERSON_TILE_SEL;
 
 extern char* d2_FileObjTable;
-extern int d2_CurrentWindowId;
 extern char* d2_Controls;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"

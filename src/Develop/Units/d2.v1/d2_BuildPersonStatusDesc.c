@@ -1,7 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char* e;
@@ -13,7 +11,6 @@ typedef struct
 } Sel;
 // SIZE 0x2c
 
-extern char gm_EntitySlotTable[];
 #ifdef REBREW_GOLD
 #define SND_TABLE_ADDR 0x770b80
 #define SND_INDEX_ADDR 0x6f25b8
@@ -24,7 +21,6 @@ extern unsigned short gm_LocalPlayerSlot;
 #endif
 #define SND_INDEX (*(unsigned short*) SND_INDEX_ADDR)
 #define SND_TABLE ((char*) SND_TABLE_ADDR)
-extern float flt_100_0;
 extern float g_664e88;
 extern float g_6660d4;
 

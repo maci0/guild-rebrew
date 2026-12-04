@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -9,7 +7,6 @@ extern char g_6aa3b0[];
 extern char g_6ab2a0[];
 extern char g_6aa514[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunWorkerTrainingDialog(int);

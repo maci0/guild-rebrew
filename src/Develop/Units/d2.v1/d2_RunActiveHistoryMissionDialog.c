@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_MissionJobs[9];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern char gm_SelectedMissionIndex;
 extern int g_7728dc;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -18,11 +18,9 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int a, int b, int c);
 int __cdecl gm_AllocRandomMissionJob(int a, int b, int c);
 int __cdecl cm_RequestSysMessage(int a, void* b);
-int __cdecl cm_GetCommandStatus(int a);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void* a, int b);
 void __cdecl d2_DestroyForm(int a);
-void __cdecl d2_ShowMissionSpecDialog(int a, int b);
 void __cdecl sb_ReleaseSampleBank(int a);
 
 /* The dialog message the three choice handlers send. Only three fields are

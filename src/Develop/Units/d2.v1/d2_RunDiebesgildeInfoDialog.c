@@ -1,9 +1,9 @@
-
-
 #include <string.h>
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef D2_RADIO_GROUP Group;
 // SIZE 0x8c
 
@@ -28,25 +28,18 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetFormWindow(int k, int j);
-int __cdecl d2_GetWindowChildByIndex(int, int);
-void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
-void __cdecl d2_ClearRadioGroup(int i);
 unsigned char* __cdecl gm_QueryEntities(int, int, int, int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 void* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_EvalEntityInventoryValue(unsigned char* o, int* out);
 void __cdecl cm_RequestFreeEntity(int);
 int __cdecl d2_CreateRadioGroup(int n, ...);
-void __cdecl d2_AddToRadioGroup(int g, int id);
-int __cdecl d2_GetRadioGroupSelection(int a);
 int __cdecl cm_SendRemoveLinkedObject(int a1, int a2, int a3);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

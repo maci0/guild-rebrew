@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x18
+#include "Develop/Units/vfs/vfs.h"
 typedef struct Vert {
 	float x;
 	float y;
@@ -9,7 +7,6 @@ typedef struct Vert {
 	float rest[3];
 } Vert;
 
-int __cdecl vfs_ReadDword(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443d10 */
 void __cdecl d3_ReadMeshVertices(void* r, char* o)

@@ -1,5 +1,3 @@
-
-
 // SIZE 0x230
 typedef struct Obj {
 	char pad0[0x2c];
@@ -52,17 +50,15 @@ typedef struct {
 } Scene;
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char d3_CurrentSeason;
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
 extern int g_77666c;
 extern char g_6b8061;
-extern int evt_ActiveContextId;
 extern float g_67a964;
 extern char g_6b859b;
 
@@ -71,16 +67,12 @@ int __cdecl gm_GetSeason(char*);
 void __cdecl d3_SetNodePosition(Camera*, char*);
 void __cdecl d3_SetObjectRotation(Camera*, char*);
 int __cdecl d3_GetContextIndex(int);
-void __cdecl ch_EnsureCharacterMeshes(char*);
 void __cdecl ch_SetVisible(Obj*, int);
 void __cdecl d3_UpdateEntityTextureVariant(Entity*);
 void __cdecl d3_TraverseSceneObjects(Scene*, int, int, void (__cdecl*)(void));
 void __cdecl d3_ApplyVegetationTextureSet(void);
 void __cdecl d3_ApplySeasonTextureSet(void);
-void __cdecl d3_SetExteriorLightingDefaults(void);
-void __cdecl d3_UpdateTerrainSeasonTextures(void);
 void __cdecl d3_UpdateSceneDetailLevel(int, int);
-void __cdecl d3_UpdateDaylightPhase(char*);
 #include "Develop/Units/d3/d3_d3d.h"
 
 /* ADDRESS: GOLDDE 0x005019d0 */

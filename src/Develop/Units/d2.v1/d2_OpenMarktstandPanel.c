@@ -1,15 +1,10 @@
-
-
-
 extern char* d2_SelectedBuilding;
 extern char* d3_FocusedEntityObject;
 extern int g_7746d4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* gm_MarketEntity;
-extern char* sv_SelectedBuilding;
 
 void __cdecl d2_DestroySelectionPanel(void);
-void __cdecl sv_ClearObjectSelection(void);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);

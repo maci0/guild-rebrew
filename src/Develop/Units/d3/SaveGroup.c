@@ -11,7 +11,6 @@ extern struct VFS_DIR* vfs_RootDir;
 extern char s_6790b0[];
 
 void* __cdecl vfs_Tfopen(void*, char*, struct VFS_DIR*);
-int __cdecl CloseVfsStream(void*);
 void __cdecl vfs_WriteInt(int, int);
 void __cdecl ReportClientMessage(const char*);
 void __cdecl d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);

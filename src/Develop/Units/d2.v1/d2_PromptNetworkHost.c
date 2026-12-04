@@ -1,6 +1,3 @@
-
-
-
 #include <windows.h>
 #include <string.h>
 
@@ -9,7 +6,6 @@ extern char g_7e22c0[];
 extern char g_6a3a34[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

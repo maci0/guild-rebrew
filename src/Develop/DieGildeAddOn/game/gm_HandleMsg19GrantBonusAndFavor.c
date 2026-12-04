@@ -13,7 +13,6 @@ extern void __cdecl io_FormatTextBuffer(char* buf, int a, int b, int c);
 extern void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 
 /* ADDRESS: GOLDTL 0x004b8130 */
 /* ADDRESS: GOLDDE 0x004a61e0 */

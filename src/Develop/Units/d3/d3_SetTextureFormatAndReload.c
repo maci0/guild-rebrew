@@ -1,6 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
 
-char __cdecl d3_ReloadTexture(char* a);
 
 /* ADDRESS: GOLDTL 0x0045d090 */
 /* ADDRESS: GOLDDE 0x00452040 */

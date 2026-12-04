@@ -4,6 +4,8 @@
 
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern char* cm_LoadBuf;
 extern int ls_SaveVersion;
@@ -31,39 +33,22 @@ extern char g_7f39c0[];
 #include "Develop/Units/vfs/vfs.h"
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern int ls_LoadedDifficultyLevel;
 extern char str_rb[3];
 
 void* __cdecl vfs_Tfopen(const char* cpath, const char* cmode, struct VFS_DIR* root);
-void __cdecl gm_KillAllSpieler(void);
 void __cdecl ch_ClearCharacters(void);
 void __cdecl d3_ClearAllSceneContexts(void);
 int __cdecl d3_LoadSceneAndTerrain(void* stream);
-int __cdecl ls_LoadTownData(void* stream);
-int __cdecl ls_LoadExistingEntities(void* stream);
-int __cdecl ls_LoadClientBuildingEntityState(void* stream);
 void __cdecl m_FreeTracked(char* p);
-int __cdecl amt_fio_LoadAemter(void* stream, int version);
-int __cdecl ls_LoadCrimeRecords(void* stream);
-int __cdecl ls_LoadGameMatrices(void* stream);
 int __cdecl ls_LoadStatsAndCrimeGrid(unsigned int stream);
 int __cdecl ls_LoadActionsAndEvents(void* stream);
-int __cdecl ls_LoadCutscenes(void* stream);
-int __cdecl ls_LoadHistoryState(void* stream);
-int __cdecl ls_LoadCommandQueue(void* stream);
-int __cdecl ls_LoadTabAndWeatherState(void* stream);
 unsigned int __cdecl gm_RebuildLoadedReferences(void);
 int __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_RebuildWorldScene(void);
 void __cdecl d3_RebuildSceneQuadtree(void);
 int __cdecl ls_LoadCharacter(void* stream);
 char* __cdecl gm_LookupEntityRecordById(int handle);
-int __cdecl ls_LoadMissionJobs(void* stream);
-int __cdecl ls_LoadSlot779d00(void* stream);
-int __cdecl ls_LoadList774a78(void* stream);
-int __cdecl ls_LoadAlchemyDrawSlots(void* stream);
 int __cdecl ls_LoadRoutePoints(int stream);
-void __cdecl d3_RefreshBuildingPennants(void);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d3_UpdateSceneDetailLevel(int a, char b);
 

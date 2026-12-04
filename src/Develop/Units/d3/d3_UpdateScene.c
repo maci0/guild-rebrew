@@ -1,3 +1,5 @@
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLDDE)
 #define SCENE_CONTEXT_START 0xfe8240
 #define SCENE_CONTEXT_END 0xff7940
@@ -19,17 +21,12 @@
 #endif
 
 extern int d3_ActiveScene;
-extern char d3_SceneObjectSentinel[];
-extern unsigned int tb_TimerDelay;
 extern volatile int gm_GameTicks;
 extern int d3_CurrentContextIndex;
 extern int d3_ActiveCamera;
-extern int d3_SceneRenderLock;
 extern char g_6b8018;
 
-void __cdecl d3_UpdateTextureScrollOffsets(unsigned int now);
 char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (__cdecl* cb)(char*, void*), void* ctx);
-char __cdecl d3_UpdateSceneObjectAnimCallback(char* node, void* ctx);
 void __cdecl d3_IncrementScenePass(int mode);
 
 

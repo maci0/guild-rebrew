@@ -1,18 +1,7 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-
-
-
-
-
-
-
-extern char str_fmt_s[];
 
 unsigned char* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl io_FormatTextBuffer(void*, int, ...);

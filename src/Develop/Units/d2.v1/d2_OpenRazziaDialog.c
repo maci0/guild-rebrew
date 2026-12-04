@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -21,7 +19,6 @@ int __cdecl d2_CheckOwnerBlocked(int);
 void __cdecl d2_InitPlayerBar(int, int);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00594170 */

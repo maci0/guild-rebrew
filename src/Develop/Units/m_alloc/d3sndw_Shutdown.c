@@ -1,8 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
 
-extern float* d3snd_ProbeSinTable;
-extern char* d3sndw_SlotWaterIds;
-extern char* d3sndw_SlotStates;
 
 /* ADDRESS: GOLD 0x00418030 */
 /* ADDRESS: GOLDTL 0x004195f0 */

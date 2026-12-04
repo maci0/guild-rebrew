@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern int d2_CurrentWindowId;
@@ -28,20 +30,15 @@ int __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_GetMsgField(int, int);
 void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_RenderProduktionStockRows(int, int, int, int, int);
 void __cdecl d2_SyncWareProduktionSlotGrid(char*, int);
 void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, char*);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 char* __cdecl itoa(int, char*, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 typedef struct {

@@ -1,5 +1,7 @@
 /* Entity row walked by d2_RunSeance. */
 // SIZE 0x21c
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct
 {
 	char pad0[9];
@@ -18,16 +20,13 @@ extern char g_6a97d4[];
 extern char g_68b3f8[];
 extern char g_6a97b8[];
 
-void __cdecl d2_RollSeanceAudioPairs(int n, int* a, int* b, int base);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int a1, int idx);
-void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl evt_LoadGfxScript(char* name);
 char* __cdecl gm_FindOrAllocHeadSet(int, int);
 int __cdecl sprintf(char*, char*, ...);
 void __cdecl evt_RunScriptLine(int, char*);
-int __cdecl sbs_IsReady(void);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
 int __cdecl sb_CheckVoicePlaying(int);
 int __cdecl main_RunFrameLoop(void*, int);

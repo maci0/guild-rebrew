@@ -1,7 +1,4 @@
-
-
-
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int __cdecl strcmpi(const char*, const char*);
 void __cdecl SelectTextureSet(char*, int, char, int);

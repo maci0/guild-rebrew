@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char s_6a5b84[];
 extern char s_6a5b8c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -9,7 +10,6 @@ extern char* lpGebaeudeINST;
 extern unsigned char g_slot_table[2];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char g_entity_base[];
-void* __cdecl m_alloc(unsigned int size, const char* tag);
 unsigned short __cdecl gm_RandomMod(int n);
 float __cdecl gm_RandomFloat01Squared(void);
 int __cdecl cm_GetCommandStatus(unsigned int id);
@@ -19,13 +19,11 @@ void __cdecl cm_RequestKillSpieler(unsigned int h, int flag);
 void __cdecl cm_SendCancelCharacterActions(unsigned int h);
 void __cdecl ch_StartMovement(unsigned int h, unsigned int id, int a3, int a4, int a5, char* tag);
 void __cdecl gm_AddTime(void* q, int a2, int a3, int a4);
-float __cdecl gm_ApplyPlagueInfection(char* entity);
 void* __cdecl gm_LookupEntityRecordById(unsigned int slot_id);
 void __cdecl gm_ResolveEntityById(char** out, int a2, int a3, int id);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 int __cdecl gm_IsEntityAtBuilding(char* a, char* b);
 void __cdecl he_FreeAction(void* ev);
-void __cdecl he_ResolveAccidentOutcome(char* a1, char* a2, char* a3, char* a4, int a5, float a6);
 void __cdecl he_RunPlagueSpread(void* ev);
 void __cdecl he_NotifyPlagueInfection(char* a1, char* a2);
 typedef struct { unsigned char kind; char unknown[0x24c]; } BUILDING_PROT_5522;

@@ -1,5 +1,4 @@
-extern unsigned char d3_OctreePalette[3][0x100];
-extern unsigned char d3_OctreePalette[3][0x100];
+#include "Develop/Units/d3/d3_object.h"
 extern char d3_OctreePaletteGreen[];
 extern char d3_OctreePaletteGreen[];
 extern char d3_OctreePaletteBlue[];

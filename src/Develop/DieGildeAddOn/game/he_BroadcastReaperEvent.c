@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6ab44c[];
-extern char gm_EntityIdField[];
-
 
 
 unsigned short __cdecl gm_RandomMod(int);

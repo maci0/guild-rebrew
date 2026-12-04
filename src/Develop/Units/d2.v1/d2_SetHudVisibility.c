@@ -1,9 +1,9 @@
-
 /* Twin of GOLDTL 0x5270c0; the GOLD slot records are 0x3c4 bytes, not 0x3cc. */
 
 // SIZE 0x3c4
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int g_623868;
 extern int g_623e90;
@@ -24,8 +24,6 @@ extern int g_623850;
 extern int g_623854;
 
 void __cdecl d2_SetFormVisibility(int h, int v);
-void __cdecl d2_SetTooltipPanelVisible(int v);
-void __cdecl d2_ApplyElementEnabled(int h, int v);
 
 void __cdecl d2_SetHudVisibility(int show)
 {

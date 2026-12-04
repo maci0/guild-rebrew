@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x08];
@@ -21,31 +22,22 @@ extern char* d2_Controls;
 #endif
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_CurrentWindowId;
 extern char str_empty[]; extern int g_6a25b4; extern char g_774724;
 
-void d2_DestroyElement(int id);
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
 void d2_CloseWindow(int id);
 int d2_AddElementToWindow(int x, int y, int id, int win);
-int d2_AddWindowImage(int x, int y, int id, int win, int a5);
 void d2_SetLabelText(int id, char* text);
 #ifndef REBREW_GOLD
 int d2_ShowTxt(int x, int y, char* text, int win);
 #endif
-void d2_SetElementValue(int id, ...);
 void d2_SetElementEnabled(int id, int flag);
 void d2_SetForm(int screen, int flag);
 void d2_AddDisplayCounter(int key, int amount);
-void ResetDisplayCounters(void);
 void d3snd_PlayObjectClickSound(char* entity);
-float gm_GetEntityHealthRatio(char* entity);
 int gm_MapEntityToCategorySlot(int key);
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 void he_AssignActionSlot(char* obj, int a, int id, int b);
-int d2_GetEntityGearIcons(char* entity, int* out);
-void sv_ClearObjectSelection(void);
-void d2_DrawSkillBar(int a, int b, char* entity, int c, int d);
 
 #if defined(REBREW_GOLDDE)
 #define WORKER_SLOTS_BASE 0x78b440

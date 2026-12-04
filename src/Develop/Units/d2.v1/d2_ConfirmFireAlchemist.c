@@ -1,9 +1,5 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6a93e0[];
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
@@ -17,7 +13,6 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(char*), int);
-void __cdecl he_CancelErforschenActions(char*);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0056c740 */

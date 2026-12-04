@@ -5,14 +5,12 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Streife[8];
 extern char str_GOTO_START_i[15];
 extern char str_GOTO_TARGET_i[16];
 extern char str_GOTO_NEXT_i[14];
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
-extern float g_664168;
-extern char gm_EntityIdField[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

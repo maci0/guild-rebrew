@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 extern int sv_ClickedObjekt;
@@ -12,11 +13,8 @@ extern char g_6aa750[];
 extern char g_6aa73c[];
 extern char g_6aa728[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenDuelTargetPicker(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_RunTalenteDialog(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00584730 */

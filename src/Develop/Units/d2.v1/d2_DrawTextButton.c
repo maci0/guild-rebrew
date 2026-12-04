@@ -2,12 +2,8 @@
  * table, picks the frame colour, draws the glyph runs and finally the label. */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_FontHeight;
-extern int d2_CurrentElementId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_d2_SelectedControl;
-extern int g_7725fc;
-extern int d2_ClipBottom;
-extern double g_662908;
 
 typedef struct Glyph {
 	unsigned short id;

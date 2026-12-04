@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentFontBank;
 extern char* d2_BlackTexture;
 extern int g_772544;
@@ -8,19 +9,15 @@ extern int g_772548;
 extern int g_77254c;
 extern int g_772550;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenHeight;
-extern int g_1040494;
 extern int g_67d384;
 
 int __cdecl d2_FindResourceByName(char* name);
-void* __cdecl d2_GetResourceData(int handle);
 int __cdecl d2_MeasureTextWidth(char* text, int font);
 D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* font, int c);
 int __cdecl d2_DrawSpriteFromSet(int x, int y, int surface, void* font, int c);
 int __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
 int __cdecl d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
 int __cdecl d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
-void __cdecl d2_DrawTexturedQuad(int width, int y, int x, int height, int color, float alpha);
 
 /* ADDRESS: GOLDTL 0x0046bd20 */
 /* ADDRESS: GOLDDE 0x0045f3a0 */

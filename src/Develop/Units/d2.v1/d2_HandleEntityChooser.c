@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 typedef struct
@@ -18,8 +15,6 @@ typedef struct
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7746f4;
-extern unsigned char* d2_InteriorBuilding;
-extern char* d2_VisitedBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 unsigned char* __cdecl d2_RunCityScrollMapDialog(int, Query*, int, int, int);

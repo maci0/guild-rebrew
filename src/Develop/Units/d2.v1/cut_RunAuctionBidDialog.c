@@ -17,7 +17,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_UpdateProgressBar(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d2_GetControlValue(int);
 int __cdecl gm_ConvertUnitsToAmount(char*, unsigned char);

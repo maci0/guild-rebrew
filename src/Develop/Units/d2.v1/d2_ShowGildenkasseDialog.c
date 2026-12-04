@@ -1,7 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -14,7 +12,6 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058db80 */

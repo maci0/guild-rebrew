@@ -1,18 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_input.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int g_14ce8d0;
-extern int g_14ce8d8;
-extern int io_ActiveInputState[];
-extern short io_MouseY;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
-extern int io_PolledCursorState[];
-extern short io_PolledCursorY;
-extern int g_6772c4;
-
-
-
-void __cdecl io_FormatInputError(int a1, int err, char* text, ...);
 
 /* ADDRESS: GOLDTL 0x004123a0 */
 void __cdecl io_PollDirectInputMouse(void)

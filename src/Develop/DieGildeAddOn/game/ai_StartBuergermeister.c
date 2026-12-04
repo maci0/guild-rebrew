@@ -12,7 +12,6 @@ int __cdecl gm_SumQueryEntryValues(int, unsigned char);
 float __cdecl gm_GetCityStatsSummary(char*);
 int __cdecl gm_RandomMod(int);
 int __cdecl ai_SelectBestMethod(int, int, int, void*, void*);
-int __cdecl gm_GetTypeProductValue(int);
 int __cdecl ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x0049d300 */

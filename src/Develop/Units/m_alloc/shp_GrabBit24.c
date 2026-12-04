@@ -1,14 +1,9 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
-extern unsigned char shp_KeyColorBlue[3];
-extern unsigned int shp_KeyColorRedMask;
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_shp_t_ShapeHeader[18];
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void*);
-void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
-int __cdecl d2_CompareRgb(char*, char*);
-void __cdecl d2_WritePixelRgb(char*, char, char, char);
 
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0

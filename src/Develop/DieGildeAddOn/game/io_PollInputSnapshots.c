@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/client_cursor.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_01467390;
 extern int g_0146739c;
 extern int g_14673a0;
-void __cdecl io_PollKeyboardInput(void);
 /* Inferred 0x4c queued snapshot view; remaining storage ownership is unknown. */
 typedef struct GOLD_INPUT_SNAPSHOT {
     short coordinate[6];

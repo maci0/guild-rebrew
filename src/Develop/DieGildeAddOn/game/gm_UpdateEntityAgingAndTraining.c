@@ -1,6 +1,3 @@
-
-
-
 #include <stdio.h>
 #include <string.h>
 
@@ -41,9 +38,9 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_GetOppositeStatIndex(int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 float __cdecl gm_CalcActionCompletionTime(int, int*);
 void __cdecl cm_SendCopyEntityData(Msg*);

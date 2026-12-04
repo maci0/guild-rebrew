@@ -1,7 +1,5 @@
-
-
-void __cdecl d3_ReleaseTexture(int);
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x004146c0 */
 void __cdecl d3_DestroySnowEffect(char* p)

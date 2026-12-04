@@ -1,3 +1,5 @@
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern volatile int g_6b7fbc;
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
@@ -9,17 +11,12 @@ extern volatile int g_6b7fbc;
 #endif
 
 
-extern volatile int tb_TimerTicks;
-extern volatile int tb_TimerPaused;
 extern volatile int gm_GameTicks;
 extern volatile int g_6b7fb0;
 extern volatile int g_6b7fb4;
 extern volatile char g_6b7fc8;
 extern volatile int g_6b7fcc;
-extern volatile int tb_TimerOneshot;
 extern unsigned int tb_TimeCaps[2];
-extern unsigned int tb_TimerDelay;
-extern int tb_TimerId;
 
 typedef void (__stdcall* MM_TIMER_CALLBACK)(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
 

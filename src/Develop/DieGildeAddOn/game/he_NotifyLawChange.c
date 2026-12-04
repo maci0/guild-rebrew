@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntityIdField[];
-
 
 
 void __cdecl io_FormatTextBuffer(void*, int, int, int);

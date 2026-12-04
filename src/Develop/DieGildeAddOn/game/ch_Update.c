@@ -1,9 +1,7 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 int d3_ActiveScene = 17052352;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
-extern unsigned int ch_LastUpdateTime;
 extern int g_6b5c30;
 extern int g_67531c;
 extern char* g_6b5c54;
@@ -14,17 +12,12 @@ extern char g_67540c[];
 extern char g_67567c[];
 
 void __cdecl ch_BackupGrid(char* m);
-void __cdecl ch_CheckAniMorph(char* e);
-void __cdecl d3_RemoveObjectAnimation(char* a, char* b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-int __cdecl ch_FindNearbyCharacters(char* self, char** out, float range);
 char* __cdecl d3sm_GetObjectSuperMap(char* obj);
-int __cdecl ch_SelectNearbyPosition(float* pos, int marker);
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
 char* __cdecl ch_CreateAction(char* e, int kind, int a, int b, int c);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/Error/error_message.h"
-void __cdecl ch_UpdateFades(void);
 
 #if defined(REBREW_GOLD)
 #define CH_UPDATE_FLAG_OFF 0x96d

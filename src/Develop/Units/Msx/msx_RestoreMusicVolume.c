@@ -1,11 +1,7 @@
 #include "Develop/Units/Msx/client_sound.h"
+#include "Develop/Units/Msx/msx.h"
 
-extern int msx_SavedTrackState;
 extern int d3snd_AmbientEnabled;
-extern int msx_MusicOverrideActive;
-extern int msx_MusicEnabled;
-
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 
 
 /* ADDRESS: GOLDTL 0x004c2d50 */

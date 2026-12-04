@@ -8,7 +8,6 @@ typedef struct {
 } CARD_GAME_ANTE_CTX;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 typedef struct {
@@ -30,7 +29,6 @@ typedef struct {
 #include "Develop/client_types.h"
 extern slot_1007ce8 g_1007ce8[];
 
-short __cdecl gm_ResolveCardGameWinner(void);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDTL 0x004a8770 */

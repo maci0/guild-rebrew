@@ -1,9 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef void* HWND;
 
 extern HWND g_774940;
 extern char g_6a3448[];
-
-
 
 
 int sprintf(char*, const char*, ...);
@@ -13,8 +12,6 @@ void __cdecl m_init(int);
 int __cdecl tr_AllocTraceBuffer(unsigned short count);
 void __cdecl vfs_init(char*, int);
 void __cdecl tb_StartTimer(int, int);
-void __cdecl main_ShutdownEngine(void);
-void __cdecl main_NoopCrashCallback(void);
 
 /* ADDRESS: GOLDDE 0x0051ff10 */
 int __cdecl main_InitRuntime(void)

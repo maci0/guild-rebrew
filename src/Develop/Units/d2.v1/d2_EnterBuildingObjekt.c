@@ -1,7 +1,6 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int main_LoopFlags;
 extern char* d2_EnteredBuildingEntity;
 extern char* d2_EnteredBuildingObjekt;
 extern char g_7e2714[];
@@ -13,12 +12,9 @@ typedef struct {
 	char rest[0x24c];
 } BUILDING_PROTO_VIEW;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char gm_EntityBlockedField[];
-extern char gm_EntityIdField[];
 extern char g_1043690[];
 
 char* __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3);

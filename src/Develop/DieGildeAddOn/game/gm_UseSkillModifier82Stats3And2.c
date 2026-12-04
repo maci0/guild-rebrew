@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x50
@@ -32,7 +31,6 @@ struct msg {
 	char pad68[0x90];
 };
 
-extern __int64 gm_TargetPersonTypeMask;
 
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_SendCopyEntityData(struct msg*);

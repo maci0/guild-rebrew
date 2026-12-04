@@ -1,4 +1,4 @@
-extern int LightingUpdateCount;
+#include "Develop/Units/d3/d3_object.h"
 /* ADDRESS: GOLD 0x00453980 */
 int __cdecl d3_ResetGeometryScratchState(void)
 {

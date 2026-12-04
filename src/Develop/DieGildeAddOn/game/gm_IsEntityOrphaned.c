@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	unsigned short id;
@@ -16,7 +14,6 @@ typedef struct
 } Ent21c;
 // SIZE 0x21c
 
-extern char gm_EntitySlotTable[];
 
 /* ADDRESS: GOLDDE 0x004eb270 */
 int __cdecl gm_IsEntityOrphaned(unsigned char* p)

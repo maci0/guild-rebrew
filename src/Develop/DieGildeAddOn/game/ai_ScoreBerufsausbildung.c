@@ -1,4 +1,5 @@
 // SIZE 0x29
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Unit {
 	unsigned short id;
 	unsigned char kind;
@@ -13,7 +14,6 @@ typedef struct Unit {
 } Unit;
 
 char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_IsNpcEntityState(char* e);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e, int a5, int a6, int a7);
 

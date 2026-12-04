@@ -1,10 +1,10 @@
-
-
 #include <string.h>
 
 // SIZE 0xf8
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct msg {
 	int f0;
 	char b4;
@@ -30,10 +30,8 @@ typedef struct {
 } Req;
 
 extern pos14_7f4c00 gm_GameTime;
-extern __int64 gm_TargetPersonTypeMask;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);

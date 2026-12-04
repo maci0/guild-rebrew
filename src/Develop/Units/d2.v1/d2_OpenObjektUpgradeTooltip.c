@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* lpObjektePROT;
 #include "Develop/client_types.h"
@@ -23,12 +24,7 @@ extern int g_1040494;
 #endif
 extern D2_FORM_RECORD d2_Forms[];
 extern Win_1015f40 d2_Windows[0x60];
-extern int d2_CurrentWindowId;
-extern int gm_DifficultyLevel;
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 extern char* d2_SelectedBuilding;
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

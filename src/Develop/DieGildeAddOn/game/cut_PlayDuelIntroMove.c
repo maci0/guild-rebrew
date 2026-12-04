@@ -16,13 +16,10 @@ extern DuelActionAnim g_68cc34;
 unsigned char* __cdecl gm_FindPlayerById(int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_NextCyclicShuffledIndex(int);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl cut_WaitTicks(int);
 CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);
 void __cdecl cut_ResolveDuelShot(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl cut_RandFloat(void);
 int __cdecl ch_QueuePlayAnimation(char*, const char*, int);
 
 

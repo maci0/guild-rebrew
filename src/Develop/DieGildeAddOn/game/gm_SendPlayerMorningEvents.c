@@ -1,4 +1,4 @@
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_85a0a4[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include <string.h>
@@ -8,18 +8,10 @@ extern char g_85a0a4[];
 #pragma pack(2)
 
 
-
-
-
-
-
 #pragma pack()
 // SIZE 0xe
 
-extern pos14_7f4c00 gm_GameTime;
-extern short gm_GameTimeTailWord;
 
-int __cdecl gm_IsSlotPlayerPerson(int);
 void __cdecl cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b1a90 */

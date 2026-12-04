@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int g_14b5874;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -17,13 +18,11 @@ extern char g_6a9924[];
 extern char g_6a9914[];
 extern char g_6a9580[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl he_DispatchEntityInteractReturn(char*);
 void __cdecl d2_RunProduktionDialog(char*);
 void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_RunPersonalbuchDialog(char*, char*);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_OpenMeisterbriefDialog(char*);
 

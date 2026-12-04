@@ -1,8 +1,7 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags, g_14b59e4, g_14b5b38;
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void (__cdecl *)(void *), int);
 int __cdecl RegisterStatusText(char *, int, int);
-void __cdecl d2_RunZigeunerBlutracheDialog(void *);
 void __cdecl d2_RunEhrerbietungDialog(void *);
 /* ADDRESS: GOLDTL 0x005e6840 */
 /* ADDRESS: GOLDDE 0x005c7b00 */

@@ -1,7 +1,4 @@
-
-
-
-extern void __cdecl m_FreeTracked(void* ptr);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* Frees a field slot's three allocations: the worker table at +0x1c, the
  * entry table at +0x20, then the slot itself.  The client's gv_UpgradeField

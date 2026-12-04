@@ -1,7 +1,6 @@
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_67d96c;
-extern unsigned short shp_HalfPixelMask16;
 void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;

@@ -22,8 +22,6 @@ typedef struct {
 #include "Develop/client_types.h"
 extern slot_1007ce8 g_1007ce8[];
 
-int __cdecl gm_DrawCard(int);
-
 
 /* ADDRESS: GOLD 0x004a8590 */
 /* ADDRESS: GOLDTL 0x004a86b0 */

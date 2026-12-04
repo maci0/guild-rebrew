@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #ifdef REBREW_GOLD
 #define VA_5B1A80 0x5a8600
@@ -41,9 +42,6 @@ void __cdecl hp_SyncProdSetting(char* p)
 		hp_UpdateProdSetting((int) p, o);
 	}
 }
-
-float __cdecl gm_NextLCGFloat(int* rng);
-extern float flt_100_0;
 
 
 /* ADDRESS: GOLD 0x005a89c0 */

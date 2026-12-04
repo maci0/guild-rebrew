@@ -1,6 +1,5 @@
-char* __cdecl ch_AttachMotion(char* obj, int kind);
-void __cdecl d3_ApplyAnimDelta(char* node, char* an, int from, int to, int flags);
-void __cdecl d3_RemoveObjectAnimation(char* o, char* name);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* Finish the animation parked on the object. A fresh clip is started when
  * none is running and the event has no follow-up; otherwise the clip is

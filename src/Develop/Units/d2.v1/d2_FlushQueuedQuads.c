@@ -31,11 +31,6 @@ struct Snd {
 };
 
 
-
-
-
-
-
 /* the 0xa8 byte prefix copied per entry */
 typedef struct {
 	char p0[0xa8];
@@ -52,12 +47,11 @@ typedef struct {
 } Sample;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Device* tp_d2_QuadVertexBuffer;
 extern Device* d3_Direct3DDevice8;
 #include "Develop/Unassigned/render_quad.h"
 
-void __cdecl d2_BindQuadVertexBuffer(void);
-void __cdecl d2_ResetQuadDeviceState(void);
 void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0047c560 */

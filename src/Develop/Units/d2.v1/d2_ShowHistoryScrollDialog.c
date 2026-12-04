@@ -1,31 +1,19 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
-
-
-
-
-
 // SIZE 0x3cc
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl hst_ReadNextChronicleEntry(char* name, char* text, int arg);
-int __cdecl d2_CreateScrollPerga(void);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_SetForm(int k, int i);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-void __cdecl d2_UpdateScrollPerga(void);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyScrollPerga(void);
 
 /* ADDRESS: GOLDTL 0x004b3810 */
 /* ADDRESS: GOLDDE 0x004a1b30 */

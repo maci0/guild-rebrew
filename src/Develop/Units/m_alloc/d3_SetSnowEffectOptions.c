@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 #include <string.h>
 extern char str_d3t_SnowFlakeList[18];
@@ -48,11 +49,7 @@ typedef struct {
 } Snow;
 
 extern char g_677604[];
-extern float g_662a2c;
-extern float g_662a18;
-extern float g_6628cc;
 extern float g_662a88;
-extern float g_662a6c;
 extern float g_662a84;
 extern float g_662a74;
 extern float g_662a8c;

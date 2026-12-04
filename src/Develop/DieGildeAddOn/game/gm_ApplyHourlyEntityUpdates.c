@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_UpdateEntityAgingAndTraining(int);
 
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -18,13 +18,8 @@ struct s_7f4ca0 {
 	char pad5[0x6a];
 };
 
-extern char gm_EntitySlotTable[];
-
-
-
 
 int __cdecl gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
 void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
 void __cdecl cm_RequestChangeAttribute(void);

@@ -15,7 +15,6 @@ typedef struct {
 } Offer;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 
 unsigned short __cdecl gm_RandomMod(int n);
 float __cdecl eval_ObjektPreis2Credits(int id, int pct);

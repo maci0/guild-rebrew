@@ -1,8 +1,7 @@
 #include <stdlib.h>
 #include "Develop/game_structs.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl amt_GetOfficeGroup(int);
-int __cdecl gm_MapEntityStatRange(int);
 int __cdecl amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
 int __cdecl gm_GetLawEntry(int, void*);
 

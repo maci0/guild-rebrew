@@ -1,4 +1,6 @@
 #include "client_d3_dialog.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLD 0x0041cf60 */
 void __cdecl dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context)
@@ -32,13 +34,9 @@ typedef struct {
     unsigned short d3;
     unsigned char d4[8];
 } Guid;
-extern int dd_DriverCount;
-extern int dd_ComResult;
 extern DD_DRIVER dd_Drivers[];
 extern const GUID IID_IDirectDraw4;
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
 int __cdecl io_ReadRegistryString(HKEY key, const char* name, char* out);
-void __cdecl io_CloseRegistryKey(int key);
 char __cdecl d3_ParseGuid(const char* text, Guid* guid);
 int __stdcall dd_EnumDriversCallback(GUID*, char*, char*, void*, void*);
 int __stdcall DirectDrawEnumerateExA(int (__stdcall* callback)(GUID*, char*, char*, void*, void*),

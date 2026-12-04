@@ -21,10 +21,7 @@ extern char* g_772e58;
 extern int g_689d20;
 extern char g_772a10[];
 extern char g_772d58[];
-extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
-extern unsigned char* lpGebaeudePROT;
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl msx_FindActiveGroup(void);

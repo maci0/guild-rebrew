@@ -7,14 +7,14 @@ typedef struct
 // SIZE 0x3cc
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_77259c;
 
 void __cdecl d2_DestroyElement(int id);
 void __cdecl m_FreeTracked(int p);
 void __cdecl d2_ReleaseSurface(int surf);
-void __cdecl d3_SafeReleaseSceneResource(int tex);
-void __cdecl d2_SubRefcount(int id);
 
 /* ADDRESS: GOLDTL 0x0046f390 */
 /* ADDRESS: GOLDDE 0x00462920 */

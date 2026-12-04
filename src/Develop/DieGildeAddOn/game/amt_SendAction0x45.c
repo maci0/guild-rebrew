@@ -1,5 +1,5 @@
 #include "Develop/client_types.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void* __cdecl memset(void*, int, unsigned int);
@@ -16,7 +16,6 @@ typedef struct {
 	pos14_7f4c00 timestamp;
 
 
-
 	unsigned char flag;
 	char p37[0x21];
 	int v58;
@@ -28,8 +27,6 @@ typedef struct {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
 void __cdecl cm_SendCopyEntityData(Msg*);
 

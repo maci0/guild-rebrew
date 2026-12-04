@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/Msx/msx.h"
 extern char str_GLOCKEN_r[10];
 extern char str_Sky_Schoen_02[14];
 extern char str_TOD_HS[8];
@@ -30,8 +31,6 @@ extern char str_empty[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl msx_StartMusicIfAllowed(char* s);
-int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
-void __cdecl cut_StartSceneCutscene(char* s);
 void __cdecl d3_InitSkyLayer(char* s);
 void __cdecl d3_BlendSceneLightingPreset(int a, int b, float f, int c);
 int __cdecl evt_StartGfxScript(char* s, void* p);
@@ -49,14 +48,10 @@ void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
 void __cdecl main_ExitToFrameHandler(int p);
 void __cdecl gm_LiquidateEntityAssets(void* a, void* b, int c);
-void __cdecl cut_FadeToBlack(void);
 void __cdecl evt_StopScriptIfActive(void* h);
 void __cdecl cut_WaitForScript(void* h);
-void __cdecl d3_DestroySkyLayer(void);
-void __cdecl cut_CleanupCutscene(void);
 void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl sb_ReleaseSampleBank(void* h);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 
 /* ADDRESS: GOLDTL 0x004e2b70 */
 /* ADDRESS: GOLDDE 0x004cf580 */

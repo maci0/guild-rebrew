@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6816e8[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -6,14 +7,9 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputState(void);
 int __cdecl main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_Controls;
-extern int d2_CurrentWindowId;
-extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #if defined(REBREW_GOLD)
 #define ROUTE_FORM ((char*)0x602a80)

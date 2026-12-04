@@ -1,14 +1,7 @@
 /* Compiler literal pool used by this body. */
 
 
-
-
-
-
-
-int __cdecl gm_MapEntityStatRange(int a);
-float __cdecl gm_GetEntitySkill(char* p, int a);
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl gm_GetLawEntry(int a, void* out);
 
 /* ADDRESS: GOLDTL 0x004918a0 */

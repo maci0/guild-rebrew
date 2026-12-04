@@ -1,9 +1,5 @@
-
-
-
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_FindCityItemHolder(int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);

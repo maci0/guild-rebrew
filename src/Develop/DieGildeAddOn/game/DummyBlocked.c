@@ -1,10 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
 
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
-extern int evt_ActiveContextId;
 extern char* evt_CurrentScript;
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 #include "Develop/Units/d3/client_scene_transform.h"

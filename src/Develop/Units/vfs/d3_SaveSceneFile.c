@@ -16,15 +16,12 @@ typedef struct
 
 extern struct VFS_DIR* vfs_RootDir;
 extern char s_6790b0[];
-extern int d3_SceneRenderLock;
 #include "Develop/client_types.h"
-extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_10425fc;
 extern float g_104329c;
 extern char g_1041d80[];
-extern int d3_ActiveScene;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void __cdecl vfs_WriteInt(void* s, int v);

@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	char pad0[0x247];
@@ -28,7 +25,6 @@ extern char s_6ab214[];
 extern char s_6aa34c[];
 extern char s_6a9924[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_SetSubtreeVisible(int, int);
 int __cdecl main_RunFrameLoop(void*, int);

@@ -1,5 +1,4 @@
-
-extern int sb_VoiceCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char * sb_Voices;
 /* ADDRESS: GOLDTL 0x00425940 */
 int __cdecl sb_CountFlaggedVoices(void)

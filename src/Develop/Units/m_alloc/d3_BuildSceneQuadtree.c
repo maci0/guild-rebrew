@@ -1,19 +1,15 @@
-
-
-
 // SIZE 0x8
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
 } Link;
 
 extern char g_6b89a0[];
-extern int d3_ActiveScene;
 
-void* __cdecl m_PoolAlloc(void*, int, int);
 void __cdecl m_pool_free(void*, void*);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-char __cdecl d3_CollectActiveMeshObjects(char*, char*);
 void __cdecl d3_SplitQuadtreeNode(char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0044a4b0 */

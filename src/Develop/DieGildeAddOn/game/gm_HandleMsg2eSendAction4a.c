@@ -2,8 +2,6 @@
 #include <string.h>
 
 
-
-
 // SIZE 0xe
 
 typedef struct Kind {
@@ -15,10 +13,9 @@ typedef struct Kind {
 // SIZE 0x24d
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);

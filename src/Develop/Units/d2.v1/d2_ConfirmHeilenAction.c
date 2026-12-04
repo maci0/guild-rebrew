@@ -1,4 +1,6 @@
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 typedef struct {
 	char pad_00[4];
@@ -24,9 +26,7 @@ int __cdecl d2_CheckOwnerBlocked(void*);
 void __cdecl d2_InitPlayerBar(void*, int);
 int __cdecl d2_ShowModalMessageBox(void*, int);
 void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_RestoreHudAfterDialog(void);
 
 extern char sv_SelectedBuilding[];
 /* ADDRESS: GOLDTL 0x0059dcf0 */

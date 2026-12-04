@@ -1,11 +1,8 @@
-
-
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
 extern GuiObj g_00fb1020[]; /* 0x00fb1020 */
 extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 
 void __cdecl d2_SetFormVisible(int k, int flag)
 {

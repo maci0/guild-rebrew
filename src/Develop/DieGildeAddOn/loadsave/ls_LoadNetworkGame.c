@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
 // SIZE 0x7c
@@ -19,13 +17,10 @@ extern char* g_14ac5fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
-void __cdecl d2_ShowNetworkLoadStatus(unsigned int message);
 void __cdecl main_PumpWindowMessages(void);
 void __cdecl cm_StepCommandQueue(void);
-int __cdecl ls_SendGame(char* s);
 void __cdecl cm_RequestSysMessage(int kind, Msg* m);
 void __cdecl sv_WaitForNetworkSync(int v);
-void __cdecl init_LocalData(void);
 
 /* ADDRESS: GOLDDE 0x004ff4c0 */
 int __cdecl ls_LoadNetworkGame(char* name)

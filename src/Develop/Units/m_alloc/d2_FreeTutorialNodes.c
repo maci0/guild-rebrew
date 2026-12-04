@@ -1,7 +1,4 @@
-
-
-
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x00566a60 */
 void __cdecl d2_FreeTutorialNodes(char* node)

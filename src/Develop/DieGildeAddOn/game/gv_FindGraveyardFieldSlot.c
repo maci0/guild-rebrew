@@ -1,7 +1,6 @@
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
 extern char* g_entity_type_table;
-int __cdecl gv_IsSameField(void*, void*);
 void* __cdecl gv_FindSlotEntryFilteredGold(void*, void*, void*, int (__cdecl*)(void*, void*), int);
 
 /* ADDRESS: GOLD 0x004f2540 */

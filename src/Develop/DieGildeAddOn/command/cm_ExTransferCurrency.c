@@ -1,6 +1,5 @@
-extern int nt_ClientSocket;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_699364[];
-extern char g_8680b4[];
 #pragma pack(push, 1)
 typedef struct CM_TRANSFER_CURRENCY_CMD {
 	char pad0[0x10];

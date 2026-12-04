@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -30,15 +29,11 @@ typedef struct {
 	House* house;
 } Slot;
 
-extern char gm_EntitySlotTable[];
 extern char* g_f8f080;
 extern char s_6acc18[];
 extern char s_6acc08[];
 extern char s_6a9680[];
 extern char s_67d444[];
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 void __cdecl gm_RankPlayers(int*, Entry*);

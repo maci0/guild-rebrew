@@ -1,7 +1,7 @@
-int __cdecl msx_FindSampleIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
 typedef void (__stdcall *fcn_0042bd00_f)(int);
 
-extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042bd00 */
 int __cdecl fcn_0042bd00(int a1)
 {

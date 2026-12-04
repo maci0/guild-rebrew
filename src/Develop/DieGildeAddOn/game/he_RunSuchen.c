@@ -24,10 +24,9 @@ struct house {
 };
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* lpObjektePROT;
-extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 

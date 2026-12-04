@@ -1,3 +1,4 @@
+#include "Develop/Units/Msx/msx.h"
 #include <string.h>
 extern int g_772d18;
 extern volatile int gm_GameTicks;
@@ -14,7 +15,6 @@ struct D3SND_VOICE_NODE {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 int __cdecl sb_StartVoice(char**, int, int);
 int __cdecl sb_CheckVoicePlaying(char**);
 void __cdecl d3snd_SetVoiceFlag0x10(char**, int);

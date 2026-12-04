@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_BuildViewMatrix(char* object, int a, int b, float* output);
-void __cdecl d3_MultiplyAffineMatrices(float* a, float* b, float* output);
 void __cdecl d3_ComposeObserverMatrix(char* obj, char* a, int b, char* m);
 float* __stdcall fcn_005eb970(float* out, const float* a, const float* b);
 

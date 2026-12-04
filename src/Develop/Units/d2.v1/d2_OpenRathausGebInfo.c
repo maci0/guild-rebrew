@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
@@ -20,14 +18,12 @@ typedef struct
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
-
-
 // SIZE 0x3cc
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
@@ -40,7 +36,6 @@ extern char s_6b5c60[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearWindowChildren(int, int);
@@ -49,7 +44,6 @@ char* __cdecl gm_AddObjekt(void);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_CheckEntityStock(Player*, int, char);
 void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 int __cdecl main_RunFrameLoop(void*, int);

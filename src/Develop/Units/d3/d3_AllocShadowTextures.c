@@ -1,9 +1,7 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern unsigned int g_10405fc;
 extern int g_6b89b8;
-extern void* d3_Direct3DDevice8;
 extern void** g_1040610[];
 
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);

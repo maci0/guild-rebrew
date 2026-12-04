@@ -1,9 +1,9 @@
-
-
 #include <string.h>
 #pragma intrinsic(memset)
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_RADIO_GROUP Group;
 // SIZE 0x8c
 
@@ -27,10 +27,7 @@ typedef struct {
 #endif
 
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern char g_6ac80c[];
@@ -46,10 +43,8 @@ int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
 #else
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
-void __cdecl d2_AddToRadioGroup(int g, int id);
 void __cdecl d2_SetElementEnabled(int i, int flag);
 int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_ResetUiInputAndBounds(void);
 
 int __cdecl cm_AppendCommandSyncField(int type, int count, int off, char* data);
 int __cdecl cm_SendSetAttribute(void);
@@ -57,7 +52,6 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl cm_RequestSysMessage(int, void*);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ClearRadioGroup(int i);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a9f50 */

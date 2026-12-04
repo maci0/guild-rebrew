@@ -1,10 +1,9 @@
-extern int nt_ClientSocket;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_699364[];
 extern char g_68a9d8[];
 #include <string.h>
 
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
-char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3);
 
 /* ADDRESS: GOLDTL 0x004c89c0 */
 /* ADDRESS: GOLDDE 0x004b61a0 */

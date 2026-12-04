@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-extern int cut_SkipMode;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);
 void __cdecl fcn_00442830(void*);

@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_67d8cc;
-extern short d2_CursorStateId;
 
-void* __cdecl d2_GetResourceData(int resource_id);
-void __cdecl d2_ClearAnimationSlot(int h);
 int __cdecl d2_AllocAnimationSlot(short x, short y, void* img, int a4);
 
 /* ADDRESS: GOLDTL 0x00473a90 */

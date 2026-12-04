@@ -2,21 +2,15 @@
 
 #include <stdio.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl main_ClearStartupBuffer(void);
-void __cdecl ls_FreeList774a78(void);
 float __cdecl eval_ObjektPreis2Credits(int, int);
-void __cdecl sb_SetSampleBasePath(char*);
 void __cdecl main_PreloadSound(char*);
-void __cdecl msx_ApplyAudioSettings(void);
 void __cdecl hmt_CreateBinaryFile(void);
 void __cdecl gm_LoadHistoricalTable(void);
 void __cdecl main_RunFrameLoop(int, int);
-void __cdecl evt_RegisterCoreCommands(void);
-void __cdecl evt_RegisterSceneCommands(void);
-void __cdecl evt_RegisterSoundCommands(void);
-void __cdecl gm_ApplyGameSettings(void);
 
 #if defined(REBREW_GOLD)
 
@@ -59,8 +53,6 @@ void __cdecl io_AppendText(int, char*);
 void __cdecl nt_ConnectToHost(int, int);
 void __cdecl cm_ResetCommandQueue(void);
 void __cdecl gm_InitializeGameTables(char*);
-void __cdecl gm_ResetSlot170Table(void);
-void __cdecl init_LoadCharacterNames(void);
 void __cdecl msx_InitAIL(void);
 int __cdecl sb_Init(int, int, int, int, int);
 void __cdecl d3snd_InitSoundSources(int);
@@ -73,11 +65,9 @@ void __cdecl ch_InitActionQueue(void);
 void __cdecl d3_InitSnowMipMaps(void);
 void __cdecl ai_InitGoodsAndContext(void);
 void __cdecl ahm_ReloadAlchemyPrototypes(int);
-void __cdecl cut_InitCombatActionWeights(void);
 void __cdecl d2_FreeWindowSlot(int);
 unsigned char* __cdecl d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void __cdecl evt_InitScriptEngine(void);
-void __cdecl ch_RegisterScriptCommands(void);
 void __cdecl fcn_0042b700(void);
 void __cdecl main_DrainWindowMessages(void);
 
@@ -234,8 +224,6 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl nt_ConnectTcp(int, int);
 void __cdecl cm_ResetCommandQueue(void);
 void __cdecl gm_InitGameData(char*);
-void __cdecl gm_ResetSlot170Table(void);
-void __cdecl init_LoadCharacterNames(void);
 void __cdecl msx_InitAIL(void);
 int __cdecl sb_Init(int, int, int, int, int);
 void __cdecl d3snd_InitSources(int);
@@ -248,12 +236,10 @@ int __cdecl ch_InitActionQueue(void);
 void __cdecl d3_InitRenderVertexBuffers(void);
 void __cdecl ai_InitContextAndGoodsLists(void);
 void __cdecl ahm_ReloadAlchemyPrototypes(int);
-void __cdecl cut_InitCombatActionWeights(void);
 void __cdecl d2_DestroyForm(int);
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 void __cdecl evt_AllocScriptEngineBuffers(void);
-void __cdecl ch_RegisterScriptCommands(void);
 void __cdecl evt_GetLoadAndRunGfxScriptFunc(void);
 int __cdecl main_PumpWindowMessages(void);
 

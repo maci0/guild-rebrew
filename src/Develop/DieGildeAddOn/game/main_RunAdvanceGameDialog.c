@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_7766a8;
 extern int main_LoopFlags;
 extern char g_774660;
@@ -10,7 +9,6 @@ extern char io_LastKeyScancode;
 extern float g_665e40;
 extern char g_6a33b4[];
 
-int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

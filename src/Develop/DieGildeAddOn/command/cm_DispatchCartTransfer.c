@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -10,17 +7,11 @@
 // SIZE 0xe
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
 extern char g_77531c;
 
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
@@ -29,7 +20,6 @@ int __cdecl d2_DispatchTutorialEvent(int, char*, int, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl gm_CalcEntityInventoryStats(char*, char*);
-int __cdecl gm_CalcEscortCost(int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 

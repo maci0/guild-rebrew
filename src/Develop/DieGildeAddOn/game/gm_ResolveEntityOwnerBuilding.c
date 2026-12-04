@@ -1,10 +1,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern char gm_EntitySlotTable[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* ADDRESS: GOLDDE 0x004f81c0 */

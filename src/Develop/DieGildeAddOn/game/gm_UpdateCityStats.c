@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #pragma pack(push, 2)
 typedef struct
@@ -14,8 +15,7 @@ typedef struct
 
 extern Blob14 gm_LastCityPopTime;
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_CityStatsBuffer[];
-extern float gm_CityPopulation, gm_TargetCityPopulation, g_773d54, g_99ec14, g_6628cc;
+extern float g_773d54, g_99ec14;
 
 #pragma intrinsic(memcpy)
 

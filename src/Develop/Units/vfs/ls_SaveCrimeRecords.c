@@ -1,5 +1,3 @@
-
-
 #pragma pack(1)
 // SIZE 0x2d
 typedef struct {
@@ -18,13 +16,13 @@ typedef struct {
 
 // SIZE 0x8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 typedef Pair_99f800 Pair;
 
 // SIZE 0x24
 typedef Slot_68ff80 Slot;
 
 extern Slot_68ff80 g_68ff80[29];
-extern int cm_LastCrimeId;
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 

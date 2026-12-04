@@ -1,6 +1,5 @@
-
-
 // SIZE 0x4
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Col {
 	unsigned char a;
 	unsigned char b;
@@ -24,7 +23,6 @@ typedef struct Tex {
 } Tex;
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 
 /* ADDRESS: GOLDDE 0x00451ac0 */
 Tex* __cdecl d3_FindTextureVariant(int idx, char kind)

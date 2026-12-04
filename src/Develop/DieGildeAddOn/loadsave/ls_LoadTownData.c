@@ -2,7 +2,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
-extern char gm_TownTable[];
 extern char* txt_TextEntries[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"

@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern int d2_FontHeight;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -44,13 +44,6 @@ typedef struct {
 
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_win.h"
-
-
-
-
-
-
-
 
 
 #pragma pack(push, 1)

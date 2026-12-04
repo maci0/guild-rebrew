@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction, g_14abaac, io_RightButtonReleased;
+#include "Develop/Units/d2.v1/d2_gui.h"
+extern int g_14abaac;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int __cdecl d2_CheckOwnerBlocked(char* obj);
@@ -10,14 +11,11 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_UpdateBuildingWorkerSlots(char* obj);
 void __cdecl d2_ShowModalMessageBox(int a, int b);
 void __cdecl cm_SendCopyEntityData(int a1);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl sv_ClearObjectSelection(void);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 int __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005ae000 */

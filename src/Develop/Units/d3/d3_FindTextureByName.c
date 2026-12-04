@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 
 
 #ifdef REBREW_GOLD

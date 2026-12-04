@@ -1,9 +1,7 @@
-extern char io_MessageFormatBuf[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6ab4b8[];
 
 
-
-int  __cdecl main_GetLanguage(void);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl io_FormatTextBuffer(void*, int, int, int, void*, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);

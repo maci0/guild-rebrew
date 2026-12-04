@@ -1,8 +1,4 @@
-
-
-
-int __cdecl gm_IsEntityHomeInLocalShard(unsigned short*);
-int __cdecl gm_IsLocalSimEntity(char*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x0053d1e0 */
 int __cdecl he_IsEntityEligibleForIllness(unsigned short* e)

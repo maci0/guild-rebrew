@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern void __cdecl gm_ResolveEntityById(char**, int, int, int); extern char* __cdecl gm_QueryEntities(int, ...);
 extern void __cdecl he_FreeAction(char*);
 extern char* __cdecl he_StartHandlungSearch(int, int, int, ...);
@@ -10,7 +11,6 @@ extern int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsig
 extern void __cdecl cm_RequestChangeAttribute(void);
 extern int __cdecl cm_SendSetHE(int, char*);
 extern int __cdecl gm_CompareGameTime(char*, char*);
-extern void __cdecl d2_CloseActionPopup(char*);
 extern int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 extern int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 extern int __cdecl d2_SetForm(int, int);

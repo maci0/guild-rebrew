@@ -1,4 +1,4 @@
-extern volatile int gm_GameTicks;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int *d2_TutorialState;
 
 #pragma auto_inline(off)

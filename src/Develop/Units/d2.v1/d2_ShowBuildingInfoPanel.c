@@ -4,9 +4,6 @@
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
-
-
-
 #ifdef REBREW_GOLD
 /* SIZE 0x2ec */
 typedef struct {
@@ -89,7 +86,6 @@ extern Win_1015f40 g_1015f40[];
 #endif
 
 unsigned char __cdecl gm_GetEntityUiFlags(int, unsigned char*, int, int);
-int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
 
 /* ADDRESS: GOLDTL 0x0052df40 */
 /* ADDRESS: GOLDDE 0x005168d0 */

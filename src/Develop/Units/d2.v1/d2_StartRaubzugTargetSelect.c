@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 typedef struct
@@ -19,9 +18,6 @@ int __cdecl d2_CheckOwnerBlocked(char*);
 void __cdecl d2_InitPlayerBar(char*, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_RunCityScrollMapDialog(int, Query*, char*, void*, int);
-void __cdecl d2_OpenRaubzugDialog(int, char*);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00582ef0 */
 void __cdecl d2_StartRaubzugTargetSelect(char* building)

@@ -2,7 +2,6 @@
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_dollar_C[];
 
 struct netinfo {
 	short a;
@@ -21,8 +20,6 @@ struct netslot {
 
 extern int d2_NetLobbyForm;
 extern struct netslot g_9baa70;
-extern int d2_CurrentWindowId;
-extern char* d2_Controls;
 extern char s_6a2e24[];
 extern char s_6a2e38[];
 

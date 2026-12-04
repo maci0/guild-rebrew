@@ -1,4 +1,3 @@
-
 #include <windows.h>
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
@@ -24,7 +23,6 @@
 
 extern void __cdecl fcn_1001fdf8(void);   /* 0x1001fdf8 - pre-exit hook */
 extern void __cdecl fcn_1001fe31(int);    /* 0x1001fe31 - __NMSG_WRITE */
-extern void (__cdecl* g_crt_exit_hook)(int);   /* 0x100317f0 - _exit hook */
 
 void __cdecl _amsg_exit(int msg)
 {
@@ -38,7 +36,6 @@ void __cdecl _amsg_exit(int msg)
  * twice (0xfc = "abort pressed", 0xff = generic) around an optional user
  * hook (g_crt_runtime_error_hook).  Mirrors the game's copy of crt0msg.c. */
 
-extern void (__cdecl* g_crt_runtime_error_hook)(void);   /* 0x100356e0 - runtime-error hook */
 
 void __cdecl fcn_1001fdf8(void)
 {

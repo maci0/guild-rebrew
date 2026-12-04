@@ -20,14 +20,8 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 /* 0xf8-byte dialog panel record handed to cm_SendCopyEntityData. */
@@ -56,18 +50,11 @@ typedef struct {
 
 extern char s_6ad434[];
 extern char s_6811b0[];
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern volatile int gm_GameTicks;
 extern int g_14b5af8;
 extern int g_14b5afc;
-extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
-extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern float flt_1_0;
-extern float flt_100_0;
 
 void __cdecl gm_AddTime(void*, int, int, int);
 int __cdecl gm_RandomMod(int);
@@ -78,7 +65,6 @@ void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "d2_gui.h"
-int __cdecl gm_GetBuildingOptionCount(char*);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
 int __cdecl he_HasActiveAction0xa0(char*);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
@@ -91,7 +77,6 @@ void __cdecl gm_ModifyHealth(int, int);
 void __cdecl cm_SendCopyEntityData(void*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005e5ea0 */
 /* ADDRESS: GOLDDE 0x005c7160 */

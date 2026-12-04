@@ -31,8 +31,6 @@ typedef struct S143b0Box {
 } S143b0Box;
 
 void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
-int __cdecl d3_GetObjectVerticalBounds(char*, float*, float*);
-int __cdecl d3_ComputeObjectFootprintCorners(char*, float, float*, float*, float*, float*);
 int __cdecl d3_ComputeQuadHeightRange(char*, float*, float*, float*, float*, float*, float*);
 int __cdecl d3_AccumulateMeshHeightRange(S143b0Box*, char*);
 

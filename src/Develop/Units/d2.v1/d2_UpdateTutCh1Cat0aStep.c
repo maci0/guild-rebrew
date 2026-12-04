@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x10
@@ -19,7 +20,6 @@ struct good {
 
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
-extern unsigned char* lpGebaeudePROT;
 
 /* ADDRESS: GOLDDE 0x00564e00 */
 int __cdecl d2_UpdateTutCh1Cat0aStep(int* ev)

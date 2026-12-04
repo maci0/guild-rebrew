@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
 
 void __cdecl d3_ReleaseSceneResourceRef(void*);
-void __cdecl d3_ResetFloorTileCache(void);
 
 #define SLOT(p, off) (*(void**) ((char*) (p) + (off)))
 

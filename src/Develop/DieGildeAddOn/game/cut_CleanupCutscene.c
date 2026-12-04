@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int cut_SkipMode;
 extern int g_772f4c;
 extern int g_68bfc4;
@@ -12,10 +13,8 @@ typedef void(__cdecl* hook_4e4910)(char*, int, char*, int);
 char* __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(char*);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cut_WaitForPendingScripts(void);
 void __cdecl gv_Free3Fields(int);
 void __cdecl d3_FreeObjectAnimation(void*);
-void __cdecl d3_ClearSceneState(void);
 
 
 /* ADDRESS: GOLDTL 0x004e4910 */

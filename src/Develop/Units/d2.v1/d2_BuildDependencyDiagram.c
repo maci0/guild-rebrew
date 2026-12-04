@@ -1,31 +1,11 @@
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_entity_type_table;
-extern char* g_item_def_table;
-extern int g_85ab60;
 extern int g_90e090;
 extern unsigned short g_7f4c20[];
 
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int __cdecl d2_CalculateDependencyDepth(int i);
 
 /* ADDRESS: GOLDTL 0x0050e830 */
 /* ADDRESS: GOLDDE 0x004f9570 */

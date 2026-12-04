@@ -1,10 +1,8 @@
-
-
-
 #include <string.h>
 
 // SIZE 0x10
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct offer {
 	int good;
 	int b;
@@ -19,9 +17,7 @@ struct level {
 	int c;
 };
 
-extern unsigned char gm_ActiveTownIndex;
 
-unsigned short __cdecl gm_PickRandomOfferId(int, int);
 void __cdecl gm_CheckEntityObjectSlots(char*, int, struct offer*, struct level*);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);

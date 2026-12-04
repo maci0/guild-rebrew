@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Req {
 	unsigned short* s;
 	int id;
@@ -11,7 +12,6 @@ typedef struct Req {
 
 extern float g_100af14;
 extern float g_100af34;
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_QueryEntities(int a, int b, int c, ...);
 float* __cdecl gm_LookupSpecialObject(int id);

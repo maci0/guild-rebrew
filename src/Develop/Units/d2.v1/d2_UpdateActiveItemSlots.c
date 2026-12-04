@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_InventoryPanelEntity;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char* lpObjektePROT;
 extern char* d2_InventoryPanelWindowId;
 extern char* g_14b52c4;
 extern int d2_ObjektNameTable[];
@@ -10,11 +11,8 @@ OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_LookupSpecialObject(unsigned short id);
 int __cdecl d2_GetControlValue(int handle);
-void __cdecl d2_SetElementValue(int handle, ...);
 void __cdecl d2_SetElementEnabled(int handle, int value);
-void __cdecl d2_SetDisplayCounter(int id, int value);
 int __cdecl d2_AddWindowField(int x, int y, int id, int group, char* name);
-void __cdecl d2_DestroyElement(int handle);
 int __cdecl sprintf(char* buf, char* fmt, ...);
 /* ADDRESS: GOLDTL 0x005c5e70 */
 /* ADDRESS: GOLDDE 0x005a80f0 */

@@ -1,4 +1,4 @@
-int __cdecl d2_BindTutorialAction(int a1);
+#include "Develop/Units/d2.v1/d2_gui.h"
 struct unit;
 void __cdecl he_FreeAction(struct unit*);
 

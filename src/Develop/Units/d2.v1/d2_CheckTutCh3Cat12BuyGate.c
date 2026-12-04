@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern int* d2_TutorialState;
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 /* ADDRESS: GOLDDE 0x00565960 */

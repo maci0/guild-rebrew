@@ -45,19 +45,11 @@ typedef struct {
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 
-
-
-
-
-
-
-
-
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_1040cc0[16];
 extern float g_1040c80[16];
 
-extern int d3_ActiveScene;
 extern char g_6b8000;
 
 void __cdecl d3_UpdateObjectCameraTransform(Ent*, char*, int);

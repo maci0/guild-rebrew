@@ -1,8 +1,5 @@
-
-
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
 
 
 void __cdecl d3_SetObjectRotation(char*, char*);

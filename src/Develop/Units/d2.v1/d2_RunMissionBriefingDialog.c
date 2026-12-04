@@ -1,17 +1,17 @@
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_AUFTRAEGE_ALLGEMEIN[20];
 extern char str_AUFTRAEGE_ERFOLG_HS_2d[26];
 extern char str_special_mission[16];
 extern volatile int gm_GameTicks;
 
-extern void __cdecl d3snd_StopTrackedVoices(void);
 extern void *__cdecl d2_LoadForm(int a, int b, const char *name);
 extern void __cdecl d2_CenterDialogWindows(void *obj);
 extern void __cdecl d2_SetForm(void *obj, int a);
 int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(void *obj, int a, int b);
-extern int __cdecl sbs_IsReady(void);
 extern void *__cdecl d3snd_PlaySoundEffect(int a, int b, const char *name, int c);
 extern int __cdecl sb_CheckVoicePlaying(void *node);
 extern void __cdecl sb_StopVoice(void *node, int a);

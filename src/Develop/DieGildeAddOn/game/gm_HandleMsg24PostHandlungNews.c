@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char gm_TownTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
@@ -40,7 +40,6 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 	if (e == 0) {
 		return 1;
 	}
-
 
 
 	it = he_StartHandlungSearch(1, 0, 0xf);

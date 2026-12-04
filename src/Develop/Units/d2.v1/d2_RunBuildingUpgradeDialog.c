@@ -35,9 +35,6 @@ typedef struct GOLDTL_EntType5c30 {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -51,7 +48,6 @@ extern double g_664e60;
 
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl gm_CanBuildBuildingType(int, int);
-int __cdecl gm_GetTypeProductValue(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(void*, int);
 int __cdecl gm_CheckEntityStock(void*, int, char);

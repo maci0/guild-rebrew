@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int __cdecl d2_LoadForm(int a, int b, const char *name);
 extern void __cdecl d2_CenterDialogWindows(int obj);
 extern void __cdecl d2_SetForm(int obj, int a);
@@ -5,9 +6,7 @@ extern int __cdecl main_GetLanguage(void);
 int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(int obj, int a, int b);
 extern int __cdecl d2_CreateRadioGroup(int a, int b, int c, int d);
-extern void __cdecl d2_SelectRadioGroup(int obj, int a);
 extern int __cdecl main_RunFrameLoop(int proc, int a);
-extern void __cdecl d2_ClearRadioGroup(int obj);
 extern void __cdecl d2_DestroyForm(int obj);
 extern void __cdecl d2_UpdateRadioGroup(int obj);
 extern void __cdecl hst_SetHistoryScrollModeFlag(int a);
@@ -16,7 +15,6 @@ extern int __cdecl d2_RunChooseMissionDialog(void);
 extern int __cdecl cut_PlayEventScript(const char *name);
 extern void __cdecl cut_WaitForScript(int a);
 extern int __cdecl gm_FindHeadIconIndex(const char *name);
-extern int __cdecl d2_RunChoosePlayerDialog(int a, int b);
 extern int __cdecl d2_RunChooseCharacterIntroDialog();
 extern int __cdecl d2_ShowChooseProfessionDialog(int a);
 #if defined(REBREW_GOLD)

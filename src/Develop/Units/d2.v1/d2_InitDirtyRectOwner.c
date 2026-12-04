@@ -1,5 +1,5 @@
-void __cdecl gm_EntityMessageNoop(void);
-void __cdecl d2_ResetDirtyRectOwner(char* p);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x00456ae0 */
 void __cdecl d2_InitDirtyRectOwner(char* p)

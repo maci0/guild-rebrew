@@ -31,16 +31,13 @@ extern unsigned short __cdecl gm_RandomMod(int a);
 extern float __cdecl gm_RandomFloat01(void);
 extern int __cdecl gv_SendExtendProductionTime(int slot, int record, int item, int value, int a, int b);
 extern int __cdecl gv_SendSetGraveOwner(int a, int record, int item, int value);
-extern int __cdecl cm_CountOccupiedBuildingStats(char* record);
 extern void __cdecl gv_SendSpawnEntities(char* record, int value);
 extern void* __cdecl gm_LookupEntityRecordById(int id);
 extern int __cdecl gm_GetSeasonTreasury(char* slot, char mode);
-extern int __cdecl cm_GetCommandStatus(int handle);
 extern void __cdecl cm_PollCommandQueue(void);
 extern int __cdecl cm_ExecCommand(void);
 extern int __cdecl cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
 
-extern char gm_EntitySlotTable[];
 extern int __cdecl gm_IsSlotEntryValid();
 extern int __cdecl cm_SendCopyEntityData(void* msg);
 

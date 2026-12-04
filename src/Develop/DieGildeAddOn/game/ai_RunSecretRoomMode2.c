@@ -1,13 +1,10 @@
-
 #include <string.h>
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern unsigned char gm_ActiveTownIndex;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);

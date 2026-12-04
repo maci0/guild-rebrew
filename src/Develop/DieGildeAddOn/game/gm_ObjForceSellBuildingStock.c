@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 #include "spiel.h"
 
 extern float g_6629d0;
 
-extern unsigned char gm_ActiveTownIndex;
 extern void* txt_TargetBuildingPrompt;
 
 int __cdecl d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
@@ -15,7 +15,6 @@ double __cdecl gm_RandomFloat01(void);
 void __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char e, int f);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
-void __cdecl d2_ShowUseObjDialog(char* buf);
 
 /* ADDRESS: GOLDTL 0x005de420 */
 /* ADDRESS: GOLDDE 0x005bf9c0 */

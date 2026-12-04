@@ -6,6 +6,7 @@ typedef struct BUILDING_SLOT_PROTO {
 	char pad[0x24d - 0xa3];
 } BUILDING_SLOT_PROTO;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	char kind;
 	char pad[0x40];
@@ -13,7 +14,6 @@ typedef struct {
 #pragma pack(pop)
 // SIZE 0x24d, 0x41
 
-extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
 /* ADDRESS: GOLDTL 0x0050bec0 */

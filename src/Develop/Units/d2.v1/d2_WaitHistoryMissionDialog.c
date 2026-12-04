@@ -1,8 +1,8 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_681130[];
 extern int gm_MissionJobs;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntitySlotTable[];
-extern int d2_DialogButtonAction;
 extern int g_6a3760;
 extern int g_774954;
 extern char gm_SelectedMissionIndex;
@@ -17,8 +17,6 @@ void __cdecl d2_RunMissionBriefingDialog(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(char*);
-void __cdecl d2_ShowMissionSpecDialog(int, int);
-void __cdecl d2_RunSpecialMissionDialog(int);
 void __cdecl d2_WaitHistoryMissionDialog(int);
 
 /* ADDRESS: GOLDTL 0x004b60e0 */

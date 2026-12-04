@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/net/net.h"
 #if !defined(REBREW_GOLD)
 extern char g_699364[];
 #endif
@@ -7,9 +9,7 @@ typedef struct {
 	short v[7];
 } stamp14;
 
-extern int nt_ClientSocket;
 extern int gm_NextEntityId;
-extern char cm_LastObjectId[];
 
 BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);

@@ -51,7 +51,6 @@ void __cdecl d3_FreeMeshObject(void*);
 void __cdecl d3_ReleaseRenderDeviceContext(int);
 void __cdecl d3_FreeSkyDome(int);
 void __cdecl m_FreeTracked(int);
-void __cdecl d3_CreateSceneCameras(void);
 
 
 /* ADDRESS: GOLDTL 0x00442e30 */

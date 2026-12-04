@@ -1,5 +1,5 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct
 {
 	int dlg;
@@ -15,7 +15,6 @@ typedef struct
 } MsgBox;
 // SIZE 0x60
 
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern int g_774a64;
 extern char s_6ab3e4[];
@@ -24,8 +23,6 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-void __cdecl d2_AddWindowFrame(int, int);
-void __cdecl d2_BringWindowToFront(int);
 int __cdecl io_AppendText(char*, ...);
 
 #if defined(REBREW_GOLD)

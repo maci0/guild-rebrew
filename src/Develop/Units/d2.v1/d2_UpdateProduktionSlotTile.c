@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_CurrentWindowId;
 extern unsigned int d2_SelectedEntityUiFlags;
 extern unsigned char gm_ActiveTownIndex;
@@ -29,12 +30,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
-
-
-
-
 /* g_1038144 is the page index table; g_1015f40 the window pool. */
 extern int d2_FormPageWindows[];
 extern char d2_Windows[];
@@ -46,7 +41,6 @@ int __cdecl d2_AddWindowField(int, int, int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DestroyElement(int);
 void __cdecl d2_CloseWindow(int);
 void __cdecl d2_SetLabelText(int, char*);
 #ifndef REBREW_GOLD

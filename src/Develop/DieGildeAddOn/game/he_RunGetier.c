@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char g_6a6510[];
 extern char g_7f4c00[];
 extern char gm_ActiveTownIndex[];
@@ -6,7 +7,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern double dbl_0_01;
 extern double g_6629c8;
 int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 int __cdecl gm_AddTime(unsigned int*, int, int, int);
 int __cdecl gm_CompareGameTime(int, int);

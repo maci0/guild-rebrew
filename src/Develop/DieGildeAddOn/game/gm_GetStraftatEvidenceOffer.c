@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE)
 #define EVIDENCE_KIND_FIELD 0x94b8dc
 #define EVIDENCE_ENTITY_FIELD 0x94b8d6
@@ -6,10 +7,8 @@
 #define EVIDENCE_KIND_FIELD 0x9a381c
 #define EVIDENCE_ENTITY_FIELD 0x9a3816
 #endif
-int __cdecl FindStraftatIndexById(int a);
 int __cdecl gm_GetLawEntry(int idx, void* dst);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl amt_GetEffectiveRoleLevel(unsigned short a0, int a1);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x004f7120 */

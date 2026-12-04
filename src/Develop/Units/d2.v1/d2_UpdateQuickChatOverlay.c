@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Handler {
 	void(__cdecl* fn)(void);
 	int arg;
@@ -8,15 +9,12 @@ extern Handler main_FrameHandlerStack[];
 extern int g_774650;
 extern volatile unsigned int gm_GameTicks;
 extern char g_6811b0[];
-extern int d2_QuickChatLastTick;
 #if !defined(REBREW_GOLD)
 int d2_QuickChatLastTick = 0xffffffff;
 #endif
 extern int g_6a2c20;
-extern char str_dollar_C[];
 extern char g_7e3a60[];
 
-void __cdecl d2_RunChatConsole(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_DestroyForm(int);

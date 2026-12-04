@@ -6,14 +6,12 @@ typedef struct Slots {
 } Slots;
 // SIZE 0xb8
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_664174;
 
 int* __cdecl gm_GetChainNodeAtIndex(int, int);
 char* __cdecl gm_SearchTable67(int);
 int __cdecl gm_CollectBuildingStock(char*, Slots*, int);
-short* __cdecl gm_ResolveParentEntity(short*);
 int __cdecl gm_CalcEntityInventoryStats(char*, Slots*);
 char* __cdecl gm_FindCityItemHolder(int);
 char* __cdecl gm_QueryEntities(int, int, int, ...);

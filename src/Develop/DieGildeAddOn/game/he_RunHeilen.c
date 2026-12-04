@@ -1,24 +1,14 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
-float __cdecl gm_GetEntityHealthRatio(char*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 char* __cdecl gm_SearchTable67(int);
 void __cdecl he_AssignActionSlot(char*, int, int, char*);

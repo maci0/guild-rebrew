@@ -1,11 +1,12 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_14ce86c;
 extern int g_6b89b0, g_6b89b8;
 /* Chooses a display mode through the device vtable, stores the accepted mode
    and the flag bytes, then lets d3_AllocShadowTextures build the surfaces. */
 
-void __cdecl d3s_AllocCache(int, int);
-void __cdecl d3_AllocShadowTextures(void);
-extern unsigned int g_14ce798, g_10405fc, g_104061c;
+extern unsigned int g_14ce798, g_10405fc;
 extern unsigned char g_1040600;
 extern void* g_6b5ddc;
 extern unsigned char g_6b89bc;

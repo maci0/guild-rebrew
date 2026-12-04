@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char g_68b0d8[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_68b1f8[];
 extern char g_68b214[];
 extern char* lpObjektePROT;

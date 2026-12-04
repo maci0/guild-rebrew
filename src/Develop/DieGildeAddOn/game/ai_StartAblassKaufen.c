@@ -1,10 +1,8 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern unsigned char gm_ActiveTownIndex;
 
-int __cdecl gm_SumStraftatSeverity(int);
-int __cdecl gm_CountStraftatenForEntity(int);
 unsigned short __cdecl gm_RandomMod(int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);

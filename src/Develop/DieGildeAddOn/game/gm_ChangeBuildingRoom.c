@@ -1,12 +1,7 @@
-
-
-
 extern char* d2_VisitedBuilding;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_camera.h"
-extern float d3_SavedCameraPos[3];
-extern float d3_CameraTargetRotation[3];
 extern char g_6a30d4[];
 
 short* __cdecl gm_QueryEntities(int, int, int, int);

@@ -1,4 +1,5 @@
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_CityDisplayNames[];
 extern char gm_GameTime[];
 extern char g_6a5e78[];
@@ -18,17 +19,12 @@ extern char g_6a5ce8[];
 extern char g_6a5ccc[];
 extern char g_67d908[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_InWorldHud;
 extern char g_7749e8;
 extern int tp_d2_ActiveHudSlot;
-extern unsigned char gm_ActiveTownIndex;
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int __cdecl gm_CompareGameTime(char*, char*);
 char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);

@@ -1,8 +1,6 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-int __cdecl d3_GetMeshMemorySize(char* a);
-int __cdecl d3_GetAnimMemorySize(char* a);
 
 
 /* Sums into *size the bytes the parts of o selected by flags occupy. */

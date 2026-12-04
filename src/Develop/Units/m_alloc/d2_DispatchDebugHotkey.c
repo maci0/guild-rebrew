@@ -1,12 +1,13 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern unsigned char io_LastKeyScancode;
 extern char str_empty[];
 extern char* d2_SelectedBuilding;
 extern char* d2_SelectedPerson;
 extern char gm_EntitySlotTable[];
-extern unsigned char gm_EntityBlockedField[];
 extern pos14_7f4c00 gm_GameTime;
 extern int g_774664;
 extern char* d2_VisitedBuilding;
@@ -21,14 +22,12 @@ void __cdecl ch_QueuePlayAnimation(char*, char*, int);
 char* __cdecl CreateAnimationEvent(char*, char*);
 int __cdecl ch_QueueStandUpAnimation(char*, char*);
 void __cdecl ch_SetBodyAttachment(char*, int, char*);
-void __cdecl m_FreeTracked(void*);
 int __cdecl gm_RandomMod(int);
 void __cdecl d3_DestroyObject(int);
 void __cdecl gm_SetMissionOverrideFlag(void);
 void __cdecl cm_SendCopyEntityData(void*);
 int __cdecl cm_RequestSysMessage(int, void*);
 void __cdecl cm_EnqueueStagedPacket(void*);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 
 void* __cdecl FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
 int __cdecl gm_SameEntityId(void);

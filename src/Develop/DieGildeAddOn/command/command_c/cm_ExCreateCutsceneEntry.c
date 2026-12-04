@@ -1,6 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-extern unsigned char gm_ClientModeFlags;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl ReportClientMessage(const char* message);
 
 /* Inferred distinct client handler name; native diagnostic text is retained. */

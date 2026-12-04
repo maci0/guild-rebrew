@@ -1,6 +1,6 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
-extern char g_f8aae0[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00478860 */

@@ -3,9 +3,8 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern char* g_entity_type_table;
 extern char d3_Universes[];
 extern float g_696540[];
@@ -14,10 +13,6 @@ extern char s_6a2e68[];
 extern char s_6a2e70[];
 extern char s_6a2e78[];
 
-extern void __cdecl he_AddActionActor(int, char*);
-extern void __cdecl he_RemoveActionActor(int, char*);
-extern void __cdecl gm_CountBuildingWorkers(char*);
-extern int __cdecl he_CountActionActors(char*);
 extern void __cdecl he_FreeAction(char*);
 extern int __cdecl cm_SendSetHE(char, char*);
 extern void __cdecl cm_BeginPacketFieldDelta(char*, int);

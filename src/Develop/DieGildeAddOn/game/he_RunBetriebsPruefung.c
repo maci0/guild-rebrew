@@ -15,17 +15,16 @@ typedef struct Rec {
 // SIZE 0x21c
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_GameTime;
-extern float flt_100_0;
 
 extern float g_665bf0;
-extern double g_6628f0;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl he_FreeAction(char* e);
 void __cdecl he_AssignActionSlot(char* e, int a, int id, char* rec);
-void __cdecl cm_SendCancelCharacterActions(int owner);
 void __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* tag);
 void __cdecl gm_AddTime(int* pos, int a, int b, int c);
 int __cdecl gm_GetEntityMood(char* e);

@@ -1,5 +1,4 @@
-
-
+#include "Develop/Unassigned/unassigned.h"
 typedef struct Snd Snd;
 
 // SIZE 0x20
@@ -13,7 +12,6 @@ struct Snd {
 	SndVtbl* vtbl;
 };
 
-char* __cdecl FindVideoById(int id);
 
 int __cdecl SetVideoVolume(int id, float vol)
 {

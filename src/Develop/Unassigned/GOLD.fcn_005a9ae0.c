@@ -1,4 +1,4 @@
-extern char io_MessageFormatBuf[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_RandomMod(int);
 void __cdecl io_FormatTextBuffer(void*, int, int);

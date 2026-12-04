@@ -1,7 +1,6 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern unsigned int g_6b5de8;
 
-
-void __cdecl d3_RemoveDisplayAdapter(int);
 
 /* ADDRESS: GOLDDE 0x00417fe0 */
 void __cdecl d3_ClearDisplayAdapterList(void)

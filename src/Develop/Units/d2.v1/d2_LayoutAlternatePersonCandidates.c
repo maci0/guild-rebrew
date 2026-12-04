@@ -1,4 +1,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef struct {
     char pad0[0x10];
@@ -7,8 +9,6 @@ typedef struct {
     char pad18[0x20];
 } Item;
 
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 int __cdecl d2_ClearAndScrollSubform(int, int, int);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
 void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);

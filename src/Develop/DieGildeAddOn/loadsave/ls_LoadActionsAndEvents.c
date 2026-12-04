@@ -1,10 +1,9 @@
-extern int he_LastEventSlot, g_7749d8, g_7dc424;
-void __cdecl he_FreeAllActions(void);
-int __cdecl ls_ReadVfsDataChecked(void *, int, int, void *);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+extern int g_7749d8, g_7dc424;
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_messagebox[11];
 extern char str_f3_alwin_t_d[13];
-extern int ls_SaveVersion;
 extern int he_ActionSlots;
 extern int he_EventDeals;
 

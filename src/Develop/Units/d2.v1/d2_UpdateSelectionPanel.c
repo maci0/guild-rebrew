@@ -1,6 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
 	char pad00[0x0c];
@@ -21,37 +23,24 @@ typedef struct D2_CONTROL_TL {
 extern char* d2_Controls;
 #endif
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-extern int g_6a25b8;
 extern int g_6a25bc;
-extern int d2_CurrentValueBar;
 extern int g_6a25c4[4];
 extern int g_6a25d4;
 extern int g_6a25d8;
 extern int g_6a25e8;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int main_LoopFlags;
-extern int g_7746f0;
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char* d2_SelectedBuilding;
 extern int* d2_SelectedItem;
-extern int d2_SelectedPerson;
 extern char* lpObjektePROT;
-extern char gm_TownTable[];
 extern Win_1015f40 d2_Windows[0x60];
 
 extern float flt_0_0;
 
-extern double dbl_0_01;
-extern double g_662c38;
 
-extern char str_dollar_C[];
 extern char g_6a2f24[];
 extern char g_6a2f30[];
 extern char g_6a2fec[];
 extern char g_6a2fe4[];
-extern char g_67d444[];
 
 int __cdecl gm_GetEntityMood(char* a);
 void __cdecl d2_SetForm(int h, int mode);
@@ -61,10 +50,6 @@ char* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
 int __cdecl gm_GetElapsedMinutes(void* a, void* b);
 void __cdecl gm_AddTime(void* p, int a, int b, int c);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
-int __cdecl d2_AddWindowImage(int x, int y, int z, int owner, int flag);
-void __cdecl d2_DestroyElement(int element);
-int __cdecl d2_GetEntityGearIcons(char* s, int* out);
-float __cdecl gm_GetEntityHealthRatio(char* e);
 int __cdecl d2_ClearWindowChildren(int win, int keep);
 void __cdecl d2_RunTradeRouteEditor(char* e);
 char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);

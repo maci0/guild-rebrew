@@ -1,6 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl gm_GetSeasonTreasury(char*, unsigned char);

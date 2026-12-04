@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Info {
 	int pad0[2];
 	unsigned char level;
@@ -6,7 +7,6 @@ typedef struct Info {
 } Info;
 // SIZE 0x18
 
-int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl amt_GetRoleTemplate(int job, Info* info);
 

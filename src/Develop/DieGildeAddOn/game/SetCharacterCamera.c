@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 extern char* evt_CurrentScript;
 
 void __cdecl evt_LogScriptError(char*, int, const char*);
-void __cdecl ch_SetCameraView(char*, int);
 
 
 /* SetCharacterCamera(): puts the camera into one of the character views. */

@@ -59,7 +59,6 @@ typedef struct D2_CONTROL_TL {
 #define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*)d2_Controls)[(n)].width)
 #define d2_Controls g_00f8f080
 #endif
-extern int d2_CurrentWindowId;
 /* Fill and draw the eight trade-goods rows of the market window: compact the
    non-empty entries from the supplier record, build one icon plus five price
    gauges per row, then draw the detail text for the selected entry. */

@@ -4,12 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma function(memcpy)
 
-extern char am_MethodIniPath[];
 extern char str_empty[];
 extern AM_METHOD am_Methods[];
-int __cdecl amt_GetDesireByName(char* name);
 /* ADDRESS: GOLDTL 0x00494ed0 */
 /* ADDRESS: GOLDDE 0x00483990 */
 int __cdecl am_RegisterMethod(AM_METHOD* d, char* ini)

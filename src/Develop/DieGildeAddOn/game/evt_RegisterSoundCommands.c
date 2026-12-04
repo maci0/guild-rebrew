@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_677188;
 extern int g_67718c;
 extern int g_677190;
@@ -15,7 +16,6 @@ int __cdecl PlaySample();
 int __cdecl StopSample();
 int __cdecl GetSampleBankHandle();
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 void __cdecl evt_RegisterVariable(const char*, void*, ...);
 
 

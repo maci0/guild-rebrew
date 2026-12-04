@@ -1,9 +1,8 @@
 /* Save counterpart of the graveyard loader (GOLDTL 0x4f3bb0,
  * loadsave_dump1.c); twin of GOLD 0x4f17f0. */
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
-extern int g_field_worker_count[4];
-extern int g_field_entry_count[4];
 
 // SIZE 0x24
 typedef struct {

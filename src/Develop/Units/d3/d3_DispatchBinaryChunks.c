@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_BinaryChunkDepth;
+#include "Develop/Units/vfs/vfs.h"
 
-int __cdecl vfs_ReadStreamToken(void* h);
 
 /* ADDRESS: GOLDTL 0x0044d7e0 */
 /* ADDRESS: GOLDDE 0x00443530 */

@@ -14,21 +14,12 @@ typedef struct Rec {
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* lpObjektePROT;
-extern unsigned char gm_ActiveTownIndex;
 
 float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
-float __cdecl gm_CalcGoodBaseValue(int id);
 
 /* ADDRESS: GOLD 0x00487030 */
 /* ADDRESS: GOLDTL 0x00486500 */

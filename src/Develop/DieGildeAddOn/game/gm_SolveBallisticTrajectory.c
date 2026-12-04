@@ -1,14 +1,11 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 extern float flt_0_0254;
 extern float flt_2_5;
 extern float flt_9_81;
 extern float flt_neg_2_5;
 extern float d3_UnitAxisVectors[3];
-extern float d3_BasisUpX;
 extern float d3_BasisUpY;
-extern float d3_BasisUpZ;
-void __cdecl d3_NormalizeVector(float *);
-float __cdecl d3_WrapYawDelta(int, int);
 
 /* ADDRESS: GOLDTL 0x005ea4d0 */
 /* ADDRESS: GOLDDE 0x005caff0 */

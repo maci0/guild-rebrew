@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <string.h>
 
@@ -9,9 +10,6 @@ void __cdecl CloseVfsStream(void*);
 void* __cdecl m_alloc(int, char*);
 void __cdecl m_FreeTracked(void*);
 void __cdecl d3_ComputeBoundsAndBox(char*);
-void __cdecl d3_CalculateMeshNormals(char*);
-int __cdecl d3_CalcMeshBinarySize(char*, char*);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 int __cdecl vfs_ReadData(char*, int, int, char*);
 unsigned int __cdecl vfs_fwrite(void*, int, int, char*);
 int __cdecl vfs_fseek(char*, int, int);

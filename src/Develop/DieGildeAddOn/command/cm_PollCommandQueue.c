@@ -1,13 +1,10 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char* g_14cbca4;
 extern int g_772e80;
 extern char g_1005780;
 
 void __cdecl nt_Recv(void);
-int __cdecl cm_EnqueueCommand(char*);
 
 /* ADDRESS: GOLDDE 0x004b2350 */
 int __cdecl cm_PollCommandQueue(void)

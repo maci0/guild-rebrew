@@ -1,16 +1,15 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern void *__cdecl gm_LookupEntityRecordById(int);
 extern void *__cdecl ch_SpawnEntityCharacter(void *, void *, int, int, int, unsigned long);
 extern void __cdecl cm_RequestChrMoveToUniverse(void *, int, int, unsigned long);
-extern void __cdecl d2_ClearStatusTextSlots(void);
 extern int __cdecl main_RunFrameLoop(unsigned long, int);
 extern void *__cdecl RegisterStatusText(unsigned long, long, int);
 extern void __cdecl d2_StartEntfuehrungDialog(long);
 extern void __cdecl d2_RunLoesegeldDialog(long);
 extern void __cdecl d2_AttemptThiefRescue(long);
 extern void __cdecl ch_DestroyCharacter(void *);
-extern int d3_CurrentContextIndex, sv_ClickedObjekt, d2_SelectedEntityUiFlags;
-extern char gm_EntityIdField[];
-extern unsigned short gm_LocalPlayerSlot;
+extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags;
 /* ADDRESS: GOLDTL 0x005af140 */
 void __cdecl d2_RunKerkerZelleMenu(void *a0, void *a1)
 {

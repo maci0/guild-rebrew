@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 
 // SIZE 0x75
@@ -18,12 +21,9 @@ struct anim_409ae0 {
 
 extern char ch_SceneDebugSwitch;
 
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 void __cdecl d3_RemoveObjectAnim(void*);
-void __cdecl ch_EnsureCharacterMeshes(char*);
-void __cdecl m_FreeTracked(void*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 

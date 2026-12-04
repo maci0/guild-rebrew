@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-extern unsigned char* lpGebaeudePROT;
 
 void* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
 int __cdecl gm_GetEntityMood(unsigned char* e);

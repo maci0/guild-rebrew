@@ -1,16 +1,13 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern int g_14aac24;
 extern char g_6aafe4[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl gm_CheckZunftPreismanipulation(char*);
-void __cdecl d2_RunZunftPreismanipulationDialog(int);
 
 /* ADDRESS: GOLD 0x5a1bb0 */
 /* ADDRESS: GOLDDE 0x0058f9e0 */

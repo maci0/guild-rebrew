@@ -1,7 +1,7 @@
-int __cdecl fcn_0042c2c0(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
 typedef void (__stdcall *F)(int, int);
 
-extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042c090 */
 int __cdecl fcn_0042c090(int a1, int a2)
 {

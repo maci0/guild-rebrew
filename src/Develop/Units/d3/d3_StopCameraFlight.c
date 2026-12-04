@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
-extern int d3_ActiveCameraAnimation;
-extern int d3_CameraAnimating;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* d3_StopCameraFlight: fcn_00433780(g_6b8014); zero [0x6310e8] and [0x6310e4]. */
 

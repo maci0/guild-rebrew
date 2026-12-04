@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 #include <string.h>
@@ -13,9 +13,7 @@ typedef struct
 // SIZE 0x7c
 
 extern unsigned int g_aed208;
-extern char cm_AttributePacketData[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-
 
 
 /* ADDRESS: GOLDDE 0x004b1f20 */

@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gm_IsLocalSimEntity(char*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0xc
 struct SIM_ENTITY_ENTRY {

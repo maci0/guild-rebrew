@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl cm_ResolveSpecialEntityId(int a, int b);
+#include "Develop/DieGildeAddOn/command/command.h"
 #define SLOT_DWORD(off) (*(int*)&((ENTITY_RECORD*)(gm_EntitySlotTable + (off)))->entity_id)
 #define SLOT_WORD(off) (*(unsigned short*)&((ENTITY_RECORD*)(gm_EntitySlotTable + (off)))->entity_index)
 

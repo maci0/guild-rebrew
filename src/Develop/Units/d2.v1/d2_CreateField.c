@@ -33,8 +33,6 @@ extern char s_67d46c[];
 
 #include "Develop/Units/Error/error_message.h"
 int __cdecl d2_FindResourceByName(char* name);
-void __cdecl d2_AddRefcount(int def);
-int __cdecl d2_AllocateElement(void);
 #if defined(REBREW_GOLD)
 extern short g_00fb9070;
 extern short g_00fb9072;

@@ -1,7 +1,5 @@
 #include "g_1552000.h"
-extern int nt_BroadcastSocket;
-extern struct sin_402220 nt_BroadcastAddr;
-
+#include "Develop/Units/net/net.h"
 
 
 extern int (__stdcall *g_662350)(int, int, int, int, int, int);

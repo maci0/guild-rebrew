@@ -24,7 +24,6 @@ int __cdecl d2_ShowTxt(int, int, char*, int);
 #endif
 int __cdecl gm_GetScaledEntitySkill(char*, int);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-float __cdecl gm_GetEntityHealthRatio(char*);
 int __cdecl io_FormatTextBuffer(char*, char*, ...);
 void __cdecl d2_SetLabelText(int, char*);
 int* __cdecl gm_GetEquippedCombatGear(char*);

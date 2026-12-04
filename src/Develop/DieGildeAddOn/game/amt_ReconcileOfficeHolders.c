@@ -1,16 +1,14 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl amt_CollectOfficeGroup7(int, int, Rec18_68da68*);
 void* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl amt_NotifyOfficeLost(void*, char*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 HE_ACTION* __cdecl he_StartHandlungSearch(int, ...);
-void __cdecl amt_calc_zuenfte(unsigned int);
-void __cdecl amt_FillOffice0x1c0x1dFromRichest(void);
-void __cdecl amt_FillOffice0x22FromRichest(void);
 
 /* Inferred name; Gold native office-holder validation and refill routine. */
 /* ADDRESS: GOLD 0x004e9260 */

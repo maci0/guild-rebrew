@@ -10,6 +10,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14abaac;
 int __cdecl he_HasNoActiveAction0x62(char* obj); OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -25,8 +26,6 @@ void __cdecl d2_SetForm(int dlg, int flag);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
 void __cdecl cm_SendCopyEntityData(int a1);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl sv_ClearObjectSelection(void);
 int __cdecl main_RunFrameLoop(int a, int b);
 void __cdecl d2_DestroyForm(int dlg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

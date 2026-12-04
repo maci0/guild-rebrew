@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Sprite {
 	int a7;
 	char pad4[0x44 - 4];
@@ -12,9 +13,6 @@ typedef struct Sprite {
 } Sprite;
 // SIZE 0x64
 
-extern char* d2_OverlaySprites[];
-extern volatile int tb_TimerTicks;
-extern char s_67d8b0[];
 
 void* __cdecl m_alloc(int size, const char* tag);
 void* __cdecl d3_LoadTextureWithDefaultTint(int name, int a2);

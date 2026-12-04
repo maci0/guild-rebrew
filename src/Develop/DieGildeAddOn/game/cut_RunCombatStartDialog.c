@@ -1,11 +1,10 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int cut_CombatResolved;
 extern unsigned short* g_772e98;
 extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cut_PlunderedAmount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_DialogCloseRequested;
 extern double dbl_0_75;
 extern double g_664108;
 
@@ -15,7 +14,6 @@ void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl cut_GetBuildingCombatType(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-float __cdecl gm_GetEntitySkill(char*, int);
 int __cdecl gm_GetScaledEntitySkill(char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl gm_QueryEntities(int, int, ...);
@@ -24,10 +22,6 @@ int __cdecl gm_FindRecordById(int);
 int __cdecl gm_CalcEntityInventoryStats(char*, int*);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_DrawPartyStoreItems(int, int, int);
-void __cdecl d2_DrawCombatParticipants(char*, int, int);
-int __cdecl d2_ShowMessageBox(char*, unsigned int);
-int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl gm_RandomMod(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);

@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern char* g_1007cd4;
 extern Card_1007ce0 g_1007ce0[24];
 
 int __cdecl gm_RandomMod(int);

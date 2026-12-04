@@ -13,11 +13,9 @@ typedef struct Obj {
 // SIZE 0x2bc
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern D2_FORM_RECORD d2_Forms[];
 
-void __cdecl d2_ResetFormBackground(int k);
-void __cdecl d2_CaptureFormPageTextures(int k, char* a, char* b);
-void __cdecl d2_RenderFormToTextures(int k);
 
 /* ADDRESS: GOLDTL 0x004712d0 */
 /* ADDRESS: GOLDDE 0x004647d0 */

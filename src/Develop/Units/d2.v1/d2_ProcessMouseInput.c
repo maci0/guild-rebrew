@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -12,9 +13,7 @@ typedef struct {
 	int used;
 } MouseRect;
 
-int __cdecl d2_HitTestGui(int x, int y);
 int __cdecl d2_UpdateSelectedControl(void);
-void __cdecl d2_UpdateMouseHoverAndScroll(void);
 SOUND_VOICE* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
 #define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
@@ -71,9 +70,7 @@ extern int g_100f1d0;
 extern int tp_d2_HoveredControl;
 extern int g_67d8d0;
 
-int __cdecl d2_HitTestGui(int x, int y);
 void __cdecl d2_UpdateSelectedControl(void);
-void __cdecl d2_UpdateMouseHoverAndScroll(void);
 void __cdecl sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
 void __cdecl d2_CreateGuiWindow(int object, int selected);
 void __cdecl d2_WindowScrollChangedNoop(int index);

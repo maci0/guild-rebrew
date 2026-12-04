@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_he_RunNone_invalid[];
-extern char gm_EntityNameField[];
 
 
 void __cdecl sprintf(void*, void*, int, void*);

@@ -4,6 +4,8 @@
  * this body (index * 0x58). The named fields are the offsets this body reads
  * or writes; bytes that no access reaches stay padding. */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct
 {
 	int x0;
@@ -18,11 +20,6 @@ typedef struct
 } Panel;
 
 extern char d2_ProductionPanels[];
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
-extern char* d2_Controls;
-extern char* lpObjektePROT;
-extern int d2_CurrentWindowId;
 extern char gm_GameTime[];
 
 int __cdecl d2_SetForm(int k, int i);
@@ -30,7 +27,6 @@ int __cdecl gm_CollectBuildingStock(char* o, void* out, int producers);
 int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
 int __cdecl d2_AddWindowImage(int x, int y, int a3, int win, int a5);
-void __cdecl d2_DestroyElement(int id);
 int __cdecl gm_GetElapsedMinutes(void* a, void* b);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int n, ...);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);

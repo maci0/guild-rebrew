@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl fcn_0043f300(void *p);
-void __cdecl d3_ResetFloorTileCache(void);
 /* ADDRESS: GOLD 0x0043f8a0 */
 void __cdecl d3_SetFloorTextureResolution(unsigned int n)
 {

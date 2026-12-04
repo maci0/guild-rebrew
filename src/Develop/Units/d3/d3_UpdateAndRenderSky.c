@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
 #pragma pack(push, 1)
@@ -49,10 +51,8 @@ struct D3_SKY_DEV {
 #pragma pack(pop)
 
 extern char* d3_Direct3DDevice8;
-extern int d3_SceneRenderLock;
 extern unsigned char d3_LightingEnabled;
 extern unsigned char g_6b7ff9;
-extern volatile int gm_GameTicks;
 int __cdecl d3_RebuildSkyDomeMesh(D3_SKY_DOME_STATE*);
 void __cdecl d3_RenderSkyLayer(D3_SKY_DOME_STATE*, D3_SKY_LAYER_NODE*);
 

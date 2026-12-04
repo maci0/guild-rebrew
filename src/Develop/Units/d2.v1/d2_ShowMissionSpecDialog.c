@@ -1,13 +1,9 @@
-
-
 extern char g_681130[];
 extern char g_68112c[];
 extern char g_681110[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-char* __cdecl gm_LookupMissionSpec(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);

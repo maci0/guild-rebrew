@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_772514[];
 
 
@@ -10,7 +11,6 @@ typedef struct {
 	char pad2[0x280];
 } Obj;
 
-extern char* d2_Controls;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetElementFont(int, int);

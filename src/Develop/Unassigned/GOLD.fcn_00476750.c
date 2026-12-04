@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl ReportClientMessage(char* a);
 extern void __cdecl fcn_004797c0(int, int, int, int, int);
-extern int d2_CurrentWindowId;
 extern int g_1015f40[96];
 /* ADDRESS: GOLD 0x00476750 */
 void __cdecl fcn_00476750(int a, int b, int c, int d)

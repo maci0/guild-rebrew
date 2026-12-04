@@ -1,8 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* evt_CurrentScript;
-extern int evt_ActiveContextId;
 int __cdecl sb_PrepareVoice(int a, int b);
 int __cdecl sb_StartVoice(int o, int a, int b);
 

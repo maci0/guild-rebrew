@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern char gm_EntitySlotTable[];
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);

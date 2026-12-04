@@ -1,12 +1,9 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 
 #if defined(REBREW_GOLD)

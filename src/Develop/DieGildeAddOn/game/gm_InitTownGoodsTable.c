@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/client_town.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* lpObjektePROT;
-extern int __cdecl gm_CalcTownSlotTargetStock(int a, int b);
-extern int __cdecl gm_CalcTownSlotProductionSupply(int a, int b);
 extern float __cdecl eval_ObjektPreis2Credits(int a, int b);
 
 #if defined(REBREW_GOLDDE)

@@ -1,5 +1,3 @@
-
-
 // SIZE 0x18
 typedef struct {
 	unsigned char valid;
@@ -10,29 +8,12 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern char am_Methods[];
 
-int __cdecl ai_IsMethodActive(int);
-void __cdecl ai_PushActiveMethod(int);
-void __cdecl ai_PopActiveMethod(void);
 
 /* ADDRESS: GOLDDE 0x00483ec0 */
 int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)

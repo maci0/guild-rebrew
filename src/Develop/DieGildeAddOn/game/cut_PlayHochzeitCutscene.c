@@ -1,15 +1,14 @@
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int cut_EventLoopFlags, d2_SuppressOverlay;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_empty[];
-extern char str_dollar_C[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_IncrementMissionActionCount(char*, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 char* __cdecl gm_SelectEntityHeadSet(int);
 int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char*, int);
-void __cdecl cut_StartSceneCutscene(char*);
 void __cdecl msx_StartMusicIfAllowed(char*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
@@ -21,7 +20,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d3snd_PlaySoundEffectIfAllowed(int, int, char*, int);
 int __cdecl sb_CheckVoicePlaying(int);
 int __cdecl cut_WaitForScriptOrInput(int, void*, int*);
-int __cdecl cut_ReleaseSceneContexts(int*);
 
 /* ADDRESS: GOLDTL 0x004e2090 */
 /* ADDRESS: GOLDDE 0x004ceaa0 */
@@ -34,9 +32,6 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 	int value;
 	int otherName;
 	int scene[4];
-
-
-
 
 
 	entity1 = gm_LookupEntityRecordById(*(int*) (event + 0x34));
@@ -65,8 +60,6 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 		swapEntity = entity2; entity2 = entity1; entity1 = swapEntity;
 		sprintf(text, "%s %s %i", (char*) (otherName + 4), (char*) (value + 4), 1);
 	}
-
-
 
 
 	scene[2] = sb_LoadLocalizedSampleBankIfAllowed("ADDON\\HOCHZEIT_NEU.sbf", 0);

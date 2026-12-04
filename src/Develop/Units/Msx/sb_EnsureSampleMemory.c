@@ -1,10 +1,7 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_6b7d70;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-char* __cdecl sb_FindOldestUnusedSample(void);
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDDE 0x0041f790 */
 int __cdecl sb_EnsureSampleMemory(int need)

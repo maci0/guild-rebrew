@@ -4,11 +4,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_770b80[];
-extern int gm_CurrentYear;
 extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
 extern int __cdecl gm_CalcPersonWealth(int);
 extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -24,7 +22,6 @@ extern unsigned short __cdecl gm_RandomMod(int);
 extern void __cdecl gm_AddTime(void*, int, int, int);
 extern unsigned char g_6a375c;
 extern char g_7f4ca2[1];
-
 
 
 /* ADDRESS: GOLD 0x004f4970 */

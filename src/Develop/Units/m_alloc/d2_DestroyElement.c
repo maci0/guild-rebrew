@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern char* d2_Controls;
 extern void** d2_ZOrderStack;
@@ -8,7 +9,6 @@ extern int g_772528;
 extern UI_FIELD* tp_d2_SelectedControl;
 extern UI_FIELD g_102d140[];
 
-void __cdecl m_FreeTracked(void* p);
 void __cdecl d2_ReleaseSurface(void* surf);
 void __cdecl d2_ClearAnimationSlot(int h);
 int __cdecl d2_DestroyWindow(int win);

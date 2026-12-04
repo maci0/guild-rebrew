@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_67e330[];
 
 ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char* entity);

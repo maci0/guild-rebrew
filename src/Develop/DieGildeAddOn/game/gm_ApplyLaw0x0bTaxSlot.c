@@ -1,7 +1,4 @@
-
-
-
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern float flt_0_0;
 extern int gm_QueuedCommandCount;

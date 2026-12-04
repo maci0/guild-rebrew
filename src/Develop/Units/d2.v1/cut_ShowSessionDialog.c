@@ -2,10 +2,9 @@
  * the cutscene dialog and runs its message loop until the user leaves it. */
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_cutscenes_sitzungen[20];
 extern char str_ia_1N3_A[12];
@@ -21,7 +20,6 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, char*);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_UpdateProgressBar(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 

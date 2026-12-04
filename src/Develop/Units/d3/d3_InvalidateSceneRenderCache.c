@@ -1,5 +1,4 @@
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
 char __cdecl fcn_0043b670(char*, void*);

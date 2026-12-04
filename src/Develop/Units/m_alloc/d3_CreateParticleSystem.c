@@ -1,12 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int d3_TextureBank;
-extern char* g_1040958;
-extern int d3_ActiveScene;
-extern volatile int gm_GameTicks;
-extern char g_1040640[];
 int __cdecl d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
 void __cdecl d3_LoadTextureSurfaceTl(int h);
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl d3_InitSceneObject(char* o);
 
 /* ADDRESS: GOLDTL 0x004524e0 */
 /* ADDRESS: GOLDDE 0x00447d90 */

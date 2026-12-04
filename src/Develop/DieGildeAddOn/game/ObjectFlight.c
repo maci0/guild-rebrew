@@ -1,10 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6b5cbc[];
 extern char g_676958[];
-extern int d3_CameraAnimating;
 int __cdecl evt_LogScriptError(void*, int, char*);
 int __cdecl d3_FindSceneObject(int, int, int, int);
 void __cdecl d3_CreateFlightAnimation(int, int, int, int*);
-int __cdecl ObjectFlight(int*, int*, int*, int*, int*, int*, int*);
 
 #if defined(REBREW_GOLD)
 char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);

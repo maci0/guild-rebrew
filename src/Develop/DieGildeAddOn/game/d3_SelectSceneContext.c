@@ -28,7 +28,6 @@ extern int g_67a380;
 extern float d3_SceneLightingVec;
 extern float g_6b86c8;
 extern float g_6b86cc;
-extern char* d3_ActiveCamera;
 
 typedef struct {
 	char pad0[0x80];

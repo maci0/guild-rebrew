@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char gm_GameTicks[];
 extern float g_662a18;
 #include <stdlib.h>
@@ -23,8 +24,6 @@ typedef struct D3_FLICKER_OBJ {
 	D3_FLICKER_ANIM* anim;
 } D3_FLICKER_OBJ;
 extern char* d3_SceneLightListHead;
-extern int d3_LightSortCount;
-extern int d3_MaxLightListCount;
 
 void __cdecl d3_UpdateLightFlicker(char* p);
 

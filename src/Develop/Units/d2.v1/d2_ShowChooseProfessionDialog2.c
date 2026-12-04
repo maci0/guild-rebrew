@@ -35,9 +35,6 @@ typedef struct Req {
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
-
-
-
 // SIZE 0x3cc
 
 typedef struct Slot {
@@ -58,12 +55,8 @@ typedef struct Font {
 
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char* d2_FileObjTable;
-extern int d2_CurrentWindowId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_14a5adc[15];
-extern int main_LoopFlags;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 extern int g_14ce8d8;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

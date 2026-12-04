@@ -1,16 +1,13 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char* lpObjektePROT;
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* __cdecl gm_FindRecordById(unsigned int);
 BUILDING_RECORD* __cdecl gm_SearchTable67(unsigned int);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-short* __cdecl gm_ResolveEntityOwnerBuilding(short*);
 int __cdecl gm_GetSeasonTreasury(char*, char);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 

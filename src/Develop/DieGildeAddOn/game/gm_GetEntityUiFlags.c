@@ -6,9 +6,7 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gm_MapBuildingCatToGuildSlot(unsigned char typ);
-int __cdecl gm_CheckStatLevel(int a0, int typ);
 int __cdecl gm_GetBuildingUiFlags(void* geb, void* a1, void* a2);
-int __cdecl gm_MapEntityStatRange(int typ);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00506380 */

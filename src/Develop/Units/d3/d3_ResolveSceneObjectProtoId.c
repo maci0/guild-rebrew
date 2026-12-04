@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
 
-extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
 int __cdecl _strcmpi(const char* a, const char* b);

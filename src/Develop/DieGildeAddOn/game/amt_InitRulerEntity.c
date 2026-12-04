@@ -1,14 +1,7 @@
-
-
 #include <string.h>
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
 
 
 // SIZE 0x1d0
@@ -48,22 +41,15 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl amt_SetType26OfficeHolder(int);
-void __cdecl amt_SetOfficeType0x27Handle(int);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddObjekt(int a, int b, int c);
 char* __cdecl gm_LookupHistoricalEntry(int, int*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl gm_PickRandomType26HeadPortrait(void);
-int __cdecl gm_PickRandomHeadPortrait(void);
-void __cdecl gm_AdvanceRulerHistoricalEntry(void);
-void __cdecl gm_AdvanceHistoricalEntry(void);
 
 /* ADDRESS: GOLDDE 0x0049c010 */
 /* ADDRESS: GOLD 0x004adbb0 */

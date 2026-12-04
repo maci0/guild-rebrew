@@ -1,12 +1,11 @@
 #include "Develop/DieGildeAddOn/game/g_67fbb0.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern int g_67fba8;
 extern int g_67fbac;
 extern Entry2c* g_67fbb0;
 extern Entry2c* g_67fbb4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-void __cdecl m_FreeTracked(void*);
 
 
 /* ADDRESS: GOLD 0x004acde0 */

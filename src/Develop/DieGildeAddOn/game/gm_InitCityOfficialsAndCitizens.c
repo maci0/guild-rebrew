@@ -1,13 +1,6 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x8
@@ -17,7 +10,6 @@ typedef struct {
 } Figure;
 
 
-extern unsigned char gm_ActiveTownIndex;
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -29,10 +21,7 @@ int __cdecl gm_ConvertUnitsToAmount(int, char);
 
 void __cdecl cm_AppendPacketFieldValue(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_BeginCommandSync(void);
 int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, char, int, int);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_PollCommandQueue(void);
 void __cdecl ls_ID2Ptr(void);
 Figure* __cdecl cm_GetCommandResult(int);

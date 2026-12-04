@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_100f888;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char d3_Universes[];
@@ -14,19 +16,14 @@ extern float g_6ab3e0;
 extern volatile int gm_GameTicks;
 extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern unsigned char gm_ActiveTownIndex;
 extern int g_778d20;
 extern int g_778d24;
-extern char gm_EntitySlotTable[];
 
 int __cdecl d2_UpdateWindowDrag(char*);
-int __cdecl d2_ScrollMapViewport(char*);
 void __cdecl d2_RunPersonDialog(char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 int __cdecl d2_CreateElement(int, int, int);
 void __cdecl d2_PositionControl(int, int, int);
-void __cdecl d2_DestroyElement(int);
-void __cdecl d2_ScrollWindow(int, int, int);
 char* __cdecl fcn_0050d490(char*);
 
 #if defined(REBREW_GOLD)

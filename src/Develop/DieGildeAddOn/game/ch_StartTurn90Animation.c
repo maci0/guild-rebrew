@@ -3,6 +3,7 @@
  * (485 bytes); the option block and the 2 x 0x58 frame pair are the same aggregates
  * StartObjectTransformAnimation hands to d3_CreateObjectAnimation. */
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	unsigned char unbekannt_000;
 	unsigned char bit_1_0 : 1;
@@ -30,7 +31,6 @@ typedef struct {
 	float v[4];
 } VEC4_4092d0;
 
-extern double g_6628f0;
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);

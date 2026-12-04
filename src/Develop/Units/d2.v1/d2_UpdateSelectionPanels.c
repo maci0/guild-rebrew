@@ -3,6 +3,7 @@ typedef unsigned char u8;
 #include "../../DieGildeAddOn/game/game_data.h"
 typedef struct SelectProto { unsigned char kind; unsigned char rest[0x24c]; } SelectProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 extern char gm_InWorldHud;
 extern char* lpObjektePROT;
@@ -23,22 +24,11 @@ void* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl d2_SetElementEnabled(int, int);
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
-int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl d2_OpenTargetPicker(char*, int, int, void*);
-int __cdecl d2_RunTradeInventoryPanel(int, int);
-void __cdecl d2_ResetUiInputAndBounds(void);
 void __cdecl d2_RunTechTreeDialog(char*, int);
 void __cdecl d2_RunGebaeudeOptionenDialog(char*);
 void __cdecl d2_ShowGebaeudeOptions(char*);
-int __cdecl d2_NoopTargetPickerCallback(void);
-void __cdecl d2_UpdateSelectionPanel(void);
-void __cdecl d2_DestroySelectionPanel(void);
-void __cdecl d2_OpenTransporterInfoPanel(unsigned short*);
-void __cdecl d2_OpenPersonInfoPanel(char*);
-void __cdecl d2_OpenBuildingInfoPanel(void);
-void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short*);
-void __cdecl d2_ShowBuildingInfoPanel(unsigned char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518130: addresses read from its body (D18) */

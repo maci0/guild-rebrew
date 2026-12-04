@@ -1,6 +1,4 @@
-
-
-void __cdecl d3_ReleaseTexture(int);
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl d3_LoadOrReuseTexture(int, int, int, int);
 void __cdecl d3_LoadTextureSurfaceTl(int);
 

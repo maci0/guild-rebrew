@@ -1,6 +1,6 @@
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int icon;
 	int label;
@@ -37,9 +37,7 @@ typedef struct {
 } Name;
 // SIZE 0x8
 
-extern char* d2_Controls;
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 extern char str_empty[];
 extern int d2_ObjektNameTable[];
 extern char g_6aac70[];
@@ -52,11 +50,9 @@ int __cdecl d2_AddWindowField(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl d2_GetControlValue(int);
-int __cdecl gm_AmountToTradeUnits(int a, int b);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_DestroyElement(int);
 void __cdecl d2_AddDisplayCounter(int key, int amt);
 void __cdecl d2_LayoutEntityList(int);
 

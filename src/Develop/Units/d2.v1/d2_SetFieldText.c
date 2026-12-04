@@ -21,8 +21,8 @@ typedef struct
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern UI_FIELD g_102d140[];
-extern char* d2_Controls;
 
 int __cdecl d2_MeasureTextWidth(char* s, int font);
 #include "Develop/Units/d2.v1/d2_gui.h"

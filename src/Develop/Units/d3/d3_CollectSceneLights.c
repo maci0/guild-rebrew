@@ -1,5 +1,3 @@
-
-
 // SIZE 0xc
 typedef struct D3_LIGHT_SLOT {
 	int a;
@@ -9,8 +7,7 @@ typedef struct D3_LIGHT_SLOT {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-extern void* d3_ActiveLights;
-extern int g_6b8700;
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* g_1041d00;
 extern char* g_6b86e0;
 extern char* d3_DirectionalLightList;
@@ -19,7 +16,6 @@ extern char* g_6b86ec;
 extern int g_6b86f0;
 extern int g_6b86f4;
 extern int g_6b86f8;
-extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
 

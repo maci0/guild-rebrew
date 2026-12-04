@@ -1,7 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-extern float d3_GammaBrightness[3];
-extern float d3_GammaContrast[3];
-extern float d3_GammaExponent[3];
 
 
 /* ADDRESS: GOLDTL 0x0041b820 */

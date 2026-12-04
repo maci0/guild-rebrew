@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char pad00[0x38];
@@ -8,7 +9,6 @@ typedef struct
 int __cdecl d2_GetResourceData(int a);
 void __cdecl d2_DrawSpriteFromSet(int a1, int a2, int a3, int a4, int a5);
 
-extern int d2_CurrentWindowId;
 extern int d2_Windows[96];
 /* ADDRESS: GOLDTL 0x00472fa0 */
 void __cdecl d2_DrawResourceOnWindow(int x, int y, int resourceId)

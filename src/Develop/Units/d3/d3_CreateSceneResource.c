@@ -1,5 +1,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_d3d.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 
 typedef union ResourceStyle {
     unsigned int value;
@@ -34,9 +36,6 @@ SCENE_RESOURCE* __cdecl d3_CreateSceneResource(const char* name, unsigned char f
 
 #include <math.h>
 #include <string.h>
-void __cdecl d3d_SetViewportProjection(float, float, float, float, float, float);
-void __cdecl d3d_BeginScene(unsigned char, int, unsigned char);
-void __cdecl d3d_SetBlendAndAlphaState(char, char, unsigned int);
 typedef int (__stdcall* D3_QUAD_TEXTURE_METHOD)(void*, int, void*);
 typedef int (__stdcall* D3_QUAD_DRAW_METHOD)(void*, int, unsigned int, void*, int, unsigned int);
 typedef struct D3_TEXTURE_QUAD_VERTEX {

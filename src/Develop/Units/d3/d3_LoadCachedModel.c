@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern char s_67ade8[];
@@ -10,7 +11,6 @@ void __cdecl d3_LoadTextureSet(char* name, int* a, int* b, int* c);
 char* __cdecl d3_LoadAGF(char* buf, char* name, int a, int b, int c);
 void __cdecl m_FreeTracked(int p);
 void __cdecl d3_ComputeNodeBoundsBox(void);
-float __cdecl d3_GetModelRadius(int, char*);
 
 /* ADDRESS: GOLDTL 0x0044c0e0 */
 /* ADDRESS: GOLDDE 0x00442580 */

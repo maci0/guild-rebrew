@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #pragma pack(push, 1)
 typedef struct Bld {
@@ -13,12 +14,9 @@ typedef struct Bld {
 #pragma pack(pop)
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 
 void __cdecl he_FreeAction(char*);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl he_SpawnSensenmann(char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00558d10 */

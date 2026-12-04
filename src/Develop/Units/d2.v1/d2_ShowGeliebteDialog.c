@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* SIZE 0x21c */
 typedef struct {
@@ -12,14 +14,10 @@ typedef struct {
 } D2_RESIDENCE_ENTITY;
 
 extern D2_RESIDENCE_ENTITY gm_EntitySlotTable[];
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
@@ -39,7 +37,6 @@ void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_RunGeliebteDetailDialog(D2_RESIDENCE_ENTITY *, char *, char *);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* Residence ("Wohnsitz") dialog: lists the player's lovers' residences as
  * buttons and runs the dialog loop until it closes. */

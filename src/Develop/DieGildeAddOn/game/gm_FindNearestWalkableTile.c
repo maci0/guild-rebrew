@@ -1,8 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 
-extern int d3_ActiveScene;
-
-int __cdecl gm_IsMapTileWalkable(int x, int y);
 
 /* ADDRESS: GOLD 0x004ce040 */
 /* ADDRESS: GOLDTL 0x004cec00 */

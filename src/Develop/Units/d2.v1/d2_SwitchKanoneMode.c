@@ -2,9 +2,9 @@
    and stores the new current slot. */
 
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_UpdateKanoneDialog(char*, char*, char*);
-void __cdecl d3_NormalizeVector(float*);
 void __cdecl d3_SetNodePosition(char*, int*);
 char __cdecl d3_SetObjectVisible(char*, char);
 

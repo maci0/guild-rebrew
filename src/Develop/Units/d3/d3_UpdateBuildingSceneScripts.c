@@ -11,10 +11,8 @@ extern volatile int gm_GameTicks;
 extern char* lpObjektePROT;
 #endif
 typedef struct JobProto { unsigned char kind; unsigned char rest[0x24c]; } JobProto;
-extern char gm_EntityIdField[];
 extern unsigned int g_6a2520;
 
-extern int d3_ActiveScene;
 extern float g_696540[];
 extern float g_696550[];
 extern int vfs_RootDir;
@@ -23,7 +21,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern s_7e2ac0 g_7e2ac0[48];
 
 int __cdecl gm_GetSeason(int*);
-int __cdecl he_FindActionMetaName(char*, int, char*);
 int __cdecl cm_GetCommandStatus(unsigned int);
 int __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);

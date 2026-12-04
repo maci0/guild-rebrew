@@ -1,5 +1,4 @@
-extern char gm_MissionJobs[];
-extern char gm_MissionJobs[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* gm_ClearMissionJobs: zero 0x1200 bytes at g_10069a0; return 1. */

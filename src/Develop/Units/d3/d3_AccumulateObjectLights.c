@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 typedef struct D3_LIGHT_ACCUM_QUERY {
 	char* ref;
 	unsigned int count;
@@ -5,8 +6,6 @@ typedef struct D3_LIGHT_ACCUM_QUERY {
 	unsigned char flag;
 } D3_LIGHT_ACCUM_QUERY;
 
-void __cdecl d3_NormalizeVector(float* v);
-void __cdecl d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
 void __cdecl d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 
 /* ADDRESS: GOLD 0x004522a0 */

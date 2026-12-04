@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char g_6b8018;
-extern int d3_SceneRenderLock;
 
 
 void __cdecl d3_RenderFrame(int, int, int);

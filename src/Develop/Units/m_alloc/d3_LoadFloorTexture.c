@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -20,7 +21,6 @@ typedef struct
 // SIZE 0x8024
 
 int __cdecl d3_ResolveTexturePath(char* name);
-void __cdecl d3_ReleaseTexture(int anim);
 int __cdecl d3_LoadOrReuseTexture(char* name, fcn_0043f7e0_Tint tint, int a, int b);
 void __cdecl d3_LoadTextureSurfaceTl(int anim);
 

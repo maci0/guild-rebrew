@@ -1,6 +1,5 @@
-extern int SonnenstrahlenAktiv;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_633444;
-extern int d3_ActiveScene;
 
 int __cdecl d3_GetSceneContextIndex(char*);
 char __cdecl d3_SelectSceneContext(int, char);

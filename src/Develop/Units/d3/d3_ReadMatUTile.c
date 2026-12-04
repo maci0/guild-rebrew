@@ -1,4 +1,4 @@
-int __cdecl vfs_ReadDword(void*, void*);
+#include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDTL 0x0044dc00 */
 /* ADDRESS: GOLDDE 0x00443940 */

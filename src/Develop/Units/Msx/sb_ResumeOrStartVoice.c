@@ -1,9 +1,7 @@
-extern int sb_WaveDriver;
-
+#include "Develop/Units/Msx/msx.h"
 
 
 void __cdecl sb_StartVoice(int*, int, int);
-int __cdecl msx_ResumeSample(int);
 
 /* ADDRESS: GOLDDE 0x00420300 */
 void __cdecl sb_ResumeOrStartVoice(int* voice)

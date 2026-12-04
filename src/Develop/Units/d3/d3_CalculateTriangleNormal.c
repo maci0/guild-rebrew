@@ -1,7 +1,4 @@
-
-
-
-void __cdecl d3_NormalizeVector(float*);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x00447620 */
 void __cdecl d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n)

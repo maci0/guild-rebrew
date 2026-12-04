@@ -8,7 +8,6 @@ int __cdecl ai_StartKreditNehmen(int a, char* e, int b, char* out1, char* out2);
 int __cdecl _ftol(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char unknown00[0x247]; unsigned char level; unsigned char unknown248[5]; } BUILDING_ROW;
 typedef struct Rec6 {
 	int v[6];

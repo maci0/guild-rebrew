@@ -7,16 +7,12 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern char gm_EntitySlotTable[];
 extern int gm_TargetPersonTypeMask; extern int g_66601c;
-extern char str_dollar_C[];
-extern int d2_CurrentWindowId;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
 int __cdecl d2_OpenTargetPicker(char*, int, int, void*);
 int __cdecl d2_LoadForm(int, int, char*);

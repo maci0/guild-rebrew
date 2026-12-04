@@ -20,7 +20,6 @@ extern int g_67d394;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ScreenHeight;
 extern int g_1040494;
-extern short io_ActiveCursorY;
 extern int g_102d028;
 extern int g_102d02c;
 extern int d2_DefaultFontId;

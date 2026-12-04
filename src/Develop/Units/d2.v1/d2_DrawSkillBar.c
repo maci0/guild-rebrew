@@ -1,10 +1,10 @@
-
 // Draws a two-colour bar: the current value (gm_GetScaledEntitySkill) against the
 // stored one at p[idx + 0x80], one segment image per 21 units and a half
 // segment for an odd count. Values within 1% draw as one plain bar. When
 // cur > max the odd stored-value segment reuses image `bar`, not `bar + 1`;
 // the binary does this (its tail is cross-jumped with the other arm).
 
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <math.h>
 
 typedef struct BarImg {
@@ -14,7 +14,6 @@ typedef struct BarImg {
 } BarImg;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"

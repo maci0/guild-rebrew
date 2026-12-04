@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern char* evt_ScriptSlots;
 extern void * evt_ScriptErrorLog;
 extern void * g_14cb8e0;
 extern int g_14cb8e4;

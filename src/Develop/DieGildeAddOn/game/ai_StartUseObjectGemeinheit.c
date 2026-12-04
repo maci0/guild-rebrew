@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Msg {
@@ -31,7 +32,6 @@ typedef struct F8 {
 // SIZE 0x8
 
 extern char* ai_FeudTargetEntity;
-extern char gm_EntityIdField[];
 
 int __cdecl gm_RandomMod(int n);
 void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);

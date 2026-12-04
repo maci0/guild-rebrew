@@ -2,10 +2,10 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 
 extern int gv_00675318;
-extern int ch_AttachFrameValue;
-void __cdecl vfs_ToSlashes(char* name);
 int __cdecl d3_GetContextIndex(int object);
 
 #if defined(REBREW_GOLD)

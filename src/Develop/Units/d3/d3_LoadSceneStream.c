@@ -1,15 +1,14 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern void* vfs_RootDir;
 extern unsigned char g_6339e4;
-extern int d3_SceneRenderLock;
 extern char* d3_ActiveScene;
 extern char g_1041d80[];
 extern char* g_6338c4;
 extern char* d3_CurrentFloor;
 extern char* g_fc52f0;
-extern char d3_SceneRootSentinel[];
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 int __cdecl CloseVfsStream(void*);
 int __cdecl vfs_ReadByte(void*, void*);
@@ -20,18 +19,13 @@ void __cdecl ReportClientMessage(const char*);
 void __cdecl d3_SetFogParameters(float, float, int);
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d3_SetActiveCamera(char*);
 void __cdecl d3_DisposeObject(char*);
 char* __cdecl fcn_0044abb0(void*, char*, unsigned int, unsigned char);
-int __cdecl d3_GetScenePresetCount(unsigned int);
 char* __cdecl d3_int_io_LoadFloor(void*, int);
-void __cdecl d3e_ReadSceneEvents(void*);
 char* __cdecl d3_GetNextSceneNode(char*);
 char* __cdecl d3_DuplicateObject(char*);
-void __cdecl d3_RegisterSceneObject(char*);
 void __cdecl d3sm_Build(char*, int);
 char* __cdecl d3sm_Create(int, int, int);
-void __cdecl d3sm_Destroy(char*);
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never
  * touches the fourth float; only x/y/z reach the scene tables. */

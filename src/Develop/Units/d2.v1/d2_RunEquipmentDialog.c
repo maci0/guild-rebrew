@@ -2,6 +2,8 @@
 #include "Develop/Units/d2.v1/d2_training_rows.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern Slot_778da0 g_778da0[16];
 extern Slot_778da0 g_7796e0[16];
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -51,9 +53,6 @@ int* __cdecl gm_GetEquippedCombatGear(int);
 int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 int __cdecl d2_CreateGuiWindow(int, int, int, ...);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl d2_ClearSelectedControl(void);
 int __cdecl ch_UpdateHeldObjectAttachment(int);
@@ -61,9 +60,6 @@ int __cdecl d2_UpdateTrainingRows(int, int);
 int __cdecl d2_SetLabelText(int, char*);
 int __cdecl d2_DestroyForm(int);
 int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl CountDisplayCounters(void);
-void __cdecl ResetDisplayCounters(void);
 int __cdecl __itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c72f0 */
@@ -102,8 +98,6 @@ void __cdecl d2_RunEquipmentDialog(int objectArg)
 		return;
 	}
 	v18 = (main_LoopFlags & 0x10000) != 0 ? 0x7d6c6 : 0x677c7;
-
-
 
 
 	p = gm_QueryEntities(*(int*) (v7 + 0x5d), 2, 0, 0x2a, 6);

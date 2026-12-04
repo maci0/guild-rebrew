@@ -10,12 +10,9 @@ extern char g_14ce724[];
 
 extern void (*g_panic_callback)(void);
 extern void* g_crash_callback;
-extern unsigned int g_log_mode_flags;
 extern char g_crash_dump_all_frames; /* 0x117660e0 - byte access in this TU */
 extern int g_owner_window;
 extern char g_log_message_buffer[];
-extern char g_log_buffer[256];
-extern int g_log_file_handle;
 
 __declspec(noreturn) void __cdecl exit(int);
 

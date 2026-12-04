@@ -1,4 +1,4 @@
-extern char io_MessageFormatBuf[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6ab540[];
 
 

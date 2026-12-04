@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char g_6a6278[];
 extern char g_675908[];
 /*
@@ -32,12 +33,10 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void __cdecl he_FreeAction(char*);
 int __cdecl cm_RequestAssignWorker(char*, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
 int __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(char*, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"

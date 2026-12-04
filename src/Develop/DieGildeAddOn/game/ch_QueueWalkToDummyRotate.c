@@ -1,10 +1,8 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_UnitAxisVectors[3];
 char* __cdecl d3sm_GetObjectSuperMap(char* p);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 void __cdecl d3_TransformDirection(char* src, float* v, float* out);
-float __cdecl d3_SignedPlanarAngle(float* a, float* b);
 char __cdecl d3sm_3D2SuperMap(char* g, float* v, int* a, int* b, int* c);
 int __cdecl d3_GetContextIndex(char* p);
 char* __cdecl ch_CreateAction(char* e, int kind, ...);

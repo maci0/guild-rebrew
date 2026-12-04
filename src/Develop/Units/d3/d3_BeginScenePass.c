@@ -3,21 +3,8 @@ typedef long (__stdcall* D3_SCENE_METHOD_FN)(D3D_DEVICE_VIEW*);
 typedef long (__stdcall* D3_TEXTURE_SET_FN)(D3D_DEVICE_VIEW*, int, int);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
-extern VECTOR3 d3_SceneAmbientColor;
 extern float g_1052bd8;
 extern int g_1052bdc;
 extern char g_1052c40;

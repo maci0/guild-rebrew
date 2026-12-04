@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-extern char gm_EntitySlotTable[];
-
 void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004fab80 */

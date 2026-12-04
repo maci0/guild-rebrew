@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -28,8 +27,6 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_InitPlayerBar(char*, int);
 int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowModalMessageBox(int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

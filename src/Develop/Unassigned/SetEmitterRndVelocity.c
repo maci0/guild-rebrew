@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6b7e98[];
 extern char g_676b38[];
 extern float flt_0_01;
-extern float g_662910;
 int __cdecl m_is_tracked(void*);
 void __cdecl evt_LogScriptError(void*, int, char*);
 

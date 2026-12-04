@@ -1,19 +1,14 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 extern char g_68d00c[];
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl cut_FadeToBlack(void);
 void __cdecl sb_StopVoice(int, int);
 void __cdecl sb_ReleaseSampleBank(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl evt_StopScriptIfActive(int);
 int __cdecl evt_StartGfxScript(char*, char*);
 void __cdecl cut_WaitForScript(int);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 
 /* ADDRESS: GOLDDE 0x004cea00 */
 int __cdecl cut_ReleaseSceneContexts(int* scene)

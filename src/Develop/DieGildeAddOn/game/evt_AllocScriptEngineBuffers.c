@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
-extern void* evt_CommandEntryTable;
-extern void* evt_ConsoleBuffer;
 extern char str_evt_commandLine[16];
 extern char str_evt_command_entry[18];
 extern char str_evt_console[12];
@@ -9,11 +9,7 @@ extern char str_evt_script[11];
 extern char str_space_lit[2];
 extern char g_14cb3b0[];
 extern char g_14cb3c0[];
-extern void *__cdecl m_alloc(unsigned int size, const char *tag);
-extern int evt_GlobalVariableCount;
-extern void * evt_GlobalVariables;
 extern void * evt_ScriptErrorLog;
-extern char * evt_ScriptSlots;
 extern char str_and[3];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x424340: addresses read from its body (D18) */

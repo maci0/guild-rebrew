@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 
 /* SIZE 0x7c */
 typedef struct {
@@ -41,13 +44,9 @@ extern char g_631090[];
 extern char* g_6f240c;
 extern char str_empty[];
 
-char* __cdecl StripPathAndExt(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
 void __cdecl d2_UpdateFormPageTextures(int, char*, char*);
-void __cdecl d2_SetFormVisible(int, int);
 void __cdecl d3_AttachObjectAnim(Model*, char*, int);
 void __cdecl d2_SetFormTextures(int, char*, char*);
-void __cdecl d2_SetGroupVisibility(int, int);
 void __cdecl d3_ApplyObjectAnimation(Model*, char*, int);
 void __cdecl d2_HandleBookPageButton(Book*);
 void* __cdecl sb_PlayVoice(char*, const char*, int, int, int, int, int);

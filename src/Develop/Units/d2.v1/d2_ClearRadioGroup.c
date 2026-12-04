@@ -1,6 +1,4 @@
-extern char d2_RadioGroups[];
-extern char d2_RadioGroups[];
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 #include <string.h>

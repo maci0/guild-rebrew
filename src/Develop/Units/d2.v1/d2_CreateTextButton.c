@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct
 {
@@ -30,7 +31,6 @@ extern char* d2_Controls;
 extern char* d2_FileObjTable;
 extern int d2_ScreenHeight;
 extern int g_1040494;
-extern int d2_DefaultFont;
 
 int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_AllocateElement(void);

@@ -1,12 +1,11 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int d2_ActiveRouteListHead;
 extern int g_772900;
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6ab3dc;
-extern int tp_d2_SelectedControl;
-extern int d2_DialogButtonAction;
 extern char* g_772904;
 #include <string.h>
 
@@ -25,7 +24,6 @@ void __cdecl d2_SelectRadioGroup(int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl cm_AppendCommandSyncField(int, int, int, char *);
-void __cdecl cm_SendSetAttribute(void);
 void __cdecl cm_SendSetObjektRoute(int, void *);
 void __cdecl cm_SendClearObjektResources(int);
 int __cdecl gm_SearchTable67(int);

@@ -1,14 +1,13 @@
 #include "../../DieGildeAddOn/game/client_game_tables.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/sound/sound.h"
 extern int g_677508;
 extern int g_773ddc;
 extern int d3_CurrentFloor;
 extern int g_6b5c80;
-extern int d2_MouseRightBoundary;
-extern int d2_MouseBottomBoundary;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ClientModeFlags;
-extern int d2_MouseTopBoundary;
 extern unsigned char d3snd_AmbientEnabled;
 extern char gm_InWorldHud;
 extern int g_774950;
@@ -22,18 +21,12 @@ extern int g_774658;
 extern int g_14ce8d4;
 extern int g_14ce8e4;
 extern int sv_HoveredBuilding;
-extern int d3_ActiveCameraAnimation;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern int g_6a25dc;
 extern int d2_SelectedBuilding;
 extern int g_14ce8dc;
 extern int g_14ce8cc;
 extern unsigned short d2_CursorStateId;
-extern int d2_SuppressOverlay;
 extern int g_6772c4;
-extern int d2_MouseX;
-extern int d2_MouseY;
 extern int gm_MarketEntity;
 extern int d2_InsideBuildingActive;
 extern int d2_EnteredBuildingEntity;
@@ -42,11 +35,9 @@ extern int d2_EnteredBuildingObjekt;
 int __cdecl gm_GetSeason(char*);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d3_BuildFloorGeometry(int* a0);
-void __cdecl d2_ChooseWappen(void);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_SnapCameraToEntity(int a0);
-void __cdecl snd_PlayMarketAmbient(void);
 void __cdecl gm_AdvanceGameClock(void);
 void __cdecl tb_SetCallbackPaused(int a1, int a2);
 int __cdecl main_RunFrameLoop(int a1, int a2);
@@ -57,15 +48,11 @@ int __cdecl evt_RequestScriptExit(int a1);
 void __cdecl gm_UpdateBuildingSmokeEffect(int a0);
 void __cdecl d3_HandleCameraLevelKey(void);
 void __cdecl d3_FocusCameraOnEntity(int a0);
-void __cdecl d2_ShowBuildingMenu(void);
 int __cdecl gm_GetEntityUiFlags(int a, int b, int c, int d);
 int __cdecl gm_CheckEntityType(void* a0);
-int __cdecl d2_DispatchTutorialEvent(int a, int b, int c, int d);
 void __cdecl d2_EnterGebaeudeInterior(int a0);
 int __cdecl gm_IsWarehouse(void* a0);
 void __cdecl gm_RunGebaeudeVisit(int a, int b);
-void __cdecl d2_HandleMarketSquareObjects(int a0);
-void __cdecl snd_StopMarketAmbient(void);
 void __cdecl d2_SetMouseTooltip(char* a);
 void __cdecl d2_ShowStatusBanner(char* a);
 void __cdecl sv_ResetSelectionState(void);

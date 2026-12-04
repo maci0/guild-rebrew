@@ -38,20 +38,6 @@ typedef int (__stdcall* D3D_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, int);
 typedef int (__stdcall* D3D_DRAW_FN)(D3D_DEVICE_VIEW*, int, int, int);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct Tex Tex;
 
 typedef struct {
@@ -76,7 +62,6 @@ extern int tp_d2_QuadVertexBuffer;
 
 
 int __cdecl d2_BuildQuadVertices(int, int, int, int, Quad*);
-void __cdecl d2_BindQuadVertexBuffer(void);
 void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0047c7b0 */

@@ -1,6 +1,3 @@
-
-
-
 extern unsigned char gm_ClientModeFlags;
 extern int g_6b5c94;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -9,7 +6,6 @@ extern float g_675308;
 extern int g_7766b0;
 extern int g_7766ac;
 
-void __cdecl io_SetMouseSensitivity(int);
 
 /* ADDRESS: GOLDDE 0x005c3a70 */
 void __cdecl gm_ApplyGameSettings(void)

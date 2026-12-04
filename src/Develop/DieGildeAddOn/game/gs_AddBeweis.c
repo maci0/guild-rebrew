@@ -1,18 +1,13 @@
-
-
-
 #include "Develop/Unassigned/evidence_link.h"
-
-
 
 
 // SIZE 0x8
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern char g_6903a8[];
 
-int __cdecl gs_AllocEvidenceSlot(int b, int a);
 int __cdecl sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLDDE 0x004e1810 */

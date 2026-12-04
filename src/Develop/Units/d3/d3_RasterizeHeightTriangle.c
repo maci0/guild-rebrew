@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int g_1043030[];
 extern int g_1043040[];
 extern int g_10425f0[];
@@ -8,14 +9,6 @@ extern int g_1040624;
 
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 
-
-
-
-
-
-extern void __cdecl d3_SetupLeftEdgeStep(int i, int j);
-extern void __cdecl d3_SetupRightEdgeStep(int i, int j);
-extern void __cdecl d3_RasterizeTriangleSpans(int count, int size, unsigned char flags, int arg3, int y);
 
 /* ADDRESS: GOLDTL 0x00456080 */
 /* ADDRESS: GOLDDE 0x0044b840 */

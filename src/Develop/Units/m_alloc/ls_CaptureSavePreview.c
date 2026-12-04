@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 // SIZE 0x5c
@@ -29,10 +28,7 @@ typedef struct {
 	void* surf;
 } Tex;
 
-extern int d2_ScreenHeight;
-extern int g_1040494;
 extern int g_14ce86c;
-extern int d2_ScreenSurface;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 Tex* __cdecl d2_CreateSurface(TexDesc*, int);

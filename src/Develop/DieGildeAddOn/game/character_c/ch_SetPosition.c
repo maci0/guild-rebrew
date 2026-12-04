@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -24,29 +26,23 @@ void __cdecl ch_EnsureCharacterMeshes(char*);
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 
-extern void* ch_CharacterSlots[];
 #include <math.h>
 
 char* __cdecl d3sm_GetObjectSuperMap(char*);
 #include "Develop/Units/d3/client_scene_transform.h"
-float __cdecl d3_ComputeYawToTarget(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void __cdecl d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 extern float flt_0_0;
 #include "../../../Units/d3/d3_animation.h"
 
-extern int ch_LowPolyMode;
 #include "../../../Units/d3/d3_camera.h"
-extern int g_67530c;
-extern int g_675310;
 extern char d3_Universes[];
 
 char __cdecl d3_SetObjectVisible(char*, char);
 
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl vfs_ToSlashes(char*);
 int __cdecl d3_RemoveObjectAnim(char*);
 
 
@@ -54,7 +50,6 @@ extern char str_empty[];
 D3_OBJECT* __cdecl d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
 void __cdecl ch_PreloadCharacterMotions(char*, int, ...);
-void __cdecl d3_PreloadLowPolyAnims(char*, int, ...);
 
 #include <stdarg.h>
 #include "../ch_queue.h"
@@ -68,8 +63,6 @@ void __cdecl d3_PreloadLowPolyAnims(char*, int, ...);
 #endif
 
 #undef ch_UNIVERSE_STRIDE
-void __cdecl ch_Updatelowpoly(char* obj);
-void __cdecl ch_UpdateAttachedModelPosition(char* obj, unsigned char force);
 /* ADDRESS: GOLDDE 0x00402360 */
 void __cdecl ch_SetPosition(char* obj, float* pos, int flag)
 {

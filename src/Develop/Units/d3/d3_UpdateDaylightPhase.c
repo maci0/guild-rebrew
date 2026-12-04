@@ -1,5 +1,3 @@
-
-
 #pragma pack(2)
 // SIZE 0xe
 typedef struct {
@@ -48,7 +46,6 @@ extern int g_7e4380;
 extern int g_7e2a60;
 extern int g_6a2bd8;
 extern char g_7746fc;
-extern int d3_ActiveScene;
 extern int g_774728;
 extern float g_6a2bec;
 
@@ -56,7 +53,6 @@ double __cdecl fabs(double);
 int __cdecl abs(int);
 #pragma intrinsic(fabs, abs)
 
-char __cdecl d3_ToggleSceneObjFlag(char* e, int flag);
 void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char (__cdecl* fn)(char*, int), int arg);
 void __cdecl d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
 

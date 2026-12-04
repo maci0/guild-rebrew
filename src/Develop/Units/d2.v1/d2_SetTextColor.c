@@ -1,4 +1,4 @@
-void __cdecl d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b);
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLD 0x0046f170 */
 /* ADDRESS: GOLDTL 0x0046bd00 */

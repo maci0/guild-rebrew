@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/vfs/vfs.h"
 
 #ifdef REBREW_GOLD
 #define VA_40EFF0 0x40e0e0
@@ -8,7 +9,6 @@
 #define VA_40EFF0 0x40eff0
 #endif
 
-char* __cdecl StripPathAndExt(char* path);
 void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
 
 /* ADDRESS: GOLD 0x0040e0e0 */

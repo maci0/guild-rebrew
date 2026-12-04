@@ -1,6 +1,5 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
-extern GuiEnt* g_00f8f080;
 int __cdecl d2_CalcTextWidth(const char*, int);
 
 /* ADDRESS: GOLD 0x00469fd0 */

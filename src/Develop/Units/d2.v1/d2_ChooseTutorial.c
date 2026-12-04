@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6a2f5c[];
 extern char g_681140[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased, d2_DialogButtonAction, d2_CurrentElementId;
 extern char io_LastKeyScancode;
 extern int g_6a81dc[5];
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 /* SIZE 0xc */
 typedef struct {
 	float x;
@@ -36,9 +37,6 @@ extern int g_774774;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern int g_6b5c80;
-extern int d2_MouseTopBoundary;
-extern int d2_MouseRightBoundary;
-extern int d2_MouseBottomBoundary;
 extern int g_6772c4;
 extern int g_774754;
 extern int g_773e38;
@@ -81,7 +79,6 @@ extern float g_665e00;
 extern float g_665e04;
 extern float g_665e10;
 extern char* d3_ActiveScene;
-extern char gm_EntitySlotTable[];
 extern unsigned short gm_LocalPlayerSlot;
 extern float g_773e14;
 extern float g_773e18;

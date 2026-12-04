@@ -1,4 +1,5 @@
 // SIZE 0x20
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int p0;
 	int x4;
@@ -16,7 +17,6 @@ typedef struct {
 } Img;
 
 Img* __cdecl shp_GrabBit24(int, int, int, int, int, int, int);
-char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int a3, int a4, int a5, unsigned char a8, int a7);
 Img* __cdecl d2_GrabBit8(int, int, int, int, int, int, int);
 Img* __cdecl shp_GrabBit24NoRS(int, int, int, int, int, int, int);
 Img* __cdecl shp_GrabBit16(int, int, int, int, int, int, int);

@@ -4,11 +4,7 @@
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #pragma pack(push, 1)
@@ -30,10 +26,7 @@ typedef struct {
 
 
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern unsigned char gm_ActiveTownIndex;
-
 
 
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);

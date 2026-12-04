@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef int (__cdecl* fcn_0043b7b0_f)(char*, int, char*);
 
 extern int g_67a590;
@@ -11,7 +10,6 @@ int __cdecl fcn_004011f0(void* stream, void* dst);
 #endif
 char* __cdecl vfs_ReadCString(void* stream, char* text);
 int __cdecl d3_FindSceneEventId(char*);
-char __cdecl d3_SetObjectEvent(char*, int, int, char*);
 
 /* ADDRESS: GOLD 0x0043e970 */
 /* ADDRESS: GOLDDE 0x00434560 */

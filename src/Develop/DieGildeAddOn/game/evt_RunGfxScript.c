@@ -7,7 +7,6 @@ extern int evt_ActiveContextId;
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl evt_InvokeExternalCommand(char*);
 
 
 /* Runs a script until it blocks, with the script pushed as the current one

@@ -1,9 +1,5 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
 
 
 // SIZE 0x8
@@ -15,9 +11,9 @@ typedef struct F8 {
 } F8;
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern __int64 gm_TargetPersonTypeMask;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

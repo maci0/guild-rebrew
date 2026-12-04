@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char str_empty[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -15,7 +16,6 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 void __cdecl gm_AddTime(SIM_CLOCK* clock, int arg2, int arg3, int arg4);
 void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
 int __cdecl io_FormatTextBuffer(char* dst, int id, ...);

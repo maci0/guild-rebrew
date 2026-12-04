@@ -8,6 +8,9 @@ typedef struct {
 #pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int left;
 	int top;
@@ -36,32 +39,23 @@ extern int g_774714;
 extern char* tp_d2_GroundplanSurface;
 extern char* d2_GroundplanMaskSurface;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_EntityBlockedField[];
 extern int g_14ce8d8;
-extern int d2_ScreenSurface;
-extern int d2_ResourceOffset;
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern int g_7ea380[15];
 extern char str_empty[];
 
 extern char* d2_ObjektNameTable[];
 
-void __cdecl d2_DestroyElement(int id);
-void __cdecl d2_LoadBuildingGroundplan(void);
 int __cdecl d2_FindResourceByName(const char* name);
-void* __cdecl d2_GetResourceData(int idx);
 int __cdecl d2_DrawSpriteFromSet(int x, int y, int a3, D2_SPRITE_SET* s,
 	int idx);
 void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex,
 	Rect47bf* src);
 int __cdecl d2_LockSurface(void* s);
 void __cdecl d2_ReadSurfacePixel(int x, int y, void* s, unsigned char* dst);
-int __cdecl d2_CompareRgb(char* a1, char* a2);
 int __cdecl d2_UnlockSurface(void* o);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_DispatchTutorialEvent(int a, int b, int c, int d);
 int __cdecl gm_GetEntityUiFlags(int a, int b, void* c, int d);
 void __cdecl gm_ChangeBuildingRoom(int n, int v);
 void __cdecl d2_SetMouseTooltip(char* a);

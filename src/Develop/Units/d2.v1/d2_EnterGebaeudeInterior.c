@@ -1,3 +1,6 @@
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef void (__cdecl* Cb5a80d0a)(int a0, int a1, int a2, int a3);
 typedef void (__cdecl* Cb5a80d0b)(int a0, int a1, int a2, int a3);
 
@@ -5,36 +8,26 @@ int __cdecl gm_CanEnterGebaeude(unsigned char* a0);
 void __cdecl sv_ResetSelectionState(void);
 void __cdecl sv_ClearObjectSelection(void);
 int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* a0);
-void __cdecl sb_LoadBuildingVoiceBanks(unsigned char* b);
 int __cdecl main_RunFrameLoop(int a0, int a1);
 void __cdecl init_LoadGebaeudeScene(int a0);
 int __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
 int __cdecl d3_SelectSceneContext(int a0, int a1);
 void __cdecl d3_InitUniverse(int a0);
-void __cdecl d3_UpdateBuildingView(unsigned char* a0, int a1);
 void __cdecl d3_SetupInteriorScene(int a0, unsigned char* a1);
 int __cdecl gm_GetBuildingTypeCategory(int a0);
 void __cdecl d3_SetNodePosition(char* p, int* v);
 void __cdecl d3_SetObjectRotation(int a0, int a1);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
 void __cdecl d2_RunDefaultBuildingInterior(int a0);
 void* __cdecl evt_FindScriptById(int a1);
 void __cdecl evt_RequestScriptExit(void* p);
 void __cdecl evt_WaitForScriptExit(int a0);
-void __cdecl d3snd_FreeObjectSoundBanks(void);
 void __cdecl d3_CleanupBuildingScene(int a0);
-char __cdecl d3_DeinitUniverse(int a0);
-void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d2_RunSchmiedeInteriorHud(int a0);
 void __cdecl d2_RunHolzfaellerInteriorHud(int a0);
 void __cdecl d3_HideSubtreeEntries(int a0);
 void __cdecl d2_RunSteinbruchInteriorHud(int a0);
 void __cdecl d2_RunRaeuberInteriorHud(int a0);
-void __cdecl d2_RunKontorTradeHud(int a0);
-void __cdecl d2_RunFriedhofActions(int a0);
-void __cdecl d2_RunZigeunerInteriorHud(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_774658, d3_CameraHorizontalIndex, d3_CameraVerticalStep, d2_SuppressOverlay, g_67530c, g_675310;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58cdd0: addresses read from its body (D18) */
 #define ADDR_6752A8 0x654f1c
 #define ADDR_1043378 0x661ce0

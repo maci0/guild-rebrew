@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern const float flt_0_0;
 #include <math.h>
 
@@ -5,7 +6,6 @@ extern const float flt_0_0;
 #define GOLDTL_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 int __cdecl rand(void);
-void __cdecl d3_NormalizeVector(float* v);
 
 typedef struct EMITTER_PARTICLE {
 	float f00;
@@ -116,7 +116,6 @@ extern float d3_TwoPi;
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void __cdecl d3_NormalizeVector(float* v);
 
 #pragma data_seg(".text")
 

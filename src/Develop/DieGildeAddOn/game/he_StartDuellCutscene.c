@@ -1,11 +1,11 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36];
 extern pos14_7f4c00 gm_GameTime;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_AddTime(char* sel, int a, int b, int c);
 int __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int c);
 double __cdecl gm_RandomFloat01(void);
 int __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
 int __cdecl cm_SendSetHE(int a, char* e);
@@ -13,7 +13,6 @@ int __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 int __cdecl he_PostEntityMessage(int a, int b, char* s, int c, int d, int e);
 int __cdecl srv_GetEntityOfficeSlot(char* e, void* a, void* b);
 int __cdecl gm_RandomMod(int code);
-float __cdecl gm_GetEntitySkill(char* e, int a);
 int __cdecl amt_AdjustOfficeHoldersFavor(char* e, int a, int b);
 int __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 int __cdecl gm_AdvanceGameTime(char* p, int id, int a, int b, int c);
@@ -37,7 +36,6 @@ void __cdecl he_StartDuellCutscene(char* action)
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 
-
 	gm_AddTime(action + 0x52, 0x18, 0, 0);
 	flags = *(unsigned char*) (action + 0x78);
 	*(short*) (action + 0x56) = 6;
@@ -51,7 +49,6 @@ void __cdecl he_StartDuellCutscene(char* action)
 		if ((challenger->f_1c8.s32 & 0x400) != 0
 		    || (target->f_1c8.s32 & 0x400) != 0) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-
 
 
 			gm_AddTime(action + 0x52, 0, 2, 0);
@@ -79,7 +76,6 @@ void __cdecl he_StartDuellCutscene(char* action)
 		cm_RequestChangeBits(target->entity_id.s32,
 		    0x1c8, 4, 0x400, 0);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-
 
 
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
@@ -130,7 +126,6 @@ void __cdecl he_StartDuellCutscene(char* action)
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 
-
 	gm_AddTime(action + 0x52, 0, 2, 0);
 	*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
 	return;
@@ -149,7 +144,6 @@ big:
 	    target->entity_index.u16, 6, 0, 0);
 	cm_SendCopyEntityData(blk);
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-
 
 
 	gm_AddTime(action + 0x52, 0x18, 0, 0);

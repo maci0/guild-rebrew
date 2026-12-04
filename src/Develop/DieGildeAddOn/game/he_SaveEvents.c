@@ -5,33 +5,9 @@ unsigned int __cdecl vfs_fwrite(void* data, int size, int count, void* stream);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/he_ap_event.h"
 #pragma pack()
 
-
-extern HE_AP_EVENT he_ApEvents[256];
 
 /* ADDRESS: GOLDTL 0x00520d90 */
 /* ADDRESS: GOLDDE 0x0050a060 */

@@ -2,6 +2,7 @@
  * scene objects there. */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern __int64 gm_TargetPersonTypeMask;
 extern int g_66601c;
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -12,7 +13,6 @@ unsigned int __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 int __cdecl gm_LookupSpecialObjectRecord(int, char*);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDTL 0x005dd5a0 */
 /* ADDRESS: GOLDDE 0x005beb40 */

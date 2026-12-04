@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
-extern unsigned char shp_KeyColorBlue[3];
-extern unsigned int shp_KeyColorRedMask;
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_shp_t_GrabBit24NoRS_ShapeHeader[32];
 extern char str_shp_t_ShapeHeader[18];
 
@@ -13,10 +13,6 @@ extern RGB_COLOR g_100f1a0;
 #define SHP_PITCH(p) (p)
 #endif
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void*);
-int __cdecl d2_CompareRgb(char*, char*);
-void __cdecl d2_WritePixelRgb(char*, char, char, char);
 
 /* Crop one 24-bit bitmap block: scan the cells against the hole colour for the
    used bounds, repaint both row markers, copy the bounding rows into the block

@@ -1,5 +1,4 @@
-extern int main_LoopFlags;
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 char* __cdecl evt_FindScriptById(int);

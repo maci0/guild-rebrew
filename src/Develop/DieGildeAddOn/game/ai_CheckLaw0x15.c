@@ -1,8 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gm_GetLawEntry(int idx, void* dst);
 
 /* ADDRESS: GOLDDE 0x00480880 */

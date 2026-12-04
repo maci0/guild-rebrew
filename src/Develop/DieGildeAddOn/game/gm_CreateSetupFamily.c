@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 // SIZE 0x8c
@@ -46,7 +43,6 @@ typedef struct {
 
 extern char g_7e23e0[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 extern signed char gm_SelectedMissionIndex;
 
 #ifdef REBREW_GOLD

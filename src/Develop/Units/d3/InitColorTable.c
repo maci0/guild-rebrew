@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #ifdef REBREW_GOLD
 #define VA_FF000040 0x40
 #define VA_FFE08080 0xe08080
@@ -10,7 +11,6 @@
 #define VA_FFFFFFFF 0xffffffff
 #endif
 
-extern int d3_SceneLightingColors[];
 
 /* ADDRESS: GOLD 0x0045dad0 */
 /* ADDRESS: GOLDTL 0x00459b80 */

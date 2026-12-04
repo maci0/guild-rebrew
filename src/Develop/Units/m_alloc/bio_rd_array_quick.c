@@ -1,9 +1,9 @@
 /* Gold and GoldTL bodies differ; each edition compiles its own. */
+#include "Develop/Units/m_alloc/m_alloc.h"
 #if defined(REBREW_GOLD)
 int __cdecl vfs_ReadDword(void* stream, void* dst);
 int __cdecl vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
-void* __cdecl m_alloc(unsigned int size, const char* tag);
 int __cdecl vfs_ReadData(void* buf, int size, int count, void* stream);
 
 /* ADDRESS: GOLD 0x00401380 */
@@ -31,7 +31,6 @@ int __cdecl bio_rd_array_quick(void* f, int count, void** out)
 int __cdecl fcn_004011f0(void* f, void* x);
 int __cdecl vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
-void* __cdecl m_alloc(unsigned int size, const char* tag);
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* f);
 
 /* ADDRESS: GOLDTL 0x00401500 */

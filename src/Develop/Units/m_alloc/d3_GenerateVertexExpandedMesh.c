@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <math.h>
 extern char str_d3io_GenerateVertexExpandedMesh_PointRef[42];
 extern char str_d3io_StockObjectIndices[24];
@@ -29,8 +30,6 @@ typedef struct {
 	int* vrepeat;
 } MeshObj;
 
-void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */

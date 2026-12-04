@@ -26,9 +26,8 @@ typedef struct
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Slot170_7731b8 gm_CannonTowers[8];
-extern unsigned char* lpGebaeudePROT;
-
 
 
 void __cdecl gm_PruneInvalidEntitySlots(void)

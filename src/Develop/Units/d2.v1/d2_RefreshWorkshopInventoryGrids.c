@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_CurrentWindowId;
 extern char d2_Windows[];
 extern int d2_FormPageWindows[1];
 
@@ -7,8 +6,6 @@ int __cdecl d2_SetForm(int win, int layer);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 int __cdecl d2_PositionControl(int x, int y, int slot);
 int __cdecl d2_GetControlValue(int element);
-void __cdecl d2_SetDisplayCounter(int id, int value);
-void __cdecl ResetDisplayCounters(void);
 void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
                           unsigned int a5);
 

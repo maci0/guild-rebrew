@@ -6,13 +6,12 @@
 #define gm_SetupEntityQuery gm_SetupEntityQuery
 #endif
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
 extern int gm_AllEntitiesControllable;
-extern char gm_EntityIdField[];
-extern unsigned short gm_LocalPlayerSlot;
 char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_SendCancelCharacterActions(int id);
 void __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* label);
 int __cdecl he_AssignActionSlot(int a, int b, int c, int d);
 int __cdecl gm_AddTime(char* sel, int a, int b, int c);
@@ -24,14 +23,11 @@ int __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 int __cdecl fcn_00545e80(int a, int b, char* s, int c, int d, int e, int f,
     int g, int h);
 int __cdecl cm_EnqueueStagedPacket(void* p);
-void __cdecl cm_SendRemoveLinkedObject(int a, int b, int c);
-int __cdecl cm_GetCommandStatus(int h);
 int* __cdecl cm_GetCommandResult(int h);
 char* __cdecl cut_FindCutsceneById(int h);
 char* __cdecl gm_SetupEntityQuery(char* p);
 void __cdecl he_FreeAction(char* e);
 int __cdecl cut_GetBuildingCombatType(char* e);
-int __cdecl gm_TransferAndSellAssets(char* a, char* b, char* c, char* d);
 int __cdecl memset(void* dst, int c, unsigned int n);
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
@@ -95,7 +91,6 @@ void __cdecl he_RunAngriff(char* ent)
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
-
 			gm_AddTime(ent + 0x52, 0, 10, 0);
 			*(int*) (ent + 0x70) = 1;
 			return;
@@ -113,18 +108,12 @@ void __cdecl he_RunAngriff(char* ent)
 					*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
-
-
-
-
-
 					gm_AddTime(ent + 0x52, 0, 10, 0);
 					return;
 				}
 			}
 		}
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
-
 
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);
@@ -211,11 +200,9 @@ void __cdecl he_RunAngriff(char* ent)
 				*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
 
 
-
 				gm_AddTime((char*) msg + 0x18, 0, 0x1e, 0);
 				*(int*) (ent + 0xb4) = cm_EnqueueStagedPacket(msg);
 				*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
-
 
 
 				gm_AddTime(ent + 0x52, 0, 0, 1);
@@ -242,7 +229,6 @@ void __cdecl he_RunAngriff(char* ent)
 			    + *(unsigned short*) (ent + 8) * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
-
 
 
 			gm_AddTime(ent + 0x52, 0, 0, 1);
@@ -286,7 +272,6 @@ tail:
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
-
 		gm_AddTime(ent + 0x52, 0, 1, 0);
 		*(int*) (ent + 0x70) = 4;
 		return;
@@ -295,12 +280,10 @@ tail:
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
-
 			gm_AddTime(ent + 0x52, 0, 5, 0);
 			return;
 		}
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
-
 
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);

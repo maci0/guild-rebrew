@@ -3,17 +3,6 @@ typedef long (__stdcall* D3_TERRAIN_SET_TRANSFORM_FN)(D3D_DEVICE_VIEW*, int, flo
 typedef long (__stdcall* D3_TERRAIN_SET_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, int);
 
 
-
-
-
-
-
-
-
-
-
-
-
 typedef struct MObj MObj;
 // SIZE 0x20
 typedef struct MObjVtbl {
@@ -52,11 +41,11 @@ typedef struct D3_FLOOR_TERRAIN {
 } D3_FLOOR_TERRAIN;
 
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 float* __stdcall fcn_005ec410(float*, float, float, float);
 float* __stdcall fcn_005eb970(float*, float*, float*);
-void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 /* ADDRESS: GOLDTL 0x00441400 */
 /* ADDRESS: GOLDDE 0x00439dc0 */

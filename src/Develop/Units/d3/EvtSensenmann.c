@@ -1,6 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
 // Plague event ("Sensenmann") state step: plays the plague track, then walks
 // the event state at +0x70 (0 = pick the next target building, 2 = act on
@@ -34,17 +36,12 @@ struct pos14 {
 #pragma pack(pop)
 
 extern struct pos14 gm_GameTime;
-extern int he_SensenmannMusicActive;
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 
-int __cdecl he_SpawnSensenmann(char* e);
 void __cdecl he_FreeAction(char* e);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 void __cdecl msx_StartMusicIfAllowed(char* name);
 void __cdecl gm_AddTime(char* t, int a, int b, int c);
 int __cdecl he_AimSensenmann(char* e);
-void __cdecl he_BroadcastReaperEvent(void);
 int __cdecl he_StepSensenmannMove(char* e);
 unsigned int __cdecl he_PlaceSensenmannCamera(char* e);
 

@@ -1,8 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int main_LoopFlags;
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
@@ -15,10 +12,7 @@ extern char g_68bd14[];
 extern char g_68bcec[];
 
 unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d3_UpdateWeatherAndSkyBlend(void);
-void __cdecl d3_UpdateDaylightPhase(char*);
 char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0150 */
 void __cdecl cut_RunGfxCutscene(void)

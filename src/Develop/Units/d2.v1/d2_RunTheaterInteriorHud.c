@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14b5aec;
@@ -8,11 +6,9 @@ extern int g_14b5bfc;
 extern char g_6ad4ec[];
 extern char g_6ad4d8[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_ShowBlutracheDialog(char*);
-int __cdecl d2_RunCardGameDialog(void);
 
 /* ADDRESS: GOLDDE 0x005c7c10 */
 void __cdecl d2_RunTheaterInteriorHud(int a)

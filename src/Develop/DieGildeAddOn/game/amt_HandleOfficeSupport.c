@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 typedef struct
@@ -16,7 +14,6 @@ typedef struct
 extern __int64 gm_TargetPersonTypeMask;
 extern int g_14ac6a0;
 extern int g_14acb40;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

@@ -1,9 +1,8 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern Card_1007ce0 g_1007ce0[24];
 
-int __cdecl gm_FindCardPair(int* a, int* b, int c);
-int __cdecl gm_FindCardRankGroup(int* a, int b, int c, int* out);
 
 /* Collects the distinct cards named by a[0..3] into b[2..3] when their ranks
  * match the card selected by b[0]; b[0..1] keep their caller values. */

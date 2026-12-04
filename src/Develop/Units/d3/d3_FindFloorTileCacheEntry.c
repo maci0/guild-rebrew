@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 #include <string.h>
-extern int d3_CurrentContextIndex;
-unsigned int __cdecl vfs_CalcCrc32(unsigned char*, unsigned int);
 
 /* Inferred from wrapped patch hashing and the 68-byte cache-entry scan. */
 /* ADDRESS: GOLD 0x0043fb00 */

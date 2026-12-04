@@ -5,6 +5,7 @@
 #endif
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
@@ -13,8 +14,6 @@ extern char gm_EntityIdField[];
 void* __cdecl gm_SearchTable67(int id);
 double __cdecl gm_RandomFloat01(void);
 unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char* arg1);
-void __cdecl cm_RequestChangePlayerHe(int a1, int a2, int a3);
-void __cdecl cm_RequestCancelEntityEvent(int a1);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 int __cdecl gm_CompareGameTime(void* a, void* b);

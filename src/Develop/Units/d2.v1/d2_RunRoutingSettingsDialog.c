@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 // SIZE 0x40
 typedef struct ROUTING_NODE {
@@ -18,7 +19,6 @@ extern int g_14b5ebc;
 extern int g_14b5ec0;
 extern int g_14b5ec4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern ROUTING_NODE* d2_ActiveRouteListHead;
 extern D2_RADIO_SLOT d2_RadioSlots[8];
@@ -33,7 +33,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_SetControlText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -44,17 +43,12 @@ int __cdecl main_RunFrameLoop(void*, int);
 #define VA_4BF8E0 0x4bf8e0
 #endif
 
-void __cdecl d2_ClearRoutePointSlot(int);
-void __cdecl d2_ResetRouteRadioGroup(void);
 ROUTING_NODE* __cdecl rt_AllocRoutePoint(ROUTING_NODE*);
 void __cdecl d2_AddRoutePointMarker(int, char*, ROUTING_NODE*, ROUTING_NODE*);
-void __cdecl d2_SelectRadioGroup(int, int);
 
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
 int __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputState(void);
 
 /* ADDRESS: GOLD 0x004bf080 */
 /* ADDRESS: GOLDTL 0x004bf8e0 */

@@ -1,14 +1,11 @@
-
-
-
 #include "Develop/Units/d3/g_9baa20.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern int g_9baadc;
 extern unsigned char g_9baa96;
 extern Rec9baa20 g_9baa20;
 extern int g_9baa24[8];
 
-char* __cdecl d3_GetSceneEntry(int);
 
 /* ADDRESS: GOLDDE 0x004bb870 */
 int __cdecl gm_AreAllMultiplayerReady(void)

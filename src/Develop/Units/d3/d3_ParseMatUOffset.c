@@ -1,4 +1,4 @@
-extern char str_space[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* d3_ParseMatUOffset — store the current value into the record's 0xd4 slot. */
 
 void* __cdecl strtok(int, int);

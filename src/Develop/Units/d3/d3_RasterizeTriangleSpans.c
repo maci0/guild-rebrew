@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_RasterizeHeightSpanAndMarkGrid(void);
 typedef void (__cdecl* CALLBACK)(int, int, int, int, int, int, int, int, int, int);
 void __cdecl d3_FillDiamondAreaIfHeight(int, int, int, int, unsigned char*, int, int, int, int, int);
-void __cdecl d3_RasterizeFlatHeightSpan(int, int, int, int, unsigned char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44b4f0: addresses read from its body (D18) */
 #define ADDR_1043290 0xd18e0f

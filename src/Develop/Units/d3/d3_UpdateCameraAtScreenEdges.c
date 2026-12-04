@@ -1,7 +1,5 @@
-extern int d2_MouseRightBoundary;
-extern int d2_MouseBottomBoundary;
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_6b5c80;
-extern int d2_MouseTopBoundary;
 extern int d3_CameraHorizontalIndex;
 extern int d3_CameraVerticalStep;
 extern int g_774734;
@@ -15,7 +13,6 @@ extern int d3_CameraTargetRotation;
 extern int d3_CameraTargetRotY;
 extern int d3_CameraTargetRotZ;
 extern int d3_CameraAnimating;
-extern int d3_ActiveCameraAnimation;
 extern int g_6a256c;
 
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);

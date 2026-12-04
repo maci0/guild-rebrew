@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_EntitySlotTable[];
 
 int __cdecl gm_ResolveEntityById(char**, int, int, int);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);

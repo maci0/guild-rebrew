@@ -1,9 +1,6 @@
-
-
-
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl d3_SetEffectPosition(char* e, float* v);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040f600 */

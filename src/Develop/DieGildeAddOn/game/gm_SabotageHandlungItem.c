@@ -5,11 +5,11 @@
 
 // SIZE 0x2f4
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	char name[0x2f4];
 } Dyn;
 
-extern char gm_TownTable[];
 
 char *__cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(char *, int);

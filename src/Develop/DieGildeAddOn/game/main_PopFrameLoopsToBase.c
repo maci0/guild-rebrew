@@ -1,5 +1,5 @@
-extern int d2_DialogCloseRequested;
-extern unsigned short gm_LocalPlayerSlot;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005373b0 */
 void __cdecl main_PopFrameLoopsToBase(void)
 {

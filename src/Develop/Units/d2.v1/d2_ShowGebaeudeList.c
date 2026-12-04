@@ -1,10 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 typedef struct {

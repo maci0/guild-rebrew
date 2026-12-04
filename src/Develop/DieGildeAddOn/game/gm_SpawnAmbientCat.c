@@ -1,19 +1,9 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern char g_6813dc[];
 
-int __cdecl gm_PickRandomBuildingPoint(float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void __cdecl ch_CreateAction(char*, int, int);
 

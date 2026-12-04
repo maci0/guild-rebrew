@@ -1,4 +1,4 @@
-int __cdecl gm_FindSlot170Entry(int a);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004f0e10 */
 int __cdecl gm_SetSlot170Flag(int a, int b)

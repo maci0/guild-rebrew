@@ -1,10 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_14a5320[];
-extern char str_fmt_s[];
 #include <stdio.h>
 #include <string.h>
 
-extern int g_1052de0;
-extern int hst_HistoryTextBase;
 
 void __cdecl io_FormatTextBuffer(int, int, ...);
 

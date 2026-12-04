@@ -3,14 +3,9 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern float g_664158;
 extern int gm_QueuedCommandCount;
 extern float g_696444[];
@@ -21,7 +16,6 @@ void __cdecl cm_RequestChangeFloat(int, int, float);
 void __cdecl gm_AddTime(void*, int, int, int);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl cm_GetCommandResult(int);
 void __cdecl cm_BeginPacketFieldDelta(int, int);

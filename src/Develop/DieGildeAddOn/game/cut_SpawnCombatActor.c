@@ -8,7 +8,6 @@ extern int g_9b4a40[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
-void __cdecl ch_UpdateHeldObjectAttachment(char*);
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 char* __cdecl gm_FindEntityActiveItem(char*);
 

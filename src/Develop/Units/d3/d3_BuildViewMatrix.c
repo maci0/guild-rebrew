@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
-void __cdecl d3_SetIdentityMatrix4x4(float*);
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_ComposeNodeMatrix(int, int, float*, float*);
-void __cdecl d3_MultiplyAffineMatrices(float*, float*, float*);
 float* __stdcall fcn_005eb970(float*, float*, float*);
 
 #if defined(REBREW_GOLD)

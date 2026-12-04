@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_SelectedEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_14ad288;
@@ -8,17 +7,12 @@ extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 extern int g_6a25f0;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
-void __cdecl d2_HandleErnten(char*, int);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_RunMetalProduktionDialog(char*);
-void __cdecl d2_RunGelageDialog(char*);
 void __cdecl d2_RunWorkerTrainingDialog(char*);
-void __cdecl ob_HandleBepflanzung(char*);
 
 /* ADDRESS: GOLDDE 0x00581c40 */
 void __cdecl d2_RunHolzfaellerInteriorHud(char* e)

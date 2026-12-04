@@ -1,10 +1,7 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d2_TutorialState;
 extern char g_6a8354[];
 extern char g_6a2f5c[];
-extern int d2_CurrentWindowId;
 
 void __cdecl d2_CreateActionPopupSlot(int, int, int, char*, int);
 void __cdecl d2_CenterForm(int, int);

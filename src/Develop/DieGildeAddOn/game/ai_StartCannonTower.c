@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct F8 {
 	int mask;
 	int b;
@@ -21,13 +22,11 @@ typedef struct Msg {
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, int, int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int, int, int, void*, void*);
-int __cdecl gm_LookupSlot170ByKey(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_SendSlotAddNCta(void*);
 int __cdecl gm_RandomMod(int);
 int __cdecl ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
 void __cdecl gm_ResolveEntityById(void**, int, int, int);
-int __cdecl gm_ComputeCannonShot(char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x0048e5b0 */
 /* ADDRESS: GOLDDE 0x0047d480 */

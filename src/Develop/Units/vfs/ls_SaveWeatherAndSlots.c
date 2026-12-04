@@ -1,16 +1,13 @@
-
-
-
 // SIZE 0x188
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/vfs/vfs.h"
 typedef Tabs_7e43a8 Tabs;
 
 extern int g_7e4530;
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
 
 unsigned int __cdecl vfs_fwrite(void* p, int size, int n, int f);
-int __cdecl ls_SaveWeatherState(int f);
-int __cdecl ls_SaveRenderSlots(int f);
 
 /* ADDRESS: GOLDDE 0x0050ab10 */
 int __cdecl ls_SaveWeatherAndSlots(int stream)

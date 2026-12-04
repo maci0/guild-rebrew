@@ -1,5 +1,4 @@
-int __cdecl gm_MatchSlotEntryId(int*, int*);
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int __cdecl FindSlotEntryFiltered(int*, int, int, void*, int);

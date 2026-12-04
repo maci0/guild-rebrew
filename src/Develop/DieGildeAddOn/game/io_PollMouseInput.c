@@ -6,8 +6,6 @@ extern short g_14ce924;
 extern short io_ActiveCursorY;
 extern int g_14ce8e8;
 extern int g_6b5c88;
-void __cdecl io_SwapMouseButtons(void);
-void __cdecl io_UpdateMouseClickState(void);
 
 typedef struct {
 	int dwOfs;

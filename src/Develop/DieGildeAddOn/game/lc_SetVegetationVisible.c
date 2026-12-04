@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int d3_ActiveScene;
 extern int d3_GfxDetails;
 
 #ifdef REBREW_GOLD

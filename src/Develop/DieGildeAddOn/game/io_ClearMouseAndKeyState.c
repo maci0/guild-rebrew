@@ -1,5 +1,4 @@
-extern int io_RightButtonReleased;
-extern int io_PolledRightButtonReleased;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE)
 #define INPUT_STATE_C_ADDR 0x1473840
 #elif defined(REBREW_GOLD)

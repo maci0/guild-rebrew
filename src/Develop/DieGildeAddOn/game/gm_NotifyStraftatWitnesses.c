@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
-extern char gm_EntityIdField[];
 
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);

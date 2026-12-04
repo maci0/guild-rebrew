@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
-extern int d3_ActiveScene;
-extern void * ch_CharacterSlots[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // CharacterCount: count nodes with [n+0x88]==[0x67a370].

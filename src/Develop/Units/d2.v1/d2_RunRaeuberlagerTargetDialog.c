@@ -22,12 +22,10 @@ typedef struct {
 } Msg_59d380;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char* d2_HoveredSceneObject;
 extern int g_14abd04;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aa4b8[];
 
@@ -42,9 +40,7 @@ extern void __cdecl d2_SetOverlayAnimation(int, int);
 extern void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(int, int, int);
-extern void __cdecl d3snd_PlayWorkerOrderVoice(void);
 extern void __cdecl cm_SendCopyEntityData(Msg_59d380*);
-extern void __cdecl sv_ClearObjectSelection(void);
 extern int __cdecl main_RunFrameLoop(void*, int);
 extern void __cdecl d2_DestroyForm(int);
 

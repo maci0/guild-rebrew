@@ -1,4 +1,4 @@
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 // for slots: if([p]!=0xffff) ai_UpdateEntityDrives(p).
 
 #include "Develop/DieGildeAddOn/game/spiel.h"

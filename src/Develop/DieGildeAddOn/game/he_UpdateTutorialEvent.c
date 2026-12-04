@@ -1,16 +1,13 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-
-
 void __cdecl d2_CleanupTutorialAction(void);
-void __cdecl d2_ResetTutorialStep(void);
 void __cdecl he_FreeAction(char*);
 void __cdecl main_ExitToFrameHandler(void*);
 void __cdecl main_RunGameLoop(void);
 int __cdecl d2_StepTutorialStateMachine(void);
-int __cdecl d2_OpenTutorialMainDialog(void);
 
 /* ADDRESS: GOLDDE 0x005411f0 */
 void __cdecl he_UpdateTutorialEvent(char* o)

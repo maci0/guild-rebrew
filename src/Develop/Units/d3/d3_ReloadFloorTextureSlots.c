@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 typedef struct
 {
 	char pad0000[0x30];
@@ -7,7 +8,6 @@ typedef struct
 } D3_FLOOR_TEXTURES;
 // SIZE 0x8024
 
-void __cdecl d3_InvalidateFloorChunks(char*);
 int __cdecl d3_LoadFloorTexture(D3_FLOOR_TEXTURES*, char* name, int slot);
 
 /* ADDRESS: GOLDTL 0x0043f9d0 */

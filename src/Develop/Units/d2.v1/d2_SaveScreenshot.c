@@ -1,11 +1,8 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
-extern int main_LoopFlags;
 extern int g_774a2c;
 extern char g_6a3448[];
 extern char g_6a9b68[];
-extern int d2_ScreenSurface;
 extern char* g_14b5f14;
 extern short g_00fb9070;
 extern short g_00fb9072;

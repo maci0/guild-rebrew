@@ -1,6 +1,4 @@
-
-
-void __cdecl d2_ClearStatusTextSlots(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLDDE 0x00591e70 */

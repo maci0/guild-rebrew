@@ -1,7 +1,4 @@
-
-
-
-float __cdecl gm_CalcWeightedLawFactor(int* out);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004a31f0 */
 int __cdecl gm_HasZeroLaw0x11To1cSum(void)

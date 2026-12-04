@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-extern float g_662a68;
 
 int __cdecl gm_AmountToUnits(int, unsigned char);
 char* __cdecl itoa(int, char*, int);
@@ -25,8 +25,6 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 			if (scaled >= 1000) {
 
 
-
-			
 			itoa(scaled, digits, 10); written = -1;
 			n = strlen(digits);
 			p = ((double) (strlen(digits) - 1) * g_662a68
@@ -54,9 +52,6 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 	} else if (scaled >= 1000) {
 
 
-
-
-	
 		itoa(scaled, digits, 10); written = -1;
 		n = strlen(digits);
 		p = ((double) (strlen(digits) - 1) * g_662a68

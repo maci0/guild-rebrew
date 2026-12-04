@@ -1,13 +1,11 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned short gm_LocalPlayerSlot;
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* Reconstructed from native disassembly; stack slots bound to the native frame offsets. */
 
 #include <math.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Handel_Handel_Lageroptionen[28];
 
-extern int d2_CurrentWindowId;
 
 int __cdecl d2_SetControlText();
 int __cdecl d2_LoadForm();

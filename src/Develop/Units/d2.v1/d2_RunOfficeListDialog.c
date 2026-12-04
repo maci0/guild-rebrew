@@ -1,4 +1,5 @@
 /* SIZE 0x38 */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct D2_AMT_TARGET_ROW {
 	char* ent;		/* 0x00 */
 	int h1;			/* 0x04 */
@@ -14,15 +15,8 @@ typedef struct D2_AMT_TARGET_ROW {
 	int pad2c[3];		/* 0x2c */
 } D2_AMT_TARGET_ROW;
 
-extern int d2_CurrentWindowId;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_DialogButtonAction;
-extern int g_14ce8d8;
-extern int io_RightButtonReleased;
-extern int g_14ce8e8;
-extern float flt_100_0;
 extern float g_664e88;
 extern float g_6660d4;
 

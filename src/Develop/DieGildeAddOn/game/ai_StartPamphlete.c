@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Msg {
@@ -14,7 +15,6 @@ typedef struct Msg {
 unsigned short __cdecl gm_RandomMod(int n);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
-int __cdecl ai_SelectPamphletTarget(char* e, char* a2, char* out);
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDE 0x0048b560 */

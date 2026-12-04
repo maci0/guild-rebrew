@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_7e4318;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntityIdField[];
 
 /* SIZE 0xf8: stack message sent through cm_SendCopyEntityData */
 typedef struct {

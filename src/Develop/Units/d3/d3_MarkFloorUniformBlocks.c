@@ -1,6 +1,4 @@
-
-
-char __cdecl d3_IsFloorBlockUniform(int*, int, int, int);
+#include "Develop/Units/d3/d3_object.h"
 
 void __cdecl d3_MarkFloorUniformBlocks(int* floor)
 {

@@ -10,7 +10,6 @@ char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int
 void __cdecl evt_LogScriptError(char*, int, const char*);
 int __cdecl evt_LoadGfxScript(const char* name);
 
-extern int evt_ActiveContextId;
 
 void __cdecl ch_RunAnimationScript();
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);

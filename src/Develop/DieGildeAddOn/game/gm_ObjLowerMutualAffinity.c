@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern __int64 gm_TargetPersonTypeMask;
 
 unsigned short* __cdecl d2_OpenTargetPicker(unsigned int*, char*, int, int);
 int __cdecl gm_LookupEntityRecordById(int);

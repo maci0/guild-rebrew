@@ -1,6 +1,6 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdlib.h>
 
-char* __cdecl hp_FindProdSettingNode(int id);
 
 /* ADDRESS: GOLDTL 0x005b1ce0 */
 /* ADDRESS: GOLDDE 0x005966e0 */

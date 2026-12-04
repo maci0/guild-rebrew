@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl gm_CalcPersonWealth(int);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl io_AppendText(char*, ...);
@@ -20,7 +21,7 @@ void __cdecl cm_SendTraceEnd(char*);
 int __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-extern int io_RightButtonReleased, d2_CurrentElementId, d2_DialogCloseRequested;
+extern int io_RightButtonReleased;
 #define SHP_REC (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]))
 #define SHP_ID (*(unsigned short*) SHP_REC)
 #include "Develop/DieGildeAddOn/game/game_data.h"

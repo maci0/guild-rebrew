@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+#include "Develop/Units/Msx/msx.h"
 
 
 extern char g_6a8e90[];
@@ -27,7 +27,6 @@ extern int g_774a08;
 
 int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int*);
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 void __cdecl d2_UpdateTutCh4Cat12Msg10Step(void);
 void __cdecl d2_GrantTutorialGold(void);
 void __cdecl d2_FocusTutorialBuilding0x12(void);

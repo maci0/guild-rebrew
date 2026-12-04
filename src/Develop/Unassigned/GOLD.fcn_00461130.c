@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 typedef struct SCENE_RESOURCE SCENE_RESOURCE;
 void __cdecl d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 typedef int (__stdcall *ReleaseFn)(void *);
-extern int dd_ComResult;
 /* ADDRESS: GOLD 0x00461130 */
 unsigned char __cdecl d3_ReloadTextureSurfaces(char *p)
 {

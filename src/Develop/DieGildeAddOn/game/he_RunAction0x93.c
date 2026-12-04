@@ -1,12 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* SIZE 0xe */
-
-
-
-
-
-
 
 
 /* SIZE 0xf8 */
@@ -26,10 +21,7 @@ typedef struct {
 	char pad60[0x98];
 } Msg5;
 
-extern char gm_EntitySlotTable[];
 extern float g_662a70;
-extern float g_662a6c;
-extern double g_662908;
 
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindNextFilteredEntity(void);

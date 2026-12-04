@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
-extern char gm_EntitySlotTable[];
 extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
 extern int g_6652f8[];
@@ -13,7 +12,6 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-int __cdecl gv_CheckSlotActive(void* slot, int type);
 void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 int __cdecl gv_IsGraveSlotFree(void*, int*);
 void __cdecl gm_SubObjectNoKill(int, int, int);

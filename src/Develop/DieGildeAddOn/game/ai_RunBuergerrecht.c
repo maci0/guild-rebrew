@@ -1,13 +1,5 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 // SIZE 0xe
-
-
-
-
-
-
 
 
 // SIZE 0xf8
@@ -40,7 +32,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_PlayerCount;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

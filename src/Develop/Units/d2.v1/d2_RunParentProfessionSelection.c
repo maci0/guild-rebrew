@@ -11,6 +11,7 @@
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern int evt_LastGfxScriptId;
 extern int d3_ActiveScene;
@@ -32,7 +33,6 @@ extern char str_dummy_RHETORIK_FRAU[20];
 extern char str_Menu_CHOOSECITY_HEADER[23];
 extern char str_Sky_Mittel_02[14];
 extern char str_BLACK[6];
-extern int d3_ActiveCameraAnimation;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern int d2_DialogCloseRequested;
@@ -69,7 +69,6 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_FreeObjectAnimation(void *);
 void __cdecl d3_AnimateObjectTransform(char *, Vec3 *, Vec3 *, int, int);
 char *__cdecl d3_FindSceneObject(char *, int, char *, char *);
-void __cdecl ch_QueueWalkToDummyRotate(char *, char *);
 int __cdecl d2_RunChooseTalentDialog(void);
 int __cdecl d2_ShowChooseProfessionDialog(int);
 unsigned int __cdecl d2_ChooseCharacterModel(int);
@@ -78,10 +77,8 @@ char *__cdecl d2_StartScreenFade(int, int, int, int, char *, int, int);
 int __cdecl ch_DestroyCharacter(char *);
 void *__cdecl evt_FindScriptById(int);
 int __cdecl evt_RequestScriptExit(char *);
-void __cdecl evt_WaitForScriptExit(int);
 void __cdecl gv_Free3Fields(void *);
 void __cdecl d3_DestroySkyLayer(void);
-void __cdecl d2_ReleaseOverlaySprite(char *);
 
 #if defined(REBREW_GOLDDE)
 #define PARENT_PROFESSION_SLOTS 0x78a340

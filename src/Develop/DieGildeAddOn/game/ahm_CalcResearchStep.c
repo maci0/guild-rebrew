@@ -1,8 +1,7 @@
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_0;
 
 
-float __cdecl ahm_GetEssenceValue(char*, int);
 int* __cdecl ahm_FindRecipeSlot(char*, unsigned int);
 int __cdecl ahm_CalcResearchDuration(char*, char*);
 

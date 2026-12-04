@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
-int __cdecl cm_SendSetHE(char, unsigned char*);
 
 /* ADDRESS: GOLD 0x00552730 */
 /* ADDRESS: GOLDTL 0x0055a820 */

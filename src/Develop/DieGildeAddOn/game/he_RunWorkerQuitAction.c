@@ -2,15 +2,13 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char str_Entlassen[10];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetEntityRelation(int, int);
-void __cdecl cm_RequestChangePlayerHe(int, int, int);
-void __cdecl cm_RequestCancelEntityEvent(int);
 
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
 int __cdecl gm_FindFallbackPublicBuilding(char*, int*, int*);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);

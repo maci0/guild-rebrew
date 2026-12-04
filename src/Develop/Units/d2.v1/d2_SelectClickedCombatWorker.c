@@ -2,15 +2,11 @@ extern unsigned short* cut_ActivePlayerEntity;
 extern int sv_ClickedObjekt;
 extern char* ch_ContextCharacters[32];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* d2_HoveredSceneObject;
-extern char io_RightShiftKeyDown;
 extern unsigned short* cut_CombatDefenderEntity;
 extern int g_772ed4;
 extern int g_772ed8;
 
 int __cdecl gm_GetEntityControlMask(int, char*);
-int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
-void __cdecl cut_ClearStatusOverlaySlots(void);
 int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
 
 #ifdef REBREW_GOLD

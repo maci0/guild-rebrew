@@ -2,12 +2,11 @@
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_675908[];
 extern char str_empty[];
 
-int __cdecl he_GetEntityReturnTarget(char* slot, int* out1, int* out2);
-void __cdecl cm_RequestChrMoveToUniverse(int h, int a, int b, char* tag);
-void __cdecl cm_RequestChrWalkToDummy(int h, int a, int b, char* tag);
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
 /* ADDRESS: GOLDDE 0x00565740 */

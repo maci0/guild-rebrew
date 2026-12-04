@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
 typedef struct Shape {
@@ -30,8 +31,6 @@ typedef struct Tex {
 // SIZE 0x14
 
 extern char s_67da68[];
-extern int shp_SuppressDraw;
-extern int d2_RenderSurfaceWidth;
 
 void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Tex* t, char* sh);
 

@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 
 
 /* ADDRESS: GOLDTL 0x0045a170 */

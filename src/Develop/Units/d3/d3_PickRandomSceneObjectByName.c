@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct {
@@ -10,7 +8,6 @@ typedef struct {
 } pickctx;
 // SIZE 0xa4
 
-extern int d3_ActiveScene;
 
 int __cdecl d3_CollectSceneObjectsByName(char*, pickctx*);
 void __cdecl d3_VisitSceneObjects(int, int, int, int(__cdecl*)(char*, pickctx*), pickctx*);

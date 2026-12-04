@@ -1,11 +1,8 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 extern int d2_TutorialSampleBanks[];
 
 int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int);
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x00578760 */

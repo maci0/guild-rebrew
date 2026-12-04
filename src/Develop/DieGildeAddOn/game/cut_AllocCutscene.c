@@ -1,13 +1,11 @@
-extern int cut_NextCutsceneId;
-extern int cut_NextCutsceneId;
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
 
 #pragma intrinsic(memcpy, memset)
 
-char* __cdecl cut_FindFreeCutscene(void);
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 

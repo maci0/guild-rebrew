@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -13,9 +14,6 @@ void __cdecl cm_SendCancelCharacterActions(int);
 int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
 void __cdecl cm_RequestPlayAnimation(int, char*, int);
 void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl he_AwardEvent0a1Yield(char* entity);
-int __cdecl he_FindNextTargetBuilding0a1(char* e);
-void __cdecl he_AccumulateEvent0a1Yield(char* u, int count);
 int __cdecl gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0057d0d0 */

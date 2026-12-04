@@ -12,10 +12,7 @@ struct good {
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
-
-
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);

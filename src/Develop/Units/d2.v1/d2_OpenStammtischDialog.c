@@ -1,21 +1,14 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 char* __cdecl gm_QueryEntities(int, int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 void __cdecl d2_RunStammtischDialog(char*, char*);
 void __cdecl d2_RunPlayerStammtischDialog(char*, char*);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x00587380 */
 void __cdecl d2_OpenStammtischDialog(char* building, char* room)

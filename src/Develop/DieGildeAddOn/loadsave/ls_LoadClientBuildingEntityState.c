@@ -1,8 +1,8 @@
 /* Client building-table reader. Stream is an opaque VFS pointer, not a VFS_FILE. */
 
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl gm_ResetAllEntities(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-void* __cdecl m_alloc(unsigned int size, const char* tag);
 
 int __cdecl ahm_AllocAhmInfo(void* stream, int entity);
 int __cdecl gv_AllocGraveyardField(int entity);

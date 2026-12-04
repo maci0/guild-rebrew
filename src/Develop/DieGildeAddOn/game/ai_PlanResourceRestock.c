@@ -7,7 +7,6 @@ typedef struct Ware {
 } Ware;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 extern char* gm_MarketEntity;
 
 int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);

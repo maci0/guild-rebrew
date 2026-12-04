@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int nt_WsaInitialized;
+#include "Develop/Units/net/net.h"
 extern void (__stdcall *imp_shutdown)(int, int);
 extern int (__stdcall *imp_closesocket)(int);
 extern void (__stdcall *imp_WSACleanup)(void);

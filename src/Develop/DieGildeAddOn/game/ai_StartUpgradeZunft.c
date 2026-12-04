@@ -34,7 +34,6 @@ unsigned short __cdecl gm_RandomMod(int);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
 int __cdecl gm_CalcBuildingRepairCost(char*, int);
 int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int __cdecl gm_GetTypeProductValue(int);
 int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 

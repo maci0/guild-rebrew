@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -17,11 +18,7 @@ int __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_SendCopyEntityData(int);
-void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
-void __cdecl cm_SendCancelCharacterActions(int);
 int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-void __cdecl cm_SendBlockCharacter(int, int, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

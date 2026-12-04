@@ -1,6 +1,3 @@
-
-
-
 // SIZE 0x21c
 typedef struct {
 	unsigned short id;
@@ -12,10 +9,10 @@ typedef struct {
 } Obj;
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 void __cdecl hp_RemoveProdEntry(int h);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl gv_FreeFieldAllocs(int* slot);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004ef4b0 */

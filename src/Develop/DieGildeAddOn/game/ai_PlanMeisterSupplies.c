@@ -9,7 +9,6 @@ extern int ai_WeaponGoodsIds[];
 extern int g_86805c;
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(void* id, int a, int b, int c);
-int __cdecl gm_CollectItemSuppliers(int id);
 
 /* ADDRESS: GOLDTL 0x00486c40 */
 /* ADDRESS: GOLDDE 0x00475bf0 */

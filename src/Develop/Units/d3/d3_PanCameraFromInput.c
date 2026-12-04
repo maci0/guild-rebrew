@@ -1,19 +1,14 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern const float d3_UnitAxisVectors[3];
 extern unsigned short d2_CursorStateId;
-extern short io_ActiveCursorY;
 extern short io_ActiveCursorX;
 extern int d2_InteriorBuilding;
 extern int d2_VisitedBuilding;
 extern int d3_ActiveCamera;
 extern volatile int gm_GameTicks;
-extern int d3_ActiveCameraAnimation;
-extern int d3_CameraAnimating;
-extern int d2_MouseTopBoundary;
 extern int g_6b5c80;
 extern int d3_ActiveScene;
-extern int d2_MouseBottomBoundary;
-extern int d2_MouseRightBoundary;
-extern float d3_CameraHeightFraction;
 extern char g_14cf7d0;
 extern char g_14cf7cd;
 extern char g_14cf7cb;
@@ -21,8 +16,6 @@ extern char g_14cf7c8;
 #include <math.h>
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-float __cdecl d3_WrapYawDelta(int a, int b);
 void __cdecl d3_SetNodePosition(char* p, int* v);
 
 #if defined(REBREW_GOLD)

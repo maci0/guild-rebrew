@@ -1,8 +1,5 @@
-
-
-
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
-extern int d2_DialogButtonAction;
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_14cf732;
 

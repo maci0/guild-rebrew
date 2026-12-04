@@ -2,6 +2,7 @@
  * one of four intensity tiers, starts/stops the per-tier loop sounds and
  * returns the volume through the shared voice bank. */
 
+#include "Develop/Units/d3/d3_object.h"
 extern int d3_CurrentFloor;
 extern char d3snd_AmbientEnabled;
 extern int g_772d3c;
@@ -23,7 +24,6 @@ extern int g_1005848;
 extern short g_100584c;
 extern short gm_GameTimeTailWord;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
-float __cdecl d3_SampleAverageTerrainHeight(float* pos);
 int __cdecl gm_GetSeason(int* p);
 int* __cdecl sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol,
     int a, int b);
@@ -37,7 +37,6 @@ extern float flt_1_0;
 extern float g_662a18;
 extern float g_664e80;
 extern float g_664e88;
-extern float d3snd_WindSoundVol;
 
 #define dbl_2600 2600.0f
 #define flt_889 88.9f

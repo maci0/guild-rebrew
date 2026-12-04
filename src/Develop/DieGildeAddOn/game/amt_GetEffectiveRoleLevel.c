@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 
 int __cdecl amt_GetRoleTemplate(int idx, Rec18_68da68* out);

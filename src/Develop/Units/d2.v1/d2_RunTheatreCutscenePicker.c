@@ -3,23 +3,13 @@
 #include "Develop/client_types.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 extern char* gm_CityEntity;
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int g_774954;
-extern char gm_EntitySlotTable[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

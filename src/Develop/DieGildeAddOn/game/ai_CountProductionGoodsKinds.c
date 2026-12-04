@@ -6,14 +6,11 @@ typedef struct Rec {
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x58
 
-extern char* lpObjektePROT;
 #include "Develop/client_types.h"
  
 

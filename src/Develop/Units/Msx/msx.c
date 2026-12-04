@@ -6,10 +6,6 @@
 extern int g_6b719c;
 extern char g_6b6f90[];
 int __cdecl msx_GetTimerHighestDelay(void);
-int __cdecl msx_SetStreamVolume(int h, int v);
-int __cdecl msx_StartStream(int h);
-int __cdecl msx_SetStreamMsPosition(int h, int pos);
-int __cdecl msx_SetStreamLoopCount(int h, int f);
 
 /* ADDRESS: GOLDDE 0x0041cc20 */
 void __cdecl msx_SetTrackVolume(Chan_14cc460* p, int a2)

@@ -1,12 +1,11 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/command/command.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl ai_CollectMatchingBuildings(char*, int, int, int, int, int, int, int*);
 void __cdecl gm_AddTime(void*, int, int, int);
 void __cdecl he_FreeAction(char*);
-int __cdecl cm_SendSetHE(char, unsigned char*);
 
 /* ADDRESS: GOLDTL 0x00578e10 */
 /* ADDRESS: GOLDDE 0x0055ece0 */

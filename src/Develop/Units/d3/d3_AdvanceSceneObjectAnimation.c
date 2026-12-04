@@ -1,26 +1,18 @@
 #include <math.h>
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_ZeroVec4[4];
 
 int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
-void __cdecl d3_AccumulateAnimDelta(char*, char*, int, int, int);
 void __cdecl d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
 void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_EvalHermiteSpline(float, float, float, float, float);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_ComputeSplineTangents(void*, void*, void*);
-void __cdecl d3_UpdateObjectTrackPose(int);
 void __cdecl d3_FreeObjectAnimation(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-char __cdecl d3_UpdateAnimatedTextures(char*, unsigned int);
 
 
-char* __cdecl d3_SelectBaseMorphSlot(char*);
 #define d3_EvalAnimSlotPosition ((void (__cdecl *)(char*, char*, int, int, float*))0x432190)
 
 #define SI(p) (*(int*) (p))

@@ -1,6 +1,7 @@
 #include <stdarg.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef D2_RADIO_GROUP Group;
 // SIZE 0x8c
 
@@ -14,7 +15,6 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern char* d2_Controls;
 extern char s_67d4b0[];
 
 #include "Develop/Units/Error/error_message.h"

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 int __cdecl gm_RandomMod(int n);
@@ -9,7 +10,6 @@ int __cdecl gm_HasActiveSpecialObject(char* rec, int mode);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 int __cdecl gm_GetBuildingTypeCategory(int type);
 char* __cdecl fcn_00503e80(void);
-void __cdecl cm_RequestModifyEntityLevel(int a, int id, int off);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, int a, int b, int c, int d);
 void __cdecl he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 

@@ -1,10 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
-extern char gm_TownTable[];
-
 
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);

@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern float gm_CityPopulation, gm_TargetCityPopulation, g_99ec14, gm_LastCityPopTime[];
-extern char gm_CityStatsBuffer[];
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+extern float g_99ec14, gm_LastCityPopTime[];
 void __cdecl gm_CollectOccupancyStats(void*);
-void __cdecl cm_RequestUpdateEconomyStats(void*);
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
 typedef struct {

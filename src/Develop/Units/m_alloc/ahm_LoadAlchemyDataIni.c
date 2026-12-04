@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -26,15 +28,10 @@ extern char s_68dee0[];
 extern char s_6b5c60[];
 
 
-extern double dbl_0_01;
-extern int main_Instance;
-extern int ahm_PlayerPrototypeCount;
 extern unsigned char* ahm_PlayerPrototypes;
 extern int g_772fe0;
 extern unsigned char* ahm_RecipePrototypes;
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
 int __cdecl ahm_FindObjektByObName(char* text);
 
 /* ADDRESS: GOLDTL 0x004ed240 */
@@ -89,8 +86,6 @@ int __cdecl ahm_LoadAlchemyDataIni(void)
 			GetPrivateProfileStringA(app, s_68df54, s_68df5c, out, 0x100, path);
 			v = atoi(out);
 			v = min(max(v, 0x12), 0x1e);
-
-
 
 
 			ahm_PlayerPrototypes[i * 0xc + 4] = v;

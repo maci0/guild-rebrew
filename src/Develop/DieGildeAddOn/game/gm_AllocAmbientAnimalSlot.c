@@ -1,13 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 
-
-
-
-
-
-
-extern AMBIENT_ANIMAL_SLOT* g_7728e8;
 extern int g_7728e4;
 extern volatile int gm_GameTicks;
 

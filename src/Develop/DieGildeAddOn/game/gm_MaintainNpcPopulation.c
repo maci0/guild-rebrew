@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern unsigned char g_slot_table[2];
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
@@ -10,10 +11,8 @@ ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckEntityAgeLimit(int);
 void __cdecl cm_BeginPacketFieldDelta(void*, int);
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl gm_GetRangeStatId(int, int);

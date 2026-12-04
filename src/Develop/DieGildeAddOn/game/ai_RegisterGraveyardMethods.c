@@ -2,12 +2,11 @@
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int __cdecl ai_StartGraveyardOwner(void);
 int __cdecl ai_StartHandleGrave(void);
-int __cdecl ai_StartUseSeance(void);
-int __cdecl ai_RunUseSeance(void);
 
 /* ADDRESS: GOLD 0x00490c00 */
 /* ADDRESS: GOLDTL 0x004901d0 */

@@ -3,8 +3,6 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
 // SIZE 0x3cc
 
 typedef struct
@@ -17,12 +15,9 @@ typedef struct
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenHeight;
-extern int g_1040494;
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
-int __cdecl d2_AllocateElement(void);
 int __cdecl d2_MeasureTextWidth(char* s, int font);
 void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 

@@ -1,12 +1,8 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl d2_RunDunkleEckeOwnerDialog(char*, char*, char*);
-void __cdecl d2_ShowDunkleEcke(char*, char*);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x00587be0 */
 void __cdecl d2_OpenDunkleEcke(char* building, char* context)

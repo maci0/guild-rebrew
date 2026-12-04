@@ -1,8 +1,6 @@
-
-
-
 #include <string.h>
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0xcc
 typedef struct {
@@ -13,7 +11,6 @@ typedef struct {
 	int found;
 } Query;
 
-extern int d3_ActiveScene;
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void (__cdecl* cb)(void), Query* q);
 
 /* ADDRESS: GOLDDE 0x0040e140 */

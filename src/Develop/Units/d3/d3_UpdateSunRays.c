@@ -3,11 +3,10 @@
 /* Scene camera; inferred owner in d3_camera.h. */
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-extern char* d3_ActiveCamera;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* Sun-ray state shared with sonnenstrahlen.c. */
 extern char* SonnenstrahlenObjekt;
 extern volatile int gm_GameTicks;
-extern int SonnenstrahlenStartZeit;
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);

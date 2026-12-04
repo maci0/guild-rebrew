@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct VfsEntry {
 	char name[0x30];
 	int offset;
@@ -11,13 +13,11 @@ typedef struct VfsEntry {
 } VfsEntry;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 extern int g_772504;
 extern int g_772508;
 extern volatile int gm_GameTicks;
 
 void __cdecl d2_FreeAnimTrackList(void* p);
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00465850 */
 /* ADDRESS: GOLDDE 0x00459480 */

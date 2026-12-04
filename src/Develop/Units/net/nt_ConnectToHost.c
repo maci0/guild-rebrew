@@ -3,12 +3,10 @@
 #include <stdio.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int nt_WsaInitialized;
+#include "Develop/Units/net/net.h"
 extern char* g_14cbca4;
 extern unsigned char* g_14cbca8;
 extern unsigned short g_14cbcae;
-void __cdecl nt_ResetPacketStats(void);
-void __cdecl nt_ReportWinsockError(int);
 
 /* ADDRESS: GOLD 0x00424990 */
 int __cdecl nt_ConnectToHost(const char* host, unsigned short port)
@@ -39,7 +37,6 @@ int __cdecl nt_ConnectToHost(const char* host, unsigned short port)
     sock = socket(2, 1, 6);
     if (sock == INVALID_SOCKET)
         goto cleanup;
-
 
 
     value = 1;

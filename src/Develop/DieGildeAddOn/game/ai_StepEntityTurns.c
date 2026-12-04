@@ -1,11 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
-
 // SIZE 0xe
 
 
@@ -24,7 +19,6 @@ typedef struct
 } AI_STEP_ENTITY;
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 extern GAME_TIMESTAMP ai_LastTurnTimestamp;
 extern int g_100dc00;
 extern int ai_TurnCarryAccumulator;

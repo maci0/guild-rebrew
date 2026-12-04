@@ -1,13 +1,10 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6ad580;
 extern int g_6ad568;
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 extern s_1015f4c d2_WindowMetricsView[];
 extern int g_776644;
 extern int g_776648;
-extern unsigned char gm_ActiveTownIndex;
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);

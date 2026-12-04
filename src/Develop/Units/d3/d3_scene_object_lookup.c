@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
-extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(int, char*, int, void*, void*);
-int __cdecl d3_MatchSceneObjectCallback(char*, char**);
 
 /* ADDRESS: GOLD 0x004495f0 */
 /* ADDRESS: GOLDTL 0x00445560 */

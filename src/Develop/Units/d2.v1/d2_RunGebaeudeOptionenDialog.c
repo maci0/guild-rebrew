@@ -10,6 +10,7 @@
  * +0x65, int at +0x69. */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 typedef struct {
 	int len;
 	int other;
@@ -54,16 +55,12 @@ typedef struct {
 } Msg;
 
 extern unsigned char* lpGebaeudePROT;
-extern char gm_EntitySlotTable[];
 extern unsigned short gm_LocalPlayerSlot;
-extern int d2_DialogCloseRequested;
-extern int d2_CurrentElementId;
 extern signed char gm_ClientModeFlags;
 extern unsigned char gm_ActiveTownIndex;
 extern int g_14ab294;
 extern int gm_AllEntitiesControllable;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 extern int tp_d2_SelectedControl;
 extern int gm_CityEntity;
 extern int cm_PacketDeltaBase;
@@ -75,7 +72,6 @@ extern float g_662a3c;
 extern float g_665c0c;
 extern double g_662908;
 
-int __cdecl d2_TutorialAllowsFlag(int a);
 void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
 int __cdecl gm_GetBuildingTypeCategory(int a);
 int __cdecl d2_LoadForm(int a, int b, char* name);
@@ -100,18 +96,14 @@ void __cdecl cm_BeginPacketFieldDelta(char* ent, int id);
 void __cdecl cm_AppendCommandSyncField(int a, int b, int c, void* d);
 void __cdecl cm_RequestMoveCredits(int a, int b, int c, int d);
 void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendSetAttribute(void);
 void __cdecl cm_SendCopyEntityData(void* msg);
 void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
-void __cdecl cm_RequestSetWohnsitz(int a, int b);
 void __cdecl gm_BuyBuilding(int a, int b, int c, int d, int e);
 int __cdecl gm_AccumulateTyped2(char* a);
 void __cdecl d2_RunTechTreeDialog(int a, int b);
 void __cdecl d2_ShowSellGebaeudeDialog(char* a);
-void __cdecl d2_ShowRenovationDialog(unsigned char* a);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_Panel_gebaeude_optionen_pergament[34];
-void __cdecl d2_RunRoomUpgradeDialog(unsigned char* a);
 void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* a);
 void __cdecl d2_RunSellGebaeudeDialog(char* a);
 void __cdecl d2_ShowTechTreeEffects(int a);

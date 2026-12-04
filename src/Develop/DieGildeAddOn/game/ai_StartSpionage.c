@@ -5,7 +5,6 @@ extern float g_664138;
 extern float g_664160;
 extern float g_664188;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int __cdecl gm_RandomMod(int a0);

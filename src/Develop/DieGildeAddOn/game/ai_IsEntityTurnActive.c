@@ -1,9 +1,7 @@
+#include "Develop/Units/net/net.h"
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int nt_LocalShardIndex;
-extern unsigned int main_PlayerTurnIndex;
 
-int __cdecl gm_IsNpcEntityState(char* a);
 
 /* Wall: the reference keeps p in ecx across the gm_IsNpcEntityState call and reads
  * [ecx+4] after it; no conforming C compiler may assume a call preserves ecx,

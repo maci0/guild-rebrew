@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-int __cdecl d3_GetMeshMemorySize(char* p);
 
 /* ADDRESS: GOLDTL 0x0045a130 */
 int __cdecl d3_GetAllMeshesMemorySize(void)

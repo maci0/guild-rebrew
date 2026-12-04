@@ -1,7 +1,7 @@
-
-
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define FAVOR_WINDOWS g_f8f120
@@ -21,8 +21,6 @@ typedef struct
 } Item;
 // SIZE 0x38
 
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14aad8c;
 

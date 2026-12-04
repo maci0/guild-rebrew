@@ -1,8 +1,7 @@
 #define OBJECT_PROTOTYPE_DECLARE_ITEM_TABLE_CHAR_POINTER
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern float gm_CityPopulation;
-extern char gm_MarketStockTable[];
 
 /* ADDRESS: GOLD 0x004ff8c0 */
 int __cdecl gm_CalcMarketPopulationDemand(int a, int b)

@@ -1,4 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 
 // SIZE 0x274
@@ -33,11 +35,8 @@ extern char g_6a3194[];
 void __cdecl d3_RemoveObjectAnim(char* o);
 void __cdecl d3_SetObjectVisible(char* o, int v);
 
-void __cdecl d2_ResetFormBackground(int h);
 void __cdecl d2_DestroyForm(int h);
-void __cdecl d2_DestroyElement(int h);
 void __cdecl d3_SetFogEnabled(int v);
-void __cdecl m_FreeTracked(void* p);
 void __cdecl sb_PlayVoice(int h, char* s, int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDDE 0x0051d820 */

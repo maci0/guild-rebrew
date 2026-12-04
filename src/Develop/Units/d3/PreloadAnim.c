@@ -1,11 +1,9 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl StripPathAndExt(char* path);
-char* __cdecl d3_FindAnimByName(const char* name);
-char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
-void __cdecl d3_RemoveObjectAnimation(char* a, char* b);
 
 /* ADDRESS: GOLDTL 0x0040eed0 */
 /* ADDRESS: GOLDDE 0x0040dcd0 */

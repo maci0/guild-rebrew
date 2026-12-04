@@ -44,23 +44,19 @@ typedef struct House {
 // SIZE 0x21c
 
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_UnitAxisVectors[3];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_SavedCameraPos[3];
-extern float d3_CameraTargetRotation[3];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 extern char* d2_SelectedBuilding;
 extern char* d3_FocusedEntityObject;
 
-int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
 #ifdef REBREW_GOLD
 void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
 #else
 float* __stdcall D3DXMatrixTranspose(float* out, float* in);
 #endif
 void __cdecl d3_TransformPoint(char* src, char* pos, Vec3* out);
-float __cdecl d3_SampleAverageTerrainHeight(float* pos);
 void __cdecl d3_FreeObjectAnimation(View* v);
 void __cdecl d3_SetNodePosition(View* v, Vec3* p);
 void __cdecl d3_SetObjectRotation(View* v, Vec3* r);

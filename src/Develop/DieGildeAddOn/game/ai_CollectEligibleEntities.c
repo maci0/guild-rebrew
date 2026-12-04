@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_664398[];
 extern char g_7f4e06[];
 extern char dbl_0_0[];
-extern double g_662c38;
 #include <stdlib.h>
 #include <string.h>
 
@@ -10,7 +10,6 @@ extern int ai_FeudTargetEntity;
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl amt_GetRoleLevel(int);
 
 /* ADDRESS: GOLDTL 0x004a5c40 */
 /* ADDRESS: GOLDDE 0x00494640 */

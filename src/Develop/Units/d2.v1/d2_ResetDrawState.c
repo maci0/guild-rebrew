@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-void __cdecl d2_ResetQuadDeviceState(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 /* ADDRESS: GOLDTL 0x0047cdf0 */

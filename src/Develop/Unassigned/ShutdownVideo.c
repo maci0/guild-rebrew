@@ -1,10 +1,10 @@
+#include "Develop/Unassigned/unassigned.h"
 extern char tp_VideoListHead[];
 /* Drains the pending queue through the two notification helpers, then
  * uninitialises COM. */
 
 struct Node;
 __declspec(dllimport) void __stdcall CoUninitialize(void);
-void __cdecl ReleaseVideoInterfaces(char*);
 void __cdecl FreeVideoListNode(struct Node*);
 
 /* ADDRESS: GOLDTL 0x0041e650 */

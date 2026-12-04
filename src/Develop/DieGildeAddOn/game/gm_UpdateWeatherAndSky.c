@@ -1,12 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
-
-
 typedef struct {
 	float v[24];
 } Vec24;
@@ -41,10 +35,11 @@ typedef struct {
 } D3_CONTEXT_SLOT;
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
-extern pos14_7f4c00 gm_GameTime;
 extern int g_7e43a0;
 extern int g_7e43a4;
 extern int g_7e4530;
@@ -70,7 +65,6 @@ extern float g_6a28f4;
 extern float g_6a28f8;
 
 void __cdecl gm_PackGameTime(int*, char*);
-int __cdecl gm_QuerySeason(int*);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl rand(void);
 float __cdecl gm_RandomFloat01(void);
@@ -84,9 +78,6 @@ void __cdecl d3_SetSkyLayerScrollSpeed(int, int, float);
 void __cdecl d3_RemoveSkyLayer(int, int);
 void __cdecl gm_InitWeatherWave(int, int, Vec24*, Vec24*);
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ApplySceneLightingPreset(void);
-void __cdecl d3_UpdateDaylightPhase(char*);
-int* __cdecl d3_CreateRain(int);
 void __cdecl d3_DestroyRain(int);
 int* __cdecl d3_CreateSnowEffect(int);
 void __cdecl d3_DestroySnowEffect(int);

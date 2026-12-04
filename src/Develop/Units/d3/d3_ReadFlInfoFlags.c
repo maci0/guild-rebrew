@@ -1,4 +1,4 @@
-int __cdecl vfs_ReadByte(void* stream, void* dst);
+#include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDTL 0x0044e0a0 */
 /* ADDRESS: GOLDDE 0x00443db0 */

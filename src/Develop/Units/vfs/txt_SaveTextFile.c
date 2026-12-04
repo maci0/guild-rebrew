@@ -8,7 +8,6 @@ extern void __cdecl m_FreeTracked(unsigned long);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_1052f00[];
 extern char g_1053000[][0x50];
-extern char* txt_TextEntries[];
 extern char g_679888[];
 __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned int);
 

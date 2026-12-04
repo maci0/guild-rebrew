@@ -1,11 +1,4 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
-
-
-
 
 
 // SIZE 0xe
@@ -19,7 +12,6 @@ typedef struct {
 // SIZE 0x18
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 
 void __cdecl sim_SetSyncParams(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned char);
 int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);

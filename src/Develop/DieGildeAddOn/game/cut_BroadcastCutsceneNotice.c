@@ -1,12 +1,12 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void* __cdecl gm_SearchTable67(int id);
 void __cdecl io_FormatTextBuffer(char* buf, int id, void* a3, int a4);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 void __cdecl he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
 
-extern unsigned char gm_ClientModeFlags;
 extern char* g_14a9a1c;
 extern char* g_14a9a20;
 extern char str_empty[];

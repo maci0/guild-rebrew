@@ -1,5 +1,7 @@
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
 
@@ -68,8 +70,6 @@ extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
 extern int dd_LastDriver;
 extern int dd_DeviceCount;
-extern int dd_DriverCount;
-extern int dd_ComResult;
 extern DD_DEVICE dd_Devices[];
 extern DD_DRIVER dd_Drivers[];
 extern char *dd_DialogCaption;
@@ -79,9 +79,6 @@ extern const GUID IID_IDirectDraw4;
 extern const GUID IID_IDirect3D3;
 
 int __stdcall DirectDrawCreate(const GUID *guid, IDirectDraw **out, void *outer);
-int __cdecl io_OpenRegistryKey(const char *sub, int mode);
-void __cdecl io_WriteRegistryString(int key, int name, char *value);
-void __cdecl io_CloseRegistryKey(int key);
 char *__cdecl d3_FormatGuid(GUID *guid, char *out);
 int __stdcall dd_EnumDevicesCallback(int a1, int a2, int a3, int a4, int a5, int a6);
 

@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 #include "Develop/client_types.h"
@@ -7,8 +5,8 @@ typedef Msg_aed340 Msg;
 // SIZE 0xf8
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_aed438[];
-extern int nt_ClientSocket;
 extern int g_7749d0;
 
 char *__cdecl gm_LookupEntityRecordById(int);

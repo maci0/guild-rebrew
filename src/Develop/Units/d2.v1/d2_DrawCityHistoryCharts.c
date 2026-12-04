@@ -1,14 +1,9 @@
 extern char g_67d444[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern unsigned char d2_PlotRadius;
-extern int d2_CurrentWindowId;
 extern int d2_WindowMetricsView;
 extern int g_1015f50;
 extern unsigned char *d2_Controls;
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern float g_6628bc;
 extern float g_662924;
@@ -31,8 +26,6 @@ typedef struct {
 	char buf[0x10];
 } Loc;
 
-void __cdecl d2_ClearPaintbox(void);
-void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char *, int);
 int __cdecl d2_MeasureTextWidth(char *, int);
 void __cdecl gm_PackGameTime(int *, char *);

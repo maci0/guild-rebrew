@@ -1,5 +1,4 @@
-
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 /* ADDRESS: GOLDTL 0x00423590 */
 void __cdecl sb_SetVoiceCallback(int voice, int callback)
 {

@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <string.h>
 
-extern int g_772f08;
 extern char* d3_CombatFlagObjects[];
 
 void __cdecl d3_ApplyObjectAnimation(char* obj, char* name, int k);

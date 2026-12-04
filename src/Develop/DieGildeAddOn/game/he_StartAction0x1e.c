@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(1)
 // SIZE 0x24d
@@ -11,8 +8,8 @@ struct good {
 #pragma pack()
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 extern int gm_AllEntitiesControllable;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct { unsigned char r, g; unsigned char f0 : 1; unsigned char f1 : 7; unsigned char x; } D3_TRANSPARENCY;
-extern int d3_ActiveScene;
 char __cdecl d3_FreeObjectLightNodes(char*, void*);
 void __cdecl d3_ChangeObjectTransparency(char*, char*, D3_TRANSPARENCY);
 char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);

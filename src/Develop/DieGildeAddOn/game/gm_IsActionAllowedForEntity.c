@@ -2,10 +2,8 @@
  * against the entity type table and filters the action's entity-id selector. */
 
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* gm_CityEntity;
-extern unsigned int gm_ActionClassMaskHi;
-extern unsigned int gm_ActionClassMaskLo;
 #if defined(REBREW_GOLD)
 #define g_action_class_lo (*(unsigned int*) 0x5eed80)
 #define g_action_class_hi (*(unsigned int*) 0x5eed84)

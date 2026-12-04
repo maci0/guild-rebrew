@@ -3,42 +3,32 @@
 
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern double dbl_6640e8;
 extern double dbl_6629c8;
 
 int __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl d3_ResetActionTimers(void);
 void __cdecl main_RunFrameLoop(int a, int b);
 int __cdecl d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g);
-void __cdecl cut_PauseWorldAndCharacters(void);
 void __cdecl tb_OpenFunction(char* a, int b);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl d2_ResetUiInputAndBounds(void);
 void __cdecl d2_ClearBackdropResource(void);
-void __cdecl cut_ResetCharacterSlots(void);
 void __cdecl d3_SetViewport(float a, float b, float c, float d, int e, int f,
     int g, int h, int i);
-void __cdecl d2_UpdateHudVisibility(int a);
 int __cdecl d2_LoadForm(int a, int b, char* c);
 void __cdecl d2_CenterForm(int a, int b);
 void __cdecl d2_SetFormVisibility(int a, int b);
-void __cdecl cut_SetRandSeed(int a);
 void __cdecl d2_DestroyForm(int a);
-void __cdecl cut_DestroyAllActiveCharacters(void);
-void __cdecl gm_ResumeGame(void);
 void __cdecl tb_CloseFunction(char* a);
-void __cdecl d2_RestoreHudPanels(void);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_ResetSkyDomeNormals(int a, int b);
 void __cdecl d3_UpdateSceneDetailLevel(int a, int b);
-void __cdecl d3_PrecacheAllSceneTextures(int a);
 void __cdecl d2_ReleaseOverlaySprite(int a);
 void __cdecl cm_BeginPacketFieldDelta(int a, int b);
 void __cdecl cm_AppendCommandSyncField(int a, int b, char* c, int* d);
-void __cdecl cm_SendSetAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004e5a00 */
 /* ADDRESS: GOLDDE 0x004d2250 */

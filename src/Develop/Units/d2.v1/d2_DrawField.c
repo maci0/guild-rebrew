@@ -24,9 +24,6 @@ extern int g_67d374;
 extern int g_67d39c;
 extern int g_7725a0;
 extern int g_7725a4;
-extern char* d2_FileObjTable;
-extern int d2_ScreenSurface;
-extern int d2_ResourceOffset;
 extern int tp_d2_SelectedControl;
 extern float flt_0_0;
 

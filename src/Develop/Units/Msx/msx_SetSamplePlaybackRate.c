@@ -1,6 +1,6 @@
-int __cdecl msx_FindSampleHandleIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
-extern int msx_Initialized;
 /* ADDRESS: GOLDTL 0x0042a8b0 */
 int __cdecl msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 {

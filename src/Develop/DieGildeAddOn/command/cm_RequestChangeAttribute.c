@@ -1,6 +1,4 @@
-extern char cm_AttributePacketData[];
-extern char cm_AttributePacketData[];
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 #include <string.h>

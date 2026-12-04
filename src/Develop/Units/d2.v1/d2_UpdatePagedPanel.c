@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x274
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	char pad0[0x228];
 	int items[16];
@@ -14,10 +12,8 @@ typedef struct {
 extern int g_7747ac;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_SetGroupVisibility(int, int);
 void __cdecl d2_TurnBookPagesBack(Panel*);
 void __cdecl d2_TurnBookPagesForward(Panel*);
-void __cdecl d2_RenderFormToTextures(int);
 
 /* ADDRESS: GOLDDE 0x0051d9c0 */
 void __cdecl d2_UpdatePagedPanel(Panel* panel)

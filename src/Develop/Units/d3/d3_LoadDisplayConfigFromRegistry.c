@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	unsigned char mirrors : 1;
 	unsigned char beautiful : 1;
@@ -8,10 +9,8 @@ typedef struct {
 } D3_DISPLAY_CONFIG;
 // SIZE 0x8
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
 #include "Develop/DieGildeAddOn/game/client_input.h"
 int __cdecl io_ReadRegistryString(int h, const char* name, char* out);
-void __cdecl io_CloseRegistryKey(int h);
 int __cdecl _strcmpi(const char* a, const char* b);
 
 

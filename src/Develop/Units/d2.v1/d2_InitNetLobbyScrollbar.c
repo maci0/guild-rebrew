@@ -1,7 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int d2_NetLobbyForm = 0xffffffff;
 extern int d2_NetLobbyForm;
-extern int d2_CurrentWindowId;
-
 
 
 void __cdecl d2_SetForm(int, int);

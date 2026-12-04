@@ -1,6 +1,3 @@
-
-
-
 extern int d2_SelectedEntityUiFlags;
 extern int g_14b5308;
 extern int g_14b538c;
@@ -15,12 +12,9 @@ extern char g_6a95e8[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void (__cdecl*)(int, char*), int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunDomizilKabinettDialog(int, char*);
-void __cdecl d2_RunSpyCabinetDialog(int);
-void __cdecl d2_RunSchleichendeLaehmungDialog(int);
 void __cdecl d2_RunBeweiseFaelschenDialog(int);
 
 /* ADDRESS: GOLDDE 0x00570bc0 */

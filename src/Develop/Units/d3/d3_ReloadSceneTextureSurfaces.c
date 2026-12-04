@@ -1,5 +1,5 @@
-
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* Both zero stores occur in the native callback count path. */
 
@@ -14,8 +14,6 @@ typedef struct D3_TEX_RELOAD_REC {
 
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
-extern int g_6b8af0;
 
 void __cdecl d3_LoadTextureSurfaceTl(D3_TEX_RELOAD_REC* r);
 

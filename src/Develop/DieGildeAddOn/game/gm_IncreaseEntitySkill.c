@@ -1,15 +1,12 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_66413c;
 extern float g_66416c;
-extern float flt_0_6;
 extern float g_6629d0;
 extern float flt_1_0;
 extern float g_665368;
 
 float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_RequestModifyEntityLevel(int, int, int);
 
 /* ADDRESS: GOLDDE 0x005be4e0 */
 int __cdecl gm_IncreaseEntitySkill(unsigned char* e, int idx)

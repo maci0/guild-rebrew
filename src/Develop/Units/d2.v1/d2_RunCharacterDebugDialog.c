@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int main_LoopFlags;
 
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl io_AppendText(char*, ...);
@@ -11,7 +10,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl main_RunFrameLoop(void*, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl d2_SetFormVisibility(int, int);
 void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
 void __cdecl cm_SendLogAction(char*);

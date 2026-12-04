@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x3c
@@ -28,7 +29,6 @@ struct item {
 
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 /* ADDRESS: GOLDDE 0x00565370 */

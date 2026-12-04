@@ -8,7 +8,7 @@ typedef struct Kind {
 } Kind;
 // SIZE 0x24d
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
 char* __cdecl gm_AddObjekt(void);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
 float __cdecl eval_ObjektPreis2Credits(int k, int n);

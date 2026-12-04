@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_file_obj.h"
-extern char* d2_FileObjTable;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_67d4e0[];
 
 #include "Develop/Units/Error/error_message.h"

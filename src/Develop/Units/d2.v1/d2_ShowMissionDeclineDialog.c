@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6024c8[];
 extern char g_6024c4[];
 extern int g_14673a0;
@@ -7,11 +6,9 @@ extern int g_f8a668;
 extern int g_6f22a0;
 
 int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl io_AppendText(int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_FreeWindowSlot(int);
 
 void __cdecl d2_ShowMissionDeclineDialog(int flags)
 {

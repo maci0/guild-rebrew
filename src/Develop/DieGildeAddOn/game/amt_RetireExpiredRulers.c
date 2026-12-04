@@ -1,13 +1,12 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char gm_EntitySlotTable[];
 
 int __cdecl amt_FindOfficeSlotByType(int, void*);
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 int* __cdecl gm_LookupHistoricalEntry(int, int*);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-void __cdecl cm_RequestKillSpieler(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 

@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #define WIRT_ENTITY_BASE 0x770b80
 #define WIRT_ENTITY_ACTIVE 0x770b88

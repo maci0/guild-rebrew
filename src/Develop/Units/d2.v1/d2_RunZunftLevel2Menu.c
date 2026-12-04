@@ -1,12 +1,10 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern int g_14aac94;
 extern char g_6aafac[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl amt_CanUpgradeBuildingTier2(char*);

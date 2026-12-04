@@ -1,6 +1,4 @@
-
-
-char* __cdecl hp_FindProdSettingNode(int);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x005968d0 */
 void __cdecl hp_SetProdSettingScale(char* entity, int scaleBits)

@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) int __stdcall AIL_set_stream_loop_count(int, int);
-extern int msx_Initialized;
 
 
 int __cdecl msx_FindStreamIndex(int);

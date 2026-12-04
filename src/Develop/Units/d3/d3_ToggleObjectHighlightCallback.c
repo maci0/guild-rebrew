@@ -1,4 +1,4 @@
-extern volatile int gm_GameTicks;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_InvalidateSubTreeFlags(char* p, int a);
 

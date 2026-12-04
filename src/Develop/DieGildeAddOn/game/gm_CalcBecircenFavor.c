@@ -1,7 +1,4 @@
-
-
-
-int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a2);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004831b0 */
 int __cdecl gm_CalcBecircenFavor(unsigned short* a, unsigned short* b, int k)

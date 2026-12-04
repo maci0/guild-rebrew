@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_85a0a2[];
 extern char g_6653a0[];
 extern char gm_SlotTableKindView[];
@@ -8,9 +9,7 @@ extern char gm_SlotTableKindView[];
 
 #include "Develop/client_types.h"
 
-extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
-extern int d3_CurrentContextIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern int __cdecl gm_CalcPersonWealth(int);
 extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -25,7 +24,6 @@ extern void __cdecl cm_SendCopyEntityData(void*);
 extern unsigned short __cdecl gm_RandomMod(int);
 extern void __cdecl gm_AddTime(void*, int, int, int);
 extern char s_6903e8[];
-extern unsigned char gm_PlayerCount;
 
 #pragma optimize("y", off)
 

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 typedef struct LockedRect {
@@ -47,7 +48,6 @@ typedef struct Tex {
 // SIZE 0x58
 
 int __cdecl d2_LockSurface(void* surface);
-int __cdecl d3_UnlockSurfaceHandle(void* surface);
 void __cdecl d2_UnlockSurface(Tex* tex);
 
 #if defined(REBREW_GOLD)

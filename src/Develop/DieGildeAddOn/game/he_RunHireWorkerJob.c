@@ -6,7 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int gm_EntityIdField;
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
@@ -24,10 +24,8 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl he_FreeAction(void*);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 int __cdecl cm_RequestAssignWorker(unsigned char*, int, int, int);
-void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 char* __cdecl gm_FindBuildingPrimarySlot(char*);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
@@ -81,7 +79,6 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 				*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
 
 
-
 				gm_AddTime(ctx + 0x52, 0, 0, 1);
 				*(int*) (ctx + 0x70) = *(int*) (ctx + 0x70) + 1;
 				return;
@@ -119,7 +116,6 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 		    *(int*) (ctx + 0xe0), s_675908);
 		*(int*) (ctx + 0x70) = 3;
 		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
-
 
 
 		gm_AddTime(ctx + 0x52, 0, 0, 1);
@@ -170,7 +166,6 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 			return;
 		}
 		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
-
 
 
 		gm_AddTime(ctx + 0x52, 0, (gm_RandomMod(10) & 0xffff) + 0x1e, 0);

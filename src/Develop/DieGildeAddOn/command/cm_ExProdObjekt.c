@@ -5,15 +5,11 @@
 
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-short* __cdecl gm_ResolveParentEntity(short*);
 double __cdecl eval_ObjektPreis2Credits(uint, int);
 int __cdecl gm_EntityAccumulate(void*);
 
 OBJECT_INSTANCE* __cdecl gm_ff_Objekt(int, int, int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
-int __cdecl gm_RemoveObjectByType(void**, unsigned int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
-
 
 
 /* ADDRESS: GOLDTL 0x004c8460 */

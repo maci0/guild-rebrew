@@ -1,12 +1,10 @@
-extern char gm_CityStatsBuffer[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_99f5e4;
 extern int g_99f5e8;
 extern int g_99f5ec;
 extern int g_99f604;
 extern float g_99ec14;
 extern char gm_LastCityPopTime[];
-extern float gm_CityPopulation;
-extern float gm_TargetCityPopulation;
 #include "Develop/client_types.h"
 extern Rec24_99f5a0 gm_DisasterState;
 extern char g_99f6a0[];

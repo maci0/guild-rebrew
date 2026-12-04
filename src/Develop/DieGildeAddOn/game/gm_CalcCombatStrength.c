@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int* __cdecl gm_GetEquippedCombatGear(char*);
-float __cdecl gm_GetEntityHealthRatio(char*);
 
 
 /* ADDRESS: GOLDTL 0x004ce8b0 */

@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Ent {
 	int id;
 	int handle;
@@ -20,14 +21,9 @@ typedef struct Race {
 	char pad242[0x24d - 0x242];
 } Race;
 
-extern char gm_EntitySlotTable[];
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern unsigned char gm_ActiveTownIndex;
 extern char g_67e33c[];
 
 unsigned short __cdecl gm_RandomMod(int n);
@@ -37,7 +33,6 @@ void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
 void __cdecl cm_SendCopyEntityData(char* msg);
 void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-int __cdecl main_GetLanguage(void);
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);
 void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
 

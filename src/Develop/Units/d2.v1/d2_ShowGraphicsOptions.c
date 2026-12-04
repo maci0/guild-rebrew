@@ -1,5 +1,7 @@
 /* Gold native settings/labels and two-button UI verified at 0x005d6120. */
-extern unsigned char main_ResolutionIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_menu_options_gfx[17];
 #if defined(REBREW_GOLD)
 #define GFX_OPTIONS_FRAME_FLAGS (0x760638)
@@ -133,8 +135,6 @@ extern char str_menu_options_gfx[17];
 
 extern int d2_DialogButtonAction;
 int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
@@ -142,18 +142,12 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeLabel(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_RunAdvancedGfxOptionsDialog(void);
 int __cdecl d2_GetControlValue(int);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl d3_ApplyGraphicsOptions(void);
-void __cdecl io_LoadIniSettings(void);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

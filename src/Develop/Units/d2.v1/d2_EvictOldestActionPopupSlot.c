@@ -1,10 +1,10 @@
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern pos14_7f4c00 gm_GameTime;
 extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005455b0 */

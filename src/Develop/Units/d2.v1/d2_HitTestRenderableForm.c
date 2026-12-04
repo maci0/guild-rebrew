@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
 char* __cdecl d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -117,7 +118,6 @@ found:
 	HIT_PX = px;
 	HIT_PY = screenY;
 	strcpy((char*) HIT_TEXTURE_NAME, obj);
-
 
 
 	windowIndex = *(int*) (q - 0x14) - 1;

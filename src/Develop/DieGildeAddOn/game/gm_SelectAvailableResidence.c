@@ -2,8 +2,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct { int word[2]; } QUERY_LIMIT;
-int __cdecl gm_GetBuildingSlotLimits(int, int*);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_TransformPoint(int, int, float*);

@@ -1,11 +1,10 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern unsigned char* lpGebaeudePROT;
 extern int gm_AllEntitiesControllable;
 
 int __cdecl gm_MapBuildingCatToGuildSlot(int);
-int __cdecl gm_CheckStatLevel(int, int);
 
 /* ADDRESS: GOLDDE 0x00576090 */
 int __cdecl gm_GetBuildingUiFlags(unsigned short* who, unsigned char* p, short* cmd)

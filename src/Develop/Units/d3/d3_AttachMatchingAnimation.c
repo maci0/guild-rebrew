@@ -1,8 +1,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl StripPathAndExt(char* path);
 
 /* ADDRESS: GOLD 0x0040e2b0 */
 /* ADDRESS: GOLDTL 0x0040f1c0 */

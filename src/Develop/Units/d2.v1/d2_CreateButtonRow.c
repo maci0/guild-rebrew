@@ -2,6 +2,7 @@
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -14,7 +15,6 @@ extern char* d2_Controls;
 
 int __cdecl d2_MeasureTextWidth(char* s, int font);
 int __cdecl d2_AddWindowTextButton(int a1, int a2, int a3, int a4, int i);
-void __cdecl d2_SetElementWidth(int a1, int a2);
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif

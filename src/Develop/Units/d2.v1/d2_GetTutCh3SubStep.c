@@ -1,7 +1,4 @@
-
-
-
-extern char* sv_SelectedBuilding;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDE 0x00565a20 */

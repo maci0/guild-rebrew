@@ -1,4 +1,4 @@
-extern int g_6b89c0;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl d3_FreeSkyDome(void*);

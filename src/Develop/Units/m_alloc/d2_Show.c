@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 
 typedef struct
@@ -11,7 +12,6 @@ typedef struct
 } fcn_004659c0_Def;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 extern int g_772508;
 extern int g_67d36c;
 extern FILE* g_772564;

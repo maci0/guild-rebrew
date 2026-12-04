@@ -1,7 +1,6 @@
-extern int d2_RouteRadioGroupId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
-
-void __cdecl d2_ClearRadioGroup(int);
 
 /* ADDRESS: GOLDDE 0x004abee0 */
 void __cdecl d2_ResetRouteRadioGroup(void)

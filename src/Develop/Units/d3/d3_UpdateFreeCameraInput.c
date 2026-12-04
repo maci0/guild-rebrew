@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float flt_100_0;
 extern float g_66293c;
 extern float g_6628fc;
@@ -17,9 +19,7 @@ extern int g_14ce900;
 extern int g_14ce860;
 extern int g_14ce864;
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern short io_PolledCursorState;
-extern short io_PolledCursorY;
 extern char io_ShiftKeyDown;
 extern char g_14cf71d;
 extern char g_14cf70f;
@@ -33,14 +33,12 @@ extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern int d3_ActiveCamera;
 
-void __cdecl d2_ToggleMouseClipBounds(int flag);
 void __cdecl io_SetMouseCursorPos(int x, int y);
 char __cdecl d3_StepObjectBasisTransform(int obj, float* a1, float* a2, int g, char* a5,
 	char* a6);
 void __cdecl d3_SetNodePosition(int h, char* p);
 void __cdecl d3_SetObjectRotation(int h, char* p);
 void __cdecl UpdateSceneLighting(int a);
-char __cdecl d3_HandleDebugCameraHotkeys(void);
 
 /* ADDRESS: GOLDTL 0x00449130 */
 int __cdecl d3_UpdateFreeCameraInput(void)

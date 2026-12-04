@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 #include <stdlib.h>
 typedef struct Combo {
@@ -40,7 +42,6 @@ typedef struct ComboList {
 #define D2_CTRL_HIDDEN value_048
 #endif
 
-extern short io_ActiveCursorY;
 extern unsigned char io_LastKeyScancode;
 extern unsigned char io_RightShiftKeyDown;
 extern unsigned char io_ShiftKeyDown;
@@ -57,7 +58,6 @@ extern int g_100f89c;
 extern int g_100f940;
 extern int g_100f950;
 
-void __cdecl d2_DestroyElement(int id);
 int __cdecl d2_MeasureTextWidth(char* s, int font);
 void __cdecl d2_PositionControl(int x, int y, int slot);
 int __cdecl d2_CreateElement(int x, int y, int a3);

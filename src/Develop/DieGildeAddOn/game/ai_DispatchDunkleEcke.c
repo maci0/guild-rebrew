@@ -1,14 +1,6 @@
-
-
-
 #include "Develop/client_types.h"
 #pragma pack(push, 1)
 // SIZE 0xe
-
-
-
-
-
 
 
 // SIZE 0xf8
@@ -29,10 +21,9 @@ typedef struct {
 #pragma pack(pop)
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
 void __cdecl cm_SendCopyEntityData(MsgF8* m);
 void __cdecl gm_ModifyHealth(int id, int v);

@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
@@ -12,8 +13,6 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl he_RollTripletEventScores(char*, unsigned short*, unsigned short*);
-int __cdecl gm_CalcWerbungSteps(int, int);
 
 /* ADDRESS: GOLDTL 0x0054c800 */
 /* ADDRESS: GOLDDE 0x00532ca0 */

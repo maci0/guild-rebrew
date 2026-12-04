@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x004a9080 */

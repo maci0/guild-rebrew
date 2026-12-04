@@ -4,7 +4,6 @@ extern float g_6660f0;
 extern float g_6660e8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
-extern volatile int gm_GameTicks;
 
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);

@@ -1,4 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
 /* SIZE 0x70 */
 typedef struct Tex {
 	char name[0x40];
@@ -20,7 +21,6 @@ typedef struct Tex {
 
 extern unsigned char g_6b7ff8;
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 extern int g_67bd2c;
 
 int __cdecl d3_ResolveTexturePath(char* name);

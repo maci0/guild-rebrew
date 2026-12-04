@@ -13,25 +13,15 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 
-
-
-
-
-
-
-
-
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* lpObjektePROT;
 extern unsigned char d2_WindowElementIdView[];
-extern int d2_CurrentWindowId;
 extern int g_775334;
 
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DestroyElement(int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl d2_AddWindowField(int, int, int, int, int);
 int __cdecl d2_GetControlValue(int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);

@@ -2,10 +2,10 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char *__cdecl gm_GetGuildHall(int);
 OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, ...);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-extern char *g_item_def_table;
 OBJECT_INSTANCE*__cdecl gm_NextEntityQueryMatch(void);
 
 /* Native body ends at 0x4b03d6; the stored 448-byte extent adds 10 alignment NOPs. */

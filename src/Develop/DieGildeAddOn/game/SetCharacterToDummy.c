@@ -1,13 +1,11 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-
+#include "Develop/Units/d3/d3_object.h"
 
 
 extern float d3_UnitAxisVectors[3];
-extern char* evt_CurrentScript;
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 void __cdecl d3_TransformDirection(char* src, float* v, float* out);
-float __cdecl d3_SignedPlanarAngle(float* a, float* b);
 void __cdecl d3_SetObjectRotation(char* h, float* v);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 

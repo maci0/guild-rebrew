@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void *memset(void *, int, unsigned int);
 int __cdecl io_FormatTextBuffer(void *, int, int);
 int __cdecl d2_ShowPrivilegMessage(void *, int, int);
 
-extern char str_fmt_s[];
 /* ADDRESS: GOLDTL 0x004f8730 */
 /* ADDRESS: GOLDDE 0x004e4510 */
 int __cdecl gm_HandlePrivilege24(char *dx, int *si)

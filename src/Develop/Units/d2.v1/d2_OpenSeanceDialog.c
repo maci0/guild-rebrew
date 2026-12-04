@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -28,12 +26,7 @@ struct result {
 	struct rec44 rec;
 };
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b5650;
 extern int g_14b5654;

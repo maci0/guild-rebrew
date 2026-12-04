@@ -9,7 +9,6 @@ extern int __cdecl d2_AddElementToWindow(int, int, int, int);
 extern void __cdecl d2_SetElementImage(int, int);
 extern void __cdecl d2_PositionControl(int, int, int);
 extern void __cdecl d2_UpdateProduktionSlotTile(int, int, int *, int, int, int);
-extern void __cdecl ResetDisplayCounters(void);
 extern int __cdecl d2_GetControlValue(int);
 extern void __cdecl d2_SetDisplayCounter(int, int);
 

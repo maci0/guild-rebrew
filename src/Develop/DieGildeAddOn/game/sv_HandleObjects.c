@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* d2_SelectedPerson;
 extern char* sv_ClickedObjekt;
 extern char* d2_HoveredSceneObject;
@@ -25,14 +27,11 @@ extern char g_7e2714[];
 extern char* d2_SelectedItem;
 extern char* d2_SelectedBuilding;
 extern int g_14ce8cc;
-extern int d3_ActiveCameraAnimation;
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern int g_6a3764;
 extern int g_6a376c;
 extern int g_6a3768;
 extern int g_6a3770;
-extern int d2_HoveredWindow;
 extern int g_67d8d4;
 extern char* lpObjektePROT;
 extern char* g_77479c;
@@ -46,7 +45,6 @@ extern char s_6a301c[];
 extern int g_6a256c;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
-extern void __cdecl d3_AnimateCameraToNode(char*, int);
 extern int __cdecl gm_GetEntityUiFlags(int, int, int, void*);
 extern void __cdecl sv_ClearObjectSelection(void);
 extern void __cdecl d3snd_PlayObjectClickSound(char*);

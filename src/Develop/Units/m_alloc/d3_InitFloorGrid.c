@@ -1,4 +1,4 @@
-void* __cdecl m_alloc(unsigned int size, const char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl d3_InitializeGridCell(char* cell, int a, unsigned char b);
 void __cdecl d3_BuildFloorGeometry(void* g);
 

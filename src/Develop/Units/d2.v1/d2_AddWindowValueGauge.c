@@ -1,17 +1,14 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
 // SIZE 0x3cc
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
-int __cdecl d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
-int __cdecl d2_AddWindowChild(int id, int win);
 
 /* ADDRESS: GOLDTL 0x004677e0 */
 /* ADDRESS: GOLDDE 0x0045b210 */

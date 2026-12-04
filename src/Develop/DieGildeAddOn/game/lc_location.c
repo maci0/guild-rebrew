@@ -1,13 +1,11 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 extern int g_14ab9d0;
 extern char g_6ab158[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunKerkerplanDialog(int);
-extern int main_LoopFlags;
-extern volatile int tb_TimerPaused;
 extern char gm_InWorldHud;
 extern char io_LastKeyScancode;
 extern char g_6a2e68[];

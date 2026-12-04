@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <windows.h>
 extern char str_i_x_i_x_i_s[18];
 extern char str_s_s_i_i_i_i[20];
@@ -17,13 +18,10 @@ typedef struct {
 	unsigned char d4[8];
 } Guid;
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
 T41b1c0* __cdecl d3_GetFormatName(int a1);
 int __cdecl d3_GetFormatBpp(int a1, int a2);
 char* __cdecl d3_FormatGuid(Guid* g, char* out);
 char* __cdecl d3_FormatDisplayMode(int* v, char* buf);
-void __cdecl io_WriteRegistryString(int a1, int a2, char* a3);
-void __cdecl io_CloseRegistryKey(int a);
 int __cdecl sprintf(char* buf, char* fmt, ...);
 
 /* Dialog procedure for the spionage message box: WM_INITDIALOG fills the

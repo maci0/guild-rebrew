@@ -27,6 +27,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #define D(a) (*(int *)(a))
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned short *)(a))
@@ -45,17 +46,14 @@ int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl d2_OpenPokerDialog(void);
 int __cdecl gm_InitCardGame(char *, void *);
-void __cdecl d2_DestroyCardGameForm(void);
 unsigned short __cdecl gm_StepCardGameRound(void);
 void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_UpdateCardGameBetGauge(int);
 int __cdecl d2_ShowModalMessageBox(char *, int);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl d2_ShowPokerHandsDialog(void);
 void __cdecl d2_LayoutCardGameRow(int, int, void *);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ReplaceActivePlayerCardSlot(int);
 
 /* ADDRESS: GOLDTL 0x005e6e00 */
 /* ADDRESS: GOLDDE 0x005c80b0 */

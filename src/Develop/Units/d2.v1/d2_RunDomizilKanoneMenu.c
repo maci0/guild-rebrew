@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern char* g_14b5494;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 char* __cdecl RegisterStatusText(char* name, char* path, int arg);
 int __cdecl main_RunFrameLoop(void* p, int mask);
 void __cdecl d2_RunDomizilKabinettDialog(int unused, char* p);

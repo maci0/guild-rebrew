@@ -1,15 +1,9 @@
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 
 extern unsigned char gm_ActiveTownIndex;
@@ -19,11 +13,9 @@ extern float g_6652c8;
 extern char g_6a5a10[];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl gm_AdjustOfficeHoldersFavor(unsigned short, int);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);

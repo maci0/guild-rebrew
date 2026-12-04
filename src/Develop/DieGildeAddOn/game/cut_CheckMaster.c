@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl sprintf(char*, char*, ...);
 int __cdecl cm_RequestSetCutsceneMaster(int*, char*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 
 

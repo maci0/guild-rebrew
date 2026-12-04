@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -28,17 +27,10 @@ typedef struct Chat {
 	char text[0x60];
 } Chat;
 
-extern char gm_EntitySlotTable[];
-extern char* d2_Controls;
 extern unsigned char g_6a2c14[8];
 extern int d2_QuickChatLastTick;
-extern int d2_CurrentWindowId;
 extern int g_14ac628;
-extern int io_RightButtonReleased;
-extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
 extern char g_7e3a60[];

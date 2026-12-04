@@ -1,6 +1,8 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_774714;
 extern int g_774950;
 #include "Develop/client_types.h"
@@ -16,28 +18,13 @@ extern int g_7747cc;
 extern int g_6b5c2c;
 extern int g_774978;
 extern char* d2_SelectedBuilding;
-extern char* sv_SelectedBuilding;
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 
-void __cdecl gm_AdvanceGameClock(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void __cdecl he_TickEventDeals(void);
-void __cdecl cm_InitCrimeRecords(void);
-void __cdecl gm_ResetCityStats(void);
 int __cdecl d3_AcquireModel(char*, char*);
 int __cdecl sb_LoadSampleBank(char*, int);
-void __cdecl msx_SetFadeDuration(int);
-void __cdecl d2_CreateEventBar(void);
-void __cdecl d3_ClearSceneObjectCache(void);
-void __cdecl d2_ClearStatusTextSlots(void);
-void __cdecl gm_SessionInitNoop(void);
-void __cdecl gm_AllocAmbientAnimals(void);
-void __cdecl ch_ResetGridAndUniverseCache(void);
-void __cdecl d2_ResetBookmarkSlots(void);
 void __cdecl d3_ResetSceneContextIndices(void);
-void __cdecl cut_InitCutsceneRegistry(void);
 
 /* ADDRESS: GOLDDE 0x00526430 */
 void __cdecl gm_InitGameSession(void)

@@ -7,6 +7,7 @@
 #include <stdio.h>
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct { int left, top, right, bottom; } SHAPE_PACK_RECT;
 typedef struct { int word[6]; } SHAPE_PACK_HDR;
 
@@ -21,8 +22,6 @@ extern char g_772c44[];
 void* __cdecl m_alloc(int, char*);
 void __cdecl m_FreeTracked(void*);
 void __cdecl ReportClientMessage(char*);
-char* __cdecl d2_GetShapeListEntry(char*, int);
-int __cdecl d2_ComputeShapeSheetSizes(int, int, int, int*, int*, int);
 int __cdecl d2_DrawShapeToArgbSurface(int, int, char*, char*);
 int __cdecl d2_BlitRgb24ShapeToSurface(int, int, char*, char*);
 D2_SHAPE_ENTRY* __cdecl d2_AllocShapeBuffer(int, int);
@@ -32,7 +31,6 @@ int __cdecl d2_LockSurface(char*);
 void __cdecl d2_UnlockSurface(char*);
 void __cdecl d2_UpdateTextureBytes(char*);
 void __cdecl d2_ReleaseSurface(char*);
-int __cdecl d2_NextPowerOfTwo(int);
 D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char*, int);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
 

@@ -1,19 +1,12 @@
-extern int cut_SkipMode;
-extern int d3_CurrentFloor;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_77666a;
-extern int* cut_ActiveCutscene;
-extern int d2_ScreenSurface;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int g_772f4c;
-extern int evt_ActiveContextId;
-extern int d3_ActiveScene;
-extern int evt_LastGfxScriptId;
 extern int g_68bfc4;
 extern unsigned char* g_772f50;
-extern int d2_ScreenHeight;
-extern int g_1040494;
-extern char g_67d67c[];
 
 typedef void(__cdecl* CutsceneUiCallback)(char*, int, char*, int);
 

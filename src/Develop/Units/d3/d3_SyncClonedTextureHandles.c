@@ -1,6 +1,5 @@
-
-
 // SIZE 0x70
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Tex {
 	char name[0x40];
 	int refs;
@@ -16,7 +15,6 @@ typedef struct Tex {
 } Tex;
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 
 /* ADDRESS: GOLDDE 0x00451dd0 */
 void __cdecl d3_SyncClonedTextureHandles(Tex* t)

@@ -1,10 +1,9 @@
 #include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
 int __cdecl gm_ResolveEntityById(int*, char**, int*, int);
 int __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
-short* __cdecl gm_ResolveParentEntity(short*);
 int __cdecl gm_CheckInventoryCapacity(int, int, int);
 int __cdecl gm_QueryEntitySum(int, char);
 

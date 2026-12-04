@@ -1,5 +1,3 @@
-
-
 #include <stdio.h>
 #include <string.h>
 
@@ -35,11 +33,9 @@ typedef struct Slot {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
 extern char str_empty[];
 extern char* d2_Controls;
 extern char* g_14b52c0;
-extern unsigned char gm_ActiveTownIndex;
 
 Group* __cdecl gm_QueryEntities(int a, int b, int c, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);

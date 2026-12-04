@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char gm_ActiveTownIndex;
 
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);

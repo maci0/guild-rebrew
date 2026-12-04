@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char* __cdecl ahm_GetWorkshopOwner(char*);
-float __cdecl ahm_GetEssenceValue(char*, int);
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 /* ADDRESS: GOLDTL 0x004ee160 */

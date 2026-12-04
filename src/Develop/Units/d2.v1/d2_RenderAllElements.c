@@ -16,35 +16,26 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_77250c;
-extern int d2_DefaultFontId;
 #if defined(REBREW_GOLD)
 extern short g_00fb9070;
 extern short g_00fb9072;
 extern int tp_d2_SelectedControl;
 extern int d2_CurrentElementId;
 
-void __cdecl d2_UpdateAnimations(void);
 void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
 void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
 int __cdecl d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
 int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
 int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
 int __cdecl d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
-void* __cdecl d2_GetResourceData(int idx);
 int __cdecl d2_GetResourceBankEntry(int obj, unsigned int idx);
 int __cdecl d2_FindResourceByName(const char* name);
-void __cdecl d2_DrawFieldSliderPopup(char* f, int surf);
-void __cdecl d2_DrawElementTooltip(char* e);
 int __cdecl d2_SetCurrentFont(int font);
 void __cdecl d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
 int __cdecl d2_RenderWrappedText();
 void __cdecl d2_AddDirtyRect();
 void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e);
-void __cdecl d2_DrawValueGauge(int a0, int a1);
-void __cdecl d2_DrawTextButton(int a0, int a1);
-void __cdecl d2_DrawField(int idx, int surf);
 void __cdecl d2_DrawWindow(int a0, int a1);
-void __cdecl d2_DrawBitmapElement(int idx, int surf);
 void __cdecl d2_DrawAnimSlotFrame(int slot, int dst);
 int __cdecl d2_QueryElementResourceSize(int id, int* out, int* out2);
 void __cdecl d2_StepFadeOverlay(void* s);
@@ -68,27 +59,19 @@ extern float flt_0_0;
 extern double g_6629c8;
 extern float g_67d3c0[];
 
-void __cdecl d2_UpdateAnimations(void);
 void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 void __cdecl d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
 int __cdecl d2_DrawScaledSpriteQuad(int x, int y, int surf, void* s, int idx, float scale, int tint);
-void* __cdecl d2_GetResourceData(int idx);
 int __cdecl d2_FindResourceByName(const char* name);
-void __cdecl d2_DrawFieldSliderPopup(char* f, int surf);
-void __cdecl d2_DrawElementTooltip(char* e);
 int __cdecl d2_DrawMouseCursor(int x, int y);
 void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
 void __cdecl d2_UpdateAllScreenFades(void);
 void __cdecl d2_SelectFont(int font);
 void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 void __cdecl d2_SetSurfaceClipRect(int a, int b, int c, int d, char* e);
-void __cdecl d2_DrawValueGauge(int a0, int a1);
-void __cdecl d2_DrawTextButton(int a0, int a1);
-void __cdecl d2_DrawField(int idx, int surf);
 void __cdecl d2_DrawWindow(int a0, int a1);
-void __cdecl d2_DrawBitmapElement(int idx, int surf);
 void __cdecl d2_DrawAnimationSlot(int i, int tex);
 void __cdecl d2_GetElementResourceSize(int a, int* w, int* h);
 #endif

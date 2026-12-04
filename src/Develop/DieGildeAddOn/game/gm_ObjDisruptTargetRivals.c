@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 // SIZE 0x50
@@ -17,13 +14,7 @@ typedef struct {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 extern __int64 gm_TargetPersonTypeMask;
@@ -35,10 +26,8 @@ unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bfbd0 */
 int __cdecl gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)

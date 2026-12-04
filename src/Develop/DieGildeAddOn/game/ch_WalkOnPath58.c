@@ -4,6 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/Units/vfs/vfs.h"
 
 extern int __cdecl sprintf(char* buf, const char* fmt, ...);
 
@@ -11,8 +12,6 @@ extern int __cdecl sprintf(char* buf, const char* fmt, ...);
 extern unsigned char ch_SceneDebugSwitch;
 extern int g_6b5c2c;
 extern int g_6b5c30;
-extern unsigned int ch_LastUpdateTime;
-extern int d3_ActiveScene;
 
 extern int __cdecl d3sm_GetObjectSuperMap(char*);
 extern void __cdecl d3_RemoveObjectAnim(char*);
@@ -23,14 +22,11 @@ extern int __cdecl d3_FindAnimByName(char*);
 extern void __cdecl d3_ReleaseAnim(int, int);
 extern void __cdecl d3_RemoveObjectAnimation(int, char*);
 extern char* __cdecl ch_AttachAni(char*, char*, int);
-extern void __cdecl vfs_ToSlashes(char*);
 extern char* __cdecl ch_AdjustHeightToGround(char*);
-extern void __cdecl ch_EnsureCharacterMeshes(char*);
 extern void __cdecl d3snd_PlayObjectSound(char*, char*, int, float);
 extern char* __cdecl sb_PrepareVoice(int, char*);
 extern float __cdecl d3_ComputeYawToTarget(char*, float*);
 extern void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
-extern void __cdecl ch_FinishAni(char*);
 extern void __cdecl m_FreeTracked(char*);
 
 /* ADDRESS: GOLDTL 0x0040aa00 */

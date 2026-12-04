@@ -1,18 +1,17 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int cut_SkipMode;
 extern int g_68bfc0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern float g_662b28;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
-extern char cut_TrialVerdicts[];
 extern char g_9b1210[];
 extern char g_9b156c[];
 
 int __cdecl gm_GetLawEntry(int idx, void* dst);
-void __cdecl d2_SetFormVisibilityIfAllowed(int k, int flag);
-void __cdecl cut_StartSceneCutscene(char* scene);
-int __cdecl gs_CollectStraftatenByState(int key, int* out);
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl evt_StartGfxScript(int a1, int a2);
 void __cdecl cut_WaitForScript(int a1);
@@ -22,9 +21,7 @@ int __cdecl msx_StartAmbientTrack(char* snd, int flag);
 int __cdecl cut_RandMod(int n);
 void __cdecl msx_StartMusicIfAllowed(char* snd);
 int __cdecl sb_CheckVoicePlaying(int a1);
-void __cdecl cut_WaitTicks(int dur);
 void __cdecl d2_SetForm(int k, int i);
-int __cdecl gm_CalcTrialCourtFee(unsigned short* a, unsigned short* b);
 unsigned int* __cdecl gm_SelectEntityHeadSet(unsigned int a0);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl sprintf(char*, const char*, ...);
@@ -37,16 +34,13 @@ int __cdecl gm_CalcTrialTortureRounds(void* m);
 void __cdecl cut_EvaluateTortureStep(void* m);
 int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
 void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 int __cdecl gm_HasActiveSpecialObject(int a, int b);
 void __cdecl gm_ValidateProzessCharge(int a, int b);
 void __cdecl cut_FormatProzessPunishment(int a, int b, char* s);
 void __cdecl cut_ExecuteProzessPunishment(int a, int b, int c, int d, int e);
 int* __cdecl gm_GetEntityTableEntry(int a);
 void __cdecl gm_IncrementMissionActionCount(int a, int b);
-void __cdecl cut_FadeToBlack(void);
 void __cdecl msx_RestoreMusicIfAllowed(void);
-void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl msx_StopAmbientTrack(int a);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl cut_UnloadSampleBank(int a);
@@ -56,7 +50,6 @@ typedef struct S2d {
 } S2d;
 
 int __cdecl gs_FormatStraftatText(int a, S2d s, int c);
-int __cdecl gs_ClearStraftatenByIds(int a, int b, int* c);
 void __cdecl cut_RunTurnRound(unsigned int* a0, int a1);
 void* __cdecl memcpy(void*, const void*, unsigned int);
 

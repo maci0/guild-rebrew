@@ -22,14 +22,11 @@ extern int io_PolledCursorState[];
 extern int io_ActiveInputState[];
 extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl io_PollMouseInput(void);
 
 struct IO_CURSOR_STATE {
 	int v[0x13];
 };
 
-void __cdecl io_PollKeyboardInput(void);
-void __cdecl io_PollKeyboardInput(void);
 
 /* ADDRESS: GOLD 0x004113f0 */
 /* ADDRESS: GOLDTL 0x004125c0 */

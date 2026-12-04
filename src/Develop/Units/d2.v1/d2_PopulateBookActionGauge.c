@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char pad0[0x18];
@@ -27,7 +26,6 @@ typedef struct
 
 extern char* d2_Controls;
 extern char* g_14abbb0;
-extern char* txt_NoEntityName;
 
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 void __cdecl d2_SetLabelText(int, char*);

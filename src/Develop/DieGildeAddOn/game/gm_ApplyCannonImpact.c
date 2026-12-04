@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/client_types.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float flt_0_0002;
 extern float flt_0_005;
 extern float flt_0_03;
@@ -55,7 +56,6 @@ typedef struct CANNON_VEC3 {
 } CANNON_VEC3;
 
 int __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl d3_CalcObjectWorldBounds(float* a, float* b, char* ent);
 int __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
                          float a6, float a7, float a8, float a9, float* a10,
                          int a11, int a12, int a13);

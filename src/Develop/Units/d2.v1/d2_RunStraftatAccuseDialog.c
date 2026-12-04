@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 /* SIZE 0x21c */
 typedef struct {
@@ -12,7 +13,6 @@ extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_CurrentElementId;
 extern char g_6ac494[];
 
 float __cdecl gm_RandomFloat01(void);
@@ -29,7 +29,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestModifyHealth(int id, int k);
 float __cdecl gm_CalcSkillDuelScore(void*, unsigned short*, int);
 void __cdecl d2_DestroyForm(int);
 

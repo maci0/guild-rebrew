@@ -1,4 +1,4 @@
-void __cdecl he_InitTitleAward(char*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;

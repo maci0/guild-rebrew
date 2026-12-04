@@ -28,11 +28,7 @@ typedef struct {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 // SIZE 0x8
@@ -51,12 +47,10 @@ int __cdecl gm_ConvertUnitsToAmount(int, char);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 int __cdecl gv_AssignGraveyardField(Player*);
 int __cdecl cm_RequestAssignWorker(Player*, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 Handle* __cdecl cm_GetCommandResult(int);
 int __cdecl gm_CheckEntityType(Player*);
 Site* __cdecl gm_FindBuildingPrimarySlot(Player*);
-void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
 void __cdecl init_Betrieb(Player*);
 
 /* ADDRESS: GOLDDE 0x004fd8c0 */

@@ -1,8 +1,8 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_ResolveEntityById();
 int __cdecl gm_GetElapsedMinutes(void*, void*);
-void __cdecl gm_ChangeObjektZustand(int, int);
 void __cdecl gm_AddTime(void*, int, int, int);
 void* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SearchTable67(int);
@@ -15,7 +15,6 @@ void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned sh
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 
 /* One stage of the message-box tick; state lives at +0x70 of the caller's record. */
 /* ADDRESS: GOLDTL 0x0055f300 */

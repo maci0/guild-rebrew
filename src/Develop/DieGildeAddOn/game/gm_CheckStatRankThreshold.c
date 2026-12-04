@@ -1,9 +1,6 @@
-
-
-
 // gm_CheckStatRankThreshold — gm_GetOppositeStatIndex(a[0x164]) >= b[0x14].
 
-int __cdecl gm_GetOppositeStatIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004a29f0 */
 int __cdecl gm_CheckStatRankThreshold(char* a, char* b, int u)

@@ -74,7 +74,6 @@ typedef struct Ent {
 // SIZE 0x2f4
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern int g_77259c;
 extern int g_67d390;
@@ -84,7 +83,6 @@ extern char d2_Windows[];
 
 int __cdecl d2_CreateSurface(int* p, int kind);
 void __cdecl d2_ClearSurface(int h);
-int __cdecl d2_AllocateElement(void);
 int __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_AddElementToWindow(int x, int y, int id, int layer);
 

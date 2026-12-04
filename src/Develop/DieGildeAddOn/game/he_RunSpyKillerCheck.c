@@ -1,13 +1,11 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_SendCancelCharacterActions(int a1);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-float __cdecl gm_GetEntitySkill(char* entity, int idx);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl he_PostEntityMessage();
 

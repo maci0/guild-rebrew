@@ -3,15 +3,11 @@
  * retries until the session exists, then hands the session to the game and
  * tears the scene down. Returns 1 when the city path check fails, 2 when the
  * network scene check fails, 0 after a completed startup. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
-extern int d3_CurrentContextIndex;
-extern int d2_ScreenSurface;
-extern unsigned char gm_ActiveTownIndex;
-extern int nt_NetSyncFlags;
-extern char gm_TownTable[];
 #pragma intrinsic(strcpy)
-extern int d2_SuppressOverlay;
 
 int __cdecl sprintf(char *buf, const char *fmt, ...);
 char *__cdecl strrchr(const char *s, int c);
@@ -24,14 +20,11 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 void __cdecl d2_ShowNetworkLoadStatus(unsigned int a0);
 void __cdecl gm_InitCityAndTradeState(char a0);
-void __cdecl init_LocalData(void);
 void __cdecl gm_RestockTownMarket(char a0);
-int __cdecl ls_SendGame(char *path);
 int __cdecl ls_WaitAndLoadNetSave(void);
 void __cdecl main_PumpWindowMessages(void);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl sv_WaitForNetworkSync(int id);
-void __cdecl gm_UpdateMarketStockSlots(int i);
 void __cdecl cm_SendRandomMarktSlotDelta(int i);
 int __cdecl gm_ConvertUnitsToAmount(int timeout, char who);
 int __cdecl d3_FindFreeSceneContext(void);
@@ -48,7 +41,6 @@ int __cdecl cm_SendAllocClientSpieler(int a0, int a1, short a2, char a3, int a4,
                          char a5, char a6, char *a7, char *a8);
 int __cdecl cm_GetCommandStatus(int i);
 int __cdecl cm_GetCommandResult(int i);
-int __cdecl gm_AllocRandomMissionJob(int a0, int a1, int a2);
 int __cdecl d2_ShowMissionForEntity(int a0);
 int __cdecl cm_RequestMoveCredits(int a0, int a1, char a2, int a3);
 void __cdecl cm_SetGameSpeedSetting(int a0);

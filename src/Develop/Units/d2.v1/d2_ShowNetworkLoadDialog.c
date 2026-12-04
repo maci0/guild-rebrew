@@ -1,11 +1,9 @@
-
-
-
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6a3a80[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -15,11 +13,8 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 int __cdecl d2_CreateRadioGroup(int, int, int);
 void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_DestroyForm(int);
-int __cdecl ls_LoadNetworkSaveHeader(void);
-int __cdecl d2_ShowServerBrowser(int);
 
 /* ADDRESS: GOLDDE 0x00521820 */
 int __cdecl d2_ShowNetworkLoadDialog(void)

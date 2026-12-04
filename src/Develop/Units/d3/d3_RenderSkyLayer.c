@@ -1,6 +1,6 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern void * d3d_Device;
 extern int d3d_LastResult;
-extern void * d3_Direct3DDevice8;
 #if defined(REBREW_GOLD)
 void __cdecl d3d_LogResultError(const char*, int, const char*);
 void __cdecl d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);

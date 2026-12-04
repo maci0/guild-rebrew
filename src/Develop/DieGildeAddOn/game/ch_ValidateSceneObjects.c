@@ -1,4 +1,4 @@
-extern void __cdecl ch_ValidateObjectTables(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int __cdecl d3_TraverseSceneNoop(void);
 
 /* ADDRESS: GOLDTL 0x0042e400 */

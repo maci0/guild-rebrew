@@ -1,10 +1,8 @@
 extern char g_7e5fc0[];
 extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenSurface;
 extern int g_6a251c;
 extern volatile int gm_GameTicks;
-
 
 
 void __cdecl d2_SelectFont(int);

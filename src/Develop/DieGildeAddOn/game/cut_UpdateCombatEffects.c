@@ -2,6 +2,9 @@
 
 /* SIZE 0x4 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -23,7 +26,6 @@ extern double g_662ad8;
 
 char* __cdecl gm_LookupWeaponSpec(int);
 unsigned int __cdecl cut_RandMod(unsigned int);
-void __cdecl cm_RequestReduceLifespan(int, int, int);
 char* __cdecl gm_GetEquippedCombatGear(char*);
 int __cdecl gm_GetEntityControlMask(int, char*);
 unsigned char __cdecl d3_SetSubtreeVisible(int, unsigned char);
@@ -32,10 +34,7 @@ int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
 float __cdecl gm_CalcEntityFlatDistance(char*, char*);
 char* __cdecl gm_FindEntitySlot(char*);
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-float __cdecl d3_ComputeYawToTarget(char*, float*);
 void __cdecl d3_SetObjectEulerRotation(char*, int, float, int);
-void __cdecl d2_UpdateFloatingStatTexts(void);
 
 
 /* Ages the effect timers of the 32 tracked records, then drives their

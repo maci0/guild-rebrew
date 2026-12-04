@@ -1,6 +1,3 @@
-
-
-
 extern char s_6ad2f8[];
 extern char s_6ad2e8[];
 extern int main_LoopFlags;
@@ -22,7 +19,6 @@ extern int g_14ac5ac;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 extern char* g_7747b8;
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -36,7 +32,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/Msx/msx.h"
-void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeLabel(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
@@ -44,8 +39,6 @@ int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d2_GetControlValue(int);
 void __cdecl SetMasterVolume(int);
 int __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl msx_ApplyAudioSettings(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005c46a0 */

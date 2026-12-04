@@ -1,6 +1,4 @@
-extern float flt_0_6;
-extern float g_6628d8;
-extern float g_6628cc;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00507ed0 */
 /* ADDRESS: GOLDDE 0x004f3050 */

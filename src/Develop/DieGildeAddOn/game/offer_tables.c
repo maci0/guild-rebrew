@@ -1,46 +1,14 @@
 #include "offer.h"
 #include "entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 struct Ent;
 struct Cmd;
 
-int __cdecl gm_BoostEntitySkill1(void *entity, void *request);
-int __cdecl gm_BoostEntitySkill3(void *actor, void *request);
-int __cdecl gm_BoostEntitySkill4(char *entity, int *request);
 unsigned int __cdecl gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request);
-int __cdecl gm_ObjAdjustSkills(char* subject);
-int __cdecl gm_ObjApplyAction0x5b(char* e, char* action);
-int __cdecl gm_ObjBefriendOppositeGender(char* ent, int* arg);
 int __cdecl gm_ObjBefriendThreeRivals(struct Ent* ent, int* arg);
 int __cdecl gm_ObjBoostEntityHealth(struct Ent* ent, struct Cmd* cmd);
-int __cdecl gm_ObjBoostOneSkill(unsigned char* e, int* action);
-int __cdecl gm_ObjBoostTwoSkills(unsigned char* e, int* ctx);
-int __cdecl gm_ObjCreateMutualRivalry(char* e, char* request);
-int __cdecl gm_ObjCureFirstAffliction(char* entity);
 int __cdecl gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg);
-int __cdecl gm_ObjDrainRandomSkill(unsigned char* e, char* request);
-int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action);
-int __cdecl gm_ObjGrant2ActionPoints(char* p);
-int __cdecl gm_ObjGrantAffinity25(unsigned char* obj, int* arg);
-int __cdecl gm_ObjHalveWorkerLevel(char* cmd, char* arg);
-int __cdecl gm_ObjInflictTargetAffliction(char* cmd, char* action);
-unsigned int __cdecl gm_ObjLowerMutualAffinity(int actorRec, int eventArgs);
-int __cdecl gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg);
-int __cdecl gm_ObjSendMsg0xa4(char* obj);
-int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request);
-int __cdecl gm_ObjSetBuildingFlag0x1000(char* e, char* context);
-int __cdecl gm_ObjSetBuildingFlag0x2000(char* e, char* request);
-int __cdecl gm_ObjSetEntityFlag0x100000(char* e, char* action);
-int __cdecl gm_ObjSetEntityFlag0x200000(char* actor, char* action);
-int __cdecl gm_ObjSetEntityFlag0x400000(char* e, char* action);
-int __cdecl gm_ObjSpendThreeActionPoints(char* e);
-int __cdecl gm_ObjTriggerAction0x35(char* e);
-int __cdecl gm_ObjTriggerMultiCrimes(char* ent, int* arg);
-int __cdecl gm_ObjTriggerRandomCrime(char* ent, int* arg);
-int __cdecl gm_UseSkillModifier82Stats0And4(char* e, char* request);
-int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request);
-int __cdecl gm_UseSkillModifier82Stats3And5(char* e, char* request);
-int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target);
 
 #if defined(REBREW_GOLD)
 int __cdecl ai_PrivilegeAction33AlwaysAllowed(void);

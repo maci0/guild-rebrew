@@ -1,17 +1,5 @@
-
-
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_win.h"
-
-
-
-
-
-
-
-
-
-
 
 
 // SIZE 0x2f4
@@ -32,8 +20,8 @@ typedef struct {
 } Ent;
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char* d2_Controls;
 extern char str_empty[];
 
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);

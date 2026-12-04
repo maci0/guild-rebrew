@@ -1,6 +1,5 @@
-
-
 // SIZE 0x30
+#include "Develop/Units/Msx/msx.h"
 typedef struct {
 	int h;
 	char* sample;
@@ -16,13 +15,10 @@ typedef struct {
 	int f2c;
 } Voice;
 
-extern int sb_WaveDriver;
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6b7e90;
 extern int g_678dec;
-extern volatile int gm_GameTicks;
-int __cdecl msx_GetSampleStatus(int h);
 void __cdecl sb_StopVoice(Voice* v, int a);
 
 void __cdecl sb_StopAllVoices(int fade)

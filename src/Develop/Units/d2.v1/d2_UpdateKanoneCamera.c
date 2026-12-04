@@ -1,21 +1,13 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
-extern int g_14ce8d0;
 extern char g_14cf718;
-extern char g_14cf7c8;
-extern char g_14cf7cb;
-extern char g_14cf7cd;
-extern char g_14cf7d0;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern float flt_1_0;
 extern float flt_0_0;
-extern float g_6628bc;
 extern float g_662948;
 
-extern float g_662acc;
 extern float g_665f14;
 extern float g_665f18;
 extern float g_665f48;

@@ -8,15 +8,11 @@ typedef struct D2_SURFACE_DIM {
 } D2_SURFACE_DIM;
 
 int __cdecl d2_ClearSurface(char* surface);
-int __cdecl d2_DrawResource(int x, int y, int idx, int surface);
 int __cdecl d2_LockSurface(char* s);
-void __cdecl d2_RefreshTownView(unsigned char a0, int a1);
 void __cdecl d3_UnlockSurfaceHandle(void* s);
 void __cdecl d2_BlitSurfaceToSurface(int x, int y, int width, int height, void* src, int sx, int sy, void* dst);
 void* __cdecl d2_CreateOverlaySprite(int x, int y, int w, int h, char* textureName, int duration, int flags);
 int __cdecl main_RunFrameLoop(void* cb, int mode);
-void __cdecl d2_FreeOverlaySprite(void* node);
-void __cdecl d2_CenterWindowAxes(int index, unsigned char flags);
 
 /* ADDRESS: GOLD 0x00524050 */
 void __cdecl d2_ShowTownOverviewOverlay(void)

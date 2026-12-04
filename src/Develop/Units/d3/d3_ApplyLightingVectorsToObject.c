@@ -1,6 +1,5 @@
 /* Each existing block holds two 0x70-byte lighting presets. */
-extern unsigned char _dpad_6a2938[224];
-extern unsigned char _dpad_6a2a88[224];
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDE)
 #define LIGHT_DAY_ALT 0x64cee0
 #define LIGHT_NIGHT_ALT 0x64d030

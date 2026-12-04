@@ -6,6 +6,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/Error/error_message.h"
 #include "d2_plot_radius.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef D2_FORM_RECORD Obj;
 
@@ -19,12 +20,9 @@ extern char s_005feaf4[]; /* 0x005feaf4 */
 extern Win_1015f40 d2_Windows[0x60];
 extern char s_67d54c[];
 extern D2_FORM_RECORD d2_Forms[];
-extern int g_772534;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char s_67d7d0[];
 
-void __cdecl ReportClientMessage(const char* msg);
 void __cdecl d3_SafeReleaseSceneResource(void* tex);
 void* __cdecl d3_LoadTextureWithDefaultTint(const char* name, int a2);
 void __cdecl d2_LockSurface(void*);

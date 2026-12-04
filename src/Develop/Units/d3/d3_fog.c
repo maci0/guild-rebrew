@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float g_1042ce4;
 extern float g_1042a14;
 extern float g_1042588;
@@ -7,8 +9,6 @@ extern float g_10529d0;
 extern float d3_ViewportZFar;
 extern float g_1042a24;
 extern float g_1042a28;
-extern float d3_ProjectionDist;
-extern float d3_ViewportZNear;
 extern float g_1043288;
 extern float g_10529c4;
 extern float g_10529d4;
@@ -20,18 +20,9 @@ void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
 typedef long (__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
 
 
-
-
-
-
-
-
-
-extern int d3_FogColor;
 extern float g_10425fc;
 extern float g_104329c;
 
-void __cdecl d3_SetFogRange(float, float);
 void __cdecl d3_SetViewport(float, float, float, float, float, float, float, float, float);
 
 /* ADDRESS: GOLD 0x0043a610 */

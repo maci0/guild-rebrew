@@ -12,7 +12,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_SumBuildingComponentValues(int, int);
 int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_SetControlText(int, char*);

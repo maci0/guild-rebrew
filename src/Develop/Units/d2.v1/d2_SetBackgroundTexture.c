@@ -2,6 +2,7 @@
 
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern char s_67d54c[];
 
@@ -11,8 +12,6 @@ void* __cdecl d3_LoadTextureWithDefaultTint(const char* name, int a2);
 typedef D2_FORM_RECORD Obj;
 
 extern D2_FORM_RECORD d2_Forms[];
-extern int g_772534;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char s_67d7d0[];
 

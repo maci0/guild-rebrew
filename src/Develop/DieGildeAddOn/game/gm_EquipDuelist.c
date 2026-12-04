@@ -1,13 +1,8 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_773db4[];
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int __cdecl gm_FindFirstFreeDuelistSlot(int* a);
-void __cdecl gm_RemoveSpecialTableItems(char* u);
 int __cdecl cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 
 int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
 void __cdecl cm_RequestChangeAttribute(void);

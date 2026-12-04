@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_772f14[];
 void __cdecl d2_DestroyForm(int);
-void __cdecl cut_ClearStatusOverlaySlots(void);
-void __cdecl d2_ClearCombatHudSlots(void);
 
 /* ADDRESS: GOLDTL 0x004d7f70 */
 /* ADDRESS: GOLDDE 0x004c4ec0 */

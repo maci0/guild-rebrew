@@ -40,23 +40,13 @@ typedef struct {
 // SIZE 0xe
 
 
-
-
-
-
-
-
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_100e748;
-extern char gm_EntitySlotTable[];
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 extern LightState ai_MeisterDebugState;
 extern Master47de* g_100dc28;
 extern Ent47de* g_100dc2c;
 extern int g_100dc30;
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl gm_CanEvaluateMaster(char*);
 int __cdecl gm_AccumulateTyped2(void*);

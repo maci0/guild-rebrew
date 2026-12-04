@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct
 {
@@ -9,12 +10,8 @@ typedef struct
 } Req;
 // SIZE 0x14
 
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 extern char s_6aaf90[];
 extern unsigned char g_slot_table[414720];
 

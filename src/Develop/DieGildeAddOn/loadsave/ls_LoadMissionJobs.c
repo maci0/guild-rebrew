@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int f0;
 	int f4;
@@ -14,7 +12,6 @@ typedef struct {
 // SIZE 0x24
 
 extern signed char gm_SelectedMissionIndex;
-extern char gm_MissionJobs[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 

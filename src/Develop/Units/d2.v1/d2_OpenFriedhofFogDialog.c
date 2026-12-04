@@ -1,7 +1,8 @@
 /* Open the arena betting page: query the match, build the layout and poll
  * input until the page is closed. */
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern int d2_DialogCloseRequested;
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl io_FormatTextBuffer(char*, int, int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
@@ -15,7 +16,6 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeLabel(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -24,7 +24,6 @@ int __cdecl d2_CheckActionBlocker(int, int);
 void __cdecl cm_SendCopyEntityData(int*);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */

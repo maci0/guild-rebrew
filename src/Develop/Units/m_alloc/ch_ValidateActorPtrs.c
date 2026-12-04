@@ -1,3 +1,4 @@
+#include "Develop/Unassigned/unassigned.h"
 typedef struct VAL_SUB {
 	char pad_000[0x68];
 	void* f068;
@@ -15,7 +16,6 @@ typedef struct VAL_OBJ {
 } VAL_OBJ;
 
 extern int __cdecl m_is_tracked(void* p);
-extern void __cdecl DumpErrorContext(void);
 
 /* ADDRESS: GOLDTL 0x0042e260 */
 void __cdecl ch_ValidateActorPtrs(VAL_OBJ* o)

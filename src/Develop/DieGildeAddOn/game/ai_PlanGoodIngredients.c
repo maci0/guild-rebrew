@@ -6,41 +6,11 @@
 #include "Develop/DieGildeAddOn/game/ai_supply_candidate.h"
 
 
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
 extern int g_86805c;
 
-int __cdecl gm_CollectItemSuppliers(int type);
 int __cdecl ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 
 /* ADDRESS: GOLDTL 0x004868d0 */

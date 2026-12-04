@@ -1,12 +1,7 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char g_675908[];
-extern char str_dummy_TUER[];
 extern char g_6753fc[];
 
 char* __cdecl gm_LookupEntityRecordById(int id);
@@ -16,7 +11,6 @@ int __cdecl gm_CheckEntityType(char* e);
 int __cdecl init_AllocateGebaeudeSceneSlot(char* e);
 int __cdecl init_EnsureObjektSceneContext(char* q);
 void __cdecl d3_SelectSceneContext(int a, int b);
-char* __cdecl ch_SelectRandomDummy(void);
 void __cdecl ch_SpawnEntityCharacter(char* o, int h, int x, int y, int view, char* name);
 void __cdecl ch_PreloadCharacterMotions(char* v, int n, ...);
 void __cdecl ch_SetVisible(char* v, int a);

@@ -1,8 +1,5 @@
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
-extern int d2_ClipTop;
-extern int d2_DirtyMaxX;
-extern int d2_DirtyMinY;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLD 0x00468ea0 */
 void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {

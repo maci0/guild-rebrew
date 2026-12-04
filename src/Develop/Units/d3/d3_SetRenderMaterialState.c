@@ -1,22 +1,9 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-
-
-
-
-
-
-
-
-
-
 
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern VECTOR3 d3_SceneAmbientColor;
 extern float g_1052bd8;
 extern int g_1052bdc;
 extern char g_1052c40;

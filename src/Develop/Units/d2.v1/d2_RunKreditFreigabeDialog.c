@@ -1,8 +1,7 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_8680b4[];
 extern char gm_EntitySlotTable[];
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
 extern int g_774698;
 typedef unsigned char  u8;
 typedef unsigned short u16;

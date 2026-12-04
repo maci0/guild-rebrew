@@ -1,3 +1,5 @@
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 /*
@@ -17,10 +19,8 @@ extern int g_1040494;
 
 void* __cdecl m_alloc(int, char*);
 void __cdecl d2_FreeTutorialNodes(int*);
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 
 #pragma optimize("y", off)
-extern int d2_TutorialSampleBanks[6];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x567b90: addresses read from its body (D18) */
 #define ADDR_6A89DC 0x652c4c

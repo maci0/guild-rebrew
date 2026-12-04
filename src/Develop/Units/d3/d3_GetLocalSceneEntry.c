@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char lb_LocalClientId[];
-char* __cdecl d3_LookupSceneEntry(int);
 
 /* ADDRESS: GOLDTL 0x004ce1a0 */
 /* ADDRESS: GOLDDE 0x004bb950 */

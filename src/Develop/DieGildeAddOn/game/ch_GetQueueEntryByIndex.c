@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern char* ch_ActionQueuePool;
 
 typedef char slot_size_must_be_404[(sizeof(CH_QUEUE_SLOT) == 0x194) ? 1 : -1];
 

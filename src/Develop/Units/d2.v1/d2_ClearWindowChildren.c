@@ -9,10 +9,10 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 
-void __cdecl d2_DestroyElement(int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"

@@ -4,7 +4,6 @@ extern unsigned int g_699390;
 extern unsigned short g_699394;
 extern unsigned char g_773d90, g_773d98, g_773d99, g_773d9a, g_699396[2];
 extern unsigned short* g_773da4;
-unsigned short __cdecl gm_GetEntityType(short*);
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 /* ADDRESS: GOLDTL 0x00502a20 */
 int* __cdecl gm_FindNextQueryItem(void)

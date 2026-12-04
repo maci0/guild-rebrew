@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Slot {
 	int id;
 	int used;
@@ -23,7 +24,6 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern char* d2_Controls;
 extern int g_772528;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

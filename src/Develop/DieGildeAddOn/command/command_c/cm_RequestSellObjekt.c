@@ -4,11 +4,7 @@
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #pragma pack(1)
@@ -19,9 +15,6 @@ struct good {
 };
 #pragma pack()
 
-
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_AddObjekt(void);

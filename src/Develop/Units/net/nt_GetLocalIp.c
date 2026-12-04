@@ -1,8 +1,8 @@
+#include "Develop/Units/net/net.h"
 #include <windows.h>
 #include <winsock2.h>
 #include <string.h>
 
-extern int nt_WsaInitialized;
 extern char g_6b7d44[];
 
 /* ADDRESS: GOLDTL 0x00420d20 */

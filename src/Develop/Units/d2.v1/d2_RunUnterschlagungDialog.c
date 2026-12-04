@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -16,9 +18,7 @@ void __cdecl amt_ProcessPrivilegeIncome(u16 id, int a, void* out);
 int __cdecl gm_RandomMod(int a);
 int __cdecl _ftol(void);
 int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
-void __cdecl cm_RequestModifyHealth(int a, int b);
 int __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-int __cdecl cm_GetCommandStatus(int a);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl io_FormatTextBuffer(char* out, int id, ...);
 int __cdecl d2_ShowModalMessageBox(char* text, int a);
@@ -51,8 +51,6 @@ int __cdecl d2_RunUnterschlagungDialog(char* entity, int* request)
     u16* q;
 
     memset(frame + 5, 0, 15);
-
-
 
 
     *(int*) (frame + 0) = 0;

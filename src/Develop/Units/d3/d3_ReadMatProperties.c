@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs.h"
 typedef struct
 {
 	int pad0;
@@ -7,7 +8,6 @@ typedef struct
 	int base;
 } F4dRec;
 
-int __cdecl vfs_ReadByte(void* stream, void* dst);
 
 /* ADDRESS: GOLDTL 0x0044da90 */
 /* ADDRESS: GOLDDE 0x004437d0 */

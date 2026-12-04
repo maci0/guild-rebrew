@@ -1,8 +1,4 @@
-
-
-
-int __cdecl gm_RunDuelChallengeAction(char*, char*);
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3520 */

@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* txt_TextEntries[];
 extern int d2_CurrentWindowId, d2_DialogButtonAction, io_RightButtonReleased, d2_DialogCloseRequested,
@@ -41,7 +43,6 @@ typedef struct {
 
 int __cdecl gm_CalcPersonWealth(unsigned short);
 void* __cdecl d2_OpenTargetPicker(void*, int, int, int);
-int __cdecl amt_GetRoleLevel(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -59,15 +60,12 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl gm_CheckEntityStock(char*, int, char);
 int __cdecl d2_CheckActionBlocker(char*, int);
-int __cdecl he_HasNoActiveAssassinAction(void*);
 ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*);
 int __cdecl cm_SendCopyEntityData(FORGE_EVIDENCE_REQ*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #pragma pack(push, 1)
 typedef struct FORGE_ENTITY {

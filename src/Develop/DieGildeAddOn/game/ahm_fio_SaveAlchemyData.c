@@ -1,13 +1,12 @@
 struct VFS_DIR;
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/vfs.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int g_772fe0;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 extern struct VFS_DIR* vfs_RootDir;
-void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
-int __cdecl CloseVfsStream(void* stream);
 
 /* ADDRESS: GOLDTL 0x004edae0 */
 /* ADDRESS: GOLDDE 0x004d9f30 */
@@ -16,7 +15,6 @@ int __cdecl ahm_fio_SaveAlchemyData(void)
 	void* f;
 	unsigned int magic;
 	int i;
-
 
 
 	magic = 0x61486d52;

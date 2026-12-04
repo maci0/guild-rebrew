@@ -1,20 +1,15 @@
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
-extern int d2_CurrentWindowId;
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 int __cdecl amt_FindOfficeSlotsByKind(int, int, char*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl io_AppendText(char*, ...);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_GetSpecialOfficeId(void);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_OpenTagesordnungDialog(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005ce110 */

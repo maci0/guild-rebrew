@@ -9,6 +9,7 @@ typedef struct
 	char pad70[0x2f4 - 0x70];
 } Ctl;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	int x;
@@ -26,10 +27,7 @@ typedef struct
 	int x58;
 } Gauge;
 
-extern int d2_CurrentWindowId;
-extern int g_772534;
 extern char* d2_Controls;
-extern char* txt_NoEntityName;
 extern char str_empty[];
 
 #ifdef REBREW_GOLD
@@ -80,10 +78,8 @@ typedef struct
 	int win;
 } fcn_005b59c0_Gauge;
 
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char g_68c1c8[];
-extern char str_fmt_s[];
 
 void __cdecl d2_SetForm(int, int);
 #ifdef REBREW_GOLD
@@ -95,7 +91,6 @@ void __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
 void __cdecl d2_SetLabelText(int, char*);
 int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
 int __cdecl gm_GetEntityRelation(int a1, int a2);
 
 #if defined(REBREW_GOLD)

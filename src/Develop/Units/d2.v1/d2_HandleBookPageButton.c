@@ -1,6 +1,4 @@
-extern int d2_DialogButtonAction;
-extern int d2_DialogButtonAction;
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl d2_TurnBookPagesForward(void);

@@ -1,4 +1,4 @@
-extern char* ch_ActionQueuePool;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x0051fd00 */
 /* ADDRESS: GOLDDE 0x00508fd0 */

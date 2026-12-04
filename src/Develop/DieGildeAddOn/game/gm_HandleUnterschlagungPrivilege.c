@@ -1,7 +1,7 @@
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl d2_RunUnterschlagungDialog(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f6b40 */

@@ -13,6 +13,7 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* Native record strides: the walk frame is 0x58 bytes, the building frame
  * 0xc0. Indexing through these types is what turns the multiplies into the
@@ -72,18 +73,11 @@ int __cdecl d3_StepAnimFrame(ClampBlk flags, int v, int lo, int hi, int max);
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
-void __cdecl d3_AccumulateAnimDelta(char*, char*, int, int, int);
 void __cdecl d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
 void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_EvalHermiteSpline(float, float, float, float, float);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_ComputeSplineTangents(void*, void*, void*);
 void __cdecl d3_UpdateObjectAnimPose(char*);
 void __cdecl d3_FreeObjectAnimation(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-char __cdecl d3_UpdateAnimatedTextures(char*, unsigned int);
 
 
 /* Native frame slots, addressed through the aggregate. */

@@ -1,4 +1,4 @@
-int __cdecl FindStraftatIndexById(int key);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e1fa0: addresses read from its body (D18) */
 #define ADDR_9A3800 0x94b8c0

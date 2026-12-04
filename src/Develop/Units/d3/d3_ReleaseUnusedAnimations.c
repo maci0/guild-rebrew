@@ -1,9 +1,6 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
-int __cdecl d3_GetAnimSize(char*);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x0042deb0 */

@@ -1,10 +1,10 @@
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include <string.h>
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
 // SIZE 0x2d
@@ -19,10 +19,8 @@ typedef struct
 
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
-extern char gm_EntitySlotTable[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl FindStraftatIndexById(int b);
 
 /* ADDRESS: GOLDDE 0x004e2250 */
 int __cdecl gs_CollectEvidenceForTarget(int targetId, int* outIds, unsigned short holderSlot)

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char g_77e0a0[];
 extern short g_77e0a4;
@@ -10,16 +11,7 @@ extern int g_77e0a8;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl he_OpenHelpEvents(char*);
 
 /* ADDRESS: GOLDDE 0x00555fc0 */
 void __cdecl he_OpenProfessionHelpEvents(char* o)

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
 extern char str_1N3[5];
 
@@ -60,17 +61,9 @@ typedef struct D2_LAW_SCREEN_INFO {
 	int y;                          /* 0x08 */
 } D2_LAW_SCREEN_INFO;
 
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
-extern char* d2_Controls;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
-extern int d2_DialogButtonAction;
-extern char gm_EntitySlotTable[];
 
 void* __cdecl d2_LoadForm(short, short, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);

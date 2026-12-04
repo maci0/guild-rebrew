@@ -1,17 +1,13 @@
-extern char str_dollar_C[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_7f4c00[];
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 extern char g_6a5a10[];
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl d2_CloseActionPopup(char* a);
 void __cdecl he_FreeAction(char* a);
 int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e);
-void __cdecl he_ApplyAction0x92Favor(char* a);
-void __cdecl he_RemoveAction0x92Favor(char* a);
 void __cdecl d2_CenterDialogWindows(int id);
 void __cdecl d2_SetForm(int a, int b);
 void __cdecl d3snd_QueueSound(int a, int b, char* c, int d, int e);

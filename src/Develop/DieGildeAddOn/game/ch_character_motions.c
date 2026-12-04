@@ -3,16 +3,13 @@
 #include <string.h>
 
 #include "../../Units/d3/d3_animation.h"
-
-void __cdecl vfs_ToSlashes(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 
 
 #include "ch_motion.h"
 
 char* __cdecl d3_CreateMorphAnimation(char*, char*, char*, int, int, char*, char*, int);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
 #ifdef REBREW_GOLD
 int __cdecl d3_GetSceneContextIndex(char*);
 #else

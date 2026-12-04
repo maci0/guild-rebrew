@@ -1,13 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOnServer/server_internal.h"
 extern char str_empty[];
 extern char* txt_TextEntries[];
-extern char* g_14a5770[];
-extern char* g_14a6544[];
-extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 
 #include <string.h>
-extern char gm_TownTable[];
-extern char gm_EntitySlotTable[];
 
 int sprintf(char*, const char*, ...);
 char* __cdecl io_SelectDelimitedString(char*, int, int);
