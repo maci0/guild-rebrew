@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void  __cdecl d2_RunBeweiseSichtenDialog(void*, void*);
-void  __cdecl io_FormatTextBuffer(void*, int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void  d2_RunBeweiseSichtenDialog(void*, void*);
+void  io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e32c0 */
-int __cdecl he_HandleBeweiseSichtenRequest(void* entity, void* request)
+int he_HandleBeweiseSichtenRequest(void* entity, void* request)
 {
 	HE_ACTION_RECORD* p;
 

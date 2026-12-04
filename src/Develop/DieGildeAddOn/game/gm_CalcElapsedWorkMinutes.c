@@ -27,16 +27,16 @@ typedef struct
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 #define CLAMPF(v, lo, hi) MINF(MAXF((lo), (v)), (hi))
 
-int __cdecl gm_GetSeason(int* p);
-int __cdecl gm_GetElapsedMinutes(TimeKey* a, TimeKey* b);
-int __cdecl gm_CompareGameTime(Time* a, Time* b);
+int gm_GetSeason(int* p);
+int gm_GetElapsedMinutes(TimeKey* a, TimeKey* b);
+int gm_CompareGameTime(Time* a, Time* b);
 
 /* Interpolates the sync time between two dated times: the start record's
  * minute-of-day is scaled, the remainder is distributed over the days
  * between the records, and the end record's minute-of-day is scaled too. */
 /* ADDRESS: GOLDTL 0x0050c830 */
 /* ADDRESS: GOLDDE 0x004f75d0 */
-int __cdecl gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
+int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 {
 	float f1;
 	float f2;

@@ -32,36 +32,36 @@ extern char s_6aa328[];
 extern char s_68b7ac[];
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl d2_OpenDependencyDiagram(char*, char*, void*);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl gm_CollectGebaeudeUpgrades(char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ShowTechTreeEffects(char*);
-void __cdecl d2_UpdateDependencyDiagram(char*, char*);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-int __cdecl gm_CheckEntityStock(char*, int, char);
-int __cdecl d2_CheckFundsAndNotify(char*, int, int, char);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
-char* __cdecl gm_FindBuildingTreasury(char*);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_RequestModifyHealth(int, int);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl gm_GetEntityTableEntry(char*);
+void d2_DispatchTutorialInput(int, int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+int d2_OpenDependencyDiagram(char*, char*, void*);
+int d2_ShowModalMessageBox(char*, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int io_AppendText(char*, ...);
+void gm_CollectGebaeudeUpgrades(char*);
+int main_RunFrameLoop(void*, int);
+void d2_ShowTechTreeEffects(char*);
+void d2_UpdateDependencyDiagram(char*, char*);
+float eval_ObjektPreis2Credits(int, int);
+int gm_CheckEntityStock(char*, int, char);
+int d2_CheckFundsAndNotify(char*, int, int, char);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_EnterBuildingObjekt(char*, int, char*);
+char* gm_FindBuildingTreasury(char*);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_RequestModifyHealth(int, int);
+int cm_SendCopyEntityData(void*);
+int cm_GetCommandStatus(int);
+char* gm_GetEntityTableEntry(char*);
 
 /* ADDRESS: GOLDTL 0x0059aa10 */
 /* ADDRESS: GOLDDE 0x0057fd30 */
-void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
+void d2_RunTechTreeDialog(char* a0, int a1)
 {
 	char msg[0xf8];
 	char buf[0x100];

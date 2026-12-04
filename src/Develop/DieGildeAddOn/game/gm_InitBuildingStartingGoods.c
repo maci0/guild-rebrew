@@ -9,10 +9,10 @@ typedef Rec15_699058 Rec15;
 
 extern Rec15_699058 g_699058[37];
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int a, int b, int c, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int list, int a, int b, int c, ...);
 
 /* ADDRESS: GOLDDE 0x004ef5d0 */
-void __cdecl gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
+void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 {
 	OBJECT_INSTANCE* o;
 	int i;

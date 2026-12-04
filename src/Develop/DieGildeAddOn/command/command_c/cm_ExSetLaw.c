@@ -9,7 +9,7 @@
 
 /* ADDRESS: GOLD 0x004cb910 */
 /* ADDRESS: GOLDDE 0x004b9c70 */
-int __cdecl cm_ExSetLaw(int cmd, char* result)
+int cm_ExSetLaw(int cmd, char* result)
 {
 	int found;
 

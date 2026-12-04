@@ -4,7 +4,7 @@
 extern char d2_KanoneFireKeyPending;
 
 /* ADDRESS: GOLDDE 0x0056dc50 */
-int __cdecl d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
+int d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
 {
 	if (o->f_7c == 0 && !(o->f_20 > 0.01f)) {
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == o->f_b8) {

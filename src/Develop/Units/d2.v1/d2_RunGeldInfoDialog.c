@@ -38,22 +38,22 @@ typedef struct D2_WIN {
 #endif
 extern Win_1015f40 d2_Windows[0x60];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_PopulateInventoryGrid(int, D2_GELD_INFO_TAB*, int, int, int);
-void __cdecl d2_CloseWindow(int);
-int __cdecl he_GetActiveKrediteByBorrower(int, int, char**);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
-char* __cdecl gm_SearchTable67(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_PopulateInventoryGrid(int, D2_GELD_INFO_TAB*, int, int, int);
+void d2_CloseWindow(int);
+int he_GetActiveKrediteByBorrower(int, int, char**);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
+char* gm_SearchTable67(int);
 
 /* ADDRESS: GOLDDE 0x005aa260 */
-int __cdecl d2_RunGeldInfoDialog(void)
+int d2_RunGeldInfoDialog(void)
 {
 	int i;
 	int id2;

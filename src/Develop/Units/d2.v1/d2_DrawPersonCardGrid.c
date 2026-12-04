@@ -16,20 +16,20 @@ typedef struct D2_PERSON_CARD_ITEM {
 } D2_PERSON_CARD_ITEM;			/* SIZE 0x38 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-int __cdecl io_FormatTextBuffer();
-int __cdecl d2_ShowCenteredText();
-int __cdecl d2_AddWindowValueGauge();
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl d2_SetElementEnabled();
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+int io_FormatTextBuffer();
+int d2_ShowCenteredText();
+int d2_AddWindowValueGauge();
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int d2_SetElementEnabled();
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005c99a0 */
 /* ADDRESS: GOLDDE 0x005ab430 */
-int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D2_PERSON_CARD_ITEM* items, int owner)
+int d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D2_PERSON_CARD_ITEM* items, int owner)
 {
 	D2_PERSON_CARD_ITEM* item;
 	int counts[3];

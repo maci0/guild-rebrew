@@ -45,22 +45,22 @@ extern char str_empty[];
 
 extern char* d2_ObjektNameTable[];
 
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_DrawSpriteFromSet(int x, int y, int a3, D2_SPRITE_SET* s,
+int d2_FindResourceByName(const char* name);
+int d2_DrawSpriteFromSet(int x, int y, int a3, D2_SPRITE_SET* s,
 	int idx);
-void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex,
+void* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex,
 	Rect47bf* src);
-int __cdecl d2_LockSurface(void* s);
-void __cdecl d2_ReadSurfacePixel(int x, int y, void* s, unsigned char* dst);
-int __cdecl d2_UnlockSurface(void* o);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetEntityUiFlags(int a, int b, void* c, int d);
-void __cdecl gm_ChangeBuildingRoom(int n, int v);
-void __cdecl d2_SetMouseTooltip(char* a);
-void __cdecl d2_EnterBuildingObjekt(int a, int b, int c);
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl strupr(char*);
+int d2_LockSurface(void* s);
+void d2_ReadSurfacePixel(int x, int y, void* s, unsigned char* dst);
+int d2_UnlockSurface(void* o);
+OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_GetEntityUiFlags(int a, int b, void* c, int d);
+void gm_ChangeBuildingRoom(int n, int v);
+void d2_SetMouseTooltip(char* a);
+void d2_EnterBuildingObjekt(int a, int b, int c);
+int sprintf(char*, const char*, ...);
+char* strupr(char*);
 
 #if defined(REBREW_GOLD)
 #define ADDR_6A24EC 0x62379c
@@ -74,7 +74,7 @@ char* __cdecl strupr(char*);
 #endif
 /* ADDRESS: GOLDTL 0x005279f0 */
 /* ADDRESS: GOLDDE 0x00510c00 */
-void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
+void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 {
 	int v9;
 	int v6;

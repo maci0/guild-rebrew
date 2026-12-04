@@ -12,7 +12,7 @@ extern int d3snd_ShopGreetingSampleBank;
  * of the given building. */
 /* ADDRESS: GOLDTL 0x004c3170 */
 /* ADDRESS: GOLDDE 0x004b0c20 */
-void __cdecl sb_LoadBuildingVoiceBanks(unsigned char* b)
+void sb_LoadBuildingVoiceBanks(unsigned char* b)
 {
 	char greet[256] = "";
 	char cmd[256];

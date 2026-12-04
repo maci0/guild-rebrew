@@ -20,7 +20,7 @@ extern int ch_DirtyGridMaxX;
 extern int ch_DirtyGridMaxY;
 
 /* ADDRESS: GOLDDE 0x00404c00 */
-void __cdecl ch_RestoreGridRegion(Grid* m)
+void ch_RestoreGridRegion(Grid* m)
 {
 	int* dst;
 	int i;

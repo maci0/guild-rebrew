@@ -10,7 +10,7 @@ extern void* ch_PathGridMap;
 
 /* ADDRESS: GOLDTL 0x00408320 */
 /* ADDRESS: GOLDDE 0x004074c0 */
-int __cdecl ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
+int ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
 {
 	int* p;
 	int* q; int* start;

@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-void __cdecl d2_CenterWindowAxes(int index, unsigned char flags);
+void d2_CenterWindowAxes(int index, unsigned char flags);
 
 #define FORM_WINDOWS(i) ((char*) &((GuiObj*) 0xfb1020)[i])
 #define FORM_WINDOW_CONTROL(i) (((GOLD_GUI_WINDOW*) 0xf8f120)[i].id)
@@ -11,7 +11,7 @@ void __cdecl d2_CenterWindowAxes(int index, unsigned char flags);
 #else
 extern char d2_Forms[];
 extern char d2_Controls[];
-void __cdecl d2_PositionWindow(int, int);
+void d2_PositionWindow(int, int);
 
 #define FORM_WINDOWS(i) ((char*) ((int) &d2_Forms + (i) * 0x2bc))
 #define FORM_WINDOW_CONTROL(i) (*(int*) (((int) &d2_Controls + 0x31c) + (i) * 0x3cc))
@@ -21,7 +21,7 @@ void __cdecl d2_PositionWindow(int, int);
 
 /* ADDRESS: GOLDTL 0x00471db0 */
 /* ADDRESS: GOLDDE 0x004652b0 */
-void __cdecl d2_PositionFormWindows(int groupIndex, int a1)
+void d2_PositionFormWindows(int groupIndex, int a1)
 {
 	char* base;
 	int i;

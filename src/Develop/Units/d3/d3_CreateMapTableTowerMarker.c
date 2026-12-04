@@ -9,11 +9,11 @@ struct vec4 {
 	float w;
 };
 
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-char* __cdecl d3_CreateSceneModelObject(int, struct vec4*, char*, char*);
-void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
+char* d3_FindSceneObject(int, int, int, char*);
+char* d3_CreateSceneModelObject(int, struct vec4*, char*, char*);
+void d3_ApplyObjectAnimation(char*, char*, int);
 
-char* __cdecl d3_CreateMapTableTowerMarker(float tx, float tz)
+char* d3_CreateMapTableTowerMarker(float tx, float tz)
 {
 	struct vec4 v;
 	D3_OBJECT_VIEW_TL* p;

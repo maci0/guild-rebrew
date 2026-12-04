@@ -7,10 +7,10 @@
 
 #include "Develop/Units/d3/object_kinds.h"
 int sprintf(char*, const char*, ...);
-void __cdecl d3_SetSubtreeVisible(char*, int);
+void d3_SetSubtreeVisible(char*, int);
 
 /* ADDRESS: GOLDDE 0x004fb4f0 */
-void __cdecl d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
+void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 {
 	unsigned char* t;
 	void** p;

@@ -16,17 +16,17 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern char str_ASSASSIN[];
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+int cm_SendSetHE(int, char*);
+void he_FreeAction(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_ModifyHealth(int, int);
 
 /* ADDRESS: GOLDDE 0x0055e250 */
-void __cdecl he_StartAction0x88(char* u)
+void he_StartAction0x88(char* u)
 {
 	char text[0x400];
 	HE_ACTION_RECORD* o;

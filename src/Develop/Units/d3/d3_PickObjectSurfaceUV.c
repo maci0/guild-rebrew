@@ -5,8 +5,8 @@ extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-extern int __cdecl d3_CollectObjectScreenCorners(int, int*);
+extern void d3_VisitSceneObjects(int, int, int, void*, void*);
+extern int d3_CollectObjectScreenCorners(int, int*);
 
 typedef struct {
 	int x;
@@ -46,7 +46,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00444860 */
 /* ADDRESS: GOLDDE 0x0043c5f0 */
-unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int index,
+unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index,
 	float* outx, float* outy)
 {
 	pick_frame fr;

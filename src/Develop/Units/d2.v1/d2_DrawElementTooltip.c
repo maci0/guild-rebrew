@@ -1,23 +1,23 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
-int __cdecl d2_SetCurrentFont(int font);
-int __cdecl d2_LockSurface(char* s);
-int __cdecl d3_UnlockSurfaceHandle(void* obj);
-int __cdecl d2_RenderWrappedText();
+int d2_SetCurrentFont(int font);
+int d2_LockSurface(char* s);
+int d3_UnlockSurfaceHandle(void* obj);
+int d2_RenderWrappedText();
 #else
 extern char* d2_BlackTexture;
 
-void __cdecl d2_SelectFont(int font);
-void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
-void __cdecl d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
-void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_SelectFont(int font);
+void d2_FlushQueuedQuads(int a, int b, int c);
+void d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 /* ADDRESS: GOLD 0x0046d210 */
 /* ADDRESS: GOLDTL 0x00469fd0 */
 /* ADDRESS: GOLDDE 0x0045d7c0 */
-void __cdecl d2_DrawElementTooltip(char* e)
+void d2_DrawElementTooltip(char* e)
 {
 #if defined(REBREW_GOLD)
 	char* name;
@@ -55,7 +55,7 @@ void __cdecl d2_DrawElementTooltip(char* e)
 		if (*(int*) (e + 0x1c0) & 0x20) {
 			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
 			tex = *(char**) 0x6ed960;
-			((void (__cdecl *)(char*, int, int, int, float, float, float)) 0x448270)(
+			((void (*)(char*, int, int, int, float, float, float)) 0x448270)(
 				tex,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
 				*(short*) (e + 0x12) + *(int*) (e + 0x1c8) / 2,

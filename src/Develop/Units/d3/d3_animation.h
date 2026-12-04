@@ -18,16 +18,16 @@ typedef struct D3_ANIMATION_OPTIONS {
 extern unsigned int d3_AnimCacheBudget;
 
 /* Reconstructed animation byte views; no allocation ownership is implied. */
-char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
-char* __cdecl d3_FindAnimByName(const char* name);
-char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
-char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char loop);
-void __cdecl d3_ReleaseAnim(char* animation, char force);
-char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1);
+char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
+char* d3_FindAnimByName(const char* name);
+char* d3_LoadAnimStream(char* path, char* name, char loop);
+char* d3_LoadBinaryAnimStream(char* path, char* name, char loop);
+void d3_ReleaseAnim(char* animation, char force);
+char d3_AttachMatchingAnimation(char* a0, char* a1);
 
 #ifndef REBREW_SERVER
-char __cdecl d3_ReleaseUnusedAnimations(int need, int have);
+char d3_ReleaseUnusedAnimations(int need, int have);
 #endif
-unsigned int __cdecl d3_AnimateObjectToTransform( char* object, float targetX, float targetY, float targetZ, float targetRotX, float targetRotY, float targetRotZ, unsigned int duration, unsigned char flags);
+unsigned int d3_AnimateObjectToTransform( char* object, float targetX, float targetY, float targetZ, float targetRotX, float targetRotY, float targetRotZ, unsigned int duration, unsigned char flags);
 
 #endif

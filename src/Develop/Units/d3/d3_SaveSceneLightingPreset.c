@@ -21,7 +21,7 @@ extern char d3_CurrentLightingPreset[];
 
 
 /* ADDRESS: GOLDTL 0x00445e40 */
-void __cdecl d3_SaveSceneLightingPreset(int idx)
+void d3_SaveSceneLightingPreset(int idx)
 {
 	char* dst;
 	int n;

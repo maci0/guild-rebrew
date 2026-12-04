@@ -6,21 +6,21 @@ extern char main_LoopFlags[];
 extern char g_14b5828[];
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
-extern int __cdecl gm_CheckEntityStock(void *, int, unsigned char);
-extern void * __cdecl d2_LoadForm(int, int, int);
-extern int __cdecl io_AppendText(int, int);
-extern void * __cdecl d2_GetWindowListItem(void *, int, int);
-extern int __cdecl gm_AccumulateTyped2(void *);
-extern int __cdecl sub_472380(void *, int, int, int);
-extern int __cdecl d2_CenterDialogWindows(void *);
-extern int __cdecl main_RunFrameLoop(int, int);
-extern int __cdecl d2_ShowModalMessageBox(int, int);
-extern int __cdecl d2_GetControlValue(void *);
-extern int __cdecl d2_DestroyForm(void *);
+extern int gm_CheckEntityStock(void *, int, unsigned char);
+extern void * d2_LoadForm(int, int, int);
+extern int io_AppendText(int, int);
+extern void * d2_GetWindowListItem(void *, int, int);
+extern int gm_AccumulateTyped2(void *);
+extern int sub_472380(void *, int, int, int);
+extern int d2_CenterDialogWindows(void *);
+extern int main_RunFrameLoop(int, int);
+extern int d2_ShowModalMessageBox(int, int);
+extern int d2_GetControlValue(void *);
+extern int d2_DestroyForm(void *);
 
 /* ADDRESS: GOLDTL 0x005b8760 */
 /* ADDRESS: GOLDDE 0x0059af60 */
-int __cdecl d2_RunBonusAmountDialog(void)
+int d2_RunBonusAmountDialog(void)
 {
     int ebp = 0;
     int x = *(int *) &main_LoopFlags;

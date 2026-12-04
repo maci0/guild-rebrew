@@ -21,12 +21,12 @@ extern float flt_9_81;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
 
-char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
-int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
+char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
+int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold5dc5f0/TL5e9870 use identical fields and integration steps. */
-char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), pos, x, y, height)
 #define gm_GameTicks (*(int*)0x6333cc)
 #define d3_ProjectileTimeScale (*(float*)0x62de58)
@@ -36,7 +36,7 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x005e9870 */
 /* ADDRESS: GOLDDE 0x005ca390 */
-int __cdecl d3_StepBallisticProjectile(Sefde0Entry *entry)
+int d3_StepBallisticProjectile(Sefde0Entry *entry)
 {
 	char *obj;
 	float step;

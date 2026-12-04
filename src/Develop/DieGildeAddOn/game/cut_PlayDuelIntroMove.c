@@ -13,21 +13,21 @@ extern char cut_DuelDamageReductionA;
 extern char cut_DuelDamageReductionB;
 extern DuelActionAnim str_kampf_schiessen_pistole;
 
-unsigned char* __cdecl gm_FindPlayerById(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);
-void __cdecl cut_ResolveDuelShot(void);
+unsigned char* gm_FindPlayerById(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+CH_ACTION_RECORD* ch_CreateQueuedAction(char*, void*, int, int, int);
+void cut_ResolveDuelShot(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl ch_QueuePlayAnimation(char*, const char*, int);
+int ch_QueuePlayAnimation(char*, const char*, int);
 
 
 /* Duel intro: plays the challenger's opening move chosen by the duel kind. */
 /* ADDRESS: GOLD 0x004de900 */
 /* ADDRESS: GOLDTL 0x004e0210 */
 /* ADDRESS: GOLDDE 0x004ccc30 */
-void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
+void cut_PlayDuelIntroMove(char* e, char* foe)
 {
 	unsigned char* d;
 	int t;

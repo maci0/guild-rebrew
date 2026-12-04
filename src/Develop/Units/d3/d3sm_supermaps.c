@@ -1,21 +1,21 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char d3_Universes[];
-int __cdecl d3_GetContextIndex(char* p);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_InitUniverse(int flags);
-int __cdecl d3sm_CreateMap(int a, int b, int c);
-void __cdecl ch_BackupGrid(int r);
-int __cdecl d3_GetContextIndex(char* p);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_InitUniverse(int flags);
-int __cdecl d3sm_CreateMap(int a, int b, int c);
-void __cdecl ch_BackupGrid(int r);
+int d3_GetContextIndex(char* p);
+void d3_SelectSceneContext(int a, int b);
+void d3_InitUniverse(int flags);
+int d3sm_CreateMap(int a, int b, int c);
+void ch_BackupGrid(int r);
+int d3_GetContextIndex(char* p);
+void d3_SelectSceneContext(int a, int b);
+void d3_InitUniverse(int flags);
+int d3sm_CreateMap(int a, int b, int c);
+void ch_BackupGrid(int r);
 
 /* ADDRESS: GOLD 0x00402140 */
 /* ADDRESS: GOLDTL 0x00402610 */
 /* ADDRESS: GOLDDE 0x00401f80 */
-int __cdecl d3sm_GetObjectSuperMap(char* obj)
+int d3sm_GetObjectSuperMap(char* obj)
 {
 	int saved;
 	int flags;
@@ -55,7 +55,7 @@ int __cdecl d3sm_GetObjectSuperMap(char* obj)
 /* ADDRESS: GOLD 0x00402220 */
 /* ADDRESS: GOLDTL 0x004026f0 */
 /* ADDRESS: GOLDDE 0x00402060 */
-int __cdecl d3sm_GetSceneSuperMap(char* scene)
+int d3sm_GetSceneSuperMap(char* scene)
 {
 	int supermap;
 	int ctx_flags;

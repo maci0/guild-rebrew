@@ -11,10 +11,10 @@ extern void* d3_LightSortList;
 extern char str_d3l_ActiveLights[];
 extern char str_d3l_LightList[];
 
-void* __cdecl m_alloc(int, void*);
+void* m_alloc(int, void*);
 
 /* ADDRESS: GOLDDE 0x00446650 */
-void __cdecl d3_InitLightBuffers(int nlist, int nactive)
+void d3_InitLightBuffers(int nlist, int nactive)
 {
 	int i;
 

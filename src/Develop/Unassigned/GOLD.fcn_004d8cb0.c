@@ -3,16 +3,16 @@ extern int d2_VoteRow0Count;
 extern int d2_VoteRow1Count;
 extern int d2_VoteRow2Count;
 
-void __cdecl d2_ClearWindowChildren(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void d2_ClearWindowChildren(int, int);
+void io_FormatTextBuffer(void*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_AssignElementFont(int, int);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_AssignElementFont(int, int);
+void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLD 0x004d8cb0 */
 /* Twin of GOLDTL 0x4da510 without its (short) truncation of the x argument. */
 
-void __cdecl d2_UpdateVoteTallyMarkers(int a1, int a2, int a3)
+void d2_UpdateVoteTallyMarkers(int a1, int a2, int a3)
 {
 	char buf[0x40];
 	int h;

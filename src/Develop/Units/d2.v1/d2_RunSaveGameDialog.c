@@ -59,24 +59,24 @@ extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
+void d2_SetElementEnabled(int, int);
+int main_RunFrameLoop(void*, int);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
-VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_OpenMessageBox(char*, int);
-void __cdecl ls_SaveGame(char*, char*, int);
-void __cdecl d2_DestroyForm(int);
+VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+void d2_SetSlotVisibility(int, int);
+int d2_OpenMessageBox(char*, int);
+void ls_SaveGame(char*, char*, int);
+void d2_DestroyForm(int);
 
 /* Gold native window/control/state operands verified at 0x005d4720. */
 #if defined(REBREW_GOLD)
@@ -96,9 +96,9 @@ void __cdecl d2_DestroyForm(int);
 #define g_14ac648 (*(char**) 0x14414e8)
 #define g_14ac64c (*(char**) 0x14414ec)
 #define ls_SavePreviewPixels ((unsigned short*) 0x766320)
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_ApplyElementEnabled(int, int);
-int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+void d2_FreeWindowSlot(int);
+void d2_ApplyElementEnabled(int, int);
+int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #define d2_CreateWindowScrollbar d2_AddSpinControl
@@ -112,7 +112,7 @@ int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c21b0 */
-int __cdecl d2_RunSaveGameDialog(Blob* src)
+int d2_RunSaveGameDialog(Blob* src)
 {
 	int i;
 	int dlg;

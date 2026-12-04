@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl ReportClientMessage(char* a);
-extern void __cdecl fcn_004797c0(int, int, int, int, int);
+void ReportClientMessage(char* a);
+extern void fcn_004797c0(int, int, int, int, int);
 extern int d2_Windows[96];
 /* ADDRESS: GOLD 0x00476750 */
-void __cdecl fcn_00476750(int a, int b, int c, int d)
+void fcn_00476750(int a, int b, int c, int d)
 {
     char *window;
     int paintbox;

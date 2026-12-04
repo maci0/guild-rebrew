@@ -4,13 +4,13 @@
 
 extern char* evt_CurrentScript;
 extern float flt_rad_to_deg;
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-float __cdecl d3_ComputeYawToTarget(int h, float* pos);
-char* __cdecl ch_CreateAction(char* e, int kind, ...);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void d3_TransformPoint(char* src, char* pos, float* out);
+float d3_ComputeYawToTarget(int h, float* pos);
+char* ch_CreateAction(char* e, int kind, ...);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040cbc0 */
-int __cdecl LookAtObject(char** a, char** b)
+int LookAtObject(char** a, char** b)
 {
 	float pos[4];
 	float f;

@@ -1,10 +1,10 @@
 extern char str_uxuxuxu[];
 
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x00418f90 */
-char* __cdecl d3_FormatDisplayMode(int* mode, char* buf)
+char* d3_FormatDisplayMode(int* mode, char* buf)
 {
 	char* result;
 

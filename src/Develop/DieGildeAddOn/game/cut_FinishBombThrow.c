@@ -4,17 +4,17 @@
 extern int cut_CombatActive;
 extern int cm_PacketDeltaBase;
 
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
-void __cdecl d3_SpawnBombObject(char*);
-void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
+WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
+void d3_SpawnBombObject(char*);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
+unsigned short* gm_FindEntityActiveItem(char*);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004d4d80 */
 /* ADDRESS: GOLDDE 0x004c1cd0 */
-void __cdecl cut_FinishBombThrow(char* a0)
+void cut_FinishBombThrow(char* a0)
 {
 #if defined(REBREW_GOLDDE)
 #define CUT_BOMB_SAMPLE_NAME 0x63649c

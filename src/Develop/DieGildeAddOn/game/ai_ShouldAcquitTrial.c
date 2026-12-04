@@ -4,13 +4,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_0;
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(int a, int b, int c);
-int __cdecl gm_HasActiveSpecialObject(char* a1, int a2);
+char* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(int a, int b, int c);
+int gm_HasActiveSpecialObject(char* a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00493a30 */
 /* ADDRESS: GOLDDE 0x00482880 */
-int __cdecl ai_ShouldAcquitTrial(unsigned short* assessor, char* trial)
+int ai_ShouldAcquitTrial(unsigned short* assessor, char* trial)
 {
 	char* accused;
 	char* accuser;

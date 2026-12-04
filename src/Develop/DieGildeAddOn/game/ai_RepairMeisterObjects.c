@@ -13,17 +13,17 @@ typedef struct {
 } SIM_CLOCK_489920;
 #pragma pack(pop)
 
-int __cdecl gm_CanEvaluateMaster(char* e);
-int __cdecl gm_RandomMod(unsigned short n);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl gm_AddTime(SIM_CLOCK_489920* clock, int arg2, int arg3, int arg4);
-void __cdecl cm_SendCopyEntityData(int msg);
+int gm_CanEvaluateMaster(char* e);
+int gm_RandomMod(unsigned short n);
+OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+void gm_AddTime(SIM_CLOCK_489920* clock, int arg2, int arg3, int arg4);
+void cm_SendCopyEntityData(int msg);
 
 /* ADDRESS: GOLD 0x0048a370 */
 /* ADDRESS: GOLDTL 0x00489920 */
 /* ADDRESS: GOLDDE 0x004787f0 */
-void __cdecl ai_RepairMeisterObjects(ENTITY_SLOT* e)
+void ai_RepairMeisterObjects(ENTITY_SLOT* e)
 {
 	BUILDING_RECORD* o;
 	OBJECT_INSTANCE* q;

@@ -6,13 +6,13 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-int __cdecl gm_RandomMod(int range);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+int gm_RandomMod(int range);
 
 /* ADDRESS: GOLD 0x00541cc0 */
 /* ADDRESS: GOLDTL 0x00549b90 */
 /* ADDRESS: GOLDDE 0x00530070 */
-void __cdecl he_StartElectionCampaign(char* p)
+void he_StartElectionCampaign(char* p)
 {
 	if (((HE_ACTION_RECORD*) p)->flags.u8 & 4) {
 		return;

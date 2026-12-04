@@ -1,14 +1,14 @@
 #include <stdio.h>
 #include <string.h>
 typedef struct { unsigned int words[3]; } GOLD_ATTACH_OPTIONS; /* Inferred 12-byte argument record. */
-unsigned int __cdecl StripPathAndExt(char*);
-int __cdecl d3_FindAnimByName(unsigned int);
-void __cdecl d3_LoadAnimStream(char*, unsigned int, int);
-int __cdecl d3_AttachAnimationToContext(char*, unsigned int, GOLD_ATTACH_OPTIONS);
-char* __cdecl d3_LoadObjectAnimFromFile(char*, char*, int);
+unsigned int StripPathAndExt(char*);
+int d3_FindAnimByName(unsigned int);
+void d3_LoadAnimStream(char*, unsigned int, int);
+int d3_AttachAnimationToContext(char*, unsigned int, GOLD_ATTACH_OPTIONS);
+char* d3_LoadObjectAnimFromFile(char*, char*, int);
 
 /* ADDRESS: GOLD 0x00411960 */
-int __cdecl d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
+int d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
 {
 	char key[256];
 	char path[512];

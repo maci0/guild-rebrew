@@ -7,12 +7,12 @@ extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
 #define ch_QueueWalkToDummyRotate ch_QueueObjectWalkAndFace
 #endif
-void __cdecl ch_QueueWalkToDummyRotate(char* a, char* b);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void ch_QueueWalkToDummyRotate(char* a, char* b);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040b9b0 */
 /* ADDRESS: GOLD 0x0040bc80 */
-int __cdecl WalkToDummyRotate(char** a, char** b)
+int WalkToDummyRotate(char** a, char** b)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummyRotate) {
 		if (*(int*) (*a + 0x128) != 0) {

@@ -29,16 +29,16 @@ extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_FindEntityCandidatesInRange(struct house*, int, int*, float, float, unsigned short*);
-int __cdecl ai_FindEntityInFavorRange(struct house*, int, F8, int, float, int*);
-double __cdecl gm_RandomFloat01(void);
+int gm_FindEntityCandidatesInRange(struct house*, int, int*, float, float, unsigned short*);
+int ai_FindEntityInFavorRange(struct house*, int, F8, int, float, int*);
+double gm_RandomFloat01(void);
 
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_RequestSpawnBuildingCharacter(int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+unsigned short gm_RandomMod(int);
+int cm_RequestSpawnBuildingCharacter(int, int, int);
 
 /* ADDRESS: GOLDDE 0x0053fac0 */
-int __cdecl he_TryDispatchNpcAction(char* s, int n, int m)
+int he_TryDispatchNpcAction(char* s, int n, int m)
 {
 	int tgt;
 	int flt[2];

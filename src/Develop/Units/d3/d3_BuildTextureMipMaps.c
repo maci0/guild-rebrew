@@ -3,18 +3,18 @@
 #include <stdlib.h>
 #include <stdio.h>
 extern int dd_ComResult;
-void __cdecl dd_SetSurfaceStringTag(void *, char *, unsigned char);
-void __cdecl d3_ConvertSurfaceFormat(void *, void *, void *, void *);
+void dd_SetSurfaceStringTag(void *, char *, unsigned char);
+void d3_ConvertSurfaceFormat(void *, void *, void *, void *);
 #include "Develop/Units/Error/error_message.h"
 
 #include "Develop/Units/d3/d3_d3d.h"
 extern char str_D_develop_Units_d3_d3_d3d_c[];
 
-void __cdecl d3_ScaleSurface(unsigned int*, unsigned int*);
+void d3_ScaleSurface(unsigned int*, unsigned int*);
 #define TEX_VTBL(t) (*(int**) (t))
 
 /* ADDRESS: GOLD 0x004371d0 */
-void __cdecl d3_BuildTextureMipMaps(void* tex, unsigned int* back)
+void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 {
 	unsigned int ddsd_back[31];
 	unsigned int ddsd2[31];
@@ -101,7 +101,7 @@ void __cdecl d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 
 /* Inferred name; uploads BMP pixels and attached mip levels to DirectDraw textures. */
 /* ADDRESS: GOLD 0x00437390 */
-void __cdecl d3d_LoadTextureResources(char *a0,int *a1,int *a2,int *a3,unsigned int a4,unsigned int width,unsigned int height)
+void d3d_LoadTextureResources(char *a0,int *a1,int *a2,int *a3,unsigned int a4,unsigned int width,unsigned int height)
 {
   int *a5;
   int *a6;
@@ -449,7 +449,7 @@ label_437c9f:
 
 /* Inferred name; applies an RGB palette and color key throughout a mip chain. */
 /* ADDRESS: GOLD 0x00438180 */
-void __cdecl d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb)
+void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb)
 {
     unsigned int localDesc[31];
     unsigned char rgba[1024];
@@ -522,7 +522,7 @@ void __cdecl d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface,
 
 /* Inferred name; creates a square DirectDraw texture with optional mip levels. */
 /* ADDRESS: GOLD 0x004383d0 */
-void __cdecl d3d_CreateSquareTexture(unsigned int size, unsigned int* format, void** surface, void** texture, unsigned int paletteCount, unsigned char* rgb, unsigned int requestedLevels)
+void d3d_CreateSquareTexture(unsigned int size, unsigned int* format, void** surface, void** texture, unsigned int paletteCount, unsigned char* rgb, unsigned int requestedLevels)
 {
     unsigned int desc[31];
     unsigned int dimension;

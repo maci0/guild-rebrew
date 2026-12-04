@@ -7,7 +7,7 @@
 
 /* Inferred Gold name; native twin is GoldTL 4210a0. */
 /* ADDRESS: GOLD 0x00424c80 */
-int __cdecl nt_ReceivePacketFragments(void)
+int nt_ReceivePacketFragments(void)
 {
 	char buf[256];
 	int n;

@@ -9,11 +9,11 @@ extern int d3_ActiveScene;
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_CollectedNodes[];
 
-void __cdecl d3_VisitSceneObjects(char*, int, int, int(__cdecl*)(char*, char*), char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+void d3_VisitSceneObjects(char*, int, int, int(*)(char*, char*), char*);
+void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004c08f0 */
-char* __cdecl d3_FindNearestEnemyWare(ENTITY_SLOT* e)
+char* d3_FindNearestEnemyWare(ENTITY_SLOT* e)
 {
 	float best;
 	float pos[4];

@@ -14,13 +14,13 @@ typedef struct
 } Query;
 // SIZE 0x50
 
-int __cdecl d2_CheckOwnerBlocked(char*);
-void __cdecl d2_InitPlayerBar(char*, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_RunCityScrollMapDialog(int, Query*, char*, void*, int);
+int d2_CheckOwnerBlocked(char*);
+void d2_InitPlayerBar(char*, int);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_RunCityScrollMapDialog(int, Query*, char*, void*, int);
 
 /* ADDRESS: GOLDDE 0x00582ef0 */
-void __cdecl d2_StartRaubzugTargetSelect(char* building)
+void d2_StartRaubzugTargetSelect(char* building)
 {
 	Query q;
 	char buf[0x400];

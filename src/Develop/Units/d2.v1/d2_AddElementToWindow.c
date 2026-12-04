@@ -12,13 +12,13 @@ extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern char s_67d420[];
 
-void __cdecl d2_ReorderControlInWindow(int, char*);
-void __cdecl d2_GetWindowBorderSize(void*, int*, int*);
-int __cdecl d2_CreateElement(int x, int y, int a3);
+void d2_ReorderControlInWindow(int, char*);
+void d2_GetWindowBorderSize(void*, int*, int*);
+int d2_CreateElement(int x, int y, int a3);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004731c0 */
-int __cdecl d2_AddElementToWindow(short x, short y, int image, int window)
+int d2_AddElementToWindow(short x, short y, int image, int window)
 {
     GOLD_GUI_WINDOW* owner;
     int index;
@@ -57,7 +57,7 @@ int __cdecl d2_AddElementToWindow(short x, short y, int image, int window)
 #else
 /* ADDRESS: GOLDTL 0x0046f740 */
 /* ADDRESS: GOLDDE 0x00462ca0 */
-int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win)
+int d2_AddElementToWindow(int x, int y, int a3, int win)
 {
 	D2_WIN* w;
 	int id;

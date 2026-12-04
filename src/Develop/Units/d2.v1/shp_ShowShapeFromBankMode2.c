@@ -25,7 +25,7 @@ typedef struct Bank {
 
 extern char s_67da68[];
 
-void __cdecl d2_BlitShape(int a1, int a2, int a3, char* sh);
+void d2_BlitShape(int a1, int a2, int a3, char* sh);
 
 #if defined(REBREW_GOLD)
 #define MODE2_CHECK_INDEX(index) ((unsigned short)(unsigned char)(index))
@@ -33,7 +33,7 @@ void __cdecl d2_BlitShape(int a1, int a2, int a3, char* sh);
 #define MODE2_CHECK_INDEX(index) (index)
 #endif
 /* ADDRESS: GOLDTL 0x00479d70 */
-int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank* bank, int idx)
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank* bank, int idx)
 {
 	char msg[0x80];
 	char* sh;

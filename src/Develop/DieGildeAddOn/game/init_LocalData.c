@@ -14,11 +14,11 @@ extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 extern char* g_773db4[];
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x004ffcc0 */
-void __cdecl init_LocalData(void)
+void init_LocalData(void)
 {
 	ENTITY_RECORD** p;
 	int i;

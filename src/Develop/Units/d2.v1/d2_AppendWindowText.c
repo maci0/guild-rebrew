@@ -9,11 +9,11 @@ extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
 #endif
 extern char s_005fe7ac[]; /* 0x005fe7ac */
 
-void __cdecl ReportClientMessage(const char* msg);
-int __cdecl d2_CalcTextWidth(char* s, int font);
-void __cdecl d2_ReorderControlInWindow(int slot, GuiWin* parent);
+void ReportClientMessage(const char* msg);
+int d2_CalcTextWidth(char* s, int font);
+void d2_ReorderControlInWindow(int slot, GuiWin* parent);
 
-int __cdecl d2_AppendWindowText(int x, int y, char* text, int win)
+int d2_AppendWindowText(int x, int y, char* text, int win)
 {
 	GOLD_GUI_WINDOW* w;
 	int id;

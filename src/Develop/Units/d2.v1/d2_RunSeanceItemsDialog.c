@@ -27,25 +27,25 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl gm_CheckEntityObjectSlots(ENTITY_RECORD*, int, struct offer*, struct level*);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl gm_IncreaseEntityStat(ENTITY_RECORD*, int);
-int __cdecl io_AppendText(char*, ...);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl evt_RequestScriptExit(char*);
+void gm_CheckEntityObjectSlots(ENTITY_RECORD*, int, struct offer*, struct level*);
+float gm_RandomFloat01(void);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void gm_IncreaseEntityStat(ENTITY_RECORD*, int);
+int io_AppendText(char*, ...);
+unsigned short gm_RandomMod(int);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void evt_RequestScriptExit(char*);
 
 /* ADDRESS: GOLDDE 0x00574720 */
-void __cdecl d2_RunSeanceItemsDialog(char* e, char* res)
+void d2_RunSeanceItemsDialog(char* e, char* res)
 {
 	char* m;
 	float f;

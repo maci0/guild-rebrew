@@ -28,15 +28,15 @@ extern char* d2_Controls;
 extern int d2_ViewportWidth;
 #endif
 
-void __cdecl d2_PositionControl(int x, int y, int slot);
+void d2_PositionControl(int x, int y, int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 extern short d2_ViewportWidth;
-void __cdecl d2_MoveElement(int x, int y, int slot);
+void d2_MoveElement(int x, int y, int slot);
 #endif
 /* ADDRESS: GOLDDE 0x0045ca10 */
 /* ADDRESS: GOLD 0x0046c1c0 */
-void __cdecl d2_CenterElement(int slot)
+void d2_CenterElement(int slot)
 {
 #if defined(REBREW_GOLD)
 	char* s;

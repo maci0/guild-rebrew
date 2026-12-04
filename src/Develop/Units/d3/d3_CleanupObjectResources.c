@@ -4,11 +4,11 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-char __cdecl d3_FreeObjectLightNodes(char*, int);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+char d3_FreeObjectLightNodes(char*, int);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
 
 /* ADDRESS: GOLD 0x0043c670 */
-void __cdecl d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
+void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 {
     char* scene;
 
@@ -41,9 +41,9 @@ void __cdecl d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
         d3_FreeObjectLightNodes((char *) o, 0);
     }
     d3_VisitSceneObjectsUntilStopped(scene, 0, 7,
-        (char (__cdecl*)(char*, void*))d3_FreeObjectLightNodes, o);
+        (char (*)(char*, void*))d3_FreeObjectLightNodes, o);
     if (o->f_218.s32 == 8) {
-        d3_VisitSceneObjectsUntilStopped(scene, 0, 0x40, (char (__cdecl*)(char*, void*))0x45cd50, o);
+        d3_VisitSceneObjectsUntilStopped(scene, 0, 0x40, (char (*)(char*, void*))0x45cd50, o);
     }
     if ((o->f_211.c & 4) != 0) {
         d3_CleanupObjectAuxSlots((D3_OBJECT*)o);
@@ -54,13 +54,13 @@ void __cdecl d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 #include "Develop/Units/d3/d3_object.h"
 
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, char*);
-void __cdecl d3_ClearMatchingAuxSlot(void);
+void d3_VisitSceneObjects(int, int, int, void*, char*);
+void d3_ClearMatchingAuxSlot(void);
 
 
 
 /* ADDRESS: GOLDDE 0x00432770 */
-void __cdecl d3_CleanupObjectResources(D3_OBJECT_VIEW_TL* o)
+void d3_CleanupObjectResources(D3_OBJECT_VIEW_TL* o)
 {
 	int h;
 

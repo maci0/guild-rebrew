@@ -18,28 +18,28 @@ struct house {
 	char pad_7c[0x1a0];
 };
 
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void* __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_CheckEntityStock(void*, int, char);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gm_CalcPersonWealth(unsigned short);
+void* d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_CheckEntityStock(void*, int, char);
+int cm_RequestTransferCurrencyNoKill(int, int, int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+unsigned char* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_UpdateWindowSpriteBounds(int);
+void d2_UpdateWindowSpriteBounds(int);
 #define TAUFE_FORM ((char*)0x62bef0)
 #define TAUFE_BOUNDS d2_UpdateWindowSpriteBounds
 #define TAUFE_TABLE ((char*)0x770b80)
@@ -55,7 +55,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 /* ADDRESS: GOLD 0x005a24f0 */
 /* ADDRESS: GOLDTL 0x005ab810 */
 /* ADDRESS: GOLDDE 0x00590320 */
-void __cdecl d2_RunTaufeDialog(char* e, int unused)
+void d2_RunTaufeDialog(char* e, int unused)
 {
 	struct house* p;
 	struct house* q;

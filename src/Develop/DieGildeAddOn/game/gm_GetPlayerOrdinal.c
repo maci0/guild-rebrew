@@ -1,7 +1,7 @@
 
 extern int gm_SlotTableKindView[768];
 /* ADDRESS: GOLDTL 0x00545970 */
-int __cdecl gm_GetPlayerOrdinal(int index)
+int gm_GetPlayerOrdinal(int index)
 {
 	int i;
 	int count;

@@ -7,7 +7,7 @@
 /* ADDRESS: GOLD 0x0042e2a0 */
 /* ADDRESS: GOLDTL 0x0042d5f0 */
 /* ADDRESS: GOLDDE 0x00427590 */
-void __cdecl txt_ReleaseTextBanks(void)
+void txt_ReleaseTextBanks(void)
 {
 	int i;
 

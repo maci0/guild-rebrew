@@ -4,13 +4,13 @@
 #define Y ((int*)0xfc50e0)
 #define NEXT(i) (((int*)0x5eba80)[(i)*2])
 #define PREV(i) (((int*)0x5eba80)[(i)*2+1])
-#define LEFT(a,b) ((void (__cdecl*)(int,int))0x45a660)(a,b)
-#define RIGHT(a,b) ((void (__cdecl*)(int,int))0x459d70)(a,b)
+#define LEFT(a,b) ((void (*)(int,int))0x45a660)(a,b)
+#define RIGHT(a,b) ((void (*)(int,int))0x459d70)(a,b)
 #define CEIL16(v) ((int)((unsigned int)(v)+65535U)>>16)
 
 /* Inferred: projected mesh-face coverage for the locked shadow texture. */
 /* ADDRESS: GOLD 0x0045a870 */
-void __cdecl d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
+void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 {
     float *v0, *v1, *v2, *vertex;
     int reverse, ymin, limit, top, i, source;

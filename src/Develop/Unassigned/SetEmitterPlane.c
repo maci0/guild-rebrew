@@ -1,8 +1,8 @@
 extern char str_SetEmitterPlane_invalid_handle[];
 
 
-int __cdecl m_is_tracked(void* p);
-void __cdecl evt_LogScriptError(void* vm, int line, char* file);
+int m_is_tracked(void* p);
+void evt_LogScriptError(void* vm, int line, char* file);
 
 extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
@@ -16,7 +16,7 @@ extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00410380 */
 /* ADDRESS: GOLDDE 0x0040f180 */
-int __cdecl SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance)
+int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance)
 {
 	void* obj;
 	float scaledX;

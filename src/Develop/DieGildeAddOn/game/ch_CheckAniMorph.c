@@ -12,10 +12,10 @@ extern char str_ch_CheckAniMorph_huston_we_got_a_problem[]; /* huston we got a p
 extern int ch_MorphFrameValue;
 extern int ch_AttachFrameValue;
 
-int __cdecl d3_GetContextIndex(char*);
-int __cdecl d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
-int __cdecl d3_UpdateObjectAnimPose(char*);
-void __cdecl ReportClientMessage(const char*);
+int d3_GetContextIndex(char*);
+int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
+int d3_UpdateObjectAnimPose(char*);
+void ReportClientMessage(const char*);
 
 #if defined(REBREW_GOLD)
 /* Model views differ at native Gold403f60/404058/404062. */
@@ -27,7 +27,7 @@ void __cdecl ReportClientMessage(const char*);
 #define str_ch_CheckAniMorph_huston_we_got_a_problem ((char*)0x5f1520)
 #define ch_AttachFrameValue (*(int*)0x5f12a0)
 #define flt_0_5 (*(float*)0x5eb7ac)
-int __cdecl d3_GetSceneContextIndex(char*);
+int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #else
 #define MORPH_MODEL_STREAM 0x318
@@ -43,7 +43,7 @@ int __cdecl d3_GetSceneContextIndex(char*);
  * completed path. */
 /* ADDRESS: GOLDTL 0x004045c0 */
 /* ADDRESS: GOLDDE 0x00403af0 */
-void __cdecl ch_CheckAniMorph(char* obj)
+void ch_CheckAniMorph(char* obj)
 {
 	int cleared;
 	char* entity;

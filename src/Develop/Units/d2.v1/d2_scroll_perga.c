@@ -2,17 +2,17 @@
 extern int d2_ScrollPergaTopElem;
 extern int d2_ScrollPergaBottomElem;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_AddElementToWindow(int, int, int, int);
 extern int d2_ScrollPergaForm;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
 
-void __cdecl d2_SetForm(int, int);
+void d2_SetForm(int, int);
 
 #if !defined(REBREW_GOLD)
 int d2_ScrollPergaForm = 0xffffffff;
@@ -140,7 +140,7 @@ unsigned char _dpad_6a2be8[4] = {
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
+void d2_CenterTopLevelWindows(int);
 #define SCROLL_CREATE_FORM d2_ScrollPergaForm
 #define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
 #define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
@@ -156,7 +156,7 @@ void __cdecl d2_CenterTopLevelWindows(int);
 /* ADDRESS: GOLDTL 0x00535570 */
 /* ADDRESS: GOLDDE 0x0051ddd0 */
 /* ADDRESS: GOLD 0x0052fa40 */
-int __cdecl d2_CreateScrollPerga(void)
+int d2_CreateScrollPerga(void)
 {
 	if (SCROLL_CREATE_FORM != -1) {
 		return -1;
@@ -178,7 +178,7 @@ int __cdecl d2_CreateScrollPerga(void)
 /* ADDRESS: GOLDTL 0x00535630 */
 /* ADDRESS: GOLDDE 0x0051de90 */
 /* ADDRESS: GOLD 0x0052fb00 */
-void __cdecl d2_UpdateScrollPerga(void)
+void d2_UpdateScrollPerga(void)
 {
 	int v;
 

@@ -2,81 +2,81 @@ extern int d2_DialogCloseRequested;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-int __cdecl gm_CanEnterGebaeude(char*);
-void __cdecl d2_ResetUiInputAndBounds(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl sv_ResetSelectionState(void);
-void __cdecl sv_ClearObjectSelection(void);
-int __cdecl sb_PlayVoice(int, void*, int, int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl sb_LoadBuildingVoiceBanks(char*);
-int __cdecl init_LoadObjektScene(int);
-void __cdecl d3_DeinitUniverse(int);
-int __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_InitUniverse(int);
-int __cdecl d3_TraverseSceneObjects(void*, int, int, void*);
-void __cdecl ch_PreloadBuildingMotions(char*);
-void __cdecl d3_UpdateBuildingView(char*, int);
-void __cdecl d3_SetupInteriorScene(char*, char*);
-void __cdecl d3_SetNodePosition(void*, void*);
-void __cdecl d3_SetObjectRotation(void*, void*);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-void __cdecl d2_DispatchTutorialInput(int, void*, int, int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(void*);
-void __cdecl evt_WaitForScriptExit(int);
-void __cdecl d3_CleanupBuildingScene(char*);
-void __cdecl d3snd_FreeObjectSoundBanks(void);
-void __cdecl d3_ResetWorldSceneState(void);
-void __cdecl d2_RunDefaultBuildingInterior(void*);
-void __cdecl d2_RunCharacterActionsHud(int, void*);
-void __cdecl d2_RunSabotageActionsHud(int, void*);
-void __cdecl d2_RunWeinschrankMenu(int, void*);
-void __cdecl d2_RunRhetoricActionsHud(int, void*);
-void __cdecl d2_RunSocialActionsHud(int, void*);
-void __cdecl d2_RunGeliebteHud(int, void*);
-void __cdecl d2_RunWirtshausTableMenu(int, void*);
-void __cdecl d2_RunTutorialSchmiedeHud(int, void*);
-void __cdecl d2_RunTischlereiInteriorHud(int, void*);
-void __cdecl d2_RunMixingProductionMenu(int, void*);
-void __cdecl d2_RunIdleBuildingInterior0xd6(int, void*);
-void __cdecl d2_RunAlchemistCreatureHud(int, void*);
-void __cdecl d2_RunSteinmetzMenu(int, void*);
-void __cdecl d2_RunBankContactMenu(int, void*);
-void __cdecl d2_RunKircheMenu(int, void*);
-void __cdecl d2_RunKircheAltarMenu(int, void*);
-void __cdecl d2_RunKerkerplanHotspot(int, void*);
-void __cdecl d2_RunKerkermeisterMenu(int, void*);
-void __cdecl d2_RunIdleBuildingInterior0xbb(int, void*);
-void __cdecl d2_RunRaeuberlagerMenu(int, void*);
-void __cdecl d2_RunIdleBuildingInterior0x4d(int, void*);
-void __cdecl d2_RunWachstubeMenu(int, void*);
-void __cdecl d2_RunWachstubeRegenMenu(int, void*);
-void __cdecl d2_RunKerkerZelleMenu(int, void*);
-void __cdecl d2_RunBeichtstuhlMenu(int, void*);
-void __cdecl d2_RunParfumerieProductionMenu(int, void*);
-void __cdecl d2_RunWirtshausContactMenu(int, void*);
-void __cdecl d2_RunBrauenMenu(int, void*);
-void __cdecl d2_RunRathausMenu(int, void*);
-void __cdecl d2_RunRathausCouncilMenu(int, void*);
-void __cdecl d2_RunStadtkasseMenu(int, void*);
-void __cdecl d2_RunZunftLevel2Menu(int, void*);
-void __cdecl d2_RunSchreibstubeMenu(int, void*);
-void __cdecl d2_RunZunftPreismanipMenu(int, void*);
-void __cdecl d2_RunZunftMenu(int, void*);
-void __cdecl d2_RunWachhofRegenMenu(int, void*);
-void __cdecl d2_RunZollamtMenu(int, void*);
-void __cdecl d2_RunRazziaWacheMenu(int, void*);
-void __cdecl d2_RunAlchemistMenu(int, void*);
-void __cdecl d2_RunSchneiderMenu(int, void*);
-void __cdecl d2_RunDomizilKabinettMenu(int, void*);
-void __cdecl d2_RunDomizilKanoneMenu(int, void*);
+int gm_CanEnterGebaeude(char*);
+void d2_ResetUiInputAndBounds(void);
+int main_RunFrameLoop(void*, int);
+void sv_ResetSelectionState(void);
+void sv_ClearObjectSelection(void);
+int sb_PlayVoice(int, void*, int, int, int, int, int);
+int gm_QueryEntities(int, int, int, int);
+void sb_LoadBuildingVoiceBanks(char*);
+int init_LoadObjektScene(int);
+void d3_DeinitUniverse(int);
+int d3_SelectSceneContext(int, int);
+void d3_InitUniverse(int);
+int d3_TraverseSceneObjects(void*, int, int, void*);
+void ch_PreloadBuildingMotions(char*);
+void d3_UpdateBuildingView(char*, int);
+void d3_SetupInteriorScene(char*, char*);
+void d3_SetNodePosition(void*, void*);
+void d3_SetObjectRotation(void*, void*);
+int gm_GetBuildingTypeCategory(int);
+int CompareVector3WithinTolerance(float* a, float* b, float eps);
+void d2_DispatchTutorialInput(int, void*, int, int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(void*);
+void evt_WaitForScriptExit(int);
+void d3_CleanupBuildingScene(char*);
+void d3snd_FreeObjectSoundBanks(void);
+void d3_ResetWorldSceneState(void);
+void d2_RunDefaultBuildingInterior(void*);
+void d2_RunCharacterActionsHud(int, void*);
+void d2_RunSabotageActionsHud(int, void*);
+void d2_RunWeinschrankMenu(int, void*);
+void d2_RunRhetoricActionsHud(int, void*);
+void d2_RunSocialActionsHud(int, void*);
+void d2_RunGeliebteHud(int, void*);
+void d2_RunWirtshausTableMenu(int, void*);
+void d2_RunTutorialSchmiedeHud(int, void*);
+void d2_RunTischlereiInteriorHud(int, void*);
+void d2_RunMixingProductionMenu(int, void*);
+void d2_RunIdleBuildingInterior0xd6(int, void*);
+void d2_RunAlchemistCreatureHud(int, void*);
+void d2_RunSteinmetzMenu(int, void*);
+void d2_RunBankContactMenu(int, void*);
+void d2_RunKircheMenu(int, void*);
+void d2_RunKircheAltarMenu(int, void*);
+void d2_RunKerkerplanHotspot(int, void*);
+void d2_RunKerkermeisterMenu(int, void*);
+void d2_RunIdleBuildingInterior0xbb(int, void*);
+void d2_RunRaeuberlagerMenu(int, void*);
+void d2_RunIdleBuildingInterior0x4d(int, void*);
+void d2_RunWachstubeMenu(int, void*);
+void d2_RunWachstubeRegenMenu(int, void*);
+void d2_RunKerkerZelleMenu(int, void*);
+void d2_RunBeichtstuhlMenu(int, void*);
+void d2_RunParfumerieProductionMenu(int, void*);
+void d2_RunWirtshausContactMenu(int, void*);
+void d2_RunBrauenMenu(int, void*);
+void d2_RunRathausMenu(int, void*);
+void d2_RunRathausCouncilMenu(int, void*);
+void d2_RunStadtkasseMenu(int, void*);
+void d2_RunZunftLevel2Menu(int, void*);
+void d2_RunSchreibstubeMenu(int, void*);
+void d2_RunZunftPreismanipMenu(int, void*);
+void d2_RunZunftMenu(int, void*);
+void d2_RunWachhofRegenMenu(int, void*);
+void d2_RunZollamtMenu(int, void*);
+void d2_RunRazziaWacheMenu(int, void*);
+void d2_RunAlchemistMenu(int, void*);
+void d2_RunSchneiderMenu(int, void*);
+void d2_RunDomizilKabinettMenu(int, void*);
+void d2_RunDomizilKanoneMenu(int, void*);
 extern unsigned int d3_LastSceneScriptTick;
 extern char ch_StepSampleName[];
-char* __cdecl strcpy(char*, const char*);
+char* strcpy(char*, const char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl d3_ClearAuxSlotState(char*);
+void d3_ClearAuxSlotState(char*);
 #if defined(REBREW_GOLDDE)
 #define VISIT_MSG 0x71d7ec
 #define VISIT_FLAGS 0xfe8595
@@ -92,7 +92,7 @@ void __cdecl d3_ClearAuxSlotState(char*);
 #endif
 /* ADDRESS: GOLDTL 0x005a76b0 */
 /* ADDRESS: GOLDDE 0x0058c3b0 */
-int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
+int gm_RunGebaeudeVisit(char* o, int p2)
 {
     int r;
     int x;
@@ -170,7 +170,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                     i = *(int*) (t + 0x3c8);
                     if (i != 0) {
                         if (*(int*) (i + 0x210) != 0)
-                            ((void (__cdecl*) (int, int, int, int)) *(int*) (i + 0x210))
+                            ((void (*) (int, int, int, int)) *(int*) (i + 0x210))
                                 (t, 4, i + 0x214, 0);
                     }
                 }
@@ -347,7 +347,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                 i = *(int*) (t + 0x3c8);
                 if (i != 0) {
                     if (*(int*) (i + 0x294) != 0) {
-                        ((void (__cdecl*) (int, int, int, int)) *(int*) (i + 0x294))
+                        ((void (*) (int, int, int, int)) *(int*) (i + 0x294))
                             (t, 5, i + 0x298, 0);
                     }
                 }

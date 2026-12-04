@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x004127a0 */
-void __cdecl d2_ToggleMouseClipBounds(int save)
+void d2_ToggleMouseClipBounds(int save)
 {
 	int a;
 	int b;

@@ -6,19 +6,19 @@ typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-void __cdecl vfs_fseek(void*, int, int);
-long __cdecl fcn_00430c50(char*);
-char* __cdecl m_alloc(int, char*);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void vfs_fseek(void*, int, int);
+long fcn_00430c50(char*);
+char* m_alloc(int, char*);
 #include "Develop/Units/vfs/vfs.h"
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-void __cdecl m_FreeTracked(char*);
-int __cdecl cm_SendLoadChunk(char*);
-void __cdecl main_PumpWindowMessages(void);
-void __cdecl cm_StepCommandQueue(void);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+void m_FreeTracked(char*);
+int cm_SendLoadChunk(char*);
+void main_PumpWindowMessages(void);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x0050ecc0 */
-int __cdecl ls_SendGame(char* path)
+int ls_SendGame(char* path)
 {
 	int n;
 	void* h;

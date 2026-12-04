@@ -11,18 +11,18 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x165
 
-void __cdecl gm_GetLawEntry(int a, Stat* st);
+void gm_GetLawEntry(int a, Stat* st);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x00491b10 */
 /* ADDRESS: GOLDTL 0x004910e0 */
 /* ADDRESS: GOLDDE 0x0047ff90 */
-int __cdecl ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
+int ai_EvaluateLaw0x0c(Ent* entity, int unused, int* out)
 {
 	Stat st;
 	int range;

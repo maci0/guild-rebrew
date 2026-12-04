@@ -10,7 +10,7 @@ struct sym_4260f0 {
 
 /* ADDRESS: GOLDTL 0x004260f0 */
 /* ADDRESS: GOLDDE 0x00420bc0 */
-void* __cdecl evt_FindSymbol(char* ctx, char* name)
+void* evt_FindSymbol(char* ctx, char* name)
 {
 	char* scope;
 	char** locals;

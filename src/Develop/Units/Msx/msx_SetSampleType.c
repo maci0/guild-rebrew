@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef void (__stdcall* f)(int, int, int);
 
-int __cdecl msx_SetSampleType(int sampleHandle, int format, int flags)
+int msx_SetSampleType(int sampleHandle, int format, int flags)
 {
 	int r = 0;
 

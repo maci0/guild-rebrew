@@ -1,13 +1,13 @@
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity.h"
 
-void __cdecl amt_TriggerOfficeActionByType(int);
-int __cdecl amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
-void __cdecl amt_ApplyForOffice(EntityStruct* slot, int value);
+void amt_TriggerOfficeActionByType(int);
+int amt_SelectOfficeCandidates(EntityStruct* slot, int mode, int* out);
+void amt_ApplyForOffice(EntityStruct* slot, int value);
 
 /* ADDRESS: GOLDTL 0x0057fea0 */
 /* ADDRESS: GOLDDE 0x00565c40 */
-void __cdecl d2_RunTutorialOfficeStep(int action)
+void d2_RunTutorialOfficeStep(int action)
 {
 	unsigned char* p;
 	EntityStruct* slot;

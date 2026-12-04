@@ -4,11 +4,11 @@ extern float g_662918;
 extern float flt_50_0;
 extern const float flt_100_0;
 extern float flt_40_0;
-int __cdecl gm_SumStraftatSeverity(int);
+int gm_SumStraftatSeverity(int);
 
 /* ADDRESS: GOLDTL 0x004a4680 */
 /* ADDRESS: GOLDDE 0x00493080 */
-int __cdecl ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, int* p4)
+int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, int* p4)
 {
 	float base;
 	float v9;

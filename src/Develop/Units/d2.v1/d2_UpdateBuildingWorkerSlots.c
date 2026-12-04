@@ -68,7 +68,7 @@ void he_AssignActionSlot(char* obj, int a, int id, int b);
 #endif
 /* ADDRESS: GOLDTL 0x00529890 */
 /* ADDRESS: GOLDDE 0x00512aa0 */
-void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
+void d2_UpdateBuildingWorkerSlots(char* building)
 {
 	unsigned char* v2;
 	char* v11;

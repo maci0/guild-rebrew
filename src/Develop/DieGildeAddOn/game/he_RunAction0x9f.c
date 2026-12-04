@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-int __cdecl he_FreeAction(int*);
+int he_FreeAction(int*);
 
 /* ADDRESS: GOLDDE 0x00562700 */
-int __cdecl he_RunAction0x9f(int* event)
+int he_RunAction0x9f(int* event)
 {
 	int state;
 

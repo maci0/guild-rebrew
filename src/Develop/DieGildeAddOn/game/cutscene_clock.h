@@ -12,6 +12,6 @@ extern int cut_ClockDeadline;
 /* ADDRESS: GOLD 0x006f0d88 */
 extern int cut_ClockExpired;
 
-void __cdecl cut_UpdateClock(void);
+void cut_UpdateClock(void);
 
 #endif

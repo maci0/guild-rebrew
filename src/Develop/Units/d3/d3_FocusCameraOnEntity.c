@@ -33,13 +33,13 @@ typedef struct {
 #pragma pack(pop)
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-void __cdecl d3_TransformPoint(char* e, char* pos, float* out);
-void __cdecl d3_FreeObjectAnimation(char* cam);
-void __cdecl d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
+void d3_TransformPoint(char* e, char* pos, float* out);
+void d3_FreeObjectAnimation(char* cam);
+void d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
 
 /* ADDRESS: GOLDTL 0x0052cbb0 */
 /* ADDRESS: GOLDDE 0x005158d0 */
-void __cdecl d3_FocusCameraOnEntity(Ent* entity)
+void d3_FocusCameraOnEntity(Ent* entity)
 {
 	float n;
 	float q[4];

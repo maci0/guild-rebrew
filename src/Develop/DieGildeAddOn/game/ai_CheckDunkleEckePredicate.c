@@ -8,12 +8,12 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
+unsigned short gm_RandomMod(int n);
+int ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
 
 /* ADDRESS: GOLDTL 0x004a9780 */
 /* ADDRESS: GOLDDE 0x00497ac0 */
-int __cdecl ai_CheckDunkleEckePredicate(int unused1, char* entity, int unused3, int unused4, char* out)
+int ai_CheckDunkleEckePredicate(int unused1, char* entity, int unused3, int unused4, char* out)
 {
 	int searchFilter;
 	unsigned short id;

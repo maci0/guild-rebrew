@@ -8,11 +8,11 @@ extern int ai_ArmorGoodsIds[];
 extern int ai_WeaponGoodsIds[];
 extern int gm_ItemSupplierCount;
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(void* id, int a, int b, int c);
+OBJECT_INSTANCE* gm_QueryEntities(void* id, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x00486c40 */
 /* ADDRESS: GOLDDE 0x00475bf0 */
-void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget)
+void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget)
 {
 	OBJECT_INSTANCE* q;
 	int i;

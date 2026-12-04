@@ -1,11 +1,11 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Vec3 Vec3;
-void __cdecl d3_TransformDirectionToView(char*, char*, Vec3*, Vec3*);
+void d3_TransformDirectionToView(char*, char*, Vec3*, Vec3*);
 
 /* Inferred from material selection and the cached transformed plane. */
 /* ADDRESS: GOLD 0x004554a0 */
-void __cdecl d3_PrepareObjectMaterialClipPlane(char* object, char* context)
+void d3_PrepareObjectMaterialClipPlane(char* object, char* context)
 {
     char *mesh, *model, *material, *face, *point;
     char** materials;
@@ -56,7 +56,7 @@ void __cdecl d3_PrepareObjectMaterialClipPlane(char* object, char* context)
             *(float*)(context + 0x24) = *(float*)(point + 8) * *(float*)(context + 0x20) +
                 *(float*)(point + 4) * *(float*)(context + 0x1c) +
                 *(float*)(context + 0x18) * *(float*)point;
-            *(void**)(context + 8) = ((void* (__cdecl*)(void*, void*))0x454bd0)(
+            *(void**)(context + 8) = ((void* (*)(void*, void*))0x454bd0)(
                 *(void**)context, *(void**)(context + 0xc));
         }
     }

@@ -16,14 +16,14 @@ extern float flt_0_0;
 extern float flt_0_07;
 extern double dbl_0_07;
 
-int __cdecl gm_AccumulateTyped2(Entity*);
+int gm_AccumulateTyped2(Entity*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl gm_CollectPaymentOrLiquidate(int, Entity*, int, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+void io_FormatTextBuffer(char*, int, ...);
+int gm_CollectPaymentOrLiquidate(int, Entity*, int, char*);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x004f8890 */
-int __cdecl gm_CheckAndCollectEntityDebt(Entity* e, int extra)
+int gm_CheckAndCollectEntityDebt(Entity* e, int extra)
 {
 	char msg[0x800];
 	float v;

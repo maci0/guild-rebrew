@@ -1,12 +1,12 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_ReleaseSceneResourceRef(void*);
+void d3_ReleaseSceneResourceRef(void*);
 
 #define SLOT(p, off) (*(void**) ((char*) (p) + (off)))
 
 /* ADDRESS: GOLD 0x0043ff90 */
-void __cdecl d3_DestroyFloor(char* scene)
+void d3_DestroyFloor(char* scene)
 {
 	int i;
 	int j;

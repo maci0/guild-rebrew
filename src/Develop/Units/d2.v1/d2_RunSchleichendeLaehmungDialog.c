@@ -32,29 +32,29 @@ extern unsigned char gm_ActiveTownIndex;
 extern float flt_0_02;
 extern int io_RightButtonReleased;
 
-int __cdecl gm_CalcPersonWealth(unsigned short);
-char *__cdecl d2_OpenTargetPicker(int *, int, int, int);
-int __cdecl he_HasNoActiveAction0x9b(char *);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl d2_ShowModalMessageBox(char *, int);
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_CheckEntityStock(KABINETT_ENTITY_SLOT *, int, unsigned char);
-int __cdecl d2_CheckActionBlocker(KABINETT_ENTITY_SLOT *, int);
-int __cdecl he_HasNoActiveAssassinAction(char *);
-ENTITY_TABLE_ENTRY*__cdecl gm_GetEntityTableEntry(KABINETT_ENTITY_SLOT *);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl gm_ModifyHealth(int, int);
-int __cdecl ai_FindEntityInFavorRange(KABINETT_ENTITY_SLOT *p, int kind, F8 f, int c, float r, int *out);
-int __cdecl cm_SendCopyEntityData(char *);
-int __cdecl main_RunFrameLoop(void *, int);
-int __cdecl d3snd_PlaySoundEffect(int, int, char *, int);
-void __cdecl d2_DestroyForm(int);
+int gm_CalcPersonWealth(unsigned short);
+char *d2_OpenTargetPicker(int *, int, int, int);
+int he_HasNoActiveAction0x9b(char *);
+void io_FormatTextBuffer(char *, int, ...);
+int d2_ShowModalMessageBox(char *, int);
+int d2_LoadForm(int, int, char *);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_CheckEntityStock(KABINETT_ENTITY_SLOT *, int, unsigned char);
+int d2_CheckActionBlocker(KABINETT_ENTITY_SLOT *, int);
+int he_HasNoActiveAssassinAction(char *);
+ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(KABINETT_ENTITY_SLOT *);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void gm_ModifyHealth(int, int);
+int ai_FindEntityInFavorRange(KABINETT_ENTITY_SLOT *p, int kind, F8 f, int c, float r, int *out);
+int cm_SendCopyEntityData(char *);
+int main_RunFrameLoop(void *, int);
+int d3snd_PlaySoundEffect(int, int, char *, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE)
 #define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x145a330
@@ -66,7 +66,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x0058a6b0 */
 /* ADDRESS: GOLDDE 0x00570370 */
-void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
+void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 {
     int tmp;
     int dlg;

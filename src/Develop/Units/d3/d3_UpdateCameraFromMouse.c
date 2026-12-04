@@ -84,18 +84,18 @@ extern float d3_CamLastTrackedPosX;
 extern float d3_CamLastTrackedPosY;
 extern float d3_CamLastTrackedPosZ;
 
-void __cdecl io_SetMouseCursorPos(int, int);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-void __cdecl d3_SetNodePosition(void*, void*);
-void __cdecl d3_SetObjectRotation(void*, void*);
-char* __cdecl gm_GetEntityTableEntry(void*);
-void __cdecl d3_SetCameraHeightFraction(float);
+void io_SetMouseCursorPos(int, int);
+int CompareVector3WithinTolerance(float*, float*, float);
+void d3_SetNodePosition(void*, void*);
+void d3_SetObjectRotation(void*, void*);
+char* gm_GetEntityTableEntry(void*);
+void d3_SetCameraHeightFraction(float);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-float __cdecl d3_WrapYawDelta(float*, float*);
+float d3_WrapYawDelta(float*, float*);
 
 /* ADDRESS: GOLDTL 0x0052c060 */
 /* ADDRESS: GOLDDE 0x00514d80 */
-int __cdecl d3_UpdateCameraFromMouse(void)
+int d3_UpdateCameraFromMouse(void)
 {
 	Vec4 v;
 	Vec4 q;

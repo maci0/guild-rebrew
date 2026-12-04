@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl amt_FindOfficeSlotByKey(int, void*);
-char* __cdecl gm_LookupEntityRecordById(int);
+int amt_FindOfficeSlotByKey(int, void*);
+char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_HasActiveSpecialObject(void*, int);
+unsigned short gm_RandomMod(unsigned short);
 
 struct OFFICE_SLOT_INFO {
 	int pad0[2];
@@ -16,7 +16,7 @@ struct OFFICE_SLOT_INFO {
 
 /* ADDRESS: GOLDTL 0x004aae50 */
 /* ADDRESS: GOLDDE 0x00499190 */
-int __cdecl ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* candidateIds, int* unusedOut)
+int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* candidateIds, int* unusedOut)
 {
 	float score[4];
 	char* candidates[4];

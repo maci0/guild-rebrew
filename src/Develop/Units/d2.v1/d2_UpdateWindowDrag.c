@@ -23,7 +23,7 @@ extern int d2_CityMapHeight;
 extern int d2_MouseX;
 extern int d2_MouseY;
 
-void __cdecl io_SetMouseCursorPos(int x, int y);
+void io_SetMouseCursorPos(int x, int y);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -59,7 +59,7 @@ void __cdecl io_SetMouseCursorPos(int x, int y);
 /* ADDRESS: GOLDTL 0x005b0f00 */
 /* ADDRESS: GOLDDE 0x00595900 */
 /* ADDRESS: GOLD 0x005a7b30 */
-int __cdecl d2_UpdateWindowDrag(char* w)
+int d2_UpdateWindowDrag(char* w)
 {
 	int r;
 

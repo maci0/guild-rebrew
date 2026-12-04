@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-BUILDING_RECORD*__cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
-void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
+BUILDING_RECORD*gm_StartFilteredEntitySearch(int arg_count, ...);
+void cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
 
 /* ADDRESS: GOLDTL 0x005641b0 */
 /* ADDRESS: GOLDDE 0x0054a360 */
-void __cdecl he_StartGebAbreissen(void *event)
+void he_StartGebAbreissen(void *event)
 {
     BUILDING_RECORD* entity;
 

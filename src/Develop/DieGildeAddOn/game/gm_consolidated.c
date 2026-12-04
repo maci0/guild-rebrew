@@ -7,31 +7,31 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern char s_67fb2c[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_SendTraceEnd(char* s);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+char* gm_StartFilteredEntitySearch(int a, int b, int c);
+unsigned short gm_RandomMod(int n);
+void cm_SendLogAction(char* s);
+void cm_SendCopyEntityData(char* msg);
+void cm_SendTraceEnd(char* s);
 extern char s_67fb40[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestModifyHealth(int id, int k);
-void __cdecl cm_SendTraceEnd(char* s);
+float gm_RandomFloat01(void);
+void cm_SendLogAction(char* s);
+void cm_SendCopyEntityData(char* msg);
+void cm_RequestModifyHealth(int id, int k);
+void cm_SendTraceEnd(char* s);
 extern char s_67fb50[];
 
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestModifyHealth(int id, int k);
-void __cdecl cm_SendTraceEnd(char* s);
+void cm_SendLogAction(char* s);
+void cm_SendCopyEntityData(char* msg);
+void cm_RequestModifyHealth(int id, int k);
+void cm_SendTraceEnd(char* s);
 
 /* ADDRESS: GOLDTL 0x004aaa60 */
 /* ADDRESS: GOLDDE 0x00498da0 */
-int __cdecl aip_ExecPamphlet(char* actor, int a2, char* x)
+int aip_ExecPamphlet(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
 	ENTITY_SLOT* target;
@@ -62,7 +62,7 @@ int __cdecl aip_ExecPamphlet(char* actor, int a2, char* x)
 
 /* ADDRESS: GOLDTL 0x004aab30 */
 /* ADDRESS: GOLDDE 0x00498e70 */
-int __cdecl aip_ExecDrohen(char* actor, int a2, char* x)
+int aip_ExecDrohen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
 	float f;
@@ -93,7 +93,7 @@ int __cdecl aip_ExecDrohen(char* actor, int a2, char* x)
 
 /* ADDRESS: GOLDTL 0x004aac00 */
 /* ADDRESS: GOLDDE 0x00498f40 */
-int __cdecl aip_ExecAnschwaerzen(char* actor, int a2, char* x)
+int aip_ExecAnschwaerzen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
 

@@ -14,16 +14,16 @@ extern double dbl_1_0_alt;
 extern double dbl_0_95;
 #endif
 
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl cm_RequestChangeFloat(int, int, float);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+void cm_StepCommandQueue(void);
+void cm_RequestChangeFloat(int, int, float);
 
 /* ADDRESS: GOLD 0x004faa00 */
 /* ADDRESS: GOLDTL 0x004fd0a0 */
 /* ADDRESS: GOLDDE 0x004e8bd0 */
-void __cdecl gm_RefreshEntityChainStats(void)
+void gm_RefreshEntityChainStats(void)
 {
 	short flag;
 	int n;

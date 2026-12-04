@@ -8,7 +8,7 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl he_InitSimKrankheiten(char* e)
+void he_InitSimKrankheiten(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 	*(short*) (e + 0x56) = 10;

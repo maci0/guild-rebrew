@@ -17,11 +17,11 @@ extern int g_14ab080;
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_OpenTargetPicker(Desc*, int, int, void*);
-void __cdecl d2_RunStraftatAccuseDialog(void);
+void d2_OpenTargetPicker(Desc*, int, int, void*);
+void d2_RunStraftatAccuseDialog(void);
 
 /* ADDRESS: GOLDDE 0x005a2e70 */
-void __cdecl d2_OpenStraftatAccusePicker(void)
+void d2_OpenStraftatAccusePicker(void)
 {
 	Desc d;
 

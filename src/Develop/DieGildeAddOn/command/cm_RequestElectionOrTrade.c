@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -11,7 +11,7 @@ typedef struct
 // SIZE 0x14
 
 /* ADDRESS: GOLDDE 0x004b40c0 */
-void __cdecl cm_RequestElectionOrTrade(ELECTION_TRADE_BODY* body)
+void cm_RequestElectionOrTrade(ELECTION_TRADE_BODY* body)
 {
 	char buf[0x9c];
 

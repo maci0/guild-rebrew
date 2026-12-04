@@ -11,7 +11,7 @@ typedef struct {
 // SIZE 0xa4
 
 /* ADDRESS: GOLDDE 0x004aa910 */
-int __cdecl d3_CollectSceneObjectsByName(char* name, pickctx* c)
+int d3_CollectSceneObjectsByName(char* name, pickctx* c)
 {
 	if (strcmp(name, c->name) == 0) {
 		c->list[c->n] = name;

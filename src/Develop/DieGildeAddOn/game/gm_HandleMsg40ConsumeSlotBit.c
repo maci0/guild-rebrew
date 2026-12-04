@@ -1,14 +1,14 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_ConsumeRandomEntitySlotBit(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_ConsumeRandomEntitySlotBit(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004bb8e0 */
 /* ADDRESS: GOLDDE 0x004a9950 */
-int __cdecl gm_HandleMsg40ConsumeSlotBit(int* request)
+int gm_HandleMsg40ConsumeSlotBit(int* request)
 {
 	char buf[0x400];
 	ENTITY_SLOT* p;

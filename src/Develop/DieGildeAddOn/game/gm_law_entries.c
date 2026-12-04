@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLDTL 0x004f4830 */
 /* ADDRESS: GOLDDE 0x004e08f0 */
-int __cdecl gm_GetLawEntry(int idx, void* dst)
+int gm_GetLawEntry(int idx, void* dst)
 {
 	if (idx >= 0x1d) {
 		return 0;
@@ -19,14 +19,14 @@ int __cdecl gm_GetLawEntry(int idx, void* dst)
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl gm_FormatLawName(char* buf, int k);
-void __cdecl he_NotifyLawChange(char* o, char* buf);
+char* gm_LookupEntityRecordById(int id);
+void gm_FormatLawName(char* buf, int k);
+void he_NotifyLawChange(char* o, char* buf);
 
 /* ADDRESS: GOLD 0x004f27d0 */
 /* ADDRESS: GOLDTL 0x004f48e0 */
 /* ADDRESS: GOLDDE 0x004e09a0 */
-int __cdecl gm_ApplyLawChange(char* msg)
+int gm_ApplyLawChange(char* msg)
 {
 	int rec[9];
 	char buf[0x100];
@@ -52,7 +52,7 @@ extern char g_9a3825[];
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
 /* ADDRESS: GOLDDE 0x004e1bb0 */
-int __cdecl gm_SumStraftatSeverity(int entityId)
+int gm_SumStraftatSeverity(int entityId)
 {
 	int buf[9];
 	int sum;

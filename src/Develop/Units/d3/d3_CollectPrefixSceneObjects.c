@@ -7,15 +7,15 @@
 extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
 
-int __cdecl _strnicmp(const char*, const char*, size_t);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+int _strnicmp(const char*, const char*, size_t);
+void d3_TransformPoint(char* src, char* pos, float* out);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x0057d800 */
-char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx)
+char d3_CollectPrefixSceneObjects(char* e, char* pfx)
 {
 	float pa[4];
 	float pb[4];

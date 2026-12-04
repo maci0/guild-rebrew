@@ -30,7 +30,7 @@ typedef struct
 extern Slot170_7731b8 gm_CannonTowers[8];
 
 
-void __cdecl gm_PruneInvalidEntitySlots(void)
+void gm_PruneInvalidEntitySlots(void)
 {
 	int i;
 	unsigned char* r;

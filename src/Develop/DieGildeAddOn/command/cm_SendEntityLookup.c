@@ -1,10 +1,10 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b4240 */
-void __cdecl cm_SendEntityLookup(int entity_id)
+void cm_SendEntityLookup(int entity_id)
 {
 	char buf[0x9c];
 

@@ -17,19 +17,19 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #define d2_Controls ((char*)d2_Controls)
 #endif
-char* __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(char*);
-void __cdecl d2_DestroyForm(char*);
-int __cdecl d2_GetWindowListItem(char*, int, char*);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(char*, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(char*, int);
+char* d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(char*);
+void d2_DestroyForm(char*);
+int d2_GetWindowListItem(char*, int, char*);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(char*, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(char*, int);
 typedef struct { int i[0x2f4 / 4]; } Row_5845e0;
 
 /* ADDRESS: GOLDTL 0x005845e0 */
 /* ADDRESS: GOLDDE 0x0056a350 */
-int __cdecl d2_ChooseTutorial(void)
+int d2_ChooseTutorial(void)
 {
 	char* menu;
 	char* item;

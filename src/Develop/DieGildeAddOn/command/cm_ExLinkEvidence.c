@@ -10,7 +10,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 
 /* ADDRESS: GOLDDE 0x004b7450 */
-int __cdecl cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* cmd, char* response)
+int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* cmd, char* response)
 {
 	int index;
 

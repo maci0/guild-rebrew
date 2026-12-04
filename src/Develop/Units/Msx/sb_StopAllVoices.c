@@ -19,9 +19,9 @@ extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sb_VoicesFadingOut;
 extern int sb_StopAllFadeDuration;
-void __cdecl sb_StopVoice(Voice* v, int a);
+void sb_StopVoice(Voice* v, int a);
 
-void __cdecl sb_StopAllVoices(int fade)
+void sb_StopAllVoices(int fade)
 {
 	int i;
 	int t;

@@ -38,7 +38,7 @@ typedef struct PathState {
 } PathState;
 
 /* Inferred name: evaluates animation displacement in object coordinates. */
-void __cdecl d3_EvaluateAnimationPosition(Cam* cam, PathState* ps, int segmentIndex, int segmentOffset, float* out)
+void d3_EvaluateAnimationPosition(Cam* cam, PathState* ps, int segmentIndex, int segmentOffset, float* out)
 {
     PathInfo* info;
     Seg* segs;

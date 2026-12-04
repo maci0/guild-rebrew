@@ -6,27 +6,27 @@ extern char str_Effekte_befoerdern_esc[23];
 extern int d3_CurrentContextIndex;
 extern char str_empty[];
 
-int __cdecl cm_GetCommandStatus(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl gm_ApplyPromotionRoleChange(char*);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl ch_DestroyCharacter(char*);
-char* __cdecl ch_SpawnEntityCharacter(char*, int, float*, float*, int, int);
-void __cdecl ch_SetBodyAttachment(int, int, char*);
-char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_CallScriptFunction(char*, int, ...);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
+int cm_GetCommandStatus(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+char* gm_SearchTable67(int);
+int gm_ApplyPromotionRoleChange(char*);
+int cm_SendSetHE(int, char*);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
+int d3_GetContextIndex(int);
+void d3_SelectSceneContext(int, int);
+void ch_DestroyCharacter(char*);
+char* ch_SpawnEntityCharacter(char*, int, float*, float*, int, int);
+void ch_SetBodyAttachment(int, int, char*);
+char* evt_LoadGfxScript(char*);
+void evt_CallScriptFunction(char*, int, ...);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_FreeAction(char*);
 
 
 /* ADDRESS: GOLDTL 0x00566360 */
 /* ADDRESS: GOLDDE 0x0054c470 */
-void __cdecl he_RunBefoerdern(char* action)
+void he_RunBefoerdern(char* action)
 {
 	int v3;
 	int v15;

@@ -4,8 +4,8 @@
 extern char* d2_Controls;
 #endif
 
-int __cdecl d2_AddWindowTextButton(char*, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
+int d2_AddWindowTextButton(char*, int, int, int, int);
+void d2_SetElementFont(int, int);
 
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_gui.h"
@@ -16,7 +16,7 @@ extern GuiEnt* d2_Controls;
 
 /* ADDRESS: GOLD 0x00528840 */
 /* ADDRESS: GOLDDE 0x00516870 */
-int __cdecl d2_CreateWindowTextButton(int a, int b, int c)
+int d2_CreateWindowTextButton(int a, int b, int c)
 {
 	int h;
 

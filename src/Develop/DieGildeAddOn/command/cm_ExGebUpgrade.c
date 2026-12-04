@@ -28,35 +28,35 @@ typedef struct {
  unsigned char level, max_level; char unknown249[4];
 } BUILDING_UPGRADE_PROTO;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl gm_SetBuildingWorkerLimits(unsigned char*);
-void __cdecl gm_InitBuildingStartingGoods(unsigned char*);
-void __cdecl gv_UpgradeField(unsigned char*);
-int __cdecl vfs_ResolvePath(char*, int, int, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_TransformPoint(char*, char*, int*);
-int __cdecl d3_LoadObjectFile(char*, int, int);
-void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d3_SetObjectGroundPosition(int, void*);
-void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
-void __cdecl d3_DestroyObject(int);
-char __cdecl d3_ComputeObjectBoundingSphere(char*, char*, float*, float*);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);
-void __cdecl evt_CallScriptFunction(char*, int, ...);
-void __cdecl d3_BindEntitySceneObject(int, void*, int);
-void __cdecl d3_CreateEntityFlagPennant(void*);
-int __cdecl gm_GetSeason(char*);
-void __cdecl d3_ApplySeasonTextureSet(int);
-char __cdecl d3_TraverseSceneObjects(char*, char*, unsigned int, void (__cdecl*)(char*));
-void __cdecl d3_VisitSceneObjects(int, int, int, int, void*);
-void* __cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(int);
-void __cdecl gm_UpdateBuildingSmokeEffect(char*);
-void __cdecl gm_RefreshLocalMarketStock(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void ReportClientMessage(const char*);
+void gm_SetBuildingWorkerLimits(unsigned char*);
+void gm_InitBuildingStartingGoods(unsigned char*);
+void gv_UpgradeField(unsigned char*);
+int vfs_ResolvePath(char*, int, int, char*);
+void d3_SelectSceneContext(int, int);
+int d3_TransformPoint(char*, char*, int*);
+int d3_LoadObjectFile(char*, int, int);
+void d3_TransformDirection(char*, float*, float*);
+float d3_SignedPlanarAngle(float*, float*);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
+void d3_SetObjectGroundPosition(int, void*);
+void d3_RemoveSubTreeFromCellTree(int, int);
+void d3_DestroyObject(int);
+char d3_ComputeObjectBoundingSphere(char*, char*, float*, float*);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
+void evt_CallScriptFunction(char*, int, ...);
+void d3_BindEntitySceneObject(int, void*, int);
+void d3_CreateEntityFlagPennant(void*);
+int gm_GetSeason(char*);
+void d3_ApplySeasonTextureSet(int);
+char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
+void d3_VisitSceneObjects(int, int, int, int, void*);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(int);
+void gm_UpdateBuildingSmokeEffect(char*);
+void gm_RefreshLocalMarketStock(int);
 
 /* Raw addresses per edition; GOLDDE values from the pushes in its native body. */
 #if defined(REBREW_GOLDDE)
@@ -69,7 +69,7 @@ void __cdecl gm_RefreshLocalMarketStock(int);
 
 /* ADDRESS: GOLDTL 0x004cb7f0 */
 /* ADDRESS: GOLDDE 0x004b8fd0 */
-int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
+int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 {
 	BUILDING_RECORD* upgradeBuilding;
 	BUILDING_UPGRADE_PROTO* rec;
@@ -173,7 +173,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			else if (res == 2) d3_CurrentSeason = res;
 			else if (res == 3) d3_CurrentSeason = res;
 			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
-			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
+			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (*) (char*)) UPG_SEASON_VISIT);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_VisitSceneObjects(d3_ActiveScene, upgradeBuilding->f_61.s32, 0x21e, UPG_SCENE_VISIT, &f);
 			if (upgradeBuilding->f_95 != -1) {

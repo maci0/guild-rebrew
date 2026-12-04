@@ -23,10 +23,10 @@ typedef struct Cell {
 	Link* tail;
 } Cell;
 
-Res __cdecl d3_TestBoxAgainstFrustum(int, char*, char*);
+Res d3_TestBoxAgainstFrustum(int, char*, char*);
 
 /* ADDRESS: GOLDDE 0x0044a830 */
-void __cdecl d3_UpdateFrustumCellVisibility(Cell* c, char* e, int v)
+void d3_UpdateFrustumCellVisibility(Cell* c, char* e, int v)
 {
 	Res r;
 	Link* l;

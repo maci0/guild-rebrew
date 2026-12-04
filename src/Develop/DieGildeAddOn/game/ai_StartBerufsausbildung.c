@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_015;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_GetSeasonTreasury(char*, char);
-unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl gm_GetRangeStatId(int, int);
+char* gm_LookupEntityRecordById(int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int gm_CalcPersonWealth(unsigned short);
+int gm_GetSeasonTreasury(char*, char);
+unsigned short gm_RandomMod(int);
+char* gm_GetEntityTableEntry(char*);
+int gm_GetRangeStatId(int, int);
 
 /* ADDRESS: GOLDTL 0x004a0bb0 */
 /* ADDRESS: GOLDDE 0x0048f5e0 */
-int __cdecl ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2)
+int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2)
 {
 	char* q;
 	char* best;

@@ -10,8 +10,8 @@ typedef unsigned char u8;
 long __stdcall D3DXCreateMeshFVF(int a, int b, int c, int d, int e, int* f);
 long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out,
                             int* face_remap, void** vert_remap);
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 extern int d3_Direct3DDevice8;
 extern int d3_LastReleaseRefCount;
 
@@ -20,7 +20,7 @@ typedef long(__stdcall* UnlockFn)(void*);
 
 /* ADDRESS: GOLDTL 0x0044aec0 */
 /* ADDRESS: GOLDDE 0x004414a0 */
-int __cdecl d3_BuildStockObjectMesh(D3_MESH* o)
+int d3_BuildStockObjectMesh(D3_MESH* o)
 {
     int** mesh;
     int i;

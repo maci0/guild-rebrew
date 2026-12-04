@@ -35,22 +35,22 @@ extern int g_14ac628;
 extern char str_empty[];
 extern char lb_QuickChatBuffer[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl d2_GetControlValue(int);
-void __cdecl cm_RequestSendChat(Chat*);
-void __cdecl d2_DestroyForm(int);
+int d2_AddWindowTextButton(int, int, int, int, int);
+void d2_SetElementFont(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+char* d2_GetControlValue(int);
+void cm_RequestSendChat(Chat*);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0051e1d0 */
-void __cdecl d2_RunChatConsole(void)
+void d2_RunChatConsole(void)
 {
 	int ids[8];
 	Chat chat;

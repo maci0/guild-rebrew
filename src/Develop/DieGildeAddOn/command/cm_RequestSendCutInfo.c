@@ -4,11 +4,11 @@
 extern volatile int gm_GameTicks;
 extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
 
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl cm_EnqueueClientPacket(void*);
+int sprintf(char*, const char*, ...);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b32d0 */
-int __cdecl cm_RequestSendCutInfo(int a1, int a2)
+int cm_RequestSendCutInfo(int a1, int a2)
 {
 	char buf[0x19c];
 

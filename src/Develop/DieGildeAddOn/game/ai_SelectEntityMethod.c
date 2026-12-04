@@ -3,8 +3,8 @@
 typedef struct {
 	unsigned char kind;
 	unsigned char pad1[0x23];
-	int (__cdecl* rate)(float*, float*, int, unsigned char*, int, int*, int*);
-	int (__cdecl* pick)(int, unsigned char*, int, int*, int*);
+	int (* rate)(float*, float*, int, unsigned char*, int, int*, int*);
+	int (* pick)(int, unsigned char*, int, int*, int*);
 	char pad2c[0x64];
 	unsigned int flags : 8;
 } AI_METHOD_PLAN;
@@ -21,7 +21,7 @@ extern unsigned char g_slot_table[2];
 #endif
 /* ADDRESS: GOLDTL 0x00495180 */
 /* ADDRESS: GOLDDE 0x00483c40 */
-int __cdecl ai_SelectEntityMethod(int entityId)
+int ai_SelectEntityMethod(int entityId)
 {
 	int posA[6];
 	int posB[6];

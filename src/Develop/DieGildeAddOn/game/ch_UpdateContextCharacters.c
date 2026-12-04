@@ -9,19 +9,19 @@ typedef struct OBJECT_COLOR { unsigned char a, b, c, d; } OBJECT_COLOR;
 extern volatile int gm_GameTicks;
 extern float flt_0_01;
 
-char* __cdecl gm_LookupWeaponSpec(int);
-unsigned int __cdecl cut_RandMod(unsigned int);
-char* __cdecl gm_GetEquippedCombatGear(char*);
-int __cdecl gm_GetEntityControlMask(int, char*);
-unsigned char __cdecl d3_SetSubtreeVisible(int, unsigned char);
-void __cdecl d3_ChangeObjectTransparency(char*, char*, OBJECT_COLOR);
-char* __cdecl gm_FindEntitySlot(char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-void __cdecl d3_SetObjectEulerRotation(char*, int, float, int);
-void __cdecl d2_UpdateFloatingDamagePopups(void);
+char* gm_LookupWeaponSpec(int);
+unsigned int cut_RandMod(unsigned int);
+char* gm_GetEquippedCombatGear(char*);
+int gm_GetEntityControlMask(int, char*);
+unsigned char d3_SetSubtreeVisible(int, unsigned char);
+void d3_ChangeObjectTransparency(char*, char*, OBJECT_COLOR);
+char* gm_FindEntitySlot(char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+void d3_SetObjectEulerRotation(char*, int, float, int);
+void d2_UpdateFloatingDamagePopups(void);
 
 /* ADDRESS: GOLD 0x004cf000 */
-void __cdecl ch_UpdateContextCharacters(void)
+void ch_UpdateContextCharacters(void)
 {
 	OBJECT_COLOR color;
 	int i;

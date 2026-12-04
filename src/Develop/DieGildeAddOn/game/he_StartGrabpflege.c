@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-void __cdecl he_FreeAction(char*);
+void he_FreeAction(char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -8,14 +8,14 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_SearchTable67(int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl he_AssignActionSlot(char*, char*, int, char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+unsigned short* gm_LookupEntityRecordById(int);
+char* gm_SearchTable67(int);
+char* gm_QueryEntities(int, int, int, int);
+void he_AssignActionSlot(char*, char*, int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0055fb50 */
-void __cdecl he_StartGrabpflege(char* o)
+void he_StartGrabpflege(char* o)
 {
 	unsigned short* x;
 	char* r;

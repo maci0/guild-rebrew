@@ -11,7 +11,7 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl main_RunFrameLoop(int, int);
+int main_RunFrameLoop(int, int);
 
 static __inline int any_pending(void)
 {
@@ -28,7 +28,7 @@ static __inline int any_pending(void)
 
 /* ADDRESS: GOLDTL 0x004e4680 */
 /* ADDRESS: GOLDDE 0x004d1070 */
-void __cdecl cut_WaitForPendingScripts(void)
+void cut_WaitForPendingScripts(void)
 {
 	while (main_RunFrameLoop(0, 0x79706) != 0) {
 		if (!any_pending()) {

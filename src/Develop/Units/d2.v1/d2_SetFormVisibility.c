@@ -43,7 +43,7 @@ extern char* d2_Controls;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475580 */
-void __cdecl d2_SetFormVisibility(int index, int value)
+void d2_SetFormVisibility(int index, int value)
 {
     GuiObj* object;
     int i;
@@ -62,7 +62,7 @@ void __cdecl d2_SetFormVisibility(int index, int value)
 #else
 /* ADDRESS: GOLDTL 0x00471af0 */
 /* ADDRESS: GOLDDE 0x00464ff0 */
-void __cdecl d2_SetFormVisibility(int formId, int visible)
+void d2_SetFormVisibility(int formId, int visible)
 {
 	Obj* form;
 	int i;

@@ -5,7 +5,7 @@
 
 #include <string.h>
 
-char __cdecl d3_MarkGebaeudeGateFlagsCb(char* sceneObj)
+char d3_MarkGebaeudeGateFlagsCb(char* sceneObj)
 {
 	unsigned char* proto;
 

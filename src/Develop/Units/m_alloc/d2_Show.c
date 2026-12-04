@@ -22,14 +22,14 @@ extern int d2_UseDxt5Textures;
 extern char s_67d410[];
 extern char s_67d3d4[];
 
-int __cdecl vfs_EvictOldestCacheEntry(void);
-char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl d2_BuildShapeBank(char* p);
-void __cdecl m_FreeTracked(char* p);
+int vfs_EvictOldestCacheEntry(void);
+char* m_alloc(int size, char* tag);
+char* d2_BuildShapeBank(char* p);
+void m_FreeTracked(char* p);
 
 /* ADDRESS: GOLDTL 0x004659c0 */
 /* ADDRESS: GOLDDE 0x004595f0 */
-int __cdecl d2_Show(int idx, char* path)
+int d2_Show(int idx, char* path)
 {
 	int i;
 	int save;

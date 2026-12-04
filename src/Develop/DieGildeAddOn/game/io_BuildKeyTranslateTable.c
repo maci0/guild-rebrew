@@ -6,7 +6,7 @@
 extern unsigned short io_KeyTranslateTable[];
 
 /* ADDRESS: GOLDDE 0x004101f0 */
-int __cdecl io_BuildKeyTranslateTable(void)
+int io_BuildKeyTranslateTable(void)
 {
 	int i;
 	int k;

@@ -10,7 +10,7 @@ extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
 /* ADDRESS: GOLDDE 0x00565740 */
-void __cdecl cm_SendPlayerReturnToBuilding(int unused)
+void cm_SendPlayerReturnToBuilding(int unused)
 {
 	char* cursor;
 	int idx;

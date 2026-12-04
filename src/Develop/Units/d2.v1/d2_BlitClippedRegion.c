@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_RenderSurfaceWidth;
-void __cdecl sub_47d950(int, int, int);
+void sub_47d950(int, int, int);
 
 /* ADDRESS: GOLD 0x0047ce50 */
-void __cdecl d2_BlitClippedRegion(int arg0, int arg1, int arg2, int arg3, char* arg4)
+void d2_BlitClippedRegion(int arg0, int arg1, int arg2, int arg3, char* arg4)
 {
 	int save;
 

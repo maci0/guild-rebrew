@@ -9,11 +9,11 @@ extern int g_9baadc;
 extern char d2_NetLobbyReadyButtonId[];
 extern char d2_NetLobbyLeaveBtnId[];
 
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_CreateButtonRow(int, int, char*, int, ...);
+void d2_SetForm(int, int);
+void d2_CreateButtonRow(int, int, char*, int, ...);
 
 /* ADDRESS: GOLDDE 0x00578dc0 */
-void __cdecl d2_InitNetLobbyButtons(void)
+void d2_InitNetLobbyButtons(void)
 {
 	d2_SetForm(d2_NetLobbyForm, 4);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, d2_NetLobbyReadyButtonId, 2, g_14b5d48, g_14b5d4c);

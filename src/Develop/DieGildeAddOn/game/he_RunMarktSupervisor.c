@@ -53,20 +53,20 @@ extern double dbl_0_33;
 extern double dbl_inv_60;
 extern int d2_ObjektNameTable[];
 
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_GetSeasonTreasury(int, unsigned char);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-char* __cdecl gm_FindCityItemHolder(int);
-unsigned short* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_GetMsgField(void*, void*);
-int __cdecl gm_RandomMod(unsigned short);
-float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int __cdecl cm_SendMarktSlotDelta(MarktSlot*, unsigned char);
-char* __cdecl gm_FindKind47ByOwner(int);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
+int gm_GetElapsedMinutes(void*, void*);
+void he_FreeAction(char*);
+int gm_GetSeasonTreasury(int, unsigned char);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+char* gm_FindCityItemHolder(int);
+unsigned short* gm_QueryEntities(int, int, int, ...);
+int gm_GetMsgField(void*, void*);
+int gm_RandomMod(unsigned short);
+float gm_RandomFloat01(void);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendMarktSlotDelta(MarktSlot*, unsigned char);
+char* gm_FindKind47ByOwner(int);
+void gm_AddTime(void*, int, int, int);
+int gm_eval_SlotVoll(char*, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54e0a0: addresses read from its body (D18) */
 #define ADDR_868354 0x8103f4
@@ -81,7 +81,7 @@ int __cdecl gm_eval_SlotVoll(char*, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00568060 */
 /* ADDRESS: GOLDDE 0x0054e0a0 */
-void __cdecl he_RunMarktSupervisor(char* action)
+void he_RunMarktSupervisor(char* action)
 {
 	float uf;
 	int i;

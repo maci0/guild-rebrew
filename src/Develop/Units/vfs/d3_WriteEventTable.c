@@ -5,11 +5,11 @@ typedef struct Event {
 	char name[0x80];
 } Event;
 
-void __cdecl vfs_WriteInt(int, int);
-void __cdecl vfs_WriteCString(int, char*);
+void vfs_WriteInt(int, int);
+void vfs_WriteCString(int, char*);
 
 /* ADDRESS: GOLDDE 0x004344f0 */
-void __cdecl d3_WriteEventTable(int w, Event* ev)
+void d3_WriteEventTable(int w, Event* ev)
 {
 	int n;
 	int i;

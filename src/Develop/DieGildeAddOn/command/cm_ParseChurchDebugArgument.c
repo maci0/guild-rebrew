@@ -20,8 +20,8 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
 
-int __cdecl atoi(char*);
-void __cdecl cm_SendCopyEntityData(void*);
+int atoi(char*);
+void cm_SendCopyEntityData(void*);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -29,7 +29,7 @@ void __cdecl cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b0e80 */
 /* ADDRESS: GOLDDE 0x0049f1a0 */
-int __cdecl cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
+int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 {
 	char m[0xf8];
 	char names[2][16] = { "KATHOLISCH", "EVANGELISCH" };

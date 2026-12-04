@@ -31,7 +31,7 @@ extern void** d2_ZOrderStack;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472fc0 */
-void __cdecl d2_BringWindowToFront(int win)
+void d2_BringWindowToFront(int win)
 {
 	GOLD_GUI_WINDOW* w;
 	GuiEnt* tmp[0x181];
@@ -71,7 +71,7 @@ void __cdecl d2_BringWindowToFront(int win)
 #else
 /* ADDRESS: GOLDTL 0x0046f540 */
 /* ADDRESS: GOLDDE 0x00462aa0 */
-void __cdecl d2_BringWindowToFront(int win)
+void d2_BringWindowToFront(int win)
 {
 	D2_WIN* w;
 	D2_ZORDER_ELEMENT* tmp[0x181];

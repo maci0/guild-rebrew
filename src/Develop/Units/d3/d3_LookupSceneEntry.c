@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x004bb6e0 */
-char* __cdecl d3_LookupSceneEntry(int id)
+char* d3_LookupSceneEntry(int id)
 {
 	int i;
 	int address;

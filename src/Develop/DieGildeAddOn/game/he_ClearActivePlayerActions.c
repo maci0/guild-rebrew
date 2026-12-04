@@ -23,12 +23,12 @@ struct msg {
 
 
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-void __cdecl he_FreeAction(char*);
-void __cdecl cm_SendCopyEntityData(struct msg*);
+char* he_StartHandlungSearch(int, int, int, ...);
+void he_FreeAction(char*);
+void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDE 0x0052f710 */
-void __cdecl he_ClearActivePlayerActions(void)
+void he_ClearActivePlayerActions(void)
 {
 	struct msg m;
 	char* p;

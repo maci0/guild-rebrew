@@ -19,22 +19,22 @@ extern char* d2_CurrentWindow;
 extern int d2_CityMapHeight;
 extern int d2_CityMapWidth;
 
-int __cdecl d2_UpdateWindowDrag(char*);
-void __cdecl d2_RunPersonDialog(char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-int __cdecl d2_CreateElement(int, int, int);
-void __cdecl d2_PositionControl(int, int, int);
-char* __cdecl fcn_0050d490(char*);
+int d2_UpdateWindowDrag(char*);
+void d2_RunPersonDialog(char*);
+void d3_TransformPoint(char*, char*, float*);
+int d2_CreateElement(int, int, int);
+void d2_PositionControl(int, int, int);
+char* fcn_0050d490(char*);
 
 #if defined(REBREW_GOLD)
 #include <math.h>
 #include "Develop/Units/d2.v1/gold_window.h"
-int __cdecl d2_ScrollMinimapViewport(char*);
-void __cdecl ShowPersonTooltip(char*);
-int __cdecl d2_CreateElementAt(short, short, int);
-void __cdecl d2_MoveElement(short, short, int);
-void __cdecl d2_DestroyGuiElement(int);
-short* __cdecl gm_ResolveParentEntity(short*);
+int d2_ScrollMinimapViewport(char*);
+void ShowPersonTooltip(char*);
+int d2_CreateElementAt(short, short, int);
+void d2_MoveElement(short, short, int);
+void d2_DestroyGuiElement(int);
+short* gm_ResolveParentEntity(short*);
 #define ADDR_86834C 0x7e422c
 #define ADDR_868350 0x7e4230
 #define ADDR_1015F40 0xf8f120
@@ -126,7 +126,7 @@ short* __cdecl gm_ResolveParentEntity(short*);
 /* ADDRESS: GOLDTL 0x005b11f0 */
 /* ADDRESS: GOLDDE 0x00595bf0 */
 /* ADDRESS: GOLD 0x005a7e20 */
-void __cdecl d2_UpdateCityScrollMap(int* state)
+void d2_UpdateCityScrollMap(int* state)
 {
 	char* view;
 	char* t;

@@ -8,10 +8,10 @@ extern int d3_NextTextureId;
 extern int d3_TextureScrollLastTick;
 extern int g_6b8af0;
 
-void __cdecl d3_ReleaseTexture(char* p);
+void d3_ReleaseTexture(char* p);
 
 /* ADDRESS: GOLDTL 0x0045c110 */
-void __cdecl d3_ShutdownTextures(void)
+void d3_ShutdownTextures(void)
 {
 	unsigned int i;
 	unsigned int fill_size;

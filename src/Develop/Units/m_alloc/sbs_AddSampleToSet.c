@@ -3,14 +3,14 @@
 #include "Develop/Units/Msx/msx.h"
 extern char str_sbs_AddSampleToV[17];
 
-char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl sbs_FindSet(int id);
-int __cdecl sbs_GetFileSize(unsigned int a0);
+char* m_alloc(int size, char* tag);
+char* sbs_FindSet(int id);
+int sbs_GetFileSize(unsigned int a0);
 
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x00424270 */
-unsigned int __cdecl sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
+unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
 {
 	char* p;
 	char* v3;

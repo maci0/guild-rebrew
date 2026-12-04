@@ -65,23 +65,23 @@ typedef struct FLOOR_OBJ {
 } FLOOR_OBJ;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl ReportClientMessage(char*);
-char* __cdecl vfs_ReadCString(char*, char*);
-int __cdecl vfs_ReadByte(char*, char*);
-int __cdecl fcn_004011f0(char*, int*);
-int __cdecl vfs_ReadDword(char*, float*);
-int __cdecl ReadVfsFourDwords(char*, void*);
-int __cdecl vfs_ReadVec3(char*, void*);
-int __cdecl bio_rd_array_quick(char*, int, int*);
-void* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-int __cdecl d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
-int __cdecl d3_LoadTextureSurfaceTl(int);
-char* __cdecl d3_LoadFloorPatch(char*);
+int ReportClientMessage(char*);
+char* vfs_ReadCString(char*, char*);
+int vfs_ReadByte(char*, char*);
+int fcn_004011f0(char*, int*);
+int vfs_ReadDword(char*, float*);
+int ReadVfsFourDwords(char*, void*);
+int vfs_ReadVec3(char*, void*);
+int bio_rd_array_quick(char*, int, int*);
+void* m_alloc(int, char*);
+void m_FreeTracked(void*);
+int d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
+int d3_LoadTextureSurfaceTl(int);
+char* d3_LoadFloorPatch(char*);
 
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDE 0x0043f5b0 */
-int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
+int d3_int_io_LoadFloor(char* stream, unsigned int version)
 {
 	FLOOR_DESC desc;
 	char skip[0x100];

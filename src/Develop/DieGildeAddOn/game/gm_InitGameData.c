@@ -9,10 +9,10 @@ extern unsigned int g_868118;
 extern unsigned int g_85ab84;
 extern unsigned int g_6965d8[0xaa0];
 
-void* __cdecl m_alloc(int, char*);
+void* m_alloc(int, char*);
 
 /* ADDRESS: GOLDDE 0x004ec750 */
-int __cdecl gm_InitGameData(char* dir)
+int gm_InitGameData(char* dir)
 {
 	unsigned int* src;
 	unsigned int* dst;

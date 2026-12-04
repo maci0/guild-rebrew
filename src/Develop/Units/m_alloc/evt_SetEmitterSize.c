@@ -2,10 +2,10 @@ extern char evt_CurrentScript[];
 
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040efd0 */
-int __cdecl evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4)
+int evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4)
 {
 	char* allocation;
 

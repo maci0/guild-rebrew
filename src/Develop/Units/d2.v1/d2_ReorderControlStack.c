@@ -16,7 +16,7 @@ extern void** d2_ZOrderStack;
 extern GuiEnt** d2_ZOrderStack; /* 0x006ed964 */
 
 /* ADDRESS: GOLD 0x00472f40 */
-void __cdecl d2_ReorderControlStack(int slot)
+void d2_ReorderControlStack(int slot)
 {
 	GuiEnt* s;
 	int i;
@@ -45,7 +45,7 @@ void __cdecl d2_ReorderControlStack(int slot)
 /* A do-while (not a for loop) gives the reference's register roles. */
 /* ADDRESS: GOLDTL 0x0046f4c0 */
 /* ADDRESS: GOLDDE 0x00462a20 */
-void __cdecl d2_ReorderControlStack(int slot)
+void d2_ReorderControlStack(int slot)
 {
 	D2_STACK_ELEMENT_SLOT* s;
 	int i;

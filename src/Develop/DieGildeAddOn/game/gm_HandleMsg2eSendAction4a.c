@@ -20,20 +20,20 @@ typedef struct Kind {
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_AddObjekt(void);
+unsigned short* gm_LookupEntityRecordById(int);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_AddObjekt(void);
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
-void __cdecl cm_SendCopyEntityData(void*);
+unsigned short gm_RandomMod(unsigned short);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+char* gm_FindBuildingPrimarySlot(unsigned char*);
+void cm_SendCopyEntityData(void*);
 
 
 /* ADDRESS: GOLD 0x004ba0b0 */
 /* ADDRESS: GOLDTL 0x004ba480 */
 /* ADDRESS: GOLDDE 0x004a8520 */
-int __cdecl gm_HandleMsg2eSendAction4a(int* request)
+int gm_HandleMsg2eSendAction4a(int* request)
 {
 	unsigned short* e;
 	Kind* kind;

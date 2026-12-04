@@ -11,13 +11,13 @@ extern char g_9a9210[];
 /* Refreshes the portrait graphics of one animation object: three slot frames,
    bars, the two counter labels and the position/displacement fields. */
 #include "Develop/DieGildeAddOn/game/client_data.h"
-int __cdecl d2_GetControlValue(int);
-float __cdecl gm_CalcArtilleryVolleyCost(int, int, int);
-void __cdecl gm_GetArtilleryLimits(char*, int*, int*);
-void __cdecl d2_CreateGuiWindow(int, ...);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl gm_CanFireCannonShot(char*, int, int, int, int*, int*);
-float __cdecl gm_GetNormalizedWeatherStrength(void);
+int d2_GetControlValue(int);
+float gm_CalcArtilleryVolleyCost(int, int, int);
+void gm_GetArtilleryLimits(char*, int*, int*);
+void d2_CreateGuiWindow(int, ...);
+void d2_SetElementEnabled(int, int);
+int gm_CanFireCannonShot(char*, int, int, int, int*, int*);
+float gm_GetNormalizedWeatherStrength(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -31,16 +31,16 @@ typedef struct D2_CONTROL_TL {
 	char pad60[0x2ec - 0x60];
 } D2_CONTROL_TL;
 #endif
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_EqualizeWindowButtonWidths(int, int, char*, int);
+void d2_SetElementFont(int, int);
+void io_FormatTextBuffer(char*, char*, ...);
+int gm_GetSeasonTreasury(char*, unsigned char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00588200 */
 /* ADDRESS: GOLDDE 0x0056dec0 */
-void __cdecl d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
+void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 {
 	int level;
 	int percent;

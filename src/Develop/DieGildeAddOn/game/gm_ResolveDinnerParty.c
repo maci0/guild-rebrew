@@ -25,16 +25,16 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short __cdecl gm_RandomMod(unsigned short range);
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+unsigned short gm_RandomMod(unsigned short range);
+int gm_CalcPersonWealth(unsigned short id);
+void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
 typedef BANQUET_PARTY Party;
 
 /* ADDRESS: GOLDTL 0x00494470 */
 /* ADDRESS: GOLDDE 0x00482f30 */
-int __cdecl gm_ResolveDinnerParty(Party* p, int flag)
+int gm_ResolveDinnerParty(Party* p, int flag)
 {
 	int i;
 	int n;

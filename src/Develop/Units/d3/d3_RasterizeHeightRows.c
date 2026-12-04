@@ -13,7 +13,7 @@
 
 /* Inferred name; native scan arithmetic wraps and carries at 32 bits. */
 /* ADDRESS: GOLD 0x00459fa0 */
-void __cdecl d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
+void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
 {
     int mark;
     int value;

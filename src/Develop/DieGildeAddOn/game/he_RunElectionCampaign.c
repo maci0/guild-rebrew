@@ -14,22 +14,22 @@ extern short gm_GameTimeTailWord;
 extern int gm_CityEntity;
 extern char str_stammtisch_clear_HE[];
 
-void __cdecl he_FreeAction(char*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl gm_ResolveEntityById(char**, int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl gm_HandleAllianceCommand(int, char*, char*, int);
-int __cdecl gm_RandomMod(int);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_RequestJoinLeaveElection(int*);
-void __cdecl cm_SendTraceEnd(char*);
+void he_FreeAction(char*);
+int cm_GetCommandStatus(int);
+void gm_ResolveEntityById(char**, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
+char* gm_QueryEntities(int, int, int, int, int);
+int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
+void gm_HandleAllianceCommand(int, char*, char*, int);
+int gm_RandomMod(int);
+void cm_SendLogAction(char*);
+void cm_RequestJoinLeaveElection(int*);
+void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLDTL 0x0054a210 */
 /* ADDRESS: GOLDDE 0x005306f0 */
-void __cdecl he_RunElectionCampaign(char* action)
+void he_RunElectionCampaign(char* action)
 {
     char* o;
     char* sel;

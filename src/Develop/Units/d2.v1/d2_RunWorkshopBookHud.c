@@ -4,13 +4,13 @@ extern int sv_ClickedObjekt;
 extern char str_ob_MEISTERBRIEF[];
 extern char str_ob_PERSONALBUCH[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenMeisterbriefDialog(int);
-void __cdecl d2_ShowPersonalbuch(int, char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenMeisterbriefDialog(int);
+void d2_ShowPersonalbuch(int, char*);
 
 /* ADDRESS: GOLDDE 0x005803d0 */
-void __cdecl d2_RunWorkshopBookHud(int a)
+void d2_RunWorkshopBookHud(int a)
 {
 	int x;
 	int y;

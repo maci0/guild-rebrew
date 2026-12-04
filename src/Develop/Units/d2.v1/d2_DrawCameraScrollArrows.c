@@ -23,14 +23,14 @@ extern int d2_ViewportWidth;
 #define SCREEN_W d2_ViewportWidth
 #endif
 
-extern int __cdecl gm_GetEntityUiFlags(int a0, int a1, int a2, int a3);
-extern int __cdecl d2_GetResourceData(int a0);
-extern void __cdecl d2_SetClipRect(int a0, int a1, int a2, int a3);
-extern void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4);
+extern int gm_GetEntityUiFlags(int a0, int a1, int a2, int a3);
+extern int d2_GetResourceData(int a0);
+extern void d2_SetClipRect(int a0, int a1, int a2, int a3);
+extern void d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x00532bd0 */
 /* ADDRESS: GOLDDE 0x0051b4c0 */
-void __cdecl d2_DrawCameraScrollArrows(void)
+void d2_DrawCameraScrollArrows(void)
 {
     int rightState = 0;
     int leftState = 0;

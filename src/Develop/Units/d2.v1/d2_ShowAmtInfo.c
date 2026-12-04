@@ -4,15 +4,15 @@
 extern char str_special_amtinfo[];
 extern char str_Z_s_A_Z[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005af820 */
-void __cdecl d2_ShowAmtInfo(int k)
+void d2_ShowAmtInfo(int k)
 {
 	int h;
 
@@ -33,11 +33,11 @@ void __cdecl d2_ShowAmtInfo(int k)
 }
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_RunAmtChamberMenu(void*, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
+void d2_RunAmtChamberMenu(void*, int, int);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLD 0x005c1c70 */
-void __cdecl d2_RunModalDialogAndRestoreCamera(void)
+void d2_RunModalDialogAndRestoreCamera(void)
 {
 	d2_RunAmtChamberMenu((void*) 0x005c1650, *(int*) 0x0143a3f0, 1);
 	d3_EndCameraAndUiMode();

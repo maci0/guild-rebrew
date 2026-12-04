@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x004cf9f0 */
 /* ADDRESS: GOLDDE 0x004bced0 */
-int __cdecl d3_GetObjectEntity(char* p)
+int d3_GetObjectEntity(char* p)
 {
 	return *(int*) (p + 0x204);
 }
@@ -15,8 +15,8 @@ int __cdecl d3_GetObjectEntity(char* p)
 
 extern unsigned short* cut_CombatAttackerEntity;
 
-void* __cdecl gm_GetEquippedCombatGear(char*);
-void __cdecl d3_SpawnBlutEffect(int, int, float, float, float, float);
+void* gm_GetEquippedCombatGear(char*);
+void d3_SpawnBlutEffect(int, int, float, float, float, float);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 #ifdef REBREW_GOLD
@@ -25,20 +25,20 @@ void __cdecl d3_SpawnBlutEffect(int, int, float, float, float, float);
 #define VA_4CF9F0 0x4cf9f0
 #endif
 
-int __cdecl ch_RunDeathFallAction(void);
-char* __cdecl ch_CreateQueuedAction(char*, int (__cdecl*)(void), int, int, int);
-void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
-unsigned int __cdecl cut_RandMod(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d3_ApplyWorldTransformToObject(char*, char*, char*);
-void __cdecl d3_SetObjectVisible(char*, int);
-void __cdecl d2_ShowStatusBanner(char*);
+int ch_RunDeathFallAction(void);
+char* ch_CreateQueuedAction(char*, int (*)(void), int, int, int);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
+unsigned int cut_RandMod(int);
+void io_FormatTextBuffer(void*, int, ...);
+void d3_ApplyWorldTransformToObject(char*, char*, char*);
+void d3_SetObjectVisible(char*, int);
+void d2_ShowStatusBanner(char*);
 
 
 /* ADDRESS: GOLD 0x004d3390 */
 /* ADDRESS: GOLDTL 0x004d4790 */
 /* ADDRESS: GOLDDE 0x004c16e0 */
-int __cdecl cut_HandleUnitDefeat(char* e)
+int cut_HandleUnitDefeat(char* e)
 {
 	char buf[0x100];
 	char* p;
@@ -75,13 +75,13 @@ int __cdecl cut_HandleUnitDefeat(char* e)
 
 extern unsigned short* cut_CombatDefenderEntity;
 
-char __cdecl d3_SetSubtreeVisible(int, unsigned char);
+char d3_SetSubtreeVisible(int, unsigned char);
 
 
 /* ADDRESS: GOLD 0x004d3ae0 */
 /* ADDRESS: GOLDTL 0x004d4ee0 */
 /* ADDRESS: GOLDDE 0x004c1e30 */
-void __cdecl cut_CollectGroundItem(char* e)
+void cut_CollectGroundItem(char* e)
 {
 	char* q;
 	char* o;

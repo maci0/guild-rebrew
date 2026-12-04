@@ -7,7 +7,7 @@
 #pragma pack(pop)
 
 
-int __cdecl gm_FindStraftatId(unsigned int key, int start, int* out)
+int gm_FindStraftatId(unsigned int key, int start, int* out)
 {
 	int i;
 

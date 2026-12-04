@@ -16,14 +16,14 @@ extern char str_update_d3_on[13];
 extern char str_update_d3_off[14];
 extern char str_update_panel_on[16];
 extern char str_update_panel_off[17];
-void __cdecl d2_ShowStatusBanner(char *);
-int __cdecl d2_RunTradeRouteEditor(char *);
-unsigned short * __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl cm_RequestSysMessage(char, char *);
+void d2_ShowStatusBanner(char *);
+int d2_RunTradeRouteEditor(char *);
+unsigned short * gm_QueryEntities(int, int, ...);
+void cm_RequestSysMessage(char, char *);
 
 extern int * d2_SelectedItem;
 /* ADDRESS: GOLDTL 0x00535bd0 */
-void __cdecl gm_DispatchDebugSubsystemKeys(void)
+void gm_DispatchDebugSubsystemKeys(void)
 {
     char *object_entry;
     int i;

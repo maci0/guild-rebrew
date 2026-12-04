@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 /* SIZE 0x2c: event record passed to cm_SendCutCommand55 */
@@ -26,20 +26,20 @@ extern int cut_CombatActive;
 extern double dbl_0_01;
 extern float flt_1_25;
 
-int __cdecl gm_RandomMod(int);
-unsigned char __cdecl d3sm_3D2SuperMap(int, int, int*, int*, int*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl cm_RequestChTalkAction(int, int, int, int);
-int __cdecl cm_SendCutCommand55(int, int, Ev_4d89c0*);
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(int);
-int __cdecl gm_FindEntityActiveItem(int);
-int __cdecl gm_FindOrCreateEntitySlot(int, int);
-int __cdecl gm_FindNearestWalkableTile(int, int, int*, int*);
-float __cdecl gm_CalcEntityFlatDistance(int, unsigned int);
-int __cdecl cut_AssignTargetOrder(int, int, int, int, int);
-int __cdecl cut_RandMod(int);
-int __cdecl gm_HasActiveSpecialObject(int, int);
+int gm_RandomMod(int);
+unsigned char d3sm_3D2SuperMap(int, int, int*, int*, int*);
+int cm_GetCommandStatus(int);
+void cm_RequestChangeBits(int, int, int, int, int);
+int cm_RequestChTalkAction(int, int, int, int);
+int cm_SendCutCommand55(int, int, Ev_4d89c0*);
+WEAPON_SPEC* gm_GetEquippedCombatGear(int);
+int gm_FindEntityActiveItem(int);
+int gm_FindOrCreateEntitySlot(int, int);
+int gm_FindNearestWalkableTile(int, int, int*, int*);
+float gm_CalcEntityFlatDistance(int, unsigned int);
+int cut_AssignTargetOrder(int, int, int, int, int);
+int cut_RandMod(int);
+int gm_HasActiveSpecialObject(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c56b0: addresses read from its body (D18) */
 #define ADDR_9B0E20 0x128888b
@@ -50,7 +50,7 @@ int __cdecl gm_HasActiveSpecialObject(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x004d89c0 */
 /* ADDRESS: GOLDDE 0x004c56b0 */
-unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetEnt)
+unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetEnt)
 {
 	Ev_4d89c0 ev;
 	unsigned int v7;

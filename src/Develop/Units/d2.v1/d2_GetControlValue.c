@@ -29,7 +29,7 @@ typedef struct Slot {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475970 */
-int __cdecl d2_GetControlValue(int slot)
+int d2_GetControlValue(int slot)
 {
 	GuiEnt* s;
 	char* d;
@@ -58,7 +58,7 @@ int __cdecl d2_GetControlValue(int slot)
 #else
 /* ADDRESS: GOLDTL 0x00471f80 */
 /* ADDRESS: GOLDDE 0x004653e0 */
-int __cdecl d2_GetControlValue(int slot)
+int d2_GetControlValue(int slot)
 {
 	Slot* s;
 	char* d;

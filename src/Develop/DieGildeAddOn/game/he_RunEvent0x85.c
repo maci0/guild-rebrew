@@ -18,17 +18,17 @@ extern char gm_InWorldHud;
 extern char* gm_MarketEntity;
 extern char str_empty[];
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl gm_FindBuildingPrimarySlot(char*);
-char* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
-void __cdecl he_FreeAction(char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+unsigned short gm_RandomMod(int);
+char* gm_FindBuildingPrimarySlot(char*);
+char* gm_SetupEntityQuery(char*);
+void d2_EnterBuildingObjekt(char*, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00556370 */
-void __cdecl he_RunEvent0x85(char* u)
+void he_RunEvent0x85(char* u)
 {
 	char* list[0x40];
 	int n;

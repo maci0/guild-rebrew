@@ -20,13 +20,13 @@ struct anim_406410 {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void __cdecl d3_SetAnimFrame(int h, struct anim_406410* a, int n);
-int __cdecl d3_GetContextIndex(char* p);
-void __cdecl d3_SelectSceneContext(int a, int b);
+void d3_SetAnimFrame(int h, struct anim_406410* a, int n);
+int d3_GetContextIndex(char* p);
+void d3_SelectSceneContext(int a, int b);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDDE 0x004055b0 */
-void __cdecl ch_RunAnimationEvent(char* ev)
+void ch_RunAnimationEvent(char* ev)
 {
 	char* obj;
 	struct anim_406410* a;

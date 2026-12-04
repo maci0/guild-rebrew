@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef void (__stdcall* fcn_0042a820_f)(int);
 
-int __cdecl msx_StopSample(int key)
+int msx_StopSample(int key)
 {
 	int r = 0;
 

@@ -11,7 +11,7 @@ extern char str_Avatar_not_found_in_savegame[];
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x004db440 */
-int __cdecl ls_LoadAvatarStates(void* file)
+int ls_LoadAvatarStates(void* file)
 {
 	unsigned char val;
 	char fc[5];

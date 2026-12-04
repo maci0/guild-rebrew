@@ -7,24 +7,24 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_Panel_gebaeude_optionen_pergament[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl gm_CalculateGebaeudeValue(unsigned char*, int);
-char* __cdecl gm_SearchTable67(int id);
-void __cdecl d2_SetForm(int, int);
-int __cdecl gm_GetEntityMood(unsigned char* e);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int i, int flag);
-void __cdecl d2_SetFormVisibility(int k, int flag);
-void __cdecl d2_RunTechTreeDialog(unsigned char*, int);
-void __cdecl d2_RunBuildingUpgradeDialog(unsigned char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+int gm_CalculateGebaeudeValue(unsigned char*, int);
+char* gm_SearchTable67(int id);
+void d2_SetForm(int, int);
+int gm_GetEntityMood(unsigned char* e);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int i, int flag);
+void d2_SetFormVisibility(int k, int flag);
+void d2_RunTechTreeDialog(unsigned char*, int);
+void d2_RunBuildingUpgradeDialog(unsigned char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a6e20 */
-void __cdecl d2_ShowGebaeudeOptions(unsigned char* p)
+void d2_ShowGebaeudeOptions(unsigned char* p)
 {
 	int h1;
 	int h2;

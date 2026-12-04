@@ -3,7 +3,7 @@ extern int gm_GameTimeHour;
 /* ADDRESS: GOLD 0x0055ce60 */
 // fcn_0055ce60: copy 0x770ae0 block into a+0x52.
 
-void __cdecl he_SetActionDeadlineToCurrentTime(char* a)
+void he_SetActionDeadlineToCurrentTime(char* a)
 {
 	a += 0x52;
 	*(int*) a = gm_CurrentYear;

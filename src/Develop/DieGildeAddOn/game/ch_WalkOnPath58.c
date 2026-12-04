@@ -6,32 +6,32 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/vfs/vfs.h"
 
-extern int __cdecl sprintf(char* buf, const char* fmt, ...);
+extern int sprintf(char* buf, const char* fmt, ...);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char ch_SceneDebugSwitch;
 extern int d3snd_FootstepSampleBank;
 extern int ch_FootstepVoicesThisFrame;
 
-extern int __cdecl d3sm_GetObjectSuperMap(char*);
-extern void __cdecl d3_RemoveObjectAnim(char*);
-extern int __cdecl d3_GetContextIndex(int);
-extern int __cdecl m_alloc(int, const char*);
-extern void __cdecl d3_GridPointToWorld(char*, int, int, float*);
-extern int __cdecl d3_FindAnimByName(char*);
-extern void __cdecl d3_ReleaseAnim(int, int);
-extern void __cdecl d3_RemoveObjectAnimation(int, char*);
-extern char* __cdecl ch_AttachAni(char*, char*, int);
-extern char* __cdecl ch_AdjustHeightToGround(char*);
-extern void __cdecl d3snd_PlayObjectSound(char*, char*, int, float);
-extern char* __cdecl sb_PrepareVoice(int, char*);
-extern float __cdecl d3_ComputeYawToTarget(char*, float*);
-extern void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
-extern void __cdecl m_FreeTracked(char*);
+extern int d3sm_GetObjectSuperMap(char*);
+extern void d3_RemoveObjectAnim(char*);
+extern int d3_GetContextIndex(int);
+extern int m_alloc(int, const char*);
+extern void d3_GridPointToWorld(char*, int, int, float*);
+extern int d3_FindAnimByName(char*);
+extern void d3_ReleaseAnim(int, int);
+extern void d3_RemoveObjectAnimation(int, char*);
+extern char* ch_AttachAni(char*, char*, int);
+extern char* ch_AdjustHeightToGround(char*);
+extern void d3snd_PlayObjectSound(char*, char*, int, float);
+extern char* sb_PrepareVoice(int, char*);
+extern float d3_ComputeYawToTarget(char*, float*);
+extern void d3_SetObjectEulerRotation(char*, int, int, int);
+extern void m_FreeTracked(char*);
 
 /* ADDRESS: GOLDTL 0x0040aa00 */
 /* ADDRESS: GOLDDE 0x00409900 */
-void __cdecl ch_WalkOnPath58(char* obj)
+void ch_WalkOnPath58(char* obj)
 {
 	char* inst;
 	char* o;

@@ -6,7 +6,7 @@ extern char str_d3snd_Init[];
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00418bc0 */
 /* ADDRESS: GOLDDE 0x00416950 */
-int __cdecl d3snd_InitSources(int a0)
+int d3snd_InitSources(int a0)
 {
 	int result;
 	unsigned int n;

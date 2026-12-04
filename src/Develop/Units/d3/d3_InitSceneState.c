@@ -10,7 +10,7 @@ extern Rec9baa20 lb_LobbyPlayerIdTable;
 extern int lb_LobbySessionParam;
 
 /* ADDRESS: GOLDDE 0x004bb8e0 */
-void __cdecl d3_InitSceneState(int clientId, int sessionParam)
+void d3_InitSceneState(int clientId, int sessionParam)
 {
 	memset(&lb_LobbyPlayerIdTable, 0, 0x24);
 	memset(d3_SceneEntries, 0, 0x2b8);

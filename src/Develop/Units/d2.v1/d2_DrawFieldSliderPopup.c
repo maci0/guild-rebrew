@@ -24,12 +24,12 @@ extern int d2_SliderCaptureX;
 extern int d2_SliderCaptureY;
 extern int d2_DefaultFontId;
 
-char* __cdecl d2_GetResourceData(int id);
-D2_POPUP_GLYPH* __cdecl d2_GetBankEntry(char* font, int c);
-void __cdecl d2_SetClipRect(int a, int b, int c, int d);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
-void __cdecl d2_SelectFont(int font);
-void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+char* d2_GetResourceData(int id);
+D2_POPUP_GLYPH* d2_GetBankEntry(char* font, int c);
+void d2_SetClipRect(int a, int b, int c, int d);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void d2_SelectFont(int font);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #if !defined(REBREW_GOLD)
 extern int d2_ScreenHeight;
 extern int d2_ViewportWidth;
@@ -57,17 +57,17 @@ extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
 extern short io_CursorYGold;
 
-D2_POPUP_GLYPH_GOLD* __cdecl d2_GetResourceBankEntry(char* font, int c);
-void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
-void __cdecl d2_AddDirtyRect(int x, int y, int w, int h);
-void __cdecl d2_SetCurrentFont(int font);
-void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+D2_POPUP_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
+void d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
+void d2_AddDirtyRect(int x, int y, int w, int h);
+void d2_SetCurrentFont(int font);
+void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 /* ADDRESS: GOLDTL 0x004663e0 */
 /* ADDRESS: GOLDDE 0x00459f60 */
 /* ADDRESS: GOLD 0x00469300 */
-void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
+void d2_DrawFieldSliderPopup(char* f, int surf)
 {
 #if defined(REBREW_GOLD)
 	D2_POPUP_ELEMENT_GOLD* e;

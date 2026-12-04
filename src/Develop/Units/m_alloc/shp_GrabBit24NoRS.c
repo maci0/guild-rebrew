@@ -20,7 +20,7 @@ extern RGB_COLOR shp_KeyColor;
    header and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047a450 */
 /* ADDRESS: GOLDTL 0x00477ae0 */
-unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
+unsigned int* shp_GrabBit24NoRS(int x, int y, int width,
                                    int height, char* pixels, char a5, int stride)
 {
 	unsigned int* v6;

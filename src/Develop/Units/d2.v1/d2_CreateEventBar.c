@@ -22,13 +22,13 @@ extern short d2_ViewportWidth;
 #endif
 
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+void d2_PositionControl(int, int, int);
+void d2_SetFormVisibility(int, int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_MoveElement(short, short, int);
+void d2_MoveElement(short, short, int);
 #define d2_ActionPopupFormId (*(int*)0x6faa60)
 #define d2_ActionPopupSlots ((D2_ACTION_POPUP_SLOT*)0x6faa80)
 #define EVENT_BAR_FORM ((char*)0x6266ec)
@@ -41,7 +41,7 @@ void __cdecl d2_MoveElement(short, short, int);
 
 /* ADDRESS: GOLD 0x0053db90 */
 /* ADDRESS: GOLDDE 0x0052bf60 */
-void __cdecl d2_CreateEventBar(void)
+void d2_CreateEventBar(void)
 {
 	int i;
 

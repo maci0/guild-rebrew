@@ -4,21 +4,21 @@
 
 extern void* vfs_RootDir;
 
-void* __cdecl vfs_Tfopen(char*, char*, void*);
-void __cdecl d3_LoadFlInfoChunks(void*, void*);
-void __cdecl CloseVfsStream(void*);
-void* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d3_ComputeBoundsAndBox(char*);
-int __cdecl vfs_ReadData(char*, int, int, char*);
-unsigned int __cdecl vfs_fwrite(void*, int, int, char*);
-int __cdecl vfs_fseek(char*, int, int);
-int __cdecl vfs_ftell(char*);
-void __cdecl vfs_WriteByte(void*, char);
-void __cdecl vfs_WriteCString(void*, void*);
-void __cdecl vfs_WriteInt32(void*, int);
-void __cdecl vfs_WriteVec3(void*, void*);
-void __cdecl vfs_WriteInt(void*, int);
+void* vfs_Tfopen(char*, char*, void*);
+void d3_LoadFlInfoChunks(void*, void*);
+void CloseVfsStream(void*);
+void* m_alloc(int, char*);
+void m_FreeTracked(void*);
+void d3_ComputeBoundsAndBox(char*);
+int vfs_ReadData(char*, int, int, char*);
+unsigned int vfs_fwrite(void*, int, int, char*);
+int vfs_fseek(char*, int, int);
+int vfs_ftell(char*);
+void vfs_WriteByte(void*, char);
+void vfs_WriteCString(void*, void*);
+void vfs_WriteInt32(void*, int);
+void vfs_WriteVec3(void*, void*);
+void vfs_WriteInt(void*, int);
 
 /* SIZE 0x18 */
 typedef struct FL_POI {
@@ -106,7 +106,7 @@ typedef struct FL_OBJ {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044fc70 */
 /* ADDRESS: GOLDDE 0x00445890 */
-void __cdecl d3_AddFLChunk(char* name, char flag)
+void d3_AddFLChunk(char* name, char flag)
 {
 	FL_INFO info;
 	char pfad[0x110];

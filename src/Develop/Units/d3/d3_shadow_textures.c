@@ -30,22 +30,22 @@ extern char d3_ShadowFormatSupported;
 extern char str_shadow_star[];
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_ReleaseSceneResourceRef(int);
-int __cdecl d3_CreateSceneTexture(char*, int, char, int, unsigned char, unsigned char, unsigned int, unsigned int, char);
+void d3_ReleaseSceneResourceRef(int);
+int d3_CreateSceneTexture(char*, int, char, int, unsigned char, unsigned char, unsigned int, unsigned int, char);
 #else
-void __cdecl d3_ReleaseTexture(int);
-int __cdecl d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
+void d3_ReleaseTexture(int);
+int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
 extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
 
-int __cdecl d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
+int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 
 /* ADDRESS: GOLD 0x0045abb0 */
 /* ADDRESS: GOLDTL 0x00456590 */
 /* ADDRESS: GOLDDE 0x0044bd50 */
-int __cdecl d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int x8)
+int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int x8)
 {
 	Col c;
 
@@ -89,7 +89,7 @@ int __cdecl d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int 
 /* ADDRESS: GOLD 0x0045ac50 */
 /* ADDRESS: GOLDTL 0x00456630 */
 /* ADDRESS: GOLDDE 0x0044bdf0 */
-int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused)
+int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused)
 {
 	D3_SHADOW_TEX_CACHE_SLOT* s;
 	D3_SHADOW_TEX_CACHE_SLOT* best;
@@ -127,11 +127,11 @@ int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsig
 }
 
 #if defined(REBREW_GOLD)
-void* __cdecl m_alloc(int, int);
-void __cdecl d3s_CreateCache(int, int);
+void* m_alloc(int, int);
+void d3s_CreateCache(int, int);
 
 /* ADDRESS: GOLD 0x0045ad70 */
-void __cdecl d3_InitShadowSystem(unsigned int minSize, unsigned int maxSize, int cacheCount, int cacheAge, char flag, unsigned int gridSize, int gridParam)
+void d3_InitShadowSystem(unsigned int minSize, unsigned int maxSize, int cacheCount, int cacheAge, char flag, unsigned int gridSize, int gridParam)
 {
 	unsigned int cells;
 
@@ -174,11 +174,11 @@ void __cdecl d3_InitShadowSystem(unsigned int minSize, unsigned int maxSize, int
 	*(int*) 0xfb91ec = 0;
 }
 
-void __cdecl m_FreeTracked(void*);
-void __cdecl d3s_FreeCache(void);
-void __cdecl d3sm_Destroy(void*);
+void m_FreeTracked(void*);
+void d3s_FreeCache(void);
+void d3sm_Destroy(void*);
 
-void __cdecl d3_ShutdownShadowSystem(void)
+void d3_ShutdownShadowSystem(void)
 {
 	*(int*) 0xfb91dc = 0;
 	*(int*) 0xfb9260 = 0;
@@ -197,7 +197,7 @@ void __cdecl d3_ShutdownShadowSystem(void)
 	}
 }
 
-char __cdecl d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMesh, int tex, unsigned int color)
+char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMesh, int tex, unsigned int color)
 {
 	float ox, oy, oz, sx, sy, sz;
 	float du, dv;
@@ -368,7 +368,7 @@ char __cdecl d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, in
 	return built;
 }
 
-char __cdecl d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heightmap, float* origin, float* step, float* uv, int* outMesh, int tex, unsigned int color)
+char d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heightmap, float* origin, float* step, float* uv, int* outMesh, int tex, unsigned int color)
 {
 	int x0, x1, y, cols, rows;
 	int vertBase;
@@ -505,7 +505,7 @@ char __cdecl d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heig
 	return 1;
 }
 
-char __cdecl d3_SubmitShadowDecal(int* decal, void* lodMap)
+char d3_SubmitShadowDecal(int* decal, void* lodMap)
 {
 	int drawData;
 	int* outMesh;

@@ -5,7 +5,7 @@ extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern int d3_OctreePaletteCount;
 
 /* ADDRESS: GOLDDE 0x0041a050 */
-void __cdecl d3_AssignOctreePalette(int node_idx, int level)
+void d3_AssignOctreePalette(int node_idx, int level)
 {
 	int i;
 	unsigned int cnt;

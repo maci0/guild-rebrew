@@ -9,24 +9,24 @@
 extern char gm_EntitySlotTable[];
 extern int gm_GameTimeHour;
 
-extern int __cdecl gm_CalcPersonWealth(int);
-extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-extern void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-extern void __cdecl io_FormatTextBuffer(char*, int, ...);
-extern int __cdecl he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
-extern void __cdecl cm_BeginPacketFieldDelta(char*, int);
-extern int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-extern void __cdecl cm_RequestChangeAttribute(void);
-extern void __cdecl cm_SendCopyEntityData(void*);
-extern unsigned short __cdecl gm_RandomMod(int);
-extern void __cdecl gm_AddTime(void*, int, int, int);
+extern int gm_CalcPersonWealth(int);
+extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern unsigned short* gm_QueryEntities(int, int, ...);
+extern void cm_RequestChangeBits(int, int, int, int, int);
+extern void io_FormatTextBuffer(char*, int, ...);
+extern int he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
+extern void cm_BeginPacketFieldDelta(char*, int);
+extern int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+extern void cm_RequestChangeAttribute(void);
+extern void cm_SendCopyEntityData(void*);
+extern unsigned short gm_RandomMod(int);
+extern void gm_AddTime(void*, int, int, int);
 extern unsigned char gm_PlayerCount;
 extern char g_7f4ca2[1];
 
 
 /* ADDRESS: GOLD 0x004f4970 */
-void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
+void gm_CheckWealthRankMilestone(unsigned int packedId)
 {
 	char text[0x200];
 	char msg[0xf8];

@@ -4,20 +4,20 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_AddObjekt(void);
+unsigned short* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(void*, int);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_AddObjekt(void);
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+unsigned short gm_RandomMod(unsigned short);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b84b0 */
 /* ADDRESS: GOLDTL 0x004b8860 */
 /* ADDRESS: GOLDDE 0x004a6910 */
-int __cdecl gm_HandleMsg1eDamageWorker(int* request)
+int gm_HandleMsg1eDamageWorker(int* request)
 {
 	char* ents[8];
 	char buf[0x200];

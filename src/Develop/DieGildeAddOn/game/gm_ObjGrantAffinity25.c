@@ -23,15 +23,15 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(unsigned char*, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
+unsigned char* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(unsigned char*, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005be740 */
-int __cdecl gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
+int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 {
 	Req req;
 	char text[0x100];

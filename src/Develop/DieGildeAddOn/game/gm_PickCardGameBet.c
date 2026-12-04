@@ -16,13 +16,13 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short __cdecl gm_RandomMod(short);
+unsigned short gm_RandomMod(short);
 
 
 /* ADDRESS: GOLD 0x004a86f0 */
 /* ADDRESS: GOLDTL 0x004a8810 */
 /* ADDRESS: GOLDDE 0x00496b60 */
-void __cdecl gm_PickCardGameBet(void)
+void gm_PickCardGameBet(void)
 {
 	if (((CardGameState*)gm_CardGameState)->activeSlot != 0) {
 		if (((CardGameState*)gm_CardGameState)->slots[((CardGameState*)gm_CardGameState)->activeSlot].canFullBet != 0)

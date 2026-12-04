@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x00477070 */
 /* ADDRESS: GOLDDE 0x00468e40 */
-void __cdecl d2_SetSurfaceClipRect(int x, int y, int w, int h, char* surf)
+void d2_SetSurfaceClipRect(int x, int y, int w, int h, char* surf)
 {
 	if (surf != 0) {
 		*(int*) (surf + 0x2c) = x;

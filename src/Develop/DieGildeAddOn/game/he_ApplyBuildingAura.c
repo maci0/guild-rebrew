@@ -44,10 +44,10 @@ extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_empty[];
 
-int __cdecl he_InflictAffliction(Unit57aa*, float, int, int*);
-void __cdecl he_ResolveAccidentOutcome(int, Unit57aa*, Unit57aa*, Bld57aa*, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+int he_InflictAffliction(Unit57aa*, float, int, int*);
+void he_ResolveAccidentOutcome(int, Unit57aa*, Unit57aa*, Bld57aa*, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 // SIZE 0x10
 typedef struct {
@@ -74,7 +74,7 @@ static __inline float v3len(Vec57aa* v)
 
 /* ADDRESS: GOLDTL 0x0057aab0 */
 /* ADDRESS: GOLDDE 0x00560910 */
-void __cdecl he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
+void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 {
 	float range;
 	float d;

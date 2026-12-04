@@ -15,12 +15,12 @@ extern int g_14b56f0;
 extern int g_14ad100;
 extern int g_14b5734;
 
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl he_DispatchEntityInteractReturn(int);
-void __cdecl d2_OpenTransportPanel(int);
+int RegisterStatusText(char*, int, int);
+void he_DispatchEntityInteractReturn(int);
+void d2_OpenTransportPanel(int);
 
 /* ADDRESS: GOLDDE 0x00574d60 */
-void __cdecl d2_RunFriedhofActions(int arg)
+void d2_RunFriedhofActions(int arg)
 {
 	int graveCareAction;
 	int createHelperAction;

@@ -4,16 +4,16 @@ extern char d2_WareInputLanes[];
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-int __cdecl d2_PositionControl(int x, int y, int a3);
-void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
+int d2_SetForm(int k, int i);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_PositionControl(int x, int y, int a3);
+void d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
                           unsigned int a5);
-int __cdecl d2_GetControlValue(int element);
+int d2_GetControlValue(int element);
 
 /* ADDRESS: GOLDTL 0x00596b10 */
 /* ADDRESS: GOLDDE 0x0057c5d0 */
-void __cdecl d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3)
+void d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3)
 {
     int* r;
     int width;

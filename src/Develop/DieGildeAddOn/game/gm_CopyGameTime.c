@@ -4,7 +4,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 /* ADDRESS: GOLDTL 0x00500c80 */
-void __cdecl gm_CopyGameTime(char* p)
+void gm_CopyGameTime(char* p)
 {
 	char* q;
 

@@ -6,12 +6,12 @@
  
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-void __cdecl cm_RequestClearLagerslot(int, int);
+void cm_RequestClearLagerslot(int, int);
 
 
 /* ADDRESS: GOLDTL 0x0047e220 */
 /* ADDRESS: GOLDDE 0x0046d1d0 */
-void __cdecl ai_RequestProductionGoods(OBJECT_INSTANCE* x)
+void ai_RequestProductionGoods(OBJECT_INSTANCE* x)
 {
 	int i;
 

@@ -7,25 +7,25 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_14ab694;
-int __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateButtonRow(int, int, int*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_CloseWindow(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_DestroyForm(int);
+int d2_SetOverlayAnimation(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_DrawPanelFrame(int, int, int);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int io_AppendText(char*, ...);
+int d2_CreateButtonRow(int, int, int*, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_CloseWindow(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_DrawWindowFrame(int, int, int);
-int __cdecl d2_GetWindowChildByIndex(int, int);
-int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+void d2_DrawWindowFrame(int, int, int);
+int d2_GetWindowChildByIndex(int, int);
+int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_FRAME d2_DrawWindowFrame
 #define KREDIT_WINDOW d2_GetWindowChildByIndex
 #define KREDIT_SCROLL d2_AddSpinControl
@@ -49,7 +49,7 @@ int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 
 /* ADDRESS: GOLDTL 0x005a4e00 */
 /* ADDRESS: GOLDDE 0x00589b10 */
-void __cdecl d2_RunKreditGeberDialog(char* building)
+void d2_RunKreditGeberDialog(char* building)
 {
 	int items[16][3];
 	int ids[16];

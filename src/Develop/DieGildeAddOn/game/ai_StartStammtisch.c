@@ -25,14 +25,14 @@ extern unsigned char* lpGebaeudeINST;
 extern int ai_SmallCellSearchSteps[];
 extern int gm_EntityIdField[];
 
-unsigned short __cdecl gm_RandomMod(int n);
-float __cdecl gm_RandomFloat01(void);
-char* __cdecl gm_QueryEntities(int id, int a, int b, int c, int d);
-unsigned short* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int n);
+float gm_RandomFloat01(void);
+char* gm_QueryEntities(int id, int a, int b, int c, int d);
+unsigned short* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDDE 0x0048dcc0 */
-int __cdecl ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out)
+int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out)
 {
 	int sel;
 	int step;

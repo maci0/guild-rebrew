@@ -7,7 +7,7 @@ extern int io_OptMouseSpeed;
 
 
 /* ADDRESS: GOLDDE 0x005c3a70 */
-void __cdecl gm_ApplyGameSettings(void)
+void gm_ApplyGameSettings(void)
 {
 	io_SwapMouseButtonsFlag = 0;
 	if (gm_ClientModeFlags & 4) {

@@ -1,12 +1,12 @@
 
 
-typedef float* (__cdecl* fcn_0043a5d0_f)(char*, char*, char*);
+typedef float* (* fcn_0043a5d0_f)(char*, char*, char*);
 
 #include "Develop/Units/d3/d3_camera.h"
 
-void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
+void d3_UpdateObjectCameraTransform(char*, char*, int);
 
-char __cdecl d3_AccumulateObjectBounds(char* o, float* bb)
+char d3_AccumulateObjectBounds(char* o, float* bb)
 {
 	float* p;
 	float* row;

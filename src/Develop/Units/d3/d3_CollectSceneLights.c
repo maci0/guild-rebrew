@@ -17,10 +17,10 @@ extern int d3_DirLightCount;
 extern int d3_PointLightCount;
 extern int d3_ShadowLightCount;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
+void d3_VisitSceneObjects(int, int, int, void*, int);
 
 /* ADDRESS: GOLDDE 0x00446890 */
-void __cdecl d3_CollectSceneLights(int ctx, unsigned char mask)
+void d3_CollectSceneLights(int ctx, unsigned char mask)
 {
 	int i;
 

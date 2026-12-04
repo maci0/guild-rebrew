@@ -3,7 +3,7 @@ extern char d3_Universes[];
 
 /* ADDRESS: GOLDTL 0x00402ba0 */
 /* ADDRESS: GOLDDE 0x00402430 */
-int __cdecl ch_CountCharacters(int contextIndexArg, int includeTypeOne)
+int ch_CountCharacters(int contextIndexArg, int includeTypeOne)
 {
 	int count;
 	void** p;

@@ -9,7 +9,7 @@ extern char str_s_HEAD_i_s_ICON_bmp[22];
 
 /* ADDRESS: GOLDTL 0x004fdd70 */
 /* ADDRESS: GOLDDE 0x004e97f0 */
-void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
+void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 {
 	char base[0x80];
 	char kind[0x80];

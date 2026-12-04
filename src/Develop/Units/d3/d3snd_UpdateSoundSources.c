@@ -15,19 +15,19 @@ struct snd_418e00 {
 
 #include "Develop/Units/Msx/client_sound.h"
 
-void __cdecl sb_StopVoice(char*, int);
-void __cdecl d3snd_SetVoiceFlag0x10(char*, int);
-void __cdecl d3_UpdateSoundSourceVolume(struct snd_418e00*);
-void __cdecl d3_UpdateSoundSourcePan(struct snd_418e00*);
-int __cdecl sb_CheckVoicePlaying(char*);
-void __cdecl d3snd_StopSourceVoice(struct snd_418e00*);
+void sb_StopVoice(char*, int);
+void d3snd_SetVoiceFlag0x10(char*, int);
+void d3_UpdateSoundSourceVolume(struct snd_418e00*);
+void d3_UpdateSoundSourcePan(struct snd_418e00*);
+int sb_CheckVoicePlaying(char*);
+void d3snd_StopSourceVoice(struct snd_418e00*);
 
 /* ADDRESS: GOLD 0x00417840 */
 
 /* Updates the positional sound sources: silences the ones outside the
  * current room, pans the others and releases finished voices. */
 /* ADDRESS: GOLDDE 0x00416b40 */
-void __cdecl d3snd_UpdateSoundSources(void)
+void d3snd_UpdateSoundSources(void)
 {
 	int i;
 

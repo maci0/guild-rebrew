@@ -1,21 +1,21 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int d2_HoverLatchedFlag, d2_SceneTooltipFormId, io_MiddleButtonHeld, CursorOsBypass,
 	d2_MouseX, d2_MouseY, d2_CurrentElementId, d2_SuppressOverlay;
-void __cdecl d2_DestroyForm(int); void __cdecl io_SetMouseCursorPos(int, int);
+void d2_DestroyForm(int); void io_SetMouseCursorPos(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl d2_ShowContactTooltip(int);
+int d2_ShowContactTooltip(int);
 #if defined(REBREW_GOLD)
 extern char * sv_HoveredObjekt;
 extern unsigned char * lpGebaeudeINST;
 extern unsigned short * lpObjekteINST;
 extern char * lpObjektePROT;
-int __cdecl d2_CreatePersonTooltip(int*);
+int d2_CreatePersonTooltip(int*);
 #define D2_SHOW_PERSON_TOOLTIP d2_CreatePersonTooltip
 #define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**) ((char*) d2_Controls + (idx) * 0x2ec + 0x2e8))
 #define D2_FORM_STRIDE 684
 #else
-int __cdecl d2_ShowPersonTooltip(int*);
+int d2_ShowPersonTooltip(int*);
 #define D2_SHOW_PERSON_TOOLTIP d2_ShowPersonTooltip
 #define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**)&((D2_CONTROL_TL*)d2_Controls)[(idx)].associated_object)
 #define D2_FORM_STRIDE 700
@@ -43,7 +43,7 @@ int __cdecl d2_ShowPersonTooltip(int*);
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDE 0x00576320 */
-void __cdecl d2_UpdateSceneTooltip(void)
+void d2_UpdateSceneTooltip(void)
 {
 	unsigned short* p;
 	unsigned short* q;

@@ -33,7 +33,7 @@ extern int ch_DirtyGridMaxY;
 
 /* ADDRESS: GOLDTL 0x00405a50 */
 /* ADDRESS: GOLDDE 0x00404cf0 */
-int __cdecl ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
+int ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
 {
 	Grid* g;
 	int r = 0;

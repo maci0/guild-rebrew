@@ -13,34 +13,34 @@ extern char gm_EntityIdField[];
 
 extern char str_werbung[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl gm_CanCourtEntity(int, int);
-int __cdecl gm_CalcWerbungSteps(int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(char, char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestChangeFloat(int, int, float);
-void __cdecl he_FreeAction(char*);
-void __cdecl he_RollTripletEventScores(char*, char*, char*);
-int __cdecl cm_EnqueueStagedPacket(void*);
-int __cdecl gv_FindEntityGraveSlot(int, unsigned char**, void**);
-int __cdecl gm_GetEntitySlotIndex(int, void*);
-int __cdecl gv_SendSetGraveOwner(int*, char*, int, int);
-unsigned short __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cm_GetCommandStatus(int);
+int gm_CanCourtEntity(int, int);
+int gm_CalcWerbungSteps(int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(char, char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestChangeFloat(int, int, float);
+void he_FreeAction(char*);
+void he_RollTripletEventScores(char*, char*, char*);
+int cm_EnqueueStagedPacket(void*);
+int gv_FindEntityGraveSlot(int, unsigned char**, void**);
+int gm_GetEntitySlotIndex(int, void*);
+int gv_SendSetGraveOwner(int*, char*, int, int);
+unsigned short gm_RandomMod(int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0054ca10 */
 /* ADDRESS: GOLDDE 0x00532eb0 */
-void __cdecl he_RunCourtship(char* e)
+void he_RunCourtship(char* e)
 {
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;

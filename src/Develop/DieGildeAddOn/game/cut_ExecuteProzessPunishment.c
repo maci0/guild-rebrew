@@ -15,20 +15,20 @@ extern int gm_RichterEvangelisch;
 extern float flt_0_03;
 extern char gm_EntityIdField[];
 
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(GAME_TIMESTAMP*, int, int, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_EnqueueStagedPacket(void*);
-int __cdecl srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
-int __cdecl amt_SendOfficeCommand(unsigned char, int, int, int, int);
+int gm_CalcPersonWealth(unsigned short);
+int gm_RandomMod(int);
+void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
+void cm_SendCopyEntityData(char*);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_EnqueueStagedPacket(void*);
+int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
+int amt_SendOfficeCommand(unsigned char, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004f6850 */
 /* ADDRESS: GOLDDE 0x004e2630 */
-void __cdecl cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
+void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 {
 	char level;
 	int n;

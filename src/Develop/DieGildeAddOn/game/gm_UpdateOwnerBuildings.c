@@ -19,41 +19,41 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern void (__stdcall* imp_Sleep)(unsigned int);
 
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_AppendCommandSyncField(int, int, int, void*);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestFreeEntity(int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl cm_RequestAssignWorker(char*, int, int, int);
-void __cdecl gm_AdjustGebaeudeCondition(char*, int);
-unsigned char* __cdecl gm_FindBuildingOwner(unsigned char*);
-unsigned char* __cdecl ahm_GetWorkshopOwner(unsigned char*);
-int __cdecl gm_AccumulateTyped2(char*);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_HasGuildHall(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CollectBuildingObjectSlots(char*, int*);
-void* __cdecl sim_StartEntityQueryByType(unsigned char*);
-unsigned char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
-int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_SumQueryEntryValues(int, char);
-int __cdecl gm_GetEntityRelation(int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_AppendCommandSyncField(int, int, int, void*);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestFreeEntity(int);
+void cm_SendSetGebBesitzer(int, int, int);
+void cm_SendCopyEntityData(void*);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void cm_RequestAssignWorker(char*, int, int, int);
+void gm_AdjustGebaeudeCondition(char*, int);
+unsigned char* gm_FindBuildingOwner(unsigned char*);
+unsigned char* ahm_GetWorkshopOwner(unsigned char*);
+int gm_AccumulateTyped2(char*);
+BUILDING_RECORD* gm_SearchTable67(int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_CalculateGebaeudeValue(char*, int);
+unsigned short gm_RandomMod(int);
+void gm_HasGuildHall(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_CollectBuildingObjectSlots(char*, int*);
+void* sim_StartEntityQueryByType(unsigned char*);
+unsigned char* gm_FindBuildingPrimarySlot(unsigned char*);
+int init_SpawnBuildingCharacter(int, int, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_StepCommandQueue(void);
+int gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+int gm_SumQueryEntryValues(int, char);
+int gm_GetEntityRelation(int, int);
 
 /* ADDRESS: GOLDTL 0x005422c0 */
 /* ADDRESS: GOLDDE 0x00528b50 */
-void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
+void gm_UpdateOwnerBuildings(unsigned int arg)
 {
 	unsigned char* rec;
 	unsigned char* def;

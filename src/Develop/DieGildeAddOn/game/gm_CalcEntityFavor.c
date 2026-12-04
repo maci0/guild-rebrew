@@ -1,19 +1,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
 extern float flt_0_0;
-int __cdecl gm_GetBuildingTechEffect(void*, int, int);
-int __cdecl amt_GetRoleTemplate(int, void*);
-int __cdecl gm_GetGuildHall(int);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-float __cdecl amt_CalcOfficeFavor(void*, void*, int, unsigned int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
+int gm_GetBuildingTechEffect(void*, int, int);
+int amt_GetRoleTemplate(int, void*);
+int gm_GetGuildHall(int);
+void* gm_StartFilteredEntitySearch(int, int, int);
+float amt_CalcOfficeFavor(void*, void*, int, unsigned int);
+int gm_HasActiveSpecialObject(void*, int);
 
 /* Effective price of one inventory slot: base value from the object class,
    plus the material/quality modifiers carried by both slots, scaled by the
    GUI percent constant and clamped to 0..100. */
 /* ADDRESS: GOLDTL 0x0050f980 */
 /* ADDRESS: GOLDDE 0x004fa6c0 */
-float __cdecl gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags)
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags)
 {
     unsigned int v1;
     unsigned char* entity;

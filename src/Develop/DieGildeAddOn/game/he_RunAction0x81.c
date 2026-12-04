@@ -7,17 +7,17 @@
 extern pos14_7f4c00 gm_GameTime;
 
 
-int __cdecl gm_RandomMod(int);
-void __cdecl he_FreeAction(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(char, char*);
+int gm_RandomMod(int);
+void he_FreeAction(char*);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(char, char*);
 
 /* ADDRESS: GOLDTL 0x0055a920 */
 /* ADDRESS: GOLDDE 0x00540bd0 */
-void __cdecl he_RunAction0x81(char* rec)
+void he_RunAction0x81(char* rec)
 {
 	int cnt;
 	int flag;

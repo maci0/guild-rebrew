@@ -10,14 +10,14 @@ extern unsigned int nt_ReceivedPacketCount;
 extern int nt_ReceivedBytes;
 extern int nt_SentPacketCount;
 extern int nt_SentBytes;
-void __cdecl nt_SendBroadcast(int buf, int len);
+void nt_SendBroadcast(int buf, int len);
 #ifndef REBREW_SERVER
-int __cdecl nt_FlushSend(void);
+int nt_FlushSend(void);
 #endif
 
 
 extern int nt_ClientSocket;
-void __cdecl nt_LogWinsockError(int err_code);
+void nt_LogWinsockError(int err_code);
 extern char s_Cant_set_SO_RCVBUF[];
 extern char s_Cant_set_SO_SNDBUF[];
 extern char s_Unknown_winsock_error_u[];
@@ -42,14 +42,14 @@ extern char s_WSANOTINITIALISED[];
 struct sin_402220;
 extern struct sin_402220 nt_BroadcastAddr;
 extern int nt_BroadcastSocket;
-void __cdecl nt_CloseBroadcastSocket(void);
-void __cdecl nt_CloseClientConnection(void);
-void __cdecl nt_FormatPacketStats(void);
+void nt_CloseBroadcastSocket(void);
+void nt_CloseClientConnection(void);
+void nt_FormatPacketStats(void);
 extern char nt_IniHostName[128];
 extern unsigned int nt_LocalShardIndex;
-void __cdecl nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag);
-void __cdecl nt_ReportWinsockError(int err_code);
-void __cdecl nt_ResetPacketStats(void);
+void nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag);
+void nt_ReportWinsockError(int err_code);
+void nt_ResetPacketStats(void);
 extern int nt_WsaInitialized;
 #endif
 

@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00440140 */
-void __cdecl d3_InvalidateFloorChunks(char* obj)
+void d3_InvalidateFloorChunks(char* obj)
 {
 	int row;
 	int col;
@@ -18,7 +18,7 @@ void __cdecl d3_InvalidateFloorChunks(char* obj)
 #else
 /* ADDRESS: GOLDTL 0x0043bf20 */
 /* ADDRESS: GOLDDE 0x00434be0 */
-void __cdecl d3_InvalidateFloorChunks(char* floor)
+void d3_InvalidateFloorChunks(char* floor)
 {
 	int i;
 	int j;

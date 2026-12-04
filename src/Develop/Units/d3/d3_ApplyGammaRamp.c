@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLDTL 0x0041b870 */
 /* ADDRESS: GOLDDE 0x00419510 */
-int __cdecl d3_ApplyGammaRamp(void)
+int d3_ApplyGammaRamp(void)
 {
     unsigned short table[3][256];
     int i;

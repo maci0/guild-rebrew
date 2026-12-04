@@ -3,10 +3,10 @@ extern char str_Could_not_allocate_symbol_out_of_memory[43];
 extern char str_evt_EnterFunction_Callstack_overflow[41];
 extern char str_evt_EnterFunction_Unknown_function[39];
 
-void __cdecl evt_LogScriptError(void*, int, char*);
-void* __cdecl evt_AllocateLocalVariable(void*, int, int, int*);
-void __cdecl evt_RequestScriptExit(char*);
-void* __cdecl evt_EvaluateExpression(int);
+void evt_LogScriptError(void*, int, char*);
+void* evt_AllocateLocalVariable(void*, int, int, int*);
+void evt_RequestScriptExit(char*);
+void* evt_EvaluateExpression(int);
 
 extern void* evt_CommandLineArgs;
 
@@ -51,7 +51,7 @@ typedef struct EvtSymbol {
 
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDE 0x004226a0 */
-void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
+void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 {
 	EvtSymbol* sym;
 	EvtCallFrame* slot;

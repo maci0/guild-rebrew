@@ -18,7 +18,7 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 /* ADDRESS: GOLDDE 0x004e1ae0 */
-int __cdecl cm_UpdateStraftatState(int a, int b, unsigned int st, int flag)
+int cm_UpdateStraftatState(int a, int b, unsigned int st, int flag)
 {
 	int cnt;
 	int i;

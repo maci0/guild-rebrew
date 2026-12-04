@@ -11,7 +11,7 @@ extern Entry2c* hst_HistoricalRulerEntries;
 /* ADDRESS: GOLD 0x004acde0 */
 /* ADDRESS: GOLDTL 0x004acf00 */
 /* ADDRESS: GOLDDE 0x0049b240 */
-int __cdecl gm_FreeHistoricalTable(void)
+int gm_FreeHistoricalTable(void)
 {
 	if (hst_HistoricalRulerEntries != 0) {
 		m_FreeTracked(hst_HistoricalRulerEntries);

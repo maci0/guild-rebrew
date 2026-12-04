@@ -11,9 +11,9 @@ typedef struct {
 
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
-int __cdecl evt_SetEmitterTriggerOnce(char** a, unsigned char* v)
+int evt_SetEmitterTriggerOnce(char** a, unsigned char* v)
 {
 	char* e;
 

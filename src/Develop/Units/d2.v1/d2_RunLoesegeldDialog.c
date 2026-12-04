@@ -19,30 +19,30 @@ extern double dbl_0_75;
 extern double dbl_1600000_0;
 extern char str_locations_diebesgilde_diebesgilde_loesegeld[];
 
-int __cdecl d2_CheckOwnerBlocked(char*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_DestroyForm(int);
+int d2_CheckOwnerBlocked(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d2_ShowModalMessageBox(char*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, int, ...);
+int gm_CalcPersonWealth(unsigned short);
+double gm_RandomFloat01(void);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int io_AppendText(char*, ...);
+void cm_SendCopyEntityData(char*);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int main_RunFrameLoop(void*, int);
+int d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define RANSOM_MISSING (*(char**) 0x14408e0)
@@ -65,7 +65,7 @@ void __cdecl d2_FreeWindowSlot(int);
 /* ADDRESS: GOLDTL 0x005aeab0 */
 /* ADDRESS: GOLDDE 0x005934b0 */
 /* ADDRESS: GOLD 0x005a5680 */
-void __cdecl d2_RunLoesegeldDialog(char* rec)
+void d2_RunLoesegeldDialog(char* rec)
 {
 	char text[0x400];
 	char line[0x200];

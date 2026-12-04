@@ -3,11 +3,11 @@ extern char* evt_CurrentScript;
 
 
 
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 /* ADDRESS: GOLDDE 0x0040b2e0 */
-char* __cdecl RunScript(int* scriptName)
+char* RunScript(int* scriptName)
 {
 	EVT_SCRIPT_RECORD* p;
 

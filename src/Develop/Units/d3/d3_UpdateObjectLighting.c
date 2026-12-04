@@ -17,16 +17,16 @@ typedef union D3_LIGHT_COLOR {
 	unsigned char b[4];
 } D3_LIGHT_COLOR;
 
-char* __cdecl d3_SelectObjectLod(char* object);
-void __cdecl d3_AccumulateObjectLights(char* o, D3_OBJECT_LIGHT_QUERY* q);
-void __cdecl d3_ApplyMaterialVertexColors(char* o, char* mesh, int zero, unsigned int color);
-char __cdecl d3_CollectAffectingLights(char* o, void* q);
-char __cdecl d3_UpdateChildObjectLightCallback(char* o, void* ctx);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
-	char (__cdecl* callback)(char*, void*), void* context);
+char* d3_SelectObjectLod(char* object);
+void d3_AccumulateObjectLights(char* o, D3_OBJECT_LIGHT_QUERY* q);
+void d3_ApplyMaterialVertexColors(char* o, char* mesh, int zero, unsigned int color);
+char d3_CollectAffectingLights(char* o, void* q);
+char d3_UpdateChildObjectLightCallback(char* o, void* ctx);
+char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
+	char (* callback)(char*, void*), void* context);
 
 /* ADDRESS: GOLD 0x00453270 */
-char __cdecl d3_UpdateObjectLighting(char* o)
+char d3_UpdateObjectLighting(char* o)
 {
 	char* mesh;
 	char* p;
@@ -61,11 +61,11 @@ char __cdecl d3_UpdateObjectLighting(char* o)
 	q.list = 0;
 	q.ref = o;
 	q.flag = ((unsigned char) o[0x210] >> 5) & 1;
-	d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (__cdecl*)(char*, void*)) d3_CollectAffectingLights, &q);
+	d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
 	if (q.count > 0) {
 		q.list = m_alloc(q.count * 4, "d3_light:cache");
 		q.count = 0;
-		d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (__cdecl*)(char*, void*)) d3_CollectAffectingLights, &q);
+		d3_VisitSceneObjectsUntilStopped(*(char**) (o + 0x208), 0, 10, (char (*)(char*, void*)) d3_CollectAffectingLights, &q);
 		d3_AccumulateObjectLights(o, &q);
 		m_FreeTracked(q.list);
 		q.list = 0;

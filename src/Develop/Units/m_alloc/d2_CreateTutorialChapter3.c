@@ -16,8 +16,8 @@ typedef struct TaskNode {
 } TaskNode;
 
 
-void* __cdecl m_alloc(int, char*);
-void __cdecl d2_FreeTutorialNodes(int*);
+void* m_alloc(int, char*);
+void d2_FreeTutorialNodes(int*);
 
 #pragma optimize("y", off)
 
@@ -158,7 +158,7 @@ void __cdecl d2_FreeTutorialNodes(int*);
 #endif
 /* ADDRESS: GOLDTL 0x00581e20 */
 /* ADDRESS: GOLDDE 0x00567b90 */
-TaskNode* __cdecl d2_CreateTutorialChapter3(void)
+TaskNode* d2_CreateTutorialChapter3(void)
 {
 	int* first;
 	int* p;

@@ -11,11 +11,11 @@ extern int d2_HudClockRectSlot;
 int d2_HudTopBarWindowId = 0xffffffff;
 extern int d2_SelectionPanelDirty;
 
-void __cdecl d2_ReleaseSurface(int h);
-void __cdecl d2_CloseWindow(int h);
+void d2_ReleaseSurface(int h);
+void d2_CloseWindow(int h);
 
 /* ADDRESS: GOLDDE 0x00510630 */
-void __cdecl d2_DestroyAllHudPanels(void)
+void d2_DestroyAllHudPanels(void)
 {
 	int i;
 

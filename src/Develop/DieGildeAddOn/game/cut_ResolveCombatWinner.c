@@ -19,9 +19,9 @@ extern unsigned short* cut_CombatAttackerEntity;   /* 0x772e98, entity pointer *
 extern unsigned short* cut_CombatDefenderEntity;   /* 0x772e9c, entity pointer */
 extern char* d3_CombatFlagObjects[];           /* 0x9b9e40, object pointer table */
 
-int __cdecl gm_LookupEntityRecordIn32SlotTable(int search_id);
-void* __cdecl gm_FindOrCreateEntitySlot(void* rec, char* entity);
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
+int gm_LookupEntityRecordIn32SlotTable(int search_id);
+void* gm_FindOrCreateEntitySlot(void* rec, char* entity);
+void d3_TransformPoint(char* object, float* in, float* out);
 
 #ifdef REBREW_GOLD
 #define COMBAT_FLAG_OWNER_OFF 0x200
@@ -31,7 +31,7 @@ void __cdecl d3_TransformPoint(char* object, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x004d4f30 */
 /* ADDRESS: GOLDDE 0x004c1e80 */
-char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
+char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 {
     int countA;
     int nB;

@@ -5,13 +5,13 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-void __cdecl d2_RunStammtischDialog(char*, char*);
-void __cdecl d2_RunPlayerStammtischDialog(char*, char*);
+char* gm_QueryEntities(int, int, int, int);
+char* he_StartHandlungSearch(int, int, int, int, int);
+void d2_RunStammtischDialog(char*, char*);
+void d2_RunPlayerStammtischDialog(char*, char*);
 
 /* ADDRESS: GOLDDE 0x00587380 */
-void __cdecl d2_OpenStammtischDialog(char* building, char* room)
+void d2_OpenStammtischDialog(char* building, char* room)
 {
 	char* table;
 

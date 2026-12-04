@@ -6,10 +6,10 @@ extern int d3snd_ObjectClickSampleBank;
 extern int d3snd_WorkerClickNoiseBank;
 extern int d3snd_ShopGreetingSampleBank;
 
-void __cdecl sb_ReleaseSampleBank(int);
+void sb_ReleaseSampleBank(int);
 
 /* ADDRESS: GOLDDE 0x004b0f80 */
-void __cdecl d3snd_FreeObjectSoundBanks(void)
+void d3snd_FreeObjectSoundBanks(void)
 {
 	if (d3snd_WorkerOrderSampleBank != 0) {
 		sb_ReleaseSampleBank(d3snd_WorkerOrderSampleBank);

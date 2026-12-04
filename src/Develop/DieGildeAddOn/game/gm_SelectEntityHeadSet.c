@@ -4,8 +4,8 @@ extern int gm_SlotTableKindView[768];
 extern unsigned char g_entity_type_bytes[1];
 
 
-int __cdecl gm_RandomMod(unsigned short n);
-void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs);
+int gm_RandomMod(unsigned short n);
+void gm_ResolveHeadSetIcons(HEAD_SET* hs);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e9560: addresses read from its body (D18) */
 #define ADDR_7F4E94 0x79cf34
@@ -24,7 +24,7 @@ void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs);
 
 /* ADDRESS: GOLDTL 0x004fda30 */
 /* ADDRESS: GOLDDE 0x004e9560 */
-HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
+HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 {
 	char* srcName;
 	HEAD_SET* headSet;

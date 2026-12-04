@@ -16,7 +16,7 @@ typedef struct Hand {
 #include "Develop/client_types.h"
 extern Card_1007ce0 gm_CardGameSlots[24];
 
-int __cdecl gm_FindCardHighStraight(Hand* in, Hand* out, int disabled)
+int gm_FindCardHighStraight(Hand* in, Hand* out, int disabled)
 {
 	int swapped;
 	int k;

@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_DestroyObject(int);
-int* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
-void __cdecl d3_StartChildAnimByName(int*, char*);
+int d3_GetContextIndex(int);
+void d3_SelectSceneContext(int, int);
+void d3_DestroyObject(int);
+int* d3_CreateSceneModelObject(int, float*, float*, char*);
+void d3_StartChildAnimByName(int*, char*);
 
 /* ADDRESS: GOLDTL 0x00407800 */
 /* ADDRESS: GOLDDE 0x004069a0 */
-void __cdecl ch_SetBodyAttachment(char* e, int mode, char* name)
+void ch_SetBodyAttachment(char* e, int mode, char* name)
 {
 	int* slot;
 

@@ -11,7 +11,7 @@ typedef struct {
 extern Card_1007ce0 gm_CardGameSlots[24];
 
 
-int __cdecl gm_CheckCardFullHouse(int* ids, int* out, int kind)
+int gm_CheckCardFullHouse(int* ids, int* out, int kind)
 {
 	int i;
 	int n;

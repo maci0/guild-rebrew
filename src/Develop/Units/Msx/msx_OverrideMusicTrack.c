@@ -8,7 +8,7 @@ extern int d3snd_AmbientEnabled;
 
 
 /* ADDRESS: GOLDDE 0x004b0770 */
-void __cdecl msx_OverrideMusicTrack(char* snd)
+void msx_OverrideMusicTrack(char* snd)
 {
 	if (msx_MusicOverrideActive == 0) {
 		msx_SavedTrackState = d3snd_AmbientEnabled & 0xff;

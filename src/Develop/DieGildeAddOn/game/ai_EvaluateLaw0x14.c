@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl gm_GetLawEntry(int a, void* out);
+void gm_GetLawEntry(int a, void* out);
 
 /* ADDRESS: GOLDTL 0x004918a0 */
 /* ADDRESS: GOLDDE 0x00480750 */
-int __cdecl ai_EvaluateLaw0x14(char* entity, int unused, int* out)
+int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 {
 	float fA;
 	float fB;

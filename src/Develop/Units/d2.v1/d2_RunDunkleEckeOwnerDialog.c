@@ -46,29 +46,29 @@ extern short gm_GameTimeTailWord;
 extern int io_RightButtonReleased;
 extern char gm_EntityIdField[];
 
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int h);
-void __cdecl d2_SetForm(int h, int page);
-void __cdecl d2_InitWindowBounds(int a);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl gm_GetStraftatEvidenceOffer(int id, char* rec, int* out1, int* out2, int* idx);
-void __cdecl d2_ClearWindowChildren(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_BuildPersonStatusDesc(struct sel* s);
-void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl d2_GetWindowListItem(int h, int a, int b);
-void __cdecl cm_SendCopyEntityData(Rec* r);
-int __cdecl main_RunFrameLoop(void* fn, int id);
-void __cdecl d2_DestroyForm(int h);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int h);
+void d2_SetForm(int h, int page);
+void d2_InitWindowBounds(int a);
+void d2_SetOverlayAnimation(int a, int b);
+int gm_GetStraftatEvidenceOffer(int id, char* rec, int* out1, int* out2, int* idx);
+void d2_ClearWindowChildren(int a, int b);
+int io_AppendText(char*, ...);
+int d2_BuildPersonStatusDesc(struct sel* s);
+void d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int d2_GetWindowListItem(int h, int a, int b);
+void cm_SendCopyEntityData(Rec* r);
+int main_RunFrameLoop(void* fn, int id);
+void d2_DestroyForm(int h);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x005a2580 */
 /* ADDRESS: GOLDDE 0x00587400 */
-void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
+void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 {
 	struct sel sel[3];
 	Rec rec;

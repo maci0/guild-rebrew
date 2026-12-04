@@ -45,12 +45,12 @@ typedef struct PathGrid {
 #define ch_PathGoalNode (*(unsigned short*) 0x01460abc)
 #define ch_PathMeetNode (*(unsigned short*) 0x01460abe)
 #define ch_PathHeuristicScale (*(float*) 0x01460ac0)
-#define ExpandPathNode ((unsigned short (__cdecl *)(PathGrid*, unsigned short)) 0x00425780)
-#define ReversePathLinks ((void (__cdecl *)(PathGrid*, unsigned short)) 0x00425af0)
+#define ExpandPathNode ((unsigned short (*)(PathGrid*, unsigned short)) 0x00425780)
+#define ReversePathLinks ((void (*)(PathGrid*, unsigned short)) 0x00425af0)
 
 /* Inferred Gold name; full native twin is GoldTL 421890. */
 /* ADDRESS: GOLD 0x00425470 */
-unsigned short __cdecl SearchGridPathForward(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
+unsigned short SearchGridPathForward(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
 	int t;
 	int i;

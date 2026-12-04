@@ -7,9 +7,9 @@ extern int d3_RenderPixelFormat;
 extern signed char d2_CreateSurfFlagBit1;
 extern signed char d2_CreateSurfFlagBit5;
 
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d2_GetSurfaceDesc(void* o, void* desc);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
+void d2_GetSurfaceDesc(void* o, void* desc);
 int __stdcall fcn_00610011(void* device, int width, int height, int kind, int state,
     int format, int bypass, int** target);
 
@@ -18,7 +18,7 @@ int __stdcall fcn_00610011(void* device, int width, int height, int kind, int st
  * The descriptor filled by the resource callback is an inferred view. */
 /* ADDRESS: GOLDTL 0x004770a0 */
 /* ADDRESS: GOLDDE 0x00468e70 */
-int __cdecl d2_CreateSurface(int* src, int flags)
+int d2_CreateSurface(int* src, int flags)
 {
 	typedef struct TexDesc {
 		int format;

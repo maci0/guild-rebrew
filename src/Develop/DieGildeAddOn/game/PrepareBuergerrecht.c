@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_GetSeasonTreasury(char*, char);
+int gm_GetSeasonTreasury(char*, char);
 
 /* ADDRESS: GOLDDE 0x00488490 */
-int __cdecl PrepareBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis)
+int PrepareBuergerrecht(void* kontext, char* objekt, int modus, char* ergebnis)
 {
     (void)kontext;
     if (modus != 1) {

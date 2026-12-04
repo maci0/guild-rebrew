@@ -3,13 +3,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-char* __cdecl gm_GetGuildHall(int k);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int a, char b);
+int gm_GetLawEntry(int idx, void* dst);
+char* gm_GetGuildHall(int k);
+char* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int a, char b);
 
 /* ADDRESS: GOLDDE 0x004801f0 */
-int __cdecl ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
+int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 {
 	int info[9];
 	char* p;

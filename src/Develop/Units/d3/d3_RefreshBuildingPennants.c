@@ -12,14 +12,14 @@ struct s_7f4ca0 {
 extern char* gm_CityEntity;
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d3_CreateEntityFlagPennant(char*);
+void d3_SelectSceneContext(int, int);
+char* gm_StartFilteredEntitySearch(int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+void d3_CreateEntityFlagPennant(char*);
 
 /* ADDRESS: GOLDDE 0x005167e0 */
-void __cdecl d3_RefreshBuildingPennants(void)
+void d3_RefreshBuildingPennants(void)
 {
 	int save;
 	struct s_7f4ca0* r;

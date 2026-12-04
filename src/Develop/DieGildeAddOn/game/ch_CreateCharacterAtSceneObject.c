@@ -24,25 +24,25 @@ typedef struct Figure {
 extern float d3_UnitAxisVectors[3];
 extern int g_14abee0[];
 
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
+char* d3_FindSceneObject(char*, int, char*, char*);
+void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl d3_TransformDirection(char*, char*, float*);
-float __cdecl d3_SignedPlanarAngle(char*, float*);
-void __cdecl d3_SetObjectRotation(Model*, float*);
+void d3_TransformDirection(char*, char*, float*);
+float d3_SignedPlanarAngle(char*, float*);
+void d3_SetObjectRotation(Model*, float*);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
-void __cdecl d3_InvalidateSubTreeFlags(Model*, int);
-void __cdecl ch_PreloadCharacterMotions(Figure*, int, char*);
-void __cdecl RegisterStatusText(Model*, int, int);
+void d3_InvalidateSubTreeFlags(Model*, int);
+void ch_PreloadCharacterMotions(Figure*, int, char*);
+void RegisterStatusText(Model*, int, int);
 
 #if defined(REBREW_GOLD)
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define g_14abee0 ((int*)0x1440d80)
 #endif
 
 /* ADDRESS: GOLDDE 0x00522890 */
-Figure* __cdecl ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
+Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 {
 	float box[4];
 	char* h;

@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/client_lighting.h"
-void __cdecl d3_ReleaseSceneResourceRef(void*);
-void __cdecl d3_InvalidateFloorChunks(void*);
+void d3_ReleaseSceneResourceRef(void*);
+void d3_InvalidateFloorChunks(void*);
 
 /* ADDRESS: GOLD 0x0043f990 */
-void __cdecl d3_ResetFloorTileCache(void)
+void d3_ResetFloorTileCache(void)
 {
 	unsigned int i;
 	unsigned int offset;

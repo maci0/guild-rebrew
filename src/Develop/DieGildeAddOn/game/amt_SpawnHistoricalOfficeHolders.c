@@ -5,13 +5,13 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl amt_FindOfficeSlotByType(int, int*);
-char* __cdecl gm_LookupHistoricalEntry(int, int*);
-char* __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestAllocSpieler(int, int, int, char*, int, int, int, int);
+int amt_FindOfficeSlotByType(int, int*);
+char* gm_LookupHistoricalEntry(int, int*);
+char* gm_RandomMod(int);
+void cm_RequestAllocSpieler(int, int, int, char*, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0049b500 */
-void __cdecl amt_SpawnHistoricalOfficeHolders(void)
+void amt_SpawnHistoricalOfficeHolders(void)
 {
 	int kind;
 	int a[6];

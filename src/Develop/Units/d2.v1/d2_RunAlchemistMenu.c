@@ -9,20 +9,20 @@ extern int g_14b5400;
 extern int g_14b53fc;
 extern int g_14b59d0[];
 
-int __cdecl main_RunFrameLoop(void (__cdecl*)(char*, char*), int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_RunDomizilKabinettDialog(char*, char*);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_RunProduktionDialog(char*);
+int main_RunFrameLoop(void (*)(char*, char*), int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenTransportPanel(char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_RunDomizilKabinettDialog(char*, char*);
+void d2_ShowModalMessageBox(int, int);
+void d2_RunProduktionDialog(char*);
 #ifdef REBREW_GOLD
 #define d2_ShowAlchemyFormulaBook fcn_0057c950
 #endif
 
 
 /* ADDRESS: GOLDDE 0x00570790 */
-void __cdecl d2_RunAlchemistMenu(char* a, char* b)
+void d2_RunAlchemistMenu(char* a, char* b)
 {
 	int book;
 	int alch;

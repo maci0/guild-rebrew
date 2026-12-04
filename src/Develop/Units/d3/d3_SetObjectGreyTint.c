@@ -3,10 +3,10 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #if defined(REBREW_GOLD)
-char __cdecl d3_UpdateObjectLighting(char*);
+char d3_UpdateObjectLighting(char*);
 
 /* ADDRESS: GOLD 0x004134a0 */
-void __cdecl d3_SetObjectGreyTint(int a1, int enabled)
+void d3_SetObjectGreyTint(int a1, int enabled)
 {
 	char* object;
 	char* mesh;
@@ -39,7 +39,7 @@ void __cdecl d3_SetObjectGreyTint(int a1, int enabled)
 }
 #else
 /* ADDRESS: GOLDDE 0x004131e0 */
-void __cdecl d3_SetObjectGreyTint(int a1, int enabled)
+void d3_SetObjectGreyTint(int a1, int enabled)
 {
 	if (enabled != 0) {
 		d3_SetObjectColorRgb(a1, 0x80, 0x80, 0x80);

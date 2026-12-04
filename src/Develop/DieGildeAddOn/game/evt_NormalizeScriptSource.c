@@ -6,7 +6,7 @@ extern char str_comment_end[];
 /* ADDRESS: GOLD 0x004282a0 */
 /* ADDRESS: GOLDTL 0x00426ac0 */
 /* ADDRESS: GOLDDE 0x00421590 */
-int __cdecl evt_NormalizeScriptSource(char* src, char* dst, int* lines)
+int evt_NormalizeScriptSource(char* src, char* dst, int* lines)
 {
 	char* q;
 	int i;

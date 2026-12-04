@@ -4,12 +4,12 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-char* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl gm_ResolveEntityById(char** out, int a2, int a3, int a4);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl gm_HasActiveSpecialObject(char* a1, int a2);
-int __cdecl cm_SendAddStraftat(void* a1);
+int gm_GetLawEntry(int idx, void* dst);
+char* gm_LookupEntityRecordById(int a1);
+int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
+double gm_RandomFloat01(void);
+int gm_HasActiveSpecialObject(char* a1, int a2);
+int cm_SendAddStraftat(void* a1);
 
 #pragma pack(1)
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004f4f60 */
 /* ADDRESS: GOLDDE 0x004e1000 */
-int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
+int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
 {
 #if defined(REBREW_GOLDDE)
 #define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)

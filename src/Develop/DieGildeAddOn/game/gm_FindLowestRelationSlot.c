@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_EntityRelationMatrix[0x300][0x300];
 /* ADDRESS: GOLDTL 0x0050fe80 */
-int __cdecl gm_FindLowestRelationSlot(char *base)
+int gm_FindLowestRelationSlot(char *base)
 {
 	float best;
 	int best_index;

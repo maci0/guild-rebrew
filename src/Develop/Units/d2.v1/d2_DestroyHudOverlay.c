@@ -6,15 +6,15 @@ extern int g_6a259c;
 extern int d2_HudMsgFilterBtnId;
 extern int d2_HudTreasuryLabelId;
 
-void __cdecl d2_SetFormVisibility(int h, int v);
+void d2_SetFormVisibility(int h, int v);
 #ifdef REBREW_GOLD
 #define d2_DestroyElement d2_DestroyGuiElement
 #endif
-void __cdecl d2_DestroyElement(int h);
-void __cdecl d2_SetSlotVisibility(int h, int v);
+void d2_DestroyElement(int h);
+void d2_SetSlotVisibility(int h, int v);
 
 /* ADDRESS: GOLDDE 0x005104f0 */
-void __cdecl d2_DestroyHudOverlay(void)
+void d2_DestroyHudOverlay(void)
 {
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, 0);

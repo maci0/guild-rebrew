@@ -2,7 +2,7 @@
 typedef struct { unsigned char bytes[3]; } RECORD3;
 
 /* ADDRESS: GOLDTL 0x00473360 */
-char __cdecl d2_GetResourceKind(char* buf)
+char d2_GetResourceKind(char* buf)
 {
 	union {
 		char shape[9];

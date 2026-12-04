@@ -3,7 +3,7 @@
 
 
 /* ADDRESS: GOLD 0x0044f680 */
-void __cdecl fcn_0044f680(void* stream, char* object)
+void fcn_0044f680(void* stream, char* object)
 {
     int* count;
 

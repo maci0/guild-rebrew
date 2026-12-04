@@ -1,30 +1,30 @@
 
 
 
-int __cdecl he_RegisterHandler(int, void (__cdecl*)(char*), void (__cdecl*)(char*));
-int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
-void __cdecl he_StartAction0x88(void);
-void __cdecl he_RunHeimsuchung(void);
-void __cdecl he_RunHauchDesVerfalls(void);
-void __cdecl he_StartRohstoffsuchen(void);
-void __cdecl he_RunRohstoffsuchen(void);
-void __cdecl he_RunGrabpflege(char* a0);
-void __cdecl he_StartDeathPact(void);
-void __cdecl he_RunDeathPact(void);
-void __cdecl he_StartDeathPactPrompt(void);
-void __cdecl he_StartAction0x8e(void);
-void __cdecl he_RunDeathPactCollection(void);
-void __cdecl he_StartUpgraden(void);
+int he_RegisterHandler(int, void (*)(char*), void (*)(char*));
+int he_RegisterActionMeta(int, char*, int, int, int);
+void he_StartAction0x88(void);
+void he_RunHeimsuchung(void);
+void he_RunHauchDesVerfalls(void);
+void he_StartRohstoffsuchen(void);
+void he_RunRohstoffsuchen(void);
+void he_RunGrabpflege(char* a0);
+void he_StartDeathPact(void);
+void he_RunDeathPact(void);
+void he_StartDeathPactPrompt(void);
+void he_StartAction0x8e(void);
+void he_RunDeathPactCollection(void);
+void he_StartUpgraden(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_UpdateNecromancerFog(void);
-void __cdecl he_RunAction0x93(void);
-void __cdecl he_StartFriedhofStealAction(char*);
-void __cdecl he_RunFriedhofStealAction(char*);
-void __cdecl he_StartMeisterpruefung(void);
+void he_UpdateNecromancerFog(void);
+void he_RunAction0x93(void);
+void he_StartFriedhofStealAction(char*);
+void he_RunFriedhofStealAction(char*);
+void he_StartMeisterpruefung(void);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 /* ADDRESS: GOLDDE 0x0055df80 */
-int __cdecl he_RegisterFriedhofHandlers(void)
+int he_RegisterFriedhofHandlers(void)
 {
 	if (he_RegisterHandler(0x88, he_StartAction0x88, he_RunHeimsuchung) || he_RegisterHandler(0x89, he_StartHauchDesVerfalls, he_RunHauchDesVerfalls)
 	    || he_RegisterHandler(0x8c, he_StartRohstoffsuchen, he_RunRohstoffsuchen) || he_RegisterHandler(0x8d, he_StartGrabpflege, he_RunGrabpflege)

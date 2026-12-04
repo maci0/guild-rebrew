@@ -25,23 +25,23 @@ extern double dbl_1_0;
 extern double dbl_2_5;
 extern double dbl_100_0;
 
-int __cdecl d2_TutorialAllowsFlag(int a);
-void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
-char* __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(char* dlg);
-void __cdecl d2_SetForm(char* dlg, int page);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-float __cdecl gm_GetCityStatsSummary(Gfx* g);
-void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int rec);
-char* __cdecl d2_AddElementToWindow(int x, int y, int id, int layer);
-void __cdecl d2_EqualizeWindowButtonWidths(int a, int y, char* text, int rec);
-int __cdecl d2_CreateGuiWindow(int id, int mask);
-void __cdecl d2_DrawLine(int x1, int y1, int x2, int y2, int r, int g, int b);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-int __cdecl d2_GetControlValue(int id);
-int __cdecl main_RunFrameLoop(void* fn, int id);
-void __cdecl d2_DestroyForm(char* dlg);
+int d2_TutorialAllowsFlag(int a);
+void d2_DispatchTutorialInput(int a, int b, int c, int d);
+char* d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(char* dlg);
+void d2_SetForm(char* dlg, int page);
+void d2_SetOverlayAnimation(int a, int b);
+int io_AppendText(char*, ...);
+float gm_GetCityStatsSummary(Gfx* g);
+void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int rec);
+char* d2_AddElementToWindow(int x, int y, int id, int layer);
+void d2_EqualizeWindowButtonWidths(int a, int y, char* text, int rec);
+int d2_CreateGuiWindow(int id, int mask);
+void d2_DrawLine(int x1, int y1, int x2, int y2, int r, int g, int b);
+void io_FormatTextBuffer(char* buf, int id, ...);
+int d2_GetControlValue(int id);
+int main_RunFrameLoop(void* fn, int id);
+void d2_DestroyForm(char* dlg);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern double dbl_1_0_alt;
 extern char gm_CityDisplayNames[];
@@ -55,8 +55,8 @@ extern int gm_GameTime;
 #define dbl_1_0 dbl_1_0_alt
 #define dbl_2_5 (*(double*) 0x5ebaf8)
 #define dbl_100_0 (*(double*) 0x5eba38)
-#define d2_EqualizeWindowButtonWidths ((void (__cdecl *)(int, int, char*, int)) 0x473640)
-#define d2_CreateGuiWindow ((int (__cdecl *)(int, int)) 0x475ca0)
+#define d2_EqualizeWindowButtonWidths ((void (*)(int, int, char*, int)) 0x473640)
+#define d2_CreateGuiWindow ((int (*)(int, int)) 0x475ca0)
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
 #else
 #endif
@@ -69,7 +69,7 @@ extern int gm_GameTime;
 #endif
 /* ADDRESS: GOLDTL 0x005d42e0 */
 /* ADDRESS: GOLDDE 0x005b5b40 */
-void __cdecl d2_RunStadtStatistikDialog(void)
+void d2_RunStadtStatistikDialog(void)
 {
 	unsigned char colors[15];
 	char* cp;

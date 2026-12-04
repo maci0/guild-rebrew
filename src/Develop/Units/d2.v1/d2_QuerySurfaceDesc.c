@@ -12,7 +12,7 @@ struct DDSURFACE_OBJ {
 
 
 /* ADDRESS: GOLD 0x00479110 */
-int __cdecl d2_QuerySurfaceDesc(char *parent, int *out)
+int d2_QuerySurfaceDesc(char *parent, int *out)
 {
 	struct DDSURFACE_OBJ *obj;
 	int result;

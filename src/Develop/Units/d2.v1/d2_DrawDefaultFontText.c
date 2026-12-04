@@ -9,11 +9,11 @@ extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
 extern char str_FONT[];
 
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_GetResourceBankEntry(int obj, unsigned short idx);
-int __cdecl d2_DrawShapeFrame(int x, int y, int surf, void* font, unsigned char c);
-int __cdecl d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* font, unsigned char c);
-int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char idx);
+int d2_FindResourceByName(const char* name);
+int d2_GetResourceBankEntry(int obj, unsigned short idx);
+int d2_DrawShapeFrame(int x, int y, int surf, void* font, unsigned char c);
+int d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* font, unsigned char c);
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char idx);
 
 #define D2_DRAW_DIMMED shp_ShowShapeFromBankMode2
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
@@ -38,12 +38,12 @@ extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
 extern char s_67d474[];
 
-int __cdecl d2_FindResourceByName(char* name);
-char* __cdecl d2_GetResourceData(int id);
-char* __cdecl d2_GetBankEntry(char* font, int c);
-void __cdecl d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+int d2_FindResourceByName(char* name);
+char* d2_GetResourceData(int id);
+char* d2_GetBankEntry(char* font, int c);
+void d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
+void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
 #define DEFAULT_FONT_DATA d2_GetResourceData(d2_FindResourceByName(s_67d474))
@@ -62,7 +62,7 @@ void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 
 /* ADDRESS: GOLDTL 0x0046bbc0 */
 /* ADDRESS: GOLDDE 0x0045f240 */
-void __cdecl d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags)
+void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags)
 {
 	int x0;
 #if defined(REBREW_GOLD)

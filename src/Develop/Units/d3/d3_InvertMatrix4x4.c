@@ -2,7 +2,7 @@
 #include <math.h>
 
 /* ADDRESS: GOLD 0x00454060 */
-void __cdecl d3_InvertMatrix4x4(float* a, float* out)
+void d3_InvertMatrix4x4(float* a, float* out)
 {
 	double p, q, r, s, t;
 	float u;

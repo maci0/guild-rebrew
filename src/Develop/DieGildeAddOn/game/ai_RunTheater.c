@@ -6,13 +6,13 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-void __cdecl gm_ModifyHealth(int id, int amount);
-void __cdecl cm_SendCopyEntityData(char* msg);
+void gm_ModifyHealth(int id, int amount);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004abc60 */
 /* ADDRESS: GOLDTL 0x004abd80 */
 /* ADDRESS: GOLDDE 0x0049a0c0 */
-int __cdecl ai_RunTheater(char* actor, char* x)
+int ai_RunTheater(char* actor, char* x)
 {
 	char msg[0xf8];
 

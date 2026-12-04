@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl d2_ShowPrivilegMessage(void*, int, int);
+void io_FormatTextBuffer(void*, int, int);
+void d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3ab0 */
-int __cdecl gm_HandleLoanCapRank6Privilege(void* entity, void* context)
+int gm_HandleLoanCapRank6Privilege(void* entity, void* context)
 {
 	char buf[0x200];
 	int n;

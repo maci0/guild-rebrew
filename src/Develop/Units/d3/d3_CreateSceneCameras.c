@@ -8,10 +8,10 @@ extern char s_67a9c4[];
 extern char s_67a9bc[];
 extern char s_67a9b4[];
 
-char* __cdecl d3_SpawnObject(int kind, char* name);
-void __cdecl d3_SetNodePositionXYZ(char* o, float x, float y, float z);
-void __cdecl d3_SetObjectEulerRotation(char* o, float x, float y, float z);
-void __cdecl d3_RegisterSceneObjectTl(char* o);
+char* d3_SpawnObject(int kind, char* name);
+void d3_SetNodePositionXYZ(char* o, float x, float y, float z);
+void d3_SetObjectEulerRotation(char* o, float x, float y, float z);
+void d3_RegisterSceneObjectTl(char* o);
 
 #if defined(REBREW_GOLD)
 #define CAM_VIS_OFF 0x211
@@ -23,7 +23,7 @@ void __cdecl d3_RegisterSceneObjectTl(char* o);
 
 /* ADDRESS: GOLDTL 0x00444040 */
 /* ADDRESS: GOLDDE 0x0043c320 */
-void __cdecl d3_CreateSceneCameras(void)
+void d3_CreateSceneCameras(void)
 {
 	(*(char**)&d3_MegaCamera) = d3_SpawnObject(3, s_67a9ac);
 	d3_SetNodePositionXYZ((*(char**)&d3_MegaCamera), 0.0f, 0.0f, -256.0f);

@@ -11,19 +11,19 @@
 extern unsigned char g_slot_table[2];
 extern char str_empty[];
 
-BUILDING_RECORD* __cdecl gm_SearchStruct(void);
-char* __cdecl gm_SetupEntityQuery(char*);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CheckEntityType(char*);
-void __cdecl gm_SetBuildingWorkerLimits(char*);
-int __cdecl gm_GetBuildingTypeCategory(int);
-void __cdecl gm_InitBuildingStartingGoods(char*);
-char* __cdecl gv_AllocGraveyardField(char*);
-void __cdecl gm_AssignBuildingResidents(char*, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl hp_AddProdSetting(char*);
-char* __cdecl m_alloc(int, char*);
-int __cdecl gm_RandomMod(unsigned short);
+BUILDING_RECORD* gm_SearchStruct(void);
+char* gm_SetupEntityQuery(char*);
+char* gm_NextEntityQueryMatch(void);
+int gm_CheckEntityType(char*);
+void gm_SetBuildingWorkerLimits(char*);
+int gm_GetBuildingTypeCategory(int);
+void gm_InitBuildingStartingGoods(char*);
+char* gv_AllocGraveyardField(char*);
+void gm_AssignBuildingResidents(char*, int);
+char* gm_QueryEntities(int, int, int, int);
+void hp_AddProdSetting(char*);
+char* m_alloc(int, char*);
+int gm_RandomMod(unsigned short);
 
 
 #pragma pack(push, 1)
@@ -56,7 +56,7 @@ typedef struct {
 
 /* Inferred name; native Gold building allocation and initialization. */
 /* ADDRESS: GOLD 0x00501580 */
-char* __cdecl gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
+char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];
 	char names[12][0x40];

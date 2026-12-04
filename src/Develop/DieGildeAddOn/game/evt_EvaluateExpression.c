@@ -47,19 +47,19 @@ extern char* evt_CurrentScript;
 extern char* evt_MemberScopeScript;
 extern char g_14cb440[];
 
-int __cdecl evt_EvaluateExpression(char* pEnd);
-char* __cdecl evt_FindLogicalOp(char* s, int unused, char* end);
-void __cdecl evt_ReadToken(char* s, struct tok_428800* t);
-int __cdecl evt_ExecuteCommand(void* cmd);
-void __cdecl evt_LogScriptError(char* g, int pos, const char* msg);
-void __cdecl evt_RequestScriptExit(char* g);
+int evt_EvaluateExpression(char* pEnd);
+char* evt_FindLogicalOp(char* s, int unused, char* end);
+void evt_ReadToken(char* s, struct tok_428800* t);
+int evt_ExecuteCommand(void* cmd);
+void evt_LogScriptError(char* g, int pos, const char* msg);
+void evt_RequestScriptExit(char* g);
 
 
 /* Evaluates one script expression from the lexer position, stopping at the
  * expression end ("," , ";" or the pEnd bound) or at a ")" / "]" token. */
 /* ADDRESS: GOLDTL 0x00428800 */
 /* ADDRESS: GOLDDE 0x00423220 */
-int __cdecl evt_EvaluateExpression(char* pEnd)
+int evt_EvaluateExpression(char* pEnd)
 {
 	struct tok_428800 t;
 	char msg[0x200];

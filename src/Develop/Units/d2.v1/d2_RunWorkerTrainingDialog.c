@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
@@ -76,28 +76,28 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-void __cdecl d2_SetBackgroundTexture(const char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl cm_SendCopyEntityData(Packet*);
-int __cdecl main_RunFrameLoop(void*, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d2_InitPlayerBar(unsigned char*, int);
-int __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_DrawPanelFrame(int, int, int);
+void d2_SetBackgroundTexture(const char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(int, int);
+int cm_SendCopyEntityData(Packet*);
+int main_RunFrameLoop(void*, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int io_AppendText(char*, ...);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+void d2_InitPlayerBar(unsigned char*, int);
+int sv_ClearObjectSelection(void);
+void d2_DrawPanelFrame(int, int, int);
 
 /* ADDRESS: GOLDTL 0x005c79a0 */
 /* ADDRESS: GOLDDE 0x005a9840 */
-void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
+void d2_RunWorkerTrainingDialog(unsigned char* obj)
 {
 	char buf[0x800];
 	Packet pkt;

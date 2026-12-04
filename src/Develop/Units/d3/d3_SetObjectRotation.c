@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 
-void __cdecl d3_InvalidateSubTreeFlags(char*, int);
-void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
-void __cdecl d3_BuildEulerRotationMatrix(float*, char*);
-void __cdecl d3_TraverseSceneObjects(int, char*, int, void*);
-void __cdecl d3_ClearAuxSlotState(void);
+void d3_InvalidateSubTreeFlags(char*, int);
+void d3_InvalidateSceneRenderCache(unsigned char);
+void d3_BuildEulerRotationMatrix(float*, char*);
+void d3_TraverseSceneObjects(int, char*, int, void*);
+void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDDE 0x00431df0 */
-void __cdecl d3_SetObjectRotation(char* o, int* v)
+void d3_SetObjectRotation(char* o, int* v)
 {
 	float n[4];
 	float* p;

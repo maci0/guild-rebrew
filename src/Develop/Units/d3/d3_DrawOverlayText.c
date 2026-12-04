@@ -6,7 +6,7 @@ extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
 
 /* ADDRESS: GOLDTL 0x0041b510 */
-void __cdecl d3_DrawOverlayText(int viewportX, int viewportY, int a3, int a4, int a5, int a6)
+void d3_DrawOverlayText(int viewportX, int viewportY, int a3, int a4, int a5, int a6)
 {
 	int vp[4];
 	unsigned int packed;

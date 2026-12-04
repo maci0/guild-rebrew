@@ -10,7 +10,7 @@ typedef struct {
 // SIZE 0xc
 
 /* ADDRESS: GOLDDE 0x00416440 */
-void __cdecl d3_ReleaseRenderVertexBuffers(void)
+void d3_ReleaseRenderVertexBuffers(void)
 {
 	void** p;
 

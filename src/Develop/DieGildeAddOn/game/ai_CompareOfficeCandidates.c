@@ -1,12 +1,12 @@
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-int __cdecl abs(int);
+int gm_HasActiveSpecialObject(void*, int);
+int abs(int);
 
 
 /* ADDRESS: GOLDTL 0x004aacb0 */
 /* ADDRESS: GOLDDE 0x00498ff0 */
-int __cdecl ai_CompareOfficeCandidates(unsigned short* subjectEntity, unsigned short* candidateA, unsigned short* candidateB, int* comparisonOut)
+int ai_CompareOfficeCandidates(unsigned short* subjectEntity, unsigned short* candidateA, unsigned short* candidateB, int* comparisonOut)
 {
 	float d2;
 	float q2;

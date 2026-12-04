@@ -28,7 +28,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x00478880 */
 /* ADDRESS: GOLDTL 0x00475290 */
 /* ADDRESS: GOLDDE 0x00467f40 */
-int __cdecl d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
+int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 {
 	int n;
 	HUD_RECT_SLOT* p;
@@ -51,7 +51,7 @@ int __cdecl d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 /* ADDRESS: GOLD 0x004788e0 */
 /* ADDRESS: GOLDTL 0x004752e0 */
 /* ADDRESS: GOLDDE 0x00467f90 */
-void __cdecl d2_FreeHudRectSlot(int i)
+void d2_FreeHudRectSlot(int i)
 {
 	if (HUD_RECT_COUNT >= 1 && i >= 0) {
 #if defined(REBREW_GOLD)

@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x004abe00 */
-void __cdecl rt_FreeRoutePoints(char* p)
+void rt_FreeRoutePoints(char* p)
 {
 	char* q;
 

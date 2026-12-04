@@ -5,14 +5,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl gm_FindRecordById(int);
-void __cdecl he_AssignActionSlot(char*, int, int, char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+char* gm_SearchTable67(int);
+int gm_FindRecordById(int);
+void he_AssignActionSlot(char*, int, int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00553b10 */
-void __cdecl he_StartHeilen(char* u)
+void he_StartHeilen(char* u)
 {
 	ENTITY_SLOT* h;
 	char* t;

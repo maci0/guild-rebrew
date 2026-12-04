@@ -19,14 +19,14 @@ typedef struct {
 } ENTITY_UPDATE_SLOT;
 #pragma pack()
 
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_StepCommandQueue(void);
+void cm_BeginPacketFieldDelta(char* base, int entity_id);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004ff0f0 */
 /* ADDRESS: GOLDDE 0x004eab00 */
-void __cdecl gm_UpdateActiveEntities(void)
+void gm_UpdateActiveEntities(void)
 {
 	ENTITY_UPDATE_SLOT* p;
 	int i;

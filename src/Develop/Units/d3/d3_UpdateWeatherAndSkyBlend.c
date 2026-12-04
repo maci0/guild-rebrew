@@ -17,11 +17,11 @@ extern unsigned char* d3_WeatherSkyLayer;
 extern unsigned char* d3_CloudSkyLayer;
 extern int d3_ActiveSky;
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d3_SetSnowEffectOptions(int, ...);
-void __cdecl d3_SetRainEffectOptions(int, ...);
-void __cdecl d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
-void __cdecl d3_SetSkyLayerScrollSpeed(void*, void*, float);
+unsigned short gm_RandomMod(int);
+void d3_SetSnowEffectOptions(int, ...);
+void d3_SetRainEffectOptions(int, ...);
+void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
+void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51e570: addresses read from its body (D18) */
 #define ADDR_6A2600 0x64cb38
@@ -34,7 +34,7 @@ void __cdecl d3_SetSkyLayerScrollSpeed(void*, void*, float);
 #endif
 /* ADDRESS: GOLDTL 0x00536bb0 */
 /* ADDRESS: GOLDDE 0x0051e570 */
-void __cdecl d3_UpdateWeatherAndSkyBlend(void)
+void d3_UpdateWeatherAndSkyBlend(void)
 {
 	float f1;
 	float f2;

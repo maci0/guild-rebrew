@@ -19,25 +19,25 @@ extern int d2_TextureSurfaceCount;
 extern int d2_TextureMemoryBytes;
 extern char g_772c44[];
 
-void* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl ReportClientMessage(char*);
-int __cdecl d2_DrawShapeToArgbSurface(int, int, char*, char*);
-int __cdecl d2_BlitRgb24ShapeToSurface(int, int, char*, char*);
-D2_SHAPE_ENTRY* __cdecl d2_AllocShapeBuffer(int, int);
-void __cdecl d2_AppendShapeNode(char*, char*);
-char* __cdecl d2_CreateSurface(int*, int);
-int __cdecl d2_LockSurface(char*);
-void __cdecl d2_UnlockSurface(char*);
-void __cdecl d2_UpdateTextureBytes(char*);
-void __cdecl d2_ReleaseSurface(char*);
-D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char*, int);
+void* m_alloc(int, char*);
+void m_FreeTracked(void*);
+void ReportClientMessage(char*);
+int d2_DrawShapeToArgbSurface(int, int, char*, char*);
+int d2_BlitRgb24ShapeToSurface(int, int, char*, char*);
+D2_SHAPE_ENTRY* d2_AllocShapeBuffer(int, int);
+void d2_AppendShapeNode(char*, char*);
+char* d2_CreateSurface(int*, int);
+int d2_LockSurface(char*);
+void d2_UnlockSurface(char*);
+void d2_UpdateTextureBytes(char*);
+void d2_ReleaseSurface(char*);
+D2_SHAPE_ENTRY* d2_GetBankEntry(char*, int);
 long __stdcall D3DXLoadSurfaceFromSurface(int, int, int*, int, int, int*, int, unsigned int);
 
 
 /* ADDRESS: GOLDTL 0x0047acf0 */
 /* ADDRESS: GOLDDE 0x00469ce0 */
-char* __cdecl d2_BuildShapeBank(char* list)
+char* d2_BuildShapeBank(char* list)
 {
 	int hdr[0x17];
 	int sizes[0x20];

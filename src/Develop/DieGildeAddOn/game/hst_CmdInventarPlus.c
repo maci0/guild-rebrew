@@ -4,11 +4,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDE 0x004a00f0 */
-int __cdecl hst_CmdInventarPlus(char* tbl, int idx, char* arg)
+int hst_CmdInventarPlus(char* tbl, int idx, char* arg)
 {
 	ENTITY_SLOT* e;
 	char* s;

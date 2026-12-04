@@ -10,14 +10,14 @@ struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 extern char s_6790b0[];
 
-void* __cdecl vfs_Tfopen(void*, char*, struct VFS_DIR*);
-void __cdecl vfs_WriteInt(int, int);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);
-void __cdecl d3_UnlinkObject(ITEM_448a00*);
+void* vfs_Tfopen(void*, char*, struct VFS_DIR*);
+void vfs_WriteInt(int, int);
+void ReportClientMessage(const char*);
+void d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);
+void d3_UnlinkObject(ITEM_448a00*);
 
 /* ADDRESS: GOLDTL 0x00448a00 */
-void __cdecl SaveGroup(void* name, int count, ITEM_448a00** list)
+void SaveGroup(void* name, int count, ITEM_448a00** list)
 {
 	void* cont;
 	ITEM_448a00* p;

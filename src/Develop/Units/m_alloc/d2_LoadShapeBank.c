@@ -4,10 +4,10 @@
 extern char s_6750e8[];
 extern char s_67daa0[];
 
-char* __cdecl m_alloc(int size, const char* tag);
+char* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLDTL 0x00479f70 */
-char* __cdecl d2_LoadShapeBank(const char* name)
+char* d2_LoadShapeBank(const char* name)
 {
 	FILE* f;
 	int len;

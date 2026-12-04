@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-int __cdecl sb_LoadLocalizedSampleBank(void);
+int sb_LoadLocalizedSampleBank(void);
 
 /* ADDRESS: GOLDDE 0x004d1460 */
-int __cdecl sb_LoadLocalizedSampleBankIfAllowed(void)
+int sb_LoadLocalizedSampleBankIfAllowed(void)
 {
 	if (*&cut_SkipMode != 0) {
 		return 0;

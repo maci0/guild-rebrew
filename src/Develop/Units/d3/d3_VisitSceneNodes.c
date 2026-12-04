@@ -4,10 +4,10 @@ extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
 extern float flt_1;
 extern float d3_ViewportCenterY;
-char __cdecl d3_MatchObjectTypeMask(int, unsigned int);
+char d3_MatchObjectTypeMask(int, unsigned int);
 
 /* ADDRESS: GOLD 0x00438e60 */
-char __cdecl d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (__cdecl* callback)(char*))
+char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (* callback)(char*))
 {
     char* p;
     unsigned int single;
@@ -49,7 +49,7 @@ fail_1:
 #include <math.h>
 
 /* ADDRESS: GOLD 0x00438f60 */
-void __cdecl d3_ProjectObjectVertices(char* object)
+void d3_ProjectObjectVertices(char* object)
 {
     char* mesh;
     char* vertex;

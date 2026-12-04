@@ -20,16 +20,16 @@ typedef struct Edge {
 	float k;
 } Edge;
 
-void __cdecl d3_SetNodePosition(int obj, float* v);
-void __cdecl d3_SetObjectRotation(int obj, float* v);
-int __cdecl strcmp(const char* a, const char* b);
-char* __cdecl strcpy(char* a, const char* b);
+void d3_SetNodePosition(int obj, float* v);
+void d3_SetObjectRotation(int obj, float* v);
+int strcmp(const char* a, const char* b);
+char* strcpy(char* a, const char* b);
 
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x004316c0 */
 /* ADDRESS: GOLDDE 0x0042add0 */
-void __cdecl d3_UpdateObjectAnimPose(int obj)
+void d3_UpdateObjectAnimPose(int obj)
 {
 	PathRec rec[4];
 	float left[0xc];

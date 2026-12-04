@@ -11,7 +11,7 @@ extern unsigned short d3_OctreeMortonR[256];
 
 /* ADDRESS: GOLDTL 0x0041c470 */
 /* ADDRESS: GOLDDE 0x0041a110 */
-unsigned int __cdecl d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
+unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
 {
 	unsigned int i;
 	unsigned int count;

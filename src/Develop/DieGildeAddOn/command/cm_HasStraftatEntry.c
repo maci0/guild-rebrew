@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x004f5910 */
-int __cdecl cm_HasStraftatEntry(int a, int b)
+int cm_HasStraftatEntry(int a, int b)
 {
 	int found;
 	int* p;

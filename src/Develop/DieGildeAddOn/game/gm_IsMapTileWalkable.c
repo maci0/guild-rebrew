@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004bc340 */
-int __cdecl gm_IsMapTileWalkable(int x, int y)
+int gm_IsMapTileWalkable(int x, int y)
 {
 	char* m;
 	int n;

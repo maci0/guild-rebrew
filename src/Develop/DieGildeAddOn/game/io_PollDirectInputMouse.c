@@ -3,7 +3,7 @@
 
 
 /* ADDRESS: GOLDTL 0x004123a0 */
-void __cdecl io_PollDirectInputMouse(void)
+void io_PollDirectInputMouse(void)
 {
 	DIMOUSESTATE state;
 	POINT pt;

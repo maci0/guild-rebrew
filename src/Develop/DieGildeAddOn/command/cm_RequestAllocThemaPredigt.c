@@ -9,10 +9,10 @@ typedef struct
 } ShortChar;
 // SIZE 0x4
 
-int __cdecl cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3430 */
-int __cdecl cm_RequestAllocThemaPredigt(int ownerId, int topic, ShortChar extra)
+int cm_RequestAllocThemaPredigt(int ownerId, int topic, ShortChar extra)
 {
 	char buf[0x9c];
 

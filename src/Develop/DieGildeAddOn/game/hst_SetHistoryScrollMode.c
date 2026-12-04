@@ -2,7 +2,7 @@
 
 extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 
-void __cdecl hst_SetHistoryScrollMode(unsigned char value)
+void hst_SetHistoryScrollMode(unsigned char value)
 {
     hst_HistoryTextActive = value;
 }
@@ -11,7 +11,7 @@ void __cdecl hst_SetHistoryScrollMode(unsigned char value)
 
 /* Name attested by the Gold syntax-error diagnostic. */
 /* ADDRESS: GOLD 0x004b1fa0 */
-int __cdecl hst_ParseText_Fake_1st_Pass(char* output, int id)
+int hst_ParseText_Fake_1st_Pass(char* output, int id)
 {
     char buffer[0x17d0];
     char message[0x100];

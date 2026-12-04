@@ -22,38 +22,38 @@ extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern int d2_DialogCloseRequested;
 
-void* __cdecl memset(void*, int, unsigned int);
-char* __cdecl itoa(int, char*, int);
-int __cdecl d2_CheckOwnerBlocked(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
-int __cdecl d2_SetLabelText(int, char*);
-int __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_DrawPanelFrame(int, int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
-void __cdecl d2_ResetBuildingUiSlots(void);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl he_AssignActionSlot(char*, char*, int, char*);
-void __cdecl d2_RunProduktionDialog(int);
-void __cdecl d2_UpdateProduktionPanels(int, int, int, char*);
-int __cdecl d2_SyncWareProduktionSlotGrid(int, int);
-void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-char* __cdecl he_StartHandlungSearch(int, ...);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendCopyEntityData(char*);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-char* __cdecl gm_NextEntityQueryMatch(void);
+void* memset(void*, int, unsigned int);
+char* itoa(int, char*, int);
+int d2_CheckOwnerBlocked(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetForm(int, int);
+int d2_GetFormWindow(int, int, int, int*, int*, int*);
+int d2_SetLabelText(int, char*);
+int d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+void d2_InitPlayerBar(int, int);
+void d2_RestoreHudAfterDialog(void);
+void d3_EndCameraAndUiMode(void);
+void d2_DrawPanelFrame(int, int, int);
+void d2_CreateWindowScrollbar(int, int, int, int);
+void d2_ResetBuildingUiSlots(void);
+char* gm_QueryEntities(int, int, int, ...);
+int gm_GetMsgField(char*, char*);
+int main_RunFrameLoop(void*, int);
+void he_AssignActionSlot(char*, char*, int, char*);
+void d2_RunProduktionDialog(int);
+void d2_UpdateProduktionPanels(int, int, int, char*);
+int d2_SyncWareProduktionSlotGrid(int, int);
+void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
+void d3snd_PlayWorkerOrderVoice(void);
+char* he_StartHandlungSearch(int, ...);
+char* he_fn_Handlung(void);
+int cm_SendCopyEntityData(char*);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+char* gm_NextEntityQueryMatch(void);
 
 typedef struct Msg59b {
 	char pad0[4];
@@ -78,12 +78,12 @@ typedef struct Msg59b {
 } Msg59b;
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_OpenPlayerBar(int, int);
-void __cdecl d2_DrawWindowFrame(int, int, int);
-int __cdecl d2_GetWindowChildByIndex(int, int, int, int*, int*, int*);
-void __cdecl d2_AddSpinControl(int, int, int, int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_OpenPlayerBar(int, int);
+void d2_DrawWindowFrame(int, int, int);
+int d2_GetWindowChildByIndex(int, int, int, int*, int*, int*);
+void d2_AddSpinControl(int, int, int, int);
+void d2_FreeWindowSlot(int);
 #define ADDR_6AA148 0x62b038
 #define ADDR_7E30D0 0x75f290
 #define ADDR_7E30E0 0x75f2a0
@@ -121,7 +121,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDTL 0x0059b260 */
 /* ADDRESS: GOLDDE 0x00580500 */
-int __cdecl d2_ShowProductionDialog(char* building)
+int d2_ShowProductionDialog(char* building)
 {
 	Msg59b msg;
 	char buf[4];

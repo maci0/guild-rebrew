@@ -1,7 +1,7 @@
 #include <string.h>
 
 /* Inferred name: builds a file or directory path up to a stop ancestor. */
-char* __cdecl vfs_BuildFilePath(unsigned int* a0, char* a1, char* a2, char* out)
+char* vfs_BuildFilePath(unsigned int* a0, char* a1, char* a2, char* out)
 {
 	char buf[0x100];
 	char* cur;

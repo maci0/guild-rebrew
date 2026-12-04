@@ -8,20 +8,20 @@ extern void* vfs_RootDir;
 extern char evt_ScriptPath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl gm_FindBuildingOwner(void*);
-int __cdecl gm_CheckEntityType(void*);
-int __cdecl sprintf(char*, char*, ...);
+int gm_FindBuildingOwner(void*);
+int gm_CheckEntityType(void*);
+int sprintf(char*, char*, ...);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
-VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
-int __cdecl evt_LoadScript(char*);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
-void __cdecl evt_CallScriptFunction(int, int, int, int);
+VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+int evt_LoadScript(char*);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
+void evt_CallScriptFunction(int, int, int, int);
 typedef struct Player Player;
 /* ADDRESS: GOLDTL 0x00515c60 */
 /* ADDRESS: GOLDDE 0x005006d0 */
-void __cdecl evt_StartShopIntroScript(Player* building, OBJECT_INSTANCE* visitor)
+void evt_StartShopIntroScript(Player* building, OBJECT_INSTANCE* visitor)
 {
 	int zv[2];
 	char v7[48];

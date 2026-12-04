@@ -15,16 +15,16 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-Rec21c* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl atoi(char*);
+Rec21c* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
+int atoi(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x4aef10 */
 /* ADDRESS: GOLDDE 0x0049d370 */
-int __cdecl hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out)
+int hst_SelectRichestPerson(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int best;

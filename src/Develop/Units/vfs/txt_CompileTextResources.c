@@ -27,16 +27,16 @@ extern int txt_LabelCount;
 #include "txt_text_buffer.h"
 #include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl ReportClientMessage(char* msg);
-int __cdecl txt_ParseTextVariants(char* text, int index);
-void __cdecl txt_ParseRandomText(char* s);
+char* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
+void ReportClientMessage(char* msg);
+int txt_ParseTextVariants(char* text, int index);
+void txt_ParseRandomText(char* s);
 
-char* __cdecl fgets(char* buf, int n, FILE* f);
+char* fgets(char* buf, int n, FILE* f);
 
-int __cdecl fputs(char* s, FILE* f);
-char* __cdecl strncat(char* dst, char* src, int n);
+int fputs(char* s, FILE* f);
+char* strncat(char* dst, char* src, int n);
 
 /* Native Gold text storage and helper entry views; no storage allocated here. */
 #define txt_ResourceOutputDir ((char *)0xfe7c40)
@@ -57,9 +57,9 @@ char* __cdecl strncat(char* dst, char* src, int n);
 #define txt_EntryCount (*(int *)0x6333b8)
 #define txt_TextBuffer (*(char **)0x6333c0)
 #define txt_TextBanks ((char (*)[0x74])0x1431fc0)
-#define txt_ParseTextVariants ((int (__cdecl *)(char *, int))0x42c4b0)
-#define txt_ParseRandomText ((void (__cdecl *)(char *))0x42c950)
-#define itoa ((char *(__cdecl *)(int, char *, int))0x5e5814)
+#define txt_ParseTextVariants ((int (*)(char *, int))0x42c4b0)
+#define txt_ParseRandomText ((void (*)(char *))0x42c950)
+#define itoa ((char *(*)(int, char *, int))0x5e5814)
 
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))
@@ -67,7 +67,7 @@ char* __cdecl strncat(char* dst, char* src, int n);
 #define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
 
 /* Inferred name: compiles text definitions, resources and their C header. */
-int __cdecl txt_CompileTextResources(char* definitionPath, char* writeHeader)
+int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 {
 	int v10;
 	int v14;

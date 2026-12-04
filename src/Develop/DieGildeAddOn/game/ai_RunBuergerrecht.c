@@ -34,20 +34,20 @@ typedef struct {
 #include "Develop/client_types.h"
 extern unsigned char gm_PlayerCount;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(GAME_TIMESTAMP*, int, int, int);
-void __cdecl cm_SendCopyEntityData(CITIZENSHIP_MSG*);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
+void cm_SendCopyEntityData(CITIZENSHIP_MSG*);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x00488510 */
-int __cdecl ai_RunBuergerrecht(char* entity)
+int ai_RunBuergerrecht(char* entity)
 {
 	CITIZENSHIP_MSG m;
 	GAME_TIMESTAMP st;

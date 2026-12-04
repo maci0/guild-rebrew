@@ -8,18 +8,18 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-unsigned int __cdecl vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
-char* __cdecl m_alloc(unsigned int size, char* label);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl CloseVfsStream(void* f);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
+char* m_alloc(unsigned int size, char* label);
+void m_FreeTracked(void* p);
+void CloseVfsStream(void* f);
 
 /* Loads the alchemy card deck tables. The file starts with a magic dword,
  * then the prototype row count and rows, then the recipe row count and
  * rows. Any short read frees both tables again. */
 /* ADDRESS: GOLDTL 0x004ed800 */
 /* ADDRESS: GOLDDE 0x004d9c50 */
-int __cdecl ahm_LoadAlchemyData(void)
+int ahm_LoadAlchemyData(void)
 {
 	void* f;
 	unsigned int magic;

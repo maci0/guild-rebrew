@@ -24,20 +24,20 @@ typedef struct Ent {
 // SIZE 0x21c
 
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int count, ...);
-int __cdecl gm_CheckEntityType(unsigned char* e);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-int __cdecl cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
-void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl io_FormatTextBuffer(void* out, int id, ...);
-char* __cdecl gm_FindBuildingOwner(unsigned char* e);
-void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, char* h);
-void __cdecl gm_AddTime(pos14_7f4c00* t, int a, int b, int c);
-int __cdecl cm_RequestSysMessage(int kind, Req* r);
-void __cdecl he_FreeAction(char* o);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int count, ...);
+int gm_CheckEntityType(unsigned char* e);
+OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, int d);
+int cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
+void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void io_FormatTextBuffer(void* out, int id, ...);
+char* gm_FindBuildingOwner(unsigned char* e);
+void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, char* h);
+void gm_AddTime(pos14_7f4c00* t, int a, int b, int c);
+int cm_RequestSysMessage(int kind, Req* r);
+void he_FreeAction(char* o);
 
 /* ADDRESS: GOLDDE 0x0054a110 */
-void __cdecl he_RunSellGebaeudeObjekt(char* o)
+void he_RunSellGebaeudeObjekt(char* o)
 {
 	int kind;
 	BUILDING_RECORD* e;

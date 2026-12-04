@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 
-void __cdecl evt_ReadToken(char* pos, void* t);
-void __cdecl evt_SeekSemicolon(void);
+void evt_ReadToken(char* pos, void* t);
+void evt_SeekSemicolon(void);
 
 /* ADDRESS: GOLDDE 0x00422000 */
-int __cdecl evt_TrySkipIfFalseBlock(void)
+int evt_TrySkipIfFalseBlock(void)
 {
 	int buf[0x19];
 	char* g;

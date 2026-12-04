@@ -4,7 +4,7 @@ extern char d2_RadioSlots[];
 
 
 /* ADDRESS: GOLDDE 0x004ad790 */
-void __cdecl d2_UpdateAllRoutePointImages(void)
+void d2_UpdateAllRoutePointImages(void)
 {
 	int a;
 

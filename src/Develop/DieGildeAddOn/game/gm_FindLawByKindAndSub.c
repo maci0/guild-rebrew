@@ -10,7 +10,7 @@ typedef struct
 
 
 /* ADDRESS: GOLDDE 0x004e0a40 */
-int __cdecl gm_FindLawByKindAndSub(char* obj, int sub, Rec24* out)
+int gm_FindLawByKindAndSub(char* obj, int sub, Rec24* out)
 {
 	int i;
 

@@ -10,23 +10,23 @@ typedef struct coords_16 {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl rand(void);
-void __cdecl srv_SeedRandom(int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl sim_CreateCitizen(char, uint, int, uchar, uchar, ushort*);
-char* __cdecl sim_StartEntityQueryByType(uchar*);
-char* __cdecl gm_FindBuildingPrimarySlot(ushort*);
-void __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-int* __cdecl ahm_QueryEntityBuildingType(char*);
-void __cdecl gm_SubObjekt(int, uint, int);
-int __cdecl sim_PriorityUpdate(char*, char*);
-int __cdecl ahm_ResetEntityState(char*);
+int rand(void);
+void srv_SeedRandom(int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+char* gm_LookupEntityRecordById(int);
+char* sim_CreateCitizen(char, uint, int, uchar, uchar, ushort*);
+char* sim_StartEntityQueryByType(uchar*);
+char* gm_FindBuildingPrimarySlot(ushort*);
+void init_SpawnBuildingCharacter(int, int, int, int, int);
+int* ahm_QueryEntityBuildingType(char*);
+void gm_SubObjekt(int, uint, int);
+int sim_PriorityUpdate(char*, char*);
+int ahm_ResetEntityState(char*);
 
 
 /* ADDRESS: GOLDTL 0x004cbde0 */
 /* ADDRESS: GOLDDE 0x004b95c0 */
-int __cdecl cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
+int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 {
 	ushort* building_entity;
 	char* citizen_entity;

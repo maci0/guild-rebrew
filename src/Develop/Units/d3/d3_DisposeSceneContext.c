@@ -16,20 +16,20 @@ typedef struct {
 extern Slot_1043340 g_1043340[64];
 extern int d3_MegaCamera;
 
-void __cdecl d3_ClearSceneState(void);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_DisposeObject(void*);
-void __cdecl d3_FreeMeshObject(void*);
-void __cdecl d3_ReleaseRenderDeviceContext(int);
-void __cdecl d3_FreeSkyDome(int);
-void __cdecl m_FreeTracked(int);
+void d3_ClearSceneState(void);
+void d3_SelectSceneContext(int, int);
+void d3_DisposeObject(void*);
+void d3_FreeMeshObject(void*);
+void d3_ReleaseRenderDeviceContext(int);
+void d3_FreeSkyDome(int);
+void m_FreeTracked(int);
 
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_ClearScene(void);
-void __cdecl d3_DestroyEffect(void*);
-void __cdecl d3_DestroyFloor(char*);
-void __cdecl d3_DestroySky(char*);
+void d3_ClearScene(void);
+void d3_DestroyEffect(void*);
+void d3_DestroyFloor(char*);
+void d3_DestroySky(char*);
 #define d3_ClearSceneState d3_ClearScene
 #define d3_FreeMeshObject d3_DestroyEffect
 #define d3_ReleaseRenderDeviceContext(value) d3_DestroyFloor((char*)(value))
@@ -39,7 +39,7 @@ void __cdecl d3_DestroySky(char*);
 /* ADDRESS: GOLD 0x00447e60 */
 /* ADDRESS: GOLDTL 0x004437a0 */
 /* ADDRESS: GOLDDE 0x0043bbf0 */
-char __cdecl d3_DisposeSceneContext(int idx)
+char d3_DisposeSceneContext(int idx)
 {
 	int prev;
 	char ok;

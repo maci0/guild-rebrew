@@ -81,17 +81,17 @@ extern char str_s_s[6];
 extern char str_s_s_3[8];
 extern char str_s_s_s[9];
 
-int __cdecl io_SelectDelimitedString(char*, int, int);
-int __cdecl atoi(char*);
-int __cdecl io_CopyTrailingDigits(char*, int, char*);
-int __cdecl main_GetLanguage(void);
-void __cdecl gm_PackGameTime(void*, void*);
-int __cdecl gm_GetSeasonFromDate(char*, int);
-int __cdecl d2_FormatCurrencyString(int, int, char*);
-int __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
-int __cdecl ReportClientMessage(char*);
-int __cdecl gm_RandomMod(int);
-int __cdecl __isctype(int, int);
+int io_SelectDelimitedString(char*, int, int);
+int atoi(char*);
+int io_CopyTrailingDigits(char*, int, char*);
+int main_GetLanguage(void);
+void gm_PackGameTime(void*, void*);
+int gm_GetSeasonFromDate(char*, int);
+int d2_FormatCurrencyString(int, int, char*);
+int gm_FormatEntityTitleAndName(int, int, int, char*);
+int ReportClientMessage(char*);
+int gm_RandomMod(int);
+int __isctype(int, int);
 int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
@@ -115,7 +115,7 @@ int sprintf(char*, const char*, ...);
 #endif
 
 /* ADDRESS: GOLDDE 0x00505970 */
-void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
+void io_FormatTextBuffer(char* output, int format_selector, ...)
 {
 	char num[0x14];
 	char fmt_scratch[0x38];

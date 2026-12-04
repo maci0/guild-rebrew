@@ -1,11 +1,11 @@
 extern char str_Cutscenes_combat_cmd[21];
 extern int d2_CombatCommandFormId;
-int __cdecl d2_DestroyForm(int);
-char __cdecl d3_GetObjectScreenRect(char*, int*);
-int __cdecl d2_LoadForm(int, int, char*);
+int d2_DestroyForm(int);
+char d3_GetObjectScreenRect(char*, int*);
+int d2_LoadForm(int, int, char*);
 
 /* ADDRESS: GOLDTL 0x004cffe0 */
-void __cdecl d2_ShowCombatCommandForm(int unused, void* object)
+void d2_ShowCombatCommandForm(int unused, void* object)
 {
     int info[4];
     int cx;

@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 extern unsigned int d3_TextureCount;
-void __cdecl d3_ReleaseSceneResourceData(SCENE_RESOURCE*);
+void d3_ReleaseSceneResourceData(SCENE_RESOURCE*);
 
 /* ADDRESS: GOLD 0x0045fbb0 */
-void __cdecl d3_ReleaseSceneResourceRef(SCENE_RESOURCE* p)
+void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* p)
 {
     SCENE_RESOURCE* q;
     unsigned int i, j;

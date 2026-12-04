@@ -19,7 +19,7 @@ extern unsigned int d3_TextureBankCount;
 extern unsigned int d3_TextureCount;
 
 /* ADDRESS: GOLD 0x00460120 */
-TexSlot* __cdecl d3_AllocTextureSlot(Col c, int* out)
+TexSlot* d3_AllocTextureSlot(Col c, int* out)
 {
 	TexSlot* t;
 	int i;
@@ -56,7 +56,7 @@ extern unsigned int d3_TextureBankCount;
 
 /* ADDRESS: GOLDTL 0x0045c290 */
 /* ADDRESS: GOLDDE 0x00451240 */
-Tex* __cdecl d3_AllocTextureSlot(Col c, int* out)
+Tex* d3_AllocTextureSlot(Col c, int* out)
 {
 	Tex* t;
 	int i;

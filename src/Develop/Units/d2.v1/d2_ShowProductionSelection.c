@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -17,12 +17,12 @@ typedef struct
 
 extern int g_14abcc0;
 
-int __cdecl d2_CheckOwnerBlocked(char*);
-void __cdecl d2_InitPlayerBar(char*, int);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
+int d2_CheckOwnerBlocked(char*);
+void d2_InitPlayerBar(char*, int);
+void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 
 /* ADDRESS: GOLDDE 0x00593ee0 */
-void __cdecl d2_ShowProductionSelection(char* a)
+void d2_ShowProductionSelection(char* a)
 {
 	Req req;
 

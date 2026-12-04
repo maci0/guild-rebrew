@@ -9,22 +9,22 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern int he_GraveSlotTextIds[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
-int __cdecl gv_RequestRentGrave(ENTITY_RECORD*, char*, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
+int gv_RequestRentGrave(ENTITY_RECORD*, char*, int, int, int);
+int main_RunFrameLoop(void*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00572a60 */
-int __cdecl d2_ConfirmRentAGrave(char* who, int k)
+int d2_ConfirmRentAGrave(char* who, int k)
 {
 	int h;
 	int r;

@@ -4,10 +4,10 @@
 #include <string.h>
 
 extern char vfs_ConfigLineBuffer[];
-char* __cdecl vfs_fgets(char* buf, int size, void* f);
+char* vfs_fgets(char* buf, int size, void* f);
 
 /* ADDRESS: GOLDDE 0x004010b0 */
-char* __cdecl vfs_ReadConfigLine(void* stream)
+char* vfs_ReadConfigLine(void* stream)
 {
 	int i;
 	char* p;

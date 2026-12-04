@@ -32,12 +32,12 @@ struct msg {
 
 
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-void __cdecl he_FreeAction(char*);
-void __cdecl cm_SendCopyEntityData(struct msg*);
+char* he_StartHandlungSearch(int, int, int, ...);
+void he_FreeAction(char*);
+void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDE 0x0052f790 */
-void __cdecl he_RestartAction0xa6(void)
+void he_RestartAction0xa6(void)
 {
 	struct msg req_msg;
 	char* existing;

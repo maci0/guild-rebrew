@@ -18,10 +18,10 @@ extern s_7e2ac0 he_ActionJobNames[48];
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 
-int __cdecl gm_GetSeason(int* stamp);
+int gm_GetSeason(int* stamp);
 
 /* ADDRESS: GOLDDE 0x005194a0 */
-int __cdecl he_FindActionMetaName(char* ent, int owner, char* out)
+int he_FindActionMetaName(char* ent, int owner, char* out)
 {
 	int hour;
 	int i;

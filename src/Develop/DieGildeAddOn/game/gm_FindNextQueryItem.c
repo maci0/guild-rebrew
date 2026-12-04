@@ -6,7 +6,7 @@ extern unsigned char gm_QueryActive, g_773d98, g_773d99, g_773d9a;
 extern unsigned short* gm_QueryCursor;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 /* ADDRESS: GOLDTL 0x00502a20 */
-int* __cdecl gm_FindNextQueryItem(void)
+int* gm_FindNextQueryItem(void)
 {
 	char* p;
 	char* q;

@@ -12,13 +12,13 @@ typedef struct
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_OpenWindowCount;
 
-void __cdecl d2_DestroyElement(int id);
-void __cdecl m_FreeTracked(int p);
-void __cdecl d2_ReleaseSurface(int surf);
+void d2_DestroyElement(int id);
+void m_FreeTracked(int p);
+void d2_ReleaseSurface(int surf);
 
 /* ADDRESS: GOLDTL 0x0046f390 */
 /* ADDRESS: GOLDDE 0x00462920 */
-int __cdecl d2_DestroyWindow(int win)
+int d2_DestroyWindow(int win)
 {
 	fcn_0046f390_Win* w;
 

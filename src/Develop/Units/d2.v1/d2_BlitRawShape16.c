@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
+void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 {
 	int clipLeft;
 	int clipTop;

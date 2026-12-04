@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0043ce10 */
-void __cdecl d3_ResetObjectAnimationContext(unsigned char *a, int b)
+void d3_ResetObjectAnimationContext(unsigned char *a, int b)
 {
 	unsigned char *p;
 	int i;

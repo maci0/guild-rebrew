@@ -1,10 +1,10 @@
 #include "client_sprites.h"
 
 
-void __cdecl d2_ReleaseOverlaySprite(int);
+void d2_ReleaseOverlaySprite(int);
 
 /* ADDRESS: GOLDDE 0x00466300 */
-void __cdecl d2_FreeAllSprites(void)
+void d2_FreeAllSprites(void)
 {
 	int a;
 	int v;

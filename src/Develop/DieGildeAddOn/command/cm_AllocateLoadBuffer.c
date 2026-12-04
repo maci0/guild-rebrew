@@ -3,10 +3,10 @@ char str_cm_LoadBuf[] = "cm_LoadBuf";
 extern unsigned int cm_LoadBufSize;
 
 
-int __cdecl m_alloc(int, char*);
+int m_alloc(int, char*);
 
 /* ADDRESS: GOLDDE 0x004b4e10 */
-int __cdecl cm_AllocateLoadBuffer(void* packet, char* reply)
+int cm_AllocateLoadBuffer(void* packet, char* reply)
 {
 	int n;
 

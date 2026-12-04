@@ -18,13 +18,13 @@ typedef struct {
 } Ent80;
 
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl atoi(char*);
-WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
-float __cdecl eval_ObjektPreis2Credits(int, int);
+int atoi(char*);
+WEAPON_SPEC* gm_LookupWeaponSpec(int);
+float eval_ObjektPreis2Credits(int, int);
 
 /* ADDRESS: GOLDTL 0x004b1320 */
 /* ADDRESS: GOLDDE 0x0049f640 */
-int __cdecl hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
+int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 {
 	float f;
 	float factor;

@@ -2,7 +2,7 @@
 #include <string.h>
 extern int d2_RenderSurfaceWidth;
 
-void __cdecl d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
+void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
 	int rowStep;

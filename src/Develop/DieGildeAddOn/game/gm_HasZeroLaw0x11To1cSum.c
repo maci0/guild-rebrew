@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004a31f0 */
-int __cdecl gm_HasZeroLaw0x11To1cSum(void)
+int gm_HasZeroLaw0x11To1cSum(void)
 {
 	char buf[0x30];
 

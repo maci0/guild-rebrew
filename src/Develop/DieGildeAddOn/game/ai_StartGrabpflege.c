@@ -19,15 +19,15 @@ extern pos14_7f4c00 gm_GameTime;
 
 struct unit;
 
-struct unit* __cdecl he_StartHandlungSearch(int n, ...);
-int __cdecl gm_RandomMod(unsigned short n);
-unsigned char* __cdecl gv_FindLowestCostSlot(char* e, unsigned char lim);
-int __cdecl gm_GetEntitySlotIndex(char* a, void* e);
-void __cdecl cm_SendCopyEntityData(int a1);
+struct unit* he_StartHandlungSearch(int n, ...);
+int gm_RandomMod(unsigned short n);
+unsigned char* gv_FindLowestCostSlot(char* e, unsigned char lim);
+int gm_GetEntitySlotIndex(char* a, void* e);
+void cm_SendCopyEntityData(int a1);
 
 /* ADDRESS: GOLDTL 0x004831f0 */
 /* ADDRESS: GOLDDE 0x004721a0 */
-void __cdecl ai_StartGrabpflege(char* obj)
+void ai_StartGrabpflege(char* obj)
 {
 	ENTITY_RECORD* p;
 	char* e;

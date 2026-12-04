@@ -9,10 +9,10 @@ extern char str_zigeunermeister[];
 extern char str_s_HEAD_i_ICON_bmp[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl _strcmpi(const char* a, const char* b);
+int _strcmpi(const char* a, const char* b);
 
 /* ADDRESS: GOLDDE 0x004e9940 */
-int __cdecl gm_FindHeadIconIndex(char* name)
+int gm_FindHeadIconIndex(char* name)
 {
 	char base[128];
 	char full[128];

@@ -12,11 +12,11 @@ extern unsigned char msx_AudioExtraSettings[4];
 extern float d3snd_VoiceVolumeScale;
 extern float msx_MusicFrequency;
 
-void __cdecl SetMasterVolume(int);
-void __cdecl msx_SetAmbientVolume(int);
+void SetMasterVolume(int);
+void msx_SetAmbientVolume(int);
 
 /* ADDRESS: GOLDDE 0x005c3af0 */
-void __cdecl msx_ApplyAudioSettings(void)
+void msx_ApplyAudioSettings(void)
 {
 	float s;
 

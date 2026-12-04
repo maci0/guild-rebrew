@@ -3,16 +3,16 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl atoi(char*);
-int __cdecl gm_IsSlotActivePerson(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int atoi(char*);
+int gm_IsSlotActivePerson(int);
+void cm_RequestCopyEntityData(int, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b04a0 */
 /* ADDRESS: GOLDTL 0x004b05e0 */
 /* ADDRESS: GOLDDE 0x0049e900 */
-int __cdecl hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
+int hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
 {
 	ENTITY_SLOT* e;
 	int n;

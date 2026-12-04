@@ -34,7 +34,7 @@ extern int d3_BasisUpY;
 extern int d3_BasisUpZ;
 extern float d3_ZeroVec4[4];
 
-void __cdecl d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
+void d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
 /* The 24-byte fill is the hand-written alignment prelude (lea ecx,[edi+edi*2]
  * / and 3 / sub ebx,ecx / jle / rep stosb / rep stosd / rep stosb). A plain
@@ -47,7 +47,7 @@ union word4 {
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0040eca0 */
-void __cdecl CreateEmitter(union word4 u, int* emitterKind, int* count, int* scale, int* parentNode, unsigned char* tagLow, unsigned char* tagFlag)
+void CreateEmitter(union word4 u, int* emitterKind, int* count, int* scale, int* parentNode, unsigned char* tagLow, unsigned char* tagFlag)
 {
 	int len;
 

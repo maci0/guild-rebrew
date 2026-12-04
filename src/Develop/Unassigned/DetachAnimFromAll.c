@@ -12,7 +12,7 @@ struct query_40f400 {
 };
 
 
-void __cdecl d3_VisitSceneObjects(char*, int, int, int (__cdecl*)(), struct query_40f400*);
+void d3_VisitSceneObjects(char*, int, int, int (*)(), struct query_40f400*);
 
 
 /* Script command: runs the name query callback over every object of the
@@ -20,7 +20,7 @@ void __cdecl d3_VisitSceneObjects(char*, int, int, int (__cdecl*)(), struct quer
 /* ADDRESS: GOLD 0x0040e4f0 */
 /* ADDRESS: GOLDTL 0x0040f400 */
 /* ADDRESS: GOLDDE 0x0040e200 */
-int __cdecl DetachAnimFromAll(char** args)
+int DetachAnimFromAll(char** args)
 {
 	struct query_40f400 q;
 

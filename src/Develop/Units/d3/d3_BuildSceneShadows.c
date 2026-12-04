@@ -22,11 +22,11 @@ extern char* d3_VisibleObjectListHead;
 extern char* d3_CulledObjectListHead;
 extern float d3_ProjectionMatrix[16];
 
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
-void __cdecl d3_ProjectNodeShadows(char*);
+void d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_ProjectNodeShadows(char*);
 
 /* ADDRESS: GOLDDE 0x0044c610 */
-void __cdecl d3_BuildSceneShadows(void)
+void d3_BuildSceneShadows(void)
 {
 	char* p;
 

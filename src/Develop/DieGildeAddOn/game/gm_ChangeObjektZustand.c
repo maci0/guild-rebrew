@@ -3,14 +3,14 @@
 
 extern char str_gm_ChangeObjektZustand_Could_not_find_Object[];
 
-unsigned char* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
-int __cdecl sprintf(char* buf, const char* fmt, ...);
+unsigned char* gm_QueryEntities(int list, int a, int b, int c, int d);
+int sprintf(char* buf, const char* fmt, ...);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldValue(int a, int b, int c, char* v);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldValue(int a, int b, int c, char* v);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004fabc0 */
-void __cdecl gm_ChangeObjektZustand(int id, int delta)
+void gm_ChangeObjektZustand(int id, int delta)
 {
 	char buf[0x80];
 	char v;

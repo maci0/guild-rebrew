@@ -3,7 +3,7 @@
 #include <stdio.h>
 extern char str_rb[3];
 
-long __cdecl sbs_GetFileSize(char* path)
+long sbs_GetFileSize(char* path)
 {
 	FILE* f;
 	long r;

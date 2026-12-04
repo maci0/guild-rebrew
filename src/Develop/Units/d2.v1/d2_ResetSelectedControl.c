@@ -3,7 +3,7 @@ extern void* tp_d2_SelectedControl;
 extern int io_MouseBottomBound, io_MouseTopBound, d2_SavedMouseBottomBound, d2_SavedMouseTopBound;
 
 /* ADDRESS: GOLD 0x00477520 */
-void __cdecl d2_ResetSelectedControl(void)
+void d2_ResetSelectedControl(void)
 {
     int idx;
     char *base;

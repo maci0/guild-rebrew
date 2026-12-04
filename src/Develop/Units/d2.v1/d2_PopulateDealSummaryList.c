@@ -19,13 +19,13 @@ typedef struct {
 extern D2_DEAL_SUMMARY_BTN d2_DealSummaryButtons[256];
 
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl gm_BuildDealSummary(int, char*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+void d2_SetForm(int, int);
+int gm_BuildDealSummary(int, char*);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_PopulateDealSummaryList(int win, int sub, int idx, int unused)
+void d2_PopulateDealSummaryList(int win, int sub, int idx, int unused)
 {
 	char buf[0x220];
 	int k;

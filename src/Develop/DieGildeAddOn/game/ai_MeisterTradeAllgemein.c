@@ -120,24 +120,24 @@ extern int ai_DispatchedTradeCount;
 extern float flt_1_0;
 extern float flt_1_25;
 
-double __cdecl gm_RandomFloat01(void);
-int __cdecl ai_GetMaxActiveTradeActions(void);
-int __cdecl he_CountActiveTradeActions(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-int __cdecl cm_RequestClearLagerslot(int, int);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl gm_AddTime(void*, int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_FindCityItemHolder(int);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_CollectBuildingStock(char*, void*, int);
-int __cdecl gm_AccumulateTyped2(void*);
-int __cdecl gm_CalcEntityInventoryStats(char*, Stats*);
-int __cdecl gm_GetStorageSlotCapacity(void*, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+double gm_RandomFloat01(void);
+int ai_GetMaxActiveTradeActions(void);
+int he_CountActiveTradeActions(void);
+int cm_SendSellObjekt(int, int, int, int, int, int);
+int cm_RequestClearLagerslot(int, int);
+int cm_SendCopyEntityData(void*);
+int gm_AddTime(void*, int, int, int);
+char* gm_QueryEntities(int, int, int, ...);
+char* gm_NextEntityQueryMatch(void);
+int gm_FindCityItemHolder(int);
+float eval_ObjektPreis2Credits(int, int);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_CollectBuildingStock(char*, void*, int);
+int gm_AccumulateTyped2(void*);
+int gm_CalcEntityInventoryStats(char*, Stats*);
+int gm_GetStorageSlotCapacity(void*, int);
+char* he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47a0f0: addresses read from its body (D18) */
 #define ADDR_100B0FC 0xfb2c3c
@@ -183,7 +183,7 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0048b220 */
 /* ADDRESS: GOLDDE 0x0047a0f0 */
-int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
+int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 {
 	int j;
 	int i;

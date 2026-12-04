@@ -17,9 +17,9 @@ typedef struct Ctx {
 extern char d3_QuadViewEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
 
-char* __cdecl d3_PickObject(int cam, float a, float b, int flags)
+char* d3_PickObject(int cam, float a, float b, int flags)
 {
 	float best;
 	Ctx ctx;

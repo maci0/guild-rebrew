@@ -2,9 +2,9 @@
 
 #include <string.h>
 
-int __cdecl cm_EnqueueClientPacket(char*);
+int cm_EnqueueClientPacket(char*);
 
-int __cdecl cm_SendUpdateCharacterSubRecord(char* e)
+int cm_SendUpdateCharacterSubRecord(char* e)
 {
 	char tmp[2][2];
 	char buf[0x9c];

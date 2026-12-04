@@ -3,10 +3,10 @@
 
 #include <string.h>
 
-void __cdecl gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
+void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 
 /* ADDRESS: GOLDDE 0x004f8a50 */
-void __cdecl gm_SortEntitiesByName(int n, int* arr, int flag)
+void gm_SortEntitiesByName(int n, int* arr, int flag)
 {
 	char b[0x80];
 	char a[0x80];

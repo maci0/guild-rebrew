@@ -35,22 +35,22 @@ extern char d3_SceneObjectHeadSentinel;
 extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
 
-void __cdecl d3_VisitSceneObjects(D3_SCENE_CTX* s, D3_SCENE_OBJ* o, int mask, void* fn, void* ctx);
-void __cdecl d3_TransferObjectSceneCallback(void);
-void __cdecl d3_InitSceneLevel(D3_SCENE_CTX* s);
+void d3_VisitSceneObjects(D3_SCENE_CTX* s, D3_SCENE_OBJ* o, int mask, void* fn, void* ctx);
+void d3_TransferObjectSceneCallback(void);
+void d3_InitSceneLevel(D3_SCENE_CTX* s);
 
 #if defined(REBREW_GOLD)
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
-unsigned char __cdecl d3_RefreshObjectEffects(int, int*);
-char __cdecl d3_InitializeSceneLevel(char*);
-void __cdecl d3_InflateObject(char*);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+unsigned char d3_RefreshObjectEffects(int, int*);
+char d3_InitializeSceneLevel(char*);
+void d3_InflateObject(char*);
 #define d3_ObjectListHead (*(int*)0xfc52f0)
 #define d3_SceneRootSentinelTail (*(int*) &d3_SceneRootSentinelTail)
 #define d3_SceneRenderListHead (*(int*)0xfb98f4)
 #define g_1040958 (*(int*)0xfb9598)
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define d3_SceneObjectHeadSentinel (*(char*)0xfc5100)
-#define d3_VisitSceneObjects(s, o, mask, fn, ctx) d3_VisitSceneObjectsUntilStopped((char*)(s), (char*)(o), (mask), (char (__cdecl*)(char*, void*))(fn), (ctx))
+#define d3_VisitSceneObjects(s, o, mask, fn, ctx) d3_VisitSceneObjectsUntilStopped((char*)(s), (char*)(o), (mask), (char (*)(char*, void*))(fn), (ctx))
 #define d3_TransferObjectSceneCallback d3_RefreshObjectEffects
 #define d3_InitSceneLevel(ctx) d3_InitializeSceneLevel((char*)(ctx))
 #endif
@@ -58,7 +58,7 @@ void __cdecl d3_InflateObject(char*);
 /* ADDRESS: GOLD 0x00447fd0 */
 /* ADDRESS: GOLDTL 0x00443900 */
 /* ADDRESS: GOLDDE 0x0043bd50 */
-char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
+char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 {
 	D3_SCENE_OBJ* p;
 	D3_SCENE_MOVE_CTX ctx;

@@ -24,7 +24,7 @@ typedef struct Bank {
 // SIZE 0x35
 
 /* ADDRESS: GOLDTL 0x004799a0 */
-void __cdecl d2_InsertShapeIntoBank(Shape* shape, Bank* bank, int idx)
+void d2_InsertShapeIntoBank(Shape* shape, Bank* bank, int idx)
 {
 	unsigned int* p;
 

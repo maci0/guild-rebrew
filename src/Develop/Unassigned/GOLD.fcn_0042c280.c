@@ -2,7 +2,7 @@
 extern int* msx_WaveDrivers[16];
 /* ADDRESS: GOLD 0x0042c280 */
 
-int __cdecl msx_FindSampleIndex(int key)
+int msx_FindSampleIndex(int key)
 {
 	int i;
 	int j;

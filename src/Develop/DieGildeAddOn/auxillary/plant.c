@@ -1,5 +1,5 @@
 #include "../../Units/Error/error.h"
-int __cdecl plt_FindCoveringPlant(char* base, int x, int y);
+int plt_FindCoveringPlant(char* base, int x, int y);
 #include "plant.h"
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
  * plt_FindPlantInfo.  A struct object 8-aligns this TU's .data, which the
@@ -34,7 +34,7 @@ extern int g_dynamic_count;
 
 /* ADDRESS: GOLDDE 0x004aaa00 */
 /* ADDRESS: SERVERDE 0x100139a0 */
-char* __cdecl plt_FindPlantInfo(int key)
+char* plt_FindPlantInfo(int key)
 {
 	unsigned int idx;
 
@@ -49,7 +49,7 @@ char* __cdecl plt_FindPlantInfo(int key)
 
 /* ADDRESS: GOLDDE 0x004aaa50 */
 /* ADDRESS: SERVERDE 0x100139f0 */
-char* __cdecl plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
+char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 {
 	int i;
 	char* record_cursor;
@@ -73,7 +73,7 @@ char* __cdecl plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 /* ADDRESS: GOLDTL 0x004bcc20 */
 /* ADDRESS: GOLD 0x004bc640 */
 /* ADDRESS: GOLDDE 0x004aaaa0 */
-char* __cdecl plt_FindRecordByOwner(char* base, int owner)
+char* plt_FindRecordByOwner(char* base, int owner)
 {
 	char* p;
 	int i;
@@ -89,7 +89,7 @@ char* __cdecl plt_FindRecordByOwner(char* base, int owner)
 /* ADDRESS: GOLDTL 0x004bcc50 */
 /* ADDRESS: GOLD 0x004bc670 */
 /* ADDRESS: GOLDDE 0x004aaad0 */
-char* __cdecl plt_FindRecordById(char* base, int id)
+char* plt_FindRecordById(char* base, int id)
 {
 	char* p;
 	int i;
@@ -104,7 +104,7 @@ char* __cdecl plt_FindRecordById(char* base, int id)
 
 /* ADDRESS: GOLDDE 0x004aab00 */
 /* ADDRESS: SERVERDE 0x10013a40 */
-int __cdecl plt_FindCoveringPlant(char* base, int x, int y)
+int plt_FindCoveringPlant(char* base, int x, int y)
 {
 	int i;
 	char* rec;
@@ -141,7 +141,7 @@ int __cdecl plt_FindCoveringPlant(char* base, int x, int y)
 
 /* ADDRESS: GOLDDE 0x004aab70 */
 /* ADDRESS: SERVERDE 0x10013ab0 */
-int __cdecl plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, int zone_type)
+int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, int zone_type)
 {
 	int i;
 	int j;
@@ -176,7 +176,7 @@ int __cdecl plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned i
  * Returns the record pointer on success. */
 
 /* ADDRESS: SERVERDE 0x10013b60 */
-int __cdecl plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_type, int extra)
+int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_type, int extra)
 {
 	char* map;
 	char* rec;
@@ -268,14 +268,14 @@ typedef struct BK_VERTEX {
 	char pad[0x44];
 } BK_VERTEX;
 
-typedef BK_VERTEX* (__cdecl* BK_GET_VERTICES)(char* name, char* obj, float* matrix);
+typedef BK_VERTEX* (* BK_GET_VERTICES)(char* name, char* obj, float* matrix);
 
 /* Adds the box of a building-site object (name "bk_..." or "!bk_...") to the cache once. */
-char __cdecl rd_AddBKBox(char* name)
+char rd_AddBKBox(char* name)
 {
-	extern int __cdecl strnicmp(const char* a, const char* b, unsigned int n);
-	extern int __cdecl strcmpi(const char* a, const char* b);
-	extern void* __cdecl realloc(void* p, unsigned int size);
+	extern int strnicmp(const char* a, const char* b, unsigned int n);
+	extern int strcmpi(const char* a, const char* b);
+	extern void* realloc(void* p, unsigned int size);
 	extern int g_aux_entity_count;
 	extern int g_aux_entity_buffer;
 	float m[16];
@@ -339,10 +339,10 @@ char __cdecl rd_AddBKBox(char* name)
 }
 
 /* Returns the cached box of a building site, or 0 (TL 0x4bdf40). */
-BK_BOX* __cdecl plt_LookupBauplatzBox(char* name)
+BK_BOX* plt_LookupBauplatzBox(char* name)
 {
-	extern int __cdecl strcmpi(const char* a, const char* b);
-	extern int __cdecl sprintf(char* buf, const char* fmt, ...);
+	extern int strcmpi(const char* a, const char* b);
+	extern int sprintf(char* buf, const char* fmt, ...);
 	extern int g_aux_entity_count;
 	extern int g_aux_entity_buffer;
 	char buf[0x40];

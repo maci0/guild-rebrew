@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-int __cdecl msx_GetSampleVolume(int key, int* out)
+int msx_GetSampleVolume(int key, int* out)
 {
 	int r = 0;
 

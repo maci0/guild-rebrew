@@ -15,7 +15,7 @@
 /* ADDRESS: GOLD 0x0053f100 */
 /* ADDRESS: GOLDTL 0x00546ed0 */
 /* ADDRESS: GOLDDE 0x0052d4c0 */
-void __cdecl he_TickEventDeals(void)
+void he_TickEventDeals(void)
 {
 	int p;
 	for (p = DEALS_FIRST; p < DEALS_END; p += 0xa4) {

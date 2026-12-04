@@ -5,11 +5,11 @@ extern char main_IniLanguage[];
 extern char str_sprache_fmt_s_fmt_s[];
 extern char str_sprache_fmt_s[];
 
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl sb_LoadSampleBank(char*, int);
+int sprintf(char*, char*, ...);
+int sb_LoadSampleBank(char*, int);
 
 /* ADDRESS: GOLDDE 0x004b0bb0 */
-int __cdecl sb_LoadLocalizedSampleBank(char* name, int flags)
+int sb_LoadLocalizedSampleBank(char* name, int flags)
 {
 	char buf[0x104];
 	int r;

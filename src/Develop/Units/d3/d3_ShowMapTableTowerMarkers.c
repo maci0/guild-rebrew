@@ -20,13 +20,13 @@ extern float flt_inv_750;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-char* __cdecl d3_CreateSceneModelObject(int, float*, char*, char*);
-void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
+char* d3_FindSceneObject(int, int, int, char*);
+char* d3_CreateSceneModelObject(int, float*, char*, char*);
+void d3_ApplyObjectAnimation(char*, char*, int);
+int main_RunFrameLoop(void*, int);
 
 
-void __cdecl d3_ShowMapTableTowerMarkers(void)
+void d3_ShowMapTableTowerMarkers(void)
 {
 	float dx;
 	float dz;

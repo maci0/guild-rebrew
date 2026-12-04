@@ -20,7 +20,7 @@ extern int g_field_worker_count_wt3[4];
 
 /* ADDRESS: GOLDDE 0x004dd6c0 */
 /* ADDRESS: SERVERDE 0x1000f350 */
-int __cdecl gv_CheckSlotActive(void* slot, int type)
+int gv_CheckSlotActive(void* slot, int type)
 {
 	if (type == 0) {
 		if (*(int*) ((char*) slot + 8) != 0 && *(unsigned char*) ((char*) slot + 0x18) != 0)
@@ -48,7 +48,7 @@ int __cdecl gv_CheckSlotActive(void* slot, int type)
 
 /* ADDRESS: GOLDDE 0x004dd740 */
 /* ADDRESS: SERVERDE 0x1000f3d0 */
-void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job)
+void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job)
 {
 	if (*(int*) ((char*) worker + 4) < 1 || *(int*) ((char*) worker + 4) > 3)
 		return 0;
@@ -101,7 +101,7 @@ void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job)
  * function calls them, so /OPT:REF discards them; their absolute fixups still
  * count toward LINK's .reloc reservation. */
 
-int __cdecl gv_GetSlotEntryIndex(char* worker, int* entry)
+int gv_GetSlotEntryIndex(char* worker, int* entry)
 {
 	if (entry[0] == 0) {
 		return ((char*) entry - *(char**) (worker + 8)) / 0x14;
@@ -127,7 +127,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004f1790 */
 /* ADDRESS: GOLDDE 0x004dd880 */
-int __cdecl gm_GetEntitySlotIndex(char* owner, SLOT_ENTRY* entry)
+int gm_GetEntitySlotIndex(char* owner, SLOT_ENTRY* entry)
 {
 	if (entry->kind == 0) {
 		return entry - *(SLOT_ENTRY**) (owner + 8);
@@ -145,7 +145,7 @@ int __cdecl gm_GetEntitySlotIndex(char* owner, SLOT_ENTRY* entry)
 }
 #endif
 
-int __cdecl gv_eval_SameField(char* building, char* entry)
+int gv_eval_SameField(char* building, char* entry)
 {
 	unsigned short field;
 
@@ -156,7 +156,7 @@ int __cdecl gv_eval_SameField(char* building, char* entry)
 	return 0;
 }
 
-int __cdecl gv_eval_SameOwner(int* wanted, int* entry)
+int gv_eval_SameOwner(int* wanted, int* entry)
 {
 	return entry[1] == wanted[1];
 }
@@ -187,19 +187,19 @@ int __cdecl gv_eval_SameOwner(int* wanted, int* entry)
 
 
 /* ADDRESS: SERVERDE 0x1000f510 */
-int __cdecl gv_eval_SlotFrei(void* unused, int* p)
+int gv_eval_SlotFrei(void* unused, int* p)
 {
 	(void) unused;
 	return *(int*) ((char*) p + 4) == -1;
 }
 
-int __cdecl gv_eval_SlotBelegt(void* unused, int* p)
+int gv_eval_SlotBelegt(void* unused, int* p)
 {
 	(void) unused;
 	return p[1] != -1;
 }
 
-int __cdecl gv_eval_HasWorker(void* unused, int* slot)
+int gv_eval_HasWorker(void* unused, int* slot)
 {
 	int i;
 	int n;
@@ -216,7 +216,7 @@ int __cdecl gv_eval_HasWorker(void* unused, int* slot)
 	return 0;
 }
 
-int __cdecl gv_eval_HasWorkerId(int* wanted, int* slot)
+int gv_eval_HasWorkerId(int* wanted, int* slot)
 {
 	int n;
 	int i;
@@ -235,10 +235,10 @@ int __cdecl gv_eval_HasWorkerId(int* wanted, int* slot)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #if defined(REBREW_SERVER)
-extern int __cdecl cm_GetBuildingStatCount(unsigned char* entity);
+extern int cm_GetBuildingStatCount(unsigned char* entity);
 #define gv_BuildingStatCount(e) cm_GetBuildingStatCount((unsigned char*) (e))
 #else
-extern int __cdecl cm_GetBuildingSlotCount(unsigned char* entity);
+extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #define gv_BuildingStatCount(e) cm_GetBuildingSlotCount((unsigned char*) (e))
 #endif
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
@@ -262,7 +262,7 @@ extern char gv_SlotWorkerCountTable[];
  * returns non-zero, or NULL. */
 /* ADDRESS: GOLDDE 0x004dd990 */
 /* ADDRESS: SERVERDE 0x1000f520 */
-void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type)
+void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type)
 {
 	unsigned char* entry;
 	unsigned char* limit;
@@ -321,17 +321,17 @@ void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor
 		if (!filter) {
 			return cursor;
 		}
-		if (((int (__cdecl*) (void*, void*)) filter)(filter_arg, cursor)) {
+		if (((int (*) (void*, void*)) filter)(filter_arg, cursor)) {
 			return cursor;
 		}
 		cursor = (char*) cursor + 0x14;
 	}
 	return 0;
 }
-void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
+void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
 /* Client-only: the first slot of the building holding worker `entity`
  * (discarded, like the helpers above). */
-void* __cdecl gv_FindWorkerSlot(void* building, int* entity)
+void* gv_FindWorkerSlot(void* building, int* entity)
 {
 	if (entity == 0 || *entity == -1) {
 		return 0;
@@ -342,10 +342,10 @@ void* __cdecl gv_FindWorkerSlot(void* building, int* entity)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-int __cdecl gm_RandomMod(int range);
-void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
+int gm_RandomMod(int range);
+void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
                                     void* filter, int type);
-int __cdecl gv_eval_SlotFrei(void* unused, int* p);
+int gv_eval_SlotFrei(void* unused, int* p);
 
 /* Spawns up to *count* graveyard workers for the entity.  Validates the
  * entity type (0x1d) and maturity level (1..3), then fills each spawned
@@ -362,7 +362,7 @@ int __cdecl gv_eval_SlotFrei(void* unused, int* p);
  * hoisted base) all emit identical bytes. */
 
 /* ADDRESS: SERVERDE 0x1000f660 */
-int __cdecl gv_SpawnEntities(void* entity, int count)
+int gv_SpawnEntities(void* entity, int count)
 {
 	unsigned char type;
 	unsigned char* taddr;
@@ -415,7 +415,7 @@ int __cdecl gv_SpawnEntities(void* entity, int count)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern void* __cdecl memset(void* dest, int c, unsigned int count);
+extern void* memset(void* dest, int c, unsigned int count);
 
 /* Allocates a graveyard field slot: verifies the field type, allocates
  * the slot plus its worker table and slot-entry table, initializes the
@@ -423,7 +423,7 @@ extern void* __cdecl memset(void* dest, int c, unsigned int count);
 
 /* ADDRESS: GOLDDE 0x004ddde0 */
 /* ADDRESS: SERVERDE 0x1000f7e0 */
-int __cdecl gv_AllocGraveyardField(unsigned char* field)
+int gv_AllocGraveyardField(unsigned char* field)
 {
 	unsigned char* entry;
 	void* slot;
@@ -566,8 +566,8 @@ cleanup:
 }
 
 
-int __cdecl gv_AllocGraveyardField(unsigned char* field);
-void __cdecl gv_Free3Fields(int* slot);
+int gv_AllocGraveyardField(unsigned char* field);
+void gv_Free3Fields(int* slot);
 
 /* Upgrades a graveyard field to the next maturity level: allocates a new
  * field slot via gv_AllocGraveyardField, copies the worker data across, then
@@ -587,7 +587,7 @@ void __cdecl gv_Free3Fields(int* slot);
  *     preheader's two initializations.
  */
 #if defined(REBREW_SERVER)
-int __cdecl gv_UpgradeField(unsigned char* field)
+int gv_UpgradeField(unsigned char* field)
 {
 	unsigned char* entry;
 	void* old_alloc;
@@ -743,7 +743,7 @@ fail:
 }
 #endif
 #if !defined(REBREW_SERVER)
-void __cdecl gv_FreeFieldAllocs(int* slot);
+void gv_FreeFieldAllocs(int* slot);
 
 /* Client (GOLDTL/GOLD) twin: same shape as the server build, but the old field
  * allocation is released by gv_FreeFieldAllocs (0x4f2290, frees +0x1c/+0x20),
@@ -752,7 +752,7 @@ void __cdecl gv_FreeFieldAllocs(int* slot);
 /* ADDRESS: GOLDTL 0x004f2060 */
 /* ADDRESS: GOLD 0x004eff50 */
 /* ADDRESS: GOLDDE 0x004de120 */
-int __cdecl gv_UpgradeField(unsigned char* field)
+int gv_UpgradeField(unsigned char* field)
 {
 	unsigned char* entry;
 	void* old_alloc;
@@ -881,7 +881,7 @@ fail:
  * +0x1c and +0x20 (if set), then the slot itself. */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x1000fd50 */
-void __cdecl gv_Free3Fields(int* slot)
+void gv_Free3Fields(int* slot)
 {
 	if (slot == 0)
 		return;
@@ -900,7 +900,7 @@ void __cdecl gv_Free3Fields(int* slot)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
-extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
+extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 
 #pragma intrinsic(strcpy)
 
@@ -914,7 +914,7 @@ struct slot_tail {
 #pragma pack(pop)
 
 /* ADDRESS: SERVERDE 0x1000fda0 */
-int __cdecl AssignProductionSlot(void* req)
+int AssignProductionSlot(void* req)
 {
 	void* building;
 	void* owner;
@@ -990,13 +990,13 @@ int __cdecl AssignProductionSlot(void* req)
 #include "rebrew_globals.h"
 #include "entity.h"
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern int __cdecl gv_eval_SlotFrei(void* unused, int* p);
-extern void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, int d, int e);
-extern int __cdecl gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
-extern int __cdecl gm_AddObjekt(int a, int b, int c);
+extern int gv_eval_SlotFrei(void* unused, int* p);
+extern void* FindSlotEntryFiltered(void* a, void* b, int c, int d, int e);
+extern int gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
+extern int gm_AddObjekt(int a, int b, int c);
 
 /* ADDRESS: SERVERDE 0x1000ff90 */
-int __cdecl gv_HireProductionWorker(void* req)
+int gv_HireProductionWorker(void* req)
 {
 	void* entity1;
 	void* entity2;
@@ -1060,9 +1060,9 @@ int __cdecl gv_HireProductionWorker(void* req)
 #include "rebrew_globals.h"
 #include "entity.h"
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-extern int __cdecl gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
-extern int __cdecl gm_AddObjekt(int a, int b, int c);
+extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
+extern int gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
+extern int gm_AddObjekt(int a, int b, int c);
 
 /* Extends a production slot's remaining time: resolves the building's
  * entity, verifies the grave slot, then adds the building's production
@@ -1074,15 +1074,15 @@ extern int __cdecl gm_AddObjekt(int a, int b, int c);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
 extern unsigned char* lpGebaeudePROT;
-extern int __cdecl gm_SubObjectNoKill(int a, int b, int c);
-extern int __cdecl _ftol(void);
+extern int gm_SubObjectNoKill(int a, int b, int c);
+extern int _ftol(void);
 #define gv_ExtendValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ExtendType(field_id) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(field_id)].category)
 #endif
 /* ADDRESS: SERVERDE 0x10010190 */
 /* ADDRESS: GOLDTL 0x004f2880 */
 /* ADDRESS: GOLDDE 0x004de940 */
-unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
+unsigned int gv_ExtendProductionTime(uint32_t* building)
 {
 	void* entity;
 	void* workers;
@@ -1153,10 +1153,10 @@ unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
+void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10010320 */
-int __cdecl gv_SetGraveHolder(void* a)
+int gv_SetGraveHolder(void* a)
 {
 	void* rec;
 	void* rec2;
@@ -1206,7 +1206,7 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x004f2a80 */
 /* ADDRESS: GOLD 0x004f0970 */
 /* ADDRESS: GOLDDE 0x004deb40 */
-int __cdecl gv_SetGraveHolder(void* a)
+int gv_SetGraveHolder(void* a)
 {
 	void* rec;
 	void* rec2;
@@ -1259,7 +1259,7 @@ int __cdecl gv_SetGraveHolder(void* a)
  * the production slots of the worker array for the section's field type. */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10010440 */
-int __cdecl gv_ActivateSection(void* cmd)
+int gv_ActivateSection(void* cmd)
 {
 	void* entity;
 	void* workers;
@@ -1327,7 +1327,7 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x004f2c00 */
 /* ADDRESS: GOLD 0x004f0af0 */
 /* ADDRESS: GOLDDE 0x004decc0 */
-int __cdecl gv_ActivateSection(void* cmd)
+int gv_ActivateSection(void* cmd)
 {
 	void* entity;
 	void* workers;
@@ -1391,9 +1391,9 @@ int __cdecl gv_ActivateSection(void* cmd)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
+extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 /* ADDRESS: GOLDDE 0x004dee50 */
-int __cdecl gv_UpdateGraveCondition(void* building)
+int gv_UpdateGraveCondition(void* building)
 {
 	void* entity;
 	unsigned short grave_id;
@@ -1444,18 +1444,18 @@ int __cdecl gv_UpdateGraveCondition(void* building)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #if defined(REBREW_SERVER)
-extern int __cdecl gv_SpawnEntities(void* building, int count);
+extern int gv_SpawnEntities(void* building, int count);
 #define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) g_entity_table_end)
 #define gv_ValidateType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
 #define gv_ValidateDispatch(entity, cmd) gv_SpawnEntities((entity), *(int*) ((char*) (cmd) + 0x13))
 #elif defined(REBREW_GOLD)
-extern int __cdecl gm_AssignBuildingResidents(void* entity, int cmd_arg);
+extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
 #define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) g_entity_table_end)
 #define gv_ValidateType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
 #define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))
 #else
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int __cdecl gm_AssignBuildingResidents(void* entity, int cmd_arg);
+extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
 #define gv_ValidateValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ValidateType(field_id) (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(field_id)].category)
 #define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))
@@ -1463,7 +1463,7 @@ extern int __cdecl gm_AssignBuildingResidents(void* entity, int cmd_arg);
 
 /* ADDRESS: GOLDTL 0x004f2ee0 */
 /* ADDRESS: GOLDDE 0x004defa0 */
-int __cdecl gv_ValidateEntityAction(void* cmd)
+int gv_ValidateEntityAction(void* cmd)
 {
 	void* entity;
 	unsigned short grave_id;
@@ -1501,13 +1501,13 @@ int __cdecl gv_ValidateEntityAction(void* cmd)
 
 extern char* gm_CityEntity;
 extern int gm_NextEntityId;
-void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-int __cdecl gv_eval_SlotFrei(void* unused, int* p);
-void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
+void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
+int gv_eval_SlotFrei(void* unused, int* p);
+void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
                                     void* filter, int type);
 #if !defined(REBREW_SERVER)
-int __cdecl gm_SubObjectNoKill(int a, int b, int c);
-int __cdecl gm_AddObjekt(int a, int b, int c);
+int gm_SubObjectNoKill(int a, int b, int c);
+int gm_AddObjekt(int a, int b, int c);
 #endif
 
 /* Moves a graveyard worker's slot entry into the field it currently works in:
@@ -1521,7 +1521,7 @@ extern char gm_TownTable[];
 /* ADDRESS: SERVER 0x10011940 */
 /* ADDRESS: SERVERDE 0x10010710 */
 /* ADDRESS: GOLDDE 0x004df0a0 */
-int __cdecl gv_MoveSlotEntry(void* a)
+int gv_MoveSlotEntry(void* a)
 {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 	void* cmd;
@@ -1849,24 +1849,24 @@ fail7:
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-extern int __cdecl gm_RandomMod(int n);
-extern float __cdecl gm_RandomFloat01(void);
-extern void* __cdecl memset(void* dest, int c, unsigned int size);
-extern char* __cdecl strcpy(char* dest, const char* src);
+extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
+extern int gm_RandomMod(int n);
+extern float gm_RandomFloat01(void);
+extern void* memset(void* dest, int c, unsigned int size);
+extern char* strcpy(char* dest, const char* src);
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #define GV_ADDON_CLIENT 1
 struct Figure;
-char* __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-void __cdecl ch_AssignHeadIcon(struct Figure*);
+char* init_SpawnBuildingCharacter(int, int, int, int, int);
+void ch_AssignHeadIcon(struct Figure*);
 #else
 #define GV_ADDON_CLIENT 0
 #endif
 
 /* ADDRESS: GOLDDE 0x004df3d0 */
 /* ADDRESS: SERVERDE 0x100109b0 */
-uint __cdecl gv_ExAllocGraveyardWorker(void* req)
+uint gv_ExAllocGraveyardWorker(void* req)
 {
 	void* entry;
 	void* entity;
@@ -2113,9 +2113,9 @@ fail_ffff:
 
 /* Client-only: the graveyard's upgrade bonus, 0.0125 per point of its
  * upgrades (discarded). */
-float __cdecl gv_GetUpgradeBonus(char* graveyard)
+float gv_GetUpgradeBonus(char* graveyard)
 {
-	unsigned short* __cdecl gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
+	unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
 	int sum;
 
 	sum = 0;
@@ -2144,7 +2144,7 @@ float __cdecl gv_GetUpgradeBonus(char* graveyard)
 }
 /* Client-only: whether a graveyard (kind 0x1d) has room for another
  * gravedigger; *count gets the current number (discarded). */
-int __cdecl gv_HasGravediggerRoom(unsigned char* building, int* count)
+int gv_HasGravediggerRoom(unsigned char* building, int* count)
 {
 	unsigned char* kind;
 	unsigned char* e;

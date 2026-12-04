@@ -6,7 +6,7 @@ extern char* d3_AnimListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_animation.h"
 
-char* __cdecl d3_LoadAndRegisterBinaryAnim(const char* name, char* a, int b)
+char* d3_LoadAndRegisterBinaryAnim(const char* name, char* a, int b)
 {
 	char buf[0x100];
 	char* o;

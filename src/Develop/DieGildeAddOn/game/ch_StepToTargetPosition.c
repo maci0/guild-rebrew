@@ -3,13 +3,13 @@ extern float d3_ZeroVec4;
 extern float g_662d74;
 extern float g_662d78;
 
-void __cdecl d3_NormalizeVector(float* v);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
+void d3_NormalizeVector(float* v);
+int CompareVector3WithinTolerance(float* a, float* b, float eps);
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_SetNodePosition(char* p, float* v);
+void d3_SetNodePosition(char* p, float* v);
 
 /* ADDRESS: GOLDTL 0x00405760 */
-void __cdecl ch_StepToTargetPosition(unsigned char* e)
+void ch_StepToTargetPosition(unsigned char* e)
 {
 	float v[4];
 	float x;

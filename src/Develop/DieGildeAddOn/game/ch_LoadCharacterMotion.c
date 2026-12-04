@@ -8,7 +8,7 @@
 /* ADDRESS: GOLD 0x00403b00 */
 /* ADDRESS: GOLDTL 0x00404300 */
 /* ADDRESS: GOLDDE 0x00403830 */
-char* __cdecl ch_LoadCharacterMotion(char* obj, char* name, char slot)
+char* ch_LoadCharacterMotion(char* obj, char* name, char slot)
 {
 	int looped;
 	char* ani_obj;

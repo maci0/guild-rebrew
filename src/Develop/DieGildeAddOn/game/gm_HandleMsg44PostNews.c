@@ -1,11 +1,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
-int __cdecl gm_HandleMsg44PostNews(void* request)
+int gm_HandleMsg44PostNews(void* request)
 {
 	char buf[0x200];
 	ENTITY_SLOT* entity;

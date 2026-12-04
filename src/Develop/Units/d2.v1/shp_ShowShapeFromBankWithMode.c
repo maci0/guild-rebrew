@@ -1,5 +1,5 @@
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl d2_BlitShape(int a1, int a2, int a3, char* a4);
+int sprintf(char*, char*, ...);
+int d2_BlitShape(int a1, int a2, int a3, char* a4);
 
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 #if defined(REBREW_GOLD)
@@ -8,7 +8,7 @@ extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 #define WITH_MODE_CHECK_INDEX(index) (index)
 #endif
 /* ADDRESS: GOLDTL 0x00479e40 */
-int __cdecl shp_ShowShapeFromBankWithMode(void* a1, void* a2, int a3, char* record, int entryIndex)
+int shp_ShowShapeFromBankWithMode(void* a1, void* a2, int a3, char* record, int entryIndex)
 {
 	char buf[0x80];
 	char* entry;

@@ -24,16 +24,16 @@ typedef struct {
 } Mod;
 // SIZE 0xb8
 
-Mod* __cdecl he_StartHandlungSearch(int, int, int, ...);
-Mod* __cdecl he_fn_Handlung(void);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-int __cdecl he_HasNoActiveAction0x9b(Unit*);
+Mod* he_StartHandlungSearch(int, int, int, ...);
+Mod* he_fn_Handlung(void);
+int gm_HasActiveSpecialObject(void*, int);
+int he_HasNoActiveAction0x9b(Unit*);
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x00507f10 */
 /* ADDRESS: GOLDDE 0x004f3090 */
-float __cdecl gm_GetEntitySkill(char* entity, int skill_index)
+float gm_GetEntitySkill(char* entity, int skill_index)
 {
 	Unit* entity_view;
 	float skill_value;

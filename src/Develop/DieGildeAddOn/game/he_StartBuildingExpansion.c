@@ -5,9 +5,9 @@ typedef struct {
 } Rec14;
 // SIZE 0xe
 
-void __cdecl gm_AddTime(char*, int, int, int);
+void gm_AddTime(char*, int, int, int);
 
-void __cdecl he_StartBuildingExpansion(char* e)
+void he_StartBuildingExpansion(char* e)
 {
 	*(Rec14*) (e + 0x52) = *(Rec14*) (e + 0x44);
 	gm_AddTime(e + 0x52, 2, 0, 0);

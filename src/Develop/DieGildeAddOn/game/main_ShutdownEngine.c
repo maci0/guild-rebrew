@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-void __cdecl main_SetScreensaverActive(int v);
+void main_SetScreensaverActive(int v);
 
 /* ADDRESS: GOLDTL 0x00538220 */
 /* ADDRESS: GOLDDE 0x0051faf0 */
-void __cdecl main_ShutdownEngine(void)
+void main_ShutdownEngine(void)
 {
 	main_ShutdownGameModules();
 	main_ShutdownSubsystems();

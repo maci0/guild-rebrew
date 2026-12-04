@@ -37,16 +37,16 @@ typedef struct {
 	D2_TEX *tex;
 } D2_SPRITE_CELL;
 
-void __cdecl d2_SetQuadVertexColor(D2_QUAD *q, unsigned char r, unsigned char g,
+void d2_SetQuadVertexColor(D2_QUAD *q, unsigned char r, unsigned char g,
                           unsigned char b);
-int __cdecl d2_QueueScaledQuad(int x, int y, char *sprite, float scale);
-D2_QUAD *__cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex,
+int d2_QueueScaledQuad(int x, int y, char *sprite, float scale);
+D2_QUAD *d2_QueueTexturedQuad(int x, int y, int w, int h, int tex,
                                  void *src);
-D2_QUAD *__cdecl d2_QueueClippedTexturedQuad(float u, float v, int w, int h,
+D2_QUAD *d2_QueueClippedTexturedQuad(float u, float v, int w, int h,
                                  D2_TEX *tex, int x, int y);
 
 /* ADDRESS: GOLDTL 0x0047bdd0 */
-int __cdecl d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
+int d2_DrawTintedSprite(int x, int y, D2_SPRITE *sprite, float scale,
                          unsigned char r, unsigned char g, unsigned char b)
 {
 	D2_QUAD *q;

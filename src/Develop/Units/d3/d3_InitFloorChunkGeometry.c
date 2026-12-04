@@ -3,7 +3,7 @@
 /* Inferred: allocate and reset Gold's raw floor-chunk geometry at one LOD. */
 #include "Develop/Units/d3/d3_floor_chunk_gold.h"
 /* ADDRESS: GOLD 0x00441c50 */
-void __cdecl d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, unsigned char lod)
+void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, unsigned char lod)
 {
     unsigned int side, count, i;
     char* point;

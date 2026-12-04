@@ -9,12 +9,12 @@ extern int sv_ClickedObjekt;
 extern char io_LastKeyScancode;
 extern int gm_AllEntitiesControllable;
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+int gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00591790 */
-void __cdecl d2_RunKircheMenu(char* e, int msg)
+void d2_RunKircheMenu(char* e, int msg)
 {
 	int predigt;
 	int weih;

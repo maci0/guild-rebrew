@@ -31,14 +31,14 @@ typedef struct {
 extern int ch_FadeSlots[0x30];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_ChangeObjectTransparency(char* node, char* m, Key4_4027b0 k);
-void __cdecl ch_SetVisible(char* obj, int shown);
+void d3_ChangeObjectTransparency(char* node, char* m, Key4_4027b0 k);
+void ch_SetVisible(char* obj, int shown);
 
 
 /* Steps every running fade: writes the alpha key and ends the fade at 0 or 255. */
 /* ADDRESS: GOLDTL 0x004027b0 */
 /* ADDRESS: GOLDDE 0x00402120 */
-void __cdecl ch_UpdateFades(void)
+void ch_UpdateFades(void)
 {
 	char* obj;
 	float t;

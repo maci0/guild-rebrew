@@ -25,13 +25,13 @@ typedef struct {
 } Explosion417d00;
 
 
-int* __cdecl d3_CreateParticleSystem(int a0, char* a1, Bytes4 a2, float a3, char* a4, void (__cdecl* a5)(void));
-void __cdecl d3_SetEffectPosition(int* a0, float* a1);
-void __cdecl d3_UpdateExplosionParticles(void);
+int* d3_CreateParticleSystem(int a0, char* a1, Bytes4 a2, float a3, char* a4, void (* a5)(void));
+void d3_SetEffectPosition(int* a0, float* a1);
+void d3_UpdateExplosionParticles(void);
 
 /* ADDRESS: GOLDTL 0x00417d00 */
 /* ADDRESS: GOLDDE 0x00415b00 */
-int* __cdecl d3_CreateExplosionEmitter(char* a0, float* pos, int n, float a3, float a4, float a5, float a6, int a7)
+int* d3_CreateExplosionEmitter(char* a0, float* pos, int n, float a3, float a4, float a5, float a6, int a7)
 {
 	Bytes4 f;
 	Explosion417d00* s;

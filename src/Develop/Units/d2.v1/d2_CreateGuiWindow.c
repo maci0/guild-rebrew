@@ -7,15 +7,15 @@
 #ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
-int __cdecl gfx_CreateSurface(int*, int);
-void __cdecl d2_ClearSurface(int);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int gfx_CreateSurface(int*, int);
+void d2_ClearSurface(int);
+int d2_AddElementToWindow(short, short, int, int);
 #define I32(p) (*(int*)(p))
 #define U16(p) (*(unsigned short*)(p))
 #define U8(p) (*(unsigned char*)(p))
 
 /* ADDRESS: GOLD 0x00472380 */
-int __cdecl d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
+int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
 {
     int index;
     char* window;

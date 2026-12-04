@@ -17,11 +17,11 @@ struct s_fd7ba0 {
 
 extern struct s_fd7ba0 d3_Universes[];
 
-void __cdecl init_LoadBuildingScene(int);
+void init_LoadBuildingScene(int);
 
 /* Twin of GOLDTL 0x5155e0; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
 /* ADDRESS: GOLD 0x00511e90 */
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
+int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 {
 	int k;
 	int r;
@@ -55,11 +55,11 @@ extern signed char d3_BuildingCategorySceneIndices[];
 extern unsigned char* d2_InteriorBuilding;
 extern char d3_Universes[];
 
-void __cdecl init_LoadGebaeudeScene(int);
+void init_LoadGebaeudeScene(int);
 
 /* ADDRESS: GOLDTL 0x005155e0 */
 /* ADDRESS: GOLDDE 0x00500050 */
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
+int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 {
 	int k;
 	int r;

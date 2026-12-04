@@ -6,7 +6,7 @@ extern char msx_AmbientVolume[];
 
 
 /* ADDRESS: GOLDDE 0x0041cd40 */
-void __cdecl msx_SetAmbientVolume(void* a)
+void msx_SetAmbientVolume(void* a)
 {
 	if (*(int*) &msx_AmbientDriver != 0) {
 		EnterCriticalSection((int) &msx_TrackLock);

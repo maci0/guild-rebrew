@@ -17,12 +17,12 @@ extern int d2_ResourceCount;
 extern int d2_ResourceCacheBytes;
 extern volatile int gm_GameTicks;
 
-void __cdecl d2_FreeAnimTrackList(void* p);
+void d2_FreeAnimTrackList(void* p);
 
 /* ADDRESS: GOLDTL 0x00465850 */
 /* ADDRESS: GOLDDE 0x00459480 */
 /* ADDRESS: GOLD 0x00468790 */
-int __cdecl vfs_EvictOldestCacheEntry(void)
+int vfs_EvictOldestCacheEntry(void)
 {
 	int i;
 	int best;

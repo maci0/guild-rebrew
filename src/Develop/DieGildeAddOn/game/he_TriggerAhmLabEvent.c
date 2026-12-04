@@ -9,21 +9,21 @@ extern float g_6629d0;
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern float flt_0_05;
 
-unsigned short __cdecl gm_RandomMod(int range);
-float __cdecl gm_RandomFloat01(void);
-void* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
-void __cdecl cm_AppendPacketFieldValue(int a, int b, int offset, void* value);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl ahm_RequestSetMatchingSlotValue(int city, int id, float value);
-void __cdecl gm_IncreaseEntityStat(int a, unsigned short b);
-void __cdecl he_NotifyDomizilAccident(char* slot, int a, char* object);
-void __cdecl he_NotifyDomizilEvent(char* slot, int a, char* object);
-void __cdecl he_NotifyDomizilSkillGain(char* slot, int a, char* object, int id);
+unsigned short gm_RandomMod(int range);
+float gm_RandomFloat01(void);
+void* gm_QueryEntities(int container_id, int arg_count, ...);
+void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
+void cm_AppendPacketFieldValue(int a, int b, int offset, void* value);
+void cm_RequestChangeAttribute(void);
+void ahm_RequestSetMatchingSlotValue(int city, int id, float value);
+void gm_IncreaseEntityStat(int a, unsigned short b);
+void he_NotifyDomizilAccident(char* slot, int a, char* object);
+void he_NotifyDomizilEvent(char* slot, int a, char* object);
+void he_NotifyDomizilSkillGain(char* slot, int a, char* object, int id);
 
 /* ADDRESS: GOLDTL 0x00576750 */
 /* ADDRESS: GOLDDE 0x0055c680 */
-void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
+void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 {
 	int flags[5];
 	void* found[3];

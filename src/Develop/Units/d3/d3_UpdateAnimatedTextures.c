@@ -29,12 +29,12 @@ typedef struct
 extern char* d3_TextureBank;
 extern int g_662ea8[];
 
-unsigned int __cdecl vfs_CalcCrc32(void* buf, unsigned int n);
-int __cdecl d3_FindTextureVariant(int idx, int frame);
+unsigned int vfs_CalcCrc32(void* buf, unsigned int n);
+int d3_FindTextureVariant(int idx, int frame);
 
 /* ADDRESS: GOLDTL 0x0045cbe0 */
 /* ADDRESS: GOLDDE 0x00451b90 */
-char __cdecl d3_UpdateAnimatedTextures(char* o, unsigned int t)
+char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 {
 #if defined(REBREW_GOLD)
 	char* m;

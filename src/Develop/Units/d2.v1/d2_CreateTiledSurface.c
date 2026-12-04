@@ -44,20 +44,20 @@ extern int d2_TextureSurfaceCount;
 extern int d2_TextureMemoryBytes;
 extern RGB_COLOR shp_KeyColor;
 
-Tiles* __cdecl d2_AllocShapeBuffer(int, int);
-Tex* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
-void __cdecl d2_BlitSurfaceToSurface(int, int, int, int, Img*, int, int, Tex*);
-int __cdecl d2_LockSurface(Tex*);
-void __cdecl d2_ReadSurfacePixel(int, int, Tex*, RGB_COLOR*);
-void __cdecl d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, Tex*);
-void __cdecl d2_UnlockSurface(Tex*);
-void __cdecl d2_ReleaseSurface(Tex*);
-void __cdecl d2_UpdateTextureBytes(Tex*);
+Tiles* d2_AllocShapeBuffer(int, int);
+Tex* d2_CreateSurface(TexDesc* d, int fmt);
+void d2_BlitSurfaceToSurface(int, int, int, int, Img*, int, int, Tex*);
+int d2_LockSurface(Tex*);
+void d2_ReadSurfacePixel(int, int, Tex*, RGB_COLOR*);
+void d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, Tex*);
+void d2_UnlockSurface(Tex*);
+void d2_ReleaseSurface(Tex*);
+void d2_UpdateTextureBytes(Tex*);
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, void*, void*, void*, void*, int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0047b640 */
 /* ADDRESS: GOLDDE 0x0046a630 */
-Tiles* __cdecl d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
+Tiles* d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int size)
 {
 	TexDesc d;
 	Tiles* res;

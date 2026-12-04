@@ -12,26 +12,26 @@ extern int gm_AllEntitiesControllable;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b556c;
 
-int __cdecl gm_GetSeason(pos14_7f4c00*);
-int __cdecl d2_CheckOwnerBlocked(char*);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_InitPlayerBar(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
+int gm_GetSeason(pos14_7f4c00*);
+int d2_CheckOwnerBlocked(char*);
+char* he_StartHandlungSearch(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_InitPlayerBar(char*, int);
+int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetElementEnabled(int, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00575d30 */
-void __cdecl d2_RunFriedhofUpgradeWorkerDialog(char* who)
+void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 {
 	int b2;
 	char buf[0x400];

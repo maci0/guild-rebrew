@@ -10,12 +10,12 @@ typedef struct D3_FLIGHT_KEYFRAME {
     unsigned char unknown_20[0x38];
 } D3_FLIGHT_KEYFRAME;
 
-void __cdecl d3_TransformPoint(char*, const float*, float*);
-int __cdecl d3_CreateObjectAnimation(char*, D3_ANIMATION_OPTIONS, int, D3_FLIGHT_KEYFRAME*);
+void d3_TransformPoint(char*, const float*, float*);
+int d3_CreateObjectAnimation(char*, D3_ANIMATION_OPTIONS, int, D3_FLIGHT_KEYFRAME*);
 
 /* Gold C recovery; the other editions retain their separate assembly body. */
 /* ADDRESS: GOLD 0x00413960 */
-int __cdecl d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoints)
+int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoints)
 {
     D3_FLIGHT_KEYFRAME frames[64];
     D3_ANIMATION_OPTIONS options;

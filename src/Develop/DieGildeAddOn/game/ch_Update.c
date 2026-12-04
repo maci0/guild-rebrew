@@ -11,11 +11,11 @@ extern char str_sitzend_sitz_newnoise[];
 extern char str_stehen_stehen_newnoise[];
 extern char str_ch_Update_invalid_c_universe[];
 
-void __cdecl ch_BackupGrid(char* m);
+void ch_BackupGrid(char* m);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-char* __cdecl d3sm_GetObjectSuperMap(char* obj);
-char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
-char* __cdecl ch_CreateAction(char* e, int kind, int a, int b, int c);
+char* d3sm_GetObjectSuperMap(char* obj);
+char d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
+char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/Error/error_message.h"
 
@@ -28,7 +28,7 @@ char* __cdecl ch_CreateAction(char* e, int kind, int a, int b, int c);
 #endif
 
 /* ADDRESS: GOLDDE 0x00405050 */
-int __cdecl ch_Update(void)
+int ch_Update(void)
 {
 	char** p;
 	char* t;

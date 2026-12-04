@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-int __cdecl msx_GetActiveSampleCount(int* input, int* out)
+int msx_GetActiveSampleCount(int* input, int* out)
 {
 	int r = 0;
 

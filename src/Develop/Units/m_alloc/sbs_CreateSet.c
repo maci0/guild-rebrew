@@ -5,12 +5,12 @@
 extern char str_sbs_AddVar[11];
 
 
-SBS_SET_RECORD* __cdecl sbs_FindSet(char* s);
-char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
+SBS_SET_RECORD* sbs_FindSet(char* s);
+char* m_alloc(int size, char* tag);
+char* strncpy(char* dst, const char* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00423e10 */
-int __cdecl sbs_CreateSet(char* s)
+int sbs_CreateSet(char* s)
 {
 	SBS_SET_RECORD* list;
 	char* buf;

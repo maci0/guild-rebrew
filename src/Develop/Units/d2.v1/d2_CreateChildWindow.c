@@ -25,14 +25,14 @@ extern GuiEnt* d2_Controls;
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 
-int __cdecl d2_CreateGuiWindow(int x, int y, int width, int height, unsigned int flags);
-void __cdecl d2_ReorderControlInWindow(int, GuiWin*);
-void __cdecl d2_GetWindowBorderSize(void* context, int* out_v, int* out_h);
-int __cdecl d2_CreateWindow(int x, int y, int w, int h, int a5);
+int d2_CreateGuiWindow(int x, int y, int width, int height, unsigned int flags);
+void d2_ReorderControlInWindow(int, GuiWin*);
+void d2_GetWindowBorderSize(void* context, int* out_v, int* out_h);
+int d2_CreateWindow(int x, int y, int w, int h, int a5);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472a90 */
-int __cdecl d2_CreateChildWindow(short x, short y, short width, short height, unsigned int flags, int parent)
+int d2_CreateChildWindow(short x, short y, short width, short height, unsigned int flags, int parent)
 {
 	GOLD_GUI_WINDOW* p;
 	int idx;
@@ -61,7 +61,7 @@ int __cdecl d2_CreateChildWindow(short x, short y, short width, short height, un
 #else
 /* ADDRESS: GOLDTL 0x0046f100 */
 /* ADDRESS: GOLDDE 0x00462690 */
-int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win)
+int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win)
 {
 	D2_CHILD_WIN* w;
 	int id;

@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl abs(int);
+int abs(int);
 #pragma intrinsic(abs)
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x005b41b0 */
-int __cdecl gm_CanCourtEntity(int actorId, int targetId)
+int gm_CanCourtEntity(int actorId, int targetId)
 {
 	ENTITY_SLOT* actor;
 	ENTITY_SLOT* target;

@@ -15,16 +15,16 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-Rec21c* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl atoi(char*);
+Rec21c* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
+int atoi(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-unsigned short __cdecl gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049db20 */
-int __cdecl hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
+int hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int score[5];
@@ -38,7 +38,7 @@ int __cdecl hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* 
 	int t;
 	unsigned short w;
 	Rec21c* r;
-	int (__cdecl* test)(int);
+	int (* test)(int);
 
 	score[0] = -10000000;
 	score[1] = -10000000;
@@ -89,7 +89,7 @@ int __cdecl hst_HandleRndReich(int mode, int* pairs, int idx, char* text, void* 
 			sel = 1;
 		}
 		if (sel == 0) {
-			test = (int (__cdecl*)(int)) gm_IsSlotActivePerson;
+			test = (int (*)(int)) gm_IsSlotActivePerson;
 		} else if (sel == 1) {
 			test = gm_IsSlotNpcPerson;
 		} else {

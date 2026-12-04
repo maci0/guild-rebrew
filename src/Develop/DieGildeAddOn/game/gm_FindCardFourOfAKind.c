@@ -5,7 +5,7 @@ typedef Card_1007ce0 Card;
 extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* ADDRESS: GOLDTL 0x004a7620 */
-int __cdecl gm_FindCardFourOfAKind(int* hand, int* out, int flag)
+int gm_FindCardFourOfAKind(int* hand, int* out, int flag)
 {
 	int i;
 	int k;

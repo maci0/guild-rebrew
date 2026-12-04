@@ -6,11 +6,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-char* __cdecl gm_GetGuildHall(int k);
-void* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
+char* gm_GetGuildHall(int k);
+void* gm_QueryEntities(int list, int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004f2bb0 */
-void* __cdecl gm_FindBuildingTreasury(unsigned char* e)
+void* gm_FindBuildingTreasury(unsigned char* e)
 {
 	void* r;
 	int t;

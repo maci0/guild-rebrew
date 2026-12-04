@@ -30,23 +30,23 @@ typedef struct {
 extern char str_empty[];
 extern char str_empty[];
 
-void* __cdecl m_alloc(int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl vfs_WriteByte(void* s, char v);
-void __cdecl vfs_WriteDword(int, unsigned int);
-void __cdecl vfs_WriteInt32(void* s, int v);
-void __cdecl vfs_WriteInt(void* s, int v);
-void __cdecl fcn_004011f0(int, unsigned char);
+void* m_alloc(int size, const char* tag);
+void m_FreeTracked(void* p);
+void vfs_WriteByte(void* s, char v);
+void vfs_WriteDword(int, unsigned int);
+void vfs_WriteInt32(void* s, int v);
+void vfs_WriteInt(void* s, int v);
+void fcn_004011f0(int, unsigned char);
 
 #define PART(i) ((*(FLOOR_PART_REC**) (o + 0x7da0))[i])
 
 #if defined(REBREW_GOLD)
-void __cdecl vfs_WriteCString(int, char*);
-int __cdecl vfs_WriteArray(int, int, int, int);
-void __cdecl vfs_WriteVec3(int, int*);
+void vfs_WriteCString(int, char*);
+int vfs_WriteArray(int, int, int, int);
+void vfs_WriteVec3(int, int*);
 
 /* ADDRESS: GOLD 0x0044a770 */
-void __cdecl d3_SaveFloor(int stream, char* model)
+void d3_SaveFloor(int stream, char* model)
 {
     char* name;
     char* row;
@@ -133,12 +133,12 @@ void __cdecl d3_SaveFloor(int stream, char* model)
     vfs_WriteVec3(stream, (int*) (model + 0x90));
 }
 #else
-void __cdecl vfs_WriteCString(void* s, void* str);
-void __cdecl vfs_WriteVec3(void* s, void* v);
+void vfs_WriteCString(void* s, void* str);
+void vfs_WriteVec3(void* s, void* v);
 
 /* ADDRESS: GOLDTL 0x004469e0 */
 /* ADDRESS: GOLDDE 0x0043e440 */
-void __cdecl d3_SaveFloor(void* s, char* o)
+void d3_SaveFloor(void* s, char* o)
 {
 	void* buf;
 	int i;

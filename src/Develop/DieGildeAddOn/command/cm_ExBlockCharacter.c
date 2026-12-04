@@ -7,12 +7,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_InWorldHud;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl main_ExitToFrameHandler(void*);
-void __cdecl amt_ReleaseEntityOffices(unsigned char*, int);
+unsigned char* gm_LookupEntityRecordById(int);
+void main_ExitToFrameHandler(void*);
+void amt_ReleaseEntityOffices(unsigned char*, int);
 
 /* ADDRESS: GOLDDE 0x004bae70 */
-int __cdecl cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* x, char* out)
+int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* x, char* out)
 {
 	unsigned char* e;
 	int v;

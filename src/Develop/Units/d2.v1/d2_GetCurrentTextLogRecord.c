@@ -9,7 +9,7 @@ extern int lb_ChatLogWriteIndex;
 extern TEXT_LOG_RECORD lb_ChatLogRecords[15];
 
 /* ADDRESS: GOLDDE 0x004bb7e0 */
-char* __cdecl d2_GetCurrentTextLogRecord(void)
+char* d2_GetCurrentTextLogRecord(void)
 {
 	if (lb_ChatLogCount != 0) {
 		d2_ChatLogReadCursor = lb_ChatLogWriteIndex - lb_ChatLogCount;

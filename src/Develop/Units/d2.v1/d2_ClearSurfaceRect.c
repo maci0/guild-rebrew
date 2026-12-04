@@ -1,4 +1,4 @@
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x40
@@ -12,13 +12,13 @@ typedef struct {
 	int locked;
 } Surf;
 
-int __cdecl d2_LockSurface(Surf*);
-void __cdecl d2_UnlockSurface(Surf*);
+int d2_LockSurface(Surf*);
+void d2_UnlockSurface(Surf*);
 
 
 /* ADDRESS: GOLDTL 0x004772e0 */
 /* ADDRESS: GOLDDE 0x004690b0 */
-void __cdecl d2_ClearSurfaceRect(int x, int y, int w, int h, Surf* s)
+void d2_ClearSurfaceRect(int x, int y, int w, int h, Surf* s)
 {
 	int locked;
 	int i;

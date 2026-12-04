@@ -6,7 +6,7 @@ struct VIDEO_WIN_FS_SET_IFACE {
 };
 
 
-int __cdecl SetVideoFullscreen(int videoId, int enabled)
+int SetVideoFullscreen(int videoId, int enabled)
 {
 	char* p;
 	VIDEO_WIN_FS_SET_IFACE* o;

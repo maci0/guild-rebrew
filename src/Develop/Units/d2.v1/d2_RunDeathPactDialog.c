@@ -21,19 +21,19 @@ struct D2_DEATH_PACT_MSG {
 	int f58;
 	char pad5c[0x9c];
 };
-void __cdecl d2_InitPlayerBar(void* a1, int a2);
-int __cdecl d2_LoadForm(int a1, int a2, char* path);
-void __cdecl d2_SetOverlayAnimation(int a1, int a2);
-void __cdecl d2_CenterDialogWindows(int a1);
-void __cdecl d2_SetForm(int a1, int a2);
-void __cdecl d2_InitWindowBounds(int a1);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int a1, int a2, int a3);
-int __cdecl main_RunFrameLoop(void* a1, int a2);
-void __cdecl cm_SendCopyEntityData(struct D2_DEATH_PACT_MSG* m);
-void __cdecl d2_DestroyForm(int a1);
-int __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_ShowModalMessageBox(int a1, int a2);
+void d2_InitPlayerBar(void* a1, int a2);
+int d2_LoadForm(int a1, int a2, char* path);
+void d2_SetOverlayAnimation(int a1, int a2);
+void d2_CenterDialogWindows(int a1);
+void d2_SetForm(int a1, int a2);
+void d2_InitWindowBounds(int a1);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int a1, int a2, int a3);
+int main_RunFrameLoop(void* a1, int a2);
+void cm_SendCopyEntityData(struct D2_DEATH_PACT_MSG* m);
+void d2_DestroyForm(int a1);
+int d3_EndCameraAndUiMode(void);
+void d2_ShowModalMessageBox(int a1, int a2);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575890: addresses read from its body (D18) */
 #define ADDR_7F4E28 0x79cec8
 #define ADDR_14B556C 0x145a4cc
@@ -43,7 +43,7 @@ void __cdecl d2_ShowModalMessageBox(int a1, int a2);
 #endif
 /* ADDRESS: GOLDTL 0x0058fbd0 */
 /* ADDRESS: GOLDDE 0x00575890 */
-int __cdecl d2_RunDeathPactDialog(char* gebaeude)
+int d2_RunDeathPactDialog(char* gebaeude)
 {
 	int id1;
 	struct D2_DEATH_PACT_MSG m;

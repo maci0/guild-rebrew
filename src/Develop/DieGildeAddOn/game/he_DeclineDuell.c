@@ -9,19 +9,19 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern float g_662924;
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl amt_AdjustOfficeHoldersFavor(unsigned char*, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_SendSetHE(int, char*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
+void cm_RequestChangeBits(int, int, int, int, int);
+int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
+unsigned short gm_RandomMod(unsigned short);
+void amt_AdjustOfficeHoldersFavor(unsigned char*, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLD 0x00547520 */
 /* ADDRESS: GOLDTL 0x0054f4a0 */
 /* ADDRESS: GOLDDE 0x00535940 */
-void __cdecl he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEntity)
+void he_DeclineDuell(char* a0, ENTITY_SLOT* firstEntity, ENTITY_SLOT* secondEntity)
 {
 	Row_54f4a0 role;
 	Row_54f4a0 slot;

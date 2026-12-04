@@ -33,19 +33,19 @@ extern int d2_InfoPanelPickerBtnId;
 extern int d2_InfoPanelTopButtonId;
 
 #if defined(REBREW_GOLD)
-int __cdecl d2_LoadForm(short a, short b, char* s);
+int d2_LoadForm(short a, short b, char* s);
 #else
-int __cdecl d2_LoadForm(int a, int b, char* s);
+int d2_LoadForm(int a, int b, char* s);
 #endif
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl io_AppendText(char*, ...);
+void d2_SetForm(int h, int mode);
+int io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short x, short y, int kind, int owner);
+int d2_AddElementToWindow(short x, short y, int kind, int owner);
 #else
-int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
+int d2_AddElementToWindow(int x, int y, int kind, int owner);
 #endif
-unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
-int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
+unsigned short* gm_ResolveParentEntity(unsigned short* e);
+int gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -59,7 +59,7 @@ int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
 #endif
 
 /* ADDRESS: GOLDDE 0x00516be0 */
-void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
+void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 {
 	unsigned char* store;
 	unsigned short* parent;

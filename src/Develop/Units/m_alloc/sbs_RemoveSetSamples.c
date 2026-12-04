@@ -5,10 +5,10 @@
 
 #include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
-SBS_SET_RECORD* __cdecl sbs_FindSet(char* name);
+SBS_SET_RECORD* sbs_FindSet(char* name);
 
 /* ADDRESS: GOLDTL 0x00424130 */
-int __cdecl sbs_RemoveSetSamples(char* set, char* name)
+int sbs_RemoveSetSamples(char* set, char* name)
 {
 	SBS_SET_RECORD* scope;
 	SBS_SAMPLE_ENTRY* e;

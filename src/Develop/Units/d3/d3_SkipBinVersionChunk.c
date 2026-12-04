@@ -1,8 +1,8 @@
 
 
-int __cdecl fcn_004011f0(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
 
-void __cdecl d3_SkipBinVersionChunk(void* stream)
+void d3_SkipBinVersionChunk(void* stream)
 {
 	int x;
 

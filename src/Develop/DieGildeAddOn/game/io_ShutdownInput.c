@@ -26,7 +26,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00410770 */
-void __cdecl io_ShutdownInput(void)
+void io_ShutdownInput(void)
 {
 	io_InputHwnd = 0;
 	io_AcquireMouse(0);

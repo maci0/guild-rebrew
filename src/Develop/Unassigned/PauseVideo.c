@@ -1,9 +1,9 @@
 typedef int (__stdcall *VIDEO_PAUSE_FN)(int *);
 
-int *__cdecl FindVideoById(int *);
+int *FindVideoById(int *);
 
 /* ADDRESS: GOLDTL 0x0041f460 */
-int __cdecl PauseVideo(int *videoId)
+int PauseVideo(int *videoId)
 {
 	int *video;
 	int *iface;

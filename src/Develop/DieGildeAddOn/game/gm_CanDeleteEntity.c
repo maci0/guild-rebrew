@@ -32,7 +32,7 @@ typedef struct
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 
 /* ADDRESS: GOLDDE 0x004f5790 */
-int __cdecl gm_CanDeleteEntity(unsigned char* p)
+int gm_CanDeleteEntity(unsigned char* p)
 {
 	int id;
 	int i;

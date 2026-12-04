@@ -2,14 +2,14 @@
 
 
 #include "Develop/DieGildeAddOn/game/script_flags.h"
-char* __cdecl evt_FindDefinition(char* c, const char* name);
-void __cdecl evt_EnterFunction(char* c, char* d);
-void __cdecl evt_RunGfxScript(char* c);
-void __cdecl evt_LogScriptError(char* c, int h, const char* msg);
-void __cdecl evt_LogScriptError(char* c, int h, const char* msg);
+char* evt_FindDefinition(char* c, const char* name);
+void evt_EnterFunction(char* c, char* d);
+void evt_RunGfxScript(char* c);
+void evt_LogScriptError(char* c, int h, const char* msg);
+void evt_LogScriptError(char* c, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x00423180 */
-int __cdecl evt_RequestScriptExit(char* c)
+int evt_RequestScriptExit(char* c)
 {
 	unsigned int flags;
 	char* d;

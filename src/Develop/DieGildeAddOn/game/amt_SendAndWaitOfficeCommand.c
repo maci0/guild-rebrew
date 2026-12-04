@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/command/command.h"
-int __cdecl amt_SendSameOfficeCommand(char*, int, int);
-void __cdecl cm_StepCommandQueue(void);
+int amt_SendSameOfficeCommand(char*, int, int);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x005b8e30 */
-int __cdecl amt_SendAndWaitOfficeCommand(char* entity, int firstEntity, int secondEntity)
+int amt_SendAndWaitOfficeCommand(char* entity, int firstEntity, int secondEntity)
 {
 	int handle;
 

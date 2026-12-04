@@ -5,10 +5,10 @@
 
 extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
-void __cdecl d3_SetObjectVisible(int, int);
+void d3_SetObjectVisible(int, int);
 
 /* ADDRESS: GOLDDE 0x0052d230 */
-void __cdecl he_SetGfxInfoEnabledByKey(int k, int v)
+void he_SetGfxInfoEnabledByKey(int k, int v)
 {
 	int i;
 

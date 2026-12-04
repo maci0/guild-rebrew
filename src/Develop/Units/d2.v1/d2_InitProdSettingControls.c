@@ -28,15 +28,15 @@ extern char* g_entity_type_table; /* 0x868050, BSS pointer */
 #define PROD_TEXT_OPTION 2
 #endif
 
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl d2_GetWindowListItem(int k, int i, int j);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6,
+int d2_SetForm(int k, int i);
+int d2_GetWindowListItem(int k, int i, int j);
+int io_AppendText(char*, ...);
+int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6,
                          int a7, int win);
 
 /* ADDRESS: GOLDTL 0x005ce800 */
 /* ADDRESS: GOLDDE 0x005b0220 */
-void __cdecl d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
+void d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
                           unsigned char* type, int text,
                           Ce800Config cfg, int* handle, int source)
 {

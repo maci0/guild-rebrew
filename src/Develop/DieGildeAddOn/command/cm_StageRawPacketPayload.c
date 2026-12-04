@@ -8,7 +8,7 @@ extern unsigned short cm_RawPacketPayloadBuf;
 extern char g_aece02[];
 
 /* ADDRESS: GOLDDE 0x004b2800 */
-int __cdecl cm_StageRawPacketPayload(unsigned short n, void* src)
+int cm_StageRawPacketPayload(unsigned short n, void* src)
 {
 	if (cm_StagedRawPacketLen != 0) {
 		return 0;

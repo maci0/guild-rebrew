@@ -3,11 +3,11 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 
-char __cdecl dd_SelectDirectDrawDriver(int, int, HWND, int);
+char dd_SelectDirectDrawDriver(int, int, HWND, int);
 
 /* Inferred from the DirectDraw4 enumeration and resolution-flag callback. */
 /* ADDRESS: GOLD 0x0041d230 */
-char __cdecl dd_EnumerateDisplayModes(int mode, int depth, HWND owner, int dialogOption)
+char dd_EnumerateDisplayModes(int mode, int depth, HWND owner, int dialogOption)
 {
     char temporary;
     void* object;

@@ -37,13 +37,13 @@ extern int g_14b5650;
 extern int g_14b5674;
 extern int he_GraveSlotTextIds[];
 
-GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
-int __cdecl gm_GetEntitySlotIndex(int, void*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_DestroyForm(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl d2_ShowModalMessageBox(int, int);
+GV_SLOT_ENTRY* FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
+int gm_GetEntitySlotIndex(int, void*);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_DestroyForm(int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void gm_ModifyHealth(int, int);
+void d2_ShowModalMessageBox(int, int);
 
 #if defined(REBREW_GOLD)
 #define SEANCE_SLOT_PREDICATE 0x4ef740
@@ -55,7 +55,7 @@ void __cdecl d2_ShowModalMessageBox(int, int);
 
 /* ADDRESS: GOLDTL 0x0058ee70 */
 /* ADDRESS: GOLDDE 0x00574b30 */
-void __cdecl d2_RunSeanceAction(char* e)
+void d2_RunSeanceAction(char* e)
 {
 	Result_58ee70 result;
 	Dialog_58ee70 dlg;

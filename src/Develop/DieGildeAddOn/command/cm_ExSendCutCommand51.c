@@ -7,11 +7,11 @@
 extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+int* gm_FindOrCreateEntitySlot(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004ba5d0 */
-int __cdecl cm_ExSendCutCommand51(char* x, char* out)
+int cm_ExSendCutCommand51(char* x, char* out)
 {
 	int i;
 	int* d;

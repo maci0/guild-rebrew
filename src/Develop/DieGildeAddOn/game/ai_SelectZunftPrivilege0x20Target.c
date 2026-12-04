@@ -16,15 +16,15 @@ typedef struct Rec18 {
 } Rec18;
 // SIZE 0x18
 
-int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
-int __cdecl amt_CollectOfficeSlotsByGroup(int k, int max, Rec18* out);
-Ent* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned short __cdecl gm_RandomMod(int n);
+int amt_GetRoleTemplate(int idx, Rec18* out);
+int amt_CollectOfficeSlotsByGroup(int k, int max, Rec18* out);
+Ent* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0049fe50 */
 /* ADDRESS: GOLDDE 0x0048e880 */
-int __cdecl ai_SelectZunftPrivilege0x20Target(char* e)
+int ai_SelectZunftPrivilege0x20Target(char* e)
 {
 	float sum;
 	int n;

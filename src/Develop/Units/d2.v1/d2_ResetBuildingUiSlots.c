@@ -39,7 +39,7 @@ extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[16];
 
 /* ADDRESS: GOLDDE 0x00579e00 */
-void __cdecl d2_ResetBuildingUiSlots(void)
+void d2_ResetBuildingUiSlots(void)
 {
 	int i;
 	int j;

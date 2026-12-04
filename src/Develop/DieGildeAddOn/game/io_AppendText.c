@@ -3,20 +3,20 @@
 #include <stdarg.h>
 #include <string.h>
 
-void __cdecl ReportClientMessage(char*);
-int __cdecl io_SelectDelimitedString(char*, int, int);
-int __cdecl gm_RandomMod(int);
-void __cdecl d2_DrawWindow(int, int);
-int __cdecl d2_ClearWindowChildren(int, int);
-void __cdecl d2_SetForm(char*, int, int);
-int __cdecl gm_PackGameTime(int, char*);
-int __cdecl gm_GetSeasonFromDate(char*, int);
-int __cdecl d2_FormatCurrencyString(int, int, char*);
-int __cdecl gm_FormatEntityTitleAndName(int, unsigned char, int, char*);
-int __cdecl io_CopyTrailingDigits(char*, int, char*);
-int __cdecl main_GetLanguage(void);
-int __cdecl toupper(int);
-long __cdecl atoi(char*);
+void ReportClientMessage(char*);
+int io_SelectDelimitedString(char*, int, int);
+int gm_RandomMod(int);
+void d2_DrawWindow(int, int);
+int d2_ClearWindowChildren(int, int);
+void d2_SetForm(char*, int, int);
+int gm_PackGameTime(int, char*);
+int gm_GetSeasonFromDate(char*, int);
+int d2_FormatCurrencyString(int, int, char*);
+int gm_FormatEntityTitleAndName(int, unsigned char, int, char*);
+int io_CopyTrailingDigits(char*, int, char*);
+int main_GetLanguage(void);
+int toupper(int);
+long atoi(char*);
 
 /*
  * io_Text family markup expander.
@@ -45,7 +45,7 @@ long __cdecl atoi(char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00519190 */
-int __cdecl io_AppendText(char* format_selector, ...)
+int io_AppendText(char* format_selector, ...)
 {
 	__declspec(align(8)) struct { char text[0x17d0]; char work[0x17cc]; } S;
 	char abuf[7][0x40];

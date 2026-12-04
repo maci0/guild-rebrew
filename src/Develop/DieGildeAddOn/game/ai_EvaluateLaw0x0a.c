@@ -5,20 +5,20 @@ extern char gm_ActiveTownIndex;
 extern float g_664188, flt_0_22, flt_0_44, flt_0_66;
 extern double dbl_0_66;
 
-int __cdecl gm_MapEntityStatRange(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl gm_GetLawEntry(int, int*);
-float __cdecl gm_GetBuildingLevelRatio(void);
-int __cdecl gm_GetGuildHall(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int, char);
-int __cdecl amt_CalcTotalOfficeSalaries(void);
-int __cdecl gm_RandomMod(int n);
+int gm_MapEntityStatRange(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void gm_GetLawEntry(int, int*);
+float gm_GetBuildingLevelRatio(void);
+int gm_GetGuildHall(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int, char);
+int amt_CalcTotalOfficeSalaries(void);
+int gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x00491850 */
 /* ADDRESS: GOLDTL 0x00490e20 */
 /* ADDRESS: GOLDDE 0x0047fcd0 */
-int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
+int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 {
 	int lawInfo[9];
 	int mode;

@@ -42,33 +42,33 @@ extern int ai_MeisterAssignedEntityId;
 extern char* ai_TrackedGoodPlanEntries;
 extern unsigned short* gm_CityEntity;
 
-int __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_ResolveEntityById(int, int*, int, int);
-void __cdecl ai_CollectGoodsResources(int, int);
-void __cdecl ai_PlanMeisterSupplies(int, int, int);
-void __cdecl ai_ArmMeisterWorkers(int, int);
-void __cdecl ai_MeisterCollectTrans(int);
-void __cdecl ai_MeisterTrade(int, int);
-void __cdecl ai_ManageMeisterWorkers(int);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(int, int, int);
-void __cdecl ai_RequestAusbauUpgrade(int, int, int);
-void __cdecl ai_BuyStallGoods(int);
-void __cdecl ai_FlagIdleWorkersForRecovery(int);
-void __cdecl ai_DispatchWorkerRecovery(int);
-void __cdecl ai_CalcAngriff(int, int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_PosToStatsGrid(int, int*, int*);
-int __cdecl gm_CalcOwnerAndStockValue(unsigned char*, int);
-int __cdecl gm_AccumulateTyped2(unsigned char*);
-int __cdecl gm_CheckEntityType(unsigned char*);
-int __cdecl gm_GetBuildingTypeCategory(unsigned int);
-int __cdecl he_HasNoActiveAction0x62(unsigned char*);
-void __cdecl cm_SendCopyEntityData(GOLDTL_Msg481*);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_RandomFloat01(void);
+int gm_QueryEntities(int, int, int, ...);
+int gm_NextEntityQueryMatch(void);
+int gm_ResolveEntityById(int, int*, int, int);
+void ai_CollectGoodsResources(int, int);
+void ai_PlanMeisterSupplies(int, int, int);
+void ai_ArmMeisterWorkers(int, int);
+void ai_MeisterCollectTrans(int);
+void ai_MeisterTrade(int, int);
+void ai_ManageMeisterWorkers(int);
+void gm_TryAutoUpgradeBuildingSlots(int, int, int);
+void ai_RequestAusbauUpgrade(int, int, int);
+void ai_BuyStallGoods(int);
+void ai_FlagIdleWorkersForRecovery(int);
+void ai_DispatchWorkerRecovery(int);
+void ai_CalcAngriff(int, int);
+int gm_SearchTable67(int);
+int gm_PosToStatsGrid(int, int*, int*);
+int gm_CalcOwnerAndStockValue(unsigned char*, int);
+int gm_AccumulateTyped2(unsigned char*);
+int gm_CheckEntityType(unsigned char*);
+int gm_GetBuildingTypeCategory(unsigned int);
+int he_HasNoActiveAction0x62(unsigned char*);
+void cm_SendCopyEntityData(GOLDTL_Msg481*);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+unsigned short gm_RandomMod(int);
+float gm_RandomFloat01(void);
 
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -77,7 +77,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x004813b0 */
 /* ADDRESS: GOLDDE 0x00470360 */
-void __cdecl ai_CalcMeisterDiebe(Master47de* master)
+void ai_CalcMeisterDiebe(Master47de* master)
 {
 	ENTITY_SLOT* rec;
 	GOLDTL_Msg481 msg;

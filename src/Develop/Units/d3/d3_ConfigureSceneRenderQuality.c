@@ -19,11 +19,11 @@ extern unsigned int d3_ShadowMaxTextureSize;
 extern Flags d3_RenderQualityFlags;
 extern unsigned char d3_TextureMipSkip;
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x004325a0 */
-void __cdecl d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3, unsigned int a4, SCENE_PROGRESS progress)
+void d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3, unsigned int a4, SCENE_PROGRESS progress)
 {
 	int save;
 	unsigned int i;

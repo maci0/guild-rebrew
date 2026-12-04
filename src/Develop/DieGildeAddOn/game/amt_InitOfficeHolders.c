@@ -1,38 +1,38 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(unsigned short n);
-double __cdecl gm_RandomFloat01(void);
-void __cdecl gm_RandomizeIntArray(unsigned int n, int *arr);
-int __cdecl gm_IsNpcEntityState(void *p);
-void __cdecl amt_CalcOfficeHolderAges(int n, int *out, unsigned char *src);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
+unsigned short gm_RandomMod(unsigned short n);
+double gm_RandomFloat01(void);
+void gm_RandomizeIntArray(unsigned int n, int *arr);
+int gm_IsNpcEntityState(void *p);
+void amt_CalcOfficeHolderAges(int n, int *out, unsigned char *src);
+void cm_BeginCommandSync(void);
+void cm_EndCommandSync(void);
+int cm_AreQueuedCommandsDone(void);
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char gm_EntitySlotTable[];
-void __cdecl cm_PollCommandQueue(void);
-void __cdecl fcn_004c4b00(void);
-char *__cdecl cm_GetCommandResult(int h);
-int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-void __cdecl cm_RequestMoveCredits(int, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(char *p, int h);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void *p);
-int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl amt_FindOfficeSlotByKey(unsigned char c, void *out);
-int __cdecl amt_GetRoleTemplate(int i, void *out);
-int __cdecl amt_FindOfficeSlotByType(int i, void *out);
-int __cdecl amt_AssignOfficeHolder(int a, void *p, int b);
-void __cdecl gm_SetEntityAge(void *p, int h);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_GetRangeStatId(int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-void __cdecl amt_SpawnHistoricalOfficeHolders(void);
+void cm_PollCommandQueue(void);
+void fcn_004c4b00(void);
+char *cm_GetCommandResult(int h);
+int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
+void cm_RequestMoveCredits(int, int, int, int);
+void cm_BeginPacketFieldDelta(char *p, int h);
+void cm_AppendPacketFieldDelta(int, int, int, void *p);
+int cm_RequestChangeBits(int, int, int, int, int);
+int cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestChangeAttribute(void);
+void cm_StepCommandQueue(void);
+int amt_FindOfficeSlotByKey(unsigned char c, void *out);
+int amt_GetRoleTemplate(int i, void *out);
+int amt_FindOfficeSlotByType(int i, void *out);
+int amt_AssignOfficeHolder(int a, void *p, int b);
+void gm_SetEntityAge(void *p, int h);
+int gm_MapEntityStatRange(int);
+int gm_GetRangeStatId(int, int);
+int gm_ConvertUnitsToAmount(int, int);
+void amt_SpawnHistoricalOfficeHolders(void);
 extern unsigned char gm_ActiveTownIndex;
 /* ADDRESS: GOLDTL 0x00511c60 */
 /* ADDRESS: GOLDDE 0x004fc800 */
-int __cdecl amt_InitOfficeHolders(void)
+int amt_InitOfficeHolders(void)
 {
 	int v36;
 	int v42;

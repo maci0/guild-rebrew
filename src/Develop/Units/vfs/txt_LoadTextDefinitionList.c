@@ -9,10 +9,10 @@ extern char str_hash_include[9];
 extern char str_empty[];
 extern char * txt_TextBuffer;
 
-int __cdecl txt_LoadTextPointerTable(const char*);
+int txt_LoadTextPointerTable(const char*);
 
 /* ADDRESS: GOLD 0x0042c9c0 */
-int __cdecl txt_LoadTextDefinitionList(const char* path)
+int txt_LoadTextDefinitionList(const char* path)
 {
     FILE* stream;
     char line[200];

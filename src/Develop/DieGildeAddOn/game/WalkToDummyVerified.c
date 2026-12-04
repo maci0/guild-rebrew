@@ -5,11 +5,11 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040bb30 */
 /* ADDRESS: GOLD 0x0040be00 */
-int __cdecl WalkToDummyVerified(char** a, char** b, int* c)
+int WalkToDummyVerified(char** a, char** b, int* c)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummyVerified) {
 		if (*(int*) (*a + 0x128) != 0) {

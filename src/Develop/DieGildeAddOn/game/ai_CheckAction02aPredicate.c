@@ -12,12 +12,12 @@
 extern float flt_77_0;
 extern float flt_60_0_ai;
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned short* out);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int n);
+int ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned short* out);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDDE 0x00497380 */
-int __cdecl ai_CheckAction02aPredicate(char* unused1, char* e, char* ctx, char* unused2, char* out)
+int ai_CheckAction02aPredicate(char* unused1, char* e, char* ctx, char* unused2, char* out)
 {
 	unsigned short idx[2];
 	int mask[2];

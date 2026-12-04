@@ -13,12 +13,12 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl cm_StageRawPacketPayload(int, void*);
-int __cdecl cm_RequestSendCutInfo(int, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
+void cm_StageRawPacketPayload(int, void*);
+int cm_RequestSendCutInfo(int, int);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
 
-void __cdecl cut_ResetParticipantState(unsigned char* s, int id)
+void cut_ResetParticipantState(unsigned char* s, int id)
 {
 	int i;
 	rec35c copy;

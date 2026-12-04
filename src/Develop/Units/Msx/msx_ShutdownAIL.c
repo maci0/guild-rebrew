@@ -1,14 +1,14 @@
 
 
 
-void __cdecl msx_CloseAllStreams(void);
-void __cdecl msx_ReleaseAllWaveSamples(void);
+void msx_CloseAllStreams(void);
+void msx_ReleaseAllWaveSamples(void);
 #include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) void __stdcall AIL_shutdown(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x00424a40 */
-int __cdecl msx_ShutdownAIL(void)
+int msx_ShutdownAIL(void)
 {
 	int r = 0;
 

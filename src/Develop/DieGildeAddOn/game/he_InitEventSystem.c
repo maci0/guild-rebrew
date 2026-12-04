@@ -7,10 +7,10 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-int __cdecl he_RegisterHandler(int, void*, void*);
+int he_RegisterHandler(int, void*, void*);
 
 /* ADDRESS: GOLDDE 0x0052bae0 */
-int __cdecl he_InitEventSystem(void)
+int he_InitEventSystem(void)
 {
 	if (he_RegisterHandler(0, (void*) he_AllocNone, (void*) he_RunNone) != 0) {
 		return 1;

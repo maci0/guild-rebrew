@@ -18,16 +18,16 @@ typedef struct {
 
 extern Ent gm_EntitySlotTable[];
 
-int __cdecl gm_GetOppositeStatIndex(int stat);
-int __cdecl gm_MapEntityStatRange(int stat);
-float __cdecl gm_GetEntitySkill(Ent* e, int k);
-int __cdecl gm_CompareGameTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
-int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
-void __cdecl gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
+int gm_GetOppositeStatIndex(int stat);
+int gm_MapEntityStatRange(int stat);
+float gm_GetEntitySkill(Ent* e, int k);
+int gm_CompareGameTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x00507540 */
 /* ADDRESS: GOLDDE 0x004f26e0 */
-float __cdecl gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
+float gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
 {
 	int r;
 	int k;

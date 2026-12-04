@@ -23,12 +23,12 @@ typedef struct Ent {
  
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl he_AssignActionSlot(char* o, int a, int id, int b);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void he_AssignActionSlot(char* o, int a, int id, int b);
 
 /* ADDRESS: GOLDDE 0x00476d30 */
-void __cdecl ai_CancelBlockedActions(ENTITY_SLOT* e, int k)
+void ai_CancelBlockedActions(ENTITY_SLOT* e, int k)
 {
 	HE_ACTION_RECORD* q;
 	int found;

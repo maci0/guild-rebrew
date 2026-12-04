@@ -3,7 +3,7 @@ extern int* msx_WaveDrivers[16];
 
 
 /* ADDRESS: GOLD 0x0042c300 */
-int __cdecl fcn_0042c300(int id)
+int fcn_0042c300(int id)
 {
 	int i;
 	int j;

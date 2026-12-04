@@ -3,10 +3,10 @@
 extern char str_d3_AddObjectDrawData[21];
 #ifdef REBREW_GOLD
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_ResetObjectAnimationContext(unsigned char*, int);
+void d3_ResetObjectAnimationContext(unsigned char*, int);
 
 /* ADDRESS: GOLD 0x0043cfb0 */
-void __cdecl d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
+void d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 {
     int i;
 
@@ -40,10 +40,10 @@ void __cdecl d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 
 extern char str_d3_AddObjectDrawData[];
 
-void* __cdecl m_alloc(int, void*);
+void* m_alloc(int, void*);
 
 /* ADDRESS: GOLDDE 0x00432eb0 */
-void __cdecl d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
+void d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
 {
 	int i;
 

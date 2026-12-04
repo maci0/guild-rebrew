@@ -12,13 +12,13 @@
 extern unsigned char g_slot_table[2];
 extern int gm_AllEntitiesControllable;
 
-int __cdecl gm_RandomMod(unsigned short n);
-double __cdecl gm_RandomFloat01(void);
-char* __cdecl gm_LookupEntityRecordById(int id);
-short* __cdecl gm_GetEntityTableEntry(char* rec);
-void __cdecl ahm_ResetEntityState(void* rec);
-int __cdecl gm_FindHeadIconIndex(char* name);
-void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
+int gm_RandomMod(unsigned short n);
+double gm_RandomFloat01(void);
+char* gm_LookupEntityRecordById(int id);
+short* gm_GetEntityTableEntry(char* rec);
+void ahm_ResetEntityState(void* rec);
+int gm_FindHeadIconIndex(char* name);
+void amt_InitRulerEntity(int type, int a, int b, char* rec);
 
 #define B(p, o) (*(unsigned char*) ((char*) (p) + (o)))
 #define W(p, o) (*(unsigned short*) ((char*) (p) + (o)))
@@ -40,13 +40,13 @@ void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
 #define CHARACTER_ACTIVE_COUNT (*(int*)0x6f1bc0)
 #define CHARACTER_HUMAN_FAMILY_COUNT (*(int*)0x6f1bbc)
 #define CHARACTER_FAMILY_SEQUENCE (*(int*)0x6f1bb8)
-#define CHARACTER_ASSIGN_HEAD_ICON ((void (__cdecl*)(char*))0x4fb890)
+#define CHARACTER_ASSIGN_HEAD_ICON ((void (*)(char*))0x4fb890)
 #define CHARACTER_ID_FORMAT "----->SpID= %i playermode= %i"
 #define CHARACTER_DEBUG_FORMAT "----->PlayerID= %i PlayerName= %s"
 
 /* Inferred name; native Gold character entity allocation and inheritance. */
 /* ADDRESS: GOLD 0x00507690 */
-short __cdecl gm_CreateCharacterEntity(int type, int mother_id, int father_id, int arg4, char* location, int arg6, int arg7, int arg8)
+short gm_CreateCharacterEntity(int type, int mother_id, int father_id, int arg4, char* location, int arg6, int arg7, int arg8)
 {
     char work[0x400];
     int iv;

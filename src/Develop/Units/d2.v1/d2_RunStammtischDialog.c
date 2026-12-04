@@ -4,22 +4,22 @@ extern int d2_CurrentWindow;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void* __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(void* dlg);
-void __cdecl d2_SetForm(void* dlg, int panel);
-int __cdecl d2_InitWindowBounds(int a);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl d2_ClearWindowChildren(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_BuildPersonStatusDesc(void* slot);
-void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, void* slot, int c);
-int __cdecl main_RunFrameLoop(void (*fn)(void), int code);
-void __cdecl d2_DestroyForm(void* dlg);
+void* d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(void* dlg);
+void d2_SetForm(void* dlg, int panel);
+int d2_InitWindowBounds(int a);
+void d2_SetOverlayAnimation(int a, int b);
+int gm_LookupEntityRecordById(int id);
+void d2_ClearWindowChildren(int a, int b);
+int io_AppendText(char*, ...);
+void d2_BuildPersonStatusDesc(void* slot);
+void d2_DrawPersonCard(int x, int y, int a, int b, void* slot, int c);
+int main_RunFrameLoop(void (*fn)(void), int code);
+void d2_DestroyForm(void* dlg);
 
 /* ADDRESS: GOLDTL 0x005a1e40 */
 /* ADDRESS: GOLDDE 0x00586cc0 */
-void __cdecl d2_RunStammtischDialog(int gebaeude, int* objekt)
+void d2_RunStammtischDialog(int gebaeude, int* objekt)
 {
 	int changed;
 	void* dlg;

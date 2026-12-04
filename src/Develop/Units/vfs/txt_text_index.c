@@ -5,10 +5,10 @@ extern int txt_LabelEntryIndices[];
 
 extern char txt_TextSourceDir[];
 
-int __cdecl txt_FindLabelIndex(const char* name);
+int txt_FindLabelIndex(const char* name);
 
 /* ADDRESS: GOLDTL 0x0042b370 */
-int __cdecl txt_FindLabelIndex(const char* name)
+int txt_FindLabelIndex(const char* name)
 {
 	int i;
 
@@ -21,7 +21,7 @@ int __cdecl txt_FindLabelIndex(const char* name)
 }
 
 /* ADDRESS: GOLDTL 0x0042b3c0 */
-void __cdecl txt_GenerateTextIndexHeader(void)
+void txt_GenerateTextIndexHeader(void)
 {
 	char* p;
 	char* q;

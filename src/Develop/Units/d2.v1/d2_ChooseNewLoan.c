@@ -34,21 +34,21 @@ extern int g_14ab670;
 extern pos14_7f4c00 gm_GameTime;
 extern char str_locations_geldleihe_geldleihe_neuerkredit[];
 
-void __cdecl gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_DestroyForm(int);
+void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+int cm_SendCopyEntityData(char* msg);
+void d2_ShowModalMessageBox(int, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00588da0 */
-void __cdecl d2_ChooseNewLoan(char* p)
+void d2_ChooseNewLoan(char* p)
 {
 	struct line list[3];
 	char ev[0xf8];

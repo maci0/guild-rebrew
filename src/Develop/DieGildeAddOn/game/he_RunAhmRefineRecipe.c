@@ -9,20 +9,20 @@ extern pos14_7f4c00 gm_GameTime;
 extern float gm_BuildingCloseHours[];
 extern float gm_BuildingOpenHours[];
 
-int __cdecl gm_GetSeason(pos14_7f4c00*);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ahm_CheckFlag(char*);
-char* __cdecl ahm_FindRecipeSlot(char*, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId);
-void __cdecl ahm_RequestSetMatchingSlotValue(char*, int, float);
-void __cdecl he_AssignActionSlot(char*, int, int, char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
+int gm_GetSeason(pos14_7f4c00*);
+char* gm_LookupEntityRecordById(int);
+int ahm_CheckFlag(char*);
+char* ahm_FindRecipeSlot(char*, int);
+int gm_QueryEntities(int, int, int, int, int);
+void he_NotifyDomizil03(void* recipient, void* subject, void* targetObj, int recipeId);
+void ahm_RequestSetMatchingSlotValue(char*, int, float);
+void he_AssignActionSlot(char*, int, int, char*);
+void he_FreeAction(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 
 /* ADDRESS: GOLDDE 0x0055bd40 */
-void __cdecl he_RunAhmRefineRecipe(char* u)
+void he_RunAhmRefineRecipe(char* u)
 {
 	int k;
 	char* h;

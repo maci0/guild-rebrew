@@ -11,7 +11,7 @@ typedef struct Card {
 #include "Develop/client_types.h"
 extern Card_1007ce0 gm_CardGameSlots[24];
 
-int __cdecl gm_FindCardPair(int* h, int* out, int skipFirst)
+int gm_FindCardPair(int* h, int* out, int skipFirst)
 {
 	int i;
 	int j;

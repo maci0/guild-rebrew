@@ -1,32 +1,32 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-typedef void (__cdecl* Cb5a80d0a)(int a0, int a1, int a2, int a3);
-typedef void (__cdecl* Cb5a80d0b)(int a0, int a1, int a2, int a3);
+typedef void (* Cb5a80d0a)(int a0, int a1, int a2, int a3);
+typedef void (* Cb5a80d0b)(int a0, int a1, int a2, int a3);
 
-int __cdecl gm_CanEnterGebaeude(unsigned char* a0);
-void __cdecl sv_ResetSelectionState(void);
-void __cdecl sv_ClearObjectSelection(void);
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* a0);
-int __cdecl main_RunFrameLoop(int a0, int a1);
-void __cdecl init_LoadGebaeudeScene(int a0);
-int __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
-int __cdecl d3_SelectSceneContext(int a0, int a1);
-void __cdecl d3_InitUniverse(int a0);
-void __cdecl d3_SetupInteriorScene(int a0, unsigned char* a1);
-int __cdecl gm_GetBuildingTypeCategory(int a0);
-void __cdecl d3_SetNodePosition(char* p, int* v);
-void __cdecl d3_SetObjectRotation(int a0, int a1);
-void __cdecl d2_RunDefaultBuildingInterior(int a0);
-void* __cdecl evt_FindScriptById(int a1);
-void __cdecl evt_RequestScriptExit(void* p);
-void __cdecl evt_WaitForScriptExit(int a0);
-void __cdecl d3_CleanupBuildingScene(int a0);
-void __cdecl d2_RunSchmiedeInteriorHud(int a0);
-void __cdecl d2_RunHolzfaellerInteriorHud(int a0);
-void __cdecl d3_HideSubtreeEntries(int a0);
-void __cdecl d2_RunSteinbruchInteriorHud(int a0);
-void __cdecl d2_RunRaeuberInteriorHud(int a0);
+int gm_CanEnterGebaeude(unsigned char* a0);
+void sv_ResetSelectionState(void);
+void sv_ClearObjectSelection(void);
+int init_AllocateGebaeudeSceneSlot(unsigned char* a0);
+int main_RunFrameLoop(int a0, int a1);
+void init_LoadGebaeudeScene(int a0);
+int gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
+int d3_SelectSceneContext(int a0, int a1);
+void d3_InitUniverse(int a0);
+void d3_SetupInteriorScene(int a0, unsigned char* a1);
+int gm_GetBuildingTypeCategory(int a0);
+void d3_SetNodePosition(char* p, int* v);
+void d3_SetObjectRotation(int a0, int a1);
+void d2_RunDefaultBuildingInterior(int a0);
+void* evt_FindScriptById(int a1);
+void evt_RequestScriptExit(void* p);
+void evt_WaitForScriptExit(int a0);
+void d3_CleanupBuildingScene(int a0);
+void d2_RunSchmiedeInteriorHud(int a0);
+void d2_RunHolzfaellerInteriorHud(int a0);
+void d3_HideSubtreeEntries(int a0);
+void d2_RunSteinbruchInteriorHud(int a0);
+void d2_RunRaeuberInteriorHud(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58cdd0: addresses read from its body (D18) */
 #define ADDR_6752A8 0x654f1c
@@ -47,7 +47,7 @@ void __cdecl d2_RunRaeuberInteriorHud(int a0);
 
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDE 0x0058cdd0 */
-void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
+void d2_EnterGebaeudeInterior(unsigned char* building)
 {
 	unsigned char* buildingPtr;
 	int n;

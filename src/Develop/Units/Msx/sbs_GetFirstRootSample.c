@@ -1,8 +1,8 @@
 
 
-int __cdecl strncpy(int, int, int);
+int strncpy(int, int, int);
 
-int* __cdecl sbs_GetFirstRootSample(int dst, int size)
+int* sbs_GetFirstRootSample(int dst, int size)
 {
 	int* p;
 	int* n;

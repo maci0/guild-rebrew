@@ -3,13 +3,13 @@ typedef struct {
     float y;
 } PAIR;
 
-extern char *__cdecl strtok(char *s, const char *delim);
-extern double __cdecl atof(const char *s);
+extern char *strtok(char *s, const char *delim);
+extern double atof(const char *s);
 extern char str_space;
 
 /* ADDRESS: GOLDTL 0x0044d480 */
 /* ADDRESS: GOLDDE 0x00443220 */
-void __cdecl d3_ParseMeshCoords(int unused, char *obj)
+void d3_ParseMeshCoords(int unused, char *obj)
 {
     int i;
 

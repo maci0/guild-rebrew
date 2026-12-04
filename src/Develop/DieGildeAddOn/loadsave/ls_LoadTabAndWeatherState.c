@@ -17,7 +17,7 @@ extern Tabs_7e43a8 gm_HourlyWeatherSlots;
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x0050e880 */
-int __cdecl ls_LoadTabAndWeatherState(void* x)
+int ls_LoadTabAndWeatherState(void* x)
 {
 	int i;
 

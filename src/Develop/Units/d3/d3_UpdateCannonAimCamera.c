@@ -13,14 +13,14 @@ struct node98 {
 extern float d3_UnitAxisVectors[3];
 extern float flt_half_pi;
 
-extern void __cdecl d3_SetObjectRotation(void*, float*);
-extern void __cdecl d3_SetNodePosition(void*, float*);
+extern void d3_SetObjectRotation(void*, float*);
+extern void d3_SetNodePosition(void*, float*);
 extern void __stdcall D3DXMatrixTranspose(float*, float*);
-extern int __cdecl d2_GetControlValue(int);
+extern int d2_GetControlValue(int);
 
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDE 0x0056d710 */
-void __cdecl d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
+void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 {
 	float f;
 	float d1;

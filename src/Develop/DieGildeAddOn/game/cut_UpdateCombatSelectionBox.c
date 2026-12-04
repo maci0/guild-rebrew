@@ -5,9 +5,9 @@ extern int cut_AttackerOrderSampleBank;
 extern int cut_DefenderOrderSampleBank;
 extern char str_K_C2C_BEFEHL_ERHALTEN[];
 
-int __cdecl gm_GetEntityControlMask(int, char*);
-char __cdecl cut_DispatchTacticalOrder(int, char*);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
+int gm_GetEntityControlMask(int, char*);
+char cut_DispatchTacticalOrder(int, char*);
+int d3snd_PlaySoundEffect(int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #define SELBOX_TINT_OFF 0x212
@@ -19,7 +19,7 @@ int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004d1790 */
 /* ADDRESS: GOLDDE 0x004bea80 */
-void __cdecl cut_UpdateCombatSelectionBox(int a0)
+void cut_UpdateCombatSelectionBox(int a0)
 {
 	char** q;
 	char* o;

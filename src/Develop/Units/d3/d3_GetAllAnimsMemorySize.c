@@ -3,7 +3,7 @@
 
 
 /* ADDRESS: GOLDTL 0x0045a1c0 */
-int __cdecl d3_GetAllAnimsMemorySize(void)
+int d3_GetAllAnimsMemorySize(void)
 {
 	int n;
 	char* p;

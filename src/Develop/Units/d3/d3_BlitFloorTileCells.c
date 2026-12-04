@@ -1,12 +1,12 @@
 #include <mmintrin.h>
 
-typedef void (__cdecl* BLIT_FN)(short* dst, int* src, int** corners, unsigned int n);
+typedef void (* BLIT_FN)(short* dst, int* src, int** corners, unsigned int n);
 
 /* Blits the 4x4 terrain tile cells of desc into buffer: each cell blends the
  * four corner textures picked by the byte map at desc + 0x14 (row stride 5).
  * Globals have no Gold data rows yet (DATA TODO). */
 /* ADDRESS: GOLD 0x0043eef0 */
-void __cdecl d3_BlitFloorTileCells(char* buffer, char* desc)
+void d3_BlitFloorTileCells(char* buffer, char* desc)
 {
 	int* corners[4];
 	int* src;

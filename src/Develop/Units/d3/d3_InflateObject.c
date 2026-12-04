@@ -58,7 +58,7 @@ typedef union {
 } COLOR32;
 
 /* ADDRESS: GOLD 0x0043dbc0 */
-void __cdecl d3_InflateObject(char* object)
+void d3_InflateObject(char* object)
 {
     INFLATED_BANK* bank;
     INFLATED_FACE* face;

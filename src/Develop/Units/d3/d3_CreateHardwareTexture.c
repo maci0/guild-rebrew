@@ -1,8 +1,8 @@
 #include <string.h>
 
-void* __cdecl d3_AllocTextureSlot(int c, int* out);
+void* d3_AllocTextureSlot(int c, int* out);
 
-int* __cdecl d3_CreateHardwareTexture(char* name, int texSize, int colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps)
+int* d3_CreateHardwareTexture(char* name, int texSize, int colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps)
 {
 	int* p;
 	int outIdx;

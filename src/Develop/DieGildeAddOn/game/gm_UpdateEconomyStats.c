@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float gm_CityPopulationSlope, gm_LastCityPopTime[];
-void __cdecl gm_CollectOccupancyStats(void*);
-void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+void gm_CollectOccupancyStats(void*);
+void* memcpy(void* dst, const void* src, unsigned int n);
 
 typedef struct {
 	int f00;
@@ -26,7 +26,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004fb390 */
 /* ADDRESS: GOLDDE 0x004e70a0 */
-void __cdecl gm_UpdateEconomyStats(void)
+void gm_UpdateEconomyStats(void)
 {
 	ECON_STATS buf;
 	ECON_PACKET pkt;

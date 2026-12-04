@@ -1,10 +1,10 @@
 #include "Develop/Units/Msx/msx.h"
 
 
-int __cdecl msx_SetSampleVolume(int, int);
+int msx_SetSampleVolume(int, int);
 
 /* ADDRESS: GOLDDE 0x00420620 */
-int __cdecl sb_SetVoiceVolume(int* state, int value)
+int sb_SetVoiceVolume(int* state, int value)
 {
 	int r;
 

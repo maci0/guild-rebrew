@@ -8,12 +8,12 @@ extern char str_contact_FESTGEBEN[];
 extern char str_contact_KAMPF[];
 extern char str_contact_ANSCHWAERZEN[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunTalenteDialog(int, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_RunTalenteDialog(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00584830 */
-void __cdecl d2_RunSocialActionsHud(int entity, int mode)
+void d2_RunSocialActionsHud(int entity, int mode)
 {
 	int x;
 	int y;

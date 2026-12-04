@@ -20,21 +20,21 @@ extern int hst_DueEventReadOffset;
 extern char* g_14a5310[];
 extern char str_empty[];
 
-unsigned short __cdecl gm_RandomMod(int a);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int n, ...);
-int __cdecl gm_GetEntityUiFlags(int a, int b, int c, int d);
-int __cdecl ch_FindCharacterByKey(int a, ...);
-int __cdecl gm_MapEntityToCategorySlot(int a);
-int __cdecl gm_MapEntityStatRange(int a);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int a);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a);
-float __cdecl gm_GetCityStatsSummary(char* p);
-float __cdecl gm_GetBuildingLevelRatio(void);
+unsigned short gm_RandomMod(int a);
+HE_ACTION_RECORD* he_StartHandlungSearch(int n, ...);
+int gm_GetEntityUiFlags(int a, int b, int c, int d);
+int ch_FindCharacterByKey(int a, ...);
+int gm_MapEntityToCategorySlot(int a);
+int gm_MapEntityStatRange(int a);
+BUILDING_RECORD* gm_SearchTable67(int a);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a);
+float gm_GetCityStatsSummary(char* p);
+float gm_GetBuildingLevelRatio(void);
 
 struct Building_531d20 { unsigned char class_id; char pad1[0x24c]; };
 /* ADDRESS: GOLDTL 0x00531d20 */
 /* ADDRESS: GOLDDE 0x0051a6a0 */
-void __cdecl d2_UpdateHoverTooltip(void)
+void d2_UpdateHoverTooltip(void)
 {
 	int id;
 	int idx;

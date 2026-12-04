@@ -21,10 +21,10 @@ typedef struct Face {
 	Vec3 n;
 } Face;
 
-void __cdecl d3_CalculateTriangleNormal(Vert*, Vert*, Vert*, Vec3*);
-void __cdecl d3_NormalizeVector(Vec3*);
+void d3_CalculateTriangleNormal(Vert*, Vert*, Vert*, Vec3*);
+void d3_NormalizeVector(Vec3*);
 
-void __cdecl d3_RecalculateMeshNormals(char* m)
+void d3_RecalculateMeshNormals(char* m)
 {
 	float n[4];
 	Face* f;

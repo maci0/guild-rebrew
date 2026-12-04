@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-unsigned short __cdecl gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -7,10 +7,10 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x0055c330 */
-void __cdecl he_StartAhmAction0x98(char* o)
+void he_StartAhmAction0x98(char* o)
 {
 	pos14_7f4c00* p;
 

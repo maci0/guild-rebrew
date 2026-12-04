@@ -3,16 +3,16 @@ extern int* d2_TutorialState;
 extern char str_tutorial_main[];
 extern char str_Z_s_2[];
 
-void __cdecl d2_CreateActionPopupSlot(int, int, int, char*, int);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+void d2_CreateActionPopupSlot(int, int, int, char*, int);
+void d2_CenterForm(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00565d70 */
-int __cdecl d2_OpenTutorialMainDialog(void)
+int d2_OpenTutorialMainDialog(void)
 {
 	int o;
 	int v;

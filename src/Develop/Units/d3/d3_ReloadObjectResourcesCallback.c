@@ -4,14 +4,14 @@
 
 extern char s_67a464[];
 
-void __cdecl d3_CleanupObjectResources(char* o);
-int __cdecl d3_LoadModel(char* a, char* b);
-void __cdecl d3_AttachCachedModelParts(char* o, int a, char* name);
-void __cdecl d3_InvalidateSubTreeFlags(char* o, int a);
+void d3_CleanupObjectResources(char* o);
+int d3_LoadModel(char* a, char* b);
+void d3_AttachCachedModelParts(char* o, int a, char* name);
+void d3_InvalidateSubTreeFlags(char* o, int a);
 
 /* ADDRESS: GOLDTL 0x0043aad0 */
 /* ADDRESS: GOLDDE 0x00433890 */
-char __cdecl d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
+char d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
 {
 	char* ext;
 	int len;

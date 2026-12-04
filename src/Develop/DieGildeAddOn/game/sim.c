@@ -15,13 +15,13 @@ extern char* gm_HeadIconEntries;
 #endif
 
 extern unsigned char g_entity_type_bytes[1];
-extern int __cdecl gm_RandomMod(unsigned short range);
-unsigned int __cdecl gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
-void __cdecl plt_TableLookup(unsigned int a, unsigned short* b);
+extern int gm_RandomMod(unsigned short range);
+unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
+void plt_TableLookup(unsigned int a, unsigned short* b);
 extern unsigned char g_slot_table[2];
 /* 0x10035a05: the byte at +0x165 of each 0x21c-byte g_slot_table record. */
 #define g_stat_b_array ((unsigned char*) g_slot_table + 0x165)
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
@@ -87,26 +87,26 @@ typedef struct TIME_4FE140 {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-int __cdecl gm_CheckEntityAgeLimit(int index);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_GetBuildingSlotLimits(int, int*);
-void __cdecl d3_TransformPoint(int, int, float*);
-int __cdecl gm_EntityClassCheck(int kind);
-int __cdecl gm_IsInRange(int cls);
-int __cdecl gm_GetEntityRelation(int a, int i);
-int __cdecl gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h);
-int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-int __cdecl d2_ReadBmp24Dimensions(const char* name);
-int __cdecl d2_LoadBmp24Surface(char* path);
-int __cdecl shp_CreateSpriteFromSurface(int a, int b, int c, int d, int h, int e, int f);
-void __cdecl d2_AppendShapeToBank(int o, int x);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d2_ReleaseSurface(int h);
-char* __cdecl m_alloc(int size, char* tag);
-float __cdecl gm_GetEntityAge(int);
-float __cdecl gm_GetEntityHealth(void*);
-float __cdecl gm_GetEntityMaxHealth(void*);
+int gm_CheckEntityAgeLimit(int index);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindNextFilteredEntity(void);
+int gm_GetBuildingSlotLimits(int, int*);
+void d3_TransformPoint(int, int, float*);
+int gm_EntityClassCheck(int kind);
+int gm_IsInRange(int cls);
+int gm_GetEntityRelation(int a, int i);
+int gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h);
+int init_SpawnBuildingCharacter(int, int, int, int, int);
+int d2_ReadBmp24Dimensions(const char* name);
+int d2_LoadBmp24Surface(char* path);
+int shp_CreateSpriteFromSurface(int a, int b, int c, int d, int h, int e, int f);
+void d2_AppendShapeToBank(int o, int x);
+void m_FreeTracked(void*);
+void d2_ReleaseSurface(int h);
+char* m_alloc(int size, char* tag);
+float gm_GetEntityAge(int);
+float gm_GetEntityHealth(void*);
+float gm_GetEntityMaxHealth(void*);
 #endif
 
 /* Simulation entity records are 0x21c bytes, based at g_slot_table
@@ -126,7 +126,7 @@ float __cdecl gm_GetEntityMaxHealth(void*);
 /* Client-only family check (the Gold T&L client's sim order).  No server
  * function calls it, so /OPT:REF discards it; its absolute fixups still count
  * toward LINK's .reloc reservation. */
-int __cdecl sim_IsUnrelated(unsigned char* entity)
+int sim_IsUnrelated(unsigned char* entity)
 {
 	int id;
 	int i;
@@ -174,7 +174,7 @@ int __cdecl sim_IsUnrelated(unsigned char* entity)
 #define SIM_PARENT_AGE_OK(a, b) a >= b
 #endif
 /* ADDRESS: SERVERDE 0x10013c60 */
-unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
+unsigned short sim_FindAndMatchParents(unsigned int param)
 {
 	int weights[6];
 	unsigned int off;
@@ -265,7 +265,7 @@ done2:
 /* ADDRESS: GOLDTL 0x004ffd90 */
 /* ADDRESS: GOLD 0x004fd5c0 */
 /* ADDRESS: GOLDDE 0x004eb7a0 */
-unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
+unsigned short sim_FindAndMatchParents(unsigned int param)
 {
 	int weights[6];
 	unsigned int off;
@@ -354,7 +354,7 @@ done2:
 #endif
 
 /* Client-only: whether an entity is younger than its adult age (discarded). */
-int __cdecl sim_IsUnderage(int slot)
+int sim_IsUnderage(int slot)
 {
 	unsigned int i;
 
@@ -366,7 +366,7 @@ int __cdecl sim_IsUnderage(int slot)
 /* ADDRESS: GOLD 0x004fd7e0 */
 /* ADDRESS: GOLDTL 0x004fffb0 */
 /* ADDRESS: GOLDDE 0x004eb9c0 */
-int __cdecl gm_CheckEntityAgeLimit(int index)
+int gm_CheckEntityAgeLimit(int index)
 {
 	unsigned short w;
 	unsigned int slot;
@@ -382,7 +382,7 @@ int __cdecl gm_CheckEntityAgeLimit(int index)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004ffff0 */
 /* ADDRESS: GOLDDE 0x004eba00 */
-char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
+char* gm_FindAvailableResidence(int unused, int nearEntity)
 {
 	char* e;
 	char* best;
@@ -459,7 +459,7 @@ char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 
 /* ADDRESS: GOLDDE 0x004ebbf0 */
 /* ADDRESS: SERVERDE 0x10013e80 */
-void __cdecl sim_PriorityUpdate(char* ctx, char* entity)
+void sim_PriorityUpdate(char* ctx, char* entity)
 {
 	unsigned short tmp[4];
 	char* old;
@@ -478,11 +478,11 @@ void __cdecl sim_PriorityUpdate(char* ctx, char* entity)
 
 /* Client-only: claims a free, adult resident of `kind` (or of `group`) that
  * gets on with `who`'s household (discarded). */
-unsigned char* __cdecl sim_ClaimResident(char* who, int kind, int group)
+unsigned char* sim_ClaimResident(char* who, int kind, int group)
 {
-	int __cdecl gm_EntityClassCheck(int kind);
-	int __cdecl gm_IsInRange(int group);
-	int __cdecl gm_GetRelationship(int a, int b);
+	int gm_EntityClassCheck(int kind);
+	int gm_IsInRange(int group);
+	int gm_GetRelationship(int a, int b);
 	unsigned char* e;
 	int i;
 	int c;
@@ -526,7 +526,7 @@ unsigned char* __cdecl sim_ClaimResident(char* who, int kind, int group)
 /* ADDRESS: GOLDTL 0x00500240 */
 /* ADDRESS: GOLD 0x004fda70 */
 /* ADDRESS: GOLDDE 0x004ebc50 */
-Obj* __cdecl gm_FindAndReserveEntity(char* who, int kind, int group)
+Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 {
 	int i;
 	int c;
@@ -571,7 +571,7 @@ found:
 
 /* ADDRESS: GOLDDE 0x004ebdf0 */
 /* ADDRESS: SERVERDE 0x10013ee0 */
-unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char* arg1)
+unsigned short* sim_StartEntityQueryByType(unsigned char* arg1)
 {
 	unsigned short* result = 0;
 	unsigned char cls;
@@ -617,7 +617,7 @@ unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char* arg1)
 /* Client-only: the entity's service building, else the next market, mill or
  * tavern after the last one handed out (cursor kept at TL 0x773d64, the last
  * dword of the server's unnamed 0x10035410 block).  Discarded. */
-char* __cdecl sim_NextServiceBuilding(char* entity, int* id, int* sub)
+char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 {
 	extern char g_gap_10035410[28];
 	unsigned short* query;
@@ -652,7 +652,7 @@ char* __cdecl sim_NextServiceBuilding(char* entity, int* id, int* sub)
 /* ADDRESS: GOLDTL 0x00500480 */
 /* ADDRESS: GOLD 0x004fdcb0 */
 /* ADDRESS: GOLDDE 0x004ebe90 */
-char* __cdecl gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
+char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 {
 	char* found_ent;
 	int idx;
@@ -692,7 +692,7 @@ char* __cdecl gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
  * stats via gm_AllocSpieler, and links to home. */
 
 
-void* __cdecl sim_CreateCitizen(unsigned char flags, int citizen_type, int parent_id, unsigned char stat_a, unsigned char stat_b)
+void* sim_CreateCitizen(unsigned char flags, int citizen_type, int parent_id, unsigned char stat_a, unsigned char stat_b)
 {
 	unsigned int new_entity_slot;
 
@@ -728,7 +728,7 @@ error:
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500580 */
 /* ADDRESS: GOLDDE 0x004ebf90 */
-char* __cdecl sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a5,
+char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a5,
 	char* queryEntity)
 {
 	int i;
@@ -767,7 +767,7 @@ char* __cdecl sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a
 
 #if defined(REBREW_SERVER)
 /* Client-only: calls `visit` for every file below `dir` (discarded). */
-void __cdecl sim_WalkDirectory(char* dir, int arg, void (__cdecl* visit)(char* path))
+void sim_WalkDirectory(char* dir, int arg, void (* visit)(char* path))
 {
 	struct SIM_FINDDATA {
 		unsigned attrib;
@@ -777,12 +777,12 @@ void __cdecl sim_WalkDirectory(char* dir, int arg, void (__cdecl* visit)(char* p
 		unsigned long size;
 		char name[260];
 	};
-	long __cdecl _findfirst(const char* spec, struct SIM_FINDDATA* data);
-	int __cdecl _findnext(long handle, struct SIM_FINDDATA* data);
-	int __cdecl _findclose(long handle);
-	char* __cdecl strcpy(char* dst, const char* src);
-	char* __cdecl strcat(char* dst, const char* src);
-	int __cdecl strcmp(const char* a, const char* b);
+	long _findfirst(const char* spec, struct SIM_FINDDATA* data);
+	int _findnext(long handle, struct SIM_FINDDATA* data);
+	int _findclose(long handle);
+	char* strcpy(char* dst, const char* src);
+	char* strcat(char* dst, const char* src);
+	int strcmp(const char* a, const char* b);
 	char path[0x100];
 	struct SIM_FINDDATA fd;
 	long h;
@@ -818,7 +818,7 @@ void __cdecl sim_WalkDirectory(char* dir, int arg, void (__cdecl* visit)(char* p
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500660 */
-void __cdecl sim_WalkDirectoryClient(char* dir, int arg, void (__cdecl* visit)(char*))
+void sim_WalkDirectoryClient(char* dir, int arg, void (* visit)(char*))
 {
 	char path[0x100];
 	struct _finddata_t fd;
@@ -850,7 +850,7 @@ void __cdecl sim_WalkDirectoryClient(char* dir, int arg, void (__cdecl* visit)(c
 }
 
 /* ADDRESS: GOLDTL 0x005007f0 */
-void __cdecl sim_CountBmpFiles(char* path)
+void sim_CountBmpFiles(char* path)
 {
 	if (strstr(path, str_dot_BMP_upper) != 0 || strstr(path, str_dot_bmp_lower) != 0) {
 		gm_HeadIconCount++;
@@ -858,7 +858,7 @@ void __cdecl sim_CountBmpFiles(char* path)
 }
 
 /* ADDRESS: GOLDTL 0x00500830 */
-void __cdecl sim_LoadBmpShape(char* path)
+void sim_LoadBmpShape(char* path)
 {
 	int k;
 	int h;
@@ -892,7 +892,7 @@ void __cdecl sim_LoadBmpShape(char* path)
 /* ADDRESS: GOLDTL 0x00500900 */
 /* ADDRESS: GOLD 0x004fde90 */
 /* ADDRESS: GOLDDE 0x004ec070 */
-void __cdecl init_LoadCharacterNames(void)
+void init_LoadCharacterNames(void)
 {
 	char path[260];
 	char line[260];
@@ -927,7 +927,7 @@ void __cdecl init_LoadCharacterNames(void)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500a20 */
 /* ADDRESS: GOLDDE 0x004ec190 */
-void __cdecl gm_FreeBuffer773d44(void)
+void gm_FreeBuffer773d44(void)
 {
 	if (*(int*) &gm_HeadIconEntries != 0) {
 		m_FreeTracked((void*) *(int*) &gm_HeadIconEntries);
@@ -938,7 +938,7 @@ void __cdecl gm_FreeBuffer773d44(void)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004fdfb0 */
-void __cdecl gm_FreeBuffer773d44(void)
+void gm_FreeBuffer773d44(void)
 {
 	int h;
 	h = *(int*) 0x6f1b94;
@@ -952,7 +952,7 @@ void __cdecl gm_FreeBuffer773d44(void)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500a40 */
 /* ADDRESS: GOLDDE 0x004ec1b0 */
-void __cdecl gm_CollectPopulationStats(void)
+void gm_CollectPopulationStats(void)
 {
 	char* p;
 	int i;
@@ -1007,7 +1007,7 @@ typedef struct {
 #if defined(REBREW_SERVER)
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10014020 */
-void __cdecl sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
+void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 {
 	unsigned short* p4 = &clock->x04;
 	int minutes;
@@ -1065,7 +1065,7 @@ void __cdecl sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4
 #pragma optimize("a", on)
 /* ADDRESS: GOLDTL 0x00500bb0 */
 /* ADDRESS: GOLDDE 0x004ec320 */
-void __cdecl gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
+void gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
 {
 	unsigned short* p4 = &clock->hour;
 	int minutes;
@@ -1097,7 +1097,7 @@ void __cdecl gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004fe140 */
-void __cdecl gm_AddTime(TIME_4FE140* clock, int hours, int minutes, int seconds)
+void gm_AddTime(TIME_4FE140* clock, int hours, int minutes, int seconds)
 {
 	unsigned short* hour = &clock->hour;
 	int value;
@@ -1134,7 +1134,7 @@ void __cdecl gm_AddTime(TIME_4FE140* clock, int hours, int minutes, int seconds)
 /* ADDRESS: GOLD 0x004fe1e0 */
 /* ADDRESS: GOLDDE 0x004ec3c0 */
 /* ADDRESS: SERVERDE 0x100140c0 */
-void __cdecl sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
+void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
 {
 	*(unsigned int*) (target + 10) = field_10 & 0xff;
 	*(unsigned short*) (target + 4) = (unsigned short) type_id;

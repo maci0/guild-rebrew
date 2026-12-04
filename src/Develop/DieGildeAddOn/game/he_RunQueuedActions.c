@@ -3,12 +3,12 @@
 
 extern int he_MaxActiveEventIndex;
 extern unsigned char* he_ActiveActions[];
-extern void (__cdecl* he_EventDispatchHandlers[])(unsigned char*);
+extern void (* he_EventDispatchHandlers[])(unsigned char*);
 
-void __cdecl he_CancelInvalidBuildingAction(unsigned char*);
+void he_CancelInvalidBuildingAction(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x0052d410 */
-void __cdecl he_RunQueuedActions(void)
+void he_RunQueuedActions(void)
 {
 	int i;
 	unsigned char* action;

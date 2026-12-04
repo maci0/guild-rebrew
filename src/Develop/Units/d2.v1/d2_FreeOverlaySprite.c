@@ -4,7 +4,7 @@
 
 
 /* ADDRESS: GOLD 0x00476850 */
-void __cdecl d2_FreeOverlaySprite(void* node)
+void d2_FreeOverlaySprite(void* node)
 {
     int i;
 

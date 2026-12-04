@@ -27,24 +27,24 @@
 extern pos14_7f4c00 gm_GameTime;
 
 
-int __cdecl cm_GetCommandStatus(int id);
-void __cdecl he_FreeAction(char* t);
+int cm_GetCommandStatus(int id);
+void he_FreeAction(char* t);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-int __cdecl gm_RandomMod(int n);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestSetEntityLevel(int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl cm_SendSetHE(int a1, char* e);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl he_RegisterApEvent(int, char*, int, int);
+int gm_RandomMod(int n);
+void cm_AppendPacketFieldValue(int, int, int, char*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestSetEntityLevel(int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int cm_SendSetHE(int a1, char* e);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void he_RegisterApEvent(int, char*, int, int);
 
 /* ADDRESS: GOLD 0x00549680 */
 /* ADDRESS: GOLDTL 0x005516e0 */
 /* ADDRESS: GOLDDE 0x00537a90 */
-void __cdecl he_RunLevelTraining(char* t)
+void he_RunLevelTraining(char* t)
 {
 	char c;
 	int a;

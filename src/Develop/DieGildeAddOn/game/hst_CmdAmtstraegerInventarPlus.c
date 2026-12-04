@@ -4,11 +4,11 @@ extern char g_7f4e09[];
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004b0a90 */
 /* ADDRESS: GOLDDE 0x0049edb0 */
-int __cdecl hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
+int hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 {
 	char* s;
 	int objId;

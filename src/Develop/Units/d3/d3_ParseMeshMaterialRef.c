@@ -8,13 +8,13 @@ typedef struct Rec38 {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl strtok(char* s, const char* delim);
-int __cdecl atoi(const char* s);
+char* strtok(char* s, const char* delim);
+int atoi(const char* s);
 
 /* ADDRESS: GOLD 0x0044ec70 */
 /* ADDRESS: GOLDTL 0x0044d500 */
 /* ADDRESS: GOLDDE 0x00443290 */
-void __cdecl d3_ParseMeshMaterialRef(int unused, char* ctx)
+void d3_ParseMeshMaterialRef(int unused, char* ctx)
 {
 	char* tok;
 

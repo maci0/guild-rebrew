@@ -13,17 +13,17 @@ typedef struct Msg {
 // SIZE 0x18
 
 
-char* __cdecl gm_FindRecordById(int);
-char* __cdecl gm_SearchTable67(int);
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
+char* gm_FindRecordById(int);
+char* gm_SearchTable67(int);
+char* gm_LookupEntityRecordById(int);
+float gm_GetSeasonPrice(int, unsigned char);
 
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004973a0 */
 /* ADDRESS: GOLDDE 0x00485e40 */
-int __cdecl ai_RunBuyObject(int unused, Msg* m, Msg* ev)
+int ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 {
 	char* r;
 	OBJECT_INSTANCE* home;

@@ -16,10 +16,10 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_ShowTabbedSelectionDialog();
+int d2_ShowTabbedSelectionDialog();
 
 /* ADDRESS: GOLDDE 0x005ac800 */
-void __cdecl d2_OpenEntityPicker(int unused, int title)
+void d2_OpenEntityPicker(int unused, int title)
 {
 	Desc d;
 

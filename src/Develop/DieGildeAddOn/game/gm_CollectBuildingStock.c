@@ -18,13 +18,13 @@ typedef struct {
 
 extern char* lpObjektePROT;
 
-unsigned short* __cdecl gm_QueryEntities(int obj, int mode, ...);
-int __cdecl gm_GetMsgField(char* pkt, unsigned short* q);
-int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+unsigned short* gm_QueryEntities(int obj, int mode, ...);
+int gm_GetMsgField(char* pkt, unsigned short* q);
+int gm_GetStorageSlotCapacity(char* pkt, int item_id);
+unsigned short* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004f7a70 */
-int __cdecl gm_CollectBuildingStock(BUILDING_RECORD* o, Stock* out, int producers)
+int gm_CollectBuildingStock(BUILDING_RECORD* o, Stock* out, int producers)
 {
 	OBJECT_INSTANCE* b;
 	unsigned short* e;

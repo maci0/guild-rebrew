@@ -10,10 +10,10 @@ typedef struct D2_DIRTY_RECT {
 } D2_DIRTY_RECT;
 
 extern void* d2_ScreenSurface;
-void __cdecl d2_BlitSurfaceToSurface(int sx, int sy, int sw, int sh, void* src, int dx, int dy, void* dst);
+void d2_BlitSurfaceToSurface(int sx, int sy, int sw, int sh, void* src, int dx, int dy, void* dst);
 
 /* ADDRESS: GOLD 0x00468e20 */
-void __cdecl d2_FlushDirtyRects(void)
+void d2_FlushDirtyRects(void)
 {
 	int count;
 	int i;

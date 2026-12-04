@@ -2,11 +2,11 @@
 #include "Develop/Units/d3/d3_object.h"
 extern float d3_UnitAxisVectors[3];
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_TransformDirection(int, float*, float*);
+void d3_SelectSceneContext(int, int);
+void d3_TransformDirection(int, float*, float*);
 
 /* ADDRESS: GOLDDE 0x0057def0 */
-void __cdecl d3_ComputeObjectYawToTarget(float* out, int obj)
+void d3_ComputeObjectYawToTarget(float* out, int obj)
 {
 	float v[3];
 	int save;

@@ -1,5 +1,5 @@
 extern int d2_RenderSurfaceWidth;
-void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
+void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 {
 	unsigned int cnt;
 	unsigned int pitch;

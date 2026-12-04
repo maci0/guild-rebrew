@@ -22,18 +22,18 @@ typedef struct Table {
 extern struct VFS_DIR* vfs_RootDir;
 extern char str_hmt_CreateBinaryFile[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-unsigned int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
 #include "Develop/Units/vfs/vfs.h"
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 
 #define HISTORICAL_MAGIC 0x68466153
 
 /* Loads /gamedata/ai/historical.dfn into the two record tables; on any
  * failure both tables are freed and emptied and -1 is returned. */
 /* ADDRESS: GOLDDE 0x0049af40 */
-int __cdecl ai_LoadHistoricalDfn(Table* t)
+int ai_LoadHistoricalDfn(Table* t)
 {
 	int magic;
 	void* f;

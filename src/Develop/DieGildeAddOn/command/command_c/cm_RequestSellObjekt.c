@@ -18,22 +18,22 @@ struct good {
 #pragma pack()
 
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_AddObjekt(void);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_AddObjekt(void);
 
-unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl gm_QueryEntities();
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
+unsigned short gm_RandomMod(int);
+char* gm_QueryEntities();
+char* gm_NextEntityQueryMatch(void);
+int gm_GetMsgField(char*, char*);
+int sprintf(char*, char*, ...);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+float gm_GetSeasonPrice(int, unsigned char);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x005371d0 */
-void __cdecl cm_RequestSellObjekt(char* e)
+void cm_RequestSellObjekt(char* e)
 {
 	int v;
 	int amt;

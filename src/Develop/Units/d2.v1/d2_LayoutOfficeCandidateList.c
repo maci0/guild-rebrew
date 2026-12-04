@@ -31,13 +31,13 @@ extern int g_14aadc8;
 #define OFFICE_NAMES amt_OfficeNames
 #endif
 
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_EnableDialogItems(unsigned int, Item*);
+int d2_ClearAndScrollSubform(int, int, int);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_DrawPersonCard(int, int, int, int, Item*, int);
+void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLDDE 0x005ae560 */
-int __cdecl d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
+int d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
 {
 	int y;
 	int half;

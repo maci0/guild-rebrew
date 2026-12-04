@@ -3,7 +3,7 @@
 typedef int (__stdcall* AIL_SET_SAMPLE_FILE_FN)(int, int, int);
 typedef void (__stdcall* AIL_LAST_ERROR_FN)(void);
 
-int __cdecl msx_SetSampleFile(int sampleHandle, int fileData)
+int msx_SetSampleFile(int sampleHandle, int fileData)
 {
 	int result = 0;
 

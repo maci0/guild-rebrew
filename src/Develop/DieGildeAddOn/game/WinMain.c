@@ -37,39 +37,39 @@ extern char main_WindowActivated;
 extern int d3e_EventHandlerResolver;
 extern unsigned int d3_AnimCacheBudget;
 
-void __cdecl txt_OpenText(char*, int);
-int __cdecl txt_LoadTextFileDefinition(char*);
+void txt_OpenText(char*, int);
+int txt_LoadTextFileDefinition(char*);
 #include "Develop/Units/Error/error_message.h"
-void __cdecl txt_ResetHistoryTextBanks(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_PositionWindow(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl nt_ConnectTcp(int, int);
-void __cdecl cm_ResetCommandQueue(void);
-void __cdecl gm_InitGameData(char*);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-void __cdecl msx_InitAIL(void);
-int __cdecl sb_Init(int, int, int, int, int);
-void __cdecl d3snd_InitSources(int);
-void __cdecl d3sndw_Init(int);
-int __cdecl sb_LoadSampleBank(char*, int);
-void __cdecl main_PreloadSound(char*);
-void __cdecl msx_InitDrivers(int, int, int);
-void __cdecl d3_ResetSceneContextIndices(void);
-int __cdecl ch_InitActionQueue(void);
-void __cdecl d3_InitRenderVertexBuffers(void);
-void __cdecl ai_InitContextAndGoodsLists(void);
-void __cdecl ahm_ReloadAlchemyPrototypes(int);
-void __cdecl hmt_CreateBinaryFile(void);
-void __cdecl gm_LoadHistoricalTable(void);
-void __cdecl d2_DestroyForm(int);
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-void __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl evt_AllocScriptEngineBuffers(void);
-void __cdecl evt_GetLoadAndRunGfxScriptFunc(void);
-int __cdecl main_PumpWindowMessages(void);
+void txt_ResetHistoryTextBanks(void);
+int d2_LoadForm(int, int, char*);
+void d2_PositionWindow(int, int);
+void d2_PositionControl(int, int, int);
+int io_AppendText(char*, ...);
+void nt_ConnectTcp(int, int);
+void cm_ResetCommandQueue(void);
+void gm_InitGameData(char*);
+float eval_ObjektPreis2Credits(int, int);
+void msx_InitAIL(void);
+int sb_Init(int, int, int, int, int);
+void d3snd_InitSources(int);
+void d3sndw_Init(int);
+int sb_LoadSampleBank(char*, int);
+void main_PreloadSound(char*);
+void msx_InitDrivers(int, int, int);
+void d3_ResetSceneContextIndices(void);
+int ch_InitActionQueue(void);
+void d3_InitRenderVertexBuffers(void);
+void ai_InitContextAndGoodsLists(void);
+void ahm_ReloadAlchemyPrototypes(int);
+void hmt_CreateBinaryFile(void);
+void gm_LoadHistoricalTable(void);
+void d2_DestroyForm(int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+void main_RunFrameLoop(int, int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+void evt_AllocScriptEngineBuffers(void);
+void evt_GetLoadAndRunGfxScriptFunc(void);
+int main_PumpWindowMessages(void);
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
@@ -90,25 +90,25 @@ typedef struct str7 {
 	char b[7];
 } Str7;
 
-extern char* __cdecl fcn_0064e790(char* s, int c);
-extern int __cdecl atoi(char* s);
-extern int __cdecl gm_RandomMod(int n);
-extern int __cdecl gm_FindHeadIconIndex(char* name);
-extern void __cdecl hst_SetHistoryScrollModeFlag(unsigned char v);
-extern int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed);
-extern int __cdecl main_InitRuntime(void);
-extern int __cdecl main_CreateGameWindowAndDevice(int topmost);
-extern int __cdecl main_PumpWindowMessages(void);
-extern void __cdecl main_SetLanguageByName(char* language);
-extern Rec6* __cdecl gm_GetStatRecord(Rec6* dst, int idx);
-extern void __cdecl main_RunGameLoop(int v);
-extern void __cdecl main_SetScreensaverActive(void* p);
+extern char* fcn_0064e790(char* s, int c);
+extern int atoi(char* s);
+extern int gm_RandomMod(int n);
+extern int gm_FindHeadIconIndex(char* name);
+extern void hst_SetHistoryScrollModeFlag(unsigned char v);
+extern int main_CreateWindow(HINSTANCE inst, int unused, int windowed);
+extern int main_InitRuntime(void);
+extern int main_CreateGameWindowAndDevice(int topmost);
+extern int main_PumpWindowMessages(void);
+extern void main_SetLanguageByName(char* language);
+extern Rec6* gm_GetStatRecord(Rec6* dst, int idx);
+extern void main_RunGameLoop(int v);
+extern void main_SetScreensaverActive(void* p);
 extern short nt_ServerPort;
 extern char str_patrizier_MANN2[16];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0053cf50 */
-int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)
 {
     return 0;
 }
@@ -125,7 +125,7 @@ extern char str_BERUF[8];
 #endif
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDE 0x0052b320 */
-int __stdcall WinMain(void *instance, void *previous, char *command, int show)
+int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 {
 	char text[0x100];
 	char pbuf[0x8c];

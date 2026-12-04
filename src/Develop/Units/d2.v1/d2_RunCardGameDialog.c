@@ -32,32 +32,32 @@
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned short *)(a))
 #define F(a) (*(float *)(a))
-ENTITY_TABLE_ENTRY*__cdecl gm_GetEntityTableEntry(char *);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_OpenPokerDialog(void);
-int __cdecl gm_InitCardGame(char *, void *);
-unsigned short __cdecl gm_StepCardGameRound(void);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl d2_ShowModalMessageBox(char *, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_ShowPokerHandsDialog(void);
-void __cdecl d2_LayoutCardGameRow(int, int, void *);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetControlValue(int);
+ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(char *);
+int gm_CalcPersonWealth(unsigned short);
+int gm_AmountToUnits(int, unsigned char);
+int gm_ConvertUnitsToAmount(int, int);
+float gm_RandomFloat01(void);
+int gm_RandomMod(unsigned short);
+int d2_LoadForm(int, int, char *);
+void d2_CenterDialogWindows(int);
+void io_FormatTextBuffer(char *, int, ...);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void *, int);
+void d2_DestroyForm(int);
+int d2_OpenPokerDialog(void);
+int gm_InitCardGame(char *, void *);
+unsigned short gm_StepCardGameRound(void);
+void d2_SetElementEnabled(int, int);
+int d2_ShowModalMessageBox(char *, int);
+void d2_SetFormVisibility(int, int);
+int d2_ShowPokerHandsDialog(void);
+void d2_LayoutCardGameRow(int, int, void *);
+int d2_SetForm(int, int);
+int d2_GetControlValue(int);
 
 /* ADDRESS: GOLDTL 0x005e6e00 */
 /* ADDRESS: GOLDDE 0x005c80b0 */
-int __cdecl d2_RunCardGameDialog(void)
+int d2_RunCardGameDialog(void)
 {
     char text[256], prompt[256];
     ENTITY_TABLE_ENTRY* entry;

@@ -2,15 +2,15 @@
 extern int vfs_RootDir;
 extern char d3_ResolvedAssetPath[];
 
-char* __cdecl d3_AppendVfsAssetPath(char*, char*);
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-int __cdecl fcn_004011f0(void*, void*);
-char* __cdecl vfs_ReadCString(void*, char*);
-void __cdecl CloseVfsStream(void*);
+char* d3_AppendVfsAssetPath(char*, char*);
+void* vfs_Tfopen(const char*, const char*, void*);
+int fcn_004011f0(void*, void*);
+char* vfs_ReadCString(void*, char*);
+void CloseVfsStream(void*);
 
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDE 0x004417e0 */
-void __cdecl d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
+void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 {
 	void* f;
 	int w;

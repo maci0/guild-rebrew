@@ -1,8 +1,8 @@
-void __cdecl ch_EnsureCharacterMeshes(int);
-void __cdecl d3_RemoveObjectAnimation(int, int);
+void ch_EnsureCharacterMeshes(int);
+void d3_RemoveObjectAnimation(int, int);
 
 /* ADDRESS: GOLD 0x004059c0 */
-void __cdecl ch_ClearSittingAnimation(int s)
+void ch_ClearSittingAnimation(int s)
 {
 	int a;
 

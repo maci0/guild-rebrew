@@ -1,9 +1,9 @@
 #include <string.h>
 
-void __cdecl evt_LogScriptError(void*, int, char*);
-void* __cdecl evt_AllocateLocalVariable(void*, int, int, int*);
-void __cdecl evt_RequestScriptExit(char*);
-void* __cdecl evt_EvaluateExpression(int);
+void evt_LogScriptError(void*, int, char*);
+void* evt_AllocateLocalVariable(void*, int, int, int*);
+void evt_RequestScriptExit(char*);
+void* evt_EvaluateExpression(int);
 
 
 
@@ -49,11 +49,11 @@ typedef struct EvtSymbol {
 /* Native Gold argument storage, diagnostics and interpreter entries. */
 #define ADDR_679518 0x5f8760
 #define ADDR_6794EC 0x5f8734
-#define evt_EvaluateExpression ((void *(__cdecl *)(int))0x429f30)
-#define evt_AllocateLocalVariable ((void *(__cdecl *)(void *, int, int, int *))0x4276a0)
+#define evt_EvaluateExpression ((void *(*)(int))0x429f30)
+#define evt_AllocateLocalVariable ((void *(*)(void *, int, int, int *))0x4276a0)
 
 /* Inferred name: creates a call frame and binds its script arguments. */
-void __cdecl evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
+void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 {
 	EvtSymbol* sym;
 	EvtCallFrame* slot;

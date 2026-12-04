@@ -5,10 +5,10 @@ extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 extern int d2_ScreenHalfWidth;
 extern int d2_ScreenHalfHeight;
-void __cdecl d2_MoveElement(int, int, int);
+void d2_MoveElement(int, int, int);
 
 /* ADDRESS: GOLD 0x004756a0 */
-void __cdecl d2_CenterWindowAxes(int index, unsigned char flags)
+void d2_CenterWindowAxes(int index, unsigned char flags)
 {
     GOLD_GUI_WINDOW* window;
     int x;

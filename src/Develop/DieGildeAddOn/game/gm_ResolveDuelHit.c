@@ -5,15 +5,15 @@
 
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/Units/d3/d3_object.h"
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
-int __cdecl d3sm_GetObjectSuperMap(char*);
-float __cdecl gm_CalcEntityFlatDistance(char*, unsigned int);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-unsigned int __cdecl cut_RandMod(unsigned int);
-int __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void* __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
+WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
+int d3sm_GetObjectSuperMap(char*);
+float gm_CalcEntityFlatDistance(char*, unsigned int);
+unsigned short* gm_FindEntityActiveItem(char*);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+unsigned int cut_RandMod(unsigned int);
+int d3snd_QueueSound(int, int, char*, int, int);
+void* sb_PlayVoice(char*, char*, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 extern char str_Daneben_s[10];
 extern char str_K_C2C_SCHMERZ[15];
@@ -22,8 +22,8 @@ extern char str_Treffer[8];
 extern char str_kampf_ausweichen_seite[23];
 extern char str_kampf_stich_abwehr[19];
 extern char str_schuss_s[9];
-int __cdecl io_FormatTextBuffer(void*, ...);
-void __cdecl d2_ShowStatusBanner(char*);
+int io_FormatTextBuffer(void*, ...);
+void d2_ShowStatusBanner(char*);
 
 /* Message-dialog handler: look up the topic text and the current page, pick
    the reply text by message kind, then lay out the portrait, the speaker and
@@ -39,7 +39,7 @@ void __cdecl d2_ShowStatusBanner(char*);
 #endif
 /* ADDRESS: GOLDTL 0x004d4950 */
 /* ADDRESS: GOLDDE 0x004c18a0 */
-void __cdecl gm_ResolveDuelHit(int ctx)
+void gm_ResolveDuelHit(int ctx)
 {
     char* v3;
     unsigned short* v4;

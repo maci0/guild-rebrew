@@ -75,17 +75,17 @@ struct Node {
 	int i220;
 };
 
-void __cdecl vfs_WriteByte(int, unsigned char);
-void __cdecl vfs_WriteCString(int, char*);
-void __cdecl vfs_WriteInt32(int, int);
-void __cdecl vfs_WriteVec3(int, float*);
-void __cdecl vfs_WriteInt(int, int);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl d3_WriteEventTable(int, void*);
+void vfs_WriteByte(int, unsigned char);
+void vfs_WriteCString(int, char*);
+void vfs_WriteInt32(int, int);
+void vfs_WriteVec3(int, float*);
+void vfs_WriteInt(int, int);
+void ReportClientMessage(const char*);
+void d3_WriteEventTable(int, void*);
 
 /* ADDRESS: GOLDTL 0x00446540 */
 /* ADDRESS: GOLDDE 0x0043dfa0 */
-void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
+void d3_WriteSceneNodeTree(int stream, Node* n)
 {
 	char buf[0x100];
 	char* p;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -19,11 +19,11 @@ typedef struct
 
 extern int g_14abad4;
 
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
+void d2_InitPlayerBar(int, int);
+void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 
 /* ADDRESS: GOLDDE 0x005825b0 */
-void __cdecl d2_SelectPickpocketTarget(int building)
+void d2_SelectPickpocketTarget(int building)
 {
 	Req req;
 

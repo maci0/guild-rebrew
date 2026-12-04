@@ -2,10 +2,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d3_SetObjectRotation(char*, char*);
+void d3_SetObjectRotation(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004329b0 */
-void __cdecl d3_RegisterSceneObjectTl(char* o)
+void d3_RegisterSceneObjectTl(char* o)
 {
 	if (*(int*) (o + 0x218) == 3 && d3_ActiveCamera == 0) {
 		d3_SetActiveCamera(o);

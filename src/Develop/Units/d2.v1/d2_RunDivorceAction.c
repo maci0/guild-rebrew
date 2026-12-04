@@ -8,26 +8,26 @@ extern double dbl_0_08;
 extern double dbl_neg_0_04;
 extern char str_dollar_C[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSetAttribute(void);
-int __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(void*, int);
-int __cdecl gm_CheckEntityStock(void*, int, char);
-int __cdecl gm_AccumulateTyped2(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_RequestModifyHealth(int, int);
+void cm_RequestChangeAttribute(void);
+int cm_SendSetAttribute(void);
+int cm_RequestMoveCredits(int, int, char, int);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void d2_DestroyForm(int);
+int d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(void*, int);
+int gm_CheckEntityStock(void*, int, char);
+int gm_AccumulateTyped2(char*);
 
 typedef struct {
 	int sel;
@@ -48,7 +48,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x005d52d0 */
 /* ADDRESS: GOLDDE 0x005b6b30 */
-int __cdecl d2_RunDivorceAction(char* p)
+int d2_RunDivorceAction(char* p)
 {
 	float w;
 	DivorceDlgSel s;

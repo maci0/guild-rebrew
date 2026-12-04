@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short __cdecl gm_RandomMod(int n);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_GetKindRecord(int type, int* out);
-void __cdecl cm_BeginPacketFieldDelta(char* off, int v);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
-void __cdecl cm_RequestChangeAttribute(void);
+unsigned short gm_RandomMod(int n);
+float gm_RandomFloat01(void);
+int gm_GetKindRecord(int type, int* out);
+void cm_BeginPacketFieldDelta(char* off, int v);
+void cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x0057a890 */
 /* ADDRESS: GOLDDE 0x005606f0 */
-int __cdecl he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
+int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 {
 	int type;
 	int other;

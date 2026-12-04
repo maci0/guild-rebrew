@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-typedef int (__cdecl* fcn_004fa5b0_fn)(char*, int);
+typedef int (* fcn_004fa5b0_fn)(char*, int);
 
 /* ADDRESS: GOLDDE 0x004e6390 */
-int __cdecl gm_CheckPrivilege(int index, char* a2, int a3)
+int gm_CheckPrivilege(int index, char* a2, int a3)
 {
 	if (index >= 0x3a) {
 		return 0x40;

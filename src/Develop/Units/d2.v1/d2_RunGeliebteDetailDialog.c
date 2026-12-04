@@ -16,29 +16,29 @@ extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
 
-int __cdecl d2_LoadForm(int a, int b, const char* name);
-void __cdecl d2_SetForm(int dialog, int slot);
-void __cdecl d2_InitWindowBounds(int screen);
-void __cdecl d2_CenterDialogWindows(int dialog);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateButtonRow(int screen, int a, int* out, int count, int b,
+int d2_LoadForm(int a, int b, const char* name);
+void d2_SetForm(int dialog, int slot);
+void d2_InitWindowBounds(int screen);
+void d2_CenterDialogWindows(int dialog);
+void d2_SetOverlayAnimation(int a, int b);
+int io_AppendText(char*, ...);
+void d2_CreateButtonRow(int screen, int a, int* out, int count, int b,
 	int c);
-void __cdecl d2_BuildPersonStatusDesc(void* desc);
-void __cdecl d2_DrawPersonCard(int x, int y, int screen, int id, void* desc,
+void d2_BuildPersonStatusDesc(void* desc);
+void d2_DrawPersonCard(int x, int y, int screen, int id, void* desc,
 	int flag);
-int __cdecl gm_LookupEntityRecordById(unsigned int id);
-int __cdecl he_StartHandlungSearch(int a, int b, int c);
-void __cdecl d2_SetElementEnabled(int value, int flag);
-char* __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-int __cdecl d2_ShowModalMessageBox(char* text, int flag);
-void* __cdecl d2_OpenTargetPicker(void* desc, int a, int b, int c);
-int __cdecl d2_CheckActionBlocker(void* p, int flag);
-int __cdecl cm_SendSetHE(int mode, int arg);
-void __cdecl gm_ModifyHealth(int handle, int value);
-void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-int __cdecl cm_GetCommandStatus(int handle);
-int __cdecl main_RunFrameLoop(int func, int id);
+int gm_LookupEntityRecordById(unsigned int id);
+int he_StartHandlungSearch(int a, int b, int c);
+void d2_SetElementEnabled(int value, int flag);
+char* io_FormatTextBuffer(char* buf, int id, ...);
+int d2_ShowModalMessageBox(char* text, int flag);
+void* d2_OpenTargetPicker(void* desc, int a, int b, int c);
+int d2_CheckActionBlocker(void* p, int flag);
+int cm_SendSetHE(int mode, int arg);
+void gm_ModifyHealth(int handle, int value);
+void cm_RequestCopyEntityData(int a, int b, int c, int d);
+int cm_GetCommandStatus(int handle);
+int main_RunFrameLoop(int func, int id);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -49,7 +49,7 @@ int __cdecl main_RunFrameLoop(int func, int id);
 
 /* ADDRESS: GOLDTL 0x0059fa80 */
 /* ADDRESS: GOLDDE 0x00584900 */
-void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
+void d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 {
 	unsigned int v3;
 	unsigned int v4;

@@ -19,29 +19,29 @@ extern char gm_InWorldHud;
 extern int gm_MissionCheckTriggerFlag;
 extern signed char gm_SelectedMissionIndex;
 
-Spec* __cdecl gm_LookupMissionSpec(int op);
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_CheckStatRankThreshold(char* t, Spec* s);
-int __cdecl ai_FilterRankCandidateLimit(char* t, Cmd* c, Spec* s);
-int __cdecl gm_HasMinDynastyWealth(char* t, Spec* s);
-int __cdecl gm_HasMinEntityGold(char* t, Spec* s);
-int __cdecl gm_HasSkillThreshold(char* t, Spec* s);
-int __cdecl gm_HasMissionOfficeWithinLimit(char* t, Cmd* c, Spec* s);
-int __cdecl gm_HasMatureCategory2Building(char* t, Spec* s);
-int __cdecl gm_HasThreeFullyEquippedBuildings(char* t, Spec* s);
-int __cdecl gm_CheckCombinedAmountThreshold(char* t, Spec* s);
-int __cdecl gm_CheckPrimaryAmountThreshold(int id, char* thr);
-int __cdecl gm_HasMinOwnedEntityPercent(char* t, Spec* s);
-int __cdecl gm_HasThreeType7Entities(char* t, Cmd* c, Spec* s);
-int __cdecl gm_HasBuildingGroupMonopoly(char* t, Spec* s);
-int __cdecl gm_HasAllCategoryBuildings(char* t, Cmd* c, Spec* s);
-int __cdecl gm_CheckCityStatThresholds(char* t, Spec* s);
-int __cdecl gm_CheckEconomyCandidateLimit(char* t, Cmd* c, Spec* s);
+Spec* gm_LookupMissionSpec(int op);
+char* gm_LookupEntityRecordById(int id);
+int gm_CheckStatRankThreshold(char* t, Spec* s);
+int ai_FilterRankCandidateLimit(char* t, Cmd* c, Spec* s);
+int gm_HasMinDynastyWealth(char* t, Spec* s);
+int gm_HasMinEntityGold(char* t, Spec* s);
+int gm_HasSkillThreshold(char* t, Spec* s);
+int gm_HasMissionOfficeWithinLimit(char* t, Cmd* c, Spec* s);
+int gm_HasMatureCategory2Building(char* t, Spec* s);
+int gm_HasThreeFullyEquippedBuildings(char* t, Spec* s);
+int gm_CheckCombinedAmountThreshold(char* t, Spec* s);
+int gm_CheckPrimaryAmountThreshold(int id, char* thr);
+int gm_HasMinOwnedEntityPercent(char* t, Spec* s);
+int gm_HasThreeType7Entities(char* t, Cmd* c, Spec* s);
+int gm_HasBuildingGroupMonopoly(char* t, Spec* s);
+int gm_HasAllCategoryBuildings(char* t, Cmd* c, Spec* s);
+int gm_CheckCityStatThresholds(char* t, Spec* s);
+int gm_CheckEconomyCandidateLimit(char* t, Cmd* c, Spec* s);
 
 /* ADDRESS: GOLD 0x004b4f00 */
 /* ADDRESS: GOLDTL 0x004b5070 */
 /* ADDRESS: GOLDDE 0x004a3360 */
-int __cdecl gm_CheckMissionCondition(Cmd* c)
+int gm_CheckMissionCondition(Cmd* c)
 {
 	Spec* s;
 	char* t;

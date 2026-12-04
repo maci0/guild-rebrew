@@ -28,11 +28,11 @@ extern char evt_CurrentScript[];
 #include "../../../Units/Error/error.h"
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-int __cdecl d3_FreeMeshObject(int);
-int __cdecl evt_LogScriptError(void*, int, char*);
+int d3_FreeMeshObject(int);
+int evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040ead0 */
-int __cdecl cm_ExKillSpieler(int cmd)
+int cm_ExKillSpieler(int cmd)
 {
 	void* e;
 	e = m_is_tracked(*(int*) cmd);

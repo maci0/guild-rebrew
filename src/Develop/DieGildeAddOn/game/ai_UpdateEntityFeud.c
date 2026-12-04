@@ -9,26 +9,26 @@
 extern unsigned char g_entity_base[];
 extern int gm_DifficultyLevel;
 
-int __cdecl gm_IsNpcEntityState(void*);
-int __cdecl amt_GetEffectiveRoleLevel(int, int);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl he_NotifyFeudDeclared(void*, void*);
-void* __cdecl he_NotifyFeudEscalated(void*, void*);
-void __cdecl he_NotifyFeudEnded(void*, void*);
+int gm_IsNpcEntityState(void*);
+int amt_GetEffectiveRoleLevel(int, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_AppendPacketFieldValue(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestCopyEntityData(int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int he_NotifyFeudDeclared(void*, void*);
+void* he_NotifyFeudEscalated(void*, void*);
+void he_NotifyFeudEnded(void*, void*);
 
 
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 
 /* ADDRESS: GOLDTL 0x0047d2a0 */
 /* ADDRESS: GOLDDE 0x0046c260 */
-AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
+AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 {
 	ENTITY_SLOT* entity;
 	register char* h;

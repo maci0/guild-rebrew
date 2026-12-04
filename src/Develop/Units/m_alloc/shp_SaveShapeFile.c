@@ -1,13 +1,13 @@
-void* __cdecl _wfopen(const char*, const char*);
-int __cdecl fseek(void*, int, int);
-int __cdecl fwrite(const void*, int, int, void*);
-int __cdecl fclose(void*);
+void* _wfopen(const char*, const char*);
+int fseek(void*, int, int);
+int fwrite(const void*, int, int, void*);
+int fclose(void*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* ADDRESS: GOLDTL 0x00479ff0 */
-int __cdecl shp_SaveShapeFile(const char* name, char* data)
+int shp_SaveShapeFile(const char* name, char* data)
 {
 	void* f;
 

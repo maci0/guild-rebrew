@@ -4,10 +4,10 @@
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
-void __cdecl d3_SetNodePosition(char*, int*);
+void d3_SetNodePosition(char*, int*);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #ifdef REBREW_GOLD
-void __cdecl d3_UpdateObjectLighting(char*);
+void d3_UpdateObjectLighting(char*);
 #endif
 #include <stdio.h>
 #include <string.h>
@@ -22,36 +22,36 @@ void __cdecl d3_UpdateObjectLighting(char*);
 #define ch_RunAnimationScript ch_RunAnimationScript
 #endif
 
-int __cdecl d3_GetContextIndex(void*);
-void __cdecl ch_EnsureCharacterMeshes(char*);
-CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
-void __cdecl evt_LogScriptError(char*, int, const char*);
+int d3_GetContextIndex(void*);
+void ch_EnsureCharacterMeshes(char*);
+CH_ACTION_RECORD* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
+void evt_LogScriptError(char*, int, const char*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 
-char* __cdecl d3sm_GetObjectSuperMap(char*);
+char* d3sm_GetObjectSuperMap(char*);
 #include "Develop/Units/d3/client_scene_transform.h"
-void __cdecl d3_SetObjectRotation(char*, float*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-void __cdecl d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
+void d3_SetObjectRotation(char*, float*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 extern float flt_0_0;
 #include "Develop/Units/d3/d3_animation.h"
 
 #include "Develop/Units/d3/d3_camera.h"
 extern char d3_Universes[];
 
-char __cdecl d3_SetObjectVisible(char*, char);
+char d3_SetObjectVisible(char*, char);
 
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-int __cdecl d3_RemoveObjectAnim(char*);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, float*);
+int d3_RemoveObjectAnim(char*);
 
 
 extern char str_empty[];
-D3_OBJECT* __cdecl d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
-void __cdecl d3_InvalidateSubTreeFlags(char*, int);
-void __cdecl ch_PreloadCharacterMotions(char*, int, ...);
+D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+void d3_InvalidateSubTreeFlags(char*, int);
+void ch_PreloadCharacterMotions(char*, int, ...);
 
 
 #ifndef REBREW_SERVER
@@ -69,7 +69,7 @@ void __cdecl ch_PreloadCharacterMotions(char*, int, ...);
 extern char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDDE 0x00404490 */
-CH_QUEUE_SLOT* __cdecl ch_GetFreeQueueEntry(void)
+CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void)
 {
 	int i;
 
@@ -86,7 +86,7 @@ CH_QUEUE_SLOT* __cdecl ch_GetFreeQueueEntry(void)
 
 
 /* ADDRESS: GOLDDE 0x004044d0 */
-int __cdecl ch_RemoveQueueEntry(char* task)
+int ch_RemoveQueueEntry(char* task)
 {
     char* next;
     char* previous;
@@ -127,7 +127,7 @@ clear:
 
 
 /* ADDRESS: GOLDDE 0x00404540 */
-int __cdecl ch_ClearActionQueue(void* character)
+int ch_ClearActionQueue(void* character)
 {
 	void* e;
 
@@ -147,7 +147,7 @@ int __cdecl ch_ClearActionQueue(void* character)
 
 
 /* ADDRESS: GOLDDE 0x004045e0 */
-char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
+char* ch_InsertAction(char* object, char* position, int kind, ...)
 {
     /* Native initializes this fallback value only for an unregistered kind. */
     int original_kind;
@@ -225,7 +225,7 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
 
 /* Drops an object onto the ground of its map cell; returns the cell type. */
 /* ADDRESS: GOLDDE 0x004047b0 */
-int __cdecl ch_PlaceOnGround(void* object, int force)
+int ch_PlaceOnGround(void* object, int force)
 {
 	char* obj;
 	char* map;
@@ -268,7 +268,7 @@ int __cdecl ch_PlaceOnGround(void* object, int force)
 
 
 /* ADDRESS: GOLDDE 0x004048c0 */
-int __cdecl ch_ExecuteAction(char* e)
+int ch_ExecuteAction(char* e)
 {
 	CH_ACTION* t;
 	char* s;
@@ -294,11 +294,11 @@ int __cdecl ch_ExecuteAction(char* e)
 }
 
 
-int __cdecl ch_QueueStandUpAnimation(char* p, char* s);
+int ch_QueueStandUpAnimation(char* p, char* s);
 
 
 /* ADDRESS: GOLDDE 0x00405350 */
-int __cdecl ch_CancelActionQueue(char* e)
+int ch_CancelActionQueue(char* e)
 {
 	CH_ACTION* t;
 

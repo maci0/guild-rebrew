@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl msx_FindWaveDriverIndex(char*);
+int msx_FindWaveDriverIndex(char*);
 
 /* ADDRESS: GOLD 0x0042c200 */
-int __cdecl fcn_0042c200(char* a1)
+int fcn_0042c200(char* a1)
 {
 	int i;
 	int j;

@@ -33,24 +33,24 @@ extern char s_6aade4[];
 extern char s_6811b0[];
 extern char s_6b5c60[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ClearWindowChildren(int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_AddObjekt(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_CheckEntityStock(Player*, int, char);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+void d2_ClearWindowChildren(int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+char* gm_AddObjekt(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int d2_GetWindowListItem(int, int, int);
+int gm_CheckEntityStock(Player*, int, char);
+void d2_EnterBuildingObjekt(char*, int, char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058d930 */
-void __cdecl d2_OpenRathausGebInfo(void)
+void d2_OpenRathausGebInfo(void)
 {
 	int flag;
 	Row rows[128];

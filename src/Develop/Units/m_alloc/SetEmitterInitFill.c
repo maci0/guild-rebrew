@@ -9,10 +9,10 @@ typedef struct {
 } S4105a0;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040f3a0 */
-int __cdecl SetEmitterInitFill(S4105a0** a1, char* fill)
+int SetEmitterInitFill(S4105a0** a1, char* fill)
 {
 	S4105a0* emitter;
 

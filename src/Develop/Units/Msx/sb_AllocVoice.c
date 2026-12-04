@@ -5,10 +5,10 @@ typedef SOUND_VOICE Voice;
 
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl msx_InitSample(int h);
+void msx_InitSample(int h);
 
 /* ADDRESS: GOLDDE 0x0041f830 */
-Voice* __cdecl sb_AllocVoice(void)
+Voice* sb_AllocVoice(void)
 {
 	Voice* best;
 	int i;

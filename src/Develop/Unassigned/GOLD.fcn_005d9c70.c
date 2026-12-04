@@ -1,10 +1,10 @@
-int __cdecl d2_ClearInteractionSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl fcn_005d8de0(char* obj);
+int d2_ClearInteractionSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void fcn_005d8de0(char* obj);
 extern int sv_ClickedObjekt;
 /* ADDRESS: GOLD 0x005d9c70 */
-void __cdecl d2_RunCurseContactDialog(char *p)
+void d2_RunCurseContactDialog(char *p)
 {
     int status;
     d2_ClearInteractionSlots();

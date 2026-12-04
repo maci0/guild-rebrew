@@ -4,20 +4,20 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_FreeAction(char*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_RegisterApEvent(int, char*, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_FreeAction(char*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void gm_AddTime(void*, int, int, int);
+int cm_SendSetHE(int, char*);
+int cm_GetCommandStatus(int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_RegisterApEvent(int, char*, int, int);
 
 /* ADDRESS: GOLD 0x0054eae0 */
 /* ADDRESS: GOLDTL 0x00556b40 */
 /* ADDRESS: GOLDDE 0x0053cef0 */
-void __cdecl he_RunAction0x6f(char* e)
+void he_RunAction0x6f(char* e)
 {
 	char buf[0x200];
 	ENTITY_SLOT* a;

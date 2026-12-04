@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-char* __cdecl fcn_00423a50(char* s)
+char* fcn_00423a50(char* s)
 {
 	char* g;
 	char* p;

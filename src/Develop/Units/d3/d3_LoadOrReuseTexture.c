@@ -47,16 +47,16 @@ typedef struct Col {
 	unsigned char d;
 } Col;
 
-char* __cdecl d3_FindTextureByName(const char*);
-int __cdecl d3_ResolveTexturePath(char*);
-int __cdecl d3_AllocTextureSlot(unsigned int, int*);
-void __cdecl d3_AddRefTexture(Tex*, char);
-void __cdecl d3_LoadAnimatedTextureFrames(Tex*, unsigned int, unsigned int, unsigned int);
-unsigned char __cdecl vfs_ReadBmpInfo(int, unsigned int*, int*, unsigned int*);
+char* d3_FindTextureByName(const char*);
+int d3_ResolveTexturePath(char*);
+int d3_AllocTextureSlot(unsigned int, int*);
+void d3_AddRefTexture(Tex*, char);
+void d3_LoadAnimatedTextureFrames(Tex*, unsigned int, unsigned int, unsigned int);
+unsigned char vfs_ReadBmpInfo(int, unsigned int*, int*, unsigned int*);
 
 /* ADDRESS: GOLDTL 0x0045c5b0 */
 /* ADDRESS: GOLDDE 0x00451560 */
-Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsigned int flags2)
+Tex* d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsigned int flags2)
 {
 	unsigned char c26;
 	unsigned char c25;

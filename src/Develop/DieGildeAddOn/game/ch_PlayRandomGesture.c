@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x0053fd20 */
-void __cdecl ch_PlayRandomGesture(ENTITY_SLOT* o)
+void ch_PlayRandomGesture(ENTITY_SLOT* o)
 {
 	switch (gm_RandomMod(4)) {
 	case 0:

@@ -13,12 +13,12 @@ extern char str_contact_DROHBRIEF[];
 extern char str_contact_PAMPHLET[];
 extern char str_contact_RHETORIK[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunTalenteDialog(int, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_RunTalenteDialog(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00584730 */
-void __cdecl d2_RunRhetoricActionsHud(int entity, int mode)
+void d2_RunRhetoricActionsHud(int entity, int mode)
 {
 	int x;
 	int y;

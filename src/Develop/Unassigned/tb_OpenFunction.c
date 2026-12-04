@@ -3,7 +3,7 @@ extern char str_tb_OpenFunction_Too_many_TimeBaseProcs[];
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x00427c60 */
-int __cdecl tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
+int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 {
 	int i;
 

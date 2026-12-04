@@ -4,7 +4,7 @@
 // SIZE 0x40
 struct cb_57eba0 {
 	char pad[0x3c];
-	int (__cdecl* fn)(int*);
+	int (* fn)(int*);
 };
 
 // SIZE 0x1c
@@ -18,7 +18,7 @@ extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDTL 0x0057eba0 */
 /* ADDRESS: GOLDDE 0x00564970 */
-int __cdecl d2_DispatchTutorialEvent(int a, int b, int c, int d)
+int d2_DispatchTutorialEvent(int a, int b, int c, int d)
 {
 	int buf[4];
 

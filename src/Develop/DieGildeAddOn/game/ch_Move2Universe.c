@@ -3,20 +3,20 @@
 
 extern char d3_Universes[];
 
-void __cdecl ReportClientMessage(const char* msg);
+void ReportClientMessage(const char* msg);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* __cdecl d3_FindSceneObject(char* a, int b, char* c, char* d);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-char __cdecl SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
+char* d3_FindSceneObject(char* a, int b, char* c, char* d);
+void d3_TransformPoint(char* src, char* pos, float* out);
+char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 extern char str_ch_Move2Universe_invalid_combination_of_ids_and_2[117];
 extern char str_ch_Move2Universe_invalid_combination_of_ids_and[117];
 extern char str_ch_Move2Universe_Could_not_change_universe[49];
 extern char str_dummy_EINGANG[14];
 extern char str_ch_Move2Universe_Invalid_universe_0[43];
-void __cdecl ch_SetPosition(char* obj, float* position, int flag);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl ch_SetVisible(char* obj, int shown);
+void ch_SetPosition(char* obj, float* position, int flag);
+void d3_SelectSceneContext(int a, int b);
+void ch_SetVisible(char* obj, int shown);
 
 #if defined(REBREW_GOLDDE)
 #define MOVE_DEFAULT_NAME ((void*)0x620880)
@@ -26,7 +26,7 @@ void __cdecl ch_SetVisible(char* obj, int shown);
 
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDE 0x00406530 */
-void __cdecl ch_Move2Universe(char* a0)
+void ch_Move2Universe(char* a0)
 {
 	char* action;
 	char* character;

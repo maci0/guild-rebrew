@@ -40,12 +40,12 @@ extern unsigned short ch_PathGoalNode;
 extern unsigned short ch_PathMeetNode;
 extern float ch_PathHeuristicScale;
 
-unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node);
-void __cdecl ReversePathLinks(PathGrid* grid, unsigned short node);
+unsigned short ExpandPathNode(PathGrid* grid, unsigned short node);
+void ReversePathLinks(PathGrid* grid, unsigned short node);
 
 /* ADDRESS: GOLDTL 0x004214c0 */
 /* ADDRESS: GOLDDE 0x0041e390 */
-unsigned short __cdecl RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
+unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
 	int t;
 	int i;

@@ -6,10 +6,10 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b4470 */
-void __cdecl cm_RequestMoveSlot(char* source)
+void cm_RequestMoveSlot(char* source)
 {
 	char buf[0x9c];
 

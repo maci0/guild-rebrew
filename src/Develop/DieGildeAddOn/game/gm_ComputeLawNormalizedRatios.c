@@ -1,8 +1,8 @@
 
 
-void __cdecl gm_GetLawEntry(int, int*);
+void gm_GetLawEntry(int, int*);
 
-void __cdecl gm_ComputeLawNormalizedRatios(float* out)
+void gm_ComputeLawNormalizedRatios(float* out)
 {
 	int buf[9];
 	int i;

@@ -19,10 +19,10 @@ typedef struct
 #pragma pack(pop)
 // SIZE 0x20
 
-int __cdecl gv_EnqueueSlotCommand(void*);
+int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004de600 */
-int __cdecl gv_RequestRentGrave(int entity, BUILDING_RECORD* graveyard, int slotType, short duration, int price)
+int gv_RequestRentGrave(int entity, BUILDING_RECORD* graveyard, int slotType, short duration, int price)
 {
 	GV_RENT_GRAVE_MSG msg;
 

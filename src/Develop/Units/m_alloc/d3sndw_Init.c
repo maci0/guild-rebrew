@@ -3,11 +3,11 @@
 
 extern unsigned short d3sndw_SlotCount;
 extern char str_d3sndw_Init[];
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDDE 0x004171c0 */
-int __cdecl d3sndw_Init(unsigned short n)
+int d3sndw_Init(unsigned short n)
 {
 	int cnt;
 	int len;

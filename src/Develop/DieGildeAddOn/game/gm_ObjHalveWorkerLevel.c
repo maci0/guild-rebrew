@@ -17,15 +17,15 @@ typedef struct Ent {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-void __cdecl io_FormatTextBuffer(char*, int);
-int __cdecl d2_RunCityScrollMapDialog(int, int*, char*, int, int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+void io_FormatTextBuffer(char*, int);
+int d2_RunCityScrollMapDialog(int, int*, char*, int, int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
+int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x005be3a0 */
-int __cdecl gm_ObjHalveWorkerLevel(char* cmd, char* arg)
+int gm_ObjHalveWorkerLevel(char* cmd, char* arg)
 {
 	char val;
 	int desc[20];

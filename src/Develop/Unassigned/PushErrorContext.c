@@ -5,7 +5,7 @@ extern char *err_TraceStackEnd;
 
 
 /* ADDRESS: GOLDTL 0x0042e120 */
-void __cdecl PushErrorContext(char *msg, char *module, int line)
+void PushErrorContext(char *msg, char *module, int line)
 {
     if (err_TraceStackTop >= err_TraceStackEnd) {
         __asm { int 3 }

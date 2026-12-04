@@ -23,12 +23,12 @@ extern unsigned char d3_TextureMipSkip;
 extern char* d3_TextureBank;
 extern int d3_DefaultMipLevels;
 
-int __cdecl d3_ResolveTexturePath(char* name);
-void __cdecl d3_SyncClonedTextureHandles(Tex* a0);
+int d3_ResolveTexturePath(char* name);
+void d3_SyncClonedTextureHandles(Tex* a0);
 
 /* ADDRESS: GOLDTL 0x0045ce90 */
 /* ADDRESS: GOLDDE 0x00451e40 */
-void __cdecl d3_LoadTextureSurfaceTl(Tex* texture)
+void d3_LoadTextureSurfaceTl(Tex* texture)
 {
 	Tex* p;
 	int obj;

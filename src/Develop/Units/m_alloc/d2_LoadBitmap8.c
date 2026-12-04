@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern char str_gfx_bitmap[];
 
-void* __cdecl m_alloc(unsigned int, char*);
-unsigned char __cdecl d2_GetBMPData(void* a0, void* a1, int a3);
+void* m_alloc(unsigned int, char*);
+unsigned char d2_GetBMPData(void* a0, void* a1, int a3);
 
 
 /* ADDRESS: GOLDTL 0x00475740 */
-void* __cdecl d2_LoadBitmap8(void* src)
+void* d2_LoadBitmap8(void* src)
 {
 	unsigned int dim;
 	void* p;

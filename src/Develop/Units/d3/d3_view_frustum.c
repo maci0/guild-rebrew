@@ -4,7 +4,7 @@
 
 
 /* ADDRESS: GOLD 0x004391d0 */
-void __cdecl d3_UpdateViewFrustum(void)
+void d3_UpdateViewFrustum(void)
 {
 	double angle_x;
 	double angle_y;
@@ -104,7 +104,7 @@ void __cdecl d3_UpdateViewFrustum(void)
 
 
 /* ADDRESS: GOLD 0x00439650 */
-unsigned char __cdecl d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
+unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 {
     unsigned char mask;
     unsigned char common;
@@ -159,9 +159,9 @@ unsigned char __cdecl d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 #else
 #include <math.h>
 
-double __cdecl atan2(double, double);
-double __cdecl sin(double);
-double __cdecl cos(double);
+double atan2(double, double);
+double sin(double);
+double cos(double);
 
 extern float d3_ViewportHalfWidth;
 extern float d3_ViewportHalfHeight;
@@ -198,7 +198,7 @@ extern float d3_FrameMaxDepth;
  * viewport, the four corner rays and the near and far planes. */
 /* ADDRESS: GOLDTL 0x00437bc0 */
 /* ADDRESS: GOLDDE 0x00430e10 */
-void __cdecl d3_UpdateViewFrustum(void)
+void d3_UpdateViewFrustum(void)
 {
 	double angle_x;
 	double angle_y;
@@ -277,7 +277,7 @@ void __cdecl d3_UpdateViewFrustum(void)
  * When the ray set is not culled, stores the extreme depths. */
 /* ADDRESS: GOLDTL 0x00437ee0 */
 /* ADDRESS: GOLDDE 0x00431130 */
-unsigned char __cdecl d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
+unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 {
 	Mask f;
 	Mask common;

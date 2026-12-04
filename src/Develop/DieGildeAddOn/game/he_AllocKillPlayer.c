@@ -12,14 +12,14 @@ struct pos14 {
 };
 #pragma pack()
 
-char* __cdecl gm_LookupEntityRecordById(int);
+char* gm_LookupEntityRecordById(int);
 #include "Develop/Units/Error/error_message.h"
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl he_FreeAction(char*);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00554320 */
-void __cdecl he_AllocKillPlayer(char* e)
+void he_AllocKillPlayer(char* e)
 {
 	char* o;
 

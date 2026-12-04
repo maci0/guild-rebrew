@@ -2,17 +2,17 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short* __cdecl d2_OpenTargetPicker(unsigned int*, char*, int, int);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+unsigned short* d2_OpenTargetPicker(unsigned int*, char*, int, int);
+int gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005dd2f0 */
 /* ADDRESS: GOLDDE 0x005be890 */
 /* ADDRESS: GOLD 0x005d0dc0 */
-unsigned int __cdecl gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
+unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 {
 	unsigned int q[20];
 	char buf[0x100];

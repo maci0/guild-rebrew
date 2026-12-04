@@ -3,11 +3,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+unsigned char* gm_LookupEntityRecordById(int id);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e39d0 */
-int __cdecl he_HandleDivorceRequest(unsigned char* entity, int* request)
+int he_HandleDivorceRequest(unsigned char* entity, int* request)
 {
 	int i;
 	int id;

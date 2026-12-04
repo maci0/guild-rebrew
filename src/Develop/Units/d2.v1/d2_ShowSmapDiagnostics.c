@@ -22,17 +22,17 @@ extern char s_6ab5f8[];
 extern char s_6ab5cc[];
 extern char s_6ab588[];
 
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d3_VisitSceneObjects(char*, int, int, void*, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_UpdateWindowDrag(char*);
-void __cdecl d2_CloseWindow(int);
+int d2_CreateWindow(int, int, int, int, int);
+void d2_SetElementFont(int, int);
+void d3_VisitSceneObjects(char*, int, int, void*, int);
+int io_AppendText(char*, ...);
+void d3_TransformPoint(char*, char*, float*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
+int main_RunFrameLoop(void*, int);
+int d2_UpdateWindowDrag(char*);
+void d2_CloseWindow(int);
 
-void __cdecl d2_ShowSmapDiagnostics(void)
+void d2_ShowSmapDiagnostics(void)
 {
 	int w;
 	int x;

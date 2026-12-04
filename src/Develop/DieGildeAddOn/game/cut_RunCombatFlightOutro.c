@@ -5,10 +5,10 @@ extern char str_cutscenes_kampf_Kampf_outro_flug_esc[];
 
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-char* __cdecl evt_LoadGfxScript(char*);
+char* evt_LoadGfxScript(char*);
 
 /* ADDRESS: GOLDDE 0x004c0200 */
-void __cdecl cut_RunCombatFlightOutro(void)
+void cut_RunCombatFlightOutro(void)
 {
 	char* p;
 

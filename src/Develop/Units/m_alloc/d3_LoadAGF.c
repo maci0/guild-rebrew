@@ -14,12 +14,12 @@ extern char str_d3_io_LoadAGF_texset[22];
 extern char str_d3_io_LoadAGF_texref[22];
 extern char str_BGF[5];
 
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-void __cdecl CloseVfsStream(void*);
-void __cdecl d3_FinalizeStockObjectMesh(void*, int);
-void __cdecl d3_LoadFlInfoChunks(void*, void*);
-char __cdecl d3_CheckVfsHeaderFlag(char*);
-int __cdecl d3_LoadOrReuseTexture(char*, int, int, int);
+void* vfs_Tfopen(const char*, const char*, void*);
+void CloseVfsStream(void*);
+void d3_FinalizeStockObjectMesh(void*, int);
+void d3_LoadFlInfoChunks(void*, void*);
+char d3_CheckVfsHeaderFlag(char*);
+int d3_LoadOrReuseTexture(char*, int, int, int);
 /* Texture record of the .BGF chunk block, native stride 0xe0. */
 typedef struct BGF_TEX {
 	char name_000[0x40];
@@ -102,7 +102,7 @@ typedef struct BGF_OBJ {
 	char unbekannt_2a2[2];
 } BGF_OBJ;
 
-BGF_OBJ* __cdecl d3_LoadFastChunk(char*, char*, char*, int, int);
+BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
 
 #if defined(REBREW_GOLDDE)
 #define AGF_STREAM 0x6612fc
@@ -119,7 +119,7 @@ BGF_OBJ* __cdecl d3_LoadFastChunk(char*, char*, char*, int, int);
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044b480 */
 /* ADDRESS: GOLDDE 0x00441920 */
-BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
+BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
 	int namecount)
 {
 	char buf[0x120];

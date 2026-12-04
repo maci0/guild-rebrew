@@ -26,11 +26,11 @@ extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 extern unsigned char* lpGebaeudePROT;
 
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_CheckEntityType(unsigned char*);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
-void __cdecl cm_SendCopyEntityData(char*);
+int gm_RandomMod(int);
+int gm_CheckEntityType(unsigned char*);
+char* he_StartHandlungSearch(int, int, int, int, int);
+float gm_GetHireWage(unsigned char*, int, int, int);
+void cm_SendCopyEntityData(char*);
 
 /* Offers a building slot to the local player: counts the records and work
  * slots already bound to the entity's owner, and either reports the pending
@@ -56,7 +56,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 #endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDE 0x00475fb0 */
-void __cdecl ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
+void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 {
 	char msg[0xf8];
 	char* ent;

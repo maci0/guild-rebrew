@@ -11,11 +11,11 @@ extern int io_MouseBottomBound;
 extern short d2_ViewportWidth;
 /* ADDRESS: GOLD 0x00fb9070 */
 extern short d2_ScreenHeight;
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_SetMouseTooltip(char* text);
-extern void __cdecl d2_ShowStatusBanner(char *);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_SetMouseTooltip(char* text);
+extern void d2_ShowStatusBanner(char *);
 /* ADDRESS: GOLD 0x00520f50 */
-void __cdecl d2_ResetScreenInputState(void)
+void d2_ResetScreenInputState(void)
 {
     d2_SetOverlayAnimation(0, 0);
     ResetDisplayCounters();

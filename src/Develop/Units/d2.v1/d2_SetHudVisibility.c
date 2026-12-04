@@ -23,9 +23,9 @@ extern int d2_HudCompassButtonId;
 extern int d2_HudPlayerTitleButtonId;
 extern int d2_HudTreasuryLabelId;
 
-void __cdecl d2_SetFormVisibility(int h, int v);
+void d2_SetFormVisibility(int h, int v);
 
-void __cdecl d2_SetHudVisibility(int show)
+void d2_SetHudVisibility(int show)
 {
 	int i;
 

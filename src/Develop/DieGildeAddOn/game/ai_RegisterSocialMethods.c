@@ -4,12 +4,12 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 
-int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
-int __cdecl ai_StartBlutrache(void);
+int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
+int ai_StartBlutrache(void);
 
 /* ADDRESS: GOLDTL 0x004abff0 */
 /* ADDRESS: GOLDDE 0x0049a330 */
-int __cdecl ai_RegisterSocialMethods(char* e)
+int ai_RegisterSocialMethods(char* e)
 {
 	AM_METHOD d;
 

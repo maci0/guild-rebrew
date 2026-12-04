@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* evt_CurrentScript;
-int __cdecl sb_PrepareVoice(int a, int b);
-int __cdecl sb_StartVoice(int o, int a, int b);
+int sb_PrepareVoice(int a, int b);
+int sb_StartVoice(int o, int a, int b);
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/client_sound.h"
 
 /* ADDRESS: GOLDDE 0x0040fdc0 */
-int __cdecl PlaySample3D(int* a, int* b, int* c, int* d)
+int PlaySample3D(int* a, int* b, int* c, int* d)
 {
 	int o;
 

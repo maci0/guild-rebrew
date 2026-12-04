@@ -4,11 +4,11 @@ extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern OctRef* d3_OctreeHeap;
 extern unsigned int d3_OctreeHeapSize;
 
-void __cdecl d3_SiftDownOctreeHeap();
+void d3_SiftDownOctreeHeap();
 
 /* ADDRESS: GOLDTL 0x0041c290 */
 /* ADDRESS: GOLDDE 0x00419f30 */
-void __cdecl d3_ReduceOctreeColors(unsigned int limit)
+void d3_ReduceOctreeColors(unsigned int limit)
 {
 	unsigned char lvl;
 	unsigned char lvl1;

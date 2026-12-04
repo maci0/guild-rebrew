@@ -20,12 +20,12 @@ typedef struct {
 	char p80[0x78];
 } STREIFE_REDIRECT_MSG;
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl ch_StartMovement(int, int, int, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+void he_AssignActionSlot(char*, int, int, int);
+void cm_SendCancelCharacterActions(int);
+void ch_StartMovement(int, int, int, int, int, int);
+int cm_SendSetHE(int, char*);
+void cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 
 #if defined(REBREW_GOLD)
 #define STREIFE_SELECTION_BEGIN 0x770cec
@@ -36,7 +36,7 @@ void __cdecl cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 #endif
 /* ADDRESS: GOLDTL 0x00531320 */
 /* ADDRESS: GOLDDE 0x00519ca0 */
-void __cdecl he_RedirectStreifeSelection(void)
+void he_RedirectStreifeSelection(void)
 {
 	STREIFE_REDIRECT_MSG msg;
 	int* cursor;

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_QueuedCommandCount;
 
-void __cdecl cm_StepCommandQueue(void);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x004e8b80 */
-void __cdecl gm_CollectAllTaxes(void)
+void gm_CollectAllTaxes(void)
 {
 	int buf[4];
 	int i;

@@ -14,15 +14,15 @@ extern int d3_CurrentFloor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_ReleaseSkyDomeBuffers(int a);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_RebuildFloorMeshes(int a);
-void __cdecl d3_CreateSkyDomeBuffers(int a);
+void d3_ReleaseSkyDomeBuffers(int a);
+void d3_SelectSceneContext(int a, int b);
+void d3_RebuildFloorMeshes(int a);
+void d3_CreateSkyDomeBuffers(int a);
 #include "Develop/Units/d3/client_lighting.h"
 
 /* ADDRESS: GOLDTL 0x0043b360 */
 /* ADDRESS: GOLDDE 0x00434120 */
-char __cdecl d3_ResetDeviceObjects(void)
+char d3_ResetDeviceObjects(void)
 {
 	char* o;
 	int saved;

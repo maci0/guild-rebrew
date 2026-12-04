@@ -7,26 +7,26 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-char* __cdecl ahm_GetWorkshopOwner(char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_AmountToUnits(int, unsigned char);
+char* ahm_GetWorkshopOwner(char*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_AmountToUnits(int, unsigned char);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
-void __cdecl ahm_SendSetFloatValue(char*, float);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
+void ahm_SendSetFloatValue(char*, float);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0056c4c0 */
-int __cdecl d2_RunDomizilSkillDialog(char* e, int* unused)
+int d2_RunDomizilSkillDialog(char* e, int* unused)
 {
 	int r;
 	int ok;

@@ -3,15 +3,15 @@ extern char str_cutscenes_hochzeit_hochzeit_exit_esc[];
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl sb_StopVoice(int, int);
-void __cdecl sb_ReleaseSampleBank(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl evt_StopScriptIfActive(int);
-int __cdecl evt_StartGfxScript(char*, char*);
-void __cdecl cut_WaitForScript(int);
+void sb_StopVoice(int, int);
+void sb_ReleaseSampleBank(int);
+void d2_DestroyForm(int);
+void evt_StopScriptIfActive(int);
+int evt_StartGfxScript(char*, char*);
+void cut_WaitForScript(int);
 
 /* ADDRESS: GOLDDE 0x004cea00 */
-int __cdecl cut_ReleaseSceneContexts(int* scene)
+int cut_ReleaseSceneContexts(int* scene)
 {
 	cut_FadeToBlack();
 	if (scene[3] != 0)

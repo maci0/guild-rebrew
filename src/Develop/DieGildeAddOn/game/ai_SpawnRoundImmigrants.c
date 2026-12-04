@@ -29,23 +29,23 @@ extern int gm_DifficultyLevel;
 extern int gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 
-extern void *__cdecl memset(void *p, int v, u32 n);
-int __cdecl rand(void);
+extern void *memset(void *p, int v, u32 n);
+int rand(void);
 
-int __cdecl gm_RandomMod();
-float __cdecl gm_RandomFloat01();
-int __cdecl cm_GetCommandStatus();
-int __cdecl cm_GetCommandResult();
-int __cdecl cm_BeginPacketFieldDelta();
-int __cdecl cm_AppendPacketFieldDelta();
-int __cdecl cm_RequestAllocSpieler();
-int __cdecl cm_RequestMoveCredits();
-int __cdecl cm_RequestChangeAttribute();
-int __cdecl gm_GetRangeStatId();
-int __cdecl gm_CalculateGebaeudeValue();
-int __cdecl gm_GetTypeProductValue();
-int __cdecl cm_StepCommandQueue();
-int __cdecl gm_ReplenishPersonFunds();
+int gm_RandomMod();
+float gm_RandomFloat01();
+int cm_GetCommandStatus();
+int cm_GetCommandResult();
+int cm_BeginPacketFieldDelta();
+int cm_AppendPacketFieldDelta();
+int cm_RequestAllocSpieler();
+int cm_RequestMoveCredits();
+int cm_RequestChangeAttribute();
+int gm_GetRangeStatId();
+int gm_CalculateGebaeudeValue();
+int gm_GetTypeProductValue();
+int cm_StepCommandQueue();
+int gm_ReplenishPersonFunds();
 
 #define REC_SIZE 0xa9
 
@@ -73,7 +73,7 @@ int __cdecl gm_ReplenishPersonFunds();
 
 /* ADDRESS: GOLDTL 0x00547770 */
 /* ADDRESS: GOLDDE 0x0052dcd0 */
-void __cdecl ai_SpawnRoundImmigrants(void)
+void ai_SpawnRoundImmigrants(void)
 {
     int cnt2[33];
     int cnt[33];

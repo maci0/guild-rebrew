@@ -15,38 +15,38 @@ extern unsigned char* lpGebaeudePROT;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct unit;
-BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
-int __cdecl gm_GetMsgField(char* objekt, char* eintrag);
-void __cdecl io_FormatTextBuffer(char* text, int format, ...);
-unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-char* __cdecl gm_FindBuildingPrimarySlot(char* objekt);
-char* __cdecl gm_FindBuildingOwner(int objekt);
-int __cdecl gm_eval_SlotVoll(char* objekt, int ware, int menge);
-void __cdecl gm_AddTime(pos14_7f4c00* zeit, int a, int b, int c);
-int __cdecl gm_CompareGameTime(pos14_7f4c00* a, pos14_7f4c00* b);
-int __cdecl gm_CalcElapsedWorkMinutes(pos14_7f4c00* a, pos14_7f4c00* b, int modus);
-int __cdecl gm_GetBuildingTechEffect(unsigned char* objekt, int art, int modus);
-void __cdecl cm_RequestCopyEntityData(int besitzer, int objekt, int menge, int modus);
-char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_GetEntityHealthRatio(char* objekt);
-float __cdecl ahm_CalcRecipeProductivityBonus(char* objekt, int ware);
-int __cdecl gm_HasActiveSpecialObject(char* objekt, int id);
-int __cdecl gm_HasActiveSpecialObjectOnEntity(char* objekt, int id);
-int __cdecl he_HasZigeunerAction0x9f(char* objekt);
-void __cdecl gm_CountBuildingWorkers(char* objekt);
-float __cdecl gm_CalcAvgEntityFavor(int besitzer, int anzahl, int* ids);
-struct unit* __cdecl he_StartHandlungSearch(int anzahl, ...);
-void __cdecl he_FreeAction(struct unit* objekt);
-int __cdecl cm_SendSellObjekt(int a, int b, int ware, int menge, char besitzer, int modus);
-int __cdecl cm_SendProdObjekt(int objekt, int ware, int menge);
-int __cdecl he_MessageBoxQuickjump(int id, int arg, char* text, unsigned char flags,
+BUILDING_RECORD* gm_SearchTable67(int id);
+int gm_GetMsgField(char* objekt, char* eintrag);
+void io_FormatTextBuffer(char* text, int format, ...);
+unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
+char* gm_FindBuildingPrimarySlot(char* objekt);
+char* gm_FindBuildingOwner(int objekt);
+int gm_eval_SlotVoll(char* objekt, int ware, int menge);
+void gm_AddTime(pos14_7f4c00* zeit, int a, int b, int c);
+int gm_CompareGameTime(pos14_7f4c00* a, pos14_7f4c00* b);
+int gm_CalcElapsedWorkMinutes(pos14_7f4c00* a, pos14_7f4c00* b, int modus);
+int gm_GetBuildingTechEffect(unsigned char* objekt, int art, int modus);
+void cm_RequestCopyEntityData(int besitzer, int objekt, int menge, int modus);
+char* gm_LookupEntityRecordById(int id);
+float gm_GetEntityHealthRatio(char* objekt);
+float ahm_CalcRecipeProductivityBonus(char* objekt, int ware);
+int gm_HasActiveSpecialObject(char* objekt, int id);
+int gm_HasActiveSpecialObjectOnEntity(char* objekt, int id);
+int he_HasZigeunerAction0x9f(char* objekt);
+void gm_CountBuildingWorkers(char* objekt);
+float gm_CalcAvgEntityFavor(int besitzer, int anzahl, int* ids);
+struct unit* he_StartHandlungSearch(int anzahl, ...);
+void he_FreeAction(struct unit* objekt);
+int cm_SendSellObjekt(int a, int b, int ware, int menge, char besitzer, int modus);
+int cm_SendProdObjekt(int objekt, int ware, int menge);
+int he_MessageBoxQuickjump(int id, int arg, char* text, unsigned char flags,
     int typ, int x, int y, char* name, char* bild);
-void __cdecl he_AssignActionSlot(char* objekt, int a, int besitzer, char* ereignis);
+void he_AssignActionSlot(char* objekt, int a, int besitzer, char* ereignis);
 
 /* Field offsets and names below are inferred from the complete native body.
  * The original event type and its complete allocation remain unresolved. */
 /* ADDRESS: GOLDDE 0x00557820 */
-void __cdecl he_RunProduktion(char* e)
+void he_RunProduktion(char* e)
 {
     BUILDING_RECORD* gebaeude;
     int anzahl;

@@ -1,17 +1,17 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-char* __cdecl gm_SearchTable67(int);
-int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl cm_SendRawEntityPacket(char*, int, char*);
+char* gm_SearchTable67(int);
+int gm_CheckEntityType(char*);
+char* gm_QueryEntities(int, int, int, int);
+char* gm_SetupEntityQuery(char*);
+void cm_SendRawEntityPacket(char*, int, char*);
 
 
 /* ADDRESS: GOLD 0x004e48b0 */
 /* ADDRESS: GOLDTL 0x004e6240 */
 /* ADDRESS: GOLDDE 0x004d2a90 */
-void __cdecl he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
+void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra)
 {
 	char message[0xf8];
 	char buf[0x800];

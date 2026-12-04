@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void __cdecl cm_SendSetHE(int, char*);
+void cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -7,12 +7,12 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x00535850 */
-void __cdecl he_AcceptDuell(char* o, ENTITY_SLOT* a, ENTITY_SLOT* b)
+void he_AcceptDuell(char* o, ENTITY_SLOT* a, ENTITY_SLOT* b)
 {
 	char buf[0x400];
 

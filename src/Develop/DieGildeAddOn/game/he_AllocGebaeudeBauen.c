@@ -16,18 +16,18 @@ struct pos14 {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl gm_AddTime(struct pos14*, int, int, int);
+char* he_StartHandlungSearch(int, int, int, ...);
+char* he_fn_Handlung(void);
+void gm_AddTime(struct pos14*, int, int, int);
 #include "Develop/DieGildeAddOn/game/client_placement.h"
-int __cdecl d3_CollectUnusedSceneObjects(char*, char*);
-int __cdecl d3_FindNearestSceneObject(char*, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_FreeAction(char*);
+int d3_CollectUnusedSceneObjects(char*, char*);
+int d3_FindNearestSceneObject(char*, char*);
+void d3_SelectSceneContext(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00559b80 */
-void __cdecl he_AllocGebaeudeBauen(char* u)
+void he_AllocGebaeudeBauen(char* u)
 {
 	char text[0x80];
 	char list[0x400];

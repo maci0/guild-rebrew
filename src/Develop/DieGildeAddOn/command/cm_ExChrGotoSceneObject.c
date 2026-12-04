@@ -4,22 +4,22 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-char* __cdecl ch_FindCharacterByName(char*);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl init_EnsureObjektSceneContext(char*);
-int __cdecl init_AllocateGebaeudeSceneSlot(char*);
-int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d3_UpdateEntityTextureVariant(char*);
-char* __cdecl ch_CreateAction(char*, int, ...);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_TransformPoint(char*, char*, char*);
+char* ch_FindCharacterByName(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+int init_EnsureObjektSceneContext(char*);
+int init_AllocateGebaeudeSceneSlot(char*);
+int gm_CheckEntityType(char*);
+char* gm_LookupEntityRecordById(int);
+void d3_UpdateEntityTextureVariant(char*);
+char* ch_CreateAction(char*, int, ...);
+void d3_SelectSceneContext(int, int);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_TransformPoint(char*, char*, char*);
 
 /* ADDRESS: GOLDTL 0x004ca560 */
 /* ADDRESS: GOLDDE 0x004b7d40 */
-int __cdecl cm_ExChrGotoSceneObject(char* x, char* out)
+int cm_ExChrGotoSceneObject(char* x, char* out)
 {
 	char buf[0x80];
 	char* o;

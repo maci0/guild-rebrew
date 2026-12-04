@@ -5,7 +5,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x00455750 */
-void __cdecl d3_DestroyEffect(char* object)
+void d3_DestroyEffect(char* object)
 {
 	char* owner;
 

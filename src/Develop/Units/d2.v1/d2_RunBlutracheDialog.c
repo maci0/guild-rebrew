@@ -31,28 +31,28 @@ extern int gm_TargetPersonTypeMask, g_66601c;
 extern char str_Locations_zigeuner_blutrache[29];
 extern char str_RAUSWURF[9];
 extern char str_WAHRSAGERIN_FLUCH_0_d[23];
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl d2_ShowGreenMessageBox(int, int, int);
-char* __cdecl d2_OpenTargetPicker(int*, int, int, void*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl gm_GetBuildingSlotCapacity(char*);
-int __cdecl d2_GetControlValue(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CheckEntityStock(char*, int, unsigned char);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+void d2_ShowGreenMessageBox(int, int, int);
+char* d2_OpenTargetPicker(int*, int, int, void*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int gm_GetBuildingSlotCapacity(char*);
+int d2_GetControlValue(int);
+void io_FormatTextBuffer(char*, int, ...);
+int io_AppendText(char*, ...);
+int gm_CheckEntityStock(char*, int, unsigned char);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void cm_SendCopyEntityData(void*);
+void d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c6d10: addresses read from its body (D18) */
 #define ADDR_14B5A24 0x145a984
@@ -81,7 +81,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x005e5a50 */
 /* ADDRESS: GOLDDE 0x005c6d10 */
-void __cdecl d2_RunBlutracheDialog(char* entity)
+void d2_RunBlutracheDialog(char* entity)
 {
 	char text[512];
 	char buf[100];

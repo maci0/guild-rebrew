@@ -1,10 +1,10 @@
 extern int d2_EntityStatusPopupWinIds[0x20];
 
 
-void __cdecl d2_CloseWindow(int);
+void d2_CloseWindow(int);
 
 /* ADDRESS: GOLDDE 0x004bcf60 */
-void __cdecl d2_CloseAllEntityStatusPopups(void)
+void d2_CloseAllEntityStatusPopups(void)
 {
 	int a;
 	int v;

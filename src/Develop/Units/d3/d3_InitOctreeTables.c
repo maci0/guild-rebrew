@@ -6,7 +6,7 @@ extern unsigned int* d3_OctreeSqDiffTable;
 
 /* ADDRESS: GOLDTL 0x0041bdc0 */
 /* ADDRESS: GOLDDE 0x00419a60 */
-void __cdecl d3_InitOctreeTables(void)
+void d3_InitOctreeTables(void)
 {
 	int i;
 

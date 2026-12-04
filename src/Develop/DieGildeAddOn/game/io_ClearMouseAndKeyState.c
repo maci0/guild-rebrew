@@ -11,7 +11,7 @@
 /* ADDRESS: GOLD 0x00410690 */
 /* ADDRESS: GOLDTL 0x00411740 */
 /* ADDRESS: GOLDDE 0x004103a0 */
-void __cdecl io_ClearMouseAndKeyState(void)
+void io_ClearMouseAndKeyState(void)
 {
 	*(int*) ((char*) &io_RightButtonReleased + 12) = 0;
 	*(int*) ((char*) &io_PolledRightButtonReleased + 12) = 0;

@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0041f9d0 */
 /* ADDRESS: GOLDDE 0x0041ca30 */
-char* __cdecl FindVideoByWindow(void* hwnd)
+char* FindVideoByWindow(void* hwnd)
 {
     char* node;
     char* result;

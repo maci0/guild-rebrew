@@ -2,18 +2,18 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_FindSceneObject(int, int, int, int*);
-void __cdecl d3_TransformPoint(char*, char*, int*);
-int __cdecl gm_SelectEntityHeadSet(int);
-char* __cdecl ch_CreateAtPosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d3_UpdateEntityTextureVariant(char*);
-void __cdecl ch_AssignHeadIcon(char*);
+void d3_SelectSceneContext(int, int);
+int d3_FindSceneObject(int, int, int, int*);
+void d3_TransformPoint(char*, char*, int*);
+int gm_SelectEntityHeadSet(int);
+char* ch_CreateAtPosition(char*, float*);
+void d3_SetObjectRotation(char*, int*);
+void d3_UpdateEntityTextureVariant(char*);
+void ch_AssignHeadIcon(char*);
 
 /* ADDRESS: GOLDTL 0x004fe2e0 */
 /* ADDRESS: GOLDDE 0x004e9d60 */
-int __cdecl ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName)
+int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName)
 {
 	int savedContext;
 	int found;

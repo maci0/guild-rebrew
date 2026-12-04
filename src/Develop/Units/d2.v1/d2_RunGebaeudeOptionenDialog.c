@@ -73,47 +73,47 @@ extern float flt_0_1;
 extern float flt_9_0;
 extern double dbl_0_5;
 
-void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
-int __cdecl gm_GetBuildingTypeCategory(int a);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int a);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl gm_CalculateGebaeudeValue(char* ent, int kind);
-int __cdecl gm_CanBuildBuildingType(int a, int b);
-int __cdecl he_StartHandlungSearch(int a, int b, int c);
-int __cdecl he_fn_Handlung(void);
-void* __cdecl gm_SearchTable67(int a);
-int __cdecl gm_GetEntityMood(char* ent);
-void __cdecl d2_SetForm(int a, int b);
-int __cdecl io_AppendText(int id, ...);
-void __cdecl io_FormatTextBuffer(char* out, int id, ...);
-int __cdecl d2_ShowModalMessageBox(char* text, int mode);
-int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
-void __cdecl d2_SetElementEnabled(int a, int b);
-void __cdecl d2_SetFormVisibility(int a, int b);
-void __cdecl d2_DestroyForm(int a);
-int __cdecl d2_GetControlValue(int a);
-void __cdecl cm_BeginPacketFieldDelta(char* ent, int id);
-void __cdecl cm_AppendCommandSyncField(int a, int b, int c, void* d);
-void __cdecl cm_RequestMoveCredits(int a, int b, int c, int d);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendCopyEntityData(void* msg);
-void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
-void __cdecl gm_BuyBuilding(int a, int b, int c, int d, int e);
-int __cdecl gm_AccumulateTyped2(char* a);
-void __cdecl d2_RunTechTreeDialog(int a, int b);
-void __cdecl d2_ShowSellGebaeudeDialog(char* a);
+void d2_DispatchTutorialInput(int a, int b, int c, int d);
+int gm_GetBuildingTypeCategory(int a);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int a);
+void d2_SetOverlayAnimation(int a, int b);
+int gm_CalculateGebaeudeValue(char* ent, int kind);
+int gm_CanBuildBuildingType(int a, int b);
+int he_StartHandlungSearch(int a, int b, int c);
+int he_fn_Handlung(void);
+void* gm_SearchTable67(int a);
+int gm_GetEntityMood(char* ent);
+void d2_SetForm(int a, int b);
+int io_AppendText(int id, ...);
+void io_FormatTextBuffer(char* out, int id, ...);
+int d2_ShowModalMessageBox(char* text, int mode);
+int d2_GetWindowListItem(int dlg, int a, int b);
+void d2_SetElementEnabled(int a, int b);
+void d2_SetFormVisibility(int a, int b);
+void d2_DestroyForm(int a);
+int d2_GetControlValue(int a);
+void cm_BeginPacketFieldDelta(char* ent, int id);
+void cm_AppendCommandSyncField(int a, int b, int c, void* d);
+void cm_RequestMoveCredits(int a, int b, int c, int d);
+void cm_RequestChangeAttribute(void);
+void cm_SendCopyEntityData(void* msg);
+void cm_SendSetGebBesitzer(int a, int b, int c);
+void gm_BuyBuilding(int a, int b, int c, int d, int e);
+int gm_AccumulateTyped2(char* a);
+void d2_RunTechTreeDialog(int a, int b);
+void d2_ShowSellGebaeudeDialog(char* a);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_Panel_gebaeude_optionen_pergament[34];
-void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* a);
-void __cdecl d2_RunSellGebaeudeDialog(char* a);
-void __cdecl d2_ShowTechTreeEffects(int a);
-void __cdecl d2_RunFireExtinguishDialog(char* a);
-int __cdecl main_RunFrameLoop(void* fn, int message);
+void d2_RunBuildingUpgradeDialog(unsigned char* a);
+void d2_RunSellGebaeudeDialog(char* a);
+void d2_ShowTechTreeEffects(int a);
+void d2_RunFireExtinguishDialog(char* a);
+int main_RunFrameLoop(void* fn, int message);
 
 /* ADDRESS: GOLDTL 0x005c3f10 */
 /* ADDRESS: GOLDDE 0x005a6350 */
-void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
+void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 {
 	Vars v;
 	Msg st;

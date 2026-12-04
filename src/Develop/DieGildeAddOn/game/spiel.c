@@ -11,13 +11,13 @@
 
 #pragma intrinsic(memcpy, memset)
 
-typedef int(__cdecl* ALLOCFN)(int, int, int);
+typedef int(* ALLOCFN)(int, int, int);
 
-void __cdecl gm_InitObjektHersteller(void);
-void __cdecl gm_KillAllSpieler(void);
+void gm_InitObjektHersteller(void);
+void gm_KillAllSpieler(void);
 extern unsigned int g_player_record_src;
 extern unsigned int g_player_record_dst;
-extern void __cdecl srv_SeedRandomWithTime(void);
+extern void srv_SeedRandomWithTime(void);
 
 extern int g_citizen_count;
 extern unsigned char g_current_season;
@@ -40,49 +40,49 @@ extern unsigned char g_entity_type_bytes[1];
 #include "game_structs.h"
 #define Record LinkedNode
 
-void __cdecl m_FreeTracked(void*);
-void* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CleanupBuildingEntity(unsigned char*);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+void m_FreeTracked(void*);
+void* gm_FindNextFilteredEntity(void);
+int gm_CleanupBuildingEntity(unsigned char*);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 
 extern int g_entity_id_counter;
 
 
 
-int __cdecl amt_ClearEntityLinks(char* entity);
-int __cdecl compute_size(char* pkt);
-char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3);
-char* __cdecl gm_AllocRaum(char* geb, int obj_id);
-int __cdecl gm_CheckEntityType(unsigned char* entity_ptr);
-int __cdecl gm_FreeObjectListRecursive(LinkedNode** head);
+int amt_ClearEntityLinks(char* entity);
+int compute_size(char* pkt);
+char* gm_AllocObjekt(int parent_id, int type, int param3);
+char* gm_AllocRaum(char* geb, int obj_id);
+int gm_CheckEntityType(unsigned char* entity_ptr);
+int gm_FreeObjectListRecursive(LinkedNode** head);
 /* Keep the original declaration position in the shared implementation. */
-int __cdecl gm_GetBuildingTypeCategory(int arg1);
-short* __cdecl gm_GetEntityTableEntry(char* param);
+int gm_GetBuildingTypeCategory(int arg1);
+short* gm_GetEntityTableEntry(char* param);
 
-int __cdecl gm_RandomMod(unsigned short n);
-int __cdecl gm_RemoveObjectByType(int a, int b);
-char* __cdecl gm_SearchStruct(void);
+int gm_RandomMod(unsigned short n);
+int gm_RemoveObjectByType(int a, int b);
+char* gm_SearchStruct(void);
 #define SPIEL_EARLY_STAT_DECLARATIONS /* Preserve the original VC6 declaration order. */
-unsigned short* __cdecl gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...);
+unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...);
 
 
 extern int g_active_player_count; 
 extern unsigned char g_current_season; 
 
-void* __cdecl gm_FindNextFilteredEntity(void);
-void* __cdecl gm_NextEntityQueryMatch(void);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+void* gm_FindNextFilteredEntity(void);
+void* gm_NextEntityQueryMatch(void);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 extern int g_query_filter_max_id; 
 extern int g_query_filter_owner; 
 extern unsigned short g_query_filter_type; 
 
-unsigned short __cdecl gm_GetEntityType(short* entity);
+unsigned short gm_GetEntityType(short* entity);
 
 extern unsigned char gm_QueryFilterState;
 
-void* __cdecl gm_NextEntityQueryMatch(void);
+void* gm_NextEntityQueryMatch(void);
 
 extern int g_query_limit; 
 
@@ -93,9 +93,9 @@ extern int g_query_limit;
 extern int gm_NextObjectId;   
 
 
-char* __cdecl gm_AllocateObjectSlot(void);
-short* __cdecl gm_ResolveParentEntity(short*);
-int __cdecl sprintf(char* buffer, const char* format, ...); 
+char* gm_AllocateObjectSlot(void);
+short* gm_ResolveParentEntity(short*);
+int sprintf(char* buffer, const char* format, ...); 
 
 
 
@@ -117,26 +117,26 @@ extern int g_dynasty_scan_count;
 extern int g_dynasty_name; 
 
 
-void* __cdecl gm_FindNextFilteredEntity(void);
+void* gm_FindNextFilteredEntity(void);
 
-void __cdecl m_FreeTracked(void*);
-int __cdecl gm_CleanupBuildingEntity(unsigned char*);
-void* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl gv_Free3Fields(void* param);
-unsigned short* __cdecl gm_SetupEntityQuery(unsigned char*);
-int __cdecl gv_AllocGraveyardField(char* geb);
-void __cdecl gv_SpawnEntities(char* geb, int param);
-void __cdecl gm_SetBuildingWorkerLimits(unsigned char* geb);
-void __cdecl gm_AllocBuildingDefaults(unsigned char* geb);
+void m_FreeTracked(void*);
+int gm_CleanupBuildingEntity(unsigned char*);
+void* gm_NextEntityQueryMatch(void);
+void gv_Free3Fields(void* param);
+unsigned short* gm_SetupEntityQuery(unsigned char*);
+int gv_AllocGraveyardField(char* geb);
+void gv_SpawnEntities(char* geb, int param);
+void gm_SetBuildingWorkerLimits(unsigned char* geb);
+void gm_AllocBuildingDefaults(unsigned char* geb);
 
-void* __cdecl gm_NextEntityQueryMatch(void);
-unsigned short* __cdecl gm_SetupEntityQuery(unsigned char*);
-void* __cdecl memset(void* dest, int c, unsigned int size);
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-int __cdecl gv_AllocGraveyardField(char* geb);
-void __cdecl gv_SpawnEntities(char* geb, int param);
-void __cdecl gm_SetBuildingWorkerLimits(unsigned char* geb);
-void __cdecl gm_AllocBuildingDefaults(unsigned char* geb);
+void* gm_NextEntityQueryMatch(void);
+unsigned short* gm_SetupEntityQuery(unsigned char*);
+void* memset(void* dest, int c, unsigned int size);
+void* m_alloc(unsigned int size, const char* tag);
+int gv_AllocGraveyardField(char* geb);
+void gv_SpawnEntities(char* geb, int param);
+void gm_SetBuildingWorkerLimits(unsigned char* geb);
+void gm_AllocBuildingDefaults(unsigned char* geb);
 extern int gm_NextObjectId; 
 
 #pragma pack(push, 1)
@@ -149,11 +149,11 @@ struct blk14 {
 #pragma pack(pop)
 
 
-void* __cdecl gm_NextEntityQueryMatch(void);
+void* gm_NextEntityQueryMatch(void);
 
-unsigned short* __cdecl gm_SetupEntityQuery(unsigned char*);
+unsigned short* gm_SetupEntityQuery(unsigned char*);
 
-char* __cdecl gm_FindEntityByOwner(int); 
+char* gm_FindEntityByOwner(int); 
 
 #define PTR_10035A10(idx) (*(unsigned char***) (((idx) * 0x21c) + ((int) g_slot_table + 0x170)))
 #define BYTE_100358A2(idx) (*(unsigned char*) (((idx) * 0x21c) + ((int) g_slot_table + 2)))
@@ -162,27 +162,27 @@ char* __cdecl gm_FindEntityByOwner(int);
 extern int g_query_limit;              
 
 
-int __cdecl gm_EntityAccumulate(void*);
-int __cdecl gm_RemoveLinkedNodeById(int*, int);
+int gm_EntityAccumulate(void*);
+int gm_RemoveLinkedNodeById(int*, int);
 
-void __cdecl gm_KillAllSpieler(void);
+void gm_KillAllSpieler(void);
 
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_LookupEntityRecordById(int);
+int gm_MapEntityStatRange(int);
+int gm_LookupEntityRecordById(int);
 
-int __cdecl sprintf(char* buffer, const char* format, ...); 
+int sprintf(char* buffer, const char* format, ...); 
 
 extern unsigned short* g_entity_table_end; 
 
-int __cdecl gm_LookupEntityRecordById(int);
+int gm_LookupEntityRecordById(int);
 #if defined(REBREW_SERVER)
-void __cdecl gm_AssignBuildingOwner(char*, int, int);
+void gm_AssignBuildingOwner(char*, int, int);
 #endif
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl gm_GetOppositeStatIndex(int);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_AddObjekt(int, int, int);
-void __cdecl gm_KillSpieler(int, int);
+int gm_CheckStatLevel(int, int);
+int gm_GetOppositeStatIndex(int);
+int gm_MapEntityStatRange(int);
+int gm_AddObjekt(int, int, int);
+void gm_KillSpieler(int, int);
 
 
 extern int g_citizen_count; 
@@ -192,17 +192,17 @@ extern double g_const_0_2;
 extern float g_const_0_6; 
 extern double g_const_8; 
 extern double g_const_900; 
-int __cdecl gm_EntityClassCheck(int);
-int __cdecl gm_IsInRange(int);
-double __cdecl gm_RandomFloat01(void);
-float __cdecl gm_RandomQuadratic(void);
-char* __cdecl ahm_InitRandomEntity(void);
-char __cdecl gm_RandomStatModifier(char);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl ahm_ResetEntityState(char*);
-void __cdecl InitNewDynastyEntity(int, void*, unsigned short, void*);
-int __cdecl sprintf(char*, const char*, ...);
+int gm_EntityClassCheck(int);
+int gm_IsInRange(int);
+double gm_RandomFloat01(void);
+float gm_RandomQuadratic(void);
+char* ahm_InitRandomEntity(void);
+char gm_RandomStatModifier(char);
+int gm_MapEntityStatRange(int);
+int gm_LookupEntityRecordById(int);
+void ahm_ResetEntityState(char*);
+void InitNewDynastyEntity(int, void*, unsigned short, void*);
+int sprintf(char*, const char*, ...);
 
 struct traits5 {
 	unsigned char b[5];
@@ -224,17 +224,17 @@ extern unsigned char g_stat_table[780];
 extern int g_next_family_index; 
 extern int gm_CurrentHumanFamilyCount; 
 
-double __cdecl eval_ObjektPreis2Credits(int, unsigned char);
-int __cdecl gm_SumBuildingProductionValues(char*, int);
-int __cdecl gm_EntityQuerySum(int);
-char* __cdecl gm_FindEntityByOwner(int); 
-int __cdecl gm_GetMsgField(char*, char*); 
-int __cdecl ahm_LookupEntityInTable(int); 
+double eval_ObjektPreis2Credits(int, unsigned char);
+int gm_SumBuildingProductionValues(char*, int);
+int gm_EntityQuerySum(int);
+char* gm_FindEntityByOwner(int); 
+int gm_GetMsgField(char*, char*); 
+int ahm_LookupEntityInTable(int); 
 
 
-extern int __cdecl rand(void);
+extern int rand(void);
 
-double __cdecl gm_RandomFloat01(void);
+double gm_RandomFloat01(void);
 extern const float g_const_0_0; 
 
 extern char gm_QueryActive;
@@ -333,7 +333,7 @@ extern char* g_slot_array;
  * fixups, where they have any, still count toward LINK's .reloc reservation. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_CompareGameTime(char* a, char* b)
+int gm_CompareGameTime(char* a, char* b)
 {
 	int ta;
 	int tb;
@@ -353,14 +353,14 @@ int __cdecl gm_CompareGameTime(char* a, char* b)
 }
 #endif
 
-int __cdecl gm_GameTimeMinutesBetween(char* a, char* b)
+int gm_GameTimeMinutesBetween(char* a, char* b)
 {
 	return ((*(int*) b - *(int*) a) * 24 - *(unsigned short*) (a + 4) + *(unsigned short*) (b + 4)) * 60 -
 	       *(int*) (a + 6) + *(int*) (b + 6);
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-void __cdecl gm_PackGameTime(int* src, char* dst)
+void gm_PackGameTime(int* src, char* dst)
 {
 	*(short*) (dst + 2) = (short) *src + 0x578;
 	dst[1] = (char) (*src % 4) * 3 + 1;
@@ -371,7 +371,7 @@ void __cdecl gm_PackGameTime(int* src, char* dst)
 }
 #endif
 
-void __cdecl gm_UnpackGameTime(char* src, char* dst)
+void gm_UnpackGameTime(char* src, char* dst)
 {
 	*(int*) dst = *(short*) (src + 2) - 0x578;
 	*(unsigned short*) (dst + 4) = (unsigned short) *(char*) (src + 4);
@@ -380,22 +380,22 @@ void __cdecl gm_UnpackGameTime(char* src, char* dst)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-void __cdecl gm_AdvanceGameTime(void* clock, int unused, int hours, int minutes, int seconds)
+void gm_AdvanceGameTime(void* clock, int unused, int hours, int minutes, int seconds)
 {
-	void __cdecl sim_AdvanceGameClock(void* clock, int arg2, int arg3, int arg4);
+	void sim_AdvanceGameClock(void* clock, int arg2, int arg3, int arg4);
 
 	(void) unused;
 	sim_AdvanceGameClock(clock, hours, minutes, seconds);
 }
 #endif
 
-int __cdecl gm_GetPackedSeason(char* packed)
+int gm_GetPackedSeason(char* packed)
 {
 	return *(short*) (packed + 2) % 4;
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_GetSeason(int* time)
+int gm_GetSeason(int* time)
 {
 	return *time % 4;
 }
@@ -617,7 +617,7 @@ int __cdecl gm_GetSeason(int* time)
  * terminates; lower bounds report "no terminal states". */
 
 /* ADDRESS: SERVERDE 0x100140f0 */
-void __cdecl gm_InitObjektHersteller(void)
+void gm_InitObjektHersteller(void)
 {
 	int* table_cursor; extern char g_minimum_manufacturer[]; extern char g_manufacturer_types[];
 	int i;
@@ -847,7 +847,7 @@ void __cdecl gm_InitObjektHersteller(void)
  * from the byte instead of zero (711), and keeping `row_index * 0x24d` in
  * `table_offset` rather than inlining it at each use (798). */
 /* ADDRESS: SERVERDE 0x100142f0 */
-int __cdecl gm_Open(char* map_id)
+int gm_Open(char* map_id)
 {
 	unsigned int* src_player_ptr; extern char s_gzip_mode_rb[];
 	unsigned int* dst_player_ptr;
@@ -931,7 +931,7 @@ int __cdecl gm_Open(char* map_id)
 	/* Called through a pointer: with the callee defined earlier in this TU a direct
 	 * call lets the compiler use its register summary and gm_Open sheds ebx
 	 * (859 vs 861 bytes); the reference does not. */
-	((void (__cdecl*)(void)) gm_InitObjektHersteller)();
+	((void (*)(void)) gm_InitObjektHersteller)();
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x53a, "gm_Open(): gm_KillAllSpieler", 1);
 	gm_KillAllSpieler();
 	LogMessageInternal(
@@ -976,14 +976,14 @@ int __cdecl gm_Open(char* map_id)
  * g_current_year, which gm_AllocGebaeude copies whole; the client keeps the same block at 0x7f4c00.
  * The client has it before gm_CompareGameTime; defined before gm_Open, any function changes gm_Open's
  * standalone compile, so it follows gm_Open. */
-void __cdecl gm_GetGameTime(struct blk14* out)
+void gm_GetGameTime(struct blk14* out)
 {
 	*out = *(struct blk14*) &gm_CurrentYear;
 }
 
 /* ADDRESS: GOLDDE 0x004ec9c0 */
 /* ADDRESS: SERVERDE 0x10014570 */
-void __cdecl gm_ResetAllEntities(void)
+void gm_ResetAllEntities(void)
 {
 	int i;
 	EntityQueryRecord* entity_cursor;
@@ -1005,7 +1005,7 @@ void __cdecl gm_ResetAllEntities(void)
 
 /* ADDRESS: GOLDDE 0x004eca00 */
 /* ADDRESS: SERVERDE 0x100145b0 */
-void __cdecl gm_CleanupObjectEntities(void)
+void gm_CleanupObjectEntities(void)
 {
 	int i;
 	void* dynamic;
@@ -1044,7 +1044,7 @@ void __cdecl gm_CleanupObjectEntities(void)
 
 /* ADDRESS: GOLDDE 0x004ecb50 */
 /* ADDRESS: SERVERDE 0x10014680 */
-Record* __cdecl gm_FindRecordById(int id)
+Record* gm_FindRecordById(int id)
 {
 	int i;
 	Record* entity_cursor;
@@ -1067,13 +1067,13 @@ Record* __cdecl gm_FindRecordById(int id)
 
 /* ADDRESS: GOLDDE 0x004ecb90 */
 /* ADDRESS: SERVERDE 0x100146c0 */
-void __cdecl gm_CleanupAllEntities(void)
+void gm_CleanupAllEntities(void)
 {
 	int ent;
 	ent = (int) gm_StartFilteredEntitySearch(1, 6);
 	if (ent) {
 		do {
-			((void(__cdecl*)(unsigned char*)) gm_CleanupBuildingEntity)((unsigned char*) ent);
+			((void(*)(unsigned char*)) gm_CleanupBuildingEntity)((unsigned char*) ent);
 			ent = (int) gm_FindNextFilteredEntity();
 		} while (ent);
 	}
@@ -1101,7 +1101,7 @@ void __cdecl gm_CleanupAllEntities(void)
 
 /* ADDRESS: GOLDDE 0x004ecc20 */
 /* ADDRESS: SERVERDE 0x10014750 */
-int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id)
+int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id)
 {
 	EntityQueryRecord* query_cursor;
 	int i;
@@ -1169,7 +1169,7 @@ int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_
  * bytes of ebx/edi role swap. */
 
 /* ADDRESS: SERVERDE 0x10014830 */
-void __cdecl gm_ObjectsAvailble(int season)
+void gm_ObjectsAvailble(int season)
 {
 	unsigned int ids[8];
 	char* slots;
@@ -1266,7 +1266,7 @@ void __cdecl gm_ObjectsAvailble(int season)
 
 /* Client-only item-category helpers (discarded; see gm_CompareGameTime). */
 
-int __cdecl gm_GetItemCategory(unsigned short* item)
+int gm_GetItemCategory(unsigned short* item)
 {
 	int kinds[16] = { 1, 3, 4, 0xb, 0xd, 0xe, 0x12, 0x13, 0x15, 0x16, 0x1a, 0x1b, 0x1c, 0x1f, 0x21, 0 };
 	char* def;
@@ -1288,7 +1288,7 @@ int __cdecl gm_GetItemCategory(unsigned short* item)
 
 /* Client-only (TL 0x501490, discarded): the item type whose name is name, or 0. The client calls the
  * case-insensitive compare by its old name, strcmpi. */
-int __cdecl gm_FindItemTypeByName(char* name)
+int gm_FindItemTypeByName(char* name)
 {
 	int i;
 
@@ -1302,7 +1302,7 @@ int __cdecl gm_FindItemTypeByName(char* name)
 	return 0;
 }
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_IsRawItem(int item)
+int gm_IsRawItem(int item)
 {
 	char kind;
 
@@ -1324,7 +1324,7 @@ int __cdecl gm_IsRawItem(int item)
  * 0x25; in season 0 the scale at the 0x10035410 block's first dword (the client's 0x773d4c, the same block
  * at the same offset as sim's scan cursor) times the slot's +8 float times 0.0025, rounded; else the
  * season's header count times that float times 0.0005. */
-int __cdecl gm_GetSlotBase(int season, int slot)
+int gm_GetSlotBase(int season, int slot)
 {
 	extern char g_gap_10035410[28];
 	char* cell;
@@ -1347,9 +1347,9 @@ int __cdecl gm_GetSlotBase(int season, int slot)
 /* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from g_producer_id_table (fields
  * +0xc and +0x30), their base (gm_GetSlotBase, or gm_GetSlotProduction for kinds 0x17 and 0x25) and
  * their production value. */
-void __cdecl gm_RefreshSeasonSlots(int season)
+void gm_RefreshSeasonSlots(int season)
 {
-	int __cdecl gm_GetSlotProduction(int player, int slot);
+	int gm_GetSlotProduction(int player, int slot);
 	char* cell;
 	char* def;
 	int slot;
@@ -1374,7 +1374,7 @@ void __cdecl gm_RefreshSeasonSlots(int season)
 
 /* Client-only: production of slot b of player a's building slots, summed
  * over the items they hold (discarded). */
-int __cdecl gm_GetSlotProduction(int player, int slot)
+int gm_GetSlotProduction(int player, int slot)
 {
 	char* cell;
 	unsigned char* e;
@@ -1408,10 +1408,10 @@ int __cdecl gm_GetSlotProduction(int player, int slot)
 /* The five season tables, 0x10 bytes before g_slot_array (the server's g_town_records at 0x1009b760). */
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90])((char*) &g_slot_array - 0x10))
 
-float __cdecl gm_GetSlotPrice(int season, int slot)
+float gm_GetSlotPrice(int season, int slot)
 {
-	char* __cdecl gm_FindTavernServing(int item);
-	void* __cdecl gm_FindKind47ByOwner(int owner);
+	char* gm_FindTavernServing(int item);
+	void* gm_FindKind47ByOwner(int owner);
 	char* def;
 	char* store;
 	char* e;
@@ -1464,7 +1464,7 @@ float __cdecl gm_GetSlotPrice(int season, int slot)
 #undef gm_SEASON_TABLES
 
 /* Client-only (TL 0x502780, discarded): gm_GetSlotPrice of the slot holding item id in season, or -1. */
-float __cdecl gm_GetObjektPrice(int season, int id)
+float gm_GetObjektPrice(int season, int id)
 {
 	int i;
 
@@ -1489,7 +1489,7 @@ float __cdecl gm_GetObjektPrice(int season, int id)
 /* ADDRESS: SERVERDE 0x10014af0 */
 /* ADDRESS: GOLDTL 0x005027d0 */
 /* ADDRESS: GOLDDE 0x004ede10 */
-char* __cdecl gm_FindSlotById(int arg1, int arg2)
+char* gm_FindSlotById(int arg1, int arg2)
 {
 	int i;
 
@@ -1508,9 +1508,9 @@ char* __cdecl gm_FindSlotById(int arg1, int arg2)
 }
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: map distance between two tile positions (discarded). */
-double __cdecl gm_GetTileDistance(int x1, int y1, int x2, int y2)
+double gm_GetTileDistance(int x1, int y1, int x2, int y2)
 {
-	double __cdecl sqrt(double x);
+	double sqrt(double x);
 	double dx;
 	double dy;
 
@@ -1530,7 +1530,7 @@ double __cdecl gm_GetTileDistance(int x1, int y1, int x2, int y2)
 /* ADDRESS: GOLD 0x004ffcc0 */
 /* ADDRESS: GOLDDE 0x004ede90 */
 /* ADDRESS: SERVERDE 0x10014b40 */
-void* __cdecl gm_NextEntityQueryMatch(void)
+void* gm_NextEntityQueryMatch(void)
 {
     unsigned short* current;
     unsigned short* matched_ent;
@@ -1648,7 +1648,7 @@ lab_43e:
  * the query's 0x43-byte item records (g_query_flag1) or their +0x3f links,
  * keeping the link stack in g_dispatch_table_a/b, and applies the id, owner,
  * type and item-kind filters (discarded). */
-void* __cdecl gm_NextQueryItemMatch(void)
+void* gm_NextQueryItemMatch(void)
 {
 	unsigned short* cur;
 	char match;
@@ -1788,7 +1788,7 @@ next:
  * starts at the global query base; otherwise the container id is used.
  * Returns the first match, or NULL when no container id was given. */
 /* ADDRESS: SERVERDE 0x10014d10 */
-unsigned short* __cdecl gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...)
+unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...)
 {
 	int* arg_ptr;
 	int i;
@@ -1872,7 +1872,7 @@ query_tail:
 /* ADDRESS: GOLD 0x004fffc0 */
 /* ADDRESS: GOLDDE 0x004ee190 */
 /* ADDRESS: SERVERDE 0x10014e40 */
-char* __cdecl gm_AllocateObjectSlot(void)
+char* gm_AllocateObjectSlot(void)
 {
 	char* node;
 	int i;
@@ -1894,7 +1894,7 @@ char* __cdecl gm_AllocateObjectSlot(void)
  * Returns 0 on success, -1 if the list is empty, -2 if the id is not found.
  * Also decrements the global query limit counter. */
 /* ADDRESS: GOLDDE 0x004ee1c0 */
-int __cdecl gm_RemoveObjectByType(int a, int b)
+int gm_RemoveObjectByType(int a, int b)
 {
 	LinkedNode** head;
 	LinkedNode* node;
@@ -1928,7 +1928,7 @@ int __cdecl gm_RemoveObjectByType(int a, int b)
 }
 /* ADDRESS: GOLDDE 0x004ee250 */
 /* ADDRESS: SERVERDE 0x10014f00 */
-void __cdecl gm_ClearObjektResources(LinkedNode* node)
+void gm_ClearObjektResources(LinkedNode* node)
 {
 #if defined(REBREW_SERVERDE)
     /* The German server keeps the client's test with the action compiled out: still a bare ret, but unlike an
@@ -1946,7 +1946,7 @@ void __cdecl gm_ClearObjektResources(LinkedNode* node)
 /* Removes an id, decrements the query count; returns -1 for empty, -2 for missing. */
 /* ADDRESS: GOLDDE 0x004ee290 */
 /* ADDRESS: SERVERDE 0x10014f10 */
-int __cdecl gm_RemoveLinkedNodeById(int a, int b, int c)
+int gm_RemoveLinkedNodeById(int a, int b, int c)
 {
 	LinkedNode** head;
 	LinkedNode* node;
@@ -1978,7 +1978,7 @@ int __cdecl gm_RemoveLinkedNodeById(int a, int b, int c)
 }
 /* ADDRESS: GOLDDE 0x004ee310 */
 /* ADDRESS: SERVERDE 0x10014f90 */
-int __cdecl gm_FreeObjectListRecursive(LinkedNode** head)
+int gm_FreeObjectListRecursive(LinkedNode** head)
 {
 	LinkedNode* node;
 	if (head == NULL)
@@ -1999,26 +1999,26 @@ int __cdecl gm_FreeObjectListRecursive(LinkedNode** head)
 #ifndef REBREW_SERVER
 #include "../../Units/d3/d3_object.h"
 extern int d3_CurrentContextIndex;
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
+int init_AllocateGebaeudeSceneSlot(unsigned char*);
+void d3_SelectSceneContext(int, int);
+char* d3_FindSceneObject(char*, int, char*, char*);
+void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl ch_PreloadCharacterMotions(char*, int, ...);
-void __cdecl d3_BindEntitySceneObject(char*, unsigned char*, int);
-D3_OBJECT* __cdecl d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
-void* __cdecl ch_AttachTransport(char*, D3_OBJECT*);
-char __cdecl SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
-void __cdecl ch_SetVisible(char*, int);
+void ch_PreloadCharacterMotions(char*, int, ...);
+void d3_BindEntitySceneObject(char*, unsigned char*, int);
+D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+void* ch_AttachTransport(char*, D3_OBJECT*);
+char SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
+void ch_SetVisible(char*, int);
 #endif
 #if defined(REBREW_GOLD)
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
-char* __cdecl d3_SpawnModelObject(char*, float*, float*, char*);
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_SpawnModelObject(char*, float*, float*, char*);
 #define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD (*(int*)((char*)g_slot_table + 4))
 #define OBJ_FIND_SCENE d3_FindSceneObjectGold
 #define OBJ_CREATE_MODEL(parent, pos, rot, name) ((D3_OBJECT*)d3_SpawnModelObject((char*)(parent), pos, rot, name))
-#define OBJ_BIND_SCENE ((void (__cdecl*)(char*, unsigned char*, int))0x50d380)
+#define OBJ_BIND_SCENE ((void (*)(char*, unsigned char*, int))0x50d380)
 #else
 #define OBJ_NEXT_ID gm_NextObjectId
 #define OBJ_ENTITY_ID_FIELD g_entity_id_field
@@ -2031,7 +2031,7 @@ char* __cdecl d3_SpawnModelObject(char*, float*, float*, char*);
 /* ADDRESS: GOLDTL 0x00502fe0 */
 /* ADDRESS: GOLDDE 0x004ee360 */
 /* ADDRESS: SERVERDE 0x10014fe0 */
-char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
+char* gm_AllocObjekt(int parent_id, int type, int param3)
 {
 	void* dynamic;
 	void* existing;
@@ -2315,7 +2315,7 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100154f0 */
-int __cdecl gm_AddObjekt(int a, int b, int c)
+int gm_AddObjekt(int a, int b, int c)
 {
 	char* list_head;
 	void* dyn;
@@ -2347,12 +2347,12 @@ int __cdecl gm_AddObjekt(int a, int b, int c)
 #endif
 #if !defined(REBREW_SERVER)
 extern char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[];
-void* __cdecl gm_QueryEntities(int list, int a, int b, int c);
+void* gm_QueryEntities(int list, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x005037c0 */
 /* ADDRESS: GOLD 0x00500970 */
 /* ADDRESS: GOLDDE 0x004eeb40 */
-int __cdecl gm_AddObjekt(int a, int b, int c)
+int gm_AddObjekt(int a, int b, int c)
 {
 	char* list_head;
 	void* r;
@@ -2392,7 +2392,7 @@ int __cdecl gm_AddObjekt(int a, int b, int c)
 
 
 /* ADDRESS: SERVERDE 0x100155c0 */
-int __cdecl gm_SubObjekt(int a, int b, int c)
+int gm_SubObjekt(int a, int b, int c)
 {
 	char* list_head;
 	void* dyn;
@@ -2435,7 +2435,7 @@ int __cdecl gm_SubObjekt(int a, int b, int c)
 
 /* ADDRESS: GOLDDE 0x004eecb0 */
 /* ADDRESS: SERVERDE 0x10015660 */
-int __cdecl gm_SubObjectNoKill(int a, int b, int c)
+int gm_SubObjectNoKill(int a, int b, int c)
 {
 	char* list_head;
 	void* exi;
@@ -2467,7 +2467,7 @@ int __cdecl gm_SubObjectNoKill(int a, int b, int c)
 
 /* Client-only tavern and owner lookups (discarded). */
 
-char* __cdecl gm_FindTavernServing(int item)
+char* gm_FindTavernServing(int item)
 {
 	char* list[8];
 	int i;
@@ -2494,7 +2494,7 @@ char* __cdecl gm_FindTavernServing(int item)
 }
 
 /* ADDRESS: GOLDDE 0x004ef1d0 */
-void* __cdecl gm_FindKind47ByOwner(int owner)
+void* gm_FindKind47ByOwner(int owner)
 {
 	void* entry;
 
@@ -2540,7 +2540,7 @@ void* __cdecl gm_FindKind47ByOwner(int owner)
 
 /* ADDRESS: GOLDDE 0x004ef200 */
 /* ADDRESS: SERVERDE 0x10015710 */
-void* __cdecl gm_FindNextFilteredEntity(void)
+void* gm_FindNextFilteredEntity(void)
 {
 	unsigned char* list_head;
 	unsigned char* end;
@@ -2642,7 +2642,7 @@ void* __cdecl gm_FindNextFilteredEntity(void)
  * Returns the first filtered entity. */
 /* ADDRESS: GOLDDE 0x004ef360 */
 /* ADDRESS: SERVERDE 0x10015870 */
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...)
+unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 {
 	int* arg_ptr;
 	int i;
@@ -2708,7 +2708,7 @@ unsigned short* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...)
 }
 /* ADDRESS: GOLDDE 0x004ef480 */
 /* ADDRESS: SERVERDE 0x10015990 */
-char* __cdecl gm_SearchStruct(void)
+char* gm_SearchStruct(void)
 {
 	EntityQueryRecord* entity_cursor;
 	EntityQueryRecord* end;
@@ -2735,7 +2735,7 @@ char* __cdecl gm_SearchStruct(void)
 /* g_entity_records: base of entity array, stride 0x21c (0x87 dwords), 768 entries */
 
 /* ADDRESS: SERVERDE 0x100159c0 */
-int __cdecl gm_CleanupBuildingEntity(unsigned char* building)
+int gm_CleanupBuildingEntity(unsigned char* building)
 {
 	int* entity_scan;
 
@@ -2790,7 +2790,7 @@ cleanup_loop:
  * based on building type. */
 
 
-void __cdecl gm_AllocBuildingDefaults(unsigned char* building)
+void gm_AllocBuildingDefaults(unsigned char* building)
 {
 	void* query_result;
 	int inner_count;
@@ -2838,7 +2838,7 @@ void __cdecl gm_AllocBuildingDefaults(unsigned char* building)
 
 /* ADDRESS: GOLDDE 0x004ef680 */
 /* ADDRESS: SERVERDE 0x10015b60 */
-void __cdecl gm_SetBuildingWorkerLimits(unsigned char* building)
+void gm_SetBuildingWorkerLimits(unsigned char* building)
 {
 	unsigned char* entry;
 	unsigned char* query_result;
@@ -2864,7 +2864,7 @@ void __cdecl gm_SetBuildingWorkerLimits(unsigned char* building)
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #pragma optimize("y", off)
-char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
+char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 {
 	char* geb;
 	int count;
@@ -3114,7 +3114,7 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 #endif
 /* Client-only: the building's market store, else its first store item
  * (discarded). */
-void* __cdecl gm_FindBuildingStore(unsigned char* building)
+void* gm_FindBuildingStore(unsigned char* building)
 {
 	unsigned char* type;
 	unsigned short* slot;
@@ -3169,7 +3169,7 @@ void* __cdecl gm_FindBuildingStore(unsigned char* building)
 
 /* ADDRESS: GOLDDE 0x004efeb0 */
 /* ADDRESS: SERVERDE 0x10016040 */
-unsigned short* __cdecl gm_SetupEntityQuery(unsigned char* entity)
+unsigned short* gm_SetupEntityQuery(unsigned char* entity)
 {
 	char* type_entry;
 	int result;
@@ -3198,7 +3198,7 @@ unsigned short* __cdecl gm_SetupEntityQuery(unsigned char* entity)
 
 /* ADDRESS: GOLDDE 0x004eff50 */
 /* ADDRESS: SERVERDE 0x100160e0 */
-int __cdecl gm_GetBuildingTypeCategory(int arg1)
+int gm_GetBuildingTypeCategory(int arg1)
 {
 	switch (*(unsigned char*) (g_entity_type_table + arg1 * 0x24d)) {
 	case 0xb:
@@ -3244,10 +3244,10 @@ int __cdecl gm_GetBuildingTypeCategory(int arg1)
 }
 
 /* Client-only: nearest free building of `kind` to `self` (discarded). */
-unsigned char* __cdecl gm_FindNearestOfKind(unsigned char* self, int kind)
+unsigned char* gm_FindNearestOfKind(unsigned char* self, int kind)
 {
-	double __cdecl sqrt(double x);
-	int __cdecl gm_IsWarehouse(unsigned char* building);
+	double sqrt(double x);
+	int gm_IsWarehouse(unsigned char* building);
 	float best;
 	unsigned char* found;
 	unsigned char* e;
@@ -3287,7 +3287,7 @@ unsigned char* __cdecl gm_FindNearestOfKind(unsigned char* self, int kind)
 
 /* ADDRESS: GOLDDE 0x004f01f0 */
 /* ADDRESS: SERVERDE 0x100161a0 */
-void* __cdecl gm_SearchTable67(int id)
+void* gm_SearchTable67(int id)
 {
 	char* query_cursor;
 	int i;
@@ -3307,7 +3307,7 @@ void* __cdecl gm_SearchTable67(int id)
 }
 
 /* Client-only (TL 0x504eb0, discarded): the building type whose name is name, or 0. */
-int __cdecl gm_FindBuildingTypeByName(char* name)
+int gm_FindBuildingTypeByName(char* name)
 {
 	int i;
 
@@ -3323,7 +3323,7 @@ int __cdecl gm_FindBuildingTypeByName(char* name)
 
 /* Client-only building-type queries (discarded). */
 
-int __cdecl gm_ListTypesOfKind(int kind, int* out)
+int gm_ListTypesOfKind(int kind, int* out)
 {
 	int n;
 	int i;
@@ -3339,7 +3339,7 @@ int __cdecl gm_ListTypesOfKind(int kind, int* out)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_IsWarehouse(unsigned char* building)
+int gm_IsWarehouse(unsigned char* building)
 {
 	return g_entity_type_table[*building * 0x24d] == 10;
 }
@@ -3351,7 +3351,7 @@ int __cdecl gm_IsWarehouse(unsigned char* building)
 
 /* ADDRESS: GOLDDE 0x004f06f0 */
 /* ADDRESS: SERVERDE 0x100161e0 */
-int __cdecl gm_CheckEntityType(unsigned char* entity_ptr)
+int gm_CheckEntityType(unsigned char* entity_ptr)
 {
 	char* type_entry;
 
@@ -3370,7 +3370,7 @@ int __cdecl gm_CheckEntityType(unsigned char* entity_ptr)
 /* Client-only: the residents of `building` grouped by trade: two worker
  * lists (the building type's two trades), the master's index and the other
  * residents (discarded). */
-int __cdecl gm_CollectBuildingResidents(unsigned char* building, unsigned char* home, int* out)
+int gm_CollectBuildingResidents(unsigned char* building, unsigned char* home, int* out)
 {
 	unsigned char* type;
 	unsigned char* e;
@@ -3417,7 +3417,7 @@ int __cdecl gm_CollectBuildingResidents(unsigned char* building, unsigned char* 
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x10016230 */
-void __cdecl gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, unsigned int owner_slot)
+void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, unsigned int owner_slot)
 {
 	char building_class;
 	unsigned short prev_owner;
@@ -3547,19 +3547,19 @@ extern char* lpObjektePROT;
 #endif
 extern char* gm_CityEntity;
 
-void __cdecl hp_RemoveProdEntry(int);
-void __cdecl hp_AddProdSetting(Estate*);
-void __cdecl gm_UpdateResidenceOwnerDecor(Estate*);
-Figure* __cdecl gm_FindBuildingOwner(Estate*);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl ch_EnsureCharacterMeshes(char*);
-void __cdecl d3_DestroyEntityWimpelNodes(char* e);
-void __cdecl d3_CreateEntityFlagPennant(Estate*);
+void hp_RemoveProdEntry(int);
+void hp_AddProdSetting(Estate*);
+void gm_UpdateResidenceOwnerDecor(Estate*);
+Figure* gm_FindBuildingOwner(Estate*);
+int d3_GetContextIndex(int);
+void ch_EnsureCharacterMeshes(char*);
+void d3_DestroyEntityWimpelNodes(char* e);
+void d3_CreateEntityFlagPennant(Estate*);
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00505840 */
 /* ADDRESS: GOLDDE 0x004f0bc0 */
-unsigned char __cdecl d3_CollectEntityStageMeshNode(char* obj, char* list)
+unsigned char d3_CollectEntityStageMeshNode(char* obj, char* list)
 {
 	unsigned int idx;
 	char ch;
@@ -3577,7 +3577,7 @@ unsigned char __cdecl d3_CollectEntityStageMeshNode(char* obj, char* list)
 /* ADDRESS: GOLDTL 0x005059b0 */
 /* ADDRESS: GOLD 0x00502b60 */
 /* ADDRESS: GOLDDE 0x004f0d30 */
-void __cdecl gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
+void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 {
 	char* rec;
 	Entity* slot_ent;
@@ -3665,7 +3665,7 @@ void __cdecl gm_AssignBuildingOwner(Estate* building, unsigned short owner, int 
 
 
 /* ADDRESS: GOLDDE 0x004f1380 */
-char* __cdecl gm_AllocRaum(char* geb, int obj_id)
+char* gm_AllocRaum(char* geb, int obj_id)
 {
 	char* obj;
 	char* row;
@@ -3799,7 +3799,7 @@ char* __cdecl gm_AllocRaum(char* geb, int obj_id)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x10016640 */
-int __cdecl gm_RemoveObjectWrapper(int entity_record, unsigned int obj_type)
+int gm_RemoveObjectWrapper(int entity_record, unsigned int obj_type)
 {
 	int remove_result;
 
@@ -3816,7 +3816,7 @@ int __cdecl gm_RemoveObjectWrapper(int entity_record, unsigned int obj_type)
 
 
 /* ADDRESS: SERVERDE 0x10016670 */
-void __cdecl gm_RemoveEntityLink(int entity)
+void gm_RemoveEntityLink(int entity)
 {
 	int parent_entity;
 
@@ -3830,7 +3830,7 @@ void __cdecl gm_RemoveEntityLink(int entity)
 
 /* Initialises an entity when it is a valid (non-empty) record. */
 
-void __cdecl gm_InitEntityIfValid(short* entity)
+void gm_InitEntityIfValid(short* entity)
 {
 	if (entity != 0 && *(unsigned short*) entity != 0xffff)
 		amt_ClearEntityLinks(entity);
@@ -3839,7 +3839,7 @@ void __cdecl gm_InitEntityIfValid(short* entity)
 /* 0x1001a299 */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x100166c0 */
-void __cdecl gm_KillSpieler(unsigned int index, int arg2)
+void gm_KillSpieler(unsigned int index, int arg2)
 {
 	char buffer[0x200];
 	char* entity;
@@ -3905,13 +3905,13 @@ void __cdecl gm_KillSpieler(unsigned int index, int arg2)
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern int gm_EntityCount;
-void __cdecl gm_CleanupPlayerActions(void*);
-void __cdecl he_NotifyStraftatExpired(void*, void*);
-void __cdecl ch_DestroyCharacter(int*);
+void gm_CleanupPlayerActions(void*);
+void he_NotifyStraftatExpired(void*, void*);
+void ch_DestroyCharacter(int*);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
 /* ADDRESS: GOLDDE 0x004f1e30 */
-void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
+void gm_KillSpieler(int slotIndex, int removeMode)
 {
 	char* e;
 	int v4;
@@ -4028,7 +4028,7 @@ void __cdecl gm_KillSpieler(int slotIndex, int removeMode)
 
 /* ADDRESS: GOLDDE 0x004f2050 */
 /* ADDRESS: SERVERDE 0x100167e0 */
-void __cdecl gm_KillAllSpieler(void)
+void gm_KillAllSpieler(void)
 {
 	int i;
 	char* ptr;
@@ -4059,7 +4059,7 @@ typedef struct {
 } STAT_REC;
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-STAT_REC __cdecl gm_GetStatRecord(int stat)
+STAT_REC gm_GetStatRecord(int stat)
 {
 	if (stat >= 0x5f) {
 		return ((STAT_REC*) g_stat_table)[0];
@@ -4069,7 +4069,7 @@ STAT_REC __cdecl gm_GetStatRecord(int stat)
 #endif
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10016840 */
-int __cdecl gm_IsInRange(int x)
+int gm_IsInRange(int x)
 {
 	int stat_range;
 	stat_range = gm_MapEntityStatRange(x);
@@ -4084,7 +4084,7 @@ int __cdecl gm_IsInRange(int x)
 
 /* ADDRESS: GOLDDE 0x004f2120 */
 /* ADDRESS: SERVERDE 0x10016860 */
-int __cdecl gm_EntityClassCheck(int type)
+int gm_EntityClassCheck(int type)
 {
 	switch (type) {
 	case 5:
@@ -4122,7 +4122,7 @@ int __cdecl gm_EntityClassCheck(int type)
 
 /* Client-only office, profession and skill tables (discarded). */
 
-int __cdecl gm_EntityHasOffice(unsigned short slot, int n, ...)
+int gm_EntityHasOffice(unsigned short slot, int n, ...)
 {
 	unsigned char* e;
 	int* role;
@@ -4143,7 +4143,7 @@ int __cdecl gm_EntityHasOffice(unsigned short slot, int n, ...)
 	return found;
 }
 
-int __cdecl gm_EntityHasProfession(unsigned short slot, int n, ...)
+int gm_EntityHasProfession(unsigned short slot, int n, ...)
 {
 	unsigned char profession;
 	int* wanted;
@@ -4167,7 +4167,7 @@ int __cdecl gm_EntityHasProfession(unsigned short slot, int n, ...)
 
 /* Client-only (TL 0x506ee0, discarded): 1 when slot's kind byte (+0x164) equals one of the n ints that
  * follow. */
-int __cdecl gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
+int gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
 {
 	struct SLOT_COPY {
 		unsigned char head[0x164];
@@ -4194,7 +4194,7 @@ int __cdecl gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
 	return r;
 }
 
-int __cdecl gm_GetGuildBuildingKind(int guild)
+int gm_GetGuildBuildingKind(int guild)
 {
 	switch (guild) {
 	case 1:
@@ -4217,7 +4217,7 @@ int __cdecl gm_GetGuildBuildingKind(int guild)
 	return 0;
 }
 
-int __cdecl gm_GetStatBuildingKind(int stat)
+int gm_GetStatBuildingKind(int stat)
 {
 	int range;
 
@@ -4262,7 +4262,7 @@ int __cdecl gm_GetStatBuildingKind(int stat)
 	return 0;
 }
 
-int __cdecl gm_GetRangeBuildingKind(int range)
+int gm_GetRangeBuildingKind(int range)
 {
 	switch (range) {
 	case 11:
@@ -4299,7 +4299,7 @@ int __cdecl gm_GetRangeBuildingKind(int range)
 	return 0;
 }
 
-int __cdecl gm_GetSkillPair(int skill, int* first, int* second)
+int gm_GetSkillPair(int skill, int* first, int* second)
 {
 	switch (skill) {
 	case 2:
@@ -4352,7 +4352,7 @@ int __cdecl gm_GetSkillPair(int skill, int* first, int* second)
 	return 1;
 }
 
-int __cdecl gm_GetStatFirstItem(int stat)
+int gm_GetStatFirstItem(int stat)
 {
 	int range;
 
@@ -4400,7 +4400,7 @@ int __cdecl gm_GetStatFirstItem(int stat)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_GetItemGuild(int item)
+int gm_GetItemGuild(int item)
 {
 	if (item >= 1 && item <= 6) {
 		return 7;
@@ -4430,7 +4430,7 @@ int __cdecl gm_GetItemGuild(int item)
 #endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_GetRangeStatId(int range, int level)
+int gm_GetRangeStatId(int range, int level)
 {
 	int d;
 
@@ -4487,7 +4487,7 @@ int __cdecl gm_GetRangeStatId(int range, int level)
 
 /* ADDRESS: GOLDDE 0x004f2680 */
 /* ADDRESS: SERVERDE 0x100168b0 */
-int __cdecl gm_CheckStatLevel(int entity_idx, int stat_id)
+int gm_CheckStatLevel(int entity_idx, int stat_id)
 {
 	int idx;
 	int val;
@@ -4507,7 +4507,7 @@ int __cdecl gm_CheckStatLevel(int entity_idx, int stat_id)
 
 /* Client-only building-kind and guild-hall helpers (discarded). */
 
-int __cdecl gm_GetKindStatRange(int kind)
+int gm_GetKindStatRange(int kind)
 {
 	switch (kind) {
 	case 4:
@@ -4548,17 +4548,17 @@ int __cdecl gm_GetKindStatRange(int kind)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x5079f0, discarded): 1 when the guild has a guild hall. */
-int __cdecl gm_HasGuildHall(int guild)
+int gm_HasGuildHall(int guild)
 {
-	char* __cdecl gm_GetGuildHall(int guild);
+	char* gm_GetGuildHall(int guild);
 
 	return gm_GetGuildHall(guild) != 0;
 }
 #endif
 
-void __cdecl gm_RingGuildHallBell(int guild)
+void gm_RingGuildHallBell(int guild)
 {
-	char* __cdecl gm_GetGuildHall(int guild);
+	char* gm_GetGuildHall(int guild);
 	char* hall;
 
 	hall = gm_GetGuildHall(guild);
@@ -4576,7 +4576,7 @@ void __cdecl gm_RingGuildHallBell(int guild)
 
 /* ADDRESS: GOLDDE 0x004f2ca0 */
 /* ADDRESS: SERVERDE 0x10016910 */
-int __cdecl gm_MapEntityStatRange(int stat_id)
+int gm_MapEntityStatRange(int stat_id)
 {
 	switch (stat_id) {
 	case 0:
@@ -4696,7 +4696,7 @@ int __cdecl gm_MapEntityStatRange(int stat_id)
 }
 
 /* Client-only: the stat range of an item pair id (discarded). */
-int __cdecl gm_MapItemPairRange(unsigned int item)
+int gm_MapItemPairRange(unsigned int item)
 {
 	switch (item) {
 	case 0:
@@ -4762,7 +4762,7 @@ int __cdecl gm_MapItemPairRange(unsigned int item)
  */
 /* ADDRESS: GOLDDE 0x004f2eb0 */
 /* ADDRESS: SERVERDE 0x10016a40 */
-int __cdecl gm_GetOppositeStatIndex(int stat_id)
+int gm_GetOppositeStatIndex(int stat_id)
 {
 	int result;
 
@@ -4833,7 +4833,7 @@ int __cdecl gm_GetOppositeStatIndex(int stat_id)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: blends two weights 60/40 both ways and averages (discarded). */
-float __cdecl gm_BlendWeights(float a, float b)
+float gm_BlendWeights(float a, float b)
 {
 	return (((a - b * b) * 0.6f + 0.4f) + ((a * a - b) * 0.4f + 0.6f)) * 0.5f;
 }
@@ -4847,7 +4847,7 @@ typedef struct {
 } KIND_REC;
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_GetKindRecord(int kind, KIND_REC* out)
+int gm_GetKindRecord(int kind, KIND_REC* out)
 {
 	extern unsigned int g_spiel_const_table[38];
 
@@ -4863,7 +4863,7 @@ int __cdecl gm_GetKindRecord(int kind, KIND_REC* out)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x508c30, discarded): fills arr with 0..n-1 and swaps n/2 + max(n/4, 1) random
  * distinct pairs. */
-void __cdecl gm_ShuffleBytes(unsigned char n, unsigned char* arr)
+void gm_ShuffleBytes(unsigned char n, unsigned char* arr)
 {
 	unsigned char i;
 	int k;
@@ -4902,7 +4902,7 @@ void __cdecl gm_ShuffleBytes(unsigned char n, unsigned char* arr)
 
 /* ADDRESS: GOLDDE 0x004f3f70 */
 /* ADDRESS: SERVERDE 0x10016b60 */
-char __cdecl gm_RandomStatModifier(char stat_value)
+char gm_RandomStatModifier(char stat_value)
 {
 	char result;
 
@@ -4925,7 +4925,7 @@ char __cdecl gm_RandomStatModifier(char stat_value)
  * matching entity, or 0 if not found. */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x10016bb0 */
-int __cdecl gm_LookupEntityRecordById(int search_id)
+int gm_LookupEntityRecordById(int search_id)
 {
 	char* base_cursor;
 	int i;
@@ -4948,7 +4948,7 @@ extern char gm_EntityIdField[];
 
 /* ADDRESS: GOLDTL 0x00508e40 */
 /* ADDRESS: GOLDDE 0x004f3fc0 */
-int __cdecl gm_LookupEntityRecordById(int id)
+int gm_LookupEntityRecordById(int id)
 {
 	int i;
 	int a;
@@ -4964,7 +4964,7 @@ int __cdecl gm_LookupEntityRecordById(int id)
 /* Client-only age, rank and family helpers (discarded). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-float __cdecl gm_GetEntityAge(int slot)
+float gm_GetEntityAge(int slot)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetEntityAge(): enter", 1);
@@ -4972,9 +4972,9 @@ float __cdecl gm_GetEntityAge(int slot)
 }
 #endif
 
-int __cdecl gm_GetOfficeRank(unsigned short slot, int skip_parent)
+int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 {
-	int __cdecl amt_GetRoleTemplate(int role, void* out);
+	int amt_GetRoleTemplate(int role, void* out);
 	int tmpl[6];
 	unsigned short* parent;
 	int rank;
@@ -5003,9 +5003,9 @@ int __cdecl gm_GetOfficeRank(unsigned short slot, int skip_parent)
 	return gm_GetOfficeRank(*parent, 1);
 }
 
-int __cdecl gm_GetCouncilRank(unsigned short slot, int skip_parent)
+int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 {
-	int __cdecl amt_GetRoleTemplate(int role, void* out);
+	int amt_GetRoleTemplate(int role, void* out);
 	int tmpl[6];
 	unsigned short* parent;
 	int rank;
@@ -5047,9 +5047,9 @@ typedef struct {
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x509050, discarded): a packed date for an entity, from its age record (+0x28, or
  * the current year once +8 is set) less its +0xa word, with day and month drawn from its +0x30 seed. */
-void __cdecl gm_GetEntityDate(char* entity, PACKED_TIME* out)
+void gm_GetEntityDate(char* entity, PACKED_TIME* out)
 {
-	void __cdecl gm_PackGameTime(int* src, char* dst);
+	void gm_PackGameTime(int* src, char* dst);
 	struct blk14 time;
 	PACKED_TIME packed;
 	unsigned int seed;
@@ -5070,9 +5070,9 @@ void __cdecl gm_GetEntityDate(char* entity, PACKED_TIME* out)
 }
 #endif
 
-int __cdecl gm_GetBirthday(char* entity, unsigned char* out)
+int gm_GetBirthday(char* entity, unsigned char* out)
 {
-	void __cdecl gm_PackGameTime(int* src, char* dst);
+	void gm_PackGameTime(int* src, char* dst);
 	int time[4];
 	char packed[12];
 	unsigned int seed;
@@ -5093,9 +5093,9 @@ int __cdecl gm_GetBirthday(char* entity, unsigned char* out)
 	return 1;
 }
 
-int __cdecl gm_CanMarry(char* a, char* b)
+int gm_CanMarry(char* a, char* b)
 {
-	int __cdecl sim_IsUnderage(int slot);
+	int sim_IsUnderage(int slot);
 	char* other;
 	int age_diff;
 	int i;
@@ -5151,7 +5151,7 @@ int __cdecl gm_CanMarry(char* a, char* b)
 
 #ifdef REBREW_SERVER
 /* ADDRESS: SERVERDE 0x10016bf0 */
-short* __cdecl gm_GetEntityTableEntry(char* param)
+short* gm_GetEntityTableEntry(char* param)
 {
 	char type;
 	int table_index;
@@ -5171,7 +5171,7 @@ short* __cdecl gm_GetEntityTableEntry(char* param)
 }
 #else
 /* ADDRESS: GOLDDE 0x004f4600 */
-short* __cdecl gm_GetEntityTableEntry(char* param)
+short* gm_GetEntityTableEntry(char* param)
 {
 	char type;
 	int table_index;
@@ -5192,7 +5192,7 @@ short* __cdecl gm_GetEntityTableEntry(char* param)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: number of living children; non-zero when one is of age
  * (discarded). */
-int __cdecl gm_CountChildren(char* entity, int* count_out)
+int gm_CountChildren(char* entity, int* count_out)
 {
 	char* child;
 	int adult;
@@ -5220,7 +5220,7 @@ int __cdecl gm_CountChildren(char* entity, int* count_out)
 #endif
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x10016c40 */
-int __cdecl gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
+int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 {
 	int counter;
 	int owner;
@@ -5361,7 +5361,7 @@ int __cdecl gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 
 #pragma intrinsic(memcpy, memset, strlen, strcpy)
 /* ADDRESS: SERVERDE 0x10016f60 */
-unsigned short __cdecl gm_AllocSpieler(int type, int mother_id, int father_id, int arg4, int location, int arg6, int arg7, int arg8)
+unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4, int location, int arg6, int arg7, int arg8)
 {
 	char* slot; extern const float g_player_trait_ranges[];
 	char* mother;
@@ -5950,7 +5950,7 @@ draw_tail:
  * client addresses the table as 0x6995bc, 61 dwords below it, and nothing else reads it. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_AmountToUnits(int amount, unsigned char type)
+int gm_AmountToUnits(int amount, unsigned char type)
 {
 	extern int g_spiel_space_fill[16];
 
@@ -5960,7 +5960,7 @@ int __cdecl gm_AmountToUnits(int amount, unsigned char type)
 }
 #endif
 
-int __cdecl gm_UnitsToAmount(int units, unsigned char type)
+int gm_UnitsToAmount(int units, unsigned char type)
 {
 	extern int g_spiel_space_fill[16];
 
@@ -5969,7 +5969,7 @@ int __cdecl gm_UnitsToAmount(int units, unsigned char type)
 	return units * g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61];
 }
 
-int __cdecl gm_UnitsToAmountById(int units, int id)
+int gm_UnitsToAmountById(int units, int id)
 {
 	extern int g_spiel_space_fill[16];
 
@@ -5978,7 +5978,7 @@ int __cdecl gm_UnitsToAmountById(int units, int id)
 	return units * g_spiel_space_fill[id - 61];
 }
 
-int __cdecl gm_AmountToUnitsById(int amount, int id)
+int gm_AmountToUnitsById(int amount, int id)
 {
 	extern int g_spiel_space_fill[16];
 
@@ -5988,7 +5988,7 @@ int __cdecl gm_AmountToUnitsById(int amount, int id)
 }
 
 /* ADDRESS: GOLDDE 0x004f6830 */
-int __cdecl gm_QueryEntitySum(int entity, unsigned int obj_type)
+int gm_QueryEntitySum(int entity, unsigned int obj_type)
 {
 	short* ent;
 	int total;
@@ -6008,7 +6008,7 @@ int __cdecl gm_QueryEntitySum(int entity, unsigned int obj_type)
 
 /* Client-only store and manufacturer queries (discarded). */
 
-int __cdecl gm_SumStoreCount(int store)
+int gm_SumStoreCount(int store)
 {
 	void* entry;
 	int total;
@@ -6024,7 +6024,7 @@ int __cdecl gm_SumStoreCount(int store)
 	return total;
 }
 
-float __cdecl gm_GetManufacturerRating(int item)
+float gm_GetManufacturerRating(int item)
 {
 	extern char g_minimum_manufacturer[];
 	unsigned char* type;
@@ -6045,7 +6045,7 @@ float __cdecl gm_GetManufacturerRating(int item)
 #if defined(REBREW_SERVER) /* Gold 0x508820 is the GoldTL body (GOLD.eval_ObjektPreis2Credits.c), not this one */
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10017d80 */
-double __cdecl eval_ObjektPreis2Credits(int entity_index, int param2)
+double eval_ObjektPreis2Credits(int entity_index, int param2)
 {
 	char* entity; extern char g_minimum_manufacturer[];
 	char* record;
@@ -6184,7 +6184,7 @@ double __cdecl eval_ObjektPreis2Credits(int entity_index, int param2)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50bb50, discarded): the season's price of item id from the season's 0x55-entry
  * table in g_slot_array (gm_FindSlotById's records), else its production value. */
-float __cdecl gm_GetSeasonPrice(int id, unsigned char season)
+float gm_GetSeasonPrice(int id, unsigned char season)
 {
 	int i;
 
@@ -6201,7 +6201,7 @@ float __cdecl gm_GetSeasonPrice(int id, unsigned char season)
 
 /* Client-only mood, store and building-level helpers (discarded). */
 
-float __cdecl gm_GetHappinessFactor(int slot)
+float gm_GetHappinessFactor(int slot)
 {
 	unsigned char* e;
 	float v;
@@ -6222,7 +6222,7 @@ float __cdecl gm_GetHappinessFactor(int slot)
 /* Client-only (TL 0x50bc10, discarded): formats amount of item type in trade units as
  * "[-]1.234.567<0x11>", grouping thousands with dots. The client calls _itoa; itoa is its old name,
  * which OLDNAMES resolves after xtoa.obj loads for getqloc.obj. */
-void __cdecl gm_FormatPrice(int amount, unsigned char type, char* out)
+void gm_FormatPrice(int amount, unsigned char type, char* out)
 {
 	char digits[0x40];
 	char text[0x80];
@@ -6287,7 +6287,7 @@ void __cdecl gm_FormatPrice(int amount, unsigned char type, char* out)
 	sprintf(out, "0%c", 0x11);
 }
 
-int __cdecl gm_ListBuildingStores(unsigned char* building, void** out)
+int gm_ListBuildingStores(unsigned char* building, void** out)
 {
 	unsigned short* slot;
 	void* store;
@@ -6307,7 +6307,7 @@ int __cdecl gm_ListBuildingStores(unsigned char* building, void** out)
 	return n;
 }
 
-int __cdecl gm_ListProducts(unsigned char* building, int* out)
+int gm_ListProducts(unsigned char* building, int* out)
 {
 	unsigned char* type;
 	int n;
@@ -6331,7 +6331,7 @@ int __cdecl gm_ListProducts(unsigned char* building, int* out)
 	return n;
 }
 
-int __cdecl gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
+int gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
 {
 	unsigned char* type;
 	char kind;
@@ -6369,13 +6369,13 @@ int __cdecl gm_ListProductsAfter(unsigned char* building, unsigned short* key, i
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_GetEntityMood(char* entity)
+int gm_GetEntityMood(char* entity)
 {
 	return (signed char) entity[0x5c];
 }
 #endif
 
-int __cdecl gm_ListGuildHouses(char* player, void** out)
+int gm_ListGuildHouses(char* player, void** out)
 {
 	char* house;
 	int n;
@@ -6394,7 +6394,7 @@ int __cdecl gm_ListGuildHouses(char* player, void** out)
 	return n;
 }
 
-int __cdecl gm_GetBuildingLevel(unsigned char* building)
+int gm_GetBuildingLevel(unsigned char* building)
 {
 	unsigned char* type;
 
@@ -6415,7 +6415,7 @@ int __cdecl gm_GetBuildingLevel(unsigned char* building)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_HasLevelFor(unsigned char* building, unsigned char* other)
+int gm_HasLevelFor(unsigned char* building, unsigned char* other)
 {
 	unsigned char* type;
 	int need;
@@ -6440,7 +6440,7 @@ int __cdecl gm_HasLevelFor(unsigned char* building, unsigned char* other)
 /* Client-only (TL 0x50c5d0, discarded): out[0] is a building's chain value (gm_WalkEntityChain of its
  * +0x27 link, capped at 2048000) times 0.07 for type kind 2 or 0.03 otherwise, at least 0; out[1] sums
  * the production value of each item in its market store (0x2a) times 0.3 of its count, at least 1. */
-int __cdecl gm_GetBuildingWorth(unsigned char* building, int* out)
+int gm_GetBuildingWorth(unsigned char* building, int* out)
 {
 	unsigned char* type;
 	float v;
@@ -6482,7 +6482,7 @@ int __cdecl gm_GetBuildingWorth(unsigned char* building, int* out)
 	return 0;
 }
 
-int __cdecl gm_SumProductPoints(unsigned char* building, int kind, int scaled)
+int gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 {
 	unsigned char* type;
 	int sum;
@@ -6503,7 +6503,7 @@ int __cdecl gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 	return sum;
 }
 
-int __cdecl gm_SumTypePoints(int type_index, int kind)
+int gm_SumTypePoints(int type_index, int kind)
 {
 	unsigned char* type;
 	int sum;
@@ -6519,10 +6519,10 @@ int __cdecl gm_SumTypePoints(int type_index, int kind)
 	return sum;
 }
 
-int __cdecl gm_DaytimeMinutesBetween(char* from, char* to)
+int gm_DaytimeMinutesBetween(char* from, char* to)
 {
-	int __cdecl gm_CompareGameTime(char* a, char* b);
-	void __cdecl sim_SetSyncParams(void* target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
+	int gm_CompareGameTime(char* a, char* b);
+	void sim_SetSyncParams(void* target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
 	char cur[14];
 	float m;
 	int total;
@@ -6562,7 +6562,7 @@ int __cdecl gm_DaytimeMinutesBetween(char* from, char* to)
  * holds, their counts and capacities) for producers or consumers
  * (discarded). */
 
-int __cdecl gm_GetBuildingStock(char* building, void* stock, int producers)
+int gm_GetBuildingStock(char* building, void* stock, int producers)
 {
 	typedef struct {
 		int max;
@@ -6618,7 +6618,7 @@ int __cdecl gm_GetBuildingStock(char* building, void* stock, int producers)
 	return 1;
 }
 
-int __cdecl gm_GetBuildingFoodStock(char* building, void* stock, int producers)
+int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 {
 	typedef struct {
 		int max;
@@ -6710,7 +6710,7 @@ int __cdecl gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 //   `query_result == comp_ptr` style dead compares flip them at the cost of a
 //   `sub esp,8` frame and a `have_query` spill.
 /* ADDRESS: SERVERDE 0x10017f10 */
-int __cdecl gm_SumBuildingProductionValues(char* obj, int param2)
+int gm_SumBuildingProductionValues(char* obj, int param2)
 {
 	char* record;
 	unsigned short* query_result;
@@ -6771,7 +6771,7 @@ int __cdecl gm_SumBuildingProductionValues(char* obj, int param2)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50d170, discarded): a building type's +0x249 count times 0xf00 plus the production
  * value of each of its products flagged 0x8000. */
-int __cdecl gm_GetTypeProductValue(int type_index)
+int gm_GetTypeProductValue(int type_index)
 {
 	unsigned char* type;
 	int total;
@@ -6797,7 +6797,7 @@ int __cdecl gm_GetTypeProductValue(int type_index)
 
 /* ADDRESS: GOLDDE 0x004f8030 */
 /* ADDRESS: SERVERDE 0x10018080 */
-int __cdecl gm_AccumulateTyped2(char* entity)
+int gm_AccumulateTyped2(char* entity)
 {
 	int sum;
 	int result;
@@ -6818,7 +6818,7 @@ int __cdecl gm_AccumulateTyped2(char* entity)
 /* Client-only treasury sums (discarded). */
 
 /* ADDRESS: GOLDDE 0x004f8080 */
-int __cdecl gm_SumTreasury(char* entity)
+int gm_SumTreasury(char* entity)
 {
 	char* r;
 	int sum;
@@ -6839,7 +6839,7 @@ int __cdecl gm_SumTreasury(char* entity)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl gm_GetSeasonTreasury(char* entity, char season)
+int gm_GetSeasonTreasury(char* entity, char season)
 {
 	char* r;
 	int result;
@@ -6856,7 +6856,7 @@ int __cdecl gm_GetSeasonTreasury(char* entity, char season)
 #endif
 
 /* ADDRESS: GOLDDE 0x004f80f0 */
-int __cdecl gm_SumSlotTreasury(int slot)
+int gm_SumSlotTreasury(int slot)
 {
 	char* owner;
 	char* r;
@@ -6883,7 +6883,7 @@ int __cdecl gm_SumSlotTreasury(int slot)
 
 /* ADDRESS: GOLDDE 0x004f8150 */
 /* ADDRESS: SERVERDE 0x100180d0 */
-int __cdecl gm_EntityQuerySum(int arg1)
+int gm_EntityQuerySum(int arg1)
 {
 	int sum;
 	void* head;
@@ -6904,7 +6904,7 @@ int __cdecl gm_EntityQuerySum(int arg1)
 }
 
 /* Client-only: the simulation record behind an entity reference (discarded). */
-short* __cdecl gm_ResolveEntityRecord(short* entity)
+short* gm_ResolveEntityRecord(short* entity)
 {
 	void* dynamic_ent;
 
@@ -6926,7 +6926,7 @@ short* __cdecl gm_ResolveEntityRecord(short* entity)
 
 /* ADDRESS: GOLDDE 0x004f8220 */
 /* ADDRESS: SERVERDE 0x10018140 */
-short* __cdecl gm_ResolveParentEntity(short* entity)
+short* gm_ResolveParentEntity(short* entity)
 {
 	void* dynamic_ent;
 
@@ -6942,7 +6942,7 @@ short* __cdecl gm_ResolveParentEntity(short* entity)
 }
 
 /* Client-only: the slot index behind an entity reference (discarded). */
-unsigned short __cdecl gm_ResolveEntitySlot(short* entity)
+unsigned short gm_ResolveEntitySlot(short* entity)
 {
 	void* dynamic_ent;
 
@@ -6964,7 +6964,7 @@ unsigned short __cdecl gm_ResolveEntitySlot(short* entity)
 
 /* ADDRESS: GOLDDE 0x004f8280 */
 /* ADDRESS: SERVERDE 0x100181a0 */
-unsigned short __cdecl gm_GetEntityType(short* entity)
+unsigned short gm_GetEntityType(short* entity)
 {
 	void* dynamic_ent;
 
@@ -6984,7 +6984,7 @@ unsigned short __cdecl gm_GetEntityType(short* entity)
 
 /* ADDRESS: GOLDDE 0x004f82c0 */
 /* ADDRESS: SERVERDE 0x100181e0 */
-int __cdecl gm_EntityAccumulate(void* entity)
+int gm_EntityAccumulate(void* entity)
 {
 	int result;
 	int entity_id;
@@ -7016,7 +7016,7 @@ int __cdecl gm_EntityAccumulate(void* entity)
 
 /* ADDRESS: GOLDDE 0x004f8810 */
 /* ADDRESS: SERVERDE 0x10018240 */
-int __cdecl gm_CalcPersonWealth(unsigned short raw_idx)
+int gm_CalcPersonWealth(unsigned short raw_idx)
 {
 	unsigned short idx;
 	int slot;
@@ -7052,7 +7052,7 @@ int __cdecl gm_CalcPersonWealth(unsigned short raw_idx)
  * local zeroed before the arg1 test lets both no-match exits share one
  * `xor eax,eax` and puts arg1 in edi / the index in esi. */
 /* ADDRESS: SERVERDE 0x100182c0 */
-char* __cdecl gm_FindEntityByOwner(int arg1)
+char* gm_FindEntityByOwner(int arg1)
 {
 	int i;
 	int record_cursor;
@@ -7079,7 +7079,7 @@ char* __cdecl gm_FindEntityByOwner(int arg1)
 }
 
 /* Client-only: the tax on a fortune at rate 1-3 (discarded). */
-int __cdecl gm_CalcFortuneTax(int fortune, int rate)
+int gm_CalcFortuneTax(int fortune, int rate)
 {
 	int tax;
 
@@ -7108,7 +7108,7 @@ int __cdecl gm_CalcFortuneTax(int fortune, int rate)
 
 /* Client-only (TL 0x50de80, discarded): a building's workshop store (0x1dd): its +0x1c capacity and per
  * item the count, the stored amount, the id and the summed production value. */
-int __cdecl gm_GetWorkshopStock(char* building, void* stock)
+int gm_GetWorkshopStock(char* building, void* stock)
 {
 	typedef struct {
 		int max;
@@ -7152,7 +7152,7 @@ int __cdecl gm_GetWorkshopStock(char* building, void* stock)
 
 /* ADDRESS: GOLDDE 0x004f8cc0 */
 /* ADDRESS: SERVERDE 0x10018330 */
-int __cdecl gm_GetMsgField(char* msg, char* pkt)
+int gm_GetMsgField(char* msg, char* pkt)
 {
 	unsigned short type;
 
@@ -7164,7 +7164,7 @@ int __cdecl gm_GetMsgField(char* msg, char* pkt)
 }
 
 /* Client-only: a store's field for one item (discarded). */
-int __cdecl gm_GetStoreItemField(char* store, int item)
+int gm_GetStoreItemField(char* store, int item)
 {
 	char* entry;
 
@@ -7181,7 +7181,7 @@ int __cdecl gm_GetStoreItemField(char* store, int item)
  * specific field from the packet's payload section. */
 
 /* ADDRESS: SERVERDE 0x10018360 */
-int __cdecl compute_size(char* pkt)
+int compute_size(char* pkt)
 {
 	if (*(short*) pkt == 0x1dd) {
 		return (*(int*) (pkt + 0xe) + 2) * 5;
@@ -7192,7 +7192,7 @@ int __cdecl compute_size(char* pkt)
 	return *(int*) (pkt + 0xe) * 0x14;
 }
 #if defined(REBREW_SERVER)
-int __cdecl gm_eval_SlotVoll(char* obj, int item_id, int requested)
+int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 {
 	char* pkt;
 	char* ent;
@@ -7292,15 +7292,15 @@ limited:
 #include "spiel.h"
 #include "object_prototype.h"
 
-int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
-void* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
+int gm_GetStorageSlotCapacity(char* pkt, int item_id);
+void* gm_QueryEntities(int container_id, int arg_count, ...);
 
 /* The T&L/Gold build of gm_eval_SlotVoll (SERVER 0x10019d30): a missing entity
  * returns 0 without the LogMessageInternal call. */
 /* ADDRESS: GOLDTL 0x0050e000 */
 /* ADDRESS: GOLD 0x0050ab80 */
 /* ADDRESS: GOLDDE 0x004f8d50 */
-int __cdecl gm_eval_SlotVoll(char* obj, int item_id, int requested)
+int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 {
 	char* pkt;
 	char* ent;
@@ -7398,7 +7398,7 @@ limited:
 
 /* Client-only: room left in a store for `item`, capped at `limit`
  * (discarded). */
-int __cdecl gm_GetStoreRoom(char* store, int item, int limit)
+int gm_GetStoreRoom(char* store, int item, int limit)
 {
 	char* entry;
 	int cap;
@@ -7438,7 +7438,7 @@ int __cdecl gm_GetStoreRoom(char* store, int item, int limit)
  * so they all fall into `return ((cap < 0) - 1) & cap;`. */
 /* ADDRESS: GOLDDE 0x004f8f40 */
 /* ADDRESS: SERVERDE 0x10018500 */
-int __cdecl gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
+int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 {
 	int list[8];
 	char* entity;
@@ -7514,7 +7514,7 @@ int __cdecl gm_CheckInventoryCapacity(char* obj, int entity_index, int requested
 /* Client-only guild, wealth-ranking and relationship helpers (discarded). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-char* __cdecl gm_GetGuildHall(int guild)
+char* gm_GetGuildHall(int guild)
 {
 	char* hall;
 
@@ -7546,7 +7546,7 @@ char* __cdecl gm_GetGuildHall(int guild)
 }
 #endif
 
-int __cdecl gm_GetTypeGuild(int type_index, int* guild)
+int gm_GetTypeGuild(int type_index, int* guild)
 {
 	int found;
 
@@ -7586,7 +7586,7 @@ int __cdecl gm_GetTypeGuild(int type_index, int* guild)
 	return found;
 }
 
-int __cdecl gm_GetWealthRank(int slot, int extra)
+int gm_GetWealthRank(int slot, int extra)
 {
 	unsigned char* e;
 	int rank;
@@ -7608,7 +7608,7 @@ int __cdecl gm_GetWealthRank(int slot, int extra)
 	return rank;
 }
 
-void __cdecl gm_GetRichestFive(int* ids, int* wealth)
+void gm_GetRichestFive(int* ids, int* wealth)
 {
 	unsigned char* e;
 	int i;
@@ -7637,7 +7637,7 @@ void __cdecl gm_GetRichestFive(int* ids, int* wealth)
 	}
 }
 
-int __cdecl gm_GetRelationship(int a, int b)
+int gm_GetRelationship(int a, int b)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetRelationship(): enter", 1);
@@ -7647,7 +7647,7 @@ int __cdecl gm_GetRelationship(int a, int b)
 	return (signed char) g_relationship_matrix_primary[a * 0x300 + b];
 }
 
-int __cdecl gm_HasNoGuildHouse(char* entity)
+int gm_HasNoGuildHouse(char* entity)
 {
 	unsigned char* e;
 	int i;
@@ -7667,7 +7667,7 @@ int __cdecl gm_HasNoGuildHouse(char* entity)
 }
 
 /* ADDRESS: SERVERDE 0x10018690 */
-void __cdecl gm_EntitySetField(void)
+void gm_EntitySetField(void)
 {
 	int entity;
 	int sub;
@@ -7693,7 +7693,7 @@ void __cdecl gm_EntitySetField(void)
 
 /* Client-only building-upgrade counts (discarded). */
 
-int __cdecl gm_CountHouseUpgradesA(char* house)
+int gm_CountHouseUpgradesA(char* house)
 {
 	int n;
 
@@ -7712,7 +7712,7 @@ int __cdecl gm_CountHouseUpgradesA(char* house)
 	return n;
 }
 
-int __cdecl gm_CountHouseUpgradesB(char* house)
+int gm_CountHouseUpgradesB(char* house)
 {
 	int n;
 
@@ -7734,7 +7734,7 @@ int __cdecl gm_CountHouseUpgradesB(char* house)
 	return n;
 }
 
-int __cdecl gm_CountHouseUpgradesC(char* house)
+int gm_CountHouseUpgradesC(char* house)
 {
 	int n;
 
@@ -7750,7 +7750,7 @@ int __cdecl gm_CountHouseUpgradesC(char* house)
 	return n;
 }
 
-int __cdecl gm_CountHouseUpgradesD(char* house)
+int gm_CountHouseUpgradesD(char* house)
 {
 	int n;
 

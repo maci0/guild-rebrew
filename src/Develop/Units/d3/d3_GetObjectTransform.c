@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x00415150 */
-int __cdecl d3_GetObjectTransform(char *this_, char *firstOut, char *secondOut)
+int d3_GetObjectTransform(char *this_, char *firstOut, char *secondOut)
 {
 	char *p;
 

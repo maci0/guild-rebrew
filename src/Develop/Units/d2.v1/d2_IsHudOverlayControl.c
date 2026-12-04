@@ -4,7 +4,7 @@ extern int d2_HudTreasuryLabelId;
 
 
 /* ADDRESS: GOLDTL 0x00527240 */
-int __cdecl d2_IsHudOverlayControl(int x)
+int d2_IsHudOverlayControl(int x)
 {
 	if (d2_HudFamilyTreeButtonId == x) {
 		return 1;

@@ -3,7 +3,7 @@
 extern int d3_RenderPixelFormat;
 
 /* ADDRESS: GOLDDE 0x00419760 */
-unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b)
+unsigned int d2_PackColorForPixelFormat(int r, int g, unsigned char b)
 {
 	unsigned int c;
 

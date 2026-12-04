@@ -10,24 +10,24 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
 
-unsigned short* __cdecl gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl gm_IncreaseEntityStat(ENTITY_RECORD*, int);
-int __cdecl io_AppendText(char*, ...);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl evt_RequestScriptExit(char*);
+unsigned short* gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
+float gm_RandomFloat01(void);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void gm_IncreaseEntityStat(ENTITY_RECORD*, int);
+int io_AppendText(char*, ...);
+unsigned short gm_RandomMod(int);
+void d3snd_QueueSound(int, int, char*, int, int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void evt_RequestScriptExit(char*);
 
 /* ADDRESS: GOLDDE 0x005741d0 */
-void __cdecl d2_RunSeanceDialog(char* e, char* res)
+void d2_RunSeanceDialog(char* e, char* res)
 {
 	char* m;
 	int list[4];

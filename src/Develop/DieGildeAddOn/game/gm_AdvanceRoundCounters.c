@@ -12,11 +12,11 @@ extern int gm_QueuedCommandCount;
 extern unsigned char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
 
-int __cdecl gm_CalcEntityTaxSlots(unsigned short id, int* out, int c);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl gm_ApplyFaithLaw(void);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+int gm_CalcEntityTaxSlots(unsigned short id, int* out, int c);
+void cm_StepCommandQueue(void);
+void gm_ApplyFaithLaw(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 #if defined(REBREW_GOLD)
 #define ADDR_7F4E38 0x770d18
@@ -28,7 +28,7 @@ BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 /* ADDRESS: GOLD 0x004fabe0 */
 /* ADDRESS: GOLDTL 0x004fd280 */
 /* ADDRESS: GOLDDE 0x004e8db0 */
-int __cdecl gm_AdvanceRoundCounters(int flag)
+int gm_AdvanceRoundCounters(int flag)
 {
 	char* p;
 	BUILDING_RECORD* ent;

@@ -20,10 +20,10 @@ typedef struct {
 	char p68[0x90];
 } Msg;
 
-void __cdecl cm_SendCopyEntityData(Msg*);
+void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDE 0x005c0de0 */
-int __cdecl gm_ObjAdjustSkills(char* subject)
+int gm_ObjAdjustSkills(char* subject)
 {
 	Msg msg;
 

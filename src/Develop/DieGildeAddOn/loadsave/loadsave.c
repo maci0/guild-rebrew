@@ -31,7 +31,7 @@ extern int g_citizen_count;
 extern unsigned int gm_LookupEntityRecordById(unsigned int);
 extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern void gm_EntitySetField(void);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 
 extern int g_query_limit; 
 extern int g_entity_id_counter;
@@ -77,7 +77,7 @@ extern int g_save_info[2];
 
 
 
-int __cdecl amt_fio_LoadAemter(void* stream, int version);
+int amt_fio_LoadAemter(void* stream, int version);
 extern unsigned int ls_ID2Ptr(void);
 
 /* Loads graveyard-specific data from a save file. Reads
@@ -91,7 +91,7 @@ extern int g_recv_game_buffer;
 
 #include <string.h>
 
-int __cdecl gv_AllocGraveyardField(unsigned char* field);
+int gv_AllocGraveyardField(unsigned char* field);
 
 extern int g_field_worker_count[4];
 extern int g_field_entry_count[4];
@@ -111,9 +111,9 @@ typedef struct {
 
 /* Client-only (TL 0x4f3900, discarded): writes the graveyard slot of a field that ls_LoadGraveyardData
  * reads back (the client places it right before the loader). */
-int __cdecl gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
+int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	GraveyardSlot* slot;
 	char* entry;
 	char* worker;
@@ -269,7 +269,7 @@ int __cdecl gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
  * db/server.dll_functions.csv and the target disassembly. */
 
 /* ADDRESS: GOLDDE 0x004dfc70 */
-int __cdecl ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
+int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 {
 	GraveyardSlot* slot;
 	char* entry;
@@ -373,14 +373,14 @@ int __cdecl ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 }
 
 
-extern int __cdecl gm_RandomMod(int n);
-extern int __cdecl amt_FindEntity26(int entity_id);
-extern int __cdecl amt_FindEntity27(int entity_id);
-extern int __cdecl gm_AddObjekt(int a, int b, int c);
+extern int gm_RandomMod(int n);
+extern int amt_FindEntity26(int entity_id);
+extern int amt_FindEntity27(int entity_id);
+extern int gm_AddObjekt(int a, int b, int c);
 extern unsigned char g_current_season;
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
 
-void __cdecl InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* entity)
+void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* entity)
 {
 	int i;
 	int j;
@@ -442,9 +442,9 @@ void __cdecl InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, 
  * matching loader reads back: the object table, the 16 dynamic entities and the two relationship
  * matrices. The client saves through vfs_fwrite, whose unsigned result 0 means failure. */
 
-int __cdecl ls_SaveObjects(void* file)
+int ls_SaveObjects(void* file)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	int count;
 	int i;
 	unsigned char* rec;
@@ -494,11 +494,11 @@ int __cdecl ls_SaveObjects(void* file)
 /* Client-only (TL 0x51ecf0, discarded): writes the building table that ls_LoadBuildingEntityState
  * reads back, the plant map, graveyard and alchemist records of special buildings, then the
  * building-site boxes. The client reallocates the box buffer to its own size before writing it. */
-int __cdecl ls_SaveBuildingEntityState(void* file)
+int ls_SaveBuildingEntityState(void* file)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
-	extern int __cdecl gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field);
-	extern int __cdecl ahm_fio_SaveAhmInfo(void* file, char* obj);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field);
+	extern int ahm_fio_SaveAhmInfo(void* file, char* obj);
 	int count;
 	int i;
 	char* esi;
@@ -644,9 +644,9 @@ int __cdecl ls_SaveBuildingEntityState(void* file)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl ls_SaveDynamicEntities(void* f)
+int ls_SaveDynamicEntities(void* f)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	extern int g_file_version;
 	int i;
 
@@ -759,9 +759,9 @@ int __cdecl ls_SaveDynamicEntities(void* f)
 #define ADDR_774970 0x774970
 #endif
 /* ADDRESS: GOLDDE 0x00508750 */
-int __cdecl ls_SaveEntities(void* file)
+int ls_SaveEntities(void* file)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	char* s;
 	char* slot;
 	int i;
@@ -1028,9 +1028,9 @@ int __cdecl ls_SaveEntities(void* file)
 
 /* Client-only (TL 0x520310, discarded): writes the five town tables and four city records that
  * ls_LoadTownData reads back, always with 0x55 records per town. */
-int __cdecl ls_SaveTownData(void* file)
+int ls_SaveTownData(void* file)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	extern unsigned char g_city_records[];
 	typedef struct {
 		short id; /* 0x00 */
@@ -1257,9 +1257,9 @@ int __cdecl ls_SaveTownData(void* file)
 	return 1;
 }
 
-int __cdecl ls_SaveRelationships(void* file)
+int ls_SaveRelationships(void* file)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	int i;
 	int j;
 
@@ -1280,13 +1280,13 @@ int __cdecl ls_SaveRelationships(void* file)
 	return 1;
 }
 
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
 /* ADDRESS: SERVER 0x10012440 */
 /* ADDRESS: GOLDTL 0x005218f0 */
 /* ADDRESS: GOLD 0x0051c950 */
 /* ADDRESS: GOLDDE 0x0050abc0 */
 /* ADDRESS: SERVERDE 0x10011170 */
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
 {
 	/* vfs_ReadData wrapper: nonzero on success (unsigned > 0 carry idiom). */
 	return (unsigned int) vfs_ReadData(outBuffer, elementSize, elementCount, streamCtx) > 0;
@@ -1307,13 +1307,13 @@ extern char g_save_header_tail[]; /* 0x1002d4f0 */
 #if !defined(REBREW_SERVER)
 extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
 extern unsigned short ls_SavePreviewPixels[];
-int __cdecl d2_PackColorForPixelFormat(char a, char b, char c);
+int d2_PackColorForPixelFormat(char a, char b, char c);
 #endif
 
 /* ADDRESS: SERVERDE 0x100111a0 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x0050b180 */
-int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
+int ls_LoadSavegameHeader(void* stream, char* dest)
 {
 #if defined(REBREW_SERVER)
 	void* buf;
@@ -1444,14 +1444,14 @@ int __cdecl ls_LoadSavegameHeader(void* stream, char* dest)
 	return 1;
 }
 
-void __cdecl gm_CleanupObjectEntities(void);
+void gm_CleanupObjectEntities(void);
 extern int g_query_limit; /* 0x10035450 */
 /* ADDRESS: SERVER 0x100127d0 */
 /* ADDRESS: GOLDTL 0x00522390 */
 /* ADDRESS: GOLD 0x0051d400 */
 /* ADDRESS: GOLDDE 0x0050b660 */
 /* ADDRESS: SERVERDE 0x10011500 */
-int __cdecl ls_LoadExistingEntities(void* arg1)
+int ls_LoadExistingEntities(void* arg1)
 {
 	int count;
 	int i;
@@ -1513,10 +1513,10 @@ extern int g_citizen_count;
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 
-int __cdecl gv_AllocGraveyardField(int);
+int gv_AllocGraveyardField(int);
 
 
-int __cdecl ahm_AllocAhmInfo(void* stream, int slot);
+int ahm_AllocAhmInfo(void* stream, int slot);
 extern int g_file_version; /* 0x1002d4ec */
 extern int g_aux_entity_count; /* 0x101de454 */
 extern int g_aux_entity_buffer; /* 0x101de55c */
@@ -1547,7 +1547,7 @@ extern int g_aux_entity_buffer; /* 0x101de55c */
  *   `add esp,8` before `mov [ebx],eax` (the stores stop aliasing), 5 bytes. */
 
 
-unsigned int __cdecl ls_LoadBuildingEntityState(void* stream_ctx)
+unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 {
 	int entity_count;
 	int current_index;
@@ -1812,7 +1812,7 @@ extern int g_file_version; /* 0x1002d4ec */
  * for graveyard buildings. */
 
 /* ADDRESS: GOLDDE 0x0050bd90 */
-int __cdecl ls_LoadDynamicEntities(void* file)
+int ls_LoadDynamicEntities(void* file)
 {
     int i;
     int count;
@@ -1935,7 +1935,7 @@ int __cdecl ls_LoadDynamicEntities(void* file)
 #endif
 
 /* ADDRESS: GOLDDE 0x0050c100 */
-int __cdecl ls_LoadEntities(void* ctx)
+int ls_LoadEntities(void* ctx)
 {
 	int id;
 	int header_field;
@@ -2314,7 +2314,7 @@ extern int g_file_version; /* 0x1002d4ec */
  * is 0x1002d4ec (g_file_version, rebrew_globals.h:18). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl ls_LoadTownData(void* file)
+int ls_LoadTownData(void* file)
 {
 	int count; extern unsigned char g_city_records[];
 	int ptr;
@@ -2548,7 +2548,7 @@ int __cdecl ls_LoadTownData(void* file)
  * (256 or 512 rows in older versions).  No server function calls it, so
  * /OPT:REF discards it; its absolute fixups still count toward LINK's .reloc
  * reservation. */
-int __cdecl ls_LoadRelationships(void* stream_ctx)
+int ls_LoadRelationships(void* stream_ctx)
 {
 	extern int g_file_version;
 	extern char g_relationship_matrix_primary[];

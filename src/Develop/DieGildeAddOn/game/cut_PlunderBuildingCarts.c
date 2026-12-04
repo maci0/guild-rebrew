@@ -8,18 +8,18 @@ extern unsigned char gm_ActiveTownIndex;
 extern double dbl_0_5;
 extern float flt_1_0;
 
-char* __cdecl gm_QueryEntities(int, ...);
-short* __cdecl gm_ResolveParentEntity(short*);
-void* __cdecl gm_NextEntityQueryMatch(void);
-short* __cdecl gm_GetEntityTableEntry(char*);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
+char* gm_QueryEntities(int, ...);
+short* gm_ResolveParentEntity(short*);
+void* gm_NextEntityQueryMatch(void);
+short* gm_GetEntityTableEntry(char*);
+float gm_GetSeasonPrice(int, unsigned char);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void cm_RequestMoveCredits(int, int, char, int);
 
 /* ADDRESS: GOLD 0x004d3ea0 */
 /* ADDRESS: GOLDTL 0x004d52a0 */
 /* ADDRESS: GOLDDE 0x004c21f0 */
-int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker,
+int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker,
     int unusedDefender, float scale)
 {
 	int total;

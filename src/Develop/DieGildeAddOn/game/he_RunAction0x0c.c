@@ -7,16 +7,16 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-char* __cdecl cm_GetCommandResult(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+char* cm_GetCommandResult(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-void __cdecl d3_BindEntitySceneObject(int, char*, int);
-void __cdecl he_FreeAction(char*);
+void d3_BindEntitySceneObject(int, char*, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00559a00 */
-void __cdecl he_RunAction0x0c(char* u)
+void he_RunAction0x0c(char* u)
 {
 	char* x;
 

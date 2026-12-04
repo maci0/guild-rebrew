@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl ch_ValidateQueueTable(void)
+void ch_ValidateQueueTable(void)
 {
 	int o;
 	char* base;

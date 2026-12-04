@@ -28,7 +28,7 @@ typedef int (__stdcall* CHECKDSMATCHFN)(void*, unsigned int, unsigned int,
 typedef int (__stdcall* GETCAPSFN)(void*, unsigned int, unsigned int, void*);
 
 extern void* __stdcall Direct3DCreate8(unsigned int version);
-extern int __cdecl d3_CompareDisplayModes(const void* a, const void* b);
+extern int d3_CompareDisplayModes(const void* a, const void* b);
 
 #define D3D d3_Direct3D8
 #define ADAPTERS ((char*)d3_DisplayAdapterTable)
@@ -40,7 +40,7 @@ extern int __cdecl d3_CompareDisplayModes(const void* a, const void* b);
 
 /* ADDRESS: GOLDTL 0x0041a380 */
 /* ADDRESS: GOLDDE 0x004180c0 */
-int __cdecl d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed)
+int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed)
 {
 	MODE8 cur;
 	unsigned char reliable;

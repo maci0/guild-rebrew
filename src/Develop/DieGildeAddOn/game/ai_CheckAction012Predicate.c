@@ -42,15 +42,15 @@ typedef struct {
 } Order;
 // SIZE 0x8
 
-int __cdecl amt_GetRoleTemplate(int idx, Rec* out);
+int amt_GetRoleTemplate(int idx, Rec* out);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-Ent* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned short __cdecl gm_RandomMod(int n);
+Ent* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDDE 0x00496bd0 */
 /* ADDRESS: GOLD 0x004a8760 */
-int __cdecl ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order* out)
+int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order* out)
 {
 	Ent* found;
 	int h;

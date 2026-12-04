@@ -1,8 +1,8 @@
 #if defined(REBREW_GOLD)
-void __cdecl d3_InflateObject(char* object);
+void d3_InflateObject(char* object);
 
 /* ADDRESS: GOLD 0x00402540 */
-void __cdecl ch_EnsureCharacterMeshes(char* character)
+void ch_EnsureCharacterMeshes(char* character)
 {
     char* object;
 
@@ -27,7 +27,7 @@ void __cdecl ch_EnsureCharacterMeshes(char* character)
 }
 #else
 /* ADDRESS: GOLDTL 0x00402aa0 */
-void __cdecl ch_EnsureCharacterMeshes(char* character)
+void ch_EnsureCharacterMeshes(char* character)
 {
 }
 #endif

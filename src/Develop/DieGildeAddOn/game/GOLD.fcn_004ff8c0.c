@@ -4,7 +4,7 @@
 
 
 /* ADDRESS: GOLD 0x004ff8c0 */
-int __cdecl gm_CalcMarketPopulationDemand(int a, int b)
+int gm_CalcMarketPopulationDemand(int a, int b)
 {
 	unsigned short w;
 	OBJECT_PROTOTYPE* o;

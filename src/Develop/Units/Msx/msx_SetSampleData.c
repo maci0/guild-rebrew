@@ -6,7 +6,7 @@ extern g_662398_f msx_SetNamedSampleFileFn;
 
 
 /* ADDRESS: GOLDDE 0x00424ee0 */
-int __cdecl msx_SetSampleData(int sampleHandle, int fileExt, int data, int size)
+int msx_SetSampleData(int sampleHandle, int fileExt, int data, int size)
 {
 	int r = 0;
 

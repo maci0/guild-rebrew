@@ -1,11 +1,11 @@
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m);
-void __cdecl d3_SetObjectRotation(char* p, float* v);
+void d3_BuildBasisMatrixFromDir(int b, int c, float* m);
+void d3_SetObjectRotation(char* p, float* v);
 
 /* ADDRESS: GOLD 0x00455a30 */
 /* ADDRESS: GOLDTL 0x004526f0 */
 /* ADDRESS: GOLDDE 0x00447fa0 */
-void __cdecl d3_SetEffectDirection(char* effect, int dir, int angle)
+void d3_SetEffectDirection(char* effect, int dir, int angle)
 {
 	float m[16];
 	float v[3];

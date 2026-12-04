@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void __cdecl cm_RequestChangeFloat(int, int, float);
+void cm_RequestChangeFloat(int, int, float);
 
 /* ADDRESS: GOLDDE 0x0055e1c0 */
-void __cdecl gm_IncreaseEntityStat(ENTITY_SLOT* entity, int steps)
+void gm_IncreaseEntityStat(ENTITY_SLOT* entity, int steps)
 {
 	float f;
 	float x;

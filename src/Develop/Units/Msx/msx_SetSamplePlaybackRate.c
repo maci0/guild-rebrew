@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDTL 0x0042a8b0 */
-int __cdecl msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
+int msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 {
 	if (msx_Initialized == 0) {
 		return -1;

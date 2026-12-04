@@ -7,7 +7,7 @@
  * +0x24 and +0x28 (if set), then the slot itself. */
 
 /* ADDRESS: GOLDDE 0x00450850 */
-void __cdecl gv_Free3Fields(int* slot)
+void gv_Free3Fields(int* slot)
 {
 	if (slot == 0)
 		return;

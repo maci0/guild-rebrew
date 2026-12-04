@@ -32,7 +32,7 @@ extern int d2_HitWindowResult;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x0046b140 */
-int __cdecl d2_FindTopElementAt(int x, int y)
+int d2_FindTopElementAt(int x, int y)
 {
 	int i;
 	int hidden;

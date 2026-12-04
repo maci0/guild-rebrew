@@ -8,10 +8,10 @@ extern int sv_ClickedObjekt;
 extern int g_14abb58;
 extern char str_ob_STADTKASSE[];
 
-int __cdecl RegisterStatusText(char*, int, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0058dc30 */
-void __cdecl d2_RunStadtkasseMenu(int building)
+void d2_RunStadtkasseMenu(int building)
 {
 	int x;
 

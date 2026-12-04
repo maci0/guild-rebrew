@@ -1,11 +1,11 @@
 extern unsigned int d3_DisplayAdapterCount;
 #include <windows.h>
 
-extern BOOL __stdcall d3_DisplaySetupDlgProc(HWND, UINT, WPARAM, LPARAM);
+extern BOOL CALLBACK d3_DisplaySetupDlgProc(HWND, UINT, WPARAM, LPARAM);
 
 /* ADDRESS: GOLDTL 0x0041ad80 */
 /* ADDRESS: GOLDDE 0x00418ac0 */
-char __cdecl d3_ShowDisplaySetupDialog(int unused, HWND owner)
+char d3_ShowDisplaySetupDialog(int unused, HWND owner)
 {
 	HINSTANCE library;
 

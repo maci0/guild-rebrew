@@ -25,18 +25,18 @@ typedef struct MODEL_SCENE_OBJ {
 	MODEL_LOD_SET* ov;
 } MODEL_SCENE_OBJ;
 
-MODEL_SCENE_OBJ* __cdecl d3_SpawnObject(int kind, int id);
-void __cdecl d3_AttachSceneNode(MODEL_SCENE_OBJ* parent, MODEL_SCENE_OBJ* o);
-void __cdecl d3_LoadModel(int a, int b);
-void __cdecl d3_AttachCachedModelParts(MODEL_SCENE_OBJ* o, int z, int id);
-void __cdecl d3_LoadTextureSurfaceTl(int* t);
-void __cdecl d3_SetNodePosition(MODEL_SCENE_OBJ* o, int a);
-void __cdecl d3_SetObjectRotation(MODEL_SCENE_OBJ* o, int a);
-void __cdecl d3_RegisterSceneObjectTl(MODEL_SCENE_OBJ* o);
-void __cdecl d3_DisposeObject(MODEL_SCENE_OBJ* o);
+MODEL_SCENE_OBJ* d3_SpawnObject(int kind, int id);
+void d3_AttachSceneNode(MODEL_SCENE_OBJ* parent, MODEL_SCENE_OBJ* o);
+void d3_LoadModel(int a, int b);
+void d3_AttachCachedModelParts(MODEL_SCENE_OBJ* o, int z, int id);
+void d3_LoadTextureSurfaceTl(int* t);
+void d3_SetNodePosition(MODEL_SCENE_OBJ* o, int a);
+void d3_SetObjectRotation(MODEL_SCENE_OBJ* o, int a);
+void d3_RegisterSceneObjectTl(MODEL_SCENE_OBJ* o);
+void d3_DisposeObject(MODEL_SCENE_OBJ* o);
 
 /* ADDRESS: GOLDDE 0x0043ad60 */
-MODEL_SCENE_OBJ* __cdecl d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, int a, int b, int id)
+MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, int a, int b, int id)
 {
 	MODEL_SCENE_OBJ* o;
 	MODEL_LOD_SET* ov;

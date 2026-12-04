@@ -56,7 +56,7 @@ extern unsigned short nt_SendOffset;
  * half-second select rounds; returns the socket or -1. */
 /* ADDRESS: GOLDTL 0x00420db0 */
 /* ADDRESS: GOLDDE 0x0041dc80 */
-int __cdecl nt_ConnectTcp(char* host, int port)
+int nt_ConnectTcp(char* host, int port)
 {
 	char wsa[0x190];
 	FdSet_420db0 fds;

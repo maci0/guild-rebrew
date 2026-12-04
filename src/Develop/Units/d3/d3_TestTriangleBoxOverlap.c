@@ -2,7 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00412640 */
-int __cdecl d3_TestTriangleBoxOverlap(float** points, float* boxMin, float* boxMax)
+int d3_TestTriangleBoxOverlap(float** points, float* boxMin, float* boxMax)
 {
 	float* pointA = points[0];
 	float* pointB = points[1];
@@ -22,7 +22,7 @@ int __cdecl d3_TestTriangleBoxOverlap(float** points, float* boxMin, float* boxM
 #else
 /* ADDRESS: GOLDTL 0x00413e00 */
 /* ADDRESS: GOLDDE 0x004123b0 */
-int __cdecl d3_TestTriangleBoxOverlap(float *pointA, float *pointB, float *pointC, float *boxMin,
+int d3_TestTriangleBoxOverlap(float *pointA, float *pointB, float *pointC, float *boxMin,
                          float *boxMax)
 {
 	float triMin[4];

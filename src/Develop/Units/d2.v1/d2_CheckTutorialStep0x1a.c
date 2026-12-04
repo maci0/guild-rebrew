@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0057ee40 */
 /* ADDRESS: GOLDDE 0x00564c10 */
-int __cdecl d2_CheckTutorialStep0x1a(int* step)
+int d2_CheckTutorialStep0x1a(int* step)
 {
 	if (*step == 0x1a && *(step + 1) != 0) {
 		return 1;

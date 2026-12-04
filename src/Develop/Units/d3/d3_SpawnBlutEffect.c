@@ -9,12 +9,12 @@ typedef struct {
 	unsigned char d;
 } Bytes4;
 
-int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (__cdecl* cb)(void));
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (* cb)(void));
 
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x00415e90 */
-int* __cdecl d3_SpawnBlutEffect(int unused, int mode, int v0, int v1, int v2, int v3)
+int* d3_SpawnBlutEffect(int unused, int mode, int v0, int v1, int v2, int v3)
 {
 	Bytes4 flags;
 	int* result;
@@ -41,7 +41,7 @@ int* __cdecl d3_SpawnBlutEffect(int unused, int mode, int v0, int v1, int v2, in
 
 /* ADDRESS: GOLDTL 0x00417b50 */
 /* ADDRESS: GOLDDE 0x00415950 */
-int* __cdecl d3_SpawnBlutEffect(int a1, int a2, int v0, int v1, int v2, int v3)
+int* d3_SpawnBlutEffect(int a1, int a2, int v0, int v1, int v2, int v3)
 {
 	Bytes4 f;
 	int* s;

@@ -8,14 +8,14 @@ typedef struct F8 {
 
 extern char* ai_FeudTargetEntity;
 
-int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-int __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int gm_QueryEntities(int a, int b, int c, int d, int e);
+int he_StartHandlungSearch(int a, int b, int c, int d, int e);
+unsigned short gm_RandomMod(int n);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
 /* ADDRESS: GOLDTL 0x0048f710 */
 /* ADDRESS: GOLDDE 0x0047e5e0 */
-int __cdecl ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req, char* out)
+int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req, char* out)
 {
 	int w;
 	int h;

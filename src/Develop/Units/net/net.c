@@ -14,7 +14,7 @@
 #include <winsock2.h>
 
 #if !defined(REBREW_SERVER)
-void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
+void LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
 #define LogMessageInternal LogMessageInternal
 #endif
 
@@ -139,7 +139,7 @@ __declspec(selectany) int cm_LastSyncCount = 0;
 
 /* ADDRESS: GOLDTL 0x004208a0 */
 /* ADDRESS: GOLDDE 0x0041d800 */
-void __cdecl nt_LogWinsockError(int err_code)
+void nt_LogWinsockError(int err_code)
 {
 	char buf[256];
 
@@ -201,7 +201,7 @@ void __cdecl nt_LogWinsockError(int err_code)
 
 #if defined(REBREW_SERVER)
 /* TL 0x420b70 */
-void __cdecl nt_ResetStats(void)
+void nt_ResetStats(void)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_ResetStats(): enter", 1);
@@ -213,7 +213,7 @@ void __cdecl nt_ResetStats(void)
 }
 
 /* TL 0x420ba0 */
-void __cdecl nt_CountCmd(unsigned char* cmd, unsigned int len, char received)
+void nt_CountCmd(unsigned char* cmd, unsigned int len, char received)
 {
 	int col;
 
@@ -227,7 +227,7 @@ void __cdecl nt_CountCmd(unsigned char* cmd, unsigned int len, char received)
 }
 
 /* TL 0x420bf0: formats the totals and each command type's share; the text is not printed. */
-void __cdecl nt_FormatStats(void)
+void nt_FormatStats(void)
 {
 	char line[256];
 	char total[128];
@@ -251,7 +251,7 @@ void __cdecl nt_FormatStats(void)
 }
 
 /* TL 0x420d20: the local host's address as dotted text, resolved once. */
-char* __cdecl nt_GetLocalIp(void)
+char* nt_GetLocalIp(void)
 {
 	char host[512];
 	WSADATA wsa;
@@ -278,7 +278,7 @@ char* __cdecl nt_GetLocalIp(void)
 
 /* TL 0x420db0: opens a non-blocking TCP connection to host:port, waiting up to 16 half-second select
  * rounds; returns the socket or -1. */
-int __cdecl nt_Connect(char* host, int port)
+int nt_Connect(char* host, int port)
 {
 	WSADATA wsa;
 	fd_set fds;
@@ -397,7 +397,7 @@ done:
 }
 
 /* TL 0x421050 */
-void __cdecl nt_Disconnect(void)
+void nt_Disconnect(void)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Disconnect(): enter", 1);
@@ -413,7 +413,7 @@ void __cdecl nt_Disconnect(void)
 
 /* TL 0x4210a0: reads the pending command into nt_RecvCmd, header first. Returns 1 when the connection
  * is gone, else 0. */
-int __cdecl nt_Recv(void)
+int nt_Recv(void)
 {
 	char buf[256];
 	unsigned char* cmd;
@@ -491,7 +491,7 @@ int __cdecl nt_Recv(void)
 	return 0;
 }
 /* TL 0x421290: sends the rest of nt_SendCmd. Returns 1 when the connection is gone, else 0. */
-int __cdecl nt_Send(void)
+int nt_Send(void)
 {
 	int n;
 	int err;

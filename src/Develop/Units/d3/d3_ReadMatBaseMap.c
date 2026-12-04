@@ -1,10 +1,10 @@
-char* __cdecl vfs_ReadCString(void* a, char* buf);
-char* __cdecl strrchr(char* s, int c);
+char* vfs_ReadCString(void* a, char* buf);
+char* strrchr(char* s, int c);
 
 /* ADDRESS: GOLD 0x0044efd0 */
 /* ADDRESS: GOLDTL 0x0044d900 */
 /* ADDRESS: GOLDDE 0x00443640 */
-void __cdecl d3_ReadMatBaseMap(void* stream, char* ctx)
+void d3_ReadMatBaseMap(void* stream, char* ctx)
 {
 	char buf[0x100];
 	char* p;

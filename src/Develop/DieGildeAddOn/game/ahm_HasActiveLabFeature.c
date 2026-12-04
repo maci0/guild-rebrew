@@ -3,10 +3,10 @@
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 
 /* ADDRESS: GOLDDE 0x0055c3d0 */
-int __cdecl ahm_HasActiveLabFeature(char* e, unsigned short t)
+int ahm_HasActiveLabFeature(char* e, unsigned short t)
 {
 	OBJECT_INSTANCE* r;
 

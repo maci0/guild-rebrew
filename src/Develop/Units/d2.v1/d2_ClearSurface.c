@@ -47,12 +47,12 @@ typedef struct Tex {
 } Tex;
 // SIZE 0x58
 
-int __cdecl d2_LockSurface(void* surface);
-void __cdecl d2_UnlockSurface(Tex* tex);
+int d2_LockSurface(void* surface);
+void d2_UnlockSurface(Tex* tex);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004796b0 */
-int __cdecl d2_ClearSurface(char* surface)
+int d2_ClearSurface(char* surface)
 {
 	unsigned int effects[25];
 	int saved;
@@ -88,7 +88,7 @@ int __cdecl d2_ClearSurface(char* surface)
 #else
 /* ADDRESS: GOLDTL 0x00476970 */
 /* ADDRESS: GOLDDE 0x00468b90 */
-int __cdecl d2_ClearSurface(Tex* tex)
+int d2_ClearSurface(Tex* tex)
 {
 	int was_locked;
 

@@ -6,28 +6,28 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int ai_MeisterDebugState;
 extern int ai_MeisterDebugProdCount;
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl ai_CollectBuildingGoodsPlan(int, int, int);
-void __cdecl ai_TryHireWorker(int);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(int, int, int);
-void __cdecl ai_RequestAusbauUpgrade(int, int, int);
-void __cdecl ai_BuyStallGoods(int);
-void __cdecl ai_FlagWorkerTrainingNeeded(int);
-void __cdecl gm_UpdateWorkerArrival(int);
-int __cdecl ai_CanProduceGood(int, void *, int);
-void __cdecl ai_PlanGoodIngredients(int, void *);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl hp_PickWeightedProdItem(int);
-int __cdecl gm_FindCityItemHolder(int);
-int __cdecl gm_eval_SlotVoll(int, int, int);
-void __cdecl sprintf(char *, char *, ...);
-void __cdecl ai_RequestProductionGoods(int);
-void __cdecl ai_PlanResourceRestock(int, int);
-void __cdecl ai_CancelBlockedActions(int, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl ai_MeisterCollectTrans(int);
-void __cdecl ai_MeisterTrade(int, int);
-void __cdecl ai_DispatchMeisterAction(void *);
+int gm_QueryEntities(int, int, int, int, int);
+void ai_CollectBuildingGoodsPlan(int, int, int);
+void ai_TryHireWorker(int);
+void gm_TryAutoUpgradeBuildingSlots(int, int, int);
+void ai_RequestAusbauUpgrade(int, int, int);
+void ai_BuyStallGoods(int);
+void ai_FlagWorkerTrainingNeeded(int);
+void gm_UpdateWorkerArrival(int);
+int ai_CanProduceGood(int, void *, int);
+void ai_PlanGoodIngredients(int, void *);
+int gm_RandomMod(unsigned short);
+int hp_PickWeightedProdItem(int);
+int gm_FindCityItemHolder(int);
+int gm_eval_SlotVoll(int, int, int);
+void sprintf(char *, char *, ...);
+void ai_RequestProductionGoods(int);
+void ai_PlanResourceRestock(int, int);
+void ai_CancelBlockedActions(int, int);
+void he_AssignActionSlot(int, int, int, int);
+void ai_MeisterCollectTrans(int);
+void ai_MeisterTrade(int, int);
+void ai_DispatchMeisterAction(void *);
 
 
 
@@ -59,7 +59,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00483480 */
 /* ADDRESS: GOLDDE 0x00472430 */
-void __cdecl ai_PlanMasterProduction(Master47de* master)
+void ai_PlanMasterProduction(Master47de* master)
 {
 	int entityRecord;
 	OBJECT_INSTANCE* rec1;

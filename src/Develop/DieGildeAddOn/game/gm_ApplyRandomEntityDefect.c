@@ -10,15 +10,15 @@ typedef struct ENTITY_DEFECT_WORD {
 } ENTITY_DEFECT_WORD;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetKindRecord(int, int*);
-int __cdecl cm_BeginPacketFieldDelta(int*, int);
-int __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-int __cdecl cm_RequestChangeAttribute(void);
+unsigned short gm_RandomMod(int);
+int gm_GetKindRecord(int, int*);
+int cm_BeginPacketFieldDelta(int*, int);
+int cm_AppendPacketFieldDelta(int, int, int, void*);
+int cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00508540 */
 /* ADDRESS: GOLDDE 0x004f36c0 */
-int __cdecl gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
+int gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 {
 	int avail[4];
 	int sel[4];

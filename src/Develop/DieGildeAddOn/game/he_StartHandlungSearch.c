@@ -19,10 +19,10 @@ extern int he_HandlungFilterId;
 extern unsigned short he_HandlungFilterHouse;
 extern int he_HandlungFilterTarget;
 
-HE_ACTION* __cdecl he_fn_Handlung(void);
+HE_ACTION* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x0052ca20 */
-HE_ACTION* __cdecl he_StartHandlungSearch(int n, ...)
+HE_ACTION* he_StartHandlungSearch(int n, ...)
 {
 	va_list ap;
 	int i;

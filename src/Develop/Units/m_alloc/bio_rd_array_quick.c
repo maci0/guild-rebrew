@@ -1,13 +1,13 @@
 /* Gold and GoldTL bodies differ; each edition compiles its own. */
 #include "Develop/Units/m_alloc/m_alloc.h"
 #if defined(REBREW_GOLD)
-int __cdecl vfs_ReadDword(void* stream, void* dst);
-int __cdecl vfs_fseek(char* f, int off, int whence);
+int vfs_ReadDword(void* stream, void* dst);
+int vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
-int __cdecl vfs_ReadData(void* buf, int size, int count, void* stream);
+int vfs_ReadData(void* buf, int size, int count, void* stream);
 
 /* ADDRESS: GOLD 0x00401380 */
-int __cdecl bio_rd_array_quick(void* f, int count, void** out)
+int bio_rd_array_quick(void* f, int count, void** out)
 {
 	void* stream;
 	int n;
@@ -28,14 +28,14 @@ int __cdecl bio_rd_array_quick(void* f, int count, void** out)
 #else
 
 
-int __cdecl fcn_004011f0(void* f, void* x);
-int __cdecl vfs_fseek(char* f, int off, int whence);
+int fcn_004011f0(void* f, void* x);
+int vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* f);
+int vfs_ReadData(char* buf, int size, int count, char* f);
 
 /* ADDRESS: GOLDTL 0x00401500 */
 /* ADDRESS: GOLDDE 0x00401380 */
-int __cdecl bio_rd_array_quick(void* f, int count, void** out)
+int bio_rd_array_quick(void* f, int count, void** out)
 {
 	int size;
 	int n;

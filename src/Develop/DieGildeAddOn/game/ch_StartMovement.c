@@ -19,18 +19,18 @@ typedef struct pkt99 {
 // SIZE 0x99
 #pragma pack()
 
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_SetupEntityQuery(char*);
-int __cdecl cm_EnqueueClientPacket(pkt99*);
+char* gm_LookupEntityRecordById(int);
+char* gm_SearchTable67(int);
+int gm_CheckEntityType(char*);
+char* gm_QueryEntities(int, int, int, int);
+char* gm_SetupEntityQuery(char*);
+int cm_EnqueueClientPacket(pkt99*);
 
 
 /* ADDRESS: GOLD 0x004c52e0 */
 /* ADDRESS: GOLDTL 0x004c5da0 */
 /* ADDRESS: GOLDDE 0x004b3660 */
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text)
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text)
 {
 	pkt99 pkt;
 	char* e;

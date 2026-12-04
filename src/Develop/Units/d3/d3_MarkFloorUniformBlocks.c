@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_MarkFloorUniformBlocks(int* floor)
+void d3_MarkFloorUniformBlocks(int* floor)
 {
 	unsigned char div[3];
 	int k;

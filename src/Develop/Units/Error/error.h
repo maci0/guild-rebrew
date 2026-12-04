@@ -4,18 +4,18 @@
 #include "../../game_common.h"
 
 /* Error and Logging Functions */
-extern void __cdecl DispatchLogOutput(int output_mask, char* msg);
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
-extern void __cdecl ReportFatalError(char* msg, ...);
-extern void __cdecl ReportMessage(char* msg, ...);
+extern void DispatchLogOutput(int output_mask, char* msg);
+extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
+extern void ReportFatalError(char* msg, ...);
+extern void ReportMessage(char* msg, ...);
 
 /* Initialization */
-extern int __cdecl InitializeLogAndErrorHandler(void);
-extern void __cdecl ShutdownLogAndErrorHandler(void);
+extern int InitializeLogAndErrorHandler(void);
+extern void ShutdownLogAndErrorHandler(void);
 
 
 #ifndef REBREW_SERVER
-void __cdecl ShutdownClientLogAndErrorHandler(void);
+void ShutdownClientLogAndErrorHandler(void);
 #endif
 
 #endif /* ERROR_H */

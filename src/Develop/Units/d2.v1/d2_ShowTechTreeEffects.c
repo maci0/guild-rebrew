@@ -7,27 +7,27 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void* __cdecl gm_SearchTable67(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetControlText(int, char*);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl d2_ShowModalMessageBox(void*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_SetGroupVisibility(int, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetElementValue(int, ...);
+void* gm_SearchTable67(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_GetBuildingTechEffect(unsigned char*, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetControlText(int, char*);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void io_FormatTextBuffer(char*, char*, ...);
+int d2_ShowModalMessageBox(void*, int);
+int main_RunFrameLoop(void*, int);
+void d2_SetGroupVisibility(int, int);
+void d2_DestroyForm(int);
+void d2_SetElementValue(int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c3820 */
 /* ADDRESS: GOLDDE 0x005a5c60 */
-void __cdecl d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
+void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 {
 	int table[37] = { 1, 2, 0xb, 0xc, 9, 5, 6, 3, 4, 0xa, 0xd, 0xe, 0xf,
 		0x10, 0x11, 7, 8, 0 };

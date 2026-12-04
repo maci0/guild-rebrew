@@ -32,15 +32,15 @@ extern Item g_10382e0[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Zuklappen_s[];
 
-void __cdecl d3_RemoveObjectAnim(char* o);
-void __cdecl d3_SetObjectVisible(char* o, int v);
+void d3_RemoveObjectAnim(char* o);
+void d3_SetObjectVisible(char* o, int v);
 
-void __cdecl d2_DestroyForm(int h);
-void __cdecl d3_SetFogEnabled(int v);
-void __cdecl sb_PlayVoice(int h, char* s, int a, int b, int c, int d, int e);
+void d2_DestroyForm(int h);
+void d3_SetFogEnabled(int v);
+void sb_PlayVoice(int h, char* s, int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDDE 0x0051d820 */
-void __cdecl d3_CloseBookPagerDialog(Pager* p)
+void d3_CloseBookPagerDialog(Pager* p)
 {
 	char* e;
 	int i;

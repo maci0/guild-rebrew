@@ -2,12 +2,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_AmountToUnits(int, char);
+int gm_AmountToUnits(int, char);
 
 
 /* ADDRESS: GOLDTL 0x004b46c0 */
 /* ADDRESS: GOLDDE 0x004a29b0 */
-int __cdecl ai_ExceedsEntityGoldThreshold(int id, char* thr)
+int ai_ExceedsEntityGoldThreshold(int id, char* thr)
 {
 	ENTITY_TABLE_ENTRY* p;
 

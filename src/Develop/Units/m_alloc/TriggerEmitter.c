@@ -2,10 +2,10 @@ extern char evt_CurrentScript[];
 
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040f5b0 */
-int __cdecl TriggerEmitter(char** emitterRef)
+int TriggerEmitter(char** emitterRef)
 {
 	char* p;
 

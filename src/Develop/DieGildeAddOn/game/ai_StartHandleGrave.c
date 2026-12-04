@@ -2,18 +2,18 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl gv_IsGraveSlotFree();
+void gv_IsGraveSlotFree();
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(char* a1, char* a2, int a3, int a4, int a5);
-int __cdecl gm_GetSeasonTreasury(int a, char b);
-int __cdecl gm_GetEntitySlotIndex(int a, int* b);
-int __cdecl gm_RandomMod(int a);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+GV_SLOT_ENTRY* FindSlotEntryFiltered(char* a1, char* a2, int a3, int a4, int a5);
+int gm_GetSeasonTreasury(int a, char b);
+int gm_GetEntitySlotIndex(int a, int* b);
+int gm_RandomMod(int a);
 extern unsigned char* lpGebaeudeINST; extern unsigned char gm_ActiveTownIndex; extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDE 0x0047ed40 */
-int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)
+int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)
 {
 	int cand[8];
 	char* rec;

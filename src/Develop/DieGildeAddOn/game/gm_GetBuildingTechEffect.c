@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
-int __cdecl gm_GetEntityMood(unsigned char* e);
+void* gm_QueryEntities(int list, int a, int b, int c, int d);
+int gm_GetEntityMood(unsigned char* e);
 
 /* ADDRESS: GOLDDE 0x004f74b0 */
-int __cdecl gm_GetBuildingTechEffect(unsigned char* e, int kind, int flag)
+int gm_GetBuildingTechEffect(unsigned char* e, int kind, int flag)
 {
 	BUILDING_PROTOTYPE* t;
 	int sum;

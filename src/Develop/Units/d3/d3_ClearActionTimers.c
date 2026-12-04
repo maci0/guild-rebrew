@@ -16,10 +16,10 @@ extern Timer14 d3_ActionTimers[16];
 #ifdef REBREW_GOLD
 #define d2_DestroyElement d2_DestroyGuiElement
 #endif
-void __cdecl d2_DestroyElement(int);
+void d2_DestroyElement(int);
 
 /* ADDRESS: GOLDDE 0x004bd300 */
-void __cdecl d3_ClearActionTimers(void)
+void d3_ClearActionTimers(void)
 {
 	int i;
 

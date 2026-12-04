@@ -19,22 +19,22 @@ extern char* lpGebaeudePROT;
 extern char str_empty[];
 extern unsigned char gm_ClientModeFlags;
 
-int __cdecl gm_GetSeason(int*);
-void __cdecl he_FreeAction(void*);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl sim_SetSyncParams(int*, int, int, int);
-int __cdecl he_GetEntityReturnTarget(char*, int*, int*);
-int __cdecl gm_CheckEntityType(char*);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl ch_CountCharacters(int, int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl gm_RandomMod(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
+int gm_GetSeason(int*);
+void he_FreeAction(void*);
+void gm_AddTime(void*, int, int, int);
+void sim_SetSyncParams(int*, int, int, int);
+int he_GetEntityReturnTarget(char*, int*, int*);
+int gm_CheckEntityType(char*);
+BUILDING_RECORD* gm_SearchTable67(int);
+void d3_TransformPoint(char*, char*, float*);
+int gm_AccumulateTyped2(char*);
+int ch_CountCharacters(int, int);
+void ch_StartMovement(int, int, int, int, int, char*);
+void cm_RequestChangeBits(int, int, int, int, int);
+int gm_RandomMod(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54d5d0: addresses read from its body (D18) */
 #define ADDR_85A20C 0x8022ac
@@ -68,7 +68,7 @@ int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 /* ADDRESS: GOLDTL 0x00567590 */
 /* ADDRESS: GOLDDE 0x0054d5d0 */
-void __cdecl he_RunDailyRoutine(char* action)
+void he_RunDailyRoutine(char* action)
 {
 	char* p;
 	BUILDING_RECORD* q;

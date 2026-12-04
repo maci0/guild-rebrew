@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d2_TutorialState;
 
-int __cdecl d2_IsTutorialCuePhase(void)
+int d2_IsTutorialCuePhase(void)
 {
 	if (d2_TutorialActive == 0) {
 		return 0;

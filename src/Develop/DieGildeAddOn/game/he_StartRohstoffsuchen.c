@@ -3,18 +3,18 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-void* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl he_AssignActionSlot(int a, int b, int c, void* d);
-void __cdecl he_FreeAction(void* p);
-void __cdecl gm_AddTime(void* p, int a, int b, int c);
+int gm_StartFilteredEntitySearch(int a, int b, int c);
+void* gm_QueryEntities(int a, int b, int c, int d, int e);
+void* gm_LookupEntityRecordById(int id);
+void he_AssignActionSlot(int a, int b, int c, void* d);
+void he_FreeAction(void* p);
+void gm_AddTime(void* p, int a, int b, int c);
 
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x00579690 */
 /* ADDRESS: GOLDDE 0x0055f4f0 */
-void __cdecl he_StartRohstoffsuchen(char* event)
+void he_StartRohstoffsuchen(char* event)
 {
 	void* h;
 	ENTITY_SLOT* q;

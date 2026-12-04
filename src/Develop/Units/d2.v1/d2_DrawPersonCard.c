@@ -1,11 +1,11 @@
 
-extern int __cdecl d2_AddElementToWindow(int x, int y, int id, int ctx);
-extern int __cdecl io_FormatTextBuffer(char* dst, const char* fmt, ...);
-extern int __cdecl d2_ShowCenteredText(char* text, int x, int y, int color, int flags);
-extern int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx);
-extern float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+extern int d2_AddElementToWindow(int x, int y, int id, int ctx);
+extern int io_FormatTextBuffer(char* dst, const char* fmt, ...);
+extern int d2_ShowCenteredText(char* text, int x, int y, int color, int flags);
+extern int d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx);
+extern float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 #include "d2_gui.h"
-extern int __cdecl d2_SetElementEnabled(int element, int a);
+extern int d2_SetElementEnabled(int element, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_s_1N7[8];
 extern char str_1N5[5];
@@ -16,7 +16,7 @@ extern char str_1N7[5];
  * its animation. */
 /* ADDRESS: GOLDTL 0x005ca740 */
 /* ADDRESS: GOLDDE 0x005ac1d0 */
-int __cdecl d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
+int d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
 {
 	int v8;
 	int v10;

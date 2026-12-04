@@ -19,7 +19,7 @@ typedef struct {
 } Mat4;
 // SIZE 0x40
 
-typedef float* (__cdecl* BoundsFn)(char*, char*, int);
+typedef float* (* BoundsFn)(char*, char*, int);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -33,12 +33,12 @@ extern int d3_SelectionBoxEndY;
 #include "Develop/Units/d3/d3_camera.h"
 extern float d3_ProjectionMatrix[16];
 
-int __cdecl gm_GetEntityUiFlags(int, int, int, char*);
-void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
+int gm_GetEntityUiFlags(int, int, int, char*);
+void d3_UpdateObjectCameraTransform(char*, char*, int);
 Vec3* __stdcall fcn_005eb2e4(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
 
 /* ADDRESS: GOLDDE 0x0051cea0 */
-void __cdecl d3_UpdateCharacterBoxSelection(void)
+void d3_UpdateCharacterBoxSelection(void)
 {
 	int x0;
 	int x1;

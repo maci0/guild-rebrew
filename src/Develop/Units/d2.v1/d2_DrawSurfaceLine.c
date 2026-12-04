@@ -11,10 +11,10 @@ typedef struct Surf {
 	int y1;
 } Surf;
 
-void __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, Surf* s);
+void d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, Surf* s);
 
 /* ADDRESS: GOLDTL 0x00476d50 */
-void __cdecl d2_DrawSurfaceLine(int x0, int y0, int x1, int y1, int r, int g, int b, Surf* s)
+void d2_DrawSurfaceLine(int x0, int y0, int x1, int y1, int r, int g, int b, Surf* s)
 {
 	int n, x, y, dx, dy, step[2], d, inc1, inc2;
 

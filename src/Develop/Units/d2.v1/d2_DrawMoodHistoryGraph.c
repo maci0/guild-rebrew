@@ -17,10 +17,10 @@ extern Pt5d36_99ec2c g_99ec2c[16];
 
 extern float flt_10_0;
 
-void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
+void d2_DrawLine(int, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005b50e0 */
-void __cdecl d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
+void d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
 {
 	int step;
 	int i;

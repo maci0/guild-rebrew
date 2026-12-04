@@ -3,7 +3,7 @@ extern unsigned int d3_OctreeHeapSize;
 extern unsigned int* d3_OctreeSqDiffTable;
 
 /* ADDRESS: GOLDDE 0x0041a6b0 */
-int __cdecl d3_FindNearestPaletteColor(int r, int g, int b)
+int d3_FindNearestPaletteColor(int r, int g, int b)
 {
 	unsigned int i;
 	unsigned int d;

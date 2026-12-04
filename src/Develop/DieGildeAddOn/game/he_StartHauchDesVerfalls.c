@@ -16,19 +16,19 @@
 extern pos14_7f4c00 gm_GameTime;
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl gm_TryRecordCrime(int, int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+int cm_SendSetHE(int, char*);
+void he_FreeAction(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_ModifyHealth(int, int);
+void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0055e730 */
-void __cdecl he_StartHauchDesVerfalls(char* e)
+void he_StartHauchDesVerfalls(char* e)
 {
 	char buf[0x400];
 	ENTITY_SLOT* p;

@@ -47,22 +47,22 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-Estate* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-Unit* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-void __cdecl cm_RequestSetWohnsitz(int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, Order*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_SendTraceEnd(char*);
+Estate* gm_StartFilteredEntitySearch(int, int, int);
+Unit* gm_LookupEntityRecordById(int);
+void cm_SendLogAction(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendSetGebBesitzer(int, int, int);
+void cm_RequestSetWohnsitz(int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, Order*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLDDE 0x004f11a0 */
-void __cdecl gm_BuyBuilding(int search, int buyer, int price, Order* o, int notify)
+void gm_BuyBuilding(int search, int buyer, int price, Order* o, int notify)
 {
 	BUILDING_PROTOTYPE* office;
 	char msg[0x100];

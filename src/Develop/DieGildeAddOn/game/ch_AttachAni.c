@@ -7,11 +7,11 @@
 
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 extern int gv_00675318;
-int __cdecl d3_GetContextIndex(int object);
+int d3_GetContextIndex(int object);
 
 #if defined(REBREW_GOLD)
 /* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
-int __cdecl d3_GetSceneContextIndex(char*);
+int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
 #define gv_00675318 (*(int*)0x5f12a0)
 #endif
@@ -19,7 +19,7 @@ int __cdecl d3_GetSceneContextIndex(char*);
 
 /* ADDRESS: GOLDTL 0x00404dc0 */
 /* ADDRESS: GOLDDE 0x004041d0 */
-char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
+char* ch_AttachAni(char* obj, char* name, unsigned char force)
 {
     D3_ANIMATION_OPTIONS opt;
     char* anim;

@@ -40,35 +40,35 @@ typedef struct {
 	unsigned int x34;
 } D2_ERPRESSUNG_CRIME_REC;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendCopyEntityData(D2_ERPRESSUNG_MSG*);
-int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-void __cdecl d2_BuildPersonStatusDesc(D2_ERPRESSUNG_CRIME_REC*);
-void __cdecl d2_DrawPersonCard(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int);
-void __cdecl d2_CreateRightAlignedText(char*, int, int, int, int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_CheckActionBlocker(void*, int);
-int __cdecl gm_HandleErpressung(unsigned char*, unsigned char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
+char* gm_LookupEntityRecordById(int);
+int gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
+unsigned short gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendCopyEntityData(D2_ERPRESSUNG_MSG*);
+int d2_LoadForm(int, int, char*);
+int d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+void d2_BuildPersonStatusDesc(D2_ERPRESSUNG_CRIME_REC*);
+void d2_DrawPersonCard(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int);
+void d2_CreateRightAlignedText(char*, int, int, int, int);
+int d2_ShowModalMessageBox(char*, int);
+int d2_CheckActionBlocker(void*, int);
+int gm_HandleErpressung(unsigned char*, unsigned char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void io_FormatTextBuffer(char*, int, ...);
 
 #if defined(REBREW_GOLD)
 #define ERPRESSUNG_FORM ((char*) 0x62d4e0)
 #define ERPRESSUNG_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define ERPRESSUNG_MESSAGE (*(char**) 0x1441704)
-#define gm_CollectEntityCrimesByGroup ((int (__cdecl *)(int*, int*, int*, unsigned short)) 0x4f3dd0)
-#define d2_DrawPersonCard ((void (__cdecl *)(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int)) 0x5be500)
-#define d2_CreateRightAlignedText ((void (__cdecl *)(char*, int, int, int, int)) 0x5bd2e0)
-#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#define gm_CollectEntityCrimesByGroup ((int (*)(int*, int*, int*, unsigned short)) 0x4f3dd0)
+#define d2_DrawPersonCard ((void (*)(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int)) 0x5be500)
+#define d2_CreateRightAlignedText ((void (*)(char*, int, int, int, int)) 0x5bd2e0)
+#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
 #else
 #define ERPRESSUNG_FORM "privillegien\\erpressung"
 #define ERPRESSUNG_WIDTH (*(int*) (d2_CurrentWindowId * 0x3cc + (int) &d2_WindowMetricsView))
@@ -77,7 +77,7 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDTL 0x005d5930 */
 /* ADDRESS: GOLDDE 0x005b7190 */
-int __cdecl d2_RunErpressungDialog(void* entity, void* request)
+int d2_RunErpressungDialog(void* entity, void* request)
 {
 	unsigned char* p = entity;
 	int* q = request;

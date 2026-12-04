@@ -19,10 +19,10 @@ typedef struct
 #pragma pack(pop)
 // SIZE 0x20
 
-int __cdecl gv_EnqueueSlotCommand(void*);
+int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004de8d0 */
-int __cdecl gv_SendExtendProductionTime(ENTITY_SLOT* slot, int building, int worktype, int slotIndex, short duration, int cost)
+int gv_SendExtendProductionTime(ENTITY_SLOT* slot, int building, int worktype, int slotIndex, short duration, int cost)
 {
 	GV_EXTEND_SLOT_MSG msg;
 

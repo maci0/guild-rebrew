@@ -19,18 +19,18 @@ typedef struct D2_WIN {
 } D2_WIN;
 #endif
 typedef struct { char pad00[0x5c]; int f5c; char pad60[0x1d0-0x60]; int f1d0; char pad1d4[0x2f4-0x1d4]; } GUI_ROW_5893D0;
-int __cdecl d2_CreateElement(int x, int y, int a3);
-int __cdecl d2_PositionControl(int x, int y, int win);
-int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
-int __cdecl d2_LoadForm(int a0, int a1, char* text);
-void __cdecl d2_CenterForm(int k, int flags);
-void __cdecl d2_SetFormVisibility(int k, int flag);
-int __cdecl d2_SetForm(int k, int i);
-void __cdecl d2_CreateGuiWindow(int k, int a1, int a2, int a3, ...);
-void __cdecl d2_SetValueGaugeLabel(int id, int value);
-void __cdecl d2_SetValueGaugeStepLabels(int slot, int n, ...);
-int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
-float __cdecl gm_GetNormalizedWeatherStrength(int a0);
+int d2_CreateElement(int x, int y, int a3);
+int d2_PositionControl(int x, int y, int win);
+int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_LoadForm(int a0, int a1, char* text);
+void d2_CenterForm(int k, int flags);
+void d2_SetFormVisibility(int k, int flag);
+int d2_SetForm(int k, int i);
+void d2_CreateGuiWindow(int k, int a1, int a2, int a3, ...);
+void d2_SetValueGaugeLabel(int id, int value);
+void d2_SetValueGaugeStepLabels(int slot, int n, ...);
+int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
+float gm_GetNormalizedWeatherStrength(int a0);
 extern char d2_WindowElementIdView[]; extern float flt_100_0; extern int gm_GameTicks; extern char * d2_FileObjTable; extern int d2_CurrentWindowId;
 #ifdef REBREW_GOLD
 #endif
@@ -76,7 +76,7 @@ extern char d2_WindowElementIdView[]; extern float flt_100_0; extern int gm_Game
 
 /* ADDRESS: GOLDTL 0x005893d0 */
 /* ADDRESS: GOLDDE 0x0056f090 */
-void __cdecl d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
+void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 {
 	int width;
 	int height;

@@ -11,7 +11,7 @@ typedef struct
 
 
 /* ADDRESS: GOLDDE 0x00443880 */
-void __cdecl d3_ReadMatFlags(void* stream, F4dRec* record)
+void d3_ReadMatFlags(void* stream, F4dRec* record)
 {
 	vfs_ReadByte(stream, (char*) &stream);
 	*(unsigned char*) ((char*) record->base + record->idx * 0xe0 + 0xc4) = *(unsigned char*) &stream & 1;

@@ -23,13 +23,13 @@ typedef struct {
 } GebProt_49f6d0;
 
 
-int __cdecl gm_MapBuildingCatToGuildSlot(int);
-int __cdecl ai_EvalRecipePriceRatios(Calc*);
-unsigned short __cdecl gm_RandomMod(int);
+int gm_MapBuildingCatToGuildSlot(int);
+int ai_EvalRecipePriceRatios(Calc*);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0049f6d0 */
 /* ADDRESS: GOLDDE 0x0048e100 */
-unsigned int __cdecl ai_StartZunftPreismanipulation(int a0, unsigned short* actorEntity, int* a2, char* a3)
+unsigned int ai_StartZunftPreismanipulation(int a0, unsigned short* actorEntity, int* a2, char* a3)
 {
 	Calc calc[7];
 	int matched[7];

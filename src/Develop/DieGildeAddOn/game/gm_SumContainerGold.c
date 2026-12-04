@@ -1,10 +1,10 @@
 
 // gm_SumContainerGold — sum [n+0xe] over iteration.
 
-int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl fcn_004ffcc0(void);
+int gm_QueryEntities(int, int, int, int);
+int fcn_004ffcc0(void);
 
-int __cdecl gm_SumContainerGold(int containerId)
+int gm_SumContainerGold(int containerId)
 {
 	int total;
 	char* entry;

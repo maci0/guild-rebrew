@@ -2,16 +2,16 @@ extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_2i_2i_3i_ms[];
 
-void __cdecl d2_SelectFont(int c);
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+void d2_SelectFont(int c);
+int sprintf(char*, const char*, ...);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #if defined(REBREW_GOLD)
-void __cdecl d2_AddDirtyRect(int, int, int, int);
+void d2_AddDirtyRect(int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDTL 0x004da1b0 */
 /* ADDRESS: GOLDDE 0x004c6ea0 */
-void __cdecl d2_DrawElapsedTimer(void)
+void d2_DrawElapsedTimer(void)
 {
 	char buf[0x80];
 

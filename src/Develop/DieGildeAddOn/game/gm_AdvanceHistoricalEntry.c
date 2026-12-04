@@ -7,7 +7,7 @@ extern Entry2c* hst_HistoricalOfficeEntries;
 
 /* ADDRESS: GOLDTL 0x004adfe0 */
 /* ADDRESS: GOLDDE 0x0049c320 */
-void __cdecl gm_AdvanceHistoricalEntry(void)
+void gm_AdvanceHistoricalEntry(void)
 {
 	int i;
 

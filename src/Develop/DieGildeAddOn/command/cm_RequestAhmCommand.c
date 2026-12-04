@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -11,7 +11,7 @@ typedef struct
 // SIZE 0x18
 
 /* ADDRESS: GOLDDE 0x004b4530 */
-void __cdecl cm_RequestAhmCommand(Body6* source)
+void cm_RequestAhmCommand(Body6* source)
 {
 	char buf[0x9c];
 

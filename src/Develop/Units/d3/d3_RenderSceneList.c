@@ -22,10 +22,10 @@ extern unsigned int d3_RenderVertexStride;
 extern unsigned int d3_RenderVertexFvf;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_UpdateAndRenderEffect(char*);
+void d3_UpdateAndRenderEffect(char*);
 
 /* ADDRESS: GOLDDE 0x00448470 */
-void __cdecl d3_RenderSceneList(void)
+void d3_RenderSceneList(void)
 {
 	char* p;
 	char* next;

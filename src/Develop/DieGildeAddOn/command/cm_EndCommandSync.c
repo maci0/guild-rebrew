@@ -3,7 +3,7 @@ extern int cm_CommandSyncEnd;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004c3b40 */
-void __cdecl cm_EndCommandSync(void)
+void cm_EndCommandSync(void)
 {
     cm_CommandSyncEnd = cm_CommandTick + 1;
 }
@@ -18,7 +18,7 @@ void __cdecl cm_EndCommandSync(void)
 
 /* ADDRESS: GOLDTL 0x004c44b0 */
 /* ADDRESS: GOLDDE 0x004b1ec0 */
-void __cdecl cm_EndCommandSync(void)
+void cm_EndCommandSync(void)
 {
 	*(int*) COMMAND_SYNC_END = *(int*) COMMAND_TICK + 1;
 }

@@ -11,7 +11,7 @@ extern unsigned char gm_PlayerCount;
  * 10 nop bytes after the 86-byte body. */
 /* ADDRESS: GOLDTL 0x0047d240 */
 /* ADDRESS: GOLDDE 0x0046c200 */
-int __cdecl ai_IsEntityTurnActive(char* entity)
+int ai_IsEntityTurnActive(char* entity)
 {
 	int turn_slice;
 	unsigned int seed;

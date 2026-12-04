@@ -17,18 +17,18 @@ typedef struct {
 } Counts57ceb0;
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl gm_ResolveEntityById(void** out, void** a2, void** a3, int a4);
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot57ceb0* slots, Counts57ceb0* cnt);
-int __cdecl io_FormatTextBuffer(char* dst, int id, ...);
-int __cdecl cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
+int gm_ResolveEntityById(void** out, void** a2, void** a3, int a4);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot57ceb0* slots, Counts57ceb0* cnt);
+int io_FormatTextBuffer(char* dst, int id, ...);
+int cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
+void cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
+float gm_GetSeasonPrice(int id, unsigned char a);
+int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
 /* ADDRESS: GOLDTL 0x0057ceb0 */
 /* ADDRESS: GOLDDE 0x00562ce0 */
-void __cdecl he_AwardEvent0a1Yield(char* entity)
+void he_AwardEvent0a1Yield(char* entity)
 {
 	char buf[0x200];
 	char msg[0x100];

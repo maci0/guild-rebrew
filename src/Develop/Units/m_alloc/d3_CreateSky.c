@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/Units/d3/d3_sky_record.h"
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl d3_CreateSkyDomeBuffers(char* p);
-void __cdecl d3_ResetSkyDomeNormals(char* p, int a);
+void* m_alloc(int size, char* tag);
+void d3_CreateSkyDomeBuffers(char* p);
+void d3_ResetSkyDomeNormals(char* p, int a);
 
 /* ADDRESS: GOLDTL 0x00459ae0 */
 /* ADDRESS: GOLDDE 0x0044f2a0 */
-char* __cdecl d3_CreateSky(int a, int b, int c)
+char* d3_CreateSky(int a, int b, int c)
 {
 	D3_SKY_RECORD* p;
 

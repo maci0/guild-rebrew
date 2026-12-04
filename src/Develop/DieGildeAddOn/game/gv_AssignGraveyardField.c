@@ -1,14 +1,14 @@
 
 
 
-int __cdecl gv_CanHireGraveyardWorker(char* e, int* out);
-int* __cdecl gv_LookupWorkerSlot(char* e, int* r);
-int __cdecl gm_GetEntitySlotIndex(int d, int* s);
+int gv_CanHireGraveyardWorker(char* e, int* out);
+int* gv_LookupWorkerSlot(char* e, int* r);
+int gm_GetEntitySlotIndex(int d, int* s);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x004df7b0 */
-int __cdecl gv_AssignGraveyardField(char* e)
+int gv_AssignGraveyardField(char* e)
 {
 	int* r;
 	int* s;

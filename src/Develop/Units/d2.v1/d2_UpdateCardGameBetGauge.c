@@ -6,14 +6,14 @@ extern s_1015f4c d2_WindowMetricsView[];
 extern int g_776644;
 extern int g_776648;
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl gm_AmountToUnits(int, char);
+void d2_SetForm(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int gm_AmountToUnits(int, char);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetSlotVisibility(int, int);
+void d2_SetSlotVisibility(int, int);
 
 /* ADDRESS: GOLDDE 0x005c7fd0 */
-void __cdecl d2_UpdateCardGameBetGauge(int show)
+void d2_UpdateCardGameBetGauge(int show)
 {
 	if (show != 0) {
 		if (d2_CardGameBetGaugeId == -1) {

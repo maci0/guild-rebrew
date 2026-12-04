@@ -11,29 +11,29 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl gm_QueryEntities(int a, int b, ...);
-int __cdecl d2_CheckOwnerBlocked(void* obj);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetForm(int dlg, int flag);
-void __cdecl d2_DrawPanelFrame(int ctx, int a, int b);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitPlayerBar(void* obj, int flag);
-void __cdecl d2_ResetBuildingUiSlots(void);
-int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
-void __cdecl d2_SetControlText(int handle, char* name);
-void __cdecl d2_SetElementEnabled(int handle, int flag);
-void __cdecl d2_SyncWareProduktionSlotGrid(void* obj, int packet);
-void __cdecl d2_RefreshWorkshopInventoryGrids(int dlg, int a, int b, void* obj);
-int __cdecl main_RunFrameLoop(void* fn, int key);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_DestroyForm(int dlg);
-int __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_GetCommandResult(int handle);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
+int gm_QueryEntities(int a, int b, ...);
+int d2_CheckOwnerBlocked(void* obj);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetForm(int dlg, int flag);
+void d2_DrawPanelFrame(int ctx, int a, int b);
+int io_AppendText(char*, ...);
+void d2_InitPlayerBar(void* obj, int flag);
+void d2_ResetBuildingUiSlots(void);
+int d2_AddElementToWindow(int a, int b, int c, int d);
+void d2_SetControlText(int handle, char* name);
+void d2_SetElementEnabled(int handle, int flag);
+void d2_SyncWareProduktionSlotGrid(void* obj, int packet);
+void d2_RefreshWorkshopInventoryGrids(int dlg, int a, int b, void* obj);
+int main_RunFrameLoop(void* fn, int key);
+void sv_ClearObjectSelection(void);
+void d2_DestroyForm(int dlg);
+int cm_SendCopyEntityData(char* msg);
+void cm_GetCommandResult(int handle);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void d2_ShowModalMessageBox(char* buf, int flag);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];
@@ -44,7 +44,7 @@ extern char gm_EntityIdField[];
 #endif
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLDDE 0x005835c0 */
-void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
+void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 {
 	int count;
 	int ids[7];

@@ -12,18 +12,18 @@ extern int d2_MaxAllocatedElementId;
 extern UI_FIELD* tp_d2_SelectedControl;
 extern UI_FIELD g_102d140[];
 
-void __cdecl d2_ReleaseSurface(void* surf);
-void __cdecl d2_ClearAnimationSlot(int h);
-int __cdecl d2_DestroyWindow(int win);
-void __cdecl d2_SubRefcount(int i);
-void __cdecl d2_AddDirtyRect(int x, int y, int w, int h, void* owner);
+void d2_ReleaseSurface(void* surf);
+void d2_ClearAnimationSlot(int h);
+int d2_DestroyWindow(int win);
+void d2_SubRefcount(int i);
+void d2_AddDirtyRect(int x, int y, int w, int h, void* owner);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* Releases one entity slot: runs the state-specific teardown, detaches it from
  * its window list and panel, then clears the slot record. */
 /* ADDRESS: GOLDTL 0x0046b2b0 */
 /* ADDRESS: GOLDDE 0x0045e930 */
-void __cdecl d2_DestroyElement(int id)
+void d2_DestroyElement(int id)
 {
 	char* e;
 	char* list;

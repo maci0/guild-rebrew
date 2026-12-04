@@ -30,19 +30,19 @@ extern int d2_CityScrollMapDragEnabled;
 extern char str_empty[];
 extern char* d2_CityScrollMapObjects;
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_InitLandkarteDialog(MsgCtx*);
-void __cdecl d2_BuildCityScrollMap(MsgCtx*);
-void __cdecl d2_UpdateCityScrollMap(MsgCtx*);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-void __cdecl d2_DestroyMapDialog(int*);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_DispatchLawTargetDialog(char*, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_InitLandkarteDialog(MsgCtx*);
+void d2_BuildCityScrollMap(MsgCtx*);
+void d2_UpdateCityScrollMap(MsgCtx*);
+void d2_DispatchTutorialInput(int, int, int, int);
+void d2_DestroyMapDialog(int*);
+void d2_SetFormVisibility(int, int);
+void d2_SetSlotVisibility(int, int);
+int d2_DispatchLawTargetDialog(char*, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005bdc30 */
 /* ADDRESS: GOLDDE 0x005a0090 */
-int __cdecl d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (__cdecl* cb)(int, int))
+int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (* cb)(int, int))
 {
 	MsgCtx ctx;
 	int i;

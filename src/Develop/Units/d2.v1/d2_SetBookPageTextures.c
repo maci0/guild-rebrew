@@ -2,9 +2,9 @@ extern char str_empty[];
 
 
 
-void __cdecl d2_SetFormTextures(int, char*, char*);
+void d2_SetFormTextures(int, char*, char*);
 
-int __cdecl d2_SetBookPageTextures(char* o, char n)
+int d2_SetBookPageTextures(char* o, char n)
 {
 	int i;
 

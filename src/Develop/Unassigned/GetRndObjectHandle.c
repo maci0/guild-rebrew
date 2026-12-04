@@ -9,11 +9,11 @@ typedef struct {
 	char name[0x40];
 } Query;
 
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, void (__cdecl* cb)(void), Query* q);
-void __cdecl d3_CollectMatchingSubObjects(void);
+void d3_VisitSceneObjects(int a, int b, int c, void (* cb)(void), Query* q);
+void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLDDE 0x0040d460 */
-int __cdecl GetRndObjectHandle(char** name)
+int GetRndObjectHandle(char** name)
 {
 	Query q;
 

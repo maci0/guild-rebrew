@@ -4,7 +4,7 @@ extern short io_ActiveCursorX;
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 
-int __cdecl d2_ScrollMinimapViewport(char* widget)
+int d2_ScrollMinimapViewport(char* widget)
 {
 	int r;
 	int x;

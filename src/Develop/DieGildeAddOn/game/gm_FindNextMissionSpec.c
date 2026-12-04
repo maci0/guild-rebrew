@@ -1,7 +1,7 @@
 #include "g_680bd0.h"
 /* ADDRESS: GOLDTL 0x004b3ce0 */
 /* ADDRESS: GOLDDE 0x004a1fd0 */
-int* __cdecl gm_FindNextMissionSpec(int key, int* previous)
+int* gm_FindNextMissionSpec(int key, int* previous)
 {
 	int i;
 	int* p;

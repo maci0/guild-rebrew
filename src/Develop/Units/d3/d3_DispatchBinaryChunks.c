@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x0044d7e0 */
 /* ADDRESS: GOLDDE 0x00443530 */
-void __cdecl d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra)
+void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra)
 {
 	int* rec;
 	int idx;
@@ -23,7 +23,7 @@ void __cdecl d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* e
 				idx = FindTableEntryIndex(0x28, table, kind);
 				if (idx != 0x27) {
 					if (table[idx * 3 + 1] != 0) {
-						((void (__cdecl*) (void*, void*)) table[idx * 3 + 1]) (stream, extra);
+						((void (*) (void*, void*)) table[idx * 3 + 1]) (stream, extra);
 					}
 				}
 				break;
@@ -32,7 +32,7 @@ void __cdecl d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* e
 			if (idx != 0x27) {
 				rec = table + idx * 3;
 				if (rec[1] != 0 && rec[2] == 0) {
-					((void (__cdecl*) (void*, void*)) rec[1]) (stream, extra);
+					((void (*) (void*, void*)) rec[1]) (stream, extra);
 				} else {
 					int r2;
 

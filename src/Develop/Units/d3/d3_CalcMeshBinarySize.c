@@ -10,7 +10,7 @@ typedef struct Bone {
 } Bone;
 
 /* ADDRESS: GOLDDE 0x004457c0 */
-int __cdecl d3_CalcMeshBinarySize(char* mesh, char* obj)
+int d3_CalcMeshBinarySize(char* mesh, char* obj)
 {
 	int sz;
 	int n;

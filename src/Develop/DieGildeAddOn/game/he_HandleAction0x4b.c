@@ -5,13 +5,13 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_FreeAction(char*);
+int cm_GetCommandStatus(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00536890 */
-void __cdecl he_HandleAction0x4b(char* u)
+void he_HandleAction0x4b(char* u)
 {
 	if (((HE_ACTION_RECORD*) u)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_84) == 0) {
 		return;

@@ -7,27 +7,27 @@ extern float flt_inv_170;           /* 1/170 */
 extern float flt_170_0;           /* 170.0 */
 extern double dbl_1_0_alt;          /* 1.0 */
 
-WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int a1);
-int* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan,
+WEAPON_SPEC* gm_LookupWeaponSpec(int a1);
+int* sb_PlayVoice(char* bank, const char* name, int loop, int pan,
                           int vol, int a, int b);
-int __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
+int d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
                          float a6, float a7, float a8, float a9, float* a10,
                          int a11, int a12, int a13);
-int __cdecl d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float a4, float a5,
+int d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float a4, float a5,
                          float a6, float a7, float a8, float a9, float a10,
                          float a11, int a12);
-int __cdecl d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5,
+int d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5,
                          float a6, float a7, int a8);
-unsigned int __cdecl cut_RandMod(unsigned int n);
-void __cdecl d3_ScheduleActionTimer(char* a1, int a2, int a3);
-int __cdecl cut_HandleUnitDefeat(char* e);
-int __cdecl ch_QueuePlayAnimation(char* e, const char* name, int param);
-char __cdecl d3_DestroyObject(void* object);
-double __cdecl sqrt(double x);
+unsigned int cut_RandMod(unsigned int n);
+void d3_ScheduleActionTimer(char* a1, int a2, int a3);
+int cut_HandleUnitDefeat(char* e);
+int ch_QueuePlayAnimation(char* e, const char* name, int param);
+char d3_DestroyObject(void* object);
+double sqrt(double x);
 
 /* ADDRESS: GOLDTL 0x004cf180 */
 /* ADDRESS: GOLDDE 0x004bc660 */
-int __cdecl cut_UpdateActiveBombs(void)
+int cut_UpdateActiveBombs(void)
 {
     WEAPON_SPEC* r;
     int count;

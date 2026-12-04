@@ -4,11 +4,11 @@ extern char str_fmt_s_i[];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d3_AppendVfsAssetPath(char*, char*);
+int d3_AppendVfsAssetPath(char*, char*);
 
 /* ADDRESS: GOLDTL 0x00449db0 */
 /* ADDRESS: GOLDDE 0x00440490 */
-char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
+char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
 {
 	int i;
 

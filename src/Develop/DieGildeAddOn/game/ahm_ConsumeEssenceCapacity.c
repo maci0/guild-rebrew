@@ -5,10 +5,10 @@ extern float flt_0_0;
 extern float flt_1_0;
 extern float flt_14400_0;
 
-float __cdecl ahm_GetEssenceValue(int entityId, int which);
+float ahm_GetEssenceValue(int entityId, int which);
 
 /* ADDRESS: GOLDDE 0x004d9280 */
-float __cdecl ahm_ConsumeEssenceCapacity(int entityId, int which, int* cap)
+float ahm_ConsumeEssenceCapacity(int entityId, int which, int* cap)
 {
 	float v;
 	float d;

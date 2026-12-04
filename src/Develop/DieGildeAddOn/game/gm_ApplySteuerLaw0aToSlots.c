@@ -29,13 +29,13 @@ typedef struct {
 extern int gm_QueuedCommandCount;
 extern int g_99f724;
 
-void __cdecl gm_GetLawEntry(int kind, Offer* o);
-char* __cdecl gm_GetGuildHall(int n);
-char* __cdecl gm_QueryEntities(int obj, int mode, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
+void gm_GetLawEntry(int kind, Offer* o);
+char* gm_GetGuildHall(int n);
+char* gm_QueryEntities(int obj, int mode, ...);
+void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004e8230 */
-int __cdecl gm_ApplySteuerLaw0aToSlots(unsigned short id, Slots* slots, unsigned char flags)
+int gm_ApplySteuerLaw0aToSlots(unsigned short id, Slots* slots, unsigned char flags)
 {
 	Offer offer;
 	int i;

@@ -11,11 +11,11 @@ extern char str_cd2_DerSeuchenzug_mp3[];
 extern char str_cd2_AmKuehlenGrabe_mp3[];
 extern char str_cutscenes_kampf_Kampf_Intro_Fluege_esc[];
 
-unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl evt_LoadGfxScript(char*);
+unsigned short gm_RandomMod(int);
+char* evt_LoadGfxScript(char*);
 
 /* ADDRESS: GOLDDE 0x004c0150 */
-void __cdecl cut_RunGfxCutscene(void)
+void cut_RunGfxCutscene(void)
 {
 	int r;
 	char* p;

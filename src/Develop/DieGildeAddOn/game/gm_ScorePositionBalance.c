@@ -5,12 +5,12 @@ extern int d3_ActiveScene;
 extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-char __cdecl d3_GridPointToWorld(void*, int, int, float*);
+ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
+char d3_GridPointToWorld(void*, int, int, float*);
 
 /* ADDRESS: GOLDTL 0x004d3070 */
 /* ADDRESS: GOLDDE 0x004c0360 */
-float __cdecl gm_ScorePositionBalance(char* self, int x, int z, float range)
+float gm_ScorePositionBalance(char* self, int x, int z, float range)
 {
 	ENTITY_SLOT* e;
 	void* g;

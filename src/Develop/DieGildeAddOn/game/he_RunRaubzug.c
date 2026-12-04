@@ -28,42 +28,42 @@ extern char str_Z_T_A[7];
 extern int d2_ObjektNameTable[];
 
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-int __cdecl gm_IsEntityAtBuilding(int, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl he_DetectNearbyPatrolAction(int*);
-int __cdecl gm_TryRecordCrime(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-int* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-BUILDING_RECORD* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl gm_GetScaledEntitySkill(char*, int);
-void __cdecl gm_EvalEntityInventoryValue(char*, int*);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl he_HasNoActiveAction0x62(char*);
-int __cdecl _ftol(void);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl gm_GetMsgField(int, int*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_AssignActionSlot(int, int, int, int);
+void ch_StartMovement(int, int, int, int, int, char*);
+int gm_IsEntityAtBuilding(int, int);
+void gm_AddTime(void*, int, int, int);
+int he_DetectNearbyPatrolAction(int*);
+int gm_TryRecordCrime(int, int, int, int, int);
+unsigned short gm_RandomMod(unsigned short);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+int* cm_GetCommandResult(int);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, char*);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+BUILDING_RECORD* gm_SetupEntityQuery(char*);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void gm_GetScaledEntitySkill(char*, int);
+void gm_EvalEntityInventoryValue(char*, int*);
+float gm_GetSeasonPrice(int, unsigned char);
+int he_HasNoActiveAction0x62(char*);
+int _ftol(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
+void he_FreeAction(char*);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int gm_GetMsgField(int, int*);
 
 /* ADDRESS: GOLDTL 0x0056ee80 */
 /* ADDRESS: GOLDDE 0x00554e40 */
-void __cdecl he_RunRaubzug(char* actionRecord)
+void he_RunRaubzug(char* actionRecord)
 {
 	char msg[0x400];
 	char str[0x100];
@@ -230,7 +230,7 @@ label_1bc:
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				val = (int) gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (val != 0) {
-					((float (__cdecl*)(int, int)) gm_ApplyEntityHealthDelta)(*(unsigned short*) val, 0xffffff9c - gm_RandomMod(100));
+					((float (*)(int, int)) gm_ApplyEntityHealthDelta)(*(unsigned short*) val, 0xffffff9c - gm_RandomMod(100));
 				}
 			}
 		}

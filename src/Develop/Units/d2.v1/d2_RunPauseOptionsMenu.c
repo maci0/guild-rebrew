@@ -11,24 +11,24 @@ extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
 
-void __cdecl main_RunGameLoop(int);
+void main_RunGameLoop(int);
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_SetElementEnabled(int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl msx_SetAmbientVolume(void *);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_RunSaveGameDialog(void *);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl cm_SendQuitGameCommand(void);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl main_ExitToFrameHandler(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int d2_SetElementEnabled(int, int);
+int d2_CreateRadioGroup(int, ...);
+void msx_SetAmbientVolume(void *);
+int main_RunFrameLoop(void *, int);
+void d2_UpdateRadioGroup(int);
+void d2_SetFormVisibility(int, int);
+int d2_RunSaveGameDialog(void *);
+void io_FormatTextBuffer(char *, int, ...);
+int cm_SendQuitGameCommand(void);
+void cm_StepCommandQueue(void);
+void main_ExitToFrameHandler(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0
@@ -47,7 +47,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDE 0x005c5800 */
-void __cdecl d2_RunPauseOptionsMenu(void)
+void d2_RunPauseOptionsMenu(void)
 {
     char message[0x200], preview[0x9600];
     int dialog, a, b, c, d, e, f, g, group, current, handle;

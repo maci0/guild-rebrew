@@ -35,15 +35,15 @@ extern char* d2_CurrentWindow;
 #endif
 extern char s_67d7d0[];
 
-void __cdecl d3_SafeReleaseSceneResource(void* tex);
-void* __cdecl d3_LoadTextureWithDefaultTint(const char* name, int a2);
-void __cdecl d2_LockSurface(void*);
-int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
-void __cdecl d2_UnlockSurface(void*);
+void d3_SafeReleaseSceneResource(void* tex);
+void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
+void d2_LockSurface(void*);
+int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
+void d2_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475f60 */
-int __cdecl d2_SetForm(int k, int i)
+int d2_SetForm(int k, int i)
 {
 	if (k) {
 		d2_CurrentFormIndex = k;
@@ -61,7 +61,7 @@ int __cdecl d2_SetForm(int k, int i)
 #else
 /* ADDRESS: GOLDTL 0x004727a0 */
 /* ADDRESS: GOLDDE 0x00465960 */
-int __cdecl d2_SetForm(int k, int i)
+int d2_SetForm(int k, int i)
 {
 	if (k) {
 		d2_CurrentFormIndex = k;

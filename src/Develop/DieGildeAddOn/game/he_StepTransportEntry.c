@@ -8,7 +8,7 @@
 #define TRANSPORT_PATH_STRIDE 247
 #endif
 
-void __cdecl d2_RunTradeInventoryPanel();
+void d2_RunTradeInventoryPanel();
 extern char s_6a6310[];
 extern char s_6a6318[];
 extern char s_6a632c[];
@@ -25,27 +25,27 @@ typedef struct {
 extern char* tp_ch_PathGrid[];
 extern unsigned char g_slot_table[2];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-void* __cdecl gm_StartFilteredEntitySearch(int a, ...);
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(int id);
-int __cdecl d3_SelectSceneContext(int a, int b);
-char __cdecl d3sm_3D2SuperMap(char* map, float* out, int* x, int* y, float* z);
-int __cdecl cm_RequestMoveObjekt(int a, int b, int c);
-int __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl cm_RequestWalkOnPath(int who, int x, int y, int id);
-void __cdecl cm_RequestChrMoveToUniverse(int a, int b, int c, char* name);
-void __cdecl cm_SendCancelCharacterActions(unsigned int h);
-int __cdecl ch_StartMovement(int who, int key, int target, int name, int mode, char* text);
-int __cdecl cm_SendSetHE(int state, void* ev);
-int __cdecl gm_IsWarehouse(unsigned char* rec);
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* rec);
-void __cdecl io_FormatTextBuffer(char* text, int format, ...);
-int __cdecl ch_IsEntityNearBuildingDoor(char* a, unsigned char* b);
-int __cdecl he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags,
+void* gm_StartFilteredEntitySearch(int a, ...);
+OBJECT_INSTANCE* gm_FindRecordById(int id);
+int d3_SelectSceneContext(int a, int b);
+char d3sm_3D2SuperMap(char* map, float* out, int* x, int* y, float* z);
+int cm_RequestMoveObjekt(int a, int b, int c);
+int cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void cm_RequestWalkOnPath(int who, int x, int y, int id);
+void cm_RequestChrMoveToUniverse(int a, int b, int c, char* name);
+void cm_SendCancelCharacterActions(unsigned int h);
+int ch_StartMovement(int who, int key, int target, int name, int mode, char* text);
+int cm_SendSetHE(int state, void* ev);
+int gm_IsWarehouse(unsigned char* rec);
+int init_AllocateGebaeudeSceneSlot(unsigned char* rec);
+void io_FormatTextBuffer(char* text, int format, ...);
+int ch_IsEntityNearBuildingDoor(char* a, unsigned char* b);
+int he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags,
 	int value, int x, int y, char* name, char* text2);
 
 /* ADDRESS: GOLDTL 0x0055e4a0 */
 /* ADDRESS: GOLDDE 0x005446b0 */
-void __cdecl he_StepTransportEntry(char* ev)
+void he_StepTransportEntry(char* ev)
 {
 	char buf[1024];
 	char key[260];

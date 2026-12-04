@@ -16,7 +16,7 @@ extern int ch_GridBackupLayerA[];
 extern int ch_GridBackupLayerB[];
 
 /* ADDRESS: GOLDDE 0x00404b90 */
-void __cdecl ch_BackupGrid(Grid* grid)
+void ch_BackupGrid(Grid* grid)
 {
 	int* dst;
 	int i;

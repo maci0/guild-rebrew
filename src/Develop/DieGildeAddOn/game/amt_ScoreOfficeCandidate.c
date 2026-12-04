@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-float __cdecl amt_GetOfficeAffinityScore(unsigned char*, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float amt_GetOfficeAffinityScore(unsigned char*, int);
 
 
 /* ADDRESS: GOLDTL 0x004ad500 */
 /* ADDRESS: GOLDDE 0x0049b840 */
-float __cdecl amt_ScoreOfficeCandidate(unsigned char* subjectEntity, unsigned short* otherEntity, int unusedOfficeId, int doubleFavor)
+float amt_ScoreOfficeCandidate(unsigned char* subjectEntity, unsigned short* otherEntity, int unusedOfficeId, int doubleFavor)
 {
 	float d;
 	float w;

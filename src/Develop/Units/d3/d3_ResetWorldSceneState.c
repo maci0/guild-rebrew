@@ -34,7 +34,7 @@ typedef struct {
 	int angle;
 } Camera;
 
-typedef void (__cdecl* Notify)(void*, int, void*, int);
+typedef void (* Notify)(void*, int, void*, int);
 
 // SIZE 0x218
 typedef struct {
@@ -62,21 +62,21 @@ extern char d3_FloorFogClampEnabled;
 extern float d3_FogDistanceScale;
 extern char d3_SceneContextSwitched;
 
-int __cdecl gm_GetSeason(char*);
+int gm_GetSeason(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d3_SetNodePosition(Camera*, char*);
-void __cdecl d3_SetObjectRotation(Camera*, char*);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl ch_SetVisible(Obj*, int);
-void __cdecl d3_UpdateEntityTextureVariant(Entity*);
-void __cdecl d3_TraverseSceneObjects(Scene*, int, int, void (__cdecl*)(void));
-void __cdecl d3_ApplyVegetationTextureSet(void);
-void __cdecl d3_ApplySeasonTextureSet(void);
-void __cdecl d3_UpdateSceneDetailLevel(int, int);
+void d3_SetNodePosition(Camera*, char*);
+void d3_SetObjectRotation(Camera*, char*);
+int d3_GetContextIndex(int);
+void ch_SetVisible(Obj*, int);
+void d3_UpdateEntityTextureVariant(Entity*);
+void d3_TraverseSceneObjects(Scene*, int, int, void (*)(void));
+void d3_ApplyVegetationTextureSet(void);
+void d3_ApplySeasonTextureSet(void);
+void d3_UpdateSceneDetailLevel(int, int);
 #include "Develop/Units/d3/d3_d3d.h"
 
 /* ADDRESS: GOLDDE 0x005019d0 */
-void __cdecl d3_ResetWorldSceneState(void)
+void d3_ResetWorldSceneState(void)
 {
 	int mode;
 	View* view;

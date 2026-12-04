@@ -8,33 +8,33 @@ extern char str_sabotage[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-int __cdecl gm_CalculateGebaeudeValue(void* obj, int n);
-int __cdecl gm_CheckEntityStock(void* slot, int value, unsigned char flag);
-int __cdecl gm_CheckPrivilege(int cmd, void* slot, unsigned int* list);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl he_HasNoActiveEvent04b(void* a, void* b);
-int __cdecl he_HasNoActiveAction0x2e(void* a, void* b);
-int __cdecl he_HasNoActiveAction0x62(void* a);
-int __cdecl he_HasNoActiveAction0x88(void* a, void* b);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetForm(int dlg, int flag);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
-int __cdecl main_RunFrameLoop(void* fn, int key);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl d2_DestroyForm(int dlg);
+int gm_CalcPersonWealth(unsigned short id);
+int gm_CalculateGebaeudeValue(void* obj, int n);
+int gm_CheckEntityStock(void* slot, int value, unsigned char flag);
+int gm_CheckPrivilege(int cmd, void* slot, unsigned int* list);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int he_HasNoActiveEvent04b(void* a, void* b);
+int he_HasNoActiveAction0x2e(void* a, void* b);
+int he_HasNoActiveAction0x62(void* a);
+int he_HasNoActiveAction0x88(void* a, void* b);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void d2_ShowModalMessageBox(char* buf, int flag);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetForm(int dlg, int flag);
+void d2_SetOverlayAnimation(int a, int b);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int dlg, int a, int b);
+int main_RunFrameLoop(void* fn, int key);
+void cm_SendLogAction(char* s);
+void cm_SendCopyEntityData(char* msg);
+void cm_SendTraceEnd(char* s);
+void d2_DestroyForm(int dlg);
 
 /* ADDRESS: GOLDTL 0x005bf0d0 */
 /* ADDRESS: GOLDDE 0x005a1510 */
-int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
+int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 {
 	unsigned int count;
 	unsigned int ids[6];

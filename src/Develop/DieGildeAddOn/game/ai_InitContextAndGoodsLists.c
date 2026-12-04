@@ -13,12 +13,12 @@ extern int g_100e724;
 extern int g_100e728;
 extern int g_100e72c;
 
-void __cdecl sim_SetSyncParams(void* target, int type_id, int field_6, int field_10);
-int __cdecl am_InitMethods(void);
+void sim_SetSyncParams(void* target, int type_id, int field_6, int field_10);
+int am_InitMethods(void);
 
 /* ADDRESS: GOLDTL 0x0047ce90 */
 /* ADDRESS: GOLDDE 0x0046be50 */
-int __cdecl ai_InitContextAndGoodsLists(void)
+int ai_InitContextAndGoodsLists(void)
 {
 	ai_NextTurnEntityIndex = 0;
 	ai_LastTurnTimestamp = 0;

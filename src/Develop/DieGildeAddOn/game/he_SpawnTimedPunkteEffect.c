@@ -10,13 +10,13 @@ struct EFFECT_RGBA {
 	unsigned char a;
 };
 
-void __cdecl d3_CreateObjectParticleEffect(int, char*, int, struct EFFECT_RGBA, float*, int, int, float, float,
+void d3_CreateObjectParticleEffect(int, char*, int, struct EFFECT_RGBA, float*, int, int, float, float,
                           float, float, float);
 
 
 /* ADDRESS: GOLDTL 0x00557f70 */
 /* ADDRESS: GOLDDE 0x0053e2d0 */
-void __cdecl he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
+void he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
 {
 	struct EFFECT_RGBA c;
 	float v[4];

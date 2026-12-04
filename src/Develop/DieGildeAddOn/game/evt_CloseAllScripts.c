@@ -5,7 +5,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00424300 */
-void __cdecl evt_CloseAllScripts(void)
+void evt_CloseAllScripts(void)
 {
 	int o;
 	char* p;

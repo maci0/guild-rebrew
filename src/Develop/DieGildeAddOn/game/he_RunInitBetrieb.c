@@ -9,18 +9,18 @@
 extern char str_NACHRICHTEN_HS_30[];
 extern char str_InitBetrieb[];
 
-char* __cdecl cm_GetCommandResult(int);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl he_FreeAction(char*);
+char* cm_GetCommandResult(int);
+BUILDING_RECORD* gm_SearchTable67(int);
+void cm_SendSetGebBesitzer(int, int, int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00553f50 */
-void __cdecl he_RunInitBetrieb(char* u)
+void he_RunInitBetrieb(char* u)
 {
 	int site;
 	int target;

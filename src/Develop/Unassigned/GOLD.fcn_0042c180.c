@@ -3,7 +3,7 @@
 typedef void (__stdcall *F)(int, int, int);
 
 /* ADDRESS: GOLD 0x0042c180 */
-int __cdecl msx_GetStreamPosition(int a1, int a2)
+int msx_GetStreamPosition(int a1, int a2)
 {
 	int r;
 

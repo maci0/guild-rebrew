@@ -22,7 +22,7 @@
 /* ADDRESS: GOLD 0x004ad190 */
 /* ADDRESS: GOLDTL 0x004ad2b0 */
 /* ADDRESS: GOLDDE 0x0049b5f0 */
-int __cdecl amt_GetSpecialOfficeId(void)
+int amt_GetSpecialOfficeId(void)
 {
 	unsigned int h;
 	h = *(unsigned int*) SPECIAL_OFFICE_HOLDER;

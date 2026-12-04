@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_object_animation.h"
-extern void __cdecl d3_WrapEulerAnglesPi(int *a, int *b, int *c, int *d);
-extern void __cdecl d3_ComputeSplineTangents(int *a, int *b, int *c);
+extern void d3_WrapEulerAnglesPi(int *a, int *b, int *c, int *d);
+extern void d3_ComputeSplineTangents(int *a, int *b, int *c);
 
 /* ADDRESS: GOLDTL 0x004337c0 */
 /* ADDRESS: GOLDDE 0x0042cd80 */
-void __cdecl d3_BuildAnimSplineTangents(int *state)
+void d3_BuildAnimSplineTangents(int *state)
 {
     int i;
     int j;

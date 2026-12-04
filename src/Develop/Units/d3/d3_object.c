@@ -3,20 +3,20 @@
 #include "d3_camera.h"
 
 #ifdef REBREW_GOLD
-void __cdecl d3_ClearObjectDrawRecord(char*);
+void d3_ClearObjectDrawRecord(char*);
 #else
-void __cdecl fcn_00439c90(char*);
+void fcn_00439c90(char*);
 #endif
 
 #ifdef REBREW_GOLD
-int __cdecl d3_DisposeObject(int);
+int d3_DisposeObject(int);
 #else
-void __cdecl d3_DisposeObject(char*);
+void d3_DisposeObject(char*);
 #endif
 
 /* Inferred name and placement; this removes a list node, not its hierarchy. */
 /* ADDRESS: GOLDDE 0x00432a40 */
-void __cdecl d3_RemoveObjectFromList(D3_OBJECT* object)
+void d3_RemoveObjectFromList(D3_OBJECT* object)
 {
     switch (object->art) {
     case 3:
@@ -39,7 +39,7 @@ void __cdecl d3_RemoveObjectFromList(D3_OBJECT* object)
 
 /* Inferred name and placement; native draw-part providers remain separate. */
 /* ADDRESS: GOLDDE 0x00432c90 */
-void __cdecl d3_CleanupObjectDrawData(D3_OBJECT* object)
+void d3_CleanupObjectDrawData(D3_OBJECT* object)
 {
 	int i;
 
@@ -64,7 +64,7 @@ void __cdecl d3_CleanupObjectDrawData(D3_OBJECT* object)
 }
 
 /* ADDRESS: GOLDDE 0x00432fb0 */
-void __cdecl d3_UnlinkObject(D3_OBJECT* object)
+void d3_UnlinkObject(D3_OBJECT* object)
 {
 	if (object->naechstes != 0) {
 		object->naechstes->voriges = object->voriges;
@@ -87,7 +87,7 @@ void __cdecl d3_UnlinkObject(D3_OBJECT* object)
 }
 
 /* ADDRESS: GOLDDE 0x0043b030 */
-char __cdecl d3_DestroyObject(D3_OBJECT* object)
+char d3_DestroyObject(D3_OBJECT* object)
 {
 	if (object != 0) {
 		d3_UnlinkObject(object);
@@ -103,12 +103,12 @@ char __cdecl d3_DestroyObject(D3_OBJECT* object)
 
 /* Inferred auxiliary cleanup; per-record providers retain their native identities. */
 #ifdef REBREW_GOLD
-void __cdecl d3_ReleaseResourceSlot(char*);
+void d3_ReleaseResourceSlot(char*);
 #else
-void __cdecl d3_ReleaseMeshSlotTextures(char*);
+void d3_ReleaseMeshSlotTextures(char*);
 #endif
 /* ADDRESS: GOLDDE 0x0044c340 */
-void __cdecl d3_CleanupObjectAuxSlots(D3_OBJECT* object)
+void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 {
     int i;
     if (object->zusatz_flag && object->zeichendaten != 0) {

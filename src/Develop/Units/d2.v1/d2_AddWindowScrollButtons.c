@@ -22,11 +22,11 @@ extern GuiEnt* d2_Controls; /* 0x00f8f080 */
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_AddElementToWindow(int x, int y, int id, int win);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472260 */
-void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
+void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
 {
 	int wo;
 
@@ -48,7 +48,7 @@ void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id
 #else
 /* ADDRESS: GOLDTL 0x0046e830 */
 /* ADDRESS: GOLDDE 0x00461e60 */
-void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
+void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
 {
 	int wo;
 	short sy;

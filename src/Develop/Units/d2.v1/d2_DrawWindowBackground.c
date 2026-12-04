@@ -54,18 +54,18 @@ extern char* d2_BlackTexture;
 extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, void* r);
-void __cdecl d2_SetQuadVertexColor(void* p, int r, int g, int b);
-void __cdecl d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
-void __cdecl d2_DrawSprite(int x, int y, int a3, int img);
-int __cdecl d2_GetResourceData(int id);
-void __cdecl d2_SetClipRect(int a, int b, int c, int d);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, int tex, int c);
-void __cdecl d2_DrawSurfaceQuad(int x, int y, int w, int h, int bits, float alpha);
+void* d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, void* r);
+void d2_SetQuadVertexColor(void* p, int r, int g, int b);
+void d2_DrawTexturedQuad(int x, int y, int w, int h, int color, float alpha);
+void d2_DrawSprite(int x, int y, int a3, int img);
+int d2_GetResourceData(int id);
+void d2_SetClipRect(int a, int b, int c, int d);
+void d2_DrawSpriteFromSet(int x, int y, int surf, int tex, int c);
+void d2_DrawSurfaceQuad(int x, int y, int w, int h, int bits, float alpha);
 
 /* ADDRESS: GOLDTL 0x0046dd60 */
 /* ADDRESS: GOLDDE 0x004613e0 */
-void __cdecl d2_DrawWindowBackground(D2_BG_WINDOW* w, int dst)
+void d2_DrawWindowBackground(D2_BG_WINDOW* w, int dst)
 {
 	void* p;
 	D2_BG_TEX_DEF* d;

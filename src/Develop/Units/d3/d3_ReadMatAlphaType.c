@@ -20,7 +20,7 @@ typedef struct
 /* ADDRESS: GOLD 0x0044f100 */
 /* ADDRESS: GOLDTL 0x0044da30 */
 /* ADDRESS: GOLDDE 0x00443770 */
-void __cdecl d3_ReadMatAlphaType(void* stream, D3_BIN_MAT_ALPHA_CTX* ctx)
+void d3_ReadMatAlphaType(void* stream, D3_BIN_MAT_ALPHA_CTX* ctx)
 {
 	vfs_ReadByte(stream, &ctx->recs[ctx->n].fc0);
 }

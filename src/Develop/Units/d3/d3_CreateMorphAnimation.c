@@ -2,9 +2,9 @@
 
 #pragma intrinsic(memcpy, strcpy, strcmp)
 
-char* __cdecl m_alloc(unsigned int size, char* file);
-void __cdecl m_FreeTracked(void* p);
-int __cdecl _ftol(void);
+char* m_alloc(unsigned int size, char* file);
+void m_FreeTracked(void* p);
+int _ftol(void);
 
 extern char* d3_AnimListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -21,7 +21,7 @@ extern char str_d3_anim_CreateMorphAnimWPoints1[32];
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00433be0 */
 /* ADDRESS: GOLDDE 0x0042d1a0 */
-char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, char* a4, char* a5, char* name, int a7)
+char* d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, char* a4, char* a5, char* name, int a7)
 {
 	char* p;
 	char* r;

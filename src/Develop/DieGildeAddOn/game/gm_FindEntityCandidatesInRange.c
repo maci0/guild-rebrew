@@ -2,13 +2,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_FeudTargetEntity;
 
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int gm_RandomMod(int);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x004a55c0 */
 /* ADDRESS: GOLDDE 0x00493fc0 */
-unsigned int __cdecl gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags,
+unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags,
 				  float minimumScore, float maximumScore, unsigned short* outIds)
 {
 	unsigned int query[20];

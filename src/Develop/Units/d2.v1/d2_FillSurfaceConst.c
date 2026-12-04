@@ -8,7 +8,7 @@ typedef struct {
 
 
 /* ADDRESS: GOLDTL 0x00475f40 */
-void __cdecl d2_FillSurfaceConst(int dst_x, int dst_y, int w, int h, int src, int src_x, int src_y, D2_IMAGE_16* img)
+void d2_FillSurfaceConst(int dst_x, int dst_y, int w, int h, int src, int src_x, int src_y, D2_IMAGE_16* img)
 {
 	int y;
 	int x;

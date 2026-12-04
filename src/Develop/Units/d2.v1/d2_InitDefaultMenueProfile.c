@@ -26,13 +26,13 @@ extern char* g_14b4fa8;
 extern char* g_14b4fac;
 extern char str_patrizier_MANN2[];
 
-char* __cdecl strcpy(char*, const char*);
+char* strcpy(char*, const char*);
 #pragma intrinsic(strcpy)
-int __cdecl gm_FindHeadIconIndex(char*);
-Name6 __cdecl gm_GetStatRecord(int);
+int gm_FindHeadIconIndex(char*);
+Name6 gm_GetStatRecord(int);
 
 /* ADDRESS: GOLDDE 0x0056a2a0 */
-void __cdecl d2_InitDefaultMenueProfile(void)
+void d2_InitDefaultMenueProfile(void)
 {
 	Name6 r;
 

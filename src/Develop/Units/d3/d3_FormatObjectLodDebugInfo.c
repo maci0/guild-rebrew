@@ -1,9 +1,9 @@
 extern char d3_ObjectLodDebugFmt[];
 
 
-void __cdecl sprintf(void*, void*, void*, int, int, int);
+void sprintf(void*, void*, void*, int, int, int);
 
-char __cdecl d3_FormatObjectLodDebugInfo(void* context)
+char d3_FormatObjectLodDebugInfo(void* context)
 {
 	char buf[0x100];
 

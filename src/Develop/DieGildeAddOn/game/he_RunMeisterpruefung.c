@@ -6,17 +6,17 @@ extern char str_Berufe_Messagebox_Meisterpruefung[];
 
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl he_FreeAction(char* a);
-int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e);
-void __cdecl d2_CenterDialogWindows(int id);
-void __cdecl d2_SetForm(int a, int b);
-void __cdecl d3snd_QueueSound(int a, int b, char* c, int d, int e);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CompareGameTime(void* a, void* b);
+void he_FreeAction(char* a);
+int d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e);
+void d2_CenterDialogWindows(int id);
+void d2_SetForm(int a, int b);
+void d3snd_QueueSound(int a, int b, char* c, int d, int e);
+int io_AppendText(char*, ...);
+int gm_CompareGameTime(void* a, void* b);
 
 /* ADDRESS: GOLDTL 0x0057b1f0 */
 /* ADDRESS: GOLDDE 0x00561050 */
-void __cdecl he_RunMeisterpruefung(char* a)
+void he_RunMeisterpruefung(char* a)
 {
 	int state;
 

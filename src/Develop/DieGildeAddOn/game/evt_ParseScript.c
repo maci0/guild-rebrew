@@ -10,16 +10,16 @@ extern char str_Syntax_Error_too_many[];
 extern char str_evt_sc_Vars[];
 extern char str_evt_sc_Functions[];
 
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl evt_ReadToken(int, int*);
-int __cdecl evt_ParseVarDecl(char* g, int v);
-void __cdecl evt_IncludeScript(void);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
+void evt_ReadToken(int, int*);
+int evt_ParseVarDecl(char* g, int v);
+void evt_IncludeScript(void);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x00422960 */
 /* ADDRESS: GOLD 0x00429670 */
-int __cdecl evt_ParseScript(char* g)
+int evt_ParseScript(char* g)
 {
 	int tok[0x19];
 	int* a;

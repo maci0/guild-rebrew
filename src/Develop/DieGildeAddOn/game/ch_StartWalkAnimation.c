@@ -24,7 +24,7 @@ extern char ch_SceneDebugSwitch;
 
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-void __cdecl d3_RemoveObjectAnim(void*);
+void d3_RemoveObjectAnim(void*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 
@@ -32,7 +32,7 @@ void __cdecl d3_RemoveObjectAnim(void*);
  * pulling) motion and scales its speed to the event's step time. */
 /* ADDRESS: GOLDTL 0x00409ae0 */
 /* ADDRESS: GOLDDE 0x004089e0 */
-int __cdecl ch_StartWalkAnimation(char* ev, char* step)
+int ch_StartWalkAnimation(char* ev, char* step)
 {
 	char* obj;
 	float scale;

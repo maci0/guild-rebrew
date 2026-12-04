@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 
 
 
 /* ADDRESS: GOLD 0x004c7c30 */
 /* ADDRESS: GOLDTL 0x004c87d0 */
 /* ADDRESS: GOLDDE 0x004b5fb0 */
-int __cdecl cm_ExMoveObjekt(char* command, char* result)
+int cm_ExMoveObjekt(char* command, char* result)
 {
 	char* dyn;
 	char* stat;

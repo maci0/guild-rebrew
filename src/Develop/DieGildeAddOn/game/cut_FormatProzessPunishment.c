@@ -3,10 +3,10 @@
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e2ac0 */
-void __cdecl cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
+void cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
 {
 	int v;
 	int n;

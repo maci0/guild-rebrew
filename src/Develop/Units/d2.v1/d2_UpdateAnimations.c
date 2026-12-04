@@ -3,9 +3,9 @@ extern volatile int tb_AnimationTicks;
 extern int d2_AnimLastTick;
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_FreeAnimationSlot(int index);
+void d2_FreeAnimationSlot(int index);
 #else
-void __cdecl d2_ClearAnimationSlot(int index);
+void d2_ClearAnimationSlot(int index);
 #endif
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x469340: native 0x469386/0x469490 */
@@ -17,7 +17,7 @@ void __cdecl d2_ClearAnimationSlot(int index);
 #endif
 /* ADDRESS: GOLDTL 0x0047a090 */
 /* ADDRESS: GOLDDE 0x00469340 */
-void __cdecl d2_UpdateAnimations(void)
+void d2_UpdateAnimations(void)
 {
 #if defined(REBREW_GOLD)
 	int delta;

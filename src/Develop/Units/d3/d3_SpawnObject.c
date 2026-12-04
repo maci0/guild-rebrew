@@ -5,12 +5,12 @@ extern char s_67a3a0[];
 extern char s_67a384[];
 extern char d3_EditorModeEnabled;
 
-char* __cdecl m_alloc(int size, char* tag);
-void __cdecl strncpy(char* dst, char* src, int n);
+char* m_alloc(int size, char* tag);
+void strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLDTL 0x00439750 */
 /* ADDRESS: GOLDDE 0x00432660 */
-char* __cdecl d3_SpawnObject(int kind, char* name)
+char* d3_SpawnObject(int kind, char* name)
 {
 	char* o;
 

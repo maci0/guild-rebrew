@@ -13,7 +13,7 @@ extern char* d3_AnimListTail;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044e4a0 */
-char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
+char* d3_LoadAnimStream(char* name, char* a, int b)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */
 	return 0;
@@ -22,7 +22,7 @@ char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
 #else
 /* ADDRESS: GOLDTL 0x0044c620 */
 /* ADDRESS: GOLDDE 0x00442ac0 */
-char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
+char* d3_LoadAnimStream(char* name, char* a, int b)
 {
 	char buf[0x100];
 	char* o;

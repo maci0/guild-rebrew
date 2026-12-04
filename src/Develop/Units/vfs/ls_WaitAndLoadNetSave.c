@@ -23,20 +23,20 @@ extern int g_773d7c;
 extern int ai_NextTurnEntityIndex;
 
 
-void __cdecl main_PumpWindowMessages(void);
-void __cdecl cm_StepCommandQueue(void);
+void main_PumpWindowMessages(void);
+void cm_StepCommandQueue(void);
 #include "Develop/Units/vfs/vfs.h"
-void __cdecl m_FreeTracked(char*);
+void m_FreeTracked(char*);
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 
-int __cdecl amt_fio_LoadAemter(void* stream, int version);
+int amt_fio_LoadAemter(void* stream, int version);
 #include "Develop/Units/d3/client_scene_loader.h"
-int __cdecl gm_RebuildLoadedReferences(void);
+int gm_RebuildLoadedReferences(void);
 
 /* ADDRESS: GOLDDE 0x0050ee10 */
-int __cdecl ls_WaitAndLoadNetSave(void)
+int ls_WaitAndLoadNetSave(void)
 {
 	int hdr[0x3f];
 

@@ -1,4 +1,4 @@
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -41,11 +41,11 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-Obj* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-Obj* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCopyEntityData(Msg*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+Obj* d2_OpenTargetPicker(Req*, char*, int, int);
+Obj* gm_LookupEntityRecordById(int);
+void cm_SendCopyEntityData(Msg*);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 static __inline void send_hit(int id)
 {
@@ -66,7 +66,7 @@ static __inline void send_hit(int id)
 
 /* ADDRESS: GOLDTL 0x005dcbb0 */
 /* ADDRESS: GOLDDE 0x005be150 */
-int __cdecl gm_UseSkillModifier82Stats0And4(char* e, char* request)
+int gm_UseSkillModifier82Stats0And4(char* e, char* request)
 {
 	Req req;
 	char text[0x100];

@@ -14,10 +14,10 @@ extern int ai_TickEnabled;
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int __cdecl gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
+int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDDE 0x004b6c20 */
-int __cdecl cm_ExAdvanceGameTick(char* x, char* out)
+int cm_ExAdvanceGameTick(char* x, char* out)
 {
 	int i;
 

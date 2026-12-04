@@ -2,18 +2,18 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-int __cdecl gm_RandomMod(int);
-ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_ApplyRandomEntityDefect(int *);
-int __cdecl gm_HasActiveSpecialObject(void *, int);
-void __cdecl io_FormatTextBuffer(void *, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void *, int, int, void *);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int gm_RandomMod(int);
+ENTITY_SLOT*gm_LookupEntityRecordById(int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_ApplyRandomEntityDefect(int *);
+int gm_HasActiveSpecialObject(void *, int);
+void io_FormatTextBuffer(void *, int, ...);
+void he_PostEntityMessage(int, int, void *, int, int, void *);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004bb720 */
 /* ADDRESS: GOLDDE 0x004a9790 */
-unsigned int __cdecl gm_HandleMsg3eGrantBonus(void *request)
+unsigned int gm_HandleMsg3eGrantBonus(void *request)
 {
     char buf[1024];
     ENTITY_SLOT* entity;

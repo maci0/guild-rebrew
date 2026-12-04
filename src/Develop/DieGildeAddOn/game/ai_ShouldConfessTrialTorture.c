@@ -20,13 +20,13 @@ typedef struct Unit {
 } Unit;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-Unit* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned short __cdecl gm_RandomMod(int n);
+Unit* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x00493640 */
 /* ADDRESS: GOLDDE 0x00482490 */
-int __cdecl ai_ShouldConfessTrialTorture(Plan* trial)
+int ai_ShouldConfessTrialTorture(Plan* trial)
 {
 	unsigned int rounds;
 	Unit* accused;

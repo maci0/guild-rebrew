@@ -16,13 +16,13 @@ typedef CRIME_GRID_CELL Cell;
 
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 
-void __cdecl gm_GetLawEntry(int kind, Offer* o);
+void gm_GetLawEntry(int kind, Offer* o);
 
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl gm_PosToStatsGrid(char* pos, int* x, int* y);
+unsigned short gm_RandomMod(int n);
+void gm_PosToStatsGrid(char* pos, int* x, int* y);
 
 /* ADDRESS: GOLDDE 0x004e6630 */
-void __cdecl gm_AddNeighborhoodLawEffect(int key, unsigned char kind, int* ox, int* oy)
+void gm_AddNeighborhoodLawEffect(int key, unsigned char kind, int* ox, int* oy)
 {
 	int x;
 	BUILDING_RECORD* p;

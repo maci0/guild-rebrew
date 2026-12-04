@@ -1,15 +1,15 @@
 #include "Develop/client_types.h"
-void __cdecl sim_SetSyncParams(pos14_7f4c00*, int, int, int);
+void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
 extern pos14_7f4c00 gm_GameTime;
 
 
 
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0054e030 */
-void __cdecl he_StartMarktSupervisor(char* o)
+void he_StartMarktSupervisor(char* o)
 {
 	pos14_7f4c00* p;
 

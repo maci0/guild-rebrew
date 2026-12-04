@@ -21,10 +21,10 @@ extern Rec18 g_9a9224[42];
 extern Tab18 g_68da6c[];
 extern float flt_1_1_2[];
 
-void __cdecl gm_GetLawEntry(int kind, int* out);
+void gm_GetLawEntry(int kind, int* out);
 
 /* ADDRESS: GOLDDE 0x004d8b60 */
-int __cdecl amt_CalcTotalOfficeSalaries(void)
+int amt_CalcTotalOfficeSalaries(void)
 {
 	int buf[9];
 	int mult;

@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 
-void __cdecl cut_SetCutsceneRandSeed(int a)
+void cut_SetCutsceneRandSeed(int a)
 {
 	char buf[0x40];
 	*(int*) &cut_RandomSeed = a;

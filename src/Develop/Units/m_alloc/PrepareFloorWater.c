@@ -28,12 +28,12 @@ extern char str_d3fl_TileRegions[17];
  * pointer ebx and spills the counter.
  */
 
-void* __cdecl m_alloc(int size, char* reason);
-void __cdecl m_FreeTracked(void* p);
-char* __cdecl d3_FindTextureByName(const char* name);
-int __cdecl d3_LoadOrReuseTexture(char* name, unsigned int flags, unsigned int a3, unsigned int a4);
-void __cdecl d3_LoadTextureSurfaceTl(void* obj);
-void __cdecl d3_AddRefTexture(void* tex, char all);
+void* m_alloc(int size, char* reason);
+void m_FreeTracked(void* p);
+char* d3_FindTextureByName(const char* name);
+int d3_LoadOrReuseTexture(char* name, unsigned int flags, unsigned int a3, unsigned int a4);
+void d3_LoadTextureSurfaceTl(void* obj);
+void d3_AddRefTexture(void* tex, char all);
 
 extern int d3_Direct3DDevice8;
 extern unsigned long d3_LastReleaseRefCount;
@@ -45,7 +45,7 @@ extern unsigned long d3_LastReleaseRefCount;
 
 /* ADDRESS: GOLDTL 0x0043db70 */
 /* ADDRESS: GOLDDE 0x00436740 */
-void __cdecl PrepareFloorWater(char* e)
+void PrepareFloorWater(char* e)
 {
 	char flag;
 	int v17, v16, v15, v14, v13, v12, v11, v10, v9, v8, v6, v5, v4, v2, v1, v0;

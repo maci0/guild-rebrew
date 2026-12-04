@@ -20,32 +20,32 @@ typedef struct Ce800Config {
 	int padc;
 } Ce800Config;
 
-int* __cdecl hp_FindProdSetting(int a);
-int* __cdecl hp_AddProdSetting(int a);
-void __cdecl gm_AdjustProductionShare(int a, unsigned int b, unsigned int c);
-void __cdecl hp_SetProdSettingScale(int a, float v);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_SetForm(int a, int b);
-void __cdecl d2_InitWindowBounds(int a);
-void __cdecl d2_CenterDialogWindows(int a);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl gm_AmountToUnits(int a, unsigned char k);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
-void __cdecl d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
+int* hp_FindProdSetting(int a);
+int* hp_AddProdSetting(int a);
+void gm_AdjustProductionShare(int a, unsigned int b, unsigned int c);
+void hp_SetProdSettingScale(int a, float v);
+int d2_LoadForm(int a, int b, char* name);
+void d2_SetForm(int a, int b);
+void d2_InitWindowBounds(int a);
+void d2_CenterDialogWindows(int a);
+void d2_SetOverlayAnimation(int a, int b);
+int gm_AmountToUnits(int a, unsigned char k);
+int gm_ConvertUnitsToAmount(int a, unsigned char k);
+void d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
 	unsigned char* type, int text, Ce800Config cfg, int* handle, int source);
-void __cdecl d2_CreateButtonRow(int a, int b, int* c, int d, int e, int f);
-int __cdecl d2_GetControlValue(int a);
-void __cdecl d2_SetElementEnabled(int a, int b);
-void __cdecl cm_BeginPacketFieldDelta(void* p, unsigned int value);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* value);
-void __cdecl cm_AppendPacketFieldValue(int a, int b, int off, void* value);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl main_RunFrameLoop(void* fn, int msg);
-void __cdecl d2_DestroyForm(int a);
+void d2_CreateButtonRow(int a, int b, int* c, int d, int e, int f);
+int d2_GetControlValue(int a);
+void d2_SetElementEnabled(int a, int b);
+void cm_BeginPacketFieldDelta(void* p, unsigned int value);
+void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* value);
+void cm_AppendPacketFieldValue(int a, int b, int off, void* value);
+void cm_RequestChangeAttribute(void);
+int main_RunFrameLoop(void* fn, int msg);
+void d2_DestroyForm(int a);
 
 /* ADDRESS: GOLDTL 0x005ceef0 */
 /* ADDRESS: GOLDDE 0x005b0910 */
-void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
+void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 {
 	int v12[7];
 	int v13;

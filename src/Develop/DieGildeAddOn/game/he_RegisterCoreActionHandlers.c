@@ -5,32 +5,32 @@ extern char str_Abbau[];
 extern char str_Produktion[];
 extern char str_Suchen[];
 
-typedef void (__cdecl* handler)(char*);
+typedef void (* handler)(char*);
 
-int __cdecl he_RegisterHandler(int, handler, handler);
-void __cdecl he_RegisterActionMeta(int, char*, int, int, int);
-void __cdecl he_StartAbbau(char*);
-void __cdecl he_RunAbbau(char*);
-void __cdecl he_AllocProduktion(char*);
-void __cdecl he_RunProduktion(char*);
+int he_RegisterHandler(int, handler, handler);
+void he_RegisterActionMeta(int, char*, int, int, int);
+void he_StartAbbau(char*);
+void he_RunAbbau(char*);
+void he_AllocProduktion(char*);
+void he_RunProduktion(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl fcn_00572770(char*);
-void __cdecl he_StartSuchen(char*);
-void __cdecl he_RunSuchen(char*);
-void __cdecl he_StartResourceSuchen(char*);
-void __cdecl he_RunResourceSuchen(char*);
-void __cdecl he_RunNeueVorkommenSuchen(char*);
-void __cdecl he_StartHandelsrouteTrade(char*);
-void __cdecl he_RunHandelsrouteTrade(char*);
-void __cdecl he_StartAction0x0c(char*);
-void __cdecl he_RunAction0x0c(char*);
-void __cdecl he_AllocGebaeudeBauen(char*);
-void __cdecl gm_HandleHausbau(char*);
-void __cdecl fcn_00575450(char*);
-void __cdecl fcn_00575460(char*);
-void __cdecl he_StartMissionCheck(char*);
-void __cdecl he_RunMissionCheck(char*);
-void __cdecl he_FreeActionHandlerThunk(char*);
+void fcn_00572770(char*);
+void he_StartSuchen(char*);
+void he_RunSuchen(char*);
+void he_StartResourceSuchen(char*);
+void he_RunResourceSuchen(char*);
+void he_RunNeueVorkommenSuchen(char*);
+void he_StartHandelsrouteTrade(char*);
+void he_RunHandelsrouteTrade(char*);
+void he_StartAction0x0c(char*);
+void he_RunAction0x0c(char*);
+void he_AllocGebaeudeBauen(char*);
+void gm_HandleHausbau(char*);
+void fcn_00575450(char*);
+void fcn_00575460(char*);
+void he_StartMissionCheck(char*);
+void he_RunMissionCheck(char*);
+void he_FreeActionHandlerThunk(char*);
 
 /* 1-byte ret no-op handler (ICF-folded per edition) pushed at +0x1a8. */
 #if defined(REBREW_GOLD)
@@ -42,7 +42,7 @@ void __cdecl he_FreeActionHandlerThunk(char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x0055b660 */
-int __cdecl he_RegisterCoreActionHandlers(void)
+int he_RegisterCoreActionHandlers(void)
 {
 	if (he_RegisterHandler(3, he_StartAbbau, he_RunAbbau) != 0) {
 		return 1;

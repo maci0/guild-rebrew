@@ -1,19 +1,19 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef int (__cdecl* fcn_0043b7b0_f)(char*, int, char*);
+typedef int (* fcn_0043b7b0_f)(char*, int, char*);
 
 extern int d3e_EventHandlerResolver;
 
 #ifdef REBREW_GOLD
-int __cdecl vfs_ReadDword(void* a, void* b);
+int vfs_ReadDword(void* a, void* b);
 #else
-int __cdecl fcn_004011f0(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
 #endif
-char* __cdecl vfs_ReadCString(void* stream, char* text);
-int __cdecl d3_FindSceneEventId(char*);
+char* vfs_ReadCString(void* stream, char* text);
+int d3_FindSceneEventId(char*);
 
 /* ADDRESS: GOLD 0x0043e970 */
 /* ADDRESS: GOLDDE 0x00434560 */
-void __cdecl d3_ReadObjectEvents(void* r, char* o)
+void d3_ReadObjectEvents(void* r, char* o)
 {
 	int n;
 	char val[0x100];

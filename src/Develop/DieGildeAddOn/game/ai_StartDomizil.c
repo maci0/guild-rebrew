@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-int __cdecl gm_CheckDomizilActionState(char*, char**);
-int __cdecl he_StartHandlungSearch(int, ...);
-int __cdecl gm_CalcBuildingCost(char*, int);
-int __cdecl gm_SumQueryEntryValues(int, unsigned char);
-int __cdecl ai_PrepareBuildSite(int, char*, int, int*, int*, int);
-int __cdecl ai_StartKreditNehmen(int, char*, int, int*, int*);
+int gm_CheckDomizilActionState(char*, char**);
+int he_StartHandlungSearch(int, ...);
+int gm_CalcBuildingCost(char*, int);
+int gm_SumQueryEntryValues(int, unsigned char);
+int ai_PrepareBuildSite(int, char*, int, int*, int*, int);
+int ai_StartKreditNehmen(int, char*, int, int*, int*);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0048d6c0 */
 /* ADDRESS: GOLDDE 0x0047c590 */
-int __cdecl ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4)
+int ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4)
 {
 	int v12[6];
 	int v13[6];

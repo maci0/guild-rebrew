@@ -7,15 +7,15 @@ extern int d3_ScreenHeight;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_ProjectionMatrix[];
 
-extern void __cdecl d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
-extern void __cdecl d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
+extern void d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
+extern void d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
 extern void __stdcall fcn_005eb225(float* dst, unsigned int* src, void* ctx);
 extern void __stdcall fcn_005eb2e4(float* dst, unsigned int* src, char* a, float* b,
 	float* c, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00444ff0 */
 /* ADDRESS: GOLDDE 0x0043cd80 */
-unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds)
+unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds)
 {
 	char* holder;
 	char* model;

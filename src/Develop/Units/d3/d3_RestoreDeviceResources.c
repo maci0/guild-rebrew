@@ -33,7 +33,7 @@ extern void* d3_LineVertexBuffer;
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 
 /* ADDRESS: GOLDDE 0x004196e0 */
-int __cdecl d3_RestoreDeviceResources(void)
+int d3_RestoreDeviceResources(void)
 {
 	if ((*(Font**)&d3_OverlayFont) == 0) {
 		D3DXCreateFont(((Device*)d3_Direct3DDevice8), (HFONT) GetStockObject(0xc), &(*(Font**)&d3_OverlayFont));

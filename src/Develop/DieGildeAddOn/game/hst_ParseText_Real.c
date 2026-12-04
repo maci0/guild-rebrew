@@ -3,11 +3,11 @@
 #include <string.h>
 
 
-void __cdecl io_FormatTextBuffer(int, int, ...);
+void io_FormatTextBuffer(int, int, ...);
 
 /* ADDRESS: GOLDTL 0x004b2e20 */
 /* ADDRESS: GOLDDE 0x004a1140 */
-void __cdecl hst_ParseText_Real(int out, int src)
+void hst_ParseText_Real(int out, int src)
 {
 	char buf[0x17d0];
 	char msg[0x100];

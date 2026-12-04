@@ -20,13 +20,13 @@ typedef struct
 } fcn_0043f7e0_Floor;
 // SIZE 0x8024
 
-int __cdecl d3_ResolveTexturePath(char* name);
-int __cdecl d3_LoadOrReuseTexture(char* name, fcn_0043f7e0_Tint tint, int a, int b);
-void __cdecl d3_LoadTextureSurfaceTl(int anim);
+int d3_ResolveTexturePath(char* name);
+int d3_LoadOrReuseTexture(char* name, fcn_0043f7e0_Tint tint, int a, int b);
+void d3_LoadTextureSurfaceTl(int anim);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
 /* ADDRESS: GOLDDE 0x00438390 */
-int __cdecl d3_LoadFloorTexture(fcn_0043f7e0_Floor* o, char* name, int slot)
+int d3_LoadFloorTexture(fcn_0043f7e0_Floor* o, char* name, int slot)
 {
 	fcn_0043f7e0_Tint tint;
 	char msg[0x100];

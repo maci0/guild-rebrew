@@ -9,11 +9,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_PackGameTime(pos14_7f4c00*, void*);
-int __cdecl gm_GetSeasonFromDate(void*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void gm_PackGameTime(pos14_7f4c00*, void*);
+int gm_GetSeasonFromDate(void*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 struct PACKED_DATE_MSG {
 	int a;
@@ -26,7 +26,7 @@ struct PACKED_DATE_MSG {
 /* ADDRESS: GOLD 0x004bb250 */
 /* ADDRESS: GOLDTL 0x004bb640 */
 /* ADDRESS: GOLDDE 0x004a96b0 */
-int __cdecl gm_HandlePostSpouseSeasonMsg(int* a1)
+int gm_HandlePostSpouseSeasonMsg(int* a1)
 {
 	pos14_7f4c00 st;
 	struct PACKED_DATE_MSG d;

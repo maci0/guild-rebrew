@@ -8,12 +8,12 @@ __declspec(dllimport) int __stdcall WSAGetLastError(void);
 extern unsigned char* nt_SendBuffer;
 extern unsigned short nt_SendOffset;
 extern unsigned int nt_SentBytes;
-void __cdecl nt_LogWinsockError(int err);
-void __cdecl nt_CloseClientConnection(void);
-void __cdecl nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag);
+void nt_LogWinsockError(int err);
+void nt_CloseClientConnection(void);
+void nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag);
 
 /* ADDRESS: GOLDDE 0x0041e160 */
-int __cdecl nt_FlushSend(void)
+int nt_FlushSend(void)
 {
 	int n;
 	int err;

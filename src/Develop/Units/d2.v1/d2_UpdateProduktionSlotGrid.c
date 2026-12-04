@@ -12,14 +12,14 @@ typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
 
-void* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-int __cdecl gm_GetStorageSlotCapacity(char* a1, int a2);
-int __cdecl gm_GetMsgField(char* msg, char* pkt);
-u16* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_GetControlValue(int id);
+void* gm_QueryEntities(int container_id, int arg_count, ...);
+int gm_GetStorageSlotCapacity(char* a1, int a2);
+int gm_GetMsgField(char* msg, char* pkt);
+u16* gm_NextEntityQueryMatch(void);
+int d2_GetControlValue(int id);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00597bb0 */
-int __cdecl d2_UpdateProduktionSlotGrid(char* ep)
+int d2_UpdateProduktionSlotGrid(char* ep)
 {
     int tbl[68] = {
         2,0,0,0, 2,0,0,0, 2,0,0,0, 3,0,0,0,

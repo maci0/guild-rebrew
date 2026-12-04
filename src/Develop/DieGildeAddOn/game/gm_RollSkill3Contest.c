@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* declared float here: the float return is what gives fcomp m32 against p */
-float __cdecl gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 
 
 /* ADDRESS: GOLDTL 0x004931a0 */
-int __cdecl gm_RollSkill3Contest(char* a, char* b)
+int gm_RollSkill3Contest(char* a, char* b)
 {
 	double da;
 	float p;

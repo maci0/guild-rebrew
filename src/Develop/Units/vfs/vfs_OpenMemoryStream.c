@@ -1,16 +1,16 @@
 #include <stdio.h>
 
-int __cdecl toupper(int);
-int __cdecl inflateInit2_(void*, int, const char*, int);
-int __cdecl deflateInit2_(void*, int, int, int, int, int, const char*, int);
-unsigned int __cdecl crc32(unsigned int, const unsigned char*, unsigned int);
+int toupper(int);
+int inflateInit2_(void*, int, const char*, int);
+int deflateInit2_(void*, int, int, int, int, int, const char*, int);
+unsigned int crc32(unsigned int, const unsigned char*, unsigned int);
 /* Native Gold memory-stream pool, counter and helper entries. */
 #define VFS_CLIENT_GZIP_MAGIC_1F 0x5f9004
 #define VFS_CLIENT_GZIP_MAGIC_8B 0x5f9008
 #define vfs_StreamPool ((void *)0x633404)
 #define vfs_OpenStreamCount (*(int *)0x63340c)
-#define m_PoolAlloc ((void *(__cdecl *)(void *, int, int))0x422a20)
-#define m_pool_free ((void (__cdecl *)(void *, void *))0x422b30)
+#define m_PoolAlloc ((void *(*)(void *, int, int))0x422a20)
+#define m_pool_free ((void (*)(void *, void *))0x422b30)
 
 typedef struct {
 	unsigned char read : 1;
@@ -24,7 +24,7 @@ typedef struct {
 } vfs_mode_bits_tl;
 
 /* Inferred name: opens a plain or compressed stream over a memory buffer. */
-void* __cdecl vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_flags)
+void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_flags)
 {
 	char* stream;
 	char* path_cursor;

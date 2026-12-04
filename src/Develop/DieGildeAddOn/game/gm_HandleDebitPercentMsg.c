@@ -4,15 +4,15 @@
 
 #include <string.h>
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x004a5190 */
-int __cdecl gm_HandleDebitPercentMsg(void* noticeRequest)
+int gm_HandleDebitPercentMsg(void* noticeRequest)
 {
 	int n;
 	double d;

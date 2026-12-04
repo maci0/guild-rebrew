@@ -46,7 +46,7 @@ typedef struct {
    rebuilds the screen positions. Out-of-range records are logged and reset. */
 /* ADDRESS: GOLDTL 0x00415710 */
 /* ADDRESS: GOLDDE 0x00413b10 */
-void __cdecl d3_UpdateRain(Rain415710* self, float dt)
+void d3_UpdateRain(Rain415710* self, float dt)
 {
 	char* cam;
 	float* m;

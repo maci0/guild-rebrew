@@ -5,10 +5,10 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
 
-double __cdecl gm_GetCityStatsSummary(float*);
+double gm_GetCityStatsSummary(float*);
 
 /* ADDRESS: GOLDDE 0x004a3220 */
-int __cdecl gm_CheckEconomyCandidateLimit(int entity, int cmd, char* spec)
+int gm_CheckEconomyCandidateLimit(int entity, int cmd, char* spec)
 {
 	float buf[10];
 

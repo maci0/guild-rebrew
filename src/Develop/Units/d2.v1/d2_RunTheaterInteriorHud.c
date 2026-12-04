@@ -6,12 +6,12 @@ extern int g_14b5bfc;
 extern char str_contact_THEATERSTUECK[];
 extern char str_contact_KARTENSPIEL[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowBlutracheDialog(char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowBlutracheDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005c7c10 */
-void __cdecl d2_RunTheaterInteriorHud(int a)
+void d2_RunTheaterInteriorHud(int a)
 {
 	int x;
 	int y;

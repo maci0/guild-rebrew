@@ -1,11 +1,11 @@
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void* __cdecl FindSlotEntryFiltered(int, char*, void*, void*, int);
-char __cdecl gm_GetEntitySlotIndex(int, int*);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl he_HasActiveGrabpflege(char*, int, int);
-void __cdecl d2_UpdateWindowScroll(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+void* FindSlotEntryFiltered(int, char*, void*, void*, int);
+char gm_GetEntitySlotIndex(int, int*);
+int d2_AddElementToWindow(int, int, int, int);
+int he_HasActiveGrabpflege(char*, int, int);
+void d2_UpdateWindowScroll(int);
 
 extern void* d2_Controls;
 extern char g_1016198[];
@@ -43,7 +43,7 @@ typedef struct DialogState {
 
 /* ADDRESS: GOLDTL 0x0058b1f0 */
 /* ADDRESS: GOLDDE 0x00570eb0 */
-void __cdecl d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int type)
+void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int type)
 {
 	SlotItem* item;
 	DialogEntry* de;

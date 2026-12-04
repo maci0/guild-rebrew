@@ -5,14 +5,14 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl d3_GetContextIndex(int p);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_RemoveObjectAnim(int h);
+int d3_GetContextIndex(int p);
+void d3_SelectSceneContext(int a, int b);
+void d3_RemoveObjectAnim(int h);
 
-void __cdecl ch_LeaveLowPolyUnchanged(char* e);
+void ch_LeaveLowPolyUnchanged(char* e);
 
 /* ADDRESS: GOLDDE 0x00402860 */
-void __cdecl ch_SetLowPolyMode(unsigned char mode)
+void ch_SetLowPolyMode(unsigned char mode)
 {
 	int saved;
 	char** p;

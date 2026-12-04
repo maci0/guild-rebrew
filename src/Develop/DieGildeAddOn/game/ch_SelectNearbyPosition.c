@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-unsigned short __cdecl gm_RandomMod(int);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-void __cdecl d3_GridPointToWorld(char*, int, int, int);
+void d3_GridPointToWorld(char*, int, int, int);
 
 
 /* Places a marker on a free cell near a position of the current room map. */
 /* ADDRESS: GOLD 0x00405160 */
 /* ADDRESS: GOLDTL 0x00405c70 */
 /* ADDRESS: GOLDDE 0x00404ea0 */
-int __cdecl ch_SelectNearbyPosition(float* pos, int marker)
+int ch_SelectNearbyPosition(float* pos, int marker)
 {
 	char* map;
 	int col;

@@ -2,7 +2,7 @@
 extern int io_SwapMouseButtonsFlag;
 
 /* ADDRESS: GOLDDE 0x004112d0 */
-void __cdecl io_ClearInputButtonFlags(unsigned char mask)
+void io_ClearInputButtonFlags(unsigned char mask)
 {
 	if (io_SwapMouseButtonsFlag != 0) {
 		if (mask & 0x1) {

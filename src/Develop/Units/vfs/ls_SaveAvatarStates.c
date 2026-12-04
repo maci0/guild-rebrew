@@ -4,10 +4,10 @@
 #include "Develop/DieGildeAddOn/game/g_68e020.h"
 
 
-int __cdecl vfs_fwrite(void* buf, int size, int count, int stream);
+int vfs_fwrite(void* buf, int size, int count, int stream);
 
 /* ADDRESS: GOLDDE 0x004db3b0 */
-int __cdecl ls_SaveAvatarStates(int stream)
+int ls_SaveAvatarStates(int stream)
 {
 	unsigned int n;
 	unsigned int i;

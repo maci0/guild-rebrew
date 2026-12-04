@@ -20,18 +20,18 @@ typedef struct F8 {
 extern float flt_5000_0;
 extern float flt_1250_0;
 
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-int __cdecl gm_ResolveEntityById(void** out, int a, int b, int c);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);
-int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
-float __cdecl gm_GetCityStatsSummary(char* p);
-unsigned short __cdecl gm_RandomMod(int n);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int gm_ResolveEntityById(void** out, int a, int b, int c);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int a, unsigned char b);
+int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+int ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
+float gm_GetCityStatsSummary(char* p);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0049d930 */
 /* ADDRESS: GOLDDE 0x0048c360 */
-int __cdecl ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2)
+int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2)
 {
 	int v0;
 	int v1;

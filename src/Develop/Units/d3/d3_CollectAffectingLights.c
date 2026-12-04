@@ -15,11 +15,11 @@ typedef struct D3_LIGHT_QUERY {
 	char** list;
 } D3_LIGHT_QUERY;
 
-void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
-void __cdecl d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
+void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
+void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
 
 /* ADDRESS: GOLD 0x00453100 */
-char __cdecl d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
+char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 {
 	char* ref;
 	float dx;

@@ -2,7 +2,7 @@
 extern GuiEnt** d2_ZOrderStack;
 
 /* ADDRESS: GOLD 0x0046c9e0 */
-int __cdecl d2_AllocGuiElement(void)
+int d2_AllocGuiElement(void)
 {
 	int index;
 	int i;

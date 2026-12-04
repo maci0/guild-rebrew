@@ -44,8 +44,8 @@ typedef struct {
 	unsigned char flags;
 } SelectTexEnt;
 
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d3_EncodeTextureFlags(unsigned char* s, unsigned char* p, unsigned char* q);
+void m_FreeTracked(void* p);
+void d3_EncodeTextureFlags(unsigned char* s, unsigned char* p, unsigned char* q);
 
 #else
 #include "Develop/Units/d3/client_scene_loader.h"
@@ -88,16 +88,16 @@ typedef struct {
 	unsigned char flags;
 } Ent;
 
-Tex* __cdecl d3_LoadOrReuseTexture(Cell*, int, int, int);
-void __cdecl d3_LoadTextureSurfaceTl(Tex*);
-void __cdecl d3_ReleaseTexture(Tex*);
+Tex* d3_LoadOrReuseTexture(Cell*, int, int, int);
+void d3_LoadTextureSurfaceTl(Tex*);
+void d3_ReleaseTexture(Tex*);
 
 
 #endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00446f30 */
-char __cdecl SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char refresh)
+char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char refresh)
 {
 	char ok;
 	unsigned int v24;
@@ -172,7 +172,7 @@ char __cdecl SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lo
 #else
 /* ADDRESS: GOLDTL 0x00442a30 */
 /* ADDRESS: GOLDDE 0x0043ae80 */
-char __cdecl SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
+char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 {
 	char ok;
 	int v14;

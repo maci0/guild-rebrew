@@ -4,7 +4,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004463b0 */
-char __cdecl d3_GetFloorHeight(char* terrain, float* position, char coarse, int* outX, int* outY, float* height)
+char d3_GetFloorHeight(char* terrain, float* position, char coarse, int* outX, int* outY, float* height)
 {
     float x;
     float z;
@@ -87,7 +87,7 @@ fail_1:
 #else
 /* ADDRESS: GOLDTL 0x00441720 */
 /* ADDRESS: GOLDDE 0x0043a0a0 */
-unsigned char __cdecl d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse, unsigned int* gridX, unsigned int* gridZ, float* heightOut)
+unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse, unsigned int* gridX, unsigned int* gridZ, float* heightOut)
 {
 	float pp[4];
 	float v13;
@@ -182,7 +182,7 @@ fail_1:
 #include <math.h>
 /* Inferred: pick from already projected visible floor-grid vertices. */
 /* ADDRESS: GOLD 0x00446750 */
-int __cdecl d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius, float* out)
+int d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius, float* out)
 {
     float radiusSquared;
     float best;

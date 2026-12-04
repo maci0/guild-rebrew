@@ -6,7 +6,7 @@ extern int d3_ActiveScene;
 
 /* ADDRESS: GOLDTL 0x004d3330 */
 /* ADDRESS: GOLDDE 0x004c0620 */
-int __cdecl gm_FindBestCombatCell(char* self, int centerCol, int centerRow, int searchRadius,
+int gm_FindBestCombatCell(char* self, int centerCol, int centerRow, int searchRadius,
 	unsigned int* outCol, unsigned int* outRow)
 {
 	char* map;

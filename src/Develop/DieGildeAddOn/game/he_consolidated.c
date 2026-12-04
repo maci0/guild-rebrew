@@ -16,16 +16,16 @@ struct CUTSCENE_EVENT_SLOT {
 };
 
 
-void __cdecl cut_HandleOfficeSessionStep(void);
-void __cdecl cut_HandleOfficeSessionEvent(void);
-void __cdecl cut_SelectDuellResponse(void);
-void __cdecl cut_RunAuctionBidDialog(void);
-void __cdecl cut_HandleAuctionEvent(void);
+void cut_HandleOfficeSessionStep(void);
+void cut_HandleOfficeSessionEvent(void);
+void cut_SelectDuellResponse(void);
+void cut_RunAuctionBidDialog(void);
+void cut_HandleAuctionEvent(void);
 
 /* ADDRESS: GOLD 0x004e5730 */
 /* ADDRESS: GOLDTL 0x004e7160 */
 /* ADDRESS: GOLDDE 0x004d3900 */
-void __cdecl cut_RegisterEventCallbacks(int idx, EVENT_RUN runEvent, void* a3, void* a4, EVENT_CHECK checkEvent, unsigned char a6)
+void cut_RegisterEventCallbacks(int idx, EVENT_RUN runEvent, void* a3, void* a4, EVENT_CHECK checkEvent, unsigned char a6)
 {
 	int o;
 
@@ -40,7 +40,7 @@ void __cdecl cut_RegisterEventCallbacks(int idx, EVENT_RUN runEvent, void* a3, v
 /* ADDRESS: GOLD 0x004e5770 */
 /* ADDRESS: GOLDTL 0x004e71a0 */
 /* ADDRESS: GOLDDE 0x004d3940 */
-void __cdecl cut_InitCutsceneRegistry(void)
+void cut_InitCutsceneRegistry(void)
 {
 	int i;
 

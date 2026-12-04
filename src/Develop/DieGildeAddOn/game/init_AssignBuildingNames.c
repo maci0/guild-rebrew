@@ -6,10 +6,10 @@ extern unsigned char* lpGebaeudeINST;
 extern char str_empty[];
 extern char str_Building_name_too_long_s[27];
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_RandomMod(int);
-void __cdecl ReportClientMessage(char*);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_FindNextFilteredEntity(void);
+int gm_RandomMod(int);
+void ReportClientMessage(char*);
 
 #if defined(REBREW_GOLD)
 #define BUILDING_NAME_TABLE 0x143b400
@@ -24,7 +24,7 @@ void __cdecl ReportClientMessage(char*);
 
 /* ADDRESS: GOLDTL 0x00515010 */
 /* ADDRESS: GOLDDE 0x004ffa80 */
-void __cdecl init_AssignBuildingNames(void)
+void init_AssignBuildingNames(void)
 {
 	int cnt;
 	char* p;

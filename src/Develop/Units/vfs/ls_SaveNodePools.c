@@ -12,7 +12,7 @@ typedef struct node99_save {
 #pragma pack(pop)
 /* SIZE 0x99 */
 
-unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* Writes the 0x99-byte node pools at 0x9bade0 and 0xaed740 into a save stream,
  * turning each linked-list pointer back into its pool index. */
@@ -23,7 +23,7 @@ unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 #endif
 /* ADDRESS: GOLDTL 0x00521530 */
 /* ADDRESS: GOLDDE 0x0050a800 */
-int __cdecl ls_SaveNodePools(void* fp)
+int ls_SaveNodePools(void* fp)
 {
 	int index;
 	node99_save buf;

@@ -1,7 +1,7 @@
 #include <string.h>
 
-int __cdecl d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);
-void __cdecl d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
+int d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);
+void d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
 
 typedef struct BlitSurf BlitSurf;
 typedef struct BlitSurf {
@@ -56,20 +56,20 @@ struct BlitDirectDrawSurface {
 	BlitDirectDrawVtable* vtable;
 };
 
-int __cdecl d2_LockSurface(char* s);
-int __cdecl d3_UnlockSurfaceHandle(void* s);
+int d2_LockSurface(char* s);
+int d3_UnlockSurfaceHandle(void* s);
 #else
-int __cdecl d2_LockSurface(BlitSurf* s);
-int __cdecl d2_UnlockSurface(BlitSurf* s);
-int __cdecl d2_BlitSurfaceCore(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst);
+int d2_LockSurface(BlitSurf* s);
+int d2_UnlockSurface(BlitSurf* s);
+int d2_BlitSurfaceCore(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst);
 #endif
-int __cdecl d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags);
+int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags);
 
 
 /* ADDRESS: GOLD 0x00479140 */
 /* ADDRESS: GOLDTL 0x004763e0 */
 /* ADDRESS: GOLDDE 0x00468790 */
-int __cdecl d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags)
+int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags)
 {
 #if defined(REBREW_GOLD)
 	BlitRect destination;

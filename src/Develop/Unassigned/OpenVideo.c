@@ -28,14 +28,14 @@ __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int, unsigned l
 extern long __stdcall DirectDrawCreateEx(void*, void**, void*, void*);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 
-char* __cdecl AllocVideoListNode(void);
-void __cdecl FreeVideoListNode(char*);
+char* AllocVideoListNode(void);
+void FreeVideoListNode(char*);
 
 /* Starts playback of a video file: opens the DirectDraw surface and the
    DirectShow filter graph, then places the video window. Returns the new
    client id, or 0 on failure. */
 /* ADDRESS: GOLDTL 0x0041ec50 */
-int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int mode_w, int mode_h, int mode_bpp)
+int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int mode_w, int mode_h, int mode_bpp)
 {
 	FILE* fp;
 	char* v;

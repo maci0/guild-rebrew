@@ -5,15 +5,15 @@ extern int g_14ad168;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sv_ClickedObjekt;
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_RunEquipmentDialog(char*);
-void __cdecl d2_RunWorkerTrainingDialog(char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowLagerOptions(char*, int);
+void d2_OpenTransportPanel(char*);
+void d2_RunEquipmentDialog(char*);
+void d2_RunWorkerTrainingDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00592ef0 */
-void __cdecl d2_RunWachstubeMenu(char* e)
+void d2_RunWachstubeMenu(char* e)
 {
 	int lager;
 	int transport;

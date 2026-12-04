@@ -19,12 +19,12 @@ typedef struct
 
 extern char s_662d1c[];
 
-void __cdecl d3_ValidateTextureDimensions(char* name, int flag);
+void d3_ValidateTextureDimensions(char* name, int flag);
 
 /* ADDRESS: GOLD 0x0044e7e0 */
 /* ADDRESS: GOLDTL 0x0044d010 */
 /* ADDRESS: GOLDDE 0x00442e00 */
-void __cdecl d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
+void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
 {
 	char* tok;
 	char* dot;

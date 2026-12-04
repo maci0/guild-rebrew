@@ -9,12 +9,12 @@ typedef struct tag_GS_STRAFTAT_REC_HIGH {
 	char raw[0x2d];
 } S2d;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
 
 
 /* ADDRESS: GOLDDE 0x004e1440 */
-int __cdecl gs_FormatStraftatTextHigh(int output, S2d request, int count)
+int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 {
 	char* buildingName;
 	char name[0x80] = "Geb\xe4ude";

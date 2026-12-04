@@ -7,14 +7,14 @@ extern unsigned char* g_entity_ptr;
 extern int g_aux_entity_count;
 extern int g_aux_entity_buffer;
 
-unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
-void* __cdecl realloc(void* p, unsigned int size);
-int __cdecl ahm_fio_SaveAhmInfo(char* stream, char* rec);
-int __cdecl gv_SaveGraveyardField(char* stream, char* rec);
+unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
+void* realloc(void* p, unsigned int size);
+int ahm_fio_SaveAhmInfo(char* stream, char* rec);
+int gv_SaveGraveyardField(char* stream, char* rec);
 
 /* ADDRESS: GOLDTL 0x0051ecf0 */
 /* ADDRESS: GOLDDE 0x00507fc0 */
-int __cdecl ls_WriteBuildingEntityState(char* file)
+int ls_WriteBuildingEntityState(char* file)
 {
 	int count;
 	int i;

@@ -2,11 +2,11 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetEntityAge(int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl gm_CheckPrivilege(int, char*, int);
+char* gm_LookupEntityRecordById(int);
+float gm_GetEntityAge(int);
+int gm_CalcPersonWealth(unsigned short);
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int gm_CheckPrivilege(int, char*, int);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -14,7 +14,7 @@ int __cdecl gm_CheckPrivilege(int, char*, int);
 /* gm_GetEntityAge: float of short [0x7f4caa + (a&0xffff)*540]. */
 /* ADDRESS: GOLDTL 0x00508e80 */
 /* ADDRESS: GOLDDE 0x004f4000 */
-float __cdecl gm_GetEntityAge(int a)
+float gm_GetEntityAge(int a)
 {
 #ifdef REBREW_GOLD
 	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
@@ -28,7 +28,7 @@ float __cdecl gm_GetEntityAge(int a)
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDTL 0x005d2a40 */
 /* ADDRESS: GOLDDE 0x005b42a0 */
-int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
+int gm_CalcWerbungSteps(int sourceId, int targetId)
 {
 	char* p;
 	char* q;

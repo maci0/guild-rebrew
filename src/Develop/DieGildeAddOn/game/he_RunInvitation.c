@@ -4,28 +4,28 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern void __cdecl gm_ResolveEntityById(char**, int, int, int); extern char* __cdecl gm_QueryEntities(int, ...);
-extern void __cdecl he_FreeAction(char*);
-extern char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-extern int __cdecl ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
-extern void __cdecl io_FormatTextBuffer(char*, int, ...);
-extern void __cdecl cm_BeginPacketFieldDelta(char*, unsigned int);
-extern int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-extern void __cdecl cm_RequestChangeAttribute(void);
-extern int __cdecl cm_SendSetHE(int, char*);
-extern int __cdecl gm_CompareGameTime(char*, char*);
-extern int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-extern int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-extern int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-extern void __cdecl gm_AddTime(void*, int, int, int);
-extern int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
+extern void gm_ResolveEntityById(char**, int, int, int); extern char* gm_QueryEntities(int, ...);
+extern void he_FreeAction(char*);
+extern char* he_StartHandlungSearch(int, int, int, ...);
+extern int ai_CheckFavorRankAcceptance(unsigned short*, unsigned short*);
+extern void io_FormatTextBuffer(char*, int, ...);
+extern void cm_BeginPacketFieldDelta(char*, unsigned int);
+extern int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+extern void cm_RequestChangeAttribute(void);
+extern int cm_SendSetHE(int, char*);
+extern int gm_CompareGameTime(char*, char*);
+extern int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+extern int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+extern int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+extern void gm_AddTime(void*, int, int, int);
+extern int d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Berufe_Messagebox_Meisterpruefung[34];
 extern char str_NACHRICHTEN_HS_28[19];
 /* ADDRESS: GOLDTL 0x0054bc90 */
 /* ADDRESS: GOLDDE 0x00532130 */
-void __cdecl he_RunInvitation(char* action)
+void he_RunInvitation(char* action)
 {
 	char text[512];
 	char* v10;

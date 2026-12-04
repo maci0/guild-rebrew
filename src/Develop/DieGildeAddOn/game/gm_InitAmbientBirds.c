@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int);
-unsigned char* __cdecl gm_AddObjekt(void);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CheckEntityType(unsigned char*);
-int __cdecl gm_IsWarehouse(unsigned char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl d3_TransformPoint(int, int, void*);
+unsigned char* gm_StartFilteredEntitySearch(int, int);
+unsigned char* gm_AddObjekt(void);
+unsigned char* gm_FindNextFilteredEntity(void);
+int gm_CheckEntityType(unsigned char*);
+int gm_IsWarehouse(unsigned char*);
+unsigned short gm_RandomMod(unsigned short);
+void d3_TransformPoint(int, int, void*);
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
@@ -20,7 +20,7 @@ struct D3_AMBIENT_POINT {
 
 /* ADDRESS: GOLDTL 0x004bc090 */
 /* ADDRESS: GOLDDE 0x004a9fe0 */
-void __cdecl gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
+void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 {
 	unsigned char* chosen;
 	struct D3_AMBIENT_POINT pb;

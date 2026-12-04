@@ -7,10 +7,10 @@
 /* Sun-ray state shared with sonnenstrahlen.c. */
 extern char* SonnenstrahlenObjekt;
 extern volatile int gm_GameTicks;
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-float __cdecl d3_Smoothstep(float, float, float);
+int CompareVector3WithinTolerance(float*, float*, float);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+float d3_Smoothstep(float, float, float);
 /* Light colour word passed by value; byte layout from d3_ChangeObjectTransparency. */
 typedef struct SUNRAY_COLOR {
 	unsigned char a;
@@ -19,16 +19,16 @@ typedef struct SUNRAY_COLOR {
 	unsigned char d;
 } SUNRAY_COLOR;
 
-void __cdecl d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
+void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 
 /* Gold and TL name the scene lookup, the sun-ray teardown and the state flag differently. */
 #if defined(REBREW_GOLD)
 extern int SonnenstrahlenAktiv;
-D3_OBJECT_VIEW_GOLD* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
-void __cdecl d3_DestroySonnenstrahlen(char*);
+D3_OBJECT_VIEW_GOLD* d3_FindSceneObjectGold(char*, int, char*, char*);
+void d3_DestroySonnenstrahlen(char*);
 
 /* ADDRESS: GOLD 0x004172e0 */
-void __cdecl d3_UpdateSunRays(char* object)
+void d3_UpdateSunRays(char* object)
 {
 	float position[4];
 	float x;
@@ -114,12 +114,12 @@ extern float flt_0_002;
 extern double dbl_two_pi;
 extern double dbl_0_01f;
 extern double dbl_1_0;
-D3_OBJECT_VIEW_TL* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-void __cdecl d3_DestroySunRayObject(char*);
+D3_OBJECT_VIEW_TL* d3_FindSceneObject(char*, int, char*, char*);
+void d3_DestroySunRayObject(char*);
 
 /* ADDRESS: GOLDTL 0x00418860 */
 /* ADDRESS: GOLDDE 0x00416660 */
-void __cdecl d3_UpdateSunRays(char* obj)
+void d3_UpdateSunRays(char* obj)
 {
 	float vec[3];
 	float x;

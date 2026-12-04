@@ -23,8 +23,8 @@ typedef struct Rect4 {
 extern char* d2_Controls;
 #endif
 
-void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, Rect4* r);
-void __cdecl d2_SetQuadVertexColor(void* p, int r, int g, int b);
+void* d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, Rect4* r);
+void d2_SetQuadVertexColor(void* p, int r, int g, int b);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
@@ -32,7 +32,7 @@ void __cdecl d2_SetQuadVertexColor(void* p, int r, int g, int b);
 /* ADDRESS: GOLDTL 0x00469320 */
 /* ADDRESS: GOLDDE 0x0045cca0 */
 /* ADDRESS: GOLD 0x0046c3e0 */
-void __cdecl d2_DrawBitmapElement(int slot, int surface)
+void d2_DrawBitmapElement(int slot, int surface)
 {
 #if defined(REBREW_GOLD)
 	char* e;

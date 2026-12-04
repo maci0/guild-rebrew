@@ -3,14 +3,14 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern void __cdecl he_FreeAction(void* a0);
-extern void __cdecl gm_AddTime(unsigned int* p, int a, int b, int c);
-extern int __cdecl cm_SendSetHE(int a, void* b);
+extern void he_FreeAction(void* a0);
+extern void gm_AddTime(unsigned int* p, int a, int b, int c);
+extern int cm_SendSetHE(int a, void* b);
 
 
 /* ADDRESS: GOLDTL 0x005511a0 */
 /* ADDRESS: GOLDDE 0x00537590 */
-void __cdecl he_RunAction0x5a(char* a0)
+void he_RunAction0x5a(char* a0)
 {
 	int state;
 

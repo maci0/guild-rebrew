@@ -30,7 +30,7 @@ extern char s_67d420[];
 extern int d2_Windows[96];
 #endif
 #if !defined(REBREW_GOLD)
-void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
+void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
@@ -54,12 +54,12 @@ typedef struct
 	char pad284[0x3c4 - 0x284];
 } D2_WIN_GOLD;
 
-void __cdecl d2_ReorderControlInWindow(int slot, D2_WIN_GOLD* parent);
+void d2_ReorderControlInWindow(int slot, D2_WIN_GOLD* parent);
 #endif
 /* ADDRESS: GOLDTL 0x00466ee0 */
 /* ADDRESS: GOLDDE 0x0045aa60 */
 /* ADDRESS: GOLD 0x00469ed0 */
-int __cdecl d2_AddWindowField(int x, int y, int def, int flags, int win)
+int d2_AddWindowField(int x, int y, int def, int flags, int win)
 {
 #if defined(REBREW_GOLD)
 	D2_WIN_GOLD* w;

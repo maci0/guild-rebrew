@@ -16,10 +16,10 @@ extern char str_historie_text_H_s[];
 extern int hst_HistoryTextSize;
 extern int hst_DueEventEndOffset;
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004a02a0 */
-void __cdecl hst_ResetHistoryState(void)
+void hst_ResetHistoryState(void)
 {
 	char buf[0x40];
 	int i;

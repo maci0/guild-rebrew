@@ -10,10 +10,10 @@ extern volatile int gm_GameTicks;
 int SonnenstrahlenAktiv = 0;
 int SonnenstrahlenStartZeit = 0xffffffff;
 int SonnenstrahlenPhase = 0;
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char* __cdecl d3_CreateSceneModelObject(char*, float*, float*, char*);
+char* d3_FindSceneObject(char*, int, char*, char*);
+char* d3_CreateSceneModelObject(char*, float*, float*, char*);
 /* ADDRESS: GOLDDE 0x004164d0 */
-void __cdecl StopSonnenstrahlen(char* objekt, int phase)
+void StopSonnenstrahlen(char* objekt, int phase)
 {
     SonnenstrahlenAktiv = -1;
     SonnenstrahlenStartZeit = gm_GameTicks;
@@ -24,7 +24,7 @@ void __cdecl StopSonnenstrahlen(char* objekt, int phase)
 char* SonnenstrahlenObjekt = 0;
 
 /* ADDRESS: GOLDDE 0x004164f0 */
-void __cdecl StartSonnenstrahlen(char* unused)
+void StartSonnenstrahlen(char* unused)
 {
 	int value;
 	value = gm_GameTicks;
@@ -34,7 +34,7 @@ void __cdecl StartSonnenstrahlen(char* unused)
 }
 
 /* ADDRESS: GOLDDE 0x00416510 */
-char* __cdecl CreateSonnenstrahlen(void)
+char* CreateSonnenstrahlen(void)
 {
 	float rotation[3];
 	float position[4];

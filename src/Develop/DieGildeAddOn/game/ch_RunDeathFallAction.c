@@ -4,14 +4,14 @@ extern char str_ub_Blutlache[];
 extern char str_sonstiges_ub_Blutlache_baf[];
 extern char str_Koerperfaellt[];
 
-unsigned int __cdecl cut_RandMod(int n);
-int __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
-int __cdecl d3_CreateSceneModelObject(int, char*, float*, char*);
-int __cdecl d3_ApplyObjectAnimation(int, char*, int);
+unsigned int cut_RandMod(int n);
+int sb_PlayVoice(int, char*, int, int, int, int, int);
+int d3_CreateSceneModelObject(int, char*, float*, char*);
+int d3_ApplyObjectAnimation(int, char*, int);
 
 /* ADDRESS: GOLDTL 0x004d4700 */
 /* ADDRESS: GOLDDE 0x004c1650 */
-int __cdecl ch_RunDeathFallAction(char* e)
+int ch_RunDeathFallAction(char* e)
 {
 	float rot[3];
 	int h;

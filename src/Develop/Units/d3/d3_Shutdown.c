@@ -1,20 +1,20 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_DisposeObject(char*);
-void __cdecl d3_DestroyEffect(char*);
-void __cdecl d3_DestroyFloor(char*);
-void __cdecl d3_DestroySky(char*);
-void __cdecl d3_DestroyAllEffects(void);
-void __cdecl d3_ReleaseAnim(char*, char);
-void __cdecl d3_DestroyActiveSky(void);
-void __cdecl d3_ShutdownFloorTiles(void);
-void __cdecl d3_ResetGeometryScratchState(void);
-void __cdecl d3d_ReleaseRenderDevice(void);
-void __cdecl dd_ReleaseDisplayResources(void);
+void d3_SelectSceneContext(int, int);
+void d3_DisposeObject(char*);
+void d3_DestroyEffect(char*);
+void d3_DestroyFloor(char*);
+void d3_DestroySky(char*);
+void d3_DestroyAllEffects(void);
+void d3_ReleaseAnim(char*, char);
+void d3_DestroyActiveSky(void);
+void d3_ShutdownFloorTiles(void);
+void d3_ResetGeometryScratchState(void);
+void d3d_ReleaseRenderDevice(void);
+void dd_ReleaseDisplayResources(void);
 
 /* ADDRESS: GOLD 0x0043c240 */
-void __cdecl d3_Shutdown(void)
+void d3_Shutdown(void)
 {
     int saved;
     int i;
@@ -74,7 +74,7 @@ void __cdecl d3_Shutdown(void)
         *(void**)(*(char**)0x5fb5b0 + 0x3c8) = 0;
     }
     while (*(char**)0xfc2ffc != (char*)0xfc4a40) {
-        (*(void (__cdecl**)(char*))(*(char**)0xfc2ffc + 0x1e8))(*(char**)0xfc2ffc);
+        (*(void (**)(char*))(*(char**)0xfc2ffc + 0x1e8))(*(char**)0xfc2ffc);
     }
     while (*(char**)0xfc26e0 != (char*)0xfe7440) {
         d3_ReleaseAnim(*(char**)0xfc26e0, 1);
@@ -90,9 +90,9 @@ void __cdecl d3_Shutdown(void)
     m_FreeTracked(*(void**)0xfe75c0);
     *(void**)0xfe75c0 = 0;
     d3_DestroyActiveSky();
-    ((void (__cdecl*)(void))0x45aed0)();
+    ((void (*)(void))0x45aed0)();
     d3_ShutdownFloorTiles();
-    ((void (__cdecl*)(void))0x45fcf0)();
+    ((void (*)(void))0x45fcf0)();
     d3_ResetGeometryScratchState();
     *(int*)0xfba940 = 0;
     if (*(unsigned char*)0x63345c != 0) {
@@ -107,7 +107,7 @@ typedef struct {
 } Slot_439490;
 // SIZE 0x3dc
 
-typedef void (__cdecl* node_fn_439490)(char* node);
+typedef void (* node_fn_439490)(char* node);
 
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -118,25 +118,25 @@ extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
 extern int d3_RenderNodePool;
 
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_DisposeObject(char* p);
-void __cdecl d3_FreeMeshObject(char* p);
-void __cdecl d3_ReleaseRenderDeviceContext(int a);
-void __cdecl d3_FreeSkyDome(int a);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d3_ReleaseRenderVertexBuffer(void);
+void d3_SelectSceneContext(int a, int b);
+void d3_DisposeObject(char* p);
+void d3_FreeMeshObject(char* p);
+void d3_ReleaseRenderDeviceContext(int a);
+void d3_FreeSkyDome(int a);
+void m_FreeTracked(void* p);
+void d3_ReleaseRenderVertexBuffer(void);
 #include "Develop/Units/d3/d3_animation.h"
-void __cdecl m_pool_free_all(int* p);
-void __cdecl d3_DestroySkySystem(void);
-void __cdecl d3s_ReleaseCache(void);
-void __cdecl d3_ShutdownNoop(void);
-void __cdecl d3_ReleaseAllRenderTextures(void);
-void __cdecl d3_ResetLightBuffers(void);
-void __cdecl d3_ShutdownFinalNoop(void);
+void m_pool_free_all(int* p);
+void d3_DestroySkySystem(void);
+void d3s_ReleaseCache(void);
+void d3_ShutdownNoop(void);
+void d3_ReleaseAllRenderTextures(void);
+void d3_ResetLightBuffers(void);
+void d3_ShutdownFinalNoop(void);
 
 /* ADDRESS: GOLDTL 0x00439490 */
 /* ADDRESS: GOLDDE 0x004323a0 */
-void __cdecl d3_Shutdown(void)
+void d3_Shutdown(void)
 {
 	int saved;
 	int i;

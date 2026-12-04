@@ -41,31 +41,31 @@ extern char str_Locations_Domizil_kabinett_spy[31];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[2];
 
-void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-void __cdecl gm_ModifyHealth(int, int);
-int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, F8, int, float, int*);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl d2_DestroyForm(int);
+void* d2_OpenTargetPicker(void*, char*, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetElementFont(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, ...);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_GetControlValue(int);
+int d2_CheckActionBlocker(char*, int);
+void gm_ModifyHealth(int, int);
+int ai_FindEntityInFavorRange(unsigned short*, int, F8, int, float, int*);
+int cm_SendCopyEntityData(void*);
+int main_RunFrameLoop(void*, int);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+void d2_DestroyForm(int);
 
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
 /* ADDRESS: GOLDTL 0x0058a250 */
 /* ADDRESS: GOLDDE 0x0056ff10 */
-void __cdecl d2_RunSpyCabinetDialog(int a0)
+void d2_RunSpyCabinetDialog(int a0)
 {
 	int ids[3];
 	int q[20];

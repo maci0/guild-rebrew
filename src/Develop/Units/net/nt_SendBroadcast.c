@@ -5,7 +5,7 @@
 extern int (__stdcall *imp_sendto)(int, int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00401cb0 */
-void __cdecl nt_SendBroadcast(int buf, int len)
+void nt_SendBroadcast(int buf, int len)
 {
 	int h;
 

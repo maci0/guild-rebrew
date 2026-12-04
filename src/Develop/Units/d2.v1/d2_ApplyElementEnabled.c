@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
 
 /* ADDRESS: GOLD 0x00475a90 */
-void __cdecl d2_ApplyElementEnabled(int id, int flag)
+void d2_ApplyElementEnabled(int id, int flag)
 {
     GuiEnt* e;
     GOLD_GUI_WINDOW* w;

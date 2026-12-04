@@ -1,15 +1,15 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_ResetSelectedControl(void);
-void __cdecl d2_DestroyGuiElement(int index);
-void __cdecl d2_MoveElement(short x, short y, int id);
-int __cdecl d2_CreateElementAt(short x, short y, int type);
-void __cdecl d2_HandleSliderDrag(void);
-void __cdecl d2_SetFieldEntryText(int index, int text_index);
-void __cdecl d2_SetMouseTooltip(char* text);
-void __cdecl io_ClearInputAxes(unsigned char mask);
-int __cdecl d2_CalcTextWidth(const char* text, int font);
+void d2_ResetSelectedControl(void);
+void d2_DestroyGuiElement(int index);
+void d2_MoveElement(short x, short y, int id);
+int d2_CreateElementAt(short x, short y, int type);
+void d2_HandleSliderDrag(void);
+void d2_SetFieldEntryText(int index, int text_index);
+void d2_SetMouseTooltip(char* text);
+void io_ClearInputAxes(unsigned char mask);
+int d2_CalcTextWidth(const char* text, int font);
 
 #define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_02c)
@@ -48,16 +48,16 @@ int __cdecl d2_CalcTextWidth(const char* text, int font);
 #define ACTIVE_REPEAT (*(int*) 0x1467398)
 #define ACTIVE_RELEASE (*(int*) 0x14673a0)
 #else
-extern void __cdecl d2_ClearSelectedControl(void);
-extern void __cdecl d2_DestroyElement(int a);
-extern void __cdecl d2_PositionControl(int a, int b, int c);
-extern int __cdecl d2_CreateElement(short a, short b, int c);
-extern int __cdecl d2_UpdateSelectedControlDrag(void);
-extern void __cdecl d2_SetFieldTextId(int a, int b);
-extern void __cdecl d2_SetMouseTooltip(void *p);
-extern int __cdecl d2_GetValueStep(void *p);
-extern void __cdecl io_ClearInputButtonFlags(int a);
-extern int __cdecl d2_MeasureTextWidth(void *p, int a);
+extern void d2_ClearSelectedControl(void);
+extern void d2_DestroyElement(int a);
+extern void d2_PositionControl(int a, int b, int c);
+extern int d2_CreateElement(short a, short b, int c);
+extern int d2_UpdateSelectedControlDrag(void);
+extern void d2_SetFieldTextId(int a, int b);
+extern void d2_SetMouseTooltip(void *p);
+extern int d2_GetValueStep(void *p);
+extern void io_ClearInputButtonFlags(int a);
+extern int d2_MeasureTextWidth(void *p, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ComboCycleIndex;
 extern int d2_ActiveSliderOffsetY;
@@ -112,7 +112,7 @@ extern int d2_ActiveDragState;
 
 /* ADDRESS: GOLDTL 0x004748b0 */
 /* ADDRESS: GOLDDE 0x004675b0 */
-int __cdecl d2_UpdateSelectedControl(void)
+int d2_UpdateSelectedControl(void)
 {
 	unsigned int *p;
 	unsigned int *candidateControl;

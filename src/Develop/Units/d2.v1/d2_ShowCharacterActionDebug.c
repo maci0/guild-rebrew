@@ -33,22 +33,22 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_CreateWindow(int x, int y, int w, int h, int a5);
-int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_RunCharacterDebugDialog(void*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl he_CountActiveHandlungen(Ent_5b4c80*);
-int __cdecl d2_GetWindowListItem(int, int, char*);
-void __cdecl d2_UpdateWindowDrag(D2_WIN*);
-int __cdecl d2_CloseWindow(int);
+int d2_CreateWindow(int x, int y, int w, int h, int a5);
+int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
+void d2_SetElementFont(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_RunCharacterDebugDialog(void*);
+int io_AppendText(char*, ...);
+int he_CountActiveHandlungen(Ent_5b4c80*);
+int d2_GetWindowListItem(int, int, char*);
+void d2_UpdateWindowDrag(D2_WIN*);
+int d2_CloseWindow(int);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* Modal two-column entity list: fills it once, then pumps the UI and opens
  * the entry the player picks. */
 /* ADDRESS: GOLDTL 0x005b4c80 */
-void __cdecl d2_ShowCharacterActionDebug(void)
+void d2_ShowCharacterActionDebug(void)
 {
 	int ids[0x300];
 	D2_WIN* rp;

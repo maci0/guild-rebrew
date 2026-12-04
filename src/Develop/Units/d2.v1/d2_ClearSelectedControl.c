@@ -9,7 +9,7 @@ extern int d2_SavedMouseTopBound;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00473fe0 */
 /* ADDRESS: GOLDDE 0x00466ce0 */
-void __cdecl d2_ClearSelectedControl(void)
+void d2_ClearSelectedControl(void)
 {
 	if ((*(char**)&tp_d2_SelectedControl) != 0) {
 		((D2_CONTROL_TL*) d2_Controls)[*(int*) ((*(char**)&tp_d2_SelectedControl) + 0x134)].value_03c = 0;

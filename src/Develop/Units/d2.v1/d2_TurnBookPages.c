@@ -43,17 +43,17 @@ typedef struct {
 extern char str_empty[];
 extern char str_empty[];
 
-void __cdecl d2_UpdateFormPageTextures(int, char*, char*);
-void __cdecl d3_AttachObjectAnim(Model*, char*, int);
-void __cdecl d2_SetFormTextures(int, char*, char*);
-void __cdecl d3_ApplyObjectAnimation(Model*, char*, int);
-void __cdecl d2_HandleBookPageButton(Book*);
-void* __cdecl sb_PlayVoice(char*, const char*, int, int, int, int, int);
-void* __cdecl sb_PlayVoice(char*, const char*, int, int, int, int, int);
+void d2_UpdateFormPageTextures(int, char*, char*);
+void d3_AttachObjectAnim(Model*, char*, int);
+void d2_SetFormTextures(int, char*, char*);
+void d3_ApplyObjectAnimation(Model*, char*, int);
+void d2_HandleBookPageButton(Book*);
+void* sb_PlayVoice(char*, const char*, int, int, int, int, int);
+void* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0052f740 */
-int __cdecl d2_TurnBookPages(Book* book, signed char dir)
+int d2_TurnBookPages(Book* book, signed char dir)
 {
 	char top[0x40];
 	char bottom[0x40];
@@ -120,7 +120,7 @@ int __cdecl d2_TurnBookPages(Book* book, signed char dir)
 #else
 /* ADDRESS: GOLDTL 0x00535270 */
 /* ADDRESS: GOLDDE 0x0051dad0 */
-int __cdecl d2_TurnBookPages(Book* b, signed char dir)
+int d2_TurnBookPages(Book* b, signed char dir)
 {
 	char top[0x40];
 	char bottom[0x40];

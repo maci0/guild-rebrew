@@ -20,10 +20,10 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_SetFormVisibility(int, int);
+void d2_SetFormVisibility(int, int);
 
 /* ADDRESS: GOLDDE 0x0052c120 */
-void __cdecl d2_UpdateActionPopupFocus(void)
+void d2_UpdateActionPopupFocus(void)
 {
 	int i;
 	unsigned char* o;

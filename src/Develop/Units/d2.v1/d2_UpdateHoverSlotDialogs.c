@@ -22,9 +22,9 @@ extern char* d2_Controls;
 #endif
 extern unsigned char gm_ClientModeFlags;
 
-void __cdecl d2_SetFormVisibility(int, int);
+void d2_SetFormVisibility(int, int);
 
-void __cdecl d2_UpdateHoverSlotDialogs(void)
+void d2_UpdateHoverSlotDialogs(void)
 {
 	int i;
 	unsigned char* o;

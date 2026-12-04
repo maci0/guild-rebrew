@@ -21,28 +21,28 @@ extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d3snd_SystemSampleBank;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_UpdateViewportCenter(int);
+void d2_PositionFormWindows(int, int);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/Msx/msx.h"
-void __cdecl d2_SetValueGaugeLabel(int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl SetMasterVolume(int);
-int __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetValueGaugeLabel(int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int main_RunFrameLoop(void*, int);
+int d2_GetControlValue(int);
+void SetMasterVolume(int);
+int sb_PlayVoice(char*, char*, int, int, int, int, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005c46a0 */
-void __cdecl d2_ShowSoundOptions(void)
+void d2_ShowSoundOptions(void)
 {
 	int s2;
 	int s0;

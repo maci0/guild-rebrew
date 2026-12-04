@@ -7,7 +7,7 @@ typedef int (__stdcall* SurfRestore)(void*);
  * lost), publishes pitch and pixel depth, and returns the surface pointer
  * (0 on failure). The globals have no Gold data names yet. */
 /* ADDRESS: GOLD 0x0041de30 */
-void* __cdecl d3_LockSurface(void* surface, unsigned int flags)
+void* d3_LockSurface(void* surface, unsigned int flags)
 {
 	unsigned int desc[0x7c / 4];
 	unsigned int bits;
@@ -37,7 +37,7 @@ locked:
 
 /* Inferred name: select software storage or lock the DirectDraw surface. */
 /* ADDRESS: GOLD 0x0041dec0 */
-char __cdecl dd_LockDrawingBuffer(void)
+char dd_LockDrawingBuffer(void)
 {
     void* buffer;
 
@@ -72,7 +72,7 @@ char __cdecl dd_LockDrawingBuffer(void)
 
 /* Inferred name: DirectDraw path uses the helper that adds flags 0x801. */
 /* ADDRESS: GOLD 0x0041df80 */
-char __cdecl dd_LockDrawingBufferWithWait(void)
+char dd_LockDrawingBufferWithWait(void)
 {
     void* buffer;
 
@@ -107,7 +107,7 @@ char __cdecl dd_LockDrawingBufferWithWait(void)
 
 /* Inferred name: releases the active drawing buffer for valid display modes. */
 /* ADDRESS: GOLD 0x0041e050 */
-void __cdecl dd_UnlockDrawingBuffer(void)
+void dd_UnlockDrawingBuffer(void)
 {
     void* surface;
 
@@ -127,7 +127,7 @@ void __cdecl dd_UnlockDrawingBuffer(void)
 
 /* Inferred name: color-fill Blt, restoring and retrying a lost surface. */
 /* ADDRESS: GOLD 0x0041e0a0 */
-char __cdecl dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
+char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
 {
     unsigned int effects[25];
     int result;

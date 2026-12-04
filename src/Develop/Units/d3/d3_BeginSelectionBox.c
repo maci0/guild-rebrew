@@ -11,7 +11,7 @@ extern int d3_SelectionBoxEndY;
 #define MIN_(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x0051ce10 */
-void __cdecl d3_BeginSelectionBox(void)
+void d3_BeginSelectionBox(void)
 {
 	int a;
 	int b;

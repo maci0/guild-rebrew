@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl gm_GetLawEntry(int idx, void* dst);
+int gm_GetLawEntry(int idx, void* dst);
 
 /* ADDRESS: GOLDDE 0x00480880 */
-int __cdecl ai_CheckLaw0x15(char* entity, int unused, int* out)
+int ai_CheckLaw0x15(char* entity, int unused, int* out)
 {
 	int info[9];
 	float m;

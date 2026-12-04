@@ -46,22 +46,22 @@ extern char* evt_CurrentScript;
 extern char* evt_MemberScopeScript;
 extern char g_14cb440[];
 
-int __cdecl evt_EvaluateScriptExpression(char* pEnd);
-char* __cdecl evt_FindLogicalOp(char* s, int unused, char* end);
-void __cdecl evt_ReadToken(char* s, struct tok_428800* t);
-int __cdecl evt_ExecuteCommand(void* cmd);
-void __cdecl evt_LogScriptError(char* g, int pos, const char* msg);
-void __cdecl evt_RequestScriptExit(char* g);
+int evt_EvaluateScriptExpression(char* pEnd);
+char* evt_FindLogicalOp(char* s, int unused, char* end);
+void evt_ReadToken(char* s, struct tok_428800* t);
+int evt_ExecuteCommand(void* cmd);
+void evt_LogScriptError(char* g, int pos, const char* msg);
+void evt_RequestScriptExit(char* g);
 
 
 /* Inferred Gold evaluator; native string buffer and command/scanner entries. */
 #define g_14cb440 ((char *)0x1460300)
-#define evt_FindLogicalOp ((char *(__cdecl *)(char *, int, char *))0x427e00)
-#define evt_ExecuteCommand ((int (__cdecl *)(void *))0x42a620)
+#define evt_FindLogicalOp ((char *(*)(char *, int, char *))0x427e00)
+#define evt_ExecuteCommand ((int (*)(void *))0x42a620)
 
 /* Evaluates one script expression from the lexer position, stopping at the
  * expression end ("," , ";" or the pEnd bound) or at a ")" / "]" token. */
-int __cdecl evt_EvaluateScriptExpression(char* pEnd)
+int evt_EvaluateScriptExpression(char* pEnd)
 {
 	struct tok_428800 t;
 	char msg[0x200];

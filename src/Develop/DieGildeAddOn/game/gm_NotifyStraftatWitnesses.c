@@ -3,11 +3,11 @@
 extern char str_empty[];
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
-void __cdecl gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
+void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 {
 	char buf[0x200];
 	ENTITY_SLOT* p;

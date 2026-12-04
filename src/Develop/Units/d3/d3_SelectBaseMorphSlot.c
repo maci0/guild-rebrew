@@ -2,7 +2,7 @@ extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004356c0 */
 /* ADDRESS: GOLDDE 0x0042ec80 */
-char* __cdecl d3_SelectBaseMorphSlot(char* a)
+char* d3_SelectBaseMorphSlot(char* a)
 {
 	float best;
 	char* res;
@@ -104,7 +104,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 
 /* Inferred name: enumerates and publishes the selected texture pixel formats. */
 /* ADDRESS: GOLD 0x00435c50 */
-void __cdecl d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC,
+void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC,
     unsigned int secondaryBits)
 {
     unsigned int* selection;
@@ -142,14 +142,14 @@ typedef struct {
     unsigned short d3;
     unsigned char d4[8];
 } Guid;
-int __cdecl io_OpenRegistryKey(const char*, int);
-int __cdecl io_ReadRegistryString(HKEY, const char*, char*);
-void __cdecl io_CloseRegistryKey(int);
-char __cdecl d3_ParseGuid(const char*, Guid*);
+int io_OpenRegistryKey(const char*, int);
+int io_ReadRegistryString(HKEY, const char*, char*);
+void io_CloseRegistryKey(int);
+char d3_ParseGuid(const char*, Guid*);
 
 /* Inferred name: selects an enumerated Direct3D device and publishes its caps. */
 /* ADDRESS: GOLD 0x00435d70 */
-char __cdecl d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
+char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 {
     void* object;
     int selected;

@@ -4,12 +4,12 @@ typedef struct {
 	int f4c;
 } D2_TEX_SIZE_OBJ;
 
-int __cdecl d2_GetSurfaceDesc(D2_TEX_SIZE_OBJ*, void*);
+int d2_GetSurfaceDesc(D2_TEX_SIZE_OBJ*, void*);
 
 
 /* ADDRESS: GOLDTL 0x004760e0 */
 /* ADDRESS: GOLDDE 0x00468490 */
-int __cdecl d2_UpdateTextureBytes(D2_TEX_SIZE_OBJ* tex)
+int d2_UpdateTextureBytes(D2_TEX_SIZE_OBJ* tex)
 {
 	int desc[8];
 

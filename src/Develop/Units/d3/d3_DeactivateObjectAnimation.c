@@ -15,7 +15,7 @@ typedef struct Ent7c {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435810 */
-void __cdecl d3_DeactivateObjectAnimation(char* base, char* name)
+void d3_DeactivateObjectAnimation(char* base, char* name)
 {
 	char* p;
 	char* s;
@@ -35,7 +35,7 @@ void __cdecl d3_DeactivateObjectAnimation(char* base, char* name)
 #else
 /* ADDRESS: GOLDTL 0x004355d0 */
 /* ADDRESS: GOLDDE 0x0042eb90 */
-void __cdecl d3_DeactivateObjectAnimation(char* a, const char* name)
+void d3_DeactivateObjectAnimation(char* a, const char* name)
 {
 	int i;
 	Ent7c* e;

@@ -2,7 +2,7 @@ extern int amt_SelectedSpecialOfficeIdx; /* 0x006f0720 */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004ad1b0 */
-void __cdecl amt_SetSpecialOfficeIndex(int value)
+void amt_SetSpecialOfficeIndex(int value)
 {
     amt_SelectedSpecialOfficeIdx = value;
 }
@@ -15,7 +15,7 @@ void __cdecl amt_SetSpecialOfficeIndex(int value)
 
 /* ADDRESS: GOLDTL 0x004ad2d0 */
 /* ADDRESS: GOLDDE 0x0049b610 */
-void __cdecl amt_SetSpecialOfficeIndex(int index)
+void amt_SetSpecialOfficeIndex(int index)
 {
 	*(int*) SPECIAL_OFFICE_INDEX = index;
 }

@@ -42,13 +42,13 @@ extern char* d3_CulledObjectListHead;
 
 Mat* __stdcall fcn_005ec410(Mat*, float, float, float);
 Mat* __stdcall fcn_005eb970(Mat*, Mat*, Mat*);
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
-void __cdecl d3_DrawObjectShadowPatches(Ent*);
+void d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_DrawObjectShadowPatches(Ent*);
 
 
 /* ADDRESS: GOLDTL 0x00458bf0 */
 /* ADDRESS: GOLDDE 0x0044e3b0 */
-void __cdecl d3_RenderShadowPatches(Ent* n)
+void d3_RenderShadowPatches(Ent* n)
 {
 	Mat m;
 	Ent* e;

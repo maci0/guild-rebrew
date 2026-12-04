@@ -16,17 +16,17 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char cm_LastCartEscortCount;
 
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl d2_DispatchTutorialEvent(int, char*, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl gm_CalcEntityInventoryStats(char*, char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+int d2_DispatchTutorialEvent(int, char*, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_SendCopyEntityData(char*);
+void gm_CalcEntityInventoryStats(char*, char*);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void d2_DispatchTutorialInput(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0059c5f0 */
-int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
+int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 {
 	int res;
 	char* e;

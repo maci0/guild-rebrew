@@ -1,11 +1,11 @@
 extern char d2_Controls[];
 
 
-int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
-void __cdecl d2_SetElementWidth(int, int);
+int d2_AddWindowTextButton(int, int, int, int, int);
+void d2_SetElementWidth(int, int);
 
 /* ADDRESS: GOLDDE 0x005c5060 */
-int __cdecl d2_AddMenuOptionButton(int a, int b, int c)
+int d2_AddMenuOptionButton(int a, int b, int c)
 {
 	int idx;
 

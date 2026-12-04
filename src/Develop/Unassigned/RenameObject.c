@@ -6,7 +6,7 @@
 #pragma intrinsic(strlen, strcpy, strcat)
 
 /* ADDRESS: GOLDDE 0x0040ebd0 */
-int __cdecl RenameObject(int* a1, int* sourceRef)
+int RenameObject(int* a1, int* sourceRef)
 {
 	char* dst;
 

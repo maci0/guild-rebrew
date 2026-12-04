@@ -2,7 +2,7 @@
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl d3sm_Build(void*, int);
+void d3sm_Build(void*, int);
 
 /* d3sm shadow map record, 0x34 bytes; fields before 0x20 are unrecovered. */
 typedef struct D3SM {
@@ -15,7 +15,7 @@ typedef struct D3SM {
 } D3SM;
 
 /* ADDRESS: GOLD 0x0045eea0 */
-D3SM* __cdecl d3sm_Create(int src, int n, int flag)
+D3SM* d3sm_Create(int src, int n, int flag)
 {
 	D3SM* sm;
 

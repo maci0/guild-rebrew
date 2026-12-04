@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-int __cdecl msx_GetStreamLoopCount(int streamHandle, int* output)
+int msx_GetStreamLoopCount(int streamHandle, int* output)
 {
 	int r = 0;
 

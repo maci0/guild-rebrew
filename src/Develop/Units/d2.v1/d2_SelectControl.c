@@ -1,4 +1,4 @@
-int __cdecl CountDisplayCounters(void);
+int CountDisplayCounters(void);
 typedef struct List0474cf0 {
 #if defined(REBREW_GOLD)
 	char pad0[0x18];
@@ -32,10 +32,10 @@ extern int tp_d2_SelectedControl;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef D2_CONTROL_GOLD Slot0474cf0;
-int __cdecl d2_CalcTextWidth(const char*, int);
-void __cdecl d2_DestroyGuiElement(int);
-int __cdecl d2_CreateElementAt(short, short, int);
-void __cdecl d2_MoveElement(short, short, int);
+int d2_CalcTextWidth(const char*, int);
+void d2_DestroyGuiElement(int);
+int d2_CreateElementAt(short, short, int);
+void d2_MoveElement(short, short, int);
 
 #define SELECT_SLOTS ((Slot0474cf0*) d2_Controls)
 #define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
@@ -53,10 +53,10 @@ void __cdecl d2_MoveElement(short, short, int);
 #define SELECT_CREATE d2_CreateElementAt
 #define SELECT_MOVE d2_MoveElement
 #else
-int __cdecl d2_MeasureTextWidth(char*, int);
-void __cdecl d2_DestroyElement(int);
-int __cdecl d2_CreateElement(int, int, int);
-void __cdecl d2_PositionControl(int, int, int);
+int d2_MeasureTextWidth(char*, int);
+void d2_DestroyElement(int);
+int d2_CreateElement(int, int, int);
+void d2_PositionControl(int, int, int);
 typedef struct Slot0474cf0 {
 	char pad0[0xc];
 	Item0474cf0* item;
@@ -94,7 +94,7 @@ extern int d2_ExtraSymbolsResourceId;
 /* Selects one GUI pool record */
 /* ADDRESS: GOLDTL 0x00474cf0 */
 /* ADDRESS: GOLDDE 0x004679f0 */
-void __cdecl d2_SelectControl(int slot)
+void d2_SelectControl(int slot)
 {
 	Item0474cf0* it;
 	Slot0474cf0* slots;

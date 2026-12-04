@@ -1,13 +1,13 @@
 
 
 extern char str_bmp_GetColor_data[];
-char __cdecl vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
-char __cdecl vfs_LoadBmpBuffer(const char* name, unsigned char* pixels, unsigned char* pal, int flags);
-unsigned char* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
+char vfs_LoadBmpBuffer(const char* name, unsigned char* pixels, unsigned char* pal, int flags);
+unsigned char* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 
 /* Averages the palette colour of an 8-bit image, weighted by pixel count. */
-char __cdecl vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
+char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 {
 	char r;
 	int n;

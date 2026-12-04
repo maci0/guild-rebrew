@@ -17,10 +17,10 @@ extern pos14_7f4c00 gm_GameTime;
 extern float gm_CityPopulationSlope;
 extern float flt_0_0;
 
-int __cdecl gm_GetElapsedMinutes(Blob14* a, Blob14* b);
+int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
 
 /* ADDRESS: GOLDDE 0x004e7dd0 */
-void __cdecl gm_StepCityPopulation(void)
+void gm_StepCityPopulation(void)
 {
 	int r;
 	double lim;

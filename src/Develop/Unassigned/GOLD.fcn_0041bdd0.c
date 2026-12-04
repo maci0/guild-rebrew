@@ -6,7 +6,7 @@
 
 
 /* ADDRESS: GOLD 0x0041bdd0 */
-unsigned char __cdecl dd_RestoreAllSurfacesIfActive(void)
+unsigned char dd_RestoreAllSurfacesIfActive(void)
 {
 	void* o;
 
@@ -19,7 +19,7 @@ unsigned char __cdecl dd_RestoreAllSurfacesIfActive(void)
 
 /* Inferred name; the native diagnostic identifies Dd_vesa.c. */
 /* ADDRESS: GOLD 0x0041be00 */
-void __cdecl dd_ReleaseDisplayResources(void)
+void dd_ReleaseDisplayResources(void)
 {
     int mode;
     void* object;
@@ -112,7 +112,7 @@ extern DD_DRIVER dd_Drivers[];
 
 /* Inferred callback name; native RET 0x14 and enumeration caller establish ABI. */
 /* ADDRESS: GOLD 0x0041bf80 */
-int __stdcall dd_EnumDriversCallback(GUID* guid, char* description, char* name,
+int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name,
     void* context, void* monitor)
 {
     DD_DRIVER* driver;
@@ -134,7 +134,7 @@ int __stdcall dd_EnumDriversCallback(GUID* guid, char* description, char* name,
 
 /* Inferred name; native capability masks and record offsets define the contract. */
 /* ADDRESS: GOLD 0x0041c080 */
-void __cdecl dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
+void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 {
     unsigned char saved;
     unsigned int flags;

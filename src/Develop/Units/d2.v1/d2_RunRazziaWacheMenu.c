@@ -14,14 +14,14 @@ extern char s_6aa544[];
 extern char s_6ab3b0[];
 extern char s_6a956c[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowLagerOptions(int, int);
-void __cdecl d2_RunEquipmentDialog(int);
-void __cdecl d2_OpenTransportPanel(int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowLagerOptions(int, int);
+void d2_RunEquipmentDialog(int);
+void d2_OpenTransportPanel(int);
 
 /* ADDRESS: GOLDDE 0x005948a0 */
-void __cdecl d2_RunRazziaWacheMenu(int building)
+void d2_RunRazziaWacheMenu(int building)
 {
 	int a;
 	int b;

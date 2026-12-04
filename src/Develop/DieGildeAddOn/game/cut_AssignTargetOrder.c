@@ -19,16 +19,16 @@ extern int g_14a9a04;
 extern int g_14a9a08;
 extern int g_14a9a0c;
 
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char* x);
-char* __cdecl gm_FindEntityActiveItem(char* a1);
-char* __cdecl gm_FindOrCreateEntitySlot(char* rec, char* e);
-char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
-void __cdecl d2_ShowStatusBanner(char* a);
-int __cdecl cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
+WEAPON_SPEC* gm_GetEquippedCombatGear(char* x);
+char* gm_FindEntityActiveItem(char* a1);
+char* gm_FindOrCreateEntitySlot(char* rec, char* e);
+char d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
+void d2_ShowStatusBanner(char* a);
+int cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
 
 /* ADDRESS: GOLDTL 0x004d1020 */
 /* ADDRESS: GOLDDE 0x004be310 */
-int __cdecl cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
+int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 {
 	Msg2c m;
 	int kind;

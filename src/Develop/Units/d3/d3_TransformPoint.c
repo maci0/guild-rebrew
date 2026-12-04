@@ -16,7 +16,7 @@ struct Node {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458a10 */
-void __cdecl d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
+void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 {
     float x;
     float y;
@@ -48,7 +48,7 @@ void __cdecl d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float*
 #else
 /* ADDRESS: GOLDTL 0x00455350 */
 /* ADDRESS: GOLDDE 0x0044ac00 */
-void __cdecl d3_TransformPoint(char* object, float* in, float* out)
+void d3_TransformPoint(char* object, float* in, float* out)
 {
 	Node* n;
 	float x;

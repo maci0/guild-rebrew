@@ -26,16 +26,16 @@ typedef struct {
 
 extern float flt_0_0025;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_GetBuildingTechEffect(char* e, int a, int b);
-char* __cdecl gm_FindBuildingOwner(char* e);
-float __cdecl gm_RandomFloat01(void);
-unsigned short __cdecl gm_RandomMod(unsigned short n);
-int __cdecl gm_GetEntityRelation(int a, int b);
-void __cdecl cm_SendCopyEntityData(Msg5* m);
-void __cdecl gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
-void __cdecl he_FreeAction(char* e);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindNextFilteredEntity(void);
+int gm_GetBuildingTechEffect(char* e, int a, int b);
+char* gm_FindBuildingOwner(char* e);
+float gm_RandomFloat01(void);
+unsigned short gm_RandomMod(unsigned short n);
+int gm_GetEntityRelation(int a, int b);
+void cm_SendCopyEntityData(Msg5* m);
+void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
+void he_FreeAction(char* e);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5611f0: addresses read from its body (D18) */
 #define ADDR_7F4CA0 0x79cd40
@@ -46,7 +46,7 @@ void __cdecl he_FreeAction(char* e);
 #endif
 /* ADDRESS: GOLDTL 0x0057b390 */
 /* ADDRESS: GOLDDE 0x005611f0 */
-void __cdecl he_RunAction0x93(char* e)
+void he_RunAction0x93(char* e)
 {
 	int count;
 	float lim;

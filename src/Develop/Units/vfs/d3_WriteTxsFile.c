@@ -8,14 +8,14 @@ typedef struct
 
 extern struct VFS_DIR* vfs_RootDir;
 
-char* __cdecl d3_AppendVfsAssetPath(char* s, char* sub);
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-void __cdecl vfs_WriteInt(void* s, int v);
-void __cdecl vfs_WriteCString(void* s, TXS_TILE_NAME* t);
+char* d3_AppendVfsAssetPath(char* s, char* sub);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void vfs_WriteInt(void* s, int v);
+void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDTL 0x0044b200 */
-void __cdecl d3_WriteTxsFile(char* o)
+void d3_WriteTxsFile(char* o)
 {
 	char* p;
 	char* dot;

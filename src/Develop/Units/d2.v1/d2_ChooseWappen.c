@@ -32,30 +32,30 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern char str_misc_choosewappen[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateRadioGroup(int n, ...);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_CreateRadioGroup(int n, ...);
 #ifdef REBREW_GOLD
-int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
+int d2_AddElementToWindow(short x, short y, int a3, int win);
 #else
-int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
-void __cdecl d2_SetElementEnabled(int i, int flag);
-int __cdecl d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int i, int flag);
+int d2_GetWindowListItem(int, int, int);
 
-int __cdecl cm_AppendCommandSyncField(int type, int count, int off, char* data);
-int __cdecl cm_SendSetAttribute(void);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl cm_RequestSysMessage(int, void*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int cm_AppendCommandSyncField(int type, int count, int off, char* data);
+int cm_SendSetAttribute(void);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+int cm_RequestSysMessage(int, void*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a9f50 */
-void __cdecl d2_ChooseWappen(void)
+void d2_ChooseWappen(void)
 {
 	int back;
 	int grp;

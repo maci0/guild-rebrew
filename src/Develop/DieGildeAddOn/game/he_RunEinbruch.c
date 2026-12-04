@@ -20,41 +20,41 @@ typedef struct {
 	void* found;    /* +0x0c */
 } SEARCH;
 
-int __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_SendSellObjekt(int, int, int, int, int);
-char* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-BUILDING_RECORD* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-int __cdecl gm_IsEntityAtBuilding(char*, char*);
-int __cdecl he_DetectNearbyPatrolAction(int*);
-int __cdecl gm_TryRecordCrime(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetScaledEntitySkill(char*, int);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl gm_EvalEntityInventoryValue(char*, int*);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_RandomMod(int);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl _ftol(void);
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl he_FreeAction(char*);
-int __cdecl he_HasNoActiveAction0x62(char*);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl gm_GetMsgField(char*, char*);
+int io_FormatTextBuffer(void*, int, ...);
+void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, char*);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void ch_StartMovement(int, int, int, int, int, char*);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_SendSellObjekt(int, int, int, int, int);
+char* cm_GetCommandResult(int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+void cm_BeginPacketFieldDelta(char*, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+BUILDING_RECORD* gm_SetupEntityQuery(char*);
+void he_AssignActionSlot(char*, int, int, int);
+int gm_IsEntityAtBuilding(char*, char*);
+int he_DetectNearbyPatrolAction(int*);
+int gm_TryRecordCrime(int, int, int, int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+void gm_AddTime(void*, int, int, int);
+int gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_GetScaledEntitySkill(char*, int);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
+int gm_EvalEntityInventoryValue(char*, int*);
+int gm_GetBuildingTechEffect(char*, int, int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_RandomMod(int);
+double gm_RandomFloat01(void);
+int _ftol(void);
+int sprintf(char*, const char*, ...);
+void he_FreeAction(char*);
+int he_HasNoActiveAction0x62(char*);
+float gm_GetSeasonPrice(int id, unsigned char a);
+int gm_GetMsgField(char*, char*);
+int gm_GetMsgField(char*, char*);
 
 #if defined(REBREW_GOLDDE)
 #define EINBRUCH_AMOUNT_FORMAT (0x6364dc)
@@ -84,7 +84,7 @@ int __cdecl gm_GetMsgField(char*, char*);
 /* Advances the active message of the player object through its states. */
 /* ADDRESS: GOLDTL 0x00569ff0 */
 /* ADDRESS: GOLDDE 0x00550030 */
-void __cdecl he_RunEinbruch(char* e)
+void he_RunEinbruch(char* e)
 {
 	int flag;
 	char* px;

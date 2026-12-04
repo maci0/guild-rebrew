@@ -21,37 +21,37 @@ extern char ch_PickupAnimName[];
 extern char str_Explosion[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-int __cdecl cm_GetCommandResult(int);
-ENTITY_TABLE_ENTRY*__cdecl gm_GetEntityTableEntry(void *);
-void __cdecl he_AssignActionSlot(int, int, int, void *);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-BUILDING_RECORD*__cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl ch_StartMovement(int, int, int, int, int, char *);
-ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_AddTime(void *, int, int, int);
-int __cdecl he_DetectNearbyPatrolAction(void *);
-int __cdecl gm_TryRecordCrime(int, int, int, int, int);
-int __cdecl gm_CompareGameTime(void *, int *);
-float __cdecl gm_CalcSkillDuelScore(void *, void *, int);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_HasActiveSpecialObject(void *, int);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, char *);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl he_PostEntityMessage(int, int, char *, int, int, char *);
-HE_ACTION_RECORD*__cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl he_FreeAction(void *);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl sb_PrepareVoice(int, char *);
-void __cdecl d3snd_PlayObjectSound(int, int, int, int);
-void *__cdecl d3_FindSceneObject(void *, int, int, char *);
-void __cdecl d3_TransformPoint(char *, char *, float *);
-void __cdecl cm_SendCopyEntityData(void *);
-void __cdecl d3_CreateSmokeEmitter(int, float *, int, float, float, float, float, float, float, float *, int, int, int);
-void __cdecl d3_SpawnRockDebrisEffect(int, float *, int, float, float, float, float, float, float, float, float, int);
-void __cdecl d3_CreateExplosionEmitter(int, float *, int, float, float, float, float, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+int cm_GetCommandResult(int);
+ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(void *);
+void he_AssignActionSlot(int, int, int, void *);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+BUILDING_RECORD*gm_StartFilteredEntitySearch(int, int, int);
+int ch_StartMovement(int, int, int, int, int, char *);
+ENTITY_SLOT*gm_LookupEntityRecordById(int);
+void gm_AddTime(void *, int, int, int);
+int he_DetectNearbyPatrolAction(void *);
+int gm_TryRecordCrime(int, int, int, int, int);
+int gm_CompareGameTime(void *, int *);
+float gm_CalcSkillDuelScore(void *, void *, int);
+float gm_RandomFloat01(void);
+int gm_HasActiveSpecialObject(void *, int);
+void io_FormatTextBuffer(char *, int, ...);
+void he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, char *);
+void cm_RequestCopyEntityData(int, int, int, int);
+void gm_ModifyHealth(int, int);
+void he_PostEntityMessage(int, int, char *, int, int, char *);
+HE_ACTION_RECORD*he_StartHandlungSearch(int, int, int);
+void he_FreeAction(void *);
+void d3_SelectSceneContext(int, int);
+int sb_PrepareVoice(int, char *);
+void d3snd_PlayObjectSound(int, int, int, int);
+void *d3_FindSceneObject(void *, int, int, char *);
+void d3_TransformPoint(char *, char *, float *);
+void cm_SendCopyEntityData(void *);
+void d3_CreateSmokeEmitter(int, float *, int, float, float, float, float, float, float, float *, int, int, int);
+void d3_SpawnRockDebrisEffect(int, float *, int, float, float, float, float, float, float, float, float, int);
+void d3_CreateExplosionEmitter(int, float *, int, float, float, float, float, int);
+unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #pragma pack(push, 1)
 typedef struct {
@@ -73,7 +73,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x00561380 */
 /* ADDRESS: GOLDDE 0x00547550 */
-void __cdecl he_RunSabotage(void *action)
+void he_RunSabotage(void *action)
 {
 	unsigned char *p;
 	char text[0x400];

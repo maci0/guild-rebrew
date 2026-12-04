@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x0045c250 */
-int __cdecl d3_LerpRangeInt(float a, float b, float c, float d)
+int d3_LerpRangeInt(float a, float b, float c, float d)
 {
 	float t;
 
@@ -13,10 +13,10 @@ int __cdecl d3_LerpRangeInt(float a, float b, float c, float d)
 
 #if defined(REBREW_GOLD)
 
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
-void* __cdecl m_alloc(int, char*);
+unsigned int d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+void* m_alloc(int, char*);
 
-unsigned char __cdecl d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char b, int* entry)
+unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char b, int* entry)
 {
 	unsigned int idx;
 	unsigned int used;
@@ -51,7 +51,7 @@ unsigned char __cdecl d3_AddPaletteColor(unsigned char r, unsigned char g, unsig
 	return idx;
 }
 
-unsigned int __cdecl d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
+unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
 {
 	unsigned int i;
 	unsigned int c;

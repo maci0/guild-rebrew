@@ -6,15 +6,15 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_AddObjekt(void);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_AllocObjekt(int, int, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-unsigned short __cdecl gm_RandomMod(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_AddObjekt(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_AllocObjekt(int, int, int);
+int cm_SendSellObjekt(int, int, int, int, char, int);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x004fd220 */
-void __cdecl gm_InitChurchAndGuildStocks(void)
+void gm_InitChurchAndGuildStocks(void)
 {
 	int kinds[4];
 	int ids[8];

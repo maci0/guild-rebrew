@@ -1,6 +1,6 @@
 /* Inferred name: locks a DirectDraw surface and publishes its pixel layout. */
 /* ADDRESS: GOLD 0x0041ddb0 */
-void* __cdecl dd_LockPrimarySurface(void* surface)
+void* dd_LockPrimarySurface(void* surface)
 {
     unsigned int desc[31];
     unsigned int bits;

@@ -4,11 +4,11 @@ extern char ch_WalkPathCells[];
 extern char str_ch_t_waypoints[];
 #include <string.h>
 
-extern int __cdecl d3_RemoveObjectAnimation();
-extern int __cdecl d3_ReleaseAnim();
-extern int __cdecl d3_FindAnimByName();
-extern int __cdecl d3_RemoveObjectAnim();
-extern int __cdecl d3_GetContextIndex();
+extern int d3_RemoveObjectAnimation();
+extern int d3_ReleaseAnim();
+extern int d3_FindAnimByName();
+extern int d3_RemoveObjectAnim();
+extern int d3_GetContextIndex();
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
@@ -20,12 +20,12 @@ extern int __cdecl d3_GetContextIndex();
 #define VA_14D0C20 0x14d0c20
 #endif
 
-extern int __cdecl ch_FindCharacterByName();
-extern char __cdecl d3sm_3D2SuperMap();
-extern short __cdecl FindPath();
-extern int __cdecl ch_DownsamplePath();
-extern int __cdecl d3_GridPointToWorld();
-extern int __cdecl CompareVector3WithinTolerance();
+extern int ch_FindCharacterByName();
+extern char d3sm_3D2SuperMap();
+extern short FindPath();
+extern int ch_DownsamplePath();
+extern int d3_GridPointToWorld();
+extern int CompareVector3WithinTolerance();
 
 struct path_421350 {
 	int n;
@@ -49,14 +49,14 @@ typedef struct {
 /* ADDRESS: GOLD 0x00408690 */
 /* ADDRESS: GOLDTL 0x004094c0 */
 /* ADDRESS: GOLDDE 0x004083c0 */
-unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
+unsigned int ch_BuildWalkPath(int rec, int gridContext)
 {
 	char buf[0x60];
 	int v14;
 	int v15;
 	int obj;
 	int r;
-	void (__cdecl* fn)(int);
+	void (* fn)(int);
 
 	obj = *(int*) (rec + 0x14);
 	if (*(int*) (obj + 0x7c) != 0) {
@@ -132,7 +132,7 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 				m_FreeTracked((void*) *(int*) (rec + 0xf4));
 				*(int*) (rec + 0xf4) = 0;
 			}
-			fn = (void (__cdecl*) (int)) *(int*) (rec + 0x15c);
+			fn = (void (*) (int)) *(int*) (rec + 0x15c);
 			if (fn != 0)
 				fn(rec);
 			ch_RemoveQueueEntry((char*) rec);

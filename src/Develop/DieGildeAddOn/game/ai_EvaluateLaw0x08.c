@@ -2,10 +2,10 @@
 extern unsigned char* lpGebaeudeINST;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_GetLawEntry(int idx, void* dst);
+int gm_GetLawEntry(int idx, void* dst);
 
 /* ADDRESS: GOLDDE 0x00480ff0 */
-int __cdecl ai_EvaluateLaw0x08(char* e, int unused, int* out)
+int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 {
 	int info[9];
 	float m;

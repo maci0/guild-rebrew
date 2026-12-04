@@ -7,13 +7,13 @@
 #define EVIDENCE_KIND_FIELD 0x9a381c
 #define EVIDENCE_ENTITY_FIELD 0x9a3816
 #endif
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_GetLawEntry(int idx, void* dst);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x004f7120 */
 /* ADDRESS: GOLDDE 0x004e2f00 */
-int __cdecl gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode)
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode)
 {
 	int rec[9];
 	int idx;

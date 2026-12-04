@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-int __cdecl ch_CancelActionQueueWithMotion(char* e)
+int ch_CancelActionQueueWithMotion(char* e)
 {
 	CH_ACTION* t;
 

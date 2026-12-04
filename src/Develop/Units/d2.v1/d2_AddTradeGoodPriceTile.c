@@ -3,12 +3,12 @@
 extern char* d2_Controls;
 #endif
 
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-float __cdecl gm_GetSeasonPrice(int, int);
-void __cdecl d2_FormatCurrencyString(int, int, char*);
+int d2_AddElementToWindow(int, int, int, int);
+float gm_GetSeasonPrice(int, int);
+void d2_FormatCurrencyString(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-int __cdecl d2_AddTradeGoodPriceTile(int x, int y, int layer, int a4, int a5)
+int d2_AddTradeGoodPriceTile(int x, int y, int layer, int a4, int a5)
 {
 	char text[0x40];
 	int r;

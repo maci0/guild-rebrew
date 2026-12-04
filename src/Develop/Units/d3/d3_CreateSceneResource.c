@@ -16,7 +16,7 @@ typedef union ResourceStyle {
 } ResourceStyle;
 
 /* ADDRESS: GOLD 0x00448200 */
-SCENE_RESOURCE* __cdecl d3_CreateSceneResource(const char* name, unsigned char flag)
+SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag)
 {
     ResourceStyle style;
     SCENE_RESOURCE* resource;
@@ -46,7 +46,7 @@ typedef struct D3_TEXTURE_QUAD_VERTEX {
 
 /* Inferred: draw a rotated texture quad and restore the caller's viewport. */
 /* ADDRESS: GOLD 0x00448270 */
-char __cdecl d3_DrawRotatedTextureQuad(SCENE_RESOURCE* texture, int centerX, int centerY,
+char d3_DrawRotatedTextureQuad(SCENE_RESOURCE* texture, int centerX, int centerY,
     float angle, float width, float height, float alpha)
 {
     D3_TEXTURE_QUAD_VERTEX vertices[4];

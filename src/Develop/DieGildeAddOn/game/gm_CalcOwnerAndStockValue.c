@@ -8,15 +8,15 @@ typedef struct {
 	char pad[0x21c - 3];
 } OWNER_HEADER_STUB;
 
-int __cdecl gm_AccumulateTyped2(void*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
+int gm_AccumulateTyped2(void*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+float gm_GetSeasonPrice(int id, unsigned char a);
 
 /* ADDRESS: GOLD 0x00509cb0 */
 /* ADDRESS: GOLDTL 0x0050d0c0 */
 /* ADDRESS: GOLDDE 0x004f7e50 */
-int __cdecl gm_CalcOwnerAndStockValue(char* bld, int flag)
+int gm_CalcOwnerAndStockValue(char* bld, int flag)
 {
 	char* unused;
 	OBJECT_INSTANCE* slot;

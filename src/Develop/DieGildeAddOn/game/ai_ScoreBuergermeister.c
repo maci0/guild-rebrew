@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern double dbl_0_4_f32;
 
-float __cdecl gm_GetCityStatsSummary(char* p);
-int __cdecl ai_ComputeBaseActionScore(float* a0, float* a1, int a2, char* a3, int a4,
+float gm_GetCityStatsSummary(char* p);
+int ai_ComputeBaseActionScore(float* a0, float* a1, int a2, char* a3, int a4,
     int a5, int a6);
-int __cdecl ai_CalculateMatchingMethodEffects(float* a0, float* a1, int a2, char* a3, int a4,
+int ai_CalculateMatchingMethodEffects(float* a0, float* a1, int a2, char* a3, int a4,
     int a5, int a6);
 
 /* ADDRESS: GOLDTL 0x0049d220 */
 /* ADDRESS: GOLDDE 0x0048bc60 */
-int __cdecl ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* candidateRecord, int a4,
+int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* candidateRecord, int a4,
     int a5, int a6)
 {
     float buf[10];

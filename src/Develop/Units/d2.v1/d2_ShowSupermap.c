@@ -22,14 +22,14 @@ typedef struct {
 extern int ch_UpdateCharactersEnabled;
 extern char str_misc_ShowSupermap[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_SetForm(int, int);
+void d2_DestroyForm(int);
+void d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
 
-void __cdecl d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
+void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 {
 	int frame;
 	int h;

@@ -11,22 +11,22 @@ extern int g_14abee0[];
 extern int d2_DialogCloseRequested;
 extern int d2_ViewportWidth;
 extern int d2_ScreenHeight;
-int __cdecl d3_SelectSceneContext();
-int __cdecl d2_CreateRadioGroup();
-int __cdecl d2_AddToRadioGroup();
-int __cdecl d2_ClearRadioGroup();
-int __cdecl d2_SelectRadioGroup();
-int __cdecl d2_UpdateRadioGroup();
-int __cdecl d2_LoadForm();
-int __cdecl d2_SetFormVisibility();
-int __cdecl d2_CenterDialogWindows();
-int __cdecl d2_DestroyForm();
-int __cdecl d2_GetWindowListItem();
-int __cdecl d2_SetForm();
-int __cdecl d2_StartScreenFade();
-int __cdecl d2_ReleaseOverlaySprite();
-int __cdecl cut_PlayEventScript();
-int __cdecl cut_WaitForScript();
+int d3_SelectSceneContext();
+int d2_CreateRadioGroup();
+int d2_AddToRadioGroup();
+int d2_ClearRadioGroup();
+int d2_SelectRadioGroup();
+int d2_UpdateRadioGroup();
+int d2_LoadForm();
+int d2_SetFormVisibility();
+int d2_CenterDialogWindows();
+int d2_DestroyForm();
+int d2_GetWindowListItem();
+int d2_SetForm();
+int d2_StartScreenFade();
+int d2_ReleaseOverlaySprite();
+int cut_PlayEventScript();
+int cut_WaitForScript();
 typedef struct {
 	short w[3];
 } Name6_53e020;
@@ -34,20 +34,20 @@ typedef struct {
 	char b[5];
 } Name5_53e020;
 
-int __cdecl gm_FindHeadIconIndex();
-Name6_53e020 __cdecl gm_GetStatRecord(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_OpenMessageBox();
-int __cdecl main_RunFrameLoop();
-int __cdecl d2_RunParentProfessionSelection();
-int __cdecl d2_ShowChooseProfessionDialog();
-int __cdecl d2_RunChoosePlayerDialog();
-int __cdecl d2_RunChooseCharacterIntroDialog();
+int gm_FindHeadIconIndex();
+Name6_53e020 gm_GetStatRecord(int);
+int io_AppendText(char*, ...);
+int d2_OpenMessageBox();
+int main_RunFrameLoop();
+int d2_RunParentProfessionSelection();
+int d2_ShowChooseProfessionDialog();
+int d2_RunChoosePlayerDialog();
+int d2_RunChooseCharacterIntroDialog();
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x0053e020 */
-int __cdecl d2_RunChooseHistoryMenu(void)
+int d2_RunChooseHistoryMenu(void)
 {
 	int v12;
 	int v13;

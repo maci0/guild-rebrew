@@ -5,7 +5,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLDDE 0x00501c10 */
-int __cdecl io_ParseCsvIntList(char* s, int* out, int max)
+int io_ParseCsvIntList(char* s, int* out, int max)
 {
 	char buf[256];
 	int done;

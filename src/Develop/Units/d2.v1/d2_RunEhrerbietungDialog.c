@@ -14,29 +14,29 @@ extern char gm_EntitySlotTable[];
 extern int gm_TargetPersonTypeMask; extern int g_66601c;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void __cdecl d2_ShowGreenMessageBox(int, int, int);
-int __cdecl d2_OpenTargetPicker(char*, int, int, void*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl d2_GetControlValue(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(void*, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void d2_ShowGreenMessageBox(int, int, int);
+int d2_OpenTargetPicker(char*, int, int, void*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int d2_GetControlValue(int);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(void*, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void gm_ModifyHealth(int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, int, int, char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e6360 */
 /* ADDRESS: GOLDDE 0x005c7620 */
-void __cdecl d2_RunEhrerbietungDialog(char* entity)
+void d2_RunEhrerbietungDialog(char* entity)
 {
     int ids[2];
     int query[20];

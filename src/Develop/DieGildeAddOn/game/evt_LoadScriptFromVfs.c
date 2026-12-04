@@ -33,12 +33,12 @@ extern int evt_NormalizeDebugOffsets[0x800];
 extern int evt_NextScriptId;
 extern char evt_ScriptPath[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
-char *__cdecl m_alloc(int, char *);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-void __cdecl m_FreeTracked(void *);
+char *m_alloc(int, char *);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+void m_FreeTracked(void *);
 
 #if defined(REBREW_GOLD)
 /* Native Gold script table, scratch debug lines and script ID counter. */
@@ -49,7 +49,7 @@ void __cdecl m_FreeTracked(void *);
 #endif
 
 /* Inferred name: loads and normalizes a VFS script resource. */
-Script *__cdecl evt_LoadScriptFromVfs(char *name)
+Script *evt_LoadScriptFromVfs(char *name)
 {
 	void *f;
 	char *out;

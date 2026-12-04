@@ -24,14 +24,14 @@ typedef struct
 extern float d3_ZeroVec4[4];
 extern char str_dummy_s[9];
 
-char* __cdecl _strupr(char*);
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-Obj* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
-void __cdecl d3_ApplyObjectAnimation(Obj*, char*, int);
+char* _strupr(char*);
+int sprintf(char*, const char*, ...);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_TransformPoint(char* src, char* pos, float* out);
+Obj* d3_CreateSceneModelObject(int, float*, float*, char*);
+void d3_ApplyObjectAnimation(Obj*, char*, int);
 #if defined(REBREW_GOLD)
-char __cdecl d3_UpdateObjectLighting(char*);
+char d3_UpdateObjectLighting(char*);
 #define MARKER_FORMAT str_dummy_s
 #define MARKER_MODEL ((char*)0x6251c4)
 #define MARKER_ANIMATION ((char*)0x6251a4)
@@ -42,7 +42,7 @@ char __cdecl d3_UpdateObjectLighting(char*);
 #endif
 
 /* ADDRESS: GOLD 0x0059a3a0 */
-char* __cdecl d3_SpawnCityMarkerObject(char* name)
+char* d3_SpawnCityMarkerObject(char* name)
 {
 	float pos[4];
 	char low[0x100];

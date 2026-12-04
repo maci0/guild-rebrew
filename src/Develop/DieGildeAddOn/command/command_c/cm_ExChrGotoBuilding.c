@@ -20,24 +20,24 @@ typedef struct {
 	short e;
 } TLBLK18;
 
-char* __cdecl ch_FindCharacterByName(char*);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
-int __cdecl gm_CheckEntityType(char*);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl init_EnsureObjektSceneContext(char*);
-int __cdecl init_AllocateGebaeudeSceneSlot(char*);
-int __cdecl ch_QueueStandUpAnimation(char*, char*);
-char* __cdecl ch_UseGate(char*, char*, char*, int, int, int);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-char* __cdecl d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-char* __cdecl ch_CreateAction(char*, int, ...);
-char* __cdecl he_PickRandomTransporterDummy(char*);
-char* __cdecl strupr(char*);
-void __cdecl ReportClientMessage(char*);
+char* ch_FindCharacterByName(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, ...);
+int gm_CheckEntityType(char*);
+int d3_GetContextIndex(int);
+void d3_SelectSceneContext(int, int);
+char* gm_QueryEntities(int, int, ...);
+int init_EnsureObjektSceneContext(char*);
+int init_AllocateGebaeudeSceneSlot(char*);
+int ch_QueueStandUpAnimation(char*, char*);
+char* ch_UseGate(char*, char*, char*, int, int, int);
+char* d3_FindSceneObject(int, int, int, char*);
+char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
+void d3_TransformPoint(char*, char*, float*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+char* ch_CreateAction(char*, int, ...);
+char* he_PickRandomTransporterDummy(char*);
+char* strupr(char*);
+void ReportClientMessage(char*);
 
 extern char str_sitzend_aufstehen[];
 extern char str_dummy_EINGANG[];
@@ -62,7 +62,7 @@ extern char* tp_ch_PathGrid[];
 
 /* ADDRESS: GOLDTL 0x004ca970 */
 /* ADDRESS: GOLDDE 0x004b8150 */
-int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
+int cm_ExChrGotoBuilding(char* e, char* out)
 {
 	BUILDING_RECORD* C;
 	int row;

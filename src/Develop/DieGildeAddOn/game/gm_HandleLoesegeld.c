@@ -5,28 +5,28 @@ extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern int cm_PacketDeltaBase;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CompareGameTime(void*, void*);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, int, char*, int, int);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int __cdecl ch_StartMovement(int, int, int, int, int, char*);
-int __cdecl cm_SendBlockCharacter(int, int, int);
-int __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl cm_SendSetHE(int, void*);
-void __cdecl he_FreeAction(char*);
-int __cdecl he_fn_Handlung(void);
-int __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_CompareGameTime(void*, void*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int gm_StartFilteredEntitySearch(int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, int, char*, int, int);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_AppendPacketFieldValue(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+int cm_RequestTransferCurrencyNoKill(int, int, char, int);
+int ch_StartMovement(int, int, int, int, int, char*);
+int cm_SendBlockCharacter(int, int, int);
+int gm_GetEntityTableEntry(char*);
+int cm_SendSetHE(int, void*);
+void he_FreeAction(char*);
+int he_fn_Handlung(void);
+int he_StartHandlungSearch(int, int, int);
+int gm_RandomMod(int);
 
 #ifdef REBREW_GOLD
 #define LOESEGELD_PAY_ACTION 0
@@ -36,7 +36,7 @@ int __cdecl gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x00569a90 */
 /* ADDRESS: GOLDDE 0x0054fad0 */
-void __cdecl gm_HandleLoesegeld(char* action)
+void gm_HandleLoesegeld(char* action)
 {
 	ENTITY_SLOT* v3;
 	ENTITY_SLOT* v4;

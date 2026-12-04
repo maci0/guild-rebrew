@@ -34,36 +34,36 @@ typedef struct D2_HANDEL_SUCHEN_REQ {
 	unsigned char pad64[0x94];
 } D2_HANDEL_SUCHEN_REQ;
 
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl d2_CheckOwnerBlocked(int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_ResetBuildingUiSlots(void);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SyncWareProduktionSlotGrid(int, int);
-void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandResult(int);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_DestroyForm(int);
+int gm_QueryEntities(int, int, ...);
+int d2_CheckOwnerBlocked(int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_DrawPanelFrame(int, int, int);
+int io_AppendText(char*, ...);
+void d2_InitPlayerBar(int, int);
+void d2_ResetBuildingUiSlots(void);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetControlText(int, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SyncWareProduktionSlotGrid(int, int);
+void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
+int main_RunFrameLoop(int, int);
+void io_FormatTextBuffer(void*, int, ...);
+int cm_SendCopyEntityData(void*);
+int cm_GetCommandResult(int);
+void d2_ShowModalMessageBox(int, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_DrawWindowFrame(int, int, int);
-void __cdecl d2_OpenPlayerBar(int, int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_DrawWindowFrame(int, int, int);
+void d2_OpenPlayerBar(int, int);
+void d2_SetElementEnabledVisibility(int, int);
+void d2_FreeWindowSlot(int);
 #define ADDR_6A9750 0x62a634
 #define ADDR_679060 0x5f8318
 #define ADDR_14AB324 0x14401c4
@@ -102,7 +102,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDTL 0x0059ecc0 */
 /* ADDRESS: GOLDDE 0x00583b40 */
-void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
+void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 {
 	int i;
 	int h;

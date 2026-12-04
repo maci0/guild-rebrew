@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-void __cdecl he_FreeAction(char*);
+void he_FreeAction(char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -7,14 +7,14 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+int cm_SendSetHE(int, char*);
 typedef struct Bld57aa Bld57aa;
-void __cdecl he_ApplyBuildingAura(Bld57aa*, int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void he_ApplyBuildingAura(Bld57aa*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00560bb0 */
-void __cdecl he_RunAction0x90(char* o)
+void he_RunAction0x90(char* o)
 {
 	pos14_7f4c00* p;
 	char* e;

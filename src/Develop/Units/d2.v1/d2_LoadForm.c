@@ -22,24 +22,24 @@ extern char s_67d474[];
 extern char s_67d798[];
 extern char* txt_TextEntries[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, void* root);
-unsigned int __cdecl vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);
-int __cdecl vfs_fseek(void* f, int off, int whence);
-void __cdecl CloseVfsStream(void* f);
-int __cdecl d2_CreateGuiWindow(short, short, short, short, unsigned int);
-int __cdecl d2_CreateWindow(int a, int b, int c, int d, int e);
-int __cdecl d2_CreateChildWindow(short, short, short, short, unsigned int, int);
-void __cdecl d2_SetBackgroundTexture(const char* name, int win);
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
-int __cdecl txt_FindEntryIndex(const char*);
-int __cdecl d2_ShowTxt(short, short, char*, int);
-int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
-int __cdecl d2_AttachWindowInputIcon(int, int, int, int, unsigned char, int);
-int __cdecl d2_AddWindowSlider(int, int, unsigned char, int, int, int, unsigned char, int);
-int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
-void __cdecl d2_MoveElement(short, short, int);
-void __cdecl d2_PositionControl(int x, int y, int slot);
+void* vfs_Tfopen(const char* name, const char* mode, void* root);
+unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);
+int vfs_fseek(void* f, int off, int whence);
+void CloseVfsStream(void* f);
+int d2_CreateGuiWindow(short, short, short, short, unsigned int);
+int d2_CreateWindow(int a, int b, int c, int d, int e);
+int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
+void d2_SetBackgroundTexture(const char* name, int win);
+int d2_FindResourceByName(const char* name);
+int d2_AddElementToWindow(short, short, int, int);
+int txt_FindEntryIndex(const char*);
+int d2_ShowTxt(short, short, char*, int);
+int d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
+int d2_AttachWindowInputIcon(int, int, int, int, unsigned char, int);
+int d2_AddWindowSlider(int, int, unsigned char, int, int, int, unsigned char, int);
+int d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
+void d2_MoveElement(short, short, int);
+void d2_PositionControl(int x, int y, int slot);
 
 #define I32(p) (*(int*)(p))
 #define S16(p) (*(short*)(p))
@@ -48,7 +48,7 @@ void __cdecl d2_PositionControl(int x, int y, int slot);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004741e0 */
-int __cdecl d2_LoadForm(short x, short y, char* name)
+int d2_LoadForm(short x, short y, char* name)
 {
     char message[256];
     char path[256] = "";
@@ -290,7 +290,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
 #endif
 /* ADDRESS: GOLDTL 0x00470820 */
 /* ADDRESS: GOLDDE 0x00463d60 */
-int __cdecl d2_LoadForm(int posX, int posY, char* formName)
+int d2_LoadForm(int posX, int posY, char* formName)
 {
 	char v22[256];
 	char formPath[256];

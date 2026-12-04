@@ -46,24 +46,24 @@ extern float flt_0_5;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 
-extern void* __cdecl gm_LookupEntityRecordById(int id);
-extern int __cdecl gm_RandomMod(unsigned short range);
-extern double __cdecl gm_RandomFloat01(void);
-extern void __cdecl gm_ResolveEntityById(void** out, int a, int b, int item);
-extern int __cdecl gm_IsEntityAtBuilding(void* entity, void* record);
-extern int __cdecl cm_RequestChangeBits(unsigned int handle, int a, int b, int c, int d);
-extern void __cdecl cm_RequestCancelEntityEvent(unsigned int handle);
-extern void __cdecl cm_SendCancelCharacterActions(unsigned int handle);
-extern void __cdecl ch_StartMovement(int house, int item, int a, int b, int c, char* name);
-extern void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-extern void* __cdecl gm_FindNextFilteredEntity(void);
-extern int __cdecl he_PickNearestWirtshaus(char* entity, int count, void** list, int* out, int* flag);
-extern void __cdecl gm_SearchTable67(int value);
-extern void __cdecl ch_PlayRandomGesture(char* entity);
+extern void* gm_LookupEntityRecordById(int id);
+extern int gm_RandomMod(unsigned short range);
+extern double gm_RandomFloat01(void);
+extern void gm_ResolveEntityById(void** out, int a, int b, int item);
+extern int gm_IsEntityAtBuilding(void* entity, void* record);
+extern int cm_RequestChangeBits(unsigned int handle, int a, int b, int c, int d);
+extern void cm_RequestCancelEntityEvent(unsigned int handle);
+extern void cm_SendCancelCharacterActions(unsigned int handle);
+extern void ch_StartMovement(int house, int item, int a, int b, int c, char* name);
+extern void* gm_StartFilteredEntitySearch(int a, int b, int c);
+extern void* gm_FindNextFilteredEntity(void);
+extern int he_PickNearestWirtshaus(char* entity, int count, void** list, int* out, int* flag);
+extern void gm_SearchTable67(int value);
+extern void ch_PlayRandomGesture(char* entity);
 
 /* ADDRESS: GOLDTL 0x00559aa0 */
 /* ADDRESS: GOLDDE 0x0053fe00 */
-void __cdecl gm_SimulatePoliticians(struct job* job)
+void gm_SimulatePoliticians(struct job* job)
 {
 	ENTITY_SLOT* entity;
 	char* record;

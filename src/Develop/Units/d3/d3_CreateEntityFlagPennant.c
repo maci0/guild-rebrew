@@ -9,10 +9,10 @@ struct s_7f4ca0 {
 };
 
 
-void __cdecl d3_VisitSceneObjects(int, char*, int, void*, char*);
+void d3_VisitSceneObjects(int, char*, int, void*, char*);
 
 /* ADDRESS: GOLDDE 0x00516360 */
-void __cdecl d3_CreateEntityFlagPennant(char* e)
+void d3_CreateEntityFlagPennant(char* e)
 {
 	char* o;
 	int saved;

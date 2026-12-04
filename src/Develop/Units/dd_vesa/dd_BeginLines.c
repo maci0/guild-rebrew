@@ -12,7 +12,7 @@ extern char dd_LineVertexData[];
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x00419250 */
-void __cdecl dd_BeginLines(void)
+void dd_BeginLines(void)
 {
 	if (dd_LineVertexCount != -1) {
 		ReportClientMessage("Missing dd_EndLines!");

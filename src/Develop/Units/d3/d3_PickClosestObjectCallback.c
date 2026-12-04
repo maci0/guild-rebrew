@@ -5,11 +5,11 @@
 extern float d3_ProjectionDist;
 extern float d3_ProjectionScaleY;
 
-char __cdecl d3_GetObjectBoundingSphere(char*, char*, float*, float*);
+char d3_GetObjectBoundingSphere(char*, char*, float*, float*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00448540 */
-char __cdecl d3_PickClosestObjectCallback(char* e, char* ctx)
+char d3_PickClosestObjectCallback(char* e, char* ctx)
 {
 	float v[4];
 	float w;
@@ -47,7 +47,7 @@ char __cdecl d3_PickClosestObjectCallback(char* e, char* ctx)
 #else
 /* ADDRESS: GOLDTL 0x00443b00 */
 /* ADDRESS: GOLDDE 0x0043bf50 */
-char __cdecl d3_PickClosestObjectCallback(char* e, char* ctx)
+char d3_PickClosestObjectCallback(char* e, char* ctx)
 {
 	float v[4];
 	float w;

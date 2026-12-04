@@ -1,9 +1,9 @@
-extern int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-extern void __cdecl d2_EnterBuildingObjekt(void *p, int a, void *b);
+extern int gm_StartFilteredEntitySearch(int a, int b, int c);
+extern void d2_EnterBuildingObjekt(void *p, int a, void *b);
 extern char str_empty;
 
 /* ADDRESS: GOLDTL 0x0057f2e0 */
-void __cdecl d2_InitTutCh2GildeStep(int mode)
+void d2_InitTutCh2GildeStep(int mode)
 {
     int obj;
 

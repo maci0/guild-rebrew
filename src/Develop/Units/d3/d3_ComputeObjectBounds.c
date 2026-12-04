@@ -8,12 +8,12 @@
 
 #include "Develop/Units/d3/d3_camera.h"
 
-void __cdecl d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
-char* __cdecl d3_ComputeNodeBoundsBox(char* e, int h, char* p);
+void d3_UpdateObjectCameraTransform(char* e, char* cam, int f);
+char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
 
 /* ADDRESS: GOLDTL 0x004546e0 */
 /* ADDRESS: GOLDDE 0x00449f90 */
-char __cdecl d3_ComputeObjectBounds(char* e, float* lo, float* hi)
+char d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 {
 	float* q;
 	int i;

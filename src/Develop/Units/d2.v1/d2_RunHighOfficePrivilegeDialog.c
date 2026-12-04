@@ -22,13 +22,13 @@ extern int g_14aad18;
 extern int g_14aacf8;
 extern int g_14aacd0;
 
-int __cdecl amt_CheckHighOfficeEligibility(char*);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_CheckActionBlocker(char*, int);
-void __cdecl d2_OpenTargetPicker(Query*, int, int, void*);
+int amt_CheckHighOfficeEligibility(char*);
+void d2_ShowModalMessageBox(int, int);
+void d2_CheckActionBlocker(char*, int);
+void d2_OpenTargetPicker(Query*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x0058f730 */
-void __cdecl d2_RunHighOfficePrivilegeDialog(void)
+void d2_RunHighOfficePrivilegeDialog(void)
 {
 	Query q;
 	int r;

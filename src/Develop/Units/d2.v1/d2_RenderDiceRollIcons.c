@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+int d2_ClearWindowChildren(int, int);
+int io_AppendText(char*, ...);
+void d2_AddElementToWindow(int, int, int, int);
+unsigned short gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDTL 0x005a0ad0 */
 /* ADDRESS: GOLDDE 0x00585950 */
-void __cdecl d2_RenderDiceRollIcons(int a, unsigned char* p)
+void d2_RenderDiceRollIcons(int a, unsigned char* p)
 {
 	int y, x, i;
 

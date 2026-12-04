@@ -23,12 +23,12 @@ extern GuiEnt* d2_Controls; /* 0x00f8f080 */
 extern char* d2_Controls;
 #endif
 
-int __cdecl d2_CalcTextWidth(const char* text, int font);
-int __cdecl d2_MeasureTextWidth(const char* text, int font);
+int d2_CalcTextWidth(const char* text, int font);
+int d2_MeasureTextWidth(const char* text, int font);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00473b20 */
-void __cdecl d2_SetEditControlText(int slot, char* text)
+void d2_SetEditControlText(int slot, char* text)
 {
 	GuiEnt* s;
 	char* par;
@@ -51,7 +51,7 @@ void __cdecl d2_SetEditControlText(int slot, char* text)
 #else
 /* ADDRESS: GOLDTL 0x0046ff90 */
 /* ADDRESS: GOLDDE 0x004634f0 */
-void __cdecl d2_SetEditControlText(int slot, char* text)
+void d2_SetEditControlText(int slot, char* text)
 {
 	Slot* s;
 	char* par;

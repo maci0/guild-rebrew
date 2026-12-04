@@ -6,11 +6,11 @@ typedef struct BoxRec BoxRec;
 extern BoxRec* g_10058e4;
 extern char str_rd_GetBKSize_Unbekannter_Bauplatz_s[];
 
-int __cdecl strcmpi(char*, char*);
-int __cdecl sprintf(char*, char*, ...);
+int strcmpi(char*, char*);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004abac0 */
-char* __cdecl rd_GetBKSize(char* name)
+char* rd_GetBKSize(char* name)
 {
 	char buf[0x40];
 	int i;

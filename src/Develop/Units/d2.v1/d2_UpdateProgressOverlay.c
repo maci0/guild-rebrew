@@ -13,9 +13,9 @@ extern int d2_ScreenHeight;
 extern int d2_ViewportWidth;
 #endif
 
-void __cdecl d2_UpdateHudVisibility(int show);
-void __cdecl d2_MarkDialogFormControls(int v);
-int __cdecl d2_CreateValueGauge(int x, int y, int w, int a, int b, int c, int d);
+void d2_UpdateHudVisibility(int show);
+void d2_MarkDialogFormControls(int v);
+int d2_CreateValueGauge(int x, int y, int w, int a, int b, int c, int d);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_PROGRESS_SURF {
@@ -25,24 +25,24 @@ typedef struct D2_PROGRESS_SURF {
 } D2_PROGRESS_SURF;
 
 extern int d2_ScreenSurface;
-void __cdecl d2_DestroyGuiElement(int h);
-void __cdecl d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* src, int sx, int sy, void* dst);
-int __cdecl d2_ClearSurface(char* surface);
-int __cdecl d2_DrawResource(int x, int y, int idx, int surface);
-int __cdecl d2_LockSurface(char* s);
-void __cdecl d3_UnlockSurfaceHandle(void* s);
-void __cdecl d2_DrawValueGauge(int slotIndex, int surface);
-void __cdecl d2_UpdateMouseCursorOffset(void);
-void __cdecl dd_PresentDrawingBuffer(void);
+void d2_DestroyGuiElement(int h);
+void d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* src, int sx, int sy, void* dst);
+int d2_ClearSurface(char* surface);
+int d2_DrawResource(int x, int y, int idx, int surface);
+int d2_LockSurface(char* s);
+void d3_UnlockSurfaceHandle(void* s);
+void d2_DrawValueGauge(int slotIndex, int surface);
+void d2_UpdateMouseCursorOffset(void);
+void dd_PresentDrawingBuffer(void);
 #else
-void __cdecl d2_DestroyElement(int h);
-void __cdecl d2_StartScreenFade(int a, int b, int w, int h, char* s, int c, int d);
-void __cdecl d2_RenderAllElements(int v);
-void __cdecl d3_PresentFrame(void);
+void d2_DestroyElement(int h);
+void d2_StartScreenFade(int a, int b, int w, int h, char* s, int c, int d);
+void d2_RenderAllElements(int v);
+void d3_PresentFrame(void);
 #endif
 
 /* ADDRESS: GOLDDE 0x0050fea0 */
-void __cdecl d2_UpdateProgressOverlay(int phase, int cur, int max)
+void d2_UpdateProgressOverlay(int phase, int cur, int max)
 {
 #ifdef REBREW_GOLD
 	D2_PROGRESS_SURF* back;

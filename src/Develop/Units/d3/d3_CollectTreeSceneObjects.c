@@ -2,7 +2,7 @@
 extern char str_vg_LBAUM01[];
 extern char str_vg_TANNE_STAMM[];
 
-int __cdecl d3_CollectTreeSceneObjects(char* name, int* o)
+int d3_CollectTreeSceneObjects(char* name, int* o)
 {
 	if (strstr(name, str_vg_LBAUM01) != 0) {
 		o[o[98]] = (int) name;

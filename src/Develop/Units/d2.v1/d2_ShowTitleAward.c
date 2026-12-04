@@ -10,18 +10,18 @@ extern int gm_GameTime;
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
-int __cdecl d2_CreateActionPopupSlot(char*, short, short, char*, int);
-void __cdecl he_FreeAction(char*);
-char* __cdecl gm_LookupEntityRecordById(int);
-int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CompareGameTime(void*, void*);
+int d2_CreateActionPopupSlot(char*, short, short, char*, int);
+void he_FreeAction(char*);
+char* gm_LookupEntityRecordById(int);
+int* d3snd_QueueSound(int, int, char*, int, int);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int gm_CompareGameTime(void*, void*);
 
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDE 0x005412d0 */
-void __cdecl d2_ShowTitleAward(char* o)
+void d2_ShowTitleAward(char* o)
 {
 	short* slot;
 	char* g;

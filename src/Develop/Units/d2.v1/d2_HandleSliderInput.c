@@ -20,7 +20,7 @@ typedef struct Owner {
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef D2_CONTROL_GOLD SliderControl;
-int __cdecl d2_GetResourceBankEntry(int bank, unsigned int index);
+int d2_GetResourceBankEntry(int bank, unsigned int index);
 
 #define SLIDER_CONTROL(i) (((SliderControl*) d2_Controls)[i])
 #define SLIDER_VALUE(s, offset, member) (*(int*) ((char*) (s) + (offset)))
@@ -72,7 +72,7 @@ extern int d2_SliderCaptureY;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 
-Glyph* __cdecl d2_GetBankEntry(char* font, int c);
+Glyph* d2_GetBankEntry(char* font, int c);
 
 typedef D2_CONTROL_TL SliderControl;
 #define SLIDER_CONTROL(i) (((SliderControl*) d2_Controls)[i])
@@ -94,7 +94,7 @@ typedef D2_CONTROL_TL SliderControl;
 #endif
 
 /* ADDRESS: GOLDDE 0x00466d40 */
-void __cdecl d2_HandleSliderInput(void)
+void d2_HandleSliderInput(void)
 {
 	int flags;
 	Glyph* g;

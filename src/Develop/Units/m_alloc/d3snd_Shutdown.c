@@ -2,12 +2,12 @@
 extern char* sb_Voices;
 
 
-void __cdecl snd_ReleaseAllSampleBanks(void);
-void __cdecl m_FreeTracked(int);
-int __cdecl msx_ReleaseWaveDriver(int*);
+void snd_ReleaseAllSampleBanks(void);
+void m_FreeTracked(int);
+int msx_ReleaseWaveDriver(int*);
 
 /* ADDRESS: GOLDDE 0x0041efd0 */
-void __cdecl d3snd_Shutdown(void)
+void d3snd_Shutdown(void)
 {
 	snd_ReleaseAllSampleBanks();
 	if ((*(int*)&sb_Voices) != 0) {

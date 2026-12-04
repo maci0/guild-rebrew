@@ -21,17 +21,17 @@ extern char gm_InWorldHud;
 extern int g_14ac644;
 extern char ls_NetworkSavePath[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void __cdecl d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* Gold hover/window accesses and state views verified at 0x005d4400. */
 #if defined(REBREW_GOLD)
@@ -46,7 +46,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c1e90 */
-int __cdecl d2_RunLoadNetworkGameDialog(void)
+int d2_RunLoadNetworkGameDialog(void)
 {
 	int result;
 	int style;

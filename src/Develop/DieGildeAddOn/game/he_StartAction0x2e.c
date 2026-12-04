@@ -17,17 +17,17 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int a1);
-void __cdecl gm_AddTime(SIM_CLOCK* clock, int arg2, int arg3, int arg4);
-void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-int __cdecl io_FormatTextBuffer(char* dst, int id, ...);
-int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
-void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
+char* gm_LookupEntityRecordById(int a1);
+void gm_AddTime(SIM_CLOCK* clock, int arg2, int arg3, int arg4);
+void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+int io_FormatTextBuffer(char* dst, int id, ...);
+int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
+void gm_TryRecordCrime(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLD 0x00543260 */
 /* ADDRESS: GOLDTL 0x0054b150 */
 /* ADDRESS: GOLDDE 0x00531610 */
-void __cdecl he_StartAction0x2e(char* entity)
+void he_StartAction0x2e(char* entity)
 {
 	char buf[0x200];
 	ENTITY_SLOT* firstEntity;

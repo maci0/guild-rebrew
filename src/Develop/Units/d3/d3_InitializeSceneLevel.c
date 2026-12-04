@@ -3,12 +3,12 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_MegaCam[8];
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
 
 /* Inferred Gold level initialization; object and effect lists start at sentinels. */
 /* ADDRESS: GOLD 0x004475f0 */
-char __cdecl d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
+char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 {
     char *camera, *slot;
     int i;

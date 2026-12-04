@@ -5,12 +5,12 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x005474b0 */
-void __cdecl he_ScheduleSabotage(char* e)
+void he_ScheduleSabotage(char* e)
 {
 	BUILDING_RECORD* t;
 

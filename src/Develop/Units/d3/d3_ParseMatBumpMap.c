@@ -3,12 +3,12 @@
 
 extern char str_dquote[];
 
-char* __cdecl strtok(char*, char*);
-char* __cdecl strrchr(char*, int);
-void __cdecl d3_ValidateTextureDimensions(char*, int);
+char* strtok(char*, char*);
+char* strrchr(char*, int);
+void d3_ValidateTextureDimensions(char*, int);
 
 /* ADDRESS: GOLDDE 0x00442d90 */
-void __cdecl d3_ParseMatBumpMap(int unused, int* o)
+void d3_ParseMatBumpMap(int unused, int* o)
 {
 	char* s;
 	char* p;

@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_CheckEntityType(unsigned char*);
-int __cdecl gm_QueryEntities(int, int, int, int);
+int gm_GetBuildingTypeCategory(int);
+int gm_CheckEntityType(unsigned char*);
+int gm_QueryEntities(int, int, int, int);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 /* ADDRESS: GOLDTL 0x005049a0 */
 /* ADDRESS: GOLDDE 0x004efd20 */
-int __cdecl gm_FindBuildingPrimarySlot(unsigned char* building)
+int gm_FindBuildingPrimarySlot(unsigned char* building)
 {
 	BUILDING_PROTOTYPE* type;
 	unsigned short* slot;

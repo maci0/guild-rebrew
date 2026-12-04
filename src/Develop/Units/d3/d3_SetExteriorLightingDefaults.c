@@ -13,7 +13,7 @@ extern float d3_PointLightPowerScale;
 
 /* ADDRESS: GOLDTL 0x00516be0 */
 /* ADDRESS: GOLDDE 0x00501650 */
-void __cdecl d3_SetExteriorLightingDefaults(void)
+void d3_SetExteriorLightingDefaults(void)
 {
 	d3_DefaultMaterialDiffuseR = 1.0f;
 	d3_DefaultMaterialDiffuseG = 1.0f;

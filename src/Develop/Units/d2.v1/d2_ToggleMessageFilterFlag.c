@@ -4,7 +4,7 @@
 extern int main_MessageFilterMask;
 
 /* ADDRESS: GOLDDE 0x00563d40 */
-void __cdecl d2_ToggleMessageFilterFlag(int id, int on)
+void d2_ToggleMessageFilterFlag(int id, int on)
 {
 	switch (id) {
 	case 0x605:

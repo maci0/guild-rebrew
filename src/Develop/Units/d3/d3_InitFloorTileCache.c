@@ -4,7 +4,7 @@
 
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */
-void __cdecl d3_InitFloorTileCache(unsigned int count)
+void d3_InitFloorTileCache(unsigned int count)
 {
     unsigned int i, offset;
     *(unsigned int*)0x633744 = count;

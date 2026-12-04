@@ -4,12 +4,12 @@
 extern char s_5fb698[];
 extern char s_5fb67c[];
 
-char* __cdecl m_alloc(int size, char* tag);
-void __cdecl fcn_0043ce60(char* o);
-void __cdecl strncpy(char* dst, char* src, int n);
+char* m_alloc(int size, char* tag);
+void fcn_0043ce60(char* o);
+void strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLD 0x0043c570 */
-char* __cdecl fcn_0043c570(int kind, char* name)
+char* fcn_0043c570(int kind, char* name)
 {
 	char* o;
 

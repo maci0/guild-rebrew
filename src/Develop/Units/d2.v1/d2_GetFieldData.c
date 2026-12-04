@@ -46,7 +46,7 @@ extern D2_FORM_RECORD d2_Forms[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00472100 */
-char* __cdecl d2_GetFieldData(int slot_idx, int win_idx)
+char* d2_GetFieldData(int slot_idx, int win_idx)
 {
 	D2_WIN* w;
 	D2_CONTROL_TL* s;

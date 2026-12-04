@@ -13,12 +13,12 @@ typedef struct {
 	int f8;
 } D2_CLONE_SURFACE_DST;
 
-D2_CLONE_SURFACE_DST* __cdecl d2_CreateSurface(D2_CLONE_SURFACE_SRC*, int);
-void __cdecl d2_BlitSurfaceToSurface(int, int, int, int, D2_CLONE_SURFACE_SRC*, int, int, D2_CLONE_SURFACE_DST*);
+D2_CLONE_SURFACE_DST* d2_CreateSurface(D2_CLONE_SURFACE_SRC*, int);
+void d2_BlitSurfaceToSurface(int, int, int, int, D2_CLONE_SURFACE_SRC*, int, int, D2_CLONE_SURFACE_DST*);
 
 
 /* ADDRESS: GOLDTL 0x00476a00 */
-D2_CLONE_SURFACE_DST* __cdecl d2_CloneSurface(D2_CLONE_SURFACE_SRC* req)
+D2_CLONE_SURFACE_DST* d2_CloneSurface(D2_CLONE_SURFACE_SRC* req)
 {
 	D2_CLONE_SURFACE_SRC copy;
 	D2_CLONE_SURFACE_DST* r;

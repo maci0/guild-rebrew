@@ -21,33 +21,33 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int cut_CombatCancelledEntity;		/* 0x00772ea4 */
 extern int d3_ActiveScene, cut_CombatActive, cut_ActivePlayerEntity; extern double dbl_0_01, dbl_0_9; extern float flt_1_25;
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_SendCutCommand55(void*, int, void*);
-int __cdecl cm_SendUpdateCutsceneEntitySlot(int, void*);
-int __cdecl gm_FindNearestWalkableTile(int, int, int*, int*);
-void __cdecl d3_GridPointToWorld(int, int, int, float*);
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
-float __cdecl gm_CalcEntityFlatDistance(char*, int);
-float __cdecl gm_GetEntityGridDistance(void*, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-unsigned int __cdecl cut_RandMod(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-char* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
-int __cdecl cut_AssignTargetOrder(char*, char*, char*, int, int);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
-int __cdecl gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
-int __cdecl cm_SendCutCommand51(int, void*);
-int __cdecl cm_RequestChTalkAction(char*, int, int, char*);
-unsigned int __cdecl cut_ExecuteCombatAttack(int, unsigned int, int);
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl _ftol(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+int cm_GetCommandStatus(int);
+int cm_SendCutCommand55(void*, int, void*);
+int cm_SendUpdateCutsceneEntitySlot(int, void*);
+int gm_FindNearestWalkableTile(int, int, int*, int*);
+void d3_GridPointToWorld(int, int, int, float*);
+char* gm_LookupEntityRecordById(int);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
+unsigned short* gm_FindEntityActiveItem(char*);
+float gm_CalcEntityFlatDistance(char*, int);
+float gm_GetEntityGridDistance(void*, int, int);
+unsigned short gm_RandomMod(int);
+unsigned int cut_RandMod(int);
+int gm_HasActiveSpecialObject(void*, int);
+char* gm_FindOrCreateEntitySlot(char*, char*);
+int cut_AssignTargetOrder(char*, char*, char*, int, int);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
+int gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_TransformPoint(char*, float*, float*);
+int gm_EntitiesDifferByOwnerPtr(char*, char*);
+int cm_SendCutCommand51(int, void*);
+int cm_RequestChTalkAction(char*, int, int, char*);
+unsigned int cut_ExecuteCombatAttack(int, unsigned int, int);
+int sprintf(char*, char*, ...);
+int _ftol(void);
 
 typedef struct TaskRec {
 	int type;		/* 0x00 */
@@ -117,7 +117,7 @@ static int ent34(char* e)
 #endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
 /* ADDRESS: GOLDDE 0x004c59f0 */
-void __cdecl gm_UpdateTaskProgress(char* context)
+void gm_UpdateTaskProgress(char* context)
 {
 	char b118[0x30];
 	char be8[0x30];

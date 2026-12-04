@@ -8,26 +8,26 @@ extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
 #endif
 
-int __cdecl gm_FindOrAllocHeadSet(int, int);
-void * __cdecl ahm_GetDrawSlot(int);
-int __cdecl ahm_CalcRecipeScore(void *);
-void * __cdecl d2_LoadForm(int, int, void *);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(void *);
-void __cdecl d2_SetForm(void *, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateRadioGroup(int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char *, int);
-int __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_CreateButtonRow(int, int, void *, int, int, int);
-void __cdecl d2_SetElementEnabled(void *, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(void *);
-int __cdecl d2_DispatchAlchemyOrder(int, void *, int);
-void __cdecl d2_ShowGreenMessageBox(void *, char *, int);
+int gm_FindOrAllocHeadSet(int, int);
+void * ahm_GetDrawSlot(int);
+int ahm_CalcRecipeScore(void *);
+void * d2_LoadForm(int, int, void *);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(void *);
+void d2_SetForm(void *, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_CreateRadioGroup(int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_EqualizeWindowButtonWidths(int, int, char *, int);
+int io_FormatTextBuffer(char *, int, ...);
+void d2_SetElementFont(int, int);
+void d2_CreateButtonRow(int, int, void *, int, int, int);
+void d2_SetElementEnabled(void *, int);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(void *);
+int d2_DispatchAlchemyOrder(int, void *, int);
+void d2_ShowGreenMessageBox(void *, char *, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56a570: addresses read from its body (D18) */
 #define ADDR_67D370 0x10071d7
@@ -36,7 +36,7 @@ void __cdecl d2_ShowGreenMessageBox(void *, char *, int);
 #endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDE 0x0056a570 */
-void __cdecl d2_RunAlchemyDialog(char* a0)
+void d2_RunAlchemyDialog(char* a0)
 {
 	char msg[992];
 	char buf[256];

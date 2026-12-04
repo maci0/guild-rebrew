@@ -4,8 +4,8 @@
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern int io_MouseWheelDown, io_MouseWheelUp, d2_CurrentElementId, d2_HoverWheelWindow, io_LeftButtonPressed, io_LeftButtonClicked;
 #endif
-void __cdecl d2_SelectRadioGroup(int, int);
-int __cdecl io_SetMouseCursorPos(int, int);
+void d2_SelectRadioGroup(int, int);
+int io_SetMouseCursorPos(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -50,7 +50,7 @@ typedef struct RadioCtrlGold {
 /* ADDRESS: GOLD 0x0046c6b0 */
 /* ADDRESS: GOLDTL 0x00469630 */
 /* ADDRESS: GOLDDE 0x0045cf50 */
-void __cdecl d2_UpdateRadioGroup(int groupIndex)
+void d2_UpdateRadioGroup(int groupIndex)
 {
 #if defined(REBREW_GOLD)
 	D2_RADIO_GROUP_GOLD* grp;

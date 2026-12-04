@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x0047d9d0 */
-int __cdecl ai_InitGoodsAndContext(void)
+int ai_InitGoodsAndContext(void)
 {
 	*(int*) 0xf89580 = 0;
 	*(int*) 0xf89584 = 0;

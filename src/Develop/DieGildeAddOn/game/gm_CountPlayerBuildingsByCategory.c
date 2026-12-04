@@ -3,13 +3,13 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, ...);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 
 /* ADDRESS: GOLDTL 0x004b5360 */
-int __cdecl gm_CountPlayerBuildingsByCategory(int category)
+int gm_CountPlayerBuildingsByCategory(int category)
 {
 	int count;
 	BUILDING_RECORD* building;

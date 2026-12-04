@@ -23,26 +23,26 @@ extern pos14_7f4c00 gm_GameTime;
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
 
-int __cdecl gm_CompareGameTime(void*, void*);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl he_FreeAction(char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(int, ...);
-void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
-void __cdecl d2_HighlightSelectedControl(int);
-int __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl sb_StopVoice(void*, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-char* __cdecl cut_FindCutsceneById(int);
-int __cdecl cut_RemoveParticipant(int, int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
-void __cdecl io_ClearInputState(void);
+int gm_CompareGameTime(void*, void*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void he_FreeAction(char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(int, ...);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
+void d2_HighlightSelectedControl(int);
+int d3snd_QueueSound(int, int, char*, int, int);
+void sb_StopVoice(void*, int);
+void gm_AddTime(void*, int, int, int);
+char* cut_FindCutsceneById(int);
+int cut_RemoveParticipant(int, int);
+int gm_StartFilteredEntitySearch(int, int, int);
+void d2_EnterBuildingObjekt(char*, int, char*);
+void io_ClearInputState(void);
 
 /* ADDRESS: GOLDTL 0x0055f590 */
 /* ADDRESS: GOLDDE 0x005457a0 */
-void __cdecl he_StartEventMessagebox(char* e)
+void he_StartEventMessagebox(char* e)
 {
     ((HE_ACTION_RECORD*) e)->f_70 = 0;
     ((HE_ACTION_RECORD*) e)->f_ec = 0;
@@ -54,7 +54,7 @@ void __cdecl he_StartEventMessagebox(char* e)
 /* One stage of the event message-box tick; state lives at +0x70. */
 /* ADDRESS: GOLDTL 0x0055f5c0 */
 /* ADDRESS: GOLDDE 0x005457d0 */
-void __cdecl he_RunEventMessagebox(char* e)
+void he_RunEventMessagebox(char* e)
 {
     char text[0x80];
     char* win;

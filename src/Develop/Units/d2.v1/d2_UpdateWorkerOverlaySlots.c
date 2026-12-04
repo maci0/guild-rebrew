@@ -5,14 +5,14 @@ extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
 extern char* gm_MarketEntity;   /* 0x773d78 */
 extern int g_14abc14;    /* 0x14abc14 */
 
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-void __cdecl d2_SetLabelText(int element, char* text);
-void __cdecl d2_SetControlText(int element, int a2);
-void __cdecl d2_SetElementFont(int element, int a2);
-char* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
-char* __cdecl gm_EntityAccumulate(int entity);
-void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
-void __cdecl d2_EnterBuildingObjekt(char* text, int a2, int a3);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+void d2_SetLabelText(int element, char* text);
+void d2_SetControlText(int element, int a2);
+void d2_SetElementFont(int element, int a2);
+char* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+char* gm_EntityAccumulate(int entity);
+void io_FormatTextBuffer(char* buf, char* fmt, ...);
+void d2_EnterBuildingObjekt(char* text, int a2, int a3);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -32,7 +32,7 @@ extern char str_empty[];
 #endif
 /* ADDRESS: GOLDTL 0x005b6130 */
 /* ADDRESS: GOLDDE 0x00598930 */
-void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
+void d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
 {
     char label[512];
     int v1;

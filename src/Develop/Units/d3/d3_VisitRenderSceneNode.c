@@ -42,16 +42,16 @@ extern void* d3_AlphaRenderListHead;
 extern float d3_ReflectionNormalMatrix[16];
 extern float d3_ReflectionMatrix[16];
 
-D3MeshObject* __cdecl d3_GetObjectMesh(char* o, float* r);
-void __cdecl d3_UpdateObjectCameraTransform(char* e, char* cam, int force);
-unsigned char __cdecl d3_TestObjectFrustum(char* e, char* o, char* world);
-void* __cdecl m_PoolAlloc(int* pool, int size, int grow);
+D3MeshObject* d3_GetObjectMesh(char* o, float* r);
+void d3_UpdateObjectCameraTransform(char* e, char* cam, int force);
+unsigned char d3_TestObjectFrustum(char* e, char* o, char* world);
+void* m_PoolAlloc(int* pool, int size, int grow);
 void __stdcall fcn_005eb970(void* out, void* a, void* b);
 void __stdcall fcn_005ec410(SceneMatrix* out, float x, float y, float z);
-void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
+void d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
 
 /* ADDRESS: GOLDDE 0x00447830 */
-char __cdecl d3_VisitRenderSceneNode(char* e, void* parent)
+char d3_VisitRenderSceneNode(char* e, void* parent)
 {
 	char* o;
 	unsigned char* mat;

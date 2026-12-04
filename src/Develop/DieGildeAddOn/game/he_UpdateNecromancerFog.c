@@ -9,18 +9,18 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-EVT_SCRIPT_RECORD* __cdecl evt_FindScriptById(int);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(const char* name);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-void __cdecl evt_CallScriptFunction(char* o, int n, ...);
-void __cdecl evt_RequestScriptExit(char*);
-void __cdecl he_FreeAction(char*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+EVT_SCRIPT_RECORD* evt_FindScriptById(int);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
+void d3_SelectSceneContext(int, int);
+void d3_TransformPoint(char*, char*, float*);
+void evt_CallScriptFunction(char* o, int n, ...);
+void evt_RequestScriptExit(char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00560cb0 */
-void __cdecl he_UpdateNecromancerFog(char* u)
+void he_UpdateNecromancerFog(char* u)
 {
 	float pos[4];
 	HE_ACTION_RECORD* q;

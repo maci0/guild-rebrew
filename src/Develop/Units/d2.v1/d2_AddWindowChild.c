@@ -16,10 +16,10 @@ extern char s_67d420[];
 
 #if defined(REBREW_GOLD)
 extern GOLD_GUI_WINDOW d2_Windows[];
-void __cdecl d2_ReorderControlInWindow(int slot, GuiWin* parent);
+void d2_ReorderControlInWindow(int slot, GuiWin* parent);
 #else
 extern Win_1015f40 d2_Windows[0x60];
-void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
+void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #endif
 
 #include "Develop/Units/Error/error_message.h"
@@ -27,7 +27,7 @@ void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 /* ADDRESS: GOLD 0x00468ce0 */
 /* ADDRESS: GOLDTL 0x00465eb0 */
 /* ADDRESS: GOLDDE 0x00459ae0 */
-int __cdecl d2_AddWindowChild(int id, int win)
+int d2_AddWindowChild(int id, int win)
 {
 #if defined(REBREW_GOLD)
 	GOLD_GUI_WINDOW* w;

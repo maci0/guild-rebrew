@@ -9,10 +9,10 @@ extern char str_fmt_s_bmp_maps_s_bmp[];
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern float flt_5_33;
 
-int __cdecl sprintf(char*, const char*, ...);
-int* __cdecl d2_LoadBmp24Surface(char*);
-int __cdecl d2_CreateTiledSurface(int, int, int, int, int*, int);
-void __cdecl d2_ReleaseSurface(int*);
+int sprintf(char*, const char*, ...);
+int* d2_LoadBmp24Surface(char*);
+int d2_CreateTiledSurface(int, int, int, int, int*, int);
+void d2_ReleaseSurface(int*);
 
 #ifdef REBREW_GOLD
 #include <string.h>
@@ -23,15 +23,15 @@ typedef struct {
 	int f0c[4];
 	int pixels;
 } Bmp24Surf;
-int __cdecl gfx_CreateSurface(int*, int);
-void __cdecl d2_LockSurface(int);
-void __cdecl d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
-void __cdecl d3_UnlockSurfaceHandle(int);
-void __cdecl d2_DestroySurface(Bmp24Surf*);
+int gfx_CreateSurface(int*, int);
+void d2_LockSurface(int);
+void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
+void d3_UnlockSurfaceHandle(int);
+void d2_DestroySurface(Bmp24Surf*);
 #endif
 
 /* ADDRESS: GOLDDE 0x0059ffc0 */
-void __cdecl d2_LoadCityMapImage(void)
+void d2_LoadCityMapImage(void)
 {
 #ifdef REBREW_GOLD
 	int desc[16];

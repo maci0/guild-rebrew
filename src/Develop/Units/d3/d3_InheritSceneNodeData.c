@@ -7,7 +7,7 @@ struct D3_SCENE_NODE_LINK {
 
 /* ADDRESS: GOLDTL 0x00510b40 */
 /* ADDRESS: GOLDDE 0x004fb810 */
-void __cdecl d3_InheritSceneNodeData(struct D3_SCENE_NODE_LINK* n)
+void d3_InheritSceneNodeData(struct D3_SCENE_NODE_LINK* n)
 {
 	struct D3_SCENE_NODE_LINK* cur;
 

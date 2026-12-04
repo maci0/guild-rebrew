@@ -3,13 +3,13 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/Error/error_message.h"
 
-void __cdecl d3_FreeObjectAnimation(void*);
-char* __cdecl d3_AppendVfsAssetPath(char*, char*);
+void d3_FreeObjectAnimation(void*);
+char* d3_AppendVfsAssetPath(char*, char*);
 
-int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
+int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
 /* ADDRESS: GOLD 0x0044e2e0 */
-char* __cdecl d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
+char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 {
 	char* r;
 	void* h;

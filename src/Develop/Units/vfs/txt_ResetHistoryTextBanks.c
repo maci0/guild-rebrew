@@ -17,12 +17,12 @@ typedef struct {
 #include "Develop/Units/vfs/vfs.h"
 extern char str_historie_prefix[];
 
-int __cdecl _strnicmp(char*, char*, int);
+int _strnicmp(char*, char*, int);
 
 
 /* ADDRESS: GOLDTL 0x004b2070 */
 /* ADDRESS: GOLDDE 0x004a0390 */
-void __cdecl txt_ResetHistoryTextBanks(void)
+void txt_ResetHistoryTextBanks(void)
 {
 	int j;
 	int i;

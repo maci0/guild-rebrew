@@ -6,12 +6,12 @@ extern int g_14b55f0;
 extern char str_contact_GEHILFEN_VERBESSERN[];
 extern char str_contact_NEBEL_DES_GRAUENS[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x00575ff0 */
-void __cdecl d2_RunFriedhofInteriorHud(int a)
+void d2_RunFriedhofInteriorHud(int a)
 {
 	int x;
 	int y;

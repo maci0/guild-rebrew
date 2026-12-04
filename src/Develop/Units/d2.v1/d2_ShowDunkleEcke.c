@@ -19,31 +19,31 @@ struct sel {
 };
 /* SIZE 0x38 */
 
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int handle);
-void __cdecl d2_SetForm(int handle, int page);
-void __cdecl d2_InitWindowBounds(int a);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl gm_GetStraftatEvidenceOffer(int id, char* record, int* out1, int* out2, int* idx);
-void __cdecl d2_ClearWindowChildren(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_BuildPersonStatusDesc(struct sel* s);
-void __cdecl d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
-void __cdecl d2_ShowModalMessageBox(char* text, int value);
-int __cdecl gm_CheckEntityStock(char* record, unsigned int value, char flag);
-void __cdecl cm_SendLogAction(char* text);
-void __cdecl cm_SendTraceEnd(char* text);
-void __cdecl cm_RequestElectionOrTrade(void* msg);
-void __cdecl cm_RequestLinkEvidence(int a, unsigned int b);
-void __cdecl cm_RequestTransferCurrencyNoKill(unsigned int a, unsigned int b, int c, unsigned int d);
-int __cdecl main_RunFrameLoop(void* fn, int id);
-void __cdecl d2_DestroyForm(int handle);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int handle);
+void d2_SetForm(int handle, int page);
+void d2_InitWindowBounds(int a);
+void d2_SetOverlayAnimation(int a, int b);
+int gm_GetStraftatEvidenceOffer(int id, char* record, int* out1, int* out2, int* idx);
+void d2_ClearWindowChildren(int a, int b);
+int io_AppendText(char*, ...);
+int d2_BuildPersonStatusDesc(struct sel* s);
+void d2_DrawPersonCard(int x, int y, int a, int b, struct sel* s, int c);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void d2_ShowWrappedText(char* buf, int x, int y, int a, int b);
+void d2_ShowModalMessageBox(char* text, int value);
+int gm_CheckEntityStock(char* record, unsigned int value, char flag);
+void cm_SendLogAction(char* text);
+void cm_SendTraceEnd(char* text);
+void cm_RequestElectionOrTrade(void* msg);
+void cm_RequestLinkEvidence(int a, unsigned int b);
+void cm_RequestTransferCurrencyNoKill(unsigned int a, unsigned int b, int c, unsigned int d);
+int main_RunFrameLoop(void* fn, int id);
+void d2_DestroyForm(int handle);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-void __cdecl d2_UpdateWindowSpriteBounds(int);
+void d2_UpdateWindowSpriteBounds(int);
 #define gm_EntitySlotTable ((char*) g_slot_table)
 #define d2_CurrentWindow (*(char**) 0x6ed980)
 #define EVIDENCE_FORM ((char*) 0x62b81c)
@@ -63,7 +63,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 /* ADDRESS: GOLD 0x00599790 */
 /* ADDRESS: GOLDTL 0x005a2970 */
 /* ADDRESS: GOLDDE 0x005877f0 */
-void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
+void d2_ShowDunkleEcke(char* building, char* a1)
 {
 	struct sel sel[3];
 	unsigned int out2[6];

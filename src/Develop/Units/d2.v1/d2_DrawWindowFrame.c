@@ -13,9 +13,9 @@ extern int d2_CurrentWindowId;
 extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
 
-void __cdecl d2_DrawWindowFrame(int wnd, int page, int icon)
+void d2_DrawWindowFrame(int wnd, int page, int icon)
 {
 	unsigned char* p;
 

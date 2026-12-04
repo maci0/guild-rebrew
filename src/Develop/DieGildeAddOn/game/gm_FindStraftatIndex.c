@@ -1,7 +1,7 @@
 extern char g_9a3825[];
 
 /* ADDRESS: GOLDTL 0x004f5bf0 */
-int __cdecl gm_FindStraftatIndex(unsigned int key, int start)
+int gm_FindStraftatIndex(unsigned int key, int start)
 {
 	int r;
 	int i;

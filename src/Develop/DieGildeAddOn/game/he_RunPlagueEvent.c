@@ -11,26 +11,26 @@ extern char* lpGebaeudeINST;
 extern unsigned char g_slot_table[2];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char g_entity_base[];
-unsigned short __cdecl gm_RandomMod(int n);
-float __cdecl gm_RandomFloat01Squared(void);
-int __cdecl cm_GetCommandStatus(unsigned int id);
-void* __cdecl cm_GetCommandResult(unsigned int id);
-unsigned int __cdecl cm_SendSetHE(int state, void* ev);
-void __cdecl cm_RequestKillSpieler(unsigned int h, int flag);
-void __cdecl cm_SendCancelCharacterActions(unsigned int h);
-void __cdecl ch_StartMovement(unsigned int h, unsigned int id, int a3, int a4, int a5, char* tag);
-void __cdecl gm_AddTime(void* q, int a2, int a3, int a4);
-void* __cdecl gm_LookupEntityRecordById(unsigned int slot_id);
-void __cdecl gm_ResolveEntityById(char** out, int a2, int a3, int id);
-void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
-int __cdecl gm_IsEntityAtBuilding(char* a, char* b);
-void __cdecl he_FreeAction(void* ev);
-void __cdecl he_RunPlagueSpread(void* ev);
-void __cdecl he_NotifyPlagueInfection(char* a1, char* a2);
+unsigned short gm_RandomMod(int n);
+float gm_RandomFloat01Squared(void);
+int cm_GetCommandStatus(unsigned int id);
+void* cm_GetCommandResult(unsigned int id);
+unsigned int cm_SendSetHE(int state, void* ev);
+void cm_RequestKillSpieler(unsigned int h, int flag);
+void cm_SendCancelCharacterActions(unsigned int h);
+void ch_StartMovement(unsigned int h, unsigned int id, int a3, int a4, int a5, char* tag);
+void gm_AddTime(void* q, int a2, int a3, int a4);
+void* gm_LookupEntityRecordById(unsigned int slot_id);
+void gm_ResolveEntityById(char** out, int a2, int a3, int id);
+void io_FormatTextBuffer(char* buf, char* fmt, ...);
+int gm_IsEntityAtBuilding(char* a, char* b);
+void he_FreeAction(void* ev);
+void he_RunPlagueSpread(void* ev);
+void he_NotifyPlagueInfection(char* a1, char* a2);
 typedef struct { unsigned char kind; char unknown[0x24c]; } BUILDING_PROT_5522;
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDE 0x00538680 */
-void __cdecl he_RunPlagueEvent(char* ev)
+void he_RunPlagueEvent(char* ev)
 {
 	char buf[512];
 	int picks[16];

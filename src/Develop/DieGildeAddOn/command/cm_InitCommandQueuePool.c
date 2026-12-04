@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char cm_CommandStatusQueue[];
 /* ADDRESS: GOLDTL 0x004c3ed0 */
-void __cdecl cm_InitCommandQueuePool(void)
+void cm_InitCommandQueuePool(void)
 {
 	char* rec;
 	char* e;

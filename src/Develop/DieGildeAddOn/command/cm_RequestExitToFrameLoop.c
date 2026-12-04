@@ -1,8 +1,8 @@
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
-void __cdecl cm_RequestExitToFrameLoop(void)
+void cm_RequestExitToFrameLoop(void)
 {
 	char buf[0x9c];
 

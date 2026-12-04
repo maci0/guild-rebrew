@@ -4,11 +4,11 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3d_ChooseTextureFormats(unsigned int, unsigned int, unsigned int);
+void d3d_ChooseTextureFormats(unsigned int, unsigned int, unsigned int);
 
 /* Inferred name: creates Gold's depth surface, device and current viewport. */
 /* ADDRESS: GOLD 0x00436160 */
-char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
+char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     unsigned int secondaryBits, int depthBits)
 {
     unsigned int desc[31];

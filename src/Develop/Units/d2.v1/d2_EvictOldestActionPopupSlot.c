@@ -4,12 +4,12 @@
 extern pos14_7f4c00 gm_GameTime;
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl he_FreeAction(char*);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005455b0 */
 /* ADDRESS: GOLDDE 0x0052bc60 */
-unsigned int __cdecl d2_EvictOldestActionPopupSlot(void)
+unsigned int d2_EvictOldestActionPopupSlot(void)
 {
 	pos14_7f4c00 pos;
 	D2_ACTION_POPUP_SLOT* r;

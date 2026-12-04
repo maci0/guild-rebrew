@@ -1,36 +1,36 @@
-int __cdecl d2_ClearWindowChildren();
-int __cdecl d2_AddElementToWindow();
-int __cdecl d2_SetFormVisibility();
-int __cdecl d2_CenterDialogWindows();
-int __cdecl d2_DestroyForm();
-int __cdecl d2_GetWindowListItem();
-int __cdecl d2_SetForm();
-int __cdecl d2_SetOverlayAnimation();
-int __cdecl gm_ResolveWirtshausOffer();
-int __cdecl gm_IsDiceStageValid();
-int __cdecl gm_ExecuteDiceStage();
-int __cdecl ai_EvalBlackjackAction();
-int __cdecl gm_UpdateDiceGameState();
-int __cdecl cm_RequestTransferCurrencyNoKill();
-int __cdecl gm_LookupEntityRecordById();
-int __cdecl gm_AmountToUnits();
-int __cdecl io_AppendText(char*, ...);
-int __cdecl io_FormatTextBuffer();
-int __cdecl d3_EndCameraAndUiMode();
-int __cdecl d2_InitWindowBounds();
-int __cdecl main_RunFrameLoop();
-int __cdecl d2_ShowWirtshausRules();
-int __cdecl d2_ShowWirtshausDiceStep();
-int __cdecl d2_ShowWirtshausRoundResult();
-int __cdecl d2_BuildPersonStatusDesc();
-int __cdecl d2_DrawPersonCard();
-int __cdecl gm_LookupEntityRecordById();
-int __cdecl fcn_00591990();
+int d2_ClearWindowChildren();
+int d2_AddElementToWindow();
+int d2_SetFormVisibility();
+int d2_CenterDialogWindows();
+int d2_DestroyForm();
+int d2_GetWindowListItem();
+int d2_SetForm();
+int d2_SetOverlayAnimation();
+int gm_ResolveWirtshausOffer();
+int gm_IsDiceStageValid();
+int gm_ExecuteDiceStage();
+int ai_EvalBlackjackAction();
+int gm_UpdateDiceGameState();
+int cm_RequestTransferCurrencyNoKill();
+int gm_LookupEntityRecordById();
+int gm_AmountToUnits();
+int io_AppendText(char*, ...);
+int io_FormatTextBuffer();
+int d3_EndCameraAndUiMode();
+int d2_InitWindowBounds();
+int main_RunFrameLoop();
+int d2_ShowWirtshausRules();
+int d2_ShowWirtshausDiceStep();
+int d2_ShowWirtshausRoundResult();
+int d2_BuildPersonStatusDesc();
+int d2_DrawPersonCard();
+int gm_LookupEntityRecordById();
+int fcn_00591990();
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x00597f50 */
 /* ADDRESS: GOLDTL 0x005a1130 */
 /* ADDRESS: GOLDDE 0x00585fb0 */
-int __cdecl d2_ShowWirtshausRoundResult(char* a0, int window)
+int d2_ShowWirtshausRoundResult(char* a0, int window)
 {
 	char* self;
 	int i;

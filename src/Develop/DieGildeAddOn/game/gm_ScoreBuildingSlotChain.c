@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int __cdecl gm_QueryEntities(int handle, ...);
-extern int __cdecl gm_MatchCraftedItemKind(void* link);
-extern void* __cdecl gm_NextEntityQueryMatch(void);
+extern int gm_QueryEntities(int handle, ...);
+extern int gm_MatchCraftedItemKind(void* link);
+extern void* gm_NextEntityQueryMatch(void);
 extern float flt_100_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
  * queried chain that repeat with the same type, scaled by g_662cf8. */
 /* ADDRESS: GOLDTL 0x0050bff0 */
-int __cdecl gm_ScoreBuildingSlotChain(unsigned char* building)
+int gm_ScoreBuildingSlotChain(unsigned char* building)
 {
 	unsigned char* base;
 	unsigned short* slot;

@@ -2,16 +2,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cm_LastEntityId;
 
-int __cdecl rand(void);
-void __cdecl srv_SeedRandom(int a0);
-int __cdecl cm_ResolveSpecialEntityId(void* a0, int a1);
-int __cdecl gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-int __cdecl gm_AllocClientSpieler(int a0, int a1, int a2, unsigned short a3,
+int rand(void);
+void srv_SeedRandom(int a0);
+int cm_ResolveSpecialEntityId(void* a0, int a1);
+int gm_StartFilteredEntitySearch(int a0, int a1, int a2);
+int gm_AllocClientSpieler(int a0, int a1, int a2, unsigned short a3,
                         int a4, int a5, int a6, int a7);
 
 /* ADDRESS: GOLDTL 0x004c7790 */
 /* ADDRESS: GOLDDE 0x004b4f70 */
-int __cdecl cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
+int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 {
 	int v;
 	int r;

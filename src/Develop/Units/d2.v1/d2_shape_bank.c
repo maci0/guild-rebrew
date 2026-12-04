@@ -5,7 +5,7 @@
 
 #pragma intrinsic(memcpy, memset)
 
-int __cdecl d2_SetShapeBankPalette(char* bank, char* palette)
+int d2_SetShapeBankPalette(char* bank, char* palette)
 {
 	if (bank == 0) {
 		return 0;
@@ -43,7 +43,7 @@ extern char shp_ActivePalette[];
 /* d2_SetShapeBankPalette must stay in this file: msvc6's same-TU callee analysis sees
  * that it leaves edx alone, so `b` stays in edx across the call. */
 /* ADDRESS: GOLDTL 0x004798c0 */
-int __cdecl d2_AppendShapeToBank(Shape* shape, Bank* bank)
+int d2_AppendShapeToBank(Shape* shape, Bank* bank)
 {
 	char magic[9];
 

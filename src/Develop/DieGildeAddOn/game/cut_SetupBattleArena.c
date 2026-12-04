@@ -3,35 +3,35 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-int __cdecl cut_StartSceneCutscene(char *);
-int __cdecl d3_UpdateWeatherAndSkyBlend(void);
-void __cdecl d3_ResetSkyDomeNormals(int, int);
-int __cdecl sb_LoadSampleBank(char *, int);
-void *__cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl cut_GetBuildingCombatType(void *);
-int __cdecl d3_AcquireModel(char *, char *);
-int __cdecl d3sm_CreateMap(int, int, int);
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d3_CollectCombatArenaMarkers(void);
-void __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl cut_SpawnCombatActor(int, char *);
-void __cdecl SelectTextureSet(int, int, int, int);
-void __cdecl d3_TraverseSceneObjects(int, int, int, int);
-int __cdecl sprintf(char *, char *, ...);
-int __cdecl d3_FindSceneObject(int, int, int, char *);
-void __cdecl d3_SetObjectVisible(int, int);
-void __cdecl gm_ShuffleBytes(int, void *);
-void __cdecl d3_SetSubtreeVisible(int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl gm_FindRecordById(int);
-int __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl d3_TransformPoint(int, int, void *);
-int __cdecl d3_LoadObjectFile(char *, int, int);
-void __cdecl d3_SetNodePosition(int, void *);
-void __cdecl d3sm_Rebuild(int, int);
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-int __cdecl gm_CheckEntityType(void *);
+int cut_StartSceneCutscene(char *);
+int d3_UpdateWeatherAndSkyBlend(void);
+void d3_ResetSkyDomeNormals(int, int);
+int sb_LoadSampleBank(char *, int);
+void *gm_StartFilteredEntitySearch(int, int, int);
+int cut_GetBuildingCombatType(void *);
+int d3_AcquireModel(char *, char *);
+int d3sm_CreateMap(int, int, int);
+int gm_LookupEntityRecordById(int);
+void d3_CollectCombatArenaMarkers(void);
+void cm_SendSellObjekt(int, int, int, int, int, int);
+void cm_StepCommandQueue(void);
+int cut_SpawnCombatActor(int, char *);
+void SelectTextureSet(int, int, int, int);
+void d3_TraverseSceneObjects(int, int, int, int);
+int sprintf(char *, char *, ...);
+int d3_FindSceneObject(int, int, int, char *);
+void d3_SetObjectVisible(int, int);
+void gm_ShuffleBytes(int, void *);
+void d3_SetSubtreeVisible(int, int);
+int gm_QueryEntities(int, int, ...);
+void gm_FindRecordById(int);
+int gm_NextEntityQueryMatch(void);
+void d3_TransformPoint(int, int, void *);
+int d3_LoadObjectFile(char *, int, int);
+void d3_SetNodePosition(int, void *);
+void d3sm_Rebuild(int, int);
+int gm_GetBuildingTechEffect(int, int, int);
+int gm_CheckEntityType(void *);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 extern char d3_ActiveBombs[];
@@ -154,7 +154,7 @@ typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */
-void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
+void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 {
 	int first;
 	int cur;

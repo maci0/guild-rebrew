@@ -4,7 +4,7 @@ extern Tex_102d278 g_102d278[];
 
 /* ADDRESS: GOLDTL 0x00472900 */
 /* ADDRESS: GOLDDE 0x00465ac0 */
-void __cdecl d2_SetElementFont(int i, int v)
+void d2_SetElementFont(int i, int v)
 {
 	D2_CONTROL_TL* e;
 

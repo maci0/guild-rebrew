@@ -4,21 +4,21 @@ extern char str_AUFTRAEGE_VERGABE_HS_2d[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl sb_CheckVoicePlaying(int);
-void __cdecl sb_StopVoice(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int sprintf(char*, char*, ...);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int sb_CheckVoicePlaying(int);
+void sb_StopVoice(int, int);
 
 
 /* ADDRESS: GOLDTL 0x004b3ec0 */
 /* ADDRESS: GOLDDE 0x004a21b0 */
-int __cdecl d2_ShowMissionBriefingDialog(int a1, int flags)
+int d2_ShowMissionBriefingDialog(int a1, int flags)
 {
 	char buf[0x100];
 	char* r;

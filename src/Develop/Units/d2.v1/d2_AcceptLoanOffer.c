@@ -4,17 +4,17 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl gm_CheckEntityStock(void*, int, char);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
+unsigned short* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
+int gm_CheckEntityStock(void*, int, char);
+int d2_ShowModalMessageBox(char*, int);
+void cm_RequestMoveCredits(int, int, char, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00589070 */
-void __cdecl d2_AcceptLoanOffer(char* building, char* offer)
+void d2_AcceptLoanOffer(char* building, char* offer)
 {
 	char txt[0x200];
 	char msg[0x400];

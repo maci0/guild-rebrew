@@ -12,7 +12,7 @@ typedef struct {
 // SIZE 0xe
 
 /* ADDRESS: GOLDDE 0x00547420 */
-void __cdecl he_InitAction0x17(char* object)
+void he_InitAction0x17(char* object)
 {
 	*(ACTION_TIME_REC*) (object + 0x52) = *(ACTION_TIME_REC*) (object + 0xb4);
 }

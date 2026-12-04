@@ -16,7 +16,7 @@ extern char io_UpKeyDown;
 #include <math.h>
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-void __cdecl d3_SetNodePosition(char* p, int* v);
+void d3_SetNodePosition(char* p, int* v);
 
 #if defined(REBREW_GOLD)
 #define ADDR_774750 0x6f2394
@@ -55,7 +55,7 @@ void __cdecl d3_SetNodePosition(char* p, int* v);
 #endif
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDE 0x00514440 */
-int __cdecl d3_PanCameraFromInput(void)
+int d3_PanCameraFromInput(void)
 {
 	unsigned short mode;
 	short pos;

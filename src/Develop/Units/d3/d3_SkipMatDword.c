@@ -1,9 +1,9 @@
 
 
-int __cdecl fcn_004011f0(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443620 */
-void __cdecl d3_SkipMatDword(void* stream)
+void d3_SkipMatDword(void* stream)
 {
 	int x;
 

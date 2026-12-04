@@ -20,13 +20,13 @@ typedef struct F8 {
 } F8;
 // SIZE 0x8
 
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
-int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int __cdecl ai_SelectBestMethod(int kind, int id, int n, void* b1, void* b2);
+int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+int ai_SelectBestMethod(int kind, int id, int n, void* b1, void* b2);
 
 /* ADDRESS: GOLDDE 0x0048c200 */
-int __cdecl ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24* o2)
+int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24* o2)
 {
 	int v[2];
 	Blk24 b2;

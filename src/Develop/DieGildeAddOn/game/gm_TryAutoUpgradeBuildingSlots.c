@@ -27,20 +27,20 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern char str_AI_Slots[];
 
-unsigned short __cdecl gm_RandomMod(int n);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl io_FormatTextBuffer(void* out, int id, ...);
-void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
+unsigned short gm_RandomMod(int n);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_SendCopyEntityData(char* msg);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void io_FormatTextBuffer(void* out, int id, ...);
+void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
 
 /* ADDRESS: GOLD 0x4884a0 */
 /* ADDRESS: GOLDDE 0x00476920 */
 /* ADDRESS: GOLD 0x004884a0 */
-void __cdecl gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance)
+void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance)
 {
 	char msg[0xf8];
 	char buf[0x400];

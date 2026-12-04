@@ -24,11 +24,11 @@ extern char s_6aaf08[];
 extern char s_6aaef4[];
 extern char s_6aaedc[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0058e760 */
-void __cdecl d2_RunRathausCouncilMenu(int building)
+void d2_RunRathausCouncilMenu(int building)
 {
 	int a;
 	int b;

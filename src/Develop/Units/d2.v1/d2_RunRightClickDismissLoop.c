@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-int __cdecl main_RunFrameLoop(void*, const char*);
+int main_RunFrameLoop(void*, const char*);
 
 /* ADDRESS: GOLDTL 0x005c8090 */
-void __cdecl d2_RunRightClickDismissLoop(void)
+void d2_RunRightClickDismissLoop(void)
 {
 retry:
 	if (io_RightButtonReleased != 0) {

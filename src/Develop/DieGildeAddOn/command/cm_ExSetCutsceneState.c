@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
-CUTSCENE_RECORD* __cdecl cut_FindCutsceneById(int);
+CUTSCENE_RECORD* cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLDDE 0x004bb490 */
-int __cdecl cm_ExSetCutsceneState(char* request, char* result)
+int cm_ExSetCutsceneState(char* request, char* result)
 {
 	CUTSCENE_RECORD* p;
 

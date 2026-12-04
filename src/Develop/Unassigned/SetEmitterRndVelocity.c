@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_SetEmitterRndVelocity_invalid_handle[];
 extern float flt_0_01;
-int __cdecl m_is_tracked(void*);
-void __cdecl evt_LogScriptError(void*, int, char*);
+int m_is_tracked(void*);
+void evt_LogScriptError(void*, int, char*);
 
 extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
@@ -16,7 +16,7 @@ extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00410310 */
 /* ADDRESS: GOLDDE 0x0040f110 */
-int __cdecl SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
+int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 {
 	char* p;
 	float x;

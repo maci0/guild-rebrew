@@ -9,34 +9,34 @@ extern int d2_CityScrollMapDragEnabled;
 extern char* d2_SelectedRoutePointObj;
 #include <string.h>
 
-void *__cdecl rt_CloneRoutePoints(void *);
-void *__cdecl rt_AllocRoutePoint(void *);
-int __cdecl rt_CountRoutePoints(void *);
-void __cdecl rt_FreeRoutePoints(void *);
-void __cdecl d2_AddRoutePointMarker(void *, void *, void *, void *);
-void __cdecl d2_PollRadioSlots(void);
-void __cdecl d2_EditRoutePointDialog(int, void *);
-void __cdecl d2_RunRoutingSettingsDialog(void *, void *);
-void __cdecl d2_UpdateAllRoutePointImages(void);
-void __cdecl d2_UpdateRouteMapControlStates(void *, void *);
-int __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl cm_AppendCommandSyncField(int, int, int, char *);
-void __cdecl cm_SendSetObjektRoute(int, void *);
-void __cdecl cm_SendClearObjektResources(int);
-int __cdecl gm_SearchTable67(int);
-void __cdecl d2_LayoutCenteredButtonRow(int, int, void *, int, int, int, int);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_BuildCityScrollMap(void *);
-int __cdecl d2_InitLandkarteDialog(void *);
-void __cdecl d2_UpdateCityScrollMap(void *);
-void __cdecl d2_DestroyMapDialog(void *);
+void *rt_CloneRoutePoints(void *);
+void *rt_AllocRoutePoint(void *);
+int rt_CountRoutePoints(void *);
+void rt_FreeRoutePoints(void *);
+void d2_AddRoutePointMarker(void *, void *, void *, void *);
+void d2_PollRadioSlots(void);
+void d2_EditRoutePointDialog(int, void *);
+void d2_RunRoutingSettingsDialog(void *, void *);
+void d2_UpdateAllRoutePointImages(void);
+void d2_UpdateRouteMapControlStates(void *, void *);
+int d2_ClearRadioGroup(int);
+void d2_SelectRadioGroup(int, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(int, int);
+void cm_AppendCommandSyncField(int, int, int, char *);
+void cm_SendSetObjektRoute(int, void *);
+void cm_SendClearObjektResources(int);
+int gm_SearchTable67(int);
+void d2_LayoutCenteredButtonRow(int, int, void *, int, int, int, int);
+int main_RunFrameLoop(void *, int);
+void d2_BuildCityScrollMap(void *);
+int d2_InitLandkarteDialog(void *);
+void d2_UpdateCityScrollMap(void *);
+void d2_DestroyMapDialog(void *);
 
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLDDE 0x004ad980 */
-int __cdecl d2_RunTradeRouteEditor(char *obj)
+int d2_RunTradeRouteEditor(char *obj)
 {
 	char town[0x27ac]; int forms[3]; char changed;
 

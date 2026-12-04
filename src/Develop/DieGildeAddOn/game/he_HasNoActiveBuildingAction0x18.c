@@ -1,10 +1,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 
-int __cdecl he_HasNoActiveBuildingAction0x18(unsigned short* e, char* b)
+int he_HasNoActiveBuildingAction0x18(unsigned short* e, char* b)
 {
 	HE_ACTION_RECORD* r;
 

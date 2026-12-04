@@ -9,18 +9,18 @@ extern pos14_7f4c00 gm_GameTime;
 extern float gm_BuildingCloseHours[];
 extern float gm_BuildingOpenHours[];
 
-int __cdecl gm_GetSeason(pos14_7f4c00*);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ahm_CheckFlag(char*);
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_RandomFloat01(void);
-void __cdecl ahm_SendSetFloatValue(char*, float);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
-void __cdecl he_FreeAction(char*);
+int gm_GetSeason(pos14_7f4c00*);
+char* gm_LookupEntityRecordById(int);
+int ahm_CheckFlag(char*);
+unsigned short gm_RandomMod(int);
+float gm_RandomFloat01(void);
+void ahm_SendSetFloatValue(char*, float);
+int cm_SendSetHE(int, char*);
+int he_GetActionProgress(char*, int*, float*, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0055c420 */
-void __cdecl he_RunAhmAction0x98(char* e)
+void he_RunAhmAction0x98(char* e)
 {
 	int a;
 	int b;

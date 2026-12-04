@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x00456ae0 */
-void __cdecl d2_InitDirtyRectOwner(char* p)
+void d2_InitDirtyRectOwner(char* p)
 {
 	gm_EntityMessageNoop();
 	*(char**) (p + 0xb10) = p + 0x8c;

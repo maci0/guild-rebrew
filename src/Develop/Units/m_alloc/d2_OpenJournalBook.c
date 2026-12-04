@@ -10,11 +10,11 @@ extern char str_Aufklappen_s[13];
 extern char str_Buch_Seite_i_oben_ns_nm[24];
 extern char str_Buch_Seite_i_unten_ns_nm[25];
 extern char str_f3_sv_OpenBook_b[17];
-extern void __cdecl d3_SetObjectVisible(int a0, int a1);
-extern int __cdecl d3_CreateSceneModelObject(int a0, int a1, int a2, int a3);
-extern int __cdecl d2_CreateRenderableForm(int a0, int a1, int a2);
-extern void __cdecl d3_SetFogEnabled(int a0);
-extern void __cdecl sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a6);
+extern void d3_SetObjectVisible(int a0, int a1);
+extern int d3_CreateSceneModelObject(int a0, int a1, int a2, int a3);
+extern int d2_CreateRenderableForm(int a0, int a1, int a2);
+extern void d3_SetFogEnabled(int a0);
+extern void sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a6);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
 #define D2_BOOK_FORM_TABLE_BASE 0xfdd744
@@ -23,7 +23,7 @@ extern void __cdecl sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDE 0x0051d530 */
-int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
+int *d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
 {
     int *blk;
     int *v3;

@@ -1,8 +1,8 @@
-void __cdecl d2_BlitShape(int, int, int, char*);
-void __cdecl d2_BlitShape(int, int, int, char*);
+void d2_BlitShape(int, int, int, char*);
+void d2_BlitShape(int, int, int, char*);
 
 /* ADDRESS: GOLDTL 0x00479ed0 */
-int __cdecl shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx)
+int shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx)
 {
 	char* e;
 	char save;
@@ -18,7 +18,7 @@ int __cdecl shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx
 }
 
 /* ADDRESS: GOLDTL 0x00479f20 */
-int __cdecl shp_SuppressBankEntryDraw(int x, int y, int surface, char* h, int idx)
+int shp_SuppressBankEntryDraw(int x, int y, int surface, char* h, int idx)
 {
 	char* e;
 	char save;

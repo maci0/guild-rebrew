@@ -61,15 +61,15 @@ extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-int __cdecl main_RunFrameLoop(void*, int);
-char __cdecl gm_GetRangeStatId(int, int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+int main_RunFrameLoop(void*, int);
+char gm_GetRangeStatId(int, int);
+void cm_SendCopyEntityData(struct msg*);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define PROFESSION_FORM ((char*) 0x62d660)
@@ -93,7 +93,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005bce80 */
-int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
+int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 {
 	Ent* e = actor;
 	Req* p = request;

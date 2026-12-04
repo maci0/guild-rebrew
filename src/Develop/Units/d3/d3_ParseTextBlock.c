@@ -1,7 +1,7 @@
 #include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 
-typedef void (__cdecl* Handler)(void*, int);
+typedef void (* Handler)(void*, int);
 
 // SIZE 0xc
 typedef struct {
@@ -10,11 +10,11 @@ typedef struct {
 	int sub;
 } Entry;
 
-int __cdecl d3_LookupParserToken(char*, Entry*, int);
+int d3_LookupParserToken(char*, Entry*, int);
 
 
 /* ADDRESS: GOLDTL 0x0044cdb0 */
-void __cdecl d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
+void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
 {
 	char line[0x100];
 	char tmp[0x100];

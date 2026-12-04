@@ -8,21 +8,21 @@ struct sel {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_BuildPersonStatusDesc(struct sel*);
-float __cdecl gm_GetEntityAge(unsigned short);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_BuildPersonStatusDesc(struct sel*);
+float gm_GetEntityAge(unsigned short);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
+void d2_DispatchTutorialInput(int, int, int, int);
 
-int __cdecl d2_CreatePersonTooltip(ENTITY_SLOT* entity)
+int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 {
 	int dlg;
 	struct sel info;

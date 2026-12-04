@@ -1,12 +1,12 @@
-int __cdecl d3_GetSceneContextIndex(char*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_DestroyObject(void*);
-char* __cdecl d3_SpawnModelObject(int, float*, float*, int);
-void __cdecl d3_UpdateObjectLighting(char*);
-void __cdecl d3_AttachObjectBone(char*, char*);
+int d3_GetSceneContextIndex(char*);
+void d3_SelectSceneContext(int, int);
+void d3_DestroyObject(void*);
+char* d3_SpawnModelObject(int, float*, float*, int);
+void d3_UpdateObjectLighting(char*);
+void d3_AttachObjectBone(char*, char*);
 extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLD 0x00406c60 */
-void __cdecl ch_SetAttachedObject(char* owner, int selector, int id)
+void ch_SetAttachedObject(char* owner, int selector, int id)
 {
     char** slot = 0;
     float position[4] = {0,0,0,0};

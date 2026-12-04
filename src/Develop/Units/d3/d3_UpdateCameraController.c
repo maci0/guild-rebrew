@@ -30,10 +30,10 @@ extern char g_14cf70f;
 extern float d3_CameraPitchFraction;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_SetMouseCursorPos(int a, int b);
+void io_SetMouseCursorPos(int a, int b);
 
 /* ADDRESS: GOLDDE 0x005156d0 */
-int __cdecl d3_UpdateCameraController(void)
+int d3_UpdateCameraController(void)
 {
 	ENTITY_TABLE_ENTRY* p;
 

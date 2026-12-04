@@ -2,7 +2,7 @@
 #if defined(REBREW_GOLD)
 #include <string.h>
 #else
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #endif
 
@@ -49,12 +49,12 @@ typedef struct
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_GOLD ResizeControl;
-int __cdecl gfx_CreateSurface(int* descriptor, int flags);
-void __cdecl d2_DestroySurface(int surface);
+int gfx_CreateSurface(int* descriptor, int flags);
+void d2_DestroySurface(int surface);
 
 /* The Gold dirty-rectangle entry takes four arguments. */
-#define RESIZE_DIRTY ((void (__cdecl *)(int, int, int, int)) 0x468ea0)
-#define RESIZE_BLIT ((void (__cdecl *)(int, int, int, int, fcn_0046eda0_Surf*, int, int, fcn_0046eda0_Surf*)) 0x479470)
+#define RESIZE_DIRTY ((void (*)(int, int, int, int)) 0x468ea0)
+#define RESIZE_BLIT ((void (*)(int, int, int, int, fcn_0046eda0_Surf*, int, int, fcn_0046eda0_Surf*)) 0x479470)
 #define RESIZE_CREATE(d) ((fcn_0046eda0_Surf*) gfx_CreateSurface((int*) (d), 0xb))
 #define RESIZE_RELEASE(surface) d2_DestroySurface((int) (surface))
 #define RESIZE_WINDOWS ((fcn_0046eda0_Win*) 0xf8f120)
@@ -124,9 +124,9 @@ extern char* d2_FileObjTable;
 extern int d2_ScreenHeight;
 extern int d2_ViewportWidth;
 
-fcn_0046eda0_Surf* __cdecl d2_CreateSurface(fcn_0046eda0_Desc* d, int kind);
-void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
-void __cdecl d2_ReleaseSurface(fcn_0046eda0_Surf* s);
+fcn_0046eda0_Surf* d2_CreateSurface(fcn_0046eda0_Desc* d, int kind);
+void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
+void d2_ReleaseSurface(fcn_0046eda0_Surf* s);
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_TL ResizeControl;
 
@@ -143,7 +143,7 @@ typedef D2_CONTROL_TL ResizeControl;
 
 /* ADDRESS: GOLDTL 0x0046eda0 */
 /* ADDRESS: GOLDDE 0x004623d0 */
-void __cdecl d2_ResizeWindow(int w, int h, int win)
+void d2_ResizeWindow(int w, int h, int win)
 {
 	fcn_0046eda0_Desc d;
 	fcn_0046eda0_Win* p;

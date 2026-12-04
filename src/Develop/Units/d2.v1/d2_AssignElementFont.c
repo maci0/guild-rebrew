@@ -7,7 +7,7 @@ extern GOLD_GUI_WINDOW d2_Windows[];
 extern int g_fa6158[];
 
 /* ADDRESS: GOLD 0x004760a0 */
-void __cdecl d2_AssignElementFont(int id, int value)
+void d2_AssignElementFont(int id, int value)
 {
 	GuiEnt* s;
 

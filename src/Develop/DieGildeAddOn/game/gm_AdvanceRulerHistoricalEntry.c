@@ -7,7 +7,7 @@ extern Entry2c* hst_HistoricalRulerEntries;
 
 /* ADDRESS: GOLDTL 0x004adf80 */
 /* ADDRESS: GOLDDE 0x0049c2c0 */
-void __cdecl gm_AdvanceRulerHistoricalEntry(void)
+void gm_AdvanceRulerHistoricalEntry(void)
 {
 	int i;
 

@@ -4,13 +4,13 @@
 #include "Develop/Units/m_alloc/shp_shape_header.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
 #if defined(REBREW_GOLD)
-int __cdecl d2_GetResourceBankEntry(int, unsigned int);
-int __cdecl d2_CalcTextWidth(const char*, int);
-int __cdecl d2_QueryElementResourceSize(int, int*, int*);
+int d2_GetResourceBankEntry(int, unsigned int);
+int d2_CalcTextWidth(const char*, int);
+int d2_QueryElementResourceSize(int, int*, int*);
 #include <string.h>
 
 /* ADDRESS: GOLD 0x00473530 */
-void __cdecl d2_SetControlText(int id, char* text)
+void d2_SetControlText(int id, char* text)
 {
     GuiEnt* entry;
     char* left;
@@ -52,12 +52,12 @@ typedef struct
 extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(int p, int i);
-int __cdecl d2_MeasureTextWidth(char* s, int font);
-int __cdecl d2_GetElementResourceSize(int slot, int* w, int* h);
+D2_SHAPE_ENTRY* d2_GetBankEntry(int p, int i);
+int d2_MeasureTextWidth(char* s, int font);
+int d2_GetElementResourceSize(int slot, int* w, int* h);
 /* ADDRESS: GOLDTL 0x0046f9b0 */
 /* ADDRESS: GOLDDE 0x00462f10 */
-void __cdecl d2_SetControlText(int idx, char* text)
+void d2_SetControlText(int idx, char* text)
 {
 	D2_CTRL_TEXT_ENT* e;
 	int w;

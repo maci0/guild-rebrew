@@ -2,13 +2,13 @@
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-void __cdecl gm_ResetAllEntities(void);
+void gm_ResetAllEntities(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
-int __cdecl ahm_AllocAhmInfo(void* stream, int entity);
-int __cdecl gv_AllocGraveyardField(int entity);
-void* __cdecl realloc(void* p, unsigned int size);
-void* __cdecl memset(void* dst, int value, unsigned int count);
+int ahm_AllocAhmInfo(void* stream, int entity);
+int gv_AllocGraveyardField(int entity);
+void* realloc(void* p, unsigned int size);
+void* memset(void* dst, int value, unsigned int count);
 
 extern unsigned char* g_entity_ptr;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -18,7 +18,7 @@ extern int g_aux_entity_buffer;
 /* ADDRESS: GOLD 0x0051d580 */
 /* ADDRESS: GOLDTL 0x00522510 */
 /* ADDRESS: GOLDDE 0x0050b7e0 */
-int __cdecl ls_LoadClientBuildingEntityState(void* stream)
+int ls_LoadClientBuildingEntityState(void* stream)
 {
 	int entity_count;
 	int current_index;

@@ -16,14 +16,14 @@ extern char s_675b04[]; /* "Erde_s" */
 extern char s_675b0c[]; /* "Normal_s" */
 extern char s_6752a8[]; /* "normal_s" */
 
-int __cdecl d3_GetContextIndex(int);
-char* __cdecl sb_PrepareVoice(int, int);
-void __cdecl d3snd_PlayObjectSound(char*, void*, unsigned char, float);
+int d3_GetContextIndex(int);
+char* sb_PrepareVoice(int, int);
+void d3snd_PlayObjectSound(char*, void*, unsigned char, float);
 
 /* ADDRESS: GOLD 0x00408ab0 */
 /* ADDRESS: GOLDTL 0x004098e0 */
 /* ADDRESS: GOLDDE 0x004087e0 */
-void __cdecl ch_PlayFootstepSound(char* obj, int surface)
+void ch_PlayFootstepSound(char* obj, int surface)
 {
 	char name[0x80];
 	char* e;

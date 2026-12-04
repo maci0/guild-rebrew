@@ -4,13 +4,13 @@
 
 
 extern float d3_UnitAxisVectors[3];
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl d3_TransformDirection(char* src, float* v, float* out);
-void __cdecl d3_SetObjectRotation(char* h, float* v);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void d3_TransformPoint(char* src, char* pos, float* out);
+void d3_TransformDirection(char* src, float* v, float* out);
+void d3_SetObjectRotation(char* h, float* v);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040cc40 */
-int __cdecl SetCharacterToDummy(char** a, char** b)
+int SetCharacterToDummy(char** a, char** b)
 {
 	float v[3];
 	float c[3];

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00402b80 */
-int __cdecl ch_CountOccupiedQueueSlots(void)
+int ch_CountOccupiedQueueSlots(void)
 {
 	CH_QUEUE_SLOT* base;
 	int count;

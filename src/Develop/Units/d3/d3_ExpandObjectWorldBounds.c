@@ -1,14 +1,14 @@
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_camera.h"
 
-void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, int force);
+void d3_UpdateObjectCameraTransform(char* obj, char* cam, int force);
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateObjectLodMesh(void*);
-void __cdecl d3_InvalidateSubTreeFlags(int, int);
+void d3_UpdateObjectLodMesh(void*);
+void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00413040 */
-void __cdecl d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
+void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
 {
 	float* corner;
 	char* child;
@@ -37,7 +37,7 @@ void __cdecl d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char
 #else
 /* ADDRESS: GOLDTL 0x00414830 */
 /* ADDRESS: GOLDDE 0x00412de0 */
-void __cdecl d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
+void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
 {
 	float* corner;
 	char* child;
@@ -49,7 +49,7 @@ void __cdecl d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char
 	if ((*(unsigned char*) (entity + 0x216) & 0x20) == 0) {
 		d3_UpdateObjectCameraTransform(entity, d3_ActiveCamera, 0);
 	}
-	corner = (float*) (*(int (__cdecl**) (char*, int, int)) (*(int*) (*(int*) (entity + 0x1cc) + 0x318) + 0x1f0)) (entity, *(int*) (entity + 0x1cc), *(int*) (entity + 0x1ec) + 8);
+	corner = (float*) (*(int (**) (char*, int, int)) (*(int*) (*(int*) (entity + 0x1cc) + 0x318) + 0x1f0)) (entity, *(int*) (entity + 0x1cc), *(int*) (entity + 0x1ec) + 8);
 	if (corner != 0) {
 		for (i = 8; i != 0; i--) {
 			minBounds[0] = __min(minBounds[0], corner[0]);

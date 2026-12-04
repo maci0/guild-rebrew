@@ -6,13 +6,13 @@ typedef struct {
 } D3_PFLANZEN_MAP_ENTRY;
 // SIZE 0x18
 
-void __cdecl init_SetPflanzenMap(D3_PFLANZEN_MAP_ENTRY*, void*);
-void __cdecl d3_SetSubtreeVisible(void*, int);
+void init_SetPflanzenMap(D3_PFLANZEN_MAP_ENTRY*, void*);
+void d3_SetSubtreeVisible(void*, int);
 
 
 /* ADDRESS: GOLDTL 0x004bd150 */
 /* ADDRESS: GOLDDE 0x004aafd0 */
-void __cdecl d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
+void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)
 {
 	int i;
 

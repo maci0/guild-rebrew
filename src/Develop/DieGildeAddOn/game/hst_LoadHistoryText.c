@@ -25,12 +25,12 @@ extern int hst_HistoryTextSize;
 extern int hst_DueEventEndOffset;
 extern char hst_HistoryTextActive;
 
-int __cdecl sprintf(char* buf, const char* fmt, ...);
+int sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLD 0x004b1d20 */
 /* ADDRESS: GOLDTL 0x004b1e60 */
 /* ADDRESS: GOLDDE 0x004a0180 */
-void __cdecl hst_LoadHistoryText(void)
+void hst_LoadHistoryText(void)
 {
 	char buf[0x40];
 	int n;

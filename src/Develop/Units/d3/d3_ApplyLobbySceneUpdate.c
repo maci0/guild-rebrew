@@ -23,13 +23,13 @@ extern Rec9baa20 lb_LobbyPlayerIdTable;
 extern int g_9baa08;
 extern int d3_LobbySceneDirty;
 
-int* __cdecl d3_LookupSceneEntry(int);
-struct NET_SCENE_ENTRY* __cdecl d3_FindFreeSceneEntry(void);
+int* d3_LookupSceneEntry(int);
+struct NET_SCENE_ENTRY* d3_FindFreeSceneEntry(void);
 
 
 /* ADDRESS: GOLDTL 0x004ce430 */
 /* ADDRESS: GOLDDE 0x004bbbd0 */
-int __cdecl d3_ApplyLobbySceneUpdate(char* rec, char* out)
+int d3_ApplyLobbySceneUpdate(char* rec, char* out)
 {
 	struct NET_CHAT_LOG_PAYLOAD tmp;
 	int* r;

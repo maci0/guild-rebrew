@@ -3,10 +3,10 @@
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 extern unsigned int d3_DisplayAdapterCount;
-void* __cdecl memmove(void* dst, const void* src, unsigned int n);
+void* memmove(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDDE 0x00418000 */
-void __cdecl d3_RemoveDisplayAdapter(int idx)
+void d3_RemoveDisplayAdapter(int idx)
 {
 	m_FreeTracked(d3_DisplayAdapterTable[idx].data);
 	d3_DisplayAdapterTable[idx].data = 0;

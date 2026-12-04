@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-void __cdecl d3_BindEntitySceneObject(char*, char*, int);
+void d3_BindEntitySceneObject(char*, char*, int);
 
 /* ADDRESS: GOLDDE 0x0050b780 */
-char __cdecl d3_BindBuildingSceneObjects(char* e)
+char d3_BindBuildingSceneObjects(char* e)
 {
 	int i;
 	char* r;

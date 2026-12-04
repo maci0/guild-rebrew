@@ -18,21 +18,21 @@ typedef struct {
 	char pad3e[0x80 - 0x3e];
 } Slot;
 
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void* __cdecl gm_FindNextFilteredEntity(void);
-void* __cdecl gm_FindKind47ByOwner(int);
-char* __cdecl gm_QueryEntities(int, int, ...);
-void* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl cm_StepCommandQueue(void);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+void* gm_FindNextFilteredEntity(void);
+void* gm_FindKind47ByOwner(int);
+char* gm_QueryEntities(int, int, ...);
+void* gm_NextEntityQueryMatch(void);
+char* cm_GetCommandResult(int);
+void cm_AppendPacketFieldValue(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+int cm_SendSellObjekt(int, int, int, int, char, int);
+unsigned short gm_RandomMod(unsigned short);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x005017a0 */
 /* ADDRESS: GOLDDE 0x004ecde0 */
-void __cdecl gm_UpdateMarketStockSlots(int player)
+void gm_UpdateMarketStockSlots(int player)
 {
 	Slot rec;
 	MARKET_STOCK_SLOT* p;

@@ -12,10 +12,10 @@ typedef struct {
 
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetElementFont(int, int);
+void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x005aafc0 */
-void __cdecl d2_CreateRightAlignedText(int text, int b, int c, int d, int e)
+void d2_CreateRightAlignedText(int text, int b, int c, int d, int e)
 {
 	int idx;
 

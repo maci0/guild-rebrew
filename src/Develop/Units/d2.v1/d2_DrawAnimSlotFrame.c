@@ -1,8 +1,8 @@
-void __cdecl shp_ShowShapeFromBankMode2(int x, int y, int dst, void* rec, unsigned char frame);
-int __cdecl d2_DrawShapeFrame(int x, int y, int dst, void* rec, unsigned char frame);
+void shp_ShowShapeFromBankMode2(int x, int y, int dst, void* rec, unsigned char frame);
+int d2_DrawShapeFrame(int x, int y, int dst, void* rec, unsigned char frame);
 
 /* ADDRESS: GOLD 0x0047cda0 */
-void __cdecl d2_DrawAnimSlotFrame(int slot, int dst)
+void d2_DrawAnimSlotFrame(int slot, int dst)
 {
 	int off;
 	void* rec;

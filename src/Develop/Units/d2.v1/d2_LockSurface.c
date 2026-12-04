@@ -66,7 +66,7 @@ typedef struct D2_LOCK_SURFACE {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00479010 */
-int __cdecl d2_LockSurface(char *s)
+int d2_LockSurface(char *s)
 {
 	SURFACE_DESC479010 ddsd;
 	SURFACE479010 *surf;
@@ -103,7 +103,7 @@ int __cdecl d2_LockSurface(char *s)
 #else
 /* ADDRESS: GOLDTL 0x00475fd0 */
 /* ADDRESS: GOLDDE 0x00468380 */
-int __cdecl d2_LockSurface(D2_LOCK_SURFACE* surface)
+int d2_LockSurface(D2_LOCK_SURFACE* surface)
 {
 	D2_LOCKED_RECT lockedRect;
 

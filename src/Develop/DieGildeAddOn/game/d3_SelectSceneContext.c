@@ -1,4 +1,4 @@
-void __cdecl d3_ClearAuxSlotState();
+void d3_ClearAuxSlotState();
 extern float d3_SceneFogStart;
 extern float d3_SceneFogEnd;
 extern char d3_InteriorSupermap[];
@@ -7,15 +7,15 @@ extern char d3_SceneContextSwitched;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern void __cdecl d3_InitSceneLevel(void*);
-extern void __cdecl d3_SetNodePosition(int, void*);
-extern void __cdecl d3_SetObjectRotation(int, void*);
-extern void __cdecl d3_SetActiveCamera(int);
-extern void __cdecl d3sm_Rebuild(int, int);
-extern int __cdecl d3sm_CreateMap(int, int, int);
-extern void __cdecl d3_TraverseSceneObjects(int, int, int, int);
-extern void __cdecl gv_Free3Fields(int);
-extern int __cdecl d3_SetFog(int, int, int);
+extern void d3_InitSceneLevel(void*);
+extern void d3_SetNodePosition(int, void*);
+extern void d3_SetObjectRotation(int, void*);
+extern void d3_SetActiveCamera(int);
+extern void d3sm_Rebuild(int, int);
+extern int d3sm_CreateMap(int, int, int);
+extern void d3_TraverseSceneObjects(int, int, int, int);
+extern void gv_Free3Fields(int);
+extern int d3_SetFog(int, int, int);
 
 extern char d3_Universes[];
 extern char d3_CurrentLightingPreset[];
@@ -68,7 +68,7 @@ typedef struct {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x004432d0 */
 /* ADDRESS: GOLDDE 0x0043b720 */
-char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
+char d3_SelectSceneContext(int contextIndex, char a1)
 {
 	if (contextIndex >= 0x40)
 		return 0;

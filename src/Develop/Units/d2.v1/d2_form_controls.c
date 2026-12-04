@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 typedef GOLD_GUI_WINDOW CenterWindow;
-void __cdecl d2_MoveElement(short x, short y, int slot);
+void d2_MoveElement(short x, short y, int slot);
 
 #define CENTER_WINDOW(idx) (&((CenterWindow*) 0xf8f120)[idx])
 #define CENTER_X(w) ((w)->x)
@@ -21,13 +21,13 @@ void __cdecl d2_MoveElement(short x, short y, int slot);
 extern char d2_ScreenHalfWidth[];
 extern char d2_UiCenterScale[];
 extern int d2_ViewportWidth;
-void __cdecl d2_PositionControl(int, int, int);
+void d2_PositionControl(int, int, int);
 #include "Develop/client_types.h"
 typedef D2_FORM_RECORD Obj;
 
 extern D2_FORM_RECORD d2_Forms[];
 
-void __cdecl d2_CenterWindow(int win, unsigned char flags);
+void d2_CenterWindow(int win, unsigned char flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_CurrentFormIndex;
 extern Win_1015f40 d2_Windows[0x60];
@@ -53,7 +53,7 @@ typedef struct Slot {
 	char pad90[0x2f4 - 0x90];
 } Slot;
 
-int __cdecl d2_GetControlValue(int id);
+int d2_GetControlValue(int id);
 
 typedef int CenterWindow;
 #define CENTER_WINDOW(idx) ((CenterWindow*) ((int) &d2_Windows + (idx) * 0x3cc))
@@ -71,7 +71,7 @@ typedef int CenterWindow;
 
 /* ADDRESS: GOLDTL 0x00471c80 */
 /* ADDRESS: GOLDDE 0x00465180 */
-void __cdecl d2_CenterWindow(int idx, unsigned char flags)
+void d2_CenterWindow(int idx, unsigned char flags)
 {
 	CenterWindow* p;
 	float value;
@@ -106,19 +106,19 @@ void __cdecl d2_CenterWindow(int idx, unsigned char flags)
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00471d80 */
 /* ADDRESS: GOLDDE 0x00465280 */
-void __cdecl d2_CenterForm(int k, int flags)
+void d2_CenterForm(int k, int flags)
 {
 	d2_CenterWindow(d2_Forms[k].wins[0], flags);
 }
 
 /* ADDRESS: GOLDTL 0x00471ee0 */
-void __cdecl d2_SetControlValue(int i, int v)
+void d2_SetControlValue(int i, int v)
 {
 	*(&((D2_CONTROL_TL*)d2_Controls)[(*(int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 0x194) + i)].value_038) = v;
 }
 
 /* ADDRESS: GOLDTL 0x00471f20 */
-char* __cdecl d2_GetFormControl(int j, int k)
+char* d2_GetFormControl(int j, int k)
 {
 	D2_WIN* m;
 
@@ -130,7 +130,7 @@ char* __cdecl d2_GetFormControl(int j, int k)
 }
 
 /* ADDRESS: GOLDTL 0x00471ff0 */
-int __cdecl d2_GetFormControlValue(int j, int k)
+int d2_GetFormControlValue(int j, int k)
 {
 	D2_WIN* m;
 

@@ -6,14 +6,14 @@
 extern struct Node* hp_ProdEntryList;
 extern char s_6ab408[];
 
-void __cdecl ls_FreeList774a78(void);
+void ls_FreeList774a78(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-char* __cdecl m_alloc(int, char*);
+char* m_alloc(int, char*);
 
 /* The record zero-fill is the original's hand-written block-fill prelude;
  * recorded C memset probes did not emit it (archived docs/codegen-walls.md section 6b). */
 /* ADDRESS: GOLDDE 0x005969f0 */
-int __cdecl ls_LoadList774a78(void* fh)
+int ls_LoadList774a78(void* fh)
 {
 	int count;
 	int i;

@@ -23,7 +23,7 @@ extern int g_99f604;
 
 /* ADDRESS: GOLDDE 0x004e6a90 */
 /* ADDRESS: GOLD 0x004f88c0 */
-void __cdecl gm_PushCityHistorySample(void)
+void gm_PushCityHistorySample(void)
 {
 	memmove(((CITY_HISTORY_SAMPLE*)gm_CityHistorySamples), ((CITY_HISTORY_SAMPLE*)gm_CityHistorySamples) + 1, 15 * sizeof(CITY_HISTORY_SAMPLE));
 	((CITY_HISTORY_SAMPLE*)gm_CityHistorySamples)[15].a = g_99f5e4;

@@ -8,14 +8,14 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern char str_upgr_kerker[];
 
-char* __cdecl gm_FindPublicTreasury(int k);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_SendCopyEntityData(char* msg);
+char* gm_FindPublicTreasury(int k);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDE 0x0048caf0 */
-int __cdecl ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
+int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 {
 	char msg[0xf8];
 	char* p;

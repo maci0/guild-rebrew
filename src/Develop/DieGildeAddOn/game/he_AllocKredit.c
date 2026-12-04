@@ -25,16 +25,16 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl gm_TryRecordCrime(int, int, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0054ab80 */
-void __cdecl he_AllocKredit(char* e)
+void he_AllocKredit(char* e)
 {
 	ENTITY_SLOT* o;
 	char buf[0x200];

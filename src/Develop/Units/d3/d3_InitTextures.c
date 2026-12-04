@@ -11,10 +11,10 @@ extern int d3_TextureScrollVOffsets[32];
 extern int d3_TextureScrollLastTick;
 extern char str_d3_ts_InitTextures_tex[];
 
-void* __cdecl m_alloc(int, void*);
+void* m_alloc(int, void*);
 
 /* ADDRESS: GOLDDE 0x00450f90 */
-void __cdecl d3_InitTextures(unsigned int n, int levels)
+void d3_InitTextures(unsigned int n, int levels)
 {
 	d3_TextureRootDir = 0;
 	d3_TextureBankCount = n;

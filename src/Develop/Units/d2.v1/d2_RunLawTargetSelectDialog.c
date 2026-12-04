@@ -2,7 +2,7 @@
 extern unsigned char g_entity_base[];
 extern char str_1N3[5];
 
-int __cdecl main_RunFrameLoop(void* handler, int screen_id);
+int main_RunFrameLoop(void* handler, int screen_id);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Screen arm body for the "Gesetze\Auswahl2" dialog (laws selection).
  *
@@ -65,32 +65,32 @@ typedef struct D2_LAW_SCREEN_INFO {
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void* __cdecl d2_LoadForm(short, short, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-void __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-int __cdecl d2_ShowTxt(int, int, char*, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
+void* d2_LoadForm(short, short, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+void d2_ClearWindowChildren(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_CreateRadioGroup(int, ...);
+void d2_AddToRadioGroup(int, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+int d2_ShowTxt(int, int, char*, int);
+void d2_SetElementFont(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetElementValue(int, ...);
+void d2_SetElementEnabled(int, int);
+void d2_PositionControl(int, int, int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
+void io_FormatTextBuffer(char*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005cff20 */
 /* ADDRESS: GOLDDE 0x005b1930 */
-int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
-                         void (__cdecl* cb)(int, int))
+int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
+                         void (* cb)(int, int))
 {
 	int n;
 	int flag;

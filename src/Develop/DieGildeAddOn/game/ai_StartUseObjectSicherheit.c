@@ -28,15 +28,15 @@ typedef struct Counts {
 	int free;
 } Counts;
 
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, void* b, void* a);
+unsigned short gm_RandomMod(int n);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+int ai_SelectBestMethod(int kind, int id, int a3, void* b, void* a);
 
 /* Each arm declares its own message pair (block scope) so the pair lands in
  * the reference slots; every arm keeps its own call-and-copy tail, which c2
  * cross-jumps into one call site as in the reference. */
 /* ADDRESS: GOLDDE 0x0048a200 */
-int __cdecl ai_StartUseObjectSicherheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
+int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Slot slots[10];
 	Counts cnt;

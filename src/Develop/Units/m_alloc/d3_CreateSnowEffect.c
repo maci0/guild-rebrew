@@ -54,13 +54,13 @@ extern char str_d3t_SnowInfo[];
 extern char str_d3t_SnowFlakeList[];
 extern char str_Schneeflocke[];
 
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
-int __cdecl d3_LoadOrReuseTexture(char* name, LoadFlags flags, int a3, int a4);
-void __cdecl d3_LoadTextureSurfaceTl(int h);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
+int d3_LoadOrReuseTexture(char* name, LoadFlags flags, int a3, int a4);
+void d3_LoadTextureSurfaceTl(int h);
 
 /* ADDRESS: GOLDDE 0x00414460 */
-Snow* __cdecl d3_CreateSnowEffect(int count)
+Snow* d3_CreateSnowEffect(int count)
 {
 	Snow* s;
 	Flake* f;

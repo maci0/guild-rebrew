@@ -30,24 +30,24 @@ extern char str_fmt_i[3];
  */
 
 #if defined(REBREW_GOLD)
-char* __cdecl d2_GetResourceBankEntry(int bank, int idx);
-int __cdecl d2_DrawShapeFrame(int x, int y, void* surf, int bank, int idx);
-int __cdecl d2_DrawShapeFrameHighlighted(int x, int y, void* surf, int bank, int idx);
-void __cdecl d2_SetClipRect(int x0, int y0, int x1, int y1);
-void __cdecl d2_SetCurrentFont(int font);
-void __cdecl d2_DrawDefaultFontText(int x, int y, void* surf, char* text, int flags);
-void __cdecl d2_AddDirtyRect(int x, int y, int w, int h);
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
-void __cdecl d2_WritePixel16(int x, int y, unsigned int col, void* surf);
-void __cdecl fcn_00479b80(int x, int y, unsigned int col, void* surf);
-void __cdecl d2_DrawWrappedText(int slot, int val, char* out);
-void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, void* surf, char* text, int flags);
-int __cdecl d2_CalcTextWidth(char* text, int font);
-int __cdecl sprintf(char* buf, const char* fmt, ...);
-char* __cdecl itoa(int value, char* buf, int radix);
+char* d2_GetResourceBankEntry(int bank, int idx);
+int d2_DrawShapeFrame(int x, int y, void* surf, int bank, int idx);
+int d2_DrawShapeFrameHighlighted(int x, int y, void* surf, int bank, int idx);
+void d2_SetClipRect(int x0, int y0, int x1, int y1);
+void d2_SetCurrentFont(int font);
+void d2_DrawDefaultFontText(int x, int y, void* surf, char* text, int flags);
+void d2_AddDirtyRect(int x, int y, int w, int h);
+unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+void d2_WritePixel16(int x, int y, unsigned int col, void* surf);
+void fcn_00479b80(int x, int y, unsigned int col, void* surf);
+void d2_DrawWrappedText(int slot, int val, char* out);
+void d2_RenderWrappedText(int x, int y, int w, int h, void* surf, char* text, int flags);
+int d2_CalcTextWidth(char* text, int font);
+int sprintf(char* buf, const char* fmt, ...);
+char* itoa(int value, char* buf, int radix);
 
 /* ADDRESS: GOLD 0x0046a9f0 */
-void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
+void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 {
 	void* surface;
 	int* elem;
@@ -68,7 +68,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	char* fmt;
 	char buf[512];
 	char numBuf[32];
-	typedef void (__cdecl* BlitSubFn)(int, int, int, int, int, int, int, void*);
+	typedef void (* BlitSubFn)(int, int, int, int, int, int, int, void*);
 
 	surface = (void*) surfaceArg;
 	hoverA = 0;
@@ -360,22 +360,22 @@ extern int d2_ViewportWidth;			/* 0x01040494 */
 extern char str_67d43c[];
 extern char str_67d444[];
 
-char* __cdecl d2_GetBankEntry(char* p, int i);
-void __cdecl d2_SetClipRect(int, int, int, int);
-int __cdecl d2_DrawSpriteFromSet(int, int, int, char*, int);
-int __cdecl d2_DrawDimmedSpriteFrame(int, int, int, char*, int);
-int __cdecl d2_DrawHighlightSprite(int, int, int, char*, int);
-int __cdecl d2_QueueTexturedQuad(int, int, int, int, int, int*);
-void __cdecl d2_SetQuadVertexColor(int*, unsigned char, unsigned char, unsigned char);
-char* __cdecl d2_SelectFont(int idx);
-void __cdecl d2_GetValueGaugeStepLabel(int slot, int n, char* out);
-int __cdecl d2_MeasureTextWidth(char* text, int font);
-void __cdecl d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
-int __cdecl d2_DrawWordWrappedText(int, int, int, int, int, int, int);
-void __cdecl d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b);
-int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
-int __cdecl sprintf(char* buf, const char* fmt, ...);
-char* __cdecl itoa(int value, char* buf, int radix);
+char* d2_GetBankEntry(char* p, int i);
+void d2_SetClipRect(int, int, int, int);
+int d2_DrawSpriteFromSet(int, int, int, char*, int);
+int d2_DrawDimmedSpriteFrame(int, int, int, char*, int);
+int d2_DrawHighlightSprite(int, int, int, char*, int);
+int d2_QueueTexturedQuad(int, int, int, int, int, int*);
+void d2_SetQuadVertexColor(int*, unsigned char, unsigned char, unsigned char);
+char* d2_SelectFont(int idx);
+void d2_GetValueGaugeStepLabel(int slot, int n, char* out);
+int d2_MeasureTextWidth(char* text, int font);
+void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags);
+int d2_DrawWordWrappedText(int, int, int, int, int, int, int);
+void d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b);
+int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+int sprintf(char* buf, const char* fmt, ...);
+char* itoa(int value, char* buf, int radix);
 
 /* Native frame image; member offsets are the native frame offsets. The
  * unions are native's own scratch reuse, not extra members. */
@@ -411,7 +411,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00467920 */
 /* ADDRESS: GOLDDE 0x0045b2a0 */
-void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
+void d2_DrawValueGauge(int slotIndex, int surface)
 {
 #if defined(REBREW_GOLDDE)
 /* German operands are paired with the native TL body; storage owners remain unresolved. */

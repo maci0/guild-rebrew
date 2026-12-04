@@ -5,12 +5,12 @@
 #include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
 extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/Units/Error/error_message.h"
-void __cdecl he_AssignActionSlot(int, int, int, int);
+void he_AssignActionSlot(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004b9ca0 */
-int __cdecl cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
+int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 {
 	ENTITY_SLOT* e;
 

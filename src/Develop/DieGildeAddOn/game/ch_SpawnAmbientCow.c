@@ -5,12 +5,12 @@
 extern char str_dummy_COW[];
 extern char str_kuh_KUH[];
 
-void __cdecl d3_TransformPoint(char*, char*, float*);
+void d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl ch_CreateAction(char*, int, int);
+void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x004aa2d0 */
-void __cdecl ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
+void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 	char* o;

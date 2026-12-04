@@ -24,17 +24,17 @@ typedef struct {
 // SIZE 0xf8
 
 
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, int);
-void __cdecl cm_SendCopyEntityData(Msg *);
-float __cdecl gm_GetEntityMaxHealth(char *);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-char *__cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(char *);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void io_FormatTextBuffer(char *, int, ...);
+void he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, int);
+void cm_SendCopyEntityData(Msg *);
+float gm_GetEntityMaxHealth(char *);
+void he_AssignActionSlot(int, int, int, int);
+char *evt_FindScriptById(int);
+int evt_RequestScriptExit(char *);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 
 /* ADDRESS: GOLDDE 0x0052fdf0 */
-void __cdecl he_ResolveAccidentOutcome(char *a1, char *entity, char *a3, char *a4, int a5, float value)
+void he_ResolveAccidentOutcome(char *a1, char *entity, char *a3, char *a4, int a5, float value)
 {
 	int x0;
 	int x4;

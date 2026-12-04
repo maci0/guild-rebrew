@@ -7,7 +7,7 @@ extern unsigned char g_connections[0x264264];
 // SIZE 0x24
 typedef struct { int count; int ids[8]; } PlayerList9;
 
-int __cdecl lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
+int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 {
 	PlayerList9 list;
 	unsigned int* conn;
@@ -38,7 +38,7 @@ int __cdecl lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 /* Lobby handler: sends the lobby configuration (map, rules,
  * game settings) to a requesting client. */
 
-int __cdecl lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
+int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 {
 	int value;
 	int result;
@@ -90,7 +90,7 @@ extern int srv_MaxPlayers;
  * Iterates player slots and writes connection info into the
  * response packet. */
 
-int __cdecl lb_ExPlayerHasJoined(char* player, char* msg)
+int lb_ExPlayerHasJoined(char* player, char* msg)
 {
 	PlayerSlot* slot;
 	PlayerSlot* slot2;
@@ -199,7 +199,7 @@ join:
 /* Broadcasts a connection-state change to all active lobby
  * connections. Returns 0 on success, -1 on failure. */
 
-int __cdecl lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
+int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 {
 	unsigned int status;
 	unsigned int* conn;
@@ -234,14 +234,14 @@ int __cdecl lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned c
 
 
 extern char str_fmt_s[];
-void __cdecl io_FormatTextBuffer(void*, int, int);
-int __cdecl d2_ShowIncitingHatredDialog(char*, char*);
+void io_FormatTextBuffer(void*, int, int);
+int d2_ShowIncitingHatredDialog(char*, char*);
 
 /* arg1 = packet (byte +2 kind, +0x166, +0x1c8 flags), arg2 = player record
  * (state +0, payload +0x14, entity +0x21c). */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10013640 */
-int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
+int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 {
 	int result;
 	unsigned char* conn;
@@ -285,7 +285,7 @@ int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 #else
 /* ADDRESS: GOLD 0x004f6f10 */
 /* ADDRESS: GOLDDE 0x004e50e0 */
-int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
+int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 {
 	int state;
 	int ent;
@@ -339,7 +339,7 @@ int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
  * target entity and copies its record into the message. */
 
 /* ADDRESS: SERVERDE 0x10013720 */
-int __cdecl lb_HandleEntitySync(int player, int msg)
+int lb_HandleEntitySync(int player, int msg)
 {
 	int tab;
 	int eid;
@@ -379,7 +379,7 @@ int __cdecl lb_HandleEntitySync(int player, int msg)
 }
 
 /* ADDRESS: SERVERDE 0x100137a0 */
-int __cdecl cm_RouteCommand(unsigned int* player, unsigned char* msg)
+int cm_RouteCommand(unsigned int* player, unsigned char* msg)
 {
 	unsigned int* conn;
 	int i;
@@ -421,13 +421,13 @@ int __cdecl cm_RouteCommand(unsigned int* player, unsigned char* msg)
 	return 0;
 }
 
-int __cdecl lb_ExPlayerHasJoined(unsigned int*, unsigned char*);
-int __cdecl lb_BroadcastStateChange(unsigned int*, unsigned char*);
-int __cdecl lb_HandleEntitySync(unsigned int*, unsigned char*);
-int __cdecl cm_RouteCommand(unsigned int*, unsigned char*);
+int lb_ExPlayerHasJoined(unsigned int*, unsigned char*);
+int lb_BroadcastStateChange(unsigned int*, unsigned char*);
+int lb_HandleEntitySync(unsigned int*, unsigned char*);
+int cm_RouteCommand(unsigned int*, unsigned char*);
 
 /* ADDRESS: SERVERDE 0x10013880 */
-int __cdecl lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
+int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 {
 	char buf[0x80];
 

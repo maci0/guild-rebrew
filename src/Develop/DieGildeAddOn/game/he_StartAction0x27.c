@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-void __cdecl he_FreeAction(char*);
+void he_FreeAction(char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -7,12 +7,12 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl gm_GetBuildingTechEffect(char*, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+void gm_GetBuildingTechEffect(char*, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0054b950 */
-void __cdecl he_StartAction0x27(char* o)
+void he_StartAction0x27(char* o)
 {
 	char* e;
 

@@ -13,16 +13,16 @@ typedef struct Req {
 extern float g_100af14;
 extern float g_100af34;
 
-char* __cdecl gm_QueryEntities(int a, int b, int c, ...);
-float* __cdecl gm_LookupSpecialObject(int id);
-char* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
-int __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
-void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
+char* gm_QueryEntities(int a, int b, int c, ...);
+float* gm_LookupSpecialObject(int id);
+char* gm_StartFilteredEntitySearch(int arg_count, ...);
+int cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
+void cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
 
 /* ADDRESS: GOLD 0x0048f980 */
 /* ADDRESS: GOLDTL 0x0048ef30 */
 /* ADDRESS: GOLDDE 0x0047de00 */
-int __cdecl ai_RunAlchemistryItems(char* e, char* p, char* q)
+int ai_RunAlchemistryItems(char* e, char* p, char* q)
 {
 	float* d;
 	OBJECT_INSTANCE* s;

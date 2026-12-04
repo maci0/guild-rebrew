@@ -34,15 +34,15 @@ struct msg {
 extern pos14_7f4c00 gm_GameTime;
 
 
-char* __cdecl he_StartHandlungSearch(int, ...);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+char* he_StartHandlungSearch(int, ...);
+char* he_fn_Handlung(void);
+int cm_SendSetHE(int, char*);
+void cm_SendCopyEntityData(struct msg*);
+void gm_ModifyHealth(int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00560560 */
-void __cdecl he_StartAction0x90(char* u)
+void he_StartAction0x90(char* u)
 {
 	struct msg m;
 	char* o;

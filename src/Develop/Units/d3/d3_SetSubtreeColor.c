@@ -9,21 +9,21 @@ typedef struct {
 	unsigned char b;
 } RGB_COLOR;
 
-void __cdecl d3_VisitSceneObjects(int a, char* e, int mask, void (__cdecl* cb)(void), RGB_COLOR* c);
+void d3_VisitSceneObjects(int a, char* e, int mask, void (* cb)(void), RGB_COLOR* c);
 
 #if defined(REBREW_GOLD)
 /* Native Gold uses flags210 and sibling1f0; TL uses214 and1f4. */
 #define SUBTREE_COLOR_FLAGS 0x210
 #define SUBTREE_COLOR_LINK 0x1f0
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
-#define d3_VisitSceneObjects(scene, node, mask, callback, context) d3_VisitSceneObjectsUntilStopped((char*)(scene), node, mask, (char (__cdecl*)(char*, void*))(callback), context)
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+#define d3_VisitSceneObjects(scene, node, mask, callback, context) d3_VisitSceneObjectsUntilStopped((char*)(scene), node, mask, (char (*)(char*, void*))(callback), context)
 #else
 #define SUBTREE_COLOR_FLAGS 0x214
 #define SUBTREE_COLOR_LINK 0x1f4
 #endif
 
 /* ADDRESS: GOLDDE 0x00413240 */
-void __cdecl d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b)
+void d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b)
 {
 	RGB_COLOR c;
 	int saved;

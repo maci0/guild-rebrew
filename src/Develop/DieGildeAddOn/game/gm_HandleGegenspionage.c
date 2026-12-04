@@ -48,25 +48,25 @@ extern char s_6acd1c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void __cdecl cm_RequestModifyHealth(int, int);
-Obj* __cdecl he_StartHandlungSearch(int, int, int);
-Obj* __cdecl he_fn_Handlung(void);
-void __cdecl cm_SendSetHE(int, Obj*);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(unsigned char*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void cm_RequestModifyHealth(int, int);
+Obj* he_StartHandlungSearch(int, int, int);
+Obj* he_fn_Handlung(void);
+void cm_SendSetHE(int, Obj*);
+void cm_SendCopyEntityData(struct msg*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(unsigned char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005b8a50 */
-int __cdecl gm_HandleGegenspionage(unsigned char* e)
+int gm_HandleGegenspionage(unsigned char* e)
 {
 	int cancel;
 	int ok;

@@ -7,18 +7,18 @@ typedef struct GM_MSG33_REQUEST {
 	unsigned short f4;
 } GM_MSG33_REQUEST;
 
-int __cdecl gm_RandomMod(int a0);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_HasActiveSpecialObject(void* p, int n);
-int __cdecl gm_DeductRandomBuildingGood(void* q, int* out, float f);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-void __cdecl io_FormatTextBuffer(char* out, int fmt, ...);
-void __cdecl fcn_00545e80(int a0, int a1, char* s, int flag, int a4,
+int gm_RandomMod(int a0);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_HasActiveSpecialObject(void* p, int n);
+int gm_DeductRandomBuildingGood(void* q, int* out, float f);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a0, int a1, int a2);
+void io_FormatTextBuffer(char* out, int fmt, ...);
+void fcn_00545e80(int a0, int a1, char* s, int flag, int a4,
                          int a5, int a6, int a7, int a8);
 
 /* ADDRESS: GOLDTL 0x004bae40 */
 /* ADDRESS: GOLDDE 0x004a8ee0 */
-int __cdecl gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
+int gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 {
 	int n;
 	float f0;

@@ -8,9 +8,9 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(unsigned short n);
+unsigned short gm_RandomMod(unsigned short n);
 
-HEAD_SET* __cdecl gm_PickRandomWorkerHeadSet(void)
+HEAD_SET* gm_PickRandomWorkerHeadSet(void)
 {
 	switch (gm_RandomMod(4)) {
 	case 0:

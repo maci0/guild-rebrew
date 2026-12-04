@@ -1,9 +1,9 @@
 
 
 #include "Develop/Unassigned/video_list_node.h"
-VIDEO_LIST_NODE* __cdecl FindVideoById(int);
+VIDEO_LIST_NODE* FindVideoById(int);
 
-int __cdecl SetVideoUserData(int id, int data)
+int SetVideoUserData(int id, int data)
 {
 	VIDEO_LIST_NODE* node;
 

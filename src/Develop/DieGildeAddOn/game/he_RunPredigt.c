@@ -21,28 +21,28 @@ typedef struct {
 extern PredigtEntityRecord gm_EntitySlotTable[];
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl he_FreeAction(int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl gm_ResolveEntityById(int*, int, int, int);
-int __cdecl cm_SendSetHE(int, int);
-void __cdecl gm_AddTime(int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_LookupEntityRecordById(int);
+void he_FreeAction(int);
+int cm_GetCommandStatus(int);
+void gm_ResolveEntityById(int*, int, int, int);
+int cm_SendSetHE(int, int);
+void gm_AddTime(int, int, int, int);
+int gm_QueryEntities(int, int, ...);
+int gm_RandomMod(int);
+int gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern char str_empty[];
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_ApplyPredigtCollection(int, PredigtCollectionResult*);
-int __cdecl io_FormatTextBuffer(char*, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl ai_SelectThemaPredigt(PredigtEntityRecord*, int);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int gm_ApplyPredigtCollection(int, PredigtCollectionResult*);
+int io_FormatTextBuffer(char*, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int ai_SelectThemaPredigt(PredigtEntityRecord*, int);
 
 /* ADDRESS: GOLDTL 0x0054a6a0 */
 /* ADDRESS: GOLDDE 0x00530b80 */
-void __cdecl he_RunPredigt(int action)
+void he_RunPredigt(int action)
 {
 	int v2;
 	int v3;

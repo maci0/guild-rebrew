@@ -7,12 +7,12 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-void __cdecl cm_SendCopyEntityData(char* msg);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004905f0 */
 /* ADDRESS: GOLDTL 0x0048fba0 */
 /* ADDRESS: GOLDDE 0x0047ea70 */
-int __cdecl ai_RunDeathPact(char* actor, char* home, int req, char* out)
+int ai_RunDeathPact(char* actor, char* home, int req, char* out)
 {
 	char msg[0xf8];
 

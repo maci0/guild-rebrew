@@ -11,10 +11,10 @@ typedef struct
 // SIZE 0x24d
 
 
-void* __cdecl gm_LookupEntityRecordById(int);
+void* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x004d8c20 */
-void* __cdecl ahm_GetWorkshopOwner(BUILDING_RECORD* building)
+void* ahm_GetWorkshopOwner(BUILDING_RECORD* building)
 {
 	int* idPtr;
 

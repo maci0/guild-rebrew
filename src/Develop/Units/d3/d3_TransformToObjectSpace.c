@@ -4,10 +4,10 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 
 struct Node;
-void __cdecl d3_TransformPoint(struct Node*, float*, float*);
+void d3_TransformPoint(struct Node*, float*, float*);
 
 /* ADDRESS: GOLDDE 0x0044adf0 */
-void __cdecl d3_TransformToObjectSpace(char* o, float* v, float* out)
+void d3_TransformToObjectSpace(char* o, float* v, float* out)
 {
 	float t[4];
 	float a;

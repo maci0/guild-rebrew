@@ -14,21 +14,21 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity.h"
 extern char* gm_CityEntity;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_EnqueueStagedPacket(void*);
-void __cdecl cut_ExecuteCutscene(void*);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_RandomMod(unsigned short);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetForm(int, int);
+void cm_SendCopyEntityData(void*);
+void cm_EnqueueStagedPacket(void*);
+void cut_ExecuteCutscene(void*);
+void gm_AddTime(void*, int, int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int gm_RandomMod(unsigned short);
 
-void __cdecl d2_RunTheatreCutscenePicker(void)
+void d2_RunTheatreCutscenePicker(void)
 {
 	char msg[0xf8];
 	char m[0x114];

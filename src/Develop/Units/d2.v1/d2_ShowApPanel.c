@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Panel_Panel_AP[15];
-extern int __cdecl d2_LoadForm(int a, int b, char *name);
-void __cdecl d2_CenterDialogWindows(int obj);
-void __cdecl d2_SetForm(int obj, int a);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetControlValue(int key);
-int __cdecl main_RunFrameLoop(void *proc, int msg);
-void __cdecl d2_DestroyForm(int obj);
+extern int d2_LoadForm(int a, int b, char *name);
+void d2_CenterDialogWindows(int obj);
+void d2_SetForm(int obj, int a);
+int io_AppendText(char*, ...);
+int d2_GetControlValue(int key);
+int main_RunFrameLoop(void *proc, int msg);
+void d2_DestroyForm(int obj);
 
 /* ADDRESS: GOLDTL 0x005c4dc0 */
-void __cdecl d2_ShowApPanel(void)
+void d2_ShowApPanel(void)
 {
 	int dlg;
 	int i;

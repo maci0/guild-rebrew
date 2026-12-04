@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -18,14 +18,14 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(char*, int);
-float __cdecl gm_RandomFloat01(void);
+void io_FormatTextBuffer(char*, int, ...);
+char* d2_OpenTargetPicker(Req*, char*, int, int);
+char* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(char*, int);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDE 0x005c0060 */
-int __cdecl gm_ObjApplyAction0x5b(char* e, char* action)
+int gm_ObjApplyAction0x5b(char* e, char* action)
 {
 	Req req;
 	char text[0x200];

@@ -9,7 +9,7 @@ typedef struct Seq {
 
 
 /* ADDRESS: GOLDDE 0x00495950 */
-short __cdecl gm_StepCardGameRound(void)
+short gm_StepCardGameRound(void)
 {
 	switch (((Seq*)gm_CardGameState)->state) {
 	case 0:

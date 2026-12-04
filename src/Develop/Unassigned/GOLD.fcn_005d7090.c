@@ -2,7 +2,7 @@
 
 extern void * d2_Controls;
 /* ADDRESS: GOLD 0x005d7090 */
-int __cdecl d2_AddDialogChoiceButton(int a, int b, int c)
+int d2_AddDialogChoiceButton(int a, int b, int c)
 {
 	int r;
 	int off;

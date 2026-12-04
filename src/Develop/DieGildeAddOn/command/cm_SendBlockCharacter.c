@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b4320 */
-void __cdecl cm_SendBlockCharacter(int entityId, int delta, int vacateOffices)
+void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices)
 {
 	char buf[0x9c];
 

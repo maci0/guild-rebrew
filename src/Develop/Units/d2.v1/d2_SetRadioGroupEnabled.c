@@ -3,7 +3,7 @@
 extern D2_RADIO_GROUP g_102cbc4[8];
 
 /* ADDRESS: GOLDTL 0x00469540 */
-void __cdecl d2_SetRadioGroupEnabled(int g, int flag)
+void d2_SetRadioGroupEnabled(int g, int flag)
 {
 	int j;
 

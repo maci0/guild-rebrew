@@ -16,26 +16,26 @@ extern char* d3_CurrentFloor;
 extern char* d3_InteriorSupermap;
 extern int d3_ShadowSupermapDepth;
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl CloseVfsStream(void* stream);
-int __cdecl vfs_ReadByte(void* stream, void* dst);
-char* __cdecl vfs_ReadCString(void* stream, char* dst);
-int __cdecl vfs_ReadDword(void* stream, void* dst);
-int __cdecl fcn_004011f0(void* stream, void* dst);
-void __cdecl vfs_ReadVec3(void* stream, void* dst);
-void __cdecl ReportClientMessage(const char* msg);
-void __cdecl d3_SetNodePosition(char* object, int* vector);
-void __cdecl d3_SetObjectRotation(char* object, int* vector);
-char* __cdecl d3_NextVisibleSceneNode(char* object);
-void __cdecl d3_DisposeObject(char* object);
-void __cdecl d3_RegisterSceneObjectTl(char* object);
-char* __cdecl d3_CloneObject(char* object);
-int __cdecl d3_GetSceneVersionSlotCount(unsigned version);
-char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
-char* __cdecl d3_int_io_LoadFloor(void* stream, int version);
-void __cdecl d3sm_Rebuild(char* resource, int mode);
-void __cdecl gv_Free3Fields(int* slot);
-int __cdecl _strcmpi(const char* a, const char* b);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+int CloseVfsStream(void* stream);
+int vfs_ReadByte(void* stream, void* dst);
+char* vfs_ReadCString(void* stream, char* dst);
+int vfs_ReadDword(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
+void vfs_ReadVec3(void* stream, void* dst);
+void ReportClientMessage(const char* msg);
+void d3_SetNodePosition(char* object, int* vector);
+void d3_SetObjectRotation(char* object, int* vector);
+char* d3_NextVisibleSceneNode(char* object);
+void d3_DisposeObject(char* object);
+void d3_RegisterSceneObjectTl(char* object);
+char* d3_CloneObject(char* object);
+int d3_GetSceneVersionSlotCount(unsigned version);
+char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
+char* d3_int_io_LoadFloor(void* stream, int version);
+void d3sm_Rebuild(char* resource, int mode);
+void gv_Free3Fields(int* slot);
+int _strcmpi(const char* a, const char* b);
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never
  * touches the fourth float; only x/y/z reach the scene tables. */
@@ -48,7 +48,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00448360 */
 /* ADDRESS: GOLDDE 0x0043fae0 */
-char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
+char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 {
 	char name[256];
 	VEC4 vec;

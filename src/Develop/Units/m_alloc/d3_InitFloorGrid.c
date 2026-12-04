@@ -1,6 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_InitializeGridCell(char* cell, int a, unsigned char b);
-void __cdecl d3_BuildFloorGeometry(void* g);
+void d3_InitializeGridCell(char* cell, int a, unsigned char b);
+void d3_BuildFloorGeometry(void* g);
 
 static __inline void fill0(char* dst, int size)
 {
@@ -55,7 +55,7 @@ typedef struct {
 // FUNCTION: GOLDTL 0x0043f6b0
 
 /* ADDRESS: GOLDDE 0x00438260 */
-void __cdecl d3_InitFloorGrid(Grid* g)
+void d3_InitFloorGrid(Grid* g)
 {
 	int i;
 	int j;

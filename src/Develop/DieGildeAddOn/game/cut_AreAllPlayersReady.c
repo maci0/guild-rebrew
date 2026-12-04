@@ -13,9 +13,9 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl gm_LookupEntityRecordById(int);
+void* gm_LookupEntityRecordById(int);
 
-int __cdecl cut_AreAllPlayersReady(unsigned char* a1)
+int cut_AreAllPlayersReady(unsigned char* a1)
 {
 	int i;
 	int r;

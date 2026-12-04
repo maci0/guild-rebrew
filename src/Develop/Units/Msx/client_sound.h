@@ -32,16 +32,16 @@ extern Chan_14cc460* tp_msx_MusicTrack;
 /* Read-only eight-byte scale view; native storage owner is unresolved. */
 extern const double dbl_0_0254;
 
-void __cdecl d3snd_SetVoiceFlag0x10(int* voice, int enabled);
-SOUND_SOURCE* __cdecl d3snd_FindFreeSource(void);
-SOUND_SOURCE* __cdecl d3snd_AttachSoundSource(char* voice, char* objekt, int volume, float range);
-void __cdecl d3snd_StopSourceVoice(SOUND_SOURCE* source);
-void __cdecl d3_UpdateSoundSourcePan(SOUND_SOURCE* source);
-void __cdecl d3_UpdateSoundSourceVolume(SOUND_SOURCE* source);
+void d3snd_SetVoiceFlag0x10(int* voice, int enabled);
+SOUND_SOURCE* d3snd_FindFreeSource(void);
+SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, float range);
+void d3snd_StopSourceVoice(SOUND_SOURCE* source);
+void d3_UpdateSoundSourcePan(SOUND_SOURCE* source);
+void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source);
 
-int __cdecl d3snd_PlayObjectSound(char* obj, void* label, int mode, float amount);
+int d3snd_PlayObjectSound(char* obj, void* label, int mode, float amount);
 
-void __cdecl PlayEntitySound(char* cmd);
+void PlayEntitySound(char* cmd);
 
-int __cdecl PlaySample3D(int* a, int* b, int* c, int* d);
+int PlaySample3D(int* a, int* b, int* c, int* d);
 #endif

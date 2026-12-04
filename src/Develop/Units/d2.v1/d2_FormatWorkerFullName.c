@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_s_s_s[];
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x00571680 */
-void __cdecl d2_FormatWorkerFullName(void* record, void* output)
+void d2_FormatWorkerFullName(void* record, void* output)
 {
 	if (*(int*) ((char*) record + 0x2c) != 0) {
 		if (*(int*) ((char*) record + 0x38) == 0) {

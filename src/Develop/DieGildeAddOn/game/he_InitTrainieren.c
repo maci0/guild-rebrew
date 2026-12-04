@@ -7,15 +7,15 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl he_AssignActionSlot(char*, char*, int, char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl he_FreeAction(char*);
+char* gm_LookupEntityRecordById(int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_QueryEntities(int, int, int, int, int);
+void he_AssignActionSlot(char*, char*, int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00546f00 */
-void __cdecl he_InitTrainieren(char* u)
+void he_InitTrainieren(char* u)
 {
 	ENTITY_SLOT* h;
 	char* e;

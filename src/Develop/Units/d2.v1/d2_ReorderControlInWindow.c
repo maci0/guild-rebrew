@@ -4,7 +4,7 @@
 extern GuiEnt** d2_ZOrderStack;
 
 /* ADDRESS: GOLD 0x004730d0 */
-void __cdecl d2_ReorderControlInWindow(int index, char* owner)
+void d2_ReorderControlInWindow(int index, char* owner)
 {
 	int i;
 	char* p;

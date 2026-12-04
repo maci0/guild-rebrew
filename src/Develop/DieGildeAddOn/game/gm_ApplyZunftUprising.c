@@ -5,18 +5,18 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char g_slot_table[2];
-float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-int __cdecl he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
+float gm_RandomFloat01(void);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void gm_ModifyHealth(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+int he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
 
 /* Inferred name; native Gold guild-uprising command handler. */
 /* ADDRESS: GOLD 0x004e9a00 */
-int __cdecl gm_ApplyZunftUprising(char* e, int* msg)
+int gm_ApplyZunftUprising(char* e, int* msg)
 {
 	BUILDING_RECORD* h;
 	int cnt;
@@ -68,7 +68,7 @@ int __cdecl gm_ApplyZunftUprising(char* e, int* msg)
 	}
 	if (e[2] == 6) {
 		io_FormatTextBuffer(buf, 0x1661, h->slot_index.u16, h);
-		((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+		((int (*)(char*, int))0x521180)(buf, 0);
 	}
 	return 1;
 }

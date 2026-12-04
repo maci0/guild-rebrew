@@ -5,7 +5,7 @@
 
 
 /* ADDRESS: GOLDTL 0x004245b0 */
-int __cdecl sbs_UnloadSoundBanks(char* name)
+int sbs_UnloadSoundBanks(char* name)
 {
 	char* e;
 	char* prev;

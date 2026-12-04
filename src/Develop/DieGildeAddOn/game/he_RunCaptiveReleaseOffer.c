@@ -4,20 +4,20 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_GameTime[];
 extern char str_Berufe_Messagebox_Meisterpruefung[];
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CompareGameTime(void*, int);
-void __cdecl d2_CreateActionPopupSlot(int, int, int, int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CloseActionPopup(int);
-void __cdecl he_FreeAction(int);
-void __cdecl io_FormatTextBuffer(char*, int, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_CompareGameTime(void*, int);
+void d2_CreateActionPopupSlot(int, int, int, int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CloseActionPopup(int);
+void he_FreeAction(int);
+void io_FormatTextBuffer(char*, int, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00566d00 */
 /* ADDRESS: GOLDDE 0x0054cd40 */
-void __cdecl he_RunCaptiveReleaseOffer(int action)
+void he_RunCaptiveReleaseOffer(int action)
 {
 	char buf[256];
 	ENTITY_SLOT* a;

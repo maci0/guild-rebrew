@@ -3,19 +3,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
-char* __cdecl d3sm_GetObjectSuperMap(char*);
-int __cdecl d3_GetContextIndex(int);
+char* d3sm_GetObjectSuperMap(char*);
+int d3_GetContextIndex(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+void d3_SelectSceneContext(int, int);
+void d3_TransformPoint(char*, char*, float*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
 
 /* Steps a walk-to-exit event: queues a walk to the room's exit cell. */
 /* ADDRESS: GOLD 0x0040a9c0 */
 /* ADDRESS: GOLDTL 0x0040b7f0 */
 /* ADDRESS: GOLDDE 0x0040a6f0 */
-void __cdecl ch_RunWalkToRandomDummy(char* ev)
+void ch_RunWalkToRandomDummy(char* ev)
 {
 	char* map;
 	char* door;

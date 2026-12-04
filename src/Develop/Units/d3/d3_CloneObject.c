@@ -29,13 +29,13 @@ typedef struct Obj {
 } Obj;
 
 
-void __cdecl d3_InitSceneObject(char* o);
-void __cdecl d3_AddObjectDrawData(char* o);
-void __cdecl d3_SetNodePosition(char* o, int* v);
-void __cdecl d3_SetObjectRotation(char* o, int* v);
+void d3_InitSceneObject(char* o);
+void d3_AddObjectDrawData(char* o);
+void d3_SetNodePosition(char* o, int* v);
+void d3_SetObjectRotation(char* o, int* v);
 
 /* ADDRESS: GOLD 0x0043d180 */
-char* __cdecl d3_CloneObject(char* object)
+char* d3_CloneObject(char* object)
 {
 	Obj* src;
 	Obj* o;
@@ -85,7 +85,7 @@ char* __cdecl d3_CloneObject(char* object)
 		*(int*) (o->ext + 0x954) = *(int*) (src->ext + 0x954);
 		*(int*) (o->ext + 0x958) = *(int*) (src->ext + 0x958);
 		if (*(unsigned char*) (src->ext + 0x96c) > 0) {
-			((void (__cdecl*)(char*, int, int))0x44cbb0)((char*)o, 0, *(int*)(src->ext + 0x104));
+			((void (*)(char*, int, int))0x44cbb0)((char*)o, 0, *(int*)(src->ext + 0x104));
 		}
 	}
 	{
@@ -132,16 +132,16 @@ typedef struct Obj {
 } Obj;
 // SIZE 0x228
 
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl d3_InitSceneObject(Obj* o);
-void __cdecl d3_AddObjectDrawData(Obj* o);
-void __cdecl d3_SetNodePosition(Obj* o, V8* v);
-void __cdecl d3_SetObjectRotation(Obj* o, V6* v);
-void __cdecl d3_AttachCachedModelParts(Obj* o, int a, int id);
+void* m_alloc(int size, char* tag);
+void d3_InitSceneObject(Obj* o);
+void d3_AddObjectDrawData(Obj* o);
+void d3_SetNodePosition(Obj* o, V8* v);
+void d3_SetObjectRotation(Obj* o, V6* v);
+void d3_AttachCachedModelParts(Obj* o, int a, int id);
 
 /* ADDRESS: GOLDTL 0x0043a140 */
 /* ADDRESS: GOLDDE 0x00433050 */
-Obj* __cdecl d3_CloneObject(Obj* src)
+Obj* d3_CloneObject(Obj* src)
 {
 	Obj* o;
 	Obj* r;

@@ -3,11 +3,11 @@
 extern unsigned char* lpGebaeudePROT;
 
 extern char* g_item_def_table;
-unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-float __cdecl eval_ObjektPreis2Credits(int, unsigned char);
+unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
+float eval_ObjektPreis2Credits(int, unsigned char);
 
 /* ADDRESS: GOLD 0x00509b40 */
-int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
+int gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 {
 	unsigned char* row;
 	unsigned short* words;
@@ -67,12 +67,12 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
-float __cdecl eval_ObjektPreis2Credits(int, unsigned char);
-char* __cdecl gm_QueryEntities(int, int, int, int);
+float eval_ObjektPreis2Credits(int, unsigned char);
+char* gm_QueryEntities(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0050cf50 */
 /* ADDRESS: GOLDDE 0x004f7ce0 */
-int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
+int gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 {
 	char* record;
 	OBJECT_INSTANCE* query_result;

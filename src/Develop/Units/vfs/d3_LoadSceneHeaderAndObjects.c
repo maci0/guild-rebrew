@@ -20,18 +20,18 @@ extern struct VFS_DIR* vfs_RootDir;
 extern VECTOR3 d3_SceneLightingVec;
 extern char d3_CurrentLightingPreset[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl fcn_004011f0(void* stream, void* dst);
-int __cdecl vfs_ReadDword(void* stream, void* dst);
-void __cdecl vfs_ReadVec3(void* stream, void* dst);
-int __cdecl vfs_ReadByte(void* stream, void* dst);
-int __cdecl d3_GetSceneVersionSlotCount(int);
-void __cdecl rd_object(void*, int, int, int);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
+void vfs_ReadVec3(void* stream, void* dst);
+int vfs_ReadByte(void* stream, void* dst);
+int d3_GetSceneVersionSlotCount(int);
+void rd_object(void*, int, int, int);
 #include "Develop/Units/vfs/vfs.h"
 
 
 /* ADDRESS: GOLDTL 0x00446df0 */
-void __cdecl d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
+void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 {
 	void* s;
 	int ver;

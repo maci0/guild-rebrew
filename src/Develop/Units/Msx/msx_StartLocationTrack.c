@@ -13,13 +13,13 @@ extern char msx_LocationTrackLogBuf[];
 extern char s_68a14c[];
 extern char s_68a130[];
 
-int __cdecl gm_GetSeason(int*);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short __cdecl gm_RandomMod(int);
+int gm_GetSeason(int*);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004c2100 */
 /* ADDRESS: GOLDDE 0x004afc20 */
-void __cdecl msx_StartLocationTrack(void)
+void msx_StartLocationTrack(void)
 {
 	unsigned char* e;
 	int kind;

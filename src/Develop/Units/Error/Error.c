@@ -14,7 +14,7 @@ extern char g_crash_dump_all_frames; /* 0x117660e0 - byte access in this TU */
 extern int g_owner_window;
 extern char g_log_message_buffer[];
 
-__declspec(noreturn) void __cdecl exit(int);
+__declspec(noreturn) void exit(int);
 
 #if !defined(REBREW_SERVER)
 extern int g_6b6f48;
@@ -27,17 +27,17 @@ extern char s_LogFile_has_been_deleted[];
 extern char s_error_log_banner[];
 #endif
 
-void __cdecl DispatchLogOutput(const char* text, int output_mask, int severity);
+void DispatchLogOutput(const char* text, int output_mask, int severity);
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-int __stdcall CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers);
+int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers);
 #elif defined(REBREW_GOLD)
-int __stdcall CrashDumpClientUnhandledExceptionFilter(struct _EXCEPTION_POINTERS* info);
+int WINAPI CrashDumpClientUnhandledExceptionFilter(struct _EXCEPTION_POINTERS* info);
 #endif
-unsigned char __cdecl EmitCrashModuleLine(int*);
-char* __cdecl GetDebugRecordByIndex(char* arg1, unsigned int arg2);
-char __cdecl check_memory_protection(unsigned int);
-char __cdecl AnalyzeInstruction(int, int, int, int*);
-void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
+unsigned char EmitCrashModuleLine(int*);
+char* GetDebugRecordByIndex(char* arg1, unsigned int arg2);
+char check_memory_protection(unsigned int);
+char AnalyzeInstruction(int, int, int, int*);
+void LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
 
 #if defined(REBREW_SERVER)
 int g_log_level_table[3] = {
@@ -110,7 +110,7 @@ char g_log_default_name[12] = {
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10002640 */
 /* ADDRESS: SERVERDE 0x10002620 */
-void __cdecl DispatchLogOutput(const char* msg, int flags, int level)
+void DispatchLogOutput(const char* msg, int flags, int level)
 {
 	char buf[260];
 	unsigned int written;
@@ -160,7 +160,7 @@ void __cdecl DispatchLogOutput(const char* msg, int flags, int level)
 /* ADDRESS: GOLD 0x004214a0 */
 /* ADDRESS: GOLDTL 0x0041caa0 */
 /* ADDRESS: GOLDDE 0x0041a740 */
-void __cdecl DispatchLogOutput(const char* msg, int flags_arg, int level)
+void DispatchLogOutput(const char* msg, int flags_arg, int level)
 {
 	char buf[260];
 	unsigned int written;
@@ -664,7 +664,7 @@ next_frame:
 done_walk:
 
 							if (g_crash_callback) {
-								((void (__cdecl*)(void*)) g_crash_callback)(hCrashLog);
+								((void (*)(void*)) g_crash_callback)(hCrashLog);
 								fCanContinue = 1;
 							}
 							WriteFile(hCrashLog, &szLine[2], 1, &nBytesWritten, 0);
@@ -695,7 +695,7 @@ done_walk:
 	}
 
 	if (g_crash_callback && !fCanContinue) {
-		((void (__cdecl*)(int)) g_crash_callback)(-1);
+		((void (*)(int)) g_crash_callback)(-1);
 	}
 	UnhandledExceptionFilter(pExceptionPointers);
 
@@ -706,7 +706,7 @@ done_walk:
  * shares the single VirtualFree(pDbgBuf) and CloseHandle(hDbgFile) tail. */
 /* ADDRESS: GOLDTL 0x0041cbc0 */
 /* ADDRESS: GOLDDE 0x0041a860 */
-int __stdcall CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers)
+int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers)
 {
 	unsigned int nBytesWritten;
 	char fCanContinue;
@@ -975,7 +975,7 @@ next_frame:
 done_walk:
 
 							if (g_crash_callback) {
-								((void (__cdecl*)(void*)) g_crash_callback)(hCrashLog);
+								((void (*)(void*)) g_crash_callback)(hCrashLog);
 								fCanContinue = 1;
 							}
 							WriteFile(hCrashLog, &szLine[2], 1, &nBytesWritten, 0);
@@ -991,7 +991,7 @@ done_walk:
 	}
 
 	if (g_crash_callback && !fCanContinue) {
-		((void (__cdecl*)(int)) g_crash_callback)(-1);
+		((void (*)(int)) g_crash_callback)(-1);
 	}
 	UnhandledExceptionFilter(pExceptionPointers);
 
@@ -1004,7 +1004,7 @@ done_walk:
 /* ADDRESS: GOLDTL 0x0041d350 */
 /* ADDRESS: GOLDDE 0x0041aff0 */
 /* ADDRESS: SERVERDE 0x10002ed0 */
-unsigned char __cdecl EmitCrashModuleLine(int* st)
+unsigned char EmitCrashModuleLine(int* st)
 {
 	int* mod;
 	int* entry;
@@ -1095,7 +1095,7 @@ found:
 /* ADDRESS: GOLDTL 0x0041d4d0 */
 /* ADDRESS: GOLDDE 0x0041b170 */
 /* ADDRESS: SERVERDE 0x10003050 */
-char* __cdecl GetDebugRecordByIndex(char* arg1, unsigned int arg2)
+char* GetDebugRecordByIndex(char* arg1, unsigned int arg2)
 {
 	char* result;
 
@@ -1120,7 +1120,7 @@ char* __cdecl GetDebugRecordByIndex(char* arg1, unsigned int arg2)
 /* ADDRESS: GOLDTL 0x0041d500 */
 /* ADDRESS: GOLDDE 0x0041b1a0 */
 /* ADDRESS: SERVERDE 0x10003080 */
-char __cdecl check_memory_protection(unsigned int protect)
+char check_memory_protection(unsigned int protect)
 {
 	MEMORY_BASIC_INFORMATION mbi;
 
@@ -1148,7 +1148,7 @@ char __cdecl check_memory_protection(unsigned int protect)
 /* ADDRESS: GOLDTL 0x0041d5f0 */
 /* ADDRESS: GOLDDE 0x0041b290 */
 /* ADDRESS: SERVERDE 0x10003170 */
-char __cdecl AnalyzeInstruction(int arg1, int arg2, int arg3, int* arg4)
+char AnalyzeInstruction(int arg1, int arg2, int arg3, int* arg4)
 {
 	*arg4 = 0;
 	if (arg2 >= 5 && *(unsigned char *) (arg1 - 5) == 0xe8) {
@@ -1171,7 +1171,7 @@ char __cdecl AnalyzeInstruction(int arg1, int arg2, int arg3, int* arg4)
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10003320 */
 /* ADDRESS: SERVERDE 0x10003230 */
-void __cdecl InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
+void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 {
 	int now;
 	char buf[0x104]; /* target frame: now@0, buf@4..0x108, path@0x108 */
@@ -1221,7 +1221,7 @@ void __cdecl InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned
 /* ADDRESS: GOLD 0x004220b0 */
 /* ADDRESS: GOLDTL 0x0041d6b0 */
 /* ADDRESS: GOLDDE 0x0041b350 */
-void __cdecl InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
+void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 {
 	int now;
 	char buf[0x104]; /* target frame: now@0, buf@4..0x108, path@0x108 */
@@ -1274,7 +1274,7 @@ void __cdecl InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x100034c0 */
 /* ADDRESS: SERVERDE 0x100033d0 */
-void __cdecl ShutdownLogAndErrorHandler(void)
+void ShutdownLogAndErrorHandler(void)
 {
 	int i;
 
@@ -1292,7 +1292,7 @@ void __cdecl ShutdownLogAndErrorHandler(void)
 #else
 /* ADDRESS: GOLDTL 0x0041d850 */
 /* ADDRESS: GOLDDE 0x0041b4f0 */
-void __cdecl ShutdownClientLogAndErrorHandler(void)
+void ShutdownClientLogAndErrorHandler(void)
 {
 	int a;
 
@@ -1314,7 +1314,7 @@ void __cdecl ShutdownClientLogAndErrorHandler(void)
 
 /* ADDRESS: SERVER 0x10003520 */
 /* ADDRESS: GOLDTL 0x0041d8b0 */
-void __cdecl ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)
+void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)
 {
 	unsigned int flags;
 	int dialogResult;
@@ -1352,7 +1352,7 @@ void __cdecl ReportFatalError(char* modulePath, unsigned int lineNumber, char* m
  * /OPT:REF discards it.  Its storage is this TU's. */
 
 /* ADDRESS: GOLDTL 0x0041d950 */
-void __cdecl ReportError(char* modulePath, unsigned int lineNumber, char* message)
+void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 {
 	if (g_panic_callback == 0) {
 		MessageBoxA((HWND) 0, "ERROR-Handler has not been started...", "Error!", 0x10030);
@@ -1377,7 +1377,7 @@ void __cdecl ReportError(char* modulePath, unsigned int lineNumber, char* messag
 
 /* ADDRESS: SERVER 0x100035c0 */
 /* ADDRESS: SERVERDE 0x10003430 */
-void __cdecl ReportMessage(char* msg)
+void ReportMessage(char* msg)
 {
 	if (!g_panic_callback) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
@@ -1398,7 +1398,7 @@ void __cdecl ReportMessage(char* msg)
 /* ADDRESS: GOLD 0x004222b0 */
 /* ADDRESS: GOLDTL 0x0041d9e0 */
 /* ADDRESS: GOLDDE 0x0041b550 */
-void __cdecl ReportClientMessage(const char* msg)
+void ReportClientMessage(const char* msg)
 {
 	if (g_6b6f48 == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
@@ -1426,7 +1426,7 @@ void __cdecl ReportClientMessage(const char* msg)
 /* ADDRESS: GOLD 0x00422330 */
 /* ADDRESS: GOLDTL 0x0041da60 */
 /* ADDRESS: GOLDDE 0x0041b5d0 */
-void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity)
+void LogMessageInternal(char* module, unsigned int line, char* msg, int severity)
 {
 	unsigned char flags;
 
@@ -1451,7 +1451,7 @@ void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int 
  * Europa1400Gold.exe), discarded by /OPT:REF like ReportError. */
 
 #if defined(REBREW_SERVER)
-void __cdecl LogMessage(char* msg)
+void LogMessage(char* msg)
 {
 	if (g_panic_callback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
@@ -1463,7 +1463,7 @@ void __cdecl LogMessage(char* msg)
 }
 #elif !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0041daf0 */
-void __cdecl LogClientMessage(int msg)
+void LogClientMessage(int msg)
 {
 	if (*(int*) 0x6b6f48 == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);

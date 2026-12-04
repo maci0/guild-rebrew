@@ -15,7 +15,7 @@
 /* ADDRESS: GOLD 0x0045dad0 */
 /* ADDRESS: GOLDTL 0x00459b80 */
 /* ADDRESS: GOLDDE 0x0044f340 */
-void __cdecl InitColorTable(void)
+void InitColorTable(void)
 {
 	d3_SceneLightingColors[0] = VA_FF000040;
 	d3_SceneLightingColors[1] = VA_FFE08080;

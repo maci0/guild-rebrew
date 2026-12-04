@@ -6,15 +6,15 @@ typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 extern char str_ls_tmp[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-unsigned char* __cdecl m_alloc(int, char*);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+unsigned char* m_alloc(int, char*);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-unsigned short __cdecl d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
-void __cdecl m_FreeTracked(void*);
+unsigned short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
+void m_FreeTracked(void*);
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDDE 0x005c53b0 */
-void __cdecl ls_LoadSavePreview(char* name)
+void ls_LoadSavePreview(char* name)
 {
 	void* fh;
 	unsigned char* buf;

@@ -8,12 +8,12 @@ extern char txt_FullLabelNames[][0x50];
 
 #pragma intrinsic(memset, strlen, strcpy, strcat)
 
-char* __cdecl fcn_0064e790(const char* s, int c);
+char* fcn_0064e790(const char* s, int c);
 
 /* ADDRESS: GOLD 0x0042c4b0 */
 /* ADDRESS: GOLDTL 0x0042b810 */
 /* ADDRESS: GOLDDE 0x004257a0 */
-int __cdecl txt_ParseTextVariants(char* text, int index)
+int txt_ParseTextVariants(char* text, int index)
 {
 	char v19[128];
 	char v16[128];

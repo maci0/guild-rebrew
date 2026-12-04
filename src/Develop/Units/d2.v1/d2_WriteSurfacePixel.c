@@ -26,12 +26,12 @@ typedef struct Surf {
 } Surf;
 // SIZE 0x3c
 
-int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
-short __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004799d0 */
-int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, D2_PIXEL_SURFACE* s)
+int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, D2_PIXEL_SURFACE* s)
 {
 	int c;
 	unsigned char n;
@@ -63,7 +63,7 @@ int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g,
 #else
 /* ADDRESS: GOLDTL 0x00476b10 */
 /* ADDRESS: GOLDDE 0x00468ce0 */
-int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, Surf* s)
+int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, Surf* s)
 {
 	short c;
 	char* p;

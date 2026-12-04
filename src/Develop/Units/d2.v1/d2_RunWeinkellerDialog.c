@@ -7,24 +7,24 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aa830[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_AmountToUnits(int, char);
+int d2_LoadForm(int, int, char*);
+int gm_AccumulateTyped2(ENTITY_RECORD*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_AmountToUnits(int, char);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetOverlayAnimation(int, int);
+int d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(int, char);
+void cm_RequestMoveCredits(int, int, char, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00588b20 */
-void __cdecl d2_RunWeinkellerDialog(void)
+void d2_RunWeinkellerDialog(void)
 {
 	int sl;
 	int dlg;

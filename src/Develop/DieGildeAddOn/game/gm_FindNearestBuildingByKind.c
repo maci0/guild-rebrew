@@ -14,15 +14,15 @@ typedef struct {
 } Vec4;
 
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int mode, int kind);
-unsigned char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CheckEntityType(unsigned char* e);
-int __cdecl gm_IsWarehouse(unsigned char* e);
-void __cdecl d3_TransformPoint(char* view, char* pos, Vec4* out);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int mode, int kind);
+unsigned char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_CheckEntityType(unsigned char* e);
+int gm_IsWarehouse(unsigned char* e);
+void d3_TransformPoint(char* view, char* pos, Vec4* out);
 
 /* ADDRESS: GOLDDE 0x004f0010 */
-unsigned char* __cdecl gm_FindNearestBuildingByKind(BUILDING_RECORD* me, int kind)
+unsigned char* gm_FindNearestBuildingByKind(BUILDING_RECORD* me, int kind)
 {
 	float best_d;
 	Vec4 a;

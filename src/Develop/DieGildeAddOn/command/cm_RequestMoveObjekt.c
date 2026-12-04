@@ -1,10 +1,10 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b2ca0 */
-void __cdecl cm_RequestMoveObjekt(int srcObjId, int dstObjId, int count)
+void cm_RequestMoveObjekt(int srcObjId, int dstObjId, int count)
 {
 	char buf[0x9c];
 

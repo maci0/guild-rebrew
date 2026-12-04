@@ -16,11 +16,11 @@ typedef struct {
 extern GuiEnt* d2_Controls;
 #endif
 
-int __cdecl d2_GetElementResourceSize(int, int*, int*);
+int d2_GetElementResourceSize(int, int*, int*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475e70 */
-void __cdecl d2_SetElementScale(int id, int scale)
+void d2_SetElementScale(int id, int scale)
 {
 	int w;
 	int idx;
@@ -52,7 +52,7 @@ void __cdecl d2_SetElementScale(int id, int scale)
 #else
 /* ADDRESS: GOLDTL 0x00472680 */
 /* ADDRESS: GOLDDE 0x00465870 */
-void __cdecl d2_SetElementScale(int id, int scale)
+void d2_SetElementScale(int id, int scale)
 {
 	int h;
 	int w;

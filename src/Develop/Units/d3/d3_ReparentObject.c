@@ -43,20 +43,20 @@ struct Ent {
 	int kind;
 };
 
-int __cdecl d3_FindSceneObject(Ent*, int, Ent*, int);
-void __cdecl d3_TransformPoint(Ent*, void*, Vec4*);
-void __cdecl d3_SetObjectRotation(Ent*, void*);
-void __cdecl d3_ComposeObserverMatrix(Ent*, char*, int, Mat*);
+int d3_FindSceneObject(Ent*, int, Ent*, int);
+void d3_TransformPoint(Ent*, void*, Vec4*);
+void d3_SetObjectRotation(Ent*, void*);
+void d3_ComposeObserverMatrix(Ent*, char*, int, Mat*);
 
-void __cdecl d3_RegisterSceneObjectTl(Ent*);
-void __cdecl d3_AttachSceneNode(Ent*, Ent*);
-void __cdecl d3_ApplyWorldTransformToObject(Ent*, Vec4*, Mat*);
-void __cdecl d3_TransformWorldToParent(Ent*, Vec4*, Mat*, Slot*, char*);
+void d3_RegisterSceneObjectTl(Ent*);
+void d3_AttachSceneNode(Ent*, Ent*);
+void d3_ApplyWorldTransformToObject(Ent*, Vec4*, Mat*);
+void d3_TransformWorldToParent(Ent*, Vec4*, Mat*, Slot*, char*);
 
 
 /* ADDRESS: GOLDTL 0x004458e0 */
 /* ADDRESS: GOLDDE 0x0043d670 */
-char __cdecl d3_ReparentObject(Ent* e, Ent* parent)
+char d3_ReparentObject(Ent* e, Ent* parent)
 {
 	Vec3 v;
 	Vec4 wpos;

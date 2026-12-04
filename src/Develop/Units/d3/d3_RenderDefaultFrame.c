@@ -2,17 +2,17 @@
 extern char d3_Initialized;
 
 
-void __cdecl d3_RenderFrame(int, int, int);
+void d3_RenderFrame(int, int, int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_ClearViewport(void*);
-void __cdecl d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
+void d3_ClearViewport(void*);
+void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
 #define d3_Initialized (*(char*)0x633451)
 #endif
 
 /* ADDRESS: GOLD 0x00448a50 */
 /* ADDRESS: GOLDDE 0x0043c460 */
-void __cdecl d3_RenderDefaultFrame(void)
+void d3_RenderDefaultFrame(void)
 {
 	if (d3_Initialized == 0) {
 		return;

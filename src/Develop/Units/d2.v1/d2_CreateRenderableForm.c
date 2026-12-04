@@ -48,15 +48,15 @@ extern Win_1015f40 d2_Windows[0x60];
 extern D2_FORM_RECORD d2_Forms[];
 extern int d3_RenderPixelFormat;
 
-int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl gfx_CreateSurface(void*, int);
-int __cdecl d2_CreateSurface(D2_FORM_TEX_DESC* d, int flags);
+int d2_LoadForm(int, int, char*);
+int gfx_CreateSurface(void*, int);
+int d2_CreateSurface(D2_FORM_TEX_DESC* d, int flags);
 
 #if defined(REBREW_GOLD)
 /* Opens a screen page: creates it, flags its window and every child GUI entity
  * (+0x38), and builds the two 0x40-byte descriptors stored at +0x1a4/+0x1a8. */
 /* ADDRESS: GOLD 0x00474b20 */
-int __cdecl d2_CreateRenderableForm(int x, int y, char* formName)
+int d2_CreateRenderableForm(int x, int y, char* formName)
 {
 	int buf[0x10];
 	int r;
@@ -92,7 +92,7 @@ int __cdecl d2_CreateRenderableForm(int x, int y, char* formName)
 #else
 /* ADDRESS: GOLDTL 0x00471170 */
 /* ADDRESS: GOLDDE 0x00464670 */
-int __cdecl d2_CreateRenderableForm(int x, int y, char* formName)
+int d2_CreateRenderableForm(int x, int y, char* formName)
 {
 	int id;
 	int i;

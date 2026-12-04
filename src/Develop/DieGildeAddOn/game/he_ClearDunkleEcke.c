@@ -16,16 +16,16 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern char str_clear_dunkle_ecke[];
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestElectionOrTrade(Msg* msg);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+char* gm_QueryEntities(int, int, int, ...);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestElectionOrTrade(Msg* msg);
 
 /* ADDRESS: GOLDDE 0x0052db20 */
-void __cdecl he_ClearDunkleEcke(void)
+void he_ClearDunkleEcke(void)
 {
 	BUILDING_RECORD* e;
 	char* w;

@@ -6,12 +6,12 @@ typedef struct
 	char pad3c[0x3cc - 0x3c];
 } D2_WINDOW_SURFACE_SLOT;
 
-int __cdecl d2_GetResourceData(int a);
-void __cdecl d2_DrawSpriteFromSet(int a1, int a2, int a3, int a4, int a5);
+int d2_GetResourceData(int a);
+void d2_DrawSpriteFromSet(int a1, int a2, int a3, int a4, int a5);
 
 extern int d2_Windows[96];
 /* ADDRESS: GOLDTL 0x00472fa0 */
-void __cdecl d2_DrawResourceOnWindow(int x, int y, int resourceId)
+void d2_DrawResourceOnWindow(int x, int y, int resourceId)
 {
 	D2_WINDOW_SURFACE_SLOT* t;
 	int resource;

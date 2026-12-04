@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl d3_ScheduleActionTimer(char* o, int a, int b);
-void __cdecl d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d);
-int __cdecl cut_RandMod(int n);
-void __cdecl ch_QueuePlayAnimation(char* o, char* anim, int loop);
+unsigned short gm_RandomMod(int n);
+void d3_ScheduleActionTimer(char* o, int a, int b);
+void d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d);
+int cut_RandMod(int n);
+void ch_QueuePlayAnimation(char* o, char* anim, int loop);
 
-void __cdecl cut_PlayHitReaction(char* o)
+void cut_PlayHitReaction(char* o)
 {
 	char anims[2][32] = { "kampf/arm_greifen", "kampf/bauch_greifen" };
 

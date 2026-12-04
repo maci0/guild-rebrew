@@ -9,18 +9,18 @@ extern char* d2_FileObjTable;
 #include "Develop/Units/Error/error_message.h"
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
-int __cdecl d2_AllocGuiElement(void);
-void* __cdecl gfx_CreateSurface(int* desc, int mode);
-void __cdecl d2_ClearSurface(void* surf);
-void __cdecl d2_LockSurface(void* surf);
-void __cdecl d2_DrawShapeFrame(int x, int y, void* surf, void* res, int frame);
-void __cdecl d3_UnlockSurfaceHandle(void* surf);
+int d2_AllocGuiElement(void);
+void* gfx_CreateSurface(int* desc, int mode);
+void d2_ClearSurface(void* surf);
+void d2_LockSurface(void* surf);
+void d2_DrawShapeFrame(int x, int y, void* surf, void* res, int frame);
+void d3_UnlockSurfaceHandle(void* surf);
 #endif
 
 /* ADDRESS: GOLDTL 0x004675f0 */
 /* ADDRESS: GOLDDE 0x0045b020 */
 /* ADDRESS: GOLD 0x0046a4b0 */
-int __cdecl d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags)
+int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags)
 {
 #if defined(REBREW_GOLD)
 	int id;

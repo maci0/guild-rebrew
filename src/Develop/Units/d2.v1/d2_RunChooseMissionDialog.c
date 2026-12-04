@@ -6,20 +6,20 @@ signed char gm_SelectedMissionIndex = 254;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CreateRadioGroup(int, ...);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateRadioGroup(int);
+void d2_DestroyForm(int);
 
 
 /* ADDRESS: GOLDTL 0x004b41b0 */
 /* ADDRESS: GOLDDE 0x004a24a0 */
-int __cdecl d2_RunChooseMissionDialog(void)
+int d2_RunChooseMissionDialog(void)
 {
 	int b1;
 	int b2;

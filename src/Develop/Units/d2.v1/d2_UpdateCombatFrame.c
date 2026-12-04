@@ -22,14 +22,14 @@ extern int d2_CombatSpecialActionBtnId;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-void __cdecl d3_UpdateCameraAtScreenEdges(void);
-void __cdecl cut_UpdateActiveBombs(void);
-void __cdecl d3_UpdateMineExplosions(void);
-ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
-int __cdecl cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
+void d3_UpdateCameraAtScreenEdges(void);
+void cut_UpdateActiveBombs(void);
+void d3_UpdateMineExplosions(void);
+ent2c* gm_FindOrCreateEntitySlot(char*, char*);
+int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 
 /* ADDRESS: GOLDDE 0x004c4cc0 */
-void __cdecl d2_UpdateCombatFrame(char* rec)
+void d2_UpdateCombatFrame(char* rec)
 {
 	ent2c l;
 

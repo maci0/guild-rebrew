@@ -22,12 +22,12 @@ extern float d3_DefaultParticleColor;
 extern float g_6ad630;
 extern float g_6ad634;
 
-double __cdecl sin(double);
+double sin(double);
 #pragma intrinsic(sin)
-int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
+int gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDDE 0x005c9dc0 */
-void __cdecl gm_UpdateWeatherWave(void)
+void gm_UpdateWeatherWave(void)
 {
 	int elapsedMinutes;
 	GAME_TIMESTAMP ts;

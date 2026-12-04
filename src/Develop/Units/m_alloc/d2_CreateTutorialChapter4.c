@@ -25,14 +25,14 @@ extern char str_FTInitChapter4Step4[];
 extern char str_FTInitChapter4Intro[];
 extern int g_774a08;
 
-int* __cdecl m_alloc(int size, char* tag);
-void __cdecl d2_FreeTutorialNodes(int*);
-void __cdecl d2_UpdateTutCh4Cat12Msg10Step(void);
-void __cdecl d2_GrantTutorialGold(void);
-void __cdecl d2_FocusTutorialBuilding0x12(void);
+int* m_alloc(int size, char* tag);
+void d2_FreeTutorialNodes(int*);
+void d2_UpdateTutCh4Cat12Msg10Step(void);
+void d2_GrantTutorialGold(void);
+void d2_FocusTutorialBuilding0x12(void);
 
 /* ADDRESS: GOLDDE 0x005690a0 */
-int* __cdecl d2_CreateTutorialChapter4(void)
+int* d2_CreateTutorialChapter4(void)
 {
 	int* first;
 	int* p;

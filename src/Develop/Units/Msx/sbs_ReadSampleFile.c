@@ -3,7 +3,7 @@
 #include <stdio.h>
 extern char str_rb[3];
 
-int __cdecl sbs_ReadSampleFile(char* path, int* d)
+int sbs_ReadSampleFile(char* path, int* d)
 {
 	int r;
 	FILE* f;

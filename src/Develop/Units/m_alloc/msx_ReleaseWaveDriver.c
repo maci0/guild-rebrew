@@ -6,7 +6,7 @@ extern void (__stdcall* imp_AIL_waveOutClose)(int);
 
 /* ADDRESS: GOLDTL 0x0042a2d0 */
 /* ADDRESS: GOLDDE 0x00424c60 */
-int __cdecl msx_ReleaseWaveDriver(int* waveDriver)
+int msx_ReleaseWaveDriver(int* waveDriver)
 {
     int r;
     int i;

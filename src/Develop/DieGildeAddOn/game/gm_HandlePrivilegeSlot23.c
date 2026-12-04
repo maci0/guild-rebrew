@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern void __cdecl io_FormatTextBuffer(char *buf, int id, ...);
+extern void io_FormatTextBuffer(char *buf, int id, ...);
 
 /* ADDRESS: GOLD 0x004f6270 */
 /* ADDRESS: GOLDTL 0x004f8660 */
 /* ADDRESS: GOLDDE 0x004e4440 */
-int __cdecl gm_HandlePrivilegeSlot23(char *obj, int *msg)
+int gm_HandlePrivilegeSlot23(char *obj, int *msg)
 {
 	if (*msg != 3 && *msg != 1) {
 		return 1;

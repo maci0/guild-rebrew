@@ -14,10 +14,10 @@ extern int g_14a7e80;
 extern int g_14a554c;
 extern int g_14a7860;
 
-char* __cdecl RegisterStatusText(char*, int, int);
+char* RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x00588840 */
-void __cdecl d2_HandleMarketSquareObjects(int arg)
+void d2_HandleMarketSquareObjects(int arg)
 {
 	char* c;
 	char* a;

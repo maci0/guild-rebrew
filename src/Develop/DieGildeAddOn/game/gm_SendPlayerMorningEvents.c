@@ -13,11 +13,11 @@ extern char g_85a0a4[];
 // SIZE 0xe
 
 
-void __cdecl cm_SendCopyEntityData(void*);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b1a90 */
 /* ADDRESS: GOLDDE 0x0049fdb0 */
-int __cdecl gm_SendPlayerMorningEvents(void)
+int gm_SendPlayerMorningEvents(void)
 {
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;

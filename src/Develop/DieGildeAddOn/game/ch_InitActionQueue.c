@@ -10,23 +10,23 @@ extern int ch_FadeSlots[0x30];
 extern void* ch_PathGridMap;
 extern char str_empty[];
 
-int __cdecl ch_ExecPlayAnimation();
-int __cdecl ch_RunStandUpAnimation();
-int __cdecl ch_DroppingObject();
-int __cdecl ch_ExecTurnTowards();
-int __cdecl ch_Move2Universe();
-int __cdecl ch_ExecuteTurn90();
-int __cdecl ch_UpdateFade();
-int __cdecl ch_UpdateWait();
-char* __cdecl m_alloc(int, const char*);
-void __cdecl ch_DeclareAction(int, void*, int, const char*, int);
-int __cdecl ch_AllocMap(float);
+int ch_ExecPlayAnimation();
+int ch_RunStandUpAnimation();
+int ch_DroppingObject();
+int ch_ExecTurnTowards();
+int ch_Move2Universe();
+int ch_ExecuteTurn90();
+int ch_UpdateFade();
+int ch_UpdateWait();
+char* m_alloc(int, const char*);
+void ch_DeclareAction(int, void*, int, const char*, int);
+int ch_AllocMap(float);
 
 
 /* Allocates the character action queue and registers the action handlers. */
 /* ADDRESS: GOLDTL 0x0040bde0 */
 /* ADDRESS: GOLDDE 0x0040ace0 */
-int __cdecl ch_InitActionQueue(void)
+int ch_InitActionQueue(void)
 {
 	ch_ActionQueuePool = m_alloc(0xc5440, "ch:Open:ActionQueue");
 	if (ch_ActionQueuePool == 0) {

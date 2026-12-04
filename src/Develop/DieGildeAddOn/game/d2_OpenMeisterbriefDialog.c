@@ -17,14 +17,14 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-void* __cdecl gm_FindBuildingOwner(unsigned char*);
+void* gm_FindBuildingOwner(unsigned char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x005b0f80 */
-void __cdecl d2_OpenMeisterbriefDialog(unsigned char* obj)
+void d2_OpenMeisterbriefDialog(unsigned char* obj)
 {
 	Player* me;
 	Shop* t;

@@ -4,11 +4,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_random_text_tag[];
 extern char str_txt_ParseRandomText_Syntax_error[];
-int __cdecl strncmp(const char* a, const char* b, unsigned int n);
+int strncmp(const char* a, const char* b, unsigned int n);
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x00425c40 */
-void __cdecl txt_ParseRandomText(char* s)
+void txt_ParseRandomText(char* s)
 {
 	int kind;
 

@@ -4,13 +4,13 @@ extern void* evt_CommandLineArgs;
 extern int* evt_ScriptErrorLog;
 extern int evt_ScriptErrorCount;
 
-int __cdecl evt_ParseScript(int a0);
-int __cdecl evt_FindDefinition(int a0, char* a1);
-void __cdecl evt_LogScriptError(int a0, int a1, char* a2);
-void __cdecl evt_RequestScriptExit(int a0);
-void __cdecl evt_EnterFunction(int a0, int a1);
-int __cdecl sprintf(char* a0, const char* a1, ...);
-char* __cdecl strcpy(char* a0, const char* a1);
+int evt_ParseScript(int a0);
+int evt_FindDefinition(int a0, char* a1);
+void evt_LogScriptError(int a0, int a1, char* a2);
+void evt_RequestScriptExit(int a0);
+void evt_EnterFunction(int a0, int a1);
+int sprintf(char* a0, const char* a1, ...);
+char* strcpy(char* a0, const char* a1);
 
 extern char str_Run_script_s[15];
 extern char str_evt_RunScript_No_entrypoint_main_found_in_script[53];
@@ -23,7 +23,7 @@ extern char str_main[5];
 #endif
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDE 0x00422da0 */
-int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
+int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;
 	int i;

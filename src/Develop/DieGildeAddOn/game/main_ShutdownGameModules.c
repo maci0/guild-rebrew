@@ -3,19 +3,19 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3snd_Shutdown(void);
-void __cdecl d3_FreeBuffer6b5d08(void);
-void __cdecl d3sndw_Shutdown(void);
-void __cdecl txt_ReleaseTextBanks(void);
-void __cdecl ahm_FreeAlchemyPrototypes(void);
-void __cdecl cm_InitCommandQueuePool(void);
+void d3snd_Shutdown(void);
+void d3_FreeBuffer6b5d08(void);
+void d3sndw_Shutdown(void);
+void txt_ReleaseTextBanks(void);
+void ahm_FreeAlchemyPrototypes(void);
+void cm_InitCommandQueuePool(void);
 
 
 /* The inventory entry also holds two more functions:
  * 0x538220 (47 bytes) and the window procedure at 0x538250. */
 /* ADDRESS: GOLDTL 0x005381a0 */
 /* ADDRESS: GOLDDE 0x0051fa70 */
-void __cdecl main_ShutdownGameModules(void)
+void main_ShutdownGameModules(void)
 {
 	io_SaveIniSettings();
 	gm_FreeBuffer773d44();

@@ -17,10 +17,10 @@ extern s_7e46c0 d2_StatusTextObjectCache[32];
 extern char str_RegisterStatusText_Too_many_Objects_s[];
 extern char str_RegisterStatusText_Object_not_found_s[];
 
-char* __cdecl d3_FindSceneObjectByName(char* name, int mode);
+char* d3_FindSceneObjectByName(char* name, int mode);
 
 /* ADDRESS: GOLDDE 0x0051c1c0 */
-char* __cdecl RegisterStatusText(char* name, char* path, int arg)
+char* RegisterStatusText(char* name, char* path, int arg)
 {
 	char buf[256];
 	int i;

@@ -22,7 +22,7 @@ extern int io_SwapMouseButtonsFlag;
 extern int io_ActiveInputState[];
 
 /* ADDRESS: GOLDDE 0x00410bf0 */
-void __cdecl io_SwapMouseButtons(void)
+void io_SwapMouseButtons(void)
 {
 	T411f90 t;
 

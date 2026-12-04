@@ -3,10 +3,10 @@
 
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d3/d3_object.h"
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateKanoneDialog(char*, char*, char*);
-void __cdecl d3_SetNodePosition(char*, int*);
-char __cdecl d3_SetObjectVisible(char*, char);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateKanoneDialog(char*, char*, char*);
+void d3_SetNodePosition(char*, int*);
+char d3_SetObjectVisible(char*, char);
 
 #if defined(REBREW_GOLD)
 #define ADDR_6B7FAC 0x6333cc
@@ -42,7 +42,7 @@ char __cdecl d3_SetObjectVisible(char*, char);
 #endif
 /* ADDRESS: GOLDTL 0x00588710 */
 /* ADDRESS: GOLDDE 0x0056e3d0 */
-void __cdecl d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedIndex, int loopMask)
+void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedIndex, int loopMask)
 {
 	unsigned int start = *(unsigned int*) ADDR_6B7FAC;
 	float f;

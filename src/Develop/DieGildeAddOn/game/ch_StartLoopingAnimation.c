@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x0040b260 */
-void __cdecl ch_StartLoopingAnimation(char* e, char* name)
+void ch_StartLoopingAnimation(char* e, char* name)
 {
 	char* s;
 

@@ -3,14 +3,14 @@ extern double dbl_inv_180;
 extern char str_ub_Blutlache[];
 extern char str_sonstiges_ub_Blutlache_baf[];
 
-unsigned int __cdecl cut_RandMod(int n);
-int __cdecl d3_CreateSceneModelObject(int a, char* pos, float* rot, char* name);
-int __cdecl d3_ApplyObjectAnimation(int h, char* name, int k);
+unsigned int cut_RandMod(int n);
+int d3_CreateSceneModelObject(int a, char* pos, float* rot, char* name);
+int d3_ApplyObjectAnimation(int h, char* name, int k);
 
 /* ADDRESS: GOLD 0x004de4b0 */
 /* ADDRESS: GOLDTL 0x004dfd10 */
 /* ADDRESS: GOLDDE 0x004cc7e0 */
-int __cdecl d3_SpawnBlutlacheEffect(char* e)
+int d3_SpawnBlutlacheEffect(char* e)
 {
 	float rot[3];
 	int h;

@@ -25,21 +25,21 @@ extern char s_6acc74[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendCopyEntityData(struct msg*);
-char* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendCopyEntityData(struct msg*);
+char* cm_GetCommandResult(int);
+void cm_StepCommandQueue(void);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define ERPRESSUNG_ACCEPT 0
@@ -49,7 +49,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005b6ed0 */
-int __cdecl gm_HandleErpressung(unsigned char* e, ENTITY_SLOT* o)
+int gm_HandleErpressung(unsigned char* e, ENTITY_SLOT* o)
 {
 	int chance;
 	int dlg;

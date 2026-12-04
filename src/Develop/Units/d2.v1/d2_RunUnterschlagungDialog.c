@@ -9,27 +9,27 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern float flt_0_005;
 
-void* __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetForm(int dlg, int a);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl amt_ProcessPrivilegeIncome(u16 id, int a, void* out);
-int __cdecl gm_RandomMod(int a);
-int __cdecl _ftol(void);
-int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
-int __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl io_FormatTextBuffer(char* out, int id, ...);
-int __cdecl d2_ShowModalMessageBox(char* text, int a);
-int __cdecl d2_DestroyForm(int dlg);
-int __cdecl main_RunFrameLoop(void* fn, int msg);
-int __cdecl d2_CheckActionBlocker(int a, int b);
+void* d2_LoadForm(int a, int b, char* name);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetForm(int dlg, int a);
+int io_AppendText(char*, ...);
+void amt_ProcessPrivilegeIncome(u16 id, int a, void* out);
+int gm_RandomMod(int a);
+int _ftol(void);
+int cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
+int cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void cm_StepCommandQueue(void);
+void io_FormatTextBuffer(char* out, int id, ...);
+int d2_ShowModalMessageBox(char* text, int a);
+int d2_DestroyForm(int dlg);
+int main_RunFrameLoop(void* fn, int msg);
+int d2_CheckActionBlocker(int a, int b);
 
 #if defined(REBREW_GOLD)
 #define UNTERSCHLAGUNG_ACCEPT 0
 #define UNTERSCHLAGUNG_FORM ((char*) 0x62d538)
-#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
 #else
 #define UNTERSCHLAGUNG_ACCEPT 2
 #define UNTERSCHLAGUNG_FORM "privillegien\\unterschlagung"
@@ -37,7 +37,7 @@ int __cdecl d2_CheckActionBlocker(int a, int b);
 
 /* ADDRESS: GOLDTL 0x005d6c50 */
 /* ADDRESS: GOLDDE 0x005b84b0 */
-int __cdecl d2_RunUnterschlagungDialog(char* entity, int* request)
+int d2_RunUnterschlagungDialog(char* entity, int* request)
 {
     int actor = (int) entity;
     int a1 = (int) request;

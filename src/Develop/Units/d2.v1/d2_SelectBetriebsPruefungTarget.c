@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 
@@ -47,19 +47,19 @@ extern int g_14abcf0;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ab348[];
 
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl cm_SendCopyEntityData(Packet*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_ShowModalMessageBox(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int cm_SendCopyEntityData(Packet*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00594450 */
-int __cdecl d2_SelectBetriebsPruefungTarget(int unused, char* e)
+int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 {
 	int btn1;
 	Packet pkt;

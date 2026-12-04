@@ -15,16 +15,16 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
-void __cdecl gm_ResolveEntityById(void** out, int, int, int id);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+int ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
+void gm_ResolveEntityById(void** out, int, int, int id);
 
 extern float flt_0_44;
 
 /* ADDRESS: GOLDTL 0x00498e20 */
 /* ADDRESS: GOLDDE 0x00487870 */
-int __cdecl ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, Blk24* out2)
+int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, Blk24* out2)
 {
 	Blk24 b2;
 	Blk24 b1;

@@ -9,14 +9,14 @@ typedef struct {
 #pragma pack(pop)
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-double __cdecl gm_CalcAvgEntityFavor(int, int, void*);
-int __cdecl gm_SearchTable67(int);
-void __cdecl he_AssignActionSlot(int, int, int, void*);
-void __cdecl gm_AddTime(void*, int, int, int);
+double gm_CalcAvgEntityFavor(int, int, void*);
+int gm_SearchTable67(int);
+void he_AssignActionSlot(int, int, int, void*);
+void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00571140 */
 /* ADDRESS: GOLDDE 0x005570f0 */
-void __cdecl he_StartAbbau(char* obj)
+void he_StartAbbau(char* obj)
 {
 	int value;
 	int id;

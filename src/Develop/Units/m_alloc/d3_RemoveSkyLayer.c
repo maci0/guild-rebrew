@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x0044efb0 */
-void __cdecl d3_RemoveSkyLayer(char* owner, char* n)
+void d3_RemoveSkyLayer(char* owner, char* n)
 {
 	char* p;
 

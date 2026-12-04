@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl _ftol(void);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl he_ShowZigeunerGroupMessage(void *, int, int *);
+ENTITY_SLOT*gm_LookupEntityRecordById(int);
+void gm_ModifyHealth(int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+int _ftol(void);
+void cm_RequestCopyEntityData(int, int, int, int);
+void he_ShowZigeunerGroupMessage(void *, int, int *);
 
 /* ADDRESS: GOLDTL 0x004ab7d0 */
 /* ADDRESS: GOLDDE 0x00499b10 */
-int __cdecl ai_RunBlutrache(int actor, char *a2, char *a3)
+int ai_RunBlutrache(int actor, char *a2, char *a3)
 {
 	int h;
 	ENTITY_SLOT* entity;

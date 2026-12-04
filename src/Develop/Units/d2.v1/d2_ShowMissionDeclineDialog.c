@@ -5,12 +5,12 @@ extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int);
-int __cdecl main_RunFrameLoop(void*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+void io_AppendText(int);
+int main_RunFrameLoop(void*, int);
 
-void __cdecl d2_ShowMissionDeclineDialog(int flags)
+void d2_ShowMissionDeclineDialog(int flags)
 {
 	int h;
 

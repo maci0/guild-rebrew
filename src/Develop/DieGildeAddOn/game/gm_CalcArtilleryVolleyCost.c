@@ -19,7 +19,7 @@ extern float flt_0_002;
 /* ADDRESS: GOLD 0x004eef50 */
 /* ADDRESS: GOLDTL 0x004f0eb0 */
 /* ADDRESS: GOLDDE 0x004dd120 */
-float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count)
+float gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 {
 	float step;
 	float sum;

@@ -5,20 +5,20 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+unsigned short* gm_LookupEntityRecordById(int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
 
-int __cdecl gm_CheckEntityType(char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_CheckEntityType(char*);
+unsigned short gm_RandomMod(unsigned short);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b9aa0 */
 /* ADDRESS: GOLDTL 0x004b9e60 */
 /* ADDRESS: GOLDDE 0x004a7f10 */
-int __cdecl gm_PostRepairBuildingMessage(int* a1)
+int gm_PostRepairBuildingMessage(int* a1)
 {
 	char* x2;
 	BUILDING_RECORD* x1;

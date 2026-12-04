@@ -1,10 +1,10 @@
 extern char evt_CurrentScript[];
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_script.h"
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040cf10 */
-int __cdecl CharacterSitsDown(char** object)
+int CharacterSitsDown(char** object)
 {
     unsigned char* p;
 
@@ -25,7 +25,7 @@ int __cdecl CharacterSitsDown(char** object)
 
 /* ADDRESS: GOLDDE 0x0040cf50 */
 /* ADDRESS: GOLD 0x0040d220 */
-int __cdecl FindInCharacterName(char** character, int* needle)
+int FindInCharacterName(char** character, int* needle)
 {
 	char* p;
 

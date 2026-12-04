@@ -49,18 +49,18 @@ extern char d3_DaylightLampStage;
 extern int d3_DaylightPhaseIndex;
 extern float d3_DaylightPhaseFraction;
 
-double __cdecl fabs(double);
-int __cdecl abs(int);
+double fabs(double);
+int abs(int);
 #pragma intrinsic(fabs, abs)
 
-void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char (__cdecl* fn)(char*, int), int arg);
-void __cdecl d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
+void d3_VisitSceneObjects(int list, int a, int mask, char (* fn)(char*, int), int arg);
+void d3_BlendSceneLightingPreset(int idx, float frac, float w, int changed);
 
 /* Day-light phase from the clock. v is reused for the truncated phase so it
  * shares the dead parameter slot, and the 0.2 test is written !(d > 0.2)
  * for the reference's `and eax, 0x4100` form. */
 /* ADDRESS: GOLDDE 0x00513b70 */
-void __cdecl d3_UpdateDaylightPhase(char* now)
+void d3_UpdateDaylightPhase(char* now)
 {
 	int s;
 	int v;

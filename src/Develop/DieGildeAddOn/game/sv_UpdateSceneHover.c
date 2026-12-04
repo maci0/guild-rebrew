@@ -42,11 +42,11 @@ extern char s_6a3004[];
 extern char s_6a300c[];
 extern char s_68b3f8[];
 
-int __cdecl gm_GetEntityUiFlags(int a0, char* a1, unsigned short* a2, int a3);
-char* __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
-int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
+int gm_GetEntityUiFlags(int a0, char* a1, unsigned short* a2, int a3);
+char* gm_QueryEntities(int a0, int a1, int a2, int a3);
+unsigned short* gm_NextEntityQueryMatch(void);
+int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
+int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 0x71d7f8
@@ -66,7 +66,7 @@ int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
 #endif
 /* ADDRESS: GOLDTL 0x0052fde0 */
 /* ADDRESS: GOLDDE 0x00518760 */
-void __cdecl sv_UpdateSceneHover(void)
+void sv_UpdateSceneHover(void)
 {
 	char key[0x60];
 	char* cur;

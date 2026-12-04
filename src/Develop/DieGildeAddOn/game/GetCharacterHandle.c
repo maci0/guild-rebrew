@@ -3,13 +3,13 @@ extern char str_GetCharacterHandle_not_found[];
 
 
 
-int __cdecl ch_FindCharacterByName(int);
-int __cdecl sprintf(char*, char*, ...);
+int ch_FindCharacterByName(int);
+int sprintf(char*, char*, ...);
 extern char* evt_CurrentScript;
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040c060 */
-int __cdecl GetCharacterHandle(int* id)
+int GetCharacterHandle(int* id)
 {
 	char buf[0x80];
 	int r;

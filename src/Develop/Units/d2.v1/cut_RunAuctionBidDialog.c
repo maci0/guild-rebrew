@@ -5,27 +5,27 @@ extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_AccumulateTyped2(char*);
-void __cdecl d2_ClampAmountToRange(int, int, int, int*);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, char*);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+char* gm_LookupEntityRecordById(int);
+int gm_AccumulateTyped2(char*);
+void d2_ClampAmountToRange(int, int, int, int*);
+int gm_AmountToUnits(int, unsigned char);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(char*, unsigned char);
-void __cdecl d2_DestroyForm(int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+char* d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(char*, unsigned char);
+void d2_DestroyForm(int);
 
 
 /* ADDRESS: GOLDTL 0x004e3de0 */
 /* ADDRESS: GOLDDE 0x004d07f0 */
-void __cdecl cut_RunAuctionBidDialog(char* a, int* b)
+void cut_RunAuctionBidDialog(char* a, int* b)
 {
 	int i;
 	int val;

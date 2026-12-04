@@ -2,12 +2,12 @@
 extern unsigned char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl d3_VisitSceneNodes(int, int, int, void*);
-int __cdecl d3_BuildFloorTileTextures(int);
-int __cdecl d3_PrecacheObjectTextures();
+int d3_VisitSceneNodes(int, int, int, void*);
+int d3_BuildFloorTileTextures(int);
+int d3_PrecacheObjectTextures();
 
 /* ADDRESS: GOLD 0x00447860 */
-void __cdecl d3_PrecacheSceneTextures(char buildFloor)
+void d3_PrecacheSceneTextures(char buildFloor)
 {
 	unsigned int i;
 	void* obj;

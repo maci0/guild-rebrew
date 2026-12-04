@@ -67,17 +67,17 @@ typedef struct {
 
 extern char* d3_TextureBank;
 
-void __cdecl d3_RecalculateObjectBounds(StockObjectData* m);
-void __cdecl d3_RecalculateMeshNormals(StockObjectData* m);
-int __cdecl d3_BuildStockObjectMesh(StockObjectData* m);
-void __cdecl d3_GenerateVertexExpandedMesh(StockObjectData* m);
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+void d3_RecalculateObjectBounds(StockObjectData* m);
+void d3_RecalculateMeshNormals(StockObjectData* m);
+int d3_BuildStockObjectMesh(StockObjectData* m);
+void d3_GenerateVertexExpandedMesh(StockObjectData* m);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
 /* ADDRESS: GOLDDE 0x00440d50 */
-void __cdecl d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
+void d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
 {
 	StockVec3 pts[3];
 	int i;

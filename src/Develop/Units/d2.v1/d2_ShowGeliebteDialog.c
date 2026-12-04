@@ -20,31 +20,31 @@ extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-char *__cdecl he_StartHandlungSearch(int, int, int);
-char *__cdecl he_fn_Handlung(void);
-char *__cdecl gm_LookupEntityRecordById(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-unsigned short *__cdecl d2_OpenTargetPicker(int *, char *, char *, int);
-int __cdecl d2_ShowModalMessageBox(char *, int);
-void __cdecl cm_SendCopyEntityData(char *);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_RunGeliebteDetailDialog(D2_RESIDENCE_ENTITY *, char *, char *);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+char *he_StartHandlungSearch(int, int, int);
+char *he_fn_Handlung(void);
+char *gm_LookupEntityRecordById(int);
+void d2_SetElementEnabled(int, int);
+void io_FormatTextBuffer(char *, int, ...);
+unsigned short *d2_OpenTargetPicker(int *, char *, char *, int);
+int d2_ShowModalMessageBox(char *, int);
+void cm_SendCopyEntityData(char *);
+void d2_SetFormVisibility(int, int);
+void d2_RunGeliebteDetailDialog(D2_RESIDENCE_ENTITY *, char *, char *);
+int main_RunFrameLoop(void *, int);
+void d2_DestroyForm(int);
 
 /* Residence ("Wohnsitz") dialog: lists the player's lovers' residences as
  * buttons and runs the dialog loop until it closes. */
 /* ADDRESS: GOLDTL 0x0059fe60 */
 /* ADDRESS: GOLDDE 0x00584ce0 */
-void __cdecl d2_ShowGeliebteDialog(char *building)
+void d2_ShowGeliebteDialog(char *building)
 {
 	int item;
 	int ids[4];

@@ -18,22 +18,22 @@ extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
 extern int gm_SlotTableKindView[768];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
-void __cdecl he_FreeAction(char* e);
-void __cdecl d2_CreateActionPopupSlot(char* e, int a, int b, char* tag, int c);
-void __cdecl d2_SetForm(int dlg, int page);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CompareGameTime(int* pos, int base);
-int __cdecl gm_CalculateGebaeudeValue(char* e, int n);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
-int __cdecl gm_FindNextFilteredEntity(void);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
-void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int n);
-void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+BUILDING_RECORD* gm_SearchTable67(int id);
+void he_FreeAction(char* e);
+void d2_CreateActionPopupSlot(char* e, int a, int b, char* tag, int c);
+void d2_SetForm(int dlg, int page);
+int io_AppendText(char*, ...);
+int gm_CompareGameTime(int* pos, int base);
+int gm_CalculateGebaeudeValue(char* e, int n);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
+int gm_FindNextFilteredEntity(void);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, int h);
+void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int n);
+void cm_SendSetGebBesitzer(int a, int b, int c);
 
 #ifdef REBREW_GOLD
 #define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*)0x770b80)[(i)].current_building.up)
@@ -43,7 +43,7 @@ void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
 #define OFFER_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLDTL 0x00564460 */
-void __cdecl he_RunGebaeudeKaufangebot(char* e)
+void he_RunGebaeudeKaufangebot(char* e)
 {
 	float f;
 	int n;

@@ -32,31 +32,31 @@ extern char s_6ac494[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(ENTITY_RECORD*, int);
+unsigned short gm_RandomMod(int);
+int cm_SendCopyEntityData(struct msg*);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define DUEL_ACCEPT 0
 #define s_6ac494 ((char*) 0x62cd48)
-#define d2_ShowModalMessageBox ((void (__cdecl *)(char*, int)) 0x521180)
-#define d2_DrawLawCandidateStatus ((void (__cdecl *)(int*)) 0x5bd3a0)
+#define d2_ShowModalMessageBox ((void (*)(char*, int)) 0x521180)
+#define d2_DrawLawCandidateStatus ((void (*)(int*)) 0x5bd3a0)
 #else
 #define DUEL_ACCEPT 2
 #endif
 
 /* ADDRESS: GOLDDE 0x005b75d0 */
-int __cdecl d2_ShowDuelChallengeDialog(unsigned char* e)
+int d2_ShowDuelChallengeDialog(unsigned char* e)
 {
 	int dlg;
 	char text[0x100];

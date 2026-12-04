@@ -4,16 +4,16 @@ extern char d2_FileObjTable[];
 extern char d2_Controls[];
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
-extern void __cdecl d2_SetForm(int, int);
-extern int __cdecl d2_AddElementToWindow(int, int, int, int);
-extern void __cdecl d2_SetElementImage(int, int);
-extern void __cdecl d2_PositionControl(int, int, int);
-extern void __cdecl d2_UpdateProduktionSlotTile(int, int, int *, int, int, int);
-extern int __cdecl d2_GetControlValue(int);
-extern void __cdecl d2_SetDisplayCounter(int, int);
+extern void d2_SetForm(int, int);
+extern int d2_AddElementToWindow(int, int, int, int);
+extern void d2_SetElementImage(int, int);
+extern void d2_PositionControl(int, int, int);
+extern void d2_UpdateProduktionSlotTile(int, int, int *, int, int, int);
+extern int d2_GetControlValue(int);
+extern void d2_SetDisplayCounter(int, int);
 
 #if defined(REBREW_GOLD)
-extern void __cdecl d2_MoveElement(short, short, int);
+extern void d2_MoveElement(short, short, int);
 #define D2_FORM_PAGE_STRIDE 0xab
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_WIDTH(r) (((short *)(r))[4])
@@ -31,7 +31,7 @@ extern void __cdecl d2_MoveElement(short, short, int);
 
 /* ADDRESS: GOLDTL 0x00597940 */
 /* ADDRESS: GOLDDE 0x0057d400 */
-void __cdecl d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr)
+void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short *modePtr)
 {
     int *r;
     int width;

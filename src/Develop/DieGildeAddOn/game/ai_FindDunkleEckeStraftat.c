@@ -26,20 +26,20 @@ typedef struct Bld24d {
 
 extern unsigned char* lpGebaeudePROT;
 
-int __cdecl gm_AccumulateTyped2(void*);
-void* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void* __cdecl gm_FindNextFilteredEntity(void);
-void* __cdecl gm_QueryEntities(int, ...);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl amt_GetRoleTemplate(int, Rec18*);
-int __cdecl gm_GetStraftatEvidenceOffer(unsigned int, void*, void*, void*, void*);
+int gm_AccumulateTyped2(void*);
+void* gm_StartFilteredEntitySearch(int, ...);
+void* gm_FindNextFilteredEntity(void);
+void* gm_QueryEntities(int, ...);
+unsigned short gm_RandomMod(unsigned short);
+double gm_RandomFloat01(void);
+int amt_GetRoleTemplate(int, Rec18*);
+int gm_GetStraftatEvidenceOffer(unsigned int, void*, void*, void*, void*);
 
 typedef Msg Blk24;
 
 /* ADDRESS: GOLDTL 0x004ab1a0 */
 /* ADDRESS: GOLDDE 0x004994e0 */
-int __cdecl ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessage, Blk24* secondMessage)
+int ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessage, Blk24* secondMessage)
 {
 	Rec18 rec;
 	int found[16];

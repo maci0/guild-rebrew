@@ -5,7 +5,7 @@ float* __stdcall fcn_005eb970(float*, const float*, const float*);
 /* Samples a model's current animation blend: interpolated position and the
  * combined rotation angles. */
 /* ADDRESS: GOLDTL 0x004151d0 */
-int __cdecl d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
+int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 {
 	int* blend;
 	float rot0[3];

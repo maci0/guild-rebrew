@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_CurrentContextIndex;
 
-int __cdecl d3_GetSceneContextIndex(char*);
-char __cdecl d3_SelectSceneContext(int, char);
-void __cdecl d3_DestroyObject(void*);
+int d3_GetSceneContextIndex(char*);
+char d3_SelectSceneContext(int, char);
+void d3_DestroyObject(void*);
 
 /* ADDRESS: GOLD 0x00417560 */
-void __cdecl d3_DestroySonnenstrahlen(void* obj)
+void d3_DestroySonnenstrahlen(void* obj)
 {
 	int found;
 	int handle;

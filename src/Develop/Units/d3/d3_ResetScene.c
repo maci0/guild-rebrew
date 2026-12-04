@@ -4,21 +4,21 @@
 typedef Slot_1043340 D3_SCENE_CONTEXT_SLOT;
 // SIZE 0x3dc
 
-typedef void (__cdecl* D3_NODE_CLEANUP_FN)(char* node);
+typedef void (* D3_NODE_CLEANUP_FN)(char* node);
 
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Slot_1043340 g_1043340[64];
 extern int d3_MegaCamera;
 
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_DisposeObject(char* p);
-void __cdecl d3_ReleaseRenderDeviceContext(int a);
-void __cdecl d3_FreeSkyDome(int a);
+void d3_SelectSceneContext(int a, int b);
+void d3_DisposeObject(char* p);
+void d3_ReleaseRenderDeviceContext(int a);
+void d3_FreeSkyDome(int a);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDTL 0x004392c0 */
-void __cdecl d3_ResetScene(void)
+void d3_ResetScene(void)
 {
 	int saved;
 	int i;

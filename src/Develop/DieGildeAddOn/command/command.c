@@ -9,8 +9,8 @@ extern int g_entity_id_field;
 extern float g_color_scale;
 extern const float g_const_0_0;
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-int __cdecl gm_RemoveObjectByType(void**, unsigned int);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+int gm_RemoveObjectByType(void**, unsigned int);
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 
@@ -23,7 +23,7 @@ int __cdecl gm_RemoveObjectByType(void**, unsigned int);
 extern char s_Invalid__GI_Id__for_cmdt_ALLOC_S[];
 
 extern char s_cm_ExAllocSpieler___gm_AllocSpie[];
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -46,21 +46,21 @@ extern char s_gm_AllocGebaeude___failed[];
 #endif
 #include "../game/entity.h"
 
-ushort __cdecl gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
-char* __cdecl gm_AllocGebaeude(uchar, unsigned short);
-short* __cdecl gm_ResolveParentEntity(short*);
-void* __cdecl gm_AddObjekt(int, unsigned int, int);
+ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
+char* gm_AllocGebaeude(uchar, unsigned short);
+short* gm_ResolveParentEntity(short*);
+void* gm_AddObjekt(int, unsigned int, int);
 
 
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
-extern int __cdecl rand(void);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AllocObjekt(int, int, int);
+extern int rand(void);
 
 extern unsigned char g_slot_table[2];
 
-char* __cdecl gm_AllocObjekt(int, int, int);
+char* gm_AllocObjekt(int, int, int);
 
-char* __cdecl strncpy(char*, const char*, unsigned int);
+char* strncpy(char*, const char*, unsigned int);
 
 #ifdef __clang__
 #pragma clang diagnostic pop
@@ -69,47 +69,47 @@ extern char* g_item_def_table;
 
 extern unsigned char g_current_season;
 
-double __cdecl eval_ObjektPreis2Credits(uint, int);
-int __cdecl gm_EntityAccumulate(void*);
+double eval_ObjektPreis2Credits(uint, int);
+int gm_EntityAccumulate(void*);
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
-int __cdecl gm_RemoveObjectByType(void**, unsigned int);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+char* gm_AllocObjekt(int, int, int);
+int gm_RemoveObjectByType(void**, unsigned int);
 
-void __cdecl gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
+void gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
 
-int __cdecl gm_RemoveLinkedNodeById(int*, int);
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
+int gm_RemoveLinkedNodeById(int*, int);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 // SIZE 0x10
 typedef struct coords_16 {
 	int data[4];
 } coords_16;
 
-char* __cdecl sim_CreateCitizen(char, uint, int, uchar, uchar, ushort*);
-void __cdecl sim_StartEntityQueryByType(uchar*);
-int* __cdecl ahm_QueryEntityBuildingType(int);
-int __cdecl sim_PriorityUpdate(char*, char*);
-int __cdecl ahm_ResetEntityState(char*);
+char* sim_CreateCitizen(char, uint, int, uchar, uchar, ushort*);
+void sim_StartEntityQueryByType(uchar*);
+int* ahm_QueryEntityBuildingType(int);
+int sim_PriorityUpdate(char*, char*);
+int ahm_ResetEntityState(char*);
 
 extern char s_cm_ExEmployWorker____Illegal_gw[];
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AllocObjekt(int, int, int);
 
 extern char s_cm_ExEmployWorker____Illegal_geb[];
 
 extern char s_cm_ExSetGebUpgrade____Could_not_f[];
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern int __cdecl gm_GetFieldByType(char*, int);
-extern int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-extern int __cdecl gm_QueryEntitySum(int, unsigned char);
-extern void __cdecl LogMessageInternal(char*, int, char*, int);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern int gm_GetFieldByType(char*, int);
+extern int gm_ResolveEntityById(void**, void**, void**, int);
+extern int gm_QueryEntitySum(int, unsigned char);
+extern void LogMessageInternal(char*, int, char*, int);
 
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
 
-extern int __cdecl gm_eval_SlotVoll(char*, int, int);
+extern int gm_eval_SlotVoll(char*, int, int);
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -122,12 +122,12 @@ extern char s_cm_ChkChangeBits___Invalid_actio[];
 extern char s_cm_ChkChangeBits___Invalid_Id[];
 
 extern char s_cm_ChkSetGebBesitzer___Invalid_I[];
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern int __cdecl amt_ValidateOfficeCandidate(int*);
-int __cdecl amt_ValidateCommand(char*);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern int amt_ValidateOfficeCandidate(int*);
+int amt_ValidateCommand(char*);
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -147,15 +147,15 @@ unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 #endif
 
 extern unsigned short* g_entity_table_end; 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 extern char s_cm_ChkCutsceneReady____failed[];
 
-int __cdecl printf(const char*, ...);
+int printf(const char*, ...);
 extern char s_Invalid_Commandtype_in_Execution[];
 
-int __cdecl gm_ChangePlayerIdentityImpl(int, int);
+int gm_ChangePlayerIdentityImpl(int, int);
 extern char s_cm_ExChangePlayerIdentity___fail[];
 
 extern char s_cm_ExChangePlayerIdentity___exec[];
@@ -174,17 +174,17 @@ extern char s_cm_ExChangePlayerIdentity___exec[];
 
 extern unsigned char g_connections[0x264264]; 
 
-int __cdecl compute_size(char*, int);
-int __cdecl gm_RemoveObjectWrapper(int, uint);
-char* __cdecl gm_AllocRaum(char*, int);
-int __cdecl sprintf(char*, const char*, ...);
+int compute_size(char*, int);
+int gm_RemoveObjectWrapper(int, uint);
+char* gm_AllocRaum(char*, int);
+int sprintf(char*, const char*, ...);
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
-int __cdecl gm_RemoveObjectByType(void**, unsigned int);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+char* gm_AllocObjekt(int, int, int);
+int gm_RemoveObjectByType(void**, unsigned int);
 
-void* __cdecl memcpy(void*, const void*, unsigned int);
-char* __cdecl gm_AllocObjekt(int, int, int);
+void* memcpy(void*, const void*, unsigned int);
+char* gm_AllocObjekt(int, int, int);
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -202,7 +202,7 @@ extern int g_game_speed_table[5];
 extern int g_game_speed_value;
 extern int cm_GameSpeedIndex;
 
-typedef int(__cdecl* dispatch_fn)(unsigned char*);
+typedef int(* dispatch_fn)(unsigned char*);
 
 #define AVATAR_ZERO_2 "\0\0"
 #define AVATAR_ZERO_4 AVATAR_ZERO_2 AVATAR_ZERO_2
@@ -1031,63 +1031,63 @@ int g_game_speed_value = 770;
 
 int cm_GameSpeedIndex = 2;
 
-int __cdecl cm_ChkCommandType();
-int __cdecl cm_MarkAndReturn();
-int __cdecl cm_RejectCommand();
-int __cdecl cm_ExAllocRaum();
-int __cdecl cm_ExAllocSpieler();
-int __cdecl cm_ExAllocClientSpieler();
-int __cdecl cm_ExChangePlayerIdentity();
-int __cdecl cm_ExFree();
-int __cdecl cm_ExMoveCredits();
-int __cdecl cm_ExTransferCurrencyNoKill();
-int __cdecl cm_ExSellObjekt();
-int __cdecl cm_ExProdObjekt();
-int __cdecl cm_ExMoveObjekt();
-int __cdecl cm_ExClearLagerslot();
-int __cdecl cm_ExAllocObjekt();
-int __cdecl cm_ExChangeAttribute();
-int __cdecl cm_ExSetAttribute();
-int __cdecl cm_ExChangeDesire();
-int __cdecl cm_ExChangeBits();
-int __cdecl cm_ExChangeFloat();
-int __cdecl cm_ExCopyEntityData();
-int __cdecl cm_ExSetHE();
-int __cdecl cm_ChainNoop();
-int __cdecl cm_ExSysMessage();
-int __cdecl cm_ExKillSpieler();
-int __cdecl cm_ExAddStraftat();
-int __cdecl cm_ExAllocCutscene();
-int __cdecl cm_ExRemoveLinkedObject();
-int __cdecl cm_ChainRecordLookup();
-int __cdecl cm_ExAllocThemaPredigt();
-int __cdecl cm_ExSetGebBesitzer();
-int __cdecl cm_ExSetWohnsitz();
-int __cdecl cm_ExSetGebUpgrade();
-int __cdecl cm_ExDestroyBuilding();
-int __cdecl cm_ExEmployWorker();
-int __cdecl cm_ExAssignOffice();
-int __cdecl cm_ExExecuteOffice();
-int __cdecl cm_ExAllocCharacter();
-int __cdecl cm_ExKillTransporter();
-int __cdecl cm_ExCondWrite();
-int __cdecl cm_ExCreateGeb();
-int __cdecl cm_InitDefaultResponse();
-int __cdecl cm_ExElectionOrTrade();
-int __cdecl cm_ExJoinLeaveElection();
-int __cdecl cm_ExCondWrite2();
-int __cdecl cm_ChkEntityLookup();
-int __cdecl cm_ExCutsceneReady();
-int __cdecl cm_ExModifyHealth();
-int __cdecl cm_ExModifyStamina();
-int __cdecl cm_ExSimCommand();
-int __cdecl cm_ExModifyStat();
-int __cdecl cm_ExAllocWarEvent();
-int __cdecl cm_DispatchProduction();
-int __cdecl cm_DispatchMoveSlot();
-int __cdecl cm_ExAllocGraveyardWorker();
-int __cdecl cm_ExAllocAlchemist();
-int __cdecl cm_ExSimSpecialAction();
+int cm_ChkCommandType();
+int cm_MarkAndReturn();
+int cm_RejectCommand();
+int cm_ExAllocRaum();
+int cm_ExAllocSpieler();
+int cm_ExAllocClientSpieler();
+int cm_ExChangePlayerIdentity();
+int cm_ExFree();
+int cm_ExMoveCredits();
+int cm_ExTransferCurrencyNoKill();
+int cm_ExSellObjekt();
+int cm_ExProdObjekt();
+int cm_ExMoveObjekt();
+int cm_ExClearLagerslot();
+int cm_ExAllocObjekt();
+int cm_ExChangeAttribute();
+int cm_ExSetAttribute();
+int cm_ExChangeDesire();
+int cm_ExChangeBits();
+int cm_ExChangeFloat();
+int cm_ExCopyEntityData();
+int cm_ExSetHE();
+int cm_ChainNoop();
+int cm_ExSysMessage();
+int cm_ExKillSpieler();
+int cm_ExAddStraftat();
+int cm_ExAllocCutscene();
+int cm_ExRemoveLinkedObject();
+int cm_ChainRecordLookup();
+int cm_ExAllocThemaPredigt();
+int cm_ExSetGebBesitzer();
+int cm_ExSetWohnsitz();
+int cm_ExSetGebUpgrade();
+int cm_ExDestroyBuilding();
+int cm_ExEmployWorker();
+int cm_ExAssignOffice();
+int cm_ExExecuteOffice();
+int cm_ExAllocCharacter();
+int cm_ExKillTransporter();
+int cm_ExCondWrite();
+int cm_ExCreateGeb();
+int cm_InitDefaultResponse();
+int cm_ExElectionOrTrade();
+int cm_ExJoinLeaveElection();
+int cm_ExCondWrite2();
+int cm_ChkEntityLookup();
+int cm_ExCutsceneReady();
+int cm_ExModifyHealth();
+int cm_ExModifyStamina();
+int cm_ExSimCommand();
+int cm_ExModifyStat();
+int cm_ExAllocWarEvent();
+int cm_DispatchProduction();
+int cm_DispatchMoveSlot();
+int cm_ExAllocGraveyardWorker();
+int cm_ExAllocAlchemist();
+int cm_ExSimSpecialAction();
 extern dispatch_fn g_chain_handler_table[];
 
 #pragma pack(push, 1)
@@ -1101,7 +1101,7 @@ typedef struct ChainNode {
 
 /* ADDRESS: GOLDDE 0x004b2740 */
 /* ADDRESS: SERVERDE 0x1000bcc0 */
-int __cdecl cm_CheckCommandGroup(char* cmd_payload)
+int cm_CheckCommandGroup(char* cmd_payload)
 {
 	ChainNode* node;
 	ChainNode* n;
@@ -1147,7 +1147,7 @@ error:
  * Performs entity ID resolution through the global entity
  * tables. Returns the resolved value or 0 on failure. */
 /* ADDRESS: SERVERDE 0x1000bd50 */
-int __cdecl gm_GetFieldByType(char* p, int type)
+int gm_GetFieldByType(char* p, int type)
 {
 	unsigned int byte_value;
 	unsigned int i;
@@ -1185,71 +1185,71 @@ int __cdecl gm_GetFieldByType(char* p, int type)
 	return type;
 }
 
-int __cdecl cm_ChkMoveCredits();
-int __cdecl cm_ChkSellObjekt();
-int __cdecl cm_ChkChangeAttribute();
-int __cdecl cm_ChkChangeBits();
-int __cdecl cm_ChkSetGebBesitzer();
-int __cdecl cm_ChkOfficeCandidate();
-int __cdecl cm_ValidateGeneric();
-int __cdecl cm_ChkElectionOrTrade();
-int __cdecl cm_ChkJoinLeaveElection();
-int __cdecl cm_ChkCutsceneReady();
+int cm_ChkMoveCredits();
+int cm_ChkSellObjekt();
+int cm_ChkChangeAttribute();
+int cm_ChkChangeBits();
+int cm_ChkSetGebBesitzer();
+int cm_ChkOfficeCandidate();
+int cm_ValidateGeneric();
+int cm_ChkElectionOrTrade();
+int cm_ChkJoinLeaveElection();
+int cm_ChkCutsceneReady();
 
-int(__cdecl* g_dispatch_table[106])(unsigned char* pkt, int param) = {
-    (int(__cdecl*)(unsigned char*, int)) cm_ChkCommandType, (int(__cdecl*)(unsigned char*, int)) cm_MarkAndReturn,
-    (int(__cdecl*)(unsigned char*, int)) cm_RejectCommand, (int(__cdecl*)(unsigned char*, int)) cm_ChkCommandType,
-    (int(__cdecl*)(unsigned char*, int)) cm_MarkAndReturn, (int(__cdecl*)(unsigned char*, int)) cm_ChkCommandType,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChkCommandType, (int(__cdecl*)(unsigned char*, int)) cm_ChkCommandType,
-    (int(__cdecl*)(unsigned char*, int)) cm_MarkAndReturn, (int(__cdecl*)(unsigned char*, int)) cm_MarkAndReturn,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExAllocRaum, (int(__cdecl*)(unsigned char*, int)) cm_ExAllocSpieler,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExAllocClientSpieler, (int(__cdecl*)(unsigned char*, int)) cm_ExChangePlayerIdentity,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExFree, (int(__cdecl*)(unsigned char*, int)) cm_ExMoveCredits,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExTransferCurrencyNoKill, (int(__cdecl*)(unsigned char*, int)) cm_ExSellObjekt,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExProdObjekt, (int(__cdecl*)(unsigned char*, int)) cm_ExMoveObjekt,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExClearLagerslot, (int(__cdecl*)(unsigned char*, int)) cm_ExAllocObjekt,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExChangeAttribute, (int(__cdecl*)(unsigned char*, int)) cm_ExSetAttribute,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExChangeDesire, (int(__cdecl*)(unsigned char*, int)) cm_ExChangeBits,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExChangeFloat, (int(__cdecl*)(unsigned char*, int)) cm_ExCopyEntityData,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExSetHE, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExSysMessage, (int(__cdecl*)(unsigned char*, int)) cm_ExKillSpieler,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExAddStraftat, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ExAllocCutscene,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainRecordLookup, (int(__cdecl*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExSetGebBesitzer, (int(__cdecl*)(unsigned char*, int)) cm_ExSetWohnsitz,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExSetGebUpgrade, (int(__cdecl*)(unsigned char*, int)) cm_ExDestroyBuilding,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ExEmployWorker,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExAssignOffice, (int(__cdecl*)(unsigned char*, int)) cm_ExExecuteOffice,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ExAllocCharacter,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExKillTransporter, (int(__cdecl*)(unsigned char*, int)) cm_ExCondWrite,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExCreateGeb, (int(__cdecl*)(unsigned char*, int)) cm_ExCondWrite,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExCondWrite, (int(__cdecl*)(unsigned char*, int)) cm_ExCondWrite,
-    (int(__cdecl*)(unsigned char*, int)) cm_InitDefaultResponse, (int(__cdecl*)(unsigned char*, int)) cm_InitDefaultResponse,
-    (int(__cdecl*)(unsigned char*, int)) cm_InitDefaultResponse, (int(__cdecl*)(unsigned char*, int)) cm_ExElectionOrTrade,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExJoinLeaveElection, (int(__cdecl*)(unsigned char*, int)) cm_InitDefaultResponse,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExCondWrite2, (int(__cdecl*)(unsigned char*, int)) cm_ChkEntityLookup,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ExCutsceneReady,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExModifyHealth, (int(__cdecl*)(unsigned char*, int)) cm_ExModifyStamina,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExSimCommand, (int(__cdecl*)(unsigned char*, int)) cm_ExModifyStat,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExAllocWarEvent, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_DispatchProduction, (int(__cdecl*)(unsigned char*, int)) cm_DispatchMoveSlot,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExAllocGraveyardWorker, (int(__cdecl*)(unsigned char*, int)) cm_ExAllocAlchemist,
-    (int(__cdecl*)(unsigned char*, int)) cm_ExSimSpecialAction, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
-    (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop, (int(__cdecl*)(unsigned char*, int)) cm_ChainNoop,
+int(* g_dispatch_table[106])(unsigned char* pkt, int param) = {
+    (int(*)(unsigned char*, int)) cm_ChkCommandType, (int(*)(unsigned char*, int)) cm_MarkAndReturn,
+    (int(*)(unsigned char*, int)) cm_RejectCommand, (int(*)(unsigned char*, int)) cm_ChkCommandType,
+    (int(*)(unsigned char*, int)) cm_MarkAndReturn, (int(*)(unsigned char*, int)) cm_ChkCommandType,
+    (int(*)(unsigned char*, int)) cm_ChkCommandType, (int(*)(unsigned char*, int)) cm_ChkCommandType,
+    (int(*)(unsigned char*, int)) cm_MarkAndReturn, (int(*)(unsigned char*, int)) cm_MarkAndReturn,
+    (int(*)(unsigned char*, int)) cm_ExAllocRaum, (int(*)(unsigned char*, int)) cm_ExAllocSpieler,
+    (int(*)(unsigned char*, int)) cm_ExAllocClientSpieler, (int(*)(unsigned char*, int)) cm_ExChangePlayerIdentity,
+    (int(*)(unsigned char*, int)) cm_ExFree, (int(*)(unsigned char*, int)) cm_ExMoveCredits,
+    (int(*)(unsigned char*, int)) cm_ExTransferCurrencyNoKill, (int(*)(unsigned char*, int)) cm_ExSellObjekt,
+    (int(*)(unsigned char*, int)) cm_ExProdObjekt, (int(*)(unsigned char*, int)) cm_ExMoveObjekt,
+    (int(*)(unsigned char*, int)) cm_ExClearLagerslot, (int(*)(unsigned char*, int)) cm_ExAllocObjekt,
+    (int(*)(unsigned char*, int)) cm_ExChangeAttribute, (int(*)(unsigned char*, int)) cm_ExSetAttribute,
+    (int(*)(unsigned char*, int)) cm_ExChangeDesire, (int(*)(unsigned char*, int)) cm_ExChangeBits,
+    (int(*)(unsigned char*, int)) cm_ExChangeFloat, (int(*)(unsigned char*, int)) cm_ExCopyEntityData,
+    (int(*)(unsigned char*, int)) cm_ExSetHE, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ExSysMessage, (int(*)(unsigned char*, int)) cm_ExKillSpieler,
+    (int(*)(unsigned char*, int)) cm_ExAddStraftat, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExAllocCutscene,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
+    (int(*)(unsigned char*, int)) cm_ChainRecordLookup, (int(*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ExSetGebBesitzer, (int(*)(unsigned char*, int)) cm_ExSetWohnsitz,
+    (int(*)(unsigned char*, int)) cm_ExSetGebUpgrade, (int(*)(unsigned char*, int)) cm_ExDestroyBuilding,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExEmployWorker,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ExAssignOffice, (int(*)(unsigned char*, int)) cm_ExExecuteOffice,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExAllocCharacter,
+    (int(*)(unsigned char*, int)) cm_ExKillTransporter, (int(*)(unsigned char*, int)) cm_ExCondWrite,
+    (int(*)(unsigned char*, int)) cm_ExCreateGeb, (int(*)(unsigned char*, int)) cm_ExCondWrite,
+    (int(*)(unsigned char*, int)) cm_ExCondWrite, (int(*)(unsigned char*, int)) cm_ExCondWrite,
+    (int(*)(unsigned char*, int)) cm_InitDefaultResponse, (int(*)(unsigned char*, int)) cm_InitDefaultResponse,
+    (int(*)(unsigned char*, int)) cm_InitDefaultResponse, (int(*)(unsigned char*, int)) cm_ExElectionOrTrade,
+    (int(*)(unsigned char*, int)) cm_ExJoinLeaveElection, (int(*)(unsigned char*, int)) cm_InitDefaultResponse,
+    (int(*)(unsigned char*, int)) cm_ExCondWrite2, (int(*)(unsigned char*, int)) cm_ChkEntityLookup,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExCutsceneReady,
+    (int(*)(unsigned char*, int)) cm_ExModifyHealth, (int(*)(unsigned char*, int)) cm_ExModifyStamina,
+    (int(*)(unsigned char*, int)) cm_ExSimCommand, (int(*)(unsigned char*, int)) cm_ExModifyStat,
+    (int(*)(unsigned char*, int)) cm_ExAllocWarEvent, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_DispatchProduction, (int(*)(unsigned char*, int)) cm_DispatchMoveSlot,
+    (int(*)(unsigned char*, int)) cm_ExAllocGraveyardWorker, (int(*)(unsigned char*, int)) cm_ExAllocAlchemist,
+    (int(*)(unsigned char*, int)) cm_ExSimSpecialAction, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
 };
 
 dispatch_fn g_chain_handler_table[106] = {
@@ -1296,22 +1296,22 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 #include "../auxillary/plant.h"
-int __cdecl plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
-char* __cdecl plt_FindRecord(void*, unsigned int, unsigned int);
-char* __cdecl plt_SetPlantMap(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+int plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
+char* plt_FindRecord(void*, unsigned int, unsigned int);
+char* plt_SetPlantMap(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 
 extern int g_dynamic_count;
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #endif
 
-void __cdecl gm_AssignBuildingOwner(char*, uint, uint);
+void gm_AssignBuildingOwner(char*, uint, uint);
 
 extern char s_ex_set_owner_missing_a[];
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 extern char s_ex_set_owner_missing_b[];
 extern char s_ex_set_owner_missing_c[];
@@ -1319,24 +1319,24 @@ extern char s_ex_set_owner_missing_c[];
 #pragma clang diagnostic pop
 #endif
 
-void __cdecl plt_TableLookup(uint, ushort*);
+void plt_TableLookup(uint, ushort*);
 
 extern char s_cm_ExSetWohnsitz____Residence_is[];
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 extern char s_ex_set_home_missing_a[];
 extern char s_ex_set_home_missing_b[];
 
-void __cdecl ReportMessage(char* msg, ...);
-void __cdecl gm_SetBuildingWorkerLimits(uchar*);
-void __cdecl gm_AllocBuildingDefaults(uchar*);
-void __cdecl gv_UpgradeField(uchar*);
-void __cdecl gm_ObjectsAvailble(int);
+void ReportMessage(char* msg, ...);
+void gm_SetBuildingWorkerLimits(uchar*);
+void gm_AllocBuildingDefaults(uchar*);
+void gv_UpgradeField(uchar*);
+void gm_ObjectsAvailble(int);
 
 extern char s_cm_ExSetGebUpgrade____already_hi[];
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern unsigned int __cdecl amt_ValidateAndAssignOffice(unsigned int*);
-int __cdecl amt_ExecuteOfficeAssignment(char*);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern unsigned int amt_ValidateAndAssignOffice(unsigned int*);
+int amt_ExecuteOfficeAssignment(char*);
 
 extern char s_cm_ExKillTransporter____invalid_t[];
 
@@ -1360,20 +1360,20 @@ extern char s_cm_ExCreateGeb____Could_not_find[];
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-int __cdecl cm_ChkCutsceneReady(char*);
+int cm_ChkCutsceneReady(char*);
 
-void __cdecl amt_UpdateEntityLinks(int, int);
-int __cdecl amt_SwapOfficeHolders(int*);
+void amt_UpdateEntityLinks(int, int);
+int amt_SwapOfficeHolders(int*);
 
-extern void* __cdecl gm_SearchTable67(int);
-extern unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-extern unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-extern char* __cdecl gm_AllocObjekt(int, int, int);
+extern void* gm_SearchTable67(int);
+extern unsigned short* gm_ff_Objekt(int, int, int, ...);
+extern unsigned short* gm_NextEntityQueryMatch(void);
+extern char* gm_AllocObjekt(int, int, int);
 
 #pragma pack(1)
 // SIZE 0xe
@@ -1385,31 +1385,31 @@ typedef struct war_event_fields {
 } war_event_fields;
 #pragma pack()
 
-unsigned int __cdecl AssignProductionSlot(void*);
-unsigned int __cdecl gv_HireProductionWorker(int);
-unsigned int __cdecl gv_ExtendProductionTime(uint32_t*);
-int __cdecl gv_SetGraveHolder(void*);
-int __cdecl gv_ActivateSection(uchar*);
-int __cdecl gv_UpdateGraveCondition(void*);
-int __cdecl gv_ValidateEntityAction(void*);
-extern int __cdecl gv_MoveSlotEntry(void*);
+unsigned int AssignProductionSlot(void*);
+unsigned int gv_HireProductionWorker(int);
+unsigned int gv_ExtendProductionTime(uint32_t*);
+int gv_SetGraveHolder(void*);
+int gv_ActivateSection(uchar*);
+int gv_UpdateGraveCondition(void*);
+int gv_ValidateEntityAction(void*);
+extern int gv_MoveSlotEntry(void*);
 
-uint __cdecl gv_ExAllocGraveyardWorker(void*);
+uint gv_ExAllocGraveyardWorker(void*);
 
-uint __cdecl ahm_ExAllocAlchemist(void*);
+uint ahm_ExAllocAlchemist(void*);
 
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wint-to-void-pointer-cast"
 #endif
 
-int __cdecl ahm_CheckFlag(void*);
-void __cdecl ahm_SearchAndSet(void*, void*);
-void __cdecl ahm_ApplyColorComponent(void*, void*);
-void __cdecl ahm_FireEntityAndCleanup(void*, void*, void*);
-void __cdecl ahm_ClampFloatValue(void*, void*);
+int ahm_CheckFlag(void*);
+void ahm_SearchAndSet(void*, void*);
+void ahm_ApplyColorComponent(void*, void*);
+void ahm_FireEntityAndCleanup(void*, void*, void*);
+void ahm_ClampFloatValue(void*, void*);
 #include "../game/alchemistry_logic.h"
-int __cdecl ahm_AllocateEntitySlot(int obj, int tgt, int src); 
+int ahm_AllocateEntitySlot(int obj, int tgt, int src); 
 
 /* Execution handler: creates a new citizen (Buerger) entity.
  * Seeds RNG state into the command packet, resolves the GI_Id
@@ -1442,7 +1442,7 @@ extern int g_sequence_counter;
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000bde0 */
-int __cdecl cm_ChkMoveCredits(int cmd, char* result)
+int cm_ChkMoveCredits(int cmd, char* result)
 {
 	void* entity_or_node;
 	void* ent_c;
@@ -1476,11 +1476,11 @@ int __cdecl cm_ChkMoveCredits(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 /* ADDRESS: GOLDTL 0x004c6ee0 */
 /* ADDRESS: GOLD 0x004c6350 */
 /* ADDRESS: GOLDDE 0x004b46d0 */
-int __cdecl cm_ChkMoveCredits(char* x)
+int cm_ChkMoveCredits(char* x)
 {
 	char* e1;
 	char* e2;
@@ -1504,7 +1504,7 @@ int __cdecl cm_ChkMoveCredits(char* x)
 }
 #endif
 
-int __cdecl cm_ChkSellObjekt(char* cmd)
+int cm_ChkSellObjekt(char* cmd)
 {
 	char* t_a;
 	char* t_b;
@@ -1562,7 +1562,7 @@ int __cdecl cm_ChkSellObjekt(char* cmd)
 			list_head = t_a;
 		}
 		if (*(int *) (cmd + 0x23) != 0 && list_head != 0) {
-			if (((int (__cdecl *) (int, unsigned char)) gm_QueryEntitySum)(*(int *) (list_head + 0x178), *(unsigned char *) (cmd + 0x1e)) < *(int *) (cmd + 0x1f) * *(int *) (cmd + 0x23)) {
+			if (((int (*) (int, unsigned char)) gm_QueryEntitySum)(*(int *) (list_head + 0x178), *(unsigned char *) (cmd + 0x1e)) < *(int *) (cmd + 0x1f) * *(int *) (cmd + 0x23)) {
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23ff, "cm_ChkSellObjekt() Not enough Credits at destination", 8);
 				return 1;
 			}
@@ -1578,7 +1578,7 @@ int __cdecl cm_ChkSellObjekt(char* cmd)
  * payload. Returns 1 on invalid entity ID. */
 
 
-int __cdecl cm_ChkChangeAttribute(int cmd, char* result)
+int cm_ChkChangeAttribute(int cmd, char* result)
 {
 	char* t_a;
 	char* t_b;
@@ -1646,7 +1646,7 @@ int __cdecl cm_ChkChangeAttribute(int cmd, char* result)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c150 */
-int __cdecl cm_ChkChangeBits(int cmd, char* result)
+int cm_ChkChangeBits(int cmd, char* result)
 {
 	void* ent_c;
 	void* entity_or_node;
@@ -1671,12 +1671,12 @@ int __cdecl cm_ChkChangeBits(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004c7250 */
 /* ADDRESS: GOLD 0x004c66c0 */
 /* ADDRESS: GOLDDE 0x004b4a40 */
-int __cdecl cm_ChkChangeBits(char* cmd)
+int cm_ChkChangeBits(char* cmd)
 {
 	char* e1;
 	char* e2;
@@ -1699,7 +1699,7 @@ int __cdecl cm_ChkChangeBits(char* cmd)
  * field 0x2d set. Logs error and returns 1 on failure. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ChkSetGebBesitzer(char* obj)
+int cm_ChkSetGebBesitzer(char* obj)
 {
 	ushort* building;
 
@@ -1720,7 +1720,7 @@ int __cdecl cm_ChkSetGebBesitzer(char* obj)
 /* ADDRESS: GOLDTL 0x004c72e0 */
 /* ADDRESS: GOLD 0x004c6750 */
 /* ADDRESS: GOLDDE 0x004b4ad0 */
-int __cdecl cm_ChkSetGebBesitzer(int* args)
+int cm_ChkSetGebBesitzer(int* args)
 {
 	char* p;
 
@@ -1737,7 +1737,7 @@ int __cdecl cm_ChkSetGebBesitzer(int* args)
  * 1 when the candidate is valid, 0 otherwise. */
 
 
-int __cdecl cm_ChkOfficeCandidate(void* obj)
+int cm_ChkOfficeCandidate(void* obj)
 {
 	return amt_ValidateOfficeCandidate((int*) obj + 4) == 0;
 }
@@ -1747,7 +1747,7 @@ int __cdecl cm_ChkOfficeCandidate(void* obj)
  * if validation failed, 0 on success. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ValidateGeneric(void* cmd, char* result)
+int cm_ValidateGeneric(void* cmd, char* result)
 {
 	int validate_result;
 
@@ -1763,7 +1763,7 @@ int __cdecl cm_ValidateGeneric(void* cmd, char* result)
  * verifying timing constraints against g_current_year. */
 
 /* ADDRESS: SERVERDE 0x1000c250 */
-int __cdecl cm_ChkElectionOrTrade(int cmd)
+int cm_ChkElectionOrTrade(int cmd)
 {
 	ushort* entity;
 	int idx;
@@ -1805,7 +1805,7 @@ int __cdecl cm_ChkElectionOrTrade(int cmd)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c300 */
-int __cdecl cm_ChkJoinLeaveElection(int* cmd)
+int cm_ChkJoinLeaveElection(int* cmd)
 {
 	int action;
 	char* query_result;
@@ -1865,7 +1865,7 @@ cler_query:
 /* ADDRESS: GOLDTL 0x004c7400 */
 /* ADDRESS: GOLD 0x004c6870 */
 /* ADDRESS: GOLDDE 0x004b4bf0 */
-int __cdecl cm_ChkJoinLeaveElection(int* cmd)
+int cm_ChkJoinLeaveElection(int* cmd)
 {
 	int action;
 	char* query_result;
@@ -1929,7 +1929,7 @@ cler_query:
 
 #ifdef REBREW_SERVER
 /* ADDRESS: SERVERDE 0x1000c450 */
-int __cdecl cm_ChkCutsceneReady(char* obj)
+int cm_ChkCutsceneReady(char* obj)
 {
 	int entity_ptr;
 	int* id_ptr;
@@ -1957,7 +1957,7 @@ int __cdecl cm_ChkCutsceneReady(char* obj)
  * error and returns 1 for invalid types. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ChkCommandType(char* cmd, char* result)
+int cm_ChkCommandType(char* cmd, char* result)
 {
 	char cmd_type;
 
@@ -1983,7 +1983,7 @@ int __cdecl cm_ChkCommandType(char* cmd, char* result)
 /* ADDRESS: GOLD 0x004c6a20 */
 /* ADDRESS: GOLDTL 0x004c75b0 */
 /* ADDRESS: GOLDDE 0x004b4da0 */
-int __cdecl cm_ChkCommandType(char* p, char* out)
+int cm_ChkCommandType(char* p, char* out)
 {
 	char c;
 
@@ -2001,7 +2001,7 @@ int __cdecl cm_ChkCommandType(char* p, char* out)
 #if defined(REBREW_SERVERDE)
 /* The German server defines this one before cm_MarkAndReturn (0x1000c4f0). */
 /* ADDRESS: SERVERDE 0x1000c4f0 */
-int __cdecl cm_RejectCommand(void)
+int cm_RejectCommand(void)
 {
 	return 1;
 }
@@ -2009,7 +2009,7 @@ int __cdecl cm_RejectCommand(void)
 
 /* ADDRESS: GOLDDE 0x004b4dd0 */
 /* ADDRESS: SERVERDE 0x1000c500 */
-int __cdecl cm_MarkAndReturn(int cmd, char* result)
+int cm_MarkAndReturn(int cmd, char* result)
 {
 	(void) cmd;
 	if (result != (char*) 0x0) {
@@ -2021,7 +2021,7 @@ int __cdecl cm_MarkAndReturn(int cmd, char* result)
 #ifdef REBREW_GOLD
 extern int nt_NetSyncFlags;
 
-int __cdecl fcn_004c6a60(char* cmd, char* result)
+int fcn_004c6a60(char* cmd, char* result)
 {
 	nt_NetSyncFlags |= (unsigned char) cmd[0x10];
 	if (result != 0) {
@@ -2048,13 +2048,13 @@ int __cdecl fcn_004c6a60(char* cmd, char* result)
  */
 
 #if !defined(REBREW_SERVERDE)
-int __cdecl cm_RejectCommand(void)
+int cm_RejectCommand(void)
 {
 	return 1;
 }
 #endif
 
-int __cdecl cm_ExAllocRaum(int cmd, char* result)
+int cm_ExAllocRaum(int cmd, char* result)
 {
 	char* building;
 	int field_id;
@@ -2113,7 +2113,7 @@ int __cdecl cm_ExAllocRaum(int cmd, char* result)
  * records, and assigns the initial player state. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ExAllocSpieler(int cmd, char* result)
+int cm_ExAllocSpieler(int cmd, char* result)
 {
 	int seed;
 	uint entity_index;
@@ -2175,7 +2175,7 @@ int __cdecl cm_ExAllocSpieler(int cmd, char* result)
 #endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
+int cm_ExAllocClientSpieler(int cmd, char* result)
 {
 	unsigned int entity;
 	short* entry;
@@ -2230,7 +2230,7 @@ int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 #endif
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000c810 */
-int __cdecl cm_ExChangePlayerIdentity(int cmd, char* result)
+int cm_ExChangePlayerIdentity(int cmd, char* result)
 {
 	int impl_result;
 
@@ -2261,7 +2261,7 @@ int __cdecl cm_ExChangePlayerIdentity(int cmd, char* result)
  * on invalid entity ID. */
 
 
-int __cdecl cm_ExFree(int cmd, char* result)
+int cm_ExFree(int cmd, char* result)
 {
 	void* dyn;
 	void* exist;
@@ -2302,7 +2302,7 @@ int __cdecl cm_ExFree(int cmd, char* result)
  * if subtraction fails (insufficient funds). */
 
 /* ADDRESS: SERVERDE 0x1000c8d0 */
-int __cdecl cm_ExMoveCredits(int cmd, char* result)
+int cm_ExMoveCredits(int cmd, char* result)
 {
 	void* entity_ptr;
 	int field_result;
@@ -2344,7 +2344,7 @@ int __cdecl cm_ExMoveCredits(int cmd, char* result)
 }
 
 /* ADDRESS: SERVERDE 0x1000c980 */
-int __cdecl cm_ExTransferCurrencyNoKill(int cmd, char* result)
+int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 {
 	int field_result;
 
@@ -2546,7 +2546,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			return 1;
 		}
 		if (*(int*)(cmd + 0x23) != 0 && source_owner_entity != (short*)0) {
-			((int (__cdecl*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
+			((int (*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
 		}
 	}
 	if (*(int*)(cmd + 0x10) != -1) {
@@ -2599,7 +2599,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			dest_game_object = (ushort*)gm_ff_Objekt(*linked_list_ptr, 1, 0, (uint)*(ushort*)(cmd + 0x18));
 		}
 		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
-			resolve_result = ((int (__cdecl*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(dest_owner_entity + 0xbc), cmd[0x1e]);
+			resolve_result = ((int (*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(dest_owner_entity + 0xbc), cmd[0x1e]);
 			if (resolve_result < *(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)) {
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2d4f, "cm_ExSellObjekt() Not enough Credits at destination", 8);
 				return 1;
@@ -2762,9 +2762,9 @@ LAB_1000e0e7:
 	extern int gm_NextEntityId;
 	extern short gm_LocalPlayerSlot;
 	extern char cm_LastObjectId[];
-	extern int __cdecl io_FormatTextBuffer();
-	extern void __cdecl d2_ShowStatusBanner();
-	extern int __cdecl sb_PlayVoice();
+	extern int io_FormatTextBuffer();
+	extern void d2_ShowStatusBanner();
+	extern int sb_PlayVoice();
 
 	short* source_dynamic_entity;
 	short* source_owner_entity;
@@ -2841,7 +2841,7 @@ LAB_1000e0e7:
 		source_object = (ushort*)gm_ff_Objekt((int)*source_container_ptr, 1, 0,
 			(uint)*(ushort*)(cmd + 0x18));
 		if (source_object == (ushort*)0) {
-			((int (__cdecl*)(char*, char*, unsigned short, int, int))sprintf)(log_buffer,
+			((int (*)(char*, char*, unsigned short, int, int))sprintf)(log_buffer,
 				"cm_ExSellObjekt(): Object not found: ObjProt:%i Menge:%i CmdCnt:",
 				*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
 			return 1;
@@ -2862,7 +2862,7 @@ LAB_1000e0e7:
 			return 1;
 		}
 		if (*(int*)(cmd + 0x23) != 0 && source_owner_entity != (short*)0) {
-			((int (__cdecl*)(int, unsigned char))gm_QueryEntitySum)(
+			((int (*)(int, unsigned char))gm_QueryEntitySum)(
 				*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
 		}
 	}
@@ -2907,7 +2907,7 @@ LAB_1000e0e7:
 				(uint)*(ushort*)(cmd + 0x18));
 		}
 		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
-			if (((int (__cdecl*)(int, unsigned char))gm_QueryEntitySum)(
+			if (((int (*)(int, unsigned char))gm_QueryEntitySum)(
 					*(int*)(dest_owner_entity + 0xbc), cmd[0x1e]) <
 				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)) {
 				return 1;
@@ -3136,7 +3136,7 @@ LAB_1000e0e7:
  * transfers the object via gm_SubObjekt + gm_AddObjekt. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ExProdObjekt(int msg, char* result)
+int cm_ExProdObjekt(int msg, char* result)
 {
 	int quantity;
 	int loop_count;
@@ -3302,7 +3302,7 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 #endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ExMoveObjekt(int cmd, char* result)
+int cm_ExMoveObjekt(int cmd, char* result)
 {
 	int object_id;
 	void* ent_a;
@@ -3412,7 +3412,7 @@ int __cdecl cm_ExMoveObjekt(int cmd, char* result)
  * register-role swaps (dx/cx, eax/edx). */
 
 
-int __cdecl cm_ExClearLagerslot(short* cmd, uchar* result)
+int cm_ExClearLagerslot(short* cmd, uchar* result)
 {
 	int field;
 	short* resolved;
@@ -3451,7 +3451,7 @@ int __cdecl cm_ExClearLagerslot(short* cmd, uchar* result)
  * and object parameters from the command payload. */
 
 /* ADDRESS: SERVERDE 0x1000d710 */
-int __cdecl cm_ExAllocObjekt(int cmd, char* result)
+int cm_ExAllocObjekt(int cmd, char* result)
 {
 	int field_id;
 	char* game_obj;
@@ -3494,7 +3494,7 @@ int __cdecl cm_ExAllocObjekt(int cmd, char* result)
  * directly into `dst2 = entity + *(unsigned short*) src` swaps them. */
 
 
-int __cdecl cm_ExChangeAttribute(int cmd, char* result)
+int cm_ExChangeAttribute(int cmd, char* result)
 {
 	void* entity_or_node;
 	void* ent_c;
@@ -3582,7 +3582,7 @@ int __cdecl cm_ExChangeAttribute(int cmd, char* result)
  * and the pre-resolve field store is emitted after the resolve call. */
 
 #if defined(REBREW_SERVER)
-int __cdecl cm_ExSetAttribute(int cmd, char* result)
+int cm_ExSetAttribute(int cmd, char* result)
 {
 	void* entity_or_node;
 	void* ent_c;
@@ -3658,12 +3658,12 @@ int __cdecl cm_ExSetAttribute(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004c8b10 */
 /* ADDRESS: GOLD 0x004c7f70 */
 /* ADDRESS: GOLDDE 0x004b62f0 */
-int __cdecl cm_ExSetAttribute(char* x, char* out)
+int cm_ExSetAttribute(char* x, char* out)
 {
 	char* e1;
 	char* e2;
@@ -3753,7 +3753,7 @@ int __cdecl cm_ExSetAttribute(char* x, char* out)
 
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ExChangeDesire(uchar* cmd, uchar* result)
+int cm_ExChangeDesire(uchar* cmd, uchar* result)
 {
 	int field;
 	int ok;
@@ -3817,7 +3817,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x004c8bf0 */
 /* ADDRESS: GOLD 0x004c8050 */
 /* ADDRESS: GOLDDE 0x004b63d0 */
-int __cdecl cm_ExChangeDesire(char* x, char* out)
+int cm_ExChangeDesire(char* x, char* out)
 {
 	char* e;
 	unsigned char* q;
@@ -3859,7 +3859,7 @@ int __cdecl cm_ExChangeDesire(char* x, char* out)
 
 
 /* ADDRESS: SERVERDE 0x1000da10 */
-int __cdecl cm_ExChangeBits(int cmd, char* result)
+int cm_ExChangeBits(int cmd, char* result)
 {
 	void* ent_a;
 	void* ent_c;
@@ -3918,7 +3918,7 @@ int __cdecl cm_ExChangeBits(int cmd, char* result)
 
 
 /* ADDRESS: SERVERDE 0x1000dad0 */
-int __cdecl cm_ExChangeFloat(int cmd, char* result)
+int cm_ExChangeFloat(int cmd, char* result)
 {
 	void* ent_a;
 	void* ent_c;
@@ -3983,7 +3983,7 @@ int __cdecl cm_ExChangeFloat(int cmd, char* result)
  * edx (3 linked bytes). */
 
 /* ADDRESS: SERVERDE 0x1000db40 */
-int __cdecl cm_ExCopyEntityData(char* cmd_ptr, char* response)
+int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 {
 	int rel_value;
 	int target_field;
@@ -4218,7 +4218,7 @@ level_done:
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x1000dec0 */
-int __cdecl cm_ExSetHE(int cmd, char* result)
+int cm_ExSetHE(int cmd, char* result)
 {
 	(void) result;
 
@@ -4233,7 +4233,7 @@ int __cdecl cm_ExSetHE(int cmd, char* result)
  * flag 0x40), 0x12 (sets game speed from g_game_speed_table). */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dee0 */
-int __cdecl cm_ExSysMessage(int cmd, char* result)
+int cm_ExSysMessage(int cmd, char* result)
 {
 	int speed_index;
 
@@ -4268,19 +4268,19 @@ typedef struct {
 } Stamp;
 #pragma pack()
 extern int hst_DueHistoryScrollActive, gm_ActiveMissionEntityId, main_ExitGameLoopFlag;
-void __cdecl gm_AdvanceGameClock(void);
-int __cdecl tb_IsCallbackPaused(void* fn);
-int __cdecl tb_SetCallbackPaused(void* fn, int flag);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3sm_Rebuild(int a, int b);
-void __cdecl amt_SetSpecialOfficeIndex(int v);
-void __cdecl gm_SetFirstMissionJob(int a, int b);
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
-void __cdecl gm_UpdateWeatherAndSky(void* t, int flag);
-void __cdecl d3_UpdateBuildingWimpelTextures(int idx);
-void __cdecl d2_ShowStatusBanner(char* a);
-void __cdecl gm_ApplyGameSettings(void);
+void gm_AdvanceGameClock(void);
+int tb_IsCallbackPaused(void* fn);
+int tb_SetCallbackPaused(void* fn, int flag);
+void d3_SelectSceneContext(int a, int b);
+void d3sm_Rebuild(int a, int b);
+void amt_SetSpecialOfficeIndex(int v);
+void gm_SetFirstMissionJob(int a, int b);
+unsigned short* gm_QueryEntities(int, int, ...);
+void d3_UpdateBuildingView(unsigned char* building, int queryId);
+void gm_UpdateWeatherAndSky(void* t, int flag);
+void d3_UpdateBuildingWimpelTextures(int idx);
+void d2_ShowStatusBanner(char* a);
+void gm_ApplyGameSettings(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b6d30: addresses read from its body (D18) */
 #define ADDR_79CCAA 0x79ccaa
@@ -4296,7 +4296,7 @@ void __cdecl gm_ApplyGameSettings(void);
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDE 0x004b6d30 */
 /* ADDRESS: GOLD 0x004c89b0 */
-int __cdecl cm_ExSysMessage(char* pkt, char* out)
+int cm_ExSysMessage(char* pkt, char* out)
 {
 #if defined(REBREW_GOLDDE)
 #define SYSMSG_ADDRESS(tl, de, gold) de
@@ -4468,7 +4468,7 @@ done:
  * Deallocates the player and cleans up associated resources. */
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-int __cdecl cm_ExKillSpieler(int cmd)
+int cm_ExKillSpieler(int cmd)
 {
 	ushort* entity;
 
@@ -4493,7 +4493,7 @@ int __cdecl cm_ExKillSpieler(int cmd)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000df90 */
-int __cdecl cm_ExAddStraftat(int cmd, char* result)
+int cm_ExAddStraftat(int cmd, char* result)
 {
 	(void) result;
 
@@ -4523,14 +4523,14 @@ typedef struct Area {
 	unsigned int d;
 } Area;
 
-void __cdecl gm_IncrementMissionActionCount(char*, int);
-int __cdecl gs_AddBeweis(int, int);
-int __cdecl cm_FindFreeCrimeSlot(void);
-void __cdecl gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
-void __cdecl cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
-int __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl he_fn_Handlung(void);
-void __cdecl he_NotifyCrimeRecorded(char*, char*);
+void gm_IncrementMissionActionCount(char*, int);
+int gs_AddBeweis(int, int);
+int cm_FindFreeCrimeSlot(void);
+void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
+void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
+int he_StartHandlungSearch(int, int, int);
+int he_fn_Handlung(void);
+void he_NotifyCrimeRecorded(char*, char*);
 
 /* Copies the crime description of a source record into the crime table,
  * resolves the offender, reports the new entry and walks the entity list
@@ -4538,7 +4538,7 @@ void __cdecl he_NotifyCrimeRecorded(char*, char*);
 /* ADDRESS: GOLDTL 0x004c9a10 */
 /* ADDRESS: GOLDDE 0x004b71f0 */
 /* ADDRESS: GOLD 0x004c8e70 */
-int __cdecl cm_ExAddStraftat(char* src, char* out)
+int cm_ExAddStraftat(char* src, char* out)
 {
 	STRAFTAT_RECORD* rec;
 	unsigned int v13;
@@ -4629,7 +4629,7 @@ int __cdecl cm_ExAddStraftat(char* src, char* out)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dfb0 */
-int __cdecl cm_ExAllocCutscene(int cmd, char* result)
+int cm_ExAllocCutscene(int cmd, char* result)
 {
 	DWORD timestamp;
 
@@ -4648,12 +4648,12 @@ extern unsigned char gm_ClientModeFlags;
 extern char gm_EntityIdField[];
 extern int nt_ClientSocket;
 int cut_NextCutsceneId = 1;
-char* __cdecl cut_AllocCutscene(void* src);
+char* cut_AllocCutscene(void* src);
 
 /* ADDRESS: GOLDTL 0x004c9e20 */
 /* ADDRESS: GOLDDE 0x004b7600 */
 /* ADDRESS: GOLD 0x004c9280 */
-int __cdecl cm_ExAllocCutscene(int* obj, char* result)
+int cm_ExAllocCutscene(int* obj, char* result)
 {
     extern unsigned short gm_LocalPlayerSlot;
 #if defined(REBREW_GOLDDE)
@@ -4708,7 +4708,7 @@ int __cdecl cm_ExAllocCutscene(int* obj, char* result)
 
 /* ADDRESS: GOLDDE 0x004b77d0 */
 /* ADDRESS: SERVERDE 0x1000dfe0 */
-int __cdecl cm_ExRemoveLinkedObject(int cmd, char *status_ptr)
+int cm_ExRemoveLinkedObject(int cmd, char *status_ptr)
 {
 	char *statusOut;
 	int result;
@@ -4772,7 +4772,7 @@ ok:
  * Writes the found record pointer and status byte into *result. */
 
 /* ADDRESS: SERVERDE 0x1000e0b0 */
-int __cdecl cm_ChainRecordLookup(int cmd, char* result)
+int cm_ChainRecordLookup(int cmd, char* result)
 {
 	char status;
 	void* entity;
@@ -4856,7 +4856,7 @@ int __cdecl cm_ChainRecordLookup(int cmd, char* result)
  * for a church/religious building entity. */
 
 #if defined(REBREW_SERVER)
-int __cdecl cm_ExAllocThemaPredigt(int cmd, char* result)
+int cm_ExAllocThemaPredigt(int cmd, char* result)
 {
 	int field;
 	char* obj;
@@ -4890,12 +4890,12 @@ int __cdecl cm_ExAllocThemaPredigt(int cmd, char* result)
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char cm_LastObjectId[];
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004ca2e0 */
 /* ADDRESS: GOLD 0x004c9740 */
 /* ADDRESS: GOLDDE 0x004b7ac0 */
-int __cdecl cm_ExAllocThemaPredigt(char* x, char* out)
+int cm_ExAllocThemaPredigt(char* x, char* out)
 {
 	char* obj;
 	char* dst;
@@ -4940,7 +4940,7 @@ int __cdecl cm_ExAllocThemaPredigt(char* x, char* out)
 
 #if !defined(REBREW_SERVERDE)
 /* ADDRESS: SERVER 0x1000f3a0 */
-int __cdecl cm_ChainNoop(void)
+int cm_ChainNoop(void)
 {
 	return 0;
 }
@@ -4950,7 +4950,7 @@ int __cdecl cm_ChainNoop(void)
 /* ADDRESS: GOLD 0x004caaa0 */
 /* ADDRESS: GOLDDE 0x004b8e30 */
 /* ADDRESS: SERVERDE 0x1000e290 */
-int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
+int cm_ExSetGebBesitzer(int cmd, char* result)
 {
 	ushort* building;
 	ushort* old_owner;
@@ -5010,7 +5010,7 @@ int __cdecl cm_ExSetGebBesitzer(int cmd, char* result)
 }
 
 /* ADDRESS: SERVERDE 0x1000e330 */
-int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
+int cm_ExSetWohnsitz(int cmd, char* result)
 {
 	ushort* building;
 	int resident;
@@ -5078,7 +5078,7 @@ int __cdecl cm_ExSetWohnsitz(int cmd, char* result)
  * Returns 1 if already at max upgrade level. */
 
 /* ADDRESS: SERVERDE 0x1000e430 */
-int __cdecl cm_ExSetGebUpgrade(int cmd, char* result)
+int cm_ExSetGebUpgrade(int cmd, char* result)
 {
 	ushort* building;
 	uint type_id;
@@ -5132,20 +5132,20 @@ int __cdecl cm_ExSetGebUpgrade(int cmd, char* result)
 extern int d3_CurrentContextIndex;
 extern char* d2_SelectedBuilding;
 extern int d3_SceneCellTree;
-void __cdecl sv_ResetSelectionState(void);
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl gm_RemoveClientEntityLink(char*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_RemoveSubTreeFromCellTree(int, int*);
+void sv_ResetSelectionState(void);
+unsigned short* gm_QueryEntities(int, int, ...);
+void gm_RemoveClientEntityLink(char*);
+void d3_SelectSceneContext(int, int);
+void d3_RemoveSubTreeFromCellTree(int, int*);
 #include "../../Units/d3/d3_object.h"
-void* __cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(char*);
-int __cdecl gm_FreeGebaeude(unsigned char*);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(char*);
+int gm_FreeGebaeude(unsigned char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x004b9470 */
 /* ADDRESS: SERVERDE 0x1000e510 */
-int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
+int cm_ExDestroyBuilding(int cmd, char* result)
 {
 #ifndef REBREW_SERVER
 	int saved_mode;
@@ -5232,7 +5232,7 @@ int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 }
 
 /* ADDRESS: SERVERDE 0x1000e5b0 */
-int __cdecl cm_ExEmployWorker(int cmd, char* result)
+int cm_ExEmployWorker(int cmd, char* result)
 {
 	int random_seed;
 	ushort* building_entity;
@@ -5339,7 +5339,7 @@ int __cdecl cm_ExEmployWorker(int cmd, char* result)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000e7a0 */
-int __cdecl cm_ExAssignOffice(void* obj)
+int cm_ExAssignOffice(void* obj)
 {
 	return amt_ValidateAndAssignOffice((unsigned int*) obj + 4) == 0;
 }
@@ -5350,7 +5350,7 @@ int __cdecl cm_ExAssignOffice(void* obj)
  * Returns 1 if the swap failed, 0 on success. */
 
 /* ADDRESS: SERVERDE 0x1000e7c0 */
-int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
+int cm_ExExecuteOffice(void* cmd, char* result)
 {
 	int assignResult;
 
@@ -5363,7 +5363,7 @@ int __cdecl cm_ExExecuteOffice(void* cmd, char* result)
 #if defined(REBREW_SERVERDE)
 /* The German server defines the chain no-op here; its 37 dispatch slots point to 0x1000e7e0. */
 /* ADDRESS: SERVERDE 0x1000e7e0 */
-int __cdecl cm_ChainNoop(void)
+int cm_ChainNoop(void)
 {
 	return 0;
 }
@@ -5373,7 +5373,7 @@ int __cdecl cm_ChainNoop(void)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000e7f0 */
-int __cdecl cm_ExAllocCharacter(int cmd, char* result)
+int cm_ExAllocCharacter(int cmd, char* result)
 {
 	int field;
 	unsigned int entity;
@@ -5431,7 +5431,7 @@ int __cdecl cm_ExAllocCharacter(int cmd, char* result)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e930 */
-int __cdecl cm_ExKillTransporter(int cmd, char* result)
+int cm_ExKillTransporter(int cmd, char* result)
 {
 	void* record;
 
@@ -5458,7 +5458,7 @@ int __cdecl cm_ExKillTransporter(int cmd, char* result)
 /* ADDRESS: GOLDTL 0x004cc710 */
 /* ADDRESS: GOLD 0x004cbb90 */
 /* ADDRESS: GOLDDE 0x004b9ef0 */
-int __cdecl cm_ExKillTransporter(char* input, char* response)
+int cm_ExKillTransporter(char* input, char* response)
 {
 	char* p;
 
@@ -5479,7 +5479,7 @@ int __cdecl cm_ExKillTransporter(char* input, char* response)
 #if defined(REBREW_SERVERDE)
 /* The German server defines this one before cm_ExCreateGeb. */
 /* ADDRESS: SERVERDE 0x1000e970 */
-int __cdecl cm_ExCondWrite(void* obj, char* buf)
+int cm_ExCondWrite(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
 		*buf = 1;
@@ -5492,7 +5492,7 @@ int __cdecl cm_ExCondWrite(void* obj, char* buf)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000e990 */
-int __cdecl cm_ExCreateGeb(int cmd, char* result)
+int cm_ExCreateGeb(int cmd, char* result)
 {
 	unsigned short* owner_record;
 	char* building;
@@ -5527,25 +5527,25 @@ int __cdecl cm_ExCreateGeb(int cmd, char* result)
 #endif
 #if !defined(REBREW_SERVER)
 extern void* vfs_RootDir;
-int __cdecl vfs_ResolvePath(char* path, int a, int b, char* out);
-int __cdecl d3_LoadObjectFile(char* path, int a, int b);
-void __cdecl d3_SetNodePosition(int h, void* p);
-void __cdecl d3_SetObjectRotation(int h, void* p);
-void __cdecl d3_SetObjectGroundPosition(int h, void* p);
-void __cdecl d3_BindEntitySceneObject(int h, void* p, int n);
-void __cdecl lc_GetBauplatzPrefix(int id, char* dst);
-int __cdecl lc_GetGebaeudeBauplatz(char* name, void* p);
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
-char __cdecl lc_CollectVegetationObjects(char* obj, void* list);
-void __cdecl ReportClientMessage(char* msg);
-void __cdecl d3_CreateEntityFlagPennant(void* p);
-void __cdecl rd_ConnectBuildingToSupermap(int a, int b);
+int vfs_ResolvePath(char* path, int a, int b, char* out);
+int d3_LoadObjectFile(char* path, int a, int b);
+void d3_SetNodePosition(int h, void* p);
+void d3_SetObjectRotation(int h, void* p);
+void d3_SetObjectGroundPosition(int h, void* p);
+void d3_BindEntitySceneObject(int h, void* p, int n);
+void lc_GetBauplatzPrefix(int id, char* dst);
+int lc_GetGebaeudeBauplatz(char* name, void* p);
+void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
+char lc_CollectVegetationObjects(char* obj, void* list);
+void ReportClientMessage(char* msg);
+void d3_CreateEntityFlagPennant(void* p);
+void rd_ConnectBuildingToSupermap(int a, int b);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 /* ADDRESS: GOLDTL 0x004cc820 */
 /* ADDRESS: GOLDDE 0x004ba000 */
 /* ADDRESS: GOLD 0x004cbca0 */
-int __cdecl cm_ExCreateGeb(char* request, char* out)
+int cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDE)
 #define CREATE_GEB_ID_SLOT 0x635024
@@ -5677,7 +5677,7 @@ done:
  */
 
 #if !defined(REBREW_SERVERDE)
-int __cdecl cm_ExCondWrite(void* obj, char* buf)
+int cm_ExCondWrite(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
 		*buf = 1;
@@ -5712,7 +5712,7 @@ int __cdecl cm_ExCondWrite(void* obj, char* buf)
  */
 
 /* ADDRESS: SERVERDE 0x1000ea10 */
-int __cdecl cm_InitDefaultResponse(int cmd, char* result)
+int cm_InitDefaultResponse(int cmd, char* result)
 {
 	(void) cmd;
 	if (result != (char*) 0) {
@@ -5728,7 +5728,7 @@ int __cdecl cm_InitDefaultResponse(int cmd, char* result)
  * command types with entity resolution and state updates. */
 
 /* ADDRESS: SERVERDE 0x1000ea30 */
-int __cdecl cm_ExElectionOrTrade(int cmd, char* result)
+int cm_ExElectionOrTrade(int cmd, char* result)
 {
 	void* entity;
 	int target;
@@ -5797,7 +5797,7 @@ int __cdecl cm_ExElectionOrTrade(int cmd, char* result)
 
 
 /* ADDRESS: SERVERDE 0x1000eb70 */
-int __cdecl cm_ExJoinLeaveElection(int cmd, char* result)
+int cm_ExJoinLeaveElection(int cmd, char* result)
 {
 	int action;
 	char* query_result;
@@ -5893,7 +5893,7 @@ cler_query:
  */
 
 /* ADDRESS: SERVERDE 0x1000ed30 */
-int __cdecl cm_ExCondWrite2(void* obj, char* buf)
+int cm_ExCondWrite2(void* obj, char* buf)
 {
 	if (buf != (char*) 0) {
 		buf[1] = 0;
@@ -5908,7 +5908,7 @@ int __cdecl cm_ExCondWrite2(void* obj, char* buf)
  * success. Clears param_2[1] if result buffer is non-null. */
 
 /* ADDRESS: SERVERDE 0x1000ed50 */
-int __cdecl cm_ChkEntityLookup(int cmd, char* result)
+int cm_ChkEntityLookup(int cmd, char* result)
 {
 	int found;
 
@@ -5926,7 +5926,7 @@ int __cdecl cm_ChkEntityLookup(int cmd, char* result)
  * during in-game cinematics. */
 #ifdef REBREW_SERVER
 /* ADDRESS: SERVERDE 0x1000ed80 */
-int __cdecl cm_ExCutsceneReady(int cmd, char* result)
+int cm_ExCutsceneReady(int cmd, char* result)
 {
 	int readyResult;
 	int entityRecord;
@@ -5958,7 +5958,7 @@ int __cdecl cm_ExCutsceneReady(int cmd, char* result)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000ede0 */
-int __cdecl cm_ExModifyHealth(int cmd)
+int cm_ExModifyHealth(int cmd)
 {
 	int entity;
 	uint health;
@@ -5981,7 +5981,7 @@ int __cdecl cm_ExModifyHealth(int cmd)
  * Looks up entity by ID at cmd+0x10 and applies the stamina
  * delta from the command payload. */
 
-int __cdecl cm_ExModifyStamina(int cmd)
+int cm_ExModifyStamina(int cmd)
 {
 	int entity;
 	unsigned int stamina;
@@ -6012,7 +6012,7 @@ int __cdecl cm_ExModifyStamina(int cmd)
  * swap failed (result == 0), 0 on success. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int __cdecl cm_ExSimCommand(void* cmd, char* result)
+int cm_ExSimCommand(void* cmd, char* result)
 {
 	int swap_result;
 
@@ -6041,7 +6041,7 @@ int __cdecl cm_ExSimCommand(void* cmd, char* result)
  * (252.0) and 0.0f (0.0), verified against the .obj relocations.
  * Prior full dead-end log in .scratch/a0_baseline2.c. */
 /* ADDRESS: SERVERDE 0x1000eec0 */
-int __cdecl cm_ExModifyStat(int* cmd)
+int cm_ExModifyStat(int* cmd)
 {
 	int stat_index;
 	int entity_record;
@@ -6095,7 +6095,7 @@ store:
  * byte directly at each return folds to an immediate store instead. */
 
 
-int __cdecl cm_ExAllocWarEvent(int cmd, char* result)
+int cm_ExAllocWarEvent(int cmd, char* result)
 {
 	void* attacker;
 	void* target;
@@ -6157,7 +6157,7 @@ int __cdecl cm_ExAllocWarEvent(int cmd, char* result)
  * 6=gv_ValidateEntityAction. Stamps timestamp and random seed. */
 
 /* ADDRESS: SERVERDE 0x1000f090 */
-int __cdecl cm_DispatchProduction(int cmd, char* result)
+int cm_DispatchProduction(int cmd, char* result)
 {
 	uint32_t* data_ptr;
 	int rc;
@@ -6201,7 +6201,7 @@ int __cdecl cm_DispatchProduction(int cmd, char* result)
 
 
 /* ADDRESS: SERVERDE 0x1000f120 */
-int __cdecl cm_DispatchMoveSlot(void* cmd, char* result_buf)
+int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 {
 	(void) result_buf;
 
@@ -6215,7 +6215,7 @@ extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f140 */
-int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
+int cm_ExAllocGraveyardWorker(int cmd, char* result)
 {
 	int val;
 	uint alloc_id;
@@ -6233,7 +6233,7 @@ int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
 #else
 /* ADDRESS: GOLDDE 0x004bb270 */
 /* ADDRESS: GOLD 0x004ccf10 */
-int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
+int cm_ExAllocGraveyardWorker(int cmd, char* result)
 {
 	int id;
 
@@ -6267,7 +6267,7 @@ int __cdecl cm_ExAllocGraveyardWorker(int cmd, char* result)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f180 */
-int __cdecl cm_ExAllocAlchemist(int cmd, char* result)
+int cm_ExAllocAlchemist(int cmd, char* result)
 {
 	uint alloc_id;
 	int val;
@@ -6283,7 +6283,7 @@ int __cdecl cm_ExAllocAlchemist(int cmd, char* result)
 	return (alloc_id != 0) - 1;
 }
 #else
-int __cdecl cm_ExAllocAlchemist(int cmd, char* result)
+int cm_ExAllocAlchemist(int cmd, char* result)
 {
 	int id;
 
@@ -6321,7 +6321,7 @@ int __cdecl cm_ExAllocAlchemist(int cmd, char* result)
 
 #ifdef REBREW_SERVER
 /* ADDRESS: SERVERDE 0x1000f1c0 */
-int __cdecl cm_ExSimSpecialAction(int cmd, char* result)
+int cm_ExSimSpecialAction(int cmd, char* result)
 {
 	char* record;
 	uint action_type;
@@ -6360,7 +6360,7 @@ int __cdecl cm_ExSimSpecialAction(int cmd, char* result)
 	}
 }
 #else
-int __cdecl cm_ExSimSpecialAction(int cmd, char* result)
+int cm_ExSimSpecialAction(int cmd, char* result)
 {
 	char* record;
 	uint action_type;
@@ -6412,7 +6412,7 @@ int __cdecl cm_ExSimSpecialAction(int cmd, char* result)
 #endif
 
 #if defined(REBREW_SERVER)
-int __cdecl cm_GetBuildingStatCount(uchar* cmd)
+int cm_GetBuildingStatCount(uchar* cmd)
 {
 	int upgrade_data;
 	int stat_count;
@@ -6466,7 +6466,7 @@ int __cdecl cm_GetBuildingStatCount(uchar* cmd)
 /* ADDRESS: GOLDTL 0x004f1320 */
 /* ADDRESS: GOLD 0x004ef3c0 */
 /* ADDRESS: GOLDDE 0x004dd590 */
-int __cdecl cm_GetBuildingStatCount(uchar* cmd)
+int cm_GetBuildingStatCount(uchar* cmd)
 {
 	int upgrade_data;
 	int stat_count;

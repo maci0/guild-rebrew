@@ -2,27 +2,27 @@ extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
 
 #include "Develop/Units/Msx/msx.h"
-int __cdecl sb_LoadEntry(int a0, int* a1);
-int __cdecl rand(void);
-void __cdecl msx_SetSampleVolume(int a0, int a1);
-void __cdecl msx_SetSamplePan(int a0, int a1);
-void __cdecl msx_SetSampleLoopCount(int a0, int a1);
-void __cdecl msx_StartSample(int a0);
+int sb_LoadEntry(int a0, int* a1);
+int rand(void);
+void msx_SetSampleVolume(int a0, int a1);
+void msx_SetSamplePan(int a0, int a1);
+void msx_SetSampleLoopCount(int a0, int a1);
+void msx_StartSample(int a0);
 
 #if defined(REBREW_GOLD)
-int __cdecl fcn_0042bdc0(int, int);
-int __cdecl fcn_0042be00(int, int);
-int __cdecl fcn_0042be40(int, int);
+int fcn_0042bdc0(int, int);
+int fcn_0042be00(int, int);
+int fcn_0042be40(int, int);
 /* Native Gold callees have independent provider names. */
-#define sb_LoadEntry ((int (__cdecl *)(int, int *))0x426660)
+#define sb_LoadEntry ((int (*)(int, int *))0x426660)
 #define msx_SetSampleVolume fcn_0042bdc0
 #define msx_SetSamplePan fcn_0042be00
 #define msx_SetSampleLoopCount fcn_0042be40
-#define msx_StartSample ((void (__cdecl *)(int))0x42bd30)
+#define msx_StartSample ((void (*)(int))0x42bd30)
 #endif
 
 /* Inferred name: configures and starts an allocated voice. */
-int __cdecl sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
+int sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
 {
 	int result;
 	char* ent;

@@ -6,15 +6,15 @@ extern char* g_1042efc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-char* __cdecl d3_AppendVfsAssetPath(char* s, char* sub);
-void __cdecl d3_LoadTextureSet(char* name, int* a, int* b, int* c);
-char* __cdecl d3_LoadAGF(char* buf, char* name, int a, int b, int c);
-void __cdecl m_FreeTracked(int p);
-void __cdecl d3_ComputeNodeBoundsBox(void);
+char* d3_AppendVfsAssetPath(char* s, char* sub);
+void d3_LoadTextureSet(char* name, int* a, int* b, int* c);
+char* d3_LoadAGF(char* buf, char* name, int a, int b, int c);
+void m_FreeTracked(int p);
+void d3_ComputeNodeBoundsBox(void);
 
 /* ADDRESS: GOLDTL 0x0044c0e0 */
 /* ADDRESS: GOLDDE 0x00442580 */
-char* __cdecl d3_LoadCachedModel(char* path, char* name)
+char* d3_LoadCachedModel(char* path, char* name)
 {
 	char* r;
 	char* p;

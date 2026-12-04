@@ -1,9 +1,9 @@
 
 
 #include "Develop/DieGildeAddOn/game/aemter.h"
-int __cdecl gm_LookupEntityRecordById(int);
+int gm_LookupEntityRecordById(int);
 
-int __cdecl amt_CollectOfficeHolderRecords(int max, int a, int* out)
+int amt_CollectOfficeHolderRecords(int max, int a, int* out)
 {
 	int n;
 	int cnt;

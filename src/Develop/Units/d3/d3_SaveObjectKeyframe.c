@@ -6,7 +6,7 @@ typedef struct Rec {
 	int v[14];
 } Rec;
 
-char __cdecl d3_SaveObjectKeyframe(char* o, int i)
+char d3_SaveObjectKeyframe(char* o, int i)
 {
 	if (i >= 0 && i < 7 && *(Rec**) (o + 0x1e8) != 0) {
 		(*(Rec**) (o + 0x1e8))[i].v[10] = ((D3_OBJECT_VIEW_TL*) o)->f_90.s32;

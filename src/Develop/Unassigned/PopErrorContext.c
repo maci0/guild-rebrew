@@ -29,7 +29,7 @@ static __inline void fill0_42e180(char* dst, int size)
 }
 
 /* ADDRESS: GOLDTL 0x0042e180 */
-void __cdecl PopErrorContext(void)
+void PopErrorContext(void)
 {
 	if (err_TraceStackTop != 0 && err_TraceStackTop > err_TraceStackBase) {
 		err_TraceStackTop -= 0x84;

@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* gm_UpdateAllCityMarkets — walk 0x7e3f40..0x7e4b10 (stride 0x2f4); stop on a zero byte. */
 
-int __cdecl gm_UpdateCityMarketAndPrices(int, int);
+int gm_UpdateCityMarketAndPrices(int, int);
 
-void __cdecl gm_UpdateAllCityMarkets(void)
+void gm_UpdateAllCityMarkets(void)
 {
 	int i;
 	int p;

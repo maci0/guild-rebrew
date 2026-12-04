@@ -50,9 +50,9 @@ extern unsigned char d3_ShadowRenderEnabled;
 extern float flt_255_0;
 extern unsigned long d3_LastReleaseRefCount;
 
-void* __cdecl d3_BuildShadowPatchFromMap(void* vb, void* ib, void* map, int step, int* rect,
+void* d3_BuildShadowPatchFromMap(void* vb, void* ib, void* map, int step, int* rect,
 	GOLDTL_TileUv* uv, unsigned long diffuse);
-int __cdecl d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride, int base,
+int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride, int base,
 	float* offset, float* scale, GOLDTL_TileUv* uv, unsigned long diffuse);
 
 /* Patch layout: 0x00 texture, 0x04 diffuse, 0x08 entity, 0x10 base,
@@ -62,7 +62,7 @@ int __cdecl d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int
  * The byte return matches the original: only al is defined on the 0 path. */
 /* ADDRESS: GOLDTL 0x00457630 */
 /* ADDRESS: GOLDDE 0x0044cdf0 */
-char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
+char d3_SubmitShadowPatch(void* obj, void* map)
 {
 	char* s;
 	void* vb;

@@ -5,16 +5,16 @@
 extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl sb_CheckVoicePlaying(int*);
-void __cdecl sb_StopVoice(int*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d3snd_PlaySoundEffect(int, int, int, int);
+int main_RunFrameLoop(void*, int);
+int sb_CheckVoicePlaying(int*);
+void sb_StopVoice(int*, int);
 
 /* ADDRESS: GOLD 0x004b5360 */
-void __cdecl d2_ShowMissionBriefing(int id, int flags)
+void d2_ShowMissionBriefing(int id, int flags)
 {
 	char text[0x100];
 	char* rec;

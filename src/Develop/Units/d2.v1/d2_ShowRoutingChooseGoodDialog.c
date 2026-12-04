@@ -10,18 +10,18 @@ extern unsigned short gm_CollectedTradeItemCount;
 extern int g_90d520[];
 extern int d2_ObjektNameTable[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl gm_CollectTradeItemsByKind(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void gm_CollectTradeItemsByKind(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int d2_AddElementToWindow(int, int, int, int);
+int sprintf(char*, const char*, ...);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_entity_type_table;
 /* Route one enhanced-building selection through the query engine: build the
@@ -49,7 +49,7 @@ extern char* g_entity_type_table;
 #endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDE 0x004ac0e0 */
-unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2)
+unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2)
 {
 	int items[10];
 	unsigned char* src;

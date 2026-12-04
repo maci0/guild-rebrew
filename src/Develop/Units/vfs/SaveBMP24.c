@@ -4,7 +4,7 @@
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 #include "Develop/Units/vfs/vfs.h"
-unsigned int __cdecl vfs_fwrite(void* data, int size, int count, char* stream);
+unsigned int vfs_fwrite(void* data, int size, int count, char* stream);
 
 
 /* Inferred helper name; original operand-homed assembly is documented in
@@ -36,7 +36,7 @@ static __inline void fill0(char* dst, int size)
 }
 
 /* ADDRESS: GOLDTL 0x00401ed0 */
-char __cdecl SaveBMP24(char* path, int width, int height, unsigned char* pixels)
+char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 {
 	BITMAPFILEHEADER header;
 	BITMAPINFO info;

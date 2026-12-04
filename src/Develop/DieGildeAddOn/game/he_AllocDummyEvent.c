@@ -1,4 +1,4 @@
 /* ADDRESS: GOLDTL 0x00545410 */
-void __cdecl he_AllocDummyEvent(void)
+void he_AllocDummyEvent(void)
 {
 }

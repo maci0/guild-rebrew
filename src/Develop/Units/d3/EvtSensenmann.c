@@ -39,17 +39,17 @@ struct pos14 {
 extern struct pos14 gm_GameTime;
 extern unsigned char* lpGebaeudeINST;
 
-void __cdecl he_FreeAction(char* e);
-void __cdecl msx_StartMusicIfAllowed(char* name);
-void __cdecl gm_AddTime(char* t, int a, int b, int c);
-int __cdecl he_AimSensenmann(char* e);
-int __cdecl he_StepSensenmannMove(char* e);
-unsigned int __cdecl he_PlaceSensenmannCamera(char* e);
+void he_FreeAction(char* e);
+void msx_StartMusicIfAllowed(char* name);
+void gm_AddTime(char* t, int a, int b, int c);
+int he_AimSensenmann(char* e);
+int he_StepSensenmannMove(char* e);
+unsigned int he_PlaceSensenmannCamera(char* e);
 
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
+void io_FormatTextBuffer(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x0053f1e0 */
-void __cdecl EvtSensenmann(char* e)
+void EvtSensenmann(char* e)
 {
 	int n;
 	char buf[0x200];

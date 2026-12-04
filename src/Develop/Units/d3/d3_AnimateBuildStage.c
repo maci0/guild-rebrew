@@ -10,10 +10,10 @@ typedef struct {
 } D3_VEC3_BUILD;
 // SIZE 0xc
 
-void __cdecl d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
+void d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
 
 /* ADDRESS: GOLDDE 0x00559d10 */
-void __cdecl d3_AnimateBuildStage(char* obj, char* buildAction)
+void d3_AnimateBuildStage(char* obj, char* buildAction)
 {
 	D3_VEC3_BUILD offset;
 

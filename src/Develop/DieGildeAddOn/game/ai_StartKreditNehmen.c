@@ -19,15 +19,15 @@ extern unsigned char* lpGebaeudePROT;
 extern float g_662a94;
 extern float flt_0_0;
 
-extern unsigned short __cdecl gm_RandomMod(int);
-extern char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-extern char* __cdecl he_fn_Handlung(void);
-extern int __cdecl gm_GenerateLoanOffers(char*, short*, int, int*);
-extern int __cdecl gm_GetLawEntry(int, int*);
+extern unsigned short gm_RandomMod(int);
+extern char* he_StartHandlungSearch(int, int, int, int, int);
+extern char* he_fn_Handlung(void);
+extern int gm_GenerateLoanOffers(char*, short*, int, int*);
+extern int gm_GetLawEntry(int, int*);
 
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDE 0x0048d330 */
-int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 #if defined(REBREW_GOLDDE)
 #define ai_SmallCellSearchSteps ((int*) 0x6172c8)

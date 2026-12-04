@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl d2_GetResourceData(int);
+int d2_GetResourceData(int);
 extern char* d2_FileObjTable;
 extern int d2_DefaultFontId;
 
 /* ADDRESS: GOLD 0x00476020 */
-int __cdecl d2_SetCurrentFont(int index)
+int d2_SetCurrentFont(int index)
 {
 	int rec;
 	int slot;

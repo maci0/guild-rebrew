@@ -12,27 +12,27 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_locations_zunfthaus_gildenkasse[];
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int a, char b);
-int __cdecl gm_AccumulateTyped2(ENTITY_RECORD* entity);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ClampAmountToRange(int, int, int, int*);
-int __cdecl gm_AmountToUnits(int a, unsigned char b);
-int __cdecl d2_GetWindowListItem(int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int a, char b);
+int gm_AccumulateTyped2(ENTITY_RECORD* entity);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_ClampAmountToRange(int, int, int, int*);
+int gm_AmountToUnits(int a, unsigned char b);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_GetControlValue(int slot);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
-int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_GetControlValue(int slot);
+int gm_ConvertUnitsToAmount(int a, unsigned char k);
+int gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058e8e0 */
-void __cdecl d2_RunGildenkasseDialog(unsigned char* p)
+void d2_RunGildenkasseDialog(unsigned char* p)
 {
 	int h2;
 	int n;

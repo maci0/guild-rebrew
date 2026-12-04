@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
+void cm_RequestCopyEntityData(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004fab80 */
-void __cdecl gm_AdjustOfficeHoldersFavor(unsigned short entityId, int delta)
+void gm_AdjustOfficeHoldersFavor(unsigned short entityId, int delta)
 {
 	int i;
 

@@ -1,9 +1,9 @@
-void __cdecl sb_StopVoice(void*, int);
-void __cdecl d3snd_SetVoiceFlag0x10(void*, int);
+void sb_StopVoice(void*, int);
+void d3snd_SetVoiceFlag0x10(void*, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004177b0 */
-void __cdecl d3snd_StopSourceVoice(char* p)
+void d3snd_StopSourceVoice(char* p)
 {
 	if (*(void**) (p + 0x34) != 0) {
 		sb_StopVoice(*(int**) (p + 0x34), 0);
@@ -19,7 +19,7 @@ void __cdecl d3snd_StopSourceVoice(char* p)
 #else
 /* ADDRESS: GOLDTL 0x00418d70 */
 /* ADDRESS: GOLDDE 0x00416ab0 */
-void __cdecl d3snd_StopSourceVoice(char* p)
+void d3snd_StopSourceVoice(char* p)
 {
 	if (*(char**) (p + 0x34) != 0) {
 		sb_StopVoice(*(char**) (p + 0x34), 0);

@@ -6,12 +6,12 @@ extern Card_1007ce0 gm_CardGameSlots[24];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x004a7760 */
 /* ADDRESS: GOLDTL 0x004a7880 */
 /* ADDRESS: GOLDDE 0x00495bd0 */
-int __cdecl gm_DrawCard(int owner)
+int gm_DrawCard(int owner)
 {
 	int i;
 

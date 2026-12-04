@@ -18,27 +18,27 @@ extern unsigned char g_host_flags; /* 0x101de464 */
 #include "../download_state.h"
 
 
-int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot);
-int __cdecl srv_AcceptConnections(void);
-void __cdecl srv_CleanupSockets(void);
-int __cdecl srv_ReceivePacketHeader(unsigned int* conn);
-void __cdecl srv_LogWinsockError(int err_code);
+int cm_ClosePlayerConnection(unsigned int* player_slot);
+int srv_AcceptConnections(void);
+void srv_CleanupSockets(void);
+int srv_ReceivePacketHeader(unsigned int* conn);
+void srv_LogWinsockError(int err_code);
 
 #include "../Units/Error/error.h"
 #include "../Units/m_alloc/m_alloc.h"
 
-int __cdecl ProcessSendData(void);
+int ProcessSendData(void);
 
 #include "server_internal.h"
 
-int __cdecl srv_SendPlayerData(unsigned int*);
+int srv_SendPlayerData(unsigned int*);
 
-int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-int __cdecl srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); 
+int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
+int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); 
 int ahm_GetCommandPayloadSize(unsigned char* cmd_payload);
 
-void __cdecl srv_LogWinsockError(int err_code);
-void __cdecl srv_InitBuildingTypeTable(void);
+void srv_LogWinsockError(int err_code);
+void srv_InitBuildingTypeTable(void);
 
 
 char s_This_is_Gilde_talking__can_you_h[] = "This is Gilde talking, can you hear me?";
@@ -67,7 +67,7 @@ extern int g_game_speed_value; /* 0x1002c3f0 */
 extern char g_module_path[0x104]; /* 0x101de9a0 */
 
 
-int __cdecl srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); /* 0x1000a8f0 */
+int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); /* 0x1000a8f0 */
 extern int srv_ReceivePacketHeader(unsigned int* conn);
 extern int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt);
 
@@ -104,12 +104,12 @@ extern int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt)
  *     exits share one `xor eax,eax` epilogue. */
 
 
-void __cdecl srv_InitBuildingTypeTable(void);
-int __cdecl srv_Init(void);
-void __cdecl m_ShutdownAllocator();
-int __cdecl srv_CreateListenSocket(int port);
-void __cdecl m_init(int);
-int __cdecl srv_SendPlayerData(unsigned int*);
+void srv_InitBuildingTypeTable(void);
+int srv_Init(void);
+void m_ShutdownAllocator();
+int srv_CreateListenSocket(int port);
+void m_init(int);
+int srv_SendPlayerData(unsigned int*);
 
 extern unsigned int g_next_tick_time; /* 0x101deaf0 */
 
@@ -122,22 +122,22 @@ extern unsigned int g_next_tick_time; /* 0x101deaf0 */
 #include <windows.h>
 #include <winsock2.h>
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-extern void __cdecl srand(unsigned int); /* CRT srand */
+extern void srand(unsigned int); /* CRT srand */
 
 /* Command layer (local externs — server.c uses different signatures) */
-int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot);
-int __cdecl cm_ProcessCommandQueue(void);
+int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
+int cm_ClosePlayerConnection(unsigned int* player_slot);
+int cm_ProcessCommandQueue(void);
 /* Entity lifecycle (local externs) */
 /* Network functions (local externs — signatures differ from net.h) */
-int __cdecl srv_AcceptConnections(void);
-void __cdecl srv_CleanupSockets(void);
-int __cdecl srv_LoadBuf(void);
-int __cdecl ProcessSendData(void);
-int __cdecl SendBroadcastPacket(unsigned char* data, int size);
+int srv_AcceptConnections(void);
+void srv_CleanupSockets(void);
+int srv_LoadBuf(void);
+int ProcessSendData(void);
+int SendBroadcastPacket(unsigned char* data, int size);
 
-int __cdecl srv_Init(void);
-int __cdecl sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
+int srv_Init(void);
+int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
 
 /* ServerMainThread: the main server orchestration loop.
  * PHASE 0: read game.ini config, init logging/sockets/game data.
@@ -196,13 +196,13 @@ extern int g_players_synced; /* 0x11764090: every player sent 0x20 */
 #include "rebrew_globals.h"
 
 /* Command layer (local externs — server.header uses different signatures) */
-int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot);
-int __cdecl lb_ExLobbyServerCommand(unsigned int*, int);
+int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
+int cm_ClosePlayerConnection(unsigned int* player_slot);
+int lb_ExLobbyServerCommand(unsigned int*, int);
 
 /* Entity lifecycle (local externs) */
 /* Network functions (local externs — signatures differ from net.h) */
-int __cdecl srv_LoadBuf(void);
+int srv_LoadBuf(void);
 #include "server_internal.h"
 
 
@@ -217,22 +217,22 @@ int __cdecl srv_LoadBuf(void);
 extern char str_stat_id_name_fmt[];
 extern char* g_14a6554;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl srv_FormatStatFamily(char* x, char* out);
+char* gm_LookupEntityRecordById(int);
+void srv_FormatStatFamily(char* x, char* out);
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #include <stdlib.h>
 #include "Develop/client_types.h"
 
-int __cdecl amt_GetOfficeGroup(int);
-int __cdecl amt_GetRoleTemplate(int, Rec18_68da68*);
-void __cdecl gm_GetLawEntry(int, int*);
+int amt_GetOfficeGroup(int);
+int amt_GetRoleTemplate(int, Rec18_68da68*);
+void gm_GetLawEntry(int, int*);
 #endif
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008cb0 */
-int __stdcall DllMain(int a, int b, int c)
+int WINAPI DllMain(int a, int b, int c)
 {
 	return 1;
 }
@@ -244,7 +244,7 @@ int __stdcall DllMain(int a, int b, int c)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008cc0 */
-int __cdecl Init(LPVOID param)
+int Init(LPVOID param)
 {
 #if defined(REBREW_SERVERDE)
 	/* The German server starts the thread through the CRT, which fails with -1. */
@@ -263,7 +263,7 @@ int __cdecl Init(LPVOID param)
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10008cf0 */
-void __cdecl Exit(void)
+void Exit(void)
 {
 	if (!srv_ThreadHandle) {
 		return;
@@ -808,7 +808,7 @@ cleanup_and_exit:
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10009590 */
-int __cdecl srv_Init(void)
+int srv_Init(void)
 {
 	char path[0x104];
 	char msg[0x400];
@@ -816,7 +816,7 @@ int __cdecl srv_Init(void)
 
 	hThread = GetCurrentThread();
 	SetThreadPriority(hThread, 2);
-	((int (__cdecl*)(void*, int, int, int)) InitializeLogAndErrorHandler)((void*) srv_CleanupSockets, 0, 0, 3);
+	((int (*)(void*, int, int, int)) InitializeLogAndErrorHandler)((void*) srv_CleanupSockets, 0, 0, 3);
 	m_init(0x7fa6);
 	strcpy(path, (char*) &g_game_path);
 	strcat(path, "data\\");
@@ -847,7 +847,7 @@ srv_done:
 
 // SIZE 0x10 — struct sockaddr_in (Winsock system struct)
 #if defined(REBREW_SERVER)
-int __cdecl srv_CreateListenSocket(int port)
+int srv_CreateListenSocket(int port)
 {
 	char wsadata[0x190];
 	int optval;
@@ -936,7 +936,7 @@ cleanup_wsa:
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100097d0 */
-void __cdecl srv_CleanupSockets(void)
+void srv_CleanupSockets(void)
 {
 	int slot_walk;
 	slot_walk = (int) &g_player_slot_field;
@@ -988,10 +988,10 @@ void __cdecl srv_CleanupSockets(void)
  */
 
 
-extern int __cdecl sprintf(char*, const char*, ...);
+extern int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_SERVER)
-int __cdecl srv_AcceptConnections(void)
+int srv_AcceptConnections(void)
 {
 	int optval;
 	int addrlen;
@@ -1095,7 +1095,7 @@ ret_neg1:
  * disconnect to other players. */
 
 
-int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot)
+int cm_ClosePlayerConnection(unsigned int* player_slot)
 {
 	shutdown(player_slot[5], 2);
 	closesocket(player_slot[5]);
@@ -1114,7 +1114,7 @@ int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot)
 
 /* recv = 0x10024168, GetTickCount = 0x1002405c, WSAGetLastError = 0x10024170 */
 
-int __cdecl srv_ReceivePacketHeader(unsigned int* conn)
+int srv_ReceivePacketHeader(unsigned int* conn)
 {
 	int (__stdcall* recv_fn)(unsigned int, char*, int, int);
 	int n;
@@ -1190,7 +1190,7 @@ int __cdecl srv_ReceivePacketHeader(unsigned int* conn)
 
 /* send = 0x10024164, GetTickCount = 0x1002405c, WSAGetLastError = 0x10024170 */
 
-int __cdecl srv_SendPlayerData(unsigned int* conn)
+int srv_SendPlayerData(unsigned int* conn)
 {
 	int result;
 	unsigned int tick;
@@ -1240,7 +1240,7 @@ int __cdecl srv_SendPlayerData(unsigned int* conn)
  * dispatches complete commands for processing. */
 
 /* ADDRESS: SERVERDE 0x10009ca0 */
-int __cdecl srv_LoadBuf(void)
+int srv_LoadBuf(void)
 {
 	char logbuf_hi[256];
 	char logbuf_lo[256];
@@ -1417,11 +1417,11 @@ done:
 #undef LB_SLOT
 }
 
-void __cdecl list_unlink_relink(char* ctx, char* node);
+void list_unlink_relink(char* ctx, char* node);
 
 #pragma optimize("w", on)
 /* ADDRESS: SERVERDE 0x10009f70 */
-int __cdecl ProcessSendData(void)
+int ProcessSendData(void)
 {
 	unsigned char* slot_cursor;
 	int result;
@@ -1479,7 +1479,7 @@ int __cdecl ProcessSendData(void)
 
 void* memcpy(void*, const void*, unsigned int);
 
-int __cdecl srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned char* cmd_data)
+int srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned char* cmd_data)
 {
 	char* buf;
 	int tail;
@@ -1511,7 +1511,7 @@ int __cdecl srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned ch
 /* Queues a player command for processing. Wraps the command
  * with player slot info and adds to the processing queue. */
 
-int __cdecl srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_data)
+int srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_data)
 {
 	char* buf;
 	int tail;
@@ -1544,7 +1544,7 @@ int __cdecl srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_da
  * list and relinks it at the head. Used for LRU ordering. */
 
 /* ADDRESS: SERVERDE 0x1000a140 */
-void __cdecl list_unlink_relink(char* ctx, char* node)
+void list_unlink_relink(char* ctx, char* node)
 {
 	int prev;
 	int next;
@@ -1579,13 +1579,13 @@ void __cdecl list_unlink_relink(char* ctx, char* node)
 
 #include "server_internal.h"
 
-extern int (__cdecl* g_dispatch_table[106])(unsigned char*, int); /* 0x1002c3f8 */
-int __cdecl cm_CheckCommandGroup(char* cmd_payload);
-int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
+extern int (* g_dispatch_table[106])(unsigned char*, int); /* 0x1002c3f8 */
+int cm_CheckCommandGroup(char* cmd_payload);
+int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
+extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 
 /* ADDRESS: SERVERDE 0x1000a1b0 */
-int __cdecl cm_ProcessCommandQueue(void* a)
+int cm_ProcessCommandQueue(void* a)
 {
 	char* tab;
 	char* pkt;
@@ -1704,7 +1704,7 @@ int __cdecl cm_ProcessCommandQueue(void* a)
 
 
 /* ADDRESS: SERVERDE 0x1000a3c0 */
-void __cdecl srv_LogWinsockError(int err_code)
+void srv_LogWinsockError(int err_code)
 {
 	char buf[256];
 
@@ -1843,7 +1843,7 @@ void __cdecl srv_LogWinsockError(int err_code)
  * server function calls them, so /OPT:REF discards them; their absolute
  * fixups still count toward LINK's .reloc reservation. */
 
-void __cdecl srv_FormatStatDumpBegin(void)
+void srv_FormatStatDumpBegin(void)
 {
 	char buf[0x400];
 
@@ -1861,7 +1861,7 @@ void __cdecl srv_FormatStatDumpBegin(void)
 #if !defined(REBREW_SERVER)
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDE 0x004d3ab0 */
-void __cdecl srv_FormatStatIdentity(unsigned char* entity, char* out)
+void srv_FormatStatIdentity(unsigned char* entity, char* out)
 {
 	char* name;
 
@@ -1878,7 +1878,7 @@ void __cdecl srv_FormatStatIdentity(unsigned char* entity, char* out)
 #endif
 
 /* ADDRESS: GOLDDE 0x004d3b50 */
-void __cdecl srv_FormatStatAttributes(char* entity, char* out)
+void srv_FormatStatAttributes(char* entity, char* out)
 {
 	unsigned int f;
 
@@ -1896,7 +1896,7 @@ void __cdecl srv_FormatStatAttributes(char* entity, char* out)
 }
 
 /* ADDRESS: GOLDDE 0x004d3c10 */
-void __cdecl srv_FormatStatSkills(unsigned char* entity, char* out)
+void srv_FormatStatSkills(unsigned char* entity, char* out)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
@@ -1908,7 +1908,7 @@ void __cdecl srv_FormatStatSkills(unsigned char* entity, char* out)
 #if !defined(REBREW_SERVER)
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDE 0x004d3c60 */
-void __cdecl srv_FormatStatAemter(unsigned char* entity, char* out)
+void srv_FormatStatAemter(unsigned char* entity, char* out)
 {
 	sprintf(out, "%s\t%s\t%s\t%s\t",
 	    amt_OfficeNames[entity[0x166]], amt_OfficeNames[entity[0x167]],
@@ -1919,9 +1919,9 @@ void __cdecl srv_FormatStatAemter(unsigned char* entity, char* out)
 #if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDE 0x004d3cc0 */
-void __cdecl srv_FormatStatTreasury(unsigned short* entity, char* out)
+void srv_FormatStatTreasury(unsigned short* entity, char* out)
 {
-	int __cdecl gm_AccumulateTyped2(char* entity);
+	int gm_AccumulateTyped2(char* entity);
 
 	sprintf(out, "%i\t%i\t%i\t%i\t%i\t%i\t%i\t%i\t",
 	    *(int*) ((char*) entity + 0x190), *(int*) ((char*) entity + 0x194),
@@ -1933,7 +1933,7 @@ void __cdecl srv_FormatStatTreasury(unsigned short* entity, char* out)
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDE 0x004d3d20 */
-void __cdecl srv_FormatStatFamily(char* x, char* out)
+void srv_FormatStatFamily(char* x, char* out)
 {
 	char buf[0x100];
 	int* p;
@@ -1954,7 +1954,7 @@ void __cdecl srv_FormatStatFamily(char* x, char* out)
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDE 0x004d3dc0 */
-void __cdecl srv_FormatStatEntity(unsigned short* e)
+void srv_FormatStatEntity(unsigned short* e)
 {
 	char buf[0x1fb8];
 
@@ -1970,7 +1970,7 @@ void __cdecl srv_FormatStatEntity(unsigned short* e)
 }
 #endif
 
-void __cdecl srv_FormatStatDumpEnd(void)
+void srv_FormatStatDumpEnd(void)
 {
 	char buf[0x400];
 
@@ -2224,7 +2224,7 @@ extern char g_office_slots[0x3f0];
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x004d3ea0 */
 /* ADDRESS: SERVERDE 0x1000a470 */
-void __cdecl srv_InitBuildingTypeTable(void)
+void srv_InitBuildingTypeTable(void)
 {
 	char* slot_cursor;
 	int i;
@@ -2326,7 +2326,7 @@ void __cdecl srv_InitBuildingTypeTable(void)
 #endif
 /* ADDRESS: GOLDTL 0x004e7990 */
 /* ADDRESS: GOLDDE 0x004d4020 */
-float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
+float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
 {
 	float v;
 	Rec18_68da68 v9;
@@ -2410,7 +2410,7 @@ float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQu
  * srv_InitBuildingTypeTable).  Discarded, like the formatters above. */
 
 /* ADDRESS: GOLDDE 0x004d4200 */
-int __cdecl srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out)
+int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out)
 {
 	typedef struct {
 		int v[6];
@@ -2440,7 +2440,7 @@ int __cdecl srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void*
 	return found;
 }
 
-int __cdecl srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_out)
+int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_out)
 {
 	typedef struct {
 		int v[6];
@@ -2471,7 +2471,7 @@ int __cdecl srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void
 }
 
 /* ADDRESS: GOLDDE 0x004d4280 */
-int __cdecl amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
+int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 {
 	extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 	extern float g_office_float_table[7][7];

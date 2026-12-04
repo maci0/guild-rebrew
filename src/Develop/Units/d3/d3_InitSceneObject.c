@@ -26,13 +26,13 @@ typedef struct
 } D3_OBJ_INIT_VIEW;
 // SIZE 0x18c
 
-void __cdecl d3_SetObjectEulerRotation(char* o, int a, int b, int c);
-void __cdecl d3_SetNodePositionXYZ(char* o, int a, int b, int c);
+void d3_SetObjectEulerRotation(char* o, int a, int b, int c);
+void d3_SetNodePositionXYZ(char* o, int a, int b, int c);
 
 /* ADDRESS: GOLD 0x0043ce60 */
 /* ADDRESS: GOLDTL 0x00439e70 */
 /* ADDRESS: GOLDDE 0x00432d80 */
-void __cdecl d3_InitSceneObject(char* o)
+void d3_InitSceneObject(char* o)
 {
 	int i;
 	unsigned int j;

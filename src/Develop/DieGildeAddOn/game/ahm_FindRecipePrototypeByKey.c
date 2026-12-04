@@ -7,7 +7,7 @@ extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 /* ADDRESS: GOLDDE 0x004d9030 */
-ALCHEMY_RECIPE_PROTOTYPE* __cdecl ahm_FindRecipePrototypeByKey(int key)
+ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int key)
 {
 	int i;
 

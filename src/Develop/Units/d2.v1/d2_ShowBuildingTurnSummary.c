@@ -18,19 +18,19 @@ extern char s_6a4320[];
 extern char s_6a4310[];
 extern char s_6a4304[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 /* Preserve the original declaration order for native register allocation. */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-void __cdecl gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
-int __cdecl gm_GetEntityMood(unsigned char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void gm_CalcBuildingRoundBalance(unsigned char*, int, int*);
+int gm_GetEntityMood(unsigned char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
-void __cdecl d2_ShowBuildingTurnSummary(unsigned char* a)
+void d2_ShowBuildingTurnSummary(unsigned char* a)
 {
 	int st[21];
 	Shop* t;

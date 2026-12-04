@@ -8,8 +8,8 @@ extern char gm_WorkerFemaleHeadSets[];
 extern char g_SpyHeadSets[];
 extern char gm_FemaleHeadSets[];
 extern char gm_MaleHeadSets[];
-int __cdecl gm_RandomMod(unsigned short);
-void __cdecl gm_ResolveHeadIconSlots(void*);
+int gm_RandomMod(unsigned short);
+void gm_ResolveHeadIconSlots(void*);
 
 typedef struct {
     int id;
@@ -18,7 +18,7 @@ typedef struct {
 } CHARACTER_PORTRAIT_SPEC;
 
 /* ADDRESS: GOLD 0x004fb390 */
-CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
+CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 {
     CHARACTER_PORTRAIT_SPEC* table;
     CHARACTER_PORTRAIT_SPEC* current;

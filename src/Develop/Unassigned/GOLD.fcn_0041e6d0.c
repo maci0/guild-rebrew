@@ -1,7 +1,7 @@
 /* Unresolved byte views: 0x1463579, 0x14650e4, 0x1463578, 0x1463581,
    0x1464fbc, 0x1464fc4. No allocation or owner is declared here. */
 /* ADDRESS: GOLD 0x0041e6d0 */
-void __cdecl d3_UnpackSurfaceRgb(int wert, unsigned char *ziel_0, unsigned char *ziel_1,
+void d3_UnpackSurfaceRgb(int wert, unsigned char *ziel_0, unsigned char *ziel_1,
                           unsigned char *ziel_2)
 {
     unsigned int logisch;

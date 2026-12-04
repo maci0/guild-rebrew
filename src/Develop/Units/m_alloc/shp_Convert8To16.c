@@ -5,14 +5,14 @@ extern char str_d2_shp_NewShape[16];
 extern char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70];
 
 
-void __cdecl ReportClientMessage(char*);
-void* __cdecl m_alloc(unsigned int, char*);
-unsigned short __cdecl d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
-void __cdecl shp_WriteFrameOffsets(int*, int*);
+void ReportClientMessage(char*);
+void* m_alloc(unsigned int, char*);
+unsigned short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
+void shp_WriteFrameOffsets(int*, int*);
 extern char shp_ActivePalette[];
 
 /* ADDRESS: GOLDTL 0x00479110 */
-int __cdecl shp_Convert8To16(char* raw)
+int shp_Convert8To16(char* raw)
 {
 	int* src;
 	unsigned short pal[256];

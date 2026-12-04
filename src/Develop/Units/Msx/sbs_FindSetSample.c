@@ -2,9 +2,9 @@
 
 #include <string.h>
 
-char* __cdecl sbs_FindSet(int id);
+char* sbs_FindSet(int id);
 
-char* __cdecl sbs_FindSetSample(int id, const char* name)
+char* sbs_FindSetSample(int id, const char* name)
 {
 	char* r;
 	char* e;

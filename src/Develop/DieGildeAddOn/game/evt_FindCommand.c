@@ -11,7 +11,7 @@ typedef struct {
 extern void* evt_CommandEntryTable;
 
 /* ADDRESS: GOLDDE 0x00424830 */
-Var* __cdecl evt_FindCommand(const char* name)
+Var* evt_FindCommand(const char* name)
 {
 	int i;
 	Var* p;

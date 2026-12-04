@@ -33,16 +33,16 @@ typedef struct Req {
 extern char gm_MissionJobs[];
 extern signed char gm_SelectedMissionIndex;
 
-Spec* __cdecl gm_LookupMissionSpec(int op);
-void __cdecl d2_RunMissionBriefingDialog(Spec* s, int flags);
-void __cdecl main_PlayOutroMovie(void);
-int __cdecl gm_AllocMissionJob(int a1, int a2, int a3);
-int __cdecl cm_RequestSysMessage(int, Req*);
-void __cdecl cm_StepCommandQueue(void);
+Spec* gm_LookupMissionSpec(int op);
+void d2_RunMissionBriefingDialog(Spec* s, int flags);
+void main_PlayOutroMovie(void);
+int gm_AllocMissionJob(int a1, int a2, int a3);
+int cm_RequestSysMessage(int, Req*);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x004b62e0 */
 /* ADDRESS: GOLDDE 0x004a4570 */
-void __cdecl d2_FinishHistoryMissionDialog(int flags)
+void d2_FinishHistoryMissionDialog(int flags)
 {
 	int level;
 	Req m;

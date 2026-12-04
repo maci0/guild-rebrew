@@ -4,11 +4,11 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void __cdecl ch_DroppingObject(CH_ACTION* t);
+void ch_DroppingObject(CH_ACTION* t);
 
 /* ADDRESS: GOLDDE 0x00405e10 */
 /* ADDRESS: GOLD 0x004060d0 */
-int __cdecl ch_QueueDropObject(char* e, const char* name, const char* name2, int param)
+int ch_QueueDropObject(char* e, const char* name, const char* name2, int param)
 {
 	CH_ACTION* t;
 

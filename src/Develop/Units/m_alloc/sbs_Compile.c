@@ -4,20 +4,20 @@ extern char* sb_BankListHead;
 extern char str_pct_lang[]; /* %lang */
 extern char str_sbs_Compile[]; /* sbs_Compile */
 
-int __cdecl sb_ReleaseSampleBank(char*);
-char* __cdecl sbs_CalcCompiledSize(void);
-int __cdecl sbs_ExtractBaseName(char*, char*, int);
-int __cdecl sbs_GetAudioFormat(char*);
-int __cdecl sbs_ReadSampleFile(char*, char*);
-int __cdecl sbs_CalcSetDataSize(char*);
-int __cdecl sbs_CountRootSamples(void);
-int __cdecl sbs_CountSets(void);
-int __cdecl sbs_CountSetEntries(char*);
-char* __cdecl m_alloc(char*, char*);
-int __cdecl sbs_UpdateSampleSizes(char*);
+int sb_ReleaseSampleBank(char*);
+char* sbs_CalcCompiledSize(void);
+int sbs_ExtractBaseName(char*, char*, int);
+int sbs_GetAudioFormat(char*);
+int sbs_ReadSampleFile(char*, char*);
+int sbs_CalcSetDataSize(char*);
+int sbs_CountRootSamples(void);
+int sbs_CountSets(void);
+int sbs_CountSetEntries(char*);
+char* m_alloc(char*, char*);
+int sbs_UpdateSampleSizes(char*);
 
 /* ADDRESS: GOLDTL 0x004248a0 */
-int __cdecl sbs_Compile(char* name)
+int sbs_Compile(char* name)
 {
 	char buf[0x100];
 	char* p;

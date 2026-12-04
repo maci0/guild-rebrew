@@ -39,14 +39,14 @@ typedef struct Scene {
 #define flt_0_5 (*(float*) 0x5eb7ac)
 #endif
 
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
-int __cdecl d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3,
+void d3_TransformPoint(char* object, float* in, float* out);
+int d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3,
                          unsigned int* a4, float* a5);
 
 /* ADDRESS: GOLDTL 0x0043ed30 */
 /* ADDRESS: GOLDDE 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */
-char __cdecl d3_CollectFloorLightCallback(char* node, LightIter* it)
+char d3_CollectFloorLightCallback(char* node, LightIter* it)
 {
 	float pt[4];
 	float val;

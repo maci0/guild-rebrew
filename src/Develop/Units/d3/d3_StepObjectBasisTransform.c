@@ -1,13 +1,13 @@
 #include <math.h>
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
-extern int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-extern void __cdecl d3_ComposeObserverMatrix(void*, void*, int, float*);
+extern int CompareVector3WithinTolerance(float*, float*, float);
+extern void d3_ComposeObserverMatrix(void*, void*, int, float*);
 extern float* __stdcall D3DXMatrixTranspose(float*, const float*);
-extern float __cdecl d3_WrapYawDelta(float*, float*);
-extern void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
+extern float d3_WrapYawDelta(float*, float*);
+extern void d3_BuildEulerRotationMatrix(float*, float*);
 extern float* __stdcall fcn_005eb970(float*, const float*, const float*);
-extern void __cdecl d3_MatrixToEulerAngles(float*, float*);
+extern void d3_MatrixToEulerAngles(float*, float*);
 extern char d3_QuadViewEnabled;
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -18,7 +18,7 @@ extern const float d3_UnitAxisVectors[3];
  * when the entity has none), the direction vector is rotated into that basis
  * and both out-points receive the tracker and the position marker. */
 /* ADDRESS: GOLDTL 0x00448cc0 */
-int __cdecl d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos, void* view,
+int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos, void* view,
                          float* outA, float* outB)
 {
 	unsigned char valid;

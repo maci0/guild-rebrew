@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* err_TraceStackBase;
 
-void __cdecl LogMessageInternal(char* a, int b, char* c, int n);
+void LogMessageInternal(char* a, int b, char* c, int n);
 
 /* ADDRESS: GOLDTL 0x0042e220 */
-void __cdecl DumpErrorContext(void)
+void DumpErrorContext(void)
 {
 	char* p;
 

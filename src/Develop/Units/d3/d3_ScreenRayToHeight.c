@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
-void __cdecl d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
+void d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
 {
 	float v[4];
 	float m[16];

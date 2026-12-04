@@ -36,9 +36,9 @@ struct link_403ce0 {
 extern float flt_0_0;
 extern float flt_70_0;
 
-struct link_403ce0* __cdecl m_alloc(int size, const char* tag);
-void __cdecl d3_SetNodePosition(struct node_403ce0*, float*);
-void __cdecl d3_SetObjectRotation(struct node_403ce0*, char*);
+struct link_403ce0* m_alloc(int size, const char* tag);
+void d3_SetNodePosition(struct node_403ce0*, float*);
+void d3_SetObjectRotation(struct node_403ce0*, char*);
 
 
 typedef struct D3_OBJECT D3_OBJECT;
@@ -46,7 +46,7 @@ typedef struct D3_OBJECT D3_OBJECT;
 /* Attaches a transport node to an object at the object's anchor point. */
 /* ADDRESS: GOLDTL 0x00403ce0 */
 /* ADDRESS: GOLDDE 0x00403210 */
-void* __cdecl ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
+void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 {
 	struct node_403ce0* node = (struct node_403ce0*) node_arg;
 	struct link_403ce0* link;

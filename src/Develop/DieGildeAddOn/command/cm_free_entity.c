@@ -14,7 +14,7 @@
 /* ADDRESS: GOLD 0x004c4450 */
 /* ADDRESS: GOLDTL 0x004c4dc0 */
 /* ADDRESS: GOLDDE 0x004b27d0 */
-int __cdecl cm_ResolveSpecialEntityId(int a1, int value)
+int cm_ResolveSpecialEntityId(int a1, int value)
 {
 	if (value == -2) {
 		return cm_LastEntityId;
@@ -28,14 +28,14 @@ int __cdecl cm_ResolveSpecialEntityId(int a1, int value)
 	return value;
 }
 
-int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-int __cdecl gm_FreeGebaeude(void* entity);
-void __cdecl gm_KillSpieler(int entity_id, int flag);
+int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
+int gm_FreeGebaeude(void* entity);
+void gm_KillSpieler(int entity_id, int flag);
 
 /* ADDRESS: GOLD 0x004c6ec0 */
 /* ADDRESS: GOLDTL 0x004c7a60 */
 /* ADDRESS: GOLDDE 0x004b5240 */
-int __cdecl cm_ExFreeEntity(void* e, char* flag)
+int cm_ExFreeEntity(void* e, char* flag)
 {
 	void* existing;
 	void* stat; unsigned short id;

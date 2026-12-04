@@ -9,7 +9,7 @@ extern int lb_ChatLogCount;
 
 
 /* ADDRESS: GOLDDE 0x004bb720 */
-void __cdecl lb_AppendChatLog(int a, int b, char* s)
+void lb_AppendChatLog(int a, int b, char* s)
 {
 	char* r;
 

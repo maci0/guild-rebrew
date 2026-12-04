@@ -4,14 +4,14 @@ extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d2_CleanupTutorialAction(void);
-void __cdecl he_FreeAction(char*);
-void __cdecl main_ExitToFrameHandler(void*);
-void __cdecl main_RunGameLoop(void);
-int __cdecl d2_StepTutorialStateMachine(void);
+void d2_CleanupTutorialAction(void);
+void he_FreeAction(char*);
+void main_ExitToFrameHandler(void*);
+void main_RunGameLoop(void);
+int d2_StepTutorialStateMachine(void);
 
 /* ADDRESS: GOLDDE 0x005411f0 */
-void __cdecl he_UpdateTutorialEvent(char* o)
+void he_UpdateTutorialEvent(char* o)
 {
 	if (gm_InWorldHud != 0) {
 		switch (((HE_ACTION_RECORD*) o)->f_70) {

@@ -6,10 +6,10 @@ typedef struct {
     int z;
 } D3_OFFSET_VEC3;
 
-void __cdecl d3_AnimateObjectTransform(char *, char *, D3_OFFSET_VEC3 *, int, int);
+void d3_AnimateObjectTransform(char *, char *, D3_OFFSET_VEC3 *, int, int);
 
 /* ADDRESS: GOLDTL 0x00535970 */
-void __cdecl d3_AnimateObjectRotationOffset(char *e)
+void d3_AnimateObjectRotationOffset(char *e)
 {
     D3_OFFSET_VEC3 v;
 

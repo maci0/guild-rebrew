@@ -1,10 +1,10 @@
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
-void __cdecl m_FreeTracked(void*);
-int __cdecl fcn_00442080(char *p, int a, int b);
+void m_FreeTracked(void*);
+int fcn_00442080(char *p, int a, int b);
 /* ADDRESS: GOLD 0x00442210 */
-int __cdecl d3_RebuildFloorTextureLayer(char *p, int a, int b)
+int d3_RebuildFloorTextureLayer(char *p, int a, int b)
 {
     void **slot;
     int count, result;
@@ -23,11 +23,11 @@ int __cdecl d3_RebuildFloorTextureLayer(char *p, int a, int b)
     return result;
 }
 #include <string.h>
-char* __cdecl d3_ResolveTexturePath(char* name);
+char* d3_ResolveTexturePath(char* name);
 
 /* Inferred: reload existing Gold floor bitmap planes without allocating storage. */
 /* ADDRESS: GOLD 0x00442280 */
-void __cdecl d3_ReloadFloorTextureMipmaps(char* floor)
+void d3_ReloadFloorTextureMipmaps(char* floor)
 {
     char path[256];
     char *resolved, *pixels;
@@ -50,12 +50,12 @@ void __cdecl d3_ReloadFloorTextureMipmaps(char* floor)
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
-char* __cdecl vfs_BuildDirPath(void* directory, void* root, char* path);
-void __cdecl d3_InitializeFloorGrid(char* floor);
+char* vfs_BuildDirPath(void* directory, void* root, char* path);
+void d3_InitializeFloorGrid(char* floor);
 
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
 /* ADDRESS: GOLD 0x00442390 */
-int* __cdecl d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
+int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 {
 	char path[256];
 	char prefix[256];
@@ -220,7 +220,7 @@ int* __cdecl d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
     *(float*)((address) + 4) = *(float*)0xfbbd04 * z + ty; \
     *(float*)((address) + 8) = *(float*)0xfbbd08 * z + tz
 /* ADDRESS: GOLD 0x00442ac0 */
-float* __cdecl d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
+float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 {
     float qx, qy, qz, tx, ty, tz;
     float x0, x1, y0, y1, z;
@@ -265,7 +265,7 @@ static int d3_RoundWaterChannel(float value)
 
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
-void __cdecl d3_PrepareFloorWaterBatch(char* floor, char* chunk)
+void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 {
     float normal[3], base[3], point[3], direction, level, alphaValue;
     float height, shade, channel, inverse, distanceSquared;

@@ -5,7 +5,7 @@
 extern char msx_VolumeLogBuffer[];
 
 /* ADDRESS: GOLDDE 0x0041cc90 */
-void __cdecl SetMasterVolume(int vol)
+void SetMasterVolume(int vol)
 {
 	if (msx_TrackDriver == 0) {
 		return;

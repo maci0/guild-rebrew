@@ -10,7 +10,7 @@ extern char d3_QuadtreeLinkPool[];
 
 
 /* ADDRESS: GOLDDE 0x00449e70 */
-char __cdecl d3_CollectActiveMeshObjects(char* e, char* ctx)
+char d3_CollectActiveMeshObjects(char* e, char* ctx)
 {
 	char* d;
 	Link* n;

@@ -18,14 +18,14 @@ extern float d3snd_AmbientVolumeScale;
 extern float flt_127_0;
 extern char str_DonnerMittel_s[];
 
-void __cdecl d3_RenderRainLines(int);
-void __cdecl d3_RenderSnowLines(int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
+void d3_RenderRainLines(int);
+void d3_RenderSnowLines(int);
+unsigned short gm_RandomMod(int);
+int sb_PlayVoice(int, char*, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/sonnenstrahlen.h"
 
 /* ADDRESS: GOLDDE 0x0051ea40 */
-void __cdecl d3_UpdateLightningAndThunder(void)
+void d3_UpdateLightningAndThunder(void)
 {
 	if (d3_RainEffect != 0) {
 		d3_RenderRainLines(d3_RainEffect);

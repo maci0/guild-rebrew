@@ -36,21 +36,21 @@ typedef struct Packet {
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
+char* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(void*, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
 
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_CalcEntityFavor(unsigned int firstId, unsigned int secondId, unsigned int flags);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl cm_SendCopyEntityData(Packet*);
+unsigned short gm_RandomMod(int);
+float gm_CalcEntityFavor(unsigned int firstId, unsigned int secondId, unsigned int flags);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void cm_SendCopyEntityData(Packet*);
 
 /* ADDRESS: GOLD 0x004b9cc0 */
 /* ADDRESS: GOLDTL 0x004ba080 */
 /* ADDRESS: GOLDDE 0x004a8130 */
-int __cdecl gm_HandleMsg2aSendAction31(Req* r)
+int gm_HandleMsg2aSendAction31(Req* r)
 {
 	ENTITY_SLOT* o;
 	float dist;

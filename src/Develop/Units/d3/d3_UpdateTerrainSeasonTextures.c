@@ -12,15 +12,15 @@ typedef struct FloorTex {
 	char tex[8][0x40];
 } FloorTex;
 
-int __cdecl gm_GetSeason(char*);
-char* __cdecl strstr(char*, char*);
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl d3_ResolveTexturePath(char*);
+int gm_GetSeason(char*);
+char* strstr(char*, char*);
+int sprintf(char*, char*, ...);
+int d3_ResolveTexturePath(char*);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDTL 0x00516040 */
 /* ADDRESS: GOLDDE 0x00500ab0 */
-void __cdecl d3_UpdateTerrainSeasonTextures(void)
+void d3_UpdateTerrainSeasonTextures(void)
 {
 	char buf[0x80];
 	char name[0x80];

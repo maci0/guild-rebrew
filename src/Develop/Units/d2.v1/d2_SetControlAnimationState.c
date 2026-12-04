@@ -15,7 +15,7 @@ typedef Anim_100e7a0 Anim;
 extern Anim_100e7a0 d2_AnimationSlots[0x30];
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00473030 */
-void __cdecl d2_SetControlAnimationState(int slot, char mode)
+void d2_SetControlAnimationState(int slot, char mode)
 {
 	Slot* s;
 

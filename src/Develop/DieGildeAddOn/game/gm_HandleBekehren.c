@@ -20,27 +20,27 @@ extern char s_6acdcc[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_AccumulateTyped2(House*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-unsigned short __cdecl gm_RandomMod(int);
+int gm_AccumulateTyped2(House*);
+void cm_RequestMoveCredits(int, int, char, int);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, unsigned int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(House*, int);
-int __cdecl gm_CheckEntityStock(House*, int, char);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void cm_AppendPacketFieldDelta(int, int, int, unsigned int*);
+void cm_RequestChangeAttribute(void);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(House*, int);
+int gm_CheckEntityStock(House*, int, char);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005ba350 */
-int __cdecl gm_HandleBekehren(House* e)
+int gm_HandleBekehren(House* e)
 {
 	int i;
 

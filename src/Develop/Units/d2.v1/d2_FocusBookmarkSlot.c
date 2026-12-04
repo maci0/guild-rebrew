@@ -9,12 +9,12 @@ extern char io_LastKeyScancode;
 extern char io_ShiftKeyDown[];
 extern char str_empty[];
 
-int __cdecl gm_SearchTable67(int);
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
-void __cdecl d2_EnterBuildingObjekt(int, int, char*);
+int gm_SearchTable67(int);
+OBJECT_INSTANCE* gm_FindRecordById(int);
+void d2_EnterBuildingObjekt(int, int, char*);
 
 /* ADDRESS: GOLDDE 0x005779b0 */
-void __cdecl d2_FocusBookmarkSlot(void)
+void d2_FocusBookmarkSlot(void)
 {
 	int i;
 	int x;

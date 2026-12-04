@@ -3,16 +3,16 @@ extern char dbl_1_0_alt[];
 extern char gm_ActiveTownIndex[];
 #include <string.h>
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
+int gm_CalcPersonWealth(unsigned short);
+void io_FormatTextBuffer(char*, int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6a00 */
 /* ADDRESS: GOLDDE 0x004a4c90 */
-int __cdecl gm_HandleMsg03DebitWealth(int* request)
+int gm_HandleMsg03DebitWealth(int* request)
 {
 	ENTITY_SLOT* f;
 	char buf[0x100];

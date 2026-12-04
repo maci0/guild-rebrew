@@ -53,21 +53,21 @@ extern int tp_d2_GroundplanSurface;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl d2_SetClipRect(int, int, int, int);
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-Surface* __cdecl d2_CreateSurface(SurfaceDesc*, int);
-int __cdecl d2_LockSurface(Surface*);
-void __cdecl d2_DrawShapeToArgbSurface(int, int, char*, Surface*);
-void __cdecl d2_UnlockSurface(Surface*);
-int __cdecl d2_CreateTiledSurface(int, int, int, int, Surface*, int);
-void __cdecl d2_ReleaseSurface(Surface*);
-void __cdecl m_FreeTracked(char*);
-void __cdecl d2_ClearSurface(Surface*);
-int __cdecl d2_CreateElement(int, int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
+void d2_SetClipRect(int, int, int, int);
+int d2_CreateWindow(int, int, int, int, int);
+Surface* d2_CreateSurface(SurfaceDesc*, int);
+int d2_LockSurface(Surface*);
+void d2_DrawShapeToArgbSurface(int, int, char*, Surface*);
+void d2_UnlockSurface(Surface*);
+int d2_CreateTiledSurface(int, int, int, int, Surface*, int);
+void d2_ReleaseSurface(Surface*);
+void m_FreeTracked(char*);
+void d2_ClearSurface(Surface*);
+int d2_CreateElement(int, int, int);
+void d2_SetSlotVisibility(int, int);
 
 /* ADDRESS: GOLDDE 0x00510060 */
-void __cdecl d2_InitHudPanels(char* name)
+void d2_InitHudPanels(char* name)
 {
 	SurfaceDesc desc2;
 	SurfaceDesc desc;

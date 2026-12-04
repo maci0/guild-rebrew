@@ -19,15 +19,15 @@ typedef struct {
 	char rest[0x24c];
 } BLD_PROT_TYPE_VIEW;
 
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl gm_GetSeasonTreasury(short*, unsigned char);
-int __cdecl gm_CalcBuildingCost(short*, int);
-int __cdecl ai_PrepareBuildSite(int, short*, int, Cmd*, Cmd*, int);
-int __cdecl ai_StartKreditNehmen(int, short*, int, Cmd*, Cmd*);
+int he_StartHandlungSearch(int, int, int, int, int);
+int gm_GetSeasonTreasury(short*, unsigned char);
+int gm_CalcBuildingCost(short*, int);
+int ai_PrepareBuildSite(int, short*, int, Cmd*, Cmd*, int);
+int ai_StartKreditNehmen(int, short*, int, Cmd*, Cmd*);
 
 /* ADDRESS: GOLDTL 0x00497ec0 */
 /* ADDRESS: GOLDDE 0x00486940 */
-int __cdecl ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
+int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 {
 	int n;
 	int chain[4] = {7, 6, 5, 4};

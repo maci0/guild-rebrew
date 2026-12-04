@@ -5,7 +5,7 @@
 
 /* Sums into *size the bytes the parts of o selected by flags occupy. */
 /* ADDRESS: GOLDTL 0x00459ea0 */
-unsigned char __cdecl d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int flags, int* size)
+unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int flags, int* size)
 {
 	unsigned char r;
 	int i;

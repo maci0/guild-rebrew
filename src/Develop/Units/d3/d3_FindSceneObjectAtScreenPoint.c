@@ -17,10 +17,10 @@ typedef struct Ctx {
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
 
 /* ADDRESS: GOLDDE 0x0043c040 */
-char* __cdecl d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
+char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
 {
 	float best;
 	Ctx ctx;

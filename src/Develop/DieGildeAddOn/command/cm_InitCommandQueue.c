@@ -25,7 +25,7 @@ extern char cm_RecvCommandSlot;
 
 /* ADDRESS: GOLDTL 0x004c3e30 */
 /* ADDRESS: GOLDDE 0x004b18e0 */
-void __cdecl cm_InitCommandQueue(void)
+void cm_InitCommandQueue(void)
 {
 	int i;
 

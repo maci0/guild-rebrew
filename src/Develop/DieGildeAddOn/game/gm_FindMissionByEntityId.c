@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004a1eb0 */
-char* __cdecl gm_FindMissionByEntityId(int* query)
+char* gm_FindMissionByEntityId(int* query)
 {
 	int i;
 

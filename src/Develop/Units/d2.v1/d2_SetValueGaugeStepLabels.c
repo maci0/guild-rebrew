@@ -11,7 +11,7 @@ typedef struct Slot {
 
 /* ADDRESS: GOLDTL 0x00468bb0 */
 /* ADDRESS: GOLDDE 0x0045c530 */
-void __cdecl d2_SetValueGaugeStepLabels(int slot, int n, ...)
+void d2_SetValueGaugeStepLabels(int slot, int n, ...)
 {
 	Slot* p;
 	int i;

@@ -13,14 +13,14 @@ struct job {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl he_ReturnPoliticianFromJob(struct job*);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_FreeAction(char*);
+int cm_GetCommandStatus(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int he_ReturnPoliticianFromJob(struct job*);
+int cm_SendSetHE(int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x005401f0 */
-void __cdecl he_RunPoliticians(char* u)
+void he_RunPoliticians(char* u)
 {
 	int n;
 	int i;

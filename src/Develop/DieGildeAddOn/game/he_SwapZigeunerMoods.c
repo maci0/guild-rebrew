@@ -12,11 +12,11 @@ struct house {
 	char pad85[0x197];
 };
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
 /* ADDRESS: GOLDDE 0x00562110 */
-void __cdecl he_SwapZigeunerMoods(struct house* a, struct house* b)
+void he_SwapZigeunerMoods(struct house* a, struct house* b)
 {
 	char name[0x64];
 	char text1[0x400];

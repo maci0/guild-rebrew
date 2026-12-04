@@ -22,7 +22,7 @@
 /* Inferred interface: widget kind and flags select the payload. */
 /* ADDRESS: GOLDTL 0x00472380 */
 /* ADDRESS: GOLDDE 0x004656a0 */
-void __cdecl d2_SetElementValue(int id, ...)
+void d2_SetElementValue(int id, ...)
 {
 	D2_GUI_ITEM* e;
 	char* sub;

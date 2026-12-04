@@ -1,11 +1,11 @@
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_ComputeBaseActionScore(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
-int __cdecl ai_CalculateMatchingMethodEffects(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
+char* gm_StartFilteredEntitySearch(int a, int b, int c);
+unsigned short gm_RandomMod(int n);
+int ai_ComputeBaseActionScore(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
+int ai_CalculateMatchingMethodEffects(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
 
 /* ADDRESS: GOLDTL 0x004a03d0 */
 /* ADDRESS: GOLDDE 0x0048ee00 */
-int __cdecl ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7)
+int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7)
 {
 	unsigned char kind;
 	char* found;

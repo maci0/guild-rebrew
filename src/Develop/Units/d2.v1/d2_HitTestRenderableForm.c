@@ -4,7 +4,7 @@
 #ifndef REBREW_GOLD
 extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentElementId; extern char* d2_Controls;
 #endif
-char* __cdecl d3_FindTextureByName(char*); 
+char* d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_Windows[96];
 #if defined(REBREW_GOLD)
@@ -55,7 +55,7 @@ extern int d2_Windows[96];
 
 /* ADDRESS: GOLDTL 0x0046acf0 */
 /* ADDRESS: GOLDDE 0x0045e4e0 */
-int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
+int d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
 {
 	char* q;
 	char* name;

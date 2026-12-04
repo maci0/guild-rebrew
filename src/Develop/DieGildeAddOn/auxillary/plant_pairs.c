@@ -106,7 +106,7 @@ int g_plant_flag = 1;
  * through out-pointer. Returns 0 if index out of range. */
 
 /* ADDRESS: SERVERDE 0x10013c30 */
-int __cdecl plt_TableLookup(int index, int* out)
+int plt_TableLookup(int index, int* out)
 {
 	if (index >= 0x58) {
 		return 0;

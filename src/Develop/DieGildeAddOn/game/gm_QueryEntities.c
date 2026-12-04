@@ -18,10 +18,10 @@ extern int g_868058;
 extern unsigned short* lpObjekteINST;
 extern unsigned short* gm_QueryCursor;
 
-void* __cdecl gm_NextEntityQueryMatch(void);
+void* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004ee060 */
-unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...)
+unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 {
 	int* arg_ptr;
 	int i;

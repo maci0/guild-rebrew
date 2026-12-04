@@ -15,10 +15,10 @@ extern float g_6b86c8;
 extern float g_6b86cc;
 extern float d3_FloorLightFalloffTable[0x400];
 
-void __cdecl d3_TransformDirection(char* node, float* in, float* out);
-char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags,
-                          char (__cdecl* cb)(char*, void*), void* ctx);
-char __cdecl d3_CollectFloorLightCallback(char* node, void* ctx);
+void d3_TransformDirection(char* node, float* in, float* out);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags,
+                          char (* cb)(char*, void*), void* ctx);
+char d3_CollectFloorLightCallback(char* node, void* ctx);
 
 typedef void (__stdcall* LightLock)(char*, int, char**);
 typedef void (__stdcall* LightUnlock)(char*);
@@ -32,7 +32,7 @@ typedef struct LightIter {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0043ef20 */
 /* ADDRESS: GOLDDE 0x00437af0 */
-void __cdecl d3_UpdateFloorLighting(char* a0)
+void d3_UpdateFloorLighting(char* a0)
 {
 	char* lum;
 	char* bmp;

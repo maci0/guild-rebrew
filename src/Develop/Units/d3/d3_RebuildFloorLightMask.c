@@ -8,14 +8,14 @@ extern float d3_UnitAxisVectors[3];
 extern float flt_0_0;
 extern float flt_1;
 
-void __cdecl d3_TransformDirection(char* node, float* input, float* output);
-char __cdecl d3_CollectFloorLightCallback(char* node, void* context);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node,
-    unsigned int flags, char (__cdecl* callback)(char*, void*), void* context);
+void d3_TransformDirection(char* node, float* input, float* output);
+char d3_CollectFloorLightCallback(char* node, void* context);
+char d3_VisitSceneObjectsUntilStopped(char* scene, char* node,
+    unsigned int flags, char (* callback)(char*, void*), void* context);
 
 /* Inferred: Gold rebuilds the light mask and three levels of triangle flags. */
 /* ADDRESS: GOLD 0x00441860 */
-void __cdecl d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
+void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 {
     char* context[2];
     char* light;

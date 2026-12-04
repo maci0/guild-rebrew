@@ -10,7 +10,7 @@ typedef struct {
 } Slot;
 
 /* ADDRESS: GOLDDE 0x0058a690 */
-int __cdecl d2_FindSelectedListRow(Slot* tbl)
+int d2_FindSelectedListRow(Slot* tbl)
 {
 	int i;
 

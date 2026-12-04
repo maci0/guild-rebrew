@@ -34,16 +34,16 @@ typedef struct
 extern char* d2_CurrentWindow;
 extern int d2_ObjektNameTable[];
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddWindowField(int, int, int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_SetForm(int, int);
+int d2_AddWindowField(int, int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl io_FormatTextBuffer(void*, char*, ...);
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_SetElementFont(int, int);
+void io_FormatTextBuffer(void*, char*, ...);
+void d2_SetLabelText(int, char*);
+void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x0058a470 */
-void __cdecl d2_PopulateGeldleiheRows(Row* rows, int window, int form, int a4)
+void d2_PopulateGeldleiheRows(Row* rows, int window, int form, int a4)
 {
 	char buf[0x80];
 	int i;

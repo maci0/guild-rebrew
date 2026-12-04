@@ -8,10 +8,10 @@ typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 extern char d3_ResolvedTexturePathBuf[];
 
-int __cdecl vfs_ResolvePath(char*, int, int, char*);
+int vfs_ResolvePath(char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x00450f00 */
-void __cdecl d3_ResolveTexturePath(char* name)
+void d3_ResolveTexturePath(char* name)
 {
 	char buf[0x100];
 

@@ -26,16 +26,16 @@ typedef struct Counts {
 	int free;
 } Counts;
 
-unsigned short __cdecl gm_RandomMod(int n);
-void* __cdecl gm_LookupEntityRecordById(int handle);
-void* __cdecl he_StartHandlungSearch(int a, int b, int c);
-void* __cdecl he_fn_Handlung(void);
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectBestMethod(int type, int id, int n, Msg* a, Msg* b);
+unsigned short gm_RandomMod(int n);
+void* gm_LookupEntityRecordById(int handle);
+void* he_StartHandlungSearch(int a, int b, int c);
+void* he_fn_Handlung(void);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+int ai_SelectBestMethod(int type, int id, int n, Msg* a, Msg* b);
 
 /* ADDRESS: GOLDTL 0x0049adb0 */
 /* ADDRESS: GOLDDE 0x004897f0 */
-int __cdecl ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
+int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Counts cnt;
 	Msg b;

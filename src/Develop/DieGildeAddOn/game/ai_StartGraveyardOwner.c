@@ -20,15 +20,15 @@ typedef struct F8 {
 } F8;
 // SIZE 0x8
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+unsigned short gm_RandomMod(int n);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
-int __cdecl ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2);
-int __cdecl ai_PlanGraveyardAction0x90(char* e, char* q, Blk24* b1, Blk24* b2);
-int __cdecl ai_PlanHauchDesVerfalls(char* e, char* q, Blk24* b1, Blk24* b2);
+int ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2);
+int ai_PlanGraveyardAction0x90(char* e, char* q, Blk24* b1, Blk24* b2);
+int ai_PlanHauchDesVerfalls(char* e, char* q, Blk24* b1, Blk24* b2);
 
 /* ADDRESS: GOLDDE 0x0047eb00 */
-int __cdecl ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2)
+int ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2)
 {
 	char* target;
 	int res[4];

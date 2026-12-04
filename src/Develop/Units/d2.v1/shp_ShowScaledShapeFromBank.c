@@ -6,10 +6,10 @@ extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[];
 
-int __cdecl gfx_CreateSurface(int a1, int a2, char* a3, char* e, int s);
-int __cdecl d2_DrawScaledRleSprite(int a1, int a2, char* a3, char* e, int s);
+int gfx_CreateSurface(int a1, int a2, char* a3, char* e, int s);
+int d2_DrawScaledRleSprite(int a1, int a2, char* a3, char* e, int s);
 
-int __cdecl shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int shapeIndex, char scale, int alt)
+int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int shapeIndex, char scale, int alt)
 {
 	char buf[0x80];
 	char* entry;

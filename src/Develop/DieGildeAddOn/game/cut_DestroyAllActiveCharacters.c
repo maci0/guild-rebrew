@@ -1,10 +1,10 @@
 extern char* cut_CutsceneSpectators[];
 
 
-void __cdecl cut_DestroyActiveCharacter(int);
+void cut_DestroyActiveCharacter(int);
 
 /* ADDRESS: GOLDDE 0x004c6f70 */
-void __cdecl cut_DestroyAllActiveCharacters(void)
+void cut_DestroyAllActiveCharacters(void)
 {
 	int a;
 	int v;

@@ -1,0 +1,76 @@
+# Configuration for scripts/drop_default_callconv.py.
+#
+# All configured targets in rebrew-project.toml compile with /Gd (cdecl is the
+# default calling convention), so explicit __cdecl tokens change no object bytes
+# and are removed everywhere outside comments and string literals.
+#
+# __stdcall is preserved for the game's own stdcall functions, COM vtable casts,
+# and files that do not include <windows.h>.  Win32 entry points and callbacks
+# in translation units that already include <windows.h> (directly or through a
+# project header before the declaration/definition) are upgraded to WINAPI or
+# CALLBACK.
+
+[windows_headers]
+# System headers that define WINAPI and CALLBACK (matched case-insensitively).
+direct = ["windows.h", "windef.h", "winsock2.h", "winsock.h"]
+# Project-relative include search directories for transitive header resolution.
+include_dirs = ["src/Develop", "src"]
+
+[callconv]
+default_tokens = ["__cdecl"]
+stdcall_tokens = ["__stdcall"]
+
+[win32_rules]
+# Win32 entry points upgraded to WINAPI when windows.h is in scope.
+entry_points = { WinMain = "WINAPI", wWinMain = "WINAPI", DllMain = "WINAPI" }
+
+# WNDPROC / DLGPROC signature shapes upgraded to CALLBACK.
+wnd_dlg_return_types = ["LRESULT", "BOOL", "INT_PTR", "int", "long"]
+wnd_dlg_param_types = ["HWND", "UINT", "WPARAM", "LPARAM"]
+
+# Unhandled exception filter signature shapes upgraded to WINAPI.
+exception_filter_return_types = ["LONG", "int", "long"]
+exception_filter_param_types = [
+    "EXCEPTION_POINTERS*",
+    "struct _EXCEPTION_POINTERS*",
+    "LPEXCEPTION_POINTERS",
+]
+
+# Struct field assignments whose RHS function identifier uses a Win32 macro.
+[win32_rules.field_callbacks]
+lpfnWndProc = "CALLBACK"
+
+# Win32 API calls whose argument at 0-based arg_index is a Win32 callback or
+# thread-start routine.
+[win32_rules.api_callbacks]
+CreateThread = { arg_index = 2, macro = "WINAPI" }
+_beginthreadex = { arg_index = 2, macro = "WINAPI" }
+SetUnhandledExceptionFilter = { arg_index = 0, macro = "WINAPI" }
+DialogBoxA = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxW = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxParamA = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxParamW = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxIndirectA = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxIndirectW = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxIndirectParamA = { arg_index = 3, macro = "CALLBACK" }
+DialogBoxIndirectParamW = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogA = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogW = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogParamA = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogParamW = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogIndirectA = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogIndirectW = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogIndirectParamA = { arg_index = 3, macro = "CALLBACK" }
+CreateDialogIndirectParamW = { arg_index = 3, macro = "CALLBACK" }
+SetWindowsHookExA = { arg_index = 1, macro = "CALLBACK" }
+SetWindowsHookExW = { arg_index = 1, macro = "CALLBACK" }
+EnumWindows = { arg_index = 0, macro = "CALLBACK" }
+EnumChildWindows = { arg_index = 1, macro = "CALLBACK" }
+EnumThreadWindows = { arg_index = 1, macro = "CALLBACK" }
+EnumDesktopWindows = { arg_index = 1, macro = "CALLBACK" }
+SetTimer = { arg_index = 3, macro = "CALLBACK" }
+timeSetEvent = { arg_index = 2, macro = "CALLBACK" }
+DirectDrawEnumerateA = { arg_index = 0, macro = "CALLBACK" }
+DirectDrawEnumerateW = { arg_index = 0, macro = "CALLBACK" }
+DirectDrawEnumerateExA = { arg_index = 0, macro = "CALLBACK" }
+DirectDrawEnumerateExW = { arg_index = 0, macro = "CALLBACK" }

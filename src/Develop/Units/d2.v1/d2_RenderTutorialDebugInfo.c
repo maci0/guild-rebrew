@@ -12,9 +12,9 @@ extern char str_Cur_anim_state_s_A[];
 extern char str_Cur_anim_start_time_i_A[];
 extern char str_Cur_anim_obj_i_A[];
 
-int __cdecl io_AppendText(char*, ...);
+int io_AppendText(char*, ...);
 
-void __cdecl d2_RenderTutorialDebugInfo(void)
+void d2_RenderTutorialDebugInfo(void)
 {
 	if (d2_TutorialActive == 0) {
 		io_AppendText(str_Tutorial_Framework_is_not_running);

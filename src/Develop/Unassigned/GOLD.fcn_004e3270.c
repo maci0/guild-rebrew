@@ -1,8 +1,8 @@
-int __cdecl sb_LoadLocalizedSampleBank(void);
+int sb_LoadLocalizedSampleBank(void);
 
 extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e3270 */
-int __cdecl cut_LoadLocalizedSampleBank(void)
+int cut_LoadLocalizedSampleBank(void)
 {
 	if (cut_SkipMode != 0)
 		return 0;

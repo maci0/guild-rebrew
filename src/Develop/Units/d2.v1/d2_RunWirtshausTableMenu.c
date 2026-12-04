@@ -3,14 +3,14 @@
 #include <string.h>
 extern char str_contact_TRANSPORT[], str_contact_LAGER[], str_ob_MEISTERBRIEF[];
 
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-void __cdecl d3_SetSubtreeVisible(void*, int);
-int __cdecl main_GetLanguage(void);
-int __cdecl main_RunFrameLoop(int, int);
-char* __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_OpenMeisterbriefDialog(char*);
+char* d3_FindSceneObject(char*, int, char*, char*);
+void d3_SetSubtreeVisible(void*, int);
+int main_GetLanguage(void);
+int main_RunFrameLoop(int, int);
+char* RegisterStatusText(char*, int, int);
+void d2_OpenTransportPanel(char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_OpenMeisterbriefDialog(char*);
 
 extern int d2_SelectedEntityUiFlags;
 extern char* sv_ClickedObjekt;
@@ -22,7 +22,7 @@ extern int g_14abb60;
 
 /* ADDRESS: GOLDTL 0x005a3820 */
 /* ADDRESS: GOLDDE 0x005885a0 */
-void __cdecl d2_RunWirtshausTableMenu(char* app)
+void d2_RunWirtshausTableMenu(char* app)
 {
 #if !defined(REBREW_GOLDDE)
 	/* Only English keeps the selected object name in a stack buffer. */

@@ -42,7 +42,7 @@ extern unsigned char d3_WBufferEnabled;
  * the two did not change since the last call. */
 /* ADDRESS: GOLDTL 0x00436df0 */
 /* ADDRESS: GOLDDE 0x00430310 */
-void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, float height, float x, float y, float znear, float zfar)
+void d3_SetViewportAndProjection(float fov, float aspect, float width, float height, float x, float y, float znear, float zfar)
 {
 	struct D3D_DEV_CTX* dev;
 
@@ -75,7 +75,7 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 
 /* ADDRESS: GOLDTL 0x00436f70 */
 /* ADDRESS: GOLDDE 0x00430490 */
-void __cdecl d3_SetFogEnabled(char on)
+void d3_SetFogEnabled(char on)
 {
 	if (((void**)d3_Direct3DDevice8) != 0 && (d3d_CapsRasterCaps & 0x40000) != 0 && on != (*(char *)&d3_WBufferEnabled)) {
 		((Fn3) ((void**) *((void**)d3_Direct3DDevice8))[0xc8 / 4])(((void**)d3_Direct3DDevice8), 7, (on != 0) + 1);

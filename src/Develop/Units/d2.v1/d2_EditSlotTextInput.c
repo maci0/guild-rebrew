@@ -10,19 +10,19 @@ extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int tp_d2_SelectedControl;
 
-void __cdecl d2_SetElementFont(int, int);
+void d2_SetElementFont(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyElement(int);
+int main_RunFrameLoop(void*, int);
+char* d2_GetControlValue(int);
+void d2_DestroyElement(int);
 
 /* Gold native bitmap-index/argument/state operands at 0x005d4610. */
 #if defined(REBREW_GOLD)
 #define SLOT_INPUT_BILD_INDEX(h) (d2_Controls[h].bild_offset)
 #define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
-void __cdecl d2_AssignElementFont(int, int);
-void __cdecl d2_DestroyGuiElement(int);
+void d2_AssignElementFont(int, int);
+void d2_DestroyGuiElement(int);
 #define d2_SetElementFont d2_AssignElementFont
 #define d2_DestroyElement d2_DestroyGuiElement
 #else
@@ -32,7 +32,7 @@ void __cdecl d2_DestroyGuiElement(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c20a0 */
-int __cdecl d2_EditSlotTextInput(int a, int b, char* text)
+int d2_EditSlotTextInput(int a, int b, char* text)
 {
 	int result;
 	int h;

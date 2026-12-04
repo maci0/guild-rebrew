@@ -22,7 +22,7 @@ typedef struct {
 } rec35c;
 /* SIZE 0x35c */
 
-typedef void (__cdecl* cmd_handler)(void*, int);
+typedef void (* cmd_handler)(void*, int);
 
 typedef struct {
 	cmd_handler f0;
@@ -52,23 +52,23 @@ extern cmd_entry g_9b0844[];     /* 0x009b0844 */
 extern char s_68d580[]; /* "cut_type:%i" */
 extern char s_68b300[]; /* 0x0068b300 */
 
-int __cdecl cut_GetRandSeed(void);
-void __cdecl cut_ResetEventSlots(unsigned char*);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_RequestSysMessage(int, void*);
-void __cdecl cm_WaitNetworkSyncBanner(int);
-int __cdecl d2_ShowStatusBanner(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl cm_StageRawPacketPayload(int, rec35c*);
-int __cdecl cm_RequestSendCutInfo(int, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl cut_AreAllPlayersDone(unsigned char*);
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl cut_FindPrevActiveSlot(unsigned char*, int);
-void __cdecl cut_SetRandSeed(int);
-int __cdecl sprintf(char*, const char*, ...);
+int cut_GetRandSeed(void);
+void cut_ResetEventSlots(unsigned char*);
+int gm_LookupEntityRecordById(int);
+int cm_RequestSysMessage(int, void*);
+void cm_WaitNetworkSyncBanner(int);
+int d2_ShowStatusBanner(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int cm_StageRawPacketPayload(int, rec35c*);
+int cm_RequestSendCutInfo(int, int);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+int cut_AreAllPlayersDone(unsigned char*);
+int main_RunFrameLoop(int, int);
+int cut_FindPrevActiveSlot(unsigned char*, int);
+void cut_SetRandSeed(int);
+int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d1a20: addresses read from its body (D18) */
 #define ADDR_9B084C 0x9586cc
@@ -77,7 +77,7 @@ int __cdecl sprintf(char*, const char*, ...);
 #endif
 /* ADDRESS: GOLDTL 0x004e51d0 */
 /* ADDRESS: GOLDDE 0x004d1a20 */
-void __cdecl cut_RunTurnRound(unsigned char* cutscene, int id)
+void cut_RunTurnRound(unsigned char* cutscene, int id)
 {
 	rec35c c1;
 	rec35c c2;

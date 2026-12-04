@@ -9,7 +9,7 @@
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x004059f0 */
-CH_ACTION* __cdecl ch_UseGate(char* e, const char* name, const char* name2, int a, int b, int c)
+CH_ACTION* ch_UseGate(char* e, const char* name, const char* name2, int a, int b, int c)
 {
 	CH_ACTION* t;
 

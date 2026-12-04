@@ -34,11 +34,11 @@ typedef struct
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern Set gm_CannonTowerSlotStates[8];
 
-Slot170* __cdecl gm_FindSlot170Entry(int id);
-int __cdecl gm_NotifyDomizilCallback(Set* p);
+Slot170* gm_FindSlot170Entry(int id);
+int gm_NotifyDomizilCallback(Set* p);
 
 /* ADDRESS: GOLDDE 0x004dd0b0 */
-void __cdecl gm_SetSlotCallback(int id, void* fn, void* ctx)
+void gm_SetSlotCallback(int id, void* fn, void* ctx)
 {
 	Slot170* slot;
 

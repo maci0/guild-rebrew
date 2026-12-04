@@ -1,8 +1,8 @@
-int __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl he_fn_Handlung(void);
+int he_StartHandlungSearch(int, int, int);
+int he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x005b44b0 */
-int __cdecl he_CountActiveHandlungen(int* filter)
+int he_CountActiveHandlungen(int* filter)
 {
 	int n;
 	int ok;

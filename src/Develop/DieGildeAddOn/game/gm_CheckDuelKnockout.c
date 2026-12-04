@@ -6,13 +6,13 @@ typedef struct {
 extern blk19 str_bewegung_zu_boden_sinken;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_SpawnBlutEffect(char*, int, float, float, float, float);
+void d3_SpawnBlutEffect(char*, int, float, float, float, float);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-char* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);
+char* ch_CreateQueuedAction(char*, void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004cc860 */
-int __cdecl gm_CheckDuelKnockout(char* e)
+int gm_CheckDuelKnockout(char* e)
 {
 	char* o;
 

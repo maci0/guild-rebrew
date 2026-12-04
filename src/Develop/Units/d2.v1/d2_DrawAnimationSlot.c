@@ -15,12 +15,12 @@ typedef struct Anim {
 #include "Develop/client_types.h"
 extern Anim_100e7a0 d2_AnimationSlots[0x30];
 
-void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int tex, void* seq, int frame);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int tex, void* seq, int frame);
+void d2_DrawDimmedSpriteFrame(int x, int y, int tex, void* seq, int frame);
+void d2_DrawSpriteFromSet(int x, int y, int tex, void* seq, int frame);
 
 /* ADDRESS: GOLDTL 0x0047cd70 */
 /* ADDRESS: GOLDDE 0x0046bd40 */
-void __cdecl d2_DrawAnimationSlot(int i, int tex)
+void d2_DrawAnimationSlot(int i, int tex)
 {
 	short x;
 	short y;

@@ -4,8 +4,8 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 typedef GOLD_GUI_WINDOW Win;
-void __cdecl io_ClearInputAxes(unsigned char mask);
-int __cdecl d2_SetCurrentFont(int idx);
+void io_ClearInputAxes(unsigned char mask);
+int d2_SetCurrentFont(int idx);
 
 #define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputAxes
@@ -89,8 +89,8 @@ extern int d2_HoverWheelWindow;
 extern int io_MouseWheelUp;
 extern int io_MouseWheelDown;
 
-void __cdecl io_ClearInputButtonFlags(unsigned char mask);
-char* __cdecl d2_SelectFont(int idx);
+void io_ClearInputButtonFlags(unsigned char mask);
+char* d2_SelectFont(int idx);
 
 #define HOVER_WINDOW(i) (((Win*) d2_Windows)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputButtonFlags
@@ -128,7 +128,7 @@ char* __cdecl d2_SelectFont(int idx);
 #endif
 
 /* ADDRESS: GOLDDE 0x00466810 */
-void __cdecl d2_UpdateMouseHoverAndScroll(void)
+void d2_UpdateMouseHoverAndScroll(void)
 {
 	int sel;
 #if !defined(REBREW_GOLD)

@@ -36,20 +36,20 @@ extern char* d2_CurrentWindow;
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 
-int __cdecl he_GetActiveKrediteByBorrower(int, int, char**);
-void __cdecl d2_SetForm(int, int);
+int he_GetActiveKrediteByBorrower(int, int, char**);
+void d2_SetForm(int, int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
-int __cdecl d2_CreateChildWindow(short, short, short, short, unsigned int, int);
+int d2_AddElementToWindow(short, short, int, int);
+int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_CreateChildWindow(int, int, int, int, int, int);
 #endif
-void* __cdecl gm_SearchTable67(int);
-int __cdecl io_AppendText(char*, ...);
+void* gm_SearchTable67(int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x005ab170 */
-void __cdecl d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int dlg, int n)
+void d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int dlg, int n)
 {
 	char* list[9];
 	int w;

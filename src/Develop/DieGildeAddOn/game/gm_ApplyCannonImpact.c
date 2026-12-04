@@ -56,27 +56,27 @@ typedef struct CANNON_VEC3 {
 	float z;
 } CANNON_VEC3;
 
-int __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-int __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
+int d3_TransformPoint(char* src, char* pos, float* out);
+int d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
                          float a6, float a7, float a8, float a9, float* a10,
                          int a11, int a12, int a13);
-int __cdecl d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float a4, float a5,
+int d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float a4, float a5,
                          float a6, float a7, float a8, float a9, float a10,
                          float a11, int a12);
-int* __cdecl d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5,
+int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5,
                           float a6, float a7, int a8);
-int __cdecl sb_PrepareVoice(int a1, char* name);
-void __cdecl d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
-int __cdecl gm_ResolveEntityById(char** out, int a, int b, int c);
-void __cdecl cm_BeginPacketFieldDelta(char* a1, int a2);
-void __cdecl cm_AppendPacketFieldValue(int a1, int a2, int a3, void* a4);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendCopyEntityData(char* msg);
+int sb_PrepareVoice(int a1, char* name);
+void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
+int gm_ResolveEntityById(char** out, int a, int b, int c);
+void cm_BeginPacketFieldDelta(char* a1, int a2);
+void cm_AppendPacketFieldValue(int a1, int a2, int a3, void* a4);
+void cm_RequestChangeAttribute(void);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004ee360 */
 /* ADDRESS: GOLDTL 0x004f01c0 */
 /* ADDRESS: GOLDDE 0x004dc530 */
-void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int* resultOut)
+void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int* resultOut)
 {
 	CANNON_HIT_RESULT out;
 	CANNON_VEC3 pv;

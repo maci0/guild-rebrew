@@ -64,29 +64,29 @@ extern float d3_SkyLayer2ParamU;
 extern float d3_SkyLayer2ParamV;
 extern float d3_SkyLayer2ParamBlend;
 
-void __cdecl gm_PackGameTime(int*, char*);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl rand(void);
-float __cdecl gm_RandomFloat01(void);
-double __cdecl sin(double);
-double __cdecl cos(double);
+void gm_PackGameTime(int*, char*);
+unsigned short gm_RandomMod(int);
+int rand(void);
+float gm_RandomFloat01(void);
+double sin(double);
+double cos(double);
 #pragma intrinsic(sin, cos)
 
-int* __cdecl d3_CreateSky(float, float, float);
-int __cdecl d3_CreateSkyLayer(int, int, int, Col, float, int, float, float);
-void __cdecl d3_SetSkyLayerScrollSpeed(int, int, float);
-void __cdecl d3_RemoveSkyLayer(int, int);
-void __cdecl gm_InitWeatherWave(int, int, Vec24*, Vec24*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_DestroyRain(int);
-int* __cdecl d3_CreateSnowEffect(int);
-void __cdecl d3_DestroySnowEffect(int);
-void __cdecl d3_SetSnowEffectOptions(int*, int, ...);
-void __cdecl d3_SetRainEffectOptions(int*, int, ...);
+int* d3_CreateSky(float, float, float);
+int d3_CreateSkyLayer(int, int, int, Col, float, int, float, float);
+void d3_SetSkyLayerScrollSpeed(int, int, float);
+void d3_RemoveSkyLayer(int, int);
+void gm_InitWeatherWave(int, int, Vec24*, Vec24*);
+void d3_SelectSceneContext(int, int);
+void d3_DestroyRain(int);
+int* d3_CreateSnowEffect(int);
+void d3_DestroySnowEffect(int);
+void d3_SetSnowEffectOptions(int*, int, ...);
+void d3_SetRainEffectOptions(int*, int, ...);
 
 /* ADDRESS: GOLDTL 0x0052a3a0 */
 /* ADDRESS: GOLDDE 0x005135b0 */
-void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
+void gm_UpdateWeatherAndSky(void* now, int flag)
 {
 	char buf[12];
 	float step;

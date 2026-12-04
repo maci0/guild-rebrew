@@ -5,11 +5,11 @@
 #include "Develop/Units/d3/d3_object.h"
 extern double dbl_0_0;
 extern float flt_1;
-void __cdecl d3_TransformPointToView(char*, char*, float*, float*);
+void d3_TransformPointToView(char*, char*, float*, float*);
 
 /* Inferred: collect lit mesh vertices into the light's contribution list. */
 /* ADDRESS: GOLD 0x00452930 */
-char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
+char d3_CollectObjectPointLighting(char* object, char* context)
 {
     char *mesh, *light, *vertex, *node, *tail, *entry;
     float delta[3];

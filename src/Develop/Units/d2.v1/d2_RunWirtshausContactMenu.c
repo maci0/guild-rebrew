@@ -33,10 +33,10 @@ extern int main_DebugHotkeysEnabled;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl RegisterStatusText(char* name, char* path, int arg);
-void __cdecl d2_ShowWirtshausDialog(char* e);
-void __cdecl cm_SendCopyEntityData(Msg5a2db0* m);
+int main_RunFrameLoop(void*, int);
+char* RegisterStatusText(char* name, char* path, int arg);
+void d2_ShowWirtshausDialog(char* e);
+void cm_SendCopyEntityData(Msg5a2db0* m);
 
 #pragma optimize("y", off)
 
@@ -45,7 +45,7 @@ void __cdecl cm_SendCopyEntityData(Msg5a2db0* m);
  * office markers and dispatching on the active contact. */
 /* ADDRESS: GOLDTL 0x005a2db0 */
 /* ADDRESS: GOLDDE 0x00587c30 */
-void __cdecl d2_RunWirtshausContactMenu(char* target, char* actor)
+void d2_RunWirtshausContactMenu(char* target, char* actor)
 {
 	Msg5a2db0 m;
 	char* p1;

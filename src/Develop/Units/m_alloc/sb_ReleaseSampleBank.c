@@ -6,8 +6,8 @@ extern char sb_LogBuffer[];
 extern char str_Unloading_Samplebank_s_MemUsed_before_unloading[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
 extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
-char* __cdecl sb_FindVoiceBySample(int, int*);
-void __cdecl sb_StopVoice(char*, int);
+char* sb_FindVoiceBySample(int, int*);
+void sb_StopVoice(char*, int);
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
@@ -20,7 +20,7 @@ void __cdecl sb_StopVoice(char*, int);
 
 /* ADDRESS: GOLDTL 0x004230e0 */
 /* ADDRESS: GOLDDE 0x0041fe90 */
-int __cdecl sb_ReleaseSampleBank(char* a0)
+int sb_ReleaseSampleBank(char* a0)
 {
 	int r;
 	char* bank;

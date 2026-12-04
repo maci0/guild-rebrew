@@ -5,10 +5,10 @@
 
 extern float flt_0_0;
 
-char __cdecl d3sm_3D2SuperMap(float* tex, float* pt, int* col, int* row, float* out);
+char d3sm_3D2SuperMap(float* tex, float* pt, int* col, int* row, float* out);
 
 /* ADDRESS: GOLDTL 0x00402d00 */
-void __cdecl ch_ApplyCharacterSeparation(char* character)
+void ch_ApplyCharacterSeparation(char* character)
 {
 	float limit = 50.0f;
 	float t;

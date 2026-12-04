@@ -30,32 +30,32 @@ extern int g_66601c;
 extern int io_RightButtonReleased;
 
 
-extern char* __cdecl gm_LookupEntityRecordById(int);
-extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-extern void __cdecl io_FormatTextBuffer(char*, int, ...);
-extern void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-extern void __cdecl gm_TransferEntityBuildings(char*, int);
-extern char* __cdecl d2_RunCityScrollMapDialog(int, int*, char*, int, int);
-extern int __cdecl d2_LoadForm(int, int, char*);
-extern void __cdecl d2_SetOverlayAnimation(int, int);
-extern void __cdecl d2_CenterDialogWindows(int);
-extern void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-extern int __cdecl d2_GetWindowListItem(int, int, int);
-extern int __cdecl d2_CheckActionBlocker(char*, int);
-extern void __cdecl cm_StepCommandQueue(void);
-extern void __cdecl d2_ShowModalMessageBox(char*, int);
-extern int __cdecl gm_RandomMod(int);
-extern int __cdecl main_RunFrameLoop(int, int);
-extern void __cdecl d2_DestroyForm(int);
+extern char* gm_LookupEntityRecordById(int);
+extern char* gm_StartFilteredEntitySearch(int, int, int);
+extern int cm_RequestChangeBits(int, int, int, int, int);
+extern void io_FormatTextBuffer(char*, int, ...);
+extern void he_PostEntityMessage(int, int, char*, int, int, char*);
+extern void gm_TransferEntityBuildings(char*, int);
+extern char* d2_RunCityScrollMapDialog(int, int*, char*, int, int);
+extern int d2_LoadForm(int, int, char*);
+extern void d2_SetOverlayAnimation(int, int);
+extern void d2_CenterDialogWindows(int);
+extern void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+extern int d2_GetWindowListItem(int, int, int);
+extern int d2_CheckActionBlocker(char*, int);
+extern void cm_StepCommandQueue(void);
+extern void d2_ShowModalMessageBox(char*, int);
+extern int gm_RandomMod(int);
+extern int main_RunFrameLoop(int, int);
+extern void d2_DestroyForm(int);
 
 /* Validates the current entity action against its target and executes the
  * action's announce/notify path; returns one of the 0x10/0x20/0x60/0x81 codes. */
 /* ADDRESS: GOLD 0x005cbf50 */
 /* ADDRESS: GOLDTL 0x005d81f0 */
 /* ADDRESS: GOLDDE 0x005b9a50 */
-unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
+unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 {
 	ExpelWorkerReq found;
 	char text[512];

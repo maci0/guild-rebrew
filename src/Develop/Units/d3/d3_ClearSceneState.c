@@ -46,16 +46,16 @@ extern int g_67a380;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_Universes[];
 
-void __cdecl d3_DisposeObject(void*);
-void __cdecl d3_FreeMeshObject(void*);
-void __cdecl d3_ReleaseRenderDeviceContext(int);
-void __cdecl d3_FreeSkyDome(int);
-void __cdecl m_FreeTracked(int);
+void d3_DisposeObject(void*);
+void d3_FreeMeshObject(void*);
+void d3_ReleaseRenderDeviceContext(int);
+void d3_FreeSkyDome(int);
+void m_FreeTracked(int);
 
 
 /* ADDRESS: GOLDTL 0x00442e30 */
 /* ADDRESS: GOLDDE 0x0043b280 */
-void __cdecl d3_ClearSceneState(void)
+void d3_ClearSceneState(void)
 {
 	int i;
 	char* d;

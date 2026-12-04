@@ -8,13 +8,13 @@ extern char main_MoviePath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int main_IntroMovieHandle;
 
-void __cdecl main_InitComMovieState(void);
-int __cdecl OpenMovieWindow(char*, int, int, int, int, int, int, int);
-int __cdecl PlayVideo(int id);
-void __cdecl main_PumpWindowMessages(void);
+void main_InitComMovieState(void);
+int OpenMovieWindow(char*, int, int, int, int, int, int, int);
+int PlayVideo(int id);
+void main_PumpWindowMessages(void);
 
 /* ADDRESS: GOLDDE 0x0052afe0 */
-void __cdecl main_PlayIntroMovies(void)
+void main_PlayIntroMovies(void)
 {
 	char path[0x104];
 

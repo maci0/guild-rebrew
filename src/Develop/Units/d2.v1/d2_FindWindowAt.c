@@ -28,7 +28,7 @@ extern int d2_MaxAllocatedElementId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x0046b210 */
-int __cdecl d2_FindWindowAt(int x, int y)
+int d2_FindWindowAt(int x, int y)
 {
 	int i;
 	Slot* s;

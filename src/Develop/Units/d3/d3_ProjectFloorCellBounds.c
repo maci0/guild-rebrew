@@ -39,7 +39,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00440260 */
 /* ADDRESS: GOLDDE 0x00438c20 */
-unsigned int __cdecl d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, int cell, int gridX, int gridY)
+unsigned int d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, int cell, int gridX, int gridY)
 {
     PROJECTED_VECTOR q;
     PROJECTED_VECTOR t;

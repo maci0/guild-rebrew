@@ -33,15 +33,15 @@ extern Slot_778da0 d2_StockUiSlots[16];
 extern char* d2_Controls;
 #endif
 
-unsigned short* __cdecl gm_QueryEntities(int, int, int, ...);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetMsgField(char*, unsigned short*);
-int __cdecl gm_GetStorageSlotCapacity(char*, int);
-int __cdecl d2_GetControlValue(int);
+unsigned short* gm_QueryEntities(int, int, int, ...);
+unsigned short* gm_NextEntityQueryMatch(void);
+int gm_GetMsgField(char*, unsigned short*);
+int gm_GetStorageSlotCapacity(char*, int);
+int d2_GetControlValue(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058e210 */
-int __cdecl d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
+int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 {
 	int tbl[17][4] = {
 		{2, 0, 0, 0},
@@ -117,7 +117,7 @@ int __cdecl d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 }
 #else
 /* ADDRESS: GOLDDE 0x0057c2d0 */
-int __cdecl d2_BuildProduktionSlotGrid(char* msg, char* src)
+int d2_BuildProduktionSlotGrid(char* msg, char* src)
 {
 	int tbl[17][4];
 	unsigned short* p;

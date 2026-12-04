@@ -6,13 +6,13 @@ extern char io_MessageFormatBuf[];
 extern char g_774e80[];
 char str_NACHRICHTEN_FRIEDHOF_00[] = "_NACHRICHTEN_FRIEDHOF_00";
 
-char* __cdecl strcat(char*, const char*);
+char* strcat(char*, const char*);
 #pragma intrinsic(strcat)
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x00597a00 */
-void __cdecl he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsigned short* id, int includeDetails)
+void he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsigned short* id, int includeDetails)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ad, 0x40a3, entity->entity_index.u16, entity->home_building.s32, *id);
 	if (includeDetails != 0) {

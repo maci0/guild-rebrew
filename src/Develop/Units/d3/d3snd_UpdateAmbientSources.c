@@ -53,27 +53,27 @@ extern float flt_677684[];
 extern int int_67769c[];
 extern char str_6776b8[];
 
-float __cdecl d3_SampleAverageTerrainHeight(float* pos);
-unsigned char __cdecl d3_GetFloorHeight(int* world, float* pos, unsigned int flag, unsigned int* grid_x, unsigned int* grid_y, float* radius);
-int __cdecl d3_GetFloorWaterType(int* world, int x, int y);
+float d3_SampleAverageTerrainHeight(float* pos);
+unsigned char d3_GetFloorHeight(int* world, float* pos, unsigned int flag, unsigned int* grid_x, unsigned int* grid_y, float* radius);
+int d3_GetFloorWaterType(int* world, int x, int y);
 float* __stdcall D3DXMatrixTranspose(float* matrix, const float* camera);
-void __cdecl d3_NormalizeVector(float* v);
+void d3_NormalizeVector(float* v);
 #if defined(REBREW_GOLD)
-unsigned int __cdecl d3snd_AcquireAmbientVoice(int id, int* which);
+unsigned int d3snd_AcquireAmbientVoice(int id, int* which);
 #else
-char* __cdecl d3snd_AcquireAmbientVoice(int id, int* which);
+char* d3snd_AcquireAmbientVoice(int id, int* which);
 #endif
-char* __cdecl sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
-void __cdecl sb_StopVoice(int* handle, int fade);
-void __cdecl sb_SetVoicePan(int* handle, int value);
-int __cdecl sb_SetVoiceVolume(int* handle, int value);
+char* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol, int a, int b);
+void sb_StopVoice(int* handle, int fade);
+void sb_SetVoicePan(int* handle, int value);
+int sb_SetVoiceVolume(int* handle, int value);
 #if defined(REBREW_GOLD)
-void __cdecl d3snd_SetVoiceFlag0x10(int* handle, int on);
+void d3snd_SetVoiceFlag0x10(int* handle, int on);
 #else
-void __cdecl d3snd_SetVoiceFlag0x10(char* handle, int on);
+void d3snd_SetVoiceFlag0x10(char* handle, int on);
 #endif
-void __cdecl d3snd_PlaySource(char* voice, int a2, int vol, int pan);
-void* __cdecl d3snd_GetObjectVoiceStatus(char* voice);
+void d3snd_PlaySource(char* voice, int a2, int vol, int pan);
+void* d3snd_GetObjectVoiceStatus(char* voice);
 
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
@@ -100,7 +100,7 @@ extern float flt_1;
 #define int_67769c ((int*)0x5f38bc)
 #define str_6776b8 ((char*)0x5f38d8)
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
-void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
+void d3_TransposeMatrix4x4(int* src, int* dst);
 #define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*)(src), (int*)(dst))
 #define d3snd_SetVoiceFlag0x10(handle, on) d3snd_SetVoiceFlag0x10((int*)(handle), on)
 #else
@@ -109,7 +109,7 @@ void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
 
 /* ADDRESS: GOLDTL 0x00419990 */
 /* ADDRESS: GOLDDE 0x004176d0 */
-void __cdecl d3snd_UpdateAmbientSources(void)
+void d3snd_UpdateAmbientSources(void)
 {
 	int i;
 	int slot;

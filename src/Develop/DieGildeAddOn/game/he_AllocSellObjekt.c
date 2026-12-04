@@ -14,10 +14,10 @@ typedef struct
 #pragma pack(pop)
 // SIZE 0xe
 
-int __cdecl gm_RandomMod(int);
-void __cdecl he_FreeAction(void*);
+int gm_RandomMod(int);
+void he_FreeAction(void*);
 
-void __cdecl he_AllocSellObjekt(void* record)
+void he_AllocSellObjekt(void* record)
 {
 	*(S14b*) ((char*) record + 0x52) = *(S14b*) ((char*) record + 0x44);
 	if ((short) gm_RandomMod(2) != 0) {

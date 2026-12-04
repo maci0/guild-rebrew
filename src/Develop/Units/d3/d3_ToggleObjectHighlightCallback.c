@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_InvalidateSubTreeFlags(char* p, int a);
+void d3_InvalidateSubTreeFlags(char* p, int a);
 
 /* ADDRESS: GOLDTL 0x0043ac80 */
 /* ADDRESS: GOLDDE 0x00433a40 */
-char __cdecl d3_ToggleObjectHighlightCallback(char* a, char on)
+char d3_ToggleObjectHighlightCallback(char* a, char on)
 {
 	if (on) {
 		if (*(int*) (a + 0x218) == 5 && *a == 'r') {

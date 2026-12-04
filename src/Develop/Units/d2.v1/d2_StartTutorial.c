@@ -1,4 +1,4 @@
-typedef char* (__cdecl* pagefn)(void);
+typedef char* (* pagefn)(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -9,14 +9,14 @@ extern pagefn d2_TutorialChapterInitFns[5];
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 
-char* __cdecl d2_InitTutorialMainIntro(void);
-char* __cdecl d2_InitTutorialMainOutro(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_CenterForm(int, int);
+char* d2_InitTutorialMainIntro(void);
+char* d2_InitTutorialMainOutro(void);
+int d2_LoadForm(int, int, char*);
+void d2_SetFormVisibility(int, int);
+void d2_CenterForm(int, int);
 
 /* ADDRESS: GOLDDE 0x005667a0 */
-int __cdecl d2_StartTutorial(void)
+int d2_StartTutorial(void)
 {
 	char* p;
 	int n;

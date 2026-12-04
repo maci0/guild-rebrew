@@ -21,23 +21,23 @@ extern int g_774804;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-void __cdecl ch_QueuePlayAnimation(char*, char*, int);
-char* __cdecl CreateAnimationEvent(char*, char*);
-int __cdecl ch_QueueStandUpAnimation(char*, char*);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
-int __cdecl gm_RandomMod(int);
-void __cdecl d3_DestroyObject(int);
-void __cdecl gm_SetMissionOverrideFlag(void);
-void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_RequestSysMessage(int, void*);
-void __cdecl cm_EnqueueStagedPacket(void*);
-char* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_StepCommandQueue(void);
+void ch_QueuePlayAnimation(char*, char*, int);
+char* CreateAnimationEvent(char*, char*);
+int ch_QueueStandUpAnimation(char*, char*);
+void ch_SetBodyAttachment(char*, int, char*);
+int gm_RandomMod(int);
+void d3_DestroyObject(int);
+void gm_SetMissionOverrideFlag(void);
+void cm_SendCopyEntityData(void*);
+int cm_RequestSysMessage(int, void*);
+void cm_EnqueueStagedPacket(void*);
+char* cm_GetCommandResult(int);
+int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x00535ec0 */
-void __cdecl d2_DispatchDebugHotkey(void)
+void d2_DispatchDebugHotkey(void)
 {
 	/* Slot, seat and action records are built in fixed char buffers and
 	   written through byte offsets; the slot table stride is 0x21c. */

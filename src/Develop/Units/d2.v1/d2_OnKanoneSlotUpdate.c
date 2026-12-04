@@ -9,7 +9,7 @@ extern int d2_DealSummaryDirty;
 
 /* ADDRESS: GOLDTL 0x00586bd0 */
 /* ADDRESS: GOLDDE 0x0056c890 */
-int __cdecl d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz)
+int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz)
 {
 	if (datensatz == 0) {
 		return 0;

@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void __cdecl ch_CollectSceneContextCharacters(void)
+void ch_CollectSceneContextCharacters(void)
 {
     int self;
     int n;

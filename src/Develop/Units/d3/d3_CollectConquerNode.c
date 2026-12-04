@@ -3,12 +3,12 @@ extern char str_sp_CONQUER[];
 extern char* d3_CollectedNodes[];
 /* d3_CollectConquerNode — register the game in the pending table unless it exists. */
 
-int __cdecl strncmp(int, int, int);
+int strncmp(int, int, int);
 
 /* ADDRESS: GOLD 0x004d2650 */
 /* ADDRESS: GOLDTL 0x004d36b0 */
 /* ADDRESS: GOLDDE 0x004c09a0 */
-char __cdecl d3_CollectConquerNode(int node)
+char d3_CollectConquerNode(int node)
 {
 	int index;
 

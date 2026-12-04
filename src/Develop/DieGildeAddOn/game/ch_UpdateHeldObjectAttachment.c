@@ -3,10 +3,10 @@
 extern char* lpObjektePROT;
 extern char str_ob_s[];
 
-int* __cdecl gm_GetEquippedCombatGear(char*);
+int* gm_GetEquippedCombatGear(char*);
 
 /* ADDRESS: GOLDDE 0x004bc180 */
-void __cdecl ch_UpdateHeldObjectAttachment(char* entity)
+void ch_UpdateHeldObjectAttachment(char* entity)
 {
 	char buf[0x80];
 	int* obj_rec;

@@ -5,11 +5,11 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 
 /* ADDRESS: GOLDDE 0x004b31c0 */
-void __cdecl cm_SendAddStraftat(void* crimeRecord)
+void cm_SendAddStraftat(void* crimeRecord)
 {
 	char buf[0x9c];
 

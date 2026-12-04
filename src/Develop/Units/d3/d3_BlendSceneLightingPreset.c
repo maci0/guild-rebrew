@@ -16,12 +16,12 @@ typedef struct {
 
 extern char d3_CurrentLightingPreset[];
 
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
-void __cdecl UpdateSceneLighting(int a);
+void d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
+void UpdateSceneLighting(int a);
 
 /* ADDRESS: GOLDTL 0x00445f50 */
 /* ADDRESS: GOLDDE 0x0043daf0 */
-char __cdecl d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int updateLighting)
+char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int updateLighting)
 {
 	float pos;
 	Pal_1041d20* pc;

@@ -6,7 +6,7 @@ extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x00564ff0 */
-int __cdecl d2_UpdateTutCh2Cat0dStep(int* m)
+int d2_UpdateTutCh2Cat0dStep(int* m)
 {
 	if (m[0] == 0x1b && m[1] != 0 && d2_TutorialState[1] == 4) {
 		if (((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) m[1]].category)) == 0xd) {

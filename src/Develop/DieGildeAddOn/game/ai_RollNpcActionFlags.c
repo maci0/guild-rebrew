@@ -9,14 +9,14 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int c, int* flags);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldDelta(int a, int b, int c, int* flags);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00495890 */
 /* ADDRESS: GOLDDE 0x00484350 */
-void __cdecl ai_RollNpcActionFlags(void)
+void ai_RollNpcActionFlags(void)
 {
 	int flags;
 	int i;

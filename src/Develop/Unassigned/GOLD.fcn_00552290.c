@@ -9,10 +9,10 @@ struct blk14 {
 
 extern struct blk14 gm_CurrentYear;
 
-void __cdecl gm_AddTime(int, int, int, int);
+void gm_AddTime(int, int, int, int);
 
 /* ADDRESS: GOLD 0x00552290 */
-void __cdecl he_ScheduleActionFromCurrentTime(char* e)
+void he_ScheduleActionFromCurrentTime(char* e)
 {
 	*(struct blk14*) (e + 0x52) = gm_CurrentYear;
 	gm_AddTime(e + 0x52, 2, 0, 0);

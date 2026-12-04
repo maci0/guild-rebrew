@@ -6,10 +6,10 @@
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 extern OctRef* d3_OctreeHeap;
 extern void* d3_OctreeAuxBuffer;
-void __cdecl free(void* p);
+void free(void* p);
 
 /* ADDRESS: GOLDDE 0x00419ba0 */
-void __cdecl d3_FreeOctreeNodes(void)
+void d3_FreeOctreeNodes(void)
 {
 	if (d3_OctreeLevels[0] != 0) {
 		free(d3_OctreeLevels[0]);

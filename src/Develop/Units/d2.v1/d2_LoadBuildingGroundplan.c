@@ -5,32 +5,32 @@ extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 extern int d2_ViewportWidth;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-void __cdecl d2_ReleaseSurface(int);
-void __cdecl d2_LockSurface(int);
-void __cdecl d2_UnlockSurface(int);
-int __cdecl d2_LoadBmp24Surface(char*);
-char* __cdecl fcn_00475000(char*);
-int __cdecl gm_GetBuildingTypeCategory(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_LoadBmp24Surface(char*);
-int __cdecl d2_CompareRgb(void*, void*);
-void __cdecl d2_ReadSurfacePixel(int, int, int, void*);
+void d2_ReleaseSurface(int);
+void d2_LockSurface(int);
+void d2_UnlockSurface(int);
+int d2_LoadBmp24Surface(char*);
+char* fcn_00475000(char*);
+int gm_GetBuildingTypeCategory(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int d2_LoadBmp24Surface(char*);
+int d2_CompareRgb(void*, void*);
+void d2_ReadSurfacePixel(int, int, int, void*);
 #if defined(REBREW_GOLD)
-int __cdecl d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, int);
+int d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, int);
 #endif
-int __cdecl gm_GetWareIconId(void*);
+int gm_GetWareIconId(void*);
 #if defined(REBREW_GOLD)
-int __cdecl d2_CreateElement(short, short, int);
+int d2_CreateElement(short, short, int);
 #else
-int __cdecl d2_CreateElement(int, int, int);
+int d2_CreateElement(int, int, int);
 #endif
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl strrchr(const char*, int);
+int sprintf(char*, const char*, ...);
+char* strrchr(const char*, int);
 
 /* ADDRESS: GOLDTL 0x00527540 */
 /* ADDRESS: GOLDDE 0x00510750 */
-void __cdecl d2_LoadBuildingGroundplan(void)
+void d2_LoadBuildingGroundplan(void)
 {
 #if defined(REBREW_GOLD)
 #define GROUNDPLAN_VA_6A24EC 0x62379c

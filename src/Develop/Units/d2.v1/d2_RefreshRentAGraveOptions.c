@@ -27,14 +27,14 @@ extern int d2_GraveSlotObjektIds[4];
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-void __cdecl d2_SetElementEnabled(int, int);
+void d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -50,7 +50,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDDE 0x005721b0 */
-void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
+void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 {
 	char* s;
 	int i;

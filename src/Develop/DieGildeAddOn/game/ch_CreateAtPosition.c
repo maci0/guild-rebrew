@@ -2,10 +2,10 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 
-void __cdecl ch_DestroyCharacter(void*);
+void ch_DestroyCharacter(void*);
 
 /* ADDRESS: GOLDDE 0x004030c0 */
-char* __cdecl ch_CreateAtPosition(char* resource, float* position)
+char* ch_CreateAtPosition(char* resource, float* position)
 {
 	char* p;
 

@@ -8,18 +8,18 @@ extern unsigned char g_slot_table[2];
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 
-int __cdecl gm_GetSeason(int*);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void* __cdecl evt_LoadGfxScript(char*);
-void* __cdecl evt_FindScriptById(int);
-char __cdecl evt_RequestScriptExit(char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-int __cdecl evt_CallScriptFunction(int, int, int, int, int);
+int gm_GetSeason(int*);
+void d3_SelectSceneContext(int, int);
+char* d3_FindSceneObject(int, int, int, char*);
+void* evt_LoadGfxScript(char*);
+void* evt_FindScriptById(int);
+char evt_RequestScriptExit(char*);
+void d3_TransformPoint(char*, float*, float*);
+int evt_CallScriptFunction(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0052db70 */
 /* ADDRESS: GOLDDE 0x00516500 */
-void __cdecl gm_UpdateBuildingSmokeEffect(BUILDING_RECORD* buildingRecord)
+void gm_UpdateBuildingSmokeEffect(BUILDING_RECORD* buildingRecord)
 {
 	float v[4];
 	char* ent;

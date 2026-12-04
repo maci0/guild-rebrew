@@ -9,20 +9,20 @@ extern int evt_SoundVarNone;
 extern int evt_SoundVarVar;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl KillSampleBank();
-int __cdecl PlaySampleHandle();
-int __cdecl PlaySample();
+int KillSampleBank();
+int PlaySampleHandle();
+int PlaySample();
 #include "Develop/Units/Msx/client_sound.h"
-int __cdecl StopSample();
-int __cdecl GetSampleBankHandle();
+int StopSample();
+int GetSampleBankHandle();
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-void __cdecl evt_RegisterVariable(const char*, void*, ...);
+void evt_RegisterVariable(const char*, void*, ...);
 
 
 /* Registers the sound script commands and constants. */
 /* ADDRESS: GOLDTL 0x00411130 */
 /* ADDRESS: GOLDDE 0x0040ff30 */
-void __cdecl evt_RegisterSoundCommands(void)
+void evt_RegisterSoundCommands(void)
 {
 	evt_ImportCommand("LoadSampleBank", LoadSampleBank, 1, 1, 6);
 	evt_ImportCommand("KillSampleBank", KillSampleBank, 1, 1, 1);

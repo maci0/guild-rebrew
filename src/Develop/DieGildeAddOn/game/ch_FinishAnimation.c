@@ -10,7 +10,7 @@
 
 /* ADDRESS: GOLDTL 0x00404f60 */
 /* ADDRESS: GOLDDE 0x00404370 */
-int __cdecl ch_FinishAnimation(char* ev)
+int ch_FinishAnimation(char* ev)
 {
 	char* obj;
 	char* an;

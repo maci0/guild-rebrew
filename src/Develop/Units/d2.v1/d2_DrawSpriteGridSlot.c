@@ -4,18 +4,18 @@
 extern char str_fmt_i[3];
 extern char d2_DisplayCounters[];
 
-int __cdecl d2_LockSurface(void*);
-int __cdecl d2_SetClipRect(int, int, int, int);
-void __cdecl d2_DrawShapeFrame(int, int, void*, int, unsigned char);
-void __cdecl d2_DrawAnimSlotFrame(int, void*);
-void __cdecl d2_SetCurrentFont(int);
-int __cdecl d2_GetResourceData(int);
-int __cdecl d2_DrawOrMeasureSpriteFrame(int, int, char*, char*, unsigned char, char, int);
-void __cdecl d2_RenderWrappedText(int, int, int, int, void*, char*, int);
-void __cdecl d2_AddSlotDirtyRect(int, int, int, int);
+int d2_LockSurface(void*);
+int d2_SetClipRect(int, int, int, int);
+void d2_DrawShapeFrame(int, int, void*, int, unsigned char);
+void d2_DrawAnimSlotFrame(int, void*);
+void d2_SetCurrentFont(int);
+int d2_GetResourceData(int);
+int d2_DrawOrMeasureSpriteFrame(int, int, char*, char*, unsigned char, char, int);
+void d2_RenderWrappedText(int, int, int, int, void*, char*, int);
+void d2_AddSlotDirtyRect(int, int, int, int);
 
 /* ADDRESS: GOLD 0x00476ca0 */
-void __cdecl d2_DrawSpriteGridSlot(char* obj, int x, int y)
+void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 {
     int had_surface;
     int old_x;

@@ -4,7 +4,7 @@
 
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl d3_ResetSceneState(void)
+void d3_ResetSceneState(void)
 {
 	memset((void*) 0x9baa20, 0, 36);
 	memset(d3_SceneEntries, 0, 0x2b8);

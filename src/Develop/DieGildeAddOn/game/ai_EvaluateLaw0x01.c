@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_GetLawEntry(int idx, void* dst);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x00490580 */
 /* ADDRESS: GOLDDE 0x0047f430 */
-int __cdecl ai_EvaluateLaw0x01(char* e, int unused, int* choice)
+int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 {
 	float y;
 	int n;

@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00504100 */
-int __cdecl gm_MapJobClassToSkillPair(unsigned int jobClass, int* primarySkill, int* secondarySkill)
+int gm_MapJobClassToSkillPair(unsigned int jobClass, int* primarySkill, int* secondarySkill)
 {
 	switch (jobClass) {
 	case 11: *primarySkill = 2; *secondarySkill = 3; return 1;

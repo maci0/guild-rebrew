@@ -3,10 +3,10 @@
 
 extern int cut_DuelTurnCounter;
 
-unsigned int __cdecl cut_RandMod(unsigned int);
+unsigned int cut_RandMod(unsigned int);
 
 /* ADDRESS: GOLDDE 0x004ce2b0 */
-void __cdecl cut_SelectDuellResponse(char* state)
+void cut_SelectDuellResponse(char* state)
 {
 	int r;
 

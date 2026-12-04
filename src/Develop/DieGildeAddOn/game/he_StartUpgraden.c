@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl he_AssignActionSlot(char*, int, int, char*);
-int __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl he_FreeAction(char*);
+char* gm_LookupEntityRecordById(int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+int gm_QueryEntities(int, int, int, int, int);
+int he_AssignActionSlot(char*, int, int, char*);
+int gm_AddTime(char*, int, int, int);
+int he_FreeAction(char*);
 
 #include "Develop/client_types.h"
 
@@ -14,7 +14,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x0057a260 */
 /* ADDRESS: GOLDDE 0x005600c0 */
-int __cdecl he_StartUpgraden(char* p)
+int he_StartUpgraden(char* p)
 {
 	int v;
 	ENTITY_SLOT* s;

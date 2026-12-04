@@ -26,7 +26,7 @@ typedef struct D3_BOUNDING_API {
 #else
 	char pad0[0x1f0];
 #endif
-	D3_BOUNDING_CORNER*(__cdecl* query)(D3_BOUNDING_OBJ* o, void* ctx, char* data);
+	D3_BOUNDING_CORNER*(* query)(D3_BOUNDING_OBJ* o, void* ctx, char* data);
 } D3_BOUNDING_API;
 
 typedef struct D3_BOUNDING_CTX {
@@ -51,13 +51,13 @@ struct D3_BOUNDING_OBJ {
 	int x218;
 };
 
-void __cdecl d3_TransformPointToView(D3_BOUNDING_OBJ* o, int arg, int* p, D3_SPHERE_VEC4* out);
-void __cdecl d3_TransformPointToRef(D3_BOUNDING_OBJ* o, char* arg, int* p, D3_SPHERE_VEC4* out);
-void __cdecl d3_UpdateObjectCameraTransform(D3_BOUNDING_OBJ* o, int arg, int z);
+void d3_TransformPointToView(D3_BOUNDING_OBJ* o, int arg, int* p, D3_SPHERE_VEC4* out);
+void d3_TransformPointToRef(D3_BOUNDING_OBJ* o, char* arg, int* p, D3_SPHERE_VEC4* out);
+void d3_UpdateObjectCameraTransform(D3_BOUNDING_OBJ* o, int arg, int z);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d860 */
-char __cdecl d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_VEC4* out, float* radius)
+char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_VEC4* out, float* radius)
 {
 	D3_BOUNDING_CTX* ctx;
 	D3_BOUNDING_CORNER* b;
@@ -125,7 +125,7 @@ char __cdecl d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_V
 #else
 /* ADDRESS: GOLDTL 0x0043a820 */
 /* ADDRESS: GOLDDE 0x004335e0 */
-char __cdecl d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* out, float* radius)
+char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, char* arg, D3_SPHERE_VEC4* out, float* radius)
 {
 	D3_BOUNDING_CTX* ctx;
 	D3_BOUNDING_CORNER* b;

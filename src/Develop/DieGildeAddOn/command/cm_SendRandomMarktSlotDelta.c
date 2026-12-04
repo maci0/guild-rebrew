@@ -16,12 +16,12 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short __cdecl gm_RandomMod(int n);
-float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-void __cdecl cm_SendMarktSlotDelta(Offer* o, char who);
+unsigned short gm_RandomMod(int n);
+float eval_ObjektPreis2Credits(int id, int pct);
+void cm_SendMarktSlotDelta(Offer* o, char who);
 
 /* ADDRESS: GOLDDE 0x004ed620 */
-void __cdecl cm_SendRandomMarktSlotDelta(void)
+void cm_SendRandomMarktSlotDelta(void)
 {
 	Offer copy;
 	Offer* row;

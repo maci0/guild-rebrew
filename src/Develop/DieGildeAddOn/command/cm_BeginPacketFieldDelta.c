@@ -17,7 +17,7 @@ extern unsigned int cm_AttributePacketBytes;
 
 
 /* ADDRESS: GOLDDE 0x004b1f20 */
-void __cdecl cm_BeginPacketFieldDelta(char* src, int id)
+void cm_BeginPacketFieldDelta(char* src, int id)
 {
 	void* l0;
 	void* l1;

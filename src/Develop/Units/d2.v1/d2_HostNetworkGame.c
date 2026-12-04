@@ -35,13 +35,13 @@ struct shortpair {
 };
 
 
-void __cdecl d2_ClearBackdropResource(void);
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
-void __cdecl d2_ClearSurface(int);
-void __cdecl d2_SetBackdropResource(int);
+void d2_ClearBackdropResource(void);
+int sprintf(char*, const char*, ...);
+void d3_SetViewport(float, float, float, float, int, int, int, int, int);
+void d2_ClearSurface(int);
+void d2_SetBackdropResource(int);
 
-int __cdecl d2_HostNetworkGame(void)
+int d2_HostNetworkGame(void)
 {
 	if (d2_ChoosePlayerCount() != 0) {
 		d2_ClearBackdropResource();

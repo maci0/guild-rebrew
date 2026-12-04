@@ -1,8 +1,8 @@
 extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_GetResourceData(int idx);
-void __cdecl d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
+int d2_FindResourceByName(const char* name);
+int d2_GetResourceData(int idx);
+void d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 
 #define CURSOR_X (*(short*) 0xf8a674)
 #define CURSOR_Y (*(short*) 0xf8a676)
@@ -16,9 +16,9 @@ void __cdecl d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 extern char* d2_CursorShapeBank;
 extern char s_67d5ec[];
 
-int __cdecl d2_FindResourceByName(const char* name);
-char* __cdecl d2_GetResourceData(int idx);
-void __cdecl d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
+int d2_FindResourceByName(const char* name);
+char* d2_GetResourceData(int idx);
+void d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
 
 #define CURSOR_X d2_MouseX
 #define CURSOR_Y d2_MouseY
@@ -31,7 +31,7 @@ void __cdecl d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
 
 /* ADDRESS: GOLDTL 0x00473a10 */
 /* ADDRESS: GOLDDE 0x00466710 */
-int __cdecl d2_DrawMouseCursor(int x, int y)
+int d2_DrawMouseCursor(int x, int y)
 {
 	int px;
 	int py;

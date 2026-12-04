@@ -3,11 +3,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
-void __cdecl gm_GenerateShuffledIndices(int, int*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
+void gm_GenerateShuffledIndices(int, int*);
+void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDE 0x005bea80 */
-int __cdecl gm_ObjBoostOneSkill(unsigned char* e, int* action)
+int gm_ObjBoostOneSkill(unsigned char* e, int* action)
 {
 	int ids[5];
 	char text[0x800];

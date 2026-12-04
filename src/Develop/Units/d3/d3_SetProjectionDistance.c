@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_InvalidateSceneRenderCache(int a);
+void d3_InvalidateSceneRenderCache(int a);
 
 extern double dbl_0_0;
 /* ADDRESS: GOLDTL 0x00438fc0 */
-void __cdecl d3_SetProjectionDistance(float v)
+void d3_SetProjectionDistance(float v)
 {
 	register float t;
 

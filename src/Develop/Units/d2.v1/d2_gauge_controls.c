@@ -33,9 +33,9 @@ extern char* d2_Controls;
 extern char str_empty[];
 
 #ifdef REBREW_GOLD
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
@@ -82,17 +82,17 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_i_s[];
 
-void __cdecl d2_SetForm(int, int);
+void d2_SetForm(int, int);
 #ifdef REBREW_GOLD
-int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
+int d2_AddElementToWindow(short x, short y, int a3, int win);
 #else
-int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddElementToWindow(int x, int y, int a3, int win);
 #endif
-void __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
-void __cdecl d2_SetLabelText(int, char*);
-int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl gm_GetEntityRelation(int a1, int a2);
+void gm_FormatEntityTitleAndName(int, int, int, char*);
+void d2_SetLabelText(int, char*);
+int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
+void io_FormatTextBuffer(char*, char*, ...);
+int gm_GetEntityRelation(int a1, int a2);
 
 #if defined(REBREW_GOLD)
 #define GAUGE_LABEL (*(char**) 0x1440ac8)
@@ -113,7 +113,7 @@ int __cdecl gm_GetEntityRelation(int a1, int a2);
 /* ADDRESS: GOLDTL 0x005b58a0 */
 /* ADDRESS: GOLDDE 0x005980a0 */
 /* ADDRESS: GOLD 0x005aa220 */
-void __cdecl d2_CreateGauge(int x, int y, Gauge* s)
+void d2_CreateGauge(int x, int y, Gauge* s)
 {
 	int i;
 
@@ -145,7 +145,7 @@ void __cdecl d2_CreateGauge(int x, int y, Gauge* s)
 
 /* ADDRESS: GOLDTL 0x005b59c0 */
 /* ADDRESS: GOLDDE 0x005981c0 */
-void __cdecl d2_UpdateGauge(int eArg, int gArg, int full)
+void d2_UpdateGauge(int eArg, int gArg, int full)
 {
 	char buf[0x80];
 	BUILDING_PROTOTYPE *rec;

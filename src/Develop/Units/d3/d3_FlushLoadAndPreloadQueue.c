@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern int* lb_LobbyPlayerList;
 
-int __cdecl cm_RequestClearSceneEntries(void);
-void __cdecl cm_StepCommandQueue(void);
-int* __cdecl lb_GetPlayerList(void);
-int __cdecl cm_RequestPreloadSceneEntry(int);
+int cm_RequestClearSceneEntries(void);
+void cm_StepCommandQueue(void);
+int* lb_GetPlayerList(void);
+int cm_RequestPreloadSceneEntry(int);
 
 /* ADDRESS: GOLDDE 0x00579180 */
-void __cdecl d3_FlushLoadAndPreloadQueue(void)
+void d3_FlushLoadAndPreloadQueue(void)
 {
 	int h;
 	int r;

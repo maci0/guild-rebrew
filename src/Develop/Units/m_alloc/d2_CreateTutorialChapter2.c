@@ -35,28 +35,28 @@ extern char str_FTInitChapter2Intro[];
 
 extern char str_TUTORIAL_CHAPTER_2_sbf[];
 extern int g_774a00;
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
-int* __cdecl m_alloc(int size, char* tag);
-void __cdecl d2_FreeTutorialNodes(int*);
-void __cdecl d2_IsTutorialStepAllowed(void);
-void __cdecl d2_CheckTutCh2RathausGate(void);
-void __cdecl d2_CheckTutCh2RathausAction110(void);
-void __cdecl d2_CheckTutorialStep0x1a(void);
-void __cdecl d2_AllowTutCh2RathausMsg19(void);
-void __cdecl d2_AllowTutCh2Cat0fOr02Msg19(void);
-void __cdecl d2_AllowTutCh2Cat0fOr02Or12Msg19(void);
-void __cdecl d2_CheckTutCh2Step2Done(void);
+int sb_LoadLocalizedSampleBank(char*, int);
+int* m_alloc(int size, char* tag);
+void d2_FreeTutorialNodes(int*);
+void d2_IsTutorialStepAllowed(void);
+void d2_CheckTutCh2RathausGate(void);
+void d2_CheckTutCh2RathausAction110(void);
+void d2_CheckTutorialStep0x1a(void);
+void d2_AllowTutCh2RathausMsg19(void);
+void d2_AllowTutCh2Cat0fOr02Msg19(void);
+void d2_AllowTutCh2Cat0fOr02Or12Msg19(void);
+void d2_CheckTutCh2Step2Done(void);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-void __cdecl d2_CheckTutCh2Step3Done(void);
-void __cdecl d2_CheckTutCh2RathausStepDone(void);
-void __cdecl d2_UpdateTutCh2Cat0dStep(void);
-void __cdecl d2_InitTutCh2GildeStep(void);
+void d2_CheckTutCh2Step3Done(void);
+void d2_CheckTutCh2RathausStepDone(void);
+void d2_UpdateTutCh2Cat0dStep(void);
+void d2_InitTutCh2GildeStep(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_FocusTutorialBuilding0x0a(void);
-void __cdecl d2_UpdateTutCh2Node74Step(void);
+void d2_FocusTutorialBuilding0x0a(void);
+void d2_UpdateTutCh2Node74Step(void);
 
 /* ADDRESS: GOLDDE 0x00567460 */
-int* __cdecl d2_CreateTutorialChapter2(void)
+int* d2_CreateTutorialChapter2(void)
 {
 	int* first;
 	int* p;

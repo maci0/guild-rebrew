@@ -1,16 +1,16 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_ObjektNameTable[];
 
-int __cdecl gm_GetStorageSlotCapacity(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_AddWindowField(int, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl sprintf(char*, char*, ...);
+int gm_GetStorageSlotCapacity(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowField(int, int, int, int, int);
+void d2_SetElementFont(int, int);
+int sprintf(char*, char*, ...);
 
 
 /* ADDRESS: GOLDTL 0x004bf000 */
 /* ADDRESS: GOLDDE 0x004acb80 */
-int __cdecl d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
+int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
 {
 	int tbl[3][3] = { { 0x51, 0, 0 }, { 0x30, 0x71, 0 }, { 0x11, 0x52, 0x93 } };
 	int k;

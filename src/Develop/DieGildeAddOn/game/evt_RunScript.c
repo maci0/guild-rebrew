@@ -13,16 +13,16 @@ struct log_428230 {
 extern int evt_ScriptErrorCount;
 extern void* evt_ScriptErrorLog;
 
-int __cdecl evt_FindDefinition(char*, const char*);
-void __cdecl evt_LogScriptError(char*, int, const char*);
-void __cdecl evt_EnterFunction(char*, int);
+int evt_FindDefinition(char*, const char*);
+void evt_LogScriptError(char*, int, const char*);
+void evt_EnterFunction(char*, int);
 
 
 /* Starts a loaded script at its main entry point and logs the start. */
 /* ADDRESS: GOLD 0x004299a0 */
 /* ADDRESS: GOLDTL 0x00428230 */
 /* ADDRESS: GOLDDE 0x00422c90 */
-int __cdecl evt_RunScript(char* script)
+int evt_RunScript(char* script)
 {
 	int entry;
 	char msg[0x200];

@@ -6,7 +6,7 @@ extern g_6623bc_f imp_AIL_release_sample_handle;
 
 
 /* ADDRESS: GOLDDE 0x00424f30 */
-int __cdecl msx_ReleaseSampleHandle(int handle)
+int msx_ReleaseSampleHandle(int handle)
 {
 	int r = 0;
 	int i;

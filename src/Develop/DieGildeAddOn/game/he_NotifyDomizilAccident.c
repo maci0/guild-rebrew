@@ -4,11 +4,11 @@
 char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
 
 
-void __cdecl io_FormatTextBuffer(void*, int, void*, void*, void*);
-void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
+void io_FormatTextBuffer(void*, int, void*, void*, void*);
+void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597c70 */
-void __cdecl he_NotifyDomizilAccident(ENTITY_SLOT* entity, int actor, BUILDING_RECORD* building)
+void he_NotifyDomizilAccident(ENTITY_SLOT* entity, int actor, BUILDING_RECORD* building)
 {
 	char kind;
 

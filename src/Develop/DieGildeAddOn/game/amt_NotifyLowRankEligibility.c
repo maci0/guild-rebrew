@@ -6,12 +6,12 @@ extern char str_fmt_s_dollar_A[];
 
 #include <string.h>
 
-int __cdecl amt_SelectOfficeCandidates(void*, int, void*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+int amt_SelectOfficeCandidates(void*, int, void*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x004d8ab0 */
-void __cdecl amt_NotifyLowRankEligibility(ENTITY_SLOT* entity)
+void amt_NotifyLowRankEligibility(ENTITY_SLOT* entity)
 {
 	char items[0x48];
 	char buf[0x800];

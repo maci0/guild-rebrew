@@ -46,25 +46,25 @@ extern char d2_MenuPlayerSetup[];
 extern signed char gm_SelectedMissionIndex;
 
 #ifdef REBREW_GOLD
-void __cdecl gm_ClearMissionJobs(void);
+void gm_ClearMissionJobs(void);
 #else
-void __cdecl gm_ClearMissionTable(void);
+void gm_ClearMissionTable(void);
 #endif
-void __cdecl cm_BeginCommandSync(void);
-int __cdecl cm_SendAllocClientSpieler(int, int, int, unsigned char, int, unsigned char, unsigned char, char*, char*);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
-void __cdecl cm_StepCommandQueue(void);
-Figure* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_SelectEntityHeadSet(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl gm_AllocMissionJob(int, int, int);
+void cm_BeginCommandSync(void);
+int cm_SendAllocClientSpieler(int, int, int, unsigned char, int, unsigned char, unsigned char, char*, char*);
+void cm_EndCommandSync(void);
+int cm_AreQueuedCommandsDone(void);
+void cm_StepCommandQueue(void);
+Figure* cm_GetCommandResult(int);
+int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
+unsigned short gm_RandomMod(int);
+void gm_SelectEntityHeadSet(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestMoveCredits(int, int, char, int);
+void gm_AllocMissionJob(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00529e70 */
-void __cdecl gm_CreateSetupFamily(void)
+void gm_CreateSetupFamily(void)
 {
 	Figure* p;
 	Figure* spouse;

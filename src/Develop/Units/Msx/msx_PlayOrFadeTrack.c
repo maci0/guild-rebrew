@@ -7,7 +7,7 @@ extern float msx_MusicFrequency;
 extern float flt_0_0;
 
 
-void __cdecl msx_PlayOrFadeTrack(char* snd)
+void msx_PlayOrFadeTrack(char* snd)
 {
 	if (msx_MusicEnabled != 0 && msx_MusicFrequency != flt_0_0) {
 		if (snd != 0) {

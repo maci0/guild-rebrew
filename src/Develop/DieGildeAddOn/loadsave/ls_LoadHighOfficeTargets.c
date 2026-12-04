@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x0049bee0 */
-int __cdecl ls_LoadHighOfficeTargets(void* stream)
+int ls_LoadHighOfficeTargets(void* stream)
 {
 	if (!ls_ReadVfsDataChecked(&gm_CurrentHistoricalOfficeId, 4, 1, stream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId = gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;

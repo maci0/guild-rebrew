@@ -3,18 +3,18 @@ extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
+int d3_GetContextIndex(int);
+void d3_SelectSceneContext(int, int);
 
-void __cdecl ch_FreeAuxData(char*);
-void __cdecl m_FreeTracked(char*);
+void ch_FreeAuxData(char*);
+void m_FreeTracked(char*);
 
 
 /* Removes an object from the live-object table and releases its scene
  * nodes. */
 /* ADDRESS: GOLDTL 0x004030e0 */
 /* ADDRESS: GOLDDE 0x00402610 */
-int __cdecl ch_DestroyCharacter(char* obj)
+int ch_DestroyCharacter(char* obj)
 {
 	int i = 0;
 	int saved;
@@ -34,8 +34,8 @@ int __cdecl ch_DestroyCharacter(char* obj)
 					saved = d3_CurrentContextIndex;
 					d3_SelectSceneContext(d3_GetContextIndex(*(int*) (obj + 0x88)), 1);
 				}
-				if (*(void (__cdecl**)(char*)) (obj + 0x228) != 0) {
-					(*(void (__cdecl**)(char*)) (obj + 0x228))(obj);
+				if (*(void (**)(char*)) (obj + 0x228) != 0) {
+					(*(void (**)(char*)) (obj + 0x228))(obj);
 				}
 				d3_DestroyObject((*(void**) (obj + 0x34)));
 				*(int*) (obj + 0x34) = 0;

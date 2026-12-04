@@ -30,16 +30,16 @@ struct msg {
 
 
 
-int __cdecl he_HasNoActiveAction0x9b(ENTITY_RECORD*);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
+int he_HasNoActiveAction0x9b(ENTITY_RECORD*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_RandomFloat01(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void __cdecl cm_SendCopyEntityData(struct msg*);
+float gm_RandomFloat01(void);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDE 0x0055d9f0 */
-int __cdecl he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
+int he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 {
 	float a;
 	float b;

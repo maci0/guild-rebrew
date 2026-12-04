@@ -13,10 +13,10 @@ extern char str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe[70];
 extern char str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn[64];
 extern char str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn[100];
 
-void __cdecl nt_CloseClientConnection(void);
-void __cdecl nt_LogWinsockError(int err);
-void __cdecl sprintf(char* buf, char* fmt, int a, int b);
-void __cdecl nt_RecordPacketStats(char* buf, int len, int flag);
+void nt_CloseClientConnection(void);
+void nt_LogWinsockError(int err);
+void sprintf(char* buf, char* fmt, int a, int b);
+void nt_RecordPacketStats(char* buf, int len, int flag);
 
 #if defined(REBREW_GOLDDE)
 #define NT_RECV_SYNC_COUNT (*(int*)0xa949a0)
@@ -32,7 +32,7 @@ void __cdecl nt_RecordPacketStats(char* buf, int len, int flag);
 
 /* ADDRESS: GOLDTL 0x004210a0 */
 /* ADDRESS: GOLDDE 0x0041df70 */
-int __cdecl nt_Recv(void)
+int nt_Recv(void)
 {
 	char buf[256];
 	int n;

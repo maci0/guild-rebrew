@@ -10,9 +10,9 @@ typedef struct {
 } S410600;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
-int __cdecl evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
+int evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
 {
 	S410600* p;
 

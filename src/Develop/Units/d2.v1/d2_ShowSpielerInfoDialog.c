@@ -23,35 +23,35 @@ struct d2_daterec {
 	short rest;
 };
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl gm_HasActiveMission(int);
-void __cdecl d2_ShowMissionForEntity(int);
-void __cdecl cm_SendChangePlayerIdentity(int, int);
-char *__cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetEntityAge(unsigned short);
-void __cdecl gm_GetEntityDate(char *, char *);
-int __cdecl gm_CalcPersonBirthDate(char *, char *);
-int __cdecl gm_AccumulateTyped2(char *);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl io_FormatTextBuffer();
-int __cdecl d2_ShowModalMessageBox(char *, int);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, char *, char *);
-void __cdecl d2_DrawSkillBar(int, int, char *, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-char *__cdecl he_StartHandlungSearch(int, ...);
-char *__cdecl he_fn_Handlung(void);
-int __cdecl d2_ShowGiftDialog(void *, void *);
-int __cdecl d2_ShowChooseProfessionDialog2(void *, void *);
-int __cdecl _ftol(void);
-int __cdecl d2_ShowTxt(int, int, char *, int);
+int d2_LoadForm(int, int, char *);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_SetFormVisibility(int, int);
+void d2_DestroyForm(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int, int);
+int gm_HasActiveMission(int);
+void d2_ShowMissionForEntity(int);
+void cm_SendChangePlayerIdentity(int, int);
+char *gm_LookupEntityRecordById(int);
+float gm_GetEntityAge(unsigned short);
+void gm_GetEntityDate(char *, char *);
+int gm_CalcPersonBirthDate(char *, char *);
+int gm_AccumulateTyped2(char *);
+int gm_CalcPersonWealth(unsigned short);
+int io_AppendText(char*, ...);
+void io_FormatTextBuffer();
+int d2_ShowModalMessageBox(char *, int);
+void d2_CreateButtonRow(int, int, int *, int, char *, char *);
+void d2_DrawSkillBar(int, int, char *, int, int);
+int main_RunFrameLoop(int, int);
+char *he_StartHandlungSearch(int, ...);
+char *he_fn_Handlung(void);
+int d2_ShowGiftDialog(void *, void *);
+int d2_ShowChooseProfessionDialog2(void *, void *);
+int _ftol(void);
+int d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_minus[2];
 #if defined(REBREW_GOLD)
@@ -69,7 +69,7 @@ extern char str_minus[2];
 
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDE 0x005b2ff0 */
-void __cdecl d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
+void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 {
 	char bufB[512];
 	char bufA[512];

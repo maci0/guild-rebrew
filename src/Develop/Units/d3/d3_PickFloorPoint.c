@@ -20,14 +20,14 @@ extern float d3_FrameMaxDepth;
 extern float flt_1_0;
 extern float flt_0_0;
 
-double __cdecl sqrt(double);
+double sqrt(double);
 float* __stdcall fcn_005ec410(float*, float, float, float);
 float* __stdcall fcn_005eb970(float*, float*, float*);
 float* __stdcall fcn_005eb2e4(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x00441ab0 */
 /* ADDRESS: GOLDDE 0x0043a430 */
-int __cdecl d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* out)
+int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* out)
 {
 	float world[16];
 	float view[16];

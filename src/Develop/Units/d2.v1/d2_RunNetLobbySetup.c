@@ -14,33 +14,33 @@ extern char* d2_LobbyLocalPlayerEntry;
 extern int* tp_d3_SceneState;
 extern void* d2_NetLobbyForm;
 
-extern void* __cdecl d2_LoadForm(int, int, char*);
-extern void __cdecl d2_CenterDialogWindows(void*);
-int __cdecl io_AppendText(char*, ...);
-extern int __cdecl d2_DestroyForm(void*);
-extern int __cdecl d2_GetControlValue(void*);
-extern int __cdecl d2_GetWindowListItem(void*, int, int);
-extern int __cdecl d2_CreateGuiWindow(void*, char*);
-extern int __cdecl d2_SetForm(void*, int);
-extern int __cdecl d2_SetBackdropResource(int);
-extern int __cdecl d2_ClearBackdropResource(void);
-extern int __cdecl d2_ResetTextLog(void);
-extern void* __cdecl lb_GetPlayerList(void);
-extern int __cdecl d3_GetLocalSceneEntry(void);
-extern int __cdecl cm_RequestClearSceneEntries(void);
-extern int __cdecl lb_RequestLeaveLobby(void);
-extern int __cdecl cm_SendSyncStamp0x5f(void*);
-extern int __cdecl cm_SendUpdateSceneEntry(void*);
-extern int __cdecl gm_GetRangeStatId(int, int);
-extern int __cdecl io_FormatTextBuffer(char*, int);
-extern int __cdecl d2_ShowModalMessageBox(char*, int);
-extern int __cdecl cm_StepCommandQueue(void);
-extern int __cdecl main_RunFrameLoop(void*, int);
-extern void __cdecl d2_InitNetLobbyButtons(void);
-extern int __cdecl d2_InitNetLobbyScrollbar(void);
-extern void __cdecl d2_DrawCityCoatOfArms(void);
-extern void __cdecl d2_DrawNetLobbyPlayerInfo(void);
-extern int __cdecl d3_FlushLoadAndPreloadQueue(void);
+extern void* d2_LoadForm(int, int, char*);
+extern void d2_CenterDialogWindows(void*);
+int io_AppendText(char*, ...);
+extern int d2_DestroyForm(void*);
+extern int d2_GetControlValue(void*);
+extern int d2_GetWindowListItem(void*, int, int);
+extern int d2_CreateGuiWindow(void*, char*);
+extern int d2_SetForm(void*, int);
+extern int d2_SetBackdropResource(int);
+extern int d2_ClearBackdropResource(void);
+extern int d2_ResetTextLog(void);
+extern void* lb_GetPlayerList(void);
+extern int d3_GetLocalSceneEntry(void);
+extern int cm_RequestClearSceneEntries(void);
+extern int lb_RequestLeaveLobby(void);
+extern int cm_SendSyncStamp0x5f(void*);
+extern int cm_SendUpdateSceneEntry(void*);
+extern int gm_GetRangeStatId(int, int);
+extern int io_FormatTextBuffer(char*, int);
+extern int d2_ShowModalMessageBox(char*, int);
+extern int cm_StepCommandQueue(void);
+extern int main_RunFrameLoop(void*, int);
+extern void d2_InitNetLobbyButtons(void);
+extern int d2_InitNetLobbyScrollbar(void);
+extern void d2_DrawCityCoatOfArms(void);
+extern void d2_DrawNetLobbyPlayerInfo(void);
+extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char io_LastKeyScancode;
 extern char str_empty[];
@@ -92,7 +92,7 @@ extern int tp_d2_SelectedControl;
 #endif
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDE 0x005783a0 */
-int __cdecl d2_RunNetLobbySetup(void)
+int d2_RunNetLobbySetup(void)
 {
 	char v11[0x100];
 	char profileText[0x100];

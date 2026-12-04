@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x004bb4e0 */
-int __cdecl cm_ExDispatchSlotNCt(char* request, char* response)
+int cm_ExDispatchSlotNCt(char* request, char* response)
 {
 	int result;
 	int code;

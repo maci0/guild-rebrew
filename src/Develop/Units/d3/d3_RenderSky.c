@@ -30,11 +30,11 @@ typedef struct D3_GOLD_SKY_DOME {
 	float dt;
 } D3_GOLD_SKY_DOME;
 
-void __cdecl d3_RebuildSkyDomeMesh(int);
-char __cdecl d3_RenderSkyLayer(char*, char*);
+void d3_RebuildSkyDomeMesh(int);
+char d3_RenderSkyLayer(char*, char*);
 
 /* ADDRESS: GOLD 0x0045d4f0 */
-unsigned char __cdecl d3_RenderSky(D3_GOLD_SKY_DOME* e)
+unsigned char d3_RenderSky(D3_GOLD_SKY_DOME* e)
 {
 	D3_GOLD_SKY_LAYER* n;
 	D3_GOLD_SKY_LAYER* found;

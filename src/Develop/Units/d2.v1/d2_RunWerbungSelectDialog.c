@@ -20,22 +20,22 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_privillegien_werbung1[22];
 
-int __cdecl gm_FindWerbungCandidates(char*, int*, int*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_BuildPersonStatusDesc(Item*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gm_FindWerbungCandidates(char*, int*, int*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+char* gm_LookupEntityRecordById(int);
+int d2_BuildPersonStatusDesc(Item*);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_DrawPersonCard(int, int, int, int, Item*, int);
+void d2_ShowCenteredText(int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005d2ec0 */
 /* ADDRESS: GOLDDE 0x005b4720 */
-int __cdecl d2_RunWerbungSelectDialog(char* a0)
+int d2_RunWerbungSelectDialog(char* a0)
 {
 	int count;
 	int res;

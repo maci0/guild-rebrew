@@ -1,23 +1,23 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_dollar_C[];
-void __cdecl d2_FormatWorkerFullName(void*, void*);
-void __cdecl d2_FormatCandidateRolePair(char*, char*);
-int __cdecl d2_EqualizeWindowButtonWidths(void*, int, void*, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
-void __cdecl d2_SetElementWidth(int, int);
-void __cdecl d2_UpdateWindowScroll(int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void __cdecl d2_SetElementFont(int, int);
+void d2_FormatWorkerFullName(void*, void*);
+void d2_FormatCandidateRolePair(char*, char*);
+int d2_EqualizeWindowButtonWidths(void*, int, void*, int);
+void d2_DrawSegmentedBar(int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d2_AddWindowTextButton(int, int, int, int, int);
+void d2_SetElementWidth(int, int);
+void d2_UpdateWindowScroll(int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+void d2_SetElementFont(int, int);
 #ifdef REBREW_GOLD
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl io_FormatTextBuffer(void*, ...);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int io_FormatTextBuffer(void*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_WindowMetricsView[1];
 extern int he_GraveSlotTextIds[];
@@ -32,10 +32,10 @@ extern int gm_PowerOfTwoMasks[];
 #endif
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_window.h"
-int __cdecl d2_ShowTxt(short, short, char*, int);
-int __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-int __cdecl fcn_0046bf00(int, int, int, int, int);
-void __cdecl fcn_0046c250(int, int);
+int d2_ShowTxt(short, short, char*, int);
+int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+int fcn_0046bf00(int, int, int, int, int);
+void fcn_0046c250(int, int);
 #define d2_EqualizeWindowButtonWidths d2_ShowTxt
 #define d2_CreateWindowScrollbar d2_AddSpinControl
 #define d2_AddWindowTextButton fcn_0046bf00
@@ -68,7 +68,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x0058b440 */
 /* ADDRESS: GOLDDE 0x00571100 */
-void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
+void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
 {
     int* v1;
     char v11[4];

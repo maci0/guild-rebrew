@@ -3,11 +3,11 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x0055f4a0 */
-int __cdecl he_HasNoActiveAction0x88(ENTITY_SLOT* a, char* b)
+int he_HasNoActiveAction0x88(ENTITY_SLOT* a, char* b)
 {
 	HE_ACTION_RECORD* u;
 

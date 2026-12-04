@@ -2,10 +2,10 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void* __cdecl gm_SearchTable67(int id);
-void __cdecl io_FormatTextBuffer(char* buf, int id, void* a3, int a4);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
-void __cdecl he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
+void* gm_SearchTable67(int id);
+void io_FormatTextBuffer(char* buf, int id, void* a3, int a4);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
+void he_SendCmdMessage(int* a1, char* a2, char* text, char* extra);
 
 extern char* g_14a9a1c;
 extern char* g_14a9a20;
@@ -13,7 +13,7 @@ extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x004e32c0 */
 /* ADDRESS: GOLDDE 0x004cfcd0 */
-int __cdecl cut_BroadcastCutsceneNotice(char* cutscene)
+int cut_BroadcastCutsceneNotice(char* cutscene)
 {
 	char buf[0x200];
 	void* info;

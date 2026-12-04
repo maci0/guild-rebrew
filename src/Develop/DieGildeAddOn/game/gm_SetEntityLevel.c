@@ -6,7 +6,7 @@ extern int d2_BuildingUiRefreshNeeded;
 
 
 /* ADDRESS: GOLDDE 0x004f2960 */
-void __cdecl gm_SetEntityLevel(int id, int nk)
+void gm_SetEntityLevel(int id, int nk)
 {
 	unsigned char* o;
 	int a;

@@ -25,22 +25,22 @@ extern char s_68b0f4[];
 extern char s_675908[];
 extern char s_68b1e0[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl gv_Free3Fields(int*);
-int __cdecl d3sm_GetSceneSuperMap(char*);
-void __cdecl d3sm_Rebuild(char*, int);
-char __cdecl d3_TraverseSceneObjects(int, void*, int, void (__cdecl*)(void));
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char* __cdecl ch_SelectRandomDummy(void);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-void __cdecl ch_SetPosition(char*, float*, int);
+int main_RunFrameLoop(void*, int);
+void d3_SelectSceneContext(int, int);
+void gv_Free3Fields(int*);
+int d3sm_GetSceneSuperMap(char*);
+void d3sm_Rebuild(char*, int);
+char d3_TraverseSceneObjects(int, void*, int, void (*)(void));
+int CompareVector3WithinTolerance(float*, float*, float);
+char* d3_FindSceneObject(char*, int, char*, char*);
+char* ch_SelectRandomDummy(void);
+void d3_TransformPoint(char*, float*, float*);
+void ch_SetPosition(char*, float*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl ReportClientMessage(const char*);
-void __cdecl gm_AdvanceGameClock(void);
-char* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
+void ReportClientMessage(const char*);
+void gm_AdvanceGameClock(void);
+char* d2_StartScreenFade(int, int, int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE)
 #define OBJ_SCENE_CHARACTER_END 0x1475b20
@@ -50,7 +50,7 @@ char* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDE 0x004fb960 */
-void __cdecl init_LoadObjektScene(int objectTypeIndex)
+void init_LoadObjektScene(int objectTypeIndex)
 {
 	char path[0x100];
 	char buf[0x10];
@@ -94,8 +94,8 @@ void __cdecl init_LoadObjektScene(int objectTypeIndex)
 		strupr(path);
 		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progress)) {
 			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
-			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (__cdecl*)(void)) d3_ResolveSceneObjectProtoId);
-			d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (__cdecl*)(void)) d3_InitBuildingSceneAnimRates);
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) d3_ResolveSceneObjectProtoId);
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
 			init_SceneContextIndices[objectTypeIndex] = type;
 			d3_SelectSceneContext(saved, 0);
 		}
@@ -112,8 +112,8 @@ void __cdecl init_LoadObjektScene(int objectTypeIndex)
 				*(int*) (d3_ActiveScene + 0xb0) = 0;
 				d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
 				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), d3_CurrentFloor);
-				d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (__cdecl*)(void)) d3_ResolveSceneObjectProtoId);
-				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (__cdecl*)(void)) d3_InitBuildingSceneAnimRates);
+				d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (void (*)(void)) d3_ResolveSceneObjectProtoId);
+				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
 				p = ch_CharacterSlots;
 				do {
 					obj = *p;

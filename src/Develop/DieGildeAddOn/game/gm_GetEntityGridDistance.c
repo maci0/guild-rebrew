@@ -2,11 +2,11 @@
 #include <math.h>
 
 
-char __cdecl d3_GridPointToWorld(int g, int x, int z, float *out);
+char d3_GridPointToWorld(int g, int x, int z, float *out);
 
 /* ADDRESS: GOLDTL 0x004cf000 */
 /* ADDRESS: GOLDDE 0x004bc560 */
-float __cdecl gm_GetEntityGridDistance(void *a0, int gridX, int gridZ)
+float gm_GetEntityGridDistance(void *a0, int gridX, int gridZ)
 {
     float p[8];
     struct { float z, x; } b;

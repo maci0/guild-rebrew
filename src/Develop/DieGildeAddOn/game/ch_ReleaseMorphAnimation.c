@@ -2,11 +2,11 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00403a90 */
-void __cdecl ch_ReleaseMorphAnimation(char* p)
+void ch_ReleaseMorphAnimation(char* p)
 {
 	char buf[0x60];
 	char* x;

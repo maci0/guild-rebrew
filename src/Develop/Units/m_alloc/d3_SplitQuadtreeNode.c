@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLDTL 0x00454850 */
 /* ADDRESS: GOLDDE 0x0044a100 */
-void __cdecl d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
+void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
 {
 	float lo[4];
 	float hi[4];

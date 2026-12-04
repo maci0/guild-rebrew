@@ -22,25 +22,25 @@ extern int g_14a92bc;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac77c[];
 
-int __cdecl d2_TutorialAllowsFlag(int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_OpenEntityQuickSlots(int, int, int, unsigned short, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateActiveItemSlots(void);
+int d2_TutorialAllowsFlag(int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_OpenEntityQuickSlots(int, int, int, unsigned short, int);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateActiveItemSlots(void);
 
-int __cdecl gm_LookupSpecialObject(int);
-void __cdecl d2_SetFormVisibility(int, int);
+int gm_LookupSpecialObject(int);
+void d2_SetFormVisibility(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+int d2_ShowModalMessageBox(int, int);
+int d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a8a50 */
-void __cdecl d2_ShowInventoryDialog(void)
+void d2_ShowInventoryDialog(void)
 {
 	int dlg;
 	int i;

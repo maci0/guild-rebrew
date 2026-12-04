@@ -8,10 +8,10 @@ typedef struct Link {
 
 extern char d3_QuadtreeNodePool[];
 
-void __cdecl m_pool_free(void*, void*);
+void m_pool_free(void*, void*);
 
 /* ADDRESS: GOLDDE 0x00449ee0 */
-char* __cdecl d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
+char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 {
 	char* ctx;
 	Link* l;

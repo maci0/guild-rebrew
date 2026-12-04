@@ -15,7 +15,7 @@ extern struct ref_fb5761 g_fb5761[0x8000];
 
 
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 
 #if defined(REBREW_GOLD)
 #define SCENE_NODE_ID_OFFSET 0x200
@@ -24,7 +24,7 @@ void __cdecl d3_SelectSceneContext(int, int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00507ca0 */
-void __cdecl ls_PrepareSavedSceneRefs(void)
+void ls_PrepareSavedSceneRefs(void)
 {
 	int save;
 	int i;

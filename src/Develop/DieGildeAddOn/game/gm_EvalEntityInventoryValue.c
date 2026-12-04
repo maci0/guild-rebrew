@@ -11,13 +11,13 @@ extern float flt_0_03;
 extern double dbl_0_3;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* __cdecl gm_QueryEntities(int obj, int mode, ...);
-int __cdecl gm_GetMsgField(char* pkt, char* q);
-float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-char* __cdecl gm_NextEntityQueryMatch(void);
+char* gm_QueryEntities(int obj, int mode, ...);
+int gm_GetMsgField(char* pkt, char* q);
+float eval_ObjektPreis2Credits(int id, int pct);
+char* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004f7370 */
-int __cdecl gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
+int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 {
 	BUILDING_PROTOTYPE *rec;
 	float v;
