@@ -1,4 +1,4 @@
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -15,7 +15,7 @@ struct POLITICIANS_SLOT {
 /* ADDRESS: GOLD 0x00551510 */
 /* ADDRESS: GOLDTL 0x005595e0 */
 /* ADDRESS: GOLDDE 0x0053f940 */
-void __cdecl he_InitPoliticians(char* o)
+void he_InitPoliticians(char* o)
 {
 	int i;
 

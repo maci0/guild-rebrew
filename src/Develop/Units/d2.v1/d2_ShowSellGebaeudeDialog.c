@@ -22,22 +22,22 @@ extern int d2_DialogButtonAction; extern int d2_DialogCloseRequested; extern int
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntityIdField[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl gm_CalculateGebaeudeValue(void*, int);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-void __cdecl cm_SendCopyEntityData(Msg5c23b0*);
-int __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int gm_CalculateGebaeudeValue(void*, int);
+int gm_AmountToUnits(int, unsigned char);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+int gm_SearchTable67(int);
+int d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+void cm_SendCopyEntityData(Msg5c23b0*);
+int d2_ShowModalMessageBox(int, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a47f0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x810154
@@ -48,7 +48,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
 /* ADDRESS: GOLDDE 0x005a47f0 */
-void __cdecl d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
+void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 {
 	Msg5c23b0 m;
 	int id;

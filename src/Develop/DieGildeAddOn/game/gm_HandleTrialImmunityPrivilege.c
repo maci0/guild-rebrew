@@ -1,12 +1,12 @@
 extern char str_fmt_s[];
 #include <string.h>
 
-void __cdecl io_FormatTextBuffer(void* out, int id, ...);
-void __cdecl d2_ShowPrivilegMessage(void* buf, int a, char* b);
+void io_FormatTextBuffer(void* out, int id, ...);
+void d2_ShowPrivilegMessage(void* buf, int a, char* b);
 
 /* ADDRESS: GOLDTL 0x004f8570 */
 /* ADDRESS: GOLDDE 0x004e4350 */
-int __cdecl gm_HandleTrialImmunityPrivilege(char* entity, int* request)
+int gm_HandleTrialImmunityPrivilege(char* entity, int* request)
 {
     char buf[0x200];
 

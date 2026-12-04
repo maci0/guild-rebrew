@@ -1,10 +1,10 @@
 extern char g_14d0020[];
 
 
-void __cdecl ch_DestroyCharacter(int);
+void ch_DestroyCharacter(int);
 
 /* ADDRESS: GOLDDE 0x0040af70 */
-void __cdecl ch_ClearCharacters(void)
+void ch_ClearCharacters(void)
 {
 	int a;
 	int v;

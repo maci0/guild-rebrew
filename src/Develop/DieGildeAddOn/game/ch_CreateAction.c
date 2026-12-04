@@ -7,7 +7,7 @@
 
 /* SIZE 0x4c. nargs sits at +0x48, the dword the copy loop indexes. */
 typedef struct {
-	void (__cdecl* handler)(CH_ACTION* t);
+	void (* handler)(CH_ACTION* t);
 	unsigned char kind;
 	char name[0x43];
 	int nargs;
@@ -22,7 +22,7 @@ typedef struct {
  * the kind 0x33 checks. Those checks are two separate ifs: an else
  * would jump over the second test instead of retesting param. */
 /* ADDRESS: GOLDDE 0x0040b020 */
-CH_ACTION* __cdecl ch_CreateAction(char* e, int kind, ...)
+CH_ACTION* ch_CreateAction(char* e, int kind, ...)
 {
 	CH_ACTION* t;
 	va_list ap;

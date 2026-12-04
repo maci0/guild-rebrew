@@ -11,13 +11,13 @@ extern char g_aed438[];
 extern int nt_ClientSocket;
 extern int g_7749d0;
 
-char *__cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_IsPrivilegeMessageEnabled(int);
-char *__cdecl he_CreateEventFromRequest(Msg *);
-char *__cdecl m_alloc(int, char *);
+char *gm_LookupEntityRecordById(int);
+int d2_IsPrivilegeMessageEnabled(int);
+char *he_CreateEventFromRequest(Msg *);
+char *m_alloc(int, char *);
 
 /* ADDRESS: GOLDDE 0x004b6940 */
-int __cdecl cm_ExCreateEvent(char *packet, char *reply)
+int cm_ExCreateEvent(char *packet, char *reply)
 {
 	Msg m;
 	char *o;

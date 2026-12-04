@@ -7,15 +7,15 @@ extern int d3_ActiveScene;
 
 
 
-void __cdecl cut_UpdateActiveBombs(void);
-void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
+void cut_UpdateActiveBombs(void);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-char __cdecl d3_GridPointToWorld(int, int, int, char*);
-void __cdecl d3_SpawnBombObject(char*);
-void __cdecl io_ClearInputButtonFlags(int);
+char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+char d3_GridPointToWorld(int, int, int, char*);
+void d3_SpawnBombObject(char*);
+void io_ClearInputButtonFlags(int);
 
-void __cdecl gm_HandleCannonAimInput(void)
+void gm_HandleCannonAimInput(void)
 {
 	int a;
 	int b;

@@ -1,7 +1,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -18,15 +18,15 @@ typedef struct
 
 extern int g_14abcc0;
 
-int __cdecl d2_CheckOwnerBlocked(char*);
-void __cdecl d2_InitPlayerBar(char*, int);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
-int __cdecl ConfirmProductionSelection(int, char*);
+int d2_CheckOwnerBlocked(char*);
+void d2_InitPlayerBar(char*, int);
+void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
+int ConfirmProductionSelection(int, char*);
 
 /* ADDRESS: GOLDDE 0x00593ee0 */
-void __cdecl d2_ShowProductionSelection(char* a)
+void d2_ShowProductionSelection(char* a)
 {
 	Req req;
 

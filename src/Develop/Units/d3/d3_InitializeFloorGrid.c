@@ -1,13 +1,13 @@
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
-void __cdecl d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
-void __cdecl d3_BuildFloorGeometry(int* floor);
-void __cdecl d3_RebuildFloorLightMask(char* floor);
+void d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
+void d3_BuildFloorGeometry(int* floor);
+void d3_RebuildFloorLightMask(char* floor);
 
 /* Inferred: allocate Gold's initial floor masks and clear/init its raw chunks. */
 /* ADDRESS: GOLD 0x00441f50 */
-void __cdecl d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
+void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 {
     unsigned int n;
     char* chunk;

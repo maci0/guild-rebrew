@@ -23,11 +23,11 @@ extern int g_623844;
 extern int g_623850;
 extern int g_623854;
 
-void __cdecl d2_SetFormVisibility(int h, int v);
-void __cdecl d2_SetTooltipPanelVisible(int v);
-void __cdecl d2_ApplyElementEnabled(int h, int v);
+void d2_SetFormVisibility(int h, int v);
+void d2_SetTooltipPanelVisible(int v);
+void d2_ApplyElementEnabled(int h, int v);
 
-void __cdecl d2_SetHudVisibility(int show)
+void d2_SetHudVisibility(int show)
 {
 	int i;
 

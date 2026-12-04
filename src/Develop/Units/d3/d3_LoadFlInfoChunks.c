@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char g_67b800[];
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-int __cdecl vfs_ReadStreamToken(void* h);
-int __cdecl fcn_004011f0(void* a, void* b);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_ReadStreamToken(void* h);
+int fcn_004011f0(void* a, void* b);
 
 /* ADDRESS: GOLDTL 0x0044e190 */
 /* ADDRESS: GOLDDE 0x00443e80 */
-void __cdecl d3_LoadFlInfoChunks(void* magic, int info)
+void d3_LoadFlInfoChunks(void* magic, int info)
 {
 	void* h;
 	int v;

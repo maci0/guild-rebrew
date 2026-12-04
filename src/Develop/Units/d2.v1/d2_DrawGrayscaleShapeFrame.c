@@ -33,10 +33,10 @@ extern char s_67da68[];
 extern int shp_SuppressDraw;
 extern int d2_RenderSurfaceWidth;
 
-void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Tex* t, char* sh);
+void d2_DrawGrayscaleRleSprite(int x, int y, Tex* t, char* sh);
 
 /* ADDRESS: GOLDTL 0x00479b70 */
-int __cdecl d2_DrawGrayscaleShapeFrame(int x, int y, Tex* tex, Bank* bank, int idx)
+int d2_DrawGrayscaleShapeFrame(int x, int y, Tex* tex, Bank* bank, int idx)
 {
 	char msg[0x80];
 	char* shape;

@@ -30,14 +30,14 @@ extern int d2_ResourceOffset;
 extern int tp_d2_SelectedControl;
 extern float flt_0_0;
 
-int __cdecl d2_MeasureTextWidth(char* s, int font);
-void __cdecl d2_DrawDefaultFontText(int x, int y, int surf, char* text, int flags);
-void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
-void __cdecl d2_SelectFont(int font);
-void __cdecl d2_SetClipRect(int a, int b, int c, int d);
-fcn_00466550_Glyph* __cdecl d2_GetBankEntry(char* font, int c);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
+int d2_MeasureTextWidth(char* s, int font);
+void d2_DrawDefaultFontText(int x, int y, int surf, char* text, int flags);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_SelectFont(int font);
+void d2_SetClipRect(int a, int b, int c, int d);
+fcn_00466550_Glyph* d2_GetBankEntry(char* font, int c);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 #if defined(REBREW_GOLD)
 typedef struct
 {
@@ -75,17 +75,17 @@ extern short g_00fb9070;
 extern short g_00fb9072;
 extern int g_77250c;
 
-int __cdecl d2_CalcTextWidth(char* s, int font);
-void __cdecl d2_SetCurrentFont(int font);
-D2_FIELD_GLYPH_GOLD* __cdecl d2_GetResourceBankEntry(char* font, int c);
-void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
-void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+int d2_CalcTextWidth(char* s, int font);
+void d2_SetCurrentFont(int font);
+D2_FIELD_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
+void d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
+void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDE 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
-void __cdecl d2_DrawField(int idx, int surf)
+void d2_DrawField(int idx, int surf)
 {
 #if defined(REBREW_GOLD)
 	UI_FIELD* f;
@@ -183,7 +183,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 			e->img_w = *(unsigned short*) (font + 6);
 			e->img_h = *(unsigned short*) (font + 8);
 			if (e->dimmed != 0 && e->progress == flt_0_0) {
-				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
+				((void (*)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
 			} else {
 				d2_DrawShapeFrame(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
 			}
@@ -193,7 +193,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 					y = *(int*) 0x5fed60;
 				}
 				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, y);
-				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
+				((void (*)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
 				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, *(int*) 0x5fed60);
 				if (*(int*) 0x5fe710 != e->id) {
 					width = (((((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].progress > *(double*) 0x5eb8a8)

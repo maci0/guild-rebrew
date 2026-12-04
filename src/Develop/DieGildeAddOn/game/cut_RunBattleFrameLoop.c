@@ -2,12 +2,12 @@
 extern int cut_CombatCancelledEntity;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_UpdateCameraAtScreenEdges(void);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int __cdecl cut_UpdateActiveBombs(void);
-int __cdecl d3_UpdateMineExplosions(void);
-void __cdecl cut_UpdateCombatEffects(void);
+int main_RunFrameLoop(void*, int);
+void d3_UpdateCameraAtScreenEdges(void);
+ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
+int cut_UpdateActiveBombs(void);
+int d3_UpdateMineExplosions(void);
+void cut_UpdateCombatEffects(void);
 
 struct BATTLE_UNIT_SLOT {
 	int id;
@@ -18,7 +18,7 @@ struct BATTLE_UNIT_SLOT {
 
 
 /* ADDRESS: GOLDTL 0x004d4640 */
-void __cdecl cut_RunBattleFrameLoop(char* context)
+void cut_RunBattleFrameLoop(char* context)
 {
 	struct BATTLE_UNIT_SLOT* s;
 	ENTITY_SLOT* r;

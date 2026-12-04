@@ -2,14 +2,14 @@
 
 #include "Develop/Units/d3/d3_animation.h"
 
-char* __cdecl StripPathAndExt(char* path);
-char* __cdecl d3_FindAnimByName(const char* name);
-char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
-void __cdecl d3_RemoveObjectAnimation(char* a, char* b);
+char* StripPathAndExt(char* path);
+char* d3_FindAnimByName(const char* name);
+char* d3_LoadAnimStream(char* path, char* name, char loop);
+void d3_RemoveObjectAnimation(char* a, char* b);
 
 /* ADDRESS: GOLDTL 0x0040eed0 */
 /* ADDRESS: GOLDDE 0x0040dcd0 */
-int __cdecl PreloadAnim(char*** arg1, char** arg2)
+int PreloadAnim(char*** arg1, char** arg2)
 {
 	D3_ANIMATION_OPTIONS opt;
 	char buf1[0x100];

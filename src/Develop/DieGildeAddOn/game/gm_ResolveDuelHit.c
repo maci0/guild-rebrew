@@ -4,19 +4,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
-int __cdecl d3sm_GetObjectSuperMap(char*);
-float __cdecl gm_CalcEntityFlatDistance(char*, unsigned int);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-unsigned int __cdecl cut_RandMod(unsigned int);
-void __cdecl d3_ScheduleActionTimer(char*, int, int);
-int __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void* __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-int __cdecl cut_HandleUnitDefeat(char*);
-int* __cdecl d3_SpawnBlutEffect(int, int, int, int, int, int);
+WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
+int d3sm_GetObjectSuperMap(char*);
+float gm_CalcEntityFlatDistance(char*, unsigned int);
+unsigned short* gm_FindEntityActiveItem(char*);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+unsigned int cut_RandMod(unsigned int);
+void d3_ScheduleActionTimer(char*, int, int);
+int d3snd_QueueSound(int, int, char*, int, int);
+void* sb_PlayVoice(char*, char*, int, int, int, int, int);
+int cut_HandleUnitDefeat(char*);
+int* d3_SpawnBlutEffect(int, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 extern int cut_AttackerPainSampleBank;
 extern int cut_DefenderPainSampleBank;
@@ -27,9 +27,9 @@ extern char str_Treffer[8];
 extern char str_kampf_ausweichen_seite[23];
 extern char str_kampf_stich_abwehr[19];
 extern char str_schuss_s[9];
-char* __cdecl ch_NewAnimationAction(int, char*, int, float);
-int __cdecl io_FormatTextBuffer(void*, ...);
-void __cdecl d2_ShowStatusBanner(char*);
+char* ch_NewAnimationAction(int, char*, int, float);
+int io_FormatTextBuffer(void*, ...);
+void d2_ShowStatusBanner(char*);
 
 /* Message-dialog handler: look up the topic text and the current page, pick
    the reply text by message kind, then lay out the portrait, the speaker and
@@ -45,7 +45,7 @@ void __cdecl d2_ShowStatusBanner(char*);
 #endif
 /* ADDRESS: GOLDTL 0x004d4950 */
 /* ADDRESS: GOLDDE 0x004c18a0 */
-void __cdecl gm_ResolveDuelHit(int ctx)
+void gm_ResolveDuelHit(int ctx)
 {
     char* v3;
     unsigned short* v4;

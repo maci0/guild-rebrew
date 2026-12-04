@@ -1,10 +1,10 @@
 
 
 extern int* msx_StreamHandles[16];
-int __cdecl msx_FindWaveDriverIndex(char*);
+int msx_FindWaveDriverIndex(char*);
 
 /* ADDRESS: GOLD 0x0042c240 */
-int __cdecl fcn_0042c240(char* a1)
+int fcn_0042c240(char* a1)
 {
 	int i;
 	int j;

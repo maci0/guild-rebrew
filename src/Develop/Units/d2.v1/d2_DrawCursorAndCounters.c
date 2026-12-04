@@ -42,18 +42,18 @@ extern int g_67d3ac;
 extern int d2_ResourceOffset;
 extern char* g_14a567c;
 
-void __cdecl d2_SetClipRect(int, int, int, int);
-void __cdecl d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
-void __cdecl d2_DrawAnimationSlot(int, Ctx*);
-void __cdecl d2_SelectFont(int);
-int __cdecl d2_GetResourceData(int);
-int __cdecl d2_DrawScaledSpriteQuad(int, int, Ctx*, int, int, float, int);
-void __cdecl d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
+void d2_SetClipRect(int, int, int, int);
+void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
+void d2_DrawAnimationSlot(int, Ctx*);
+void d2_SelectFont(int);
+int d2_GetResourceData(int);
+int d2_DrawScaledSpriteQuad(int, int, Ctx*, int, int, float, int);
+void d2_DrawWordWrappedText(int, int, int, int, Ctx*, char*, int);
 
 
 /* ADDRESS: GOLDTL 0x00473800 */
 /* ADDRESS: GOLDDE 0x00466500 */
-void __cdecl d2_DrawCursorAndCounters(Ctx* c, int x, int y)
+void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 {
 	Item* p;
 	int old;

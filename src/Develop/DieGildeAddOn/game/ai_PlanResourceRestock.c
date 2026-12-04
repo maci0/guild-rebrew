@@ -10,17 +10,17 @@ typedef struct Ware {
 extern unsigned char gm_ActiveTownIndex;
 extern char* gm_MarketEntity;
 
-int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
-int __cdecl gm_GetMsgField(char* pkt, Ware* q);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
-float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-char* __cdecl gm_FindCityItemHolder(int id);
-Ware* __cdecl gm_QueryEntities(int, int, int, int);
+int gm_GetStorageSlotCapacity(char* pkt, int item_id);
+int gm_GetMsgField(char* pkt, Ware* q);
+float gm_GetSeasonPrice(int id, unsigned char k);
+float eval_ObjektPreis2Credits(int id, int pct);
+char* gm_FindCityItemHolder(int id);
+Ware* gm_QueryEntities(int, int, int, int);
 
 /* ADDRESS: GOLD 0x0047ec10 */
 /* ADDRESS: GOLDTL 0x0047e0e0 */
 /* ADDRESS: GOLDDE 0x0046d090 */
-void __cdecl ai_PlanResourceRestock(int building, char* pkt)
+void ai_PlanResourceRestock(int building, char* pkt)
 {
 	float ratio;
 	char* town;

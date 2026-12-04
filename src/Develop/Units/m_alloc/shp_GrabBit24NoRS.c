@@ -13,17 +13,17 @@ extern RGB_COLOR g_100f1a0;
 #define SHP_PITCH(p) (p)
 #endif
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void*);
-int __cdecl d2_CompareRgb(char*, char*);
-void __cdecl d2_WritePixelRgb(char*, char, char, char);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void*);
+int d2_CompareRgb(char*, char*);
+void d2_WritePixelRgb(char*, char, char, char);
 
 /* Crop one 24-bit bitmap block: scan the cells against the hole colour for the
    used bounds, repaint both row markers, copy the bounding rows into the block
    header and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047a450 */
 /* ADDRESS: GOLDTL 0x00477ae0 */
-unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
+unsigned int* shp_GrabBit24NoRS(int x, int y, int width,
                                    int height, char* pixels, char a5, int stride)
 {
 	unsigned int* v6;

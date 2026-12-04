@@ -1,14 +1,14 @@
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
-int __cdecl gm_SumStraftatSeverity(int a);
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-char* __cdecl amt_FindOfficeHolderByType(int a);
-int __cdecl gm_MapEntityStatRange(int a);
-float __cdecl gm_GetEntitySkill(char* entity, int index);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned char gm_GetCitySkillAverage(int a);
+int gm_SumStraftatSeverity(int a);
+int gm_GetLawEntry(int idx, void* dst);
+char* amt_FindOfficeHolderByType(int a);
+int gm_MapEntityStatRange(int a);
+float gm_GetEntitySkill(char* entity, int index);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x00490580 */
 /* ADDRESS: GOLDDE 0x0047f430 */
-int __cdecl ai_EvaluateLaw0x01(char* e, int unused, int* choice)
+int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 {
 	float y;
 	int n;

@@ -14,7 +14,7 @@
    transformed positions. Returns 0 once the slot budget is filled. */
 /* ADDRESS: GOLDTL 0x00453d80 */
 /* ADDRESS: GOLDDE 0x00449630 */
-unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
+unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 {
 	D3_PARTICLE_EMITTER* emitter;
 	char* particle;

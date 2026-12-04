@@ -11,24 +11,24 @@ typedef struct {
 
 extern char gm_TownTable[];
 
-char *__cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(char *, int);
-char *__cdecl he_StartHandlungSearch(int, int, int);
-char *__cdecl he_fn_Handlung(void);
-char *__cdecl gm_FindRecordById(int);
+char *gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(char *, int);
+char *he_StartHandlungSearch(int, int, int);
+char *he_fn_Handlung(void);
+char *gm_FindRecordById(int);
 
-int __cdecl gm_CheckEntityType(char *);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl _ftol(void);
+int gm_CheckEntityType(char *);
+unsigned short gm_RandomMod(int);
+int _ftol(void);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, char *);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char *, int, int, int);
+void cm_AppendPacketFieldDelta(int, int, int, char *);
+void cm_RequestChangeAttribute(void);
+void io_FormatTextBuffer(char *, int, ...);
+void he_PostEntityMessage(int, int, char *, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a6e70 */
 /* ADDRESS: GOLD 0x004b8a10 */
-int __cdecl gm_SabotageHandlungItem(int *msg)
+int gm_SabotageHandlungItem(int *msg)
 {
 	char val;
 	char *b;

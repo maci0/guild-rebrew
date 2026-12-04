@@ -24,26 +24,26 @@ extern struct house gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-int __cdecl gm_CalcElapsedWorkMinutes(pos14_7f4c00*, pos14_7f4c00*, char*);
+char* gm_LookupEntityRecordById(int id);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+int gm_GetBuildingTechEffect(char*, int, int);
+int gm_CalcElapsedWorkMinutes(pos14_7f4c00*, pos14_7f4c00*, char*);
 
-void __cdecl cm_AppendPacketFieldValue(int, int, short, unsigned char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl gm_FindBuildingOwner(char*);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl he_FreeAction(char*);
+void cm_AppendPacketFieldValue(int, int, short, unsigned char*);
+void cm_RequestChangeAttribute(void);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+char* gm_FindBuildingOwner(char*);
+char* gm_QueryEntities(int, int, int, int);
+char* gm_SetupEntityQuery(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
+void he_AssignActionSlot(char*, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00560230 */
 /* ADDRESS: GOLD 0x00571f30 */
-void __cdecl he_RunUpgraden(char* e)
+void he_RunUpgraden(char* e)
 {
 	char* who;
 	char* q;

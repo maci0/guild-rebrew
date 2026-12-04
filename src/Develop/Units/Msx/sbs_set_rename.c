@@ -2,10 +2,10 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl sbs_FindSet(char*);
+char* sbs_FindSet(char*);
 
 /* ADDRESS: GOLDTL 0x00423de0 */
-int __cdecl sbs_RenameCurrentSet(char* s)
+int sbs_RenameCurrentSet(char* s)
 {
 	int r = 0;
 
@@ -19,7 +19,7 @@ int __cdecl sbs_RenameCurrentSet(char* s)
 }
 
 /* ADDRESS: GOLDTL 0x00423f20 */
-int __cdecl sbs_RenameNamedSet(char* a1, char* s)
+int sbs_RenameNamedSet(char* a1, char* s)
 {
 	int r = 0;
 	char* p;

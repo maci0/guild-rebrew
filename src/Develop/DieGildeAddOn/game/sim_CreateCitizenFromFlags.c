@@ -2,14 +2,14 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 extern unsigned char g_slot_table[2];
-unsigned short __cdecl sim_FindAndMatchParents(unsigned int);
-short __cdecl gm_CreateCharacterEntity(int, int, int, int, char*, int, int, int);
-unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char*);
-int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
+unsigned short sim_FindAndMatchParents(unsigned int);
+short gm_CreateCharacterEntity(int, int, int, int, char*, int, int, int);
+unsigned short* sim_StartEntityQueryByType(unsigned char*);
+int init_SpawnBuildingCharacter(int, int, int, int, int);
 
 /* Inferred name; native Gold citizen creation controlled by flags. */
 /* ADDRESS: GOLD 0x004fddb0 */
-char* __cdecl sim_CreateCitizenFromFlags(unsigned char flags, int a2, int a3, int a4, int a5,
+char* sim_CreateCitizenFromFlags(unsigned char flags, int a2, int a3, int a4, int a5,
 	char* queryEntity)
 {
 	int i;

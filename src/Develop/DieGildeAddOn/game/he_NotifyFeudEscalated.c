@@ -3,12 +3,12 @@ extern char io_MessageFormatBuf[];
 
 
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+unsigned short gm_RandomMod(int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00597020 */
-void __cdecl he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
+void he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 {
 	char buf[0x200];
 	char t;

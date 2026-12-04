@@ -8,7 +8,7 @@
  * Arguments: pixel at [esp+0x18], channel output pointers at +0x1c/+0x20/+0x24. */
 /* ADDRESS: GOLDTL 0x0041bb70 */
 /* ADDRESS: GOLDDE 0x00419810 */
-void __cdecl gfx_UnpackPixelRgb(int pixel, char *out1, char *out2, char *out3)
+void gfx_UnpackPixelRgb(int pixel, char *out1, char *out2, char *out3)
 {
 	__asm {
 		_emit 0xa1		; mov eax, dword ptr [0x14ce86c / GOLDDE 0x147376c]

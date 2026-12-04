@@ -4,11 +4,11 @@
 
 extern unsigned char d3_OctreePalette[3][0x100];
 
-int __cdecl d3_FindNearestPaletteColor(int r, int g, int b);
+int d3_FindNearestPaletteColor(int r, int g, int b);
 
 /* Inferred Gold name; full native twin is GoldTL 41c470. */
 /* ADDRESS: GOLD 0x00420e70 */
-unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* output, int width, int height, int dither)
+unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int width, int height, int dither)
 {
 	unsigned int i;
 	unsigned int count;

@@ -30,10 +30,10 @@ struct frame_427280 {
 extern char* evt_CurrentScript;
 extern char g_14cb3c0[];
 
-void __cdecl evt_ReadToken(int lex, struct tok_427280* t);
-int __cdecl evt_EvaluateExpression(int a);
-int __cdecl evt_SeekSemicolon(void);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_ReadToken(int lex, struct tok_427280* t);
+int evt_EvaluateExpression(int a);
+int evt_SeekSemicolon(void);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 #define FRAME_427280 (*(struct frame_427280**) (evt_CurrentScript + 0xc28))
 #define LEX_427280 (*(int*) (evt_CurrentScript + 0x118))
@@ -41,13 +41,13 @@ void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 #if defined(REBREW_GOLD)
 /* Native Gold token text and expression entry. */
 #define g_14cb3c0 ((char *)0x1460280)
-#define evt_EvaluateExpression ((int (__cdecl *)(int))0x429f30)
+#define evt_EvaluateExpression ((int (*)(int))0x429f30)
 #endif
 
 /* Parses an if head: evaluates the condition and pushes a block level. */
 /* ADDRESS: GOLDTL 0x00427280 */
 /* ADDRESS: GOLDDE 0x00421ce0 */
-int __cdecl evt_ParseIfHead(void)
+int evt_ParseIfHead(void)
 {
 	struct tok_427280 t;
 	int pos;

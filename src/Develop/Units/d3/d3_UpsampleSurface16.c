@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0041f2b0 */
-void __cdecl d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
+void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bits;
 	unsigned int rs;
@@ -101,7 +101,7 @@ void __cdecl d3_UpsampleSurface16(unsigned int* destination, unsigned int* sourc
 
 /* Inferred: interpolation of 24-bit surface pixels. */
 /* ADDRESS: GOLD 0x0041f800 */
-void __cdecl d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
+void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
 	unsigned int column;
@@ -182,7 +182,7 @@ void __cdecl d3_UpsampleSurface24(unsigned int* destination, unsigned int* sourc
 
 /* Inferred: interpolation of masked 32-bit surface pixels. */
 /* ADDRESS: GOLD 0x0041fc00 */
-void __cdecl d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
+void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bits;
 	unsigned int rs;

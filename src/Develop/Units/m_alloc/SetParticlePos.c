@@ -3,11 +3,11 @@
 
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl d3_SetEffectPosition(char* e, float* v);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void d3_SetEffectPosition(char* e, float* v);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040f600 */
-int __cdecl SetParticlePos(char** a, int* x, int* y, int* z)
+int SetParticlePos(char** a, int* x, int* y, int* z)
 {
 	float v[4];
 	char* e;

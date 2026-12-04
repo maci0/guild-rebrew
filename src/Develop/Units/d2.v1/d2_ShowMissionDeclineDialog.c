@@ -6,14 +6,14 @@ extern int g_14673a0;
 extern int g_f8a668;
 extern int g_6f22a0;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl io_AppendText(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_FreeWindowSlot(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterTopLevelWindows(int);
+void d2_SetForm(int, int);
+void io_AppendText(int);
+int main_RunFrameLoop(void*, int);
+void d2_FreeWindowSlot(int);
 
-void __cdecl d2_ShowMissionDeclineDialog(int flags)
+void d2_ShowMissionDeclineDialog(int flags)
 {
 	int h;
 

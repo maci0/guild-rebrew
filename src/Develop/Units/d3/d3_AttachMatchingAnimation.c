@@ -2,12 +2,12 @@
 #include <stdlib.h>
 #include "Develop/Units/d3/d3_animation.h"
 
-char* __cdecl StripPathAndExt(char* path);
+char* StripPathAndExt(char* path);
 
 /* ADDRESS: GOLD 0x0040e2b0 */
 /* ADDRESS: GOLDTL 0x0040f1c0 */
 /* ADDRESS: GOLDDE 0x0040dfc0 */
-char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1)
+char d3_AttachMatchingAnimation(char* a0, char* a1)
 {
 	D3_ANIMATION_OPTIONS options;
 	char path[256];

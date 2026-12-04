@@ -6,7 +6,7 @@
 
 /* ADDRESS: GOLDTL 0x0044c310 */
 /* ADDRESS: GOLDDE 0x004427b0 */
-char* __cdecl d3_AcquireModel(int baseName, int altName)
+char* d3_AcquireModel(int baseName, int altName)
 {
 	int i;
 	char* r;

@@ -14,22 +14,22 @@ extern char s_6a2e68[];
 extern char s_6a2e70[];
 extern char s_6a2e78[];
 
-extern void __cdecl he_AddActionActor(int, char*);
-extern void __cdecl he_RemoveActionActor(int, char*);
-extern void __cdecl gm_CountBuildingWorkers(char*);
-extern int __cdecl he_CountActionActors(char*);
-extern void __cdecl he_FreeAction(char*);
-extern int __cdecl cm_SendSetHE(char, char*);
-extern void __cdecl cm_BeginPacketFieldDelta(char*, int);
-extern int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-extern void __cdecl cm_SendSetAttribute(void);
-extern char* __cdecl ch_CreateAction(char*, int, ...);
-extern int __cdecl gm_GetSeason(int*);
-extern int __cdecl init_EnsureObjektSceneContext(char*);
-extern int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
-extern void* __cdecl evt_FindScriptById(int);
-extern void __cdecl evt_RequestScriptExit(char*);
-extern int __cdecl main_RunFrameLoop(void);
+extern void he_AddActionActor(int, char*);
+extern void he_RemoveActionActor(int, char*);
+extern void gm_CountBuildingWorkers(char*);
+extern int he_CountActionActors(char*);
+extern void he_FreeAction(char*);
+extern int cm_SendSetHE(char, char*);
+extern void cm_BeginPacketFieldDelta(char*, int);
+extern int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+extern void cm_SendSetAttribute(void);
+extern char* ch_CreateAction(char*, int, ...);
+extern int gm_GetSeason(int*);
+extern int init_EnsureObjektSceneContext(char*);
+extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
+extern void* evt_FindScriptById(int);
+extern void evt_RequestScriptExit(char*);
+extern int main_RunFrameLoop(void);
 
 /* SIZE 0x188 */
 typedef struct {
@@ -59,7 +59,7 @@ typedef struct {
  * replaced by a4. */
 /* ADDRESS: GOLDTL 0x00529160 */
 /* ADDRESS: GOLDDE 0x00512370 */
-void __cdecl he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown)
+void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown)
 {
 	unsigned char* old;
 	ENTITY_RECORD_VIEW* slot;

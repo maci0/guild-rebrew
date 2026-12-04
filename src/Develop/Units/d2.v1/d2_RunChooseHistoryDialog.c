@@ -1,37 +1,37 @@
-extern int __cdecl d2_LoadForm(int a, int b, const char *name);
-extern void __cdecl d2_CenterDialogWindows(int obj);
-extern void __cdecl d2_SetForm(int obj, int a);
-extern int __cdecl main_GetLanguage(void);
-int __cdecl io_AppendText(char*, ...);
-extern int __cdecl d2_GetWindowListItem(int obj, int a, int b);
-extern int __cdecl d2_CreateRadioGroup(int a, int b, int c, int d);
-extern void __cdecl d2_SelectRadioGroup(int obj, int a);
-extern int __cdecl main_RunFrameLoop(int proc, int a);
-extern void __cdecl d2_ClearRadioGroup(int obj);
-extern void __cdecl d2_DestroyForm(int obj);
-extern void __cdecl d2_UpdateRadioGroup(int obj);
-extern void __cdecl hst_SetHistoryScrollModeFlag(int a);
-extern void __cdecl d2_SetFormVisibility(int obj, int a);
-extern int __cdecl d2_RunChooseMissionDialog(void);
-extern int __cdecl cut_PlayEventScript(const char *name);
-extern void __cdecl cut_WaitForScript(int a);
-extern int __cdecl gm_FindHeadIconIndex(const char *name);
-extern int __cdecl d2_RunChoosePlayerDialog(int a, int b);
-extern int __cdecl d2_RunChooseCharacterIntroDialog();
-extern int __cdecl d2_ShowChooseProfessionDialog(int a);
+extern int d2_LoadForm(int a, int b, const char *name);
+extern void d2_CenterDialogWindows(int obj);
+extern void d2_SetForm(int obj, int a);
+extern int main_GetLanguage(void);
+int io_AppendText(char*, ...);
+extern int d2_GetWindowListItem(int obj, int a, int b);
+extern int d2_CreateRadioGroup(int a, int b, int c, int d);
+extern void d2_SelectRadioGroup(int obj, int a);
+extern int main_RunFrameLoop(int proc, int a);
+extern void d2_ClearRadioGroup(int obj);
+extern void d2_DestroyForm(int obj);
+extern void d2_UpdateRadioGroup(int obj);
+extern void hst_SetHistoryScrollModeFlag(int a);
+extern void d2_SetFormVisibility(int obj, int a);
+extern int d2_RunChooseMissionDialog(void);
+extern int cut_PlayEventScript(const char *name);
+extern void cut_WaitForScript(int a);
+extern int gm_FindHeadIconIndex(const char *name);
+extern int d2_RunChoosePlayerDialog(int a, int b);
+extern int d2_RunChooseCharacterIntroDialog();
+extern int d2_ShowChooseProfessionDialog(int a);
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/character_stat_record.h"
-CharacterStatRecord __cdecl gm_GetStatRecord(int);
+CharacterStatRecord gm_GetStatRecord(int);
 #else
-extern unsigned int *__cdecl gm_GetStatRecord(char *buf, unsigned char a);
+extern unsigned int *gm_GetStatRecord(char *buf, unsigned char a);
 #endif
 #if defined(REBREW_GOLD)
-char __cdecl d3_SelectSceneContext(int, char);
+char d3_SelectSceneContext(int, char);
 #else
-extern void __cdecl d3_SelectSceneContext(int a, int b);
+extern void d3_SelectSceneContext(int a, int b);
 #endif
-extern int __cdecl d2_OpenMessageBox(int a, int b);
-extern int __cdecl d2_RunParentProfessionSelection(int a);
+extern int d2_OpenMessageBox(int a, int b);
+extern int d2_RunParentProfessionSelection(int a);
 extern char io_LastKeyScancode;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -41,18 +41,18 @@ extern int g_7e2468;
 extern int main_LoopFlags;
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl hst_SetHistoryScrollMode(unsigned char);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
+void hst_SetHistoryScrollMode(unsigned char);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
-#define main_GetLanguage ((int (__cdecl*)(void))0x5190d0)
+#define d2_CreateRadioGroup ((int (*)(int, ...))0x46c480)
+#define main_GetLanguage ((int (*)(void))0x5190d0)
 #define hst_SetHistoryScrollModeFlag hst_SetHistoryScrollMode
-#define d2_RunChooseMissionDialog ((int (__cdecl*)(void))0x4b4040)
-#define cut_PlayEventScript ((int (__cdecl*)(const char*))0x4e2bf0)
-#define d2_RunChooseCharacterIntroDialog ((int (__cdecl*)(int))0x536fe0)
-#define d2_RunParentProfessionSelection ((int (__cdecl*)(int))0x535a60)
+#define d2_RunChooseMissionDialog ((int (*)(void))0x4b4040)
+#define cut_PlayEventScript ((int (*)(const char*))0x4e2bf0)
+#define d2_RunChooseCharacterIntroDialog ((int (*)(int))0x536fe0)
+#define d2_RunParentProfessionSelection ((int (*)(int))0x535a60)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define d2_CurrentElementId (*(int*)0x5fe710)
@@ -98,7 +98,7 @@ void __cdecl hst_SetHistoryScrollMode(unsigned char);
 #endif
 /* ADDRESS: GOLDTL 0x0053dc20 */
 /* ADDRESS: GOLDDE 0x00524ec0 */
-int __cdecl d2_RunChooseHistoryDialog(void)
+int d2_RunChooseHistoryDialog(void)
 {
 #if defined(REBREW_GOLD)
 	CharacterStatRecord statRecord;

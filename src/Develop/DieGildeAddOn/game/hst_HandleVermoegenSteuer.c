@@ -5,15 +5,15 @@
 extern char gm_EntityIdField[];
 
 
-void* __cdecl gm_GetGuildHall(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl atoi(char*);
-int __cdecl gm_IsSlotActivePerson(int);
+void* gm_GetGuildHall(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int atoi(char*);
+int gm_IsSlotActivePerson(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0049e700 */
-int __cdecl hst_HandleVermoegenSteuer(int sel, int id, char* arg)
+int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 {
 	void* city;
 	OBJECT_INSTANCE* obj;

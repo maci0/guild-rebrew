@@ -34,24 +34,24 @@ extern double g_662908;
 extern double g_664f08;
 extern float g_662a6c;
 
-int __cdecl gm_RandomMod(unsigned short);
-double __cdecl gm_RandomFloat01(void);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-int __cdecl gm_ApplyRandomDisease(char*, int*, float*);
-float __cdecl gm_GetEntityHealth(char*);
-int __cdecl gm_HasActiveSpecialObject(char*, int);
-int __cdecl he_IsEntityEligibleForIllness(unsigned short*);
-void __cdecl he_ResolveAccidentOutcome(char*, char*, char*, char*, int, float);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_FreeAction(char*);
+int gm_RandomMod(unsigned short);
+double gm_RandomFloat01(void);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int gm_GetBuildingTechEffect(char*, int, int);
+int gm_ApplyRandomDisease(char*, int*, float*);
+float gm_GetEntityHealth(char*);
+int gm_HasActiveSpecialObject(char*, int);
+int he_IsEntityEligibleForIllness(unsigned short*);
+void he_ResolveAccidentOutcome(char*, char*, char*, char*, int, float);
+void io_FormatTextBuffer(char*, char*, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_FreeAction(char*);
 
 /* One step of the disease simulation: walks twelve towns in a pseudo-random
  * order and rolls an illness for each one. */
 /* ADDRESS: GOLDTL 0x00556ed0 */
 /* ADDRESS: GOLDDE 0x0053d230 */
-void __cdecl RunSimKrankheiten(char* s)
+void RunSimKrankheiten(char* s)
 {
 	float x;
 	float y;

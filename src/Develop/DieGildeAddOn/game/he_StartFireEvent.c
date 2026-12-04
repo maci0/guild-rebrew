@@ -5,16 +5,16 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AddObjekt(void);
-int __cdecl gm_CheckEntityType(char*);
-int __cdecl gm_IsWarehouse(char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+char* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AddObjekt(void);
+int gm_CheckEntityType(char*);
+int gm_IsWarehouse(char*);
+unsigned short gm_RandomMod(unsigned short);
+void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x005528f0 */
-void __cdecl he_StartFireEvent(char* u)
+void he_StartFireEvent(char* u)
 {
 	unsigned short n;
 	unsigned short m;

@@ -14,15 +14,15 @@ typedef struct Slot {
 	int rest[30];
 } Slot;
 
-typedef void (__cdecl* D3_MODEL_RELEASE_FN)(char*);
+typedef void (* D3_MODEL_RELEASE_FN)(char*);
 
-void __cdecl d3_ChangeObjectTransparency(int, char*, Col);
-void __cdecl d3_ReleaseTexture(int);
-void __cdecl m_FreeTracked(void*);
+void d3_ChangeObjectTransparency(int, char*, Col);
+void d3_ReleaseTexture(int);
+void m_FreeTracked(void*);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00432ba0 */
-void __cdecl fcn_00439c90(char* o)
+void fcn_00439c90(char* o)
 {
 	Col col;
 	int i;

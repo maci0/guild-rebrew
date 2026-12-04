@@ -2,19 +2,19 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_AddObjekt(void);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_AddObjekt(void);
+unsigned char* gm_FindNextFilteredEntity(void);
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+unsigned short gm_RandomMod(unsigned short);
+char* gm_QueryEntities(int, int, int, ...);
+char* gm_NextEntityQueryMatch(void);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 
 /* ADDRESS: GOLDTL 0x004bac00 */
 /* ADDRESS: GOLDDE 0x004a8ca0 */
-int __cdecl gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, float factor)
+int gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, float factor)
 {
 	char* arr[12];
 	unsigned char* it;

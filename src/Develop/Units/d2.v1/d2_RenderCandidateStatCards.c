@@ -20,21 +20,21 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern float flt_100_0; extern int g_6652f8[];
 
-int __cdecl d2_SetForm(int win, int layer);
+int d2_SetForm(int win, int layer);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short x, short y, int id, int win);
+int d2_AddElementToWindow(short x, short y, int id, int win);
 #else
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_AddElementToWindow(int x, int y, int id, int win);
 #endif
-int __cdecl d2_EqualizeWindowButtonWidths(int x, int y, char* text, int win);
-void __cdecl d2_SetElementFont(int element, int value);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
-void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5,
+int d2_EqualizeWindowButtonWidths(int x, int y, char* text, int win);
+void d2_SetElementFont(int element, int value);
+int io_AppendText(char*, ...);
+void io_FormatTextBuffer(char* buf, char* fmt, ...);
+void d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5,
                            int* id2, int* id1, int* id3);
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
-void __cdecl d2_FormatWorkerFullName(void* a1, void* a2);
-void __cdecl d2_FormatCandidateRolePair(char* o, char* buf);
+void d2_DrawSegmentedBar(int x0, int y, int len, int t);
+void d2_FormatWorkerFullName(void* a1, void* a2);
+void d2_FormatCandidateRolePair(char* o, char* buf);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x571c90: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8
@@ -64,7 +64,7 @@ void __cdecl d2_FormatCandidateRolePair(char* o, char* buf);
 
 /* ADDRESS: GOLDTL 0x0058bfd0 */
 /* ADDRESS: GOLDDE 0x00571c90 */
-void __cdecl d2_RenderCandidateStatCards(int* ctx)
+void d2_RenderCandidateStatCards(int* ctx)
 {
 	int i;
 	int saved;

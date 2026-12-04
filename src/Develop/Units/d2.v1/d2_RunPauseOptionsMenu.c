@@ -18,41 +18,41 @@ extern int g_14ac49c;
 extern int g_14ac4a0;
 extern int g_14ce8d8;
 
-void __cdecl main_RunGameLoop(int);
+void main_RunGameLoop(int);
 
-void __cdecl ls_CaptureSavePreview(void);
-void __cdecl d2_EnterMenuScreen(void);
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_ResetUiInputAndBounds(void);
-int __cdecl d2_AddMenuOptionButton(int, int, int);
-int __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_PauseTutorialUpdates(void);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl msx_SetAmbientVolume(void *);
-void __cdecl snd_StopMarketAmbient(void);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_ShowLoadGameMenu(void);
-int __cdecl d2_RunSaveGameDialog(void *);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl cm_SendQuitGameCommand(void);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl main_ExitToFrameHandler(int);
-void __cdecl d2_ShowGameOptions(void);
-void __cdecl d2_ShowGraphicsOptions(void);
-void __cdecl d2_ShowSoundOptions(void);
-void __cdecl d2_RestoreHudAfterPause(void);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl snd_PlayMarketAmbient(void);
-void __cdecl d2_ResumeTutorialUpdates(void);
+void ls_CaptureSavePreview(void);
+void d2_EnterMenuScreen(void);
+int d2_LoadForm(int, int, char *);
+void d2_UpdateViewportCenter(int);
+void d2_PositionFormWindows(int, int);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_ResetUiInputAndBounds(void);
+int d2_AddMenuOptionButton(int, int, int);
+int d2_SetElementEnabled(int, int);
+void d2_PauseTutorialUpdates(void);
+int d2_CreateRadioGroup(int, ...);
+void msx_SetAmbientVolume(void *);
+void snd_StopMarketAmbient(void);
+int main_RunFrameLoop(void *, int);
+void d2_UpdateRadioGroup(int);
+void d2_SetFormVisibility(int, int);
+int d2_ShowLoadGameMenu(void);
+int d2_RunSaveGameDialog(void *);
+void io_FormatTextBuffer(char *, int, ...);
+int cm_SendQuitGameCommand(void);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void main_ExitToFrameHandler(int);
+void d2_ShowGameOptions(void);
+void d2_ShowGraphicsOptions(void);
+void d2_ShowSoundOptions(void);
+void d2_RestoreHudAfterPause(void);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
+void snd_PlayMarketAmbient(void);
+void d2_ResumeTutorialUpdates(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0
@@ -71,7 +71,7 @@ void __cdecl d2_ResumeTutorialUpdates(void);
 #endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDE 0x005c5800 */
-void __cdecl d2_RunPauseOptionsMenu(void)
+void d2_RunPauseOptionsMenu(void)
 {
     char message[0x200], preview[0x9600];
     int dialog, a, b, c, d, e, f, g, group, current, handle;

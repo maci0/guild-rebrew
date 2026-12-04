@@ -1,12 +1,12 @@
 #include <string.h>
 
-int __cdecl d3_CollectUnusedSceneObjects(int, int*);
-void __cdecl rd_AllBauplatzToSupermap(char**, char*);
+int d3_CollectUnusedSceneObjects(int, int*);
+void rd_AllBauplatzToSupermap(char**, char*);
 
 
 /* ADDRESS: GOLDTL 0x004bdd40 */
 /* ADDRESS: GOLDDE 0x004ab8c0 */
-void __cdecl rd_AddUnusedBauplatzToSupermap(int ctx)
+void rd_AddUnusedBauplatzToSupermap(int ctx)
 {
 	int list[256];
 	int n;

@@ -11,29 +11,29 @@ extern int d2_CurrentWindowId;
 extern int d2_DialogCloseRequested;
 extern char* d2_CurrentWindow;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_GetOppositeStatIndex(int);
-float __cdecl gm_CalcActionCompletionTime(int, int*);
-int __cdecl gm_MapEntityStatRange(int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_ResetUiInputAndBounds(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl io_FormatTextBuffer(char*, int, int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d3_EndCameraAndUiMode(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+void d2_DestroyForm(int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+int gm_GetOppositeStatIndex(int);
+float gm_CalcActionCompletionTime(int, int*);
+int gm_MapEntityStatRange(int);
+void d2_InitWindowBounds(int);
+void d2_ResetUiInputAndBounds(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+void gm_ModifyHealth(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetElementValue(int, ...);
+void gm_AddTime(void*, int, int, int);
+void cm_SendCopyEntityData(char*);
+void io_FormatTextBuffer(char*, int, int);
+int d2_ShowModalMessageBox(char*, int);
+int d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-int __cdecl d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
 #define MEISTER_WINDOW_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
 #define MEISTER_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->height)
 #define MEISTER_ADD_GAUGE d2_AddWindowSlider
@@ -47,7 +47,7 @@ int __cdecl d2_AddWindowSlider(int, int, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005a02b0 */
 /* ADDRESS: GOLDDE 0x00585130 */
-int __cdecl d2_RunMeisterpruefungDialog(void)
+int d2_RunMeisterpruefungDialog(void)
 {
 	float grade;
 	int info[4];

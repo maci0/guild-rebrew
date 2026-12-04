@@ -7,19 +7,19 @@ extern float flt_665ecc;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern char str_Loesegeld[9];
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-int __cdecl ch_StartMovement(int, int, int, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl he_FreeAction(char*);
-char* __cdecl gm_FindBuildingOwner(int);
-char* __cdecl he_RegisterApEvent(int, char*, int, int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl cm_SendCopyEntityData(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void io_FormatTextBuffer(char*, char*, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+int ch_StartMovement(int, int, int, int, int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
+void he_FreeAction(char*);
+char* gm_FindBuildingOwner(int);
+char* he_RegisterApEvent(int, char*, int, int);
+int gm_CalcPersonWealth(unsigned short);
+void cm_SendCopyEntityData(int);
 
 /* Entity event handler: state 0 builds and posts the event message, state -1
  * clears the entity's event flag and frees its track. */
@@ -27,7 +27,7 @@ void __cdecl cm_SendCopyEntityData(int);
  * clears the entity's event flag and frees its track. */
 /* ADDRESS: GOLDTL 0x00569760 */
 /* ADDRESS: GOLDDE 0x0054f7a0 */
-void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
+void he_RunEntfuehrungHostage(char* eventTrack)
 {
 	float f;
 	ENTITY_SLOT* p;

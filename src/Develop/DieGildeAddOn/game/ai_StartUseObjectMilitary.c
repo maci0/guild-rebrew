@@ -30,16 +30,16 @@ typedef struct {
 
 extern int g_7f4e0c[];
 
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-void __cdecl gm_ResolveEntityById(char** out, int a2, int a3, int a4);
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Pos* b, Pos* a);
-int __cdecl gm_RandomMod(unsigned short n);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+void gm_ResolveEntityById(char** out, int a2, int a3, int a4);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+int ai_SelectBestMethod(int kind, int id, int a3, Pos* b, Pos* a);
+int gm_RandomMod(unsigned short n);
 
 
 /* ADDRESS: GOLDTL 0x00499dc0 */
 /* ADDRESS: GOLDDE 0x00488800 */
-int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
+int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos* out1, Pos* out2)
 {
 	Slot slot;
 	Counts cnt;

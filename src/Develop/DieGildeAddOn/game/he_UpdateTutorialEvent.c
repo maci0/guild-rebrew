@@ -4,16 +4,16 @@ extern char gm_InWorldHud;
 
 
 
-void __cdecl d2_CleanupTutorialAction(void);
-void __cdecl d2_ResetTutorialStep(void);
-void __cdecl he_FreeAction(char*);
-void __cdecl main_ExitToFrameHandler(void*);
-void __cdecl main_RunGameLoop(void);
-int __cdecl d2_StepTutorialStateMachine(void);
-int __cdecl d2_OpenTutorialMainDialog(void);
+void d2_CleanupTutorialAction(void);
+void d2_ResetTutorialStep(void);
+void he_FreeAction(char*);
+void main_ExitToFrameHandler(void*);
+void main_RunGameLoop(void);
+int d2_StepTutorialStateMachine(void);
+int d2_OpenTutorialMainDialog(void);
 
 /* ADDRESS: GOLDDE 0x005411f0 */
-void __cdecl he_UpdateTutorialEvent(char* o)
+void he_UpdateTutorialEvent(char* o)
 {
 	if (gm_InWorldHud != 0) {
 		switch (*(int*) (o + 0x70)) {

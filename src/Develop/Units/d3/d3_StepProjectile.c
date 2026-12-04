@@ -2,11 +2,11 @@
 extern volatile int gm_GameTicks;
 extern char *tp_ch_PathGrid[];
 extern float flt_0_0;
-char __cdecl d3sm_3D2SuperMap(int, float *, int *, int *, float *);
-int __cdecl d3_TraceTerrainSegment(int, float *, float *, int, int, int *, int *);
+char d3sm_3D2SuperMap(int, float *, int *, int *, float *);
+int d3_TraceTerrainSegment(int, float *, float *, int, int, int *, int *);
 
 /* ADDRESS: GOLDTL 0x005e94b0 */
-int __cdecl d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
+int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 {
     float gravity;
     float initial[3], next[3], step[3], dv[3];

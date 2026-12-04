@@ -1,9 +1,9 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
-char* __cdecl strcat(char*, const char*);
+char* strcat(char*, const char*);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
@@ -41,27 +41,27 @@ extern char s_6999a8[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-unsigned char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CalculateGebaeudeValue(int, int);
-int __cdecl gm_SumTreasury(unsigned short*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_AppendCommandSyncField(int, int, int, char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSetAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestChangeFloat(int, int, float);
-int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_SendRemoveLinkedObject(int, int, int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-float __cdecl gm_RandomQuadratic(void);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_FindNextFilteredEntity(void);
+unsigned char* gm_NextEntityQueryMatch(void);
+int gm_CalculateGebaeudeValue(int, int);
+int gm_SumTreasury(unsigned short*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+int gm_AmountToUnits(int, unsigned char);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int io_FormatTextBuffer(char*, int, ...);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_AppendCommandSyncField(int, int, int, char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestChangeAttribute(void);
+int cm_SendSetAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestChangeFloat(int, int, float);
+int cm_SendCopyEntityData(Packet*);
+void cm_SendRemoveLinkedObject(int, int, int);
+void cm_SendSetGebBesitzer(int, int, int);
+float gm_RandomQuadratic(void);
 
 #if defined(REBREW_GOLDDE)
 #define ENTITY_SCAN_END 0x802144
@@ -71,7 +71,7 @@ float __cdecl gm_RandomQuadratic(void);
 
 /* ADDRESS: GOLDTL 0x00509fc0 */
 /* ADDRESS: GOLDDE 0x004f5040 */
-void __cdecl gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
+void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
 {
 	char buf[0x800];
 	Packet pkt;

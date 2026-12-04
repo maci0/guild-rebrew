@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 
-void __cdecl he_AddEventDeal(int id, int owner, char* name, int amount, void* pos);
+void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos);
 
 
 
 
 #include <string.h>
 
-void __cdecl he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)
+void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)
 {
 	int i;
 	EVENT_DEAL* t;

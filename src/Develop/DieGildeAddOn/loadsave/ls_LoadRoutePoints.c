@@ -16,11 +16,11 @@ typedef struct Rec64 {
 } Rec64;
 // SIZE 0x40
 
-int __cdecl ls_ReadVfsDataChecked(void* dst, int size, int count, int handle);
-void* __cdecl m_alloc(int size, char* file);
-void __cdecl m_FreeTracked(void* p);
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(int id);
-char* __cdecl rt_AllocRoutePoint(int head);
+int ls_ReadVfsDataChecked(void* dst, int size, int count, int handle);
+void* m_alloc(int size, char* file);
+void m_FreeTracked(void* p);
+OBJECT_INSTANCE* gm_FindRecordById(int id);
+char* rt_AllocRoutePoint(int head);
 
 #if defined(REBREW_GOLDDE)
 #define LS_ROUTE_ALLOC_TAG str_rt_load
@@ -33,7 +33,7 @@ char* __cdecl rt_AllocRoutePoint(int head);
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */
 /* ADDRESS: GOLDTL 0x004c0840 */
 /* ADDRESS: GOLDDE 0x004ae3c0 */
-int __cdecl ls_LoadRoutePoints(int n)
+int ls_LoadRoutePoints(int n)
 {
 	Rec64* rec;
 	Rec64* buf;

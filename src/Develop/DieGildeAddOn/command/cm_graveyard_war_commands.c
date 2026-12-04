@@ -11,26 +11,26 @@ extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 extern char cm_LastObjectId[];
 
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-OBJECT_INSTANCE* __cdecl gm_AllocObjekt(int, int, int);
+BUILDING_RECORD* gm_SearchTable67(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_AllocObjekt(int, int, int);
 
 #if !defined(REBREW_GOLD)
-int __cdecl gv_BuryInGrave(char*);
-int __cdecl gv_RentGravePlot(char*);
-int __cdecl gv_ExtendProductionTime(char*);
-int __cdecl gv_SetGraveHolder(char*);
-int __cdecl gv_ActivateSection(char*);
-int __cdecl gv_UpdateGraveCondition(char*);
-int __cdecl gv_ValidateEntityAction(char*);
-int __cdecl rand(void);
+int gv_BuryInGrave(char*);
+int gv_RentGravePlot(char*);
+int gv_ExtendProductionTime(char*);
+int gv_SetGraveHolder(char*);
+int gv_ActivateSection(char*);
+int gv_UpdateGraveCondition(char*);
+int gv_ValidateEntityAction(char*);
+int rand(void);
 #endif
 
 /* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
 /* ADDRESS: GOLDDE 0x004bb040 */
-int __cdecl cm_ExUpdateWarEvent(char* input, char* response)
+int cm_ExUpdateWarEvent(char* input, char* response)
 {
 	BUILDING_RECORD* e1;
 	BUILDING_RECORD* e2;
@@ -72,7 +72,7 @@ found:
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004cd990 */
 /* ADDRESS: GOLDDE 0x004bb170 */
-int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
+int cm_DispatchGraveyardCommand(char* input, char* response)
 {
 	int r;
 	char* p;

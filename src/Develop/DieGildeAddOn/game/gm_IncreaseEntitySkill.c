@@ -8,11 +8,11 @@ extern float g_6629d0;
 extern float flt_1_0;
 extern float g_665368;
 
-float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_RequestModifyEntityLevel(int, int, int);
+float gm_RandomFloat01(void);
+void cm_RequestModifyEntityLevel(int, int, int);
 
 /* ADDRESS: GOLDDE 0x005be4e0 */
-int __cdecl gm_IncreaseEntitySkill(unsigned char* e, int idx)
+int gm_IncreaseEntitySkill(unsigned char* e, int idx)
 {
 	int cur;
 	unsigned char add;

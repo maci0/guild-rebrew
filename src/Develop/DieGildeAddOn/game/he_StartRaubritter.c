@@ -2,10 +2,10 @@
 
 extern int gm_GameTime;
 
-void __cdecl gm_AddTime(char*, int, int, int);
+void gm_AddTime(char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00550480 */
-void __cdecl he_StartRaubritter(char* p)
+void he_StartRaubritter(char* p)
 {
 	char* q;
 

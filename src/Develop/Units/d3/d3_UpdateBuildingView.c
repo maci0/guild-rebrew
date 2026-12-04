@@ -22,33 +22,33 @@ extern int g_6b86d8;
 extern int d3_ActiveScene;
 extern float g_67a964;
 
-int __cdecl gm_GetSeason(char*);
-int __cdecl gm_GetBuildingTypeCategory(int);
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl d3_SetInteriorLightingDefaults(void);
-void __cdecl d3_SetExteriorLightingDefaults(void);
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char __cdecl d3_SetSubtreeVisible(int, unsigned char);
-int __cdecl gm_CheckEntityType(char*);
-void __cdecl d3_TraverseSceneObjects(int, int, int, void (__cdecl*)(void));
-void __cdecl d3_ShowPflanzenMapEntries(int);
-void __cdecl gm_UpdateResidenceOwnerDecor(char*);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl ch_SetVisible(char*, int);
+int gm_GetSeason(char*);
+int gm_GetBuildingTypeCategory(int);
+unsigned short* gm_QueryEntities(int, int, ...);
+void d3_SetInteriorLightingDefaults(void);
+void d3_SetExteriorLightingDefaults(void);
+char* d3_FindSceneObject(char*, int, char*, char*);
+char d3_SetSubtreeVisible(int, unsigned char);
+int gm_CheckEntityType(char*);
+void d3_TraverseSceneObjects(int, int, int, void (*)(void));
+void d3_ShowPflanzenMapEntries(int);
+void gm_UpdateResidenceOwnerDecor(char*);
+int d3_GetContextIndex(int);
+void ch_SetVisible(char*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
-void __cdecl d3_UpdateEntityTextureVariant(char*);
-void __cdecl ch_AssignHeadIcon(char*);
-void* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl ch_UpdateAttachedModelPosition(char*, int);
-void __cdecl d3_ApplyVegetationTextureSet(void);
-void __cdecl d3_ApplySeasonTextureSet(void);
-void __cdecl d3_UpdateBuildingSlotVisibility(void);
-void __cdecl d3_InitGateNodeFlags(void);
+void d3_UpdateEntityTextureVariant(char*);
+void ch_AssignHeadIcon(char*);
+void* gm_NextEntityQueryMatch(void);
+void ch_UpdateAttachedModelPosition(char*, int);
+void d3_ApplyVegetationTextureSet(void);
+void d3_ApplySeasonTextureSet(void);
+void d3_UpdateBuildingSlotVisibility(void);
+void d3_InitGateNodeFlags(void);
 
 /* ADDRESS: GOLD 0x00513080 */
 /* ADDRESS: GOLDTL 0x005167c0 */
 /* ADDRESS: GOLDDE 0x00501230 */
-void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
+void d3_UpdateBuildingView(unsigned char* building, int queryId)
 {
 	int mode;
 	int type;

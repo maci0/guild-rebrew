@@ -4,19 +4,19 @@ extern char gm_EntitySlotTable[];
 
 #include <string.h>
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int  __cdecl gm_HasActiveSpecialObject(void*, int);
-int  __cdecl gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int  gm_HasActiveSpecialObject(void*, int);
+int  gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
+unsigned short gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(void*, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b8060 */
 /* ADDRESS: GOLDTL 0x004b8410 */
 /* ADDRESS: GOLDDE 0x004a64c0 */
-int __cdecl gm_HandleMsg1bDropFavor(void* request)
+int gm_HandleMsg1bDropFavor(void* request)
 {
 	char buf[0x400];
 	int mask;

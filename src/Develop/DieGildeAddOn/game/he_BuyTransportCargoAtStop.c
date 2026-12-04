@@ -11,25 +11,25 @@ extern unsigned char* lpGebaeudePROT;
 extern char gm_TownTable[];
 extern unsigned char gm_ActiveTownIndex;
 
-int* __cdecl gm_GetChainNodeAtIndex(int, int);
-char* __cdecl gm_ResolveParentEntity(char*);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl gm_CollectBuildingStock(char*, Slots*, int);
-int __cdecl gm_CalcEntityInventoryStats(char*, Slots*);
-char* __cdecl gm_FindCityItemHolder(int);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_GetSeasonTreasury(char*, char);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
+int* gm_GetChainNodeAtIndex(int, int);
+char* gm_ResolveParentEntity(char*);
+char* gm_SearchTable67(int);
+int gm_CollectBuildingStock(char*, Slots*, int);
+int gm_CalcEntityInventoryStats(char*, Slots*);
+char* gm_FindCityItemHolder(int);
+char* gm_QueryEntities(int, int, int, ...);
+int gm_GetMsgField(char*, char*);
+int gm_eval_SlotVoll(char*, int, int);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_GetSeasonTreasury(char*, char);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+int cm_SendSellObjekt(int, int, int, int, char, int);
 
 /* ADDRESS: GOLD 0x004bfc60 */
 /* ADDRESS: GOLDTL 0x004c0460 */
 /* ADDRESS: GOLDDE 0x004adfe0 */
-void __cdecl he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
+void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 {
 	int* p;
 	BUILDING_RECORD* q;

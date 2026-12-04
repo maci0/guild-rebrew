@@ -7,13 +7,13 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_InWorldHud;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl main_ExitToFrameHandler(void*);
-void __cdecl d2_RunWorldHudLoop(void);
-void __cdecl amt_ReleaseEntityOffices(unsigned char*, int);
+unsigned char* gm_LookupEntityRecordById(int);
+void main_ExitToFrameHandler(void*);
+void d2_RunWorldHudLoop(void);
+void amt_ReleaseEntityOffices(unsigned char*, int);
 
 /* ADDRESS: GOLDDE 0x004bae70 */
-int __cdecl cm_ExBlockCharacter(char* x, char* out)
+int cm_ExBlockCharacter(char* x, char* out)
 {
 	unsigned char* e;
 	int v;

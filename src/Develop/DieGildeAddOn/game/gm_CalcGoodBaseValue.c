@@ -22,7 +22,7 @@ extern char* g_entity_type_table;
 #endif
 /* ADDRESS: GOLDTL 0x0050b840 */
 /* ADDRESS: GOLDDE 0x004f6880 */
-float __cdecl gm_CalcGoodBaseValue(int goodId)
+float gm_CalcGoodBaseValue(int goodId)
 {
 	unsigned char* base;
 	float acc;

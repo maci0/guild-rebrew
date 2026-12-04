@@ -2,7 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047b340 */
-int __cdecl d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
+int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 {
 	unsigned int* line_count;
 	unsigned int* run;
@@ -93,7 +93,7 @@ int __cdecl d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int
 }
 #else
 /* ADDRESS: GOLDTL 0x004789e0 */
-unsigned int __cdecl d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom)
+unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned short* spr, unsigned int zoom)
 {
 	unsigned short* dst;
 	unsigned int* line;

@@ -10,13 +10,13 @@ struct RGBA_COLOR {
 	unsigned char a;
 };
 
-void __cdecl d3_CreateObjectParticleEffect(int, char*, int, struct RGBA_COLOR, float*, int, int, float, float,
+void d3_CreateObjectParticleEffect(int, char*, int, struct RGBA_COLOR, float*, int, int, float, float,
                           float, float, float);
 
 
 /* ADDRESS: GOLDTL 0x00557f00 */
 /* ADDRESS: GOLDDE 0x0053e260 */
-void __cdecl he_SpawnTimedRauchEffect(BUILDING_RECORD* o)
+void he_SpawnTimedRauchEffect(BUILDING_RECORD* o)
 {
 	struct RGBA_COLOR c;
 	float v[4];

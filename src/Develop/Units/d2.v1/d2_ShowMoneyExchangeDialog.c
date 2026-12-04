@@ -33,44 +33,44 @@ extern int d2_CurrentElementId;
 extern double dbl_0_01;
 extern char gm_EntityIdField[];
 
-void __cdecl ResetDisplayCounters(void);
-int __cdecl CountDisplayCounters(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawPanelFrame(int, int, int);
+void ResetDisplayCounters(void);
+int CountDisplayCounters(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetForm(int, int);
+void d2_DrawPanelFrame(int, int, int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_ShowTxt(short, short, char*, int);
+int d2_ShowTxt(short, short, char*, int);
 #else
-int __cdecl d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 #endif
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetMouseTooltip(char*);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowStatusBanner(char*);
-int __cdecl d2_PopulateInventoryGrid(int, void*, int, int, int);
-int __cdecl d2_FindSelectedListRow(void*);
-int __cdecl d2_CountActiveListRows(void*);
-int __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_ScrollWindow(int, int, int);
-int __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetElementImage(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_ClearSelectedControl(void);
-int __cdecl gm_TradeUnitsToAmount(int, int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_SendLogAction(char*);
-int __cdecl cm_SendTraceEnd(char*);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int);
-int __cdecl cm_RequestChangeAttribute(int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d3_EndCameraAndUiMode(void);
-char* __cdecl itoa(int, char*, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetMouseTooltip(char*);
+int io_AppendText(char*, ...);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowStatusBanner(char*);
+int d2_PopulateInventoryGrid(int, void*, int, int, int);
+int d2_FindSelectedListRow(void*);
+int d2_CountActiveListRows(void*);
+int d2_SetLabelText(int, char*);
+void d2_ScrollWindow(int, int, int);
+int d2_SetSlotVisibility(int, int);
+void d2_SetElementImage(int, int);
+void d2_SetElementValue(int, ...);
+void d2_ClearSelectedControl(void);
+int gm_TradeUnitsToAmount(int, int);
+int cm_GetCommandStatus(int);
+int cm_SendLogAction(char*);
+int cm_SendTraceEnd(char*);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, int, int);
+int cm_RequestChangeAttribute(int);
+int d2_GetControlValue(int);
+int main_RunFrameLoop(void*, int);
+int d3_EndCameraAndUiMode(void);
+char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58a6e0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x8c8d00
@@ -78,9 +78,9 @@ char* __cdecl itoa(int, char*, int);
 #define ADDR_8680B4 0x8680b4
 #endif
 #if defined(REBREW_GOLD)
-void __cdecl d2_DrawWindowFrame(int, int, int);
-void __cdecl d2_ApplyElementEnabled(int, int);
-void __cdecl d2_ResetSelectedControl(void);
+void d2_DrawWindowFrame(int, int, int);
+void d2_ApplyElementEnabled(int, int);
+void d2_ResetSelectedControl(void);
 #define EXCH_FRAME d2_DrawWindowFrame
 #define EXCH_VISIBLE d2_ApplyElementEnabled
 #define EXCH_CLEAR d2_ResetSelectedControl
@@ -130,7 +130,7 @@ void __cdecl d2_ResetSelectedControl(void);
 /* ADDRESS: GOLD 0x0059c850 */
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDE 0x0058a6e0 */
-int __cdecl d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
+int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 {
 	int v1, v2, v3, v4, v5, v6, v7, dialogId;
 	int v17, v18, v19;

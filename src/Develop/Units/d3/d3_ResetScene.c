@@ -2,7 +2,7 @@
 typedef Slot_1043340 D3_SCENE_CONTEXT_SLOT;
 // SIZE 0x3dc
 
-typedef void (__cdecl* D3_NODE_CLEANUP_FN)(char* node);
+typedef void (* D3_NODE_CLEANUP_FN)(char* node);
 
 extern char g_6b8018;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -11,19 +11,19 @@ extern int d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
 
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_DisposeObject(char* p);
-void __cdecl d3_FreeMeshObject(char* p);
-void __cdecl d3_ReleaseRenderDeviceContext(int a);
-void __cdecl d3_FreeSkyDome(int a);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d3_ReleaseRenderVertexBuffer(void);
-void __cdecl d3_InitRenderVertexBuffer(void);
+void d3_SelectSceneContext(int a, int b);
+void d3_DisposeObject(char* p);
+void d3_FreeMeshObject(char* p);
+void d3_ReleaseRenderDeviceContext(int a);
+void d3_FreeSkyDome(int a);
+void m_FreeTracked(void* p);
+void d3_ReleaseRenderVertexBuffer(void);
+void d3_InitRenderVertexBuffer(void);
 #include "Develop/Units/d3/d3_animation.h"
-void __cdecl d3_ShutdownTextures(void);
+void d3_ShutdownTextures(void);
 
 /* ADDRESS: GOLDTL 0x004392c0 */
-void __cdecl d3_ResetScene(void)
+void d3_ResetScene(void)
 {
 	int saved;
 	int i;

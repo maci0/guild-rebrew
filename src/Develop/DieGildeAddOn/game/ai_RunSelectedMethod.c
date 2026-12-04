@@ -3,27 +3,27 @@
 extern AM_METHOD am_Methods[];
 extern char* ai_FeudTargetEntity;
 
-void __cdecl cm_BeginSecondaryPacketDelta(void*);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendChangeDesire(void);
-void __cdecl cm_AppendDesireDelta(int, float);
-void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+void cm_BeginSecondaryPacketDelta(void*);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+void cm_SendChangeDesire(void);
+void cm_AppendDesireDelta(int, float);
+void* memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00495690 */
 /* ADDRESS: GOLDDE 0x00484150 */
-int __cdecl ai_RunSelectedMethod(int entity_idx)
+int ai_RunSelectedMethod(int entity_idx)
 {
 	ENTITY_RECORD* entity;
 	void* fn;
 	int i;
-	void* (__cdecl *copy_effects)(void*, const void*, unsigned int);
+	void* (*copy_effects)(void*, const void*, unsigned int);
 
 	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
 	if (entity->unk_132) {
 		fn = am_Methods[entity->unk_132].run;
-		if (fn && ((int (__cdecl*) (void*, void*, void*)) fn) (entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
+		if (fn && ((int (*) (void*, void*, void*)) fn) (entity, (char*) entity + 0x134, (char*) entity + 0x14c)) {
 			cm_BeginSecondaryPacketDelta(entity);
 			for (i = 0; i < 4; i++) {
 				if (am_Methods[entity->unk_131].effects[i].type < 0xe)

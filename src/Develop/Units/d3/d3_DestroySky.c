@@ -1,8 +1,8 @@
-void __cdecl d3_UnlinkSkyLayer(char* owner, char* node);
-void __cdecl m_FreeTracked(void* p);
+void d3_UnlinkSkyLayer(char* owner, char* node);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x0045da90 */
-void __cdecl d3_DestroySky(char* owner)
+void d3_DestroySky(char* owner)
 {
 	char* node;
 	if (owner == 0) {

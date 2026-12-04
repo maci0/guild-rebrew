@@ -11,18 +11,18 @@ extern char gm_CityDisplayNames[];
 
 
 
-void __cdecl he_FreeAction(void*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl gm_RandomMod(int);
-int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
-void __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void he_FreeAction(void*);
+void io_FormatTextBuffer(char*, int, ...);
+int gm_RandomMod(int);
+int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
+void gm_ResolveEntityById(void**, void**, void**, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_CalcPersonWealth(unsigned short);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x005505b0 */
 /* ADDRESS: GOLDDE 0x00536a10 */
-void __cdecl he_RunEvent053(int a)
+void he_RunEvent053(int a)
 {
 #if defined(REBREW_GOLDDE)
 #define gm_CityDisplayNames ((char*) 0x810120)

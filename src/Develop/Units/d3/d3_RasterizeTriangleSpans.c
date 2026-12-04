@@ -1,7 +1,7 @@
-void __cdecl d3_RasterizeHeightSpanAndMarkGrid(void);
-typedef void (__cdecl* CALLBACK)(int, int, int, int, int, int, int, int, int, int);
-void __cdecl d3_FillDiamondAreaIfHeight(int, int, int, int, unsigned char*, int, int, int, int, int);
-void __cdecl d3_RasterizeFlatHeightSpan(int, int, int, int, unsigned char*);
+void d3_RasterizeHeightSpanAndMarkGrid(void);
+typedef void (* CALLBACK)(int, int, int, int, int, int, int, int, int, int);
+void d3_FillDiamondAreaIfHeight(int, int, int, int, unsigned char*, int, int, int, int, int);
+void d3_RasterizeFlatHeightSpan(int, int, int, int, unsigned char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44b4f0: addresses read from its body (D18) */
 #define ADDR_1043290 0xd18e0f
@@ -18,7 +18,7 @@ void __cdecl d3_RasterizeFlatHeightSpan(int, int, int, int, unsigned char*);
 #endif
 /* ADDRESS: GOLDTL 0x00455d30 */
 /* ADDRESS: GOLDDE 0x0044b4f0 */
-void __cdecl d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int unused, int startY)
+void d3_RasterizeTriangleSpans(int count, int stride, unsigned char flags, int unused, int startY)
 {
 	CALLBACK cb;
 	int mode;

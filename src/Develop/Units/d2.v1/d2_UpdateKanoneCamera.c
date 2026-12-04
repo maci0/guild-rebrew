@@ -28,7 +28,7 @@ extern double g_662958;
 
 /* ADDRESS: GOLDTL 0x005875c0 */
 /* ADDRESS: GOLDDE 0x0056d280 */
-void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
+void d2_UpdateKanoneCamera(char* o, float dt)
 {
 	int drow;
 	int dcol;

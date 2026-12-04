@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/client_sprites.h"
 
-void __cdecl d2_ClearOverlaySprites(void)
+void d2_ClearOverlaySprites(void)
 {
     char** p;
     /* Native comparison treats the cursor addresses as signed 32-bit values. */

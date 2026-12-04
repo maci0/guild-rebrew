@@ -35,12 +35,12 @@ extern char g_6a9260[];
 extern char g_6a9024[];
 extern int g_774a0c;
 extern int g_1040494;
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
-int* __cdecl m_alloc(int size, char* tag);
-void __cdecl d2_FreeTutorialNodes(int*);
-void __cdecl d2_GrantTutorialLumber(void);
-void __cdecl d2_FocusTutorialBuilding0x02(void);
-void __cdecl d2_SendTutorialTownMsgA0(void);
+int sb_LoadLocalizedSampleBank(char*, int);
+int* m_alloc(int size, char* tag);
+void d2_FreeTutorialNodes(int*);
+void d2_GrantTutorialLumber(void);
+void d2_FocusTutorialBuilding0x02(void);
+void d2_SendTutorialTownMsgA0(void);
 
 #if defined(REBREW_GOLD)
 #define TUTORIAL_SCREEN_WIDTH (*(unsigned short*) 0xfb9072)
@@ -49,7 +49,7 @@ void __cdecl d2_SendTutorialTownMsgA0(void);
 #endif
 
 /* ADDRESS: GOLDDE 0x005694d0 */
-int* __cdecl d2_CreateTutorialChapter5(void)
+int* d2_CreateTutorialChapter5(void)
 {
 	int* first;
 	int* p;

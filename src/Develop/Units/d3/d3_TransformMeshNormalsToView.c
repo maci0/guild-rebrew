@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_camera.h"
 
-void __cdecl d3_BuildViewMatrix(char*, char*, int, float*);
+void d3_BuildViewMatrix(char*, char*, int, float*);
 
 /* Inferred name: view-space normals in native 0x50-byte vertex records. */
 /* ADDRESS: GOLD 0x004598c0 */
-void __cdecl d3_TransformMeshNormalsToView(char* object, char* mesh)
+void d3_TransformMeshNormalsToView(char* object, char* mesh)
 {
     float matrix[16];
     char* vertex;

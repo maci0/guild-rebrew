@@ -1,14 +1,14 @@
 extern char flt_1_0[];
-int __cdecl gm_MapEntityStatRange(int);
-float __cdecl gm_GetEntitySkill(char*, int);
-int __cdecl gm_GetCitySkillAverage(int);
-int __cdecl gm_SumStraftatSeverity(int);
-void __cdecl gm_GetLawEntry(int, char*);
-int __cdecl gm_RandomMod(int);
+int gm_MapEntityStatRange(int);
+float gm_GetEntitySkill(char*, int);
+int gm_GetCitySkillAverage(int);
+int gm_SumStraftatSeverity(int);
+void gm_GetLawEntry(int, char*);
+int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004903c0 */
 /* ADDRESS: GOLDDE 0x0047f270 */
-int __cdecl ai_EvaluateLaw0x00(char* obj, int unused, int* out)
+int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 {
 	float skill;
 	float fA;

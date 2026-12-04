@@ -3,7 +3,7 @@
 
 #include "spiel.h"
 
-int __cdecl gm_CheckStatInRange(int a)
+int gm_CheckStatInRange(int a)
 {
 	int r;
 	r = gm_MapEntityStatRange(a);
@@ -19,7 +19,7 @@ int __cdecl gm_CheckStatInRange(int a)
 
 /* ADDRESS: GOLDTL 0x00506df0 */
 /* ADDRESS: GOLDDE 0x004f2100 */
-int __cdecl gm_IsInRange(int x)
+int gm_IsInRange(int x)
 {
 	int stat_range;
 	stat_range = gm_MapEntityStatRange(x);
@@ -29,7 +29,7 @@ int __cdecl gm_IsInRange(int x)
 	return 2;
 }
 
-int __cdecl gm_GetDefaultStatRangeResult(void)
+int gm_GetDefaultStatRangeResult(void)
 {
 	return 2;
 }

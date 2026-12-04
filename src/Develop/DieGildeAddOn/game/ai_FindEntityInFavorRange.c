@@ -3,12 +3,12 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* g_entity_ptr;
 
-unsigned short __cdecl gm_RandomMod(int a0);
-float __cdecl gm_CalcEntityFavor(int a0, int a1, int a2);
+unsigned short gm_RandomMod(int a0);
+float gm_CalcEntityFavor(int a0, int a1, int a2);
 
 /* ADDRESS: GOLDTL 0x004a5e60 */
 /* ADDRESS: GOLDDE 0x00494860 */
-int __cdecl ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId)
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId)
 {
 	int buf[20];
 	int step;

@@ -2,8 +2,8 @@ extern char g_6b7e98[];
 extern char g_676b38[];
 extern float flt_0_01;
 extern float g_662910;
-int __cdecl m_is_tracked(void*);
-void __cdecl evt_LogScriptError(void*, int, char*);
+int m_is_tracked(void*);
+void evt_LogScriptError(void*, int, char*);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
@@ -19,7 +19,7 @@ extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00410310 */
 /* ADDRESS: GOLDDE 0x0040f110 */
-int __cdecl SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
+int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 {
 	char* p;
 	float x;

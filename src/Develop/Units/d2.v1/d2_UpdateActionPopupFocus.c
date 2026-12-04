@@ -23,11 +23,11 @@ extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 extern unsigned char gm_ClientModeFlags;
 extern volatile int tb_TimerPaused;
 
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_BringFormToFront(int);
+void d2_SetFormVisibility(int, int);
+void d2_BringFormToFront(int);
 
 /* ADDRESS: GOLDDE 0x0052c120 */
-void __cdecl d2_UpdateActionPopupFocus(void)
+void d2_UpdateActionPopupFocus(void)
 {
 	int i;
 	unsigned char* o;

@@ -11,19 +11,19 @@ typedef struct Msg {
 } Msg;
 // SIZE 0x18
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_PrepareSecretRoomAction0(char* e, Msg* a, Msg* b);
-int __cdecl ai_SetupSecretRoomMode1(char* e, Msg* a, Msg* b);
-int __cdecl ai_SetupSecretRoomMode2(char* e, Msg* a, Msg* b);
-int __cdecl ai_SetupSecretRoomMode3(char* e, Msg* a, Msg* b);
+unsigned short gm_RandomMod(int n);
+int ai_PrepareSecretRoomAction0(char* e, Msg* a, Msg* b);
+int ai_SetupSecretRoomMode1(char* e, Msg* a, Msg* b);
+int ai_SetupSecretRoomMode2(char* e, Msg* a, Msg* b);
+int ai_SetupSecretRoomMode3(char* e, Msg* a, Msg* b);
 
 /* ADDRESS: GOLDTL 0x0048da10 */
 /* ADDRESS: GOLDDE 0x0047c8e0 */
-int __cdecl ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
+int ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;

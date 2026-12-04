@@ -3,15 +3,15 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl cm_SendSetHE(int a, char* q);
-int __cdecl d3_GetContextIndex(int x);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl ch_DestroyCharacter(char* r);
-char* __cdecl gm_EntityAccumulate(char* p);
-int __cdecl gm_RemoveLinkedNodeById(char* list, int id);
+int cm_SendSetHE(int a, char* q);
+int d3_GetContextIndex(int x);
+void d3_SelectSceneContext(int a, int b);
+void ch_DestroyCharacter(char* r);
+char* gm_EntityAccumulate(char* p);
+int gm_RemoveLinkedNodeById(char* list, int id);
 
 /* ADDRESS: GOLDDE 0x004f1680 */
-void __cdecl gm_RemoveClientEntityLink(char* p)
+void gm_RemoveClientEntityLink(char* p)
 {
 	int save;
 	char* q;

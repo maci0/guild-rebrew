@@ -2,13 +2,13 @@ extern int main_LoopFlags;
 
 
 
-int __cdecl d2_LoadForm(int, int, const char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl main_RunFrameLoop(int, int);
+int d2_LoadForm(int, int, const char*);
+void d2_CenterDialogWindows(int);
+int io_AppendText(char*, ...);
+void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLDDE 0x0050fb80 */
-int __cdecl d2_OpenMessageBox(int a, char flags)
+int d2_OpenMessageBox(int a, char flags)
 {
 	int h;
 

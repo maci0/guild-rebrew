@@ -9,14 +9,14 @@ typedef SOUND_VOICE Voice;
 
 extern int sb_WaveDriver;
 extern SOUND_VOICE sb_DummyVoice;
-Voice* __cdecl sb_AllocVoice(void);
-char* __cdecl sb_FindSampleByName(int a, int b);
-void __cdecl msx_SetSampleVolume(int h, int v);
-void __cdecl msx_SetSamplePan(int h, int v);
-void __cdecl msx_SetSampleLoopCount(int h, int v);
+Voice* sb_AllocVoice(void);
+char* sb_FindSampleByName(int a, int b);
+void msx_SetSampleVolume(int h, int v);
+void msx_SetSamplePan(int h, int v);
+void msx_SetSampleLoopCount(int h, int v);
 
 /* ADDRESS: GOLDDE 0x0041f320 */
-Voice* __cdecl sb_PrepareVoice(int bank, int name)
+Voice* sb_PrepareVoice(int bank, int name)
 {
 	Voice* v;
 

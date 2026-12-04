@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_RandomFloat01(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
+float gm_RandomFloat01(void);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
 
 /* ADDRESS: GOLDDE 0x0055d8e0 */
-int __cdecl gm_ApplyAssassinDamage(char* a, unsigned short* b, int c)
+int gm_ApplyAssassinDamage(char* a, unsigned short* b, int c)
 {
 	float fa;
 	float fb;

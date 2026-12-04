@@ -6,10 +6,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b43e0 */
-void __cdecl cm_RequestAllocWarEvent(BUILDING_RECORD* entity, char* src)
+void cm_RequestAllocWarEvent(BUILDING_RECORD* entity, char* src)
 {
 	char buf[0x9c];
 

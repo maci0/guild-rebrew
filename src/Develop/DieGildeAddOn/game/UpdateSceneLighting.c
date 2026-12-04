@@ -2,19 +2,19 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl *)(char*, void*), void*);
-char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl *)(char*));
-char __cdecl d3_FreeObjectLightNodes(char*, void*);
-void __cdecl d3_UpdateObjectLighting(char*);
-void __cdecl fcn_00441860(int);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+char d3_FreeObjectLightNodes(char*, void*);
+void d3_UpdateObjectLighting(char*);
+void fcn_00441860(int);
 #else
-void __cdecl d3_UpdateFloorLighting(int);
+void d3_UpdateFloorLighting(int);
 #endif
 
 /* The TL build ignores the flag; Gold has native flag-dependent work. */
 /* ADDRESS: GOLDTL 0x00450a00 */
 /* ADDRESS: GOLDDE 0x00446620 */
-void __cdecl UpdateSceneLighting(unsigned char flag)
+void UpdateSceneLighting(unsigned char flag)
 {
     d3_SceneRenderLock++;
 #if defined(REBREW_GOLD)

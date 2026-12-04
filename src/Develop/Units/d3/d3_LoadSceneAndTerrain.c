@@ -16,11 +16,11 @@ extern int d3_ActiveScene;
 
 
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-int __cdecl d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
-void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
+int d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
+void d3_TraverseSceneObjects(int, int, int, void*);
 
 #if defined(REBREW_GOLD)
 struct D3SM;
@@ -30,14 +30,14 @@ struct D3_FLOOR_HEADER_GOLD {
 	unsigned char lo : 2;
 	unsigned char mode : 3;
 };
-struct D3SM* __cdecl d3sm_Create(int, int, int);
-char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
-void __cdecl d3_SetFloorTextureResolution(unsigned int);
-void __cdecl d3_ApplyMatchingSceneBindings(char*);
+struct D3SM* d3sm_Create(int, int, int);
+char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+void d3_SetFloorTextureResolution(unsigned int);
+void d3_ApplyMatchingSceneBindings(char*);
 
 /* Gold has a smaller floor layout and explicitly refreshes texture resolution. */
 /* ADDRESS: GOLD 0x0051d300 */
-int __cdecl d3_LoadSceneAndTerrain(void* stream)
+int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;
 
@@ -61,13 +61,13 @@ int __cdecl d3_LoadSceneAndTerrain(void* stream)
 		d3_SetFloorTextureResolution(0x80);
 	}
 	d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0x1c0, d3_ApplyMatchingSceneBindings);
-	d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0xc0, (void (__cdecl*)(char*)) 0x51d560);
+	d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) 0x51d560);
 	d3_SelectSceneContext(save, 0);
 	return 1;
 }
 #else
 /* ADDRESS: GOLDDE 0x0050b570 */
-int __cdecl d3_LoadSceneAndTerrain(void* stream)
+int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;
 

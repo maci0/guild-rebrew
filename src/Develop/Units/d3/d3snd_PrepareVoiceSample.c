@@ -27,12 +27,12 @@ extern char g_67728c[]; /* "%s%s" */
 extern char g_68a47c[]; /* "Voicesample not found:\n%s" */
 extern char g_68a498[]; /* "Voicesample not found in variation:\n%s %i" */
 
-int __cdecl sb_PreparePrioritizedVoice(int a0, char* text, int n);
-int __cdecl sb_PrepareVoice(int a0, char* text);
+int sb_PreparePrioritizedVoice(int a0, char* text, int n);
+int sb_PrepareVoice(int a0, char* text);
 
 /* ADDRESS: GOLDTL 0x004c2de0 */
 /* ADDRESS: GOLDDE 0x004b0890 */
-int __cdecl d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
+int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 {
 	char num[0x14];
 	char tmp[0x10];

@@ -1,7 +1,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -23,15 +23,15 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCopyEntityData(char*);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
+void io_FormatTextBuffer(char*, int, ...);
+char* d2_OpenTargetPicker(Req*, char*, int, int);
+char* gm_LookupEntityRecordById(int);
+void cm_SendCopyEntityData(char*);
+char* gm_LookupSpecialObjectRecord(int, int*);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005c0c50 */
-int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)
+int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 {
 	int out;
 	Req req;

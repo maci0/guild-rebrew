@@ -1,7 +1,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -17,15 +17,15 @@ typedef struct {
 
 extern char* g_14abcd0;
 
-int __cdecl d2_CheckOwnerBlocked(int);
-void __cdecl d2_InitPlayerBar(int, int);
+int d2_CheckOwnerBlocked(int);
+void d2_InitPlayerBar(int, int);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
+void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00594170 */
-void __cdecl d2_OpenRazziaDialog(int e)
+void d2_OpenRazziaDialog(int e)
 {
 	Req req;
 

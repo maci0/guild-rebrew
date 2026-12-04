@@ -3,9 +3,9 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 typedef GOLD_GUI_WINDOW Win;
-void __cdecl io_ClearInputAxes(unsigned char mask);
-int __cdecl d2_SetCurrentFont(int idx);
-void __cdecl d2_ScrollWindow(int delta, int step, int k);
+void io_ClearInputAxes(unsigned char mask);
+int d2_SetCurrentFont(int idx);
+void d2_ScrollWindow(int delta, int step, int k);
 
 #define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputAxes
@@ -89,9 +89,9 @@ extern int g_67d38c;
 extern int g_14ce900;
 extern int g_14ce904;
 
-void __cdecl io_ClearInputButtonFlags(unsigned char mask);
-char* __cdecl d2_SelectFont(int idx);
-void __cdecl d2_ScrollWindow(int delta, int step, int k);
+void io_ClearInputButtonFlags(unsigned char mask);
+char* d2_SelectFont(int idx);
+void d2_ScrollWindow(int delta, int step, int k);
 
 #define HOVER_WINDOW(i) (((Win*) d2_Windows)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputButtonFlags
@@ -129,7 +129,7 @@ void __cdecl d2_ScrollWindow(int delta, int step, int k);
 #endif
 
 /* ADDRESS: GOLDDE 0x00466810 */
-void __cdecl d2_UpdateMouseHoverAndScroll(void)
+void d2_UpdateMouseHoverAndScroll(void)
 {
 	int sel;
 #if !defined(REBREW_GOLD)

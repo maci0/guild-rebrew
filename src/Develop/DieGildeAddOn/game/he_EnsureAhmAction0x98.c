@@ -7,10 +7,10 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+void* ahm_GetWorkshopOwner(unsigned char*);
 
 #pragma pack(push, 2)
 typedef struct {
@@ -26,11 +26,11 @@ typedef struct {
 } AHM_ACTION_0X98_MSG;
 #pragma pack(pop)
 
-void __cdecl cm_SendCopyEntityData(AHM_ACTION_0X98_MSG*);
+void cm_SendCopyEntityData(AHM_ACTION_0X98_MSG*);
 
 /* ADDRESS: GOLDTL 0x005473a0 */
 /* ADDRESS: GOLDDE 0x0052d990 */
-void __cdecl he_EnsureAhmAction0x98(void)
+void he_EnsureAhmAction0x98(void)
 {
 	AHM_ACTION_0X98_MSG msg;
 	char* slot;

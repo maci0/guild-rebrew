@@ -11,7 +11,7 @@ extern int g_6acf80;
 extern int g_6acf84;
 
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
-void __cdecl main_FormatGameVersion(char*);
+void main_FormatGameVersion(char*);
 
 #if defined(REBREW_GOLD)
 #define g_7e25a0 ((char*)0x75e760)
@@ -26,7 +26,7 @@ void __cdecl main_FormatGameVersion(char*);
 #endif
 /* ADDRESS: GOLDDE 0x00520890 */
 /* ADDRESS: GOLD 0x00532560 */
-int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed)
+int main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 {
 	RECT work;
 	WNDCLASSA wc;

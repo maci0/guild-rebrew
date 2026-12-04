@@ -1,7 +1,7 @@
 extern int io_RightButtonReleased;
 extern int io_PolledRightButtonReleased;
 /* ADDRESS: GOLD 0x004115b0 */
-void __cdecl io_ClearInputAxes(unsigned char flags)
+void io_ClearInputAxes(unsigned char flags)
 {
     if (*(int*) 0x6310c4) {
         if (flags & 1) {

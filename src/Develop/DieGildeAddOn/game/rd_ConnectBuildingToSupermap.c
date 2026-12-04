@@ -18,22 +18,22 @@ extern char s_681664[];
 extern char s_681658[];
 extern char s_68149c[];
 
-char* __cdecl d3sm_CreateMap(int* a1, int n, int a3);
-void __cdecl gv_Free3Fields(char* p);
-void __cdecl rd_AddUnusedBauplatzToSupermap(int a);
-int __cdecl lc_GetBauplatzPrefix(int a1, char* out);
-void __cdecl d3_TransformToObjectSpace(char* object, float* position, float* result);
-int __cdecl d3_TransformPoint(char* object, char* pos, float* result);
-char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (__cdecl* cb)(char*, char*), char* ctx);
-char* __cdecl rd_GetBKSize(char* name);
-void __cdecl rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** context);
-int __cdecl ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j);
-char* __cdecl d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
-char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
-char __cdecl d3_MatchObjectByNameAndPos(char* e, char* obj);
+char* d3sm_CreateMap(int* a1, int n, int a3);
+void gv_Free3Fields(char* p);
+void rd_AddUnusedBauplatzToSupermap(int a);
+int lc_GetBauplatzPrefix(int a1, char* out);
+void d3_TransformToObjectSpace(char* object, float* position, float* result);
+int d3_TransformPoint(char* object, char* pos, float* result);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* cb)(char*, char*), char* ctx);
+char* rd_GetBKSize(char* name);
+void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** context);
+int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j);
+char* d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
+char d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
+char d3_MatchObjectByNameAndPos(char* e, char* obj);
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDE 0x004ab060 */
-int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
+int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 {
 	char name[0x40];
 	char ctx[0x54];

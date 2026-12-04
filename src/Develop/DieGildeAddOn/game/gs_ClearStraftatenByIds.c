@@ -26,12 +26,12 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_SendRemoveStraftat(int id, int v);
-void __cdecl he_NotifyStraftatExpired(char* o, char* p);
+char* gm_LookupEntityRecordById(int id);
+void cm_SendRemoveStraftat(int id, int v);
+void he_NotifyStraftatExpired(char* o, char* p);
 
 /* ADDRESS: GOLDDE 0x004e1d10 */
-int __cdecl gs_ClearStraftatenByIds(int target, int count, int* ids)
+int gs_ClearStraftatenByIds(int target, int count, int* ids)
 {
 	int n;
 	int flag[8];

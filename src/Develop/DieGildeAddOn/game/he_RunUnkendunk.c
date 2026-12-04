@@ -10,19 +10,19 @@ extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl gm_SearchTable67(int id);
-double __cdecl gm_RandomFloat01(void);
-unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char* arg1);
-void __cdecl cm_RequestChangePlayerHe(int a1, int a2, int a3);
-void __cdecl cm_RequestCancelEntityEvent(int a1);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-int __cdecl gm_CompareGameTime(void* a, void* b);
-void __cdecl he_FreeAction(char* u);
+void* gm_SearchTable67(int id);
+double gm_RandomFloat01(void);
+unsigned short* sim_StartEntityQueryByType(unsigned char* arg1);
+void cm_RequestChangePlayerHe(int a1, int a2, int a3);
+void cm_RequestCancelEntityEvent(int a1);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+int gm_CompareGameTime(void* a, void* b);
+void he_FreeAction(char* u);
 
 /* ADDRESS: GOLDTL 0x00558220 */
 /* ADDRESS: GOLDDE 0x0053e580 */
-void __cdecl he_RunUnkendunk(char* obj)
+void he_RunUnkendunk(char* obj)
 {
 	char* rec;
 	char* e;

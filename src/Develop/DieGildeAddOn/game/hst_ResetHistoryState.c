@@ -21,10 +21,10 @@ extern char g_680890[];
 extern int g_67fca4;
 extern int g_67fcb0;
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004a02a0 */
-void __cdecl hst_ResetHistoryState(void)
+void hst_ResetHistoryState(void)
 {
 	char buf[0x40];
 	int i;

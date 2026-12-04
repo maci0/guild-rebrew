@@ -1,8 +1,8 @@
-void __cdecl cm_StageRawPacketPayload(int, void*);
-int __cdecl cm_EnqueueClientPacket(char*);
+void cm_StageRawPacketPayload(int, void*);
+int cm_EnqueueClientPacket(char*);
 
 /* ADDRESS: GOLD 0x004c4fa0 */
-int __cdecl cm_SendAllocCutscene(void* source)
+int cm_SendAllocCutscene(void* source)
 {
 	char buf[0x9c];
 

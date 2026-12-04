@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl io_FormatTextBuffer(char*, char*, int);
+int io_FormatTextBuffer(char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x004f9f70 */
 /* ADDRESS: GOLDDE 0x004e5d50 */
-int __cdecl gm_DispatchVerhoerAction(int actor, int req)
+int gm_DispatchVerhoerAction(int actor, int req)
 {
 	int res;
 	int mode;

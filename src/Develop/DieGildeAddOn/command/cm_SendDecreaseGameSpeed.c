@@ -2,10 +2,10 @@
 
 
 
-void __cdecl cm_RequestSysMessage(int, void*);
+void cm_RequestSysMessage(int, void*);
 
 /* ADDRESS: GOLDDE 0x004b22d0 */
-void __cdecl cm_SendDecreaseGameSpeed(void)
+void cm_SendDecreaseGameSpeed(void)
 {
 	char buf[0x7c];
 

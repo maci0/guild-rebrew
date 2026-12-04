@@ -4,7 +4,7 @@ extern unsigned long d3_LastReleaseRefCount;
 extern void* d2_RenderToSurface;
 
 /* ADDRESS: GOLDDE 0x00469240 */
-void __cdecl d2_ReleaseRenderToSurface(void)
+void d2_ReleaseRenderToSurface(void)
 {
 	void* p;
 

@@ -3,13 +3,13 @@
 
 
 extern float d3_UnitAxisVectors[3];
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl d3_TransformDirection(char* src, float* v, float* out);
-float __cdecl d3_SignedPlanarAngle(float* a, float* b);
-void __cdecl d3_SetObjectRotation(char* h, float* v);
+void d3_TransformPoint(char* src, char* pos, float* out);
+void d3_TransformDirection(char* src, float* v, float* out);
+float d3_SignedPlanarAngle(float* a, float* b);
+void d3_SetObjectRotation(char* h, float* v);
 
 /* ADDRESS: GOLDDE 0x004023b0 */
-void __cdecl ch_SetToDummy(char* obj, char* src)
+void ch_SetToDummy(char* obj, char* src)
 {
 	float v[3];
 	float b[3];

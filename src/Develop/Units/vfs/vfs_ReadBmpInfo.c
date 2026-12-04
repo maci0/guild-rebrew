@@ -20,13 +20,13 @@ typedef struct {
 
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-void __cdecl vfs_fseek(void* f, int off, int whence);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* f);
-void __cdecl CloseVfsStream(void* f);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void vfs_fseek(void* f, int off, int whence);
+int vfs_ReadData(char* buf, int size, int count, char* f);
+void CloseVfsStream(void* f);
 
 /* ADDRESS: GOLDDE 0x00401410 */
-char __cdecl vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
+char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 {
 	BmpInfoHeader bih;
 	char result;

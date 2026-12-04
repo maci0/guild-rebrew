@@ -1,4 +1,4 @@
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -34,13 +34,13 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCopyEntityData(Msg*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
+void io_FormatTextBuffer(char*, int, ...);
+char* d2_OpenTargetPicker(Req*, char*, int, int);
+char* gm_LookupEntityRecordById(int);
+void cm_SendCopyEntityData(Msg*);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+char* gm_LookupSpecialObjectRecord(int, int*);
+void d2_ShowUseObjDialog(char*);
 
 static __inline void send_hit(int id)
 {
@@ -60,7 +60,7 @@ static __inline void send_hit(int id)
 
 /* ADDRESS: GOLDTL 0x005deda0 */
 /* ADDRESS: GOLDDE 0x005c0340 */
-int __cdecl gm_UseSkillModifier82Stats3And5(char* e, char* request)
+int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 {
 	int out;
 	Req req;

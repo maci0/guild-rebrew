@@ -15,19 +15,19 @@ struct house {
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl gm_HasActiveSpecialObject(char*, int);
+char* gm_LookupEntityRecordById(int);
+int cm_GetCommandStatus(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
+int gm_HasActiveSpecialObject(char*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_BlendWeights(float, float);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl gm_CompareGameTime(char*, pos14_7f4c00*);
-void __cdecl he_FreeAction(char*);
+float gm_BlendWeights(float, float);
+void cm_RequestCopyEntityData(int, int, int, int);
+int gm_CompareGameTime(char*, pos14_7f4c00*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x005329a0 */
-void __cdecl he_RunAction53(char* e)
+void he_RunAction53(char* e)
 {
 	char* a;
 	char* b;

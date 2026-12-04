@@ -1,4 +1,4 @@
-void __cdecl gm_SameEntityId();
+void gm_SameEntityId();
 extern char gm_EntitySlotTable[];
 extern char gm_LocalPlayerSlot[];
 extern char g_14b5f00[];
@@ -17,22 +17,22 @@ typedef struct Elem {
 	char pad[0x10];
 } Elem;
 
-void* __cdecl FindSlotEntryFiltered(int a, unsigned char* rec, void* prev,
+void* FindSlotEntryFiltered(int a, unsigned char* rec, void* prev,
 	void* filter, int mask);
-int __cdecl gm_GetEntitySlotIndex(char* a, Elem* e);
-int __cdecl gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
-void __cdecl io_FormatTextBuffer(void* dest, int id, ...);
-int __cdecl d2_CreateRentAGraveDialog(View* view, char* text);
-void __cdecl d2_RunRentAGraveMenu(unsigned char* a1, View* view);
-void __cdecl d2_DestroyForm(int a);
-void __cdecl d2_OpenRentAGraveDialog(unsigned char* a1);
-int __cdecl d2_ShowModalMessageBox(int a, int b);
-void __cdecl d3_EndCameraAndUiMode(void);
+int gm_GetEntitySlotIndex(char* a, Elem* e);
+int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
+void io_FormatTextBuffer(void* dest, int id, ...);
+int d2_CreateRentAGraveDialog(View* view, char* text);
+void d2_RunRentAGraveMenu(unsigned char* a1, View* view);
+void d2_DestroyForm(int a);
+void d2_OpenRentAGraveDialog(unsigned char* a1);
+int d2_ShowModalMessageBox(int a, int b);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLD 0x005874a0 */
 /* ADDRESS: GOLDTL 0x0058fa40 */
 /* ADDRESS: GOLDDE 0x00575700 */
-void __cdecl d2_RunGraveyardDialog(unsigned char* input)
+void d2_RunGraveyardDialog(unsigned char* input)
 {
 	unsigned char text[0x100];
 	View view;

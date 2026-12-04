@@ -2,12 +2,12 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_AdvanceGameClock(void);
+void gm_AdvanceGameClock(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
-void __cdecl ch_SetAnimationPaused(char*, int);
+void ch_SetAnimationPaused(char*, int);
 
 /* ADDRESS: GOLDDE 0x004d21d0 */
-void __cdecl cut_PauseWorldAndCharacters(void)
+void cut_PauseWorldAndCharacters(void)
 {
 	char** p;
 

@@ -1,12 +1,12 @@
 extern char str_space[];
 
 
-int __cdecl strtok(int, void*);
-int __cdecl atoi(int);
+int strtok(int, void*);
+int atoi(int);
 
 /* ADDRESS: GOLDDE 0x00442f40 */
 /* ADDRESS: GOLD 0x0044e920 */
-void __cdecl d3_ParseMatColorKeying(int unused, char* ctx)
+void d3_ParseMatColorKeying(int unused, char* ctx)
 {
 	char v;
 

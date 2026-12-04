@@ -1,8 +1,8 @@
 #include <string.h>
 
-int __cdecl atoi(char*);
-int __cdecl gm_GetLawEntry(int, void*);
-void __cdecl gm_SetLawValue(unsigned short*, unsigned char, int);
+int atoi(char*);
+int gm_GetLawEntry(int, void*);
+void gm_SetLawValue(unsigned short*, unsigned char, int);
 
 struct HST_LAW_RANGE {
 	char kind;
@@ -21,7 +21,7 @@ struct HST_LAW_RANGE {
 
 /* ADDRESS: GOLDTL 0x004b0c90 */
 /* ADDRESS: GOLDDE 0x0049efb0 */
-int __cdecl hst_HandleGesetzRel(int unused1, int unused2, char* text)
+int hst_HandleGesetzRel(int unused1, int unused2, char* text)
 {
 	int ids[2];
 	int i;

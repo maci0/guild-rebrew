@@ -17,20 +17,20 @@ struct list_4b3fe0 {
 #include "Develop/client_types.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl d2_CreateRadioGroup(int);
-int* __cdecl gm_FindNextMissionSpec(int, int*);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_ShowMissionBriefingDialog(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+int d2_CreateRadioGroup(int);
+int* gm_FindNextMissionSpec(int, int*);
+int d2_GetWindowListItem(int, int, int);
+void d2_AddToRadioGroup(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateRadioGroup(int);
+int d2_ShowMissionBriefingDialog(int, int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define MISSION_FORM ((char*)0x6024e4)
@@ -44,7 +44,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004b3fe0 */
 /* ADDRESS: GOLDDE 0x004a22d0 */
-int __cdecl d2_ChooseMission(int missionKey)
+int d2_ChooseMission(int missionKey)
 {
 	int result;
 	int h;

@@ -19,10 +19,10 @@ extern void* evt_GlobalVariables;
 extern void* g_6b7ea0;
 extern void* g_6b7ea4;
 extern void* evt_ScriptErrorLog;
-void __cdecl m_FreeTracked(void* p);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDDE 0x00424220 */
-void __cdecl evt_ShutdownScripts(void)
+void evt_ShutdownScripts(void)
 {
 	int i;
 

@@ -6,8 +6,8 @@ extern short g_14ce924;
 extern short io_ActiveCursorY;
 extern int g_14ce8e8;
 extern int g_6b5c88;
-void __cdecl io_SwapMouseButtons(void);
-void __cdecl io_UpdateMouseClickState(void);
+void io_SwapMouseButtons(void);
+void io_UpdateMouseClickState(void);
 
 typedef struct {
 	int dwOfs;
@@ -53,7 +53,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00411fe0 */
 /* ADDRESS: GOLDDE 0x00410c40 */
 /* ADDRESS: GOLD 0x00410f20 */
-void __cdecl io_PollMouseInput(void)
+void io_PollMouseInput(void)
 {
 	DWORD count;
 	DI_OBJDATA_411FE0 ev;

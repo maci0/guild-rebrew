@@ -3,17 +3,17 @@ extern char* d2_TutorialState;
 extern int g_774650;
 extern volatile unsigned int gm_GameTicks;
 
-void __cdecl d2_ReorderControlStack(int);
-int __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_CreateElement(int, int, int);
-void __cdecl d2_PositionControl(int, int, int);
-int __cdecl d2_DestroyElement(int);
+void d2_ReorderControlStack(int);
+int d2_SetSlotVisibility(int, int);
+int d2_CreateElement(int, int, int);
+void d2_PositionControl(int, int, int);
+int d2_DestroyElement(int);
 
-void __cdecl d2_EvalCubicBezier2D(float*, float*, float*, float*, float, float*);
+void d2_EvalCubicBezier2D(float*, float*, float*, float*, float, float*);
 
 /* ADDRESS: GOLDTL 0x00584160 */
 /* ADDRESS: GOLDDE 0x00569ed0 */
-void __cdecl d2_UpdateTutorialArrow(int a0)
+void d2_UpdateTutorialArrow(int a0)
 {
 	char* o;
 	char* hdr;
@@ -33,8 +33,8 @@ void __cdecl d2_UpdateTutorialArrow(int a0)
 	}
 
 	{
-		int (__cdecl* cb)(int);
-		cb = *(int (__cdecl**)(int)) (hdr + 0x60);
+		int (* cb)(int);
+		cb = *(int (**)(int)) (hdr + 0x60);
 		if (cb != 0) {
 			int selection;
 			selection = cb(a0);

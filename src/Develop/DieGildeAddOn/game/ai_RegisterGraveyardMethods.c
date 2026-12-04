@@ -3,16 +3,16 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
-int __cdecl ai_StartGraveyardOwner(void);
-int __cdecl ai_StartHandleGrave(void);
-int __cdecl ai_StartUseSeance(void);
-int __cdecl ai_RunUseSeance(void);
+int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
+int ai_StartGraveyardOwner(void);
+int ai_StartHandleGrave(void);
+int ai_StartUseSeance(void);
+int ai_RunUseSeance(void);
 
 /* ADDRESS: GOLD 0x00490c00 */
 /* ADDRESS: GOLDTL 0x004901d0 */
 /* ADDRESS: GOLDDE 0x0047f080 */
-int __cdecl ai_RegisterGraveyardMethods(char* e)
+int ai_RegisterGraveyardMethods(char* e)
 {
 	AM_METHOD d;
 

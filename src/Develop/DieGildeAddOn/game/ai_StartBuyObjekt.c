@@ -6,17 +6,17 @@ extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(unsigned int);
-BUILDING_RECORD* __cdecl gm_SearchTable67(unsigned int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-short* __cdecl gm_ResolveEntityOwnerBuilding(short*);
-int __cdecl gm_GetSeasonTreasury(char*, char);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_FindRecordById(unsigned int);
+BUILDING_RECORD* gm_SearchTable67(unsigned int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+short* gm_ResolveEntityOwnerBuilding(short*);
+int gm_GetSeasonTreasury(char*, char);
+float gm_GetSeasonPrice(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x00497030 */
 /* ADDRESS: GOLDDE 0x00485ad0 */
-int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
+int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
 {
 	OBJECT_INSTANCE* rec;
 	BUILDING_RECORD* ent;

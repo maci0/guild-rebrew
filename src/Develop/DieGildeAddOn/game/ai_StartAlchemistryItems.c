@@ -37,10 +37,10 @@ extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
 extern char* ai_FeudTargetEntity;
 
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+unsigned short gm_RandomMod(int n);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
 /* Slot chooser for the execution scene. A fifteen-entry slot table is matched
  * against the entity's inventory; its total, blocked and free counts
@@ -48,7 +48,7 @@ int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, i
  * picked at random. */
 /* ADDRESS: GOLDTL 0x0048eba0 */
 /* ADDRESS: GOLDDE 0x0047da70 */
-int __cdecl ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
+int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 {
 	Slot slot[0xf];
 	Counts cnt;

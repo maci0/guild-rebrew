@@ -2,16 +2,16 @@ extern unsigned short* cut_ActivePlayerEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-char* __cdecl gm_FindEntityActiveItem(char* o);
+char* gm_FindEntityActiveItem(char* o);
 
-void __cdecl cm_AppendPacketFieldValue(int a, int b, int c, int* d);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cut_SpawnBombThrow(char* pos, int a, int b);
+void cm_AppendPacketFieldValue(int a, int b, int c, int* d);
+void cm_RequestChangeAttribute(void);
+void cut_SpawnBombThrow(char* pos, int a, int b);
 
 /* ADDRESS: GOLD 0x004d3a30 */
 /* ADDRESS: GOLDTL 0x004d4e30 */
 /* ADDRESS: GOLDDE 0x004c1d80 */
-void __cdecl cut_FinishPotThrow(char* e)
+void cut_FinishPotThrow(char* e)
 {
 	char* o;
 	char* q;

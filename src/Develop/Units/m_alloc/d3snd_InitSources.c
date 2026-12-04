@@ -1,12 +1,12 @@
 extern char g_677750[];
 #include <string.h>
 #include "Develop/Units/Msx/client_sound.h"
-extern void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
+extern void* m_alloc(unsigned int size, const char* file_and_line);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00418bc0 */
 /* ADDRESS: GOLDDE 0x00416950 */
-int __cdecl d3snd_InitSources(int a0)
+int d3snd_InitSources(int a0)
 {
 	int result;
 	unsigned int n;

@@ -26,7 +26,7 @@ extern unsigned int cm_CommandSyncEnd;
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandTick;
 
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 
 /* Gold pool and save trailer addresses verified at 0x00520340. */
 #if defined(REBREW_GOLD)
@@ -53,7 +53,7 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
  * absolute addresses. */
 /* ADDRESS: GOLDTL 0x005252d0 */
 /* ADDRESS: GOLDDE 0x0050e5a0 */
-int __cdecl ls_LoadCommandQueue(void* fp)
+int ls_LoadCommandQueue(void* fp)
 {
 	char* r;
 	int n;

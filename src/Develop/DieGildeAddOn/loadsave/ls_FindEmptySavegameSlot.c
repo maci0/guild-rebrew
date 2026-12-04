@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x005e0060 */
-int __cdecl ls_FindEmptySavegameSlot(int count, char *base)
+int ls_FindEmptySavegameSlot(int count, char *base)
 {
     int index;
     int *entry;

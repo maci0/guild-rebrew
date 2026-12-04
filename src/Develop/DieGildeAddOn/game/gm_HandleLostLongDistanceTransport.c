@@ -17,19 +17,19 @@ extern char gm_TownTable[];
 
 extern pos14_7f4c00 gm_GameTime;
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(unsigned short*, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+unsigned short* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(unsigned short*, int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
 
-int __cdecl gm_CheckEntityType(char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_CheckEntityType(char*);
+unsigned short gm_RandomMod(unsigned short);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b9bd0 */
 /* ADDRESS: GOLDDE 0x004a7c80 */
-int __cdecl gm_HandleLostLongDistanceTransport(int* a1)
+int gm_HandleLostLongDistanceTransport(int* a1)
 {
 	BUILDING_RECORD* x1;
 	char* x2;

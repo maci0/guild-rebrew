@@ -53,25 +53,25 @@ extern unsigned char* lpGebaeudeINST;
 extern int gm_MarketEntity;
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl gm_QueryEntities(int container, int a, ...);
-char* __cdecl gm_FindSlotById(int a, int b);
-int __cdecl gm_GetBuildingTypeCategory(int a);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-float __cdecl eval_ObjektPreis2Credits(int id, int a);
-int __cdecl gm_GetMsgObjektField(int a, int b);
-int __cdecl gm_eval_SlotVoll(int a, int b, int c);
-char* __cdecl gm_FindCityItemHolder(int id);
-char* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_FindRecordById(int id);
-void __cdecl gm_CalcEntityInventoryStats(int a, int* out);
+char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_FindNextFilteredEntity(void);
+char* gm_NextEntityQueryMatch(void);
+char* gm_QueryEntities(int container, int a, ...);
+char* gm_FindSlotById(int a, int b);
+int gm_GetBuildingTypeCategory(int a);
+float gm_GetSeasonPrice(int id, unsigned char a);
+float eval_ObjektPreis2Credits(int id, int a);
+int gm_GetMsgObjektField(int a, int b);
+int gm_eval_SlotVoll(int a, int b, int c);
+char* gm_FindCityItemHolder(int id);
+char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+char* he_fn_Handlung(void);
+char* gm_FindRecordById(int id);
+void gm_CalcEntityInventoryStats(int a, int* out);
 
 /* ADDRESS: GOLDTL 0x00485970 */
 /* ADDRESS: GOLDDE 0x00474920 */
-void __cdecl ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int skipSell)
+void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int skipSell)
 {
 	int building;
 	AI_THIEF_BUY_ENTRY* pa;

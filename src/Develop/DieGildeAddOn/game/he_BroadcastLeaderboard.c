@@ -11,10 +11,10 @@ extern char gm_CityDisplayNames[];
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(char*, int, int, int);
-void __cdecl gm_RankPlayers(int*, char*);
-int __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl gm_AmountToUnits(int, unsigned char);
+void gm_AddTime(char*, int, int, int);
+void gm_RankPlayers(int*, char*);
+int io_FormatTextBuffer(char*, char*, ...);
+int gm_AmountToUnits(int, unsigned char);
 
 #pragma pack(push, 1)
 typedef struct {
@@ -25,7 +25,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00559200 */
 /* ADDRESS: GOLDDE 0x0053f560 */
-void __cdecl he_BroadcastLeaderboard(char* o)
+void he_BroadcastLeaderboard(char* o)
 {
 	int n;
 	char g[0xbc];

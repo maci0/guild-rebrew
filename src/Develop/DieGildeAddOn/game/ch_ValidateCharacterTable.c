@@ -3,7 +3,7 @@ extern void* ch_CharacterSlots[];
 
 
 
-void __cdecl ch_ValidateCharacterTable(void)
+void ch_ValidateCharacterTable(void)
 {
 	int a;
 	int v;

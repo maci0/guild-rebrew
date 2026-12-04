@@ -10,7 +10,7 @@ extern void * d3_Direct3DDevice8;
 #endif
 
 /* ADDRESS: GOLDDE 0x00419950 */
-void __cdecl d3_PresentFrame(void)
+void d3_PresentFrame(void)
 {
 	void* obj;
 

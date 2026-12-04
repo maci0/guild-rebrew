@@ -4,12 +4,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* gm_MarketEntity;
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 #include "Develop/DieGildeAddOn/game/client_placement.h"
-int __cdecl d3_CollectUnusedSceneObjects(char*, char**);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-float __cdecl gm_RandomFloat01(void);
+int d3_CollectUnusedSceneObjects(char*, char**);
+unsigned short gm_RandomMod(int);
+void d3_TransformPoint(char* src, char* pos, float* out);
+float gm_RandomFloat01(void);
 
 
 /* Picks one entity of the list the key resolves to: the one nearest (with a
@@ -17,7 +17,7 @@ float __cdecl gm_RandomFloat01(void);
  * random non-empty entry. */
 /* ADDRESS: GOLDTL 0x004a48e0 */
 /* ADDRESS: GOLDDE 0x004932e0 */
-char* __cdecl gm_PickRandomOrNearestBuilding(char* u, int key)
+char* gm_PickRandomOrNearestBuilding(char* u, int key)
 {
 	char* list[0x100];
 	char text[0x40];

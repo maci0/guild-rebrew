@@ -4,13 +4,13 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void __cdecl gm_RemoveObjectByType(void* list, unsigned int id);
-void __cdecl gm_KillSpieler(unsigned int idx, int param);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+char* gm_QueryEntities(int a, int b, int c, int d, int e);
+void gm_RemoveObjectByType(void* list, unsigned int id);
+void gm_KillSpieler(unsigned int idx, int param);
 
 /* ADDRESS: GOLDDE 0x004db030 */
-int __cdecl ahm_HandleFireCommand(int cmd, int* ids, char* parent)
+int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 {
 	ENTITY_SLOT* entity;
 	char* query;

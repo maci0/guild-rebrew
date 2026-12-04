@@ -53,11 +53,11 @@ extern INPUT_DEVICE* io_KeyboardDevice;
 extern INPUT_SYSTEM* io_DirectInput;
 extern INPUT_SYSTEM* io_DirectInput;
 
-int __cdecl io_AcquireKeyboard(int acquire);
-int __cdecl io_AcquireMouse(int acquire);
-int __cdecl io_ReadRegistryDword(int a1, int a2);
+int io_AcquireKeyboard(int acquire);
+int io_AcquireMouse(int acquire);
+int io_ReadRegistryDword(int a1, int a2);
 #ifndef REBREW_SERVER
-int __cdecl io_TryReadRegistryDword(int a1, int value, int* out);
+int io_TryReadRegistryDword(int a1, int value, int* out);
 #endif
 
 #endif

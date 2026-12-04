@@ -3,25 +3,25 @@
 extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void* __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetForm(int dlg, int a);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
-void __cdecl d2_CreateGuiWindow(int w, int a, int b, int c);
-int __cdecl main_RunFrameLoop(void* fn, int name);
-int __cdecl d2_GetControlValue(int w);
-void __cdecl cm_BeginPacketFieldDelta(char* o, int v);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int c, void* p);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl d2_DestroyForm(int dlg);
+void* d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetForm(int dlg, int a);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int dlg, int a, int b);
+void d2_CreateGuiWindow(int w, int a, int b, int c);
+int main_RunFrameLoop(void* fn, int name);
+int d2_GetControlValue(int w);
+void cm_BeginPacketFieldDelta(char* o, int v);
+void cm_AppendPacketFieldDelta(int a, int b, int c, void* p);
+void cm_RequestChangeAttribute(void);
+int d2_DestroyForm(int dlg);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-void __cdecl d2_SetElementValue(int, ...);
+void d2_SetElementValue(int, ...);
 #define WECHSEL_FORM ((char*)0x62bb6c)
 #define WECHSEL_ACCEPT 0
 #define WECHSEL_VALUE d2_SetElementValue
@@ -34,7 +34,7 @@ void __cdecl d2_SetElementValue(int, ...);
 /* ADDRESS: GOLD 0x0059d420 */
 /* ADDRESS: GOLDTL 0x005a6570 */
 /* ADDRESS: GOLDDE 0x0058b280 */
-void __cdecl d2_RunWechselGebuehrenDialog(char* o)
+void d2_RunWechselGebuehrenDialog(char* o)
 {
     char* dlg;
     int id;

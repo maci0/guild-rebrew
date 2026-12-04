@@ -35,26 +35,26 @@ typedef struct Req55c270 {
 	char pad8[0x74];
 } Req55c270;
 
-extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern int __cdecl gm_CompareGameTime(char*, char*);
-extern unsigned char* __cdecl gm_QueryEntities(int, int, int, int);
-extern int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-extern int __cdecl cm_GetCommandStatus(int);
-extern char* __cdecl cm_GetCommandResult(int);
-extern void __cdecl cm_SendCopyEntityData(char*);
-extern char* __cdecl gm_FindBuildingOwner(char*);
-extern void __cdecl he_FreeAction(char*);
-extern void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-extern void __cdecl cm_RequestSysMessage(int, Req55c270*);
-extern void __cdecl io_FormatTextBuffer(char*, int, ...);
-extern void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
+extern char* gm_StartFilteredEntitySearch(int, int, int);
+extern int gm_CompareGameTime(char*, char*);
+extern unsigned char* gm_QueryEntities(int, int, int, int);
+extern int cm_SendSellObjekt(int, int, int, int, char, int);
+extern int cm_GetCommandStatus(int);
+extern char* cm_GetCommandResult(int);
+extern void cm_SendCopyEntityData(char*);
+extern char* gm_FindBuildingOwner(char*);
+extern void he_FreeAction(char*);
+extern void gm_AddTime(pos14_7f4c00*, int, int, int);
+extern void cm_RequestSysMessage(int, Req55c270*);
+extern void io_FormatTextBuffer(char*, int, ...);
+extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 
 /* Handles the follow-up action state of an entity: it looks the action record
  * up, reports it to the action handler and advances the entity's queue. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0055c270 */
 /* ADDRESS: GOLDDE 0x005424c0 */
-void __cdecl he_RunUpgradeDummy(char* o)
+void he_RunUpgradeDummy(char* o)
 {
 	unsigned char* rec;
 	BUILDING_RECORD* e;

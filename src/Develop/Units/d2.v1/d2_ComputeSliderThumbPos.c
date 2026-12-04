@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
-int __cdecl d2_GetBankEntry(int, int);
+int d2_GetBankEntry(int, int);
 
 extern char* d2_Controls;
 
@@ -20,7 +20,7 @@ typedef struct
 // SIZE 0x2f4
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00467870 */
-int __cdecl d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
+int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)
 {
 	int e;
 	D2_SHAPE_ENTRY* lo;

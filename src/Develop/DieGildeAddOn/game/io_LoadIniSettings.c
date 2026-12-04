@@ -34,7 +34,7 @@ extern char str_cur_res[8];
 
 /* ADDRESS: GOLDTL 0x005e1ca0 */
 /* ADDRESS: GOLDDE 0x005c3200 */
-void __cdecl io_LoadIniSettings(void)
+void io_LoadIniSettings(void)
 {
     unsigned char resIndex;
     unsigned int off;

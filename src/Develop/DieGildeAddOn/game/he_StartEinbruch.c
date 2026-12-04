@@ -2,15 +2,15 @@
 
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* Finds a record other than the entity whose 0xac field matches the entity's,
  * flags that entity, then copies the current selection into it. */
 /* ADDRESS: GOLDTL 0x00569f70 */
 /* ADDRESS: GOLDDE 0x0054ffb0 */
-void __cdecl he_StartEinbruch(char* action)
+void he_StartEinbruch(char* action)
 {
 	pos14_7f4c00* clockPtr;
 	char* cur;

@@ -1,8 +1,8 @@
-int __cdecl amt_ValidateOfficeApplication(unsigned char *arg);
+int amt_ValidateOfficeApplication(unsigned char *arg);
 
 /* ADDRESS: GOLDTL 0x004cc410 */
 /* ADDRESS: GOLDDE 0x004b9bf0 */
-int __cdecl cm_ExAssignOffice(char *a1, char *output)
+int cm_ExAssignOffice(char *a1, char *output)
 {
     int status;
 

@@ -19,13 +19,13 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern __int64 gm_TargetPersonTypeMask;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-int __cdecl ai_FindEntityInFavorRange(ENTITY_RECORD* p, int kind, F8 f, int c, float r, int* out);
+char* gm_LookupEntityRecordById(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
+int ai_FindEntityInFavorRange(ENTITY_RECORD* p, int kind, F8 f, int c, float r, int* out);
 
 /* ADDRESS: GOLDDE 0x00548c30 */
-void __cdecl he_AllocPruegelAction(char* action)
+void he_AllocPruegelAction(char* action)
 {
 	ENTITY_SLOT* actor;
 	BUILDING_RECORD* target;

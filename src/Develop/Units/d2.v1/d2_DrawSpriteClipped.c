@@ -10,12 +10,12 @@ typedef struct
 
 extern int d2_ResourceOffset;
 
-void* __cdecl d2_GetResourceData(int bild);
-void __cdecl d2_SetClipRect(int a, int b, int c, int d);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void* d2_GetResourceData(int bild);
+void d2_SetClipRect(int a, int b, int c, int d);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 
 /* ADDRESS: GOLDTL 0x00472fe0 */
-void __cdecl d2_DrawSpriteClipped(int x, int y, int bild, D2_CLIP_RECT_CTX* ctx)
+void d2_DrawSpriteClipped(int x, int y, int bild, D2_CLIP_RECT_CTX* ctx)
 {
 	char* font;
 

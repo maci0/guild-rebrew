@@ -14,10 +14,10 @@ extern int d2_CurrentWindowId;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0051c6b0 */
-void __cdecl d2_DrawPanelFrame(int wnd, int page, int icon)
+void d2_DrawPanelFrame(int wnd, int page, int icon)
 {
 	unsigned char* p;
 

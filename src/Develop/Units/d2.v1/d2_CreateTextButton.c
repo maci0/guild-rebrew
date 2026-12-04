@@ -32,15 +32,15 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 extern int d2_DefaultFont;
 
-int __cdecl d2_AllocGuiElement(void);
-int __cdecl d2_AllocateElement(void);
-int __cdecl d2_GetResourceData(int);
-void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_AddRefcount(int);
+int d2_AllocGuiElement(void);
+int d2_AllocateElement(void);
+int d2_GetResourceData(int);
+void d2_SetControlText(int, int);
+void d2_AddRefcount(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046bdf0 */
-int __cdecl d2_CreateTextButton(int x, int y, int a3, int a4)
+int d2_CreateTextButton(int x, int y, int a3, int a4)
 {
 	int idx;
 
@@ -65,7 +65,7 @@ int __cdecl d2_CreateTextButton(int x, int y, int a3, int a4)
 #else
 /* ADDRESS: GOLDTL 0x00468cf0 */
 /* ADDRESS: GOLDDE 0x0045c670 */
-int __cdecl d2_CreateTextButton(int x, int y, int resourceId, int text)
+int d2_CreateTextButton(int x, int y, int resourceId, int text)
 {
 	int idx;
 

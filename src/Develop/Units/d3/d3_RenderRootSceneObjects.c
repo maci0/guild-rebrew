@@ -38,10 +38,10 @@ typedef struct {
 	int f24;
 	int f28;
 } Particle4385e0;
-void* __cdecl m_PoolAlloc(void* head, int size, int max_items);
-void* __cdecl d3_GetObjectMesh(char* o, float* r);
-void __cdecl d3_SetRenderMaterialState(unsigned char a, unsigned char b, int c, unsigned char d, unsigned char e);
-void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
+void* m_PoolAlloc(void* head, int size, int max_items);
+void* d3_GetObjectMesh(char* o, float* r);
+void d3_SetRenderMaterialState(unsigned char a, unsigned char b, int c, unsigned char d, unsigned char e);
+void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
 extern void* d3_RenderNodePool;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
@@ -55,7 +55,7 @@ extern void* d3_RenderNodePool;
 #endif
 /* ADDRESS: GOLDTL 0x004385e0 */
 /* ADDRESS: GOLDDE 0x00431830 */
-unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
+unsigned char d3_RenderRootSceneObjects(int a0)
 {
 	Obj4385e0* v1;
 	Mesh4385e0* m;

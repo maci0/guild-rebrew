@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl cm_ResolveSpecialEntityId(int a, int b);
+int cm_ResolveSpecialEntityId(int a, int b);
 #define SLOT_DWORD(off) (*(int*)&((ENTITY_RECORD*)(gm_EntitySlotTable + (off)))->entity_id)
 #define SLOT_WORD(off) (*(unsigned short*)&((ENTITY_RECORD*)(gm_EntitySlotTable + (off)))->entity_index)
 
@@ -9,7 +9,7 @@ int __cdecl cm_ResolveSpecialEntityId(int a, int b);
  * Native body: 889 bytes at 0x004c8de0. */
 /* ADDRESS: GOLDTL 0x004c8de0 */
 /* ADDRESS: GOLDDE 0x004b65c0 */
-int __cdecl cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
+int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 {
 	char* p;
 	int* t;

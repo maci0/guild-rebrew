@@ -40,13 +40,13 @@ extern short gm_GameTimeTailWord;
 extern int gm_CurrentYear;
 extern unsigned char g_slot_table[414720];
 
-int __cdecl amt_FindOfficeSlotByType(int id, int* out);
-char* __cdecl amt_GetOfficeOverlord(int kind);
-float __cdecl amt_ScoreOfficeCandidate(unsigned char* a1, unsigned short* a2, int a3, int a4);
-void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
-int __cdecl amt_SendOfficeCommand(unsigned char a1, char* a2, char* a3, int a4, int a5);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl amt_SendSpecialOfficeSlot(int a1);
+int amt_FindOfficeSlotByType(int id, int* out);
+char* amt_GetOfficeOverlord(int kind);
+float amt_ScoreOfficeCandidate(unsigned char* a1, unsigned short* a2, int a3, int a4);
+void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+int amt_SendOfficeCommand(unsigned char a1, char* a2, char* a3, int a4, int a5);
+void cm_SendCopyEntityData(char* msg);
+void amt_SendSpecialOfficeSlot(int a1);
 
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */
@@ -61,7 +61,7 @@ void __cdecl amt_SendSpecialOfficeSlot(int a1);
 #endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
 /* ADDRESS: GOLDDE 0x0049b9e0 */
-void __cdecl amt_AssignSpecialOffices(void)
+void amt_AssignSpecialOffices(void)
 {
 	Hit4ad6a0 hits[4];
 	int info[6];

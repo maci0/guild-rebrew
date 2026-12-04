@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
 extern char* gm_MarketEntity;
-int __cdecl gm_QueryEntities(int, ...);
-int __cdecl gm_FindCityItemHolder(int);
-int __cdecl gm_GetStorageSlotCapacity(int, int);
-int __cdecl gm_GetMsgField(int, int);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
+int gm_QueryEntities(int, ...);
+int gm_FindCityItemHolder(int);
+int gm_GetStorageSlotCapacity(int, int);
+int gm_GetMsgField(int, int);
+float gm_GetSeasonPrice(int id, unsigned char a);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eedf0: addresses read from its body (D18) */
 #define ADDR_86805C 0xfc158b
@@ -34,7 +34,7 @@ float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 #endif
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDE 0x004eedf0 */
-int __cdecl gm_CollectItemSuppliers(int itemId)
+int gm_CollectItemSuppliers(int itemId)
 {
 	char* p;
 	int count;

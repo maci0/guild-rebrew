@@ -22,27 +22,27 @@ extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_ClearStatusTextSlots(void);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_RequestLinkEvidence(int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+int gm_FindMostWantedCrimeTarget(ENTITY_RECORD*, int, int*, int*);
+int gm_GetBuildingTechEffect(int, int, int);
+int d2_GetFormWindow(int, int);
+void d2_InitWindowBounds(int);
+void d2_CenterDialogWindows(int);
+void d2_ClearStatusTextSlots(void);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int, int);
+int main_RunFrameLoop(void*, int);
+void cm_RequestLinkEvidence(int, int);
+void cm_RequestModifyHealth(int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005c6110 */
-void __cdecl d2_ShowSchneidereiPlauschDialog(ENTITY_RECORD* other)
+void d2_ShowSchneidereiPlauschDialog(ENTITY_RECORD* other)
 {
 	int count;
 	int yes;

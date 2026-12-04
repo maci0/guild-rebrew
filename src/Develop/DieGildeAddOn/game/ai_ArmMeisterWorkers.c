@@ -7,11 +7,11 @@ extern char g_67e358[];
    record whose owner pointer equals the driver's, resolves its type row
    through 0x100e764/0x100e724 and reports the 0x39 event. */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_LookupWeaponSpec(int);
-int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
-void __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-int __cdecl sprintf(char*, char*, ...);
+int gm_QueryEntities(int, int, int, int);
+int gm_LookupWeaponSpec(int);
+int gm_CheckBuildingCategoryForItem(void*, int);
+void cm_SendSellObjekt(int, int, int, int, char, int);
+int sprintf(char*, char*, ...);
 
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -21,7 +21,7 @@ extern char* lpObjektePROT;
 extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x00489010 */
 /* ADDRESS: GOLDDE 0x00477ee0 */
-void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
+void ai_ArmMeisterWorkers(char* meister, char* building)
 {
 	char buf[0x400];
 	int m;

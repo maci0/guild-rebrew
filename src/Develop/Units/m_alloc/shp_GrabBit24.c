@@ -4,11 +4,11 @@ extern unsigned char shp_KeyColorBlue[3];
 extern unsigned int shp_KeyColorRedMask;
 extern char str_shp_t_ShapeHeader[18];
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void*);
-void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
-int __cdecl d2_CompareRgb(char*, char*);
-void __cdecl d2_WritePixelRgb(char*, char, char, char);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void*);
+void shp_WriteFrameOffsets(const void* src, char* hdr);
+int d2_CompareRgb(char*, char*);
+void d2_WritePixelRgb(char*, char, char, char);
 
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0
@@ -25,7 +25,7 @@ extern RGB_COLOR g_100f1a0;
    and return a right-sized copy. */
 /* ADDRESS: GOLD 0x00479f30 */
 /* ADDRESS: GOLDTL 0x00477590 */
-unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width,
+unsigned int* shp_GrabBit24(int originX, int originY, unsigned int width,
                                    unsigned int height, int pixels, char a5, int rowStride)
 {
     unsigned short minx;

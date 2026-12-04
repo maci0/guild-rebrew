@@ -6,12 +6,12 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-void __cdecl cm_SendCopyEntityData(char* msg);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004900b0 */
 /* ADDRESS: GOLDTL 0x0048f660 */
 /* ADDRESS: GOLDDE 0x0047e530 */
-int __cdecl ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
+int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
 {
 	char msg[0xf8];
 

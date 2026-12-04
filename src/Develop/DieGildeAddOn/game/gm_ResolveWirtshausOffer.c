@@ -22,18 +22,18 @@ typedef struct Deal {
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned char g_772628[];
 
-double __cdecl log10(double x);
+double log10(double x);
 
-int __cdecl gm_PickWirtshausGuest(int kind);
+int gm_PickWirtshausGuest(int kind);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_AmountToUnits(int a, unsigned char k);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
-float __cdecl gm_RandomFloat01(void);
+int gm_AmountToUnits(int a, unsigned char k);
+int gm_ConvertUnitsToAmount(int a, unsigned char k);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLD 0x004931f0 */
 /* ADDRESS: GOLDTL 0x004927c0 */
 /* ADDRESS: GOLDDE 0x00481670 */
-int __cdecl gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
+int gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 {
 	ENTITY_TABLE_ENTRY* d;
 	int k;

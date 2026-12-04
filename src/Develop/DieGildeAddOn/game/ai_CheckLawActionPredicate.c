@@ -1,14 +1,14 @@
 typedef struct Stat {
 	int v[8];
-	int(__cdecl* check)(int a, int kind, int* out);
+	int(* check)(int a, int kind, int* out);
 } Stat;
 // SIZE 0x24
 
-int __cdecl gm_GetLawEntry(int a, Stat* st);
+int gm_GetLawEntry(int a, Stat* st);
 
 /* ADDRESS: GOLDTL 0x004a8b70 */
 /* ADDRESS: GOLDDE 0x00496ec0 */
-int __cdecl ai_CheckLawActionPredicate(int unused1, int actor, char* ctx, int unused4, char* out)
+int ai_CheckLawActionPredicate(int unused1, int actor, char* ctx, int unused4, char* out)
 {
 	Stat st;
 

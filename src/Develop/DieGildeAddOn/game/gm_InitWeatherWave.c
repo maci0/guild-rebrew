@@ -30,13 +30,13 @@ extern int g_6ad62c;
 extern float g_6ad630;
 extern float g_6ad634;
 
-float __cdecl gm_RandomFloat01(void);
-double __cdecl sin(double);
-double __cdecl fabs(double);
+float gm_RandomFloat01(void);
+double sin(double);
+double fabs(double);
 #pragma intrinsic(sin, fabs)
 
 /* ADDRESS: GOLDDE 0x005c9b20 */
-void __cdecl gm_InitWeatherWave(int mode, int id, Vec24* a, Vec24* b)
+void gm_InitWeatherWave(int mode, int id, Vec24* a, Vec24* b)
 {
 	int i;
 

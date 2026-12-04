@@ -2,12 +2,12 @@
 
 
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-unsigned short* __cdecl gm_QueryEntities(int, int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
+unsigned short* gm_QueryEntities(int, int, int);
+unsigned short* gm_NextEntityQueryMatch(void);
+WEAPON_SPEC* gm_LookupWeaponSpec(int);
 
 /* ADDRESS: GOLDDE 0x004bbe20 */
-unsigned short* __cdecl gm_FindEntityActiveItem(char* entity)
+unsigned short* gm_FindEntityActiveItem(char* entity)
 {
 	unsigned short* p;
 	WEAPON_SPEC* r;

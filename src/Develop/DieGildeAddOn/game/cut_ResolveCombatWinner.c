@@ -20,10 +20,10 @@ extern int g_772f08;               /* 0x772f08, object count */
 extern char* d3_CombatFlagObjects[];           /* 0x9b9e40, object pointer table */
 extern char cut_ParticipantSlots[];            /* 0x9b0e20, 0x35c-byte player records */
 
-int __cdecl gm_LookupEntityRecordIn32SlotTable(int search_id);
-void* __cdecl gm_FindOrCreateEntitySlot(void* rec, char* entity);
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
-void __cdecl cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
+int gm_LookupEntityRecordIn32SlotTable(int search_id);
+void* gm_FindOrCreateEntitySlot(void* rec, char* entity);
+void d3_TransformPoint(char* object, float* in, float* out);
+void cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
 
 #ifdef REBREW_GOLD
 #define COMBAT_FLAG_OWNER_OFF 0x200
@@ -33,7 +33,7 @@ void __cdecl cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
 
 /* ADDRESS: GOLDTL 0x004d4f30 */
 /* ADDRESS: GOLDDE 0x004c1e80 */
-char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
+char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 {
     int countA;
     int nB;

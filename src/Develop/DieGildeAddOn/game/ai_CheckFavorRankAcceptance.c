@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a2);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-float __cdecl gm_RandomFloat01(void);
+int amt_GetEffectiveRoleLevel(unsigned short id, int a2);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004943e0 */
 /* ADDRESS: GOLDDE 0x00482ea0 */
-int __cdecl ai_CheckFavorRankAcceptance(ENTITY_SLOT* host, ENTITY_SLOT* guest)
+int ai_CheckFavorRankAcceptance(ENTITY_SLOT* host, ENTITY_SLOT* guest)
 {
 	int hostRank;
 	float score;

@@ -20,33 +20,33 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 
-extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern char* __cdecl gm_LookupEntityRecordById(int id);
-extern void __cdecl cm_SendCancelCharacterActions(int a1);
-extern void __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-extern void __cdecl he_AssignActionSlot(char*, char*, unsigned int, char*);
-extern void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-extern int __cdecl gm_IsEntityAtBuilding(char*, char*);
-extern int __cdecl gm_GetScaledEntitySkill(char*, int);
-extern int __cdecl gm_GetBuildingProtLevel(unsigned char*);
-extern void __cdecl he_FreeAction(char*);
-extern unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-extern int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);
-extern int __cdecl gm_GetMsgField(char*, char*);
-extern float __cdecl gm_GetSeasonPrice(int, unsigned char);
-extern void* __cdecl gm_NextEntityQueryMatch(void);
-extern int __cdecl gm_RandomMod(int);
-extern int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
-extern void __cdecl cm_RequestAllocWarEvent(char*, char*);
-extern char* __cdecl gm_FindBuildingOwner(char*);
-extern unsigned short* __cdecl gm_SetupEntityQuery(unsigned char*);
-extern int __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
-extern void __cdecl io_FormatTextBuffer(char*, int, ...);
-extern void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
+extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern char* gm_LookupEntityRecordById(int id);
+extern void cm_SendCancelCharacterActions(int a1);
+extern void ch_StartMovement(int, int, int, char*, int, char*);
+extern void he_AssignActionSlot(char*, char*, unsigned int, char*);
+extern void gm_AddTime(pos14_7f4c00*, int, int, int);
+extern int gm_IsEntityAtBuilding(char*, char*);
+extern int gm_GetScaledEntitySkill(char*, int);
+extern int gm_GetBuildingProtLevel(unsigned char*);
+extern void he_FreeAction(char*);
+extern unsigned short* gm_QueryEntities(int, int, ...);
+extern int gm_CalcPersonWealth(unsigned short raw_idx);
+extern int gm_GetMsgField(char*, char*);
+extern float gm_GetSeasonPrice(int, unsigned char);
+extern void* gm_NextEntityQueryMatch(void);
+extern int gm_RandomMod(int);
+extern int gm_GetBuildingTechEffect(unsigned char*, int, int);
+extern void cm_RequestAllocWarEvent(char*, char*);
+extern char* gm_FindBuildingOwner(char*);
+extern unsigned short* gm_SetupEntityQuery(unsigned char*);
+extern int gm_FindBuildingPrimarySlot(unsigned char*);
+extern void io_FormatTextBuffer(char*, int, ...);
+extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 
 /* ADDRESS: GOLDTL 0x0056aef0 */
 /* ADDRESS: GOLDDE 0x00550ef0 */
-void __cdecl he_RunGebSpionage(char* action)
+void he_RunGebSpionage(char* action)
 {
 	char* e;
 	char* q;

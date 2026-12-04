@@ -3,7 +3,7 @@
 extern Card_1007ce0 g_1007ce0[24];
 
 /* ADDRESS: GOLDTL 0x004a70c0 */
-int __cdecl gm_GetCardInHand(int player_idx, int card_slot, Card_1007ce0* out)
+int gm_GetCardInHand(int player_idx, int card_slot, Card_1007ce0* out)
 {
 	int idx;
 

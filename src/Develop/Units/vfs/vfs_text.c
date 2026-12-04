@@ -22,18 +22,18 @@ extern char* txt_TextEntries[];
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 
-int __cdecl txt_FindTextBank(const char* name);
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-void __cdecl vfs_fseek(void* f, int off, int whence);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* f);
-void __cdecl CloseVfsStream(void* f);
-int* __cdecl m_alloc(int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
+int txt_FindTextBank(const char* name);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void vfs_fseek(void* f, int off, int whence);
+int vfs_ReadData(char* buf, int size, int count, char* f);
+void CloseVfsStream(void* f);
+int* m_alloc(int size, const char* tag);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x0042e2e0 */
 /* ADDRESS: GOLDTL 0x0042d630 */
 /* ADDRESS: GOLDDE 0x004275d0 */
-int __cdecl txt_FindTextBank(const char* name)
+int txt_FindTextBank(const char* name)
 {
 	int i;
 
@@ -49,7 +49,7 @@ int __cdecl txt_FindTextBank(const char* name)
 /* ADDRESS: GOLD 0x0042e360 */
 /* ADDRESS: GOLDTL 0x0042d6b0 */
 /* ADDRESS: GOLDDE 0x00427650 */
-int __cdecl txt_ReloadTextFile(const char* name)
+int txt_ReloadTextFile(const char* name)
 {
 	int idx;
 	void* f;

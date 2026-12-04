@@ -27,45 +27,45 @@ extern int g_14ab738;
 extern int g_14b5278;
 extern char str_empty[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, void*, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl gm_SumContainerCredits(int);
-void __cdecl d2_PopulateGeldleiheRows(void*, int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl he_fn_Handlung(void);
-void __cdecl ResetDisplayCounters(void);
-int __cdecl d2_PopulateInventoryGrid(int, ListRow*, int, int, char);
-int __cdecl d2_FindSelectedListRow(ListRow*);
-int __cdecl d2_ConfirmExchangeGoods(char*, int, int, unsigned char);
-void __cdecl d2_ClearSelectedControl(void);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-int __cdecl d2_CountActiveListRows(ListRow*);
-void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetLabelText(int, void*);
-void __cdecl d2_ScrollWindow(int, int, int);
-void __cdecl d2_RunWechselGebuehrenDialog(char*);
-void __cdecl d2_ShowMoneyExchangeDialog(char*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+int d2_DrawPanelFrame(int, int, int);
+int d2_EqualizeWindowButtonWidths(int, int, void*, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int gm_SumContainerCredits(int);
+void d2_PopulateGeldleiheRows(void*, int, int, int);
+void d2_SetElementEnabled(int, int);
+void d2_DestroyForm(int);
+void d3_EndCameraAndUiMode(void);
+int he_StartHandlungSearch(int, int, int);
+int he_fn_Handlung(void);
+void ResetDisplayCounters(void);
+int d2_PopulateInventoryGrid(int, ListRow*, int, int, char);
+int d2_FindSelectedListRow(ListRow*);
+int d2_ConfirmExchangeGoods(char*, int, int, unsigned char);
+void d2_ClearSelectedControl(void);
+void d2_CreateGuiWindow(int, int, int, int);
+int d2_CountActiveListRows(ListRow*);
+void d2_SetSlotVisibility(int, int);
+void d2_SetLabelText(int, void*);
+void d2_ScrollWindow(int, int, int);
+void d2_RunWechselGebuehrenDialog(char*);
+void d2_ShowMoneyExchangeDialog(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-void __cdecl d2_DrawWindowFrame(int, int, int);
-int __cdecl d2_ShowTxt(short, short, char*, int);
-void __cdecl d2_ApplyElementEnabled(int, int);
-void __cdecl d2_ResetSelectedControl(void);
-void __cdecl d2_SetElementValue(int, ...);
-int __cdecl gm_SumContainerGold(int);
-void __cdecl d2_BuildItemList(void*, int, int, int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
+void d2_DrawWindowFrame(int, int, int);
+int d2_ShowTxt(short, short, char*, int);
+void d2_ApplyElementEnabled(int, int);
+void d2_ResetSelectedControl(void);
+void d2_SetElementValue(int, ...);
+int gm_SumContainerGold(int);
+void d2_BuildItemList(void*, int, int, int);
+void d2_SetElementEnabledVisibility(int, int);
 #define gm_SumContainerCredits gm_SumContainerGold
 #define d2_PopulateGeldleiheRows d2_BuildItemList
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
@@ -110,7 +110,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
 /* ADDRESS: GOLDDE 0x0058b590 */
-void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
+void d2_RunGeldleiheWechselDialog(char* obj)
 {
 	ListRow list1[16];
 	ListRow list2[16];

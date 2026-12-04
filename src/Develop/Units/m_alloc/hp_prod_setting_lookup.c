@@ -12,7 +12,7 @@ extern Node* hp_ProdEntryList;
 
 /* ADDRESS: GOLDTL 0x005b1a80 */
 /* ADDRESS: GOLDDE 0x00596480 */
-char* __cdecl hp_FindProdSettingNode(int key)
+char* hp_FindProdSettingNode(int key)
 {
 	char* p;
 
@@ -26,13 +26,13 @@ char* __cdecl hp_FindProdSettingNode(int key)
 	return 0;
 }
 
-void __cdecl hp_UpdateProdSetting(int a, char* o);
+void hp_UpdateProdSetting(int a, char* o);
 
 
 /* ADDRESS: GOLD 0x005a89a0 */
 /* ADDRESS: GOLDTL 0x005b1e20 */
 /* ADDRESS: GOLDDE 0x00596820 */
-void __cdecl hp_SyncProdSetting(char* p)
+void hp_SyncProdSetting(char* p)
 {
 	char* o;
 
@@ -42,14 +42,14 @@ void __cdecl hp_SyncProdSetting(char* p)
 	}
 }
 
-float __cdecl gm_NextLCGFloat(int* rng);
+float gm_NextLCGFloat(int* rng);
 extern float flt_100_0;
 
 
 /* ADDRESS: GOLD 0x005a89c0 */
 /* ADDRESS: GOLDTL 0x005b1e40 */
 /* ADDRESS: GOLDDE 0x00596840 */
-int __cdecl hp_PickWeightedProdItem(char* p)
+int hp_PickWeightedProdItem(char* p)
 {
 	char* o;
 	int thr;

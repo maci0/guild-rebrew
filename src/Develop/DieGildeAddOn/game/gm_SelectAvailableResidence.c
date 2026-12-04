@@ -3,15 +3,15 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct { int word[2]; } QUERY_LIMIT;
-int __cdecl gm_GetBuildingSlotLimits(int, int*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d3_TransformPoint(int, int, float*);
-int __cdecl gm_RandomMod(unsigned short);
+int gm_GetBuildingSlotLimits(int, int*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindNextFilteredEntity(void);
+void d3_TransformPoint(int, int, float*);
+int gm_RandomMod(unsigned short);
 
 /* Inferred name; native Gold available-residence selection. */
 /* ADDRESS: GOLD 0x004fd820 */
-char* __cdecl gm_SelectAvailableResidence(int unused, int nearEntity)
+char* gm_SelectAvailableResidence(int unused, int nearEntity)
 {
 	BUILDING_RECORD* e;
 	char* best;

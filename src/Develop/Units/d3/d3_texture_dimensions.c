@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0044cba0 */
 /* ADDRESS: GOLDDE 0x00442b90 */
-unsigned char __cdecl d3_IsPowerOfTwo(int value)
+unsigned char d3_IsPowerOfTwo(int value)
 {
 	int i;
 	int n;
@@ -21,11 +21,11 @@ unsigned char __cdecl d3_IsPowerOfTwo(int value)
 
 #include <string.h>
 
-char* __cdecl d3_ResolveTexturePath(int tex);
-unsigned char __cdecl vfs_ReadBmpInfo(char* name, int* w, int* h, int z);
+char* d3_ResolveTexturePath(int tex);
+unsigned char vfs_ReadBmpInfo(char* name, int* w, int* h, int z);
 
 /* ADDRESS: GOLDDE 0x00442bc0 */
-int __cdecl d3_ValidateTextureDimensions(int tex, char verbose)
+int d3_ValidateTextureDimensions(int tex, char verbose)
 {
 	char* name;
 	int h;

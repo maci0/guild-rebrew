@@ -1,10 +1,10 @@
 #include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x00476850 */
-void __cdecl d2_FreeOverlaySprite(void* node)
+void d2_FreeOverlaySprite(void* node)
 {
     int i;
 

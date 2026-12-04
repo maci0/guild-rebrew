@@ -15,10 +15,10 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 extern unsigned char* lpGebaeudePROT;
 
-void __cdecl ch_PreloadCharacterMotions(char* view, int n, ...);
+void ch_PreloadCharacterMotions(char* view, int n, ...);
 
 /* ADDRESS: GOLDDE 0x00501110 */
-void __cdecl ch_PreloadBuildingMotions(unsigned char* home)
+void ch_PreloadBuildingMotions(unsigned char* home)
 {
 	BuildingMotionSet* s;
 	int k;

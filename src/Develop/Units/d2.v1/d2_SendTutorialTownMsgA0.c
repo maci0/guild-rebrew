@@ -2,7 +2,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x114
@@ -32,11 +32,11 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-int __cdecl amt_ProcessOfficeElections(void);
-void __cdecl cm_EnqueueStagedPacket(Msg*);
+int amt_ProcessOfficeElections(void);
+void cm_EnqueueStagedPacket(Msg*);
 
 /* ADDRESS: GOLDDE 0x00565cc0 */
-void __cdecl d2_SendTutorialTownMsgA0(int a)
+void d2_SendTutorialTownMsgA0(int a)
 {
 	Msg msg;
 	int i;

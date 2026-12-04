@@ -23,10 +23,10 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int kind);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int kind);
 
 /* ADDRESS: GOLDDE 0x004db5c0 */
-int __cdecl gm_NotifyDomizilCallback(Set* p)
+int gm_NotifyDomizilCallback(Set* p)
 {
 	int i;
 	int mode;

@@ -2,11 +2,11 @@
 
 #include "Develop/Units/d3/d3_animation.h"
 
-char* __cdecl StripPathAndExt(char* path);
-char* __cdecl d3_FindAnimByName(const char* name);
-char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
-char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
-char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop);
+char* StripPathAndExt(char* path);
+char* d3_FindAnimByName(const char* name);
+char* d3_LoadAnimStream(char* path, char* name, char loop);
+char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
+char* d3_LoadObjectAnim(char* path, char* object, char loop);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -15,7 +15,7 @@ char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop);
  * animation named "<prefix><name>.oam" when no stream context is set. */
 /* ADDRESS: GOLDTL 0x00412f10 */
 /* ADDRESS: GOLDDE 0x00411680 */
-int __cdecl d3_ApplyObjectAnimation(char* obj, char* name, int flags)
+int d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 {
 	D3_ANIMATION_OPTIONS opt;
 	char* stream;

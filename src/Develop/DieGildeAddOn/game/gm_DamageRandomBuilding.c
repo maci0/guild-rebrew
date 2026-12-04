@@ -3,18 +3,18 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[]; extern unsigned char gm_ActiveTownIndex;
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_GetBuildingTypeCategory(int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+unsigned short* gm_LookupEntityRecordById(int);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_FindNextFilteredEntity(void);
+int gm_GetBuildingTypeCategory(int);
+unsigned short gm_RandomMod(int);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004ba9f0 */
 /* ADDRESS: GOLDDE 0x004a8a90 */
-int __cdecl gm_DamageRandomBuilding(int* noticeRequest)
+int gm_DamageRandomBuilding(int* noticeRequest)
 {
 	char buf[0x100];
 	char* ents[16];

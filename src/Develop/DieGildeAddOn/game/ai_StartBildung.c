@@ -10,16 +10,16 @@ typedef struct {
 	int f5;
 } Out495a80;
 
-int __cdecl ai_SelectBestMethod(int, int, int, Out495a80*, Out495a80*);
-int __cdecl gm_CheckPrivilege(int, char*, int*);
-int __cdecl gm_GetCitySkillAverage(int); /* 0x4fbd20, metadata name is stale */
-int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
+int ai_SelectBestMethod(int, int, int, Out495a80*, Out495a80*);
+int gm_CheckPrivilege(int, char*, int*);
+int gm_GetCitySkillAverage(int); /* 0x4fbd20, metadata name is stale */
+int gm_QueryEntities(int, int, int, int);
+int he_StartHandlungSearch(int, int, int, int, int);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x00495a80 */
 /* ADDRESS: GOLDDE 0x00484520 */
-int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
+int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
 {
 	int left;
 	int i;

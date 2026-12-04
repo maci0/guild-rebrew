@@ -27,26 +27,26 @@ typedef struct {
 	int bild;
 	unsigned int count;
 	int element;
-	int (__cdecl *create)(void*, int, void*, void*);
-	void (__cdecl *present)(int, int, int, int, void*);
+	int (*create)(void*, int, void*, void*);
+	void (*present)(int, int, int, int, void*);
 } TabRec_5ccca0;
 
 extern TabRec_5ccca0 g_6ac8a8[];
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
-void __cdecl d2_SetElementWidth(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl d2_ClearTabGroups(void);
-void __cdecl d2_UpdateMatchAttitudeBars(int, int, void*);
+int d2_AddWindowTextButton(int, int, int, int, int);
+void d2_SetElementWidth(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetFormVisibility(int, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+void d2_ClearAndScrollSubform(int, int, int);
+void d2_ClearTabGroups(void);
+void d2_UpdateMatchAttitudeBars(int, int, void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 #define D2_TAB_WIN_IDLE(w) (*(int*) ((char*)&((GuiWin*)d2_Windows)[(w)] + 0x250) == 0)
@@ -56,7 +56,7 @@ void __cdecl d2_UpdateMatchAttitudeBars(int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005ccca0 */
 /* ADDRESS: GOLDDE 0x005ae730 */
-int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
+int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 {
 	SelRow_5ccca0 rows[16];
 	void* cur;
@@ -254,7 +254,7 @@ int __cdecl d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int cal
 						d2_DialogCloseRequested = 1;
 					} else {
 						d2_SetFormVisibility(h, 0);
-						if (((int (__cdecl*) (void*, int)) callback)(
+						if (((int (*) (void*, int)) callback)(
 									rows[i].ent, 0) != 0) {
 							result = (int) rows[i].ent;
 						} else {

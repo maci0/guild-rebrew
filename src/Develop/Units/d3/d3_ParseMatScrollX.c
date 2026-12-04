@@ -1,10 +1,10 @@
 
 
-int __cdecl strtok(int, void*);
-int __cdecl atoi(int);
+int strtok(int, void*);
+int atoi(int);
 
 extern char str_space[];
-void __cdecl d3_ParseMatScrollX(int unused, char* ctx)
+void d3_ParseMatScrollX(int unused, char* ctx)
 {
 	char v;
 

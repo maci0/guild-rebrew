@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 void *memset(void *, int, unsigned int);
-int __cdecl gm_IsSlotLivingPerson(int);
-int __cdecl cm_SendCopyEntityData(void *);
+int gm_IsSlotLivingPerson(int);
+int cm_SendCopyEntityData(void *);
 
 #include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
@@ -25,7 +25,7 @@ extern short gm_GameTimeTailWord;
 
 /* ADDRESS: GOLDTL 0x004b1740 */
 /* ADDRESS: GOLDDE 0x0049fa60 */
-int __cdecl he_ScheduleSellObjektForPersons(void)
+int he_ScheduleSellObjektForPersons(void)
 {
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;

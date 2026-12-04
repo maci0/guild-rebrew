@@ -7,11 +7,11 @@ extern char gm_EntityIdField[];
 
 
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597300 */
-void __cdecl amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* third)
+void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* third)
 {
 	if (second->entity_state.c == 6) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x1dcc, first->entity_index.u16, third->entity_index.u16);

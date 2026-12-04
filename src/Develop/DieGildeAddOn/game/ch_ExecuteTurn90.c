@@ -40,19 +40,19 @@ typedef struct {
 extern float d3_UnitAxisVectors[3];
 extern double g_6628f0;
 
-void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
+void d3_TransformDirection(char*, float*, float*);
+float d3_SignedPlanarAngle(float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
-void __cdecl d3_FreeObjectAnimation(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-void __cdecl d3_SetObjectRotation(char*, float*);
+int d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
+void d3_FreeObjectAnimation(char*);
+void d3_RemoveObjectAnimation(char*, char*);
+void d3_SetObjectRotation(char*, float*);
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDTL 0x004079f0 */
 /* ADDRESS: GOLDDE 0x00406b90 */
-void __cdecl ch_ExecuteTurn90(char* task)
+void ch_ExecuteTurn90(char* task)
 {
 	D3_OBJ_ANIM_FRAME frames[2];
 	int type;

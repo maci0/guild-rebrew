@@ -5,13 +5,13 @@ extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char txt_TextRecords[];
 
-extern int __cdecl CloseVfsStream(void* stream);
-extern int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-extern int __cdecl vfs_fseek(char* stream, int offset, int origin);
-extern void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
-extern int __cdecl ReportClientMessage(char* text);
+extern int CloseVfsStream(void* stream);
+extern int vfs_ReadData(char* buf, int size, int count, char* stream);
+extern int vfs_fseek(char* stream, int offset, int origin);
+extern void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
+extern void* m_alloc(unsigned int size, const char* tag);
+extern void m_FreeTracked(void* ptr);
+extern int ReportClientMessage(char* text);
 
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
@@ -28,7 +28,7 @@ extern int __cdecl ReportClientMessage(char* text);
 
 /* ADDRESS: GOLDTL 0x0042d880 */
 /* ADDRESS: GOLDDE 0x00427820 */
-unsigned int __cdecl txt_loadTextFile(char* name)
+unsigned int txt_loadTextFile(char* name)
 {
 	int a;
 	int b;

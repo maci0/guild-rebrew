@@ -10,19 +10,19 @@ typedef struct Seq {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_CollectCardGameAnte(void);
-void __cdecl gm_DealInitialCards(void);
-void __cdecl gm_EvaluateCardGameBoard(void);
-void __cdecl gm_PickCardGameBet(void);
-void __cdecl ai_EvaluateCardGameFold(void);
-void __cdecl gm_DealFourthCard(void);
-void __cdecl gm_CollectCardGameBets(void);
-void __cdecl ai_PlayCardGameTurn(void);
-void __cdecl gm_DealFifthCard(void);
-void __cdecl gm_SettleCardGameRound(void);
+void gm_CollectCardGameAnte(void);
+void gm_DealInitialCards(void);
+void gm_EvaluateCardGameBoard(void);
+void gm_PickCardGameBet(void);
+void ai_EvaluateCardGameFold(void);
+void gm_DealFourthCard(void);
+void gm_CollectCardGameBets(void);
+void ai_PlayCardGameTurn(void);
+void gm_DealFifthCard(void);
+void gm_SettleCardGameRound(void);
 
 /* ADDRESS: GOLDDE 0x00495950 */
-short __cdecl gm_StepCardGameRound(void)
+short gm_StepCardGameRound(void)
 {
 	switch (((Seq*)g_1007cd4)->state) {
 	case 0:

@@ -6,30 +6,30 @@ extern char* d2_Controls;
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CreateRadioGroup(int);
-int __cdecl d2_CreateWindowTextButton(int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_GetFormWindow(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputState(void);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl main_RunFrameLoop(void* fn, int arg);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CreateRadioGroup(int);
+int d2_CreateWindowTextButton(int, int, int);
+char* gm_QueryEntities(int, int, int, ...);
+void d2_AddToRadioGroup(int, int);
+void d2_SelectRadioGroup(int, int);
+void d2_ResetSelectionAndInput(void);
+int d2_ClearWindowChildren(int, int);
+int d2_GetFormWindow(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
+void io_ClearInputState(void);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int main_RunFrameLoop(void* fn, int arg);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_RadioGroupItems[1];
 /* ADDRESS: GOLDTL 0x004bec20 */
 /* ADDRESS: GOLDDE 0x004ac7a0 */
-unsigned int __cdecl d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
+unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 {
 	int handles[7];
 	int ids[7];

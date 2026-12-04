@@ -21,26 +21,26 @@ extern char s_6a9748[];
 extern char s_6a9714[];
 extern char s_6a96d8[];
 
-int __cdecl gv_CanHireGraveyardWorker(int, int*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_CallScriptFunction(int, int, char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gv_CanHireGraveyardWorker(int, int*);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+int sprintf(char*, const char*, ...);
+int evt_LoadGfxScript(char*);
+void evt_CallScriptFunction(int, int, char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005730b0 */
-int __cdecl d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
+int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 {
 	int cancel;
 	int info;

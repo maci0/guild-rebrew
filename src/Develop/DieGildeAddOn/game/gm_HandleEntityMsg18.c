@@ -2,22 +2,22 @@
 extern char gm_EntityIdField[];
 #include <string.h>
 
-extern unsigned char gm_ActiveTownIndex; extern double dbl_2_0; extern double dbl_0_01; extern void* __cdecl gm_LookupEntityRecordById(unsigned int);
-extern int __cdecl gm_HasActiveSpecialObject(void*, int);
-extern void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern void* __cdecl gm_FindNextFilteredEntity(void);
-unsigned short __cdecl gm_RandomMod(int);
+extern unsigned char gm_ActiveTownIndex; extern double dbl_2_0; extern double dbl_0_01; extern void* gm_LookupEntityRecordById(unsigned int);
+extern int gm_HasActiveSpecialObject(void*, int);
+extern void* gm_StartFilteredEntitySearch(int, int, int);
+extern void* gm_FindNextFilteredEntity(void);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int __cdecl io_FormatTextBuffer(char*, int, int);
-extern void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-extern void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
-extern void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+extern int io_FormatTextBuffer(char*, int, int);
+extern void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+extern void he_PostEntityMessage(int, int, void*, int, int, int);
+extern void cm_RequestCopyEntityData(int, int, int, int);
 
 /* Collects the entity ids in the given building's filter chain, drops repeated
  * ids, emits the remaining ones and announces the building's road segment. */
 /* ADDRESS: GOLDTL 0x004b7f70 */
 /* ADDRESS: GOLDDE 0x004a6020 */
-int __cdecl gm_HandleEntityMsg18(unsigned int* request)
+int gm_HandleEntityMsg18(unsigned int* request)
 {
 	ENTITY_SLOT* ent;
 	int r;

@@ -3,11 +3,11 @@
 extern char sb_LogBuffer[256];
 extern int g_0063319c;
 extern int* sb_BankListHead;
-char* __cdecl sb_FindVoiceBySample(int, int*);
-void __cdecl sb_StopVoice(void*, int);
+char* sb_FindVoiceBySample(int, int*);
+void sb_StopVoice(void*, int);
 #define I32(p) (*(int*)(p))
 /* ADDRESS: GOLD 0x00426ba0 */
-int __cdecl sb_UnloadSampleBank(char* target)
+int sb_UnloadSampleBank(char* target)
 {
     char* previous;
     char* bank;

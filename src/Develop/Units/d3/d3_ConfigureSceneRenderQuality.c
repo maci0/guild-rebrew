@@ -21,15 +21,15 @@ extern unsigned int g_104061c;
 extern Flags d3_RenderQualityFlags;
 extern unsigned char g_6b7ff8;
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ResetSceneAuxSlots(void);
-void __cdecl d3_ReleaseAllShadowTextures(void);
-void __cdecl d3_AllocShadowTextures(void);
-void __cdecl d3_SetFloorMipmapping(unsigned char);
+void d3_SelectSceneContext(int, int);
+void d3_ResetSceneAuxSlots(void);
+void d3_ReleaseAllShadowTextures(void);
+void d3_AllocShadowTextures(void);
+void d3_SetFloorMipmapping(unsigned char);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x004325a0 */
-void __cdecl d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3, unsigned int a4, SCENE_PROGRESS progress)
+void d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3, unsigned int a4, SCENE_PROGRESS progress)
 {
 	int save;
 	unsigned int i;

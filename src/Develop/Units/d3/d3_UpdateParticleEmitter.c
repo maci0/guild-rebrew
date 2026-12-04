@@ -7,10 +7,10 @@ extern double g_662ad8;
 extern double g_662ae0;
 extern double g_662ae8;
 
-int __cdecl rand(void);
+int rand(void);
 
 /* ADDRESS: GOLDTL 0x00417570 */
-unsigned char __cdecl d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
+unsigned char d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now)
 {
 	char* rec;
 	int i;

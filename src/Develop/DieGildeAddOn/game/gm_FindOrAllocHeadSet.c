@@ -10,10 +10,10 @@
 
 
 
-void __cdecl gm_ResolveHeadSetIcons(HEAD_SET*);
+void gm_ResolveHeadSetIcons(HEAD_SET*);
 
 /* ADDRESS: GOLDDE 0x004e9500 */
-HEAD_SET* __cdecl gm_FindOrAllocHeadSet(int which, int key)
+HEAD_SET* gm_FindOrAllocHeadSet(int which, int key)
 {
 	HEAD_SET* base;
 	int i;

@@ -12,7 +12,7 @@ extern float g_1042a10;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043a000 */
-char* __cdecl d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
+char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 {
     char* model;
     char* page;
@@ -55,7 +55,7 @@ char* __cdecl d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 #else
 /* ADDRESS: GOLDTL 0x004382e0 */
 /* ADDRESS: GOLDDE 0x00431530 */
-int __cdecl d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
+int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 {
 	float dx;
 	float dy;

@@ -10,20 +10,20 @@ extern int g_14ad0f8;
 extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_RunGelageDialog(char*);
-void __cdecl d2_RunProductionTradeDialog(char*);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_RunMetalProduktionDialog(char*);
-void __cdecl d2_RunWorkerTrainingDialog(char*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+int gm_QueryEntities(int, int, int, int, int);
+void d3_UpdateBuildingInteriorState(void);
+void d2_ShowLagerOptions(char*, int);
+void d2_RunGelageDialog(char*);
+void d2_RunProductionTradeDialog(char*);
+void d2_OpenTransportPanel(char*);
+void d2_RunMetalProduktionDialog(char*);
+void d2_RunWorkerTrainingDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00581de0 */
-void __cdecl d2_RunSteinbruchInteriorHud(char* e)
+void d2_RunSteinbruchInteriorHud(char* e)
 {
 	int gelage;
 	int transport;

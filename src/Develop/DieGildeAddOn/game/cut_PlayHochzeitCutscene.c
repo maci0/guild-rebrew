@@ -4,28 +4,28 @@ extern int cut_EventLoopFlags, d2_SuppressOverlay;
 extern char str_empty[];
 extern char str_dollar_C[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_IncrementMissionActionCount(char*, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-char* __cdecl gm_SelectEntityHeadSet(int);
-int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char*, int);
-void __cdecl cut_StartSceneCutscene(char*);
-void __cdecl msx_StartMusicIfAllowed(char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl evt_StartGfxScript(char*, char*);
-int __cdecl cut_WaitForTimeoutOrInput(int, int, int*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d3snd_PlaySoundEffectIfAllowed(int, int, char*, int);
-int __cdecl sb_CheckVoicePlaying(int);
-int __cdecl cut_WaitForScriptOrInput(int, void*, int*);
-int __cdecl cut_ReleaseSceneContexts(int*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void gm_IncrementMissionActionCount(char*, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+char* gm_SelectEntityHeadSet(int);
+int sb_LoadLocalizedSampleBankIfAllowed(char*, int);
+void cut_StartSceneCutscene(char*);
+void msx_StartMusicIfAllowed(char*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetFormVisibility(int, int);
+int evt_StartGfxScript(char*, char*);
+int cut_WaitForTimeoutOrInput(int, int, int*);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d3snd_PlaySoundEffectIfAllowed(int, int, char*, int);
+int sb_CheckVoicePlaying(int);
+int cut_WaitForScriptOrInput(int, void*, int*);
+int cut_ReleaseSceneContexts(int*);
 
 /* ADDRESS: GOLDTL 0x004e2090 */
 /* ADDRESS: GOLDDE 0x004ceaa0 */
-void __cdecl cut_PlayHochzeitCutscene(int event)
+void cut_PlayHochzeitCutscene(int event)
 {
 	ENTITY_SLOT* entity1;
 	ENTITY_SLOT* entity2;

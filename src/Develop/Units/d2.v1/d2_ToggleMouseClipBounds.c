@@ -1,6 +1,6 @@
 extern int d2_MouseRightBoundary, d2_MouseBottomBoundary, g_6b5c80, d2_MouseTopBoundary;
 /* ADDRESS: GOLDTL 0x004127a0 */
-void __cdecl d2_ToggleMouseClipBounds(int save)
+void d2_ToggleMouseClipBounds(int save)
 {
 	int a;
 	int b;

@@ -36,19 +36,19 @@ typedef struct VFS_DIR {
 } VFS_DIR;
 
 
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
-int __cdecl vfs_CompareNames(const char*, const char*);
+void* m_alloc(unsigned int, const char*);
+void m_FreeTracked(void*);
+int vfs_CompareNames(const char*, const char*);
 /* Native Gold directory-tree, pool and helper entry views. */
 #define g_vfs_root (*(VFS_DIR **) &vfs_RootDir)
 #define g_vfs_item_pool vfs_ItemPool
 #define g_file_extension_names ((const char *)0x5eba40)
-#define vfs_FindFile ((VFS_FILE *(__cdecl *)(const char *, VFS_DIR *, VFS_DIR **, char))0x42ee60)
-#define vfs_GetDirPath ((char *(__cdecl *)(VFS_DIR *, VFS_DIR *, char *))0x42fbf0)
-#define m_PoolAlloc ((void *(__cdecl *)(void *, int, int))0x422a20)
+#define vfs_FindFile ((VFS_FILE *(*)(const char *, VFS_DIR *, VFS_DIR **, char))0x42ee60)
+#define vfs_GetDirPath ((char *(*)(VFS_DIR *, VFS_DIR *, char *))0x42fbf0)
+#define m_PoolAlloc ((void *(*)(void *, int, int))0x422a20)
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
-void __cdecl vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
+void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
 {
 	VFS_FILE* f;
 	VFS_FILE* mem;

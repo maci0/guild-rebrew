@@ -33,12 +33,12 @@ extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00633f00 */
 extern int g_6b8af0;
 
-void __cdecl d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource);
-SCENE_RESOURCE* __cdecl d3_LoadTexture(const char* name, unsigned int style,
+void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource);
+SCENE_RESOURCE* d3_LoadTexture(const char* name, unsigned int style,
     unsigned char flags, unsigned char control);
-void __cdecl d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
-void __cdecl d3_ReplaceOwnerTexture(char* owner, const char* name);
-void __cdecl fcn_00460210(char* name, SCENE_RESOURCE* resource);
-void __cdecl d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
+void d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
+void d3_ReplaceOwnerTexture(char* owner, const char* name);
+void fcn_00460210(char* name, SCENE_RESOURCE* resource);
+void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 
 #endif

@@ -7,11 +7,11 @@ extern float g_10425b0[];
 extern float g_10425c0[];
 extern float g_10425d0[];
 
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-void __cdecl d3_NormalizeVector(float*);
+void d3_LerpVec3(float*, float*, float, float*);
+void d3_NormalizeVector(float*);
 
 /* ADDRESS: GOLDDE 0x0044eed0 */
-void __cdecl d3_ResetSkyDomeNormals(char* o, char flag)
+void d3_ResetSkyDomeNormals(char* o, char flag)
 {
 	float vc[4];
 	float v[2][4];

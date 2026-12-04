@@ -18,11 +18,11 @@ typedef struct {
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
-int __cdecl ahm_CheckFlag(void* a);
-int __cdecl cm_RequestAhmCommand(AHM_APPLY_COLOR_MSG* m);
+int ahm_CheckFlag(void* a);
+int cm_RequestAhmCommand(AHM_APPLY_COLOR_MSG* m);
 
 /* ADDRESS: GOLDDE 0x004dab10 */
-int __cdecl ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
+int ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
 {
 	AHM_APPLY_COLOR_MSG m;
 

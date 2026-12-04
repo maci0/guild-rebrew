@@ -25,27 +25,27 @@ extern int gm_DifficultyLevel;
 extern int ai_MeisterDebugState;
 extern int g_100dc24;
 
-unsigned short __cdecl gm_RandomMod(int);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl gm_AccumulateTyped2(char*);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_PosToStatsGrid(int, int*, int*);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl gm_CheckEntityType(unsigned char*);
-char* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl ai_CollectGoodsResources(char*, char*);
-void __cdecl ai_PlanMeisterSupplies(char*, char*, int);
-void __cdecl ai_ArmMeisterWorkers(char*, char*);
-void __cdecl ai_MeisterCollectTrans(char*);
-void __cdecl ai_MeisterTrade(char*, char*);
-void __cdecl ai_ManageMeisterWorkers(char*);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
-void __cdecl ai_RequestAusbauUpgrade(char*, char*, int);
-void __cdecl ai_BuyStallGoods(char*);
-void __cdecl ai_FlagIdleWorkersForRecovery(char*);
-void __cdecl ai_DispatchWorkerRecovery(char*);
-void __cdecl ai_CalcAngriff(char*, int);
+unsigned short gm_RandomMod(int);
+double gm_RandomFloat01(void);
+int gm_AccumulateTyped2(char*);
+char* gm_QueryEntities(int, int, int, int, int);
+int gm_PosToStatsGrid(int, int*, int*);
+int gm_AccumulateTyped2(char*);
+int gm_CheckEntityType(unsigned char*);
+char* gm_SetupEntityQuery(char*);
+void cm_SendCopyEntityData(char*);
+void ai_CollectGoodsResources(char*, char*);
+void ai_PlanMeisterSupplies(char*, char*, int);
+void ai_ArmMeisterWorkers(char*, char*);
+void ai_MeisterCollectTrans(char*);
+void ai_MeisterTrade(char*, char*);
+void ai_ManageMeisterWorkers(char*);
+void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
+void ai_RequestAusbauUpgrade(char*, char*, int);
+void ai_BuyStallGoods(char*);
+void ai_FlagIdleWorkersForRecovery(char*);
+void ai_DispatchWorkerRecovery(char*);
+void ai_CalcAngriff(char*, int);
 
 #if defined(REBREW_GOLD)
 #define ENTITY_SCAN_END 0x7d5f80
@@ -67,7 +67,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x004823c0 */
 /* ADDRESS: GOLDDE 0x00471370 */
-void __cdecl ai_CalcMeisterRaeuber(Master47de* master)
+void ai_CalcMeisterRaeuber(Master47de* master)
 {
 	ENTITY_SLOT* meister;
 	char buf[0x400];

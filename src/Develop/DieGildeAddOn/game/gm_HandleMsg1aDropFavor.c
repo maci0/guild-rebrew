@@ -7,17 +7,17 @@ typedef struct {
 	int f4;
 } GM_MSG1A_ENTITY;
 
-ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(char *, int);
-int __cdecl gm_FindEntityCandidatesInRange(char *, int, int *, int, float, int *);
-int __cdecl gm_RandomMod(unsigned short);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char *, int, int, int);
+ENTITY_SLOT*gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(char *, int);
+int gm_FindEntityCandidatesInRange(char *, int, int *, int, float, int *);
+int gm_RandomMod(unsigned short);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char *, int, ...);
+void he_PostEntityMessage(int, int, char *, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b82f0 */
 /* ADDRESS: GOLDDE 0x004a63a0 */
-int __cdecl gm_HandleMsg1aDropFavor(int *obj)
+int gm_HandleMsg1aDropFavor(int *obj)
 {
 	int a;
 	int b;

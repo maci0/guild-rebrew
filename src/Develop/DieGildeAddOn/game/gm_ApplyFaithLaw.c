@@ -1,17 +1,17 @@
-int __cdecl gm_GetLawEntry(int, void*);
-float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_RequestChangeFloat(int, int, float);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_StepCommandQueue(void);
+int gm_GetLawEntry(int, void*);
+float gm_RandomFloat01(void);
+void cm_RequestChangeFloat(int, int, float);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_StepCommandQueue(void);
 extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
-int __cdecl gm_SubmitCrimeReport(int, int, int, int, int);
+int gm_SubmitCrimeReport(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_SubmitCrimeReport
 #define FAITH_SCAN_START 0x770b82
 #else
-int __cdecl gm_TryRecordCrime(int, int, int, int, int);
+int gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
 #define FAITH_SCAN_START 0x7f4ca2
 #endif
@@ -25,7 +25,7 @@ extern int gm_QueuedCommandCount;
 
 /* ADDRESS: GOLDTL 0x004fd780 */
 /* ADDRESS: GOLDDE 0x004e92b0 */
-void __cdecl gm_ApplyFaithLaw(void)
+void gm_ApplyFaithLaw(void)
 {
 	char info[0x1c];
 	char* p;

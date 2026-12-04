@@ -1,7 +1,7 @@
 
 
-void __cdecl d3_RemoveObjectAnimation(char*, int);
-void __cdecl d3_InvalidateSubTreeFlags(char*, int);
+void d3_RemoveObjectAnimation(char*, int);
+void d3_InvalidateSubTreeFlags(char*, int);
 
 #if defined(REBREW_GOLD)
 #include <string.h>
@@ -13,7 +13,7 @@ void __cdecl d3_InvalidateSubTreeFlags(char*, int);
 
 /* ADDRESS: GOLDDE 0x00411820 */
 /* ADDRESS: GOLD 0x00411b00 */
-int __cdecl d3_ClearSlotAnimation(char* p, int a2)
+int d3_ClearSlotAnimation(char* p, int a2)
 {
 	int i;
 	char* q;

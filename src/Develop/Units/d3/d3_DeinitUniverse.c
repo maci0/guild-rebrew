@@ -5,18 +5,18 @@ extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 extern char g_67a42c[];
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 #ifdef REBREW_GOLD
-void __cdecl fcn_00441db0(int);
-char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void*);
-void __cdecl fcn_0043da00(void);
+void fcn_00441db0(int);
+char d3_VisitSceneNodes(char*, char*, unsigned int, void*);
+void fcn_0043da00(void);
 #else
-void __cdecl d3_UniverseCleanupNoop(int);
-void __cdecl d3_ReleaseTerrainSurfaces(int);
+void d3_UniverseCleanupNoop(int);
+void d3_ReleaseTerrainSurfaces(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00433780 */
-char __cdecl d3_DeinitUniverse(int flags)
+char d3_DeinitUniverse(int flags)
 {
 	char buf[0x100];
 

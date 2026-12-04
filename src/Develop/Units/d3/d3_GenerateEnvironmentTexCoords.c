@@ -1,10 +1,10 @@
-void __cdecl d3_BuildViewMatrix(char*, char*, int, float*);
-char* __cdecl d3_SelectBaseMorphSlot(char*);
-void __cdecl d3_NormalizeVector(float*);
+void d3_BuildViewMatrix(char*, char*, int, float*);
+char* d3_SelectBaseMorphSlot(char*);
+void d3_NormalizeVector(float*);
 
 /* Inferred name: environment UVs from static or active morph normals. */
 /* ADDRESS: GOLD 0x00458e60 */
-void __cdecl d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
+void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 {
     float matrix[16];
     float reflected[4];

@@ -5,14 +5,14 @@ extern int sv_ClickedObjekt;
 extern int g_14b5a20;
 extern char g_6ad4c0[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLD 0x5a3c70 */
 /* ADDRESS: GOLDDE 0x005c7ba0 */
 /* ADDRESS: GOLD 0x005a3c70 */
-void __cdecl d2_RunFortuneTellerHud(int a)
+void d2_RunFortuneTellerHud(int a)
 {
 	int x;
 

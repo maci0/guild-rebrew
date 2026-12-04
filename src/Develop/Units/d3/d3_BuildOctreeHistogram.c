@@ -6,12 +6,12 @@ extern unsigned int g_6b6f38;
 extern unsigned short g_6b6b18[256];
 extern unsigned short g_6b5e08[256];
 extern unsigned short g_6b6d20[256];
-void* __cdecl malloc(unsigned int size);
-void __cdecl d3_SiftDownOctreeHeap(unsigned int idx);
+void* malloc(unsigned int size);
+void d3_SiftDownOctreeHeap(unsigned int idx);
 
 /* ADDRESS: GOLDTL 0x0041bf90 */
 /* ADDRESS: GOLDDE 0x00419c30 */
-int __cdecl d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count)
+int d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count)
 {
 	unsigned int left;
 	unsigned int key;

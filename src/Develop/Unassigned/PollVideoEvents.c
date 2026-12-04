@@ -16,10 +16,10 @@ struct Events {
 	EventsVtbl* vtbl;
 };
 
-char* __cdecl FindVideoById(int id);
+char* FindVideoById(int id);
 
 /* ADDRESS: GOLDDE 0x0041c790 */
-long __cdecl PollVideoEvents(int id, long* p1, long* p2)
+long PollVideoEvents(int id, long* p1, long* p2)
 {
 	char* video;
 	long code;

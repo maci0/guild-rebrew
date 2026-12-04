@@ -28,18 +28,18 @@ extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl cm_RequestCancelEntityEvent(int);
-int __cdecl gm_FindFallbackPublicBuilding(struct house*, int*, int*);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl cm_RequestDestroyBuilding(int);
-void __cdecl he_FreeAction(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void cm_RequestCancelEntityEvent(int);
+int gm_FindFallbackPublicBuilding(struct house*, int*, int*);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void cm_RequestDestroyBuilding(int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0054a3c0 */
-void __cdecl he_UpdateGebAbreissen(char* e)
+void he_UpdateGebAbreissen(char* e)
 {
 	int a;
 	int b;

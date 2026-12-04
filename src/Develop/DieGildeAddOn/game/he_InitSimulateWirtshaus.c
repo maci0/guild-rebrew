@@ -10,7 +10,7 @@
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDDE 0x0053b7f0 */
-void __cdecl he_InitSimulateWirtshaus(char* e)
+void he_InitSimulateWirtshaus(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 	*(short*) (e + 0x56) = 0x16;

@@ -3,30 +3,30 @@
    main_RunFrameLoop keeps the loop alive. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-int __cdecl amt_FindOfficeSlotByType(int, void*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_ShowModalMessageBox(int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-void* __cdecl d2_LoadForm(int, int, void*);
-void __cdecl d2_CenterDialogWindows(void*);
-void __cdecl d2_DestroyForm(void*);
-void __cdecl d2_SetForm(void*, int);
-int __cdecl d2_GetWindowListItem(void*, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_SumSlotTreasury(int);
-int __cdecl gm_AmountToUnits(int, char);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
-int __cdecl d2_GetControlValue(int);
-void __cdecl cm_SendLogAction(void*);
-void __cdecl cm_SendTraceEnd(void*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
+int amt_FindOfficeSlotByType(int, void*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d2_ShowModalMessageBox(int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+int io_FormatTextBuffer(char*, int, ...);
+void* d2_LoadForm(int, int, void*);
+void d2_CenterDialogWindows(void*);
+void d2_DestroyForm(void*);
+void d2_SetForm(void*, int);
+int d2_GetWindowListItem(void*, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+void d2_SetElementValue(int, ...);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int gm_SumSlotTreasury(int);
+int gm_AmountToUnits(int, char);
+int gm_ConvertUnitsToAmount(int, char);
+int d2_GetControlValue(int);
+void cm_SendLogAction(void*);
+void cm_SendTraceEnd(void*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendCopyEntityData(void*);
+int main_RunFrameLoop(void*, int);
+void d3_EndCameraAndUiMode(void);
 
 typedef struct Dlg005ad000 {
 	int ctl;
@@ -59,7 +59,7 @@ extern int d2_CurrentElementId;
 /* ADDRESS: GOLDTL 0x005ad000 */
 /* ADDRESS: GOLDDE 0x00591b10 */
 /* ADDRESS: GOLD 0x005a3ce0 */
-void __cdecl d2_RunKerkermeisterBribeDialog(char* building)
+void d2_RunKerkermeisterBribeDialog(char* building)
 {
 	Dlg005ad000 msg;
 	ENTITY_SLOT* obj;

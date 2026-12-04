@@ -1,12 +1,12 @@
-void __cdecl msx_StartMusicIfAllowed(char*);
-int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-void __cdecl cut_SwitchEntityScene(void*, int);
-void __cdecl cut_StartSceneCutscene(char*);
-void __cdecl cut_WaitTicks(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
+void msx_StartMusicIfAllowed(char*);
+int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
+void cut_SwitchEntityScene(void*, int);
+void cut_StartSceneCutscene(char*);
+void cut_WaitTicks(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cut_FadeToBlack(void);
+void cut_CleanupCutscene(void);
+void msx_RestoreMusicIfAllowed(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
@@ -32,21 +32,21 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 extern char g_67d67c[];
 
-int __cdecl d2_ClearSurface(int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_CheckEntityType(unsigned char*);
-void __cdecl init_LoadGebaeudeScene(int);
-void __cdecl init_LoadObjektScene(int);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId);
-void __cdecl d3_InitUniverse(char);
+int d2_ClearSurface(int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_StartScreenFade(int, int, int, int, char*, int, int);
+int gm_QueryEntities(int, int, int, int);
+int gm_CheckEntityType(unsigned char*);
+void init_LoadGebaeudeScene(int);
+void init_LoadObjektScene(int);
+void d3_SelectSceneContext(int, int);
+void d3_UpdateBuildingView(unsigned char* building, int queryId);
+void d3_InitUniverse(char);
 
 /* ADDRESS: GOLD 0x004e2860 */
 /* ADDRESS: GOLDTL 0x004e4180 */
 /* ADDRESS: GOLDDE 0x004d0b90 */
-void __cdecl he_RunSalonEvent(char* event)
+void he_RunSalonEvent(char* event)
 {
 	int* m;
 	void* dyn;
@@ -79,7 +79,7 @@ void __cdecl he_RunSalonEvent(char* event)
 
 /* ADDRESS: GOLDTL 0x004e4230 */
 /* ADDRESS: GOLDDE 0x004d0c40 */
-void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
+void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 {
 	int flags;
 

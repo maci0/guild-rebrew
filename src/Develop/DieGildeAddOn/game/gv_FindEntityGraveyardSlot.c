@@ -4,10 +4,10 @@
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 
-void* __cdecl FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
+void* FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
 
 /* ADDRESS: GOLDDE 0x004e0710 */
-int __cdecl gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
+int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 {
 	unsigned char* rec;
 	void* slot;

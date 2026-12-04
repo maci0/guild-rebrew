@@ -19,30 +19,30 @@ extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 extern void* vfs_RootDir;
 extern int d3_CurrentContextIndex;
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-PLANT_RECORD* __cdecl plt_FindRecordById(char*, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_GetCommandStatus(unsigned int);
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
-void __cdecl he_FreeAction(void*);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-char* __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(char*);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadScript(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+PLANT_RECORD* plt_FindRecordById(char*, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cm_GetCommandStatus(unsigned int);
+int init_AllocateGebaeudeSceneSlot(unsigned char*);
+void he_FreeAction(void*);
+void he_AssignActionSlot(char*, int, int, int);
+char* evt_FindScriptById(int);
+void evt_RequestScriptExit(char*);
+EVT_SCRIPT_RECORD* evt_LoadScript(char*);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
-VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
-int __cdecl evt_CallScriptFunction(char*, int, ...);
-void __cdecl cm_SendChainRecordLookup(int, char, char, short, char, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl cm_SendSellObjekt(int, int, unsigned int, int, char, int);
-void __cdecl cm_SendCopyEntityData(int);
-void __cdecl gm_AddTime(void*, int, int, int);
-char* __cdecl plt_FindPlantInfo(int);
+VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+int evt_CallScriptFunction(char*, int, ...);
+void cm_SendChainRecordLookup(int, char, char, short, char, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+int cm_SendSellObjekt(int, int, unsigned int, int, char, int);
+void cm_SendCopyEntityData(int);
+void gm_AddTime(void*, int, int, int);
+char* plt_FindPlantInfo(int);
 
 /* ADDRESS: GOLDTL 0x00565ab0 */
 /* ADDRESS: GOLDDE 0x0054bc00 */
-void __cdecl he_UpdateErnten(char* ev)
+void he_UpdateErnten(char* ev)
 {
 	char* v8;
 	char* plantInfo;

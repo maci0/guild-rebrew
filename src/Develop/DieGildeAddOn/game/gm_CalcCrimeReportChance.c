@@ -6,10 +6,10 @@ extern unsigned char* lpGebaeudePROT;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
+int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 
 /* ADDRESS: GOLDDE 0x004e0f70 */
-float __cdecl gm_CalcCrimeReportChance(unsigned short* key)
+float gm_CalcCrimeReportChance(unsigned short* key)
 {
 	unsigned char* rec;
 	int best;

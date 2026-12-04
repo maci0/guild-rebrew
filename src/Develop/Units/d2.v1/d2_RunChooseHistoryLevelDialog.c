@@ -4,24 +4,24 @@ extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern signed char gm_SelectedMissionIndex;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_ChooseMission(int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_RunChooseMissionDialog(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int k, int i);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CreateRadioGroup(int, ...);
+void d2_SetElementEnabled(int, int);
+void d2_SelectRadioGroup(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateRadioGroup(int);
+int d2_ChooseMission(int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
+int d2_RunChooseMissionDialog(void);
 
 /* ADDRESS: GOLDTL 0x004b43f0 */
 /* ADDRESS: GOLDDE 0x004a26e0 */
-int __cdecl d2_RunChooseHistoryLevelDialog(int n)
+int d2_RunChooseHistoryLevelDialog(int n)
 {
 	int b0;
 	int b1;

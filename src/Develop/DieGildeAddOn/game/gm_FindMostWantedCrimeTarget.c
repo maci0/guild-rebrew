@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
-unsigned char* __cdecl gm_LookupEntityRecordById(int id);
+unsigned char* gm_LookupEntityRecordById(int id);
 #if defined(REBREW_GOLDDE)
 #define EVIDENCE_END 0x94b8a4
 #else
@@ -10,7 +10,7 @@ unsigned char* __cdecl gm_LookupEntityRecordById(int id);
 #endif
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDE 0x004e2380 */
-void* __cdecl gm_FindMostWantedCrimeTarget(ENTITY_SLOT* a1, int cap, int* out, int* out_count)
+void* gm_FindMostWantedCrimeTarget(ENTITY_SLOT* a1, int cap, int* out, int* out_count)
 {
 	int counts[0x300];
 	unsigned char* groups[0x300];

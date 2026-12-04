@@ -5,11 +5,11 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+char* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004b4b40 */
-int __cdecl cm_ChkClientElectionOrTrade(char* x)
+int cm_ChkClientElectionOrTrade(char* x)
 {
 	BUILDING_RECORD* e;
 	char* r;

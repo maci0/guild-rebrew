@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-void __cdecl d3_SetAnimFrame(int h, char* s, int n);
+void d3_SetAnimFrame(int h, char* s, int n);
 
 /* ADDRESS: GOLDDE 0x0040b260 */
-void __cdecl ch_StartLoopingAnimation(char* e, char* name)
+void ch_StartLoopingAnimation(char* e, char* name)
 {
 	char* s;
 

@@ -1,4 +1,4 @@
-void __cdecl d3_FillVertexRecordValues(int, int, int*);
+void d3_FillVertexRecordValues(int, int, int*);
 
 #define LEFT_X (*(int*)0xfc5334)
 #define RIGHT_X (*(int*)0xfc533c)
@@ -13,7 +13,7 @@ void __cdecl d3_FillVertexRecordValues(int, int, int*);
 
 /* Inferred name; native scan arithmetic wraps and carries at 32 bits. */
 /* ADDRESS: GOLD 0x00459fa0 */
-void __cdecl d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
+void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
 {
     int mark;
     int value;

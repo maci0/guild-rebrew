@@ -7,9 +7,9 @@
 extern float g_6819b0;
 extern float flt_0_0;
 
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
+void msx_FadeMasterVolumeIfTrackActive(float, int);
 
-void __cdecl msx_PlayOrFadeTrack(char* snd)
+void msx_PlayOrFadeTrack(char* snd)
 {
 	if (msx_MusicEnabled != 0 && g_6819b0 != flt_0_0) {
 		if (snd != 0) {

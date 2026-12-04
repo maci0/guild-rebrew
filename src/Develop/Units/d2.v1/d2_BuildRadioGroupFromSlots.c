@@ -3,13 +3,13 @@
 extern D2_RADIO_SLOT d2_RadioSlots[8];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_CreateRadioGroup(int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
+int d2_CreateRadioGroup(int, int);
+void d2_AddToRadioGroup(int, int);
 
 
 /* ADDRESS: GOLDTL 0x004be380 */
 /* ADDRESS: GOLDDE 0x004abf00 */
-void __cdecl d2_BuildRadioGroupFromSlots(void)
+void d2_BuildRadioGroupFromSlots(void)
 {
 	int i;
 

@@ -18,19 +18,19 @@ extern int g_664440[];
 extern int gm_EntityCandidateCount;
 extern int gm_DifficultyLevel;
 
-int __cdecl amt_GetRoleLevel(int c);
-int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
-int __cdecl amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);
-int __cdecl amt_CollectOfficeCandidates(int k, int max, char** out);
-char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_RandomMod(int n);
+int amt_GetRoleLevel(int c);
+int amt_GetRoleTemplate(int idx, Rec18* out);
+int amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);
+int amt_CollectOfficeCandidates(int k, int max, char** out);
+char* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_RandomMod(int n);
 
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 
 /* ADDRESS: GOLDTL 0x004a3530 */
 /* ADDRESS: GOLDDE 0x00491f60 */
-void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
+void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 {
 	ENTITY_SLOT* subjectEnt;
 	Rec18 out[6];

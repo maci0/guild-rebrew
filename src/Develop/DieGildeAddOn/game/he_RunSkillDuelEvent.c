@@ -5,26 +5,26 @@ extern int g_100f884;
 extern int d2_DialogButtonAction;
 #include "Develop/client_types.h"
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_CalcSkillDuelScore(char*, char*, int);
-float __cdecl gm_RandomFloat01(void);
-void __cdecl he_FreeAction(char*);
-void __cdecl d2_CloseActionPopup(char*);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
-void __cdecl io_FormatTextBuffer(int, int, ...);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl gm_CompareGameTime(void*, void*);
-void __cdecl gm_AddTime(void*, int, int, int);
+unsigned short* gm_LookupEntityRecordById(int);
+float gm_CalcSkillDuelScore(char*, char*, int);
+float gm_RandomFloat01(void);
+void he_FreeAction(char*);
+void d2_CloseActionPopup(char*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
+void io_FormatTextBuffer(int, int, ...);
+int io_AppendText(char*, ...);
+int d2_SetForm(int, int);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+int gm_CompareGameTime(void*, void*);
+void gm_AddTime(void*, int, int, int);
 
 extern pos14_7f4c00 gm_GameTime;
 extern float flt_1_0;
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDE 0x00531910 */
-void __cdecl he_RunSkillDuelEvent(char* a0)
+void he_RunSkillDuelEvent(char* a0)
 {
 	float dist;
 	char buf[0x100];

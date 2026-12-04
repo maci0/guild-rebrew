@@ -1,9 +1,9 @@
 
 
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDDE 0x004138e0 */
-void __cdecl d3_DestroyRain(char* rain)
+void d3_DestroyRain(char* rain)
 {
 	if (rain == 0) {
 		return;

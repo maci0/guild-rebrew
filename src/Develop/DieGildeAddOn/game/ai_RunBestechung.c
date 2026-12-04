@@ -8,18 +8,18 @@ extern float flt_4;
 /* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 
 /* ADDRESS: GOLD 0x004972c0 */
 /* ADDRESS: GOLDTL 0x00496ca0 */
 /* ADDRESS: GOLDDE 0x00485740 */
-int __cdecl ai_RunBestechung(int obj, char* target_desc, int bribe_data)
+int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 {
 	char buf[0x400];
 	int v;

@@ -25,22 +25,22 @@ extern unsigned char gm_ActiveTownIndex;
 extern int g_100f884;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl gm_CompareGameTime(char*, char*);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_CloseActionPopup(char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-int __cdecl io_AppendText(char*, ...);
+int gm_CompareGameTime(char*, char*);
+char* gm_LookupEntityRecordById(int);
+void d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_CloseActionPopup(char*);
+void he_FreeAction(char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, char*);
+void cm_RequestChangeAttribute(void);
+void d3snd_QueueSound(int, int, char*, int, int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00554f00 */
 /* ADDRESS: GOLDDE 0x0053b2b0 */
-void __cdecl he_RunTitleGrantEvent(char* obj)
+void he_RunTitleGrantEvent(char* obj)
 {
 	ENTITY_RECORD_VIEW* rec;
 	char* h;

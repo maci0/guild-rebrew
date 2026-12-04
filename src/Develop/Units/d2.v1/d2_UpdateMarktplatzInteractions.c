@@ -16,12 +16,12 @@ extern int g_14a7e80;
 extern int g_14a554c;
 extern int g_14a7860;
 
-char* __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenMarktstandPanel(int, int);
-void __cdecl d2_RunSchwarzesBrettDialog(void);
-void __cdecl d2_ShowBardPoemDialog(void);
+char* RegisterStatusText(char*, int, int);
+void d2_OpenMarktstandPanel(int, int);
+void d2_RunSchwarzesBrettDialog(void);
+void d2_ShowBardPoemDialog(void);
 
-void __cdecl d2_UpdateMarktplatzInteractions(int buildingId)
+void d2_UpdateMarktplatzInteractions(int buildingId)
 {
 	char* c;
 	char* a;

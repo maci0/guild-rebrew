@@ -13,13 +13,13 @@ extern int g_1040624;
 
 
 
-extern void __cdecl d3_SetupLeftEdgeStep(int i, int j);
-extern void __cdecl d3_SetupRightEdgeStep(int i, int j);
-extern void __cdecl d3_RasterizeTriangleSpans(int count, int size, unsigned char flags, int arg3, int y);
+extern void d3_SetupLeftEdgeStep(int i, int j);
+extern void d3_SetupRightEdgeStep(int i, int j);
+extern void d3_RasterizeTriangleSpans(int count, int size, unsigned char flags, int arg3, int y);
 
 /* ADDRESS: GOLDTL 0x00456080 */
 /* ADDRESS: GOLDDE 0x0044b840 */
-void __cdecl d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int base, int size,
+void d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int base, int size,
 	unsigned char flags, int grid, int r)
 {
 	int ymin = size << 16;

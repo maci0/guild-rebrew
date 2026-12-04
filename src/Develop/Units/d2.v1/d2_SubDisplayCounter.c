@@ -9,7 +9,7 @@ struct D2_DISPLAY_COUNTER_SLOT {
 
 
 /* ADDRESS: GOLDTL 0x00473700 */
-void __cdecl d2_SubDisplayCounter(int key, int n)
+void d2_SubDisplayCounter(int key, int n)
 {
 	int i;
 

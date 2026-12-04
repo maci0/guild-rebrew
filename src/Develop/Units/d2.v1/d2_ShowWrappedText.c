@@ -13,10 +13,10 @@ typedef struct {
 extern char* d2_Controls;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetElementFont(int, int);
+void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x005ab020 */
-void __cdecl d2_ShowWrappedText(int text, int x, int y, int d, int e)
+void d2_ShowWrappedText(int text, int x, int y, int d, int e)
 {
 	int idx;
 

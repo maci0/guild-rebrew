@@ -48,28 +48,28 @@ extern int d2_CurrentElementId;
 extern int g_14abc98;
 extern char s_6ab1b8[];
 
-int __cdecl he_HasNoActiveAction0x62(void*);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-int __cdecl d2_ShowModalMessageBox(char* buf, int zero);
-int __cdecl gm_QueryEntities(int val, int a, int b, int c);
-int __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl he_StartHandlungSearch(int a, int b, int idx, int c, int d);
-int __cdecl he_fn_Handlung(void);
-void* __cdecl d2_LoadForm(short a, short b, char* name);
-void __cdecl d2_CenterDialogWindows(int h);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_SetForm(int h, int stage);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int h, int a, int b);
-void __cdecl cm_SendCopyEntityData(void* p);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-int __cdecl main_RunFrameLoop(void* fn, int msg);
-void __cdecl d2_DestroyForm(int h);
-void __cdecl sv_ClearObjectSelection(void);
+int he_HasNoActiveAction0x62(void*);
+void io_FormatTextBuffer(char* buf, int id, ...);
+int d2_ShowModalMessageBox(char* buf, int zero);
+int gm_QueryEntities(int val, int a, int b, int c);
+int gm_NextEntityQueryMatch(void);
+int he_StartHandlungSearch(int a, int b, int idx, int c, int d);
+int he_fn_Handlung(void);
+void* d2_LoadForm(short a, short b, char* name);
+void d2_CenterDialogWindows(int h);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_SetForm(int h, int stage);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int h, int a, int b);
+void cm_SendCopyEntityData(void* p);
+void d3snd_PlayWorkerOrderVoice(void);
+int main_RunFrameLoop(void* fn, int msg);
+void d2_DestroyForm(int h);
+void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x005ad640 */
 /* ADDRESS: GOLDDE 0x00592150 */
-int __cdecl d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
+int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 {
 	int cnt;
 	int ret;

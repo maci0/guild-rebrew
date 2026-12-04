@@ -42,17 +42,17 @@ extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntityIdField[];
 
-Entity_54fd60* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl cm_SendSetHE(int, Order_54fd60*);
-void __cdecl gm_AddTime(Stamp_54fd60*, int, int, int);
-void __cdecl he_FreeAction(Order_54fd60*);
-int __cdecl cm_EnqueueStagedPacket(void*);
-int __cdecl cm_GetCommandStatus(int);
+Entity_54fd60* gm_LookupEntityRecordById(int);
+void cm_RequestChangeBits(int, int, int, int, int);
+int cm_SendSetHE(int, Order_54fd60*);
+void gm_AddTime(Stamp_54fd60*, int, int, int);
+void he_FreeAction(Order_54fd60*);
+int cm_EnqueueStagedPacket(void*);
+int cm_GetCommandStatus(int);
 
 /* ADDRESS: GOLDTL 0x0054fd60 */
 /* ADDRESS: GOLDDE 0x00536200 */
-void __cdecl he_RunDuellCutscene(Order_54fd60* o)
+void he_RunDuellCutscene(Order_54fd60* o)
 {
 #if defined(REBREW_GOLDDE)
 #define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)

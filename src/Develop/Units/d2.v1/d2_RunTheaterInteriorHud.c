@@ -8,14 +8,14 @@ extern int g_14b5bfc;
 extern char g_6ad4ec[];
 extern char g_6ad4d8[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowBlutracheDialog(char*);
-int __cdecl d2_RunCardGameDialog(void);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowBlutracheDialog(char*);
+int d2_RunCardGameDialog(void);
 
 /* ADDRESS: GOLDDE 0x005c7c10 */
-void __cdecl d2_RunTheaterInteriorHud(int a)
+void d2_RunTheaterInteriorHud(int a)
 {
 	int x;
 	int y;

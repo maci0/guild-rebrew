@@ -5,14 +5,14 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-int __cdecl gm_RandomMod(int range);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+int gm_RandomMod(int range);
+int cm_SendSetHE(char a1, unsigned char* e);
 
 /* ADDRESS: GOLD 0x00541cc0 */
 /* ADDRESS: GOLDTL 0x00549b90 */
 /* ADDRESS: GOLDDE 0x00530070 */
-void __cdecl he_StartElectionCampaign(char* p)
+void he_StartElectionCampaign(char* p)
 {
 	if (*(unsigned char*) (p + 0x78) & 4) {
 		return;

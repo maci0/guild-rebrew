@@ -4,15 +4,15 @@
 extern unsigned char gm_ActiveTownIndex;
 extern char g_67e330[];
 
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char* entity);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_SendCopyEntityData(char* msg);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char* entity);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDTL 0x004978d0 */
 /* ADDRESS: GOLDDE 0x00486350 */
-int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq)
+int ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq)
 {
     char msg[0xf8];
     ENTITY_TABLE_ENTRY* entry;

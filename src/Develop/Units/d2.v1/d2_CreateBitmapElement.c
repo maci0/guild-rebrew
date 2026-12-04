@@ -1,4 +1,4 @@
-void* __cdecl memcpy(void*, const void*, unsigned int);
+void* memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 
 // SIZE 0x5c
@@ -43,10 +43,10 @@ extern char* d2_Controls;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 
-int __cdecl d2_AllocateElement(void);
-Surf* __cdecl d2_CreateSurface(Desc*, int);
-int __cdecl d2_LockSurface(Surf*);
-void __cdecl d2_UnlockSurface(Surf*);
+int d2_AllocateElement(void);
+Surf* d2_CreateSurface(Desc*, int);
+int d2_LockSurface(Surf*);
+void d2_UnlockSurface(Surf*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 static __inline void fill0(char* dst, int size)
 {
@@ -82,7 +82,7 @@ static __inline void fill0(char* dst, int size)
 // FUNCTION: GOLDTL 0x00469140
 
 /* ADDRESS: GOLDDE 0x0045cac0 */
-int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
+int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 {
 	int idx;
 	Desc desc;

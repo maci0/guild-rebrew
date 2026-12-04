@@ -20,19 +20,19 @@ extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-void* __cdecl gm_FindBuildingOwner(unsigned char*);
+void* gm_FindBuildingOwner(unsigned char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl gm_CheckStatLevel(int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl d2_ConfirmMeisterbrief(unsigned char*, int);
-void __cdecl d2_RunProdSettingsDialog(int, unsigned short*);
-void __cdecl d2_ShowMeisterbriefPendingDialog(void);
-void __cdecl d3_EndCameraAndUiMode(void);
+int gm_CheckStatLevel(int, int);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+void d2_ConfirmMeisterbrief(unsigned char*, int);
+void d2_RunProdSettingsDialog(int, unsigned short*);
+void d2_ShowMeisterbriefPendingDialog(void);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005b0f80 */
-void __cdecl d2_OpenMeisterbriefDialog(unsigned char* obj)
+void d2_OpenMeisterbriefDialog(unsigned char* obj)
 {
 	Player* me;
 	Shop* t;

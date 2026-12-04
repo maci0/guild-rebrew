@@ -4,15 +4,15 @@ typedef struct {
 } Rec24;
 // SIZE 0x24
 
-int __cdecl gm_FindLawByKindAndSub(char*, int, Rec24*);
-int __cdecl gm_FormatLawName(void*, int);
-int __cdecl d2_ShowGesetzDialog(char*, int*);
+int gm_FindLawByKindAndSub(char*, int, Rec24*);
+int gm_FormatLawName(void*, int);
+int d2_ShowGesetzDialog(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f5f00 */
 /* ADDRESS: GOLDTL 0x004f82f0 */
 /* ADDRESS: GOLDDE 0x004e40d0 */
-int __cdecl gm_HandleSecondaryLawPrivilege(char* e, int* s)
+int gm_HandleSecondaryLawPrivilege(char* e, int* s)
 {
 	Rec24 rec;
 	int r;

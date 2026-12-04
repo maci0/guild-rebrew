@@ -5,21 +5,21 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl ch_StartMovement(unsigned int, unsigned int, int, int, int, char*);
-void __cdecl gm_AddTime(char*, int, int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl he_FreeAction(char*);
+int cm_GetCommandStatus(int);
+int cm_SendSetHE(int, char*);
+int ch_StartMovement(unsigned int, unsigned int, int, int, int, char*);
+void gm_AddTime(char*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_AssignActionSlot(int, int, int, int);
+void he_FreeAction(char*);
 
 
 /* Runs the plague-heimsuchung action message through its states and updates
  * the action duration it reports back to the caller. */
 /* ADDRESS: GOLDTL 0x005784d0 */
 /* ADDRESS: GOLDDE 0x0055e3a0 */
-void __cdecl he_RunHeimsuchung(char* obj)
+void he_RunHeimsuchung(char* obj)
 {
 	ENTITY_SLOT* lager;
 	int state;

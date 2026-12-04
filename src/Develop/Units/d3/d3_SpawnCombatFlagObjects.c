@@ -4,14 +4,14 @@
 extern int g_772f08;
 extern char* d3_CombatFlagObjects[];
 
-void __cdecl d3_ApplyObjectAnimation(char* obj, char* name, int k);
-char* __cdecl d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
-char __cdecl SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
+void d3_ApplyObjectAnimation(char* obj, char* name, int k);
+char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
+char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
+void d3_TransformPoint(char* object, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x004d1ad0 */
 /* ADDRESS: GOLDDE 0x004bedc0 */
-char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
+char d3_SpawnCombatFlagObjects(char* dummy)
 {
 	float dir[3];
 	float pos[4];

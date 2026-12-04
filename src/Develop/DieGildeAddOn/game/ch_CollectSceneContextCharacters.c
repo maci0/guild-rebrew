@@ -5,7 +5,7 @@ extern int d3_ActiveScene;
 extern char gm_SmallEntityTable[];
 extern char* ch_ContextCharacters[32];
 
-void __cdecl ch_CollectSceneContextCharacters(void)
+void ch_CollectSceneContextCharacters(void)
 {
     int self;
     int n;

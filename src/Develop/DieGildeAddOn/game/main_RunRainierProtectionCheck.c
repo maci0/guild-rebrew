@@ -2,10 +2,10 @@
 
 #include <windows.h>
 
-typedef unsigned int (__cdecl* CheckProc)(void);
+typedef unsigned int (* CheckProc)(void);
 
 #pragma optimize("", off)
-int __cdecl main_RunRainierProtectionCheck(void)
+int main_RunRainierProtectionCheck(void)
 {
 	HMODULE hmod;
 	CheckProc proc;

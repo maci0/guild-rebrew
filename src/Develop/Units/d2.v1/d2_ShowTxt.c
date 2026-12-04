@@ -24,9 +24,9 @@ extern short g_00f8f084;
 extern short g_005fe73c;
 extern char s_5fe7ac[];
 
-int __cdecl d2_AllocGuiElement(void);
-int __cdecl d2_CalcTextWidth(char* text, int font);
-void __cdecl d2_ReorderControlInWindow(int id, GuiWin* parent);
+int d2_AllocGuiElement(void);
+int d2_CalcTextWidth(char* text, int font);
+void d2_ReorderControlInWindow(int id, GuiWin* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) g_00f8f120)
 #define d2_TEXT_ENTRIES g_00f8f080
@@ -80,9 +80,9 @@ extern int d2_DefaultFont;
 extern char g_67d5bc[];
 extern char s_67d420[];
 
-int __cdecl d2_AllocateElement(void);
-int __cdecl d2_MeasureTextWidth(char* text, int font);
-void __cdecl d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
+int d2_AllocateElement(void);
+int d2_MeasureTextWidth(char* text, int font);
+void d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*)d2_Windows)
 #define d2_TEXT_ENTRIES ((D2_TEXT_ENTRY*)d2_Controls)
@@ -106,7 +106,7 @@ typedef char D2_TEXT_ENTRY_SIZE_CHECK[sizeof(D2_TEXT_ENTRY) == 0x2f4 ? 1 : -1];
 /* ADDRESS: GOLD 0x00473640 */
 /* ADDRESS: GOLDTL 0x0046fac0 */
 /* ADDRESS: GOLDDE 0x00463020 */
-int __cdecl d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
+int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
 {
 	D2_TEXT_WINDOW* w;
 	int id;

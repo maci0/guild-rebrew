@@ -49,25 +49,25 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern double g_664e60;
 
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_CanBuildBuildingType(int, int);
-int __cdecl gm_GetTypeProductValue(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(void*, int);
-int __cdecl gm_CheckEntityStock(void*, int, char);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-void* __cdecl gm_GetGuildHall(int);
-int __cdecl gm_FindBuildingTreasury(unsigned char*);
-int __cdecl d2_CheckFundsAndNotify(int, int, int, char);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_SendTraceEnd(char*);
+int gm_GetBuildingTypeCategory(int);
+int gm_CanBuildBuildingType(int, int);
+int gm_GetTypeProductValue(int);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(void*, int);
+int gm_CheckEntityStock(void*, int, char);
+int gm_SearchTable67(int);
+int gm_QueryEntities(int, int, int, int, int);
+void* gm_GetGuildHall(int);
+int gm_FindBuildingTreasury(unsigned char*);
+int d2_CheckFundsAndNotify(int, int, int, char);
+void cm_SendLogAction(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendCopyEntityData(char*);
+void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLDTL 0x005c30e0 */
 /* ADDRESS: GOLDDE 0x005a5520 */
-void __cdecl d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
+void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 {
 	int quotedCost;
 	GOLDTL_Msg5c30 msg;

@@ -11,14 +11,14 @@ typedef struct
 
 extern FEST_CLOCK gm_GameTime;
 
-void __cdecl gm_AddTime(FEST_CLOCK* clock, int days, int hours, int mins);
-void __cdecl cm_SendCopyEntityData(int packet);
-void __cdecl cm_SendSetHE(int mode, char* e);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int entityId);
+void gm_AddTime(FEST_CLOCK* clock, int days, int hours, int mins);
+void cm_SendCopyEntityData(int packet);
+void cm_SendSetHE(int mode, char* e);
+ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
 
 /* ADDRESS: GOLDTL 0x0054b820 */
 /* ADDRESS: GOLDDE 0x00531cc0 */
-void __cdecl he_StartFest(char* e)
+void he_StartFest(char* e)
 {
 	char buf[0xf8];
 	ENTITY_SLOT* found;

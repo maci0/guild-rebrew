@@ -5,15 +5,15 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern unsigned char g_slot_table[414720];
 
-int __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_IsActiveWithoutThievesGuild(char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_DestroyForm(int);
+int gm_QueryEntities(int container_id, int arg_count, ...);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int gm_IsActiveWithoutThievesGuild(char*);
+int main_RunFrameLoop(void*, int);
+void d3_EndCameraAndUiMode(void);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define KERKERPLAN_FORM ((char*)0x62bffc)
@@ -27,7 +27,7 @@ void __cdecl d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005a3b90 */
 /* ADDRESS: GOLDTL 0x005aceb0 */
 /* ADDRESS: GOLDDE 0x005919c0 */
-void __cdecl d2_RunKerkerplanDialog(int obj)
+void d2_RunKerkerplanDialog(int obj)
 {
 	char* entry;
 	int h;

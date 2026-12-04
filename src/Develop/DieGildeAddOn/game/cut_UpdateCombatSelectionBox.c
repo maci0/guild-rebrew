@@ -12,13 +12,13 @@ extern int g_772ee4;
 extern int g_772ee8;
 extern char g_68b844[];
 
-void __cdecl d3_ClearSelectionBox(void);
-void __cdecl d3_BeginSelectionBox(void);
-int __cdecl gm_GetEntityControlMask(int, char*);
-char __cdecl cut_DispatchTacticalOrder(int, char*);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
-void __cdecl d3_SetObjectGreyTint(int, int);
-void __cdecl cut_ClearStatusOverlaySlots(void);
+void d3_ClearSelectionBox(void);
+void d3_BeginSelectionBox(void);
+int gm_GetEntityControlMask(int, char*);
+char cut_DispatchTacticalOrder(int, char*);
+int d3snd_PlaySoundEffect(int, int, int, int);
+void d3_SetObjectGreyTint(int, int);
+void cut_ClearStatusOverlaySlots(void);
 
 #if defined(REBREW_GOLD)
 #define SELBOX_TINT_OFF 0x212
@@ -30,7 +30,7 @@ void __cdecl cut_ClearStatusOverlaySlots(void);
 
 /* ADDRESS: GOLDTL 0x004d1790 */
 /* ADDRESS: GOLDDE 0x004bea80 */
-void __cdecl cut_UpdateCombatSelectionBox(int a0)
+void cut_UpdateCombatSelectionBox(int a0)
 {
 	char** q;
 	char* o;

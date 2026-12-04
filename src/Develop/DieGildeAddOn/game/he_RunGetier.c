@@ -5,29 +5,29 @@ extern char gm_ActiveTownIndex[];
 extern pos14_7f4c00 gm_GameTime;
 extern double dbl_0_01;
 extern double g_6629c8;
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-int __cdecl gm_AddTime(unsigned int*, int, int, int);
-int __cdecl gm_CompareGameTime(int, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_FindBuildingPrimarySlot(int);
-int __cdecl gm_FindBuildingOwner(int);
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int __cdecl io_FormatTextBuffer(char*, int, int, int);
-int __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl he_FreeAction(int);
-int __cdecl strcat(char*, char*);
-int __cdecl strlen(char*);
+int gm_LookupEntityRecordById(int);
+void cm_SendCancelCharacterActions(int);
+void ch_StartMovement(int, int, int, int, int, char*);
+int gm_AddTime(unsigned int*, int, int, int);
+int gm_CompareGameTime(int, int);
+unsigned short gm_RandomMod(int);
+int gm_StartFilteredEntitySearch(int, int, int);
+int gm_QueryEntities(int, int, int, ...);
+int gm_FindBuildingPrimarySlot(int);
+int gm_FindBuildingOwner(int);
+int gm_GetBuildingTechEffect(int, int, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int io_FormatTextBuffer(char*, int, int, int);
+int he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void he_AssignActionSlot(int, int, int, int);
+void he_FreeAction(int);
+int strcat(char*, char*);
+int strlen(char*);
 
 /* ADDRESS: GOLDTL 0x005609c0 */
 /* ADDRESS: GOLDDE 0x00546b90 */
-void __cdecl he_RunGetier(char* jobState)
+void he_RunGetier(char* jobState)
 {
 	char text[256];
 	char name[256];

@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* d3_ActiveScene;
 
-char* __cdecl gm_FindOrCreateEntitySlot(int, char*);
-char* __cdecl gm_GetEquippedCombatGear(char*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-char __cdecl d3sm_3D2SuperMap(int, int, void*, void*, void*);
+char* gm_FindOrCreateEntitySlot(int, char*);
+char* gm_GetEquippedCombatGear(char*);
+ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
+char d3sm_3D2SuperMap(int, int, void*, void*, void*);
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowStatusBanner(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDTL 0x004cfe60 */
-void __cdecl d2_ShowCombatSlotStatus(int slotId, char* entity)
+void d2_ShowCombatSlotStatus(int slotId, char* entity)
 {
 	char buf[0x100];
 	char* rec;

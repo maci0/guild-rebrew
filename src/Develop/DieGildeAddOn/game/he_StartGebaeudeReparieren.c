@@ -31,13 +31,13 @@ struct unit {
 
 extern pos14_7f4c00 gm_GameTime;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl he_FreeAction(struct unit*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void he_FreeAction(struct unit*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00549a20 */
-void __cdecl he_StartGebaeudeReparieren(struct unit* u)
+void he_StartGebaeudeReparieren(struct unit* u)
 {
 	BUILDING_RECORD* e;
 	ENTITY_RECORD* h;

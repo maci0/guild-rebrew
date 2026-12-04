@@ -9,9 +9,9 @@ extern int g_6652f8[];
 extern int gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-int __cdecl gv_CheckSlotActive(int, int);
-GV_SLOT_ENTRY* __cdecl gv_GetSlotEntry(int, int, char);
+void gm_ResolveEntityById(void**, void**, void**, int);
+int gv_CheckSlotActive(int, int);
+GV_SLOT_ENTRY* gv_GetSlotEntry(int, int, char);
 
 #pragma pack(push, 1)
 typedef struct PoolEntry5 {
@@ -23,7 +23,7 @@ typedef struct PoolEntry5 {
 /* ADDRESS: GOLD 0x004f0240 */
 /* ADDRESS: GOLDTL 0x004f2350 */
 /* ADDRESS: GOLDDE 0x004de410 */
-int __cdecl gv_BuryInGrave(char* e)
+int gv_BuryInGrave(char* e)
 {
 	BUILDING_RECORD* p;
 	ENTITY_SLOT* q;

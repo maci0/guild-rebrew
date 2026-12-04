@@ -18,7 +18,7 @@ typedef struct Slot21c {
 /* SIZE 0x21c */
 
 typedef struct Handler {
-	void(__cdecl* fn)(void*, int);
+	void(* fn)(void*, int);
 	int arg;
 } Handler;
 /* SIZE 8 */
@@ -31,25 +31,25 @@ extern int g_774650;
 extern char* d2_InteriorBuilding;
 extern int d3_CurrentContextIndex;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindRecordById(int);
-void __cdecl he_ApplyTransportSpeedModifiers(char*, char*);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-int __cdecl cm_RequestMoveObjekt(int, int, int);
-int __cdecl gm_IsWarehouse(char*);
-void __cdecl cm_SendCreateAction0x38(int, int);
-int __cdecl ch_IsEntityNearBuildingDoor(char*, char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d2_RunTradeInventoryPanel(void*, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindRecordById(int);
+void he_ApplyTransportSpeedModifiers(char*, char*);
+void cm_SendCancelCharacterActions(int);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+int cm_RequestMoveObjekt(int, int, int);
+int gm_IsWarehouse(char*);
+void cm_SendCreateAction0x38(int, int);
+int ch_IsEntityNearBuildingDoor(char*, char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+int cm_SendSetHE(int, char*);
+void d3_SelectSceneContext(int, int);
+void d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLD 0x005558e0 */
 /* ADDRESS: GOLDTL 0x0055dab0 */
 /* ADDRESS: GOLDDE 0x00543cc0 */
-void __cdecl he_StepTransportCarrier(char* e)
+void he_StepTransportCarrier(char* e)
 {
 	BUILDING_RECORD* s44;
 	char* b;

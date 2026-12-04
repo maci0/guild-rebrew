@@ -4,19 +4,19 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern __int64 gm_TargetPersonTypeMask;
 extern int g_66601c;
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_OpenTargetPicker(int*, char*, int, int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-unsigned int __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl gm_LookupSpecialObjectRecord(int, char*);
-void __cdecl d2_ShowUseObjDialog(char*);
+char* gm_LookupEntityRecordById(int);
+int io_FormatTextBuffer(char*, int, ...);
+int d2_OpenTargetPicker(int*, char*, int, int);
+int gm_HasActiveSpecialObject(void*, int);
+unsigned int gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+int gm_LookupSpecialObjectRecord(int, char*);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDTL 0x005dd5a0 */
 /* ADDRESS: GOLDDE 0x005beb40 */
-unsigned int __cdecl gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request)
+unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request)
 {
 	char pickerTitle[256];
 	char messageText[2048];

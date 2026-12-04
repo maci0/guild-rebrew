@@ -11,22 +11,22 @@ extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_AccumulateTyped2(void*);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_GetBuildingTypeCategory(int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_GetMsgField(void*, void*);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+int gm_AccumulateTyped2(void*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_GetBuildingTypeCategory(int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_GetMsgField(void*, void*);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDTL 0x005c4ec0 */
 /* ADDRESS: GOLDDE 0x005a7140 */
-int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog)
+int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog)
 {
 	char buf[0x100];
 	BUILDING_RECORD* ent;

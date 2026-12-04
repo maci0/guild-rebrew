@@ -6,7 +6,7 @@
 /* ADDRESS: GOLD 0x004e36a0 */
 /* ADDRESS: GOLDTL 0x004e4f10 */
 /* ADDRESS: GOLDDE 0x004d1890 */
-void __cdecl cut_ResetEventSlots(int* event)
+void cut_ResetEventSlots(int* event)
 {
     int* slot;
     int* participant;

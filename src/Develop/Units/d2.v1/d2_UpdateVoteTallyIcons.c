@@ -4,11 +4,11 @@ extern int d2_VoteRow0Count;
 extern int d2_VoteRow1Count;
 extern int d2_VoteRow2Count;
 
-void __cdecl d2_ClearWindowChildren(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void d2_ClearWindowChildren(int, int);
+void io_FormatTextBuffer(void*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_SetElementFont(int, int);
+void d2_AddElementToWindow(int, int, int, int);
 
 
 /* The positional GOLD twin 0x4d8cb0 is NOT the same build: its first 0xcf bytes
@@ -20,7 +20,7 @@ void __cdecl d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004da510 */
 /* ADDRESS: GOLDDE 0x004c6fe0 */
-void __cdecl d2_UpdateVoteTallyIcons(int a1, int reset, int row)
+void d2_UpdateVoteTallyIcons(int a1, int reset, int row)
 {
 	char buf[0x40];
 	int h;

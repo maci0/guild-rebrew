@@ -10,21 +10,21 @@ extern int cm_PacketDeltaBase;
 extern float g_665ee8;
 extern void* g_7749f0;
 
-extern char* __cdecl gm_ResolveParentEntity(void* record);
-extern int __cdecl gm_RandomMod(int range);
-extern void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-extern float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-extern void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-extern void __cdecl cm_SendCopyEntityData(int block);
-extern void* __cdecl gm_GetChainNodeAtIndex(int a, int b);
-extern void* __cdecl gm_SearchTable67(int value);
-extern int __cdecl rt_CountRoutePoints(int a);
-extern void __cdecl cm_BeginPacketFieldDelta(void* record, unsigned int value);
-extern void __cdecl cm_AppendCommandSyncField(int a, int b, int offset, void* value);
-extern unsigned int __cdecl cm_SendSetAttribute(void);
-extern void* __cdecl gm_EntityAccumulate(void* record);
-extern int __cdecl ch_IsEntityNearBuildingDoor(void* record, void* entry);
-extern int __cdecl gm_IsWarehouse(void* entry);
+extern char* gm_ResolveParentEntity(void* record);
+extern int gm_RandomMod(int range);
+extern void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+extern float eval_ObjektPreis2Credits(int id, int pct);
+extern void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+extern void cm_SendCopyEntityData(int block);
+extern void* gm_GetChainNodeAtIndex(int a, int b);
+extern void* gm_SearchTable67(int value);
+extern int rt_CountRoutePoints(int a);
+extern void cm_BeginPacketFieldDelta(void* record, unsigned int value);
+extern void cm_AppendCommandSyncField(int a, int b, int offset, void* value);
+extern unsigned int cm_SendSetAttribute(void);
+extern void* gm_EntityAccumulate(void* record);
+extern int ch_IsEntityNearBuildingDoor(void* record, void* entry);
+extern int gm_IsWarehouse(void* entry);
 
 #pragma pack(push, 1)
 typedef struct {
@@ -51,7 +51,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x005705a0 */
 /* ADDRESS: GOLDDE 0x00556560 */
-void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
+void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 {
 	TIME_JOB job;
 	char* entity;
@@ -146,17 +146,17 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 
 extern char gm_InWorldHud;
 extern void* g_7749f0;
-extern int __cdecl cm_GetCommandStatus(int);
-extern void __cdecl he_FreeAction(char*);
-extern void* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-extern char* __cdecl gm_QueryEntities(int, int, int, int, int);
+extern int cm_GetCommandStatus(int);
+extern void he_FreeAction(char*);
+extern void* gm_StartFilteredEntitySearch(int, ...);
+extern unsigned short* gm_NextEntityQueryMatch(void);
+extern char* gm_QueryEntities(int, int, int, int, int);
 
 /* Timed action 0xA6 (route supervisor) FINISH: once the linked record is gone or the
  * phase is 0, walks every matching cart and hands it to he_ProcessTradeCartRoute, then reschedules. */
 /* ADDRESS: GOLDTL 0x00570870 */
 /* ADDRESS: GOLDDE 0x00556830 */
-void __cdecl he_RunRouteSupervisor(char* h)
+void he_RunRouteSupervisor(char* h)
 {
 	char* e;
 	int phase;

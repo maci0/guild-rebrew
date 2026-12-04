@@ -51,15 +51,15 @@ extern unsigned short g_14cbcac;
 extern unsigned short g_14cbcae;
 extern int nt_WsaInitialized;
 
-void __cdecl nt_ResetPacketStats(void);
-void __cdecl nt_LogWinsockError(int err);
+void nt_ResetPacketStats(void);
+void nt_LogWinsockError(int err);
 
 
 /* Opens a non-blocking TCP connection to host:port, waiting up to 16
  * half-second select rounds; returns the socket or -1. */
 /* ADDRESS: GOLDTL 0x00420db0 */
 /* ADDRESS: GOLDDE 0x0041dc80 */
-int __cdecl nt_ConnectTcp(char* host, int port)
+int nt_ConnectTcp(char* host, int port)
 {
 	char wsa[0x190];
 	FdSet_420db0 fds;

@@ -21,12 +21,12 @@ typedef struct Face {
 	Vec3 n;
 } Face;
 
-void __cdecl d3_CalculateTriangleNormal(Vert*, Vert*, Vert*, Vec3*);
-void __cdecl d3_NormalizeVector(Vec3*);
+void d3_CalculateTriangleNormal(Vert*, Vert*, Vert*, Vec3*);
+void d3_NormalizeVector(Vec3*);
 
 /* ADDRESS: GOLDTL 0x0044f7e0 */
 /* ADDRESS: GOLDDE 0x00445400 */
-void __cdecl d3_CalculateMeshNormals(char* m)
+void d3_CalculateMeshNormals(char* m)
 {
 	float n[4];
 	Face* f;

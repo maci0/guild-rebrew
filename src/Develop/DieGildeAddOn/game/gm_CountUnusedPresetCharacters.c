@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/g_68e020.h"
 
 
-int __cdecl gm_CountUnusedPresetCharacters(void)
+int gm_CountUnusedPresetCharacters(void)
 {
 	int n;
 	unsigned int i;

@@ -19,11 +19,11 @@ struct msg {
 	char pad9d[0x5b];
 };
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_SendRawEntityPacket(struct msg*, int, char*);
+char* gm_LookupEntityRecordById(int);
+int cm_SendRawEntityPacket(struct msg*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0052c3c0 */
-int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2)
+int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2)
 {
 	struct msg m;
 	char text[0x1fa0];

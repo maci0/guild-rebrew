@@ -1,26 +1,26 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
-int __cdecl ecmd_Dummy();
-int __cdecl evt_PrintStub();
-int __cdecl PrintInt();
-int __cdecl ecmd_PrintFloat();
-int __cdecl ecmd_Rnd();
-int __cdecl GetTime();
-int __cdecl RunScriptString();
-int __cdecl StopScript();
+int ecmd_Dummy();
+int evt_PrintStub();
+int PrintInt();
+int ecmd_PrintFloat();
+int ecmd_Rnd();
+int GetTime();
+int RunScriptString();
+int StopScript();
 #ifdef REBREW_GOLD
 #define ecmd_Sleep fcn_0040c630
 #endif
-int __cdecl ecmd_Sleep();
+int ecmd_Sleep();
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl KillLocalScripts();
-int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
+int KillLocalScripts();
+int evt_ImportCommand(const char*, void*, int, int, ...);
 
 
 /* Registers the core script commands. */
 /* ADDRESS: GOLDTL 0x0040c7c0 */
 /* ADDRESS: GOLDDE 0x0040b5d0 */
-void __cdecl evt_RegisterCoreCommands(void)
+void evt_RegisterCoreCommands(void)
 {
 	evt_ImportCommand("ecmd_Dummy", ecmd_Dummy, 5, 0);
 	evt_ImportCommand("Print", evt_PrintStub, 5, 1, 6);

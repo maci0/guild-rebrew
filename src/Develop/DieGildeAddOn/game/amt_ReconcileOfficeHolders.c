@@ -2,19 +2,19 @@
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-int __cdecl amt_CollectOfficeGroup7(int, int, Rec18_68da68*);
-void* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl amt_NotifyOfficeLost(void*, char*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-HE_ACTION* __cdecl he_StartHandlungSearch(int, ...);
-void __cdecl amt_calc_zuenfte(unsigned int);
-void __cdecl amt_FillOffice0x1c0x1dFromRichest(void);
-void __cdecl amt_FillOffice0x22FromRichest(void);
+int amt_CollectOfficeGroup7(int, int, Rec18_68da68*);
+void* gm_LookupEntityRecordById(int);
+void amt_NotifyOfficeLost(void*, char*);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+HE_ACTION* he_StartHandlungSearch(int, ...);
+void amt_calc_zuenfte(unsigned int);
+void amt_FillOffice0x1c0x1dFromRichest(void);
+void amt_FillOffice0x22FromRichest(void);
 
 /* Inferred name; Gold native office-holder validation and refill routine. */
 /* ADDRESS: GOLD 0x004e9260 */
-void __cdecl amt_ReconcileOfficeHolders(void)
+void amt_ReconcileOfficeHolders(void)
 {
 	Rec18_68da68 out[7];
 	unsigned char* q;

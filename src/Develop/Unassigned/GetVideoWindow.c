@@ -1,9 +1,9 @@
 
 
 #include "Develop/Unassigned/video_list_node.h"
-VIDEO_LIST_NODE* __cdecl FindVideoById(int);
+VIDEO_LIST_NODE* FindVideoById(int);
 
-int __cdecl GetVideoWindow(int id)
+int GetVideoWindow(int id)
 {
 	VIDEO_LIST_NODE* p;
 

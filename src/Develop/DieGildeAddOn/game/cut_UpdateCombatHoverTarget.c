@@ -19,16 +19,16 @@ extern short g_00fb9070;
 #define ADDR_6640CC 0x6640cc
 #define HOVER_ENTITY_OFF 0x204
 #endif
-int __cdecl d3_FindSceneObjectAtScreenPoint(float, float, int, int); int __cdecl d3_SetObjectVisible(int, int);
-int __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-char __cdecl d3_GridPointToWorld(int, int, int, float*);
-int __cdecl gm_GetEntityControlMask(int, int);
-int* __cdecl gm_GetEquippedCombatGear(int);
+int d3_FindSceneObjectAtScreenPoint(float, float, int, int); int d3_SetObjectVisible(int, int);
+int d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+char d3_GridPointToWorld(int, int, int, float*);
+int gm_GetEntityControlMask(int, int);
+int* gm_GetEquippedCombatGear(int);
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004d06d0 */
 /* ADDRESS: GOLDDE 0x004bd9c0 */
-void __cdecl cut_UpdateCombatHoverTarget(void)
+void cut_UpdateCombatHoverTarget(void)
 {
 	float buf[3];
 	char* obj;

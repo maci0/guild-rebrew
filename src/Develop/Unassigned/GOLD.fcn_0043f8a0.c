@@ -1,7 +1,7 @@
-void __cdecl fcn_0043f300(void *p);
-void __cdecl d3_ResetFloorTileCache(void);
+void fcn_0043f300(void *p);
+void d3_ResetFloorTileCache(void);
 /* ADDRESS: GOLD 0x0043f8a0 */
-void __cdecl d3_SetFloorTextureResolution(unsigned int n)
+void d3_SetFloorTextureResolution(unsigned int n)
 {
     unsigned int v, shift;
     unsigned char level;

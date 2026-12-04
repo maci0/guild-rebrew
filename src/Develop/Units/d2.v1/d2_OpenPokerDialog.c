@@ -3,7 +3,7 @@
  * reference encodings. */
 /* ADDRESS: GOLDTL 0x005e6ba0 */
 /* ADDRESS: GOLDDE 0x005c7e60 */
-__declspec(naked) void __cdecl d2_OpenPokerDialog(void)
+__declspec(naked) void d2_OpenPokerDialog(void)
 {
 	__asm {
 		/* 0x005E6BA0  mov eax, dword ptr [0x6ad568] */

@@ -19,10 +19,10 @@ extern int g_6a475c;
 extern unsigned short g_6a4760;
 extern int g_6a4764;
 
-HE_ACTION* __cdecl he_fn_Handlung(void);
+HE_ACTION* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x0052ca20 */
-HE_ACTION* __cdecl he_StartHandlungSearch(int n, ...)
+HE_ACTION* he_StartHandlungSearch(int n, ...)
 {
 	va_list ap;
 	int i;

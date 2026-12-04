@@ -1,4 +1,4 @@
-int __cdecl d3_ComputeTriangleHeightRange(void* o, void* a, void* b, void* c, void* d, void* e);
+int d3_ComputeTriangleHeightRange(void* o, void* a, void* b, void* c, void* d, void* e);
 
 /* The helper writes two floats through its first pointer pair and reads one
  * 3-float point from each of its three value slots. Two probes run over the
@@ -8,7 +8,7 @@ int __cdecl d3_ComputeTriangleHeightRange(void* o, void* a, void* b, void* c, vo
 /* ADDRESS: GOLDTL 0x00413c40 */
 /* ADDRESS: GOLDDE 0x004121f0 */
 /* ADDRESS: GOLD 0x00412480 */
-int __cdecl d3_ComputeQuadHeightRange(void* obj, float* outA, float* outB, void* p4, void* p5, void* p6, void* p7)
+int d3_ComputeQuadHeightRange(void* obj, float* outA, float* outB, void* p4, void* p5, void* p6, void* p7)
 {
     float min1;
     float max1;

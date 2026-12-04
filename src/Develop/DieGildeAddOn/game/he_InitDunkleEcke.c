@@ -9,22 +9,22 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern char g_67ec2c[];
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+char* he_StartHandlungSearch(int, int, int, ...);
+char* he_fn_Handlung(void);
 
-char* __cdecl gm_QueryEntities(int, int, ...);
+char* gm_QueryEntities(int, int, ...);
 
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-int __cdecl cm_SendSetHE(int, char*);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x0053d5d0 */
-void __cdecl he_InitDunkleEcke(char* u)
+void he_InitDunkleEcke(char* u)
 {
 	char* e;
 	BUILDING_RECORD* o;

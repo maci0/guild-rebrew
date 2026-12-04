@@ -29,11 +29,11 @@ extern char* d2_LobbyLocalPlayerEntry;
 extern int g_779ce0;
 extern int g_779c40;
 
-char* __cdecl d3_GetSceneEntry(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+char* d3_GetSceneEntry(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int sprintf(char*, const char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) g_00f8f080)
@@ -48,7 +48,7 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00579200 */
-void __cdecl d2_PopulateNetLobbyPlayerList(void)
+void d2_PopulateNetLobbyPlayerList(void)
 {
 	int y;
 	int i;

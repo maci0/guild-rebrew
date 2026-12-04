@@ -8,15 +8,15 @@ extern int g_7746d4;
 extern char* gm_MarketEntity;
 extern char* sv_SelectedBuilding;
 
-void __cdecl d2_DestroySelectionPanel(void);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-void __cdecl d2_RunTradeInventoryPanel(int, int);
+void d2_DestroySelectionPanel(void);
+void sv_ClearObjectSelection(void);
+void d2_SetFormVisibility(int, int);
+int gm_QueryEntities(int, int, int, int);
+void d2_DispatchTutorialInput(int, int, int, int);
+void d2_RunTradeInventoryPanel(int, int);
 
 /* ADDRESS: GOLDDE 0x00588750 */
-void __cdecl d2_OpenMarktstandPanel(int buildingArg, int queryTypeId)
+void d2_OpenMarktstandPanel(int buildingArg, int queryTypeId)
 {
 	(*(int*)&d2_SelectedBuilding) = 0;
 	d3_FocusedEntityObject = 0;

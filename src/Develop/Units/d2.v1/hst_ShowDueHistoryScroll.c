@@ -7,13 +7,13 @@ extern int g_1007cd0;
 extern char hst_HistoryTextActive;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
-void __cdecl cm_RequestSysMessage(int, int*);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl hst_ShowDueTextScroll(void);
-void __cdecl d2_ShowHistoryScrollDialog(int);
+void cm_RequestSysMessage(int, int*);
+void cm_StepCommandQueue(void);
+void hst_ShowDueTextScroll(void);
+void d2_ShowHistoryScrollDialog(int);
 
 /* ADDRESS: GOLDDE 0x004a1dc0 */
-void __cdecl hst_ShowDueHistoryScroll(int mode)
+void hst_ShowDueHistoryScroll(int mode)
 {
 	int buf[0x1f];
 

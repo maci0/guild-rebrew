@@ -3,19 +3,19 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(void*, int);
+unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b7200 */
 /* ADDRESS: GOLDTL 0x004b74b0 */
 /* ADDRESS: GOLDDE 0x004a5660 */
-int __cdecl gm_HandleMsg0eGrantBonus(int* request)
+int gm_HandleMsg0eGrantBonus(int* request)
 {
 	char buf[0x100];
 	ENTITY_SLOT* entity;

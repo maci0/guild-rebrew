@@ -10,14 +10,14 @@ typedef struct Ent {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_EntitySlotTable[];
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
+unsigned short gm_RandomMod(int n);
+int ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004a9600 */
 /* ADDRESS: GOLDDE 0x00497940 */
-int __cdecl ai_PreparePrivWerbung(int unused1, char* actor, int unused3, int unused4, char* out)
+int ai_PreparePrivWerbung(int unused1, char* actor, int unused3, int unused4, char* out)
 {
 	int mask;
 	unsigned short targetId;

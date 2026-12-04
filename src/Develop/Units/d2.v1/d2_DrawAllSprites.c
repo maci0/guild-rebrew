@@ -2,10 +2,10 @@ extern char* d2_OverlaySprites[];
 
 // d2_DrawAllSprites — for table: if(*p) d2_DrawAnimatedSprite(*p, [0x6ed924]).
 
-int __cdecl d2_DrawAnimatedSprite(int, int);
+int d2_DrawAnimatedSprite(int, int);
 
 extern int g_77250c;
-void __cdecl d2_DrawAllSprites(void)
+void d2_DrawAllSprites(void)
 {
 	int p;
 	for (p = (int) d2_OverlaySprites; p < ((int) d2_OverlaySprites + 0x80); p += 4) {

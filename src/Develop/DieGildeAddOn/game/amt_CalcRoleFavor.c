@@ -1,14 +1,14 @@
 #include <stdlib.h>
 #include "Develop/game_structs.h"
 
-int __cdecl amt_GetOfficeGroup(int);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
-int __cdecl gm_GetLawEntry(int, void*);
+int amt_GetOfficeGroup(int);
+int gm_MapEntityStatRange(int);
+int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
+int gm_GetLawEntry(int, void*);
 
 /* Inferred name; Gold office and title tables are native operands 4e5e81..4e5f84. */
 /* ADDRESS: GOLD 0x004e5e50 */
-float __cdecl amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
+float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
 {
 	float v;
 	OFFICE_ROLE_TEMPLATE v9;

@@ -28,7 +28,7 @@ extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 
 /* ADDRESS: GOLDDE 0x004512c0 */
-void __cdecl d3_AddRefTexture(Tex* t, char all)
+void d3_AddRefTexture(Tex* t, char all)
 {
 	unsigned int i;
 	Tex* list;
@@ -50,12 +50,12 @@ void __cdecl d3_AddRefTexture(Tex* t, char all)
 
 #if defined(REBREW_GOLD)
 
-void* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-char __cdecl vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags);
-unsigned int __cdecl d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap);
+void* m_alloc(int, char*);
+void m_FreeTracked(void*);
+char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags);
+unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap);
 
-void __cdecl d3_LoadTexturePaletteBmp(const char* name, void* tex)
+void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 {
 	unsigned char remap[256];
 	unsigned char used[256];

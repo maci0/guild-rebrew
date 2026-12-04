@@ -7,12 +7,12 @@ extern char gm_TownTable[];
 
 
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
-int __cdecl gm_RandomMod(int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
+int gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x00596eb0 */
-void __cdecl he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
+void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 {
 	char t;
 

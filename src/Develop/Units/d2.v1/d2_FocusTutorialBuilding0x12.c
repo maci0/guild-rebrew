@@ -5,12 +5,12 @@ extern char* d2_VisitedBuilding;
 extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_QueryEntities(int, int, int, int);
+void d2_EnterBuildingObjekt(char*, int, char*);
 
 /* ADDRESS: GOLDDE 0x00565b00 */
-void __cdecl d2_FocusTutorialBuilding0x12(int a)
+void d2_FocusTutorialBuilding0x12(int a)
 {
 	char* e;
 	char* r;

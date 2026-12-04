@@ -1,11 +1,11 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
 extern GuiObj g_00fb1020[];
-int __cdecl d2_CloseWindow(int);
-void __cdecl d2_DestroySurface(int);
+int d2_CloseWindow(int);
+void d2_DestroySurface(int);
 
 /* ADDRESS: GOLD 0x004758e0 */
-void __cdecl d2_FreeWindowSlot(int index)
+void d2_FreeWindowSlot(int index)
 {
     GuiObj* object;
     int i;

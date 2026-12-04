@@ -15,7 +15,7 @@ struct D3_CAMERA_TRANSPOSE_BLK {
  * (scale, scale, -amount), with scale = -amount * the float at 0x6628a8. */
 /* ADDRESS: GOLDTL 0x004131e0 */
 
-void __cdecl d3_CalcCameraViewOffset(float* out, float amount)
+void d3_CalcCameraViewOffset(float* out, float amount)
 {
 	float cam[3];
 	struct D3_CAMERA_TRANSPOSE_BLK blk;

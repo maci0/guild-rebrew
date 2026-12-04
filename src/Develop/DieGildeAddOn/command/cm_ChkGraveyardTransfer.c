@@ -3,10 +3,10 @@
 
 // cm_ChkGraveyardTransfer — set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1.
 
-int __cdecl gv_MoveSlotEntry(void*);
+int gv_MoveSlotEntry(void*);
 
 /* ADDRESS: GOLDDE 0x004bb230 */
-void __cdecl cm_ChkGraveyardTransfer(char* a, char* b)
+void cm_ChkGraveyardTransfer(char* a, char* b)
 {
 	int r;
 	if (b != 0) {

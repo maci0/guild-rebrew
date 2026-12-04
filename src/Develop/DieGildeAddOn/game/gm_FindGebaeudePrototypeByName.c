@@ -2,10 +2,10 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
-int __cdecl strcmpi(const char*, const char*);
+int strcmpi(const char*, const char*);
 
 /* ADDRESS: GOLDDE 0x004f0230 */
-int __cdecl gm_FindGebaeudePrototypeByName(const char* name)
+int gm_FindGebaeudePrototypeByName(const char* name)
 {
 	int i;
 

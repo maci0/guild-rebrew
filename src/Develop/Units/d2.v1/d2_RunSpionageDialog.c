@@ -19,36 +19,36 @@ extern int g_14b5e10;
 extern int g_14b5e14;
 extern int g_14b5e18;
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl cm_SendSetHE(char, unsigned char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CheckEntityStock(void*, int, unsigned char);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_SendCopyEntityData(void*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+int cm_SendSetHE(char, unsigned char*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void d3_EndCameraAndUiMode(void);
+int d2_EqualizeWindowButtonWidths(int, int, int, int);
+void d2_SetElementFont(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_CreateGuiWindow(int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int);
+void d2_CreateButtonRow(int, int, int*, int, int, int);
+int d2_GetControlValue(int);
+int gm_CalcPersonWealth(unsigned short);
+int io_AppendText(char*, ...);
+int gm_CheckEntityStock(void*, int, unsigned char);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x005bf580 */
 /* ADDRESS: GOLDDE 0x005a19c0 */
-int __cdecl d2_RunSpionageDialog(char* rec)
+int d2_RunSpionageDialog(char* rec)
 {
 	HE_ACTION_RECORD* q;
 	char* h;

@@ -1,18 +1,18 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char* __cdecl gm_LookupEntityRecordById(int);
-extern void __cdecl he_AssignActionSlot(int, int, int, int);
-extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-extern int __cdecl gm_FindFilteredEntity(char*, int, int, char*, int, int, unsigned int*);
-extern int __cdecl gm_CalcScaledWealthValue(char*);
-extern int __cdecl gm_CalcPersonWealth(int);
-extern int __cdecl gm_AmountToUnits(int, unsigned char);
-extern int __cdecl gm_RandomMod(int);
-extern void __cdecl he_AcceptDeathPactPayment(char*, char*);
-extern void __cdecl he_DeclineDeathPactPayment(char*, char*);
-extern void __cdecl cm_SendCopyEntityData(char*);
-extern void __cdecl he_FreeAction(char*);
-extern void __cdecl gm_AddTime(char*, int, int, int);
+extern char* gm_LookupEntityRecordById(int);
+extern void he_AssignActionSlot(int, int, int, int);
+extern char* gm_StartFilteredEntitySearch(int, int, int);
+extern void ch_StartMovement(int, int, int, int, int, char*);
+extern int gm_FindFilteredEntity(char*, int, int, char*, int, int, unsigned int*);
+extern int gm_CalcScaledWealthValue(char*);
+extern int gm_CalcPersonWealth(int);
+extern int gm_AmountToUnits(int, unsigned char);
+extern int gm_RandomMod(int);
+extern void he_AcceptDeathPactPayment(char*, char*);
+extern void he_DeclineDeathPactPayment(char*, char*);
+extern void cm_SendCopyEntityData(char*);
+extern void he_FreeAction(char*);
+extern void gm_AddTime(char*, int, int, int);
 
 typedef struct Req578 {
 	int a;
@@ -54,7 +54,7 @@ extern char str_PAKT_MIT_DEM_TOD[17];
 #endif
 /* ADDRESS: GOLDTL 0x00578ed0 */
 /* ADDRESS: GOLDDE 0x0055eda0 */
-void __cdecl he_RunDeathPact(char* event)
+void he_RunDeathPact(char* event)
 {
 	Msg578 msg;
 	Req578 req;

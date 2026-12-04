@@ -4,20 +4,20 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl he_RollTripletEventScores(char*, unsigned short*, unsigned short*);
-int __cdecl gm_CalcWerbungSteps(int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+int cm_SendSetHE(int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+void he_RollTripletEventScores(char*, unsigned short*, unsigned short*);
+int gm_CalcWerbungSteps(int, int);
 
 /* ADDRESS: GOLDTL 0x0054c800 */
 /* ADDRESS: GOLDDE 0x00532ca0 */
-void __cdecl he_StartCourtship(char* e)
+void he_StartCourtship(char* e)
 {
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;

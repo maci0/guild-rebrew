@@ -44,27 +44,27 @@ typedef struct D2_CONTROL_TL {
 	char pad04[0x2f4 - 0x04];
 } D2_CONTROL_TL;
 #endif
-void __cdecl io_ClearInputState(void);
-void __cdecl io_ClearMouseAndKeyState(void);
-void __cdecl io_ClearInputButtonFlags(unsigned char mask);
-void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-void __cdecl d3_FreeObjectAnimation(void*);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-void __cdecl gm_UpdateAmbientAnimals(void);
-int* __cdecl gm_SetupEntityQuery(char*);
-int __cdecl gm_GetEntityUiFlags(int, void*, void*, int);
-void __cdecl d3_UpdateCameraAtScreenEdges(void);
-void __cdecl d3_AnimateCameraToStoredTransform(void);
-void __cdecl d2_UpdateSelectionPanels(void);
-void __cdecl sv_ResetSelectionState(void);
-void __cdecl d2_ClearStatusTextSlots(void);
-void __cdecl d2_HighlightSelectedControl(int);
-void __cdecl d2_StepTutorialStateMachine(void);
-int __cdecl d2_DispatchTutorialEvent(int, int, int, int);
-void __cdecl d2_HandleEntityChooser(void);
-void __cdecl gm_ChangeBuildingRoom(int, int);
+void io_ClearInputState(void);
+void io_ClearMouseAndKeyState(void);
+void io_ClearInputButtonFlags(unsigned char mask);
+void sb_PlayVoice(char*, char*, int, int, int, int, int);
+void d3_FreeObjectAnimation(void*);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+int CompareVector3WithinTolerance(float*, float*, float);
+void gm_UpdateAmbientAnimals(void);
+int* gm_SetupEntityQuery(char*);
+int gm_GetEntityUiFlags(int, void*, void*, int);
+void d3_UpdateCameraAtScreenEdges(void);
+void d3_AnimateCameraToStoredTransform(void);
+void d2_UpdateSelectionPanels(void);
+void sv_ResetSelectionState(void);
+void d2_ClearStatusTextSlots(void);
+void d2_HighlightSelectedControl(int);
+void d2_StepTutorialStateMachine(void);
+int d2_DispatchTutorialEvent(int, int, int, int);
+void d2_HandleEntityChooser(void);
+void gm_ChangeBuildingRoom(int, int);
 
 #ifdef REBREW_GOLDDE
 #define D2_BUILDING_FRAME_HANDLER 0x57f660
@@ -76,7 +76,7 @@ void __cdecl gm_ChangeBuildingRoom(int, int);
 
 /* ADDRESS: GOLDTL 0x00533090 */
 /* ADDRESS: GOLDDE 0x0051b980 */
-void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
+void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
 	char* p;
 	char* q;
@@ -250,7 +250,7 @@ void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		if (g_7746a8 != 0) {
 			e = *(char**) (g_7746a8 + 0x1d4);
 			if (e != 0 && *(int*) (e + 0x18c) != 0) {
-				(*(void (__cdecl**) (char*, int, char*, int)) (e + 0x18c))
+				(*(void (**) (char*, int, char*, int)) (e + 0x18c))
 				    (g_7746a8, 3, e + 400, 0);
 			}
 			g_7746a8 = 0;

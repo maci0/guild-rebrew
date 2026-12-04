@@ -1,22 +1,22 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
-int __cdecl abs(int);
-int __cdecl ai_SelectBestMethod(int, int, int, Cmd*, Cmd*);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_RandomMod(unsigned short);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ai_SelectRankedCandidates(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
-int __cdecl amt_CollectOfficeCandidates(int, int, unsigned char**);
+int abs(int);
+int ai_SelectBestMethod(int, int, int, Cmd*, Cmd*);
+int gm_QueryEntities(int, int, int, int, int);
+int gm_RandomMod(unsigned short);
+float gm_RandomFloat01(void);
+int gm_CalcPersonWealth(unsigned short);
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+unsigned char* gm_LookupEntityRecordById(int);
+int ai_SelectRankedCandidates(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
+int amt_CollectOfficeCandidates(int, int, unsigned char**);
 extern char* ai_FeudTargetEntity;
 extern float flt_0_01;
 extern double dbl_10;
 
 /* ADDRESS: GOLDTL 0x00496810 */
 /* ADDRESS: GOLDDE 0x004852b0 */
-int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
+int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
 {
     Cmd c1;
     Cmd c2;

@@ -1,4 +1,4 @@
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -6,11 +6,11 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, int, int, ...);
+char* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x00537d50 */
-void __cdecl he_AllocApTraitAction(char* action)
+void he_AllocApTraitAction(char* action)
 {
 	char* existing;
 

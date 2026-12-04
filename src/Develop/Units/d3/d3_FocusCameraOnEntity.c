@@ -33,17 +33,17 @@ typedef struct {
 } Ent;
 #pragma pack(pop)
 
-int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
+int d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
-void __cdecl d3_TransformPoint(char* e, char* pos, float* out);
-float __cdecl d3_SampleAverageTerrainHeight(float* p);
-void __cdecl d3_FreeObjectAnimation(char* cam);
-void __cdecl d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
+void d3_TransposeMatrix4x4(int* src, int* dst);
+void d3_TransformPoint(char* e, char* pos, float* out);
+float d3_SampleAverageTerrainHeight(float* p);
+void d3_FreeObjectAnimation(char* cam);
+void d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
 
 /* ADDRESS: GOLDTL 0x0052cbb0 */
 /* ADDRESS: GOLDDE 0x005158d0 */
-void __cdecl d3_FocusCameraOnEntity(Ent* entity)
+void d3_FocusCameraOnEntity(Ent* entity)
 {
 	float n;
 	float q[4];

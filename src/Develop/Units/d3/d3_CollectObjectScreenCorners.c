@@ -6,17 +6,17 @@ extern int g_14ce864;
 extern float d3_ProjectionDist;
 extern float g_1052c00[];
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
-extern void __cdecl d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
-extern void __cdecl d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
+extern void* m_alloc(unsigned int size, const char* tag);
+extern void m_FreeTracked(void* ptr);
+extern void d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
+extern void d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
 extern void __stdcall fcn_005eb225(float* dst, unsigned int* src, void* ctx);
 extern void __stdcall fcn_005eb2e4(float* dst, unsigned int* src, char* a, float* b,
 	float* c, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00444ff0 */
 /* ADDRESS: GOLDDE 0x0043cd80 */
-unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds)
+unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds)
 {
 	char* holder;
 	char* model;

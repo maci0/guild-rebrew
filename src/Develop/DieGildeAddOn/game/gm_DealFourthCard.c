@@ -22,13 +22,13 @@ typedef struct {
 #include "Develop/client_types.h"
 extern slot_1007ce8 g_1007ce8[];
 
-int __cdecl gm_DrawCard(int);
+int gm_DrawCard(int);
 
 
 /* ADDRESS: GOLD 0x004a8590 */
 /* ADDRESS: GOLDTL 0x004a86b0 */
 /* ADDRESS: GOLDDE 0x00496a00 */
-void __cdecl gm_DealFourthCard(void)
+void gm_DealFourthCard(void)
 {
 	int i;
 

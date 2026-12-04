@@ -1,13 +1,13 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004f3a10 */
-int __cdecl gm_CureRandomAffliction(char* o)
+int gm_CureRandomAffliction(char* o)
 {
 	int has[8];
 	unsigned int flags;

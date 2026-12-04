@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl gs_RemoveEntityStraftaten(int key)
+int gs_RemoveEntityStraftaten(int key)
 {
 	int i;
 	int v;

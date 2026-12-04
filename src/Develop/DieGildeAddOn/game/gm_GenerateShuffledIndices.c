@@ -1,10 +1,10 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(unsigned short n);
+unsigned short gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDDE 0x004f3e70 */
-void __cdecl gm_GenerateShuffledIndices(unsigned char n, int* arr)
+void gm_GenerateShuffledIndices(unsigned char n, int* arr)
 {
 	int i;
 	int j;

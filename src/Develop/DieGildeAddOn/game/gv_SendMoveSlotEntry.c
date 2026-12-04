@@ -18,10 +18,10 @@ typedef struct
 
 #pragma pack(pop)
 
-void __cdecl cm_RequestMoveSlot(void*);
+void cm_RequestMoveSlot(void*);
 
 /* ADDRESS: GOLDDE 0x004df050 */
-void __cdecl gv_SendMoveSlotEntry(int payer, int dstWorktype, BUILDING_RECORD* building, int srcWorktype, char srcSlotIndex, int cost)
+void gv_SendMoveSlotEntry(int payer, int dstWorktype, BUILDING_RECORD* building, int srcWorktype, char srcSlotIndex, int cost)
 {
 	GV_MOVE_SLOT_MSG message;
 

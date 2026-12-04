@@ -1,13 +1,13 @@
 extern char str_fmt_s[];
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl d2_RunUnterschlagungDialog(char*, int*);
+void io_FormatTextBuffer(void*, int, ...);
+int d2_RunUnterschlagungDialog(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f6b40 */
 /* ADDRESS: GOLDTL 0x004f8f30 */
 /* ADDRESS: GOLDDE 0x004e4d10 */
-int __cdecl gm_HandleUnterschlagungPrivilege(char* e, int* s)
+int gm_HandleUnterschlagungPrivilege(char* e, int* s)
 {
 	int r;
 	char* p;

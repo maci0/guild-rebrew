@@ -3,11 +3,11 @@
 
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, int, int);
-char __cdecl d3_RemoveObjectFromCellTree(char*, char*);
+void d3_VisitSceneObjects(int, int, int, int, int);
+char d3_RemoveObjectFromCellTree(char*, char*);
 
 /* ADDRESS: GOLDDE 0x0044a960 */
-void __cdecl d3_RemoveSubTreeFromCellTree(int node, int* cellTree)
+void d3_RemoveSubTreeFromCellTree(int node, int* cellTree)
 {
 	if (cellTree == 0) {
 		return;

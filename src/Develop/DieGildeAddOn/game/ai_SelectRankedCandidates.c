@@ -18,13 +18,13 @@ typedef struct Query {
 extern char* ai_FeudTargetEntity;
 extern unsigned int gm_EntityCandidateCount;
 
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-ENTITY_CANDIDATE* __cdecl gm_StepEntityCandidateRing(void);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 
 /* ADDRESS: GOLD 0x004a58d0 */
 /* ADDRESS: GOLDTL 0x004a5340 */
 /* ADDRESS: GOLDDE 0x00493d40 */
-int __cdecl ai_SelectRankedCandidates(unsigned short* e, unsigned int n, unsigned int* ids,
+int ai_SelectRankedCandidates(unsigned short* e, unsigned int n, unsigned int* ids,
 	float lo, float hi, unsigned short* out)
 {
 	Query q;

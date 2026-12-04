@@ -6,30 +6,30 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction;
 
-extern int __cdecl gm_CollectEntityCarts(int a0, int a1);
-extern int __cdecl io_FormatTextBuffer(char *a0, char *a1, ...);
-extern int __cdecl d2_ShowModalMessageBox(char *a0, int a1);
-extern int __cdecl d2_LoadForm(int a0, int a1, char *a2);
-extern void __cdecl d2_CenterDialogWindows(int a0);
-extern void __cdecl d2_SetForm(int a0, int a1);
-int __cdecl io_AppendText(char*, ...);
-extern int __cdecl d2_GetWindowListItem(int a0, int a1, int a2);
-extern void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2);
-extern int __cdecl d2_CreateRadioGroup(int a0, int a1, int a2, int a3);
-extern int __cdecl d2_SelectRadioGroup(int a0, int a1);
+extern int gm_CollectEntityCarts(int a0, int a1);
+extern int io_FormatTextBuffer(char *a0, char *a1, ...);
+extern int d2_ShowModalMessageBox(char *a0, int a1);
+extern int d2_LoadForm(int a0, int a1, char *a2);
+extern void d2_CenterDialogWindows(int a0);
+extern void d2_SetForm(int a0, int a1);
+int io_AppendText(char*, ...);
+extern int d2_GetWindowListItem(int a0, int a1, int a2);
+extern void d2_DrawPanelFrame(int a0, int a1, int a2);
+extern int d2_CreateRadioGroup(int a0, int a1, int a2, int a3);
+extern int d2_SelectRadioGroup(int a0, int a1);
 
-extern int __cdecl main_RunFrameLoop(void *a0, int a1);
-extern void __cdecl d2_DestroyForm(int a0);
-extern int __cdecl d2_ClearRadioGroup(int a0);
-extern float __cdecl eval_ObjektPreis2Credits(int a0, int a1);
-extern int __cdecl gm_CheckEntityStock(char *a0, int a1, unsigned char a2);
-extern int __cdecl main_GetLanguage(void);
-extern int __cdecl d2_ShowModalMessageBox(char *a0, int a1);
-extern void __cdecl d2_SetControlText(int a0, char *a1);
-extern void __cdecl d2_CenterElement(int a0);
-extern void __cdecl cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
-extern int __cdecl gm_GetEntityTableEntry(int a0);
-extern void __cdecl cm_SendSellObjekt(int a0, int a1, int a2, int a3, char a4, int a5);
+extern int main_RunFrameLoop(void *a0, int a1);
+extern void d2_DestroyForm(int a0);
+extern int d2_ClearRadioGroup(int a0);
+extern float eval_ObjektPreis2Credits(int a0, int a1);
+extern int gm_CheckEntityStock(char *a0, int a1, unsigned char a2);
+extern int main_GetLanguage(void);
+extern int d2_ShowModalMessageBox(char *a0, int a1);
+extern void d2_SetControlText(int a0, char *a1);
+extern void d2_CenterElement(int a0);
+extern void cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
+extern int gm_GetEntityTableEntry(int a0);
+extern void cm_SendSellObjekt(int a0, int a1, int a2, int a3, char a4, int a5);
 extern int d2_RadioGroupItems[1];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59c180: addresses read from its body (D18) */
@@ -41,7 +41,7 @@ extern int d2_RadioGroupItems[1];
 #endif
 /* ADDRESS: GOLDTL 0x005b9980 */
 /* ADDRESS: GOLDDE 0x0059c180 */
-void __cdecl d2_ShowNewCartDialog(int sourceObj)
+void d2_ShowNewCartDialog(int sourceObj)
 {
     int choiceIndex;
     int confirmButton;

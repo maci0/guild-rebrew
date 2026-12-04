@@ -2,26 +2,26 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36];
 extern pos14_7f4c00 gm_GameTime;
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_AddTime(char* sel, int a, int b, int c);
-int __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int c);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-int __cdecl cm_SendSetHE(int a, char* e);
-int __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
-int __cdecl he_PostEntityMessage(int a, int b, char* s, int c, int d, int e);
-int __cdecl srv_GetEntityOfficeSlot(char* e, void* a, void* b);
-int __cdecl gm_RandomMod(int code);
-float __cdecl gm_GetEntitySkill(char* e, int a);
-int __cdecl amt_AdjustOfficeHoldersFavor(char* e, int a, int b);
-int __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-int __cdecl gm_AdvanceGameTime(char* p, int id, int a, int b, int c);
-int __cdecl cm_SendCopyEntityData(void* p);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_AddTime(char* sel, int a, int b, int c);
+int gm_TryRecordCrime(int a, int b, int c, int d, int e);
+float gm_CalcSkillDuelScore(char* a, char* b, int c);
+double gm_RandomFloat01(void);
+int cm_RequestChangeBits(int a, int b, int c, int d, int e);
+int cm_SendSetHE(int a, char* e);
+int io_FormatTextBuffer(char* buf, int fmt, ...);
+int he_PostEntityMessage(int a, int b, char* s, int c, int d, int e);
+int srv_GetEntityOfficeSlot(char* e, void* a, void* b);
+int gm_RandomMod(int code);
+float gm_GetEntitySkill(char* e, int a);
+int amt_AdjustOfficeHoldersFavor(char* e, int a, int b);
+int cm_RequestCopyEntityData(int a, int b, int c, int d);
+int gm_AdvanceGameTime(char* p, int id, int a, int b, int c);
+int cm_SendCopyEntityData(void* p);
 
 /* ADDRESS: GOLDTL 0x0054f910 */
 /* ADDRESS: GOLDDE 0x00535db0 */
-void __cdecl he_StartDuellCutscene(char* action)
+void he_StartDuellCutscene(char* action)
 {
 	ENTITY_SLOT* challenger;
 	ENTITY_SLOT* target;

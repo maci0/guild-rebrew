@@ -5,12 +5,12 @@
 extern pos14_7f4c00 gm_GameTime;
 extern int g_664e0c[];
 
-int __cdecl amt_FindOfficeSlotByType(int id, int* out);
-int __cdecl gm_LookupEntityRecordById(int h);
+int amt_FindOfficeSlotByType(int id, int* out);
+int gm_LookupEntityRecordById(int h);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 
 /* ADDRESS: GOLDDE 0x0049b970 */
-void __cdecl amt_VacateSpecialOffice(void)
+void amt_VacateSpecialOffice(void)
 {
 	int info[6];
 	int n;

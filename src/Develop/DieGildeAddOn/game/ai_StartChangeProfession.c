@@ -4,21 +4,21 @@ extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 extern char gm_ActiveTownIndex;
 
-int __cdecl gm_GetEntityTableEntry(int);
-int __cdecl gm_GetSeasonTreasury(int, signed char);
-int __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl he_fn_Handlung(void);
-int __cdecl gm_GetOppositeStatIndex(int);
-int __cdecl gm_MapBuildingCatToGuildSlot(int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetRangeStatId(int, int);
-int __cdecl gm_JobToBuildingType(int);
-int __cdecl ai_PrepareBuildSite(int, int, int, int*, int*, int);
-int __cdecl gm_GetTypeProductValue(int);
+int gm_GetEntityTableEntry(int);
+int gm_GetSeasonTreasury(int, signed char);
+int he_StartHandlungSearch(int, int, int);
+int he_fn_Handlung(void);
+int gm_GetOppositeStatIndex(int);
+int gm_MapBuildingCatToGuildSlot(int);
+unsigned short gm_RandomMod(int);
+int gm_GetRangeStatId(int, int);
+int gm_JobToBuildingType(int);
+int ai_PrepareBuildSite(int, int, int, int*, int*, int);
+int gm_GetTypeProductValue(int);
 
 /* ADDRESS: GOLDTL 0x0049f000 */
 /* ADDRESS: GOLDDE 0x0048da30 */
-unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
+unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
 {
 	int v8;
 	int v15[6];

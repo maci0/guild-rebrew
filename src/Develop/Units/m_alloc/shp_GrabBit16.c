@@ -3,23 +3,23 @@
 extern char str_shp_t_GrabBit8_ShapeHeader[27];
 extern char str_shp_t_ShapeHeader[18];
 
-char* __cdecl m_alloc(unsigned int size, char* file);
+char* m_alloc(unsigned int size, char* file);
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-short __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
 #define SHP_PITCH(p) (p)
 #endif
-void __cdecl m_FreeTracked(void* p);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x0047ab20 */
 /* ADDRESS: GOLDTL 0x004781e0 */
-unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
+unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
 {
 	char* shapeBuf;
 	unsigned int* result;

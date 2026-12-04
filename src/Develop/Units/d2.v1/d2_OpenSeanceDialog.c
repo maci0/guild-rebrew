@@ -38,20 +38,20 @@ extern int d2_CurrentElementId;
 extern int g_14b5650;
 extern int g_14b5654;
 
-void __cdecl d2_ShowGreenMessageBox(int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(struct house*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void d2_ShowGreenMessageBox(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(struct house*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00573c70 */
-int __cdecl d2_OpenSeanceDialog(int a1, char* s, struct result* out)
+int d2_OpenSeanceDialog(int a1, char* s, struct result* out)
 {
 	int b8;
 	int price[3];

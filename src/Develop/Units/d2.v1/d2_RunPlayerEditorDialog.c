@@ -28,36 +28,36 @@ extern int g_14abe84;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl d2_CreateRadioGroup(int, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
-int __cdecl d2_SetSlotVisibility(int, int);
-char* __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d3_GetSceneEntry(int);
-int __cdecl cm_RequestClearSceneEntries(void);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl lb_GetPlayerList(void);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
-int __cdecl d2_RunChoosePlayerDialog(int, int);
-char* __cdecl itoa(int, char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int d2_CreateRadioGroup(int, ...);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_AddToRadioGroup(int, int);
+void d2_SelectRadioGroup(int, int);
+void d2_ResetSelectionAndInput(void);
+int d2_SetSlotVisibility(int, int);
+char* d2_GetControlValue(int);
+void d2_DestroyForm(int);
+void d2_ClearRadioGroup(int);
+void d2_UpdateRadioGroup(int);
+int d3_GetSceneEntry(int);
+int cm_RequestClearSceneEntries(void);
+int cm_GetCommandStatus(int);
+int lb_GetPlayerList(void);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(int (*)(void), int);
+int d2_RunChoosePlayerDialog(int, int);
+char* itoa(int, char*, int);
 
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-int __cdecl d2_ApplyElementEnabled(int, int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+int d2_ApplyElementEnabled(int, int);
+void d2_FreeWindowSlot(int);
 #define D2_CENTER_DIALOG_WINDOWS d2_CenterTopLevelWindows
 #define D2_SET_SLOT_VISIBILITY d2_ApplyElementEnabled
 #define D2_DESTROY_FORM d2_FreeWindowSlot
@@ -97,7 +97,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDTL 0x005936f0 */
 /* ADDRESS: GOLDDE 0x005793a0 */
-int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
+int d2_RunPlayerEditorDialog(int msg, int param)
 {
 	char text[0x100];
 	char digit[0x30];
@@ -320,7 +320,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int (__cdecl*)(void)) d2_RunChoosePlayerDialog, msg) == 0) {
+		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, msg) == 0) {
 			d2_ClearRadioGroup(w8);
 			d2_ClearRadioGroup(w24);
 			d2_ClearRadioGroup(group);

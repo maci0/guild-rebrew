@@ -21,12 +21,12 @@ struct msg {
 
 
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x00534770 */
-void __cdecl he_StartRazzia(char* o)
+void he_StartRazzia(char* o)
 {
 	if (o[0x78] & 2) {
 		if (gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0xac)) == 0) {

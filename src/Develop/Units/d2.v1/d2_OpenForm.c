@@ -1,8 +1,8 @@
-int __cdecl d2_LoadForm(int a, int b, int c);
-void __cdecl d2_CenterForm(int r, int n);
+int d2_LoadForm(int a, int b, int c);
+void d2_CenterForm(int r, int n);
 
 /* ADDRESS: GOLDTL 0x00471130 */
-int __cdecl d2_OpenForm(short a, short b, int c)
+int d2_OpenForm(short a, short b, int c)
 {
 	int r;
 

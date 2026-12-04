@@ -17,6 +17,6 @@ extern short io_CursorXGold;
 /* ADDRESS: GOLD 0x01467382 */
 extern short io_CursorYGold;
 
-void __cdecl io_SetMouseCursorPos(int x, int y);
+void io_SetMouseCursorPos(int x, int y);
 
 #endif

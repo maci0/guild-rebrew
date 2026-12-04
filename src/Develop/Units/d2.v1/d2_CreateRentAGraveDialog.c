@@ -5,16 +5,16 @@ extern int d2_CurrentWindowId;
 extern char g_6a96b8[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_RenderCandidateStatCards(int*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_RenderCandidateStatCards(int*);
 
 /* ADDRESS: GOLDDE 0x005720d0 */
-int __cdecl d2_CreateRentAGraveDialog(int* s, int a2)
+int d2_CreateRentAGraveDialog(int* s, int a2)
 {
 	if (s[7] == 0) {
 		return 0;

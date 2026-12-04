@@ -41,10 +41,10 @@ extern int g_9badc4;
 extern int g_9badc8;
 extern int g_9badcc;
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl d2_RunLoadNetworkGameDialog(void);
-int __cdecl ls_LoadSavegameHeader(void* stream, char* dest);
-int __cdecl CloseVfsStream(void* stream);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+int d2_RunLoadNetworkGameDialog(void);
+int ls_LoadSavegameHeader(void* stream, char* dest);
+int CloseVfsStream(void* stream);
 
 #if defined(REBREW_GOLD)
 #define nt_LocalSessionInfo (*(struct netinfo*)0x75e6e0)
@@ -67,7 +67,7 @@ int __cdecl CloseVfsStream(void* stream);
 /* ADDRESS: GOLDTL 0x00539600 */
 /* ADDRESS: GOLDDE 0x00520e00 */
 /* ADDRESS: GOLD 0x00532ae0 */
-int __cdecl ls_LoadNetworkSaveHeader(void)
+int ls_LoadNetworkSaveHeader(void)
 {
 	char hdr[0xfc];
 	char path[0x104];

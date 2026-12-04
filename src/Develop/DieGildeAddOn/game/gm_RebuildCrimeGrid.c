@@ -1,9 +1,9 @@
 #include <string.h>
 #include "game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
-int __cdecl gm_PosToStatsGrid(char* a1, int* a2, int* a3);
-void __cdecl gm_GetLawEntry(unsigned char a1, char* a2);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+int gm_PosToStatsGrid(char* a1, int* a2, int* a3);
+void gm_GetLawEntry(unsigned char a1, char* a2);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char gm_CitySkillAverages[16];
 extern char cm_CrimeRecords[];
@@ -20,7 +20,7 @@ extern char cm_CrimeRecords[];
 /* ADDRESS: GOLD 0x004f8920 */
 /* ADDRESS: GOLDTL 0x004fad10 */
 /* ADDRESS: GOLDDE 0x004e6af0 */
-void __cdecl gm_RebuildCrimeGrid(void)
+void gm_RebuildCrimeGrid(void)
 {
 	int* v4;
 	int* v12;

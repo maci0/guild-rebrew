@@ -20,27 +20,27 @@ extern char* sv_SelectedBuilding;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 
-void __cdecl gm_AdvanceGameClock(void);
+void gm_AdvanceGameClock(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_TickEventDeals(void);
-void __cdecl cm_InitCrimeRecords(void);
-void __cdecl gm_ResetCityStats(void);
-int __cdecl d3_AcquireModel(char*, char*);
-int __cdecl sb_LoadSampleBank(char*, int);
-void __cdecl msx_SetFadeDuration(int);
-void __cdecl d2_CreateEventBar(void);
-void __cdecl d3_ClearSceneObjectCache(void);
-void __cdecl d2_ClearStatusTextSlots(void);
-void __cdecl gm_SessionInitNoop(void);
-void __cdecl gm_AllocAmbientAnimals(void);
-void __cdecl ch_ResetGridAndUniverseCache(void);
-void __cdecl d2_ResetBookmarkSlots(void);
-void __cdecl d3_ResetSceneContextIndices(void);
-void __cdecl cut_InitCutsceneRegistry(void);
+void he_TickEventDeals(void);
+void cm_InitCrimeRecords(void);
+void gm_ResetCityStats(void);
+int d3_AcquireModel(char*, char*);
+int sb_LoadSampleBank(char*, int);
+void msx_SetFadeDuration(int);
+void d2_CreateEventBar(void);
+void d3_ClearSceneObjectCache(void);
+void d2_ClearStatusTextSlots(void);
+void gm_SessionInitNoop(void);
+void gm_AllocAmbientAnimals(void);
+void ch_ResetGridAndUniverseCache(void);
+void d2_ResetBookmarkSlots(void);
+void d3_ResetSceneContextIndices(void);
+void cut_InitCutsceneRegistry(void);
 
 /* ADDRESS: GOLDDE 0x00526430 */
-void __cdecl gm_InitGameSession(void)
+void gm_InitGameSession(void)
 {
 	he_InitEventSystem();
 	g_774714 = 1;

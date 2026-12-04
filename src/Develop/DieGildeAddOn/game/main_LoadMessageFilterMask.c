@@ -24,7 +24,7 @@ typedef int (__stdcall* fcn_0057ddc0_fn)(int, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x00563bf0 */
 /* ADDRESS: GOLD 0x00575880 */
-void __cdecl main_LoadMessageFilterMask(char* text)
+void main_LoadMessageFilterMask(char* text)
 {
 	strcpy((char*) FILTER_INI_ADDR, text);
 	*(int*) FILTER_MASK_ADDR = (*(fcn_0057ddc0_fn*) PROFILE_READER_IAT)((int) str_Game, (int) str_message_filter_mask, 0, (char*) FILTER_INI_ADDR);

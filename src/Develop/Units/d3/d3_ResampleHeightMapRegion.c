@@ -12,14 +12,14 @@
 
 extern float flt_1_0; /* 1.0f */
 
-float __cdecl d3_EvalHermiteSpline(float a, float b, float c, float d, float t);
+float d3_EvalHermiteSpline(float a, float b, float c, float d, float t);
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define CLAMP(v) MIN(255.0f, MAX(v, 0.0f))
 
 /* ADDRESS: GOLDTL 0x00441f90 */
-void __cdecl d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int size, int step)
+void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int size, int step)
 {
 	float inv;
 	float t;

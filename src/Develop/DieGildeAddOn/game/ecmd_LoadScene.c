@@ -7,7 +7,7 @@
 /* ADDRESS: GOLDTL 0x0040ed00 */
 /* ADDRESS: GOLDDE 0x0040db00 */
 /* ADDRESS: GOLD 0x0040ddf0 */
-int __cdecl ecmd_LoadScene(char** filename)
+int ecmd_LoadScene(char** filename)
 {
     if (!d3_LoadScene(*filename, 0, 0)) {
         evt_LogScriptError(evt_CurrentScript, *(unsigned int*) (evt_CurrentScript + 0x118),

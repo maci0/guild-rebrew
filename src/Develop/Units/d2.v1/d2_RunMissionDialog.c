@@ -39,24 +39,24 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern signed char gm_SelectedMissionIndex;
 
-Spec* __cdecl gm_LookupMissionSpec(int op);
-void __cdecl d2_RunMissionBriefingDialog(Spec* s, int flags);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl cm_RequestSysMessage(int, Req*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_DestroyForm(int);
-int* __cdecl gm_AllocRandomMissionJob(int a, int b, int c);
-void __cdecl d2_ShowMissionSpecDialog(int a1, int flags);
+Spec* gm_LookupMissionSpec(int op);
+void d2_RunMissionBriefingDialog(Spec* s, int flags);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int k, int i);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+int cm_RequestSysMessage(int, Req*);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void d2_DestroyForm(int);
+int* gm_AllocRandomMissionJob(int a, int b, int c);
+void d2_ShowMissionSpecDialog(int a1, int flags);
 
 /* ADDRESS: GOLDTL 0x004b5df0 */
 /* ADDRESS: GOLDDE 0x004a4080 */
-void __cdecl d2_RunMissionDialog(int flags)
+void d2_RunMissionDialog(int flags)
 {
 	int level;
 	int b_ok;

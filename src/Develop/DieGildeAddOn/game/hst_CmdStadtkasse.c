@@ -2,16 +2,16 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-char *__cdecl gm_GetGuildHall(int);
-OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, ...);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+char *gm_GetGuildHall(int);
+OBJECT_INSTANCE*gm_QueryEntities(int, int, ...);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 extern char *g_item_def_table;
-OBJECT_INSTANCE*__cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE*gm_NextEntityQueryMatch(void);
 
 /* Native body ends at 0x4b03d6; the stored 448-byte extent adds 10 alignment NOPs. */
 /* ADDRESS: GOLDTL 0x004b0220 */
 /* ADDRESS: GOLDDE 0x0049e540 */
-int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
+int hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 {
 	if (*argText != '-') {
 		return 0;

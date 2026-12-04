@@ -33,22 +33,22 @@ extern char str_empty[];
 extern double g_662c38;
 extern char g_67d444[];
 
-void __cdecl ResetDisplayCounters(void);
-void __cdecl d2_AddDisplayCounter(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-float __cdecl gm_GetEntityHealthRatio(char*);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl d2_SetLabelText(int, char*);
-int __cdecl gm_GetUnitWeaponSpec(char*);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetElementScale(int, int);
-char* __cdecl gm_FindEntityActiveItem(char*);
-void __cdecl d2_DestroyElement(int);
-void __cdecl d2_SetSlotVisibility(int, int);
+void ResetDisplayCounters(void);
+void d2_AddDisplayCounter(int, int);
+void d2_SetElementValue(int, ...);
+float gm_GetEntityHealthRatio(char*);
+void io_FormatTextBuffer(char*, char*, ...);
+void d2_SetLabelText(int, char*);
+int gm_GetUnitWeaponSpec(char*);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetElementScale(int, int);
+char* gm_FindEntityActiveItem(char*);
+void d2_DestroyElement(int);
+void d2_SetSlotVisibility(int, int);
 
 /* ADDRESS: GOLDTL 0x004d0a20 */
 /* ADDRESS: GOLDDE 0x004bdd10 */
-void __cdecl d2_UpdateCombatUnitHud(void)
+void d2_UpdateCombatUnitHud(void)
 {
 	char buf[0x100];
 	GUI_ENTRY* q;

@@ -15,17 +15,17 @@ extern char s_6a9924[];
 extern char s_6ab384[];
 extern char s_6ab368[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d2_ShowPersonalbuch(char*, char*);
-void __cdecl d2_ShowProductionSelection(char*);
-void __cdecl d2_SelectPatrolTarget(char*);
-void __cdecl d2_OpenMeisterbriefDialog(char*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+char* gm_QueryEntities(int, int, int, int, int);
+void d2_ShowPersonalbuch(char*, char*);
+void d2_ShowProductionSelection(char*);
+void d2_SelectPatrolTarget(char*);
+void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00594720 */
-void __cdecl d2_RunZollamtMenu(char* building)
+void d2_RunZollamtMenu(char* building)
 {
 	int a;
 	int b;

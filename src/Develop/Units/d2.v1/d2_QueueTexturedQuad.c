@@ -33,12 +33,12 @@ extern int d2_ClipRight;
 extern int d2_ClipBottom;
 #include "Develop/Unassigned/render_quad.h"
 
-void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
-int __cdecl d2_BuildQuadVertices(int x, int y, int w, int h, RENDER_QUAD* q);
-void __cdecl d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b);
+void d2_FlushQueuedQuads(int a, int b, int c);
+int d2_BuildQuadVertices(int x, int y, int w, int h, RENDER_QUAD* q);
+void d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b);
 
 /* ADDRESS: GOLDDE 0x0046af70 */
-RENDER_QUAD* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src)
+RENDER_QUAD* d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, Rect47bf* src)
 {
 	int cw;
 	int ch;

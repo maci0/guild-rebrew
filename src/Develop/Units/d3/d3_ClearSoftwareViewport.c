@@ -2,21 +2,21 @@
 #include <string.h>
 
 /* ADDRESS: GOLD 0x0041e100 */
-int __cdecl d3_ClearSoftwareViewport(void)
+int d3_ClearSoftwareViewport(void)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */
 	return 0;
 }
 
-void* __cdecl dd_LockPrimarySurface(void*);
-int __cdecl d3_UnlockSurface(void*);
-unsigned char __cdecl dd_RestoreAllSurfacesIfActive(void);
+void* dd_LockPrimarySurface(void*);
+int d3_UnlockSurface(void*);
+unsigned char dd_RestoreAllSurfacesIfActive(void);
 typedef int (__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
 typedef int (__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 
 /* Inferred name: presents software, windowed DirectDraw or flipping buffers. */
 /* ADDRESS: GOLD 0x0041e390 */
-void __cdecl dd_PresentDrawingBuffer(void)
+void dd_PresentDrawingBuffer(void)
 {
     unsigned int flipFlags;
     void* buffer;

@@ -5,24 +5,24 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int main_LoopFlags;
 
-int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl main_RunFrameLoop(void*, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
+int d2_LoadForm(int, int, char*);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void d2_SetFormVisibility(int, int);
+void* d2_OpenTargetPicker(void*, char*, int, int);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 
 /* ADDRESS: GOLDTL 0x005b4660 */
-void __cdecl d2_RunCharacterDebugDialog(ENTITY_SLOT* e)
+void d2_RunCharacterDebugDialog(ENTITY_SLOT* e)
 {
 	int flags;
 	int hKill;

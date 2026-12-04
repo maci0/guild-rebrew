@@ -1,11 +1,11 @@
 
 
-void __cdecl d3_RemoveSkyLayer(void*, void*);
-void __cdecl d3_ReleaseSkyDomeBuffers(void*);
-void __cdecl m_FreeTracked(void*);
+void d3_RemoveSkyLayer(void*, void*);
+void d3_ReleaseSkyDomeBuffers(void*);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDDE 0x0044f300 */
-void __cdecl d3_FreeSkyDome(char* p)
+void d3_FreeSkyDome(char* p)
 {
 	if (p == 0) {
 		return;

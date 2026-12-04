@@ -9,8 +9,8 @@ typedef struct
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc.h"
-int __cdecl d2_AllocGuiElement(void);
-int __cdecl d2_CalcTextWidth(const char*, int);
+int d2_AllocGuiElement(void);
+int d2_CalcTextWidth(const char*, int);
 
 #define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
 #define SHOWTXT_FIELD(i, member) (SHOWTXT_ENTRY(i).member)
@@ -31,9 +31,9 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 extern char g_67d5bc[];
 
-int __cdecl d2_AllocateElement(void);
-int __cdecl m_alloc(int, char*);
-int __cdecl d2_MeasureTextWidth(char*, int);
+int d2_AllocateElement(void);
+int m_alloc(int, char*);
+int d2_MeasureTextWidth(char*, int);
 
 #define SHOWTXT_ENTRY(i) (((D2_CONTROL_TL*) d2_Controls)[i])
 #define SHOWTXT_FIELD(i, member) (*(int*) &SHOWTXT_ENTRY(i).member)
@@ -49,7 +49,7 @@ int __cdecl d2_MeasureTextWidth(char*, int);
 
 /* ADDRESS: GOLDTL 0x0046fcd0 */
 /* ADDRESS: GOLDDE 0x00463230 */
-int __cdecl d2_CreateShowTxtElement(int xpos, int ypos, char* name)
+int d2_CreateShowTxtElement(int xpos, int ypos, char* name)
 {
 	int idx;
 	char c;

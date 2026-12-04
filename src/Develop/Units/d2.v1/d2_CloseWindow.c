@@ -2,10 +2,10 @@
 extern char g_00f8f3a0[]; /* 0x00f8f3a0 */
 extern char g_00f8f38c[]; /* 0x00f8f38c */
 
-void __cdecl d2_DestroyGuiElement(int);
+void d2_DestroyGuiElement(int);
 
 /* ADDRESS: GOLD 0x00472cd0 */
-int __cdecl d2_CloseWindow(int index)
+int d2_CloseWindow(int index)
 {
 	char* entry;
 
@@ -21,11 +21,11 @@ extern char d2_WindowActiveView[];
 extern char d2_WindowElementIdView[];
 
 
-void __cdecl d2_DestroyElement(int);
+void d2_DestroyElement(int);
 
 /* ADDRESS: GOLDTL 0x0046f280 */
 /* ADDRESS: GOLDDE 0x00462810 */
-int __cdecl d2_CloseWindow(int index)
+int d2_CloseWindow(int index)
 {
 	char* p;
 

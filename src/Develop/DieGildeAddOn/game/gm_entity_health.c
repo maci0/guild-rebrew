@@ -20,7 +20,7 @@ typedef struct
 extern float g_662a94;
 
 /* ADDRESS: GOLDDE 0x004eaa00 */
-float __cdecl gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
+float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
 {
 	float x;
 	float v;
@@ -61,7 +61,7 @@ typedef struct
 
 
 /* ADDRESS: GOLDDE 0x004eaa70 */
-float __cdecl gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
+float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
 {
 	float v;
 
@@ -83,7 +83,7 @@ extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004ff040 */
 /* ADDRESS: GOLDDE 0x004eaac0 */
-float __cdecl gm_GetEntityHealthRatio(char* ent)
+float gm_GetEntityHealthRatio(char* ent)
 {
 	ENTITY_HEALTH_VIEW* bar = (ENTITY_HEALTH_VIEW*) ent;
 	if (bar->id == 0xffff) {
@@ -101,7 +101,7 @@ float __cdecl gm_GetEntityHealthRatio(char* ent)
 /* Named float addends: the two rounding stores die late and leave the
  * reference's fxch; fxch before faddp. */
 /* ADDRESS: GOLDTL 0x004ff080 */
-float __cdecl gm_CalcEntityHealthScore(unsigned short id)
+float gm_CalcEntityHealthScore(unsigned short id)
 {
 	ENTITY_HEALTH_VIEW* p;
 	float v;

@@ -1,14 +1,14 @@
 extern char str_empty[];
-int __cdecl sprintf(char* buf, const char* fmt, ...);
+int sprintf(char* buf, const char* fmt, ...);
 
-char* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl amt_IsNextOfficeStep(char* a1, int a2);
-int __cdecl ai_CompareOfficeCandidates(unsigned short* a1, unsigned short* a2, unsigned short* a3, int* a4);
-int __cdecl ai_SelectOfficeCandidate(char a1, unsigned short* a2, int* a3, int* a4);
+char* gm_LookupEntityRecordById(int a1);
+int amt_IsNextOfficeStep(char* a1, int a2);
+int ai_CompareOfficeCandidates(unsigned short* a1, unsigned short* a2, unsigned short* a3, int* a4);
+int ai_SelectOfficeCandidate(char a1, unsigned short* a2, int* a3, int* a4);
 
 /* ADDRESS: GOLDTL 0x004dc6e0 */
 /* ADDRESS: GOLDDE 0x004c91b0 */
-void __cdecl cut_HandleOfficeSessionEvent(char* obj, int* request)
+void cut_HandleOfficeSessionEvent(char* obj, int* request)
 {
 	char* entity;
 	char* firstEntity;

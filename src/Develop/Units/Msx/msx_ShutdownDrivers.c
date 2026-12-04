@@ -3,12 +3,12 @@
 extern int g_6b71a0;
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
-void __cdecl msx_CloseAllStreams(void);
-int __cdecl msx_ReleaseWaveDriver(int*);
+void msx_CloseAllStreams(void);
+int msx_ReleaseWaveDriver(int*);
 
 /* ADDRESS: GOLDDE 0x0041cbd0 */
 /* ADDRESS: GOLD 0x004238e0 */
-void __cdecl msx_ShutdownDrivers(void)
+void msx_ShutdownDrivers(void)
 {
 	g_6b71a0 = 1;
 	if (msx_TrackDriver != 0) {

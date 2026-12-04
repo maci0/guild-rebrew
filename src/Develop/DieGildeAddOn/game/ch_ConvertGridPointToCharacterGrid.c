@@ -1,11 +1,11 @@
 
 
 
-char __cdecl d3_GridPointToWorld(int, int, int, float*);
+char d3_GridPointToWorld(int, int, int, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 /* ADDRESS: GOLDDE 0x00407470 */
-int __cdecl ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6)
+int ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6)
 {
 	float vector[4];
 

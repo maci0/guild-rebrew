@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x004246c0 */
-int __cdecl sbs_CountRootSamples(void)
+int sbs_CountRootSamples(void)
 {
 	char* p;
 	int n;

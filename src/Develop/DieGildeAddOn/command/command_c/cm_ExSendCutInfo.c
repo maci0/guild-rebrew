@@ -14,13 +14,13 @@ extern char cut_ParticipantSlots[];
 extern int* cut_ActiveCutscene;
 extern volatile int gm_GameTicks;
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 
 /* ADDRESS: GOLD 0x004c9170 */
 /* ADDRESS: GOLDTL 0x004c9d10 */
 /* ADDRESS: GOLDDE 0x004b74f0 */
-int __cdecl cm_ExSendCutInfo(char* cmd, char* out)
+int cm_ExSendCutInfo(char* cmd, char* out)
 {
 	char buf[0x100];
 	int i;

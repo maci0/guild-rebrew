@@ -9,10 +9,10 @@ extern TEXT_LOG_RECORD g_9ba3a0[15];
 extern int g_9ba9f4;
 extern int g_772e88;
 
-char* __cdecl d3_GetSceneEntry(int);
+char* d3_GetSceneEntry(int);
 
 /* ADDRESS: GOLDDE 0x004bb720 */
-void __cdecl lb_AppendChatLog(int a, int b, char* s)
+void lb_AppendChatLog(int a, int b, char* s)
 {
 	char* r;
 

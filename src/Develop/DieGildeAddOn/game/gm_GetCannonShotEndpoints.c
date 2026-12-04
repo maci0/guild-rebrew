@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_SelectSceneContext(int mode, int a2);
-void __cdecl d3_TransformPoint(char* obj, char* pos, float* out);
-void __cdecl d3_ComputeObjectWorldBounds(float* n, float* m, char* obj);
+void d3_SelectSceneContext(int mode, int a2);
+void d3_TransformPoint(char* obj, char* pos, float* out);
+void d3_ComputeObjectWorldBounds(float* n, float* m, char* obj);
 
 /* ADDRESS: GOLD 0x004a66f0 */
 /* ADDRESS: GOLDTL 0x004a6160 */
 /* ADDRESS: GOLDDE 0x00494b60 */
-int __cdecl gm_GetCannonShotEndpoints(char* a, float* pa, char* b, float* pb)
+int gm_GetCannonShotEndpoints(char* a, float* pa, char* b, float* pb)
 {
 	struct {
 		float m[4];

@@ -42,13 +42,13 @@ extern short io_ActiveCursorX;
 extern int g_1040494;
 extern int d2_ScreenHeight;
 
-int __cdecl d3_PanCameraFromInput(void);
-void __cdecl d3_AdjustCameraHeight(void);
+int d3_PanCameraFromInput(void);
+void d3_AdjustCameraHeight(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_SetMouseCursorPos(int a, int b);
+void io_SetMouseCursorPos(int a, int b);
 
 /* ADDRESS: GOLDDE 0x005156d0 */
-int __cdecl d3_UpdateCameraController(void)
+int d3_UpdateCameraController(void)
 {
 	ENTITY_TABLE_ENTRY* p;
 

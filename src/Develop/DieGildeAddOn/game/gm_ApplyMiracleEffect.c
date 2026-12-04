@@ -11,26 +11,26 @@ typedef struct OfficeRecord {
 	int v[6];
 } OfficeRecord;
 /* SIZE 0x18 */
-int __cdecl ai_FindEntityInFavorRange(void *, int, F8, float, float, int *); int __cdecl gm_ResolveEntityById(void *, int, int, int);
+int ai_FindEntityInFavorRange(void *, int, F8, float, float, int *); int gm_ResolveEntityById(void *, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_TownTable[];
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl cm_BeginPacketFieldDelta(void *, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void *);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, void *);
-void __cdecl cm_RequestChangeAttribute(void);
-unsigned int __cdecl gm_FindEntityCandidatesInRange(void *, unsigned int, unsigned int *, float, float, unsigned short *);
-int __cdecl srv_GetEntityOfficeSlot(void *, void *, void *);
-void __cdecl amt_SendOfficeCommand(void *, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char *, int, int, char *);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
+unsigned short gm_RandomMod(int);
+int gm_CalcPersonWealth(unsigned short);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void cm_BeginPacketFieldDelta(void *, int);
+void cm_AppendPacketFieldDelta(int, int, int, void *);
+void cm_AppendPacketFieldValue(int, int, int, void *);
+void cm_RequestChangeAttribute(void);
+unsigned int gm_FindEntityCandidatesInRange(void *, unsigned int, unsigned int *, float, float, unsigned short *);
+int srv_GetEntityOfficeSlot(void *, void *, void *);
+void amt_SendOfficeCommand(void *, int, int, int, int);
+void he_PostEntityMessage(int, int, char *, int, int, char *);
+void io_FormatTextBuffer(char *, int, ...);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x005d9000 */
 /* ADDRESS: GOLDDE 0x005ba860 */
-void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
+void gm_ApplyMiracleEffect(char *actor, int mode)
 {
 	unsigned char *e = (unsigned char*) actor;
 	char msg[0x400];

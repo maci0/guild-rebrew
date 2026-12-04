@@ -3,15 +3,15 @@
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 
-void __cdecl cm_SendLogAction(char* name);
-void __cdecl cm_SendTraceEnd(char* name);
-int __cdecl gm_GetTypeProductValue(int id);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int preis);
-void __cdecl cm_SendCopyEntityData(char* paket);
-int __cdecl amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion);
+void cm_SendLogAction(char* name);
+void cm_SendTraceEnd(char* name);
+int gm_GetTypeProductValue(int id);
+void cm_RequestMoveCredits(int a, int b, char c, int preis);
+void cm_SendCopyEntityData(char* paket);
+int amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion);
 
 /* ADDRESS: GOLDDE 0x0048c080 */
-int __cdecl RunBuergermeister(char* objekt, char* ziel, char* aktion)
+int RunBuergermeister(char* objekt, char* ziel, char* aktion)
 {
     char paket[0xf8];
     char* spieler;

@@ -2,16 +2,16 @@
 extern char gm_EntitySlotTable[];
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
-void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-void __cdecl io_FormatTextBuffer(char* buf, int text, ...);
-void __cdecl he_FreeAction(char* u);
-int __cdecl he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags, int value, int x, int y, char* name, char* text2);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+int gm_ConvertUnitsToAmount(int a, unsigned char k);
+void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void io_FormatTextBuffer(char* buf, int text, ...);
+void he_FreeAction(char* u);
+int he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags, int value, int x, int y, char* name, char* text2);
 
 /* ADDRESS: GOLDTL 0x00566b80 */
 /* ADDRESS: GOLDDE 0x0054cc10 */
-void __cdecl he_RunWorkerBonus(char* obj)
+void he_RunWorkerBonus(char* obj)
 {
 	char buf[0x100];
 	BUILDING_RECORD* e;

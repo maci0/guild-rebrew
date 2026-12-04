@@ -6,19 +6,19 @@ extern char* d2_FileObjTable;
 extern Slot_778da0 g_778da0[16];
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-void __cdecl d2_SetElementImage(int element, int bild);
-int __cdecl d2_PositionControl(int x, int y, int a3);
-void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
+int d2_SetForm(int k, int i);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+void d2_SetElementImage(int element, int bild);
+int d2_PositionControl(int x, int y, int a3);
+void d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
                           unsigned int a5);
-void __cdecl ResetDisplayCounters(void);
-int __cdecl d2_GetControlValue(int element);
-void __cdecl d2_SetDisplayCounter(int a1, int a2);
+void ResetDisplayCounters(void);
+int d2_GetControlValue(int element);
+void d2_SetDisplayCounter(int a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00596b10 */
 /* ADDRESS: GOLDDE 0x0057c5d0 */
-void __cdecl d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3)
+void d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3)
 {
     int* r;
     int width;

@@ -10,11 +10,11 @@ typedef struct {
 } OFFICE_PICK;
 
 extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
-int __cdecl amt_GetOfficeAffinity(unsigned char*, int, float*);
+int amt_GetOfficeAffinity(unsigned char*, int, float*);
 
 /* Inferred name; Gold4e733d..4e7369 clears n*4 bytes before initializing the 12-byte entries. */
 /* ADDRESS: GOLD 0x004e7320 */
-int __cdecl amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out)
+int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out)
 {
 	int count;
 	int len;

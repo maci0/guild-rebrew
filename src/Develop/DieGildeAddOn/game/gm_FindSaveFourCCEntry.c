@@ -2,7 +2,7 @@
 
 
 /* ADDRESS: GOLDTL 0x004ef000 */
-int* __cdecl gm_FindSaveFourCCEntry(int id)
+int* gm_FindSaveFourCCEntry(int id)
 {
 	unsigned int i;
 

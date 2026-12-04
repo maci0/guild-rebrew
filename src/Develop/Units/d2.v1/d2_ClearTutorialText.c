@@ -4,11 +4,11 @@
 
 extern int* d2_TutorialState;
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x00565e80 */
-int __cdecl d2_ClearTutorialText(void)
+int d2_ClearTutorialText(void)
 {
 	char* p;
 

@@ -33,15 +33,15 @@ typedef struct F8 {
 extern char* ai_FeudTargetEntity;
 extern char gm_EntityIdField[];
 
-int __cdecl gm_RandomMod(int n);
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectRankedCandidates(char* e, int a, unsigned int* colors, int c, float r, unsigned short* ids);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+int gm_RandomMod(int n);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+int ai_SelectRankedCandidates(char* e, int a, unsigned int* colors, int c, float r, unsigned short* ids);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
 
 /* ADDRESS: GOLDTL 0x0049b1f0 */
 /* ADDRESS: GOLDDE 0x00489c30 */
-int __cdecl ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out2)
+int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Slot slot[12];
 	Counts cnt;

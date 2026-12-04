@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0043cb20 */
-void __cdecl fcn_0043cb20(char *a, char *s)
+void fcn_0043cb20(char *a, char *s)
 {
 	unsigned char old;
 	char *p;

@@ -33,13 +33,13 @@ extern unsigned char* ahm_PlayerPrototypes;
 extern int g_772fe0;
 extern unsigned char* ahm_RecipePrototypes;
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
-int __cdecl ahm_FindObjektByObName(char* text);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void* p);
+int ahm_FindObjektByObName(char* text);
 
 /* ADDRESS: GOLDTL 0x004ed240 */
 /* ADDRESS: GOLDDE 0x004d9690 */
-int __cdecl ahm_LoadAlchemyDataIni(void)
+int ahm_LoadAlchemyDataIni(void)
 {
 	char path[0x104];
 	char app[0x100];

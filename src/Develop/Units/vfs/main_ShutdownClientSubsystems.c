@@ -1,18 +1,18 @@
 
 
-void __cdecl tb_ShutdownTimer(void);
-void __cdecl vfs_exit(char);
-void __cdecl tr_FreeStartupBuffer(void);
-void __cdecl m_ShutdownAllocator(void);
-void __cdecl ShutdownClientLogAndErrorHandler(void);
-void __cdecl ShutdownVideo(void);
+void tb_ShutdownTimer(void);
+void vfs_exit(char);
+void tr_FreeStartupBuffer(void);
+void m_ShutdownAllocator(void);
+void ShutdownClientLogAndErrorHandler(void);
+void ShutdownVideo(void);
 
 extern short g_00fb9070;
 extern short g_00fb9072;
 extern unsigned char main_ResolutionIndex;
 /* ADDRESS: GOLDDE 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
-void __cdecl main_ShutdownClientSubsystems(void)
+void main_ShutdownClientSubsystems(void)
 {
 	tb_ShutdownTimer();
 	vfs_exit(1);
@@ -36,20 +36,20 @@ typedef struct MAIN_GRAPHICS_CONFIG {
     float near_z, far_z, scaled_width;
 } MAIN_GRAPHICS_CONFIG;
 
-char __cdecl dd_EnumerateDisplayModes(int, int, HWND, int);
-void __cdecl main_DrainWindowMessages(void);
-void __cdecl d3_CreateSceneCameras(void);
-void __cdecl io_InitDirectInputMouse(HWND, int, int);
-void __cdecl io_SetMouseSensitivity(int);
-void __cdecl gm_ApplyGameSettings(void);
-void __cdecl d3_SetTextureDir(int);
-void __cdecl d3_SetAnimDir(int);
-int __cdecl d2_Open(int, int, int, char*, char*);
-void __cdecl d2_InitOverlayState(void);
+char dd_EnumerateDisplayModes(int, int, HWND, int);
+void main_DrainWindowMessages(void);
+void d3_CreateSceneCameras(void);
+void io_InitDirectInputMouse(HWND, int, int);
+void io_SetMouseSensitivity(int);
+void gm_ApplyGameSettings(void);
+void d3_SetTextureDir(int);
+void d3_SetAnimDir(int);
+int d2_Open(int, int, int, char*, char*);
+void d2_InitOverlayState(void);
 
 /* Inferred: initialize the Gold renderer, display window and 2D overlay. */
 /* ADDRESS: GOLD 0x00531cb0 */
-int __cdecl main_InitGraphicsAndUi(int mode)
+int main_InitGraphicsAndUi(int mode)
 {
     MAIN_GRAPHICS_CONFIG config;
     RECT work, rect;
@@ -83,7 +83,7 @@ int __cdecl main_InitGraphicsAndUi(int mode)
     config.near_z = 12000.0f;
     config.far_z = 512.0f;
     config.scaled_width = 0.0f;
-    ((void (__cdecl*)(void))0x5d5790)();
+    ((void (*)(void))0x5d5790)();
     if (!dd_EnumerateDisplayModes(mode, 16, *(HWND*)0x6f2588, *(int*)0x75e140)) return 0;
     if (!*(unsigned char*)0x631225 && !*(unsigned char*)0x631226 && !*(unsigned char*)0x631227) return 0;
     selected = main_ResolutionIndex;
@@ -142,7 +142,7 @@ int __cdecl main_InitGraphicsAndUi(int mode)
     config.scaled_width = (512.0 / (640.0 / (double)*(unsigned int*)0x62d7d0));
     *(unsigned char*)0x5fb5b5 = (*(unsigned char*)0x5fb5b5 & 0xf9) | 1;
     *(int*)0x5fbf78 = 2;
-    if (!((char (__cdecl*)(MAIN_GRAPHICS_CONFIG*, HWND, int))0x43bc20)(
+    if (!((char (*)(MAIN_GRAPHICS_CONFIG*, HWND, int))0x43bc20)(
         &config, *(HWND*)0x6f2588, *(int*)0x75e140)) return 0;
     d3_CreateSceneCameras();
     while (ShowCursor(0) > 0) { }
@@ -162,7 +162,7 @@ int __cdecl main_InitGraphicsAndUi(int mode)
     *(int*)0x5f8334 = *(int*)0x624a08;
     *(char*)0x5f8338 = *(char*)0x624a0c;
     sprintf((char*)0x5fe608, (char*)0x6249fc);
-    ((void (__cdecl*)(void))0x5d5d90)();
+    ((void (*)(void))0x5d5d90)();
     sprintf(text, (char*)0x6249e8, (char*)0x5f8ad0);
     if (!d2_Open(*(int*)0x6f2588, *(int*)0x62d7d0, *(int*)0x62d7d4, (char*)0x624698, text)) return 0;
     *(int*)0xf8eee0 = *(int*)0x6f2588;

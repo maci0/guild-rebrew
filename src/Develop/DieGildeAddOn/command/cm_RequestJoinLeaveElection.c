@@ -1,7 +1,7 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -12,7 +12,7 @@ typedef struct
 // SIZE 0xc
 
 /* ADDRESS: GOLDDE 0x004b4100 */
-void __cdecl cm_RequestJoinLeaveElection(Small3i* data)
+void cm_RequestJoinLeaveElection(Small3i* data)
 {
 	char buf[0x9c];
 

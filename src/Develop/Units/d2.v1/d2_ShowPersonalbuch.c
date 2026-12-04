@@ -115,53 +115,53 @@ typedef struct {
 	char txt164c[0x400];
 } FRAME;
 
-int __cdecl d2_OpenJournalBook(int, int, int, int, int, int, int);
-void __cdecl d2_UpdatePagedPanel(int);
-int __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl gm_FormatEntityTitleAndName(int, int, int, void*);
-char* __cdecl gm_FindBuildingOwner(char*);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateGauge(void*, int, int);
-int __cdecl d2_ShowTxt(int, int, int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
-void __cdecl d2_DestroyElement(int);
+int d2_OpenJournalBook(int, int, int, int, int, int, int);
+void d2_UpdatePagedPanel(int);
+int d2_DispatchTutorialInput(int, int, int, int);
+int gm_FormatEntityTitleAndName(int, int, int, void*);
+char* gm_FindBuildingOwner(char*);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_CreateGauge(void*, int, int);
+int d2_ShowTxt(int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+void d2_DestroyElement(int);
 
-int __cdecl d2_CanCloseWindowDuringTutorial(void);
-void __cdecl d2_UpdateWorkerOverlaySlots(int, int);
-void __cdecl d2_HandleBookPageButton(int);
-void __cdecl d2_TurnBookPagesForward(int);
-void __cdecl d2_TurnBookPagesBack(int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-int __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_SendLogAction(int);
-void __cdecl cm_SendTraceEnd(int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl fcn_00519190(int, ...);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl gm_CalcBuildingRoundBalance(int, int, void*);
-int __cdecl d2_CreateRadioGroup(void);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
-void __cdecl d2_UpdateGauge(int, int, int);
-void __cdecl d2_PopulateBookActionGauge(int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl fcn_004c53b0(void);
-int __cdecl gm_CollectBuildingObjectSlots(int, void*);
-int __cdecl d2_PromptSoeldnerAmountDialog(void);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
+int d2_CanCloseWindowDuringTutorial(void);
+void d2_UpdateWorkerOverlaySlots(int, int);
+void d2_HandleBookPageButton(int);
+void d2_TurnBookPagesForward(int);
+void d2_TurnBookPagesBack(int);
+int d2_GetControlValue(int);
+int cm_GetCommandStatus(int);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+int cm_RequestChangeAttribute(void);
+void cm_SendCopyEntityData(void*);
+void cm_SendLogAction(int);
+void cm_SendTraceEnd(int);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+int d2_SetForm(int, int);
+void fcn_00519190(int, ...);
+int io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+int gm_CalcBuildingRoundBalance(int, int, void*);
+int d2_CreateRadioGroup(void);
+void d2_AddToRadioGroup(int, int);
+void d2_SelectRadioGroup(int, int);
+void d2_ClearRadioGroup(int);
+void d2_InitWorkerOverlaySlots(char*, char*);
+void d2_UpdateGauge(int, int, int);
+void d2_PopulateBookActionGauge(int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(int, int);
+int fcn_004c53b0(void);
+int gm_CollectBuildingObjectSlots(int, void*);
+int d2_PromptSoeldnerAmountDialog(void);
+int gm_ConvertUnitsToAmount(int, char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Buch[5];
 extern char str_Buch_Personalbuch_1[20];
@@ -169,16 +169,16 @@ extern char str_Buch_Personalbuch_1_Diebesgilde[32];
 extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
 extern char str_Buch_Personalbuch_4[20];
-float __cdecl gm_GetTypeWageBase(unsigned char*, int, int, int);
-int __cdecl gm_CheckEntityStock(int, int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-int __cdecl gm_CheckEntityType(void*);
-int __cdecl fcn_0064d228_b(void);
-int __cdecl d3_CloseBookPagerDialog(int);
-int __cdecl fcn_00532510(void);
-int __cdecl d3_EndCameraAndUiMode(void);
+float gm_GetTypeWageBase(unsigned char*, int, int, int);
+int gm_CheckEntityStock(int, int);
+int io_FormatTextBuffer(char*, int, ...);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+int gm_CheckEntityType(void*);
+int fcn_0064d228_b(void);
+int d3_CloseBookPagerDialog(int);
+int fcn_00532510(void);
+int d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))
 
@@ -200,7 +200,7 @@ int __cdecl d3_EndCameraAndUiMode(void);
 #endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDE 0x00598b00 */
-int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
+int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 {
 	FRAME f;
 	char* book;

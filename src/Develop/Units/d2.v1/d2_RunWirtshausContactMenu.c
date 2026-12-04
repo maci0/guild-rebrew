@@ -38,14 +38,14 @@ extern char io_LastKeyScancode;
 extern char gm_EntityIdField[];
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl RegisterStatusText(char* name, char* path, int arg);
-void __cdecl d2_OpenContactEinkaufPanel(char* e);
-void __cdecl d2_ShowWirtshausDialog(char* e);
-void __cdecl d2_OpenStammtischDialog(char* a, char* b);
-void __cdecl d2_OpenDunkleEcke(char* a, char* b);
-void __cdecl cm_SendCopyEntityData(Msg5a2db0* m);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+char* RegisterStatusText(char* name, char* path, int arg);
+void d2_OpenContactEinkaufPanel(char* e);
+void d2_ShowWirtshausDialog(char* e);
+void d2_OpenStammtischDialog(char* a, char* b);
+void d2_OpenDunkleEcke(char* a, char* b);
+void cm_SendCopyEntityData(Msg5a2db0* m);
 
 #pragma optimize("y", off)
 
@@ -54,7 +54,7 @@ void __cdecl cm_SendCopyEntityData(Msg5a2db0* m);
  * office markers and dispatching on the active contact. */
 /* ADDRESS: GOLDTL 0x005a2db0 */
 /* ADDRESS: GOLDDE 0x00587c30 */
-void __cdecl d2_RunWirtshausContactMenu(char* target, char* actor)
+void d2_RunWirtshausContactMenu(char* target, char* actor)
 {
 	Msg5a2db0 m;
 	char* p1;

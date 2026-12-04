@@ -23,14 +23,14 @@ extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 extern char* g_773db4[];
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl gm_InitTownGoodsTable(int);
+void d3_SelectSceneContext(int, int);
+void gm_InitTownGoodsTable(int);
 #include "Develop/Units/Error/error_message.h"
-void __cdecl init_AssignBuildingNames(void);
-void __cdecl gm_ResetWarehouseStock(void);
+void init_AssignBuildingNames(void);
+void gm_ResetWarehouseStock(void);
 
 /* ADDRESS: GOLDDE 0x004ffcc0 */
-void __cdecl init_LocalData(void)
+void init_LocalData(void)
 {
 	ENTITY_RECORD** p;
 	int i;

@@ -1,10 +1,10 @@
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl RegisterStatusText(int, int, int);
-void __cdecl fcn_005868d0(int);
+int main_RunFrameLoop(int, int);
+int RegisterStatusText(int, int, int);
+void fcn_005868d0(int);
 
 extern int sv_ClickedObjekt;
 /* ADDRESS: GOLD 0x00587960 */
-void __cdecl d2_RunSeanceContactDialog(int a)
+void d2_RunSeanceContactDialog(int a)
 {
 	int r;
 	int g;

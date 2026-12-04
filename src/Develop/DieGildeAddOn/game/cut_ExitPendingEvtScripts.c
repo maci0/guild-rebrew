@@ -14,10 +14,10 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl evt_RequestScriptExit(Obj*);
+void evt_RequestScriptExit(Obj*);
 
 /* ADDRESS: GOLDDE 0x004d1030 */
-int __cdecl cut_ExitPendingEvtScripts(void)
+int cut_ExitPendingEvtScripts(void)
 {
 	int i;
 	Obj* o;

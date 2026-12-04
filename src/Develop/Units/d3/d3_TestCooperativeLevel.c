@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0041baa0 */
 /* ADDRESS: GOLDDE 0x00419740 */
-int __cdecl d3_TestCooperativeLevel(void)
+int d3_TestCooperativeLevel(void)
 {
 	int hr = 0x80004005;
 

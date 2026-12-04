@@ -41,23 +41,23 @@ extern char s_6a9a30[]; /* "%i %s$N" */
 extern char s_6a9a38[]; /* "ToolTip\\ToolTip_Objekte_Handelsgut" */
 extern char s_6a9a5c[]; /* "ToolTip\\ToolTip_Objekte_Waffen" */
 
-int* __cdecl gm_LookupWeaponSpec(int);
-void __cdecl d2_PositionControl(int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowImage(int, int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-int __cdecl gm_FindBuildingOwner(int);
-float __cdecl gm_CalcBuildingProductivity(int, int, int*);
+int* gm_LookupWeaponSpec(int);
+void d2_PositionControl(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddWindowImage(int, int, int, int, int);
+int io_AppendText(char*, ...);
+float eval_ObjektPreis2Credits(int, int);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_GetBuildingTechEffect(int, int, int);
+int gm_FindBuildingOwner(int);
+float gm_CalcBuildingProductivity(int, int, int*);
 
 /* ADDRESS: GOLDTL 0x00590b80 */
 /* ADDRESS: GOLDDE 0x00576830 */
-int __cdecl d2_ShowObjectTooltip(int itemId)
+int d2_ShowObjectTooltip(int itemId)
 {
 	int arr[32];
 	char* def;

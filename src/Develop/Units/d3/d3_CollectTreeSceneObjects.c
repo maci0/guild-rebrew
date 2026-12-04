@@ -2,7 +2,7 @@
 extern char g_6ac3f4[];
 extern char g_6ac3e4[];
 
-int __cdecl d3_CollectTreeSceneObjects(char* name, int* o)
+int d3_CollectTreeSceneObjects(char* name, int* o)
 {
 	if (strstr(name, g_6ac3f4) != 0) {
 		o[o[98]] = (int) name;

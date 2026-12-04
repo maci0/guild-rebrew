@@ -1,16 +1,16 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_ClearAuxSlotState(void);
+void d3_ClearAuxSlotState(void);
 extern char io_LastKeyScancode; extern unsigned char g_1040600; extern char* d3_ObjectListHead;
 extern int d3_ActiveScene;
-int __cdecl d3_SetFogEnabled(int enable);
-void *__cdecl d3_NextVisibleSceneNode(void *node);
-int __cdecl d3_TraverseSceneObjects(int a, int b, int c, const char *s);
-int __cdecl d3_InvalidateSceneRenderCache(int a);
+int d3_SetFogEnabled(int enable);
+void *d3_NextVisibleSceneNode(void *node);
+int d3_TraverseSceneObjects(int a, int b, int c, const char *s);
+int d3_InvalidateSceneRenderCache(int a);
 
 /* ADDRESS: GOLDTL 0x00448b10 */
-char __cdecl d3_HandleDebugCameraHotkeys(void)
+char d3_HandleDebugCameraHotkeys(void)
 {
 	unsigned char flags[8];
 	char *node;

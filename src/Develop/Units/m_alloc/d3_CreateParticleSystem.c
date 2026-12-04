@@ -3,14 +3,14 @@ extern char* g_1040958;
 extern int d3_ActiveScene;
 extern volatile int gm_GameTicks;
 extern char g_1040640[];
-int __cdecl d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
-void __cdecl d3_LoadTextureSurfaceTl(int h);
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl d3_InitSceneObject(char* o);
+int d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
+void d3_LoadTextureSurfaceTl(int h);
+void* m_alloc(unsigned int size, const char* tag);
+void d3_InitSceneObject(char* o);
 
 /* ADDRESS: GOLDTL 0x004524e0 */
 /* ADDRESS: GOLDDE 0x00447d90 */
-char* __cdecl d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, float a3, int a4, int a5)
+char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, float a3, int a4, int a5)
 {
 	char* s;
 	int stamp;

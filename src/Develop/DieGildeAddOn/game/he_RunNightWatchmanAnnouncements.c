@@ -3,10 +3,10 @@ extern char g_6a6bcc[];
 extern char g_7766b9[];
 extern int g_7f4c06;
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern int __cdecl gm_GetSeason(char*); extern void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-extern void __cdecl he_FreeAction(char*);
-extern void __cdecl gm_AddTime(char*, int, int, int);
-extern unsigned short __cdecl gm_RandomMod(int);
+extern int gm_GetSeason(char*); extern void d3snd_QueueSound(int, int, char*, int, int);
+extern void he_FreeAction(char*);
+extern void gm_AddTime(char*, int, int, int);
+extern unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern char gm_InWorldHud;
@@ -17,7 +17,7 @@ extern unsigned short gm_GameTimeHour;
  * the announce hour from the table. */
 /* ADDRESS: GOLDTL 0x0056e8e0 */
 /* ADDRESS: GOLDDE 0x005548e0 */
-void __cdecl he_StartNightWatchmanAnnouncements(char* a0)
+void he_StartNightWatchmanAnnouncements(char* a0)
 {
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 	*(pos14_7f4c00*) (a0 + 0x44) = gm_GameTime;
@@ -31,7 +31,7 @@ void __cdecl he_StartNightWatchmanAnnouncements(char* a0)
 /* ADDRESS: GOLD 0x00566610 */
 /* ADDRESS: GOLDTL 0x0056e980 */
 /* ADDRESS: GOLDDE 0x00554980 */
-void __cdecl he_RunNightWatchmanAnnouncements(char* action)
+void he_RunNightWatchmanAnnouncements(char* action)
 {
 	int idx;
 	int w;

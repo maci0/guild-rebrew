@@ -16,35 +16,35 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern int g_675310, g_67530c, g_774658, g_774650, d2_SuppressOverlay, d3_CameraHorizontalIndex, d3_CameraVerticalStep;
 extern unsigned int g_6a2520;
-void __cdecl sv_ResetSelectionState(void); void __cdecl sv_ClearObjectSelection(void);
-void __cdecl init_LoadObjektScene(int);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_InitUniverse(int);
-void __cdecl d3_UpdateBuildingView(void*, int);
-void __cdecl d3_SetupInteriorScene(void*, void*);
-void __cdecl d3_SetNodePosition(void*, void*);
-void __cdecl d3_SetObjectRotation(void*, void*);
-void __cdecl d2_ClearStatusTextSlots(void);
-void* __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(void*);
-void __cdecl evt_WaitForScriptExit(int);
-char __cdecl d3_DeinitUniverse(int);
-void* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d2_RunDefaultBuildingInterior(void*);
-void __cdecl d2_RunFriedhofKapelleMenu(void*);
-void __cdecl d2_RunWorkshopBookHud(void*);
-void __cdecl d2_RunWacheInteriorHud(void*);
-void __cdecl d2_RunFriedhofSeanceMenu(void*);
-void __cdecl d2_RunContactMenu(void*);
+void sv_ResetSelectionState(void); void sv_ClearObjectSelection(void);
+void init_LoadObjektScene(int);
+void d3_SelectSceneContext(int, int);
+void d3_InitUniverse(int);
+void d3_UpdateBuildingView(void*, int);
+void d3_SetupInteriorScene(void*, void*);
+void d3_SetNodePosition(void*, void*);
+void d3_SetObjectRotation(void*, void*);
+void d2_ClearStatusTextSlots(void);
+void* evt_FindScriptById(int);
+void evt_RequestScriptExit(void*);
+void evt_WaitForScriptExit(int);
+char d3_DeinitUniverse(int);
+void* gm_QueryEntities(int, int, int, int, int);
+void d2_RunDefaultBuildingInterior(void*);
+void d2_RunFriedhofKapelleMenu(void*);
+void d2_RunWorkshopBookHud(void*);
+void d2_RunWacheInteriorHud(void*);
+void d2_RunFriedhofSeanceMenu(void*);
+void d2_RunContactMenu(void*);
 #if defined(REBREW_GOLD)
-void __cdecl d2_RunCurseContactDialog(char*);
+void d2_RunCurseContactDialog(char*);
 #endif
 
 /* Saves the current render/scene state, notifies the game of the incoming
  * message id, dispatches it to its handler and then restores the state. */
 /* ADDRESS: GOLDTL 0x005a86a0 */
 /* ADDRESS: GOLDDE 0x0058d3a0 */
-void __cdecl d2_EnterObjektInterior(void* objMessage)
+void d2_EnterObjektInterior(void* objMessage)
 {
 	int save10;
 	int save[7];
@@ -84,7 +84,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 		if (*(void**) &d3_ActiveScene != 0) {
 			t = *(void**) ((char*) *(void**) &d3_ActiveScene + 0x3c8);
 			if (t != 0 && *(void**) ((char*) t + 0x210) != 0) {
-				((void (__cdecl*) (void*, int, void*, void*)) *(void**) ((char*) t + 0x210))
+				((void (*) (void*, int, void*, void*)) *(void**) ((char*) t + 0x210))
 					(*(void**) &d3_ActiveScene, 4, (char*) t + 0x214, 0);
 			}
 		}
@@ -163,7 +163,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	if (*(void**) &d3_ActiveScene != 0) {
 		t = *(void**) ((char*) *(void**) &d3_ActiveScene + 0x3c8);
 		if (t != 0 && *(void**) ((char*) t + 0x294) != 0) {
-			((void (__cdecl*) (void*, int, void*, void*)) *(void**) ((char*) t + 0x294))
+			((void (*) (void*, int, void*, void*)) *(void**) ((char*) t + 0x294))
 				(*(void**) &d3_ActiveScene, 5, (char*) t + 0x298, 0);
 		}
 	}

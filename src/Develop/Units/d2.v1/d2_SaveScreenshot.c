@@ -10,23 +10,23 @@ extern char* g_14b5f14;
 extern short g_00fb9070;
 extern short g_00fb9072;
 
-void __cdecl d2_ShowStatusBanner(char*);
-int __cdecl main_RunFrameLoop(void*, int);
+void d2_ShowStatusBanner(char*);
+int main_RunFrameLoop(void*, int);
 void __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #include <stdio.h>
-void* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl fcn_0041dec0(void);
-void __cdecl d2_CopySurface16ToRgb24(int, int, int, int, int, int, int, void*);
-void __cdecl fcn_0041e050(void);
-void __cdecl nt_InitBroadcastSocket(char*, int, int, void*);
+void* m_alloc(int, char*);
+void m_FreeTracked(void*);
+void fcn_0041dec0(void);
+void d2_CopySurface16ToRgb24(int, int, int, int, int, int, int, void*);
+void fcn_0041e050(void);
+void nt_InitBroadcastSocket(char*, int, int, void*);
 #endif
 
 /* ADDRESS: GOLDDE 0x005780b0 */
 /* ADDRESS: GOLD 0x00589e90 */
-void __cdecl d2_SaveScreenshot(void)
+void d2_SaveScreenshot(void)
 {
 	char buf[0x80];
 #if defined(REBREW_GOLD)

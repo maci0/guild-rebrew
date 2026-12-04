@@ -5,14 +5,14 @@ extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_CZ_s[];
 
-int __cdecl gm_GetLawEntry(int, int*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_DrawSkillBar(int, int, char*, int, int);
+int gm_GetLawEntry(int, int*);
+void d2_SetForm(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int io_AppendText(char*, ...);
+void d2_DrawSkillBar(int, int, char*, int, int);
 
 /* ADDRESS: GOLDDE 0x005ab080 */
-void __cdecl d2_DrawLawCandidateStatus(int* o)
+void d2_DrawLawCandidateStatus(int* o)
 {
 	int info[9];
 	int i;

@@ -3,13 +3,13 @@
 
 extern int d3_ActiveScene;
 
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-int __cdecl gm_IsMapTileWalkable(int, int);
-void __cdecl d3_GridPointToWorld(char*, int, int, float*);
+void d3_TransformPoint(char*, char*, float*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+int gm_IsMapTileWalkable(int, int);
+void d3_GridPointToWorld(char*, int, int, float*);
 
 /* ADDRESS: GOLDTL 0x004cecf0 */
-unsigned int __cdecl d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int* outRow, int selectFarthest)
+unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int* outRow, int selectFarthest)
 {
 	char* m;
 	float start[4];

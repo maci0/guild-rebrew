@@ -10,24 +10,24 @@ extern float flt_100_0;
 extern double dbl_0_01;
 extern unsigned short * cut_ActivePlayerEntity;
 
-char* __cdecl gm_LookupWeaponSpec(int);
-unsigned int __cdecl cut_RandMod(unsigned int);
-void __cdecl cm_RequestReduceLifespan(int, int, int);
-char* __cdecl gm_GetEquippedCombatGear(char*);
-int __cdecl gm_GetEntityControlMask(int, char*);
-unsigned char __cdecl d3_SetSubtreeVisible(int, unsigned char);
-void __cdecl d3_ChangeObjectTransparency(char*, char*, OBJECT_COLOR);
-int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
-float __cdecl gm_GetCharacterDistFromTarget(char*, char*);
-char* __cdecl gm_FindEntitySlot(char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-float __cdecl d3_ComputeYawToTarget(char*, float*);
-void __cdecl d3_SetObjectEulerRotation(char*, int, float, int);
-void __cdecl d2_UpdateFloatingDamagePopups(void);
+char* gm_LookupWeaponSpec(int);
+unsigned int cut_RandMod(unsigned int);
+void cm_RequestReduceLifespan(int, int, int);
+char* gm_GetEquippedCombatGear(char*);
+int gm_GetEntityControlMask(int, char*);
+unsigned char d3_SetSubtreeVisible(int, unsigned char);
+void d3_ChangeObjectTransparency(char*, char*, OBJECT_COLOR);
+int gm_EntitiesDifferByOwnerPtr(char*, char*);
+float gm_GetCharacterDistFromTarget(char*, char*);
+char* gm_FindEntitySlot(char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+int CompareVector3WithinTolerance(float*, float*, float);
+float d3_ComputeYawToTarget(char*, float*);
+void d3_SetObjectEulerRotation(char*, int, float, int);
+void d2_UpdateFloatingDamagePopups(void);
 
 /* ADDRESS: GOLD 0x004cf000 */
-void __cdecl ch_UpdateContextCharacters(void)
+void ch_UpdateContextCharacters(void)
 {
 	OBJECT_COLOR color;
 	int i;

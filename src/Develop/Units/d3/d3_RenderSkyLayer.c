@@ -2,11 +2,11 @@ extern void * d3d_Device;
 extern int d3d_LastResult;
 extern void * d3_Direct3DDevice8;
 #if defined(REBREW_GOLD)
-void __cdecl d3d_LogResultError(const char*, int, const char*);
-void __cdecl d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
+void d3d_LogResultError(const char*, int, const char*);
+void d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
 
 /* ADDRESS: GOLD 0x0045ce50 */
-char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
+char d3_RenderSkyLayer(char* dome, char* layer)
 {
 	void* dev;
 	float scale;
@@ -65,12 +65,12 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 	return 1;
 }
 #else
-void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
+void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 extern int d3_ViewportRect[4];
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDE 0x0044e5c0 */
-char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
+char d3_RenderSkyLayer(char* dome, char* layer)
 {
 	void* obj;
 	char* vt;

@@ -10,14 +10,14 @@ extern char gm_EntityIdField[];
 
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_SendCmdMessage(void*, void*, char*, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_SendCmdMessage(void*, void*, char*, char*);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004ce8b0 */
-int __cdecl gm_NotifyHochzeit(char* event)
+int gm_NotifyHochzeit(char* event)
 {
 	char buf[0x200];
 	ENTITY_SLOT* e1;

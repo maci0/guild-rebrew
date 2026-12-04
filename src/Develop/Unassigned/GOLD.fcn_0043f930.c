@@ -1,9 +1,9 @@
-void __cdecl d3_ReloadFloorTextureSlot(void);
-void __cdecl d3_RefreshFloorTexturesIfPresent(int);
+void d3_ReloadFloorTextureSlot(void);
+void d3_RefreshFloorTexturesIfPresent(int);
 
 extern int d3_CurrentFloor;
 /* ADDRESS: GOLD 0x0043f930 */
-void __cdecl d3_SetFloorTextureMode(unsigned char c)
+void d3_SetFloorTextureMode(unsigned char c)
 {
 	int p;
 	int s;

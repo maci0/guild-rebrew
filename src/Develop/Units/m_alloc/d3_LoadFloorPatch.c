@@ -11,14 +11,14 @@ extern char str_d3_fl_Height[13];
 extern char str_d3_fl_Texture[14];
 extern char str_d3_fl_Water_height[20];
 
-char* __cdecl m_alloc(int, char*);
-void __cdecl vfs_BuildDirPath(int, int, char*);
-unsigned char __cdecl vfs_ReadBmpInfo(char*, int*, int*, int);
-char __cdecl vfs_LoadBmpBuffer(char*, unsigned char*, unsigned char*, int);
-void __cdecl d3_LoadFloorTexture(int*, char*, int);
-void __cdecl d3_InitFloorGrid(int*);
-void __cdecl d3_ReleaseRenderDeviceContext(int*);
-int __cdecl sprintf(char*, const char*, ...);
+char* m_alloc(int, char*);
+void vfs_BuildDirPath(int, int, char*);
+unsigned char vfs_ReadBmpInfo(char*, int*, int*, int);
+char vfs_LoadBmpBuffer(char*, unsigned char*, unsigned char*, int);
+void d3_LoadFloorTexture(int*, char*, int);
+void d3_InitFloorGrid(int*);
+void d3_ReleaseRenderDeviceContext(int*);
+int sprintf(char*, const char*, ...);
 
 /* Load one terrain patch: derive the two file names under boden/, read the
  * height and texture maps, clone or load the water maps and build the patch
@@ -53,7 +53,7 @@ static __inline void copy_43fa10(void* dst, const void* src, int size)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0043fa10 */
 /* ADDRESS: GOLDDE 0x00438580 */
-int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
+int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 {
 #if defined(REBREW_GOLDDE)
 #define FLOOR_PATCH_VALUE(tl, de) (de)

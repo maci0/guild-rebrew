@@ -1,9 +1,9 @@
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-int __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
+int gm_QueryEntities(int container_id, int arg_count, ...);
 
 /* ADDRESS: GOLDTL 0x0050be50 */
-int __cdecl gm_CollectBuildingComponents(unsigned char* building, void** out)
+int gm_CollectBuildingComponents(unsigned char* building, void** out)
 {
 	int slot_offset = 0x23;
 	int mask;

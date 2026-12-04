@@ -6,13 +6,13 @@ extern Entry2c* g_67fbb0;
 extern Entry2c* g_67fbb4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 
 /* ADDRESS: GOLD 0x004acde0 */
 /* ADDRESS: GOLDTL 0x004acf00 */
 /* ADDRESS: GOLDDE 0x0049b240 */
-int __cdecl gm_FreeHistoricalTable(void)
+int gm_FreeHistoricalTable(void)
 {
 	if (g_67fbb4 != 0) {
 		m_FreeTracked(g_67fbb4);

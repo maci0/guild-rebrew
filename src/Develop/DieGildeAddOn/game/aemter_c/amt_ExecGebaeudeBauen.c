@@ -8,12 +8,12 @@ extern int vfs_RootDir;
 
 
 
-int __cdecl vfs_ResolvePath(char* a, int b, int c, char* out);
-int __cdecl gm_CalcBuildingCost(int a, int b);
-char* __cdecl _strupr(char* s);
-void __cdecl d3_GetObjectWorldPosition(char* a, int b);
-void __cdecl d3_ComputeObjectYawToTarget(float* out, int obj);
-void __cdecl cm_SendCopyEntityData(int a1);
+int vfs_ResolvePath(char* a, int b, int c, char* out);
+int gm_CalcBuildingCost(int a, int b);
+char* _strupr(char* s);
+void d3_GetObjectWorldPosition(char* a, int b);
+void d3_ComputeObjectYawToTarget(float* out, int obj);
+void cm_SendCopyEntityData(int a1);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_sgebaeude_s_c_ogr[22];
@@ -24,27 +24,27 @@ extern char g_67f0ac[];
 extern char g_68de2c[]; 
 extern char d3_GroupsPath[256];
 
-void __cdecl ReportClientMessage(const char*);
-int __cdecl gm_RandomMod(int);
-int __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_TransformPoint(char*, char*, int*);
-void __cdecl cm_SendCopyEntityData(int a1);
-int __cdecl amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
-void __cdecl amt_NotifyOfficeAppointed(void*, unsigned int);
-void __cdecl amt_NotifyOfficeLost(void*, unsigned int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl lc_GetBauplatzPrefix(int, char*);
-int __cdecl d3_CollectUnusedSceneObjects(char*, int*);
-void __cdecl d3_ComputeObjectYawToTarget(float* out, int obj);
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl strupr(char*);
+void ReportClientMessage(const char*);
+int gm_RandomMod(int);
+int d3_SelectSceneContext(int, int);
+int d3_TransformPoint(char*, char*, int*);
+void cm_SendCopyEntityData(int a1);
+int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
+void amt_NotifyOfficeAppointed(void*, unsigned int);
+void amt_NotifyOfficeLost(void*, unsigned int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindNextFilteredEntity(void);
+char* gm_LookupEntityRecordById(int);
+int gm_CalcPersonWealth(unsigned short);
+void lc_GetBauplatzPrefix(int, char*);
+int d3_CollectUnusedSceneObjects(char*, int*);
+void d3_ComputeObjectYawToTarget(float* out, int obj);
+int sprintf(char*, const char*, ...);
+char* strupr(char*);
 
 /* ADDRESS: GOLDTL 0x004a4d90 */
 /* ADDRESS: GOLDDE 0x00493790 */
-int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
+int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 {
 	char buildingName[260];
 	char path[260];

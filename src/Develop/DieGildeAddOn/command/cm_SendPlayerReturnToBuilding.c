@@ -5,13 +5,13 @@
 extern char g_675908[];
 extern char str_empty[];
 
-int __cdecl he_GetEntityReturnTarget(char* slot, int* out1, int* out2);
-void __cdecl cm_RequestChrMoveToUniverse(int h, int a, int b, char* tag);
-void __cdecl cm_RequestChrWalkToDummy(int h, int a, int b, char* tag);
+int he_GetEntityReturnTarget(char* slot, int* out1, int* out2);
+void cm_RequestChrMoveToUniverse(int h, int a, int b, char* tag);
+void cm_RequestChrWalkToDummy(int h, int a, int b, char* tag);
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
 /* ADDRESS: GOLDDE 0x00565740 */
-void __cdecl cm_SendPlayerReturnToBuilding(int unused)
+void cm_SendPlayerReturnToBuilding(int unused)
 {
 	char* cursor;
 	int idx;

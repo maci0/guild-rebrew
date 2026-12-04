@@ -12,12 +12,12 @@ struct pos14 {
 };
 #pragma pack()
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_AssignActionSlot(int, int, int, char*);
-void __cdecl gm_AddTime(struct pos14*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_AssignActionSlot(int, int, int, char*);
+void gm_AddTime(struct pos14*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00546b10 */
-void __cdecl he_StartGetier(char* e)
+void he_StartGetier(char* e)
 {
 	ENTITY_SLOT* p;
 	int i;

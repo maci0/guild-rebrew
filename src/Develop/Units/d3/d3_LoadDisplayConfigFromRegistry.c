@@ -8,16 +8,16 @@ typedef struct {
 } D3_DISPLAY_CONFIG;
 // SIZE 0x8
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
+int io_OpenRegistryKey(const char* sub, int mode);
 #include "Develop/DieGildeAddOn/game/client_input.h"
-int __cdecl io_ReadRegistryString(int h, const char* name, char* out);
-void __cdecl io_CloseRegistryKey(int h);
-int __cdecl _strcmpi(const char* a, const char* b);
+int io_ReadRegistryString(int h, const char* name, char* out);
+void io_CloseRegistryKey(int h);
+int _strcmpi(const char* a, const char* b);
 
 
 /* Reads the Direct3D display options from the registry over the defaults. */
 /* ADDRESS: GOLDTL 0x00437710 */
-char __cdecl d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D3_DISPLAY_CONFIG* def)
+char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D3_DISPLAY_CONFIG* def)
 {
 	int v;
 	int n;

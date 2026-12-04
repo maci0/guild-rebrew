@@ -18,13 +18,13 @@ typedef struct
 } Stats;
 // SIZE 0xb8
 
-char* __cdecl gm_QueryEntities(int list, int a, int b, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetStorageSlotCapacity(char* q, int id);
-float __cdecl eval_ObjektPreis2Credits(int id, int n);
+char* gm_QueryEntities(int list, int a, int b, ...);
+char* gm_NextEntityQueryMatch(void);
+int gm_GetStorageSlotCapacity(char* q, int id);
+float eval_ObjektPreis2Credits(int id, int n);
 
 /* ADDRESS: GOLDDE 0x004f8bd0 */
-int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s)
+int gm_CalcEntityInventoryStats(char* e, Stats* s)
 {
 	char* q;
 	OBJECT_INSTANCE* r;

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern void (__cdecl* he_EventDispatchHandlers[])(unsigned char*);
+extern void (* he_EventDispatchHandlers[])(unsigned char*);
 
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
@@ -16,13 +16,13 @@ extern void (__cdecl* he_EventDispatchHandlers[])(unsigned char*);
 
 
 
-void __cdecl d3_PruneEventGfxSlots(void);
-void __cdecl he_CreateEventGfxInfo(HE_ACTION*);
-int __cdecl gm_CompareGameTime(char*, char*);
-void __cdecl he_CancelInvalidBuildingAction(HE_ACTION*);
+void d3_PruneEventGfxSlots(void);
+void he_CreateEventGfxInfo(HE_ACTION*);
+int gm_CompareGameTime(char*, char*);
+void he_CancelInvalidBuildingAction(HE_ACTION*);
 
 /* ADDRESS: GOLDDE 0x0052d390 */
-void __cdecl he_RunDueActions(void)
+void he_RunDueActions(void)
 {
 	int i;
 

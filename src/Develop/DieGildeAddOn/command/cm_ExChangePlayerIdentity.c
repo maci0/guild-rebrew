@@ -8,14 +8,14 @@ typedef struct {
 
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_TransferDynastyEstate(int a, int b);
-int __cdecl gm_LookupEntityRecordById(int h);
-int __cdecl gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
-unsigned char __cdecl gm_GetEntitySlotIndex(int a, int* b);
-void __cdecl gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
+int gm_TransferDynastyEstate(int a, int b);
+int gm_LookupEntityRecordById(int h);
+int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
+unsigned char gm_GetEntitySlotIndex(int a, int* b);
+void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
 
 /* ADDRESS: GOLDDE 0x004b5190 */
-int __cdecl cm_ExChangePlayerIdentity(char* cmd, char* result)
+int cm_ExChangePlayerIdentity(char* cmd, char* result)
 {
 	int idx;
 	int h;

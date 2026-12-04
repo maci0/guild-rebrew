@@ -8,7 +8,7 @@ typedef struct {
 } Msg;
 // SIZE 0x10
 
-typedef void (__cdecl* MsgFn)(Msg*);
+typedef void (* MsgFn)(Msg*);
 
 typedef struct {
 	char pad0[8];
@@ -45,11 +45,11 @@ typedef struct {
 extern Seq* d2_TutorialState;
 extern volatile unsigned int gm_GameTicks;
 
-void __cdecl d2_HideTutorialPrompt(void);
-void __cdecl d2_UpdateTutorialArrow(int);
+void d2_HideTutorialPrompt(void);
+void d2_UpdateTutorialArrow(int);
 
 /* ADDRESS: GOLDDE 0x00564670 */
-void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d)
+void d2_DispatchTutorialInput(int a, int b, int c, int d)
 {
 	Msg m;
 

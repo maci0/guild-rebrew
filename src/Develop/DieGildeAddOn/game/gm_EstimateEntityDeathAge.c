@@ -3,7 +3,7 @@ extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004fef00 */
 /* ADDRESS: GOLDDE 0x004ea980 */
-int __cdecl gm_EstimateEntityDeathAge(char* p)
+int gm_EstimateEntityDeathAge(char* p)
 {
 	float v;
 	float s;

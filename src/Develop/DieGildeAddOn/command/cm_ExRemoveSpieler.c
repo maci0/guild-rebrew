@@ -2,14 +2,14 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
-void __cdecl gm_KillSpieler(int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_AssignActionSlot(int, int, int, int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
+void gm_KillSpieler(int, int);
 
 /* ADDRESS: GOLDDE 0x004b7160 */
-int __cdecl cm_ExRemoveSpieler(char* x, char* out)
+int cm_ExRemoveSpieler(char* x, char* out)
 {
 	ENTITY_SLOT* e;
 	int ok;

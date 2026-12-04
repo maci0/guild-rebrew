@@ -2,16 +2,16 @@
 
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl d2_RunCouncilVoteDialog(char* a, char* p, char* q, int* out);
-int __cdecl amt_IsNextOfficeStep(char* a, int v);
-int __cdecl cut_ShowSessionDialog(char c, char* a, int* args, int* out);
-int __cdecl sprintf(char* buf, char* fmt, ...);
+char* gm_LookupEntityRecordById(int id);
+int d2_RunCouncilVoteDialog(char* a, char* p, char* q, int* out);
+int amt_IsNextOfficeStep(char* a, int v);
+int cut_ShowSessionDialog(char c, char* a, int* args, int* out);
+int sprintf(char* buf, char* fmt, ...);
 /* ADDRESS: GOLD 0x4dada0 */
 
 /* ADDRESS: GOLDDE 0x004c90c0 */
 /* ADDRESS: GOLD 0x004dada0 */
-void __cdecl cut_HandleOfficeSessionStep(char* o, int* m)
+void cut_HandleOfficeSessionStep(char* o, int* m)
 {
 	char* a;
 	char* p;

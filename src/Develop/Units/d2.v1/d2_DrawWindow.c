@@ -27,22 +27,22 @@ extern int g_1040494;
 extern int g_67d3a0;
 extern int g_67d3a4;
 
-void __cdecl d2_RenderMarkupText(int, int);
-void __cdecl d2_UpdateWindowScroll(int);
-void __cdecl d2_DrawWindowBackground(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_FlushQueuedQuads(int, int, int);
-void __cdecl d2_SetClipRect(int, int, int, int);
-void __cdecl d2_DrawSpriteFromSet(int, int, int, int, int);
-int __cdecl d2_GetResourceData(int);
-char* __cdecl itoa(int, char*, int);
+void d2_RenderMarkupText(int, int);
+void d2_UpdateWindowScroll(int);
+void d2_DrawWindowBackground(int, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetLabelText(int, char*);
+void d2_FlushQueuedQuads(int, int, int);
+void d2_SetClipRect(int, int, int, int);
+void d2_DrawSpriteFromSet(int, int, int, int, int);
+int d2_GetResourceData(int);
+char* itoa(int, char*, int);
 
 /* Draw one window slot: sync the item states, size the frame, then blit the
  * border and the hatch pattern for the selected building. */
 /* ADDRESS: GOLDTL 0x0046dff0 */
 /* ADDRESS: GOLDDE 0x00461670 */
-void __cdecl d2_DrawWindow(int windowIndex, int a1)
+void d2_DrawWindow(int windowIndex, int a1)
 {
 	char* b;
 	char* sw;

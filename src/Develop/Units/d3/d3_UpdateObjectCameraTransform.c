@@ -1,11 +1,11 @@
-void __cdecl d3_BuildViewMatrix(char* object, int a, int b, float* output);
-void __cdecl d3_MultiplyAffineMatrices(float* a, float* b, float* output);
-void __cdecl d3_ComposeObserverMatrix(char* obj, char* a, int b, char* m);
+void d3_BuildViewMatrix(char* object, int a, int b, float* output);
+void d3_MultiplyAffineMatrices(float* a, float* b, float* output);
+void d3_ComposeObserverMatrix(char* obj, char* a, int b, char* m);
 float* __stdcall fcn_005eb970(float* out, const float* a, const float* b);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00439870 */
-void __cdecl d3_UpdateObjectCameraTransform(char* object, char* parent, int force)
+void d3_UpdateObjectCameraTransform(char* object, char* parent, int force)
 {
 	float matrix[16];
 	char* source;
@@ -77,7 +77,7 @@ void __cdecl d3_UpdateObjectCameraTransform(char* object, char* parent, int forc
 #else
 /* ADDRESS: GOLDTL 0x00438100 */
 /* ADDRESS: GOLDDE 0x00431350 */
-void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, char force)
+void d3_UpdateObjectCameraTransform(char* obj, char* cam, char force)
 {
 	float m[16];
 	int n;

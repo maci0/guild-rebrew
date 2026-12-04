@@ -30,32 +30,32 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 
-char* __cdecl gm_LookupEntityRecordById(int a);
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-int __cdecl gm_AccumulateTyped2(char* a);
-unsigned short __cdecl gm_RandomMod(int a);
-int __cdecl gm_GetEntityRelation(int a, int i);
-void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_RequestModifyHealth(int a, int b);
-void __cdecl io_FormatTextBuffer(void* out, int id, ...);
-void __cdecl he_PostEntityMessage(int a, int b, char* text, int c, int d, char* file);
-int __cdecl d2_OpenTargetPicker(Query* q, char* text, int a, void* b);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_CenterDialogWindows(int h);
-void __cdecl d2_DestroyForm(int h);
-void __cdecl d2_SetForm(int h, int a);
-int __cdecl d2_GetWindowListItem(int h, int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(char* e, int a);
-int __cdecl gm_CheckEntityStock(void* e, int a, char b);
-void __cdecl d2_ShowModalMessageBox(char* text, int a);
-int __cdecl main_RunFrameLoop(void* fn, int a);
+char* gm_LookupEntityRecordById(int a);
+int gm_CalcPersonWealth(unsigned short id);
+int gm_AccumulateTyped2(char* a);
+unsigned short gm_RandomMod(int a);
+int gm_GetEntityRelation(int a, int i);
+void cm_RequestCopyEntityData(int a, int b, int c, int d);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_RequestModifyHealth(int a, int b);
+void io_FormatTextBuffer(void* out, int id, ...);
+void he_PostEntityMessage(int a, int b, char* text, int c, int d, char* file);
+int d2_OpenTargetPicker(Query* q, char* text, int a, void* b);
+int d2_LoadForm(int a, int b, char* name);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_CenterDialogWindows(int h);
+void d2_DestroyForm(int h);
+void d2_SetForm(int h, int a);
+int d2_GetWindowListItem(int h, int a, int b);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(char* e, int a);
+int gm_CheckEntityStock(void* e, int a, char b);
+void d2_ShowModalMessageBox(char* text, int a);
+int main_RunFrameLoop(void* fn, int a);
 
 /* ADDRESS: GOLDTL 0x005d78e0 */
 /* ADDRESS: GOLDDE 0x005b9140 */
-int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
+int d2_ShowIncitingHatredDialog(char* actor, char* request)
 {
 	Query req;
 	char buf[0x100];

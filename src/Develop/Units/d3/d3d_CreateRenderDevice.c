@@ -5,12 +5,12 @@ extern void * d3d_VertexBuffer;
 extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 int __stdcall d3d_SelectDepthPixelFormat(unsigned int*, unsigned int*);
-char __cdecl dd_SetSurfaceStringTag(void*, char*, unsigned char);
-void __cdecl d3d_ChooseTextureFormats(unsigned int, unsigned int, unsigned int);
+char dd_SetSurfaceStringTag(void*, char*, unsigned char);
+void d3d_ChooseTextureFormats(unsigned int, unsigned int, unsigned int);
 
 /* Inferred name: creates Gold's depth surface, device and current viewport. */
 /* ADDRESS: GOLD 0x00436160 */
-char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
+char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     unsigned int secondaryBits, int depthBits)
 {
     unsigned int desc[31];

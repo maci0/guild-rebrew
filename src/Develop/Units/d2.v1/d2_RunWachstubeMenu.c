@@ -8,16 +8,16 @@ extern int g_14ad168;
 extern int sv_ClickedObjekt;
 extern char* sv_SelectedBuilding;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_RunEquipmentDialog(char*);
-void __cdecl d2_RunWorkerTrainingDialog(char*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowLagerOptions(char*, int);
+void d2_OpenTransportPanel(char*);
+void d2_RunEquipmentDialog(char*);
+void d2_RunWorkerTrainingDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00592ef0 */
-void __cdecl d2_RunWachstubeMenu(char* e)
+void d2_RunWachstubeMenu(char* e)
 {
 	int lager;
 	int transport;

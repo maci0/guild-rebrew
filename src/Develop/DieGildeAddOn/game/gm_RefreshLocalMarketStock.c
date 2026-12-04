@@ -7,15 +7,15 @@ extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-void* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
+void* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AllocObjekt(int, int, int);
 /* ADDRESS: GOLDTL 0x00501d20 */
 /* ADDRESS: GOLDDE 0x004ed360 */
-void __cdecl gm_RefreshLocalMarketStock(int season)
+void gm_RefreshLocalMarketStock(int season)
 {
 	unsigned int ids[8];
 	char* slots;

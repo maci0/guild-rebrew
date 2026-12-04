@@ -6,15 +6,15 @@
 
 extern char g_14abc4c[];
 extern char sv_ClickedObjekt[];
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(int a, int b);
-int __cdecl RegisterStatusText(char* s, int a, int b);
-void __cdecl d2_RunWeinkellerDialog(void);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(int a, int b);
+int RegisterStatusText(char* s, int a, int b);
+void d2_RunWeinkellerDialog(void);
 
 /* ADDRESS: GOLD 0x0059ae50 */
 /* ADDRESS: GOLDTL 0x005a4030 */
 /* ADDRESS: GOLDDE 0x00588d40 */
-void __cdecl d2_RunWeinschrankMenu(void)
+void d2_RunWeinschrankMenu(void)
 {
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((int) d2_RunWeinschrankMenu, 0x67fff) != 0) {

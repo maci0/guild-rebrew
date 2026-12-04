@@ -14,7 +14,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00421f10 */
 /* ADDRESS: GOLDDE 0x0041ede0 */
-void __cdecl ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
+void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 {
 	unsigned short v;
 	unsigned short n;

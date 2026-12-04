@@ -1,16 +1,16 @@
 #include <string.h>
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(unsigned short*, int);
+unsigned short* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(unsigned short*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004bb430 */
 /* ADDRESS: GOLDTL 0x004bb820 */
 /* ADDRESS: GOLDDE 0x004a9890 */
-int __cdecl gm_HandleMsg3fCheckState(int* request)
+int gm_HandleMsg3fCheckState(int* request)
 {
 	char buf[0x400];
 	unsigned short* entity;

@@ -7,14 +7,14 @@ extern double g_662c38;
 
 extern int ai_FeudTargetEntity;
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl amt_GetRoleLevel(int);
+unsigned short gm_RandomMod(unsigned short);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int amt_GetRoleLevel(int);
 
 /* ADDRESS: GOLDTL 0x004a5c40 */
 /* ADDRESS: GOLDDE 0x00494640 */
-unsigned int __cdecl ai_CollectEligibleEntities(unsigned short* source, unsigned int count, unsigned int actionKind,
+unsigned int ai_CollectEligibleEntities(unsigned short* source, unsigned int count, unsigned int actionKind,
 				  float minFavor, float maxFavor, int range, unsigned short* out)
 {
 	unsigned int query[20];

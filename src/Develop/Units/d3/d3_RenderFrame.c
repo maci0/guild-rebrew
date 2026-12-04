@@ -3,12 +3,12 @@ extern int d3_FrameFaceCount;
 extern int d3_FrameVertexCount;
 extern int d3_RenderedVertexCount;
 
-void __cdecl d3_RenderScene(void*, void*);
-void __cdecl d3_UpdateScene(void*, void*, int, int);
+void d3_RenderScene(void*, void*);
+void d3_UpdateScene(void*, void*, int, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043e680 */
-void __cdecl d3_RenderFrame(int pass, int overlay, int mode)
+void d3_RenderFrame(int pass, int overlay, int mode)
 {
 	d3_RenderScene((void*) pass, (void*) overlay);
 	d3_UpdateScene((void*) pass, (void*) overlay, mode, 1);
@@ -16,7 +16,7 @@ void __cdecl d3_RenderFrame(int pass, int overlay, int mode)
 #else
 /* ADDRESS: GOLDTL 0x0043b320 */
 /* ADDRESS: GOLDDE 0x004340e0 */
-void __cdecl d3_RenderFrame(void* a1, void* a2, int a3)
+void d3_RenderFrame(void* a1, void* a2, int a3)
 {
 	d3_RenderScene(a1, a2);
 	d3_RenderedFaceCount = 0;

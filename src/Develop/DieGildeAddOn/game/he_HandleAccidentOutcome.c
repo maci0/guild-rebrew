@@ -33,20 +33,20 @@ extern char s_6a5960[];
 extern char s_6a5968[];
 extern char s_6a597c[];
 
-void __cdecl he_AssignActionSlot(int a, int b, int id, int c);
-int __cdecl evt_FindScriptById(int a);
-void __cdecl evt_RequestScriptExit(int a);
-int __cdecl cm_SendCopyEntityData(ACCIDENT_DEATH_MSG* msg);
-void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-int __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* text);
-float __cdecl gm_GetEntityMaxHealth(unsigned short* e);
-void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
-int __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d,
+void he_AssignActionSlot(int a, int b, int id, int c);
+int evt_FindScriptById(int a);
+void evt_RequestScriptExit(int a);
+int cm_SendCopyEntityData(ACCIDENT_DEATH_MSG* msg);
+void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
+float gm_GetEntityMaxHealth(unsigned short* e);
+void io_FormatTextBuffer(char* buf, int fmt, ...);
+int he_MessageBoxQuickjump(int a, int b, char* text, int c, int d,
                                    int e, int f, int g, void* h);
 
 /* ADDRESS: GOLDTL 0x00549580 */
 /* ADDRESS: GOLDDE 0x0052fac0 */
-void __cdecl he_HandleAccidentOutcome(int action, char* subject, char* owner,
+void he_HandleAccidentOutcome(int action, char* subject, char* owner,
                                       char* home, float health, int silent)
 {
 	char* p;

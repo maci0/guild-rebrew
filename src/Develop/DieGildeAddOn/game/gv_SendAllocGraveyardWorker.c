@@ -19,11 +19,11 @@ typedef struct
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
-int __cdecl cm_SendAllocGraveyardWorker(GV_WORKER_ALLOC_MSG* m);
+void gm_TryRecordCrime(int a, int b, int c, int d, int e);
+int cm_SendAllocGraveyardWorker(GV_WORKER_ALLOC_MSG* m);
 
 /* ADDRESS: GOLDDE 0x004df340 */
-int __cdecl gv_SendAllocGraveyardWorker(char* obj, int fieldId, int slotIndex, int workerId, int actionKind)
+int gv_SendAllocGraveyardWorker(char* obj, int fieldId, int slotIndex, int workerId, int actionKind)
 {
 	GV_WORKER_ALLOC_MSG m;
 

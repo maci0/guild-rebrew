@@ -14,13 +14,13 @@ typedef struct {
 extern int g_7747ac;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_SetGroupVisibility(int, int);
-void __cdecl d2_TurnBookPagesBack(Panel*);
-void __cdecl d2_TurnBookPagesForward(Panel*);
-void __cdecl d2_RenderFormToTextures(int);
+void d2_SetGroupVisibility(int, int);
+void d2_TurnBookPagesBack(Panel*);
+void d2_TurnBookPagesForward(Panel*);
+void d2_RenderFormToTextures(int);
 
 /* ADDRESS: GOLDDE 0x0051d9c0 */
-void __cdecl d2_UpdatePagedPanel(Panel* panel)
+void d2_UpdatePagedPanel(Panel* panel)
 {
 	int i;
 

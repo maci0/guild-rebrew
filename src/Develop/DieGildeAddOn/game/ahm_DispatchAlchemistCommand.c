@@ -22,10 +22,10 @@ typedef struct
 // SIZE 0x24
 
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
-int __cdecl cm_SendAllocAlchemist(Msg24* m);
+int cm_SendAllocAlchemist(Msg24* m);
 
 /* ADDRESS: GOLDDE 0x004da660 */
-int __cdecl ahm_DispatchAlchemistCommand(char* building, char* order)
+int ahm_DispatchAlchemistCommand(char* building, char* order)
 {
 	Msg24 m;
 	char* recipe;

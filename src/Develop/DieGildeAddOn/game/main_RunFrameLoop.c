@@ -170,7 +170,7 @@ extern void d2_RunPauseOptionsMenu();
 extern void d2_UpdateQuickChatOverlay();
 extern void d2_RunChatConsole();
 extern void main_RunAdvanceGameDialog();
-extern void __cdecl d2_RunWorldHudLoop(void);
+extern void d2_RunWorldHudLoop(void);
 extern void main_ExitToFrameHandler();
 extern void d2_PauseGameLoop();
 extern void main_HandleHotkeyAction();
@@ -192,7 +192,7 @@ extern void cm_SaveGameAndWait();
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005309d0 */
-int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
+int main_RunFrameLoop(int a0, unsigned int flags)
 {
 	/* stub */
 	return 0;
@@ -201,7 +201,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 #else
 /* ADDRESS: GOLDTL 0x005373e0 */
 /* ADDRESS: GOLDDE 0x0051ed60 */
-int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
+int main_RunFrameLoop(int a0, unsigned int flags)
 {
 	int result;
 	float t;

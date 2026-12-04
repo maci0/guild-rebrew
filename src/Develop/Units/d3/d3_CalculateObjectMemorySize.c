@@ -1,13 +1,13 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-int __cdecl d3_GetMeshMemorySize(char* a);
-int __cdecl d3_GetAnimMemorySize(char* a);
+int d3_GetMeshMemorySize(char* a);
+int d3_GetAnimMemorySize(char* a);
 
 
 /* Sums into *size the bytes the parts of o selected by flags occupy. */
 /* ADDRESS: GOLDTL 0x00459ea0 */
-unsigned char __cdecl d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int flags, int* size)
+unsigned char d3_CalculateObjectMemorySize(D3_OBJECT_VIEW_TL* o, unsigned int flags, int* size)
 {
 	unsigned char r;
 	int i;

@@ -2,15 +2,15 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 extern unsigned short* cut_CombatDefenderEntity;
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-float __cdecl cut_ScoreCombatUnitMode(void*, unsigned int);
-float __cdecl cut_RandFloat(void);
-double __cdecl gm_RandomFloat01(void);
-void __cdecl cut_AssignCombatUnitOrder(char*, char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+float cut_ScoreCombatUnitMode(void*, unsigned int);
+float cut_RandFloat(void);
+double gm_RandomFloat01(void);
+void cut_AssignCombatUnitOrder(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004d3fe0 */
 /* ADDRESS: GOLDDE 0x004c12d0 */
-void __cdecl cut_AssignCombatTeamOrders(char* teamActor)
+void cut_AssignCombatTeamOrders(char* teamActor)
 {
 	char* rec;
 	char* base;

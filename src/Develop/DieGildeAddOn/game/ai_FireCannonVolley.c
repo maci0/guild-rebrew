@@ -25,12 +25,12 @@ extern float g_66444c;
 extern float g_664450;
 extern float g_6660f4;
 
-void __cdecl gm_CalcArtillerySpread(char* p, float* o1, float* o2);
-float __cdecl gm_GetCannonPowerScale(char* p);
-int __cdecl d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
-int __cdecl d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale);
-float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count);
-int __cdecl gm_SendCannonVolleys(char* a0, char* a1, float* a2, float* a3, float* a4, float a5, int a6, unsigned int a7);
+void gm_CalcArtillerySpread(char* p, float* o1, float* o2);
+float gm_GetCannonPowerScale(char* p);
+int d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
+int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale);
+float gm_CalcArtilleryVolleyCost(int level, int percent, int count);
+int gm_SendCannonVolleys(char* a0, char* a1, float* a2, float* a3, float* a4, float a5, int a6, unsigned int a7);
 
 typedef struct {
 	float x;
@@ -60,7 +60,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x004a6550 */
 /* ADDRESS: GOLDDE 0x00494f50 */
-int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
+int ai_FireCannonVolley(char* actor, char* cannon)
 {
 	char buf1[104];
 	char buf2[104];

@@ -58,13 +58,13 @@ extern char* g_f8f080;
 extern Row g_75f280[32];
 extern Obj g_770b80[];
 
-int __cdecl d2_LoadForm(short a, int b, char* s);
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl d2_GetWindowListItem(int h, int a, int b);
-void __cdecl d2_SetFormVisibility(int h, int v);
-int __cdecl d2_AddWindowImage(int a, int b, int c, int d, int e);
+int d2_LoadForm(short a, int b, char* s);
+void d2_SetForm(int h, int mode);
+int d2_GetWindowListItem(int h, int a, int b);
+void d2_SetFormVisibility(int h, int v);
+int d2_AddWindowImage(int a, int b, int c, int d, int e);
 
-void __cdecl d2_OpenPlayerBar(int unused, char arg)
+void d2_OpenPlayerBar(int unused, char arg)
 {
 	int owner;
 	int id;

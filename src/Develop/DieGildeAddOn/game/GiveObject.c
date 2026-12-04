@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
 
-void __cdecl ch_SetBodyAttachment(int, int, int);
+void ch_SetBodyAttachment(int, int, int);
 
 /* ADDRESS: GOLDDE 0x0040c360 */
-int __cdecl GiveObject(int* a1, int* a2)
+int GiveObject(int* a1, int* a2)
 {
 	if (*a1 == 0) {
 		return 0;

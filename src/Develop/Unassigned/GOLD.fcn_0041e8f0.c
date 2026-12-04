@@ -2,12 +2,12 @@
 #include <windows.h>
 #include "Develop/Units/d3/d3_d3d.h"
 
-char __cdecl dd_LockDrawingBuffer(void);
-void __cdecl dd_DrawLine16(int a, int b, int c, int d, unsigned short color);
-void __cdecl dd_UnlockDrawingBuffer(void);
+char dd_LockDrawingBuffer(void);
+void dd_DrawLine16(int a, int b, int c, int d, unsigned short color);
+void dd_UnlockDrawingBuffer(void);
 
 /* ADDRESS: GOLD 0x0041e8f0 */
-void __cdecl dd_DrawLine(int a, int b, int c, int d, int e)
+void dd_DrawLine(int a, int b, int c, int d, int e)
 {
 	if (dd_LockDrawingBuffer()) {
 		dd_DrawLine16(a, b, c, d, e);
@@ -17,7 +17,7 @@ void __cdecl dd_DrawLine(int a, int b, int c, int d, int e)
 
 /* Inferred name: extracts channel loss and shift from three pixel masks. */
 /* ADDRESS: GOLD 0x0041e920 */
-void __cdecl dd_GetPixelMaskShifts(unsigned int red, unsigned int green,
+void dd_GetPixelMaskShifts(unsigned int red, unsigned int green,
     unsigned int blue, unsigned char* redLoss, unsigned char* redShift,
     unsigned char* greenLoss, unsigned char* greenShift,
     unsigned char* blueLoss, unsigned char* blueShift)
@@ -52,7 +52,7 @@ void __cdecl dd_GetPixelMaskShifts(unsigned int red, unsigned int green,
 
 /* Inferred name: builds three contiguous 256-entry pixel channel tables. */
 /* ADDRESS: GOLD 0x0041ea20 */
-void __cdecl dd_BuildPixelChannelTables(unsigned int red, unsigned int green,
+void dd_BuildPixelChannelTables(unsigned int red, unsigned int green,
     unsigned int blue, unsigned int* table)
 {
     unsigned int shiftG;
@@ -71,7 +71,7 @@ void __cdecl dd_BuildPixelChannelTables(unsigned int red, unsigned int green,
 
 /* Inferred name: stores a NUL-terminated private-data string under a GUID. */
 /* ADDRESS: GOLD 0x0041eb00 */
-char __cdecl dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
+char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
 {
     GUID key;
 

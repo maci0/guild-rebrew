@@ -6,7 +6,7 @@ extern unsigned char g_slot_table[2];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047da70 */
-void __cdecl ai_UpdateAllEntityDrives(void)
+void ai_UpdateAllEntityDrives(void)
 {
 	int p;
 	for (p = (int) g_slot_table; p < ((int) g_slot_table + 0x65400); p += 0x21c) {
@@ -18,7 +18,7 @@ void __cdecl ai_UpdateAllEntityDrives(void)
 #else
 /* ADDRESS: GOLDTL 0x0047cf30 */
 /* ADDRESS: GOLDDE 0x0046bef0 */
-void __cdecl ai_UpdateAllEntityDrives(void)
+void ai_UpdateAllEntityDrives(void)
 {
 	int p;
 	for (p = (int) &gm_EntitySlotTable; p < ((int) &gm_EntitySlotTable + 0x65400); p += 0x21c) {

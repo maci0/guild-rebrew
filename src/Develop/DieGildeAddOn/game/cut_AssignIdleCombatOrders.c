@@ -16,12 +16,12 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short* cut_CombatDefenderEntity;
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cut_AssignCombatUnitOrder(char*, char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+ent2c* gm_FindOrCreateEntitySlot(char*, char*);
+int cm_GetCommandStatus(int);
+void cut_AssignCombatUnitOrder(char*, char*);
 
-void __cdecl cut_AssignIdleCombatOrders(char* team)
+void cut_AssignIdleCombatOrders(char* team)
 {
 	char* teamSlot;
 	int* base;

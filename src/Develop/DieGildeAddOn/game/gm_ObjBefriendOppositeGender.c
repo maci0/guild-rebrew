@@ -15,16 +15,16 @@
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl d2_OpenTargetPicker(int*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
+void io_FormatTextBuffer(char*, int, ...);
+char* d2_OpenTargetPicker(int*, char*, int, int);
+char* gm_LookupEntityRecordById(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+char* gm_LookupSpecialObjectRecord(int, int*);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005c01a0 */
-int __cdecl gm_ObjBefriendOppositeGender(char* ent, int* arg)
+int gm_ObjBefriendOppositeGender(char* ent, int* arg)
 {
 	int tmp;
 	int desc[20];

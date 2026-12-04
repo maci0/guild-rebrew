@@ -2,17 +2,17 @@ extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
 
 #include "Develop/Units/Msx/msx.h"
-int __cdecl sb_LoadEntry(int a0, int* a1);
-int __cdecl rand(void);
-int __cdecl msx_SetSampleData(int a0, int a1, int a2, int a3);
-void __cdecl msx_SetSampleVolume(int a0, int a1);
-void __cdecl msx_SetSamplePan(int a0, int a1);
-void __cdecl msx_SetSampleLoopCount(int a0, int a1);
-void __cdecl msx_StartSample(int a0);
+int sb_LoadEntry(int a0, int* a1);
+int rand(void);
+int msx_SetSampleData(int a0, int a1, int a2, int a3);
+void msx_SetSampleVolume(int a0, int a1);
+void msx_SetSamplePan(int a0, int a1);
+void msx_SetSampleLoopCount(int a0, int a1);
+void msx_StartSample(int a0);
 
 /* ADDRESS: GOLDTL 0x00423670 */
 /* ADDRESS: GOLDDE 0x00420400 */
-int __cdecl sb_StartVoice(int* voice, int fade_in, int limit)
+int sb_StartVoice(int* voice, int fade_in, int limit)
 {
 	int result;
 	char* ent;

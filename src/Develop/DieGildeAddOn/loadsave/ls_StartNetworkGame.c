@@ -13,49 +13,49 @@ extern char gm_TownTable[];
 #pragma intrinsic(strcpy)
 extern int d2_SuppressOverlay;
 
-int __cdecl sprintf(char *buf, const char *fmt, ...);
-char *__cdecl strrchr(const char *s, int c);
-char *__cdecl strcpy(char *dst, const char *src);
+int sprintf(char *buf, const char *fmt, ...);
+char *strrchr(const char *s, int c);
+char *strcpy(char *dst, const char *src);
 
 __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *module, char *name, unsigned long size);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char *sec, const char *key,
                                                               const char *value, const char *file);
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
-void __cdecl d2_ShowNetworkLoadStatus(unsigned int a0);
-void __cdecl gm_InitCityAndTradeState(char a0);
-void __cdecl init_LocalData(void);
-void __cdecl gm_RestockTownMarket(char a0);
-int __cdecl ls_SendGame(char *path);
-int __cdecl ls_WaitAndLoadNetSave(void);
-void __cdecl main_PumpWindowMessages(void);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl sv_WaitForNetworkSync(int id);
-void __cdecl gm_UpdateMarketStockSlots(int i);
-void __cdecl cm_SendRandomMarktSlotDelta(int i);
-int __cdecl gm_ConvertUnitsToAmount(int timeout, char who);
-int __cdecl d3_FindFreeSceneContext(void);
-int __cdecl d3_SelectSceneContext(int a0, int a1);
-int __cdecl d3_ClearSceneState(void);
-int __cdecl d3_LoadScene(char *name, int a1, int a2);
-int __cdecl d2_SetFormVisibility(int a0, int a1);
-int __cdecl d2_ClearSurface(int a0);
-int __cdecl gm_RandomMod(unsigned short a0);
-int __cdecl d2_SetBackdropResource(int a0);
-int __cdecl d2_RenderAndPresentFrame(void);
-void __cdecl cm_RequestSysMessage(char id, char *args);
-int __cdecl cm_SendAllocClientSpieler(int a0, int a1, short a2, char a3, int a4,
+void d2_ShowNetworkLoadStatus(unsigned int a0);
+void gm_InitCityAndTradeState(char a0);
+void init_LocalData(void);
+void gm_RestockTownMarket(char a0);
+int ls_SendGame(char *path);
+int ls_WaitAndLoadNetSave(void);
+void main_PumpWindowMessages(void);
+void cm_StepCommandQueue(void);
+void sv_WaitForNetworkSync(int id);
+void gm_UpdateMarketStockSlots(int i);
+void cm_SendRandomMarktSlotDelta(int i);
+int gm_ConvertUnitsToAmount(int timeout, char who);
+int d3_FindFreeSceneContext(void);
+int d3_SelectSceneContext(int a0, int a1);
+int d3_ClearSceneState(void);
+int d3_LoadScene(char *name, int a1, int a2);
+int d2_SetFormVisibility(int a0, int a1);
+int d2_ClearSurface(int a0);
+int gm_RandomMod(unsigned short a0);
+int d2_SetBackdropResource(int a0);
+int d2_RenderAndPresentFrame(void);
+void cm_RequestSysMessage(char id, char *args);
+int cm_SendAllocClientSpieler(int a0, int a1, short a2, char a3, int a4,
                          char a5, char a6, char *a7, char *a8);
-int __cdecl cm_GetCommandStatus(int i);
-int __cdecl cm_GetCommandResult(int i);
-int __cdecl gm_AllocRandomMissionJob(int a0, int a1, int a2);
-int __cdecl d2_ShowMissionForEntity(int a0);
-int __cdecl cm_RequestMoveCredits(int a0, int a1, char a2, int a3);
-void __cdecl cm_SetGameSpeedSetting(int a0);
+int cm_GetCommandStatus(int i);
+int cm_GetCommandResult(int i);
+int gm_AllocRandomMissionJob(int a0, int a1, int a2);
+int d2_ShowMissionForEntity(int a0);
+int cm_RequestMoveCredits(int a0, int a1, char a2, int a3);
+void cm_SetGameSpeedSetting(int a0);
 
 /* ADDRESS: GOLDTL 0x005145a0 */
 /* ADDRESS: GOLDDE 0x004ff040 */
-int __cdecl ls_StartNetworkGame(char *path)
+int ls_StartNetworkGame(char *path)
 {
     char text[512];
     char file[260];

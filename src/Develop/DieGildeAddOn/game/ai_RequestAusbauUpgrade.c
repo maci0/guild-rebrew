@@ -8,18 +8,18 @@ extern char gm_EntityIdField[];
 extern unsigned char gm_ActiveTownIndex;
 extern char g_67e348[];
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 struct unit;
-struct unit* __cdecl he_StartHandlungSearch(int n, ...);
-void __cdecl cm_SendLogAction(int a1);
-void __cdecl cm_SendCopyEntityData(int a1);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-void __cdecl cm_SendTraceEnd(int a1);
+struct unit* he_StartHandlungSearch(int n, ...);
+void cm_SendLogAction(int a1);
+void cm_SendCopyEntityData(int a1);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void cm_SendTraceEnd(int a1);
 
 /* ADDRESS: GOLD 0x00488730 */
 /* ADDRESS: GOLDTL 0x00487c00 */
 /* ADDRESS: GOLDDE 0x00476bb0 */
-void __cdecl ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
+void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 {
 	unsigned char msg[0xf8];
 

@@ -17,18 +17,18 @@ extern int g_14b56f0;
 extern int g_14ad100;
 extern int g_14b5734;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl he_DispatchEntityInteractReturn(int);
-void __cdecl d2_StartGrabpflege(int);
-void __cdecl d2_RunLiegeplanDialog(int);
-void __cdecl d2_OpenTransportPanel(int);
-void __cdecl d2_OpenFriedhofFogDialog(int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
+void d2_ClearStatusTextSlots(void);
+int RegisterStatusText(char*, int, int);
+int main_RunFrameLoop(void*, int);
+void he_DispatchEntityInteractReturn(int);
+void d2_StartGrabpflege(int);
+void d2_RunLiegeplanDialog(int);
+void d2_OpenTransportPanel(int);
+void d2_OpenFriedhofFogDialog(int);
+void d3_UpdateBuildingInteriorState(void);
 
 /* ADDRESS: GOLDDE 0x00574d60 */
-void __cdecl d2_RunFriedhofActions(int arg)
+void d2_RunFriedhofActions(int arg)
 {
 	int graveCareAction;
 	int createHelperAction;

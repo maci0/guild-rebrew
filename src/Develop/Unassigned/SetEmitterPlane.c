@@ -2,8 +2,8 @@ extern char g_6b7e98[];
 extern char g_676b64[];
 
 
-int __cdecl m_is_tracked(void* p);
-void __cdecl evt_LogScriptError(void* vm, int line, char* file);
+int m_is_tracked(void* p);
+void evt_LogScriptError(void* vm, int line, char* file);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
@@ -18,7 +18,7 @@ extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00410380 */
 /* ADDRESS: GOLDDE 0x0040f180 */
-int __cdecl SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance)
+int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance)
 {
 	void* obj;
 	float scaledX;

@@ -7,20 +7,20 @@ int evt_LastGfxScriptId = 0xffffffff;
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
-typedef void(__cdecl* hook_4e4910)(char*, int, char*, int);
+typedef void(* hook_4e4910)(char*, int, char*, int);
 
-char* __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cut_WaitForPendingScripts(void);
-void __cdecl gv_Free3Fields(int);
-void __cdecl d3_FreeObjectAnimation(void*);
-void __cdecl d3_ClearSceneState(void);
+char* evt_FindScriptById(int);
+void evt_RequestScriptExit(char*);
+int main_RunFrameLoop(void*, int);
+void cut_WaitForPendingScripts(void);
+void gv_Free3Fields(int);
+void d3_FreeObjectAnimation(void*);
+void d3_ClearSceneState(void);
 
 
 /* ADDRESS: GOLDTL 0x004e4910 */
 /* ADDRESS: GOLDDE 0x004d12b0 */
-void __cdecl cut_CleanupCutscene(void)
+void cut_CleanupCutscene(void)
 {
 	char* w;
 	char* ui;

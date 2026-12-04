@@ -1,10 +1,10 @@
 
 // d3_DestroyAllEffects — while([0xfb98f4] != 0xfb9280) d3_DestroyEffect([0xfb98f4]).
 
-int __cdecl d3_DestroyEffect(int);
+int d3_DestroyEffect(int);
 
 extern char * d3_SceneRenderListHead;
-void __cdecl d3_DestroyAllEffects(void)
+void d3_DestroyAllEffects(void)
 {
 	int v;
 

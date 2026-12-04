@@ -20,15 +20,15 @@ extern int d2_CurrentWindowId;
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14aadc0[];
 
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_CreateRightAlignedText(int, int, int, int, int);
-void __cdecl d2_EnableDialogItems(unsigned int, Item*);
+int d2_ClearAndScrollSubform(int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_DrawPersonCard(int, int, int, int, Item*, int);
+void d2_CreateRightAlignedText(int, int, int, int, int);
+void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLDDE 0x005ae420 */
-int __cdecl d2_LayoutOfficePeerList(int a1, int a2, int a3, unsigned int n, Item* items)
+int d2_LayoutOfficePeerList(int a1, int a2, int a3, unsigned int n, Item* items)
 {
 	int y;
 	char buf[0x200];

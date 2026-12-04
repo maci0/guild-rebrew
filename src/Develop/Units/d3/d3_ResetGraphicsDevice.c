@@ -10,7 +10,7 @@ typedef struct
 // SIZE 0x3c
 
 /* ADDRESS: GOLDDE 0x00419490 */
-char __cdecl d3_ResetGraphicsDevice(void)
+char d3_ResetGraphicsDevice(void)
 {
 	int hr;
 

@@ -34,24 +34,24 @@ typedef struct {
 
 extern float d3_ZeroVec4[4];
 
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
-int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
-char* __cdecl d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
-void __cdecl d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
-int __cdecl d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
+void d3_TransformPoint(char* object, float* in, float* out);
+int d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
+char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
+void d3_ChangeObjectTransparency(char* a, char* b, COLOR546590 c);
+int d3_CreateObjectAnimation(char* obj, FLAGS546590 fl, int n, FRAME546590* frames);
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/he_tables.h"
-#define d3_CreateSceneModelObject ((char* (__cdecl*)(int,float*,float*,char*))0x446e10)
-#define d3_SetObjectColorRgb ((void (__cdecl*)(char*,unsigned char,unsigned char,unsigned char))0x413550)
-#define d3_CreateObjectAnimation ((int (__cdecl*)(char*,FLAGS546590,int,FRAME546590*))0x433d70)
-#define he_ArrangeEntityMarkers ((void (__cdecl*)(char*))0x53e740)
+#define d3_CreateSceneModelObject ((char* (*)(int,float*,float*,char*))0x446e10)
+#define d3_SetObjectColorRgb ((void (*)(char*,unsigned char,unsigned char,unsigned char))0x413550)
+#define d3_CreateObjectAnimation ((int (*)(char*,FLAGS546590,int,FRAME546590*))0x433d70)
+#define he_ArrangeEntityMarkers ((void (*)(char*))0x53e740)
 #endif
 
 /* ADDRESS: GOLD 0x0053e850 */
 /* ADDRESS: GOLDTL 0x00546590 */
 /* ADDRESS: GOLDDE 0x0052cc10 */
-char* __cdecl he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
+char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 {
 	FRAME546590 frames[2];
 	FLAGS546590 flags;

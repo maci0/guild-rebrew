@@ -2,7 +2,7 @@
 
 extern volatile int gm_GameTicks;
 
-void __cdecl d3_StartAnimWeightBlend(char* o, float a, float b, unsigned int t0, unsigned int t1)
+void d3_StartAnimWeightBlend(char* o, float a, float b, unsigned int t0, unsigned int t1)
 {
 	unsigned int now = (*(unsigned int*)&gm_GameTicks);
 	float f;

@@ -3,12 +3,12 @@
 
 #include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
 
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 extern struct Node* hp_ProdEntryList;
 
 /* ADDRESS: GOLDDE 0x00596690 */
-int __cdecl hp_RemoveProdEntry(int id)
+int hp_RemoveProdEntry(int id)
 {
 	Node* prev;
 	Node* node;

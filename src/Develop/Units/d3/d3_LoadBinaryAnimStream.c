@@ -11,17 +11,17 @@ extern char str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_3[60];
 extern char str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_4[49];
 extern char str_rb[3];
 
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-int __cdecl vfs_ReadData(char*, int, int, void*);
-int __cdecl vfs_ReadStreamToken(void*);
-int __cdecl fcn_004011f0(void*, void*);
-int __cdecl vfs_ReadByte(void*, void*);
-void __cdecl vfs_ReadCString(void*, char*);
-void __cdecl vfs_ReadVec3(void*, void*);
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl CloseVfsStream(void*);
+void* vfs_Tfopen(const char*, const char*, void*);
+int vfs_ReadData(char*, int, int, void*);
+int vfs_ReadStreamToken(void*);
+int fcn_004011f0(void*, void*);
+int vfs_ReadByte(void*, void*);
+void vfs_ReadCString(void*, char*);
+void vfs_ReadVec3(void*, void*);
+void* m_alloc(unsigned int, const char*);
+void m_FreeTracked(void*);
+void ReportClientMessage(const char*);
+void CloseVfsStream(void*);
 
 
 #if defined(REBREW_GOLDDE)
@@ -50,7 +50,7 @@ void __cdecl CloseVfsStream(void*);
  * bytes; its frame table is v12 entries of 0xc0 bytes. */
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLDDE 0x00443ed0 */
-char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
+char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 {
 	int v11;
 	int v22;

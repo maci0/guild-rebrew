@@ -22,7 +22,7 @@ extern Page_1038144 d2_FormPageWindows[];
 extern int g_772534;
 
 /* ADDRESS: GOLDTL 0x00472510 */
-void __cdecl d2_SetFormElementValue(int idx, int slot, int value1, int value2, int value3, int value4)
+void d2_SetFormElementValue(int idx, int slot, int value1, int value2, int value3, int value4)
 {
 	D2_FORM_WINDOW* w;
 	D2_CONTROL_TL* e;

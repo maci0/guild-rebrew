@@ -15,9 +15,9 @@ typedef struct TaskNode {
 
 extern int g_1040494;
 
-void* __cdecl m_alloc(int, char*);
-void __cdecl d2_FreeTutorialNodes(int*);
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
+void* m_alloc(int, char*);
+void d2_FreeTutorialNodes(int*);
+int sb_LoadLocalizedSampleBank(char*, int);
 
 #pragma optimize("y", off)
 extern int d2_TutorialSampleBanks[6];
@@ -159,7 +159,7 @@ extern int d2_TutorialSampleBanks[6];
 #endif
 /* ADDRESS: GOLDTL 0x00581e20 */
 /* ADDRESS: GOLDDE 0x00567b90 */
-TaskNode* __cdecl d2_CreateTutorialChapter3(void)
+TaskNode* d2_CreateTutorialChapter3(void)
 {
 	int* first;
 	int* p;

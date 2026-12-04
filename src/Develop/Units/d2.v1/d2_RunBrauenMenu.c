@@ -6,18 +6,18 @@ extern int g_14ad290;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenContactEinkaufPanel(char*);
-void __cdecl d2_RunProduktionDialog(char*);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowPersonalbuch(char*, char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_OpenMeisterbriefDialog(char*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenContactEinkaufPanel(char*);
+void d2_RunProduktionDialog(char*);
+void d2_OpenTransportPanel(char*);
+void d2_ShowPersonalbuch(char*, char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00587df0 */
-void __cdecl d2_RunBrauenMenu(char* e)
+void d2_RunBrauenMenu(char* e)
 {
 	int prod;
 	int lager;

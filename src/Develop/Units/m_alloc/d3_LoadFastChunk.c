@@ -7,22 +7,22 @@ typedef struct {
 	unsigned char d;
 } Col44f250;
 
-void* __cdecl m_alloc(int size, char* tag);
-void* __cdecl vfs_OpenFastChunk(unsigned int a0);
-char* __cdecl strncpy(char* dest, char* src, int count);
-void __cdecl fcn_004011f0(void* a0, void* a1);
-void __cdecl vfs_ReadCString(void* a0, char* a1);
-void __cdecl vfs_ReadByte(void* a0, void* a1);
-void __cdecl vfs_ReadDword(void* a0, void* a1);
-void __cdecl vfs_ReadVec3(void* a0, void* a1);
-void* __cdecl d3_LoadOrReuseTexture(void* a0, Col44f250 a1, unsigned int a2, unsigned int a3);
-void __cdecl CloseVfsStream(void* a0);
+void* m_alloc(int size, char* tag);
+void* vfs_OpenFastChunk(unsigned int a0);
+char* strncpy(char* dest, char* src, int count);
+void fcn_004011f0(void* a0, void* a1);
+void vfs_ReadCString(void* a0, char* a1);
+void vfs_ReadByte(void* a0, void* a1);
+void vfs_ReadDword(void* a0, void* a1);
+void vfs_ReadVec3(void* a0, void* a1);
+void* d3_LoadOrReuseTexture(void* a0, Col44f250 a1, unsigned int a2, unsigned int a3);
+void CloseVfsStream(void* a0);
 
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x0044f250 */
 /* ADDRESS: GOLDDE 0x00444e70 */
-int __cdecl d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
+int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 {
 	unsigned char* chunk;
 	void* inputStream;

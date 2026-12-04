@@ -1,25 +1,25 @@
 extern char g_6750e8[];
 extern char vfs_RootDir[];
 extern char gm_GameTicks[];
-void __cdecl d3_FreeObjectAnimation(void*);
-char* __cdecl d3_AppendVfsAssetPath(char*, char*);
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-int __cdecl fcn_004011f0(void*, void*);
-char* __cdecl m_alloc(int, char*);
-int __cdecl bio_rd_array_quick(void*, int, void**);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl CloseVfsStream(void*);
+void d3_FreeObjectAnimation(void*);
+char* d3_AppendVfsAssetPath(char*, char*);
+void* vfs_Tfopen(const char*, const char*, void*);
+int fcn_004011f0(void*, void*);
+char* m_alloc(int, char*);
+int bio_rd_array_quick(void*, int, void**);
+void ReportClientMessage(const char*);
+void CloseVfsStream(void*);
 
 typedef struct {
 	int a;
 	int b;
 	int c;
 } T4321a0;
-int __cdecl d3_StepAnimFrame(T4321a0, int, int, int, int);
+int d3_StepAnimFrame(T4321a0, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0044c460 */
 /* ADDRESS: GOLDDE 0x00442900 */
-char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop)
+char* d3_LoadObjectAnim(char* path, char* object, char loop)
 {
 	char* r;
 	void* h;

@@ -2,7 +2,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLD 0x00433f40 */
-char* __cdecl d3_FindAnimByName(const char* name)
+char* d3_FindAnimByName(const char* name)
 {
 	char* node;
 
@@ -23,7 +23,7 @@ char* __cdecl d3_FindAnimByName(const char* name)
 
 /* ADDRESS: GOLDTL 0x00433ba0 */
 /* ADDRESS: GOLDDE 0x0042d160 */
-char* __cdecl d3_FindAnimByName(const char* name)
+char* d3_FindAnimByName(const char* name)
 {
 	char* p;
 
@@ -42,7 +42,7 @@ char* __cdecl d3_FindAnimByName(const char* name)
 
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
-char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, char* a4, char* a5, char* name, int a7)
+char* d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, char* a4, char* a5, char* name, int a7)
 {
 	char* p;
 	char* r;

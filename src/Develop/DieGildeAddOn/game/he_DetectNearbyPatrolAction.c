@@ -15,18 +15,18 @@ struct search {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl cm_RequestPlayAnimation(int, char*, int);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
+char* he_StartHandlungSearch(int, int, int, ...);
+char* he_fn_Handlung(void);
+char* gm_LookupEntityRecordById(int);
+void cm_SendCancelCharacterActions(int);
+void cm_RequestPlayAnimation(int, char*, int);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x00542110 */
-int __cdecl he_DetectNearbyPatrolAction(struct search* query)
+int he_DetectNearbyPatrolAction(struct search* query)
 {
 	char* found;
 	ENTITY_SLOT* guard;

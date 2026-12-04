@@ -5,52 +5,52 @@
 extern char* g_14a9a28;
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestKillSpieler(int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_SendCmdMessage(char*, char*, char*, char*);
+char* gm_LookupEntityRecordById(int);
+void cm_RequestKillSpieler(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_SendCmdMessage(char*, char*, char*, char*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 extern int g_7747f0;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char*, int);
-void __cdecl msx_StartMusicIfAllowed(char*);
-void __cdecl cut_StartSceneCutscene(char*);
-int __cdecl cut_PlayEventScript(char*);
-int __cdecl cut_WaitForTimeoutOrInput(int, int, int);
-int __cdecl cut_RandMod(int);
-void __cdecl d3snd_QueueSoundIfAllowed(int, int, char*, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, char*);
-char* __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl evt_StopScriptIfActive(int);
-void __cdecl cut_WaitForScript(int);
-void __cdecl d3snd_StopTrackedVoices(void);
-void __cdecl cut_UnloadSampleBank(int);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+int sb_LoadLocalizedSampleBankIfAllowed(char*, int);
+void msx_StartMusicIfAllowed(char*);
+void cut_StartSceneCutscene(char*);
+int cut_PlayEventScript(char*);
+int cut_WaitForTimeoutOrInput(int, int, int);
+int cut_RandMod(int);
+void d3snd_QueueSoundIfAllowed(int, int, char*, int, int);
+unsigned short gm_RandomMod(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, char*);
+char* d2_GetControlValue(int);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
+void cut_FadeToBlack(void);
+void evt_StopScriptIfActive(int);
+void cut_WaitForScript(int);
+void d3snd_StopTrackedVoices(void);
+void cut_UnloadSampleBank(int);
+void cut_CleanupCutscene(void);
+void msx_RestoreMusicIfAllowed(void);
 
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetEntityHealth(char*);
+char* gm_LookupEntityRecordById(int);
+float gm_GetEntityHealth(char*);
 
 /* ADDRESS: GOLD 0x004e0e90 */
 /* ADDRESS: GOLDTL 0x004e27b0 */
 /* ADDRESS: GOLDDE 0x004cf1c0 */
-int __cdecl gm_NotifyGeburt(char* event)
+int gm_NotifyGeburt(char* event)
 {
 	char buf[0x200];
 	char* parent;
@@ -76,7 +76,7 @@ int __cdecl gm_NotifyGeburt(char* event)
 
 /* ADDRESS: GOLDTL 0x004e2890 */
 /* ADDRESS: GOLDDE 0x004cf2a0 */
-void __cdecl cut_PlayBirthCutscene(char* event)
+void cut_PlayBirthCutscene(char* event)
 {
 	char buf[0x10];
 	char* parent;
@@ -161,7 +161,7 @@ void __cdecl cut_PlayBirthCutscene(char* event)
 /* ADDRESS: GOLD 0x004e1220 */
 /* ADDRESS: GOLDTL 0x004e2b40 */
 /* ADDRESS: GOLDDE 0x004cf550 */
-int __cdecl cut_CheckDeathCutscene(char* event)
+int cut_CheckDeathCutscene(char* event)
 {
 	if (gm_GetEntityHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f)
 		return 0;

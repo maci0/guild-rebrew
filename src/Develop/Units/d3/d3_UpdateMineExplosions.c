@@ -14,28 +14,28 @@ extern int cut_CombatDefenderEntity;
 extern int cut_BombSampleBank;
 extern char* ch_ContextCharacters[32];
 
-int __cdecl gm_LookupWeaponSpec(int a1);
-int __cdecl d3_CreateSmokeEmitter(int a1, float* v, int n, float f1, float f2,
+int gm_LookupWeaponSpec(int a1);
+int d3_CreateSmokeEmitter(int a1, float* v, int n, float f1, float f2,
     float f3, float f4, float f5, float f6, float* out, int a11, int a12,
     int a13);
-int* __cdecl d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float f1, float f2,
+int* d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float f1, float f2,
     float f3, float f4, float f5, float f6, float f7, float f8, int a12);
-int __cdecl d3_CreateExplosionEmitter(int a1, float* v, int n, float f1, float f2,
+int d3_CreateExplosionEmitter(int a1, float* v, int n, float f1, float f2,
     float f3, float f4, int a8);
-int __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan,
+int sb_PlayVoice(char* bank, const char* name, int loop, int pan,
     int vol, int a, int b);
-void __cdecl d3_GridPointToWorld(int g, int x, int z, float* out);
-unsigned int __cdecl cut_RandMod(unsigned int n);
-void __cdecl d3_ScheduleActionTimer(int a1, int a2, int a3);
-int __cdecl cut_HandleUnitDefeat(char* e);
-int __cdecl ch_QueuePlayAnimation(char* e, const char* name, int param);
-void __cdecl d3_DestroyObject(int p);
-int __cdecl d3_BuildFloorGeometry(int m);
-int __cdecl d3_UpdateFloorLighting(int m);
+void d3_GridPointToWorld(int g, int x, int z, float* out);
+unsigned int cut_RandMod(unsigned int n);
+void d3_ScheduleActionTimer(int a1, int a2, int a3);
+int cut_HandleUnitDefeat(char* e);
+int ch_QueuePlayAnimation(char* e, const char* name, int param);
+void d3_DestroyObject(int p);
+int d3_BuildFloorGeometry(int m);
+int d3_UpdateFloorLighting(int m);
 
 /* ADDRESS: GOLDTL 0x004cf6b0 */
 /* ADDRESS: GOLDDE 0x004bcb90 */
-int __cdecl d3_UpdateMineExplosions(void)
+int d3_UpdateMineExplosions(void)
 {
 	int count;
 	int obj;

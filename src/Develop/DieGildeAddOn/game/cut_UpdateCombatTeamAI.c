@@ -1,18 +1,18 @@
 extern char* g_772eb4; extern int g_772f2c; extern unsigned short* cut_CombatDefenderEntity; extern int d3_ActiveScene;
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
-unsigned short __cdecl gm_RandomMod(int code);
-char* __cdecl gm_FindOrCreateEntitySlot(int a, char* s);
-int __cdecl cut_FindCombatTarget(char* s);
-char* __cdecl d3_FindNearestEscapeNode(char* s);
-int __cdecl d3_TransformPoint(char* a, char* b, void* c);
-char __cdecl d3sm_3D2SuperMap(int a, void* b, void* c, void* d, void* e);
-int __cdecl cm_SendUpdateCutsceneEntitySlot(int a, void* b);
-float __cdecl gm_GetEntityHealthRatio(char* s);
-int __cdecl _ftol(float v);
-void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+char* gm_LookupEntityRecordIn32SlotTable(int id);
+unsigned short gm_RandomMod(int code);
+char* gm_FindOrCreateEntitySlot(int a, char* s);
+int cut_FindCombatTarget(char* s);
+char* d3_FindNearestEscapeNode(char* s);
+int d3_TransformPoint(char* a, char* b, void* c);
+char d3sm_3D2SuperMap(int a, void* b, void* c, void* d, void* e);
+int cm_SendUpdateCutsceneEntitySlot(int a, void* b);
+float gm_GetEntityHealthRatio(char* s);
+int _ftol(float v);
+void* memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x004d7fa0 */
-int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
+int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 {
 	int level;
 	int count80;

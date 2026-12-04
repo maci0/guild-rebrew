@@ -5,17 +5,17 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* sv_SelectedBuilding;
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/Error/error_message.h"
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
+char* gm_QueryEntities(int, int, int, int);
+void d2_EnterBuildingObjekt(char*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0057fc10 */
-void __cdecl lc_PlayerInJail(void)
+void lc_PlayerInJail(void)
 {
 	char* p;
 	char* e;

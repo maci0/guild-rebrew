@@ -1,7 +1,7 @@
-void __cdecl d3_GetAnimFrameOffset(char* a1, char* a2, int idx, int a4, float* out);
+void d3_GetAnimFrameOffset(char* a1, char* a2, int idx, int a4, float* out);
 
 /* ADDRESS: GOLDTL 0x00415150 */
-int __cdecl d3_GetObjectTransform(char *this_, char *firstOut, char *secondOut)
+int d3_GetObjectTransform(char *this_, char *firstOut, char *secondOut)
 {
 	char *p;
 

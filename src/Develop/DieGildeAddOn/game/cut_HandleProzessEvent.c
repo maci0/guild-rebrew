@@ -1,19 +1,19 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned short* cut_ActivePlayerEntity;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ai_ShouldConfessTrialTorture(int*);
-int __cdecl IsRandomSecondChoice(int*);
-int __cdecl ai_SelectRandomTorture(int*);
-int __cdecl ai_ShouldSpareTrialTorture(int*);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl ai_ChooseProzessSentence(char*, int*);
+char* gm_LookupEntityRecordById(int);
+int ai_ShouldConfessTrialTorture(int*);
+int IsRandomSecondChoice(int*);
+int ai_SelectRandomTorture(int*);
+int ai_ShouldSpareTrialTorture(int*);
+void cm_RequestCopyEntityData(int, int, int, int);
+unsigned short gm_RandomMod(unsigned short);
+int ai_ChooseProzessSentence(char*, int*);
 
 
 /* ADDRESS: GOLDTL 0x004dfba0 */
 /* ADDRESS: GOLDDE 0x004cc670 */
-void __cdecl cut_HandleProzessEvent(char* context, int* ev)
+void cut_HandleProzessEvent(char* context, int* ev)
 {
 	char* e;
 

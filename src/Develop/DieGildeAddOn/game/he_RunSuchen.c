@@ -29,17 +29,17 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl he_FreeAction(char*);
+unsigned short gm_RandomMod(unsigned short);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_AssignActionSlot(char*, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00558780 */
-void __cdecl he_RunSuchen(char* e)
+void he_RunSuchen(char* e)
 {
 	BUILDING_RECORD* r;
 	char buf[0x200];

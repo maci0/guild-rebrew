@@ -56,13 +56,13 @@ extern Device* tp_d2_QuadVertexBuffer;
 extern Device* d3_Direct3DDevice8;
 #include "Develop/Unassigned/render_quad.h"
 
-void __cdecl d2_BindQuadVertexBuffer(void);
-void __cdecl d2_ResetQuadDeviceState(void);
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
+void d2_BindQuadVertexBuffer(void);
+void d2_ResetQuadDeviceState(void);
+void d3_SetRenderMaterialState(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0047c560 */
 /* ADDRESS: GOLDDE 0x0046b530 */
-int __cdecl d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
+int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 {
 	int start;
 	int count;

@@ -5,11 +5,11 @@ extern char he_DomizilNotifyKey[];
 
 
 
-void __cdecl io_FormatTextBuffer(void*, int, void*, void*, int);
-void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
+void io_FormatTextBuffer(void*, int, void*, void*, int);
+void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597da0 */
-void __cdecl he_NotifyDomizilSkillGain(ENTITY_SLOT* entity, void* actor, BUILDING_RECORD* building, int index)
+void he_NotifyDomizilSkillGain(ENTITY_SLOT* entity, void* actor, BUILDING_RECORD* building, int index)
 {
 	char t;
 

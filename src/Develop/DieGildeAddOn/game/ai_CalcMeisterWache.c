@@ -9,28 +9,28 @@ extern int g_100dc24;
 extern int gm_DifficultyLevel;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-void *__cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl ai_CollectGoodsResources(char *, char *);
-void __cdecl ai_PlanMeisterSupplies(char *, char *, int);
-void __cdecl ai_ArmMeisterWorkers(char *, char *);
-void __cdecl ai_MeisterCollectTrans(char *);
-void __cdecl ai_MeisterTrade(char *, char *);
-void __cdecl ai_ManageMeisterWorkers(char *);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
-void __cdecl ai_RequestAusbauUpgrade(char *, char *, int);
-void __cdecl ai_BuyStallGoods(char *);
-void __cdecl ai_FlagIdleWorkersForRecovery(char *);
-void __cdecl ai_DispatchWorkerRecovery(char *);
-char *__cdecl ai_CalcAngriff(char *, int);
-unsigned short __cdecl gm_RandomMod(int);
-double __cdecl gm_RandomFloat01(void);
-void *__cdecl cm_SendCopyEntityData(char *);
-void *__cdecl gm_StartFilteredEntitySearch(int, int);
-void *__cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_PosToStatsGrid(int, int *, int *);
-int __cdecl gm_GetEntityRelation(unsigned short, unsigned short);
-char *__cdecl gm_SetupEntityQuery(char *);
-BUILDING_RECORD*__cdecl gm_SearchTable67(int);
+void *gm_QueryEntities(int, int, int, int, int);
+void ai_CollectGoodsResources(char *, char *);
+void ai_PlanMeisterSupplies(char *, char *, int);
+void ai_ArmMeisterWorkers(char *, char *);
+void ai_MeisterCollectTrans(char *);
+void ai_MeisterTrade(char *, char *);
+void ai_ManageMeisterWorkers(char *);
+void gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
+void ai_RequestAusbauUpgrade(char *, char *, int);
+void ai_BuyStallGoods(char *);
+void ai_FlagIdleWorkersForRecovery(char *);
+void ai_DispatchWorkerRecovery(char *);
+char *ai_CalcAngriff(char *, int);
+unsigned short gm_RandomMod(int);
+double gm_RandomFloat01(void);
+void *cm_SendCopyEntityData(char *);
+void *gm_StartFilteredEntitySearch(int, int);
+void *gm_FindNextFilteredEntity(void);
+int gm_PosToStatsGrid(int, int *, int *);
+int gm_GetEntityRelation(unsigned short, unsigned short);
+char *gm_SetupEntityQuery(char *);
+BUILDING_RECORD*gm_SearchTable67(int);
 
 #if defined(REBREW_GOLDDE)
 #define ENTITY_TABLE_BASE 0x79cd40
@@ -55,7 +55,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00480330 */
 /* ADDRESS: GOLDDE 0x0046f2e0 */
-void __cdecl ai_CalcMeisterWache(Master47de* master)
+void ai_CalcMeisterWache(Master47de* master)
 {
 	ENTITY_SLOT* meister;
 	char msg[0xf8];

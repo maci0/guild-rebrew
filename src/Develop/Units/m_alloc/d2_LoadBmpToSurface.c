@@ -26,13 +26,13 @@ typedef struct Surface {
 	int fmt;
 } Surface;
 
-void* __cdecl _wfopen(const char*, const char*);
-void* __cdecl m_alloc(int, int);
-void __cdecl m_FreeTracked(void*);
+void* _wfopen(const char*, const char*);
+void* m_alloc(int, int);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x00475a00 */
 /* ADDRESS: GOLDDE 0x00468080 */
-int __cdecl d2_LoadBmpToSurface(char* name, Surface* s)
+int d2_LoadBmpToSurface(char* name, Surface* s)
 {
 	BmpInfo bi;
 	unsigned char* buf;

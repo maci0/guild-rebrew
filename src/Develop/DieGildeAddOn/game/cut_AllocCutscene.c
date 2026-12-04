@@ -7,12 +7,12 @@ extern int cut_NextCutsceneId;
 
 #pragma intrinsic(memcpy, memset)
 
-char* __cdecl cut_FindFreeCutscene(void);
+char* cut_FindFreeCutscene(void);
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004d3330 */
-char* __cdecl cut_AllocCutscene(void* src)
+char* cut_AllocCutscene(void* src)
 {
 	char* p;
 

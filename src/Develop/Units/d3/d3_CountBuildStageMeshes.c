@@ -17,12 +17,12 @@ struct list {
 #include "Develop/Units/d3/client_scene_loader.h"
 extern int d3_ActiveScene;
 
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, struct list*);
+void d3_SelectSceneContext(int, int);
+int d3_FindSceneObject(int, int, int, char*);
+void d3_VisitSceneObjects(int, int, int, void*, struct list*);
 
 /* ADDRESS: GOLDDE 0x0055a0d0 */
-int __cdecl d3_CountBuildStageMeshes(char* action)
+int d3_CountBuildStageMeshes(char* action)
 {
 	int best;
 	int saved;

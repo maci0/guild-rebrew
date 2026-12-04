@@ -8,20 +8,20 @@ extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 
-char* __cdecl ahm_GetWorkshopOwner(char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(char*), int);
-void __cdecl he_CancelErforschenActions(char*);
-void __cdecl d2_DestroyForm(int);
+char* ahm_GetWorkshopOwner(char*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(int (*)(char*), int);
+void he_CancelErforschenActions(char*);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0056c740 */
-int __cdecl d2_ConfirmFireAlchemist(char* a, int* unused)
+int d2_ConfirmFireAlchemist(char* a, int* unused)
 {
 	int result;
 	int h;

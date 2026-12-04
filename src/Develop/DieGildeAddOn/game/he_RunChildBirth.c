@@ -7,17 +7,17 @@ extern int gm_GameTime;
 
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_RandomMod(int);
-float __cdecl gm_RandomFloat01(void);
-void __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl cm_EnqueueStagedPacket(void*);
-int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_RandomMod(int);
+float gm_RandomFloat01(void);
+void gm_AddTime(char*, int, int, int);
+int cm_EnqueueStagedPacket(void*);
+int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005513d0 */
 /* ADDRESS: GOLDDE 0x00537780 */
-void __cdecl he_RunChildBirth(char* action)
+void he_RunChildBirth(char* action)
 {
 	char msg[0x114];
 	ENTITY_SLOT* entry;

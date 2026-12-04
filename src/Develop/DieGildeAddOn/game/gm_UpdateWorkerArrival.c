@@ -17,11 +17,11 @@ typedef struct Ent {
 extern char gm_EntitySlotTable[];
 extern unsigned short gm_GameTimeHour;
 
-float __cdecl gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004833a0 */
 /* ADDRESS: GOLDDE 0x00472350 */
-void __cdecl gm_UpdateWorkerArrival(Ent* entity)
+void gm_UpdateWorkerArrival(Ent* entity)
 {
 	Ent* found;
 	int i;

@@ -1,9 +1,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern GuiEnt** g_006ed964;
-int __cdecl d2_FindFreeElementSlot(void);
+int d2_FindFreeElementSlot(void);
 
 /* ADDRESS: GOLD 0x0046c9e0 */
-int __cdecl d2_AllocGuiElement(void)
+int d2_AllocGuiElement(void)
 {
 	int index;
 	int i;

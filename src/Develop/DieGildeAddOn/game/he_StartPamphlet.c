@@ -4,19 +4,19 @@ typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
 
-void* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
-void* __cdecl he_StartHandlungSearch(int n, ...);
-void* __cdecl he_fn_Handlung(void);
-void __cdecl he_NotifyObjektMessage(void* a1);
-void __cdecl gm_AddTime(void* clock, int a2, int a3, int a4);
-void __cdecl gm_ModifyHealth(int id, int amount);
-int __cdecl gm_TryRecordCrime(int idx, int id, int a3, int a4, int a5);
-int __cdecl gm_RandomMod(int);
-float __cdecl gm_GetEntitySkill(char* entity, int idx);
-int __cdecl gm_HasActiveSpecialObject(char* a1, int a2);
-void __cdecl he_NotifyAction0x35Blocked(void* a1, void* a2);
-void __cdecl he_NotifyAction0x35Success(void* a1);
+void* gm_LookupEntityRecordById(int a1);
+int cm_SendSetHE(char a1, unsigned char* e);
+void* he_StartHandlungSearch(int n, ...);
+void* he_fn_Handlung(void);
+void he_NotifyObjektMessage(void* a1);
+void gm_AddTime(void* clock, int a2, int a3, int a4);
+void gm_ModifyHealth(int id, int amount);
+int gm_TryRecordCrime(int idx, int id, int a3, int a4, int a5);
+int gm_RandomMod(int);
+float gm_GetEntitySkill(char* entity, int idx);
+int gm_HasActiveSpecialObject(char* a1, int a2);
+void he_NotifyAction0x35Blocked(void* a1, void* a2);
+void he_NotifyAction0x35Success(void* a1);
 
 #include "Develop/client_types.h"
 
@@ -24,7 +24,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x0054c240 */
 /* ADDRESS: GOLDDE 0x005326e0 */
-void __cdecl he_StartPamphlet(u8* action)
+void he_StartPamphlet(u8* action)
 {
     char* target;
     int cnt = 0;

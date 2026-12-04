@@ -26,10 +26,10 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_ActiveCameraAnimation;
 #include "Develop/Units/d3/d3_camera.h"
-int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
+int d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 
 /* ADDRESS: GOLDTL 0x00412d30 */
-int __cdecl StartObjectTransformAnimation(char* objekt, float x, float y, float z,
+int StartObjectTransformAnimation(char* objekt, float x, float y, float z,
                                          float rx, float ry, float rz, int parameter)
 {
     D3_OBJ_ANIM_FRAME frames[2];

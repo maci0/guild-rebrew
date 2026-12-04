@@ -1,12 +1,12 @@
-void* __cdecl d3_SelectObjectLod(void*);
-int __cdecl d3_BuildViewMatrix(void*, int, int, void*);
+void* d3_SelectObjectLod(void*);
+int d3_BuildViewMatrix(void*, int, int, void*);
 extern int d3_ActiveCamera;
 
-void __cdecl d3_UpdateObjectLodMesh(void *obj)
+void d3_UpdateObjectLodMesh(void *obj)
 {
 	void *r;
 	char buf1[0x40];
-	typedef int (__cdecl *method_t)(void*, void*, void*);
+	typedef int (*method_t)(void*, void*, void*);
 
 	r = d3_SelectObjectLod(obj);
 	if (r != 0) {

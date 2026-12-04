@@ -9,17 +9,17 @@ typedef struct Stat {
 } Stat;
 // SIZE 0x24
 
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-struct unit* __cdecl he_StartHandlungSearch(int n, ...);
-int __cdecl he_fn_Handlung(void);
-unsigned short __cdecl gm_RandomMod(unsigned short n);
-int __cdecl gm_QueryEntitySum(int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_RequestChangeAttribute(void);
+int gm_GetLawEntry(int idx, void* dst);
+struct unit* he_StartHandlungSearch(int n, ...);
+int he_fn_Handlung(void);
+unsigned short gm_RandomMod(unsigned short n);
+int gm_QueryEntitySum(int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_SendLogAction(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendTraceEnd(char*);
+void cm_RequestChangeAttribute(void);
 
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 extern char gm_EntityIdField[];
@@ -33,7 +33,7 @@ typedef struct Master47de Master47de;
    the entity's total. */
 /* ADDRESS: GOLDTL 0x00482b60 */
 /* ADDRESS: GOLDDE 0x00471b10 */
-void __cdecl ai_CalcMeisterBank(Master47de* master)
+void ai_CalcMeisterBank(Master47de* master)
 {
 	ENTITY_SLOT* e;
 	Stat st;

@@ -1,4 +1,4 @@
-void __cdecl he_FreeAction(char*);
+void he_FreeAction(char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -6,14 +6,14 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+char* he_StartHandlungSearch(int, int, int, ...);
+char* he_fn_Handlung(void);
+char* gm_LookupEntityRecordById(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0054c3b0 */
-void __cdecl he_StartBefoerdern(char* o)
+void he_StartBefoerdern(char* o)
 {
 	char* p;
 	char* e;

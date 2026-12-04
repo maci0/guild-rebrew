@@ -1,20 +1,20 @@
 
 
 
-int __cdecl he_RegisterHandler(int, void*, void*);
-void __cdecl he_InitEvent09e(void);
-void __cdecl he_UpdateEvent09e(void);
-void __cdecl he_ScheduleZigeunerActionExpiry(char* o);
+int he_RegisterHandler(int, void*, void*);
+void he_InitEvent09e(void);
+void he_UpdateEvent09e(void);
+void he_ScheduleZigeunerActionExpiry(char* o);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_UpdateEvent0a1(char*);
-void __cdecl he_InitEvent0a3(void);
-void __cdecl he_UpdateEvent0a3(void);
-void __cdecl he_InitEvent0a4(void);
-void __cdecl he_UpdateEvent0a4(void);
-int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
+void he_UpdateEvent0a1(char*);
+void he_InitEvent0a3(void);
+void he_UpdateEvent0a3(void);
+void he_InitEvent0a4(void);
+void he_UpdateEvent0a4(void);
+int he_RegisterActionMeta(int, char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005619f0 */
-int __cdecl he_RegisterZigeunerHandlers(void)
+int he_RegisterZigeunerHandlers(void)
 {
 	if (he_RegisterHandler(0x9d, (void*) he_StartAction0x9d, (void*) he_RunAction0x9d) != 0 ||
 	    he_RegisterHandler(0x9e, (void*) he_InitEvent09e, (void*) he_UpdateEvent09e) != 0 ||

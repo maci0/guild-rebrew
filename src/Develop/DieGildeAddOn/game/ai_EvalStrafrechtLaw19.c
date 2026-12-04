@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
-int __cdecl gm_GetLawEntry(int idx, void* dst);
+unsigned char gm_GetCitySkillAverage(int a);
+int gm_GetLawEntry(int idx, void* dst);
 
 /* ADDRESS: GOLDDE 0x00480d70 */
-int __cdecl ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
+int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
 {
 	int info[9];
 	float skill_val;

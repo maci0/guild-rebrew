@@ -5,29 +5,29 @@
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int d2_GetControlValue(int);
+int d2_GetWindowListItem(int, int, int);
 #include "d2_gui.h"
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
-int __cdecl gm_GetLawEntry(int, void*);
-int __cdecl gm_SetLawValue(char*, unsigned char, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(char*, int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(int, int);
+int cm_GetCommandStatus(int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestModifyHealth(int, int);
+int gm_GetLawEntry(int, void*);
+int gm_SetLawValue(char*, unsigned char, int);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(char*, int);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x005d6540 */
 /* ADDRESS: GOLDDE 0x005b7da0 */
 /* ADDRESS: GOLD 0x005ca2a0 */
-int __cdecl d2_ShowGesetzDialog(char* entity, int* request)
+int d2_ShowGesetzDialog(char* entity, int* request)
 {
 #if defined(REBREW_GOLD)
 #define GESETZ_CONFIRM_BUTTON 0

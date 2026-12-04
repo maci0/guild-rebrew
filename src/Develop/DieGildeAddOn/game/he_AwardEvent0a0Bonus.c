@@ -3,18 +3,18 @@
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_ResolveEntityById(char**, int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_GetBuildingBonusTier(int);
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl io_FormatTextBuffer(char*, int, int, int, int);
-int __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int gm_ResolveEntityById(char**, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_GetBuildingBonusTier(int);
+unsigned short gm_RandomMod(int);
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int io_FormatTextBuffer(char*, int, int, int, int);
+int he_PostEntityMessage(int, int, char*, int, int, char*);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x0057c9f0 */
 /* ADDRESS: GOLDDE 0x00562820 */
-void __cdecl he_AwardEvent0a0Bonus(char* action)
+void he_AwardEvent0a0Bonus(char* action)
 {
 	char buf[512];
 	int handle;

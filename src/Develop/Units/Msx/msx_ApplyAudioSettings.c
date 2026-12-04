@@ -12,11 +12,11 @@ extern unsigned char g_7766a4[4];
 extern float g_681750;
 extern float g_6819b0;
 
-void __cdecl SetMasterVolume(int);
-void __cdecl msx_SetAmbientVolume(int);
+void SetMasterVolume(int);
+void msx_SetAmbientVolume(int);
 
 /* ADDRESS: GOLDDE 0x005c3af0 */
-void __cdecl msx_ApplyAudioSettings(void)
+void msx_ApplyAudioSettings(void)
 {
 	float s;
 

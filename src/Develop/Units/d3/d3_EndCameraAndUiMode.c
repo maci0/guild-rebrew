@@ -21,14 +21,14 @@ extern char* g_7746a8;
 extern int d2_SelectedItem;
 
 #include "Develop/Units/d3/client_scene_transform.h"
-void __cdecl d3_FreeObjectAnimation(View* v);
-void __cdecl d3_SetNodePosition(View* v, float* p);
-void __cdecl d3_SetObjectRotation(View* v, float* r);
-void __cdecl d3_AnimateCameraToStoredTransform(void);
-void __cdecl sv_ResetSelectionState(void);
+void d3_FreeObjectAnimation(View* v);
+void d3_SetNodePosition(View* v, float* p);
+void d3_SetObjectRotation(View* v, float* r);
+void d3_AnimateCameraToStoredTransform(void);
+void sv_ResetSelectionState(void);
 
 /* ADDRESS: GOLDDE 0x0051b7e0 */
-void __cdecl d3_EndCameraAndUiMode(void)
+void d3_EndCameraAndUiMode(void)
 {
 	int done;
 	char* e;
@@ -55,7 +55,7 @@ void __cdecl d3_EndCameraAndUiMode(void)
 			if (g_7746a8 != 0) {
 				e = *(char**) (g_7746a8 + 0x1d4);
 				if (e != 0 && *(void**) (e + 0x18c) != 0) {
-					(*(void(__cdecl**)(char*, int, char*, int)) (e + 0x18c))(g_7746a8, 3, e + 0x190, 0);
+					(*(void(**)(char*, int, char*, int)) (e + 0x18c))(g_7746a8, 3, e + 0x190, 0);
 				}
 				g_7746a8 = 0;
 			}
@@ -69,7 +69,7 @@ void __cdecl d3_EndCameraAndUiMode(void)
 		if (g_7746a8 != 0) {
 			e = *(char**) (g_7746a8 + 0x1d4);
 			if (e != 0 && *(void**) (e + 0x18c) != 0) {
-				(*(void(__cdecl**)(char*, int, char*, int)) (e + 0x18c))(g_7746a8, 3, e + 0x190, 0);
+				(*(void(**)(char*, int, char*, int)) (e + 0x18c))(g_7746a8, 3, e + 0x190, 0);
 			}
 			g_7746a8 = 0;
 		}

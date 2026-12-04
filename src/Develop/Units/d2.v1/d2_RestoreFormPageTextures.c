@@ -1,8 +1,8 @@
-void* __cdecl d3_FindTextureByName(char* name);
-void __cdecl d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* dst, int sx, int sy, void* src);
+void* d3_FindTextureByName(char* name);
+void d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* dst, int sx, int sy, void* src);
 
 /* ADDRESS: GOLD 0x00474d00 */
-void __cdecl d2_RestoreFormPageTextures(int slot)
+void d2_RestoreFormPageTextures(int slot)
 {
 	int i;
 	char* form;

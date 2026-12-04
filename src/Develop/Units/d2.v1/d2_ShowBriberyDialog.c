@@ -11,28 +11,28 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14abaac;
-int __cdecl he_HasNoActiveAction0x62(char* obj); OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
+int he_HasNoActiveAction0x62(char* obj); OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_SetForm(int dlg, int flag);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
-void __cdecl cm_SendCopyEntityData(int a1);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl sv_ClearObjectSelection(void);
-int __cdecl main_RunFrameLoop(int a, int b);
-void __cdecl d2_DestroyForm(int dlg);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void d2_ShowModalMessageBox(char* buf, int flag);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_SetForm(int dlg, int flag);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int dlg, int a, int b);
+void cm_SendCopyEntityData(int a1);
+void d3snd_PlayWorkerOrderVoice(void);
+void sv_ClearObjectSelection(void);
+int main_RunFrameLoop(int a, int b);
+void d2_DestroyForm(int dlg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0059d6b0 */
 /* ADDRESS: GOLDDE 0x00582950 */
-void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
+void d2_ShowBriberyDialog(unsigned int id, char* obj)
 {
 	char msg[0x400];
 	char msg2[0x100];

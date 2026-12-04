@@ -1,15 +1,15 @@
 #include <string.h>
 extern __int64 gm_TargetPersonTypeMask;
-void __cdecl io_FormatTextBuffer(void* out, int id, ...);
-void* __cdecl gm_LookupEntityRecordById(int id);
-void* __cdecl d2_OpenTargetPicker(void* desc, void* buf, int a, int b);
-void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl d2_ShowUseObjDialog(char* text);
+void io_FormatTextBuffer(void* out, int id, ...);
+void* gm_LookupEntityRecordById(int id);
+void* d2_OpenTargetPicker(void* desc, void* buf, int a, int b);
+void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void d2_ShowUseObjDialog(char* text);
 
 /* ADDRESS: GOLDTL 0x005de9a0 */
 /* ADDRESS: GOLDDE 0x005bff40 */
 /* ADDRESS: GOLD 0x005d2470 */
-int __cdecl gm_ObjSetEntityFlag0x200000(char* actor, char* action)
+int gm_ObjSetEntityFlag0x200000(char* actor, char* action)
 {
 	char desc[0x50];
 	char bufA[0x200];

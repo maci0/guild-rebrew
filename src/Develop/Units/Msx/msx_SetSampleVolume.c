@@ -2,11 +2,11 @@ __declspec(dllimport) void __stdcall AIL_set_sample_volume(int, int);
 extern int msx_Initialized;
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef void (__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x004250b0 */
-int __cdecl msx_SetSampleVolume(int sampleHandle, int volume)
+int msx_SetSampleVolume(int sampleHandle, int volume)
 {
 	int result = 0;
 

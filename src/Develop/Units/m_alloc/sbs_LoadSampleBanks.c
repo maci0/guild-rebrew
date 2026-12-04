@@ -2,21 +2,21 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl fopen(char*, char*);
-int __cdecl fscanf(void*, char*, ...);
-int __cdecl fclose(void*);
-char* __cdecl strstr(char*, char*);
-char* __cdecl strncpy(char*, char*, unsigned int);
-int __cdecl strcmp(char*, char*);
-char* __cdecl strcpy(char*, char*);
-char* __cdecl strcat(char*, char*);
-unsigned int __cdecl strlen(char*);
-void* __cdecl memset(void*, int, unsigned int);
-void* __cdecl m_alloc(unsigned int, char*);
-int __cdecl sbs_GetFileSize(char*);
+void* fopen(char*, char*);
+int fscanf(void*, char*, ...);
+int fclose(void*);
+char* strstr(char*, char*);
+char* strncpy(char*, char*, unsigned int);
+int strcmp(char*, char*);
+char* strcpy(char*, char*);
+char* strcat(char*, char*);
+unsigned int strlen(char*);
+void* memset(void*, int, unsigned int);
+void* m_alloc(unsigned int, char*);
+int sbs_GetFileSize(char*);
 
 /* ADDRESS: GOLDTL 0x00424de0 */
-int __cdecl sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
+int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 {
 	void* fp;
 	char buf[0x100];

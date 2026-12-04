@@ -3,15 +3,15 @@ extern int d3_CurrentFloor;
 
 
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl gm_UpdateBuildingSmokeEffect(char*);
-void __cdecl d3_VisitSceneObjects(char*, int, int, void*, void*);
-char __cdecl d3_ClassifyBuildingSceneObject(char*);
-void __cdecl d3_RebuildSceneQuadtreeAndLighting(void);
-void __cdecl d3_ReleaseUnusedSceneObjects(void);
-void __cdecl d3sm_Rebuild(int, int);
+char* gm_StartFilteredEntitySearch(int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+void gm_UpdateBuildingSmokeEffect(char*);
+void d3_VisitSceneObjects(char*, int, int, void*, void*);
+char d3_ClassifyBuildingSceneObject(char*);
+void d3_RebuildSceneQuadtreeAndLighting(void);
+void d3_ReleaseUnusedSceneObjects(void);
+void d3sm_Rebuild(int, int);
 
 #if defined(REBREW_GOLD)
 #define WORLD_OBJ_FLAGS_OFF 0x212
@@ -24,7 +24,7 @@ void __cdecl d3sm_Rebuild(int, int);
 #endif
 
 /* ADDRESS: GOLDDE 0x004ff980 */
-void __cdecl d3_RebuildWorldScene(void)
+void d3_RebuildWorldScene(void)
 {
 	char* e;
 	char* o;

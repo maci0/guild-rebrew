@@ -13,12 +13,12 @@ typedef struct Node {
 } Node;
 // SIZE 0x218
 
-void __cdecl d3_AppendObjectSibling(Node* a, Node* b);
-void __cdecl d3_RegisterSceneObjectTl(Node* b);
+void d3_AppendObjectSibling(Node* a, Node* b);
+void d3_RegisterSceneObjectTl(Node* b);
 
 /* ADDRESS: GOLDTL 0x00439c00 */
 /* ADDRESS: GOLDDE 0x00432b10 */
-void __cdecl d3_AttachSceneNode(Node* a, Node* b)
+void d3_AttachSceneNode(Node* a, Node* b)
 {
 	b->root = a == 0;
 	if (a != 0) {

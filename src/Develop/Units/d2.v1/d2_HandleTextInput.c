@@ -57,16 +57,16 @@ extern int g_100f89c;
 extern int g_100f940;
 extern int g_100f950;
 
-void __cdecl d2_DestroyElement(int id);
-int __cdecl d2_MeasureTextWidth(char* s, int font);
-void __cdecl d2_PositionControl(int x, int y, int slot);
-int __cdecl d2_CreateElement(int x, int y, int a3);
-char __cdecl io_TranslateKeyCode(int shift, int ctrl, int alt, char key);
+void d2_DestroyElement(int id);
+int d2_MeasureTextWidth(char* s, int font);
+void d2_PositionControl(int x, int y, int slot);
+int d2_CreateElement(int x, int y, int a3);
+char io_TranslateKeyCode(int shift, int ctrl, int alt, char key);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00474300 */
 /* ADDRESS: GOLDDE 0x00467000 */
-void __cdecl d2_HandleTextInput(void)
+void d2_HandleTextInput(void)
 {
 	int saved;
 

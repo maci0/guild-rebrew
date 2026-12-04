@@ -8,35 +8,35 @@ extern int io_RightButtonReleased;
 extern int main_LoopFlags;
 extern unsigned int io_OptScrollSpeed;
 extern unsigned char io_OptInvertMouse;
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetValueGaugeFlags(int, int);
-void __cdecl d2_SetValueGaugeLabel(int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_RunAdvancedGfxOptionsDialog(void);
-int __cdecl d2_GetControlValue(int);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl d3_ApplyGraphicsOptions(void);
-void __cdecl io_LoadIniSettings(void);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_UpdateViewportCenter(int);
+void d2_PositionFormWindows(int, int);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetSlotVisibility(int, int);
+void d2_SetElementValue(int, ...);
+void d2_SetValueGaugeFlags(int, int);
+void d2_SetValueGaugeLabel(int, int);
+void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_CreateButtonRow(int, int, int *, int, ...);
+int main_RunFrameLoop(void *, int);
+void d2_SetFormVisibility(int, int);
+void d2_RunAdvancedGfxOptionsDialog(void);
+int d2_GetControlValue(int);
+void io_SaveIniSettings(void);
+void d3_ApplyGraphicsOptions(void);
+void io_LoadIniSettings(void);
+void d2_DestroyForm(int);
 
-void __cdecl gm_ApplyGameSettings(void);
-void __cdecl d2_DestroyAllHudPanels(void);
-void __cdecl d2_InitHudPanels(char *);
-int __cdecl d2_GetHudThemeResourceId(void);
-void __cdecl d2_EnterMenuScreen(void);
+void gm_ApplyGameSettings(void);
+void d2_DestroyAllHudPanels(void);
+void d2_InitHudPanels(char *);
+int d2_GetHudThemeResourceId(void);
+void d2_EnterMenuScreen(void);
 
 extern unsigned char io_OptCameraSpeed;
 extern unsigned int io_OptGameSpeed;
@@ -57,7 +57,7 @@ extern char str_menu_options_game[18];
 #endif
 /* ADDRESS: GOLDTL 0x005e3520 */
 /* ADDRESS: GOLDDE 0x005c4a70 */
-void __cdecl d2_ShowGameOptions(void)
+void d2_ShowGameOptions(void)
 {
   int v1, sel0, sel1, selection[2];
   unsigned int v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16;

@@ -1,7 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-void __cdecl d3_NormalizeVector(float *v);
+void d3_NormalizeVector(float *v);
 
 /* Native Gold emitter count/color precede the add-on fields by eight bytes. */
 #if defined(REBREW_GOLD)
@@ -20,7 +20,7 @@ void __cdecl d3_NormalizeVector(float *v);
  * update ran; P+0x20 bit 1 is set when no active particle was updated. */
 /* ADDRESS: GOLDTL 0x00416d50 */
 /* ADDRESS: GOLDDE 0x00415150 */
-char __cdecl d3_UpdateParticleSystem(unsigned char *P, int pos)
+char d3_UpdateParticleSystem(unsigned char *P, int pos)
 {
     float normal[4];    /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
     unsigned char *E;

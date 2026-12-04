@@ -30,21 +30,21 @@ extern int g_7f4c06;
 extern int g_7f4c0a;
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupSpecialObject(int);
-double __cdecl gm_RandomFloat01(void);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+char* gm_LookupSpecialObject(int);
+double gm_RandomFloat01(void);
+void d2_DispatchTutorialInput(int, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
 
-int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl gm_TryRecordCrime(int, int, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowUseObjDialog(char*);
+int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, void*);
+void cm_RequestChangeAttribute(void);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void gm_TryRecordCrime(int, int, int, int, int);
+char* gm_LookupSpecialObjectRecord(int, int*);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bd4b0 */
-int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)
+int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 {
 	char one;
 	int result;

@@ -26,15 +26,15 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-float __cdecl gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
-void* __cdecl ahm_GetWorkshopOwner(unsigned char* e);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int, unsigned char b);
+float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
+void* ahm_GetWorkshopOwner(unsigned char* e);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int, unsigned char b);
 
 /* ADDRESS: GOLD 0x00508db0 */
 /* ADDRESS: GOLDTL 0x0050c1b0 */
 /* ADDRESS: GOLDDE 0x004f6f50 */
-int __cdecl gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
+int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 {
 	unsigned char* row;
 	int slot;

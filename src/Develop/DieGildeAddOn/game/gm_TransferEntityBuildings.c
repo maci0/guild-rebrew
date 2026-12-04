@@ -3,25 +3,25 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl gv_FindEntityGraveyardSlot(void *, void **, void **);
-int __cdecl gm_GetEntitySlotIndex(void *, void *);
-void __cdecl gv_RequestAddCandidateToOfficePool(void *, void *, int, int);
-void __cdecl gv_SendSetGraveOwner(void *, void *, int, int);
-BUILDING_RECORD*__cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_GetBuildingTypeCategory(int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-int __cdecl gm_CalculateGebaeudeValue(void *, int);
-void __cdecl cm_SendCopyEntityData(void *);
-BUILDING_RECORD*__cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_SumTreasury(void *);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl cm_BeginPacketFieldDelta(void *, int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, void *);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void *);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_PostEntityMessage(int, int, int, int, int, char *);
+int gv_FindEntityGraveyardSlot(void *, void **, void **);
+int gm_GetEntitySlotIndex(void *, void *);
+void gv_RequestAddCandidateToOfficePool(void *, void *, int, int);
+void gv_SendSetGraveOwner(void *, void *, int, int);
+BUILDING_RECORD*gm_StartFilteredEntitySearch(int, int, int);
+int gm_GetBuildingTypeCategory(int);
+void cm_SendSetGebBesitzer(int, int, int);
+int gm_CalculateGebaeudeValue(void *, int);
+void cm_SendCopyEntityData(void *);
+BUILDING_RECORD*gm_FindNextFilteredEntity(void);
+int gm_SumTreasury(void *);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int gm_CalcPersonWealth(unsigned short);
+void cm_BeginPacketFieldDelta(void *, int);
+void cm_AppendPacketFieldValue(int, int, int, void *);
+void cm_AppendPacketFieldDelta(int, int, int, void *);
+void cm_RequestChangeAttribute(void);
+void io_FormatTextBuffer(char *, int, ...);
+void he_PostEntityMessage(int, int, int, int, int, char *);
 
 extern char *gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
@@ -33,7 +33,7 @@ extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005099e0 */
 /* ADDRESS: GOLDDE 0x004f4a60 */
-void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
+void gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 {
 	BUILDING_RECORD* ent;
 	int cnt;

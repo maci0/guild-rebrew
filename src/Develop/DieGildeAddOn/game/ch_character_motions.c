@@ -4,25 +4,25 @@
 
 #include "../../Units/d3/d3_animation.h"
 
-void __cdecl vfs_ToSlashes(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
+void vfs_ToSlashes(char*);
+void d3_RemoveObjectAnimation(char*, char*);
 
 
 
 #include "ch_motion.h"
 
-char* __cdecl d3_CreateMorphAnimation(char*, char*, char*, int, int, char*, char*, int);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
+char* d3_CreateMorphAnimation(char*, char*, char*, int, int, char*, char*, int);
+void d3_ApplyAnimDelta(char*, char*, int, int, int);
 #ifdef REBREW_GOLD
-int __cdecl d3_GetSceneContextIndex(char*);
+int d3_GetSceneContextIndex(char*);
 #else
-int __cdecl d3_GetContextIndex(char*);
+int d3_GetContextIndex(char*);
 #endif
 
 
 /* The option padding is left as in the native partially initialized view. */
 /* ADDRESS: GOLDDE 0x00403940 */
-void __cdecl ch_FinishAni(char* obj)
+void ch_FinishAni(char* obj)
 {
     char* node;
     char* ani;
@@ -79,7 +79,7 @@ void __cdecl ch_FinishAni(char* obj)
 /* Loads each named motion of a character that is not loaded yet; walking
  * and cart pulling are loaded looping. */
 /* ADDRESS: GOLDDE 0x00403f30 */
-void __cdecl ch_PreloadCharacterMotions(char* obj, int n, ...)
+void ch_PreloadCharacterMotions(char* obj, int n, ...)
 {
 	int i;
 	va_list ap;
@@ -120,7 +120,7 @@ void __cdecl ch_PreloadCharacterMotions(char* obj, int n, ...)
 }
 
 /* Inferred name. The unused native helper reads address 0x34 literally. */
-void __cdecl ch_PreloadModelMotions(char* model, int n, ...)
+void ch_PreloadModelMotions(char* model, int n, ...)
 {
     int i;
     va_list ap;

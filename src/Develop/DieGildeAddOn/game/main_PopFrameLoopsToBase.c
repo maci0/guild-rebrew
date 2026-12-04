@@ -1,7 +1,7 @@
 extern int d2_DialogCloseRequested;
 extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005373b0 */
-void __cdecl main_PopFrameLoopsToBase(void)
+void main_PopFrameLoopsToBase(void)
 {
     int a;
     int b;

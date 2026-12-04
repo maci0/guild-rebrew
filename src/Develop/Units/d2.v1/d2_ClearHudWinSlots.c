@@ -1,9 +1,9 @@
 
 // fcn_004cec00 — for slots: if(*p!=-1){ d2_CloseWindow(*p); *p=-1; }.
 
-int __cdecl d2_CloseWindow(int);
+int d2_CloseWindow(int);
 
-void __cdecl d2_ClearHudWinSlots(void)
+void d2_ClearHudWinSlots(void)
 {
 	int p;
 	for (p = 0x935d20; p < 0x935da0; p += 4) {

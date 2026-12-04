@@ -1,10 +1,10 @@
 
 
 
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDDE 0x00566a60 */
-void __cdecl d2_FreeTutorialNodes(char* node)
+void d2_FreeTutorialNodes(char* node)
 {
 	if (node != 0) {
 		if (*(char**) (node + 0x70) != 0) {

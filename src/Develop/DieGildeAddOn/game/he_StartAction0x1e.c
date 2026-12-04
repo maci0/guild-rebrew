@@ -15,13 +15,13 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 extern int gm_AllEntitiesControllable;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00549d60 */
-void __cdecl he_StartAction0x1e(char* e)
+void he_StartAction0x1e(char* e)
 {
 	BUILDING_RECORD* t;
 	char* g;

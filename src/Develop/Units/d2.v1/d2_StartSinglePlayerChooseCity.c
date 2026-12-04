@@ -4,13 +4,13 @@ extern int d2_ScreenSurface;
 
 
 
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_RunChooseCityDialog(int, int);
-void __cdecl d2_ClearSurface(int);
-void __cdecl d2_SetBackdropResource(int);
+void d2_SetOverlayAnimation(int, int);
+int d2_RunChooseCityDialog(int, int);
+void d2_ClearSurface(int);
+void d2_SetBackdropResource(int);
 
 /* ADDRESS: GOLDDE 0x00525f80 */
-int __cdecl d2_StartSinglePlayerChooseCity(void)
+int d2_StartSinglePlayerChooseCity(void)
 {
 	int r;
 

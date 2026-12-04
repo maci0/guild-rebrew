@@ -2,11 +2,11 @@ __declspec(dllimport) void __stdcall AIL_start_sample(int);
 extern int msx_Initialized;
 
 
-int __cdecl msx_FindSampleIndex(int);
+int msx_FindSampleIndex(int);
 typedef void (__stdcall* MSX_START_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and starts an allocated sample handle. */
-int __cdecl msx_StartSamplePlayback(int a1)
+int msx_StartSamplePlayback(int a1)
 {
 	int r = 0;
 

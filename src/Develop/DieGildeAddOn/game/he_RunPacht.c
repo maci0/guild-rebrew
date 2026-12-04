@@ -26,18 +26,18 @@ extern House_554b90 gm_EntitySlotTable[768];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern Pos_554b90 gm_GameTime;
 
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_AccumulateTyped2(House_554b90*);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl cm_EnqueueStagedPacket(void*);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl gm_StartFilteredEntitySearch(int, ...);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+void he_FreeAction(char*);
+int gm_AccumulateTyped2(House_554b90*);
+void gm_AddTime(void*, int, int, int);
+void cm_EnqueueStagedPacket(void*);
+int cm_SendSetHE(int, char*);
+int gm_StartFilteredEntitySearch(int, ...);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00554b90 */
 /* ADDRESS: GOLDDE 0x0053af40 */
-void __cdecl he_RunPacht(char* e)
+void he_RunPacht(char* e)
 {
 	struct { int n; int ids[8]; } L;
 	int vals[8];

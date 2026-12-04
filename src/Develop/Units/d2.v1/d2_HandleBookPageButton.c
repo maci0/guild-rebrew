@@ -3,11 +3,11 @@ extern int d2_DialogButtonAction;
 
 
 
-void __cdecl d2_TurnBookPagesForward(void);
-void __cdecl d2_TurnBookPagesBack(void);
+void d2_TurnBookPagesForward(void);
+void d2_TurnBookPagesBack(void);
 
 /* ADDRESS: GOLDDE 0x0051d510 */
-void __cdecl d2_HandleBookPageButton(void)
+void d2_HandleBookPageButton(void)
 {
 	int v;
 

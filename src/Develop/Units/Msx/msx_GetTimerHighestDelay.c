@@ -8,7 +8,7 @@
 
 /* ADDRESS: GOLDTL 0x0042b2e0 */
 /* ADDRESS: GOLDDE 0x00425690 */
-void __cdecl msx_GetTimerHighestDelay(void)
+void msx_GetTimerHighestDelay(void)
 {
     (*(void (__stdcall **)(void)) TIMER_HIGHEST_DELAY_SLOT)();
 }

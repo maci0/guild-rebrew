@@ -7,15 +7,15 @@ extern char s_67a260[];
 extern float flt_1_0;
 extern double g_662c70;
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
-float __cdecl d3_GetMaxVertexDistance(float* v, int n);
-void __cdecl d3_NormalizeVector(float* v);
-void __cdecl d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void* p);
+float d3_GetMaxVertexDistance(float* v, int n);
+void d3_NormalizeVector(float* v);
+void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
 
 /* ADDRESS: GOLDTL 0x00434ba0 */
 /* ADDRESS: GOLDDE 0x0042e160 */
-void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
+void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;
 	float* normals;

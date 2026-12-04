@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/d3_shadow_textures.h"
 extern unsigned int g_6b89ac;
 extern unsigned int g_6b89a8;
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x0045ab80 */
-void __cdecl d3s_FreeCache(void)
+void d3s_FreeCache(void)
 {
 	void* p;
 
@@ -21,7 +21,7 @@ void __cdecl d3s_FreeCache(void)
 
 /* ADDRESS: GOLDTL 0x00456560 */
 /* ADDRESS: GOLDDE 0x0044bd20 */
-void __cdecl d3s_FreeCache(void)
+void d3s_FreeCache(void)
 {
 	void* p;
 

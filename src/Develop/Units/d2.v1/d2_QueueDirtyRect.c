@@ -2,7 +2,7 @@ extern int d2_ClipLeft;
 extern int d2_ClipRight;
 extern void * d2_DirtyRects;
 /* ADDRESS: GOLD 0x00468fa0 */
-void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
+void d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 {
 	int lim;
 	int right;

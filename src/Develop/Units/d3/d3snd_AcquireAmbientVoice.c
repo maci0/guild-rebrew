@@ -4,9 +4,9 @@ extern int g_6b5d54;
 extern int g_6b5da8;
 extern char str_6776b8[];
 
-int __cdecl d3snd_GetObjectVoiceStatus(char*);
-void __cdecl fcn_004225e0(int, int);
-int __cdecl sb_PrepareVoice(int, char*);
+int d3snd_GetObjectVoiceStatus(char*);
+void fcn_004225e0(int, int);
+int sb_PrepareVoice(int, char*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold ambient slots, handles, sample names and direct callees. */
@@ -15,7 +15,7 @@ int __cdecl sb_PrepareVoice(int, char*);
 #define g_6b5d54 (*(int*)0x63117c)
 #define g_6b5da8 (*(int*)0x6311d0)
 #define str_6776b8 ((char*)0x5f38d8)
-void __cdecl d3snd_SetVoiceFlag0x10(int*, int);
+void d3snd_SetVoiceFlag0x10(int*, int);
 #define fcn_004225e0(voice, enabled) d3snd_SetVoiceFlag0x10((int*)(voice), enabled)
 #define strncpy strncpy
 #else
@@ -25,7 +25,7 @@ void __cdecl d3snd_SetVoiceFlag0x10(int*, int);
 
 /* ADDRESS: GOLDTL 0x00419640 */
 /* ADDRESS: GOLDDE 0x00417380 */
-unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
+unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 {
 	unsigned int r;
 	int which;

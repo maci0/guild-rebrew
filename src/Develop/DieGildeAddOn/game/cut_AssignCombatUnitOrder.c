@@ -1,24 +1,24 @@
 extern char* d3_ActiveScene;
 extern float g_664330;
 
-char* __cdecl gm_GetEquippedCombatGear(char*);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-unsigned char* __cdecl cut_FindCombatTarget(char*);
-int __cdecl gm_FindBestCombatCell(char*, int, int, int, unsigned int*, unsigned int*);
-int __cdecl cut_AssignTargetOrder(char*, char*, char*, int, int);
-char* __cdecl d3_FindNearestEnemyWare(char*);
-int __cdecl he_QueueTradeWareCommand(char*, char*, char*);
-char* __cdecl d3_FindNearestConquerNode(char*);
-int __cdecl cut_AssignConquerTarget(char*, char*, char*);
-void __cdecl cut_SendExitSlotCommand(char*, char*);
-int __cdecl cut_AssignGuardOrder(char*, char*);
-char* __cdecl d3_FindNearestEscapeNode(char*);
-int __cdecl gm_IssueEscapeOrder(char*, char*, char*);
+char* gm_GetEquippedCombatGear(char*);
+unsigned short* gm_FindEntityActiveItem(char*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+unsigned char* cut_FindCombatTarget(char*);
+int gm_FindBestCombatCell(char*, int, int, int, unsigned int*, unsigned int*);
+int cut_AssignTargetOrder(char*, char*, char*, int, int);
+char* d3_FindNearestEnemyWare(char*);
+int he_QueueTradeWareCommand(char*, char*, char*);
+char* d3_FindNearestConquerNode(char*);
+int cut_AssignConquerTarget(char*, char*, char*);
+void cut_SendExitSlotCommand(char*, char*);
+int cut_AssignGuardOrder(char*, char*);
+char* d3_FindNearestEscapeNode(char*);
+int gm_IssueEscapeOrder(char*, char*, char*);
 
 /* ADDRESS: GOLDTL 0x004d4250 */
 /* ADDRESS: GOLDDE 0x004c1470 */
-void __cdecl cut_AssignCombatUnitOrder(char* rec, char* e)
+void cut_AssignCombatUnitOrder(char* rec, char* e)
 {
 	char* obj;
 	char* map;

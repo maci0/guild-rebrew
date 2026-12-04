@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <string.h>
-int __cdecl main_GetLanguage(void);
+int main_GetLanguage(void);
 
 /* ADDRESS: GOLDDE 0x0051fd50 */
-void __cdecl main_FormatGameVersion(char* out)
+void main_FormatGameVersion(char* out)
 {
 	char sep[2] = " ";
 	char months[12][4] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };

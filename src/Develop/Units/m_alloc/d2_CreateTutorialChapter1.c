@@ -45,15 +45,15 @@ extern char g_6a8760[];
 
 extern char g_6a8448[];
 extern int g_7749fc;
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
-int* __cdecl m_alloc(int size, char* tag);
-void __cdecl d2_FreeTutorialNodes(int*);
-void __cdecl d2_IsTutorialStepAllowed(void);
-void __cdecl d2_UpdateTutCh1FocusStep(void);
+int sb_LoadLocalizedSampleBank(char*, int);
+int* m_alloc(int size, char* tag);
+void d2_FreeTutorialNodes(int*);
+void d2_IsTutorialStepAllowed(void);
+void d2_UpdateTutCh1FocusStep(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x00566b90 */
-int* __cdecl d2_CreateTutorialChapter1(void)
+int* d2_CreateTutorialChapter1(void)
 {
 	int* first;
 	int* p;

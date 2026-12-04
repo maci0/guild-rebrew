@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindStreamIndex(int);
+int msx_FindStreamIndex(int);
 typedef int (__stdcall* f)(int);
 
 extern int msx_Initialized;
-int __cdecl msx_GetStreamVolume(int a1, int* out)
+int msx_GetStreamVolume(int a1, int* out)
 {
 	int r = 0;
 

@@ -86,7 +86,7 @@ extern char s_68a124[];
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDE 0x004af1e0 */
-int __cdecl gm_UpdateAmbientAudio(void)
+int gm_UpdateAmbientAudio(void)
 {
 	char buf[16];
 	int tickOrOffset;

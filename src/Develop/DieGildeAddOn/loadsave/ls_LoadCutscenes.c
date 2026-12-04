@@ -4,8 +4,8 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
-void __cdecl gm_AddTime(void*, int, int, int);
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+void gm_AddTime(void*, int, int, int);
 
 typedef struct CUTSCENE_LOAD_SLOT {
 	char pad0[0x14];
@@ -27,7 +27,7 @@ typedef struct CUTSCENE_LOAD_SLOT {
 /* ADDRESS: GOLD 0x00520030 */
 /* ADDRESS: GOLDTL 0x00524fc0 */
 /* ADDRESS: GOLDDE 0x0050e290 */
-int __cdecl ls_LoadCutscenes(void* fp)
+int ls_LoadCutscenes(void* fp)
 {
 	char buf[0x1000];
 	CUTSCENE_LOAD_SLOT* p;

@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_EvaluateCardHand(int, int*, int*, int*, int*);
-int __cdecl gm_GetHighestCard(int*, int);
+int gm_EvaluateCardHand(int, int*, int*, int*, int*);
+int gm_GetHighestCard(int*, int);
 
 /* ADDRESS: GOLDTL 0x004a82b0 */
 /* ADDRESS: GOLDDE 0x00496600 */
-short __cdecl gm_ResolveCardGameWinner(void)
+short gm_ResolveCardGameWinner(void)
 {
 	int a[3];
 	int b[3];

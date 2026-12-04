@@ -2,12 +2,12 @@ extern char ch_MorphAnimFmt[];
 
 
 
-int __cdecl sprintf(char*, char*, ...);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
+int sprintf(char*, char*, ...);
+void d3_RemoveObjectAnimation(char*, char*);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00403a90 */
-void __cdecl ch_ReleaseMorphAnimation(char* p)
+void ch_ReleaseMorphAnimation(char* p)
 {
 	char buf[0x60];
 	char* x;

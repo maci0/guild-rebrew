@@ -15,7 +15,7 @@ typedef struct {
 extern char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDDE 0x0040b200 */
-void __cdecl ch_ClearSceneActionFinishCallbacks(int key)
+void ch_ClearSceneActionFinishCallbacks(int key)
 {
 	int i;
 

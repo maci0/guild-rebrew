@@ -2,17 +2,17 @@
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 
-extern int __cdecl sprintf(char* buf, const char* fmt, ...);
+extern int sprintf(char* buf, const char* fmt, ...);
 
 extern int ch_UpdateTime;
 extern unsigned int ch_LastUpdateTime;
 
-float __cdecl d3_ComputeYawToTarget(char* obj, float* pos);
-void __cdecl d3_SetObjectEulerRotation(int a1, int a2, int a3, int a4);
+float d3_ComputeYawToTarget(char* obj, float* pos);
+void d3_SetObjectEulerRotation(int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x0040a200 */
 /* ADDRESS: GOLDDE 0x00409100 */
-void __cdecl ch_WalkOnPathRotation(char* obj)
+void ch_WalkOnPathRotation(char* obj)
 {
 	char buf[256];
 	float position[4];

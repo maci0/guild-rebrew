@@ -5,18 +5,18 @@ extern char gm_SlotTableKindView[];
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_GetOfficeGroup(int);
-int __cdecl amt_FindOfficeSlotsByKind(int, int, void*);
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_CalcPersonWealth(short);
-void __cdecl io_FormatTextBuffer(char*, int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int amt_GetOfficeGroup(int);
+int amt_FindOfficeSlotsByKind(int, int, void*);
+int gm_RandomMod(int);
+int gm_CalcPersonWealth(short);
+void io_FormatTextBuffer(char*, int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6830 */
 /* ADDRESS: GOLDDE 0x004a4ac0 */
-int __cdecl gm_HandleMsg02PayOfficeHolder(int* request)
+int gm_HandleMsg02PayOfficeHolder(int* request)
 {
 	unsigned char msg[0x90];
 	char buf[0x100];

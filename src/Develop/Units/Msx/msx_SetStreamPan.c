@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindStreamIndex(int);
+int msx_FindStreamIndex(int);
 typedef int (__stdcall* f)(int, int);
 
 extern int msx_Initialized;
-int __cdecl msx_SetStreamPan(int streamHandle, int pan)
+int msx_SetStreamPan(int streamHandle, int pan)
 {
 	int r = 0;
 

@@ -8,16 +8,16 @@ extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_CheckStatLevel(int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);
+int gm_CheckStatLevel(int, int);
+char* gm_QueryEntities(int, int, int, int, int);
+unsigned short gm_RandomMod(unsigned short);
+int ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);
 
 
 /* ADDRESS: GOLD 0x004abd00 */
 /* ADDRESS: GOLDTL 0x004abe20 */
 /* ADDRESS: GOLDDE 0x0049a160 */
-int __cdecl ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result)
+int ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* result)
 {
 	int lim;
 	unsigned short id;

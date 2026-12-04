@@ -1,9 +1,9 @@
-void __cdecl d3_UnlockSurfaceHandle(void* s);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl dd_ReleaseSurface(void* s);
+void d3_UnlockSurfaceHandle(void* s);
+void m_FreeTracked(void* p);
+void dd_ReleaseSurface(void* s);
 
 /* ADDRESS: GOLD 0x00478fb0 */
-int __cdecl d2_DestroySurface(char* surface)
+int d2_DestroySurface(char* surface)
 {
 	if (surface == 0) {
 		return 0;

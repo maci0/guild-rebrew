@@ -6,16 +6,16 @@ extern char g_772910[];
 
 #include "Develop/Units/Msx/client_sound.h"
 
-int __cdecl gm_GetSeason(char*);
-int __cdecl msx_FindActiveGroup(void);
-int __cdecl msx_FindGroupByKey(int);
+int gm_GetSeason(char*);
+int msx_FindActiveGroup(void);
+int msx_FindGroupByKey(int);
 extern char g_772d58[];
-void* __cdecl msx_StartTrack(char*, int);
-unsigned short __cdecl gm_RandomMod(int);
+void* msx_StartTrack(char*, int);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004c2430 */
 /* ADDRESS: GOLDDE 0x004aff50 */
-void __cdecl msx_SelectOutdoorTrack(void)
+void msx_SelectOutdoorTrack(void)
 {
 	char* dst;
 	int season;

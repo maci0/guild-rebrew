@@ -13,20 +13,20 @@ extern char gm_EntityIdField[];
 extern char gm_SlotTableKindView[];
 extern char str_empty[];
 extern char gm_CityDisplayNames[];
-int __cdecl amt_GetRoleTemplate(int, int*);
-int __cdecl amt_FindOfficeSlotsByKind(int, int, EvRec*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl amt_SendOfficeCommand(unsigned char, unsigned char*, unsigned char*, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl he_FreeAction(void*);
+int amt_GetRoleTemplate(int, int*);
+int amt_FindOfficeSlotsByKind(int, int, EvRec*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(unsigned short);
+int amt_SendOfficeCommand(unsigned char, unsigned char*, unsigned char*, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
+void io_FormatTextBuffer(void*, int, ...);
+void gm_AddTime(void*, int, int, int);
+void he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x0055a0b0 */
 /* ADDRESS: GOLDDE 0x005403f0 */
-void __cdecl he_RunOfficeAudit(char* action)
+void he_RunOfficeAudit(char* action)
 {
 	int cnt;
 	int i;

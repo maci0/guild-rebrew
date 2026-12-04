@@ -1,9 +1,9 @@
-int __cdecl fcn_0042c2c0(int);
+int fcn_0042c2c0(int);
 typedef void (__stdcall *F)(int, int, int);
 
 extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042c180 */
-int __cdecl msx_GetStreamPosition(int a1, int a2)
+int msx_GetStreamPosition(int a1, int a2)
 {
 	int r;
 

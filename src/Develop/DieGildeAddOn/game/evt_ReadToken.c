@@ -17,19 +17,19 @@ struct tok_426680 {
 	} u;
 };
 
-int __cdecl _isctype(int, int);
-int __cdecl evt_MatchTokenPrefix(char*, char*);
-void* __cdecl evt_FindSymbol(char*, char*);
-int __cdecl evt_ClassifyScriptType(char*);
-void* __cdecl evt_FindDefinition(char*, char*);
-void* __cdecl evt_FindCommand(char*);
-void* __cdecl evt_FindChildScript(char*, char*);
+int _isctype(int, int);
+int evt_MatchTokenPrefix(char*, char*);
+void* evt_FindSymbol(char*, char*);
+int evt_ClassifyScriptType(char*);
+void* evt_FindDefinition(char*, char*);
+void* evt_FindCommand(char*);
+void* evt_FindChildScript(char*, char*);
 
 
 /* Lexes the next token of the script text at s. */
 /* ADDRESS: GOLDTL 0x00426680 */
 /* ADDRESS: GOLDDE 0x00421150 */
-void __cdecl evt_ReadToken(char* s, void* t_arg)
+void evt_ReadToken(char* s, void* t_arg)
 {
 	struct tok_426680* t = t_arg;
 	char buf[0x100];

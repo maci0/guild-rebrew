@@ -8,14 +8,14 @@ extern char g_1053000[][0x50], g_1335120[][0x50];
 
 #pragma intrinsic(memset, strlen, strcpy, strcat)
 
-char* __cdecl txt_SkipLeadingSpaces(char* s);
-void __cdecl txt_TrimTrailingSpaces(char* s);
-char* __cdecl fcn_0064e790(const char* s, int c);
+char* txt_SkipLeadingSpaces(char* s);
+void txt_TrimTrailingSpaces(char* s);
+char* fcn_0064e790(const char* s, int c);
 
 /* ADDRESS: GOLD 0x0042c4b0 */
 /* ADDRESS: GOLDTL 0x0042b810 */
 /* ADDRESS: GOLDDE 0x004257a0 */
-int __cdecl txt_ParseTextVariants(char* text, int index)
+int txt_ParseTextVariants(char* text, int index)
 {
 	char v19[128];
 	char v16[128];

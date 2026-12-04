@@ -16,14 +16,14 @@ extern s_1015f4c d2_WindowMetricsView[];
 
 
 
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
+void d2_SetForm(int, int);
+void d2_PositionControl(int, int, int);
+void d2_SetFormVisibility(int, int);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-void __cdecl d2_MoveElement(short, short, int);
+void d2_MoveElement(short, short, int);
 #define g_77e8a0 (*(int*)0x6faa60)
 #define g_77e8c0 ((D2_ACTION_POPUP_SLOT*)0x6faa80)
 #define g_6a4768 (*(int*)0x625718)
@@ -38,7 +38,7 @@ void __cdecl d2_MoveElement(short, short, int);
 
 /* ADDRESS: GOLD 0x0053dc50 */
 /* ADDRESS: GOLDDE 0x0052c020 */
-void __cdecl d2_ToggleActionPopupBar(int a)
+void d2_ToggleActionPopupBar(int a)
 {
 	int i;
 

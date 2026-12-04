@@ -13,12 +13,12 @@ extern struct GOLD_SCENE_CONTEXT_SLOT g_fd7c50[64];
 
 /* Twin of GOLDTL 0x510930; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_FreeQuadtreeNode(int);
-void __cdecl d3_ClearScene(void);
-void __cdecl d3sm_Destroy(int);
+void d3_SelectSceneContext(int, int);
+void d3_FreeQuadtreeNode(int);
+void d3_ClearScene(void);
+void d3sm_Destroy(int);
 
-void __cdecl fcn_0050d490(void)
+void fcn_0050d490(void)
 {
 	int i;
 

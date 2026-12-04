@@ -21,7 +21,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLD 0x004b3a90 */
 /* ADDRESS: GOLDTL 0x004b3c00 */
 /* ADDRESS: GOLDDE 0x004a1ef0 */
-MISSION_RECORD* __cdecl gm_ResetMissionEntry(int a)
+MISSION_RECORD* gm_ResetMissionEntry(int a)
 {
 	MISSION_RECORD* p;
 

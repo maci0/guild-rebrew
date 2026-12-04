@@ -10,12 +10,12 @@ typedef struct {
 	unsigned char d;
 } Bytes4;
 
-int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (__cdecl* cb)(void));
-void __cdecl d3_SetEffectPosition(int* s, float* pos);
-void __cdecl d3_InitLensFlareParticles(int* s, float a, float b, float c);
-void __cdecl d3_UpdateLensFlareParticles(void);
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (* cb)(void));
+void d3_SetEffectPosition(int* s, float* pos);
+void d3_InitLensFlareParticles(int* s, float a, float b, float c);
+void d3_UpdateLensFlareParticles(void);
 
-int* __cdecl d3_CreateLensFlareEmitter(int a1, int n)
+int* d3_CreateLensFlareEmitter(int a1, int n)
 {
 	Bytes4 f;
 	float v[4];

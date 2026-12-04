@@ -12,14 +12,14 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_QueuedQuads;
 
-void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
-int __cdecl d2_BuildQuadVertices(int x, int y, int w, int h, Vtx47ba20* v);
-void __cdecl d2_SetQuadVertexColor(Vtx47ba20* v, unsigned char r, unsigned char g,
+void d2_FlushQueuedQuads(int a, int b, int c);
+int d2_BuildQuadVertices(int x, int y, int w, int h, Vtx47ba20* v);
+void d2_SetQuadVertexColor(Vtx47ba20* v, unsigned char r, unsigned char g,
                           unsigned char b);
 
 /* ADDRESS: GOLDTL 0x0047ba20 */
 /* ADDRESS: GOLDDE 0x0046aa10 */
-int __cdecl d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
+int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 {
 	char* rec;
 	Vtx47ba20* v;

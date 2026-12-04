@@ -4,10 +4,10 @@
 extern unsigned int cut_RandomSeed;
 extern char g_68d6d0[];
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004d34d0 */
-unsigned int __cdecl cut_RandMod(unsigned int n)
+unsigned int cut_RandMod(unsigned int n)
 {
 	char buf[0x40];
 

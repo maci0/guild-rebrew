@@ -1,6 +1,6 @@
 /* Inferred from the four fixed-point floor blend channels. */
 /* ADDRESS: GOLD 0x0043f080 */
-void __cdecl d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
+void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 {
     unsigned int row, column;
     int step, y, top, bottom, top_step, bottom_step, right_top, right_bottom;

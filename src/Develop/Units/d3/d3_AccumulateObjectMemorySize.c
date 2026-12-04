@@ -1,8 +1,8 @@
 
 
-char __cdecl d3_CalculateObjectMemorySize(int, int, int*);
+char d3_CalculateObjectMemorySize(int, int, int*);
 
-char __cdecl d3_AccumulateObjectMemorySize(int object, int* state)
+char d3_AccumulateObjectMemorySize(int object, int* state)
 {
 	int v;
 

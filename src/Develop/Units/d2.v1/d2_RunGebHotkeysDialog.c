@@ -11,35 +11,35 @@ typedef struct DialogItem {
 } DialogItem;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-void __cdecl d2_PruneBookmarkSlots(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetFormWindow(int, int);
-int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
-void __cdecl d2_ClearRadioGroup(int);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void* __cdecl gm_SearchTable67(int);
-void* __cdecl gm_FindRecordById(int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
+void d2_PruneBookmarkSlots(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetFormWindow(int, int);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+void d2_CreateButtonRow(int, int, int*, int, int, int);
+void d2_ResetSelectionAndInput(void);
+void d2_ClearRadioGroup(int);
+int d2_ClearWindowChildren(int, int);
+int d2_CreateRadioGroup(int, ...);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_AddToRadioGroup(int, int);
+void* gm_SearchTable67(int);
+void* gm_FindRecordById(int);
+int io_FormatTextBuffer(char*, int, ...);
 #if !defined(REBREW_GOLD)
-int __cdecl d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 #endif
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_ClearBookmarkSlot(char*);
-void __cdecl d2_SaveBookmarkSlot(int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_FocusBookmarkSlot(void);
-int __cdecl main_RunFrameLoop(int, int); void __cdecl d2_DestroyForm(int);
+void d2_SelectRadioGroup(int, int);
+void d2_ClearBookmarkSlot(char*);
+void d2_SaveBookmarkSlot(int);
+void d2_UpdateRadioGroup(int);
+void d2_SetElementEnabled(int, int);
+void d2_FocusBookmarkSlot(void);
+int main_RunFrameLoop(int, int); void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x577b50: addresses read from its body (D18) */
@@ -76,7 +76,7 @@ extern char d2_RadioGroups[];
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDE 0x00577b50 */
-void __cdecl d2_RunGebHotkeysDialog(void)
+void d2_RunGebHotkeysDialog(void)
 {
 	int clicks[2];
 	int v3;

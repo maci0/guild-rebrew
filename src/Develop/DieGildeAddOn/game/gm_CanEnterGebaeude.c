@@ -21,12 +21,12 @@ extern unsigned short gm_GameTimeHour;
 extern int d2_InsideBuildingActive;
 
 
-int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_ShowGreenMessageBox(char*, char*, int);
+int gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_ShowGreenMessageBox(char*, char*, int);
 
 /* ADDRESS: GOLDDE 0x0058c1a0 */
-int __cdecl gm_CanEnterGebaeude(unsigned char* p)
+int gm_CanEnterGebaeude(unsigned char* p)
 {
 	int a;
 	int b;

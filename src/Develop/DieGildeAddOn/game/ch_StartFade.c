@@ -18,10 +18,10 @@ typedef struct {
 
 extern int g_1551f40[0x30];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl ch_SetVisible(char* e, int on);
-void __cdecl d3_ChangeObjectTransparency(char* o, int v, V402950 c);
+void ch_SetVisible(char* e, int on);
+void d3_ChangeObjectTransparency(char* o, int v, V402950 c);
 
-void __cdecl ch_StartFade(char* e, char b)
+void ch_StartFade(char* e, char b)
 {
 	int i;
 	V402950 v;

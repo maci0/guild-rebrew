@@ -2,10 +2,10 @@ extern int sv_ClickedObjekt;
 extern int g_14ab9d0;
 extern char g_6ab158[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunKerkerplanDialog(int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_RunKerkerplanDialog(int);
 extern int main_LoopFlags;
 extern volatile int tb_TimerPaused;
 extern char gm_InWorldHud;
@@ -13,12 +13,12 @@ extern char io_LastKeyScancode;
 extern char g_6a2e68[];
 extern char str_empty[];
 
-void __cdecl d2_ShowStatusBanner(char*);
-int __cdecl main_RunFrameLoop(void*, int);
+void d2_ShowStatusBanner(char*);
+int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x005acf90 */
 /* ADDRESS: GOLDDE 0x00591aa0 */
-void __cdecl d2_RunKerkerplanHotspot(int a)
+void d2_RunKerkerplanHotspot(int a)
 {
 	int x;
 
@@ -34,7 +34,7 @@ void __cdecl d2_RunKerkerplanHotspot(int a)
 /* ADDRESS: GOLD 0x005d7fe0 */
 /* ADDRESS: GOLDTL 0x005e4c50 */
 /* ADDRESS: GOLDDE 0x005c5f10 */
-void __cdecl d2_PauseGameLoop(void)
+void d2_PauseGameLoop(void)
 {
 	int flags;
 

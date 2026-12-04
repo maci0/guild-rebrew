@@ -5,21 +5,21 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_RemoveSpecialTableItems(void*);
+unsigned short gm_RandomMod(int);
+void gm_RemoveSpecialTableItems(void*);
 
-void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(void*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+void cm_AppendPacketFieldValue(int, int, int, char*);
+void cm_RequestChangeAttribute(void);
+WEAPON_SPEC* gm_GetEquippedCombatGear(void*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004cdb80 */
 /* ADDRESS: GOLDTL 0x004ce740 */
 /* ADDRESS: GOLDDE 0x004bbee0 */
-char __cdecl gm_CheckCombatGearWear(ENTITY_SLOT* entity)
+char gm_CheckCombatGearWear(ENTITY_SLOT* entity)
 {
 	char buf[0x800];
 	char c;

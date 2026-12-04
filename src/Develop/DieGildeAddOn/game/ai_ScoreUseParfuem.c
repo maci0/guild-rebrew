@@ -3,14 +3,14 @@ typedef struct Stat {
 } Stat;
 // SIZE 0x24
 
-void __cdecl gm_GetLawEntry(int a, Stat* st);
-int __cdecl ai_ComputeActionScore(float* o1, float* o2, int a3, char* e, Stat* st);
-int __cdecl ai_ComputeBaseActionScore(float* o1, float* o2, int a3, char* e, int a5, int a6, char* p);
+void gm_GetLawEntry(int a, Stat* st);
+int ai_ComputeActionScore(float* o1, float* o2, int a3, char* e, Stat* st);
+int ai_ComputeBaseActionScore(float* o1, float* o2, int a3, char* e, int a5, int a6, char* p);
 
 /* ADDRESS: GOLD 0x0049c0c0 */
 /* ADDRESS: GOLDTL 0x0049bb00 */
 /* ADDRESS: GOLDDE 0x0048a540 */
-int __cdecl ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p)
+int ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p)
 {
 	Stat st;
 

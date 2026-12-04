@@ -3,11 +3,11 @@ extern char* d3_SceneRootSentinelTail;
 extern char d3_SceneRootSentinel[];
 extern int d3_ActiveScene;
 
-void __cdecl d3_SetActiveCamera(char*);
-void __cdecl d3_SetObjectRotation(char*, char*);
+void d3_SetActiveCamera(char*);
+void d3_SetObjectRotation(char*, char*);
 
 /* ADDRESS: GOLD 0x0043ca20 */
-void __cdecl d3_RegisterSceneObject(char* o)
+void d3_RegisterSceneObject(char* o)
 {
 	if (*(int*) (o + 0x218) == 3 && d3_ActiveCamera == 0) {
 		d3_SetActiveCamera(o);

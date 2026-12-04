@@ -1,4 +1,4 @@
-unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
+unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 
 extern char gm_CannonLastUpdateTime[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4db650: addresses read from its body (D18) */
@@ -32,7 +32,7 @@ extern char gm_CannonLastUpdateTime[];
 /* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
 /* ADDRESS: GOLDDE 0x004db650 */
-int __cdecl ls_SaveRenderSlots(int f)
+int ls_SaveRenderSlots(int f)
 {
 	char* stream;
 	int p;

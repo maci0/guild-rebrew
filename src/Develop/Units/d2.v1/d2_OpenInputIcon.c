@@ -45,18 +45,18 @@ extern char s_67d474[];
 extern char s_67d46c[];
 
 #include "Develop/Units/Error/error_message.h"
-int __cdecl d2_FindResourceByName(char* name);
-int __cdecl d2_AllocateElement(void);
-int __cdecl d2_MeasureTextWidth(char* s, int font);
+int d2_FindResourceByName(char* name);
+int d2_AllocateElement(void);
+int d2_MeasureTextWidth(char* s, int font);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AllocGuiElement(void);
-int __cdecl d2_CalcTextWidth(char* s, int font);
+int d2_AllocGuiElement(void);
+int d2_CalcTextWidth(char* s, int font);
 #endif
 
 /* ADDRESS: GOLDTL 0x00467240 */
 /* ADDRESS: GOLDDE 0x0045ac80 */
 /* ADDRESS: GOLD 0x0046a100 */
-int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
+int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 {
 #if defined(REBREW_GOLD)
 	int i;

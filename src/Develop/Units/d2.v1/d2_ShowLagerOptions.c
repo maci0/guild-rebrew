@@ -9,39 +9,39 @@ extern char str_Handel_Handel_Lageroptionen[28];
 
 extern int d2_CurrentWindowId;
 
-int __cdecl d2_SetControlText();
-int __cdecl d2_LoadForm();
-int __cdecl d2_CenterDialogWindows();
-int __cdecl d2_DestroyForm();
-int __cdecl d2_SetSlotVisibility();
-int __cdecl d2_SetElementEnabled();
-int __cdecl d2_SetForm();
-int __cdecl d2_SetOverlayAnimation();
-int __cdecl cm_GetCommandStatus();
-int __cdecl cm_RequestMoveCredits();
-int __cdecl cm_SendCopyEntityData();
-int __cdecl gm_QueryEntities();
-int __cdecl gm_GetEntityTableEntry();
-int __cdecl gm_SumQueryEntryValues();
-int __cdecl io_AppendText(char*, ...);
-int __cdecl io_FormatTextBuffer();
-int __cdecl d2_CheckOwnerBlocked();
-int __cdecl gm_CheckEntityStock();
-int __cdecl d2_ShowModalMessageBox();
-int __cdecl d3_EndCameraAndUiMode();
-int __cdecl d2_CreateButtonRow();
-int __cdecl d2_DrawPanelFrame();
-int __cdecl cm_StepCommandQueue();
-int __cdecl main_RunFrameLoop();
-int __cdecl he_fn_Handlung();
-int __cdecl he_StartHandlungSearch();
-int __cdecl d2_DispatchTutorialInput();
-int __cdecl d2_CanCloseWindowDuringTutorial();
-int __cdecl d2_ResetBuildingUiSlots();
-int __cdecl d2_SyncWareProduktionSlotGrid();
-int __cdecl d2_RefreshWorkshopInventoryGrids();
-int __cdecl d2_SyncProduktionSlotGrid();
-int __cdecl d2_RunRoomSlotDialog();
+int d2_SetControlText();
+int d2_LoadForm();
+int d2_CenterDialogWindows();
+int d2_DestroyForm();
+int d2_SetSlotVisibility();
+int d2_SetElementEnabled();
+int d2_SetForm();
+int d2_SetOverlayAnimation();
+int cm_GetCommandStatus();
+int cm_RequestMoveCredits();
+int cm_SendCopyEntityData();
+int gm_QueryEntities();
+int gm_GetEntityTableEntry();
+int gm_SumQueryEntryValues();
+int io_AppendText(char*, ...);
+int io_FormatTextBuffer();
+int d2_CheckOwnerBlocked();
+int gm_CheckEntityStock();
+int d2_ShowModalMessageBox();
+int d3_EndCameraAndUiMode();
+int d2_CreateButtonRow();
+int d2_DrawPanelFrame();
+int cm_StepCommandQueue();
+int main_RunFrameLoop();
+int he_fn_Handlung();
+int he_StartHandlungSearch();
+int d2_DispatchTutorialInput();
+int d2_CanCloseWindowDuringTutorial();
+int d2_ResetBuildingUiSlots();
+int d2_SyncWareProduktionSlotGrid();
+int d2_RefreshWorkshopInventoryGrids();
+int d2_SyncProduktionSlotGrid();
+int d2_RunRoomSlotDialog();
 
 #define v23 (*(int *)(frame + 0x1c))
 #define v28 (*(int *)(frame + 0x0))
@@ -100,7 +100,7 @@ int __cdecl d2_RunRoomSlotDialog();
 #endif
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDE 0x005a05a0 */
-void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
+void d2_ShowLagerOptions(unsigned char *a0,int a1)
 {
 	unsigned int *  v1;
 	int v3;

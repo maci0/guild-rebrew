@@ -1,12 +1,12 @@
 #ifdef REBREW_GOLD
 #define d2_DestroyElement d2_DestroyGuiElement
 #endif
-void __cdecl d2_DestroyElement(int);
+void d2_DestroyElement(int);
 
 
 /* ADDRESS: GOLDTL 0x004bf150 */
 /* ADDRESS: GOLDDE 0x004accd0 */
-void __cdecl d2_DestroyElementTriple(int* p)
+void d2_DestroyElementTriple(int* p)
 {
 	if (p[0] != -1)
 		d2_DestroyElement(p[0]);

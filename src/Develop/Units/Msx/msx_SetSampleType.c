@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef void (__stdcall* f)(int, int, int);
 
 extern int msx_Initialized;
-int __cdecl msx_SetSampleType(int sampleHandle, int format, int flags)
+int msx_SetSampleType(int sampleHandle, int format, int flags)
 {
 	int r = 0;
 

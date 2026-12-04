@@ -9,16 +9,16 @@ extern char g_6aa78c[];
 extern char g_6aa77c[];
 extern char g_6aa764[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowFestInvitation(int, int);
-void __cdecl d2_RunTalenteDialog(int, int, int);
-void __cdecl d2_ShowAnschwaerzenDialog(int);
-void __cdecl d3_EndCameraAndUiMode(void);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowFestInvitation(int, int);
+void d2_RunTalenteDialog(int, int, int);
+void d2_ShowAnschwaerzenDialog(int);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x00584830 */
-void __cdecl d2_RunSocialActionsHud(int entity, int mode)
+void d2_RunSocialActionsHud(int entity, int mode)
 {
 	int x;
 	int y;

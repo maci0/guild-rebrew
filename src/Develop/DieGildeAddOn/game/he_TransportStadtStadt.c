@@ -18,30 +18,30 @@ extern int main_FrameHandlerStack[];
 #include <stdio.h>
 extern int g_774650;
 
-extern unsigned short *__cdecl gm_StartFilteredEntitySearch(int, ...);
-extern void *__cdecl gm_FindRecordById(int);
-extern int __cdecl gm_IsWarehouse(unsigned char *);
-extern char *__cdecl he_PickRandomTransporterDummy(char *);
-extern void __cdecl he_ApplyTransportSpeedModifiers(char *, char *);
-extern void *__cdecl gm_QueryEntities(int, int, ...);
-extern char *__cdecl d3sm_GetObjectSuperMap(char *);
-extern char __cdecl d3sm_3D2SuperMap(char *, float *, int *, int *, float *);
-extern void __cdecl d3_SelectSceneContext(int, int);
-extern void __cdecl d3_TransformPoint(char *, char *, float *);
-extern void __cdecl cm_SendCreateAction0x38(int, int);
-extern void __cdecl cm_RequestWalkOnPath(int, int, int, int);
-extern int __cdecl cm_RequestMoveObjekt(int, int, int);
-extern void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-extern int __cdecl cm_SendSetHE(int, char *);
-extern int __cdecl CompareVector3WithinTolerance(float *, float *, float);
-extern char *__cdecl gm_FindBuildingPrimarySlot(unsigned char *);
-extern void __cdecl io_FormatTextBuffer(char *, int, ...);
-extern void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
+extern unsigned short *gm_StartFilteredEntitySearch(int, ...);
+extern void *gm_FindRecordById(int);
+extern int gm_IsWarehouse(unsigned char *);
+extern char *he_PickRandomTransporterDummy(char *);
+extern void he_ApplyTransportSpeedModifiers(char *, char *);
+extern void *gm_QueryEntities(int, int, ...);
+extern char *d3sm_GetObjectSuperMap(char *);
+extern char d3sm_3D2SuperMap(char *, float *, int *, int *, float *);
+extern void d3_SelectSceneContext(int, int);
+extern void d3_TransformPoint(char *, char *, float *);
+extern void cm_SendCreateAction0x38(int, int);
+extern void cm_RequestWalkOnPath(int, int, int, int);
+extern int cm_RequestMoveObjekt(int, int, int);
+extern void cm_RequestChangeBits(int, int, int, int, int);
+extern int cm_SendSetHE(int, char *);
+extern int CompareVector3WithinTolerance(float *, float *, float);
+extern char *gm_FindBuildingPrimarySlot(unsigned char *);
+extern void io_FormatTextBuffer(char *, int, ...);
+extern void he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
 					   int, int);
 
 /* ADDRESS: GOLDTL 0x0055df80 */
 /* ADDRESS: GOLDDE 0x00544190 */
-void __cdecl he_TransportStadtStadt(char *transportEvent)
+void he_TransportStadtStadt(char *transportEvent)
 {
 	BUILDING_RECORD* v3;
 	char *v4;

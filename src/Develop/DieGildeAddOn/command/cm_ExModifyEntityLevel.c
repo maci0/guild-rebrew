@@ -4,10 +4,10 @@
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int h);
+unsigned char* gm_LookupEntityRecordById(int h);
 
 /* ADDRESS: GOLDDE 0x004baf80 */
-int __cdecl cm_ExModifyEntityLevel(char* o, char* out)
+int cm_ExModifyEntityLevel(char* o, char* out)
 {
 	unsigned char* p;
 	int i;

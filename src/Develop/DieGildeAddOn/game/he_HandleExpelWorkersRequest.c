@@ -4,10 +4,10 @@
 extern char str_fmt_s[];
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e6310 */
-int __cdecl he_HandleExpelWorkersRequest(unsigned char* entity, int* context)
+int he_HandleExpelWorkersRequest(unsigned char* entity, int* context)
 {
 	int result;
 

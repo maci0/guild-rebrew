@@ -6,11 +6,11 @@ extern int g_678de8;
 extern int g_678dec;
 extern volatile int gm_GameTicks;
 
-extern int __cdecl msx_GetSampleStatus(int a0);
-extern void __cdecl msx_SetSampleVolume(int a0, int a1);
-extern void __cdecl msx_EndSample(int a0);
-extern void __cdecl sb_StopVoice(void *a0, int a1);
-extern void __cdecl sb_StartVoice(void *a0, int a1, int a2);
+extern int msx_GetSampleStatus(int a0);
+extern void msx_SetSampleVolume(int a0, int a1);
+extern void msx_EndSample(int a0);
+extern void sb_StopVoice(void *a0, int a1);
+extern void sb_StartVoice(void *a0, int a1, int a2);
 
 typedef struct
 {
@@ -25,12 +25,12 @@ typedef struct
     int pad20;
     int speed24;
     int pad28;
-    void (__cdecl *callback)(void *self);
+    void (*callback)(void *self);
 } PART;
 
 /* ADDRESS: GOLDTL 0x00422150 */
 /* ADDRESS: GOLDDE 0x0041f010 */
-void __cdecl sb_UpdateVoices(void)
+void sb_UpdateVoices(void)
 {
     int now;
     PART *p;

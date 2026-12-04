@@ -8,11 +8,11 @@ extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 
-void __cdecl d3_VisitSceneObjects(char*, int, int, int(__cdecl*)(char*, char**), char**);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+void d3_VisitSceneObjects(char*, int, int, int(*)(char*, char**), char**);
+void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004c07e0 */
-char* __cdecl d3_FindNearestEscapeNode(ENTITY_SLOT* e)
+char* d3_FindNearestEscapeNode(ENTITY_SLOT* e)
 {
 	float best;
 	float pos[4];

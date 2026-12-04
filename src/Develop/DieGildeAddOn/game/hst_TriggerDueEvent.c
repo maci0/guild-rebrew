@@ -14,13 +14,13 @@ extern int g_67fcb0;
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
-int __cdecl hst_ParseDate(int pos, int k, Val* v, char* buf);
-void __cdecl cm_SendCopyEntityData(char* msg);
+int hst_ParseDate(int pos, int k, Val* v, char* buf);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004b1a20 */
 /* ADDRESS: GOLDTL 0x004b1b60 */
 /* ADDRESS: GOLDDE 0x0049fe80 */
-int __cdecl hst_TriggerDueEvent(void)
+int hst_TriggerDueEvent(void)
 {
 	char msg[0xf8];
 	char key[0x10];

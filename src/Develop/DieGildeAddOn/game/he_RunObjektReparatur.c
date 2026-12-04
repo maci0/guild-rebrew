@@ -1,26 +1,26 @@
 #include "Develop/client_types.h"
 
-int __cdecl gm_ResolveEntityById();
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-void __cdecl gm_ChangeObjektZustand(int, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-void* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl he_FreeAction(char*);
+int gm_ResolveEntityById();
+int gm_GetElapsedMinutes(void*, void*);
+void gm_ChangeObjektZustand(int, int);
+void gm_AddTime(void*, int, int, int);
+void* gm_QueryEntities(int, int, int, int, int);
+int gm_SearchTable67(int);
+int gm_FindBuildingPrimarySlot(unsigned char*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
+void he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 
 /* One stage of the message-box tick; state lives at +0x70 of the caller's record. */
 /* ADDRESS: GOLDTL 0x0055f300 */
 /* ADDRESS: GOLDDE 0x00545510 */
-void __cdecl he_RunObjektReparatur(char* e)
+void he_RunObjektReparatur(char* e)
 {
 	void* item;
 	char ch;

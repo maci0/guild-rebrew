@@ -2,7 +2,7 @@
 
 
 
-void __cdecl d3_SetNodeScaleXYZ(int a1, int a2, int a3, int a4)
+void d3_SetNodeScaleXYZ(int a1, int a2, int a3, int a4)
 {
 	int buf[4];
 

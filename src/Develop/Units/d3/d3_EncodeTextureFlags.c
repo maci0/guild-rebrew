@@ -1,7 +1,7 @@
 extern char * d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00460a90 */
-void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned char *q)
+void d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned char *q)
 {
 	unsigned char a;
 	unsigned char c;
@@ -40,7 +40,7 @@ typedef struct TexGold {
 	char pad72[0xe];
 } TexGold;
 
-char* __cdecl d3_FindTextureFrame(int index, char frame)
+char* d3_FindTextureFrame(int index, char frame)
 {
 	TexGold* p;
 	int id;

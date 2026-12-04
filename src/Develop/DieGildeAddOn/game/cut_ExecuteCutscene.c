@@ -7,42 +7,42 @@
 extern double dbl_6640e8;
 extern double dbl_6629c8;
 
-int __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl d3_ResetActionTimers(void);
-void __cdecl main_RunFrameLoop(int a, int b);
-int __cdecl d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g);
-void __cdecl cut_PauseWorldAndCharacters(void);
-void __cdecl tb_OpenFunction(char* a, int b);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl d2_ResetUiInputAndBounds(void);
-void __cdecl d2_ClearBackdropResource(void);
-void __cdecl cut_ResetCharacterSlots(void);
-void __cdecl d3_SetViewport(float a, float b, float c, float d, int e, int f,
+int gm_LookupEntityRecordById(int id);
+void d3_ResetActionTimers(void);
+void main_RunFrameLoop(int a, int b);
+int d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g);
+void cut_PauseWorldAndCharacters(void);
+void tb_OpenFunction(char* a, int b);
+void d2_SetOverlayAnimation(int a, int b);
+void sv_ClearObjectSelection(void);
+void ResetDisplayCounters(void);
+void d2_ResetUiInputAndBounds(void);
+void d2_ClearBackdropResource(void);
+void cut_ResetCharacterSlots(void);
+void d3_SetViewport(float a, float b, float c, float d, int e, int f,
     int g, int h, int i);
-void __cdecl d2_UpdateHudVisibility(int a);
-int __cdecl d2_LoadForm(int a, int b, char* c);
-void __cdecl d2_CenterForm(int a, int b);
-void __cdecl d2_SetFormVisibility(int a, int b);
-void __cdecl cut_SetRandSeed(int a);
-void __cdecl d2_DestroyForm(int a);
-void __cdecl cut_DestroyAllActiveCharacters(void);
-void __cdecl gm_ResumeGame(void);
-void __cdecl tb_CloseFunction(char* a);
-void __cdecl d2_RestoreHudPanels(void);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_ResetSkyDomeNormals(int a, int b);
-void __cdecl d3_UpdateSceneDetailLevel(int a, int b);
-void __cdecl d3_PrecacheAllSceneTextures(int a);
-void __cdecl d2_ReleaseOverlaySprite(int a);
-void __cdecl cm_BeginPacketFieldDelta(int a, int b);
-void __cdecl cm_AppendCommandSyncField(int a, int b, char* c, int* d);
-void __cdecl cm_SendSetAttribute(void);
+void d2_UpdateHudVisibility(int a);
+int d2_LoadForm(int a, int b, char* c);
+void d2_CenterForm(int a, int b);
+void d2_SetFormVisibility(int a, int b);
+void cut_SetRandSeed(int a);
+void d2_DestroyForm(int a);
+void cut_DestroyAllActiveCharacters(void);
+void gm_ResumeGame(void);
+void tb_CloseFunction(char* a);
+void d2_RestoreHudPanels(void);
+void d3_SelectSceneContext(int a, int b);
+void d3_ResetSkyDomeNormals(int a, int b);
+void d3_UpdateSceneDetailLevel(int a, int b);
+void d3_PrecacheAllSceneTextures(int a);
+void d2_ReleaseOverlaySprite(int a);
+void cm_BeginPacketFieldDelta(int a, int b);
+void cm_AppendCommandSyncField(int a, int b, char* c, int* d);
+void cm_SendSetAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004e5a00 */
 /* ADDRESS: GOLDDE 0x004d2250 */
-void __cdecl cut_ExecuteCutscene(int* event)
+void cut_ExecuteCutscene(int* event)
 {
 #if defined(REBREW_GOLDDE)
 #define CUT_SCENE_VA_4E4A60 0x4d1400
@@ -376,7 +376,7 @@ display:
     cut_SetRandSeed(*(int*) (e + 0x78));
     sprintf(text, (char*) CUT_SCENE_VA_68D58C, e[8]);
     *(int*) CUT_SCENE_VA_772F40 = (int) e;
-    (*(void (__cdecl**) (int*)) (he_EventCallbacks + e[8] * 20)) (event);
+    (*(void (**) (int*)) (he_EventCallbacks + e[8] * 20)) (event);
     d2_DestroyForm(*(int*) (e + 0x2c));
     *(int*) CUT_SCENE_VA_68BFC0 = saved_68bfc0;
     if (*(int*) CUT_SCENE_VA_772F3C != 0)

@@ -11,29 +11,29 @@ extern char s_679060[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl cm_RequestModifyHealth(int, int);
-int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl gm_CureRandomAffliction(unsigned char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(unsigned char*, int);
-int __cdecl gm_CheckEntityStock(unsigned char*, int, char);
-void __cdecl io_FormatTextBuffer(char*, ...);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void cm_RequestModifyHealth(int, int);
+int cm_RequestChangeBits(int, int, int, int, int);
+unsigned short gm_RandomMod(int);
+void cm_RequestMoveCredits(int, int, char, int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+int gm_CureRandomAffliction(unsigned char*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(unsigned char*, int);
+int gm_CheckEntityStock(unsigned char*, int, char);
+void io_FormatTextBuffer(char*, ...);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005b6800 */
-int __cdecl d2_ShowMedicusDialog(unsigned char* e)
+int d2_ShowMedicusDialog(unsigned char* e)
 {
 	int money;
 	int result;

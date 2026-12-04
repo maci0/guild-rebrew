@@ -13,12 +13,12 @@ typedef struct {
 
 extern int g_77250c;
 
-void __cdecl fcn_0047cec0(void*, void*, void*, short, short, short);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d2_DestroyGuiElement(int);
+void fcn_0047cec0(void*, void*, void*, short, short, short);
+void m_FreeTracked(void*);
+void d2_DestroyGuiElement(int);
 
 /* ADDRESS: GOLD 0x00476100 */
-void __cdecl d2_StepFadeOverlay(FadeOverlay* s)
+void d2_StepFadeOverlay(FadeOverlay* s)
 {
 	int row;
 

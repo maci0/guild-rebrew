@@ -5,16 +5,16 @@ extern int* d2_TutorialState;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl sb_CheckVoicePlaying(int);
-void __cdecl sb_StopVoice(int, int);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
+void d2_ShowStatusBanner(char*);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_SetFormVisibility(int, int);
+int sb_CheckVoicePlaying(int);
+void sb_StopVoice(int, int);
+int d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005660c0 */
-void __cdecl d2_ShowTutorialInlineForm(void)
+void d2_ShowTutorialInlineForm(void)
 {
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x14) != 0) {
 		d2_ShowStatusBanner(str_empty);

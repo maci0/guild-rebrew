@@ -8,11 +8,11 @@ extern float* d3snd_ProbeSinTable;
 extern char* d3sndw_SlotWaterIds;
 extern char* d3sndw_SlotStates;
 extern char g_67779c[];
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDDE 0x004171c0 */
-int __cdecl d3sndw_Init(unsigned short n)
+int d3sndw_Init(unsigned short n)
 {
 	int cnt;
 	int len;

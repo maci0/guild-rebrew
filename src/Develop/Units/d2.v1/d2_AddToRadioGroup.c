@@ -14,12 +14,12 @@ extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern char* d2_Controls;
 
-void __cdecl d2_SelectRadioGroup(int g, int sel);
-void __cdecl d2_SelectRadioGroup(int g, int sel);
+void d2_SelectRadioGroup(int g, int sel);
+void d2_SelectRadioGroup(int g, int sel);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046c550 */
-void __cdecl d2_AddToRadioGroup(int g, int id)
+void d2_AddToRadioGroup(int g, int id)
 {
 	g_00fa5aa4[g].ids[g_00fa5aa4[g].count] = id;
 	g_00f8f080[id].dirty = 1;
@@ -32,7 +32,7 @@ void __cdecl d2_AddToRadioGroup(int g, int id)
 #else
 /* ADDRESS: GOLDTL 0x00469470 */
 /* ADDRESS: GOLDDE 0x0045cdf0 */
-void __cdecl d2_AddToRadioGroup(int g, int id)
+void d2_AddToRadioGroup(int g, int id)
 {
 	g_102cbc4[g].ids[g_102cbc4[g].count] = id;
 	((D2_CONTROL_TL*) d2_Controls)[id].value_058 = 1;

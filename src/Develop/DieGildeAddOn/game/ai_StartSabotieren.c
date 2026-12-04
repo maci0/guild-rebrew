@@ -26,26 +26,26 @@ extern unsigned char gm_ActiveTownIndex;
 extern char* ai_FeudTargetEntity;
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_GetSeasonTreasury(char* e, unsigned char flag);
-int __cdecl ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
-int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void __cdecl gm_GetLawEntry(int size, Stat* st);
-unsigned short __cdecl gm_RandomMod(int a);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-void __cdecl gm_ResolveEntityById(int* out, int a, int b, int id);
-int __cdecl he_HasNoActiveAction0x88(char* obj, char* e);
-int __cdecl gm_CalculateGebaeudeValue(int* p, int n);
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-int __cdecl gm_CheckPrivilege(int a, char* e, void* buf);
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int i);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl he_HasNoActiveEvent04b(char* obj, char* e);
-int __cdecl he_HasNoActiveAction0x2e(char* obj, char* e);
-int __cdecl he_HasNoActiveAction0x62(int* p);
+int gm_GetSeasonTreasury(char* e, unsigned char flag);
+int ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
+int gm_QueryEntities(int a, int b, int c, int d, int e);
+void gm_GetLawEntry(int size, Stat* st);
+unsigned short gm_RandomMod(int a);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+void gm_ResolveEntityById(int* out, int a, int b, int id);
+int he_HasNoActiveAction0x88(char* obj, char* e);
+int gm_CalculateGebaeudeValue(int* p, int n);
+int gm_CalcPersonWealth(unsigned short id);
+int gm_CheckPrivilege(int a, char* e, void* buf);
+float gm_CalcSkillDuelScore(char* a, char* b, int i);
+float gm_RandomFloat01(void);
+int he_HasNoActiveEvent04b(char* obj, char* e);
+int he_HasNoActiveAction0x2e(char* obj, char* e);
+int he_HasNoActiveAction0x62(int* p);
 
 /* ADDRESS: GOLDTL 0x00499090 */
 /* ADDRESS: GOLDDE 0x00487ad0 */
-int __cdecl ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* out2)
+int ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	int targetRec;
 	int v4;

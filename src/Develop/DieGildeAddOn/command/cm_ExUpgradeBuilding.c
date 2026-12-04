@@ -15,30 +15,30 @@ typedef struct {
  unsigned char level, max_level; char unknown249[4];
 } BUILDING_UPGRADE_PROTO;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl gm_SetBuildingWorkerLimits(unsigned char*);
-void __cdecl gm_InitBuildingStartingGoods(unsigned char*);
-void __cdecl gv_UpgradeField(unsigned char*);
-int __cdecl vfs_ResolvePath(char*, int, int, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_TransformPoint(char*, char*, int*);
-void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d3_SetObjectGroundPosition(int, void*);
-void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
-void __cdecl d3_DestroyObject(int);
-char __cdecl d3_CalcObjectBoundingSphere(char*, char*, float*, float*);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);
-int __cdecl gm_GetSeason(char*);
-void __cdecl d3_ApplySeasonTextureSet(int);
-char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
-void* __cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(int);
-void __cdecl gm_ObjectsAvailble(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void ReportClientMessage(const char*);
+void gm_SetBuildingWorkerLimits(unsigned char*);
+void gm_InitBuildingStartingGoods(unsigned char*);
+void gv_UpgradeField(unsigned char*);
+int vfs_ResolvePath(char*, int, int, char*);
+void d3_SelectSceneContext(int, int);
+int d3_TransformPoint(char*, char*, int*);
+void d3_TransformDirection(char*, float*, float*);
+float d3_SignedPlanarAngle(float*, float*);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
+void d3_SetObjectGroundPosition(int, void*);
+void d3_RemoveSubTreeFromCellTree(int, int);
+void d3_DestroyObject(int);
+char d3_CalcObjectBoundingSphere(char*, char*, float*, float*);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
+int gm_GetSeason(char*);
+void d3_ApplySeasonTextureSet(int);
+char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(int);
+void gm_ObjectsAvailble(int);
 
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
 #define UPG_FMT_VARIANT 0x600458
@@ -47,11 +47,11 @@ void __cdecl gm_ObjectsAvailble(int);
 #define UPG_SEASON_VISIT 0x511630
 #define UPG_SCENE_VISIT 0x449da0
 
-void __cdecl d3_InflateObject(char*);
-void __cdecl d3_UpdateObjectHierarchyLighting(char*);
+void d3_InflateObject(char*);
+void d3_UpdateObjectHierarchyLighting(char*);
 
 /* ADDRESS: GOLD 0x004cac40 */
-int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
+int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 {
 	BUILDING_RECORD* upgradeBuilding;
 	BUILDING_UPGRADE_PROTO* rec;
@@ -114,7 +114,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->f_61.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (int*) vec);
-	obj = (*(int (__cdecl*)(char*, int, int))0x44c3f0)(path, 0, 0);
+	obj = (*(int (*)(char*, int, int))0x44c3f0)(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		ReportClientMessage(name);
@@ -141,13 +141,13 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript(UPG_GFX_SCRIPT);
 			if (h != 0) {
-				(*(void (__cdecl*)(char*, int, ...))0x429ab0)((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
+				(*(void (*)(char*, int, ...))0x429ab0)((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
 				             (int)radius, res, obj);
 				*(int*) (h + 0x104) = 0;
 			}
 		}
-		(*(void (__cdecl*)(int, void*, int))0x50d380)(obj, upgradeBuilding, 2);
-		(*(void (__cdecl*)(void*))0x528330)(upgradeBuilding);
+		(*(void (*)(int, void*, int))0x50d380)(obj, upgradeBuilding, 2);
+		(*(void (*)(void*))0x528330)(upgradeBuilding);
 		h = upgradeBuilding->f_61.s32;
 		if (h != 0) {
 			float f;
@@ -158,9 +158,9 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			else if (res == 2) *(unsigned char*)0x6f1c24 = res;
 			else if (res == 3) *(unsigned char*)0x6f1c24 = res;
 			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
-			d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
+			d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (*) (char*)) UPG_SEASON_VISIT);
 			f = (float) (*(int*)0x6f236c) + (*(float*)0x623e9c);
-			d3_VisitSceneObjectsUntilStopped((char*)d3_ActiveScene, upgradeBuilding->f_61.p, 0x21e, (char (__cdecl*)(char*, void*))UPG_SCENE_VISIT, &f);
+			d3_VisitSceneObjectsUntilStopped((char*)d3_ActiveScene, upgradeBuilding->f_61.p, 0x21e, (char (*)(char*, void*))UPG_SCENE_VISIT, &f);
 			d3_UpdateObjectHierarchyLighting((char*)upgradeBuilding->f_61.s32);
 			if (upgradeBuilding->f_95 != -1) {
 				obj = (int) evt_FindScriptById(upgradeBuilding->f_95);
@@ -168,7 +168,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 					evt_RequestScriptExit(obj);
 				}
 				upgradeBuilding->f_95 = -1;
-				(*(void (__cdecl*)(char*))0x5284d0)((char*) upgradeBuilding);
+				(*(void (*)(char*))0x5284d0)((char*) upgradeBuilding);
 			}
 		}
 	}

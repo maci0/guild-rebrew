@@ -28,39 +28,39 @@ extern char str_empty[];
  * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
  * block (single `add esp,0x23EC; ret` exit at 0x4e3018/0x4e301e). */
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl msx_StartMusicIfAllowed(char* s);
-int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
-void __cdecl cut_StartSceneCutscene(char* s);
-void __cdecl d3_InitSkyLayer(char* s);
-void __cdecl d3_BlendSceneLightingPreset(int a, int b, float f, int c);
-int __cdecl evt_StartGfxScript(char* s, void* p);
-int __cdecl cut_WaitForTimeoutOrInput(int a, int b, int c);
-void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);
-void __cdecl main_RunFrameLoop(int a, int b);
-void __cdecl sb_PlayVoice(int a, char* s, int b, int c, int d, int e, int f);
-int __cdecl gm_CountChildren(void* p, void* buf);
-void __cdecl io_FormatTextBuffer(char* buf, ...);
-int __cdecl d2_ShowMessageBox(void* buf, int n);
-void __cdecl d2_RunStammbaumDialog(int a, int b, int c, int d);
-void __cdecl cm_BeginPacketFieldDelta(void* a, int b);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int c, void* p);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl main_ExitToFrameHandler(int p);
-void __cdecl gm_LiquidateEntityAssets(void* a, void* b, int c);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl evt_StopScriptIfActive(void* h);
-void __cdecl cut_WaitForScript(void* h);
-void __cdecl d3_DestroySkyLayer(void);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl d3snd_StopTrackedVoices(void);
-void __cdecl sb_ReleaseSampleBank(void* h);
-void __cdecl msx_RestoreMusicIfAllowed(void);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void msx_StartMusicIfAllowed(char* s);
+int sb_LoadLocalizedSampleBank(char* s, int a);
+void cut_StartSceneCutscene(char* s);
+void d3_InitSkyLayer(char* s);
+void d3_BlendSceneLightingPreset(int a, int b, float f, int c);
+int evt_StartGfxScript(char* s, void* p);
+int cut_WaitForTimeoutOrInput(int a, int b, int c);
+void d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);
+void main_RunFrameLoop(int a, int b);
+void sb_PlayVoice(int a, char* s, int b, int c, int d, int e, int f);
+int gm_CountChildren(void* p, void* buf);
+void io_FormatTextBuffer(char* buf, ...);
+int d2_ShowMessageBox(void* buf, int n);
+void d2_RunStammbaumDialog(int a, int b, int c, int d);
+void cm_BeginPacketFieldDelta(void* a, int b);
+void cm_AppendPacketFieldDelta(int a, int b, int c, void* p);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void main_ExitToFrameHandler(int p);
+void gm_LiquidateEntityAssets(void* a, void* b, int c);
+void cut_FadeToBlack(void);
+void evt_StopScriptIfActive(void* h);
+void cut_WaitForScript(void* h);
+void d3_DestroySkyLayer(void);
+void cut_CleanupCutscene(void);
+void d3snd_StopTrackedVoices(void);
+void sb_ReleaseSampleBank(void* h);
+void msx_RestoreMusicIfAllowed(void);
 
 /* ADDRESS: GOLDTL 0x004e2b70 */
 /* ADDRESS: GOLDDE 0x004cf580 */
-void __cdecl cut_PlayDeathCutscene(void* arg)
+void cut_PlayDeathCutscene(void* arg)
 {
 	float f10;
 	int yslot;

@@ -1,10 +1,10 @@
 /* ch_AllocMap: e=m_alloc(0x14, 0x5f1a48); *(int*)(e+0x10)=a; return e. */
 
-void* __cdecl m_alloc(int, void*);
+void* m_alloc(int, void*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00407690 */
-int __cdecl ch_AllocMap(int a)
+int ch_AllocMap(int a)
 {
 	char* e;
 	e = m_alloc(0x14, (void*) 0x5f1a48);
@@ -14,7 +14,7 @@ int __cdecl ch_AllocMap(int a)
 #else
 /* ADDRESS: GOLDTL 0x00408220 */
 /* ADDRESS: GOLDDE 0x004073c0 */
-void __cdecl ch_AllocMap(int a1)
+void ch_AllocMap(int a1)
 {
 	void* p;
 

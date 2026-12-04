@@ -152,7 +152,7 @@ C source may carry an optional address immediately above a definition or variabl
 
 ```c
 /* ADDRESS: GOLDTL 0x10001234 */
-void __cdecl function_name(void)
+void function_name(void)
 {
     /* stub */
 }
@@ -257,7 +257,7 @@ identified by allocation/use sites; static instances keep their data VAs.
 
 - **C89 only**: no `for(int i=...)`, declare all variables at block top
 - **Comments in code**: use `/* */` (C89). Do not add a `// FUNCTION:` line; identity is a `MODULE.0xVA` row
-- **Symbol decoration**: `_func` for `__cdecl`, `_func@N` for `__stdcall`
+- **Symbol decoration**: `_func` for `cdecl` (the `/Gd` default; omitted in C source), `_func@N` for `__stdcall` (spelled `WINAPI`/`CALLBACK` for Win32 entry points/callbacks when `<windows.h>` is included)
 - **No `/GS`** (buffer security), no `__declspec(noinline)`
 - **Execution**: CL.EXE/LINK.EXE use the pinned toolchain image via the configured docker, podman or experimental unshare backend; no host wine/wibo fallback
 

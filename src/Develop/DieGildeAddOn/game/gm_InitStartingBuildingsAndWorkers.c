@@ -36,14 +36,14 @@ extern unsigned char gm_ActiveTownIndex;
 
 
 
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-int __cdecl cm_RequestAssignWorker(Player*, int, int, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_SendSetGebBesitzer(int, int, int);
+int cm_RequestAssignWorker(Player*, int, int, int);
+int cm_SendSellObjekt(int, int, int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x004ffe60 */
-void __cdecl gm_InitStartingBuildingsAndWorkers(void)
+void gm_InitStartingBuildingsAndWorkers(void)
 {
 	int i;
 	ENTITY_RECORD* ent;

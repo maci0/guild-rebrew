@@ -5,7 +5,7 @@ extern int g_772534;
 extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x004721e0 */
-int* __cdecl d2_SetChildControlHidden(int a, int b, int c)
+int* d2_SetChildControlHidden(int a, int b, int c)
 {
 	int n;
 	int value;

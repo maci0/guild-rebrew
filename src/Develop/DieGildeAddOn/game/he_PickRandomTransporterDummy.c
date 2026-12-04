@@ -10,9 +10,9 @@ struct list_55d630 {
 
 #include <string.h>
 
-void __cdecl d3_VisitSceneObjects(int, char*, int, void*, struct list_55d630*);
-char __cdecl he_CollectTransporterDummies(char*, struct list_55d630*);
-unsigned short __cdecl gm_RandomMod(int);
+void d3_VisitSceneObjects(int, char*, int, void*, struct list_55d630*);
+char he_CollectTransporterDummies(char*, struct list_55d630*);
+unsigned short gm_RandomMod(int);
 
 #ifdef REBREW_GOLD
 #define TRANSP_FLAGS_OFF 0x210
@@ -23,7 +23,7 @@ unsigned short __cdecl gm_RandomMod(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00543840 */
-char* __cdecl he_PickRandomTransporterDummy(char* o)
+char* he_PickRandomTransporterDummy(char* o)
 {
 	struct list_55d630 l;
 	int saved;

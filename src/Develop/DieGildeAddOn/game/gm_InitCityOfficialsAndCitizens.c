@@ -23,25 +23,25 @@ extern char* gm_RichterEvangelisch;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-void __cdecl rand(void);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
+void rand(void);
+unsigned short gm_RandomMod(int);
+int gm_ConvertUnitsToAmount(int, char);
 
-void __cdecl cm_AppendPacketFieldValue(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_BeginCommandSync(void);
-int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, char, int, int);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
-void __cdecl cm_PollCommandQueue(void);
-void __cdecl ls_ID2Ptr(void);
-Figure* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
+void cm_AppendPacketFieldValue(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_BeginCommandSync(void);
+int cm_RequestAllocSpieler(int, int, int, short, int, char, int, int);
+void cm_EndCommandSync(void);
+int cm_AreQueuedCommandsDone(void);
+void cm_PollCommandQueue(void);
+void ls_ID2Ptr(void);
+Figure* cm_GetCommandResult(int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_StepCommandQueue(void);
+int cm_SendSellObjekt(int, int, int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x004fc240 */
-void __cdecl gm_InitCityOfficialsAndCitizens(void)
+void gm_InitCityOfficialsAndCitizens(void)
 {
 	int flag;
 	int money;

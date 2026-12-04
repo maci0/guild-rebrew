@@ -9,13 +9,13 @@ extern int d3_ActiveScene;
 extern char* ch_ContextCharacters[32];
 extern char s_6a99c4[];
 
-double __cdecl gm_RandomFloat01(void);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_CallScriptFunction(int, int, int, int, int);
+double gm_RandomFloat01(void);
+unsigned short gm_RandomMod(int);
+int evt_LoadGfxScript(char*);
+void evt_CallScriptFunction(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005761b0 */
-void __cdecl d3_TriggerFriedhofChatScript(void)
+void d3_TriggerFriedhofChatScript(void)
 {
 	int va;
 	char* list[32];

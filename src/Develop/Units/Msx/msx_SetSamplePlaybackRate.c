@@ -1,8 +1,8 @@
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 
 extern int msx_Initialized;
 /* ADDRESS: GOLDTL 0x0042a8b0 */
-int __cdecl msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
+int msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 {
 	if (msx_Initialized == 0) {
 		return -1;

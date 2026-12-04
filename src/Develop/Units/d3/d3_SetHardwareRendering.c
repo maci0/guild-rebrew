@@ -1,16 +1,16 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 extern int d3_ActiveScene;
 
-char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
-void __cdecl d3_ResetFloorTileCache(void);
-void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
-void __cdecl d3_CleanupObjectAuxSlots(char*);
-void __cdecl d3_ResetSkyDomeVertices(void*, int);
-void __cdecl UpdateSceneLighting(unsigned char);
+char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+void d3_ResetFloorTileCache(void);
+void d3_InvalidateSceneRenderCache(unsigned char);
+void d3_CleanupObjectAuxSlots(char*);
+void d3_ResetSkyDomeVertices(void*, int);
+void UpdateSceneLighting(unsigned char);
 
 /* Inferred name; switches between hardware and software scene rendering. */
 /* ADDRESS: GOLD 0x0043bb70 */
-void __cdecl d3_SetHardwareRendering(int enabled)
+void d3_SetHardwareRendering(int enabled)
 {
     unsigned int old;
     unsigned char active;

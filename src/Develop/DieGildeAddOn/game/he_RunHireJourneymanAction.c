@@ -5,17 +5,17 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-void __cdecl he_FreeAction(char*);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(char*);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x005365f0 */
-void __cdecl he_RunHireJourneymanAction(char* action)
+void he_RunHireJourneymanAction(char* action)
 {
 	int target_id;
 	int caller_id;

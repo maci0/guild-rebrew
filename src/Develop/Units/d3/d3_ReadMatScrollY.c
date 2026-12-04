@@ -16,11 +16,11 @@ typedef struct
 } D3_MAT_CHUNK_CTX;
 // SIZE 0x14
 
-int __cdecl vfs_ReadByte(void* stream, void* dst);
+int vfs_ReadByte(void* stream, void* dst);
 
 /* ADDRESS: GOLDTL 0x0044dbd0 */
 /* ADDRESS: GOLDDE 0x00443910 */
-int __cdecl d3_ReadMatScrollY(void* stream, D3_MAT_CHUNK_CTX* c)
+int d3_ReadMatScrollY(void* stream, D3_MAT_CHUNK_CTX* c)
 {
 	return vfs_ReadByte(stream, &c->recs[c->n].field);
 }

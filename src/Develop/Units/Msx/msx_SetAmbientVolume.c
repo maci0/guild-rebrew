@@ -8,7 +8,7 @@ extern char g_678164[];
 
 
 /* ADDRESS: GOLDDE 0x0041cd40 */
-void __cdecl msx_SetAmbientVolume(void* a)
+void msx_SetAmbientVolume(void* a)
 {
 	if (*(int*) &g_6b71a8 != 0) {
 		EnterCriticalSection((int) &g_14cc5a0);

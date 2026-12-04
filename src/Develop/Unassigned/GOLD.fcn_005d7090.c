@@ -1,9 +1,9 @@
-int __cdecl fcn_0046bf00(int, int, int, int, int);
-void __cdecl fcn_0046c250(int, int);
+int fcn_0046bf00(int, int, int, int, int);
+void fcn_0046c250(int, int);
 
 extern void * g_00f8f080;
 /* ADDRESS: GOLD 0x005d7090 */
-int __cdecl d2_AddDialogChoiceButton(int a, int b, int c)
+int d2_AddDialogChoiceButton(int a, int b, int c)
 {
 	int r;
 	int off;

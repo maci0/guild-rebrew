@@ -27,10 +27,10 @@ extern int d3_ActiveCamera;
 extern int d3_SceneRenderLock;
 extern char g_6b8018;
 
-void __cdecl d3_UpdateTextureScrollOffsets(unsigned int now);
-char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (__cdecl* cb)(char*, void*), void* ctx);
-char __cdecl d3_UpdateSceneObjectAnimCallback(char* node, void* ctx);
-void __cdecl d3_IncrementScenePass(int mode);
+void d3_UpdateTextureScrollOffsets(unsigned int now);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* cb)(char*, void*), void* ctx);
+char d3_UpdateSceneObjectAnimCallback(char* node, void* ctx);
+void d3_IncrementScenePass(int mode);
 
 
 typedef struct {
@@ -42,7 +42,7 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043e4d0 */
-int __cdecl d3_UpdateScene(void)
+int d3_UpdateScene(void)
 {
 	/* stub */
 	return 0;
@@ -52,7 +52,7 @@ int __cdecl d3_UpdateScene(void)
  * frame-rate counters. Re-entrant calls only run the trailing mode hook. */
 /* ADDRESS: GOLDTL 0x0043b170 */
 /* ADDRESS: GOLDDE 0x00433f30 */
-void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep)
+void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep)
 {
 	if (d3_SceneRenderLock < 0) {
 		d3_SceneRenderLock = 0;

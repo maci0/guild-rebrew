@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
-void __cdecl d3_TransformPoint(char* object, float* position, float* out);
+void d3_TransformPoint(char* object, float* position, float* out);
 
 /* ADDRESS: GOLD 0x00458b10 */
-void __cdecl d3_TransformPointToView(char* object, D3_OBJECT_VIEW_GOLD* camera, float* position, float* out)
+void d3_TransformPointToView(char* object, D3_OBJECT_VIEW_GOLD* camera, float* position, float* out)
 {
     float v[4];
 

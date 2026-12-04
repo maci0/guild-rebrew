@@ -6,8 +6,8 @@ extern float g_6660e8;
 extern int tp_ch_PathGrid;
 extern volatile int gm_GameTicks;
 
-char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
-int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
+char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
+int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 
 /* Projectile integration step. Native facts (all from disassembly):
  * obj is stack arg1; stack arg2 is never read (positions are the
@@ -19,7 +19,7 @@ int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
  */
 /* ADDRESS: GOLDTL 0x005e9da0 */
 /* ADDRESS: GOLDDE 0x005ca8c0 */
-int __cdecl d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
+int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 {
 	float step;
 	float inv;

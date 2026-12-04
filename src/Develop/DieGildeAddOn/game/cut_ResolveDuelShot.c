@@ -17,27 +17,27 @@ extern double g_664108;
 extern double dbl_1_5;
 extern double g_664180;
 
-void __cdecl d2_SetForm(int, int);
-float __cdecl gm_GetEntitySkill(char*, int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-float __cdecl cut_RandFloat(void);
-int __cdecl cut_RandMod(int);
-void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-int __cdecl gm_CheckDuelKnockout(char*, int);
-void __cdecl d3_SpawnBlutEffect(char*, int, float, float, float, float);
-int __cdecl ch_QueuePlayAnimation(char*, char*, int);
-int __cdecl gm_NextCyclicShuffledIndex(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl d3_ScheduleActionTimer(char*, int, int);
+void d2_SetForm(int, int);
+float gm_GetEntitySkill(char*, int);
+int gm_HasActiveSpecialObject(void*, int);
+float cut_RandFloat(void);
+int cut_RandMod(int);
+void sb_PlayVoice(char*, char*, int, int, int, int, int);
+int gm_CheckDuelKnockout(char*, int);
+void d3_SpawnBlutEffect(char*, int, float, float, float, float);
+int ch_QueuePlayAnimation(char*, char*, int);
+int gm_NextCyclicShuffledIndex(int);
+int io_AppendText(char*, ...);
+int d3snd_PlaySoundEffect(int, int, char*, int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void d3_ScheduleActionTimer(char*, int, int);
 
 /* Resolves the shot of a duel action: the challenger's skill decides whether
  * the bullet hits, the victim takes damage and the matching gesture and log
  * message are played. */
 /* ADDRESS: GOLDTL 0x004dff50 */
 /* ADDRESS: GOLDDE 0x004cc970 */
-void __cdecl cut_ResolveDuelShot(char* task)
+void cut_ResolveDuelShot(char* task)
 {
 	char* e;
 	char* foe;

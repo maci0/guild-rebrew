@@ -11,13 +11,13 @@ typedef struct Small3i {
 extern char g_67eb6c[];
 extern char g_67eb54[];
 
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestJoinLeaveElection(Small3i* a1);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestJoinLeaveElection(Small3i* a1);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0048dff0 */
-int __cdecl ai_RunStammtisch(char* a1, char* a2)
+int ai_RunStammtisch(char* a1, char* a2)
 {
 	Small3i msg;
 

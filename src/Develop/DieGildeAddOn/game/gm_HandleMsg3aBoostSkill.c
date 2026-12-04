@@ -1,10 +1,10 @@
 #include <string.h>
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl cm_RequestModifyEntityLevel(int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+unsigned char* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(unsigned short);
+void cm_RequestModifyEntityLevel(int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -12,7 +12,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004baf30 */
 /* ADDRESS: GOLDTL 0x004bb320 */
 /* ADDRESS: GOLDDE 0x004a9390 */
-int __cdecl gm_HandleMsg3aBoostSkill(int* request)
+int gm_HandleMsg3aBoostSkill(int* request)
 {
 	char buf[0x100];
 	unsigned char* entity;

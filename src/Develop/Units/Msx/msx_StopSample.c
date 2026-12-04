@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef void (__stdcall* fcn_0042a820_f)(int);
 
 extern int msx_Initialized;
-int __cdecl msx_StopSample(int key)
+int msx_StopSample(int key)
 {
 	int r = 0;
 

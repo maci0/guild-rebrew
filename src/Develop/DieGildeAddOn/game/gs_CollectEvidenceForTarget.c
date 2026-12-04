@@ -21,11 +21,11 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern char gm_EntitySlotTable[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl FindStraftatIndexById(int b);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int FindStraftatIndexById(int b);
 
 /* ADDRESS: GOLDDE 0x004e2250 */
-int __cdecl gs_CollectEvidenceForTarget(int targetId, int* outIds, unsigned short holderSlot)
+int gs_CollectEvidenceForTarget(int targetId, int* outIds, unsigned short holderSlot)
 {
 	ENTITY_SLOT* holder;
 	int count;

@@ -1,6 +1,6 @@
-void __cdecl d3_SaveObjectKeyframe(void);
-int __cdecl d3_VisitSceneObjects(int, int, int, int, int);
-void __cdecl d3_SaveSceneLightingPreset(int);
+void d3_SaveObjectKeyframe(void);
+int d3_VisitSceneObjects(int, int, int, int, int);
+void d3_SaveSceneLightingPreset(int);
 
 extern int d3_ActiveScene;
 extern char d3_SceneAmbientColor[];
@@ -8,7 +8,7 @@ extern float d3_SceneAmbientColorB;
 extern float d3_SceneAmbientColorG;
 extern float d3_SceneLightingVec;
 /* ADDRESS: GOLDTL 0x00445ec0 */
-void __cdecl d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
+void d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
 {
 	int base;
 	int t1;

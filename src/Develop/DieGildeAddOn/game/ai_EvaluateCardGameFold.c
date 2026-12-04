@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_CountBoardCardRanksAndSuits(int* h, int* rank_n, int* rank, int* suit_n, int* suit);
-int __cdecl gm_FindCardRankGroup(int* h, int a2, int skip, int* out);
-int __cdecl gm_RandomMod(int);
+void gm_CountBoardCardRanksAndSuits(int* h, int* rank_n, int* rank, int* suit_n, int* suit);
+int gm_FindCardRankGroup(int* h, int a2, int skip, int* out);
+int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004a7d40 */
 /* ADDRESS: GOLDDE 0x00496090 */
-void __cdecl ai_EvaluateCardGameFold(void)
+void ai_EvaluateCardGameFold(void)
 {
 	char* p;
 	char* q;

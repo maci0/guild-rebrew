@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef int (__cdecl *HST_HANDLER)(int, int*, int, char*, int*);
+typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 
 
 
@@ -26,7 +26,7 @@ typedef int (__cdecl *HST_HANDLER)(int, int*, int, char*, int*);
 
 /* ADDRESS: GOLDTL 0x004b2300 */
 /* ADDRESS: GOLDDE 0x004a0620 */
-int __cdecl hst_ParseContext(char* text, int* arg, int* out)
+int hst_ParseContext(char* text, int* arg, int* out)
 {
 	int id;
 	int sel;

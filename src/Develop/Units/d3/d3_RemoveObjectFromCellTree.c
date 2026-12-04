@@ -19,10 +19,10 @@ typedef struct Cell {
 extern char g_6b89a0[];
 extern char g_6b89a4[];
 
-void __cdecl m_pool_free(void*, void*);
+void m_pool_free(void*, void*);
 
 /* ADDRESS: GOLDDE 0x0044a8b0 */
-char __cdecl d3_RemoveObjectFromCellTree(char* e, Cell* c)
+char d3_RemoveObjectFromCellTree(char* e, Cell* c)
 {
 	Link* l;
 	Link* prev;

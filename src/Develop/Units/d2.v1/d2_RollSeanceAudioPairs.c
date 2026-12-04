@@ -1,10 +1,10 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x00574160 */
-void __cdecl d2_RollSeanceAudioPairs(int n, int* a, int* b, int base)
+void d2_RollSeanceAudioPairs(int n, int* a, int* b, int base)
 {
 	int i;
 	int v;

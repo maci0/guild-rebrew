@@ -1,8 +1,8 @@
 
 
-char* __cdecl he_fn_Handlung(void);
+char* he_fn_Handlung(void);
 
-char* __cdecl he_FindAction0x18ByActor(char* b)
+char* he_FindAction0x18ByActor(char* b)
 {
 	char* r;
 

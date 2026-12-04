@@ -9,10 +9,10 @@ typedef struct Vert {
 	float rest[3];
 } Vert;
 
-int __cdecl vfs_ReadDword(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443d10 */
-void __cdecl d3_ReadMeshVertices(void* r, char* o)
+void d3_ReadMeshVertices(void* r, char* o)
 {
 	int i;
 

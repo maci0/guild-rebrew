@@ -9,11 +9,11 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
+void gm_AddTime(char*, int, int, int);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x0053aed0 */
-void __cdecl he_StartPacht(char* e)
+void he_StartPacht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
 		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);

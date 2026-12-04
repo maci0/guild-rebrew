@@ -3,13 +3,13 @@ extern int d2_CurrentWindowId;
 extern char d2_Windows[];
 extern int d2_FormPageWindows[1];
 
-int __cdecl d2_SetForm(int win, int layer);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-int __cdecl d2_PositionControl(int x, int y, int slot);
-int __cdecl d2_GetControlValue(int element);
-void __cdecl d2_SetDisplayCounter(int id, int value);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
+int d2_SetForm(int win, int layer);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_PositionControl(int x, int y, int slot);
+int d2_GetControlValue(int element);
+void d2_SetDisplayCounter(int id, int value);
+void ResetDisplayCounters(void);
+void d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n,
                           unsigned int a5);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57beb0: addresses read from its body (D18) */
@@ -27,7 +27,7 @@ void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n
 #endif
 /* ADDRESS: GOLDTL 0x005963f0 */
 /* ADDRESS: GOLDDE 0x0057beb0 */
-void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int a3)
+void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsigned int a3)
 {
 	int idx;
 	int v1;

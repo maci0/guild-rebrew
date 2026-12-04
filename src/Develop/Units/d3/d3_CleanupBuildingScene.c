@@ -6,18 +6,18 @@ extern int g_6b86dc;
 
 
 
-void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
-void __cdecl d3snd_StopSceneObjectSfxVoice(void);
-void __cdecl d3snd_StopAllAmbientVoices(void);
-char* __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(char*);
-void __cdecl evt_WaitForScriptExit(int);
-void __cdecl ch_ClearSceneActionFinishCallbacks(int);
+void d3_TraverseSceneObjects(int, int, int, void*);
+void d3snd_StopSceneObjectSfxVoice(void);
+void d3snd_StopAllAmbientVoices(void);
+char* evt_FindScriptById(int);
+void evt_RequestScriptExit(char*);
+void evt_WaitForScriptExit(int);
+void ch_ClearSceneActionFinishCallbacks(int);
 /* ADDRESS: GOLD 0x5136e0 */
 
 /* ADDRESS: GOLDDE 0x00501940 */
 /* ADDRESS: GOLD 0x005136e0 */
-void __cdecl d3_CleanupBuildingScene(void)
+void d3_CleanupBuildingScene(void)
 {
 	char* p;
 

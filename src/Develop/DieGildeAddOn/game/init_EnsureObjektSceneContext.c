@@ -18,12 +18,12 @@ extern char d3_Universes[];
 #define d3_FindFreeSceneContext d3_FindFreeSceneContext
 #define init_LoadObjektScene fcn_0050d7f0
 #endif
-int __cdecl d3_FindFreeSceneContext(void);
-void __cdecl init_LoadObjektScene(int object_type);
+int d3_FindFreeSceneContext(void);
+void init_LoadObjektScene(int object_type);
 
 /* ADDRESS: GOLDTL 0x00515540 */
 /* ADDRESS: GOLDDE 0x004fffb0 */
-int __cdecl init_EnsureObjektSceneContext(char* object)
+int init_EnsureObjektSceneContext(char* object)
 {
     int index;
 

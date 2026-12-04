@@ -15,12 +15,12 @@ extern char gm_EntitySlotTable[];
 
 
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gv_SendExtendProductionTime(char*, unsigned char*, int, int, short, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_LookupEntityRecordById(int);
+void gv_SendExtendProductionTime(char*, unsigned char*, int, int, short, int);
 
 /* ADDRESS: GOLDDE 0x00560ed0 */
-void __cdecl he_ApplyAction0x92Favor(char* o)
+void he_ApplyAction0x92Favor(char* o)
 {
 	BUILDING_RECORD* e;
 	char* x;

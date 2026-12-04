@@ -18,7 +18,7 @@ typedef struct {
 	int c;
 } EVT_SCRIPT_SIZE_INFO;
 
-int __cdecl evt_CalcScriptMemSize(EVT_SCRIPT_SIZE_INFO* s)
+int evt_CalcScriptMemSize(EVT_SCRIPT_SIZE_INFO* s)
 {
 	int n;
 	int i;

@@ -14,19 +14,19 @@ typedef struct {
 	int pad;
 } Msg;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_RequestRemoveCutsceneParticipant(int, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl cm_SendLogAction(char*);
-int __cdecl cm_RequestCutsceneReady(Msg*);
-void __cdecl cm_SendTraceEnd(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cm_RequestRemoveCutsceneParticipant(int, int);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void cm_SendLogAction(char*);
+int cm_RequestCutsceneReady(Msg*);
+void cm_SendTraceEnd(char*);
 
 
 /* ADDRESS: GOLD 0x004e4b50 */
 /* ADDRESS: GOLDTL 0x004e64e0 */
 /* ADDRESS: GOLDDE 0x004d2d30 */
-int __cdecl cut_CutsceneReady(int* c)
+int cut_CutsceneReady(int* c)
 {
 	Msg m;
 	ENTITY_SLOT* o;

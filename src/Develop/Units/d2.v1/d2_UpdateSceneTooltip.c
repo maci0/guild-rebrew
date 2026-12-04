@@ -1,27 +1,27 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern int g_100f888, g_6a99e8, g_14ce8e8, g_6772c4, d2_MouseX, d2_MouseY, d2_CurrentElementId, d2_SuppressOverlay; void __cdecl d2_DestroyForm(int); void __cdecl io_SetMouseCursorPos(int, int);
+extern int g_100f888, g_6a99e8, g_14ce8e8, g_6772c4, d2_MouseX, d2_MouseY, d2_CurrentElementId, d2_SuppressOverlay; void d2_DestroyForm(int); void io_SetMouseCursorPos(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl d2_OpenObjektUpgradeTooltip(int);
-int __cdecl d2_ShowObjectTooltip(int);
-int __cdecl d2_CreateGebaeudeTooltip(int);
-int __cdecl d2_ShowContactTooltip(int);
+int d2_OpenObjektUpgradeTooltip(int);
+int d2_ShowObjectTooltip(int);
+int d2_CreateGebaeudeTooltip(int);
+int d2_ShowContactTooltip(int);
 #if defined(REBREW_GOLD)
 extern char * sv_HoveredObjekt;
 extern unsigned char * lpGebaeudeINST;
 extern unsigned short * lpObjekteINST;
 extern char * lpObjektePROT;
-int __cdecl d2_CreatePersonTooltip(int*);
+int d2_CreatePersonTooltip(int*);
 #define D2_SHOW_PERSON_TOOLTIP d2_CreatePersonTooltip
 #define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**) ((char*) g_00f8f080 + (idx) * 0x2ec + 0x2e8))
 #define D2_FORM_STRIDE 684
 #else
-int __cdecl d2_ShowPersonTooltip(int*);
+int d2_ShowPersonTooltip(int*);
 #define D2_SHOW_PERSON_TOOLTIP d2_ShowPersonTooltip
 #define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**)&((D2_CONTROL_TL*)d2_Controls)[(idx)].associated_object)
 #define D2_FORM_STRIDE 700
 #endif
-void __cdecl d2_BringFormToFront(int);
+void d2_BringFormToFront(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x576320: addresses read from its body (D18) */
 #define ADDR_774A24 0x653b94
@@ -45,7 +45,7 @@ void __cdecl d2_BringFormToFront(int);
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDE 0x00576320 */
-void __cdecl d2_UpdateSceneTooltip(void)
+void d2_UpdateSceneTooltip(void)
 {
 	unsigned short* p;
 	unsigned short* q;

@@ -1,10 +1,10 @@
 
 
-void __cdecl m_FreeTracked(void*);
-void __cdecl ls_FreeListNodes(void* p);
+void m_FreeTracked(void*);
+void ls_FreeListNodes(void* p);
 
 /* ADDRESS: GOLDDE 0x00596360 */
-void __cdecl ls_FreeListNodes(void* p)
+void ls_FreeListNodes(void* p)
 {
 	void* q;
 

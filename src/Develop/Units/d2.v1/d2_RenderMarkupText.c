@@ -5,26 +5,26 @@ extern int d2_ClipRight;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_SetCurrentFont(int font);
-int __cdecl d2_CalcTextWidth(const char* text, int font);
-void __cdecl d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color,
+int d2_FindResourceByName(const char* name);
+int d2_SetCurrentFont(int font);
+int d2_CalcTextWidth(const char* text, int font);
+void d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color,
     int xr, int yr);
-void __cdecl d2_MoveElement(short x, short y, int slot);
-void __cdecl d2_SetClipRect(int x, int y, int w, int h);
-void __cdecl d2_EqualizeWindowButtonWidths(int a1);
-void __cdecl d2_SetFieldEntryText(int a, int b);
-int __cdecl d2_AddElementToWindow(short x, short y, int image, int window);
-void __cdecl d2_SetControlText(int img, char* text);
-int __cdecl d2_AppendWindowText(int x, int y, char* text, int win);
-void __cdecl d2_SetEditControlText(int img, char* text);
-int __cdecl fcn_0046bf00(int x, int y, int image, int table, int win);
-int __cdecl d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);
-int __cdecl _isctype(int c, int type);
+void d2_MoveElement(short x, short y, int slot);
+void d2_SetClipRect(int x, int y, int w, int h);
+void d2_EqualizeWindowButtonWidths(int a1);
+void d2_SetFieldEntryText(int a, int b);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+void d2_SetControlText(int img, char* text);
+int d2_AppendWindowText(int x, int y, char* text, int win);
+void d2_SetEditControlText(int img, char* text);
+int fcn_0046bf00(int x, int y, int image, int table, int win);
+int d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);
+int _isctype(int c, int type);
 
 /* These native entries have no active Gold source binding. */
-#define MARKUP_RESIZE ((void (__cdecl *)(short, short, int)) 0x4727f0)
-#define MARKUP_INPUT_ICON ((int (__cdecl *)(int, int, int, int, int, int)) 0x46a350)
+#define MARKUP_RESIZE ((void (*)(short, short, int)) 0x4727f0)
+#define MARKUP_INPUT_ICON ((int (*)(int, int, int, int, int, int)) 0x46a350)
 #define MARKUP_ITEMS ((D2_CONTROL_GOLD*) g_00f8f080)
 #define MARKUP_MOVE d2_MoveElement
 #define MARKUP_FONT d2_SetCurrentFont
@@ -139,24 +139,24 @@ extern int d2_ClipLeft;
 extern int g_7725fc;
 extern int txt_TextEntries;
 
-int __cdecl d2_FindResourceByName(char* name);
-void __cdecl d2_SelectFont(int font);
-int __cdecl d2_MeasureTextWidth(char* text, int font);
-void __cdecl d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color,
+int d2_FindResourceByName(char* name);
+void d2_SelectFont(int font);
+int d2_MeasureTextWidth(char* text, int font);
+void d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color,
     int xr, int yr);
-void __cdecl d2_ResizeWindow(int x, int y, int a1);
-void __cdecl d2_PositionControl(int a, int b, int c);
-void __cdecl d2_SetClipRect(int a, int b, int c, int d);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int a0, int text);
-void __cdecl d2_NormalizeWindowButtonWidths(int a1);
-int __cdecl d2_AddWindowInputIcon(int x, int y, int a, int b, int c, int d);
-int __cdecl d2_SetFieldTextId(int a, int b);
-int __cdecl d2_AddElementToWindow(int x, int y, int img, int a1);
-void __cdecl d2_SetControlText(int img, char* text);
-int __cdecl d2_AddWindowText(int x, int y, int img, int a1);
-int __cdecl d2_AddWindowTextButton(int x, int y, int name, int table, int a1);
-int __cdecl _isctype(int c, int type);
-int __cdecl d2_GetResourceData(int table, int index);
+void d2_ResizeWindow(int x, int y, int a1);
+void d2_PositionControl(int a, int b, int c);
+void d2_SetClipRect(int a, int b, int c, int d);
+void d2_DrawSpriteFromSet(int x, int y, int a0, int text);
+void d2_NormalizeWindowButtonWidths(int a1);
+int d2_AddWindowInputIcon(int x, int y, int a, int b, int c, int d);
+int d2_SetFieldTextId(int a, int b);
+int d2_AddElementToWindow(int x, int y, int img, int a1);
+void d2_SetControlText(int img, char* text);
+int d2_AddWindowText(int x, int y, int img, int a1);
+int d2_AddWindowTextButton(int x, int y, int name, int table, int a1);
+int _isctype(int c, int type);
+int d2_GetResourceData(int table, int index);
 
 #define MARKUP_RESIZE d2_ResizeWindow
 #define MARKUP_INPUT_ICON d2_AddWindowInputIcon
@@ -321,7 +321,7 @@ int __cdecl d2_GetResourceData(int table, int index);
 
 /* ADDRESS: GOLDTL 0x0046c5a0 */
 /* ADDRESS: GOLDDE 0x0045fc20 */
-void __cdecl d2_RenderMarkupText(int a0, int a1)
+void d2_RenderMarkupText(int a0, int a1)
 {
 	int i;
 	int nImg;

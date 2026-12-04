@@ -1,10 +1,10 @@
 #include <string.h>
 
-int __cdecl d2_GetResourceData(int font);
-int __cdecl d2_GetResourceBankEntry(int font_data, unsigned short character);
+int d2_GetResourceData(int font);
+int d2_GetResourceBankEntry(int font_data, unsigned short character);
 
 /* ADDRESS: GOLD 0x0046ea00 */
-int __cdecl d2_CalcTextWidth(const char* text, int font)
+int d2_CalcTextWidth(const char* text, int font)
 {
     int length;
     int font_data;

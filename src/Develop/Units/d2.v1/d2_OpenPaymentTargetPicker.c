@@ -1,7 +1,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -19,12 +19,12 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl d3_EndCameraAndUiMode(void);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_OpenTargetPicker(Req*, char*, int, void*);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005a2ab0 */
-void __cdecl d2_OpenPaymentTargetPicker(void)
+void d2_OpenPaymentTargetPicker(void)
 {
 	Req req;
 	char text[0x100];

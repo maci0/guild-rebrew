@@ -53,29 +53,29 @@ extern char g_6a2fec[];
 extern char g_6a2fe4[];
 extern char g_67d444[];
 
-int __cdecl gm_GetEntityMood(char* a);
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
-char* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-int __cdecl gm_GetElapsedMinutes(void* a, void* b);
-void __cdecl gm_AddTime(void* p, int a, int b, int c);
-int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
-int __cdecl d2_AddWindowImage(int x, int y, int z, int owner, int flag);
-void __cdecl d2_DestroyElement(int element);
-int __cdecl d2_GetEntityGearIcons(char* s, int* out);
-float __cdecl gm_GetEntityHealthRatio(char* e);
-int __cdecl d2_ClearWindowChildren(int win, int keep);
-void __cdecl d2_RunTradeRouteEditor(char* e);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-char* __cdecl gm_QueryEntities(int a, int b, int c, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetMsgField(int a, int b);
-int __cdecl sprintf(char* buf, char* fmt, ...);
+int gm_GetEntityMood(char* a);
+void d2_SetForm(int h, int mode);
+int io_AppendText(char*, ...);
+void io_FormatEntityNameMarkup(int id, int a, int b, char* out);
+char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+int gm_GetElapsedMinutes(void* a, void* b);
+void gm_AddTime(void* p, int a, int b, int c);
+int d2_AddElementToWindow(int x, int y, int kind, int owner);
+int d2_AddWindowImage(int x, int y, int z, int owner, int flag);
+void d2_DestroyElement(int element);
+int d2_GetEntityGearIcons(char* s, int* out);
+float gm_GetEntityHealthRatio(char* e);
+int d2_ClearWindowChildren(int win, int keep);
+void d2_RunTradeRouteEditor(char* e);
+char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_QueryEntities(int a, int b, int c, ...);
+char* gm_NextEntityQueryMatch(void);
+int gm_GetMsgField(int a, int b);
+int sprintf(char* buf, char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/client_data.h"
 /* ADDRESS: GOLDTL 0x0052ea30 */
 /* ADDRESS: GOLDDE 0x005173c0 */
-void __cdecl d2_UpdateSelectionPanel(void)
+void d2_UpdateSelectionPanel(void)
 {
 	char name[256];
 	char buf[0x40];

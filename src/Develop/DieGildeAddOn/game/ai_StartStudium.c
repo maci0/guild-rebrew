@@ -28,17 +28,17 @@ typedef struct Rec6 {
 
 extern unsigned char gm_ActiveTownIndex;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_IsNpcEntityState(unsigned char* p);
-void __cdecl gm_CalcStudiumOffers(char* e, Share* out);
-Rec6 __cdecl gm_GetStatRecord(int idx);
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_GetSeasonTreasury(char* e, unsigned char b);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_IsNpcEntityState(unsigned char* p);
+void gm_CalcStudiumOffers(char* e, Share* out);
+Rec6 gm_GetStatRecord(int idx);
+unsigned short gm_RandomMod(int n);
+int gm_GetSeasonTreasury(char* e, unsigned char b);
 
 /* r[] is block-scoped so it shares the slot of the Rec6 return temporary.
  * `p[8] > 0` on the unsigned byte gives the reference's jbe. */
 /* ADDRESS: GOLDDE 0x0048f850 */
-int __cdecl ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
+int ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 {
 	Share sh[3];
 	Rec6 s;

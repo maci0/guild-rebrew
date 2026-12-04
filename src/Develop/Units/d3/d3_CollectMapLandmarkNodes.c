@@ -12,11 +12,11 @@ extern float d3_UnitAxisVectors[3];
 
 
 
-void __cdecl d3_TransformDirection(char* node, float* in, float* out);
-float __cdecl d3_SignedPlanarAngle(float* a, float* b);
+void d3_TransformDirection(char* node, float* in, float* out);
+float d3_SignedPlanarAngle(float* a, float* b);
 
 /* ADDRESS: GOLDTL 0x005bd970 */
-int __cdecl d3_CollectMapLandmarkNodes(char* node, char* entries)
+int d3_CollectMapLandmarkNodes(char* node, char* entries)
 {
 	float v4[4];
 	double angle;

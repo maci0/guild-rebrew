@@ -1,12 +1,12 @@
 extern char str_fmt_s[];
 #include <string.h>
 
-void __cdecl io_FormatTextBuffer(char* out, int a, int b);
-void __cdecl d2_ShowPrivilegMessage(void* buf, int a, int b);
+void io_FormatTextBuffer(char* out, int a, int b);
+void d2_ShowPrivilegMessage(void* buf, int a, int b);
 
 /* ADDRESS: GOLDTL 0x004f8e60 */
 /* ADDRESS: GOLDDE 0x004e4c40 */
-int __cdecl gm_HandlePrivilegeSlot32(char* a1, int* a2)
+int gm_HandlePrivilegeSlot32(char* a1, int* a2)
 {
 	char buf[0x400];
 

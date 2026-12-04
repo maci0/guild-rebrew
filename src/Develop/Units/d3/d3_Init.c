@@ -1,4 +1,4 @@
-double __cdecl atan2(double, double);
+double atan2(double, double);
 #pragma intrinsic(atan2)
 
 typedef struct
@@ -56,18 +56,18 @@ extern float g_1052bb4;
 extern float g_1052bb8;
 extern char d3_Universes[];
 
-void __cdecl d3_InitSceneObject(char* o);
-void __cdecl d3_InitLightBuffers(int nlist, int nactive);
-void __cdecl d3_InitTextures(unsigned int n, int a2);
-void __cdecl d3_SetFogEnabled(char on);
-void __cdecl d3_SetFloorRenderFlags(char a, char b);
-void __cdecl InitColorTable(void);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
-void __cdecl d3_InitRenderVertexBuffer(void);
+void d3_InitSceneObject(char* o);
+void d3_InitLightBuffers(int nlist, int nactive);
+void d3_InitTextures(unsigned int n, int a2);
+void d3_SetFogEnabled(char on);
+void d3_SetFloorRenderFlags(char a, char b);
+void InitColorTable(void);
+void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
+void d3_InitRenderVertexBuffer(void);
 
 /* ADDRESS: GOLDTL 0x00439020 */
 /* ADDRESS: GOLDDE 0x00432100 */
-char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
+char d3_Init(D3_INIT_CONFIG* cfg)
 {
 	unsigned int n;
 

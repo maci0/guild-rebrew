@@ -3,11 +3,11 @@
 
 #include <string.h>
 
-int __cdecl ahm_CheckFlag(void*);
-int __cdecl cm_RequestAhmCommand(int*);
+int ahm_CheckFlag(void*);
+int cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004dafe0 */
-int __cdecl ahm_SendFireCommand(char* obj)
+int ahm_SendFireCommand(char* obj)
 {
 	int buf[6];
 

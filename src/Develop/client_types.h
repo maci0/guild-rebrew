@@ -59,8 +59,8 @@ typedef struct {
 } DISPLAY_COUNTER;
 
 extern DISPLAY_COUNTER d2_DisplayCounters[6];
-void __cdecl ResetDisplayCounters(void);
-int __cdecl CountDisplayCounters(void);
+void ResetDisplayCounters(void);
+int CountDisplayCounters(void);
 
 /* g_1015f40 */
 typedef struct {

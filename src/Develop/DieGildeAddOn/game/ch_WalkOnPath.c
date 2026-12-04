@@ -18,25 +18,25 @@ extern float g_675308;
 extern char g_675504[]; /* "%s_%s" */
 extern char g_6753fc[]; /* "bewegung/gehen" */
 
-int __cdecl d3sm_GetObjectSuperMap(char*);
+int d3sm_GetObjectSuperMap(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-int __cdecl ch_AdjustHeightToGround(char*);
-void __cdecl ch_PlayFootstepSound(char*, int);
-int __cdecl ch_StartWalkAnimation(char*, int);
-int __cdecl ch_UpdateWalkOnPath(char*, int);
-void __cdecl ch_FinishAni(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-void __cdecl d3_FreeObjectAnimation(void*);
-void __cdecl d3_SetNodePosition(char*, int*);
+int ch_AdjustHeightToGround(char*);
+void ch_PlayFootstepSound(char*, int);
+int ch_StartWalkAnimation(char*, int);
+int ch_UpdateWalkOnPath(char*, int);
+void ch_FinishAni(char*);
+void d3_RemoveObjectAnimation(char*, char*);
+void d3_FreeObjectAnimation(void*);
+void d3_SetNodePosition(char*, int*);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
-void __cdecl m_FreeTracked(void*);
-void __cdecl vfs_ToSlashes(char*);
-void __cdecl ch_WalkOnPathRotation(char*);
+void m_FreeTracked(void*);
+void vfs_ToSlashes(char*);
+void ch_WalkOnPathRotation(char*);
 
 /* ADDRESS: GOLDTL 0x0040a600 */
 /* ADDRESS: GOLDDE 0x00409500 */
 /* ADDRESS: GOLD 0x004097d0 */
-void __cdecl ch_WalkOnPath(char* obj)
+void ch_WalkOnPath(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_MODEL_FIELD 0x200

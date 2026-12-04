@@ -54,26 +54,26 @@ extern int ai_TrackedGoodPlanCounts[];
 extern int* g_100dc48;
 extern unsigned short gm_GameTimeHour;
 
-void* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl ai_CollectBuildingGoodsPlan(AI_MASTER_ENTITY*, void*, void*);
-void __cdecl ai_ManageMeisterWorkers(AI_MASTER_ENTITY*);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(void*, AI_MASTER_ENTITY*, int);
-void __cdecl ai_RequestAusbauUpgrade(void*, AI_MASTER_ENTITY*, int);
-void __cdecl ai_BuyStallGoods(AI_MASTER_ENTITY*);
-int __cdecl ai_CanProduceGood(AI_MASTER_ENTITY*, PRODUCTION_GOODS_RECORD*, int);
-void __cdecl ai_PlanGoodIngredients(AI_MASTER_ENTITY*, PRODUCTION_GOODS_RECORD*);
-int __cdecl hp_PickWeightedProdItem(int);
-void* __cdecl gm_FindCityItemHolder(int);
-int __cdecl gm_eval_SlotVoll(void*, int, int);
-int __cdecl gm_RandomMod(int);
-void __cdecl ai_RequestProductionGoods(void*);
-void __cdecl ai_PlanResourceRestock(AI_MASTER_ENTITY*, void*);
-void __cdecl ai_CancelBlockedActions(AI_MASTER_ENTITY*, int);
-void __cdecl he_AssignActionSlot(int, int, unsigned short, int);
-void __cdecl ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
-void __cdecl ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
-void __cdecl ai_DispatchMeisterAction(AI_MEISTER_PLAN*);
-int __cdecl wsprintfA(char*, char*, ...);
+void* gm_QueryEntities(int, int, int, int, int);
+void ai_CollectBuildingGoodsPlan(AI_MASTER_ENTITY*, void*, void*);
+void ai_ManageMeisterWorkers(AI_MASTER_ENTITY*);
+void gm_TryAutoUpgradeBuildingSlots(void*, AI_MASTER_ENTITY*, int);
+void ai_RequestAusbauUpgrade(void*, AI_MASTER_ENTITY*, int);
+void ai_BuyStallGoods(AI_MASTER_ENTITY*);
+int ai_CanProduceGood(AI_MASTER_ENTITY*, PRODUCTION_GOODS_RECORD*, int);
+void ai_PlanGoodIngredients(AI_MASTER_ENTITY*, PRODUCTION_GOODS_RECORD*);
+int hp_PickWeightedProdItem(int);
+void* gm_FindCityItemHolder(int);
+int gm_eval_SlotVoll(void*, int, int);
+int gm_RandomMod(int);
+void ai_RequestProductionGoods(void*);
+void ai_PlanResourceRestock(AI_MASTER_ENTITY*, void*);
+void ai_CancelBlockedActions(AI_MASTER_ENTITY*, int);
+void he_AssignActionSlot(int, int, unsigned short, int);
+void ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
+void ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
+void ai_DispatchMeisterAction(AI_MEISTER_PLAN*);
+int wsprintfA(char*, char*, ...);
 
 #define type_entry(id) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(id)]))
 #define slot_at(id) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(id)])
@@ -126,7 +126,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00483f20 */
 /* ADDRESS: GOLDDE 0x00472ed0 */
-void __cdecl ai_RunWorkshopMaster(Master47de* master)
+void ai_RunWorkshopMaster(Master47de* master)
 {
 	AI_MASTER_ENTITY* e;
 	PRODUCTION_GOODS_RECORD* prod;

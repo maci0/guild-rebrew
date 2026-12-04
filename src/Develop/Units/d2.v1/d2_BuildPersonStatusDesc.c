@@ -28,13 +28,13 @@ extern float flt_100_0;
 extern float g_664e88;
 extern float g_6660d4;
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl CountMatchingStraftatEntries(int, unsigned short);
-float __cdecl gm_GetEntityHealth(char*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int CountMatchingStraftatEntries(int, unsigned short);
+float gm_GetEntityHealth(char*);
 
 /* ADDRESS: GOLDDE 0x005abff0 */
-int __cdecl d2_BuildPersonStatusDesc(Sel* s)
+int d2_BuildPersonStatusDesc(Sel* s)
 {
 	char* e;
 	HE_ACTION_RECORD* p;

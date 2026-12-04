@@ -61,14 +61,14 @@ typedef struct {
 extern char g_1043060;
 extern char g_1040960[];
 
-Ent* __cdecl d3_SpawnObject(int, const char*);
-void __cdecl d3_SetNodePosition(Ent*, Vec3*);
-void __cdecl d3_SetObjectRotation(Ent*, Vec3*);
+Ent* d3_SpawnObject(int, const char*);
+void d3_SetNodePosition(Ent*, Vec3*);
+void d3_SetObjectRotation(Ent*, Vec3*);
 
 
 /* ADDRESS: GOLDTL 0x00443030 */
 /* ADDRESS: GOLDDE 0x0043b480 */
-char __cdecl d3_InitSceneLevel(Level* lv)
+char d3_InitSceneLevel(Level* lv)
 {
 	Ent* e;
 	int i;

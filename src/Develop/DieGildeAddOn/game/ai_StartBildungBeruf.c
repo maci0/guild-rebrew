@@ -13,18 +13,18 @@ typedef struct {
 	int f5;
 } AI_METHOD_OUT;
 
-int __cdecl ai_SelectBestMethod(int a, int b, int c, AI_METHOD_OUT* a4, AI_METHOD_OUT* a5);
-int* __cdecl gm_GetStatRecord(AI_STAT_RECORD* out, int id);
-int __cdecl he_StartHandlungSearch(int a, ...);
-int __cdecl gm_RandomMod(unsigned short a);
-int __cdecl gm_GetCitySkillAverage(int a);
-int __cdecl gm_CheckPrivilege(int a, char* obj, int* frame);
+int ai_SelectBestMethod(int a, int b, int c, AI_METHOD_OUT* a4, AI_METHOD_OUT* a5);
+int* gm_GetStatRecord(AI_STAT_RECORD* out, int id);
+int he_StartHandlungSearch(int a, ...);
+int gm_RandomMod(unsigned short a);
+int gm_GetCitySkillAverage(int a);
+int gm_CheckPrivilege(int a, char* obj, int* frame);
 extern float g_662a94; extern float flt_0_0; extern float g_66413c;
-int __cdecl gm_QueryEntities(int a, int b, int c, int d);
+int gm_QueryEntities(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00495fe0 */
 /* ADDRESS: GOLDDE 0x00484a80 */
-int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
+int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 {
 	union { AI_METHOD_OUT msg; float ratios[5]; } action;
 	AI_STAT_RECORD sel; AI_STAT_RECORD attributes; union { AI_METHOD_OUT msg; unsigned int values[5]; } extra;

@@ -1,15 +1,15 @@
 extern int g_772e7c;
 extern unsigned short gm_LocalPlayerSlot;
 
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_CollectBuildingStock(void *, void *, int);
-int __cdecl gm_CollectStockEntries(void *, void *, int);
-void __cdecl d3snd_PlaySoundEffect(int, int, int, int);
+unsigned short gm_RandomMod(int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_CollectBuildingStock(void *, void *, int);
+int gm_CollectStockEntries(void *, void *, int);
+void d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c3800 */
 /* ADDRESS: GOLDDE 0x004b12b0 */
-void __cdecl d3snd_PlayShopFavorGreeting(void *arg)
+void d3snd_PlayShopFavorGreeting(void *arg)
 {
 	int flag;
 	unsigned char slot[0xb8];

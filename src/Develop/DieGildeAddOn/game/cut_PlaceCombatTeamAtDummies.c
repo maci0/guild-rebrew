@@ -2,22 +2,22 @@
 extern char str_dummy_s_FERN_02i[19];
 extern char str_dummy_s_NAHK_02i[19];
 extern float d3_UnitAxisVectors[3];
-extern void *__cdecl gm_LookupEntityRecordIn32SlotTable(int);
-extern void *__cdecl gm_GetEquippedCombatGear(void *);
-extern int __cdecl sprintf(char *, unsigned long, int, int);
-extern void *__cdecl d3_FindSceneObject(int, int, int, char *);
-extern int __cdecl d3_TransformPoint(void *, void *, float *);
-extern char __cdecl d3sm_3D2SuperMap(void *, float *, int *, int *, float *);
-extern int __cdecl ch_FindWalkableCell(void *, float *, float *, int, int, int *, int *, int, int);
-extern int __cdecl d3_GridPointToWorld(void *, int, int, float *);
-extern int __cdecl ch_SetPosition(void *, float *, int);
-extern int __cdecl d3_TransformDirection(void *, float *, float *);
-extern float __cdecl d3_SignedPlanarAngle(float *, float *);
-extern void __cdecl d3_SetObjectRotation(void *, float *);
+extern void *gm_LookupEntityRecordIn32SlotTable(int);
+extern void *gm_GetEquippedCombatGear(void *);
+extern int sprintf(char *, unsigned long, int, int);
+extern void *d3_FindSceneObject(int, int, int, char *);
+extern int d3_TransformPoint(void *, void *, float *);
+extern char d3sm_3D2SuperMap(void *, float *, int *, int *, float *);
+extern int ch_FindWalkableCell(void *, float *, float *, int, int, int *, int *, int, int);
+extern int d3_GridPointToWorld(void *, int, int, float *);
+extern int ch_SetPosition(void *, float *, int);
+extern int d3_TransformDirection(void *, float *, float *);
+extern float d3_SignedPlanarAngle(float *, float *);
+extern void d3_SetObjectRotation(void *, float *);
 
 /* ADDRESS: GOLDTL 0x004d2c80 */
 /* ADDRESS: GOLDDE 0x004bff70 */
-void __cdecl cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
+void cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
 {
     char buf[0x100]; float direction[3], position[4], rotation[3], height;
     void *floor, *actor, *dummy, *p;

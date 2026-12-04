@@ -22,13 +22,13 @@ extern int g_1040494;
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
-int __cdecl d2_AllocateElement(void);
-int __cdecl d2_MeasureTextWidth(char* s, int font);
-void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
+int d2_AllocateElement(void);
+int d2_MeasureTextWidth(char* s, int font);
+void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 
 /* ADDRESS: GOLDTL 0x0046fdf0 */
 /* ADDRESS: GOLDDE 0x00463350 */
-int __cdecl d2_AddWindowText(int x, int y, char* text, int win)
+int d2_AddWindowText(int x, int y, char* text, int win)
 {
 	D2_WIN* w;
 	int id;

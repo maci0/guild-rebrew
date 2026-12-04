@@ -1,18 +1,18 @@
 extern void* vfs_RootDir;
 extern unsigned char g_6b85a4;
 
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-int __cdecl fcn_004011f0(void* stream, void* dst);
-void __cdecl CloseVfsStream(void* f);
-char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
-void __cdecl d3_AppendObjectSibling(char* object, char* sibling);
-void __cdecl d3_AttachSceneNode(char* object, char* child);
+void* vfs_Tfopen(const char*, const char*, void*);
+int fcn_004011f0(void* stream, void* dst);
+void CloseVfsStream(void* f);
+char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
+void d3_AppendObjectSibling(char* object, char* sibling);
+void d3_AttachSceneNode(char* object, char* child);
 
 /* Reads one object, or a list of objects, and attaches them under the parent. */
 extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDE 0x00440060 */
-int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
+int d3_LoadObjectFile(char* path, void* stream, char* parent)
 {
 	int magic;
 	int count;

@@ -6,20 +6,20 @@ extern int g_7f4c06;
 
 
 int sprintf(char*, const char*, ...);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ClearSceneState(void);
-void __cdecl gm_LoadCityMap(char*);
-void __cdecl ls_SaveGame(char*, char*, int);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl gm_ResetAllEntities(void);
-void __cdecl gm_CleanupObjectEntities(void);
-void __cdecl d3_ClearAllSceneContexts(void);
-int __cdecl main_GetLanguage(void);
+void d3_SelectSceneContext(int, int);
+void d3_ClearSceneState(void);
+void gm_LoadCityMap(char*);
+void ls_SaveGame(char*, char*, int);
+void gm_KillAllSpieler(void);
+void gm_ResetAllEntities(void);
+void gm_CleanupObjectEntities(void);
+void d3_ClearAllSceneContexts(void);
+int main_GetLanguage(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x00520aa0 */
 /* ADDRESS: GOLD 0x00532770 */
-void __cdecl main_LoadCitySelectionScene(char* name, int net)
+void main_LoadCitySelectionScene(char* name, int net)
 {
 	char path[0x104];
 

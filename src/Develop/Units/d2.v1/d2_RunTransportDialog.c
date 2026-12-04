@@ -47,24 +47,24 @@ extern char gm_TownTable[];
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl sprintf(char*, char*, ...);
-void __cdecl d2_SetBackgroundTexture(char*, int);
-void __cdecl d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ResetBuildingUiSlots(void);
-void __cdecl d2_SyncProduktionSlotGrid(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_DrawPanelFrame(int, int, int);
+int sprintf(char*, char*, ...);
+void d2_SetBackgroundTexture(char*, int);
+void d2_CreateButtonRow(int, int, Pick*, int, int, char*, char*);
+void d2_SetSlotVisibility(int, int);
+int gm_QueryEntities(int, int, int, int, int);
+int io_AppendText(char*, ...);
+void d2_ResetBuildingUiSlots(void);
+void d2_SyncProduktionSlotGrid(char*, int);
 
 /* Transport dialog: shows the export/import pick for building b and
  * redraws whenever the direction changes. */
-void __cdecl d2_RunTransportDialog(char* b)
+void d2_RunTransportDialog(char* b)
 {
 	int grp;
 	int a;

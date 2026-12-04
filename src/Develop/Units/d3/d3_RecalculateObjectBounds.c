@@ -30,7 +30,7 @@ typedef struct MeshBox {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044ce40 */
-void __cdecl d3_RecalculateObjectBounds(D3_MESH* object)
+void d3_RecalculateObjectBounds(D3_MESH* object)
 {
 	float radius;
 	float length;
@@ -116,7 +116,7 @@ void __cdecl d3_RecalculateObjectBounds(D3_MESH* object)
 #else
 /* ADDRESS: GOLDTL 0x0044a390 */
 /* ADDRESS: GOLDDE 0x00440970 */
-void __cdecl d3_RecalculateObjectBounds(MeshBox* m)
+void d3_RecalculateObjectBounds(MeshBox* m)
 {
 	Vert* v;
 	int i;

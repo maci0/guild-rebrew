@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef int (__stdcall* f)(int);
 
 extern int msx_Initialized;
-int __cdecl msx_GetSampleVolume(int key, int* out)
+int msx_GetSampleVolume(int key, int* out)
 {
 	int r = 0;
 

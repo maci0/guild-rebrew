@@ -2,13 +2,13 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004f3ba0 */
-int __cdecl gm_ConsumeRandomEntitySlotBit(ENTITY_SLOT* o)
+int gm_ConsumeRandomEntitySlotBit(ENTITY_SLOT* o)
 {
 	int has[4];
 	unsigned int flags;

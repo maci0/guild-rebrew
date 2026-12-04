@@ -10,7 +10,7 @@
 
 
 /* ADDRESS: GOLDDE 0x004e1880 */
-int __cdecl cm_FindFreeCrimeSlot(void)
+int cm_FindFreeCrimeSlot(void)
 {
 	int slot;
 	int i;

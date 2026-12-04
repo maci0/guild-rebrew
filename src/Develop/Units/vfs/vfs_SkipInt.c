@@ -1,9 +1,9 @@
 
 // vfs_SkipInt — vfs_ReadDword(arg, &x) with x=0.
 
-int __cdecl vfs_ReadDword(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
 
-void __cdecl vfs_SkipInt(void* a)
+void vfs_SkipInt(void* a)
 {
 	int x;
 	x = 0;

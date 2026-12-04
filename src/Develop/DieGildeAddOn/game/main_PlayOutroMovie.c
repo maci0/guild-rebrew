@@ -3,18 +3,18 @@ extern char g_67d67c[];
 extern char g_6a3658[];
 #include <stdio.h>
 
-int __cdecl main_InitComMovieState(void);
-void __cdecl ShutdownVideo(void);
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-void __cdecl main_RunFrameLoop(int, int);
-void __cdecl main_PumpWindowMessages(void);
-void __cdecl io_PollKeyboardInput(void);
-void __cdecl io_AcquireKeyboard(int);
-void __cdecl io_AcquireMouse(int);
-int __cdecl OpenMovieWindow(char*, void*, void*, int, int, int, int, int);
-int __cdecl PlayVideo(int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
+int main_InitComMovieState(void);
+void ShutdownVideo(void);
+void msx_FadeMasterVolumeIfTrackActive(float, int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+void main_RunFrameLoop(int, int);
+void main_PumpWindowMessages(void);
+void io_PollKeyboardInput(void);
+void io_AcquireKeyboard(int);
+void io_AcquireMouse(int);
+int OpenMovieWindow(char*, void*, void*, int, int, int, int, int);
+int PlayVideo(int);
+void d2_ReleaseOverlaySprite(unsigned char*);
 
 
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -28,7 +28,7 @@ extern char io_LastKeyScancode;
 
 /* ADDRESS: GOLDTL 0x005448e0 */
 /* ADDRESS: GOLDDE 0x0052b170 */
-void __cdecl main_PlayOutroMovie(void)
+void main_PlayOutroMovie(void)
 {
 	char buf[0x104];
 	unsigned char* h;

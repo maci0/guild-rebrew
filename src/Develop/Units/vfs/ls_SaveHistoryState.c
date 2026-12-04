@@ -16,10 +16,10 @@ typedef struct {
 extern char hst_HistoryTextActive;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned int __cdecl vfs_fwrite(void* p, int size, int n, void* file);
+unsigned int vfs_fwrite(void* p, int size, int n, void* file);
 
 /* ADDRESS: GOLDDE 0x0050a6f0 */
-int __cdecl ls_SaveHistoryState(void* file)
+int ls_SaveHistoryState(void* file)
 {
 	int v;
 	int i;

@@ -4,11 +4,11 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl d3_FreeObjectAnimation(void*);
-void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);
+void d3_FreeObjectAnimation(void*);
+void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
 /* ADDRESS: GOLDDE 0x00404b00 */
-void __cdecl ch_AnimateCameraView(char* a1, int view, int a3)
+void ch_AnimateCameraView(char* a1, int view, int a3)
 {
 	float a[3];
 	float b[4];

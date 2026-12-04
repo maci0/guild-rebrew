@@ -2,24 +2,24 @@
 
 #include "Develop/client_types.h"
 
-extern void __cdecl he_FreeAction(char*);
-extern char* __cdecl gm_LookupEntityRecordById(int);
-extern void __cdecl he_AssignActionSlot(int, int, int, char*);
-extern void __cdecl cm_SendCancelCharacterActions(int);
-extern int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-extern int __cdecl cm_SendSetHE(int, char*);
-extern char* __cdecl he_StartHandlungSearch(int, int, int);
-extern char* __cdecl he_fn_Handlung(void);
-extern unsigned short __cdecl gm_RandomMod(unsigned short);
+extern void he_FreeAction(char*);
+extern char* gm_LookupEntityRecordById(int);
+extern void he_AssignActionSlot(int, int, int, char*);
+extern void cm_SendCancelCharacterActions(int);
+extern int ch_StartMovement(int, int, int, char*, int, char*);
+extern int cm_SendSetHE(int, char*);
+extern char* he_StartHandlungSearch(int, int, int);
+extern char* he_fn_Handlung(void);
+extern unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int __cdecl cm_GetCommandStatus(int);
-extern char* __cdecl cm_GetCommandResult(int);
-extern int __cdecl cut_FindCutsceneById(int);
-extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
-extern void __cdecl d3_TransformPoint(char*, char*, float*);
-extern void __cdecl he_CharacterBehavior(char*, int);
-extern void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-extern int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+extern int cm_GetCommandStatus(int);
+extern char* cm_GetCommandResult(int);
+extern int cut_FindCutsceneById(int);
+extern char* d3_FindSceneObject(int, int, int, char*);
+extern void d3_TransformPoint(char*, char*, float*);
+extern void he_CharacterBehavior(char*, int);
+extern void gm_AddTime(pos14_7f4c00*, int, int, int);
+extern int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 extern pos14_7f4c00 gm_GameTime;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x53a520: addresses read from its body (D18) */
@@ -29,7 +29,7 @@ extern pos14_7f4c00 gm_GameTime;
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDE 0x0053a520 */
-void __cdecl he_RunUmlandPatrol(char* obj)
+void he_RunUmlandPatrol(char* obj)
 {
 	unsigned char msg[0x114];
 	pos14_7f4c00 stamp;

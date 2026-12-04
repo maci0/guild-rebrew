@@ -5,23 +5,23 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 extern char gm_EntityIdField[];
 
-int __cdecl gm_CompareGameTime(void*, char*);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-int __cdecl cm_AppendPacketFieldValue(unsigned char, unsigned char, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-int __cdecl gm_FindBuildingOwner(int);
-int __cdecl gm_FindBuildingPrimarySlot(void*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+int gm_CompareGameTime(void*, char*);
+void gm_AddTime(void*, int, int, int);
+int gm_ResolveEntityById(void**, void**, void**, int);
+void ReportClientMessage(const char*);
+void he_FreeAction(char*);
+void cm_BeginPacketFieldDelta(char*, int);
+int cm_AppendPacketFieldValue(unsigned char, unsigned char, int, void*);
+void cm_RequestChangeAttribute(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+int gm_FindBuildingOwner(int);
+int gm_FindBuildingPrimarySlot(void*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDTL 0x0055ffe0 */
 /* ADDRESS: GOLDDE 0x005461b0 */
-void __cdecl he_RunLagerErweitern(char* action)
+void he_RunLagerErweitern(char* action)
 {
 	char* q;
 	char buf[1024];

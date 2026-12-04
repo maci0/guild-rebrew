@@ -18,7 +18,7 @@ extern char* lpObjektePROT;
  
 
 /* ADDRESS: GOLDTL 0x00487d80 */
-void __cdecl ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n)
+void ai_CountProductionGoodsKinds(int* ca, int* cb, PRODUCTION_GOODS_RECORD* n)
 {
 	int i;
 	GOODS_PLAN_ENTRY* s;

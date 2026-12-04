@@ -27,21 +27,21 @@ typedef struct {
 extern __int64 gm_TargetPersonTypeMask;
 extern char s_6accdc[];
 
-int __cdecl amt_GetRoleTemplate(int, Info*);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+int amt_GetRoleTemplate(int, Info*);
+unsigned char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-void __cdecl cm_SendLogAction(char*);
-int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl cm_SendTraceEnd(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-unsigned short* __cdecl d2_RunOfficeListDialog(int, Req*, char*, char*, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_ShowModalMessageBox(char*, int);
+void cm_SendLogAction(char*);
+int cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+int cm_SendTraceEnd(char*);
+void io_FormatTextBuffer(char*, int, ...);
+unsigned short* d2_RunOfficeListDialog(int, Req*, char*, char*, int);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void d2_ShowModalMessageBox(char*, int);
 
 /* ADDRESS: GOLDDE 0x005b81b0 */
-int __cdecl d2_ShowAbsetzenDialog(unsigned char* e, int* o)
+int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 {
 	Info x;
 	Req req;

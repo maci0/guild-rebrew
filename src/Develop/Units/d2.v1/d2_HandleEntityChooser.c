@@ -22,14 +22,14 @@ extern unsigned char* d2_InteriorBuilding;
 extern char* d2_VisitedBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-unsigned char* __cdecl d2_RunCityScrollMapDialog(int, Query*, int, int, int);
-int __cdecl gm_CheckEntityType(unsigned char*);
-void __cdecl d2_EnterBuildingObjekt(unsigned char*, int, char*);
-unsigned char __cdecl gm_GetEntityUiFlags(int, unsigned char*, int, int);
-void __cdecl d3_FocusCameraOnEntity();
+unsigned char* d2_RunCityScrollMapDialog(int, Query*, int, int, int);
+int gm_CheckEntityType(unsigned char*);
+void d2_EnterBuildingObjekt(unsigned char*, int, char*);
+unsigned char gm_GetEntityUiFlags(int, unsigned char*, int, int);
+void d3_FocusCameraOnEntity();
 
 /* ADDRESS: GOLDDE 0x0057f2b0 */
-void __cdecl d2_HandleEntityChooser(void)
+void d2_HandleEntityChooser(void)
 {
 	Query q;
 	unsigned char* e;

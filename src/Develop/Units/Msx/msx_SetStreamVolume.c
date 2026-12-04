@@ -2,11 +2,11 @@ __declspec(dllimport) int __stdcall AIL_set_stream_volume(int, int);
 extern int msx_Initialized;
 
 
-int __cdecl msx_FindStreamIndex(int);
+int msx_FindStreamIndex(int);
 typedef int (__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425340 */
-int __cdecl msx_SetStreamVolume(int streamHandle, int volume)
+int msx_SetStreamVolume(int streamHandle, int volume)
 {
 	int r = 0;
 

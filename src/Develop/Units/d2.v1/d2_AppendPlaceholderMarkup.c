@@ -46,21 +46,21 @@ extern char g_6a238c[];
 extern char g_6a238e[];
 
 int sprintf(char*, const char*, ...);
-int __cdecl io_SelectDelimitedString(char*, int, int);
-int __cdecl atoi(char*);
-int __cdecl io_CopyTrailingDigits(char*, int, char*);
-int __cdecl main_GetLanguage(void);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl ReportClientMessage(char*);
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_PackGameTime(void*, void*);
-int __cdecl gm_GetSeasonFromDate(void*, int);
-int __cdecl _ltoa(long, char*, int);
-int __cdecl __isctype(int, int);
+int io_SelectDelimitedString(char*, int, int);
+int atoi(char*);
+int io_CopyTrailingDigits(char*, int, char*);
+int main_GetLanguage(void);
+int d2_ClearWindowChildren(int, int);
+int d2_SetForm(int, int);
+int ReportClientMessage(char*);
+int gm_RandomMod(int);
+int gm_PackGameTime(void*, void*);
+int gm_GetSeasonFromDate(void*, int);
+int _ltoa(long, char*, int);
+int __isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x0051c840 */
-int __cdecl d2_AppendPlaceholderMarkup(int id)
+int d2_AppendPlaceholderMarkup(int id)
 {
 	int base;
 	int state;

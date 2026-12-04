@@ -1,15 +1,15 @@
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_FindCityItemHolder(int id);
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-int __cdecl gm_GetMsgField(char* g, char* s);
-int __cdecl gm_GetSeasonTreasury(int a, unsigned char k);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
+char* gm_FindCityItemHolder(int id);
+char* gm_QueryEntities(int a, int b, int c, int d);
+int gm_GetMsgField(char* g, char* s);
+int gm_GetSeasonTreasury(int a, unsigned char k);
+float gm_GetSeasonPrice(int id, unsigned char k);
 
 /* ADDRESS: GOLD 0x0049c780 */
 /* ADDRESS: GOLDTL 0x0049c1c0 */
 /* ADDRESS: GOLDDE 0x0048ac00 */
-int __cdecl ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
+int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
 {
 	char* g;
 	char* s;

@@ -12,12 +12,12 @@ typedef struct {
 
 extern int d3_ActiveScene;
 
-int __cdecl d3_CollectSceneObjectsByName(char*, pickctx*);
-void __cdecl d3_VisitSceneObjects(int, int, int, int(__cdecl*)(char*, pickctx*), pickctx*);
-unsigned short __cdecl gm_RandomMod(int);
+int d3_CollectSceneObjectsByName(char*, pickctx*);
+void d3_VisitSceneObjects(int, int, int, int(*)(char*, pickctx*), pickctx*);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x004aa980 */
-char* __cdecl d3_PickRandomSceneObjectByName(char* name)
+char* d3_PickRandomSceneObjectByName(char* name)
 {
 	pickctx c;
 

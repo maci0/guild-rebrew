@@ -19,19 +19,19 @@ extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6a3f8c[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateRadioGroup(int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ShowChooseProfessionDialog(void);
-void __cdecl d2_UpdateRadioGroup(int);
-char __cdecl gm_GetRangeStatId(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_CreateRadioGroup(int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_AddToRadioGroup(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_ShowChooseProfessionDialog(void);
+void d2_UpdateRadioGroup(int);
+char gm_GetRangeStatId(int, int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
@@ -50,13 +50,13 @@ extern int g_774a38;
 extern char* d2_LobbyLocalPlayerEntry;
 extern char* g_14b5d58;
 
-char* __cdecl d2_GetCurrentTextLogRecord(void);
-char* __cdecl d2_NextTextLogRecord(void);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl d2_UpdateWindowScroll(int);
+char* d2_GetCurrentTextLogRecord(void);
+char* d2_NextTextLogRecord(void);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+D3_OBJECT_VIEW_TL* d3_GetSceneEntry(int);
+int sprintf(char*, const char*, ...);
+void d2_UpdateWindowScroll(int);
 
 #if defined(REBREW_GOLD)
 #define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_04c)
@@ -77,7 +77,7 @@ void __cdecl d2_UpdateWindowScroll(int);
 #endif
 
 /* ADDRESS: GOLDTL 0x00593ff0 */
-int __cdecl d2_ChooseProfession(int a1)
+int d2_ChooseProfession(int a1)
 {
 	int grp;
 	int r;
@@ -144,7 +144,7 @@ int __cdecl d2_ChooseProfession(int a1)
 
 /* ADDRESS: GOLDTL 0x005941e0 */
 /* ADDRESS: GOLDDE 0x00579ca0 */
-void __cdecl d2_RefreshNetLobbyChatLog(void)
+void d2_RefreshNetLobbyChatLog(void)
 {
 	char buf[0x160];
 	int last;

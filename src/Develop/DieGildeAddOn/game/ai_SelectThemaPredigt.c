@@ -1,19 +1,19 @@
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short __cdecl gm_RandomMod(unsigned short n);
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl amt_GetRoleTemplate(int kind, int* out);
-int __cdecl amt_FindOfficeSlotsByKind(int kind, int max, void* out);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned int __cdecl gm_FindEntityCandidatesInRange(unsigned short* a0, unsigned int a1, unsigned int* a2,
+unsigned short gm_RandomMod(unsigned short n);
+char* gm_LookupEntityRecordById(int id);
+int amt_GetRoleTemplate(int kind, int* out);
+int amt_FindOfficeSlotsByKind(int kind, int max, void* out);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned int gm_FindEntityCandidatesInRange(unsigned short* a0, unsigned int a1, unsigned int* a2,
 				  float a3, float a4, unsigned short* a5);
-void __cdecl cm_BeginPacketFieldDelta(char* obj, int id);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_BeginPacketFieldDelta(char* obj, int id);
+void cm_AppendPacketFieldDelta(int a, int b, int offset, void* value);
+void cm_RequestChangeAttribute(void);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00493200 */
 /* ADDRESS: GOLDDE 0x00482050 */
-int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
+int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 {
 	char slots[0x90];
 	char* pick;

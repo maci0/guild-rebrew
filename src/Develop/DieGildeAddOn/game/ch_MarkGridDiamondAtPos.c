@@ -1,10 +1,10 @@
 
 
 extern char tp_ch_PathGrid[];
-char __cdecl d3sm_3D2SuperMap(int rec, int key, int* a, int* b, int* c);
-int __cdecl ch_MarkGridDiamond(int a, int b, unsigned char id, int x, int y);
+char d3sm_3D2SuperMap(int rec, int key, int* a, int* b, int* c);
+int ch_MarkGridDiamond(int a, int b, unsigned char id, int x, int y);
 
-int __cdecl ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
+int ch_MarkGridDiamondAtPos(int key, unsigned char id, int x, int y)
 {
 	int a;
 	int b;

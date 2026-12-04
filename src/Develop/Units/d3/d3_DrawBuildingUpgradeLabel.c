@@ -5,10 +5,10 @@ extern char str_gate[5];
 extern char str_s_s[6];
 extern char* txt_HoverEnterBuildingHint;
 
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-void* __cdecl gm_QueryEntities(int, int, ...);
-char __cdecl d3_GetObjectScreenRect(void*, int*);
-void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+unsigned short* gm_NextEntityQueryMatch(void);
+void* gm_QueryEntities(int, int, ...);
+char d3_GetObjectScreenRect(void*, int*);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
 #if defined(REBREW_GOLD)
 #define UPGRADE_99EC10 0x91aaf0
@@ -28,7 +28,7 @@ void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #endif
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDE 0x0051b0d0 */
-void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
+void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 {
 	int rc[4];
 	char key[0x60];

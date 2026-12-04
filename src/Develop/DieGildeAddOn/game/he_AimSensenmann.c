@@ -14,10 +14,10 @@ struct vec4 {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_665ea0;
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 
-void __cdecl d3_TransformPoint(char*, char*, struct vec4*);
-float __cdecl d3_WrapYawDelta(struct vec4*, char*);
+void d3_TransformPoint(char*, char*, struct vec4*);
+float d3_WrapYawDelta(struct vec4*, char*);
 
 #ifdef REBREW_GOLD
 #define SENSEN_MODEL_READY_OFF 0x10
@@ -26,7 +26,7 @@ float __cdecl d3_WrapYawDelta(struct vec4*, char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x0053ed30 */
-int __cdecl he_AimSensenmann(HE_ACTION_RECORD* u)
+int he_AimSensenmann(HE_ACTION_RECORD* u)
 {
 	BUILDING_RECORD* x;
 	struct vec4 b;

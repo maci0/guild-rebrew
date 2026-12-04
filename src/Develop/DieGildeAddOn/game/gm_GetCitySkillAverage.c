@@ -3,7 +3,7 @@ extern unsigned char gm_CitySkillAverages[16];
 /* ADDRESS: GOLD 0x004f97a0 */
 /* ADDRESS: GOLDTL 0x004fbd20 */
 /* ADDRESS: GOLDDE 0x004e7970 */
-unsigned char __cdecl gm_GetCitySkillAverage(int index)
+unsigned char gm_GetCitySkillAverage(int index)
 {
 	if (index >= 5) {
 		return 0x7e;

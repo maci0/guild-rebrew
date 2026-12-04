@@ -11,7 +11,7 @@ typedef struct DevData16 {
    DATA TODO: 0x14673cc, 0x1468410, 0x14681c0, 0x1468420, 0x6310c0, 0x6310e0,
    0x631098 and 0x6333d8 have no Gold definition, so raw addresses stay. */
 /* ADDRESS: GOLD 0x004112e0 */
-void __cdecl io_PollKeyboardInput(void)
+void io_PollKeyboardInput(void)
 {
 	DevData16 ev;
 	unsigned int n;
@@ -107,7 +107,7 @@ extern int io_RepeatKeyTick;
  * once. */
 /* ADDRESS: GOLDTL 0x004124b0 */
 /* ADDRESS: GOLDDE 0x00411000 */
-void __cdecl io_PollKeyboardInput(void)
+void io_PollKeyboardInput(void)
 {
 	DevData ev;
 	unsigned int n;

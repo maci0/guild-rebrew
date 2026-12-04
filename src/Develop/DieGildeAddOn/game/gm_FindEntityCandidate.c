@@ -21,11 +21,11 @@ typedef struct Query {
 extern char* ai_FeudTargetEntity;
 extern unsigned int gm_EntityCandidateCount;
 
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-ENTITY_CANDIDATE* __cdecl gm_StepEntityCandidateRing(void);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 
 /* ADDRESS: GOLDDE 0x00493ea0 */
-int __cdecl gm_FindEntityCandidate(unsigned short* actor, int queryFlags, unsigned int excludedCount, char* excludedIds, float minScore, float maxScore, unsigned short* outId)
+int gm_FindEntityCandidate(unsigned short* actor, int queryFlags, unsigned int excludedCount, char* excludedIds, float minScore, float maxScore, unsigned short* outId)
 {
 	Query query;
 	unsigned int len;

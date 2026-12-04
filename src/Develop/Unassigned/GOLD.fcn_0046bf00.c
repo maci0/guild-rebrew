@@ -1,8 +1,8 @@
-int __cdecl d2_CreateTextButton(int, int, int, int);
-int __cdecl d2_AddWindowChild(int, int);
+int d2_CreateTextButton(int, int, int, int);
+int d2_AddWindowChild(int, int);
 
 /* ADDRESS: GOLD 0x0046bf00 */
-int __cdecl fcn_0046bf00(int a, int b, int c, int d, int i)
+int fcn_0046bf00(int a, int b, int c, int d, int i)
 {
 	int base;
 	int r;

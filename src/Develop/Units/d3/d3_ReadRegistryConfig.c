@@ -22,12 +22,12 @@ typedef struct {
 } D3dRegCfg_44c940;
 // SIZE 0x58
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
+int io_OpenRegistryKey(const char* sub, int mode);
 #include "Develop/DieGildeAddOn/game/client_input.h"
-int __cdecl io_ReadRegistryString(int h, const char* name, char* out);
-int __cdecl io_TryReadRegistryFloat(int h, const char* name, float* out);
-void __cdecl io_CloseRegistryKey(int h);
-int __cdecl strcmpi(const char* a, const char* b);
+int io_ReadRegistryString(int h, const char* name, char* out);
+int io_TryReadRegistryFloat(int h, const char* name, float* out);
+void io_CloseRegistryKey(int h);
+int strcmpi(const char* a, const char* b);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -35,7 +35,7 @@ int __cdecl strcmpi(const char* a, const char* b);
 /* Reads the Direct3D screen and window options from the registry over the
  * defaults. */
 /* ADDRESS: GOLDTL 0x0044c940 */
-char __cdecl d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c940* def)
+char d3_ReadRegistryConfig(D3dRegCfg_44c940* cfg, const char* key, D3dRegCfg_44c940* def)
 {
 	int v;
 	int n;

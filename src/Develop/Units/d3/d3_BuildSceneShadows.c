@@ -22,11 +22,11 @@ extern char* g_6b86ec;
 extern char* g_1041d00;
 extern float g_1052c00[16];
 
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
-void __cdecl d3_ProjectNodeShadows(char*);
+void d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_ProjectNodeShadows(char*);
 
 /* ADDRESS: GOLDDE 0x0044c610 */
-void __cdecl d3_BuildSceneShadows(void)
+void d3_BuildSceneShadows(void)
 {
 	char* p;
 

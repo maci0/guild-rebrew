@@ -7,24 +7,24 @@ extern unsigned char gm_ActiveTownIndex;
 extern unsigned short g_7f3ee4;
 extern int g_90d520[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_CompareGameTime(char*, int);
-int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl gm_CollectTradeItemsByKind(int);
-void __cdecl io_FormatTextBuffer(char*, int, int, int, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+unsigned short gm_RandomMod(unsigned short);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void he_FreeAction(char*);
+int gm_CompareGameTime(char*, int);
+int gm_ResolveEntityById(void**, void**, void**, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+char* gm_QueryEntities(int, int, int, int);
+void gm_CollectTradeItemsByKind(int);
+void io_FormatTextBuffer(char*, int, int, int, int);
+void he_AssignActionSlot(int, int, int, int);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 /* Advances a message action through its states, resolves the sender entity
  * and updates the message-table entry it belongs to. */
 /* ADDRESS: GOLDTL 0x00572a50 */
 /* ADDRESS: GOLDDE 0x005589e0 */
-void __cdecl he_RunResourceSuchen(char* obj)
+void he_RunResourceSuchen(char* obj)
 {
 	BUILDING_RECORD* ref1;
 	OBJECT_INSTANCE* ref2;

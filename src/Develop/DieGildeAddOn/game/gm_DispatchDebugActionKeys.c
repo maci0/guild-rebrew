@@ -15,20 +15,20 @@ typedef struct {
 } Blk24;
 // SIZE 0x18
 
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl ai_StartGraveyardOwner(int, char*, int, Blk24*, Blk24*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_ComputeCannonShot(char*, char*, int);
-int __cdecl ai_FireCannonVolley(char*, char*);
-void __cdecl d2_OpenBlutracheDialog(char*);
-void __cdecl d2_ShowBlutracheDialog(int);
-void __cdecl d2_RunEhrerbietungDialog(int);
-void __cdecl d2_RunKanoneUI(int);
-int __cdecl d2_RunCardGameDialog(void);
+char* gm_LookupEntityRecordById(int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+int ai_StartGraveyardOwner(int, char*, int, Blk24*, Blk24*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+int gm_ComputeCannonShot(char*, char*, int);
+int ai_FireCannonVolley(char*, char*);
+void d2_OpenBlutracheDialog(char*);
+void d2_ShowBlutracheDialog(int);
+void d2_RunEhrerbietungDialog(int);
+void d2_RunKanoneUI(int);
+int d2_RunCardGameDialog(void);
 
 /* ADDRESS: GOLDTL 0x005359c0 */
-int __cdecl gm_DispatchDebugActionKeys(void)
+int gm_DispatchDebugActionKeys(void)
 {
 	char* o;
 	char* e;

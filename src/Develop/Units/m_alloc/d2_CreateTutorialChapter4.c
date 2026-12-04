@@ -25,15 +25,15 @@ extern char g_6a8fe8[];
 extern char g_6a8ffc[];
 extern int g_774a08;
 
-int* __cdecl m_alloc(int size, char* tag);
-void __cdecl d2_FreeTutorialNodes(int*);
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
-void __cdecl d2_UpdateTutCh4Cat12Msg10Step(void);
-void __cdecl d2_GrantTutorialGold(void);
-void __cdecl d2_FocusTutorialBuilding0x12(void);
+int* m_alloc(int size, char* tag);
+void d2_FreeTutorialNodes(int*);
+int sb_LoadLocalizedSampleBank(char*, int);
+void d2_UpdateTutCh4Cat12Msg10Step(void);
+void d2_GrantTutorialGold(void);
+void d2_FocusTutorialBuilding0x12(void);
 
 /* ADDRESS: GOLDDE 0x005690a0 */
-int* __cdecl d2_CreateTutorialChapter4(void)
+int* d2_CreateTutorialChapter4(void)
 {
 	int* first;
 	int* p;

@@ -1,16 +1,16 @@
 extern char g_14ab9e0[];
 extern char sv_ClickedObjekt[];
-extern void __cdecl d2_ClearStatusTextSlots(void);
-extern int __cdecl RegisterStatusText(char* name, int a, int b);
-extern int __cdecl main_RunFrameLoop(int fn, int delay);
-extern void __cdecl d2_RunKerkermeisterBribeDialog(char* obj);
+extern void d2_ClearStatusTextSlots(void);
+extern int RegisterStatusText(char* name, int a, int b);
+extern int main_RunFrameLoop(int fn, int delay);
+extern void d2_RunKerkermeisterBribeDialog(char* obj);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #define SOUND_FLAG (*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c))
 
 /* ADDRESS: GOLDTL 0x005ad260 */
 /* ADDRESS: GOLDDE 0x00591d70 */
-void __cdecl d2_RunKerkermeisterMenu(char* obj)
+void d2_RunKerkermeisterMenu(char* obj)
 {
 	int handle;
 	int wait;

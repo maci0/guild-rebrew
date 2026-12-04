@@ -17,19 +17,19 @@ typedef struct {
     float value;
 } Msg_49dd90;
 
-extern int __cdecl gm_FindPublicTreasury(int a0);
-extern int __cdecl ai_FindEntityInFavorRange(unsigned short *a0, int a1, int a2, int a3, int a4, float a5, int *a6);
-extern int __cdecl gm_ResolveEntityById(void **a0, void **a1, void **a2, int a3);
-extern int __cdecl gm_SumQueryEntryValues(int a0, unsigned char a1);
-extern unsigned short __cdecl gm_RandomMod(int a0);
-extern int __cdecl ai_SelectBestMethod(int a0, int a1, int a2, void *a3, void *a4);
-extern int __cdecl ai_FindMissingBuildingUpgrade(void *a0, void *a1, char *a2, int a3);
-extern float __cdecl gm_GetCityStatsSummary(float *a0);
-extern int __cdecl gm_GetTypeProductValue(int a0);
+extern int gm_FindPublicTreasury(int a0);
+extern int ai_FindEntityInFavorRange(unsigned short *a0, int a1, int a2, int a3, int a4, float a5, int *a6);
+extern int gm_ResolveEntityById(void **a0, void **a1, void **a2, int a3);
+extern int gm_SumQueryEntryValues(int a0, unsigned char a1);
+extern unsigned short gm_RandomMod(int a0);
+extern int ai_SelectBestMethod(int a0, int a1, int a2, void *a3, void *a4);
+extern int ai_FindMissingBuildingUpgrade(void *a0, void *a1, char *a2, int a3);
+extern float gm_GetCityStatsSummary(float *a0);
+extern int gm_GetTypeProductValue(int a0);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
 /* ADDRESS: GOLDDE 0x0048c7c0 */
-int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg_49dd90 *a3, Msg_49dd90 *a4)
+int ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg_49dd90 *a3, Msg_49dd90 *a4)
 {
     BUILDING_RECORD* targetEntity;
     float v15[10];

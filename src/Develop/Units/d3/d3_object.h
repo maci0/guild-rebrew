@@ -118,11 +118,11 @@ typedef struct D3_OBJECT {
     int unbekannt_224;
 } D3_OBJECT;
 
-void __cdecl d3_UnlinkObject(D3_OBJECT* object);
-void __cdecl d3_RemoveObjectFromList(D3_OBJECT* object);
-char __cdecl d3_DestroyObject(D3_OBJECT* object);
-void __cdecl d3_CleanupObjectDrawData(D3_OBJECT* object);
-void __cdecl d3_CleanupObjectAuxSlots(D3_OBJECT* object);
+void d3_UnlinkObject(D3_OBJECT* object);
+void d3_RemoveObjectFromList(D3_OBJECT* object);
+char d3_DestroyObject(D3_OBJECT* object);
+void d3_CleanupObjectDrawData(D3_OBJECT* object);
+void d3_CleanupObjectAuxSlots(D3_OBJECT* object);
 
 #ifdef REBREW_GOLD
 /* Declaration views of the list sentinel and its pointer field at +0x1f4.
@@ -131,76 +131,76 @@ void __cdecl d3_CleanupObjectAuxSlots(D3_OBJECT* object);
 extern char d3_SceneRootSentinel[];
 /* ADDRESS: GOLD 0x00fc28f4 */
 extern char* d3_SceneRootSentinelTail;
-void __cdecl d3_RegisterSceneObject(char* object);
+void d3_RegisterSceneObject(char* object);
 #endif
 
 #ifndef REBREW_SERVER
-int __cdecl FindTableEntryIndex(int value, int* p);
-int __cdecl PreloadAnim(char*** arg1, char** arg2);
-void __cdecl cut_CleanupCombatScene(int dlg);
-char __cdecl d3_CollectConquerNode(int node);
-char __cdecl d3_DisposeSceneContext(int idx);
-char __cdecl d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float keyFraction);
-unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float* outx, float* outy);
-short __cdecl d3_ReleaseBackBuffer(void);
-char __cdecl d3_ResetGraphicsDevice(void);
-void __cdecl d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int maxSize, int unused2, int unused3, char formatFlag, char tryAdditionalModes, int shadowDepth);
-void __cdecl d3_SetObjectBasePath(int path);
-char __cdecl d3_SetSubObjectVisibleCallback(char* o, char on);
-unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick);
-int __cdecl d3_UpdateCameraFromMouse(void);
-int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now);
-char __cdecl d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int* outCol, int* outRow);
-char __cdecl d3_AccumulateObjectMemorySize(int object, int* state);
-char __cdecl d3_CollectEnemyWareNode(char* node, char* entity);
-void __cdecl d3_CopyOctreePalette(char* out_palette);
-int __cdecl d3_GetSceneMemorySize(int mask, int flags, char keep);
-void __cdecl d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b);
+int FindTableEntryIndex(int value, int* p);
+int PreloadAnim(char*** arg1, char** arg2);
+void cut_CleanupCombatScene(int dlg);
+char d3_CollectConquerNode(int node);
+char d3_DisposeSceneContext(int idx);
+char d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float keyFraction);
+unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float* outx, float* outy);
+short d3_ReleaseBackBuffer(void);
+char d3_ResetGraphicsDevice(void);
+void d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int maxSize, int unused2, int unused3, char formatFlag, char tryAdditionalModes, int shadowDepth);
+void d3_SetObjectBasePath(int path);
+char d3_SetSubObjectVisibleCallback(char* o, char on);
+unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick);
+int d3_UpdateCameraFromMouse(void);
+int d3_UpdateRockDebrisParticles(char* obj, int now);
+char d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int* outCol, int* outRow);
+char d3_AccumulateObjectMemorySize(int object, int* state);
+char d3_CollectEnemyWareNode(char* node, char* entity);
+void d3_CopyOctreePalette(char* out_palette);
+int d3_GetSceneMemorySize(int mask, int flags, char keep);
+void d3_ReadAnimFramePose(int unused, char* obj, int idx, int* a, int* b);
 #endif
 
 #ifndef REBREW_SERVER
-void __cdecl d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra);
-void __cdecl d3_ResetMorphExt(char* a, int v);
-char __cdecl d3_SetObjectColorBytes(char* object, char* rgb);
-char __cdecl d3_SetTextureFormatAndReload(char* a, int v);
+void d3_DispatchBinaryChunks(void* stream, int* table, int kind, void* extra);
+void d3_ResetMorphExt(char* a, int v);
+char d3_SetObjectColorBytes(char* object, char* rgb);
+char d3_SetTextureFormatAndReload(char* a, int v);
 #endif
 
 #ifndef REBREW_SERVER
-void __cdecl d3_ReparentFackelLights(int x);
-char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow);
-void __cdecl d3_InitBuildingSceneAnimRates(char* o);
-void __cdecl d3_ReleaseTerrainSurfaces(char* o);
+void d3_ReparentFackelLights(int x);
+char d3_UpdateBloodSprayParticles(char* a0, int timeNow);
+void d3_InitBuildingSceneAnimRates(char* o);
+void d3_ReleaseTerrainSurfaces(char* o);
 #endif
 
 #ifndef REBREW_SERVER
-void __cdecl d3snd_PlayNamedSceneSound(char* p);
-void __cdecl d3_SaveFloor(void* stream, char* model);
-void __cdecl d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b);
-int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2);
-char __cdecl d3_BindAnimTrackNodes(char* obj);
-char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
-void __cdecl d3_ResetRenderStates(unsigned char* flags);
-int __cdecl d3_ResolveSceneObjectProtoId(char* obj);
-void __cdecl d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned char b);
+void d3snd_PlayNamedSceneSound(char* p);
+void d3_SaveFloor(void* stream, char* model);
+void d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b);
+int d3_AlignObjectToTerrain(char* self, int arg1, int arg2);
+char d3_BindAnimTrackNodes(char* obj);
+char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
+void d3_ResetRenderStates(unsigned char* flags);
+int d3_ResolveSceneObjectProtoId(char* obj);
+void d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned char b);
 #endif
 
 #ifndef REBREW_SERVER
-int __cdecl d3snd_SelectVoiceCode(unsigned value, int mode);
-void __cdecl d3_ResetMemoryCountFlags(unsigned int flags);
-char __cdecl d3_InterpolateSceneFog(unsigned int slotA, unsigned int slotB, float t);
+int d3snd_SelectVoiceCode(unsigned value, int mode);
+void d3_ResetMemoryCountFlags(unsigned int flags);
+char d3_InterpolateSceneFog(unsigned int slotA, unsigned int slotB, float t);
 #endif
 
 #ifndef REBREW_SERVER
 struct Ent;
-char __cdecl d3_ReparentObject(struct Ent* e, struct Ent* parent);
-int __cdecl d3_ApplyGammaRamp(void);
-void __cdecl d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint);
-void __cdecl d3_SetObjectPosition(char* o, int* v);
+char d3_ReparentObject(struct Ent* e, struct Ent* parent);
+int d3_ApplyGammaRamp(void);
+void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint);
+void d3_SetObjectPosition(char* o, int* v);
 #endif
 
 /* Client-only callers; declared in server sources these move server code. */
 #ifndef REBREW_SERVER
-void __cdecl d3snd_StopObjectVoice(char* sound_obj);
+void d3snd_StopObjectVoice(char* sound_obj);
 #endif
 
 #endif

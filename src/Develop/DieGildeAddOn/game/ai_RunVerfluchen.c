@@ -7,13 +7,13 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_SendCopyEntityData(char* msg);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDTL 0x004abb10 */
 /* ADDRESS: GOLDDE 0x00499e50 */
-int __cdecl ai_RunVerfluchen(char* actor, char* action)
+int ai_RunVerfluchen(char* actor, char* action)
 {
 	char msg[0xf8];
 

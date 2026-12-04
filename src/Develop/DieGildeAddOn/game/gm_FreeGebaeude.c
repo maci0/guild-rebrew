@@ -13,13 +13,13 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-void __cdecl hp_RemoveProdEntry(int h);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl gv_FreeFieldAllocs(int* slot);
+void hp_RemoveProdEntry(int h);
+void m_FreeTracked(void* p);
+void gv_FreeFieldAllocs(int* slot);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004ef4b0 */
-int __cdecl gm_FreeGebaeude(unsigned char* o)
+int gm_FreeGebaeude(unsigned char* o)
 {
 	int i;
 

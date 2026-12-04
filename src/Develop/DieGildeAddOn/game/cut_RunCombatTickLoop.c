@@ -4,14 +4,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_UpdateCameraAtScreenEdges(void);
-void __cdecl cut_UpdateCombatHoverTarget(void);
-void __cdecl cut_UpdateActiveBombs(void);
-void __cdecl d3_UpdateMineExplosions(void);
-void __cdecl cut_UpdateCombatEffects(void);
+int main_RunFrameLoop(void*, int);
+void d3_UpdateCameraAtScreenEdges(void);
+void cut_UpdateCombatHoverTarget(void);
+void cut_UpdateActiveBombs(void);
+void d3_UpdateMineExplosions(void);
+void cut_UpdateCombatEffects(void);
 
-void __cdecl cut_RunCombatTickLoop(int dur)
+void cut_RunCombatTickLoop(int dur)
 {
 	int start;
 

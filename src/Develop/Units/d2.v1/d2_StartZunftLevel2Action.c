@@ -13,14 +13,14 @@ extern int g_14aad38;
 extern int g_14aac9c;
 extern char g_7d4190[];
 
-int __cdecl amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_CheckActionBlocker(ZUNFT_UPGRADE_ENTITY_VIEW* e, int);
-void __cdecl d2_RunCityScrollMapDialog(int, char*, int, void (__cdecl*)(void), int);
+int amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
+void d2_ShowModalMessageBox(int, int);
+void d2_CheckActionBlocker(ZUNFT_UPGRADE_ENTITY_VIEW* e, int);
+void d2_RunCityScrollMapDialog(int, char*, int, void (*)(void), int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0058eea0 */
-void __cdecl d2_StartZunftLevel2Action(void)
+void d2_StartZunftLevel2Action(void)
 {
 	char buf[0x50];
 	char* fdest;

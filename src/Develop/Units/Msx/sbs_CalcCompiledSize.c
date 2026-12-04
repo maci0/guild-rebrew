@@ -1,10 +1,10 @@
 
 
-int __cdecl sbs_CountRootSamples(void);
-int __cdecl sbs_CountSets(void);
-int __cdecl sbs_CountSetEntries(int);
+int sbs_CountRootSamples(void);
+int sbs_CountSets(void);
+int sbs_CountSetEntries(int);
 
-int __cdecl sbs_CalcCompiledSize(void)
+int sbs_CalcCompiledSize(void)
 {
 	int r = 0;
 	int a;

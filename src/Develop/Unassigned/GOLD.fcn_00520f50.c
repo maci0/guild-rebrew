@@ -9,13 +9,13 @@ extern int g_5f323c;
 extern short g_fb9072;
 /* ADDRESS: GOLD 0x00fb9070 */
 extern short g_fb9070;
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl io_ClearInputState(void);
-void __cdecl d2_SetMouseTooltip(char* text);
-extern void __cdecl d2_ShowStatusBanner(char *);
+void d2_SetOverlayAnimation(int a, int b);
+void ResetDisplayCounters(void);
+void io_ClearInputState(void);
+void d2_SetMouseTooltip(char* text);
+extern void d2_ShowStatusBanner(char *);
 /* ADDRESS: GOLD 0x00520f50 */
-void __cdecl d2_ResetScreenInputState(void)
+void d2_ResetScreenInputState(void)
 {
     d2_SetOverlayAnimation(0, 0);
     ResetDisplayCounters();

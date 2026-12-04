@@ -11,22 +11,22 @@ extern char str_dollar_C[];
 extern char g_10161b4[];
 extern char g_1016198[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void __cdecl msx_SetFadeDuration(int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl gm_GetBardEventEntry(unsigned short);
-unsigned short __cdecl d2_GetBardPoemTextId(unsigned short, unsigned short);
-int __cdecl gm_CalcBardPoemCost(unsigned short*);
-void __cdecl gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl main_RunFrameLoop(void*, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch();
+void msx_SetFadeDuration(int);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int gm_GetBardEventEntry(unsigned short);
+unsigned short d2_GetBardPoemTextId(unsigned short, unsigned short);
+int gm_CalcBardPoemCost(unsigned short*);
+void gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
+int io_AppendText(char*, ...);
+void d3_EndCameraAndUiMode(void);
+void d2_InitWindowBounds(int);
+int main_RunFrameLoop(void*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch();
 
 #if defined(REBREW_GOLD)
 #define BARD_ACCEPT_ACTION 0
@@ -38,7 +38,7 @@ HE_ACTION_RECORD* __cdecl he_StartHandlungSearch();
 
 /* ADDRESS: GOLDTL 0x005c1490 */
 /* ADDRESS: GOLDDE 0x005a38d0 */
-void __cdecl d2_ShowBardPoemDialog(void)
+void d2_ShowBardPoemDialog(void)
 {
 	int h;
 	char buf[0x100];

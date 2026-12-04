@@ -12,11 +12,11 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
 
-int __cdecl gm_IsSlotLivingPerson(int);
-void __cdecl cm_SendCopyEntityData(void*);
+int gm_IsSlotLivingPerson(int);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDE 0x0049fb40 */
-int __cdecl hst_CmdSoeldnerMarodieren(void)
+int hst_CmdSoeldnerMarodieren(void)
 {
 	GAME_TIMESTAMP st;
 	char m[0xf8];

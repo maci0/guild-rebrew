@@ -14,7 +14,7 @@ struct OWNER_406e70 {
 
 /* ADDRESS: GOLDTL 0x00406e70 */
 /* ADDRESS: GOLDDE 0x00406010 */
-void __cdecl ch_ExecuteAttachAnimation(char* task)
+void ch_ExecuteAttachAnimation(char* task)
 {
 	OWNER_406e70* owner;
 	OWNER_406e70* ani;

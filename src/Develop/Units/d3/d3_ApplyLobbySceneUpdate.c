@@ -22,14 +22,14 @@ extern Rec9baa20 g_9baa20;
 extern int g_9baa08;
 extern int g_9baa04;
 
-int* __cdecl d3_LookupSceneEntry(int);
-struct NET_SCENE_ENTRY* __cdecl d3_FindFreeSceneEntry(void);
-void __cdecl lb_AppendChatLog(int, int, char*);
+int* d3_LookupSceneEntry(int);
+struct NET_SCENE_ENTRY* d3_FindFreeSceneEntry(void);
+void lb_AppendChatLog(int, int, char*);
 
 
 /* ADDRESS: GOLDTL 0x004ce430 */
 /* ADDRESS: GOLDDE 0x004bbbd0 */
-int __cdecl d3_ApplyLobbySceneUpdate(char* rec, char* out)
+int d3_ApplyLobbySceneUpdate(char* rec, char* out)
 {
 	struct NET_CHAT_LOG_PAYLOAD tmp;
 	int* r;

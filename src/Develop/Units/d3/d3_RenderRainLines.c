@@ -74,13 +74,13 @@ extern void* d3_Direct3DDevice8;
 extern VBuf *g_6b5cb4;
 extern volatile int gm_GameTicks;
 
-void __cdecl d3_UpdateRain(Lines *, float);
-void __cdecl d3_BeginScenePass(int, int, int);
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
-void __cdecl d3_EndScenePass(void);
+void d3_UpdateRain(Lines *, float);
+void d3_BeginScenePass(int, int, int);
+void d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_EndScenePass(void);
 
 /* ADDRESS: GOLDDE 0x00414170 */
-void __cdecl d3_RenderRainLines(Lines *l)
+void d3_RenderRainLines(Lines *l)
 {
 	int span;
 	int rem;

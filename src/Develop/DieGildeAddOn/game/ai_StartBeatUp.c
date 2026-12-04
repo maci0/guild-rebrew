@@ -6,18 +6,18 @@ extern float g_664160;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_FeudTargetEntity;
 
-int __cdecl gm_GetSeasonTreasury(char*, char);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_CheckPrivilege(int, char*, int*);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl ai_SelectBestMethod(int, unsigned short, int, void*, void*);
-int __cdecl gm_GetLawEntry(int, void*);
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl ai_SelectRankedCandidates(char*, int, int*, int, float, unsigned short*);
-float __cdecl gm_CalcSkillDuelScore(char*, char*, int);
-int __cdecl he_HasNoActiveEvent04b(char*, char*);
-int __cdecl he_HasNoActiveAction0x2e(char*, char*);
+int gm_GetSeasonTreasury(char*, char);
+int gm_CalcPersonWealth(unsigned short);
+int gm_CheckPrivilege(int, char*, int*);
+int gm_QueryEntities(int, int, int, int, int);
+int ai_SelectBestMethod(int, unsigned short, int, void*, void*);
+int gm_GetLawEntry(int, void*);
+unsigned short gm_RandomMod(int);
+float gm_RandomFloat01(void);
+int ai_SelectRankedCandidates(char*, int, int*, int, float, unsigned short*);
+float gm_CalcSkillDuelScore(char*, char*, int);
+int he_HasNoActiveEvent04b(char*, char*);
+int he_HasNoActiveAction0x2e(char*, char*);
 
 typedef struct {
 	char type;
@@ -36,7 +36,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x00499640 */
 /* ADDRESS: GOLDDE 0x00488080 */
-int __cdecl ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
+int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
 {
 	int vb;
 	int va;

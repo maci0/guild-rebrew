@@ -9,7 +9,7 @@ extern double g_662ac0;
 extern float flt_4;
 extern double dbl_4_0;
 
-int __cdecl rand(void);
+int rand(void);
 
 typedef struct LENS_FLARE_PARTICLE {
     float f00;
@@ -51,7 +51,7 @@ typedef struct LENS_FLARE_EMITTER {
 } LENS_FLARE_EMITTER; /* SIZE 0xdc */
 
 /* ADDRESS: GOLDTL 0x004172e0 */
-unsigned char __cdecl d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigned int t)
+unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigned int t)
 {
     LENS_FLARE_PARTICLE* p;
     int i;

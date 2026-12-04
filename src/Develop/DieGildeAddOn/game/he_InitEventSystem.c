@@ -9,21 +9,21 @@ extern Rec7dc6e0 g_7dc6e0[64];
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-int __cdecl he_RegisterHandler(int, void*, void*);
-void __cdecl he_AllocNone(void*);
-void __cdecl he_AllocDummyEvent(void);
-void __cdecl he_RunDummyEvent(void);
-int __cdecl he_RegisterEventHandlers(void);
-unsigned int __cdecl he_RegisterActionHandlers(void);
-int __cdecl he_RegisterCoreActionHandlers(void);
-int __cdecl he_RegisterFriedhofHandlers(void);
-int __cdecl he_RegisterAhmHandlers(void);
-int __cdecl he_RegisterAssassinHandlers(void);
-int __cdecl he_RegisterZigeunerHandlers(void);
-int __cdecl he_RegisterAction0xa2Handler(void);
+int he_RegisterHandler(int, void*, void*);
+void he_AllocNone(void*);
+void he_AllocDummyEvent(void);
+void he_RunDummyEvent(void);
+int he_RegisterEventHandlers(void);
+unsigned int he_RegisterActionHandlers(void);
+int he_RegisterCoreActionHandlers(void);
+int he_RegisterFriedhofHandlers(void);
+int he_RegisterAhmHandlers(void);
+int he_RegisterAssassinHandlers(void);
+int he_RegisterZigeunerHandlers(void);
+int he_RegisterAction0xa2Handler(void);
 
 /* ADDRESS: GOLDDE 0x0052bae0 */
-int __cdecl he_InitEventSystem(void)
+int he_InitEventSystem(void)
 {
 	if (he_RegisterHandler(0, (void*) he_AllocNone, (void*) he_RunNone) != 0) {
 		return 1;

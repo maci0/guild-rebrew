@@ -3,7 +3,7 @@ extern unsigned char gm_PlayerCount;
 extern unsigned int nt_LocalShardIndex;
 extern unsigned int main_PlayerTurnIndex;
 
-int __cdecl gm_IsNpcEntityState(char* a);
+int gm_IsNpcEntityState(char* a);
 
 /* Wall: the reference keeps p in ecx across the gm_IsNpcEntityState call and reads
  * [ecx+4] after it; no conforming C compiler may assume a call preserves ecx,
@@ -12,7 +12,7 @@ int __cdecl gm_IsNpcEntityState(char* a);
  * 10 nop bytes after the 86-byte body. */
 /* ADDRESS: GOLDTL 0x0047d240 */
 /* ADDRESS: GOLDDE 0x0046c200 */
-int __cdecl ai_IsEntityTurnActive(char* entity)
+int ai_IsEntityTurnActive(char* entity)
 {
 	int turn_slice;
 	unsigned int seed;

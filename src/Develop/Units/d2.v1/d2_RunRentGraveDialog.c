@@ -8,23 +8,23 @@ extern int d2_DialogButtonAction;
 extern char g_6a96f4[];
 extern char g_6a4078[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel);
-int __cdecl d2_UpdateRentGraveOptions(char* a1, int a2, int a3, int* a4, int* a5);
-int __cdecl d2_RunFriedhofDialog(char* a1, int a2, int a3, int a4);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int i, int flag);
-void __cdecl d2_SetFormVisibility(int k, int flag);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel);
+int d2_UpdateRentGraveOptions(char* a1, int a2, int a3, int* a4, int* a5);
+int d2_RunFriedhofDialog(char* a1, int a2, int a3, int a4);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int i, int flag);
+void d2_SetFormVisibility(int k, int flag);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005727a0 */
-int __cdecl d2_RunRentGraveDialog(char* p, int a1, int a2)
+int d2_RunRentGraveDialog(char* p, int a1, int a2)
 {
 	int sel;
 	int res;

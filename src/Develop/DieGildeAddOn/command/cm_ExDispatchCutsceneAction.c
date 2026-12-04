@@ -1,20 +1,20 @@
 extern int* cut_ActiveCutscene;
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-void __cdecl cut_SyncEntityTransform(char*, float*, float*, int);
-void __cdecl cut_StartCombatAttack(int*);
-void __cdecl gm_CancelEntityActionQueue(int*);
-void __cdecl cut_QueueHideCharacter(int*);
-void __cdecl gm_StartGroundCollectAction(int*);
-void __cdecl gm_StartGroundPickupAnimation(int*);
-void __cdecl cut_CancelActorActions(int*);
-void __cdecl d3_UpdateConquerFlag(int*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+void cut_SyncEntityTransform(char*, float*, float*, int);
+void cut_StartCombatAttack(int*);
+void gm_CancelEntityActionQueue(int*);
+void cut_QueueHideCharacter(int*);
+void gm_StartGroundCollectAction(int*);
+void gm_StartGroundPickupAnimation(int*);
+void cut_CancelActorActions(int*);
+void d3_UpdateConquerFlag(int*);
 
 
 /* ADDRESS: GOLD 0x004cc7b0 */
 /* ADDRESS: GOLDTL 0x004cd330 */
 /* ADDRESS: GOLDDE 0x004bab10 */
-int __cdecl cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
+int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 {
 	char* e;
 

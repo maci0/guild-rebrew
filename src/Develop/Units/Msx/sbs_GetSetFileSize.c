@@ -1,7 +1,7 @@
-char* __cdecl fcn_00423a50(char* s);
+char* fcn_00423a50(char* s);
 
 /* ADDRESS: GOLDTL 0x00423cc0 */
-int __cdecl sbs_GetSetFileSize(char* s)
+int sbs_GetSetFileSize(char* s)
 {
 	int r = 0;
 	char* p;

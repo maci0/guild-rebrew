@@ -17,33 +17,33 @@ extern int g_777ca0;
 extern int g_776c90;
 extern int g_775338;
 extern int d2_DialogCloseRequested;
-int __cdecl d2_TutorialAllowsFlag(int); void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int, int);
-int __cdecl d2_RunGeldInfoDialog(void);
-int __cdecl d2_CreateGebaeudeListPanel(void);
-int __cdecl d2_RunMeisterListeDialog(void);
-int __cdecl d2_CreateRadioGroup(int, int, int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_PopulateInventoryGrid(int, char*, int, int, int);
-void __cdecl d2_SetGroupVisibility(int, int);
-void __cdecl d2_ShowBuildingStatsDetail(int);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_ScrollWindow(int, int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, unsigned short, int*);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_FindBuildingOwner(int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
+int d2_TutorialAllowsFlag(int); void d2_DispatchTutorialInput(int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_CreateButtonRow(int, int, int*, int, int, int, int);
+int d2_RunGeldInfoDialog(void);
+int d2_CreateGebaeudeListPanel(void);
+int d2_RunMeisterListeDialog(void);
+int d2_CreateRadioGroup(int, int, int, int);
+void d2_SelectRadioGroup(int, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetFormVisibility(int, int);
+void d2_PopulateInventoryGrid(int, char*, int, int, int);
+void d2_SetGroupVisibility(int, int);
+void d2_ShowBuildingStatsDetail(int);
+int d2_GetFormWindow(int, int);
+void d2_ScrollWindow(int, int, int);
+int d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(int, char);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, unsigned short, int*);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int gm_FindBuildingOwner(int);
+int main_RunFrameLoop(int, int);
+void d2_ClearRadioGroup(int); void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern int d2_PlayerStatsActiveTab;
@@ -72,7 +72,7 @@ extern char str_Panel_player_stats[19];
 #endif
 /* ADDRESS: GOLDTL 0x005c8c40 */
 /* ADDRESS: GOLDDE 0x005aaaa0 */
-void __cdecl d2_OpenPlayerStats(void)
+void d2_OpenPlayerStats(void)
 {
 	int out[3];
 	int vars[3];

@@ -4,17 +4,17 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int  __cdecl gm_HasActiveSpecialObject(void*, int);
+int  gm_HasActiveSpecialObject(void*, int);
 
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+void io_FormatTextBuffer(void*, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a5890 */
-int __cdecl gm_ApplyOfficePercentCredit(void* request)
+int gm_ApplyOfficePercentCredit(void* request)
 {
 	char buf[0x100];
 	double d;

@@ -1,11 +1,11 @@
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d3_ReleaseSceneResourceRef(void*);
+void* m_alloc(unsigned int, const char*);
+void m_FreeTracked(void*);
+void d3_ReleaseSceneResourceRef(void*);
 
 /* Inferred name; native reference count owns the stock geometry and textures. */
 extern char * d3_TextureBank;
 /* ADDRESS: GOLD 0x0044cd40 */
-void __cdecl d3_ReleaseStockModel(char* model)
+void d3_ReleaseStockModel(char* model)
 {
     unsigned char* released;
     int maximum;

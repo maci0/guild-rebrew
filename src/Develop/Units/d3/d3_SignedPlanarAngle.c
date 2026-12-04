@@ -1,13 +1,13 @@
 #include <math.h>
 
-void __cdecl d3_NormalizeVector(float* v);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
+void d3_NormalizeVector(float* v);
+int CompareVector3WithinTolerance(float* a, float* b, float eps);
 
 #if defined(REBREW_GOLD)
 extern char d3_NegPi[];
 
 /* ADDRESS: GOLD 0x004539e0 */
-float __cdecl d3_SignedPlanarAngle(float* a, float* b)
+float d3_SignedPlanarAngle(float* a, float* b)
 {
     float first[4];
     float second[4];
@@ -46,7 +46,7 @@ extern float d3_BasisUpZ;
 
 /* ADDRESS: GOLDTL 0x00451380 */
 /* ADDRESS: GOLDDE 0x00446f60 */
-float __cdecl d3_SignedPlanarAngle(float* vecA, float* vecB)
+float d3_SignedPlanarAngle(float* vecA, float* vecB)
 {
 	float va[4];
 	float vb[4];

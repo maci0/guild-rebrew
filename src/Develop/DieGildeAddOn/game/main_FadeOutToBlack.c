@@ -10,18 +10,18 @@ extern short g_00fb9070;
 extern short g_00fb9072;
 extern int g_77250c;
 extern char str_BLACK[6];
-void __cdecl d2_LoadingScreenTimerCallback(void);
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_ClearBackdropResource(void);
-void __cdecl d2_ClearSurface(int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
+void d2_LoadingScreenTimerCallback(void);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void d2_ClearBackdropResource(void);
+void d2_ClearSurface(int);
+void d2_ReleaseOverlaySprite(unsigned char*);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_FreeWindowSlot(int);
-unsigned char* __cdecl d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
-void __cdecl d2_FreeOverlaySprite(unsigned char*);
+void d2_FreeWindowSlot(int);
+unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
+void d2_FreeOverlaySprite(unsigned char*);
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK)0x541cb0)
 #define d2_StartScreenFade d2_CreateOverlaySprite
 #define d2_DestroyForm d2_FreeWindowSlot
@@ -36,7 +36,7 @@ void __cdecl d2_FreeOverlaySprite(unsigned char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x00526230 */
-void __cdecl main_FadeOutToBlack(void)
+void main_FadeOutToBlack(void)
 {
 	int flags;
 	unsigned char* p;

@@ -11,7 +11,7 @@ typedef struct {
 
 
 /* ADDRESS: GOLDDE 0x004a2940 */
-int __cdecl gm_IncrementMissionActionCount(int entity_id, int kind)
+int gm_IncrementMissionActionCount(int entity_id, int kind)
 {
 	GM_ACTION_REC* p;
 

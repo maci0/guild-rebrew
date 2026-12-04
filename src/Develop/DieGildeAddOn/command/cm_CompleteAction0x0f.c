@@ -9,12 +9,12 @@ typedef struct {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl cm_SendSetHE(int, char*);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+void cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x0059c7b0 */
-void __cdecl cm_CompleteAction0x0f(char* e)
+void cm_CompleteAction0x0f(char* e)
 {
 	char* p;
 

@@ -6,7 +6,7 @@ int (__stdcall* f2_5eb274)(int);
 
 extern unsigned int tb_TimeCaps[2];
 extern int tb_TimerId;
-void __cdecl tb_StopTimer(void)
+void tb_StopTimer(void)
 {
 	int e;
 	e = tb_TimerId;

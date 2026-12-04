@@ -7,12 +7,12 @@ extern char* txt_TextEntries[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 int sprintf(char* buf, const char* fmt, ...);
-int __cdecl txt_FindEntryIndex(const char* name);
+int txt_FindEntryIndex(const char* name);
 
 /* ADDRESS: GOLD 0x0051f0b0 */
 /* ADDRESS: GOLDTL 0x00524040 */
 /* ADDRESS: GOLDDE 0x0050d310 */
-int __cdecl ls_LoadTownData(void* stream)
+int ls_LoadTownData(void* stream)
 {
 	char buf[256];
 	int count;

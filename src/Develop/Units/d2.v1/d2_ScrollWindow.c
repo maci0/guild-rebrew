@@ -36,7 +36,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #endif
 
 /* ADDRESS: GOLDDE 0x00462330 */
-void __cdecl d2_ScrollWindow(int delta, int step, int k)
+void d2_ScrollWindow(int delta, int step, int k)
 {
 	int scroll;
 	int base;

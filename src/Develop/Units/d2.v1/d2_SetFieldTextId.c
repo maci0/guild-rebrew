@@ -25,11 +25,11 @@ extern UI_FIELD g_102d140[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
 
-int __cdecl d2_MeasureTextWidth(char* s, int font);
+int d2_MeasureTextWidth(char* s, int font);
 
 /* ADDRESS: GOLDTL 0x00466fe0 */
 /* ADDRESS: GOLDDE 0x0045ab60 */
-void __cdecl d2_SetFieldTextId(int fld, int str)
+void d2_SetFieldTextId(int fld, int str)
 {
 	D2_TEXTID_FIELD* f;
 	char* e;

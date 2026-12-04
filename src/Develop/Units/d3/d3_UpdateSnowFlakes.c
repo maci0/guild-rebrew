@@ -7,7 +7,7 @@ extern float g_662a94;
 extern double g_662a50;
 extern double g_6629c8;
 
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
+void d3_BuildEulerRotationMatrix(float*, float*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera, viewport and unit-float loads. */
@@ -43,7 +43,7 @@ typedef struct {
  * emitter's track list. */
 /* ADDRESS: GOLDTL 0x00416540 */
 /* ADDRESS: GOLDDE 0x00414940 */
-void __cdecl d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
+void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 {
 	float in[4]; float dv[4];
 	float out[16];

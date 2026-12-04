@@ -53,9 +53,9 @@ typedef struct {
 	Set* set;
 } Ent;
 
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl d3_AddRefTexture(int, int);
-void* __cdecl d3_SelectObjectLod(Ent*);
+void* m_alloc(unsigned int, const char*);
+void d3_AddRefTexture(int, int);
+void* d3_SelectObjectLod(Ent*);
 
 /*
  * TODO: replace this inline-asm copy with proper C once a spelling is
@@ -93,7 +93,7 @@ static __inline void copy0(void* dst, void* src, int size)
 // FUNCTION: GOLDTL 0x00449ba0
 
 /* ADDRESS: GOLDDE 0x00440280 */
-void __cdecl d3_AttachModelPart(Ent* e, Obj* o, int id)
+void d3_AttachModelPart(Ent* e, Obj* o, int id)
 {
 	char buf[0x100];
 	Mesh* m;

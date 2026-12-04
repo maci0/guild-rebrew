@@ -16,11 +16,11 @@ extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ResourceOffset;
 
-void __cdecl d2_Show(int resource_id, int arg);
+void d2_Show(int resource_id, int arg);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004690a0 */
-void* __cdecl d2_GetResourceData(int resource_id)
+void* d2_GetResourceData(int resource_id)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */
 	return 0;
@@ -29,7 +29,7 @@ void* __cdecl d2_GetResourceData(int resource_id)
 #else
 /* ADDRESS: GOLDTL 0x00466190 */
 /* ADDRESS: GOLDDE 0x00459d10 */
-void* __cdecl d2_GetResourceData(int resource_id)
+void* d2_GetResourceData(int resource_id)
 {
 	int original_resource_id;
 

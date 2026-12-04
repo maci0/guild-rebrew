@@ -33,10 +33,10 @@ typedef struct Tex {
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 
-void __cdecl d3_ReleaseTexture(Tex*);
+void d3_ReleaseTexture(Tex*);
 
 /* ADDRESS: GOLDDE 0x004522d0 */
-void* __cdecl d3_DetachAndReleaseTexture(Tex* t, char all)
+void* d3_DetachAndReleaseTexture(Tex* t, char all)
 {
 	void* r;
 	unsigned int i;

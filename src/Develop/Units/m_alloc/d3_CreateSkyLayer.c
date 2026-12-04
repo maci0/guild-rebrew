@@ -1,12 +1,12 @@
-void* __cdecl m_alloc(unsigned int size, const char* source);
-void* __cdecl d3_LoadOrReuseTexture(int a0, unsigned int a1, int a2, int a3);
-void __cdecl d3_LoadTextureSurfaceTl(void* a0);
+void* m_alloc(unsigned int size, const char* source);
+void* d3_LoadOrReuseTexture(int a0, unsigned int a1, int a2, int a3);
+void d3_LoadTextureSurfaceTl(void* a0);
 
 extern char str_d3_sky_CreateLayer[19];
 
 /* ADDRESS: GOLDTL 0x00459870 */
 /* ADDRESS: GOLDDE 0x0044f030 */
-unsigned int* __cdecl d3_CreateSkyLayer(char* a0, unsigned int a1, int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7)
+unsigned int* d3_CreateSkyLayer(char* a0, unsigned int a1, int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7)
 {
 	unsigned int* node;
 	int v3;

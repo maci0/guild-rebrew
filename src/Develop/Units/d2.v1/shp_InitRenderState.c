@@ -6,13 +6,13 @@ extern unsigned short shp_HalfPixelMask16;
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 
-int __cdecl shp_BuildLightTable(signed char bias);
+int shp_BuildLightTable(signed char bias);
 #endif
 
 /* ADDRESS: GOLD 0x00479de0 */
 /* ADDRESS: GOLDTL 0x00477520 */
 /* ADDRESS: GOLDDE 0x00469280 */
-int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
+int shp_InitRenderState(int suppressDraw, int blendMode)
 {
 #if defined(REBREW_GOLD)
 	char message[0x84];

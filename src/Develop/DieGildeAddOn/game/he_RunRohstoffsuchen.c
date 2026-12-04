@@ -18,28 +18,28 @@ typedef struct BuildingRow5797 {
 } BuildingRow5797;
 extern unsigned char gm_ActiveTownIndex;
 
-extern int __cdecl gm_GetSeason(int* p);
-extern void __cdecl gm_AddTime(void* clock, int a, int b, int c);
-extern void __cdecl he_FreeAction(char* record);
-extern void* __cdecl gm_LookupEntityRecordById(int id);
-extern void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-extern void* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
-extern int __cdecl gm_GetElapsedMinutes(void* p, int v);
-extern int __cdecl gm_GetBuildingTechEffect(void* p, int a, int b);
-extern int __cdecl he_CountActionActors(char* record);
-extern int __cdecl gm_FindBuildingOwner(void* p);
-extern int __cdecl gm_eval_SlotVoll(int a, int b, int c);
-extern void __cdecl cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
-extern void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-extern void __cdecl he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
+extern int gm_GetSeason(int* p);
+extern void gm_AddTime(void* clock, int a, int b, int c);
+extern void he_FreeAction(char* record);
+extern void* gm_LookupEntityRecordById(int id);
+extern void* gm_StartFilteredEntitySearch(int a, int b, int c);
+extern void* gm_QueryEntities(int list, int a, int b, int c, int d);
+extern int gm_GetElapsedMinutes(void* p, int v);
+extern int gm_GetBuildingTechEffect(void* p, int a, int b);
+extern int he_CountActionActors(char* record);
+extern int gm_FindBuildingOwner(void* p);
+extern int gm_eval_SlotVoll(int a, int b, int c);
+extern void cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
+extern void io_FormatTextBuffer(char* buf, int id, ...);
+extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
 	int f, int g, int h, char* i);
-extern void __cdecl he_AssignActionSlot(int a, int b, int c, int d);
+extern void he_AssignActionSlot(int a, int b, int c, int d);
 extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005797a0 */
 /* ADDRESS: GOLDDE 0x0055f600 */
-void __cdecl he_RunRohstoffsuchen(char* event)
+void he_RunRohstoffsuchen(char* event)
 {
 	char text[1024];
 	char name[152];

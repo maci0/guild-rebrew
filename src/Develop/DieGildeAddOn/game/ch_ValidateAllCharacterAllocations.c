@@ -3,7 +3,7 @@
 
 
 /* ADDRESS: GOLDTL 0x004e7390 */
-void __cdecl ch_ValidateAllCharacterAllocations(void)
+void ch_ValidateAllCharacterAllocations(void)
 {
 	int* entry;
 

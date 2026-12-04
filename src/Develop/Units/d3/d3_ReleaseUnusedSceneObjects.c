@@ -1,11 +1,11 @@
 
 
 
-int __cdecl d3_CollectUnusedSceneObjects(int, int*);
+int d3_CollectUnusedSceneObjects(int, int*);
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
 /* ADDRESS: GOLDDE 0x0057dcc0 */
-void __cdecl d3_ReleaseUnusedSceneObjects(void)
+void d3_ReleaseUnusedSceneObjects(void)
 {
 	int ids[0x100];
 	int n;

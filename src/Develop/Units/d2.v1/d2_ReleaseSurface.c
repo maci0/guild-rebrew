@@ -17,13 +17,13 @@ typedef struct {
 	int f40;
 } D2_SURFACE_REC;
 
-int __cdecl d2_UnlockSurface(D2_SURFACE_REC*);
-void __cdecl m_FreeTracked(void*);
+int d2_UnlockSurface(D2_SURFACE_REC*);
+void m_FreeTracked(void*);
 
 
 /* ADDRESS: GOLDTL 0x00475f80 */
 /* ADDRESS: GOLDDE 0x00468330 */
-int __cdecl d2_ReleaseSurface(D2_SURFACE_REC* o)
+int d2_ReleaseSurface(D2_SURFACE_REC* o)
 {
 	if (o == 0)
 		return 0;

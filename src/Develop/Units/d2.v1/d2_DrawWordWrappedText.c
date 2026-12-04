@@ -12,19 +12,19 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 extern int g_67d384;
 
-int __cdecl d2_FindResourceByName(char* name);
-void* __cdecl d2_GetResourceData(int handle);
-int __cdecl d2_MeasureTextWidth(char* text, int font);
-D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* font, int c);
-int __cdecl d2_DrawSpriteFromSet(int x, int y, int surface, void* font, int c);
-int __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
-int __cdecl d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
-int __cdecl d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
-void __cdecl d2_DrawTexturedQuad(int width, int y, int x, int height, int color, float alpha);
+int d2_FindResourceByName(char* name);
+void* d2_GetResourceData(int handle);
+int d2_MeasureTextWidth(char* text, int font);
+D2_SHAPE_ENTRY* d2_GetBankEntry(char* font, int c);
+int d2_DrawSpriteFromSet(int x, int y, int surface, void* font, int c);
+int d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
+int d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
+int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
+void d2_DrawTexturedQuad(int width, int y, int x, int height, int color, float alpha);
 
 /* ADDRESS: GOLDTL 0x0046bd20 */
 /* ADDRESS: GOLDDE 0x0045f3a0 */
-int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surface,
+int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface,
                          int text_address, int flags)
 {
     char words[16][0x60];
@@ -55,7 +55,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
     int bg_height;
     int visible;
     unsigned char c;
-    int (__cdecl *draw)(int, int, int, void*, int);
+    int (*draw)(int, int, int, void*, int);
 
     origin_x = x;
     origin_y = y;

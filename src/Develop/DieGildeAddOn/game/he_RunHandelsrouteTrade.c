@@ -33,30 +33,30 @@ extern char* gm_CityEntity;
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
-char* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-int __cdecl cm_SendCopyEntityData(char*);
-void __cdecl gm_AddTime(char*, int, int, int);
-void __cdecl he_SetActionSubject(char*, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl gm_CanTradeWithObject(char*, char*);
-char* __cdecl gm_FindCityItemHolder(int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_GetStorageSlotCapacity(char*, int);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
-void __cdecl he_FreeAction(char*);
-int __cdecl sprintf(char*, const char*, ...);
+char* gm_QueryEntities(int, int, ...);
+int gm_ResolveEntityById(void**, void**, void**, int);
+char* he_fn_Handlung(void);
+char* gm_NextEntityQueryMatch(void);
+int cm_GetCommandStatus(int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendCopyEntityData(char*);
+void gm_AddTime(char*, int, int, int);
+void he_SetActionSubject(char*, int);
+char* he_StartHandlungSearch(int, int, int, int, int);
+int gm_CanTradeWithObject(char*, char*);
+char* gm_FindCityItemHolder(int);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_GetStorageSlotCapacity(char*, int);
+int gm_GetMsgField(char*, char*);
+int gm_eval_SlotVoll(char*, int, int);
+int gm_GetSeasonTreasury(char*, unsigned char);
+void he_FreeAction(char*);
+int sprintf(char*, const char*, ...);
 
 
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDE 0x00558f70 */
-void __cdecl he_RunHandelsrouteTrade(char* a)
+void he_RunHandelsrouteTrade(char* a)
 {
 	Msg572ff0 msg;
 	char buf[0x70];

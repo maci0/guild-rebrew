@@ -17,20 +17,20 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_GetEntityRelation(int, int);
-char* __cdecl gm_QueryEntities();
-char* __cdecl gm_FindBuildingPrimarySlot(char*);
-char* __cdecl gm_NextEntityQueryMatch(void);
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(char*);
+char* gm_LookupEntityRecordById(int);
+int gm_GetEntityRelation(int, int);
+char* gm_QueryEntities();
+char* gm_FindBuildingPrimarySlot(char*);
+char* gm_NextEntityQueryMatch(void);
+unsigned short gm_RandomMod(int);
+float gm_GetSeasonPrice(int, unsigned char);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0054c9e0 */
-void __cdecl he_RunWorkerStealAction(char* e)
+void he_RunWorkerStealAction(char* e)
 {
 	char* q;
 	ENTITY_SLOT* o;

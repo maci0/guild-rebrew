@@ -25,14 +25,14 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_ResolveParentEntity(char*);
-void __cdecl gm_EquipDuelist(char*, char);
-void __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl cm_EnqueueStagedPacket(void* data);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+void* gm_FindNextFilteredEntity(void);
+char* gm_ResolveParentEntity(char*);
+void gm_EquipDuelist(char*, char);
+void gm_AddTime(char*, int, int, int);
+int cm_EnqueueStagedPacket(void* data);
 
-void __cdecl d2_BroadcastCutscene0xa2(char* p)
+void d2_BroadcastCutscene0xa2(char* p)
 {
 	char msg[0x114];
 	BUILDING_RECORD* e;

@@ -5,12 +5,12 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_FreeAction(char*);
-void __cdecl gm_GenerateShuffledIndices(int, int*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_FreeAction(char*);
+void gm_GenerateShuffledIndices(int, int*);
 
 /* ADDRESS: GOLDDE 0x00562b80 */
-void __cdecl he_InitEvent0a1(char* u)
+void he_InitEvent0a1(char* u)
 {
 	short kinds[4];
 	int pick[4];

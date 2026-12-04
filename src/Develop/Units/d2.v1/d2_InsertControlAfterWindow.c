@@ -41,7 +41,7 @@ extern char s_67d59c[];
 #endif
 /* ADDRESS: GOLDTL 0x0046f650 */
 /* ADDRESS: GOLDDE 0x00462bb0 */
-void __cdecl d2_InsertControlAfterWindow(int slot, char* parent)
+void d2_InsertControlAfterWindow(int slot, char* parent)
 {
 	int i;
 	Slot* p;

@@ -1,11 +1,11 @@
 void *memset(void *, int, unsigned int);
-int __cdecl io_FormatTextBuffer(void *, int, int);
-int __cdecl d2_ShowPrivilegMessage(void *, int, int);
+int io_FormatTextBuffer(void *, int, int);
+int d2_ShowPrivilegMessage(void *, int, int);
 
 extern char str_fmt_s[];
 /* ADDRESS: GOLDTL 0x004f8800 */
 /* ADDRESS: GOLDDE 0x004e45e0 */
-int __cdecl gm_HandlePrivilege25(char *dx, int *si)
+int gm_HandlePrivilege25(char *dx, int *si)
 {
     unsigned char buf[0x200];
 

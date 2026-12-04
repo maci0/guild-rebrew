@@ -17,17 +17,17 @@ extern int g_14abbf4;
 extern int io_RightButtonReleased;
 extern char s_68d704[];
 
-int __cdecl gm_CheckEntityStock(Player*, int, char);
-int __cdecl d2_LoadForm(int, int, char*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_AccumulateTyped2(Player*);
+int gm_CheckEntityStock(Player*, int, char);
+int d2_LoadForm(int, int, char*);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_AccumulateTyped2(Player*);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+void d2_CenterDialogWindows(int);
+int main_RunFrameLoop(void*, int);
+int d2_ShowModalMessageBox(int, int);
+int d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define SOELDNER_FORM ((char*) 0x60ea48)
@@ -47,7 +47,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00597f50 */
 /* ADDRESS: GOLD 0x005aa0d0 */
-int __cdecl d2_PromptSoeldnerAmountDialog(void)
+int d2_PromptSoeldnerAmountDialog(void)
 {
 	int timer;
 	int r;

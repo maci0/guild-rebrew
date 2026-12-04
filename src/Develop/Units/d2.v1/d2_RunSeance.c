@@ -18,27 +18,27 @@ extern char g_6a97d4[];
 extern char g_68b3f8[];
 extern char g_6a97b8[];
 
-void __cdecl d2_RollSeanceAudioPairs(int n, int* a, int* b, int base);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int a1, int idx);
-void __cdecl d2_PositionFormWindows(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl evt_LoadGfxScript(char* name);
-char* __cdecl gm_FindOrAllocHeadSet(int, int);
-int __cdecl sprintf(char*, char*, ...);
-void __cdecl evt_RunScriptLine(int, char*);
-int __cdecl sbs_IsReady(void);
-int __cdecl d3snd_QueueSound(int, int, char*, int, int);
-int __cdecl sb_CheckVoicePlaying(int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_DestroyForm(int);
+void d2_RollSeanceAudioPairs(int n, int* a, int* b, int base);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int a1, int idx);
+void d2_PositionFormWindows(int, int);
+void d2_SetForm(int, int);
+int evt_LoadGfxScript(char* name);
+char* gm_FindOrAllocHeadSet(int, int);
+int sprintf(char*, char*, ...);
+void evt_RunScriptLine(int, char*);
+int sbs_IsReady(void);
+int d3snd_QueueSound(int, int, char*, int, int);
+int sb_CheckVoicePlaying(int);
+int main_RunFrameLoop(void*, int);
+int io_AppendText(char*, ...);
+void d2_DestroyForm(int);
 
 typedef struct { char pad[0x48]; int x48; int x4c; } S58;
 
 /* ADDRESS: GOLDTL 0x0058e220 */
 /* ADDRESS: GOLDDE 0x00573ee0 */
-char* __cdecl d2_RunSeance(char* a1, char* scriptSubjectArg)
+char* d2_RunSeance(char* a1, char* scriptSubjectArg)
 {
 	int h;
 	unsigned int wait[9];

@@ -1,21 +1,21 @@
 extern char str_Panel_Panel_AP[15];
-extern int __cdecl d2_LoadForm(int a, int b, char *name);
+extern int d2_LoadForm(int a, int b, char *name);
 extern int d2_CurrentElementId;
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 extern unsigned short gm_LocalPlayerSlot;
 extern int io_RightButtonReleased;
 extern char str_dollar_C[];
-void __cdecl d2_CenterDialogWindows(int obj);
-void __cdecl d2_SetForm(int obj, int a);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_PopulateDealSummaryList(int win, int sub, int idx, int flag);
-int __cdecl d2_GetControlValue(int key);
-int __cdecl main_RunFrameLoop(void *proc, int msg);
-void __cdecl d2_DestroyForm(int obj);
+void d2_CenterDialogWindows(int obj);
+void d2_SetForm(int obj, int a);
+int io_AppendText(char*, ...);
+void d2_PopulateDealSummaryList(int win, int sub, int idx, int flag);
+int d2_GetControlValue(int key);
+int main_RunFrameLoop(void *proc, int msg);
+void d2_DestroyForm(int obj);
 
 /* ADDRESS: GOLDTL 0x005c4dc0 */
-void __cdecl d2_ShowApPanel(void)
+void d2_ShowApPanel(void)
 {
 	int dlg;
 	int i;

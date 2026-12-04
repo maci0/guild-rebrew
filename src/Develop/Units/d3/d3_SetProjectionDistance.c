@@ -1,10 +1,10 @@
-void __cdecl d3_UpdateViewFrustum(void);
-void __cdecl d3_InvalidateSceneRenderCache(int a);
+void d3_UpdateViewFrustum(void);
+void d3_InvalidateSceneRenderCache(int a);
 
 extern float d3_ProjectionDist;
 extern double dbl_0_0;
 /* ADDRESS: GOLDTL 0x00438fc0 */
-void __cdecl d3_SetProjectionDistance(float v)
+void d3_SetProjectionDistance(float v)
 {
 	register float t;
 

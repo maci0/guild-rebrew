@@ -47,21 +47,21 @@ extern char* g_14a97d4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short* cut_ActivePlayerEntity;
 
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl cut_RefreshCombatContextCharacters(void);
-void __cdecl d2_InitCombatHud(int);
+unsigned short gm_RandomMod(int n);
+void cut_RefreshCombatContextCharacters(void);
+void d2_InitCombatHud(int);
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl ch_SetAnimationPaused(Obj*, int);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d2_UpdateCombatFrame(int);
-Ent* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_UpdateTaskProgress(Slot*);
-void __cdecl d2_DestroyCombatHud(void);
+int main_RunFrameLoop(void*, int);
+void ch_SetAnimationPaused(Obj*, int);
+void d2_ShowStatusBanner(char*);
+void d2_UpdateCombatFrame(int);
+Ent* gm_LookupEntityRecordById(int);
+void gm_UpdateTaskProgress(Slot*);
+void d2_DestroyCombatHud(void);
 
 /* ADDRESS: GOLDDE 0x004c6c10 */
-void __cdecl cut_RunTacticalCombat(int arg)
+void cut_RunTacticalCombat(int arg)
 {
 	unsigned int last;
 	int r;

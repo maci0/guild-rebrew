@@ -1,9 +1,9 @@
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ClearSceneState(void);
+void d3_SelectSceneContext(int, int);
+void d3_ClearSceneState(void);
 
-void __cdecl d3_DisposeAllSceneContexts(void)
+void d3_DisposeAllSceneContexts(void)
 {
 	int i;
 

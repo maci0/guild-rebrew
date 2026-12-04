@@ -6,16 +6,16 @@ extern int sv_ClickedObjekt;
 extern int g_14aac94;
 extern char g_6aafac[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl amt_CanUpgradeBuildingTier2(char*);
-void __cdecl d2_StartZunftLevel2Action(int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+int amt_CanUpgradeBuildingTier2(char*);
+void d2_StartZunftLevel2Action(int);
 
 /* ADDRESS: GOLD 0x5a1a20 */
 /* ADDRESS: GOLDDE 0x0058f850 */
 /* ADDRESS: GOLD 0x005a1a20 */
-void __cdecl d2_RunZunftLevel2Menu(int a)
+void d2_RunZunftLevel2Menu(int a)
 {
 	int x;
 

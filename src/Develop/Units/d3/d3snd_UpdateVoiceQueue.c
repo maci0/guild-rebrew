@@ -14,17 +14,17 @@ struct D3SND_VOICE_NODE {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
-int __cdecl sb_StartVoice(char**, int, int);
-int __cdecl sb_CheckVoicePlaying(char**);
-void __cdecl d3snd_SetVoiceFlag0x10(char**, int);
-void __cdecl m_FreeTracked(struct D3SND_VOICE_NODE*);
+void msx_FadeMasterVolumeIfTrackActive(float, int);
+int sb_StartVoice(char**, int, int);
+int sb_CheckVoicePlaying(char**);
+void d3snd_SetVoiceFlag0x10(char**, int);
+void m_FreeTracked(struct D3SND_VOICE_NODE*);
 
 
 /* ADDRESS: GOLD 0x004c02e0 */
 /* ADDRESS: GOLDTL 0x004c0b40 */
 /* ADDRESS: GOLDDE 0x004ae660 */
-void __cdecl d3snd_UpdateVoiceQueue(void)
+void d3snd_UpdateVoiceQueue(void)
 {
 	struct D3SND_VOICE_NODE* cur;
 	struct D3SND_VOICE_NODE* next;

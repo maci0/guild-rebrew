@@ -1,9 +1,9 @@
 extern char* g_1006920[];
 extern int g_7728f4;
 
-char* __cdecl d3_AcquireModel(char* key, char* val);
+char* d3_AcquireModel(char* key, char* val);
 
-void __cdecl gv_SpawnIfPending(char*);
+void gv_SpawnIfPending(char*);
 extern char g_6813e8[];
 extern char g_6813dc[];
 extern char g_68140c[];
@@ -11,18 +11,18 @@ extern char g_681430[];
 extern char g_6813f4[];
 extern char g_681420[];
 
-void __cdecl anm_SpawnQueuedAnimals(void);
-char* __cdecl anm_QueueAnimalModel(char*);
+void anm_SpawnQueuedAnimals(void);
+char* anm_QueueAnimalModel(char*);
 
 /* ADDRESS: GOLDTL 0x004bcab0 */
-char* __cdecl anm_QueueAnimalModel(char* name)
+char* anm_QueueAnimalModel(char* name)
 {
 	g_1006920[g_7728f4++] = d3_AcquireModel(name, name);
 	return g_1006920[g_7728f4 - 1];
 }
 
 /* ADDRESS: GOLDTL 0x004bcae0 */
-void __cdecl anm_SpawnQueuedAnimals(void)
+void anm_SpawnQueuedAnimals(void)
 {
 	int i;
 
@@ -34,7 +34,7 @@ void __cdecl anm_SpawnQueuedAnimals(void)
 }
 
 /* ADDRESS: GOLDTL 0x004bcb20 */
-void __cdecl anm_QueueDefaultAnimalModels(void)
+void anm_QueueDefaultAnimalModels(void)
 {
 	if (g_7728f4 != 0)
 		anm_SpawnQueuedAnimals();

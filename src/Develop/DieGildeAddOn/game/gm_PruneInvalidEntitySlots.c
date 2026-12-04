@@ -31,7 +31,7 @@ extern unsigned char* lpGebaeudePROT;
 
 
 
-void __cdecl gm_PruneInvalidEntitySlots(void)
+void gm_PruneInvalidEntitySlots(void)
 {
 	int i;
 	unsigned char* r;

@@ -22,13 +22,13 @@ struct msg {
 
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl cm_RequestSetEntityLevel(int, int);
-void __cdecl he_FreeAction(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void cm_SendCopyEntityData(struct msg*);
+void cm_RequestSetEntityLevel(int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0054b140 */
-void __cdecl he_RunMeisterpruefungFinish(char* action)
+void he_RunMeisterpruefungFinish(char* action)
 {
 	struct msg msg;
 	ENTITY_SLOT* entity;

@@ -6,7 +6,7 @@
 
 
 /* ADDRESS: GOLDDE 0x005b4140 */
-void __cdecl gm_FindWerbungCandidates(char* e, int* count, int* out)
+void gm_FindWerbungCandidates(char* e, int* count, int* out)
 {
 	unsigned short ids[10];
 	int i;

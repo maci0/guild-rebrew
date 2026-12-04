@@ -1,10 +1,10 @@
 #include "Develop/Units/Msx/client_sound.h"
 
 #include "Develop/Units/d3/client_lighting.h"
-SOUND_VOICE* __cdecl sb_PrepareVoice(int a, int b);
+SOUND_VOICE* sb_PrepareVoice(int a, int b);
 
 /* ADDRESS: GOLDDE 0x0040bc90 */
-void __cdecl PlayEntitySound(char* cmd)
+void PlayEntitySound(char* cmd)
 {
     char* e;
     SOUND_VOICE* r;

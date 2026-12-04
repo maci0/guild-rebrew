@@ -1,19 +1,19 @@
 extern char evt_ScriptSlots[];
 extern char* evt_CurrentScript;
 
-void __cdecl evt_RequestScriptExit(char*);
+void evt_RequestScriptExit(char*);
 extern char str_CallUserFunction_Invalid_userfunction[];
 
-void __cdecl evt_LogScriptError(void*, int, void*);
+void evt_LogScriptError(void*, int, void*);
 extern char str_CallUserFunctionExtended_Invalid_userfunction[];
 
-void __cdecl evt_LogScriptError(void*, int, void*);
+void evt_LogScriptError(void*, int, void*);
 
 /* Iterate the 128 0xc98-byte records behind g_6b7e94 and call evt_RequestScriptExit
  * for each active record whose owner differs from g_6b7e98's record. */
 /* ADDRESS: GOLDTL 0x0040c6d0 */
 /* ADDRESS: GOLDDE 0x0040b4e0 */
-int __cdecl KillLocalScripts(void)
+int KillLocalScripts(void)
 {
     int i;
     int id;
@@ -38,7 +38,7 @@ int __cdecl KillLocalScripts(void)
 /* ADDRESS: GOLD 0x0040b820 */
 /* ADDRESS: GOLDTL 0x0040c740 */
 /* ADDRESS: GOLDDE 0x0040b550 */
-int __cdecl CallUserFunction(int** pp, int** pp2)
+int CallUserFunction(int** pp, int** pp2)
 {
 	void* g;
 
@@ -47,14 +47,14 @@ int __cdecl CallUserFunction(int** pp, int** pp2)
 		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), str_CallUserFunction_Invalid_userfunction);
 		return 0;
 	}
-	((int (__cdecl*) (int*)) * pp)(*pp2);
+	((int (*) (int*)) * pp)(*pp2);
 	return 1;
 }
 
 /* ADDRESS: GOLD 0x0040b860 */
 /* ADDRESS: GOLDTL 0x0040c780 */
 /* ADDRESS: GOLDDE 0x0040b590 */
-int __cdecl CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
+int CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 {
 	void* g;
 
@@ -63,6 +63,6 @@ int __cdecl CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), str_CallUserFunctionExtended_Invalid_userfunction);
 		return 0;
 	}
-	((int (__cdecl*) (int*, int*)) * pp)(*pp2, *pp3);
+	((int (*) (int*, int*)) * pp)(*pp2, *pp3);
 	return 1;
 }

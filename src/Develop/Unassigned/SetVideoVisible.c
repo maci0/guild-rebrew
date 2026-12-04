@@ -6,9 +6,9 @@ struct VIDEO_WIN_VIS_IFACE {
 	int (__stdcall** vt)(VIDEO_WIN_VIS_IFACE*, int);
 };
 
-char* __cdecl FindVideoById(int);
+char* FindVideoById(int);
 
-int __cdecl SetVideoVisible(int videoId, int visible)
+int SetVideoVisible(int videoId, int visible)
 {
 	char* video;
 	VIDEO_WIN_VIS_IFACE* iface;

@@ -1,10 +1,10 @@
-int __cdecl vfs_ReadData(void* buf, int size, int count, void* stream);
-int __cdecl vfs_ReadStreamToken(void* stream);
-int __cdecl vfs_ReadDword(void* stream, void* dst);
-int __cdecl d3_DispatchBinaryChunks(void* stream, void* table, int kind, int extra);
+int vfs_ReadData(void* buf, int size, int count, void* stream);
+int vfs_ReadStreamToken(void* stream);
+int vfs_ReadDword(void* stream, void* dst);
+int d3_DispatchBinaryChunks(void* stream, void* table, int kind, int extra);
 
 /* ADDRESS: GOLD 0x0044f860 */
-void __cdecl d3_ReadBgiChunk(void* stream, int value)
+void d3_ReadBgiChunk(void* stream, int value)
 {
     void* saved;
     int field;

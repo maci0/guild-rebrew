@@ -8,17 +8,17 @@ extern int gm_AllEntitiesControllable;
 extern char io_LastKeyScancode;
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_IsTutorialActionAllowed(int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowTaxStatistics(void);
-void __cdecl d2_OpenRathausGebInfo(void);
-void __cdecl d2_OpenTagesordnungDialog(void);
-void __cdecl d2_RunAmtCandidatesMenu(void);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int d2_IsTutorialActionAllowed(int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowTaxStatistics(void);
+void d2_OpenRathausGebInfo(void);
+void d2_OpenTagesordnungDialog(void);
+void d2_RunAmtCandidatesMenu(void);
 
 /* ADDRESS: GOLDDE 0x0058dcc0 */
-void __cdecl d2_RunRathausMenu(void)
+void d2_RunRathausMenu(void)
 {
 	int kauf;
 	int tages;

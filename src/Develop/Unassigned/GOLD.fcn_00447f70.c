@@ -1,9 +1,9 @@
-void __cdecl d3_FreeObjectLightNodes(void);
-void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
-void __cdecl d3_DestroyEffect(int);
+void d3_FreeObjectLightNodes(void);
+void d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
+void d3_DestroyEffect(int);
 
 /* ADDRESS: GOLD 0x00447f70 */
-unsigned char __cdecl d3_RefreshObjectEffects(int obj, int *pair)
+unsigned char d3_RefreshObjectEffects(int obj, int *pair)
 {
 	int p;
 	int n;

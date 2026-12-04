@@ -35,7 +35,7 @@ extern void* g_6b5df4;
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 
 /* ADDRESS: GOLDDE 0x004196e0 */
-int __cdecl d3_RestoreDeviceResources(void)
+int d3_RestoreDeviceResources(void)
 {
 	if ((*(Font**)&g_6b5de4) == 0) {
 		D3DXCreateFont(((Device*)d3_Direct3DDevice8), (HFONT) GetStockObject(0xc), &(*(Font**)&g_6b5de4));

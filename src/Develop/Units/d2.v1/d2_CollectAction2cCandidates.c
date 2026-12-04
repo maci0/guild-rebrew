@@ -24,14 +24,14 @@ typedef struct {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_BuildPersonStatusDesc(Action2cCandidate* s);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+unsigned short* gm_LookupEntityRecordById(int);
+int d2_BuildPersonStatusDesc(Action2cCandidate* s);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDDE 0x005ad5c0 */
-int __cdecl d2_CollectAction2cCandidates(unsigned short* who, unsigned int max, Action2cCandidate* out, int kind)
+int d2_CollectAction2cCandidates(unsigned short* who, unsigned int max, Action2cCandidate* out, int kind)
 {
 	int result;
 	int mindays;

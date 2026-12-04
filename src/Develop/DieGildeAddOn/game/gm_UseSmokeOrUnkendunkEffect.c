@@ -8,14 +8,14 @@ extern short gm_GameTimeTailWord;
 extern unsigned char gm_SlotTableKindView[];
 extern unsigned int gm_EntityIdField[];
 
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl d2_RunCityScrollMapDialog(int, int*, char*, int, int);
-int __cdecl cm_SendCopyEntityData(char*);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_StartFilteredEntitySearch(int, int, int);
+int d2_RunCityScrollMapDialog(int, int*, char*, int, int);
+int cm_SendCopyEntityData(char*);
+int io_FormatTextBuffer(char*, int, ...);
+int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 static __inline void fill0_5dc5e0(char* dst, int size)
 {
@@ -46,7 +46,7 @@ static __inline void fill0_5dc5e0(char* dst, int size)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x005dc5e0 */
 /* ADDRESS: GOLDDE 0x005bdb80 */
-int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
+int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 {
 	char buf[0xf8];
 	char* pkt;

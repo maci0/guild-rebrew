@@ -132,35 +132,35 @@ extern char str_menu_options_gfx[17];
 #endif
 
 extern int d2_DialogButtonAction;
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetValueGaugeFlags(int, int);
-void __cdecl d2_SetValueGaugeLabel(int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_RunAdvancedGfxOptionsDialog(void);
-int __cdecl d2_GetControlValue(int);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl d3_ApplyGraphicsOptions(void);
-void __cdecl io_LoadIniSettings(void);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_UpdateViewportCenter(int);
+void d2_PositionFormWindows(int, int);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetSlotVisibility(int, int);
+void d2_SetElementValue(int, ...);
+void d2_SetValueGaugeFlags(int, int);
+void d2_SetValueGaugeLabel(int, int);
+void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_CreateButtonRow(int, int, int *, int, ...);
+int main_RunFrameLoop(void *, int);
+void d2_SetFormVisibility(int, int);
+void d2_RunAdvancedGfxOptionsDialog(void);
+int d2_GetControlValue(int);
+void io_SaveIniSettings(void);
+void d3_ApplyGraphicsOptions(void);
+void io_LoadIniSettings(void);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define d2_DialogButtonAction (*(int*) 0xf8a668)
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_ApplyElementEnabled(int, int);
-void __cdecl d2_SetElementPipeStrings(int, int, ...);
+void d2_FreeWindowSlot(int);
+void d2_ApplyElementEnabled(int, int);
+void d2_SetElementPipeStrings(int, int, ...);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #define d2_SetValueGaugeStepLabels d2_SetElementPipeStrings
@@ -168,7 +168,7 @@ void __cdecl d2_SetElementPipeStrings(int, int, ...);
 
 /* ADDRESS: GOLDTL 0x005e2b60 */
 /* ADDRESS: GOLDDE 0x005c40b0 */
-void __cdecl d2_ShowGraphicsOptions(void)
+void d2_ShowGraphicsOptions(void)
 {
   int v1, selection[GFX_OPTIONS_BUTTON_COUNT];
   unsigned char v2, v3;

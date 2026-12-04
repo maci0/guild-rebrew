@@ -1,8 +1,8 @@
 
 
-char __cdecl d3_IsFloorBlockUniform(int*, int, int, int);
+char d3_IsFloorBlockUniform(int*, int, int, int);
 
-void __cdecl d3_MarkFloorUniformBlocks(int* floor)
+void d3_MarkFloorUniformBlocks(int* floor)
 {
 	unsigned char div[3];
 	int k;

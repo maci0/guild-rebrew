@@ -1,15 +1,15 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-void __cdecl d3_DisposeObject(char*);
-char* __cdecl d3_NextVisibleSceneNode(char*);
+void d3_DisposeObject(char*);
+char* d3_NextVisibleSceneNode(char*);
 
-void __cdecl d3_LoadModel(int, int);
-void __cdecl d3_AttachCachedModelParts(char*, int, int);
+void d3_LoadModel(int, int);
+void d3_AttachCachedModelParts(char*, int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x0043b1e0 */
-char __cdecl d3_ReplaceObjectModel(char* o, int a2)
+char d3_ReplaceObjectModel(char* o, int a2)
 {
 	char* p;
 	char* n;

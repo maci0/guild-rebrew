@@ -4,16 +4,16 @@ extern int g_772f08;
 extern char* d3_CombatFlagObjects[];
 extern char str_empty[];
 
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-void __cdecl io_FormatTextBuffer(char*, int, int);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d3_DestroyObject(int);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
-void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
-char __cdecl SelectTextureSet(void*, void*, unsigned char, char);
-int __cdecl sprintf(char*, char*, ...);
+char* d3_FindSceneObject(char*, int, char*, char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+void io_FormatTextBuffer(char*, int, int);
+void d2_ShowStatusBanner(char*);
+void d3_DestroyObject(int);
+void d3_TransformPoint(char*, float*, float*);
+char* d3_CreateSceneModelObject(int, float*, float*, char*);
+void d3_ApplyObjectAnimation(char*, char*, int);
+char SelectTextureSet(void*, void*, unsigned char, char);
+int sprintf(char*, char*, ...);
 
 #if defined(REBREW_GOLD)
 #define FLAG_OWNER_OFF 0x200
@@ -31,7 +31,7 @@ int __cdecl sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004d87f0 */
 /* ADDRESS: GOLDDE 0x004c54e0 */
-void __cdecl d3_UpdateConquerFlag(int* orderRecord)
+void d3_UpdateConquerFlag(int* orderRecord)
 {
 	char buf[0x100];
 	float rotation[3];

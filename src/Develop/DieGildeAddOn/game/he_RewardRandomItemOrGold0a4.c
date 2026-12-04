@@ -21,14 +21,14 @@ struct level {
 
 extern unsigned char gm_ActiveTownIndex;
 
-unsigned short __cdecl gm_PickRandomOfferId(int, int);
-void __cdecl gm_CheckEntityObjectSlots(char*, int, struct offer*, struct level*);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+unsigned short gm_PickRandomOfferId(int, int);
+void gm_CheckEntityObjectSlots(char*, int, struct offer*, struct level*);
+float gm_GetSeasonPrice(int, unsigned char);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDE 0x00563a60 */
-void __cdecl he_RewardRandomItemOrGold0a4(ENTITY_SLOT* h)
+void he_RewardRandomItemOrGold0a4(ENTITY_SLOT* h)
 {
 	struct level lv;
 	struct offer o;

@@ -7,10 +7,10 @@ extern char s_6815c0[];
 extern char s_6815c8[];
 extern char s_7e1ae0[];
 
-extern void* __cdecl plt_FindPlantInfo(int);
-extern void* __cdecl d3_LoadObjectFile(char*, int, int);
-extern void __cdecl ReportClientMessage(char*);
-extern void __cdecl d3_SetNodePosition(void*, float*);
+extern void* plt_FindPlantInfo(int);
+extern void* d3_LoadObjectFile(char*, int, int);
+extern void ReportClientMessage(char*);
+extern void d3_SetNodePosition(void*, float*);
 
 
 /* Loads the 3D object named by the plant info record, appends the caller's
@@ -22,7 +22,7 @@ extern void __cdecl d3_SetNodePosition(void*, float*);
 #endif
 /* ADDRESS: GOLDTL 0x004bcf20 */
 /* ADDRESS: GOLDDE 0x004aada0 */
-void __cdecl init_SetPflanzenMap(char* a0, int a1)
+void init_SetPflanzenMap(char* a0, int a1)
 {
 	char b1[256];
 	char b2[256];

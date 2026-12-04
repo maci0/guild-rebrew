@@ -14,15 +14,15 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 
-float __cdecl eval_ObjektPreis2Credits(int, char);
-int __cdecl main_GetLanguage(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl gm_RemoveClientEntityLink(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
+float eval_ObjektPreis2Credits(int, char);
+int main_GetLanguage(void);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+void gm_RemoveClientEntityLink(char*);
+void cm_RequestMoveCredits(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x0059c4b0 */
-void __cdecl d2_SellObjectsDialog(int n, char** items)
+void d2_SellObjectsDialog(int n, char** items)
 {
 	char buf[0x400];
 	int total;

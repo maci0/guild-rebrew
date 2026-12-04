@@ -1,15 +1,15 @@
-char* __cdecl d3sm_GetObjectSuperMap(char*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-void __cdecl d3_GetFloorHeight(int, float*, int, int*, int*, float*);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SetNodePosition(char*, float*);
+char* d3sm_GetObjectSuperMap(char*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+void d3_GetFloorHeight(int, float*, int, int*, int*, float*);
+int d3_GetContextIndex(int);
+void d3_SetNodePosition(char*, float*);
 
 
 /* Eases a character's height towards the ground of its map cell; returns
  * the cell type. */
 /* ADDRESS: GOLDTL 0x00407610 */
 /* ADDRESS: GOLDDE 0x004067b0 */
-int __cdecl ch_AdjustHeightToGround(char* ev)
+int ch_AdjustHeightToGround(char* ev)
 {
 	char* map;
 	char* obj;
@@ -66,7 +66,7 @@ typedef struct PairRun {
 
 /* ADDRESS: GOLDTL 0x00407760 */
 /* ADDRESS: GOLDDE 0x00406900 */
-int __cdecl ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
+int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 {
 	int n;
 	int i;

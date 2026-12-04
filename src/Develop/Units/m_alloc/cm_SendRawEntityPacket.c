@@ -6,15 +6,15 @@ extern char str_tmp[4];
 #endif
 #include <string.h>
 
-int __cdecl gm_LookupEntityRecordById(int value);
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl cm_StageRawPacketPayload(unsigned short size, void* p);
-int __cdecl cm_EnqueueClientPacket(void* rec);
+int gm_LookupEntityRecordById(int value);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void* p);
+void cm_StageRawPacketPayload(unsigned short size, void* p);
+int cm_EnqueueClientPacket(void* rec);
 
 /* ADDRESS: GOLDTL 0x004c5580 */
 /* ADDRESS: GOLDDE 0x004b2f40 */
-int __cdecl cm_SendRawEntityPacket(char* rec, int size, char* src)
+int cm_SendRawEntityPacket(char* rec, int size, char* src)
 {
 	char tmp[0x9c];
 	char* p;

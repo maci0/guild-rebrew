@@ -25,19 +25,19 @@ extern char* lpObjektePROT;
 extern int d2_CurrentWindowId;
 extern char gm_GameTime[];
 
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl gm_CollectBuildingStock(char* o, void* out, int producers);
-int __cdecl d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
-int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
-int __cdecl d2_AddWindowImage(int x, int y, int a3, int win, int a5);
-void __cdecl d2_DestroyElement(int id);
-int __cdecl gm_GetElapsedMinutes(void* a, void* b);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int n, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl io_AppendText(char*, ...);
+int d2_SetForm(int k, int i);
+int gm_CollectBuildingStock(char* o, void* out, int producers);
+int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
+int d2_AddElementToWindow(int x, int y, int a3, int win);
+int d2_AddWindowImage(int x, int y, int a3, int win, int a5);
+void d2_DestroyElement(int id);
+int gm_GetElapsedMinutes(void* a, void* b);
+HE_ACTION_RECORD* he_StartHandlungSearch(int n, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-void __cdecl d2_DestroyGuiElement(int id);
+void d2_DestroyGuiElement(int id);
 #define D2_WIN_FONT(w) (*(short*) (0xf8f39c + (w) * 0x3c4))
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_04c)
 #define D2_CTL_V1E4(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1d4)
@@ -56,7 +56,7 @@ void __cdecl d2_DestroyGuiElement(int id);
 #endif
 /* ADDRESS: GOLDTL 0x00594de0 */
 /* ADDRESS: GOLDDE 0x0057a8a0 */
-void __cdecl d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
+void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 {
 	Panel* p;
 	int stock[0xb8 / 4];

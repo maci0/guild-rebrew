@@ -5,12 +5,12 @@ extern int cm_CommandQueueCount;
 extern int g_aecde0;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl cm_RecycleCommandQueueNode(char*);
-int __cdecl cm_IsQueuedCommandComplete(char*);
-void __cdecl cm_ReassembleQueuedCommand(char*);
-int __cdecl cm_CheckCommandGroup(char*);
-void __cdecl main_ExitToFrameHandler(int);
+int sprintf(char*, const char*, ...);
+void cm_RecycleCommandQueueNode(char*);
+int cm_IsQueuedCommandComplete(char*);
+void cm_ReassembleQueuedCommand(char*);
+int cm_CheckCommandGroup(char*);
+void main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLD)
 #define CM_EXEC_EXIT_HANDLER 0x53bd80
@@ -27,7 +27,7 @@ void __cdecl main_ExitToFrameHandler(int);
 #endif
 /* ADDRESS: GOLDTL 0x004c4b00 */
 /* ADDRESS: GOLDDE 0x004b2510 */
-int __cdecl cm_ExecCommand(void)
+int cm_ExecCommand(void)
 {
 	char* node;
 	char* prev;
@@ -123,7 +123,7 @@ int __cdecl cm_ExecCommand(void)
 							*(int*) CM_EXEC_LAST_REQUEST = *(int*) (node + 8);
 						}
 					}
-					(*(void (__cdecl**) (char*, char*)) ((int) (unsigned char) *node * 4 + CM_EXEC_DISPATCH_TABLE))(node, (char*) cell);
+					(*(void (**) (char*, char*)) ((int) (unsigned char) *node * 4 + CM_EXEC_DISPATCH_TABLE))(node, (char*) cell);
 				}
 			}
 			node = next;

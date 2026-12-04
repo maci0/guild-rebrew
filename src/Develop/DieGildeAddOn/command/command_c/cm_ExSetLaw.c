@@ -5,11 +5,11 @@
  * result[0] = found ? 1 : 2 and clears result[1] and result[6..9]. Always
  * returns 0. No string names it; the name is inferred. */
 
-int __cdecl gm_ApplyLawChange(char* idPtr);
+int gm_ApplyLawChange(char* idPtr);
 
 /* ADDRESS: GOLD 0x004cb910 */
 /* ADDRESS: GOLDDE 0x004b9c70 */
-int __cdecl cm_ExSetLaw(int cmd, char* result)
+int cm_ExSetLaw(int cmd, char* result)
 {
 	int found;
 

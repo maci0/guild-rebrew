@@ -16,10 +16,10 @@ typedef struct
 // SIZE 0x20
 #pragma pack(pop)
 
-int __cdecl gv_EnqueueSlotCommand(GV_SLOT_CMD_MSG* m);
+int gv_EnqueueSlotCommand(GV_SLOT_CMD_MSG* m);
 
 /* ADDRESS: GOLDDE 0x004dead0 */
-int __cdecl gv_SendSetGraveOwner(int* a, char* b, int c, int d)
+int gv_SendSetGraveOwner(int* a, char* b, int c, int d)
 {
 	GV_SLOT_CMD_MSG m;
 	int t;

@@ -11,18 +11,18 @@ typedef struct Msg {
 	float f;
 } Msg;
 
-extern int __cdecl gm_EstimateEntityDeathAge(char* p);
-extern int __cdecl amt_SelectOfficeCandidates(void* p, int n, void* out);
-extern int __cdecl ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Msg* out);
-extern int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
-extern unsigned short __cdecl gm_RandomMod(unsigned short n);
+extern int gm_EstimateEntityDeathAge(char* p);
+extern int amt_SelectOfficeCandidates(void* p, int n, void* out);
+extern int ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Msg* out);
+extern int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+extern unsigned short gm_RandomMod(unsigned short n);
 
 
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x00496e60 */
 /* ADDRESS: GOLDDE 0x00485900 */
-int __cdecl ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
+int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {
 	char items[0x18];
 	Msg b;

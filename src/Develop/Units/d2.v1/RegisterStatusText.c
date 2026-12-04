@@ -17,10 +17,10 @@ extern s_7e46c0 g_7e46c0[32];
 extern char g_6a3110[];
 extern char g_6a30e4[];
 
-char* __cdecl d3_FindSceneObjectByName(char* name, int mode);
+char* d3_FindSceneObjectByName(char* name, int mode);
 
 /* ADDRESS: GOLDDE 0x0051c1c0 */
-char* __cdecl RegisterStatusText(char* name, char* path, int arg)
+char* RegisterStatusText(char* name, char* path, int arg)
 {
 	char buf[256];
 	int i;

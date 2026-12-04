@@ -2,11 +2,11 @@ __declspec(dllimport) int __stdcall AIL_set_stream_loop_count(int, int);
 extern int msx_Initialized;
 
 
-int __cdecl msx_FindStreamIndex(int);
+int msx_FindStreamIndex(int);
 typedef int (__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425380 */
-int __cdecl msx_SetStreamLoopCount(int streamHandle, int loopCount)
+int msx_SetStreamLoopCount(int streamHandle, int loopCount)
 {
 	int result = 0;
 

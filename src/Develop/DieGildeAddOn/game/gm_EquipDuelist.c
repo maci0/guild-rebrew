@@ -4,18 +4,18 @@ extern char* g_773db4[];
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int __cdecl gm_FindFirstFreeDuelistSlot(int* a);
-void __cdecl gm_RemoveSpecialTableItems(char* u);
-int __cdecl cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
+int gm_FindFirstFreeDuelistSlot(int* a);
+void gm_RemoveSpecialTableItems(char* u);
+int cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
+float gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 
-int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
-void __cdecl cm_RequestChangeAttribute(void);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
+void cm_RequestChangeAttribute(void);
 
 /* v is a separate local: c2 homes it in the dead slot of mode, and mode
  * stays a register load (an &mode argument would force byte reloads). */
 /* ADDRESS: GOLDDE 0x004bf030 */
-void __cdecl gm_EquipDuelist(char* obj, unsigned char mode)
+void gm_EquipDuelist(char* obj, unsigned char mode)
 {
 	int i;
 	unsigned char v;

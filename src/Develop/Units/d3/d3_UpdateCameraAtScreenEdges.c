@@ -18,13 +18,13 @@ extern int d3_CameraAnimating;
 extern int d3_ActiveCameraAnimation;
 extern int g_6a256c;
 
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-void __cdecl d3_FreeObjectAnimation(char*);
-void __cdecl d3_AnimateObjectTransform(char*, int*, int*, int, int);
+int CompareVector3WithinTolerance(float*, float*, float);
+void d3_FreeObjectAnimation(char*);
+void d3_AnimateObjectTransform(char*, int*, int*, int, int);
 
 /* ADDRESS: GOLDTL 0x0052ae80 */
 /* ADDRESS: GOLDDE 0x00514090 */
-void __cdecl d3_UpdateCameraAtScreenEdges(void)
+void d3_UpdateCameraAtScreenEdges(void)
 {
 	int minx;
 	int maxx;

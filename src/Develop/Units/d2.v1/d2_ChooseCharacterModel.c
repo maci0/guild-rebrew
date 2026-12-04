@@ -5,29 +5,29 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int io_RightButtonReleased, d2_CurrentElementId, g_7e2468;
 extern char str_empty[], g_7e23e8;
-void __cdecl ch_SetVisible(void* obj, int value);
-void __cdecl ch_SetToDummy(void* obj, void* dev);
-void __cdecl ch_DestroyCharacter(void* obj);
-void* __cdecl ch_CreateAtPosition(char* name, void* pos);
-void __cdecl ch_CreateAction(void* obj, int mode, int value);
-void* __cdecl evt_LoadGfxScript(char* script);
-void __cdecl evt_CallScriptFunction(void* obj, int argc, ...);
-void* __cdecl d3_FindSceneObject(void* dev, int flags, void* ptr, char* name);
-void __cdecl d3_TransformPoint(void* dev, void* pos, void* out);
-int __cdecl d2_CreateElement(int x, int y, int a3);
-void __cdecl d2_DestroyElement(int kind);
-int __cdecl gm_FindHeadIconIndex(char* name);
-int __cdecl gm_MapEntityStatRange(int arg);
-int __cdecl main_RunFrameLoop(int task, int time);
+void ch_SetVisible(void* obj, int value);
+void ch_SetToDummy(void* obj, void* dev);
+void ch_DestroyCharacter(void* obj);
+void* ch_CreateAtPosition(char* name, void* pos);
+void ch_CreateAction(void* obj, int mode, int value);
+void* evt_LoadGfxScript(char* script);
+void evt_CallScriptFunction(void* obj, int argc, ...);
+void* d3_FindSceneObject(void* dev, int flags, void* ptr, char* name);
+void d3_TransformPoint(void* dev, void* pos, void* out);
+int d2_CreateElement(int x, int y, int a3);
+void d2_DestroyElement(int kind);
+int gm_FindHeadIconIndex(char* name);
+int gm_MapEntityStatRange(int arg);
+int main_RunFrameLoop(int task, int time);
 
 #if defined(REBREW_GOLD)
-int __cdecl d2_CreateElementAt(short, short, int);
-void __cdecl d2_DestroyGuiElement(int);
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+int d2_CreateElementAt(short, short, int);
+void d2_DestroyGuiElement(int);
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define d2_CreateElement d2_CreateElementAt
 #define d2_DestroyElement d2_DestroyGuiElement
-#define evt_CallScriptFunction ((void (__cdecl*)(void*, int, ...))0x429ab0)
+#define evt_CallScriptFunction ((void (*)(void*, int, ...))0x429ab0)
 #define d2_Controls (*(char**)0xf8f080)
 #define d2_UiScale (*(float*)0x5fe708)
 #define io_RightButtonReleased (*(int*)0x14673a0)
@@ -55,7 +55,7 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 
 /* ADDRESS: GOLDTL 0x0053b6b0 */
 /* ADDRESS: GOLDDE 0x00522eb0 */
-unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
+unsigned int d2_ChooseCharacterModel(int jobCode)
 {
 	float pos[4];
 	char name[0x20];

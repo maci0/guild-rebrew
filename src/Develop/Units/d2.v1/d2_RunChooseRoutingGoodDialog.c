@@ -1,13 +1,13 @@
 extern char g_6816e8[];
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputState(void);
-int __cdecl main_RunFrameLoop(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int io_AppendText(char*, ...);
+int d2_DestroyForm(int);
+void io_ClearInputState(void);
+int main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_Controls;
 extern int d2_CurrentWindowId;
@@ -48,7 +48,7 @@ typedef struct D2_ROUTE_NODE {
 
 /* ADDRESS: GOLDTL 0x004bea00 */
 /* ADDRESS: GOLDDE 0x004ac580 */
-int __cdecl d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
+int d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
 {
 	D2_ROUTE_NODE* node;
 	int entries[10];

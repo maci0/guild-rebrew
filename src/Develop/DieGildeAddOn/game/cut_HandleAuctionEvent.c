@@ -1,13 +1,13 @@
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_AccumulateTyped2(char*);
-float __cdecl cut_RandFloat(void);
-unsigned int __cdecl cut_RandMod(int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+char* gm_LookupEntityRecordById(int);
+int gm_AccumulateTyped2(char*);
+float cut_RandFloat(void);
+unsigned int cut_RandMod(int);
 
 
 /* ADDRESS: GOLDTL 0x004e3ff0 */
 /* ADDRESS: GOLDDE 0x004d0a00 */
-void __cdecl cut_HandleAuctionEvent(char* participant, int* bidCtx)
+void cut_HandleAuctionEvent(char* participant, int* bidCtx)
 {
 	int i;
 	int val;

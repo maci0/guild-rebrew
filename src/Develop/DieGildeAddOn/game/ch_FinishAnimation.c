@@ -1,6 +1,6 @@
-char* __cdecl ch_AttachMotion(char* obj, int kind);
-void __cdecl d3_ApplyAnimDelta(char* node, char* an, int from, int to, int flags);
-void __cdecl d3_RemoveObjectAnimation(char* o, char* name);
+char* ch_AttachMotion(char* obj, int kind);
+void d3_ApplyAnimDelta(char* node, char* an, int from, int to, int flags);
+void d3_RemoveObjectAnimation(char* o, char* name);
 
 /* Finish the animation parked on the object. A fresh clip is started when
  * none is running and the event has no follow-up; otherwise the clip is
@@ -11,7 +11,7 @@ void __cdecl d3_RemoveObjectAnimation(char* o, char* name);
 
 /* ADDRESS: GOLDTL 0x00404f60 */
 /* ADDRESS: GOLDDE 0x00404370 */
-int __cdecl ch_FinishAnimation(char* ev)
+int ch_FinishAnimation(char* ev)
 {
 	char* obj;
 	char* an;

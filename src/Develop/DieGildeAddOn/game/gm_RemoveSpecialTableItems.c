@@ -5,13 +5,13 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern unsigned char gm_ActiveTownIndex;
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+WEAPON_SPEC* gm_LookupWeaponSpec(int);
+int cm_SendSellObjekt(int, int, int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x004bbe80 */
-void __cdecl gm_RemoveSpecialTableItems(char* entity)
+void gm_RemoveSpecialTableItems(char* entity)
 {
 	OBJECT_INSTANCE* p;
 	int id;

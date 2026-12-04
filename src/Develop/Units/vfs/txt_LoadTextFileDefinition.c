@@ -6,15 +6,15 @@ extern char g_1052f00[];
 #include "Develop/Units/vfs/vfs.h"
 extern void* txt_TextBuffer;
 
-char* __cdecl fcn_0064e790(char*, int);
-char* __cdecl fcn_0064e2f9(char*, char*);
-char* __cdecl fgets(char*, int, char*);
-void __cdecl m_FreeTracked(void*);
+char* fcn_0064e790(char*, int);
+char* fcn_0064e2f9(char*, char*);
+char* fgets(char*, int, char*);
+void m_FreeTracked(void*);
 __declspec(dllimport) int __stdcall MessageBoxA(void*, char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x0042bd20 */
 /* ADDRESS: GOLDDE 0x00425cb0 */
-int __cdecl txt_LoadTextFileDefinition(char* path)
+int txt_LoadTextFileDefinition(char* path)
 {
 	char* p;
 	char* inc;

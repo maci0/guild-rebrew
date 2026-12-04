@@ -4,14 +4,14 @@
 extern char* g_14a9a44;
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_SendCmdMessage(char*, char*, char*, char*);
+char* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_SendCmdMessage(char*, char*, char*, char*);
 
 
 /* ADDRESS: GOLDTL 0x004e1960 */
 /* ADDRESS: GOLDDE 0x004ce370 */
-int __cdecl cut_NotifyHinrichtung(char* x)
+int cut_NotifyHinrichtung(char* x)
 {
 	char buf[0x200];
 	char* a;

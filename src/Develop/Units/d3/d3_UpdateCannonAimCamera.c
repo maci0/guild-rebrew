@@ -12,18 +12,18 @@ struct node98 {
 extern float d3_UnitAxisVectors[3];
 extern float g_662b08;
 
-extern void __cdecl d3_SetObjectRotation(void*, float*);
-extern void __cdecl d3_SetNodePosition(void*, float*);
-extern void __cdecl d3_NormalizeVector(float*);
-extern float __cdecl d3_WrapYawDelta(int, int);
-extern void* __cdecl d3_GetDefaultParticleColor(void);
+extern void d3_SetObjectRotation(void*, float*);
+extern void d3_SetNodePosition(void*, float*);
+extern void d3_NormalizeVector(float*);
+extern float d3_WrapYawDelta(int, int);
+extern void* d3_GetDefaultParticleColor(void);
 extern void __stdcall D3DXMatrixTranspose(float*, float*);
-extern int __cdecl d2_GetControlValue(int);
-extern void __cdecl d3_UpdateCannonAimMatrices(char*);
+extern int d2_GetControlValue(int);
+extern void d3_UpdateCannonAimMatrices(char*);
 
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDE 0x0056d710 */
-void __cdecl d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
+void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 {
 	float f;
 	float d1;

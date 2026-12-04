@@ -4,14 +4,14 @@
 extern unsigned char gm_ActiveTownIndex;
 extern float g_6652d8[];
 
-int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);
-int __cdecl gm_AmountToUnits(int a, unsigned char k);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
+int gm_CalcPersonWealth(unsigned short raw_idx);
+int gm_AmountToUnits(int a, unsigned char k);
+int gm_ConvertUnitsToAmount(int a, unsigned char k);
 
 /* ADDRESS: GOLD 0x004f2330 */
 /* ADDRESS: GOLDTL 0x004f4440 */
 /* ADDRESS: GOLDDE 0x004e0500 */
-int __cdecl gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out)
+int gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out)
 {
 	double v;
 	double f;

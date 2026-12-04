@@ -8,12 +8,12 @@ extern char gm_EntityIdField[];
 
 extern unsigned char* lpGebaeudePROT;
 
-void __cdecl cm_SendCopyEntityData(int a1);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
+void cm_SendCopyEntityData(int a1);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00488e10 */
 /* ADDRESS: GOLDDE 0x00477ce0 */
-void __cdecl ai_SendAction0x8f(char* e)
+void ai_SendAction0x8f(char* e)
 {
 	char s[0xf8];
 	char* p;

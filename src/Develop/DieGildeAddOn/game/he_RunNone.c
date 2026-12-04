@@ -2,10 +2,10 @@ extern char str_he_RunNone_invalid[];
 extern char gm_EntityNameField[];
 
 
-void __cdecl sprintf(void*, void*, int, void*);
+void sprintf(void*, void*, int, void*);
 
 /* ADDRESS: GOLDDE 0x0052baa0 */
-void __cdecl he_RunNone(void* event)
+void he_RunNone(void* event)
 {
 	char buf[0x100];
 	unsigned int idx;

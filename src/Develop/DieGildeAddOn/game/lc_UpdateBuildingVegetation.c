@@ -3,15 +3,15 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+void d3_TransformPoint(char* src, char* pos, float* out);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
 /* ADDRESS: GOLDDE 0x0057db80 */
-void __cdecl lc_UpdateBuildingVegetation(char* e)
+void lc_UpdateBuildingVegetation(char* e)
 {
 	float pa[4];
 	float pb[4];

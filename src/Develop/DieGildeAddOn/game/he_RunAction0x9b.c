@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_6a7e90[];
 
-void* __cdecl gm_LookupEntityRecordById(int);
-void  __cdecl io_FormatTextBuffer(void*, int, ...);
-void  __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
-void  __cdecl he_FreeAction(void*);
+void* gm_LookupEntityRecordById(int);
+void  io_FormatTextBuffer(void*, int, ...);
+void  he_PostEntityMessage(int, int, void*, int, int, void*);
+void  he_FreeAction(void*);
 
 
 /* ADDRESS: GOLDTL 0x00577790 */
 /* ADDRESS: GOLDDE 0x0055d6b0 */
-void __cdecl he_RunAction0x9b(void* action)
+void he_RunAction0x9b(void* action)
 {
 	char buf[0x100];
 	ENTITY_SLOT* p1;

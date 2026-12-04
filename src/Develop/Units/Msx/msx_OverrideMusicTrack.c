@@ -11,10 +11,10 @@ extern int msx_MusicOverrideActive;
 extern int d3snd_AmbientEnabled;
 extern int msx_SavedTrackState;
 
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
+void msx_FadeMasterVolumeIfTrackActive(float, int);
 
 /* ADDRESS: GOLDDE 0x004b0770 */
-void __cdecl msx_OverrideMusicTrack(char* snd)
+void msx_OverrideMusicTrack(char* snd)
 {
 	if (msx_MusicOverrideActive == 0) {
 		msx_SavedTrackState = d3snd_AmbientEnabled & 0xff;

@@ -34,15 +34,15 @@ extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl d2_CloseActionPopup(char*);
-void __cdecl he_FreeAction(char*);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+void d2_CloseActionPopup(char*);
+void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void cm_SendCopyEntityData(struct msg*);
 
 #if defined(REBREW_GOLD)
 #define EXAM_ACCEPT_BUTTON 0
@@ -51,7 +51,7 @@ void __cdecl cm_SendCopyEntityData(struct msg*);
 #endif
 
 /* ADDRESS: GOLDDE 0x00536db0 */
-void __cdecl he_RunMeisterpruefungExam(char* u)
+void he_RunMeisterpruefungExam(char* u)
 {
 	int t;
 	struct msg m;

@@ -1,11 +1,11 @@
-char* __cdecl gm_GetBardEventEntry(int);
-unsigned short __cdecl gm_RandomMod(int);
+char* gm_GetBardEventEntry(int);
+unsigned short gm_RandomMod(int);
 
 
 /* ADDRESS: GOLD 0x004ac170 */
 /* ADDRESS: GOLDTL 0x004ac290 */
 /* ADDRESS: GOLDDE 0x0049a5d0 */
-unsigned short __cdecl gm_PickRandomGedichtVariant(int id)
+unsigned short gm_PickRandomGedichtVariant(int id)
 {
 	unsigned short variantId;
 	char* p;

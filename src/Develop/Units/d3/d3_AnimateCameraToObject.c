@@ -14,16 +14,16 @@ extern int g_6a256c;
 extern int d3_ActiveCameraAnimation;
 extern int d3_CameraAnimating;
 
-int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
+int d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-float __cdecl d3_SampleAverageTerrainHeight(float* p);
-void __cdecl d3_FreeObjectAnimation(char* cam);
-void __cdecl d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
+void d3_TransposeMatrix4x4(int* src, int* dst);
+void d3_TransformPoint(char*, char*, float*);
+float d3_SampleAverageTerrainHeight(float* p);
+void d3_FreeObjectAnimation(char* cam);
+void d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
 
 /* ADDRESS: GOLDDE 0x00515f10 */
-void __cdecl d3_AnimateCameraToObject(char* entity)
+void d3_AnimateCameraToObject(char* entity)
 {
 	float lo;
 	float hi;

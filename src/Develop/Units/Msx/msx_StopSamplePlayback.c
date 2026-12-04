@@ -1,11 +1,11 @@
 
 
-int __cdecl msx_FindSampleIndex(int);
+int msx_FindSampleIndex(int);
 typedef void (__stdcall* MSX_STOP_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and stops an allocated sample handle. */
 extern int msx_Initialized;
-int __cdecl msx_StopSamplePlayback(int key)
+int msx_StopSamplePlayback(int key)
 {
 	int r = 0;
 

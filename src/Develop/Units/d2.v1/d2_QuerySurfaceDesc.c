@@ -9,10 +9,10 @@ struct DDSURFACE_OBJ {
 	struct DDSURFACE_VTBL *vtbl;
 };
 
-int __cdecl d2_QuerySurfaceDesc(char *, int *);
+int d2_QuerySurfaceDesc(char *, int *);
 
 /* ADDRESS: GOLD 0x00479110 */
-int __cdecl d2_QuerySurfaceDesc(char *parent, int *out)
+int d2_QuerySurfaceDesc(char *parent, int *out)
 {
 	struct DDSURFACE_OBJ *obj;
 	int result;

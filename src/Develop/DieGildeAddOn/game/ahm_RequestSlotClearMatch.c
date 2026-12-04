@@ -13,11 +13,11 @@ typedef struct
 } Msg18;
 // SIZE 0x18
 
-int __cdecl ahm_CheckFlag(char* p);
-int __cdecl ahm_FindRecipeSlot(char* p, int id);
-int __cdecl cm_RequestAhmCommand(Msg18* m);
+int ahm_CheckFlag(char* p);
+int ahm_FindRecipeSlot(char* p, int id);
+int cm_RequestAhmCommand(Msg18* m);
 
-int __cdecl ahm_RequestSlotClearMatch(char* entity, int recipeId)
+int ahm_RequestSlotClearMatch(char* entity, int recipeId)
 {
 	Msg18 m;
 

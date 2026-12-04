@@ -8,13 +8,13 @@ extern float g_662920;
 extern float g_665ea0;
 extern double g_665ea8;
 
-int __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-int __cdecl gm_ResolveEntityById(char**, int, int, int);
-char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
-void __cdecl d3_NormalizeVector(float*);
-void __cdecl d3_SetNodePosition(char*, float*);
-int __cdecl gm_GetGameSpeedSetting(void);
+int d3_SelectSceneContext(int, int);
+void d3_TransformPoint(char*, char*, float*);
+int gm_ResolveEntityById(char**, int, int, int);
+char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
+void d3_NormalizeVector(float*);
+void d3_SetNodePosition(char*, float*);
+int gm_GetGameSpeedSetting(void);
 
 #ifdef REBREW_GOLD
 #define SENSEN_MODEL_READY_OFF 0x10
@@ -24,7 +24,7 @@ int __cdecl gm_GetGameSpeedSetting(void);
 
 /* ADDRESS: GOLDTL 0x00558680 */
 /* ADDRESS: GOLDDE 0x0053e9e0 */
-int __cdecl he_StepSensenmannMove(HE_ACTION_RECORD* action)
+int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 {
 	float pos1[4];
 	float pos2[4];

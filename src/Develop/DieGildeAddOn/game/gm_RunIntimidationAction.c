@@ -32,18 +32,18 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern __int64 gm_TargetPersonTypeMask;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl d2_ShowIntimidationDialog(void);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void cm_RequestModifyHealth(int, int);
+void cm_SendCopyEntityData(struct msg*);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_OpenTargetPicker(Req*, char*, int, void*);
+void d2_ShowIntimidationDialog(void);
 
 /* The message struct is local to the branch that sends it: with it at function
    scope the header stores before the e+4 load issue ahead of the push. */
 /* ADDRESS: GOLDDE 0x005b7c40 */
 /* ADDRESS: GOLD 0x005ca140 */
-int __cdecl gm_RunIntimidationAction(unsigned char* obj, char* request)
+int gm_RunIntimidationAction(unsigned char* obj, char* request)
 {
 	Req req;
 	char text[0x40];

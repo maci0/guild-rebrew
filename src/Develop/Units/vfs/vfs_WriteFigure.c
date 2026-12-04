@@ -45,10 +45,10 @@ typedef struct {
 	char x170[0x30];
 } Figure;
 
-unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
+unsigned int vfs_fwrite(void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00509020 */
-int __cdecl vfs_WriteFigure(Figure* o, int value, void* f)
+int vfs_WriteFigure(Figure* o, int value, void* f)
 {
 	float pos[3];
 	float rot[4];

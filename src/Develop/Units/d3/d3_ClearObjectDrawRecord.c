@@ -2,11 +2,11 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct GOLD_RESET_COLOR { unsigned char a, b, c, d; } GOLD_RESET_COLOR;
-void __cdecl d3_ChangeObjectTransparency(void*, void*, GOLD_RESET_COLOR);
-void __cdecl d3_ReleaseAnim(void*, int);
+void d3_ChangeObjectTransparency(void*, void*, GOLD_RESET_COLOR);
+void d3_ReleaseAnim(void*, int);
 
 /* ADDRESS: GOLD 0x0043cc90 */
-void __cdecl d3_ClearObjectDrawRecord(char* record)
+void d3_ClearObjectDrawRecord(char* record)
 {
     char* model;
     char** object;
@@ -41,7 +41,7 @@ void __cdecl d3_ClearObjectDrawRecord(char* record)
     }
     model = *(char**) (record + 0x10);
     if (model != 0) {
-        (*(void (__cdecl**)(char*)) (model + 0x1e8))(model);
+        (*(void (**)(char*)) (model + 0x1e8))(model);
         *(void**) (record + 0x10) = 0;
     }
     object = (char**) (record + 0x84);

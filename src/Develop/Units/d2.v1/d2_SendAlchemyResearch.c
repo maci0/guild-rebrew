@@ -2,7 +2,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0xf8
@@ -34,11 +34,11 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
-void __cdecl cm_SendCopyEntityData(Msg*);
+int he_GetActionProgress(char*, int*, float*, int);
+void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDE 0x0056b510 */
-int __cdecl d2_SendAlchemyResearch(char* e, int* list)
+int d2_SendAlchemyResearch(char* e, int* list)
 {
 	int x;
 	int y;

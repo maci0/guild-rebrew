@@ -27,9 +27,9 @@ typedef struct Msg {
 	float f;
 } Msg;
 
-void __cdecl gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* a, Msg* b);
-int __cdecl gm_RandomMod(int n);
+void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
+int ai_SelectBestMethod(int kind, int id, int a3, Msg* a, Msg* b);
+int gm_RandomMod(int n);
 
 typedef struct UseObjectQuery {
 	char* e;
@@ -42,14 +42,14 @@ typedef struct UseObjectQuery {
 extern float g_1009638;
 extern float g_1009658;
 extern float flt_0_5;
-char* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_LookupSpecialObject(int);
+char* gm_QueryEntities(int, int, int, int);
+int gm_LookupSpecialObject(int);
 
 /* Method 0x1d (UseObject) start callback: looks up the target object record and its
  * type entry, queries it, and stores the resulting speed (+/-) in the shared float. */
 /* ADDRESS: GOLDTL 0x0049a7b0 */
 /* ADDRESS: GOLDDE 0x004891f0 */
-int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
+int ai_RunUseObjectAps(char* ctx, int* arg)
 {
 #if defined(REBREW_GOLDDE)
 #define g_1009638 (*(float*) 0xfb1178)
@@ -97,7 +97,7 @@ int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 
 /* ADDRESS: GOLDTL 0x0049a880 */
 /* ADDRESS: GOLDDE 0x004892c0 */
-int __cdecl ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
+int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Slot slots[4];
 	Msg m2;

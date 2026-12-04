@@ -1,13 +1,13 @@
 extern char str_fmt_s[];
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_RunGegenspionageDialog(char*, int*);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_RunGegenspionageDialog(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f6e00 */
 /* ADDRESS: GOLDTL 0x004f91f0 */
 /* ADDRESS: GOLDDE 0x004e4fd0 */
-int __cdecl gm_HandleSeniorGegenspionagePrivilege(char* e, int* s)
+int gm_HandleSeniorGegenspionagePrivilege(char* e, int* s)
 {
 	char* p;
 

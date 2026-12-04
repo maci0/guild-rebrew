@@ -10,7 +10,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 typedef struct {
 	int state;
 	int flag;
@@ -30,12 +30,12 @@ typedef struct {
 #include "Develop/client_types.h"
 extern slot_1007ce8 g_1007ce8[];
 
-short __cdecl gm_ResolveCardGameWinner(void);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
+short gm_ResolveCardGameWinner(void);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDTL 0x004a8770 */
 /* ADDRESS: GOLDDE 0x00496ac0 */
-void __cdecl gm_CollectCardGameAnte(void)
+void gm_CollectCardGameAnte(void)
 {
 	((CARD_GAME_ANTE_CTX*)g_1007cd4)->fa0 = ((CARD_GAME_ANTE_CTX*)g_1007cd4)->fac * 3;
 	cm_RequestTransferCurrencyNoKill(-1, ((CARD_GAME_ANTE_CTX*)g_1007cd4)->f4[1], (*(char*)&gm_ActiveTownIndex), ((CARD_GAME_ANTE_CTX*)g_1007cd4)->fac);
@@ -43,7 +43,7 @@ void __cdecl gm_CollectCardGameAnte(void)
 
 /* ADDRESS: GOLDTL 0x004a87b0 */
 /* ADDRESS: GOLDDE 0x00496b00 */
-void __cdecl gm_SettleCardGameRound(void)
+void gm_SettleCardGameRound(void)
 {
 	int i;
 

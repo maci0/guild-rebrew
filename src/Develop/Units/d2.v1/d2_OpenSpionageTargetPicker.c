@@ -15,13 +15,13 @@ typedef struct
 
 extern __int64 gm_TargetPersonTypeMask;
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_OpenTargetPicker(Query*, char*, int, void*);
-void __cdecl d3_EndCameraAndUiMode(void);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_OpenTargetPicker(Query*, char*, int, void*);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005854b0 */
 /* ADDRESS: GOLD 0x00597460 */
-void __cdecl d2_OpenSpionageTargetPicker(void)
+void d2_OpenSpionageTargetPicker(void)
 {
 	Query q;
 	char buf[0x80];

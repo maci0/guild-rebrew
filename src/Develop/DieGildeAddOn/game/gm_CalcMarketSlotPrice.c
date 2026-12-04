@@ -7,16 +7,16 @@ extern float flt_1;
 extern double dbl_5_0;
 extern double dbl_1_0;
 
-char* __cdecl gm_FindCityItemHolder(int id);
-char* __cdecl gm_FindKind47ByOwner(int owner);
-char* __cdecl gm_QueryEntities(int a, int b, ...);
-float __cdecl eval_ObjektPreis2Credits(int id, int arg);
+char* gm_FindCityItemHolder(int id);
+char* gm_FindKind47ByOwner(int owner);
+char* gm_QueryEntities(int a, int b, ...);
+float eval_ObjektPreis2Credits(int id, int arg);
 
 /* Slot price of one season slot: stock against the slot's base rate, clamped
  * to 0.25..5 and moved 0.4 of the way from the slot's last price. */
 /* ADDRESS: GOLDTL 0x005025a0 */
 /* ADDRESS: GOLDDE 0x004edbe0 */
-float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
+float gm_CalcMarketSlotPrice(int season, int slot)
 {
 	char* def;
 	char* store;

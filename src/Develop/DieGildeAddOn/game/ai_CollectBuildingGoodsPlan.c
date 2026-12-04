@@ -58,21 +58,21 @@ extern char* lpObjektePROT;
 extern char* lpGebaeudePROT;
 extern float g_664124;
 
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_FindRecordById(int);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-int __cdecl gm_CalcEntityInventoryStats(char*, Stats*);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-void __cdecl cm_RequestClearLagerslot(int, int);
-void __cdecl ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD*);
+char* gm_QueryEntities(int, int, int, ...);
+char* gm_NextEntityQueryMatch(void);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+char* gm_FindRecordById(int);
+int gm_GetMsgField(char*, char*);
+int gm_eval_SlotVoll(char*, int, int);
+int gm_CalcEntityInventoryStats(char*, Stats*);
+int gm_GetBuildingTechEffect(char*, int, int);
+void cm_RequestClearLagerslot(int, int);
+void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD*);
 
 /* ADDRESS: GOLDTL 0x004849b0 */
 /* ADDRESS: GOLDDE 0x00473960 */
-void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft)
+void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft)
 {
 	Stats st;
 	PRODUCTION_GOODS_RECORD tmp;

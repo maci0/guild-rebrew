@@ -3,18 +3,18 @@
 extern int cm_LastEntityId;
 extern char gm_EntitySlotTable[];
 
-int __cdecl rand(void);
-void __cdecl srv_SeedRandom(int);
-unsigned short __cdecl gm_AllocClientSpieler(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int);
-char* __cdecl strncpy(char*, const char*, unsigned int);
+int rand(void);
+void srv_SeedRandom(int);
+unsigned short gm_AllocClientSpieler(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int);
+char* strncpy(char*, const char*, unsigned int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* __cdecl gm_LookupEntityRecordById(int);
+char* gm_LookupEntityRecordById(int);
 
 
 /* ADDRESS: GOLD 0x004c6cd0 */
 /* ADDRESS: GOLDTL 0x004c7870 */
 /* ADDRESS: GOLDDE 0x004b5050 */
-int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
+int cm_ExAllocClientSpieler(int cmd, char* result)
 {
 	unsigned int entity;
 	ENTITY_TABLE_ENTRY* entry;

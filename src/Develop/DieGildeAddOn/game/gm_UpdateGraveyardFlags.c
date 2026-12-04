@@ -1,4 +1,4 @@
-char* __cdecl gm_NextEntityQueryMatch(void);
+char* gm_NextEntityQueryMatch(void);
 
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -16,10 +16,10 @@ extern char gm_EntitySlotTable[];
 
 
 
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+char* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0051a500 */
-void __cdecl gm_UpdateGraveyardFlags(void)
+void gm_UpdateGraveyardFlags(void)
 {
 	char* e;
 	int i;

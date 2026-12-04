@@ -9,26 +9,26 @@ extern char* cm_PacketDeltaBase;
 extern float g_665e9c;
 extern double dbl_1_5;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_FindMatchingSimEntry(short*, int*, int*);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_AccumulateTyped2(int);
-void __cdecl cm_SendLogAction(unsigned int);
-void __cdecl cm_SendTraceEnd(unsigned int);
-int __cdecl cm_SendSellObjekt(int, int, short, int, char, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int __cdecl cm_AppendPacketFieldValue(unsigned char, unsigned char, short, void*);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl gm_AddTime(int*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void he_FreeAction(char*);
+int gm_FindMatchingSimEntry(short*, int*, int*);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_RandomMod(unsigned short);
+int gm_AccumulateTyped2(int);
+void cm_SendLogAction(unsigned int);
+void cm_SendTraceEnd(unsigned int);
+int cm_SendSellObjekt(int, int, short, int, char, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+int cm_AppendPacketFieldValue(unsigned char, unsigned char, short, void*);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_RequestChangeAttribute(void);
+void gm_AddTime(int*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00555510 */
 /* ADDRESS: GOLDDE 0x0053b8c0 */
-void __cdecl gm_SimulateWirtshaus(char* action)
+void gm_SimulateWirtshaus(char* action)
 {
 	struct {
 		unsigned char* p0;

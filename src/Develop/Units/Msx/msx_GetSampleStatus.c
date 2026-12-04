@@ -6,10 +6,10 @@ extern g_662450_f imp_AIL_sample_status;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 
 /* ADDRESS: GOLDDE 0x00425170 */
-int __cdecl msx_GetSampleStatus(int sampleHandle)
+int msx_GetSampleStatus(int sampleHandle)
 {
 	int r = -1;
 

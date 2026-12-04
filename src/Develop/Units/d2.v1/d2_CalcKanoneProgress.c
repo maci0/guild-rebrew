@@ -7,7 +7,7 @@ extern float flt_quarter_pi;
 /* ADDRESS: GOLD 0x00580070 */
 /* ADDRESS: GOLDTL 0x005886f0 */
 /* ADDRESS: GOLDDE 0x0056e3b0 */
-float __cdecl d2_CalcKanoneProgress(float* a)
+float d2_CalcKanoneProgress(float* a)
 {
 	return (a[4] - *(float*) ((char*) &flt_quarter_pi + 4)) /
 	       (flt_quarter_pi - *(float*) ((char*) &flt_quarter_pi + 4));

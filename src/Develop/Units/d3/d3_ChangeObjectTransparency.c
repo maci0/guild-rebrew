@@ -8,19 +8,19 @@ typedef struct {
 } V43a3f0;
 
 typedef struct Tex Tex;
-void* __cdecl d3_DetachAndReleaseTexture(Tex* t, char all);
-int __cdecl d3_CloneTextureWithColorKey(int h, V43a3f0 c, int flag);
+void* d3_DetachAndReleaseTexture(Tex* t, char all);
+int d3_CloneTextureWithColorKey(int h, V43a3f0 c, int flag);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d430 */
-void __cdecl d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
+void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 {
 	/* Stub: native provider identity restored; body not recovered. */
 }
 #else
 /* ADDRESS: GOLDTL 0x0043a3f0 */
 /* ADDRESS: GOLDDE 0x00433300 */
-void __cdecl d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
+void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 {
 	int i;
 	int x;

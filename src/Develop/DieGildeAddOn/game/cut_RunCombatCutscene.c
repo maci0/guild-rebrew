@@ -44,36 +44,36 @@ typedef struct COMBAT_CUTSCENE_DLG {
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-int __cdecl cut_GetRandSeed(void);
-void __cdecl cut_SetRandSeed(int);
-Ent* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_FindRecordById(int);
-void __cdecl gm_CalcEntityInventoryStats(int, Query*);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-float __cdecl gm_CalcCombatStrength(Ent*);
-char __cdecl gm_CheckCombatGearWear(char* entity);
-int __cdecl _ftol(void);
-unsigned short __cdecl gm_RandomMod(int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);
-void __cdecl cut_RefreshCombatContextCharacters(void);
-void __cdecl cut_PlaceCombatTeamAtDummies(int*, int);
-void __cdecl d3_UpdateDaylightPhase(char*);
-void __cdecl d3_BlendSceneLightingPreset(int, int, float, int);
-void __cdecl cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
-void __cdecl cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
-void __cdecl d2_DestroyElement(int);
-void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
+int cut_GetRandSeed(void);
+void cut_SetRandSeed(int);
+Ent* gm_LookupEntityRecordById(int);
+int gm_FindRecordById(int);
+void gm_CalcEntityInventoryStats(int, Query*);
+int gm_StartFilteredEntitySearch(int, int, int);
+float gm_CalcCombatStrength(Ent*);
+char gm_CheckCombatGearWear(char* entity);
+int _ftol(void);
+unsigned short gm_RandomMod(int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);
+void cut_RefreshCombatContextCharacters(void);
+void cut_PlaceCombatTeamAtDummies(int*, int);
+void d3_UpdateDaylightPhase(char*);
+void d3_BlendSceneLightingPreset(int, int, float, int);
+void cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
+void cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
+void d2_DestroyElement(int);
+void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
 #include "Develop/Units/Msx/msx.h"
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowMessageBox(char*, unsigned int);
-int __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
-int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowMessageBox(char*, unsigned int);
+int gm_QueryEntities(int, int, int, ...);
+int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity);
+int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x004d77e0 */
 /* ADDRESS: GOLDDE 0x004c4730 */
-void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
+void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 {
 	int changed;
 	int flag;

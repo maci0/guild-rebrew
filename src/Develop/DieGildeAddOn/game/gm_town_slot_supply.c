@@ -15,7 +15,7 @@ extern double g_665b78;
 
 /* ADDRESS: GOLDTL 0x00502450 */
 /* ADDRESS: GOLDDE 0x004eda90 */
-int __cdecl gm_CalcTownSlotTargetStock(int a, int b)
+int gm_CalcTownSlotTargetStock(int a, int b)
 {
 	unsigned short w;
 	OBJECT_PROTOTYPE* o;
@@ -33,12 +33,12 @@ int __cdecl gm_CalcTownSlotTargetStock(int a, int b)
 
 extern float flt_0_0;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDTL 0x005024e0 */
 /* ADDRESS: GOLDDE 0x004edb20 */
-int __cdecl gm_CalcTownSlotProductionSupply(int a, int b)
+int gm_CalcTownSlotProductionSupply(int a, int b)
 {
 	char* c;
 	int sum;

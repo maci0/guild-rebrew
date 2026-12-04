@@ -2,12 +2,12 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/d3/d3_animation.h"
 
-char* __cdecl StripPathAndExt(char* path);
+char* StripPathAndExt(char* path);
 
 /* ADDRESS: GOLDTL 0x0040ed40 */
 /* ADDRESS: GOLDDE 0x0040db40 */
 /* ADDRESS: GOLD 0x0040de30 */
-int __cdecl AttachAnim(char** character, char** animation, int* kind)
+int AttachAnim(char** character, char** animation, int* kind)
 {
 #if defined(REBREW_GOLD)
 #define ATTACH_ANIM_SLOTS 0x178

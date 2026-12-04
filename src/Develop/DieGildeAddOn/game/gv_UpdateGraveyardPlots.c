@@ -14,8 +14,8 @@ extern short gm_GameTimeTailWord;
 extern float g_66417c;
 extern int g_6652f8[];
 #if defined(REBREW_GOLD)
-extern void* __cdecl gv_FindSlotEntryFilteredGold(void* a, void* b, int c, void* d, int e);
-extern int __cdecl gv_GetEntryIndexByKind(char* a, void* e);
+extern void* gv_FindSlotEntryFilteredGold(void* a, void* b, int c, void* d, int e);
+extern int gv_GetEntryIndexByKind(char* a, void* e);
 #define FindSlotEntryFiltered gv_FindSlotEntryFilteredGold
 #define gm_GetEntitySlotIndex gv_GetEntryIndexByKind
 #define g_662c30 (*(float*) 0x5eba6c)
@@ -23,31 +23,31 @@ extern int __cdecl gv_GetEntryIndexByKind(char* a, void* e);
 #else
 extern float g_662c30;
 extern float g_6652e8[];
-extern void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
-extern int __cdecl gm_GetEntitySlotIndex(char* a, void* e);
+extern void* FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
+extern int gm_GetEntitySlotIndex(char* a, void* e);
 #endif
 
-extern unsigned short __cdecl gm_RandomMod(int a);
-extern float __cdecl gm_RandomFloat01(void);
-extern int __cdecl gv_SendExtendProductionTime(int slot, int record, int item, int value, int a, int b);
-extern int __cdecl gv_SendSetGraveOwner(int a, int record, int item, int value);
-extern int __cdecl cm_CountOccupiedBuildingStats(char* record);
-extern void __cdecl gv_SendSpawnEntities(char* record, int value);
-extern void* __cdecl gm_LookupEntityRecordById(int id);
-extern int __cdecl gm_GetSeasonTreasury(char* slot, char mode);
-extern int __cdecl cm_GetCommandStatus(int handle);
-extern void __cdecl cm_PollCommandQueue(void);
-extern int __cdecl cm_ExecCommand(void);
-extern int __cdecl cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
+extern unsigned short gm_RandomMod(int a);
+extern float gm_RandomFloat01(void);
+extern int gv_SendExtendProductionTime(int slot, int record, int item, int value, int a, int b);
+extern int gv_SendSetGraveOwner(int a, int record, int item, int value);
+extern int cm_CountOccupiedBuildingStats(char* record);
+extern void gv_SendSpawnEntities(char* record, int value);
+extern void* gm_LookupEntityRecordById(int id);
+extern int gm_GetSeasonTreasury(char* slot, char mode);
+extern int cm_GetCommandStatus(int handle);
+extern void cm_PollCommandQueue(void);
+extern int cm_ExecCommand(void);
+extern int cm_RequestCopyEntityData(unsigned int a, unsigned int b, int value, int d);
 
 extern char gm_EntitySlotTable[];
-extern int __cdecl gm_IsSlotEntryValid();
-extern int __cdecl cm_SendCopyEntityData(void* msg);
+extern int gm_IsSlotEntryValid();
+extern int cm_SendCopyEntityData(void* msg);
 
 /* ADDRESS: GOLD 0x004f1de0 */
 /* ADDRESS: GOLDTL 0x004f3ef0 */
 /* ADDRESS: GOLDDE 0x004dffb0 */
-void __cdecl gv_UpdateGraveyardPlots(char* entity)
+void gv_UpdateGraveyardPlots(char* entity)
 {
 	int n;
 	int result;

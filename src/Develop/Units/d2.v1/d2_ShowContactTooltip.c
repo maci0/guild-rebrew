@@ -3,16 +3,16 @@ extern char g_6a9ae8[];
 extern char g_6a9ad0[];
 extern char g_6a9ac4[];
 
-char* __cdecl strcpy(char*, const char*);
+char* strcpy(char*, const char*);
 #pragma intrinsic(strcpy)
-int __cdecl txt_FindEntryIndex(char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+int txt_FindEntryIndex(char*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x00577090 */
-int __cdecl d2_ShowContactTooltip(char* name)
+int d2_ShowContactTooltip(char* name)
 {
 	char base[0x80];
 	char path[0x100];

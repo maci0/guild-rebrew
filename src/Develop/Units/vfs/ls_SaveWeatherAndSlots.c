@@ -8,12 +8,12 @@ typedef Tabs_7e43a8 Tabs;
 extern int g_7e4530;
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
 
-unsigned int __cdecl vfs_fwrite(void* p, int size, int n, int f);
-int __cdecl ls_SaveWeatherState(int f);
-int __cdecl ls_SaveRenderSlots(int f);
+unsigned int vfs_fwrite(void* p, int size, int n, int f);
+int ls_SaveWeatherState(int f);
+int ls_SaveRenderSlots(int f);
 
 /* ADDRESS: GOLDDE 0x0050ab10 */
-int __cdecl ls_SaveWeatherAndSlots(int stream)
+int ls_SaveWeatherAndSlots(int stream)
 {
 	int i;
 

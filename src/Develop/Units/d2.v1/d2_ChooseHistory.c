@@ -10,19 +10,19 @@ extern char io_LastKeyScancode;
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(int (*)(void), int);
+int d2_CreateRadioGroup(int, ...);
+void d2_SelectRadioGroup(int, int);
+void d2_UpdateRadioGroup(int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 
-int __cdecl d2_ChooseHistory(void)
+int d2_ChooseHistory(void)
 {
 	int option1;
 	int option2;

@@ -5,14 +5,14 @@ extern char sb_NullSampleBank[];
 #include <string.h>
 extern char sb_LogBuffer[256];
 extern int MemUsed;
-char* __cdecl sb_FindBankByPath(char*);
-char* __cdecl sb_GetLastBank(void);
-void* __cdecl m_alloc(unsigned int, char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl sb_LoadEntry(char*, char*);
+char* sb_FindBankByPath(char*);
+char* sb_GetLastBank(void);
+void* m_alloc(unsigned int, char*);
+void m_FreeTracked(void*);
+void sb_LoadEntry(char*, char*);
 /* DATA TODO: 0x633194, 0x6331a8, bank state in .data; 0x1460920 log buffer, .data virtual tail. */
 /* ADDRESS: GOLD 0x00426950 */
-char* __cdecl sb_LoadSampleBankFromFile(char* name, int load)
+char* sb_LoadSampleBankFromFile(char* name, int load)
 {
     char error[0x200];
     char path[0x100];

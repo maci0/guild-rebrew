@@ -1,15 +1,15 @@
 extern char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupEntityRecordById(int a1);
-int __cdecl gm_GetSeasonTreasury(char* entity, char season);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-void __cdecl he_FreeAction(void* u);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
+char* gm_LookupEntityRecordById(int a1);
+int gm_GetSeasonTreasury(char* entity, char season);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void he_FreeAction(void* u);
+float gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 
 /* Releases every played sound of the behaviour when its counter ran out. */
 /* ADDRESS: GOLDTL 0x0057a180 */
 /* ADDRESS: GOLDDE 0x0055ffe0 */
-void __cdecl he_RunDeathPactCollection(char* action)
+void he_RunDeathPactCollection(char* action)
 {
 	char* entity;
 	char* sound;

@@ -9,13 +9,13 @@ typedef struct {
 
 extern int d2_CurrentWindowId;
 extern char* d2_FileObjTable;
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_EnableDialogItems(unsigned int, Item*);
+int d2_ClearAndScrollSubform(int, int, int);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_DrawPersonCard(int, int, int, int, Item*, int);
+void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLD 0x005c0420 */
-int __cdecl d2_LayoutAlternatePersonCandidates(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
+int d2_LayoutAlternatePersonCandidates(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
 {
     int y;
     int half;

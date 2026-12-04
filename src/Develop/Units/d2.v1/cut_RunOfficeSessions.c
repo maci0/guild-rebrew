@@ -10,61 +10,61 @@ extern char gm_EntitySlotTable[];
 extern char str_dollar_C[];
 extern char str_empty[];
 
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_FindOfficeSlotsByKind(int, int, void *);
-int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char *, int);
-int __cdecl msx_StartMusicIfAllowed(int);
-int __cdecl cm_WaitNetworkSyncBanner(int);
-int __cdecl amt_GetOfficeGroupHumanFlags(int);
-int __cdecl amt_ResolveOfficeApplications(int, int, void *);
+int gm_LookupEntityRecordById(int);
+int amt_FindOfficeSlotsByKind(int, int, void *);
+int sb_LoadLocalizedSampleBankIfAllowed(char *, int);
+int msx_StartMusicIfAllowed(int);
+int cm_WaitNetworkSyncBanner(int);
+int amt_GetOfficeGroupHumanFlags(int);
+int amt_ResolveOfficeApplications(int, int, void *);
 
-int __cdecl d2_LoadForm(char *, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl cut_StartSceneCutscene(char *);
-int __cdecl msx_StartAmbientTrack(char *, int);
-int __cdecl gm_SelectEntityHeadSet(int);
-int __cdecl evt_StartGfxScript(char *, char *);
-int __cdecl io_FormatTextBuffer(char *, char *, char *);
-int __cdecl cut_WaitForScript(int);
-int __cdecl amt_IsCandidateInOffice(int, char *);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_BuildPersonStatusDesc(void *);
-int __cdecl d2_DrawPersonCard(int, int, int, int, int *, int);
-void __cdecl d2_UpdateVoteTallyIcons(int, int, int);
-int __cdecl d3snd_QueueSoundIfAllowed(int, ...);
-int __cdecl io_AppendText(char*, ...);
-unsigned int __cdecl cut_RandMod(unsigned int, ...);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl cut_RunTurnRound(unsigned int *, void *);
-int __cdecl amt_IsNextOfficeStep(void *, int);
-int __cdecl amt_SendOfficeCommand(unsigned char, unsigned char *, unsigned char *, int, int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_StepCommandQueue(void);
-int __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl cut_FadeToBlack(void);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_AddCouncilSeatMarker(int, void *);
+int d2_LoadForm(char *, int, int);
+void d2_SetFormVisibility(int, int);
+void d2_CenterForm(int, int);
+void cut_StartSceneCutscene(char *);
+int msx_StartAmbientTrack(char *, int);
+int gm_SelectEntityHeadSet(int);
+int evt_StartGfxScript(char *, char *);
+int io_FormatTextBuffer(char *, char *, char *);
+int cut_WaitForScript(int);
+int amt_IsCandidateInOffice(int, char *);
+int d2_SetForm(int, int);
+int d2_BuildPersonStatusDesc(void *);
+int d2_DrawPersonCard(int, int, int, int, int *, int);
+void d2_UpdateVoteTallyIcons(int, int, int);
+int d3snd_QueueSoundIfAllowed(int, ...);
+int io_AppendText(char*, ...);
+unsigned int cut_RandMod(unsigned int, ...);
+int d2_ClearWindowChildren(int, int);
+int cut_RunTurnRound(unsigned int *, void *);
+int amt_IsNextOfficeStep(void *, int);
+int amt_SendOfficeCommand(unsigned char, unsigned char *, unsigned char *, int, int);
+int cm_GetCommandStatus(int);
+int cm_StepCommandQueue(void);
+int cm_RequestCopyEntityData(int, int, int, int);
+int cut_FadeToBlack(void);
+void cut_CleanupCutscene(void);
+void d2_DestroyForm(int);
+void d2_AddCouncilSeatMarker(int, void *);
 
 
-int __cdecl amt_SyncAllOfficeSlots(void);
-int __cdecl cut_UnloadSampleBank(int);
-void __cdecl msx_StopAmbientTrack(int);
-int __cdecl msx_RestoreMusicIfAllowed(void);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
+int amt_SyncAllOfficeSlots(void);
+int cut_UnloadSampleBank(int);
+void msx_StopAmbientTrack(int);
+int msx_RestoreMusicIfAllowed(void);
+void d2_DispatchTutorialInput(int, int, int, int);
 
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_SetForm(int, int);
-void __cdecl msx_RestoreMusicIfAllowed(void);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_SetForm(int, int);
+void msx_RestoreMusicIfAllowed(void);
 #endif
 
 /* ADDRESS: GOLDTL 0x004da690 */
 /* ADDRESS: GOLDDE 0x004c7160 */
-void __cdecl cut_RunOfficeSessions(unsigned int *a0)
+void cut_RunOfficeSessions(unsigned int *a0)
 {
 #if defined(REBREW_GOLDDE)
 #define CUT_OFFICE_VA_68C010 0x636640

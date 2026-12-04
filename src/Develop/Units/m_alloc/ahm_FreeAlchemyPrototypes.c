@@ -7,11 +7,11 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int g_772fe0;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
-void __cdecl m_FreeTracked(int);
+void m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x004da130 */
 /* ADDRESS: GOLD 0x004ebf60 */
-void __cdecl ahm_FreeAlchemyPrototypes(void)
+void ahm_FreeAlchemyPrototypes(void)
 {
 	if (ahm_PlayerPrototypes != 0) {
 		m_FreeTracked((int) ahm_PlayerPrototypes);

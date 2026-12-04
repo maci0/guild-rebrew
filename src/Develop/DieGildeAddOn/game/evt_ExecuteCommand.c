@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef int (__cdecl* ScriptFn)();
+typedef int (* ScriptFn)();
 
 typedef struct Cmd {
 	char name[0x20];
@@ -30,16 +30,16 @@ extern int g_6b7eb4;
 extern char g_14cb440[];
 extern int g_14cb8ec;
 
-int __cdecl evt_EvaluateExpression(int);
-void __cdecl evt_LogScriptError(Vm* g, int h, const char* msg);
-void __cdecl evt_RequestScriptExit(Vm*);
+int evt_EvaluateExpression(int);
+void evt_LogScriptError(Vm* g, int h, const char* msg);
+void evt_RequestScriptExit(Vm*);
 #ifdef REBREW_GOLD
 #define ecmd_Sleep fcn_0040c630
 #endif
-int __cdecl ecmd_Sleep();
+int ecmd_Sleep();
 
 /* ADDRESS: GOLDDE 0x00423910 */
-int __cdecl evt_ExecuteCommand(Cmd* c)
+int evt_ExecuteCommand(Cmd* c)
 {
 	int result;
 	int args[8];

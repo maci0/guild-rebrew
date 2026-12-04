@@ -1,6 +1,6 @@
 extern char * d2_FileObjTable;
 /* ADDRESS: GOLD 0x0052ea60 */
-void __cdecl d2_UpdateWindowSpriteBounds(int index)
+void d2_UpdateWindowSpriteBounds(int index)
 {
     int offset;
     int id;

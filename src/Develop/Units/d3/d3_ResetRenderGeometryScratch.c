@@ -1,7 +1,7 @@
 /* Inferred from the scratch-buffer pointers, counters and UV triplets. */
 extern char * d3_SceneRenderListHead;
 /* ADDRESS: GOLD 0x00455620 */
-void __cdecl d3_ResetRenderGeometryScratch(void)
+void d3_ResetRenderGeometryScratch(void)
 {
     *(void**) &d3_SceneRenderListHead = (void*)0xfb9280;
     *(int*)0xfb9594 = 0;

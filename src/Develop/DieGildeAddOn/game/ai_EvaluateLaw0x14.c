@@ -6,14 +6,14 @@
 
 
 
-int __cdecl gm_MapEntityStatRange(int a);
-float __cdecl gm_GetEntitySkill(char* p, int a);
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
-void __cdecl gm_GetLawEntry(int a, void* out);
+int gm_MapEntityStatRange(int a);
+float gm_GetEntitySkill(char* p, int a);
+unsigned char gm_GetCitySkillAverage(int a);
+void gm_GetLawEntry(int a, void* out);
 
 /* ADDRESS: GOLDTL 0x004918a0 */
 /* ADDRESS: GOLDDE 0x00480750 */
-int __cdecl ai_EvaluateLaw0x14(char* entity, int unused, int* out)
+int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 {
 	float fA;
 	float fB;

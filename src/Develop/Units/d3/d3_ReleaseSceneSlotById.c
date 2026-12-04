@@ -5,10 +5,10 @@
 
 extern Rec7dc6e0 g_7dc6e0[64];
 
-void __cdecl d3_FreeEventGfxSlot(Rec7dc6e0*);
+void d3_FreeEventGfxSlot(Rec7dc6e0*);
 
 /* ADDRESS: GOLDDE 0x0052d200 */
-void __cdecl d3_ReleaseSceneSlotById(int k)
+void d3_ReleaseSceneSlotById(int k)
 {
 	int i;
 

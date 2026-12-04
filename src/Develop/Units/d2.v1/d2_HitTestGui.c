@@ -96,11 +96,11 @@ extern int g_67d374;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_HitTestRenderableForm(int x, int y);
+int d2_HitTestRenderableForm(int x, int y);
 
 /* ADDRESS: GOLDTL 0x0046aee0 */
 /* ADDRESS: GOLDDE 0x0045e6d0 */
-int __cdecl d2_HitTestGui(int x, int y)
+int d2_HitTestGui(int x, int y)
 {
 	int i;
 	int hidden;

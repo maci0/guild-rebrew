@@ -1,7 +1,7 @@
 #include <stdlib.h>
 
 /* ADDRESS: GOLDDE 0x00404b70 */
-int __cdecl ch_RandomIndex(unsigned short si)
+int ch_RandomIndex(unsigned short si)
 {
 	int r;
 	r = 0;

@@ -5,7 +5,7 @@ extern unsigned char* lpGebaeudePROT;
 /* ADDRESS: GOLD 0x0050ccd0 */
 /* ADDRESS: GOLDTL 0x00510170 */
 /* ADDRESS: GOLDDE 0x004fae40 */
-int __cdecl gm_IsActiveWithoutThievesGuild(char* a)
+int gm_IsActiveWithoutThievesGuild(char* a)
 {
 	char* p;
 	int i;

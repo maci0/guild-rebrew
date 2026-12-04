@@ -1,13 +1,13 @@
 extern char str_space[];
 /* d3_ParseMatVTile — store the current value into the record's 0xd0 slot. */
 
-void* __cdecl strtok(int, int);
-float __cdecl atof(void*);
+void* strtok(int, int);
+float atof(void*);
 
 /* ADDRESS: GOLD 0x0044ea20 */
 /* ADDRESS: GOLDTL 0x0044d290 */
 /* ADDRESS: GOLDDE 0x00443040 */
-void __cdecl d3_ParseMatVTile(int unused, int ctx)
+void d3_ParseMatVTile(int unused, int ctx)
 {
 	char* base;
 	float value;

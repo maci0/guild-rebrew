@@ -61,28 +61,28 @@ extern float g_662914, g_662c98, g_662a98, g_664450, g_66444c, g_6660f4;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char g_slot_table[2];
 
-int __cdecl d2_GetControlValue(int slot);
-int __cdecl gm_CanFireCannonShot(char* a0, int a1, int a2, int a3, int* o1, int* o2);
-void __cdecl gm_CalcArtillerySpread(char* p, float* o1, float* o2);
-float __cdecl gm_GetCannonPowerScale(char* p);
-int __cdecl gm_SendCannonVolleys(char* a0, char* a1, unsigned int* a2,
+int d2_GetControlValue(int slot);
+int gm_CanFireCannonShot(char* a0, int a1, int a2, int a3, int* o1, int* o2);
+void gm_CalcArtillerySpread(char* p, float* o1, float* o2);
+float gm_GetCannonPowerScale(char* p);
+int gm_SendCannonVolleys(char* a0, char* a1, unsigned int* a2,
 	unsigned int* a3, unsigned int* a4, float a5, int a6, unsigned int a7);
-float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count);
-int __cdecl d3_SpawnPhysicsParticle(Particle* o, Vec3* pos, Vec3* dir, float speed,
+float gm_CalcArtilleryVolleyCost(int level, int percent, int count);
+int d3_SpawnPhysicsParticle(Particle* o, Vec3* pos, Vec3* dir, float speed,
 	float b, float a);
-int __cdecl d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift,
+int d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift,
 	float* up, float scale);
-int __cdecl cm_GetCommandStatus(int i);
-int __cdecl main_RunFrameLoop(int a, int b);
-int __cdecl evt_LoadGfxScript(const char* name);
-int __cdecl evt_CallScriptFunction(int h, int a, int b, int c, int d, int e);
-int __cdecl sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop,
+int cm_GetCommandStatus(int i);
+int main_RunFrameLoop(int a, int b);
+int evt_LoadGfxScript(const char* name);
+int evt_CallScriptFunction(int h, int a, int b, int c, int d, int e);
+int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop,
 	int pan, int vol, int a);
-void __cdecl d2_ResetKanoneHitTable(void);
+void d2_ResetKanoneHitTable(void);
 
 /* ADDRESS: GOLDTL 0x00588aa0 */
 /* ADDRESS: GOLDDE 0x0056e760 */
-int __cdecl d2_FireKanone(Emitter* emitter, char* building)
+int d2_FireKanone(Emitter* emitter, char* building)
 {
 #if defined(REBREW_GOLD)
 	CANNON_ROW_588AA0* row;

@@ -21,10 +21,10 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl cm_EnqueueClientPacket(msg9c*);
+int cm_EnqueueClientPacket(msg9c*);
 
 /* ADDRESS: GOLDDE 0x004bba40 */
-int __cdecl cm_SendChatMessage(int channel, char* text)
+int cm_SendChatMessage(int channel, char* text)
 {
 	info48 info;
 	msg9c m;

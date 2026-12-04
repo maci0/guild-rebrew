@@ -30,16 +30,16 @@ typedef struct S143b0Box {
 	float max[4];
 } S143b0Box;
 
-void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
-int __cdecl d3_GetObjectVerticalBounds(char*, float*, float*);
-int __cdecl d3_ComputeObjectFootprintCorners(char*, float, float*, float*, float*, float*);
-int __cdecl d3_ComputeQuadHeightRange(char*, float*, float*, float*, float*, float*, float*);
-int __cdecl d3_AccumulateMeshHeightRange(S143b0Box*, char*);
+void d3_SetObjectEulerRotation(char*, int, int, int);
+int d3_GetObjectVerticalBounds(char*, float*, float*);
+int d3_ComputeObjectFootprintCorners(char*, float, float*, float*, float*, float*);
+int d3_ComputeQuadHeightRange(char*, float*, float*, float*, float*, float*, float*);
+int d3_AccumulateMeshHeightRange(S143b0Box*, char*);
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_SetNodePositionXYZ(int, int, int, int);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
+void d3_SetNodePositionXYZ(int, int, int, int);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
 #define D3_ALIGN_PARENT 0x1f8
 #define D3_ALIGN_PREVIOUS 0x1f4
 #define D3_ALIGN_NEXT 0x1f0
@@ -54,7 +54,7 @@ void __cdecl d3_SetObjectRotation(char*, int*);
 /* ADDRESS: GOLDTL 0x004143b0 */
 /* ADDRESS: GOLDDE 0x00412960 */
 /* ADDRESS: GOLD 0x00412a70 */
-int __cdecl d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
+int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 {
 	S143b0Box box;
 	char* node;

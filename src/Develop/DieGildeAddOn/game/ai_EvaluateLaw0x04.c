@@ -12,14 +12,14 @@ extern float flt_lit1_252;
 /* ADDRESS: GOLDTL 0x664174 */
 extern float flt_lit1_1;
 
-int __cdecl gm_MapEntityStatRange(int a);
-float __cdecl gm_GetEntitySkill(char* p, int a);
-int __cdecl gm_GetCitySkillAverage(int a);
-void __cdecl gm_GetLawEntry(int a, void* out);
+int gm_MapEntityStatRange(int a);
+float gm_GetEntitySkill(char* p, int a);
+int gm_GetCitySkillAverage(int a);
+void gm_GetLawEntry(int a, void* out);
 
 /* ADDRESS: GOLDTL 0x004909f0 */
 /* ADDRESS: GOLDDE 0x0047f8a0 */
-int __cdecl ai_EvaluateLaw0x04(char* entity, int unused, int* out)
+int ai_EvaluateLaw0x04(char* entity, int unused, int* out)
 {
 	float fA;
 	float fB;

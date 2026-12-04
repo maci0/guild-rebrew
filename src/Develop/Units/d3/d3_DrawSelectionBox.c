@@ -6,12 +6,12 @@ extern int g_7e4310;
 
 
 
-void __cdecl dd_BeginLines(void);
-void __cdecl dd_Line(int, int, int, int, int);
-void __cdecl dd_EndLines(void);
+void dd_BeginLines(void);
+void dd_Line(int, int, int, int, int);
+void dd_EndLines(void);
 
 /* ADDRESS: GOLDDE 0x0051d480 */
-void __cdecl d3_DrawSelectionBox(void)
+void d3_DrawSelectionBox(void)
 {
 	if (d3_SelectionBoxActive != 0) {
 		dd_BeginLines();

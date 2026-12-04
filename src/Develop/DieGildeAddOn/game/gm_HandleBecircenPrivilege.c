@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_fmt_s[];
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void io_FormatTextBuffer(void*, int, ...);
 
 
 /* ADDRESS: GOLD 0x004f66b0 */
 /* ADDRESS: GOLDTL 0x004f8aa0 */
 /* ADDRESS: GOLDDE 0x004e4880 */
-int __cdecl gm_HandleBecircenPrivilege(char* e, int* s)
+int gm_HandleBecircenPrivilege(char* e, int* s)
 {
 	char* p;
 

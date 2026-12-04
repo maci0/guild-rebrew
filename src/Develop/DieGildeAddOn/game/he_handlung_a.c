@@ -1,16 +1,16 @@
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-char* __cdecl he_StartHandlungSearch(int a, int b, int c);
-char* __cdecl he_fn_Handlung(void);
+char* he_StartHandlungSearch(int a, int b, int c);
+char* he_fn_Handlung(void);
 
-char* __cdecl he_StartHandlungSearch(int a, int b, int c);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
+char* he_StartHandlungSearch(int a, int b, int c);
+char* he_fn_Handlung(void);
+char* gm_StartFilteredEntitySearch(int a, int b, int c);
 
 /* ADDRESS: GOLD 0x0050a150 */
 /* ADDRESS: GOLDTL 0x0050d5d0 */
 /* ADDRESS: GOLDDE 0x004f8320 */
-int __cdecl he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
+int he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
 {
 	char* action;
 	int count;
@@ -32,7 +32,7 @@ int __cdecl he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
 /* ADDRESS: GOLD 0x0050a1c0 */
 /* ADDRESS: GOLDTL 0x0050d640 */
 /* ADDRESS: GOLDDE 0x004f8390 */
-int __cdecl he_GetActiveKrediteByLender(int key, char* obj, unsigned int id, char** out)
+int he_GetActiveKrediteByLender(int key, char* obj, unsigned int id, char** out)
 {
 	char* action;
 	char* lender;

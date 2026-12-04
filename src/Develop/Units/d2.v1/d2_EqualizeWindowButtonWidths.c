@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-void __cdecl d2_SetElementWidth(int slot, int w);
+void d2_SetElementWidth(int slot, int w);
 
 /* Gold counterpart of d2_NormalizeWindowButtonWidths (GOLDTL 0x0046c4e0):
  * widens every button (kind 9) of the window to the widest one plus 8, at least 0x80. */
 /* ADDRESS: GOLD 0x0046fac0 */
-void __cdecl d2_EqualizeWindowButtonWidths(int win)
+void d2_EqualizeWindowButtonWidths(int win)
 {
 	GOLD_GUI_WINDOW* w;
 	int maxw;

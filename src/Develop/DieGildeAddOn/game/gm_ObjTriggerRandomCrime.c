@@ -19,17 +19,17 @@ extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char gm_LawEntries[];
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl d2_OpenTargetPicker(int*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(char*, int);
-void __cdecl gm_TryRecordCrime(int, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
+void io_FormatTextBuffer(char*, int, ...);
+char* d2_OpenTargetPicker(int*, char*, int, int);
+char* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(char*, int);
+void gm_TryRecordCrime(int, int, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+char* gm_LookupSpecialObjectRecord(int, int*);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005c0580 */
-int __cdecl gm_ObjTriggerRandomCrime(char* ent, int* arg)
+int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 {
 	int ok;
 	int tmp;

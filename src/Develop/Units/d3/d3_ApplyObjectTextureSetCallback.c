@@ -1,11 +1,11 @@
 extern char str_pfl[5];
 extern char str_vg[4];
 extern char str_vg_2[5];
-int __cdecl strncmp(void*, char*, int);
-void __cdecl SelectTextureSet(int, int, int, int);
+int strncmp(void*, char*, int);
+void SelectTextureSet(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004e6da0 */
-char __cdecl d3_ApplyObjectTextureSetCallback(char* obj, int* id)
+char d3_ApplyObjectTextureSetCallback(char* obj, int* id)
 {
 	int kind;
 	int who;

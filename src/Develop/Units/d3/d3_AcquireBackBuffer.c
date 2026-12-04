@@ -6,7 +6,7 @@ extern int d2_ScreenSurface;
 extern void * d3_Direct3DDevice8;
 
 /* ADDRESS: GOLDDE 0x004663a0 */
-void __cdecl d3_AcquireBackBuffer(void)
+void d3_AcquireBackBuffer(void)
 {
 	void* obj;
 

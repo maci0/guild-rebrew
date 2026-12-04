@@ -3,19 +3,19 @@
 extern int g_14673a0;
 extern int g_f8a668;
 extern int g_6f22a0;
-char* __cdecl gm_LookupMissionSpec(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_FreeWindowSlot(int);
-int __cdecl sb_CheckVoicePlaying(int*);
-void __cdecl sb_StopVoice(int*, int);
+char* gm_LookupMissionSpec(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterTopLevelWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d3snd_PlaySoundEffect(int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_FreeWindowSlot(int);
+int sb_CheckVoicePlaying(int*);
+void sb_StopVoice(int*, int);
 
 /* ADDRESS: GOLD 0x004b5360 */
-void __cdecl d2_ShowMissionBriefing(int id, int flags)
+void d2_ShowMissionBriefing(int id, int flags)
 {
 	char text[0x100];
 	char* rec;

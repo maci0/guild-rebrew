@@ -10,7 +10,7 @@ extern char gm_TownTable[];
 extern char gm_EntitySlotTable[];
 
 int sprintf(char*, const char*, ...);
-char* __cdecl io_SelectDelimitedString(char*, int, int);
+char* io_SelectDelimitedString(char*, int, int);
 
 /* genitive ending test on the last character of a name */
 #define ENDS_APOSTROPHE(x) ((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 || (x)[strlen(x) - 1] == 'x')
@@ -18,7 +18,7 @@ char* __cdecl io_SelectDelimitedString(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x005186c0 */
 /* ADDRESS: GOLDDE 0x00503130 */
-int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigned char format, char* out)
+int io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigned char format, char* out)
 {
 	unsigned char b1[0x100];
 	unsigned char b3[0x100];

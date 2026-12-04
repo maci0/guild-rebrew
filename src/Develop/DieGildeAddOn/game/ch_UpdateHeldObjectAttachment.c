@@ -2,11 +2,11 @@
 extern char* lpObjektePROT;
 extern char g_68b7ac[];
 
-int* __cdecl gm_GetEquippedCombatGear(char*);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
+int* gm_GetEquippedCombatGear(char*);
+void ch_SetBodyAttachment(char*, int, char*);
 
 /* ADDRESS: GOLDDE 0x004bc180 */
-void __cdecl ch_UpdateHeldObjectAttachment(char* entity)
+void ch_UpdateHeldObjectAttachment(char* entity)
 {
 	char buf[0x80];
 	int* obj_rec;

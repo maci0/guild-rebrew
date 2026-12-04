@@ -1,16 +1,16 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(int n);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_HasActiveSpecialObject(char* rec, int mode);
-void __cdecl cm_RequestModifyEntityLevel(int a, int id, int off);
-void __cdecl io_FormatTextBuffer(char* buf, int msg, int arg);
-void __cdecl he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
+unsigned short gm_RandomMod(int n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_HasActiveSpecialObject(char* rec, int mode);
+void cm_RequestModifyEntityLevel(int a, int id, int off);
+void io_FormatTextBuffer(char* buf, int msg, int arg);
+void he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 
 /* ADDRESS: GOLDTL 0x004bb420 */
 /* ADDRESS: GOLDDE 0x004a9490 */
-int __cdecl gm_HandleMsg3bReduceSkill(unsigned short* param)
+int gm_HandleMsg3bReduceSkill(unsigned short* param)
 {
 	char buf[0x100];
 	int id;

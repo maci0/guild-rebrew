@@ -10,17 +10,17 @@ typedef struct {
 
 extern char g_6a5894[];
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-char* __cdecl gm_LookupEntityRecordById(int k);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestJoinLeaveElection(Msg* msg);
+char* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+char* gm_QueryEntities(int, int, int, ...);
+char* gm_LookupEntityRecordById(int k);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestJoinLeaveElection(Msg* msg);
 
 /* ADDRESS: GOLDDE 0x0052da50 */
-void __cdecl he_PruneStammtischSeats(void)
+void he_PruneStammtischSeats(void)
 {
 	char* e;
 	char* w;

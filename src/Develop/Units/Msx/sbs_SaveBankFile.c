@@ -5,9 +5,9 @@ extern char str_wb[3];
 extern int * sb_BankListHead;
 extern int MemUsed;
 
-int __cdecl sbs_CalcCompiledSize(void);
+int sbs_CalcCompiledSize(void);
 
-int __cdecl sbs_SaveBankFile(char* path)
+int sbs_SaveBankFile(char* path)
 {
 	int r;
 	FILE* f;

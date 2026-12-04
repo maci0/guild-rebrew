@@ -37,13 +37,13 @@ extern char* g_14a555c;
 extern char* g_14a5558;
 extern int d2_ObjektNameTable[];
 
-PLANT_RECORD* __cdecl plt_FindRecordByOwner(int, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl d2_SetMouseTooltip(char*);
+PLANT_RECORD* plt_FindRecordByOwner(int, int);
+void cm_SendCopyEntityData(char*);
+void d3snd_PlayWorkerOrderVoice(void);
+void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDDE 0x005a7c10 */
-void __cdecl d2_HandleErnten(char* building, int plant_table)
+void d2_HandleErnten(char* building, int plant_table)
 {
 	PLANT_RECORD* entry;
 	int i;

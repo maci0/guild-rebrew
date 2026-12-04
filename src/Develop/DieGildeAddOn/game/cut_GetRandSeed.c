@@ -4,12 +4,12 @@ extern unsigned int cut_RandomSeed;
 extern unsigned int cut_RandomSeed;
 /* cut_GetRandSeed — format a message with the current global string. */
 
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLD 0x004e52c0 */
 /* ADDRESS: GOLDTL 0x004e6c80 */
 /* ADDRESS: GOLDDE 0x004d34a0 */
-char* __cdecl cut_GetRandSeed(void)
+char* cut_GetRandSeed(void)
 {
 	char buf[0x40];
 

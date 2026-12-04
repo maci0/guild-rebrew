@@ -20,54 +20,54 @@ extern int cm_PacketDeltaBase;
 extern char* d2_ObjektNameTable[];
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } COMBAT_BUILDING_STUB;
 
-void __cdecl d2_SetMouseTooltip(char*);
-void __cdecl d2_ShowStatusBanner(char*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, ...);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_CheckCombatGearWear(char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_SearchTable67(int);
-void __cdecl d2_DrawCombatParticipants(char*, int, int);
-int __cdecl d2_DrawPartyStoreItems(int, int, int);
-char* __cdecl gm_GetEntityTableEntry(char*);
-void __cdecl fcn_0050d490(char*);
-void __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-char* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl gm_IncrementMissionActionCount(char*, int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowMessageBox(char*, unsigned int);
-void __cdecl io_ClearInputButtonFlags(int);
-int __cdecl d2_DestroyForm(int);
-int __cdecl cut_RandMod(int);
-int __cdecl gm_AccumulateTyped2(char*);
-void __cdecl cm_RequestMoveCredits(int, int, int, int);
-int __cdecl gm_MapEntityStatRange(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendCommandSyncField(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
+void d2_SetMouseTooltip(char*);
+void d2_ShowStatusBanner(char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_QueryEntities(int, ...);
+char* gm_LookupEntityRecordById(int);
+void gm_CheckCombatGearWear(char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+int gm_SearchTable67(int);
+void d2_DrawCombatParticipants(char*, int, int);
+int d2_DrawPartyStoreItems(int, int, int);
+char* gm_GetEntityTableEntry(char*);
+void fcn_0050d490(char*);
+void cm_SendSellObjekt(int, int, int, int, int, int);
+float gm_GetSeasonPrice(int, unsigned char);
+char* gm_NextEntityQueryMatch(void);
+void gm_IncrementMissionActionCount(char*, int);
+void cm_SendSetGebBesitzer(int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowMessageBox(char*, unsigned int);
+void io_ClearInputButtonFlags(int);
+int d2_DestroyForm(int);
+int cut_RandMod(int);
+int gm_AccumulateTyped2(char*);
+void cm_RequestMoveCredits(int, int, int, int);
+int gm_MapEntityStatRange(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
+void d2_DrawSegmentedBar(int, int, int, int);
+int gm_ConvertUnitsToAmount(int, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendCommandSyncField(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl gm_MapBuildingCatToGuildSlot(int);
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl gm_RandomMod(unsigned short);
-void __cdecl gm_AdjustGebaeudeCondition(char*, int);
+int gm_MapBuildingCatToGuildSlot(int);
+int gm_CheckStatLevel(int, int);
+int gm_RandomMod(unsigned short);
+void gm_AdjustGebaeudeCondition(char*, int);
 
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 
 /* ADDRESS: GOLDTL 0x004d6170 */
 /* ADDRESS: GOLDDE 0x004c30c0 */
-void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
+void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 {
 	int mode;
 	char* side;

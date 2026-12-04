@@ -1,11 +1,11 @@
-int __cdecl gm_IsDiceStageValid(char*, char*, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl ai_RollWirtshausDice(void*, void*, int);
-void __cdecl gm_AdvanceDiceStage(char*, char*, int);
+int gm_IsDiceStageValid(char*, char*, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void ai_RollWirtshausDice(void*, void*, int);
+void gm_AdvanceDiceStage(char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x00492d60 */
 /* ADDRESS: GOLDDE 0x00481c10 */
-int __cdecl gm_ExecuteDiceStage(int* p, char* q, int kind)
+int gm_ExecuteDiceStage(int* p, char* q, int kind)
 {
 	if (!gm_IsDiceStageValid((char*) p, q, kind)) {
 		return 0;

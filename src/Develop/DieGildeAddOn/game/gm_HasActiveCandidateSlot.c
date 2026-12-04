@@ -3,7 +3,7 @@
  * table holds for *a2 has entries left, and reports whether a live (non -1)
  * slot was reached. */
 /* ADDRESS: GOLDTL 0x004f1860 */
-int __cdecl gm_HasActiveCandidateSlot(int* a1, int* a2)
+int gm_HasActiveCandidateSlot(int* a1, int* a2)
 {
 	int count;
 	int i;

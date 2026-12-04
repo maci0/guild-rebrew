@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x00500db0 */
-void __cdecl gm_UnpackGameTimestamp(char* p, char* q)
+void gm_UnpackGameTimestamp(char* p, char* q)
 {
 	*(int*) q = *(short*) (p + 2) - 0x578;
 	*(unsigned short*) (q + 4) = p[4];

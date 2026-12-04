@@ -43,42 +43,42 @@ extern char gm_EntityIdField[];
 extern char str_dollar_C[];
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId; extern int gm_TargetPersonTypeMask, g_66601c, d2_CurrentWindowId,
 	d2_DialogCloseRequested; extern unsigned short gm_LocalPlayerSlot;
-int __cdecl d3_FreeObjectAnimation();
-int __cdecl d3_SetNodePosition();
-int __cdecl d3_SetObjectRotation();
-int __cdecl CompareVector3WithinTolerance();
-int __cdecl d2_LoadForm();
-int __cdecl d2_CenterDialogWindows();
-int __cdecl d2_DestroyForm();
-int __cdecl d2_GetWindowListItem();
-int __cdecl d2_SetElementEnabled();
-int __cdecl d2_SetForm();
-int __cdecl d2_SetOverlayAnimation();
-int __cdecl gm_ResolveDinnerParty();
-int __cdecl cm_BeginPacketFieldDelta();
-int __cdecl cm_AppendPacketFieldDelta();
-int __cdecl cm_RequestChangeAttribute();
-int __cdecl cm_SendCopyEntityData();
-int __cdecl gm_AddTime();
-int __cdecl gm_NextEntityQueryMatch();
-int __cdecl gm_QueryEntities();
-int __cdecl gm_StartFilteredEntitySearch();
-int __cdecl gm_LookupEntityRecordById();
-int __cdecl io_AppendText(char*, ...);
-int __cdecl io_FormatTextBuffer();
-int __cdecl d3_AnimateCameraToStoredTransform();
-int __cdecl sv_ResetSelectionState();
-int __cdecl d3_EndCameraAndUiMode();
-int __cdecl d2_CreateButtonRow();
-int __cdecl d2_InitWindowBounds();
-int __cdecl main_RunFrameLoop();
-int __cdecl he_fn_Handlung();
-int __cdecl he_StartHandlungSearch();
-int __cdecl d2_OpenTargetPicker();
+int d3_FreeObjectAnimation();
+int d3_SetNodePosition();
+int d3_SetObjectRotation();
+int CompareVector3WithinTolerance();
+int d2_LoadForm();
+int d2_CenterDialogWindows();
+int d2_DestroyForm();
+int d2_GetWindowListItem();
+int d2_SetElementEnabled();
+int d2_SetForm();
+int d2_SetOverlayAnimation();
+int gm_ResolveDinnerParty();
+int cm_BeginPacketFieldDelta();
+int cm_AppendPacketFieldDelta();
+int cm_RequestChangeAttribute();
+int cm_SendCopyEntityData();
+int gm_AddTime();
+int gm_NextEntityQueryMatch();
+int gm_QueryEntities();
+int gm_StartFilteredEntitySearch();
+int gm_LookupEntityRecordById();
+int io_AppendText(char*, ...);
+int io_FormatTextBuffer();
+int d3_AnimateCameraToStoredTransform();
+int sv_ResetSelectionState();
+int d3_EndCameraAndUiMode();
+int d2_CreateButtonRow();
+int d2_InitWindowBounds();
+int main_RunFrameLoop();
+int he_fn_Handlung();
+int he_StartHandlungSearch();
+int d2_OpenTargetPicker();
 
 /* ADDRESS: GOLDTL 0x005c18e0 */
 /* ADDRESS: GOLDDE 0x005a3d20 */
-void __cdecl d2_ShowFestInvitation(int a0,int a1)
+void d2_ShowFestInvitation(int a0,int a1)
 {
   unsigned int *v1;
   int v10;

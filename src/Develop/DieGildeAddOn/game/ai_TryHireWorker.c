@@ -18,11 +18,11 @@
 extern unsigned short gm_GameTimeHour;
 extern unsigned char* lpGebaeudePROT;
 
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl gv_AssignGraveyardField(char* o);
+unsigned short gm_RandomMod(int n);
+void gv_AssignGraveyardField(char* o);
 
 /* ADDRESS: GOLDDE 0x00476310 */
-void __cdecl ai_TryHireWorker(ENTITY_SLOT* e)
+void ai_TryHireWorker(ENTITY_SLOT* e)
 {
 	short k;
 	BUILDING_RECORD* o;

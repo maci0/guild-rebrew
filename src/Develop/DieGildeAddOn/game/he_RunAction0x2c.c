@@ -14,16 +14,16 @@ extern char str_NACHRICHTEN_HS_15[19];
 extern char str_NACHRICHTEN_HS_16[19];
 extern char gm_EntityIdField[];
 
-int __cdecl cm_GetCommandStatus(int id);
-int __cdecl cm_SendSetHE(int a, char* unit);
-void __cdecl cm_EnqueueStagedPacket(void* msg);
-void __cdecl gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
-void __cdecl he_FreeAction(char* unit);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+int cm_GetCommandStatus(int id);
+int cm_SendSetHE(int a, char* unit);
+void cm_EnqueueStagedPacket(void* msg);
+void gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
+void he_FreeAction(char* unit);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDE 0x00531150 */
-void __cdecl he_RunAction0x2c(char* action)
+void he_RunAction0x2c(char* action)
 {
 	unsigned int pkt[0x45];
 	char text[0x200];

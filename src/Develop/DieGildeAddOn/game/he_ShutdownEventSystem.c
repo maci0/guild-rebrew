@@ -1,13 +1,13 @@
 
 
 
-void __cdecl he_FreeAllActions(void);
-int __cdecl he_EventShutdownPostFreeNoop(void);
-int __cdecl he_EventShutdownPreCoreNoop(void);
-int __cdecl he_ShutdownCoreActionHandlers(void);
+void he_FreeAllActions(void);
+int he_EventShutdownPostFreeNoop(void);
+int he_EventShutdownPreCoreNoop(void);
+int he_ShutdownCoreActionHandlers(void);
 
 /* ADDRESS: GOLDDE 0x0052bc00 */
-int __cdecl he_ShutdownEventSystem(void)
+int he_ShutdownEventSystem(void)
 {
 	he_FreeAllActions();
 	if (he_EventShutdownPostFreeNoop() != 0) {

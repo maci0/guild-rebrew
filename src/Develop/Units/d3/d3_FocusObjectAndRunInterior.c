@@ -15,12 +15,12 @@ extern int g_6a256c;
 extern int d3_CameraAnimating;
 extern double g_dbl_665fb8;
 
-void __cdecl d3_SetObjectVisible(char* object, int flag);
-void __cdecl d3_NormalizeVector(float* vector);
-void __cdecl d3_AnimateObjectTransform(char* camera, float* position, char* view, int limit, int mode);
-int __cdecl main_RunFrameLoop(int a, int b);
-void __cdecl d2_RunDefaultBuildingInterior(int flag);
-void __cdecl d3_AnimateCameraToStoredTransform(void);
+void d3_SetObjectVisible(char* object, int flag);
+void d3_NormalizeVector(float* vector);
+void d3_AnimateObjectTransform(char* camera, float* position, char* view, int limit, int mode);
+int main_RunFrameLoop(int a, int b);
+void d2_RunDefaultBuildingInterior(int flag);
+void d3_AnimateCameraToStoredTransform(void);
 
 struct CAMERA_SAVE {
 	float offset[4];
@@ -30,7 +30,7 @@ struct CAMERA_SAVE {
 };
 
 /* ADDRESS: GOLDTL 0x005a8c30 */
-void __cdecl d3_FocusObjectAndRunInterior(char* object)
+void d3_FocusObjectAndRunInterior(char* object)
 {
 	struct CAMERA_SAVE v;
 	char* camera;

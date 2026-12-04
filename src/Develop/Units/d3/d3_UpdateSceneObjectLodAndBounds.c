@@ -5,13 +5,13 @@ extern float g_662a34;
 extern int d3_FrameFaceCount;
 extern int d3_FrameVertexCount;
 
-int __cdecl d3_SelectObjectLod(unsigned int a0);
-void __cdecl d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);
-char __cdecl d3_TestObjectFrustum(unsigned int a0, int a1, int a2);
+int d3_SelectObjectLod(unsigned int a0);
+void d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);
+char d3_TestObjectFrustum(unsigned int a0, int a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00438450 */
 /* ADDRESS: GOLDDE 0x004316a0 */
-unsigned char __cdecl d3_UpdateSceneObjectLodAndBounds(char* o)
+unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 {
 	unsigned char result;
 	unsigned char sel;

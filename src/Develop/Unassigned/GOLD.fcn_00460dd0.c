@@ -1,7 +1,7 @@
 extern char * d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00460dd0 */
-void __cdecl d3_PropagateTextureAliasState(int obj)
+void d3_PropagateTextureAliasState(int obj)
 {
 	int base;
 	unsigned int n;

@@ -1,22 +1,22 @@
 #include <stdio.h>
 
-char* __cdecl ch_LoadCharacterMotion(char*, char*, char);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
+char* ch_LoadCharacterMotion(char*, char*, char);
+void ch_SetBodyAttachment(char*, int, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-int __cdecl ch_IsAnimationFinished(void *self);
-void __cdecl ch_CheckAniMorph(char*);
+int ch_IsAnimationFinished(void *self);
+void ch_CheckAniMorph(char*);
 
-char* __cdecl ch_LoadCharacterMotion(char*, char*, char);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
-int __cdecl ch_IsAnimationFinished(void *self);
-void __cdecl ch_CheckAniMorph(char*);
+char* ch_LoadCharacterMotion(char*, char*, char);
+void ch_SetBodyAttachment(char*, int, char*);
+int ch_IsAnimationFinished(void *self);
+void ch_CheckAniMorph(char*);
 
 /* Steps a play-motion event: loads the motion on the first step, fires the
  * follow-up command at its trigger frame and finishes once it has run out. */
 /* ADDRESS: GOLD 0x00405d40 */
 /* ADDRESS: GOLDTL 0x004068e0 */
 /* ADDRESS: GOLDDE 0x00405a80 */
-void __cdecl ch_TakingObject(char* ev)
+void ch_TakingObject(char* ev)
 {
 	char* obj;
 	char msg[0x100];
@@ -57,7 +57,7 @@ void __cdecl ch_TakingObject(char* ev)
  * at the motion's trigger frame. */
 /* ADDRESS: GOLDTL 0x00406b50 */
 /* ADDRESS: GOLDDE 0x00405cf0 */
-void __cdecl ch_DroppingObject(char* ev)
+void ch_DroppingObject(char* ev)
 {
 	char* obj;
 	char msg[0x100];

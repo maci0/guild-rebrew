@@ -59,25 +59,25 @@ extern char ai_TrackedGoodPlanEntries[];
 extern unsigned short gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl ai_CollectBuildingGoodsPlan(Bld*, int, int);
-void __cdecl ai_ManageMeisterWorkers(Bld*);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(int, Bld*, int);
-void __cdecl ai_RequestAusbauUpgrade(int, Bld*, int);
-void __cdecl ai_BuyStallGoods(Bld*);
-int __cdecl ai_CanProduceGood(Bld*, PRODUCTION_GOODS_RECORD*, int);
-void __cdecl ai_PlanGoodIngredients(Bld*, PRODUCTION_GOODS_RECORD*);
-int __cdecl hp_PickWeightedProdItem(int);
-int __cdecl gm_FindCityItemHolder(int);
-int __cdecl gm_eval_SlotVoll(int, int, int);
-int __cdecl gm_RandomMod(unsigned short);
-void __cdecl ai_RequestProductionGoods(int);
-void __cdecl ai_PlanResourceRestock(Bld*, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl ai_CancelBlockedActions(Bld*, int);
-void __cdecl ai_DispatchMeisterAction(Req*);
-void __cdecl ai_MeisterCollectTrans(Bld*);
-void __cdecl ai_MeisterTrade(Bld*, int);
+int gm_QueryEntities(int, int, int, int, int);
+void ai_CollectBuildingGoodsPlan(Bld*, int, int);
+void ai_ManageMeisterWorkers(Bld*);
+void gm_TryAutoUpgradeBuildingSlots(int, Bld*, int);
+void ai_RequestAusbauUpgrade(int, Bld*, int);
+void ai_BuyStallGoods(Bld*);
+int ai_CanProduceGood(Bld*, PRODUCTION_GOODS_RECORD*, int);
+void ai_PlanGoodIngredients(Bld*, PRODUCTION_GOODS_RECORD*);
+int hp_PickWeightedProdItem(int);
+int gm_FindCityItemHolder(int);
+int gm_eval_SlotVoll(int, int, int);
+int gm_RandomMod(unsigned short);
+void ai_RequestProductionGoods(int);
+void ai_PlanResourceRestock(Bld*, int);
+void he_AssignActionSlot(int, int, int, int);
+void ai_CancelBlockedActions(Bld*, int);
+void ai_DispatchMeisterAction(Req*);
+void ai_MeisterCollectTrans(Bld*);
+void ai_MeisterTrade(Bld*, int);
 
 
 #if defined(REBREW_GOLD)
@@ -97,7 +97,7 @@ typedef struct Master47de Master47de;
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047e270 */
 /* ADDRESS: GOLDDE 0x0046d220 */
-void __cdecl ai_UpdateMeisterBuilding(Master47de* master)
+void ai_UpdateMeisterBuilding(Master47de* master)
 {
 	Bld* bld;
 	char name[0x100];

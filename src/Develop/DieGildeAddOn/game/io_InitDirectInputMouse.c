@@ -65,10 +65,10 @@ extern char g_6772f8[];
 extern char g_6772d8[];
 
 HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void* iid, void** out, void* outer);
-void __cdecl io_FormatInputError(int a1, int a2, char* fmt, ...);
+void io_FormatInputError(int a1, int a2, char* fmt, ...);
 
 
-int __cdecl io_BuildKeyTranslateTable(void);
+int io_BuildKeyTranslateTable(void);
 
 #if defined(REBREW_GOLD)
 #define g_14ce8a4 (*(HINSTANCE*) 0x1467364)
@@ -98,7 +98,7 @@ int __cdecl io_BuildKeyTranslateTable(void);
 
 /* ADDRESS: GOLDDE 0x00410480 */
 /* ADDRESS: GOLD 0x00410770 */
-int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
+int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 {
 	HRESULT hr;
 	PropDword dipdw;

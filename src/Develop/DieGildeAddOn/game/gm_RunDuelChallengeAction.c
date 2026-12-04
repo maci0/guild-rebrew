@@ -4,13 +4,13 @@
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
 
-int __cdecl gm_LookupEntityRecordById(unsigned int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl io_FormatTextBuffer(char*, int);
-int __cdecl d2_OpenTargetPicker(void*, char*, int, void*);
-int __cdecl d2_ShowDuelChallengeDialog(unsigned char*);
+int gm_LookupEntityRecordById(unsigned int);
+unsigned short gm_RandomMod(unsigned short);
+void cm_SendCopyEntityData(void*);
+void cm_RequestModifyHealth(int, int);
+void io_FormatTextBuffer(char*, int);
+int d2_OpenTargetPicker(void*, char*, int, void*);
+int d2_ShowDuelChallengeDialog(unsigned char*);
 /* Two dialog outcomes: the shop path builds a 0xf8-byte request record from
  * the owner id and four random-range globals; the quest path fills a
  * five-dword descriptor and looks up the record for id 0x1d66. */
@@ -34,7 +34,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x005d6030 */
 /* ADDRESS: GOLDDE 0x005b7890 */
-int __cdecl gm_RunDuelChallengeAction(char* actor, char* request)
+int gm_RunDuelChallengeAction(char* actor, char* request)
 {
 	DuelRec rec;
 	unsigned int init[20];

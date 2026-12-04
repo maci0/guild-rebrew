@@ -12,10 +12,10 @@ extern int g_6772c4;
 
 
 
-void __cdecl io_FormatInputError(int a1, int err, char* text, ...);
+void io_FormatInputError(int a1, int err, char* text, ...);
 
 /* ADDRESS: GOLDTL 0x004123a0 */
-void __cdecl io_PollDirectInputMouse(void)
+void io_PollDirectInputMouse(void)
 {
 	DIMOUSESTATE state;
 	POINT pt;

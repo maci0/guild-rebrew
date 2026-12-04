@@ -3,12 +3,12 @@ extern char d3_ActiveScene[];
 extern int g_772f08;
 /* d3_CollectCombatArenaMarkers — start the worker with the fixed queue geometry. */
 
-void __cdecl d3_VisitSceneObjects(int, int, int, int, int);
+void d3_VisitSceneObjects(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004d0ca0 */
 /* ADDRESS: GOLDTL 0x004d1cf0 */
 /* ADDRESS: GOLDDE 0x004befe0 */
-void __cdecl d3_CollectCombatArenaMarkers(void)
+void d3_CollectCombatArenaMarkers(void)
 {
 	int handle;
 

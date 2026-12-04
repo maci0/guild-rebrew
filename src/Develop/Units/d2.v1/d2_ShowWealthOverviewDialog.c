@@ -8,27 +8,27 @@ extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_AccumulateTyped2(int);
-int __cdecl d2_LoadForm(int, int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetFormWindow(int, int);
-int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_CloseWindow(int);
-int __cdecl d2_DestroyElement(int);
-void __cdecl d2_ClearPaintbox(void);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_PopulateOwnerBuildingList(int, int, int);
-int __cdecl d2_PopulateKreditCards(int, int, int, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl d2_DestroyForm(int);
+int gm_CalcPersonWealth(unsigned short);
+int gm_AccumulateTyped2(int);
+int d2_LoadForm(int, int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_GetFormWindow(int, int);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int d2_CenterDialogWindows(int);
+int d2_CloseWindow(int);
+int d2_DestroyElement(int);
+void d2_ClearPaintbox(void);
+int d2_ClearWindowChildren(int, int);
+int d2_PopulateOwnerBuildingList(int, int, int);
+int d2_PopulateKreditCards(int, int, int, int, int);
+int main_RunFrameLoop(int, int);
+int d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005a6e90 */
 /* ADDRESS: GOLDDE 0x0058bba0 */
-int __cdecl d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
+int d2_ShowWealthOverviewDialog(unsigned short *subjectRecord)
 {
     int activeTab, refreshNeeded;
     int s18, s1c, s20, s24;

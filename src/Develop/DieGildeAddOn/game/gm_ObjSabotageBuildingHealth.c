@@ -42,20 +42,20 @@ extern __int64 gm_TargetPersonTypeMask;
 extern char* txt_TargetBuildingPrompt;
 extern char* g_14a5590;
 
-Unit* __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, int, int);
-unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+Unit* d2_RunCityScrollMapDialog(int, Req*, char*, int, int);
+unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
+unsigned char* gm_LookupEntityRecordById(int);
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-float __cdecl gm_RandomFloat01(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl d2_ShowUseObjDialog(char*);
+unsigned short gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+float gm_RandomFloat01(void);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bf750 */
-int __cdecl gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
+int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 {
 	Unit* q;
 	Req req;

@@ -18,32 +18,32 @@ extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 extern char g_679060[];
 
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl d2_CheckOwnerBlocked(int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawWindowFrame(int, int, int);
-int __cdecl io_AppendText(int, ...);
-void __cdecl d2_OpenPlayerBar(int, int);
-void __cdecl d2_ResetBuildingUiSlots(void);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
-void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SyncWareProduktionSlotGrid(int, int);
-void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d3_EndCameraAndUiMode(void);
+int gm_QueryEntities(int, int, int, int, int);
+int d2_CheckOwnerBlocked(int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterTopLevelWindows(int);
+void d2_SetForm(int, int);
+void d2_DrawWindowFrame(int, int, int);
+int io_AppendText(int, ...);
+void d2_OpenPlayerBar(int, int);
+void d2_ResetBuildingUiSlots(void);
+int d2_AddElementToWindow(short, short, int, int);
+void d2_SetControlText(int, int);
+void d2_SetElementEnabledVisibility(int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SyncWareProduktionSlotGrid(int, int);
+void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
+int main_RunFrameLoop(int, int);
+void io_FormatTextBuffer(void*, int, ...);
+int cm_SendCopyEntityData(void*);
+int cm_GetCommandStatus(int);
+void sv_ClearObjectSelection(void);
+void d2_ShowModalMessageBox(int, int);
+void d2_RestoreHudAfterDialog(void);
+void d2_FreeWindowSlot(int);
+void d3_EndCameraAndUiMode(void);
 
 /* SIZE 0xf8 */
 typedef struct {
@@ -66,7 +66,7 @@ typedef struct {
 } RAW_MAT_SEARCH_REQ;
 
 /* ADDRESS: GOLD 0x00585030 */
-void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
+void d2_OpenTradeSearch(unsigned char* gebaeude)
 {
 	RAW_MAT_SEARCH_REQ req;
 	int ids[3] = { 0x225, 0x226, 0x227 };

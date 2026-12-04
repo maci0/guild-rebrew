@@ -1,11 +1,11 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl d3_UnlinkEffect(char*);
-void __cdecl m_FreeTracked(void*);
+void d3_UnlinkEffect(char*);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x00455750 */
-void __cdecl d3_DestroyEffect(char* object)
+void d3_DestroyEffect(char* object)
 {
 	char* owner;
 

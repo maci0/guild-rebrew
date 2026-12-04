@@ -35,25 +35,25 @@ extern int str_empty;
 extern int d2_CurrentElementId;
 
 
-int __cdecl gm_GetGuildHall(int a);
-int __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl d2_CenterDialogWindows(int dlg);
-int __cdecl gm_CalcBuildingCost(int a, int b);
-int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
-int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
-void __cdecl d2_SetElementFont(int a, int b);
-void __cdecl d2_SetLabelText(int a, int b);
-int __cdecl d2_CheckFundsAndNotify(int, int, int, char);
-int __cdecl lc_GebaeudeAusrichten(int, char*);
-void __cdecl d3_TransformPoint(int a, int b, void* c);
-void __cdecl d3_ComputeObjectYawToTarget(void* a, int b);
-void __cdecl cm_SendCopyEntityData(void* a);
-void __cdecl d2_FormatCurrencyString(int a, unsigned char b, char* c);
-void __cdecl d2_ScrollWindow(int a, int b, int c);
-int __cdecl main_RunFrameLoop(int a, int b);
+int gm_GetGuildHall(int a);
+int gm_QueryEntities(int, int, ...);
+void d2_CenterDialogWindows(int dlg);
+int gm_CalcBuildingCost(int a, int b);
+int d2_AddElementToWindow(int a, int b, int c, int d);
+int d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
+void d2_SetElementFont(int a, int b);
+void d2_SetLabelText(int a, int b);
+int d2_CheckFundsAndNotify(int, int, int, char);
+int lc_GebaeudeAusrichten(int, char*);
+void d3_TransformPoint(int a, int b, void* c);
+void d3_ComputeObjectYawToTarget(void* a, int b);
+void cm_SendCopyEntityData(void* a);
+void d2_FormatCurrencyString(int a, unsigned char b, char* c);
+void d2_ScrollWindow(int a, int b, int c);
+int main_RunFrameLoop(int a, int b);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00599b00 */
-void __cdecl d2_RunStadtBauenDialog(void)
+void d2_RunStadtBauenDialog(void)
 {
 	int cats[5];
 	unsigned char* catp;

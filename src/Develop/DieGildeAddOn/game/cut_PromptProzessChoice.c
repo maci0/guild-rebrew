@@ -3,22 +3,22 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_UpdateProgressBar(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl gm_GenerateShuffledIndices(unsigned char, int*);
-int __cdecl d2_GetWindowListItem(int, int, int);
-unsigned int __cdecl cut_RandMod(unsigned int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl gm_CalcProzessBasePenalty(char*);
-int __cdecl gm_ValidateProzessCharge(char*, unsigned int);
-void __cdecl d2_SetElementEnabled(int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_UpdateProgressBar(int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void gm_GenerateShuffledIndices(unsigned char, int*);
+int d2_GetWindowListItem(int, int, int);
+unsigned int cut_RandMod(unsigned int);
+void cm_RequestCopyEntityData(int, int, int, int);
+int gm_CalcProzessBasePenalty(char*);
+int gm_ValidateProzessCharge(char*, unsigned int);
+void d2_SetElementEnabled(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;
@@ -33,7 +33,7 @@ extern char* d2_CurrentWindow;
 /* Inferred name and source home; the native registry selects this two-argument callback. */
 /* ADDRESS: GOLDTL 0x004df1b0 */
 /* ADDRESS: GOLDDE 0x004cbc80 */
-void __cdecl cut_PromptProzessChoice(char* participant, int* action)
+void cut_PromptProzessChoice(char* participant, int* action)
 {
     /* Reference allocator order needs two extra register candidates here. */
     register int _dummy_19 = 0;

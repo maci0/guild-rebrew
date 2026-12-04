@@ -52,51 +52,51 @@ extern int gm_GameTime;
 extern int gm_SlotTableKindView[768];
 extern char str_empty[];
 
-unsigned short __cdecl gm_RandomMod(int a);
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cut_HandleDuellOfficeLoss(char* a0);
-void __cdecl cut_ResetEventSlots(void* event);
-void __cdecl cut_StartSceneCutscene(char* name);
-void __cdecl cut_InitShufflePool(int v);
-int __cdecl gm_GetSeason(int* p);
-int __cdecl d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3);
-void __cdecl d3_ResetActionTimers(void);
-void __cdecl msx_StartMusicIfAllowed(char* s);
-void* __cdecl sb_LoadSampleBank(char* name, int init);
-int __cdecl sb_LoadLocalizedSampleBank(char* name, int x);
-int __cdecl cut_PlayEventScript(char* name);
-int __cdecl ch_SpawnEntityCharacter(char* a0, int a1, int* a2, int* a3, int a4, int* a5);
-void __cdecl ch_SetBodyAttachment(char* e, int mode, char* name);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl sprintf(char* out, char* fmt, ...);
-int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
-int __cdecl sb_CheckVoicePlaying(int* a);
-void __cdecl cut_WaitTicks(int dur);
-char* __cdecl d3_FindSceneObject(int o, int flags, int ptr, char* name);
-char* __cdecl ch_CreateAction(char* e, int kind, int p);
-char* __cdecl ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
-int __cdecl d3snd_PlaySoundEffect(int a, int b, int c, int d);
-void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-void __cdecl cut_RunTurnRound(unsigned int* a0, int a1);
-int __cdecl gm_FindPlayerById(int a1);
-int __cdecl gm_NextCyclicShuffledIndex(int v);
-float __cdecl gm_GetEntityHealthRatio(char* p);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl cut_RandMod(int n);
-void __cdecl cut_PlayDuelIntroMove(char* a, char* b, char* c);
-int __cdecl srv_GetEntityOfficeSlot(char* ent, int* role, int* slot);
-int __cdecl amt_SendOfficeCommand(int id, int ea, int eb, int x1, int x2);
-void __cdecl io_FormatTextBuffer(char* out, int id, int a, int b);
-int __cdecl he_PostEntityMessage(int id, int arg, char* t1, int flags, int value, char* t2);
-int __cdecl cut_DestroyActiveCharacter(int a);
-void __cdecl evt_StopScriptIfActive(int a);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl sb_ReleaseSampleBank(char* p);
-void __cdecl d3_ClearActionTimers(void);
-void __cdecl ReportClientMessage(char* msg);
-int __cdecl msx_RestoreMusicIfAllowed(void);
+unsigned short gm_RandomMod(int a);
+char* gm_LookupEntityRecordById(int id);
+void cut_HandleDuellOfficeLoss(char* a0);
+void cut_ResetEventSlots(void* event);
+void cut_StartSceneCutscene(char* name);
+void cut_InitShufflePool(int v);
+int gm_GetSeason(int* p);
+int d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3);
+void d3_ResetActionTimers(void);
+void msx_StartMusicIfAllowed(char* s);
+void* sb_LoadSampleBank(char* name, int init);
+int sb_LoadLocalizedSampleBank(char* name, int x);
+int cut_PlayEventScript(char* name);
+int ch_SpawnEntityCharacter(char* a0, int a1, int* a2, int* a3, int a4, int* a5);
+void ch_SetBodyAttachment(char* e, int mode, char* name);
+int d2_SetForm(int k, int i);
+int io_AppendText(char*, ...);
+int sprintf(char* out, char* fmt, ...);
+int d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d);
+int sb_CheckVoicePlaying(int* a);
+void cut_WaitTicks(int dur);
+char* d3_FindSceneObject(int o, int flags, int ptr, char* name);
+char* ch_CreateAction(char* e, int kind, int p);
+char* ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
+int d3snd_PlaySoundEffect(int a, int b, int c, int d);
+void cm_RequestCopyEntityData(int a, int b, int c, int d);
+void cut_RunTurnRound(unsigned int* a0, int a1);
+int gm_FindPlayerById(int a1);
+int gm_NextCyclicShuffledIndex(int v);
+float gm_GetEntityHealthRatio(char* p);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+int cut_RandMod(int n);
+void cut_PlayDuelIntroMove(char* a, char* b, char* c);
+int srv_GetEntityOfficeSlot(char* ent, int* role, int* slot);
+int amt_SendOfficeCommand(int id, int ea, int eb, int x1, int x2);
+void io_FormatTextBuffer(char* out, int id, int a, int b);
+int he_PostEntityMessage(int id, int arg, char* t1, int flags, int value, char* t2);
+int cut_DestroyActiveCharacter(int a);
+void evt_StopScriptIfActive(int a);
+void cut_CleanupCutscene(void);
+void cut_FadeToBlack(void);
+void sb_ReleaseSampleBank(char* p);
+void d3_ClearActionTimers(void);
+void ReportClientMessage(char* msg);
+int msx_RestoreMusicIfAllowed(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4cd040: addresses read from its body (D18) */
 #define ADDR_68BD14 0x636364
@@ -110,7 +110,7 @@ int __cdecl msx_RestoreMusicIfAllowed(void);
 #endif
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDE 0x004cd040 */
-void __cdecl cut_MainDuell(char* a0)
+void cut_MainDuell(char* a0)
 {
     int keepB;
     int bank;

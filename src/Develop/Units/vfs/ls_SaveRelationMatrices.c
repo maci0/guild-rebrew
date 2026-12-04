@@ -3,10 +3,10 @@
 
 
 
-unsigned int __cdecl vfs_fwrite(void*, int, int, int);
+unsigned int vfs_fwrite(void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00509b30 */
-int __cdecl ls_SaveRelationMatrices(int x)
+int ls_SaveRelationMatrices(int x)
 {
 	int i;
 	int j;

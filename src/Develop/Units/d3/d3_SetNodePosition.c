@@ -1,14 +1,14 @@
 #include "Develop/Units/d3/d3_camera.h"
 extern int d3_ActiveScene;
 
-void __cdecl d3_InvalidateSceneRenderCache(unsigned char a);
-void __cdecl d3_InvalidateSubTreeFlags(char* p, int a);
-void __cdecl d3_TraverseSceneObjects(int list, char* p, int mask, void(__cdecl* fn)(void));
-void __cdecl d3_ClearAuxSlotState(void);
+void d3_InvalidateSceneRenderCache(unsigned char a);
+void d3_InvalidateSubTreeFlags(char* p, int a);
+void d3_TraverseSceneObjects(int list, char* p, int mask, void(* fn)(void));
+void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDTL 0x00438b40 */
 /* ADDRESS: GOLDDE 0x00431d20 */
-void __cdecl d3_SetNodePosition(char* p, int* v)
+void d3_SetNodePosition(char* p, int* v)
 {
 	if (p == (d3_ActiveCamera)) {
 		d3_InvalidateSceneRenderCache(1);

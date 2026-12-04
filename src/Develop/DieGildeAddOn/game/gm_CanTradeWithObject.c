@@ -4,12 +4,12 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-void __cdecl d3_TransformPoint(int, int, float*);
+void d3_TransformPoint(int, int, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 
 /* ADDRESS: GOLDDE 0x0059c820 */
-int __cdecl gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
+int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 {
 	char* s;
 	int id;

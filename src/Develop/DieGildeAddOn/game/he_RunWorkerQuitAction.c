@@ -4,27 +4,27 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern char str_Entlassen[10];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_GetEntityRelation(int, int);
-void __cdecl cm_RequestChangePlayerHe(int, int, int);
-void __cdecl cm_RequestCancelEntityEvent(int);
+char* gm_LookupEntityRecordById(int);
+int gm_GetEntityRelation(int, int);
+void cm_RequestChangePlayerHe(int, int, int);
+void cm_RequestCancelEntityEvent(int);
 
-int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
-int __cdecl gm_FindFallbackPublicBuilding(char*, int*, int*);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-char* __cdecl gm_FindBuildingPrimarySlot(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void __cdecl he_FreeAction(char*);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+void cm_SendSetAttribute(void);
+int gm_FindFallbackPublicBuilding(char*, int*, int*);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void cm_RequestCopyEntityData(int, int, int, int);
+char* gm_FindBuildingPrimarySlot(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005666b0 */
 /* Timed action 0x33 (HE_PERSONAL_KUENDIGEN) START: if the person still exists and is not
  * class 0x14, due = start; otherwise the action is freed. */
 /* ADDRESS: GOLDDE 0x0054c7c0 */
-void __cdecl he_StartWorkerQuitAction(char* h)
+void he_StartWorkerQuitAction(char* h)
 {
 	char* p;
 
@@ -45,7 +45,7 @@ void __cdecl he_StartWorkerQuitAction(char* h)
 #endif
 
 /* ADDRESS: GOLDDE 0x0054c810 */
-void __cdecl he_RunWorkerQuitAction(char* u)
+void he_RunWorkerQuitAction(char* u)
 {
 	int v;
 	int a;

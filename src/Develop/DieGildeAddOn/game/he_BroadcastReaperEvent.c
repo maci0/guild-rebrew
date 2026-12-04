@@ -4,13 +4,13 @@ extern char gm_EntityIdField[];
 
 
 
-unsigned short __cdecl gm_RandomMod(int);
-int  __cdecl sprintf(char*, char*, int);
-void __cdecl io_FormatTextBuffer(void*, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+unsigned short gm_RandomMod(int);
+int  sprintf(char*, char*, int);
+void io_FormatTextBuffer(void*, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597280 */
-void __cdecl he_BroadcastReaperEvent(void)
+void he_BroadcastReaperEvent(void)
 {
 	char buf[0x40];
 	int id;

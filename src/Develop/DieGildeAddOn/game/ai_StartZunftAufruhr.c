@@ -10,19 +10,19 @@ typedef struct F8 {
 
 extern unsigned char gm_ActiveTownIndex;
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl amt_CanUpgradeBuildingTier2(char* e);
+unsigned short gm_RandomMod(int n);
+int amt_CanUpgradeBuildingTier2(char* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_GetSeasonTreasury(char* e, char k);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int gm_GetSeasonTreasury(char* e, char k);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
-unsigned int __cdecl gm_ExecZunftPreismanipulation(char*, int*);
+unsigned int gm_ExecZunftPreismanipulation(char*, int*);
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to
  * gm_ExecZunftPreismanipulation when the record is kind 0x15. */
 /* ADDRESS: GOLDDE 0x0048e4b0 */
-int __cdecl ai_RunZunftPreismanipulation(int a1, char* e)
+int ai_RunZunftPreismanipulation(int a1, char* e)
 {
 	int m[5];
 
@@ -37,7 +37,7 @@ int __cdecl ai_RunZunftPreismanipulation(int a1, char* e)
 }
 
 /* ADDRESS: GOLDDE 0x0048e500 */
-int __cdecl ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
+int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 {
 	int v;
 	int targetId;

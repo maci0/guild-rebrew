@@ -4,7 +4,7 @@ extern void * d3_Direct3DDevice8;
 typedef int (__stdcall* fcn_0047c450_f)(void*, int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0046b440 */
-int __cdecl d2_CreateQuadVertexBuffer(void)
+int d2_CreateQuadVertexBuffer(void)
 {
 	void* obj;
 

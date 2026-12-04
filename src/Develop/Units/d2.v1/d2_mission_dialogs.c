@@ -1,10 +1,10 @@
 extern signed char gm_SelectedMissionIndex;
 
-int __cdecl d2_RunActiveHistoryMissionDialog(void);
-int __cdecl d2_RunMissionDialog(void);
+int d2_RunActiveHistoryMissionDialog(void);
+int d2_RunMissionDialog(void);
 
-int __cdecl d2_WaitHistoryMissionDialog(void);
-int __cdecl d2_ShowMissionDialog(void);
+int d2_WaitHistoryMissionDialog(void);
+int d2_ShowMissionDialog(void);
 extern int nt_ClientSocket;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int g_6a3760;
@@ -19,14 +19,14 @@ extern int g_6a3760;
 #endif
 
 
-int __cdecl d2_DispatchMissionDialog(void);
-int __cdecl d2_DispatchMissionBriefing(void);
-int __cdecl d2_FinishHistoryMissionDialog(void);
+int d2_DispatchMissionDialog(void);
+int d2_DispatchMissionBriefing(void);
+int d2_FinishHistoryMissionDialog(void);
 
 /* ADDRESS: GOLD 0x004b5ef0 */
 /* ADDRESS: GOLDTL 0x004b60c0 */
 /* ADDRESS: GOLDDE 0x004a4350 */
-int __cdecl d2_DispatchMissionDialog(void)
+int d2_DispatchMissionDialog(void)
 {
 	if (gm_SelectedMissionIndex == 5)
 		return d2_RunActiveHistoryMissionDialog();
@@ -36,7 +36,7 @@ int __cdecl d2_DispatchMissionDialog(void)
 /* ADDRESS: GOLD 0x004b60f0 */
 /* ADDRESS: GOLDTL 0x004b62c0 */
 /* ADDRESS: GOLDDE 0x004a4550 */
-int __cdecl d2_DispatchMissionBriefing(void)
+int d2_DispatchMissionBriefing(void)
 {
 	if (gm_SelectedMissionIndex == 5)
 		return d2_WaitHistoryMissionDialog();
@@ -46,7 +46,7 @@ int __cdecl d2_DispatchMissionBriefing(void)
 /* ADDRESS: GOLD 0x004b62a0 */
 /* ADDRESS: GOLDTL 0x004b6470 */
 /* ADDRESS: GOLDDE 0x004a4700 */
-int __cdecl d2_HandleMissionTurnEnd(void)
+int d2_HandleMissionTurnEnd(void)
 {
 	if (nt_ClientSocket != -1) {
 		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == g_6a3760)

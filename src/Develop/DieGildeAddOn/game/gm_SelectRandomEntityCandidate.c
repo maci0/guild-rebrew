@@ -3,13 +3,13 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(int n);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int mode, int kind, int type);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+unsigned short gm_RandomMod(int n);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int mode, int kind, int type);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDE 0x004e68d0 */
-int __cdecl gm_SelectRandomEntityCandidate(ENTITY_SLOT* o)
+int gm_SelectRandomEntityCandidate(ENTITY_SLOT* o)
 {
 	int types[20];
 	int cand[16];

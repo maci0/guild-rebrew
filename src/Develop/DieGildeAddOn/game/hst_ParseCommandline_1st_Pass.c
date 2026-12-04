@@ -11,14 +11,14 @@ typedef struct Slot {
 extern char* txt_TextEntries[];
 extern char hst_CommandNames[27][64];
 
-int __cdecl sprintf(char* buf, const char* fmt, ...);
-int __cdecl atoi(const char* s);
-void __cdecl hst_ResetHistoryGroup(int n);
+int sprintf(char* buf, const char* fmt, ...);
+int atoi(const char* s);
+void hst_ResetHistoryGroup(int n);
 
 /* ADDRESS: GOLD 0x004b2380 */
 /* ADDRESS: GOLDTL 0x004b24c0 */
 /* ADDRESS: GOLDDE 0x004a07e0 */
-Slot* __cdecl hst_ParseCommandline_1st_Pass(int id)
+Slot* hst_ParseCommandline_1st_Pass(int id)
 {
 	char buf[0x17d0];
 	char msg[0x100];
@@ -121,11 +121,11 @@ Slot* __cdecl hst_ParseCommandline_1st_Pass(int id)
 #include <stdlib.h>
 #include <string.h>
 
-typedef void (__cdecl *HST_NATIVE_COMMAND)(int, int, char*);
+typedef void (*HST_NATIVE_COMMAND)(int, int, char*);
 
 /* Attested name in the native label and group diagnostics. */
 /* ADDRESS: GOLD 0x004b2530 */
-int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
+int hst_ParseCommandline_2nd_Pass(int textRef)
 {
     char label[0x17d0];
     char token[0x100];
@@ -191,11 +191,11 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 #if defined(REBREW_GOLD)
 #include <ctype.h>
 
-int __cdecl hst_ParseContext(char*, int*, int*);
+int hst_ParseContext(char*, int*, int*);
 
 /* Attested name in the native syntax diagnostic at 0x601e78. */
 /* ADDRESS: GOLD 0x004b28d0 */
-int __cdecl hst_ParseText_Fake_2nd_Pass(int outRef, int id)
+int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 {
     char buf[0x17d0], msg[0x400], label[0x100], expansion[0x100];
     char *out, *s, *d, *p, *q;

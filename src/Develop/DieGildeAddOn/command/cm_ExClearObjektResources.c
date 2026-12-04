@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE* gm_FindRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004bb650 */
-int __cdecl cm_ExClearObjektResources(char* packet, char* reply)
+int cm_ExClearObjektResources(char* packet, char* reply)
 {
 	OBJECT_INSTANCE* node;
 

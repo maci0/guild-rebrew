@@ -5,15 +5,15 @@ extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 extern float g_665f10;
 
-void __cdecl d2_OpenTutorialProgress(void);
-void __cdecl d2_CloseTutorialProgress(void);
+void d2_OpenTutorialProgress(void);
+void d2_CloseTutorialProgress(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #define ELAPSED(t) (((unsigned int)gm_GameTicks) - (t) ? ((unsigned int)gm_GameTicks) - (t) : 0)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x005663b0 */
-void __cdecl d2_UpdateTutorialProgress(void)
+void d2_UpdateTutorialProgress(void)
 {
 	unsigned int dur;
 	unsigned int el;

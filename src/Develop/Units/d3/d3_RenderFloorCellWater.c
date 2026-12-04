@@ -25,8 +25,8 @@ struct IDev {
 	IDevVtbl* v;
 };
 
-void __cdecl d3_NormalizeVector(float* v);
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_NormalizeVector(float* v);
+void d3_SetRenderMaterialState(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x439230: addresses read from its body (D18) */
 #define ADDR_1042160 0xfe7470
@@ -39,7 +39,7 @@ void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDE 0x00439230 */
-void __cdecl d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
+void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 {
 	char* m;
 	char* map;

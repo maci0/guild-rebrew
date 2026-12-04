@@ -12,13 +12,13 @@ typedef struct D2_SLIDER_WIN {
 	char pad284[0x3c4 - 0x284];
 } D2_SLIDER_WIN;
 
-void __cdecl ReportClientMessage(const char* msg);
-int __cdecl d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
-void __cdecl d2_AddWindowChild(int child, int win_id);
+void ReportClientMessage(const char* msg);
+int d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
+void d2_AddWindowChild(int child, int win_id);
 
 extern int g_1015f40[96];
 /* ADDRESS: GOLD 0x0046a950 */
-int __cdecl d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id)
+int d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id)
 {
 	D2_SLIDER_WIN* win;
 	int id;

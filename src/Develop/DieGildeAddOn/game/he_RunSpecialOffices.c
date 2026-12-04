@@ -1,20 +1,20 @@
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 
 
-void __cdecl amt_RetireExpiredRulers(void);
-void __cdecl amt_SpawnHistoricalOfficeHolders(void);
-void __cdecl amt_NominateSpecialOfficeCandidates(void);
-void __cdecl amt_VacateSpecialOffice(void);
-void __cdecl amt_AssignSpecialOffices(void);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl sim_SetSyncParams(pos14_7f4c00*, int, int, int);
+void amt_RetireExpiredRulers(void);
+void amt_SpawnHistoricalOfficeHolders(void);
+void amt_NominateSpecialOfficeCandidates(void);
+void amt_VacateSpecialOffice(void);
+void amt_AssignSpecialOffices(void);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00561900 */
-void __cdecl he_RunSpecialOffices(char* o)
+void he_RunSpecialOffices(char* o)
 {
 	if (o[0x78] & 4) {
 		return;

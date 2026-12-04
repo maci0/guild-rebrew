@@ -8,14 +8,14 @@ typedef struct {
 } Token;
 
 extern char* evt_CurrentScript;
-void __cdecl evt_ReadToken(char* pos, void* t);
-char* __cdecl evt_LoadGfxScript(const char* name);
-int __cdecl evt_ParseScript(char* g);
-void __cdecl evt_LogScriptError(char* g, char* pos, const char* msg);
-int __cdecl evt_RequestScriptExit(char* c);
+void evt_ReadToken(char* pos, void* t);
+char* evt_LoadGfxScript(const char* name);
+int evt_ParseScript(char* g);
+void evt_LogScriptError(char* g, char* pos, const char* msg);
+int evt_RequestScriptExit(char* c);
 
 /* ADDRESS: GOLDDE 0x00421ee0 */
-void __cdecl evt_IncludeScript(void)
+void evt_IncludeScript(void)
 {
 	Token tok;
 	char* s;

@@ -3,15 +3,15 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int  __cdecl gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int  gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
+unsigned short gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(void*, int, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a5e20 */
-int __cdecl gm_HandleMsg16BoostFavor(void* request)
+int gm_HandleMsg16BoostFavor(void* request)
 {
 	char buf[0x400];
 	int d2;

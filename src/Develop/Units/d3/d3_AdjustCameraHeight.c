@@ -26,11 +26,11 @@ typedef struct {
 extern int d3_ActiveCameraAnimation;
 extern float g_774730;
 
-float __cdecl d3_SampleAverageTerrainHeight(float* p);
-void __cdecl d3_SetNodePosition(View* v, Vec4* p);
+float d3_SampleAverageTerrainHeight(float* p);
+void d3_SetNodePosition(View* v, Vec4* p);
 
 /* ADDRESS: GOLDDE 0x00513f80 */
-void __cdecl d3_AdjustCameraHeight(void)
+void d3_AdjustCameraHeight(void)
 {
 	float step;
 	Vec4 p;

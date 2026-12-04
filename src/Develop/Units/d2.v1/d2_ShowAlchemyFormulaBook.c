@@ -35,31 +35,31 @@ extern float g_66413c;
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
-int __cdecl he_SendEvent096(char*, int*, int);
-int __cdecl d2_SendAlchemyResearch(char*, int*);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int d2_CreateRadioGroup(int, ...);
+void d2_AddToRadioGroup(int, int);
+void d2_ClearRadioGroup(int);
+void d2_UpdateRadioGroup(int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetElementFont(int, int);
+void io_FormatTextBuffer(char*, char*, ...);
+void d2_DrawSegmentedBar(int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void* ahm_GetWorkshopOwner(unsigned char*);
+int he_GetActionProgress(char*, int*, float*, int);
+int he_SendEvent096(char*, int*, int);
+int d2_SendAlchemyResearch(char*, int*);
+void d2_ShowModalMessageBox(int, int);
+void d3_EndCameraAndUiMode(void);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_fmt_s[];
@@ -86,7 +86,7 @@ extern char str_dollar_C[];
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDE 0x0056acf0 */
-void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
+void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 {
 	char* e;
 	char* data;

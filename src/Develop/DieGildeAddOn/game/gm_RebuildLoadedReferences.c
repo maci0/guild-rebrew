@@ -13,17 +13,17 @@ typedef struct {
 extern char gm_EntitySlotTable[];
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-extern int __cdecl gm_LookupEntityRecordById(int);
-extern int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern int __cdecl gm_ResolveEntityById(int*, int, int, int);
-extern int __cdecl gm_FindRecordById(int);
-extern int __cdecl he_StartHandlungSearch(int, int, int);
-extern int __cdecl gm_SearchTable67(int);
-extern int __cdecl cut_FindCutsceneById(int);
-extern void __cdecl d3_SelectSceneContext(int, int);
-extern void __cdecl gm_CountBuildingWorkers(char*);
-extern void __cdecl d3_UpdateBuildStageMeshes(char*);
-extern void __cdecl gm_ResetWarehouseStock(void);
+extern int gm_LookupEntityRecordById(int);
+extern int gm_StartFilteredEntitySearch(int, int, int);
+extern int gm_ResolveEntityById(int*, int, int, int);
+extern int gm_FindRecordById(int);
+extern int he_StartHandlungSearch(int, int, int);
+extern int gm_SearchTable67(int);
+extern int cut_FindCutsceneById(int);
+extern void d3_SelectSceneContext(int, int);
+extern void gm_CountBuildingWorkers(char*);
+extern void d3_UpdateBuildStageMeshes(char*);
+extern void gm_ResetWarehouseStock(void);
 extern char *gm_CityEntity, *gm_MarketEntity;
 extern int ls_SaveVersion, g_773d8c;
 /* Reload the whole world state after a new game starts.  Every master record
@@ -32,7 +32,7 @@ extern int ls_SaveVersion, g_773d8c;
  * per-kind reset handler, and the remaining reference tables are rebuilt. */
 /* ADDRESS: GOLDTL 0x00525670 */
 /* ADDRESS: GOLDDE 0x0050e940 */
-unsigned int __cdecl gm_RebuildLoadedReferences(void)
+unsigned int gm_RebuildLoadedReferences(void)
 {
 	char* p;
 	char* r;
@@ -128,7 +128,7 @@ unsigned int __cdecl gm_RebuildLoadedReferences(void)
 				gm_InWorldHud = 2;
 				if (*(unsigned char*) r == 0x11)
 					*(unsigned char*) (r + 0xf0) &= 0xef;
-				(*(void(__cdecl**)(char*)) (*(unsigned char*) r * 4 + 0x7dc440))(r);
+				(*(void(**)(char*)) (*(unsigned char*) r * 4 + 0x7dc440))(r);
 				gm_InWorldHud = 0;
 				*(int*) (r + 0x70) = v9;
 			}

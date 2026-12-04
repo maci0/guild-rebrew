@@ -4,9 +4,9 @@ extern char io_MessageFormatBuf[];
 extern char g_6ab49c[];
 
 
-int  __cdecl main_GetLanguage(void);
-void __cdecl io_FormatTextBuffer(void*, int, int, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+int  main_GetLanguage(void);
+void io_FormatTextBuffer(void*, int, int, int, int, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
 #define g_6ab49c ((char*) 0x62c32c)
@@ -17,7 +17,7 @@ void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x005976b0 */
 /* ADDRESS: GOLD 0x005a9830 */
-void __cdecl he_NotifyFriedhofEvent08(char* entity, ENTITY_SLOT* otherEntity, void* targetPtr, int actionKind, int amount, int bonus)
+void he_NotifyFriedhofEvent08(char* entity, ENTITY_SLOT* otherEntity, void* targetPtr, int actionKind, int amount, int bonus)
 {
 	char t;
 

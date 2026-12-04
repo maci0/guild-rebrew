@@ -5,7 +5,7 @@ extern Mult664260 gm_TortureMultipliers[7];
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x00493ee0 */
-int __cdecl gm_CalcTortureCost(unsigned short* entityA, unsigned short* entityB, int key)
+int gm_CalcTortureCost(unsigned short* entityA, unsigned short* entityB, int key)
 {
 	int baseCost;
 	int i;

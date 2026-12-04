@@ -3,22 +3,22 @@ extern int d2_DialogButtonAction;
 extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_RefreshRentAGraveOptions(char*, int, int, int*, int*);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_ConfirmRentAGrave(char*, int);
-void __cdecl d2_SetFormVisibility(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_RefreshRentAGraveOptions(char*, int, int, int*, int*);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
+int d2_ConfirmRentAGrave(char*, int);
+void d2_SetFormVisibility(int, int);
 
 /* ADDRESS: GOLDTL 0x0058d020 */
 /* ADDRESS: GOLDDE 0x00572ce0 */
-void __cdecl d2_OpenRentAGraveDialog(unsigned char* a0Arg)
+void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 {
 	char* a0;
 	int sel;

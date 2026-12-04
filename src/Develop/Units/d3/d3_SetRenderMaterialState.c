@@ -31,7 +31,7 @@ char d3_LightingEnabled = 1;
 
 
 /* ADDRESS: GOLDDE 0x004307d0 */
-void __cdecl d3_SetRenderMaterialState(unsigned char alpha, unsigned char flags, int color, unsigned char test, unsigned char cull)
+void d3_SetRenderMaterialState(unsigned char alpha, unsigned char flags, int color, unsigned char test, unsigned char cull)
 {
 	float f;
 	unsigned char b;

@@ -1,8 +1,8 @@
-void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
-void __cdecl fcn_0045d680(void *p, int flag);
+void* m_alloc(unsigned int size, const char* file_and_line);
+void fcn_0045d680(void *p, int flag);
 extern int gm_GameTicks;
 /* ADDRESS: GOLD 0x0045da20 */
-void *__cdecl fcn_0045da20(unsigned int a, unsigned int b, unsigned int c)
+void *fcn_0045da20(unsigned int a, unsigned int b, unsigned int c)
 {
     char *p = m_alloc(0xacc, "d3_sky:Create");
     if (p) {

@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_VisitSceneObjectsUntilStopped(int, char*, int, void*, void*);
-int __cdecl d3_MatchSceneObjectCallback(char*, char**);
+void d3_VisitSceneObjectsUntilStopped(int, char*, int, void*, void*);
+int d3_MatchSceneObjectCallback(char*, char**);
 
 /* Finds the child of o named name (and equal to ptr when ptr is given);
  * GOLDTL 0x445600 is the counterpart. */
 
 /* ADDRESS: GOLD 0x00449690 */
-char* __cdecl d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name)
+char* d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name)
 {
 	char* st[3];
 	int saved;

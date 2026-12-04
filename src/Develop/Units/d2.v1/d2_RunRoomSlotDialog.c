@@ -11,17 +11,17 @@ extern int io_RightButtonReleased;
 #define VA_5BDFC0 0x5bdfc0
 #endif
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x005b2680 */
 /* ADDRESS: GOLDTL 0x005bdfc0 */
 /* ADDRESS: GOLDDE 0x005a0420 */
-int __cdecl d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slotCountA, int slotCountB)
+int d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slotCountA, int slotCountB)
 {
 	int btn;
 	BUILDING_PROTOTYPE *info;

@@ -7,20 +7,20 @@ typedef struct {
 	int w[4];
 } CIVIC_BLK16;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d, ...);
-void __cdecl gm_AssignBuildingOwner(char* e, int a, int b);
-void __cdecl d3_UpdateEntityStageMeshes(char* e, char* q, int a);
-int __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
-void __cdecl cm_RequestAssignWorker(char* e, int a, int b, int c);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-char* __cdecl cm_AreQueuedCommandsDone(void);
-void __cdecl cm_StepCommandQueue(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id);
+char* gm_QueryEntities(int a, int b, int c, int d, ...);
+void gm_AssignBuildingOwner(char* e, int a, int b);
+void d3_UpdateEntityStageMeshes(char* e, char* q, int a);
+int cm_SendSellObjekt(int a, int b, int c, int d, unsigned char k, int n);
+void cm_RequestAssignWorker(char* e, int a, int b, int c);
+void cm_BeginCommandSync(void);
+void cm_EndCommandSync(void);
+char* cm_AreQueuedCommandsDone(void);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x0053abe0 */
 /* ADDRESS: GOLDDE 0x005223e0 */
-void __cdecl gm_InitCivicBuildings(unsigned int ownerSlot)
+void gm_InitCivicBuildings(unsigned int ownerSlot)
 {
 	BUILDING_RECORD* bld;
 	OBJECT_INSTANCE* slot;

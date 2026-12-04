@@ -11,19 +11,19 @@ extern int gm_QueuedCommandCount;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-char* __cdecl gm_FindPublicTreasury(int a);
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char b);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl gm_AccumulateTyped2(char* rec);
-void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
+char* gm_FindPublicTreasury(int a);
+int gm_GetLawEntry(int idx, void* dst);
+int gm_ConvertUnitsToAmount(int a, unsigned char b);
+void cm_StepCommandQueue(void);
+int gm_AccumulateTyped2(char* rec);
+void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
 
 /* ADDRESS: GOLD 0x004fa580 */
 /* ADDRESS: GOLDTL 0x004fcc20 */
 /* ADDRESS: GOLDDE 0x004e8750 */
-int __cdecl gm_UpdateBuildingSubsidies()
+int gm_UpdateBuildingSubsidies()
 {
 	int handle;
 	char buf[0x24];

@@ -36,7 +36,7 @@ typedef struct
 
 
 /* ADDRESS: GOLDTL 0x00459d90 */
-int __cdecl d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)
+int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)
 {
 	int r;
 	int sq;

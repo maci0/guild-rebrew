@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gm_PackGameTime(int* src, char* dst);
+int gm_PackGameTime(int* src, char* dst);
 
 #pragma pack(push, 1)
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00509120 */
 /* ADDRESS: GOLDDE 0x004f42a0 */
-int __cdecl gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
+int gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
 {
 	int gameTime[4];
 	char packed[12];

@@ -2,13 +2,13 @@ extern char str_GetObjectHandle_not_found[];
 
 
 
-int __cdecl d3_FindSceneObject(int, int, int, int);
-int __cdecl sprintf(char*, char*, ...);
+int d3_FindSceneObject(int, int, int, int);
+int sprintf(char*, char*, ...);
 extern char* evt_CurrentScript;
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040d3b0 */
-int __cdecl GetObjectHandle(int* id)
+int GetObjectHandle(int* id)
 {
 	char buf[0x200];
 	int r;

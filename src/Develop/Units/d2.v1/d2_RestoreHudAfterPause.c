@@ -12,16 +12,16 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_MarkDialogFormControls(int);
-void __cdecl d2_ClearScreen(void);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl d2_UpdateHudVisibility(int);
-void __cdecl d2_RestoreHudPanels(void);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_MarkDialogFormControls(int);
+void d2_ClearScreen(void);
+void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_UpdateHudVisibility(int);
+void d2_RestoreHudPanels(void);
 
 /* ADDRESS: GOLDDE 0x005c5190 */
-void __cdecl d2_RestoreHudAfterPause(void)
+void d2_RestoreHudAfterPause(void)
 {
 	unsigned char* p;
 

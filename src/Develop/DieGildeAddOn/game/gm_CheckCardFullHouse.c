@@ -11,10 +11,10 @@ typedef struct {
 #include "Develop/client_types.h"
 extern Card_1007ce0 g_1007ce0[24];
 
-int __cdecl gm_FindCardThreeOfAKind(int* ids, int* out, int flag);
-int __cdecl gm_FindCardRankGroup(int* ids, int zero, int kind, int* found);
+int gm_FindCardThreeOfAKind(int* ids, int* out, int flag);
+int gm_FindCardRankGroup(int* ids, int zero, int kind, int* found);
 
-int __cdecl gm_CheckCardFullHouse(int* ids, int* out, int kind)
+int gm_CheckCardFullHouse(int* ids, int* out, int kind)
 {
 	int i;
 	int n;

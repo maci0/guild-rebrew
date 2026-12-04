@@ -3,19 +3,19 @@
 extern char gm_EntitySlotTable[];
 #include <string.h>
 
-int __cdecl gm_RandomMod(int n);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_HasActiveSpecialObject(char* rec, int mode);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-int __cdecl gm_GetBuildingTypeCategory(int type);
-char* __cdecl fcn_00503e80(void);
-void __cdecl cm_RequestModifyEntityLevel(int a, int id, int off);
-void __cdecl io_FormatTextBuffer(char* buf, int fmt, int a, int b, int c, int d);
-void __cdecl he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
+int gm_RandomMod(int n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_HasActiveSpecialObject(char* rec, int mode);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
+int gm_GetBuildingTypeCategory(int type);
+char* fcn_00503e80(void);
+void cm_RequestModifyEntityLevel(int a, int id, int off);
+void io_FormatTextBuffer(char* buf, int fmt, int a, int b, int c, int d);
+void he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 
 /* ADDRESS: GOLDTL 0x004ba830 */
 /* ADDRESS: GOLDDE 0x004a88d0 */
-int __cdecl gm_HandleMsg30DamageWorker(unsigned short* request)
+int gm_HandleMsg30DamageWorker(unsigned short* request)
 {
 	char buf[0x100];
 	int list[8];

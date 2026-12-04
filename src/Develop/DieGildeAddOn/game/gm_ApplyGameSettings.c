@@ -9,10 +9,10 @@ extern float g_675308;
 extern int g_7766b0;
 extern int g_7766ac;
 
-void __cdecl io_SetMouseSensitivity(int);
+void io_SetMouseSensitivity(int);
 
 /* ADDRESS: GOLDDE 0x005c3a70 */
-void __cdecl gm_ApplyGameSettings(void)
+void gm_ApplyGameSettings(void)
 {
 	g_6b5c94 = 0;
 	if (gm_ClientModeFlags & 4) {

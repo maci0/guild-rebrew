@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(unsigned short n);
-int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
-int __cdecl gm_CollectTopStraftaten(int* ids, int* counts, unsigned short id);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl he_HasNoActiveAction0x2e(char* a, char* b);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(unsigned short n);
+int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short id);
+int gm_CollectTopStraftaten(int* ids, int* counts, unsigned short id);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int he_HasNoActiveAction0x2e(char* a, char* b);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLD 0x004aa6a0 */
 /* ADDRESS: GOLDTL 0x004aa7c0 */
 /* ADDRESS: GOLDDE 0x00498b00 */
-int __cdecl ai_SelectDrohenTarget(char* entity, char* res, char* out)
+int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 {
 	int d[32];
 	int ids[32];

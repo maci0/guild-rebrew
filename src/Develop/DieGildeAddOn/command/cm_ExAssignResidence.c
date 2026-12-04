@@ -15,9 +15,9 @@ struct BUILDING_SLOT_LIMITS {
 
 extern unsigned char* lpGebaeudePROT;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_LookupEntityRecordById(int);
+void gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 
 
 #if defined(REBREW_GOLD)
@@ -27,7 +27,7 @@ void __cdecl gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 /* ADDRESS: GOLD 0x004cab40 */
 /* ADDRESS: GOLDTL 0x004cb6f0 */
 /* ADDRESS: GOLDDE 0x004b8ed0 */
-int __cdecl cm_ExAssignResidence(char* a1, char* out)
+int cm_ExAssignResidence(char* a1, char* out)
 {
 	struct BUILDING_SLOT_LIMITS info;
 	unsigned char* e;

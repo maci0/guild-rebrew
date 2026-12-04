@@ -17,43 +17,43 @@ extern char s_68170c[];
 extern char s_681718[];
 extern int d2_RadioSlots[];
 
-void* __cdecl gm_SearchTable67(int);
-char* __cdecl gm_FindRecordById(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetGroupVisibility(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetFormWindow(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_GetStorageSlotCapacity(int, int);
-int __cdecl d2_ShowTxt(int, int, char*, int);
-void __cdecl d2_SetElementValue(int, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_CreateRouteWareSlot(unsigned short*, int, int, int, int, int, int, int*);
-void __cdecl d2_DestroyElementTriple(int*);
-void __cdecl d2_ResetElementTriple(char*);
-int __cdecl m_UnlinkAndFreeNode(char*);
-int __cdecl rt_CountRoutePoints(char*);
-void __cdecl d2_ResetRouteRadioGroup(void);
-void __cdecl d2_BuildRadioGroupFromSlots(void);
-void __cdecl d2_AddRoutePointMarker(int*, char*, int, int);
-int __cdecl d2_RunChooseRoutingGoodDialog(char*, int);
-unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char*, int, unsigned int);
-unsigned int __cdecl d2_ChooseRoutingGood(char*, int, unsigned int);
-void __cdecl d2_ClearRoutePointSlot(int);
+void* gm_SearchTable67(int);
+char* gm_FindRecordById(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetGroupVisibility(int, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int d2_GetControlValue(int);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(int, int);
+int d2_GetFormWindow(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SelectRadioGroup(int, int);
+int io_AppendText(char*, ...);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+char* gm_QueryEntities(int, int, int, ...);
+int gm_GetStorageSlotCapacity(int, int);
+int d2_ShowTxt(int, int, char*, int);
+void d2_SetElementValue(int, ...);
+int main_RunFrameLoop(void*, int);
+int d2_CreateRouteWareSlot(unsigned short*, int, int, int, int, int, int, int*);
+void d2_DestroyElementTriple(int*);
+void d2_ResetElementTriple(char*);
+int m_UnlinkAndFreeNode(char*);
+int rt_CountRoutePoints(char*);
+void d2_ResetRouteRadioGroup(void);
+void d2_BuildRadioGroupFromSlots(void);
+void d2_AddRoutePointMarker(int*, char*, int, int);
+int d2_RunChooseRoutingGoodDialog(char*, int);
+unsigned int d2_ShowRoutingChooseGoodDialog(char*, int, unsigned int);
+unsigned int d2_ChooseRoutingGood(char*, int, unsigned int);
+void d2_ClearRoutePointSlot(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-int __cdecl d2_GetWindowChildByIndex(int, int);
-void __cdecl d2_SetFormVisible(int, int);
-void __cdecl d2_ClearRouteMarkerSlot(int);
-void __cdecl d2_ClearRouteMarkerGroup(void);
+int d2_GetWindowChildByIndex(int, int);
+void d2_SetFormVisible(int, int);
+void d2_ClearRouteMarkerSlot(int);
+void d2_ClearRouteMarkerGroup(void);
 #define POINT_FORM_WINDOW d2_GetWindowChildByIndex
 #define POINT_VISIBILITY d2_SetFormVisible
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
@@ -81,7 +81,7 @@ void __cdecl d2_ClearRouteMarkerGroup(void);
 #endif
 /* ADDRESS: GOLDTL 0x004bf1b0 */
 /* ADDRESS: GOLDDE 0x004acd30 */
-void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
+void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 {
 	int counts[3] = { 1, 2, 3 };
 	int ids[2];

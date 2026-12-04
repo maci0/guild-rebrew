@@ -6,7 +6,7 @@
 extern char d3_SceneEntries[];
 extern int lb_LocalClientId;
 
-void __cdecl d3_ResetSceneState(void)
+void d3_ResetSceneState(void)
 {
 	memset((void*) 0x9baa20, 0, 36);
 	memset(d3_SceneEntries, 0, 0x2b8);

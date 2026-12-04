@@ -1,8 +1,8 @@
 
 
-int __cdecl strncpy(int, int, int);
+int strncpy(int, int, int);
 
-int __cdecl sbs_GetRootSetName(int nameBuf, int bufSize)
+int sbs_GetRootSetName(int nameBuf, int bufSize)
 {
 	int r = 0;
 

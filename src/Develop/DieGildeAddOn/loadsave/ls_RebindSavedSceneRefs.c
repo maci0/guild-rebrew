@@ -15,14 +15,14 @@ extern struct ref_fb5761 g_fb5761[0x8000];
 
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_FindRecordById(int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl cut_FindCutsceneById(int);
+void d3_SelectSceneContext(int, int);
+int gm_LookupEntityRecordById(int);
+int gm_FindRecordById(int);
+int gm_SearchTable67(int);
+int cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLDDE 0x00507d40 */
-void __cdecl ls_RebindSavedSceneRefs(void)
+void ls_RebindSavedSceneRefs(void)
 {
 	int save;
 	int i;

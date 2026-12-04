@@ -13,32 +13,32 @@ extern int g_774658;
 extern char str_empty[];
 extern char * txt_TextEntries[];
 
-int __cdecl sb_CheckVoicePlaying(int);
-int __cdecl sb_StopVoice(int, int);
-void __cdecl d2_BringFormToFront(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_ShowStatusBanner(int);
-void __cdecl d2_HighlightSelectedControl(int);
-int __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl d2_ShowTutorialPage(void);
-int __cdecl d2_PollTutorialVoiceDone(void);
-void __cdecl d2_ShowTutorialInlineForm(void);
-void __cdecl d2_HideTutorialHint(void);
-void __cdecl d2_ShowTutorialStepMessage(void);
-void __cdecl d2_HideTutorialPrompt(void);
-void __cdecl d2_UpdateTutorialProgress(void);
-void __cdecl d2_ShowTutorialStep(void);
-int __cdecl d2_CheckTutorialCueClicked(void);
-void __cdecl d2_UpdateTutorialArrow(int);
+int sb_CheckVoicePlaying(int);
+int sb_StopVoice(int, int);
+void d2_BringFormToFront(int);
+void d2_SetElementEnabled(int, int);
+void d2_SetOverlayAnimation(int, int);
+int d3snd_PlaySoundEffect(int, int, int, int);
+void d3_EndCameraAndUiMode(void);
+void d2_ShowStatusBanner(int);
+void d2_HighlightSelectedControl(int);
+int d2_DispatchTutorialInput(int, int, int, int);
+int d2_ShowTutorialPage(void);
+int d2_PollTutorialVoiceDone(void);
+void d2_ShowTutorialInlineForm(void);
+void d2_HideTutorialHint(void);
+void d2_ShowTutorialStepMessage(void);
+void d2_HideTutorialPrompt(void);
+void d2_UpdateTutorialProgress(void);
+void d2_ShowTutorialStep(void);
+int d2_CheckTutorialCueClicked(void);
+void d2_UpdateTutorialArrow(int);
 
 /* ADDRESS: GOLDTL 0x0057e0a0 */
 /* ADDRESS: GOLDDE 0x00563e90 */
-int __cdecl d2_StepTutorialStateMachine(void)
+int d2_StepTutorialStateMachine(void)
 {
-	void (__cdecl *cb)(int); int* cues; unsigned int deadline; int cue_ready;
+	void (*cb)(int); int* cues; unsigned int deadline; int cue_ready;
 	unsigned int cue_time;
 	unsigned int start_time;
 	unsigned int current_time;
@@ -110,7 +110,7 @@ int __cdecl d2_StepTutorialStateMachine(void)
 		d2_TutorialState[0x15] = 0;
 		d2_TutorialState[0x17] = 0;
 		d2_TutorialState[0x18] = -1;
-		cb = *(void (__cdecl **)(int))(d2_TutorialState[6] + 0x34);
+		cb = *(void (**)(int))(d2_TutorialState[6] + 0x34);
 		if (cb != 0) {
 			cb(0);
 		}
@@ -300,7 +300,7 @@ label7:
 			d2_TutorialState[10] = 0;
 			d2_HideTutorialHint();
 		}
-		cb = *(void (__cdecl **)(int))(d2_TutorialState[6] + 0x34);
+		cb = *(void (**)(int))(d2_TutorialState[6] + 0x34);
 		if (cb != 0) {
 			cb(1);
 		}

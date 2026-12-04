@@ -29,20 +29,20 @@ extern int d3_CurrentFloor;
 extern unsigned short gm_LocalPlayerSlot;
 /* Release the client path/mode tables and reset the scene clock state. */
 
-void __cdecl cut_FadeToBlack(void);
-void __cdecl d3_DestroyObject(int);
-void __cdecl sb_ReleaseSampleBank(int);
-void __cdecl gv_SpawnIfPending(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl ch_DestroyCharacter(int);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicVolume(void);
-void __cdecl d2_SetMouseTooltip(char*);
+void cut_FadeToBlack(void);
+void d3_DestroyObject(int);
+void sb_ReleaseSampleBank(int);
+void gv_SpawnIfPending(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void ch_DestroyCharacter(int);
+void cut_CleanupCutscene(void);
+void msx_RestoreMusicVolume(void);
+void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDTL 0x004d2a60 */
 /* ADDRESS: GOLDDE 0x004bfd50 */
-void __cdecl cut_CleanupCombatScene(int dlg)
+void cut_CleanupCombatScene(int dlg)
 {
 	int i;
 	int v;

@@ -5,14 +5,14 @@ extern int g_1040494;
 extern int d2_ScreenHeight;
 
 
-void __cdecl d2_SetOverlayAnimation(int, int);
+void d2_SetOverlayAnimation(int, int);
 
-void __cdecl io_ClearInputState(void);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d2_SetMouseTooltip(char*);
+void io_ClearInputState(void);
+void d2_ShowStatusBanner(char*);
+void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDDE 0x0050f1b0 */
-void __cdecl d2_ResetUiInputAndBounds(void)
+void d2_ResetUiInputAndBounds(void)
 {
 	d2_SetOverlayAnimation(0, 0);
 	ResetDisplayCounters();

@@ -43,18 +43,18 @@ typedef struct AI_TURN_PROTO {
 extern unsigned char* lpGebaeudePROT;
 extern char gm_EntitySlotTable[];
 
-int __cdecl ai_IsEntityTurnActive(AI_TURN_ENTITY*);
-AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY*);
-void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY*);
-void __cdecl cm_RequestAssignWorker(AI_TURN_BUILDING*, int, int, int);
-int __cdecl ai_SelectEntityMethod(int);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl sprintf(char*, char*, ...);
+int ai_IsEntityTurnActive(AI_TURN_ENTITY*);
+AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY*);
+void ai_BuildActionCandidates(AI_TURN_ENTITY*);
+void cm_RequestAssignWorker(AI_TURN_BUILDING*, int, int, int);
+int ai_SelectEntityMethod(int);
+int gm_GetBuildingTypeCategory(int);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLD 0x0047e350 */
 /* ADDRESS: GOLDTL 0x0047d810 */
 /* ADDRESS: GOLDDE 0x0046c7d0 */
-void __cdecl ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
+void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 {
 	int remaining;
 	char buf[1024];

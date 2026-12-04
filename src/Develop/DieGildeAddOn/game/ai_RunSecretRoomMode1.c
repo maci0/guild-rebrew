@@ -9,22 +9,22 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern unsigned char gm_ActiveTownIndex;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl cm_SendCopyEntityData(char* msg);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void gm_ModifyHealth(int, int);
+void cm_SendCopyEntityData(char* msg);
 typedef struct F8 {
 	int mask;
 	int b;
 } F8;
 // SIZE 0x8
 
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
 /* ADDRESS: GOLD 0x0048ec80 */
 /* ADDRESS: GOLDTL 0x0048e230 */
 /* ADDRESS: GOLDDE 0x0047d100 */
-int __cdecl ai_RunSecretRoomMode1(char* entity, char* request, char* params)
+int ai_RunSecretRoomMode1(char* entity, char* request, char* params)
 {
 	int found;
 	char msg[0xf8];

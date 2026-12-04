@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl gm_ConvertUnitsToAmount(int amount, unsigned char k);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int amount);
+void gm_ConvertUnitsToAmount(int amount, unsigned char k);
+void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int amount);
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
 
@@ -18,7 +18,7 @@ extern Card_1007ce0 g_1007ce0[24];
 #endif
 /* ADDRESS: GOLDTL 0x004a7be0 */
 /* ADDRESS: GOLDDE 0x00495f30 */
-void __cdecl gm_EvaluateCardGameBoard(void)
+void gm_EvaluateCardGameBoard(void)
 {
 	int counts[6];
 	int off;

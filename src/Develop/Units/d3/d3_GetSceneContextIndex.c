@@ -1,7 +1,7 @@
 extern char d3_Universes[];
 
 /* ADDRESS: GOLD 0x00411be0 */
-int __cdecl d3_GetSceneContextIndex(char* p)
+int d3_GetSceneContextIndex(char* p)
 {
 	int r;
 

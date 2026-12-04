@@ -1,11 +1,11 @@
-int __cdecl ai_CheckSculptureEligibility(char* e, unsigned short** out);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl gm_GetTypeProductValue(int k);
-int __cdecl gm_CalcBuildingCost(char* e, int k);
-int __cdecl gm_SumQueryEntryValues(int a, char b);
-int __cdecl ai_PrepareBuildSite(int action, char* e, int a, char* b, char* c, int d);
-int __cdecl ai_StartKreditNehmen(int a, char* e, int b, char* out1, char* out2);
-int __cdecl _ftol(void);
+int ai_CheckSculptureEligibility(char* e, unsigned short** out);
+int he_StartHandlungSearch(int, int, int, int, int);
+int gm_GetTypeProductValue(int k);
+int gm_CalcBuildingCost(char* e, int k);
+int gm_SumQueryEntryValues(int a, char b);
+int ai_PrepareBuildSite(int action, char* e, int a, char* b, char* c, int d);
+int ai_StartKreditNehmen(int a, char* e, int b, char* out1, char* out2);
+int _ftol(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudePROT;
@@ -16,7 +16,7 @@ typedef struct Rec6 {
 
 /* ADDRESS: GOLDTL 0x0048e850 */
 /* ADDRESS: GOLDDE 0x0047d720 */
-int __cdecl ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
+int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 {
 	Rec6 rec1;
 	Rec6 rec2;

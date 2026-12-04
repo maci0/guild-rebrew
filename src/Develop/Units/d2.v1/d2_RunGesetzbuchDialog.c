@@ -20,20 +20,20 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-Book *__cdecl d2_OpenJournalBook(char *, char *, int, char *, char *);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl gm_FormatLawName(char *, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl gm_GetLawEntry(int, Law *);
-void __cdecl d2_RunGesetzbuchInfoDialog(int, int);
-void __cdecl d2_UpdatePagedPanel(Book *);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d3_CloseBookPagerDialog(Book *);
-void __cdecl d3_EndCameraAndUiMode(void);
+Book *d2_OpenJournalBook(char *, char *, int, char *, char *);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void gm_FormatLawName(char *, int);
+int d2_GetWindowListItem(int, int, int);
+void gm_GetLawEntry(int, Law *);
+void d2_RunGesetzbuchInfoDialog(int, int);
+void d2_UpdatePagedPanel(Book *);
+int main_RunFrameLoop(void *, int);
+void d3_CloseBookPagerDialog(Book *);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005afef0 */
-void __cdecl d2_RunGesetzbuchDialog(int cmd)
+void d2_RunGesetzbuchDialog(int cmd)
 {
 	int base;
 	int first;

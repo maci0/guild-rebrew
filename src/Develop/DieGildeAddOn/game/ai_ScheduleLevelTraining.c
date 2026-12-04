@@ -27,16 +27,16 @@ typedef struct AI_LEVEL_TRAINING_MSG {
 extern float g_664150;
 extern char gm_SlotTableKindView[1];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(unsigned int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl gm_MapEntityStatRange(unsigned char);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-unsigned char __cdecl gm_GetRangeStatId(int, int);
-void __cdecl cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
+ENTITY_SLOT* gm_LookupEntityRecordById(unsigned int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+int gm_MapEntityStatRange(unsigned char);
+int gm_CalcPersonWealth(unsigned short);
+unsigned char gm_GetRangeStatId(int, int);
+void cm_SendCopyEntityData(AI_LEVEL_TRAINING_MSG*);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00493f80 */
-void __cdecl ai_ScheduleLevelTraining(void)
+void ai_ScheduleLevelTraining(void)
 {
 	int flags[0x300];
 	AI_LEVEL_TRAINING_MSG msg;

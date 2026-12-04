@@ -8,13 +8,13 @@ extern int g_14ad1a8;
 extern char g_6aa5f0[];
 extern char g_6aa5e8[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d3_UpdateBuildingInteriorState(void);
 
 /* ADDRESS: GOLDDE 0x00583220 */
-void __cdecl d2_RunKontorTradeHud(int a)
+void d2_RunKontorTradeHud(int a)
 {
 	int x;
 	int y;

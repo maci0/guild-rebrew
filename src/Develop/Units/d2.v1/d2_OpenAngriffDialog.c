@@ -2,7 +2,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -19,13 +19,13 @@ typedef struct
 
 extern int g_14abad4;
 
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
+void d2_InitPlayerBar(int, int);
+void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00592ab0 */
-void __cdecl d2_OpenAngriffDialog(int a)
+void d2_OpenAngriffDialog(int a)
 {
 	Req req;
 

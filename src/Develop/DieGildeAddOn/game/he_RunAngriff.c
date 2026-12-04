@@ -10,34 +10,34 @@ extern unsigned char g_entity_base[];
 extern int gm_AllEntitiesControllable;
 extern char gm_EntityIdField[];
 extern unsigned short gm_LocalPlayerSlot;
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_SendCancelCharacterActions(int id);
-void __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* label);
-int __cdecl he_AssignActionSlot(int a, int b, int c, int d);
-int __cdecl gm_AddTime(char* sel, int a, int b, int c);
-int __cdecl gm_GetBuildingTechEffect(char* e, int a, int b);
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_RandomMod(int code);
-int __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
-int __cdecl fcn_00545e80(int a, int b, char* s, int c, int d, int e, int f,
+char* gm_StartFilteredEntitySearch(int a, int b, int c);
+char* gm_LookupEntityRecordById(int id);
+void cm_SendCancelCharacterActions(int id);
+void ch_StartMovement(int a, int b, int c, int d, int e, char* label);
+int he_AssignActionSlot(int a, int b, int c, int d);
+int gm_AddTime(char* sel, int a, int b, int c);
+int gm_GetBuildingTechEffect(char* e, int a, int b);
+char* gm_QueryEntities(int a, int b, int c, int d);
+char* gm_NextEntityQueryMatch(void);
+int gm_RandomMod(int code);
+int io_FormatTextBuffer(char* buf, int fmt, ...);
+int fcn_00545e80(int a, int b, char* s, int c, int d, int e, int f,
     int g, int h);
-int __cdecl cm_EnqueueStagedPacket(void* p);
-void __cdecl cm_SendRemoveLinkedObject(int a, int b, int c);
-int __cdecl cm_GetCommandStatus(int h);
-int* __cdecl cm_GetCommandResult(int h);
-char* __cdecl cut_FindCutsceneById(int h);
-char* __cdecl gm_SetupEntityQuery(char* p);
-void __cdecl he_FreeAction(char* e);
-int __cdecl cut_GetBuildingCombatType(char* e);
-int __cdecl gm_TransferAndSellAssets(char* a, char* b, char* c, char* d);
-int __cdecl memset(void* dst, int c, unsigned int n);
+int cm_EnqueueStagedPacket(void* p);
+void cm_SendRemoveLinkedObject(int a, int b, int c);
+int cm_GetCommandStatus(int h);
+int* cm_GetCommandResult(int h);
+char* cut_FindCutsceneById(int h);
+char* gm_SetupEntityQuery(char* p);
+void he_FreeAction(char* e);
+int cut_GetBuildingCombatType(char* e);
+int gm_TransferAndSellAssets(char* a, char* b, char* c, char* d);
+int memset(void* dst, int c, unsigned int n);
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
 /* ADDRESS: GOLDDE 0x00551fd0 */
 /* ADDRESS: GOLD 0x00563c60 */
-void __cdecl he_RunAngriff(char* ent)
+void he_RunAngriff(char* ent)
 {
 #if defined(REBREW_GOLD)
 #define ANGRIFF_VA_6A6AAC 0x627a5c

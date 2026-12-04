@@ -3,12 +3,12 @@ extern unsigned char gm_ActiveTownIndex;
 
 
 
-char* __cdecl gm_GetGuildHall(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
+char* gm_GetGuildHall(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x004fa650 */
-void __cdecl gm_DebitCityTreasury(int amount)
+void gm_DebitCityTreasury(int amount)
 {
 	char* e;
 	OBJECT_INSTANCE* r;

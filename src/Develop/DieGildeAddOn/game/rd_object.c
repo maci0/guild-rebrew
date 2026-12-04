@@ -1,26 +1,26 @@
 #include <stdio.h>
 #include <string.h>
 
-int __cdecl vfs_ReadByte(void* stream, void* dst);
-char* __cdecl vfs_ReadCString(void* stream, char* dst);
-int __cdecl vfs_ReadDword(void* stream, void* dst);
-int __cdecl fcn_004011f0(void* stream, void* dst);
-void __cdecl vfs_ReadVec3(void* stream, void* dst);
-void __cdecl ReportClientMessage(const char* msg);
-void __cdecl d3_SetNodePosition(char* object, void* vector);
-void __cdecl d3_SetObjectRotation(char* object, void* vector);
-char* __cdecl d3_SpawnObject(int kind, char* name);
-void __cdecl d3_RegisterSceneObjectTl(char* object);
-void __cdecl d3_AppendObjectSibling(char* object, char* sibling);
-void __cdecl d3_AttachSceneNode(char* object, char* child);
-void __cdecl d3_AddObjectDrawData(char* object);
-void __cdecl d3_ReadObjectEvents(void* stream, char* object);
-char __cdecl d3_SetObjectVisible(char* object, char on);
-int __cdecl d3_GetSceneVersionSlotCount(unsigned int version);
-void __cdecl d3_AttachCachedModelParts(char* object, void* part, char* name);
-int __cdecl d3_LoadModel(char* a, char* b);
-void __cdecl d3_LoadTextureSurfaceTl(void* resource);
-void __cdecl m_FreeTracked(void* ptr);
+int vfs_ReadByte(void* stream, void* dst);
+char* vfs_ReadCString(void* stream, char* dst);
+int vfs_ReadDword(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
+void vfs_ReadVec3(void* stream, void* dst);
+void ReportClientMessage(const char* msg);
+void d3_SetNodePosition(char* object, void* vector);
+void d3_SetObjectRotation(char* object, void* vector);
+char* d3_SpawnObject(int kind, char* name);
+void d3_RegisterSceneObjectTl(char* object);
+void d3_AppendObjectSibling(char* object, char* sibling);
+void d3_AttachSceneNode(char* object, char* child);
+void d3_AddObjectDrawData(char* object);
+void d3_ReadObjectEvents(void* stream, char* object);
+char d3_SetObjectVisible(char* object, char on);
+int d3_GetSceneVersionSlotCount(unsigned int version);
+void d3_AttachCachedModelParts(char* object, void* part, char* name);
+int d3_LoadModel(char* a, char* b);
+void d3_LoadTextureSurfaceTl(void* resource);
+void m_FreeTracked(void* ptr);
 
 extern unsigned char g_6b85a4;
 
@@ -45,7 +45,7 @@ extern unsigned char g_6b85a4;
 
 /* ADDRESS: GOLDTL 0x00447110 */
 /* ADDRESS: GOLDDE 0x0043e890 */
-char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsigned char resources)
+char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources)
 {
 	unsigned char b;
 	unsigned char placeholder;

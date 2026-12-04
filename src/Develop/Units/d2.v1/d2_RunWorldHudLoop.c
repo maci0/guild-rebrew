@@ -39,41 +39,41 @@ extern int d2_InsideBuildingActive;
 extern int d2_EnteredBuildingEntity;
 extern int d2_EnteredBuildingObjekt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl gm_GetSeason(char*);
-void __cdecl d3_ResetWorldSceneState(void);
-void __cdecl d3_BuildFloorGeometry(int* a0);
-void __cdecl d2_ChooseWappen(void);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d3_SnapCameraToEntity(int a0);
-void __cdecl snd_PlayMarketAmbient(void);
-void __cdecl gm_AdvanceGameClock(void);
-void __cdecl tb_SetCallbackPaused(int a1, int a2);
-int __cdecl main_RunFrameLoop(int a1, int a2);
-void __cdecl lc_PlayerInJail(void);
-void __cdecl d3_UpdateCameraController(void);
-void* __cdecl evt_FindScriptById(int a1);
-int __cdecl evt_RequestScriptExit(int a1);
-void __cdecl gm_UpdateBuildingSmokeEffect(int a0);
-void __cdecl d3_HandleCameraLevelKey(void);
-void __cdecl d3_FocusCameraOnEntity(int a0);
-void __cdecl d2_ShowBuildingMenu(void);
-int __cdecl gm_GetEntityUiFlags(int a, int b, int c, int d);
-int __cdecl gm_CheckEntityType(void* a0);
-int __cdecl d2_DispatchTutorialEvent(int a, int b, int c, int d);
-void __cdecl d2_EnterGebaeudeInterior(int a0);
-int __cdecl gm_IsWarehouse(void* a0);
-void __cdecl gm_RunGebaeudeVisit(int a, int b);
-void __cdecl d2_HandleMarketSquareObjects(int a0);
-void __cdecl snd_StopMarketAmbient(void);
-void __cdecl d2_SetMouseTooltip(char* a);
-void __cdecl d2_ShowStatusBanner(char* a);
-void __cdecl sv_ResetSelectionState(void);
-void __cdecl io_SetMouseCursorPos(int x, int y);
+int gm_GetSeason(char*);
+void d3_ResetWorldSceneState(void);
+void d3_BuildFloorGeometry(int* a0);
+void d2_ChooseWappen(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void d3_SnapCameraToEntity(int a0);
+void snd_PlayMarketAmbient(void);
+void gm_AdvanceGameClock(void);
+void tb_SetCallbackPaused(int a1, int a2);
+int main_RunFrameLoop(int a1, int a2);
+void lc_PlayerInJail(void);
+void d3_UpdateCameraController(void);
+void* evt_FindScriptById(int a1);
+int evt_RequestScriptExit(int a1);
+void gm_UpdateBuildingSmokeEffect(int a0);
+void d3_HandleCameraLevelKey(void);
+void d3_FocusCameraOnEntity(int a0);
+void d2_ShowBuildingMenu(void);
+int gm_GetEntityUiFlags(int a, int b, int c, int d);
+int gm_CheckEntityType(void* a0);
+int d2_DispatchTutorialEvent(int a, int b, int c, int d);
+void d2_EnterGebaeudeInterior(int a0);
+int gm_IsWarehouse(void* a0);
+void gm_RunGebaeudeVisit(int a, int b);
+void d2_HandleMarketSquareObjects(int a0);
+void snd_StopMarketAmbient(void);
+void d2_SetMouseTooltip(char* a);
+void d2_ShowStatusBanner(char* a);
+void sv_ResetSelectionState(void);
+void io_SetMouseCursorPos(int x, int y);
 
 /* ADDRESS: GOLDTL 0x0059a340 */
 /* ADDRESS: GOLDDE 0x0057f660 */
-void __cdecl d2_RunWorldHudLoop(void)
+void d2_RunWorldHudLoop(void)
 {
 	int v7;
 	int savedRight;

@@ -8,22 +8,22 @@ extern int g_14ac4a0;
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddMenuOptionButton(int, int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_ShowGameOptions(void);
-void __cdecl d2_ShowGraphicsOptions(void);
-void __cdecl d2_ShowSoundOptions(void);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int d2_AddMenuOptionButton(int, int, int);
+int d2_CreateRadioGroup(int, ...);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateRadioGroup(int);
+void d2_SetFormVisibility(int, int);
+void d2_ShowGameOptions(void);
+void d2_ShowGraphicsOptions(void);
+void d2_ShowSoundOptions(void);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 
-void __cdecl d2_ShowOptionsMenu(void)
+void d2_ShowOptionsMenu(void)
 {
 	int h;
 	int b1;

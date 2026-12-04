@@ -3,22 +3,22 @@ extern char gm_EntityIdField[];
 extern char g_6a68b0[];
 extern int cm_PacketDeltaBase;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a0);
-void __cdecl cm_BeginPacketFieldDelta(char* a0, int a1);
-void __cdecl cm_AppendCommandSyncField(int a0, int a1, int a2, int* a3);
-void __cdecl cm_SendSetAttribute(void);
-int __cdecl gm_GetEntityRelation(int a0, int a1);
-void __cdecl cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
-void __cdecl cm_RequestChangePlayerHe(int a0, int a1, int a2);
-void __cdecl cm_RequestCancelEntityEvent(int a0);
-int __cdecl gm_FindFallbackPublicBuilding(char* a0, int* a1, int* a2);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl he_FreeAction(int a0);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a0);
+void cm_BeginPacketFieldDelta(char* a0, int a1);
+void cm_AppendCommandSyncField(int a0, int a1, int a2, int* a3);
+void cm_SendSetAttribute(void);
+int gm_GetEntityRelation(int a0, int a1);
+void cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
+void cm_RequestChangePlayerHe(int a0, int a1, int a2);
+void cm_RequestCancelEntityEvent(int a0);
+int gm_FindFallbackPublicBuilding(char* a0, int* a1, int* a2);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void he_FreeAction(int a0);
 
 /* ADDRESS: GOLD 0x0055de60 */
 /* ADDRESS: GOLDTL 0x00566110 */
 /* ADDRESS: GOLDDE 0x0054c220 */
-void __cdecl he_HandleEntlassen(int event)
+void he_HandleEntlassen(int event)
 {
 	ENTITY_SLOT* ent;
 	int v6;

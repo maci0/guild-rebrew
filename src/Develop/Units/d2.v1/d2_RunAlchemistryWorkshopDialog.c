@@ -52,36 +52,36 @@ typedef struct D2_WIN {
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_dollar_C[];
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-int __cdecl d2_AddWindowTextButton(int, int, int, char*, int);
-void __cdecl d2_SetElementWidth(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_RunDomizilSkillConfirmDialog(char*, int*, int);
-int __cdecl d2_RunDomizilSkillDialog(char*, int*);
-int __cdecl d2_ConfirmFireAlchemist(char*, int*);
-void __cdecl d3_EndCameraAndUiMode(void);
+void* ahm_GetWorkshopOwner(unsigned char*);
+int he_GetActionProgress(char*, int*, float*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void io_FormatTextBuffer(char*, char*, ...);
+void d2_SetElementFont(int, int);
+void d2_DrawSegmentedBar(int, int, int, int);
+int d2_AddWindowTextButton(int, int, int, char*, int);
+void d2_SetElementWidth(int, int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetFormVisibility(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int d2_RunDomizilSkillConfirmDialog(char*, int*, int);
+int d2_RunDomizilSkillDialog(char*, int*);
+int d2_ConfirmFireAlchemist(char*, int*);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDE 0x0056b5d0 */
-void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
+void d2_RunAlchemistryWorkshopDialog(char* e)
 {
 	char text[0x100];
 	char buf[0x100];

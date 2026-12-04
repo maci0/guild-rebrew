@@ -13,15 +13,15 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-unsigned short __cdecl gm_RandomMod(int n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLD 0x004a91a0 */
 /* ADDRESS: GOLDTL 0x004a92c0 */
 /* ADDRESS: GOLDDE 0x00497600 */
-int __cdecl ai_PreparePrivBeleidigung(int unused1, char* actor, int ctx, int unused4, char* out)
+int ai_PreparePrivBeleidigung(int unused1, char* actor, int ctx, int unused4, char* out)
 {
 	unsigned short ids[12];
 	HE_ACTION_RECORD* p;

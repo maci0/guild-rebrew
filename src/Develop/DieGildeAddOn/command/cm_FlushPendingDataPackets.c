@@ -31,11 +31,11 @@ extern CLIENT_QUEUED_PACKET g_aed740[0x8000];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 extern unsigned char cm_RawPacketPayloadBuf[1024];
 
-int __cdecl ahm_GetCommandPayloadSize(unsigned char*);
+int ahm_GetCommandPayloadSize(unsigned char*);
 
 /* ADDRESS: GOLDTL 0x004c4090 */
 /* ADDRESS: GOLDDE 0x004b1aa0 */
-int __cdecl cm_FlushPendingDataPackets(void)
+int cm_FlushPendingDataPackets(void)
 {
 	CLIENT_QUEUED_PACKET* p;
 	CLIENT_QUEUED_PACKET* last;

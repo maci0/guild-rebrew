@@ -2,10 +2,10 @@
 
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-char __cdecl d3_AccumulateObjectBounds(char*, float*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
+char d3_AccumulateObjectBounds(char*, float*);
 
-void __cdecl d3_ComputeSceneBoundingBox(float* mn, float* mx)
+void d3_ComputeSceneBoundingBox(float* mn, float* mx)
 {
 	float bb[8];
 

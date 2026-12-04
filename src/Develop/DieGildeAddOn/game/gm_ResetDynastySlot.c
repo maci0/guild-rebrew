@@ -37,13 +37,13 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_773d68;
 
-void __cdecl he_FreeAction(HE_ACTION*);
-unsigned short __cdecl gm_RandomMod(int);
+void he_FreeAction(HE_ACTION*);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 /* ADDRESS: GOLDDE 0x00527c60 */
-void __cdecl gm_ResetDynastySlot(int idx)
+void gm_ResetDynastySlot(int idx)
 {
 	int keep[3];
 	int kill[15];

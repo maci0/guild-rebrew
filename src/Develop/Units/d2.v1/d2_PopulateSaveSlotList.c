@@ -31,22 +31,22 @@ extern int ls_SaveVersion;
 extern unsigned short ls_SavePreviewPixels[];
 extern SaveListWindowSlot d2_WindowMetricsView[];
 extern char *txt_TextEntries[];
-int __cdecl vfs_ListFilesByExtension(char *, char *, void *);
-int __cdecl vfs_Tfopen(char *, char *, int);
-int __cdecl ls_LoadSavegameHeader(int, char *);
-int __cdecl CloseVfsStream(int);
-int __cdecl ls_AssignSavegameSlot(int, void *, int, void *);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-int __cdecl d2_ShowTxt(int, int, char *, int);
-int __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowBitmapElement(int, int, int, int, void *, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
+int vfs_ListFilesByExtension(char *, char *, void *);
+int vfs_Tfopen(char *, char *, int);
+int ls_LoadSavegameHeader(int, char *);
+int CloseVfsStream(int);
+int ls_AssignSavegameSlot(int, void *, int, void *);
+int d2_SetForm(int, int);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+int d2_ShowTxt(int, int, char *, int);
+int d2_SetElementFont(int, int);
+int d2_AddWindowBitmapElement(int, int, int, int, void *, int);
+int d2_AddElementToWindow(int, int, int, int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x005e0140 */
 /* ADDRESS: GOLDDE 0x005c16a0 */
-void __cdecl d2_PopulateSaveSlotList(int a, int b, SaveSlotItem *items, SaveFileRec *records, char *path, int mode)
+void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem *items, SaveFileRec *records, char *path, int mode)
 {
     int i, count, file, index, element, x;
     char header[0xfc], empty[0x210], text[64];

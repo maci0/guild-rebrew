@@ -5,17 +5,17 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[2];
 
-void __cdecl he_FreeAction(char* e);
-float __cdecl gm_CalcActionCompletionTime(int idx, int* info);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl gm_AddTime(void*, int, int, int);
+void he_FreeAction(char* e);
+float gm_CalcActionCompletionTime(int idx, int* info);
+void cm_SendCopyEntityData(char* msg);
+void gm_AddTime(void*, int, int, int);
 
 /* Drives the dozing state of one entity: a negative record flag resets the
  * timer, a sub-1.0 rest value keeps it idle for 0x14, otherwise a 0x25 packet
  * is queued and the record is marked busy. */
 /* ADDRESS: GOLDTL 0x0056fcb0 */
 /* ADDRESS: GOLDDE 0x00555c70 */
-void __cdecl he_RunEntityFatigue(char* e)
+void he_RunEntityFatigue(char* e)
 {
 	int info[4];
 	char msg[0xf8];

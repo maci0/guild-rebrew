@@ -6,18 +6,18 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
-void __cdecl he_AssignActionSlot(char*, int, int, char*);
+char* gm_LookupEntityRecordById(int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
+void he_AssignActionSlot(char*, int, int, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* __cdecl ch_CreateAction(char*, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_RequestKillSpieler(int, int);
-void __cdecl he_FreeAction(char*);
+char* ch_CreateAction(char*, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_RequestKillSpieler(int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00554170 */
-void __cdecl he_RunDeathAnimation(char* u)
+void he_RunDeathAnimation(char* u)
 {
 	char* h;
 

@@ -1,14 +1,14 @@
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
+void d3_LerpVec3(float*, float*, float, float*);
+void d3_BuildEulerRotationMatrix(float*, float*);
 float* __stdcall fcn_005eb970(float*, const float*, const float*);
-void __cdecl d3_MatrixToEulerAngles(float*, float*);
+void d3_MatrixToEulerAngles(float*, float*);
 
 
 /* Samples a model's current animation blend: interpolated position and the
  * combined rotation angles. */
 /* ADDRESS: GOLDTL 0x004151d0 */
-int __cdecl d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
+int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 {
 	int* blend;
 	float rot0[3];

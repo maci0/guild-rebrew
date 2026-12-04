@@ -34,23 +34,23 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aaebc[];
 
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_RunAmtsbewerbungDialog(ENTITY_RECORD*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl amt_RankAvailableOffices(ENTITY_RECORD*, int, Ent*, int*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl amt_SelectOfficeCandidates(ENTITY_RECORD*, int, Ent*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_ShowModalMessageBox(int, int);
+int d2_RunAmtsbewerbungDialog(ENTITY_RECORD*, int);
+void d3_EndCameraAndUiMode(void);
+int amt_RankAvailableOffices(ENTITY_RECORD*, int, Ent*, int*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+int amt_SelectOfficeCandidates(ENTITY_RECORD*, int, Ent*);
+void d2_SetForm(int, int);
+int d2_ClearWindowChildren(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058e520 */
-void __cdecl d2_ShowOfficeApplicationDialog(void)
+void d2_ShowOfficeApplicationDialog(void)
 {
 	int flag;
 	int cnt;

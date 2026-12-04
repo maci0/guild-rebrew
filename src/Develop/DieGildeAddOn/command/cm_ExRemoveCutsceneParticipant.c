@@ -1,10 +1,10 @@
 
 
-int __cdecl cut_FindCutsceneById(int);
+int cut_FindCutsceneById(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 /* ADDRESS: GOLDDE 0x004b7780 */
-int __cdecl cm_ExRemoveCutsceneParticipant(char* request, char* output)
+int cm_ExRemoveCutsceneParticipant(char* request, char* output)
 {
 	if (cut_FindCutsceneById(*(int*) (request + 0x10)) == 0) {
 		return 1;

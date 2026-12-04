@@ -29,18 +29,18 @@ extern char s_6ab6f8[];
 extern char s_6ab6e4[];
 extern char s_6ab6d0[];
 
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d3sm_GetMemorySize(int);
-int __cdecl d3_GetTerrainMemorySize(int, int);
-int __cdecl d3_GetAnimSize(char*);
-int __cdecl ch_CountCharacters(int, int);
-int __cdecl d2_UpdateWindowDrag(char*);
-void __cdecl d2_CloseWindow(int);
+int d2_CreateWindow(int, int, int, int, int);
+void d2_SetElementFont(int, int);
+int main_RunFrameLoop(void*, int);
+int io_AppendText(char*, ...);
+int d3sm_GetMemorySize(int);
+int d3_GetTerrainMemorySize(int, int);
+int d3_GetAnimSize(char*);
+int ch_CountCharacters(int, int);
+int d2_UpdateWindowDrag(char*);
+void d2_CloseWindow(int);
 
-void __cdecl d2_ShowMemoryStats(void)
+void d2_ShowMemoryStats(void)
 {
 	D2_WIN* w;
 	int h;

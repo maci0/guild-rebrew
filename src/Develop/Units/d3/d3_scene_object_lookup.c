@@ -1,13 +1,13 @@
 #include <string.h>
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(int, char*, int, void*, void*);
-int __cdecl d3_MatchSceneObjectCallback(char*, char**);
+void d3_VisitSceneObjects(int, char*, int, void*, void*);
+int d3_MatchSceneObjectCallback(char*, char**);
 
 /* ADDRESS: GOLD 0x004495f0 */
 /* ADDRESS: GOLDTL 0x00445560 */
 /* ADDRESS: GOLDDE 0x0043d2f0 */
-int __cdecl d3_MatchSceneObjectCallback(char* obj, char** state)
+int d3_MatchSceneObjectCallback(char* obj, char** state)
 {
 	char* trimmedName;
 
@@ -28,7 +28,7 @@ int __cdecl d3_MatchSceneObjectCallback(char* obj, char** state)
 
 /* ADDRESS: GOLDTL 0x00445600 */
 /* ADDRESS: GOLDDE 0x0043d390 */
-char* __cdecl d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName)
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName)
 {
 	char* state[3];
 	int saved;

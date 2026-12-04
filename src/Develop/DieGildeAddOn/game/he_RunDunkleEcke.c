@@ -13,25 +13,25 @@ extern char* cm_PacketDeltaBase;
 extern char str_empty[];
 typedef struct BuildingRow557460 { unsigned char kind; char fields[0x24c]; } BuildingRow557460;
 
-int __cdecl cm_GetCommandStatus(int h);
-int* __cdecl cm_GetCommandResult(int h);
-int __cdecl cm_SendSetHE(int a, char* dlg);
-void __cdecl cm_SendCancelCharacterActions(int a);
-void __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* s);
-void __cdecl he_FreeAction(char* dlg);
-void __cdecl fcn_005015e0(int* out, int a, int b, int c);
-int __cdecl gm_IsEntityAtBuilding(char* e, char* h);
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-int __cdecl gm_CompareGameTime(char* a, char* b);
-void __cdecl gm_AddTime(int* r, int a, int b, int c);
-float __cdecl gm_GetEntitySkill(char* e, int i);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_RandomMod(int n);
-void __cdecl cm_RequestLinkEvidence(int a, int b);
+int cm_GetCommandStatus(int h);
+int* cm_GetCommandResult(int h);
+int cm_SendSetHE(int a, char* dlg);
+void cm_SendCancelCharacterActions(int a);
+void ch_StartMovement(int a, int b, int c, int d, int e, char* s);
+void he_FreeAction(char* dlg);
+void fcn_005015e0(int* out, int a, int b, int c);
+int gm_IsEntityAtBuilding(char* e, char* h);
+char* gm_QueryEntities(int a, int b, int c, int d, int e);
+int gm_CompareGameTime(char* a, char* b);
+void gm_AddTime(int* r, int a, int b, int c);
+float gm_GetEntitySkill(char* e, int i);
+float gm_RandomFloat01(void);
+int gm_RandomMod(int n);
+void cm_RequestLinkEvidence(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00557460 */
 /* ADDRESS: GOLDDE 0x0053d7c0 */
-void __cdecl he_RunDunkleEcke(char* dlg)
+void he_RunDunkleEcke(char* dlg)
 {
 	BUILDING_RECORD* hit;
 	char text[0x400];
@@ -256,7 +256,7 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 		}
 		io_FormatTextBuffer(text,
 		    *(int*) (dlg + 0xc0) != 0 ? 0x18a9 : 0x18aa);
-		((void (__cdecl*) (int, int, char*, int, int, int, int, int, char*))
+		((void (*) (int, int, char*, int, int, int, int, int, char*))
 		    fcn_00545e80)(*(int*) (gm_EntitySlotTable
 		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
 		    0x5ec, hit->entity_id.s32, *(int*) (dlg + 0xb4), 0,
@@ -336,7 +336,7 @@ fail:
 		}
 		io_FormatTextBuffer(text,
 		    *(int*) (dlg + 0xc0) != 0 ? 0x18a9 : 0x18aa);
-		((void (__cdecl*) (int, int, char*, int, int, int, int, int, char*))
+		((void (*) (int, int, char*, int, int, int, int, int, char*))
 		    fcn_00545e80)(*(int*) (gm_EntitySlotTable
 		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
 		    0x5ec, hit->entity_id.s32, *(int*) (dlg + 0xb4), 0,

@@ -37,15 +37,15 @@ extern char* g_f8f080;
 extern int d2_ObjektNameTable[];
 extern char gm_TownTable[];
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddWindowField(int, int, int, int, int);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+void d2_SetForm(int, int);
+int d2_AddWindowField(int, int, int, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl io_FormatTextBuffer(void*, char*, ...);
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_AssignElementFont(int, int);
+void io_FormatTextBuffer(void*, char*, ...);
+void d2_SetLabelText(int, char*);
+void d2_AssignElementFont(int, int);
 
-void __cdecl d2_BuildItemList(Row* rows, int form_id, int sub_form, int mode)
+void d2_BuildItemList(Row* rows, int form_id, int sub_form, int mode)
 {
 	char buf[0x80];
 	int i;

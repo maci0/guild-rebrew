@@ -7,13 +7,13 @@ typedef struct Bone {
 	float b[3];
 } Bone;
 
-int __cdecl fcn_004011f0(void* stream, void* dst);
-int __cdecl vfs_ReadByte(void* stream, void* dst);
-char* __cdecl vfs_ReadCString(void* stream, char* text);
-void __cdecl vfs_ReadVec3(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadByte(void* stream, void* dst);
+char* vfs_ReadCString(void* stream, char* text);
+void vfs_ReadVec3(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443e00 */
-void __cdecl d3_ReadBinBones(void* stream, char* obj)
+void d3_ReadBinBones(void* stream, char* obj)
 {
 	int n;
 	char c;

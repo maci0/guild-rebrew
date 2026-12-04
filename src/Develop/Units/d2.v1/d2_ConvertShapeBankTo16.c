@@ -4,16 +4,16 @@
 #include "Develop/Units/d2.v1/d2_shape_bank.h"
 extern char s_67da58[];
 
-extern void* __cdecl m_alloc(int, char*);
-extern void __cdecl m_FreeTracked(void*);
-extern void __cdecl d2_AppendShapeToBank(void*, void*);
+extern void* m_alloc(int, char*);
+extern void m_FreeTracked(void*);
+extern void d2_AppendShapeToBank(void*, void*);
 
 
 /* Clones a packed record tree. a1 == 1 selects the copy path; the record
  * header decides whether the clone is placed before or after the base region.
  * a2 == 0 frees the source. Returns 0 for a record without a payload. */
 /* ADDRESS: GOLDTL 0x00479660 */
-void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
+void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 {
 	int size = bank->f_30;
 	int sum = 0;

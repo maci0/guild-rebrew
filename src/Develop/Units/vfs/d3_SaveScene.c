@@ -35,20 +35,20 @@ extern float g_104329c;
 extern char g_1041d80[];
 extern int d3_CurrentFloor;
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-void __cdecl vfs_WriteInt(void*, int);
-void __cdecl vfs_WriteCString(void*, int);
-void __cdecl vfs_WriteInt32(void*, float);
-void __cdecl vfs_WriteVec3(void*, Vec3*);
-void __cdecl vfs_WriteByte(void*, char);
-void* __cdecl d3_NextVisibleSceneNode(void*);
-void __cdecl d3_WriteEventTable(void*, int);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void vfs_WriteInt(void*, int);
+void vfs_WriteCString(void*, int);
+void vfs_WriteInt32(void*, float);
+void vfs_WriteVec3(void*, Vec3*);
+void vfs_WriteByte(void*, char);
+void* d3_NextVisibleSceneNode(void*);
+void d3_WriteEventTable(void*, int);
 #include "Develop/Units/vfs/vfs.h"
 
 
 /* ADDRESS: GOLDTL 0x00446f70 */
 /* ADDRESS: GOLDDE 0x0043e6f0 */
-void __cdecl d3_SaveScene(const char* name, void* stream)
+void d3_SaveScene(const char* name, void* stream)
 {
 	void* s;
 	void* p;

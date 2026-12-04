@@ -5,14 +5,14 @@
 
 extern int g_6b719c;
 extern char g_6b6f90[];
-int __cdecl msx_GetTimerHighestDelay(void);
-int __cdecl msx_SetStreamVolume(int h, int v);
-int __cdecl msx_StartStream(int h);
-int __cdecl msx_SetStreamMsPosition(int h, int pos);
-int __cdecl msx_SetStreamLoopCount(int h, int f);
+int msx_GetTimerHighestDelay(void);
+int msx_SetStreamVolume(int h, int v);
+int msx_StartStream(int h);
+int msx_SetStreamMsPosition(int h, int pos);
+int msx_SetStreamLoopCount(int h, int f);
 
 /* ADDRESS: GOLDDE 0x0041cc20 */
-void __cdecl msx_SetTrackVolume(Chan_14cc460* p, int a2)
+void msx_SetTrackVolume(Chan_14cc460* p, int a2)
 {
 	if (msx_TrackDriver != 0 && p != 0) {
 		EnterCriticalSection(&msx_TrackLock);
@@ -28,7 +28,7 @@ void __cdecl msx_SetTrackVolume(Chan_14cc460* p, int a2)
 }
 
 /* ADDRESS: GOLDDE 0x0041cd80 */
-Chan_14cc460* __cdecl msx_StartTrack(const char* name, int restart)
+Chan_14cc460* msx_StartTrack(const char* name, int restart)
 {
 	Chan_14cc460* c;
 
@@ -55,7 +55,7 @@ Chan_14cc460* __cdecl msx_StartTrack(const char* name, int restart)
 }
 
 /* ADDRESS: GOLDDE 0x0041ce20 */
-int __cdecl msx_StartTrackInternal(Chan_14cc460* c, int restart)
+int msx_StartTrackInternal(Chan_14cc460* c, int restart)
 {
 	char path[0x100];
 	int err;
@@ -140,7 +140,7 @@ int __cdecl msx_StartTrackInternal(Chan_14cc460* c, int restart)
 }
 
 /* ADDRESS: GOLDDE 0x0041d0e0 */
-void __cdecl msx_StopTrack(Chan_14cc460* hTrack, int fade)
+void msx_StopTrack(Chan_14cc460* hTrack, int fade)
 {
     if (msx_TrackDriver != 0) {
         EnterCriticalSection(&msx_TrackLock);
@@ -159,7 +159,7 @@ void __cdecl msx_StopTrack(Chan_14cc460* hTrack, int fade)
 }
 
 /* ADDRESS: GOLDDE 0x0041d540 */
-Chan_14cc460* __cdecl FindTrackByName(const char* name)
+Chan_14cc460* FindTrackByName(const char* name)
 {
 	int i;
 
@@ -172,7 +172,7 @@ Chan_14cc460* __cdecl FindTrackByName(const char* name)
 }
 
 /* ADDRESS: GOLDDE 0x0041d5b0 */
-Chan_14cc460* __cdecl msx_FindActiveTrack(void)
+Chan_14cc460* msx_FindActiveTrack(void)
 {
 	int i;
 
@@ -185,7 +185,7 @@ Chan_14cc460* __cdecl msx_FindActiveTrack(void)
 }
 
 /* ADDRESS: GOLDDE 0x0041d5f0 */
-Chan_14cc460* __cdecl FindFreeTrack(void)
+Chan_14cc460* FindFreeTrack(void)
 {
 	int i;
 
@@ -203,7 +203,7 @@ Chan_14cc460* __cdecl FindFreeTrack(void)
 }
 
 /* ADDRESS: GOLDDE 0x0041d660 */
-void __cdecl msx_StartTrackFade(Chan_14cc460* hTrack, int mode)
+void msx_StartTrackFade(Chan_14cc460* hTrack, int mode)
 {
     if (hTrack == 0) {
         return;
@@ -221,13 +221,13 @@ void __cdecl msx_StartTrackFade(Chan_14cc460* hTrack, int mode)
 }
 
 /* ADDRESS: GOLDDE 0x0041d6c0 */
-void __cdecl SetTrackPath(const char* path)
+void SetTrackPath(const char* path)
 {
 	strcpy(msx_TrackPath, path);
 }
 
 /* ADDRESS: GOLDDE 0x0041d6e0 */
-Chan_14cc460* __cdecl msx_StartAmbientTrack(const char* name, int a)
+Chan_14cc460* msx_StartAmbientTrack(const char* name, int a)
 {
 	Chan_14cc460* c;
 
@@ -260,7 +260,7 @@ Chan_14cc460* __cdecl msx_StartAmbientTrack(const char* name, int a)
 }
 
 /* ADDRESS: GOLDDE 0x0041d7a0 */
-void __cdecl msx_StopAmbientTrack(Chan_14cc460* hTrack)
+void msx_StopAmbientTrack(Chan_14cc460* hTrack)
 {
     if (msx_AmbientDriver != 0) {
         if (hTrack->bAmbient == 0) {

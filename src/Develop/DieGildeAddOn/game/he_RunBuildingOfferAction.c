@@ -53,15 +53,15 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 
 
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_GetCommandStatus(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_SendSetHE(int, Order_5635b0*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl he_FreeAction(Order_5635b0*);
+unsigned short gm_RandomMod(int);
+int cm_GetCommandStatus(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int gm_CalculateGebaeudeValue(char*, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_SendCopyEntityData(void*);
+int cm_SendSetHE(int, Order_5635b0*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void he_FreeAction(Order_5635b0*);
 
 
 /* Order step: from the third try on, sends message 0x6e with a chance
@@ -69,7 +69,7 @@ void __cdecl he_FreeAction(Order_5635b0*);
 /* ADDRESS: GOLD 0x0055b390 */
 /* ADDRESS: GOLDTL 0x005635b0 */
 /* ADDRESS: GOLDDE 0x00549780 */
-void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
+void he_RunBuildingOfferAction(Order_5635b0* o)
 {
 	char m[0xf8];
 	float f;

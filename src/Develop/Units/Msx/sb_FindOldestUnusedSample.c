@@ -1,8 +1,8 @@
 extern int sb_WaveDriver;
 extern char* sb_BankListHead;
 
-char* __cdecl sb_FindVoiceBySample(int key, int* idx);
-int __cdecl msx_GetSampleStatus(int a1);
+char* sb_FindVoiceBySample(int key, int* idx);
+int msx_GetSampleStatus(int a1);
 
 #if defined(REBREW_GOLD)
 #define SB_UNUSED_FALLBACK ((char*) 0x01460a60)
@@ -14,7 +14,7 @@ int __cdecl msx_GetSampleStatus(int a1);
 
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDE 0x0041f640 */
-char* __cdecl sb_FindOldestUnusedSample(void)
+char* sb_FindOldestUnusedSample(void)
 {
 	char* o;
 	char* found;

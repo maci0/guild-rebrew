@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 extern char* lpObjektePROT;
 extern char g_6aa380[];
 
-int __cdecl sprintf(char*, const char*, ...);
+int sprintf(char*, const char*, ...);
 
-void __cdecl gm_FormatProductionTree(char* node, int depth)
+void gm_FormatProductionTree(char* node, int depth)
 {
 	char buf[0x200];
 	char* c;

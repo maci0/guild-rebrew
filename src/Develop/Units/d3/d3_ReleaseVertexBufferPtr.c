@@ -10,7 +10,7 @@ extern unsigned long d3_LastReleaseRefCount;
 #endif
 
 /* ADDRESS: GOLDDE 0x00447bf0 */
-void __cdecl d3_ReleaseVertexBufferPtr(void)
+void d3_ReleaseVertexBufferPtr(void)
 {
 	void* p;
 

@@ -18,34 +18,34 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ClientModeFlags;
 extern char g_5438c0[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(void* p);
-int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
-void __cdecl msx_StartMusicIfAllowed(char* s);
-void __cdecl cut_StartSceneCutscene(char* s);
-void __cdecl d3_BlendSceneLightingPreset(int a, int b, float f, int c);
-void __cdecl d3_InitSkyLayer(char* s);
-int __cdecl evt_StartGfxScript(char* s, char* buf);
-int __cdecl cut_WaitForTimeoutOrInput(int a, int b, int c);
-void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);
-void __cdecl d3_CreateSceneRain(int a);
-int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
-int __cdecl d2_ShowMessageBox(void* buf, int n);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl evt_StopScriptIfActive(void* h);
-void __cdecl cut_WaitForScript(void* h);
-void __cdecl d3_DestroySkyLayer(void);
-void __cdecl d3_DestroySceneRain(void);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl d3snd_StopTrackedVoices(void);
-void __cdecl sb_ReleaseSampleBank(void* h);
-void __cdecl msx_RestoreMusicIfAllowed(void);
-void __cdecl main_ExitToFrameHandler(int p);
-void __cdecl gm_LiquidateEntityAssets(void* a, void* b, int c);
-void __cdecl cut_RegisterEventCallbacks(void);
+ENTITY_SLOT* gm_LookupEntityRecordById(void* p);
+int sb_LoadLocalizedSampleBank(char* s, int a);
+void msx_StartMusicIfAllowed(char* s);
+void cut_StartSceneCutscene(char* s);
+void d3_BlendSceneLightingPreset(int a, int b, float f, int c);
+void d3_InitSkyLayer(char* s);
+int evt_StartGfxScript(char* s, char* buf);
+int cut_WaitForTimeoutOrInput(int a, int b, int c);
+void d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);
+void d3_CreateSceneRain(int a);
+int io_FormatTextBuffer(char* buf, int a, int b);
+int d2_ShowMessageBox(void* buf, int n);
+void cut_FadeToBlack(void);
+void evt_StopScriptIfActive(void* h);
+void cut_WaitForScript(void* h);
+void d3_DestroySkyLayer(void);
+void d3_DestroySceneRain(void);
+void cut_CleanupCutscene(void);
+void d3snd_StopTrackedVoices(void);
+void sb_ReleaseSampleBank(void* h);
+void msx_RestoreMusicIfAllowed(void);
+void main_ExitToFrameHandler(int p);
+void gm_LiquidateEntityAssets(void* a, void* b, int c);
+void cut_RegisterEventCallbacks(void);
 
 /* ADDRESS: GOLDTL 0x004e3020 */
 /* ADDRESS: GOLDDE 0x004cfa30 */
-void __cdecl cut_RunPleiteCutscene(void* arg)
+void cut_RunPleiteCutscene(void* arg)
 {
 	int table[6];
 	PLEITE_CUTSCENE_FRAME f;

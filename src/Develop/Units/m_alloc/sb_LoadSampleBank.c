@@ -36,14 +36,14 @@ extern char g_6b7d88[];
 extern char sb_NullSampleBank[];
 extern char g_14cbae0[];
 
-char* __cdecl sb_GetLastBank(void);
-void __cdecl sb_LoadEntry(Bank* bank, Sample* sample);
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+char* sb_GetLastBank(void);
+void sb_LoadEntry(Bank* bank, Sample* sample);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00422dc0 */
 /* ADDRESS: GOLDDE 0x0041fc40 */
-Bank* __cdecl sb_LoadSampleBank(char* name, int init)
+Bank* sb_LoadSampleBank(char* name, int init)
 {
 	Bank* bank;
 	Bank* tail;

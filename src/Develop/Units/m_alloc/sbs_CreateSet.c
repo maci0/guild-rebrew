@@ -4,13 +4,13 @@ extern char str_sbs_AddVar[11];
 extern char* sbs_BankManager;
 extern int g_6b7d6c;
 
-char* __cdecl sbs_FindSet(char* s);
-void* __cdecl sbs_GetLastSet(void);
-char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
+char* sbs_FindSet(char* s);
+void* sbs_GetLastSet(void);
+char* m_alloc(int size, char* tag);
+char* strncpy(char* dst, const char* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00423e10 */
-int __cdecl sbs_CreateSet(char* s)
+int sbs_CreateSet(char* s)
 {
 	char* list;
 	char* buf;

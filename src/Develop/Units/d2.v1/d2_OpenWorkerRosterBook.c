@@ -6,16 +6,16 @@
 #include <string.h>
 extern char str_Buch[5];
 
-int __cdecl d2_OpenBook(int, int, int, int, int, int, int);
-void __cdecl d2_UpdatePagedPanel(int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl gm_FormatEntityName(int, int, int, void*);
-int __cdecl gm_FindBuildingOwner(void*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementValue(int, int, int, int);
-void __cdecl d2_SetElementPipeStrings(int, int, int, int, int, int, int);
-int __cdecl io_AppendText(int, ...);
+int d2_OpenBook(int, int, int, int, int, int, int);
+void d2_UpdatePagedPanel(int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int gm_FormatEntityName(int, int, int, void*);
+int gm_FindBuildingOwner(void*);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementValue(int, int, int, int);
+void d2_SetElementPipeStrings(int, int, int, int, int, int, int);
+int io_AppendText(int, ...);
 
 typedef struct {
 	int id;
@@ -95,7 +95,7 @@ typedef struct {
 } FRAME;
 
 /* ADDRESS: GOLD 0x005aacd0 */
-int __cdecl d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
+int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 {
 	FRAME f;
 	char* tbl;

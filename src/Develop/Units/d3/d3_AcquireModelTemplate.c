@@ -1,10 +1,10 @@
 /* Mode byte at Gold 0x5fbf78 has no canonical declaration. */
-char __cdecl d3_FormatMeshAssetNames(char*, char*, int, char*, char*);
-char* __cdecl d3_FindModelByName(char*);
-char* __cdecl d3_LoadModelTemplate(char*, char*);
+char d3_FormatMeshAssetNames(char*, char*, int, char*, char*);
+char* d3_FindModelByName(char*);
+char* d3_LoadModelTemplate(char*, char*);
 
 /* ADDRESS: GOLD 0x0044e190 */
-char* __cdecl d3_AcquireModelTemplate(char* name, char* path)
+char* d3_AcquireModelTemplate(char* name, char* path)
 {
     char first[256];
     char second[256];

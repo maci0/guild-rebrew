@@ -50,48 +50,48 @@ struct Handler {
 	int unused;
 };
 
-void __cdecl io_PopQueuedInputState(void);
-char *__cdecl d2_StartScreenFade(int, int, int, int, char *, int, int);
-int __cdecl main_PumpWindowMessages(void);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_ClearSceneState(void);
-int __cdecl main_GetLanguage(void);
+void io_PopQueuedInputState(void);
+char *d2_StartScreenFade(int, int, int, int, char *, int, int);
+int main_PumpWindowMessages(void);
+int main_RunFrameLoop(int, int);
+void d3_SelectSceneContext(int, int);
+int d3_ClearSceneState(void);
+int main_GetLanguage(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_BLACK[6];
-void __cdecl ReportClientMessage(char *);
-void __cdecl d3_SetViewport(float, float, int, int, int, int, int, int, int);
-void __cdecl d2_ClearScreen(void);
-int __cdecl d2_SetBackdropResource(int);
-int __cdecl d2_LoadForm(int, int, char *);
-int __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddMainMenuButton(int, int, int);
-int __cdecl d2_CreateRadioGroup(int, int, int, int, int, int, int, int, int, int);
-int __cdecl msx_StartTrack(char *, int);
-void __cdecl d2_ReleaseOverlaySprite(int);
-void __cdecl msx_SetFadeDuration(int);
-void __cdecl evt_ResetCurrentContextId(void);
-int __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl main_LoadCitySelectionScene(char *, int);
-int __cdecl d2_ShowCreditsScreen(void);
-void __cdecl msx_StartTrackInternal(int, int);
-void __cdecl d2_ShowAmountDialog(void);
-void __cdecl d2_ShowGameOptions(void);
-void __cdecl d2_ShowSoundOptions(void);
-void __cdecl d2_ShowGraphicsOptions(void);
-int __cdecl d2_ShowLoadGameMenu(void);
-int __cdecl d2_ShowChooseNetworkDialog(void);
-int __cdecl d2_ChooseTutorial(void);
-void __cdecl d2_InitDefaultMenueProfile(void);
-void __cdecl d2_ClearBackdropResource(void);
-void __cdecl gm_ResetHistoricalCursors(void);
-int __cdecl d2_StartSinglePlayerChooseCity(void);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl msx_StopTrack(int, int);
+void ReportClientMessage(char *);
+void d3_SetViewport(float, float, int, int, int, int, int, int, int);
+void d2_ClearScreen(void);
+int d2_SetBackdropResource(int);
+int d2_LoadForm(int, int, char *);
+int d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+int d2_AddMainMenuButton(int, int, int);
+int d2_CreateRadioGroup(int, int, int, int, int, int, int, int, int, int);
+int msx_StartTrack(char *, int);
+void d2_ReleaseOverlaySprite(int);
+void msx_SetFadeDuration(int);
+void evt_ResetCurrentContextId(void);
+int d2_UpdateRadioGroup(int);
+void d2_SetSlotVisibility(int, int);
+int main_LoadCitySelectionScene(char *, int);
+int d2_ShowCreditsScreen(void);
+void msx_StartTrackInternal(int, int);
+void d2_ShowAmountDialog(void);
+void d2_ShowGameOptions(void);
+void d2_ShowSoundOptions(void);
+void d2_ShowGraphicsOptions(void);
+int d2_ShowLoadGameMenu(void);
+int d2_ShowChooseNetworkDialog(void);
+int d2_ChooseTutorial(void);
+void d2_InitDefaultMenueProfile(void);
+void d2_ClearBackdropResource(void);
+void gm_ResetHistoricalCursors(void);
+int d2_StartSinglePlayerChooseCity(void);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
+void msx_StopTrack(int, int);
 
 /* Frame pointer kept: the reference restores esp from ebp and homes every
    local at [ebp-*] (FPO off). */
@@ -118,7 +118,7 @@ void __cdecl msx_StopTrack(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0053a400 */
 /* ADDRESS: GOLDDE 0x00521c00 */
-void __cdecl main_Menue(void)
+void main_Menue(void)
 {
 	char v7[260];
 	char v8[260];

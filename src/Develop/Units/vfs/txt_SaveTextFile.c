@@ -1,9 +1,9 @@
-extern int __cdecl sprintf(void *, unsigned long, unsigned long, unsigned long, void *);
-extern void *__cdecl _wfopen(void *, unsigned long);
-extern void __cdecl fseek(void *, int, int);
-extern void __cdecl fwrite(void *, int, int, void *);
-extern void __cdecl fclose(void *);
-extern void __cdecl m_FreeTracked(unsigned long);
+extern int sprintf(void *, unsigned long, unsigned long, unsigned long, void *);
+extern void *_wfopen(void *, unsigned long);
+extern void fseek(void *, int, int);
+extern void fwrite(void *, int, int, void *);
+extern void fclose(void *);
+extern void m_FreeTracked(unsigned long);
 #include "txt_text_buffer.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_1052f00[];
@@ -13,7 +13,7 @@ extern char g_679888[];
 __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0042dac0 */
-int __cdecl txt_SaveTextFile(int a)
+int txt_SaveTextFile(int a)
 {
     char buf[0x104];
     void* f;

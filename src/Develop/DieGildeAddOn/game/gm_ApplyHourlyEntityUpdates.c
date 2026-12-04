@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-void __cdecl gm_UpdateEntityAgingAndTraining(int);
+void gm_UpdateEntityAgingAndTraining(int);
 
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -23,14 +23,14 @@ extern char gm_EntitySlotTable[];
 
 
 
-int __cdecl gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
+int gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
 
-void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldValue(int, int, int, char*);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x00528a80 */
-void __cdecl gm_ApplyHourlyEntityUpdates(void)
+void gm_ApplyHourlyEntityUpdates(void)
 {
 	int i;
 	char* cursor;

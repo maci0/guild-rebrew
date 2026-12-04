@@ -3,16 +3,16 @@
 
 extern char g_6812d0[][32];
 
-char* __cdecl d3_PickRandomSceneObjectByName(char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+char* d3_PickRandomSceneObjectByName(char*);
+void d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-char* __cdecl ch_CreateAction(char*, int, int);
+char* ch_CreateAction(char*, int, int);
 
 
 /* ADDRESS: GOLD 0x004bbf00 */
 /* ADDRESS: GOLDTL 0x004bc410 */
 /* ADDRESS: GOLDDE 0x004aa360 */
-void __cdecl ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
+void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 {
 	float pos[4];
 	char buf[0x80];

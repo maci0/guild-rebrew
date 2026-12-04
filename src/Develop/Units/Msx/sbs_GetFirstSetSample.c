@@ -2,9 +2,9 @@
 
 #include <string.h>
 
-char* __cdecl sbs_FindSet(char*);
+char* sbs_FindSet(char*);
 
-char* __cdecl sbs_GetFirstSetSample(char* name, char* dst, int n)
+char* sbs_GetFirstSetSample(char* name, char* dst, int n)
 {
 	char* r = 0;
 	char* p;

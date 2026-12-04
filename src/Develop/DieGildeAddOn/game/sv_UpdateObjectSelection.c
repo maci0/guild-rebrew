@@ -55,29 +55,29 @@ extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dummy_s[9];
 
-void __cdecl d3_SetObjectGreyTint(int, int);
-void* __cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(char*);
-int __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-void __cdecl d2_AddDisplayCounter(int, int);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl d3snd_PlaySelectedObjectClickSound(void);
-void __cdecl cm_RequestWalkOnPath(int, int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl cm_RequestUseGate(int, int, int);
-int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl he_RedirectStreifeSelection(void);
-int __cdecl init_EnsureObjektSceneContext(char*);
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
-void __cdecl d3_BeginSelectionBox(void);
-void __cdecl d3_ClearSelectionBox(void);
+void d3_SetObjectGreyTint(int, int);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(char*);
+int d3_FindSceneObject(char*, int, char*, char*);
+char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+void d2_AddDisplayCounter(int, int);
+void ResetDisplayCounters(void);
+void d3snd_PlaySelectedObjectClickSound(void);
+void cm_RequestWalkOnPath(int, int, int, int);
+void cm_SendCancelCharacterActions(int);
+void cm_RequestUseGate(int, int, int);
+int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+void he_AssignActionSlot(int, int, int, int);
+void sv_ClearObjectSelection(void);
+void he_RedirectStreifeSelection(void);
+int init_EnsureObjektSceneContext(char*);
+int init_AllocateGebaeudeSceneSlot(unsigned char*);
+void d3_BeginSelectionBox(void);
+void d3_ClearSelectionBox(void);
 
 /* ADDRESS: GOLDTL 0x00531620 */
 /* ADDRESS: GOLDDE 0x00519fa0 */
-void __cdecl sv_UpdateObjectSelection(void)
+void sv_UpdateObjectSelection(void)
 {
 	SELECTION_SCENE_MAP* map;
 	SELECTION_ENTITY_SLOT* s;

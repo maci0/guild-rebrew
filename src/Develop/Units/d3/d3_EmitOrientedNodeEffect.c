@@ -1,8 +1,8 @@
 extern const float d3_UnitAxisVectors[3];
-extern void __cdecl d3_TransformPoint(char*, char*, float*);
-extern void __cdecl d3_NormalizeVector(float*);
+extern void d3_TransformPoint(char*, char*, float*);
+extern void d3_NormalizeVector(float*);
 #include <math.h>
-extern void __cdecl d3_AnimateObjectTransform(int, float*, float*, int, int);
+extern void d3_AnimateObjectTransform(int, float*, float*, int, int);
 
 /* Emit one oriented effect for a node.  The anchor offset of the node is
  * resolved by d3_TransformPoint, shifted by 600 units of the anchor span plus the
@@ -10,7 +10,7 @@ extern void __cdecl d3_AnimateObjectTransform(int, float*, float*, int, int);
  * horizontal delta by two arccosines; arguments outside [-1,1] clamp to the
  * domain edge and the sign of the delta selects the branch. */
 /* ADDRESS: GOLDTL 0x0052d1f0 */
-void __cdecl d3_EmitOrientedNodeEffect(char* effectNode)
+void d3_EmitOrientedNodeEffect(char* effectNode)
 {
 	float base[4];
 	float pos[4];

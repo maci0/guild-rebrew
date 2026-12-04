@@ -3,13 +3,13 @@
 extern volatile int gm_GameTicks;
 extern char* d3_ActiveCamera;
 
-void* __cdecl m_alloc(int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
+void* m_alloc(int size, const char* tag);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x00413b30 */
 /* ADDRESS: GOLDTL 0x00415310 */
 /* ADDRESS: GOLDDE 0x00413710 */
-int* __cdecl d3_CreateRain(int count)
+int* d3_CreateRain(int count)
 {
 	int* info;
 	float* drop;

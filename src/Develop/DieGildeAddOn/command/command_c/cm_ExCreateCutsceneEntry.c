@@ -1,12 +1,12 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 extern unsigned char gm_ClientModeFlags;
-void __cdecl ReportClientMessage(const char* message);
+void ReportClientMessage(const char* message);
 
 /* Inferred distinct client handler name; native diagnostic text is retained. */
 /* ADDRESS: GOLDTL 0x004c9ee0 */
 /* ADDRESS: GOLDDE 0x004b76c0 */
-int __cdecl cm_ExCreateCutsceneEntry(char* command, char* result)
+int cm_ExCreateCutsceneEntry(char* command, char* result)
 {
     unsigned int payload[69];
     char* entry;

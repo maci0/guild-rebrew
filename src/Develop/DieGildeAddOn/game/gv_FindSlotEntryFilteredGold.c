@@ -1,9 +1,9 @@
 extern char* g_entity_type_table;
-int __cdecl gv_CheckSlotActive(void*, int);
-int __cdecl cm_GetBuildingSlotCount(unsigned char*);
+int gv_CheckSlotActive(void*, int);
+int cm_GetBuildingSlotCount(unsigned char*);
 
 /* ADDRESS: GOLD 0x004ef7c0 */
-void* __cdecl gv_FindSlotEntryFilteredGold(void* a0, void* a1, void* a2, int (__cdecl* predicate)(void*, void*), int kind)
+void* gv_FindSlotEntryFilteredGold(void* a0, void* a1, void* a2, int (* predicate)(void*, void*), int kind)
 {
 	unsigned char* type;
 	char* group;

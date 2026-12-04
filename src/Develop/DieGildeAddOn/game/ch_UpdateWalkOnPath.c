@@ -16,20 +16,20 @@ extern float g_66291c;
 #include <math.h>
 #include <string.h>
 
-extern void __cdecl ch_FinishAni(void *);
+extern void ch_FinishAni(void *);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void __cdecl m_FreeTracked(void *);
-extern void __cdecl d3_SetNodePosition(int, void *);
-extern float __cdecl d3_ComputeYawToTarget(int, float *);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-extern char __cdecl d3_GridPointToWorld(void *, int, int, float *);
+extern void m_FreeTracked(void *);
+extern void d3_SetNodePosition(int, void *);
+extern float d3_ComputeYawToTarget(int, float *);
+int CompareVector3WithinTolerance(float* a, float* b, float eps);
+extern char d3_GridPointToWorld(void *, int, int, float *);
 
 /* ADDRESS: GOLDTL 0x00409c90 */
 /* ADDRESS: GOLDDE 0x00408b90 */
-unsigned int __cdecl ch_UpdateWalkOnPath(int a0, int a1)
+unsigned int ch_UpdateWalkOnPath(int a0, int a1)
 {
     char *eventEntry;
     char *v5;

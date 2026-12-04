@@ -36,19 +36,19 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern char str_empty[];
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_SendCopyEntityData(Msg55a5*);
-void __cdecl he_FreeAction(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_SendCopyEntityData(Msg55a5*);
+void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_GetEntityHealth(char*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+float gm_GetEntityHealth(char*);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLD 0x5524c0 */
 /* ADDRESS: GOLDDE 0x005408a0 */
-void __cdecl he_RunAction0x7f(char* u)
+void he_RunAction0x7f(char* u)
 {
 	float f;
 	int a;

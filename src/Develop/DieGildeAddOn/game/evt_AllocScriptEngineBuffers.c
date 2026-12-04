@@ -9,7 +9,7 @@ extern char str_evt_script[11];
 extern char str_space_lit[2];
 extern char g_14cb3b0[];
 extern char g_14cb3c0[];
-extern void *__cdecl m_alloc(unsigned int size, const char *tag);
+extern void *m_alloc(unsigned int size, const char *tag);
 extern int evt_GlobalVariableCount;
 extern void * evt_GlobalVariables;
 extern void * evt_ScriptErrorLog;
@@ -57,7 +57,7 @@ extern char str_and[3];
 #endif
 /* ADDRESS: GOLDTL 0x00429920 */
 /* ADDRESS: GOLDDE 0x00424340 */
-int __cdecl evt_AllocScriptEngineBuffers(void)
+int evt_AllocScriptEngineBuffers(void)
 {
 	unsigned long *p;
 	int i;

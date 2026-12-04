@@ -7,13 +7,13 @@
 extern float g_10092c0[16];
 extern char g_67eac4[];
 
-BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
+BUILDING_RECORD* gm_SearchTable67(int id);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDE 0x00487f00 */
-int __cdecl ai_RunSabotieren(char* actor, char* cmd)
+int ai_RunSabotieren(char* actor, char* cmd)
 {
 	char msg[0xf8];
 	BUILDING_RECORD* t;

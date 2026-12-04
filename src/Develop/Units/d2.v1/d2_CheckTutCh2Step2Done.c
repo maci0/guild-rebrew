@@ -6,7 +6,7 @@ extern int *d2_TutorialState;
 
 /* ADDRESS: GOLDTL 0x0057f090 */
 /* ADDRESS: GOLDDE 0x00564e60 */
-int __cdecl d2_CheckTutCh2Step2Done(register int* p)
+int d2_CheckTutCh2Step2Done(register int* p)
 {
 	if (*p == 0x17) {
 		d2_TutorialState[0] = 10;

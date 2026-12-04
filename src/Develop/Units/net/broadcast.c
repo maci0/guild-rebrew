@@ -10,7 +10,7 @@ unsigned int g_broadcast_ff = 0xffffffff;
  * Anonymous string COMDATs omitted the leading dword and shifted every later
  * .data symbol by -4 (need dictionary, crashdump blob, LogFile, …). */
 // SIZE 0x10 — struct sockaddr_in (Winsock system struct)
-void __cdecl SendBroadcastPacket(int port, char* buf)
+void SendBroadcastPacket(int port, char* buf)
 {
 	SOCKET s;
 	struct sockaddr_in bind_addr;
@@ -39,7 +39,7 @@ void __cdecl SendBroadcastPacket(int port, char* buf)
 /* Client-only (TL 0x402320, discarded): closes the broadcast socket and marks it closed. The socket is
  * g_broadcast_ff: the client's copy (0x675170) is the same -1 dword at the head of this unit's .data,
  * before its first string; no server code reads it. */
-void __cdecl CloseBroadcastSocket(void)
+void CloseBroadcastSocket(void)
 {
 	SOCKET s;
 

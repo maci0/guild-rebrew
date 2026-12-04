@@ -19,10 +19,10 @@ extern char g_6b85a0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-char __cdecl d3_PickClosestObjectCallback(char*, char*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
+char d3_PickClosestObjectCallback(char*, char*);
 
-char* __cdecl d3_PickObject(int cam, float a, float b, int flags)
+char* d3_PickObject(int cam, float a, float b, int flags)
 {
 	float best;
 	Ctx ctx;

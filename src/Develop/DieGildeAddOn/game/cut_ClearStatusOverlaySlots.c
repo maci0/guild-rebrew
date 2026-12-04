@@ -11,8 +11,8 @@ struct CUT_STATUS_SLOT {
 extern struct CUT_STATUS_SLOT g_9b4bc0[32];
 
 
-void __cdecl d2_CloseAllEntityStatusPopups(void);
-void __cdecl d2_DestroyHudForm(void);
+void d2_CloseAllEntityStatusPopups(void);
+void d2_DestroyHudForm(void);
 
 
 #if defined(REBREW_GOLD)
@@ -25,7 +25,7 @@ void __cdecl d2_DestroyHudForm(void);
 
 /* ADDRESS: GOLDTL 0x004d1910 */
 /* ADDRESS: GOLDDE 0x004bec00 */
-void __cdecl cut_ClearStatusOverlaySlots(void)
+void cut_ClearStatusOverlaySlots(void)
 {
 	int i;
 

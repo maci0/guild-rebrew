@@ -39,22 +39,22 @@ extern int io_RightButtonReleased;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
+int he_GetActionProgress(char*, int*, float*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+unsigned short gm_RandomMod(int);
+void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDE 0x0056c2b0 */
-int __cdecl d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
+int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 {
 	int item_idx;
 	int yes;

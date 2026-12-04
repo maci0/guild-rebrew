@@ -9,15 +9,15 @@ extern char* d2_CurrentWindow;
 extern char io_LastKeyScancode;
 extern float main_FrameRate;
 
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl d2_ClearScreen(void);
-void __cdecl d2_SetBackdropResource(int);
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_CenterWindow(int, unsigned char);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CloseWindow(int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_ClearScreen(void);
+void d2_SetBackdropResource(int);
+int d2_CreateWindow(int, int, int, int, int);
+void d2_CenterWindow(int, unsigned char);
+int io_AppendText(char*, ...);
+void d2_CloseWindow(int);
 
 #if defined(REBREW_GOLD)
 
@@ -25,7 +25,7 @@ extern short g_fb9070;
 extern short g_fb9072;
 
 /* ADDRESS: GOLD 0x005d7cf0 */
-void __cdecl d2_ShowCreditsScreen(void)
+void d2_ShowCreditsScreen(void)
 {
 	unsigned char* fade;
 	int speed;
@@ -98,7 +98,7 @@ extern Win_1015f40 d2_Windows[0x60];
 
 /* ADDRESS: GOLDTL 0x005e4970 */
 /* ADDRESS: GOLDDE 0x005c5c30 */
-void __cdecl d2_ShowCreditsScreen(void)
+void d2_ShowCreditsScreen(void)
 {
 	unsigned char* fade;
 	int speed;

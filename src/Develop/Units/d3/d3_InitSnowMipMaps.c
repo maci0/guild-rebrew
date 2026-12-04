@@ -3,14 +3,14 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 
-unsigned char __cdecl d3_SetTextureColorKey(SCENE_RESOURCE*, unsigned char);
-void __cdecl d3_ConvertSurfaceFormat(void*, void*, void*, void*);
-void __cdecl d3_ScaleSurface(void*, void*);
-void* __cdecl m_alloc(int, const char*);
-void __cdecl m_FreeTracked(void*);
+unsigned char d3_SetTextureColorKey(SCENE_RESOURCE*, unsigned char);
+void d3_ConvertSurfaceFormat(void*, void*, void*, void*);
+void d3_ScaleSurface(void*, void*);
+void* m_alloc(int, const char*);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x00416980 */
-void __cdecl d3_InitSnowMipMaps(void)
+void d3_InitSnowMipMaps(void)
 {
 	unsigned int descriptor[31];
 	char palette[4096];

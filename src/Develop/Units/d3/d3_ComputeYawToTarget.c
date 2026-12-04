@@ -1,16 +1,16 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_TransformToObjectSpace(char* o, float* v, float* out);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl d3_NormalizeVector(float* v);
+void d3_TransformToObjectSpace(char* o, float* v, float* out);
+void d3_TransformPoint(char* src, char* pos, float* out);
+void d3_NormalizeVector(float* v);
 
 extern float d3_UnitAxisVectors[3];
 
 /* ADDRESS: GOLD 0x00448ac0 */
 /* ADDRESS: GOLDTL 0x00444700 */
 /* ADDRESS: GOLDDE 0x0043c490 */
-float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
+float d3_ComputeYawToTarget(char* obj, float* target)
 {
 	float pos[4];
 	float td[4];

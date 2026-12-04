@@ -37,24 +37,24 @@ extern int io_RightButtonReleased;
 extern unsigned char* d2_InteriorBuilding;
 extern char s_6aa4e8[];
 
-int __cdecl he_HasNoActiveAction0x62(char*);
-void __cdecl io_FormatTextBuffer(char*, int, unsigned short, char*);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl sv_ClearObjectSelection(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int he_HasNoActiveAction0x62(char*);
+void io_FormatTextBuffer(char*, int, unsigned short, char*);
+int d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int cm_SendCopyEntityData(Packet*);
+void gm_ModifyHealth(int, int);
+void d3snd_PlayWorkerOrderVoice(void);
+void sv_ClearObjectSelection(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00582cf0 */
-void __cdecl d2_OpenRaubzugDialog(int unused, char* e)
+void d2_OpenRaubzugDialog(int unused, char* e)
 {
 	int btn1;
 	Packet pkt;

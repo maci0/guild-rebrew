@@ -31,17 +31,17 @@ extern char* g_14a5590;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl d2_ShowUseObjDialog(char*);
+unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
+unsigned char* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bfbd0 */
-int __cdecl gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
+int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 {
 	ENTITY_RECORD* picks[3];
 	Req req;

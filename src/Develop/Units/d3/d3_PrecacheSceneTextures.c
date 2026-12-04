@@ -2,12 +2,12 @@ extern unsigned char* g_fb9074;
 extern unsigned int g_fb9084;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern void * d3d_Device;
-int __cdecl d3_VisitSceneNodes(int, int, int, void*);
-int __cdecl d3_BuildFloorTileTextures(int);
-int __cdecl d3_PrecacheObjectTextures();
+int d3_VisitSceneNodes(int, int, int, void*);
+int d3_BuildFloorTileTextures(int);
+int d3_PrecacheObjectTextures();
 
 /* ADDRESS: GOLD 0x00447860 */
-void __cdecl d3_PrecacheSceneTextures(char buildFloor)
+void d3_PrecacheSceneTextures(char buildFloor)
 {
 	unsigned int i;
 	void* obj;

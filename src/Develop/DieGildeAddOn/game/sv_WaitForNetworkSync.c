@@ -7,15 +7,15 @@ extern int main_LoopFlags;
 #include <string.h>
 
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-int __cdecl cm_RequestSysMessage(int, char*);
-int __cdecl d2_OpenMessageBox(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
+int cm_RequestSysMessage(int, char*);
+int d2_OpenMessageBox(int, int);
+void d2_SetFormVisibility(int, int);
+int cm_GetCommandStatus(int);
+void main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0051dfd0 */
-void __cdecl sv_WaitForNetworkSync(int flags)
+void sv_WaitForNetworkSync(int flags)
 {
 	char buf[0x7c];
 	unsigned int start;

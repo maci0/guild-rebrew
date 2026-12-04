@@ -7,25 +7,25 @@ extern char gm_EntityIdField[];
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
    cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
 
-int __cdecl gm_CanBuildBuildingType(int, int);
-int __cdecl d2_ShowModalMessageBox(int, int);
-void* __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(void*);
-void __cdecl d2_DestroyForm(void*);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
-int __cdecl gm_AmountToUnits(int, char);
-int __cdecl d2_SetForm(void*, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(void*, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_CheckEntityStock(char*, int, char);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+int gm_CanBuildBuildingType(int, int);
+int d2_ShowModalMessageBox(int, int);
+void* d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(void*);
+void d2_DestroyForm(void*);
+int gm_CalculateGebaeudeValue(char*, int);
+int gm_AmountToUnits(int, char);
+int d2_SetForm(void*, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(void*, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+int gm_SearchTable67(int);
+int gm_ConvertUnitsToAmount(int, char);
+int d2_GetControlValue(int);
+int gm_CheckEntityStock(char*, int, char);
+void cm_SendCopyEntityData(void*);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -40,7 +40,7 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005c35d0 */
 /* ADDRESS: GOLDDE 0x005a5a10 */
-void __cdecl d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
+void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 {
 	char pkt[0xf8];
 	int w;

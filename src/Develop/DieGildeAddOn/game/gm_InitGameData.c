@@ -12,13 +12,13 @@ extern unsigned char* lpGebaeudeINST;
 extern char* lpObjektePROT;
 extern unsigned short* lpObjekteINST;
 
-void* __cdecl m_alloc(int, char*);
-void __cdecl init_BuildObjectProducerTables(void);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl srv_SeedRandomWithTime(void);
+void* m_alloc(int, char*);
+void init_BuildObjectProducerTables(void);
+void gm_KillAllSpieler(void);
+void srv_SeedRandomWithTime(void);
 
 /* ADDRESS: GOLDDE 0x004ec750 */
-int __cdecl gm_InitGameData(char* dir)
+int gm_InitGameData(char* dir)
 {
 	unsigned int* src;
 	unsigned int* dst;

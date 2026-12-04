@@ -1,10 +1,10 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b35e0 */
-void __cdecl cm_SendCreateAction0x38(int actor_id, int target_id)
+void cm_SendCreateAction0x38(int actor_id, int target_id)
 {
 	char buf[0x9c];
 

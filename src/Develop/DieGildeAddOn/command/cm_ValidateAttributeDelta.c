@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 
-char* __cdecl gm_LookupEntityRecordById(int);
+char* gm_LookupEntityRecordById(int);
 
 
 /* ADDRESS: GOLDTL 0x004c7140 */
 /* ADDRESS: GOLDDE 0x004b4930 */
-int __cdecl cm_ValidateAttributeDelta(unsigned char* packet)
+int cm_ValidateAttributeDelta(unsigned char* packet)
 {
 	char* stat;
 	unsigned int k;

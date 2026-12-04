@@ -8,9 +8,9 @@
 #pragma pack(pop)
 
 
-int __cdecl gm_FindStraftatIndex(unsigned int, int);
+int gm_FindStraftatIndex(unsigned int, int);
 
-int __cdecl gm_FindStraftatId(unsigned int key, int start, int* out)
+int gm_FindStraftatId(unsigned int key, int start, int* out)
 {
 	int i;
 

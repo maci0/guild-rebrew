@@ -1,8 +1,8 @@
 
 
-int __cdecl msx_GetSampleStatus(int);
+int msx_GetSampleStatus(int);
 
-int __cdecl sbs_IsSamplePlaying(void)
+int sbs_IsSamplePlaying(void)
 {
 	int r;
 

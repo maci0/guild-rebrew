@@ -1,13 +1,13 @@
 extern char str_fmt_s[];
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl gm_HandleBekehren(char*, int*);
+void io_FormatTextBuffer(void*, int, ...);
+void gm_HandleBekehren(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f7300 */
 /* ADDRESS: GOLDTL 0x004f96f0 */
 /* ADDRESS: GOLDDE 0x004e54d0 */
-int __cdecl gm_DispatchBekehrenAction(char* e, int* s)
+int gm_DispatchBekehrenAction(char* e, int* s)
 {
 	char* p;
 

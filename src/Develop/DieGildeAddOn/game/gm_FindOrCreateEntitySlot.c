@@ -17,7 +17,7 @@ typedef struct {
 // SIZE 0x3d4
 
 /* ADDRESS: GOLDDE 0x004bc260 */
-ent2c* __cdecl gm_FindOrCreateEntitySlot(rec35c* rec, char* e)
+ent2c* gm_FindOrCreateEntitySlot(rec35c* rec, char* e)
 {
 	int i;
 

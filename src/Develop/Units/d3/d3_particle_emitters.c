@@ -4,8 +4,8 @@ extern const float flt_0_0;
 #define GOLDTL_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define GOLDTL_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-int __cdecl rand(void);
-void __cdecl d3_NormalizeVector(float* v);
+int rand(void);
+void d3_NormalizeVector(float* v);
 
 typedef struct EMITTER_PARTICLE {
 	float f00;
@@ -116,13 +116,13 @@ extern float d3_TwoPi;
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void __cdecl d3_NormalizeVector(float* v);
+void d3_NormalizeVector(float* v);
 
 #pragma data_seg(".text")
 
 /* ADDRESS: GOLDTL 0x00452c60 */
 /* ADDRESS: GOLDDE 0x00448510 */
-unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)
+unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)
 {
 	EMITTER_PARTICLE* p;
 	int cnt;
@@ -287,7 +287,7 @@ unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int
    expired slots. Returns 0 once the slot budget is filled. */
 /* ADDRESS: GOLDTL 0x00453470 */
 /* ADDRESS: GOLDDE 0x00448d20 */
-char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
+char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 {
 	char* e;
 	char* p;

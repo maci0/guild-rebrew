@@ -6,27 +6,27 @@ extern int nt_ClientSocket;
 /* Round-begin HUD refresh: walks the entity slot table and attaches the role,
  * action, office and building icons of each visible entity. */
 
-int __cdecl gm_IsLocalSimEntity(void* slot);
-int __cdecl gm_GetEntityTableEntry(void* slot);
-int __cdecl gm_CheckStatLevel(int id, int index);
-int __cdecl gm_GetOppositeStatIndex(int kind);
-int __cdecl he_RegisterApEvent(int id, char* text, int kind, int arg);
-int __cdecl gm_HasActiveSpecialObject(void* slot, int key);
-void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
-void __cdecl gm_BuildDealSummary(int id, char* out);
-int __cdecl gm_GetBuildingTechEffect(int a1, int a2, int a3);
-void* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
-void* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl he_SumEventValuesForSubject(int id);
-void __cdecl cm_RequestModifyHealth(int a1, int a2);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl nt_FormatPacketStats(void);
-void __cdecl nt_ResetPacketStats(void);
-int __cdecl sprintf(char* out, char* fmt, ...);
+int gm_IsLocalSimEntity(void* slot);
+int gm_GetEntityTableEntry(void* slot);
+int gm_CheckStatLevel(int id, int index);
+int gm_GetOppositeStatIndex(int kind);
+int he_RegisterApEvent(int id, char* text, int kind, int arg);
+int gm_HasActiveSpecialObject(void* slot, int key);
+void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+void gm_BuildDealSummary(int id, char* out);
+int gm_GetBuildingTechEffect(int a1, int a2, int a3);
+void* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+void* gm_FindNextFilteredEntity(void);
+int he_SumEventValuesForSubject(int id);
+void cm_RequestModifyHealth(int a1, int a2);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void nt_FormatPacketStats(void);
+void nt_ResetPacketStats(void);
+int sprintf(char* out, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x0053fc80 */
 /* ADDRESS: GOLDDE 0x00526790 */
-void __cdecl main_RundenBeginn(void)
+void main_RundenBeginn(void)
 {
 	char bufA[256];
 	char bufB[256];

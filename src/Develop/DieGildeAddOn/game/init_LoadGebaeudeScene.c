@@ -16,26 +16,26 @@ extern int d3_ActiveScene;
 extern char* d3_CurrentFloor;
 extern int d2_InsideBuildingActive;
 
-int __cdecl tb_IsCallbackPaused(void*);
-int __cdecl tb_SetCallbackPaused(void*, int);
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-int __cdecl init_GetGebaeudeSceneName(int idx, char* out);
-void __cdecl d3_SelectSceneContext(int a, int b);
-char __cdecl d3_LoadScene(const char* filename, void* stream, int progress);
-void __cdecl d3_UpdateSceneDetailLevel(char* a1, unsigned char a2);
-int __cdecl d3sm_GetSceneSuperMap(char* p);
-void __cdecl gv_Free3Fields(int);
-void __cdecl d3sm_Rebuild(int, int);
-char __cdecl d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (__cdecl* cb)(char*));
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl ch_SetPosition(int, void*, int);
-char* __cdecl ch_SelectRandomDummy(void);
-int __cdecl d3_FindFreeSceneContext(void);
-void __cdecl ReportClientMessage(const char* msg);
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
+int tb_IsCallbackPaused(void*);
+int tb_SetCallbackPaused(void*, int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+int init_GetGebaeudeSceneName(int idx, char* out);
+void d3_SelectSceneContext(int a, int b);
+char d3_LoadScene(const char* filename, void* stream, int progress);
+void d3_UpdateSceneDetailLevel(char* a1, unsigned char a2);
+int d3sm_GetSceneSuperMap(char* p);
+void gv_Free3Fields(int);
+void d3sm_Rebuild(int, int);
+char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (* cb)(char*));
+int CompareVector3WithinTolerance(float* a, float* b, float eps);
+void d3_TransformPoint(char* src, char* pos, float* out);
+void ch_SetPosition(int, void*, int);
+char* ch_SelectRandomDummy(void);
+int d3_FindFreeSceneContext(void);
+void ReportClientMessage(const char* msg);
+int main_RunFrameLoop(void*, int);
+char* d3_FindSceneObject(int, int, int, char*);
 
 /* lpGebaeudePROT row (0x24d bytes); only the leading type byte is read here. */
 typedef struct {
@@ -62,7 +62,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x005110d0 */
 /* ADDRESS: GOLDDE 0x004fbda0 */
-void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
+void init_LoadGebaeudeScene(int prototypeIndex)
 {
 	char name[260];
 	char scene[128];
@@ -113,8 +113,8 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 			d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
 		}
 		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) ADDR_5105A0);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) ADDR_510BD0);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (*)(char*)) ADDR_5105A0);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (*)(char*)) ADDR_510BD0);
 		*p = v;
 		d3_SelectSceneContext(saved, 0);
 		goto done;
@@ -148,8 +148,8 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
 	d3sm_Rebuild(*(int*) (d3_ActiveScene + 0xb0), (int) d3_CurrentFloor);
-	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) ADDR_5105A0);
-	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) ADDR_510BD0);
+	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (*)(char*)) ADDR_5105A0);
+	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (*)(char*)) ADDR_510BD0);
 	for (v = ADDR_14D0020; v < ADDR_14D0C20; v += 4) {
 		char* e = *(char**) v;
 

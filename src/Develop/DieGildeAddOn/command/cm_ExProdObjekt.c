@@ -5,20 +5,20 @@
 
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-short* __cdecl gm_ResolveParentEntity(short*);
-double __cdecl eval_ObjektPreis2Credits(uint, int);
-int __cdecl gm_EntityAccumulate(void*);
+short* gm_ResolveParentEntity(short*);
+double eval_ObjektPreis2Credits(uint, int);
+int gm_EntityAccumulate(void*);
 
-OBJECT_INSTANCE* __cdecl gm_ff_Objekt(int, int, int, ...);
-char* __cdecl gm_AllocObjekt(int, int, int);
-int __cdecl gm_RemoveObjectByType(void**, unsigned int);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
+OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, ...);
+char* gm_AllocObjekt(int, int, int);
+int gm_RemoveObjectByType(void**, unsigned int);
+int gm_eval_SlotVoll(char*, int, int);
 
 
 
 /* ADDRESS: GOLDTL 0x004c8460 */
 /* ADDRESS: GOLDDE 0x004b5c40 */
-int __cdecl cm_ExProdObjekt(int msg, char* result)
+int cm_ExProdObjekt(int msg, char* result)
 {
 	int quantity;
 	int loop_count;

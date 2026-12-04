@@ -33,17 +33,17 @@ extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern int d3_ActiveCamera;
 
-void __cdecl d2_ToggleMouseClipBounds(int flag);
-void __cdecl io_SetMouseCursorPos(int x, int y);
-char __cdecl d3_StepObjectBasisTransform(int obj, float* a1, float* a2, int g, char* a5,
+void d2_ToggleMouseClipBounds(int flag);
+void io_SetMouseCursorPos(int x, int y);
+char d3_StepObjectBasisTransform(int obj, float* a1, float* a2, int g, char* a5,
 	char* a6);
-void __cdecl d3_SetNodePosition(int h, char* p);
-void __cdecl d3_SetObjectRotation(int h, char* p);
-void __cdecl UpdateSceneLighting(int a);
-char __cdecl d3_HandleDebugCameraHotkeys(void);
+void d3_SetNodePosition(int h, char* p);
+void d3_SetObjectRotation(int h, char* p);
+void UpdateSceneLighting(int a);
+char d3_HandleDebugCameraHotkeys(void);
 
 /* ADDRESS: GOLDTL 0x00449130 */
-int __cdecl d3_UpdateFreeCameraInput(void)
+int d3_UpdateFreeCameraInput(void)
 {
 	char v14;
 	char v15;

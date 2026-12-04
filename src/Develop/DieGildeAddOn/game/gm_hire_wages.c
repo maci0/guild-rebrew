@@ -9,7 +9,7 @@
 /* ADDRESS: GOLD 0x005048e0 */
 /* ADDRESS: GOLDTL 0x00507910 */
 /* ADDRESS: GOLDDE 0x004f2ab0 */
-int __cdecl gm_MapBuildingCatToGuildSlot(int k)
+int gm_MapBuildingCatToGuildSlot(int k)
 {
 	switch (k) {
 	case 4:
@@ -54,7 +54,7 @@ typedef struct {
 
 extern unsigned char* lpGebaeudePROT;
 
-float __cdecl gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
+float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
 
 
 /* Lives in this file because it must see gm_MapBuildingCatToGuildSlot above it: msvc6 then
@@ -62,7 +62,7 @@ float __cdecl gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
 /* ADDRESS: GOLD 0x0050cd40 */
 /* ADDRESS: GOLDTL 0x005101e0 */
 /* ADDRESS: GOLDDE 0x004faeb0 */
-float __cdecl gm_GetHireWage(unsigned char* p, int k, int a, int b)
+float gm_GetHireWage(unsigned char* p, int k, int a, int b)
 {
 	int c;
 

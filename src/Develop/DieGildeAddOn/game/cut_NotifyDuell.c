@@ -28,16 +28,16 @@ extern char* g_14a9a58;
 extern char* g_14a9a5c;
 extern char str_empty[];
 
-Ent* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetEntityHealthRatio(char*);
-void __cdecl he_SendCmdMessage(Ent*, Cmd*, char*, char*);
-void __cdecl gm_TryRecordCrime(int, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
+Ent* gm_LookupEntityRecordById(int);
+float gm_GetEntityHealthRatio(char*);
+void he_SendCmdMessage(Ent*, Cmd*, char*, char*);
+void gm_TryRecordCrime(int, int, int, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004cdd50 */
 /* ADDRESS: GOLD 0x004dfa20 */
-int __cdecl cut_NotifyDuell(char* event)
+int cut_NotifyDuell(char* event)
 {
 	Cmd* cmd;
 	char buf[0x200];

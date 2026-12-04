@@ -5,7 +5,7 @@ extern char *g_6b7fd4;
 
 
 /* ADDRESS: GOLDTL 0x0042e120 */
-void __cdecl PushErrorContext(char *msg, char *module, int line)
+void PushErrorContext(char *msg, char *module, int line)
 {
     if (g_6b7fd0 >= g_6b7fd4) {
         __asm { int 3 }

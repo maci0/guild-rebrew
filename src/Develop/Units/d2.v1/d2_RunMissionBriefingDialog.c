@@ -5,22 +5,22 @@ extern char str_AUFTRAEGE_ERFOLG_HS_2d[26];
 extern char str_special_mission[16];
 extern volatile int gm_GameTicks;
 
-extern void __cdecl d3snd_StopTrackedVoices(void);
-extern void *__cdecl d2_LoadForm(int a, int b, const char *name);
-extern void __cdecl d2_CenterDialogWindows(void *obj);
-extern void __cdecl d2_SetForm(void *obj, int a);
-int __cdecl io_AppendText(char*, ...);
-extern int __cdecl d2_GetWindowListItem(void *obj, int a, int b);
-extern int __cdecl sbs_IsReady(void);
-extern void *__cdecl d3snd_PlaySoundEffect(int a, int b, const char *name, int c);
-extern int __cdecl sb_CheckVoicePlaying(void *node);
-extern void __cdecl sb_StopVoice(void *node, int a);
-extern void __cdecl main_RunFrameLoop(int a, int b);
-extern void __cdecl d2_DestroyForm(void *obj);
+extern void d3snd_StopTrackedVoices(void);
+extern void *d2_LoadForm(int a, int b, const char *name);
+extern void d2_CenterDialogWindows(void *obj);
+extern void d2_SetForm(void *obj, int a);
+int io_AppendText(char*, ...);
+extern int d2_GetWindowListItem(void *obj, int a, int b);
+extern int sbs_IsReady(void);
+extern void *d3snd_PlaySoundEffect(int a, int b, const char *name, int c);
+extern int sb_CheckVoicePlaying(void *node);
+extern void sb_StopVoice(void *node, int a);
+extern void main_RunFrameLoop(int a, int b);
+extern void d2_DestroyForm(void *obj);
 
 /* ADDRESS: GOLDTL 0x004b5630 */
 /* ADDRESS: GOLDDE 0x004a38c0 */
-void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
+void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 {
 	char buf[256];
 	void *obj;

@@ -11,10 +11,10 @@ extern double g_662cb8;
 extern double g_662cb0;
 extern double dbl_4_0;
 
-int __cdecl d3_FindTextureVariant(int, int);
+int d3_FindTextureVariant(int, int);
 
 #if defined(REBREW_GOLD)
-char* __cdecl d3_FindTextureFrame(int, char);
+char* d3_FindTextureFrame(int, char);
 #define g_662ea8 ((unsigned int*)0x5ebc60)
 #define g_662cd0 (*(double*)0x5ebb08)
 #define g_662cc0 (*(double*)0x5ebaf8)
@@ -32,7 +32,7 @@ char* __cdecl d3_FindTextureFrame(int, char);
 /* ADDRESS: GOLD 0x00442ed0 */
 /* ADDRESS: GOLDTL 0x00440670 */
 /* ADDRESS: GOLDDE 0x00439030 */
-void __cdecl d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char* matList)
+void d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char* matList)
 {
 	char* e;
 	float dt;

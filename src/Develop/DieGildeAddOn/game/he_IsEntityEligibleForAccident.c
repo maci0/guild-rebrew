@@ -1,10 +1,10 @@
 
 
 
-int __cdecl gm_IsEntityHomeInLocalShard(unsigned short*);
+int gm_IsEntityHomeInLocalShard(unsigned short*);
 
 /* ADDRESS: GOLDDE 0x0053ab70 */
-int __cdecl he_IsEntityEligibleForAccident(unsigned short* e)
+int he_IsEntityEligibleForAccident(unsigned short* e)
 {
 	int ok;
 	char* c;

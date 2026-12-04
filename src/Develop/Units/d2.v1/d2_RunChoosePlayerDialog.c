@@ -32,49 +32,49 @@ extern char s_6a3ffc[]; /* "Geschlecht" */
 extern char s_6a3ff4[]; /* "Glauben" */
 extern char s_6a3fe0[]; /* "Menu\\CHOOSEPLAYER" */
 
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_UpdateRadioGroup(int);
+int d2_CreateRadioGroup(int, ...);
+void d2_AddToRadioGroup(int, int);
+void d2_ClearRadioGroup(int);
+void d2_SelectRadioGroup(int, int);
+void d2_UpdateRadioGroup(int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_GetControlValue(int);
+int d2_GetControlValue(int);
 #else
-char* __cdecl d2_GetControlValue(int);
+char* d2_GetControlValue(int);
 #endif
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateGuiWindow(int, ...);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
-int __cdecl io_AppendText(char*, ...);
+void d2_SetSlotVisibility(int, int);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateGuiWindow(int, ...);
+void d2_SetForm(int, int);
+void d2_ResetSelectionAndInput(void);
+int io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
+void d2_CreateButtonRow(int, int, int*, int, ...);
 #else
-int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
+int d2_CreateButtonRow(int, int, int*, int, int, int);
 #endif
-int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
+int main_RunFrameLoop(int (*)(void), int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_ApplyElementEnabled(int, int);
-void __cdecl d2_SetBildArgument(int, int);
-void __cdecl d2_SelectControl(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
+void d2_ApplyElementEnabled(int, int);
+void d2_SetBildArgument(int, int);
+void d2_SelectControl(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #define d2_CreateGuiWindow d2_SetElementValue
-#define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
-#define itoa ((char* (__cdecl*)(int, char*, int))0x5e5814)
+#define d2_CreateRadioGroup ((int (*)(int, ...))0x46c480)
+#define itoa ((char* (*)(int, char*, int))0x5e5814)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
@@ -141,7 +141,7 @@ void __cdecl d2_SelectControl(int);
 #endif
 /* ADDRESS: GOLDTL 0x0053d490 */
 /* ADDRESS: GOLDDE 0x00524730 */
-int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
+int d2_RunChoosePlayerDialog(int a0, int a1)
 {
 	int list;
 	int glyphs;
@@ -327,7 +327,7 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int (__cdecl*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {
+		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {
 			continue;
 		}
 		d2_ClearRadioGroup(list1);

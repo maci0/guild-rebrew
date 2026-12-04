@@ -4,12 +4,12 @@ extern char tp_VideoListHead[];
 
 struct Node;
 __declspec(dllimport) void __stdcall CoUninitialize(void);
-void __cdecl ReleaseVideoInterfaces(char*);
-void __cdecl FreeVideoListNode(struct Node*);
+void ReleaseVideoInterfaces(char*);
+void FreeVideoListNode(struct Node*);
 
 /* ADDRESS: GOLDTL 0x0041e650 */
 /* ADDRESS: GOLDDE 0x0041c080 */
-void __cdecl ShutdownVideo(void)
+void ShutdownVideo(void)
 {
 	char* node;
 

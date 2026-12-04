@@ -26,11 +26,11 @@ extern char* d3_SceneLightListHead;
 extern int d3_LightSortCount;
 extern int d3_MaxLightListCount;
 
-void __cdecl d3_UpdateLightFlicker(char* p);
+void d3_UpdateLightFlicker(char* p);
 
 /* ADDRESS: GOLDTL 0x004508a0 */
 /* ADDRESS: GOLDDE 0x004464c0 */
-void __cdecl d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
+void d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 {
 	D3_FLICKER_ANIM* a;
 	float* p;
@@ -73,7 +73,7 @@ void __cdecl d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 
 /* ADDRESS: GOLDTL 0x004509c0 */
 /* ADDRESS: GOLDDE 0x004465e0 */
-void __cdecl d3_UpdateSceneLightFlickers(void)
+void d3_UpdateSceneLightFlickers(void)
 {
 	char* p;
 

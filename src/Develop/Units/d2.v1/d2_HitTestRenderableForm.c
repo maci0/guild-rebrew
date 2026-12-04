@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
-char* __cdecl d3_FindTextureByName(char*); 
+char* d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_Windows[96];
 #if defined(REBREW_GOLD)
@@ -52,7 +52,7 @@ extern int d2_Windows[96];
 
 /* ADDRESS: GOLDTL 0x0046acf0 */
 /* ADDRESS: GOLDDE 0x0045e4e0 */
-int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
+int d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
 {
 	char* q;
 	char* name;

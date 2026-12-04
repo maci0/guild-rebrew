@@ -4,7 +4,7 @@
 /* ADDRESS: GOLD 0x0045efb0 */
 /* ADDRESS: GOLDTL 0x0045b7e0 */
 /* ADDRESS: GOLDDE 0x004508a0 */
-char __cdecl d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int* outCol, int* outRow)
+char d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int* outCol, int* outRow)
 {
 	int* base;
 	int n;

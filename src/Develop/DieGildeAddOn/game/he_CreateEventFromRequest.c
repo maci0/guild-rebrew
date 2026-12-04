@@ -56,7 +56,7 @@ struct spawn {
 	struct blob160 blob;
 };
 
-extern void (__cdecl* he_EventCreateHandlers[])(HE_ACTION*);
+extern void (* he_EventCreateHandlers[])(HE_ACTION*);
 extern char he_EventDispatchHandlers[];
 #include "Develop/client_types.h"
 
@@ -66,10 +66,10 @@ extern int he_LastEventSlot;
 extern int g_7749d8;
 extern int g_7dc424;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x0052c660 */
-HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
+HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 {
 	ENTITY_SLOT* e;
 	int i;

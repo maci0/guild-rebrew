@@ -18,12 +18,12 @@ typedef struct {
 	float w;
 } GOLD_SPHERE_RESULT;
 
-typedef GOLD_BBOX_CORNER* (__cdecl* GOLD_GET_CORNERS_FN)(char* obj, char* m, char* p);
+typedef GOLD_BBOX_CORNER* (* GOLD_GET_CORNERS_FN)(char* obj, char* m, char* p);
 
 extern float flt_0_0;
-void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
+void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
 
-char __cdecl d3_CalcObjectBoundingSphere(char* obj, char* cam, float* center, float* radius)
+char d3_CalcObjectBoundingSphere(char* obj, char* cam, float* center, float* radius)
 {
 	char r;
 	char* m;

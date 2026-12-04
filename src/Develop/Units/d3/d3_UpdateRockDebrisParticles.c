@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x00418210 */
 /* ADDRESS: GOLDDE 0x00416010 */
-int __cdecl d3_UpdateRockDebrisParticles(char* obj, int now)
+int d3_UpdateRockDebrisParticles(char* obj, int now)
 {
 	int flags;
 	unsigned int n;

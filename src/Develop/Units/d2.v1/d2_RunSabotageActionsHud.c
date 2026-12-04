@@ -1,7 +1,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -28,23 +28,23 @@ extern char s_6aa700[];
 extern char s_6aa6e4[];
 extern char s_6aa6d0[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
-int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_RunTalenteDialog(int, int, int);
-void __cdecl d2_OpenPaymentTargetPicker(int);
-void __cdecl d2_RunSabotageDialog(void);
-int __cdecl d2_RunBeatupDialog(unsigned short*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
+int d2_OpenTargetPicker(Req*, char*, int, void*);
+void d3_EndCameraAndUiMode(void);
+void d2_RunTalenteDialog(int, int, int);
+void d2_OpenPaymentTargetPicker(int);
+void d2_RunSabotageDialog(void);
+int d2_RunBeatupDialog(unsigned short*);
 
 /* The first request's zero-fill is the original's hand-written block-fill
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md
  * section 6b). */
 /* ADDRESS: GOLDDE 0x00584540 */
-void __cdecl d2_RunSabotageActionsHud(int entity, int mode)
+void d2_RunSabotageActionsHud(int entity, int mode)
 {
 	int a;
 	int b;

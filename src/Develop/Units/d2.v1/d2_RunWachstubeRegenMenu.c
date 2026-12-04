@@ -7,13 +7,13 @@ extern int sv_ClickedObjekt;
 extern char s_6aa3b0[];
 extern char s_6ab2a0[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunWorkerTrainingDialog(int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_RunWorkerTrainingDialog(int);
 
 /* ADDRESS: GOLDDE 0x00593000 */
-void __cdecl d2_RunWachstubeRegenMenu(int building)
+void d2_RunWachstubeRegenMenu(int building)
 {
 	int a;
 	int b;

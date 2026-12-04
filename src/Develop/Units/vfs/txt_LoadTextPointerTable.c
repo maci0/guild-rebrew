@@ -1,20 +1,20 @@
 #include <stdio.h>
 extern char txt_TextBanks[][0x74];
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
-extern int __cdecl ReportClientMessage(char* text);
-unsigned int __cdecl vfs_ReadData(void* buffer, unsigned int size,
+extern void* m_alloc(unsigned int size, const char* tag);
+extern void m_FreeTracked(void* ptr);
+extern int ReportClientMessage(char* text);
+unsigned int vfs_ReadData(void* buffer, unsigned int size,
     unsigned int count, char* file);
-char* __cdecl vfs_Tfopen(char* path, char* mode, void* root);
-int __cdecl vfs_fseek(char* stream, int offset, int origin);
-int __cdecl CloseVfsStream(char* stream);
+char* vfs_Tfopen(char* path, char* mode, void* root);
+int vfs_fseek(char* stream, int offset, int origin);
+int CloseVfsStream(char* stream);
 
 /* Gold txt_loadTextFile (GOLDTL 0x42d880): loads one text table set into the
  * next free 0x74-byte name slot at 0x1431fc0. The VFS root 0x6333fc and the
  * highest id 0x6333b8 have no Gold data rows yet (DATA TODO). */
 /* ADDRESS: GOLD 0x0042e530 */
-unsigned int __cdecl txt_LoadTextPointerTable(char* name)
+unsigned int txt_LoadTextPointerTable(char* name)
 {
 	int a;
 	int b;

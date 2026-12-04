@@ -18,10 +18,10 @@ typedef struct
 #pragma pack(pop)
 // SIZE 0x20
 
-int __cdecl gv_EnqueueSlotCommand(void*);
+int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004def40 */
-int __cdecl gv_SendSpawnEntities(int building, int count)
+int gv_SendSpawnEntities(int building, int count)
 {
 	GV_SPAWN_ENTITIES_MSG msg;
 

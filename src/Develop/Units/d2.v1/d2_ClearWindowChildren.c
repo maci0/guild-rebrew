@@ -12,7 +12,7 @@ typedef struct Slot {
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 
-void __cdecl d2_DestroyElement(int slot);
+void d2_DestroyElement(int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -20,7 +20,7 @@ void __cdecl d2_DestroyElement(int slot);
 
 /* ADDRESS: GOLDTL 0x0046f2c0 */
 /* ADDRESS: GOLDDE 0x00462850 */
-int __cdecl d2_ClearWindowChildren(int win, int keep)
+int d2_ClearWindowChildren(int win, int keep)
 {
 	int i;
 

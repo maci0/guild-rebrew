@@ -20,20 +20,20 @@ extern Pair g_779128[2];
 extern Slot_778da0 g_778da0[16];
 extern Slot_778da0 g_7796e0[16];
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_GetStorageSlotCapacity(char*, int);
-int __cdecl gm_GetMsgField(char*, void*);
-int __cdecl cm_BeginPacketFieldDelta(int, int);
-int __cdecl cm_AppendCommandSyncField(int, int, int, int*);
-void __cdecl cm_SendSetAttribute(void);
-int __cdecl d2_GetControlValue(int);
-int __cdecl CountDisplayCounters(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_GetBuildingTypeCategory(int);
+int gm_GetStorageSlotCapacity(char*, int);
+int gm_GetMsgField(char*, void*);
+int cm_BeginPacketFieldDelta(int, int);
+int cm_AppendCommandSyncField(int, int, int, int*);
+void cm_SendSetAttribute(void);
+int d2_GetControlValue(int);
+int CountDisplayCounters(void);
 
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDE 0x0057b8e0 */
-int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
+int d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 {
 	unsigned int tbl1[9][4] = {
 		{ 2, 0 },

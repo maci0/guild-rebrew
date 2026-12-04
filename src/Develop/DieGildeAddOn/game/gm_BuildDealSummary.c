@@ -34,13 +34,13 @@ typedef struct {
 } Sorted;
 
 
-char* __cdecl gm_StartFilteredEntitySearch(int mode, int kind, int owner);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl gm_CollectBuildingObjectSlots(char* obj, Sorted* out);
+char* gm_StartFilteredEntitySearch(int mode, int kind, int owner);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+void gm_CollectBuildingObjectSlots(char* obj, Sorted* out);
 
 /* ADDRESS: GOLDDE 0x004f90d0 */
-int __cdecl gm_BuildDealSummary(int owner, Summary* out)
+int gm_BuildDealSummary(int owner, Summary* out)
 {
 	Sorted sorted;
 	int k;

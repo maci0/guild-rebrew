@@ -1,7 +1,7 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -10,7 +10,7 @@ typedef struct
 // SIZE 0x80
 
 /* ADDRESS: GOLDDE 0x004b45e0 */
-void __cdecl cm_SendAdjustResourceSlots(Body20* source)
+void cm_SendAdjustResourceSlots(Body20* source)
 {
 	char buf[0x9c];
 

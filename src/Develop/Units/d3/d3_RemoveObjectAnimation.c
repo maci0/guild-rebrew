@@ -14,11 +14,11 @@ typedef struct Slot {
 
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_UpdateObjectAnimPose(int);
+void d3_UpdateObjectAnimPose(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435740 */
-void __cdecl d3_RemoveObjectAnimation(char* o, char* name)
+void d3_RemoveObjectAnimation(char* o, char* name)
 {
 	int h;
 	Slot* slots;
@@ -50,7 +50,7 @@ void __cdecl d3_RemoveObjectAnimation(char* o, char* name)
 
 #else
 /* ADDRESS: GOLDDE 0x0042eac0 */
-void __cdecl d3_RemoveObjectAnimation(char* o, char* name)
+void d3_RemoveObjectAnimation(char* o, char* name)
 {
 	int h;
 	Slot* slots;

@@ -19,7 +19,7 @@ extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 /* ADDRESS: GOLD 0x0051f750 */
 /* ADDRESS: GOLDTL 0x005246e0 */
 /* ADDRESS: GOLDDE 0x0050d9b0 */
-unsigned int __cdecl ls_LoadStatsAndCrimeGrid(unsigned int stream)
+unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 {
 	int i;
 	int j;

@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 
-char* __cdecl rd_GetBKSize(char* name);
-int __cdecl sprintf(char* buf, char* fmt, ...);
-void __cdecl rd_FillSupermapQuad(char** context, float* points, unsigned char byte_value, int record_value);
+char* rd_GetBKSize(char* name);
+int sprintf(char* buf, char* fmt, ...);
+void rd_FillSupermapQuad(char** context, float* points, unsigned char byte_value, int record_value);
 
 /* ADDRESS: GOLDTL 0x004bdda0 */
 /* ADDRESS: GOLDDE 0x004ab920 */
-void __cdecl rd_AllBauplatzToSupermap(char** context, char* object)
+void rd_AllBauplatzToSupermap(char** context, char* object)
 {
 	char msg[0x40];
 	float corner[4];

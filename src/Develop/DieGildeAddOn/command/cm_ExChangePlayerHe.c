@@ -4,12 +4,12 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_68b2d8[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/Units/Error/error_message.h"
-void __cdecl he_AssignActionSlot(int, int, int, int);
+void he_AssignActionSlot(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004b9ca0 */
-int __cdecl cm_ExChangePlayerHe(char* x, char* out)
+int cm_ExChangePlayerHe(char* x, char* out)
 {
 	ENTITY_SLOT* e;
 

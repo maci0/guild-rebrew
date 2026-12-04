@@ -16,18 +16,18 @@ typedef struct MapPos {
 	float y;
 } MapPos;
 
-char* __cdecl gm_SearchTable67(unsigned int);
-int __cdecl d2_FindLinkedRecordIndex(char*, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-void __cdecl d2_ProjectMapCoordToScreen(char*, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
+char* gm_SearchTable67(unsigned int);
+int d2_FindLinkedRecordIndex(char*, char*);
+void d3_TransformPoint(char*, float*, float*);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+void d2_ProjectMapCoordToScreen(char*, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_CreateRadioGroup(int, ...);
+void d2_AddToRadioGroup(int, int);
 
 /* ADDRESS: GOLDTL 0x004be3d0 */
 /* ADDRESS: GOLDDE 0x004abf50 */
-int __cdecl d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* point)
+int d2_AddRoutePointMarker(int* town, char* building, char* routeHead, char* point)
 {
 	float out[4];
 	MapPos p;

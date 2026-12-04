@@ -38,11 +38,11 @@ typedef struct Node {
 } Node;
 // SIZE 0xb4
 
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d2_BuildPersonStatusDesc(Row*);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
-Node* __cdecl he_fn_Handlung(void);
-Node* __cdecl he_StartHandlungSearch(int, int, int);
+int gm_LookupEntityRecordById(int);
+void d2_BuildPersonStatusDesc(Row*);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+Node* he_fn_Handlung(void);
+Node* he_StartHandlungSearch(int, int, int);
 
 extern unsigned char g_slot_table[2];
 
@@ -57,7 +57,7 @@ extern unsigned char g_slot_table[2];
 
 /* ADDRESS: GOLDTL 0x005cb440 */
 /* ADDRESS: GOLDDE 0x005aced0 */
-int __cdecl d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filterKind)
+int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filterKind)
 {
 	Ent* e;
 	Node* p;

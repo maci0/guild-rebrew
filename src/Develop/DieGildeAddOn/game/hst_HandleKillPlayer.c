@@ -1,12 +1,12 @@
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetEntityHealth(char*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
+char* gm_LookupEntityRecordById(int);
+float gm_GetEntityHealth(char*);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
 
 
 /* ADDRESS: GOLD 0x004b05e0 */
 /* ADDRESS: GOLDTL 0x004b0720 */
 /* ADDRESS: GOLDDE 0x0049ea40 */
-int __cdecl hst_HandleKillPlayer(char* record, int index)
+int hst_HandleKillPlayer(char* record, int index)
 {
 	char* p;
 

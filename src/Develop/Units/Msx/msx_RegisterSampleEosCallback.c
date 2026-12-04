@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef int (__stdcall* f)(int, int);
 
 extern int msx_Initialized;
-int __cdecl msx_RegisterSampleEosCallback(int sampleHandle, int callback)
+int msx_RegisterSampleEosCallback(int sampleHandle, int callback)
 {
 	int result = 0;
 

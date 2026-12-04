@@ -12,9 +12,9 @@ struct D3_WIMPEL_NODE_LIST {
 
 #include <string.h>
 
-void __cdecl d3_VisitSceneObjects(int, char*, int, void*, struct D3_WIMPEL_NODE_LIST*);
-char __cdecl d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*);
-void __cdecl d3_RemoveSubTreeFromCellTree(char*, int);
+void d3_VisitSceneObjects(int, char*, int, void*, struct D3_WIMPEL_NODE_LIST*);
+char d3_CollectWimpelNodes(char*, struct D3_WIMPEL_NODE_LIST*);
+void d3_RemoveSubTreeFromCellTree(char*, int);
 
 
 #ifdef REBREW_GOLD
@@ -27,7 +27,7 @@ void __cdecl d3_RemoveSubTreeFromCellTree(char*, int);
 
 /* ADDRESS: GOLD 0x005286e0 */
 /* ADDRESS: GOLDDE 0x00516710 */
-void __cdecl d3_DestroyEntityWimpelNodes(char* e)
+void d3_DestroyEntityWimpelNodes(char* e)
 {
 	struct D3_WIMPEL_NODE_LIST l;
 	char* o;

@@ -4,17 +4,17 @@
 #include "Develop/DieGildeAddOn/game/plant_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(char* dst, int a, int b, int c);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-PLANT_RECORD* __cdecl plt_FindRecordById(int a, int b);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_QueryEntities(int a, int b, int c, int d);
-void __cdecl he_AssignActionSlot(char* obj, int a, int id, int b);
-int __cdecl cm_SendChainRecordLookup(int a, char b, char c, int d, char e, int f);
-void __cdecl he_FreeAction(char* obj);
+void gm_AddTime(char* dst, int a, int b, int c);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
+PLANT_RECORD* plt_FindRecordById(int a, int b);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_QueryEntities(int a, int b, int c, int d);
+void he_AssignActionSlot(char* obj, int a, int id, int b);
+int cm_SendChainRecordLookup(int a, char b, char c, int d, char e, int f);
+void he_FreeAction(char* obj);
 
 /* ADDRESS: GOLDTL 0x00565980 */
-void __cdecl he_StartErnten(char* obj)
+void he_StartErnten(char* obj)
 {
 	BUILDING_RECORD* e;
 	PLANT_RECORD* t;

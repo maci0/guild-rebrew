@@ -2,12 +2,12 @@
 #include "Develop/Units/d3/d3_d3d.h"
 
 extern int dd_ComResult;
-char __cdecl dd_SelectDirectDrawDriver(int, int, HWND, int);
+char dd_SelectDirectDrawDriver(int, int, HWND, int);
 int __stdcall dd_CollectSupportedDisplayModes(int, int);
 
 /* Inferred from the DirectDraw4 enumeration and resolution-flag callback. */
 /* ADDRESS: GOLD 0x0041d230 */
-char __cdecl dd_EnumerateDisplayModes(int mode, int depth, HWND owner, int dialogOption)
+char dd_EnumerateDisplayModes(int mode, int depth, HWND owner, int dialogOption)
 {
     char temporary;
     void* object;

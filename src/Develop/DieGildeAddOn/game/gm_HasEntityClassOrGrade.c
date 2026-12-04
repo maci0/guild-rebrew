@@ -2,7 +2,7 @@
 extern unsigned char g_slot_table[2];
 
 /* ADDRESS: GOLDTL 0x00506e70 */
-int __cdecl gm_HasEntityClassOrGrade(unsigned int idx, int count, ...)
+int gm_HasEntityClassOrGrade(unsigned int idx, int count, ...)
 {
     unsigned char *t;
     va_list p;

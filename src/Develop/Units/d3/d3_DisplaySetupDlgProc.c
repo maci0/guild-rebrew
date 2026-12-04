@@ -17,14 +17,14 @@ typedef struct {
 	unsigned char d4[8];
 } Guid;
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
-T41b1c0* __cdecl d3_GetFormatName(int a1);
-int __cdecl d3_GetFormatBpp(int a1, int a2);
-char* __cdecl d3_FormatGuid(Guid* g, char* out);
-char* __cdecl d3_FormatDisplayMode(int* v, char* buf);
-void __cdecl io_WriteRegistryString(int a1, int a2, char* a3);
-void __cdecl io_CloseRegistryKey(int a);
-int __cdecl sprintf(char* buf, char* fmt, ...);
+int io_OpenRegistryKey(const char* sub, int mode);
+T41b1c0* d3_GetFormatName(int a1);
+int d3_GetFormatBpp(int a1, int a2);
+char* d3_FormatGuid(Guid* g, char* out);
+char* d3_FormatDisplayMode(int* v, char* buf);
+void io_WriteRegistryString(int a1, int a2, char* a3);
+void io_CloseRegistryKey(int a);
+int sprintf(char* buf, char* fmt, ...);
 
 /* Dialog procedure for the spionage message box: WM_INITDIALOG fills the
  * entries of the 0x508-stride table, WM_COMMAND rebuilds the selected row,
@@ -40,7 +40,7 @@ int __cdecl sprintf(char* buf, char* fmt, ...);
 #endif
 /* ADDRESS: GOLDTL 0x0041adc0 */
 /* ADDRESS: GOLDDE 0x00418b00 */
-int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
+int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
 	unsigned int i;
 	char buf[0x100];

@@ -1,14 +1,14 @@
 extern int d3_ActiveScene;
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
-char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
+unsigned short gm_RandomMod(unsigned short);
+char d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-void __cdecl d3_GridPointToWorld(char*, int, int, float*);
+void d3_GridPointToWorld(char*, int, int, float*);
 
 
 /* ADDRESS: GOLDTL 0x004bc8a0 */
 /* ADDRESS: GOLDDE 0x004aa7f0 */
-int __cdecl ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
+int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 {
 	int ny;
 	int y;

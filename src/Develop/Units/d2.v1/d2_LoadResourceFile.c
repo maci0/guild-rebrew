@@ -24,14 +24,14 @@ extern char* d2_FileObjTable;
 extern int g_772504;
 extern int g_67d8c8;
 
-int __cdecl d2_GetResourceKind(char* p);
-D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
-int __cdecl d2_Show(int idx, char* path);
+int d2_GetResourceKind(char* p);
+D2_SHAPE_ENTRY* d2_GetBankEntry(char* p, int i);
+int d2_Show(int idx, char* path);
 
 /* Loads one entry from the named resource file into the shared entry table,
  * appending one sub-entry per sub-resource for the multi-part kinds. */
 /* ADDRESS: GOLDTL 0x00473400 */
-int __cdecl d2_LoadResourceFile(char* path, char* name)
+int d2_LoadResourceFile(char* path, char* name)
 {
 	int size;
 	FILE* f;

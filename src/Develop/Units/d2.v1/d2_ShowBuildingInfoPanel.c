@@ -60,17 +60,17 @@ extern unsigned char* d2_InteriorBuilding;
 extern int g_14ad0cc;
 extern int g_14ad0d4;
 
-int __cdecl gm_GetEntityMood(unsigned char* s);
+int gm_GetEntityMood(unsigned char* s);
 #ifdef REBREW_GOLD
-int __cdecl d2_LoadForm(short a, int b, char* s);
+int d2_LoadForm(short a, int b, char* s);
 #else
-int __cdecl d2_LoadForm(int a, int b, char* s);
+int d2_LoadForm(int a, int b, char* s);
 #endif
-void __cdecl d2_SetForm(int h, int mode);
-void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetForm(int h, int mode);
+void io_FormatEntityNameMarkup(int id, int a, int b, char* out);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int x, int y, int kind, int owner);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
@@ -88,12 +88,12 @@ extern Win_1015f40 g_1015f40[];
 #define INFOPANEL_CONTROLS d2_Controls
 #endif
 
-unsigned char __cdecl gm_GetEntityUiFlags(int, unsigned char*, int, int);
-int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
+unsigned char gm_GetEntityUiFlags(int, unsigned char*, int, int);
+int d2_CreateWindowTextButton(int x, int y, int z);
 
 /* ADDRESS: GOLDTL 0x0052df40 */
 /* ADDRESS: GOLDDE 0x005168d0 */
-void __cdecl d2_ShowBuildingInfoPanel(unsigned char* building)
+void d2_ShowBuildingInfoPanel(unsigned char* building)
 {
 	char name[128];
 	int pct;

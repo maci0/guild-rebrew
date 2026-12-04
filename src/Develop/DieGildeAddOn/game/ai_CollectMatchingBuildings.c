@@ -2,14 +2,14 @@
 extern int g_6643d8[];
 extern unsigned char* g_entity_ptr;
 
-unsigned short __cdecl gm_RandomMod(int a0);
+unsigned short gm_RandomMod(int a0);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, int a2);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, int a2);
 
 /* ADDRESS: GOLD 0x004a6570 */
 /* ADDRESS: GOLDTL 0x004a5fe0 */
 /* ADDRESS: GOLDDE 0x004949e0 */
-int __cdecl ai_CollectMatchingBuildings(unsigned short* actor, int arg1, int arg2, int mask, float minFavor, float maxFavor, int maxCount, int* entityIds)
+int ai_CollectMatchingBuildings(unsigned short* actor, int arg1, int arg2, int mask, float minFavor, float maxFavor, int maxCount, int* entityIds)
 {
 	int flag;
 	int step;

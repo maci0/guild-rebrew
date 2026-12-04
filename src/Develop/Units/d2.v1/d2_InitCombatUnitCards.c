@@ -66,12 +66,12 @@ extern Win_1015f40 g_1015f40[0x60];
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 
-int __cdecl gm_GetEntityControlMask(int a1, char* a2);
-int __cdecl d2_CreateElement(int x, int y, int a3);
-int __cdecl d2_CreateWindow(int x, int y, int w, int h, int a5);
-char** __cdecl gm_GetEquippedCombatGear(char* x);
-int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
-void __cdecl d2_SetElementScale(int id, int a2);
+int gm_GetEntityControlMask(int a1, char* a2);
+int d2_CreateElement(int x, int y, int a3);
+int d2_CreateWindow(int x, int y, int w, int h, int a5);
+char** gm_GetEquippedCombatGear(char* x);
+int d2_AddElementToWindow(int x, int y, int a3, int win);
+void d2_SetElementScale(int id, int a2);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -87,11 +87,11 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
-void __cdecl d2_UpdateCombatUnitHud(void);
+void d2_DrawSegmentedBar(int x0, int y, int len, int t);
+void d2_UpdateCombatUnitHud(void);
 
 /* ADDRESS: GOLDDE 0x004bdf60 */
-void __cdecl d2_InitCombatUnitCards(void)
+void d2_InitCombatUnitCards(void)
 {
 	char* unit;
 	char** name;

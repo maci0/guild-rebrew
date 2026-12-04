@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 
 extern GuiObj g_00fb1020[];
-void __cdecl d2_RestoreFormPageTextures(int index);
-void __cdecl d2_CaptureFormPageTextures(int index, void* a, void* b);
-void __cdecl d2_RenderFormToTextures(int index);
+void d2_RestoreFormPageTextures(int index);
+void d2_CaptureFormPageTextures(int index, void* a, void* b);
+void d2_RenderFormToTextures(int index);
 
 /* ADDRESS: GOLD 0x00474c90 */
-int __cdecl d2_UpdateFormPageTextures(int index, void* a, void* b)
+int d2_UpdateFormPageTextures(int index, void* a, void* b)
 {
 	char* record;
 	record = (char*) &g_00fb1020[index];

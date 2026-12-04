@@ -4,9 +4,9 @@
 
 extern int d3_ActiveScene;
 
-void __cdecl d3_GridPointToWorld(int, int, int, float*);
+void d3_GridPointToWorld(int, int, int, float*);
 
-float __cdecl d3_CalcGridPointDistance(int a, int b, int c, int d)
+float d3_CalcGridPointDistance(int a, int b, int c, int d)
 {
 	float pointA[4];
 	float pointB[4];

@@ -19,27 +19,27 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ab060[];
 
-int __cdecl gm_CountStraftatenForEntity(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int gm_CountStraftatenForEntity(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-int __cdecl d2_GetControlValue(int);
-int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl gs_ClearTargetStraftaten(int, int);
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_DestroyForm(int);
+int d2_GetControlValue(int);
+int d2_CheckActionBlocker(ENTITY_RECORD*, int);
+void gm_ModifyHealth(int, int);
+void gs_ClearTargetStraftaten(int, int);
+int d2_ShowModalMessageBox(int, int);
+int main_RunFrameLoop(void*, int);
+void d3_EndCameraAndUiMode(void);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00590ae0 */
-void __cdecl d2_OpenBeichteDialog(unsigned char* e)
+void d2_OpenBeichteDialog(unsigned char* e)
 {
 	int flag;
 	int btnA;

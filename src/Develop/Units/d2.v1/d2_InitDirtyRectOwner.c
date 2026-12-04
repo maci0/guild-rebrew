@@ -1,8 +1,8 @@
-void __cdecl gm_EntityMessageNoop(void);
-void __cdecl d2_ResetDirtyRectOwner(char* p);
+void gm_EntityMessageNoop(void);
+void d2_ResetDirtyRectOwner(char* p);
 
 /* ADDRESS: GOLDDE 0x00456ae0 */
-void __cdecl d2_InitDirtyRectOwner(char* p)
+void d2_InitDirtyRectOwner(char* p)
 {
 	gm_EntityMessageNoop();
 	*(char**) (p + 0xb10) = p + 0x8c;

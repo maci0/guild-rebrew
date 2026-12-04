@@ -8,12 +8,12 @@ typedef SOUND_VOICE Voice;
 
 extern int sb_WaveDriver;
 extern SOUND_VOICE sb_DummyVoice;
-Voice* __cdecl sb_AllocVoice(void);
-char* __cdecl sb_FindSampleByName(char* bank, const char* name);
-void __cdecl sb_LoadEntry(char* bank, char* sample);
+Voice* sb_AllocVoice(void);
+char* sb_FindSampleByName(char* bank, const char* name);
+void sb_LoadEntry(char* bank, char* sample);
 
 /* ADDRESS: GOLDDE 0x0041f480 */
-Voice* __cdecl sb_PreparePrioritizedVoice(char* bank, const char* name, int prio)
+Voice* sb_PreparePrioritizedVoice(char* bank, const char* name, int prio)
 {
 	Voice* v;
 

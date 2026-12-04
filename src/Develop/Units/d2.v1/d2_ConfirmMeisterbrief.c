@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 
@@ -56,25 +56,25 @@ extern unsigned char* lpGebaeudePROT;
 extern char* sv_SelectedBuilding;
 extern char s_6aca6c[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl gm_CheckEntityType(unsigned char*);
-int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ResetSelectionAndInput(void);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+int gm_CheckEntityType(unsigned char*);
+int cm_SendCopyEntityData(Packet*);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ResetSelectionAndInput(void);
+int d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005b0540 */
-void __cdecl d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
+void d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 {
 	int btn2;
 	int btn1;

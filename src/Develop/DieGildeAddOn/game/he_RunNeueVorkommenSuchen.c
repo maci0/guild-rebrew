@@ -3,11 +3,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DialogButtonAction;
 
-void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CloseActionPopup(char*);
-void __cdecl he_FreeAction(char*);
+void d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CloseActionPopup(char*);
+void he_FreeAction(char*);
 
 #if defined(REBREW_GOLD)
 #define NEW_RESOURCE_DISMISS 0
@@ -16,7 +16,7 @@ void __cdecl he_FreeAction(char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x00558d20 */
-void __cdecl he_RunNeueVorkommenSuchen(char* e)
+void he_RunNeueVorkommenSuchen(char* e)
 {
 	int id;
 

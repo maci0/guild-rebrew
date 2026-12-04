@@ -30,26 +30,26 @@ struct stack_4291c0 {
 extern int g_6b7ec4;
 extern char* evt_MemberScopeScript;
 
-void __cdecl evt_ReadToken(char* pos, void* t);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
-void __cdecl evt_RequestScriptExit(char* g);
-int __cdecl evt_ParseWhile(void);
-void __cdecl evt_IncludeScript(void);
-void __cdecl evt_ReturnFromFunction(void);
-void __cdecl evt_SetScriptFlowState1(void);
-void __cdecl evt_SetScriptFlowState2(void);
-void __cdecl evt_ClearScriptFlowState(void);
-void __cdecl evt_ExecuteCommand(int);
-int __cdecl evt_ParseVariableAssignment(struct var_428d50* v);
-void __cdecl evt_EnterFunction(char*, int);
-int __cdecl evt_ParseSymbolDeclaration(char*, int);
+void evt_ReadToken(char* pos, void* t);
+void evt_LogScriptError(char* g, int h, const char* msg);
+void evt_RequestScriptExit(char* g);
+int evt_ParseWhile(void);
+void evt_IncludeScript(void);
+void evt_ReturnFromFunction(void);
+void evt_SetScriptFlowState1(void);
+void evt_SetScriptFlowState2(void);
+void evt_ClearScriptFlowState(void);
+void evt_ExecuteCommand(int);
+int evt_ParseVariableAssignment(struct var_428d50* v);
+void evt_EnterFunction(char*, int);
+int evt_ParseSymbolDeclaration(char*, int);
 
 
 /* Runs script statements until a block end (keyword 10), token type 12, or
  * the running flag at g+0x124 clears. */
 /* ADDRESS: GOLDTL 0x004291c0 */
 /* ADDRESS: GOLDDE 0x00423be0 */
-int __cdecl evt_ExecuteStatements(char* g)
+int evt_ExecuteStatements(char* g)
 {
 	struct tok_4291c0 t;
 	char msg[0x100];

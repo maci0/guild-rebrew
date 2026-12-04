@@ -4,11 +4,11 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl ahm_CheckFlag(void*);
-int __cdecl cm_RequestAhmCommand(int*);
+int ahm_CheckFlag(void*);
+int cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004daf20 */
-int __cdecl ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
+int ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
 {
 	int buf[6];
 

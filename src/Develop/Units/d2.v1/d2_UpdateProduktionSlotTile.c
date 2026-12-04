@@ -41,31 +41,31 @@ extern char d2_Windows[];
 extern int d2_ObjektNameTable[];
 extern char* g_14b52c0;
 
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_AddWindowField(int, int, int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DestroyElement(int);
-void __cdecl d2_CloseWindow(int);
-void __cdecl d2_SetLabelText(int, char*);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_AddWindowField(int, int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetForm(int, int);
+void d2_SetElementFont(int, int);
+void d2_DestroyElement(int);
+void d2_CloseWindow(int);
+void d2_SetLabelText(int, char*);
 #ifndef REBREW_GOLD
-int __cdecl d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 #endif
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-void __cdecl d2_FormatCurrencyString(int, unsigned char, char*);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_PositionControl(int, int, int);
-int __cdecl sprintf(char*, const char*, ...);
+float gm_GetSeasonPrice(int, unsigned char);
+void d2_FormatCurrencyString(int, unsigned char, char*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int d2_GetControlValue(int);
+void d2_SetElementValue(int, ...);
+void d2_PositionControl(int, int, int);
+int sprintf(char*, const char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddWindowSlider(int, int, int, int, int, int, int, int);
-void __cdecl d2_AssignElementFont(int, int);
-void __cdecl d2_MoveElement(int, int, int);
-void __cdecl d2_DestroyGuiElement(int);
+int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+void d2_AssignElementFont(int, int);
+void d2_MoveElement(int, int, int);
+void d2_DestroyGuiElement(int);
 #define D2_WIN_TYPE GuiWin
 #define D2_WIN_LEFT(w) ((w)->x)
 #define D2_WIN_TOP(w) ((w)->y)
@@ -110,7 +110,7 @@ void __cdecl d2_DestroyGuiElement(int);
 #endif
 /* ADDRESS: GOLDTL 0x00596d70 */
 /* ADDRESS: GOLDDE 0x0057c830 */
-void __cdecl d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, int makeIcon,
+void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, int makeIcon,
                           unsigned int flags, unsigned char* p)
 {
 	D2_WIN_TYPE* w;

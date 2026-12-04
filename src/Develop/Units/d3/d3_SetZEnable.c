@@ -3,7 +3,7 @@ extern char str_D_develop_Units_d3_d3_d3d_c[];
 extern void * d3d_VertexBuffer;
 
 /* ADDRESS: GOLD 0x00437060 */
-void __cdecl d3_SetZEnable(unsigned char mode)
+void d3_SetZEnable(unsigned char mode)
 {
 	if (d3d_Device != 0 && *(int*) 0x633420 != 0 && (*(unsigned char*) 0xfe798d & 0x10) != 0 && mode != *(unsigned char*) 0x63342d) {
 		void* obj = d3d_Device;
@@ -22,7 +22,7 @@ extern int dd_ComResult;
 
 /* Inferred name: releases Gold's depth surface, viewport and rendering device. */
 /* ADDRESS: GOLD 0x004370e0 */
-void __cdecl d3d_ReleaseRenderDevice(void)
+void d3d_ReleaseRenderDevice(void)
 {
     void* object;
 

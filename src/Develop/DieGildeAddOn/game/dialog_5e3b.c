@@ -3,13 +3,13 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_MarkDialogFormControls(int);
-void __cdecl d2_ClearScreen(void);
-void __cdecl d2_SetBackdropResource(int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl d2_UpdateHudVisibility(int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_MarkDialogFormControls(int);
+void d2_ClearScreen(void);
+void d2_SetBackdropResource(int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_UpdateHudVisibility(int);
 #include <string.h>
 
 typedef struct {
@@ -23,18 +23,18 @@ extern int g_14ac608;
 extern char ls_SaveSlotIndex;
 extern char str_empty[];
 
-void __cdecl d2_ShowStatusBanner(char*);
-int __cdecl ls_CanSaveGame(void);
-int __cdecl cm_RequestSysMessage(int, void*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl ls_CaptureSavePreview(void);
-int __cdecl ls_SaveGame(char* name, char* slot, int flags);
+void d2_ShowStatusBanner(char*);
+int ls_CanSaveGame(void);
+int cm_RequestSysMessage(int, void*);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
+void ls_CaptureSavePreview(void);
+int ls_SaveGame(char* name, char* slot, int flags);
 
 /* ADDRESS: GOLDTL 0x005e3b70 */
 /* ADDRESS: GOLDDE 0x005c50c0 */
-void __cdecl d2_EnterMenuScreen(void)
+void d2_EnterMenuScreen(void)
 {
 	int flags;
 	unsigned char* p;
@@ -60,7 +60,7 @@ void __cdecl d2_EnterMenuScreen(void)
 /* ADDRESS: GOLD 0x005d7580 */
 /* ADDRESS: GOLDTL 0x005e40b0 */
 /* ADDRESS: GOLDDE 0x005c54c0 */
-void __cdecl ls_QuickSave(void)
+void ls_QuickSave(void)
 {
 	SaveReq s;
 	int r;

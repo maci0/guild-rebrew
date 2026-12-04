@@ -8,10 +8,10 @@ typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 extern char g_6b85c0[];
 
-int __cdecl vfs_ResolvePath(char*, int, int, char*);
+int vfs_ResolvePath(char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x004401a0 */
-void __cdecl d3_AppendVfsAssetPath(char* a, char* b)
+void d3_AppendVfsAssetPath(char* a, char* b)
 {
 	char buf[0x100];
 

@@ -18,16 +18,16 @@ extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 
-char* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
-void __cdecl gfx_UnpackPixelRgb(unsigned int, char*, char*, char*);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_AmountToUnits(int, unsigned char);
+char* m_alloc(int, char*);
+void m_FreeTracked(void*);
+unsigned int vfs_fwrite(void*, int, int, void*);
+void gfx_UnpackPixelRgb(unsigned int, char*, char*, char*);
+int gm_CalcPersonWealth(unsigned short);
+int gm_AmountToUnits(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x0051e490 */
 /* ADDRESS: GOLDDE 0x00507760 */
-int __cdecl ls_WriteSaveHeader(void* outputStream, int a1)
+int ls_WriteSaveHeader(void* outputStream, int a1)
 {
 	char hdr[0x10];
 	char name[0x20];

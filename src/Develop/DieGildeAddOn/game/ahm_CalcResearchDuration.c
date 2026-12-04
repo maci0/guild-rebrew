@@ -5,10 +5,10 @@ extern float flt_1_0;
 extern float g_665280;
 extern float g_6628cc;
 
-float __cdecl ahm_GetEssenceValue(char*, int);
+float ahm_GetEssenceValue(char*, int);
 
 /* ADDRESS: GOLDDE 0x004d9120 */
-int __cdecl ahm_CalcResearchDuration(char* entity, char* recipe)
+int ahm_CalcResearchDuration(char* entity, char* recipe)
 {
 	int t;
 

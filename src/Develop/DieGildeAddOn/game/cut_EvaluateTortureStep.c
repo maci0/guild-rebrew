@@ -2,13 +2,13 @@
 
 extern double dbl_0_75;
 
-char* __cdecl gm_LookupTortureRecord(int);
-float __cdecl cut_RandFloat(void);
-int __cdecl cut_RandMod(int);
+char* gm_LookupTortureRecord(int);
+float cut_RandFloat(void);
+int cut_RandMod(int);
 
 /* ADDRESS: GOLDTL 0x00493920 */
 /* ADDRESS: GOLDDE 0x00482770 */
-int __cdecl cut_EvaluateTortureStep(char* e)
+int cut_EvaluateTortureStep(char* e)
 {
 	float delta;
 	float t;

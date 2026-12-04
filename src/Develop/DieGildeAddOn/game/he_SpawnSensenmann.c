@@ -4,12 +4,12 @@ extern char str_sensenmann_baf[16];
 extern float d3_UnitAxisVectors[3];
 extern volatile int gm_GameTicks;
 
-extern int __cdecl gm_ResolveEntityById(void **a0, int a1, int a2, int a3);
-extern void __cdecl d3_SelectSceneContext(int a0, int a1);
-extern void __cdecl d3_TransformPoint(int a0, int a1, float *a2);
-extern float __cdecl d3_WrapYawDelta(float *a0, float *a1);
-extern int __cdecl d3_CreateSceneModelObject(int a0, float *a1, float *a2, char *a3);
-extern void __cdecl d3_ApplyObjectAnimation(int a0, char *a1, int a2);
+extern int gm_ResolveEntityById(void **a0, int a1, int a2, int a3);
+extern void d3_SelectSceneContext(int a0, int a1);
+extern void d3_TransformPoint(int a0, int a1, float *a2);
+extern float d3_WrapYawDelta(float *a0, float *a1);
+extern int d3_CreateSceneModelObject(int a0, float *a1, float *a2, char *a3);
+extern void d3_ApplyObjectAnimation(int a0, char *a1, int a2);
 
 typedef struct
 {
@@ -22,7 +22,7 @@ typedef struct
 
 /* ADDRESS: GOLDTL 0x00558370 */
 /* ADDRESS: GOLDDE 0x0053e6d0 */
-int __cdecl he_SpawnSensenmann(char* action)
+int he_SpawnSensenmann(char* action)
 {
     int savedContext;
     int v3;

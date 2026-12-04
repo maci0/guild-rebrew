@@ -6,7 +6,7 @@ extern int* d2_TutorialState;
 extern int d2_DialogButtonAction;
 
 /* ADDRESS: GOLDDE 0x00566700 */
-int __cdecl d2_CheckTutorialCueClicked(void)
+int d2_CheckTutorialCueClicked(void)
 {
 	int r;
 

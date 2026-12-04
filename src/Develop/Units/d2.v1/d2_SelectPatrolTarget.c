@@ -1,16 +1,16 @@
 
 
 
-int __cdecl d2_CheckOwnerBlocked(int);
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_RunCityScrollMapDialog(int, int, int, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
+int d2_CheckOwnerBlocked(int);
+void d2_InitPlayerBar(int, int);
+void d2_RunCityScrollMapDialog(int, int, int, void*, int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern int g_14abcdc;
 
 /* ADDRESS: GOLDDE 0x00594400 */
-void __cdecl d2_SelectPatrolTarget(int building)
+void d2_SelectPatrolTarget(int building)
 {
 	if (d2_CheckOwnerBlocked(building) == 0 && building != 0) {
 		d2_InitPlayerBar(building, 0);

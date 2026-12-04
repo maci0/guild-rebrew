@@ -17,11 +17,11 @@ extern Slot_778da0 g_778da0[16];
 extern double g_664ef8;
 extern int g_774698;
 
-int __cdecl d2_GetControlValue(int);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
+int d2_GetControlValue(int);
+float gm_GetSeasonPrice(int id, unsigned char a);
 
 /* ADDRESS: GOLDDE 0x0059cf50 */
-void __cdecl d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
+void d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 {
 	float sum;
 	BUILDING_PROTOTYPE *rec;

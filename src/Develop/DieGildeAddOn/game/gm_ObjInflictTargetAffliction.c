@@ -4,17 +4,17 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern short cm_PacketDeltaBase;
 
-int __cdecl d2_RunCityScrollMapDialog(int a, int* dlg, char* txt, int c, int d);
-void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_BeginPacketFieldDelta(int a, int b);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char a, unsigned char b, unsigned short c, char* d);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl gm_ApplyRandomDisease(char* slot, int a, int b);
-int __cdecl gm_HasActiveSpecialObject(char* slot, int mode);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
+int d2_RunCityScrollMapDialog(int a, int* dlg, char* txt, int c, int d);
+void io_FormatTextBuffer(char* buf, int fmt, ...);
+void cm_SendCopyEntityData(char* msg);
+void cm_BeginPacketFieldDelta(int a, int b);
+int cm_AppendPacketFieldDelta(unsigned char a, unsigned char b, unsigned short c, char* d);
+void cm_RequestChangeAttribute(void);
+void gm_ApplyRandomDisease(char* slot, int a, int b);
+int gm_HasActiveSpecialObject(char* slot, int mode);
+double gm_RandomFloat01(void);
+int gm_StartFilteredEntitySearch(int a, int b, int c);
+void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 
 /* Handles the two result kinds of a diebesgilde spionage dialog: report the
  * outcome packet and tear the slot down. Native body: 869 bytes. */
@@ -22,7 +22,7 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x005dc270 */
 /* ADDRESS: GOLDDE 0x005bd810 */
 /* ADDRESS: GOLD 0x005cfd50 */
-int __cdecl gm_ObjInflictTargetAffliction(char* cmd, char* action)
+int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 {
 	int dlg[0x14];
 	char txt[0x100];

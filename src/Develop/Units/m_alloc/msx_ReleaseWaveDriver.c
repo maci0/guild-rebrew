@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern void (__stdcall* g_6623a8)(int);
 
-int __cdecl msx_FindWaveDriverIndex(int a1);
-void __cdecl m_FreeTracked(void* p);
+int msx_FindWaveDriverIndex(int a1);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0042a2d0 */
 /* ADDRESS: GOLDDE 0x00424c60 */
-int __cdecl msx_ReleaseWaveDriver(int* waveDriver)
+int msx_ReleaseWaveDriver(int* waveDriver)
 {
     int r;
     int i;

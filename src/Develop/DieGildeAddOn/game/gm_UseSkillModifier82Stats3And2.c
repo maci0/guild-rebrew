@@ -34,17 +34,17 @@ struct msg {
 
 extern __int64 gm_TargetPersonTypeMask;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+unsigned char* gm_LookupEntityRecordById(int);
+void cm_SendCopyEntityData(struct msg*);
+void io_FormatTextBuffer(char*, int, ...);
+unsigned char* d2_OpenTargetPicker(Req*, char*, int, void*);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* One result variable set on every path keeps the two arms' tails apart (no
    cross-jump). Each arm has its own message struct: with one shared struct,
    arm 2's b4 store written before the e+4 load issues ahead of the push. */
 /* ADDRESS: GOLDDE 0x005bdf30 */
-int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
+int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 {
 	Req req;
 	char text[0x100];

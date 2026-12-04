@@ -14,16 +14,16 @@ extern float g_1042a10;
 extern float g_1042a18;
 extern float g_1042fa4;
 
-void __cdecl d3_UpdateViewFrustum(void);
-void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, float height, float x, float y, float znear, float zfar);
-void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
+void d3_UpdateViewFrustum(void);
+void d3_SetViewportAndProjection(float fov, float aspect, float width, float height, float x, float y, float znear, float zfar);
+void d3_InvalidateSceneRenderCache(unsigned char);
 
 
 /* Sets the 3D viewport (size, origin, depth range, view distance, screen
  * mode) and rebuilds the projection when anything changed. */
 /* ADDRESS: GOLDTL 0x00438da0 */
 /* ADDRESS: GOLDDE 0x00431ee0 */
-void __cdecl d3_SetViewport(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
+void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
 {
 	int left;
 	int top;

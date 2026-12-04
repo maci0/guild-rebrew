@@ -4,11 +4,11 @@ extern unsigned char* lpGebaeudePROT;
 
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ahm_CheckFlag(unsigned char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int ahm_CheckFlag(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x005122e0 */
-void __cdecl gm_CountBuildingWorkers(char* o)
+void gm_CountBuildingWorkers(char* o)
 {
 	int i;
 	ENTITY_SLOT* e;

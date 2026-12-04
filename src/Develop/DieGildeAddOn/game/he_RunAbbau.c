@@ -16,19 +16,19 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-void __cdecl gm_ResolveEntityById(void*, void*, int, int);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-double __cdecl gm_CalcAvgEntityFavor(int, int, char*);
-int __cdecl gm_CalcElapsedWorkMinutes(char*, char*, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-int __cdecl gm_CompareGameTime(char*, char*);
-void __cdecl gm_AddTime(char*, int, int, int);
-void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void gm_ResolveEntityById(void*, void*, int, int);
+void he_AssignActionSlot(char*, int, int, int);
+void he_FreeAction(char*);
+int gm_GetBuildingTechEffect(char*, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+double gm_CalcAvgEntityFavor(int, int, char*);
+int gm_CalcElapsedWorkMinutes(char*, char*, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+int gm_CompareGameTime(char*, char*);
+void gm_AddTime(char*, int, int, int);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 extern char gm_EntitySlotTable[];
 extern char gm_GameTime[];
@@ -40,7 +40,7 @@ extern double g_662908;
 
 /* ADDRESS: GOLDTL 0x00571240 */
 /* ADDRESS: GOLDDE 0x005571f0 */
-void __cdecl he_RunAbbau(char* self)
+void he_RunAbbau(char* self)
 {
 	char* node;
 	float total;

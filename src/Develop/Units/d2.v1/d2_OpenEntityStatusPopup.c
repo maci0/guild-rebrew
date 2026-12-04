@@ -17,14 +17,14 @@ extern int g_9ba2e0[0x20];
 extern int d2_CurrentWindowId;
 extern double g_662c38;
 
-char __cdecl d3_GetObjectScreenRect(int, int*);
-void __cdecl gm_FindOrCreateEntitySlot(int, int);
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl gm_GetScaledEntitySkill(char*, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-float __cdecl gm_GetEntityHealthRatio(char*);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+char d3_GetObjectScreenRect(int, int*);
+void gm_FindOrCreateEntitySlot(int, int);
+int d2_CreateWindow(int, int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
+int gm_GetScaledEntitySkill(char*, int);
+void d2_DrawSegmentedBar(int, int, int, int);
+float gm_GetEntityHealthRatio(char*);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 
 typedef struct {
 	char pad[0x188];
@@ -34,7 +34,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004cfab0 */
 /* ADDRESS: GOLDDE 0x004bcf90 */
-void __cdecl d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
+void d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
 {
 	int rect[4];
 	int w;

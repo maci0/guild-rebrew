@@ -15,23 +15,23 @@ typedef struct {
 } D2_SCHWARZES_BRETT_ENTRY;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl he_StartHandlungSearch();
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-int __cdecl cm_SendSetHE(int, char*);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl gm_ModifyHealth(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+char* he_fn_Handlung(void);
+int he_StartHandlungSearch();
+unsigned short* gm_LookupEntityRecordById(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetSlotVisibility(int, int);
+int d2_CheckActionBlocker(char*, int);
+int cm_SendSetHE(int, char*);
+int cm_GetCommandStatus(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int d3_EndCameraAndUiMode(void);
+int gm_ModifyHealth(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_misc_pamphlet_brett[20];
 #ifdef REBREW_GOLD
@@ -45,7 +45,7 @@ extern unsigned char d2_WindowElementIdView[];
 #endif
 /* ADDRESS: GOLDTL 0x005c1110 */
 /* ADDRESS: GOLDDE 0x005a3550 */
-void __cdecl d2_RunSchwarzesBrettDialog(void)
+void d2_RunSchwarzesBrettDialog(void)
 {
 	int n;
 	unsigned int t;

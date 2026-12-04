@@ -3,11 +3,11 @@
 
 extern int gm_QueuedCommandCount;
 
-int __cdecl amt_ProcessPrivilegeIncome(unsigned short, int, void*);
-void __cdecl cm_StepCommandQueue(void);
+int amt_ProcessPrivilegeIncome(unsigned short, int, void*);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x004e8b80 */
-void __cdecl gm_CollectAllTaxes(void)
+void gm_CollectAllTaxes(void)
 {
 	int buf[4];
 	int i;

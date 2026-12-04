@@ -1,6 +1,6 @@
-void __cdecl d3_TransformPoint(char*, char*, float*);
-float __cdecl d3_ComputeYawToTarget(void*, float*);
-void __cdecl d3_WrapEulerAnglesPi(float*, float*, float*, float*);
+void d3_TransformPoint(char*, char*, float*);
+float d3_ComputeYawToTarget(void*, float*);
+void d3_WrapEulerAnglesPi(float*, float*, float*, float*);
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
@@ -10,7 +10,7 @@ void __cdecl d3_WrapEulerAnglesPi(float*, float*, float*, float*);
 /* ADDRESS: GOLD 0x00406210 */
 /* ADDRESS: GOLDTL 0x00406db0 */
 /* ADDRESS: GOLDDE 0x00405f50 */
-void __cdecl ch_ExecTurnTowards(char* ev)
+void ch_ExecTurnTowards(char* ev)
 {
 	char* obj;
 	char* target;

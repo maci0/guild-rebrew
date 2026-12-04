@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
-void __cdecl d3_SetIdentityMatrix4x4(float*);
-void __cdecl d3_ComposeNodeMatrix(int, int, float*, float*);
-void __cdecl d3_MultiplyAffineMatrices(float*, float*, float*);
+void d3_SetIdentityMatrix4x4(float*);
+void d3_ComposeNodeMatrix(int, int, float*, float*);
+void d3_MultiplyAffineMatrices(float*, float*, float*);
 float* __stdcall fcn_005eb970(float*, float*, float*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458d90 */
-void __cdecl d3_BuildViewMatrix(int source, char* view, int flags, float* out)
+void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 {
     float identity[16];
     float transform[16];
@@ -28,7 +28,7 @@ void __cdecl d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 #else
 /* ADDRESS: GOLDTL 0x00455700 */
 /* ADDRESS: GOLDDE 0x0044aec0 */
-void __cdecl d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
+void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* out)
 {
 	float tmp[16];
 	char* parent;

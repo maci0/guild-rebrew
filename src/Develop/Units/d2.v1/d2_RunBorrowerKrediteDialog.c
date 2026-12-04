@@ -2,19 +2,19 @@
 typedef unsigned short u16;
 typedef unsigned int   u32;
 extern int d2_CurrentWindowId, io_RightButtonReleased, d2_DialogCloseRequested;
-void* __cdecl d2_LoadForm(int a, int b, char* c);
-void __cdecl d2_CenterDialogWindows(int a);
-void __cdecl d2_SetForm(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl main_RunFrameLoop(void* a, int b);
-void __cdecl d2_CloseWindow(int w);
-int __cdecl d2_DestroyElement(int id);
-int __cdecl he_GetActiveKrediteByBorrower(int id, char* owner, char** out);
-int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
-int __cdecl d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
-void __cdecl d2_DestroyForm(int a);
-void __cdecl d3_EndCameraAndUiMode(void);
+void* d2_LoadForm(int a, int b, char* c);
+void d2_CenterDialogWindows(int a);
+void d2_SetForm(int a, int b);
+int io_AppendText(char*, ...);
+void d2_SetOverlayAnimation(int a, int b);
+int main_RunFrameLoop(void* a, int b);
+void d2_CloseWindow(int w);
+int d2_DestroyElement(int id);
+int he_GetActiveKrediteByBorrower(int id, char* owner, char** out);
+int d2_AddElementToWindow(int a, int b, int c, int d);
+int d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
+void d2_DestroyForm(int a);
+void d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLDDE)
 #define BORROWER_WINDOW_STYLE 0xfbb3b8
 #define BORROWER_DIALOG_FRAME ((void*)0x589670)
@@ -25,7 +25,7 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005a4960 */
 /* ADDRESS: GOLDDE 0x00589670 */
-void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
+void d2_RunBorrowerKrediteDialog(char* owner, int id)
 {
     int slot[9][3];
     char* entries[9];

@@ -6,13 +6,13 @@
 extern unsigned int d3_DisplayAdapterCount;
 extern unsigned char d3_WindowedModeFlag;
 extern char d3d_PresentParams[]; extern void * d3_Direct3DDevice8;
-typedef int (__cdecl *INDEXFN)(int count, int ptr);
+typedef int (*INDEXFN)(int count, int ptr);
 typedef int (__stdcall *VTBLFN)(void *self, int a, int b, int c, int d,
 	void *rec, int *out);
 
-extern char __cdecl d3_LoadSavedDisplayConfig(unsigned int *adapter, int *mode);
-extern char __cdecl d3_ShowDisplaySetupDialog(int a, int b);
-extern int __cdecl d3_RestoreDeviceResources(void);
+extern char d3_LoadSavedDisplayConfig(unsigned int *adapter, int *mode);
+extern char d3_ShowDisplaySetupDialog(int a, int b);
+extern int d3_RestoreDeviceResources(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4186b0: addresses read from its body (D18) */
 #define ADDR_6B5DDC 0x65f0fc
@@ -21,7 +21,7 @@ extern int __cdecl d3_RestoreDeviceResources(void);
 #endif
 /* ADDRESS: GOLDTL 0x0041a970 */
 /* ADDRESS: GOLDDE 0x004186b0 */
-char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
+char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
 {
 	int ready;
 	int slot;

@@ -12,11 +12,11 @@ typedef struct {
 	unsigned char d;
 } Bytes4;
 
-int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (__cdecl* cb)(void));
-void __cdecl d3_SetEffectPosition(int* s, float* pos);
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (* cb)(void));
+void d3_SetEffectPosition(int* s, float* pos);
 
 /* ADDRESS: GOLDDE 0x004163a0 */
-int* __cdecl d3_SpawnRockDebrisEffect(int a1, float* pos, int n, int a4, int v0, int v1, int v2, int v3, int v4, int v5, int v6, int v7)
+int* d3_SpawnRockDebrisEffect(int a1, float* pos, int n, int a4, int v0, int v1, int v2, int v3, int v4, int v5, int v6, int v7)
 {
 	Bytes4 effectFlags;
 	int* effectState;

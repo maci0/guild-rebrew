@@ -4,17 +4,17 @@
 extern char gm_EntityIdField[];
 extern char str_fmt_s[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int entityId);
-int __cdecl d2_RunCourtshipDialog(int entity, int* request);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int mode, int ownerId, int actionType);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char* buf, int fmt, int arg);
+ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
+int d2_RunCourtshipDialog(int entity, int* request);
+HE_ACTION_RECORD* he_StartHandlungSearch(int mode, int ownerId, int actionType);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char* buf, int fmt, int arg);
 
 
 /* ADDRESS: GOLD 0x004f4e20 */
 /* ADDRESS: GOLDTL 0x004f7210 */
 /* ADDRESS: GOLDDE 0x004e2ff0 */
-int __cdecl gm_HandleCourtshipCommand(int entity, int* command)
+int gm_HandleCourtshipCommand(int entity, int* command)
 {
 	HE_ACTION_RECORD* e;
 	ENTITY_SLOT* s;

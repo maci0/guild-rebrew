@@ -8,10 +8,10 @@ extern unsigned char g_9baa96;
 extern Rec9baa20 g_9baa20;
 extern int g_9baa24[8];
 
-char* __cdecl d3_GetSceneEntry(int);
+char* d3_GetSceneEntry(int);
 
 /* ADDRESS: GOLDDE 0x004bb870 */
-int __cdecl gm_AreAllMultiplayerReady(void)
+int gm_AreAllMultiplayerReady(void)
 {
 	unsigned int need;
 	unsigned int cnt;

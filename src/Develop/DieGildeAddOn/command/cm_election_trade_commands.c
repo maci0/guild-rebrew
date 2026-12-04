@@ -4,10 +4,10 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_NotifyPlotSlotPurchase(char*, char*, void*, int);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+char* gm_LookupEntityRecordById(int);
+void he_NotifyPlotSlotPurchase(char*, char*, void*, int);
 typedef struct {
 	char pad[0x10];
 	int tag;
@@ -17,12 +17,12 @@ typedef struct {
 
 extern char* gm_CityEntity;
 
-int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void __cdecl gm_HandleAllianceCommand(int a, int b, int c, int d);
+int gm_QueryEntities(int a, int b, int c, int d, int e);
+void gm_HandleAllianceCommand(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x004ccf10 */
 /* ADDRESS: GOLDDE 0x004ba6f0 */
-int __cdecl cm_ClientExElectionOrTrade(int cmd, char* result)
+int cm_ClientExElectionOrTrade(int cmd, char* result)
 {
 	void* entity;
 	BUILDING_RECORD* site;
@@ -92,7 +92,7 @@ int __cdecl cm_ClientExElectionOrTrade(int cmd, char* result)
 
 /* ADDRESS: GOLDTL 0x004cd090 */
 /* ADDRESS: GOLDDE 0x004ba870 */
-int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
+int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 {
 	int h;
 	int p;

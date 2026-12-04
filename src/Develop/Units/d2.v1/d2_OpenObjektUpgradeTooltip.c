@@ -30,21 +30,21 @@ extern unsigned char* d2_InteriorBuilding;
 extern char* d2_SelectedBuilding;
 extern unsigned char* lpGebaeudePROT;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
 #if defined(REBREW_GOLD)
-void __cdecl d2_MoveElement(short, short, int);
+void d2_MoveElement(short, short, int);
 #define d2_PositionControl d2_MoveElement
 #else
-void __cdecl d2_PositionControl(int, int, int);
+void d2_PositionControl(int, int, int);
 #endif
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-double __cdecl eval_ObjektPreis2Credits(int, int);
+void d2_SetForm(int, int);
+void d2_AddElementToWindow(int, int, int, int);
+int io_AppendText(char*, ...);
+double eval_ObjektPreis2Credits(int, int);
 
 /* ADDRESS: GOLDDE 0x00576e40 */
-int __cdecl d2_OpenObjektUpgradeTooltip(int id)
+int d2_OpenObjektUpgradeTooltip(int id)
 {
 	int dlg;
 	D2_WIN* p;

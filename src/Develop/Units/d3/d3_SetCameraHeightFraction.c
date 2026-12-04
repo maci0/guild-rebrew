@@ -36,12 +36,12 @@ extern float d3_CameraTargetRotation[3];
 extern float d3_CameraTargetRotY;
 extern float d3_CameraTargetRotZ;
 
-float __cdecl d3_SampleAverageTerrainHeight(float* pos);
-void __cdecl d3_SetNodePosition(View* v, Vec4* p);
-void __cdecl d3_SetObjectRotation(View* v, Vec3* r);
+float d3_SampleAverageTerrainHeight(float* pos);
+void d3_SetNodePosition(View* v, Vec4* p);
+void d3_SetObjectRotation(View* v, Vec3* r);
 
 /* ADDRESS: GOLDDE 0x00513e70 */
-void __cdecl d3_SetCameraHeightFraction(float t)
+void d3_SetCameraHeightFraction(float t)
 {
 	float h;
 	Vec4 p;

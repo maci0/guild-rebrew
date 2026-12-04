@@ -5,9 +5,9 @@ extern char str_Amtsbewerbung[14];
 
 typedef struct { int v[6]; } Blk4e7d40;
 
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-int __cdecl cm_SendAssignOffice(void* info);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+int cm_SendAssignOffice(void* info);
 
 typedef struct
 {
@@ -23,7 +23,7 @@ extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 
 /* ADDRESS: GOLDTL 0x004e7d40 */
 /* ADDRESS: GOLDDE 0x004d4350 */
-int __cdecl amt_ApplyForOffice(char* entityRecord, int officeKind)
+int amt_ApplyForOffice(char* entityRecord, int officeKind)
 {
 	Info4e7d40 info;
 	int i;

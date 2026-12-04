@@ -42,16 +42,16 @@ extern unsigned char gm_PlayerCount;
 extern unsigned char gm_ClientModeFlags;
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl gm_InitCityOfficialsAndCitizens(int);
-void __cdecl gm_InitCivicBuildings(unsigned int);
-void __cdecl cm_DistributeStartingWares(int, int, int*);
-void __cdecl gm_InitStartingEntitiesAndRelations(void);
-Player* __cdecl gm_GetGuildHall(int);
-Unit* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void gm_InitCityOfficialsAndCitizens(int);
+void gm_InitCivicBuildings(unsigned int);
+void cm_DistributeStartingWares(int, int, int*);
+void gm_InitStartingEntitiesAndRelations(void);
+Player* gm_GetGuildHall(int);
+Unit* gm_QueryEntities(int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x004ff5f0 */
-int __cdecl gm_InitCityAndTradeState(int variant)
+int gm_InitCityAndTradeState(int variant)
 {
 	int wares[8];
 	int* p;

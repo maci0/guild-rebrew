@@ -24,16 +24,16 @@ extern int d3_SideViewCamera;
 extern int d3_MegaCamera;
 extern float flt_0_0;
 
-int __cdecl d3_SelectDebugLightAxis(int a);
-int __cdecl d3_StepObjectBasisTransform(int self, float* dir, float* view, int pos,
+int d3_SelectDebugLightAxis(int a);
+int d3_StepObjectBasisTransform(int self, float* dir, float* view, int pos,
 	float* outA, float* outB);
-void __cdecl d3_SetNodePosition(int h, float* p);
-void __cdecl d3_SetObjectRotation(int h, float* p);
-void __cdecl UpdateSceneLighting(int a);
-int __cdecl d3_HandleDebugCameraHotkeys(void);
+void d3_SetNodePosition(int h, float* p);
+void d3_SetObjectRotation(int h, float* p);
+void UpdateSceneLighting(int a);
+int d3_HandleDebugCameraHotkeys(void);
 
 /* ADDRESS: GOLDTL 0x00449600 */
-int __cdecl d3_SelectDebugLightAxis(int a1)
+int d3_SelectDebugLightAxis(int a1)
 {
 	switch (a1) {
 	case 1:
@@ -47,7 +47,7 @@ int __cdecl d3_SelectDebugLightAxis(int a1)
 }
 
 /* ADDRESS: GOLDTL 0x00449630 */
-int __cdecl d3_HandleDebugObjectInput(void)
+int d3_HandleDebugObjectInput(void)
 {
 	char changed;
 	char dirty;

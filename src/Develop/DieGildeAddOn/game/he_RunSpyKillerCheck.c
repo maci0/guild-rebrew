@@ -3,13 +3,13 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl cm_SendCancelCharacterActions(int a1);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-float __cdecl gm_GetEntitySkill(char* entity, int idx);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
-void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
-void __cdecl he_PostEntityMessage();
+char* gm_LookupEntityRecordById(int id);
+void cm_SendCancelCharacterActions(int a1);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+float gm_GetEntitySkill(char* entity, int idx);
+int cm_SendSetHE(char a1, unsigned char* e);
+void io_FormatTextBuffer(char* buf, char* fmt, ...);
+void he_PostEntityMessage();
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55dd40: addresses read from its body (D18) */
 #define ADDR_6A7EA8 0x652118
@@ -23,7 +23,7 @@ void __cdecl he_PostEntityMessage();
 #endif
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDE 0x0055dd40 */
-unsigned int __cdecl he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
+unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
 {
 	char message[1024];
 	char* v3;

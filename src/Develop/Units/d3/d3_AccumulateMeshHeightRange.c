@@ -1,12 +1,12 @@
 extern char* d3_ActiveCamera;
-extern void* __cdecl m_alloc(unsigned int, const char*);
-extern void __cdecl m_FreeTracked(void*);
+extern void* m_alloc(unsigned int, const char*);
+extern void m_FreeTracked(void*);
 #if defined(REBREW_GOLD)
-extern int __cdecl d3_TestTriangleBoxOverlap(float**, float*, float*);
+extern int d3_TestTriangleBoxOverlap(float**, float*, float*);
 #else
-extern int __cdecl d3_TestTriangleBoxOverlap(float*, float*, float*, float*, float*);
+extern int d3_TestTriangleBoxOverlap(float*, float*, float*, float*, float*);
 #endif
-extern int __cdecl d3_UpdateObjectCameraTransform(void*, char*, char);
+extern int d3_UpdateObjectCameraTransform(void*, char*, char);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -35,7 +35,7 @@ typedef struct I {
     char pad0[0x44];
     int count;
     char pad1[0x1f0 - 0x48];
-    void* (__cdecl *getv)(void*, void*, float*);
+    void* (*getv)(void*, void*, float*);
     char pad2[0x27c - 0x1f4];
     V3* points;
     unsigned short* idx;
@@ -76,11 +76,11 @@ typedef struct A {
 } A;
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateObjectLodMesh(void*);
-void __cdecl d3_InvalidateSubTreeFlags(int, int);
+void d3_UpdateObjectLodMesh(void*);
+void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00412800 */
-int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
+int d3_AccumulateMeshHeightRange(A* bounds, B* b)
 {
     int r;
     int i;
@@ -136,7 +136,7 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
 #else
 /* ADDRESS: GOLDTL 0x00413fb0 */
 /* ADDRESS: GOLDDE 0x00412560 */
-int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
+int d3_AccumulateMeshHeightRange(A* bounds, B* b)
 {
     int r;
     int i;

@@ -4,18 +4,18 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_775338;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 
 /* ADDRESS: GOLDTL 0x005c86b0 */
 /* ADDRESS: GOLDDE 0x005aa510 */
-int __cdecl d2_CreateGebaeudeListPanel(void)
+int d2_CreateGebaeudeListPanel(void)
 {
 	int a;
 	int b;

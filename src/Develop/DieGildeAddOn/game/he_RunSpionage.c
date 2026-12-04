@@ -18,31 +18,31 @@ extern pos14_7f4c00 gm_GameTime;
 extern char s_6a6578[];
 extern char s_67ed14[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl gm_GetSeasonTreasury(char*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_FreeAction(void*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_SendSetHE(int, void*);
-void __cdecl cm_RequestKillSpieler(int, int);
-void __cdecl cm_SendCancelCharacterActions(unsigned int);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl gm_ResolveEntityById(void**, int, int, int);
-int __cdecl gm_CompareGameTime(void*, void*);
-int __cdecl gm_IsEntityAtBuilding(void*, void*);
-char* __cdecl gm_GetEntityTableEntry(char*);
+char* gm_LookupEntityRecordById(int);
+float gm_GetHireWage(unsigned char*, int, int, int);
+int gm_AccumulateTyped2(char*);
+int gm_GetSeasonTreasury(char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_FreeAction(void*);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+int cm_SendSetHE(int, void*);
+void cm_RequestKillSpieler(int, int);
+void cm_SendCancelCharacterActions(unsigned int);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void gm_AddTime(void*, int, int, int);
+void gm_ResolveEntityById(void**, int, int, int);
+int gm_CompareGameTime(void*, void*);
+int gm_IsEntityAtBuilding(void*, void*);
+char* gm_GetEntityTableEntry(char*);
 
 /* ADDRESS: GOLD 0x0055a280 */
 /* ADDRESS: GOLDTL 0x005624a0 */
 /* ADDRESS: GOLDDE 0x00548670 */
-void __cdecl he_RunSpionage(char* ctx)
+void he_RunSpionage(char* ctx)
 {
 	char text[0x400];
 	unsigned char* rec;

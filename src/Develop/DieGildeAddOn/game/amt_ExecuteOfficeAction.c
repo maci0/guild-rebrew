@@ -5,17 +5,17 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
-float __cdecl gm_RandomFloat01(void);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+float gm_RandomFloat01(void);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void gm_ModifyHealth(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
 /* Inferred name; native Gold office-action and notification handler. */
 /* ADDRESS: GOLD 0x004e9ce0 */
-unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
+unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 {
 	float f;
 	int sign;
@@ -66,7 +66,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* targe
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
-				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+				((int (*)(char*, int))0x521180)(buf, 0);
 			}
 		} else {
 			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
@@ -82,7 +82,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* targe
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
-				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+				((int (*)(char*, int))0x521180)(buf, 0);
 			}
 		}
 		return sign;
@@ -118,7 +118,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* targe
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1678, target[1] + 0x1663);
-				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+				((int (*)(char*, int))0x521180)(buf, 0);
 			}
 		} else {
 			io_FormatTextBuffer(buf, 0x167b, target[1] + 0x1663);
@@ -130,7 +130,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* targe
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1679, target[1] + 0x1663);
-				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+				((int (*)(char*, int))0x521180)(buf, 0);
 			}
 		}
 	} else {
@@ -179,7 +179,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* targe
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166e, target[1] + 0x1663);
-				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+				((int (*)(char*, int))0x521180)(buf, 0);
 				return sign;
 			}
 		} else {
@@ -201,7 +201,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* targe
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166f, target[1] + 0x1663);
-				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
+				((int (*)(char*, int))0x521180)(buf, 0);
 			}
 		}
 	}

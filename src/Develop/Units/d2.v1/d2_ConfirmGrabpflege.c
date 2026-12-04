@@ -44,26 +44,26 @@ extern int d2_GrabpflegeTitleId;
 extern int g_14b579c;
 extern int g_14b556c;
 
-int __cdecl he_HasActiveGrabpflege(char*, int, int);
-void __cdecl d2_ShowGreenMessageBox(int, int, int);
-void __cdecl d2_InitPlayerBar(char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl cm_SendCopyEntityData(struct msg*);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
+int he_HasActiveGrabpflege(char*, int, int);
+void d2_ShowGreenMessageBox(int, int, int);
+void d2_InitPlayerBar(char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_ShowModalMessageBox(int, int);
+int cm_SendCopyEntityData(struct msg*);
+int cm_GetCommandStatus(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00572e40 */
-int __cdecl d2_ConfirmGrabpflege(char* who, char* request)
+int d2_ConfirmGrabpflege(char* who, char* request)
 {
 	int r;
 	int ok;

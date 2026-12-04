@@ -22,29 +22,29 @@ extern int d2_DialogButtonAction;
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateRadioGroup(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_CreateRadioGroup(int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-void __cdecl d2_AddToRadioGroup(int, int);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(int), int);
-void __cdecl d2_UpdateRadioGroup(int);
-unsigned char __cdecl gm_GetRangeStatId(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+void d2_AddToRadioGroup(int, int);
+int main_RunFrameLoop(int (*)(int), int);
+void d2_UpdateRadioGroup(int);
+unsigned char gm_GetRangeStatId(int, int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (__cdecl*)(int))0x46c480)
+#define d2_CreateRadioGroup ((int (*)(int))0x46c480)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
 #define d2_Controls (*(char**)0xf8f080)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
@@ -65,7 +65,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00524540 */
-int __cdecl d2_ShowChooseProfessionDialog(int flags)
+int d2_ShowChooseProfessionDialog(int flags)
 {
 	int list;
 	int result;

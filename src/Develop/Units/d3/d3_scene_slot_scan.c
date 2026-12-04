@@ -18,11 +18,11 @@ typedef struct {
 extern char g_1041d6c;
 extern int d3_ActiveScene;
 
-char __cdecl d3_CheckObjectHasActiveSlot(void* p, int arg);
-void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char(__cdecl* fn)(void*, int), int arg);
+char d3_CheckObjectHasActiveSlot(void* p, int arg);
+void d3_VisitSceneObjects(int list, int a, int mask, char(* fn)(void*, int), int arg);
 
 /* ADDRESS: GOLDTL 0x004462b0 */
-char __cdecl d3_CheckObjectHasActiveSlot(Obj* o, int i)
+char d3_CheckObjectHasActiveSlot(Obj* o, int i)
 {
 	Slot* s;
 
@@ -53,7 +53,7 @@ char __cdecl d3_CheckObjectHasActiveSlot(Obj* o, int i)
 }
 
 /* ADDRESS: GOLDTL 0x004463b0 */
-char __cdecl d3_HasAnySceneObjectSlot(unsigned int n)
+char d3_HasAnySceneObjectSlot(unsigned int n)
 {
 	g_1041d6c = 0;
 	if (n < 7) {

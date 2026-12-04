@@ -1,8 +1,8 @@
 
 
-char* __cdecl sbs_FindSet(char*);
+char* sbs_FindSet(char*);
 
-int __cdecl sbs_CountSetEntries(char* name)
+int sbs_CountSetEntries(char* name)
 {
 	int n;
 	char* p;

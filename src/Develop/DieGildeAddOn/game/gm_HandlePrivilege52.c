@@ -1,14 +1,14 @@
 /* Owned (both targets) by src/GOLDTL.gm_HandleSkill3Rank4Privilege.c. */
 extern char str_fmt_s[];
 
-int  __cdecl d2_ShowPrivilegMessage(void*, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+int  d2_ShowPrivilegMessage(void*, int, int);
+void io_FormatTextBuffer(void*, int, ...);
 
 
 /* ADDRESS: GOLD 0x004f7d70 */
 /* ADDRESS: GOLDTL 0x004fa160 */
 /* ADDRESS: GOLDDE 0x004e5f40 */
-int __cdecl gm_HandlePrivilege52(void* entity, void* request)
+int gm_HandlePrivilege52(void* entity, void* request)
 {
 	char buf[0x100];
 

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_FreeMeshObject(char* p);
+void d3_FreeMeshObject(char* p);
 
 /* ADDRESS: GOLDTL 0x004438b0 */
 /* ADDRESS: GOLDDE 0x0043bd00 */
-char __cdecl d3_TransferObjectSceneCallback(char* node, char** moveCtx)
+char d3_TransferObjectSceneCallback(char* node, char** moveCtx)
 {
 	char* p;
 	char* n;

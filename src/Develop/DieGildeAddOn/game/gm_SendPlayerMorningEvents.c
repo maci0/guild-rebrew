@@ -19,12 +19,12 @@ extern char g_85a0a4[];
 extern pos14_7f4c00 gm_GameTime;
 extern short gm_GameTimeTailWord;
 
-int __cdecl gm_IsSlotPlayerPerson(int);
-void __cdecl cm_SendCopyEntityData(void*);
+int gm_IsSlotPlayerPerson(int);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b1a90 */
 /* ADDRESS: GOLDDE 0x0049fdb0 */
-int __cdecl gm_SendPlayerMorningEvents(void)
+int gm_SendPlayerMorningEvents(void)
 {
 	char msg[0xf8];
 	GAME_TIMESTAMP stamp;

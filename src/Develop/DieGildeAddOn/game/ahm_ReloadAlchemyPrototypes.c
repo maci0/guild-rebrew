@@ -1,13 +1,13 @@
 
 
 
-int __cdecl ahm_LoadAlchemyDataIni(void);
-void __cdecl ahm_ResetAlchemyState(int);
-int __cdecl ahm_fio_SaveAlchemyData(void);
-int __cdecl ahm_LoadAlchemyData(void);
+int ahm_LoadAlchemyDataIni(void);
+void ahm_ResetAlchemyState(int);
+int ahm_fio_SaveAlchemyData(void);
+int ahm_LoadAlchemyData(void);
 
 /* ADDRESS: GOLDDE 0x004d9650 */
-int __cdecl ahm_ReloadAlchemyPrototypes(int loadFromIni)
+int ahm_ReloadAlchemyPrototypes(int loadFromIni)
 {
 	if (loadFromIni != 0) {
 		if (ahm_LoadAlchemyDataIni() != 0) {

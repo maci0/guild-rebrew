@@ -19,7 +19,7 @@ extern unsigned int gm_ActionClassMaskLo;
 
 /* ADDRESS: GOLDTL 0x005cfd00 */
 /* ADDRESS: GOLDDE 0x005b1720 */
-int __cdecl gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
+int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
 {
 	BUILDING_PROTOTYPE* row;
 	int lo;

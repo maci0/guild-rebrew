@@ -7,10 +7,10 @@ typedef struct {
 	unsigned char b0 : 2;
 } S40fe50;
 
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040ec50 */
-int __cdecl SetTransient(S40fe50** a1, char* value)
+int SetTransient(S40fe50** a1, char* value)
 {
 	S40fe50* obj;
 

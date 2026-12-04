@@ -1,14 +1,14 @@
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl atoi(char*);
+char* gm_LookupEntityRecordById(int);
+int atoi(char*);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldValue(int, int, int, char*);
+void cm_RequestChangeAttribute(void);
 
 
 /* ADDRESS: GOLD 0x004b08e0 */
 /* ADDRESS: GOLDTL 0x004b0a20 */
 /* ADDRESS: GOLDDE 0x0049ed40 */
-int __cdecl hst_HandleStrafeKerker(int* record, int slot, char* arg)
+int hst_HandleStrafeKerker(int* record, int slot, char* arg)
 {
 	char c = 0;
 	char* e;

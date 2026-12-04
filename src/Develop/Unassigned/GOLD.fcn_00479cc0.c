@@ -1,7 +1,7 @@
 /* ADDRESS: GOLD 0x00479cc0 */
 // fcn_00479cc0: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }.
 
-void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e)
+void fcn_00479cc0(int a, int b, int c, int d, char* e)
 {
 	if (e != 0) {
 		*(int*) (e + 0x24) = a;
@@ -11,14 +11,14 @@ void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e)
 	}
 }
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
-unsigned short __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+void* m_alloc(unsigned int size, const char* tag);
+void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+unsigned short d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 
 #define shp_LightTable (*(unsigned short**) 0x6f0460)
 
 /* ADDRESS: GOLD 0x00479cf0 */
-int __cdecl shp_BuildLightTable(signed char bias)
+int shp_BuildLightTable(signed char bias)
 {
 	int i;
 	unsigned char red = 0;

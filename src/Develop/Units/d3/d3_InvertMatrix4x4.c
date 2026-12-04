@@ -1,8 +1,8 @@
 #include <math.h>
-void __cdecl d3_TransposeMatrix4x4(int*, int*);
+void d3_TransposeMatrix4x4(int*, int*);
 
 /* ADDRESS: GOLD 0x00454060 */
-void __cdecl d3_InvertMatrix4x4(float* a, float* out)
+void d3_InvertMatrix4x4(float* a, float* out)
 {
 	float p, q, r, s, t, u;
 	float first, determinant, scale;

@@ -1,11 +1,11 @@
-void __cdecl dd_BuildPixelChannelTables(unsigned int, unsigned int, unsigned int, unsigned int*);
-void __cdecl d3_InitFloorTileCache(unsigned int);
-void __cdecl d3_SetFloorTextureResolution(unsigned int);
-void __cdecl d3_BuildFloorTileAtlasCoordinates(float*);
+void dd_BuildPixelChannelTables(unsigned int, unsigned int, unsigned int, unsigned int*);
+void d3_InitFloorTileCache(unsigned int);
+void d3_SetFloorTextureResolution(unsigned int);
+void d3_BuildFloorTileAtlasCoordinates(float*);
 
 /* Inferred from the channel-table/cache/resolution/UV initialization sequence. */
 /* ADDRESS: GOLD 0x0043fe00 */
-void __cdecl d3_InitFloorTileRenderer(unsigned int count, unsigned int resolution,
+void d3_InitFloorTileRenderer(unsigned int count, unsigned int resolution,
     unsigned char mode, unsigned char option)
 {
     dd_BuildPixelChannelTables(*(unsigned int*)0xfe79fc, *(unsigned int*)0xfe7a00,

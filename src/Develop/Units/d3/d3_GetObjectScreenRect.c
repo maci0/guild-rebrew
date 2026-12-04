@@ -12,14 +12,14 @@ extern float d3_ProjectionDist, d3_ProjectionScaleY, d3_ViewportCenterX, g_1052b
 extern int g_1042570, g_1042574, d3_ViewportRight, d3_ViewportBottom;
 extern float d3_ViewportCenterY;
 
-void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
-void __cdecl d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
-void __cdecl d3_UpdateObjectCameraTransform(char* object, char* parent, int force);
+void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
+void d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
+void d3_UpdateObjectCameraTransform(char* object, char* parent, int force);
 
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x004486e0 */
-unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
+unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 {
 	float v[4];
 	float inv;
@@ -65,7 +65,7 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 	}
 	camera = d3_ActiveCamera;
 	d3_UpdateObjectCameraTransform(e, (e[0x210] & 0x80) ? 0 : camera, 0);
-	pts = (float*) (*(int (__cdecl **)(char*, char*, char*)) (*(char**) (owner + 0x10) + 0x1f4))(e, owner, *(char**) (e + 0x1ec) + 0x48);
+	pts = (float*) (*(int (**)(char*, char*, char*)) (*(char**) (owner + 0x10) + 0x1f4))(e, owner, *(char**) (e + 0x1ec) + 0x48);
 	rect[1] = 0x10000;
 	rect[0] = 0x10000;
 	rect[3] = -0x10000;
@@ -108,7 +108,7 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
  * bottom rectangle. */
 /* ADDRESS: GOLDTL 0x00443e10 */
 /* ADDRESS: GOLDDE 0x0043c0f0 */
-char __cdecl d3_GetObjectScreenRect(char* obj, int* rc)
+char d3_GetObjectScreenRect(char* obj, int* rc)
 {
 	float p[4];
 	float t;
@@ -155,7 +155,7 @@ char __cdecl d3_GetObjectScreenRect(char* obj, int* rc)
 	b = *(unsigned char*) (obj + 0x214) & 0x20;
 	cam = b != 0 ? (char*) 0 : d3_ActiveCamera;
 	d3_UpdateObjectCameraTransform(obj, cam, 0);
-	list = (char*) ((int (__cdecl*) (char*, char*, char*)) (*(int**) (sub + 0x318))[0x7c])(obj, sub, *(char**) (obj + 0x1ec) + 0x48);
+	list = (char*) ((int (*) (char*, char*, char*)) (*(int**) (sub + 0x318))[0x7c])(obj, sub, *(char**) (obj + 0x1ec) + 0x48);
 	rc[1] = 0x10000;
 	rc[0] = 0x10000;
 	rc[3] = -0x10000;

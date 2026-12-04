@@ -20,18 +20,18 @@ typedef struct Edge {
 	float k;
 } Edge;
 
-void __cdecl d3_LerpVec3(float* a, float* b, float t, float* out);
-void __cdecl d3_BuildEulerRotationMatrix(float* a, float* out);
-void __cdecl d3_MatrixToEulerAngles(float* a, float* b);
-void __cdecl d3_SetNodePosition(int obj, float* v);
-void __cdecl d3_SetObjectRotation(int obj, float* v);
-int __cdecl strcmp(const char* a, const char* b);
-char* __cdecl strcpy(char* a, const char* b);
+void d3_LerpVec3(float* a, float* b, float t, float* out);
+void d3_BuildEulerRotationMatrix(float* a, float* out);
+void d3_MatrixToEulerAngles(float* a, float* b);
+void d3_SetNodePosition(int obj, float* v);
+void d3_SetObjectRotation(int obj, float* v);
+int strcmp(const char* a, const char* b);
+char* strcpy(char* a, const char* b);
 
 
 
 /* Inferred name: blends bound object animation tracks into child poses. */
-void __cdecl d3_UpdateObjectTrackPose(int obj)
+void d3_UpdateObjectTrackPose(int obj)
 {
 	PathRec rec[4];
 	float left[0xc];

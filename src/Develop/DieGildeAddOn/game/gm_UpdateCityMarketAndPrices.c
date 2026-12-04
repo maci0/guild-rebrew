@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl gm_PackGameTime(int*, char*);
-void __cdecl gm_UpdateCityMarketStock(int);
-void __cdecl cm_SendRandomMarktSlotDelta(int);
-int __cdecl gm_CalcMarketPopulationDemand(int, int);
-int __cdecl gm_CalcMarketEntityDemand(int, int);
-float __cdecl gm_CalcMarketPriceFactor(int, int);
+void gm_PackGameTime(int*, char*);
+void gm_UpdateCityMarketStock(int);
+void cm_SendRandomMarktSlotDelta(int);
+int gm_CalcMarketPopulationDemand(int, int);
+int gm_CalcMarketEntityDemand(int, int);
+float gm_CalcMarketPriceFactor(int, int);
 /* DATA TODO: native .data virtual-tail city table0x7e3fa0 stride0x2f4,
  * city outputs0x7d6a60 stride0x2a90, item records through0x2a90;
  * 0x6f1bc5 current city byte, 0x1460ae0 state int. */
 /* ADDRESS: GOLD 0x004ff550 */
-void __cdecl gm_UpdateCityMarketAndPrices(int city, int* date)
+void gm_UpdateCityMarketAndPrices(int city, int* date)
 {
     char calendar[10];
     int year, month, tableOffset, count, index, lo, hi, value, previousYear, i;

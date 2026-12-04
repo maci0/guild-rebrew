@@ -42,14 +42,14 @@ extern unsigned char gm_ClientModeFlags;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(GAME_TIMESTAMP *, int, int, int);
-int __cdecl gm_CompareGameTime(GAME_TIMESTAMP *, GAME_TIMESTAMP *);
-void __cdecl cm_RequestRemoveCutscene(int);
+void gm_AddTime(GAME_TIMESTAMP *, int, int, int);
+int gm_CompareGameTime(GAME_TIMESTAMP *, GAME_TIMESTAMP *);
+void cm_RequestRemoveCutscene(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 /* ADDRESS: GOLDTL 0x004e6650 */
 /* ADDRESS: GOLDDE 0x004d2ea0 */
-int __cdecl cut_UpdateCutscenes(void)
+int cut_UpdateCutscenes(void)
 {
 	GAME_TIMESTAMP t;
 	int i;

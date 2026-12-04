@@ -7,7 +7,7 @@
 
 // SIZE 0x4c
 typedef struct {
-	void (__cdecl* handler)(CH_ACTION* t);
+	void (* handler)(CH_ACTION* t);
 	unsigned char kind;
 	char name[0x43];
 	int nargs;
@@ -17,7 +17,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDDE 0x0040b130 */
-CH_ACTION* __cdecl ch_CreateQueuedAction(char* e, void (__cdecl* done)(CH_ACTION* t), unsigned char level, int kind, ...)
+CH_ACTION* ch_CreateQueuedAction(char* e, void (* done)(CH_ACTION* t), unsigned char level, int kind, ...)
 {
 	CH_ACTION* t;
 	va_list ap;

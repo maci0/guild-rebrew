@@ -3,11 +3,11 @@
 
 extern int g_6b7d70;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-char* __cdecl sb_FindOldestUnusedSample(void);
-void __cdecl m_FreeTracked(void* p);
+char* sb_FindOldestUnusedSample(void);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDDE 0x0041f790 */
-int __cdecl sb_EnsureSampleMemory(int need)
+int sb_EnsureSampleMemory(int need)
 {
 	char* s;
 

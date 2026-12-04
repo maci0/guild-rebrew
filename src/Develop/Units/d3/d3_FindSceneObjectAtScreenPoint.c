@@ -20,11 +20,11 @@ typedef struct Ctx {
 #include "Develop/Units/d3/d3_camera.h"
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-char __cdecl d3_PickClosestObjectCallback(char*, char*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
+char d3_PickClosestObjectCallback(char*, char*);
 
 /* ADDRESS: GOLDDE 0x0043c040 */
-char* __cdecl d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
+char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
 {
 	float best;
 	Ctx ctx;

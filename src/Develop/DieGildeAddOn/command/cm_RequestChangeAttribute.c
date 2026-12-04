@@ -7,10 +7,10 @@ extern char cm_AttributePacketData[];
 
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b2d20 */
-void __cdecl cm_RequestChangeAttribute(void)
+void cm_RequestChangeAttribute(void)
 {
 	char buf[0x9c];
 

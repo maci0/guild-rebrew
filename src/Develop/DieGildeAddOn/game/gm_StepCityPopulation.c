@@ -21,10 +21,10 @@ extern float g_99ec14;
 extern float flt_0_0;
 extern double g_662ad8;
 
-int __cdecl gm_GetElapsedMinutes(Blob14* a, Blob14* b);
+int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
 
 /* ADDRESS: GOLDDE 0x004e7dd0 */
-void __cdecl gm_StepCityPopulation(void)
+void gm_StepCityPopulation(void)
 {
 	int r;
 	double lim;

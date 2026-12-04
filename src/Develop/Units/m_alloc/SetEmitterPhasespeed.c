@@ -2,7 +2,7 @@
 
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 #if defined(REBREW_GOLD)
 #define EMITTER_PHASESPEED_OFFSET 0x50
@@ -12,7 +12,7 @@ void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040eec0 */
 /* ADDRESS: GOLD 0x0040f1b0 */
-int __cdecl SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
+int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 {
 	char* e;
 	float fx;

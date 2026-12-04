@@ -1,4 +1,4 @@
-void __cdecl d2_ClearSurface(int a);
+void d2_ClearSurface(int a);
 
 #if defined(REBREW_GOLD)
 
@@ -11,7 +11,7 @@ extern int g_006ed938; /* 0x006ed938 */
 extern char s_005feb68[]; /* 0x005feb68 */
 extern char s_005feb3c[]; /* 0x005feb3c */
 
-void __cdecl ReportClientMessage(const char* msg);
+void ReportClientMessage(const char* msg);
 
 #else
 #include "Develop/client_types.h"
@@ -53,7 +53,7 @@ typedef struct Win {
 extern char s_67d844[];
 extern char s_67d818[];
 
-void __cdecl d2_ClearSurfaceRect(int a, int b, int c, int d, int e);
+void d2_ClearSurfaceRect(int a, int b, int c, int d, int e);
 typedef struct
 {
 	int i[0x3cc / 4];
@@ -63,16 +63,16 @@ extern int d2_ResourceOffset;
 extern char s_67d890[];
 extern char s_67d868[];
 
-int __cdecl d2_GetResourceData(int id);
-void __cdecl d2_LockSurface(int surf);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, int src, int mode);
-void __cdecl d2_UnlockSurface(int surf);
+int d2_GetResourceData(int id);
+void d2_LockSurface(int surf);
+void d2_DrawSpriteFromSet(int x, int y, int surf, int src, int mode);
+void d2_UnlockSurface(int surf);
 
 #endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00476700 */
-void __cdecl d2_ClearPaintbox(void)
+void d2_ClearPaintbox(void)
 {
 	GOLD_GUI_WINDOW* m;
 
@@ -91,7 +91,7 @@ void __cdecl d2_ClearPaintbox(void)
 #else
 /* ADDRESS: GOLDTL 0x00472e50 */
 /* ADDRESS: GOLDDE 0x00466010 */
-void __cdecl d2_ClearPaintbox(void)
+void d2_ClearPaintbox(void)
 {
 	char* m;
 
@@ -109,7 +109,7 @@ void __cdecl d2_ClearPaintbox(void)
 
 /* ADDRESS: GOLDTL 0x00472ea0 */
 /* ADDRESS: GOLDDE 0x00466060 */
-void __cdecl d2_ClearPaintboxRect(int a, int b, int c, int d)
+void d2_ClearPaintboxRect(int a, int b, int c, int d)
 {
 	Win* w;
 
@@ -126,7 +126,7 @@ void __cdecl d2_ClearPaintboxRect(int a, int b, int c, int d)
 }
 
 /* ADDRESS: GOLDTL 0x00472f10 */
-void __cdecl d2_DrawShape(int x, int y, int id)
+void d2_DrawShape(int x, int y, int id)
 {
 	D2_PAINTBOX_WIN* w;
 	int src;

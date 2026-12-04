@@ -4,20 +4,20 @@
 extern float d3_UnitAxisVectors[3];
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_TransposeMatrix4x4(int*, int*);
+void d3_TransposeMatrix4x4(int*, int*);
 #else
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
-void __cdecl d3_TransformPoint(char*, char*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
-void __cdecl sb_SetVoicePan(void*, int);
+void d3_TransformPoint(char*, char*, float*);
+float d3_SignedPlanarAngle(float*, float*);
+void sb_SetVoicePan(void*, int);
 
 
 /* Pans a sound source by the angle between the camera's forward axis and
  * the direction to the emitting object. */
 /* ADDRESS: GOLDTL 0x00418fb0 */
 /* ADDRESS: GOLDDE 0x00416cf0 */
-void __cdecl d3_UpdateSoundSourcePan(char* src)
+void d3_UpdateSoundSourcePan(char* src)
 {
 	float pos[4];
 	float fwd[4];

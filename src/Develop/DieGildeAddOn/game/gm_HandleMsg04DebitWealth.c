@@ -3,17 +3,17 @@
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_CalcPersonWealth(short);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_LookupEntityRecordById(int);
+int gm_MapEntityStatRange(int);
+int gm_RandomMod(int);
+int gm_CalcPersonWealth(short);
+void io_FormatTextBuffer(char*, int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6af0 */
 /* ADDRESS: GOLDDE 0x004a4d80 */
-int __cdecl gm_HandleMsg04DebitWealth(int* request)
+int gm_HandleMsg04DebitWealth(int* request)
 {
 	double d;
 	int* ent;

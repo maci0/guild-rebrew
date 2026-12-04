@@ -60,17 +60,17 @@ extern float g_1040c80[16];
 extern int d3_ActiveScene;
 extern char g_6b8000;
 
-void __cdecl d3_UpdateObjectCameraTransform(Ent*, char*, int);
+void d3_UpdateObjectCameraTransform(Ent*, char*, int);
 Mat* __stdcall fcn_005ebea2(Mat*, float*, Mat*);
 Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
 Plane* __stdcall fcn_005ee04a(Plane*, Plane*, Mat*);
 Plane* __stdcall fcn_005ed45f(void*, Plane*);
-void __cdecl d3_VisitSceneObjects(int, int, int, void (__cdecl*)(void), void*);
+void d3_VisitSceneObjects(int, int, int, void (*)(void), void*);
 
 
 /* ADDRESS: GOLDTL 0x00451df0 */
 /* ADDRESS: GOLDDE 0x004476a0 */
-void __cdecl d3_RenderPlanarReflections(Ent* e)
+void d3_RenderPlanarReflections(Ent* e)
 {
 	Plane p;
 	Mat m;

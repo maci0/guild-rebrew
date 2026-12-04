@@ -6,7 +6,7 @@ extern int nt_WsaInitialized;
 extern char g_6b7d44[];
 
 /* ADDRESS: GOLDTL 0x00420d20 */
-char *__cdecl nt_GetLocalIp(void)
+char *nt_GetLocalIp(void)
 {
     char host[512];
     WSADATA wsa;

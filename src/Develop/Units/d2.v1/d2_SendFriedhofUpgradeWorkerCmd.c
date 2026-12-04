@@ -34,13 +34,13 @@ extern char gm_EntitySlotTable[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl cm_SendCopyEntityData(Packet*);
+void io_FormatTextBuffer(void*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+void cm_SendCopyEntityData(Packet*);
 
 /* ADDRESS: GOLDDE 0x00575c20 */
-int __cdecl d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int level)
+int d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* worker, int level)
 {
 	Packet pkt;
 	char buf[0x400];

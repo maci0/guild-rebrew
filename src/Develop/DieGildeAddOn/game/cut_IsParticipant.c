@@ -2,10 +2,10 @@
 
 
 
-void* __cdecl gm_LookupEntityRecordById(int);
+void* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x004d2a50 */
-int __cdecl cut_IsParticipant(int id, unsigned char* cutscene)
+int cut_IsParticipant(int id, unsigned char* cutscene)
 {
 	int i;
 

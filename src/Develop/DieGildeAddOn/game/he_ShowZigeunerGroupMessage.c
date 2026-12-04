@@ -6,12 +6,12 @@ extern char* g_14b5a14;
 extern char* g_14b5a18;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005b2a40 */
 /* ADDRESS: GOLDDE 0x00597440 */
-void __cdecl he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
+void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 {
 	char buf[0x80];
 	char* e;

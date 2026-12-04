@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindStreamIndex(int);
+int msx_FindStreamIndex(int);
 typedef int (__stdcall* f)(int);
 
 extern int msx_Initialized;
-int __cdecl msx_GetStreamLoopCount(int streamHandle, int* output)
+int msx_GetStreamLoopCount(int streamHandle, int* output)
 {
 	int r = 0;
 

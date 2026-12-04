@@ -9,11 +9,11 @@ extern int sb_WaveDriver;
 extern SOUND_VOICE sb_DummyVoice;
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl msx_GetSampleStatus(int h);
-void __cdecl msx_InitSample(int h);
+int msx_GetSampleStatus(int h);
+void msx_InitSample(int h);
 
 /* ADDRESS: GOLDDE 0x0041f830 */
-Voice* __cdecl sb_AllocVoice(void)
+Voice* sb_AllocVoice(void)
 {
 	Voice* best;
 	int i;

@@ -13,20 +13,20 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-int __cdecl gm_CompareGameTime(void*, void*);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_GetOppositeStatIndex(int);
-void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl he_FreeAction(char*);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl cm_RequestSetEntityLevel(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl d2_CloseActionPopup(int);
+int gm_CompareGameTime(void*, void*);
+int gm_LookupEntityRecordById(int);
+int gm_MapEntityStatRange(int);
+int gm_GetOppositeStatIndex(int);
+void d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void he_FreeAction(char*);
+void d2_SetForm(int, int);
+void d2_CenterDialogWindows(int);
+int io_AppendText(char*, ...);
+void cm_RequestSetEntityLevel(int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void d3snd_QueueSound(int, int, char*, int, int);
+void d2_CloseActionPopup(int);
 
 #if defined(REBREW_GOLD)
 #define PASSED_ACCEPT_ACTION 0
@@ -36,7 +36,7 @@ void __cdecl d2_CloseActionPopup(int);
 
 /* ADDRESS: GOLDTL 0x00565350 */
 /* ADDRESS: GOLDDE 0x0054b4a0 */
-void __cdecl he_RunMeisterpruefungPassed(int action)
+void he_RunMeisterpruefungPassed(int action)
 {
 	ENTITY_SLOT* ent;
 	char* p;

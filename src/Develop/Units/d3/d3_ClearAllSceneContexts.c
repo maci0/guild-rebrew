@@ -10,13 +10,13 @@ extern char tp_ch_PathGrid[];
 
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_FreeQuadtreeNode(int);
-void __cdecl d3_ClearSceneState(void);
-void __cdecl gv_Free3Fields(int);
+void d3_SelectSceneContext(int, int);
+void d3_FreeQuadtreeNode(int);
+void d3_ClearSceneState(void);
+void gv_Free3Fields(int);
 
 /* ADDRESS: GOLDDE 0x004fb600 */
-void __cdecl d3_ClearAllSceneContexts(void)
+void d3_ClearAllSceneContexts(void)
 {
 	int i;
 

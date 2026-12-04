@@ -1,12 +1,12 @@
 
 
 
-int __cdecl gm_QueryEntitySum(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int  __cdecl d2_ShowModalMessageBox(void*, int);
+int gm_QueryEntitySum(int, int);
+void io_FormatTextBuffer(void*, int, ...);
+int  d2_ShowModalMessageBox(void*, int);
 
 /* ADDRESS: GOLDDE 0x0050f2d0 */
-int __cdecl gm_CheckEntityStock(void* entity, int amount, int item_id)
+int gm_CheckEntityStock(void* entity, int amount, int item_id)
 {
 	char buf[0x40];
 

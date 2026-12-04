@@ -30,10 +30,10 @@ struct frame_427070 {
 extern char* evt_CurrentScript;
 extern char g_14cb3b0[];
 
-void __cdecl evt_ReadToken(int lex, struct tok_427070* t);
-int __cdecl evt_EvaluateExpression(int a);
-int __cdecl evt_SeekSemicolon(void);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_ReadToken(int lex, struct tok_427070* t);
+int evt_EvaluateExpression(int a);
+int evt_SeekSemicolon(void);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 #define FRAME_427070 (*(struct frame_427070**) (evt_CurrentScript + 0xc28))
 #define LEX_427070 (*(int*) (evt_CurrentScript + 0x118))
@@ -43,7 +43,7 @@ void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 /* ADDRESS: GOLD 0x004287e0 */
 /* ADDRESS: GOLDTL 0x00427070 */
 /* ADDRESS: GOLDDE 0x00421ad0 */
-int __cdecl evt_ParseWhile(void)
+int evt_ParseWhile(void)
 {
 	struct tok_427070 t;
 	int pos;

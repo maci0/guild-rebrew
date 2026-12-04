@@ -34,19 +34,19 @@ float ai_DifficultyRate = 0.5f;
 extern unsigned char gm_ClientModeFlags;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
-int __cdecl sprintf(char*, char*, ...);
-void __cdecl ai_RepairMeisterObjects(char* e);
-int __cdecl gm_IsLocalSimEntity(AI_STEP_ENTITY* e);
+int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+int sprintf(char*, char*, ...);
+void ai_RepairMeisterObjects(char* e);
+int gm_IsLocalSimEntity(AI_STEP_ENTITY* e);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLD 0x0047e550 */
 /* ADDRESS: GOLDTL 0x0047da10 */
 /* ADDRESS: GOLDDE 0x0046c9d0 */
-void __cdecl ai_StepEntityTurns(void)
+void ai_StepEntityTurns(void)
 {
 	float f;
 	int n;

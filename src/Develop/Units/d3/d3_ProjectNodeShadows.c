@@ -35,23 +35,23 @@ typedef struct D3_SHADOW_CAMERA {
 
 typedef struct D3_SHADOW_QUERY_API {
 	char pad0[0x1f0];
-	float* (__cdecl* query)(char*, char*, char*);
+	float* (* query)(char*, char*, char*);
 } D3_SHADOW_QUERY_API;
 
-void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
-void __cdecl d3_TransformPoint(char*, char*, D3_SHADOW_PROJ_VEC4*);
-void __cdecl d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
-float __cdecl d3_GetShadowPlaneHeight(char*, char*, char*);
-unsigned char __cdecl d3_TestBoxAgainstFrustum(float*, int, int);
+void d3_UpdateObjectCameraTransform(char*, char*, int);
+void d3_TransformPoint(char*, char*, D3_SHADOW_PROJ_VEC4*);
+void d3_TransformDirection(char*, float*, D3_SHADOW_PROJ_VEC4*);
+float d3_GetShadowPlaneHeight(char*, char*, char*);
+unsigned char d3_TestBoxAgainstFrustum(float*, int, int);
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateNodeShadowMap(char*, char*, int);
+void d3_UpdateNodeShadowMap(char*, char*, int);
 #else
-void __cdecl d3_UpdateNodeShadowMap(char*, char*, int, float);
+void d3_UpdateNodeShadowMap(char*, char*, int, float);
 #endif
 
 /* ADDRESS: GOLDTL 0x00456ef0 */
 /* ADDRESS: GOLDDE 0x0044c6b0 */
-void __cdecl d3_ProjectNodeShadows(char* node)
+void d3_ProjectNodeShadows(char* node)
 {
 	D3_SHADOW_PROJ_VEC4 position;
 	D3_SHADOW_PROJ_VEC4 direction;
@@ -82,7 +82,7 @@ void __cdecl d3_ProjectNodeShadows(char* node)
 		d3_TransformPoint(s, s + 0x4c, &position);
 		d3_TransformDirection(s, d3_UnitAxisVectors, &direction);
 		h = d3_GetShadowPlaneHeight(node, ctx, s);
-		base = (*(float* (__cdecl**)(char*, char*, char*))
+		base = (*(float* (**)(char*, char*, char*))
 		    (*(char**)(ctx + 0x10) + 0x1f4))(node, ctx, *(char**) (node + 0x1ec) + 8);
 		q = base;
 		i = 8;

@@ -2,13 +2,13 @@
  * node into four quadrants until either the size limit or the recursion depth
  * limit is reached.  Leaves that survive one level are collapsed. */
 
-char __cdecl d3_ComputeObjectBounds(char* e, float* lo, float* hi);
-char* __cdecl d3_CollectObjectsInBounds(char* src, float* lo, float* hi);
-void __cdecl d3_FreeQuadtreeNode(char** n);
+char d3_ComputeObjectBounds(char* e, float* lo, float* hi);
+char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi);
+void d3_FreeQuadtreeNode(char** n);
 
 /* ADDRESS: GOLDTL 0x00454850 */
 /* ADDRESS: GOLDDE 0x0044a100 */
-void __cdecl d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
+void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
 {
 	float lo[4];
 	float hi[4];

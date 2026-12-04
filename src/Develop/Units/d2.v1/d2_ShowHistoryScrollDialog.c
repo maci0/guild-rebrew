@@ -17,19 +17,19 @@ extern char* d2_CurrentWindow;
 extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl hst_ReadNextChronicleEntry(char* name, char* text, int arg);
-int __cdecl d2_CreateScrollPerga(void);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-void __cdecl d2_UpdateScrollPerga(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyScrollPerga(void);
+int hst_ReadNextChronicleEntry(char* name, char* text, int arg);
+int d2_CreateScrollPerga(void);
+void d2_SetOverlayAnimation(int, int);
+int d2_SetForm(int k, int i);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+void d2_UpdateScrollPerga(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyScrollPerga(void);
 
 /* ADDRESS: GOLDTL 0x004b3810 */
 /* ADDRESS: GOLDDE 0x004a1b30 */
-void __cdecl d2_ShowHistoryScrollDialog(int arg)
+void d2_ShowHistoryScrollDialog(int arg)
 {
 	char text[0x1fb8];
 	char name[0x100];

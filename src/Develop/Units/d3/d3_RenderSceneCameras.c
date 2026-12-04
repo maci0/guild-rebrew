@@ -5,14 +5,14 @@ extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff[70];
 extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity[71];
 extern char str_Pos_6_2f_6_2f_6_2f_Intensity_i_s[44];
 extern int g_1041d0c;
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
-int __cdecl d3_SetActiveCamera(int);
-void __cdecl d3_RenderScene(int, int);
-int __cdecl d3_UpdateScene(int, int, int, int);
-int __cdecl sprintf(char*, char*, ...);
+void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
+int d3_SetActiveCamera(int);
+void d3_RenderScene(int, int);
+int d3_UpdateScene(int, int, int, int);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x004441c0 */
-void __cdecl d3_RenderSceneCameras(void)
+void d3_RenderSceneCameras(void)
 {
 	int v4;
 	int displayValue;

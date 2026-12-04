@@ -12,15 +12,15 @@ extern int g_6a25a8;
 int d2_HudTopBarWindowId = 0xffffffff;
 extern int g_6a2524;
 
-void __cdecl d2_DestroyElement(int h);
-void __cdecl d2_ReleaseSurface(int h);
-void __cdecl d2_FreeHudRectSlot(int h);
-void __cdecl d2_DestroyHudOverlay(void);
-void __cdecl d2_CloseWindow(int h);
-void __cdecl d2_DestroySelectionPanel(void);
+void d2_DestroyElement(int h);
+void d2_ReleaseSurface(int h);
+void d2_FreeHudRectSlot(int h);
+void d2_DestroyHudOverlay(void);
+void d2_CloseWindow(int h);
+void d2_DestroySelectionPanel(void);
 
 /* ADDRESS: GOLDDE 0x00510630 */
-void __cdecl d2_DestroyAllHudPanels(void)
+void d2_DestroyAllHudPanels(void)
 {
 	int i;
 

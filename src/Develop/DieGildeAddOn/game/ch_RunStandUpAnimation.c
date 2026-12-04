@@ -4,11 +4,11 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-int __cdecl ch_FinishAnimation(CH_ACTION* t);
+int ch_FinishAnimation(CH_ACTION* t);
 
 
 /* ADDRESS: GOLDDE 0x00405760 */
-void __cdecl ch_RunStandUpAnimation(CH_ACTION* t)
+void ch_RunStandUpAnimation(CH_ACTION* t)
 {
 	char* e;
 	char* s;

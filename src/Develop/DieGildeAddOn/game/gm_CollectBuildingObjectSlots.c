@@ -33,7 +33,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00505d00 */
 /* ADDRESS: GOLDDE 0x004f1080 */
-int __cdecl gm_CollectBuildingObjectSlots(unsigned char* building, BUILDING_SLOTS* out)
+int gm_CollectBuildingObjectSlots(unsigned char* building, BUILDING_SLOTS* out)
 {
 	BUILDING_TYPE_INFO* type;
 	int n1;

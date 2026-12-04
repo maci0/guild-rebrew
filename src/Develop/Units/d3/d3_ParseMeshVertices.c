@@ -11,12 +11,12 @@ typedef struct Vert {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl vfs_ReadConfigLine(void*);
-char* __cdecl strtok(char*, char*);
-double __cdecl atof(char*);
+char* vfs_ReadConfigLine(void*);
+char* strtok(char*, char*);
+double atof(char*);
 
 /* ADDRESS: GOLDDE 0x004433d0 */
-void __cdecl d3_ParseMeshVertices(void* r, char* o)
+void d3_ParseMeshVertices(void* r, char* o)
 {
 	int i;
 	char* line;

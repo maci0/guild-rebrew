@@ -19,10 +19,10 @@ extern Ctx g_6b8318;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-char __cdecl d3_PickClosestObjectCallback(char*, char*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
+char d3_PickClosestObjectCallback(char*, char*);
 
-Ctx* __cdecl d3_FindObjectsAtScreenPoint(float a, float b, int flags, int mask, int cam)
+Ctx* d3_FindObjectsAtScreenPoint(float a, float b, int flags, int mask, int cam)
 {
 	unsigned int i;
 

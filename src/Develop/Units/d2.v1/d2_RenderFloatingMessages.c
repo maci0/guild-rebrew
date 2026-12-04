@@ -1,8 +1,8 @@
 extern volatile int gm_GameTicks;
-void __cdecl d2_SetCurrentFont(int);
-unsigned char __cdecl d3_GetObjectScreenRect(char*, int*);
-void __cdecl d2_RenderWrappedText(int, int, int, int, int, char*, int);
-void __cdecl d2_AddSlotDirtyRect(int, int, int, int);
+void d2_SetCurrentFont(int);
+unsigned char d3_GetObjectScreenRect(char*, int*);
+void d2_RenderWrappedText(int, int, int, int, int, char*, int);
+void d2_AddSlotDirtyRect(int, int, int, int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern int g_77250c;
 typedef struct {
@@ -13,7 +13,7 @@ typedef struct {
 } MessageSlot;
 
 /* ADDRESS: GOLD 0x0052cf20 */
-void __cdecl d2_RenderFloatingMessages(void)
+void d2_RenderFloatingMessages(void)
 {
     MessageSlot* slots = (MessageSlot*) 0x761fc0;
     int i;

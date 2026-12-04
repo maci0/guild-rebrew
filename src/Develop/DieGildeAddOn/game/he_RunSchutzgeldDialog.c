@@ -22,21 +22,21 @@ extern int g_100f884;
 extern int d2_DialogButtonAction;
 extern int nt_ClientSocket;
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl d2_CloseActionPopup(int a);
-void __cdecl he_FreeAction(int a);
-int __cdecl gm_CompareGameTime(void* sel, int* out);
-void __cdecl d2_CreateActionPopupSlot(int a, int b, int c, char* caption, int d);
-int __cdecl main_GetLanguage(void);
-int __cdecl gm_AddTime(int* sel, int a, int b, int c);
-void __cdecl cm_SendSetHE(int a, int b);
-void __cdecl cm_RequestChangeBits(int a, int b, int c, int d, int e);
-void __cdecl d3snd_QueueSound(int a, int b, char* name, int c, int d);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void d2_CloseActionPopup(int a);
+void he_FreeAction(int a);
+int gm_CompareGameTime(void* sel, int* out);
+void d2_CreateActionPopupSlot(int a, int b, int c, char* caption, int d);
+int main_GetLanguage(void);
+int gm_AddTime(int* sel, int a, int b, int c);
+void cm_SendSetHE(int a, int b);
+void cm_RequestChangeBits(int a, int b, int c, int d, int e);
+void d3snd_QueueSound(int a, int b, char* name, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00553110 */
 /* ADDRESS: GOLDDE 0x005394c0 */
-void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
+void he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 {
 	BUILDING_RECORD* msg;
 	HE_ACTION_RECORD* actor;

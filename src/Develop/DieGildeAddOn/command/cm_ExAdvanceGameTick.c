@@ -22,18 +22,18 @@ extern int ai_DispatchedTradeCount;
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int __cdecl gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
-void __cdecl he_RunDueActions(void);
-void __cdecl gm_StepCityPopulation(void);
-void __cdecl gm_CollectPopulationStats(void);
-void __cdecl ai_UpdateAllEntityDrives(void);
-void __cdecl ai_EvaluateMeister(char*);
-void __cdecl ai_StepEntityTurns(void);
-void __cdecl gm_TickStampedItems(void);
-void __cdecl gm_UpdateGraveyardFlags(void);
+int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
+void he_RunDueActions(void);
+void gm_StepCityPopulation(void);
+void gm_CollectPopulationStats(void);
+void ai_UpdateAllEntityDrives(void);
+void ai_EvaluateMeister(char*);
+void ai_StepEntityTurns(void);
+void gm_TickStampedItems(void);
+void gm_UpdateGraveyardFlags(void);
 
 /* ADDRESS: GOLDDE 0x004b6c20 */
-int __cdecl cm_ExAdvanceGameTick(char* x, char* out)
+int cm_ExAdvanceGameTick(char* x, char* out)
 {
 	int i;
 

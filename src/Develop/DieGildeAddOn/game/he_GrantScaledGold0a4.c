@@ -5,12 +5,12 @@
 extern unsigned char gm_ActiveTownIndex;
 extern float flt_1_0;
 
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-double __cdecl gm_RandomFloat01(void);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
+float gm_GetSeasonPrice(int, unsigned char);
+double gm_RandomFloat01(void);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x00563ba0 */
-void __cdecl he_GrantScaledGold0a4(ENTITY_SLOT* e)
+void he_GrantScaledGold0a4(ENTITY_SLOT* e)
 {
 	float v;
 

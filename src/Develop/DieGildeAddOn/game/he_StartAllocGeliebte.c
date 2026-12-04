@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_AddTime(char*, int, int, int);
+int cm_SendSetHE(int, char*);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+int cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00556a20 */
 /* ADDRESS: GOLDDE 0x0053cdd0 */
-void __cdecl he_StartAllocGeliebte(char* action)
+void he_StartAllocGeliebte(char* action)
 {
 	ENTITY_SLOT* target;
 	ENTITY_SLOT* owner;

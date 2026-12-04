@@ -2,10 +2,10 @@
 
 
 
-int __cdecl msx_ReleaseWaveDriver(int*);
+int msx_ReleaseWaveDriver(int*);
 
 /* ADDRESS: GOLDDE 0x00424ce0 */
-int __cdecl msx_CloseAllWaveDrivers(void)
+int msx_CloseAllWaveDrivers(void)
 {
 	int r = 0;
 	int a;

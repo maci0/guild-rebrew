@@ -3,13 +3,13 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char*, ...);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_ClearWindowChildren(int, int);
+int io_AppendText(char*, ...);
+unsigned short gm_RandomMod(int);
+void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005858c0 */
-void __cdecl d2_RenderDialogIconsAndText(int a)
+void d2_RenderDialogIconsAndText(int a)
 {
 	int i;
 	int x;

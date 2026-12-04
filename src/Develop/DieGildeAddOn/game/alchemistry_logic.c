@@ -7,12 +7,12 @@
 #include "entity.h"
 
 
-int __cdecl gm_RandomMod(int range);
-void __cdecl gm_AddObjekt(int p1, int p2, int p3);
-void __cdecl gm_ObjectsAvailble(int season);
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_KillSpieler(unsigned int index, int param);
-void* __cdecl gm_NextEntityQueryMatch(void);
+int gm_RandomMod(int range);
+void gm_AddObjekt(int p1, int p2, int p3);
+void gm_ObjectsAvailble(int season);
+int gm_LookupEntityRecordById(int);
+void gm_KillSpieler(unsigned int index, int param);
+void* gm_NextEntityQueryMatch(void);
 extern float g_color_scale;
 extern int gm_NextObjectId;
 extern unsigned char g_current_season;
@@ -53,7 +53,7 @@ extern unsigned char g_alchemy_random_table[];
 #endif
 extern unsigned char g_alchemy_entity_table[928];
 
-int* __cdecl ahm_LookupEntityInTable(int);
+int* ahm_LookupEntityInTable(int);
 
 // SIZE 0x8
 typedef struct {
@@ -75,7 +75,7 @@ typedef struct {
 	PAIR entries[6];
 } TGT;
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 extern unsigned char g_connections[0x264264];
 
@@ -113,7 +113,7 @@ extern unsigned char g_connections[0x264264];
 
 /* ADDRESS: GOLDDE 0x0046cdb0 */
 /* ADDRESS: SERVERDE 0x1000b030 */
-void __cdecl ahm_ResetEntityState(void* a)
+void ahm_ResetEntityState(void* a)
 {
 	if (*(unsigned char*) ((char*) a + 2) == 1 ||
 	    *(unsigned char*) ((char*) a + 2) == 2) {
@@ -133,7 +133,7 @@ void __cdecl ahm_ResetEntityState(void* a)
 
 /* ADDRESS: GOLDDE 0x004d8ca0 */
 /* ADDRESS: SERVERDE 0x1000b080 */
-int __cdecl ahm_CheckFlag(void* a)
+int ahm_CheckFlag(void* a)
 {
 	char* rec;
 
@@ -160,7 +160,7 @@ int __cdecl ahm_CheckFlag(void* a)
  * server function calls them, so /OPT:REF discards them; their absolute fixups
  * still count toward LINK's .reloc reservation. */
 
-float __cdecl ahm_GetRecipeQuality(char* entity, int which)
+float ahm_GetRecipeQuality(char* entity, int which)
 {
 	if (ahm_CheckFlag(entity)) {
 		if (which == 0) {
@@ -180,7 +180,7 @@ float __cdecl ahm_GetRecipeQuality(char* entity, int which)
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int* __cdecl ahm_FindRecipeSlot(char* entity, int key)
+int* ahm_FindRecipeSlot(char* entity, int key)
 {
 	return ahm_FindRecipeSlotImpl(entity, key);
 }
@@ -188,7 +188,7 @@ int* __cdecl ahm_FindRecipeSlot(char* entity, int key)
 
 /* ADDRESS: GOLDTL 0x004ec960 */
 /* ADDRESS: GOLDDE 0x004d8db0 */
-int* __cdecl ahm_FindRecipeSlotImpl(char* entity, int key)
+int* ahm_FindRecipeSlotImpl(char* entity, int key)
 {
 	char* slots;
 	int i;
@@ -204,9 +204,9 @@ int* __cdecl ahm_FindRecipeSlotImpl(char* entity, int key)
 	}
 	return 0;
 } /* Preserve subsequent diagnostic line numbers. */
-int __cdecl ahm_HasFreeRecipeSeat(char* entity)
+int ahm_HasFreeRecipeSeat(char* entity)
 {
-	int __cdecl amt_CountTownHallSeats(char* entity);
+	int amt_CountTownHallSeats(char* entity);
 	int used;
 
 	if (ahm_CheckFlag(entity) == 0) {
@@ -216,7 +216,7 @@ int __cdecl ahm_HasFreeRecipeSeat(char* entity)
 	return (int) (ahm_GetRecipeQuality(entity, 2) * 6.0f) > used;
 }
 
-int __cdecl ahm_GetBrewTime(char* entity, char* recipe)
+int ahm_GetBrewTime(char* entity, char* recipe)
 {
 	int t;
 
@@ -224,12 +224,12 @@ int __cdecl ahm_GetBrewTime(char* entity, char* recipe)
 	return t - (int) (ahm_GetRecipeQuality(entity, 0) * t * 0.5f);
 }
 
-int __cdecl ahm_GetBrewTimeTenth(char* entity, char* recipe)
+int ahm_GetBrewTimeTenth(char* entity, char* recipe)
 {
 	return (int) (ahm_GetBrewTime(entity, recipe) * 0.1f);
 }
 
-float __cdecl ahm_GetBrewYield(char* entity, int* recipe_key, int* cap)
+float ahm_GetBrewYield(char* entity, int* recipe_key, int* cap)
 {
 	float quality;
 	float* slot;
@@ -256,7 +256,7 @@ float __cdecl ahm_GetBrewYield(char* entity, int* recipe_key, int* cap)
 	return (float) m / n * (1.0f - slot[1]);
 }
 
-float __cdecl ahm_GetQualityShare(char* entity, int which, int* cap)
+float ahm_GetQualityShare(char* entity, int which, int* cap)
 {
 	float q;
 	float d;
@@ -274,7 +274,7 @@ float __cdecl ahm_GetQualityShare(char* entity, int which, int* cap)
 	return d * ((float) m / n);
 }
 
-float __cdecl ahm_GetRecipeBonus(char* entity, int key)
+float ahm_GetRecipeBonus(char* entity, int key)
 {
 	float* slot;
 
@@ -297,21 +297,21 @@ float __cdecl ahm_GetRecipeBonus(char* entity, int key)
 #include "entity.h"
 
 
-int __cdecl gm_ResolveEntityById(void** dynamic, int zero1, int zero2, int id);
-int __cdecl gm_RandomMod(int range);
-float __cdecl gm_RandomQuadratic(void);
-void __cdecl gm_AddObjekt(int p1, int p2, int p3);
-void __cdecl gm_ObjectsAvailble(int season);
+int gm_ResolveEntityById(void** dynamic, int zero1, int zero2, int id);
+int gm_RandomMod(int range);
+float gm_RandomQuadratic(void);
+void gm_AddObjekt(int p1, int p2, int p3);
+void gm_ObjectsAvailble(int season);
 extern int gm_NextObjectId;
 extern unsigned char g_current_season;
 
 extern int g_citizen_count;
 extern unsigned char g_slot_table[2];
-extern unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-extern void __cdecl gm_RemoveObjectByType(int*, int);
-void* __cdecl m_alloc(unsigned int size, const char* source);
-void __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-void __cdecl ch_AssignHeadIcon(unsigned short*);
+extern unsigned short* gm_ff_Objekt(int, int, int, ...);
+extern void gm_RemoveObjectByType(int*, int);
+void* m_alloc(unsigned int size, const char* source);
+void init_SpawnBuildingCharacter(int, int, int, int, int);
+void ch_AssignHeadIcon(unsigned short*);
 /* Defined in alchemistry_logic2.c; same literal, same VA. */
 
 /* Allocates a new alchemy entity: resolves the parent building record,
@@ -325,7 +325,7 @@ void __cdecl ch_AssignHeadIcon(unsigned short*);
  * which spelling is load-bearing. */
 /* ADDRESS: SERVERDE 0x1000b0d0 */
 /* ADDRESS: GOLDDE 0x004da6d0 */
-unsigned int __cdecl ahm_ExAllocAlchemist(int cmd_payload)
+unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 {
 	void* dynamic;
 	int building_type;
@@ -613,7 +613,7 @@ ret_false:
 
 /* ADDRESS: GOLDDE 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
-int __cdecl ahm_ApplyColorComponent(char* color_cmd, char* target)
+int ahm_ApplyColorComponent(char* color_cmd, char* target)
 {
 	float val;
 	switch (*(int*) (color_cmd + 8)) {
@@ -645,7 +645,7 @@ int __cdecl ahm_ApplyColorComponent(char* color_cmd, char* target)
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000b540 */
-int __cdecl ahm_AllocateEntitySlot(int obj, int tgt, int src)
+int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 {
 	int i;
 	unsigned short* query;
@@ -669,13 +669,13 @@ int __cdecl ahm_AllocateEntitySlot(int obj, int tgt, int src)
 extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 extern unsigned char gm_ActiveTownIndex;
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void __cdecl gm_RefreshLocalMarketStock(int season);
+char* gm_QueryEntities(int a, int b, int c, int d, int e);
+void gm_RefreshLocalMarketStock(int season);
 
 /* ADDRESS: GOLDTL 0x004ee8c0 */
 /* ADDRESS: GOLD 0x004ecb30 */
 /* ADDRESS: GOLDDE 0x004dad00 */
-int __cdecl ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
+int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 {
 	int i;
 	char* query;
@@ -702,7 +702,7 @@ int __cdecl ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 
 /* ADDRESS: GOLDDE 0x004dad90 */
 /* ADDRESS: SERVERDE 0x1000b5d0 */
-int __cdecl ahm_SlotClearMatch(char* data, char* target, char* src)
+int ahm_SlotClearMatch(char* data, char* target, char* src)
 {
 	int i;
 	char* slot_ptr;
@@ -734,7 +734,7 @@ found:
 
 
 /* ADDRESS: SERVERDE 0x1000b640 */
-int __cdecl ahm_SearchAndSet(SRC* src, TGT* tgt)
+int ahm_SearchAndSet(SRC* src, TGT* tgt)
 {
 	int i;
 	for (i = 0; i < 6; i++) {
@@ -751,7 +751,7 @@ int __cdecl ahm_SearchAndSet(SRC* src, TGT* tgt)
 
 
 /* ADDRESS: SERVERDE 0x1000b680 */
-int __cdecl ahm_ClampFloatValue(float* arg1, float* arg2)
+int ahm_ClampFloatValue(float* arg1, float* arg2)
 {
 	float sum;
 	float clamp;
@@ -781,7 +781,7 @@ int __cdecl ahm_ClampFloatValue(float* arg1, float* arg2)
 
 
 /* ADDRESS: SERVERDE 0x1000b6e0 */
-int __cdecl ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
+int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 {
 	unsigned short* entity;
 	void* query_result;
@@ -818,7 +818,7 @@ int __cdecl ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_rec
 }
 
 #include "../loadsave/loadsave.h"
-void* __cdecl m_alloc(unsigned int allocSize, const char* groupTag);
+void* m_alloc(unsigned int allocSize, const char* groupTag);
 
 /* Allocates and initializes the alchemy info structure for
  * a building. Sets up recipe slots and ingredient storage. */
@@ -827,9 +827,9 @@ void* __cdecl m_alloc(unsigned int allocSize, const char* groupTag);
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x4eed10, discarded): writes the alchemist record of a building that ahm_AllocAhmInfo
  * sets up, or an empty record with id -1. */
-int __cdecl ahm_fio_SaveAhmInfo(void* file, char* obj)
+int ahm_fio_SaveAhmInfo(void* file, char* obj)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	char buf[0x3c];
 	char* data;
 	int i;
@@ -888,7 +888,7 @@ int __cdecl ahm_fio_SaveAhmInfo(void* file, char* obj)
 
 /* ADDRESS: GOLDDE 0x004db210 */
 /* ADDRESS: SERVERDE 0x1000b790 */
-int __cdecl ahm_AllocAhmInfo(void* stream, int arg2)
+int ahm_AllocAhmInfo(void* stream, int arg2)
 {
 	char buf[0x3c];
 	int i;
@@ -919,7 +919,7 @@ int __cdecl ahm_AllocAhmInfo(void* stream, int arg2)
 
 
 /* ADDRESS: SERVERDE 0x1000b8c0 */
-char* __cdecl ahm_InitRandomEntity(void)
+char* ahm_InitRandomEntity(void)
 {
 	unsigned int idx;
 	int counter;
@@ -955,7 +955,7 @@ found:
  * avatar records (FourCC key, name, state at +0xf2) start four bytes into
  * g_alchemy_random_table. */
 
-int __cdecl ahm_CountUnusedAvatars(void)
+int ahm_CountUnusedAvatars(void)
 {
 	int n;
 	unsigned int i;
@@ -969,7 +969,7 @@ int __cdecl ahm_CountUnusedAvatars(void)
 	return n;
 }
 
-unsigned char* __cdecl ahm_FindAvatar(int key)
+unsigned char* ahm_FindAvatar(int key)
 {
 	int i;
 
@@ -985,9 +985,9 @@ unsigned char* __cdecl ahm_FindAvatar(int key)
 
 /* Client-only (TL 0x4ef040, discarded): writes the avatar count and each avatar's key and state, the
  * records ahm_fio_LoadAvatars reads back. */
-int __cdecl ahm_fio_SaveAvatars(void* file)
+int ahm_fio_SaveAvatars(void* file)
 {
-	extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	unsigned int count;
 	unsigned int i;
 
@@ -1009,9 +1009,9 @@ int __cdecl ahm_fio_SaveAvatars(void* file)
 	return 1;
 }
 
-int __cdecl ahm_fio_LoadAvatars(void* file)
+int ahm_fio_LoadAvatars(void* file)
 {
-	int __cdecl sprintf(char* buffer, const char* format, ...);
+	int sprintf(char* buffer, const char* format, ...);
 	unsigned char state;
 	char fourcc[5];
 	unsigned int count;
@@ -1078,7 +1078,7 @@ int __cdecl ahm_fio_LoadAvatars(void* file)
 
 
 /* ADDRESS: SERVERDE 0x1000b930 */
-int* __cdecl ahm_LookupEntityInTable(int entity_id)
+int* ahm_LookupEntityInTable(int entity_id)
 {
 	int i;
 	int* table_cursor;
@@ -1093,7 +1093,7 @@ int* __cdecl ahm_LookupEntityInTable(int entity_id)
 
 /* Client-only alchemist trait and worker-pick helpers (discarded; see above). */
 
-float __cdecl ahm_CalcTraitBonus(int level, int percent, int count)
+float ahm_CalcTraitBonus(int level, int percent, int count)
 {
 	float step;
 	float sum;
@@ -1127,7 +1127,7 @@ float __cdecl ahm_CalcTraitBonus(int level, int percent, int count)
 	return sum;
 }
 
-void __cdecl ahm_CalcTraitLimits(int level, int* out)
+void ahm_CalcTraitLimits(int level, int* out)
 {
 	float base;
 	int i;
@@ -1147,9 +1147,9 @@ void __cdecl ahm_CalcTraitLimits(int level, int* out)
 	}
 }
 
-int __cdecl ahm_CanAffordUpgrade(char* entity, int level, int percent, int count, int* need_rank, int* need_money)
+int ahm_CanAffordUpgrade(char* entity, int level, int percent, int count, int* need_rank, int* need_money)
 {
-	int __cdecl gm_SumStoreCount(int store, int season);
+	int gm_SumStoreCount(int store, int season);
 
 	if (level >= 4) {
 		level = 4;
@@ -1178,7 +1178,7 @@ int __cdecl ahm_CanAffordUpgrade(char* entity, int level, int percent, int count
 	return 0;
 }
 
-void __cdecl ahm_GetLabUpgrades(char* lab, int* furnace, int* tools)
+void ahm_GetLabUpgrades(char* lab, int* furnace, int* tools)
 {
 	*tools = 0;
 	*furnace = 0;
@@ -1202,7 +1202,7 @@ void __cdecl ahm_GetLabUpgrades(char* lab, int* furnace, int* tools)
 	}
 }
 
-void __cdecl ahm_GetLabRisk(char* lab, float* explode, float* fail)
+void ahm_GetLabRisk(char* lab, float* explode, float* fail)
 {
 	float x;
 	float y;
@@ -1225,7 +1225,7 @@ void __cdecl ahm_GetLabRisk(char* lab, float* explode, float* fail)
 	*fail = y;
 }
 
-float __cdecl ahm_GetLabYieldFactor(char* lab)
+float ahm_GetLabYieldFactor(char* lab)
 {
 	float v;
 
@@ -1242,9 +1242,9 @@ float __cdecl ahm_GetLabYieldFactor(char* lab)
 	return v;
 }
 
-int __cdecl ahm_CountBusyWorkers(char* building)
+int ahm_CountBusyWorkers(char* building)
 {
-	int __cdecl cm_GetBuildingStatCount(unsigned char* building);
+	int cm_GetBuildingStatCount(unsigned char* building);
 	int n;
 	int c;
 	char* p;
@@ -1263,7 +1263,7 @@ int __cdecl ahm_CountBusyWorkers(char* building)
 	return c;
 }
 
-int __cdecl ahm_PickBestWorker(char* workers, int n)
+int ahm_PickBestWorker(char* workers, int n)
 {
 	char* best;
 	int best_sum;
@@ -1289,7 +1289,7 @@ int __cdecl ahm_PickBestWorker(char* workers, int n)
 	return best != 0 ? *(int*) best : -1;
 }
 
-int __cdecl ahm_CompareBestWorkers(char* a, int na, char* b, int nb)
+int ahm_CompareBestWorkers(char* a, int na, char* b, int nb)
 {
 	char* best_a;
 	char* best_b;
@@ -1343,7 +1343,7 @@ int __cdecl ahm_CompareBestWorkers(char* a, int na, char* b, int nb)
  * Returns the building type category for alchemy purposes. */
 
 
-int* __cdecl ahm_QueryEntityBuildingType(int arg1)
+int* ahm_QueryEntityBuildingType(int arg1)
 {
 	unsigned short* query;
 	int* entry;

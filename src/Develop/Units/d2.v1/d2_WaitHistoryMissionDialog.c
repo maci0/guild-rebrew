@@ -9,21 +9,21 @@ extern char gm_SelectedMissionIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl gm_LookupMissionSpec(int);
-char* __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(char*);
-void __cdecl d2_SetForm(char*, int);
-void __cdecl d2_RunMissionBriefingDialog(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(char*);
-void __cdecl d2_ShowMissionSpecDialog(int, int);
-void __cdecl d2_RunSpecialMissionDialog(int);
-void __cdecl d2_WaitHistoryMissionDialog(int);
+int gm_LookupMissionSpec(int);
+char* d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(char*);
+void d2_SetForm(char*, int);
+void d2_RunMissionBriefingDialog(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(char*);
+void d2_ShowMissionSpecDialog(int, int);
+void d2_RunSpecialMissionDialog(int);
+void d2_WaitHistoryMissionDialog(int);
 
 /* ADDRESS: GOLDTL 0x004b60e0 */
 /* ADDRESS: GOLDDE 0x004a4370 */
-void __cdecl d2_WaitHistoryMissionDialog(int flags)
+void d2_WaitHistoryMissionDialog(int flags)
 {
 	unsigned short* tab;
 	char* obj;

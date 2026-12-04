@@ -1,4 +1,4 @@
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 extern volatile int gm_GameTicks;
 /* Load the eight 0x170-byte render-object records from a save stream.  Older
    versions (before 0x10055) carry no rotation block, so the two rotation
@@ -38,7 +38,7 @@ extern char gm_CannonLastUpdateTime[];
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDE 0x004dbae0 */
-int __cdecl ls_LoadRenderSlots(void* file, int version)
+int ls_LoadRenderSlots(void* file, int version)
 {
     int i;
 

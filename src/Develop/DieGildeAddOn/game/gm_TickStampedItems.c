@@ -2,16 +2,16 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_LastStampedItemTime[];
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
-int __cdecl gm_LookupSpecialObject(int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl gm_IsLocalSimEntity(char*);
-void __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+int gm_GetElapsedMinutes(void*, void*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int);
+int gm_LookupSpecialObject(int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_StartFilteredEntitySearch(int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+int gm_IsLocalSimEntity(char*);
+void cm_SendSellObjekt(int, int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 extern char gm_EntitySlotTable[];
 extern int g_775320;
@@ -33,7 +33,7 @@ extern char str_NACHRICHTEN_HS_37[19];
 #endif
 /* ADDRESS: GOLDTL 0x005c6310 */
 /* ADDRESS: GOLDDE 0x005a8590 */
-void __cdecl gm_TickStampedItems(void)
+void gm_TickStampedItems(void)
 {
 	char text[0x400];
 	OBJECT_INSTANCE* item;

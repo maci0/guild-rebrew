@@ -1,6 +1,6 @@
-int __cdecl d3_DestroySky(int);
+int d3_DestroySky(int);
 
-void __cdecl d3_DestroyActiveSky(void)
+void d3_DestroyActiveSky(void)
 {
 	int h;
 

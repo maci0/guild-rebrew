@@ -1,9 +1,9 @@
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef void (__stdcall* f)(int, int, int);
 
 extern int msx_Initialized;
 /* ADDRESS: GOLDTL 0x0042aad0 */
-int __cdecl msx_GetSamplePositionMs(int a1, int a2)
+int msx_GetSamplePositionMs(int a1, int a2)
 {
 	int result = 0;
 

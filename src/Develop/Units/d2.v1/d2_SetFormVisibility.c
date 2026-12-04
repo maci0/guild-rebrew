@@ -29,14 +29,14 @@ typedef struct Slot {
 
 extern GuiObj g_00fb1020[];
 extern GuiEnt* g_00f8f080;
-void __cdecl d2_ApplyElementEnabled(int index, int value);
+void d2_ApplyElementEnabled(int index, int value);
 
 extern D2_FORM_RECORD d2_Forms[];
 extern char* d2_Controls;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475580 */
-void __cdecl d2_SetFormVisibility(int index, int value)
+void d2_SetFormVisibility(int index, int value)
 {
     GuiObj* object;
     int i;
@@ -55,7 +55,7 @@ void __cdecl d2_SetFormVisibility(int index, int value)
 #else
 /* ADDRESS: GOLDTL 0x00471af0 */
 /* ADDRESS: GOLDDE 0x00464ff0 */
-void __cdecl d2_SetFormVisibility(int formId, int visible)
+void d2_SetFormVisibility(int formId, int visible)
 {
 	Obj* form;
 	int i;

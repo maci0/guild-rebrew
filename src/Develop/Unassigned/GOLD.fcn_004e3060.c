@@ -1,13 +1,13 @@
 extern char str_BLACK[6];
-int __cdecl d2_CreateOverlaySprite(int, int, int, int, int, int, int);
-void __cdecl main_RunFrameLoop(int, int);
+int d2_CreateOverlaySprite(int, int, int, int, int, int, int);
+void main_RunFrameLoop(int, int);
 
 extern int cut_EventLoopFlags;
 extern int cut_SkipMode;
 extern short g_00fb9070;
 extern short g_00fb9072;
 /* ADDRESS: GOLD 0x004e3060 */
-void __cdecl fcn_004e3060(void)
+void fcn_004e3060(void)
 {
 	int r;
 

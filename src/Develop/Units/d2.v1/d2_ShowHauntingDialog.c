@@ -19,42 +19,42 @@ extern short gm_GameTimeTailWord;
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 
-void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
-int __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_InitPlayerBar(char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+void* d2_OpenTargetPicker(void*, char*, int, int);
+int d3_EndCameraAndUiMode(void);
+void d2_InitPlayerBar(char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 #if defined(REBREW_GOLD)
-void __cdecl d2_SetElementValue(int, int, int, int);
+void d2_SetElementValue(int, int, int, int);
 #define D2_SET_CONTROL_PROP d2_SetElementValue
 #else
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
 #define D2_SET_CONTROL_PROP d2_CreateGuiWindow
 #endif
-int __cdecl d2_GetControlValue(int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-void __cdecl d2_ShowModalMessageBox(int, int);
+int d2_GetControlValue(int);
+int d2_CheckActionBlocker(char*, int);
+void d2_ShowModalMessageBox(int, int);
 typedef struct F8 {
 	int mask;
 	int b;
 } F8;
 /* SIZE 0x8 */
-int __cdecl ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
+int ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
+int cm_SendCopyEntityData(void*);
+int cm_GetCommandStatus(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x0058f310 */
 /* ADDRESS: GOLDDE 0x00574fd0 */
-int __cdecl d2_ShowHauntingDialog(char* subject)
+int d2_ShowHauntingDialog(char* subject)
 {
 	int q[20];
 	char req[0xf8];

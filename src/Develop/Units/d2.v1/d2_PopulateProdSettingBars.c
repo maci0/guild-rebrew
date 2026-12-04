@@ -33,15 +33,15 @@ extern int d2_CurrentWindowId;
 extern char* d2_Controls;
 extern char* lpObjektePROT;
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetElementEnabled(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005b07a0 */
-void __cdecl d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
+void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 {
 	int i;
 	int h;

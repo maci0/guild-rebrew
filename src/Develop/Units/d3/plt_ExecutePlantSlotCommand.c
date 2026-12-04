@@ -6,13 +6,13 @@ extern unsigned char* lpGebaeudePROT;
 extern signed char d3_BuildingCategorySceneIndices[];
 
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
-int __cdecl plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
-char* __cdecl plt_FindRecord(void*, unsigned int, unsigned int);
-char* __cdecl plt_SetPlantMapSlot(void*, unsigned int, unsigned int, unsigned int, unsigned int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void __cdecl d3_SelectSceneContext(int, int);
+int plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
+char* plt_FindRecord(void*, unsigned int, unsigned int);
+char* plt_SetPlantMapSlot(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+void d3_SelectSceneContext(int, int);
 
-void __cdecl init_SetPflanzenMap(char*, int);
+void init_SetPflanzenMap(char*, int);
 
 
 #if defined(REBREW_GOLD)
@@ -23,7 +23,7 @@ void __cdecl init_SetPflanzenMap(char*, int);
 /* ADDRESS: GOLD 0x004c9520 */
 /* ADDRESS: GOLDTL 0x004ca0c0 */
 /* ADDRESS: GOLDDE 0x004b78a0 */
-int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
+int plt_ExecutePlantSlotCommand(int cmd, char* result)
 {
 	char status;
 	BUILDING_RECORD* entity;

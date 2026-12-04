@@ -34,41 +34,41 @@ extern int d2_CurrentWindowId; extern unsigned char gm_ActiveTownIndex; extern u
 #include <math.h>
 #include <string.h>
 
-float __cdecl gm_RandomFloat01(void);
-int __cdecl d3_FreeObjectAnimation();
-int __cdecl d3_SetNodePosition();
-int __cdecl d3_SetObjectRotation();
-int __cdecl CompareVector3WithinTolerance();
-int __cdecl d2_ClearWindowChildren();
-int __cdecl d2_LoadForm();
-int __cdecl d2_SetFormVisibility();
-int __cdecl d2_CenterDialogWindows();
-int __cdecl d2_DestroyForm();
-int __cdecl d2_GetWindowListItem();
-int __cdecl d2_SetForm();
-int __cdecl d2_SetOverlayAnimation();
-int __cdecl gm_ResolveWirtshausOffer();
-int __cdecl gm_IsDiceStageValid();
-int __cdecl gm_ExecuteDiceStage();
-int __cdecl ai_EvalBlackjackAction();
-int __cdecl gm_UpdateDiceGameState();
-int __cdecl cm_RequestTransferCurrencyNoKill();
-int __cdecl gm_NextEntityQueryMatch();
-int __cdecl gm_QueryEntities();
-int __cdecl gm_StartFilteredEntitySearch();
-int __cdecl gm_GetEntityTableEntry();
-int __cdecl gm_AmountToUnits(int a,unsigned char b);
-int __cdecl gm_CalcPersonWealth(unsigned short a);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl io_FormatTextBuffer();
-int __cdecl d3_AnimateCameraToStoredTransform();
-int __cdecl sv_ResetSelectionState();
-int __cdecl d2_InitWindowBounds();
-int __cdecl main_RunFrameLoop();
-int __cdecl d2_ShowWirtshausRules();
-int __cdecl d2_ShowWirtshausDiceStep();
-int __cdecl d2_ShowWirtshausRoundResult();
-void __cdecl d3_EndCameraAndUiMode(void);
+float gm_RandomFloat01(void);
+int d3_FreeObjectAnimation();
+int d3_SetNodePosition();
+int d3_SetObjectRotation();
+int CompareVector3WithinTolerance();
+int d2_ClearWindowChildren();
+int d2_LoadForm();
+int d2_SetFormVisibility();
+int d2_CenterDialogWindows();
+int d2_DestroyForm();
+int d2_GetWindowListItem();
+int d2_SetForm();
+int d2_SetOverlayAnimation();
+int gm_ResolveWirtshausOffer();
+int gm_IsDiceStageValid();
+int gm_ExecuteDiceStage();
+int ai_EvalBlackjackAction();
+int gm_UpdateDiceGameState();
+int cm_RequestTransferCurrencyNoKill();
+int gm_NextEntityQueryMatch();
+int gm_QueryEntities();
+int gm_StartFilteredEntitySearch();
+int gm_GetEntityTableEntry();
+int gm_AmountToUnits(int a,unsigned char b);
+int gm_CalcPersonWealth(unsigned short a);
+int io_AppendText(char*, ...);
+int io_FormatTextBuffer();
+int d3_AnimateCameraToStoredTransform();
+int sv_ResetSelectionState();
+int d2_InitWindowBounds();
+int main_RunFrameLoop();
+int d2_ShowWirtshausRules();
+int d2_ShowWirtshausDiceStep();
+int d2_ShowWirtshausRoundResult();
+void d3_EndCameraAndUiMode(void);
 
 #define v13 ((int *)(frame + 0x04))
 #define v14 (*(unsigned int *)(frame + 0x00))
@@ -96,7 +96,7 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005a1430 */
 /* ADDRESS: GOLDDE 0x005862b0 */
-void __cdecl d2_ShowWirtshausDialog(void)
+void d2_ShowWirtshausDialog(void)
 {
 	unsigned int *  v1;
 	int *  v10;

@@ -14,11 +14,11 @@ extern void* g_6b5c5c;
 char* ch_ActionQueuePool = 0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl m_FreeTracked(void* p);
-void __cdecl ch_DestroyCharacter(char* e);
+void m_FreeTracked(void* p);
+void ch_DestroyCharacter(char* e);
 
 /* ADDRESS: GOLDDE 0x0040aed0 */
-void __cdecl ch_ShutdownCharacters(void)
+void ch_ShutdownCharacters(void)
 {
 	int i;
 	char** p;

@@ -1,11 +1,11 @@
 
 
-void __cdecl d3_ReleaseTexture(int);
-int __cdecl d3_LoadOrReuseTexture(int, int, int, int);
-void __cdecl d3_LoadTextureSurfaceTl(int);
+void d3_ReleaseTexture(int);
+int d3_LoadOrReuseTexture(int, int, int, int);
+void d3_LoadTextureSurfaceTl(int);
 
 /* ADDRESS: GOLDDE 0x0044f190 */
-void __cdecl d3_SetSkyLayerTexture(void* a1, int assetName)
+void d3_SetSkyLayerTexture(void* a1, int assetName)
 {
 	int asset;
 

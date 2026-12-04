@@ -8,15 +8,15 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch();
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl gm_GenerateShuffledIndices(int, int*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch();
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void gm_GenerateShuffledIndices(int, int*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x00533ce0 */
-void __cdecl he_InitStreife(char* e)
+void he_InitStreife(char* e)
 {
 	int cand[8];
 	int order[8];

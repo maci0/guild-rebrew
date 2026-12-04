@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/client_scene_resources.h"
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 typedef struct SLOT_44 {
     char* record;
@@ -8,7 +8,7 @@ typedef struct SLOT_44 {
 } SLOT_44;
 
 /* ADDRESS: GOLD 0x0043f270 */
-void __cdecl d3_ShutdownFloorTileCache(void)
+void d3_ShutdownFloorTileCache(void)
 {
     unsigned int i;
     unsigned int count;

@@ -17,22 +17,22 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 extern unsigned char* lpGebaeudePROT;
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
 
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-char* __cdecl gm_FindBuildingOwner(unsigned char*);
-char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(char*);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+char* gm_FindBuildingOwner(unsigned char*);
+char* gm_FindBuildingPrimarySlot(unsigned char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x0055fd10 */
 /* ADDRESS: GOLDDE 0x00545ee0 */
-void __cdecl he_RunBuildingExpansion(char* u)
+void he_RunBuildingExpansion(char* u)
 {
 	OBJECT_INSTANCE* h;
 	int v;

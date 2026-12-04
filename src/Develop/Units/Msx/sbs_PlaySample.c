@@ -5,20 +5,20 @@ extern int sb_WaveDriver;
 extern char g_679010[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl _wfopen(char* path, char* mode);
-int __cdecl msx_AllocateSampleHandle(int handle, void* out);
-void __cdecl msx_InitSample(int handle);
-void __cdecl msx_StartSample(int handle);
-int __cdecl msx_SetSampleData(int handle, char* flag, void* data, int size);
-int __cdecl sbs_GetFileSize(char* path);
-int __cdecl sbs_GetAudioFormat(char* name);
-int __cdecl sbs_CountSetEntries(char* name);
-void* __cdecl sbs_FindSet(char* name);
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* pointer);
+char* _wfopen(char* path, char* mode);
+int msx_AllocateSampleHandle(int handle, void* out);
+void msx_InitSample(int handle);
+void msx_StartSample(int handle);
+int msx_SetSampleData(int handle, char* flag, void* data, int size);
+int sbs_GetFileSize(char* path);
+int sbs_GetAudioFormat(char* name);
+int sbs_CountSetEntries(char* name);
+void* sbs_FindSet(char* name);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* pointer);
 
 /* ADDRESS: GOLDTL 0x00425550 */
-int __cdecl sbs_PlaySample(char* name, char* ext)
+int sbs_PlaySample(char* name, char* ext)
 {
 	char path[0x104];
 	int result;

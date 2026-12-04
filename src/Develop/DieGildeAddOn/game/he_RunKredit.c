@@ -6,23 +6,23 @@ extern char str_empty[];
 /* Run the credit window state machine: validate the open request, refresh the
  * slot message and record the activity time stamp. */
 
-int __cdecl cm_GetCommandStatus(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_AccumulateTyped2(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl cm_SendSetHE(int, int);
-int __cdecl gm_CollectPaymentOrLiquidate(int, int, int, char*);
+int cm_GetCommandStatus(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int gm_LookupEntityRecordById(int);
+int gm_AccumulateTyped2(int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+int cm_SendSetHE(int, int);
+int gm_CollectPaymentOrLiquidate(int, int, int, char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl sprintf(char*, char*, int);
-void __cdecl he_FreeAction(int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void sprintf(char*, char*, int);
+void he_FreeAction(int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLD 0x0055c950 */
 /* ADDRESS: GOLDTL 0x00564b90 */
 /* ADDRESS: GOLDDE 0x0054ad40 */
-void __cdecl he_RunKredit(int loanEvent)
+void he_RunKredit(int loanEvent)
 {
 	char info[0x80];
 	char buf[0x400];

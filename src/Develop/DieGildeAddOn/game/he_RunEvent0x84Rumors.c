@@ -18,13 +18,13 @@ extern char* g_14ad590[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl he_FreeAction(char*);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00556210 */
-void __cdecl he_RunEvent0x84Rumors(char* u)
+void he_RunEvent0x84Rumors(char* u)
 {
 	switch (*(int*) (u + 0x70)) {
 	case -2:

@@ -41,16 +41,16 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_GetOppositeStatIndex(int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-float __cdecl gm_CalcActionCompletionTime(int, int*);
-void __cdecl cm_SendCopyEntityData(Msg*);
-void __cdecl gm_ModifyHealth(int, int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int gm_GetOppositeStatIndex(int);
+int he_StartHandlungSearch(int, int, int, int, int);
+float gm_CalcActionCompletionTime(int, int*);
+void cm_SendCopyEntityData(Msg*);
+void gm_ModifyHealth(int, int);
 
 /* ADDRESS: GOLDDE 0x00528880 */
-void __cdecl gm_UpdateEntityAgingAndTraining(int index)
+void gm_UpdateEntityAgingAndTraining(int index)
 {
 	float grade;
 	int info[4];

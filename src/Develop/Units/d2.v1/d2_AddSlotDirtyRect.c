@@ -4,7 +4,7 @@ extern int d2_ClipTop;
 extern int d2_DirtyMaxX;
 extern int d2_DirtyMinY;
 /* ADDRESS: GOLD 0x00468ea0 */
-void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
+void d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {
 	int slot;
 	int n;

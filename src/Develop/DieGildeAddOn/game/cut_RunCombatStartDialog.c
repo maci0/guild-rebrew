@@ -9,29 +9,29 @@ extern int d2_DialogCloseRequested;
 extern double dbl_0_75;
 extern double g_664108;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl cut_GetBuildingCombatType(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-float __cdecl gm_GetEntitySkill(char*, int);
-int __cdecl gm_GetScaledEntitySkill(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_FindRecordById(int);
-int __cdecl gm_CalcEntityInventoryStats(char*, int*);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_DrawPartyStoreItems(int, int, int);
-void __cdecl d2_DrawCombatParticipants(char*, int, int);
-int __cdecl d2_ShowMessageBox(char*, unsigned int);
-int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl gm_RandomMod(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void* gm_StartFilteredEntitySearch(int, int, int);
+int cut_GetBuildingCombatType(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+float gm_GetEntitySkill(char*, int);
+int gm_GetScaledEntitySkill(char*, int);
+int main_RunFrameLoop(void*, int);
+int gm_QueryEntities(int, int, ...);
+int gm_SearchTable67(int);
+int gm_FindRecordById(int);
+int gm_CalcEntityInventoryStats(char*, int*);
+float gm_GetSeasonPrice(int id, unsigned char a);
+int d2_GetWindowListItem(int, int, int);
+int d2_DrawPartyStoreItems(int, int, int);
+void d2_DrawCombatParticipants(char*, int, int);
+int d2_ShowMessageBox(char*, unsigned int);
+int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int unusedDefender, float scale);
+void d2_SetSlotVisibility(int, int);
+int gm_RandomMod(int);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_DestroyForm(int);
 
 /* Record buffer filled by gm_CalcEntityInventoryStats: two counts, a per-entry value table,
  * the id table and the weight table. */
@@ -57,7 +57,7 @@ struct item_table {
 
 /* ADDRESS: GOLDTL 0x004d5940 */
 /* ADDRESS: GOLDDE 0x004c2890 */
-unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
+unsigned int cut_RunCombatStartDialog(int dialogState)
 {
 	char str[1024];
 	char text[1024];

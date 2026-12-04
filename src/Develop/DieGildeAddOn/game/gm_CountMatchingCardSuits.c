@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x004a7710 */
-int __cdecl gm_CountMatchingCardSuits(int* indices, int a1)
+int gm_CountMatchingCardSuits(int* indices, int a1)
 {
 	int i;
 	int key;

@@ -36,19 +36,19 @@ extern PREDIGT_ENTITY gm_EntitySlotTable[];
 extern char gm_ActiveTownIndex;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
-int __cdecl gm_GetLawEntry(int idx, PREDIGT_LAW_STAT* dst);
-int __cdecl gm_GetBuildingTechEffect(char* a, int b, int c);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_RequestChangeFloat(int a1, int a2, float a3);
-float __cdecl gm_CalcSkillDuelScore(PREDIGT_ENTITY* a, PREDIGT_ENTITY* b, int k);
-void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+float gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
+int gm_GetLawEntry(int idx, PREDIGT_LAW_STAT* dst);
+int gm_GetBuildingTechEffect(char* a, int b, int c);
+float gm_RandomFloat01(void);
+int gm_CalcPersonWealth(unsigned short id);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_RequestChangeFloat(int a1, int a2, float a3);
+float gm_CalcSkillDuelScore(PREDIGT_ENTITY* a, PREDIGT_ENTITY* b, int k);
+void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x004fd4f0 */
 /* ADDRESS: GOLDDE 0x004e9020 */
-int __cdecl gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
+int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 {
 	float mult;
 	int count;

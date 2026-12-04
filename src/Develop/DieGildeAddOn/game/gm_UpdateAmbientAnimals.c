@@ -18,27 +18,27 @@ extern int g_7728e4;
 extern AMBIENT_ANIMAL_SLOT* g_7728e8;
 extern int g_7728ec;
 
-int __cdecl gm_GetSeason(char*);
-void __cdecl d3_SelectSceneContext(int, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-double __cdecl gm_RandomFloat01(void);
-AMBIENT_ANIMAL_SLOT* __cdecl gm_AllocAmbientAnimalSlot(void);
-void __cdecl gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT*);
-void __cdecl gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT*);
-void __cdecl gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT*);
-void __cdecl ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT*);
-void __cdecl gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT*);
-void __cdecl ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT*);
-void __cdecl ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT*, int);
-void __cdecl anm_UpdateCat(AMBIENT_ANIMAL_SLOT*);
-void __cdecl anm_UpdateSheep(AMBIENT_ANIMAL_SLOT*);
+int gm_GetSeason(char*);
+void d3_SelectSceneContext(int, int);
+unsigned short gm_RandomMod(unsigned short);
+double gm_RandomFloat01(void);
+AMBIENT_ANIMAL_SLOT* gm_AllocAmbientAnimalSlot(void);
+void gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT*);
+void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT*);
+void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT*);
+void ch_SpawnAmbientDog(AMBIENT_ANIMAL_SLOT*);
+void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT*);
+void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT*);
+void ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT*, int);
+void anm_UpdateCat(AMBIENT_ANIMAL_SLOT*);
+void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT*);
 
 
 /* Per-tick driver for the 32 ambient slots: may spawn one, then updates and
    retires the slot at the rotating cursor g_7728ec. */
 /* ADDRESS: GOLDTL 0x004bbd70 */
 /* ADDRESS: GOLDDE 0x004a9cc0 */
-void __cdecl gm_UpdateAmbientAnimals(void)
+void gm_UpdateAmbientAnimals(void)
 {
 	int saved;
 	int r;

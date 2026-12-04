@@ -4,11 +4,11 @@
 extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl evt_FindScriptById(int);
+int main_RunFrameLoop(void*, int);
+int evt_FindScriptById(int);
 
 /* ADDRESS: GOLDDE 0x004d0f30 */
-int __cdecl cut_WaitForScriptOrInput(int id, int(__cdecl* cb)(int), int arg)
+int cut_WaitForScriptOrInput(int id, int(* cb)(int), int arg)
 {
 	if (cut_SkipMode != 0)
 		return 0;

@@ -2,7 +2,7 @@ extern int d2_ClipLeft;
 extern int d2_ClipRight;
 extern int g_67d96c;
 extern unsigned short shp_HalfPixelMask16;
-void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
+void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
 	int rowStep;

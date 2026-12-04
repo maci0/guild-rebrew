@@ -7,12 +7,12 @@ typedef struct
 	int f30;
 } D3_BIN_POINT_BUF;
 
-int __cdecl fcn_004011f0(void* stream, void* dst);
-int __cdecl m_alloc(int flags, const char* name);
+int fcn_004011f0(void* stream, void* dst);
+int m_alloc(int flags, const char* name);
 
 /* ADDRESS: GOLDTL 0x0044df60 */
 /* ADDRESS: GOLDDE 0x00443c70 */
-void __cdecl d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
+void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
 {
 	fcn_004011f0(stream, &r->n);
 	if (r->n <= 0)

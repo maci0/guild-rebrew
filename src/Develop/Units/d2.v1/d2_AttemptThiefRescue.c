@@ -6,27 +6,27 @@ extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-float __cdecl gm_GetEntitySkill(char*, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-int __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl cm_SendBlockCharacter(int, int, int);
-int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void __cdecl d3_EndCameraAndUiMode(void);
-float __cdecl gm_RandomFloat01(void);
+int io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+int d2_CheckActionBlocker(char*, int);
+float gm_GetEntitySkill(char*, int);
+void cm_BeginPacketFieldDelta(char*, int);
+int cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestModifyHealth(int, int);
+void cm_SendBlockCharacter(int, int, int);
+int ch_StartMovement(int, int, int, char*, int, char*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int cm_SendSetHE(int, char*);
+void he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+void d3_EndCameraAndUiMode(void);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLD 0x005a5a60 */
 /* ADDRESS: GOLDTL 0x005aee90 */
 /* ADDRESS: GOLDDE 0x00593890 */
-void __cdecl d2_AttemptThiefRescue(char* rec)
+void d2_AttemptThiefRescue(char* rec)
 {
 	char text[0x400];
 	char line[0x400];

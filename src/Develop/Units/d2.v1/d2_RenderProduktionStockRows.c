@@ -5,20 +5,20 @@ extern int g_7798a0;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl gm_GetBuildingTypeCategory(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl gm_CollectBuildingStock(char*, void*, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowImage(int, int, int, int, int);
-void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DestroyElement(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_GetSeason(int*);
-int __cdecl main_GetLanguage(void);
+int gm_GetBuildingTypeCategory(int);
+void d2_SetForm(int, int);
+int gm_CollectBuildingStock(char*, void*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddWindowImage(int, int, int, int, int);
+void d2_SetControlText(int, int);
+void d2_SetElementFont(int, int);
+void d2_DestroyElement(int);
+int io_AppendText(char*, ...);
+int gm_GetSeason(int*);
+int main_GetLanguage(void);
 #include <stdlib.h>
 extern const double g_6629c8;
 extern int gm_GameTime;
@@ -37,7 +37,7 @@ typedef struct Stock {
 /* 16 building rows at 0x779160 (GOLD: 0x6f5320), stride 0x58. */
 #if defined(REBREW_GOLD)
 extern int gm_GameTimeHour;
-void __cdecl d2_DestroyGuiElement(int);
+void d2_DestroyGuiElement(int);
 #define g_row(i) ((char*) (0x6f5320 + (i) * 0x58))
 #define D2_WIN_FONT(idx) (*(short*) ((idx) * 0x3c4 + 0xf8f39c))
 #define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].resource_id)
@@ -86,7 +86,7 @@ void __cdecl d2_DestroyGuiElement(int);
 
 /* ADDRESS: GOLDTL 0x00595330 */
 /* ADDRESS: GOLDDE 0x0057adf0 */
-void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode)
+void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode)
 {
 	char numbuf[32];
 	char* slot;

@@ -11,28 +11,28 @@ typedef struct F8 {
 } F8;
 // SIZE 0x8
 
-int __cdecl d2_CheckActionBlocker(char* a1, int a2);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
-int __cdecl d2_LoadForm(int a1, int a2, char* text);
-void __cdecl d2_CenterDialogWindows(int a1);
-void __cdecl d2_SetOverlayAnimation(int a1, int a2);
-void __cdecl d2_SetForm(int a1, int a2);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int a1, int a2, int a3);
-int __cdecl main_RunFrameLoop(void* a1, int a2);
-void __cdecl d2_DestroyForm(int a1);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-int __cdecl d2_ShowModalMessageBox(void* a1, int a2);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestModifyHealth(int a1, int a2);
-void __cdecl gm_TryRecordCrime(int a1, int a2, int a3, int a4, int a5);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-void __cdecl sv_ClearObjectSelection(void);
+int d2_CheckActionBlocker(char* a1, int a2);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+int d2_LoadForm(int a1, int a2, char* text);
+void d2_CenterDialogWindows(int a1);
+void d2_SetOverlayAnimation(int a1, int a2);
+void d2_SetForm(int a1, int a2);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int a1, int a2, int a3);
+int main_RunFrameLoop(void* a1, int a2);
+void d2_DestroyForm(int a1);
+void io_FormatTextBuffer(char* buf, int id, ...);
+int d2_ShowModalMessageBox(void* a1, int a2);
+void cm_SendCopyEntityData(char* msg);
+void cm_RequestModifyHealth(int a1, int a2);
+void gm_TryRecordCrime(int a1, int a2, int a3, int a4, int a5);
+void d3snd_PlayWorkerOrderVoice(void);
+void sv_ClearObjectSelection(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ae6a0 */
 /* ADDRESS: GOLDDE 0x005930a0 */
-int __cdecl d2_RunEntfuehrungDialog(void* a0)
+int d2_RunEntfuehrungDialog(void* a0)
 {
 	char msg[0xf8];
 	char text[2048];

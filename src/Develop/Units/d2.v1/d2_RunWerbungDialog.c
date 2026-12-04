@@ -35,23 +35,23 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_privillegien_werbung2[22];
 
-int __cdecl gm_CalcWerbungSteps(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl cm_SendCopyEntityData(Packet*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputButtonFlags(int);
+int gm_CalcWerbungSteps(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int cm_SendCopyEntityData(Packet*);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void io_ClearInputButtonFlags(int);
 
 #if defined(REBREW_GOLD)
 #define WERBUNG_ACCEPT 0
 #define WERBUNG_FORM str_privillegien_werbung2
-int __cdecl gm_ComputeWerbungSteps(int, int);
-void __cdecl io_ClearInputAxes(int);
+int gm_ComputeWerbungSteps(int, int);
+void io_ClearInputAxes(int);
 #define gm_CalcWerbungSteps gm_ComputeWerbungSteps
 #define io_ClearInputButtonFlags io_ClearInputAxes
 #else
@@ -60,7 +60,7 @@ void __cdecl io_ClearInputAxes(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005b4590 */
-int __cdecl d2_RunWerbungDialog(unsigned short* target)
+int d2_RunWerbungDialog(unsigned short* target)
 {
 	Packet pkt;
 	int cost;

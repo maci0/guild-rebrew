@@ -1,7 +1,7 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 #pragma pack(push, 1)
 
@@ -16,7 +16,7 @@ typedef struct
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004b3c20 */
-void __cdecl cm_SendAssignOffice(ASSIGN_OFFICE_CMD* body)
+void cm_SendAssignOffice(ASSIGN_OFFICE_CMD* body)
 {
 	char buf[0x9c];
 

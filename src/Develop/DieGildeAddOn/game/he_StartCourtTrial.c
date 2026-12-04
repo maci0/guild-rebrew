@@ -3,18 +3,18 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-int __cdecl cm_RequestUpdateStraftatState(int, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+int cm_RequestUpdateStraftatState(int, int, int, int);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDTL 0x0054aa70 */
 /* ADDRESS: GOLDDE 0x00530f50 */
-void __cdecl he_StartCourtTrial(char* action)
+void he_StartCourtTrial(char* action)
 {
 	ENTITY_SLOT* accused;
 	char buf[0x100];

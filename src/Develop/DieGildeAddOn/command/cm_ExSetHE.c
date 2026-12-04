@@ -12,14 +12,14 @@ typedef struct Hdr14 {
 #pragma pack(pop)
 // SIZE 0xe
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
+char* he_StartHandlungSearch(int, int, int);
 
 /* Serializes one entity (cmd+0x14..cmd+0x3e) into the fresh record returned by
  * he_StartHandlungSearch and copies the 0xa0-byte message template into it. Native extent
  * is 244 bytes (ret at 0x004c9433); the stored 101-byte size is a stale split. */
 /* ADDRESS: GOLDTL 0x004c9340 */
 /* ADDRESS: GOLDDE 0x004b6b20 */
-int __cdecl cm_ExSetHE(char* cmd, char* result)
+int cm_ExSetHE(char* cmd, char* result)
 {
 	char buf[0x100];
 	char* p;

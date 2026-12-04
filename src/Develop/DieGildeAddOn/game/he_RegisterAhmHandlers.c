@@ -1,16 +1,16 @@
 
 
 
-int __cdecl he_RegisterHandler(int, void*, void*);
-void __cdecl he_RunAhmUnlockRecipe(void);
-void __cdecl he_StartAhmRefineRecipe(void);
-void __cdecl he_StartAhmBoostEssence(void);
+int he_RegisterHandler(int, void*, void*);
+void he_RunAhmUnlockRecipe(void);
+void he_StartAhmRefineRecipe(void);
+void he_StartAhmBoostEssence(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_RunAhmAction0x98(void);
-int __cdecl he_RegisterActionMeta(int, char*, int, int, int);
+void he_RunAhmAction0x98(void);
+int he_RegisterActionMeta(int, char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0055b830 */
-int __cdecl he_RegisterAhmHandlers(void)
+int he_RegisterAhmHandlers(void)
 {
 	if (he_RegisterHandler(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||
 	    he_RegisterHandler(0x96, (void*) he_StartAhmRefineRecipe, (void*) he_RunAhmRefineRecipe) != 0 ||

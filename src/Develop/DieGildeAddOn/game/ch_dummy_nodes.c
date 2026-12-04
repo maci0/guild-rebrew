@@ -8,15 +8,15 @@ typedef struct CH_DUMMY_PICKS {
 
 extern int d3_ActiveScene;
 
-void __cdecl d3_VisitSceneObjects(char*, int, int, void*, CH_DUMMY_PICKS*);
-int __cdecl ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
-int __cdecl ch_RandomIndex(unsigned short);
+void d3_VisitSceneObjects(char*, int, int, void*, CH_DUMMY_PICKS*);
+int ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
+int ch_RandomIndex(unsigned short);
 
 /* Original source-unit home is unproved; retained beside its selection caller. */
 /* ADDRESS: GOLD 0x00406340 */
 /* ADDRESS: GOLDTL 0x00406ee0 */
 /* ADDRESS: GOLDDE 0x00406080 */
-int __cdecl ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
+int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
 {
     char names[15][64] = {
         "dummy_WAIT", "dummy_FEGEN1", "dummy_FEGEN2", "dummy_FEGEN3",
@@ -43,7 +43,7 @@ int __cdecl ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
  * function at 0x407390 (632 bytes). */
 /* ADDRESS: GOLDTL 0x00407330 */
 /* ADDRESS: GOLDDE 0x004064d0 */
-char* __cdecl ch_SelectRandomDummy(void)
+char* ch_SelectRandomDummy(void)
 {
 	CH_DUMMY_PICKS p;
 

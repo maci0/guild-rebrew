@@ -3,13 +3,13 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char gm_EntitySlotTable[];
 
-int __cdecl amt_FindOfficeSlotByType(int, void*);
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int* __cdecl gm_LookupHistoricalEntry(int, int*);
+int amt_FindOfficeSlotByType(int, void*);
+unsigned short* gm_LookupEntityRecordById(int);
+int* gm_LookupHistoricalEntry(int, int*);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-void __cdecl cm_RequestKillSpieler(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+void cm_RequestKillSpieler(int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 struct HISTORICAL_OFFICE_SLOT {
 	int kind;
@@ -22,7 +22,7 @@ struct HISTORICAL_OFFICE_SLOT {
 /* ADDRESS: GOLD 0x004ace40 */
 /* ADDRESS: GOLDTL 0x004acf60 */
 /* ADDRESS: GOLDDE 0x0049b2a0 */
-void __cdecl amt_RetireExpiredRulers(void)
+void amt_RetireExpiredRulers(void)
 {
 	int out;
 	struct HISTORICAL_OFFICE_SLOT a;

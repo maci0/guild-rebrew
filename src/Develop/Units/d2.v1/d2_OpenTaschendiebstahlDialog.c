@@ -48,23 +48,23 @@ extern int io_RightButtonReleased;
 extern char* d2_VisitedBuilding;
 extern char s_6aa490[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-int __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl he_AssignActionSlot(int, int, int, char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+char* he_StartHandlungSearch(int, int, int, int, int, int, int);
+char* he_fn_Handlung(void);
+int cm_SendCopyEntityData(Packet*);
+void d3snd_PlayWorkerOrderVoice(void);
+int d2_ShowModalMessageBox(int, int);
+void he_AssignActionSlot(int, int, int, char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00592850 */
-int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e)
+int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 {
 	int r;
 	int btn1;

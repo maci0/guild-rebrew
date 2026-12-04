@@ -1,7 +1,7 @@
 
 
 
-extern void __cdecl m_FreeTracked(void* ptr);
+extern void m_FreeTracked(void* ptr);
 
 /* Frees a field slot's three allocations: the worker table at +0x1c, the
  * entry table at +0x20, then the slot itself.  The client's gv_UpgradeField
@@ -9,7 +9,7 @@ extern void __cdecl m_FreeTracked(void* ptr);
  * (0x45b790) frees belongs to a different structure. */
 
 /* ADDRESS: GOLDDE 0x004de350 */
-void __cdecl gv_FreeFieldAllocs(int* slot)
+void gv_FreeFieldAllocs(int* slot)
 {
 	if (slot == 0) {
 		return;

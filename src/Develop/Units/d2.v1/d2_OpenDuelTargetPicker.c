@@ -4,14 +4,14 @@ extern char g_5c0d90[];
 
 #include <string.h>
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_OpenTargetPicker(void*, void*, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_OpenTargetPicker(void*, void*, int, int);
+void d3_EndCameraAndUiMode(void);
 
 
 /* ADDRESS: GOLDTL 0x005c1090 */
 /* ADDRESS: GOLDDE 0x005a34d0 */
-void __cdecl d2_OpenDuelTargetPicker(int enabled)
+void d2_OpenDuelTargetPicker(int enabled)
 {
 	char buf[0x90];
 

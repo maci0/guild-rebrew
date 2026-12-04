@@ -1,7 +1,7 @@
 
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -16,16 +16,16 @@ typedef struct
 } Req;
 // SIZE 0x50
 
-int __cdecl d2_CheckOwnerBlocked(char*);
-void __cdecl d2_InitPlayerBar(char*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
+int d2_CheckOwnerBlocked(char*);
+void d2_InitPlayerBar(char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
+void d2_RestoreHudAfterDialog(void);
+void sv_ClearObjectSelection(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005920b0 */
-void __cdecl d2_StartEinbruchTargetSelect(char* building)
+void d2_StartEinbruchTargetSelect(char* building)
 {
 	Req req;
 	char text[0x80];

@@ -3,13 +3,13 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl he_StartHandlungSearch(int a1, int a2, int a3, int a4, int a5);
-void* __cdecl he_fn_Handlung(void);
-void __cdecl he_FreeAction(char* obj);
-void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+void* he_StartHandlungSearch(int a1, int a2, int a3, int a4, int a5);
+void* he_fn_Handlung(void);
+void he_FreeAction(char* obj);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 
 /* ADDRESS: GOLDTL 0x00551c20 */
-void __cdecl he_AllocTalentBoost(char* obj)
+void he_AllocTalentBoost(char* obj)
 {
 	char* otherAction;
 	unsigned int idx;

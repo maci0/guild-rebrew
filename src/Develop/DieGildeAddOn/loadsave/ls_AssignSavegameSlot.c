@@ -3,7 +3,7 @@
  * reference encodings. */
 /* ADDRESS: GOLDTL 0x005e0090 */
 /* ADDRESS: GOLDDE 0x005c15f0 */
-__declspec(naked) void __cdecl ls_AssignSavegameSlot(void)
+__declspec(naked) void ls_AssignSavegameSlot(void)
 {
 	__asm {
 		/* 0x005E0090  push ebx */

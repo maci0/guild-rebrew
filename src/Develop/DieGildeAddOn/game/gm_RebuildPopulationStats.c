@@ -2,10 +2,10 @@
 
 extern unsigned char g_slot_table[2];
 extern float flt_100_0;
-float __cdecl gm_GetEntityAge(int);
-int __cdecl gm_CheckEntityAgeLimit(int);
-float __cdecl gm_GetEntityHealth(void*);
-float __cdecl gm_GetEntityMaxHealth(void*);
+float gm_GetEntityAge(int);
+int gm_CheckEntityAgeLimit(int);
+float gm_GetEntityHealth(void*);
+float gm_GetEntityMaxHealth(void*);
 
 /* Views of the native 0x68-byte statistics block, not new storage. */
 #define POP_STATS_BYTES ((char*)0x91b500)
@@ -18,7 +18,7 @@ float __cdecl gm_GetEntityMaxHealth(void*);
 
 /* Inferred name; native Gold population statistics aggregation. */
 /* ADDRESS: GOLD 0x004fdfd0 */
-void __cdecl gm_RebuildPopulationStats(void)
+void gm_RebuildPopulationStats(void)
 {
 	char* p;
 	int i;

@@ -16,19 +16,19 @@ extern char* d2_CurrentWindow;
 extern char s_67d54c[];
 extern char s_67d7d0[];
 
-void __cdecl ReportClientMessage(char*);
-void __cdecl d2_LockSurface(void*);
-int __cdecl d3_UnlockSurfaceHandle(void*);
-int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
-void __cdecl d3_SafeReleaseSceneResource(void* tex);
-void* __cdecl d3_LoadTextureWithDefaultTint(const char* name, int a2);
-void __cdecl d2_UnlockSurface(void*);
+void ReportClientMessage(char*);
+void d2_LockSurface(void*);
+int d3_UnlockSurfaceHandle(void*);
+int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
+void d3_SafeReleaseSceneResource(void* tex);
+void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
+void d2_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
 extern GOLD_GUI_WINDOW d2_Windows[];
 
 /* ADDRESS: GOLD 0x00476210 */
-void __cdecl d2_Plot(int x, int y, int r, int g, int b)
+void d2_Plot(int x, int y, int r, int g, int b)
 {
 	GOLD_GUI_WINDOW* win;
 	int border;
@@ -80,7 +80,7 @@ extern Win_1015f40 d2_Windows[0x60];
 
 /* ADDRESS: GOLDTL 0x00472960 */
 /* ADDRESS: GOLDDE 0x00465b20 */
-void __cdecl d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
+void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 {
 	D2_WIN* w;
 

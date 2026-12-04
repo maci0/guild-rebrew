@@ -5,7 +5,7 @@ extern int io_PolledCursorState[];
 extern int io_ActiveInputState[];
 
 /* ADDRESS: GOLDDE 0x00410330 */
-void __cdecl io_ClearInputState(void)
+void io_ClearInputState(void)
 {
 	((int*)&io_ActiveCursorX)[6] = 0;
 	io_PolledCursorState[6] = 0;

@@ -58,14 +58,14 @@ extern char* d2_Controls;
 extern Row g_7e30c0[32];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int __cdecl d2_LoadForm(int a, int b, char* s);
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl d2_GetWindowListItem(int h, int a, int b);
-void __cdecl d2_SetFormVisibility(int h, int v);
-int __cdecl d2_AddWindowImage(int a, int b, int c, int d, int e);
+int d2_LoadForm(int a, int b, char* s);
+void d2_SetForm(int h, int mode);
+int d2_GetWindowListItem(int h, int a, int b);
+void d2_SetFormVisibility(int h, int v);
+int d2_AddWindowImage(int a, int b, int c, int d, int e);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDDE 0x005132d0 */
-void __cdecl d2_InitPlayerBar(int unused, char arg)
+void d2_InitPlayerBar(int unused, char arg)
 {
 	int owner;
 	int id;

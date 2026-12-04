@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl sb_CheckVoicePlaying(int);
+int sb_CheckVoicePlaying(int);
 
 extern int* evt_WaitingScriptTask;
 extern int* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x004110e0 */
 /* ADDRESS: GOLDDE 0x0040fee0 */
-void __cdecl WaitForSample(int* sample)
+void WaitForSample(int* sample)
 {
 	int handle;
 

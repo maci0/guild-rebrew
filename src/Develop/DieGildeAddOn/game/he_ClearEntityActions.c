@@ -8,14 +8,14 @@ struct bits {
 	unsigned char rest : 6;
 };
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_AbortActionIfFlag2(char*);
-void __cdecl cm_RequestUpdateStraftatState(int, int, int, int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+char* gm_LookupEntityRecordById(int);
+void he_AbortActionIfFlag2(char*);
+void cm_RequestUpdateStraftatState(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00541ee0 */
-void __cdecl he_ClearEntityActions(char* h)
+void he_ClearEntityActions(char* h)
 {
 	char* e;
 

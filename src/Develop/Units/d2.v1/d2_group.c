@@ -2,7 +2,7 @@
 extern volatile int gm_GameTicks;
 extern unsigned int g_772f70;
 extern int g_68bfcc;
-void __cdecl d2_SetElementEnabled(int, int);
+void d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	char pad0[0xc];
@@ -31,24 +31,24 @@ extern List8c_102cbc8 d2_RadioGroupItems[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_CreateRadioGroup(int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_BringFormToFront(int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CenterDialogWindows(int);
+int d2_CreateRadioGroup(int);
+void d2_AddToRadioGroup(int, int);
+void d2_SelectRadioGroup(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void *, int);
+void d2_UpdateRadioGroup(int);
+void d2_BringFormToFront(int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x004e53e0 */
 /* ADDRESS: GOLDTL 0x004e6e20 */
 /* ADDRESS: GOLDDE 0x004d35c0 */
-int __cdecl d2_UpdateProgressBar(int h, int total, int reset)
+int d2_UpdateProgressBar(int h, int total, int reset)
 {
 	int pct;
 	int v;
@@ -68,7 +68,7 @@ int __cdecl d2_UpdateProgressBar(int h, int total, int reset)
 
 /* ADDRESS: GOLDTL 0x004e6eb0 */
 /* ADDRESS: GOLDDE 0x004d3650 */
-int __cdecl d2_ShowMessageBox(char *text, unsigned int flags)
+int d2_ShowMessageBox(char *text, unsigned int flags)
 {
 	int mode;
 	int result;

@@ -1,9 +1,9 @@
 #include "Develop/Units/Msx/msx.h"
 
-int __cdecl msx_SetMasterVolume(int *handle, int volume);
+int msx_SetMasterVolume(int *handle, int volume);
 
 /* ADDRESS: GOLD 0x00423a50 */
-void __cdecl fcn_00423a50(int lautstaerke)
+void fcn_00423a50(int lautstaerke)
 {
     if (msx_AmbientDriver) {
         EnterCriticalSection(&msx_TrackLock);

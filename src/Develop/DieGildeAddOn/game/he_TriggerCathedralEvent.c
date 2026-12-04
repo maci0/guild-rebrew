@@ -40,12 +40,12 @@ struct msg {
 
 
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl cm_SendCopyEntityData(struct msg*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void cm_SendCopyEntityData(struct msg*);
 
-void __cdecl he_TriggerCathedralEvent(void)
+void he_TriggerCathedralEvent(void)
 {
 	struct msg m;
 	BUILDING_RECORD* e;

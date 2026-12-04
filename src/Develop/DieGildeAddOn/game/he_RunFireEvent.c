@@ -13,14 +13,14 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 
-int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl he_StartHandlungSearch(int, ...);
-int __cdecl he_FreeAction(char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_SendCopyEntityData(char*);
+int* d3snd_QueueSound(int, int, char*, int, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+void d3_TransformPoint(char*, char*, float*);
+char* he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, ...);
+int he_FreeAction(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x0056caf0 */
 /* ADDRESS: GOLDDE 0x00552af0 */
@@ -29,7 +29,7 @@ void __cdecl cm_SendCopyEntityData(char*);
  * target, state 2 drops that target and reports the removal, state 3
  * re-resolves an existing target and copies its clock position. States -2
  * and -1 share the release body. */
-void __cdecl he_RunFireEvent(char* a0)
+void he_RunFireEvent(char* a0)
 {
 	float best;
 	BUILDING_RECORD* found;

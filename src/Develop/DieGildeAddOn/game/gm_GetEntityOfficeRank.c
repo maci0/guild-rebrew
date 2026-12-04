@@ -2,12 +2,12 @@
 extern char gm_EntityIdField[];
 #include "Develop/client_types.h"
 
-int __cdecl amt_GetRoleTemplate(int idx, Rec18_68da68* out);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLDTL 0x00508f80 */
 /* ADDRESS: GOLDDE 0x004f4100 */
-int __cdecl gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
+int gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
 {
 	Rec18_68da68 rec;
 	int value;

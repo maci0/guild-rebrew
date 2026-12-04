@@ -8,21 +8,21 @@ extern char** g_779148;
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, void*, int);
-char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
-char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+void d3_VisitSceneObjectsUntilStopped(int, int, int, void*, int);
+char d3_CollectPrefixSceneObjects(char* e, char* pfx);
+void d3_TransformPoint(char* src, char* pos, float* out);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void d3_VisitSceneObjects(int, int, int, void*, int);
+char d3_CollectPrefixSceneObjects(char* e, char* pfx);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f880 */
-void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
+void d3_CollectUnusedSceneObjects(int a1, char** list)
 {
 	float pa[4];
 	float pb[4];
@@ -79,7 +79,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 #else
 /* ADDRESS: GOLDTL 0x00598150 */
 /* ADDRESS: GOLDDE 0x0057d900 */
-void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
+void d3_CollectUnusedSceneObjects(int a1, char** list)
 {
 	float pa[4];
 	float pb[4];

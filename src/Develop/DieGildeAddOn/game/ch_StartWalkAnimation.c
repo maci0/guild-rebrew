@@ -18,12 +18,12 @@ struct anim_409ae0 {
 
 extern char ch_SceneDebugSwitch;
 
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
+void d3_RemoveObjectAnimation(char*, char*);
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-void __cdecl d3_RemoveObjectAnim(void*);
-void __cdecl ch_EnsureCharacterMeshes(char*);
-void __cdecl m_FreeTracked(void*);
+void d3_RemoveObjectAnim(void*);
+void ch_EnsureCharacterMeshes(char*);
+void m_FreeTracked(void*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 
@@ -31,7 +31,7 @@ void __cdecl m_FreeTracked(void*);
  * pulling) motion and scales its speed to the event's step time. */
 /* ADDRESS: GOLDTL 0x00409ae0 */
 /* ADDRESS: GOLDDE 0x004089e0 */
-int __cdecl ch_StartWalkAnimation(char* ev, char* step)
+int ch_StartWalkAnimation(char* ev, char* step)
 {
 	char* obj;
 	float scale;

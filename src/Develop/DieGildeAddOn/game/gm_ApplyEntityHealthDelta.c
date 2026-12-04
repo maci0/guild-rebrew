@@ -1,4 +1,4 @@
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -39,16 +39,16 @@ extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 
 
-int __cdecl cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
-void __cdecl cm_SendSetAttribute(void);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeFloat(int a1, int a2, float a3);
+int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
+void cm_SendSetAttribute(void);
+void cm_SendCopyEntityData(char* msg);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeFloat(int a1, int a2, float a3);
 
 /* ADDRESS: GOLDTL 0x004ff210 */
 /* ADDRESS: GOLDDE 0x004eac20 */
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta)
+float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 {
 	char dead;
 	float res;

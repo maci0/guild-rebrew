@@ -8,12 +8,12 @@ extern char gm_EntitySlotTable[];
 extern int g_14abb58;
 extern char g_6aae28[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0058dc30 */
-void __cdecl d2_RunStadtkasseMenu(int building)
+void d2_RunStadtkasseMenu(int building)
 {
 	int x;
 

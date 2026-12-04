@@ -14,7 +14,7 @@ typedef struct Slot {
 extern int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x00435870 */
-void __cdecl d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
+void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 {
 	char* rec;
 	int n;
@@ -38,7 +38,7 @@ extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDTL 0x00435630 */
 /* ADDRESS: GOLDDE 0x0042ebf0 */
-void __cdecl d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
+void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 {
 	Slot* slots;
 	int i;

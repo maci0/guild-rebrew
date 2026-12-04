@@ -15,7 +15,7 @@ extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* ch_ContextCharacters[32];
 
-void __cdecl ch_RefreshContextCharacters(void)
+void ch_RefreshContextCharacters(void)
 {
 	int self;
 	int n;

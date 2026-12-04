@@ -11,7 +11,7 @@ extern volatile int g_006333cc;
 extern int g_6b7d70;
 extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
-extern int __cdecl sb_EnsureSampleMemory(int need);
+extern int sb_EnsureSampleMemory(int need);
 
 typedef struct {
 	unsigned int offset;
@@ -35,7 +35,7 @@ typedef struct
 #if defined(REBREW_GOLD)
 /* DATA TODO: 0x633190 (sample mem limit), 0x633194 (MemUsed), 0x1460920 (log buffer) */
 /* ADDRESS: GOLD 0x00426660 */
-int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
+int sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 {
 	FILE* f;
 	unsigned char hdr[12];
@@ -123,7 +123,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
-int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
+int sb_LoadEntry(char *a0, SB_LOAD *loadState)
 {
     FILE *f;
     unsigned char hdr[12];

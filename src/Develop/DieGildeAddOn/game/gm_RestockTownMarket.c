@@ -4,13 +4,13 @@ extern double g_6628f0;
 extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-char* __cdecl gm_FindCityItemHolder(int id);
-double __cdecl gm_RandomFloat01(char a, int b);
-void __cdecl cm_SendSellObjekt(int a, int b, int c, int d);
+char* gm_FindCityItemHolder(int id);
+double gm_RandomFloat01(char a, int b);
+void cm_SendSellObjekt(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00515340 */
 /* ADDRESS: GOLDDE 0x004ffdb0 */
-void __cdecl gm_RestockTownMarket(int idx)
+void gm_RestockTownMarket(int idx)
 {
 	char* rec;
 	char* p;

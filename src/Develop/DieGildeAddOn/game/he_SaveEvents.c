@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/event_deal.h"
-unsigned int __cdecl vfs_fwrite(void* data, int size, int count, void* stream);
+unsigned int vfs_fwrite(void* data, int size, int count, void* stream);
 
 #pragma pack(1)
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -35,7 +35,7 @@ extern HE_AP_EVENT he_ApEvents[256];
 
 /* ADDRESS: GOLDTL 0x00520d90 */
 /* ADDRESS: GOLDDE 0x0050a060 */
-int __cdecl he_SaveEvents(void* stream)
+int he_SaveEvents(void* stream)
 {
 	int count;
 	int i;

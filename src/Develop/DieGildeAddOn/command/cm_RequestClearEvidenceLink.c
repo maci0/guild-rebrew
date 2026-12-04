@@ -1,6 +1,6 @@
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -11,7 +11,7 @@ typedef struct
 // SIZE 0xc
 
 /* ADDRESS: GOLDDE 0x004b3290 */
-void __cdecl cm_RequestClearEvidenceLink(int key, int owner, int unused)
+void cm_RequestClearEvidenceLink(int key, int owner, int unused)
 {
 	char buf[0x9c];
 

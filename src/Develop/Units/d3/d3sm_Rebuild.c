@@ -8,15 +8,15 @@ typedef struct {
 	float mx[4];
 } D3SM_BBOX;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-void __cdecl d3sm_AccumulateObjectBounds(void);
-void __cdecl d3sm_DrawMeshTriangles(void);
-void __cdecl d3sm_BuildFromTerrain(int*, int*);
-void __cdecl d3_RelabelMatchingCells(int*, int, int);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3sm_AccumulateObjectBounds(void);
+void d3sm_DrawMeshTriangles(void);
+void d3sm_BuildFromTerrain(int*, int*);
+void d3_RelabelMatchingCells(int*, int, int);
 
 /* ADDRESS: GOLDTL 0x0045b290 */
 /* ADDRESS: GOLDDE 0x00450350 */
-void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
+void d3sm_Rebuild(int* m, unsigned char* t)
 {
 	D3SM_BBOX box;
 	float pts[8][4];

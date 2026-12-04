@@ -2,11 +2,11 @@ __declspec(dllimport) int __stdcall AIL_set_sample_loop_count(int, int);
 extern int msx_Initialized;
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef int (__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425130 */
-int __cdecl msx_SetSampleLoopCount(int a1, int a2)
+int msx_SetSampleLoopCount(int a1, int a2)
 {
 	int r = 0;
 

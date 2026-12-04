@@ -3,7 +3,7 @@ extern float d3_ProjectionDist;
 extern float d3_ViewportCenterX;
 extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x0045f160 */
-char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
+char d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 {
 	int x;
 	int y;
@@ -34,9 +34,9 @@ char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, flo
 	return 1;
 }
 
-void __cdecl d3_TransposeMatrix4x4(float*, float*);
+void d3_TransposeMatrix4x4(float*, float*);
 
-char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
+char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 {
 	float px, py, pz;
 	float nx, ny;

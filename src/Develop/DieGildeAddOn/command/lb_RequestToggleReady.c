@@ -15,12 +15,12 @@ typedef struct {
 	char pad1c[0x80];
 } msg9c;
 
-int __cdecl cm_EnqueueClientPacket(msg9c*);
+int cm_EnqueueClientPacket(msg9c*);
 
 /* ADDRESS: GOLD 0x004cd650 */
 /* ADDRESS: GOLDTL 0x004ce210 */
 /* ADDRESS: GOLDDE 0x004bb9b0 */
-int __cdecl lb_RequestToggleReady(int a1)
+int lb_RequestToggleReady(int a1)
 {
 	info8 info;
 	msg9c m;

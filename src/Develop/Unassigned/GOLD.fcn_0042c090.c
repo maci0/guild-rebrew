@@ -1,9 +1,9 @@
-int __cdecl fcn_0042c2c0(int);
+int fcn_0042c2c0(int);
 typedef void (__stdcall *F)(int, int);
 
 extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042c090 */
-int __cdecl fcn_0042c090(int a1, int a2)
+int fcn_0042c090(int a1, int a2)
 {
 	int r;
 

@@ -3,11 +3,11 @@
 extern char* sbs_BankManager;
 extern int g_6b7d6c;
 
-int __cdecl sbs_RemoveSetSamples(char* set, char* name);
-void __cdecl m_FreeTracked(void* p);
+int sbs_RemoveSetSamples(char* set, char* name);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00424040 */
-int __cdecl sbs_FreeSampleBank(char* name)
+int sbs_FreeSampleBank(char* name)
 {
 	char* e;
 	int ret = 0;

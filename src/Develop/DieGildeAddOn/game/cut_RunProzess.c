@@ -9,56 +9,56 @@ extern char cut_TrialVerdicts[];
 extern char g_9b1210[];
 extern char g_9b156c[];
 
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-void __cdecl d2_SetFormVisibilityIfAllowed(int k, int flag);
-void __cdecl cut_StartSceneCutscene(char* scene);
-int __cdecl gs_CollectStraftatenByState(int key, int* out);
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl evt_StartGfxScript(int a1, int a2);
-void __cdecl cut_WaitForScript(int a1);
-int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char* name, int a2);
-int __cdecl d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
-int __cdecl msx_StartAmbientTrack(char* snd, int flag);
-int __cdecl cut_RandMod(int n);
-void __cdecl msx_StartMusicIfAllowed(char* snd);
-int __cdecl sb_CheckVoicePlaying(int a1);
-void __cdecl cut_WaitTicks(int dur);
-void __cdecl d2_SetForm(int k, int i);
-int __cdecl gm_CalcTrialCourtFee(unsigned short* a, unsigned short* b);
-unsigned int* __cdecl gm_SelectEntityHeadSet(unsigned int a0);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl sprintf(char*, const char*, ...);
-unsigned int __cdecl strlen(const char*);
-float __cdecl gm_CalcEntityFavor(unsigned int a, unsigned int b, unsigned int c);
-int __cdecl d3snd_QueueSoundIfAllowed(int a1, int a2, char* s, int a4, int a5);
+int gm_GetLawEntry(int idx, void* dst);
+void d2_SetFormVisibilityIfAllowed(int k, int flag);
+void cut_StartSceneCutscene(char* scene);
+int gs_CollectStraftatenByState(int key, int* out);
+char* gm_LookupEntityRecordById(int id);
+int evt_StartGfxScript(int a1, int a2);
+void cut_WaitForScript(int a1);
+int sb_LoadLocalizedSampleBankIfAllowed(char* name, int a2);
+int d3snd_PlaySoundEffectIfAllowed(int a1, int a2, char* name, int mode);
+int msx_StartAmbientTrack(char* snd, int flag);
+int cut_RandMod(int n);
+void msx_StartMusicIfAllowed(char* snd);
+int sb_CheckVoicePlaying(int a1);
+void cut_WaitTicks(int dur);
+void d2_SetForm(int k, int i);
+int gm_CalcTrialCourtFee(unsigned short* a, unsigned short* b);
+unsigned int* gm_SelectEntityHeadSet(unsigned int a0);
+int io_AppendText(char*, ...);
+int sprintf(char*, const char*, ...);
+unsigned int strlen(const char*);
+float gm_CalcEntityFavor(unsigned int a, unsigned int b, unsigned int c);
+int d3snd_QueueSoundIfAllowed(int a1, int a2, char* s, int a4, int a5);
 
-int __cdecl gm_CalcTrialTortureFee(int a, int b);
-int __cdecl gm_CalcTrialTortureRounds(void* m);
-void __cdecl cut_EvaluateTortureStep(void* m);
-int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
-void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl gm_HasActiveSpecialObject(int a, int b);
-void __cdecl gm_ValidateProzessCharge(int a, int b);
-void __cdecl cut_FormatProzessPunishment(int a, int b, char* s);
-void __cdecl cut_ExecuteProzessPunishment(int a, int b, int c, int d, int e);
-int* __cdecl gm_GetEntityTableEntry(int a);
-void __cdecl gm_IncrementMissionActionCount(int a, int b);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
-void __cdecl d3snd_StopTrackedVoices(void);
-void __cdecl msx_StopAmbientTrack(int a);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl cut_UnloadSampleBank(int a);
+int gm_CalcTrialTortureFee(int a, int b);
+int gm_CalcTrialTortureRounds(void* m);
+void cut_EvaluateTortureStep(void* m);
+int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
+void cm_RequestCopyEntityData(int a, int b, int c, int d);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+int gm_HasActiveSpecialObject(int a, int b);
+void gm_ValidateProzessCharge(int a, int b);
+void cut_FormatProzessPunishment(int a, int b, char* s);
+void cut_ExecuteProzessPunishment(int a, int b, int c, int d, int e);
+int* gm_GetEntityTableEntry(int a);
+void gm_IncrementMissionActionCount(int a, int b);
+void cut_FadeToBlack(void);
+void msx_RestoreMusicIfAllowed(void);
+void d3snd_StopTrackedVoices(void);
+void msx_StopAmbientTrack(int a);
+void d3_SelectSceneContext(int a, int b);
+void cut_UnloadSampleBank(int a);
 
 typedef struct S2d {
 	char b[0x2d];
 } S2d;
 
-int __cdecl gs_FormatStraftatText(int a, S2d s, int c);
-int __cdecl gs_ClearStraftatenByIds(int a, int b, int* c);
-void __cdecl cut_RunTurnRound(unsigned int* a0, int a1);
-void* __cdecl memcpy(void*, const void*, unsigned int);
+int gs_FormatStraftatText(int a, S2d s, int c);
+int gs_ClearStraftatenByIds(int a, int b, int* c);
+void cut_RunTurnRound(unsigned int* a0, int a1);
+void* memcpy(void*, const void*, unsigned int);
 
 typedef struct CMsg {
 	int state;      /* +0x00 */
@@ -72,7 +72,7 @@ typedef struct CMsg {
 } CMsg;
 
 /* ADDRESS: GOLDTL 0x004dcf50 */
-int __cdecl cut_RunProzess(int a0)
+int cut_RunProzess(int a0)
 {
 	CMsg msg;
 	int i;

@@ -4,16 +4,16 @@ extern char g_679480[];
 #include <string.h>
 
 extern char* evt_CurrentScript;
-extern void __cdecl evt_ReadToken(int stream, void *out);
-extern int __cdecl evt_FindSymbol(int a0, char *text);
-extern int __cdecl evt_AllocVariable(int a0, unsigned int a1, int a2);
-extern void __cdecl evt_LogScriptError(int a0, int a1, char *text);
-extern int __cdecl evt_ParseFunctionArgs(int a0, void *rec);
-extern int __cdecl fcn_0064e790(int a0, int a1);
+extern void evt_ReadToken(int stream, void *out);
+extern int evt_FindSymbol(int a0, char *text);
+extern int evt_AllocVariable(int a0, unsigned int a1, int a2);
+extern void evt_LogScriptError(int a0, int a1, char *text);
+extern int evt_ParseFunctionArgs(int a0, void *rec);
+extern int fcn_0064e790(int a0, int a1);
 
 /* ADDRESS: GOLDTL 0x00427830 */
 /* ADDRESS: GOLDDE 0x00422290 */
-unsigned int __cdecl evt_ParseVarDecl(int script, unsigned int kind)
+unsigned int evt_ParseVarDecl(int script, unsigned int kind)
 {
     char name[32];
     struct {

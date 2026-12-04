@@ -1,6 +1,6 @@
 extern int he_LastEventSlot, g_7749d8, g_7dc424;
-void __cdecl he_FreeAllActions(void);
-int __cdecl ls_ReadVfsDataChecked(void *, int, int, void *);
+void he_FreeAllActions(void);
+int ls_ReadVfsDataChecked(void *, int, int, void *);
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_messagebox[11];
 extern char str_f3_alwin_t_d[13];
@@ -10,7 +10,7 @@ extern int he_EventDeals;
 
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDE 0x0050de20 */
-int __cdecl ls_LoadActionsAndEvents(void *S)
+int ls_LoadActionsAndEvents(void *S)
 {
     unsigned char *rec, *p;
     int cnt, c2, i, j;

@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/command/command_internal.h"
-void __cdecl d3_InitSceneState(int, int);
-void __cdecl cm_RecycleCommandQueueNode(char*);
+void d3_InitSceneState(int, int);
+void cm_RecycleCommandQueueNode(char*);
 
 
 /* ADDRESS: GOLDTL 0x004c3fa0 */
 /* ADDRESS: GOLDDE 0x004b19b0 */
-int __cdecl cm_RecvSceneInitPacket(void)
+int cm_RecvSceneInitPacket(void)
 {
 	char* p;
 

@@ -6,18 +6,18 @@ extern char* evt_CurrentScript;
 
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
-void __cdecl evt_LogScriptError(char*, int, const char*);
-int __cdecl evt_LoadGfxScript(const char* name);
+char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
+void evt_LogScriptError(char*, int, const char*);
+int evt_LoadGfxScript(const char* name);
 
 extern int evt_ActiveContextId;
 
-void __cdecl ch_RunAnimationScript();
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
-void __cdecl evt_LogScriptError(char*, int, const char*);
+void ch_RunAnimationScript();
+char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
+void evt_LogScriptError(char*, int, const char*);
 
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
-void __cdecl evt_LogScriptError(char*, int, const char*);
+char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
+void evt_LogScriptError(char*, int, const char*);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
@@ -49,13 +49,13 @@ void __cdecl evt_LogScriptError(char*, int, const char*);
 /* ADDRESS: GOLD 0x0040bfc0 */
 /* ADDRESS: GOLDTL 0x0040cee0 */
 /* ADDRESS: GOLDDE 0x0040bcf0 */
-int __cdecl PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level, char** sound)
+int PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned char* level, char** sound)
 {
 	char* task;
 
-	if (evt_WaitingScriptTask != 0 && *(int (__cdecl**)()) (evt_WaitingScriptTask + 0x44) == (int (__cdecl*)()) PlayCharacterAniSound) {
+	if (evt_WaitingScriptTask != 0 && *(int (**)()) (evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniSound) {
 		if (*(int*) (*ch + 0x128) != 0) {
-			*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) PlayCharacterAniSound;
+			*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniSound;
 		}
 		return 0;
 	}
@@ -63,13 +63,13 @@ int __cdecl PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned cha
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "PlayCharacterAniSound(): invalid character");
 		return 1;
 	}
-	task = ch_CreateQueuedAction(*ch, (void (__cdecl*)())PlayEntitySound, *level, 0x2e, *kind);
+	task = ch_CreateQueuedAction(*ch, (void (*)())PlayEntitySound, *level, 0x2e, *kind);
 	if (task != 0) {
 		strcpy(task + 0xf0, *ani);
 		strcpy(task + 0x130, *sound);
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) PlayCharacterAniSound;
+		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniSound;
 	}
 	return 0;
 }
@@ -78,7 +78,7 @@ int __cdecl PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned cha
  * task, runs it, and passes the task parameter to it. */
 /* ADDRESS: GOLDTL 0x0040cfb0 */
 /* ADDRESS: GOLDDE 0x0040bdc0 */
-void __cdecl ch_RunAnimationScript(char* task)
+void ch_RunAnimationScript(char* task)
 {
 	char* script;
 
@@ -94,13 +94,13 @@ void __cdecl ch_RunAnimationScript(char* task)
 /* ADDRESS: GOLD 0x0040c0d0 */
 /* ADDRESS: GOLDTL 0x0040cff0 */
 /* ADDRESS: GOLDDE 0x0040be00 */
-int __cdecl PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* level, char** func)
+int PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned char* level, char** func)
 {
 	char* task;
 
-	if (evt_WaitingScriptTask != 0 && *(int (__cdecl**)()) (evt_WaitingScriptTask + 0x44) == (int (__cdecl*)()) PlayCharacterAniScript) {
+	if (evt_WaitingScriptTask != 0 && *(int (**)()) (evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniScript) {
 		if (*(int*) (*ch + 0x128) != 0) {
-			*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) PlayCharacterAniScript;
+			*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScript;
 		}
 		return 0;
 	}
@@ -119,7 +119,7 @@ int __cdecl PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned
 		*(int*) (task + 0x17c) = evt_ActiveContextId;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) PlayCharacterAniScript;
+		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScript;
 	}
 	return 0;
 }
@@ -129,13 +129,13 @@ int __cdecl PlayCharacterAniScript(char** ch, char** script, int* kind, unsigned
 /* ADDRESS: GOLD 0x0040c210 */
 /* ADDRESS: GOLDTL 0x0040d130 */
 /* ADDRESS: GOLDDE 0x0040bf40 */
-int __cdecl PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char* level, char** func, int* param)
+int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char* level, char** func, int* param)
 {
 	char* task;
 
-	if (evt_WaitingScriptTask != 0 && *(int (__cdecl**)()) (evt_WaitingScriptTask + 0x44) == (int (__cdecl*)()) PlayCharacterAniScriptInt) {
+	if (evt_WaitingScriptTask != 0 && *(int (**)()) (evt_WaitingScriptTask + 0x44) == (int (*)()) PlayCharacterAniScriptInt) {
 		if (*(int*) (*ch + 0x128) != 0) {
-			*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) PlayCharacterAniScriptInt;
+			*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScriptInt;
 		}
 		return 0;
 	}
@@ -155,7 +155,7 @@ int __cdecl PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsig
 		*(int*) (task + 0x180) = *param;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
-		*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) PlayCharacterAniScriptInt;
+		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) PlayCharacterAniScriptInt;
 	}
 	return 0;
 }

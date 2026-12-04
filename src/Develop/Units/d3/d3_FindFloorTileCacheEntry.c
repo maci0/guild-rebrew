@@ -1,10 +1,10 @@
 #include <string.h>
 extern int d3_CurrentContextIndex;
-unsigned int __cdecl vfs_CalcCrc32(unsigned char*, unsigned int);
+unsigned int vfs_CalcCrc32(unsigned char*, unsigned int);
 
 /* Inferred from wrapped patch hashing and the 68-byte cache-entry scan. */
 /* ADDRESS: GOLD 0x0043fb00 */
-char* __cdecl d3_FindFloorTileCacheEntry(unsigned char* grid, unsigned int dimension,
+char* d3_FindFloorTileCacheEntry(unsigned char* grid, unsigned int dimension,
     unsigned int x, unsigned int y, unsigned int extent, unsigned int* checksum)
 {
     unsigned char patch[25];

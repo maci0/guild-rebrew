@@ -3,13 +3,13 @@ extern GuiEnt* g_00f8f080;
 extern char* d2_FileObjTable; extern int d2_ResourceOffset;
 extern int d2_ClipLeft;
 extern int d2_ClipRight;
-int __cdecl d2_AllocGuiElement(void);
-void __cdecl d2_ResolveResourceData(int, void**, int*);
-void __cdecl d2_AddRefcount(int);
-int __cdecl d2_AllocAnimSlot(int, int, void*, int);
-char* __cdecl d2_GetResourceBankEntry(void*, unsigned short);
+int d2_AllocGuiElement(void);
+void d2_ResolveResourceData(int, void**, int*);
+void d2_AddRefcount(int);
+int d2_AllocAnimSlot(int, int, void*, int);
+char* d2_GetResourceBankEntry(void*, unsigned short);
 /* ADDRESS: GOLD 0x0046cb10 */
-int __cdecl d2_CreateGuiElement(int x, int y, int type)
+int d2_CreateGuiElement(int x, int y, int type)
 {
 	void* data;
 	GuiEnt* s;

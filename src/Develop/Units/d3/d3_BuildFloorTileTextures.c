@@ -1,15 +1,15 @@
-void __cdecl d3_UpdateFloorChunkLods(char*);
-char* __cdecl d3_AcquireFloorTileTexture(int, int, unsigned int, unsigned int, unsigned int, void*);
-void __cdecl d3_EnsureTextureSurface(char*);
-void* __cdecl d3_LockSurface(void*, int);
-void __cdecl d3_BlitFloorTileCells(void*, void*);
-void __cdecl d3_UnlockSurface(void*);
-void __cdecl d3_BuildTextureMipMaps(void*, int);
-void __cdecl d3_PrecacheTexture(void*);
+void d3_UpdateFloorChunkLods(char*);
+char* d3_AcquireFloorTileTexture(int, int, unsigned int, unsigned int, unsigned int, void*);
+void d3_EnsureTextureSurface(char*);
+void* d3_LockSurface(void*, int);
+void d3_BlitFloorTileCells(void*, void*);
+void d3_UnlockSurface(void*);
+void d3_BuildTextureMipMaps(void*, int);
+void d3_PrecacheTexture(void*);
 
 extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00446180 */
-int __cdecl d3_BuildFloorTileTextures(char* object)
+int d3_BuildFloorTileTextures(char* object)
 {
     int created;
     unsigned int size;

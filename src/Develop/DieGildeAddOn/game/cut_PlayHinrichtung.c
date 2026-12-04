@@ -8,28 +8,28 @@ extern int cut_EventLoopFlags;
 extern int d2_SuppressOverlay;
 extern int cut_StartTick;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cut_RandMod(int);
-void __cdecl cut_StartSceneCutscene(char*);
-void __cdecl d3_InitSkyLayer(char*);
-void __cdecl msx_StartMusicIfAllowed(char*);
-void __cdecl d3_CreateSceneRain(int);
-int __cdecl gm_SelectEntityHeadSet(int);
-int __cdecl gm_FindOrAllocHeadSet(int, int);
-int __cdecl evt_StartGfxScript(char*, char*);
-void __cdecl cut_WaitForScript(int);
-int __cdecl gm_RandomMod(unsigned short);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl d3_DestroySceneRain(void);
-void __cdecl d3_DestroySkyLayer(void);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
-int __cdecl d3_BlendSceneLightingPreset(int, float, float, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cut_RandMod(int);
+void cut_StartSceneCutscene(char*);
+void d3_InitSkyLayer(char*);
+void msx_StartMusicIfAllowed(char*);
+void d3_CreateSceneRain(int);
+int gm_SelectEntityHeadSet(int);
+int gm_FindOrAllocHeadSet(int, int);
+int evt_StartGfxScript(char*, char*);
+void cut_WaitForScript(int);
+int gm_RandomMod(unsigned short);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void cut_FadeToBlack(void);
+void d3_DestroySceneRain(void);
+void d3_DestroySkyLayer(void);
+void cut_CleanupCutscene(void);
+void msx_RestoreMusicIfAllowed(void);
+int d3_BlendSceneLightingPreset(int, float, float, int);
 
 /* ADDRESS: GOLDTL 0x004e1b00 */
 /* ADDRESS: GOLDDE 0x004ce510 */
-void __cdecl cut_PlayHinrichtung(int eventRecord)
+void cut_PlayHinrichtung(int eventRecord)
 {
 	int mode;
 	ENTITY_SLOT* p;

@@ -19,11 +19,11 @@ extern Rec2d cm_CrimeRecords[512];
 extern Pair cm_CrimeEvidenceLinks[0x800];
 extern char gm_EntitySlotTable[];
 
-int __cdecl FindStraftatIndexById(int b);
+int FindStraftatIndexById(int b);
 
 /* ADDRESS: GOLDTL 0x004f6040 */
 /* ADDRESS: GOLDDE 0x004e1e20 */
-int __cdecl gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
+int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 {
 	int list[0x200];
 	ENTITY_SLOT* e;

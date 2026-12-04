@@ -3,10 +3,10 @@
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 #include "Develop/Units/vfs/vfs.h"
-unsigned int __cdecl vfs_fwrite(void* data, int size, int count, char* stream);
+unsigned int vfs_fwrite(void* data, int size, int count, char* stream);
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* ptr);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void* ptr);
 
 /* Inferred helper name; original operand-homed assembly is documented in
  * docs/msvc6-allocator.md and the target-scoped source evidence. */
@@ -37,7 +37,7 @@ static __inline void fill0(char* dst, int size)
 }
 
 /* ADDRESS: GOLDTL 0x00401ed0 */
-char __cdecl SaveBMP24(char* path, int width, int height, unsigned char* pixels)
+char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 {
 	BITMAPFILEHEADER header;
 	BITMAPINFO info;

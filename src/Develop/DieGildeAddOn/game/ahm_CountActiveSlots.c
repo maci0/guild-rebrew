@@ -2,10 +2,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl ahm_CheckFlag(void*);
+int ahm_CheckFlag(void*);
 
 /* ADDRESS: GOLDDE 0x004d8c60 */
-int __cdecl ahm_CountActiveSlots(ENTITY_SLOT* entity)
+int ahm_CountActiveSlots(ENTITY_SLOT* entity)
 {
 	char* q;
 	int i;

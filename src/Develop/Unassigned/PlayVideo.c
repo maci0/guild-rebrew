@@ -34,7 +34,7 @@ __declspec(dllimport) long __stdcall DispatchMessageA(const struct VIDEO_PUMP_MS
 __declspec(dllimport) int __stdcall IsWindow(void*);
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-VIDEO_LIST_NODE* __cdecl FindVideoById(int);
+VIDEO_LIST_NODE* FindVideoById(int);
 
 
 /* Shows a video window topmost and starts playback; a modal video pumps
@@ -42,7 +42,7 @@ VIDEO_LIST_NODE* __cdecl FindVideoById(int);
 /* ADDRESS: GOLD 0x00423390 */
 /* ADDRESS: GOLDTL 0x0041f350 */
 /* ADDRESS: GOLDDE 0x0041c680 */
-int __cdecl PlayVideo(int id)
+int PlayVideo(int id)
 {
 	VIDEO_LIST_NODE* v;
 	long hr;

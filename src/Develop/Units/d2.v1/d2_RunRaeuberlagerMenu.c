@@ -28,18 +28,18 @@ extern char s_6ab214[];
 extern char s_6aa34c[];
 extern char s_6a9924[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_SetSubtreeVisible(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_StartEinbruchTargetSelect(unsigned char*);
-void __cdecl d2_OpenAngriffDialog(unsigned char*);
-void __cdecl d2_ShowPersonalbuch(unsigned char*, char*);
-void __cdecl d2_OpenMeisterbriefDialog(unsigned char*);
+void d2_ClearStatusTextSlots(void);
+int d3_FindSceneObject(int, int, int, char*);
+void d3_SetSubtreeVisible(int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_StartEinbruchTargetSelect(unsigned char*);
+void d2_OpenAngriffDialog(unsigned char*);
+void d2_ShowPersonalbuch(unsigned char*, char*);
+void d2_OpenMeisterbriefDialog(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x00592cc0 */
-void __cdecl d2_RunRaeuberlagerMenu(unsigned char* building)
+void d2_RunRaeuberlagerMenu(unsigned char* building)
 {
 	int a;
 	int b;

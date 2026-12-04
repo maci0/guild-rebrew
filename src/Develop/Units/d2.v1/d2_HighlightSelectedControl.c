@@ -15,11 +15,11 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_BringFormToFront(int);
+void d2_SetFormVisibility(int, int);
+void d2_BringFormToFront(int);
 
 /* ADDRESS: GOLDDE 0x0052c2d0 */
-void __cdecl d2_HighlightSelectedControl(struct D2_ACTIVE_HUD_SLOT* ne)
+void d2_HighlightSelectedControl(struct D2_ACTIVE_HUD_SLOT* ne)
 {
 	unsigned char* e;
 

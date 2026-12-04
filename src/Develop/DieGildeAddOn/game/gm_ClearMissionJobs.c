@@ -7,7 +7,7 @@ extern char gm_MissionJobs[];
 
 #include <string.h>
 
-int __cdecl gm_ClearMissionJobs(void)
+int gm_ClearMissionJobs(void)
 {
 	memset(gm_MissionJobs, 0, 0x1200);
 	return 1;

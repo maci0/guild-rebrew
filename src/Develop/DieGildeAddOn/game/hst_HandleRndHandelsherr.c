@@ -18,19 +18,19 @@ typedef struct {
 
 extern char gm_EntitySlotTable[];
 
-Rec21c* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl hst_SplitFormatPrefix(char*, char*, int*, int*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl atoi(char*);
+Rec21c* gm_LookupEntityRecordById(int);
+void hst_SplitFormatPrefix(char*, char*, int*, int*);
+void io_FormatTextBuffer(void*, int, ...);
+int atoi(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl hst_IsCandidateUnlisted(int);
-unsigned short __cdecl gm_RandomMod(int);
+int hst_IsCandidateUnlisted(int);
+unsigned short gm_RandomMod(int);
 
-int __cdecl gm_IsSlotActivePerson(unsigned short entityId);
+int gm_IsSlotActivePerson(unsigned short entityId);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049de80 */
-int __cdecl hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
+int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int score[5];

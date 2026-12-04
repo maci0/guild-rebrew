@@ -12,13 +12,13 @@ extern int g_675314;
 extern int g_675318;
 extern int ch_MorphFrameValue;
 
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
-void __cdecl d3_ReleaseAnim(char*, char);
-int __cdecl d3_GetContextIndex(char*);
-int __cdecl d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
-int __cdecl d3_UpdateObjectAnimPose(char*);
-void __cdecl ReportClientMessage(const char*);
+void d3_RemoveObjectAnimation(char*, char*);
+void d3_ApplyAnimDelta(char*, char*, int, int, int);
+void d3_ReleaseAnim(char*, char);
+int d3_GetContextIndex(char*);
+int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
+int d3_UpdateObjectAnimPose(char*);
+void ReportClientMessage(const char*);
 
 #if defined(REBREW_GOLD)
 /* Model views differ at native Gold403f60/404058/404062. */
@@ -31,7 +31,7 @@ void __cdecl ReportClientMessage(const char*);
 #define g_675314 ch_MorphFrameValue
 #define g_675318 (*(int*)0x5f12a0)
 #define g_6628cc (*(float*)0x5eb7ac)
-int __cdecl d3_GetSceneContextIndex(char*);
+int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #else
 #define MORPH_MODEL_STREAM 0x318
@@ -47,7 +47,7 @@ int __cdecl d3_GetSceneContextIndex(char*);
  * completed path. */
 /* ADDRESS: GOLDTL 0x004045c0 */
 /* ADDRESS: GOLDDE 0x00403af0 */
-void __cdecl ch_CheckAniMorph(char* obj)
+void ch_CheckAniMorph(char* obj)
 {
 	int cleared;
 	char* entity;

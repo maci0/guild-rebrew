@@ -13,11 +13,11 @@ typedef struct {
 
 extern char g_68ae9c[];
 
-int __cdecl cm_EnqueueClientPacket(char*);
-int __cdecl sprintf(char*, char*, ...);
+int cm_EnqueueClientPacket(char*);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x004b3e60 */
-int __cdecl cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
+int cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
 {
 	char buf[0x19c];
 

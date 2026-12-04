@@ -13,11 +13,11 @@ typedef struct {
 
 extern int d3_ActiveScene;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, void (__cdecl* cb)(void), Query* q);
-void __cdecl d3_CollectMatchingSubObjects(void);
+void d3_VisitSceneObjects(int a, int b, int c, void (* cb)(void), Query* q);
+void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLDDE 0x0040d4e0 */
-int __cdecl GetRndSubObjectHandle(int* a, char** name)
+int GetRndSubObjectHandle(int* a, char** name)
 {
 	Query q;
 

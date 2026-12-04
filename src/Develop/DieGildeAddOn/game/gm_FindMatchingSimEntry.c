@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gm_IsLocalSimEntity(char*);
+int gm_IsLocalSimEntity(char*);
 
 // SIZE 0xc
 struct SIM_ENTITY_ENTRY {
@@ -11,7 +11,7 @@ struct SIM_ENTITY_ENTRY {
 
 /* ADDRESS: GOLDTL 0x00555490 */
 /* ADDRESS: GOLDDE 0x0053b840 */
-int __cdecl gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* out)
+int gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* out)
 {
 	int i;
 

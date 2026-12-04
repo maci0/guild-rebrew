@@ -15,14 +15,14 @@
 #endif
 
 
-char* __cdecl ch_QueueWalkToDummy(char*, char*);
-void __cdecl evt_LogScriptError(char*, unsigned int, const char*);
-int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
+char* ch_QueueWalkToDummy(char*, char*);
+void evt_LogScriptError(char*, unsigned int, const char*);
+int evt_ImportCommand(const char*, void*, int, int, ...);
 
 /* ADDRESS: GOLDTL 0x0040cae0 */
 /* ADDRESS: GOLDDE 0x0040b8f0 */
 /* ADDRESS: GOLD 0x0040bbc0 */
-int __cdecl WalkToDummy(char** character, char** dummy)
+int WalkToDummy(char** character, char** dummy)
 {
     if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummy) {
         if (*(void**) (*character + 0x128) != 0) {
@@ -49,7 +49,7 @@ int __cdecl WalkToDummy(char** character, char** dummy)
 /* ADDRESS: GOLD 0x0040ca60 */
 /* ADDRESS: GOLDTL 0x0040d980 */
 /* ADDRESS: GOLDDE 0x0040c790 */
-int __cdecl MoveCharacterCamera(char** character, char** view, int* mode)
+int MoveCharacterCamera(char** character, char** view, int* mode)
 {
     if (*character == 0) {
         evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118),
@@ -70,7 +70,7 @@ int __cdecl MoveCharacterCamera(char** character, char** view, int* mode)
 
 /* One unused object argument is inferred from the native script registration. */
 /* ADDRESS: GOLDTL 0x0040dac0 */
-int __cdecl PreloadSitMesh(char** character)
+int PreloadSitMesh(char** character)
 {
     return 0;
 }
@@ -79,7 +79,7 @@ int __cdecl PreloadSitMesh(char** character)
 /* ADDRESS: GOLD 0x0040d270 */
 /* ADDRESS: GOLDTL 0x0040e1a0 */
 /* ADDRESS: GOLDDE 0x0040cfa0 */
-void __cdecl ch_RegisterScriptCommands(void)
+void ch_RegisterScriptCommands(void)
 {
     evt_ImportCommand("CreateCharacter", (void*) CreateCharacter, 1, 4, 6, 7, 7, 7);
     evt_ImportCommand("CreateCharacterAtDummy", (void*) CreateCharacterAtDummy, 1, 3, 6, 1, 6);

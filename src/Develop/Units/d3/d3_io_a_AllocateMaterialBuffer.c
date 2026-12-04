@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 char str_d3_io_a_AGIMaterialBuffer[] = "d3_io_a:AGIMaterialBuffer";
 
-char* __cdecl strtok(char* s, const char* delim);
-int __cdecl atoi(const char* s);
-void* __cdecl m_alloc(int size, char* tag);
+char* strtok(char* s, const char* delim);
+int atoi(const char* s);
+void* m_alloc(int size, char* tag);
 
 /* ADDRESS: GOLD 0x0044eb20 */
 /* ADDRESS: GOLDTL 0x0044d390 */
 /* ADDRESS: GOLDDE 0x00443140 */
-void __cdecl d3_io_a_AllocateMaterialBuffer(int unused, char* s)
+void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 {
 	int n;
 

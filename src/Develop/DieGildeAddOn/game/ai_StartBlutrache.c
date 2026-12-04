@@ -4,21 +4,21 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl gm_CountBuildingExtensions(char*);
-int __cdecl gm_RandomMod(unsigned short);
+int gm_CheckStatLevel(int, int);
+int gm_CountBuildingExtensions(char*);
+int gm_RandomMod(unsigned short);
 
 #if defined(REBREW_GOLD)
 extern unsigned char* g_entity_ptr;
 extern char* g_entity_type_table;
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl amt_GetRoleLevel(int);
-int __cdecl ai_SelectRankedCandidates(char*, int, char**, int, float, unsigned short*);
-int __cdecl ai_GatherEligibleEntities(char*, int, char*, float, float, int, unsigned short*);
+unsigned short* gm_QueryEntities(int, int, ...);
+int amt_GetRoleLevel(int);
+int ai_SelectRankedCandidates(char*, int, char**, int, float, unsigned short*);
+int ai_GatherEligibleEntities(char*, int, char*, float, float, int, unsigned short*);
 typedef struct GOLD_ACTION_PROTO { unsigned char kind; unsigned char unknown01[0x24c]; } GOLD_ACTION_PROTO;
 
 /* ADDRESS: GOLD 0x4ab3e0 */
-int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, char* second)
+int ai_StartBlutrache(int action, char* actor, int busy, char* first, char* second)
 {
     unsigned char* entry;
     unsigned char* best;
@@ -87,14 +87,14 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
 #else
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl ai_SelectRankedCandidates(int*, int, int*, int, float, unsigned short*);
-int __cdecl ai_CollectEligibleEntities(int*, int, int, float, float, int, unsigned short*);
-int __cdecl amt_GetRoleLevel(int);
+int gm_QueryEntities(int, int, int, int, int);
+int ai_SelectRankedCandidates(int*, int, int*, int, float, unsigned short*);
+int ai_CollectEligibleEntities(int*, int, int, float, float, int, unsigned short*);
+int amt_GetRoleLevel(int);
 
 /* ADDRESS: GOLDTL 0x004ab500 */
 /* ADDRESS: GOLDDE 0x00499840 */
-int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, char* second)
+int ai_StartBlutrache(int action, char* actor, int busy, char* first, char* second)
 {
     unsigned char* entry;
     unsigned char* best;

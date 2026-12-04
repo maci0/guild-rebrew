@@ -6,13 +6,13 @@
 extern char g_6997e8[];
 
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int a, int b, int c);
-OBJECT_INSTANCE* __cdecl gm_AllocObjekt(int a, int b, int c);
-int __cdecl gm_RemoveObjectByType(char* list, int b);
-int __cdecl sprintf(char* buf, const char* fmt, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int list, int a, int b, int c);
+OBJECT_INSTANCE* gm_AllocObjekt(int a, int b, int c);
+int gm_RemoveObjectByType(char* list, int b);
+int sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLDDE 0x004eec10 */
-int __cdecl gm_RemoveObjectQuantity(int a, int b, int c)
+int gm_RemoveObjectQuantity(int a, int b, int c)
 {
 	char* list_head;
 	void* exi;

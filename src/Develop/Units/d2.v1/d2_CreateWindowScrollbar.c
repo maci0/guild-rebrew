@@ -36,11 +36,11 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 extern char str_empty[];
 
-int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
+int d2_AddElementToWindow(int x, int y, int kind, int owner);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x0051c830 */
-int __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3)
+int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3)
 {
 	D2_WIN* s;
 

@@ -6,10 +6,10 @@ extern g_662454_f imp_AIL_digital_handle_release;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl msx_FindWaveDriverIndex(int);
+int msx_FindWaveDriverIndex(int);
 
 /* ADDRESS: GOLDDE 0x00424d20 */
-int __cdecl msx_ReleaseDigitalHandle(int* audio)
+int msx_ReleaseDigitalHandle(int* audio)
 {
 	int r = 0;
 

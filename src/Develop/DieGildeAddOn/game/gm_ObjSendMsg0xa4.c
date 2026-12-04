@@ -24,10 +24,10 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-void __cdecl cm_SendCopyEntityData(Msg*);
+void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDE 0x005c0b40 */
-int __cdecl gm_ObjSendMsg0xa4(char* obj)
+int gm_ObjSendMsg0xa4(char* obj)
 {
 	Msg msg;
 

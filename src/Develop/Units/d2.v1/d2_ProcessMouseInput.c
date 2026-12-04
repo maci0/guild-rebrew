@@ -12,10 +12,10 @@ typedef struct {
 	int used;
 } MouseRect;
 
-int __cdecl d2_HitTestGui(int x, int y);
-int __cdecl d2_UpdateSelectedControl(void);
-void __cdecl d2_UpdateMouseHoverAndScroll(void);
-SOUND_VOICE* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
+int d2_HitTestGui(int x, int y);
+int d2_UpdateSelectedControl(void);
+void d2_UpdateMouseHoverAndScroll(void);
+SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
 #define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
 #define MOUSE_RADIO ((D2_RADIO_GROUP*) 0xfa5aa4)
@@ -27,7 +27,7 @@ SOUND_VOICE* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pa
 #define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (gold)))
 #define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
 #define MOUSE_SET_RADIO d2_SetElementValue
-#define MOUSE_SCROLL_CHANGED ((void (__cdecl *)(int)) 0x541cb0)
+#define MOUSE_SCROLL_CHANGED ((void (*)(int)) 0x541cb0)
 #define MOUSE_X (*(short*) 0xf8a674)
 #define MOUSE_Y (*(short*) 0xf8a676)
 #define MOUSE_ACTION (*(int*) 0xf8aacc)
@@ -71,12 +71,12 @@ extern int g_100f1d0;
 extern int tp_d2_HoveredControl;
 extern int g_67d8d0;
 
-int __cdecl d2_HitTestGui(int x, int y);
-void __cdecl d2_UpdateSelectedControl(void);
-void __cdecl d2_UpdateMouseHoverAndScroll(void);
-void __cdecl sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
-void __cdecl d2_CreateGuiWindow(int object, int selected);
-void __cdecl d2_WindowScrollChangedNoop(int index);
+int d2_HitTestGui(int x, int y);
+void d2_UpdateSelectedControl(void);
+void d2_UpdateMouseHoverAndScroll(void);
+void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
+void d2_CreateGuiWindow(int object, int selected);
+void d2_WindowScrollChangedNoop(int index);
 
 typedef Slot100f200 MouseRect;
 
@@ -116,7 +116,7 @@ typedef Slot100f200 MouseRect;
 
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDE 0x00467b80 */
-void __cdecl d2_ProcessMouseInput(void)
+void d2_ProcessMouseInput(void)
 {
 	int v4;
 	int v7;

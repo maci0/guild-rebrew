@@ -1,8 +1,8 @@
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
-void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 
 /* ADDRESS: GOLD 0x00478bc0 */
-void __cdecl d2_CopyRgb24ToSurface16(int unused1, int unused2, unsigned int width,
+void d2_CopyRgb24ToSurface16(int unused1, int unused2, unsigned int width,
     unsigned int height, const unsigned char* pixels, int unused6, int unused7, char* surface)
 {
     unsigned int x;
@@ -21,7 +21,7 @@ void __cdecl d2_CopyRgb24ToSurface16(int unused1, int unused2, unsigned int widt
 }
 
 /* ADDRESS: GOLD 0x00478c40 */
-void __cdecl d2_CopySurface16ToRgb24(int unused1, int unused2, unsigned int width,
+void d2_CopySurface16ToRgb24(int unused1, int unused2, unsigned int width,
     unsigned int height, const unsigned short* surface, int unused6, int unused7, unsigned char* pixels)
 {
     unsigned int x;

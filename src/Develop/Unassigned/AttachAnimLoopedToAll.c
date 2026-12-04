@@ -14,10 +14,10 @@ typedef struct {
 } Query;
 
 extern int d3_ActiveScene;
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, void (__cdecl* cb)(void), Query* q);
+void d3_VisitSceneObjects(int a, int b, int c, void (* cb)(void), Query* q);
 
 /* ADDRESS: GOLDDE 0x0040e140 */
-int __cdecl AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
+int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b)
 {
 	Query q;
 

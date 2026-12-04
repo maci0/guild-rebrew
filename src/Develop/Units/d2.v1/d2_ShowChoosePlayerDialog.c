@@ -14,20 +14,20 @@ extern char g_7e240a[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CreateGuiWindow(int, char*);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_ResetSelectionAndInput(void);
-void __cdecl d2_DestroyForm(int);
-int __cdecl main_RunFrameLoop(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_GetWindowListItem(int, int, int);
+int d2_CreateGuiWindow(int, char*);
+int d2_GetControlValue(int);
+void d2_ResetSelectionAndInput(void);
+void d2_DestroyForm(int);
+int main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x0053d020 */
-unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
+unsigned int d2_ShowChoosePlayerDialog(int a0)
 {
 	int items[8];
 	int sel;

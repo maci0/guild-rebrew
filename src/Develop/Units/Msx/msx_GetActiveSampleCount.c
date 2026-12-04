@@ -1,10 +1,10 @@
 
 
-int __cdecl msx_FindWaveDriverIndex(int);
+int msx_FindWaveDriverIndex(int);
 typedef int (__stdcall* f)(int);
 
 extern int msx_Initialized;
-int __cdecl msx_GetActiveSampleCount(int* input, int* out)
+int msx_GetActiveSampleCount(int* input, int* out)
 {
 	int r = 0;
 

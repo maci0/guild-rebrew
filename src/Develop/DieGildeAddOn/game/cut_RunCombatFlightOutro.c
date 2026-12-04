@@ -8,11 +8,11 @@ extern char g_68bd78[];
 
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_WaitAndCancelScript(int);
+char* evt_LoadGfxScript(char*);
+void evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0200 */
-void __cdecl cut_RunCombatFlightOutro(void)
+void cut_RunCombatFlightOutro(void)
 {
 	char* p;
 

@@ -7,12 +7,12 @@
 extern char g_6b89a4[];
 extern char g_6b89a0[];
 
-void __cdecl m_pool_free(int* pool, void* p);
+void m_pool_free(int* pool, void* p);
 
 /* ADDRESS: GOLD 0x00457c20 */
 /* ADDRESS: GOLDTL 0x00454560 */
 /* ADDRESS: GOLDDE 0x00449e10 */
-void __cdecl d3_FreeQuadtreeNode(char** n)
+void d3_FreeQuadtreeNode(char** n)
 {
 	char* p;
 	char* nx;

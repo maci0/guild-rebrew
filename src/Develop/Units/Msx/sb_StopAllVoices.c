@@ -22,10 +22,10 @@ extern char* sb_Voices;
 extern int g_6b7e90;
 extern int g_678dec;
 extern volatile int gm_GameTicks;
-int __cdecl msx_GetSampleStatus(int h);
-void __cdecl sb_StopVoice(Voice* v, int a);
+int msx_GetSampleStatus(int h);
+void sb_StopVoice(Voice* v, int a);
 
-void __cdecl sb_StopAllVoices(int fade)
+void sb_StopAllVoices(int fade)
 {
 	int i;
 	int t;

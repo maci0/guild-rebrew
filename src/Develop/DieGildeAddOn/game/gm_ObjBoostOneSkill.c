@@ -2,13 +2,13 @@
 
 
 
-void __cdecl gm_GenerateShuffledIndices(int, int*);
-void __cdecl cm_RequestUpdateResidenceDecor(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowUseObjDialog(char*);
+void gm_GenerateShuffledIndices(int, int*);
+void cm_RequestUpdateResidenceDecor(int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bea80 */
-int __cdecl gm_ObjBoostOneSkill(unsigned char* e, int* action)
+int gm_ObjBoostOneSkill(unsigned char* e, int* action)
 {
 	int ids[5];
 	char text[0x800];

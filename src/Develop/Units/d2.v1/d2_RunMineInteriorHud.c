@@ -8,14 +8,14 @@ extern int g_14ad208;
 extern char g_6aa39c[];
 extern char g_6aa38c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_RunProductionTradeDialog(int);
+void d2_RunProductionTradeDialog(int);
 
 /* ADDRESS: GOLDDE 0x00581a00 */
-void __cdecl d2_RunMineInteriorHud(int a)
+void d2_RunMineInteriorHud(int a)
 {
 	int x;
 	int y;

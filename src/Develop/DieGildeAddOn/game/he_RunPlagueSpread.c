@@ -56,17 +56,17 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_SendSetHE(int, Order_551f90*);
-void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl he_BroadcastPlagueOutbreak(void);
+unsigned short gm_RandomMod(int);
+int cm_SendSetHE(int, Order_551f90*);
+void cm_SendCopyEntityData(void*);
+int cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void he_BroadcastPlagueOutbreak(void);
 
 
 /* ADDRESS: GOLDTL 0x00551f90 */
 /* ADDRESS: GOLDDE 0x00538340 */
-void __cdecl he_RunPlagueSpread(Order_551f90* o)
+void he_RunPlagueSpread(Order_551f90* o)
 {
 	char m[0xf8];
 	char* fill;

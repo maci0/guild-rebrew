@@ -4,22 +4,22 @@ extern int g_6b71a0;
 extern __int64 g_6b7194;
 extern __int64 g_6b6f88;
 extern CRITICAL_SECTION msx_TrackLock;
-void __cdecl msx_ShutdownDrivers(void);
-void __cdecl msx_UpdateTracks(void);
+void msx_ShutdownDrivers(void);
+void msx_UpdateTracks(void);
 #include <string.h>
 
 #include "Develop/client_types.h"
 extern Chan_14cc460 msx_NullTrack;
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
-int __cdecl msx_OpenDigOutput(int* out, int a, int b, int c);
-int __cdecl msx_ReleaseWaveDriver(int* waveDriver);
-void __cdecl msx_RunTrackThread(void* arg);
+int msx_OpenDigOutput(int* out, int a, int b, int c);
+int msx_ReleaseWaveDriver(int* waveDriver);
+void msx_RunTrackThread(void* arg);
 
 /* ADDRESS: GOLD 0x00423770 */
 /* ADDRESS: GOLDTL 0x0041fa10 */
 /* ADDRESS: GOLDDE 0x0041ca60 */
-void __cdecl msx_RunTrackThread(void* arg)
+void msx_RunTrackThread(void* arg)
 {
 	LARGE_INTEGER now;
 
@@ -40,7 +40,7 @@ void __cdecl msx_RunTrackThread(void* arg)
 /* ADDRESS: GOLD 0x00423830 */
 /* ADDRESS: GOLDTL 0x0041fad0 */
 /* ADDRESS: GOLDDE 0x0041cb20 */
-int __cdecl msx_InitDrivers(int a, int b, int c)
+int msx_InitDrivers(int a, int b, int c)
 {
 	DWORD tid;
 

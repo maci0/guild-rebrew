@@ -7,20 +7,20 @@ extern unsigned char gm_ActiveTownIndex;
 
 #include <string.h>
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
+void* gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 
 /* ADDRESS: GOLD 0x004b6bf0 */
 /* ADDRESS: GOLDTL 0x004b6dc0 */
 /* ADDRESS: GOLDDE 0x004a5050 */
-int __cdecl gm_ApplyType16PercentDebit(void* request)
+int gm_ApplyType16PercentDebit(void* request)
 {
 	int arr[0xc];
 	char buf[0x400];

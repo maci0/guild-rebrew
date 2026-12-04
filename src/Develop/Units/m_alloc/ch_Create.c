@@ -4,16 +4,16 @@
 
 extern char str_ch_Create_Character[];
 extern char str_ch_Create_Too_many_characters[];
-void* __cdecl m_alloc(int, char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl ReportClientMessage(char*);
+void* m_alloc(int, char*);
+void m_FreeTracked(void*);
+void ReportClientMessage(char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x01468ae0 */
 extern void* g_1468ae0[];
 
 /* ADDRESS: GOLD 0x004029c0 */
-void* __cdecl ch_Create(void)
+void* ch_Create(void)
 {
 	int i = 0;
 	void* p;
@@ -1860,7 +1860,7 @@ unsigned char _dpad_14683c2[1822] = {
 #else
 /* ADDRESS: GOLDTL 0x00403200 */
 /* ADDRESS: GOLDDE 0x00402730 */
-void* __cdecl ch_Create(void)
+void* ch_Create(void)
 {
 	int i = 0;
 	void* p;

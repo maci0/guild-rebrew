@@ -4,11 +4,11 @@
 
 extern DISPLAY_ADAPTER_INFO* g_6b5dd0;
 extern unsigned int g_6b5de8;
-void __cdecl m_FreeTracked(void* p);
-void* __cdecl memmove(void* dst, const void* src, unsigned int n);
+void m_FreeTracked(void* p);
+void* memmove(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDDE 0x00418000 */
-void __cdecl d3_RemoveDisplayAdapter(int idx)
+void d3_RemoveDisplayAdapter(int idx)
 {
 	m_FreeTracked(g_6b5dd0[idx].data);
 	g_6b5dd0[idx].data = 0;

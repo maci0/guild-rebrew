@@ -19,16 +19,16 @@ extern char g_100eb80[];
 #define SHP_PITCH(p) (p)
 #endif
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void*);
-void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void*);
+void shp_WriteFrameOffsets(const void* src, char* hdr);
 
 /* Lay out one text block: scan the 8-bit glyph rows for the used bounds,
    replace the two row markers with blanks, pack the glyph runs into the
    block and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047ad30 */
 /* ADDRESS: GOLDTL 0x00478400 */
-unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
+unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width,
                                    unsigned int height, int a4, char a5, int stride)
 {
     int* v1;

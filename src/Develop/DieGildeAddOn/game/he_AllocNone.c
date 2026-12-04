@@ -7,7 +7,7 @@ extern char gm_EntityNameField[];
 #endif
 
 /* ADDRESS: GOLDDE 0x0052ba60 */
-void __cdecl he_AllocNone(void* a1)
+void he_AllocNone(void* a1)
 {
 	char buf[0x100];
 	unsigned int idx;

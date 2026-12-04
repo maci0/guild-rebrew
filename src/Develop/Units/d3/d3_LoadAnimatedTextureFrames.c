@@ -7,11 +7,11 @@
 
 #include "Develop/Units/d3/client_scene_resources.h"
 
-int __cdecl vfs_FileExists(int);
-int __cdecl d3_ResolveTexturePath(char*);
+int vfs_FileExists(int);
+int d3_ResolveTexturePath(char*);
 
 /* ADDRESS: GOLD 0x00460370 */
-void __cdecl d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigned int flags, unsigned int flags2)
+void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigned int flags, unsigned int flags2)
 {
 	char name[0x100];
 	char buf2[0x40];
@@ -116,14 +116,14 @@ typedef struct Col {
 	unsigned char d;
 } Col;
 
-char __cdecl vfs_FileExists(char*);
-char* __cdecl d3_FindTextureByName(const char*);
-int __cdecl d3_ResolveTexturePath(char*);
-Tex* __cdecl d3_LoadOrReuseTexture(char*, Col, unsigned int, unsigned int);
+char vfs_FileExists(char*);
+char* d3_FindTextureByName(const char*);
+int d3_ResolveTexturePath(char*);
+Tex* d3_LoadOrReuseTexture(char*, Col, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0045c380 */
 /* ADDRESS: GOLDDE 0x00451330 */
-void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, unsigned int flags2)
+void d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, unsigned int flags2)
 {
 	char name[0x100];
 	char buf2[0x40];

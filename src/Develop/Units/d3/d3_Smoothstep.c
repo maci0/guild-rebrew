@@ -5,7 +5,7 @@
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x004165f0 */
-float __cdecl d3_Smoothstep(float lo, float hi, float x)
+float d3_Smoothstep(float lo, float hi, float x)
 {
 	float t;
 

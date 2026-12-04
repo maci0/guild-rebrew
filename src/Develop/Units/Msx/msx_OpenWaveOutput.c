@@ -4,11 +4,11 @@ extern int* msx_WaveDrivers[16];
 extern int* msx_SampleHandles[16];
 extern int* msx_StreamHandles[16];
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* ptr);
-int __cdecl msx_FindFreeWaveDriver(void);
-int __cdecl msx_CountActiveWaveDrivers(void);
-int __cdecl msx_SetSampleHandleLimit(int);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void* ptr);
+int msx_FindFreeWaveDriver(void);
+int msx_CountActiveWaveDrivers(void);
+int msx_SetSampleHandleLimit(int);
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int direct_sound, int device, void* format);
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
@@ -21,12 +21,12 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 #define msx_WaveDrivers ((int **)0x6332f0)
 #define msx_SampleHandles ((int **)0x633330)
 #define msx_StreamHandles ((int **)0x633370)
-#define msx_FindFreeWaveDriver ((int (__cdecl *)(void))0x42c1c0)
-#define msx_CountActiveWaveDrivers ((int (__cdecl *)(void))0x42c380)
-#define msx_SetSampleHandleLimit ((int (__cdecl *)(int))0x42bb40)
+#define msx_FindFreeWaveDriver ((int (*)(void))0x42c1c0)
+#define msx_CountActiveWaveDrivers ((int (*)(void))0x42c380)
+#define msx_SetSampleHandleLimit ((int (*)(int))0x42bb40)
 
 /* Inferred name: opens a wave driver and allocates its handle tables. */
-int __cdecl msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
+int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 {
 	char* rec;
 	int index;

@@ -1,17 +1,17 @@
-void __cdecl d3_UpdateDirectedEmitter();
-void __cdecl d3_UpdateDriftEmitter();
+void d3_UpdateDirectedEmitter();
+void d3_UpdateDriftEmitter();
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #pragma optimize("y", off)
 
-int __cdecl d3_CreateParticleSystem(int, int, int, int, int, int);
-void __cdecl d3_SetEffectPosition(void*, int);
-void __cdecl d3_SetEffectDirection(void*, void*, int);
+int d3_CreateParticleSystem(int, int, int, int, int, int);
+void d3_SetEffectPosition(void*, int);
+void d3_SetEffectDirection(void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x00454460 */
 /* ADDRESS: GOLDDE 0x00449d10 */
-int __cdecl d3_CreateParticleEmitter(int a0, int a1, int a2, int a3, int* a4, int a5, int* a6)
+int d3_CreateParticleEmitter(int a0, int a1, int a2, int a3, int* a4, int a5, int* a6)
 {
 	int* s;
 

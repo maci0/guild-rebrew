@@ -59,16 +59,16 @@ extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_PackGameTime(char*, Stamp*);
-void __cdecl gm_UpdateMarketStockSlots(int);
-void __cdecl cm_SendRandomMarktSlotDelta(int);
-int __cdecl gm_CalcTownSlotTargetStock(int, int);
-int __cdecl gm_CalcTownSlotProductionSupply(int, int);
-float __cdecl gm_CalcMarketSlotPrice(int, int);
+void gm_PackGameTime(char*, Stamp*);
+void gm_UpdateMarketStockSlots(int);
+void cm_SendRandomMarktSlotDelta(int);
+int gm_CalcTownSlotTargetStock(int, int);
+int gm_CalcTownSlotProductionSupply(int, int);
+float gm_CalcMarketSlotPrice(int, int);
 
 /* ADDRESS: GOLDTL 0x005020e0 */
 /* ADDRESS: GOLDDE 0x004ed720 */
-void __cdecl gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
+void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
 {
 	Stamp stamp;
 	int year;

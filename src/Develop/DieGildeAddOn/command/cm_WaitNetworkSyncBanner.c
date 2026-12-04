@@ -5,13 +5,13 @@
 
 #include <string.h>
 
-int __cdecl cm_RequestSysMessage(int, char*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl main_RunFrameLoop(int, int);
+int cm_RequestSysMessage(int, char*);
+int cm_GetCommandStatus(int);
+void d2_ShowStatusBanner(char*);
+void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLDDE 0x0051e140 */
-void __cdecl cm_WaitNetworkSyncBanner(char* name)
+void cm_WaitNetworkSyncBanner(char* name)
 {
 	char buf[0x7c];
 	int s;

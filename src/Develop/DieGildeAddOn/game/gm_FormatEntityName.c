@@ -6,13 +6,13 @@ extern char str_empty[];
 extern char* txt_TextEntries[];
 extern char* g_14a5770[];
 extern char gm_TownTable[];
-char* __cdecl txt_GetPackedStringEntry(char*, int, int);
+char* txt_GetPackedStringEntry(char*, int, int);
 
 /* Native cases3-9 compare the zero-extended byte to -33 (514807/51491c); preserve that failed sharp-s test. */
 #define ENDS_APOSTROPHE(x) ((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 || (x)[strlen(x) - 1] == 'x')
 
 /* ADDRESS: GOLD 0x00514400 */
-int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf)
+int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf)
 {
 	unsigned char b1[0x100];
 	unsigned char b3[0x100];

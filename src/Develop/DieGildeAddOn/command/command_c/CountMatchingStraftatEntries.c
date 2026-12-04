@@ -13,8 +13,8 @@
 #include "../command_internal.h"
 #include "../../../Units/Error/error.h"
 
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl FindStraftatIndexById(int);
+int gm_LookupEntityRecordById(int);
+int FindStraftatIndexById(int);
 extern char gm_EntitySlotTable[];
 extern int g_99f804[];
 extern int g_9a3804[];
@@ -23,7 +23,7 @@ extern char g_9a3816[];
 /* Client crime-record counter; the server readiness function is separate. */
 
 /* ADDRESS: GOLDDE 0x004e2300 */
-int __cdecl CountMatchingStraftatEntries(int arg0, int arg2)
+int CountMatchingStraftatEntries(int arg0, int arg2)
 {
 	int count;
 	int* base;

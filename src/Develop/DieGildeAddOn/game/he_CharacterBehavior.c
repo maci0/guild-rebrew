@@ -8,14 +8,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int d3_ActiveScene;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl ch_QueuePlayAnimation(char* e, char* name, int param);
-char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, int*);
-char* __cdecl ch_CreateAction(char*, int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
+int ch_QueuePlayAnimation(char* e, char* name, int param);
+char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
+char* ch_CreateAction(char*, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0052f8a0 */
-void __cdecl he_CharacterBehavior(char* u, int where)
+void he_CharacterBehavior(char* u, int where)
 {
 	int* p;
 	int n;

@@ -22,11 +22,11 @@
 /* rterr_entry: int num + char* text = 8 bytes. */
 // SIZE 0x8
 
-extern void __cdecl fcn_1001fdf8(void);   /* 0x1001fdf8 - pre-exit hook */
-extern void __cdecl fcn_1001fe31(int);    /* 0x1001fe31 - __NMSG_WRITE */
-extern void (__cdecl* g_crt_exit_hook)(int);   /* 0x100317f0 - _exit hook */
+extern void fcn_1001fdf8(void);   /* 0x1001fdf8 - pre-exit hook */
+extern void fcn_1001fe31(int);    /* 0x1001fe31 - __NMSG_WRITE */
+extern void (* g_crt_exit_hook)(int);   /* 0x100317f0 - _exit hook */
 
-void __cdecl _amsg_exit(int msg)
+void _amsg_exit(int msg)
 {
     if (__error_mode == 1 || (__error_mode == 0 && __app_type == 1))
         fcn_1001fdf8();
@@ -38,9 +38,9 @@ void __cdecl _amsg_exit(int msg)
  * twice (0xfc = "abort pressed", 0xff = generic) around an optional user
  * hook (g_crt_runtime_error_hook).  Mirrors the game's copy of crt0msg.c. */
 
-extern void (__cdecl* g_crt_runtime_error_hook)(void);   /* 0x100356e0 - runtime-error hook */
+extern void (* g_crt_runtime_error_hook)(void);   /* 0x100356e0 - runtime-error hook */
 
-void __cdecl fcn_1001fdf8(void)
+void fcn_1001fdf8(void)
 {
     if (__error_mode == 1 || (__error_mode == 0 && __app_type == 1))
     {
@@ -55,12 +55,12 @@ void __cdecl fcn_1001fdf8(void)
  * writes the message text to stderr or shows the "Runtime Error!" box via
  * __crtMessageBoxA (0x10022107).  0xfc suppresses the box (abort path). */
 
-extern char* __cdecl fcn_1001f8e0(char*, const char*);    /* 0x1001f8e0 - strcat */
-extern void* __cdecl fcn_1001ae20(char*, const char*, unsigned int); /* 0x1001ae20 - strncpy */
-extern int __cdecl fcn_10022107(const char*, const char*, unsigned int); /* 0x10022107 - __crtMessageBoxA */
+extern char* fcn_1001f8e0(char*, const char*);    /* 0x1001f8e0 - strcat */
+extern void* fcn_1001ae20(char*, const char*, unsigned int); /* 0x1001ae20 - strncpy */
+extern int fcn_10022107(const char*, const char*, unsigned int); /* 0x10022107 - __crtMessageBoxA */
 
 /* Local copies: setargv.c also defines these, but that TU is not linked. */
-static unsigned int __cdecl fcn_1001bdd0(const char* str)
+static unsigned int fcn_1001bdd0(const char* str)
 {
     const char* eos = str;
 
@@ -69,7 +69,7 @@ static unsigned int __cdecl fcn_1001bdd0(const char* str)
     return (eos - str);
 }
 
-static char* __cdecl fcn_1001f8d0(char* dst, const char* src)
+static char* fcn_1001f8d0(char* dst, const char* src)
 {
     char* d = dst;
 
@@ -78,7 +78,7 @@ static char* __cdecl fcn_1001f8d0(char* dst, const char* src)
     return dst;
 }
 
-void __cdecl fcn_1001fe31(int rterrnum)
+void fcn_1001fe31(int rterrnum)
 {
     struct rterr_entry* p;
     int i;
@@ -121,7 +121,7 @@ void __cdecl fcn_1001fe31(int rterrnum)
 /* _strcat (game copy of the CRT string helper; the target is the asm
  * version, this is a functional C equivalent). */
 
-char* __cdecl fcn_1001f8e0(char* dst, const char* src)
+char* fcn_1001f8e0(char* dst, const char* src)
 {
     char* d = dst;
 
@@ -146,7 +146,7 @@ char* __cdecl fcn_1001f8e0(char* dst, const char* src)
  * t-first scan order homes countdown in ecx; second load once kept
  * the store-copy load from CSE. Probes: .scratch/probe_g*.c, probe_h*.c. */
 
-void* __cdecl fcn_1001ae20(void* dst, const void* src, unsigned int n)
+void* fcn_1001ae20(void* dst, const void* src, unsigned int n)
 {
     char* d = dst;
     const char* s = src;
@@ -274,7 +274,7 @@ end:
  * forwards the (text, caption, type) triple. */
 
 
-int __cdecl fcn_10022107(const char* text, const char* caption, unsigned int type)
+int fcn_10022107(const char* text, const char* caption, unsigned int type)
 {
     void* hwnd = NULL;
 
@@ -304,17 +304,17 @@ fail:
 /* Historical aliases for LIBCMT dllcrt0 undecorated CRT names, using the game
  * copies above so crt0msg.obj / crtmbox.obj are not linked (their .rdata
  * strings inflate the IAT→IMPORT gap past the layout prefix). */
-void __cdecl _NMSG_WRITE(int rterrnum)
+void _NMSG_WRITE(int rterrnum)
 {
     fcn_1001fe31(rterrnum);
 }
 
-void __cdecl _FF_MSGBANNER(void)
+void _FF_MSGBANNER(void)
 {
     fcn_1001fdf8();
 }
 
-int __cdecl _crtMessageBoxA(const char* text, const char* caption, unsigned int type)
+int _crtMessageBoxA(const char* text, const char* caption, unsigned int type)
 {
     return fcn_10022107(text, caption, type);
 }

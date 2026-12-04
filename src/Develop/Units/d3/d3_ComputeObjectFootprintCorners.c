@@ -3,16 +3,16 @@
 
 extern char* d3_ActiveCamera;
 
-void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
-void __cdecl d3_TransformToObjectSpace(char*, float*, float*);
+void d3_UpdateObjectCameraTransform(char*, char*, int);
+void d3_TransformToObjectSpace(char*, float*, float*);
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateObjectLodMesh(void*);
+void d3_UpdateObjectLodMesh(void*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00413480 */
 /* ADDRESS: GOLDDE 0x00411a30 */
 /* ADDRESS: GOLD 0x00411d10 */
-int __cdecl d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, float* a4, float* a5)
+int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, float* a4, float* a5)
 {
 	float lo[4];
 	float hi[4];

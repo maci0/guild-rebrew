@@ -5,31 +5,31 @@ extern char str_bewegung_zu_boden_sinken[];
 extern char str_empty[];
 extern int gm_CityEntity;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_AddTime(int*, int, int, int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl io_FormatTextBuffer(int*, unsigned int, ...);
-void __cdecl he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, char*, char*);
+char* gm_LookupEntityRecordById(int);
+void gm_AddTime(int*, int, int, int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
+void he_AssignActionSlot(int, int, int, int);
+void io_FormatTextBuffer(int*, unsigned int, ...);
+void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, char*, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* __cdecl ch_CreateAction(int, int, int);
-char* __cdecl gm_SelectEntityHeir(char*);
-void __cdecl gm_TransferEntityBuildings(char*, char*);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_CanDeleteEntity(char*);
-void __cdecl cm_RequestKillSpieler(int, int);
-int __cdecl cm_GetCommandStatus(int);
-int* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_EnqueueStagedPacket(int);
-int __cdecl cut_FindCutsceneById(int);
-void __cdecl he_FreeAction(char*);
+char* ch_CreateAction(int, int, int);
+char* gm_SelectEntityHeir(char*);
+void gm_TransferEntityBuildings(char*, char*);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int gm_CanDeleteEntity(char*);
+void cm_RequestKillSpieler(int, int);
+int cm_GetCommandStatus(int);
+int* cm_GetCommandResult(int);
+int cm_EnqueueStagedPacket(int);
+int cut_FindCutsceneById(int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x0056e3c0 */
 /* ADDRESS: GOLDDE 0x005543c0 */
-void __cdecl he_RunCharacterDeath(char* eventState)
+void he_RunCharacterDeath(char* eventState)
 {
 	char* s;
 	char* obj;

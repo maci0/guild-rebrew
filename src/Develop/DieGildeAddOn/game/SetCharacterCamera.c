@@ -3,15 +3,15 @@
 
 extern char* evt_CurrentScript;
 
-void __cdecl evt_LogScriptError(char*, int, const char*);
-void __cdecl ch_SetCameraView(char*, int);
+void evt_LogScriptError(char*, int, const char*);
+void ch_SetCameraView(char*, int);
 
 
 /* SetCharacterCamera(): puts the camera into one of the character views. */
 /* ADDRESS: GOLD 0x0040c9a0 */
 /* ADDRESS: GOLDTL 0x0040d8c0 */
 /* ADDRESS: GOLDDE 0x0040c6d0 */
-int __cdecl SetCharacterCamera(char** ch, char** view)
+int SetCharacterCamera(char** ch, char** view)
 {
 	if (*ch == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetCharacterCamera(): Invalid character");

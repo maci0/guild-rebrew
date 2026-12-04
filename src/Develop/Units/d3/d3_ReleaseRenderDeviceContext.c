@@ -7,12 +7,12 @@ typedef struct {
 } D3_RENDER_CTX_VTBL;
 /* SIZE 0xc */
 
-void __cdecl d3_ReleaseTexture(int);
-void __cdecl m_FreeTracked(void*);
+void d3_ReleaseTexture(int);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x0043bcf0 */
 /* ADDRESS: GOLDDE 0x004349b0 */
-void __cdecl d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
+void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 {
 	char* e;
 	char* q;

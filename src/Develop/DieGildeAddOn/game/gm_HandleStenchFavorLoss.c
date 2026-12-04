@@ -4,19 +4,19 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include <string.h>
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int  __cdecl gm_HasActiveSpecialObject(void*, int);
-int  __cdecl gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int  gm_HasActiveSpecialObject(void*, int);
+int  gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
+unsigned short gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(void*, int, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b81a0 */
 /* ADDRESS: GOLDTL 0x004b8550 */
 /* ADDRESS: GOLDDE 0x004a6600 */
-int __cdecl gm_HandleStenchFavorLoss(void* a1)
+int gm_HandleStenchFavorLoss(void* a1)
 {
 	char buf[0x400];
 	int d2;

@@ -26,15 +26,15 @@ extern char s_6aaf08[];
 extern char s_6aaef4[];
 extern char s_6aaedc[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl d2_IsTutorialActionAllowed(int);
-void __cdecl d2_RunGesetzbuchDialog(int);
-void __cdecl d2_ShowOfficeApplicationDialog(void);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+int d2_IsTutorialActionAllowed(int);
+void d2_RunGesetzbuchDialog(int);
+void d2_ShowOfficeApplicationDialog(void);
 
 /* ADDRESS: GOLDDE 0x0058e760 */
-void __cdecl d2_RunRathausCouncilMenu(int building)
+void d2_RunRathausCouncilMenu(int building)
 {
 	int a;
 	int b;

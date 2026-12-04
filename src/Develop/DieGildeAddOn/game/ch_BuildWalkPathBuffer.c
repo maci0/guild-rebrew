@@ -6,17 +6,17 @@ struct path_421350 {
 	unsigned char* cells;
 };
 
-char* __cdecl d3sm_GetObjectSuperMap(int);
-char __cdecl d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+char* d3sm_GetObjectSuperMap(int);
+char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #if defined(REBREW_GOLD)
-char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #endif
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-unsigned short __cdecl FindPath(struct path_421350*, char*, int, int, int, int, int);
-void __cdecl m_FreeTracked(int);
-int __cdecl m_alloc(int, char*);
-int __cdecl ch_DownsamplePath(char*, void*, char*, void*);
+unsigned short FindPath(struct path_421350*, char*, int, int, int, int, int);
+void m_FreeTracked(int);
+int m_alloc(int, char*);
+int ch_DownsamplePath(char*, void*, char*, void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4081c0: addresses read from its body (D18) */
 #define ADDR_675AD8 0x13315e8
@@ -26,7 +26,7 @@ int __cdecl ch_DownsamplePath(char*, void*, char*, void*);
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDE 0x004081c0 */
 /* ADDRESS: GOLD 0x00408490 */
-unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
+unsigned int ch_BuildWalkPathBuffer(int self)
 {
 #if defined(REBREW_GOLD)
 #define WALK_PATH_COUNT 0x14696e0

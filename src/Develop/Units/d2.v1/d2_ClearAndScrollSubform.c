@@ -1,9 +1,9 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ClearWindowChildren(int, int);
-void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_ClearWindowChildren(int, int);
+void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 
 extern int d2_CurrentWindowId;
 
@@ -11,7 +11,7 @@ extern int d2_CurrentWindowId;
 /* Selects form stage `stage` and clears its window. With a text stage other than -1, fills it,
  * adds scroll buttons and returns 0; otherwise returns the window's previous scroll limit. */
 /* ADDRESS: GOLD 0x005c0020 */
-int __cdecl d2_ClearAndScrollSubform(int form, int stage, int textStage)
+int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 {
 	int w;
 	int win;
@@ -36,7 +36,7 @@ extern char g_1016198[];
 extern char s_6811b0[];
 
 /* ADDRESS: GOLDDE 0x005adcd0 */
-int __cdecl d2_ClearAndScrollSubform(int dlg, int sel, int alt)
+int d2_ClearAndScrollSubform(int dlg, int sel, int alt)
 {
 	int prev;
 	int old;

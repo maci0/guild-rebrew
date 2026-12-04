@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl strtok(int, void*);
-int __cdecl atoi(void*);
+void* strtok(int, void*);
+int atoi(void*);
 
 /* ADDRESS: GOLDDE 0x00443310 */
-void __cdecl d3_ParseMeshTimeIndex(int unused, char* out)
+void d3_ParseMeshTimeIndex(int unused, char* out)
 {
 	void* p;
 

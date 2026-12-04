@@ -12,18 +12,18 @@ extern char g_774944;
 extern int d2_ScreenSurface;
 extern volatile int tb_TimerPaused;
 
-int __cdecl d3_TestCooperativeLevel(void);
-void __cdecl d3_ReleaseRenderVertexBuffers(void);
-void __cdecl d3_CreateRenderVertexBuffers(void);
-void __cdecl io_AcquireKeyboard(int);
-void __cdecl io_AcquireMouse(int);
-void __cdecl msx_ReacquireAllWaveDrivers(int, int);
-void __cdecl d3_ResetDeviceObjects(void);
-void __cdecl d3_AcquireBackBuffer(void);
-void __cdecl d2_ClearSurface(int);
-void __cdecl d2_OnLostRenderToSurface(void);
-void __cdecl d2_ResetRenderToSurface(void);
-void __cdecl d2_RebuildQuadVertexBuffer(void);
+int d3_TestCooperativeLevel(void);
+void d3_ReleaseRenderVertexBuffers(void);
+void d3_CreateRenderVertexBuffers(void);
+void io_AcquireKeyboard(int);
+void io_AcquireMouse(int);
+void msx_ReacquireAllWaveDrivers(int, int);
+void d3_ResetDeviceObjects(void);
+void d3_AcquireBackBuffer(void);
+void d2_ClearSurface(int);
+void d2_OnLostRenderToSurface(void);
+void d2_ResetRenderToSurface(void);
+void d2_RebuildQuadVertexBuffer(void);
 
 #define WM_PRIVATE_7E7 0x7e7
 #define WM_MOUSEHWHEEL_VALUE 0x20a

@@ -7,12 +7,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-void* __cdecl d2_GetResourceData(int idx);
-D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
+void* d2_GetResourceData(int idx);
+D2_SHAPE_ENTRY* d2_GetBankEntry(char* p, int i);
 
 /* ADDRESS: GOLDTL 0x0046b520 */
 /* ADDRESS: GOLDDE 0x0045eba0 */
-int __cdecl d2_MeasureTextWidth(char* inputText, int fontId)
+int d2_MeasureTextWidth(char* inputText, int fontId)
 {
 	int len;
 	int total;

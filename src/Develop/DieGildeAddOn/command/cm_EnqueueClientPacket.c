@@ -28,13 +28,13 @@ extern int g_aed330;
 extern CLIENT_QUEUED_PACKET g_aed740[0x8000];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
-unsigned short __cdecl ahm_GetCommandPayloadSize(CLIENT_QUEUED_PACKET*);
-int __cdecl cm_FlushPendingDataPackets(void);
+unsigned short ahm_GetCommandPayloadSize(CLIENT_QUEUED_PACKET*);
+int cm_FlushPendingDataPackets(void);
 
 
 /* ADDRESS: GOLDTL 0x004c4330 */
 /* ADDRESS: GOLDDE 0x004b1d40 */
-int __cdecl cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
+int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 {
 	CLIENT_QUEUED_PACKET* p;
 	CLIENT_QUEUED_PACKET* q;

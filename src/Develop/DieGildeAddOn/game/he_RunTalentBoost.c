@@ -12,21 +12,21 @@ extern char s_6a5b74[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_s_s_2[5];
 
-int __cdecl gm_RandomMod(unsigned short n);
-void __cdecl he_FreeAction(void* u);
-void __cdecl cm_RequestModifyEntityLevel(int a1, int a2, int a3);
-void __cdecl io_FormatTextBuffer(char* out, int a2, int a3, int a4);
-void __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
-void __cdecl cm_SendCopyEntityData(void* packet);
-void __cdecl cm_RequestUpdateResidenceDecor(int id);
-int __cdecl sprintf(char*, const char*, ...);
+int gm_RandomMod(unsigned short n);
+void he_FreeAction(void* u);
+void cm_RequestModifyEntityLevel(int a1, int a2, int a3);
+void io_FormatTextBuffer(char* out, int a2, int a3, int a4);
+void he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
+void cm_SendCopyEntityData(void* packet);
+void cm_RequestUpdateResidenceDecor(int id);
+int sprintf(char*, const char*, ...);
 
 #pragma optimize("y", off)
 
 /* Sends one behaviour event to the server when its delay has elapsed. */
 /* ADDRESS: GOLDTL 0x00551d50 */
 /* ADDRESS: GOLDDE 0x00538100 */
-void __cdecl he_RunTalentBoost(char* actionRecord)
+void he_RunTalentBoost(char* actionRecord)
 {
 	char buf[0x800];
 	char packet[0xf8];

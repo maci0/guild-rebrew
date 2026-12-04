@@ -14,8 +14,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
+extern void* m_alloc(unsigned int size, const char* tag);
+extern void m_FreeTracked(void* ptr);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -100,7 +100,7 @@ extern char str_d3fl_VertexSubMap[18];
 
 /* ADDRESS: GOLDTL 0x0043c640 */
 /* ADDRESS: GOLDDE 0x00435210 */
-void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
+void d3_BuildTerrainTileMeshes(Tile* t)
 {
 	int x;
 	int y;

@@ -3,7 +3,7 @@
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_ObjektNameTable[];
-void __cdecl d2_PositionControl(int, int, int);
+void d2_PositionControl(int, int, int);
 
 /* Slot scan + descending name sort + exit-loop render.
  * Return contract: int, returns 0. Native leaves EAX as leftover (no
@@ -17,7 +17,7 @@ void __cdecl d2_PositionControl(int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x005a51c0 */
 /* ADDRESS: GOLDDE 0x00589ed0 */
-int __cdecl d2_LayoutEntityList(unsigned char* entity)
+int d2_LayoutEntityList(unsigned char* entity)
 {
 	int* p;
 	int i;

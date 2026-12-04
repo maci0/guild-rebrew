@@ -15,23 +15,23 @@ extern float g_664158;
 extern int gm_QueuedCommandCount;
 extern float g_696444[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_RandomFloat01(void);
-void __cdecl cm_RequestChangeFloat(int, int, float);
-void __cdecl gm_AddTime(void*, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl cm_GetCommandResult(int);
-void __cdecl cm_BeginPacketFieldDelta(int, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_EnqueueStagedPacket(void*);
+char* gm_LookupEntityRecordById(int);
+float gm_RandomFloat01(void);
+void cm_RequestChangeFloat(int, int, float);
+void gm_AddTime(void*, int, int, int);
+unsigned short gm_RandomMod(int);
+int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+int cm_GetCommandResult(int);
+void cm_BeginPacketFieldDelta(int, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_EnqueueStagedPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004ff490 */
 /* ADDRESS: GOLDDE 0x004eaea0 */
-void __cdecl gm_UpdateEntityPregnancy(char* entity)
+void gm_UpdateEntityPregnancy(char* entity)
 {
 	ENTITY_SLOT* ent;
 	char* other;

@@ -17,10 +17,10 @@ extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern int g_6b8af0;
 
-void __cdecl d3_LoadTextureSurfaceTl(D3_TEX_RELOAD_REC* r);
+void d3_LoadTextureSurfaceTl(D3_TEX_RELOAD_REC* r);
 
 /* ADDRESS: GOLDDE 0x00451f50 */
-void __cdecl d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS cb)
+void d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS cb)
 {
 	D3_TEX_RELOAD_REC* r;
 	unsigned int i;

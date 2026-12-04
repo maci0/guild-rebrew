@@ -2,13 +2,13 @@
 
 extern Card_1007ce0 g_1007ce0[24];
 
-int __cdecl gm_FindCardPair(int* a, int* b, int c);
-int __cdecl gm_FindCardRankGroup(int* a, int b, int c, int* out);
+int gm_FindCardPair(int* a, int* b, int c);
+int gm_FindCardRankGroup(int* a, int b, int c, int* out);
 
 /* Collects the distinct cards named by a[0..3] into b[2..3] when their ranks
  * match the card selected by b[0]; b[0..1] keep their caller values. */
 /* ADDRESS: GOLDTL 0x004a71a0 */
-int __cdecl gm_FindCardTwoPair(int* a, int* b, int c)
+int gm_FindCardTwoPair(int* a, int* b, int c)
 {
 	int card;
 	int out;

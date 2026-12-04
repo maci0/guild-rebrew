@@ -11,31 +11,31 @@ extern char str_ASSASSIN[9];
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_14b5304;
 
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_SendSetHE(int, char*);
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl gm_ApplyAssassinDamage(char*, char*, int);
-int __cdecl gm_RecordAssassinEvidence(char*, char*, int);
-int __cdecl gm_GetElapsedMinutes(char*, char*);
-int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-void __cdecl cm_RequestKillSpieler(int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl he_TryTriggerAction0x9b(int, char*);
-char* __cdecl he_FindNearestAction0x18(char*, char*, int);
-int __cdecl he_RunSpyKillerCheck(char*, char*, char*);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+int cm_SendSetHE(int, char*);
+char* gm_LookupEntityRecordById(int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void io_FormatTextBuffer(char*, char*, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+int gm_ApplyAssassinDamage(char*, char*, int);
+int gm_RecordAssassinEvidence(char*, char*, int);
+int gm_GetElapsedMinutes(char*, char*);
+int ch_StartMovement(int, int, int, char*, int, char*);
+void cm_RequestKillSpieler(int, int);
+void cm_SendCancelCharacterActions(int);
+int he_TryTriggerAction0x9b(int, char*);
+char* he_FindNearestAction0x18(char*, char*, int);
+int he_RunSpyKillerCheck(char*, char*, char*);
+char* he_StartHandlungSearch(int, int, int, int, int);
 typedef struct F8 {
 	int mask;
 	int b;
 } F8;
 
-int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, F8, float, float, int*);
-void __cdecl he_FreeAction(char*);
+int ai_FindEntityInFavorRange(unsigned short*, int, F8, float, float, int*);
+void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
 #define ADDR_6A7E3C 0x6520ac
@@ -44,7 +44,7 @@ void __cdecl he_FreeAction(char*);
 #endif
 /* ADDRESS: GOLDTL 0x00576c90 */
 /* ADDRESS: GOLDDE 0x0055cbc0 */
-void __cdecl he_RunAssassinAction(char* e)
+void he_RunAssassinAction(char* e)
 {
 	char text[0x100];
 	ENTITY_SLOT* h;

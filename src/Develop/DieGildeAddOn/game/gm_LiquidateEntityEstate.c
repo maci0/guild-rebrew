@@ -47,29 +47,29 @@ typedef struct
 
 extern char* g_entity_type_table;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-unsigned char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CalculateGebaeudeValue(int, int);
-int __cdecl gm_SumTreasury(unsigned short*);
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, int, char*);
-void __cdecl cm_AppendCommandSyncField(int, int, int, char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSetAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestChangeFloat(int, int, float);
-int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_SendRemoveLinkedObject(int, int, int);
-void __cdecl cm_SendSetGebBesitzer(int, int, int);
-float __cdecl gm_RandomQuadratic(void);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_FindNextFilteredEntity(void);
+unsigned char* gm_NextEntityQueryMatch(void);
+int gm_CalculateGebaeudeValue(int, int);
+int gm_SumTreasury(unsigned short*);
+int gm_QueryEntities(int, int, ...);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int io_FormatTextBuffer(char*, int, ...);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, int, char*);
+void cm_AppendCommandSyncField(int, int, int, char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestChangeAttribute(void);
+int cm_SendSetAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestChangeFloat(int, int, float);
+int cm_SendCopyEntityData(Packet*);
+void cm_SendRemoveLinkedObject(int, int, int);
+void cm_SendSetGebBesitzer(int, int, int);
+float gm_RandomQuadratic(void);
 
 /* ADDRESS: GOLD 0x00506e70 */
-void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)
+void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)
 {
 	char buf[0x800];
 	Packet pkt;

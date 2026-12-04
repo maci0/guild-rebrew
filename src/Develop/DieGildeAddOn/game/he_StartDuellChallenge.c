@@ -17,23 +17,23 @@ extern pos14_7f4c00 gm_GameTime;
 extern char g_6a5af4[];
 extern char g_6a5ae0[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl gm_AddTime(pos14_7f4c00* s, int a2, int a3, int a4);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
-void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
-void __cdecl gm_GenerateShuffledIndices(int n, int* out);
-void __cdecl cm_RequestClearEvidenceLink(int a1, int a2, int a3);
-int __cdecl gm_IncrementMissionActionCount(char* a1, int kind);
-void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
-void __cdecl cm_RequestModifyHealth(int a1, int a2);
-int __cdecl cm_SendSetHE(int a1, char* e);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+void gm_AddTime(pos14_7f4c00* s, int a2, int a3, int a4);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void gm_TryRecordCrime(int a, int b, int c, int d, int e);
+void cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
+void gm_GenerateShuffledIndices(int n, int* out);
+void cm_RequestClearEvidenceLink(int a1, int a2, int a3);
+int gm_IncrementMissionActionCount(char* a1, int kind);
+void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+void cm_RequestModifyHealth(int a1, int a2);
+int cm_SendSetHE(int a1, char* e);
 
 /* ADDRESS: GOLD 0x00546e90 */
 /* ADDRESS: GOLDTL 0x0054ee10 */
 /* ADDRESS: GOLDDE 0x005352b0 */
-void __cdecl he_StartDuellChallenge(char* t)
+void he_StartDuellChallenge(char* t)
 {
 	int impactValue;
 	int pick[16];

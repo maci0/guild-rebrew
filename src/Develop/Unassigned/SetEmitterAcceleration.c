@@ -10,16 +10,16 @@ extern char* evt_CurrentScript;
 extern char g_6b7e98[];
 extern char g_676b0c[];
 extern float g_662a2c;
-int __cdecl m_is_tracked(void*);
+int m_is_tracked(void*);
 #define EMITTER_ACCELERATION_OFFSET 0x98
 #endif
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 
 /* ADDRESS: GOLDTL 0x004102a0 */
 /* ADDRESS: GOLDDE 0x0040f0a0 */
 /* ADDRESS: GOLD 0x0040f390 */
-int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
+int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 {
     char* p;
     float scaledY, scaledZ, scaledX;

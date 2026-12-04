@@ -12,13 +12,13 @@ extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int main_FrameHandlerStack[];
 
-void __cdecl d2_RunWorldHudLoop(void);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
+void d2_RunWorldHudLoop(void);
+void d2_DispatchTutorialInput(int, int, int, int);
 #include "Develop/Units/d3/client_scene_transform.h"
-void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);
+void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
 /* ADDRESS: GOLDDE 0x0057f5c0 */
-void __cdecl d3_HandleCameraLevelKey(void)
+void d3_HandleCameraLevelKey(void)
 {
 	float v[3];
 	float x;

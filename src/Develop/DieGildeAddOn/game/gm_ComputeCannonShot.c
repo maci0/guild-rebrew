@@ -23,17 +23,17 @@ extern float g_772888;
 extern float g_6660f4;
 extern unsigned char gm_ActiveTownIndex;
 
-int __cdecl gm_LookupSlot170ByKey(int);
-void __cdecl gm_GetArtilleryLimits(char*, int*, int*);
-float __cdecl gm_GetCannonPowerScale(char*);
-int __cdecl d3_CalcParticleSphereMass(float, float, float*);
-void __cdecl d3_CalcSpeedRangeFromMass(float, float, char*, float*);
-int __cdecl gm_SolveBallisticTrajectory(void*, void*, void*, void*, void*, void*, void*, void*, void*);
-int __cdecl _ftol(void);
-float __cdecl gm_CalcArtilleryVolleyCost(int, int, int);
-int __cdecl gm_CanFireCannonShot(int, int, int, int, void*, void*);
-int __cdecl gm_SumQueryEntryValues(int, unsigned char);
-int __cdecl gm_RandomMod(int);
+int gm_LookupSlot170ByKey(int);
+void gm_GetArtilleryLimits(char*, int*, int*);
+float gm_GetCannonPowerScale(char*);
+int d3_CalcParticleSphereMass(float, float, float*);
+void d3_CalcSpeedRangeFromMass(float, float, char*, float*);
+int gm_SolveBallisticTrajectory(void*, void*, void*, void*, void*, void*, void*, void*, void*);
+int _ftol(void);
+float gm_CalcArtilleryVolleyCost(int, int, int);
+int gm_CanFireCannonShot(int, int, int, int, void*, void*);
+int gm_SumQueryEntryValues(int, unsigned char);
+int gm_RandomMod(int);
 
 extern float flt_100_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -52,7 +52,7 @@ extern float flt_100_0;
 #endif
 /* ADDRESS: GOLDTL 0x004a6210 */
 /* ADDRESS: GOLDDE 0x00494c10 */
-int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
+int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 {
 	int col;
 	int row;

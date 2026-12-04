@@ -94,36 +94,36 @@ extern int ai_ResourceCount;
 extern int ai_MeisterDebugState;
 extern int g_100dc34;
 
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl plt_FindPlantInfo(int);
-void* __cdecl gm_FindCityItemHolder(int);
-void __cdecl ai_CollectBuildingGoodsPlan(char*, char*, char*);
-int __cdecl ai_CanProduceGood(char*, int*, int);
-void __cdecl ai_PlanGoodIngredients(char*, int*);
-void __cdecl ai_ManageMeisterWorkers(char*);
-void __cdecl ai_BuyStallGoods(char*);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
-void __cdecl ai_RequestAusbauUpgrade(char*, char*, int);
-void __cdecl ai_CancelBlockedActions(char*, int);
-void __cdecl ai_DispatchMeisterAction(int*);
-void __cdecl ai_MeisterCollectTrans(char*);
-void __cdecl ai_MeisterTrade(char*, char*);
-void __cdecl ai_RequestProductionGoods(char*);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl cm_SendChainRecordLookup(int, int, int, int, int, int);
-void* __cdecl gm_eval_SlotVoll(char*, int, int);
-int __cdecl init_AllocateGebaeudeSceneSlot(char*);
-int __cdecl hp_PickWeightedProdItem(int);
-int __cdecl plt_CheckZoneAvailability(int, int, int, int);
-int __cdecl gm_RandomMod(int);
+char* gm_QueryEntities(int, int, int, ...);
+char* gm_NextEntityQueryMatch(void);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* plt_FindPlantInfo(int);
+void* gm_FindCityItemHolder(int);
+void ai_CollectBuildingGoodsPlan(char*, char*, char*);
+int ai_CanProduceGood(char*, int*, int);
+void ai_PlanGoodIngredients(char*, int*);
+void ai_ManageMeisterWorkers(char*);
+void ai_BuyStallGoods(char*);
+void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
+void ai_RequestAusbauUpgrade(char*, char*, int);
+void ai_CancelBlockedActions(char*, int);
+void ai_DispatchMeisterAction(int*);
+void ai_MeisterCollectTrans(char*);
+void ai_MeisterTrade(char*, char*);
+void ai_RequestProductionGoods(char*);
+void cm_SendCopyEntityData(char*);
+void he_AssignActionSlot(char*, int, int, int);
+void cm_SendChainRecordLookup(int, int, int, int, int, int);
+void* gm_eval_SlotVoll(char*, int, int);
+int init_AllocateGebaeudeSceneSlot(char*);
+int hp_PickWeightedProdItem(int);
+int plt_CheckZoneAvailability(int, int, int, int);
+int gm_RandomMod(int);
 typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x0047f6b0 */
 /* ADDRESS: GOLDDE 0x0046e660 */
-void __cdecl ai_RunResourceMaster(Master47de* master)
+void ai_RunResourceMaster(Master47de* master)
 {
 	ENTITY_SLOT* meister;
 	Msg st;

@@ -1,7 +1,7 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -10,7 +10,7 @@ typedef struct
 // SIZE 0x48
 
 /* ADDRESS: GOLDDE 0x004b42a0 */
-void __cdecl cm_RequestCutsceneReady(CUTSCENE_READY_BODY* body)
+void cm_RequestCutsceneReady(CUTSCENE_READY_BODY* body)
 {
 	char buf[0x9c];
 

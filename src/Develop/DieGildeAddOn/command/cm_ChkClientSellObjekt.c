@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
 extern char gm_EntitySlotTable[];
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
-int __cdecl gm_ResolveEntityById(int*, char**, int*, int);
-int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-short* __cdecl gm_ResolveParentEntity(short*);
-int __cdecl gm_CheckInventoryCapacity(int, int, int);
-int __cdecl gm_QueryEntitySum(int, char);
+int cm_ResolveSpecialEntityId(char*, int);
+int gm_ResolveEntityById(int*, char**, int*, int);
+int gm_QueryEntities(int, int, int, int);
+int gm_eval_SlotVoll(char*, int, int);
+short* gm_ResolveParentEntity(short*);
+int gm_CheckInventoryCapacity(int, int, int);
+int gm_QueryEntitySum(int, char);
 
 /* ADDRESS: GOLDTL 0x004c6f70 */
 /* ADDRESS: GOLDDE 0x004b4760 */
-int __cdecl cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
+int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 {
 	int v12;
 	int v13;

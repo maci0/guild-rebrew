@@ -44,24 +44,24 @@ extern char str_empty[];
 extern int d2_ObjektNameTable[];
 extern char g_6aac70[];
 
-unsigned short* __cdecl gm_QueryEntities(int, int, int, ...);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddWindowField(int, int, int, int, int);
+unsigned short* gm_QueryEntities(int, int, int, ...);
+unsigned short* gm_NextEntityQueryMatch(void);
+void d2_SetForm(int, int);
+int d2_AddWindowField(int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_AmountToTradeUnits(int a, int b);
+void d2_SetElementFont(int, int);
+void d2_SetElementEnabled(int, int);
+int d2_GetControlValue(int);
+int gm_AmountToTradeUnits(int a, int b);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_DestroyElement(int);
-void __cdecl d2_AddDisplayCounter(int key, int amt);
-void __cdecl d2_LayoutEntityList(int);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_SetLabelText(int, char*);
+void d2_DestroyElement(int);
+void d2_AddDisplayCounter(int key, int amt);
+void d2_LayoutEntityList(int);
 
 /* ADDRESS: GOLDDE 0x0058a150 */
-int __cdecl d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
+int d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
 {
 	int changed;
 	int result;

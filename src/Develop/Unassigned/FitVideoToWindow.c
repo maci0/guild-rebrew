@@ -24,13 +24,13 @@ struct VIDEO_FIT_RECT {
 
 __declspec(dllimport) int __stdcall GetClientRect(void*, struct VIDEO_FIT_RECT*);
 
-char* __cdecl FindVideoById(int);
+char* FindVideoById(int);
 
 
 /* Fits a video into its window: stretched to the window width keeping the
  * aspect ratio, or centred at its own size. */
 /* ADDRESS: GOLDTL 0x0041f670 */
-int __cdecl FitVideoToWindow(int id)
+int FitVideoToWindow(int id)
 {
 	char* v;
 	long hr;

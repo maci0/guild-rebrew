@@ -1,9 +1,9 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-int __cdecl vfs_ReadDword(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
 
 /* ADDRESS: GOLD 0x0044f680 */
-void __cdecl fcn_0044f680(void* stream, char* object)
+void fcn_0044f680(void* stream, char* object)
 {
     int* count;
 

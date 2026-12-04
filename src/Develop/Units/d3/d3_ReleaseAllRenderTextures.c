@@ -2,11 +2,11 @@
 
 #include "Develop/Units/d3/client_scene_resources.h"
 
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d3_ShutdownSurfaceCache(void);
+void m_FreeTracked(void* p);
+void d3_ShutdownSurfaceCache(void);
 
 /* ADDRESS: GOLD 0x0045fcf0 */
-void __cdecl d3_ReleaseAllRenderTextures(void)
+void d3_ReleaseAllRenderTextures(void)
 {
 	unsigned int i;
 	SCENE_RESOURCE* p;
@@ -44,12 +44,12 @@ extern int g_10405cc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_67bd2c;
 
-void __cdecl d3_ReleaseTexture(char* p);
-void __cdecl m_FreeTracked(void* p);
+void d3_ReleaseTexture(char* p);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0045c1e0 */
 /* ADDRESS: GOLDDE 0x004511d0 */
-void __cdecl d3_ReleaseAllRenderTextures(void)
+void d3_ReleaseAllRenderTextures(void)
 {
 	unsigned int i;
 	char* p;

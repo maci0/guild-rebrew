@@ -33,19 +33,19 @@ typedef struct D3_NODE {
 	struct D3_NODE* parent;
 } D3_NODE;
 
-void __cdecl d3_MatrixToEulerAngles(void* a, int b);
-void __cdecl d3_BuildViewMatrix(Obj04497f0* o, int a, int b, Mat04497f0* out);
-void __cdecl d3_InvertMatrix4x4(Mat04497f0*, Mat04497f0*);
-void __cdecl d3_TransposeMatrix4x4(Mat04497f0*, Mat04497f0*);
-void __cdecl d3_MultiplyAffineMatrices(void*, Mat04497f0*, void*);
-void __cdecl d3_ComposeObserverMatrix(D3_NODE* o, char* a, int b, D3_MAT44* out);
+void d3_MatrixToEulerAngles(void* a, int b);
+void d3_BuildViewMatrix(Obj04497f0* o, int a, int b, Mat04497f0* out);
+void d3_InvertMatrix4x4(Mat04497f0*, Mat04497f0*);
+void d3_TransposeMatrix4x4(Mat04497f0*, Mat04497f0*);
+void d3_MultiplyAffineMatrices(void*, Mat04497f0*, void*);
+void d3_ComposeObserverMatrix(D3_NODE* o, char* a, int b, D3_MAT44* out);
 D3_MAT44* __stdcall fcn_005ebea2(D3_MAT44* out, float* det, D3_MAT44* in);
 D3_MAT44* __stdcall D3DXMatrixTranspose(D3_MAT44* out, D3_MAT44* in);
 void* __stdcall fcn_005eb970(void* out, void* in, D3_MAT44* m);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004497f0 */
-void __cdecl d3_TransformWorldToParent(Obj04497f0* o, Vec04497f0* in, void* dir, Vec04497f0* out, int arg)
+void d3_TransformWorldToParent(Obj04497f0* o, Vec04497f0* in, void* dir, Vec04497f0* out, int arg)
 {
 	Obj04497f0* p;
 	Mat04497f0 inv;
@@ -72,7 +72,7 @@ void __cdecl d3_TransformWorldToParent(Obj04497f0* o, Vec04497f0* in, void* dir,
 #else
 /* ADDRESS: GOLDTL 0x00445760 */
 /* ADDRESS: GOLDDE 0x0043d4f0 */
-void __cdecl d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* out, int outAngles)
+void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* out, int outAngles)
 {
 	D3_NODE* p;
 	D3_MAT44 inv;

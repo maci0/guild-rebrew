@@ -7,10 +7,10 @@ typedef struct {
 } T426d00;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl strcmpi(char*, char*);
+int strcmpi(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004217d0 */
-T426d00* __cdecl evt_FindScriptByName(char* name)
+T426d00* evt_FindScriptByName(char* name)
 {
 	int i;
 

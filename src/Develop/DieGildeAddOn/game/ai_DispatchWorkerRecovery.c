@@ -81,11 +81,11 @@ typedef struct WORKER_RECOVERY_RACE {
 
 extern unsigned char* lpGebaeudePROT;
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void __cdecl cm_SendCopyEntityData(WORKER_RECOVERY_MSG* msg);
+OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, int d, int e);
+void cm_SendCopyEntityData(WORKER_RECOVERY_MSG* msg);
 
 /* ADDRESS: GOLDDE 0x00477ad0 */
-void __cdecl ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
+void ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
 {
 	WORKER_RECOVERY_MSG msg;
 	OBJECT_INSTANCE* res;

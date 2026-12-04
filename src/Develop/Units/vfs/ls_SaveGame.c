@@ -16,38 +16,38 @@ extern int cm_LastCrimeId;
 
 struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
-extern int __cdecl CloseVfsStream(void* stream);
+extern int CloseVfsStream(void* stream);
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-unsigned int __cdecl vfs_fwrite(const void* data, int size, int count, void* stream);
-void __cdecl ls_PrepareSavedSceneRefs(void);
-void __cdecl ls_RebindSavedSceneRefs(void);
-int __cdecl ls_WriteSaveHeader(void* stream, int flags);
-int __cdecl ls_fio_SaveObjekteINST(void* stream);
-int __cdecl ls_SaveDynamicEntities(void* stream);
-int __cdecl ls_SaveEntities(void* stream);
-int __cdecl ls_SaveFiguresAndAnimQueue(void* stream);
-int __cdecl ls_SaveMarketsAndSeasons(void* stream);
-int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp);
-int __cdecl ls_SaveAvatarStatesThunk(void* stream);
-int __cdecl he_SaveEvents(void* stream);
-int __cdecl ls_SaveHistoryState(void* stream);
-int __cdecl ls_SaveNodePools(void* stream);
-int __cdecl amt_fio_SaveAemter(void* stream);
-int __cdecl ls_SaveCrimeRecords(int fp);
-int __cdecl ls_SaveMissionJobs(void* stream);
-int __cdecl ls_SaveAlchemyDrawSlots(void* stream);
-int __cdecl ls_SaveHighOfficeTargets(void* stream);
-int __cdecl ls_SaveRoutes(void* stream);
-int __cdecl ls_SaveSlot779d00(void* stream);
-int __cdecl ls_SaveList774a78(void* stream);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+unsigned int vfs_fwrite(const void* data, int size, int count, void* stream);
+void ls_PrepareSavedSceneRefs(void);
+void ls_RebindSavedSceneRefs(void);
+int ls_WriteSaveHeader(void* stream, int flags);
+int ls_fio_SaveObjekteINST(void* stream);
+int ls_SaveDynamicEntities(void* stream);
+int ls_SaveEntities(void* stream);
+int ls_SaveFiguresAndAnimQueue(void* stream);
+int ls_SaveMarketsAndSeasons(void* stream);
+int ls_SaveCityStatsAndCrimeGrid(char* fp);
+int ls_SaveAvatarStatesThunk(void* stream);
+int he_SaveEvents(void* stream);
+int ls_SaveHistoryState(void* stream);
+int ls_SaveNodePools(void* stream);
+int amt_fio_SaveAemter(void* stream);
+int ls_SaveCrimeRecords(int fp);
+int ls_SaveMissionJobs(void* stream);
+int ls_SaveAlchemyDrawSlots(void* stream);
+int ls_SaveHighOfficeTargets(void* stream);
+int ls_SaveRoutes(void* stream);
+int ls_SaveSlot779d00(void* stream);
+int ls_SaveList774a78(void* stream);
 
 /* Each failing step is written as if/else nesting, not a flat run of `if (x == 0) {cleanup; return 0;}`:
  * flat checks let MSVC6 merge the identical CloseVfsStream/ls_RebindSavedSceneRefs tails into one shared block,
  * while the original keeps one inline cleanup per check. The last check carries the success tail in its else. */
 /* ADDRESS: GOLDTL 0x0051e080 */
 /* ADDRESS: GOLDDE 0x00507350 */
-int __cdecl ls_SaveGame(char* name, char* slot, int flags)
+int ls_SaveGame(char* name, char* slot, int flags)
 {
 	void* stream;
 

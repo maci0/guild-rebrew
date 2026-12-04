@@ -2,26 +2,26 @@
 #include "Develop/Units/d3/d3_animation.h"
 extern float d3_ZeroVec4[4];
 
-int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
-void __cdecl d3_InvalidateSubTreeFlags(char*, int);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
-void __cdecl d3_AccumulateAnimDelta(char*, char*, int, int, int);
-void __cdecl d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-void __cdecl d3_TransformDirection(char*, float*, float*);
-float __cdecl d3_EvalHermiteSpline(float, float, float, float, float);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
-void __cdecl d3_ComputeSplineTangents(void*, void*, void*);
-void __cdecl d3_UpdateObjectTrackPose(int);
-void __cdecl d3_FreeObjectAnimation(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-char __cdecl d3_UpdateAnimatedTextures(char*, unsigned int);
+int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
+void d3_InvalidateSubTreeFlags(char*, int);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_ApplyAnimDelta(char*, char*, int, int, int);
+void d3_AccumulateAnimDelta(char*, char*, int, int, int);
+void d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
+void d3_LerpVec3(float*, float*, float, float*);
+void d3_TransformDirection(char*, float*, float*);
+float d3_EvalHermiteSpline(float, float, float, float, float);
+int CompareVector3WithinTolerance(float*, float*, float);
+void d3_ComputeSplineTangents(void*, void*, void*);
+void d3_UpdateObjectTrackPose(int);
+void d3_FreeObjectAnimation(char*);
+void d3_RemoveObjectAnimation(char*, char*);
+char d3_UpdateAnimatedTextures(char*, unsigned int);
 
 
-char* __cdecl d3_SelectBaseMorphSlot(char*);
-#define d3_EvalAnimSlotPosition ((void (__cdecl *)(char*, char*, int, int, float*))0x432190)
+char* d3_SelectBaseMorphSlot(char*);
+#define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*))0x432190)
 
 #define SI(p) (*(int*) (p))
 #define SF(p) (*(float*) (p))
@@ -33,7 +33,7 @@ char* __cdecl d3_SelectBaseMorphSlot(char*);
 
 
 /* Inferred Gold scene callback; clocks, animation poses and expiry updates. */
-char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
+char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 {
 	char* slot;
 	char* owner;
@@ -690,7 +690,7 @@ finish:
 			if (selected != 0)
 				specialFrame = SP(SP(selected + 0x68) + 0x15c) + SI(selected) * 0xc0;
 		}
-		((void (__cdecl *)(char*, char*)) 0x4535a0)(o, specialFrame);
+		((void (*)(char*, char*)) 0x4535a0)(o, specialFrame);
 	}
 	return 1;
 }

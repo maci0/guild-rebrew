@@ -4,13 +4,13 @@ extern char gm_EntitySlotTable[];
 
 
 
-unsigned short __cdecl gm_RandomMod(int);
-int  __cdecl sprintf(char*, char*, int);
-void __cdecl io_FormatTextBuffer(void*, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+unsigned short gm_RandomMod(int);
+int  sprintf(char*, char*, int);
+void io_FormatTextBuffer(void*, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597190 */
-void __cdecl he_BroadcastPlagueOutbreak(void)
+void he_BroadcastPlagueOutbreak(void)
 {
 	char buf[0x100];
 	int id;

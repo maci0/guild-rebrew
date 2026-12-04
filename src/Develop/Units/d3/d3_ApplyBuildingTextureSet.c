@@ -5,10 +5,10 @@ extern unsigned char* lpGebaeudePROT;
 
 #include <string.h>
 
-void __cdecl SelectTextureSet(char*, int, int, int);
+void SelectTextureSet(char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00501060 */
-char __cdecl d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
+char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
 {
 	BUILDING_PROTOTYPE *proto;
 	int max_level;

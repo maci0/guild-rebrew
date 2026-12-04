@@ -15,12 +15,12 @@ typedef struct
 } Msg18;
 // SIZE 0x18
 
-int __cdecl ahm_CheckFlag(char* p);
-int __cdecl ahm_HasRecipeSlotCapacity(char* p);
-int __cdecl cm_RequestAhmCommand(Msg18* m);
+int ahm_CheckFlag(char* p);
+int ahm_HasRecipeSlotCapacity(char* p);
+int cm_RequestAhmCommand(Msg18* m);
 
 /* ADDRESS: GOLDDE 0x004dac70 */
-int __cdecl ahm_UnlockSlotRecipe(char* p, int id)
+int ahm_UnlockSlotRecipe(char* p, int id)
 {
 	Msg18 m;
 	int* q;

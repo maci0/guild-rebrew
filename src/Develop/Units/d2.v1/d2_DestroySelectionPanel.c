@@ -11,13 +11,13 @@ extern int g_6a25f0;
 
 
 
-void __cdecl d2_DestroyElement(int);
-void __cdecl d2_DestroyForm(int);
+void d2_DestroyElement(int);
+void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x529ff0 */
 
 /* ADDRESS: GOLDDE 0x005180a0 */
 /* ADDRESS: GOLD 0x00529ff0 */
-void __cdecl d2_DestroySelectionPanel(void)
+void d2_DestroySelectionPanel(void)
 {
 	int i;
 

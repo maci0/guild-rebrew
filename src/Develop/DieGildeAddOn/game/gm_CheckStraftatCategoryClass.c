@@ -1,5 +1,5 @@
 /* ADDRESS: GOLDTL 0x004f5cc0 */
-int __cdecl gm_CheckStraftatCategoryClass(unsigned char a0, int a1)
+int gm_CheckStraftatCategoryClass(unsigned char a0, int a1)
 {
 	int r;
 

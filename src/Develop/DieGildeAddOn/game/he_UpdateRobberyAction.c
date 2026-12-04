@@ -14,27 +14,27 @@ extern unsigned char gm_ActiveTownIndex;
 extern float g_664168;
 extern char gm_EntityIdField[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_RandomMod(int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl gm_AddTime(char*, int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-void __cdecl cm_RequestPlayAnimation(int, char*, int);
-void __cdecl he_AssignActionSlot(int, int, int, char*);
-void __cdecl he_FreeAction(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl gm_GetElapsedMinutes(char*, char*);
-int __cdecl sprintf(char*, const char*, ...);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_RandomMod(int);
+int cm_SendSetHE(int, char*);
+void gm_AddTime(char*, int, int, int);
+void cm_SendCancelCharacterActions(int);
+void ch_StartMovement(int, int, int, int, int, char*);
+void cm_RequestPlayAnimation(int, char*, int);
+void he_AssignActionSlot(int, int, int, char*);
+void he_FreeAction(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int gm_GetElapsedMinutes(char*, char*);
+int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x0054da10 */
 /* ADDRESS: GOLDDE 0x00533eb0 */
-void __cdecl he_UpdateRobberyAction(char* action)
+void he_UpdateRobberyAction(char* action)
 {
 	char text[0x40];
 	char buf[0x200];

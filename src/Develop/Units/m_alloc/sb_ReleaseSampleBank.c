@@ -5,9 +5,9 @@ extern char g_14cbae0[];
 extern char g_678f70[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
 extern char g_678f28[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
-char* __cdecl sb_FindVoiceBySample(int, int*);
-void __cdecl sb_StopVoice(char*, int);
-void __cdecl m_FreeTracked(void*);
+char* sb_FindVoiceBySample(int, int*);
+void sb_StopVoice(char*, int);
+void m_FreeTracked(void*);
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
@@ -20,7 +20,7 @@ void __cdecl m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x004230e0 */
 /* ADDRESS: GOLDDE 0x0041fe90 */
-int __cdecl sb_ReleaseSampleBank(char* a0)
+int sb_ReleaseSampleBank(char* a0)
 {
 	int r;
 	char* bank;

@@ -54,11 +54,11 @@ extern void* d3_SceneLightListHead;
 extern int d3_MaxLightListCount;
 extern int d3_LightSortCount;
 
-int __cdecl d3_CompareLightWeightDesc(float*, float*);
+int d3_CompareLightWeightDesc(float*, float*);
 
 /* ADDRESS: GOLDTL 0x00450e90 */
 /* ADDRESS: GOLDDE 0x00446a70 */
-void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes, float* dirMat, float* posMat)
+void d3_SelectActiveObjectLights(float radius, float scale, char* probes, float* dirMat, float* posMat)
 {
 	D3_SCENE_LIGHT_NODE* light;
 	D3_LIGHT_PROBE_VEC* probe;
@@ -116,7 +116,7 @@ void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes
 			d3_LightSortCount++;
 		}
 	}
-	qsort((D3_LIGHT_SORT_ENTRY*) d3_LightSortList, d3_LightSortCount, 0xc, (int (__cdecl*)(const void*, const void*)) d3_CompareLightWeightDesc);
+	qsort((D3_LIGHT_SORT_ENTRY*) d3_LightSortList, d3_LightSortCount, 0xc, (int (*)(const void*, const void*)) d3_CompareLightWeightDesc);
 	if (d3_LightSortCount < d3_MaxActiveLights) {
 		n = d3_LightSortCount;
 	} else {

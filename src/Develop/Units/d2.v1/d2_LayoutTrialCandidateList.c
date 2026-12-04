@@ -22,15 +22,15 @@ extern int g_14aad98;
 extern int g_14aad9c[];
 extern char s_6a9680[];
 
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_CreateRightAlignedText(int, int, int, int, int);
-void __cdecl d2_EnableDialogItems(unsigned int, Item*);
+int d2_ClearAndScrollSubform(int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_DrawPersonCard(int, int, int, int, Item*, int);
+void d2_CreateRightAlignedText(int, int, int, int, int);
+void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLDDE 0x005ae1b0 */
-int __cdecl d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigned int n, Item* items)
+int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigned int n, Item* items)
 {
 	int y;
 	char buf[0x100];

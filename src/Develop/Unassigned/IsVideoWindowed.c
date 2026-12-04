@@ -6,9 +6,9 @@ struct VIDEO_WIN_FS_GET_IFACE {
 	int (__stdcall** vt)(VIDEO_WIN_FS_GET_IFACE*, int*);
 };
 
-char* __cdecl FindVideoById(int);
+char* FindVideoById(int);
 
-int __cdecl IsVideoWindowed(int videoId)
+int IsVideoWindowed(int videoId)
 {
 	char* p;
 	VIDEO_WIN_FS_GET_IFACE* o;

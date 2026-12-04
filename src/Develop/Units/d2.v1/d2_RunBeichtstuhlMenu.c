@@ -7,12 +7,12 @@ extern int d2_SelectedEntityUiFlags;
 extern int g_14ab918;
 extern char g_6ab07c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x00590d60 */
-void __cdecl d2_RunBeichtstuhlMenu(int building)
+void d2_RunBeichtstuhlMenu(int building)
 {
 	int x;
 

@@ -2,7 +2,7 @@
 
 #include "Develop/Units/Msx/msx.h"
 
-int __cdecl sbs_GetSetSampleSize(int set_id, int name)
+int sbs_GetSetSampleSize(int set_id, int name)
 {
 	int r;
 	int* p;

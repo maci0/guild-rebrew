@@ -59,39 +59,39 @@ extern double dbl_0_01;
 extern char g_6a63ec[];
 extern char g_6a63dc[];
 
-char *__cdecl gm_StartFilteredEntitySearch(int, ...);
-OBJECT_INSTANCE*__cdecl gm_FindRecordById(int);
-char *__cdecl gm_SearchTable67(int);
-void __cdecl gm_ResolveEntityById(int, void *, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_SendSetHE(int, char *);
-char *__cdecl gm_GetChainNodeAtIndex(int, int);
-int __cdecl he_UnloadTransportCargoAtStop(void *, char);
-int __cdecl he_BuyTransportCargoAtStop(void *, char);
-void __cdecl cm_RequestSysMessage(int, void *);
-void __cdecl cm_SendKillTransporter(int);
-int __cdecl gm_AddTime(char *, int, int, int);
-int __cdecl gm_CompareGameTime(char *, int);
-OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_GetBuildingTechEffect(char *, int, int);
-void __cdecl gm_ChangeObjektZustand(char *, int);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char *, int, int, int);
-void __cdecl he_FreeAction(char *);
-void __cdecl he_SetActionSubject(char *, int);
-void __cdecl he_StepTransportCart(char *);
-void __cdecl he_StepTransportCarrier(char *);
-void __cdecl he_StepTransportEntry(char *);
-void __cdecl he_TransportStadtStadt(char *);
-void __cdecl ReportClientMessage(char *);
-void __cdecl sb_PlayVoice(int, char *, int, int, int, int, int);
-void __cdecl d2_CloseWindow(int);
-int __cdecl gm_IsGebaeudeOpen(char *, int, int);
+char *gm_StartFilteredEntitySearch(int, ...);
+OBJECT_INSTANCE*gm_FindRecordById(int);
+char *gm_SearchTable67(int);
+void gm_ResolveEntityById(int, void *, int, int);
+unsigned short gm_RandomMod(int);
+int cm_GetCommandStatus(int);
+int cm_SendSetHE(int, char *);
+char *gm_GetChainNodeAtIndex(int, int);
+int he_UnloadTransportCargoAtStop(void *, char);
+int he_BuyTransportCargoAtStop(void *, char);
+void cm_RequestSysMessage(int, void *);
+void cm_SendKillTransporter(int);
+int gm_AddTime(char *, int, int, int);
+int gm_CompareGameTime(char *, int);
+OBJECT_INSTANCE*gm_QueryEntities(int, int, int, int, int);
+int gm_GetBuildingTechEffect(char *, int, int);
+void gm_ChangeObjektZustand(char *, int);
+void io_FormatTextBuffer(char *, int, ...);
+void he_PostEntityMessage(int, int, char *, int, int, int);
+void he_FreeAction(char *);
+void he_SetActionSubject(char *, int);
+void he_StepTransportCart(char *);
+void he_StepTransportCarrier(char *);
+void he_StepTransportEntry(char *);
+void he_TransportStadtStadt(char *);
+void ReportClientMessage(char *);
+void sb_PlayVoice(int, char *, int, int, int, int, int);
+void d2_CloseWindow(int);
+int gm_IsGebaeudeOpen(char *, int, int);
 
 /* ADDRESS: GOLDTL 0x0055ea30 */
 /* ADDRESS: GOLDDE 0x00544c40 */
-void __cdecl he_RunTransport(char *e)
+void he_RunTransport(char *e)
 {
 	BUILDING_RECORD* p44;
 	char *p45;

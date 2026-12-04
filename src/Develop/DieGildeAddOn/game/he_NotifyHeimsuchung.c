@@ -3,13 +3,13 @@ extern char g_6ab4b8[];
 
 
 
-int  __cdecl main_GetLanguage(void);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl io_FormatTextBuffer(void*, int, int, int, void*, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+int  main_GetLanguage(void);
+unsigned short gm_RandomMod(int);
+void io_FormatTextBuffer(void*, int, int, int, void*, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x005978e0 */
-void __cdecl he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
+void he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 {
 	switch (main_GetLanguage()) {
 	case 0:

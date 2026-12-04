@@ -7,14 +7,14 @@ extern int g_14ab89c;
 extern char g_6ab12c[];
 extern char g_6ab11c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowKircheTop5(void);
-void __cdecl d2_RunAblassDialog(int, int);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_ShowKircheTop5(void);
+void d2_RunAblassDialog(int, int);
 
 /* ADDRESS: GOLDDE 0x00591930 */
-void __cdecl d2_RunKircheAltarMenu(int building, int msg)
+void d2_RunKircheAltarMenu(int building, int msg)
 {
 	int x;
 	int y;

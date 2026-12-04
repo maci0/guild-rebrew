@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern int cut_SkipMode;
 
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int);
-void __cdecl fcn_00442830(void*);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
+void fcn_00442830(void*);
 
 /* ADDRESS: GOLDTL 0x004e4470 */
 /* ADDRESS: GOLDDE 0x004d0e60 */
-int __cdecl cut_PlayEventScript(int a)
+int cut_PlayEventScript(int a)
 {
 	EVT_SCRIPT_RECORD* p;
 

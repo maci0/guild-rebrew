@@ -9,21 +9,21 @@ extern int g_7728dc;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_LookupMissionSpec(int a);
-void __cdecl d2_RunMissionBriefingDialog(int a, int b);
-int __cdecl d2_LoadForm(int a, int b, char* s);
-void __cdecl d2_CenterDialogWindows(int a);
-void __cdecl d2_SetForm(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int a, int b, int c);
-int __cdecl gm_AllocRandomMissionJob(int a, int b, int c);
-int __cdecl cm_RequestSysMessage(int a, void* b);
-int __cdecl cm_GetCommandStatus(int a);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void* a, int b);
-void __cdecl d2_DestroyForm(int a);
-void __cdecl d2_ShowMissionSpecDialog(int a, int b);
-void __cdecl sb_ReleaseSampleBank(int a);
+int gm_LookupMissionSpec(int a);
+void d2_RunMissionBriefingDialog(int a, int b);
+int d2_LoadForm(int a, int b, char* s);
+void d2_CenterDialogWindows(int a);
+void d2_SetForm(int a, int b);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int a, int b, int c);
+int gm_AllocRandomMissionJob(int a, int b, int c);
+int cm_RequestSysMessage(int a, void* b);
+int cm_GetCommandStatus(int a);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void* a, int b);
+void d2_DestroyForm(int a);
+void d2_ShowMissionSpecDialog(int a, int b);
+void sb_ReleaseSampleBank(int a);
 
 /* The dialog message the three choice handlers send. Only three fields are
  * touched here; the native object is 0x7c bytes. */
@@ -41,7 +41,7 @@ typedef struct DLG_MSG {
  * the dialog and the arena down. Native body: 684 bytes, frame 0x190. */
 /* ADDRESS: GOLDTL 0x004b5b40 */
 /* ADDRESS: GOLDDE 0x004a3dd0 */
-void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
+void d2_RunActiveHistoryMissionDialog(int mode)
 {
 	DLG_MSG m1;
 	DLG_MSG m2;

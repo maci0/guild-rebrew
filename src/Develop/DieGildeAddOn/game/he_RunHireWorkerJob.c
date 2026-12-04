@@ -14,30 +14,30 @@ extern char s_675908[];
 extern char s_6a625c[];
 extern char s_6a5b54[];
 
-int __cdecl gm_CompareGameTime(void*, void*);
-void __cdecl gm_AddTime(void*, int, int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl gm_GetSeasonTreasury(char*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_FreeAction(void*);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_RequestAssignWorker(unsigned char*, int, int, int);
-void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-char* __cdecl gm_FindBuildingPrimarySlot(char*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_FindBuildingOwner(char*);
-char* __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl gm_RandomMod(int);
+int gm_CompareGameTime(void*, void*);
+void gm_AddTime(void*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+float gm_GetHireWage(unsigned char*, int, int, int);
+int gm_AccumulateTyped2(char*);
+int gm_GetSeasonTreasury(char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_FreeAction(void*);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+int cm_RequestAssignWorker(unsigned char*, int, int, int);
+void cm_RequestChrMoveToUniverse(int, int, int, char*);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+char* gm_FindBuildingPrimarySlot(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+char* gm_FindBuildingOwner(char*);
+char* gm_GetEntityTableEntry(char*);
+int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0055c740 */
 /* ADDRESS: GOLDDE 0x00542990 */
-void __cdecl he_RunHireWorkerJob(char* ctx)
+void he_RunHireWorkerJob(char* ctx)
 {
 	char text[0x400];
 	BUILDING_RECORD* rec;

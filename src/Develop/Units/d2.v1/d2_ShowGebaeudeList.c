@@ -15,20 +15,20 @@ typedef struct {
 	char tail[0x180];
 } Rec_5c9850;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_PopulateOwnerBuildingList(char*, int, int*);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_InitWindowBounds(int);
+int d2_PopulateOwnerBuildingList(char*, int, int*);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c9850 */
-void __cdecl d2_ShowGebaeudeList(void)
+void d2_ShowGebaeudeList(void)
 {
 	Rec_5c9850 rec;
 	char* table;

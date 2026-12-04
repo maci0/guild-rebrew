@@ -18,14 +18,14 @@ typedef struct {
 extern char g_1041d80[];
 extern int d3_SceneLightingColors[];
 
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
-void __cdecl UpdateSceneLighting(int a);
-char __cdecl d3_InterpolateObjectSlotCallback(int a, float* v);
-char __cdecl d3_ScaleNodeIntensityCallback(char* p, float* q);
+void d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
+void UpdateSceneLighting(int a);
+char d3_InterpolateObjectSlotCallback(int a, float* v);
+char d3_ScaleNodeIntensityCallback(char* p, float* q);
 
 /* ADDRESS: GOLDTL 0x00445f50 */
 /* ADDRESS: GOLDDE 0x0043daf0 */
-char __cdecl d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int updateLighting)
+char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int updateLighting)
 {
 	float pos;
 	Pal_1041d20* pc;

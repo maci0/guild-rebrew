@@ -1,30 +1,30 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl CreateObject();
-int __cdecl CreateObjectGroupAtDummy(char**, char**);
-int __cdecl ecmd_KillObject(void* objectRef);
-int __cdecl ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
-int __cdecl ecmd_SetAngle(char**, float*, float*, float*);
-int __cdecl ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w);
-char** __cdecl ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w);
-int __cdecl ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w);
-int __cdecl ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w);
-int __cdecl d3_SetSceneLightColor(int* a, int* b, int* c);
-int __cdecl ecmd_LoadScene(char** filename);
-int __cdecl AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b);
-int __cdecl DetachAnimFromAll(char** args);
-int __cdecl GetObjectHandle(int* id);
+void CreateObject();
+int CreateObjectGroupAtDummy(char**, char**);
+int ecmd_KillObject(void* objectRef);
+int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
+int ecmd_SetAngle(char**, float*, float*, float*);
+int ecmd_MoveObject(char** a, int* x, int* y, int* z, int* w);
+char** ecmd_RotateObject(char** a, int* x, int* y, int* z, int* w);
+int ecmd_MoveObjectRelative(char** a, int* x, int* y, int* z, int* w);
+int ecmd_RotateObjectRelative(char** a, int* x, int* y, int* z, int* w);
+int d3_SetSceneLightColor(int* a, int* b, int* c);
+int ecmd_LoadScene(char** filename);
+int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b);
+int DetachAnimFromAll(char** args);
+int GetObjectHandle(int* id);
 #include "Develop/Units/m_alloc/m_alloc.h"
-int __cdecl SetNoTextures(int *value);
-int __cdecl SetLightSet(int* a1);
-int __cdecl SetFogSet(int* a, int* b, int* pct);
+int SetNoTextures(int *value);
+int SetLightSet(int* a1);
+int SetFogSet(int* a, int* b, int* pct);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl CameraFlightEnhanced(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
-int __cdecl NewCameraFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
-int __cdecl ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
-int __cdecl CreateRain(int* arg);
-int* __cdecl CreateParticle(int* a1);
-int __cdecl cm_ExKillSpieler(int cmd);
+int CameraFlightEnhanced(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int NewCameraFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int CreateRain(int* arg);
+int* CreateParticle(int* a1);
+int cm_ExKillSpieler(int cmd);
 #include "Develop/Units/d3/d3_camera.h"
 extern char str_CreateObject[13];
 extern char str_CreateObjectAtDummy[20];
@@ -88,51 +88,51 @@ extern char str_SetEmitterMaxTrigger[21];
 extern char str_TriggerEmitter[15];
 extern char str_SetParticlePos[15];
 extern char str_SelectAllTextureSets[21];
-void __cdecl fcn_0040d8d0(void);
-void __cdecl ecmd_KillParticle(void);
-void __cdecl d3_StopCameraFlight(void);
-void __cdecl fcn_0040eef0(void);
-void __cdecl fcn_0040ef40(void);
-void __cdecl fcn_0040f0c0(void);
-void __cdecl evt_SetEmitterDirection(void);
-void __cdecl SetEmitterSize(void);
-void __cdecl fcn_0040f320(void);
-void __cdecl d3_UpdateParticleTimeAndAlpha(void);
-void __cdecl evt_SetEmitterColor(void);
-void __cdecl evt_SetEmitterFlags(void);
-void __cdecl evt_SetEmitterInitFill(void);
-void __cdecl evt_SetEmitterRebirthFill(void);
-void __cdecl evt_SetEmitterTriggerOnce(void);
-void __cdecl d3_TriggerEmitter(void);
-void __cdecl d3_RemoveCameraAnim();
-int __cdecl RenameObject(int* a1, int* sourceRef);
-int __cdecl SetBlocked();
-int __cdecl SetTransient();
-void __cdecl CreateEmitter();
-int __cdecl SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v);
-int __cdecl SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v);
-int __cdecl evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4);
-int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z);
-int __cdecl SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4);
-int __cdecl SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance);
-int __cdecl SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w);
-int __cdecl SetEmitterColor(char** a, char* r, char* g, char* b, char* al);
-int __cdecl SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0);
-int __cdecl SetEmitterInitFill();
-int __cdecl SetEmitterRebirthFill();
-int __cdecl SetEmitterTextureMode(char** a, unsigned char* k);
-int __cdecl SetEmitterIsTrigger(int *o, unsigned char *p);
-int __cdecl SetEmitterTriggerOnce(char** a, unsigned char* v);
-int __cdecl TriggerEmitter(char** emitterRef);
-int __cdecl SelectAllTextureSets(char** args, char* pflag);
+void fcn_0040d8d0(void);
+void ecmd_KillParticle(void);
+void d3_StopCameraFlight(void);
+void fcn_0040eef0(void);
+void fcn_0040ef40(void);
+void fcn_0040f0c0(void);
+void evt_SetEmitterDirection(void);
+void SetEmitterSize(void);
+void fcn_0040f320(void);
+void d3_UpdateParticleTimeAndAlpha(void);
+void evt_SetEmitterColor(void);
+void evt_SetEmitterFlags(void);
+void evt_SetEmitterInitFill(void);
+void evt_SetEmitterRebirthFill(void);
+void evt_SetEmitterTriggerOnce(void);
+void d3_TriggerEmitter(void);
+void d3_RemoveCameraAnim();
+int RenameObject(int* a1, int* sourceRef);
+int SetBlocked();
+int SetTransient();
+void CreateEmitter();
+int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v);
+int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v);
+int evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4);
+int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z);
+int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4);
+int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance);
+int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w);
+int SetEmitterColor(char** a, char* r, char* g, char* b, char* al);
+int SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0);
+int SetEmitterInitFill();
+int SetEmitterRebirthFill();
+int SetEmitterTextureMode(char** a, unsigned char* k);
+int SetEmitterIsTrigger(int *o, unsigned char *p);
+int SetEmitterTriggerOnce(char** a, unsigned char* v);
+int TriggerEmitter(char** emitterRef);
+int SelectAllTextureSets(char** args, char* pflag);
 #if defined(REBREW_GOLD)
-int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
+int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
 
 /* 62 straight-line evt_ImportCommand calls: name string, handler address, then the
  * argument list. DATA TODO: the name strings
  * (0x5f2cc0..0x5f30f8) and handlers (0x40d680..0x40f8f0) are raw addresses. */
 /* ADDRESS: GOLD 0x0040f960 */
-void __cdecl evt_RegisterSceneCommands(void)
+void evt_RegisterSceneCommands(void)
 {
 	evt_ImportCommand(str_CreateObject, (void*) fcn_0040d8d0, 1, 4, 7, 7, 7, 6);
 	evt_ImportCommand(str_CreateObjectAtDummy, (void*) CreateObjectAtDummy, 1, 2, 6, 1);
@@ -198,12 +198,12 @@ void __cdecl evt_RegisterSceneCommands(void)
 	evt_ImportCommand(str_SelectAllTextureSets, (void*) 0x0040e5a0, 1, 2, 6, 1);
 }
 #else
-int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
+int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...);
 
 /* Register every script command handled by this module. */
 /* ADDRESS: GOLDTL 0x00410870 */
 /* ADDRESS: GOLDDE 0x0040f670 */
-void __cdecl evt_RegisterSceneCommands(void)
+void evt_RegisterSceneCommands(void)
 {
     evt_ImportCommand("CreateObject",(int) CreateObject,1,4,7,7,7,6);
     evt_ImportCommand("CreateObjectAtDummy",(int) CreateObjectAtDummy,1,2,6,1);

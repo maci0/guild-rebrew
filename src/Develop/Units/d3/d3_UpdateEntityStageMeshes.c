@@ -23,12 +23,12 @@ extern int d3_ActiveScene;
 extern float g_664168;
 extern float g_6628cc;
 
-int __cdecl d3_CollectEntityStageMeshNode(void);
-void __cdecl d3_VisitSceneObjects(int h, int a, int b, int (__cdecl* cb)(void), Hits* out);
-void __cdecl d3_SetSubtreeVisible(int id, int on);
+int d3_CollectEntityStageMeshNode(void);
+void d3_VisitSceneObjects(int h, int a, int b, int (* cb)(void), Hits* out);
+void d3_SetSubtreeVisible(int id, int on);
 
 /* ADDRESS: GOLDDE 0x004f0c30 */
-void __cdecl d3_UpdateEntityStageMeshes(int unused, int who, int id)
+void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 {
 	int want[5];
 	Hits hits;

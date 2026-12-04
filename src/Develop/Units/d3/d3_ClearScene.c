@@ -2,15 +2,15 @@ extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
 extern int d3_CurrentFloor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl d3_DisposeObject(void*);
-void __cdecl d3_DestroyEffect(void*);
-void __cdecl d3_DestroyFloor(void*);
-void __cdecl d3_DestroySky(void*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d3_InitSceneCameras(void);
+void d3_DisposeObject(void*);
+void d3_DestroyEffect(void*);
+void d3_DestroyFloor(void*);
+void d3_DestroySky(void*);
+void m_FreeTracked(void*);
+void d3_InitSceneCameras(void);
 
 /* ADDRESS: GOLD 0x004473f0 */
-void __cdecl d3_ClearScene(void)
+void d3_ClearScene(void)
 {
 	unsigned int* p;
 	char* copyDst;

@@ -3,11 +3,11 @@
 
 extern char str_fmt_s[];
 
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl d2_ShowPrivilegMessage(void*, int, int);
+void io_FormatTextBuffer(void*, int, int);
+void d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3750 */
-int __cdecl gm_CheckPrivRank4Credit(void* entity, void* params)
+int gm_CheckPrivRank4Credit(void* entity, void* params)
 {
 	char buf[0x200];
 	int n;

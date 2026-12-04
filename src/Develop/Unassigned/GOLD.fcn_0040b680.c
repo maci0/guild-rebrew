@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int id);
-extern int __cdecl fcn_00429ab0(char *, int, int);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(int id);
+extern int fcn_00429ab0(char *, int, int);
 extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040b680 */
-char *__cdecl fcn_0040b680(int *name, int *value)
+char *fcn_0040b680(int *name, int *value)
 {
     EVT_SCRIPT_RECORD* p;
     p = evt_LoadGfxScript(*name);

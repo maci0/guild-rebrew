@@ -14,14 +14,14 @@ typedef struct Loc {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-int __cdecl gm_GetBuildingTypeCategory(int id);
-int __cdecl gm_MapBuildingCatToGuildSlot(int kind);
-int __cdecl gm_CheckStatLevel(int id, int kind);
-int __cdecl gm_FindBuildingPrototypesByCategory(int kind, int* out);
+int gm_GetBuildingTypeCategory(int id);
+int gm_MapBuildingCatToGuildSlot(int kind);
+int gm_CheckStatLevel(int id, int kind);
+int gm_FindBuildingPrototypesByCategory(int kind, int* out);
 
 /* ADDRESS: GOLDTL 0x00504f30 */
 /* ADDRESS: GOLDDE 0x004f02b0 */
-unsigned int __cdecl gm_CanBuildBuildingType(int buildingType, int playerIndex)
+unsigned int gm_CanBuildBuildingType(int buildingType, int playerIndex)
 {
 	Loc* rec;
 	unsigned char* rb;

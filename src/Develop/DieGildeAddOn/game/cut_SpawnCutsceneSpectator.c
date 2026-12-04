@@ -2,16 +2,16 @@
 
 extern char* g_9b0dc0[];
 
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char* __cdecl gm_SelectEntityHeadSet(int);
-int __cdecl cut_RandMod(int);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_TransformPoint(char*, char*, float*);
+char* gm_SelectEntityHeadSet(int);
+int cut_RandMod(int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl ch_SetToDummy(char*, char*);
+void ch_SetToDummy(char*, char*);
 
 
 /* ADDRESS: GOLDTL 0x004da2b0 */
-char* __cdecl cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
+char* cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, int idx)
 {
 	float pos[4];
 	char name[0x80];

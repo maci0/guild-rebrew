@@ -18,26 +18,26 @@ extern char s_6acdac[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-unsigned short __cdecl gm_RandomMod(int);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(unsigned char*, int);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+unsigned short gm_RandomMod(int);
+unsigned char* gm_LookupEntityRecordById(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_RequestModifyHealth(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(unsigned char*, int);
+void d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005b9f00 */
-int __cdecl gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
+int gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
 {
 	int result;
 	int dlg;

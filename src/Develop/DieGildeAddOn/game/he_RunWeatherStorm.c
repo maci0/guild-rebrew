@@ -8,13 +8,13 @@ typedef Tabs_7e43a8 Tabs;
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
 extern unsigned short gm_GameTimeHour;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl gm_AdjustGebaeudeCondition(char* o, int delta);
-void __cdecl he_FreeAction(char* p);
+char* gm_StartFilteredEntitySearch(int, ...);
+unsigned short gm_RandomMod(int n);
+void gm_AdjustGebaeudeCondition(char* o, int delta);
+void he_FreeAction(char* p);
 
 /* ADDRESS: GOLDDE 0x00553a20 */
-void __cdecl he_RunWeatherStorm(char* p)
+void he_RunWeatherStorm(char* p)
 {
 	int i;
 	char* e;

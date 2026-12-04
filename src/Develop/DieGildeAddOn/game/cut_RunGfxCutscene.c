@@ -14,14 +14,14 @@ extern char g_68bd2c[];
 extern char g_68bd14[];
 extern char g_68bcec[];
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d3_UpdateWeatherAndSkyBlend(void);
-void __cdecl d3_UpdateDaylightPhase(char*);
-char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_WaitAndCancelScript(int);
+unsigned short gm_RandomMod(int);
+void d3_UpdateWeatherAndSkyBlend(void);
+void d3_UpdateDaylightPhase(char*);
+char* evt_LoadGfxScript(char*);
+void evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0150 */
-void __cdecl cut_RunGfxCutscene(void)
+void cut_RunGfxCutscene(void)
 {
 	int r;
 	char* p;

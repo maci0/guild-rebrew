@@ -1,4 +1,4 @@
-int __cdecl he_FreeAction(int a);
+int he_FreeAction(int a);
 
 typedef struct {
     char pad70[0x70];
@@ -9,7 +9,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x005504c0 */
 /* ADDRESS: GOLDDE 0x00536920 */
-unsigned char __cdecl he_StepActionTimer(HE_TIMER_ACTION *a)
+unsigned char he_StepActionTimer(HE_TIMER_ACTION *a)
 {
     int v;
 

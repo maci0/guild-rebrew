@@ -4,13 +4,13 @@ extern char* g_6b7fd4;
 extern char g_679e54[];
 extern char* g_679e2c;
 extern char* g_679e30;
-char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
+char* m_alloc(int size, char* tag);
+char* strncpy(char* dst, const char* src, unsigned int n);
 
 
 /* ADDRESS: GOLDTL 0x0042dfb0 */
 /* ADDRESS: GOLDDE 0x00427d80 */
-int __cdecl tr_AllocTraceBuffer(unsigned short count)
+int tr_AllocTraceBuffer(unsigned short count)
 {
 	char tmpl[0x84];
 	int len;

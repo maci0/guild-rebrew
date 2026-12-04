@@ -7,21 +7,21 @@ extern int g_14ac660[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_SetControlText(int, int);
-int __cdecl d2_IsPrivilegeMessageEnabled(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetElementFont(int, int);
+void d2_SetControlText(int, int);
+int d2_IsPrivilegeMessageEnabled(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_ToggleMessageFilterFlag(int, int);
-void __cdecl d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+int d2_GetControlValue(int);
+void d2_ToggleMessageFilterFlag(int, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005c5f90 */
-void __cdecl d2_RunMessageFilterDialog(void)
+void d2_RunMessageFilterDialog(void)
 {
 	int h;
 	int btn[16];

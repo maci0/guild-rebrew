@@ -1,9 +1,9 @@
-void __cdecl d3_CalcMorphFrameWeights(char*, float*, float*);
-void __cdecl d3_GenerateEnvironmentTexCoords(char*, char*);
+void d3_CalcMorphFrameWeights(char*, float*, float*);
+void d3_GenerateEnvironmentTexCoords(char*, char*);
 
 /* Inferred name: blend position deltas, transform, then generate environment UVs. */
 /* ADDRESS: GOLD 0x004592f0 */
-void __cdecl d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
+void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 {
     char* slot;
     char* frames;

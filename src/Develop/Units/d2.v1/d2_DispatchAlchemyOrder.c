@@ -3,14 +3,14 @@ typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
-int __cdecl ahm_GetWorkshopOwner(int a1);
-int __cdecl gm_CheckEntityStock(void* tbl, int a2, char a3);
-int __cdecl d2_ShowModalMessageBox(void* buf, int a2);
-void __cdecl io_FormatTextBuffer(void* buf, int id, ...);
-int __cdecl ahm_DispatchAlchemistCommand(int a1, int a2);
-int __cdecl cm_GetCommandStatus(int a1);
-int __cdecl main_RunFrameLoop(int a1, int a2);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+int ahm_GetWorkshopOwner(int a1);
+int gm_CheckEntityStock(void* tbl, int a2, char a3);
+int d2_ShowModalMessageBox(void* buf, int a2);
+void io_FormatTextBuffer(void* buf, int id, ...);
+int ahm_DispatchAlchemistCommand(int a1, int a2);
+int cm_GetCommandStatus(int a1);
+int main_RunFrameLoop(int a1, int a2);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
 #if defined(REBREW_GOLD)
 #define AHM_ERR_BUSY_STR 0x144a2e0
@@ -28,7 +28,7 @@ void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
 /* ADDRESS: GOLDTL 0x00584f00 */
 /* ADDRESS: GOLDDE 0x0056abc0 */
-int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
+int d2_DispatchAlchemyOrder(int building, char* order, int cost)
 {
     char buf[0x200];
     int h;

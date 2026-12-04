@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
-void __cdecl d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* point, float* out)
+void d3_TransformWorldPointToRef(char* node, D3_OBJECT_VIEW_TL* ref, float* point, float* out)
 {
 	float t[4];
 

@@ -12,19 +12,19 @@ typedef struct
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern unsigned short gm_GameTimeHour;
 
-int __cdecl amt_FindOfficeSlotByType(int, Law*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int amt_FindOfficeSlotByType(int, Law*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005bc410 */
-int __cdecl d2_ShowExpelWorkersDialog(char* e)
+int d2_ShowExpelWorkersDialog(char* e)
 {
 	Law x;
 	int r;

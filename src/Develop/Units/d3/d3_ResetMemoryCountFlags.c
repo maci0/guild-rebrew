@@ -11,7 +11,7 @@ typedef struct Item {
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 
-void __cdecl d3_ResetMemoryCountFlags(unsigned int flags)
+void d3_ResetMemoryCountFlags(unsigned int flags)
 {
 	char* p;
 	Item* it;

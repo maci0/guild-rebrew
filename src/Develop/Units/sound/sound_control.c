@@ -2,19 +2,19 @@ extern int g_772d30;
 extern char* gm_MarketEntity;
 extern char g_68a9a8[];
 
-int __cdecl sb_PrepareVoice(int, char*);
-int __cdecl d3snd_AttachSoundSource(int, int, int, float);
-void __cdecl SetSoundControlValue(int stream, unsigned int value);
-void __cdecl d3snd_PlaySource(int, int, int, int);
+int sb_PrepareVoice(int, char*);
+int d3snd_AttachSoundSource(int, int, int, float);
+void SetSoundControlValue(int stream, unsigned int value);
+void d3snd_PlaySource(int, int, int, int);
 
-void __cdecl SetSoundControlValue(int stream, unsigned int value);
+void SetSoundControlValue(int stream, unsigned int value);
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3snd_StopSourceVoice(int);
+void d3snd_StopSourceVoice(int);
 
 /* ADDRESS: GOLD 0x004c30e0 */
 /* ADDRESS: GOLDTL 0x004c39b0 */
 /* ADDRESS: GOLDDE 0x004b1460 */
-void __cdecl snd_PlayMarketAmbient(void)
+void snd_PlayMarketAmbient(void)
 {
 	int h;
 	int t;
@@ -34,7 +34,7 @@ void __cdecl snd_PlayMarketAmbient(void)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004c3140 */
-void __cdecl snd_StopMarketAmbient(void)
+void snd_StopMarketAmbient(void)
 {
 	if (*(int*) 0x6f0b80 != 0) {
 		SetSoundControlValue(*(int*) 0x6f0b80, 0);
@@ -46,7 +46,7 @@ void __cdecl snd_StopMarketAmbient(void)
 #else
 /* ADDRESS: GOLDTL 0x004c3a10 */
 /* ADDRESS: GOLDDE 0x004b14c0 */
-void __cdecl snd_StopMarketAmbient(void)
+void snd_StopMarketAmbient(void)
 {
 	if (g_772d30 != 0) {
 		SetSoundControlValue(g_772d30, 0);

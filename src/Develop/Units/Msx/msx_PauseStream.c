@@ -2,11 +2,11 @@ __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);
 extern int msx_Initialized;
 
 
-int __cdecl msx_FindStreamIndex(int);
+int msx_FindStreamIndex(int);
 typedef int (__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425300 */
-int __cdecl msx_PauseStream(int streamHandle, int paused)
+int msx_PauseStream(int streamHandle, int paused)
 {
 	int r = 0;
 

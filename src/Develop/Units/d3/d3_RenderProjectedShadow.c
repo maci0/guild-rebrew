@@ -16,9 +16,9 @@ extern void** g_1040610[];
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern unsigned long d3_LastReleaseRefCount;
 
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
-void* __cdecl d3_GetObjectMesh(char* o, float* r);
-void __cdecl d3_FilterTextureMipMaps(int a);
+void d3_TransformPoint(char* object, float* in, float* out);
+void* d3_GetObjectMesh(char* o, float* r);
+void d3_FilterTextureMipMaps(int a);
 void __stdcall fcn_005edf4a(float* plane, float* point, float* normal);
 void __stdcall fcn_005ed44c(float* out, float* light, float* plane);
 void __stdcall fcn_005eb970(float* out, float* a, float* b);
@@ -29,7 +29,7 @@ void __stdcall fcn_005ed39b(float* out, float l, float r, float b, float t,
 
 /* ADDRESS: GOLDTL 0x004582d0 */
 /* ADDRESS: GOLDDE 0x0044da90 */
-void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderObj, D3_FLOOR_TL* map, float* va,
+void d3_RenderProjectedShadow(char* object, char* subObj, char* renderObj, D3_FLOOR_TL* map, float* va,
                           float* vb, char* node, int* rec, float height)
 {
     float minx;
@@ -78,7 +78,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
         minz = d[2] - 16.0f;
         maxz = d[2] + 16.0f;
     } else {
-        v = ((float* (__cdecl*) (char*, char*, char*))
+        v = ((float* (*) (char*, char*, char*))
             *(void**) (*(char**) (subObj + 0x318) + 0x1f0))(
             object, subObj, *(char**) (object + 0x1ec) + 8);
         for (i = 8; i != 0; i--) {

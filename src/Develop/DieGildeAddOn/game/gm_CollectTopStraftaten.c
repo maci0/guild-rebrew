@@ -1,8 +1,8 @@
-int __cdecl FindStraftatIndexById(int);
+int FindStraftatIndexById(int);
 extern char gm_EntityIdField[];
 
 /* ADDRESS: GOLD 0x004f3c50 */
-int __cdecl gm_CollectTopStraftaten(int* ids, int* counts, int id)
+int gm_CollectTopStraftaten(int* ids, int* counts, int id)
 {
 	int list[0x200];
 	int* w;

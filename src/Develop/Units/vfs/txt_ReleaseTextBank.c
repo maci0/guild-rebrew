@@ -3,11 +3,11 @@ extern int txt_TextBankBuffers[];
 
 
 
-int __cdecl txt_FindTextBank(const char* name);
-int __cdecl m_FreeTracked(int);
+int txt_FindTextBank(const char* name);
+int m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x00427610 */
-void __cdecl txt_ReleaseTextBank(int bankName)
+void txt_ReleaseTextBank(int bankName)
 {
 	int i;
 	int x;

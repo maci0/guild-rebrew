@@ -19,18 +19,18 @@
 #define Record LinkedNode
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl m_FreeTracked(void*);
-void* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CleanupBuildingEntity(unsigned char*);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
+void m_FreeTracked(void*);
+void* gm_FindNextFilteredEntity(void);
+int gm_CleanupBuildingEntity(unsigned char*);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 
 
 /* Inferred execution-context role/name; original source-unit ownership unresolved. */
 extern char* evt_CurrentScript;
-extern void __cdecl evt_RunGfxScript(unsigned char*);
+extern void evt_RunGfxScript(unsigned char*);
 /* ADDRESS: GOLDDE 0x004241e0 */
-void __cdecl ProcessActiveContexts(void)
+void ProcessActiveContexts(void)
 {
 	int i;
 	unsigned char* e;

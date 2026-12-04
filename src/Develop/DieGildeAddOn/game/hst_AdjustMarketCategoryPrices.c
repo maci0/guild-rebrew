@@ -20,14 +20,14 @@ extern char gm_MarketStockTable[];
 extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl atoi(char*);
-WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-void __cdecl cm_SendUpdateSlot80(char*, char);
+int atoi(char*);
+WEAPON_SPEC* gm_LookupWeaponSpec(int);
+float eval_ObjektPreis2Credits(int, int);
+void cm_SendUpdateSlot80(char*, char);
 
 /* ADDRESS: GOLDTL 0x004b1320 */
 /* ADDRESS: GOLDDE 0x0049f640 */
-int __cdecl hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
+int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 {
 	float f;
 	float factor;

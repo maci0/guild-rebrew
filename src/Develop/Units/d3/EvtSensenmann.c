@@ -38,20 +38,20 @@ extern int he_SensenmannMusicActive;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 
-int __cdecl he_SpawnSensenmann(char* e);
-void __cdecl he_FreeAction(char* e);
-void __cdecl msx_RestoreMusicIfAllowed(void);
-void __cdecl msx_StartMusicIfAllowed(char* name);
-void __cdecl gm_AddTime(char* t, int a, int b, int c);
-int __cdecl he_AimSensenmann(char* e);
-void __cdecl he_BroadcastReaperEvent(void);
-int __cdecl he_StepSensenmannMove(char* e);
-unsigned int __cdecl he_PlaceSensenmannCamera(char* e);
+int he_SpawnSensenmann(char* e);
+void he_FreeAction(char* e);
+void msx_RestoreMusicIfAllowed(void);
+void msx_StartMusicIfAllowed(char* name);
+void gm_AddTime(char* t, int a, int b, int c);
+int he_AimSensenmann(char* e);
+void he_BroadcastReaperEvent(void);
+int he_StepSensenmannMove(char* e);
+unsigned int he_PlaceSensenmannCamera(char* e);
 
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
+void io_FormatTextBuffer(char*, char*, ...);
 
 /* ADDRESS: GOLDDE 0x0053f1e0 */
-void __cdecl EvtSensenmann(char* e)
+void EvtSensenmann(char* e)
 {
 	int n;
 	char buf[0x200];

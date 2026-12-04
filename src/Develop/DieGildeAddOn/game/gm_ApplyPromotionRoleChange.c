@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void __cdecl cm_AppendCommandSyncField(int a, int b, int c, int* d);
-void __cdecl cm_SendSetAttribute(void);
+void cm_AppendCommandSyncField(int a, int b, int c, int* d);
+void cm_SendSetAttribute(void);
 
 /* ADDRESS: GOLD 0x00504840 */
 /* ADDRESS: GOLDTL 0x00507870 */
 /* ADDRESS: GOLDDE 0x004f2a10 */
-int __cdecl gm_ApplyPromotionRoleChange(ENTITY_SLOT* e)
+int gm_ApplyPromotionRoleChange(ENTITY_SLOT* e)
 {
 	int v;
 

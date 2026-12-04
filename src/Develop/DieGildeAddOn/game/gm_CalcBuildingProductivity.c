@@ -1,15 +1,15 @@
 extern char* lpGebaeudePROT;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl gm_GetBuildingTechEffect(unsigned char* p, int a, int b);
-char* __cdecl gm_FindBuildingOwner(int arg1);
-char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_GetEntityHealthRatio(char* e);
-float __cdecl gm_CalcAvgEntityFavor(int k, int n, int* ids);
+int gm_GetBuildingTechEffect(unsigned char* p, int a, int b);
+char* gm_FindBuildingOwner(int arg1);
+char* gm_LookupEntityRecordById(int id);
+float gm_GetEntityHealthRatio(char* e);
+float gm_CalcAvgEntityFavor(int k, int n, int* ids);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x00510260 */
 /* ADDRESS: GOLDDE 0x004faf30 */
-float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
+float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
 {
 	float a;
 	float f;

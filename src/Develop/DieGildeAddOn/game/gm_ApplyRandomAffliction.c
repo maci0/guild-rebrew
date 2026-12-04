@@ -1,12 +1,12 @@
 extern double g_662908;
 
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetKindRecord(int, int*);
-void __cdecl cm_BeginPacketFieldDelta(unsigned short*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl _ftol(void);
+unsigned short gm_RandomMod(int);
+int gm_GetKindRecord(int, int*);
+void cm_BeginPacketFieldDelta(unsigned short*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+int _ftol(void);
 
 typedef struct {
 	unsigned int b0 : 14;
@@ -20,7 +20,7 @@ typedef struct {
  * packed flags fields for the chosen slot and hands the record to the pool. */
 /* ADDRESS: GOLDTL 0x005086f0 */
 /* ADDRESS: GOLDDE 0x004f3870 */
-unsigned int __cdecl gm_ApplyRandomAffliction(unsigned short* objectContext)
+unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext)
 {
 	int ids[4];
 	int avail[4];

@@ -2,16 +2,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char * cm_PacketDeltaBase;
 extern int d2_SelectedEntityUiFlags;
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_GetStorageSlotCapacity(char*, int);
-int __cdecl gm_GetMsgField(char*, char*);
-void* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl gm_FindSlotById(int, int);
-int __cdecl CountDisplayCounters(void);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendCommandSyncField(int, int, int, void*);
-void __cdecl cm_SendSetAttribute(void);
-int __cdecl d2_GetControlValue(int);
+unsigned short* gm_QueryEntities(int, int, ...);
+int gm_GetStorageSlotCapacity(char*, int);
+int gm_GetMsgField(char*, char*);
+void* gm_NextEntityQueryMatch(void);
+char* gm_FindSlotById(int, int);
+int CountDisplayCounters(void);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendCommandSyncField(int, int, int, void*);
+void cm_SendSetAttribute(void);
+int d2_GetControlValue(int);
 
 /* Build the message slot table for one packet: widen the four 0x14-byte
    attribute rows selected by the packet's type byte, merge the queried
@@ -30,7 +30,7 @@ int __cdecl d2_GetControlValue(int);
 #endif
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDE 0x0057cfa0 */
-int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
+int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 {
     unsigned int layoutValues[68];
     unsigned int* v13;

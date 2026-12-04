@@ -58,53 +58,53 @@ typedef struct
 
 #define GUI(i) (((Ctl*) *(void**) 0x1015ea0)[i])
 
-void* __cdecl d2_OpenJournalBook(unsigned int, int, char, ...);
-void __cdecl d2_UpdatePagedPanel(char*);
-void __cdecl d2_HandleBookPageButton(char*);
-int __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
-char* __cdecl gm_FindBuildingOwner(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateGauge(int, int, Row*);
-int __cdecl d2_ShowTxt(int, int, char*, int);
-void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateWorkerOverlaySlots(int, int);
-void __cdecl d2_TurnBookPagesForward(char*);
-void __cdecl d2_TurnBookPagesBack(char*);
-int __cdecl d2_RunBonusAmountDialog(void);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-int __cdecl gm_CheckEntityStock(void*, int, int);
-void __cdecl cm_SendLogAction(int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_SendTraceEnd(int);
-void __cdecl d2_UpdateGauge(int, int, int);
-float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl gm_CollectBuildingObjectSlots(unsigned char*, int*);
-void __cdecl d2_DestroyElement(int);
-void* __cdecl he_StartHandlungSearch(int, ...);
-void* __cdecl he_fn_Handlung(void);
-int __cdecl gm_GetEntityRelation(int, int);
-void __cdecl d2_SetLabelText(int, const char*);
+void* d2_OpenJournalBook(unsigned int, int, char, ...);
+void d2_UpdatePagedPanel(char*);
+void d2_HandleBookPageButton(char*);
+int gm_FormatEntityTitleAndName(int, int, int, char*);
+char* gm_FindBuildingOwner(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateGauge(int, int, Row*);
+int d2_ShowTxt(int, int, char*, int);
+void d2_InitWorkerOverlaySlots(char*, char*);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateWorkerOverlaySlots(int, int);
+void d2_TurnBookPagesForward(char*);
+void d2_TurnBookPagesBack(char*);
+int d2_RunBonusAmountDialog(void);
+int gm_ConvertUnitsToAmount(int, int);
+int gm_CheckEntityStock(void*, int, int);
+void cm_SendLogAction(int);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_SendTraceEnd(int);
+void d2_UpdateGauge(int, int, int);
+float gm_GetHireWage(unsigned char*, int, int, int);
+int d2_ShowModalMessageBox(char*, int);
+int gm_CollectBuildingObjectSlots(unsigned char*, int*);
+void d2_DestroyElement(int);
+void* he_StartHandlungSearch(int, ...);
+void* he_fn_Handlung(void);
+int gm_GetEntityRelation(int, int);
+void d2_SetLabelText(int, const char*);
 extern unsigned char* lpGebaeudePROT;
 extern double dbl_128_0;
 extern double dbl_100_0;
 extern double dbl_0_00392156862745098;
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d3_CloseBookPagerDialog(char*);
-void __cdecl d3_EndCameraAndUiMode(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl gm_CheckEntityType(int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_SetElementValue(int, ...);
+void d2_ClearRadioGroup(int);
+void d3_CloseBookPagerDialog(char*);
+void d3_EndCameraAndUiMode(void);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+void io_FormatTextBuffer(char*, char*, ...);
+int gm_CheckEntityType(int);
+int d2_CreateRadioGroup(int, ...);
+void d2_AddToRadioGroup(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59b0b0: addresses read from its body (D18) */
 #define ADDR_100F1DC 0x13c840f
@@ -117,7 +117,7 @@ void __cdecl d2_AddToRadioGroup(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x005b88b0 */
 /* ADDRESS: GOLDDE 0x0059b0b0 */
-void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
+void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 {
 	int cnt;
 	int pg;

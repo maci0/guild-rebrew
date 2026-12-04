@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_FindCityItemHolder(int id);
-void* __cdecl gm_FindKind47ByOwner(int owner);
-void* __cdecl gm_QueryEntities(int a, int b, ...);
-float __cdecl eval_ObjektPreis2Credits(int id, int percentage);
+char* gm_FindCityItemHolder(int id);
+void* gm_FindKind47ByOwner(int owner);
+void* gm_QueryEntities(int a, int b, ...);
+float eval_ObjektPreis2Credits(int id, int percentage);
 
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90]) gm_MarketStockTable)
 
 /* ADDRESS: GOLD 0x004ffa10 */
-float __cdecl gm_CalcMarketPriceFactor(int season, int slot)
+float gm_CalcMarketPriceFactor(int season, int slot)
 {
 	char* def;
 	char* store;

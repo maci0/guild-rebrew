@@ -4,33 +4,33 @@ extern int g_14ad1f8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenContactEinkaufPanel(char*);
-void __cdecl d2_RunProduktionDialog(char*);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowPersonalbuch(char*, char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_ShowHandelSearch(char*, int);
-void __cdecl d2_OpenMeisterbriefDialog(char*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenContactEinkaufPanel(char*);
+void d2_RunProduktionDialog(char*);
+void d2_OpenTransportPanel(char*);
+void d2_ShowPersonalbuch(char*, char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_ShowHandelSearch(char*, int);
+void d2_OpenMeisterbriefDialog(char*);
 extern int g_14ad1f0;
 
-void __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenContactEinkaufPanel(char*);
-void __cdecl d2_RunProduktionDialog(char*);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowPersonalbuch(char*, char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_ShowHandelSearch(char*, int);
-void __cdecl d2_OpenMeisterbriefDialog(char*);
+void d2_ClearStatusTextSlots(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenContactEinkaufPanel(char*);
+void d2_RunProduktionDialog(char*);
+void d2_OpenTransportPanel(char*);
+void d2_ShowPersonalbuch(char*, char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_ShowHandelSearch(char*, int);
+void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLD 0x00595fb0 */
 /* ADDRESS: GOLDTL 0x0059f190 */
 /* ADDRESS: GOLDDE 0x00584010 */
-void __cdecl d2_RunParfumerieProductionMenu(char* building, int searchArg)
+void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 {
 	int prod;
 	int sammeln;
@@ -79,7 +79,7 @@ void __cdecl d2_RunParfumerieProductionMenu(char* building, int searchArg)
 /* ADDRESS: GOLD 0x00596200 */
 /* ADDRESS: GOLDTL 0x0059f3e0 */
 /* ADDRESS: GOLDDE 0x00584260 */
-void __cdecl d2_RunMixingProductionMenu(char* e, int a2)
+void d2_RunMixingProductionMenu(char* e, int a2)
 {
 	int prod;
 	int sammeln;

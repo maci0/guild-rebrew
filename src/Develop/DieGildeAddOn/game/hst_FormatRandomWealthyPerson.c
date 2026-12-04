@@ -2,19 +2,19 @@
 #include <stdlib.h>
 extern unsigned char g_slot_table[414720];
 
-void* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl hst_SplitFormatPrefix(char* text, char* prefix, int* position, int* remaining);
-void __cdecl io_FormatTextBuffer(void* output, int format, ...);
-int __cdecl hst_IsCandidateUnlisted(int id);
-unsigned short __cdecl gm_RandomMod(int limit);
-int __cdecl gm_CalcPersonWealth(unsigned short slot);
-int __cdecl gm_IsSlotActivePerson(unsigned short slot);
-int __cdecl gm_IsSlotNpcPerson(int slot);
-int __cdecl gm_IsSlotPlayerPerson(int slot);
+void* gm_LookupEntityRecordById(int id);
+void hst_SplitFormatPrefix(char* text, char* prefix, int* position, int* remaining);
+void io_FormatTextBuffer(void* output, int format, ...);
+int hst_IsCandidateUnlisted(int id);
+unsigned short gm_RandomMod(int limit);
+int gm_CalcPersonWealth(unsigned short slot);
+int gm_IsSlotActivePerson(unsigned short slot);
+int gm_IsSlotNpcPerson(int slot);
+int gm_IsSlotPlayerPerson(int slot);
 
 /* Inferred: selects among the five wealthiest eligible script candidates. */
 /* ADDRESS: GOLD 0x004af6c0 */
-int __cdecl hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, void* output)
+int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, void* output)
 {
     char buffer[0x200];
     int score[5];
@@ -22,7 +22,7 @@ int __cdecl hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char*
     int found, position, remaining, selector, i, k, value, old;
     unsigned short old_id;
     char* record;
-    int (__cdecl* eligible)(int);
+    int (* eligible)(int);
 
     for (i = 0; i < 5; ++i) { score[i] = -10000000; ids[i] = 0xffff; }
     found = 0;
@@ -30,7 +30,7 @@ int __cdecl hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char*
     memset(buffer, 0, sizeof(buffer));
     hst_SplitFormatPrefix(text, buffer, &position, &remaining);
     if (remaining != 1 || (selector = atoi(text+position)) < 0 || selector > 2) selector = 1;
-    if (selector == 0) eligible = (int (__cdecl*)(int))gm_IsSlotActivePerson;
+    if (selector == 0) eligible = (int (*)(int))gm_IsSlotActivePerson;
     else if (selector == 1) eligible = gm_IsSlotNpcPerson;
     else eligible = gm_IsSlotPlayerPerson;
     if (mode == 1) {

@@ -2,12 +2,12 @@
 
 extern int d3_ActiveScene;
 
-void __cdecl d3_UnlinkFromRenderList(char*);
-void __cdecl d3_ReleaseTexture(int);
-void __cdecl m_FreeTracked(void*);
+void d3_UnlinkFromRenderList(char*);
+void d3_ReleaseTexture(int);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDDE 0x00447cd0 */
-void __cdecl d3_FreeMeshObject(char* o)
+void d3_FreeMeshObject(char* o)
 {
 	char* owner;
 

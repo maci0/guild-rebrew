@@ -15,20 +15,20 @@ extern char s_6ac994[];
 #define CHAMBER_TITLES ((int*)g_14a9de8)
 #endif
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetFormVisibility(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005cde50 */
 /* ADDRESS: GOLDDE 0x005af8e0 */
-void __cdecl d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
+void d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 {
 	int btn[14];
 	int dlg;
@@ -99,7 +99,7 @@ void __cdecl d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 			}
 			if (cb != 0 && sel > -1 && sel < 7) {
 				d2_SetFormVisibility(dlg, 0);
-				((void (__cdecl *)(int))cb)(btn[sel + 7]);
+				((void (*)(int))cb)(btn[sel + 7]);
 				d2_SetFormVisibility(dlg, 1);
 			}
 		}

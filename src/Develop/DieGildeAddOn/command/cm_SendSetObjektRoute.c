@@ -1,12 +1,12 @@
 #include <string.h>
 
-int __cdecl rt_CountRoutePoints(char *p);
-int __cdecl cm_StageRawPacketPayload(unsigned short n, void *src);
-int __cdecl cm_EnqueueClientPacket(void *buf);
+int rt_CountRoutePoints(char *p);
+int cm_StageRawPacketPayload(unsigned short n, void *src);
+int cm_EnqueueClientPacket(void *buf);
 
 /* ADDRESS: GOLDTL 0x004c6e20 */
 /* ADDRESS: GOLDDE 0x004b4620 */
-void __cdecl cm_SendSetObjektRoute(char *record, char *head)
+void cm_SendSetObjektRoute(char *record, char *head)
 {
     char buf[0x9c];
     char items[0x200];

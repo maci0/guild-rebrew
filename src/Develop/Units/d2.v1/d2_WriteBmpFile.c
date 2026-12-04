@@ -1,11 +1,11 @@
 #include <windows.h>
 
-void* __cdecl fopen(char* path, char* mode);
-int __cdecl fwrite(void* buf, unsigned int size, unsigned int count, void* fp);
-int __cdecl fclose(void* fp);
+void* fopen(char* path, char* mode);
+int fwrite(void* buf, unsigned int size, unsigned int count, void* fp);
+int fclose(void* fp);
 
 /* ADDRESS: GOLDTL 0x00475e20 */
-int __cdecl d2_WriteBmpFile(char* path, int width, int height, unsigned char* pixels,
+int d2_WriteBmpFile(char* path, int width, int height, unsigned char* pixels,
 	unsigned char* palette)
 {
 	BITMAPFILEHEADER header;

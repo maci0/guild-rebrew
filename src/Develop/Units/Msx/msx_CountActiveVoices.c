@@ -4,10 +4,10 @@ typedef SOUND_VOICE Voice;
 
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl msx_GetSampleStatus(int h);
+int msx_GetSampleStatus(int h);
 
 /* ADDRESS: GOLDTL 0x004258d0 */
-int __cdecl msx_CountActiveVoices(void)
+int msx_CountActiveVoices(void)
 {
 	int count;
 	int i;

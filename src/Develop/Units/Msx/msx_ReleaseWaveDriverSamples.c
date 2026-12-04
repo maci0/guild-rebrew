@@ -1,10 +1,10 @@
-int __cdecl msx_FindWaveDriverIndex(int);
-int __cdecl msx_ReleaseSampleHandle(int);
+int msx_FindWaveDriverIndex(int);
+int msx_ReleaseSampleHandle(int);
 
 extern int msx_Initialized;
 extern int * msx_SampleHandles[16];
 /* ADDRESS: GOLDTL 0x0042a700 */
-int __cdecl msx_ReleaseWaveDriverSamples(int obj)
+int msx_ReleaseWaveDriverSamples(int obj)
 {
 	int i;
 	int k;

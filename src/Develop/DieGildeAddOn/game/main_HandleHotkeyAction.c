@@ -10,15 +10,15 @@ extern int main_LoopFlags;
 extern unsigned char gm_ClientModeFlags;
 extern int g_14a5538;
 
-void __cdecl d2_SaveScreenshot(void);
-void __cdecl ls_QuickSave(void);
-void __cdecl cm_RequestIncreaseGameSpeed(void);
-void __cdecl cm_SendDecreaseGameSpeed(void);
-void __cdecl gm_ApplyGameSettings(void);
-void __cdecl d2_ShowStatusBanner(char* a);
+void d2_SaveScreenshot(void);
+void ls_QuickSave(void);
+void cm_RequestIncreaseGameSpeed(void);
+void cm_SendDecreaseGameSpeed(void);
+void gm_ApplyGameSettings(void);
+void d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDE 0x00578180 */
-void __cdecl main_HandleHotkeyAction(void)
+void main_HandleHotkeyAction(void)
 {
 	int lvl;
 

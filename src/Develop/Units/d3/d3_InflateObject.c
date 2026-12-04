@@ -1,9 +1,9 @@
 #include <string.h>
 extern unsigned int g_fb9084;
 extern void* g_fb9074;
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d3_ClearObjectOverlayCoords(char*);
+void* m_alloc(unsigned int, const char*);
+void m_FreeTracked(void*);
+void d3_ClearObjectOverlayCoords(char*);
 
 typedef struct {
     char prefix[0x40];
@@ -59,7 +59,7 @@ typedef union {
 } COLOR32;
 
 /* ADDRESS: GOLD 0x0043dbc0 */
-void __cdecl d3_InflateObject(char* object)
+void d3_InflateObject(char* object)
 {
     INFLATED_BANK* bank;
     INFLATED_FACE* face;

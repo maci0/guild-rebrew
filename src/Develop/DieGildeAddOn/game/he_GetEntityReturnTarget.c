@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
-int __cdecl gm_GetSeason(int*);
-void __cdecl sim_SetSyncParams(pos14_7f4c00*, int, int, int);
+int gm_GetSeason(int*);
+void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00566fa0 */
 /* Timed action 0x3a (HE_SIM_PERSONAL) START: start = now, due = today 06:15:00. */
 /* ADDRESS: GOLDDE 0x0054cfe0 */
-void __cdecl he_StartSimPersonal(char* h)
+void he_StartSimPersonal(char* h)
 {
 	*(int*) (h + 0xb0) = 3;
 	*(int*) (h + 0xac) = 0;
@@ -16,12 +16,12 @@ void __cdecl he_StartSimPersonal(char* h)
 	sim_SetSyncParams((pos14_7f4c00*) (h + 0x52), 6, 0xf, 0);
 }
 
-int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_FindBuildingPrimarySlot(char*);
-char* __cdecl gm_QueryEntities(int, int, int, int);
+int gm_CheckEntityType(char*);
+char* gm_FindBuildingPrimarySlot(char*);
+char* gm_QueryEntities(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0054d070 */
-int __cdecl he_GetEntityReturnTarget(char* h, int* out1, int* out2)
+int he_GetEntityReturnTarget(char* h, int* out1, int* out2)
 {
 	int id;
 	char* q;

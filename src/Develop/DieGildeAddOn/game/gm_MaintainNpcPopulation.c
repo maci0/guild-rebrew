@@ -3,21 +3,21 @@ extern unsigned char g_slot_table[2];
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
 
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_IsEntityOrphaned(unsigned char*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CheckEntityAgeLimit(int);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_GetCommandResult(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl gm_GetRangeStatId(int, int);
-int __cdecl gm_IsNpcEntityState(void*);
+int gm_RandomMod(int);
+int gm_IsEntityOrphaned(unsigned char*);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_CheckEntityAgeLimit(int);
+void cm_BeginPacketFieldDelta(void*, int);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+void cm_SendSetAttribute(void);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
+int cm_GetCommandStatus(int);
+int cm_GetCommandResult(int);
+void cm_StepCommandQueue(void);
+int gm_GetRangeStatId(int, int);
+int gm_IsNpcEntityState(void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eb300: addresses read from its body (D18) */
 #define ADDR_85A0A0 0x85a0a0
@@ -31,7 +31,7 @@ int __cdecl gm_IsNpcEntityState(void*);
 #endif
 /* ADDRESS: GOLDTL 0x004ff8f0 */
 /* ADDRESS: GOLDDE 0x004eb300 */
-void __cdecl gm_MaintainNpcPopulation(void)
+void gm_MaintainNpcPopulation(void)
 {
 	unsigned char* s;
 	unsigned char* e;

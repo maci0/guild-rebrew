@@ -9,7 +9,7 @@ extern char str_rb[3];
 #define BMP_CLOSE fclose
 #define BMP_READ_MODE str_rb
 #else
-extern void* __cdecl _wfopen(const char*, const char*);
+extern void* _wfopen(const char*, const char*);
 #define BMP_OPEN _wfopen
 #define BMP_SEEK fseek
 #define BMP_READ fread
@@ -19,7 +19,7 @@ extern void* __cdecl _wfopen(const char*, const char*);
 
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */
-int __cdecl d2_ReadBmp24Pixels(char* name, unsigned char* pix)
+int d2_ReadBmp24Pixels(char* name, unsigned char* pix)
 {
 	unsigned char hdr[0x28];
 	unsigned char* p;

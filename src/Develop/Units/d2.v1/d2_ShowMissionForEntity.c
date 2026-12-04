@@ -11,10 +11,10 @@ typedef struct {
 extern int main_LoopFlags;
 extern char gm_MissionJobs[];
 
-void __cdecl d2_ShowMissionSpecDialog(int handle, int flags);
+void d2_ShowMissionSpecDialog(int handle, int flags);
 
 /* ADDRESS: GOLDDE 0x004a3770 */
-void __cdecl d2_ShowMissionForEntity(int key)
+void d2_ShowMissionForEntity(int key)
 {
 	int i;
 	int flags;

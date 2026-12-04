@@ -14,8 +14,8 @@ extern char g_zlib_version[];
 #include <stdio.h>
 #include <stdlib.h>
 
-int __cdecl unzCloseCurrentFile(char*);
-int __cdecl unzClose(char*);
+int unzCloseCurrentFile(char*);
+int unzClose(char*);
 typedef struct VFS_INFLATE {
 	void* inbuf;            
 	char* next_in;          
@@ -36,19 +36,19 @@ typedef struct VFS_INFLATE {
 	int base_off;           
 } VFS_INFLATE;
 // SIZE 0x6c
-extern unsigned int __cdecl crc32(unsigned int crc, unsigned char* buf, unsigned int len);
-extern int __cdecl inflate(void* zstrm, int flush); 
+extern unsigned int crc32(unsigned int crc, unsigned char* buf, unsigned int len);
+extern int inflate(void* zstrm, int flush); 
 
 #include "../../DieGildeAddOn/game/entity.h"
 
-int __cdecl unzCloseCurrentFile(char*);
-int __cdecl unzClose(char*);
-int __cdecl gzclose(int);
+int unzCloseCurrentFile(char*);
+int unzClose(char*);
+int gzclose(int);
 
 extern char g_stream_pool[];
 #include <string.h>
 
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
+extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 
 /* shortcut: unproven historical logs preserve SERVER layout; remove after source recovery. */
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -56,13 +56,13 @@ extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg,
 #else
 #define REBREW_VFS_LAYOUT_LOG(file, line, msg, level) ((void) 0)
 #endif
-extern int __cdecl unzReadCurrentFile(int zstrm, char* buf, unsigned int total);
-extern int __cdecl gzread(void* handle, char* buf, unsigned int total);
+extern int unzReadCurrentFile(int zstrm, char* buf, unsigned int total);
+extern int gzread(void* handle, char* buf, unsigned int total);
 
 #include <ctype.h>
 
-extern void* __cdecl m_PoolAlloc(void* head, int size, int max_items);
-extern void __cdecl m_pool_free(void* pool, void* item);
+extern void* m_PoolAlloc(void* head, int size, int max_items);
+extern void m_pool_free(void* pool, void* item);
 
 typedef struct {
 	unsigned char read : 1;
@@ -140,14 +140,14 @@ typedef struct VFS_DIR {
 extern VFS_DIR* g_vfs_root;
 extern char g_vfs_item_pool[];
 
-extern void __cdecl m_FreeTracked(void* ptr);
-VFS_FILE* __cdecl vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);
-char* __cdecl vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out);
-void __cdecl vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive);
+extern void m_FreeTracked(void* ptr);
+VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);
+char* vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out);
+void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive);
 
 /* Compares two VFS names: case-insensitively when g_vfs_case_sensitive is set. */
 /* ADDRESS: GOLDDE 0x00427f90 */
-int __cdecl vfs_CompareNames(const char* a, const char* b)
+int vfs_CompareNames(const char* a, const char* b)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 139, "vfs_CompareNames(): enter", 1);
@@ -159,7 +159,7 @@ int __cdecl vfs_CompareNames(const char* a, const char* b)
 
 /* Upper-cases a name unless the file system is case-sensitive. */
 /* ADDRESS: GOLDDE 0x00427fe0 */
-char* __cdecl vfs_NormalizeCase(char* name)
+char* vfs_NormalizeCase(char* name)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 150, "vfs_NormalizeCase(): enter", 1);
@@ -171,7 +171,7 @@ char* __cdecl vfs_NormalizeCase(char* name)
 
 /* Turns backslashes into slashes. */
 /* ADDRESS: GOLDDE 0x00428000 */
-void __cdecl vfs_ToSlashes(char* p)
+void vfs_ToSlashes(char* p)
 {
 	int n;
 
@@ -195,7 +195,7 @@ void __cdecl vfs_ToSlashes(char* p)
 
 /* Turns slashes into backslashes. */
 /* ADDRESS: GOLDDE 0x00428030 */
-void __cdecl vfs_ToBackslashes(char* p)
+void vfs_ToBackslashes(char* p)
 {
 	int n;
 
@@ -219,7 +219,7 @@ void __cdecl vfs_ToBackslashes(char* p)
 
 /* Returns parent's child directory called name, creating and appending it when missing. */
 /* ADDRESS: GOLDDE 0x00428060 */
-VFS_DIR* __cdecl vfs_GetSubDir(char* name, VFS_DIR* parent)
+VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 {
 	VFS_DIR* p;
 	VFS_DIR* n;
@@ -252,7 +252,7 @@ VFS_DIR* __cdecl vfs_GetSubDir(char* name, VFS_DIR* parent)
 }
 
 /* bsearch comparator: a name against a file entry. */
-int __cdecl vfs_CompareKey(const char* key, const char** file)
+int vfs_CompareKey(const char* key, const char** file)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 240, "vfs_CompareKey(): enter", 1);
@@ -260,7 +260,7 @@ int __cdecl vfs_CompareKey(const char* key, const char** file)
 }
 
 /* bsearch comparator: a name against a file entry, ignoring case. */
-int __cdecl vfs_CompareKeyNoCase(const char* key, const char** file)
+int vfs_CompareKeyNoCase(const char* key, const char** file)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 248, "vfs_CompareKeyNoCase(): enter", 1);
@@ -271,7 +271,7 @@ int __cdecl vfs_CompareKeyNoCase(const char* key, const char** file)
 /* ADDRESS: GOLDTL 0x0042e640 */
 /* ADDRESS: GOLD 0x0042ee10 */
 /* ADDRESS: GOLDDE 0x00428100 */
-int __cdecl vfs_CompareFileKey(const char* a, const char** b)
+int vfs_CompareFileKey(const char* a, const char** b)
 {
 	return strcmp(a, *b);
 }
@@ -281,7 +281,7 @@ int __cdecl vfs_CompareFileKey(const char* a, const char** b)
 
 /* ADDRESS: GOLDTL 0x0042e680 */
 /* ADDRESS: GOLDDE 0x00428140 */
-int __cdecl fcn_0042e680(int a1, int* a2)
+int fcn_0042e680(int a1, int* a2)
 {
 	return strcmpi(a1, *a2);
 }
@@ -290,7 +290,7 @@ int __cdecl fcn_0042e680(int a1, int* a2)
 /* Binary-searches dir's sorted files for name, optionally recursing into subdirectories; stores the
  * owning directory in *found_dir. */
 /* ADDRESS: GOLDDE 0x00428150 */
-VFS_FILE* __cdecl vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse)
+VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse)
 {
 	VFS_FILE* f;
 
@@ -324,7 +324,7 @@ VFS_FILE* __cdecl vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_d
  * archive index is lower, and cleared when it repeats the offset with no
  * source; a pending-list collision also formats a message that is unused. */
 /* ADDRESS: GOLDDE 0x00428200 */
-void __cdecl vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
+void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
 {
 	VFS_FILE* f;
 	VFS_FILE* mem;
@@ -503,7 +503,7 @@ void __cdecl vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, i
 }
 
 /* Adds a file path below parent: creates the directories of its path, then the file. */
-void __cdecl vfs_AddPath(char* path, VFS_DIR* parent, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
+void vfs_AddPath(char* path, VFS_DIR* parent, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
 {
 	char buf[0x100];
 	char part[0x100];
@@ -533,7 +533,7 @@ void __cdecl vfs_AddPath(char* path, VFS_DIR* parent, VFS_DIR* source, int stamp
 /* ADDRESS: GOLD 0x0042f4d0 */
 /* ADDRESS: GOLDTL 0x0042ed00 */
 /* ADDRESS: GOLDDE 0x004287c0 */
-void __cdecl vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, int a6, int a7)
+void vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, int a6, int a7)
 {
 	char buf[0x100];
 	char part[0x100];
@@ -560,7 +560,7 @@ void __cdecl vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, i
 
 /* qsort comparator: orders two file entries by name. */
 /* ADDRESS: GOLDDE 0x004288b0 */
-int __cdecl vfs_CompareFiles(const char** a, const char** b)
+int vfs_CompareFiles(const char** a, const char** b)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 496, "vfs_CompareFiles(): enter", 1);
@@ -569,7 +569,7 @@ int __cdecl vfs_CompareFiles(const char** a, const char** b)
 
 /* qsort comparator: orders two file entries by name, ignoring case. */
 /* ADDRESS: GOLDDE 0x004288f0 */
-int __cdecl vfs_CompareFilesNoCase(const void* a, const void* b)
+int vfs_CompareFilesNoCase(const void* a, const void* b)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 504, "vfs_CompareFilesNoCase(): enter", 1);
@@ -579,7 +579,7 @@ int __cdecl vfs_CompareFilesNoCase(const void* a, const void* b)
 /* Turns a directory's pending items into its sorted file array, then does the same for its
  * subdirectories and following siblings when recurse is set. */
 /* ADDRESS: GOLDDE 0x00428910 */
-void __cdecl vfs_FinishFiles(VFS_DIR* dir, char recurse)
+void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 {
 	VFS_ITEM* e;
 	VFS_ITEM* next;
@@ -636,7 +636,7 @@ void __cdecl vfs_FinishFiles(VFS_DIR* dir, char recurse)
 /* Walks the '/'-separated directory path from dir down its children;
  * returns the matching node, dir for an empty path, or 0 when path is 0
  * or a component is missing. */
-VFS_DIR* __cdecl vfs_FindDir(char* path, VFS_DIR* dir)
+VFS_DIR* vfs_FindDir(char* path, VFS_DIR* dir)
 {
 	char buf[0x100];
 	char name[0x100];
@@ -677,7 +677,7 @@ VFS_DIR* __cdecl vfs_FindDir(char* path, VFS_DIR* dir)
 /* ADDRESS: GOLD 0x0042f7e0 */
 /* ADDRESS: GOLDTL 0x0042f010 */
 /* ADDRESS: GOLDDE 0x00428ad0 */
-VFS_DIR* __cdecl vfs_FindPathNode(char* path, VFS_DIR* dir)
+VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
 {
 	char buf[0x100];
 	char name[0x100];
@@ -716,7 +716,7 @@ VFS_DIR* __cdecl vfs_FindPathNode(char* path, VFS_DIR* dir)
 /* Looks a path up: resolves its directory part, then the file name, which may start with '*' to search
  * the subdirectories too; returns the file entry and stores its directory in *found_dir. */
 /* ADDRESS: GOLDDE 0x00428be0 */
-VFS_FILE* __cdecl vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
+VFS_FILE* vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 {
 	VFS_DIR* dir;
 	char* p;
@@ -763,7 +763,7 @@ VFS_FILE* __cdecl vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 /* Writes the path of file (or of dir itself, without its trailing '/', when
  * file is 0) relative to dir's ancestor stop into out; returns out, or 0
  * when dir is 0. */
-char* __cdecl vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
+char* vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 {
 	char tmp[0x100];
 	VFS_DIR* p;
@@ -804,7 +804,7 @@ char* __cdecl vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char*
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042f240 */
 /* ADDRESS: GOLDDE 0x00428d00 */
-char* __cdecl fcn_0042f240(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
+char* fcn_0042f240(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 {
 	char tmp[0x100];
 	VFS_DIR* p;
@@ -842,7 +842,7 @@ char* __cdecl fcn_0042f240(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* ou
 #endif
 
 /* Writes the path of dir relative to its ancestor stop into out. */
-char* __cdecl vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out)
+char* vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out)
 {
 	char tmp[0x100];
 	VFS_DIR* p;
@@ -882,7 +882,7 @@ typedef struct Node {
 /* ADDRESS: GOLDTL 0x0042f420 */
 /* ADDRESS: GOLD 0x0042fbf0 */
 /* ADDRESS: GOLDDE 0x00428ee0 */
-char* __cdecl vfs_BuildDirPath(Node* n, Node* stop, char* out)
+char* vfs_BuildDirPath(Node* n, Node* stop, char* out)
 {
 	char tmp[0x100];
 	Node* p;
@@ -907,7 +907,7 @@ char* __cdecl vfs_BuildDirPath(Node* n, Node* stop, char* out)
 
 /* Strips the directory path of dir (root first) from the front of path and
  * writes the remainder into out; returns 0 when path is not below dir. */
-char* __cdecl vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
+char* vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
 {
 	int len;
 	int nlen;
@@ -953,7 +953,7 @@ char* __cdecl vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
 }
 
 /* Writes the path of the directory path names below stop into out; returns out, or 0 when it is missing. */
-char* __cdecl vfs_GetDirPathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
+char* vfs_GetDirPathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 {
 	VFS_DIR* dir;
 
@@ -972,7 +972,7 @@ char* __cdecl vfs_GetDirPathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* o
 }
 
 /* Writes the path of the file path names below stop into out; returns out, or 0 when it is missing. */
-char* __cdecl vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
+char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 {
 	VFS_FILE* f;
 
@@ -988,13 +988,13 @@ char* __cdecl vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* 
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
-char* __cdecl fcn_0042f240(unsigned int*, char*, char*, char*);
+char* fcn_0042f240(unsigned int*, char*, char*, char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x0042f690 */
 /* ADDRESS: GOLD 0x0042fca0 */
 /* ADDRESS: GOLDDE 0x00428f90 */
-int __cdecl vfs_ResolvePath(int path, int root, int a3, int a4)
+int vfs_ResolvePath(int path, int root, int a3, int a4)
 {
 	VFS_FILE* file;
 
@@ -1010,7 +1010,7 @@ int __cdecl vfs_ResolvePath(int path, int root, int a3, int a4)
 /* Mounts path below parent: a .BIN archive directly, or a directory tree
  * whose files and .BIN archives are added recursively; returns the new
  * directory node (sorted when parent is 0). */
-VFS_DIR* __cdecl vfs_ScanDir(char* path, VFS_DIR* parent)
+VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 {
 	VFS_DIR* dir;
 	char* ext;
@@ -1121,7 +1121,7 @@ VFS_DIR* __cdecl vfs_ScanDir(char* path, VFS_DIR* parent)
 /* ADDRESS: GOLDTL 0x0042f6d0 */
 /* ADDRESS: GOLD 0x0042fce0 */
 /* ADDRESS: GOLDDE 0x00428fd0 */
-VFS_DIR* __cdecl vfs_MountPath(char* path, VFS_DIR* parent)
+VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 {
 	VFS_DIR* dir;
 	char* ext;
@@ -1223,14 +1223,14 @@ VFS_DIR* __cdecl vfs_MountPath(char* path, VFS_DIR* parent)
 }
 #endif
 
-char* __cdecl unzOpen(const char* path);
-int __cdecl unzGetCurrentFileInfo(char* file, unsigned long* info, char* name, unsigned long name_size, void* extra, unsigned long extra_size, char* comment, unsigned long comment_size);
-int __cdecl unzGetFilePos(char* file, unsigned long* pos, unsigned long* num);
-int __cdecl unzGoToNextFile(char* file);
+char* unzOpen(const char* path);
+int unzGetCurrentFileInfo(char* file, unsigned long* info, char* name, unsigned long name_size, void* extra, unsigned long extra_size, char* comment, unsigned long comment_size);
+int unzGetFilePos(char* file, unsigned long* pos, unsigned long* num);
+int unzGoToNextFile(char* file);
 
 /* Mounts every entry of a zip archive under a directory named after the archive. */
 /* ADDRESS: GOLDDE 0x00429420 */
-void __cdecl vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
+void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 {
 	char* zip;
 	VFS_DIR* dir;
@@ -1274,7 +1274,7 @@ void __cdecl vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 extern char vfs_ItemPool[];
 #endif
 /* ADDRESS: GOLDDE 0x00429550 */
-void __cdecl vfs_FreeDirs(VFS_DIR* n)
+void vfs_FreeDirs(VFS_DIR* n)
 {
 	VFS_DIR* next;
 	VFS_ITEM* it;
@@ -1308,7 +1308,7 @@ void __cdecl vfs_FreeDirs(VFS_DIR* n)
 /* Creates every missing directory of path below dir. */
 /* ADDRESS: GOLDDE 0x004295d0 */
 /* ADDRESS: GOLD 0x004302e0 */
-char __cdecl vfs_MakeDirs(char* path, VFS_DIR* dir)
+char vfs_MakeDirs(char* path, VFS_DIR* dir)
 {
 	char* s;
 	long h;
@@ -1358,7 +1358,7 @@ char __cdecl vfs_MakeDirs(char* path, VFS_DIR* dir)
 }
 
 /* Deletes a loose file (one not inside an archive) from disk and from its directory's file array. */
-char __cdecl vfs_RemoveFile(char* path, VFS_DIR* root)
+char vfs_RemoveFile(char* path, VFS_DIR* root)
 {
 	VFS_DIR* dir;
 	char buf[0x100];
@@ -1394,10 +1394,10 @@ char __cdecl vfs_RemoveFile(char* path, VFS_DIR* root)
 /* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
  * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
  * the archive member; a loose or new file through gzopen or fopen. */
-void* __cdecl vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
+void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 {
-	extern int __cdecl unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
-	extern int __cdecl unzOpenCurrentFile(char* file);
+	extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
+	extern int unzOpenCurrentFile(char* file);
 	char* stream;
 	unsigned char packed;
 	unsigned char binary;
@@ -1597,13 +1597,13 @@ typedef struct {
 	unsigned char b7 : 1;
 } VFS_MODE_BITS_42ff50;
 
-int __cdecl unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
-int __cdecl unzOpenCurrentFile(char* file);
-void __cdecl ReportClientMessage(char*);
+int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
+int unzOpenCurrentFile(char* file);
+void ReportClientMessage(char*);
 
 /* ADDRESS: GOLDTL 0x0042ff50 */
 /* ADDRESS: GOLDDE 0x00429760 */
-void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
+void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 {
 	char* stream;
 	unsigned char packed;
@@ -1776,7 +1776,7 @@ opened:
 #endif
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-int __cdecl CloseVfsStream(void* stream)
+int CloseVfsStream(void* stream)
 {
 	int result;
 	int n;
@@ -1836,11 +1836,11 @@ int __cdecl CloseVfsStream(void* stream)
 }
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-int __cdecl vfs_FlushAndClose(int);
+int vfs_FlushAndClose(int);
 
 /* ADDRESS: GOLDTL 0x00430580 */
 /* ADDRESS: GOLDDE 0x00429d90 */
-int __cdecl CloseVfsStream(void* stream)
+int CloseVfsStream(void* stream)
 {
 	int result;
 	int n;
@@ -1899,7 +1899,7 @@ int __cdecl CloseVfsStream(void* stream)
 	return result;
 }
 #endif
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
 #if defined(REBREW_SERVER)
 #if defined(REBREW_SERVERDE)
 /* Native German reads extract bit 5 with shr/and rather than retain mask 0x20. */
@@ -1909,7 +1909,7 @@ int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
 #endif
 
 /* ADDRESS: SERVERDE 0x10008800 */
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
+int vfs_ReadData(char* buf, int size, int count, char* stream)
 {
 	char name[0x100];
 	int result;
@@ -2051,11 +2051,11 @@ done:
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 struct z_stream_s;
-extern int __cdecl vfs_InflateClientStream(struct z_stream_s* zstrm, int flush);
+extern int vfs_InflateClientStream(struct z_stream_s* zstrm, int flush);
 
 /* ADDRESS: GOLDTL 0x004306b0 */
 /* ADDRESS: GOLDDE 0x00429ec0 */
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream)
+int vfs_ReadData(char* buf, int size, int count, char* stream)
 {
 	int result;
 	int total;
@@ -2162,10 +2162,10 @@ done:
 #endif
 
 #if defined(REBREW_GOLD)
-int __cdecl vfs_InflateClientStream(z_streamp, int);
+int vfs_InflateClientStream(z_streamp, int);
 
 /* ADDRESS: GOLD 0x00430bd0 */
-int __cdecl vfs_ReadData(char* buffer, int size, int count, char* file)
+int vfs_ReadData(char* buffer, int size, int count, char* file)
 {
     unsigned int bytes;
     unsigned int result;
@@ -2255,7 +2255,7 @@ done:
  * discarded). */
 
 /* Reads one byte; -1 at the end or on error. */
-int __cdecl vfs_fgetc(char* stream)
+int vfs_fgetc(char* stream)
 {
 	char c;
 
@@ -2271,7 +2271,7 @@ int __cdecl vfs_fgetc(char* stream)
 /* ADDRESS: GOLD 0x00430d90 */
 /* ADDRESS: GOLDTL 0x00430870 */
 /* ADDRESS: GOLDDE 0x0042a080 */
-int __cdecl vfs_GetChar(void* stream)
+int vfs_GetChar(void* stream)
 {
 	char c;
 
@@ -2284,7 +2284,7 @@ int __cdecl vfs_GetChar(void* stream)
 
 /* Reads one line of at most max characters into buf, dropping the line end. */
 /* ADDRESS: GOLDDE 0x0042a0b0 */
-char* __cdecl vfs_fgets(char* buf, int max, char* stream)
+char* vfs_fgets(char* buf, int max, char* stream)
 {
 	int c;
 	char* p;
@@ -2315,7 +2315,7 @@ char* __cdecl vfs_fgets(char* buf, int max, char* stream)
 /* Writes count items of size bytes: into a memory stream (deflated when compressed), through gzwrite, or
  * through fwrite. Returns the bytes or items written, -1 on error. */
 /* ADDRESS: GOLDDE 0x0042a120 */
-unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream)
+unsigned int vfs_fwrite(void* buf, int size, int count, char* stream)
 {
 	int result;
 	int total;
@@ -2404,10 +2404,10 @@ done:
 
 /* Seeks a plain, gzip or zip-member stream opened for reading; a zip member seeks forward by reading. */
 /* ADDRESS: GOLDDE 0x0042a290 */
-int __cdecl vfs_fseek(char* s, int off, int whence)
+int vfs_fseek(char* s, int off, int whence)
 {
-	extern long __cdecl unztell(void* file);
-	extern int __cdecl unzOpenCurrentFile(char* file);
+	extern long unztell(void* file);
+	extern int unzOpenCurrentFile(char* file);
 	int r;
 	int pos;
 	void* buf;
@@ -2474,9 +2474,9 @@ int __cdecl vfs_fseek(char* s, int off, int whence)
 }
 
 /* Position in a memory, zip-member, gzip or plain stream; -1 on error. */
-long __cdecl vfs_ftell(char* a)
+long vfs_ftell(char* a)
 {
-	extern long __cdecl unztell(void* file);
+	extern long unztell(void* file);
 	void* h;
 	long r;
 
@@ -2518,18 +2518,18 @@ typedef struct VfsFlags {
 } VfsFlags;
 /* SIZE 0x1 */
 
-long __cdecl unztell(void* file);
+long unztell(void* file);
 #if defined(REBREW_GOLD)
 #define fcn_0045fa50(h) gztell(h)
 #define fcn_0064e30c(h) ftell((FILE*) (h))
 #else
-long __cdecl fcn_0045fa50(void* h);
-long __cdecl fcn_0064e30c(void* h);
+long fcn_0045fa50(void* h);
+long fcn_0064e30c(void* h);
 #endif
 
 /* ADDRESS: GOLDTL 0x00430c50 */
 /* ADDRESS: GOLDDE 0x0042a460 */
-long __cdecl fcn_00430c50(char* a)
+long fcn_00430c50(char* a)
 {
 	void* h;
 	long r;
@@ -2565,7 +2565,7 @@ long __cdecl fcn_00430c50(char* a)
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x100089c0 */
-void* __cdecl vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
+void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 {
 	char* stream;
 	char* path_cursor;
@@ -2679,7 +2679,7 @@ cleanup:
 }
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern int __cdecl crt_toupper(int current_char);
+extern int crt_toupper(int current_char);
 typedef struct {
 	unsigned char read : 1;
 	unsigned char b1 : 1;
@@ -2701,7 +2701,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00430cb0 */
 /* ADDRESS: GOLDDE 0x0042a4c0 */
-void* __cdecl vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
+void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 {
 	char* stream;
 	char* path_cursor;
@@ -2815,7 +2815,7 @@ cleanup:
 /* Client-only (TL client 0x430f70, discarded): calls cb for every file of dir and its subdirectories
  * (and dir's later siblings when siblings is set), optionally only for one extension; stops when cb
  * returns 0. dir 0 is the root. */
-char __cdecl vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (__cdecl* cb)(VFS_FILE*, VFS_DIR*, void*), void* ctx)
+char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (* cb)(VFS_FILE*, VFS_DIR*, void*), void* ctx)
 {
 	int i;
 	VFS_FILE* f;
@@ -2868,7 +2868,7 @@ char __cdecl vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (__c
 /* Mounts the file system rooted at name; flag selects case-insensitive compares. Returns whether the
  * root was found. TL client 0x431070; getcwd is called by its old name. */
 /* ADDRESS: GOLDDE 0x0042a780 */
-int __cdecl vfs_init(char* name, char flag)
+int vfs_init(char* name, char flag)
 {
 	char cwd[0x100];
 	char buf[0x100];
@@ -2905,11 +2905,11 @@ extern char vfs_CaseSensitive;
 #define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLDDE 0x0042a800 */
-void __cdecl vfs_exit(char verbose)
+void vfs_exit(char verbose)
 {
 
 
-	extern void __cdecl m_pool_free_all(void* head);
+	extern void m_pool_free_all(void* head);
 	int it[3];
 	char buf[0x100];
 	char* s;

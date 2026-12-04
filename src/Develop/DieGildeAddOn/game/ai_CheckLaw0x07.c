@@ -3,11 +3,11 @@ typedef struct AI_LAW_ENTITY AI_LAW_ENTITY;
 struct AI_LAW_ENTITY { unsigned char pad_000[0xac]; float fac; unsigned char pad_0b0[0xb4]; unsigned char f164; };
 typedef struct BUF_490c10 BUF_490c10;
 struct BUF_490c10 { char pad_00[0x18]; int idx; char pad_1c[8]; };
-int __cdecl gm_MapEntityStatRange(int stat_id);
-int __cdecl gm_GetLawEntry(int idx, void* dst);
+int gm_MapEntityStatRange(int stat_id);
+int gm_GetLawEntry(int idx, void* dst);
 /* ADDRESS: GOLDTL 0x00490c10 */
 /* ADDRESS: GOLDDE 0x0047fac0 */
-int __cdecl ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
+int ai_CheckLaw0x07(AI_LAW_ENTITY* entity, int unused, int* out)
 {
     BUF_490c10 buf;
     int v;

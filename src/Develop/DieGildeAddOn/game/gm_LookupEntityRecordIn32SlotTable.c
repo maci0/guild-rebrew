@@ -11,13 +11,13 @@
 
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl gm_KillAllSpieler(void);
+void gm_KillAllSpieler(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_slot_table[2];
 #include "spiel.h"
 extern int gm_NextObjectId; /* defined in spiel.c */
 
-int __cdecl gm_GetBuildingTypeCategory(int);
+int gm_GetBuildingTypeCategory(int);
 
 /* Inferred 32-slot entity lookup. */
 #ifdef REBREW_GOLD
@@ -31,7 +31,7 @@ extern char gm_SmallEntityTable[];
 
 /* ADDRESS: GOLDTL 0x004cef30 */
 /* ADDRESS: GOLDDE 0x004bc490 */
-int __cdecl gm_LookupEntityRecordIn32SlotTable(int search_id)
+int gm_LookupEntityRecordIn32SlotTable(int search_id)
 {
 	char* base_cursor;
 	int i;

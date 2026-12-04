@@ -1,7 +1,7 @@
-int __cdecl amt_ApplyOfficeAssignment(int);
+int amt_ApplyOfficeAssignment(int);
 
 /* ADDRESS: GOLD 0x004cb8d0 */
-int __cdecl fcn_004cb8d0(int a, char *b)
+int fcn_004cb8d0(int a, char *b)
 {
 	int r;
 	int z;

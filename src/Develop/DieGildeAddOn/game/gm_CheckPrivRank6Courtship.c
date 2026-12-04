@@ -4,11 +4,11 @@ extern char str_fmt_s[];
 
 
 
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl d2_ShowPrivilegMessage(void*, int, int);
+void io_FormatTextBuffer(void*, int, int);
+void d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3b80 */
-int __cdecl gm_CheckPrivRank6Courtship(void* entity, void* request)
+int gm_CheckPrivRank6Courtship(void* entity, void* request)
 {
 	char buf[0x200];
 	int n;

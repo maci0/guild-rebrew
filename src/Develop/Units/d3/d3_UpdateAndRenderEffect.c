@@ -7,14 +7,14 @@ extern int g_6b8718;
 extern unsigned int g_6b8710;
 extern unsigned int g_6b8714;
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-extern volatile unsigned int gm_GameTicks; void __cdecl d3_FreeMeshObject(void*);
-int __cdecl d3_FindTextureVariant(int, char);
-void __cdecl d3_ComposeObserverMatrix(char*, char*, int, float*);
-void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
+extern volatile unsigned int gm_GameTicks; void d3_FreeMeshObject(void*);
+int d3_FindTextureVariant(int, char);
+void d3_ComposeObserverMatrix(char*, char*, int, float*);
+void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455a80 */
-int __cdecl d3_UpdateAndRenderEffect(void)
+int d3_UpdateAndRenderEffect(void)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */
 	return 0;
@@ -23,7 +23,7 @@ int __cdecl d3_UpdateAndRenderEffect(void)
 #else
 /* ADDRESS: GOLDTL 0x00452740 */
 /* ADDRESS: GOLDDE 0x00447ff0 */
-void __cdecl d3_UpdateAndRenderEffect(void *arg)
+void d3_UpdateAndRenderEffect(void *arg)
 {
 	unsigned char *obj;
 	int n;
@@ -42,7 +42,7 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 
 	obj = arg;
 	if (*(void **) (obj + 0x310) == 0 ||
-	    ((char (__cdecl *) (void *, unsigned int)) *(void **) (obj + 0x310))(obj, gm_GameTicks) == 0) {
+	    ((char (*) (void *, unsigned int)) *(void **) (obj + 0x310))(obj, gm_GameTicks) == 0) {
 		d3_FreeMeshObject(obj);
 		return;
 	}

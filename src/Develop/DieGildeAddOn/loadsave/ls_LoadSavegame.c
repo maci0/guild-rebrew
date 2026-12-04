@@ -34,53 +34,53 @@ extern struct VFS_DIR* vfs_RootDir;
 extern int ls_LoadedDifficultyLevel;
 extern char str_rb[3];
 
-void* __cdecl vfs_Tfopen(const char* cpath, const char* cmode, struct VFS_DIR* root);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl ch_ClearCharacters(void);
-void __cdecl d3_ClearAllSceneContexts(void);
-int __cdecl d3_LoadSceneAndTerrain(void* stream);
-int __cdecl ls_LoadTownData(void* stream);
-int __cdecl ls_LoadExistingEntities(void* stream);
-int __cdecl ls_LoadClientBuildingEntityState(void* stream);
-void __cdecl m_FreeTracked(char* p);
-int __cdecl amt_fio_LoadAemter(void* stream, int version);
-int __cdecl ls_LoadCrimeRecords(void* stream);
-int __cdecl ls_LoadGameMatrices(void* stream);
-int __cdecl ls_LoadStatsAndCrimeGrid(unsigned int stream);
-int __cdecl ls_LoadActionsAndEvents(void* stream);
-int __cdecl ls_LoadCutscenes(void* stream);
-int __cdecl ls_LoadHistoryState(void* stream);
-int __cdecl ls_LoadCommandQueue(void* stream);
-int __cdecl ls_LoadTabAndWeatherState(void* stream);
-unsigned int __cdecl gm_RebuildLoadedReferences(void);
-int __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_RebuildWorldScene(void);
-void __cdecl d3_RebuildSceneQuadtree(void);
-int __cdecl ls_LoadCharacter(void* stream);
-char* __cdecl gm_LookupEntityRecordById(int handle);
-int __cdecl ls_LoadMissionJobs(void* stream);
-int __cdecl ls_LoadSlot779d00(void* stream);
-int __cdecl ls_LoadList774a78(void* stream);
-int __cdecl ls_LoadAlchemyDrawSlots(void* stream);
-int __cdecl ls_LoadRoutePoints(int stream);
-void __cdecl d3_RefreshBuildingPennants(void);
-void __cdecl d3_ResetWorldSceneState(void);
-void __cdecl d3_UpdateSceneDetailLevel(int a, char b);
+void* vfs_Tfopen(const char* cpath, const char* cmode, struct VFS_DIR* root);
+void gm_KillAllSpieler(void);
+void ch_ClearCharacters(void);
+void d3_ClearAllSceneContexts(void);
+int d3_LoadSceneAndTerrain(void* stream);
+int ls_LoadTownData(void* stream);
+int ls_LoadExistingEntities(void* stream);
+int ls_LoadClientBuildingEntityState(void* stream);
+void m_FreeTracked(char* p);
+int amt_fio_LoadAemter(void* stream, int version);
+int ls_LoadCrimeRecords(void* stream);
+int ls_LoadGameMatrices(void* stream);
+int ls_LoadStatsAndCrimeGrid(unsigned int stream);
+int ls_LoadActionsAndEvents(void* stream);
+int ls_LoadCutscenes(void* stream);
+int ls_LoadHistoryState(void* stream);
+int ls_LoadCommandQueue(void* stream);
+int ls_LoadTabAndWeatherState(void* stream);
+unsigned int gm_RebuildLoadedReferences(void);
+int d3_SelectSceneContext(int a, int b);
+void d3_RebuildWorldScene(void);
+void d3_RebuildSceneQuadtree(void);
+int ls_LoadCharacter(void* stream);
+char* gm_LookupEntityRecordById(int handle);
+int ls_LoadMissionJobs(void* stream);
+int ls_LoadSlot779d00(void* stream);
+int ls_LoadList774a78(void* stream);
+int ls_LoadAlchemyDrawSlots(void* stream);
+int ls_LoadRoutePoints(int stream);
+void d3_RefreshBuildingPennants(void);
+void d3_ResetWorldSceneState(void);
+void d3_UpdateSceneDetailLevel(int a, char b);
 
 #if defined(REBREW_GOLD)
 /* Gold operands reviewed against the complete native loader at 0x51c980. */
-void __cdecl ch_DestroyAllCharacters(void);
+void ch_DestroyAllCharacters(void);
 #define ch_ClearCharacters ch_DestroyAllCharacters
-#define d3_ClearAllSceneContexts ((void (__cdecl*)(void))0x50d490)
-#define d3_LoadSceneAndTerrain ((int (__cdecl*)(void*))0x51d300)
-#define gm_RebuildLoadedReferences ((unsigned int (__cdecl*)(void))0x5206e0)
-#define ls_ReloadAvatarStatesWrapper ((int (__cdecl*)(void*))0x51fbb0)
-#define ls_LoadActionsAndEvents ((int (__cdecl*)(void*))0x51fbc0)
-#define d3_RebuildWorldScene ((void (__cdecl*)(void))0x5117c0)
-#define ls_LoadCharacter ((int (__cdecl*)(void*))0x51e930)
-#define ls_LoadRoutePoints ((int (__cdecl*)(int))0x4c0040)
-#define d3_ResetWorldSceneState ((void (__cdecl*)(void))0x513770)
-#define d3_UpdateSceneDetailLevel ((void (__cdecl*)(int, char))0x5135c0)
+#define d3_ClearAllSceneContexts ((void (*)(void))0x50d490)
+#define d3_LoadSceneAndTerrain ((int (*)(void*))0x51d300)
+#define gm_RebuildLoadedReferences ((unsigned int (*)(void))0x5206e0)
+#define ls_ReloadAvatarStatesWrapper ((int (*)(void*))0x51fbb0)
+#define ls_LoadActionsAndEvents ((int (*)(void*))0x51fbc0)
+#define d3_RebuildWorldScene ((void (*)(void))0x5117c0)
+#define ls_LoadCharacter ((int (*)(void*))0x51e930)
+#define ls_LoadRoutePoints ((int (*)(int))0x4c0040)
+#define d3_ResetWorldSceneState ((void (*)(void))0x513770)
+#define d3_UpdateSceneDetailLevel ((void (*)(int, char))0x5135c0)
 #define cm_LoadBuf (*(char**)0xf31140)
 #define ls_SaveVersion (*(int*)0x623658)
 #define gm_NextEntityId (*(int*)0x61a634)
@@ -110,7 +110,7 @@ void __cdecl ch_DestroyAllCharacters(void);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
 /* ADDRESS: GOLDDE 0x0050abf0 */
-int __cdecl ls_LoadSavegame(char* cpath)
+int ls_LoadSavegame(char* cpath)
 {
 	void* stream;
 	int version;

@@ -1,9 +1,9 @@
-int __cdecl msx_FindSampleIndex(int);
+int msx_FindSampleIndex(int);
 typedef void (__stdcall *F)(int, int);
 
 extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042be40 */
-int __cdecl fcn_0042be40(int a1, int a2)
+int fcn_0042be40(int a1, int a2)
 {
 	int r;
 

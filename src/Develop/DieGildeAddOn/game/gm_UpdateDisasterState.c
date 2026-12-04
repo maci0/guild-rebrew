@@ -12,12 +12,12 @@ typedef struct Time14 {
 } Time14;
 #pragma pack(pop)
 
-unsigned short __cdecl gm_RandomMod(int);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl gm_AddTime(Time14* t, int hours, int minutes, int seconds);
-void __cdecl cm_SendCopyEntityData(void* msg);
-int __cdecl cm_SendRandomEventState(void* msg);
+unsigned short gm_RandomMod(int);
+double gm_RandomFloat01(void);
+int he_StartHandlungSearch(int, int, int);
+void gm_AddTime(Time14* t, int hours, int minutes, int seconds);
+void cm_SendCopyEntityData(void* msg);
+int cm_SendRandomEventState(void* msg);
 
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
@@ -42,7 +42,7 @@ extern short gm_GameTimeTailWord;
 /* ADDRESS: GOLD 0x004f9220 */
 /* ADDRESS: GOLDTL 0x004fb7a0 */
 /* ADDRESS: GOLDDE 0x004e73f0 */
-int __cdecl gm_UpdateDisasterState()
+int gm_UpdateDisasterState()
 {
 	int st[9];
 	int sel[16];

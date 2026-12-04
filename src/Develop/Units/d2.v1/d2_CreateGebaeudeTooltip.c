@@ -7,15 +7,15 @@ extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char s_6a99f4[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl gm_CalcBuildingCost(void*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddElementToWindow(int, int, int, int);
+int gm_CalcBuildingCost(void*, int);
 
 /* ADDRESS: GOLDDE 0x00576680 */
-int __cdecl d2_CreateGebaeudeTooltip(int i)
+int d2_CreateGebaeudeTooltip(int i)
 {
 	char roman[7][4] = { "", "I", "II", "III", "IV", "V", "VI" };
 	char* rec;

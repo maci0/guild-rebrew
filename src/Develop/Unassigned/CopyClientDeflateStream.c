@@ -1,9 +1,9 @@
 #include "deflate.h"
 
-int __cdecl deflateEnd(z_streamp strm);
+int deflateEnd(z_streamp strm);
 
 /* ADDRESS: GOLDTL 0x0045dfd0 */
-int __cdecl CopyClientDeflateStream(z_streamp dest, z_streamp source)
+int CopyClientDeflateStream(z_streamp dest, z_streamp source)
 {
 	deflate_state* ds;
 	deflate_state* ss;

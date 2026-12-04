@@ -12,7 +12,7 @@ typedef struct D3_BIN_MESH_BUILD_CTX {
 } D3_BIN_MESH_BUILD_CTX;
 // SIZE 0x30
 
-void __cdecl d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx)
+void d3_FinalizeBinMeshSection(int unused, D3_BIN_MESH_BUILD_CTX* ctx)
 {
 	ctx->f1c += ctx->f14;
 	ctx->f14 = 0;
