@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 #pragma pack(push, 1)
@@ -20,7 +21,7 @@ void __cdecl cm_SendSwapOfficeOccupants(Small10* body)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x5c;
+	buf[0] = cmdt_SIM_COMMAND;
 	*(Small10*) (buf + 0x10) = *body;
 	cm_EnqueueClientPacket(buf);
 }

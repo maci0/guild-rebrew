@@ -1,6 +1,7 @@
 #include <string.h>
 
 // SIZE 0xb0
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 struct frame_427b40 {
 	char* name;
 	int line;
@@ -60,7 +61,7 @@ int __cdecl evt_PopCallFrame(struct script_427b40* s)
 	}
 	s->result = s->cur->result;
 	s->cur = 0;
-	s->flags &= ~1;
+	s->flags &= ~evt_SCRIPT_RUNNING;
 	s->frames[i].name = 0;
 	s->frames[i].line = 0;
 	return 0;

@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 extern char str_Dublicate_symbolname[22];
 extern char str_Missing_operand[17];
 
@@ -30,11 +31,11 @@ int __cdecl evt_ParseFunctionArgs(char* g, int arg)
 	memset(&t, 0, sizeof(t));
 	for (;;) {
 		evt_ReadToken(*(int*) (evt_CurrentScript + 0x118), &t);
-		if (t.type == 8 && ((t.u.num >= 1 && t.u.num <= 2) || t.u.num == 6)) {
+		if (t.type == evt_TOKEN_SCRIPT_TYPE && ((t.u.num >= 1 && t.u.num <= 2) || t.u.num == 6)) {
 			*(int*) (e + 0x28 + e[0x24] * 4) = t.u.num;
 			evt_ReadToken(*(int*) (evt_CurrentScript + 0x118), &t);
-			if (t.type != 0) {
-				if (t.type == 2) {
+			if (t.type != evt_TOKEN_TEXT) {
+				if (t.type == evt_TOKEN_SYMBOL) {
 					evt_LogScriptError(g, *(int*) (g + 0x118), str_Dublicate_symbolname);
 					evt_RequestScriptExit(g);
 					return 0;
@@ -48,7 +49,7 @@ int __cdecl evt_ParseFunctionArgs(char* g, int arg)
 			e[0x24]++;
 		}
 		evt_ReadToken(*(int*) (evt_CurrentScript + 0x118), &t);
-		if (t.type == 1 && t.u.num == 0xd) {
+		if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0xd) {
 			break;
 		}
 	}

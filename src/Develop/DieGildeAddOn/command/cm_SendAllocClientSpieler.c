@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 int __cdecl cm_EnqueueClientPacket(char*);
 char* __cdecl strncpy(char*, char*, int);
 
@@ -9,7 +10,7 @@ int __cdecl cm_SendAllocClientSpieler(int a, int b, short c, char d, int e, char
 {
 	char buf[0x9c];
 
-	buf[0] = 0xc;
+	buf[0] = cmdt_ALLOC_CLIENT_SPIELER;
 	*(int*) (buf + 0x14) = a;
 	*(int*) (buf + 0x18) = b;
 	*(short*) (buf + 0x1c) = c;

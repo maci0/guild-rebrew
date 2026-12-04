@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/control_kinds.h"
 extern GOLD_GUI_WINDOW g_00f8f120[];
 extern GuiEnt* g_00f8f080;
 extern short g_005fe73c;
@@ -87,7 +88,7 @@ int __cdecl d2_CreateGuiWindow(short x, short y, short width, short height, unsi
         }
     }
     element = d2_AllocGuiElement();
-    g_00f8f080[element].kind = 0x40;
+    g_00f8f080[element].kind = d2_CONTROL_WINDOW;
     g_00f8f080[element].x = *(short*)(window + 4);
     g_00f8f080[element].y = *(short*)(window + 6);
     g_00f8f080[element].w = *(short*)(window + 8);

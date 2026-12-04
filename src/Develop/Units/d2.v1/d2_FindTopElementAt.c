@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct Slot {
 	int id;
 	int used;
@@ -47,7 +48,7 @@ int __cdecl d2_FindTopElementAt(int x, int y)
 			if (x >= s->x && x <= s->x + s->w && y >= s->y && y <= s->y + s->h && !hidden && y >= s->top && y <= s->bottom && !s->hidden4c && !s->hidden48) {
 				id = s->id;
 				d2_CurrentElementId = id;
-				if (((D2_CONTROL_TL*) d2_Controls)[id].kind == 0x40) {
+				if (((D2_CONTROL_TL*) d2_Controls)[id].kind == d2_CONTROL_WINDOW) {
 					g_67d388 = s->result;
 					return g_67d388;
 				}

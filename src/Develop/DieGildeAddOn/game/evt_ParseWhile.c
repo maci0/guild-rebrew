@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_427070 {
 	int type;
 	union {
@@ -51,7 +52,7 @@ int __cdecl evt_ParseWhile(void)
 
 	pos = LEX_427070 - strlen(g_14cb3b0);
 	evt_ReadToken(LEX_427070, &t);
-	if (t.type != 1 || t.u.num != 0xc) {
+	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX_427070, "Syntax error: '(' missing!");
 		return 0;
 	}
@@ -59,7 +60,7 @@ int __cdecl evt_ParseWhile(void)
 	FRAME_427070->loop[FRAME_427070->level].cond = cond;
 	if (cond == 0) {
 		evt_ReadToken(LEX_427070, &t);
-		if (t.type == 1) {
+		if (t.type == evt_TOKEN_DELIMITER) {
 			if (t.u.num == 8) {
 				LEX_427070 = pos;
 				evt_SkipBlock(1);
@@ -74,7 +75,7 @@ int __cdecl evt_ParseWhile(void)
 	FRAME_427070->loop[FRAME_427070->level].pos = pos;
 	pos = LEX_427070;
 	evt_ReadToken(pos, &t);
-	if (t.type == 1 && t.u.num == 8) {
+	if (t.type == evt_TOKEN_DELIMITER && t.u.num == 8) {
 		FRAME_427070->loop[FRAME_427070->level].skip = 0;
 	} else {
 		FRAME_427070->loop[FRAME_427070->level].skip = 1;

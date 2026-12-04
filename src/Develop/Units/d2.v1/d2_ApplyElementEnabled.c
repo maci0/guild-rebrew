@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 extern char* g_f8f080;
 extern GOLD_GUI_WINDOW g_f8f120[];
 
@@ -16,7 +17,7 @@ void __cdecl d2_ApplyElementEnabled(int id, int flag)
 
     e = &((GuiEnt*) g_f8f080)[id];
     *(int*) ((char*) e + 0x38) = enabled;
-    if (e->kind != 0x40)
+    if (e->kind != d2_CONTROL_WINDOW)
         return;
     w = &g_f8f120[e->bild_offset];
     for (i = 0; i < w->count; i++)

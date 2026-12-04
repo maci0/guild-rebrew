@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 // SIZE 0x64
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 struct tok_4291c0 {
 	int type;
 	union {
@@ -60,7 +62,7 @@ int __cdecl evt_ExecuteStatements(char* g)
 	g_6b7ec4 = 0;
 	do {
 		evt_ReadToken(*(char**) (g + 0x118), &t);
-		if (t.type == 1) {
+		if (t.type == evt_TOKEN_DELIMITER) {
 			(*(int*)&evt_MemberScopeScript) = 0;
 			if (t.u.num == 9) {
 				s = *(struct stack_4291c0**) (g + 0xc28);
@@ -77,7 +79,7 @@ int __cdecl evt_ExecuteStatements(char* g)
 				}
 				return 0;
 			}
-		} else if (t.type == 10) {
+		} else if (t.type == evt_TOKEN_KEYWORD) {
 			(*(int*)&evt_MemberScopeScript) = 0;
 			switch (t.u.num) {
 			case 1:
@@ -110,24 +112,24 @@ int __cdecl evt_ExecuteStatements(char* g)
 				evt_RequestScriptExit(g);
 				return 0;
 			}
-		} else if (t.type == 4) {
+		} else if (t.type == evt_TOKEN_COMMAND) {
 			evt_ExecuteCommand(t.u.num);
-		} else if (t.type == 2) {
+		} else if (t.type == evt_TOKEN_SYMBOL) {
 			evt_ParseVariableAssignment(t.u.num);
-		} else if (t.type == 3) {
+		} else if (t.type == evt_TOKEN_DEFINITION) {
 			evt_EnterFunction(g, t.u.num);
-		} else if (t.type == 8) {
+		} else if (t.type == evt_TOKEN_SCRIPT_TYPE) {
 			evt_ParseSymbolDeclaration(g, t.u.num);
-		} else if (t.type == 11) {
+		} else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
 			(*(int*)&evt_MemberScopeScript) = t.u.num;
 			(*(int*) (g + 0x118))++;
-		} else if (t.type != 12) {
+		} else if (t.type != evt_TOKEN_END) {
 			sprintf(msg, "Unknown symbol : '%s'", t.u.text);
 			evt_LogScriptError(g, *(int*) (g + 0x118), msg);
 			evt_RequestScriptExit(g);
 		}
-	} while ((*(unsigned char*) (g + 0x124) & 1) && t.type != 12 && !(t.type == 1 && t.u.num == 10));
-	if (t.type == 1 && t.u.num == 10) {
+	} while ((*(unsigned char*) (g + 0x124) & evt_SCRIPT_RUNNING) && t.type != evt_TOKEN_END && !(t.type == evt_TOKEN_DELIMITER && t.u.num == 10));
+	if (t.type == evt_TOKEN_DELIMITER && t.u.num == 10) {
 		s = *(struct stack_4291c0**) (g + 0xc28);
 		n = s->count;
 		if (n > 1 && s->f[n - 1].pos != 0 && s->f[n - 1].open != 0) {
@@ -138,8 +140,8 @@ int __cdecl evt_ExecuteStatements(char* g)
 			}
 		}
 	}
-	if (t.type == 12) {
-		*(int*) (g + 0x124) &= ~1;
+	if (t.type == evt_TOKEN_END) {
+		*(int*) (g + 0x124) &= ~evt_SCRIPT_RUNNING;
 	}
 	return 0;
 }

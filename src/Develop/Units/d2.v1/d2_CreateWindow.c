@@ -1,6 +1,7 @@
 #include <string.h>
 
 /* Window record: 0x3cc bytes, 96 slots after the 0x1015f40 base. */
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct WinRec {
 	char pad0[4];
 	int x4;              /* 0x004 */
@@ -171,7 +172,7 @@ found:
 		}
 	}
 	ei = d2_AllocateElement();
-	((D2_CONTROL_TL*)d2_Controls)[ei].kind = 0x40;
+	((D2_CONTROL_TL*)d2_Controls)[ei].kind = d2_CONTROL_WINDOW;
 	((D2_CONTROL_TL*)d2_Controls)[ei].x = rec->x4;
 	((D2_CONTROL_TL*)d2_Controls)[ei].y = rec->x8;
 	((D2_CONTROL_TL*)d2_Controls)[ei].width = rec->xc;

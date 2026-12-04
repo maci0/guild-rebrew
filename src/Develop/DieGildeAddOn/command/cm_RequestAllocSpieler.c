@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 int __cdecl cm_EnqueueClientPacket(char*);
 
 /* ADDRESS: GOLDDE 0x004b29d0 */
@@ -8,7 +9,7 @@ int __cdecl cm_RequestAllocSpieler(char type, int motherId, int fatherId, short 
 {
 	char buf[0x9c];
 
-	buf[0] = 0xb;
+	buf[0] = cmdt_ALLOC_SPIELER;
 	buf[0x14] = type;
 	*(int*) (buf + 0x15) = motherId;
 	*(int*) (buf + 0x19) = fatherId;

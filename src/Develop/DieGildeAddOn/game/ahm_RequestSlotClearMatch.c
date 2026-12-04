@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 typedef struct
 {
 	int tag;
@@ -28,7 +29,7 @@ int __cdecl ahm_RequestSlotClearMatch(char* entity, int recipeId)
 		return -1;
 	}
 	memset(&m, 0, sizeof(m));
-	m.tag = 0x61736452;
+	m.tag = ahm_SLOT_CLEAR_MATCH;
 	m.id = *(int*) (entity + 4);
 	m.x8 = recipeId;
 	return cm_RequestAhmCommand(&m);

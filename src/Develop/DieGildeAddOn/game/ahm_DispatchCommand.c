@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ahm_CheckFlag(char*);
 int __cdecl ahm_ApplyColorComponent(char*, int);
@@ -25,22 +26,22 @@ int __cdecl ahm_DispatchCommand(char* cfg, char* out)
 		return -2;
 
 	switch (*(unsigned int*)(cfg + 0x10)) {
-	case 0x61535263:
+	case ahm_SET_MATCHING_SLOT_VALUE:
 		r = ahm_SetMatchingSlotValue(cfg + 0x10, *(int*)(s->home_building.p + 0x65));
 		break;
-	case 0x61437353:
+	case ahm_APPLY_COLOR_COMPONENT:
 		r = ahm_ApplyColorComponent(cfg + 0x10, *(int*)(s->home_building.p + 0x65));
 		break;
-	case 0x46697245:
+	case ahm_FIRE:
 		r = ahm_HandleFireCommand(cfg + 0x10, *(int*)(s->home_building.p + 0x65), s->home_building.p);
 		break;
-	case 0x61536d53:
+	case ahm_ACCUMULATE_CLAMPED_VALUE:
 		r = ahm_AccumulateClampedValue(cfg + 0x10, *(int*)(s->home_building.p + 0x65));
 		break;
-	case 0x61736452:
+	case ahm_SLOT_CLEAR_MATCH:
 		r = ahm_SlotClearMatch(cfg + 0x10, *(int*)(s->home_building.p + 0x65), s->home_building.p);
 		break;
-	case 0x61616452:
+	case ahm_ALLOCATE_ENTITY_SLOT:
 		r = ahm_AllocateEntitySlot(cfg + 0x10, *(int*)(s->home_building.p + 0x65), s->home_building.p);
 		break;
 	default:

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/object_kinds.h"
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -22,7 +23,7 @@ void __cdecl d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		*(char**) (ent + 0x61) = obj;
 		if ((((BUILDING_PROTOTYPE*)t)->category) != 10) {
 			*(int*) (obj + 0x220) = 3;
-			if (*(int*) (obj + 0x218) == 1 && (ent[0x5a] & 1) == 0) {
+			if (*(int*) (obj + 0x218) == d3_OBJECT_HIDDEN && (ent[0x5a] & 1) == 0) {
 				d3_SetSubtreeVisible(obj, 1);
 			}
 		} else {

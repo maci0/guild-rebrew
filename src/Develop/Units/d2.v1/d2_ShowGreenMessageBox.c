@@ -1,5 +1,6 @@
 
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct {
 	char pad0[0xc];
 	int w;
@@ -86,7 +87,7 @@ int __cdecl d2_ShowGreenMessageBox(char *title, char *text, unsigned int flags)
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
 		k = ((Screen*)d2_CurrentWindow)->ids[i];
-		if (((D2_CONTROL_TL*)d2_Controls)[k].kind != 0x40) {
+		if (((D2_CONTROL_TL*)d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(list, k);
 		}
 	}

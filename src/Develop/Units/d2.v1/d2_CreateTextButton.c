@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct
 {
 	char pad00[0x52];
@@ -45,7 +46,7 @@ int __cdecl d2_CreateTextButton(int x, int y, int a3, int a4)
 	int idx;
 
 	idx = d2_AllocGuiElement();
-	g_00f8f080[idx].kind = 9;
+	g_00f8f080[idx].kind = d2_CONTROL_TEXT_BUTTON;
 	g_00f8f080[idx].f4c = 1;
 	g_00f8f080[idx].flags = 3;
 	g_00f8f080[idx].x = x;

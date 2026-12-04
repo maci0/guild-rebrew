@@ -4,6 +4,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 
@@ -12,7 +13,7 @@ void __cdecl cm_SendAddStraftat(void* crimeRecord)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x22;
+	buf[0] = cmdt_ADD_STRAFTAT;
 	memcpy(buf + 0x10, crimeRecord, 0x2d);
 	*(int*) (buf + 0x10) = cm_LastCrimeId;
 	*(int*) (buf + 0x35) = 1;

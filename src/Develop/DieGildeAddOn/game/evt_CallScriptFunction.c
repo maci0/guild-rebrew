@@ -1,4 +1,5 @@
 
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 extern void* g_6b7ea0;
 extern int* evt_ScriptErrorLog;
 extern int g_6b7eb0;
@@ -64,7 +65,7 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		text += 0x60;
 	}
 	evt_EnterFunction((int) scriptCtx, obj);
-	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | 1;
+	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
 	sprintf((char*) &evt_ScriptErrorLog[g_6b7eb0 * 0x21 + 1], str_Run_script_s, scriptCtx);
 	evt_ScriptErrorLog[g_6b7eb0 * 0x21] = 0;

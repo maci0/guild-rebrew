@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 extern int evt_GfxScriptStackDepth;
 extern char* evt_GfxScriptStack[0x20];
 extern char* evt_CurrentScript;
@@ -26,7 +27,7 @@ void __cdecl evt_RunGfxScript(char* s)
 		evt_GfxScriptStackDepth++;
 	}
 	evt_CurrentScript = s;
-	if (*(int*) (s + 0x104) == -1 || *(int*) (s + 0x104) == evt_ActiveContextId || *(int*) (s + 0xc8c) != 0 || (s[0x124] & 2) || *(int*) (s + 0x118) == 0) {
+	if (*(int*) (s + 0x104) == -1 || *(int*) (s + 0x104) == evt_ActiveContextId || *(int*) (s + 0xc8c) != 0 || (s[0x124] & evt_SCRIPT_EXIT_REQUESTED) || *(int*) (s + 0x118) == 0) {
 		c = *(char**) (s + 0xc94);
 		if (c != 0 && *(int*) (c + 0x30) != *(int*) (s + 0x104) && *(int*) (c + 0x2c) != *(int*) (s + 0x104)) {
 			if (evt_GfxScriptStackDepth > 0) {
@@ -35,7 +36,7 @@ void __cdecl evt_RunGfxScript(char* s)
 			}
 			return;
 		}
-		if (*(int*) (s + 0xc8c) != 0 || (s[0x124] & 2)) {
+		if (*(int*) (s + 0xc8c) != 0 || (s[0x124] & evt_SCRIPT_EXIT_REQUESTED)) {
 			saved = d3_CurrentContextIndex;
 			d3_SelectSceneContext(*(int*) (s + 0xc90), 1);
 		}
@@ -45,7 +46,7 @@ void __cdecl evt_RunGfxScript(char* s)
 		if (*(int*) (s + 0xc60) == 0) {
 			do {
 				evt_ExecuteStatements(s);
-			} while (*(int*) (s + 0xc84) == 2 && (s[0x124] & 1));
+			} while (*(int*) (s + 0xc84) == 2 && (s[0x124] & evt_SCRIPT_RUNNING));
 		}
 		if (saved != -1) {
 			d3_SelectSceneContext(saved, 1);

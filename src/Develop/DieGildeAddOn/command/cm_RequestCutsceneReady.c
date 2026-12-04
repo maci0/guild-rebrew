@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 typedef struct
@@ -14,7 +15,7 @@ void __cdecl cm_RequestCutsceneReady(CUTSCENE_READY_BODY* body)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x59;
+	buf[0] = cmdt_CUTSCENE_READY;
 	*(CUTSCENE_READY_BODY*) (buf + 0x10) = *body;
 	cm_EnqueueClientPacket(buf);
 }

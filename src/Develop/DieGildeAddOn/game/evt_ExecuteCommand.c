@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/script_value_types.h"
 typedef int (__cdecl* ScriptFn)();
 
 typedef struct Cmd {
@@ -59,14 +60,14 @@ int __cdecl evt_ExecuteCommand(Cmd* c)
 	for (i = 0; i < c->argc; i++) {
 		v = evt_EvaluateExpression(0);
 		result = v;
-		if (c->types[i] == 7) {
+		if (c->types[i] == evt_TYPE_FLOAT) {
 			args[i] = v;
-		} else if (c->types[i] == 1) {
+		} else if (c->types[i] == evt_TYPE_INT) {
 			args[i] = v;
-		} else if (c->types[i] == 2) {
+		} else if (c->types[i] == evt_TYPE_BYTE) {
 			u.c = v;
 			args[i] = u.i;
-		} else if (c->types[i] == 6) {
+		} else if (c->types[i] == evt_TYPE_STRING) {
 			strcpy(strs[i], g_14cb440);
 			args[i] = (int) strs[i];
 		}
@@ -111,7 +112,7 @@ int __cdecl evt_ExecuteCommand(Cmd* c)
 	if ((((Vm*) evt_CurrentScript)->waiting == 1 && ((Vm*) evt_CurrentScript)->wait != 0) || ((Vm*) evt_CurrentScript)->wait == ecmd_Sleep) {
 		for (i = 0; i < c->argc; i++) {
 			((Vm*) evt_CurrentScript)->args[i] = args[i];
-			if (c->types[i] == 6) {
+			if (c->types[i] == evt_TYPE_STRING) {
 				((Vm*) evt_CurrentScript)->args[i] = (int) malloc(0x60);
 				s = strs[i];
 				d = (char*) ((Vm*) evt_CurrentScript)->args[i];

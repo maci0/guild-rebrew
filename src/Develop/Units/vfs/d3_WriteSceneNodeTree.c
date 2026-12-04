@@ -2,6 +2,7 @@
 #include <string.h>
 
 /* SIZE 0xc */
+#include "Develop/Units/d3/object_kinds.h"
 typedef struct Vec3 {
 	float x;
 	float y;
@@ -108,10 +109,10 @@ void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
 	vfs_WriteInt(stream, n->i204);
 	vfs_WriteInt(stream, n->i220);
 	vfs_WriteInt(stream, kind);
-	vfs_WriteByte(stream, n->type == 1);
+	vfs_WriteByte(stream, n->type == d3_OBJECT_HIDDEN);
 	switch (kind) {
-	case 1:
-	case 4:
+	case d3_OBJECT_HIDDEN:
+	case d3_OBJECT_MODEL:
 		vfs_WriteByte(stream, (n->flags >> 5) & 1);
 		vfs_WriteByte(stream, 1);
 		vfs_WriteByte(stream, n->b215 & 1);
@@ -134,7 +135,7 @@ void __cdecl d3_WriteSceneNodeTree(int stream, Node* n)
 		}
 		/* Native flow continues into the 2/3 body: no break in the original. */
 	case 2:
-	case 3:
+	case d3_OBJECT_CAMERA:
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v84.x);
 		vfs_WriteByte(stream, (n->flags >> 6) & 1);

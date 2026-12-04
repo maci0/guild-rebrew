@@ -1,5 +1,6 @@
 
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct IdList {
 	char pad0[0x28];
 	int* ids;
@@ -97,7 +98,7 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	ctx = d2_CreateRadioGroup(0);
 	for (i = 0; i < CONFIRM_COUNT; i++) {
 		id = CONFIRM_IDS[i];
-		if (CONFIRM_KIND != 0x40) {
+		if (CONFIRM_KIND != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(ctx, id);
 		}
 	}

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Develop/Units/d3/object_kinds.h"
 int __cdecl vfs_ReadByte(void* stream, void* dst);
 char* __cdecl vfs_ReadCString(void* stream, char* dst);
 int __cdecl vfs_ReadDword(void* stream, void* dst);
@@ -86,13 +87,13 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 				kind = 0;
 				break;
 			case 1:
-				kind = 1;
+				kind = d3_OBJECT_HIDDEN;
 				break;
 			case 2:
-				kind = 3;
+				kind = d3_OBJECT_CAMERA;
 				break;
 			case 3:
-				kind = 4;
+				kind = d3_OBJECT_MODEL;
 				break;
 			case 4:
 				kind = 5;
@@ -130,8 +131,8 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 			object[0x214] = (object[0x214] & 0xfe);
 		}
 		switch (kind) {
-		case 1:
-		case 4:
+		case d3_OBJECT_HIDDEN:
+		case d3_OBJECT_MODEL:
 			vfs_ReadByte(stream, &b);
 			object[0x214] = ((object[0x214] & ~0x20) | ((b << 5) & 0x20));
 			vfs_ReadByte(stream, &b);
@@ -196,7 +197,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 			}
 			/* FALLTHROUGH */
 		case 2:
-		case 3:
+		case d3_OBJECT_CAMERA:
 			vfs_ReadVec3(stream, object + 0x4c);
 			vfs_ReadVec3(stream, object + 0x84);
 			vfs_ReadByte(stream, &b);

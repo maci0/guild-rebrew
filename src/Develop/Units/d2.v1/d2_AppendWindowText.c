@@ -5,6 +5,7 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
 extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 extern short g_00f8f084; /* 0x00f8f084 */
@@ -38,7 +39,7 @@ int __cdecl d2_AppendWindowText(int x, int y, char* text, int win)
 	} else {
 		g_00f8f080[id].font = g_005fe73c;
 	}
-	g_00f8f080[id].kind = 0x46;
+	g_00f8f080[id].kind = d2_CONTROL_WINDOW_TEXT;
 	g_00f8f080[id].x = w->x + x;
 	g_00f8f080[id].y = w->y - (short) w->scroll + y;
 	g_00f8f080[id].w = d2_CalcTextWidth(text, g_00f8f080[id].font) + 0x60;

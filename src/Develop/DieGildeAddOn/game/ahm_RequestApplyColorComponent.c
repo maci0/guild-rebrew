@@ -4,6 +4,7 @@
 
 // SIZE 0x18
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 typedef struct {
 	int tag;
 	int id;
@@ -30,7 +31,7 @@ int __cdecl ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float fact
 		return -1;
 	}
 	memset(&m, 0, sizeof(m));
-	m.tag = 0x61437353;
+	m.tag = ahm_APPLY_COLOR_COMPONENT;
 	m.id = obj->entity_id.s32;
 	m.arg = arg;
 	m.val = MINV(MAXV(factor, 0.0f), 1.0f);

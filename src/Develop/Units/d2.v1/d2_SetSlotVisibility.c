@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct Slot {
 	int id;
 	int used;
@@ -49,7 +50,7 @@ void __cdecl d2_SetSlotVisibility(int slot, int flag)
 
 	s = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
 	((D2_CONTROL_TL*) s)->value_048 = (flag == 0);
-	if (((D2_CONTROL_TL*) s)->kind == 0x40) {
+	if (((D2_CONTROL_TL*) s)->kind == d2_CONTROL_WINDOW) {
 		w = &((D2_WIN*)d2_Windows)[((D2_CONTROL_TL*) s)->value_088];
 		for (i = 0; i < w->count; i++) {
 			d2_SetSlotVisibility(w->children[i], flag);

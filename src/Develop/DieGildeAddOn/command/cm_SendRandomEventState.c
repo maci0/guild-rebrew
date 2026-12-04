@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 typedef struct
@@ -14,7 +15,7 @@ void __cdecl cm_SendRandomEventState(SCHEDULER_STATE_CMD* body)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x56;
+	buf[0] = cmdt_COND_WRITE2;
 	*(SCHEDULER_STATE_CMD*) (buf + 0x10) = *body;
 	cm_EnqueueClientPacket(buf);
 }

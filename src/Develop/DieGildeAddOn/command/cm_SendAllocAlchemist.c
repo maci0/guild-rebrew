@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 typedef struct
@@ -14,7 +15,7 @@ void __cdecl cm_SendAllocAlchemist(Body9* source)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x63;
+	buf[0] = cmdt_ALLOC_ALCHEMIST;
 	*(Body9*) (buf + 0x10) = *source;
 	cm_EnqueueClientPacket(buf);
 }
