@@ -25,7 +25,6 @@ extern unsigned short __cdecl gm_RandomMod(int a0);
 extern int __cdecl ai_SelectBestMethod(int a0, int a1, int a2, void *a3, void *a4);
 extern int __cdecl ai_FindMissingBuildingUpgrade(void *a0, void *a1, char *a2, int a3);
 extern float __cdecl gm_GetCityStatsSummary(float *a0);
-extern int __cdecl gm_GetTypeProductValue(int a0);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
 /* ADDRESS: GOLDDE 0x0048c7c0 */

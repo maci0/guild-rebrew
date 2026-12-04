@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/net/net.h"
 extern char gm_EntityIdField[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
@@ -20,7 +21,6 @@ typedef struct {
 extern short gm_GameTimeTailWord;
 extern int g_100f884;
 extern int d2_DialogButtonAction;
-extern int nt_ClientSocket;
 
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

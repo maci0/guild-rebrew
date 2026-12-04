@@ -1,5 +1,5 @@
-
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -11,7 +11,6 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl gm_CalculateGebaeudeValue(unsigned char*, int);
-void __cdecl gm_CollectGebaeudeUpgrades(unsigned char* e);
 char* __cdecl gm_SearchTable67(int id);
 void __cdecl d2_SetForm(int, int);
 int __cdecl gm_GetEntityMood(unsigned char* e);
@@ -20,8 +19,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int i, int flag);
 void __cdecl d2_SetFormVisibility(int k, int flag);
 void __cdecl d2_RunTechTreeDialog(unsigned char*, int);
-void __cdecl d2_ShowRenovationDialog(unsigned char*);
-void __cdecl d2_RunRoomUpgradeDialog(unsigned char*);
 void __cdecl d2_RunBuildingUpgradeDialog(unsigned char*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);

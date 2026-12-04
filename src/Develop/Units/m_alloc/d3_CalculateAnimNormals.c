@@ -1,17 +1,15 @@
 #include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_mesh.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char s_67a1ec[];
 extern char s_67a218[];
 extern char s_67a238[];
 extern char s_67a260[];
-extern float flt_1_0;
 extern double g_662c70;
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
 float __cdecl d3_GetMaxVertexDistance(float* v, int n);
-void __cdecl d3_NormalizeVector(float* v);
-void __cdecl d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n);
 
 /* ADDRESS: GOLDTL 0x00434ba0 */
 /* ADDRESS: GOLDDE 0x0042e160 */

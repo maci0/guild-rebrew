@@ -1,13 +1,10 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
 
 extern int g_7e1d60[0x80];
 
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 int __cdecl sb_LoadSampleBank(char*, int);
 
 /* ADDRESS: GOLDDE 0x005262c0 */

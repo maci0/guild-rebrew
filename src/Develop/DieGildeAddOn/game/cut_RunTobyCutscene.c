@@ -1,7 +1,6 @@
-void __cdecl cut_StartSceneCutscene(char*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl cut_RunTurnRound(int a, int b);
-void __cdecl cut_WaitTicks(int a);
-void __cdecl cut_CleanupCutscene(void);
 
 /* ADDRESS: GOLDTL 0x004e1920 */
 /* ADDRESS: GOLDDE 0x004ce340 */

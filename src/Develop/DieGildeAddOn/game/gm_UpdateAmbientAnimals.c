@@ -1,21 +1,12 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char gm_GameTime[];
 extern unsigned char d3_GfxDetails;
 extern volatile unsigned int gm_GameTicks;
 extern unsigned int g_7728f0;
 extern int g_7728e4;
-extern AMBIENT_ANIMAL_SLOT* g_7728e8;
 extern int g_7728ec;
 
 int __cdecl gm_GetSeason(char*);

@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x14
+#include "Develop/Units/d2.v1/d2_gui.h"
 struct page {
 	char pad0[8];
 	int mode;
@@ -21,7 +19,6 @@ struct fsm {
 
 extern int* d2_TutorialState;
 
-int __cdecl d2_ClearTutorialText(void);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl sb_CheckVoicePlaying(int);

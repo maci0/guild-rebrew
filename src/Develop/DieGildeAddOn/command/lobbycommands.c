@@ -3,8 +3,6 @@ extern unsigned char g_connections[0x264264];
 #include <string.h>
 #include "command.h"
 #include "../../Units/Error/error.h"
-extern int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 
 // SIZE 0x24
 typedef struct { int count; int ids[8]; } PlayerList9;
@@ -197,7 +195,6 @@ join:
 
 #include "../../Units/Error/error.h"
 
-int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
 
 /* Broadcasts a connection-state change to all active lobby
  * connections. Returns 0 on success, -1 on failure. */
@@ -335,8 +332,6 @@ int __cdecl lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 
 #include <string.h>
 
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
-extern int __cdecl srv_PutConnSCommand(unsigned int* player, unsigned char* data);
 
 /* Handles a sync command from a player. If the player's command
  * flags indicate an invalid state, logs it and replies with a
@@ -428,7 +423,6 @@ int __cdecl cm_RouteCommand(unsigned int* player, unsigned char* msg)
 
 int __cdecl lb_ExPlayerHasJoined(unsigned int*, unsigned char*);
 int __cdecl lb_BroadcastStateChange(unsigned int*, unsigned char*);
-int __cdecl lb_ExPlayerRecordBroadcast(unsigned int*, unsigned char*);
 int __cdecl lb_HandleEntitySync(unsigned int*, unsigned char*);
 int __cdecl cm_RouteCommand(unsigned int*, unsigned char*);
 

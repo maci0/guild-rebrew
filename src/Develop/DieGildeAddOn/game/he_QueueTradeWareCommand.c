@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct {
@@ -16,7 +14,6 @@ typedef struct {
 } ent2c;
 // SIZE 0x2c
 
-extern int d3_ActiveScene;
 
 void __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);

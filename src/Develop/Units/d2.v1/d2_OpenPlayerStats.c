@@ -46,7 +46,6 @@ int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern int d2_PlayerStatsActiveTab;
 extern char str_Panel_player_stats[19];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
 #define PLAYER_STATS_BUTTON_TEXT 0x145a1f4

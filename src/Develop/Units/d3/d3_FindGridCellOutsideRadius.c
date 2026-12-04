@@ -1,11 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 #include <stdlib.h>
 
-extern int d3_ActiveScene;
 
 void __cdecl d3_TransformPoint(char*, char*, float*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-int __cdecl gm_IsMapTileWalkable(int, int);
 void __cdecl d3_GridPointToWorld(char*, int, int, float*);
 
 /* ADDRESS: GOLDTL 0x004cecf0 */

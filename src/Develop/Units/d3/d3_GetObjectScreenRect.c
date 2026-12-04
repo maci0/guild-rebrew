@@ -1,4 +1,6 @@
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 typedef struct Vec3 {
 	float x;
@@ -8,9 +10,6 @@ typedef struct Vec3 {
 
 extern float g_fc5348;
 extern float g_fc2944;
-extern float d3_ProjectionDist, d3_ProjectionScaleY, d3_ViewportCenterX, g_1052bc8;
-extern int g_1042570, g_1042574, d3_ViewportRight, d3_ViewportBottom;
-extern float d3_ViewportCenterY;
 
 void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 void __cdecl d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);

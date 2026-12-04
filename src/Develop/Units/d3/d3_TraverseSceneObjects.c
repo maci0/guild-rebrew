@@ -1,7 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-char __cdecl d3_MatchObjectTypeMask(int, unsigned int);
 
 
 /* Walks a scene subtree and calls cb for every node whose type matches the

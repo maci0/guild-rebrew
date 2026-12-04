@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
-void __cdecl d3_MultiplyAffineMatrices(float* a, float* b, float* output);
+#include "Develop/Units/d3/d3_object.h"
 
 /* Composes the object's matrix (+0x18c) with m and recurses up the parent
  * chain (+0x1f8). Unless flags is set, the +0x6c offset is added to the

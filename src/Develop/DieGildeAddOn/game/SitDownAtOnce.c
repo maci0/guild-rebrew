@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
-char* __cdecl CreateAnimationEvent(char* owner, char* name);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040c5a0 */

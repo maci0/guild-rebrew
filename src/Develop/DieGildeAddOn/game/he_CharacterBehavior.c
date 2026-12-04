@@ -1,12 +1,8 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int d3_ActiveScene;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);

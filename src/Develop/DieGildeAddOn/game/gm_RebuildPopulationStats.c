@@ -1,9 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 extern unsigned char g_slot_table[2];
-extern float flt_100_0;
 float __cdecl gm_GetEntityAge(int);
-int __cdecl gm_CheckEntityAgeLimit(int);
 float __cdecl gm_GetEntityHealth(void*);
 float __cdecl gm_GetEntityMaxHealth(void*);
 

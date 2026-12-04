@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	char pad0[0x18];
 	int amount;
@@ -25,8 +23,6 @@ typedef struct {
 	char pad1ac[0x21c - 0x1ac];
 } Obj;
 
-extern char gm_EntitySlotTable[];
-extern unsigned char gm_ActiveTownIndex;
 extern int g_99f768;
 
 void __cdecl gm_GetLawEntry(int kind, Offer* o);

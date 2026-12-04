@@ -1,11 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char gm_EntityIdField[];
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int entityId);
-int __cdecl d2_RunCourtshipDialog(int entity, int* request);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int mode, int ownerId, int actionType);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, int arg);

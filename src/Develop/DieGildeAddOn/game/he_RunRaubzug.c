@@ -9,7 +9,6 @@
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 extern unsigned char gm_ActiveTownIndex;
 extern char g_6a58ec[];
 extern char g_6a6ddc[];
@@ -32,7 +31,6 @@ extern int d2_ObjektNameTable[];
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 int __cdecl gm_IsEntityAtBuilding(int, int);
 void __cdecl gm_AddTime(void*, int, int, int);
@@ -40,9 +38,7 @@ int __cdecl he_DetectNearbyPatrolAction(int*);
 int __cdecl gm_TryRecordCrime(int, int, int, int, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 int* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_RequestLinkEvidence(int, int);
 void __cdecl cm_BeginPacketFieldDelta(int, int);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
@@ -51,7 +47,6 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 BUILDING_RECORD* __cdecl gm_SetupEntityQuery(char*);
 void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl gm_GetScaledEntitySkill(char*, int);

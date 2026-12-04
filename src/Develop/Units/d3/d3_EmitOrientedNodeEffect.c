@@ -1,6 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 extern const float d3_UnitAxisVectors[3];
 extern void __cdecl d3_TransformPoint(char*, char*, float*);
-extern void __cdecl d3_NormalizeVector(float*);
 #include <math.h>
 extern void __cdecl d3_AnimateObjectTransform(int, float*, float*, int, int);
 

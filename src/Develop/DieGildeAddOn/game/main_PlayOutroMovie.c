@@ -1,30 +1,26 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6b5c90[];
-extern char g_67d67c[];
 extern char g_6a3658[];
 #include <stdio.h>
 
 int __cdecl main_InitComMovieState(void);
-void __cdecl ShutdownVideo(void);
 void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl main_RunFrameLoop(int, int);
 void __cdecl main_PumpWindowMessages(void);
-void __cdecl io_PollKeyboardInput(void);
 void __cdecl io_AcquireKeyboard(int);
 void __cdecl io_AcquireMouse(int);
-int __cdecl OpenMovieWindow(char*, void*, void*, int, int, int, int, int);
-int __cdecl PlayVideo(int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 
 
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern void (__stdcall* g_662264)(int);
-extern int g_7747d4, main_LoopFlags, g_1040494, d2_ScreenHeight, main_Instance;
+extern int g_7747d4;
 typedef void* HWND;
 extern HWND g_774940;
 extern float msx_MasterFadeTarget;
-extern unsigned char d3snd_AmbientEnabled;
-extern char io_LastKeyScancode;
 
 /* ADDRESS: GOLDTL 0x005448e0 */
 /* ADDRESS: GOLDDE 0x0052b170 */

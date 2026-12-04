@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int tp_ch_PathGrid;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
@@ -12,9 +13,7 @@ int __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 int __cdecl gm_ResolveEntityById(char**, int, int, int);
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
-void __cdecl d3_NormalizeVector(float*);
 void __cdecl d3_SetNodePosition(char*, float*);
-int __cdecl gm_GetGameSpeedSetting(void);
 
 #ifdef REBREW_GOLD
 #define SENSEN_MODEL_READY_OFF 0x10

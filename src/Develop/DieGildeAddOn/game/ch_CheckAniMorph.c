@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern char ch_MorphAnimFmt[]; /* morph_%i */
 extern char g_675584[]; /* character/%s/%s.baf */
@@ -10,11 +11,7 @@ extern char g_675598[]; /* huston we got a problem */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_675314;
 extern int g_675318;
-extern int ch_MorphFrameValue;
 
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
-void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
-void __cdecl d3_ReleaseAnim(char*, char);
 int __cdecl d3_GetContextIndex(char*);
 int __cdecl d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
 int __cdecl d3_UpdateObjectAnimPose(char*);

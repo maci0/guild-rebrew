@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 
 /* SIZE 0x1c */
@@ -13,7 +14,6 @@ typedef struct {
 } Grid;
 
 extern char tp_ch_PathGrid[];
-extern int d3_ActiveScene;
 extern int g_675320;
 extern int g_675324;
 extern int g_6b5c4c;

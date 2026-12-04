@@ -48,7 +48,6 @@ int __cdecl gzclose(int);
 extern char g_stream_pool[];
 #include <string.h>
 
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 
 /* shortcut: unproven historical logs preserve SERVER layout; remove after source recovery. */
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -61,7 +60,6 @@ extern int __cdecl gzread(void* handle, char* buf, unsigned int total);
 
 #include <ctype.h>
 
-extern void* __cdecl m_PoolAlloc(void* head, int size, int max_items);
 extern void __cdecl m_pool_free(void* pool, void* item);
 
 typedef struct {
@@ -140,7 +138,6 @@ typedef struct VFS_DIR {
 extern VFS_DIR* g_vfs_root;
 extern char g_vfs_item_pool[];
 
-extern void __cdecl m_FreeTracked(void* ptr);
 VFS_FILE* __cdecl vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);
 char* __cdecl vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out);
 void __cdecl vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive);
@@ -1302,8 +1299,6 @@ void __cdecl vfs_FreeDirs(VFS_DIR* n)
 	}
 }
 
-#ifndef REBREW_SERVER
-#endif
 
 /* Creates every missing directory of path below dir. */
 /* ADDRESS: GOLDDE 0x004295d0 */

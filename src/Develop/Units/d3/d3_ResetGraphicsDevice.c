@@ -1,5 +1,5 @@
-extern void* d3_Direct3DDevice8;
-extern char d3d_PresentParams[];
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 
 typedef struct

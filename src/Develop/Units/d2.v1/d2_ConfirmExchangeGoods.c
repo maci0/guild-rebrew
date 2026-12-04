@@ -8,10 +8,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct {
@@ -20,20 +17,15 @@ typedef struct {
 // SIZE 0x2f4
 
 
-extern char gm_TownTable[];
 extern char g_6aacdc[];
-extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern double g_665fb0;
-extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_TradeUnitsToAmount(int, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl d2_DestroyForm(int);

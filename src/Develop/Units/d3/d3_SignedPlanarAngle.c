@@ -1,7 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-void __cdecl d3_NormalizeVector(float* v);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
 
 #if defined(REBREW_GOLD)
 extern char d3_NegPi[];

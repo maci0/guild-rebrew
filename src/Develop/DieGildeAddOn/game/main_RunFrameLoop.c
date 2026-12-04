@@ -1,3 +1,4 @@
+#include "Develop/Units/net/net.h"
 extern int g_774650;
 extern int g_774658;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -21,7 +22,6 @@ extern char gm_EntitySlotTable[];
 extern int g_14a5544;
 extern unsigned int g_aecde4;
 extern volatile unsigned int gm_GameTicks;
-extern int nt_ClientSocket;
 extern char gm_InWorldHud;
 extern char g_774660;
 extern char g_6a33f4[];
@@ -84,7 +84,6 @@ extern int g_14a5524;
 extern int g_6a3760;
 extern char g_7747ad;
 extern char g_774988[];
-extern int cm_SaveRequestSlot;
 extern unsigned int g_772e84;
 extern int g_14ac5e8;
 extern int g_538060;

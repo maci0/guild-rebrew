@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_773d44;
 #include "../../Units/Error/error.h"
 #include "rebrew_types.h"
@@ -17,7 +18,6 @@ extern unsigned char g_entity_type_bytes[1];
 extern int __cdecl gm_RandomMod(unsigned short range);
 unsigned int __cdecl gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
 void __cdecl plt_TableLookup(unsigned int a, unsigned short* b);
-unsigned short __cdecl sim_FindAndMatchParents(unsigned int param);
 extern unsigned char g_slot_table[2];
 /* 0x10035a05: the byte at +0x165 of each 0x21c-byte g_slot_table record. */
 #define g_stat_b_array ((unsigned char*) g_slot_table + 0x165)

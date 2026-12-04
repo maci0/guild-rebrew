@@ -1,14 +1,10 @@
-extern int* cut_ActiveCutscene;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 void __cdecl cut_SyncEntityTransform(char*, float*, float*, int);
-void __cdecl cut_StartCombatAttack(int*);
-void __cdecl gm_CancelEntityActionQueue(int*);
-void __cdecl cut_QueueHideCharacter(int*);
-void __cdecl gm_StartGroundCollectAction(int*);
-void __cdecl gm_StartGroundPickupAnimation(int*);
 void __cdecl cut_CancelActorActions(int*);
-void __cdecl d3_UpdateConquerFlag(int*);
 
 
 /* ADDRESS: GOLD 0x004cc7b0 */

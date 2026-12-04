@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 /* SIZE 0xb4; recipe calculation record (see ai_EvalRecipePriceRatios). */
@@ -21,10 +22,7 @@ typedef struct {
 	char pad248[5];
 } GebProt_49f6d0;
 
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char* lpGebaeudeINST;
 
-int __cdecl gm_CheckZunftPreismanipulation(char*);
 int __cdecl gm_MapBuildingCatToGuildSlot(int);
 int __cdecl ai_EvalRecipePriceRatios(Calc*);
 unsigned short __cdecl gm_RandomMod(int);

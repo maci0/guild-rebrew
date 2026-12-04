@@ -1,10 +1,7 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-unsigned char __cdecl gm_GetCitySkillAverage(int a);
 int __cdecl gm_GetLawEntry(int idx, void* dst);
 
 /* ADDRESS: GOLDDE 0x00480ff0 */

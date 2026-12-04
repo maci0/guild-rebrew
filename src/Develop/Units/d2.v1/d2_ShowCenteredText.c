@@ -1,12 +1,9 @@
-
-
-extern int d2_CurrentWindowId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_1015f78[];
 extern int g_772544;
 extern int g_772548;
 extern int g_77254c;
 extern int g_772550;
-extern char* d2_Controls;
 
 void __cdecl d2_SelectFont(int);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, int, int);

@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_InvalidateSceneRenderCache(unsigned char a);
 void __cdecl d3_InvalidateSubTreeFlags(char* p, int a);

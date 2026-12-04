@@ -1,8 +1,7 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int cut_SkipMode;
 
 
-
-void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl msx_OverrideMusicTrack(void);
 
 /* ADDRESS: GOLDDE 0x004d1810 */

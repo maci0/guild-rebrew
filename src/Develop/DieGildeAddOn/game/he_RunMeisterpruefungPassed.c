@@ -15,8 +15,6 @@ extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_CompareGameTime(void*, void*);
 int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_GetOppositeStatIndex(int);
 void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl he_FreeAction(char*);
 void __cdecl d2_SetForm(int, int);

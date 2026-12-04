@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7f4c00[];
 extern char* lpObjektePROT;
-extern char gm_EntitySlotTable[];
-extern unsigned char gm_ActiveTownIndex;
 extern unsigned short g_7f3ee4;
 extern int g_90d520[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"

@@ -1,14 +1,8 @@
-
 /* Twin of GOLDTL 0x52a0c0; GOLD has 0x2ec-byte entities (fields 0x10 lower), 0x3c4-byte slots and a 16-bit base value at 0xfb9072. */
 
 // SIZE 0x3c4
 #include "Develop/Units/d2.v1/gold_window.h"
-
-
-
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 // SIZE 0x2ec
@@ -62,7 +56,6 @@ int __cdecl d2_LoadForm(short a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
 int __cdecl d2_GetWindowListItem(int h, int a, int b);
 void __cdecl d2_SetFormVisibility(int h, int v);
-int __cdecl d2_AddWindowImage(int a, int b, int c, int d, int e);
 
 void __cdecl d2_OpenPlayerBar(int unused, char arg)
 {

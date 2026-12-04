@@ -2,9 +2,6 @@
 extern int g_100f888, g_6a99e8, g_14ce8e8, g_6772c4, d2_MouseX, d2_MouseY, d2_CurrentElementId, d2_SuppressOverlay; void __cdecl d2_DestroyForm(int); void __cdecl io_SetMouseCursorPos(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl d2_OpenObjektUpgradeTooltip(int);
-int __cdecl d2_ShowObjectTooltip(int);
-int __cdecl d2_CreateGebaeudeTooltip(int);
 int __cdecl d2_ShowContactTooltip(int);
 #if defined(REBREW_GOLD)
 extern char * sv_HoveredObjekt;
@@ -21,7 +18,6 @@ int __cdecl d2_ShowPersonTooltip(int*);
 #define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**)&((D2_CONTROL_TL*)d2_Controls)[(idx)].associated_object)
 #define D2_FORM_STRIDE 700
 #endif
-void __cdecl d2_BringFormToFront(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x576320: addresses read from its body (D18) */
 #define ADDR_774A24 0x653b94

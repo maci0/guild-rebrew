@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
-extern int d3_FrameFaceCount;
-extern int d3_FrameVertexCount;
+#include "Develop/Units/d3/d3_object.h"
 extern int g_67bc4c;
 extern int g_6b8718;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -10,7 +9,6 @@ extern unsigned int g_6b8714;
 extern volatile unsigned int gm_GameTicks; void __cdecl d3_FreeMeshObject(void*);
 int __cdecl d3_FindTextureVariant(int, char);
 void __cdecl d3_ComposeObserverMatrix(char*, char*, int, float*);
-void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455a80 */

@@ -1,13 +1,11 @@
-
-
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_training_rows.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 // SIZE 0x40
 
  
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_ResetTrainingRows(char*);
@@ -20,7 +18,6 @@ int __cdecl d2_GetControlValue(int);
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 void __cdecl d2_RunDiebesgildeTraining(char* e)
 {

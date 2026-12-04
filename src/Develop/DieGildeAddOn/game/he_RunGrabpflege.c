@@ -1,15 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
-extern float g_662a3c;
-extern float g_6628bc;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
-
-
-
-
-
 
 
 typedef struct Place579 {
@@ -34,7 +27,6 @@ typedef struct Place579 {
 } Place579;
 
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 extern float g_696540[];
 extern float g_696550[];
 

@@ -1,7 +1,6 @@
-
-
-
 // SIZE 0x90
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct {
 	char pad0[0x4c];
 	float pos[3];
@@ -9,11 +8,7 @@ typedef struct {
 	float rot[3];
 } View;
 
-extern int d3_ActiveCameraAnimation;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_CameraTargetPos[3];
-extern float d3_SavedCameraPos[3];
-extern float d3_CameraTargetRotation[3];
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_77465c;
@@ -24,8 +19,6 @@ extern int d2_SelectedItem;
 void __cdecl d3_FreeObjectAnimation(View* v);
 void __cdecl d3_SetNodePosition(View* v, float* p);
 void __cdecl d3_SetObjectRotation(View* v, float* r);
-void __cdecl d3_AnimateCameraToStoredTransform(void);
-void __cdecl sv_ResetSelectionState(void);
 
 /* ADDRESS: GOLDDE 0x0051b7e0 */
 void __cdecl d3_EndCameraAndUiMode(void)

@@ -1,8 +1,4 @@
-
-
-
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6a96f4[];
@@ -14,8 +10,6 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel);
-int __cdecl d2_UpdateRentGraveOptions(char* a1, int a2, int a3, int* a4, int* a5);
 int __cdecl d2_RunFriedhofDialog(char* a1, int a2, int a3, int a4);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetElementEnabled(int i, int flag);

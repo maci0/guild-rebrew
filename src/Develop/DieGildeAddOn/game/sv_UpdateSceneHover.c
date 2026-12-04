@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern char* d2_HoveredSceneObject;
@@ -14,7 +15,6 @@ typedef struct D2_CONTROL_TL {
 extern char* d2_Controls;
 #endif
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern int d2_ObjektNameTable[];
 extern char g_14a6558[];
 extern char d2_HoverTextBuffer[];
@@ -43,8 +43,6 @@ extern char s_6a3004[];
 extern char s_6a300c[];
 extern char s_68b3f8[];
 
-char* __cdecl d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask);
-void __cdecl d2_ClearAnimationSlot(int handle);
 int __cdecl gm_GetEntityUiFlags(int a0, char* a1, unsigned short* a2, int a3);
 char* __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);

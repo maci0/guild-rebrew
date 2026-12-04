@@ -1,3 +1,4 @@
+#include "Develop/Units/net/net.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -9,7 +10,6 @@ typedef struct Ent {
 
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int nt_LocalShardIndex;
 extern unsigned char gm_PlayerCount;
 
 /* ADDRESS: GOLDTL 0x0047dcf0 */

@@ -1,8 +1,6 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl sb_LoadSampleBank(void);
 
-extern int cut_SkipMode;
 int __cdecl sb_LoadSampleBankIfAllowed(void)
 {
 	if (cut_SkipMode != 0) {

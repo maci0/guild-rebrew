@@ -2,8 +2,8 @@
 #include <string.h>
 
 
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -14,11 +14,9 @@ extern char str_s_s_2[5];
 
 int __cdecl gm_RandomMod(unsigned short n);
 void __cdecl he_FreeAction(void* u);
-void __cdecl cm_RequestModifyEntityLevel(int a1, int a2, int a3);
 void __cdecl io_FormatTextBuffer(char* out, int a2, int a3, int a4);
 void __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 void __cdecl cm_SendCopyEntityData(void* packet);
-void __cdecl cm_RequestUpdateResidenceDecor(int id);
 int __cdecl sprintf(char*, const char*, ...);
 
 #pragma optimize("y", off)

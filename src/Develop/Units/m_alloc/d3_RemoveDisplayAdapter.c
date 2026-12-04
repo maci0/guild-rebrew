@@ -1,10 +1,8 @@
-
-
 #include "Develop/Units/d3/display_adapter_info.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern DISPLAY_ADAPTER_INFO* g_6b5dd0;
 extern unsigned int g_6b5de8;
-void __cdecl m_FreeTracked(void* p);
 void* __cdecl memmove(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDDE 0x00418000 */

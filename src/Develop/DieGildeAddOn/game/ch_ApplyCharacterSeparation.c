@@ -1,12 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <stdlib.h>
 
-extern void* ch_CharacterSlots[];
 extern float flt_0_0;
-extern float g_6628b0;
 
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-void __cdecl d3_NormalizeVector(float* v);
 char __cdecl d3sm_3D2SuperMap(float* tex, float* pt, int* col, int* row, float* out);
 
 /* ADDRESS: GOLDTL 0x00402d00 */

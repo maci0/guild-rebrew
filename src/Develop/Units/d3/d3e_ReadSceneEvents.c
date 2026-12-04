@@ -1,12 +1,12 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef int (__cdecl* SCENE_EVENT_HANDLER)(char*, int, char*);
 
 extern int g_67a590;
-extern int d3_ActiveScene;
 
 int __cdecl vfs_ReadDword(void* stream, void* dst);
 char* __cdecl vfs_ReadCString(void* stream, char* text);
-int __cdecl d3_FindSceneEventId(const char* name);
-char __cdecl d3e_RegisterSceneEvent(char*, int, int, char*);
 
 /* ADDRESS: GOLD 0x0043ea10 */
 void __cdecl d3e_ReadSceneEvents(void* r)

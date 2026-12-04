@@ -1,7 +1,4 @@
-
-
-extern int d2_CurrentWindowId;
-extern char* d2_Controls;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);

@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_Universes[];
-extern int g_67530c;
 extern char __cdecl SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
 
 /* ADDRESS: GOLDTL 0x004fdcf0 */

@@ -1,7 +1,9 @@
 #include <windows.h>
 #include <string.h>
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* Globals referenced by the lobby setup.  The 0x779c60 status block and the
  * 0x7e23e2 INI image have no managed data rows yet, so they are addressed
@@ -23,19 +25,13 @@ extern int __cdecl d2_SetForm(void*, int);
 extern int __cdecl d2_SetBackdropResource(int);
 extern int __cdecl d2_ClearBackdropResource(void);
 extern int __cdecl d2_ResetTextLog(void);
-extern int __cdecl gm_AreAllMultiplayerReady(void);
 extern void* __cdecl lb_GetPlayerList(void);
 extern int __cdecl d3_GetLocalSceneEntry(void);
-extern void* __cdecl d3_GetSceneState(void);
 extern int __cdecl cm_RequestClearSceneEntries(void);
-extern int __cdecl lb_RequestToggleReady(int);
 extern int __cdecl lb_RequestLeaveLobby(void);
-extern int __cdecl cm_SendChatMessage(int, char*);
 extern int __cdecl cm_SendSyncStamp0x5f(void*);
 extern int __cdecl cm_SendUpdateSceneEntry(void*);
-extern int __cdecl cm_GetCommandStatus(int);
 extern int __cdecl gm_GetRangeStatId(int, int);
-extern int __cdecl gm_MapEntityStatRange(int);
 extern int __cdecl io_FormatTextBuffer(char*, int);
 extern int __cdecl d2_ShowModalMessageBox(char*, int);
 extern int __cdecl cm_StepCommandQueue(void);
@@ -46,10 +42,6 @@ extern void __cdecl d2_DrawCityCoatOfArms(void);
 extern void __cdecl d2_DrawNetLobbyPlayerInfo(void);
 extern int __cdecl d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int __cdecl d2_RunPlayerEditorDialog(int, int);
-extern int __cdecl d2_ChooseProfession(int);
-extern void __cdecl d2_RefreshNetLobbyChatLog(void);
-extern int d2_CurrentElementId;
 extern char io_LastKeyScancode;
 extern char str_empty[];
 extern int tp_d2_SelectedControl;

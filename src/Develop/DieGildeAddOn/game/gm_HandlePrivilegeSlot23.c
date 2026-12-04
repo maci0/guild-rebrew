@@ -1,7 +1,7 @@
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 extern void __cdecl io_FormatTextBuffer(char *buf, int id, ...);
-extern void __cdecl d2_ShowPrivilegMessage(char *buf, int a1, int a2);
 
 /* ADDRESS: GOLD 0x004f6270 */
 /* ADDRESS: GOLDTL 0x004f8660 */

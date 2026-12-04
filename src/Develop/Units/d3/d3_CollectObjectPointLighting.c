@@ -1,11 +1,11 @@
 #include <math.h>
 #include <float.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char* d3_ActiveCamera;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern double dbl_0_0;
 extern float flt_1;
 void __cdecl d3_TransformPointToView(char*, char*, float*, float*);
-void __cdecl d3_NormalizeVector(float*);
 
 /* Inferred: collect lit mesh vertices into the light's contribution list. */
 /* ADDRESS: GOLD 0x00452930 */

@@ -1,4 +1,4 @@
-extern unsigned char cm_IncomingPacketData[];
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <stdio.h>
 #include <string.h>
 

@@ -1,9 +1,7 @@
-
-
-
 typedef char* (__cdecl* pagefn)(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_774a18;
 extern char* g_774a10;
 extern int g_6a81dc[5];
@@ -13,7 +11,6 @@ extern volatile int gm_GameTicks;
 
 char* __cdecl d2_InitTutorialMainIntro(void);
 char* __cdecl d2_InitTutorialMainOutro(void);
-void __cdecl d2_ShutdownTutorial(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_CenterForm(int, int);

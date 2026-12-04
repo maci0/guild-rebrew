@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char* d3_ActiveCamera;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Vec3 Vec3;
 void __cdecl d3_TransformDirectionToView(char*, char*, Vec3*, Vec3*);
 

@@ -1,6 +1,5 @@
-extern char* d3_ActiveCamera;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_ProjectionDist;
-extern float d3_ViewportCenterX;
 extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x0045f160 */
 char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)

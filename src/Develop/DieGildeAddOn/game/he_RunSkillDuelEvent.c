@@ -1,15 +1,13 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6a59fc[];
 extern char g_7f4c00[];
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 #include "Develop/client_types.h"
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_CalcSkillDuelScore(char*, char*, int);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl he_FreeAction(char*);
-void __cdecl d2_CloseActionPopup(char*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 void __cdecl io_FormatTextBuffer(int, int, ...);
@@ -21,7 +19,6 @@ int __cdecl gm_CompareGameTime(void*, void*);
 void __cdecl gm_AddTime(void*, int, int, int);
 
 extern pos14_7f4c00 gm_GameTime;
-extern float flt_1_0;
 /* ADDRESS: GOLDTL 0x0054b450 */
 /* ADDRESS: GOLDDE 0x00531910 */
 void __cdecl he_RunSkillDuelEvent(char* a0)

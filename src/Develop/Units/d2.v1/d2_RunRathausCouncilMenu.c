@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	char pad0[0xd];
@@ -13,7 +10,8 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 extern int g_14aa2f0;
 extern int g_14aa2f4;
@@ -26,12 +24,8 @@ extern char s_6aaf08[];
 extern char s_6aaef4[];
 extern char s_6aaedc[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-int __cdecl d2_IsTutorialActionAllowed(int);
-void __cdecl d2_RunGesetzbuchDialog(int);
-void __cdecl d2_ShowOfficeApplicationDialog(void);
 
 /* ADDRESS: GOLDDE 0x0058e760 */
 void __cdecl d2_RunRathausCouncilMenu(int building)

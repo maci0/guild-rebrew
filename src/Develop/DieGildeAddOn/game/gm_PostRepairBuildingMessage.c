@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_TownTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl he_StartHandlungSearch(int, int, int);

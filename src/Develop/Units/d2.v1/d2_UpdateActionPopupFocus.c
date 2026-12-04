@@ -1,6 +1,5 @@
-
-
 // SIZE 0xc
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct slot {
 	unsigned char* obj;
 	int ctl;
@@ -20,11 +19,8 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 #include "Develop/client_types.h"
 extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern unsigned char gm_ClientModeFlags;
-extern volatile int tb_TimerPaused;
 
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_BringFormToFront(int);
 
 /* ADDRESS: GOLDDE 0x0052c120 */
 void __cdecl d2_UpdateActionPopupFocus(void)

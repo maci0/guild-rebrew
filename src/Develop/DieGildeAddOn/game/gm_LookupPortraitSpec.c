@@ -1,9 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 extern char g_770b80[];
 extern unsigned char g_entity_type_bytes[];
-extern char gm_EntityAgeField[];
-extern char gm_EntityAgeLimitField[];
 extern char g_690648[];
 extern char g_690f98[];
 extern char g_SpyHeadSets[];

@@ -1,5 +1,4 @@
-extern float gm_TargetCityPopulation;
-extern float gm_TargetCityPopulation;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char dbl_0_006[];
 extern char dbl_0_006[];
 

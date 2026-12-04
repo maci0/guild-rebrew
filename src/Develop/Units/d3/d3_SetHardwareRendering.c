@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/client_scene_loader.h"
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
 void __cdecl d3_ResetFloorTileCache(void);

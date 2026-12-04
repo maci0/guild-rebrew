@@ -1,4 +1,4 @@
-extern unsigned char d3_FloorMipmapEnabled;
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x0043bbf0 */
 /* ADDRESS: GOLDDE 0x00434980 */

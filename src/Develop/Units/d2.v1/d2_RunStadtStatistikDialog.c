@@ -1,4 +1,5 @@
 /* Float block handed to d2_DrawCityHistoryCharts and filled by gm_GetCityStatsSummary. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Gfx {
 	float f[10];
 } Gfx;
@@ -16,17 +17,10 @@ typedef struct Ent {
 extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_win.h"
 extern char d2_Windows[];
-extern int d2_CurrentWindowId;
-extern unsigned char gm_ActiveTownIndex;
-extern float gm_CityPopulation;
 extern unsigned short g_775340;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 extern double dbl_1_0;
 extern double g_662cc0;
-extern float g_662a98;
-extern float flt_100_0;
 extern double g_662c38;
 
 int __cdecl d2_TutorialAllowsFlag(int a);

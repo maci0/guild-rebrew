@@ -1,14 +1,8 @@
-
-
 #include <string.h>
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -19,8 +13,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern char g_6ac494[];
 
 int __cdecl he_HasNoActiveAction0x88(unsigned short*, void*);

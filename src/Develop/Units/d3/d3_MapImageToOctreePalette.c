@@ -1,10 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "octree.h"
+#include "Develop/Units/d3/d3_object.h"
 
-extern unsigned char d3_OctreePalette[3][0x100];
-
-int __cdecl d3_FindNearestPaletteColor(int r, int g, int b);
 
 /* Inferred Gold name; full native twin is GoldTL 41c470. */
 /* ADDRESS: GOLD 0x00420e70 */

@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 void* __cdecl memset(void*, int, unsigned int);
@@ -15,15 +17,12 @@ typedef struct {
 	int id;
 } Req;
 
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl d2_CheckOwnerBlocked(unsigned char*);
 void __cdecl d2_InitPlayerBar(unsigned char*, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowThievesGuildSpyDialog(void);
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00592460 */
 void __cdecl d2_StartThievesGuildSpyPicker(unsigned char* building)

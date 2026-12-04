@@ -3,18 +3,16 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntityIdField[];
-extern unsigned char gm_ActiveTownIndex;
 extern char g_67e348[];
 
 unsigned short __cdecl gm_RandomMod(int n);
 struct unit;
 struct unit* __cdecl he_StartHandlungSearch(int n, ...);
-void __cdecl cm_SendLogAction(int a1);
 void __cdecl cm_SendCopyEntityData(int a1);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-void __cdecl cm_SendTraceEnd(int a1);
 
 /* ADDRESS: GOLD 0x00488730 */
 /* ADDRESS: GOLDTL 0x00487c00 */

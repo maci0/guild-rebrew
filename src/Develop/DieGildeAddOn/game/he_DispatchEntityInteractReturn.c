@@ -1,8 +1,4 @@
-
-
-
-extern char* sv_HoveredCharacter;
-extern int g_14ce8cc;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"

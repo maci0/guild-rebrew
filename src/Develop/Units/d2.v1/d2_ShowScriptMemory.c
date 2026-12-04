@@ -1,9 +1,4 @@
-
-
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
-
-
 
 
 // SIZE 0x3cc
@@ -24,7 +19,6 @@ int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl io_AppendText(char*, ...);
-int __cdecl evt_CountActiveScripts(void);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl d2_UpdateWindowDrag(char*);
 void __cdecl d2_CloseWindow(int);

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "game_data.h"
 extern unsigned char d3_CurrentSeason;
-extern int g_773dd8;
 extern char* g_7747b8;
 #pragma pack(push, 1)
 typedef struct { unsigned char unknown00[0x243]; unsigned int period; unsigned char unknown247[6]; } Building5744c0;
@@ -40,7 +39,6 @@ int __cdecl gm_CompareGameTime(int*, int*);
 int __cdecl gm_GetSeason(int);
 void __cdecl fcn_005015e0(void*, int, int, int);
 int __cdecl gm_GetEntityTableEntry(int);
-int __cdecl gm_CalcWorkMinutesBetween(int*, int*);
 int __cdecl gm_DebitCityTreasury(int);
 int __cdecl d3_BindEntitySceneObject(int, void*, int);
 void __cdecl d3_ApplySeasonTextureSet(int);

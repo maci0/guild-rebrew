@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int g_772f08;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d3_CombatFlagObjects[];
 extern char str_empty[];
 

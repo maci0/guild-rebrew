@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65];
 typedef struct { unsigned char kind; unsigned char rest[0x24c]; } BuildingProto572ff0;
 typedef struct {
@@ -37,7 +38,6 @@ char* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
 char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int __cdecl cm_SendCopyEntityData(char*);
 void __cdecl gm_AddTime(char*, int, int, int);

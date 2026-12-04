@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl gm_AmountToUnits(int, char);

@@ -1,12 +1,12 @@
 /* Locks, clears and re-creates the render surfaces of the 64 tile records
  * that start at object offset 0x244, then flushes the tile cache. */
 
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern char* d3_Direct3DDevice8;
 extern int d3_LastReleaseRefCount;
 
-void __cdecl d3_UpdateFloorLighting(char* a0);
 long __stdcall D3DXCreateMeshFVF(int a0, int a1, int a2, int a3, char* a4, char* a5);
 
 /* ADDRESS: GOLDTL 0x0043b990 */

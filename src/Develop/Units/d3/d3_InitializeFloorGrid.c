@@ -1,8 +1,8 @@
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
-void __cdecl d3_BuildFloorGeometry(int* floor);
 void __cdecl d3_RebuildFloorLightMask(char* floor);
 
 /* Inferred: allocate Gold's initial floor masks and clear/init its raw chunks. */

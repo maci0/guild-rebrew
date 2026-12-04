@@ -10,9 +10,8 @@ typedef struct Req {
 } Req;
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 extern char g_6a6248[];
 
 typedef struct Ent {
@@ -23,7 +22,6 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x21c
 
-extern char gm_EntitySlotTable[];
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int count, ...);
 int __cdecl gm_CheckEntityType(unsigned char* e);

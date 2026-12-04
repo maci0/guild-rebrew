@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl gm_CheckCardFlush(int* h, int* out, int a3);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004a76d0 */
 int __cdecl gm_CheckCardRoyalFlush(int* h, int* out, int a3)

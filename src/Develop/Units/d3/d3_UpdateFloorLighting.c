@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <string.h>
 
@@ -9,15 +10,11 @@ extern float g_662ca8;
 extern double g_662ca0;
 extern float d3_UnitAxisVectors[3];
 extern float d3_SceneAmbientColor;
-extern float d3_SceneAmbientColorG;
-extern float d3_SceneAmbientColorB;
 extern float d3_SceneLightingVec;
 extern float g_6b86c8;
 extern float g_6b86cc;
 extern float g_1040d00[0x400];
-extern int d3_ActiveScene;
 
-void __cdecl d3_InvalidateFloorChunks(char* a);
 void __cdecl d3_TransformDirection(char* node, float* in, float* out);
 char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags,
                           char (__cdecl* cb)(char*, void*), void* ctx);

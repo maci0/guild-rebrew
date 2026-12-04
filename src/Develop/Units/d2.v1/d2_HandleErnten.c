@@ -1,11 +1,6 @@
-
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/plant_record.h"
 #pragma intrinsic(memset)
-
-
 
 
 // SIZE 0xe
@@ -28,18 +23,16 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char* d2_HoveredSceneObject;
-extern int g_7746f0;
 extern int gm_AllEntitiesControllable;
-extern int g_14ce8cc;
 extern char* g_14a555c;
 extern char* g_14a5558;
 extern int d2_ObjektNameTable[];
 
 PLANT_RECORD* __cdecl plt_FindRecordByOwner(int, int);
 void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDDE 0x005a7c10 */

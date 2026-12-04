@@ -1,11 +1,10 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
-
-
-
 
 
 // SIZE 0xe
@@ -68,12 +67,8 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl sv_ClearObjectSelection(void);
 
 void __cdecl d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 {

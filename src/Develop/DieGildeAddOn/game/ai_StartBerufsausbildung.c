@@ -1,14 +1,12 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_664150;
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_IsNpcEntityState(char*);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_GetSeasonTreasury(char*, char);
 unsigned short __cdecl gm_RandomMod(int);
 char* __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl gm_MapEntityStatRange(int);
 int __cdecl gm_GetRangeStatId(int, int);
 
 /* ADDRESS: GOLDTL 0x004a0bb0 */

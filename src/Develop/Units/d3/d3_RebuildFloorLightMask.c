@@ -2,12 +2,12 @@
 #include <float.h>
 #include <string.h>
 #include "Develop/Units/d3/d3_floor_gold.h"
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_UnitAxisVectors[3];
 extern float flt_0_0;
 extern float flt_1;
 
-void __cdecl d3_InvalidateFloorChunks(char* self);
 void __cdecl d3_TransformDirection(char* node, float* input, float* output);
 char __cdecl d3_CollectFloorLightCallback(char* node, void* context);
 char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node,

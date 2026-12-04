@@ -1,7 +1,5 @@
-extern int d3_RenderedFaceCount;
-extern int d3_FrameFaceCount;
-extern int d3_FrameVertexCount;
-extern int d3_RenderedVertexCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 void __cdecl d3_RenderScene(void*, void*);
 void __cdecl d3_UpdateScene(void*, void*, int, int);

@@ -1,6 +1,4 @@
-
-
-void __cdecl d3_ReleaseTexture(int);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x0046be20 */
 void __cdecl d3_SafeReleaseSceneResource(int resource)

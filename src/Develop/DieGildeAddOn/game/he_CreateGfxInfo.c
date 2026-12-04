@@ -8,7 +8,6 @@ extern Rec7dc6e0 g_7dc6e0[64];
 
 void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char* __cdecl he_CreateAnimatedEntityMarker(char*, char*, char*);
 
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */

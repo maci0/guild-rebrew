@@ -21,21 +21,11 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
-
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x3cc
 
-extern char* d2_Controls;
 #include "Develop/client_types.h"
 
 #include "Develop/Units/d2.v1/d2_gui.h"

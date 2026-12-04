@@ -1,13 +1,12 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
-extern unsigned char* lpGebaeudePROT;
 
-int __cdecl gm_JobToBuildingCategory(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 void* __cdecl gm_QueryEntities(int, int, int, int, int);

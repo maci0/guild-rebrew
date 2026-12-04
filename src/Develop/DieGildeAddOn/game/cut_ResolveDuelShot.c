@@ -14,22 +14,17 @@ extern char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER[42];
 extern char str_kampf_stich_ausweichen[23];
 extern char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN[42];
 extern double g_664108;
-extern double dbl_1_5;
 extern double g_664180;
 
 void __cdecl d2_SetForm(int, int);
-float __cdecl gm_GetEntitySkill(char*, int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
-float __cdecl cut_RandFloat(void);
 int __cdecl cut_RandMod(int);
 void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
 int __cdecl gm_CheckDuelKnockout(char*, int);
 void __cdecl d3_SpawnBlutEffect(char*, int, float, float, float, float);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);
-int __cdecl gm_NextCyclicShuffledIndex(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl d3_ScheduleActionTimer(char*, int, int);
 
 /* Resolves the shot of a duel action: the challenger's skill decides whether

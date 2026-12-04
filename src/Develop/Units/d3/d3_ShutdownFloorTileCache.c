@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/client_scene_resources.h"
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 typedef struct SLOT_44 {
     char* record;

@@ -1,5 +1,4 @@
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047cb30 */

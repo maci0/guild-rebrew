@@ -19,7 +19,6 @@ int __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_StepCommandQueue(void);
-int __cdecl cm_GetCommandStatus(int h);
 int __cdecl amt_FindOfficeSlotByKey(unsigned char c, void *out);
 int __cdecl amt_GetRoleTemplate(int i, void *out);
 int __cdecl amt_FindOfficeSlotByType(int i, void *out);

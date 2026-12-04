@@ -5,7 +5,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern char g_6a80c0[];
@@ -22,7 +21,6 @@ void __cdecl d3_SelectSceneContext(int, int);
 EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(char*);
 void __cdecl evt_CallScriptFunction(void*, int, int);
 void __cdecl he_FreeAction(char*);
-void __cdecl he_AwardEvent0a0Bonus(char*);
 int __cdecl cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDTL 0x0057cbc0 */

@@ -12,7 +12,6 @@ extern float flt_1_0;
 extern float g_664154;
 
 
-
 extern int lpGebaeudePROT;
 extern char g_6a6560[];
 extern char g_6a654c[];
@@ -21,7 +20,6 @@ extern char ch_PickupAnimName[];
 extern char g_677640[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 ENTITY_TABLE_ENTRY*__cdecl gm_GetEntityTableEntry(void *);
 void __cdecl he_AssignActionSlot(int, int, int, void *);
@@ -42,8 +40,6 @@ void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl gm_ModifyHealth(int, int);
 void __cdecl he_PostEntityMessage(int, int, char *, int, int, char *);
 HE_ACTION_RECORD*__cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl cm_RequestLinkEvidence(int, int);
-void __cdecl cm_RequestKillSpieler(int, int);
 void __cdecl he_FreeAction(void *);
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl sb_PrepareVoice(int, char *);

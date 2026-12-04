@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char k);

@@ -1,12 +1,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl d2_RunStammtischDialog(void);
 extern char str_empty[];

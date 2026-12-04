@@ -8,6 +8,9 @@
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct {
     char p0[4];
     int f4;
@@ -24,10 +27,7 @@ extern KABINETT_ENTITY_SLOT gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern float g_6628ac;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 
 int __cdecl gm_CalcPersonWealth(unsigned short);
 char *__cdecl d2_OpenTargetPicker(int *, int, int, int);
@@ -49,11 +49,9 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl ai_FindEntityInFavorRange(KABINETT_ENTITY_SLOT *p, int kind, F8 f, int c, float r, int *out);
 int __cdecl cm_SendCopyEntityData(char *);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(void *, int);
 int __cdecl d3snd_PlaySoundEffect(int, int, char *, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLDDE)
 #define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x145a330

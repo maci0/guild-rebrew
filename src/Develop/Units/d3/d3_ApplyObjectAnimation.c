@@ -1,12 +1,9 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl StripPathAndExt(char* path);
-char* __cdecl d3_FindAnimByName(const char* name);
-char* __cdecl d3_LoadAnimStream(char* path, char* name, char loop);
-char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options);
-char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

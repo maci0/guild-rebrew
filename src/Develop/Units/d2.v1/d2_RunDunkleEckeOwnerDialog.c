@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_EntitySlotTable[];
-extern char str_dollar_C[];
 
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
@@ -36,18 +36,14 @@ typedef struct Rec {
 } Rec;
 /* SIZE 0xf8 */
 
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 extern char gm_EntityIdField[];
 
 int __cdecl d2_LoadForm(int a, int b, char* name);

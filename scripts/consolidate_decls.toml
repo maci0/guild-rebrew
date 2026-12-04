@@ -1,0 +1,123 @@
+[defaults]
+conflicts_file = ".scratch/fleet/202/conflicts.tsv"
+decisions_files = [
+    ".scratch/fleet/202/decisions.tsv",
+    ".scratch/fleet/203/decisions.tsv",
+]
+records_file = "scripts/records.toml"
+preserve_order_files = [
+    # MSVC6 -O2 declaration-order / register-allocation sensitive TUs verified across all 5 targets
+    "src/Develop/DieGildeAddOn/command/command.c",
+    "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c",
+    "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",
+    "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
+    "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c",
+    "src/Develop/DieGildeAddOn/game/spiel.c",
+    "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+    "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+    "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsAltTrialDialog.c",
+    "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
+    "src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c",
+    "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c",
+    "src/Develop/Units/d2.v1/d2_ShowProductionDialog.c",
+    "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c",
+    "src/Develop/Units/d3/d3_CreateObjectAnimation.c",
+]
+skip_header_symbols = [
+    # Symbols whose promotion to a module header shifts MSVC6 -O2 output in existing unedited includers
+    "ahm_AllocAhmInfo",
+    "io_AppendText",
+    "m_init",
+    "m_is_tracked",
+    "str_fmt_s",
+]
+
+[module_headers]
+"Develop/DieGildeAddOn/auxillary" = "Develop/DieGildeAddOn/auxillary/plant.h"
+"Develop/DieGildeAddOn/command" = "Develop/DieGildeAddOn/command/command.h"
+"Develop/DieGildeAddOn/game" = "Develop/DieGildeAddOn/game/game_data.h"
+"Develop/DieGildeAddOn/loadsave" = "Develop/DieGildeAddOn/loadsave/loadsave.h"
+"Develop/DieGildeAddOnServer" = "Develop/DieGildeAddOnServer/server_internal.h"
+"Develop/Unassigned" = "Develop/Unassigned/unassigned.h"
+"Develop/Units/Error" = "Develop/Units/Error/error.h"
+"Develop/Units/Msx" = "Develop/Units/Msx/msx.h"
+"Develop/Units/d2.v1" = "Develop/Units/d2.v1/d2_gui.h"
+"Develop/Units/d3" = "Develop/Units/d3/d3_object.h"
+"Develop/Units/d8_vesa" = "Develop/Units/d8_vesa/d3d_device_view.h"
+"Develop/Units/dd_vesa" = "Develop/Units/dd_vesa/dd_vesa.h"
+"Develop/Units/m_alloc" = "Develop/Units/m_alloc/m_alloc.h"
+"Develop/Units/net" = "Develop/Units/net/net.h"
+"Develop/Units/sound" = "Develop/Units/sound/sound.h"
+"Develop/Units/vfs" = "Develop/Units/vfs/vfs.h"
+
+[prefix_modules]
+cm_ = "Develop/DieGildeAddOn/command"
+lb_ = "Develop/DieGildeAddOn/command"
+ls_ = "Develop/DieGildeAddOn/loadsave"
+gm_ = "Develop/DieGildeAddOn/game"
+he_ = "Develop/DieGildeAddOn/game"
+ai_ = "Develop/DieGildeAddOn/game"
+hst_ = "Develop/DieGildeAddOn/game"
+ahm_ = "Develop/DieGildeAddOn/game"
+amt_ = "Develop/DieGildeAddOn/game"
+ch_ = "Develop/DieGildeAddOn/game"
+cut_ = "Develop/DieGildeAddOn/game"
+gv_ = "Develop/DieGildeAddOn/game"
+gs_ = "Develop/DieGildeAddOn/game"
+lc_ = "Develop/DieGildeAddOn/game"
+rd_ = "Develop/DieGildeAddOn/game"
+main_ = "Develop/DieGildeAddOn/game"
+init_ = "Develop/DieGildeAddOn/game"
+io_ = "Develop/DieGildeAddOn/game"
+sv_ = "Develop/DieGildeAddOn/game"
+am_ = "Develop/DieGildeAddOn/game"
+ob_ = "Develop/DieGildeAddOn/game"
+evt_ = "Develop/DieGildeAddOn/game"
+ecmd_ = "Develop/DieGildeAddOn/game"
+plt_ = "Develop/DieGildeAddOn/auxillary"
+msx_ = "Develop/Units/Msx"
+sb_ = "Develop/Units/Msx"
+sbs_ = "Develop/Units/Msx"
+nt_ = "Develop/Units/net"
+vfs_ = "Develop/Units/vfs"
+txt_ = "Develop/Units/vfs"
+dd_ = "Develop/Units/dd_vesa"
+d2_ = "Develop/Units/d2.v1"
+gfx_ = "Develop/Units/d2.v1"
+shp_ = "Develop/Units/d2.v1"
+d3_ = "Develop/Units/d3"
+d3snd_ = "Develop/Units/d3"
+d3sm_ = "Develop/Units/d3"
+d3e_ = "Develop/Units/d3"
+d3d_ = "Develop/Units/d3"
+m_ = "Develop/Units/m_alloc"
+hp_ = "Develop/Units/m_alloc"
+snd_ = "Develop/Units/sound"
+
+[c89]
+keywords = [
+    "void",
+    "char",
+    "short",
+    "int",
+    "long",
+    "float",
+    "double",
+    "signed",
+    "unsigned",
+    "__int8",
+    "__int16",
+    "__int32",
+    "__int64",
+    "const",
+    "volatile",
+    "struct",
+    "union",
+    "enum",
+    "__cdecl",
+    "__stdcall",
+    "__fastcall",
+    "__thiscall",
+    "extern",
+]
+standard_defines = ["WIN32", "_WIN32", "_M_IX86"]

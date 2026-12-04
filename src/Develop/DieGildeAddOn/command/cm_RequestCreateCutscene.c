@@ -1,4 +1,4 @@
-int __cdecl cm_StageRawPacketPayload(unsigned short n, void* src);
+#include "Develop/DieGildeAddOn/command/command.h"
 int __cdecl cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004c59b0 */

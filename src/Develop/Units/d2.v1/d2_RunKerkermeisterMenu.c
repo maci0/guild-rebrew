@@ -1,9 +1,8 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_14ab9e0[];
 extern char sv_ClickedObjekt[];
-extern void __cdecl d2_ClearStatusTextSlots(void);
 extern int __cdecl RegisterStatusText(char* name, int a, int b);
 extern int __cdecl main_RunFrameLoop(int fn, int delay);
-extern void __cdecl d2_RunKerkermeisterBribeDialog(char* obj);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #define SOUND_FLAG (*(unsigned char*) (gm_EntitySlotTable + 0x1b1 + gm_LocalPlayerSlot * 0x21c))

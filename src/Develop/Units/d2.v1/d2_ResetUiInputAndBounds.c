@@ -1,13 +1,11 @@
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_1040494;
-extern int d2_ScreenHeight;
 
 
 void __cdecl d2_SetOverlayAnimation(int, int);
 
-void __cdecl io_ClearInputState(void);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl d2_SetMouseTooltip(char*);
 

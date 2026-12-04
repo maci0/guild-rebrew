@@ -1,10 +1,7 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #pragma pack(push, 2)
-
-
-
-
-
 
 
 typedef struct Msg5a2db0 {
@@ -33,18 +30,12 @@ extern char* g_14ab54c;
 extern char* g_14ab5cc;
 extern char* sv_ClickedObjekt;
 extern int g_774808;
-extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntityIdField[];
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl RegisterStatusText(char* name, char* path, int arg);
-void __cdecl d2_OpenContactEinkaufPanel(char* e);
 void __cdecl d2_ShowWirtshausDialog(char* e);
-void __cdecl d2_OpenStammtischDialog(char* a, char* b);
-void __cdecl d2_OpenDunkleEcke(char* a, char* b);
 void __cdecl cm_SendCopyEntityData(Msg5a2db0* m);
 
 #pragma optimize("y", off)

@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct S00469900 {
 	char pad0[0x30];
 	int f30;
@@ -14,7 +12,6 @@ typedef struct S00469900 {
 } S00469900;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x0045d220 */

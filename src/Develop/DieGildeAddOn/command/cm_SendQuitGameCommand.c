@@ -1,6 +1,5 @@
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-
 
 
 int __cdecl cm_RequestSysMessage(int, void*);

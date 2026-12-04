@@ -5,31 +5,16 @@
 #include "../../Units/m_alloc/m_alloc.h"
 #include "alchemistry_logic.h"
 #include "entity.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int __cdecl gm_RandomMod(int range);
 void __cdecl gm_AddObjekt(int p1, int p2, int p3);
-void __cdecl gm_ObjectsAvailble(int season);
 int __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_KillSpieler(unsigned int index, int param);
 void* __cdecl gm_NextEntityQueryMatch(void);
-extern float g_color_scale;
-extern int gm_NextObjectId;
-extern unsigned char g_current_season;
-extern const float g_const_0_0;
 
-extern double g_const_2; /* 0x10025688 */
-
-extern double g_const_0_001; /* 0x100256d0 */
-
-
-extern double g_const_0_2; /* 0x10025810 */
-
-extern float g_const_0_6; /* 0x10025f88 */
-
-extern double g_const_8; /* 0x10025f90 */
-
-extern double g_const_900; /* 0x10025f98 */
 
 /* 32 records at a 244-byte stride.  ahm_InitRandomEntity addresses them by raw
  * address (0x1002a1d0, 0x1002a200 and the in-use byte at 0x1002a2c2, each
@@ -51,7 +36,6 @@ extern unsigned char g_alchemy_random_table[];
 #else
 #define AVATAR_BASE 4
 #endif
-extern unsigned char g_alchemy_entity_table[928];
 
 int* __cdecl ahm_LookupEntityInTable(int);
 
@@ -76,8 +60,6 @@ typedef struct {
 } TGT;
 
 unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
-
-extern unsigned char g_connections[0x264264];
 
 
 /* Clamps a floating-point alchemy value to valid bounds.
@@ -106,7 +88,6 @@ extern unsigned char g_connections[0x264264];
  * /G3../G6 /Ox /Gy /Gf /Op /Za flag sweep. None beat 64/83. */
 
 
-
 /* Resets an alchemy entity to its initial state by zeroing
  * out its operational fields via memset. */
 
@@ -128,7 +109,6 @@ void __cdecl ahm_ResetEntityState(void* a)
 /* Checks the flag state of an alchemy entity's linked record.  Returns
  * non-zero when the entity type table marks it as an alchemy building
  * (0x1e) and the record carries an allocated data pointer. */
-
 
 
 /* ADDRESS: GOLDDE 0x004d8ca0 */
@@ -299,17 +279,10 @@ float __cdecl ahm_GetRecipeBonus(char* entity, int key)
 
 int __cdecl gm_ResolveEntityById(void** dynamic, int zero1, int zero2, int id);
 int __cdecl gm_RandomMod(int range);
-float __cdecl gm_RandomQuadratic(void);
 void __cdecl gm_AddObjekt(int p1, int p2, int p3);
-void __cdecl gm_ObjectsAvailble(int season);
-extern int gm_NextObjectId;
-extern unsigned char g_current_season;
 
-extern int g_citizen_count;
-extern unsigned char g_slot_table[2];
 extern unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
 extern void __cdecl gm_RemoveObjectByType(int*, int);
-void* __cdecl m_alloc(unsigned int size, const char* source);
 void __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
 void __cdecl ch_AssignHeadIcon(unsigned short*);
 /* Defined in alchemistry_logic2.c; same literal, same VA. */
@@ -818,7 +791,6 @@ int __cdecl ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_rec
 }
 
 #include "../loadsave/loadsave.h"
-void* __cdecl m_alloc(unsigned int allocSize, const char* groupTag);
 
 /* Allocates and initializes the alchemy info structure for
  * a building. Sets up recipe slots and ingredient storage. */

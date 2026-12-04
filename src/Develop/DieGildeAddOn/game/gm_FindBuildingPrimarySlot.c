@@ -1,5 +1,4 @@
-extern unsigned char* lpGebaeudePROT;
-extern char* lpObjektePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl gm_CheckEntityType(unsigned char*);

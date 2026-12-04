@@ -3,10 +3,7 @@
 extern unsigned short* cut_CombatDefenderEntity;
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-float __cdecl cut_ScoreCombatUnitMode(void*, unsigned int);
-float __cdecl cut_RandFloat(void);
 double __cdecl gm_RandomFloat01(void);
-void __cdecl cut_AssignCombatUnitOrder(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004d3fe0 */
 /* ADDRESS: GOLDDE 0x004c12d0 */

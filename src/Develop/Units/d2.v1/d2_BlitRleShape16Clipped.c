@@ -1,5 +1,4 @@
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_67d96c;
 void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {

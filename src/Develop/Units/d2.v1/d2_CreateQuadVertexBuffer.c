@@ -1,5 +1,5 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern int tp_d2_QuadVertexBuffer;
-extern void * d3_Direct3DDevice8;
 
 typedef int (__stdcall* fcn_0047c450_f)(void*, int, int, int, int, int);
 

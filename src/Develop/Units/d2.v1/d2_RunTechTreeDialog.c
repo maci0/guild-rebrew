@@ -5,6 +5,7 @@
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	unsigned short f0;
 	int f2;
@@ -20,12 +21,9 @@ extern int g_7746f8;
 extern int gm_DifficultyLevel;
 extern int g_85ab60;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 extern char g_7f3f24[];
 extern char* g_14a5398;
 extern char s_6aa330[];
@@ -33,7 +31,6 @@ extern char s_6aa328[];
 extern char s_68b7ac[];
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_OpenDependencyDiagram(char*, char*, void*);
@@ -45,8 +42,6 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl gm_CollectGebaeudeUpgrades(char*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ShowTechTreeEffects(char*);
-int __cdecl d2_DispatchTutorialEvent(int, int, int, int);
-void __cdecl d2_CloseDependencyDiagram(void);
 void __cdecl d2_UpdateDependencyDiagram(char*, char*);
 float __cdecl eval_ObjektPreis2Credits(int, int);
 int __cdecl gm_CheckEntityStock(char*, int, char);

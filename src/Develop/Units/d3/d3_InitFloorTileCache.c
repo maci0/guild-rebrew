@@ -1,7 +1,6 @@
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_BuildFloorBlendWeights(unsigned char*, unsigned int);
-void __cdecl d3_BlitWeightedFloorRows16(char*, unsigned char*, unsigned char**, unsigned int);
+#include "Develop/Units/d3/d3_object.h"
 
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */

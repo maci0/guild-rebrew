@@ -1,24 +1,13 @@
-extern int g_14ce8d4;
-extern int d3_SelectionBoxActive;
-extern int g_14ce8e4;
-extern int g_6772c4;
-extern int d2_CurrentElementId;
-extern int g_14ce8cc;
-extern int io_RightButtonReleased;
-extern char* ch_ContextCharacters[32];
-extern unsigned short* cut_ActivePlayerEntity;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned short* cut_CombatDefenderEntity;
 extern int g_772ee4;
 extern int g_772ee8;
 extern char g_68b844[];
 
-void __cdecl d3_ClearSelectionBox(void);
-void __cdecl d3_BeginSelectionBox(void);
 int __cdecl gm_GetEntityControlMask(int, char*);
 char __cdecl cut_DispatchTacticalOrder(int, char*);
 int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
-void __cdecl d3_SetObjectGreyTint(int, int);
-void __cdecl cut_ClearStatusOverlaySlots(void);
 
 #if defined(REBREW_GOLD)
 #define SELBOX_TINT_OFF 0x212

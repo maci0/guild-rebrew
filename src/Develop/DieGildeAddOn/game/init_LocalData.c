@@ -1,14 +1,7 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x2f4
@@ -17,17 +10,12 @@ typedef struct {
 } Variant;
 
 
-extern char gm_TownTable[];
-extern unsigned char gm_ClientModeFlags;
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 extern char* g_773db4[];
 
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl gm_InitTownGoodsTable(int);
 #include "Develop/Units/Error/error_message.h"
-void __cdecl init_AssignBuildingNames(void);
-void __cdecl gm_ResetWarehouseStock(void);
 
 /* ADDRESS: GOLDDE 0x004ffcc0 */
 void __cdecl init_LocalData(void)

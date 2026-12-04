@@ -1,9 +1,6 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int* d2_TutorialState;
-extern volatile int tb_TimerPaused;
 
 /* ADDRESS: GOLDDE 0x00564a40 */
 int __cdecl d2_IsTutorialActionAllowed(int mask)

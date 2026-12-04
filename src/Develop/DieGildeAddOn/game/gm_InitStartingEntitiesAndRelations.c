@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #pragma pack(push, 1)
 
 /* SIZE 0x29 */
@@ -58,7 +59,6 @@ typedef struct {
 extern unsigned char *lpGebaeudePROT;
 extern unsigned char *lpGebaeudeINST;
 extern unsigned char *gm_CityEntity;
-extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern int g_6a3424;
@@ -66,11 +66,7 @@ extern unsigned char gm_SelectedMissionIndex;
 
 int __cdecl gm_RandomMod(int);
 void __cdecl d3_TransformPoint(char *, char *, char *);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_BeginPacketFieldDelta(char *, int);
 int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char *);
 void __cdecl cm_PollCommandQueue(void);
@@ -81,7 +77,6 @@ void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_SendCopyEntityData(Msg *);
 int __cdecl cm_SendSetGebBesitzer(int, int, int);
-void __cdecl cm_RequestSetWohnsitz(int, int);
 int __cdecl cm_RequestAssignWorker(unsigned char *, int, int, int);
 int __cdecl cm_RequestCreateGeb(int, int, char *, float *);
 void __cdecl gm_UpdateEconomyStats(void);
@@ -97,7 +92,6 @@ void __cdecl amt_InitOfficeHolders(int);
 void __cdecl init_Betrieb(unsigned char *);
 void __cdecl init_SetupBetriebWorkers(unsigned char *);
 void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_SetProgressPercent(int, int);
 void __cdecl he_EnsureAction0x6d(void);
 void __cdecl he_EnsureAction0x6b(void);
 void __cdecl he_EnsureAction0x7a(void);

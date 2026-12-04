@@ -1,7 +1,5 @@
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-extern char gm_EntitySlotTable[];
 extern int g_7746d4;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"

@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x3
@@ -8,7 +9,6 @@ typedef struct {
 	unsigned char b;
 } RGB_COLOR;
 
-extern int d3_ActiveScene;
 void __cdecl d3_VisitSceneObjects(int a, char* e, int mask, void (__cdecl* cb)(void), RGB_COLOR* c);
 
 #if defined(REBREW_GOLD)

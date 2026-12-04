@@ -1,11 +1,10 @@
-extern double g_662908;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl gm_GetKindRecord(int, int*);
 void __cdecl cm_BeginPacketFieldDelta(unsigned short*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 int __cdecl _ftol(void);
 
 typedef struct {

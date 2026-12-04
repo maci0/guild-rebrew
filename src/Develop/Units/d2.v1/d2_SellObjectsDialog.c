@@ -1,24 +1,13 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 
 float __cdecl eval_ObjektPreis2Credits(int, char);
-int __cdecl main_GetLanguage(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl gm_RemoveClientEntityLink(char*);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x0059c4b0 */

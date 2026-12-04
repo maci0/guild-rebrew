@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Cmd {
 	char kind;
 	int f1;
@@ -8,12 +9,8 @@ typedef struct Cmd {
 } Cmd;
 
 extern unsigned char* g_entity_ptr;
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 extern int g_666028;
 extern int g_66602c;
-
-extern float g_6628bc;
 
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT (0x868050) */
@@ -25,7 +22,6 @@ typedef struct {
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl gm_GetSeasonTreasury(short*, unsigned char);
 int __cdecl gm_CalcBuildingCost(short*, int);
-int __cdecl gm_GetTypeProductValue(int);
 int __cdecl ai_PrepareBuildSite(int, short*, int, Cmd*, Cmd*, int);
 int __cdecl ai_StartKreditNehmen(int, short*, int, Cmd*, Cmd*);
 

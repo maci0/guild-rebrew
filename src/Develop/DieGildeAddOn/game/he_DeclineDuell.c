@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int v[6];
 } Row_54f4a0;
@@ -12,7 +13,6 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
-float __cdecl gm_GetEntitySkill(char*, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 void __cdecl amt_AdjustOfficeHoldersFavor(unsigned char*, int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);

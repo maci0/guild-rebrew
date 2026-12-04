@@ -1,13 +1,12 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern int __cdecl sprintf(char* buf, const char* fmt, ...);
 
-extern int ch_UpdateTime;
-extern unsigned int ch_LastUpdateTime;
 
-float __cdecl d3_ComputeYawToTarget(char* obj, float* pos);
 void __cdecl d3_SetObjectEulerRotation(int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x0040a200 */

@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_6f2688;
 extern char** g_6f5308;
 extern int g_774a40;
@@ -9,12 +10,10 @@ extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, void*, int);
-char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
-char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 char* __cdecl gm_AddObjekt(void);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);

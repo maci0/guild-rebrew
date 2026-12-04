@@ -2,6 +2,7 @@
 
 /* SIZE 0x2c */
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int f0;
 	int f4;
@@ -14,7 +15,6 @@ typedef struct {
 	char pad[0xf];
 } Msg2c;
 
-extern int d3_ActiveScene;
 extern int g_14a9a04;
 extern int g_14a9a08;
 extern int g_14a9a0c;

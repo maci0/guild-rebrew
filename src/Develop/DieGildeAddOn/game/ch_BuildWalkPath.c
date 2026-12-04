@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char g_14cfc20[];
 extern char g_675ad8[];
 #include <string.h>
@@ -20,8 +21,6 @@ extern int __cdecl d3_GetContextIndex();
 
 extern int __cdecl ch_FindCharacterByName();
 extern char __cdecl d3sm_3D2SuperMap();
-extern void __cdecl m_FreeTracked(void* ptr);
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
 extern short __cdecl FindPath();
 extern int __cdecl ch_DownsamplePath();
 extern int __cdecl d3_GridPointToWorld();

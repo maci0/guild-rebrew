@@ -1,7 +1,4 @@
-
-
-
-int __cdecl d3_ApplyLobbySceneUpdate(char* rec, char* out);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x004bb160 */
 int __cdecl lb_DispatchLobbyCommand(char* rec, char* out)

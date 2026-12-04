@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 extern int g_775348;
@@ -21,7 +22,6 @@ typedef struct Ce800Config {
 
 int* __cdecl hp_FindProdSetting(int a);
 int* __cdecl hp_AddProdSetting(int a);
-void __cdecl hp_SyncProdSetting(char* p);
 void __cdecl gm_AdjustProductionShare(int a, unsigned int b, unsigned int c);
 void __cdecl hp_SetProdSettingScale(int a, float v);
 int __cdecl d2_LoadForm(int a, int b, char* name);
@@ -31,7 +31,6 @@ void __cdecl d2_CenterDialogWindows(int a);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl gm_AmountToUnits(int a, unsigned char k);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
-void __cdecl d2_PopulateProdSettingBars(int dlg, int* list, int* bars, int* icons);
 void __cdecl d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
 	unsigned char* type, int text, Ce800Config cfg, int* handle, int source);
 void __cdecl d2_CreateButtonRow(int a, int b, int* c, int d, int e, int f);

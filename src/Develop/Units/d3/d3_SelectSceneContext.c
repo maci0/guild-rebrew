@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_Universes[];
-void __cdecl m_FreeTracked(void*);
 void __cdecl d3_InitSceneContext(char*);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);

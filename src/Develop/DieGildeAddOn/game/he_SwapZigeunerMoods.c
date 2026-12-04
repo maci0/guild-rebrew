@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 
 // SIZE 0x21c
@@ -14,7 +12,6 @@ struct house {
 	char pad85[0x197];
 };
 
-void __cdecl cm_RequestModifyEntityLevel(int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 

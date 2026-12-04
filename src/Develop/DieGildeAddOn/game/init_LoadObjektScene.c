@@ -3,18 +3,18 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern int d3_CurrentContextIndex;
 extern char* lpObjektePROT;
 extern char gm_InWorldHud;
 extern int g_774670;
-extern int d2_ScreenHeight;
-extern int g_1040494;
 extern int main_LoopFlags;
 extern char gm_ClientModeFlags;
 extern char init_SceneContextIndices[];
 extern char d3_Universes[];
-extern void* ch_CharacterSlots[];
 extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 extern float d3_ZeroVec4[];
@@ -26,9 +26,7 @@ extern char s_675908[];
 extern char s_68b1e0[];
 
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ReleaseOverlaySprite(char*);
 void __cdecl d3_SelectSceneContext(int, int);
-char __cdecl d3_LoadScene(const char*, void*, SCENE_PROGRESS);
 void __cdecl gv_Free3Fields(int*);
 int __cdecl d3sm_GetSceneSuperMap(char*);
 void __cdecl d3sm_Rebuild(char*, int);
@@ -40,9 +38,7 @@ void __cdecl d3_TransformPoint(char*, float*, float*);
 void __cdecl ch_SetPosition(char*, float*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #include "Develop/Units/d3/d3_object.h"
-int __cdecl d3_FindFreeSceneContext(void);
 void __cdecl ReportClientMessage(const char*);
-void __cdecl d2_UpdateProgressOverlay(int, int, int);
 void __cdecl gm_AdvanceGameClock(void);
 char* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 

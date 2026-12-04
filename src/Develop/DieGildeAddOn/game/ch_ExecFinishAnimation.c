@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ch_FinishAnimation(char* task);
 
 /* ADDRESS: GOLDTL 0x004079d0 */
 /* ADDRESS: GOLDDE 0x00406b70 */

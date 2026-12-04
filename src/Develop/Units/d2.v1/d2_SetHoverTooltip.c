@@ -1,4 +1,4 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
 
 // SIZE 0x10c
@@ -10,8 +10,6 @@ struct s_7e6060 {
 };
 
 extern struct s_7e6060 g_7e6060[64];
-
-
 
 
 #include <string.h>

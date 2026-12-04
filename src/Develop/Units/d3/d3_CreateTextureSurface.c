@@ -1,6 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int g_67bd2c;
 
-int __cdecl d3_CreateDeviceTexture(int size, int a2, int a3, void** out, unsigned char levels);
 
 /* ADDRESS: GOLDTL 0x0045bda0 */
 /* ADDRESS: GOLDDE 0x00450e60 */

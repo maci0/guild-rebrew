@@ -1,11 +1,8 @@
+#include "Develop/Units/d3/d3_object.h"
 void* __cdecl m_alloc(int, int);
 void __cdecl m_FreeTracked(void*);
 int __cdecl d3d_LogResultError(char*, int, char*);
-void __cdecl d3d_CreateSquareTexture(unsigned int, unsigned int*, void**, void**, unsigned int, unsigned char*, unsigned int);
-void __cdecl d3d_SetTexturePaletteAndColorKey(unsigned int*, void*, unsigned int, unsigned char*);
 
-extern int d3d_LastResult;
-extern int dd_ComResult;
 /* ADDRESS: GOLD 0x0045f600 */
 void __cdecl d3_InitSurfaceCache(unsigned int capacity)
 {

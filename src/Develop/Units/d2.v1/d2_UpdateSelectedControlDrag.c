@@ -1,5 +1,3 @@
-
-
 typedef struct Spin {
 	char pad0[0x18];
 	int max;
@@ -18,8 +16,6 @@ extern int g_14ce8dc;
 extern int g_7725e8;
 extern int g_100f1e0;
 extern int g_100f1d8;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern int g_7725b8;
 extern int g_7725dc;
 extern int g_7725e0;

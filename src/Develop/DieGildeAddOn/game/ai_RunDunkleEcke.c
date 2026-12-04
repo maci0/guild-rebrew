@@ -1,5 +1,4 @@
-int __cdecl ai_DispatchDunkleEcke(char* e, char* a, char* b);
-int __cdecl ai_RequestBuyGood(char* e, char* a, char* b);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl cm_RequestChangeBits(int id, int a2, int a3, int a4, int a5);
 
 #ifdef REBREW_GOLD

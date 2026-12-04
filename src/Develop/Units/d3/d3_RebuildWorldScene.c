@@ -1,6 +1,5 @@
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 char* __cdecl gm_StartFilteredEntitySearch(int, int);
@@ -8,9 +7,6 @@ char* __cdecl gm_AddObjekt(void);
 char* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl gm_UpdateBuildingSmokeEffect(char*);
 void __cdecl d3_VisitSceneObjects(char*, int, int, void*, void*);
-char __cdecl d3_ClassifyBuildingSceneObject(char*);
-void __cdecl d3_RebuildSceneQuadtreeAndLighting(void);
-void __cdecl d3_ReleaseUnusedSceneObjects(void);
 void __cdecl d3sm_Rebuild(int, int);
 
 #if defined(REBREW_GOLD)

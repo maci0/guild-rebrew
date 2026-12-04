@@ -1,7 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
 extern char* gm_MarketEntity;   /* 0x773d78 */
-extern int d2_CurrentWindowId; extern int d2_CurrentElementId;     /* 0x67d370 */
-extern int d2_DialogButtonAction;    /* 0x100f1dc */
 extern int g_14abc14;    /* 0x14abc14 */
 
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
@@ -13,7 +12,6 @@ char* __cdecl gm_EntityAccumulate(int entity);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl d2_EnterBuildingObjekt(char* text, int a2, int a3);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_WorkerOverlayCartCount;
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];

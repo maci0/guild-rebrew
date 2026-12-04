@@ -18,7 +18,6 @@ extern unsigned char gm_ActiveTownIndex;
 extern int g_100e724;
 extern int g_100e764;
 extern char* lpObjektePROT;
-extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x00489010 */
 /* ADDRESS: GOLDDE 0x00477ee0 */
 void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)

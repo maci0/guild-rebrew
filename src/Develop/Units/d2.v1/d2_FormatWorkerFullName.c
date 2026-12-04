@@ -1,8 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6a22d8[];
-extern char g_68b3f8[];
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x00571680 */

@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/Units/Msx/client_sound.h"
 extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -9,7 +6,6 @@ extern char g_68bd78[];
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 char* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_WaitAndCancelScript(int);
 
 /* ADDRESS: GOLDDE 0x004c0200 */
 void __cdecl cut_RunCombatFlightOutro(void)

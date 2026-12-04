@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl ecmd_Dummy();
 int __cdecl evt_PrintStub();
@@ -14,7 +15,6 @@ int __cdecl StopScript();
 int __cdecl ecmd_Sleep();
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl KillLocalScripts();
-int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 
 
 /* Registers the core script commands. */

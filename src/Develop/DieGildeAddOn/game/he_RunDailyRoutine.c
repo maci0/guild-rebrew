@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -27,9 +28,6 @@ BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl ch_CountCharacters(int, int);
-void __cdecl cm_RequestCancelEntityEvent(int);
-void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char*);
-void __cdecl cm_RequestChrWalkToDummy(int, int, int, char*);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl gm_RandomMod(int);

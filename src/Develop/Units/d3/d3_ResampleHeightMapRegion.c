@@ -10,9 +10,9 @@
  *       columns between two samples are blended
  */
 
-extern float flt_1_0; /* 1.0f */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
-float __cdecl d3_EvalHermiteSpline(float a, float b, float c, float d, float t);
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

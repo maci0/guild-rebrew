@@ -15,7 +15,6 @@ int __cdecl gm_GetLawEntry(int, void*);
 unsigned short __cdecl gm_RandomMod(int);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl ai_SelectRankedCandidates(char*, int, int*, int, float, unsigned short*);
-float __cdecl gm_CalcSkillDuelScore(char*, char*, int);
 int __cdecl he_HasNoActiveEvent04b(char*, char*);
 int __cdecl he_HasNoActiveAction0x2e(char*, char*);
 

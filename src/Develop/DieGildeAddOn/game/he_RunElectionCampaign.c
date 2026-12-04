@@ -4,9 +4,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
 #pragma pack(pop)
 
 
@@ -14,7 +11,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char gm_EntitySlotTable[];
 extern int gm_CityEntity;
 extern char g_6a5998[];
 
@@ -77,7 +73,6 @@ void __cdecl he_RunElectionCampaign(char* action)
                 *(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 
 
-
                 gm_AddTime((pos14_7f4c00*) (o + 0x52), 1, 0, 0);
                 *(pos14_7f4c00*) (o + 0xb0) = gm_GameTime;
                 gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0x18, 0, 0);
@@ -85,7 +80,6 @@ void __cdecl he_RunElectionCampaign(char* action)
                 *(short*) (o + 0xb4) = gm_RandomMod(4) + 0x13;
                 cm_SendSetHE(0, o);
                 return;
-
 
 
             }
@@ -99,7 +93,6 @@ void __cdecl he_RunElectionCampaign(char* action)
                 *(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 
 
-
                 gm_AddTime((pos14_7f4c00*) (o + 0x52), 1, 0, 0);
                 *(pos14_7f4c00*) (o + 0xb0) = gm_GameTime;
                 gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0x18, 0, 0);
@@ -107,7 +100,6 @@ void __cdecl he_RunElectionCampaign(char* action)
                 *(short*) (o + 0xb4) = gm_RandomMod(4) + 0x13;
                 cm_SendSetHE(0, o);
                 return;
-
 
 
             }
@@ -125,10 +117,8 @@ void __cdecl he_RunElectionCampaign(char* action)
     *(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 
 
-
     gm_AddTime((pos14_7f4c00*) (o + 0x52), 1, 0, 0);
     *(pos14_7f4c00*) (o + 0xb0) = gm_GameTime;
-
 
 
     gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0x18, 0, 0);

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern double dbl_inv_90;
 extern char str_Kraeuter[8];
 
@@ -22,7 +23,6 @@ void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl d3_TransformPoint(int, int, float*);
 void* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 int __cdecl gm_IsEntityAtBuilding(int, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);

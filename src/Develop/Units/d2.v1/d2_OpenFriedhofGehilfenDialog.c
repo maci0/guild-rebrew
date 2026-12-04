@@ -1,11 +1,9 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14b57e4;
 
 int __cdecl d2_CheckOwnerBlocked(char*);
 void __cdecl d2_RunGraveyardPickerDialog(int, char*, int, int, void*);
 int __cdecl d2_ShowFriedhofGehilfenDialog();
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x00575860 */
 void __cdecl d2_OpenFriedhofGehilfenDialog(char* e)

@@ -1,13 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDE)
 #define WEALTH_VA(tl, de) (de)
 #else
 #define WEALTH_VA(tl, de) (tl)
 #endif
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
 int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_AccumulateTyped2(int);
 int __cdecl d2_LoadForm(int, int, int);
@@ -19,7 +16,6 @@ int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CloseWindow(int);
 int __cdecl d2_DestroyElement(int);
-void __cdecl d2_ClearPaintbox(void);
 int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_PopulateOwnerBuildingList(int, int, int);
 int __cdecl d2_PopulateKreditCards(int, int, int, int, int);

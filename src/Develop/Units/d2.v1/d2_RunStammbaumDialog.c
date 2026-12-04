@@ -29,7 +29,6 @@ extern int d2_DialogCloseRequested;			/* 0x00774654 */
 extern int d2_CurrentElementId;			/* 0x0067d370 */
 extern char gm_EntitySlotTable[];			/* 0x007f4ca0 */
 
-int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl gm_LookupEntityRecordById(unsigned int);
 void* __cdecl d2_LoadForm(short, short, char*);
@@ -37,7 +36,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ClearPaintbox(void);
 int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
@@ -46,7 +44,6 @@ void __cdecl d2_ShowCenteredText(char*, int, int, int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_ShowSpielerInfoDialog(void*, int);
 
 typedef struct TreeRec {
 	short id;			/* +0 */

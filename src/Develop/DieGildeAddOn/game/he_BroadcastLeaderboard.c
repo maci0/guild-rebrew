@@ -5,10 +5,9 @@
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/Units/net/net.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char gm_ActiveTownIndex;
 extern char gm_CityDisplayNames[];
-extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 
 void __cdecl gm_AddTime(char*, int, int, int);

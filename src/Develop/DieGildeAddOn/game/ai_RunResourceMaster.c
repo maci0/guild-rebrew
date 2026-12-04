@@ -9,26 +9,8 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(push, 1)
 #include "production_goods.h"
+#include "Develop/DieGildeAddOn/auxillary/plant.h"
 extern char str_PFLANZBAR[10];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* g_7f4ca0: 0x21c-byte map records. */
@@ -97,7 +79,6 @@ extern int g_100dc34;
 char* __cdecl gm_QueryEntities(int, int, int, ...);
 char* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl plt_FindPlantInfo(int);
 void* __cdecl gm_FindCityItemHolder(int);
 void __cdecl ai_CollectBuildingGoodsPlan(char*, char*, char*);
 int __cdecl ai_CanProduceGood(char*, int*, int);

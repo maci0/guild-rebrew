@@ -1,18 +1,15 @@
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 #pragma optimize("y", off)
 #include <stdlib.h>
 #include <string.h>
-extern unsigned int d3_DisplayAdapterCount;
-extern unsigned char d3_WindowedModeFlag;
-extern char d3d_PresentParams[]; extern void * d3_Direct3DDevice8;
 typedef int (__cdecl *INDEXFN)(int count, int ptr);
 typedef int (__stdcall *VTBLFN)(void *self, int a, int b, int c, int d,
 	void *rec, int *out);
 
-extern char __cdecl d3_LoadSavedDisplayConfig(unsigned int *adapter, int *mode);
 extern char __cdecl d3_ShowDisplaySetupDialog(int a, int b);
-extern int __cdecl d3_RestoreDeviceResources(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4186b0: addresses read from its body (D18) */
 #define ADDR_6B5DDC 0x65f0fc

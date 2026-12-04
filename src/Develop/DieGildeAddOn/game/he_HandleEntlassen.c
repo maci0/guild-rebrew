@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char gm_EntityIdField[];
 extern char g_6a68b0[];
 extern int cm_PacketDeltaBase;
@@ -6,11 +7,8 @@ extern int cm_PacketDeltaBase;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a0);
 void __cdecl cm_BeginPacketFieldDelta(char* a0, int a1);
 void __cdecl cm_AppendCommandSyncField(int a0, int a1, int a2, int* a3);
-void __cdecl cm_SendSetAttribute(void);
 int __cdecl gm_GetEntityRelation(int a0, int a1);
 void __cdecl cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
-void __cdecl cm_RequestChangePlayerHe(int a0, int a1, int a2);
-void __cdecl cm_RequestCancelEntityEvent(int a0);
 int __cdecl gm_FindFallbackPublicBuilding(char* a0, int* a1, int* a2);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl he_FreeAction(int a0);

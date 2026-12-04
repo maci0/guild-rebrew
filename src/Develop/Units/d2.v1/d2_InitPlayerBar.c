@@ -1,14 +1,6 @@
-
-
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_win.h"
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x2f4
@@ -45,16 +37,13 @@ typedef struct {
 } Obj;
 
 extern int g_6a25b4;
-extern int g_6a25b8;
 extern char g_774724;
 extern unsigned char g_77534c;
 extern int g_1040494;
 extern char g_6a2e94[];
 extern char g_6a2ea8[];
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char* d2_Controls;
 extern Row g_7e30c0[32];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

@@ -1,10 +1,10 @@
-extern char str_dollar_C[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_14aac34[];
 extern char g_14aac38[];
 extern char g_14aac3c[];
 extern char g_67d370[];
 extern int g_14aad38;
-extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[414720];
 #if defined(REBREW_GOLD)
@@ -20,12 +20,9 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl gm_CheckZunftPreismanipulation(char*);
-unsigned int __cdecl gm_ExecZunftPreismanipulation(char*, int*);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(void*, int);
 int __cdecl d2_ShowModalMessageBox(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl main_RunFrameLoop(void*, int);

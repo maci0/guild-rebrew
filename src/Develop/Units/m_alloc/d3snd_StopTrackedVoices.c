@@ -1,3 +1,6 @@
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct TRACKED_VOICE_NODE TRACKED_VOICE_NODE;
 struct TRACKED_VOICE_NODE {
 	int* f0;
@@ -9,10 +12,6 @@ struct TRACKED_VOICE_NODE {
 
 extern int g_772d2c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
-void __cdecl d3snd_SetVoiceFlag0x10(int*, int);
-void __cdecl m_FreeTracked(void*);
 
 
 /* ADDRESS: GOLDTL 0x004c09b0 */

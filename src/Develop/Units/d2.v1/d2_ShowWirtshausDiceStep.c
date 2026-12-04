@@ -1,10 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetForm(int, int);
-void __cdecl d2_RenderDialogIconsAndText(int);
-void __cdecl d2_RenderDiceRollIcons(int, unsigned char*);
-void __cdecl d2_RenderPlayerDiceIcons(int, unsigned char*);
-extern volatile int gm_GameTicks; extern unsigned short gm_LocalPlayerSlot; extern char gm_EntityIdField[];
 /* ADDRESS: GOLDTL 0x005a0cd0 */
 /* ADDRESS: GOLDDE 0x00585b50 */
 void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6)

@@ -1,4 +1,4 @@
-int __cdecl gm_PickRandomMissionEntry(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gm_AllocMissionJob(int, int, int);
 
 

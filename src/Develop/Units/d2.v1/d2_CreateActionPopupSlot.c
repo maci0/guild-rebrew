@@ -1,8 +1,6 @@
 #include "Develop/client_types.h"
-extern char* d2_Controls;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6a4768;
-extern int g_77e8a0;
-extern int d2_CurrentWindowId;
 extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 
 int __cdecl d2_AddElementToWindow(int, int, int, int);

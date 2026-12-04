@@ -1,30 +1,5 @@
-
-
 #include "Develop/DieGildeAddOn/game/client_input.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x14
@@ -39,7 +14,6 @@ typedef struct {
 
 extern HINSTANCE g_14ce8a4;
 extern int g_6b5c88;
-
 
 
 extern int io_ActiveInputState[];
@@ -65,10 +39,7 @@ extern char g_6772f8[];
 extern char g_6772d8[];
 
 HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void* iid, void** out, void* outer);
-void __cdecl io_FormatInputError(int a1, int a2, char* fmt, ...);
 
-
-int __cdecl io_BuildKeyTranslateTable(void);
 
 #if defined(REBREW_GOLD)
 #define g_14ce8a4 (*(HINSTANCE*) 0x1467364)

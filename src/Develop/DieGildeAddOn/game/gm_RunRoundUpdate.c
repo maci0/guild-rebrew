@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl main_RunGameLoop();
 extern char g_85a0a4[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char __cdecl d3_DeinitUniverse(int);
 int __cdecl d3_InitUniverse();
 int __cdecl d3_SelectSceneContext();
 int __cdecl d2_RenderAndPresentFrame();
@@ -73,7 +73,6 @@ int __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 typedef struct ResetProto { unsigned char kind; unsigned char rest[0x24c]; } ResetProto;
 extern int g_6a3420; extern int g_774954; extern char g_774965; extern int nt_ClientSocket; extern int d2_SuppressOverlay; extern double g_662cc0;
-extern int g_1040480; extern int g_1040484; extern int g_1040488; extern int g_104048c;
 #if defined(REBREW_GOLD)
 extern short g_00fb9070; extern short g_00fb9072; extern int gm_CurrentYear;
 #else

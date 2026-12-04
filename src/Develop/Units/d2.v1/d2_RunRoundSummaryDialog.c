@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_LocalPlayerSlot;
 extern int g_774968;
 extern int g_774978;
@@ -35,9 +36,6 @@ ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(int);
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, int*);
 void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_DestroyHudOverlay(void);
-void __cdecl d2_UpdateViewportCenter(int);
-int __cdecl d2_CreateScrollPerga(void);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl gm_PackGameTime(void*, void*);
@@ -53,10 +51,8 @@ int __cdecl gm_CalcEntityTaxSlots(unsigned short, int*, int);
 void __cdecl d2_ToggleActionPopupBar(int);
 void __cdecl d2_ClearSurface(int);
 void __cdecl d2_SetBackdropResource(int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
 void __cdecl d2_UpdateScrollPerga(void);
-void __cdecl d2_DestroyScrollPerga(void);
 int __cdecl gm_CheckAndCollectEntityDebt(char*, int);
 void __cdecl cut_ExecuteCutscene(void*);
 void __cdecl gm_ResetDynastySlot(int);

@@ -1,9 +1,9 @@
 typedef int(__stdcall* Fn1)(void* self);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern unsigned long d3_LastReleaseRefCount;
 
-void __cdecl d3_FreeMeshObject(char* p);
 
 /* ADDRESS: GOLDTL 0x00452300 */
 /* ADDRESS: GOLDDE 0x00447bb0 */

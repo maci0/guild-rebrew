@@ -5,7 +5,6 @@
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
 extern float g_665ee8;
 extern void* g_7749f0;

@@ -1,8 +1,6 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_100ef80;
 extern int g_100f1bc;
-extern int shp_ShapeBlendMode;
-extern int shp_SuppressDraw;
-extern unsigned short shp_HalfPixelMask16;
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 

@@ -1,12 +1,9 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_103814c[];
-extern int g_6a256c;
-extern volatile int gm_GameTicks;
-extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased;
 extern char d2_Windows[];
-extern char gm_TownTable[];
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 extern double g_665ed0;
 extern char g_6a40b0[];
@@ -23,7 +20,6 @@ void __cdecl d2_SetBackgroundTexture(const char* name, int win);
 char* __cdecl gm_QueryEntities(int, ...);
 char* __cdecl gm_FindSlotById(int, int);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_DrawPricedItemSlot(int x, int y, int layer, int a4, int a5);
 int __cdecl sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x005a31b0 */

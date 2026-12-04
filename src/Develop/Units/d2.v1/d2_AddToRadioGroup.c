@@ -14,8 +14,6 @@ extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern char* d2_Controls;
 
-void __cdecl d2_SelectRadioGroup(int g, int sel);
-void __cdecl d2_SelectRadioGroup(int g, int sel);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046c550 */

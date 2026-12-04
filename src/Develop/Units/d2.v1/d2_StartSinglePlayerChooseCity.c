@@ -1,11 +1,9 @@
-extern unsigned char gm_ClientModeFlags;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char gm_PlayerCount;
-extern int d2_ScreenSurface;
-
 
 
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_RunChooseCityDialog(int, int);
 void __cdecl d2_ClearSurface(int);
 void __cdecl d2_SetBackdropResource(int);
 

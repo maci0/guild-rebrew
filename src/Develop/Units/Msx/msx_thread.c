@@ -1,19 +1,13 @@
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 
 extern int g_6b71a0;
 extern __int64 g_6b7194;
 extern __int64 g_6b6f88;
-extern CRITICAL_SECTION msx_TrackLock;
-void __cdecl msx_ShutdownDrivers(void);
-void __cdecl msx_UpdateTracks(void);
 #include <string.h>
 
 #include "Develop/client_types.h"
-extern Chan_14cc460 msx_NullTrack;
-extern int msx_TrackDriver;
-extern int msx_AmbientDriver;
-int __cdecl msx_OpenDigOutput(int* out, int a, int b, int c);
-int __cdecl msx_ReleaseWaveDriver(int* waveDriver);
 void __cdecl msx_RunTrackThread(void* arg);
 
 /* ADDRESS: GOLD 0x00423770 */

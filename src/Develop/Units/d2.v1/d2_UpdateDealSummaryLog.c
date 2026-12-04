@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-
 // SIZE 0x10
 #include "Develop/DieGildeAddOn/game/building_record.h"
 struct offer {
@@ -20,15 +19,9 @@ struct deal {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
-
-
-
-
-
-
-extern char d2_KanoneHitTable[];
 extern char* gm_CityEntity;
 extern int g_774a1c;
 extern volatile int gm_GameTicks;

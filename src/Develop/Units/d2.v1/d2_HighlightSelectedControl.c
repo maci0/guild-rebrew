@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6a476c;
-extern unsigned char gm_ClientModeFlags;
 extern volatile int tb_TimerPaused;
 
 // SIZE 0xc
@@ -12,11 +12,8 @@ struct D2_ACTIVE_HUD_SLOT {
 extern unsigned char** tp_d2_ActiveHudSlot;
 
 
-
-
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_BringFormToFront(int);
 
 /* ADDRESS: GOLDDE 0x0052c2d0 */
 void __cdecl d2_HighlightSelectedControl(struct D2_ACTIVE_HUD_SLOT* ne)

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -22,14 +24,8 @@ typedef struct
 	char pad28[0x21c - 0x28];
 } HEALTH_DELTA_ENTITY_VIEW;
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/client_types.h"
-
-
-
-
-
 
 
 // SIZE 0xe
@@ -40,7 +36,6 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 int __cdecl cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
-void __cdecl cm_SendSetAttribute(void);
 void __cdecl cm_SendCopyEntityData(char* msg);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);

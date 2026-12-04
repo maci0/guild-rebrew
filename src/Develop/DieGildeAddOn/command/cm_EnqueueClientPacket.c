@@ -4,32 +4,17 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef COMMAND_STATUS_SLOT cell10;
 /* SIZE 0xa */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern unsigned char* g_14cbca8;
 extern int g_aecde0;
 extern int g_aed330;
-extern CLIENT_QUEUED_PACKET g_aed740[0x8000];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 unsigned short __cdecl ahm_GetCommandPayloadSize(CLIENT_QUEUED_PACKET*);
-int __cdecl cm_FlushPendingDataPackets(void);
 
 
 /* ADDRESS: GOLDTL 0x004c4330 */

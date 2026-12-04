@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sb_WaveDriver;
-extern int sb_VoiceCount;
 extern int sb_Voices;
 extern int g_6b7e90;
 extern int g_678de8;

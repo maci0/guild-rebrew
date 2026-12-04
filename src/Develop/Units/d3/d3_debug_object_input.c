@@ -7,8 +7,6 @@ extern int g_1041d68;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_14ce860;
 extern int g_14ce864;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern char io_ShiftKeyDown;
 extern char g_14cf71d;
 extern char g_67ab48;

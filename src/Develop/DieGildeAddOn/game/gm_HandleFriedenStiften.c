@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 
 // SIZE 0x50
@@ -21,7 +19,6 @@ extern char s_6acdac[];
 unsigned short __cdecl gm_RandomMod(int);
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);

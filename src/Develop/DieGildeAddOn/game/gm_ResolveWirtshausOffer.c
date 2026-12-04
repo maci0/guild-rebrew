@@ -1,5 +1,6 @@
 // SIZE 0x58
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Deal {
 	int price;
 	int tax;
@@ -19,12 +20,10 @@ typedef struct Deal {
 	int x54;
 } Deal;
 
-extern unsigned char gm_ActiveTownIndex;
 extern unsigned char g_772628[];
 
 double __cdecl log10(double x);
 
-int __cdecl gm_PickWirtshausGuest(int kind);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl gm_AmountToUnits(int a, unsigned char k);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);

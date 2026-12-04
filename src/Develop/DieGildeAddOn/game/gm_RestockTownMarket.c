@@ -1,8 +1,4 @@
-extern char gm_MarketStockTable[];
-extern double g_662908;
-extern double g_6628f0;
-extern char* lpObjektePROT;
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 char* __cdecl gm_FindCityItemHolder(int id);
 double __cdecl gm_RandomFloat01(char a, int b);

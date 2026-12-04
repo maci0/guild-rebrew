@@ -1,12 +1,12 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #pragma optimize("y", off)
 
 #include <string.h>
 
-extern int g_10405c4;
 
 void* __cdecl d3_AllocTextureSlot(int c, int* out);
 char* __cdecl strncpy(char* d, const char* s, unsigned int n);
-void __cdecl d3_CreateTextureSurface(char* a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
 /* ADDRESS: GOLDDE 0x00452080 */

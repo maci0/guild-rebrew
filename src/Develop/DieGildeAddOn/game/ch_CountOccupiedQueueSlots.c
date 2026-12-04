@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-extern char* ch_ActionQueuePool;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00402b80 */
 int __cdecl ch_CountOccupiedQueueSlots(void)

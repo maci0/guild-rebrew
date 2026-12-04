@@ -1,5 +1,3 @@
-
-
 extern char g_6a4144[];
 extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
@@ -13,7 +11,6 @@ extern int g_7e1fa0[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 extern float g_6640cc;
 extern float g_66292c;
 

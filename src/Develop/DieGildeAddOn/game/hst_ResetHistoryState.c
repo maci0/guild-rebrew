@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	int a;
 	int b;
@@ -15,8 +12,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
 extern char g_680890[];
 extern int g_67fca4;
 extern int g_67fcb0;

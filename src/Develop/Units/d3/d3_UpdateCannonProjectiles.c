@@ -53,7 +53,6 @@ char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
 void __cdecl d3_DestroyObject(void*);
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_ReleaseLightSlot(int);
-void __cdecl gm_ApplyCannonImpact(int, int, int, int*);
 
 /* ADDRESS: GOLDTL 0x004efde0 */
 /* ADDRESS: GOLDDE 0x004dc150 */

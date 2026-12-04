@@ -1,7 +1,4 @@
-
-
-
-extern unsigned int cut_RandomSeed;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_68d6d0[];
 
 int __cdecl sprintf(char*, char*, ...);

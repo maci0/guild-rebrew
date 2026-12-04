@@ -1,4 +1,4 @@
-int __cdecl d3_GetFormatBpp(int a);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x0041a8d0 */
 /* ADDRESS: GOLDDE 0x00418610 */

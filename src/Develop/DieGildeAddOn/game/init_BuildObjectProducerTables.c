@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef struct OBJ_PRODUCER_PROTO {
 	char kind;
@@ -19,8 +20,6 @@ typedef struct BLD_PRODUCER_PROTO {
 /* SIZE 0x24d */
 #pragma pack(pop)
 
-extern unsigned char* lpGebaeudePROT;
-extern char* lpObjektePROT;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4ec550: addresses read from its body (D18) */
 #define ADDR_8F9480 0x8a1520

@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern char gm_EntityAgeField[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityAge(int);

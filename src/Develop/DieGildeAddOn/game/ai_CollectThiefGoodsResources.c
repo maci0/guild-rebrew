@@ -51,7 +51,6 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
 extern int gm_MarketEntity;
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 char* __cdecl gm_FindNextFilteredEntity(void);

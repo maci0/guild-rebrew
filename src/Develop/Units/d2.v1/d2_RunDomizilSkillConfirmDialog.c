@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 // SIZE 0xf8
@@ -24,22 +21,12 @@ struct msg {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern pos14_7f4c00 gm_GameTime;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);

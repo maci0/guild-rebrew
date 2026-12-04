@@ -1,11 +1,9 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern int d2_CurrentWindowId;
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_Z_s[9];
-extern int d2_DialogButtonAction;
-extern float flt_100_0;
 extern float g_664e88;
 extern float g_6660d4;
 

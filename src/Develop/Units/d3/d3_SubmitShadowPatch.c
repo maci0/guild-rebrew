@@ -4,6 +4,7 @@
  * or a single flat quad when the patch is not eligible for the walk.
  * Returns whether any index was written. */
 
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef int (__stdcall *GOLDTL_BufferLock)(void*, int, int, void**, int);
 typedef void (__stdcall *GOLDTL_BufferUnlock)(void*);
 typedef unsigned long (__stdcall *GOLDTL_BufferRelease)(void*);
@@ -42,7 +43,6 @@ typedef struct GOLDTL_TileUv {
 	float dv;                   /* 0x0c */
 } GOLDTL_TileUv;
 
-extern void* d3_Direct3DDevice8;
 extern unsigned char g_6b89bc;
 extern unsigned char g_1040600;
 #include "Develop/DieGildeAddOn/game/game_data.h"

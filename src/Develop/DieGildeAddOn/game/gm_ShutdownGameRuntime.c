@@ -1,9 +1,11 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/net/net.h"
 extern char g_14d0020[];
 /* Global shutdown of the game runtime. */
 
 extern int str_empty;
 extern int g_538060;
-extern int d2_SuppressOverlay;
 extern int cut_SkipMode;
 extern int g_7749cc;
 extern int d3snd_SoundEnabled;
@@ -18,7 +20,6 @@ extern int d3_RainEffect;
 extern int g_6b89c0;
 extern char g_6b8061;
 extern int SonnenstrahlenObjekt;
-extern int d3_ActiveCameraAnimation;
 extern int g_77497c;
 extern int d2_SelectedBuilding;
 extern int sv_SelectedBuilding;
@@ -37,7 +38,6 @@ void __cdecl sb_ReleaseSampleBank(int p);
 void __cdecl hst_ResetHistoryState(void);
 void __cdecl gm_ClearMissionJobs(void);
 void __cdecl he_FreeAllActions(void);
-void __cdecl d2_ClearActionPopupSlots(void);
 void __cdecl he_ShutdownEventSystem(void);
 void __cdecl d2_DestroyAllHudPanels(void);
 void __cdecl gm_KillAllSpieler(void);
@@ -50,11 +50,7 @@ void __cdecl d3_RemoveSkyLayer(int a, int b);
 void __cdecl d3_FreeSkyDome(int a);
 void __cdecl d3_DestroySunRayObject(int p);
 void __cdecl d3_ClearAllSceneContexts(void);
-void __cdecl d2_ClearPreviewTexture(void);
 void __cdecl gm_FreeAmbientAnimalSlots(void);
-void __cdecl cm_InitCommandQueue(void);
-void __cdecl nt_CloseBroadcastSocket(void);
-void __cdecl nt_CloseClientConnection(void);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 
 /* ADDRESS: GOLDTL 0x0053fa80 */

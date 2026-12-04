@@ -1,10 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_67fca8;
 extern int g_67fca4;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
-extern int gm_CurrentYear;
-extern int hst_HistoryTextCursor;
-extern int hst_HistoryTextSize;
 
 int __cdecl hst_ParseDate(int pos, int n, int* out, int a1);
 void __cdecl hst_ParseText_Real(char* out, int pos);

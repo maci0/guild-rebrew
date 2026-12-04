@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 /* Scene camera; inferred owner in d3_camera.h. */
 
 extern double g_662958;
@@ -12,7 +13,6 @@ extern float g_662a70;
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 void __cdecl d3_SetNodePosition(char*, float*);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 
 /* ADDRESS: GOLDTL 0x0052b230 */
 int __cdecl d3_UpdateMouseDragCamera(void)

@@ -1,10 +1,8 @@
-
-
-
 #include <string.h>
 
 // SIZE 0xf8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -34,7 +32,6 @@ struct house {
 };
 
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 
 void __cdecl cm_SendCopyEntityData(struct msg*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);

@@ -1,12 +1,8 @@
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x38
@@ -25,14 +21,10 @@ typedef struct {
 
 extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 extern int g_14abb40;
 extern int g_14abb44;
 extern int g_14abb48;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 extern char g_6aae98[];
 extern unsigned char g_slot_table[414720];
 
@@ -48,10 +40,8 @@ int __cdecl d2_BuildPersonStatusDesc(Item5a96* s);
 void __cdecl d2_DrawPersonCard(int, int, int, int, Item5a96*, int);
 void __cdecl d2_SetElementEnabled(int i, int flag);
 int __cdecl amt_ApplyForOffice(char*, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl amt_GetOfficeGroup(int a);
 void __cdecl d2_RunOfficeListDialog(int, int, int, int, void*);
 void __cdecl d2_NoopTargetPickerCallback(void);
 void __cdecl d2_ShowAmtInfo(int, int);

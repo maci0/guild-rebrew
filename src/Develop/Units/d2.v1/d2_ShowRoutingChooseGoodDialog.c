@@ -1,16 +1,12 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int d2_CurrentWindowId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_Controls;
 extern unsigned char* lpGebaeudePROT;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 extern unsigned short g_7f3ee4;
 extern int g_90d520[];
 extern int d2_ObjektNameTable[];
-extern char str_fmt_s[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -24,7 +20,6 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputState(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_entity_type_table;
 /* Route one enhanced-building selection through the query engine: build the

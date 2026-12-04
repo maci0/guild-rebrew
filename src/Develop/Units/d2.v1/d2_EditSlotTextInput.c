@@ -1,12 +1,9 @@
-
-
 #include <string.h>
 
 extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_102d150[];
 extern char g_102d29c[];
-extern int main_LoopFlags;
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int tp_d2_SelectedControl;

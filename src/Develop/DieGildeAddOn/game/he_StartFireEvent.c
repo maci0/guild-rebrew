@@ -2,8 +2,8 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 
 char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl gm_AddObjekt(void);

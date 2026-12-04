@@ -1,6 +1,4 @@
-
-
-int __cdecl main_RunRainierProtectionCheck(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __stdcall exit(int);
 
 int __cdecl main_VerifyMath64Protection(void)

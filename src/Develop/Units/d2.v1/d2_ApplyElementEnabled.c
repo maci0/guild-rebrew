@@ -2,7 +2,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 extern char* g_f8f080;
-extern GOLD_GUI_WINDOW g_f8f120[];
 
 /* ADDRESS: GOLD 0x00475a90 */
 void __cdecl d2_ApplyElementEnabled(int id, int flag)
@@ -27,7 +26,6 @@ void __cdecl d2_ApplyElementEnabled(int id, int flag)
         d2_ApplyElementEnabled(*(int*) ((char*) w + 0x3bc), flag);
     if (*(int*) ((char*) w + 0x3c0) != -1)
         d2_ApplyElementEnabled(*(int*) ((char*) w + 0x3c0), flag);
-
 
 
 }

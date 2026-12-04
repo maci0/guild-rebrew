@@ -1,16 +1,12 @@
-
-
-
 // SIZE 0x64
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int type;
 	char text[0x60];
 } Token;
 
 extern char* evt_CurrentScript;
-void __cdecl evt_ReadToken(char* pos, void* t);
 char* __cdecl evt_LoadGfxScript(const char* name);
-int __cdecl evt_ParseScript(char* g);
 void __cdecl evt_LogScriptError(char* g, char* pos, const char* msg);
 int __cdecl evt_RequestScriptExit(char* c);
 

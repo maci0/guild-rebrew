@@ -1,5 +1,3 @@
-
-
 typedef struct {
 	int a;
 	int b;
@@ -42,11 +40,10 @@ typedef struct {
 // SIZE 0x54
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Seq* d2_TutorialState;
 extern volatile unsigned int gm_GameTicks;
 
-void __cdecl d2_HideTutorialPrompt(void);
-void __cdecl d2_UpdateTutorialArrow(int);
 
 /* ADDRESS: GOLDDE 0x00564670 */
 void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d)

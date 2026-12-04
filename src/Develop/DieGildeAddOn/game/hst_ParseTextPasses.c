@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int d2_DialogCloseRequested;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl hst_ParseText_Fake_2nd_Pass(int, int);
-int __cdecl hst_ParseCommandline_2nd_Pass(int);
 
 
 /* ADDRESS: GOLDTL 0x004b2dd0 */

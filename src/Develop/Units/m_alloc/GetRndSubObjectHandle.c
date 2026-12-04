@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -11,7 +9,6 @@ typedef struct {
 	char name[0x40];
 } Query;
 
-extern int d3_ActiveScene;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void (__cdecl* cb)(void), Query* q);
 void __cdecl d3_CollectMatchingSubObjects(void);

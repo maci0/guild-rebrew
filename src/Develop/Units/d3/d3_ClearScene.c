@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
 extern int d3_CurrentFloor;
@@ -6,7 +7,6 @@ void __cdecl d3_DisposeObject(void*);
 void __cdecl d3_DestroyEffect(void*);
 void __cdecl d3_DestroyFloor(void*);
 void __cdecl d3_DestroySky(void*);
-void __cdecl m_FreeTracked(void*);
 void __cdecl d3_InitSceneCameras(void);
 
 /* ADDRESS: GOLD 0x004473f0 */

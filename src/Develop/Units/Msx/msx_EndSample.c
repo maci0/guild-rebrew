@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) void __stdcall AIL_end_sample(int);
-extern int msx_Initialized;
 
 
 int __cdecl msx_FindSampleHandleIndex(int);

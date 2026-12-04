@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 #include <string.h>
 
 // SIZE 0x40
@@ -19,7 +17,6 @@ struct Bank {
 	Bank* next;
 };
 
-extern int sb_WaveDriver;
 extern int* sb_BankListHead;
 extern char g_14cbc20[];
 

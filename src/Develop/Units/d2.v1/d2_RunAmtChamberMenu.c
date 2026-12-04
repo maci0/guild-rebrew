@@ -1,10 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_14a9de8[];
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac994[];
 #if defined(REBREW_GOLD)

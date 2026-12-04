@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char g_6a6234[];
 extern char g_68b7ac[];
 extern char g_6a6248[];
@@ -12,7 +13,6 @@ extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_data.h"
 typedef struct StateProto { unsigned char kind; unsigned char rest[0x24c]; } StateProto;
-extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -39,7 +39,6 @@ extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 extern int __cdecl gm_CompareGameTime(char*, char*);
 extern unsigned char* __cdecl gm_QueryEntities(int, int, int, int);
 extern int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-extern int __cdecl cm_GetCommandStatus(int);
 extern char* __cdecl cm_GetCommandResult(int);
 extern void __cdecl cm_SendCopyEntityData(char*);
 extern char* __cdecl gm_FindBuildingOwner(char*);

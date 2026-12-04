@@ -1,11 +1,8 @@
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int g_7749c8;
 
-
-
-
-void __cdecl d2_SetProgressPercent(int, int);
 
 /* ADDRESS: GOLDDE 0x005261b0 */
 void __cdecl d2_UpdateSceneLoadProgress(int mode, int a, int b)

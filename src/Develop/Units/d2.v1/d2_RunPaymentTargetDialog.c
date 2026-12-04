@@ -6,6 +6,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #pragma intrinsic(memset)
 
 extern unsigned char gm_ActiveTownIndex;
@@ -30,7 +31,6 @@ int __cdecl gm_CheckEntityStock(void*, int, unsigned char);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 /* The native caller consumes the command queue index returned in EAX. */
 int __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);

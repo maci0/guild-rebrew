@@ -3,13 +3,10 @@
 #if defined(REBREW_GOLD)
 void __cdecl d2_ResetSelectedControl(void);
 void __cdecl d2_DestroyGuiElement(int index);
-int __cdecl CountDisplayCounters(void);
 void __cdecl d2_MoveElement(short x, short y, int id);
 int __cdecl d2_CreateElementAt(short x, short y, int type);
-void __cdecl d2_HandleTextInput(void);
 void __cdecl d2_HandleSliderDrag(void);
 void __cdecl d2_SetFieldEntryText(int index, int text_index);
-void __cdecl d2_HandleSliderInput(void);
 void __cdecl d2_SetMouseTooltip(char* text);
 void __cdecl io_ClearInputAxes(unsigned char mask);
 int __cdecl d2_CalcTextWidth(const char* text, int font);
@@ -53,13 +50,10 @@ int __cdecl d2_CalcTextWidth(const char* text, int font);
 #else
 extern void __cdecl d2_ClearSelectedControl(void);
 extern void __cdecl d2_DestroyElement(int a);
-extern int __cdecl CountDisplayCounters(void);
 extern void __cdecl d2_PositionControl(int a, int b, int c);
 extern int __cdecl d2_CreateElement(short a, short b, int c);
-extern void __cdecl d2_HandleTextInput(void);
 extern int __cdecl d2_UpdateSelectedControlDrag(void);
 extern void __cdecl d2_SetFieldTextId(int a, int b);
-extern void __cdecl d2_HandleSliderInput(void);
 extern void __cdecl d2_SetMouseTooltip(void *p);
 extern int __cdecl d2_GetValueStep(void *p);
 extern void __cdecl io_ClearInputButtonFlags(int a);

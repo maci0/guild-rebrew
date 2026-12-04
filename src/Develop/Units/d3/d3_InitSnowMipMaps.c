@@ -2,10 +2,9 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_object.h"
 
 unsigned char __cdecl d3_SetTextureColorKey(SCENE_RESOURCE*, unsigned char);
-void __cdecl d3_ConvertSurfaceFormat(void*, void*, void*, void*);
-void __cdecl d3_ScaleSurface(void*, void*);
 void* __cdecl m_alloc(int, const char*);
 void __cdecl m_FreeTracked(void*);
 

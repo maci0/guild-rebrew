@@ -18,19 +18,10 @@ typedef struct {
 // SIZE 0xe
 
 
-
-
-
-
 #pragma pack(pop)
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
 
 
 // SIZE 0xd4
@@ -61,7 +52,6 @@ int __cdecl cm_SendSetHE(int, Order_551f90*);
 void __cdecl cm_SendCopyEntityData(void*);
 int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, const char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl he_BroadcastPlagueOutbreak(void);
 
 
 /* ADDRESS: GOLDTL 0x00551f90 */

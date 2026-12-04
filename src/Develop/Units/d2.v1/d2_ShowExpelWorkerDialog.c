@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6a59fc[];
 extern char g_6acd8c[];
 #include <string.h>
@@ -23,29 +25,17 @@ typedef struct {
 #endif
 
 
-
-
-
-
-
-
-
-
 extern const int gm_TargetPersonTypeMask;
 extern int g_66601c;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 
 
 extern char* __cdecl gm_LookupEntityRecordById(int);
 extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern void __cdecl cm_RequestModifyHealth(int, int);
 extern int __cdecl cm_RequestChangeBits(int, int, int, int, int);
 extern void __cdecl io_FormatTextBuffer(char*, int, ...);
 extern void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 extern void __cdecl gm_TransferEntityBuildings(char*, int);
-extern void __cdecl cm_RequestKillSpieler(int, int);
 extern char* __cdecl d2_RunCityScrollMapDialog(int, int*, char*, int, int);
 extern int __cdecl d2_LoadForm(int, int, char*);
 extern void __cdecl d2_SetOverlayAnimation(int, int);
@@ -54,7 +44,6 @@ extern void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 extern int __cdecl d2_GetWindowListItem(int, int, int);
 extern int __cdecl d2_CheckActionBlocker(char*, int);
-extern int __cdecl cm_GetCommandStatus(int);
 extern void __cdecl cm_StepCommandQueue(void);
 extern void __cdecl d2_ShowModalMessageBox(char*, int);
 extern int __cdecl gm_RandomMod(int);

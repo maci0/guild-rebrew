@@ -1,9 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 #include "Develop/client_types.h"
-
-
 
 
 typedef struct
@@ -37,23 +37,10 @@ typedef struct D2_WIN {
 #endif
 
 
-
-
-
-
-
-
-
-extern char gm_EntitySlotTable[];
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac738[];
 extern char s_6ac730[];
@@ -73,7 +60,6 @@ void __cdecl cm_RequestMoveCredits(int, int, char, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl cm_SendTraceEnd(char*);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 typedef struct {
 	int id;

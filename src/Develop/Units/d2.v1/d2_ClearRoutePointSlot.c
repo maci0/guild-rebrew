@@ -1,7 +1,7 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char d2_RadioSlots[];
 /* d2_ClearRoutePointSlot — release the entry's handle and clear the pair. */
 
-void __cdecl d2_DestroyElement(int);
 
 /* ADDRESS: GOLDTL 0x004bfc70 */
 /* ADDRESS: GOLDDE 0x004ad7f0 */

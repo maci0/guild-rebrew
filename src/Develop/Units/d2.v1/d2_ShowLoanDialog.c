@@ -1,11 +1,11 @@
-extern char* d2_FileObjTable;
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
 extern int g_14ab658;
 extern int g_14ab65c;
 extern int d2_RadioGroupItems[1];
@@ -16,10 +16,7 @@ struct loan_offer {
 	char* line;
 };
 
-int __cdecl he_GetActiveKrediteByBorrower(int, char*, char**);
 int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyElement(int);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 void __cdecl d2_CloseWindow(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -31,11 +28,8 @@ void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ChooseNewLoan(char*);
-void __cdecl d2_AcceptLoanOffer(char*, char*);
 
 /* Inferred name and source home; the native registry selects this callback. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body */

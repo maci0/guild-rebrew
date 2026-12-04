@@ -1,6 +1,5 @@
 /* Mode byte at Gold 0x5fbf78 has no canonical declaration. */
-char __cdecl d3_FormatMeshAssetNames(char*, char*, int, char*, char*);
-char* __cdecl d3_FindModelByName(char*);
+#include "Develop/Units/d3/d3_object.h"
 char* __cdecl d3_LoadModelTemplate(char*, char*);
 
 /* ADDRESS: GOLD 0x0044e190 */

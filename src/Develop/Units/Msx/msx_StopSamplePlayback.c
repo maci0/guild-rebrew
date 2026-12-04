@@ -1,10 +1,8 @@
-
-
-int __cdecl msx_FindSampleIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
 typedef void (__stdcall* MSX_STOP_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and stops an allocated sample handle. */
-extern int msx_Initialized;
 int __cdecl msx_StopSamplePlayback(int key)
 {
 	int r = 0;

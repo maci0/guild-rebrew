@@ -1,10 +1,10 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
 #include <string.h>
 extern char str_fmt_i[3];
 extern char d2_DisplayCounters[];
 
 int __cdecl d2_LockSurface(void*);
-int __cdecl d3_UnlockSurfaceHandle(void*);
 int __cdecl d2_SetClipRect(int, int, int, int);
 void __cdecl d2_DrawShapeFrame(int, int, void*, int, unsigned char);
 void __cdecl d2_DrawAnimSlotFrame(int, void*);

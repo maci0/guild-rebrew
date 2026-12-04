@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/vfs.h"
 extern char g_67b800[];
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-int __cdecl vfs_ReadStreamToken(void* h);
 int __cdecl fcn_004011f0(void* a, void* b);
 
 /* ADDRESS: GOLDTL 0x0044e190 */

@@ -1,9 +1,7 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern int g_10405cc;
-extern unsigned int d3_TextureBankCount;
 extern int g_67bd2c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d3_TextureBank;
@@ -11,7 +9,6 @@ extern int g_10404c0[32];
 extern int g_10405c0;
 extern int g_1040540[32];
 extern int g_10405c8;
-extern volatile int gm_GameTicks;
 extern char g_67bd38[];
 
 void* __cdecl m_alloc(int, void*);

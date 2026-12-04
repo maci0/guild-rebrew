@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_Universes[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
 
 
 char* __cdecl d3_FindSceneObject(char*, int, int, char*);

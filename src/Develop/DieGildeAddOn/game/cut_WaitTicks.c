@@ -1,13 +1,10 @@
-
-
-
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateFloatingStatTexts(void);
 void __cdecl d2_AppendPendingPlayerNames(int);
 
 /* ADDRESS: GOLDDE 0x004d1610 */

@@ -1,12 +1,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Locations_zigeuner_poker2[26];
-extern int d2_CurrentElementId;
-extern int d2_DialogCloseRequested;
-extern int io_RightButtonReleased;
 extern s_1015f4c d2_WindowMetricsView[];
 
-extern int d2_CurrentWindowId, d2_DialogButtonAction;
 int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -15,7 +12,6 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int *, int *, int *);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_ShowTxt(int, int, char *, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_DestroyForm(int);

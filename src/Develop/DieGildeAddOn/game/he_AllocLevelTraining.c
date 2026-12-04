@@ -1,9 +1,9 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 struct unit* __cdecl he_StartHandlungSearch(int n, ...);
 
 /* ADDRESS: GOLDTL 0x00551650 */

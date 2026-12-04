@@ -1,17 +1,16 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern char g_6a956c[], g_6a9580[], g_6a9924[];
 
 char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
 void __cdecl d3_SetSubtreeVisible(void*, int);
 int __cdecl main_GetLanguage(void);
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(int, int);
 char* __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenContactEinkaufPanel(char*);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_OpenMeisterbriefDialog(char*);
-void __cdecl d3_SelectTavernCardTableCity(void);
 
 extern int d2_SelectedEntityUiFlags;
 extern char* sv_ClickedObjekt;
@@ -70,8 +69,6 @@ void __cdecl d2_RunWirtshausTableMenu(char* app)
 #endif
 
 
-
-
 		obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH");
 		if (obj != 0) {
 			d3_SetSubtreeVisible(obj, 1);
@@ -83,8 +80,6 @@ ready:
 	if (main_RunFrameLoop((int) d2_RunWirtshausTableMenu, 0x67fff) == 0) {
 		return;
 	}
-
-
 
 
 	for (;;) {

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int f0;
 	int f4;
@@ -10,8 +11,6 @@ typedef struct {
 } rec24;
 // SIZE 0x24
 
-extern signed char gm_SelectedMissionIndex;
-extern char gm_MissionJobs[];
 
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 

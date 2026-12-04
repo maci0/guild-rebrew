@@ -1,9 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_ReleaseTextureInterface(char*);
-void __cdecl d3_ReleaseTexture(int);
 
 /* ADDRESS: GOLDTL 0x0045bfb0 */
 /* ADDRESS: GOLDDE 0x00451070 */

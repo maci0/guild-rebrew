@@ -1,6 +1,4 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_ScreenHeight;
-extern int g_1040494;
 #include "Develop/client_types.h"
 extern Anim_100e7a0 g_100e7a0[0x30];
 /* SIZE 0x2f4, g_1015ea0 entries */
@@ -47,13 +45,6 @@ typedef struct {
 } Rect469;
 
 
-
-
-
-
-
-
-
 extern Win2_469 d2_Windows[0x60];
 extern UI_FIELD g_102d140[0x10];
 
@@ -93,11 +84,8 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 		t = (r->y1 > e->clip_top) ? r->y1 : e->clip_top;
 
 
-
 		e->clip_top = t;
 		t = (r->y2 + r->y1 < e->clip_bottom) ? r->y2 + r->y1 : e->clip_bottom;
-
-
 
 
 		e->clip_bottom = t;
@@ -108,12 +96,8 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 		t = (r->x1 > e->clip_left) ? r->x1 : e->clip_left;
 
 
-
-
 		e->clip_left = t;
 		t = (r->x1 + r->x2 < e->clip_right) ? r->x1 + r->x2 : e->clip_right;
-
-
 
 
 		e->clip_right = t;

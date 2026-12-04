@@ -1,15 +1,8 @@
-
-
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-
-
-
-extern int g_6a25b8;
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 extern int g_1040494;
 extern char g_6a2fac[];
 extern char g_6a2f40[];
@@ -20,11 +13,8 @@ extern int g_14ad0d0;
 extern int g_14ad0dc;
 extern int g_6a25dc;
 extern int g_6a25e0;
-extern int g_6a25ec;
 extern int g_6a25f0;
-extern int d2_CurrentValueBar;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 
 

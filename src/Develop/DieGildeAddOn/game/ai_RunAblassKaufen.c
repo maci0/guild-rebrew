@@ -7,7 +7,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(log10)
 
-extern char gm_EntitySlotTable[];
 extern char gm_ActiveTownIndex;
 extern float g_1009b6c;
 extern float g_1009b74;

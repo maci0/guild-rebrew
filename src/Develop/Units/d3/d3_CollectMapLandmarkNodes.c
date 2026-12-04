@@ -1,19 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern float d3_UnitAxisVectors[3];
 
 
-
-
-
-
-
-
-
-
-
-
 void __cdecl d3_TransformDirection(char* node, float* in, float* out);
-float __cdecl d3_SignedPlanarAngle(float* a, float* b);
 
 /* ADDRESS: GOLDTL 0x005bd970 */
 int __cdecl d3_CollectMapLandmarkNodes(char* node, char* entries)

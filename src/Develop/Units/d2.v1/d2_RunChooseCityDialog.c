@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 extern char* d3_ActiveCamera;
 extern int d2_ScreenHeight;
@@ -10,7 +11,6 @@ extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char main_CitiesDataPath[128];
 extern char str_STADTAUSWAHL_s_INFO_0[24];
 extern char str_dollar_A[3];
 extern char str_rb[3];
@@ -50,17 +50,13 @@ int __cdecl cut_PlayEventScript(char*);
 void __cdecl cut_WaitForScript(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_PositionFormWindows(int, int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d3_FindSceneObjectAtScreenPoint(float, float, int, int);
-void __cdecl d2_RunChooseOpponentsDialog(int);
 void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_RunChooseIntroMenu(void);
-int __cdecl d2_RunChooseHistoryDialog(void);
 int __cdecl d3_ClearSlotAnimation(char*, char*);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d3_DestroyObject(char*);

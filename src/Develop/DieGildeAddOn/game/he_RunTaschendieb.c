@@ -5,9 +5,7 @@ extern char str_Taschendieb[12];
 extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
 
-extern int gm_GameTimeSliceDword;
 extern int gm_GameTime;
-extern short gm_GameTimeTailWord;
 
 typedef struct BuildingRow552 {
 	unsigned char kind;

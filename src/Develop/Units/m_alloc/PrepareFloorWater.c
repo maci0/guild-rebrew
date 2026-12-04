@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
 #include <string.h>
 extern char str_EF_WASS_06A_2T_W_AN0[21];
@@ -31,13 +33,7 @@ char* __cdecl d3_FindTextureByName(const char* name);
 int __cdecl d3_LoadOrReuseTexture(char* name, unsigned int flags, unsigned int a3, unsigned int a4);
 void __cdecl d3_LoadTextureSurfaceTl(void* obj);
 void __cdecl d3_AddRefTexture(void* tex, char all);
-void __cdecl d3_ReleaseTexture(int obj);
-int __cdecl d3_MapWaterRangeIndex(char* tile, int x, int id, unsigned char tag);
-void __cdecl d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1);
-void __cdecl d3_FillWaterRegion(unsigned char* regionen, int breite, int x, int y,
-    int alte_region, int neue_region);
 
-extern volatile int gm_GameTicks;
 extern int d3_Direct3DDevice8;
 extern unsigned long d3_LastReleaseRefCount;
 

@@ -13,11 +13,8 @@
 
 void __cdecl gm_KillAllSpieler(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char g_slot_table[2];
 #include "spiel.h"
-extern int gm_NextObjectId; /* defined in spiel.c */
 
-int __cdecl gm_GetBuildingTypeCategory(int);
 
 /* Inferred 32-slot entity lookup. */
 #ifdef REBREW_GOLD

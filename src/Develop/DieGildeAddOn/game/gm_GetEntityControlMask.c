@@ -1,5 +1,4 @@
-extern char gm_EntitySlotTable[];
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_AllEntitiesControllable;
 extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/entity_record.h"

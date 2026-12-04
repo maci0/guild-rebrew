@@ -1,8 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int d3_ActiveScene;
 
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);

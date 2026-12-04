@@ -13,11 +13,9 @@ typedef struct Blk24 {
 // SIZE 0x18
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
-extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 
 unsigned short __cdecl gm_RandomMod(int n);
 char* __cdecl gm_GetGuildHall(int n);

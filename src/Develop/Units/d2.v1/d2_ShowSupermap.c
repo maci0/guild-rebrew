@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -17,9 +18,7 @@ typedef struct {
 	unsigned char* data;
 } Map5b52;
 
-extern volatile int tb_TimerPaused;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogCloseRequested;
 extern int g_6a2c04;
 extern char g_6abaec[];
 

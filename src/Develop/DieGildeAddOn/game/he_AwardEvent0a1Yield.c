@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int id;
 	int a;
@@ -14,7 +15,6 @@ typedef struct {
 	int free;
 } Counts57ceb0;
 
-extern unsigned char gm_ActiveTownIndex;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 int __cdecl gm_ResolveEntityById(void** out, void** a2, void** a3, int a4);

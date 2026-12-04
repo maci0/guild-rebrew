@@ -1,14 +1,10 @@
-
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_IsSlotActivePerson(unsigned short);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDE 0x004a00f0 */

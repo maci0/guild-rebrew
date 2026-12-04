@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* lpObjektePROT;
 extern int g_7798a0;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -12,13 +13,10 @@ HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowImage(int, int, int, int, int);
 void __cdecl d2_SetControlText(int, int);
 void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DestroyElement(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_GetSeason(int*);
-int __cdecl main_GetLanguage(void);
 #include <stdlib.h>
 extern const double g_6629c8;
 extern int gm_GameTime;

@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
 
-int __cdecl gm_MapEntityStatRange(int raw_idx);
 void __cdecl gm_GetLawEntry(int idx, Stat* st);
 
 /* ADDRESS: GOLD 0x00491fa0 */

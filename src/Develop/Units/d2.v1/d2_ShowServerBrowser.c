@@ -1,3 +1,4 @@
+#include "Develop/Units/net/net.h"
 #include <string.h>
 /*
  * Network game browser: poll the advertised sessions, build one list row per
@@ -18,7 +19,6 @@ extern int vfs_RootDir;            /* 0x006b7fdc */
 extern int d2_CurrentWindowId;            /* 0x00772514 */
 extern int d2_SuppressOverlay;            /* 0x007725c8 */
 #include "Develop/Units/d2.v1/client_dialog_state.h"            /* 0x00774654 */
-extern char nt_IniHostName[128];
 extern char str_rb[3];
 extern unsigned char gm_ClientModeFlags;  /* 0x007747b0 */
 extern int g_9badc0;            /* 0x009badc0 */
@@ -139,10 +139,6 @@ int __cdecl d2_ShowServerBrowser(int a0)
 	char header1[0xfc], header2[0xfc];
 	
 	
-	
-	
-	
-	
 	char path[260];
 	
 	char mapName[128];
@@ -167,8 +163,6 @@ int __cdecl d2_ShowServerBrowser(int a0)
 	int v37;
 	int v39;
 	int v40;
-	
-	
 	
 	
 	int* v31;
@@ -319,18 +313,6 @@ label_539d27:
 						memcpy((void*) BROWSER_SESSION_BUFFER, v8, 0x80);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 						if (a0 != 0 && ((int*) ((char*) hosts + 0x7c))[v32 * 0x20] == 0x7f) {
 							unsigned char* v10;
 							v8 = &((char*) hosts + 0x16)[v12];
@@ -358,23 +340,12 @@ label_539d27:
 							memset(header2, 0, sizeof(header2));
 
 
-
-
-
-
-
 							v32 = vfs_Tfopen(savePath, (int) str_rb, vfs_RootDir);
 							if (v32 != 0) {
 								d2_InitScreenControls(v32, (char*) ((int*) header2));
 								CloseVfsStream(v32);
 							}
 							memset((void*) ADDR_9BADA0, 0, 0x30);
-
-
-
-
-
-
 
 
 							g_9badc0 = (*(unsigned int*) (header2 + 0x60)) & 0xff;

@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -22,9 +21,7 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_GenerateShuffledIndices(int, int*);
-void __cdecl cm_RequestModifyEntityLevel(int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bf5b0 */
 int __cdecl gm_ObjDrainRandomSkill(unsigned char* e, char* request)

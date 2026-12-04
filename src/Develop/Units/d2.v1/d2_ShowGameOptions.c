@@ -1,16 +1,8 @@
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int d2_CurrentWindowId;
-extern int d2_DialogCloseRequested;
-extern char gm_InWorldHud;
-extern char io_LastKeyScancode;
-extern int io_RightButtonReleased;
-extern int main_LoopFlags;
-extern unsigned int io_OptScrollSpeed;
-extern unsigned char io_OptInvertMouse;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
@@ -18,35 +10,15 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeLabel(int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_RunAdvancedGfxOptionsDialog(void);
 int __cdecl d2_GetControlValue(int);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl d3_ApplyGraphicsOptions(void);
-void __cdecl io_LoadIniSettings(void);
 void __cdecl d2_DestroyForm(int);
 
-void __cdecl gm_ApplyGameSettings(void);
-void __cdecl d2_DestroyAllHudPanels(void);
-void __cdecl d2_InitHudPanels(char *);
-int __cdecl d2_GetHudThemeResourceId(void);
-void __cdecl d2_EnterMenuScreen(void);
 
-extern unsigned char io_OptCameraSpeed;
-extern unsigned int io_OptGameSpeed;
-extern unsigned char io_OptHelpEvents;
-extern unsigned char io_OptHints;
-extern unsigned int io_OptMouseSpeed;
-extern unsigned char io_OptPanelHelp;
-extern unsigned char io_OptPanelMode;
-extern unsigned char io_OptShowCursorTxt;
-extern unsigned char io_OptShowGebInfo;
 extern char str_menu_options_game[18];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c4a70: addresses read from its body (D18) */
 #define ADDR_774714 0x71d830

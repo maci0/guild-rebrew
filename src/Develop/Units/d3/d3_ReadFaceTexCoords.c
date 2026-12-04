@@ -1,14 +1,11 @@
-
-
-
 // SIZE 0x38
+#include "Develop/Units/vfs/vfs.h"
 typedef struct Face {
 	float uv[3][2];
 	int idx[3];
 	int rest[5];
 } Face;
 
-int __cdecl vfs_ReadDword(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443b10 */
 void __cdecl d3_ReadFaceTexCoords(void* r, char* o)

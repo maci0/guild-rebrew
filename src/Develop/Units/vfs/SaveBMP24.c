@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 
 typedef struct VFS_DIR VFS_DIR;
@@ -5,8 +6,6 @@ extern VFS_DIR* vfs_RootDir;
 #include "Develop/Units/vfs/vfs.h"
 unsigned int __cdecl vfs_fwrite(void* data, int size, int count, char* stream);
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* ptr);
 
 /* Inferred helper name; original operand-homed assembly is documented in
  * docs/msvc6-allocator.md and the target-scoped source evidence. */

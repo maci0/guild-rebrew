@@ -1,6 +1,5 @@
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_DialogCloseRequested;
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -10,7 +9,6 @@ extern int d2_WindowMetricsView[1];
 #define d2_Controls g_00f8f080
 #endif
 
-extern unsigned char gm_ActiveTownIndex;
 int __cdecl gm_FindOrAllocHeadSet(int, int);
 void * __cdecl ahm_GetDrawSlot(int);
 int __cdecl ahm_CalcRecipeScore(void *);
@@ -23,16 +21,12 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char *, int);
-void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl io_FormatTextBuffer(char *, int, ...);
 void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, void *, int, int, int);
 void __cdecl d2_SetElementEnabled(void *, int);
 int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(void *);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_DispatchAlchemyOrder(int, void *, int);
 void __cdecl d2_ShowGreenMessageBox(void *, char *, int);
 

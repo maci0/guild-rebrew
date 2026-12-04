@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 
-extern char gm_CannonLastUpdateTime[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4db650: addresses read from its body (D18) */
 #define ADDR_9A9200 0x9512c0
 #define ADDR_9A9204 0x9512c4

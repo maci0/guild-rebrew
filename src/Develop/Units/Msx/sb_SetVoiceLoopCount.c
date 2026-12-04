@@ -1,6 +1,4 @@
-extern int sb_WaveDriver;
-extern int sb_WaveDriver;
-
+#include "Develop/Units/Msx/msx.h"
 
 
 void __cdecl msx_SetSampleLoopCount(int, int);

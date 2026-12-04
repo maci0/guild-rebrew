@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct D2_SURFACE_COM D2_SURFACE_COM;
 typedef struct {
 	char pad0[0x8];
@@ -18,7 +19,6 @@ typedef struct {
 } D2_SURFACE_REC;
 
 int __cdecl d2_UnlockSurface(D2_SURFACE_REC*);
-void __cdecl m_FreeTracked(void*);
 
 
 /* ADDRESS: GOLDTL 0x00475f80 */

@@ -21,7 +21,6 @@ struct anim_406410 {
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 void __cdecl d3_SetAnimFrame(int h, struct anim_406410* a, int n);
-int __cdecl ch_FinishAnimation(char* ev);
 int __cdecl d3_GetContextIndex(char* p);
 void __cdecl d3_SelectSceneContext(int a, int b);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"

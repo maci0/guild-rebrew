@@ -1,4 +1,4 @@
-extern int cut_SkipMode;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int __cdecl d3snd_PlaySoundEffect(void);

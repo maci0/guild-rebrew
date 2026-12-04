@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 extern pos14_7f4c00 gm_GameTime;
 extern float g_662a94;
@@ -19,10 +20,8 @@ extern char g_6964f0[];
 
 int __cdecl gm_CanDeleteEntity(char*);
 int __cdecl gm_DecayServantHealth(char*);
-void __cdecl cm_RequestKillSpieler(int, int);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendCommandSyncField(int, int, char*, void*);
-void __cdecl cm_SendSetAttribute(void);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);

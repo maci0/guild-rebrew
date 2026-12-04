@@ -1,4 +1,4 @@
-extern char d2_WindowActiveView[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl d2_CloseWindow(int);

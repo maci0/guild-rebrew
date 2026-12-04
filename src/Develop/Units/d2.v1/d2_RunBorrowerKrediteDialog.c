@@ -1,7 +1,8 @@
 #include "d2_gui.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef unsigned short u16;
 typedef unsigned int   u32;
-extern int d2_CurrentWindowId, io_RightButtonReleased, d2_DialogCloseRequested;
 void* __cdecl d2_LoadForm(int a, int b, char* c);
 void __cdecl d2_CenterDialogWindows(int a);
 void __cdecl d2_SetForm(int a, int b);
@@ -10,11 +11,9 @@ void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl main_RunFrameLoop(void* a, int b);
 void __cdecl d2_CloseWindow(int w);
 int __cdecl d2_DestroyElement(int id);
-int __cdecl he_GetActiveKrediteByBorrower(int id, char* owner, char** out);
 int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
 int __cdecl d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
 void __cdecl d2_DestroyForm(int a);
-void __cdecl d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLDDE)
 #define BORROWER_WINDOW_STYLE 0xfbb3b8
 #define BORROWER_DIALOG_FRAME ((void*)0x589670)

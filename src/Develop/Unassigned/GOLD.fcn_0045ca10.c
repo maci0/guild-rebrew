@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl d3_UpdateNodeShadowMap(int, int, int);
 
-extern int d3_CurrentFloor;
 /* ADDRESS: GOLD 0x0045ca10 */
 void __cdecl d3_UpdateObjectShadowMaps(int obj)
 {

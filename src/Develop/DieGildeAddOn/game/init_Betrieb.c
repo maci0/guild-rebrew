@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_entity_type_table; /* 0x868050 */
-extern char* g_item_def_table;    /* 0x99ec10 */
-extern unsigned char gm_ActiveTownIndex;
 
 #pragma pack(push, 1)
 typedef struct init_Betrieb_Item {

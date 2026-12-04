@@ -1,9 +1,7 @@
-
-
-int __cdecl msx_FindWaveDriverIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-extern int msx_Initialized;
 int __cdecl msx_GetActiveSampleCount(int* input, int* out)
 {
 	int r = 0;

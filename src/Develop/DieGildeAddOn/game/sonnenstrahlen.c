@@ -1,4 +1,5 @@
 #include "sonnenstrahlen.h"
+#include "Develop/Units/d3/d3_object.h"
 
 #ifdef REBREW_GOLD
 #define fcn_00445600 d3_FindSceneObjectGold
@@ -18,7 +19,6 @@ void __cdecl StopSonnenstrahlen(char* objekt, int phase)
     SonnenstrahlenStartZeit = gm_GameTicks;
     SonnenstrahlenPhase = phase;
 }
-void __cdecl d3_UpdateSunRays(char*);
 
 #include "../../Units/d3/d3_camera.h"
 char* SonnenstrahlenObjekt = 0;

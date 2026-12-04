@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -11,7 +10,6 @@ extern int g_6acf80;
 extern int g_6acf84;
 
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
-void __cdecl main_FormatGameVersion(char*);
 
 #if defined(REBREW_GOLD)
 #define g_7e25a0 ((char*)0x75e760)

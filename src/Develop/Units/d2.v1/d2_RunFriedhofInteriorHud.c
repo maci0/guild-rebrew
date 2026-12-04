@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14b57fc;
@@ -8,11 +6,9 @@ extern int g_14b55f0;
 extern char g_6a99a8[];
 extern char g_6a998c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d2_OpenFriedhofFogDialog(int);
 
 /* ADDRESS: GOLDDE 0x00575ff0 */
 void __cdecl d2_RunFriedhofInteriorHud(int a)

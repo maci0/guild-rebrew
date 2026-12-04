@@ -25,7 +25,6 @@ extern double g_dbl_6653d8;
 extern double g_dbl_6653e0;
 extern double g_dbl_6653e8;
 
-float __cdecl gm_GetJusticeRating(void);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
 

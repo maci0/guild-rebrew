@@ -1,4 +1,4 @@
-extern int d2_TutorialPaused;
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDTL 0x0057e860 */
 /* ADDRESS: GOLDDE 0x00564650 */

@@ -1,14 +1,10 @@
-
-
-
 #include <stdlib.h>
 
 // SIZE 0x30
 #include "Develop/client_types.h"
+#include "Develop/Units/Msx/msx.h"
 typedef SOUND_VOICE Voice;
 
-extern int sb_WaveDriver;
-extern SOUND_VOICE sb_DummyVoice;
 Voice* __cdecl sb_AllocVoice(void);
 char* __cdecl sb_FindSampleByName(int a, int b);
 void __cdecl msx_SetSampleVolume(int h, int v);

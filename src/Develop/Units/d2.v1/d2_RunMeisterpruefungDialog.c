@@ -5,10 +5,9 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern int d2_CurrentWindowId;
-extern int d2_DialogCloseRequested;
 extern char* d2_CurrentWindow;
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -17,15 +16,11 @@ int __cdecl d2_SetForm(int, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_GetOppositeStatIndex(int);
 float __cdecl gm_CalcActionCompletionTime(int, int*);
-int __cdecl gm_MapEntityStatRange(int);
 void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_ResetUiInputAndBounds(void);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
 void __cdecl gm_AddTime(void*, int, int, int);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl io_FormatTextBuffer(char*, int, int);

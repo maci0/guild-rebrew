@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
 typedef struct VfsEntry {
@@ -13,7 +14,6 @@ typedef struct VfsEntry {
 } VfsEntry;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern FILE* g_772564;
 extern char g_102d040[];

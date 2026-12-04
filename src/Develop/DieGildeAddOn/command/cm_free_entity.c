@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #ifdef REBREW_GOLD
 #define VA_4C4DC0 0x4c4450
 #else
@@ -8,9 +9,6 @@
  * and stores through it after the call, which MSVC 6 only emits when the callee
  * is defined in the same translation unit. Both bodies live in this file. */
 
-extern int cm_LastEntityId;
-extern char cm_LastBuildingId[];
-extern char cm_LastObjectId[];
 
 /* ADDRESS: GOLD 0x004c4450 */
 /* ADDRESS: GOLDTL 0x004c4dc0 */

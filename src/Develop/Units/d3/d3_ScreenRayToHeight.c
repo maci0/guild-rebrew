@@ -1,10 +1,7 @@
-
-
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_ProjectionDist;
+#include "Develop/Units/d3/d3_object.h"
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-void __cdecl d3_NormalizeVector(float* v);
 
 void __cdecl d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
 {

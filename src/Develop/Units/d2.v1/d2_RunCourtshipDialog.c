@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 char* __cdecl he_StartHandlungSearch(int n, ...);
 char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int a1);
@@ -18,7 +19,6 @@ int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl gm_RandomMod(unsigned short n);
 void __cdecl cm_SendCopyEntityData(char* a);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 void __cdecl gm_AddTime(char*, int, int, int);
 int __cdecl gm_CheckEntityStock(char*, int, char);
 int __cdecl d2_ShowModalMessageBox(char*, int);
@@ -29,9 +29,7 @@ extern float flt_0_0;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_privillegien_werbung2[22];
-extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 
 #if defined(REBREW_GOLD)
 #define g_6628b0 (*(float*) 0x5eb790)

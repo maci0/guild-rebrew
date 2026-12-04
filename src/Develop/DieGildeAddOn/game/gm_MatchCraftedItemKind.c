@@ -6,7 +6,7 @@ typedef struct {
 #pragma pack(pop)
 // SIZE 0x41
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-extern char* lpObjektePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x005013c0 */
 int __cdecl gm_MatchCraftedItemKind(unsigned short* id)

@@ -3,9 +3,6 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_NACHRICHTEN_HS_11[19];

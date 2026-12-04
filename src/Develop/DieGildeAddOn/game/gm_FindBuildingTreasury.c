@@ -3,7 +3,6 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 
 
 char* __cdecl gm_GetGuildHall(int k);

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct
@@ -8,7 +9,6 @@ typedef struct
 } Tile;
 // SIZE 0x24d
 
-extern unsigned char* lpGebaeudePROT;
 
 /* ADDRESS: GOLDDE 0x004c23a0 */
 int __cdecl cut_GetBuildingCombatType(unsigned char* building)

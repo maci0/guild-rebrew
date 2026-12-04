@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 
@@ -15,7 +16,6 @@ int __cdecl d3_GetObjectEntity(char* p)
 extern unsigned short* g_772e98;
 
 void* __cdecl gm_GetEquippedCombatGear(char*);
-float __cdecl gm_GetEntityHealthRatio(char*);
 void __cdecl d3_SpawnBlutEffect(int, int, float, float, float, float);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <windows.h>
 #include <string.h>
 
@@ -6,7 +7,6 @@ extern char g_7e23ea[];      /* first name buffer (0x20) */
 extern char g_7e240a[];      /* family name buffer (0x20) */
 extern char io_LastKeyScancode;       /* last pressed key */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;        /* focused element id */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int* lb_LobbyPlayerList;        /* entity list head */
 extern int* d2_LobbyLocalPlayerEntry;        /* rejected entity */
@@ -20,7 +20,6 @@ extern unsigned char g_7e23e1; extern unsigned char g_7e23e2;
 extern int g_7e23e4;
 extern char g_7e23e8;
 extern char g_7e23e9;
-extern signed char gm_SelectedMissionIndex;
 extern int g_14abe74;
 extern int g_14abe78;
 extern int g_14abe80;
@@ -36,21 +35,15 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 int __cdecl d2_CreateRadioGroup(int, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl d2_SetSlotVisibility(int, int);
 char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_UpdateRadioGroup(int);
 int __cdecl d3_GetSceneEntry(int);
 int __cdecl cm_RequestClearSceneEntries(void);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl lb_GetPlayerList(void);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
-int __cdecl d2_RunChoosePlayerDialog(int, int);
 char* __cdecl itoa(int, char*, int);
 
 

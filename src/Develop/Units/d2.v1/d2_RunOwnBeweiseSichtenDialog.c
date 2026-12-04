@@ -1,14 +1,11 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char d2_WindowMetricsView[];
 
 #include <stdio.h>
 
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern char gm_EntitySlotTable[];
 
 typedef struct {
 	int x0;
@@ -36,7 +33,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ShowBeweiseDetails(unsigned short*, unsigned short*);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005c0020 */
 /* ADDRESS: GOLDDE 0x005a2460 */

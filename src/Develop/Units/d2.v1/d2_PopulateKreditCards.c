@@ -1,15 +1,8 @@
-
-
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #endif
-
-
-
-
-
-
 
 
 // SIZE 0x3cc
@@ -37,9 +30,7 @@ typedef struct
 } Screen;
 #endif
 
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 

@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_ActiveCamera;
 
 extern float g_1042150;
@@ -16,8 +17,6 @@ extern float g_1042190;
 extern float g_1042194;
 extern float g_1042198;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_FrameFaceCount;
-extern int d3_FrameVertexCount;
 
 extern unsigned int __cdecl d3_ProjectFloorCellBounds(int, int, int, int);
 extern unsigned char __cdecl d3_TestBoxAgainstFrustum(void*, char*, char*);
@@ -36,7 +35,6 @@ int __cdecl d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	float dx;
 	float dy;
 	float dz;
-
 
 
 	float* f;

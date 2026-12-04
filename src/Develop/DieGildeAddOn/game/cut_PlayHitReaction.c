@@ -1,8 +1,6 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short __cdecl gm_RandomMod(int n);
 void __cdecl d3_ScheduleActionTimer(char* o, int a, int b);
-int __cdecl cut_HandleUnitDefeat(char* o);
 void __cdecl d3_SpawnBlutEffect(int h, int n, float a, float b, float c, float d);
 int __cdecl cut_RandMod(int n);
 void __cdecl ch_QueuePlayAnimation(char* o, char* anim, int loop);

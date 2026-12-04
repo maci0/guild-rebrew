@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef struct Rec {
 	char type;
@@ -9,8 +10,6 @@ typedef struct Rec {
 // SIZE 0x41
 #pragma pack(pop)
 
-extern char* lpObjektePROT;
-extern unsigned char gm_ActiveTownIndex;
 
 unsigned short __cdecl gm_RandomMod(int);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);

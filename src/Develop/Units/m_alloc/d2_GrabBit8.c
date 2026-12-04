@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
@@ -19,9 +21,6 @@ extern char g_100eb80[];
 #define SHP_PITCH(p) (p)
 #endif
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void*);
-void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
 
 /* Lay out one text block: scan the 8-bit glyph rows for the used bounds,
    replace the two row markers with blanks, pack the glyph runs into the

@@ -1,6 +1,6 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct fcn_0046eda0_Surf fcn_0046eda0_Surf;
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
-void __cdecl d2_DrawAllSprites(void);
 extern void __cdecl fcn_0046d030(int, int, int, fcn_0046eda0_Surf *);
 extern void __cdecl RunBidirectionalPathSearch(void);
 extern int g_77250c;

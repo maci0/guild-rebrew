@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -15,7 +14,6 @@ typedef struct
 // SIZE 0x2f4
 
 extern char* d2_Controls;
-extern int d2_CurrentWindowId;
 extern char s_6ac948[];
 extern char s_68be7c[];
 

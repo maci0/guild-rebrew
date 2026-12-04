@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_6a69c8[];
 extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -9,7 +10,6 @@ extern char* cm_PacketDeltaBase;
 int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl d2_CheckActionBlocker(char*, int);
-float __cdecl gm_GetEntitySkill(char*, int);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 int __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
@@ -20,7 +20,6 @@ HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void __cdecl d3_EndCameraAndUiMode(void);
 float __cdecl gm_RandomFloat01(void);
 
 /* ADDRESS: GOLD 0x005a5a60 */

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct
 {
 	char* e;
@@ -12,15 +14,9 @@ typedef struct
 } Item;
 /* SIZE 0x38 */
 
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int d2_CurrentElementId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int g_14ce8d8;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_privillegien_werbung1[22];
 
@@ -31,12 +27,9 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_BuildPersonStatusDesc(Item*);
-int __cdecl gm_CalcWerbungSteps(int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-int __cdecl d2_RunWerbungDialog(unsigned short*);
-void __cdecl d2_SetGroupVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 

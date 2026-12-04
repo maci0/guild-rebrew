@@ -40,7 +40,6 @@ float __cdecl gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
 int __cdecl gm_GetLawEntry(int idx, PREDIGT_LAW_STAT* dst);
 int __cdecl gm_GetBuildingTechEffect(char* a, int b, int c);
 float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_CalcPersonWealth(unsigned short id);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl cm_RequestChangeFloat(int a1, int a2, float a3);
 float __cdecl gm_CalcSkillDuelScore(PREDIGT_ENTITY* a, PREDIGT_ENTITY* b, int k);

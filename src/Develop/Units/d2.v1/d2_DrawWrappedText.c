@@ -1,10 +1,7 @@
-
-
 #include <string.h>
 
 #include "Develop/Units/d2.v1/gold_gui.h"
 
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 
 void __cdecl d2_DrawWrappedText(int slot, int n, char* out)
 {

@@ -6,7 +6,6 @@
 extern float flt_0_0;
 extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
 extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 g_1041d20[6];
 typedef struct {
@@ -16,12 +15,9 @@ typedef struct {
 } Slot445f50;
 
 extern char g_1041d80[];
-extern int d3_SceneLightingColors[];
 
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
 void __cdecl UpdateSceneLighting(int a);
-char __cdecl d3_InterpolateObjectSlotCallback(int a, float* v);
-char __cdecl d3_ScaleNodeIntensityCallback(char* p, float* q);
 
 /* ADDRESS: GOLDTL 0x00445f50 */
 /* ADDRESS: GOLDDE 0x0043daf0 */

@@ -2,6 +2,8 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_fmt_s[];
 
 extern unsigned short gm_LocalPlayerSlot;
@@ -14,10 +16,8 @@ extern char g_7749e8;
 extern unsigned char gm_ClientModeFlags;
 extern char* g_7747b8;
 extern int g_100f884;
-extern int d2_DialogButtonAction;
 extern int g_14ce8d8;
 extern int g_6b5c8c;
-extern volatile int tb_TimerPaused;
 extern pos14_7f4c00 gm_GameTime;
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
@@ -35,11 +35,9 @@ void __cdecl sb_StopVoice(void*, int);
 void __cdecl gm_AddTime(void*, int, int, int);
 char* __cdecl cut_FindCutsceneById(int);
 int __cdecl cut_RemoveParticipant(int, int);
-void __cdecl cm_RequestRemoveCutsceneParticipant(int, int);
 int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 void __cdecl io_ClearInputState(void);
-void __cdecl d2_CloseActionPopup(char*);
 
 /* ADDRESS: GOLDTL 0x0055f590 */
 /* ADDRESS: GOLDDE 0x005457a0 */
@@ -134,10 +132,6 @@ done:
         }
         *(pos14_7f4c00*) (e + 0x44) = gm_GameTime;
         *(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-
-
-
-
 
 
         if (*(unsigned char*) (e + 0xf0) & 4) {

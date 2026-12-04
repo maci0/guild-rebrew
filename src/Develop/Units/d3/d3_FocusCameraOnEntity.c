@@ -5,11 +5,10 @@
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern float d3_UnitAxisVectors[3];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_SavedCameraPos[3];
-extern float d3_CameraTargetRotation[3];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* d2_SelectedBuilding;
@@ -33,11 +32,8 @@ typedef struct {
 } Ent;
 #pragma pack(pop)
 
-int __cdecl d3_GetObjectVerticalBounds(char* e, float* lo, float* hi);
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
-void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
 void __cdecl d3_TransformPoint(char* e, char* pos, float* out);
-float __cdecl d3_SampleAverageTerrainHeight(float* p);
 void __cdecl d3_FreeObjectAnimation(char* cam);
 void __cdecl d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
 

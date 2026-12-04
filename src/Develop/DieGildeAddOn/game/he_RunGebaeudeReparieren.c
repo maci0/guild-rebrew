@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern int gm_GameTime;
-extern char gm_EntitySlotTable[];
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_GetElapsedMinutes(void*, void*);

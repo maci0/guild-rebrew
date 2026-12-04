@@ -1,12 +1,9 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_696470[];
 extern char g_69645c[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char g_99f6a0[];
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int a, int b, char* s);

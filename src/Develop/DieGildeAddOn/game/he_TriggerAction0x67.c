@@ -1,8 +1,6 @@
-
-
-
 // SIZE 0xf8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -29,7 +27,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
 extern float g_6629c0;
-extern float g_6628cc;
 extern float flt_1_0;
 
 unsigned short __cdecl gm_RandomMod(int);

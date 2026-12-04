@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern char str_7A[4];
 extern char str_6A[4];
@@ -119,7 +120,6 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_TurnBookPagesForward(char*);
 void __cdecl d2_TurnBookPagesBack(char*);
-int __cdecl d2_PromptSoeldnerAmountDialog(void);
 int __cdecl gm_ConvertUnitsToAmount(int, int);
 int __cdecl gm_CheckEntityStock(void*, int, int);
 void __cdecl cm_SendLogAction(int);
@@ -140,10 +140,7 @@ int __cdecl io_FormatTextBuffer(char*, char*, ...);
 int __cdecl gm_GetEntityRelation(int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
 int __cdecl d2_CreateRadioGroup(int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d3_CloseBookPagerDialog(char*);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_CheckEntityType(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_Buch[5];

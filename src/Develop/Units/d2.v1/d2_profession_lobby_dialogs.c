@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char pad0[0x5c];
@@ -10,11 +11,8 @@ typedef struct
 	char pad1d4[0x2f4 - 0x1d4];
 } Ctl;
 
-extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_14a5ad8[];
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6a3f8c[];
@@ -25,21 +23,12 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateRadioGroup(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ShowChooseProfessionDialog(void);
 void __cdecl d2_UpdateRadioGroup(int);
 char __cdecl gm_GetRangeStatId(int, int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_win.h"
-
-
-
-
-
-
-
 
 
 extern int d2_NetLobbyForm;
@@ -50,13 +39,10 @@ extern int g_774a38;
 extern char* d2_LobbyLocalPlayerEntry;
 extern char* g_14b5d58;
 
-char* __cdecl d2_GetCurrentTextLogRecord(void);
-char* __cdecl d2_NextTextLogRecord(void);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
 int __cdecl sprintf(char*, const char*, ...);
-void __cdecl d2_UpdateWindowScroll(int);
 
 #if defined(REBREW_GOLD)
 #define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_04c)

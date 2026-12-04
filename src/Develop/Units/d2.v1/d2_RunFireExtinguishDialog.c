@@ -5,9 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern int d2_DialogCloseRequested;
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 int __cdecl d2_LoadForm(int, int, char*);

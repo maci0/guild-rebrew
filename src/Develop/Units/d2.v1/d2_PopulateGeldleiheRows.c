@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char pad0[0x18];
@@ -32,11 +31,8 @@ typedef struct
 	int width;
 } Screen;
 
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern char* d2_Controls;
 extern int d2_ObjektNameTable[];
-extern char gm_TownTable[];
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddWindowField(int, int, int, int, int);

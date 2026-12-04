@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Unassigned/unassigned.h"
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl rt_CountRoutePoints(char*);
 unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
 
 

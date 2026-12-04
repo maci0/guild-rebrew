@@ -17,7 +17,6 @@ void __cdecl d3_TransformPoint(void* dev, void* pos, void* out);
 int __cdecl d2_CreateElement(int x, int y, int a3);
 void __cdecl d2_DestroyElement(int kind);
 int __cdecl gm_FindHeadIconIndex(char* name);
-int __cdecl gm_MapEntityStatRange(int arg);
 int __cdecl main_RunFrameLoop(int task, int time);
 
 #if defined(REBREW_GOLD)
@@ -126,7 +125,6 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 	}
 
 	obj = 0;
-
 
 
 	while (main_RunFrameLoop(MODEL_SELECTION_CALLBACK, 0x12d6)) {

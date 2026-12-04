@@ -1,10 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
 extern char* gm_MarketEntity;  /* 0x773d78 */
 extern int g_14abc14;
-extern int d2_CurrentWindowId;    /* 0x772514 */
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_WorkerOverlayCartCount;
-extern char str_dollar_C[];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];

@@ -1,5 +1,3 @@
-
-
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
@@ -28,11 +26,7 @@ extern int g_7e4304;
 extern int g_7e4308;
 extern int g_7e430c;
 extern int g_7e4310;
-extern char* ch_ContextCharacters[32];
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d3_ActiveScene;
 #include "Develop/Units/d3/d3_camera.h"
 extern float g_1052c00[16];
 

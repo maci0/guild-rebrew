@@ -1,8 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int  __cdecl d2_RunProfessionSelectDialog(void*, void*);
-extern char str_fmt_s[];
 void __cdecl io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e31c0 */

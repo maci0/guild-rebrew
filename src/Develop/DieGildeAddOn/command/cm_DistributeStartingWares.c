@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x85
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	char pad0[4];
 	int id;
@@ -10,15 +8,11 @@ typedef struct {
 } Figure;
 
 extern int g_7e1fa0[];
-extern unsigned char gm_ActiveTownIndex;
 extern int g_7747f8;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
 unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_PollCommandQueue(void);
 void __cdecl ls_ID2Ptr(void);
 int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
@@ -27,7 +21,6 @@ void __cdecl cm_RequestMoveCredits(int, int, char, int);
 Figure* __cdecl cm_GetCommandResult(int);
 
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004fc4a0 */
 void __cdecl cm_DistributeStartingWares(int count, int size, int* faces)

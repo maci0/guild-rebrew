@@ -5,7 +5,6 @@
 
 char* __cdecl fcn_00423a50(int);
 
-char* __cdecl sbs_GetNextSample(char* p, char* buf, int size);
 
 /* ADDRESS: GOLDTL 0x00423f60 */
 int __cdecl sbs_RenameRootSample(int a1, char* src)

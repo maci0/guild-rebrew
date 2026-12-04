@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern int io_RightButtonReleased;
-extern char gm_EntityIdField[];
 /* Dialog message loop for 0x6ac5d8: validates the click id through
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
    cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
@@ -75,7 +73,6 @@ void __cdecl d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction == 2) {
-
 
 
 			if (gm_CheckEntityStock((gm_EntitySlotTable +

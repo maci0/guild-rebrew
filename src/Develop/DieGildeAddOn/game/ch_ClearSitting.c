@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* TL character helper, not a command handler. Clears the sitting flag
  * (bit 0x10 of the byte at +0x8c, the bit CharacterSitting returns) and
  * releases the seat object held at +0x74. The name is inferred; no string
  * names this function. */
 
-void __cdecl ch_EnsureCharacterMeshes(char*);
-void __cdecl d3_RemoveObjectAnimation(char*, char*);
 
 /* ADDRESS: GOLDDE 0x00405700 */
 void __cdecl ch_ClearSitting(unsigned char* ch)

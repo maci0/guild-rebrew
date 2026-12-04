@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 typedef struct {
 	int v[9];
 } blk24;
@@ -20,7 +21,6 @@ void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
 unsigned int __cdecl cut_RandMod(unsigned int);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
 int __cdecl gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
-int __cdecl cm_RequestChTalkAction(char*, int, int, char*);
 void __cdecl gm_ResolveDuelHit(void);
 void __cdecl cut_FinishBombThrow(void);
 void __cdecl cut_FinishPotThrow(void);

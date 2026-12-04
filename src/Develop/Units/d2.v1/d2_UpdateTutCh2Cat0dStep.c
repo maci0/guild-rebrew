@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
-extern unsigned char* lpGebaeudePROT;
 
 /* ADDRESS: GOLDDE 0x00564ff0 */
 int __cdecl d2_UpdateTutCh2Cat0dStep(int* m)

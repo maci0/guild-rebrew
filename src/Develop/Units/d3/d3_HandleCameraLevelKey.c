@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x8
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	void* fn;
 	int arg;
@@ -12,7 +10,6 @@ extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int main_FrameHandlerStack[];
 
-void __cdecl d2_RunWorldHudLoop(void);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 #include "Develop/Units/d3/client_scene_transform.h"
 void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);

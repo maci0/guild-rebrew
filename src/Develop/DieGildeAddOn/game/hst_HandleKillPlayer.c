@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityHealth(char*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
 
 /* ADDRESS: GOLD 0x004b05e0 */

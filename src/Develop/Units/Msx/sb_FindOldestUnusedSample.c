@@ -1,8 +1,7 @@
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 extern char* sb_BankListHead;
 
 char* __cdecl sb_FindVoiceBySample(int key, int* idx);
-int __cdecl msx_GetSampleStatus(int a1);
 
 #if defined(REBREW_GOLD)
 #define SB_UNUSED_FALLBACK ((char*) 0x01460a60)

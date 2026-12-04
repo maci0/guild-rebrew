@@ -1,4 +1,4 @@
-void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl fcn_0045d680(void *p, int flag);
 extern int gm_GameTicks;
 /* ADDRESS: GOLD 0x0045da20 */

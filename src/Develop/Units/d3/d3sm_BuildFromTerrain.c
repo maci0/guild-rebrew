@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl d3sm_GetCellMaterial(int x, int y, int* img);
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDE 0x0044f460 */

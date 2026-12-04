@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl _strcmpi(const char*, const char*);
-extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(int, char*, int, void*, void*);
 int __cdecl d3_FindSceneObjectMatchCallback(char*, char**);

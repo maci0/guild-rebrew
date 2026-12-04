@@ -1,8 +1,6 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern int d3_SceneRenderLock;
 extern float g_1040d00[0x400];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6b8700;

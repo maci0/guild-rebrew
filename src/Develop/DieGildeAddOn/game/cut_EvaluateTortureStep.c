@@ -1,9 +1,7 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern double dbl_0_75;
 
 char* __cdecl gm_LookupTortureRecord(int);
-float __cdecl cut_RandFloat(void);
 int __cdecl cut_RandMod(int);
 
 /* ADDRESS: GOLDTL 0x00493920 */

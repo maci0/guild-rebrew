@@ -1,6 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char * ch_ActionQueuePool;
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void __cdecl ch_ValidateQueueTable(void)

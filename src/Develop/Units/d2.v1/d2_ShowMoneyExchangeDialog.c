@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* Dialog pump at 0x005a59d0. */
 
 typedef struct {
@@ -11,7 +12,6 @@ typedef struct {
 	int x18;
 } Lrow;
 
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
@@ -23,18 +23,10 @@ extern char g_6aacac[];
 extern int g_14ab710;
 extern int g_14ab718;
 extern int g_14ab6fc;
-extern int io_RightButtonReleased;
 extern char d2_HoverTextBuffer;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentElementId;
-extern double dbl_0_01;
-extern char gm_EntityIdField[];
 
-void __cdecl ResetDisplayCounters(void);
-int __cdecl CountDisplayCounters(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_GetWindowListItem(int, int, int);
@@ -54,12 +46,7 @@ int __cdecl d2_PopulateInventoryGrid(int, void*, int, int, int);
 int __cdecl d2_FindSelectedListRow(void*);
 int __cdecl d2_CountActiveListRows(void*);
 int __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_ScrollWindow(int, int, int);
 int __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetElementImage(int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_ClearSelectedControl(void);
-int __cdecl gm_TradeUnitsToAmount(int, int);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_SendLogAction(char*);
 int __cdecl cm_SendTraceEnd(char*);

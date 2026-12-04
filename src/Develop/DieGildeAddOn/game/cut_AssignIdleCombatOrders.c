@@ -1,5 +1,3 @@
-
-
 typedef struct {
 	int id;
 	int f4;
@@ -14,12 +12,10 @@ typedef struct {
 // SIZE 0x2c
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned short* cut_CombatDefenderEntity;
+#include "Develop/DieGildeAddOn/command/command.h"
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cut_AssignCombatUnitOrder(char*, char*);
 
 void __cdecl cut_AssignIdleCombatOrders(char* team)
 {

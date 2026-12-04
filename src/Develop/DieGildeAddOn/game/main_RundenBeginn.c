@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/net/net.h"
 extern char g_85a0a2[];
 extern char str_empty[];
 extern int g_774950;
 extern char gm_SlotTableKindView[];
-extern int nt_ClientSocket;
 /* Round-begin HUD refresh: walks the entity slot table and attaches the role,
  * action, office and building icons of each visible entity. */
 
@@ -18,10 +19,7 @@ int __cdecl gm_GetBuildingTechEffect(int a1, int a2, int a3);
 void* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 void* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl he_SumEventValuesForSubject(int id);
-void __cdecl cm_RequestModifyHealth(int a1, int a2);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl nt_FormatPacketStats(void);
-void __cdecl nt_ResetPacketStats(void);
 int __cdecl sprintf(char* out, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x0053fc80 */

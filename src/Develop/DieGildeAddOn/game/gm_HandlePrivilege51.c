@@ -1,4 +1,4 @@
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);
 void __cdecl d2_ShowPrivilegMessage(void* buf, int a, char* b);
 

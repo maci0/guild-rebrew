@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -11,7 +12,6 @@ typedef struct Msg {
 } Msg;
 // SIZE 0x18
 
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_FindRecordById(int);
 char* __cdecl gm_SearchTable67(int);

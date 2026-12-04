@@ -1,4 +1,4 @@
-int __cdecl d2_ReleaseQuadVertexBuffer(void);
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 /* ADDRESS: GOLDTL 0x0047c4b0 */

@@ -8,9 +8,8 @@ struct ACTIVE_VOICE_NODE {
 // SIZE 0x10
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-void __cdecl d3snd_SetVoiceFlag0x10(int*, int);
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 
 /* ADDRESS: GOLDTL 0x004c0a10 */

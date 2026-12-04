@@ -2,9 +2,7 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
 extern float flt_1;
-extern double dbl_5_0;
 extern double dbl_1_0;
 
 char* __cdecl gm_FindCityItemHolder(int id);

@@ -1,18 +1,10 @@
-
-
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int d2_CurrentWindowId;
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 
 void __cdecl d2_AddElementToWindow(int, int, int, int);
 

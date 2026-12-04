@@ -1,9 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int d2_CurrentWindowId;
-extern char* d2_Controls;
-extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -22,7 +19,6 @@ int __cdecl d2_GetFormWindow(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl io_ClearInputState(void);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl main_RunFrameLoop(void* fn, int arg);
 #include "Develop/Units/d2.v1/d2_gui.h"

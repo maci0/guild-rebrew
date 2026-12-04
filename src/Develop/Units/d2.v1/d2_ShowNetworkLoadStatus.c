@@ -1,8 +1,8 @@
-extern char str_dollar_C[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_7e1d40;
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_RenderAndPresentFrame(void);
 
 /* ADDRESS: GOLD 0x00510e50 */
 /* ADDRESS: GOLDTL 0x00514570 */

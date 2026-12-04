@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d3/d3_object.h"
 
-int __cdecl d3_FindFreeSceneContext(void);
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"

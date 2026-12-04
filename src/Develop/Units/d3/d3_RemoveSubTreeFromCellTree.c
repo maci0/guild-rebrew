@@ -1,7 +1,4 @@
-
-
-
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_VisitSceneObjects(int, int, int, int, int);
 char __cdecl d3_RemoveObjectFromCellTree(char*, char*);

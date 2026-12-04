@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -18,8 +19,6 @@ typedef struct F8 {
 
 extern float g_664368;
 extern float g_66436c;
-extern float g_6628d8;
-extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 int __cdecl gm_ResolveEntityById(void** out, int a, int b, int c);
@@ -29,7 +28,6 @@ int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
 float __cdecl gm_GetCityStatsSummary(char* p);
 unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_GetTypeProductValue(int n);
 
 /* ADDRESS: GOLDTL 0x0049d930 */
 /* ADDRESS: GOLDDE 0x0048c360 */

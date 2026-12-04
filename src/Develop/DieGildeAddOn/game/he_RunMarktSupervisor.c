@@ -13,13 +13,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
-
-
-
 /* one market slot record, 0x80 bytes */
 typedef struct {
 	unsigned short id;
@@ -52,7 +45,6 @@ extern float flt_0_0;
 extern float g_662948;
 
 
-extern double dbl_3_0;
 extern double g_6629c8;
 extern double dbl_0_75;
 extern double g_664468;
@@ -70,10 +62,8 @@ int __cdecl gm_RandomMod(unsigned short);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int __cdecl cm_SendMarktSlotDelta(MarktSlot*, unsigned char);
-float __cdecl gm_CalcMarketSlotPrice(int, int);
 char* __cdecl gm_FindKind47ByOwner(int);
 void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl he_SetActionSubject(char*, int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54e0a0: addresses read from its body (D18) */

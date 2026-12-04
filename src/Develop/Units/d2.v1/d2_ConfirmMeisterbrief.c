@@ -1,12 +1,10 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
-
-
-
 
 
 // SIZE 0xe
@@ -53,7 +51,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char* sv_SelectedBuilding;
 extern char s_6aca6c[];
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -68,7 +65,6 @@ char* __cdecl he_fn_Handlung(void);
 int __cdecl gm_CheckEntityType(unsigned char*);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ResetSelectionAndInput(void);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);

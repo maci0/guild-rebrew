@@ -12,8 +12,6 @@ extern unsigned char g_slot_table[2];
 extern char str_empty[];
 
 BUILDING_RECORD* __cdecl gm_SearchStruct(void);
-char* __cdecl gm_AllocObjekt(int, int, int);
-char* __cdecl gm_AllocRaum(char*, int);
 char* __cdecl gm_SetupEntityQuery(char*);
 char* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_CheckEntityType(char*);

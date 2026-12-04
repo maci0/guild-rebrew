@@ -1,20 +1,15 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int g_7f4c06;
 
 
-
 int sprintf(char*, const char*, ...);
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ClearSceneState(void);
 void __cdecl gm_LoadCityMap(char*);
 void __cdecl ls_SaveGame(char*, char*, int);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl gm_ResetAllEntities(void);
-void __cdecl gm_CleanupObjectEntities(void);
-void __cdecl d3_ClearAllSceneContexts(void);
-int __cdecl main_GetLanguage(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x00520aa0 */

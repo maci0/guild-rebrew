@@ -1,7 +1,4 @@
-
-
-extern short io_ActiveCursorX;
-extern int io_PolledCursorState[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int io_ActiveInputState[];
 
 /* ADDRESS: GOLDDE 0x00410330 */

@@ -1,8 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl msx_FindWaveDriverIndex(int);
-extern int msx_Initialized;
 __declspec(dllimport) int __stdcall AIL_digital_handle_reacquire(int);
 __declspec(dllimport) int __stdcall PostMessageA(int, unsigned int, int*, int);
 

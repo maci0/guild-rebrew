@@ -1,8 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 int __cdecl amt_SendSameOfficeCommand(char*, int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x005b8e30 */

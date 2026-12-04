@@ -1,3 +1,4 @@
+#include "Develop/Unassigned/unassigned.h"
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
@@ -35,7 +36,6 @@ extern char str_empty[];
 
 LRESULT CALLBACK VideoWindowProc(HWND, UINT, WPARAM, LPARAM);
 char* __cdecl AllocVideoListNode(void);
-void __cdecl ReleaseVideoInterfaces(char*);
 void __cdecl FreeVideoListNode(char*);
 
 /* Creates the MOVIEWNDCLASS movie window for a file, opens the DirectShow

@@ -2,7 +2,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* txt_TextEntries[];
-extern unsigned char gm_ActiveTownIndex;
 extern char gm_CityDisplayNames[];
 
 int __cdecl sprintf(char*, const char*, ...);

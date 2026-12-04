@@ -1,5 +1,5 @@
-void __cdecl d3_UnlinkSkyLayer(char* owner, char* node);
-void __cdecl m_FreeTracked(void* p);
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x0045da90 */
 void __cdecl d3_DestroySky(char* owner)

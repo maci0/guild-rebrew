@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_85a224[];
 #include "Develop/client_types.h"
 typedef struct { unsigned char kind, unknown01[0x24c]; } BuildingProto5167c0;
@@ -17,16 +18,12 @@ extern char d3_CurrentSeason;
 extern char g_6b8061;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-extern int evt_ActiveContextId;
 extern int g_6b86d8;
-extern int d3_ActiveScene;
 extern float g_67a964;
 
 int __cdecl gm_GetSeason(char*);
 int __cdecl gm_GetBuildingTypeCategory(int);
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl d3_SetInteriorLightingDefaults(void);
-void __cdecl d3_SetExteriorLightingDefaults(void);
 char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
 char __cdecl d3_SetSubtreeVisible(int, unsigned char);
 int __cdecl gm_CheckEntityType(char*);

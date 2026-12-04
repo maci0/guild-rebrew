@@ -1,14 +1,12 @@
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_6a25b4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
 
 
 void __cdecl d2_DestroyForm(int);
 
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_UpdateSelectionPanels(void);
 
 /* ADDRESS: GOLDDE 0x005134e0 */
 void __cdecl d2_RestoreHudAfterDialog(void)

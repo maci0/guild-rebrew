@@ -3,10 +3,7 @@
 extern char str_8A[4];
 extern char str_s_i[6];
 extern char str_pay_worker[11];
-extern int d2_DialogCloseRequested;
 extern int gm_GameTimeSliceDword;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 /* Personnel/mercenary book controller. Native extent 0x005b6300..0x005b787b
  * (5499 bytes, chkstk frame 0x1a4c, no frame pointer).
  *
@@ -130,7 +127,6 @@ void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 void __cdecl d2_DestroyElement(int);
 
 int __cdecl d2_CanCloseWindowDuringTutorial(void);
-void __cdecl d2_UpdateWorkerOverlaySlots(int, int);
 void __cdecl d2_HandleBookPageButton(int);
 void __cdecl d2_TurnBookPagesForward(int);
 void __cdecl d2_TurnBookPagesBack(int);
@@ -150,17 +146,10 @@ int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl gm_CalcBuildingRoundBalance(int, int, void*);
 int __cdecl d2_CreateRadioGroup(void);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
-void __cdecl d2_UpdateGauge(int, int, int);
-void __cdecl d2_PopulateBookActionGauge(int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(int, int);
 int __cdecl fcn_004c53b0(void);
 int __cdecl gm_CollectBuildingObjectSlots(int, void*);
-int __cdecl d2_PromptSoeldnerAmountDialog(void);
 int __cdecl gm_ConvertUnitsToAmount(int, char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Buch[5];
@@ -169,7 +158,6 @@ extern char str_Buch_Personalbuch_1_Diebesgilde[32];
 extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
 extern char str_Buch_Personalbuch_4[20];
-float __cdecl gm_GetTypeWageBase(unsigned char*, int, int, int);
 int __cdecl gm_CheckEntityStock(int, int);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);

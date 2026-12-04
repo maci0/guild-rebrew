@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern char* d2_VisitedBuilding;
-extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 

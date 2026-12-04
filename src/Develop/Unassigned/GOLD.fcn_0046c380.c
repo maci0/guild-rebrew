@@ -1,5 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl fcn_0046c280(int, int, int, int, int);
-int __cdecl d2_AddWindowChild(int, int);
 
 /* ADDRESS: GOLD 0x0046c380 */
 int __cdecl d2_AddWindowRawElement(int a, int b, int c, int d, int e, int i)

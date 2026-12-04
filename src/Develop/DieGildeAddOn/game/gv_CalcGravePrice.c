@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 #include <stdlib.h>
 
-extern unsigned char gm_ActiveTownIndex;
 extern float g_6652d8[];
 
 int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);

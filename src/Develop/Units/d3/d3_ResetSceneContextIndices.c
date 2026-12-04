@@ -1,7 +1,4 @@
-extern char init_SceneContextIndices[];
-extern char init_SceneContextIndices[];
-extern signed char d3_BuildingCategorySceneIndices[];
-extern signed char d3_BuildingCategorySceneIndices[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x0050d460 */
 /* ADDRESS: GOLDTL 0x00510900 */

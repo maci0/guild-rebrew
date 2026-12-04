@@ -1,15 +1,12 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 extern char d3_Universes[];
-extern int d3_CurrentContextIndex;
-extern int g_67530c;
-extern int g_675310;
 
 void __cdecl ReportClientMessage(const char* msg);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* __cdecl d3_FindSceneObject(char* a, int b, char* c, char* d);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-int __cdecl ch_MoveCharacter2Universe(char* obj, void* universe);
 char __cdecl SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 extern char str_ch_Move2Universe_invalid_combination_of_ids_and_2[117];

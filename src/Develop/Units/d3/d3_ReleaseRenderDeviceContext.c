@@ -1,4 +1,6 @@
 #include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_LastReleaseRefCount[];
 typedef struct {
 	int (*f0)(void);
@@ -7,8 +9,6 @@ typedef struct {
 } D3_RENDER_CTX_VTBL;
 /* SIZE 0xc */
 
-void __cdecl d3_ReleaseTexture(int);
-void __cdecl m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x0043bcf0 */
 /* ADDRESS: GOLDDE 0x004349b0 */

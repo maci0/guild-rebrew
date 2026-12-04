@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 extern unsigned char gm_ActiveTownIndex; extern double dbl_2_0; extern double dbl_0_01; extern void* __cdecl gm_LookupEntityRecordById(unsigned int);

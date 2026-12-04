@@ -1,6 +1,5 @@
-
-
 // SIZE 0x3
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -22,7 +21,6 @@ typedef struct {
 
 extern int d3_ActiveScene;
 extern int main_LoopFlags;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6abad8[];
@@ -41,13 +39,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_SetFormVisibility(int k, int flag);
-void __cdecl d2_ShowSmapDiagnostics(void);
-void __cdecl d2_ShowScriptMemory(void);
-void __cdecl d2_ShowMemoryStats(void);
-void __cdecl d2_ShowLagerInventoryDebug(void);
-void __cdecl d2_RunTheatreCutscenePicker(void);
-void __cdecl d2_ShowPlayerObjektCounts(void);
-void __cdecl d2_ShowCharacterActionDebug(void);
 void __cdecl d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
 void __cdecl d2_DestroyForm(int);
 

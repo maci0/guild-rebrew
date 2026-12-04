@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <stdlib.h>
 
-void __cdecl d3_NormalizeVector(float *v);
 
 /* Native Gold emitter count/color precede the add-on fields by eight bytes. */
 #if defined(REBREW_GOLD)

@@ -1,29 +1,23 @@
 #include <stdio.h>
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_dollar_C[];
 extern char g_10161b4[];
 extern char g_1016198[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void __cdecl msx_SetFadeDuration(int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl gm_GetBardEventEntry(unsigned short);
-unsigned short __cdecl d2_GetBardPoemTextId(unsigned short, unsigned short);
-int __cdecl gm_CalcBardPoemCost(unsigned short*);
 void __cdecl gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl main_RunFrameLoop(void*, int);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch();

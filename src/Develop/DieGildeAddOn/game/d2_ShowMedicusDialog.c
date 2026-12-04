@@ -1,21 +1,16 @@
-
-
-
 #include <stdlib.h>
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char s_6acc44[];
 extern char s_679060[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl cm_RequestChangeBits(int, int, int, int, int);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 int __cdecl gm_CureRandomAffliction(unsigned char*);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -26,7 +21,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CheckActionBlocker(unsigned char*, int);
 int __cdecl gm_CheckEntityStock(unsigned char*, int, char);
 void __cdecl io_FormatTextBuffer(char*, ...);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl main_RunFrameLoop(void*, int);

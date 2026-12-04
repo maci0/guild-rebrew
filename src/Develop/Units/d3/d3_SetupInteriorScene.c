@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 // SIZE 0x61
 typedef struct {
@@ -24,10 +22,7 @@ typedef struct {
 	int shown;
 } Contact;
 
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
 
 void* __cdecl gm_QueryEntities(int, int, int, ...);
 Contact* __cdecl d3_FindSceneObject(int, int, int, char*);
@@ -42,7 +37,6 @@ void __cdecl d3_UpdateTerrainSeasonTextures(void);
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_ApplySceneLightingPreset(void);
 
 /* ADDRESS: GOLDDE 0x005016c0 */
 void __cdecl d3_SetupInteriorScene(Player* p, void* unit)

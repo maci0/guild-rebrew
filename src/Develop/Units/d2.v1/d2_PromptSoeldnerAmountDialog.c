@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct
 {
@@ -6,15 +7,10 @@ typedef struct
 } Player;
 // SIZE 0x21c
 
-extern int main_LoopFlags;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char io_LastKeyScancode;
 extern int g_14abbf4;
-extern int io_RightButtonReleased;
 extern char s_68d704[];
 
 int __cdecl gm_CheckEntityStock(Player*, int, char);

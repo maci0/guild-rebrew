@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6b23a4;
-extern char gm_TownTable[];
 extern int g_6b25b0;
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,8 +9,6 @@ extern int g_6b25b0;
 
 extern char str_empty[];
 
-int __cdecl io_ParseCsvIntList(char*, int*, int);
-int __cdecl gm_FindGebaeudePrototypeByName(const char*);
 int __cdecl _isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x00517250 */

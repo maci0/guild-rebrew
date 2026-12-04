@@ -2,16 +2,10 @@
 #include "Develop/Units/Msx/msx.h"
 
 
-
-
-extern int msx_MusicEnabled;
 extern float g_6819b0;
 extern float flt_0_0;
-extern int msx_MusicOverrideActive;
 extern int d3snd_AmbientEnabled;
-extern int msx_SavedTrackState;
 
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 
 /* ADDRESS: GOLDDE 0x004b0770 */
 void __cdecl msx_OverrideMusicTrack(char* snd)

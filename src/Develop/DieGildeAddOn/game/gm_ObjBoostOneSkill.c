@@ -1,11 +1,10 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 void __cdecl gm_GenerateShuffledIndices(int, int*);
-void __cdecl cm_RequestUpdateResidenceDecor(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bea80 */
 int __cdecl gm_ObjBoostOneSkill(unsigned char* e, int* action)

@@ -1,4 +1,4 @@
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);

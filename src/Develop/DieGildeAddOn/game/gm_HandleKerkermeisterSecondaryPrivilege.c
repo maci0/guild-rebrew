@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern char str_fmt_s[];
 
 #pragma intrinsic(memset)
 

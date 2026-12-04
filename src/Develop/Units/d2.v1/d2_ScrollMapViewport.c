@@ -1,7 +1,5 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_774a58;
 extern int g_774a4c;

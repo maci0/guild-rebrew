@@ -22,10 +22,8 @@ typedef List8c_102cbc8 List8c;
 
 extern char g_772f74;
 extern int main_LoopFlags;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char* d2_Controls;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
 extern char io_LastKeyScancode;
@@ -36,13 +34,9 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CreateRadioGroup(int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_BringFormToFront(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x004e53e0 */

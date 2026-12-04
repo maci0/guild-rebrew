@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_0063319c;
 extern int* sb_BankListHead;
 extern char sb_NullSampleBank[];
 #include <stdio.h>
 #include <string.h>
 extern char sb_LogBuffer[256];
-extern int MemUsed;
 char* __cdecl sb_FindBankByPath(char*);
 char* __cdecl sb_GetLastBank(void);
 void* __cdecl m_alloc(unsigned int, char*);

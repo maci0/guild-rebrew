@@ -1,6 +1,3 @@
-
-
-
 typedef struct Ent {
 	char pad0[2];
 	unsigned char kind;
@@ -24,11 +21,12 @@ typedef struct Cmd {
 #include "offer.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int g_7f4c06;
 extern int g_7f4c0a;
-extern unsigned char gm_ActiveTownIndex;
 
 char* __cdecl gm_LookupSpecialObject(int);
 double __cdecl gm_RandomFloat01(void);
@@ -39,9 +37,7 @@ int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned sho
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl gm_TryRecordCrime(int, int, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bd4b0 */
 int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)

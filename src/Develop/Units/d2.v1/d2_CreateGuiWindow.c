@@ -1,14 +1,13 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern GOLD_GUI_WINDOW g_00f8f120[];
-extern GuiEnt* g_00f8f080;
 extern short g_005fe73c;
-extern int d2_CurrentWindowId;
-void* __cdecl m_alloc(unsigned int, const char*);
 int __cdecl gfx_CreateSurface(int*, int);
 void __cdecl d2_ClearSurface(int);
-int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_AddElementToWindow(short, short, int, int);
 #define I32(p) (*(int*)(p))
 #define U16(p) (*(unsigned short*)(p))

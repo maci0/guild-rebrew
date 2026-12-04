@@ -13,7 +13,6 @@ typedef struct {
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ahm_CheckFlag(void* p);
 int __cdecl ahm_FindRecipeSlot(void* p, int id);
 int __cdecl cm_RequestAhmCommand(void* m);
 

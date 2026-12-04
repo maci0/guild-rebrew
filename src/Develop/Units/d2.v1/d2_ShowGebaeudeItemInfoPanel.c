@@ -1,10 +1,5 @@
-
-
 // SIZE 0x3cc
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
-
-
 
 
 // SIZE 0x2f4
@@ -53,7 +48,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
 unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
 int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
-int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
 
 /* ADDRESS: GOLDDE 0x00516be0 */
 void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short* item)

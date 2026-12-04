@@ -1,4 +1,4 @@
-extern char g_68b0d8[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl sprintf(char *, const char *, int);
 int __cdecl ch_FindCharacterByName(char *);
 int __cdecl ch_QueuePlayAnimation(int, char *, int);

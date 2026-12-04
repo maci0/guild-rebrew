@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct VfsEntry {
 	char name[0x30];
 	int offset;
@@ -12,9 +13,7 @@ typedef struct VfsEntry {
 } VfsEntry;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ResourceOffset;
 
 void __cdecl d2_Show(int idx, int arg);
 

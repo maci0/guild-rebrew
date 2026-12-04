@@ -1,7 +1,4 @@
-
-
-
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 extern char* g_14cbbe4;
 extern char g_14cbc20[];
 extern int g_6b7d70;

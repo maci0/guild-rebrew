@@ -1,12 +1,11 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int __cdecl he_RegisterHandler(int, void (__cdecl*)(void), void (__cdecl*)(void));
 void __cdecl he_StartAssassinAction(void);
 void __cdecl he_RunAssassinAction(void);
 void __cdecl he_StartAction0x9a(void);
-void __cdecl he_FreeActionEvent154Thunk(void);
 
 /* ADDRESS: GOLDDE 0x0055ca10 */
 int __cdecl he_RegisterAssassinHandlers(void)

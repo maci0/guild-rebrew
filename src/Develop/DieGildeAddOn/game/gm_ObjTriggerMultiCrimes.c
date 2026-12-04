@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -17,7 +15,6 @@ typedef struct Cand {
 
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char gm_LawEntries[];
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(int*, char*, int, int);
@@ -25,8 +22,6 @@ char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(char*, int);
 void __cdecl gm_TryRecordCrime(int, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005c07e0 */
 int __cdecl gm_ObjTriggerMultiCrimes(char* ent, int* arg)

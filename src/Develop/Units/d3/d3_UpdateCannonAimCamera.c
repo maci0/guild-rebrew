@@ -4,6 +4,7 @@
 /* The effect node's world matrix sits at 0x18c; the three terms of each
    rotated component pick one matrix column out of it. */
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
+#include "Develop/Units/d3/d3_object.h"
 struct node98 {
 	char pad0[0x18c];
 	float m[16];
@@ -14,12 +15,8 @@ extern float g_662b08;
 
 extern void __cdecl d3_SetObjectRotation(void*, float*);
 extern void __cdecl d3_SetNodePosition(void*, float*);
-extern void __cdecl d3_NormalizeVector(float*);
-extern float __cdecl d3_WrapYawDelta(int, int);
-extern void* __cdecl d3_GetDefaultParticleColor(void);
 extern void __stdcall D3DXMatrixTranspose(float*, float*);
 extern int __cdecl d2_GetControlValue(int);
-extern void __cdecl d3_UpdateCannonAimMatrices(char*);
 
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDE 0x0056d710 */

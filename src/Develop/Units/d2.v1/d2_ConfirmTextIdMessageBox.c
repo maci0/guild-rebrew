@@ -1,5 +1,3 @@
-
-
 typedef struct IdList {
 	char pad0[0x28];
 	int* ids;
@@ -18,7 +16,6 @@ extern char g_77534d;
 extern int main_LoopFlags;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char s_68d760[];
@@ -32,11 +29,8 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_CreateRadioGroup(int);
-void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_BringFormToFront(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

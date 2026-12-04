@@ -1,33 +1,22 @@
-
-
 // SIZE 0x3cc
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	char pad0[0x27c];
 	int panel;
 	char pad280[0x3cc - 0x280];
 } Slot;
 
-extern int g_6a25b8;
 extern int g_6a2be0;
-extern int g_6a25fc;
-extern int d2_HudTopBarWindowId;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_7ea380[15];
-extern int g_6a2578;
-extern int g_6a257c;
-extern int g_6a2580;
-extern int g_6a2584;
-extern int g_6a2588;
 extern int g_6a258c;
 extern int g_6a259c;
-extern int g_6a2590;
-extern int g_6a2594;
-extern int g_6a25a0;
 extern int g_6a25a4;
 
 void __cdecl d2_SetFormVisibility(int h, int v);
-void __cdecl d2_SetEventLeisteVisibility(int v);
 void __cdecl d2_SetSlotVisibility(int h, int v);
 
 /* ADDRESS: GOLDDE 0x00510370 */

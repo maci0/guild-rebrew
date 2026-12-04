@@ -7,11 +7,9 @@ typedef struct F8 {
 // SIZE 0x8
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern unsigned char gm_ActiveTownIndex;
 
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl cm_SendCopyEntityData(char* msg);

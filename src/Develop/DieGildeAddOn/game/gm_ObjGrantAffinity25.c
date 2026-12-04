@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x50
@@ -23,7 +21,6 @@ typedef struct {
 } House;
 
 extern __int64 gm_TargetPersonTypeMask;
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);

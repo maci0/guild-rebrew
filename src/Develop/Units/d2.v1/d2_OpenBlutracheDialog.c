@@ -1,10 +1,10 @@
-
-
-
 #include <string.h>
 
 // SIZE 0xf8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 struct msg {
 	int f0;
 	char b4;
@@ -29,17 +29,12 @@ typedef struct {
 } House;
 
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char s_6ad434[];
 extern char s_6811b0[];
-extern int d2_CurrentWindowId;
 extern int g_14b5ac0;
 extern int g_14b5ac4;
 extern int g_14b5ac8;
-extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 void __cdecl d2_InitPlayerBar(char*, int);
@@ -54,9 +49,6 @@ void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x005c7910 */
 void __cdecl d2_OpenBlutracheDialog(char* e)

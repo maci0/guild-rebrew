@@ -6,7 +6,6 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_GetOfficeGroup(int);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, void*);
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_CalcPersonWealth(short);

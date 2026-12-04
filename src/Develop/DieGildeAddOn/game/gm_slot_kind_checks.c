@@ -1,4 +1,4 @@
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x004ae030 */
 /* ADDRESS: GOLDTL 0x004ae170 */

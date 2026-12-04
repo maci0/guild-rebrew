@@ -1,4 +1,6 @@
 /* entity record, 0x21c stride, table g_7f4ca0 (768 entries) */
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Ent {
 	unsigned short id;      /* +0x00 */
 	char pad2[2];           /* +0x02 */
@@ -41,10 +43,8 @@ extern unsigned char* d2_InteriorBuilding;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern Ent gm_EntitySlotTable[];
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 extern int g_14abc98;
 extern char s_6ab1b8[];
 
@@ -62,7 +62,6 @@ void __cdecl d2_SetForm(int h, int stage);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int h, int a, int b);
 void __cdecl cm_SendCopyEntityData(void* p);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl main_RunFrameLoop(void* fn, int msg);
 void __cdecl d2_DestroyForm(int h);
 void __cdecl sv_ClearObjectSelection(void);

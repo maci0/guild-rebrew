@@ -1,6 +1,3 @@
-
-
-
 #include <math.h>
 
 // SIZE 0x10
@@ -23,10 +20,9 @@ typedef struct {
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveCameraAnimation;
+#include "Develop/Units/d3/d3_object.h"
 extern float g_774730;
 
-float __cdecl d3_SampleAverageTerrainHeight(float* p);
 void __cdecl d3_SetNodePosition(View* v, Vec4* p);
 
 /* ADDRESS: GOLDDE 0x00513f80 */

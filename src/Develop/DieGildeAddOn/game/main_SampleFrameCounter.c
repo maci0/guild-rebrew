@@ -1,5 +1,4 @@
-extern int main_FrameCounter;
-extern float main_FrameRate;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* ADDRESS: GOLDTL 0x00525e90 */

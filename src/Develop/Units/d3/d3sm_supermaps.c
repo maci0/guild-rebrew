@@ -1,19 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
+#include "Develop/Units/d3/d3_object.h"
 extern char d3_Universes[];
 int __cdecl d3_GetContextIndex(char* p);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_InitUniverse(int flags);
 int __cdecl d3sm_CreateMap(int a, int b, int c);
 void __cdecl ch_BackupGrid(int r);
-char __cdecl d3_DeinitUniverse(int flags);
 int __cdecl d3_GetContextIndex(char* p);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_InitUniverse(int flags);
 int __cdecl d3sm_CreateMap(int a, int b, int c);
 void __cdecl ch_BackupGrid(int r);
-char __cdecl d3_DeinitUniverse(int flags);
 
 /* ADDRESS: GOLD 0x00402140 */
 /* ADDRESS: GOLDTL 0x00402610 */

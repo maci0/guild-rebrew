@@ -1,6 +1,4 @@
-extern char gm_LawEntries[];
-extern char gm_LawEntries[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>

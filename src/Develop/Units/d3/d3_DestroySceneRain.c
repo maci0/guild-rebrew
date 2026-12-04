@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_772f6c;
 /* d3_DestroySceneRain — release the global handle when the status slot is clear. */
-extern int cut_SkipMode;
 void __cdecl d3_DestroyRain(int);
 
 /* ADDRESS: GOLDTL 0x004e4c60 */

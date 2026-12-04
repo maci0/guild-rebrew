@@ -1,10 +1,10 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <string.h>
 extern char str_gfx_gfx_CreateSurface_s[24];
 
 extern int g_14ce86c;
 extern signed char g_67d91c;
 extern signed char g_67d91d;
-extern void* d3_Direct3DDevice8;
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);

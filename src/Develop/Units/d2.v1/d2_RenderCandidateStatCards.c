@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -15,8 +16,6 @@ typedef struct D2_CONTROL_TL {
 #define d2_Controls g_00f8f080
 #endif
 
-extern char str_dollar_C[];
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern float flt_100_0; extern int g_6652f8[];
 
@@ -32,9 +31,6 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5,
                            int* id2, int* id1, int* id3);
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
-void __cdecl d2_FormatWorkerFullName(void* a1, void* a2);
-void __cdecl d2_FormatCandidateRolePair(char* o, char* buf);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x571c90: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8

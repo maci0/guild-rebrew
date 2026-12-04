@@ -1,12 +1,10 @@
-
-
+#include "Develop/Unassigned/unassigned.h"
 typedef struct VIDEO_WIN_FS_GET_IFACE VIDEO_WIN_FS_GET_IFACE;
 // SIZE 0x4
 struct VIDEO_WIN_FS_GET_IFACE {
 	int (__stdcall** vt)(VIDEO_WIN_FS_GET_IFACE*, int*);
 };
 
-char* __cdecl FindVideoById(int);
 
 int __cdecl IsVideoWindowed(int videoId)
 {

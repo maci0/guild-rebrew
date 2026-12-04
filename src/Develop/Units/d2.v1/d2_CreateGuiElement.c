@@ -1,11 +1,7 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
-extern GuiEnt* g_00f8f080;
-extern char* d2_FileObjTable; extern int d2_ResourceOffset;
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
-int __cdecl d2_AllocGuiElement(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_ResolveResourceData(int, void**, int*);
-void __cdecl d2_AddRefcount(int);
 int __cdecl d2_AllocAnimSlot(int, int, void*, int);
 char* __cdecl d2_GetResourceBankEntry(void*, unsigned short);
 /* ADDRESS: GOLD 0x0046cb10 */

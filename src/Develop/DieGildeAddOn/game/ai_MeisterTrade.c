@@ -51,6 +51,7 @@
  */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <stdio.h>
 #include <string.h>
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword, ai_DispatchedTradeCount; extern short gm_GameTimeTailWord;
@@ -168,7 +169,6 @@ int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count,
 	unsigned short off, char* src);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
-void __cdecl cm_RequestClearLagerslot(int a1, unsigned short a2);
 void __cdecl cm_SendCopyEntityData(int a1);
 char* __cdecl gm_FindCityItemHolder(int who);
 double __cdecl gm_RandomFloat01(void);

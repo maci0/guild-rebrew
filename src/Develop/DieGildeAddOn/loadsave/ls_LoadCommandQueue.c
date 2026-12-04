@@ -1,6 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-extern int cm_LastEntityId;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 #pragma pack(push, 1)
 typedef struct CMD_QUEUE_NODE_99 {
@@ -13,20 +15,12 @@ typedef struct CMD_QUEUE_NODE_99 {
 /* SIZE 0x99 */
 extern char g_9bade0[];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
-extern char* cm_CommandQueueHead;
 extern char* g_aed200;
-extern int ls_SaveVersion;
 extern int g_1005760;
 extern int g_1005768;
 extern unsigned int g_100581c;
 extern unsigned int g_aed204;
-extern int cm_CommandQueueCount;
-extern void * cm_CommandQueueFreeHead;
-extern unsigned int cm_CommandSyncEnd;
-extern unsigned int cm_CommandSyncStart;
-extern unsigned int cm_CommandTick;
 
-int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 
 /* Gold pool and save trailer addresses verified at 0x00520340. */
 #if defined(REBREW_GOLD)

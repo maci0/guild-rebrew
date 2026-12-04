@@ -1,4 +1,6 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_bewegung_zu_boden_sinken[];
@@ -14,14 +16,11 @@ void __cdecl io_FormatTextBuffer(int*, unsigned int, ...);
 void __cdecl he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, char*, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* __cdecl ch_CreateAction(int, int, int);
-char* __cdecl gm_SelectEntityHeir(char*);
 void __cdecl gm_TransferEntityBuildings(char*, char*);
 void __cdecl cm_BeginPacketFieldDelta(int, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl gm_CanDeleteEntity(char*);
-void __cdecl cm_RequestKillSpieler(int, int);
-int __cdecl cm_GetCommandStatus(int);
 int* __cdecl cm_GetCommandResult(int);
 int __cdecl cm_EnqueueStagedPacket(int);
 int __cdecl cut_FindCutsceneById(int);

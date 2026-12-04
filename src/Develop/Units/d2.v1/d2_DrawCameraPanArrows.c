@@ -1,23 +1,18 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_664ef0[];
 /* Draws the four direction arrows of the camera pad: each mode is 1 or 2
  * depending on whether the camera vector already sits at its limit. */
 
-extern int d3_CameraHorizontalIndex;
-extern int d3_CameraVerticalStep;
 extern char* d3_ActiveCamera;
 extern float d3_ZeroVec4[4];
-extern int d2_ScreenSurface;
 extern int d2_ScreenHeight;
 extern int g_1040494;
-extern float d2_UiScale;
 extern float g_66293c;
 extern float g_66291c;
 extern short g_00fb9072;
 extern int g_77250c;
 
-void* __cdecl d2_GetResourceData(int size);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-void __cdecl d2_SetClipRect(int, int, int, int);
 int __cdecl d2_DrawShapeFrame(int, int, int, void*, int);
 int __cdecl d2_DrawSpriteFromSet(int, int, int, int, int);
 

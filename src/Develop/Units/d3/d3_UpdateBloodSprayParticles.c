@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	float px, py, pz;
 	char p0c[4];
@@ -17,11 +18,7 @@ typedef struct {
 
 extern int __cdecl _ftol(void);
 extern int __cdecl rand(void);
-extern float g_6628cc;
-extern float g_6628d8;
 extern float g_662948;
-extern float g_662a18;
-extern float g_662a2c;
 extern float g_662a40;
 
 

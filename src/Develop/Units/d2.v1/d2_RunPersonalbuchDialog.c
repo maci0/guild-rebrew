@@ -1,6 +1,10 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_Buch[5];
 extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
@@ -67,44 +71,30 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_CreateGauge(int, int, Row*);
-int __cdecl d2_ShowTxt(int, int, char*, int);
-void __cdecl d2_InitWorkerOverlaySlots(char*, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateWorkerOverlaySlots(int, int);
 void __cdecl d2_TurnBookPagesForward(char*);
 void __cdecl d2_TurnBookPagesBack(char*);
-int __cdecl d2_RunBonusAmountDialog(void);
 int __cdecl gm_ConvertUnitsToAmount(int, int);
 int __cdecl gm_CheckEntityStock(void*, int, int);
-void __cdecl cm_SendLogAction(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_SendTraceEnd(int);
-void __cdecl d2_UpdateGauge(int, int, int);
 float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl gm_CollectBuildingObjectSlots(unsigned char*, int*);
-void __cdecl d2_DestroyElement(int);
 void* __cdecl he_StartHandlungSearch(int, ...);
 void* __cdecl he_fn_Handlung(void);
 int __cdecl gm_GetEntityRelation(int, int);
 void __cdecl d2_SetLabelText(int, const char*);
-extern unsigned char* lpGebaeudePROT;
 extern double dbl_128_0;
 extern double dbl_100_0;
 extern double dbl_0_00392156862745098;
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d3_CloseBookPagerDialog(char*);
-void __cdecl d3_EndCameraAndUiMode(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 int __cdecl gm_CheckEntityType(int);
 int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59b0b0: addresses read from its body (D18) */
 #define ADDR_100F1DC 0x13c840f

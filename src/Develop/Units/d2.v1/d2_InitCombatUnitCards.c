@@ -1,5 +1,3 @@
-
-
 typedef struct GUI_ENTRY {
 	int icon;
 	int frame;
@@ -26,6 +24,7 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
 	char pad00[0x14];
@@ -42,11 +41,6 @@ typedef struct D2_WIN {
 #endif
 
 
-
-
-
-
-
 // SIZE 0x3cc
 
 typedef struct Game {
@@ -54,9 +48,6 @@ typedef struct Game {
 } Game;
 
 extern GUI_ENTRY d2_CombatUnitCards[6];
-extern char* ch_ContextCharacters[32];
-extern unsigned short* cut_ActivePlayerEntity;
-extern int d2_CurrentWindowId;
 extern char str_empty[];
 extern char* d2_Controls;
 #include "Develop/client_types.h"
@@ -87,8 +78,6 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
-void __cdecl d2_UpdateCombatUnitHud(void);
 
 /* ADDRESS: GOLDDE 0x004bdf60 */
 void __cdecl d2_InitCombatUnitCards(void)

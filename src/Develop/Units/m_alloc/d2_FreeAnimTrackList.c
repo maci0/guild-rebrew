@@ -7,8 +7,6 @@ typedef struct {
 } D2_ANIM_TRACK_LIST;
 // SIZE 0x1c
 
-void __cdecl m_FreeTracked(void*);
-
 
 /* ADDRESS: GOLDTL 0x0047b5d0 */
 /* ADDRESS: GOLDDE 0x0046a5c0 */

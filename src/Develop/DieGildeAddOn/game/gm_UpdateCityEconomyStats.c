@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE)
 #define ECO_STATS_BASE 0x947680
 #define ECO_FIELD_EC14 0x946cb4
@@ -16,8 +17,6 @@
 #define ECO_SLOT_END   0x85a0a2
 #endif
 
-void __cdecl gm_PostPeriodicCityReport(void);
-extern float gm_CityPopulation, gm_TargetCityPopulation;
 /* ADDRESS: GOLDTL 0x004fb4e0 */
 /* ADDRESS: GOLDDE 0x004e71f0 */
 void __cdecl gm_UpdateCityEconomyStats(char* a)

@@ -1,7 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int a;
 	int n;
@@ -12,7 +10,6 @@ typedef struct {
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 
-extern char gm_EntityIdField[];
 
 /* ADDRESS: GOLDDE 0x004a36d0 */
 void __cdecl gm_SummarizeBuildingOwnership(int kind, stat12* out)

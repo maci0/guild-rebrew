@@ -1,9 +1,7 @@
-extern int sb_WaveDriver;
-
+#include "Develop/Units/Msx/msx.h"
 
 
 extern volatile int gm_GameTicks;
-int __cdecl msx_EndSample(int);
 
 /* ADDRESS: GOLDDE 0x00420580 */
 void __cdecl sb_StopVoice(int* p, int fade)

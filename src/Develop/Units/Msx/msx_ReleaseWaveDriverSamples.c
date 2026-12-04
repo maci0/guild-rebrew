@@ -1,8 +1,6 @@
-int __cdecl msx_FindWaveDriverIndex(int);
-int __cdecl msx_ReleaseSampleHandle(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
-extern int msx_Initialized;
-extern int * msx_SampleHandles[16];
 /* ADDRESS: GOLDTL 0x0042a700 */
 int __cdecl msx_ReleaseWaveDriverSamples(int obj)
 {

@@ -1,15 +1,13 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 extern void* txt_TextBuffer;
 #include "Develop/Units/vfs/vfs.h"
-extern int txt_EntryCount;
-extern int g_11bb000[], g_14b731c[];
+extern int g_14b731c[];
 extern char g_1053000[][0x50], g_1335120[][0x50];
 #include <string.h>
 
 #pragma intrinsic(memset, strlen, strcpy, strcat)
 
-char* __cdecl txt_SkipLeadingSpaces(char* s);
-void __cdecl txt_TrimTrailingSpaces(char* s);
 char* __cdecl fcn_0064e790(const char* s, int c);
 
 /* ADDRESS: GOLD 0x0042c4b0 */

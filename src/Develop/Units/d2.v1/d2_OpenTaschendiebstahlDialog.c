@@ -1,10 +1,6 @@
 #include "Develop/client_types.h"
 
 
-
-
-
-
 // SIZE 0xe
 
 typedef struct
@@ -37,15 +33,12 @@ typedef struct
 // SIZE 0x21c
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* ch_ContextCharacters[32];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int g_14abc44;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char* d2_VisitedBuilding;
 extern char s_6aa490[];
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -57,7 +50,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl he_AssignActionSlot(int, int, int, char*);
 int __cdecl main_RunFrameLoop(void*, int);

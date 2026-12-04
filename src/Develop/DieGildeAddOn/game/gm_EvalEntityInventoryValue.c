@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_0;
 extern float g_665bf4;
 extern float g_665bf0;

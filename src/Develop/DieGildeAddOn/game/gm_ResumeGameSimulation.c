@@ -1,5 +1,5 @@
-void __cdecl gm_AdvanceGameClock(void);
-extern void *g_1468ae0[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
 
 // gm_ResumeGameSimulation — tb_SetCallbackPaused(0x5315f0, 0); for table: if(n && ([n+0x8c]&4)) ch_SetObjectAnimationPaused(n, 0).
 

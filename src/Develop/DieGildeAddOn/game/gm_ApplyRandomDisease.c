@@ -1,4 +1,4 @@
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	int a;
@@ -12,7 +12,6 @@ int __cdecl gm_GetKindRecord(int, S0c*);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
 /* ADDRESS: GOLDTL 0x00508280 */
 /* ADDRESS: GOLDDE 0x004f3400 */

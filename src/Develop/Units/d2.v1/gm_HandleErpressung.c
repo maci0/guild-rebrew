@@ -1,10 +1,10 @@
-
-
 #include <string.h>
 
 // SIZE 0xf8
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct msg {
 	int f0;
 	char b4;
@@ -22,8 +22,6 @@ struct msg {
 
 extern pos14_7f4c00 gm_GameTime;
 extern char s_6acc74[];
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -35,13 +33,11 @@ int __cdecl io_AppendText(char*, ...);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendCopyEntityData(struct msg*);
-int __cdecl cm_GetCommandStatus(int);
 char* __cdecl cm_GetCommandResult(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 

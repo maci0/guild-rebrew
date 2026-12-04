@@ -1,6 +1,4 @@
-extern char cm_SecondaryPacketDelta[];
-extern char cm_SecondaryPacketDelta[];
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 #include <string.h>

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl d3_UpdateFloorChunkLods(char*);
 char* __cdecl d3_AcquireFloorTileTexture(int, int, unsigned int, unsigned int, unsigned int, void*);
 void __cdecl d3_EnsureTextureSurface(char*);
@@ -7,7 +8,6 @@ void __cdecl d3_UnlockSurface(void*);
 void __cdecl d3_BuildTextureMipMaps(void*, int);
 void __cdecl d3_PrecacheTexture(void*);
 
-extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00446180 */
 int __cdecl d3_BuildFloorTileTextures(char* object)
 {

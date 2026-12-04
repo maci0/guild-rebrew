@@ -1,9 +1,6 @@
-extern int nt_ClientSocket;
-extern int gm_NextEntityId;
-extern char gm_TownTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
-int __cdecl gm_RemoveObjectQuantity(int, int, int);
 int __cdecl gm_AddObjekt(int, int, int);
 
 

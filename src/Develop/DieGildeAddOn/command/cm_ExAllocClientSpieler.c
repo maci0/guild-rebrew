@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-extern int cm_LastEntityId;
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/command/command.h"
 
 int __cdecl rand(void);
 void __cdecl srv_SeedRandom(int);

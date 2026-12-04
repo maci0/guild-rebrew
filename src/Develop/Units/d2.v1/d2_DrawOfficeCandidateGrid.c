@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl d2_AddWindowValueGauge();
 int __cdecl d2_AddElementToWindow();
 #include "d2_gui.h"
 extern char str_1N7[5];
 extern char str_s_1N7[8];
 extern char str_1N5[5];
-extern char str_fmt_s[];
 int __cdecl d2_SetElementEnabled();
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int __cdecl io_FormatTextBuffer();

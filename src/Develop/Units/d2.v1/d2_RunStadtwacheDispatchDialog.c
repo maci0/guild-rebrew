@@ -22,10 +22,8 @@ typedef struct {
 /* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 /* SIZE 0x21c */
@@ -35,11 +33,6 @@ void* __cdecl memset(void*, int, unsigned int);
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char* d2_VisitedBuilding;
-extern int g_14abc98;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ab348[];
 
@@ -51,7 +44,6 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl io_FormatTextBuffer(char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);

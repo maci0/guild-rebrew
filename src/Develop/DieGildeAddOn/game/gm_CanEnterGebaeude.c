@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
@@ -12,13 +13,9 @@ typedef struct {
 	char pad1b2[0x6a];
 } House5a74;
 
-extern char gm_EntitySlotTable[];
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ClientModeFlags;
 extern char* g_14ad474;
 extern unsigned short gm_GameTimeHour;
-extern int d2_InsideBuildingActive;
 
 
 int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);

@@ -1,16 +1,8 @@
-
-
-
 #include <stdlib.h>
 #include <windows.h>
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
 
 
 // SIZE 0x2f4
@@ -35,17 +27,12 @@ typedef struct {
 #pragma pack(pop)
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int g_7747e8;
 
-extern char gm_TownTable[];
 extern unsigned char gm_PlayerCount;
-extern unsigned char gm_ClientModeFlags;
-extern unsigned char gm_ActiveTownIndex;
 
 void __cdecl gm_InitCityOfficialsAndCitizens(int);
-void __cdecl gm_InitCivicBuildings(unsigned int);
-void __cdecl cm_DistributeStartingWares(int, int, int*);
-void __cdecl gm_InitStartingEntitiesAndRelations(void);
 Player* __cdecl gm_GetGuildHall(int);
 Unit* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);

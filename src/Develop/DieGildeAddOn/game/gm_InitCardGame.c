@@ -1,5 +1,3 @@
-
-
 #include <math.h>
 #include <string.h>
 
@@ -46,7 +44,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern Card_1007ce0 g_1007ce0[24];
 extern Player g_1007e60[2];
-extern unsigned char gm_ActiveTownIndex;
 extern char* g_14a62d8[];
 
 unsigned short __cdecl gm_RandomMod(int n);

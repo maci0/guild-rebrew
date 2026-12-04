@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 extern char str_empty[];
@@ -9,7 +10,6 @@ extern void* txt_TextBuffer;
 char* __cdecl fcn_0064e790(char*, int);
 char* __cdecl fcn_0064e2f9(char*, char*);
 char* __cdecl fgets(char*, int, char*);
-void __cdecl m_FreeTracked(void*);
 __declspec(dllimport) int __stdcall MessageBoxA(void*, char*, char*, int);
 
 /* ADDRESS: GOLDTL 0x0042bd20 */
@@ -72,8 +72,6 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 	}
 	g_1052de0 = 1;
 	return 1;
-
-
 
 
 }

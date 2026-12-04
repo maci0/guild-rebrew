@@ -3,9 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-char* __cdecl sbs_GetNextSample(char* p, char* dst, int n);
 char* __cdecl sbs_GetFirstSet(char* dst, int n);
-char* __cdecl sbs_GetNextSet(char* p, char* dst, int n);
 int __cdecl sbs_GetFileSize(char* name);
 
 

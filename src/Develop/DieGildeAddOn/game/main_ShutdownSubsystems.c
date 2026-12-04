@@ -1,15 +1,12 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char g_774944;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d2_ShutdownOverlayState(void);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl vfs_ShutdownResources(void);
 void __cdecl d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
-void __cdecl d3_Shutdown(void);
-void __cdecl d3_ReleaseGraphicsInterfaces(void);
-void __cdecl io_ShutdownInput(void);
 
 #if defined(REBREW_GOLD)
 void __cdecl d3_FreeSlotBufferTables(void);

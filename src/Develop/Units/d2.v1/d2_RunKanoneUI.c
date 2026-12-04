@@ -1,5 +1,7 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef unsigned char u8;
 #if !defined(REBREW_GOLD)
 extern int d2_ScreenHeight, g_1040494;
@@ -31,16 +33,12 @@ typedef struct D2_CONTROL_TL {
 void* __cdecl memset(void*, int, unsigned int);
 int __cdecl gm_LookupSlot170ByKey(int);
 int __cdecl cm_SendSlotAddNCta(char*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(int, unsigned int);
 void __cdecl gm_SetSlotCallback(int, void*, void*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl sv_ClearObjectSelection(void);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl d2_ResetUiInputAndBounds(void);
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 void __cdecl d3_SetViewport(float, float, float, float, float, float, float, int, int);
-void __cdecl d2_UpdateHudVisibility(int);
 void __cdecl d3_SelectSceneContext(int, char);
 void __cdecl d3_ResetSkyDomeNormals(char*, char);
 void __cdecl d3_ComputeObjectWorldBounds(float*, float*, char*);
@@ -48,28 +46,23 @@ void __cdecl d3_TransformPoint(char*, float*, float*);
 char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
 int __cdecl d3_ApplyObjectAnimation(char*, char*, int);
 int __cdecl d2_ClearSurface(void*);
-void __cdecl d2_ReleaseOverlaySprite(char*);
 void __cdecl d2_CreateCannonControls(int, int);
 void __cdecl d2_UpdateKanoneDialog(char*, char*, char*);
 char __cdecl d3_SetObjectVisible(char*, char);
 char __cdecl d3_SetSubtreeVisible(int, unsigned char);
 void __cdecl he_SetGfxInfoEnabledByKey(int, int);
 void __cdecl d3_UpdateCannonAimMatrices(char*);
-void __cdecl d2_UpdateKanoneCamera(char*, float);
 void __cdecl d3_UpdateCannonAimCamera(char*);
-void __cdecl d2_UpdateDealSummaryLog(char*);
 void __cdecl d2_SwitchKanoneMode(int, int, int, int, int);
 int __cdecl d2_CheckKanoneFireInput(char*);
 int __cdecl d2_FireKanone(void*, char*);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_DestroyElement(int);
 char __cdecl d3_DestroyObject(int);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 void __cdecl d3_UpdateSceneDetailLevel(int, int);
 void __cdecl d3_PrecacheAllSceneTextures(int);
-void __cdecl d2_RestoreHudPanels(void);
 
 #if defined(REBREW_GOLD)
 #define ADDR_662D80 0x5ebbb4

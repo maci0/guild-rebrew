@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int btn;
 	int bar;
@@ -24,8 +23,6 @@ extern int g_778b00;
 extern char g_f8f368[];
 extern char* g_f8f080;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentWindowId;
 extern char g_6ac878[];
 extern char g_6ac870[];
 extern char g_68be7c[];

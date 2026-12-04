@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_ViewportZFar;
-extern float d3_ViewportZNear;
 /* ADDRESS: GOLD 0x00439a60 */
 void __cdecl d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_count, char* faces, int face_count)
 {

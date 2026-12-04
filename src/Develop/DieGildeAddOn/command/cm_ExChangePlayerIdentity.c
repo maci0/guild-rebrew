@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0x21c
@@ -6,9 +7,7 @@ typedef struct {
 	char data[0x21c];
 } Rec21c;
 
-extern char gm_EntitySlotTable[];
 
-int __cdecl gm_TransferDynastyEstate(int a, int b);
 int __cdecl gm_LookupEntityRecordById(int h);
 int __cdecl gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
 unsigned char __cdecl gm_GetEntitySlotIndex(int a, int* b);

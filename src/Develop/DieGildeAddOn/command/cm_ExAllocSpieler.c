@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
-extern int nt_ClientSocket;
-extern int gm_NextEntityId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cm_LastEntityId;
-extern char gm_EntitySlotTable[];
 
 int __cdecl rand(void);
 void __cdecl srv_SeedRandom(int a0);

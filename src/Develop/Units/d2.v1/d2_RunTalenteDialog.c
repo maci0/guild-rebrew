@@ -6,6 +6,9 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef pos14_7f4c00 Tbebe;
 
 
@@ -40,16 +43,8 @@ struct s_1015f4c
 	char pad3[0x20];
 };
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int tp_d2_SelectedControl;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char* d2_Controls;
-extern float g_662a98;
-extern float g_664168;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern s_1015f4c d2_WindowMetricsView[];
@@ -64,14 +59,10 @@ void __cdecl d2_SetOverlayAnimation(int a, int b);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int layer);
 void __cdecl d2_InitWindowBounds(int i);
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t);
-int __cdecl main_GetLanguage(void);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl main_RunFrameLoop(void* fn, int a);
 void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
 void __cdecl gm_AddTime(Tbebe*, int, int, int);
 int __cdecl gm_GetElapsedMinutes(void*, void*);
-void __cdecl cm_RequestModifyHealth(int a, int b);
 void __cdecl cm_SendCopyEntityData(MsgBebe* msg);
 
 /* ADDRESS: GOLDTL 0x005bebe0 */

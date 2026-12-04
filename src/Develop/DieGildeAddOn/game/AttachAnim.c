@@ -1,8 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl StripPathAndExt(char* path);
 
 /* ADDRESS: GOLDTL 0x0040ed40 */
 /* ADDRESS: GOLDDE 0x0040db40 */

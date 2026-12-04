@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 2)
 typedef struct
 {
@@ -15,11 +14,8 @@ typedef struct
 extern Blob14 gm_LastCityPopTime;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern float gm_CityPopulation;
-extern float gm_TargetCityPopulation;
 extern float g_99ec14;
 extern float flt_0_0;
-extern double g_662ad8;
 
 int __cdecl gm_GetElapsedMinutes(Blob14* a, Blob14* b);
 

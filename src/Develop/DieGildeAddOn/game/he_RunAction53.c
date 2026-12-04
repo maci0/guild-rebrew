@@ -1,6 +1,3 @@
-
-
-
 // SIZE 0x21c
 struct house {
 	unsigned short id;
@@ -12,6 +9,7 @@ struct house {
 };
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -21,7 +19,6 @@ void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
 int __cdecl gm_HasActiveSpecialObject(char*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_BlendWeights(float, float);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 int __cdecl gm_CompareGameTime(char*, pos14_7f4c00*);
 void __cdecl he_FreeAction(char*);

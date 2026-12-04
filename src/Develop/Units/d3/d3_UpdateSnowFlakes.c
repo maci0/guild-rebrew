@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_6629b8;
@@ -7,7 +8,6 @@ extern float g_662a94;
 extern double g_662a50;
 extern double g_6629c8;
 
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera, viewport and unit-float loads. */

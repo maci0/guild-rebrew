@@ -1,5 +1,7 @@
 /* Gold scan/time operands and cleanup field verified at 0x00564c50. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
@@ -12,7 +14,6 @@ extern unsigned char g_entity_base[];
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern volatile int tb_TimerTicks;
 extern int d3_CurrentContextIndex;
 extern int d3_RainEffect;
 extern int gm_GameTime;
@@ -43,7 +44,6 @@ void __cdecl gm_AddTime(char *, int, int, int);
 char *__cdecl gm_LookupEntityRecordById(int);
 char *__cdecl d3_FindSceneObject(char *, int, int, char *);
 void __cdecl d3_TransformPoint(char *, char *, float *);
-int __cdecl CompareVector3WithinTolerance(float *, float *, float);
 int __cdecl ch_StartMovement(int, int, int, char *, int, char *);
 int __cdecl cm_SendSetHE(int, char *);
 void __cdecl cm_SendCancelCharacterActions(int);
@@ -169,9 +169,7 @@ void __cdecl he_RunHausbrand(char *action)
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 
 
-
 				*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) &gm_GameTime;
-
 
 
 				gm_AddTime(action + 0x52, 0, 4, 0);
@@ -183,7 +181,6 @@ inc_step:
 		}
 		if (e == 0) {
 			*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
-
 
 
 		}
@@ -256,9 +253,7 @@ inc_step:
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 
 
-
 				*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) &gm_GameTime;
-
 
 
 				e = 0;

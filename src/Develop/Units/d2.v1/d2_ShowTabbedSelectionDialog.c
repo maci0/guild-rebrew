@@ -35,7 +35,6 @@ extern TabRec_5ccca0 g_6ac8a8[];
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
-void __cdecl d2_SetElementWidth(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -45,7 +44,6 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl d2_ClearTabGroups(void);
 void __cdecl d2_UpdateMatchAttitudeBars(int, int, void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)

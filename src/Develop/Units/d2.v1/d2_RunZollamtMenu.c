@@ -1,6 +1,3 @@
-
-
-
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14abcbc;
@@ -15,12 +12,10 @@ extern char s_6a9924[];
 extern char s_6ab384[];
 extern char s_6ab368[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl d2_ShowPersonalbuch(char*, char*);
-void __cdecl d2_ShowProductionSelection(char*);
 void __cdecl d2_SelectPatrolTarget(char*);
 void __cdecl d2_OpenMeisterbriefDialog(char*);
 

@@ -1,5 +1,4 @@
-extern int ai_ActiveMethodCount;
-extern int ai_ActiveMethodCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_ActiveMethodStack[];
 extern int ai_ActiveMethodStack[];
 

@@ -1,9 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_86834c[];
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
-extern unsigned char gm_ActiveTownIndex;
 extern char* tp_ch_PathGrid;
 extern int g_772900;
-extern int d2_RouteRadioGroupId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern D2_RADIO_SLOT d2_RadioSlots[8];
 
@@ -17,13 +16,10 @@ typedef struct MapPos {
 } MapPos;
 
 char* __cdecl gm_SearchTable67(unsigned int);
-int __cdecl d2_FindLinkedRecordIndex(char*, char*);
 void __cdecl d3_TransformPoint(char*, float*, float*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-void __cdecl d2_ProjectMapCoordToScreen(char*, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_AddToRadioGroup(int, int);
 
 /* ADDRESS: GOLDTL 0x004be3d0 */
 /* ADDRESS: GOLDDE 0x004abf50 */

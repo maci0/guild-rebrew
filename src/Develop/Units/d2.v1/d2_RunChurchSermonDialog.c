@@ -1,6 +1,6 @@
-extern int d2_DialogCloseRequested;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #include "Develop/client_types.h"
@@ -48,24 +48,17 @@ typedef struct SERMON_TARGET_SEL {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* gm_CityEntity;
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern char gm_EntityIdField[];
 char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
-extern int d2_DialogButtonAction;
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
 extern char g_6811b0[];
 
 unsigned short* __cdecl gm_QueryEntities(int container, int count, int arg, int arg2);
 char* __cdecl cm_GetCommandResult(int rc);
-int __cdecl cm_GetCommandStatus(int rc);
-int __cdecl cm_AreQueuedCommandsDone(void);
 int __cdecl cm_PollCommandQueue(void);
 int __cdecl cm_ExecCommand(void);
 int __cdecl cm_RequestAllocThemaPredigt(int entity_id, tag7 key);
@@ -93,7 +86,6 @@ int __cdecl d2_DrawPersonCard(int x, int y, int win, int id, SERMON_TARGET_SEL* 
 int __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 char* __cdecl d2_OpenTargetPicker(void* m, char* text, int a2, int a3);
 int __cdecl gm_RandomMod(unsigned short range);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"

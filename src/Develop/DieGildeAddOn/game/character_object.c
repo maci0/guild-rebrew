@@ -1,15 +1,8 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 
-char* __cdecl ch_LoadCharacterMotion(char*, char*, char);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-int __cdecl ch_IsAnimationFinished(void *self);
-void __cdecl ch_CheckAniMorph(char*);
 
-char* __cdecl ch_LoadCharacterMotion(char*, char*, char);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
-int __cdecl ch_IsAnimationFinished(void *self);
-void __cdecl ch_CheckAniMorph(char*);
 
 /* Steps a play-motion event: loads the motion on the first step, fires the
  * follow-up command at its trigger frame and finishes once it has run out. */

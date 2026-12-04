@@ -1,15 +1,9 @@
-
-
-
-
-
-
 // SIZE 0xe
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
-short __cdecl gm_GetGedichtCount(void);
 int __cdecl cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x0053c080 */

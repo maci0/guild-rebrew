@@ -20,7 +20,6 @@ char* __cdecl cut_FindCutsceneById(int);
 int __cdecl gm_GetBuildingTechEffect(char*, int, int);
 int __cdecl gm_RandomMod(int);
 int __cdecl cut_GetBuildingCombatType(char*);
-int __cdecl gm_TransferAndSellAssets(char*, char*, char*, char*);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 void __cdecl cm_SendCancelCharacterActions(int);

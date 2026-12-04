@@ -1,4 +1,4 @@
-extern char str_space[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int __cdecl strtok(int, void*);

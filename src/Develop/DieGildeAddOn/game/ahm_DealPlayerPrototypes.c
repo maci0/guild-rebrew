@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 extern int g_772f78;
@@ -12,7 +9,6 @@ extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
-void __cdecl ahm_ResetAlchemyState(int a);
 
 /* ADDRESS: GOLDDE 0x004d8e30 */
 void __cdecl ahm_DealPlayerPrototypes(void)

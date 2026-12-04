@@ -6,18 +6,15 @@
 typedef void (__cdecl* dispose_fn_4398d0)(char* obj);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_Universes[];
 
 void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl d3_FreeMeshObject(char* p);
 void __cdecl d3_FreeObjectAnimation(char* obj);
 void __cdecl d3_ClearMatchingAuxSlot(void);
 void __cdecl d3_VisitSceneObjects(char* u, int b, int c, void (__cdecl* cb)(void), char* obj);
 
 void __cdecl d3snd_StopSourceVoiceSafe(int a);
-
 
 
 #if defined(REBREW_GOLD)

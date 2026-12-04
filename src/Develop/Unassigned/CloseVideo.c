@@ -1,5 +1,4 @@
-char* __cdecl FindVideoById(int id);
-void __cdecl ReleaseVideoInterfaces(char* v);
+#include "Develop/Unassigned/unassigned.h"
 struct Node;
 void __cdecl FreeVideoListNode(struct Node* node);
 

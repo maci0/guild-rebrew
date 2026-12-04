@@ -32,9 +32,9 @@ typedef struct Msg {
 // SIZE 0x18
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntityIdField[];
 extern char* ai_FeudTargetEntity;
 
 unsigned short __cdecl gm_RandomMod(int n);

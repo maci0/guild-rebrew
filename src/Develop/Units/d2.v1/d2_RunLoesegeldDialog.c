@@ -6,6 +6,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* cm_PacketDeltaBase;
 extern int g_14aba40;
 extern int g_14aba48;
@@ -34,9 +36,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendBlockCharacter(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

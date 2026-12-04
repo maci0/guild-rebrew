@@ -1,7 +1,8 @@
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern signed char d3_BuildingCategorySceneIndices[];
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char d3_Universes[];
 extern const float d3_ZeroVec4[4];
 extern int d3_CurrentContextIndex;
@@ -10,8 +11,6 @@ extern unsigned char* lpGebaeudePROT;
 extern char gm_InWorldHud;
 extern int g_774670;
 extern int main_LoopFlags;
-extern int g_1040494;
-extern int d2_ScreenHeight;
 extern int d3_ActiveScene;
 extern char* d3_CurrentFloor;
 extern int d2_InsideBuildingActive;
@@ -24,15 +23,12 @@ int __cdecl init_GetGebaeudeSceneName(int idx, char* out);
 void __cdecl d3_SelectSceneContext(int a, int b);
 char __cdecl d3_LoadScene(const char* filename, void* stream, int progress);
 void __cdecl d3_UpdateSceneDetailLevel(char* a1, unsigned char a2);
-int __cdecl d3sm_GetSceneSuperMap(char* p);
 void __cdecl gv_Free3Fields(int);
 void __cdecl d3sm_Rebuild(int, int);
 char __cdecl d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (__cdecl* cb)(char*));
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 void __cdecl ch_SetPosition(int, void*, int);
 char* __cdecl ch_SelectRandomDummy(void);
-int __cdecl d3_FindFreeSceneContext(void);
 void __cdecl ReportClientMessage(const char* msg);
 int __cdecl main_RunFrameLoop(void*, int);
 char* __cdecl d3_FindSceneObject(int, int, int, char*);

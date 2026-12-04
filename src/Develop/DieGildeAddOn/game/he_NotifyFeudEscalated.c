@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char io_MessageFormatBuf[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 unsigned short __cdecl gm_RandomMod(int);

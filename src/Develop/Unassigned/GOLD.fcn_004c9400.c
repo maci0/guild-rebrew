@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl cut_FindCutsceneById(int);
-int __cdecl cut_RemoveParticipant(int, int);
 
 /* ADDRESS: GOLD 0x004c9400 */
 int __cdecl fcn_004c9400(int *s, unsigned char *flag)

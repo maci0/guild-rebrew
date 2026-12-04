@@ -8,10 +8,10 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef Anim_100e7a0 Anim;
 // SIZE 0x14
 
-extern char* d2_Controls;
 extern Anim_100e7a0 g_100e7a0[0x30];
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00473030 */

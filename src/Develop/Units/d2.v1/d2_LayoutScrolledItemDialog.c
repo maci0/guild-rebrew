@@ -1,13 +1,4 @@
-
-
 #include "Develop/Units/d2.v1/gold_window.h"
-
-
-
-
-
-
-
 
 
 // SIZE 0x3c4
@@ -26,13 +17,13 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14aadc0[];
 
 int __cdecl d2_ClearAndScrollSubform(int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
 void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_CreateRightAlignedText(int, int, int, int, int);
 void __cdecl d2_EnableDialogItems(unsigned int, Item*);
 
 int __cdecl d2_LayoutScrolledItemDialog(int dialogId, int formId, int altFormId, unsigned int n, Item* items)

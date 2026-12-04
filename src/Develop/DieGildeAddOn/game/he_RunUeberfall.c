@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_Ueberfall[9];
 #if defined(REBREW_GOLDDE)
 #define UEBERFALL_DOOR_TAG (0x64c290)
@@ -46,7 +47,6 @@ extern void __cdecl he_FreeAction(char*);
 extern void __cdecl d3_SelectSceneContext(int, int);
 extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
 extern void __cdecl d3_TransformPoint(char*, char*, float*);
-extern int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 extern void __cdecl he_CharacterBehavior(char*, int);
 extern char* __cdecl he_StartHandlungSearch(int, int, int);
 extern char* __cdecl he_fn_Handlung(void);

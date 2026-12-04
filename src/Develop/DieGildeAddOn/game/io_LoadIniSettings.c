@@ -1,8 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char *, const char *, int, const char *);
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(const char *, const char *, const char *, char *, unsigned int, const char *);
 
-extern unsigned char main_ResolutionIndex;
-extern char io_GameIniPath[260];
 extern char str_Augsburg[9];
 extern char str_Game[5];
 extern char str_Gfx[4];

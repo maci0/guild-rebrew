@@ -1,10 +1,7 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_CheckOwnerBlocked(int);
 void __cdecl d2_InitPlayerBar(int, int);
 void __cdecl d2_RunCityScrollMapDialog(int, int, int, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl sv_ClearObjectSelection(void);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 extern int g_14abcdc;

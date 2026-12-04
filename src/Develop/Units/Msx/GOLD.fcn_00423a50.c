@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-int __cdecl msx_SetMasterVolume(int *handle, int volume);
 
 /* ADDRESS: GOLD 0x00423a50 */
 void __cdecl fcn_00423a50(int lautstaerke)

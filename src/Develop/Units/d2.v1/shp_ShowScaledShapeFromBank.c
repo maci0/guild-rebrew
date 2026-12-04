@@ -1,10 +1,7 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-extern int shp_SuppressDraw;
-extern int d2_RenderSurfaceWidth;
 extern short g_7725f0;
 extern short g_7725f2;
 extern char g_67da68[];

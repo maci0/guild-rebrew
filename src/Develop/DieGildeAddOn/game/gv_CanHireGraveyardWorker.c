@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef struct GV_BUILDING_CAP_VIEW {
 	unsigned char kind;
@@ -9,8 +10,6 @@ typedef struct GV_BUILDING_CAP_VIEW {
 #pragma pack(pop)
 // SIZE 0x24d
 
-extern unsigned char* lpGebaeudePROT;
-extern char gm_EntitySlotTable[];
 
 /* ADDRESS: GOLDTL 0x004f3e60 */
 /* ADDRESS: GOLDDE 0x004dff20 */

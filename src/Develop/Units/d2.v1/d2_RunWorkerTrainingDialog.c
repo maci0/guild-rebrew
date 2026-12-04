@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
-
 
 
 /* SIZE 0xe */
@@ -53,10 +53,7 @@ typedef struct
 
 extern unsigned char* lpGebaeudePROT;
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 extern int gm_GameTicks;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 extern int g_14abc44;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -85,8 +82,6 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_SetForm(int, int);
-int __cdecl CountDisplayCounters(void);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
 int __cdecl main_RunFrameLoop(void*, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
@@ -97,11 +92,8 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d2_InitPlayerBar(unsigned char*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
 int __cdecl sv_ClearObjectSelection(void);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl d2_CreateItemRowControls(int, int, int*, int);
 
 /* ADDRESS: GOLDTL 0x005c79a0 */
 /* ADDRESS: GOLDDE 0x005a9840 */

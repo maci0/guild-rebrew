@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #ifdef REBREW_GOLD
 #define VA_507910 0x5048e0
@@ -51,10 +52,6 @@ typedef struct {
 	unsigned char type;
 	char pad1[0x24c];
 } Ent;
-
-extern unsigned char* lpGebaeudePROT;
-
-float __cdecl gm_GetTypeWageBase(unsigned char* p, int k, int a, int b);
 
 
 /* Lives in this file because it must see gm_MapBuildingCatToGuildSlot above it: msvc6 then

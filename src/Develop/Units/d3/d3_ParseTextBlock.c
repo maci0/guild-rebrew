@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 
 typedef void (__cdecl* Handler)(void*, int);
@@ -9,7 +10,6 @@ typedef struct {
 	int sub;
 } Entry;
 
-char* __cdecl vfs_ReadConfigLine(void*);
 int __cdecl d3_LookupParserToken(char*, Entry*, int);
 
 

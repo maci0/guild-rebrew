@@ -1,4 +1,8 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
 
@@ -6,7 +10,6 @@ extern char* g_14a9a28;
 extern char str_empty[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestKillSpieler(int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_SendCmdMessage(char*, char*, char*, char*);
 
@@ -22,7 +25,6 @@ void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char*, int);
 void __cdecl msx_StartMusicIfAllowed(char*);
-void __cdecl cut_StartSceneCutscene(char*);
 int __cdecl cut_PlayEventScript(char*);
 int __cdecl cut_WaitForTimeoutOrInput(int, int, int);
 int __cdecl cut_RandMod(int);
@@ -36,13 +38,9 @@ int __cdecl d2_GetWindowListItem(int, int, char*);
 char* __cdecl d2_GetControlValue(int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl cut_FadeToBlack(void);
 void __cdecl evt_StopScriptIfActive(int);
 void __cdecl cut_WaitForScript(int);
-void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl cut_UnloadSampleBank(int);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityHealth(char*);

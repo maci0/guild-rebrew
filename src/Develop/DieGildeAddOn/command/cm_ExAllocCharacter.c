@@ -12,7 +12,7 @@ struct ALLOC_CHAR_RECORD {
 // SIZE 0x21c
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern int nt_ClientSocket;
+#include "Develop/Units/net/net.h"
 extern int gm_NextEntityId;
 extern int cm_LastEntityId;
 extern int(__stdcall* imp_timeGetTime)(void);

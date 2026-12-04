@@ -30,6 +30,8 @@ typedef struct {
 } Dialog_58ee70;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned char g_slot_table[2];
 extern int g_14b5650;
 extern int g_14b5674;
@@ -38,15 +40,9 @@ extern int he_GraveSlotTextIds[];
 GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
 int __cdecl gm_GetEntitySlotIndex(int, void*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl d2_CreateRentAGraveDialog(int*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl d2_RunSeanceMenu(int, char*, int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl gm_ModifyHealth(int, int);
-void __cdecl d2_RunSeanceDialog(char*, char*);
-void __cdecl d2_RunSeanceItemsDialog(char*, char*);
-void __cdecl d2_RunSeanceTreasureDialog(char*, char*);
 void __cdecl d2_ShowModalMessageBox(int, int);
 
 #if defined(REBREW_GOLD)

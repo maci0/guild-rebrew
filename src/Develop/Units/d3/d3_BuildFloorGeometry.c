@@ -2,10 +2,9 @@
  * edge bits of level 0 and the two reduced levels, then the per-tile min/max
  * heights, and lets the texture code rebuild the surfaces. */
 
+#include "Develop/Units/d3/d3_object.h"
 #include <stdlib.h>
 
-char __cdecl d3_IsFloorBlockUniform(int*, int, int, int);
-void __cdecl PrepareFloorWater(char*);
 typedef struct Tile Tile;
 void __cdecl d3_BuildTerrainTileMeshes(Tile*);
 void __cdecl d3_RebuildFloorMeshes(char*);

@@ -1,7 +1,4 @@
-
-
-void __cdecl ch_ValidateCharacterTable(void);
-void __cdecl ch_ValidateQueueTable(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl ch_ValidateObjectTables(void)
 {

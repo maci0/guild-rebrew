@@ -1,7 +1,4 @@
-
-
-
-extern int d2_CurrentWindowId;
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl d2_ClearWindowChildren(int, int);

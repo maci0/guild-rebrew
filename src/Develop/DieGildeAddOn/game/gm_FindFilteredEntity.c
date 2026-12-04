@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Query {
@@ -14,7 +15,6 @@ typedef struct Query {
 // SIZE 0x50
 
 extern char *ai_FeudTargetEntity;
-extern int gm_RandomSearchSteps[];
 
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 unsigned short __cdecl gm_RandomMod(int);

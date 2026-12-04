@@ -1,10 +1,8 @@
 #include <string.h>
 #include <windows.h>
 #include "Develop/Units/d3/d3_d3d.h"
+#include "Develop/Units/d3/d3_object.h"
 
-char __cdecl dd_LockDrawingBuffer(void);
-void __cdecl dd_DrawLine16(int a, int b, int c, int d, unsigned short color);
-void __cdecl dd_UnlockDrawingBuffer(void);
 
 /* ADDRESS: GOLD 0x0041e8f0 */
 void __cdecl dd_DrawLine(int a, int b, int c, int d, int e)

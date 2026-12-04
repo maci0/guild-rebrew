@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned char* g_fb9074;
 extern unsigned int g_fb9084;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern void * d3d_Device;
 int __cdecl d3_VisitSceneNodes(int, int, int, void*);
 int __cdecl d3_BuildFloorTileTextures(int);
 int __cdecl d3_PrecacheObjectTextures();

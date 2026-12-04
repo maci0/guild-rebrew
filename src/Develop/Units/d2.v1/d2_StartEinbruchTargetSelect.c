@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -21,7 +19,6 @@ void __cdecl d2_InitPlayerBar(char*, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005920b0 */

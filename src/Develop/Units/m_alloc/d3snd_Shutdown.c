@@ -1,6 +1,5 @@
+#include "Develop/Units/Msx/msx.h"
 extern char* sb_Voices;
-extern int sb_WaveDriver;
-
 
 
 void __cdecl snd_ReleaseAllSampleBanks(void);

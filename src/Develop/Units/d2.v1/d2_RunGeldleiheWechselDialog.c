@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d3/d3_object.h"
 
 typedef struct {
 	int sel;
@@ -19,10 +20,8 @@ extern int g_10162ec;
 extern int g_10162f0;
 extern int g_10162f4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 extern int g_14ab738;
 extern int g_14b5278;
 extern char str_empty[];
@@ -40,7 +39,6 @@ int __cdecl gm_SumContainerCredits(int);
 void __cdecl d2_PopulateGeldleiheRows(void*, int, int, int);
 void __cdecl d2_SetElementEnabled(int, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl he_StartHandlungSearch(int, int, int);
 int __cdecl he_fn_Handlung(void);
 void __cdecl ResetDisplayCounters(void);

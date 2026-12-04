@@ -1,8 +1,4 @@
-
-extern volatile int gm_GameTicks;
-extern int d3_ActiveScene;
-extern int d2_ScreenSurface;
-extern char* txt_TextEntries[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0x10c
 struct s_7e6060 {

@@ -1,5 +1,4 @@
-int __cdecl FindStraftatIndexById(int);
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x004f3c50 */
 int __cdecl gm_CollectTopStraftaten(int* ids, int* counts, int id)

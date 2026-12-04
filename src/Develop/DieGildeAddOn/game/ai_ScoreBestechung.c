@@ -1,21 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_0;
-extern float g_6628ac;
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 typedef struct Rate {

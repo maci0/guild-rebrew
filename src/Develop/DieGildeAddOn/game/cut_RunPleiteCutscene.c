@@ -11,34 +11,26 @@ typedef struct {
 } PLEITE_CUTSCENE_FRAME;
 
 #include "Develop/client_types.h"
+#include "Develop/Units/Msx/msx.h"
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned char gm_ClientModeFlags;
 extern char g_5438c0[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(void* p);
-int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
 void __cdecl msx_StartMusicIfAllowed(char* s);
-void __cdecl cut_StartSceneCutscene(char* s);
 void __cdecl d3_BlendSceneLightingPreset(int a, int b, float f, int c);
 void __cdecl d3_InitSkyLayer(char* s);
 int __cdecl evt_StartGfxScript(char* s, char* buf);
 int __cdecl cut_WaitForTimeoutOrInput(int a, int b, int c);
 void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);
-void __cdecl d3_CreateSceneRain(int a);
 int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
 int __cdecl d2_ShowMessageBox(void* buf, int n);
-void __cdecl cut_FadeToBlack(void);
 void __cdecl evt_StopScriptIfActive(void* h);
 void __cdecl cut_WaitForScript(void* h);
-void __cdecl d3_DestroySkyLayer(void);
-void __cdecl d3_DestroySceneRain(void);
-void __cdecl cut_CleanupCutscene(void);
 void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl sb_ReleaseSampleBank(void* h);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 void __cdecl main_ExitToFrameHandler(int p);
 void __cdecl gm_LiquidateEntityAssets(void* a, void* b, int c);
 void __cdecl cut_RegisterEventCallbacks(void);

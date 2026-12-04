@@ -1,10 +1,6 @@
-
-
-
-int __cdecl ahm_LoadAlchemyDataIni(void);
-void __cdecl ahm_ResetAlchemyState(int);
-int __cdecl ahm_fio_SaveAlchemyData(void);
-int __cdecl ahm_LoadAlchemyData(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDDE 0x004d9650 */
 int __cdecl ahm_ReloadAlchemyPrototypes(int loadFromIni)

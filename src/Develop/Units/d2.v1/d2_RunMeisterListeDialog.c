@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int btn;
 	int bar;
@@ -22,10 +21,7 @@ extern int g_776c90;
 extern int g_777ca0;
 extern int g_778b00;
 extern char g_1016198[];
-extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentWindowId;
 extern char g_6ac878[];
 extern char g_6ac870[];
 extern char g_68be7c[];
@@ -43,7 +39,6 @@ int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowInputIcon(int x, int y, int a3, int a4, int a5, int win);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_GetControlValue(int);

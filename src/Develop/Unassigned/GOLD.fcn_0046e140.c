@@ -1,7 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 void __cdecl fcn_00468e20(void);
 int __cdecl d2_LockSurface(int);
 void __cdecl fcn_0046d3c0(void);
-int __cdecl d3_UnlockSurfaceHandle(void*);
 void __cdecl RunBidirectionalPathSearch(void);
 
 extern int g_77250c;

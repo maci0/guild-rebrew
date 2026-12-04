@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 #include <math.h>
 extern char str_s_A_D_i[10];
@@ -40,7 +41,6 @@ extern int g_6a2588;
 extern int g_6a258c;
 extern int g_6a2590;
 extern int g_6a2594;
-extern int d2_HudTopBarWindowId;
 extern int g_6a25a0;
 extern int g_6a25a4;
 extern int g_6a25a8;
@@ -64,7 +64,6 @@ extern int d3_ActiveCamera;
 
 void __cdecl d2_SetClipRect(int, int, int, int);
 int __cdecl d2_DrawSprite(int, int, int, int);
-void __cdecl d2_DestroyElement(int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_ShowTxt(int, int, char*, int);
 int __cdecl d2_CreateElement(int, int, int);

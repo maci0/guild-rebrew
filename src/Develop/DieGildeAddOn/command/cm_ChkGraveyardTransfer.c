@@ -1,9 +1,6 @@
-
-
-
 // cm_ChkGraveyardTransfer — set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1.
 
-int __cdecl gv_MoveSlotEntry(void*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004bb230 */
 void __cdecl cm_ChkGraveyardTransfer(char* a, char* b)

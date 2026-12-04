@@ -1,19 +1,14 @@
-
-
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
-extern unsigned char gm_ActiveTownIndex;
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 extern char g_6a5a10[];
-extern char str_dollar_C[];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);

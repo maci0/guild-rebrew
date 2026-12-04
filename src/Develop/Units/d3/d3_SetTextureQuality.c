@@ -1,11 +1,9 @@
 #include "Develop/Units/d3/client_scene_loader.h"
-void __cdecl d3_ClearObjectOverlayCoords(char*);
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d3/d3_object.h"
 
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
-void __cdecl d3_SetFloorTextureMode(unsigned char);
-void __cdecl d3_SetFloorTextureResolution(unsigned int);
-void __cdecl d3_ResetFloorTileCache(void);
 
 /* Inferred name; sets floor texture options, filtering and texture detail. */
 /* ADDRESS: GOLD 0x0043c4e0 */

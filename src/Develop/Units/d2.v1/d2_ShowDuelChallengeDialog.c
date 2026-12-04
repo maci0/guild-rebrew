@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 // SIZE 0xf8
@@ -23,9 +21,7 @@ struct msg {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 extern pos14_7f4c00 gm_GameTime;
@@ -46,9 +42,7 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl cm_SendCopyEntityData(struct msg*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
-void __cdecl cm_RequestModifyHealth(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 

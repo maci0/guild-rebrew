@@ -1,6 +1,4 @@
-
-
-int __cdecl msx_GetSampleStatus(int);
+#include "Develop/Units/Msx/msx.h"
 
 int __cdecl sbs_IsSamplePlaying(void)
 {

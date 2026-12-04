@@ -3,7 +3,6 @@
 extern int g_7728f8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudePROT;
-extern signed char d3_BuildingCategorySceneIndices[];
 
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 int __cdecl plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);

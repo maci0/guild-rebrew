@@ -1,14 +1,13 @@
-extern unsigned char g_current_season;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Error/error.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/net/net.h"
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 
-extern int g_file_version;
 #include "entity.h"
 #include "entity.h"
 
-extern int g_field_worker_count[4];
-
-extern int g_field_entry_count[4];
 
 extern int g_field_worker_count_wt0[4];
 
@@ -46,8 +45,6 @@ int __cdecl gv_CheckSlotActive(void* slot, int type)
 	return 1;
 }
 
-
-extern int __cdecl gv_CheckSlotActive(void* worker, int worktype);
 
 /* ADDRESS: GOLDDE 0x004dd740 */
 /* ADDRESS: SERVERDE 0x1000f3d0 */
@@ -237,7 +234,6 @@ int __cdecl gv_eval_HasWorkerId(int* wanted, int* slot)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern int __cdecl gv_CheckSlotActive(void* slot, int type);
 #if defined(REBREW_SERVER)
 extern int __cdecl cm_GetBuildingStatCount(unsigned char* entity);
 #define gv_BuildingStatCount(e) cm_GetBuildingStatCount((unsigned char*) (e))
@@ -346,7 +342,6 @@ void* __cdecl gv_FindWorkerSlot(void* building, int* entity)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern int gm_NextObjectId;
 int __cdecl gm_RandomMod(int range);
 void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
                                     void* filter, int type);
@@ -420,8 +415,6 @@ int __cdecl gv_SpawnEntities(void* entity, int count)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
 extern void* __cdecl memset(void* dest, int c, unsigned int count);
 
 /* Allocates a graveyard field slot: verifies the field type, allocates
@@ -883,7 +876,6 @@ fail:
 }
 #endif
 
-extern void __cdecl m_FreeTracked(void* ptr);
 
 /* Frees a 3-field slot: releases the two tracked pointers at
  * +0x1c and +0x20 (if set), then the slot itself. */
@@ -908,9 +900,6 @@ void __cdecl gv_Free3Fields(int* slot)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-extern int __cdecl gv_CheckSlotActive(void* slot, int type);
 extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 
 #pragma intrinsic(strcpy)
@@ -1000,11 +989,8 @@ int __cdecl AssignProductionSlot(void* req)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 extern int __cdecl gv_eval_SlotFrei(void* unused, int* p);
-extern int __cdecl gv_CheckSlotActive(void* slot, int type);
 extern void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, int d, int e);
 extern int __cdecl gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
 extern int __cdecl gm_AddObjekt(int a, int b, int c);
@@ -1073,10 +1059,7 @@ int __cdecl gv_HireProductionWorker(void* req)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-extern int __cdecl gv_CheckSlotActive(void* slot, int type);
 extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 extern int __cdecl gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
 extern int __cdecl gm_AddObjekt(int a, int b, int c);
@@ -1170,9 +1153,6 @@ unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
-int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-int __cdecl gv_CheckSlotActive(void* slot, int type);
 void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10010320 */
@@ -1273,8 +1253,6 @@ int __cdecl gv_SetGraveHolder(void* a)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 
 /* Validates and activates a graveyard section: resolves the section's
  * entity, checks the grave slot is a free graveyard field, then enables
@@ -1413,9 +1391,6 @@ int __cdecl gv_ActivateSection(void* cmd)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-extern int __cdecl gv_CheckSlotActive(void* slot, int type);
 extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 /* ADDRESS: GOLDDE 0x004dee50 */
 int __cdecl gv_UpdateGraveCondition(void* building)
@@ -1468,8 +1443,6 @@ int __cdecl gv_UpdateGraveCondition(void* building)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 #if defined(REBREW_SERVER)
 extern int __cdecl gv_SpawnEntities(void* building, int count);
 #define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) g_entity_table_end)
@@ -1527,14 +1500,7 @@ int __cdecl gv_ValidateEntityAction(void* cmd)
 #undef gv_ValidateDispatch
 
 extern char* gm_CityEntity;
-extern char* g_entity_type_table;
-extern unsigned char gm_ActiveTownIndex;
-extern unsigned char g_slot_table[2];
-extern int gm_CurrentYear;
 extern int gm_NextEntityId;
-extern int nt_ClientSocket;
-int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-int __cdecl gv_CheckSlotActive(void* slot, int type);
 void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 int __cdecl gv_eval_SlotFrei(void* unused, int* p);
 void* __cdecl FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
@@ -1883,15 +1849,9 @@ fail7:
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
-extern int g_citizen_count;
-extern int gm_NextObjectId;
-extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-extern int __cdecl gv_CheckSlotActive(void* worker, int worktype);
 extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 extern int __cdecl gm_RandomMod(int n);
 extern float __cdecl gm_RandomFloat01(void);
-extern void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
 extern void* __cdecl memset(void* dest, int c, unsigned int size);
 extern char* __cdecl strcpy(char* dest, const char* src);
 

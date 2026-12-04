@@ -1,9 +1,7 @@
-
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef Rec15_699058 Rec15;
 // SIZE 0x15
@@ -12,7 +10,6 @@ typedef Rec15_699058 Rec15;
 extern Rec15_699058 g_699058[37];
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int a, int b, int c, ...);
-char* __cdecl gm_AllocObjekt(int a, int b, int c);
 
 /* ADDRESS: GOLDDE 0x004ef5d0 */
 void __cdecl gm_InitBuildingStartingGoods(BUILDING_RECORD* e)

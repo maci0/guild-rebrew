@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma function(memcpy)
 
 typedef struct VFS_DIR VFS_DIR;
@@ -26,19 +27,13 @@ typedef struct AM_METHOD_DATA {
 } AM_METHOD_DATA;
 
 extern VFS_DIR* vfs_RootDir;
-extern char am_MethodIniPath[];
 extern AM_METHOD_DATA am_Methods[];
 extern char* g_77481c;
-extern int main_Instance;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
 unsigned int __cdecl vfs_fwrite(void* data, int size, int count, char* f);
 unsigned int __cdecl vfs_ReadData(char* buf, int size, int count, char* f);
 void __cdecl CloseVfsStream(char* f);
-int __cdecl am_RegisterGameMethods(char* ini);
-int __cdecl ai_RegisterGraveyardMethods(char* ini);
-int __cdecl ai_RegisterDomizilMethods(char* ini);
-int __cdecl ai_RegisterSocialMethods(char* ini);
 
 /* ADDRESS: GOLDTL 0x00494820 */
 /* ADDRESS: GOLDDE 0x004832e0 */

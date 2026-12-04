@@ -1,11 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char g_85a0a2[];
 extern char gm_SlotTableKindView[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
-
-
-
 
 
 extern int gm_GameTimeHour;
@@ -21,7 +18,6 @@ int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_SendBlockCharacter(int, int, int);
 void __cdecl cm_BeginPacketFieldDelta(void*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);

@@ -1,10 +1,8 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
-extern int cm_ReassembledCommandLen;
 
 #pragma intrinsic(memcpy)
 
-extern char* cm_CommandQueueHead;
-extern unsigned char cm_IncomingPacketData[];
 
 /* ADDRESS: GOLDTL 0x004c4250 */
 /* ADDRESS: GOLDDE 0x004b1c60 */

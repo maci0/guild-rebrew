@@ -1,4 +1,5 @@
 #include "d2_capacity.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Slot {
@@ -26,7 +27,6 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern char* d2_Controls;
 extern void** d2_ZOrderStack;
 extern char s_67d59c[];
 

@@ -1,7 +1,5 @@
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
 // SIZE 0x2d
@@ -14,7 +12,6 @@ typedef struct
 } Pair;
 // SIZE 0x8
 
-extern int cm_LastCrimeId;
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 

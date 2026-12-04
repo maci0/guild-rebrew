@@ -1,4 +1,4 @@
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 

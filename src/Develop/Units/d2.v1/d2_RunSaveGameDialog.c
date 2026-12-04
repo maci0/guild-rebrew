@@ -1,5 +1,3 @@
-
-
 #include <stdio.h>
 
 // SIZE 0x210
@@ -23,12 +21,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-
-
-
-
-
-
 // SIZE 0x2f4
 #if !defined(REBREW_GOLD)
 typedef struct {
@@ -42,6 +34,7 @@ typedef struct {
 #endif
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 extern char s_6acfdc[];
@@ -57,19 +50,14 @@ typedef struct {
 } Blob;
 
 extern unsigned short ls_SavePreviewPixels[];
-extern int d2_CurrentWindowId;
-extern int main_LoopFlags;
 extern int vfs_RootDir;
 extern int d2_HoveredWindow;
 extern char* g_14ac64c;
-extern int io_RightButtonReleased;
 extern int g_14ce8d8;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_CurrentElementId;
 
 int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
@@ -84,7 +72,6 @@ typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_EditSlotTextInput(int, int, char*);
 int __cdecl d2_OpenMessageBox(char*, int);
 void __cdecl ls_SaveGame(char*, char*, int);
 void __cdecl d2_DestroyForm(int);

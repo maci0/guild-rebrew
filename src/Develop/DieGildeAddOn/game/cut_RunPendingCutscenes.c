@@ -1,7 +1,5 @@
-
-
-
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
 int* __cdecl cut_FindLowestIdFlaggedCutscene(void);
@@ -9,7 +7,6 @@ int* __cdecl cut_FindLowestIdFlaggedCutscene(void);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-void __cdecl cm_SendSetAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004d3160 */
 char __cdecl cut_RunPendingCutscenes(int idx)

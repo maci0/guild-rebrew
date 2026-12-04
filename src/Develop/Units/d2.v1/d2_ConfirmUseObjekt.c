@@ -39,7 +39,6 @@ extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern unsigned char gm_ClientModeFlags;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 #include "Develop/client_types.h"
 extern D2_ITEM_BUTTON g_776c60[6];
 extern char* d2_InventoryPanelEntity;

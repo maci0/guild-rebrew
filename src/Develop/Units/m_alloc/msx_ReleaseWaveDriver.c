@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern void (__stdcall* g_6623a8)(int);
 
-int __cdecl msx_FindWaveDriverIndex(int a1);
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0042a2d0 */
 /* ADDRESS: GOLDDE 0x00424c60 */

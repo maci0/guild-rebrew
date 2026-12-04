@@ -32,12 +32,10 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_67d8cc;
-extern short d2_CursorStateId;
 extern char* g_7725c0;
 #include "Develop/client_types.h"
 extern Anim_100e7a0 g_100e7a0[0x30];
 
-extern char* d2_FileObjTable;
 extern int g_67d3ac;
 extern int d2_ResourceOffset;
 extern char* g_14a567c;

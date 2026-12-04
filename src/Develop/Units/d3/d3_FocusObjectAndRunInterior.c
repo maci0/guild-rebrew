@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern int sv_ClickedObjekt;
 extern int d2_VisitedBuilding;
@@ -6,21 +7,16 @@ extern int g_774650;
 extern int g_774658;
 extern float d3_SavedCameraPos;
 extern float d3_SavedCameraPosY;
-extern float d3_SavedCameraPosZ;
 extern float d3_CameraTargetRotation;
 extern float d3_CameraTargetRotY;
-extern float d3_CameraTargetRotZ;
 extern int evt_ActiveContextId;
 extern int g_6a256c;
-extern int d3_CameraAnimating;
 extern double g_dbl_665fb8;
 
 void __cdecl d3_SetObjectVisible(char* object, int flag);
-void __cdecl d3_NormalizeVector(float* vector);
 void __cdecl d3_AnimateObjectTransform(char* camera, float* position, char* view, int limit, int mode);
 int __cdecl main_RunFrameLoop(int a, int b);
 void __cdecl d2_RunDefaultBuildingInterior(int flag);
-void __cdecl d3_AnimateCameraToStoredTransform(void);
 
 struct CAMERA_SAVE {
 	float offset[4];

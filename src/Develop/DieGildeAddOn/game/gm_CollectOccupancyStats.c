@@ -38,10 +38,7 @@ extern double g_664e60;
 #endif
 #endif
 
-void __cdecl gm_RebuildCrimeGrid(void);
 int __cdecl gm_PosToStatsGrid(char*, int*, int*);
-float __cdecl gm_GetJusticeRating(void);
-float __cdecl gm_CalcWeightedLawFactor(int*);
 double __cdecl gm_CalcLaw00And01Factor(int*);
 
 /* ADDRESS: GOLD 0x004f8ae0 */

@@ -1,4 +1,4 @@
-int __cdecl he_RegisterActionMeta(int key, char* name, int a, int v, int w);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0x20
 struct s_7e2ac0 {
@@ -11,8 +11,6 @@ struct s_7e2ac0 {
 
 #include "Develop/client_types.h"
 extern s_7e2ac0 g_7e2ac0[48];
-
-
 
 
 #include <string.h>

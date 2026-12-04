@@ -1,10 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
-extern char* sbs_BankManager;
-extern int g_6b7d6c;
-
-int __cdecl sbs_RemoveSetSamples(char* set, char* name);
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00424040 */
 int __cdecl sbs_FreeSampleBank(char* name)

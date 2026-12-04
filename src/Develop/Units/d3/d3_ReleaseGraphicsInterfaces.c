@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 struct unk_41b4b0;
 
 // SIZE 0xc
@@ -13,11 +15,8 @@ struct unk_41b4b0 {
 };
 
 extern void* g_6b5de4;
-extern void* d3_Direct3DDevice8;
 extern void* g_6b5ddc;
 extern unsigned long d3_LastReleaseRefCount;
-
-void __cdecl d3_InvalidateDeviceResources(void);
 
 
 /* Releases the Direct3D sprite, device and interface objects. */

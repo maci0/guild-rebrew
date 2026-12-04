@@ -1,12 +1,10 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short g_7e1f74;
 extern unsigned short gm_GameTimeHour;
-extern unsigned char gm_ClientModeFlags;
 extern int g_7766a8;
 extern int g_6a3774;
 extern pos14_7f4c00 gm_SyncGameTime;
-
-
 
 
 void __cdecl gm_AddTime(char*, int, int, int);

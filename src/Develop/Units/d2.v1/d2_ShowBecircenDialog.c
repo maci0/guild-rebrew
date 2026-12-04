@@ -1,9 +1,10 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_EntitySlotTable[];
 extern char gm_LocalPlayerSlot[];
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -21,7 +22,6 @@ int __cdecl d2_DestroyForm(int dlg);
 int __cdecl d2_GetControlValue(int h);
 int __cdecl d2_CheckActionBlocker(void* tbl, int player);
 int __cdecl gm_CalcBecircenFavor(void* tbl, int a0, int player);
-void __cdecl cm_RequestModifyHealth(int a, int b);
 void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 
 #if defined(REBREW_GOLD)

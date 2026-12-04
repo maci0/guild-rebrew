@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int d2_SelectedEntityUiFlags;
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-extern char* lpObjektePROT;
 extern char* cm_PacketDeltaBase;
 
 typedef struct {
@@ -27,9 +27,7 @@ int __cdecl gm_GetStorageSlotCapacity(char*, int);
 int __cdecl gm_GetMsgField(char*, void*);
 int __cdecl cm_BeginPacketFieldDelta(int, int);
 int __cdecl cm_AppendCommandSyncField(int, int, int, int*);
-void __cdecl cm_SendSetAttribute(void);
 int __cdecl d2_GetControlValue(int);
-int __cdecl CountDisplayCounters(void);
 
 /* ADDRESS: GOLDTL 0x00595e20 */
 /* ADDRESS: GOLDDE 0x0057b8e0 */

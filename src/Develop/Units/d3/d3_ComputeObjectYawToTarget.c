@@ -1,12 +1,9 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float d3_UnitAxisVectors[3];
 
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_TransformDirection(int, float*, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
 
 /* ADDRESS: GOLDDE 0x0057def0 */
 void __cdecl d3_ComputeObjectYawToTarget(float* out, int obj)

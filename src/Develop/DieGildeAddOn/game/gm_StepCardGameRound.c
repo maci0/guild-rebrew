@@ -1,6 +1,3 @@
-
-
-
 typedef struct Seq {
 	int state;
 	char pad4[0xb0 - 4];
@@ -10,16 +7,6 @@ typedef struct Seq {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_CollectCardGameAnte(void);
-void __cdecl gm_DealInitialCards(void);
-void __cdecl gm_EvaluateCardGameBoard(void);
-void __cdecl gm_PickCardGameBet(void);
-void __cdecl ai_EvaluateCardGameFold(void);
-void __cdecl gm_DealFourthCard(void);
-void __cdecl gm_CollectCardGameBets(void);
-void __cdecl ai_PlayCardGameTurn(void);
-void __cdecl gm_DealFifthCard(void);
-void __cdecl gm_SettleCardGameRound(void);
 
 /* ADDRESS: GOLDDE 0x00495950 */
 short __cdecl gm_StepCardGameRound(void)

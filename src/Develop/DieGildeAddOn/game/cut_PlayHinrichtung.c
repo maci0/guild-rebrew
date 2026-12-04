@@ -4,27 +4,17 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int cut_EventLoopFlags;
-extern int d2_SuppressOverlay;
-extern int cut_StartTick;
+#include "Develop/Units/Msx/msx.h"
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cut_RandMod(int);
-void __cdecl cut_StartSceneCutscene(char*);
 void __cdecl d3_InitSkyLayer(char*);
 void __cdecl msx_StartMusicIfAllowed(char*);
-void __cdecl d3_CreateSceneRain(int);
 int __cdecl gm_SelectEntityHeadSet(int);
 int __cdecl gm_FindOrAllocHeadSet(int, int);
 int __cdecl evt_StartGfxScript(char*, char*);
 void __cdecl cut_WaitForScript(int);
 int __cdecl gm_RandomMod(unsigned short);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl d3_DestroySceneRain(void);
-void __cdecl d3_DestroySkyLayer(void);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 int __cdecl d3_BlendSceneLightingPreset(int, float, float, int);
 
 /* ADDRESS: GOLDTL 0x004e1b00 */

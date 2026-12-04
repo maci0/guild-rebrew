@@ -1,4 +1,4 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned short __cdecl gm_RandomMod(unsigned short);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, int*);

@@ -1,21 +1,14 @@
-
-
-
 #include <string.h>
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 // SIZE 0xf8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -35,16 +28,10 @@ struct msg {
 
 extern pos14_7f4c00 gm_GameTime;
 
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_GrabpflegeTitleId;
 extern int g_14b579c;
 extern int g_14b556c;
 
-int __cdecl he_HasActiveGrabpflege(char*, int, int);
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
 void __cdecl d2_InitPlayerBar(char*, int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -56,11 +43,8 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl cm_SendCopyEntityData(struct msg*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDE 0x00572e40 */
 int __cdecl d2_ConfirmGrabpflege(char* who, char* request)

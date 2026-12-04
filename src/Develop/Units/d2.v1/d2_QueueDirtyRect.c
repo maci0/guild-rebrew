@@ -1,5 +1,4 @@
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern void * d2_DirtyRects;
 /* ADDRESS: GOLD 0x00468fa0 */
 void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)

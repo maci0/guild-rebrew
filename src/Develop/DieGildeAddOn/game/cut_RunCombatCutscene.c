@@ -58,7 +58,6 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RefreshCombatContextCharacters(void);
 void __cdecl cut_PlaceCombatTeamAtDummies(int*, int);
-void __cdecl d3_UpdateDaylightPhase(char*);
 void __cdecl d3_BlendSceneLightingPreset(int, int, float, int);
 void __cdecl cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
 void __cdecl cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);

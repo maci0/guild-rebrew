@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x21c
@@ -17,11 +15,7 @@ typedef struct {
 	int count;
 } Hits;
 
-extern char* sv_SelectedBuilding;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern int d3_ActiveScene;
-extern float g_664168;
-extern float g_6628cc;
 
 int __cdecl d3_CollectEntityStageMeshNode(void);
 void __cdecl d3_VisitSceneObjects(int h, int a, int b, int (__cdecl* cb)(void), Hits* out);

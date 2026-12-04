@@ -16,7 +16,6 @@ typedef struct F8 {
 } F8;
 // SIZE 0x8
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

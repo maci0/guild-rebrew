@@ -1,10 +1,10 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 unsigned short __cdecl gm_RandomMod(int n);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_HasActiveSpecialObject(char* rec, int mode);
-void __cdecl cm_RequestModifyEntityLevel(int a, int id, int off);
 void __cdecl io_FormatTextBuffer(char* buf, int msg, int arg);
 void __cdecl he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 

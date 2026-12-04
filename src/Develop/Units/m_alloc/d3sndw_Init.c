@@ -1,12 +1,7 @@
-
-
-
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
 extern unsigned short g_6b5d18;
-extern float* d3snd_ProbeSinTable;
-extern char* d3sndw_SlotWaterIds;
-extern char* d3sndw_SlotStates;
 extern char g_67779c[];
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);

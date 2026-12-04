@@ -1,10 +1,10 @@
+#include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
 extern int dd_ComResult;
 void __cdecl dd_SetSurfaceStringTag(void *, char *, unsigned char);
 void __cdecl d3_ConvertSurfaceFormat(void *, void *, void *, void *);
-char __cdecl vfs_LoadBmpBuffer(const char *, char *, char *, int);
 #include "Develop/Units/Error/error_message.h"
 
 #include "Develop/Units/d3/d3_d3d.h"

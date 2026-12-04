@@ -2,7 +2,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_candidate.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct
 {
@@ -16,9 +16,7 @@ typedef struct
 extern int g_664418[];
 extern int g_664440[];
 extern int gm_EntityCandidateCount;
-extern int gm_DifficultyLevel;
 
-int __cdecl amt_GetRoleLevel(int c);
 int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
 int __cdecl amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);
 int __cdecl amt_CollectOfficeCandidates(int k, int max, char** out);

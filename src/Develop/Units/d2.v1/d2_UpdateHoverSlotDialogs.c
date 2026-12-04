@@ -1,6 +1,5 @@
-
-
 // SIZE 0xc
+#include "Develop/Units/d2.v1/d2_gui.h"
 struct slot {
 	unsigned char* obj;
 	int ctl;
@@ -23,7 +22,6 @@ extern unsigned char g_6f23f8;
 extern int g_6333e0;
 
 void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_BringFormToFront(int);
 
 void __cdecl d2_UpdateHoverSlotDialogs(void)
 {

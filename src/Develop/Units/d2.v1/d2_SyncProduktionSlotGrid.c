@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char * cm_PacketDeltaBase;
 extern int d2_SelectedEntityUiFlags;
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
@@ -7,10 +8,8 @@ int __cdecl gm_GetStorageSlotCapacity(char*, int);
 int __cdecl gm_GetMsgField(char*, char*);
 void* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl gm_FindSlotById(int, int);
-int __cdecl CountDisplayCounters(void);
 void __cdecl cm_BeginPacketFieldDelta(void*, int);
 void __cdecl cm_AppendCommandSyncField(int, int, int, void*);
-void __cdecl cm_SendSetAttribute(void);
 int __cdecl d2_GetControlValue(int);
 
 /* Build the message slot table for one packet: widen the four 0x14-byte

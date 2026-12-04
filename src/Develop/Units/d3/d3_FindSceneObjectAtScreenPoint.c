@@ -1,6 +1,3 @@
-
-
-
 // SIZE 0x8
 typedef struct Hit {
 	char* e;
@@ -18,10 +15,9 @@ typedef struct Ctx {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
-extern int d3_ActiveScene;
+#include "Develop/Units/d3/d3_object.h"
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-char __cdecl d3_PickClosestObjectCallback(char*, char*);
 
 /* ADDRESS: GOLDDE 0x0043c040 */
 char* __cdecl d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)

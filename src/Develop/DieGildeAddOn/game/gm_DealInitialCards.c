@@ -6,7 +6,6 @@ extern Card_1007ce0 g_1007ce0[24];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_DrawCard(int owner);
 
 /* ADDRESS: GOLD 0x004a8520 */
 /* ADDRESS: GOLDTL 0x004a8640 */

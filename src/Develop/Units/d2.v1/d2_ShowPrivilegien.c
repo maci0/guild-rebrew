@@ -1,6 +1,7 @@
 /* Handler control block handed to the privilege callbacks. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Query {
 	int kind;              /* 0x000 */
 	char pad4[0x10];       /* 0x004 */
@@ -31,17 +32,12 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern char gm_EntitySlotTable[];
 extern char* d2_Controls;
 extern char str_dollar_C[];
 extern char g_68b300[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern volatile int gm_GameTicks;
-extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 
 int __cdecl d2_TutorialAllowsFlag(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);

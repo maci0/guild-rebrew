@@ -2,12 +2,10 @@
 #include "Develop/Units/Msx/msx.h"
 
 
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_6819b0;
 extern float flt_0_0;
 
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 
 void __cdecl msx_PlayOrFadeTrack(char* snd)
 {

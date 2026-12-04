@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command_internal.h"
-void __cdecl d3_InitSceneState(int, int);
-void __cdecl cm_RecycleCommandQueueNode(char*);
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 /* ADDRESS: GOLDTL 0x004c3fa0 */

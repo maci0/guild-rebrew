@@ -1,12 +1,10 @@
+#include "Develop/Units/d3/d3_object.h"
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_7e4304;
 extern int g_7e4308;
 extern int g_7e430c;
 extern int g_7e4310;
-
-
 
 
 #define MAX_(a, b) ((a) > (b) ? (a) : (b))

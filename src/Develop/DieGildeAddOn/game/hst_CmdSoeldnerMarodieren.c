@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
@@ -9,10 +6,8 @@
 // SIZE 0xe
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_IsSlotLivingPerson(int);
 void __cdecl cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDE 0x0049fb40 */

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct D2_RES_BOUNDS;
 
 // SIZE 0x54
@@ -7,7 +8,6 @@ struct D2_RES_BOUNDS {
 	short y;
 };
 
-extern char* d2_FileObjTable;
 
 // SIZE 0x3cc
 struct s_1015f4c {

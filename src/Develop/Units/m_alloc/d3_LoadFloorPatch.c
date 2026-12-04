@@ -1,9 +1,8 @@
 #include <string.h>
 
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
-extern int g_1041d08;
-extern float g_6628cc;
 extern int vfs_RootDir;
 
 char* __cdecl m_alloc(int, char*);

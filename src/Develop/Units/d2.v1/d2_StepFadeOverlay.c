@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 typedef struct {
@@ -14,8 +16,6 @@ typedef struct {
 extern int g_77250c;
 
 void __cdecl fcn_0047cec0(void*, void*, void*, short, short, short);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d2_DestroyGuiElement(int);
 
 /* ADDRESS: GOLD 0x00476100 */
 void __cdecl d2_StepFadeOverlay(FadeOverlay* s)

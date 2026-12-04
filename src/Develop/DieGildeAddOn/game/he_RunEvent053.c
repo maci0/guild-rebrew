@@ -1,14 +1,9 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
 extern char gm_SlotTableKindView[];
 
-extern unsigned char gm_ActiveTownIndex;
-extern float flt_0_01;
 extern char gm_CityDisplayNames[];
-
-
-
-
 
 
 void __cdecl he_FreeAction(void*);
@@ -36,7 +31,6 @@ void __cdecl he_RunEvent053(int a)
 	int id;
 	int found;
 	int n;
-
 
 
 	if (*(int*) (a + 0x70) == -2) {

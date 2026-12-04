@@ -8,7 +8,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_entity_base[];
 extern int gm_DifficultyLevel;
-extern char gm_EntitySlotTable[];
 
 int __cdecl gm_IsNpcEntityState(void*);
 int __cdecl amt_GetEffectiveRoleLevel(int, int);

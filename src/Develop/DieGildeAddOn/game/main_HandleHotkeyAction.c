@@ -1,20 +1,11 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_7766a8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
-extern int d2_InsideBuildingActive;
 extern int tp_d2_SelectedControl;
-extern int main_LoopFlags;
-extern unsigned char gm_ClientModeFlags;
 extern int g_14a5538;
 
-void __cdecl d2_SaveScreenshot(void);
-void __cdecl ls_QuickSave(void);
-void __cdecl cm_RequestIncreaseGameSpeed(void);
-void __cdecl cm_SendDecreaseGameSpeed(void);
-void __cdecl gm_ApplyGameSettings(void);
 void __cdecl d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDE 0x00578180 */

@@ -1,10 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
 extern float g_10529d8;
 extern float g_10529d4;
 extern float g_10529c4;
 extern float g_1043288;
-extern float d3_ViewportZNear;
 extern float d3_ViewportZFar;
-extern float d3_ProjectionDist;
 extern float g_1042a28;
 extern float g_1042a24;
 extern float g_1052bbc;
@@ -14,8 +13,6 @@ extern float g_1042a10;
 extern float g_1042a18;
 extern float g_1042fa4;
 
-void __cdecl d3_UpdateViewFrustum(void);
-void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, float height, float x, float y, float znear, float zfar);
 void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
 
 

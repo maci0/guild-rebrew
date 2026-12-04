@@ -2,6 +2,8 @@
 
 // SIZE 0xf8
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	char pad0[4];
 	unsigned char type;
@@ -17,10 +19,7 @@ typedef struct {
 	char pad60[0x98];
 } Msg5c23b0;
 
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_DialogButtonAction; extern int d2_DialogCloseRequested; extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntityIdField[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

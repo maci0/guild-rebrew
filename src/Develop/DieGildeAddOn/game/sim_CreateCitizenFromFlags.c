@@ -1,9 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern unsigned char g_slot_table[2];
-unsigned short __cdecl sim_FindAndMatchParents(unsigned int);
-short __cdecl gm_CreateCharacterEntity(int, int, int, int, char*, int, int, int);
 unsigned short* __cdecl sim_StartEntityQueryByType(unsigned char*);
 int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
 

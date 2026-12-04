@@ -4,22 +4,17 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/Units/d3/d3_object.h"
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 int __cdecl d3sm_GetObjectSuperMap(char*);
 float __cdecl gm_CalcEntityFlatDistance(char*, unsigned int);
 unsigned short* __cdecl gm_FindEntityActiveItem(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 unsigned int __cdecl cut_RandMod(unsigned int);
-void __cdecl d3_ScheduleActionTimer(char*, int, int);
 int __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void* __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-int __cdecl cut_HandleUnitDefeat(char*);
-int* __cdecl d3_SpawnBlutEffect(int, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-extern int cut_AttackerPainSampleBank;
-extern int cut_DefenderPainSampleBank;
 extern char str_Daneben_s[10];
 extern char str_K_C2C_SCHMERZ[15];
 extern char str_Schmerzschrei[14];
@@ -27,7 +22,6 @@ extern char str_Treffer[8];
 extern char str_kampf_ausweichen_seite[23];
 extern char str_kampf_stich_abwehr[19];
 extern char str_schuss_s[9];
-char* __cdecl ch_NewAnimationAction(int, char*, int, float);
 int __cdecl io_FormatTextBuffer(void*, ...);
 void __cdecl d2_ShowStatusBanner(char*);
 

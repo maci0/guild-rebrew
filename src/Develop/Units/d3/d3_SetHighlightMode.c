@@ -1,6 +1,6 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
-char __cdecl d3_ToggleObjectHighlightCallback(char* a, char on);
 void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char(__cdecl* fn)(char*, char), int arg);
 #include "Develop/Units/d3/client_lighting.h"
 

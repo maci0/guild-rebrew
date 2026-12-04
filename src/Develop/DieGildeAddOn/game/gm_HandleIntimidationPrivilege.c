@@ -1,8 +1,4 @@
-
-
-
-int __cdecl gm_RunIntimidationAction(unsigned char* obj, char* request);
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e34b0 */

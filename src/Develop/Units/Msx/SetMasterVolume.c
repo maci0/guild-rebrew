@@ -1,15 +1,8 @@
-
-
-
 #include <stdio.h>
 #include <windows.h>
 #include "Develop/Units/Msx/msx.h"
 
-extern int msx_TrackDriver;
-extern float msx_MasterFadeScale;
-extern int msx_MasterVolume;
 extern char g_6b7090[];
-extern CRITICAL_SECTION msx_TrackLock;
 
 /* ADDRESS: GOLDDE 0x0041cc90 */
 void __cdecl SetMasterVolume(int vol)

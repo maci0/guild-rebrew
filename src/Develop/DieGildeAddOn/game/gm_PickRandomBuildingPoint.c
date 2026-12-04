@@ -1,7 +1,4 @@
-
-
-
-extern char str_dummy_TUER[];
+#include "Develop/DieGildeAddOn/command/command.h"
 
 char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl gm_FindNextFilteredEntity(void);

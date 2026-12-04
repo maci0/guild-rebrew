@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct Blk24 {
@@ -10,8 +8,6 @@ typedef struct Blk24 {
 } Blk24;
 // SIZE 0x18
 
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl gm_GetOppositeStatIndex(int job);
 int __cdecl ai_FindDunkleEckeTarget(unsigned short* e, Blk24* o1, Blk24* o2);
 int __cdecl ai_FindDunkleEckeStraftat(unsigned short* e, Blk24* o1, Blk24* o2);
 

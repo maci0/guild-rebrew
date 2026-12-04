@@ -1,4 +1,4 @@
-extern char* d3_ActiveCamera;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x0052d760 */
 void __cdecl d3_CopyActiveCameraFields(char* out)

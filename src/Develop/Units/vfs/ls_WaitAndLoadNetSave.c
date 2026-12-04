@@ -1,5 +1,3 @@
-
-
 /* Client counterpart of srv_RecvGame: waits until the downloaded savegame
  * (g_fb5740, g_aed328 bytes) is complete, then loads it from memory. */
 
@@ -7,17 +5,12 @@
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
-
-
-
-extern char* cm_LoadBuf;
 extern unsigned int g_aed328;
-extern unsigned int cm_LoadBufOffset;
 extern int ls_SaveVersion;
 extern int gm_NextEntityId;
-extern int cut_NextCutsceneId;
 extern int g_7749d0;
 extern pos14_7f4c00 gm_GameTime;
 extern pos14_7f4c00 gm_SyncGameTime;
@@ -27,7 +20,6 @@ extern int g_773d68;
 extern int g_773d6c;
 extern int gm_EntityCount;
 extern int g_773d7c;
-extern int cm_LastCrimeId;
 extern int g_100dc00;
 
 
@@ -39,10 +31,6 @@ void __cdecl m_FreeTracked(char*);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 
-int __cdecl ls_LoadClientBuildingEntityState(void* stream);
-
-
-int __cdecl ls_LoadTownData(void* stream);
 int __cdecl amt_fio_LoadAemter(void* stream, int version);
 #include "Develop/Units/d3/client_scene_loader.h"
 int __cdecl gm_RebuildLoadedReferences(void);

@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct
@@ -11,9 +9,7 @@ typedef struct
 } Ent21c;
 // SIZE 0x21c
 
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* ch_ContextCharacters[32];
 
 void __cdecl ch_RefreshContextCharacters(void)
 {

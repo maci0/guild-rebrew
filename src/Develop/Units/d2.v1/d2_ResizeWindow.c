@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #if defined(REBREW_GOLD)
 #include <string.h>
 #else
@@ -139,7 +140,6 @@ typedef D2_CONTROL_TL ResizeControl;
 #define RESIZE_SCREEN_WIDTH g_1040494
 #endif
 
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0046eda0 */
 /* ADDRESS: GOLDDE 0x004623d0 */

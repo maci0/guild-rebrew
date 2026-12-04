@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int g_772534;
-extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x004721e0 */
 int* __cdecl d2_SetChildControlHidden(int a, int b, int c)

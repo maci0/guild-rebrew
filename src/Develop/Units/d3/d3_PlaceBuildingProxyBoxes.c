@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct BoxRec {
 	char name[0x40];
 	float lo[4];
@@ -21,12 +22,9 @@ typedef struct Query {
 
 extern int g_10058e0;
 extern BoxRec* g_10058e4;
-extern int d3_ActiveScene;
 
 int __cdecl _strnicmp(const char* a, const char* b, int n);
 void __cdecl d3_VisitSceneObjects(int, int, int, int (__cdecl*)(), Query*);
-int __cdecl d3_CollectMatchingSceneObjects(char* name, int* list);
-char* __cdecl d3_SpawnObject(int kind, char* name);
 void __cdecl d3_RegisterSceneObjectTl(char* o);
 void __cdecl d3_SetNodePosition(char* o, float* pos);
 void __cdecl d3_SetObjectRotation(char* o, float* rot);

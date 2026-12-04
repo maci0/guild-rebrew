@@ -1,7 +1,7 @@
-extern int g_773dd8;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 /* d3_DetachEntitySceneSubtree — notify the helper while a global handle is live. */
 
-void __cdecl d3_ReleaseSceneSlotById(int);
 void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
 
 /* ADDRESS: GOLDTL 0x005107f0 */

@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl strtok(int a, char* b);
 int __cdecl atoi(int a);
 
-extern char str_space[];
 /* ADDRESS: GOLDTL 0x0044d110 */
 void __cdecl d3_ParseMatAlphaValue(int unused, char* p)
 {

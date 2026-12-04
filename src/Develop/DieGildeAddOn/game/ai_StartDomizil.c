@@ -1,9 +1,7 @@
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 int __cdecl gm_CheckDomizilActionState(char*, char**);
 int __cdecl he_StartHandlungSearch(int, ...);
-int __cdecl gm_GetTypeProductValue(int);
 int __cdecl gm_CalcBuildingCost(char*, int);
 int __cdecl gm_SumQueryEntryValues(int, unsigned char);
 int __cdecl ai_PrepareBuildSite(int, char*, int, int*, int*, int);

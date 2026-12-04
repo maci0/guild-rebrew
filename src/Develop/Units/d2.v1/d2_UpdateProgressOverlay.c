@@ -1,28 +1,13 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef void (__stdcall* ClearFn)(D3D_DEVICE_VIEW*, int, int, int, int, float, int);
 
 
-
-
-
-
-
-
-
-
-
-
 extern int g_6a2bdc;
-extern int d2_SuppressOverlay;
 
 extern int g_774710;
 extern int d2_ScreenHeight;
 extern int g_1040494;
-extern char g_67d67c[];
-extern int g_6a25ac;
-extern int g_774670;
 
 void __cdecl d2_UpdateHudVisibility(int show);
 void __cdecl d2_MarkDialogFormControls(int v);

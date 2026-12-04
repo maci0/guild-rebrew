@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_662da0[];
 extern unsigned int g_10405fc;
 extern char g_10405f8[];
 extern char g_1040601[];
-extern unsigned int g_104061c;
 extern char dbl_0_0[];
-extern int g_6b8008;
 extern char d3_UnitAxisVectors[];
 typedef struct D3_SHADOW_MAP_ITEM D3_SHADOW_MAP_ITEM;
 typedef struct D3_SHADOW_MAP_MASTER D3_SHADOW_MAP_MASTER;
@@ -90,8 +90,6 @@ D3_SHADOW_MAP_TEX* __cdecl d3_LoadOrReuseTexture(char* name, D3_SHADOW_MAP_COLOR
 void __cdecl d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* t);
 void __cdecl d3_TransformPoint(char* object, float* in, float* out);
 void __cdecl d3_TransformDirection(char* node, float* in, float* out);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
-int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused);
 int __cdecl d3_RenderProjectedShadow(char* a0, char* p2, char* p1, char* a2, float* va,
                          float* vb, char* a1, D3_SHADOW_MAP_ITEM* rec, char* a3);
 int __cdecl d3_SubmitShadowPatch(D3_SHADOW_MAP_ITEM* rec, unsigned int map);

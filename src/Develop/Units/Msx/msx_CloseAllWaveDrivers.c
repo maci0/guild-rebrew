@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
-
-
-int __cdecl msx_ReleaseWaveDriver(int*);
 
 /* ADDRESS: GOLDDE 0x00424ce0 */
 int __cdecl msx_CloseAllWaveDrivers(void)

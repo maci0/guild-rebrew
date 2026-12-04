@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct
@@ -8,7 +9,6 @@ typedef struct
 } Rec44;
 // SIZE 0x44
 
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl cm_GetBuildingStatCount(unsigned char* e);
 unsigned short __cdecl gm_RandomMod(unsigned short n);

@@ -14,19 +14,11 @@ typedef struct {
 // SIZE 0xe
 
 
-
-
-
-
 #pragma pack(pop)
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 // SIZE 0xbc
@@ -50,7 +42,6 @@ typedef struct {
 
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 
 
 unsigned short __cdecl gm_RandomMod(int);

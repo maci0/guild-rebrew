@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6a59fc[];
 
 #include <string.h>
@@ -21,12 +23,7 @@ typedef struct
 } HatredEntity;
 /* SIZE 8 */
 
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 extern __int64 gm_TargetPersonTypeMask;
-extern int d2_CurrentElementId;
-extern float g_6628ac;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 
@@ -37,7 +34,6 @@ unsigned short __cdecl gm_RandomMod(int a);
 int __cdecl gm_GetEntityRelation(int a, int i);
 void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_RequestModifyHealth(int a, int b);
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);
 void __cdecl he_PostEntityMessage(int a, int b, char* text, int c, int d, char* file);
 int __cdecl d2_OpenTargetPicker(Query* q, char* text, int a, void* b);

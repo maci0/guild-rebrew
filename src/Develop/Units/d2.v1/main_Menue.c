@@ -1,8 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_1040480;
-extern int g_1040484;
-extern int g_1040488;
-extern int g_104048c;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern int d3_ViewportZFar;
@@ -11,16 +7,8 @@ extern int d3_ViewportZNear;
 extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
-extern int g_14ce8d8;
-extern int d2_CurrentElementId;
-extern int d2_SuppressOverlay;
-extern int g_774650;
 extern int d2_DialogCloseRequested;
-extern int g_774658;
-extern int msx_MusicEnabled;
-extern int g_774954;
 extern int g_77496c;
-extern char g_7e1d00[];
 extern char g_7e23e0[];
 #include <string.h>
 #include <windows.h>
@@ -31,46 +19,30 @@ struct Handler {
 	int unused;
 };
 
-void __cdecl io_PopQueuedInputState(void);
 char *__cdecl d2_StartScreenFade(int, int, int, int, char *, int, int);
 int __cdecl main_PumpWindowMessages(void);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3_ClearSceneState(void);
-int __cdecl main_GetLanguage(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_BLACK[6];
 void __cdecl ReportClientMessage(char *);
 void __cdecl d3_SetViewport(float, float, int, int, int, int, int, int, int);
-void __cdecl d2_ClearScreen(void);
 int __cdecl d2_SetBackdropResource(int);
 int __cdecl d2_LoadForm(int, int, char *);
 int __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddMainMenuButton(int, int, int);
 int __cdecl d2_CreateRadioGroup(int, int, int, int, int, int, int, int, int, int);
 int __cdecl msx_StartTrack(char *, int);
 void __cdecl d2_ReleaseOverlaySprite(int);
 void __cdecl msx_SetFadeDuration(int);
-void __cdecl evt_ResetCurrentContextId(void);
 int __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl main_LoadCitySelectionScene(char *, int);
 int __cdecl d2_ShowCreditsScreen(void);
 void __cdecl msx_StartTrackInternal(int, int);
-void __cdecl d2_ShowAmountDialog(void);
-void __cdecl d2_ShowGameOptions(void);
-void __cdecl d2_ShowSoundOptions(void);
-void __cdecl d2_ShowGraphicsOptions(void);
-int __cdecl d2_ShowLoadGameMenu(void);
-int __cdecl d2_ShowChooseNetworkDialog(void);
-int __cdecl d2_ChooseTutorial(void);
-void __cdecl d2_InitDefaultMenueProfile(void);
 void __cdecl d2_ClearBackdropResource(void);
-void __cdecl gm_ResetHistoricalCursors(void);
-int __cdecl d2_StartSinglePlayerChooseCity(void);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl msx_StopTrack(int, int);
 

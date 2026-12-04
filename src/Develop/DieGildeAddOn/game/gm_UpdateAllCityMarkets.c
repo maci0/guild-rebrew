@@ -1,5 +1,4 @@
-extern char gm_TownTable[];
-extern int gm_CurrentYear;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* gm_UpdateAllCityMarkets — walk 0x7e3f40..0x7e4b10 (stride 0x2f4); stop on a zero byte. */
 
 int __cdecl gm_UpdateCityMarketAndPrices(int, int);

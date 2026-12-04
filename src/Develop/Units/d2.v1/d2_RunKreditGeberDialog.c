@@ -1,9 +1,11 @@
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_14ab694;
 int __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -16,15 +18,9 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_CloseWindow(int);
-void __cdecl d2_DestroyElement(int);
-int __cdecl he_GetActiveKrediteByLender(int, char*, unsigned int, char**);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_SortEntitiesByName(int, int*, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_RunKreditFreigabeDialog(char*);
-void __cdecl d2_RunBorrowerKrediteDialog(char*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_DrawWindowFrame(int, int, int);

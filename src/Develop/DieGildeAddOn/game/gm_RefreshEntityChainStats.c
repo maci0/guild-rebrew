@@ -14,14 +14,11 @@ extern double g_6629c8;
 extern double g_6640f0;
 #endif
 
-int __cdecl gm_CalcPersonWealth(unsigned short);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl cm_RequestChangeFloat(int, int, float);
-void __cdecl cm_BeginSecondaryPacketDelta(int*);
-void __cdecl cm_SendChangeDesire(void);
 
 /* ADDRESS: GOLD 0x004faa00 */
 /* ADDRESS: GOLDTL 0x004fd0a0 */

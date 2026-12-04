@@ -1,5 +1,3 @@
-
-
 // SIZE 0x10
 typedef struct {
 	int a;
@@ -9,10 +7,9 @@ typedef struct {
 } Slot10;
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Card_1007ce0 g_1007ce0[24];
 
-int __cdecl gm_FindCardThreeOfAKind(int* ids, int* out, int flag);
-int __cdecl gm_FindCardRankGroup(int* ids, int zero, int kind, int* found);
 
 int __cdecl gm_CheckCardFullHouse(int* ids, int* out, int kind)
 {

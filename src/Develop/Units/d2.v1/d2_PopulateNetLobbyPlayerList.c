@@ -1,5 +1,5 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 typedef struct
@@ -19,8 +19,6 @@ typedef struct
 
 extern int* lb_LobbyPlayerList;
 extern int d2_NetLobbyForm;
-extern int d2_CurrentWindowId;
-extern char* d2_Controls;
 extern char* txt_MaleTitleFirst;
 extern char* txt_FemaleTitleFirst;
 extern char* g_14b5d54;
@@ -29,7 +27,6 @@ extern char* d2_LobbyLocalPlayerEntry;
 extern int g_779ce0;
 extern int g_779c40;
 
-char* __cdecl d3_GetSceneEntry(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl sprintf(char*, const char*, ...);

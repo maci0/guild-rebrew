@@ -1,10 +1,7 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int* lb_LobbyPlayerList;
 
 int __cdecl cm_RequestClearSceneEntries(void);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 int* __cdecl lb_GetPlayerList(void);
 int __cdecl cm_RequestPreloadSceneEntry(int);

@@ -1,17 +1,8 @@
-
-
 #include "msx.h"
 
 extern int g_678168;
-extern float msx_MasterFadeScale;
-extern float msx_MasterFadeStart;
-extern float msx_MasterFadeTarget;
-extern unsigned int msx_MasterFadeDuration;
-extern int msx_MasterVolume;
-extern int msx_MasterFadeStartTime;
 extern volatile int gm_GameTicks;
 
-int __cdecl msx_GetStreamStatus(int h);
 int __cdecl msx_SetStreamVolume(int h, int v);
 void __cdecl SetMasterVolume(int vol);
 

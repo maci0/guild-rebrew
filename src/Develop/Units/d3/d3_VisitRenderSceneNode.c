@@ -1,5 +1,3 @@
-
-
 typedef struct SceneMatrix {
 	float m[16];
 } SceneMatrix;
@@ -8,13 +6,6 @@ typedef struct SceneMatrix {
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef int (__stdcall* SetTransformFn)(D3D_DEVICE_VIEW*, int, void*);
 typedef int (__stdcall* SetTextureFn)(D3D_DEVICE_VIEW*, int, int);
-
-
-
-
-
-
-
 
 
 typedef struct D3MeshObject D3MeshObject;
@@ -44,11 +35,11 @@ typedef struct AlphaRenderNode {
 // SIZE 0x2c
 
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern int g_6b8064;
 extern void* g_6b8068;
-extern int d3_RenderedVertexCount;
-extern int d3_RenderedFaceCount;
 extern float g_1040c80[16];
 extern float g_1040cc0[16];
 
@@ -59,7 +50,6 @@ void* __cdecl m_PoolAlloc(int* pool, int size, int grow);
 void __stdcall fcn_005eb970(void* out, void* a, void* b);
 void __stdcall fcn_005ec410(SceneMatrix* out, float x, float y, float z);
 void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
-void __cdecl d3_SetRenderMaterialState(unsigned char a, unsigned char b, int c, unsigned char d, unsigned char e);
 
 /* ADDRESS: GOLDDE 0x00447830 */
 char __cdecl d3_VisitRenderSceneNode(char* e, void* parent)

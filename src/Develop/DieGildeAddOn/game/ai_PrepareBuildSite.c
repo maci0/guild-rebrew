@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
@@ -9,11 +10,9 @@ typedef struct Query {
 } Query;
 // SIZE 0x220
 
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl gm_CheckPrivilege(int k, char* e, Query* q);
 int __cdecl gm_CanBuildBuildingType(int k, int id);
-char* __cdecl gm_PickRandomOrNearestBuilding(char* e, int k);
 
 /* ADDRESS: GOLDDE 0x004935b0 */
 int __cdecl ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out, int want)

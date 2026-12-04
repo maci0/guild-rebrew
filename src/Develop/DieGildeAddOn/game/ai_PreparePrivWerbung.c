@@ -8,7 +8,6 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_EntitySlotTable[];
 
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl ai_SelectRankedCandidates(char* e, int n, int* lim, float a4, float r, unsigned short* ids);

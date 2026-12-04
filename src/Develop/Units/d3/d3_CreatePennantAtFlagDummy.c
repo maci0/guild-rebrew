@@ -1,8 +1,8 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char g_7f4cf4[];
 int __cdecl _strcmpi(const char*, const char*);
 void __cdecl d3_TransformPoint(char*, float*, float*);
 int __cdecl d3_CreateSceneModelObject(void*, void*, void*, const char*);
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 void __cdecl d3_ApplyWorldTransformToObject(void*, void*, void*);
 char __cdecl SelectTextureSet(void*, int, unsigned char, char);
 int __cdecl d3_ApplyObjectAnimation(void*, const char*, int);

@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 // SIZE 0xf8
@@ -22,20 +20,14 @@ struct msg {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);

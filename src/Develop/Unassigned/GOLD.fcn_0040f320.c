@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl m_is_tracked(void* pointer);
 void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
 extern char * evt_CurrentScript;
-extern float g_662910;
 /* ADDRESS: GOLD 0x0040f320 */
 int __cdecl fcn_0040f320(char **handle, int *x, int *y, int *z)
 {

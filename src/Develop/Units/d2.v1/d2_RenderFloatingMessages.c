@@ -1,8 +1,8 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern volatile int gm_GameTicks;
 void __cdecl d2_SetCurrentFont(int);
 unsigned char __cdecl d3_GetObjectScreenRect(char*, int*);
 void __cdecl d2_RenderWrappedText(int, int, int, int, int, char*, int);
-void __cdecl d2_AddSlotDirtyRect(int, int, int, int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern int g_77250c;
 typedef struct {

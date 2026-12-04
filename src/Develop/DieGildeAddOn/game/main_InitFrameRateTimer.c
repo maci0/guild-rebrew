@@ -1,4 +1,4 @@
-void __cdecl main_SampleFrameCounter(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // main_InitFrameRateTimer — fcn_0042e970(0x520ef0, 0x47); memset 0x75e920 0x300B; memset 0x935c00 0x100B.
 

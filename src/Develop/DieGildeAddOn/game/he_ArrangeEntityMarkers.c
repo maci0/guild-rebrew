@@ -1,12 +1,12 @@
 #include <math.h>
 #include "he_tables.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern Rec7dc6e0 g_7dc6e0[64];
 extern float d3_TwoPi;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_TransformPoint(char*, float*, float*);
-int __cdecl d3_GetObjectVerticalBounds(char*, float*, float*);
 void __cdecl d3_SetNodePosition(char*, int*);
 
 /* ADDRESS: GOLDTL 0x00546480 */

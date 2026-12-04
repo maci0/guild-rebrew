@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 typedef struct
@@ -25,26 +26,6 @@ typedef struct
 /* SIZE 0xf8 */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern char* g_entity_type_table;
 
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -66,7 +47,6 @@ void __cdecl cm_RequestChangeFloat(int, int, float);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl cm_SendRemoveLinkedObject(int, int, int);
 void __cdecl cm_SendSetGebBesitzer(int, int, int);
-float __cdecl gm_RandomQuadratic(void);
 
 /* ADDRESS: GOLD 0x00506e70 */
 void __cdecl gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char str_he_TransportStadtStadt_character_action_not_atta[90];
-extern int d3_CurrentContextIndex;
-extern char gm_EntityIdField[];
 extern int main_FrameHandlerStack[];
 #if defined(REBREW_GOLD)
 #define TRANSPORT_ADDR_5BA910 0x5af320
@@ -16,13 +16,10 @@ extern int main_FrameHandlerStack[];
 #endif
 
 #include <stdio.h>
-extern int g_774650;
 
 extern unsigned short *__cdecl gm_StartFilteredEntitySearch(int, ...);
 extern void *__cdecl gm_FindRecordById(int);
 extern int __cdecl gm_IsWarehouse(unsigned char *);
-extern char *__cdecl he_PickRandomTransporterDummy(char *);
-extern void __cdecl he_ApplyTransportSpeedModifiers(char *, char *);
 extern void *__cdecl gm_QueryEntities(int, int, ...);
 extern char *__cdecl d3sm_GetObjectSuperMap(char *);
 extern char __cdecl d3sm_3D2SuperMap(char *, float *, int *, int *, float *);
@@ -33,7 +30,6 @@ extern void __cdecl cm_RequestWalkOnPath(int, int, int, int);
 extern int __cdecl cm_RequestMoveObjekt(int, int, int);
 extern void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 extern int __cdecl cm_SendSetHE(int, char *);
-extern int __cdecl CompareVector3WithinTolerance(float *, float *, float);
 extern char *__cdecl gm_FindBuildingPrimarySlot(unsigned char *);
 extern void __cdecl io_FormatTextBuffer(char *, int, ...);
 extern void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int,

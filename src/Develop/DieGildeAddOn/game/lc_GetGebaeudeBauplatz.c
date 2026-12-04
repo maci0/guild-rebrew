@@ -2,7 +2,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_633444;
-extern int d3_ActiveScene;
 extern char s_6aa1b4[];
 
 int __cdecl sprintf(char*, const char*, ...);

@@ -1,4 +1,3 @@
-
 /*
  * GOLDTL 0x4f6520 — table-scan counter (real body; NOT the server
  * cm_ChkCutsceneReady body the import originally carried).
@@ -12,10 +11,8 @@
 
 #include "../command_internal.h"
 #include "../../../Units/Error/error.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl FindStraftatIndexById(int);
-extern char gm_EntitySlotTable[];
 extern int g_99f804[];
 extern int g_9a3804[];
 extern char g_9a3816[];

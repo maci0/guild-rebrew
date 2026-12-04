@@ -1,12 +1,11 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 char* __cdecl strcat(char*, const char*);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
-
 
 
 /* SIZE 0xe */
@@ -30,13 +29,10 @@ typedef struct
 /* SIZE 0xf8 */
 
 
-extern unsigned char* lpGebaeudePROT;
 extern char* gm_CityEntity;
-extern unsigned char gm_ActiveTownIndex;
 extern int g_666028;
 extern int g_66602c;
 extern int cm_PacketDeltaBase;
-extern char gm_EntityIdField[];
 extern char s_6999a8[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -61,7 +57,6 @@ void __cdecl cm_RequestChangeFloat(int, int, float);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl cm_SendRemoveLinkedObject(int, int, int);
 void __cdecl cm_SendSetGebBesitzer(int, int, int);
-float __cdecl gm_RandomQuadratic(void);
 
 /* ADDRESS: GOLDTL 0x00509fc0 */
 /* ADDRESS: GOLDDE 0x004f5040 */

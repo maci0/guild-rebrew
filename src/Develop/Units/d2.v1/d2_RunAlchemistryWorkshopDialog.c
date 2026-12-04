@@ -1,4 +1,6 @@
 /* SIZE 0x3cc */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct {
 	char pad0[0xc];
 	int xc;
@@ -15,12 +17,8 @@ typedef struct {
 } Ctl;
 
 extern volatile int gm_GameTicks;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 
 extern char* g_14b58e8;
 extern char* g_14b58ec;
@@ -28,7 +26,6 @@ extern char* g_14b58f0;
 extern char* g_14b58f4;
 extern char* g_14b5f04;
 char str_fmt_s[] = "%s";
-extern char g_68b3f8[];
 extern char g_6a93c0[];
 
 #include "Develop/client_types.h"
@@ -50,13 +47,11 @@ typedef struct D2_WIN {
 #define d2_Controls g_00f8f080
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern char str_dollar_C[];
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -67,17 +62,11 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 void __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
 int __cdecl d2_AddWindowTextButton(int, int, int, char*, int);
-void __cdecl d2_SetElementWidth(int, int);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-int __cdecl d2_RunDomizilSkillConfirmDialog(char*, int*, int);
-int __cdecl d2_RunDomizilSkillDialog(char*, int*);
-int __cdecl d2_ConfirmFireAlchemist(char*, int*);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDE 0x0056b5d0 */

@@ -1,7 +1,4 @@
-
-
-
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 char* __cdecl sb_FindSampleByName(int, int);
 
 /* ADDRESS: GOLDDE 0x00420250 */

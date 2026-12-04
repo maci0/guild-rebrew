@@ -5,6 +5,7 @@
  * shutdown path at 0x53fa80.
  */
 
+#include "Develop/Units/net/net.h"
 #include <string.h>
 
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -22,7 +23,6 @@ extern int g_14a54d4;			/* 0x014a54d4 */
 extern int g_14a54d0;			/* 0x014a54d0 */
 extern char* g_14ac630;			/* 0x014ac630 */
 extern int g_7747e0;			/* 0x007747e0 */
-extern int nt_ClientSocket;			/* 0x014cbca0 */
 extern unsigned char g_77670a;		/* 0x0077670a */
 extern int gm_DifficultyLevel;			/* 0x007747b4 */
 extern int g_7e4314;			/* 0x007e4314 */
@@ -148,7 +148,6 @@ void* __cdecl _wfopen(char*, const char*);
 int __cdecl fcn_0064e30c(void*);
 void* __cdecl m_alloc(int, const char*);
 void __cdecl m_FreeTracked(void*);
-void __cdecl ls_LoadSavePreview(char*);
 void __cdecl ls_SaveGame(char*, char*, int);
 void __cdecl d2_LoadCityMapImage(void);
 void __cdecl d2_InitDefaultBookmarks(void);

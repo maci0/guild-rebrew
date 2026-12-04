@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindNextFilteredEntity(void);
 
 /* Sums the four group scores of city row a0, column a1, and scales by
  * rate/base unless the rate compares equal or unordered. */
 extern float flt_0_0;
-extern char gm_MarketStockTable[];
 /* ADDRESS: GOLD 0x004ff950 */
 int __cdecl gm_CalcMarketEntityDemand(int a0, int a1)
 {

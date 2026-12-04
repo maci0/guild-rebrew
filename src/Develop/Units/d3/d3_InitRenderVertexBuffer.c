@@ -1,22 +1,11 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef long (__stdcall* CreateVertexBufferFn)(D3D_DEVICE_VIEW*, unsigned int, unsigned long, unsigned long, int, void**);
-
-
-
-
-
-
-
-
 
 
 extern unsigned int g_14ce7cc;
 extern unsigned int g_6b8710;
 extern unsigned int g_6b8714;
 extern int g_67bc4c;
-extern void* d3_Direct3DDevice8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_1040960[];
 extern int g_1040954;

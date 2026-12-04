@@ -2,7 +2,6 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char gm_EntitySlotTable[];
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int  __cdecl gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
 unsigned short __cdecl gm_RandomMod(int);

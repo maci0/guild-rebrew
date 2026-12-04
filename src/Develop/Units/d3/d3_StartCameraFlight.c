@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdarg.h>
 #include <string.h>
 
@@ -26,7 +27,6 @@ typedef struct {
 } Flags4cf450;
 
 int d3_CameraAnimating = 0;
-extern int d3_ActiveCameraAnimation;
 extern void* d3_ActiveCamera;
 
 int __cdecl d3_FindSceneObject(int a1, int a2, int a3, char* name);

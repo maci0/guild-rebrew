@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 // SIZE 0x14c
@@ -15,7 +13,6 @@ typedef struct {
 	int count;
 } Script;
 
-extern char* evt_MemberScopeScript;
 
 /* ADDRESS: GOLDDE 0x00420d80 */
 Def* __cdecl evt_FindDefinition(Script* s, const char* name)

@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char d2_WindowActiveView[];
 extern char g_102ce50[];
 #include <stdio.h>
@@ -35,12 +37,9 @@ extern int d3_LastReleaseRefCount;
 
 void __cdecl d2_FreeAllSprites(void);
 void __cdecl d2_CloseWindow(int a1);
-void __cdecl d2_DestroyElement(int id);
 void __cdecl d2_FreeAnimTrackList(void* p);
-void __cdecl m_FreeTracked(void* p);
 void __cdecl d2_ReleaseSurface(void* o);
 void __cdecl vfs_ResourceShutdownNoop(void);
-void __cdecl d3_SafeReleaseSceneResource(int a1);
 void __cdecl d2_ReleaseRenderToSurface(void);
 #if defined(REBREW_GOLD)
 extern void* g_00f8f080;

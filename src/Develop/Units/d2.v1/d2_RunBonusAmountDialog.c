@@ -1,11 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_ActiveTownIndex[];
 extern char g_68d704[];
 extern char g_7e46ac[];
 extern char g_14b5828[];
 extern char gm_EntitySlotTable[];
-extern int d2_DialogButtonAction;
-extern int d2_DialogCloseRequested;
 extern int io_RightButtonReleased;
 extern int __cdecl gm_CheckEntityStock(void *, int, unsigned char);
 extern void * __cdecl d2_LoadForm(int, int, int);

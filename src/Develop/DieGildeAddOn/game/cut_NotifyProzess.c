@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 struct unit;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 struct unit* __cdecl he_StartHandlungSearch(int, ...);
@@ -10,7 +11,6 @@ struct unit* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_SendCmdMessage(int*, char*, char*, char*);
 int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void __cdecl cm_RequestUpdateStraftatState(int, int, int, int);
 extern char str_empty[];
 
 /* Inferred source placement; registration proves the validator slot. */

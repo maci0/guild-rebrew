@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00468c30 */
 /* ADDRESS: GOLDDE 0x0045c5b0 */

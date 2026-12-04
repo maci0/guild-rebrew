@@ -6,12 +6,13 @@
  * count), bidder ids at +0x34, +0x7c and +0x80 the auctioneer data. */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
-extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building4e33a0;
-extern unsigned short gm_LocalPlayerSlot;
 extern char str_fmt_s[];
 
 void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
@@ -20,7 +21,6 @@ int __cdecl cut_RandMod(int a);
 void __cdecl msx_StartMusicIfAllowed(int a);
 int __cdecl gm_LookupEntityRecordById(int id);
 void* __cdecl sb_LoadLocalizedSampleBankIfAllowed(char* name, int a);
-void __cdecl cut_StartSceneCutscene(char* name);
 void* __cdecl d3_FindSceneObject(int a, int b, int c, char* name);
 void __cdecl SelectTextureSet(int a, int b, int c, int d);
 void __cdecl d3_TransformPoint(int a, int b, int* c);
@@ -41,10 +41,7 @@ void __cdecl cut_FadeToBlack(void);
 void __cdecl evt_StopScriptIfActive(int a);
 void __cdecl cut_DestroyActiveCharacter(int a);
 void __cdecl cut_CleanupCutscene(void);
-void __cdecl d3snd_StopTrackedVoices(void);
 void __cdecl cut_UnloadSampleBank(int a);
-void __cdecl msx_RestoreMusicIfAllowed(void);
-int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amount);
 
 /* ADDRESS: GOLDTL 0x004e33a0 */
 /* ADDRESS: GOLDDE 0x004cfdb0 */

@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern void* vfs_RootDir;
 extern unsigned char g_6b85a4;
 
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 int __cdecl fcn_004011f0(void* stream, void* dst);
 void __cdecl CloseVfsStream(void* f);
-char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
 void __cdecl d3_AppendObjectSibling(char* object, char* sibling);
 void __cdecl d3_AttachSceneNode(char* object, char* child);
 

@@ -1,11 +1,9 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* g_entity_type_table;
-extern char* d2_Controls;
-extern int d2_CurrentWindowId;
-extern int d2_CurrentElementId;
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
@@ -30,15 +28,11 @@ void __cdecl d2_SyncWareProduktionSlotGrid(void* obj, int packet);
 void __cdecl d2_RefreshWorkshopInventoryGrids(int dlg, int a, int b, void* obj);
 int __cdecl main_RunFrameLoop(void* fn, int key);
 void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_RestoreHudAfterDialog(void);
 void __cdecl d2_DestroyForm(int dlg);
 int __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
-int __cdecl cm_GetCommandStatus(int handle);
 void __cdecl cm_GetCommandResult(int handle);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
-void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];

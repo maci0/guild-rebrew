@@ -1,6 +1,6 @@
+#include "Develop/Units/vfs/vfs.h"
 typedef struct VfsStream VfsStream;
 
-int __cdecl vfs_ReadDword(void *a, void *b);
 
 struct VfsStream {
     int f0;

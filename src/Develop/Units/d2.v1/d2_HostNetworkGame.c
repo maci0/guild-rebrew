@@ -1,5 +1,5 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 // SIZE 0x6a
@@ -25,12 +25,9 @@ extern struct netslot g_9baa70;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6a3a28[];
 extern char g_6a3778[];
-extern unsigned char gm_ClientModeFlags;
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
-extern float d3_ViewportZNear;
 extern float d3_ViewportZFar;
-extern float d3_ProjectionDist;
 // SIZE 4
 struct shortpair {
 	short lo;
@@ -39,9 +36,7 @@ struct shortpair {
 
 extern short g_fb9070;
 
-int __cdecl d2_ChoosePlayerCount(void);
 void __cdecl d2_ClearBackdropResource(void);
-int __cdecl d2_RunChooseCityDialog(int, int);
 int __cdecl sprintf(char*, const char*, ...);
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
 void __cdecl d2_ClearSurface(int);

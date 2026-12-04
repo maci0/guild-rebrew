@@ -1,8 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <stdlib.h>
-extern float d3_GammaContrast[3];
-extern float d3_GammaExponent[3];
-extern float d3_GammaBrightness[3];
 /* 1/255 is written as a float literal below. */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
@@ -27,19 +25,16 @@ int __cdecl d3_ApplyGammaRamp(void)
             pow(d3_GammaContrast[0] * m, hi) + d3_GammaBrightness[0]));
 
 
-
         table[2][i] = (st * 65535.0);
 
         st = __min(1.0, __max(0.0,
             pow(d3_GammaContrast[1] * m, mid) + d3_GammaBrightness[1]));
 
 
-
         table[1][i] = (st * 65535.0);
 
         st = __min(1.0, __max(0.0,
             pow(d3_GammaContrast[2] * m, lo) + d3_GammaBrightness[2]));
-
 
 
         table[0][i] = (st * 65535.0);

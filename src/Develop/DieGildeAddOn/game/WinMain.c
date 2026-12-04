@@ -1,4 +1,7 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <stdio.h>
 
@@ -39,48 +42,33 @@ void __cdecl txt_OpenText(char*, int);
 int __cdecl txt_LoadTextFileDefinition(char*);
 #include "Develop/Units/Error/error_message.h"
 void __cdecl txt_ResetHistoryTextBanks(void);
-void __cdecl d2_ClearScreen(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_PositionWindow(int, int);
 void __cdecl d2_PositionControl(int, int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl nt_ConnectTcp(int, int);
 void __cdecl cm_ResetCommandQueue(void);
-void __cdecl main_ClearStartupBuffer(void);
 void __cdecl gm_InitGameData(char*);
-void __cdecl gm_ResetSlot170Table(void);
-void __cdecl init_LoadCharacterNames(void);
-void __cdecl ls_FreeList774a78(void);
 float __cdecl eval_ObjektPreis2Credits(int, int);
 void __cdecl msx_InitAIL(void);
 int __cdecl sb_Init(int, int, int, int, int);
 void __cdecl d3snd_InitSources(int);
 void __cdecl d3sndw_Init(int);
-void __cdecl sb_SetSampleBasePath(char*);
 int __cdecl sb_LoadSampleBank(char*, int);
 void __cdecl main_PreloadSound(char*);
 void __cdecl msx_InitDrivers(int, int, int);
-void __cdecl msx_ApplyAudioSettings(void);
-void __cdecl main_InitFrameProfile(void);
 void __cdecl d3_ResetSceneContextIndices(void);
-int __cdecl ch_InitActionQueue(void);
 void __cdecl d3_InitRenderVertexBuffers(void);
 void __cdecl ai_InitContextAndGoodsLists(void);
 void __cdecl ahm_ReloadAlchemyPrototypes(int);
 void __cdecl hmt_CreateBinaryFile(void);
 void __cdecl gm_LoadHistoricalTable(void);
-void __cdecl cut_InitCombatActionWeights(void);
 void __cdecl d2_DestroyForm(int);
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 void __cdecl evt_AllocScriptEngineBuffers(void);
-void __cdecl evt_RegisterCoreCommands(void);
-void __cdecl evt_RegisterSceneCommands(void);
-void __cdecl ch_RegisterScriptCommands(void);
-void __cdecl evt_RegisterSoundCommands(void);
 void __cdecl evt_GetLoadAndRunGfxScriptFunc(void);
-void __cdecl gm_ApplyGameSettings(void);
 int __cdecl main_PumpWindowMessages(void);
 #include <windows.h>
 #include <stdlib.h>
@@ -107,26 +95,16 @@ extern int __cdecl atoi(char* s);
 extern int __cdecl gm_RandomMod(int n);
 extern int __cdecl gm_FindHeadIconIndex(char* name);
 extern void __cdecl hst_SetHistoryScrollModeFlag(unsigned char v);
-extern void __cdecl main_LoadMessageFilterMask(char* ini);
-extern int __cdecl main_CheckExistingInstance(void** handle);
 extern int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed);
 extern int __cdecl main_InitRuntime(void);
-extern void __cdecl main_PlayIntroMovies(void);
 extern int __cdecl main_CreateGameWindowAndDevice(int topmost);
-extern int __cdecl main_OpenEngine(void);
-extern void __cdecl main_ShutdownEngine(void);
-extern void __cdecl main_ShutdownSubsystems(void);
 extern int __cdecl main_PumpWindowMessages(void);
-extern void __cdecl main_Menue(void);
 extern void __cdecl main_SetLanguageByName(char* language);
 extern Rec6* __cdecl gm_GetStatRecord(Rec6* dst, int idx);
 extern void __cdecl main_RunGameLoop(int v);
 extern void __cdecl main_SetScreensaverActive(void* p);
-extern int d2_DialogCloseRequested;
 extern short nt_ServerPort;
-extern int main_IniTextureDivider;
 
-int __cdecl main_OpenEngine(void);
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0053cf50 */
 int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)

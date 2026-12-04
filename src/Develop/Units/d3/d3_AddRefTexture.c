@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLD)
 /* SIZE 0x80 */
 typedef struct Tex {
@@ -25,7 +24,6 @@ typedef struct Tex {
 #endif
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 
 /* ADDRESS: GOLDDE 0x004512c0 */
 void __cdecl d3_AddRefTexture(Tex* t, char all)

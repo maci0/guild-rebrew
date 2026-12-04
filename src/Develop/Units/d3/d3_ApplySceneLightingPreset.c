@@ -1,9 +1,8 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_7e4530;
 extern float g_6a2a18[7][4];
 extern float g_6a2b68[7][4];
 #include "Develop/client_types.h"
-extern VECTOR3 d3_SceneAmbientColor;
 extern float d3_SceneAmbientColorG;
 extern float d3_SceneAmbientColorB;
 #include "Develop/Units/d3/d3_object.h"
@@ -16,10 +15,7 @@ struct s_1041d80 {
 extern char g_1041d80[];
 
 
-
-
 void __cdecl d3_VisitSceneObjects(char*, int, int, void*, void*);
-char __cdecl d3_ApplyLightingVectorsToObject(char*);
 
 /* ADDRESS: GOLDDE 0x005139e0 */
 void __cdecl d3_ApplySceneLightingPreset(void)

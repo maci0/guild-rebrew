@@ -1,23 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/d3/d3_object.h"
 
-void __cdecl io_SaveIniSettings(void);
-void __cdecl gm_FreeBuffer773d44(void);
-void __cdecl d3_FreeTable7e1d60(void);
-void __cdecl evt_ShutdownScripts(void);
-void __cdecl main_CloseFrameRateTimer(void);
 void __cdecl d3snd_Shutdown(void);
 void __cdecl d3_FreeBuffer6b5d08(void);
-void __cdecl msx_ShutdownDrivers(void);
 void __cdecl d3sndw_Shutdown(void);
-void __cdecl io_SaveMessageFilterMask(void);
 void __cdecl txt_ReleaseTextBanks(void);
-void __cdecl gm_CleanupAllEntities(void);
-void __cdecl ls_FreeList774a78(void);
 void __cdecl ahm_FreeAlchemyPrototypes(void);
-int __cdecl gm_FreeHistoricalTable(void);
-void __cdecl d3_DestroySceneSlotObjects(void);
-void __cdecl ch_ShutdownCharacters(void);
 void __cdecl cm_InitCommandQueuePool(void);
 
 

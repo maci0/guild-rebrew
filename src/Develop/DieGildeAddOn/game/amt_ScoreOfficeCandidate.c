@@ -1,6 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl amt_GetRoleLevel(int);
-int __cdecl amt_GetOfficeGroup(int);
 float __cdecl amt_GetOfficeAffinityScore(unsigned char*, int);
 
 

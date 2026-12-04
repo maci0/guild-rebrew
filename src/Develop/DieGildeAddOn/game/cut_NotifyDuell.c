@@ -23,13 +23,13 @@ typedef struct Cmd {
 } Cmd;
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_14a9a54;
 extern char* g_14a9a58;
 extern char* g_14a9a5c;
 extern char str_empty[];
 
 Ent* __cdecl gm_LookupEntityRecordById(int);
-float __cdecl gm_GetEntityHealthRatio(char*);
 void __cdecl he_SendCmdMessage(Ent*, Cmd*, char*, char*);
 void __cdecl gm_TryRecordCrime(int, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);

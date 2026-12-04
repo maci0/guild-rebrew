@@ -1,7 +1,6 @@
+#include "Develop/Units/d3/d3_object.h"
 extern float flt_0_0;
 
-void __cdecl d3_NormalizeVector(float* v);
-void __cdecl d3_MatrixToEulerAngles(float* m, float* e);
 
 /* ADDRESS: GOLDTL 0x00451a40 */
 void __cdecl d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* anglesOut)

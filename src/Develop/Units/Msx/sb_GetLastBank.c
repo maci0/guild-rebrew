@@ -1,6 +1,5 @@
+#include "Develop/Units/Msx/msx.h"
 extern int* sb_BankListHead;
-extern int sb_WaveDriver;
-extern char sb_NullSampleBank[];
 
 /* ADDRESS: GOLD 0x00426630 */
 /* ADDRESS: GOLDTL 0x00422aa0 */

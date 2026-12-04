@@ -2,14 +2,12 @@
 
 #include <stdio.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl main_ClearStartupBuffer(void);
-void __cdecl ls_FreeList774a78(void);
 float __cdecl eval_ObjektPreis2Credits(int, int);
-void __cdecl sb_SetSampleBasePath(char*);
 void __cdecl main_PreloadSound(char*);
-void __cdecl msx_ApplyAudioSettings(void);
 void __cdecl hmt_CreateBinaryFile(void);
 void __cdecl gm_LoadHistoricalTable(void);
 void __cdecl main_RunFrameLoop(int, int);

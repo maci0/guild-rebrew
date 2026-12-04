@@ -1,20 +1,15 @@
-
-
 #include <string.h>
 
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
 extern short g_00f8f084; /* 0x00f8f084 */
-extern short g_00fb9070; /* 0x00fb9070 */
-extern short g_00fb9072; /* 0x00fb9072 */
 extern short g_005fe73c; /* 0x005fe73c */
 extern char s_005fe7ac[]; /* 0x005fe7ac */
 
 void __cdecl ReportClientMessage(const char* msg);
-int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_CalcTextWidth(char* s, int font);
 void __cdecl d2_ReorderControlInWindow(int slot, GuiWin* parent);
 

@@ -6,7 +6,6 @@ extern unsigned int d3_TextureBankCount;
 extern int g_10404c0[32];
 extern int g_10405c0;
 extern int g_10405c8;
-extern volatile int gm_GameTicks;
 extern int g_6b8af0;
 
 void __cdecl d3_ReleaseTexture(char* p);

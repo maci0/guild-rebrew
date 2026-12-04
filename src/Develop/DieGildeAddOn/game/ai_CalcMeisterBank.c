@@ -4,6 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
@@ -22,8 +23,6 @@ void __cdecl cm_SendTraceEnd(char*);
 void __cdecl cm_RequestChangeAttribute(void);
 
 extern Slot7f4ca2 gm_SlotTableKindView[768];
-extern char gm_EntityIdField[];
-extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
 
 typedef struct Master47de Master47de;

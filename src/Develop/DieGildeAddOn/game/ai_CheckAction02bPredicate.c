@@ -1,4 +1,4 @@
-int __cdecl gm_CountStraftatenForEntity(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* ADDRESS: GOLDTL 0x004a9150 */

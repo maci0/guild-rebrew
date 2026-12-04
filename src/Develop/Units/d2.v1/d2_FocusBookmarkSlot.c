@@ -1,9 +1,7 @@
-
-
-
 // SIZE 0xc
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef Slot_779d00 Slot;
 
 extern Slot_779d00 main_CameraBookmarks[];
@@ -11,7 +9,6 @@ extern char io_LastKeyScancode;
 extern char io_ShiftKeyDown[];
 extern char str_empty[];
 
-void __cdecl d2_PruneBookmarkSlots(void);
 int __cdecl gm_SearchTable67(int);
 OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 void __cdecl d2_EnterBuildingObjekt(int, int, char*);

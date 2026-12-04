@@ -1,5 +1,3 @@
-
-
 // SIZE 0x38
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -16,14 +14,12 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(struct sel*);
 float __cdecl gm_GetEntityAge(unsigned short);
-int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_DrawSkillBar(int, int, char*, int, int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 
 int __cdecl d2_CreatePersonTooltip(ENTITY_SLOT* entity)

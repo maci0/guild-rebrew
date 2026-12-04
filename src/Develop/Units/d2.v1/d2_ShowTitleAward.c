@@ -1,17 +1,14 @@
 #include <string.h>
 #pragma intrinsic(strcpy)
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_EntitySlotTable[];
-extern char gm_InWorldHud;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int gm_GameTime;
-extern int d2_DialogButtonAction;
-extern int g_100f884;
 extern char g_7749e8;
 extern int tp_d2_ActiveHudSlot;
 
 int __cdecl d2_CreateActionPopupSlot(char*, short, short, char*, int);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 char* __cdecl gm_LookupEntityRecordById(int);
 int* __cdecl d3snd_QueueSound(int, int, char*, int, int);

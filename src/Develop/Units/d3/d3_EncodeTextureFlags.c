@@ -1,5 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char * d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00460a90 */
 void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned char *q)
 {

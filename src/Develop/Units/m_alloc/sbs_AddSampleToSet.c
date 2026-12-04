@@ -5,7 +5,6 @@ extern char str_sbs_AddSampleToV[17];
 
 char* __cdecl m_alloc(int size, char* tag);
 char* __cdecl sbs_FindSet(int id);
-char* __cdecl sbs_GetLastSetSample(int a1);
 int __cdecl sbs_GetFileSize(unsigned int a0);
 
 #pragma optimize("y", off)

@@ -1,10 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
-extern int d3_CameraAnimating;
-extern int d3_ActiveCameraAnimation;
 int __cdecl d3_StartCameraFlight(int a, int b, int c, int d, int e, int f, int g, int h);
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 

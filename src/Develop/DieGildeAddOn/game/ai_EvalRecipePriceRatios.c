@@ -1,6 +1,3 @@
-
-
-
 #pragma pack(push, 1)
 typedef struct Recipe {
 	unsigned char id;
@@ -23,8 +20,8 @@ typedef struct Calc {
 // SIZE 0xb4
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Rec15_699058 g_699058[37];
-extern unsigned char gm_ActiveTownIndex;
 
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 float __cdecl eval_ObjektPreis2Credits(int id, int k);

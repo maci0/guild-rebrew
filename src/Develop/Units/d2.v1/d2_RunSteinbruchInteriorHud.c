@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_SelectedEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -10,13 +8,10 @@ extern int g_14ad0f8;
 extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d3_UpdateBuildingInteriorState(void);
 void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_RunGelageDialog(char*);
 void __cdecl d2_RunProductionTradeDialog(char*);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_RunMetalProduktionDialog(char*);

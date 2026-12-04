@@ -1,4 +1,4 @@
-extern char * cm_CommandQueueHead;
+#include "Develop/DieGildeAddOn/command/command.h"
 /* ADDRESS: GOLDTL 0x004c3ed0 */
 void __cdecl cm_InitCommandQueuePool(void)
 {

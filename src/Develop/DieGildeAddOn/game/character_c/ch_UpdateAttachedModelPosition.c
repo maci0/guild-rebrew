@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -29,7 +30,6 @@ void __cdecl evt_LogScriptError(char*, int, const char*);
 
 char* __cdecl d3sm_GetObjectSuperMap(char*);
 #include "Develop/Units/d3/client_scene_transform.h"
-float __cdecl d3_ComputeYawToTarget(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void __cdecl d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
@@ -43,19 +43,13 @@ char __cdecl d3_SetObjectVisible(char*, char);
 
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl vfs_ToSlashes(char*);
 int __cdecl d3_RemoveObjectAnim(char*);
-
-
-
 
 
 extern char str_empty[];
 D3_OBJECT* __cdecl d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
 void __cdecl ch_PreloadCharacterMotions(char*, int, ...);
-void __cdecl d3_PreloadLowPolyAnims(char*, int, ...);
-
 
 
 #include <stdarg.h>

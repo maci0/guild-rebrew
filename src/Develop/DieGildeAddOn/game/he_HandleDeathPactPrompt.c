@@ -1,5 +1,3 @@
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 struct house {
@@ -9,17 +7,14 @@ struct house {
 };
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 extern char g_6a5a10[];
-extern char str_dollar_C[];
 extern char g_6a7f1c[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
 void __cdecl he_DeclineDeathPactPayment(char*, struct house*);

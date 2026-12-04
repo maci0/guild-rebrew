@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 typedef struct IUnk IUnk;
 typedef struct IUnkVtbl {
 	long (__stdcall* QueryInterface)(IUnk*, void*, void**);
@@ -10,7 +11,6 @@ struct IUnk {
 
 extern unsigned long d3_LastReleaseRefCount;
 
-void __cdecl d3_ReleaseTexture(int);
 typedef int(__stdcall* Fn1)(void* self);
 
 extern unsigned int g_10405fc;

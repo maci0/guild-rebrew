@@ -1,8 +1,6 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_NetLobbyForm;
 extern int g_6a9b94;
-extern int d2_CurrentWindowId;
 extern int g_14b5d48;
 extern int g_14b5d4c;
 extern int g_14b5d50;

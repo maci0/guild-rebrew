@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -8,11 +5,9 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -23,7 +18,6 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 unsigned short* __cdecl d2_OpenTargetPicker(int*, char*, int, int);
 int __cdecl CountMatchingStraftatEntries(int, unsigned short);
 void __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_LoadForm(int, int, void*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -32,7 +26,6 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestModifyHealth(int id, int k);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a2ed0 */

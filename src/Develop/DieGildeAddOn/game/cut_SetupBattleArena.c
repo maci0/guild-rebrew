@@ -1,20 +1,18 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/Msx/msx.h"
 int __cdecl cut_StartSceneCutscene(char *);
 int __cdecl d3_UpdateWeatherAndSkyBlend(void);
 void __cdecl d3_ResetSkyDomeNormals(int, int);
 int __cdecl sb_LoadSampleBank(char *, int);
 void *__cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl cut_GetBuildingCombatType(void *);
-int __cdecl sb_LoadLocalizedSampleBank(char *, int);
 int __cdecl d3_AcquireModel(char *, char *);
 int __cdecl d3sm_CreateMap(int, int, int);
 int __cdecl gm_LookupEntityRecordById(int);
 void __cdecl d3_CollectCombatArenaMarkers(void);
-void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl cut_SpawnCombatActor(int, char *);
 void __cdecl SelectTextureSet(int, int, int, int);

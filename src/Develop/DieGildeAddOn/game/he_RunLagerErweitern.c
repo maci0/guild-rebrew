@@ -1,9 +1,9 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
-extern char gm_EntityIdField[];
 
 int __cdecl gm_CompareGameTime(void*, char*);
 void __cdecl gm_AddTime(void*, int, int, int);

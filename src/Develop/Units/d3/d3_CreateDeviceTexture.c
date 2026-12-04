@@ -1,6 +1,6 @@
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef int(__stdcall* Fn1)(void* self);
 
-extern void* d3_Direct3DDevice8;
 extern unsigned long d3_LastReleaseRefCount;
 
 int __stdcall fcn_00610011(void* dev, int a, int b, int c, int d, int e, int f, void** out);

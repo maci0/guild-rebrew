@@ -1,16 +1,15 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
 extern int g_14673a0;
 extern int g_f8a668;
 extern int g_6f22a0;
-char* __cdecl gm_LookupMissionSpec(int);
 int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_FreeWindowSlot(int);
 int __cdecl sb_CheckVoicePlaying(int*);
 void __cdecl sb_StopVoice(int*, int);
 

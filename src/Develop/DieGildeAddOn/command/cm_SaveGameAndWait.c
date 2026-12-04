@@ -1,12 +1,10 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char str_empty[];
-
-
 
 
 #include <string.h>
 
 int __cdecl cm_RequestSysMessage(int, char*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl main_RunFrameLoop(int, int);
 

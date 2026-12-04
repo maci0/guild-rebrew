@@ -1,9 +1,7 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14a5550;
 
-void __cdecl d2_RunAmtChamberMenu(void*, int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_RunAmtCandidatesDialog(void);
 
 /* ADDRESS: GOLDDE 0x005af8c0 */

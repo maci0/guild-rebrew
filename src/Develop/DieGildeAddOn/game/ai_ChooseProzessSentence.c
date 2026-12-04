@@ -1,9 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
 // SIZE 0x24
 
-int __cdecl gm_CalcProzessBasePenalty(char* p);
 void __cdecl gm_GetLawEntry(int a, Stat* st);
 char* __cdecl gm_LookupEntityRecordById(int id);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);

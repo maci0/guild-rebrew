@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned char gm_ActiveTownIndex;
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 char* __cdecl gm_GetGuildHall(int);

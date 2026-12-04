@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-
 #include <string.h>
 
 // SIZE 0x2f4
@@ -34,42 +33,27 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int d3_ActiveScene;
 extern char* gm_CityEntity;
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
-extern int d3_CurrentFloor;
 
-int __cdecl gm_LoadCityIniData(char*, int);
 void __cdecl d3_SelectSceneContext(int, int);
 char __cdecl d3_LoadCityScene(char*);
 void __cdecl srv_InitBuildingTypeTable(void);
-void __cdecl cm_InitCrimeRecords(void);
-int __cdecl main_GetLanguage(void);
 void* __cdecl d3_FindSceneObject(int, int, int, char*);
 
 void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
 void __cdecl gm_BindBuildingSceneObjects(void);
 void __cdecl d3_InheritSceneNodeData(void);
-void __cdecl d3_PlaceBuildingProxyBoxes(char*);
-void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_RequestAllocRaum(int, int, int, int);
 int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_PollCommandQueue(void);
 void __cdecl ls_ID2Ptr(void);
 void* __cdecl gm_FindNextFilteredEntity(void);
 Figure* __cdecl cm_GetCommandResult(int);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl gm_InitChurchAndGuildStocks(void);
-void __cdecl gm_InitializeShopInventory(void);
 void __cdecl cm_StepCommandQueue(void);
 void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl gm_AssignBuildingOwner(void*, int, int);
 void* __cdecl gm_AddObjekt(void);
-void __cdecl gm_InitTownGoodsTable(int);
-void __cdecl gm_UpdateMarketStockSlots(int);
 int __cdecl d3sm_CreateMap(Device*, int, int);
 
 /* ADDRESS: GOLDDE 0x004fecc0 */

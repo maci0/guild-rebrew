@@ -1,12 +1,6 @@
 /* he_RunDailyActionMaintenance — run the six subsystem resets, then the final pass. */
 
-void __cdecl he_EnsureCityBuilding0x2bActions(void);
-void __cdecl he_EnsureCityAction0x86And0xa2(void);
-void __cdecl he_TriggerLeaseOffer(void);
-void __cdecl he_ClearDunkleEcke(void);
-void __cdecl he_PruneStammtischSeats(void);
-void __cdecl gm_RolloverBuilding0x16Stats(void);
-void __cdecl he_EnsureAhmAction0x98(void);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x00541240 */
 /* ADDRESS: GOLDTL 0x005490a0 */

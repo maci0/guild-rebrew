@@ -1,6 +1,6 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char g_6b5d08[];
 extern char * tp_SoundSources;
-void __cdecl m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004176f0 */

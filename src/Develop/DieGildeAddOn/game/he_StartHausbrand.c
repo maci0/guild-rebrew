@@ -1,17 +1,10 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 extern float flt_1_0;
 extern float flt_0_0;
-extern double dbl_1_5;
 
 void* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_FindNearestBuildingByKind(unsigned char*, int);
@@ -39,10 +32,8 @@ void __cdecl he_StartHausbrand(char* obj)
 	*p = gm_GameTime;
 
 
-
 	p = (pos14_7f4c00*) (obj + 0x60);
 	*p = gm_GameTime;
-
 
 
 	obj[0xb4] = 0;

@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	int x0;
@@ -9,9 +7,6 @@ typedef struct
 } Tip;
 // SIZE 0xc
 
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
 extern char* d2_SelectedBuilding;
 extern char* gm_MarketEntity;
 #include "Develop/client_types.h"

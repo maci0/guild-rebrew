@@ -2,8 +2,8 @@
 #include <windows.h>
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
 
-extern int dd_ComResult;
 
 /* ADDRESS: GOLD 0x0041bdd0 */
 unsigned char __cdecl dd_RestoreAllSurfacesIfActive(void)
@@ -108,7 +108,6 @@ typedef struct DD_DRIVER {
     char name[256];
 } DD_DRIVER;
 typedef char dd_driver_size_ok[(sizeof(DD_DRIVER) == 0x214) ? 1 : -1];
-extern int dd_DriverCount;
 extern DD_DRIVER dd_Drivers[];
 
 /* Inferred callback name; native RET 0x14 and enumeration caller establish ABI. */

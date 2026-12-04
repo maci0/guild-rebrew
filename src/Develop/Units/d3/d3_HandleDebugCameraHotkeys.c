@@ -1,9 +1,9 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl d3_ClearAuxSlotState(void);
 extern char io_LastKeyScancode; extern unsigned char g_1040600; extern char* d3_ObjectListHead;
-extern int d3_ActiveScene;
 int __cdecl d3_SetFogEnabled(int enable);
 void *__cdecl d3_NextVisibleSceneNode(void *node);
 int __cdecl d3_TraverseSceneObjects(int a, int b, int c, const char *s);

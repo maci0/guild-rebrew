@@ -1,8 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern char* d2_Controls;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac994[];
@@ -14,7 +11,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ShowCenteredText(int, int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl amt_HasOccupiedOfficeType7(void);
 void __cdecl d2_SetFormVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);

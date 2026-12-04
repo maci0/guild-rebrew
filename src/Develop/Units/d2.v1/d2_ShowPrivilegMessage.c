@@ -1,10 +1,7 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_69059c[];
 extern char g_690584[];
 extern char g_690568[];
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

@@ -3,13 +3,11 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern int d2_DialogCloseRequested;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
-int __cdecl gm_CountStraftatenForEntity(int a);
-int __cdecl gm_SumStraftatSeverity(int a);
 void __cdecl gs_ClearTargetStraftaten(int a, int b);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
@@ -26,16 +24,12 @@ int __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_RequestMoveCredits(int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl he_NotifyAblassPurchase(char*, char*, char*, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d2_DestroyForm(int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl cm_StepCommandQueue(void);
-int __cdecl gm_GetKircheRank(int, int);
-void __cdecl d3_EndCameraAndUiMode(void);
-void __cdecl d2_ShowKircheTop5(void);
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_UpdateWindowSpriteBounds(int);

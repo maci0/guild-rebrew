@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_shp_t_GrabBit8_ShapeHeader[27];
 extern char str_shp_t_ShapeHeader[18];
 
@@ -16,7 +17,6 @@ unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 #define SHP_KEY_RGB_ADDR 0x100f1a0
 #define SHP_PITCH(p) (p)
 #endif
-void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
 
 /* Block-encodes the colour-keyed sprite rectangle found inside the plane at
  * a5 (stride a7, origin a1) and returns the packed block buffer. */

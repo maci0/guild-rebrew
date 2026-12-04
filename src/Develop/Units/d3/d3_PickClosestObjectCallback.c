@@ -1,9 +1,9 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern float g_fc5348;
 extern float g_fc2944;
-extern float d3_ProjectionDist;
 
 char __cdecl d3_GetObjectBoundingSphere(char*, char*, float*, float*);
 

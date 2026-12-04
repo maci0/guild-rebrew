@@ -1,10 +1,8 @@
-
-
-extern int d3_ActiveCameraAnimation;
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 extern char* SonnenstrahlenObjekt;
-extern int d3_ActiveScene;
 #ifdef REBREW_GOLD
 #define OBJ_SND_OFF 0x208
 #else
@@ -12,7 +10,6 @@ extern int d3_ActiveScene;
 #endif
 
 void __cdecl d3_FreeObjectAnimation(void*);
-void __cdecl d3_UpdateSunRays(char*);
 
 /* ADDRESS: GOLD 0x00411c10 */
 /* ADDRESS: GOLDDE 0x00411930 */

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-extern unsigned char* lpGebaeudePROT;
 
 /* ADDRESS: GOLDDE 0x004f9260 */
 int __cdecl gm_GetBuildingCategorySlot(int buildingType, int* out)

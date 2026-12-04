@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #define MAXV(a, b) ((a) < (b) ? (b) : (a))
 #define MINV(a, b) ((b) < (a) ? (b) : (a))
 
 int __cdecl gm_AccumulateTyped2(unsigned short* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);

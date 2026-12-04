@@ -4,15 +4,13 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern char str_empty;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern double g_665ed0;
-extern int gm_GameTimeSliceDword;
-extern unsigned char gm_ActiveTownIndex;
 extern int d2_ObjektNameTable[];
 extern int gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern short gm_GameTimeTailWord;
 
 /* Out-parameter block of the entity search helper at 0x55be70. */
 typedef struct {
@@ -28,11 +26,7 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void __cdecl cm_SendSellObjekt(int, int, int, int, int);
-void __cdecl cm_SendRemoveLinkedObject(int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl cm_RequestLinkEvidence(int, int);
 char* __cdecl cm_GetCommandResult(int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
@@ -58,7 +52,6 @@ int __cdecl _ftol(void);
 int __cdecl sprintf(char*, const char*, ...);
 void __cdecl he_FreeAction(char*);
 int __cdecl he_HasNoActiveAction0x62(char*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 int __cdecl gm_GetMsgField(char*, char*);
 int __cdecl gm_GetMsgField(char*, char*);

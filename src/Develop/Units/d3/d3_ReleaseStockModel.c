@@ -1,5 +1,4 @@
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl d3_ReleaseSceneResourceRef(void*);
 
 /* Inferred name; native reference count owns the stock geometry and textures. */

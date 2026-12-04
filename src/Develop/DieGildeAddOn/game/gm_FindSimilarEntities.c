@@ -14,18 +14,10 @@ typedef struct Query {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
-
-extern int gm_RandomSearchSteps[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetEntityOfficeRank(unsigned short, int);
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 

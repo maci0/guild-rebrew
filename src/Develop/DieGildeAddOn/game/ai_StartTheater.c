@@ -6,10 +6,9 @@ typedef struct Kind {
 	char pad248[0x24d - 0x248];
 } Kind;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
 
-int __cdecl gm_CheckStatLevel(int, int);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl he_HasActiveAction0xa0(unsigned char*);
 unsigned short __cdecl gm_RandomMod(unsigned short);

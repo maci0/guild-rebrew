@@ -1,15 +1,13 @@
-extern int d2_TutorialActive;
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_TutorialState;
 extern int g_774650;
 extern volatile unsigned int gm_GameTicks;
 
-void __cdecl d2_ReorderControlStack(int);
 int __cdecl d2_SetSlotVisibility(int, int);
 int __cdecl d2_CreateElement(int, int, int);
 void __cdecl d2_PositionControl(int, int, int);
 int __cdecl d2_DestroyElement(int);
 
-void __cdecl d2_EvalCubicBezier2D(float*, float*, float*, float*, float, float*);
 
 /* ADDRESS: GOLDTL 0x00584160 */
 /* ADDRESS: GOLDDE 0x00569ed0 */

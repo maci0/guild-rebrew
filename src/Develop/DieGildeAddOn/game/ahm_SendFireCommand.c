@@ -1,9 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-int __cdecl ahm_CheckFlag(void*);
 int __cdecl cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004dafe0 */

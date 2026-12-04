@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl d3_FreeMeshObject(char* p);
 
 /* ADDRESS: GOLDTL 0x004438b0 */
 /* ADDRESS: GOLDDE 0x0043bd00 */

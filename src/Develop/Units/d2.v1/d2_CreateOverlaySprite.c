@@ -13,8 +13,7 @@ typedef struct Sprite {
 // SIZE 0x64
 
 #include "Develop/Units/d2.v1/client_sprites.h"
-extern volatile int tb_TimerTicks;
-extern char s_67d8b0[];
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 void* __cdecl m_alloc(int size, const char* tag);
 void* __cdecl d3_CreateSceneResource(int name, int a2);

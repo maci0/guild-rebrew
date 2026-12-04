@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -7,15 +8,8 @@
 extern unsigned int g_868118;
 extern unsigned int g_85ab84;
 extern unsigned int g_6965d8[0xaa0];
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char* lpGebaeudeINST;
-extern char* lpObjektePROT;
-extern unsigned short* lpObjekteINST;
 
 void* __cdecl m_alloc(int, char*);
-void __cdecl init_BuildObjectProducerTables(void);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl srv_SeedRandomWithTime(void);
 
 /* ADDRESS: GOLDDE 0x004ec750 */
 int __cdecl gm_InitGameData(char* dir)

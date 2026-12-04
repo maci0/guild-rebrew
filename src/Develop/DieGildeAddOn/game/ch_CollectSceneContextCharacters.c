@@ -1,9 +1,7 @@
 /* Gold scans 32 records at 0x00930600; TL scans its 768-slot world table. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern int d3_ActiveScene;
-extern char gm_SmallEntityTable[];
-extern char* ch_ContextCharacters[32];
 
 void __cdecl ch_CollectSceneContextCharacters(void)
 {

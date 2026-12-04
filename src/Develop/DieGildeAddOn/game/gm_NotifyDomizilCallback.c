@@ -19,7 +19,6 @@ typedef struct
 } Set;
 // SIZE 0x38
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 

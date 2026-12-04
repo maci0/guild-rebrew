@@ -1,7 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char gm_ClientModeFlags;
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_696540[4];
 extern float g_696550[4];
 
@@ -31,7 +30,6 @@ typedef struct
 int __cdecl gm_GetSeason(int* p);
 int __cdecl gm_GetElapsedMinutes(TimeKey* a, TimeKey* b);
 int __cdecl gm_CompareGameTime(Time* a, Time* b);
-void __cdecl sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
 
 /* Interpolates the sync time between two dated times: the start record's
  * minute-of-day is scaled, the remainder is distributed over the days

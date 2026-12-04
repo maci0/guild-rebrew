@@ -1,5 +1,3 @@
-
-
 typedef struct {
 	char pad0[0xc];
 	int w;
@@ -46,7 +44,6 @@ int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_UpdateRadioGroup(int);
 void __cdecl d2_BringFormToFront(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0050f690 */

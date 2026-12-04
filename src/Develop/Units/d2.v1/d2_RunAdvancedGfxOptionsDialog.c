@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float flt_1_0000em4;
 extern float flt_50_0;
 extern char str_Z[5];
@@ -6,20 +9,12 @@ extern char str_menu_options_advance_gfx[25];
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-extern int main_LoopFlags;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
-extern char io_LastKeyScancode;
-extern int g_14ce8d0;
 extern float g_776670[3];
 extern float g_77667c;
 extern float g_776680[3];
 extern float g_77668c;
 extern float g_776690[3];
 extern float g_77669c;
-extern char* txt_TextEntries[];
 
 #define GFX_ADV_OFFSET_CHANNELS g_776670
 #define GFX_ADV_SCALE_CHANNELS g_776680
@@ -29,8 +24,6 @@ extern char* txt_TextEntries[];
 #define GFX_ADV_GAMMA_MASTER g_77669c
 
 int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_UpdateViewportCenter(int);
-void __cdecl d2_PositionFormWindows(int, int);
 void __cdecl d2_CenterForm(int, int);
 int __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
@@ -38,14 +31,9 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
-void __cdecl d2_SetValueGaugeFlags(int, int);
 void __cdecl d2_SetValueGaugeLabel(int, char *);
 int __cdecl d2_GetControlValue(int);
-void __cdecl d3_SetGammaParams(float *, float *, float *);
 int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl io_SaveIniSettings(void);
-void __cdecl d3_ApplyGraphicsOptions(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e2660 */

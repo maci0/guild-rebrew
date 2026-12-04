@@ -1,11 +1,11 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/Unassigned/unassigned.h"
 
 extern char* ch_ActionQueuePool;
 extern char* lpObjekteINST;
 extern char* lpObjektePROT;
-extern void * ch_CharacterSlots[];
 
 int __cdecl vfs_WriteFigure(int a, int b, unsigned int handle);
 int __cdecl ch_GetQueueEntryIndex(int a);

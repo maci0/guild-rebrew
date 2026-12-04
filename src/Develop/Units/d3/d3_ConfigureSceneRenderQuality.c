@@ -1,6 +1,6 @@
-
-
 // SIZE 0x3dc
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Player {
 	int active;
 	char rest[0x3d8];
@@ -13,19 +13,13 @@ typedef struct Flags {
 	unsigned char hi : 3;
 } Flags;
 
-extern int d3_CurrentContextIndex;
 #include "Develop/client_types.h"
 extern Slot_1043340 g_1043340[64];
 extern unsigned int g_10405fc;
-extern unsigned int g_104061c;
 extern Flags d3_RenderQualityFlags;
 extern unsigned char g_6b7ff8;
 
 void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_ResetSceneAuxSlots(void);
-void __cdecl d3_ReleaseAllShadowTextures(void);
-void __cdecl d3_AllocShadowTextures(void);
-void __cdecl d3_SetFloorMipmapping(unsigned char);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x004325a0 */

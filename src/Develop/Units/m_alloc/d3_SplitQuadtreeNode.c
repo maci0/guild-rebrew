@@ -2,9 +2,8 @@
  * node into four quadrants until either the size limit or the recursion depth
  * limit is reached.  Leaves that survive one level are collapsed. */
 
-char __cdecl d3_ComputeObjectBounds(char* e, float* lo, float* hi);
-char* __cdecl d3_CollectObjectsInBounds(char* src, float* lo, float* hi);
-void __cdecl d3_FreeQuadtreeNode(char** n);
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00454850 */
 /* ADDRESS: GOLDDE 0x0044a100 */

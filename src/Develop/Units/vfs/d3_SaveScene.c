@@ -26,14 +26,12 @@ typedef struct {
 
 extern struct VFS_DIR* vfs_RootDir;
 extern int d3_MegaCamera;
-extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_10425fc;
 extern float g_104329c;
 extern char g_1041d80[];
-extern int d3_CurrentFloor;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void __cdecl vfs_WriteInt(void*, int);

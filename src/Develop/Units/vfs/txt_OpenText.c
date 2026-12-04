@@ -30,8 +30,6 @@ extern int g_6b7f9c;
 char* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
 void __cdecl ReportClientMessage(char* msg);
-int __cdecl txt_ParseTextVariants(char* text, int index);
-void __cdecl txt_ParseRandomText(char* s);
 char* __cdecl fcn_0064e790(char* s, int c);
 char* __cdecl fgets(char* buf, int n, FILE* f);
 char* __cdecl fcn_0064e2f9(char* path, char* mode);

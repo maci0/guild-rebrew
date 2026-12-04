@@ -1,8 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 float* __stdcall fcn_005eb970(float*, const float*, const float*);
-void __cdecl d3_MatrixToEulerAngles(float*, float*);
 
 
 /* Samples a model's current animation blend: interpolated position and the

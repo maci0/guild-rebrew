@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 #include <string.h>
@@ -37,7 +38,6 @@ typedef struct {
 	char pad170[0xac];
 } House;
 
-extern char gm_EntitySlotTable[];
 extern __int64 gm_TargetPersonTypeMask;
 extern char* txt_TargetBuildingPrompt;
 extern char* g_14a5590;
@@ -49,10 +49,8 @@ unsigned char* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 float __cdecl gm_RandomFloat01(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bf750 */
 int __cdecl gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)

@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <ctype.h>
 #include <stdarg.h>
 #include <string.h>
@@ -5,10 +6,8 @@
 void __cdecl ReportClientMessage(char*);
 int __cdecl io_SelectDelimitedString(char*, int, int);
 int __cdecl gm_RandomMod(int);
-void __cdecl d2_RenderAndPresentFrame(void);
 void __cdecl d2_DrawWindow(int, int);
 int __cdecl d2_ClearWindowChildren(int, int);
-void __cdecl d2_RenderFormToTextures(int);
 void __cdecl d2_SetForm(char*, int, int);
 int __cdecl gm_PackGameTime(int, char*);
 int __cdecl gm_GetSeasonFromDate(char*, int);

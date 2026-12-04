@@ -1,4 +1,4 @@
-extern char g_662d18[];
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl strtok(int, int);
 int __cdecl atoi(int);
 

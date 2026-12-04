@@ -1,6 +1,6 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 typedef struct EMITTER_CONFIG EMITTER_CONFIG;
-void __cdecl d3_SetEffectPosition(char*, float*);
 void __cdecl d3_SetEffectDirection(char*, int, int);
 
 /* Inferred Gold factory; layout: configuration starts at 0x2c; callbacks are edition-specific. */

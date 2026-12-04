@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #pragma pack(push, 1)
@@ -24,10 +25,8 @@ typedef struct {
 	int style;
 } Dialog;
 
-extern unsigned char* lpGebaeudePROT;
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int, int, char*);

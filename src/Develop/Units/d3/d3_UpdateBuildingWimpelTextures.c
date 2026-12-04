@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
+#include "Develop/Units/d3/d3_object.h"
 
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -13,8 +13,6 @@ struct s_7f4ca0 {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
 void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
@@ -22,7 +20,6 @@ char* __cdecl gm_FindNextFilteredEntity(void);
 char* __cdecl gm_QueryEntities(int, int, int, int, int, int, int);
 char* __cdecl gm_NextEntityQueryMatch(void);
 void __cdecl d3_VisitSceneObjects(int, char*, int, void*, char*);
-char __cdecl d3_ApplyWimpelTextureCallback(char*, char*);
 int __cdecl d3_GetContextIndex(int);
 void __cdecl SelectTextureSet(char*, int, int, int);
 

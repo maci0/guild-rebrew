@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_projectile_entry.h"
-extern volatile int gm_GameTicks;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char *tp_ch_PathGrid[];
 extern float flt_0_0;
 char __cdecl d3sm_3D2SuperMap(int, float *, int *, int *, float *);

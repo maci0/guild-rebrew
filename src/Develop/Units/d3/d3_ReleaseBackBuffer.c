@@ -1,4 +1,4 @@
-extern int d2_ScreenSurface;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned long d3_LastReleaseRefCount;
 
 /* ADDRESS: GOLDTL 0x00473610 */

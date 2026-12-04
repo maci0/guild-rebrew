@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -14,14 +13,11 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x21c
 
-extern char gm_EntitySlotTable[];
 
 int __cdecl gm_RandomMod(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
-void __cdecl d2_ShowUseObjDialog(char*);
 
 /* ADDRESS: GOLDDE 0x005bf000 */
 int __cdecl gm_ObjBefriendThreeRivals(Ent* ent, int* arg)

@@ -1,9 +1,7 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 extern int g_772504,d2_ClipLeft,d2_ClipRight,g_7725fc,d2_ClipBottom,d2_DefaultFont,d2_ResourceOffset;
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_AllocateElement(void);
 int __cdecl d2_ResolveResourceEntry(int, int*, int*);
-void __cdecl d2_AddRefcount(int);
 int __cdecl d2_AllocAnimationSlot(int, int, int, int);
 D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"

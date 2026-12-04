@@ -2,7 +2,6 @@
 extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_CenterElement(int);
 
 /* ADDRESS: GOLDTL 0x00469110 */
 /* ADDRESS: GOLDDE 0x0045ca90 */

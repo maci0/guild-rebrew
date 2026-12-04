@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-extern char* lpObjektePROT;
 extern char g_6aa380[];
 
 int __cdecl sprintf(char*, const char*, ...);

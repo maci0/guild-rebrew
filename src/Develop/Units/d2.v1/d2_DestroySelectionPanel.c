@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int g_6a25bc;
 extern int g_6a25c4[4];
 extern int g_6a25d4;
@@ -10,8 +11,6 @@ extern int g_6a25e8;
 extern int g_6a25f0;
 
 
-
-void __cdecl d2_DestroyElement(int);
 void __cdecl d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x529ff0 */
 

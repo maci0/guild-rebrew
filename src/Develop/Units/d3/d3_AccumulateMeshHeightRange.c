@@ -1,6 +1,5 @@
-extern char* d3_ActiveCamera;
-extern void* __cdecl m_alloc(unsigned int, const char*);
-extern void __cdecl m_FreeTracked(void*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #if defined(REBREW_GOLD)
 extern int __cdecl d3_TestTriangleBoxOverlap(float**, float*, float*);
 #else

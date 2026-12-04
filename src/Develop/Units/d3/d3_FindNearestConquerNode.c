@@ -1,14 +1,11 @@
 #include <math.h>
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int d3_ActiveScene;
-extern int g_772f10;
 extern char* g_9b46c0[];
-extern double dbl_10;
 extern double g_6628d0;
 extern double g_664f08;
 
-int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
 void __cdecl d3_VisitSceneObjects(char*, int, int, char(__cdecl*)(char*), char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 

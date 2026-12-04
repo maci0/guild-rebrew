@@ -1,6 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -21,9 +20,6 @@ extern int g_14abd48;
 int __cdecl d2_CheckOwnerBlocked(char*);
 void __cdecl d2_InitPlayerBar(char*, int);
 void __cdecl d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-void __cdecl sv_ClearObjectSelection(void);
-int __cdecl d2_RunRaeuberlagerTargetDialog(int a0, char* a1);
 
 /* ADDRESS: GOLDDE 0x005828d0 */
 void __cdecl d2_SelectSchutzgeldTarget(char* building)

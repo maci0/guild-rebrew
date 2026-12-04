@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -13,7 +14,6 @@ unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
 
 /* ADDRESS: GOLD 0x004b86c0 */

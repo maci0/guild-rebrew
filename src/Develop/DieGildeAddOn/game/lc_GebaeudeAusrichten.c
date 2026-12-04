@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_sgebaeude_s_ogr[19];
 extern char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85];
 extern char str_s_sp_BAU_WIMPEL_ogr[21];
@@ -74,17 +75,14 @@ extern int d3_ActiveCamera;
 extern char* g_774a68;
 extern unsigned short gm_LocalPlayerSlot;
 extern char gm_EntitySlotTable[];
-extern int d2_DialogCloseRequested;
 extern char io_LastKeyScancode;
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 extern int g_14ce8cc;
 extern int g_14ce8d8;
 extern int io_RightButtonReleased;
 extern int g_14ab2e0;
 extern int g_14ab2e4;
 extern int g_14ab2d0;
-extern int d2_CurrentElementId;
 extern int g_6a2590;
 extern int g_6a2594;
 extern char str_empty;
@@ -100,14 +98,11 @@ int __cdecl lc_GetBauplatzPrefix(int, char*);
 int __cdecl d3_CollectUnusedSceneObjects(char*, void**);
 void* __cdecl d3_FindNearestSceneObject(float*, void**);
 void __cdecl d3_ComputeObjectYawToTarget(float*, char*);
-void __cdecl d3_SetObjectGroundPosition(char*, float*);
 void __cdecl d3_TransformPoint(char*, float*, float*);
 void* __cdecl d3_LoadObjectFile(char*, int, int);
 int __cdecl vfs_ResolvePath(char*, int, int, char*);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_ComputeObjectWorldBounds(float*, float*, char*);
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
 void __cdecl d3_ObjectNoopStub(char*);
 char __cdecl d3_DestroyObject(char*);
@@ -119,8 +114,6 @@ void __cdecl UpdateSceneLighting(unsigned char);
 int __cdecl gm_CalcBuildingCost(int, int);
 char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char __cdecl d3_GridPointToWorld(char*, int, int, float*);
-void __cdecl d3_AnimateCameraToObject(char*);
-int __cdecl d3_UpdateCameraController(void);
 void* __cdecl d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int __cdecl main_RunFrameLoop(int, int);
 

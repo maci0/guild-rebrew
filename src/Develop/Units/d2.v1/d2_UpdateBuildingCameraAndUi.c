@@ -1,9 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char* d2_Controls;
 extern int io_RightButtonReleased;
 extern char io_LastKeyScancode;
 extern float d3_CameraTargetPos;
 extern int d2_CurrentElementId;
-extern int d3_CameraAnimating;
 int d3_ActiveCameraAnimation = 0;
 extern char* d3_ActiveCamera;
 extern float d3_SavedCameraPos[3];
@@ -18,8 +18,6 @@ extern int g_774650;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_774658;
 extern int g_77465c;
-extern int d3_CameraHorizontalIndex;
-extern int d3_CameraVerticalStep;
 extern char* g_7746a8;
 extern int g_7746b8;
 extern char* d2_VisitedBuilding;
@@ -51,19 +49,12 @@ void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
 void __cdecl d3_FreeObjectAnimation(void*);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl gm_UpdateAmbientAnimals(void);
 int* __cdecl gm_SetupEntityQuery(char*);
 int __cdecl gm_GetEntityUiFlags(int, void*, void*, int);
-void __cdecl d3_UpdateCameraAtScreenEdges(void);
-void __cdecl d3_AnimateCameraToStoredTransform(void);
-void __cdecl d2_UpdateSelectionPanels(void);
 void __cdecl sv_ResetSelectionState(void);
-void __cdecl d2_ClearStatusTextSlots(void);
 void __cdecl d2_HighlightSelectedControl(int);
 void __cdecl d2_StepTutorialStateMachine(void);
-int __cdecl d2_DispatchTutorialEvent(int, int, int, int);
-void __cdecl d2_HandleEntityChooser(void);
 void __cdecl gm_ChangeBuildingRoom(int, int);
 
 /* ADDRESS: GOLDTL 0x00533090 */

@@ -1,4 +1,5 @@
 // SIZE 0x40
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef struct {
 	float m[4][4];
 } Mat;
@@ -35,7 +36,6 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* d3_Direct3DDevice8;
 extern unsigned char g_6b89bc;
 extern char* g_6b86ec;
 extern char* g_1041d00;

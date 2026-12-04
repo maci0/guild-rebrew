@@ -1,8 +1,4 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
 extern int* d3_InteriorSupermap;
 extern char g_67a448[];
 

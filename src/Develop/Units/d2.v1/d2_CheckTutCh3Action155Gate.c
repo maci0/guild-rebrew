@@ -1,9 +1,6 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int* d2_TutorialState;
 
-int __cdecl d2_CheckTutMsg1aNotCat12Node74(int* m);
 
 /* ADDRESS: GOLDDE 0x00565710 */
 int __cdecl d2_CheckTutCh3Action155Gate(int* m)

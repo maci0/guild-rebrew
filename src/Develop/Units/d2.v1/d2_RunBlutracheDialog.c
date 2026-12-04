@@ -2,6 +2,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 typedef struct {
@@ -19,26 +21,15 @@ typedef struct {
 	char pad60[0x98];           /* 0x60 */
 } BLUTRACHE_PACKET_F8;                 /* SIZE 0xf8 */
 
-extern char str_dollar_C[];
-extern int d2_CurrentWindowId;
-extern unsigned short gm_LocalPlayerSlot;
-extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
-extern char gm_EntityIdField[];
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
-extern int gm_TargetPersonTypeMask, g_66601c;
+extern int gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_Locations_zigeuner_blutrache[29];
 extern char str_RAUSWURF[9];
 extern char str_WAHRSAGERIN_FLUCH_0_d[23];
-extern int d2_CurrentElementId;
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
 char* __cdecl d2_OpenTargetPicker(int*, int, int, void*);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -47,7 +38,6 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
 void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl gm_GetBuildingSlotCapacity(char*);
 int __cdecl d2_GetControlValue(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl io_AppendText(char*, ...);

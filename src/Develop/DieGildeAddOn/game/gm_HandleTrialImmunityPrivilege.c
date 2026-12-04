@@ -1,4 +1,4 @@
-extern char str_fmt_s[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);

@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct {
 	char* e;
@@ -18,10 +19,7 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 extern char* d2_CurrentWindow;
-extern int d2_CurrentWindowId;
 extern char* d2_Controls;
-extern int g_100f884;
-extern int d2_DialogButtonAction;
 extern char gm_InWorldHud;
 extern char* g_7747b8;
 

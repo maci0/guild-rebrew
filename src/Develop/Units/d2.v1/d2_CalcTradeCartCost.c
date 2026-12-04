@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct {
@@ -9,8 +10,6 @@ typedef struct {
 } TRADE_CART_SLOT;
 // SIZE 0x38
 
-extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/client_types.h"
 extern Slot_778da0 g_7796e0[16];
 extern Slot_778da0 g_778da0[16];

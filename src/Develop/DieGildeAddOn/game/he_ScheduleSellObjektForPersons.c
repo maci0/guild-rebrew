@@ -7,14 +7,8 @@ int __cdecl cm_SendCopyEntityData(void *);
 extern unsigned char g_entity_base[];
 extern char gm_EntityIdField[];
 
-extern pos14_7f4c00 gm_GameTime;
 
 #pragma pack(2)
-
-
-
-
-
 
 
 #pragma pack()

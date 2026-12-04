@@ -1,8 +1,7 @@
 #include "Develop/Units/d3/client_scene_transform.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl rd_GetBKSize(char* name);
 int __cdecl sprintf(char* buf, char* fmt, ...);
-void __cdecl rd_FillSupermapQuad(char** context, float* points, unsigned char byte_value, int record_value);
 
 /* ADDRESS: GOLDTL 0x004bdda0 */
 /* ADDRESS: GOLDDE 0x004ab920 */

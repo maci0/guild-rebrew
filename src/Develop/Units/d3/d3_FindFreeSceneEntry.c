@@ -1,5 +1,4 @@
-extern char d3_SceneEntries[];
-extern char d3_SceneEntries[];
+#include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLD 0x004cd350 */
 /* ADDRESS: GOLDTL 0x004cded0 */

@@ -32,7 +32,6 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #define d2_Controls g_00f8f080
 #endif
-float __cdecl d2_CalcKanoneProgress(float*);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);

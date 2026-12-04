@@ -1,24 +1,21 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char g_68ce48[];
-extern unsigned short* cut_ActivePlayerEntity;
 extern char str_empty[];
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern int g_68bfbc;
-extern int cut_EventLoopFlags;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_UpdateProgressBar(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 extern int g_772f2c;
-extern int d2_CurrentElementId;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -27,9 +24,7 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_UpdateProgressBar(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateFloatingStatTexts(void);
 void __cdecl d2_DestroyForm(int);
 
 void __cdecl d2_PromptDuellAcceptDialog(void);

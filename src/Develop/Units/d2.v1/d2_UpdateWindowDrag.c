@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ce8e8;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
@@ -21,11 +22,6 @@ extern int g_778d24;
 extern int g_778d20;
 extern int d2_MouseX;
 extern int d2_MouseY;
-extern int CursorOsBypass;
-extern short io_PolledCursorX;
-extern short CursorY1;
-extern short io_CursorXGold;
-extern short io_CursorYGold;
 
 void __cdecl io_SetMouseCursorPos(int x, int y);
 

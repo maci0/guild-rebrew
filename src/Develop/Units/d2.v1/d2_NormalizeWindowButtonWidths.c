@@ -18,8 +18,8 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char* d2_Controls;
 
 void __cdecl d2_SetElementWidth(int slot, int w);
 #include "Develop/Units/d2.v1/d2_gui.h"

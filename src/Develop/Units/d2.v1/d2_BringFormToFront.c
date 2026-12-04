@@ -1,10 +1,10 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern GuiObj g_00fb1020[]; /* 0x00fb1020 */
 extern D2_FORM_RECORD d2_Forms[];
 
-void __cdecl d2_BringWindowToFront(int id);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00474190 */

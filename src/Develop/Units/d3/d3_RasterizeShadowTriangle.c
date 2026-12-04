@@ -1,4 +1,4 @@
-extern void __cdecl d3_FillFlatTriangleRows(int rows);
+#include "Develop/Units/d3/d3_object.h"
 
 #define X ((int*)0xfc50d0)
 #define Y ((int*)0xfc50e0)

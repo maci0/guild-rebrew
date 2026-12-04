@@ -1,5 +1,5 @@
 #include "d3_d3d.h"
-extern char str_D_develop_Units_d3_d3_d3d_c[];
+#include "Develop/Units/d3/d3_object.h"
 
 typedef int (__stdcall *D3D_BEGIN_METHOD)(void*);
 typedef int (__stdcall *D3D_STATE_METHOD)(void*, int, int);

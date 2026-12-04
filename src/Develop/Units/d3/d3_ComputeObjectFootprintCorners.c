@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #define MIN(a, b) ((b) > (a) ? (a) : (b))
 #define MAX(a, b) ((b) < (a) ? (a) : (b))
 
-extern char* d3_ActiveCamera;
 
 void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
-void __cdecl d3_TransformToObjectSpace(char*, float*, float*);
 #if defined(REBREW_GOLD)
 void __cdecl d3_UpdateObjectLodMesh(void*);
 #endif

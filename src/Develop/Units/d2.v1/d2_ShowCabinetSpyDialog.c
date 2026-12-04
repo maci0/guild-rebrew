@@ -10,6 +10,8 @@ struct house {
 	char pad8[0x214];
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
@@ -50,7 +52,6 @@ struct act {
 extern pos14_7f4c00 gm_GameTime;
 
 
-extern int d2_CurrentElementId;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -75,13 +76,10 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float,
                         int*);
 int __cdecl cm_SendCopyEntityData(struct msg*);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_KOMMENTARE[11];
 extern char str_Locations_Domizil_kabinett_spy[31];
-extern int d2_DialogCloseRequested;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f5f0: addresses read from its body (D18) */
 #define CABINET_TEXT_TABLE 0x145a300
 #define CABINET_CALLBACK 0x56f5f0

@@ -1,4 +1,4 @@
-extern int io_RightButtonReleased;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x004115b0 */
 void __cdecl io_ClearInputAxes(unsigned char flags)
 {

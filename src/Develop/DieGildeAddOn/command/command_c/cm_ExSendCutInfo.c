@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 struct cut_4c9d10 {
 	int f0;
 	int time;
@@ -8,10 +10,8 @@ struct cut_4c9d10 {
 };
 // SIZE 0x35c
 
-extern char cut_ParticipantSlots[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-extern int* cut_ActiveCutscene;
 extern volatile int gm_GameTicks;
 
 int __cdecl sprintf(char*, char*, ...);

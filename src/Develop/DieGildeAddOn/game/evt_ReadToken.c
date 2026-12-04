@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 #include <stdlib.h>
 extern char g_14cb3b0[]; extern int g_6b25b0, g_6b23a4;
@@ -18,8 +19,6 @@ struct tok_426680 {
 };
 
 int __cdecl _isctype(int, int);
-int __cdecl evt_MatchTokenPrefix(char*, char*);
-void* __cdecl evt_FindSymbol(char*, char*);
 int __cdecl evt_ClassifyScriptType(char*);
 void* __cdecl evt_FindDefinition(char*, char*);
 void* __cdecl evt_FindCommand(char*);

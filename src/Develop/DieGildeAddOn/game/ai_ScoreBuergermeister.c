@@ -1,6 +1,5 @@
-extern double dbl_2_0;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern double g_664360;
-extern float g_6628b0;
 
 float __cdecl gm_GetCityStatsSummary(char* p);
 int __cdecl ai_ComputeBaseActionScore(float* a0, float* a1, int a2, char* a3, int a4,

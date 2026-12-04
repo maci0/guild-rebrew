@@ -25,13 +25,10 @@ typedef struct MsgCtx {
 /* SIZE 0x27ac */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int tp_d2_SelectedControl;
 extern int g_6ab3dc;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_empty[];
-extern char* d2_Controls;
 extern char* g_774a68;
-extern char d2_WindowElementIdView[];
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_InitLandkarteDialog(MsgCtx*);

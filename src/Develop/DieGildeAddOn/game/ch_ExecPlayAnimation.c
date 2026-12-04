@@ -1,13 +1,8 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern float flt_0_0;
-char* __cdecl ch_LoadCharacterMotion(char* obj, char* name, char slot);
-int __cdecl ch_IsAnimationFinished(void *self);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-void __cdecl ch_CheckAniMorph(char* e);
 
 /* ADDRESS: GOLDDE 0x00405420 */
 void __cdecl ch_ExecPlayAnimation(CH_ACTION* t)

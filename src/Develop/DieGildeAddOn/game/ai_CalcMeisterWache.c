@@ -6,7 +6,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int ai_MeisterDebugState;
 extern int g_100dc24;
-extern int gm_DifficultyLevel;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 void *__cdecl gm_QueryEntities(int, int, int, int, int);

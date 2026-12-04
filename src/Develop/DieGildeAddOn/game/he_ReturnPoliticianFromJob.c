@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 // SIZE 0xc
@@ -25,8 +25,6 @@ extern unsigned short gm_GameTimeHour;
 struct obj* __cdecl gm_LookupEntityRecordById(int);
 
 int __cdecl gm_IsEntityAtBuilding(struct obj*, int);
-void __cdecl cm_SendEntityLookup(int);
-void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0053f9c0 */

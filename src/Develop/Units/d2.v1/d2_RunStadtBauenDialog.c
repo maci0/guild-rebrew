@@ -11,7 +11,6 @@ typedef struct {
     float location[3]; char unknown8c[4]; float rotation[3];
     char name[0x3f], unknowndb[0x1d];
 } D2_STADT_BAUEN_MSG;
-extern int gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 /* City construction dialog ("BAUEN\\STADT_BAUEN"). Builds the category
@@ -29,7 +28,6 @@ extern int g_10162e8;
 extern int g_10162ec;
 extern int g_10162f0;
 extern int g_10162f4;
-extern unsigned char gm_ActiveTownIndex;
 extern int g_68a2a8;
 extern int str_empty;
 extern int d2_CurrentElementId;

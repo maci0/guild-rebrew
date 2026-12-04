@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ad250;
 extern int g_14ad260;
 extern int g_14a5550;
@@ -8,14 +6,8 @@ extern int gm_AllEntitiesControllable;
 extern char io_LastKeyScancode;
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_IsTutorialActionAllowed(int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowTaxStatistics(void);
-void __cdecl d2_OpenRathausGebInfo(void);
-void __cdecl d2_OpenTagesordnungDialog(void);
-void __cdecl d2_RunAmtCandidatesMenu(void);
 
 /* ADDRESS: GOLDDE 0x0058dcc0 */
 void __cdecl d2_RunRathausMenu(void)

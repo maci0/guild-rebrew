@@ -1,5 +1,5 @@
-extern int d3_ActiveScene;
-extern int d3snd_SourceCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 
 // SIZE 0x54
 struct snd_418e00 {

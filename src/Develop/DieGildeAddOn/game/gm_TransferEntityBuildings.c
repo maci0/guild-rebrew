@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl gv_FindEntityGraveyardSlot(void *, void **, void **);
 int __cdecl gm_GetEntitySlotIndex(void *, void *);
 void __cdecl gv_RequestAddCandidateToOfficePool(void *, void *, int, int);
@@ -25,10 +26,7 @@ void __cdecl he_PostEntityMessage(int, int, int, int, int, char *);
 
 extern char *gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
-extern char gm_EntitySlotTable[];
-extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005099e0 */

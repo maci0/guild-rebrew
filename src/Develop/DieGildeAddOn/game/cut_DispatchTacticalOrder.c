@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 extern int g_14ce8cc;
@@ -6,7 +7,6 @@ extern char io_RightShiftKeyDown;
 extern int d3_ActiveScene;
 extern char* g_14a9a10;
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 
 typedef struct {
 	int id;

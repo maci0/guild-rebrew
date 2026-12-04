@@ -1,15 +1,13 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int cm_CommandQueueCount;
+#include "Develop/DieGildeAddOn/command/command.h"
 extern int g_aecde0;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 int __cdecl sprintf(char*, const char*, ...);
-void __cdecl cm_RecycleCommandQueueNode(char*);
 int __cdecl cm_IsQueuedCommandComplete(char*);
 void __cdecl cm_ReassembleQueuedCommand(char*);
-int __cdecl cm_CheckCommandGroup(char*);
 void __cdecl main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */

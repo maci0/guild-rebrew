@@ -1,12 +1,8 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned int g_6a9654;
 extern volatile int gm_GameTicks;
 extern int gm_AllEntitiesControllable;
 extern float g_664090;
-extern int d3_ActiveScene;
-extern char* ch_ContextCharacters[32];
 extern char s_6a99c4[];
 
 double __cdecl gm_RandomFloat01(void);

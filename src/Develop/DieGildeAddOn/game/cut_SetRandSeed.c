@@ -1,4 +1,4 @@
-extern unsigned int cut_RandomSeed;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdio.h>
 

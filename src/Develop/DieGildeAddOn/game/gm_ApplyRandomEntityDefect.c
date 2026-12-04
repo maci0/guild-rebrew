@@ -15,7 +15,6 @@ int __cdecl gm_GetKindRecord(int, int*);
 int __cdecl cm_BeginPacketFieldDelta(int*, int);
 int __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 int __cdecl cm_RequestChangeAttribute(void);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
 /* ADDRESS: GOLDTL 0x00508540 */
 /* ADDRESS: GOLDDE 0x004f36c0 */

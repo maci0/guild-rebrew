@@ -1,21 +1,12 @@
-
-
-
 #include <string.h>
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetEntityRelation(int, int);
@@ -28,7 +19,6 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void __cdecl he_FreeAction(char*);
-int __cdecl main_GetLanguage(void);
 
 /* ADDRESS: GOLDDE 0x00561600 */
 void __cdecl he_RunFriedhofStealAction(char* e)

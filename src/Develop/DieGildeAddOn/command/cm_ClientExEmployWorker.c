@@ -19,9 +19,7 @@ char* __cdecl sim_StartEntityQueryByType(uchar*);
 char* __cdecl gm_FindBuildingPrimarySlot(ushort*);
 void __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
 int* __cdecl ahm_QueryEntityBuildingType(char*);
-char* __cdecl gm_AllocObjekt(int, int, int);
 void __cdecl gm_SubObjekt(int, uint, int);
-void __cdecl ch_UpdateHeldObjectAttachment(char*);
 int __cdecl sim_PriorityUpdate(char*, char*);
 int __cdecl ahm_ResetEntityState(char*);
 

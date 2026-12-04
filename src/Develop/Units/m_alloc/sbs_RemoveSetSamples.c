@@ -1,9 +1,9 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 char* __cdecl sbs_FindSet(char* name);
-void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00424130 */
 int __cdecl sbs_RemoveSetSamples(char* set, char* name)

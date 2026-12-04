@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl ch_SetVisible(char*, int);
 
 // SIZE 0x21c
@@ -6,11 +7,6 @@ struct s_7f4ca0 {
 	char* d;
 	char pad2[0x94];
 };
-
-extern char gm_EntitySlotTable[];
-extern char* ch_ContextCharacters[32];
-
-
 
 
 #include <string.h>

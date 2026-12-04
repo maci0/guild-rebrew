@@ -1,7 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
-
 extern int g_14ad318;
 extern int g_14ad2e0;
 extern int g_14ab018;
@@ -16,13 +15,9 @@ extern char io_LastKeyScancode;
 #define fcn_005c0020 fcn_005b46e0
 #endif
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_IsTutorialActionAllowed(int);
-int __cdecl d2_IsTutorialInactive(void);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_RunTalenteDialog(char*, int, int);
-void __cdecl d2_RunOwnBeweiseSichtenDialog(char*);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl fcn_005c0020(char*);

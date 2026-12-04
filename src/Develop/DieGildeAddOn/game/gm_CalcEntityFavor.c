@@ -1,6 +1,5 @@
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
-extern unsigned char* lpGebaeudePROT;
 extern float flt_0_0;
 int __cdecl gm_GetBuildingTechEffect(void*, int, int);
 int __cdecl amt_GetRoleTemplate(int, void*);

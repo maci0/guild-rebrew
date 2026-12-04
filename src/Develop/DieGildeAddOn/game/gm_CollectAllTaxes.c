@@ -1,9 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_QueuedCommandCount;
 
-int __cdecl amt_ProcessPrivilegeIncome(unsigned short, int, void*);
 void __cdecl cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x004e8b80 */

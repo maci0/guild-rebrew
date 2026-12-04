@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct Msg {
@@ -29,10 +30,8 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x21c
 
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern unsigned char* lpGebaeudePROT;
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 

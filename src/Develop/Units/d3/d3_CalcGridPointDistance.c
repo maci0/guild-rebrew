@@ -1,8 +1,6 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 
-extern int d3_ActiveScene;
 
 void __cdecl d3_GridPointToWorld(int, int, int, float*);
 

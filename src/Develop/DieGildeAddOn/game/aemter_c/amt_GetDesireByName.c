@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -8,7 +9,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern int d2_CurrentWindowId;
 
 int __cdecl vfs_ResolvePath(char* a, int b, int c, char* out);
 int __cdecl gm_CalcBuildingCost(int a, int b);

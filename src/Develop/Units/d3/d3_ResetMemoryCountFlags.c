@@ -1,5 +1,3 @@
-
-
 // SIZE 0x70
 typedef struct Item {
 	char pad[0x54];
@@ -8,8 +6,8 @@ typedef struct Item {
 } Item;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 
 void __cdecl d3_ResetMemoryCountFlags(unsigned int flags)
 {

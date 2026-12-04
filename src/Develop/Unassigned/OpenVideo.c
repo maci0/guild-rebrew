@@ -1,3 +1,4 @@
+#include "Develop/Unassigned/unassigned.h"
 extern int g_14cc5bc;
 #include <stdio.h>
 #include <string.h>
@@ -28,7 +29,6 @@ extern long __stdcall DirectDrawCreateEx(void*, void**, void*, void*);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 
 char* __cdecl AllocVideoListNode(void);
-void __cdecl ReleaseVideoInterfaces(char*);
 void __cdecl FreeVideoListNode(char*);
 
 /* Starts playback of a video file: opens the DirectDraw surface and the

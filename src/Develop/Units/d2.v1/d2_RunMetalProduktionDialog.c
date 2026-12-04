@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_CurrentWindowId;
 extern char* lpObjektePROT;
 extern char* d2_Controls;
@@ -30,14 +32,11 @@ void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
 int __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_GetCommandResult(int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, int);
 void __cdecl gm_CollectTradeItemsByKind(char*);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_GetMsgField(int, int);
 void __cdecl d2_SetLabelText(int, char*);
 void __cdecl d2_RenderProduktionStockRows(int, int, int, int, int);

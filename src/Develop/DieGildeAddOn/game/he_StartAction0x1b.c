@@ -14,16 +14,10 @@ struct good {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 
-extern unsigned char gm_ActiveTownIndex;
 extern char str_empty[];
 extern char g_6a65a4[];
 
@@ -33,7 +27,6 @@ BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-int __cdecl gm_SumContainerCredits(int);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 void __cdecl he_FreeAction(char*);
 

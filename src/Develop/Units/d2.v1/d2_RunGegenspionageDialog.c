@@ -1,15 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 typedef struct Cmd {
@@ -21,11 +11,8 @@ typedef struct Cmd {
 
 extern char s_6a2f5c[];
 extern char s_6acd38[];
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int io_RightButtonReleased;
 
 int __cdecl amt_SendAndWaitOfficeCommand(ENTITY_RECORD*, ENTITY_RECORD*, ENTITY_RECORD*);
 void __cdecl io_FormatTextBuffer(char*, ...);

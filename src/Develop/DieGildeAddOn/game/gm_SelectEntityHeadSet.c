@@ -1,13 +1,7 @@
 #include "Develop/DieGildeAddOn/game/head_set.h"
-extern char gm_EntityAgeField[];
-extern char gm_EntityAgeLimitField[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_SlotTableKindView[768];
 extern unsigned char g_entity_type_bytes[1];
-
-
-
-
-
 
 
 int __cdecl gm_RandomMod(unsigned short n);

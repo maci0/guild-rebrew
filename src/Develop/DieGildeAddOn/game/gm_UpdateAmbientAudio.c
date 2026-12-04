@@ -1,4 +1,4 @@
-extern float d3_SampleAverageTerrainHeight(float *pos);
+#include "Develop/Units/d3/d3_object.h"
 extern int gm_GetSeason(int *p);
 extern int *sb_PlayVoice(char *bank, char *name, int loop, int pan, int vol,
     int a, int b);

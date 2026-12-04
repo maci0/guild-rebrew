@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -12,21 +9,17 @@ extern int g_14b5400;
 extern int g_14b53fc;
 extern int g_14b59d0[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void (__cdecl*)(char*, char*), int);
 int __cdecl RegisterStatusText(char*, int, int);
 void __cdecl d2_OpenTransportPanel(char*);
 void __cdecl d2_ShowLagerOptions(char*, int);
 void __cdecl d2_RunDomizilKabinettDialog(char*, char*);
-int __cdecl he_GetActionProgress(char*, int*, float*, int);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_RunProduktionDialog(char*);
 #ifdef REBREW_GOLD
 #define d2_ShowAlchemyFormulaBook fcn_0057c950
 #endif
 
-void __cdecl d2_RunAlchemistryWorkshopDialog(char*);
-void __cdecl d2_RunAlchemyDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00570790 */
 void __cdecl d2_RunAlchemistMenu(char* a, char* b)

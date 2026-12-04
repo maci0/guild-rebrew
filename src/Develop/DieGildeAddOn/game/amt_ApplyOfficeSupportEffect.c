@@ -1,8 +1,5 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl amt_GetOfficeGroup(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);

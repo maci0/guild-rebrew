@@ -1,5 +1,5 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int f0;
 	int pad4[2];
@@ -26,9 +26,6 @@ extern D2_GELD_INFO_TAB g_776aa0[16];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char g_6ac820[];
-extern char str_dollar_C[];
-extern int d2_CurrentWindowId;
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
@@ -48,7 +45,6 @@ void __cdecl d2_InitWindowBounds(int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_PopulateInventoryGrid(int, D2_GELD_INFO_TAB*, int, int, int);
 void __cdecl d2_CloseWindow(int);
-void __cdecl d2_DestroyElement(int);
 int __cdecl he_GetActiveKrediteByBorrower(int, int, char**);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);

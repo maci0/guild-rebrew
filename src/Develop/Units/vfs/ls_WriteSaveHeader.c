@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern int g_6a23b8;
 extern int g_6a23bc;
 extern char g_6a23c0;
 extern char g_6a23b0[];
-extern int ls_SaveVersion;
 extern char gm_TownTable[];
 extern char gm_PlayerCount;
 extern char gm_GameTime[];
@@ -13,7 +13,6 @@ extern char ls_SaveSlotIndex;
 extern char gm_DifficultyLevel[];
 extern char g_7e2480[];
 extern char g_7f3ac4[];
-extern unsigned short ls_SavePreviewPixels[];
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;

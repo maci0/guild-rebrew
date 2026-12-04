@@ -1,11 +1,8 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int __cdecl abs(int);
 #pragma intrinsic(abs)
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_GetEffectiveRoleLevel(unsigned short, int);
 
 /* ADDRESS: GOLDDE 0x005b41b0 */
 int __cdecl gm_CanCourtEntity(int actorId, int targetId)

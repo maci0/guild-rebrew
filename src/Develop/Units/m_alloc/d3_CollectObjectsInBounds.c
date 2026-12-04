@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x8
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
@@ -9,9 +7,7 @@ typedef struct Link {
 
 extern char g_6b89a0[];
 
-void* __cdecl m_PoolAlloc(void*, int, int);
 void __cdecl m_pool_free(void*, void*);
-char __cdecl d3_CollectActiveMeshObjects(char*, char*);
 
 /* ADDRESS: GOLDDE 0x00449ee0 */
 char* __cdecl d3_CollectObjectsInBounds(char* src, float* lo, float* hi)

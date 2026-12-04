@@ -1,8 +1,5 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_AdvanceGameClock(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 void __cdecl ch_SetAnimationPaused(char*, int);
 

@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs.h"
 typedef struct
 {
 	char pad0000[0xc9];
@@ -16,7 +17,6 @@ typedef struct
 } D3_MAT_CHUNK_CTX;
 // SIZE 0x14
 
-int __cdecl vfs_ReadByte(void* stream, void* dst);
 
 /* ADDRESS: GOLDTL 0x0044dbd0 */
 /* ADDRESS: GOLDDE 0x00443910 */

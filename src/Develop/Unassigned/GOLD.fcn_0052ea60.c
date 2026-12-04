@@ -1,4 +1,4 @@
-extern char * d2_FileObjTable;
+#include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLD 0x0052ea60 */
 void __cdecl d2_UpdateWindowSpriteBounds(int index)
 {

@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct
 {
 	char type;
@@ -9,7 +10,6 @@ typedef struct
 } Tile;
 // SIZE 0x24d
 
-extern unsigned char* lpGebaeudePROT;
 
 void* __cdecl gm_LookupEntityRecordById(int);
 

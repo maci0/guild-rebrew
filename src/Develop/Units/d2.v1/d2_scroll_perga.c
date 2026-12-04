@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ScrollPergaTopElem;
 extern int d2_ScrollPergaBottomElem;
-extern int d2_CurrentWindowId;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);

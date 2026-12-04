@@ -1,5 +1,3 @@
-
-
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
@@ -28,16 +26,15 @@ typedef struct {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 
 void __cdecl he_FreeAction(char* s);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 unsigned short __cdecl gm_RandomMod(int n);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl gm_GetBuildingTechEffect(Home* h, int a, int b);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 void __cdecl he_HandleAccidentOutcome(char* s, Player* p, Player* q, Home* h, float v, int f);
 void __cdecl gm_AddTime(Clock* c, int a, int b, int d);
 

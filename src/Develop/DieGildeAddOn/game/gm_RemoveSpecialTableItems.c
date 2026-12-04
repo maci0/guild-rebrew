@@ -1,9 +1,6 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);

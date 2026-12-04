@@ -5,6 +5,7 @@
 
 // SIZE 0x10
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	float x;
 	float y;
@@ -12,7 +13,6 @@ typedef struct {
 	float w;
 } Vec4;
 
-extern unsigned char* lpGebaeudePROT;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int mode, int kind);
 unsigned char* __cdecl gm_AddObjekt(void);

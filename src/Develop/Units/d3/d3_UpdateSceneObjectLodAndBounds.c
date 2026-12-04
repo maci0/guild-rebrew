@@ -1,9 +1,7 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int g_6b8050;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* d3_ActiveCamera;
 extern float g_662a34;
-extern int d3_FrameFaceCount;
-extern int d3_FrameVertexCount;
 
 int __cdecl d3_SelectObjectLod(unsigned int a0);
 void __cdecl d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);

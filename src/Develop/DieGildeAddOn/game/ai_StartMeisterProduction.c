@@ -19,16 +19,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
-
-
-
-
-
-
-
-
-
-
 typedef struct {
 	char pad0[0x1c];
 	unsigned char x1c;
@@ -59,7 +49,6 @@ extern char g_100dc60[];
 extern char g_100ddc0[];
 extern char ai_TrackedGoodPlanEntries[];
 extern unsigned short gm_GameTimeHour;
-extern char gm_EntitySlotTable[];
 
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl ai_CollectBuildingGoodsPlan(Bld*, int, int);

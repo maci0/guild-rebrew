@@ -13,7 +13,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl ch_PreloadCharacterMotions(char* view, int n, ...);
 

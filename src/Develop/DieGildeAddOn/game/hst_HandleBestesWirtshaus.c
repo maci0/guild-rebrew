@@ -1,15 +1,14 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-
 /* Callees of this translation unit; see src/GOLDTL.hst_HandleGeld.c, the
  * sibling in the same address family. */
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_CalculateGebaeudeValue(void*, int);
-void __cdecl hst_SplitFormatPrefix(char*, char*, int*, int*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x204) and

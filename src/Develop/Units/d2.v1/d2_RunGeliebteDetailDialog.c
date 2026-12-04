@@ -1,23 +1,17 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
-extern char* d2_FileObjTable;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentElementId;
 
 
-
-
-extern int d2_DialogButtonAction;
 extern int g_14abc88;
 extern int g_14abc90;
 extern int g_14abc94;
-extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
 
 int __cdecl d2_LoadForm(int a, int b, const char* name);
 void __cdecl d2_SetForm(int dialog, int slot);
@@ -112,7 +106,6 @@ void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 					}
 					if (d2_ShowModalMessageBox(text, 1)) {
 						*(pos14_7f4c00*) (v7 + 0x52) = gm_GameTime;
-
 
 
 						*(int*) (v7 + 0xbc) = gm_GameTime.a;

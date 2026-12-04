@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/Units/d3/g_9baa20.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 #pragma pack(1)
 struct NET_SCENE_ENTRY {
@@ -24,7 +25,6 @@ extern int g_9baa04;
 
 int* __cdecl d3_LookupSceneEntry(int);
 struct NET_SCENE_ENTRY* __cdecl d3_FindFreeSceneEntry(void);
-void __cdecl lb_AppendChatLog(int, int, char*);
 
 
 /* ADDRESS: GOLDTL 0x004ce430 */

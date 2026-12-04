@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	int a;
@@ -15,12 +12,8 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern int g_14b5bc0;
 extern char* g_14b5bc8;
@@ -29,7 +22,6 @@ extern char str_empty[];
 void __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
 int __cdecl d2_OpenTargetPicker(Req*, char*, char*, void*);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowSchneidereiPlauschDialog(void);
 
 /* The request's zero-fill is the original's hand-written block-fill

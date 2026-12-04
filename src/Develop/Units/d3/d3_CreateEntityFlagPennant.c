@@ -1,4 +1,5 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -7,12 +8,8 @@ struct s_7f4ca0 {
 	char pad2[0x219];
 };
 
-extern char gm_EntitySlotTable[];
-
-
 
 void __cdecl d3_VisitSceneObjects(int, char*, int, void*, char*);
-char __cdecl d3_CreatePennantAtFlagDummy(char*, char*);
 
 /* ADDRESS: GOLDDE 0x00516360 */
 void __cdecl d3_CreateEntityFlagPennant(char* e)

@@ -3,7 +3,6 @@
 extern float g_664320;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int c);
 float __cdecl gm_RandomFloat01(void);
 int __cdecl gm_CheckPrivilege(int a1, char* a2, int a3);
 

@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct {
     int kind;
@@ -6,7 +7,6 @@ typedef struct {
 } Lane;
 extern Lane g_778d4c[4];
 extern Slot_778da0 g_778da0[16];
-extern char* d2_Controls;
 
 typedef unsigned char  u8;
 typedef unsigned short u16;

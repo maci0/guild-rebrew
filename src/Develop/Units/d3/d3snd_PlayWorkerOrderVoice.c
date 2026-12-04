@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 extern int g_772e6c;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf[40];
@@ -6,7 +7,6 @@ extern char str_SCHLECHTE_GUNST[16];
 extern char str_GUTE_GUNST[11];
 
 double __cdecl gm_RandomFloat01(void);
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 

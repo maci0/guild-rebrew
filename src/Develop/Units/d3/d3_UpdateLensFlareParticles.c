@@ -1,13 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double dbl_3_0;
-extern double dbl_10;
+#include "Develop/Units/d3/d3_object.h"
 extern float g_662aac;
 extern float g_662ab0;
 extern float g_662ab4;
 extern float g_662ab8;
 extern double g_662ac0;
-extern float flt_4;
-extern double dbl_4_0;
 
 int __cdecl rand(void);
 

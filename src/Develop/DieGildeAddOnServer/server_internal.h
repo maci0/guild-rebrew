@@ -33,4 +33,10 @@ typedef int(__cdecl* handler_func)(unsigned char* pkt, int param);
 
 // _ServerMainThread@4
 
+
+#ifndef REBREW_SERVER
+extern char* g_14a5770[];
+extern char* g_14a6544[];
+#endif
+
 #endif /* SERVER_INTERNAL_H */

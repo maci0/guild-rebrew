@@ -1,8 +1,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "Develop/client_types.h"
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 int __cdecl d3_FindSceneObjectByName(int, int);
 char __cdecl d3_SetObjectVisible(char*, char);
 char* __cdecl d3_SpawnModelObject(char*, float*, float*, char*);

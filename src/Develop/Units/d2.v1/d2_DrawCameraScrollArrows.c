@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char d3_ZeroVec4[];
 extern char main_LoopFlags;
 extern int d2_VisitedBuilding;
@@ -5,8 +6,6 @@ extern int d2_InteriorBuilding;
 extern int sv_SelectedBuilding;
 extern int d2_SelectedEntityUiFlags;
 extern int g_7746dc;
-extern int d3_CameraHorizontalIndex;
-extern int d3_CameraVerticalStep;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char *d3_ActiveCamera;
 extern int d2_ScreenSurface;
@@ -26,7 +25,6 @@ extern int g_1040494;
 
 extern int __cdecl gm_GetEntityUiFlags(int a0, int a1, int a2, int a3);
 extern int __cdecl d2_GetResourceData(int a0);
-int __cdecl CompareVector3WithinTolerance(float* a, float* b, float eps);
 extern void __cdecl d2_SetClipRect(int a0, int a1, int a2, int a3);
 extern void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4);
 

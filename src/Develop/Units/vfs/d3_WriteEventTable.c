@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x84
+#include "Develop/Units/d3/d3_object.h"
 typedef struct Event {
 	int id;
 	char name[0x80];
@@ -9,7 +7,6 @@ typedef struct Event {
 
 void __cdecl vfs_WriteInt(int, int);
 void __cdecl vfs_WriteCString(int, char*);
-char* __cdecl d3_FindEventName(int);
 
 /* ADDRESS: GOLDDE 0x004344f0 */
 void __cdecl d3_WriteEventTable(int w, Event* ev)

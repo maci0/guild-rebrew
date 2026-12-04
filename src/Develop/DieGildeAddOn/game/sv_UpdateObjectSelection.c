@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 // SIZE 0x2c
@@ -51,29 +53,19 @@ extern int g_7e4318;
 extern unsigned short* g_7e431c;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dummy_s[9];
 
-void __cdecl d3_SetObjectGreyTint(int, int);
 void* __cdecl evt_FindScriptById(int);
 int __cdecl evt_RequestScriptExit(char*);
 int __cdecl d3_FindSceneObject(char*, int, char*, char*);
 char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 void __cdecl d2_AddDisplayCounter(int, int);
 void __cdecl ResetDisplayCounters(void);
-void __cdecl d3snd_PlaySelectedObjectClickSound(void);
-void __cdecl cm_RequestWalkOnPath(int, int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-void __cdecl cm_RequestUseGate(int, int, int);
 int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl he_RedirectStreifeSelection(void);
 int __cdecl init_EnsureObjektSceneContext(char*);
 int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
-void __cdecl d3_BeginSelectionBox(void);
-void __cdecl d3_ClearSelectionBox(void);
 
 /* ADDRESS: GOLDTL 0x00531620 */
 /* ADDRESS: GOLDDE 0x00519fa0 */

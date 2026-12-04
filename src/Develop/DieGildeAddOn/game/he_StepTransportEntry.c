@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 #define TRANSPORT_PATH_STRIDE 248
 #else
@@ -14,17 +15,12 @@ extern char s_6a6340[];
 extern char s_6a6354[];
 extern char s_6a6368[];
 extern char s_68b1e0[];
-extern char gm_TownTable[];
-extern int d3_CurrentContextIndex;
-extern int g_774650;
-extern unsigned char* d2_InteriorBuilding;
 extern int main_FrameHandlerStack[];
 /* building prototype row (0x24d bytes); only the leading type byte is read here. */
 typedef struct {
 	unsigned char type;
 	char pad1[0x24c];
 } GebProt_55e4a0;
-extern unsigned char* lpGebaeudePROT;
 extern char* tp_ch_PathGrid[];
 extern unsigned char g_slot_table[2];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -43,8 +39,6 @@ int __cdecl gm_IsWarehouse(unsigned char* rec);
 int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* rec);
 void __cdecl io_FormatTextBuffer(char* text, int format, ...);
 int __cdecl ch_IsEntityNearBuildingDoor(char* a, unsigned char* b);
-char* __cdecl he_PickRandomTransporterDummy(char* o);
-void __cdecl he_ApplyTransportSpeedModifiers(char* a, char* b);
 int __cdecl he_MessageBoxQuickjump(int id, int arg, char* text1, unsigned char flags,
 	int value, int x, int y, char* name, char* text2);
 

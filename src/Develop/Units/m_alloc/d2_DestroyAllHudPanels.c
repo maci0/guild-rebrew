@@ -1,5 +1,4 @@
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_7ea380[15];
 extern int d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
@@ -12,12 +11,8 @@ extern int g_6a25a8;
 int d2_HudTopBarWindowId = 0xffffffff;
 extern int g_6a2524;
 
-void __cdecl d2_DestroyElement(int h);
 void __cdecl d2_ReleaseSurface(int h);
-void __cdecl d2_FreeHudRectSlot(int h);
-void __cdecl d2_DestroyHudOverlay(void);
 void __cdecl d2_CloseWindow(int h);
-void __cdecl d2_DestroySelectionPanel(void);
 
 /* ADDRESS: GOLDDE 0x00510630 */
 void __cdecl d2_DestroyAllHudPanels(void)

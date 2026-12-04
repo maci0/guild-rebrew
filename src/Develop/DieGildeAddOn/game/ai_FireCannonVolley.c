@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern int g_772848;
 extern int g_77284c;
 extern int g_772894;
@@ -23,11 +24,7 @@ extern float g_66444c;
 extern float g_664450;
 extern float g_6660f4;
 
-void __cdecl gm_CalcArtillerySpread(char* p, float* o1, float* o2);
-float __cdecl gm_GetCannonPowerScale(char* p);
 int __cdecl d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
-int __cdecl d3_PerturbParticleVelocity(float* p, float spread, float* dir, float lift, float* up, float scale);
-float __cdecl gm_CalcArtilleryVolleyCost(int level, int percent, int count);
 int __cdecl gm_SendCannonVolleys(char* a0, char* a1, float* a2, float* a3, float* a4, float a5, int a6, unsigned int a7);
 
 typedef struct {

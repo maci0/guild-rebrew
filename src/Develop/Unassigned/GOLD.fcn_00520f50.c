@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_empty[];
 /* ADDRESS: GOLD 0x005f3240 */
 extern int g_5f3240;
@@ -10,8 +12,6 @@ extern short g_fb9072;
 /* ADDRESS: GOLD 0x00fb9070 */
 extern short g_fb9070;
 void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl ResetDisplayCounters(void);
-void __cdecl io_ClearInputState(void);
 void __cdecl d2_SetMouseTooltip(char* text);
 extern void __cdecl d2_ShowStatusBanner(char *);
 /* ADDRESS: GOLD 0x00520f50 */

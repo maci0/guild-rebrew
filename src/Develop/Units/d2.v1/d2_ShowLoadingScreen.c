@@ -1,5 +1,3 @@
-
-
 // SIZE 0x2bc
 struct dlgslot {
 	int ctl;
@@ -15,12 +13,10 @@ struct ctlinfo {
 };
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern float d3_ViewportZFar;
-extern float d3_ProjectionDist;
-extern float d3_ViewportZNear;
-extern unsigned char gm_ClientModeFlags;
 extern char g_6a41d4[];
 extern char g_6a41c0[];
 extern int g_7e1d40;

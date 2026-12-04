@@ -1,11 +1,10 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int vfs_RootDir;
 extern char g_6b85c0[];
 
 char* __cdecl d3_AppendVfsAssetPath(char*, char*);
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 int __cdecl fcn_004011f0(void*, void*);
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
 char* __cdecl vfs_ReadCString(void*, char*);
 void __cdecl CloseVfsStream(void*);
 
@@ -16,7 +15,6 @@ void __cdecl d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 	void* f;
 	int w;
 	int h;
-
 
 
 	if (name != 0) {

@@ -1,4 +1,4 @@
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_GetSeasonTreasury(char*, char);
 

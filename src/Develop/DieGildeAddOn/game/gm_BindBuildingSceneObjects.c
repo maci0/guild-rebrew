@@ -1,8 +1,8 @@
 #pragma intrinsic(strcpy, strcmpi)
 
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_f3_init_Gebaeude_des_Typs_s_allokiert[38];
-extern char gm_TownTable[];
 int __cdecl gm_AllocGebaeude(int a0, int a1);
 char* __cdecl strrchr(int a0, int a1);
 int __cdecl strcmpi(const char* a0, const char* a1);

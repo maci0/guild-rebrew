@@ -1,4 +1,4 @@
-int __cdecl ls_SaveAvatarStates(int);
+#include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDTL 0x00520d80 */
 /* ADDRESS: GOLDDE 0x0050a050 */

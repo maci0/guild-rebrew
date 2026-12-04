@@ -1,12 +1,9 @@
-
-
 extern unsigned char g_6a375c;
 #if !defined(REBREW_GOLD)
 unsigned char gm_PlayerCount = 1;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 extern char g_6a3a04[];
 extern char g_6a2300[];
 

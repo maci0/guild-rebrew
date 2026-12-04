@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char io_MessageFormatBuf[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char he_DomizilNotifyKey[] = "_NACHRICHTEN_DOMIZIL_04";
-
 
 
 void __cdecl io_FormatTextBuffer(void*, int, void*, void*, void*);

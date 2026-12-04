@@ -30,7 +30,6 @@ int __cdecl gm_CompareGameTime(char*, char*);
 void __cdecl gm_AddTime(char*, int, int, int);
 void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
-extern char gm_EntitySlotTable[];
 extern char gm_GameTime[];
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;

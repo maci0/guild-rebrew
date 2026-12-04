@@ -1,8 +1,6 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d2_TutorialState;
 extern char g_6a8364[];
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 extern s_1015f4c d2_WindowMetricsView[];
 

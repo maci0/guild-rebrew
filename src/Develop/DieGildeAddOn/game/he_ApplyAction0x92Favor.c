@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_6652d8[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -9,10 +9,6 @@ struct s_7f4ca0 {
 	char kind;
 	char pad2[0x219];
 };
-
-extern char gm_EntitySlotTable[];
-
-
 
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);

@@ -5,7 +5,6 @@ extern int sv_ClickedObjekt;
 extern int g_14b5a20;
 extern char g_6ad4c0[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 

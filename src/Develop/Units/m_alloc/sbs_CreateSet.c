@@ -1,11 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 #include <string.h>
 extern char str_sbs_AddVar[11];
 
-extern char* sbs_BankManager;
-extern int g_6b7d6c;
 
 char* __cdecl sbs_FindSet(char* s);
-void* __cdecl sbs_GetLastSet(void);
 char* __cdecl m_alloc(int size, char* tag);
 char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
 

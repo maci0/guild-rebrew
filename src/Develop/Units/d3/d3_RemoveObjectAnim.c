@@ -1,4 +1,4 @@
-void __cdecl d3_RemoveObjectAnimation(char* sounds, char* name);
+#include "Develop/Units/d3/d3_object.h"
 /* Inferred views, also evidenced by Gold0x52f740. */
 typedef struct GOLD_REFRESH_PAGE { char unknown00[0x68]; char* name; char unknown6c[0x10]; } GOLD_REFRESH_PAGE;
 typedef struct GOLD_REFRESH_PAGES { char unknown00[0xf4]; char sounds[0x1c]; GOLD_REFRESH_PAGE pages[3]; } GOLD_REFRESH_PAGES;

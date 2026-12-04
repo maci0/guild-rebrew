@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct WORKER_RECOVERY_AUX {
 	char pad0[0x2c];
 	int id;
@@ -41,11 +42,6 @@ typedef struct WORKER_RECOVERY_ENTITY {
 #pragma pack(push, 2)
 
 
-
-
-
-
-
 typedef struct WORKER_RECOVERY_MSG {
 	int pad0;
 	unsigned char type;
@@ -69,7 +65,6 @@ typedef struct WORKER_RECOVERY_UNIT {
 	char* info;
 } WORKER_RECOVERY_UNIT;
 
-extern char gm_EntitySlotTable[];
 
 extern pos14_7f4c00 gm_GameTime;
 #pragma pack(push, 1)
@@ -79,7 +74,6 @@ typedef struct WORKER_RECOVERY_RACE {
 } WORKER_RECOVERY_RACE;
 #pragma pack(pop)
 
-extern unsigned char* lpGebaeudePROT;
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 void __cdecl cm_SendCopyEntityData(WORKER_RECOVERY_MSG* msg);

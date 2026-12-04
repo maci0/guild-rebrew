@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-extern unsigned char* lpGebaeudePROT;
-extern char* sv_SelectedBuilding;
 
 /* ADDRESS: GOLDDE 0x00564b30 */
 int __cdecl d2_CheckTutCh2RathausGate(int* msg)

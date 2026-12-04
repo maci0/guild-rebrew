@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0xcc
 struct query_40f400 {
@@ -10,7 +11,6 @@ struct query_40f400 {
 	char flag;
 };
 
-extern int d3_ActiveScene;
 
 void __cdecl d3_VisitSceneObjects(char*, int, int, int (__cdecl*)(), struct query_40f400*);
 

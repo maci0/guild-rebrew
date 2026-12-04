@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-extern int cut_BombSampleBank;
-extern unsigned short* cut_ActivePlayerEntity;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_68b79c;
 extern int cm_PacketDeltaBase;
-extern int cut_CombatActive;
 
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d3_SpawnBombObject(char*);

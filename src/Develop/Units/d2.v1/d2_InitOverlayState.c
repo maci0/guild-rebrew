@@ -26,7 +26,7 @@ typedef struct Tag {
 // SIZE 0xc
 
 #include "Develop/client_types.h"
-extern short d2_CursorStateId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLD)
 int __cdecl gfx_CreateSurface(int* descriptor, int flags);

@@ -6,11 +6,11 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned short* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
-extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -20,32 +20,26 @@ extern void (__stdcall* g_662068)(unsigned int);
 
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_AppendCommandSyncField(int, int, int, void*);
-void __cdecl cm_SendSetAttribute(void);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_RequestFreeEntity(int);
-void __cdecl cm_SendRemoveLinkedObject(int, int, int);
 void __cdecl cm_SendSetGebBesitzer(int, int, int);
 void __cdecl cm_SendCopyEntityData(void*);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void __cdecl cm_RequestAssignWorker(char*, int, int, int);
-void __cdecl gv_UpdateGraveyardPlots(char*);
 void __cdecl gm_AdjustGebaeudeCondition(char*, int);
 unsigned char* __cdecl gm_FindBuildingOwner(unsigned char*);
 unsigned char* __cdecl ahm_GetWorkshopOwner(unsigned char*);
 int __cdecl gm_AccumulateTyped2(char*);
 BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-int __cdecl gm_GetBuildingProtLevel(unsigned char*);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_CalculateGebaeudeValue(char*, int);
 unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetItemGuild(int);
 void __cdecl gm_HasGuildHall(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_CollectBuildingObjectSlots(char*, int*);
-float __cdecl gm_GetTypeWageBase(unsigned char*, int, int, int);
 void* __cdecl sim_StartEntityQueryByType(unsigned char*);
 unsigned char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
 int __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);

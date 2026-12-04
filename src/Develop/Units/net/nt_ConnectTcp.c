@@ -45,14 +45,11 @@ __declspec(dllimport) int __stdcall shutdown(unsigned int s, int how);
 __declspec(dllimport) int __stdcall closesocket(unsigned int s);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/net.h"
 extern char* g_14cbca4;
 extern unsigned char* g_14cbca8;
 extern unsigned short g_14cbcac;
 extern unsigned short g_14cbcae;
-extern int nt_WsaInitialized;
-
-void __cdecl nt_ResetPacketStats(void);
-void __cdecl nt_LogWinsockError(int err);
 
 
 /* Opens a non-blocking TCP connection to host:port, waiting up to 16

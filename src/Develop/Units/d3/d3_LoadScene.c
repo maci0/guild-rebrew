@@ -1,20 +1,18 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 struct VFS_DIR;
 
 extern struct VFS_DIR* vfs_RootDir;
 extern unsigned char g_6b85a4;
-extern int d3_SceneRenderLock;
 extern VECTOR3 d3_SceneLightingVec;
 extern char* d3_ActiveScene;
 extern char g_1041d80[];
 extern char* d3_MegaCamera;
 extern char* d3_CurrentFloor;
-extern char* d3_ObjectListHead;
-extern char d3_SceneObjectSentinel[];
 extern char* d3_InteriorSupermap;
 extern int g_6b89b0;
 
@@ -26,22 +24,17 @@ int __cdecl vfs_ReadDword(void* stream, void* dst);
 int __cdecl fcn_004011f0(void* stream, void* dst);
 void __cdecl vfs_ReadVec3(void* stream, void* dst);
 void __cdecl ReportClientMessage(const char* msg);
-void __cdecl d3_SetFog(float a, float b, int c);
 void __cdecl d3_SetNodePosition(char* object, int* vector);
 void __cdecl d3_SetObjectRotation(char* object, int* vector);
 char* __cdecl d3_NextVisibleSceneNode(char* object);
 void __cdecl d3_DisposeObject(char* object);
 void __cdecl d3_RegisterSceneObjectTl(char* object);
-void __cdecl d3_SetActiveCamera(char* object);
 char* __cdecl d3_CloneObject(char* object);
-void __cdecl d3e_ReadSceneEvents(void* stream);
 int __cdecl d3_GetSceneVersionSlotCount(unsigned version);
 char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
 char* __cdecl d3_int_io_LoadFloor(void* stream, int version);
 void __cdecl d3sm_Rebuild(char* resource, int mode);
-char* __cdecl d3sm_CreateMap(int a1, int n, int a3);
 void __cdecl gv_Free3Fields(int* slot);
-void __cdecl d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS progress);
 int __cdecl _strcmpi(const char* a, const char* b);
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never

@@ -11,9 +11,9 @@ struct kind_404150 {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/Units/vfs/vfs.h"
 extern int g_675318;
 
-void __cdecl vfs_ToSlashes(char*);
 int __cdecl d3_GetContextIndex(int);
 
 

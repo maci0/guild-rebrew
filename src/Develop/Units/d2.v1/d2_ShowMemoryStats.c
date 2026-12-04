@@ -1,9 +1,4 @@
-
-
 #include "Develop/Units/d2.v1/d2_window_view.h"
-
-
-
 
 
 // SIZE 0x3cc
@@ -13,8 +8,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
 extern int g_773d8c;
 extern char s_6ab7e4[];
 extern char s_6ab7cc[];
@@ -35,8 +28,6 @@ int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d3sm_GetMemorySize(int);
 int __cdecl d3_GetTerrainMemorySize(int, int);
-int __cdecl d3_GetAnimSize(char*);
-int __cdecl ch_CountCharacters(int, int);
 int __cdecl d2_UpdateWindowDrag(char*);
 void __cdecl d2_CloseWindow(int);
 

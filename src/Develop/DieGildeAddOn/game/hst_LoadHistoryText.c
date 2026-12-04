@@ -20,15 +20,12 @@ typedef struct Text {
 // SIZE 0x74
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
+#include "Develop/Units/vfs/vfs.h"
 extern int g_67fca4;
 extern int g_67fcb0;
 extern char hst_HistoryTextActive;
 
 int __cdecl sprintf(char* buf, const char* fmt, ...);
-int __cdecl txt_FindTextBank(const char* name);
-int __cdecl txt_ReloadTextFile(const char* name);
 
 /* ADDRESS: GOLD 0x004b1d20 */
 /* ADDRESS: GOLDTL 0x004b1e60 */

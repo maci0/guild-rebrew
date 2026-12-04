@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -9,18 +11,14 @@ void __cdecl vfs_ReadVec3(void* stream, void* dst);
 void __cdecl ReportClientMessage(const char* msg);
 void __cdecl d3_SetNodePosition(char* object, void* vector);
 void __cdecl d3_SetObjectRotation(char* object, void* vector);
-char* __cdecl d3_SpawnObject(int kind, char* name);
 void __cdecl d3_RegisterSceneObjectTl(char* object);
 void __cdecl d3_AppendObjectSibling(char* object, char* sibling);
 void __cdecl d3_AttachSceneNode(char* object, char* child);
 void __cdecl d3_AddObjectDrawData(char* object);
-void __cdecl d3_ReadObjectEvents(void* stream, char* object);
 char __cdecl d3_SetObjectVisible(char* object, char on);
 int __cdecl d3_GetSceneVersionSlotCount(unsigned int version);
-void __cdecl d3_AttachCachedModelParts(char* object, void* part, char* name);
 int __cdecl d3_LoadModel(char* a, char* b);
 void __cdecl d3_LoadTextureSurfaceTl(void* resource);
-void __cdecl m_FreeTracked(void* ptr);
 
 extern unsigned char g_6b85a4;
 

@@ -1,10 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char s_67a3a0[];
 extern char s_67a384[];
 extern char g_6b8004;
-extern int d3_ActiveScene;
 
 char* __cdecl m_alloc(int size, char* tag);
-void __cdecl d3_InitSceneObject(char* o);
 void __cdecl strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLDTL 0x00439750 */

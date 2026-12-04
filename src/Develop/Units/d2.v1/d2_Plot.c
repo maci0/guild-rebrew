@@ -5,13 +5,12 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/Error/error_message.h"
 #include "d2_plot_radius.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_d2_Plot_Window_is_not_a_paintbox[34];
 
 typedef D2_FORM_RECORD Obj;
 
-extern int d2_CurrentWindowId;
 extern D2_FORM_RECORD d2_Forms[];
-extern int g_772534;
 extern char* d2_CurrentWindow;
 extern char s_67d54c[];
 extern char s_67d7d0[];

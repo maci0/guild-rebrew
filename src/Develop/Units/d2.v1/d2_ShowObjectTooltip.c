@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 typedef struct D2_WIN {
 	char pad00[4];
@@ -29,7 +30,6 @@ extern int g_1040494;          /* 0x01040494 */
  */
 
 extern char* g_item_def_table; /* 0x0099ec10 */
-extern int d2_CurrentWindowId;           /* 0x00772514 */
 extern unsigned char gm_ActiveTownIndex; /* 0x00773d75 */
 extern int d2_VisitedBuilding;           /* 0x007746c4 */
 extern int d2_InteriorBuilding;           /* 0x007746c8 */
@@ -47,7 +47,6 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowImage(int, int, int, int, int);
 int __cdecl io_AppendText(char*, ...);
 float __cdecl eval_ObjektPreis2Credits(int, int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);

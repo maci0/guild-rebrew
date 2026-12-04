@@ -1,9 +1,7 @@
-
-
-
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -13,7 +11,6 @@ void __cdecl he_AssignActionSlot(char*, int, int, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* __cdecl ch_CreateAction(char*, int, int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_RequestKillSpieler(int, int);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00554170 */

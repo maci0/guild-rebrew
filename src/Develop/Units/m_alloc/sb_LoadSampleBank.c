@@ -33,10 +33,8 @@ extern int sb_WaveDriver;
 #include "Develop/Units/Msx/msx.h"
 extern Bank* sb_BankListHead;
 extern char g_6b7d88[];
-extern char sb_NullSampleBank[];
 extern char g_14cbae0[];
 
-char* __cdecl sb_GetLastBank(void);
 void __cdecl sb_LoadEntry(Bank* bank, Sample* sample);
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);

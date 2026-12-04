@@ -21,9 +21,7 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 extern char s_67d420[];
 
-int __cdecl d2_CreateElementAt(short, short, int);
 void __cdecl d2_ReorderControlInWindow(int, GuiWin*);
-void __cdecl d2_SetElementScale(int id, int a2);
 void __cdecl d2_GetWindowBorderSize(GuiWin*, int*, int*);
 int __cdecl d2_CreateElement(int x, int y, int a3);
 void __cdecl d2_InsertControlAfterWindow(int slot, void* parent);

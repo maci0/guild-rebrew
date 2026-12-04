@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_77666a;
 extern char g_699b08;
-void __cdecl d3_SetFloorDetailLevel(char*, unsigned char, char);
 
 /* ADDRESS: GOLDTL 0x00516de0 */
 /* ADDRESS: GOLDDE 0x00501850 */

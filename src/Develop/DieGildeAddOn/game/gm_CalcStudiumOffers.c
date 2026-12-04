@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Player {
 	char pad0[0x40];
 	int x;
@@ -12,7 +13,6 @@ typedef struct Share {
 	int goal;
 } Share;
 
-extern char gm_TownTable[];
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float __cdecl gm_GetTileDistance(int x0, int y0, int x1, int y1);

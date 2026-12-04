@@ -1,4 +1,4 @@
-extern int d2_DialogButtonAction;
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char io_LastKeyScancode[];
 void __cdecl io_ClearInputState(void);
 

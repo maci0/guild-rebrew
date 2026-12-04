@@ -1,5 +1,4 @@
-int __cdecl shp_Convert24To16(char*);
-int __cdecl shp_Convert8To16(char*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #ifdef REBREW_GOLD
 #define fcn_00479330 fcn_0047c0d0

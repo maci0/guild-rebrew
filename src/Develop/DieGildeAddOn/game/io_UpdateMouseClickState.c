@@ -1,5 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern volatile int tb_TimerTicks;
 extern int g_6b5c8c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Watch the cursor and the two button click latches, then publish the new

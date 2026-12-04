@@ -1,12 +1,11 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned char* lpGebaeudePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 extern int g_772e6c;
 extern int g_772e70;
 extern int g_772e74;
 extern int g_772e7c;
-
-int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 
 
 /* Loads the worker comment and greeting sound banks for the building type

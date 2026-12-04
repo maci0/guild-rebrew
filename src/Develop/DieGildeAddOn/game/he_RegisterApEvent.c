@@ -2,10 +2,6 @@
 
 #include "Develop/Units/Error/error_message.h"
 
-extern HE_AP_EVENT he_ApEvents[256];
-
-
-
 
 #include <string.h>
 

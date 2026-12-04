@@ -1,4 +1,4 @@
-void __cdecl d3_FillVertexRecordValues(int, int, int*);
+#include "Develop/Unassigned/unassigned.h"
 
 #define LEFT_X (*(int*)0xfc5334)
 #define RIGHT_X (*(int*)0xfc533c)

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-int __cdecl d3_GetAnimMemorySize(char* p);
 
 /* ADDRESS: GOLDTL 0x0045a1c0 */
 int __cdecl d3_GetAllAnimsMemorySize(void)

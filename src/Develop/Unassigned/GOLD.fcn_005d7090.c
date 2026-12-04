@@ -1,5 +1,4 @@
-int __cdecl fcn_0046bf00(int, int, int, int, int);
-void __cdecl fcn_0046c250(int, int);
+#include "Develop/Unassigned/unassigned.h"
 
 extern void * g_00f8f080;
 /* ADDRESS: GOLD 0x005d7090 */

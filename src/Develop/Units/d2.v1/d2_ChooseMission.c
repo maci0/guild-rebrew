@@ -4,9 +4,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int main_LoopFlags;
 
 struct list_4b3fe0 {
 	int sel;
@@ -21,15 +19,10 @@ int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 int __cdecl d2_CreateRadioGroup(int);
-int* __cdecl gm_FindNextMissionSpec(int, int*);
 int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_ShowMissionBriefingDialog(int, int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)

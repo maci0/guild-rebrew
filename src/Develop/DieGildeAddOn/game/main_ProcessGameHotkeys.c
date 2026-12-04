@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Slot_779d00 main_CameraBookmarks[];
 extern Slot_779d00 main_CameraBookmarks[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -7,11 +8,6 @@ extern char io_ShiftKeyDown[];
 extern char io_LastKeyScancode;
 extern char io_LastKeyScancode;
 
-
-
-void __cdecl d2_RunGebHotkeysDialog(void);
-void __cdecl d2_FocusBookmarkSlot(void);
-void __cdecl d2_SaveBookmarkSlot(int);
 
 /* ADDRESS: GOLDDE 0x00578120 */
 void __cdecl main_ProcessGameHotkeys(void)

@@ -1,9 +1,8 @@
+#include "Develop/Units/vfs/vfs.h"
 extern int txt_TextBankBuffers[];
 extern int txt_TextBankBuffers[];
 
 
-
-int __cdecl txt_FindTextBank(const char* name);
 int __cdecl m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x00427610 */

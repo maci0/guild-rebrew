@@ -1,17 +1,12 @@
-
-
-
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 extern int g_14ab8c8;
 extern int g_14ab89c;
 extern char g_6ab12c[];
 extern char g_6ab11c[];
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_ShowKircheTop5(void);
-void __cdecl d2_RunAblassDialog(int, int);
 
 /* ADDRESS: GOLDDE 0x00591930 */
 void __cdecl d2_RunKircheAltarMenu(int building, int msg)

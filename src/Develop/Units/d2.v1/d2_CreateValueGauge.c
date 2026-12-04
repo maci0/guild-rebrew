@@ -5,8 +5,6 @@ extern char* d2_FileObjTable;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 
-int __cdecl d2_AllocateElement(void);
-void* __cdecl d2_GetResourceData(int);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/Error/error_message.h"
 extern short g_00fb9070;

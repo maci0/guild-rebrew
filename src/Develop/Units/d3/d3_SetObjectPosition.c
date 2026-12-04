@@ -1,7 +1,4 @@
-
-
-
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
 void __cdecl d3_TraverseSceneObjects(int, char*, int, void*);

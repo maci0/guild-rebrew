@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 extern void* vfs_RootDir; extern float g_662c6c; extern float g_6628a4;
@@ -18,8 +19,6 @@ int __cdecl fcn_004011f0(void*, void*);
 int __cdecl vfs_ReadByte(void*, void*);
 void __cdecl vfs_ReadCString(void*, char*);
 void __cdecl vfs_ReadVec3(void*, void*);
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
 void __cdecl ReportClientMessage(const char*);
 void __cdecl CloseVfsStream(void*);
 

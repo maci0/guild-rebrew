@@ -28,7 +28,6 @@ typedef struct GOLDTL_Msg481 {
 	char pad84[0x74];
 } GOLDTL_Msg481;                    /* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_EntitySlotTable[];
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTime;
 extern int gm_GameTimeSliceDword;
@@ -41,7 +40,6 @@ extern int ai_MeisterDebugState;
 extern int g_100dc24;
 extern char* ai_TrackedGoodPlanEntries;
 extern unsigned short* gm_CityEntity;
-extern int gm_DifficultyLevel;
 
 int __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl gm_NextEntityQueryMatch(void);
@@ -60,7 +58,6 @@ void __cdecl ai_DispatchWorkerRecovery(int);
 void __cdecl ai_CalcAngriff(int, int);
 int __cdecl gm_SearchTable67(int);
 int __cdecl gm_PosToStatsGrid(int, int*, int*);
-int __cdecl gm_GetBuildingProtLevel(unsigned char*);
 int __cdecl gm_CalcOwnerAndStockValue(unsigned char*, int);
 int __cdecl gm_AccumulateTyped2(unsigned char*);
 int __cdecl gm_CheckEntityType(unsigned char*);

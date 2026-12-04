@@ -1,6 +1,6 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_0067d3cc;
 extern int g_007725a8;
-extern void __cdecl d2_SubRefcount(int v);
 
 /* ADDRESS: GOLDTL 0x00469e70 */
 /* ADDRESS: GOLDDE 0x0045d790 */

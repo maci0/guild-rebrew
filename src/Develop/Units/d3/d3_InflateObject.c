@@ -1,9 +1,8 @@
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 extern unsigned int g_fb9084;
 extern void* g_fb9074;
-void* __cdecl m_alloc(unsigned int, const char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl d3_ClearObjectOverlayCoords(char*);
 
 typedef struct {
     char prefix[0x40];

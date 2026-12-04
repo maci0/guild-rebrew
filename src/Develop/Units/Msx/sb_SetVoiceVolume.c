@@ -1,5 +1,4 @@
-extern int sb_WaveDriver;
-
+#include "Develop/Units/Msx/msx.h"
 
 
 int __cdecl msx_SetSampleVolume(int, int);

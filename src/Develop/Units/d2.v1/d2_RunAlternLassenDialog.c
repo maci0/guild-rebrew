@@ -1,9 +1,10 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
-extern char gm_EntityIdField[];
 
-extern int d2_AlternLassenTitleTextId;
 extern int dword_100f1dc;
 extern int dword_14ce8e0;
 extern int dword_67d370;
@@ -40,10 +41,6 @@ extern int __cdecl sub_4c4450(int);
 extern int __cdecl main_RunFrameLoop(int, int);
 extern int __cdecl io_FormatTextBuffer(char*, int, ...);
 extern void __cdecl d2_DestroyForm(int);
-extern void __cdecl d2_RestoreHudAfterDialog(void);
-extern void __cdecl sv_ClearObjectSelection(void);
-extern void __cdecl d3_EndCameraAndUiMode(void);
-extern char gm_EntitySlotTable[];
 
 struct entry_s {
     unsigned char data[0x21c];

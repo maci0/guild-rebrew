@@ -1,8 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_sinus[6];
 void __cdecl sinus(void);
 
-
-int __cdecl evt_ImportCommand(const char*, void*, int, int, ...);
 
 void __cdecl evt_RegisterSinusCommand(void)
 {

@@ -1,9 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 extern char* lpObjektePROT;
 extern char g_68b7ac[];
 
 int* __cdecl gm_GetEquippedCombatGear(char*);
-void __cdecl ch_SetBodyAttachment(char*, int, char*);
 
 /* ADDRESS: GOLDDE 0x004bc180 */
 void __cdecl ch_UpdateHeldObjectAttachment(char* entity)

@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 struct CUT_STATUS_SLOT {
 	int f0;
 	char* obj;
@@ -9,10 +10,6 @@ struct CUT_STATUS_SLOT {
 // SIZE 0x21c
 
 extern struct CUT_STATUS_SLOT g_9b4bc0[32];
-
-
-void __cdecl d2_CloseAllEntityStatusPopups(void);
-void __cdecl d2_DestroyHudForm(void);
 
 
 #if defined(REBREW_GOLD)

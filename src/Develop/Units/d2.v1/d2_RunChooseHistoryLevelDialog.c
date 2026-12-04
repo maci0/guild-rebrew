@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int main_LoopFlags;
-extern int d2_DialogButtonAction;
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern signed char gm_SelectedMissionIndex;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -11,13 +9,9 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_ChooseMission(int);
-void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
-int __cdecl d2_RunChooseMissionDialog(void);
 
 /* ADDRESS: GOLDTL 0x004b43f0 */
 /* ADDRESS: GOLDDE 0x004a26e0 */

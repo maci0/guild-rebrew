@@ -1,9 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
 
 extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera and viewport views; particle and matrix layouts agree. */

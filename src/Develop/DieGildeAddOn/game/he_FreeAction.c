@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 // SIZE 0xc
@@ -11,24 +8,16 @@ struct slot {
 };
 
 #include "Develop/DieGildeAddOn/game/he_action.h"
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 
 extern unsigned char* g_7d1980[];
 #include "Develop/client_types.h"
 
-extern int he_LastEventSlot;
 extern int g_7749d8;
 extern int g_7dc424;
 
-void __cdecl m_FreeTracked(void*);
 void __cdecl d2_CloseActionPopup(HE_ACTION*);
 
 /* ADDRESS: GOLDDE 0x0052c810 */

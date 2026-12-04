@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern volatile int tb_TimerPaused;
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 // SIZE 0x40
 struct cb_57eba0 {

@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 typedef struct
@@ -18,6 +15,8 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14aad38;
 extern int g_14aad18;
 extern int g_14aacf8;
@@ -27,11 +26,6 @@ int __cdecl amt_CheckHighOfficeEligibility(char*);
 void __cdecl d2_ShowModalMessageBox(int, int);
 void __cdecl d2_CheckActionBlocker(char*, int);
 void __cdecl d2_OpenTargetPicker(Query*, int, int, void*);
-void __cdecl d2_RunAmtChamberMenu(void*, int, int);
-int __cdecl d2_RunOfficeDismissalDialog(unsigned short*);
-void __cdecl d2_RunOfficeDiscordDialog(int);
-void __cdecl d2_RunOfficeFeudDialog(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDDE 0x0058f730 */
 void __cdecl d2_RunHighOfficePrivilegeDialog(void)

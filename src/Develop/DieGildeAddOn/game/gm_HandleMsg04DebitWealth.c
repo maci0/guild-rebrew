@@ -4,7 +4,6 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_MapEntityStatRange(int);
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_CalcPersonWealth(short);
 void __cdecl io_FormatTextBuffer(char*, int, ...);

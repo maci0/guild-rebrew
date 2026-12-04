@@ -1,5 +1,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14abaac;
 /* Kidnapping message handler: validates the request against the current
  * location slot, builds and posts the stealing-guild packet, and pumps the
@@ -25,9 +27,7 @@ void __cdecl d2_DestroyForm(int a1);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 int __cdecl d2_ShowModalMessageBox(void* a1, int a2);
 void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_RequestModifyHealth(int a1, int a2);
 void __cdecl gm_TryRecordCrime(int a1, int a2, int a3, int a4, int a5);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl sv_ClearObjectSelection(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ae6a0 */

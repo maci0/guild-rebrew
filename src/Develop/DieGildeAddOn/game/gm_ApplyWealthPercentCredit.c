@@ -1,12 +1,9 @@
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern double dbl_0_01;
 extern double g_6629c8;
-extern unsigned char gm_ActiveTownIndex;
 int  __cdecl gm_HasActiveSpecialObject(void*, int);
 void __cdecl io_FormatTextBuffer(void*, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);

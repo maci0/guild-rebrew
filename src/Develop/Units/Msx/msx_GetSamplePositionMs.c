@@ -1,7 +1,7 @@
-int __cdecl msx_FindSampleHandleIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 typedef void (__stdcall* f)(int, int, int);
 
-extern int msx_Initialized;
 /* ADDRESS: GOLDTL 0x0042aad0 */
 int __cdecl msx_GetSamplePositionMs(int a1, int a2)
 {

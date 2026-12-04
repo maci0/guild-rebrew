@@ -1,16 +1,12 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 #include <stdlib.h>
 extern unsigned char g_slot_table[414720];
 
 void* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl hst_SplitFormatPrefix(char* text, char* prefix, int* position, int* remaining);
 void __cdecl io_FormatTextBuffer(void* output, int format, ...);
-int __cdecl hst_IsCandidateUnlisted(int id);
 unsigned short __cdecl gm_RandomMod(int limit);
 int __cdecl gm_CalcPersonWealth(unsigned short slot);
-int __cdecl gm_IsSlotActivePerson(unsigned short slot);
-int __cdecl gm_IsSlotNpcPerson(int slot);
-int __cdecl gm_IsSlotPlayerPerson(int slot);
 
 /* Inferred: selects among the five wealthiest eligible script candidates. */
 /* ADDRESS: GOLD 0x004af6c0 */

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 
 // SIZE 0x1c
@@ -52,12 +53,6 @@ extern CARD_ROW_WIN g_6ad584[];
 extern CARD_PLAYER_SLOT g_7765a0[];
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char* d2_Controls;
-extern char* d2_FileObjTable;
-extern char gm_EntitySlotTable[];
-extern char* txt_TextEntries[];
-extern int d2_CurrentWindowId;
-extern unsigned short gm_LocalPlayerSlot;
 extern short g_776658;
 extern int g_664454;
 

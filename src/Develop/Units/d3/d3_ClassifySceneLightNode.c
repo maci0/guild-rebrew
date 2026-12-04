@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char* g_1041d00;
 extern char* g_6b86ec;
 extern char* g_6b86e0;
@@ -8,7 +9,6 @@ extern int g_6b86f0;
 extern int g_6b86f4;
 extern float d3_UnitAxisVectors[3];
 
-unsigned char __cdecl d3_UpdateSceneObjectLodAndBounds(char* o);
 void __cdecl d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);
 void __cdecl d3_TransformPointToRef(char* o, char* a, char* v, char* m);
 

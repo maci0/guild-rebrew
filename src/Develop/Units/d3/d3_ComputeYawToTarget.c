@@ -1,9 +1,8 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_TransformToObjectSpace(char* o, float* v, float* out);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl d3_NormalizeVector(float* v);
 
 #if defined(REBREW_GOLD)
 

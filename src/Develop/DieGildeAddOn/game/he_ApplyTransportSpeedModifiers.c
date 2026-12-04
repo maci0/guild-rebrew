@@ -1,5 +1,4 @@
-extern int d3_SnowEffect;
-extern int d3_RainEffect;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 /* ADDRESS: GOLD 0x00555510 */

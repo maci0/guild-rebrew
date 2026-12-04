@@ -1,6 +1,7 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern char g_7e4260[];
 #include "Develop/client_types.h"
-
 
 
 // SIZE 0xe
@@ -35,8 +36,6 @@ typedef struct {
 extern char gm_EntitySlotTable[];
 extern char* d2_InteriorBuilding;
 extern int g_14abc44;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -52,7 +51,6 @@ int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl io_FormatTextBuffer(char*, int, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);

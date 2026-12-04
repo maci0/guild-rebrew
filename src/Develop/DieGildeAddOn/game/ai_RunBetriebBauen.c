@@ -1,22 +1,14 @@
-
-
-
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern unsigned char gm_ActiveTownIndex;
-extern float g_66414c;
-extern char g_67e968[];
 
 char* __cdecl he_StartHandlungSearch(int, int, int);
 void __cdecl gm_BuyBuilding(int, int, int, char*, int);
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
-int __cdecl gm_GetTypeProductValue(int k);
 void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
 void __cdecl cm_SendCopyEntityData(char* msg);
 int __cdecl amt_ExecGebaeudeBauen(char* actor, char* building_spec, char* target_arg);

@@ -1,8 +1,4 @@
-
-
-
-extern int* msx_StreamHandles[16];
-extern int msx_Initialized;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl msx_FindWaveDriverIndex(int*);
 int __cdecl msx_FindFreeStreamSlot(int*);

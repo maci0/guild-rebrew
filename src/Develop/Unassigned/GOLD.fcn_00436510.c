@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_d3d.h"
+#include "Develop/Units/d3/d3_object.h"
 extern float flt_1;
-extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 /* ADDRESS: GOLD 0x00436510 */
 void __cdecl d3d_DrawTriangleList(int a, int b, unsigned int c)

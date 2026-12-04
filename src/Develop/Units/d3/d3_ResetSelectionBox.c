@@ -1,21 +1,10 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_00760440; /* 0x00760440 */
-extern int d3_SelectionBoxActive;
-extern int d3_SelectionBoxStartX;
-extern int d3_SelectionBoxStartY;
-extern int d3_SelectionBoxEndX;
-extern int d3_SelectionBoxEndY;
-extern float d3_ViewportCenterX;
-extern float d3_ViewportCenterY;
-extern char* ch_ContextCharacters[32];
-extern int d3_ActiveScene;
-extern float d3_ProjectionDist;
 extern float flt_0_0;
 extern double g_6629c8;
-extern unsigned short gm_LocalPlayerSlot;
-extern short io_CursorXGold;
-extern short io_CursorYGold;
 
 void __cdecl d3_ResetSelectionBox(void)
 {
@@ -145,7 +134,6 @@ void __cdecl d3_UpdateControllableBoxHighlights(void)
     }
 }
 
-void __cdecl dd_DrawLine(int, int, int, int, int);
 
 /* Inferred: draw the four edges of the active Gold drag-selection rectangle. */
 /* ADDRESS: GOLD 0x0052f2f0 */

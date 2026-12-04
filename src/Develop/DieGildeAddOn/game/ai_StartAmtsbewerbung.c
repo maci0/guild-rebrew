@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern unsigned short gm_GameTimeHour;
 
 typedef struct Msg {
 	unsigned char type;
@@ -11,7 +11,6 @@ typedef struct Msg {
 	float f;
 } Msg;
 
-extern int __cdecl gm_EstimateEntityDeathAge(char* p);
 extern int __cdecl amt_SelectOfficeCandidates(void* p, int n, void* out);
 extern int __cdecl ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Msg* out);
 extern int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);

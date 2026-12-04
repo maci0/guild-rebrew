@@ -1,15 +1,12 @@
-
-
-
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_InWorldHud;
 
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl main_ExitToFrameHandler(void*);
-void __cdecl d2_RunWorldHudLoop(void);
 void __cdecl amt_ReleaseEntityOffices(unsigned char*, int);
 
 /* ADDRESS: GOLDDE 0x004bae70 */

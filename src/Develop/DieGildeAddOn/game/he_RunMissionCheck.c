@@ -1,6 +1,3 @@
-
-
-
 // SIZE 0x24
 typedef struct {
 	int f0;
@@ -13,11 +10,7 @@ typedef struct {
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 // SIZE 0x7c
@@ -37,7 +30,6 @@ extern pos14_7f4c00 gm_GameTime;
 void __cdecl he_FreeAction(char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_RequestSysMessage(int, struct req*);
-int __cdecl cm_GetCommandStatus(int);
 
 /* ADDRESS: GOLDDE 0x0055b440 */
 void __cdecl he_RunMissionCheck(char* u)

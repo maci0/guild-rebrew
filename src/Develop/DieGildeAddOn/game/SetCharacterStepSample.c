@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
-extern char ch_StepSampleName[];
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>

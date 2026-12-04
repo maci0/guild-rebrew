@@ -33,11 +33,8 @@ extern float g_77669c;
 extern unsigned char ch_DefaultMirrorFlag;
 extern int g_104336c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 extern float g_67a964;
 extern char d3_Universes[];
-extern char gm_InWorldHud;
 extern float g_774694;
 extern unsigned char g_6b8304;
 

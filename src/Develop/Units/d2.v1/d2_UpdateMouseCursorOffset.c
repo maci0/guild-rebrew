@@ -1,4 +1,4 @@
-extern short d2_CursorStateId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_772570;
 extern int g_772574;
 

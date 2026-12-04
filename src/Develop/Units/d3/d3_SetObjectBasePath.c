@@ -1,4 +1,4 @@
-extern int g_1041d08;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char vfs_RootDir[];
 
 

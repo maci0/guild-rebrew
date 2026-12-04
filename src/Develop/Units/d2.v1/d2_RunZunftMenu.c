@@ -2,18 +2,15 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14abb84;
 extern char* txt_TextEntries[];
 extern int sv_ClickedObjekt;
 
-void __cdecl d2_ClearStatusTextSlots(void);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_RunZunftLevel2Menu(int a);
 int __cdecl RegisterStatusText(char*, int, int);
 int __cdecl amt_CheckHighOfficeEligibility(char*);
 void __cdecl d2_RunGildenkasseDialog(char*);
-void __cdecl d2_RunHighOfficePrivilegeDialog(void);
 
 /* ADDRESS: GOLDDE 0x0058f8e0 */
 void __cdecl d2_RunZunftMenu(char* e)

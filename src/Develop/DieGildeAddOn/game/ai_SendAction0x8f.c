@@ -3,10 +3,9 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
-extern char gm_EntityIdField[];
 
-extern unsigned char* lpGebaeudePROT;
 
 void __cdecl cm_SendCopyEntityData(int a1);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -51,7 +50,6 @@ void __cdecl ai_SendAction0x8f(char* e)
 	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + gm_EntityIdField);
 	*(int*) (s + 0xc) = *(int*) (q + 1);
 	*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
-
 
 
 	s[0x36] = 1;

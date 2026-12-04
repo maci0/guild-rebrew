@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_rb[3];
 typedef struct VfsEntry {
 	char name[0x30];
@@ -20,13 +22,11 @@ typedef struct VfsEntry {
 } VfsEntry;
 // SIZE 0x54
 
-extern char* d2_FileObjTable;
 extern int g_772504;
 extern int g_67d8c8;
 
 int __cdecl d2_GetResourceKind(char* p);
 D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
-int __cdecl d2_Show(int idx, char* path);
 
 /* Loads one entry from the named resource file into the shared entry table,
  * appending one sub-entry per sub-resource for the multi-part kinds. */

@@ -1,7 +1,5 @@
-
-
-
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/command/command.h"
 typedef struct {
 	unsigned short id;
 	unsigned char b2;
@@ -24,7 +22,6 @@ extern char s_6acdcc[];
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl gm_AccumulateTyped2(House*);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestModifyHealth(int, int);
 unsigned short __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, unsigned int*);

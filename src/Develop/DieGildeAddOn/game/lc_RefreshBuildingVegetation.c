@@ -1,13 +1,11 @@
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
-void __cdecl lc_SetVegetationVisible(char*, int);
 
 void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
 {

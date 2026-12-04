@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/Unassigned/unassigned.h"
 typedef struct Events Events;
 
 // SIZE 0x34
@@ -16,7 +14,6 @@ struct Events {
 	EventsVtbl* vtbl;
 };
 
-char* __cdecl FindVideoById(int id);
 
 /* ADDRESS: GOLDDE 0x0041c790 */
 long __cdecl PollVideoEvents(int id, long* p1, long* p2)

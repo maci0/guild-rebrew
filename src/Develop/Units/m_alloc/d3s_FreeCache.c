@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_shadow_textures.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern unsigned int g_6b89ac;
 extern unsigned int g_6b89a8;
-void __cdecl m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)
 

@@ -1,5 +1,4 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdlib.h>
 
 // SIZE 0x28
@@ -50,7 +49,6 @@ typedef struct {
 	unsigned char b3;
 } LoadFlags;
 
-extern volatile int gm_GameTicks;
 #include "Develop/Units/d3/d3_camera.h"
 extern char g_677618[];
 extern char g_677604[];

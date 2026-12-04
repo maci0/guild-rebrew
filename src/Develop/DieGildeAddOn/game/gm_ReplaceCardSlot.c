@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef slot_1007ce8 CARD_HAND_SLOT;
 // SIZE 0x10
 
@@ -9,8 +10,6 @@ typedef struct {
 } CARD_SEAT;
 
 extern slot_1007ce8 g_1007ce8[];
-
-int __cdecl gm_DrawCard(int);
 
 
 /* ADDRESS: GOLD 0x004a79d0 */

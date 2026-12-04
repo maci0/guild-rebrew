@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 struct D3_MESH_COM_IFACE;
 
 // SIZE 0xc
@@ -14,7 +15,6 @@ struct D3_MESH_COM_IFACE {
 
 extern unsigned long d3_LastReleaseRefCount;
 
-void __cdecl m_FreeTracked(void*);
 void __cdecl d3_ReleaseTexture(char*);
 
 /* ADDRESS: GOLDTL 0x0044a120 */

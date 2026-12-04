@@ -11,17 +11,11 @@ extern int g_773d68;
 
 unsigned short __cdecl gm_RandomMod(int n);
 double __cdecl gm_RandomFloat01(void);
-float __cdecl gm_RandomQuadratic(void);
 char* __cdecl gm_LookupEntityRecordById(int id);
 short* __cdecl gm_GetEntityTableEntry(char* rec);
-int __cdecl gm_EntityClassCheck(int type);
-int __cdecl gm_MapEntityStatRange(int stat);
-int __cdecl gm_IsInRange(int x);
-char __cdecl gm_RandomStatModifier(char v);
 void __cdecl ahm_ResetEntityState(void* rec);
 void __cdecl ch_AssignHeadIcon(char* rec);
 int __cdecl gm_FindHeadIconIndex(char* name);
-char* __cdecl gm_PickUnusedPresetCharacter(void);
 void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
 
 #define B(p, o) (*(unsigned char*) ((char*) (p) + (o)))

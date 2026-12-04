@@ -1,12 +1,11 @@
+#include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* g_662450_f)(int);
 extern g_662450_f imp_AIL_sample_status;
 extern g_662450_f imp_AIL_sample_status;
 
 
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl msx_FindSampleHandleIndex(int);
 
 /* ADDRESS: GOLDDE 0x00425170 */
 int __cdecl msx_GetSampleStatus(int sampleHandle)

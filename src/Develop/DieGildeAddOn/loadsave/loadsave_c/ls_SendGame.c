@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 #include <windows.h>
 
 extern char g_6a24d0[];
@@ -15,7 +13,6 @@ char* __cdecl m_alloc(int, char*);
 #include "Develop/Units/vfs/vfs.h"
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
 void __cdecl m_FreeTracked(char*);
-void __cdecl cm_RequestSendGameHeader(int);
 int __cdecl cm_SendLoadChunk(char*);
 void __cdecl main_PumpWindowMessages(void);
 void __cdecl cm_StepCommandQueue(void);

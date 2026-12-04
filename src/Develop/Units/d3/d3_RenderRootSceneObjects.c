@@ -1,6 +1,9 @@
 /* Builds one renderable particle per visible entity slot: allocates the
  * pool record, fills its transform and colour fields and links it into the
  * active list, or re-submits an already lit slot through the device. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int d3_RenderedVertexCount, d3_RenderedFaceCount; extern void* g_6b8068;
 typedef struct {
 	char pad0[0x1dc];
@@ -38,12 +41,9 @@ typedef struct {
 	int f24;
 	int f28;
 } Particle4385e0;
-void* __cdecl m_PoolAlloc(void* head, int size, int max_items);
 void* __cdecl d3_GetObjectMesh(char* o, float* r);
-void __cdecl d3_SetRenderMaterialState(unsigned char a, unsigned char b, int c, unsigned char d, unsigned char e);
 void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
-extern void* d3_RenderNodePool;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
 #define ADDR_1043028 0xfe7f28
 #define ADDR_6B5DE0 0x65f100

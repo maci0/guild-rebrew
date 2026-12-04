@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_Update_He_on[13];
 extern char str_Update_He_off[14];
 extern char str_main_update_sim_on[19];
@@ -15,16 +17,11 @@ extern char str_update_d3_off[14];
 extern char str_update_panel_on[16];
 extern char str_update_panel_off[17];
 void __cdecl d2_ShowStatusBanner(char *);
-void __cdecl d2_BroadcastCutscene0xa2(char *);
 int __cdecl d2_RunTradeRouteEditor(char *);
 unsigned short * __cdecl gm_QueryEntities(int, int, ...);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 void __cdecl cm_RequestSysMessage(char, char *);
 
 extern int * d2_SelectedItem;
-extern unsigned char gm_ClientModeFlags;
-extern unsigned short gm_LocalPlayerSlot;
-extern char io_LastKeyScancode;
 /* ADDRESS: GOLDTL 0x00535bd0 */
 void __cdecl gm_DispatchDebugSubsystemKeys(void)
 {

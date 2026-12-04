@@ -1,6 +1,4 @@
-
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int id;
 	int f4;
@@ -14,7 +12,6 @@ typedef struct {
 } ent2c;
 // SIZE 0x2c
 
-extern int d3_ActiveScene;
 
 void __cdecl d3_TransformPoint(char*, char*, float*);
 char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, int*);

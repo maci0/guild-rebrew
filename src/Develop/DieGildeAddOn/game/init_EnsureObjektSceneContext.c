@@ -12,7 +12,6 @@ typedef struct D3_UNIVERSE_VIEW {
 #endif
 } D3_UNIVERSE_VIEW;
 
-extern char* sv_SelectedBuilding;
 extern char d3_Universes[];
 #ifdef REBREW_GOLD
 #define d3_FindFreeSceneContext d3_FindFreeSceneContext

@@ -14,7 +14,6 @@ typedef struct {
 
 extern GuiEnt* g_00f8f080;
 
-int __cdecl d2_QueryElementResourceSize(int, int*, int*);
 int __cdecl d2_GetElementResourceSize(int, int*, int*);
 
 #if defined(REBREW_GOLD)

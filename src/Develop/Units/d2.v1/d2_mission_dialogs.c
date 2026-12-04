@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern signed char gm_SelectedMissionIndex;
 
 int __cdecl d2_RunActiveHistoryMissionDialog(void);
@@ -5,9 +6,7 @@ int __cdecl d2_RunMissionDialog(void);
 
 int __cdecl d2_WaitHistoryMissionDialog(void);
 int __cdecl d2_ShowMissionDialog(void);
-extern int nt_ClientSocket;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int g_6a3760;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #ifdef REBREW_GOLD

@@ -1,25 +1,13 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int g_14ab930;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ab060[];
 
-int __cdecl gm_CountStraftatenForEntity(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
@@ -35,7 +23,6 @@ void __cdecl gm_ModifyHealth(int, int);
 void __cdecl gs_ClearTargetStraftaten(int, int);
 int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00590ae0 */

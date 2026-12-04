@@ -4,10 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
 // SIZE 0xe
 
 
@@ -35,16 +31,12 @@ typedef struct {
 // SIZE 0x14
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char gm_EntityIdField[];
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int nt_NetSyncFlags;
-extern unsigned char gm_ClientModeFlags;
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 
 void __cdecl gm_AddTime(GAME_TIMESTAMP *, int, int, int);
 int __cdecl gm_CompareGameTime(GAME_TIMESTAMP *, GAME_TIMESTAMP *);
-void __cdecl cm_RequestRemoveCutscene(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 /* ADDRESS: GOLDTL 0x004e6650 */

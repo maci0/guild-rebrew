@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	int id;
 	int f4;
@@ -21,16 +18,11 @@ extern int cut_CombatCancelledEntity;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_68b7a8;
-extern unsigned short* cut_ActivePlayerEntity;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 void __cdecl d3_UpdateCameraAtScreenEdges(void);
-void __cdecl d2_UpdateCombatUnitHud(void);
-void __cdecl cut_UpdateCombatHoverTarget(void);
-void __cdecl d2_SelectClickedCombatWorker(void);
-void __cdecl cut_UpdateCombatEffects(void);
 void __cdecl cut_UpdateActiveBombs(void);
 void __cdecl d3_UpdateMineExplosions(void);
 ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);

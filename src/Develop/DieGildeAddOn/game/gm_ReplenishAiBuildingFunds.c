@@ -1,24 +1,14 @@
-
-
-
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_DifficultyLevel;
-extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
 int __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x0052dbd0 */

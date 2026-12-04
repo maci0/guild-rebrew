@@ -1,4 +1,4 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_FreeQuadtreeNode(int* n);
 char __cdecl d3_CollectActiveMeshObjects(void* p, int* n);

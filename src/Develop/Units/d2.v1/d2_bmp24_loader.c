@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
 typedef struct BmpInfo {
@@ -30,7 +31,6 @@ typedef struct TexDesc {
 
 extern int g_67d920;
 
-int __cdecl d2_ReadBmp24Dimensions(const char* name);
 void* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
 void __cdecl d2_LockSurface(void* t);
 void __cdecl d2_LoadBmpToSurface(const char* name, void* t);

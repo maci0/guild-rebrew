@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	char p0[0x18];
 	float a;
@@ -16,7 +17,6 @@ typedef struct {
 } Obj;
 
 extern char g_1041d6c;
-extern int d3_ActiveScene;
 
 char __cdecl d3_CheckObjectHasActiveSlot(void* p, int arg);
 void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char(__cdecl* fn)(void*, int), int arg);

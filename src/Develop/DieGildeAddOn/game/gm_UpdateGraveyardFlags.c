@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 char* __cdecl gm_NextEntityQueryMatch(void);
 
 // SIZE 0x21c
@@ -10,10 +11,6 @@ struct s_7f4ca0 {
 	unsigned char flags;
 	char pad3[0x67];
 };
-
-extern char gm_EntitySlotTable[];
-
-
 
 
 char* __cdecl gm_QueryEntities(int, int, int, int, int);

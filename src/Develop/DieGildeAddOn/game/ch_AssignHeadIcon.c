@@ -13,14 +13,10 @@ typedef struct Figure {
 
 // SIZE 0x44
 #include "Develop/DieGildeAddOn/game/head_set.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
  
  
- 
- 
-
 extern char d3_Universes;
-extern int g_773d40;
-extern char* g_773d44;
 extern char g_69649c[];
 extern char g_6964b4[];
 extern char g_696488[];

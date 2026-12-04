@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 extern unsigned short* g_7e431c;
@@ -17,12 +18,10 @@ extern unsigned char* d2_InteriorBuilding;
 extern int d2_EnteredBuildingObjekt;
 extern unsigned char* d2_EnteredBuildingEntity;
 extern int g_7746b8;
-extern unsigned char* lpGebaeudePROT;
 
 int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d3_UpdateBuildingView(unsigned char*, int);
 void __cdecl d3_SetupInteriorScene(unsigned char*, int);
 void __cdecl d2_OpenContactEinkaufPanel(unsigned char*);
 

@@ -1,13 +1,9 @@
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentWindowId;
 extern int gm_GameTime;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
 
 /* Entity slot, stride 0x21c. */
 struct house {
@@ -41,7 +37,6 @@ int __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_UpdateWindowSpriteBounds(int);

@@ -27,7 +27,6 @@ struct frame_427280 {
 };
 /* SIZE 0xb0 */
 
-extern char* evt_CurrentScript;
 extern char g_14cb3c0[];
 
 void __cdecl evt_ReadToken(int lex, struct tok_427280* t);

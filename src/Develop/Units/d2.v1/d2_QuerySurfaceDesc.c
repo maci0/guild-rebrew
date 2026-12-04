@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef int (__stdcall *DDSURFACE_GETDESC_FN)(void *, int *);
 
 struct DDSURFACE_VTBL {
@@ -9,7 +10,6 @@ struct DDSURFACE_OBJ {
 	struct DDSURFACE_VTBL *vtbl;
 };
 
-int __cdecl d2_QuerySurfaceDesc(char *, int *);
 
 /* ADDRESS: GOLD 0x00479110 */
 int __cdecl d2_QuerySurfaceDesc(char *parent, int *out)

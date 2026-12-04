@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* gm_CityEntity;
 extern char* lpObjektePROT;
@@ -14,10 +15,7 @@ extern int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);
 extern void __cdecl he_FreeActionsByKind(void* entity);
 extern void __cdecl he_ClearEntityActions(void* entity);
 extern void __cdecl amt_ClearEntityOffices(void* entity);
-extern int __cdecl gm_MapEntityStatRange(int age);
 extern void* __cdecl gm_GetEntityTableEntry(void* entity);
-extern int __cdecl gm_CheckStatLevel(int slot, int kind);
-extern int __cdecl gm_GetOppositeStatIndex(int value);
 extern char* __cdecl gm_FindOrAllocHeadSet(int a, int b);
 extern void __cdecl gm_AddObjekt(int record, int item, int value);
 extern void __cdecl gm_KillSpieler(int slot, int value);

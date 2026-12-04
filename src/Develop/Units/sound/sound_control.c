@@ -1,13 +1,12 @@
+#include "Develop/Units/vfs/vfs.h"
 extern int g_772d30;
 extern char* gm_MarketEntity;
 extern char g_68a9a8[];
 
 int __cdecl sb_PrepareVoice(int, char*);
 int __cdecl d3snd_AttachSoundSource(int, int, int, float);
-void __cdecl SetSoundControlValue(int stream, unsigned int value);
 void __cdecl d3snd_PlaySource(int, int, int, int);
 
-void __cdecl SetSoundControlValue(int stream, unsigned int value);
 #include "Develop/Units/d3/d3_object.h"
 void __cdecl d3snd_StopSourceVoice(int);
 

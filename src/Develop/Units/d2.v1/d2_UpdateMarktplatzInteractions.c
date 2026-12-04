@@ -1,10 +1,8 @@
-
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 extern int sv_ClickedObjekt;
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_TownTable[];
 extern int g_14a7e50;
 extern int g_14a7e58;
 extern int g_14a7e60;
@@ -17,9 +15,6 @@ extern int g_14a554c;
 extern int g_14a7860;
 
 char* __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenMarktstandPanel(int, int);
-void __cdecl d2_RunSchwarzesBrettDialog(void);
-void __cdecl d2_ShowBardPoemDialog(void);
 
 void __cdecl d2_UpdateMarktplatzInteractions(int buildingId)
 {

@@ -1,7 +1,6 @@
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_664330;
-extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_SumQueryEntryValues(int, unsigned char);
 

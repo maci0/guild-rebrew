@@ -10,23 +10,15 @@
 #include "rebrew_globals.h"
 #include "server_internal.h"
 #include "../game_structs.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/net/net.h"
 
 extern unsigned char g_host_flags; /* 0x101de464 */
 #include "../download_state.h"
 
 
-
-extern int g_list_head;
-extern unsigned int g_player_slot_field;
-SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter);
-extern char s_Cant_set_SO_RCVBUF[];
-extern char s_Cant_set_SO_SNDBUF[];
-
 int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot);
-void __cdecl gm_ResetAllEntities(void);
-void __cdecl gm_CleanupAllEntities(void);
-void __cdecl gm_CleanupObjectEntities(void);
-void __cdecl gm_KillAllSpieler(void);
 int __cdecl srv_AcceptConnections(void);
 void __cdecl srv_CleanupSockets(void);
 int __cdecl srv_ReceivePacketHeader(unsigned int* conn);
@@ -48,23 +40,6 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload);
 void __cdecl srv_LogWinsockError(int err_code);
 void __cdecl srv_InitBuildingTypeTable(void);
 
-extern char s_Unknown_winsock_error_u[];
-extern char s_WSANOTINITIALISED[];
-extern char s_WSAENETDOWN[];
-extern char s_WSAEFAULT[];
-extern char s_WSAENOTCONN[];
-extern char s_WSAEINTR[];
-extern char s_WSAEINPROGRESS[];
-extern char s_WSAENETRESET[];
-extern char s_WSAENOTSOCK[];
-extern char s_WSAEOPNOTSUPP[];
-extern char s_WSAESHUTDOWN[];
-extern char s_WSAEWOULDBLOCK[];
-extern char s_WSAEMSGSIZE[];
-extern char s_WSAEINVAL[];
-extern char s_WSAECONNABORTED[];
-extern char s_WSAETIMEDOUT[];
-extern char s_WSAECONNRESET[];
 
 char s_This_is_Gilde_talking__can_you_h[] = "This is Gilde talking, can you hear me?";
 
@@ -84,19 +59,12 @@ int g_server_flag = 1;
 /* Creates the TCP listen socket for accepting client
  * connections. Calls WSAStartup, socket(), bind(), listen(). */
 
-extern int srv_ShutdownRequested;
 /* Console control handler for graceful shutdown.
  * Handles Ctrl+C and close events. Always returns 0. */
 
-extern short g_clock_copy_tail; /* 0x1003588c */
 extern int g_game_speed_value; /* 0x1002c3f0 */
 
 extern char g_module_path[0x104]; /* 0x101de9a0 */
-extern int gm_CurrentYear; /* 0x10035880 */
-
-extern int srv_ShutdownRequested; /* 0x10034680 */
-extern int g_clock_copy_mid; /* 0x10035888 */
-extern unsigned short g_current_hour; /* 0x10035884 */
 
 
 int __cdecl srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); /* 0x1000a8f0 */
@@ -136,24 +104,16 @@ extern int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt)
  *     exits share one `xor eax,eax` epilogue. */
 
 
-
-extern int g_net_socket;
-
 void __cdecl srv_InitBuildingTypeTable(void);
 int __cdecl srv_Init(void);
 void __cdecl m_ShutdownAllocator();
-int __cdecl gm_Open(char*);
 int __cdecl srv_CreateListenSocket(int port);
 void __cdecl m_init(int);
 int __cdecl srv_SendPlayerData(unsigned int*);
 
 extern unsigned int g_next_tick_time; /* 0x101deaf0 */
 
-extern int srv_MaxPlayers; /* 0x11764084 */
 
-extern int srv_ListenPort;    /* 0x11764088 */
-extern int srv_ListenPort;    /* 0x11764088 */
-extern int srv_MaxPlayers; /* 0x11764084 */
 #include "../Units/Error/error.h"
 #include "../Units/m_alloc/m_alloc.h"
 
@@ -176,10 +136,8 @@ int __cdecl srv_LoadBuf(void);
 int __cdecl ProcessSendData(void);
 int __cdecl SendBroadcastPacket(unsigned char* data, int size);
 
-int __cdecl srv_RecvGame(void);
 int __cdecl srv_Init(void);
 int __cdecl sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
-void __cdecl sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
 
 /* ServerMainThread: the main server orchestration loop.
  * PHASE 0: read game.ini config, init logging/sockets/game data.
@@ -222,11 +180,9 @@ void __cdecl sim_SetSyncParams(int target, unsigned char type_id, unsigned int f
 #define SRV_TRANSFER_SLEEP(count) Sleep(SRV_LOOP_SLEEP_MS)
 #endif
 
-extern unsigned char g_connections[0x264264]; /* 0x101deb00: 8 slots of 0x264264 */
 
 extern int g_players_synced; /* 0x11764090: every player sent 0x20 */
 
-extern void* srv_ThreadHandle;
 
 #include "../Units/Error/error.h"
 #include "../Units/m_alloc/m_alloc.h"
@@ -1032,9 +988,6 @@ void __cdecl srv_CleanupSockets(void)
  */
 
 
-
-
-
 extern int __cdecl sprintf(char*, const char*, ...);
 
 #if defined(REBREW_SERVER)
@@ -1140,7 +1093,6 @@ ret_neg1:
 /* Closes a specific player's network connection. Shuts down
  * the socket, clears the player slot, and broadcasts the
  * disconnect to other players. */
-
 
 
 int __cdecl cm_ClosePlayerConnection(unsigned int* player_slot)
@@ -2267,7 +2219,6 @@ void __cdecl srv_FormatStatDumpEnd(void)
  * rep-stosd iteration — the memset alone is 252 iterations. */
 
 extern char g_office_slots[0x3f0];
-
 
 
 #pragma optimize("y", off)

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d3/d3_object.h"
 
 /* entry of the 0x21c-stride table at 0x7f4ca0 */
 typedef struct {
@@ -12,7 +13,6 @@ typedef struct {
 } VOICE_ENTITY_RECORD;
 
 extern VOICE_ENTITY_RECORD gm_EntitySlotTable[];
-extern int d3snd_SoundEnabled;
 extern char str_empty;
 extern char g_68a4cc[]; /* "_HS" */
 extern char g_68a4d0[]; /* "_M3" */
@@ -61,19 +61,12 @@ int __cdecl d3snd_PrepareVoiceSample(int code, int bank, char* text, int variati
 			}
 
 
-
-
-
-
-
-
 		} else {
 			if (gm_EntitySlotTable[code].type == 1) {
 				sprintf(num, g_68a4ec, (gm_EntitySlotTable[code].value & 1) + 1);
 			} else if (gm_EntitySlotTable[code].type == 0) {
 				sprintf(num, g_68a4e4, gm_EntitySlotTable[code].value % 3 + 1);
 			}
-
 
 
 		}

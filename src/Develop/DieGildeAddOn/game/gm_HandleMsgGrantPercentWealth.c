@@ -1,6 +1,6 @@
 /* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
 

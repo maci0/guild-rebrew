@@ -1,4 +1,3 @@
-
 // Collects the goods ids of the two id lists (VA_100E760, VA_100E720) into the
 // segment table, then adds each production record's stock to the matching
 // segments. The second list prices its entries by the first list's id at the
@@ -32,7 +31,6 @@ typedef struct Stats {
 
 extern int ai_ArmorGoodsIds[];
 extern int ai_WeaponGoodsIds[];
-extern unsigned char gm_ActiveTownIndex;
 
 float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
 int __cdecl gm_GetMsgObjektField(char* b, int id);

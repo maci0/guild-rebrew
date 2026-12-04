@@ -1,9 +1,7 @@
-
-
-int __cdecl msx_FindStreamIndex(int);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int, int);
 
-extern int msx_Initialized;
 int __cdecl msx_SetStreamPan(int streamHandle, int pan)
 {
 	int r = 0;

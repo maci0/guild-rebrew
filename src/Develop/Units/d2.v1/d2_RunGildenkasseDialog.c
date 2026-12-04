@@ -5,23 +5,11 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned char* lpGebaeudePROT;
-extern char gm_TownTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-extern int d2_DialogButtonAction;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 extern char g_6aae08[];
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -41,7 +29,6 @@ int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
 int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058e8e0 */

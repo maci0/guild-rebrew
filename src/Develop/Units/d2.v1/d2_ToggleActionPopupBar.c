@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_CurrentWindowId;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 extern int g_6a4768;
@@ -13,7 +12,6 @@ extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 // SIZE 0x3cc
 
 extern s_1015f4c d2_WindowMetricsView[];
-
 
 
 void __cdecl d2_SetForm(int, int);

@@ -1,17 +1,9 @@
-
-
 #include "Develop/client_types.h"
 
 
 // SIZE 0xe
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -22,6 +14,8 @@ typedef struct {
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
@@ -35,14 +29,12 @@ int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
-int __cdecl d2_IsTutorialInactive(void);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_SendCopyEntityData(char*);

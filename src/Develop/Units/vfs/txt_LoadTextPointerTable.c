@@ -1,8 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
-extern char txt_TextBanks[][0x74];
 
-extern void* __cdecl m_alloc(unsigned int size, const char* tag);
-extern void __cdecl m_FreeTracked(void* ptr);
 extern int __cdecl ReportClientMessage(char* text);
 unsigned int __cdecl vfs_ReadData(void* buffer, unsigned int size,
     unsigned int count, char* file);

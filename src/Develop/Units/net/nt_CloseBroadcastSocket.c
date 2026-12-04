@@ -1,4 +1,4 @@
-extern int nt_BroadcastSocket;
+#include "Develop/Units/net/net.h"
 
 extern int (__stdcall *imp_closesocket)(int);
 

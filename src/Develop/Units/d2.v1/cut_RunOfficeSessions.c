@@ -1,13 +1,13 @@
-extern char *d2_FileObjTable;
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 extern unsigned short gm_LocalPlayerSlot;
 /* Council session controller, native frame layout by slot. */
 #include <stddef.h>
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
-extern int d2_CurrentWindowId;
 extern unsigned char g_entity_base[];
 extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
-extern char str_dollar_C[];
 extern char str_empty[];
 
 int __cdecl gm_LookupEntityRecordById(int);
@@ -21,7 +21,6 @@ int __cdecl amt_ResolveOfficeApplications(int, int, void *);
 int __cdecl d2_LoadForm(char *, int, int);
 void __cdecl d2_SetFormVisibility(int, int);
 void __cdecl d2_CenterForm(int, int);
-void __cdecl cut_StartSceneCutscene(char *);
 int __cdecl msx_StartAmbientTrack(char *, int);
 int __cdecl gm_SelectEntityHeadSet(int);
 int __cdecl evt_StartGfxScript(char *, char *);
@@ -31,7 +30,6 @@ int __cdecl amt_IsCandidateInOffice(int, char *);
 int __cdecl d2_SetForm(int, int);
 int __cdecl d2_BuildPersonStatusDesc(void *);
 int __cdecl d2_DrawPersonCard(int, int, int, int, int *, int);
-void __cdecl d2_UpdateVoteTallyIcons(int, int, int);
 int __cdecl d3snd_QueueSoundIfAllowed(int, ...);
 int __cdecl io_AppendText(char*, ...);
 unsigned int __cdecl cut_RandMod(unsigned int, ...);
@@ -39,13 +37,11 @@ int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl cut_RunTurnRound(unsigned int *, void *);
 int __cdecl amt_IsNextOfficeStep(void *, int);
 int __cdecl amt_SendOfficeCommand(unsigned char, unsigned char *, unsigned char *, int, int);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_StepCommandQueue(void);
 int __cdecl cm_RequestCopyEntityData(int, int, int, int);
 int __cdecl cut_FadeToBlack(void);
 void __cdecl cut_CleanupCutscene(void);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d2_AddCouncilSeatMarker(int, void *);
 
 
 int __cdecl amt_SyncAllOfficeSlots(void);
@@ -904,15 +900,6 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
     msx_RestoreMusicIfAllowed();
     memcpy(a0, a0c, 0x114);
     d2_DispatchTutorialInput(0x30, 0, 0, 0);
-
-
-
-
-
-
-
-
-
 
 
 #undef CUT_OFFICE_VA_68C010

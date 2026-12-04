@@ -1,6 +1,9 @@
 #include <string.h>
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
 #define d2_Controls g_00f8f080
@@ -30,20 +33,13 @@ struct msg {
 	char pad70[0x88];
 };
 
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_Locations_Domizil_kabinett_spy[31];
-extern char str_dollar_C[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[2];
-extern char gm_EntityIdField[];
 
 void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
-int __cdecl amt_GetRoleLevel(int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_CenterDialogWindows(int);
@@ -56,15 +52,12 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 int __cdecl d2_GetControlValue(int);
 int __cdecl d2_CheckActionBlocker(char*, int);
-int __cdecl he_HasNoActiveAssassinAction(void*);
 void __cdecl gm_ModifyHealth(int, int);
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, F8, int, float, int*);
 int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandStatus(int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d2_DestroyForm(int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */

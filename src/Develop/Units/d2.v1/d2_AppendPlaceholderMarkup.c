@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/vfs.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -22,10 +24,8 @@ extern char* g_14a540c[];
 extern char* g_14a5418[];
 extern char* g_14a5450[];
 extern char* g_14a7bb0[];
-extern int d2_CurrentWindowId;
 extern int g_6b25b0;
 extern int g_6b23a4;
-extern int txt_EntryCount;
 extern char g_6a239c[];
 extern int g_6a2390;
 extern int g_6a2394;

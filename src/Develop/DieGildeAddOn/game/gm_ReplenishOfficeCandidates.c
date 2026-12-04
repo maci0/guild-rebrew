@@ -1,17 +1,5 @@
-
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
-
-
-
-
-
+#include "Develop/DieGildeAddOn/command/command.h"
 
 
 extern int g_664e1c[3];
@@ -25,7 +13,6 @@ int __cdecl gm_RandomMod(int);
 int __cdecl gm_GetRangeStatId(int, int);
 int __cdecl gm_IsInRange(int);
 int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 float __cdecl gm_RandomFloat01(void);
 char *__cdecl cm_GetCommandResult(int);

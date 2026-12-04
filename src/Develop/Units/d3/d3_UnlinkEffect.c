@@ -1,4 +1,4 @@
-extern char* g_5fb5b0;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_fb9598, g_fb98f4;
 
 /* ADDRESS: GOLD 0x004556d0 */

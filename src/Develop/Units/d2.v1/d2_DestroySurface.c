@@ -1,6 +1,6 @@
+#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl d3_UnlockSurfaceHandle(void* s);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl dd_ReleaseSurface(void* s);
 
 /* ADDRESS: GOLD 0x00478fb0 */
 int __cdecl d2_DestroySurface(char* surface)

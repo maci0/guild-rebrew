@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-extern int nt_ClientSocket;
+#include "Develop/Units/net/net.h"
 extern int gm_NextEntityId;
 extern int d3_CurrentContextIndex;
 extern int d3_ActiveCamera;

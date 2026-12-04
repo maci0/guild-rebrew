@@ -1,8 +1,7 @@
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6a5a10[];
@@ -11,9 +10,7 @@ extern char str_empty[];
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl he_FreeAction(char*);
-void __cdecl d2_CloseActionPopup(char*);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_GetOppositeStatIndex(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Msx/msx.h"
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);

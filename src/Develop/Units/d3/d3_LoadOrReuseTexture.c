@@ -1,9 +1,9 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
 #pragma optimize("y", off)
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* SIZE 0x70 */

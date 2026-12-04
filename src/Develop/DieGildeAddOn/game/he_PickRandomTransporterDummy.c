@@ -1,11 +1,10 @@
-extern int d3_ActiveScene;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0x84
 struct list_55d630 {
 	char* a[32];
 	int n;
 };
-
 
 
 #include <string.h>

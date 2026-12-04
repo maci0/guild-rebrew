@@ -1,12 +1,10 @@
+#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern float d3_BasisUpX;
 extern float d3_BasisUpY;
-extern float d3_BasisUpZ;
 extern float g_662ce8;
 extern float d3_UnitAxisVectors[3];
 
-void __cdecl d3_NormalizeVector(float*);
 
 /* ADDRESS: GOLDTL 0x00451500 */
 /* ADDRESS: GOLDDE 0x004470e0 */

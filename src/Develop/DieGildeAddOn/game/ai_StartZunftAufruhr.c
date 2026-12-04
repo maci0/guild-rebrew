@@ -7,8 +7,8 @@ typedef struct F8 {
 // SIZE 0x8
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char gm_ActiveTownIndex;
 
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl amt_CanUpgradeBuildingTier2(char* e);
@@ -16,7 +16,6 @@ int __cdecl amt_CanUpgradeBuildingTier2(char* e);
 int __cdecl gm_GetSeasonTreasury(char* e, char k);
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
-unsigned int __cdecl gm_ExecZunftPreismanipulation(char*, int*);
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
 /* Zunft Preismanipulation run callback: forwards {3, e+4, e+0x10, ., .} to

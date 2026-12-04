@@ -3,6 +3,8 @@
    main_RunFrameLoop keeps the loop alive. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
 int __cdecl amt_FindOfficeSlotByType(int, void*);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_ShowModalMessageBox(int, int);
@@ -14,7 +16,6 @@ void __cdecl d2_DestroyForm(void*);
 void __cdecl d2_SetForm(void*, int);
 int __cdecl d2_GetWindowListItem(void*, int, int);
 void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_SumSlotTreasury(int);
@@ -26,7 +27,6 @@ void __cdecl cm_SendTraceEnd(void*);
 void __cdecl cm_RequestMoveCredits(int, int, char, int);
 void __cdecl cm_SendCopyEntityData(void*);
 int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d3_EndCameraAndUiMode(void);
 
 typedef struct Dlg005ad000 {
 	int ctl;
@@ -34,8 +34,6 @@ typedef struct Dlg005ad000 {
 } Dlg005ad000;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased;
-extern int d2_CurrentElementId;
 #if defined(REBREW_GOLD)
 #define ADDR_6AB180 0x62c040
 #define ADDR_6AB168 0x62c028

@@ -1,11 +1,7 @@
 #include "Develop/client_types.h"
 
 
-
 #include <string.h>
-
-
-
 
 
 // SIZE 0xe
@@ -30,7 +26,7 @@ typedef struct
 // SIZE 0xf8
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 

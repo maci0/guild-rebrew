@@ -1,4 +1,4 @@
-int __cdecl amt_ValidateOfficeApplication(unsigned char *arg);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004cc410 */
 /* ADDRESS: GOLDDE 0x004b9bf0 */

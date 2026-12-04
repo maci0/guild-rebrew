@@ -1,23 +1,5 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // SIZE 0x10
+#include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int left;
 	int top;
@@ -25,12 +7,6 @@ typedef struct {
 	int bottom;
 } Rect47bf;
 
-extern int d2_QueuedQuadCount;
-extern int d2_DrawDepthIndex;
-extern int d2_ClipLeft;
-extern int g_7725fc;
-extern int d2_ClipRight;
-extern int d2_ClipBottom;
 #include "Develop/Unassigned/render_quad.h"
 
 void __cdecl d2_FlushQueuedQuads(int a, int b, int c);

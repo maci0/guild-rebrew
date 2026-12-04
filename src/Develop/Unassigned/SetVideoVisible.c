@@ -1,12 +1,10 @@
-
-
+#include "Develop/Unassigned/unassigned.h"
 typedef struct VIDEO_WIN_VIS_IFACE VIDEO_WIN_VIS_IFACE;
 // SIZE 0x4
 struct VIDEO_WIN_VIS_IFACE {
 	int (__stdcall** vt)(VIDEO_WIN_VIS_IFACE*, int);
 };
 
-char* __cdecl FindVideoById(int);
 
 int __cdecl SetVideoVisible(int videoId, int visible)
 {

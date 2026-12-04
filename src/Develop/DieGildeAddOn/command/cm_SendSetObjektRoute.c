@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Unassigned/unassigned.h"
 #include <string.h>
 
-int __cdecl rt_CountRoutePoints(char *p);
-int __cdecl cm_StageRawPacketPayload(unsigned short n, void *src);
 int __cdecl cm_EnqueueClientPacket(void *buf);
 
 /* ADDRESS: GOLDTL 0x004c6e20 */

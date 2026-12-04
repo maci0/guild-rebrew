@@ -19,11 +19,8 @@
 #define Record LinkedNode
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl m_FreeTracked(void*);
 void* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CleanupBuildingEntity(unsigned char*);
 unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-
 
 
 /* Inferred execution-context role/name; original source-unit ownership unresolved. */

@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct D3_ANIM_KEYFRAME {
 	unsigned int parameter;
 	float position[3];
@@ -8,7 +9,6 @@ typedef struct D3_ANIM_KEYFRAME {
 	char unknown_020[0x58 - 0x20];
 } D3_ANIM_KEYFRAME;
 extern int d3_ActiveCamera;
-extern int d3_ActiveCameraAnimation;
 extern int d3_CameraAnimating;
 extern float d3_CameraTargetPos[3];
 int* __cdecl d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int count, void* frames);

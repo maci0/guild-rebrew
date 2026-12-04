@@ -2,10 +2,10 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOnServer/server_internal.h"
 extern char str_empty[];
 extern char* txt_TextEntries[];
-extern char* g_14a5770[];
-extern char gm_TownTable[];
 char* __cdecl txt_GetPackedStringEntry(char*, int, int);
 
 /* Native cases3-9 compare the zero-extended byte to -33 (514807/51491c); preserve that failed sharp-s test. */

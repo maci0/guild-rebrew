@@ -2,22 +2,19 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/Error/error.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern void __cdecl io_LoadIniSettings(void);
 extern void __cdecl main_PumpWindowMessages(void);
-extern int __cdecl d3_EnumerateDisplayAdapters(unsigned int, unsigned int, unsigned char);
 extern char __cdecl d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
 extern void __cdecl ReportClientMessage(char*);
-extern void __cdecl d3_ClearDisplayAdapterList(void);
 extern void __cdecl m_ShutdownAllocator(void);
-extern void __cdecl ShutdownClientLogAndErrorHandler(void);
 extern char __cdecl d3_Init(void*, HWND, int);
-extern void __cdecl d3_CreateSceneCameras(void);
 extern void __cdecl io_InitDirectInputMouse(HWND, int, int);
 extern void __cdecl io_SetMouseSensitivity(int);
 extern int __cdecl main_IsScreensaverActive(void);
 extern void __cdecl main_SetScreensaverActive(int);
 extern void __cdecl gm_ApplyGameSettings(void);
-extern void __cdecl d3_ApplyGraphicsOptions(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 extern int __cdecl d2_Open(HWND, int, int, char*, char*);
 extern void __cdecl d2_InitOverlayState(void);
@@ -27,9 +24,6 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d2_FormsPath[256];
-extern char main_IniLanguage[64];
-extern int main_IsWindowsNT;
-extern int main_ScreensaverWasActive;
 extern char str_D3D8_1_failed[15];
 extern char str_forms[7];
 extern char str_gilde_add_on_s_gfx[20];
@@ -38,8 +32,6 @@ extern char str_textures[10];
 extern int g_6acf80;
 extern int g_6acf84;
 extern HWND g_774940;
-extern int main_IniTextureDivider;
-extern int __cdecl d3_SelectDisplayMode(int, char*);
 extern char g_67ac98[];
 extern char d3_GroupsPath[];
 extern char g_6790c8[];

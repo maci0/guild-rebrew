@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_68aed0[];
 
 extern double g_664ef8;
@@ -20,9 +22,6 @@ extern double dbl_1_0;               /* 0x006629c8 */
 
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 void __cdecl ReportClientMessage(const char*);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
 void __cdecl cm_StepCommandQueue(void);
 int __cdecl d2_GetControlValue(int);
 int __cdecl gm_CheckInventoryCapacity(char*, int, int);
@@ -30,10 +29,8 @@ int __cdecl gm_GetFreeStorageSlotCapacity(int, int, int);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 int __cdecl gm_CheckEntityStock(void*, int, int);
 int __cdecl gm_ConvertUnitsToAmount(int, int);
-int __cdecl d2_DispatchTutorialEvent(int, int, int, int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-void __cdecl d2_SetElementValue(int, ...);
 void __cdecl io_FormatTextBuffer(char*, int, int);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);

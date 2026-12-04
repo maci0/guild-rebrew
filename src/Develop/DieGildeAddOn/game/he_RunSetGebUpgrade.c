@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindBuildingOwner(char*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl fcn_00545e80(int, int, char*, int, int, int, int, int, int);
-void __cdecl cm_SendSetGebUpgrade(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"

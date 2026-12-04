@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6b5cbc[];
-extern int d3_CameraAnimating;
 int __cdecl d3_FindSceneObject(int, int, int, int);
 void __cdecl d3_AnimateCameraToNode(int, int);
 

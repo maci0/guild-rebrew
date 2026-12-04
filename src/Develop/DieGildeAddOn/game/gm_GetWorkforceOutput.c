@@ -1,8 +1,6 @@
-
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned char* lpGebaeudePROT;
-extern int gm_DifficultyLevel;
 extern float flt_0_0;
 
 /* ADDRESS: GOLDDE 0x004f6910 */

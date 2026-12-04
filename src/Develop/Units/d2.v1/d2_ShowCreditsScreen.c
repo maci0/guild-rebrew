@@ -3,19 +3,17 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 extern char s_67d67c[];
 extern char* d2_CurrentWindow;
 extern char io_LastKeyScancode;
-extern float main_FrameRate;
 
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl d2_ClearScreen(void);
 void __cdecl d2_SetBackdropResource(int);
 int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_CenterWindow(int, unsigned char);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_CloseWindow(int);
 
