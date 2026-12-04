@@ -1378,12 +1378,12 @@ definition_hash = "87dc32dc2c2e4f3b6020983965adb8fcdca7b4a604c6cf82880471d1c47ce
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0060bd64"]
 file = ""
-name = "g_68a9cc"
+name = "cm_GameSpeedSetting"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-10-31T07:33:27+00:00"
+updated_by = "rename"
+updated_at = "2026-12-04T01:34:39+00:00"
 
 ["GOLD.0x0060bd64".verification]
 status = "DISPLACED"
@@ -2997,17 +2997,16 @@ definition_hash = "a72193dfe573e1be073509c5e131c1246edcdba5cac2f221f027677375c2a
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00770ae0"]
 file = "src/Develop/rebrew_globals.h"
-name = "g_current_year"
+name = "gm_CurrentYear"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
 storage_kind = "alias"
-link_symbol = "_g_current_year"
+link_symbol = "_gm_CurrentYear"
 note = "Inferred shared C scalar spelling for the native four-byte year view used by the first statistic formatter. Exact native operand is 0x770ae0; guessed 0x770b60 was rejected before any store write. Four is the measured view size, not the complete backing allocation. Owner/full calendar extent remain unproven. The broader legacy g_7f4c00 spelling is not added or changed. Seven selected Gold target/flag groups have no current-year operand in their existing bound functions. No new allocation or linked verdict."
-updated_by = "verify"
-updated_at = "2026-10-17T12:44:33+00:00"
-status = "DISPLACED"
+updated_by = "rename"
+updated_at = "2026-12-04T01:22:01+00:00"
 
 ["GOLD.0x00770ae0".verification]
 status = "DISPLACED"
@@ -6051,12 +6050,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b5de0"]
 file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
-name = "g_6b5de0"
+name = "d3_Direct3DDevice8"
 kind = "GLOBAL"
 type = "void *"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:14:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-04T01:21:40+00:00"
 
 ["GOLDTL.0x006b5de0".verification]
 status = "DISPLACED"
@@ -19065,14 +19064,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10035880"]
 file = "src/bss_layout/bss_late.c"
-name = "g_current_year"
+name = "gm_CurrentYear"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_at = "2026-12-04T01:53:13+00:00"
+status = "EXACT"
 
 ["SERVER.0x10035880".verification]
 status = "EXACT"
@@ -22159,14 +22158,14 @@ measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x014683c0"]
 storage_kind = "alias"
 type = "short"
-name = "CursorX1"
+name = "io_PolledCursorX"
 size = 2
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "rehome"
-updated_at = "2026-11-28T07:57:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-04T01:21:55+00:00"
 
 ["GOLD.0x014683c0".verification]
 status = "DISPLACED"
@@ -22195,14 +22194,14 @@ measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x014673e0"]
 storage_kind = "alias"
 type = "short"
-name = "CursorX2"
+name = "io_ActiveInputCursorX"
 size = 2
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "rehome"
-updated_at = "2026-11-28T07:57:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-04T01:21:51+00:00"
 
 ["GOLD.0x014673e0".verification]
 status = "DISPLACED"
@@ -22894,12 +22893,12 @@ input_hash = "662de524b32a555f22b4ec5889a0fedc1ce82556af86706ebaca539d63d302c3"
 definition_hash = "1964af404c630f7220ab92f9a949333aad5e700ac513bb730ff4a715d2d8fee9"
 measured_at = "2026-10-18T19:40:33+00:00"
 ["GOLD.0x00631050"]
-name = "tp_ch_ActionQueue"
+name = "ch_ActionQueuePool"
 section = ".data"
 kind = "GLOBAL"
 note = "Goal104 inferred queue-pointer identity from the native30-byte inverse helper0x51ad90 and39-byte pointer-to-index helper0x51ad60. Same C declaration name used by shared action-queue users; this is a separate Gold address, not an alias onto the TL slot. No size, type, owner, file, storage kind or backing is claimed. Evidence .scratch/goal104-queue-pointer/proof.json."
 updated_by = "rename"
-updated_at = "2026-11-28T12:08:16+00:00"
+updated_at = "2026-12-04T01:34:18+00:00"
 
 ["GOLD.0x00631050".verification]
 status = "DISPLACED"
@@ -23096,7 +23095,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00664168"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-10-26T11:37:15+00:00"
+updated_at = "2026-12-04T01:21:26+00:00"
+storage_kind = "literal"
+type = "float"
+name = "flt_inv_42"
+size = 4
 
 ["GOLDTL.0x0066416c"]
 section = ".rdata"
@@ -24011,12 +24014,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b8484"]
 type = "int"
-name = "g_6b8484"
+name = "d3_MegaCamera"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_ResetScene.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (6 of 7 .c files)."
-updated_by = "rehome"
-updated_at = "2026-11-27T16:09:58+00:00"
+updated_by = "rename"
+updated_at = "2026-12-04T01:21:45+00:00"
 
 ["GOLDTL.0x006b8484".verification]
 status = "DISPLACED"
@@ -28222,8 +28225,10 @@ section = ".rdata"
 
 ["GOLDTL.0x006b5c20"]
 kind = "GLOBAL"
-name = "tp_ch_ActionQueue"
+name = "ch_ActionQueuePool"
 section = ".data"
+updated_by = "rename"
+updated_at = "2026-12-04T01:34:18+00:00"
 
 ["GOLD.0x006310e4"]
 kind = "GLOBAL"
@@ -28645,9 +28650,11 @@ section = ".data"
 
 ["GOLDTL.0x0068a9cc"]
 kind = "GLOBAL"
-name = "g_68a9cc"
+name = "cm_GameSpeedSetting"
 type = "char[]"
 section = ".data"
+updated_by = "rename"
+updated_at = "2026-12-04T01:34:39+00:00"
 
 ["GOLDTL.0x0068a9d0"]
 kind = "GLOBAL"
@@ -29279,8 +29286,10 @@ section = ".rdata"
 
 ["GOLDDE.0x0065ef40"]
 kind = "GLOBAL"
-name = "tp_ch_ActionQueue"
+name = "ch_ActionQueuePool"
 section = ".data"
+updated_by = "rename"
+updated_at = "2026-12-04T01:34:18+00:00"
 
 ["GOLDDE.0x00ff7b50"]
 kind = "GLOBAL"
@@ -31601,9 +31610,11 @@ section = ".data"
 
 ["GOLDDE.0x0063501c"]
 kind = "GLOBAL"
-name = "g_68a9cc"
+name = "cm_GameSpeedSetting"
 type = "char[]"
 section = ".data"
+updated_by = "rename"
+updated_at = "2026-12-04T01:34:39+00:00"
 
 ["GOLDDE.0x0071d108"]
 kind = "GLOBAL"
@@ -54722,3 +54733,195 @@ size = 4
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-03T15:56:52+00:00"
+
+["GOLDTL.0x00772880"]
+type = "float[3]"
+name = "gm_CannonShotDirection"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x00fb5760"]
+type = "COMMAND_STATUS_SLOT[32768]"
+name = "cm_CommandStatusQueue"
+size = 327680
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x0100e7a0"]
+type = "Anim_100e7a0[48]"
+name = "d2_AnimationSlots"
+size = 960
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x01042160"]
+type = "float[3]"
+name = "d3_FloorCellAxisZ"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x01042fc8"]
+type = "float[24]"
+name = "d3_FrustumPlanes"
+size = 96
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x00772860"]
+type = "float[3]"
+name = "gm_CannonShotVelocity"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x0100dbc0"]
+type = "void *[16]"
+name = "ai_TradeCartList"
+size = 64
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x01042570"]
+type = "int[4]"
+name = "d3_ViewportRect"
+size = 16
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLDTL.0x01053000"]
+type = "char[18432][80]"
+name = "txt_TextRecords"
+size = 1474560
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:26+00:00"
+
+["GOLD.0x006f06d0"]
+type = "float[3]"
+name = "gm_CannonShotDirection"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:27+00:00"
+
+["GOLD.0x00fc5068"]
+type = "float[24]"
+name = "d3_FrustumPlanes"
+size = 96
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:27+00:00"
+
+["GOLD.0x006f06b0"]
+type = "float[3]"
+name = "gm_CannonShotVelocity"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:27+00:00"
+
+["GOLD.0x00f89540"]
+type = "void *[16]"
+name = "ai_TradeCartList"
+size = 64
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:27+00:00"
+
+["GOLD.0x00fc2930"]
+type = "int[4]"
+name = "d3_ViewportRect"
+size = 16
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:27+00:00"
+
+["GOLD.0x005eec80"]
+type = "const float[3]"
+name = "d2_CannonBarrelBasePos"
+size = 12
+section = ".rdata"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:27+00:00"
+
+["GOLDDE.0x0071bba0"]
+type = "float[3]"
+name = "gm_CannonShotDirection"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00f5d320"]
+type = "COMMAND_STATUS_SLOT[32768]"
+name = "cm_CommandStatusQueue"
+size = 327680
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00fb62e0"]
+type = "Anim_100e7a0[48]"
+name = "d2_AnimationSlots"
+size = 960
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00fe7470"]
+type = "float[3]"
+name = "d3_FloorCellAxisZ"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00fe7ec8"]
+type = "float[24]"
+name = "d3_FrustumPlanes"
+size = 96
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x0071bb80"]
+type = "float[3]"
+name = "gm_CannonShotVelocity"
+size = 12
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00fb5700"]
+type = "void *[16]"
+name = "ai_TradeCartList"
+size = 64
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00fe7870"]
+type = "int[4]"
+name = "d3_ViewportRect"
+size = 16
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"
+
+["GOLDDE.0x00ff7f00"]
+type = "char[18432][80]"
+name = "txt_TextRecords"
+size = 1474560
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-04T01:21:28+00:00"

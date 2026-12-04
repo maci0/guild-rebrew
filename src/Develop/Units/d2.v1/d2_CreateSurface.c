@@ -4,7 +4,7 @@ extern char str_gfx_gfx_CreateSurface_s[24];
 extern int g_14ce86c;
 extern signed char g_67d91c;
 extern signed char g_67d91d;
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -125,14 +125,14 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	}
 	target = 0;
 	if (flags & 0x10) {
-		fcn_00610011(g_6b5de0, rw, rh, 1, 1, format, 0, &target);
+		fcn_00610011(d3_Direct3DDevice8, rw, rh, 1, 1, format, 0, &target);
 	} else if (flags & 0x20) {
-		device = g_6b5de0;
+		device = d3_Direct3DDevice8;
 		(*(void (__stdcall**) (void*, int, int, int, int*)) (*(int*) device + 0x6c))(device, rw, rh,
 			format, &tex[9]);
 		goto created;
 	} else {
-		fcn_00610011(g_6b5de0, rw, rh, 1, 0, format, 1, &target);
+		fcn_00610011(d3_Direct3DDevice8, rw, rh, 1, 0, format, 1, &target);
 	}
 created:
 	if (target != 0) {

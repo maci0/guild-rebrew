@@ -50,7 +50,6 @@ void __cdecl m_FreeTracked(void *);
 #define g_14c93a0 ((int *)0x145e260)
 #define g_6791cc (*(int *)0x5f8434)
 #define g_6790c8 ((char *)0x5f8330)
-#define evt_NormalizeScriptSource ((int (__cdecl *)(char *, char *, int *))0x4282a0)
 #endif
 
 /* Inferred name: loads and normalizes a VFS script resource. */
@@ -70,8 +69,9 @@ Script *__cdecl evt_LoadScriptFromVfs(char *name)
 		ReportClientMessage(msg);
 		return 0;
 	}
+	sc = (Script*)evt_ScriptSlots;
 	for (i = 0; i < 0x80; i++) {
-		if (((Script*)evt_ScriptSlots)[i].name[0] == 0) {
+		if (sc[i].name[0] == 0) {
 			break;
 		}
 	}
@@ -81,7 +81,7 @@ Script *__cdecl evt_LoadScriptFromVfs(char *name)
 		return 0;
 	}
 	g_14cb430 = i;
-	sc = &((Script*)evt_ScriptSlots)[i];
+	sc = &sc[i];
 	tmp = m_alloc(0xfa01, "ect_LoadScript:tmp");
 	out = m_alloc(0xfa01, "ect_LoadScript:output");
 	memset(out, 0, 0xfa01);

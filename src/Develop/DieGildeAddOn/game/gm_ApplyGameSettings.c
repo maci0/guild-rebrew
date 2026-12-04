@@ -16,7 +16,7 @@ void __cdecl gm_ApplyGameSettings(void)
 {
 	g_6b5c94 = 0;
 	if (gm_ClientModeFlags & 4) {
-		g_675308 = (((*(unsigned int*)g_68a9cc) * 0.25 + 0.5) * 0.8);
+		g_675308 = (((*(unsigned int*)cm_GameSpeedSetting) * 0.25 + 0.5) * 0.8);
 	}
 	else {
 		g_675308 = (g_7766a8 * 0.00625f + 0.25);

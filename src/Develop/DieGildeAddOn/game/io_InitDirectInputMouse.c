@@ -75,7 +75,7 @@ int __cdecl io_BuildKeyTranslateTable(void);
 #define g_6b5c88 (*(int*) 0x6310b8)
 #define g_14ce924 (*(short*) 0x14673e4)
 #include "Develop/Units/d2.v1/client_cursor.h"
-#define io_ActiveInputState (&CursorX2)
+#define io_ActiveInputState (&io_ActiveInputCursorX)
 #define io_MouseY CursorY2
 #define g_66cc50 ((char*) 0x5eee60)
 #define g_66cc40 ((char*) 0x5eee50)

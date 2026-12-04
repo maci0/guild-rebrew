@@ -17,10 +17,17 @@ extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #if defined(REBREW_GOLD)
 #define ROUTE_FORM ((char*)0x602a80)
-#define ROUTE_FIELD(entry, tl_offset, gold_offset) (*(int*)(*(char**)0xf8f080 + (entry)*0x2ec + (gold_offset)))
+#define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*)g_00f8f080)[entry].value_04c)
+#define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*)g_00f8f080)[entry].flags_1c0)
+#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*)g_00f8f080)[entry].value_1d4)
 #else
 #define ROUTE_FORM ((char*)&g_6816e8)
 #define ROUTE_FIELD(entry, tl_offset, gold_offset) (*(int*)((char*)&((D2_CONTROL_TL*)d2_Controls)[entry] + (tl_offset)))
+#endif
+#if !defined(REBREW_GOLD)
+#define ROUTE_ENABLED(entry) ROUTE_FIELD(entry, 0x5c, 0x4c)
+#define ROUTE_STYLE(entry) ROUTE_FIELD(entry, 0x1d0, 0x1c0)
+#define ROUTE_VALUE(entry) ROUTE_FIELD(entry, 0x1e4, 0x1d4)
 #endif
 
 typedef struct D2_ROUTE_ITEM {
@@ -77,17 +84,17 @@ int __cdecl d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
 			d2_CurrentWindowId);
 		entries[i] = entry;
 
-		ROUTE_FIELD(entry, 0x5c, 0x4c) = 1;
-		ROUTE_FIELD(entry, 0x1d0, 0x1c0) = 3;
-		ROUTE_FIELD(entry, 0x1e4, 0x1d4) = 0x525;
+		ROUTE_ENABLED(entry) = 1;
+		ROUTE_STYLE(entry) = 3;
+		ROUTE_VALUE(entry) = 0x525;
 	}
 	values[i] = 0;
 	entry = d2_AddElementToWindow((i % 4) * 0x40 + 7, (i / 4) * 0x40 + 7, 0x527,
 		d2_CurrentWindowId);
 	entries[i] = entry;
 
-	ROUTE_FIELD(entry, 0x5c, 0x4c) = 1;
-	ROUTE_FIELD(entry, 0x1d0, 0x1c0) = 3;
+	ROUTE_ENABLED(entry) = 1;
+	ROUTE_STYLE(entry) = 3;
 
 	while (main_RunFrameLoop((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
 

@@ -6,8 +6,8 @@ extern int g_6b5c8c;
  * /selection state into the shared UI state block. */
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/client_cursor.h"
-#define io_ActiveInputState (*(int (*)[19]) &CursorX2)
-#define io_PolledCursorState (*(int (*)[19]) &CursorX1)
+#define io_ActiveInputState (*(int (*)[19]) &io_ActiveInputCursorX)
+#define io_PolledCursorState (*(int (*)[19]) &io_PolledCursorX)
 #define io_MouseY CursorY2
 #define g_6b5c8c (*(int*) 0x6310bc)
 #define IO_CLICK_ADDRESS(tl, gold, de) gold

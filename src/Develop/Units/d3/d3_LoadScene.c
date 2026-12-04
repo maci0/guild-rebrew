@@ -11,7 +11,7 @@ extern int d3_SceneRenderLock;
 extern VECTOR3 d3_SceneLightingVec;
 extern char* d3_ActiveScene;
 extern char g_1041d80[];
-extern char* g_6b8484;
+extern char* d3_MegaCamera;
 extern char* d3_CurrentFloor;
 extern char* d3_ObjectListHead;
 extern char d3_SceneObjectSentinel[];
@@ -161,8 +161,8 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 				} while (index < rows);
 			}
 		}
-		if (g_6b8484 != 0) {
-			d3_DisposeObject(g_6b8484);
+		if (d3_MegaCamera != 0) {
+			d3_DisposeObject(d3_MegaCamera);
 		}
 		fcn_004011f0(s, &count);
 		index = 0;
@@ -182,7 +182,7 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 		obj = d3_ObjectListHead;
 		while (obj != d3_SceneObjectSentinel) {
 			if (*(int*) (obj + 0x218) == 3 && _strcmpi(name, obj) == 0) {
-				g_6b8484 = obj;
+				d3_MegaCamera = obj;
 				if ((obj[0x214] & 0x40) != 0) {
 					d3_SetNodePosition(obj, (int*) (obj + 0x5c));
 					d3_SetObjectRotation(obj, (int*) (obj + 0x90));

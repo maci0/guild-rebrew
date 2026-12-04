@@ -14,7 +14,7 @@ struct Mesh435410 {
 typedef long(__stdcall* Lock435410)(Mesh435410* m, int flags, void** out);
 typedef long(__stdcall* Unlock435410)(Mesh435410* m);
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 long __stdcall D3DXCreateMeshFVF(int nfaces, int nverts, int opts, int fvf, void* dev, Mesh435410** out);
 
 /* ADDRESS: GOLDDE 0x0042e9d0 */
@@ -28,7 +28,7 @@ Mesh435410* __cdecl d3_CreateObjectMesh(char* e)
 	int n2;
 	void* src2;
 
-	D3DXCreateMeshFVF(*(int*) (e + 0x4c), *(int*) (e + 0x290), 0x6c0, 0x112, g_6b5de0, &m);
+	D3DXCreateMeshFVF(*(int*) (e + 0x4c), *(int*) (e + 0x290), 0x6c0, 0x112, d3_Direct3DDevice8, &m);
 	if (((Lock435410) m->vt->fn[22])(m, 0, &ib) >= 0) {
 		n = *(int*) (e + 0x4c) * 4;
 		src = *(void**) (e + 0x288);

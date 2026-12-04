@@ -123,11 +123,11 @@ void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes
 		n = d3_MaxActiveLights;
 	}
 	for (i = n; i < d3_MaxActiveLights; i++) {
-		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[8])(g_6b5de0, i, 0);
+		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[8])(d3_Direct3DDevice8, i, 0);
 	}
 	for (i = 0; i < n; i++) {
 		d3_SetupD3DLight(sign + i, ((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[i].e, scale, dirMat, posMat);
-		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[8])(g_6b5de0, i, 1);
+		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[8])(d3_Direct3DDevice8, i, 1);
 	}
 }
 unsigned char _dpad_1041d04[1180];

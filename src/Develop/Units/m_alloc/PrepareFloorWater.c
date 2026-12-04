@@ -38,7 +38,7 @@ void __cdecl d3_FillWaterRegion(unsigned char* regionen, int breite, int x, int 
     int alte_region, int neue_region);
 
 extern volatile int gm_GameTicks;
-extern int g_6b5de0;
+extern int d3_Direct3DDevice8;
 extern unsigned long d3_LastReleaseRefCount;
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -407,7 +407,7 @@ void __cdecl PrepareFloorWater(char* e)
 				}
 				*(int*) (v5 + 0x1b0) = v11;
 				if (*(int*) (v5 + 0x1a0) == 0) {
-					v0 = g_6b5de0;
+					v0 = d3_Direct3DDevice8;
 					(*(void (__stdcall**) (int, int, int, int, int, int*))
 					    (*(int*) v0 + 0x60))(v0, v11 * 6, 8, 0x65, 1,
 					    (int*) (v5 + 0x1a0));

@@ -9,10 +9,10 @@ extern unsigned char g_6b7ffd;
 /* ADDRESS: GOLDDE 0x00430770 */
 void __cdecl d3_EndScenePass(void)
 {
-	((Fn3) ((void**) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0xc8 / 4])(((void**)g_6b5de0), 0x1c, 0);
+	((Fn3) ((void**) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0xc8 / 4])(((void**)d3_Direct3DDevice8), 0x1c, 0);
 	(*(char*)&g_6b7ffd) = 0;
-	((Fn3) ((void**) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0xf4 / 4])(((void**)g_6b5de0), 0, 0);
-	((Fn3) ((void**) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x154 / 4])(((void**)g_6b5de0), 0, 0);
-	((Fn4) ((void**) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x14c / 4])(((void**)g_6b5de0), 0, 0, 0);
-	((Fn1) ((void**) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x8c / 4])(((void**)g_6b5de0));
+	((Fn3) ((void**) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0xf4 / 4])(((void**)d3_Direct3DDevice8), 0, 0);
+	((Fn3) ((void**) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x154 / 4])(((void**)d3_Direct3DDevice8), 0, 0);
+	((Fn4) ((void**) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])(((void**)d3_Direct3DDevice8), 0, 0, 0);
+	((Fn1) ((void**) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x8c / 4])(((void**)d3_Direct3DDevice8));
 }

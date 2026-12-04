@@ -227,13 +227,13 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
         idx++;
     if ((*(int (__stdcall**) (void*, void*, int*)) ((char*) *g_1040610[idx] + 0x14))(
             g_1040610[idx], surf, vp) >= 0) {
-        (*(int (__stdcall**) (void*, int, float*)) ((char*) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0x94))(
-            g_6b5de0, 0x100, m);
+        (*(int (__stdcall**) (void*, int, float*)) ((char*) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x94))(
+            d3_Direct3DDevice8, 0x100, m);
         fcn_005ed39b(t, minx, maxx, minz, maxz, 0.5f, 1.5f);
-        (*(int (__stdcall**) (void*, int, float*)) ((char*) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0x94))(
-            g_6b5de0, 3, t);
+        (*(int (__stdcall**) (void*, int, float*)) ((char*) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x94))(
+            d3_Direct3DDevice8, 3, t);
         (*(int (__stdcall**) (void*, int, void*, int, int, float, int))
-            ((char*) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0x90))(g_6b5de0, 0, 0, 1, 0, 1.0f, 0);
+            ((char*) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x90))(d3_Direct3DDevice8, 0, 0, 1, 0, 1.0f, 0);
         mesh = d3_GetObjectMesh(renderObj, 0);
         for (n = 0; n < *(unsigned int*) (*(char**) (renderObj + 0x318) + 0x1e4); n++)
             (*(int (__stdcall**) (void*, unsigned int)) (*(char**) mesh + 0xc))(mesh, n);

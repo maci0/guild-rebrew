@@ -13,7 +13,7 @@ void __cdecl cm_SetGameSpeedSetting(unsigned int speed)
 	if (speed >= 4) {
 		speed = 4;
 	}
-	if (speed != (*(unsigned int*)g_68a9cc)) {
+	if (speed != (*(unsigned int*)cm_GameSpeedSetting)) {
 		*(unsigned int*) buf = speed;
 		cm_RequestSysMessage(0x12, buf);
 	}

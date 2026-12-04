@@ -139,7 +139,7 @@ struct D3_SCENE_MESH {
 	D3_SCENE_MESH_VTBL* vtbl;
 };
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern char g_6b8018, g_6b8060, g_6b8061;
 extern float g_104329c, g_10425fc, g_10432a0, g_662c94;
 extern int g_6b89c0, g_6b8050, d3_RenderedFaceCount, d3_FrameFaceCount, d3_FrameVertexCount, g_6b8034;
@@ -147,7 +147,7 @@ extern void* g_6b8068;
 extern char* g_6b86ec;
 extern char d3_RenderQualityFlags[1];
 extern unsigned char g_6b7ffe;
-#define DEV_43ad20 ((D3_SCENE_DEVICE*) g_6b5de0)
+#define DEV_43ad20 ((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x433ae0: addresses read from its body (D18) */
 #define ADDR_6B8014 0x661334

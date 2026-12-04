@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned int g_10405fc;
 extern int g_6b89b8;
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern void** g_1040610[];
 
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
@@ -20,7 +20,7 @@ void __cdecl d3_AllocShadowTextures(void)
 			if (i > 2) {
 				return;
 			}
-			D3DXCreateRenderToSurface(g_6b5de0, s, s, g_6b89b8, 0, 0, &((void**)g_1040610)[i]);
+			D3DXCreateRenderToSurface(d3_Direct3DDevice8, s, s, g_6b89b8, 0, 0, &((void**)g_1040610)[i]);
 			i++;
 		}
 	} else {

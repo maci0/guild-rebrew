@@ -2,7 +2,7 @@
 
 typedef void (__stdcall* D3_PRESENT_FN)(void*, int, int, int, int);
 
-extern void * g_6b5de0;
+extern void * d3_Direct3DDevice8;
 #if defined(REBREW_GOLDDE)
 #define PRESENT_SURFACE 0x1473630
 #else
@@ -14,6 +14,6 @@ void __cdecl d3_PresentFrame(void)
 {
 	void* obj;
 
-	obj = g_6b5de0;
+	obj = d3_Direct3DDevice8;
 	((D3_PRESENT_FN) ((int*) *(int*) obj)[0xf])(obj, 0, 0, *(int*) PRESENT_SURFACE, 0);
 }

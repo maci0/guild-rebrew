@@ -119,14 +119,14 @@ void __cdecl d2_DrawSurfaceQuad(int x, int y, int w, int h, Tex* tex, float alph
 	*(Verts*) ptr = q.vs;
 	((VB*) tp_d2_QuadVertexBuffer)->vtbl->Unlock(((VB*) tp_d2_QuadVertexBuffer));
 	d2_BindQuadVertexBuffer();
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 7, 0);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x88, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x88, 0);
 	d3_SetRenderMaterialState(0xfe, 0, 0, 1, 1);
-	if (((D3D_SCENE_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x88 / 4])((g_6b5de0)) >= 0) {
-		((D3D_TEXTURE_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0xf4 / 4])((g_6b5de0), 0, (int) tex);
-		((D3D_DRAW_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x118 / 4])((g_6b5de0), 4, 0, 2);
-		((D3D_SCENE_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x8c / 4])((g_6b5de0));
+	if (((D3D_SCENE_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x88 / 4])((d3_Direct3DDevice8)) >= 0) {
+		((D3D_TEXTURE_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0xf4 / 4])((d3_Direct3DDevice8), 0, (int) tex);
+		((D3D_DRAW_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x118 / 4])((d3_Direct3DDevice8), 4, 0, 2);
+		((D3D_SCENE_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x8c / 4])((d3_Direct3DDevice8));
 	}
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x88, 1);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x88, 1);
 	d2_DrawDepthIndex++;
 }

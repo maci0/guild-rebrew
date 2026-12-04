@@ -25,7 +25,7 @@ typedef struct {
 } Cfg;
 
 extern struct VFS_DIR* vfs_RootDir;
-extern int g_6b8484;
+extern int d3_MegaCamera;
 extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 extern int d3_ActiveScene;
@@ -64,7 +64,7 @@ void __cdecl d3_SaveScene(const char* name, void* stream)
 		}
 	}
 	vfs_WriteInt(s, 0x3a6c00bb);
-	vfs_WriteCString(s, g_6b8484);
+	vfs_WriteCString(s, d3_MegaCamera);
 	vfs_WriteInt32(s, 0.0f);
 	vfs_WriteVec3(s, &d3_SceneAmbientColor);
 	vfs_WriteVec3(s, &d3_SceneLightingVec);

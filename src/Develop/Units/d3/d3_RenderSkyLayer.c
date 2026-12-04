@@ -1,6 +1,6 @@
 extern void * d3d_Device;
 extern int d3d_LastResult;
-extern void * g_6b5de0;
+extern void * d3_Direct3DDevice8;
 #if defined(REBREW_GOLD)
 void __cdecl d3d_LogResultError(const char*, int, const char*);
 void __cdecl d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
@@ -95,7 +95,7 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 		if (((unsigned char*) layer)[0x2a] == 0) {
 			return 1;
 		}
-		obj = g_6b5de0;
+		obj = d3_Direct3DDevice8;
 		vt = (char*) *(int*) obj;
 		(*(void (__stdcall**) (void*, int, int)) (vt + 0xf4))(obj, 0,
 			*(int*) (*(int*) (layer + 0x1c) + 0x50));
@@ -144,7 +144,7 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 		obj = *(void**) dome;
 		(*(void (__stdcall**) (void*)) (*(int*) obj + 0x30))(obj);
 		if (*(int*) (dome + 0xc) != 0 && *(int*) (dome + 0x10) != 0) {
-			obj = g_6b5de0;
+			obj = d3_Direct3DDevice8;
 			vt = (char*) *(int*) obj;
 			(*(void (__stdcall**) (void*, int, int, int, int, int)) (vt + 0x11c))(obj, 4,
 				0, *(int*) (dome + 0xc), 0, *(int*) (dome + 0x10) / 3);

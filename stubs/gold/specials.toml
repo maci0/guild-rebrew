@@ -2165,3 +2165,12 @@ impl = ""
 
 [specials.d2_RunWechselGebuehrenDialog]
 impl = ""
+
+[specials.d2_DrawPersonTile]
+impl = ""
+
+[specials.d2_PopulateOwnerBuildingList]
+impl = ""
+
+[specials.d2_DrawLawCandidateStatus]
+impl = ""

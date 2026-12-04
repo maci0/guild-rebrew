@@ -1,4 +1,4 @@
-extern void * g_6b5de0;
+extern void * d3_Direct3DDevice8;
 extern void* d3_RainVertexBuffer;
 extern void* d3_SnowVertexBuffer;
 
@@ -15,10 +15,10 @@ void __cdecl d3_CreateRenderVertexBuffers(void)
 	void* obj;
 	fcn_00418680_vtbl* vt;
 
-	obj = g_6b5de0;
+	obj = d3_Direct3DDevice8;
 	vt = (fcn_00418680_vtbl*) *(int**) obj;
 	vt->setup(obj, 0xa00, 0x208, 0x44, 0, (int) &d3_RainVertexBuffer);
-	obj = g_6b5de0;
+	obj = d3_Direct3DDevice8;
 	vt = (fcn_00418680_vtbl*) *(int**) obj;
 	vt->setup(obj, 0x1500, 0x208, 0x144, 0, (int) &d3_SnowVertexBuffer);
 }

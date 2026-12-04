@@ -1,7 +1,7 @@
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
 
 char g_gap_10035878[8] = {0};
-int g_current_year = 0;
+int gm_CurrentYear = 0;
 unsigned short g_current_hour = 0;
 char g_gap_10035886 = 0;
 char g_gap_10035887 = 0;

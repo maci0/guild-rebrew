@@ -65,7 +65,7 @@ extern signed char g_772510;
 extern int d2_CenterX;
 extern int d2_DialogCenterY;
 extern int d2_ScreenSurface;
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern int g_67dab8;
 #include "Develop/Units/d2.v1/d2_surface.h"
 #include "Develop/Units/d2.v1/d2_capacity.h"
@@ -430,7 +430,7 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	d2_ScreenSurface = 0;
 	*(int*) (info + 4) = g_14ce860;
 	*(int*) (info + 8) = g_14ce864;
-	(*(void (__stdcall**) (void*, int, int, void*)) (*(char**) g_6b5de0 + 0x40))(g_6b5de0, 0, 0, info + 0x24);
+	(*(void (__stdcall**) (void*, int, int, void*)) (*(char**) d3_Direct3DDevice8 + 0x40))(d3_Direct3DDevice8, 0, 0, info + 0x24);
 	d2_ScreenSurface = d2_CreateSurface(info, 4);
 	if (!d2_ScreenSurface) {
 		return 0;

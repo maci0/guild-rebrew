@@ -55,7 +55,7 @@ extern int cut_StartTick;
 extern char g_14cf71d;
 extern char g_14cf738;
 extern int sv_SelectedBuilding;
-extern int g_6b5de0;
+extern int d3_Direct3DDevice8;
 extern char g_1052be0[];
 extern char gm_ClientModeFlags;
 extern unsigned char io_LastKeyScancode;
@@ -450,7 +450,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 		d2_DrawStatusBannerText();
 		d2_UpdateMouseCursorOffset();
 		d2_FlushQueuedQuads(0, 0, 0);
-		(*(void (__stdcall **) (int, int)) (*(int *) g_6b5de0 + 0xa0))(g_6b5de0, (int) g_1052be0);
+		(*(void (__stdcall **) (int, int)) (*(int *) d3_Direct3DDevice8 + 0xa0))(d3_Direct3DDevice8, (int) g_1052be0);
 		d2_ResetDrawState();
 	} else if (d2_InsideBuildingActive != 0) {
 		d2_SweepFadeOverlays();

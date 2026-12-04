@@ -82,9 +82,15 @@ int __cdecl d2_DrawPersonTile(int x, int y, int win, D2_PERSON_TILE_SEL* selecti
 		if (*(int*) (selection->e + 0x210) == ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id)
 			d2_AddElementToWindow(((D2_TILE_SPRITE_DEF*)d2_FileObjTable)[1498].w + x, y, 0x6d3, d2_CurrentWindowId);
 		if (selection->f30 != 0) {
+#if defined(REBREW_GOLD)
+			((D2_CONTROL_GOLD*) g_00f8f080)[selection->tile].value_04c = 1;
+			((D2_CONTROL_GOLD*) g_00f8f080)[selection->tile].flags_1c0 = 3;
+			*(char**) ((D2_CONTROL_GOLD*) g_00f8f080)[selection->tile].unknown_2e8 = selection->e;
+#else
 			((D2_CONTROL_TL*) d2_Controls)[selection->tile].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[selection->tile].flags_1d0 = 3;
 			((D2_CONTROL_TL*) d2_Controls)[selection->tile].associated_object = selection->e;
+#endif
 		}
 		if (selection->e[2] == 5 || selection->e[2] == 6 || selection->e[2] == 7)
 			d2_AddElementToWindow(x - 0x20, y, *(int*) (selection->e + 0x54), d2_CurrentWindowId);

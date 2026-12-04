@@ -10,7 +10,7 @@ extern int hst_HistoryTextCursor;
 #define g_67fca8 hst_HistoryTextCursor
 extern int hst_HistoryTextSize;
 #define g_67fca4 hst_HistoryTextSize
-#define gm_GameTime (*(pos14_7f4c00*) &g_current_year)
+#define gm_GameTime (*(pos14_7f4c00*) &gm_CurrentYear)
 #endif
 
 /* ADDRESS: GOLDTL 0x004b3720 */

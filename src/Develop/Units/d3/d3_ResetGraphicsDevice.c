@@ -1,4 +1,4 @@
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern char d3d_PresentParams[];
 
 
@@ -15,8 +15,8 @@ char __cdecl d3_ResetGraphicsDevice(void)
 	int hr;
 
 	hr = 0x80004005;
-	if (((int*)g_6b5de0) != 0) {
-		hr = (*(D3_DEVICE_RESET_VTBL**) ((int*)g_6b5de0))->fn(((int*)g_6b5de0), d3d_PresentParams);
+	if (((int*)d3_Direct3DDevice8) != 0) {
+		hr = (*(D3_DEVICE_RESET_VTBL**) ((int*)d3_Direct3DDevice8))->fn(((int*)d3_Direct3DDevice8), d3d_PresentParams);
 	}
 	return hr == 0;
 }

@@ -16,6 +16,6 @@ struct D3D_DEVICE_VIEW {
 	D3D_DEVICE_VTABLE_VIEW* vtbl;
 };
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 
 #endif

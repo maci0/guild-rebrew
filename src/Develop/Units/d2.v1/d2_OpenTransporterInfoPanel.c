@@ -30,7 +30,11 @@ extern int g_6a25d4;
 extern int g_6b5c48;
 
 unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
+#ifdef REBREW_GOLD
+int __cdecl d2_LoadForm(short a, int b, char* s);
+#else
 int __cdecl d2_LoadForm(int a, int b, char* s);
+#endif
 void __cdecl d2_SetForm(int h, int mode);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
@@ -39,15 +43,18 @@ int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
-	char pad00[0x0c];
-	int width;
-	char pad10[0x3cc - 0x10];
+	char pad00[0x08];
+	short width;
+	char pad0a[0x3c4 - 0x0a];
 } D2_WIN;
 typedef struct D2_CONTROL_TL {
-	char pad00[0x5c];
+	char pad00[0x4c];
 	int value_05c;
-	char pad60[0x2f4 - 0x60];
+	char pad50[0x2ec - 0x50];
 } D2_CONTROL_TL;
+#define FORM_BASE_X g_00fb9072
+#else
+#define FORM_BASE_X g_1040494
 #endif
 
 /* ADDRESS: GOLDDE 0x00516de0 */
@@ -60,7 +67,7 @@ void __cdecl d2_OpenTransporterInfoPanel(unsigned short* e)
 	if (g_6a25b8 == -1) {
 		parent = gm_ResolveParentEntity(e);
 		if (parent != 0) {
-			g_6a25b8 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2f80);
+			g_6a25b8 = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, g_6a2f80);
 			d2_SetForm(g_6a25b8, 1);
 			io_AppendText(g_6a2f74, *parent, *e * 2 + 0x9a8);
 			d2_SetForm(g_6a25b8, 0);

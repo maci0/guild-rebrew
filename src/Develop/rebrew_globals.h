@@ -65,7 +65,7 @@ extern char g_query_flag1; /* 0x1003545C */
 extern char g_query_flag2; /* 0x1003545D */
 extern char g_query_flag3; /* 0x1003545E */
 extern unsigned short* gm_QueryCursor; /* 0x10035468 */
-extern int g_current_year; /* 0x10035880 */
+extern int gm_CurrentYear; /* 0x10035880 */
 /* ADDRESS: SERVER 0x10035884 */
 extern unsigned short g_current_hour; /* 0x10035884 */
 /* ADDRESS: SERVER 0x10035888 */

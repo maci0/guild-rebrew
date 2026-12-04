@@ -291,7 +291,7 @@ extern unsigned char* g_query_filter_base;
  * Incomplete [] does not emit; sized arrays broke .text layout. */
 extern unsigned short* g_entity_table_end;
 
-extern int g_current_year;
+extern int gm_CurrentYear;
 
 extern unsigned short g_current_hour;
 
@@ -978,7 +978,7 @@ int __cdecl gm_Open(char* map_id)
  * standalone compile, so it follows gm_Open. */
 void __cdecl gm_GetGameTime(struct blk14* out)
 {
-	*out = *(struct blk14*) &g_current_year;
+	*out = *(struct blk14*) &gm_CurrentYear;
 }
 
 /* ADDRESS: GOLDDE 0x004ec9c0 */
@@ -2154,7 +2154,7 @@ char* __cdecl gm_AllocObjekt(int parent_id, int type, int param3)
 		*(int*) extra = -1;
 		*(int*) (slot + 0x20) = -1;
 		*(int*) (slot + 0x24) = -1;
-		*(int*) (slot + 0x28) = g_current_year - 1;
+		*(int*) (slot + 0x28) = gm_CurrentYear - 1;
 		break;
 	case 0x12d:
 		*(int*) extra = -1;
@@ -3018,7 +3018,7 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 5:
 	case 6:
 	case 7:
-		*(struct blk14*) (geb + 0x69) = *(struct blk14*) &g_current_year;
+		*(struct blk14*) (geb + 0x69) = *(struct blk14*) &gm_CurrentYear;
 		if ((unsigned short) owner != 0xffff)
 			*(int*) (geb + 0x65) =
 			    *(int*) ((char*) g_slot_table + 4 + (unsigned short) owner * 0x21c);
@@ -3852,7 +3852,7 @@ void __cdecl gm_KillSpieler(unsigned int index, int arg2)
 	entity_id = *(int*) (entity + 4);
 	if (*(unsigned char*) (entity + 2) != 0xf) {
 		entity[8] = 0;
-		*(short*) (entity + 0x28) = *(short*) &g_current_year;
+		*(short*) (entity + 0x28) = *(short*) &gm_CurrentYear;
 		gm_InitEntityIfValid((short*) entity);
 		entity[2] = 0xf;
 	}
@@ -5055,7 +5055,7 @@ void __cdecl gm_GetEntityDate(char* entity, PACKED_TIME* out)
 	unsigned int seed;
 	int year;
 
-	time = *(struct blk14*) &g_current_year;
+	time = *(struct blk14*) &gm_CurrentYear;
 	year = time.a;
 	if (entity[8] == 0) {
 		year = *(short*) (entity + 0x28);

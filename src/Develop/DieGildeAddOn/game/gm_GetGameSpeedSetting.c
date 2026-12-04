@@ -1,10 +1,10 @@
-extern char g_68a9cc[];
+extern char cm_GameSpeedSetting[];
 /* ADDRESS: GOLDTL 0x004c48f0 */
 int __cdecl gm_GetGameSpeedSetting(void)
 {
 #if defined(REBREW_GOLD)
-	return *(int*) g_68a9cc;
+	return *(int*) cm_GameSpeedSetting;
 #else
-	return *(int*) g_68a9cc;
+	return *(int*) cm_GameSpeedSetting;
 #endif
 }

@@ -2,7 +2,7 @@ extern int g_67fca8;
 extern int g_67fca4;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
-extern int g_current_year;
+extern int gm_CurrentYear;
 extern int hst_HistoryTextCursor;
 extern int hst_HistoryTextSize;
 
@@ -12,7 +12,7 @@ void __cdecl hst_ParseText_Real(char* out, int pos);
 #if defined(REBREW_GOLD)
 #define g_67fca8 hst_HistoryTextCursor
 #define g_67fca4 hst_HistoryTextSize
-#define gm_GameTime g_current_year
+#define gm_GameTime gm_CurrentYear
 #endif
 
 /* ADDRESS: GOLDTL 0x004b33c0 */

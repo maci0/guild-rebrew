@@ -72,7 +72,7 @@ void __cdecl d3_PreloadLowPolyAnims(char*, int, ...);
 #endif
 
 
-extern char* tp_ch_ActionQueue;
+extern char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDDE 0x00404490 */
 CH_QUEUE_SLOT* __cdecl ch_GetFreeQueueEntry(void)
@@ -80,14 +80,14 @@ CH_QUEUE_SLOT* __cdecl ch_GetFreeQueueEntry(void)
 	int i;
 
 	for (i = 0; i < 2000;) {
-		if (((CH_QUEUE_SLOT*)tp_ch_ActionQueue)[i++].belegt == 0) {
+		if (((CH_QUEUE_SLOT*)ch_ActionQueuePool)[i++].belegt == 0) {
 			break;
 		}
 	}
 	if (i >= 2000) {
 		return 0;
 	}
-	return &((CH_QUEUE_SLOT*)tp_ch_ActionQueue)[i - 1];
+	return &((CH_QUEUE_SLOT*)ch_ActionQueuePool)[i - 1];
 }
 
 

@@ -5,7 +5,7 @@
 #include <string.h>
 extern unsigned int d3_DisplayAdapterCount;
 extern unsigned char d3_WindowedModeFlag;
-extern char d3d_PresentParams[]; extern void * g_6b5de0;
+extern char d3d_PresentParams[]; extern void * d3_Direct3DDevice8;
 typedef int (__cdecl *INDEXFN)(int count, int ptr);
 typedef int (__stdcall *VTBLFN)(void *self, int a, int b, int c, int d,
 	void *rec, int *out);
@@ -99,46 +99,46 @@ char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned c
 	ok = *(unsigned int *) (rec + 0x4cc) >= 8
 		&& (*(unsigned int *) (rec + 0x4c8) & 8)
 		&& (*(unsigned int *) (rec + 0x4c8) & 0x10);
-	*(int *) &g_6b5de0 = 0;
+	*(int *) &d3_Direct3DDevice8 = 0;
 	if (ok) {
 		(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 			(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x50,
-			(void *) &d3d_PresentParams, (int *) &g_6b5de0);
-		if (*(int *) &g_6b5de0)
+			(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
+		if (*(int *) &d3_Direct3DDevice8)
 			goto success;
 		if (triple_buffer) {
 			(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 				(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x50,
-				(void *) &d3d_PresentParams, (int *) &g_6b5de0);
-			if (*(int *) &g_6b5de0)
+				(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
+			if (*(int *) &d3_Direct3DDevice8)
 				goto success;
 		}
 		*(int *) 0x14ce82c = triple_buffer + 1;
 		(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 			(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x40,
-			(void *) &d3d_PresentParams, (int *) &g_6b5de0);
-		if (*(int *) &g_6b5de0)
+			(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
+		if (*(int *) &d3_Direct3DDevice8)
 			goto success;
 		if (triple_buffer) {
 			(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 				(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x40,
-				(void *) &d3d_PresentParams, (int *) &g_6b5de0);
-			if (*(int *) &g_6b5de0)
+				(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
+			if (*(int *) &d3_Direct3DDevice8)
 				goto success;
 		}
 	}
 	*(int *) 0x14ce82c = triple_buffer + 1;
 	(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 		(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x20,
-		(void *) &d3d_PresentParams, (int *) &g_6b5de0);
-	if (*(int *) &g_6b5de0)
+		(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
+	if (*(int *) &d3_Direct3DDevice8)
 		goto success;
 	if (!triple_buffer)
 		goto done;
 	(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 		(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x20,
-		(void *) &d3d_PresentParams, (int *) &g_6b5de0);
-	if (!*(int *) &g_6b5de0)
+		(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
+	if (!*(int *) &d3_Direct3DDevice8)
 		goto done;
 success:
 	ccnt = 0xd4;
@@ -186,5 +186,5 @@ success:
 	*(int *) 0x14ce72c = 1;
 	d3_RestoreDeviceResources();
 done:
-	return *(int *) &g_6b5de0 != 0;
+	return *(int *) &d3_Direct3DDevice8 != 0;
 }

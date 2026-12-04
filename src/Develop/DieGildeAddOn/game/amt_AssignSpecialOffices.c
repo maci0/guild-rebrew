@@ -37,7 +37,7 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern int g_current_year;
+extern int gm_CurrentYear;
 extern unsigned char g_slot_table[414720];
 
 int __cdecl amt_FindOfficeSlotByType(int id, int* out);
@@ -55,7 +55,7 @@ void __cdecl amt_SendSpecialOfficeSlot(int a1);
 #define g_664e10 ((int*)0x5edb78)
 #define g_664e34 ((int*)0x5edb9c)
 #define gm_EntitySlotTable ((char*) g_slot_table)
-#define gm_GameTime g_current_year
+#define gm_GameTime gm_CurrentYear
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
 #else
 #endif

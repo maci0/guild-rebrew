@@ -7,14 +7,14 @@ struct blk14 {
 };
 #pragma pack(pop)
 
-extern struct blk14 g_current_year;
+extern struct blk14 gm_CurrentYear;
 
 /* ADDRESS: GOLD 0x0054c710 */
 void __cdecl he_InitTimedActionState(char *p)
 {
 	int z;
 
-	*(struct blk14 *)(p + 0x52) = g_current_year;
+	*(struct blk14 *)(p + 0x52) = gm_CurrentYear;
 	z = 0;
 	*(short *)(p + 0x56) = 10;
 	*(int *)(p + 0x58) = z;

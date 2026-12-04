@@ -421,9 +421,9 @@ done_loop:
 	loc.screen.bottom = d2_ScreenHeight;
 	loc.uv[0] = 0.0f;
 	loc.uv[1] = 1.0f;
-	(*(void (__stdcall **)(void*, void*)) ((int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0xa0))(g_6b5de0, &loc.screen);
+	(*(void (__stdcall **)(void*, void*)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0xa0))(d3_Direct3DDevice8, &loc.screen);
 	if (clearAll) {
-		(*(void (__stdcall **)(void*, int, void*, int, int, float, int)) ((int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0x90))(g_6b5de0, 0, 0, 1, 0, 1.0f, 0);
+		(*(void (__stdcall **)(void*, int, void*, int, int, float, int)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x90))(d3_Direct3DDevice8, 0, 0, 1, 0, 1.0f, 0);
 	}
 	else {
 		n = 0;
@@ -442,7 +442,7 @@ done_loop:
 			n++;
 		}
 		if (n) {
-			(*(void (__stdcall **)(void*, int, void*, int, int, float, int)) ((int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0x90))(g_6b5de0, n, u.clip, 1, 0, 1.0f, 0);
+			(*(void (__stdcall **)(void*, int, void*, int, int, float, int)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x90))(d3_Direct3DDevice8, n, u.clip, 1, 0, 1.0f, 0);
 		}
 	}
 	if ((*(int *)&g_7725a8)) {

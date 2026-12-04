@@ -92,9 +92,9 @@ void __cdecl d3_RenderPlanarReflections(Ent* e)
 	fcn_005ed45f((Mat*) g_1040cc0, &p);
 	fcn_005ebea2((Mat*) g_1040c80, 0, (Mat*) g_1040cc0);
 	D3DXMatrixTranspose((Mat*) g_1040c80, (Mat*) g_1040c80);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x16, 2);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
 	g_6b8000 = 1;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
 	g_6b8000 = 0;
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x16, 3);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
 }

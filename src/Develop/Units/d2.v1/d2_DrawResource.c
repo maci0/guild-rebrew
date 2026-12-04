@@ -65,19 +65,24 @@ int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 			case 4:
 				d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
 				break;
-			case 5:
-			case 8:
-				d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, (base != -1) ? (unsigned char) (base - idx) : 0);
-				break;
 			case 17:
 				((void (__cdecl *)(int, int, int, int)) 0x541cb0)(x, y, surface, result);
+				break;
+			case 5:
+			case 8:
+				if (base != -1) {
+					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, (unsigned char)(base - idx));
+				} else {
+					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
+				}
 				break;
 			}
 			d2_AddDirtyRect((short) x, (short) y, ((Rec*)d2_FileObjTable)[idx].w, ((Rec*)d2_FileObjTable)[idx].h);
 			d3_UnlockSurfaceHandle((void*) surface);
 		}
 	}
-	return result;
+
+	/* Gold callers discard EAX; native has no result return. */
 #else
 	result = 0;
 	if (idx <= g_772504) {

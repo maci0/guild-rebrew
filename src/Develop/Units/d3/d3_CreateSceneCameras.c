@@ -1,4 +1,4 @@
-extern int g_6b8484;
+extern int d3_MegaCamera;
 extern char* d3_TopViewCamera;
 extern char* d3_FrontViewCamera;
 extern char* d3_SideViewCamera;
@@ -25,10 +25,10 @@ void __cdecl d3_RegisterSceneObjectTl(char* o);
 /* ADDRESS: GOLDDE 0x0043c320 */
 void __cdecl d3_CreateSceneCameras(void)
 {
-	(*(char**)&g_6b8484) = d3_SpawnObject(3, s_67a9ac);
-	d3_SetNodePositionXYZ((*(char**)&g_6b8484), 0.0f, 0.0f, -256.0f);
-	d3_SetObjectEulerRotation((*(char**)&g_6b8484), 0.0f, 0.0f, 0.0f);
-	d3_RegisterSceneObjectTl((*(char**)&g_6b8484));
+	(*(char**)&d3_MegaCamera) = d3_SpawnObject(3, s_67a9ac);
+	d3_SetNodePositionXYZ((*(char**)&d3_MegaCamera), 0.0f, 0.0f, -256.0f);
+	d3_SetObjectEulerRotation((*(char**)&d3_MegaCamera), 0.0f, 0.0f, 0.0f);
+	d3_RegisterSceneObjectTl((*(char**)&d3_MegaCamera));
 	if (g_6b8004 != 0) {
 		d3_TopViewCamera = d3_SpawnObject(3, s_67a9c4);
 		d3_SetNodePositionXYZ(d3_TopViewCamera, 0.0f, 256.0f, 0.0f);

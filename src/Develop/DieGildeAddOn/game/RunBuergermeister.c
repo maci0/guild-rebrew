@@ -26,7 +26,7 @@ int __cdecl RunBuergermeister(char* objekt, char* ziel, char* aktion)
         *(int*) (paket + 8) = *(int*) (objekt + 4);
         *(int*) (paket + 0xc) = *(int*) (aktion + 4);
         paket[0x36] = 1;
-        *(int*) (paket + 0x28) = g_current_year;
+        *(int*) (paket + 0x28) = gm_CurrentYear;
         *(int*) (paket + 0x2c) = gm_GameTimeHour;
         *(int*) (paket + 0x30) = gm_GameTimeSliceDword;
         *(short*) (paket + 0x34) = gm_GameTimeTailWord;

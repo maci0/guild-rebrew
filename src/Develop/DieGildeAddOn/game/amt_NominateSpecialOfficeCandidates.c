@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char g_entity_base[];
-extern int g_current_year;
+extern int gm_CurrentYear;
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;
@@ -33,7 +33,7 @@ int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char fla
 #define ADDR_664E34 0x664e34
 #endif
 #if defined(REBREW_GOLD)
-#define OFFICE_TIME g_current_year
+#define OFFICE_TIME gm_CurrentYear
 #define OFFICE_ENTITY_BASE 0x770b80
 #else
 #define OFFICE_TIME gm_GameTime.a

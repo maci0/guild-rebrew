@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-extern char* tp_ch_ActionQueue;
+extern char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDTL 0x00402b80 */
 int __cdecl ch_CountOccupiedQueueSlots(void)
@@ -8,7 +8,7 @@ int __cdecl ch_CountOccupiedQueueSlots(void)
 	int count;
 	int i;
 
-	base = (CH_QUEUE_SLOT*) tp_ch_ActionQueue;
+	base = (CH_QUEUE_SLOT*) ch_ActionQueuePool;
 	count = 0;
 	for (i = 0; i < 2000; i++) {
 		if ((base++)->belegt != 0) {

@@ -3752,7 +3752,7 @@ extern char* g_entity_type_table;
 #define GUILD_PREFIX_DWORD (*(int*)0x5f8b10)
 #define GUILD_ASSET_FORMAT ((char*)0x600444)
 #define GUILD_ASSET_ROOT ((char*)0x75dca0)
-#define GUILD_DATE_DWORD g_current_year
+#define GUILD_DATE_DWORD gm_CurrentYear
 #define GUILD_NO_PLOT ((char*)0x60f0fc)
 #define GUILD_OFFICE_START ((char*)amt_OfficeSlots + 0x360)
 #define GUILD_OFFICE_END ((int)amt_OfficeSlots)

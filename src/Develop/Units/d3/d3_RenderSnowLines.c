@@ -76,7 +76,7 @@ typedef struct {
 	char *unk90;
 } Lines;
 
-extern void *g_6b5de0;
+extern void *d3_Direct3DDevice8;
 extern VBuf *g_6b5cb8;
 extern volatile int gm_GameTicks;
 
@@ -125,9 +125,9 @@ void __cdecl d3_RenderSnowLines(Lines *l)
 	d3_UpdateSnowFlakes(l, dt);
 	d3_BeginScenePass(0, 0, 0);
 	d3_SetRenderMaterialState(0x7f, 1, 0, 0, 0);
-	((Device*)g_6b5de0)->vtbl->SetVertexShader((g_6b5de0), 0x144);
-	((Device*)g_6b5de0)->vtbl->SetStreamSource((g_6b5de0), 0, g_6b5cb8, 0x1c);
-	((Device*)g_6b5de0)->vtbl->SetIndices((g_6b5de0), 0, *(unsigned int *)(l->unk90 + 0x50));
+	((Device*)d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x144);
+	((Device*)d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, g_6b5cb8, 0x1c);
+	((Device*)d3_Direct3DDevice8)->vtbl->SetIndices((d3_Direct3DDevice8), 0, *(unsigned int *)(l->unk90 + 0x50));
 	k = 0;
 	for (i = 0, s = l->segs; i < l->count; s++, i++) {
 			if (k == 0) {
@@ -160,13 +160,13 @@ void __cdecl d3_RenderSnowLines(Lines *l)
 			k++;
 			if (k >= 0xc0) {
 				g_6b5cb8->vtbl->Unlock(g_6b5cb8);
-				((Device*)g_6b5de0)->vtbl->DrawPrimitive((g_6b5de0), 4, 0, k / 3);
+				((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 4, 0, k / 3);
 				k = 0;
 			}
 		}
 	if (k != 0) {
 		g_6b5cb8->vtbl->Unlock(g_6b5cb8);
-		((Device*)g_6b5de0)->vtbl->DrawPrimitive((g_6b5de0), 4, 0, k / 3);
+		((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 4, 0, k / 3);
 	}
 	d3_EndScenePass();
 }

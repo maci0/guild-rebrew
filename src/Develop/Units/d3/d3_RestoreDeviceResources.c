@@ -29,7 +29,7 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern void* g_6b5de4;
 extern void* g_6b5df4;
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
@@ -38,11 +38,11 @@ long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 int __cdecl d3_RestoreDeviceResources(void)
 {
 	if ((*(Font**)&g_6b5de4) == 0) {
-		D3DXCreateFont(((Device*)g_6b5de0), (HFONT) GetStockObject(0xc), &(*(Font**)&g_6b5de4));
+		D3DXCreateFont(((Device*)d3_Direct3DDevice8), (HFONT) GetStockObject(0xc), &(*(Font**)&g_6b5de4));
 	}
 	if ((*(Font**)&g_6b5de4) != 0) {
 		(*(Font**)&g_6b5de4)->vtbl->OnResetDevice((*(Font**)&g_6b5de4));
 	}
-	((Device*)g_6b5de0)->vtbl->CreateVertexBuffer((g_6b5de0), 0x500, 0x208, 0x44, 0, &g_6b5df4);
+	((Device*)d3_Direct3DDevice8)->vtbl->CreateVertexBuffer((d3_Direct3DDevice8), 0x500, 0x208, 0x44, 0, &g_6b5df4);
 	return d3_ApplyGammaRamp();
 }

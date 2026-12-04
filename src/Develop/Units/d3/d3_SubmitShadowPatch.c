@@ -42,7 +42,7 @@ typedef struct GOLDTL_TileUv {
 	float dv;                   /* 0x0c */
 } GOLDTL_TileUv;
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern unsigned char g_6b89bc;
 extern unsigned char g_1040600;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -188,12 +188,12 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 			count = (h + 1) * (w + 1);
 			*(int*) (s + 0x88) = count;
 			*(int*) (s + 0x8c) = h * w * 2;
-			device = *(GOLDTL_DeviceVtbl**) g_6b5de0;
-			device->CreateVertexBuffer(g_6b5de0,
+			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+			device->CreateVertexBuffer(d3_Direct3DDevice8,
 				(unsigned long) count * 0x18, 0x208, 0x142, 0,
 				(void**) (s + 0x80));
-			device = *(GOLDTL_DeviceVtbl**) g_6b5de0;
-			device->CreateIndexBuffer(g_6b5de0,
+			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+			device->CreateIndexBuffer(d3_Direct3DDevice8,
 				(unsigned long) *(int*) (s + 0x8c) * 6, 0x208, 0x65,
 				0, (void**) (s + 0x84));
 		}
@@ -237,11 +237,11 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 	if (*(void**) (s + 0x84) == 0) {
 		*(int*) (s + 0x88) = 4;
 		*(int*) (s + 0x8c) = 2;
-		device = *(GOLDTL_DeviceVtbl**) g_6b5de0;
-		device->CreateVertexBuffer(g_6b5de0, 0x60, 0x208, 0x142, 0,
+		device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+		device->CreateVertexBuffer(d3_Direct3DDevice8, 0x60, 0x208, 0x142, 0,
 			(void**) (s + 0x80));
-		device = *(GOLDTL_DeviceVtbl**) g_6b5de0;
-		device->CreateIndexBuffer(g_6b5de0,
+		device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+		device->CreateIndexBuffer(d3_Direct3DDevice8,
 			(unsigned long) *(int*) (s + 0x8c) * 6, 0x208, 0x65, 0,
 			(void**) (s + 0x84));
 	}

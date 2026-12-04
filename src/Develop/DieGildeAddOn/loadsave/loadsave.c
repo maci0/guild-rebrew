@@ -2745,7 +2745,7 @@ int srv_RecvGame(void)
 	*(int*) &g_entity_table_end = 0;
 	if (ls_ReadVfsDataChecked((void*) &gm_NextObjectId, 4, 1, file_handle) == 0
 		|| ls_ReadVfsDataChecked((void*) &g_chain_id_start, 4, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &g_current_year, 0xe, 1, file_handle) == 0
+		|| ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0
 		|| ls_ReadVfsDataChecked((void*) &g_current_season, 1, 1, file_handle) == 0
 		|| ls_ReadVfsDataChecked((void*) &g_entity_table_end, 4, 1, file_handle) == 0
 		|| ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0

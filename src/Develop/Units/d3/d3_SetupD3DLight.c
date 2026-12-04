@@ -109,6 +109,6 @@ char __cdecl d3_SetupD3DLight(int index, char* e, float scale, float* m4, float*
 	light.Diffuse.g = power * *(float*) (e + 0x60);
 	light.Diffuse.b = power * *(float*) (e + 0x64);
 	light.Diffuse.a = 1.0f;
-	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[6])((g_6b5de0), index & 0x7fffffff, &light);
+	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[6])((d3_Direct3DDevice8), index & 0x7fffffff, &light);
 	return 1;
 }

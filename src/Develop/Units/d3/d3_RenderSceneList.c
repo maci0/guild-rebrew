@@ -30,13 +30,13 @@ void __cdecl d3_RenderSceneList(void)
 	char* p;
 	char* next;
 
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8d, 1);
-	((SetStreamSourceFn) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x14c / 4])(((D3D_DEVICE_VIEW*)g_6b5de0), 0, tp_d3_RenderVertexBuffer, g_6b8714);
-	((SetVertexShaderFn) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x130 / 4])((g_6b5de0), g_6b8710);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8d, 1);
+	((SetStreamSourceFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])(((D3D_DEVICE_VIEW*)d3_Direct3DDevice8), 0, tp_d3_RenderVertexBuffer, g_6b8714);
+	((SetVertexShaderFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x130 / 4])((d3_Direct3DDevice8), g_6b8710);
 	for (p = d3_SceneRenderListHead; p != g_1040640; p = next) {
 		next = *(char**) (p + 0x314);
 		d3_UpdateAndRenderEffect(p);
 	}
-	((SetStreamSourceFn) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x14c / 4])((g_6b5de0), 0, 0, 0);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8d, 0);
+	((SetStreamSourceFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])((d3_Direct3DDevice8), 0, 0, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8d, 0);
 }

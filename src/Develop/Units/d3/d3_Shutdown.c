@@ -113,7 +113,7 @@ extern char g_6b8018;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern Slot_1043340 g_1043340[64];
-extern int g_6b8484;
+extern int d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
 extern int g_6b8064;
@@ -152,7 +152,7 @@ void __cdecl d3_Shutdown(void)
 			while (d3_ObjectListHead != d3_SceneObjectSentinel) {
 				d3_DisposeObject(d3_ObjectListHead);
 			}
-			g_6b8484 = 0;
+			d3_MegaCamera = 0;
 			while (d3_SceneRenderListHead != g_1040640) {
 				d3_FreeMeshObject(d3_SceneRenderListHead);
 			}

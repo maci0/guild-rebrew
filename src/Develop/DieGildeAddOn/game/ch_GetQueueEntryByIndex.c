@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
-extern char* tp_ch_ActionQueue;
+extern char* ch_ActionQueuePool;
 
 typedef char slot_size_must_be_404[(sizeof(CH_QUEUE_SLOT) == 0x194) ? 1 : -1];
 
@@ -10,5 +10,5 @@ CH_QUEUE_SLOT* __cdecl ch_GetQueueEntryByIndex(int index)
 {
     if (index == -1)
         return 0;
-    return &((CH_QUEUE_SLOT*)tp_ch_ActionQueue)[index];
+    return &((CH_QUEUE_SLOT*)ch_ActionQueuePool)[index];
 }

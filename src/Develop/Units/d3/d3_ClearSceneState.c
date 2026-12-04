@@ -37,7 +37,7 @@ extern VECTOR3 d3_SceneLightingVec;
 VECTOR3 d3_SceneAmbientColor = { 200.0f };
 extern Pal_1041d20 g_1041d20[6];
 extern char g_1041d80[];
-extern int g_6b8484;
+extern int d3_MegaCamera;
 extern char* d3_SideViewCamera;
 extern char* d3_FrontViewCamera;
 extern char* d3_TopViewCamera;
@@ -125,7 +125,7 @@ void __cdecl d3_ClearSceneState(void)
 			rep movsb
 		}
 	}
-	g_6b8484 = 0;
+	d3_MegaCamera = 0;
 	(*(int*)&d3_SideViewCamera) = 0;
 	(*(int*)&d3_FrontViewCamera) = 0;
 	(*(int*)&d3_TopViewCamera) = 0;

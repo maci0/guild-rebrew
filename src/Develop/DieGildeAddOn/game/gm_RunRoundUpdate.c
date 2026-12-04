@@ -75,7 +75,7 @@ typedef struct ResetProto { unsigned char kind; unsigned char rest[0x24c]; } Res
 extern int g_6a3420; extern int g_774954; extern char g_774965; extern int nt_ClientSocket; extern int d2_SuppressOverlay; extern double g_662cc0;
 extern int g_1040480; extern int g_1040484; extern int g_1040488; extern int g_104048c;
 #if defined(REBREW_GOLD)
-extern short g_00fb9070; extern short g_00fb9072; extern int g_current_year;
+extern short g_00fb9070; extern short g_00fb9072; extern int gm_CurrentYear;
 #else
 extern int d2_ScreenHeight; extern int g_1040494;
 #endif
@@ -154,7 +154,7 @@ void __cdecl gm_RunRoundUpdate(void)
 		d2_SetForm(tmpVal, 1);
 		io_AppendText((char*) (0x7d));
 #if defined(REBREW_GOLD)
-		gm_PackGameTime((int) &g_current_year, timeBuf);
+		gm_PackGameTime((int) &gm_CurrentYear, timeBuf);
 #else
 		gm_PackGameTime((int) &gm_GameTime, timeBuf);
 #endif

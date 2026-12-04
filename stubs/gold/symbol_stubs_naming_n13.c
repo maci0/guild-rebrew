@@ -57,9 +57,7 @@ void __cdecl d2_DrawPersonCard(int a, int b, int c, int d, void* e, int f)
 {
 }
 
-void __cdecl d2_DrawPersonTile(int a, int b, int c, void* d)
-{
-}
+
 
 int __cdecl d2_FormatCurrencyString(int a, int b, char* c)
 {

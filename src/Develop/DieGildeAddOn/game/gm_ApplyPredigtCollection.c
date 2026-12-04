@@ -21,7 +21,8 @@ typedef struct
 {
 	char pad0[0x18];
 	int side;
-	char pad1c[8];
+	char pad1c[0x2c - 0x1c];
+	float fb;
 } PREDIGT_LAW_STAT;
 
 typedef struct
@@ -59,7 +60,6 @@ int __cdecl gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT*
 	PREDIGT_ENTITY* me;
 	PREDIGT_ENTITY* ent;
 	float v;
-	float fb;
 	float r;
 	int i;
 	int amt;
@@ -94,8 +94,8 @@ int __cdecl gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT*
 		}
 		if (!(gm_RandomFloat01() * 2.0f <= v))
 			continue;
-		fb = base;
-		amt = ((MAX(gm_CalcPersonWealth(ent->id) / fb * 160.0f, 0.0f) + 160.0f) * v);
+		st.fb = base;
+		amt = ((MAX(gm_CalcPersonWealth(ent->id) / st.fb * 160.0f, 0.0f) + 160.0f) * v);
 		total += amt;
 		cm_RequestTransferCurrencyNoKill(-1, ent->h, gm_ActiveTownIndex, amt);
 		count++;

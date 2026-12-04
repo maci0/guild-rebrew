@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern char* tp_ch_ActionQueue;
+extern char* ch_ActionQueuePool;
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -30,8 +30,8 @@ int __cdecl ch_AllocMap(float);
 /* ADDRESS: GOLDDE 0x0040ace0 */
 int __cdecl ch_InitActionQueue(void)
 {
-	tp_ch_ActionQueue = m_alloc(0xc5440, "ch:Open:ActionQueue");
-	if (tp_ch_ActionQueue == 0) {
+	ch_ActionQueuePool = m_alloc(0xc5440, "ch:Open:ActionQueue");
+	if (ch_ActionQueuePool == 0) {
 		return 0;
 	}
 	memset(((int*)ch_ActionDefinitions), 0, sizeof(int[0x4c0]));

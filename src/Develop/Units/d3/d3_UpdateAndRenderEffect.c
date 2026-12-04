@@ -66,8 +66,8 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 	}
 	d3_ComposeObserverMatrix((char*) obj + 0xe8,
 				 (char*) (~-((obj[0x2fc] & 0x20) != 0) & (unsigned int) d3_ActiveCamera), 0, matrix);
-	first = (int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl;
-	(*(int (__stdcall **) (int, int, float*)) (first + 0x94))((int) g_6b5de0, 0x100, matrix);
+	first = (int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl;
+	(*(int (__stdcall **) (int, int, float*)) (first + 0x94))((int) d3_Direct3DDevice8, 0x100, matrix);
 	if (cnt > 0) {
 		for (k = 0; k < cnt; k++) {
 			item = *(int *) (*(int *) (obj + 0x2c) + k * 4);
@@ -77,8 +77,8 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 				int vobj;
 
 
-				vidx = (int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl;
-				(*(int (__stdcall **) (int, int, int)) (vidx + 0xf4))((int) g_6b5de0, 0, *(int*) (item + 0x50));
+				vidx = (int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl;
+				(*(int (__stdcall **) (int, int, int)) (vidx + 0xf4))((int) d3_Direct3DDevice8, 0, *(int*) (item + 0x50));
 				color = (*(unsigned char *) (item + 0x5a) >> 1) & 1;
 				d3_SetRenderMaterialState(*(unsigned char*) (item + 0x58),
 							 *(unsigned char*) (item + 0x5a) & 1,
@@ -149,12 +149,12 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 						}
 					}
 					sum /= emitted;
-					(*(int (__stdcall **) (int, int, int)) ((int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0xc8))(
-						(int) g_6b5de0, 0x9a, *(int*) &sum);
+					(*(int (__stdcall **) (int, int, int)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0xc8))(
+						(int) d3_Direct3DDevice8, 0x9a, *(int*) &sum);
 				}
 				(*(int (__stdcall **) (int)) (*(int *) tp_d3_RenderVertexBuffer + 0x30))((int) tp_d3_RenderVertexBuffer);
-				(*(int (__stdcall **) (int, int, int, int)) ((int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl + 0x118))(
-					(int) g_6b5de0, 1, g_6b8718, emitted);
+				(*(int (__stdcall **) (int, int, int, int)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x118))(
+					(int) d3_Direct3DDevice8, 1, g_6b8718, emitted);
 				g_6b8718 += cnt;
 				*(int *) (*(int *) (obj + 0x2c) + k * 4) = 0;
 			}

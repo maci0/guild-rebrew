@@ -690,7 +690,7 @@ l_next:
 		g_00f8f080[f.v1c].f4c = 1;
 		i = he_StartHandlungSearch(2, 3, *(int*) (f.v20 + 2), 0, 0x11);
 		while (i != 0) {
-			*(int*) (i + 0x52) = g_current_year;
+			*(int*) (i + 0x52) = gm_CurrentYear;
 			*(int*) (i + 0x56) = gm_GameTimeHour;
 			*(int*) (i + 0x5a) = gm_GameTimeSliceDword;
 			*(short*) (i + 0x5e) = gm_GameTimeTailWord;
@@ -1668,7 +1668,7 @@ l_5bd26b:
 		/* 0x5bd32c: the 0x7f4c00 box record and its text */
 		f.vBC = gm_GameTimeHour;
 		f.vC0 = gm_GameTimeSliceDword;
-		f.vB8 = g_current_year;
+		f.vB8 = gm_CurrentYear;
 		*(short*) &f.vC4 = gm_GameTimeTailWord;
 		gm_AddTime((int) &f.vB8, 0, f.vCC * 4, 0);
 		gm_PackGameTime((int) &f.vB8, (int) &f.vC8);
@@ -1700,7 +1700,7 @@ l_5bd26b:
 				*(int*) (f.v210 + 0x58) =
 					*(int*) (gm_EntityIdField
 					         + gm_LocalPlayerSlot * 0x21c);
-				*(int*) (f.v210 + 0x78) = g_current_year;
+				*(int*) (f.v210 + 0x78) = gm_CurrentYear;
 				*(int*) (f.v210 + 0x7c) = gm_GameTimeHour;
 				*(int*) (f.v210 + 0x80) = gm_GameTimeSliceDword;
 				*(short*) (f.v210 + 0x84) = gm_GameTimeTailWord;

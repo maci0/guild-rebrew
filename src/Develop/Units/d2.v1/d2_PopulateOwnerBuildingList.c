@@ -57,9 +57,15 @@ int __cdecl d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 		io_FormatTextBuffer(buf, s_68be7c, v);
 		d2_ShowTxt(0x80, y + 0x1b, buf, d2_CurrentWindowId);
 		if (flag == 1 && cnt < n) {
+#if defined(REBREW_GOLD)
+			((D2_CONTROL_GOLD*) g_00f8f080)[h].value_04c = 1;
+			((D2_CONTROL_GOLD*) g_00f8f080)[h].flags_1c0 = 3;
+			*(char**) ((D2_CONTROL_GOLD*) g_00f8f080)[h].unknown_2e8 = e;
+#else
 			((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0 = 3;
 			((D2_CONTROL_TL*) d2_Controls)[h].associated_object = e;
+#endif
 			arr[cnt] = h;
 		}
 		cnt++;

@@ -92,7 +92,7 @@ extern short g_clock_copy_tail; /* 0x1003588c */
 extern int g_game_speed_value; /* 0x1002c3f0 */
 
 extern char g_module_path[0x104]; /* 0x101de9a0 */
-extern int g_current_year; /* 0x10035880 */
+extern int gm_CurrentYear; /* 0x10035880 */
 
 extern int srv_ShutdownRequested; /* 0x10034680 */
 extern int g_clock_copy_mid; /* 0x10035888 */
@@ -766,7 +766,7 @@ send_start_commands:
 			goto game_loop_network_io;
 		}
 
-		sim_AdvanceGameClock((int*) &g_current_year, 0, 1, 0);
+		sim_AdvanceGameClock((int*) &gm_CurrentYear, 0, 1, 0);
 		player_slot = (unsigned int*) g_connections;
 		do {
 			if (*player_slot != 0) {
@@ -775,7 +775,7 @@ send_start_commands:
 				 * Target writes it as [esp+0x30]; the buffer base is
 				 * esp+0x18 after the two argument pushes. */
 				sync_timer = *(unsigned int*) &g_current_hour;
-				sync_p0 = *(unsigned int*) &g_current_year;
+				sync_p0 = *(unsigned int*) &gm_CurrentYear;
 				sync_p2 = *(unsigned short*) &g_clock_copy_tail;
 				sync_p1 = *(unsigned int*) &g_clock_copy_mid;
 				*(unsigned int*) (cmd_buffer_primary + 0x10) = sync_p0;
@@ -818,9 +818,9 @@ send_start_commands:
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
-			sent_bytes = *(unsigned int*) &g_current_year + 1;
-			*(unsigned int*) &g_current_year = sent_bytes;
-			sim_SetSyncParams(&g_current_year, 6, 0, 0);
+			sent_bytes = *(unsigned int*) &gm_CurrentYear + 1;
+			*(unsigned int*) &gm_CurrentYear = sent_bytes;
+			sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0);
 		}
 
 		*(unsigned int*) &g_next_tick_time += *(unsigned int*) &g_game_speed_value;
@@ -1899,7 +1899,7 @@ void __cdecl srv_FormatStatDumpBegin(void)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1749, "srv_FormatStatDumpBegin(): enter", 1);
 #endif
-	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", g_current_year);
+	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", gm_CurrentYear);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1752, buf, 1);
@@ -1918,7 +1918,7 @@ void __cdecl srv_FormatStatIdentity(unsigned char* entity, char* out)
 	else
 		name = srv_EntityKindNames[entity[2]];
 	sprintf(out, "%i\t%i\t%i\t%s\t%s\t%i\t%s\t%i\t%s\t%s\t%s\t%s\t",
-	    g_current_year, *(int*) (entity + 4), *(unsigned short*) entity, name,
+	    gm_CurrentYear, *(int*) (entity + 4), *(unsigned short*) entity, name,
 	    entity + 0x30, entity[8], g_14a6544[entity[9]], *(unsigned short*) (entity + 0xa),
 	    g_14a6538[entity[0xc]], g_14a5770[entity[0xd]], g_14a57e0[entity[0x164]],
 	    g_14a5b54[entity[0x165]]);
@@ -2026,7 +2026,7 @@ void __cdecl srv_FormatStatDumpEnd(void)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1782, "srv_FormatStatDumpEnd(): enter", 1);
 #endif
-	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", g_current_year);
+	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", gm_CurrentYear);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1785, buf, 1);
@@ -2360,9 +2360,17 @@ void __cdecl srv_InitBuildingTypeTable(void)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d4020: addresses read from its body (D18) */
 #define ADDR_665190 0x618078
+#define OFFICE_STAT_BASE 0x617e20
+#define OFFICE_STAT_VALUE 0x617e24
+#define OFFICE_RANK_BASE 0x618080
+#define OFFICE_RANK_VALUE 0x618084
 #define ADDR_665260 0x618148
 #else
 #define ADDR_665190 0x665190
+#define OFFICE_STAT_BASE 0x664f38
+#define OFFICE_STAT_VALUE 0x664f3c
+#define OFFICE_RANK_BASE 0x665198
+#define OFFICE_RANK_VALUE 0x66519c
 #define ADDR_665260 0x665260
 #endif
 /* ADDRESS: GOLDTL 0x004e7990 */
@@ -2371,7 +2379,7 @@ float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQu
 {
 	float v;
 	Rec18_68da68 v9;
-	int v10[9];
+	unsigned int v10[9];
 	float bonus;
 	int i;
 	int j;
@@ -2383,10 +2391,10 @@ float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQu
 	v = 0.0f;
 	if (i > 0 && i < 7) {
 		j = 0;
-		tbl = (int*) 0x664f38;
+		tbl = (int*) OFFICE_STAT_BASE;
 		do {
 			if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == *tbl) {
-				v = *(float*) ((i + j * 10) * 4 + 0x664f3c);
+				v = *(float*) ((i + j * 10) * 4 + OFFICE_STAT_VALUE);
 				if (buildingQual >= 2) {
 					v = v + (float) abs((int) v);
 				}
@@ -2413,11 +2421,11 @@ float __cdecl amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQu
 			v7 = (*(int*) (actor + 0x1cc) & 0x200) ? 0x23 : 0;
 			if (v7 == 0) {
 				j = 0;
-				tbl = (int*) 0x665198;
+				tbl = (int*) OFFICE_RANK_BASE;
 				do {
 					if (*tbl == code) {
 						v = v + *(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 +
-								   0x66519c);
+								   OFFICE_RANK_VALUE);
 						break;
 					}
 					tbl += 10;

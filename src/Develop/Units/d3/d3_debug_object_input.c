@@ -21,7 +21,7 @@ extern int g_6b85bc;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
-extern int g_6b8484;
+extern int d3_MegaCamera;
 extern float flt_0_0;
 
 int __cdecl d3_SelectDebugLightAxis(int a);
@@ -43,7 +43,7 @@ int __cdecl d3_SelectDebugLightAxis(int a1)
 	case 3:
 		return d3_SideViewCamera;
 	}
-	return g_6b8484;
+	return d3_MegaCamera;
 }
 
 /* ADDRESS: GOLDTL 0x00449630 */
@@ -157,7 +157,7 @@ check:
 	if (changed == 0)
 		goto out;
 body:
-	if (h == g_6b8484) {
+	if (h == d3_MegaCamera) {
 		if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
 			p28[1] = ang;
 			p28[0] = f14;

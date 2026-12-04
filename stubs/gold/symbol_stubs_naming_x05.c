@@ -30,9 +30,7 @@ char s_6a6ed0[1] = "";
 char s_6a6ed8[1] = "";
 
 /* Function stubs */
-void __cdecl d2_DrawLawCandidateStatus(int* a)
-{
-}
+
 
 
 

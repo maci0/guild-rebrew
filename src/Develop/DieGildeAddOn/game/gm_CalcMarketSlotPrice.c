@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char gm_ActiveTownIndex;
 extern float flt_1;
@@ -23,7 +24,8 @@ float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 	int id;
 	float stock;
 	float last;
-	double scale; float price;
+	double scale;
+	double price;
 
 	id = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].objekt_id;
 	def = lpObjektePROT + id * 0x41;
@@ -31,13 +33,11 @@ float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 	if (store == 0 && season != gm_ActiveTownIndex) {
 		e = gm_FindKind47ByOwner(season);
 		if (e != 0) {
-			store = gm_QueryEntities(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);
+			store = gm_QueryEntities(((BUILDING_RECORD*)e)->f_5d.s32, 2, 0, 0x1db, 6);
 		}
 	}
 	stock = 0.0f;
-	if (store == 0) {
-		return eval_ObjektPreis2Credits(id, 100);
-	}
+	if (store != 0) {
 	e = gm_QueryEntities(*(int*) (store + 0x14), 1, 0, id);
 	if (e != 0) {
 		stock = *(int*) (e + 0xe);
@@ -45,22 +45,22 @@ float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 	last = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price;
 	scale = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price_factor / ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis;
 	scale *= ((stock > ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis && *def != 0x17)
-			? (stock < 1.0 ? ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis / 1.0
-				: ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis / stock)
-			: flt_1);
+		? ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis / (stock < 1.0 ? 1.0 : stock)
+		: flt_1);
 	scale = scale > 0.25 ? scale : 0.25;
-	if (scale >= dbl_5_0) {
-		scale = 5.0;
-	}
+	scale = scale < dbl_5_0 ? scale : 5.0;
 	stock = scale;
-	price = ((double) eval_ObjektPreis2Credits(id, 100) * scale - (double) last) * 0.4f + ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price;
+	price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f + ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price;
 	if (((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price <= 0.0f) {
 		if (eval_ObjektPreis2Credits(id, 100) < 512.0f) {
-			return 512.0f;
+			price = 512.0f;
+		} else {
+			price = eval_ObjektPreis2Credits(id, 100);
 		}
-		return eval_ObjektPreis2Credits(id, 100);
 	}
 	return price;
+	}
+	return eval_ObjektPreis2Credits(id, 100);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_7f4e51[417087];

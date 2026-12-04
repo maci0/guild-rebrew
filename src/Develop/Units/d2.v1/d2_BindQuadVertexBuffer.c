@@ -20,8 +20,8 @@ extern int tp_d2_QuadVertexBuffer;
 void __cdecl d2_BindQuadVertexBuffer(void)
 {
 	if (g_772618 == 0) {
-		((Stream47c4e0Fn) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x14c / 4])((g_6b5de0), 0, tp_d2_QuadVertexBuffer, 0x1c);
-		((Shader47c4e0Fn) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x130 / 4])((g_6b5de0), 0x144);
+		((Stream47c4e0Fn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])((d3_Direct3DDevice8), 0, tp_d2_QuadVertexBuffer, 0x1c);
+		((Shader47c4e0Fn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x130 / 4])((d3_Direct3DDevice8), 0x144);
 		g_772618 = 1;
 	}
 }

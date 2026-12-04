@@ -135,22 +135,37 @@ label_5ca044:
 					d2_SetElementValue(v5, 0, 100, 0);
 				}
 				d2_SetElementEnabled(v15[-4], 1);
+#if defined(REBREW_GOLD)
+				((D2_CONTROL_GOLD*) g_00f8f080)[v15[-4]].value_04c = 1;
+#else
 				((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-4]].value_05c = 1;
+#endif
 			}
 			if (v3 != 0 && *(char*) &v3[1] == 6 && *(int*) (v15[-6] + 0x210) == *(int*) &v3[2]) {
 				d2_AddElementToWindow((int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + v11, v10, 0x6d3, d2_CurrentWindowId);
 			}
 			if (a2 == 0 || gm_MatchesTargetFilter(gm_LocalPlayerSlot, *(unsigned short*) v15[-6], a2, 0) != 0) {
+#if defined(REBREW_GOLD)
+				((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].value_04c = 1;
+				((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].flags_1c0 = 3;
+				*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].unknown_2e8) = v15[-6];
+#else
 				((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].value_05c = 1;
 				((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].flags_1d0 = 3;
 				*(int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].associated_object) = v15[-6];
+#endif
 			}
 		} else {
 			d2_AddElementToWindow((v6 - (int) *(short*) ((int) d2_FileObjTable + 0x1a2ac) / 2) - 3, v10 + 1, 0x4fb, d2_CurrentWindowId);
 			io_FormatTextBuffer(caption, "%s", v15[-3] + 0x253);
 			d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
+#if defined(REBREW_GOLD)
+			((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].value_04c = 1;
+			*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].unknown_2e8) = 0;
+#else
 			((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].value_05c = 1;
 			*(int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].associated_object) = 0;
+#endif
 			d2_SetElementEnabled(v15[-5], 0);
 		}
 		v17 += 1;

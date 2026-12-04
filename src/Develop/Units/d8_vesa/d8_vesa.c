@@ -42,7 +42,7 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 extern void* g_6b5df4;
 
 /* dd_Line: queues a screen-space line as two vertices. */
@@ -80,12 +80,12 @@ void __cdecl dd_EndLines(void)
 	}
 	if (g_6777ac >= 0) {
 		((Vb*)g_6b5df4)->vtbl->Unlock((g_6b5df4));
-		if (g_6777ac > 0 && (*(Device**)&g_6b5de0)->vtbl->BeginScene((*(Device**)&g_6b5de0)) >= 0) {
-			(*(Device**)&g_6b5de0)->vtbl->SetVertexShader((*(Device**)&g_6b5de0), 0x44);
-			(*(Device**)&g_6b5de0)->vtbl->SetStreamSource((*(Device**)&g_6b5de0), 0, (g_6b5df4), 0x14);
-			(*(Device**)&g_6b5de0)->vtbl->SetRenderState((*(Device**)&g_6b5de0), 7, 0);
-			(*(Device**)&g_6b5de0)->vtbl->DrawPrimitive((*(Device**)&g_6b5de0), 2, 0, g_6777ac / 2);
-			(*(Device**)&g_6b5de0)->vtbl->EndScene((*(Device**)&g_6b5de0));
+		if (g_6777ac > 0 && (*(Device**)&d3_Direct3DDevice8)->vtbl->BeginScene((*(Device**)&d3_Direct3DDevice8)) >= 0) {
+			(*(Device**)&d3_Direct3DDevice8)->vtbl->SetVertexShader((*(Device**)&d3_Direct3DDevice8), 0x44);
+			(*(Device**)&d3_Direct3DDevice8)->vtbl->SetStreamSource((*(Device**)&d3_Direct3DDevice8), 0, (g_6b5df4), 0x14);
+			(*(Device**)&d3_Direct3DDevice8)->vtbl->SetRenderState((*(Device**)&d3_Direct3DDevice8), 7, 0);
+			(*(Device**)&d3_Direct3DDevice8)->vtbl->DrawPrimitive((*(Device**)&d3_Direct3DDevice8), 2, 0, g_6777ac / 2);
+			(*(Device**)&d3_Direct3DDevice8)->vtbl->EndScene((*(Device**)&d3_Direct3DDevice8));
 		}
 	}
 	g_6777ac = -1;

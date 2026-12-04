@@ -22,7 +22,7 @@ extern int g_778d20;
 extern int d2_MouseX;
 extern int d2_MouseY;
 extern int CursorOsBypass;
-extern short CursorX1;
+extern short io_PolledCursorX;
 extern short CursorY1;
 extern short io_CursorXGold;
 extern short io_CursorYGold;
@@ -34,7 +34,7 @@ void __cdecl io_SetMouseCursorPos(int x, int y);
 #define g_14ce8e8 (*(int*) 0x14673a8)
 #define io_ActiveCursorX io_CursorXGold
 #define io_ActiveCursorY io_CursorYGold
-#define io_PolledCursorState CursorX1
+#define io_PolledCursorState io_PolledCursorX
 #define io_PolledCursorY CursorY1
 #define g_774a74 (*(int*) 0x6f26bc)
 #define g_774a6c (*(int*) 0x6f26b4)

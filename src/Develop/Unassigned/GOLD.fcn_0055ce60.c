@@ -1,4 +1,4 @@
-extern int g_current_year;
+extern int gm_CurrentYear;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
@@ -8,7 +8,7 @@ extern short gm_GameTimeTailWord;
 void __cdecl he_SetActionDeadlineToCurrentTime(char* a)
 {
 	a += 0x52;
-	*(int*) a = g_current_year;
+	*(int*) a = gm_CurrentYear;
 	*(int*) (a + 4) = gm_GameTimeHour;
 	*(int*) (a + 8) = gm_GameTimeSliceDword;
 	*(short*) (a + 0xc) = gm_GameTimeTailWord;

@@ -45,7 +45,7 @@ int __cdecl d3_ApplyGammaRamp(void)
         table[0][i] = (st * 65535.0);
     }
 
-    obj = g_6b5de0;
+    obj = d3_Direct3DDevice8;
     return ((int (__stdcall *)(void *, int, void *))
         obj->vtbl->unk_00[0x12])(obj, 0, table);
 }

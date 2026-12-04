@@ -27,7 +27,7 @@ extern char* g_item_def_table;
 
 extern int g_query_limit; /* 0x10035450, src/bss_layout/bss_head2.c */
 extern int gm_NextObjectId; /* 0x10030b6c, spiel_data.c */
-extern int g_current_year; /* 0x10035880, src/bss_layout/bss_late.c */
+extern int gm_CurrentYear; /* 0x10035880, src/bss_layout/bss_late.c */
 extern int g_citizen_count; /* 0x10035434, src/bss_layout/bss_head2.c */
 extern unsigned char g_current_season; /* 0x10035439 */
 
@@ -162,7 +162,7 @@ extern char g_67d444[];
 extern char g_67d67c[];
 extern char g_67e968[];
 extern char str_dollar_C[];
-extern char g_68a9cc[];
+extern char cm_GameSpeedSetting[];
 extern char g_68b0d8[];
 extern char g_68b3f8[];
 extern char str_CZ_s[];

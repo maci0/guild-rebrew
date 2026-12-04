@@ -11,6 +11,6 @@ extern int g_6b8718;
 /* ADDRESS: GOLDDE 0x00447c10 */
 void __cdecl d3_AllocRenderVertexBuffer(void)
 {
-	((D3_VB_CREATE_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[23])(((void**)g_6b5de0), g_67bc4c * (*(int*)&g_6b8714), 0x248, (*(int*)&g_6b8710), 0, &tp_d3_RenderVertexBuffer);
+	((D3_VB_CREATE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[23])(((void**)d3_Direct3DDevice8), g_67bc4c * (*(int*)&g_6b8714), 0x248, (*(int*)&g_6b8710), 0, &tp_d3_RenderVertexBuffer);
 	g_6b8718 = 0;
 }

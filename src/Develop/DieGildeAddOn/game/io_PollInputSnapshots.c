@@ -17,7 +17,7 @@ void __cdecl io_PollInputSnapshots(void)
     GOLD_INPUT_SNAPSHOT* snapshots = (GOLD_INPUT_SNAPSHOT*) 0x1467440;
     int i;
     if (CursorOsBypass) {
-        io_CursorXGold = CursorX1;
+        io_CursorXGold = io_PolledCursorX;
         io_CursorYGold = CursorY1;
         current->coordinate[2] = *(short*) 0x14683c4;
     }

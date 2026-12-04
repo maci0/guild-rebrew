@@ -1,6 +1,9 @@
 
 
 #include "Develop/Units/d2.v1/d2_win.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#endif
 
 
 
@@ -19,12 +22,20 @@ typedef struct
 } Row;
 // SIZE 0xc
 
+#if defined(REBREW_GOLD)
+typedef struct
+{
+	char pad0[8];
+	short width;
+} Screen;
+#else
 typedef struct
 {
 	int x0;
 	char pad4[8];
 	int width;
 } Screen;
+#endif
 
 extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
@@ -61,8 +72,13 @@ void __cdecl d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int
 		rows[i].icon = d2_AddElementToWindow((((Screen*)d2_CurrentWindow)->width - w) >> 1, i * 0x80, 0x75a, d2_CurrentWindowId);
 		rows[i].text = d2_CreateChildWindow((((Screen*)d2_CurrentWindow)->width - w) >> 1, i * 0x80 + 4, w, 0x72, 0x10, d2_CurrentWindowId);
 		rows[i].obj = list[i];
+#if defined(REBREW_GOLD)
+		g_f8f120[rows[i].text].font = 0x56;
+		*(short*) &g_f8f120[rows[i].text].unk_00c[4] = 0x10;
+#else
 		*(int*) &((D2_WIN*)d2_Windows)[rows[i].text].pad280[12] = 0x56;
 		*(int*) &((D2_WIN*)d2_Windows)[rows[i].text].pad14[4] = 0x10;
+#endif
 		t = gm_SearchTable67(*(int*) (rows[i].obj + 0xac));
 		if (t != 0) {
 			io_AppendText((char*) (0x1f41), t, *(int*) (rows[i].obj + 0xb4), *(int*) (rows[i].obj + 0xc0), rows[i].obj + 0xc4);

@@ -29,10 +29,10 @@ void __cdecl d3_DrawObjectShadowPatches(char* o)
 	for (i = 0; i < 4; i++) {
 		e = *(char**) (o + 0x1ec) + i * 0x9c + 0x1384;
 		if (*(char**) e != 0 && *(int*) (e + 0x90) > 0) {
-			((D3_SHADOW_STREAM_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x14c / 4])((g_6b5de0), 0, *(void**) (e + 0x80), 0x18);
-			((D3_SHADOW_INDICES_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x154 / 4])((g_6b5de0), *(void**) (e + 0x84), 0);
-			((D3_SHADOW_TEXTURE_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0xf4 / 4])((g_6b5de0), 0, *(void**) (*(char**) e + 0x50));
-			((D3_SHADOW_DRAW_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x11c / 4])((g_6b5de0), 4, 0, *(unsigned int*) (e + 0x94), 0, *(unsigned int*) (e + 0x90));
+			((D3_SHADOW_STREAM_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])((d3_Direct3DDevice8), 0, *(void**) (e + 0x80), 0x18);
+			((D3_SHADOW_INDICES_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x154 / 4])((d3_Direct3DDevice8), *(void**) (e + 0x84), 0);
+			((D3_SHADOW_TEXTURE_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0xf4 / 4])((d3_Direct3DDevice8), 0, *(void**) (*(char**) e + 0x50));
+			((D3_SHADOW_DRAW_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x11c / 4])((d3_Direct3DDevice8), 4, 0, *(unsigned int*) (e + 0x94), 0, *(unsigned int*) (e + 0x90));
 			d3_RenderedVertexCount += *(int*) (e + 0x94);
 			d3_RenderedFaceCount += *(int*) (e + 0x90);
 		}

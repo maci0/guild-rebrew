@@ -20,7 +20,7 @@ void __cdecl d3_DrawOverlayText(int viewportX, int viewportY, int a3, int a4, in
 	vp[1] = viewportY;
 	vp[2] = g_14ce860 - 1;
 	vp[3] = g_14ce864 - 1;
-	obj = g_6b5de0;
+	obj = d3_Direct3DDevice8;
 	vtbl = (void**) ((D3D_DEVICE_VIEW*) obj)->vtbl;
 	((void (__stdcall*) (D3DX_FONT_PTR)) vtbl[0x88 / 4])(obj);
 	packed = (unsigned int) (unsigned char) a4 | 0xffffff00;
@@ -31,7 +31,7 @@ void __cdecl d3_DrawOverlayText(int viewportX, int viewportY, int a3, int a4, in
 	obj = g_6b5de4;
 	vtbl = *(void***) obj;
 	((void (__stdcall*) (D3DX_FONT_PTR, int, int, int*, int, unsigned int)) vtbl[0x18 / 4])(obj, a3, -1, vp, 0x20, packed);
-	obj = g_6b5de0;
+	obj = d3_Direct3DDevice8;
 	vtbl = (void**) ((D3D_DEVICE_VIEW*) obj)->vtbl;
 	((void (__stdcall*) (D3DX_FONT_PTR)) vtbl[0x8c / 4])(obj);
 }

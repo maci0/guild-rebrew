@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
-extern char* tp_ch_ActionQueue;
+extern char* ch_ActionQueuePool;
 extern char* lpObjekteINST;
 extern char* lpObjektePROT;
 extern void * ch_CharacterSlots[];
@@ -70,7 +70,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	} while (i < 0x14f218);
 	i = 0;
 	do {
-		src = i + tp_ch_ActionQueue;
+		src = i + ch_ActionQueuePool;
 		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
 			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
@@ -84,7 +84,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	for (;;) {
 		flag = 0;
 		memset(&rec, 0, 0x194);
-		src = i + tp_ch_ActionQueue;
+		src = i + ch_ActionQueuePool;
 		idx = *(int*) (src + 0x14);
 		if (idx >= 0 && idx < 0x300) {
 			object = *(char**) ((char*) ch_CharacterSlots + idx * 4);
@@ -132,7 +132,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	}
 	i = 0;
 	do {
-		src = i + tp_ch_ActionQueue;
+		src = i + ch_ActionQueuePool;
 		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) ((char*) ch_CharacterSlots + *(int*) (src + 0x14) * 4);
 			*(int*) (src + 0x24) = ch_GetQueueEntryByIndex(*(int*) (src + 0x24));

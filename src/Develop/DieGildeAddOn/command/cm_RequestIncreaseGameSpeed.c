@@ -9,8 +9,8 @@ void __cdecl cm_RequestIncreaseGameSpeed(void)
 {
 	char buf[0x7c];
 
-	if (*(unsigned*) g_68a9cc < 4) {
-		*(int*) buf = *(unsigned*) g_68a9cc + 1;
+	if (*(unsigned*) cm_GameSpeedSetting < 4) {
+		*(int*) buf = *(unsigned*) cm_GameSpeedSetting + 1;
 		cm_RequestSysMessage(0x12, buf);
 	}
 }

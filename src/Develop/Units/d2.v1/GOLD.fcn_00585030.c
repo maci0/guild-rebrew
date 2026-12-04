@@ -8,7 +8,7 @@ extern GuiWin g_1015f40[];
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern char gm_EntityIdField[];
-extern int g_current_year;
+extern int gm_CurrentYear;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
@@ -210,7 +210,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 				req.flag = 1;
 				req.owner = *(unsigned int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + gm_EntityIdField);
 				req.self = *(unsigned int*) (gebaeude + 1);
-				req.date0 = g_current_year;
+				req.date0 = gm_CurrentYear;
 				req.date1 = gm_GameTimeHour;
 				req.date2 = gm_GameTimeSliceDword;
 				req.date3 = gm_GameTimeTailWord;

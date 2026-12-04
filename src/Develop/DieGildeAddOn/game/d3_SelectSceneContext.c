@@ -21,7 +21,7 @@ extern char d3_Universes[];
 extern char g_1041d80[];
 #include "Develop/client_types.h"
 extern Pal_1041d20 g_1041d20[6];
-extern int g_6b8484;
+extern int d3_MegaCamera;
 extern int g_1041d0c;
 extern int g_67a37c;
 extern int g_67a380;
@@ -144,20 +144,20 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 		}
 		CTX_TABLE[d3_CurrentContextIndex].f3cc = g_67a37c;
 		CTX_TABLE[d3_CurrentContextIndex].f3d0 = g_67a380;
-		CTX_TABLE[d3_CurrentContextIndex].f88 = g_6b8484;
-		if (g_6b8484 != 0) {
+		CTX_TABLE[d3_CurrentContextIndex].f88 = d3_MegaCamera;
+		if (d3_MegaCamera != 0) {
 			CTX_TABLE[d3_CurrentContextIndex].f8c =
-				*(int*) (g_6b8484 + 0x4c);
+				*(int*) (d3_MegaCamera + 0x4c);
 			CTX_TABLE[d3_CurrentContextIndex].f90 =
-				*(int*) (g_6b8484 + 0x50);
+				*(int*) (d3_MegaCamera + 0x50);
 			CTX_TABLE[d3_CurrentContextIndex].f94 =
-				*(int*) (g_6b8484 + 0x54);
+				*(int*) (d3_MegaCamera + 0x54);
 			CTX_TABLE[d3_CurrentContextIndex].f98 =
-				*(int*) (g_6b8484 + 0x84);
+				*(int*) (d3_MegaCamera + 0x84);
 			CTX_TABLE[d3_CurrentContextIndex].f9c =
-				*(int*) (g_6b8484 + 0x88);
+				*(int*) (d3_MegaCamera + 0x88);
 			CTX_TABLE[d3_CurrentContextIndex].fa0 =
-				*(int*) (g_6b8484 + 0x8c);
+				*(int*) (d3_MegaCamera + 0x8c);
 		}
 		if (CTX_TABLE[contextIndex].f80 == 0)
 			d3_InitSceneLevel(&CTX_TABLE[contextIndex]);
@@ -221,13 +221,13 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 		}
 		d3_CurrentContextIndex = contextIndex;
 		d3_ActiveScene = (int) &CTX_TABLE[contextIndex];
-		if (g_1041d0c == g_6b8484)
+		if (g_1041d0c == d3_MegaCamera)
 			g_1041d0c = CTX_TABLE[contextIndex].f88;
-		g_6b8484 = CTX_TABLE[contextIndex].f88;
-		if (g_6b8484 != 0) {
-			d3_SetNodePosition(g_6b8484, &CTX_TABLE[contextIndex].f8c);
-			d3_SetObjectRotation(g_6b8484, &CTX_TABLE[contextIndex].f98);
-			d3_SetActiveCamera(g_6b8484);
+		d3_MegaCamera = CTX_TABLE[contextIndex].f88;
+		if (d3_MegaCamera != 0) {
+			d3_SetNodePosition(d3_MegaCamera, &CTX_TABLE[contextIndex].f8c);
+			d3_SetObjectRotation(d3_MegaCamera, &CTX_TABLE[contextIndex].f98);
+			d3_SetActiveCamera(d3_MegaCamera);
 		}
 		if (a1 == 0) {
 			if (d3_CurrentFloor == 0) {

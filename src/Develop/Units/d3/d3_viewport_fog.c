@@ -20,7 +20,7 @@ struct D3D_VIEWPORT8 {
 	float max_z;
 };
 
-extern void* g_6b5de0;
+extern void* d3_Direct3DDevice8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_1052c00[16];
 extern float g_67a28c;
@@ -46,7 +46,7 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 {
 	struct D3D_DEV_CTX* dev;
 
-	dev = (g_6b5de0);
+	dev = (d3_Direct3DDevice8);
 	if (dev == 0) {
 		return;
 	}
@@ -65,7 +65,7 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 	}
 	if (fov != g_67a2a4 || aspect != g_67a2a8 || znear != g_67a29c || zfar != g_67a2a0) {
 		D3DXMatrixPerspectiveFovLH(g_1052c00, fov, aspect, znear, zfar);
-		((struct D3D_DEV_CTX*)g_6b5de0)->vtbl->SetTransform((g_6b5de0), 3, g_1052c00);
+		((struct D3D_DEV_CTX*)d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 3, g_1052c00);
 		g_67a29c = znear;
 		g_67a2a0 = zfar;
 		g_67a2a8 = aspect;
@@ -77,8 +77,8 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 /* ADDRESS: GOLDDE 0x00430490 */
 void __cdecl d3_SetFogEnabled(char on)
 {
-	if (((void**)g_6b5de0) != 0 && (g_14ce764 & 0x40000) != 0 && on != (*(char *)&g_6b7ff9)) {
-		((Fn3) ((void**) *((void**)g_6b5de0))[0xc8 / 4])(((void**)g_6b5de0), 7, (on != 0) + 1);
+	if (((void**)d3_Direct3DDevice8) != 0 && (g_14ce764 & 0x40000) != 0 && on != (*(char *)&g_6b7ff9)) {
+		((Fn3) ((void**) *((void**)d3_Direct3DDevice8))[0xc8 / 4])(((void**)d3_Direct3DDevice8), 7, (on != 0) + 1);
 		(*(char *)&g_6b7ff9) = on;
 	}
 }

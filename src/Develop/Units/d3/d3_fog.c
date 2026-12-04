@@ -71,8 +71,8 @@ void __cdecl d3_SetFog(float fog_start, float fog_end, int fog_color)
 		d3_SetFogRange(fog_start, fog_end);
 		g_10425fc = fog_start;
 		g_104329c = fog_end;
-		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState)((g_6b5de0), 0x24, g_1042ce4);
-		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState)((g_6b5de0), 0x25, g_1042a14);
+		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x24, g_1042ce4);
+		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x25, g_1042a14);
 	} else {
 		on = 0;
 		if (g_6b8060 != 0) {

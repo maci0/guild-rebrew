@@ -19,8 +19,8 @@ extern int g_772618;
 void __cdecl d2_ResetQuadDeviceState(void)
 {
 	if (g_772618 != 0) {
-		((D2_SET_STREAM_SOURCE_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0x14c / 4])((g_6b5de0), 0, 0, 0);
-		((D2_SET_TEXTURE_FN) ((void**)((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl)[0xf4 / 4])((g_6b5de0), 0, 0);
+		((D2_SET_STREAM_SOURCE_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])((d3_Direct3DDevice8), 0, 0, 0);
+		((D2_SET_TEXTURE_FN) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0xf4 / 4])((d3_Direct3DDevice8), 0, 0);
 		g_772618 = 0;
 	}
 }

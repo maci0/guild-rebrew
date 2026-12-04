@@ -1773,7 +1773,7 @@ int __cdecl cm_ChkElectionOrTrade(int cmd)
 		if (entity != (ushort*) 0x0) {
 			entity = gm_ff_Objekt(*(int*) ((int) entity + 0x5d), 2, 6, 0, 300);
 			if (entity != (ushort*) 0x0) {
-				return (int) (g_current_year - *(int*) (entity + 0x14) <= 1);
+				return (int) (gm_CurrentYear - *(int*) (entity + 0x14) <= 1);
 			}
 		}
 	}
@@ -5749,11 +5749,11 @@ int __cdecl cm_ExElectionOrTrade(int cmd, char* result)
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
-		if (g_current_year - *(int*) ((char*) entity + 0x28) > 1) {
+		if (gm_CurrentYear - *(int*) ((char*) entity + 0x28) > 1) {
 			*(int*) ((char*) entity + 0x1c) = -1;
 			*(int*) ((char*) entity + 0x20) = -1;
 			*(int*) ((char*) entity + 0x24) = -1;
-			*(int*) ((char*) entity + 0x28) = g_current_year - 1;
+			*(int*) ((char*) entity + 0x28) = gm_CurrentYear - 1;
 		}
 		else {
 			return 1;

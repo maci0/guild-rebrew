@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char* tp_ch_ActionQueue;
+extern char* ch_ActionQueuePool;
 extern int d3_CurrentContextIndex;
 extern int vfs_RootDir;
 extern int ls_SaveVersion;
@@ -219,7 +219,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 	} while ((int) list < LS_CHARACTERS_END);
 	d3_SelectSceneContext(total, 1);
 	{
-		*(unsigned int*) tp_ch_ActionQueue = 0;
+		*(unsigned int*) ch_ActionQueuePool = 0;
 		n = 0;
 		if (ls_SaveVersion < 0x10044) {
 			count = 0x300;
@@ -230,7 +230,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 		}
 		i = 0;
 		do {
-			u = (unsigned int*) (tp_ch_ActionQueue + i);
+			u = (unsigned int*) (ch_ActionQueuePool + i);
 			memset(u, 0, 0x194);
 			if (!ls_ReadVfsDataChecked(&t, 1, 1, stream)) {
 				return 0;
@@ -266,7 +266,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 	}
 	i = 0;
 	do {
-		rec = (tp_ch_ActionQueue + i);
+		rec = (ch_ActionQueuePool + i);
 		u = (unsigned int*) rec;
 		type = *(unsigned char*) (rec + 9);
 		if (type == 0) {
@@ -320,11 +320,11 @@ int __cdecl ls_LoadCharacter(void* stream)
 			u[10] = 0;
 			n = 0;
 			do {
-				if (*(unsigned int*) (tp_ch_ActionQueue + n + 0x28) == (unsigned int) u) {
-					*(unsigned int*) (tp_ch_ActionQueue + n + 0x28) = 0;
+				if (*(unsigned int*) (ch_ActionQueuePool + n + 0x28) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueuePool + n + 0x28) = 0;
 				}
-				if (*(unsigned int*) (tp_ch_ActionQueue + n + 0x24) == (unsigned int) u) {
-					*(unsigned int*) (tp_ch_ActionQueue + n + 0x24) = 0;
+				if (*(unsigned int*) (ch_ActionQueuePool + n + 0x24) == (unsigned int) u) {
+					*(unsigned int*) (ch_ActionQueuePool + n + 0x24) = 0;
 				}
 				n += 0x194;
 			} while (n < 0xc5440);

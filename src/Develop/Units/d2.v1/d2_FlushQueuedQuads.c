@@ -53,7 +53,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Device* tp_d2_QuadVertexBuffer;
-extern Device* g_6b5de0;
+extern Device* d3_Direct3DDevice8;
 #include "Develop/Unassigned/render_quad.h"
 
 void __cdecl d2_BindQuadVertexBuffer(void);
@@ -89,8 +89,8 @@ int __cdecl d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 	}
 	(tp_d2_QuadVertexBuffer)->vtbl->Unlock(tp_d2_QuadVertexBuffer);
 	d2_BindQuadVertexBuffer();
-	g_6b5de0->vtbl->SetRenderState(g_6b5de0, 7, 0);
-	g_6b5de0->vtbl->SetRenderState(g_6b5de0, 0x88, 0);
+	d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 0);
+	d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 0x88, 0);
 	d3_SetRenderMaterialState(0xff, 0, 0, 1, 1);
 	if (d2_QueuedQuadCount != 0) {
 		if (snd != 0) {
@@ -103,9 +103,9 @@ int __cdecl d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 			if (snd->vtbl->Draw(snd, *(int*) (src + 0x24), &s) < 0) {
 				goto done;
 			}
-			g_6b5de0->vtbl->SetRenderState(g_6b5de0, 7, 0);
+			d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 0);
 		} else {
-			if (g_6b5de0->vtbl->Begin(g_6b5de0) < 0) {
+			if (d3_Direct3DDevice8->vtbl->Begin(d3_Direct3DDevice8) < 0) {
 				goto done;
 			}
 		}
@@ -123,20 +123,20 @@ int __cdecl d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 				count++;
 				j++;
 			} while (id == p->tex);
-			g_6b5de0->vtbl->SelectBank(g_6b5de0, 0, id);
-			g_6b5de0->vtbl->SelectSample(g_6b5de0, 4, i * 6, count * 2);
+			d3_Direct3DDevice8->vtbl->SelectBank(d3_Direct3DDevice8, 0, id);
+			d3_Direct3DDevice8->vtbl->SelectSample(d3_Direct3DDevice8, 4, i * 6, count * 2);
 		}
 		if (snd != 0) {
 			snd->vtbl->Release(snd);
-			g_6b5de0->vtbl->SetRenderState(g_6b5de0, 7, 1);
+			d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 1);
 		} else {
-			g_6b5de0->vtbl->End(g_6b5de0);
+			d3_Direct3DDevice8->vtbl->End(d3_Direct3DDevice8);
 		}
 	}
 done:
 	d2_QueuedQuadCount = start;
-	g_6b5de0->vtbl->SetRenderState(g_6b5de0, 7, 1);
-	g_6b5de0->vtbl->SetRenderState(g_6b5de0, 0x88, 1);
+	d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 1);
+	d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 0x88, 1);
 	d2_ResetQuadDeviceState();
 	return 1;
 }

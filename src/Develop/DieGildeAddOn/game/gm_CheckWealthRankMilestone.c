@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_770b80[];
-extern int g_current_year;
+extern int gm_CurrentYear;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
@@ -105,7 +105,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
             }
 			*(unsigned char*) (msg + 4) = 0x69;
 			*(int*) (msg + 8) = slot->entity_id.s32;
-			*(int*) (msg + 0x28) = g_current_year;
+			*(int*) (msg + 0x28) = gm_CurrentYear;
 			*(int*) (msg + 0x2c) = gm_GameTimeHour;
 			*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 			*(short*) (msg + 0x34) = gm_GameTimeTailWord;
@@ -148,7 +148,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
                 rep stosb
             }
 				*(int*) (msg + 8) = *(int*) (other + 2);
-				*(int*) (msg + 0x28) = g_current_year;
+				*(int*) (msg + 0x28) = gm_CurrentYear;
 				*(int*) (msg + 0x2c) = gm_GameTimeHour;
 				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 				*(unsigned char*) (msg + 4) = 0x69;

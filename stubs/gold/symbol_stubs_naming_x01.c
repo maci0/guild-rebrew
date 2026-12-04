@@ -305,10 +305,7 @@ void __cdecl d2_ClearLastSpriteSize(int a, int b, int c, void* d)
 
 
 
-int __cdecl d2_PopulateOwnerBuildingList(unsigned short* a, int b, int* c)
-{
-	return 0;
-}
+
 
 
 

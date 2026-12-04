@@ -5,11 +5,11 @@
 /* ADDRESS: GOLD 0x005f3240 */
 extern int CursorOsBypass;
 /* ADDRESS: GOLD 0x014683c0 */
-extern short CursorX1;
+extern short io_PolledCursorX;
 /* ADDRESS: GOLD 0x014683c2 */
 extern short CursorY1;
 /* ADDRESS: GOLD 0x014673e0 */
-extern short CursorX2;
+extern short io_ActiveInputCursorX;
 /* ADDRESS: GOLD 0x014673e2 */
 extern short CursorY2;
 /* ADDRESS: GOLD 0x01467380 */

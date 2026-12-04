@@ -389,7 +389,7 @@ int __cdecl gv_SpawnEntities(void* entity, int count)
 			*(int*) ((char*) slot + 4) = *(int*) *(int*) ((char*) slot + 0x10);
 			*(unsigned short*) ((char*) slot + 8) = 0x7fff;
 			*(unsigned short*) ((char*) slot + 0xa) =
-			    (unsigned short) (g_current_year + 5);
+			    (unsigned short) (gm_CurrentYear + 5);
 			*(unsigned char*) ((char*) slot + 0xc) = 0xff;
 			for (i = 0; i < 5; i++) {
 				random_value = gm_RandomMod(8) & 0xffff;
@@ -403,7 +403,7 @@ int __cdecl gv_SpawnEntities(void* entity, int count)
 			*(int*) (*(int*) ((char*) slot + 0x10) + 0x34) =
 			    (gm_RandomMod(0x5e) & 0xffff) + 1;
 			*(int*) (*(int*) ((char*) slot + 0x10) + 0x40) =
-			    g_current_year - (gm_RandomMod(4) & 0xffff) - 1;
+			    gm_CurrentYear - (gm_RandomMod(4) & 0xffff) - 1;
 			*(int*) (*(int*) ((char*) slot + 0x10) + 0x38) =
 			    gm_RandomMod(2) & 0xffff;
 			gm_RandomMod(0x10);
@@ -991,7 +991,7 @@ int __cdecl AssignProductionSlot(void* req)
 	    (unsigned char) *((char*) owner + 0x164);
 	*(int*) ((char*) selected + 0x38) =
 	    (unsigned char) *((char*) owner + 9);
-	*(int*) ((char*) selected + 0x40) = g_current_year;
+	*(int*) ((char*) selected + 0x40) = gm_CurrentYear;
 	*(int*) ((char*) selected + 0x3c) = *(int*) ((char*) owner + 0x18c);
 	return 0;
 }
@@ -1053,7 +1053,7 @@ int __cdecl gv_HireProductionWorker(void* req)
 	*(int*) ((char*) slot + 4) = *(int*) ((char*) entity2 + 4);
 	*(unsigned short*) ((char*) slot + 8) = *(unsigned short*) ((char*) entity2 + 0x50);
 	*(unsigned short*) ((char*) slot + 0xa) =
-	    *(unsigned short*) ((char*) req + 0x11) + *(unsigned short*) ((char*) &g_current_year);
+	    *(unsigned short*) ((char*) req + 0x11) + *(unsigned short*) ((char*) &gm_CurrentYear);
 	*(unsigned char*) ((char*) slot + 0xc) = 0xff;
 	for (j = 0; j < g_worker_entry_count[*(int*) ((char*) req + 0xc)]; j++) {
 		*(int*) ((char*) *(void**) ((char*) slot + 0x10) + j * 0x44) = -1;
@@ -1530,7 +1530,7 @@ extern char* gm_CityEntity;
 extern char* g_entity_type_table;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned char g_slot_table[2];
-extern int g_current_year;
+extern int gm_CurrentYear;
 extern int gm_NextEntityId;
 extern int nt_ClientSocket;
 int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
@@ -1649,7 +1649,7 @@ done:
 	/* 0xff is materialized once in a 32-bit register (0x10011b32) and reused
 	 * by both the byte and the word store. */
 	clear = 0xff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
+	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
 	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
 	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
 	*(int*) ((char*) cmd + 0x15) = gm_NextObjectId;
@@ -1753,7 +1753,7 @@ done:
 	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
 	*(unsigned short*) ((char*) found + 8) = 0xffff;
 	clear = 0xff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
+	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
 	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
 	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
 	*(int*) ((char*) a + 0x15) = gm_NextObjectId;
@@ -1854,7 +1854,7 @@ done:
 	*(int*) ((char*) found + 4) = -1;
 	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
 	*(unsigned short*) ((char*) found + 8) = 0xffff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
+	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
 	*(unsigned char*) ((char*) found2 + 0xc) = 0xff;
 	*(unsigned short*) ((char*) found + 0xa) = 0xff;
 	if (nt_ClientSocket != -1)

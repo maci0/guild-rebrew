@@ -31,8 +31,8 @@ void __cdecl d3_BuildSceneShadows(void)
 	char* p;
 
 	d3_SetRenderMaterialState(0xff, 0, 0, 0, 1);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 7, 0);
-	((D3_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_cc[10])((g_6b5de0), 0, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 7, 0);
+	((D3_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_cc[10])((d3_Direct3DDevice8), 0, 0);
 	if (g_1040600 != 0) {
 		for (p = g_6b86ec; p != 0; p = *(char**) (p + 0x1f0)) {
 			d3_ProjectNodeShadows(p);
@@ -41,5 +41,5 @@ void __cdecl d3_BuildSceneShadows(void)
 			d3_ProjectNodeShadows(p);
 		}
 	}
-	((D3_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetTransform)((g_6b5de0), 3, ((char*)g_1052c00));
+	((D3_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTransform)((d3_Direct3DDevice8), 3, ((char*)g_1052c00));
 }

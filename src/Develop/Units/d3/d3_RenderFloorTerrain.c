@@ -78,11 +78,11 @@ void __cdecl d3_RenderFloorTerrain(char* o)
 	             t->pos[1] - *(float*) ((d3_ActiveCamera) + 0x50),
 	             t->pos[2] - *(float*) ((d3_ActiveCamera) + 0x54));
 	fcn_005eb970(m, m, (float*) ((d3_ActiveCamera) + 0x18c));
-	((D3_TERRAIN_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetTransform)((g_6b5de0), 0x100, m);
+	((D3_TERRAIN_SET_TRANSFORM_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTransform)((d3_Direct3DDevice8), 0x100, m);
 	d3_SetRenderMaterialState(0xff, 0, 0, 0, 0);
 	for (k = 0; k < 8; k++) {
 		if (t->tex[k] != 0) {
-			((D3_TERRAIN_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_cc[10])((g_6b5de0), 0, *(int*) ((char*) t->tex[k] + 0x50));
+			((D3_TERRAIN_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_cc[10])((d3_Direct3DDevice8), 0, *(int*) ((char*) t->tex[k] + 0x50));
 			for (a = 0; a < 8; a++) {
 				for (b = 0; b < 8; b++) {
 					c = &t->cells[a][b];
@@ -94,12 +94,12 @@ void __cdecl d3_RenderFloorTerrain(char* o)
 			}
 		}
 	}
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x1b, 1);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8d, 1);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x13, 5);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x1b, 1);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8d, 1);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x13, 5);
 	for (k = 0; k < 8; k++) {
 		if (t->tex[k] != 0) {
-			((D3_TERRAIN_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_cc[10])((g_6b5de0), 0, *(int*) ((char*) t->tex[k] + 0x50));
+			((D3_TERRAIN_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_cc[10])((d3_Direct3DDevice8), 0, *(int*) ((char*) t->tex[k] + 0x50));
 			for (a = 0; a < 8; a++) {
 				for (b = 0; b < 8; b++) {
 					c = &t->cells[a][b];
@@ -111,11 +111,11 @@ void __cdecl d3_RenderFloorTerrain(char* o)
 			}
 		}
 	}
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0xe, 0);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x14, 2);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0xe, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x14, 2);
 	for (k = 0; k < 8; k++) {
 		if (t->tex[k] != 0) {
-			((D3_TERRAIN_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_cc[10])((g_6b5de0), 0, *(int*) ((char*) t->tex[k] + 0x50));
+			((D3_TERRAIN_SET_TEXTURE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_cc[10])((d3_Direct3DDevice8), 0, *(int*) ((char*) t->tex[k] + 0x50));
 			for (a = 0; a < 8; a++) {
 				for (b = 0; b < 8; b++) {
 					c = &t->cells[a][b];
@@ -133,9 +133,9 @@ void __cdecl d3_RenderFloorTerrain(char* o)
 			}
 		}
 	}
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x1b, 0);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x13, 2);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x14, 1);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8d, 0);
-	((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0xe, 1);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x1b, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x13, 2);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x14, 1);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8d, 0);
+	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0xe, 1);
 }

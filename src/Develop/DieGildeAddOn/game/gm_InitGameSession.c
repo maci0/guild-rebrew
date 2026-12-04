@@ -49,7 +49,7 @@ void __cdecl gm_InitGameSession(void)
 	g_774954 = 0;
 	g_774958 = 0;
 	g_774965 = 0;
-	(*(int*)g_68a9cc) = 2;
+	(*(int*)cm_GameSpeedSetting) = 2;
 	tb_OpenFunction(gm_AdvanceGameClock, 0x47);
 	tb_SetCallbackPaused(gm_AdvanceGameClock, 1);
 	he_TickEventDeals();

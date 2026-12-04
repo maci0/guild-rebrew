@@ -15,7 +15,7 @@ typedef struct {
 #include "Develop/client_types.h"
 extern Slot_1043340 g_1043340[64];
 extern int d3_CurrentFloor;
-extern int g_6b8484;
+extern int d3_MegaCamera;
 
 void __cdecl d3_ClearSceneState(void);
 void __cdecl d3_SelectSceneContext(int, int);
@@ -70,7 +70,7 @@ char __cdecl d3_DisposeSceneContext(int idx)
 					((Slot*)g_1043340)[idx].res = 0;
 				}
 				g_6b8058 = 0;
-				g_6b8484 = 0;
+				d3_MegaCamera = 0;
 				if (prev != d3_CurrentContextIndex) {
 					d3_SelectSceneContext(prev, 1);
 				}

@@ -31,7 +31,7 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/client_cursor.h"
-#define io_ActiveInputState (*(int (*)[19]) &CursorX2)
+#define io_ActiveInputState (*(int (*)[19]) &io_ActiveInputCursorX)
 #define io_MouseY CursorY2
 #define g_14ce924 (*(short*) 0x14673e4)
 #define g_14ce8e8 (*(int*) 0x14673a8)

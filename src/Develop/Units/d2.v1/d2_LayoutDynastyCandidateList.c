@@ -2,6 +2,16 @@
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define DYNASTY_WINDOWS g_f8f120
+#define DYNASTY_TITLE (*(int*)0x0143fc00)
+#define DYNASTY_LABELS ((int*)0x0143fc04)
+#else
+#define DYNASTY_WINDOWS ((D2_WIN*)d2_Windows)
+#define DYNASTY_TITLE g_14aad60
+#define DYNASTY_LABELS g_14aad64
+#endif
 // SIZE 0x3cc
 
 typedef struct
@@ -37,16 +47,21 @@ int __cdecl d2_LayoutDynastyCandidateList(int a1, int a2, int a3, unsigned int n
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(a1, a2, a3);
-	half = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width / 2;
-	d2_ShowCenteredText(g_14aad60, half, 8, half * 2, 0x55);
+	half = DYNASTY_WINDOWS[d2_CurrentWindowId].width / 2;
+	d2_ShowCenteredText(DYNASTY_TITLE, half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
 		items[i].x10 = 0x4b;
 		items[i].x14 = i * 0x70 + 0x28;
 		d2_DrawPersonCard(0x4b, i * 0x70 + 0x28, d2_CurrentWindowId, 0x56, &items[i], 1);
-		d2_CreateRightAlignedText(g_14aad64[items[i].x2c], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
+		d2_CreateRightAlignedText(DYNASTY_LABELS[items[i].x2c], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
 	}
 	d2_EnableDialogItems(n, items);
+#if defined(REBREW_GOLD)
+	g_f8f120[d2_CurrentWindowId].scroll = y;
+	g_f8f120[d2_CurrentWindowId].step = 0x70;
+#else
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;
+#endif
 	return 1;
 }

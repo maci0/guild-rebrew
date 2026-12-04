@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-extern char* g_6b5de0;
+extern char* d3_Direct3DDevice8;
 extern int d3_LastReleaseRefCount;
 
 void __cdecl d3_UpdateFloorLighting(char* a0);
@@ -33,8 +33,8 @@ void __cdecl d3_RebuildFloorMeshes(char* terrainObject)
 			if (*(unsigned char*) (rec + 0x18) != 0
 			    && *(int*) rec == 0) {
 				(*(void (__stdcall**)(void*, int, int, int, int, void*))
-				    (*(int*) g_6b5de0 + 0x5c))
-				    (g_6b5de0, *(int*) (rec + 8) * 6 * 4,
+				    (*(int*) d3_Direct3DDevice8 + 0x5c))
+				    (d3_Direct3DDevice8, *(int*) (rec + 8) * 6 * 4,
 				    0x208, 0x142, 0, rec);
 			}
 			q = rec - 0x190;
@@ -51,7 +51,7 @@ void __cdecl d3_RebuildFloorMeshes(char* terrainObject)
 					m = *(int*) (q + 0xc);
 					if ((unsigned int) m > 0) {
 						D3DXCreateMeshFVF(n, m, 0x6c0, 0x142,
-						    g_6b5de0, q);
+						    d3_Direct3DDevice8, q);
 
 						(*(void (__stdcall**)(void*, int, void**))
 						    (*(int*) *(int*) q + 0x40))
@@ -97,7 +97,7 @@ void __cdecl d3_RebuildFloorMeshes(char* terrainObject)
 					m = *(int*) (q + 0x10);
 					if ((unsigned int) m > 0) {
 						D3DXCreateMeshFVF(n, m, 0x6c0, 0x142,
-						    g_6b5de0, srf2);
+						    d3_Direct3DDevice8, srf2);
 
 						(*(void (__stdcall**)(void*, int, void**))
 						    (*(int*) *(int*) srf2 + 0x40))
