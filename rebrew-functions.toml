@@ -767352,12 +767352,12 @@ symbol = "_d3_RenderSkyLayer"
 kind = "FUNCTION"
 ["GOLD.0x00521eb0"]
 size = 464
-file = "src/Develop/Unassigned/GOLD.fcn_00521eb0.c"
+file = "src/Develop/Units/d2.v1/d2_InitScreenControls.c"
 symbol = "_d2_InitScreenControls"
 name = "d2_InitScreenControls"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-12-02T03:01:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-04T16:19:30+00:00"
 blocker = "Application code — pending per-function decompilation"
 status = "STUB"
 
@@ -837800,12 +837800,12 @@ symbol = "_d2_ShowServerBrowser"
 kind = "FUNCTION"
 ["GOLD.0x004713b0"]
 size = 1742
-file = "src/Develop/Units/d2.v1/GOLD.fcn_004713b0.c"
+file = "src/Develop/Units/d2.v1/d2_RenderFormRecord.c"
 symbol = "_d2_RenderFormRecord"
 name = "d2_RenderFormRecord"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-12-02T03:00:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-04T16:19:34+00:00"
 blocker = "Application code — pending per-function decompilation"
 status = "STUB"
 
