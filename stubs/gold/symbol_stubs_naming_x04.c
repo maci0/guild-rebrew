@@ -96,11 +96,6 @@ void __cdecl d2_DestroyElement(int a)
 
 
 
-int* __cdecl d3_CreateSky(float a, float b, float c)
-{
-	return (void*) 0;
-}
-
 int __cdecl d3_CreateSkyLayer(int a, int b, int c, int d, float e, int f, float g, float h)
 {
 	return 0;
