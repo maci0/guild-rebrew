@@ -11,6 +11,8 @@ needed for normal reconstruction.
 | Address-keyed research | `source findings` |
 | Work selection and accounting | `todo`, `status`, `coverage catalog` |
 | Symbolize data accesses | `source symbolize --dry-run` |
+| Verify that a stored allocation covers a data access | `data resolve ADDRESS --width N --json` |
+| Check casts across edition compile contexts | `source drop-dead-casts FILE --image-headers --check` |
 | Rename/rebind a definition | `source rename`, `source binding` |
 | Inspect native code and references | `binary asm show`, `binary xrefs` |
 | Review/repair native boundaries | `binary repair-extents --dry-run` |
@@ -23,6 +25,10 @@ needed for normal reconstruction.
 | Replace evidenced code addresses and import calls | `source symbolize FILE --kind code\|imports --dry-run` |
 | Preview raw strings | `source inline-strings --raw-addresses --files FILE --json` |
 | Review related-target pairs | `source import-related --from TARGET --pair-evidence` |
+| Search pairs independently of link order | `source import-related --from TARGET --pair-evidence --global-search` |
+| Apply reviewed replacement bindings | `source binding rebind-batch PLAN --reason EVIDENCE --dry-run` |
+| Preview function TOML drop-ins | `metadata split-functions --dry-run` |
+| Refresh library inventories after adoption or rehome | `library headers src/library_*.h --dry-run` |
 | Preview extents from byte verdicts | `binary preview-extents` |
 | Compare translation-unit objects | `build compare-objects OLD NEW` |
 | Report successful link-map providers | `build link-providers MAP` |
@@ -39,7 +45,6 @@ the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair
 | `scripts/gate.sh` | Server acceptance checks |
 | `scripts/verify_objective.py` | Independent server file equality and PE checks |
 | `scripts/gen_import_includes.py` | Native import retention/order recipe |
-| `scripts/gen_library_headers.py` | Rewrite `src/library_*.h` as lists of their LIBRARY rows; run after `library adopt` or `source rehome` |
 
 Layout generators do not establish original storage owners.
 `scripts/gen_text_lead.py` is disabled by default and is not a reconstruction
