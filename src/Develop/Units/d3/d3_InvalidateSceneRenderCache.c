@@ -2,7 +2,7 @@
 #ifdef REBREW_GOLD
 char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
 char fcn_0043b670(char*, void*);
-void d3_ResetSkyDomeVertices(void*, int);
+void d3_ResetSkyDomeVertices(char*, char);
 /* ADDRESS: GOLD 0x0043b6e0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
 {

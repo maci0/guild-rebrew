@@ -5,7 +5,7 @@ char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
 void d3_ResetFloorTileCache(void);
 void d3_InvalidateSceneRenderCache(unsigned char);
 void d3_CleanupObjectAuxSlots(char*);
-void d3_ResetSkyDomeVertices(void*, int);
+void d3_ResetSkyDomeVertices(char*, char);
 void UpdateSceneLighting(unsigned char);
 
 /* Inferred name; switches between hardware and software scene rendering. */

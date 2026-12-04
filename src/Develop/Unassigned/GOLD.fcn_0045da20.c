@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void fcn_0045d680(void *p, int flag);
+void d3_ResetSkyDomeVertices(char *sky, char flags);
 extern int gm_GameTicks;
 /* ADDRESS: GOLD 0x0045da20 */
 int *d3_CreateSky(float a, float b, float c)
@@ -13,7 +13,7 @@ int *d3_CreateSky(float a, float b, float c)
         *(int *)(p + 0xac8) = 0;
         *(float *)(p + 0xab8) = b;
         *(float *)(p + 0xabc) = c;
-        fcn_0045d680(p, 1);
+        d3_ResetSkyDomeVertices(p, 1);
     }
     return (int*) p;
 }

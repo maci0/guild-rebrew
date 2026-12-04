@@ -509,10 +509,6 @@ int __cdecl fcn_0045c610(int a, int b, int c)
 	return 0;
 }
 
-void __cdecl fcn_0045d680(void * p, int flag)
-{
-}
-
 int __cdecl fcn_00467c90(char * a, char * b, char * c, int d, int e, int f, int g, int h, int i)
 {
 	return 0;
