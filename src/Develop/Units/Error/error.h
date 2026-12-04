@@ -20,7 +20,7 @@ void ShutdownClientLogAndErrorHandler(void);
 
 
 #ifndef REBREW_SERVER
-void __cdecl ShutdownClientLogAndErrorHandler(void);
+void ShutdownClientLogAndErrorHandler(void);
 #endif
 
 #endif /* ERROR_H */
