@@ -1,3 +1,4 @@
+extern char cm_CommandStatusQueue[];
 extern char * cm_CommandQueueHead;
 /* ADDRESS: GOLDTL 0x004c3ed0 */
 void __cdecl cm_InitCommandQueuePool(void)
@@ -30,7 +31,7 @@ void __cdecl cm_InitCommandQueuePool(void)
 	*(int*) 0x1005768 = z;
 	*(int*) 0x1005760 = z;
 	one = -1;
-	for (e = (char*) 0xfb5760; (int) e < 0x1005760; e += 0xa) {
+	for (e = cm_CommandStatusQueue; (int) e < ((int) cm_CommandStatusQueue + 0x50000); e += 0xa) {
 		*(int*) (e + 2) = one;
 		e[0] = 1;
 	}

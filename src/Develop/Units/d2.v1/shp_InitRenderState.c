@@ -33,7 +33,7 @@ int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
 	mask |= ((1U << ((7U - *(unsigned char*) 0x1463581) & 31U)) - 1) << (greenShift & 31);
 	mask |= ((1U << ((7U - *(unsigned char*) 0x1464fc4) & 31U)) - 1) << (blueShift & 31);
 	mask = (unsigned short) mask;
-	*(unsigned short*) 0xf8a11c = mask;
+	shp_HalfPixelMask16 = mask;
 	*(unsigned int*) 0xf8a640 = mask | (mask << 16);
 	sprintf(message, "HighBitMask:%i rShift:%i gShift:%i bShift:%i", (int) mask, redShift, greenShift, blueShift);
 #elif defined(REBREW_GOLDDE)
@@ -45,7 +45,7 @@ int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
 	shp_ShapeBlendMode = blendMode;
 	*(int*) 0x7725f4 = 1;
 	shp_SuppressDraw = suppressDraw;
-	*(unsigned short*) 0x100eb6c = 0xbdef;
+	shp_HalfPixelMask16 = 0xbdef;
 #endif
 	return 1;
 }

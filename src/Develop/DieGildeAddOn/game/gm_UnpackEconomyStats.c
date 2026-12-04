@@ -3,6 +3,7 @@ extern unsigned char g_slot_table[];
 void __cdecl gm_PostPeriodicCityReport(void);
 extern float gm_CityPopulation, gm_TargetCityPopulation;
 extern char gm_CityStatsBuffer[];
+extern float gm_LastCityPopTime[1];
 /* ADDRESS: GOLD 0x004f9020 */
 int __cdecl gm_UnpackEconomyStats(char* src)
 {
@@ -28,10 +29,10 @@ int __cdecl gm_UnpackEconomyStats(char* src)
     *(int*) 0x91b4e0 = *(int*) (src - 0xc);
     *(int*) 0x91b4e4 = *(int*) (src - 0x8);
     *(int*) 0x91aaf4 = *(int*) (src - 0x4);
-    *(int*) 0x91b470 = *(int*) src;
-    *(int*) 0x91b474 = *(int*) (src + 0x4);
-    *(int*) 0x91b478 = *(int*) (src + 0x8);
-    *(unsigned short*) 0x91b47c = *(unsigned short*) (src + 0xc);
+    *(int*) gm_LastCityPopTime = *(int*) src;
+    *(int*) ((char*) gm_LastCityPopTime + 0x4) = *(int*) (src + 0x4);
+    *(int*) ((char*) gm_LastCityPopTime + 0x8) = *(int*) (src + 0x8);
+    *(unsigned short*) ((char*) gm_LastCityPopTime + 0xc) = *(unsigned short*) (src + 0xc);
     gm_CityPopulation = b;
     gm_TargetCityPopulation = a;
     for (e = g_slot_table + 2;
@@ -45,7 +46,7 @@ int __cdecl gm_UnpackEconomyStats(char* src)
     }
     for (i = 0; i < 5; i++)
         gm_CitySkillAverages[i] = (int) ((float) totals[i] / count);
-    *(unsigned char*) 0x91b465 = (int) ((float) sum / count);
+    gm_CitySkillAverages[0x5] = (int) ((float) sum / count);
     gm_PostPeriodicCityReport();
     return 0;
 }

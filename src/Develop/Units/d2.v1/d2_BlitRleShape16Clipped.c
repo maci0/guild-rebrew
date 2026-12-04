@@ -1,6 +1,7 @@
 extern int d2_ClipLeft;
 extern int d2_ClipRight;
 extern int g_67d96c;
+extern unsigned short shp_HalfPixelMask16;
 void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
@@ -80,7 +81,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 				*(int*) 0xf8a108 += (int) (src[0] >> 1);
 				if (cnt != 0) {
 					if (cnt & 1) {
-						*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & *(unsigned short*) 0xf8a11c);
+						*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & shp_HalfPixelMask16);
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {

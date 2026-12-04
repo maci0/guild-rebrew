@@ -1,5 +1,6 @@
 extern int d2_ClipLeft;
 extern int d2_ClipRight;
+extern unsigned short shp_HalfPixelMask16;
 void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 {
 	int clipLeft;
@@ -73,7 +74,7 @@ void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	mode = ((char*) shape)[0xd];
 	src = &((unsigned short*) shape)[0x19];
 	lightTable = *(unsigned short**) 0x6f0460;
-	halfMask = *(unsigned short*) 0xf8a11c;
+	halfMask = shp_HalfPixelMask16;
 	if (clipped != 0) {
 		src += srcWidth * (unsigned int) skipTop;
 		if (mode == 0) {

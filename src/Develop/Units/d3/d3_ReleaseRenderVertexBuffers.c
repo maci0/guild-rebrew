@@ -1,11 +1,6 @@
 extern unsigned long d3_LastReleaseRefCount;
-#if defined(REBREW_GOLDDE)
-#define PRIMARY_BUFFER_ADDR 0x65efd4
-#define SECONDARY_BUFFER_ADDR 0x65efd8
-#else
-#define PRIMARY_BUFFER_ADDR 0x6b5cb4
-#define SECONDARY_BUFFER_ADDR 0x6b5cb8
-#endif
+extern void * d3_RainVertexBuffer;
+extern void * d3_SnowVertexBuffer;
 
 
 typedef struct {
@@ -20,14 +15,14 @@ void __cdecl d3_ReleaseRenderVertexBuffers(void)
 {
 	void** p;
 
-	p = (void**) *(int*) PRIMARY_BUFFER_ADDR;
+	p = (void**) *(int*) &d3_RainVertexBuffer;
 	if (p != 0) {
 		*(int*) &d3_LastReleaseRefCount = ((D3_VBUF_VTBL*) p[0])->release(p);
-		*(int*) PRIMARY_BUFFER_ADDR = 0;
+		*(int*) &d3_RainVertexBuffer = 0;
 	}
-	p = (void**) *(int*) SECONDARY_BUFFER_ADDR;
+	p = (void**) *(int*) &d3_SnowVertexBuffer;
 	if (p != 0) {
 		*(int*) &d3_LastReleaseRefCount = ((D3_VBUF_VTBL*) p[0])->release(p);
-		*(int*) SECONDARY_BUFFER_ADDR = 0;
+		*(int*) &d3_SnowVertexBuffer = 0;
 	}
 }

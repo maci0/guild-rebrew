@@ -35,13 +35,13 @@ void __cdecl gm_UpdateEconomyStats(void)
 	memcpy(gm_CityStatsBuffer, &buf, 0x28);
 	if (gm_CityPopulation == 0.0f) {
 		gm_TargetCityPopulation = buf.f14;
-		gm_CityPopulation = (float) (buf.f14 * 0.95);
+		gm_CityPopulation = (buf.f14 * 0.95);
 	} else {
 		gm_TargetCityPopulation = gm_TargetCityPopulation + (buf.f14 - gm_TargetCityPopulation) * 0.5f;
 	}
 	((ECON_STATS*) gm_CityStatsBuffer)->f14 = gm_TargetCityPopulation;
 	((ECON_STATS*) gm_CityStatsBuffer)->f18 = gm_CityPopulation;
-	g_99ec14 = (float) ((gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322);
+	g_99ec14 = ((gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322);
 	*(pos14_7f4c00*) gm_LastCityPopTime = gm_GameTime;
 	pkt.stats.f00 = ((ECON_STATS*) gm_CityStatsBuffer)->f00;
 	pkt.stats.f04 = ((ECON_STATS*) gm_CityStatsBuffer)->f04;

@@ -125,6 +125,12 @@ extern void __cdecl main_SetScreensaverActive(void* p);
 extern int d2_DialogCloseRequested;
 extern short nt_ServerPort;
 extern int main_IniTextureDivider;
+extern char main_IniLanguage[64];
+extern int main_IsWindowsNT;
+extern int main_QuitAppFlag;
+extern int main_ScreensaverWasActive;
+extern char nt_IniHostName[128];
+extern char str_patrizier_MANN2[16];
 
 int __cdecl main_OpenEngine(void);
 #if defined(REBREW_GOLD)
@@ -167,7 +173,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	OSVERSIONINFOA os;
 	os.dwOSVersionInfoSize = sizeof(os);
 	GetVersionExA(&os);
-	*(int*) 0x7e246c = (os.dwPlatformId != 1);
+	main_IsWindowsNT = (os.dwPlatformId != 1);
 	}
 
 	GetModuleFileNameA(*(HMODULE*) main_AppInstance, (char*) 0x7e22c0, 0x104);
@@ -202,8 +208,8 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	GetPrivateProfileStringA("General", "GfxPath", "\\project\\gfx\\", (char*) 0x6a3448, 0x104, (char*) 0x7e22c0);
 	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", (char*) 0x6a3550, 0x104, (char*) 0x7e22c0);
 	GetPrivateProfileStringA("General", "MoviePath", "\\project\\movie\\", (char*) 0x6a3658, 0x104, (char*) 0x7e22c0);
-	GetPrivateProfileStringA("General", "Language", "german", (char*) 0x679888, 0x40, (char*) 0x7e22c0);
-	main_SetLanguageByName((char*) 0x679888);
+	GetPrivateProfileStringA("General", "Language", "german", main_IniLanguage, 0x40, (char*) 0x7e22c0);
+	main_SetLanguageByName(main_IniLanguage);
 	main_ShowIntroFlag = GetPrivateProfileIntA("General", "show_intro", 0, (char*) 0x7e22c0);
 	g_77534c = GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
 	i = g_77534c;
@@ -214,7 +220,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 		*(int*) 0x7747fc = 1;
 
 	GetPrivateProfileStringA("General", "Stadt", "Augsburg", (char*) 0x7e1d00, 0x40, (char*) 0x7e22c0);
-	GetPrivateProfileStringA("Network", "Host", "128.0.0.1", (char*) 0x7e2000, 0x80, (char*) 0x7e22c0);
+	GetPrivateProfileStringA("Network", "Host", "128.0.0.1", nt_IniHostName, 0x80, (char*) 0x7e22c0);
 	*(int*) &nt_ServerPort = GetPrivateProfileIntA("Network", "Port", 0x1d6b, (char*) 0x7e22c0);
 
 	p = strstr(command, (char*) 0x6a4618);
@@ -245,7 +251,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	if (p != 0) {
 		p += 4;
 		e = fcn_0064e790(p, 0x22);
-		q = (char*) 0x7e2000;
+		q = nt_IniHostName;
 		if (e != 0) {
 			while (p < e)
 				*q++ = *p++;
@@ -315,7 +321,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 			*(char*) 0x7e23e9 = 1;
 			strcpy((char*) 0x7e23ea, "Tobias");
 			strcpy((char*) 0x7e240a, "Severin");
-			*(int*) 0x7e2468 = gm_FindHeadIconIndex((char*) 0x6a3db4) + 0x639;
+			*(int*) 0x7e2468 = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
 			p = (char*) gm_GetStatRecord((Rec6*) (pbuf + 4), (int) *(unsigned char*) ADDR_7E23E3);
 			*(int*) 0x7e2430 = *(int*) p;
 			*(short*) pbuf = *(short*) (p + 4);
@@ -339,11 +345,11 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 				main_PumpWindowMessages();
 			}
 		}
-		*(int*) 0x774958 = 1;
+		main_QuitAppFlag = 1;
 		if (*(int*) &gm_ClientModeFlags != 0 && *(int*) 0x77496c == 0) {
 			do {
 				main_RunGameLoop(0);
-			} while (*(int*) 0x774958 != 0);
+			} while (main_QuitAppFlag != 0);
 		}
 		if (*(int*) 0x7747ec != 0 || server != 0)
 			*(int*) 0x77496c = 1;
@@ -352,7 +358,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	} while (*(int*) 0x77496c == 0);
 
 	main_ShutdownEngine();
-	if (*(int*) 0x774974 != 0)
+	if (main_ScreensaverWasActive != 0)
 		main_SetScreensaverActive((void*) 1);
 	return 1;
 }

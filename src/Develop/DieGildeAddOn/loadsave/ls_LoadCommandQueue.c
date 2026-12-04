@@ -33,14 +33,13 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
 #define g_9bade0 ((char*) 0x9367e0)
 #define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa69140)
 #define g_aed200 (*(char**) 0xa68c00)
-#define g_1005760 (*(int*) 0xf81160)
+#define g_1005760 cm_CommandQueueCount
 #define g_1005768 (*(int*) 0xf81168)
 #define g_100581c (*(unsigned int*) 0xf8121c)
 #define g_aed204 (*(unsigned int*) 0xa68c04)
 #elif defined(REBREW_GOLDDE)
 #define g_9bade0 ((char*) 0x9629a0)
 #define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa95300)
-#define cm_CommandStatusQueue ((COMMAND_STATUS_SLOT*) 0xf5d320)
 #define g_aed200 (*(char**) &cm_CommandQueueFreeHead)
 #define g_1005760 cm_CommandQueueCount
 #define g_1005768 (*(int*) &cm_CommandTick)

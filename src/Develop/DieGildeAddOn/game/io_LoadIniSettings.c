@@ -27,7 +27,7 @@ extern char str_cur_res[8];
 #define INI_RES_TBL   0x6acf68
 #define INI_SEC_GFX   ((char *)0x6a471c)
 #define INI_SEC_SND   ((char *)0x6a4710)
-#define INI_SEC_GAME  ((char *)0x6a81bc)
+#define INI_SEC_GAME str_Game
 #define INI_KEY_RES   ((char *)0x6a4654)
 #define INI_DEF_STR   ((char *)0x6a463c)
 #endif

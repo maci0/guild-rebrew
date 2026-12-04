@@ -13,6 +13,7 @@ extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building4e33a0;
 extern unsigned short gm_LocalPlayerSlot;
 extern char str_fmt_s[];
+extern float flt_0_1;
 
 void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 int __cdecl sprintf(char* buf, char* fmt, ...);
@@ -310,7 +311,7 @@ void __cdecl cut_RunAuction(int* arg)
 				cm_RequestTransferCurrencyNoKill(*(int*) (found + 4),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
-				    * *(float*) 0x662a3c));
+				    * flt_0_1));
 			} else {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,

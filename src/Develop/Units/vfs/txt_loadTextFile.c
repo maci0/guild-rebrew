@@ -3,6 +3,7 @@
 struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char txt_TextRecords[];
 
 extern int __cdecl CloseVfsStream(void* stream);
 extern int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -18,12 +19,10 @@ extern int __cdecl ReportClientMessage(char* text);
 #if defined(REBREW_GOLDDE)
 #define TEXT_FILE_SLOTS 0x1442080
 #define TEXT_FILE_SLOTS_END 0x1445a80
-#define TEXT_RECORDS 0xff7f00
 #define TEXT_POINTERS 0x144a280
 #else
 #define TEXT_FILE_SLOTS 0x149d120
 #define TEXT_FILE_SLOTS_END 0x14a0b20
-#define TEXT_RECORDS 0x1053000
 #define TEXT_POINTERS 0x14a5320
 #endif
 
@@ -75,7 +74,7 @@ found:
 	table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
 	vfs_ReadData(table, 4, a, stream);
 	for (i = 0; i < a; i++)
-		vfs_ReadData((char*) ((*(int*) (rec + 0x60) + i) * 0x50 + TEXT_RECORDS),
+		vfs_ReadData(((*(int*) (rec + 0x60) + i) * 0x50 + txt_TextRecords),
 		    0x50, 1, stream);
 	for (i = 0; i < a; i++)
 		vfs_ReadData((char*) &g_11bb000[*(int*) (rec + 0x60) + i],

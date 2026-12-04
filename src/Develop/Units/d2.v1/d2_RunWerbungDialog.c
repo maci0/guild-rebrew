@@ -33,6 +33,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_privillegien_werbung2[22];
 
 int __cdecl gm_CalcWerbungSteps(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -48,7 +49,7 @@ void __cdecl io_ClearInputButtonFlags(int);
 
 #if defined(REBREW_GOLD)
 #define WERBUNG_ACCEPT 0
-#define WERBUNG_FORM ((char*) 0x62d40c)
+#define WERBUNG_FORM str_privillegien_werbung2
 #define gm_CalcWerbungSteps ((int (__cdecl *)(int, int)) 0x5c6770)
 #define io_ClearInputButtonFlags ((void (__cdecl *)(int)) 0x4115b0)
 #else

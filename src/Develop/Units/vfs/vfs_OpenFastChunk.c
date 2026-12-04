@@ -9,12 +9,13 @@ int __cdecl vfs_ReadStreamToken(void*);
 int __cdecl fcn_004011f0(void* stream, void* dst);
 int __cdecl vfs_fseek(void*, int, int);
 #include "Develop/Units/vfs/vfs.h"
+extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
 /* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0, not 0x4011f0. */
 int __cdecl vfs_ReadDword(void*, void*);
 #define fcn_004011f0 vfs_ReadDword
-#define FAST_CHUNK_MODE ((char*) 0x5f1084)
+#define FAST_CHUNK_MODE str_rb
 #define FAST_CHUNK_ROOT vfs_RootDir
 #else
 #define FAST_CHUNK_MODE g_6750e8

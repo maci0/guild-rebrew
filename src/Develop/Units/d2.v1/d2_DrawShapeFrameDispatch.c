@@ -2,6 +2,7 @@ int __cdecl sprintf(char* buf, const char* fmt, ...);
 
 extern int g_100ef80;
 extern int g_67d96c;
+extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
 	int savedPitch;
@@ -14,7 +15,7 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 		return 0;
 	}
 	if (*(unsigned short*) ((char*) bank + 0x2a) < (unsigned short) (frameIdx & 0xff)) {
-		sprintf(buf, (const char*) 0x5feea8, (char*) bank + 10);
+		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, (char*) bank + 10);
 		return 0;
 	}
 	entry = *(int*) ((char*) bank + (frameIdx & 0xff) * 4 + 0x45) + (int) bank;

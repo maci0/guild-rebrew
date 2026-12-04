@@ -3,6 +3,7 @@
 extern int tp_ch_PathGrid;
 extern float flt_100_0;
 extern float flt_0_0;
+extern float flt_9_81;
 char __cdecl d3sm_3D2SuperMap(int, float *, int *, int *, float *);
 int __cdecl d3_TraceTerrainSegment(int, float *, float *, int, int, int *, int *);
 
@@ -12,7 +13,7 @@ int __cdecl d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
     float gravity, initial[3], next[3], step[3], height;
     float inv, fx, fy, fz;
     int map, remain, n, x, y, nx, ny, hit;
-    gravity = *(float *)0x6660ec * *(float *)0x6660e8;
+    gravity = *(float *)0x6660ec * flt_9_81;
     map = tp_ch_PathGrid;
     if (obj->f_5c != 1) return 0;
     remain = gm_GameTicks - obj->f_60;

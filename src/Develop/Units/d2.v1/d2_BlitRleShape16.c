@@ -1,5 +1,6 @@
 #include <string.h>
 extern int g_67d96c;
+extern unsigned short shp_HalfPixelMask16;
 
 void __cdecl d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 {
@@ -88,7 +89,7 @@ void __cdecl d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 				cnt = *(unsigned int*) (src + 2);
 				if (cnt != 0) {
 					if (cnt & 1) {
-						*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & *(unsigned short*) 0xf8a11c);
+						*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & shp_HalfPixelMask16);
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {

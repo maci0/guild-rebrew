@@ -3,6 +3,7 @@ extern char str_i_x_i_x_i_s[18];
 extern char str_s_s_i_i_i_i[20];
 extern char d3_DisplaySetupAdapterCombo[];
 extern int g_6777a8;
+extern unsigned char d3_WindowedModeFlag;
 typedef struct {
 	int a;
 	int b;
@@ -97,7 +98,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 			SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x151, v, (LPARAM) (*(char**) 0x6b5dd0 + i * 0x508 + 0x418));
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14e, 0, 0);
-		if (*(unsigned char*) 0x6b5dec != 0) {
+		if (d3_WindowedModeFlag != 0) {
 			EnableWindow(*(HWND*) ADDR_6B5DD4, 0);
 			if (*(unsigned int*) ADDR_6B5DE8 <= 1) {
 				PostMessageA(hwnd, 0x10, 0, 0);

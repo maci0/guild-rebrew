@@ -1,4 +1,5 @@
 #include <stdlib.h>
+extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
 #include <stdio.h>
@@ -6,14 +7,14 @@
 #define BMP_SEEK fseek
 #define BMP_READ fread
 #define BMP_CLOSE fclose
-#define BMP_READ_MODE ((const char*) 0x5f1084)
+#define BMP_READ_MODE str_rb
 #else
 extern void* __cdecl _wfopen(const char*, const char*);
 #define BMP_OPEN _wfopen
 #define BMP_SEEK fseek
 #define BMP_READ fread
 #define BMP_CLOSE fclose
-#define BMP_READ_MODE ((const char*) 0x6750e8)
+#define BMP_READ_MODE str_rb
 #endif
 
 /* ADDRESS: GOLD 0x004789f0 */

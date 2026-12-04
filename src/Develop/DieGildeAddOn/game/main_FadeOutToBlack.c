@@ -9,6 +9,7 @@ extern int g_7e1d40;
 extern short g_00fb9070;
 extern short g_00fb9072;
 extern int g_77250c;
+extern char str_BLACK[6];
 void __cdecl d2_LoadingScreenTimerCallback(void);
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
@@ -29,7 +30,7 @@ void __cdecl d2_FreeOverlaySprite(unsigned char*);
 #define g_1040494 g_00fb9072
 #define g_7e1d40 (*(int*)0x75df00)
 #define d2_ScreenSurface g_77250c
-#define FADE_BLACK_NAME ((char*)0x5fea18)
+#define FADE_BLACK_NAME str_BLACK
 #else
 #define FADE_BLACK_NAME "BLACK"
 #endif

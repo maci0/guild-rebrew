@@ -8,6 +8,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern void* ai_TradeCartList[16];
 extern int ai_TradeCartCount;
 extern char gm_EntityIdField[];
 typedef struct {
@@ -77,15 +78,12 @@ int __cdecl gm_QueryEntitySum(int, int);
 #if defined(REBREW_GOLD)
 #define ADDR_100D0F4 0xf88a74
 #define ADDR_100D10C 0xf88a8c
-#define ADDR_100DBC0 0xf89540
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47bc80: addresses read from its body (D18) */
 #define ADDR_100D0F4 0xfb4c34
 #define ADDR_100D10C 0xfb4c4c
-#define ADDR_100DBC0 0xfb5700
 #else
 #define ADDR_100D0F4 0x100d0f4
 #define ADDR_100D10C 0x100d10c
-#define ADDR_100DBC0 0x100dbc0
 #endif
 #if defined(REBREW_GOLD)
 #define REBALANCE_ADDR(tl, gold) (gold)
@@ -121,7 +119,7 @@ void __cdecl ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 		return;
 	gm_CollectBuildingStock(o->home_building.p, name, 0);
 	for (i = 0; i < ai_TradeCartCount; i++) {
-		item = (char*) *(int*) (ADDR_100DBC0 + i * 4);
+		item = (char*) *(int*) ((char*) ai_TradeCartList + i * 4);
 		if (*(unsigned char*) (item + 0x12) < 0x21) {
 			memset(&m, 0, 0xf8);
 			m.type = 0x10;

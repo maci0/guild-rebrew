@@ -77,6 +77,8 @@ void __cdecl msx_StopTrack(int, int);
 /* Frame pointer kept: the reference restores esp from ebp and homes every
    local at [ebp-*] (FPO off). */
 #pragma optimize("y", off)
+extern char main_CitiesDataPath[128];
+extern char str_s_s_2[5];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521c00: addresses read from its body (D18) */
 #define ADDR_7747D0 0x10071b8
@@ -228,16 +230,16 @@ label_53a8e3:
 				}
 			} else if (d2_CurrentElementId == b[2]) {
 				d2_SetSlotVisibility(v5, 0);
-				if (d2_OpenFileSelector(0x24087, 1, (char *)0x6a3ab8, (char *)0x6a3778, (char *)0x6a3ac8, v7)) {
-					sprintf(v8, (char *)0x67728c, (char *)0x6a3448, v7);
+				if (d2_OpenFileSelector(0x24087, 1, (char *)0x6a3ab8, main_CitiesDataPath, (char *)0x6a3ac8, v7)) {
+					sprintf(v8, str_s_s_2, (char *)0x6a3448, v7);
 					read_profile((char *)0x6a2278, (char *)0x6a2288, (char *)0x6a2294, profileValueA, 0x60, v8);
 					main_LoadCitySelectionScene(profileValueA, 0);
 				}
 				goto label_53a8e3;
 			} else if (d2_CurrentElementId == b[5]) {
 				d2_SetSlotVisibility(v5, 0);
-				if (d2_OpenFileSelector(0x24087, 1, (char *)0x6a3ab8, (char *)0x6a3778, (char *)0x6a3ac8, v10)) {
-					sprintf(v11, (char *)0x67728c, (char *)0x6a3448, v10);
+				if (d2_OpenFileSelector(0x24087, 1, (char *)0x6a3ab8, main_CitiesDataPath, (char *)0x6a3ac8, v10)) {
+					sprintf(v11, str_s_s_2, (char *)0x6a3448, v10);
 					read_profile((char *)0x6a2278, (char *)0x6a2288, (char *)0x6a2294, profileValueB, 0x60, v11);
 					main_LoadCitySelectionScene(profileValueB, 1);
 				}

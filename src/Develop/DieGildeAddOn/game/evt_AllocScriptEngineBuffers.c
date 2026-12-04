@@ -14,6 +14,7 @@ extern int evt_GlobalVariableCount;
 extern void * evt_GlobalVariables;
 extern void * evt_ScriptErrorLog;
 extern char * evt_ScriptSlots;
+extern char str_and[3];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x424340: addresses read from its body (D18) */
 #define ADDR_6B7EA0 0x6611c0
@@ -106,7 +107,7 @@ int __cdecl evt_AllocScriptEngineBuffers(void)
     *(unsigned short *)0x14cb8ae = *(unsigned short *)ADDR_67974C;
     *(unsigned char *)0x14cb8b0 = *(unsigned char *)0x67974e;
     *(unsigned short *)0x14cb8b3 = *(unsigned short *)ADDR_679680;
-    *(unsigned char *)0x14cb8b5 = *(unsigned char *)0x679682;
+    *(unsigned char *)0x14cb8b5 = *(unsigned char *) (str_and + 0x2);
     *(unsigned short *)0x14cb890 = *(unsigned short *)0x679748;
     *(unsigned char *)0x14cb892 = *(unsigned char *)ADDR_67974A;
     *(unsigned short *)0x14cb89f = *(unsigned short *)0x679744;

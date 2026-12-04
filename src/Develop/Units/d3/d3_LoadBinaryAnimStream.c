@@ -35,7 +35,7 @@ void __cdecl CloseVfsStream(void*);
 #define ANIM_STR_MSG4 str_Expected_EXP_EOCHUNK_in_d3_LoadBinaryAnimStream
 #define ANIM_STR_ALLOC4 str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_2
 #else
-#define ANIM_STR_RB     ((char*) 0x6750e8)
+#define ANIM_STR_RB str_rb
 #define ANIM_STR_ALLOC1 ((char*) 0x67ba68)
 #define ANIM_STR_ALLOC2 ((char*) 0x67ba2c)
 #define ANIM_STR_MSG1   ((char*) 0x67b9ec)

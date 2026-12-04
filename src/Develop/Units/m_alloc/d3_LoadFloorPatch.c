@@ -5,6 +5,11 @@ extern char str_empty[];
 extern int g_1041d08;
 extern float g_6628cc;
 extern int vfs_RootDir;
+extern int cm_CommandStatusQueue[32768];
+extern char str_d3_fl_Floor[12];
+extern char str_d3_fl_Height[13];
+extern char str_d3_fl_Texture[14];
+extern char str_d3_fl_Water_height[20];
 
 char* __cdecl m_alloc(int, char*);
 void __cdecl vfs_BuildDirPath(int, int, char*);
@@ -74,7 +79,7 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	char* slot;
 	int* cell;
 
-	v6 = (int*) m_alloc(0x8038, (char*) FLOOR_PATCH_VALUE(0x67a950, 0x625530));
+	v6 = (int*) m_alloc(0x8038, str_d3_fl_Floor);
 	raw = (char*) v6;
 	strcpy(raw + 0x7da4, (char *) floorSpec);
 	strcpy(raw + 0x7de4, ((char *) floorSpec) + 0x48);
@@ -82,18 +87,18 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	if (floorSpec->f_40.s32 && floorSpec->f_9c > 0) {
 		n = floorSpec->f_9c;
 		*v6 = n;
-		dst = m_alloc(n * n, (char*) FLOOR_PATCH_VALUE(0x67a940, 0x625520));
+		dst = m_alloc(n * n, str_d3_fl_Height);
 		v6[4] = (int) dst;
 		copy_43fa10(dst, floorSpec->f_40.vp, *v6 * *v6);
 	} else {
-		vfs_BuildDirPath(FLOOR_PATCH_VALUE(g_1041d08, *(int*) 0xfe7148), FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc), path);
+		vfs_BuildDirPath(FLOOR_PATCH_VALUE(g_1041d08, *(int*) ((char*) cm_CommandStatusQueue + 0x319e8)), FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc), path);
 		strcat(path, "boden/");
 		{ int j = 0; do { prefix[j] = path[j]; } while (path[j++]); }
 		strcat(path, (char *) floorSpec);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*v6 = width;
-			dst = m_alloc(width * width, (char*) FLOOR_PATCH_VALUE(0x67a940, 0x625520));
+			dst = m_alloc(width * width, str_d3_fl_Height);
 			v6[4] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		} else {
@@ -105,7 +110,7 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	v6[3] = n - 1;
 	if (floorSpec->f_98.s32 > 0 && floorSpec->f_a0.s32) {
 		if (floorSpec->f_44.s32 && floorSpec->f_9c > 0) {
-			dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a764, 0x625344));
+			dst = m_alloc(*v6 * *v6, str_d3_fl_Water_height);
 			v6[6] = (int) dst;
 			copy_43fa10(dst, floorSpec->f_44.vp, *v6 * *v6);
 		} else {
@@ -113,7 +118,7 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 			strcat(path, (char *) floorSpec);
 			strcat(path, "_w.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
-				dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a764, 0x625344));
+				dst = m_alloc(*v6 * *v6, str_d3_fl_Water_height);
 				v6[6] = (int) dst;
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			} else {
@@ -126,7 +131,7 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		copy_43fa10(dst, floorSpec->f_a0.vp, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
 	}
 	if (floorSpec->f_88.s32 && floorSpec->f_9c > 0) {
-		dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a87c, 0x62545c));
+		dst = m_alloc(*v6 * *v6, str_d3_fl_Texture);
 		v6[5] = (int) dst;
 		copy_43fa10(dst, floorSpec->f_88.vp, *v6 * *v6);
 	} else {
@@ -134,7 +139,7 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		strcat(path, ((char *) floorSpec) + 0x48);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
-			dst = m_alloc(*v6 * *v6, (char*) FLOOR_PATCH_VALUE(0x67a87c, 0x62545c));
+			dst = m_alloc(*v6 * *v6, str_d3_fl_Texture);
 			v6[5] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		} else {

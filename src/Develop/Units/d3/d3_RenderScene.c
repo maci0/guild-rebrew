@@ -149,14 +149,13 @@ extern char d3_RenderQualityFlags[1];
 extern unsigned char g_6b7ffe;
 #define DEV_43ad20 ((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
 
+extern int d3_ViewportRect[4];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x433ae0: addresses read from its body (D18) */
 #define ADDR_6B8014 0x661334
-#define ADDR_1042570 0xfe7870
 #define ADDR_1043028 0x139a1e8
 #define ADDR_6B8040 0x661358
 #else
 #define ADDR_6B8014 0x6b8014
-#define ADDR_1042570 0x1042570
 #define ADDR_1043028 0x1043028
 #define ADDR_6B8040 0x6b8040
 #endif
@@ -179,7 +178,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 	if (g_6b8018 && !v3 && *(int*) ADDR_6B8014) {
 		v10 = 3;
 		d3_SceneRenderLock = 1;
-		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, (void*) ADDR_1042570, 3, *(int*) 0x6b805c, 1.0f, 0);
+		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) 0x6b805c, 1.0f, 0);
 		*(int*) 0x1043294 = 0;
 		*(int*) 0x10432a0 = 0x501502f9;
 		if (*(int*) 0x6b8300) {

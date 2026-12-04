@@ -2,6 +2,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_WindowMetricsView[1];
+extern char str_KOMMENTARE[11];
 #ifdef REBREW_GOLD
 #define d2_Controls g_00f8f080
 #endif
@@ -163,7 +164,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 					while (id != -1 && cm_GetCommandStatus(id) == 0) {
 						main_RunFrameLoop(0, 0x20007);
 					}
-					d3snd_PlaySoundEffect(-7, 0, (char*) 0x6a9508, 0);
+					d3snd_PlaySoundEffect(-7, 0, str_KOMMENTARE, 0);
 					d2_DialogCloseRequested = 1;
 				}
 			} else if (d2_CurrentElementId == cancelButton) {

@@ -153,7 +153,7 @@ void __cdecl d3_InitShadowSystem(unsigned int minSize, unsigned int maxSize, int
 	*(unsigned char*) 0xfb91f0 = 1;
 	*(unsigned char*) 0xfb91d8 = 1;
 	*(int*) 0xfb9220 = 0;
-	*(float*) 0xfb9200 = 0.0f;
+	*(float*) &d3_RasterHeightParam = 0.0f;
 	*(float*) 0xfb9204 = 1.0f;
 	*(float*) 0xfb9208 = 1.0f;
 	*(float*) 0xfb920c = 1.0f;

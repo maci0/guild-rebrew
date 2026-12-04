@@ -67,11 +67,7 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 #else
 void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44e5c0: addresses read from its body (D18) */
-#define ADDR_1042570 0xfe7870
-#else
-#define ADDR_1042570 0x1042570
-#endif
+extern int d3_ViewportRect[4];
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDE 0x0044e5c0 */
 char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
@@ -112,14 +108,14 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 				(((((unsigned char*) layer)[0x2a] << 8) | ((unsigned char*) dome)[0xa]) << 8
 				| ((unsigned char*) dome)[9]) << 8 | ((unsigned char*) dome)[8];
 		}
-		xstep = (float) (*(int*) 0x1042578 - *(int*) ADDR_1042570) * 0.1428571492433548f;
+		xstep = (float) (*(int*) 0x1042578 - d3_ViewportRect[0]) * 0.1428571492433548f;
 		ystep = (float) (*(int*) 0x104257c - *(int*) 0x1042574) * 0.2f;
 		obj = *(void**) dome;
 		(*(void (__stdcall**) (void*, int, int, void**, int)) (*(int*) obj + 0x2c))(obj, 0,
 			*(int*) (dome + 0xc) << 5, &buf, 0x2000);
 		y = *(int*) 0x1042574; uv = (float*) (dome + 0x94);
 		row = 0; do {
-			x = (float) *(int*) ADDR_1042570;
+			x = d3_ViewportRect[0];
 			for (col_idx = 8; col_idx != 0; col_idx--, row++) {
 				if (dome[0x30 + row] != 0) {
 					*(float*) (buf + 0x20 * (row)) = x;

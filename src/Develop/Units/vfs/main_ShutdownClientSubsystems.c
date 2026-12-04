@@ -9,6 +9,7 @@ void __cdecl ShutdownVideo(void);
 
 extern short g_00fb9070;
 extern short g_00fb9072;
+extern unsigned char main_ResolutionIndex;
 /* ADDRESS: GOLDDE 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
 void __cdecl main_ShutdownClientSubsystems(void)
@@ -85,12 +86,12 @@ int __cdecl main_InitGraphicsAndUi(int mode)
     ((void (__cdecl*)(void))0x5d5790)();
     if (!dd_EnumerateDisplayModes(mode, 16, *(HWND*)0x6f2588, *(int*)0x75e140)) return 0;
     if (!*(unsigned char*)0x631225 && !*(unsigned char*)0x631226 && !*(unsigned char*)0x631227) return 0;
-    selected = *(unsigned char*)0x6f2f94;
+    selected = main_ResolutionIndex;
     if (selected <= 2 && !((unsigned char*)0x631225)[selected]) {
         if (*(unsigned char*)0x631225) selected = 0;
         else if (*(unsigned char*)0x631226) selected = 1;
         else selected = 2;
-        *(unsigned char*)0x6f2f94 = selected;
+        main_ResolutionIndex = selected;
         *(int*)0x62d7d0 = ((int*)0x62d7b8)[selected * 2];
         *(int*)0x62d7d4 = ((int*)0x62d7b8)[selected * 2 + 1];
     }

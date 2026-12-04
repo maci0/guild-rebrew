@@ -71,7 +71,7 @@ int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 			case 5:
 			case 8:
 				if (base != -1) {
-					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, (unsigned char)(base - idx));
+					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, (base - idx));
 				} else {
 					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
 				}

@@ -5,6 +5,7 @@ typedef unsigned short u16;
 extern int d2_DialogButtonAction; extern float g_664138;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern float flt_0_005;
 
 void* __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_SetOverlayAnimation(int a, int b);
@@ -28,7 +29,7 @@ int __cdecl d2_CheckActionBlocker(int a, int b);
 #if defined(REBREW_GOLD)
 #define UNTERSCHLAGUNG_ACCEPT 0
 #define UNTERSCHLAGUNG_FORM ((char*) 0x62d538)
-#define g_664138 (*(float*) 0x5eceb0)
+#define g_664138 flt_0_005
 #define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
 #else
 #define UNTERSCHLAGUNG_ACCEPT 2
