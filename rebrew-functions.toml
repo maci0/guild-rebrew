@@ -12133,21 +12133,20 @@ measured_at = "2026-11-09T07:09:30+00:00"
 
 ["GOLD.0x0040b5a0"]
 size = 13
-status = "STUB"
-updated_by = "blocker"
-updated_at = "2026-12-04T15:24:15+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-04T17:06:44+00:00"
 file = "src/Develop/DieGildeAddOn/game/GetTime.c"
 symbol = "_GetTime"
 kind = "FUNCTION"
 name = "GetTime"
 similarity = 100.0
-blocker = "D0 data rows exposed relocation conflicts on _tb_TimerDelay and _gm_GameTicks (needs edition address/reloc fix)"
 
 ["GOLD.0x0040b5a0".verification]
-source_hash = "6ea4736928afa7667322cabc62f1df3b44f18148c38038c0f46c26474fd908a5"
+source_hash = "4c80941d7549314b03407cc0a5641b940f18432e0b1fc37f79a559a65a4d257f"
 reference_hash = "c94d43025dcbababec70b57e02eb8c10f624ffa0d9f3615b7e2130d5e1a49655"
 reference_size = "13"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+headers_hash = "e8ffd7eb1b4f10fbdefbe8b1993860e6c877932aaa58545a7d083bf9ab41811b"
 compiler_hash = "b8b80cae878ddd7003c470d5f91a1a92c754a11253dfeb2df15ca0b9b55957da"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -12155,21 +12154,27 @@ module = "GOLD"
 va = "0x40b5a0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "36181b6a117babb3b5e0b01dd07b5b86e5c7d79d2720c54cbd624fbf8004b9d6"
+input_hash = "f110687c83bd9f1df322aea4c207b0f555ebb1e6f68c8230e41a7d892ad56ddb"
 aligned_pairs = 3
 target_instructions = 3
 candidate_instructions = 3
 hunks = 0
 similarity = 100.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-04T15:20:39+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-04T17:06:44+00:00"
 
 [["GOLD.0x0040b5a0".status_history]]
 old_status = "RELOC"
 new_status = "STUB"
 changed_at = "2026-12-04T15:20:39.678206+00:00"
 updated_by = "verify"
+
+[["GOLD.0x0040b5a0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-04T17:06:44.344866+00:00"
+updated_by = "test"
 ["GOLD.0x0040b5b0"]
 size = 90
 status = "RELOC"
@@ -142909,21 +142914,20 @@ changed_at = "2026-10-03T22:33:36.450777+00:00"
 updated_by = "test"
 ["GOLDTL.0x0040c450"]
 size = 13
-status = "STUB"
-updated_by = "blocker"
-updated_at = "2026-12-04T15:24:17+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-04T17:06:40+00:00"
 file = "src/Develop/DieGildeAddOn/game/GetTime.c"
 symbol = "_GetTime"
 kind = "FUNCTION"
 name = "GetTime"
 similarity = 100.0
-blocker = "D0 data rows exposed relocation conflicts on _tb_TimerDelay and _gm_GameTicks (needs edition address/reloc fix)"
 
 ["GOLDTL.0x0040c450".verification]
-source_hash = "6ea4736928afa7667322cabc62f1df3b44f18148c38038c0f46c26474fd908a5"
+source_hash = "4c80941d7549314b03407cc0a5641b940f18432e0b1fc37f79a559a65a4d257f"
 reference_hash = "f58f77ab05f32eb876dbba1e908705bb4fbb4845fd256c2e23ed1718470b17f8"
 reference_size = "13"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+headers_hash = "e8ffd7eb1b4f10fbdefbe8b1993860e6c877932aaa58545a7d083bf9ab41811b"
 compiler_hash = "14421ca417ffb50386d5b9e43e48f91ec3cdc6fe69cb916bdee0669b86c82c03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -142931,21 +142935,27 @@ module = "GOLDTL"
 va = "0x40c450"
 context_hash = ""
 defines = "(none)"
-input_hash = "70d331452b96f4287b89b3b068168ebc9ee2dd5ed4083d45d1f85cb5fed2efd0"
+input_hash = "6dc9e59f9640561e65547f5a3f8f345418815daffac32771e7ed3e4b02561fbf"
 aligned_pairs = 3
 target_instructions = 3
 candidate_instructions = 3
 hunks = 0
 similarity = 100.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-04T15:21:43+00:00"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-04T17:06:40+00:00"
 
 [["GOLDTL.0x0040c450".status_history]]
 old_status = "RELOC"
 new_status = "STUB"
 changed_at = "2026-12-04T15:21:43.538187+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0040c450".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-04T17:06:40.904551+00:00"
+updated_by = "test"
 ["GOLDTL.0x0040c460"]
 size = 90
 status = "RELOC"
@@ -926165,17 +926175,16 @@ name = "GetTime"
 kind = "FUNCTION"
 symbol = "_GetTime"
 size = 13
-status = "STUB"
+status = "RELOC"
 similarity = 100.0
-updated_by = "blocker"
-updated_at = "2026-12-04T15:24:20+00:00"
-blocker = "D0 data rows exposed relocation conflicts on _tb_TimerDelay and _gm_GameTicks (needs edition address/reloc fix)"
+updated_by = "test"
+updated_at = "2026-12-04T17:06:47+00:00"
 
 ["GOLDDE.0x0040b2d0".verification]
-source_hash = "6ea4736928afa7667322cabc62f1df3b44f18148c38038c0f46c26474fd908a5"
+source_hash = "4c80941d7549314b03407cc0a5641b940f18432e0b1fc37f79a559a65a4d257f"
 reference_hash = "e31508235bc3e1fd1923ad5d14630424fb357c08b9c27f5e67a6e38d3675f653"
 reference_size = "13"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+headers_hash = "e8ffd7eb1b4f10fbdefbe8b1993860e6c877932aaa58545a7d083bf9ab41811b"
 compiler_hash = "14421ca417ffb50386d5b9e43e48f91ec3cdc6fe69cb916bdee0669b86c82c03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -926183,16 +926192,15 @@ module = "GOLDDE"
 va = "0x40b2d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "2b3ab3561528d1bca557a701c30ec8195eb6b2e26599ae7d0a11d6cef71f52da"
+input_hash = "fdb7c98c0df47a02539e863cdd182121ed42b9ef8745a9775dbb7337b32042d8"
 aligned_pairs = 3
 target_instructions = 3
 candidate_instructions = 3
 hunks = 0
 similarity = 100.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-04T15:22:53+00:00"
-
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-04T17:06:47+00:00"
 
 [["GOLDDE.0x0040b2d0".status_history]]
 old_status = "RELOC"
@@ -926200,6 +926208,12 @@ new_status = "STUB"
 changed_at = "2026-12-04T15:22:53.297305+00:00"
 updated_by = "verify"
 ["GOLDDE.0x0040c640"]
+
+[["GOLDDE.0x0040b2d0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-04T17:06:47.216955+00:00"
+updated_by = "test"
 file = "src/Develop/DieGildeAddOn/game/GetUp.c"
 name = "GetUp"
 kind = "FUNCTION"
